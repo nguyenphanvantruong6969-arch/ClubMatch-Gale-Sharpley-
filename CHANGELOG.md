@@ -2691,6 +2691,15 @@ Cấu hình mặc định giữ từng byte (`kiem_nhanh` 7/7, 60 ca = 3 bộ ×
 - `i18n.js` (vi + en): `ws_btn_tinh_nang`, `ws_tn_*`. Không đổi mã backend (máy chủ đã chặn cờ khi thiếu FA).
 - Test: `tests/test_giao_dien_fg1_bat_tinh_nang.py` (3 đỏ → xanh), `tests/test_fg1_bat_tinh_nang.py` (giữ); sửa
   `tests/test_ws_giao_dien.py` (thứ tự menu thêm `tinh_nang`).
+## 2026-11-13 — FA-CT1 (A13, giảm may rủi): gợi ý chia lại chỗ một buổi theo nhu cầu (chỉ báo cáo)
+
+- `fa_daa.py`: `chia_cho_theo_nhu_cau(rows, tong, gioi_han, nhu_cau=None)` (hàm thuần) chia `tong` chỗ của một buổi cho
+  CLB Giới hạn / Tuyển chọn theo tỉ lệ nhu cầu (NV1; Tuyển chọn: min(NV1, số đạt sàn); hoặc số giáo viên đưa), sàn
+  `max(1, số giữ chỗ)`, trần = giới hạn giáo viên; làm tròn số dư lớn nhất (Hamilton); chỗ thừa ở `du`. Lỗi mới
+  `LoiChiaCho` / mã `chia_cho_tong_qua_nho` (vi + en, `MA_MOI_SAU_ANH_CHUP`, đã chạy `tao_i18n_js.py`).
+- Không ghi `clubs.capacity`, không đụng lõi DA / khoá ưu tiên / STB / `run_history`.
+- Test mới: `tests/test_fa_ct1_chia_cho.py` (105 ca: ví dụ tay, tổng và cận trên 60 bộ ngẫu nhiên, tỉ lệ, tất định,
+  giữ chỗ, Tự do / nhu cầu ghi đè / Tuyển chọn, nhu cầu 0 và chỗ thừa). Dữ liệu MÔ PHỎNG.
 
 ## 2026-11-13 — GIAM-MAY-RUI-KH (Truong yêu cầu 13/11/2026): kế hoạch giảm may rủi cho Sonnet (chỉ tài liệu)
 
