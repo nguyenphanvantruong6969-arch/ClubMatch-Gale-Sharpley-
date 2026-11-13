@@ -575,6 +575,7 @@
               <button class="menu-khac-muc" id="btnXuatNhuCau" type="button" hidden data-i18n="btn_xuat_nhu_cau">Xuất bảng nhu cầu (CSV)</button>
               <button class="menu-khac-muc" id="btnXuatGoiY" type="button" hidden data-i18n="btn_xuat_goi_y">Xuất gợi ý chỉ tiêu kỳ sau (CSV)</button>
               <button class="menu-khac-muc" id="btnXuatBienBan" type="button" hidden data-i18n="btn_xuat_bien_ban">Xuất biên bản bốc thăm (bản in và Excel)</button>
+              <button class="menu-khac-muc" id="btnXuatChiaCho" type="button" hidden data-i18n="btn_xuat_chia_cho">Gợi ý chia lại chỗ theo nhu cầu</button>
               <button class="menu-khac-muc" id="btnPdfDsClb" type="button" data-i18n="xp1_pdf_ds_clb">Danh sách theo {slot_l} (PDF)</button>
               <button class="menu-khac-muc" id="btnPdfDsLop" type="button" data-i18n="xp1_pdf_ds_lop">Danh sách theo {cohort_l} (PDF)</button>
               <select id="pdfLop" class="text-input text-input-sm" data-i18n-aria-label="xp1_pdf_lop_aria"></select>
@@ -582,6 +583,16 @@
               <p class="hint-text ux5a-goi-y-fa" id="xuatFaAnGoiY" data-sg11a-xuat-fa data-i18n="xuat_fa_an_goi_y">Muốn xuất thêm lý do kết quả, bảng nhu cầu, gợi ý chỉ tiêu, biên bản bốc thăm: bật chế độ "Xếp theo loại câu lạc bộ và huy chương" ở thẻ Quản lý.</p>
             </div>
           </details>
+        </div>
+        <div id="chiaChoKhoi" hidden>
+        <div class="xuat-muc-hang">
+          <label class="xuat-muc"><span data-i18n="chia_cho_tong">Tổng số chỗ mỗi buổi</span> <input type="number" id="chiaChoTong" class="text-input text-input-sm" min="1" step="1" data-i18n-placeholder="chia_cho_tong_ph" placeholder="Như hiện tại"></label>
+          <label class="xuat-muc"><span data-i18n="chia_cho_them">Được thêm bao nhiêu chỗ</span> <input type="number" id="chiaChoThem" class="text-input text-input-sm" min="0" step="1" data-i18n-placeholder="chia_cho_them_ph" placeholder="Bỏ trống nếu không thêm"></label>
+          <input type="file" id="chiaChoTep" accept=".csv,.xlsx" hidden>
+          <button class="btn btn-ghost" id="btnChiaChoTep" type="button" data-i18n="chia_cho_chon_tep">Chọn tệp nhu cầu tham khảo…</button>
+          <span class="xuat-dem" id="chiaChoTenTep"></span>
+        </div>
+        <p class="hint-text" id="chiaChoHint" data-i18n="chia_cho_hint">Số chỗ chỉ là gợi ý; thầy cô tự quyết và nhập chỉ tiêu như thường lệ.</p>
         </div>
         <div class="save-feedback xuat-ket-qua" id="xuatFeedback"></div>
         <!-- UX1B-L5c fix1: giữ dòng đỏ hiện sẵn: tệp xuất MẶC ĐỊNH (sheet Điểm chuẩn, Dấu vết) có điểm và số bốc thăm -->
