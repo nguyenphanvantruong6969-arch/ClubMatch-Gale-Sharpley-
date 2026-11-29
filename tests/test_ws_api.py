@@ -69,7 +69,7 @@ def test_che_do_dung_duong_dan_csdl_tat_moi_ham_workspace(tmp_path):
 
 
 def test_che_do_mot_csdl_van_doc_ghi_cau_hinh_cua_chinh_csdl_do(tmp_path):
-    """Chạy kèm đường dẫn CSDL (không workspace): khung «Cách xếp» vẫn đọc/ghi cấu hình ngay trong CSDL đó."""
+    """Chạy kèm đường dẫn CSDL (không workspace): khung “Cách xếp” vẫn đọc/ghi cấu hình ngay trong CSDL đó."""
     api = PipelineAPI(str(tmp_path / "rieng.db"))
     r = api.get_workspace_config()
     assert r["ok"] and r["data"]["slug"] == "" and r["data"]["config"] == ch.MAC_DINH_TRUONG_HOC

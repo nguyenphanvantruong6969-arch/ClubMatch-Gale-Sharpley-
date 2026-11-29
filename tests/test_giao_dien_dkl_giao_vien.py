@@ -96,7 +96,7 @@ def test_2_phong_chi_hien_phong_trong_buoi_va_sua_clb(cong):
     pg.wait_for_selector("li:has-text('Cờ vua'):has-text('Chờ duyệt')")
     # sửa: đổi tên rồi lưu
     pg.get_by_role("button", name="Sửa Cờ vua").click()
-    pg.wait_for_selector("text=Sửa CLB «Cờ vua»")
+    pg.wait_for_selector("text=Sửa CLB “Cờ vua”")
     pg.get_by_role("button", name="Tiếp theo").click()
     pg.get_by_role("button", name="Tiếp theo").click()
     pg.fill("label:has-text('Tên CLB') input", "Cờ vua nâng cao")

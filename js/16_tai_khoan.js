@@ -98,9 +98,9 @@
     ten.o.focus();
   }
 
-  /* Sau khi vào được: kéo lại dữ liệu mà màn đăng nhập từng chặn. Thẻ Xếp CLB luôn nạp lại (số liệu thanh trên, «Việc
-     tiếp theo»); thẻ ĐANG MỞ cũng nạp lại, nếu không nó giữ nguyên bản rỗng của các lời gọi bị từ chối (vd. Quản lý: ô
-     chọn buổi / lớp / CLB và bảng trống). Trạng thái workspace cũng hỏi lại. Thông báo «Cần đăng nhập» cũ thì gỡ. */
+  /* Sau khi vào được: kéo lại dữ liệu mà màn đăng nhập từng chặn. Thẻ Xếp CLB luôn nạp lại (số liệu thanh trên, “Việc
+     tiếp theo”); thẻ ĐANG MỞ cũng nạp lại, nếu không nó giữ nguyên bản rỗng của các lời gọi bị từ chối (vd. Quản lý: ô
+     chọn buổi / lớp / CLB và bảng trống). Trạng thái workspace cũng hỏi lại. Thông báo “Cần đăng nhập” cũ thì gỡ. */
   function taiLaiGiaoDien() {
     document.querySelectorAll('#toastStack .toast[data-ma~="gt3_can_dang_nhap"]').forEach((x) => { if (x.goBo) x.goBo(); x.remove(); });
     if (typeof loadPipelineTab === "function") loadPipelineTab();

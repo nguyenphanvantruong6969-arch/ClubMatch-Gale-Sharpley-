@@ -92,7 +92,7 @@ def test_mo_cho_hoc_sinh_can_clb_tu_do_moi_buoi_d2(cd):
     pin = ok(api.dk_gv_tao_hang_loat(qt, "Cô An"))["da_tao"][0]
     t = ok(api.dk_dang_nhap("giao_vien", "Cô An", pin["pin"]))["token"]
     cid = ok(api.dk_clb_luu(t, _clb()))["clb_id"]
-    assert ma(api.dk_chuyen_giai_doan(qt, "hs_dang_ky")) == "dk_thieu_clb_tu_do"       # VG1-L4: chặn SỚM, ngay khi đi ngang «duyet»
+    assert ma(api.dk_chuyen_giai_doan(qt, "hs_dang_ky")) == "dk_thieu_clb_tu_do"       # VG1-L4: chặn SỚM, ngay khi đi ngang “duyet”
     pin2 = ok(api.dk_gv_tao_hang_loat(qt, "Thầy Bình"))["da_tao"][0]
     t2 = ok(api.dk_dang_nhap("giao_vien", "Thầy Bình", pin2["pin"]))["token"]            # mỗi giáo viên một CLB mỗi buổi
     td = ok(api.dk_clb_luu(t2, _clb(ten="Tự do", loai="Tự do", phong_id=2, chi_tieu=None)))["clb_id"]

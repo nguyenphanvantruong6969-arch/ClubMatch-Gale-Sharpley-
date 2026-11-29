@@ -1,5 +1,5 @@
-"""DK9-L2 (Playwright + Chromium): khối «Nạp từ Excel» ở thẻ Cài đặt của cổng đăng ký quản trị: tải tệp mẫu, chọn / thả tệp, xem trước
-(số hợp lệ / đã có / dòng lỗi kèm số dòng và lý do), nút «Nạp» duy nhất (vàng) chỉ bật khi có ≥ 1 dòng hợp lệ, phiếu PIN chỉ hiện một lần.
+"""DK9-L2 (Playwright + Chromium): khối “Nạp từ Excel” ở thẻ Cài đặt của cổng đăng ký quản trị: tải tệp mẫu, chọn / thả tệp, xem trước
+(số hợp lệ / đã có / dòng lỗi kèm số dòng và lý do), nút “Nạp” duy nhất (vàng) chỉ bật khi có ≥ 1 dòng hợp lệ, phiếu PIN chỉ hiện một lần.
 Một fixture trang dùng chung. Dữ liệu MÔ PHỎNG."""
 import base64
 import os
@@ -22,7 +22,7 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 @pytest.fixture()
 def cong(tmp_path):
-    """Trả hàm `vao(gd, rong=1200)`: dựng cổng tới giai đoạn `gd`, đăng nhập quản trị, mở thẻ «Cài đặt», trả trang."""
+    """Trả hàm `vao(gd, rong=1200)`: dựng cổng tới giai đoạn `gd`, đăng nhập quản trị, mở thẻ “Cài đặt”, trả trang."""
     if CHROMIUM is None:
         pytest.skip("khong tim thay Chromium")
     with sync_playwright() as pw:
@@ -109,7 +109,7 @@ def test_c_chon_tep_xem_truoc_roi_nap_hien_phieu_pin_mot_lan(cong):
     assert pg.locator("#dkPin h3").inner_text() == "Mã PIN vừa tạo (chỉ hiện lúc này)"
     thong = pg.locator("#dkThongBao").inner_text()
     assert "học sinh mới 3" in thong and "giáo viên mới 2" in thong and "phòng mới 2" in thong
-    slips = pg.locator("#dkPin .dk-phieu").all_text_contents()                              # phiếu nằm trong vùng in (ẩn tới khi bấm «Xem phiếu PIN»)
+    slips = pg.locator("#dkPin .dk-phieu").all_text_contents()                              # phiếu nằm trong vùng in (ẩn tới khi bấm “Xem phiếu PIN”)
     assert any("Đăng nhập: họ tên + PIN này." in s for s in slips) and any("Đăng nhập: mã học sinh + PIN này." in s for s in slips)
     pin = pg.locator("#dkPin .dk-phieu", has_text="Mã: H1").locator(".dk-phieu-pin b").text_content()
     assert ok(pg.api.dk_dang_nhap("hoc_sinh", "H1", pin))["token"]                          # PIN trên phiếu dùng được
@@ -127,7 +127,7 @@ def test_d_dong_loi_co_so_dong_va_ly_do_dong_hop_le_van_nap(cong):
     pg.wait_for_selector("#dkExcelTomTat")
     assert "Sẽ nạp 6 dòng hợp lệ, bỏ qua 15 dòng lỗi." == pg.locator("#dkExcelTomTat").inner_text()
     hs = pg.locator("details.dk-excel-loi[data-trang=hoc_sinh]")
-    assert "Trang «Học sinh»: 6 dòng lỗi (bị bỏ qua)" in hs.locator("summary").inner_text()
+    assert "Trang “Học sinh”: 6 dòng lỗi (bị bỏ qua)" in hs.locator("summary").inner_text()
     dong = {r.locator("td").nth(0).inner_text().strip(): r.locator("td").nth(1).inner_text().strip() for r in hs.locator("tbody tr").all()}
     assert dong["3"] == "Thiếu mã học sinh." and dong["6"] == "Mã học sinh trùng với một dòng phía trên." and dong["5"].startswith("Khối suy từ lớp")
     assert dong["8"] == "Họ tên hoặc tên dài quá 60 ký tự."
@@ -135,7 +135,7 @@ def test_d_dong_loi_co_so_dong_va_ly_do_dong_hop_le_van_nap(cong):
     pg.locator("#dkExcelNap").click()
     pg.wait_for_selector("#dkPin .dk-phieu", state="attached")
     assert "Bỏ qua 15 dòng lỗi." in pg.locator("#dkThongBao").inner_text()
-    assert pg.locator("#dkExcelKq").inner_text().startswith("Đã nạp") and pg.locator("details.dk-excel-loi").count() == 3          # bảng lỗi còn sau «Nạp»
+    assert pg.locator("#dkExcelKq").inner_text().startswith("Đã nạp") and pg.locator("details.dk-excel-loi").count() == 3          # bảng lỗi còn sau “Nạp”
     assert pg.locator("details.dk-excel-loi[data-trang=hoc_sinh] tbody tr").count() == 6
     assert sorted(x["ma"] for x in ok(pg.api.dk_hs_danh_sach(pg.qt))) == ["H1", "H7"]
 

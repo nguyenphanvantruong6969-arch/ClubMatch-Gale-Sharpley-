@@ -39,10 +39,10 @@
       c.ly_do_tu_choi ? h("span.dk-phu", {}, "Lý do từ chối: " + c.ly_do_tu_choi) : null),
       chip(TRANG_THAI[c.trang_thai], c.trang_thai === "duyet" ? "on" : c.trang_thai === "tu_choi" ? "off" : "wait"),
       mo && c.trang_thai !== "duyet" ? h("span.dk-thao-tac", {}, DK.nut("Sửa", () => DK.giaoVien(c), { "aria-label": "Sửa " + c.ten }),
-        DK.nut("Xoá", function () { DK.chay(this, async () => { if (window.confirm && !window.confirm("Xoá CLB «" + c.ten + "»? Không hoàn tác được.")) return { ok: true, data: {}, errors: [] }; const r = await DK.goi("dk_clb_xoa", T, c.clb_id); if (r.ok) DK.giaoVien(); return r; }); }, { "aria-label": "Xoá " + c.ten })) : null)));
-    /* DK8-L3 (v8): «CLB của tôi» kèm chip giai đoạn; danh sách là các thẻ; form nằm trong thẻ hẹp bên dưới. */
+        DK.nut("Xoá", function () { DK.chay(this, async () => { if (window.confirm && !window.confirm("Xoá CLB “" + c.ten + "”? Không hoàn tác được.")) return { ok: true, data: {}, errors: [] }; const r = await DK.goi("dk_clb_xoa", T, c.clb_id); if (r.ok) DK.giaoVien(); return r; }); }, { "aria-label": "Xoá " + c.ten })) : null)));
+    /* DK8-L3 (v8): “CLB của tôi” kèm chip giai đoạn; danh sách là các thẻ; form nằm trong thẻ hẹp bên dưới. */
     const phan = [DK.thanhDau("Giáo viên"), DK.khung(h("div.dk-hang-nut", {}, h("h1.dk-tieude.dk-gian", {}, "CLB của tôi"), DK.chipVai("gv")), ds.length ? danh : h("div.dk-rong", {}, "Chưa đăng ký CLB nào."),
-      mo ? h("p.dk-phu", {}, "Giáo viên chỉ chọn được phòng còn trống ở buổi của CLB, và không nhận quá sức chứa. Quên PIN: nhờ quản trị bấm «Đặt lại PIN».")
+      mo ? h("p.dk-phu", {}, "Giáo viên chỉ chọn được phòng còn trống ở buổi của CLB, và không nhận quá sức chứa. Quên PIN: nhờ quản trị bấm “Đặt lại PIN”.")
         : h("p.dk-phu", {}, "Giáo viên không đăng ký hay sửa CLB được nữa. Cần thay đổi thì liên hệ quản lý."))];
     if (!mo) phan.push(h("p.dk-phu", {}, "Đăng ký CLB hiện đã đóng."));
     else phan.push(DK.hep(await formClb(tt, sua || null)));
@@ -95,7 +95,7 @@
           : h("p.dk-ghichu", {}, "CLB " + d.loai + " không có bài kiểm tra. Muốn kiểm tra đầu vào thì chọn loại Tuyển chọn ở bước 1.")];
       const tomTat = [d.ten ? d.ten.trim() : "", d.loai, d.buoi, prRoom ? prRoom.ten : "", d.loai === "Tự do" ? "nhận mọi em" : "nhận " + (d.chi_tieu === undefined ? "" : d.chi_tieu),
         khoiChu(d.khoi_tu, d.khoi_den)].concat(d.loai === "Tuyển chọn" ? ["điểm sàn " + (d.diem_san === undefined ? "" : d.diem_san)] : []).filter(Boolean).join(" · ");
-      const b3 = [nhap("Tên CLB", "ten", { "data-hl": "ten", maxlength: "80" }), nhap("Mô tả CLB (học sinh đọc khi chọn)", "mo_ta"), nhap("Yêu cầu cơ bản (ghi «Không» nếu không có)", "yeu_cau"), h("p.dk-ghichu.dk-tom-tat", {}, tomTat)];
+      const b3 = [nhap("Tên CLB", "ten", { "data-hl": "ten", maxlength: "80" }), nhap("Mô tả CLB (học sinh đọc khi chọn)", "mo_ta"), nhap("Yêu cầu cơ bản (ghi “Không” nếu không có)", "yeu_cau"), h("p.dk-ghichu.dk-tom-tat", {}, tomTat)];
       const noi = [b1, b2, b3][buoc - 1];
       const nutTrai = buoc > 1 ? DK.nutNhe("← Quay lại", () => { buoc--; ve(); }) : null;
       const kiem = () => { const loi = kiemBuoc(buoc, d); DK.thongBao(loi, !!loi); return !loi; };
@@ -103,7 +103,7 @@
         if (!kiem()) return;
         DK.chay(this, async () => { const r = await DK.goi("dk_clb_luu", DK.S.token, Object.assign({}, d, { phong_id: +d.phong_id }), sua ? sua.clb_id : null);
           if (r.ok) DK.giaoVien(); return r; }); });
-      hop.replaceChildren(h("h2.dk-tieude", {}, (sua ? "Sửa CLB «" + sua.ten + "»" : "Đăng ký CLB mới") + " · Bước " + buoc + "/3 · " + TEN_BUOC[buoc - 1]),
+      hop.replaceChildren(h("h2.dk-tieude", {}, (sua ? "Sửa CLB “" + sua.ten + "”" : "Đăng ký CLB mới") + " · Bước " + buoc + "/3 · " + TEN_BUOC[buoc - 1]),
         thanhBuoc(TEN_BUOC, buoc - 1),
         h("form.dk-form", { novalidate: true, onsubmit: (e) => e.preventDefault() }, noi),
         h("div.dk-hang-nut", {}, nutTrai, sua ? DK.nutNhe("+ Đăng ký CLB mới", () => DK.giaoVien(), { id: "dkCLBMoi" }) : null, h("span.dk-gian"), nutPhai));

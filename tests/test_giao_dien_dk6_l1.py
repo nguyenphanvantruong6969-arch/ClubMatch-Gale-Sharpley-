@@ -1,5 +1,5 @@
-"""DK6-L1 (Playwright + Chromium): tự làm mới mở rộng sang «Danh sách» và «Việc bây giờ» ở giai đoạn Nhập điểm; Cài đặt / Thêm /
-Chuẩn bị / Xuất không bao giờ hỏi dấu vân tay; nhãn «Xếp ngoài nguyện vọng» có chú thích. Đồng hồ giả. Dữ liệu MÔ PHỎNG."""
+"""DK6-L1 (Playwright + Chromium): tự làm mới mở rộng sang “Danh sách” và “Việc bây giờ” ở giai đoạn Nhập điểm; Cài đặt / Thêm /
+Chuẩn bị / Xuất không bao giờ hỏi dấu vân tay; nhãn “Xếp ngoài nguyện vọng” có chú thích. Đồng hồ giả. Dữ liệu MÔ PHỎNG."""
 import os
 
 import pytest

@@ -1,5 +1,5 @@
-"""VG2-L1 (Truong, 2026-11-27): đăng nhập nhận tên / mã viết KHÔNG DẤU, khác hoa/thường, khác «font» (tổ hợp NFD, toàn khổ,
-ký tự ẩn, dấu cách cứng, bỏ dấu kiểu cũ «hoà»/«hòa»); PIN gõ số toàn khổ vẫn đúng. Khớp đúng dấu được ưu tiên; khi chỉ khớp
+"""VG2-L1 (Truong, 2026-11-27): đăng nhập nhận tên / mã viết KHÔNG DẤU, khác hoa/thường, khác “font” (tổ hợp NFD, toàn khổ,
+ký tự ẩn, dấu cách cứng, bỏ dấu kiểu cũ “hoà”/“hòa”); PIN gõ số toàn khổ vẫn đúng. Khớp đúng dấu được ưu tiên; khi chỉ khớp
 không dấu mà nhiều người trùng, PIN quyết định. Bộ đếm khoá dùng khoá không dấu (không né khoá bằng cách đổi dấu). Dữ liệu MÔ PHỎNG."""
 import unicodedata
 

@@ -139,12 +139,12 @@ def test_4_hoc_sinh_xep_nguyen_vong_va_huy_chuong(cong):
     hop = nv.get_by_role("button", name="Xuống").bounding_box()
     assert hop["width"] >= 44 and hop["height"] >= 44
     assert pg.locator(".dk-xep").locator("xpath=ancestor::section[1]").locator("h2 .dk-chip").count() == 1     # bộ đếm là chip
-    # có CLB Giới hạn trong nguyện vọng → có hộp «Đã đặt sẵn…»
+    # có CLB Giới hạn trong nguyện vọng → có hộp “Đã đặt sẵn…”
     pg.get_by_role("button", name="Tiếp: đặt huy chương").click()
     assert pg.get_by_text("Đã đặt sẵn theo thứ tự nguyện vọng").count() == 1
     pg.get_by_role("button", name="← Quay lại").click()
     pg.get_by_role("button", name="Bỏ").nth(1).click()                              # chỉ còn CLB Tự do
-    # VG2 bỏ hẳn bước huy chương khi không có CLB nào để đặt (hộp «Đã đặt sẵn…» cũng không còn chỗ hiện)
+    # VG2 bỏ hẳn bước huy chương khi không có CLB nào để đặt (hộp “Đã đặt sẵn…” cũng không còn chỗ hiện)
     assert pg.get_by_role("button", name="Tiếp: đặt huy chương").count() == 0
     assert pg.get_by_text("Đã đặt sẵn theo thứ tự nguyện vọng").count() == 0
     assert _tran_ngang(pg) <= 0
@@ -156,7 +156,7 @@ def test_5_xem_lai_gon_va_phan_mem_chinh_khong_doi(cong):
     pg.wait_for_selector("text=Xem lại và gửi")
     assert _tran_ngang(pg) <= 0
     cot = pg.locator("table.dk-bang th").first.bounding_box()["width"]
-    assert cot < pg.locator("table.dk-bang").bounding_box()["width"] * 0.3         # cột «Buổi» hẹp
+    assert cot < pg.locator("table.dk-bang").bounding_box()["width"] * 0.3         # cột “Buổi” hẹp
     assert not pg.loi, pg.loi
     pg.goto(pg.dia_chi.replace("dang_ky.html", "index.html"))
     pg.wait_for_selector(".nav-item")

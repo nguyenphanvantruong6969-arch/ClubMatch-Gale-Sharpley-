@@ -1,4 +1,4 @@
-"""DK6-L2 (Playwright + Chromium): đổi mật khẩu quản trị ở «Cài đặt» và «Danh sách» chia thẻ gấp theo khối (trạng thái mở giữ qua tự làm mới).
+"""DK6-L2 (Playwright + Chromium): đổi mật khẩu quản trị ở “Cài đặt” và “Danh sách” chia thẻ gấp theo khối (trạng thái mở giữ qua tự làm mới).
 Đồng hồ giả. Dữ liệu MÔ PHỎNG."""
 import os
 

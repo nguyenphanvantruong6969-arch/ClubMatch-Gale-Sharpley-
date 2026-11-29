@@ -79,7 +79,7 @@
   };
   const goDau = (nut) => { clearTimeout(nut.__dkPh); nut.classList.remove("is-luu", "is-xong", "is-loi"); nut.removeAttribute("aria-busy"); };
   const datDau = (nut, lop) => { goDau(nut); nut.classList.add(lop); nut.__dkPh = setTimeout(() => nut.classList.remove(lop), MS_DAU); };
-  function chuyenDau(d) {                                                  // d = nút vừa «xong»; trả true khi đã đặt dấu lên nút MỚI
+  function chuyenDau(d) {                                                  // d = nút vừa “xong”; trả true khi đã đặt dấu lên nút MỚI
     const app = document.getElementById("dkApp");
     let m = d.id ? app.querySelector("#" + CSS.escape(d.id)) : null;
     if (!m) { const ds = [...app.querySelectorAll("button.btn")].filter((b) => b.textContent.trim() === d.chu); if (ds.length === 1) m = ds[0]; }
@@ -114,7 +114,7 @@
   DK.capNhatHopLe = function (o) { const q = QUY_HL[o.getAttribute("data-hl")]; o.classList.toggle("is-hop-le", !!q && q(o.value)); };
   document.addEventListener("input", (e) => { const o = e.target; if (o && o.hasAttribute && o.hasAttribute("data-hl")) DK.capNhatHopLe(o); });
 
-  /* DK8-L1: tên giai đoạn dùng chung (thanh trên, thanh sáu bước, chip ở trang đầu) và «còn N phút/giờ/ngày». */
+  /* DK8-L1: tên giai đoạn dùng chung (thanh trên, thanh sáu bước, chip ở trang đầu) và “còn N phút/giờ/ngày”. */
   DK.TEN_GD = { chuan_bi: "Chuẩn bị", gv_dang_ky: "Giáo viên đăng ký", duyet: "Duyệt CLB", hs_dang_ky: "Học sinh đăng ký",
     nhap_diem: "Nhập điểm", xuat: "Xuất" };
   DK.THU_TU = Object.keys(DK.TEN_GD);
@@ -126,8 +126,8 @@
     return ph < 60 ? "còn " + ph + " phút" : ph < 2880 ? "còn " + Math.floor(ph / 60) + " giờ " + (ph % 60) + " phút" : "còn " + Math.floor(ph / 1440) + " ngày";
   };
 
-  /* DK8-L1: thanh trên dính (v8 `.top`): thương hiệu + chip «Giai đoạn k/6 · tên»; đã đăng nhập thì thêm vai trò, tên, lối về phần mềm
-     xếp (chỉ quản trị, DK4-L5) và «Đăng xuất». Nằm ngoài #dkApp để dính ở mép trên; DK.hien đặt nó vào #dkTop. */
+  /* DK8-L1: thanh trên dính (v8 `.top`): thương hiệu + chip “Giai đoạn k/6 · tên”; đã đăng nhập thì thêm vai trò, tên, lối về phần mềm
+     xếp (chỉ quản trị, DK4-L5) và “Đăng xuất”. Nằm ngoài #dkApp để dính ở mép trên; DK.hien đặt nó vào #dkTop. */
   DK.dauTren = function (vaiTro) {
     const tt = DK.S.tt, k = tt && tt.giai_doan ? DK.THU_TU.indexOf(tt.giai_doan) : -1;
     const quanTri = DK.S.vai === "quan_tri";       // VG3: màn quản trị đã có thanh sáu bước và tiêu đề giai đoạn nên thanh trên không nhắc lại
@@ -173,7 +173,7 @@
         DK.theVaiTro("Quản trị", "Phòng, danh sách, duyệt CLB, nhập điểm, xuất sổ", h("span.dk-chip", {}, "Cần mật khẩu"), "", () => DK.manDangNhap("quan_tri"))));
   };
 
-  /* DK8-L1: chip trạng thái của giai đoạn giáo viên / học sinh: «Chưa mở» · «Đang mở · còn N ngày» · «Đã đóng» (v8 `phaseChip`). */
+  /* DK8-L1: chip trạng thái của giai đoạn giáo viên / học sinh: “Chưa mở” · “Đang mở · còn N ngày” · “Đã đóng” (v8 `phaseChip`). */
   DK.chipVai = function (vai) {
     const tt = DK.S.tt || {}, i = DK.THU_TU.indexOf(tt.giai_doan), j = DK.THU_TU.indexOf(vai === "gv" ? "gv_dang_ky" : "hs_dang_ky");
     if (i === j) return h("span.dk-chip.on", {}, "Đang mở" + (tt.han_chot ? " · " + DK.conLai(tt.han_chot) : ""));
@@ -185,7 +185,7 @@
 
   DK.manKhoiTao = function () {
     const f = h("form.dk-form", { novalidate: true },
-      h("p.dk-phu", {}, "Mật khẩu và mã trường: ít nhất 4 ký tự. Mật khẩu không khôi phục được trong ứng dụng (quên thì chạy QUEN_MAT_KHAU.bat). Giáo viên dùng mã trường để tự tạo tài khoản. «Buổi» là các buổi sinh hoạt CLB trong tuần; «Khối» là dải khối lớp (ví dụ 6 đến 12)."),
+      h("p.dk-phu", {}, "Mật khẩu và mã trường: ít nhất 4 ký tự. Mật khẩu không khôi phục được trong ứng dụng (quên thì chạy QUEN_MAT_KHAU.bat). Giáo viên dùng mã trường để tự tạo tài khoản. “Buổi” là các buổi sinh hoạt CLB trong tuần; “Khối” là dải khối lớp (ví dụ 6 đến 12)."),
       DK.truong("Mật khẩu quản trị", "mk", { type: "password", autocomplete: "new-password", placeholder: "Ít nhất 4 ký tự" }),
       DK.truong("Mã trường (giáo viên dùng để tự đăng ký)", "ma", { placeholder: "Ví dụ: THPT-AN-LAC" }),
       DK.truong("Các buổi, cách nhau bằng dấu phẩy", "buoi", { value: "Thứ 2, Thứ 3, Thứ 4, Thứ 5, Thứ 6", placeholder: "Ví dụ: Thứ 2, Thứ 4" }),
@@ -215,7 +215,7 @@
     const tieuDe = { hoc_sinh: "Học sinh đăng nhập", giao_vien: "Giáo viên đăng nhập", quan_tri: "Quản trị đăng nhập" }[vai];
     const goiY = vai === "quan_tri" ? h("p.dk-phu#dkTuKhoa", {}, "Tự khoá sau " + DK.GIAY_NGHI_QUAN_TRI / 60 + " phút không thao tác.")
       : vai === "hoc_sinh" ? h("p.dk-phu", {}, "Không có tên trong danh sách hoặc quên PIN thì báo thầy cô quản lý. Máy tự thoát sau 60 giây không thao tác.") : null;
-    DK.hien(DK.hep(DK.veTrangDau(),       // v8: «← Về trang chọn vai trò» nằm TRÊN thẻ; nút vàng rộng hết thẻ; dòng gợi ý dưới nút
+    DK.hien(DK.hep(DK.veTrangDau(),       // v8: “← Về trang chọn vai trò” nằm TRÊN thẻ; nút vàng rộng hết thẻ; dòng gợi ý dưới nút
       DK.khung(h("div.dk-hang-nut", {}, h("h1.dk-tieude.dk-gian", {}, tieuDe), vai === "quan_tri" ? null : DK.chipVai(vai === "giao_vien" ? "gv" : "hs")),
         f, b, goiY, vai === "giao_vien" ? DK.nut("Đăng ký tài khoản giáo viên", () => DK.manGvDangKy()) : null)));
   };

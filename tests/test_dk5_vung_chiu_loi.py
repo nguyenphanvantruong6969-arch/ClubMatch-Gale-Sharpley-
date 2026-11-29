@@ -137,7 +137,7 @@ def test_l2e_hong_giua_giao_dich_ghi_ve_nguyen_trang(tmp_path, monkeypatch):
     assert _bang(api.db_path, "wharton_nhat_ky")[:len(wh_truoc)] == wh_truoc
     assert len(_bang(api.db_path, "run_history")) == 0
     assert _bang(api.db_path, "stb_lock") == khoa_truoc and khoa_truoc[0][1] == 0      # chưa khoá hạt giống
-    assert len(_bang(api.db_path, "dk_nhat_ky")) == nk_truoc + 1                       # đúng một dòng nhật ký «chot_that_bai»
+    assert len(_bang(api.db_path, "dk_nhat_ky")) == nk_truoc + 1                       # đúng một dòng nhật ký “chot_that_bai”
     assert ok(api.dk_trang_thai())["giai_doan"] == "nhap_diem"
     monkeypatch.undo()
     d = ok(api.dk_chot_va_xep(qt, 7))                                  # sau lỗi vẫn chạy lại được và hạt giống 7 dùng được

@@ -1,5 +1,5 @@
 """DK8 — chụp CẶP màn hình: bản mẫu v8 (`docs/phien/DK1_BAN_MAU_V8.html`, file://) và cổng thật (`dang_ky.html`).
-DỮ LIỆU MÔ PHỎNG (30 học sinh, 6 giáo viên, 10 CLB, 8 phòng, giống «Demo nhỏ» của v8), không phải khảo sát thật.
+DỮ LIỆU MÔ PHỎNG (30 học sinh, 6 giáo viên, 10 CLB, 8 phòng, giống “Demo nhỏ” của v8), không phải khảo sát thật.
 
     python du_lieu_test/chup_dk8.py <thư_mục_ra> [--chi v8|that] [--ten viec_2,landing]
 
@@ -118,7 +118,7 @@ def chup_v8(pw, ra):
 
 
 def _di_den_xem_lai(pg):
-    """Bấm «Tiếp…» (nút vàng) cho tới khi tới màn «Xem lại và gửi»; ở mỗi bước xếp thêm một CLB nếu còn nút «+ Thêm»."""
+    """Bấm “Tiếp…” (nút vàng) cho tới khi tới màn “Xem lại và gửi”; ở mỗi bước xếp thêm một CLB nếu còn nút “+ Thêm”."""
     for _ in range(30):
         if pg.get_by_role("heading", name="Xem lại và gửi").count():
             return
@@ -294,7 +294,7 @@ def chup_that(pw, ra):
     vao_qt(pg)
     chup(pg, "viec_4")
     pg.close()
-    for c in _ok(api.dk_diem_danh_sach(qt)):                  # điền nốt điểm còn thiếu để «Chốt và xếp» được
+    for c in _ok(api.dk_diem_danh_sach(qt)):                  # điền nốt điểm còn thiếu để “Chốt và xếp” được
         for x in c["hoc_sinh"]:
             if x["diem"] is None:
                 _ok(api.dk_diem_dat(qt, x["ma"], c["clb_id"], "7"))

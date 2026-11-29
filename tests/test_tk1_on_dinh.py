@@ -212,7 +212,7 @@ def test_be_rong_tab_khong_doi_khi_chon_va_khi_doi_ngon_ngu(mo_ux5a):  # noqa: F
 
 
 def test_thanh_viec_tiep_theo_cao_co_dinh_nut_noi_ro_viec(mo_ux5a):  # noqa: F811
-    """Phát hiện 5: dải trạng thái nhẹ, cao bằng nhau ở mọi thẻ và mọi ngôn ngữ; nút ghi «Xem <n> … chưa có …»."""
+    """Phát hiện 5: dải trạng thái nhẹ, cao bằng nhau ở mọi thẻ và mọi ngôn ngữ; nút ghi “Xem <n> … chưa có …”."""
     page, api, loi = mo_ux5a("quan_tri")
     page.wait_for_function("!document.getElementById('viecTiepTheo').hidden")
     cao = {}
@@ -249,7 +249,7 @@ def test_the_kpi_khong_con_vach_trai_mau(mo_ux5a):  # noqa: F811
 
 
 def test_nut_hoi_cung_dong_voi_nhan_chia_clb_theo_loai(mo_ux5a):  # noqa: F811
-    """Phát hiện 7: dấu «?» nằm cùng dòng với nhãn, không riêng một dòng dưới."""
+    """Phát hiện 7: dấu “?” nằm cùng dòng với nhãn, không riêng một dòng dưới."""
     page, api, loi = mo_ux5a("quan_tri", "admin")
     page.evaluate("document.getElementById('mt2ChiaLoai').hidden = false")
     y = page.evaluate("""() => { const a = document.querySelector('#mt2ChiaLoai .mt2-cong-tac-ten').getBoundingClientRect(),
@@ -262,7 +262,7 @@ def test_nut_hoi_cung_dong_voi_nhan_chia_clb_theo_loai(mo_ux5a):  # noqa: F811
 
 
 def test_nut_tai_khoan_thanh_ben_la_nut_phu_tinh_khong_khoi_trang(mo_ux5a):  # noqa: F811
-    """Phát hiện 9: «Tài khoản» không còn là khối trắng sáng nhất màn hình; vùng bấm vẫn ≥ 44 px."""
+    """Phát hiện 9: “Tài khoản” không còn là khối trắng sáng nhất màn hình; vùng bấm vẫn ≥ 44 px."""
     page, api, loi = mo_ux5a("quan_tri")
     st = page.evaluate("""() => { const b = document.querySelector('#tkThanhBen .btn'); if (!b) return null;
         const c = getComputedStyle(b); return { bg: c.backgroundColor, cao: b.getBoundingClientRect().height }; }""")
@@ -272,7 +272,7 @@ def test_nut_tai_khoan_thanh_ben_la_nut_phu_tinh_khong_khoi_trang(mo_ux5a):  # n
 
 
 def test_the_nhap_so_khong_du_dem_duoi_do_khung_rong(mo_ux5a):  # noqa: F811
-    """Phát hiện 7: khoảng trống từ nội dung cuối tới mép dưới thẻ «1. Nhập sổ» ≤ 32 px (khung rỗng không giữ khoảng cách)."""
+    """Phát hiện 7: khoảng trống từ nội dung cuối tới mép dưới thẻ “1. Nhập sổ” ≤ 32 px (khung rỗng không giữ khoảng cách)."""
     page, api, loi = mo_ux5a("quan_tri", "pipeline")
     gap = page.evaluate("""() => { const p = document.getElementById('panelNhap'), pb = p.getBoundingClientRect().bottom;
         const cuoi = Array.from(p.querySelectorAll('*')).filter(e => e.checkVisibility() && e.getBoundingClientRect().height > 0)
@@ -316,7 +316,7 @@ def _khoa_tieu_de_html():
 
 
 def test_tieu_de_tab_menu_la_danh_tu_khong_bat_dau_bang_xem():
-    """L3b: tiêu đề/tab/summary không bắt đầu bằng «Xem »/«View » (sau số bước); chữ thừa đã gọt."""
+    """L3b: tiêu đề/tab/summary không bắt đầu bằng “Xem ”/“View ” (sau số bước); chữ thừa đã gọt."""
     s = _chuoi_i18n()
     loi = []
     for lang, dong_tu in (("vi", ("Xem ",)), ("en", ("View ",))):
@@ -345,7 +345,7 @@ def test_nhan_tieu_de_da_gon_theo_bang_2b():
 
 
 def test_vung_xoa_du_lieu_goi_dung_ten_hau_qua_va_tran_an_sao_luu():
-    """L3c: «Làm lại từ đầu» → «Xoá dữ liệu» (tab + tiêu đề vùng); mô tả nói rõ có tự sao lưu; nút bỏ «toàn bộ»."""
+    """L3c: “Làm lại từ đầu” → “Xoá dữ liệu” (tab + tiêu đề vùng); mô tả nói rõ có tự sao lưu; nút bỏ “toàn bộ”."""
     s = _chuoi_i18n()
     mong = {
         "ql_tab_du_lieu": ("Xoá dữ liệu", "Delete data"),
@@ -384,7 +384,7 @@ def test_khong_tieu_de_h1_h2_nao_bat_dau_bang_dong_tu_thua():
 
 
 def test_chuoi_vi_khong_con_tu_file_va_nhan_6_3_da_doi():
-    """§6.4 quy tắc 3 («tệp», không «file») + bảng §6.3 (khoá giữ nguyên, chỉ đổi chữ)."""
+    """§6.4 quy tắc 3 (“tệp”, không “file”) + bảng §6.3 (khoá giữ nguyên, chỉ đổi chữ)."""
     s = _chuoi_i18n()
     co_file = [k for k, v in s["vi"].items() if re.search(r"\bfile\b", v, re.I)]
     assert not co_file, co_file
@@ -423,7 +423,7 @@ def test_man_phuc_hoi_khong_viet_hoa_nhan_manh_va_tach_goi_y_khoi_tieu_de():
 
 
 def test_thong_bao_loi_fa_noi_ro_sai_gi_khong_dung_khong_hop_le():
-    """§6.4 quy tắc 5: câu đã nói rõ sai gì thì bỏ «không hợp lệ» / «isn't valid» (mã lỗi giữ nguyên)."""
+    """§6.4 quy tắc 5: câu đã nói rõ sai gì thì bỏ “không hợp lệ” / “isn't valid” (mã lỗi giữ nguyên)."""
     from i18n_errors import MESSAGES
     for ma in ("fa_loai_sai", "fa_diem_san_sai", "fa_toi_thieu_sai", "fa_suc_chua_phong_sai", "so_nhap_fa_loai_sai"):
         assert "không hợp lệ" not in MESSAGES[ma]["vi"], ma

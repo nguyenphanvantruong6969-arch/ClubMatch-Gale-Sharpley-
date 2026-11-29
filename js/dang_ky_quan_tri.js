@@ -1,5 +1,5 @@
 /* js/dang_ky_quan_tri.js — DK3-L3: màn quản trị. Bốn thẻ: "Việc bây giờ" · "Danh sách" · "Cài đặt" · "Thêm ▾" (D36).
-   Thẻ đầu chỉ hiện việc của giai đoạn hiện tại và đúng MỘT nút vàng. DK8-L2: thanh thẻ nằm TRÊN; «Việc bây giờ» = một thẻ giai đoạn
+   Thẻ đầu chỉ hiện việc của giai đoạn hiện tại và đúng MỘT nút vàng. DK8-L2: thanh thẻ nằm TRÊN; “Việc bây giờ” = một thẻ giai đoạn
    (thanh sáu bước + tiêu đề + giải thích + dòng đếm + hạn chót) rồi các thẻ nội dung, như bản mẫu v8. */
 (function (global) {
   "use strict";
@@ -13,7 +13,7 @@
     return h("li", n < c ? { class: "xong" } : n === c ? { class: "cur", "aria-current": "step" } : {}, h("span.dk-gd-so", {}, n < c ? "✓" : String(n + 1)), h("span.dk-gd-ten", {}, TEN_GD[k]));
   }));
   const conLai = DK.conLai;
-  const hanDep = (han) => { const m = String(han).match(/^\d{4}-(\d\d)-(\d\d)[T ](\d\d:\d\d)/); return m ? m[2] + "/" + m[1] + " " + m[3] : String(han).replace("T", " "); };   // v8: «28/11 03:53»
+  const hanDep = (han) => { const m = String(han).match(/^\d{4}-(\d\d)-(\d\d)[T ](\d\d:\d\d)/); return m ? m[2] + "/" + m[1] + " " + m[3] : String(han).replace("T", " "); };   // v8: “28/11 03:53”
   const hanChu = (tt) => tt.han_chot ? h("p.dk-han#dkHan", {}, "Hạn chót ", h("b.dk-so", {}, hanDep(tt.han_chot)), " · " + conLai(tt.han_chot) + ". Đến hạn tự đóng.")
     : h("p.dk-han#dkHan", {}, "Chưa đặt hạn chót. Quản trị đóng đăng ký bằng nút bên dưới.");
 
@@ -27,13 +27,13 @@
     const noiDung = h("div.dk-noidung");
     const the3 = [["viec", "Việc bây giờ"], ["ds", "Danh sách"], ["cai", "Cài đặt"], ["them", "Thêm"]];
     const thanh = h("nav.dk-the", { role: "tablist" }, the3.map(([k, t]) =>
-      h("button.dk-the-nut", { type: "button", role: "tab", "aria-selected": String(k === the), onclick: () => { the = k; DK.quanTri(); } }, t, k === "them" ? h("span.dk-mui", { "aria-hidden": "true" }) : null)));   // DK8-L6: mũi tên vẽ bằng CSS, tên truy cập vẫn là «Thêm»
+      h("button.dk-the-nut", { type: "button", role: "tab", "aria-selected": String(k === the), onclick: () => { the = k; DK.quanTri(); } }, t, k === "them" ? h("span.dk-mui", { "aria-hidden": "true" }) : null)));   // DK8-L6: mũi tên vẽ bằng CSS, tên truy cập vẫn là “Thêm”
     const nd = await thanTheo[the]();                  // DK8-L5: dựng xong nội dung rồi mới hiện cả màn MỘT lần (trước đây khung rỗng hiện trước: thanh sáu bước, nút, dấu ✓ chưa có lúc đầu)
     if (DK.S.vai !== "quan_tri") return;
     noiDung.replaceChildren(nd);
     DK.hien(DK.thanhDau("Quản trị · " + TEN_GD[tt.giai_doan]), thanh, noiDung);
-    /* DKL-M + DK6-L1: tự cập nhật ở thẻ «Việc bây giờ» và «Danh sách» của bốn giai đoạn có người khác đang thay đổi dữ liệu
-       (giáo viên đăng ký, duyệt, học sinh đăng ký, nhập điểm). KHÔNG tự làm mới: «Cài đặt», «Thêm», giai đoạn Chuẩn bị và Xuất
+    /* DKL-M + DK6-L1: tự cập nhật ở thẻ “Việc bây giờ” và “Danh sách” của bốn giai đoạn có người khác đang thay đổi dữ liệu
+       (giáo viên đăng ký, duyệt, học sinh đăng ký, nhập điểm). KHÔNG tự làm mới: “Cài đặt”, “Thêm”, giai đoạn Chuẩn bị và Xuất
        (chỉ quản trị đổi chúng; vẽ lại thêm rủi ro mà không thêm giá trị). Mỗi lần vẽ, `tuLamMoi(false)` ở đầu hàm đã tắt vòng cũ. */
     if (DK.S.vai === "quan_tri" && (the === "viec" || the === "ds") && ["gv_dang_ky", "duyet", "hs_dang_ky", "nhap_diem"].includes(tt.giai_doan)) DK.QT2.tuLamMoi(true);
   };
@@ -50,9 +50,9 @@
       const r = await DK.goi("dk_dat_han", DK.S.token, gd, han.querySelector("input").value || null); if (r.ok) DK.quanTri(); return r; }); });
     return h("details.dk-chon-han", {}, h("summary", {}, "Chọn hạn chót khác"), h("div.dk-hang-nut", {}, han, nut));
   }
-  /* DK8-L2: dòng hạn chót của thẻ giai đoạn: chữ bên trái, «Gia hạn +1 giờ / +1 ngày» và «Đóng ngay» bên phải (v8 `waitFrame`). */
+  /* DK8-L2: dòng hạn chót của thẻ giai đoạn: chữ bên trái, “Gia hạn +1 giờ / +1 ngày” và “Đóng ngay” bên phải (v8 `waitFrame`). */
   const hangHan = (tt, gd, khoa) => h("div.dk-hang-han", {}, hanChu(tt), h("span.dk-gian"), DK.QT2.giaHan(gd, tt.han_chot, khoa));
-  /* Thẻ giai đoạn (v8: tab «Việc bây giờ» = MỘT thẻ nổi) và thẻ nội dung (`DK.theCon`). */
+  /* Thẻ giai đoạn (v8: tab “Việc bây giờ” = MỘT thẻ nổi) và thẻ nội dung (`DK.theCon`). */
   const theGd = (gd, tieuDe, mucDich, demChu, ...con) => h("section.dk-khung.dk-gd-the", {}, thanhGd(gd),
     h("div.dk-gd-dau", {}, h("h2", {}, tieuDe), h("p.dk-phu", {}, mucDich), demChu ? h("p.dk-dem", {}, demChu) : null), ...con);
   const o = (ten, chu, thuoc) => DK.truong(chu, ten, thuoc);
@@ -162,20 +162,20 @@
     if (ch) ch.replaceChildren(DK.QT2.phieuPin(ds, tieuDe, vai));
   }
 
-  const moDs = new Map();      // DK6-L2: trạng thái mở/đóng các thẻ gấp của «Danh sách»
+  const moDs = new Map();      // DK6-L2: trạng thái mở/đóng các thẻ gấp của “Danh sách”
   async function danhSach() {
     const T = DK.S.token;
     const [ph, gv, hs] = (await Promise.all([DK.goi("dk_phong_danh_sach", T), DK.goi("dk_gv_danh_sach", T), DK.goi("dk_hs_danh_sach", T)])).map((r) => r.data || []);
     const datLai = (ham, id, ten) => DK.nutNhe("Đặt lại PIN", function () { DK.chay(this, async () => {
       const r = await DK.goi(ham, T, id); if (r.ok) DK.thongBao("PIN mới của " + ten + ": " + r.data.pin); return r; }); }, { "aria-label": "Đặt lại PIN — " + ten });
     const xoaGv = (x) => DK.nutNhe("Xoá", function () { DK.chay(this, async () => {
-      if (window.confirm && !window.confirm("Xoá tài khoản giáo viên «" + x.ten + "»? Không hoàn tác được.")) return { ok: true, data: {}, errors: [] };
+      if (window.confirm && !window.confirm("Xoá tài khoản giáo viên “" + x.ten + "”? Không hoàn tác được.")) return { ok: true, data: {}, errors: [] };
       const r = await DK.goi("dk_gv_xoa", T, x.gv_id); if (r.ok) DK.quanTri(); return r; }); }, { "aria-label": "Xoá giáo viên " + x.ten });
     const moKhoa = (vai, ten) => DK.nutNhe("Mở khoá", function () { DK.chay(this, async () => {
       const r = await DK.goi("dk_mo_khoa", T, vai, ten); if (r.ok) { DK.thongBao("Đã mở khoá cho " + ten); DK.quanTri(); } return r; }); });
     const thaoTac = (x, nut, vai, ten) => x.bi_khoa ? h("span.dk-thao-tac", {}, nut, h("span.dk-phu", {}, " Đang khoá "), moKhoa(vai, ten)) : nut;
     const khoa = ["hs_dang_ky", "nhap_diem", "xuat"].includes((DK.S.tt || {}).giai_doan);
-    /* DK6-L2: mỗi khối một `<details>` (tiêu đề «Khối 10 · 268 HS · 240 đã nộp»). Trạng thái mở/đóng của MỌI thẻ gấp được giữ trong `moDs`
+    /* DK6-L2: mỗi khối một `<details>` (tiêu đề “Khối 10 · 268 HS · 240 đã nộp”). Trạng thái mở/đóng của MỌI thẻ gấp được giữ trong `moDs`
        (khoá → true/false) nên vẫn còn sau khi tự làm mới (DK6-L1) hoặc bấm nút vẽ lại. */
     const ct = (khoa, macDinh, tieuDe, ...nd) => {
       const d = h("details", { open: moDs.has(khoa) ? moDs.get(khoa) : macDinh }, h("summary", {}, tieuDe), ...nd);
@@ -194,8 +194,8 @@
         h("p.dk-dem", {}, ph.length + " phòng · " + gv.length + " giáo viên · " + hs.length + " học sinh · " + hs.filter((x) => x.da_nop).length + " đã gửi nguyện vọng")),
       khoa ? h("p.dk-phu#dkKhoaDs", {}, "Học sinh đã bắt đầu đăng ký nên không thêm hay thay danh sách được nữa.") : null,
       ct("phong", true, "Phòng (" + ph.length + ")", ph.length ? bang(["Phòng", "Sức chứa"], ph.map((x) => [x.ten, x.suc_chua])) : trong("Chưa có phòng nào.", "Thêm phòng", khoa)),
-      ct("gv", gv.length <= 60, "Giáo viên (" + gv.length + ")", !gv.length ? trong("Chưa có giáo viên nào. Giáo viên tự đăng ký bằng mã trường; quản trị cũng có thể tạo hộ ở giai đoạn «Giáo viên đăng ký».", "Mở «Việc bây giờ»", false) : bang(["Tên", "Cách tạo", ""], gv.map((x) => [x.ten, x.cach_tao === "quan_tri" ? "Quản trị tạo" : "Tự đăng ký", h("span.dk-thao-tac", {}, thaoTac(x, datLai("dk_gv_dat_lai_pin", x.gv_id, x.ten), "giao_vien", x.ten), khoa ? null : xoaGv(x))]))),
-      ct("hs", false, "Học sinh (" + hs.length + ")", ...(nhomHs.length ? nhomHs : [trong("Chưa có học sinh nào. Dán danh sách (mã, họ tên, lớp) ở bước «Chuẩn bị».", "Thêm học sinh", khoa)]))));
+      ct("gv", gv.length <= 60, "Giáo viên (" + gv.length + ")", !gv.length ? trong("Chưa có giáo viên nào. Giáo viên tự đăng ký bằng mã trường; quản trị cũng có thể tạo hộ ở giai đoạn “Giáo viên đăng ký”.", "Mở “Việc bây giờ”", false) : bang(["Tên", "Cách tạo", ""], gv.map((x) => [x.ten, x.cach_tao === "quan_tri" ? "Quản trị tạo" : "Tự đăng ký", h("span.dk-thao-tac", {}, thaoTac(x, datLai("dk_gv_dat_lai_pin", x.gv_id, x.ten), "giao_vien", x.ten), khoa ? null : xoaGv(x))]))),
+      ct("hs", false, "Học sinh (" + hs.length + ")", ...(nhomHs.length ? nhomHs : [trong("Chưa có học sinh nào. Dán danh sách (mã, họ tên, lớp) ở bước “Chuẩn bị”.", "Thêm học sinh", khoa)]))));
   }
 
   async function them(tt) {

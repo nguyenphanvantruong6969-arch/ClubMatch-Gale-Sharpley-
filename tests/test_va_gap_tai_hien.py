@@ -36,7 +36,7 @@ def _clb(**kw):
 # ---- 1/2. Cổng đăng nhập kiểm sai ------------------------------------------------------------------
 def test_gv_dang_nhap_ten_go_kieu_to_hop_nfd(cd):
     """Tên được lưu ở dạng NFC (lúc tạo) nhưng lúc đăng nhập KHÔNG chuẩn hoá NFC: gõ/dán tên tiếng Việt dạng NFD
-    (macOS, một số bộ gõ) bị báo «sai» dù đúng tên và đúng PIN."""
+    (macOS, một số bộ gõ) bị báo “sai” dù đúng tên và đúng PIN."""
     api, qt = cd
     pin = ok(api.dk_gv_tao_hang_loat(qt, "Nguyễn Văn Ân"))["da_tao"][0]["pin"]
     nfd = unicodedata.normalize("NFD", "Nguyễn Văn Ân")
@@ -45,7 +45,7 @@ def test_gv_dang_nhap_ten_go_kieu_to_hop_nfd(cd):
 
 
 def test_hs_dang_nhap_ma_khong_phan_biet_hoa_thuong_va_pin_co_khoang_trang(cd):
-    """Mã học sinh `H9` gõ `h9` bị từ chối; PIN gõ thừa dấu cách (« 1234») cũng bị từ chối. Cả hai là lỗi gõ thường gặp ở kiosk."""
+    """Mã học sinh `H9` gõ `h9` bị từ chối; PIN gõ thừa dấu cách (“ 1234”) cũng bị từ chối. Cả hai là lỗi gõ thường gặp ở kiosk."""
     api, qt = cd
     pin = ok(api.dk_hs_nap_danh_sach(qt, "H9\tAn\t10A1"))["pin"][0]["pin"]
     assert ok(api.dk_dang_nhap("hoc_sinh", "H9", pin))["id"] == "H9"
@@ -55,7 +55,7 @@ def test_hs_dang_nhap_ma_khong_phan_biet_hoa_thuong_va_pin_co_khoang_trang(cd):
 
 def test_dang_nhap_pin_khong_phai_bon_chu_so_bi_tu_choi_truoc_khi_bam(cd):
     """PIN phải đúng 4 chữ số; PIN sai dạng (chữ, rỗng, quá dài) phải bị chặn bằng mã riêng,
-    không được tính là «một lần sai» đẩy tài khoản thật tới khoá (DoS: ai cũng khoá được tài khoản người khác)."""
+    không được tính là “một lần sai” đẩy tài khoản thật tới khoá (DoS: ai cũng khoá được tài khoản người khác)."""
     api, qt = cd
     ten = ok(api.dk_gv_tao_hang_loat(qt, "Cô An"))["da_tao"][0]
     for _ in range(5):                                   # người lạ gõ sai 5 lần vào tên của cô An
@@ -63,7 +63,7 @@ def test_dang_nhap_pin_khong_phai_bon_chu_so_bi_tu_choi_truoc_khi_bam(cd):
     assert ok(api.dk_dang_nhap("giao_vien", "Cô An", ten["pin"]))["ten"] == "Cô An"
 
 
-# ---- 3. Mã PIN học sinh / giáo viên (VG1-L2, D2: PIN chỉ lưu băm nên «xuất» = ĐẶT LẠI + xuất .xlsx) -------------------
+# ---- 3. Mã PIN học sinh / giáo viên (VG1-L2, D2: PIN chỉ lưu băm nên “xuất” = ĐẶT LẠI + xuất .xlsx) -------------------
 def _doc_xlsx(d):
     import base64
     import io
@@ -144,15 +144,15 @@ def _hai_clb_khong_tu_do(api, qt):
 
 
 def test_chan_truoc_khi_vao_giai_doan_duyet_khi_buoi_thieu_clb_tu_do(cd):
-    """HIỆN TẠI: 2 CLB «Giới hạn» ở T2, không CLB Tự do: chuyển sang «duyet», duyệt cả hai đều thành công, tới lúc «mở cho
-    học sinh» mới báo `dk_thieu_clb_tu_do`. Cần (ràng buộc BẬT, mặc định): chặn NGAY khi chuyển sang «duyet»."""
+    """HIỆN TẠI: 2 CLB “Giới hạn” ở T2, không CLB Tự do: chuyển sang “duyet”, duyệt cả hai đều thành công, tới lúc “mở cho
+    học sinh” mới báo `dk_thieu_clb_tu_do`. Cần (ràng buộc BẬT, mặc định): chặn NGAY khi chuyển sang “duyet”."""
     api, qt = cd
     _hai_clb_khong_tu_do(api, qt)
     assert ma(api.dk_chuyen_giai_doan(qt, "duyet")) == "dk_thieu_clb_tu_do"
 
 
 def test_rang_buoc_clb_tu_do_co_the_tat(cd):
-    """Yêu cầu «không ràng buộc phải có CLB Tự do»: cài đặt `bat_buoc_tu_do=False` (mặc định True = hành vi cũ); khi tắt,
+    """Yêu cầu “không ràng buộc phải có CLB Tự do”: cài đặt `bat_buoc_tu_do=False` (mặc định True = hành vi cũ); khi tắt,
     duyệt và mở cho học sinh không bị chặn. Hiện không có cài đặt nào (cứng trong `_dk_kiem_dieu_kien_mo_hs`)."""
     api, qt = cd
     a, b = _hai_clb_khong_tu_do(api, qt)
@@ -192,7 +192,7 @@ def _sql(api, q, *a):
 
 
 def test_lui_co_nguyen_vong_can_xac_nhan_va_tu_choi_clb_da_chon_don_nguyen_vong(cd):
-    """Lùi từ «hs_dang_ky» về «duyet» đã có nguyện vọng: cần `xac_nhan`. Từ chối CLB đã có em chọn: cần `xac_nhan`, rồi CHỈ nguyện vọng
+    """Lùi từ “hs_dang_ky” về “duyet” đã có nguyện vọng: cần `xac_nhan`. Từ chối CLB đã có em chọn: cần `xac_nhan`, rồi CHỈ nguyện vọng
     của CLB đó bị gỡ, `hang` đánh lại liền nhau, `nop_luc` giữ, nhật ký ghi số lượng."""
     api, qt = cd
     tu_do, gh, tok, _ = _den_hs_dang_ky(api, qt)
@@ -226,7 +226,7 @@ def test_lui_nhieu_buoc_xoa_han_chot_va_khong_tu_dong_dong_lai(cd):
 
 
 def test_nhay_tien_phai_qua_cong_cua_moi_ranh_gioi(cd):
-    """Nhảy thẳng gv_dang_ky -> nhap_diem / xuat khi còn CLB chờ duyệt: phải bị cổng «mở cho học sinh» chặn (trước đây lọt)."""
+    """Nhảy thẳng gv_dang_ky -> nhap_diem / xuat khi còn CLB chờ duyệt: phải bị cổng “mở cho học sinh” chặn (trước đây lọt)."""
     api, qt = cd
     pin = ok(api.dk_gv_tao_hang_loat(qt, "Cô An"))["da_tao"][0]["pin"]
     t = ok(api.dk_dang_nhap("giao_vien", "Cô An", pin))["token"]
@@ -237,7 +237,7 @@ def test_nhay_tien_phai_qua_cong_cua_moi_ranh_gioi(cd):
 
 
 def test_hs_bi_go_khoi_danh_sach_phien_cu_khong_luu_duoc_nguyen_vong(cd):
-    """Kiểm tra toàn diện #3: «thay» danh sách rồi mở lại: phiên cũ của em không còn giá trị, không ghi nguyện vọng cho em không còn."""
+    """Kiểm tra toàn diện #3: “thay” danh sách rồi mở lại: phiên cũ của em không còn giá trị, không ghi nguyện vọng cho em không còn."""
     api, qt = cd
     tu_do, gh, tok, _ = _den_hs_dang_ky(api, qt)
     ok(api.dk_chuyen_giai_doan(qt, "duyet"))
@@ -247,10 +247,10 @@ def test_hs_bi_go_khoi_danh_sach_phien_cu_khong_luu_duoc_nguyen_vong(cd):
     assert _sql(api, "SELECT COUNT(*) FROM dk_nguyen_vong")[0][0] == 0
 
 
-# ---- 7. Số «giáo viên» ở thẻ vai trò -----------------------------------------------------------------
+# ---- 7. Số “giáo viên” ở thẻ vai trò -----------------------------------------------------------------
 def test_so_gv_o_cong_chi_dem_giao_vien_da_co_tai_khoan_dung_duoc(cd):
-    """Thẻ ghi «N giáo viên đã đăng ký tài khoản» nhưng `so_gv = COUNT(*) dk_giao_vien`: quản trị tạo hộ 3 giáo viên
-    (chưa ai đăng nhập, chưa ai mở CLB) thì cổng đã hiện «3 giáo viên đã đăng ký». Học sinh thì đếm «đã gửi» (nop_luc).
+    """Thẻ ghi “N giáo viên đã đăng ký tài khoản” nhưng `so_gv = COUNT(*) dk_giao_vien`: quản trị tạo hộ 3 giáo viên
+    (chưa ai đăng nhập, chưa ai mở CLB) thì cổng đã hiện “3 giáo viên đã đăng ký”. Học sinh thì đếm “đã gửi” (nop_luc).
     Cần đếm đối xứng: giáo viên đã THỰC SỰ đăng ký/đăng nhập (hoặc đã gửi CLB). GIẢ THIẾT — cần Truong xác nhận định nghĩa."""
     api, qt = cd
     ok(api.dk_gv_tao_hang_loat(qt, "Cô An\nThầy Bình\nCô Chi"))

@@ -214,7 +214,7 @@ def _ghi_csv(path: str, header, cac_dong) -> None:
     """Ghi mot tep CSV cho nguoi dung mo bang Excel.
 
     encoding="utf-8-sig" = UTF-8 CÓ BOM. Không có BOM thì Excel đọc tên
-    tiếng Việt thành "Nguyá»…n VÄƒn An". `header` rỗng thì không ghi dòng
+    tiếng Việt thành "Nguyá”…n VÄƒn An". `header` rỗng thì không ghi dòng
     tiêu đề (tệp tự chia phần, như tệp tổng hợp).
     """
     with open(path, "w", newline="", encoding="utf-8-sig") as f:

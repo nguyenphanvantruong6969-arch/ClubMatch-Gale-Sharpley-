@@ -153,7 +153,7 @@ def test_nhat_ky_thao_tac_hien_trong_hop_tai_khoan_cua_quan_tri(trang):
 
 def test_dang_nhap_xong_nap_lai_the_dang_mo_workspace_va_bo_thong_bao_cu(trang):
     """Thẻ đang mở sau lớp phủ đăng nhập (Quản lý) phải được nạp lại sau khi đăng nhập, không chỉ thẻ Xếp CLB;
-    trạng thái workspace hỏi lại; thông báo «Cần đăng nhập» của các lời gọi trước khi đăng nhập được gỡ."""
+    trạng thái workspace hỏi lại; thông báo “Cần đăng nhập” của các lời gọi trước khi đăng nhập được gỡ."""
     import base64
     page, api, url, loi = trang
     api.tao_tai_khoan("quantri", MK, "quan_tri")
@@ -180,7 +180,7 @@ def test_dang_nhap_xong_nap_lai_the_dang_mo_workspace_va_bo_thong_bao_cu(trang):
 
 
 def _hai_workspace_ban_sao_trong_moi_hon(tmp_path):
-    """Hai workspace: «Trường học» có dữ liệu; «Bản sao trống» (nhân bản kèm tài khoản, rồi xoá dữ liệu) SỬA GẦN NHẤT.
+    """Hai workspace: “Trường học” có dữ liệu; “Bản sao trống” (nhân bản kèm tài khoản, rồi xoá dữ liệu) SỬA GẦN NHẤT.
     Trả (slug_a, api) với api dựng đúng như main.khoi_dong_workspace (CSDL sửa gần nhất, da_chon=False)."""
     import base64
     import time
@@ -233,7 +233,7 @@ def _mo_trang_dang_nhap(pw, api, ten, mk):
 
 def test_nhieu_workspace_dang_nhap_xong_hien_man_chon_khong_lam_viec_nham_workspace_trong(tmp_path):
     """Lỗi khẩn (Truong, 26/11, ảnh): workspace SỬA GẦN NHẤT có tài khoản nhưng trống. Trước: get_workspace_state bị
-    từ chối lúc chưa đăng nhập -> màn chọn không bao giờ hiện, tên workspace không hiện -> «Chưa có dữ liệu» trong
+    từ chối lúc chưa đăng nhập -> màn chọn không bao giờ hiện, tên workspace không hiện -> “Chưa có dữ liệu” trong
     workspace sai. Nay: đăng nhập xong màn chọn hiện; chọn workspace có dữ liệu -> đăng nhập lại (tài khoản theo từng
     workspace) -> thấy đủ dữ liệu."""
     if CHROMIUM is None:

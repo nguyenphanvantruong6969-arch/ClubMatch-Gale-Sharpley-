@@ -1379,7 +1379,7 @@
       /* === SG-B: add below === */
       ws_tn_wharton: "Dùng điểm quyết tâm",
       ws_tn_wharton_goi_y: "Tắt nếu học sinh không tự chia điểm quyết tâm cho các nguyện vọng; khi đó kết quả xếp chỉ dựa trên điểm thi và bốc thăm.",
-      wh_goi_y_tat: "Nếu sổ dùng cột Huy chương, hãy bật chế độ huy chương ở Cài đặt; nếu không dùng điểm quyết tâm, hãy chọn «Chỉ xếp thứ tự». Rồi chạy lại.",
+      wh_goi_y_tat: "Nếu sổ dùng cột Huy chương, hãy bật chế độ huy chương ở Cài đặt; nếu không dùng điểm quyết tâm, hãy chọn “Chỉ xếp thứ tự”. Rồi chạy lại.",
       wh_mo_tinh_nang: "Mở Cài đặt",
       ws_tn_wharton_can_fa: "Không gian làm việc đang xếp theo loại CLB và huy chương, cách này cần điểm quyết tâm nên không tắt được.",
       cb_cot_gio: "Giờ",

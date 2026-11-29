@@ -102,7 +102,7 @@ def test_con_hoc_sinh_chua_co_cho_nut_xu_ly_mo_bang_va_cuon(mo, api, monkeypatch
     page, loi = mo()
     _trang_thai(page, "xu_ly")
     nut = page.locator("#viecTiepTheoNut")
-    assert nut.inner_text().startswith("Xem 3 ")                     # TK1-L3: nút nói rõ việc «Xem <n> … chưa có …» (trước: «Xử lý»)
+    assert nut.inner_text().startswith("Xem 3 ")                     # TK1-L3: nút nói rõ việc “Xem <n> … chưa có …” (trước: “Xử lý”)
     nut.click()
     page.wait_for_selector("#view-others.is-active")
     page.wait_for_selector("#chuaCoChoPanelBody", state="visible")
@@ -190,7 +190,7 @@ def test_so_that_con_hoc_sinh_chua_co_cho_van_tai_ket_qua_bon_lan_bam(mo, api):
     assert page.locator("#viecTiepTheoNut2").is_hidden()
     page.locator("#viecTiepTheoNut").click()                         # 3
     _trang_thai(page, "xu_ly")                                       # seed mặc định: còn em chưa có CLB
-    assert page.locator("#viecTiepTheoNut").inner_text().startswith("Xem ")      # TK1-L3: trước là «Xử lý»
+    assert page.locator("#viecTiepTheoNut").inner_text().startswith("Xem ")      # TK1-L3: trước là “Xử lý”
     assert page.locator("#viecTiepTheoNut2").is_visible()
     assert "btn-canh-bao" in page.locator("#viecTiepTheoNut").get_attribute("class")
     assert "btn-primary" not in page.locator("#viecTiepTheoNut2").get_attribute("class")

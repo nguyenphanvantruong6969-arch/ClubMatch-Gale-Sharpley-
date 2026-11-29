@@ -4,8 +4,8 @@ Mô-đun này chỉ ĐỌC tệp, soát từng dòng rồi gọi lại đúng ba
 `dk_phong_luu`); mọi luật của từng danh sách (giai đoạn, PIN giữ nguyên, trùng tên bỏ qua) là luật của các hàm ấy, KHÔNG thêm luật mới.
 Cổng tự kiểm quyền bằng phiên riêng (như mọi hàm `dk_*`): chỉ quản trị gọi được. Xem trước (`dk_excel_xem_truoc`) không ghi gì.
 
-Tệp: chỉ .xlsx, ≤ 5 MB, ≤ 5 000 dòng dữ liệu mỗi trang tính, hàng 1 là tiêu đề. Trang tính «Học sinh» (Mã HS | Họ tên | Lớp), «Giáo viên»
-(Họ tên), «Phòng» (Tên phòng | Sức chứa); khối suy từ lớp như ô dán (10A1 -> 10). Thiếu trang tính = danh sách ấy không nạp; không có
+Tệp: chỉ .xlsx, ≤ 5 MB, ≤ 5 000 dòng dữ liệu mỗi trang tính, hàng 1 là tiêu đề. Trang tính “Học sinh” (Mã HS | Họ tên | Lớp), “Giáo viên”
+(Họ tên), “Phòng” (Tên phòng | Sức chứa); khối suy từ lớp như ô dán (10A1 -> 10). Thiếu trang tính = danh sách ấy không nạp; không có
 trang nào = lỗi. Mọi dữ liệu mẫu là DỮ LIỆU GIẢ LẬP.
 """
 
@@ -199,8 +199,8 @@ class DangKyExcelMixin:
     def _dk_excel_ke_hoach(self, token, file_base64, ten_tep="", bo_hoc_sinh=False):
         """Đọc + soát + đối chiếu CSDL (chỉ ĐỌC). Trả `{ke_hoach, tom_tat}`:
         `ke_hoach[khoá]` = {hop_le: [...], moi: [...], da_co: [...], loi: [...]}; `tom_tat` là phần xem trước cho giao diện.
-        `bo_hoc_sinh` (giao diện đặt ở giai đoạn học sinh đã bắt đầu đăng ký, như ô dán: «không thêm hay thay danh sách nữa») bỏ qua trang
-        «Học sinh»; mặc định False = hành vi như `dk_hs_nap_danh_sach` ("them" không có khoá giai đoạn ở máy chủ)."""
+        `bo_hoc_sinh` (giao diện đặt ở giai đoạn học sinh đã bắt đầu đăng ký, như ô dán: “không thêm hay thay danh sách nữa”) bỏ qua trang
+        “Học sinh”; mặc định False = hành vi như `dk_hs_nap_danh_sach` ("them" không có khoá giai đoạn ở máy chủ)."""
         def lam(cur, p):
             hang = self._dk_excel_doc(file_base64, ten_tep)
             _, (k_tu, k_den) = self._dk_buoi_khoi(cur)
@@ -231,7 +231,7 @@ class DangKyExcelMixin:
 
     # ------------------------------------------------------------ ba hàm công khai
     def dk_excel_mau(self, token):
-        """Tệp mẫu: ba trang tính chỉ có hàng tiêu đề (không có dòng ví dụ, để khỏi nạp nhầm) + trang «Hướng dẫn» (bị bỏ qua khi nạp).
+        """Tệp mẫu: ba trang tính chỉ có hàng tiêu đề (không có dòng ví dụ, để khỏi nạp nhầm) + trang “Hướng dẫn” (bị bỏ qua khi nạp).
         Trả `{ten_tep, file_base64}`."""
         def lam(cur, p):
             import openpyxl
@@ -252,7 +252,7 @@ class DangKyExcelMixin:
             hd = wb.create_sheet(TRANG_HUONG_DAN)
             for dong in (
                 ["Cách dùng"],
-                ["1. Điền dữ liệu vào các trang «Học sinh», «Giáo viên», «Phòng», từ hàng 2 trở xuống. Không xoá hàng 1 (tiêu đề)."],
+                ["1. Điền dữ liệu vào các trang “Học sinh”, “Giáo viên”, “Phòng”, từ hàng 2 trở xuống. Không xoá hàng 1 (tiêu đề)."],
                 ["2. Không cần điền đủ ba trang: trang nào để trống thì danh sách đó không được nạp."],
                 ["3. Khối được suy từ lớp (10A1 là khối 10). Không có cột Khối."],
                 ["4. Nạp lại tệp đã sửa được: học sinh cũ được cập nhật và giữ nguyên PIN; giáo viên, phòng đã có thì bỏ qua."],
@@ -272,8 +272,8 @@ class DangKyExcelMixin:
         return self._dk_chay(lam, QUAN_TRI, ghi=False, token=token)
 
     def dk_pin_xuat_excel(self, token, pham_vi, lop=None, xac_nhan=False):
-        """VG1-L2 (D2). PIN chỉ lưu băm nên không «xem lại» được: xuất = ĐẶT LẠI PIN rồi ghi tệp .xlsx (trang «Học sinh»: Mã | Họ tên |
-        Lớp | PIN; trang «Giáo viên»: Họ tên | PIN). `pham_vi` = hs | gv | tat_ca; `lop` chỉ lọc học sinh. Chỉ quản trị; không có
+        """VG1-L2 (D2). PIN chỉ lưu băm nên không “xem lại” được: xuất = ĐẶT LẠI PIN rồi ghi tệp .xlsx (trang “Học sinh”: Mã | Họ tên |
+        Lớp | PIN; trang “Giáo viên”: Họ tên | PIN). `pham_vi` = hs | gv | tat_ca; `lop` chỉ lọc học sinh. Chỉ quản trị; không có
         `xac_nhan=True` thì lỗi `dk_can_xac_nhan_pin` (n người) và KHÔNG đổi gì. Mỗi người một PIN mới, xoá bộ đếm khoá của họ,
         nhật ký chỉ ghi số người (không ghi PIN). Trả `{ten_tep, file_base64, so_hs, so_gv}`."""
         def lam(cur, p):
@@ -314,7 +314,7 @@ class DangKyExcelMixin:
                 for c in ws[1]:
                     c.font = Font(bold=True)
                 for d in dong:
-                    ws.append([str(x) for x in d])                 # mọi ô là chữ: PIN «0042» và mã «0123» không bị Excel đổi thành số
+                    ws.append([str(x) for x in d])                 # mọi ô là chữ: PIN “0042” và mã “0123” không bị Excel đổi thành số
                     for c in ws[ws.max_row]:
                         c.number_format = "@"
                 for i, w in enumerate(rong):

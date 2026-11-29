@@ -1308,7 +1308,7 @@ MESSAGES = {
         "en": "There is no such request address. Reopen the app.",
     },
     "http_khong_co_ham": {
-        "vi": "Không có chức năng «{ten}». Có thể giao diện và phần mềm khác phiên bản nhau.",
+        "vi": "Không có chức năng “{ten}”. Có thể giao diện và phần mềm khác phiên bản nhau.",
         "en": "There is no function \"{ten}\". The interface and the software may be different versions.",
     },
     "http_than_qua_lon": {
@@ -1422,7 +1422,7 @@ MESSAGES = {
 
     # === SG-B: add below ===
     "so_nhap_canh_bao_wharton_trong": {
-        "vi": "{n} {person_l} (ví dụ {vd}) có từ hai {slot_l} trong cùng một buổi mà chưa điền điểm quyết tâm nào, nên lần chạy xếp sẽ bị chặn. Cách sửa: điền đủ 100 điểm cho mỗi nhóm trong sổ rồi nhập lại, hoặc tắt điểm quyết tâm bằng cách chọn «Chỉ xếp thứ tự» ở Cài đặt (nếu sổ dùng cột Huy chương thì bật chế độ huy chương ở Cài đặt).",
+        "vi": "{n} {person_l} (ví dụ {vd}) có từ hai {slot_l} trong cùng một buổi mà chưa điền điểm quyết tâm nào, nên lần chạy xếp sẽ bị chặn. Cách sửa: điền đủ 100 điểm cho mỗi nhóm trong sổ rồi nhập lại, hoặc tắt điểm quyết tâm bằng cách chọn “Chỉ xếp thứ tự” ở Cài đặt (nếu sổ dùng cột Huy chương thì bật chế độ huy chương ở Cài đặt).",
         "en": "{n} {person_l}(s) (for example {vd}) have two or more {slot_l}s in the same session with no commitment points filled in, so the allocation run will be blocked. To fix it: fill in 100 points for each group in the workbook and import again, or choose \"Ranking only\" in Settings (if the book uses a Medal column, turn on medal mode in Settings).",
     },
     "phieu_nd_phieu_thieu_cau_2": {
@@ -1991,15 +1991,15 @@ MESSAGES = {
         "en": "The file is too large (maximum {max_mb} MB).",
     },
     "dk_excel_khong_co_sheet": {
-        "vi": "Tệp không có trang tính nào tên «Học sinh», «Giáo viên» hoặc «Phòng». Tải tệp mẫu để dùng đúng tên.",
+        "vi": "Tệp không có trang tính nào tên “Học sinh”, “Giáo viên” hoặc “Phòng”. Tải tệp mẫu để dùng đúng tên.",
         "en": "The file has no sheet named \"Học sinh\", \"Giáo viên\" or \"Phòng\". Download the template to get the exact names.",
     },
     "dk_excel_tieu_de_sai": {
-        "vi": "Trang «{sheet}» phải có hàng 1 là tiêu đề: {mong_doi}.",
+        "vi": "Trang “{sheet}” phải có hàng 1 là tiêu đề: {mong_doi}.",
         "en": "Sheet \"{sheet}\" must have a header row 1: {mong_doi}.",
     },
     "dk_excel_qua_nhieu_dong": {
-        "vi": "Trang «{sheet}» có quá {toi_da} dòng dữ liệu. Chia thành nhiều tệp.",
+        "vi": "Trang “{sheet}” có quá {toi_da} dòng dữ liệu. Chia thành nhiều tệp.",
         "en": "Sheet \"{sheet}\" has more than {toi_da} data rows. Split it into several files.",
     },
     "dk_excel_khong_co_dong": {
@@ -2061,8 +2061,8 @@ MESSAGES = {
         "en": "{n} choices already point to this club. Rejecting removes those choices; please confirm.",
     },
     "dk_can_xac_nhan_rui_ro": {
-        "vi": "Tắt ràng buộc «phải có CLB Tự do» cần xác nhận rủi ro: học sinh không đỗ CLB nào sẽ không có CLB trong buổi đó.",
-        "en": "Turning off the «free club required» rule needs a risk confirmation: a student who gets no club will have none in that session.",
+        "vi": "Tắt ràng buộc “phải có CLB Tự do” cần xác nhận rủi ro: học sinh không đỗ CLB nào sẽ không có CLB trong buổi đó.",
+        "en": "Turning off the “free club required” rule needs a risk confirmation: a student who gets no club will have none in that session.",
     },
     # === end VG1 ===
     # === VG2 ===

@@ -108,7 +108,7 @@ def test_hoc_sinh_chua_duoc_xep_van_co_trong_file_va_ghi_ro(api_da_chay, tmp_pat
 
 
 def test_file_mo_bang_Excel_khong_loi_font(api_da_chay, tmp_path):
-    """Không có BOM thì Excel hiện 'Nguyá»…n VÄƒn An'."""
+    """Không có BOM thì Excel hiện 'Nguyá”…n VÄƒn An'."""
     out = str(tmp_path / "ket_qua.csv")
     api_da_chay.export_csv(out)
     with open(out, "rb") as f:

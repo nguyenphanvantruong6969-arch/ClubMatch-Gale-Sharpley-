@@ -301,7 +301,7 @@ SUA_CO_Y = {
     ("ui", "danger_zone_desc"): [("vẫn chiếm chỗ.", "vẫn chiếm chỗ. Trước khi xoá, chương trình tự sao lưu."),
                                  ("To start over with a different set", "To work with a different set"),
                                  ("will keep taking seats.", "will keep taking seats. Before deleting, the program makes a backup automatically.")],
-    # TK1-L5: chủ ý rà chữ toàn phần mềm theo audit TK1 §6.3/§6.4 (tiêu đề = danh từ, bỏ «toàn bộ», «tệp», không viết hoa nhấn mạnh).
+    # TK1-L5: chủ ý rà chữ toàn phần mềm theo audit TK1 §6.3/§6.4 (tiêu đề = danh từ, bỏ “toàn bộ”, “tệp”, không viết hoa nhấn mạnh).
     ("ui", "btn_reset_entry"): [("Xoá toàn bộ phiếu của học sinh này", "Xoá phiếu của học sinh này"),
                                 ("Clear this student's whole entry", "Clear this student's entry")],
     ("ui", "btn_wh_xoa_tat_ca"): [("Xoá điểm quyết tâm của tất cả học sinh", "Xoá mọi điểm quyết tâm"),

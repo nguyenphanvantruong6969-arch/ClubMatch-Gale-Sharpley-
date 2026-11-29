@@ -1,6 +1,6 @@
 """DK5-L3 (Playwright + Chromium): diễn tập toàn trình qua GIAO DIỆN cổng đăng ký, ba vai trò trên MỘT bộ dữ liệu nhỏ
 (24 học sinh, 3 CLB; 798 học sinh là việc của `test_dk5_dien_tap.py`). Dữ liệu MÔ PHỎNG.
-Thứ tự các test là thứ tự thật: giáo viên → quản trị duyệt + mở → học sinh nộp → quản trị nhập điểm + «Chốt và xếp»."""
+Thứ tự các test là thứ tự thật: giáo viên → quản trị duyệt + mở → học sinh nộp → quản trị nhập điểm + “Chốt và xếp”."""
 import os
 import sqlite3
 

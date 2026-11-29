@@ -1,4 +1,4 @@
-"""DK8-L1 (Playwright + Chromium): khung cổng giống bản mẫu v8 — thanh trên dính (thương hiệu + chip «Giai đoạn k/6 · tên» + vai trò +
+"""DK8-L1 (Playwright + Chromium): khung cổng giống bản mẫu v8 — thanh trên dính (thương hiệu + chip “Giai đoạn k/6 · tên” + vai trò +
 Đăng xuất), trang đầu = ba thẻ vai trò lớn (mục đích, chip trạng thái, dòng đếm), thẻ đăng nhập hẹp. Một fixture trang dùng chung.
 Dữ liệu MÔ PHỎNG."""
 import datetime
@@ -108,7 +108,7 @@ def test_e_dang_nhap_the_hep_nut_vang_ve_trang_dau(cong):
         assert 300 <= hop["width"] <= 481 and hop["x"] > 200                                 # thẻ hẹp, giữa trang
         assert nut["width"] >= hop["width"] - 2 * 18 - 2                                     # nút vàng rộng hết thẻ
         ve = pg.get_by_role("button", name="← Về trang chọn vai trò").bounding_box()
-        assert ve["y"] + ve["height"] <= hop["y"] + 1                                        # «← Về trang chọn vai trò» NẰM TRÊN thẻ
+        assert ve["y"] + ve["height"] <= hop["y"] + 1                                        # “← Về trang chọn vai trò” NẰM TRÊN thẻ
         assert the.get_by_role("button", name="Đăng nhập").evaluate("e => e.classList.contains('btn-primary')")
         pg.get_by_role("button", name="← Về trang chọn vai trò").click()
         pg.wait_for_selector("text=Chọn vai trò")

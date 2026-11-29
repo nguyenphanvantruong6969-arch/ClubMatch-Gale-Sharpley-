@@ -1,7 +1,7 @@
 """DK9-L1: nạp Excel cho cổng đăng ký — `dk_excel_mau`, `dk_excel_xem_truoc`, `dk_excel_nap` (backend).
 
-Dữ liệu mẫu đều là DỮ LIỆU GIẢ LẬP. Một tệp .xlsx ba trang tính: «Học sinh» (Mã HS | Họ tên | Lớp), «Giáo viên» (Họ tên),
-«Phòng» (Tên phòng | Sức chứa)."""
+Dữ liệu mẫu đều là DỮ LIỆU GIẢ LẬP. Một tệp .xlsx ba trang tính: “Học sinh” (Mã HS | Họ tên | Lớp), “Giáo viên” (Họ tên),
+“Phòng” (Tên phòng | Sức chứa)."""
 import base64
 import io
 import sqlite3
@@ -114,7 +114,7 @@ def test_trang_tinh_ten_khong_phan_biet_hoa_thuong_va_dau_cach(cd):
     assert xt["giao_vien"]["co"] is False and xt["thieu_sheet"] == ["giao_vien"]
     r = ok(api.dk_excel_nap(qt, t))
     assert r["hoc_sinh"]["moi"] == 1 and r["giao_vien"]["moi"] == 0 and r["phong"]["moi"] == 1
-    assert [x["ma"] for x in ok(api.dk_hs_danh_sach(qt))] == ["H1"]                          # «Hướng dẫn» không bao giờ nạp
+    assert [x["ma"] for x in ok(api.dk_hs_danh_sach(qt))] == ["H1"]                          # “Hướng dẫn” không bao giờ nạp
 
 
 # ---------------------------------------------------------------- (c) dòng lỗi
@@ -275,7 +275,7 @@ def test_ten_co_dau_ma_so_va_khoang_trang_thua(cd):
 
 
 def test_bo_hoc_sinh_khi_giao_dien_khoa_danh_sach_hoc_sinh(cd):
-    """Giai đoạn học sinh đã bắt đầu đăng ký: ô dán không thêm học sinh nữa; giao diện báo `bo_hoc_sinh` thì trang «Học sinh» bị bỏ qua."""
+    """Giai đoạn học sinh đã bắt đầu đăng ký: ô dán không thêm học sinh nữa; giao diện báo `bo_hoc_sinh` thì trang “Học sinh” bị bỏ qua."""
     api, qt = cd
     xt = ok(api.dk_excel_xem_truoc(qt, tep_tot(), "", True))
     assert xt["hs_bi_khoa"] is True and xt["hoc_sinh"]["co"] is False and xt["hoc_sinh"]["moi"] == 0 and "hoc_sinh" not in xt["thieu_sheet"]

@@ -93,7 +93,7 @@ def test_3_dang_go_thi_khong_ve_de_roi_ve_sau_khi_roi_o_nhap(cong):
 
 @pytest.fixture()
 def cong_gv(tmp_path):
-    """Cổng ở giai đoạn «Giáo viên đăng ký» (chưa có giáo viên nào): chỗ phiếu PIN hiện một lần."""
+    """Cổng ở giai đoạn “Giáo viên đăng ký” (chưa có giáo viên nào): chỗ phiếu PIN hiện một lần."""
     if CHROMIUM is None:
         pytest.skip("khong tim thay Chromium")
     api = PipelineAPI(str(tmp_path / "app.db"))
@@ -139,7 +139,7 @@ def test_5_chu_dang_go_chua_luu_khong_bi_xoa_ke_ca_khi_da_roi_o_nhap(cong_gv):
     pg = cong_gv
     pg.wait_for_timeout(300)
     pg.fill("textarea", "Cô Mới")
-    pg.evaluate("document.activeElement.blur()")                                   # đã rời ô nhập: lớp bảo vệ «đang focus» không còn che
+    pg.evaluate("document.activeElement.blur()")                                   # đã rời ô nhập: lớp bảo vệ “đang focus” không còn che
     _ok(pg.api.dk_gv_tu_dang_ky("TRU1", "Cô Tự", "7391"))
     pg.clock.fast_forward(12_000)
     pg.wait_for_timeout(600)

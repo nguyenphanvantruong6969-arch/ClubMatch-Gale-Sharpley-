@@ -172,7 +172,7 @@ def test_l4_checkbox_cai_dat_huy_hop_xac_nhan_thi_van_bat(vao):
     assert not pg.locator("#dkTatTuDo").is_checked()
 
 
-# ---- Lỗi 7 (tab giáo viên): danh sách ngắn phải MỞ SẴN, thấy ngay họ tên, không chỉ «Giáo viên (N)» ----------------
+# ---- Lỗi 7 (tab giáo viên): danh sách ngắn phải MỞ SẴN, thấy ngay họ tên, không chỉ “Giáo viên (N)” ----------------
 def test_l7_tab_danh_sach_thay_ngay_ten_giao_vien(vao):
     ten = ["Đặng Văn Nam", "Cô An", "Thầy Bình", "Cô Chi"]
 

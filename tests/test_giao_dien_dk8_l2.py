@@ -1,5 +1,5 @@
-"""DK8-L2 (Playwright + Chromium): màn quản trị giống bản mẫu v8 — thanh thẻ nằm TRÊN, «Việc bây giờ» = MỘT thẻ giai đoạn (thanh sáu bước
-bên trong, tiêu đề, một dòng giải thích, dòng đếm, dòng hạn chót + nút bên phải) rồi các thẻ nội dung; Cài đặt chia thẻ hai cột; «Thêm ▾».
+"""DK8-L2 (Playwright + Chromium): màn quản trị giống bản mẫu v8 — thanh thẻ nằm TRÊN, “Việc bây giờ” = MỘT thẻ giai đoạn (thanh sáu bước
+bên trong, tiêu đề, một dòng giải thích, dòng đếm, dòng hạn chót + nút bên phải) rồi các thẻ nội dung; Cài đặt chia thẻ hai cột; “Thêm ▾”.
 Một fixture trang dùng chung cho mọi giai đoạn. Dữ liệu MÔ PHỎNG."""
 import datetime
 import os
@@ -101,9 +101,9 @@ def test_a_thanh_the_tren_the_giai_doan_mot_the_noi(cong):
     han = the.locator("#dkHan")
     assert "Hạn chót" in han.inner_text() and "còn 2 ngày" in han.inner_text() and "Đến hạn tự đóng." in han.inner_text()
     ngay, dong = the.get_by_role("button", name="+1 ngày"), the.get_by_role("button", name="Đóng ngay")
-    assert _x(ngay) > _x(han) + 200 and _x(dong) > _x(ngay)                       # «Gia hạn» và «Đóng ngay» ở bên PHẢI dòng hạn chót
+    assert _x(ngay) > _x(han) + 200 and _x(dong) > _x(ngay)                       # “Gia hạn” và “Đóng ngay” ở bên PHẢI dòng hạn chót
     assert abs(_y(dong) - _y(han)) < 40 and the.get_by_role("button", name="+1 giờ").count() == 1
-    assert pg.locator("#dkApp .btn-primary:visible").count() == 1                  # một nút vàng: «Đóng đăng ký giáo viên»
+    assert pg.locator("#dkApp .btn-primary:visible").count() == 1                  # một nút vàng: “Đóng đăng ký giáo viên”
     assert pg.get_by_role("button", name="Đóng đăng ký giáo viên").count() == 1
 
 
@@ -119,7 +119,7 @@ def test_b_the_thu_hai_clb_da_gui(cong):
 
 def test_c_the_khac_khong_co_thanh_sau_buoc_va_them_co_mui_ten(cong):
     pg = cong("gv_dang_ky")
-    assert pg.get_by_role("tab", name="Thêm", exact=True).count() == 1      # DK8-L6: mũi tên là CSS, tên truy cập «Thêm»
+    assert pg.get_by_role("tab", name="Thêm", exact=True).count() == 1      # DK8-L6: mũi tên là CSS, tên truy cập “Thêm”
     for ten in ("Danh sách", "Cài đặt", "Thêm"):
         pg.get_by_role("tab", name=ten).click()
         pg.wait_for_timeout(400)

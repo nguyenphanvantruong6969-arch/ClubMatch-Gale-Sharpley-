@@ -60,7 +60,7 @@ def test_da_co_du_lieu_khong_hien_loi_dan(mo, api):
 
 
 def test_workspace_khong_phai_truong_hoc_khong_hien_loi_dan(mo):
-    """CI run 1689: lời dẫn dùng từ của trường học («học sinh», «giáo viên», «CLB») nên KHÔNG được hiện ở workspace có từ vựng
+    """CI run 1689: lời dẫn dùng từ của trường học (“học sinh”, “giáo viên”, “CLB”) nên KHÔNG được hiện ở workspace có từ vựng
     khác (ví dụ công ty). Cổng đăng ký chỉ dành cho trường học."""
     page, loi = mo()
     page.wait_for_function("document.getElementById('viecTiepTheo').dataset.trangThai === 'nap_so'")

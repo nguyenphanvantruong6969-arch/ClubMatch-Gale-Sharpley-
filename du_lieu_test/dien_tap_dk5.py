@@ -88,7 +88,7 @@ class Dong_ho:
 
 
 def chay(api, du_lieu, so_kiosk=4, seed_xep=7, tu_dang_ky_gv=0.5, dong_ho=None, dung_den="xep"):
-    """Chạy toàn trình qua API (`dung_den="nhap_diem"`: dừng ngay sau khi nhập điểm, chưa «Chốt và xếp»). Trả `{pha, ids, token_qt, so_hs, so_kiosk, thu_tu_nop, ...}`; mọi lời gọi phải `ok` và rỗng lỗi."""
+    """Chạy toàn trình qua API (`dung_den="nhap_diem"`: dừng ngay sau khi nhập điểm, chưa “Chốt và xếp”). Trả `{pha, ids, token_qt, so_hs, so_kiosk, thu_tu_nop, ...}`; mọi lời gọi phải `ok` và rỗng lỗi."""
     dh = dong_ho or Dong_ho()
     kq = {"nhan": NHAN}
     with dh.do("cai_dat"):

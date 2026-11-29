@@ -46,7 +46,7 @@ KHOI_MAC_DINH = [6, 12]
 
 class _Loi(Exception):
     def __init__(self, ma, **tham_so):
-        if ma == "dk_sai_giai_doan" and "phan" in tham_so:          # VG2-L4: không lộ mã nội bộ («gv_dang_ky») cho người dùng
+        if ma == "dk_sai_giai_doan" and "phan" in tham_so:          # VG2-L4: không lộ mã nội bộ (“gv_dang_ky”) cho người dùng
             tham_so["phan"] = TEN_GD_VI.get(tham_so["phan"], tham_so["phan"])
         self.loi = err(ma, **tham_so)
         super().__init__(ma)
@@ -67,15 +67,15 @@ def _chuan_ten(v) -> str:
 
 
 def _chuan_khong_dau(v) -> str:
-    """VG2-L1 (Truong): khoá so khớp lỏng khi đăng nhập: NFKC (chữ toàn khổ / «font» khác về chữ thường), bỏ ký tự ẩn (Cf),
-    bỏ dấu tiếng Việt (kể cả đ → d), gộp khoảng trắng, bỏ hoa/thường. «Đặng Văn Nam» = «DANG VAN NAM». KHÔNG dùng để lưu."""
+    """VG2-L1 (Truong): khoá so khớp lỏng khi đăng nhập: NFKC (chữ toàn khổ / “font” khác về chữ thường), bỏ ký tự ẩn (Cf),
+    bỏ dấu tiếng Việt (kể cả đ → d), gộp khoảng trắng, bỏ hoa/thường. “Đặng Văn Nam” = “DANG VAN NAM”. KHÔNG dùng để lưu."""
     s = unicodedata.normalize("NFKD", str(v or ""))
     s = "".join(c for c in s if not unicodedata.combining(c) and unicodedata.category(c) != "Cf")
     return " ".join(s.replace("đ", "d").replace("Đ", "d").split()).casefold()
 
 
 def _chuan_pin(v) -> str:
-    """VG2-L1: PIN gõ số toàn khổ («１２３４») thành chữ số ASCII (NFKC); bỏ khoảng trắng / ký tự ẩn. Số Ả Rập vẫn sai dạng (VG1-L1)."""
+    """VG2-L1: PIN gõ số toàn khổ (“１２３４”) thành chữ số ASCII (NFKC); bỏ khoảng trắng / ký tự ẩn. Số Ả Rập vẫn sai dạng (VG1-L1)."""
     return "".join(c for c in unicodedata.normalize("NFKC", str(v or "")) if unicodedata.category(c) != "Cf").strip()
 
 
@@ -343,7 +343,7 @@ class DangKyMixin:
 
     def dk_doi_mat_khau(self, token, mat_khau_cu, mat_khau_moi):
         """DK6-L2. Quản trị đổi mật khẩu: mật khẩu cũ phải đúng, mới ≥ 4 ký tự, băm lại với muối mới. Các phiên quản trị KHÁC bị
-        huỷ (phiên của người gọi giữ lại). Nhật ký chỉ ghi «doi_mat_khau», không ghi mật khẩu. Không đếm số lần sai: phải đang
+        huỷ (phiên của người gọi giữ lại). Nhật ký chỉ ghi “doi_mat_khau”, không ghi mật khẩu. Không đếm số lần sai: phải đang
         đăng nhập quản trị mới gọi được (phiên tự khoá sau 2 phút)."""
         def lam(cur, p):
             if not _dung(str(mat_khau_cu or ""), bytes.fromhex(self._dk_cai_dat(cur, "mk_bam")), bytes.fromhex(self._dk_cai_dat(cur, "mk_muoi"))):
@@ -374,9 +374,9 @@ class DangKyMixin:
             buoi, khoi = self._dk_buoi_khoi(cur)
             gd = self._dk_giai_doan_hien_tai(cur)
             han = cur.execute("SELECT han_chot FROM dk_giai_doan WHERE ten = ?", (gd,)).fetchone()
-            # DK8-L1: hai SỐ ĐẾM (không tên, không mã) cho thẻ vai trò ở trang đầu (v8: «N giáo viên đã đăng ký», «N em đã gửi»).
-            # VG1-L2 (D6, mặc định an toàn): «đã đăng ký» = tự đăng ký, hoặc đã gửi ít nhất một CLB (tài khoản do quản trị tạo hộ
-            # mà chưa ai dùng thì chưa tính). Đối xứng với số học sinh «đã gửi».
+            # DK8-L1: hai SỐ ĐẾM (không tên, không mã) cho thẻ vai trò ở trang đầu (v8: “N giáo viên đã đăng ký”, “N em đã gửi”).
+            # VG1-L2 (D6, mặc định an toàn): “đã đăng ký” = tự đăng ký, hoặc đã gửi ít nhất một CLB (tài khoản do quản trị tạo hộ
+            # mà chưa ai dùng thì chưa tính). Đối xứng với số học sinh “đã gửi”.
             so_gv = cur.execute("SELECT COUNT(*) FROM dk_giao_vien WHERE cach_tao = 'tu_dang_ky' "
                                 "OR gv_id IN (SELECT gv_id FROM dk_clb)").fetchone()[0]
             so_da_gui = cur.execute("SELECT COUNT(*) FROM dk_hoc_sinh WHERE nop_luc IS NOT NULL").fetchone()[0]
@@ -508,12 +508,12 @@ class DangKyMixin:
 
     # ------------------------------------------------------------ giáo viên
     def _dk_bat_buoc_tu_do(self, cur) -> bool:
-        """VG1-L4 (D4): ràng buộc «mỗi buổi phải có CLB Tự do» (mặc định BẬT = hành vi cũ)."""
+        """VG1-L4 (D4): ràng buộc “mỗi buổi phải có CLB Tự do” (mặc định BẬT = hành vi cũ)."""
         return self._dk_cai_dat(cur, "bat_buoc_tu_do", "1") != "0"
 
     @staticmethod
     def _dk_buoi_thieu_tu_do(cur, bo_qua_clb=None):
-        """Các buổi đang có CLB «sống» (chờ duyệt / đã duyệt) mà không có CLB Tự do sống nào (bỏ `bo_qua_clb` ra khỏi phép đếm)."""
+        """Các buổi đang có CLB “sống” (chờ duyệt / đã duyệt) mà không có CLB Tự do sống nào (bỏ `bo_qua_clb` ra khỏi phép đếm)."""
         co, tu_do = set(), set()
         for cid, b, loai in cur.execute("SELECT clb_id, buoi, loai FROM dk_clb WHERE trang_thai IN ('cho_duyet', 'duyet')"):
             if cid == bo_qua_clb:
@@ -658,7 +658,7 @@ class DangKyMixin:
                 if not khoi or not k_tu <= khoi <= k_den:
                     loi.append({"dong": i, "ly_do": "khoi_ngoai_dai"})
                     continue
-                if any(_chuan_ten(h[0]) == _chuan_ten(ma) for h in hop_le):   # VG1-L1: «H9» và «h9» là cùng một mã
+                if any(_chuan_ten(h[0]) == _chuan_ten(ma) for h in hop_le):   # VG1-L1: “H9” và “h9” là cùng một mã
                     loi.append({"dong": i, "ly_do": "trung_ma"})
                     continue
                 hop_le.append((ma, ten, lop, khoi))
@@ -1152,7 +1152,7 @@ class DangKyMixin:
                     raise _Loi("dk_khoi_sai")
                 self._dk_dat(cur, "buoi", json.dumps(ds, ensure_ascii=False))
                 self._dk_dat(cur, "khoi", json.dumps(k))
-            if bat_buoc_tu_do is not None:                              # VG1-L4 (D4): công tắc «bắt buộc có CLB Tự do»
+            if bat_buoc_tu_do is not None:                              # VG1-L4 (D4): công tắc “bắt buộc có CLB Tự do”
                 if not isinstance(bat_buoc_tu_do, bool):
                     raise _Loi("dk_khoi_sai")
                 if CAC_GIAI_DOAN.index(self._dk_gd) > CAC_GIAI_DOAN.index("duyet"):

@@ -1,5 +1,5 @@
 """DK8-L3 (Playwright + Chromium): màn giáo viên và học sinh giống bản mẫu v8 — danh sách CLB dạng thẻ (chip trạng thái, dòng chi tiết),
-tiêu đề «CLB của tôi» kèm chip giai đoạn, form trong thẻ hẹp với nhãn và dòng giải thích như v8; học sinh: «Đúng là em chứ?» trong thẻ hẹp,
+tiêu đề “CLB của tôi” kèm chip giai đoạn, form trong thẻ hẹp với nhãn và dòng giải thích như v8; học sinh: “Đúng là em chứ?” trong thẻ hẹp,
 tên lớn, thẻ CLB / hàng nguyện vọng bo góc 10 px; ô đặt huy chương VẪN dùng được (ngoại lệ bất biến 2). Một fixture trang dùng chung.
 Dữ liệu MÔ PHỎNG."""
 import datetime

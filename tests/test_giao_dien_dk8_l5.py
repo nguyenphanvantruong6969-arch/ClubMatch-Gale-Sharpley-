@@ -2,7 +2,7 @@
 (a) `DK.phanHoi` / `DK.chay`: lớp `.is-luu` (đang chạy) → `.is-xong` (ok) hoặc `.is-loi` (lỗi), CHỮ nút giữ nguyên, nút vẫn ≥ 44 px,
     không xê dịch bố cục, tắt chuyển động khi `prefers-reduced-motion`; thông báo cho trình đọc màn hình ở vùng riêng.
 (b) dấu hợp lệ CHỈ theo ĐỊNH DẠNG ở mã học sinh, PIN, tên bắt buộc; KHÔNG BAO GIỜ ở nguyện vọng, huy chương, đáp án (bất biến 2).
-(c) màn «Đã gửi»: đúng MỘT dấu ✓ vẽ một lần, tiêu đề giữ nguyên chữ.
+(c) màn “Đã gửi”: đúng MỘT dấu ✓ vẽ một lần, tiêu đề giữ nguyên chữ.
 Dữ liệu MÔ PHỎNG. Một fixture trang dùng chung."""
 import datetime
 import os
