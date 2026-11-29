@@ -216,7 +216,7 @@ def test_7_the_clb_chip_khong_de_nut_va_muc_tieu_44px(cong):
             assert ten["x"] + ten["width"] <= nut["x"] + 1
             assert nut["height"] >= 43.5 and nut["width"] >= 43.5
             txt = t.inner_text()
-            assert "·" in txt and ("Tự do" in txt or "chỗ" in txt)
+            assert "," in txt and ("Tự do" in txt or "chỗ" in txt)
         for nut in pg.locator("#dkApp .btn:visible").all():
             assert _hop(nut)["height"] >= 43.5
     pg.set_viewport_size({"width": 1100, "height": 900})

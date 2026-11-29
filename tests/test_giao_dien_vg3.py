@@ -51,7 +51,7 @@ def _vao_quan_tri(pg):
     pg.get_by_role("button", name="Quản trị", exact=True).click()
     pg.fill("input[name=ma]", MK)
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị ·")
+    pg.wait_for_selector("text=Quản trị:")
 
 
 def _vao_hs(pg, ma):

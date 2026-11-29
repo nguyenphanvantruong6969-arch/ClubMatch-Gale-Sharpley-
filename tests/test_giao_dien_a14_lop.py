@@ -340,7 +340,7 @@ def test_theo_lop_nhieu_buoi_cot_theo_ngay_o_trong_va_dong_do(mo):
     assert len(tong) == 3 and all(len(r) == 5 for r in tong)
     assert any("-" in r[2:] for r in tong)                                          # ô trống ghi -
     do = page.locator("#kqThan tr.dong-do").count()
-    assert do == int(page.locator("#kqDem").inner_text().split("·")[1].strip().split()[0])
+    assert do == int(page.locator("#kqDem").inner_text().split(",")[1].strip().split()[0])
     assert not loi, loi
 
 

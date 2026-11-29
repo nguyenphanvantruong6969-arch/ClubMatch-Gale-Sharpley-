@@ -53,7 +53,7 @@ def _vao_quan_tri(pg):
     pg.get_by_role("button", name="Quản trị", exact=True).click()
     pg.fill("input[name=ma]", "matkhau")
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị ·")
+    pg.wait_for_selector("text=Quản trị:")
 
 
 def test_1_chuan_bi_danh_sach_kiem_phong_xoa_thay_danh_sach(cong):
@@ -261,9 +261,9 @@ def test_8_man_dang_nhap_noi_tu_khoa_2_phut_va_het_gio_hien_thong_bao(cong):
     assert "Tự khoá sau 2 phút không thao tác." in pg.locator("#dkApp").inner_text()          # G2
     pg.fill("input[name=ma]", "matkhau")
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị ·")
+    pg.wait_for_selector("text=Quản trị:")
     pg.clock.fast_forward(119_000)
-    assert pg.get_by_text("Quản trị ·").count() >= 1                           # chưa đủ 2 phút: vẫn đăng nhập
+    assert pg.get_by_text("Quản trị:").count() >= 1                           # chưa đủ 2 phút: vẫn đăng nhập
     pg.clock.fast_forward(2_000)
     pg.wait_for_selector("text=Đã khoá quản lý vì không thao tác.")           # G3: A12
     pg.wait_for_selector("text=Chọn vai trò")

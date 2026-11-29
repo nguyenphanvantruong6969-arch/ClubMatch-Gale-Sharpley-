@@ -59,7 +59,7 @@ def _vao_quan_tri(pg):
     pg.get_by_role("button", name="Quản trị", exact=True).click()
     pg.fill("input[name=ma]", MK)
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị ·")
+    pg.wait_for_selector("text=Quản trị:")
 
 
 def test_1_giao_vien_dang_ky_va_thay_clb_cua_minh(cong):
