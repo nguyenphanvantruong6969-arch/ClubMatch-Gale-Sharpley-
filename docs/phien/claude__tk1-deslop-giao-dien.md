@@ -18,18 +18,19 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
       reservation (`::after{content:attr(data-label);font-weight:700;visibility:hidden;height:0}`). Top alert strip:
       fixed height, quiet style, button text "Xem <n> em chưa có CLB" via i18n key (vi + en).
       Test: tab widths unchanged after click and after vi↔en toggle.
-- [ ] L4 (optional) KPI cards drop left accent bar; "?" inline with its label; card padding from tokens;
+- [x] L4 (optional) KPI cards drop left accent bar; "?" inline with its label; card padding from tokens;
       sidebar "Tài khoản" as secondary/quiet.
 - [ ] Final: 3 screenshots (before/after) at 1366×768 in branch file notes; CHANGELOG + TIEN_DO (rule 6).
 
 ## Current state (overwrite each handoff)
-- L0–L3 done and pushed (L3 after Truong said "do l3"; checker for MILESTONE 1 may still be running — fix its findings first).
-- L3: one `.tab-bar > .tab` component for `#kqTang1` and `#qlTabs` (Thêm button too; menu items inside `#qlThemMenu` keep
-  plain `.ql-tab`); fixed `--tab-w: 160px`; alert strip `#viecTiepTheo` height 52 px, quiet (hairline border, no ink border),
-  button «Xem {n} {person_l} chưa có {slot_l}» (vi + en), sentence no longer repeats the number.
-- Tests: `tests/test_tk1_on_dinh.py` 9 green; ux1_tiep_theo, ux6_l1, ux4_l2/l3/l4, ux6_l3, t2_ket_qua, ct1, ux5a_l2 green;
-  `kiem_nhanh.py` 7/7; portal login pixel-identical.
-- Not yet: MILESTONE 2 (write after L3/L4), L4 (optional), final gate (CI green, CHANGELOG, TIEN_DO, 3 screenshots).
+- MILESTONE 2 READY (L0–L4 done and pushed). Truong: start the checker for L3–L4 (protocol §4); checker for L0–L2
+  (milestone 1) had not written its file when last looked. Then: final gate (CI green), CHANGELOG, TIEN_DO.
+- L4: KPI cards lost the 4 px left bar (meaning stays in `.kpi-phu` text, colours now `--rust-text`/`--gold-text`);
+  «?» of «Chia CLB theo loại» inline with its label (`.mt2-dong`, note opens as a floating box); sidebar «Tài khoản» is a
+  quiet outlined button (44 px kept); `.import-queue[hidden]` fix removes the extra bottom padding of «1. Nhập sổ».
+- Tests: `tests/test_tk1_on_dinh.py` 13 green; 8 related files (116 tests: mt2, tom_tat_ket_qua, ux6_l1, upload, ux2_nut,
+  fg9, sg10, ux5a_l2) green; `kiem_nhanh.py` 7/7; `ruff` clean; portal login pixel-identical.
+- Not yet: checker verdicts, GitHub Actions (coverage ≥ 85 %, Windows build), CHANGELOG, TIEN_DO.
 
 ## Decisions and gotchas (keep short)
 - Control heights 36/44 chosen because both already exist (6× and 10× in style.css) and 44 = kiosk touch target.
@@ -52,10 +53,13 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 - L3 alert strip: ≤ 640 px it wraps and is no longer fixed-height (otherwise 455 px horizontal overflow at 390 px, `test_khong_tran_ngang_o_390px`).
 - Tests updated (old look/text): `test_giao_dien_ux1_tiep_theo.py` ×2 (button «Xử lý» → «Xem …»); `test_giao_dien_ux6_l1.py`
   (number now lives in the button `{n}`, sentence still has none).
+- L4: `.import-queue{display:flex}` overrode its `hidden` attribute, so the empty queue kept a 12 px flex gap (extra bottom
+  padding of the panel); fixed with `.import-queue[hidden]{display:none}`. «?» popover is scoped to `#mt2ChiaLoai` only;
+  the other three `.ux6-hoi` keep the old stacked layout (not in the audit).
 
 ## Next steps (ordered)
 1. Checker reviews L0–L2 → `docs/phien/claude__tk1-deslop-giao-dien__checker.md`; fix findings (≤ 2 rounds).
-2. L4 if budget allows (optional), then write `MILESTONE 2 READY`.
+2. Checker for milestone 2 → verdict file; fix findings (≤ 2 rounds).
 3. Final gate (protocol §5), CHANGELOG, TIEN_DO, 3 screenshots.
 
 ## Files touched
@@ -72,3 +76,4 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | 2026-11-28 | Sonnet (coder) | L0 registry; L1 tokens + gutter, test first | portal login pixel-identical |
 | 2026-11-28 | Sonnet (coder) | L2 one control system; MILESTONE 1 READY | stopped for checker |
 | 2026-11-29 | Sonnet (coder) | L3 tab component + alert strip, test first | MILESTONE 2 after L4 |
+| 2026-11-29 | Sonnet (coder) | L4 detail cleanup; MILESTONE 2 READY | stopped for checker |

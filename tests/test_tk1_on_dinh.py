@@ -234,3 +234,49 @@ def test_thanh_viec_tiep_theo_cao_co_dinh_nut_noi_ro_viec(mo_ux5a):  # noqa: F81
     page.wait_for_timeout(300)
     assert re.fullmatch(r"View \d+ .+", page.locator("#viecTiepTheoNut").inner_text().strip())
     assert not loi, loi
+
+
+# ---------------------------------------------------------------- L4: dọn chi tiết
+def test_the_kpi_khong_con_vach_trai_mau(mo_ux5a):  # noqa: F811
+    """Phát hiện 6: ô KPI giữ ý nghĩa bằng chữ phụ, không bằng vạch màu 4 px bên trái."""
+    page, api, loi = mo_ux5a("quan_tri", "others")
+    r = page.evaluate("""() => { const ds = Array.from(document.querySelectorAll('.kpi-o')); 
+        return { n: ds.length, vach: ds.map(e => getComputedStyle(e).borderLeftWidth).filter(w => w !== '1px') }; }""")
+    assert r["n"] >= 1 and r["vach"] == [], r
+    css = open(CSS, encoding="utf-8").read()
+    assert not re.search(r"\.kpi-o\.is-[\w]+\s*\{[^}]*border-left", css)
+    assert not loi, loi
+
+
+def test_nut_hoi_cung_dong_voi_nhan_chia_clb_theo_loai(mo_ux5a):  # noqa: F811
+    """Phát hiện 7: dấu «?» nằm cùng dòng với nhãn, không riêng một dòng dưới."""
+    page, api, loi = mo_ux5a("quan_tri", "admin")
+    page.evaluate("document.getElementById('mt2ChiaLoai').hidden = false")
+    y = page.evaluate("""() => { const a = document.querySelector('#mt2ChiaLoai .mt2-cong-tac-ten').getBoundingClientRect(),
+        b = document.querySelector('#mt2ChiaLoai .ux6-hoi-nut').getBoundingClientRect();
+        return [a.top + a.height / 2, b.top + b.height / 2, b.left - a.right]; }""")
+    assert abs(y[0] - y[1]) <= 4 and 0 <= y[2] <= 40, y
+    page.click("#mt2ChiaLoai .ux6-hoi-nut")
+    assert page.locator("#mt2GhiChu").is_visible()
+    assert not loi, loi
+
+
+def test_nut_tai_khoan_thanh_ben_la_nut_phu_tinh_khong_khoi_trang(mo_ux5a):  # noqa: F811
+    """Phát hiện 9: «Tài khoản» không còn là khối trắng sáng nhất màn hình; vùng bấm vẫn ≥ 44 px."""
+    page, api, loi = mo_ux5a("quan_tri")
+    st = page.evaluate("""() => { const b = document.querySelector('#tkThanhBen .btn'); if (!b) return null;
+        const c = getComputedStyle(b); return { bg: c.backgroundColor, cao: b.getBoundingClientRect().height }; }""")
+    assert st and st["cao"] >= 44, st
+    assert st["bg"] in ("rgba(0, 0, 0, 0)", "transparent") or st["bg"].startswith("rgba(255, 255, 255, 0."), st
+    assert not loi, loi
+
+
+def test_the_nhap_so_khong_du_dem_duoi_do_khung_rong(mo_ux5a):  # noqa: F811
+    """Phát hiện 7: khoảng trống từ nội dung cuối tới mép dưới thẻ «1. Nhập sổ» ≤ 32 px (khung rỗng không giữ khoảng cách)."""
+    page, api, loi = mo_ux5a("quan_tri", "pipeline")
+    gap = page.evaluate("""() => { const p = document.getElementById('panelNhap'), pb = p.getBoundingClientRect().bottom;
+        const cuoi = Array.from(p.querySelectorAll('*')).filter(e => e.checkVisibility() && e.getBoundingClientRect().height > 0)
+          .map(e => e.getBoundingClientRect().bottom);
+        return pb - Math.max(...cuoi); }""")
+    assert gap <= 32, gap
+    assert not loi, loi

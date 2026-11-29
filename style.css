@@ -1025,13 +1025,10 @@ html.tat-hieu-ung .status-strip:hover {
   color: var(--ink-soft);
 }
 
-/* Ô trạng thái: vạch màu bên trái + ký hiệu + chữ. Con số vẫn mang mực
-   chữ thường, không mang màu trạng thái — màu chỉ ở vạch và dòng phụ. */
-.kpi-o.is-nguy { border-left: 4px solid var(--rust); }
-.kpi-o.is-nguy .kpi-phu { color: var(--rust); font-weight: 600; }
-.kpi-o.is-canh { border-left: 4px solid var(--gold); }
-.kpi-o.is-canh .kpi-phu { color: #7A4F0A; font-weight: 600; }
-.kpi-o.is-on { border-left: 4px solid var(--moss); }
+/* Ô trạng thái: ký hiệu + chữ ở dòng phụ mang màu (TK1-L4: bỏ vạch màu 4 px bên trái, một tín hiệu là đủ).
+   Con số vẫn mang mực chữ thường. */
+.kpi-o.is-nguy .kpi-phu { color: var(--rust-text); font-weight: 600; }
+.kpi-o.is-canh .kpi-phu { color: var(--gold-text); font-weight: 600; }
 .kpi-o.is-on .kpi-phu { color: var(--moss); font-weight: 600; }
 
 /* ============================= CHART TOOLTIP ============================= */
@@ -4105,3 +4102,19 @@ select.text-input {
   .viec-tiep-theo-cau { flex: 1 1 100%; white-space: normal; }
   .tab-bar { --tab-w: 0px; }
 }
+
+/* ============================================================
+   TK1-L4: dọn chi tiết
+   ============================================================ */
+/* "?" cùng dòng với nhãn; lời giải thích mở ra thành khung nổi ngay dưới, không đẩy bố cục. */
+.mt2-dong { display: flex; align-items: center; gap: var(--sp-2); position: relative; }
+.mt2-dong .ux6-hoi { margin: 0; position: static; }
+.mt2-dong .ux6-hoi-nd {
+  position: absolute; left: 0; top: 100%; z-index: 5; width: min(70ch, 100%); margin: var(--sp-1) 0 0; padding: var(--sp-3) var(--sp-4);
+  background: var(--paper-raised); border: 1px solid var(--hairline); border-radius: var(--radius-sm); box-shadow: var(--shadow-2);
+}
+/* "Tài khoản" ở chân thanh bên: nút phụ tĩnh trên nền tối (không phải khối trắng), vùng bấm vẫn 44 px. */
+.tk-thanh-ben .btn-secondary { background: transparent; color: var(--paper); border-color: rgba(255,255,255,0.28); }
+.tk-thanh-ben .btn-secondary:hover:not(:disabled) { background: rgba(255,255,255,0.1); }
+/* .import-queue đặt display:flex nên đè thuộc tính hidden: khung rỗng vẫn giữ khoảng cách (thẻ "1. Nhập sổ" dư đệm dưới). */
+.import-queue[hidden] { display: none; }
