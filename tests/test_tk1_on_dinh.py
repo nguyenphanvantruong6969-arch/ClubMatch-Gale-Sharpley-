@@ -280,3 +280,65 @@ def test_the_nhap_so_khong_du_dem_duoi_do_khung_rong(mo_ux5a):  # noqa: F811
         return pb - Math.max(...cuoi); }""")
     assert gap <= 32, gap
     assert not loi, loi
+
+
+# ---------------------------------------------------------------- L3b/L3c/L5: ngôn từ (tĩnh, không cần trình duyệt)
+import json  # noqa: E402
+
+I18N_JS = os.path.join(GOC, "i18n.js")
+INDEX_HTML = os.path.join(GOC, "index.html")
+RE_DONG = re.compile(r'^\s+([A-Za-z0-9_]+):\s*("(?:[^"\\]|\\.)*")\s*,?\s*(?:/\*.*\*/)?\s*$')
+
+
+def _chuoi_i18n():
+    """{'vi': {khoá: chuỗi}, 'en': {...}} đọc thẳng từ i18n.js (chỉ các dòng một chuỗi)."""
+    kq, cur = {"vi": {}, "en": {}}, None
+    for dong in open(I18N_JS, encoding="utf-8").read().splitlines():
+        if re.match(r"^    vi: \{", dong):
+            cur = "vi"
+        elif re.match(r"^    en: \{", dong):
+            cur = "en"
+        m = RE_DONG.match(dong) if cur else None
+        if m:
+            try:
+                kq[cur][m.group(1)] = json.loads(m.group(2))
+            except ValueError:
+                pass
+    return kq
+
+
+def _khoa_tieu_de_html():
+    """Khoá data-i18n của mọi h1/h2/h3/summary/tab trong index.html."""
+    h = open(INDEX_HTML, encoding="utf-8").read()
+    khoa = [m.group(2) for m in re.finditer(r'<(h1|h2|h3|summary)\b[^>]*data-i18n="([^"]+)"', h)]
+    khoa += [m.group(1) for m in re.finditer(r'<(?:button|a)\b[^>]*role="tab"[^>]*data-i18n="([^"]+)"', h)]
+    return khoa
+
+
+def test_tieu_de_tab_menu_la_danh_tu_khong_bat_dau_bang_xem():
+    """L3b: tiêu đề/tab/summary không bắt đầu bằng «Xem »/«View » (sau số bước); chữ thừa đã gọt."""
+    s = _chuoi_i18n()
+    loi = []
+    for lang, dong_tu in (("vi", ("Xem ",)), ("en", ("View ",))):
+        for k in _khoa_tieu_de_html():
+            v = re.sub(r"^\d+\.\s*", "", s[lang].get(k, ""))
+            if v.startswith(dong_tu):
+                loi.append((lang, k, v))
+    assert not loi, loi
+
+
+def test_nhan_tieu_de_da_gon_theo_bang_2b():
+    s = _chuoi_i18n()
+    mong = {
+        "health_panel_title": ("2. Cảnh báo", "2. Warnings"),
+        "gt_tieu_de": ("Tra cứu {person_l}", "Look up {person_l}"),
+        "xuat_title": ("Xuất kết quả", "Export results"),
+        "xuat_tuy_chon_khac": ("Tệp xuất khác", "Other export files"),
+        "gt_hs_tieu_de": ("Tra cứu kết quả", "Look up results"),
+        "ux5b_xem_chi_tiet": ("Chi tiết", "Details"),
+        "admin_club_form_title": ("Thêm hoặc sửa {slot_sl}", None),     # Truong: GIỮ NGUYÊN
+    }
+    for k, (vi, en) in mong.items():
+        assert s["vi"][k] == vi, (k, s["vi"][k])
+        if en:
+            assert s["en"][k] == en, (k, s["en"][k])

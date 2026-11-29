@@ -70,7 +70,7 @@ def test_danh_sach_canh_bao_nam_trong_muc_gap(mo_ux5b):
     if page.locator("#healthChiTiet").is_visible():
         mo = page.locator("#healthChiTiet").evaluate("e => e.open")
         assert page.locator("#healthList").is_visible() == mo
-        assert page.inner_text("#healthChiTiet > summary") == "Xem chi tiết"
+        assert page.inner_text("#healthChiTiet > summary") == "Chi tiết"
         page.locator("#healthChiTiet > summary").click()
         assert page.locator("#healthList").is_visible() != mo
 

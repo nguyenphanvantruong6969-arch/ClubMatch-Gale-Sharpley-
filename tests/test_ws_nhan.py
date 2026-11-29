@@ -297,7 +297,7 @@ SUA_CO_Y = {
     ("ui", 'fill_sap_xep_choi'): [('Chọi cao nhất', 'Nhiều học sinh muốn nhất'), ('Most competitive', 'Most students wanting it')],
     ("ui", 'xuat_opt_dau_vao'): [('Dữ liệu đầu vào hiện tại: một Sổ nhập CLB nạp lại được', 'Dữ liệu đầu vào hiện tại, một Sổ nhập CLB để nạp lại'), ('Current input data: one Club Input Workbook that can be imported again', 'Current input data, one workbook that can be loaded again')],
     ("ui", 'xuat_opt_ket_qua'): [('Kết quả sắp xếp: một tệp Excel (danh sách học sinh, từng CLB, học sinh chưa có chỗ, thống kê)', 'Kết quả xếp, một tệp Excel (danh sách học sinh, từng CLB, học sinh chưa có chỗ, thống kê)'), ('Placement results: one Excel file (student list, each club, students without a place, statistics)', 'Placement result, one Excel file (students, each club, students without a place, statistics)')],
-    ("ui", 'xuat_title'): [('Xuất dữ liệu', 'Tải kết quả về máy'), ('Export data', 'Save results')],
+    ("ui", 'xuat_title'): [('Xuất dữ liệu', 'Xuất kết quả'), ('Export data', 'Export results')],
     # UX4-L3: chủ ý đổi chữ (Học sinh, form CLB, Buổi); chuỗi đã điền nhãn mặc định.
     ("ui", 'admin_reserve_assign_title'): [('Gán nhóm ưu tiên và xuất hồ sơ học sinh', 'Học sinh và nhóm ưu tiên'), ('Priority groups and student profile export', 'Students and priority groups')],
     ("ui", 'btn_admin_xuat_hs'): [('Xuất CSV học sinh đã đánh dấu', 'Xuất danh sách học sinh đã chọn (CSV)'), ('Export ticked students as CSV', 'Export the selected students (CSV)')],
@@ -310,7 +310,7 @@ SUA_CO_Y = {
     ("ui", 'pipeline_desc'): [('Nhập sổ nhập, bấm Chạy để xếp học sinh vào CLB, rồi tải kết quả.', 'Làm ba việc theo thứ tự: nhập sổ, xem cảnh báo, bấm Chạy.'),
                               ('Import the intake workbook, press Run to place students in clubs, then download the results.', 'Do three things in order: import the workbook, read the warnings, press Run.')],
     ("ui", 'import_panel_title'): [('Nhập dữ liệu', '1. Nhập sổ'), ('Import data', '1. Import the workbook')],
-    ("ui", 'health_panel_title'): [('Cảnh báo dữ liệu', '2. Xem cảnh báo'), ('Data warnings', '2. Read the warnings')],
+    ("ui", 'health_panel_title'): [('Cảnh báo dữ liệu', '2. Cảnh báo'), ('Data warnings', '2. Warnings')],
     ("ui", 'btn_validate'): [('Kiểm tra lại dữ liệu', 'Kiểm tra lại'), ('Re-check data', 'Re-check')],
     ("ui", 'steps_panel_title'): [('Các bước xử lý', '3. Chạy xếp'), ('Processing steps', '3. Run')],
     ("ui", 'btn_toggle'): [('Hiện/ẩn', 'Xem lịch sử'), ('Show/hide', 'Show history')],

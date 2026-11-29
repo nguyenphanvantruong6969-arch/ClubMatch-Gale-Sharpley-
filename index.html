@@ -158,7 +158,7 @@
 
       <div class="panel" id="panelCanhBao" data-gon="0">
         <div class="panel-head">
-          <h2 data-i18n="health_panel_title">2. Xem cảnh báo</h2>
+          <h2 data-i18n="health_panel_title">2. Cảnh báo</h2>
           <div class="panel-actions">
             <button class="btn btn-ghost btn-nho" type="button" id="btnMoLaiCanhBao" data-i18n="ux6_xem_lai" hidden>Xem lại</button>
             <button class="btn btn-secondary" id="btnValidate" data-i18n="btn_validate">Kiểm tra lại</button>
@@ -167,7 +167,7 @@
         <p class="hint-text" data-i18n="health_panel_hint">Cảnh báo "Nghiêm trọng" chặn việc chạy cho đến khi sửa xong. Các cảnh báo khác không chặn.</p>
         <div id="healthSummary" class="health-summary"></div>
         <details class="ux5b-gap" id="healthChiTiet" hidden>
-          <summary data-i18n="ux5b_xem_chi_tiet">Xem chi tiết</summary>
+          <summary data-i18n="ux5b_xem_chi_tiet">Chi tiết</summary>
           <div id="healthList" class="health-list"></div>
         </details>
       </div>
@@ -304,7 +304,7 @@
       <!-- UX1A-L3: tra cứu một học sinh nằm ĐẦU thẻ Kết quả (trên bảng) -->
       <!-- GT1: tra cứu một học sinh (giải thích vì sao em được/không được từng CLB); js/14_giai_trinh.js -->
       <div class="panel gt-ui" id="gtPanel">
-        <div class="panel-head"><h2 data-i18n="gt_tieu_de">Tra cứu một {person_l}</h2></div>
+        <div class="panel-head"><h2 data-i18n="gt_tieu_de">Tra cứu {person_l}</h2></div>
         <div class="panel-body">
           <!-- UX1B-L5c: ô tìm to ở đầu; các việc về mã tra cứu gập vào "Mã tra cứu…" (chỉ quản trị) -->
           <div class="search-row gt-tim-hang">
@@ -545,10 +545,10 @@
       </div>
 
       <div class="panel" id="xuatPanel">
-        <div class="panel-head"><h2 data-i18n="xuat_title">Tải kết quả về máy</h2></div>
+        <div class="panel-head"><h2 data-i18n="xuat_title">Xuất kết quả</h2></div>
         <p class="canh-bao-vang" id="xuatKetQuaKhoa" role="status" hidden data-i18n="xuat_khoa_dong">Chưa có kết quả xếp. Chạy xếp trước.</p>
         <details class="nang-cao" id="xuatNangCao">
-          <summary data-i18n="xuat_tuy_chon_khac">Chọn thêm tệp để xuất</summary>
+          <summary data-i18n="xuat_tuy_chon_khac">Tệp xuất khác</summary>
           <div class="xuat-tuy-chon">
           <label class="xuat-muc"><input type="checkbox" id="xuatKetQua" checked> <span data-i18n="xuat_opt_ket_qua">Kết quả xếp, một tệp Excel (danh sách học sinh, từng CLB, học sinh chưa có chỗ, thống kê)</span></label>
           <label class="xuat-muc xuat-muc-phu"><input type="checkbox" id="xuatKemCsv"> <span data-i18n="xuat_opt_kem_csv">Kèm các tệp CSV rời (dùng khi cần nạp sang phần mềm khác)</span></label>
@@ -1600,7 +1600,7 @@
       <p id="gtHsTruong" class="gt-hs-truong" hidden></p>
       <button type="button" class="lang-toggle" id="btnGtHsNgonNgu" data-i18n="lang_toggle_label">EN</button>
     </div>
-    <h1 id="gtHsTieuDe" data-i18n="gt_hs_tieu_de">Xem kết quả của mình</h1>
+    <h1 id="gtHsTieuDe" data-i18n="gt_hs_tieu_de">Tra cứu kết quả</h1>
     <p class="gt-hs-huong-dan" data-i18n="gt_hs_huong_dan">Nhập mã và mã tra cứu in trên phiếu.</p>
     <form id="gtHsForm" class="gt-hs-form" autocomplete="off">
       <div class="gt-hs-o">

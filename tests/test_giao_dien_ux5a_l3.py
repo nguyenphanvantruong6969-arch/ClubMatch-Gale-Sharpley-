@@ -42,8 +42,8 @@ def test_mot_nut_vang_khong_do_va_nut_fa_khong_vang(mo_ux5a, vai):  # noqa: F811
 def test_chu_moi_va_tieu_de_nhom(mo_ux5a, vai):  # noqa: F811
     page, api, loi = mo_ux5a(vai, "others")
     assert page.locator("#view-others .view-desc").count() == 0       # UX6-L1: bỏ câu mô tả thẻ
-    assert page.locator("#xuatPanel h2").inner_text().strip() == "Tải kết quả về máy"
-    assert page.locator("#xuatNangCao > summary").inner_text().strip() == "Chọn thêm tệp để xuất"
+    assert page.locator("#xuatPanel h2").inner_text().strip() == "Xuất kết quả"
+    assert page.locator("#xuatNangCao > summary").inner_text().strip() == "Tệp xuất khác"
     assert page.locator("#chiTietNhomTieuDe").first.inner_text().strip() == "Số liệu chi tiết"
     # tiêu đề nhóm đứng TRƯỚC khung đầu tiên của số liệu chi tiết
     assert page.evaluate("""() => { const h = document.getElementById('chiTietNhomTieuDe'), c = document.getElementById('clbPanel');
