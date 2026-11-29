@@ -27,7 +27,7 @@ def test_moi_id_cu_van_con():
 
 def test_quan_tri_chua_chon_em_dong_trang_thai_tao_moi_gap_va_ngan_sach(mo_ux5b):
     page, api, loi = mo_ux5b("quan_tri", "fallback")
-    assert page.inner_text("#ux5bTtNhap") == "Có thể bắt đầu sau khi chọn một học sinh ở trên."
+    assert page.inner_text("#ux5bTtNhap") == "Chọn một học sinh ở trên."
     assert page.locator("#view-fallback .view-desc").count() == 0      # UX6-L1: bỏ câu mô tả thẻ
     assert page.inner_text("#view-fallback .panel-head h2:visible") == "Tìm học sinh"
     assert page.inner_text("#ux5bTaoMoi > summary") == "Tạo học sinh mới"
