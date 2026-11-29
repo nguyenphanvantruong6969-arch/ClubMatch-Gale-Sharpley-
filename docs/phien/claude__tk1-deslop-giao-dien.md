@@ -123,3 +123,10 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | 2026-11-29 | Opus (planner) | L3b labels fixed by Truong; common-term check (SMAS/VnEdu/MISA) | audit §2b |
 | 2026-11-29 | Opus (planner) | Deep copy research, whole-software scope: audit §6, lots L3c + L5 | Truong |
 | 2026-11-29 | Sonnet (coder) | L3b, L3c, L5 (copy lots), test first, one commit each; CHANGELOG, TIEN_DO | MILESTONE READY; CI + checker pending |
+
+## Addendum 2026-11-29 (Truong: no « », no « · » separators)
+- «» → “ ” everywhere in code, i18n, comments, tests. Middle dot « · » between parts → comma ("Trang 1/5, 120 học sinh"), colon for
+  titles ("Quản trị: Nhập điểm", "Giai đoạn 2/6: …", "Buổi T2: Bài kiểm tra", "Cách xếp: {ten}"), " - " for window titles (main.py, 075_workspace.js).
+  Left alone: docs, BAO_CAO_CACH_CHAY.html, code comments.
+- Verification gap: portal tests (`test_giao_dien_dk3_cong`, `dk5_toan_trinh`, `dkl_quan_tri`, `vg3`) fail in THIS container even at
+  commit cba0c8e (before the dot change; `dk_chua_khoi_tao`), so they cannot confirm the dot change here. CI must run them.
