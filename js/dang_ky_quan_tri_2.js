@@ -222,7 +222,7 @@
       tep = xt = null; goiY.hidden = true; ten.textContent = "Đã nạp. Chọn tệp khác để nạp tiếp.";
       return r;
     };
-    const mau = DK.nut("Tải file mẫu", function () { DK.chay(this, async () => {
+    const mau = DK.nut("Tải tệp mẫu", function () { DK.chay(this, async () => {
       const r = await DK.goi("dk_excel_mau", T()); if (!r.ok) return r;
       const bin = global.atob(r.data.file_base64), u8 = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
@@ -241,9 +241,9 @@
     return h("section#dkExcel.dk-khung", {}, h("h3", {}, "Nạp từ Excel"),
       h("p.dk-phu", {}, "Một tệp .xlsx có ba trang: «Học sinh» (Mã HS, Họ tên, Lớp), «Giáo viên» (Họ tên), «Phòng» (Tên phòng, Sức chứa). Khối suy từ lớp. Nạp lại tệp đã sửa được: học sinh cũ giữ nguyên PIN."),
       khoa ? h("p.dk-phu#dkExcelKhoa", {}, "Học sinh đã bắt đầu đăng ký nên trang «Học sinh» không được nạp.") : null,
-      buoc(1, "Tải file mẫu và điền", h("div.dk-hang-nut", {}, mau)),
+      buoc(1, "Tải tệp mẫu và điền", h("div.dk-hang-nut", {}, mau)),
       buoc(2, "Chọn hoặc thả tệp đã điền", tha, ten),
-      buoc(3, "Xem trước và kết quả", xem, goiY),
+      buoc(3, "Xem trước, kết quả", xem, goiY),
       buoc(4, "Nạp", nap, pin));
   };
 

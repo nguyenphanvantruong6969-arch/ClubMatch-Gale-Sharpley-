@@ -583,24 +583,24 @@ window.I18N_ERROR_MESSAGES = {
     "en": "{student_id}: there are commitment points in column {cot} but the preference cell next to it is empty. Those points weren't saved."
   },
   "fa_loai_sai": {
-    "vi": "Loại CLB \"{loai}\" không hợp lệ. Chỉ nhận Tự do, Giới hạn hoặc Tuyển chọn.",
-    "en": "Club type \"{loai}\" isn't valid. Use Free, Limited or Selective."
+    "vi": "Loại CLB \"{loai}\" chỉ nhận Tự do, Giới hạn hoặc Tuyển chọn.",
+    "en": "Club type \"{loai}\" must be Free, Limited or Selective."
   },
   "fa_diem_san_sai": {
-    "vi": "Điểm sàn \"{diem_san}\" không hợp lệ: phải là số nguyên từ 0 đến 10.",
-    "en": "Pass mark \"{diem_san}\" isn't valid: it must be a whole number from 0 to 10."
+    "vi": "Điểm sàn \"{diem_san}\" phải là số nguyên từ 0 đến 10.",
+    "en": "Pass mark \"{diem_san}\" must be a whole number from 0 to 10."
   },
   "fa_toi_thieu_sai": {
-    "vi": "Số thành viên tối thiểu \"{so_toi_thieu}\" không hợp lệ: phải là số nguyên từ 0 trở lên.",
-    "en": "Minimum members \"{so_toi_thieu}\" isn't valid: it must be a whole number, 0 or more."
+    "vi": "Số thành viên tối thiểu \"{so_toi_thieu}\" phải là số nguyên từ 0 trở lên.",
+    "en": "Minimum members \"{so_toi_thieu}\" must be a whole number, 0 or more."
   },
   "fa_suc_chua_phong_sai": {
-    "vi": "Sức chứa phòng \"{suc_chua_phong}\" không hợp lệ: phải là số nguyên lớn hơn 0.",
-    "en": "Room capacity \"{suc_chua_phong}\" isn't valid: it must be a whole number above 0."
+    "vi": "Sức chứa phòng \"{suc_chua_phong}\" phải là số nguyên lớn hơn 0.",
+    "en": "Room capacity \"{suc_chua_phong}\" must be a whole number above 0."
   },
   "so_nhap_fa_loai_sai": {
-    "vi": "Sheet \"{sheet}\", dòng {dong} ({ten}): Loại \"{gia_tri}\" không hợp lệ. Chỉ nhận Tự do, Giới hạn hoặc Tuyển chọn.",
-    "en": "Sheet \"{sheet}\", row {dong} ({ten}): type \"{gia_tri}\" isn't valid. Use Free, Limited or Selective."
+    "vi": "Sheet \"{sheet}\", dòng {dong} ({ten}): Loại \"{gia_tri}\" chỉ nhận Tự do, Giới hạn hoặc Tuyển chọn.",
+    "en": "Sheet \"{sheet}\", row {dong} ({ten}): type \"{gia_tri}\" must be Free, Limited or Selective."
   },
   "so_nhap_fa_diem_san_sai": {
     "vi": "Sheet \"{sheet}\", dòng {dong} ({ten}): Điểm sàn \"{gia_tri}\" phải là số nguyên từ 0 đến 10.",

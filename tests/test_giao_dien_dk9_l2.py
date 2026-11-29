@@ -74,7 +74,7 @@ def test_a_khoi_co_mot_nut_vang_tat_va_moi_nut_du_44px(cong):
     assert nap.inner_text() == "Nạp" and nap.is_disabled() and "btn-primary" in nap.get_attribute("class")
     for b in k.locator(".btn:visible").all():
         assert b.bounding_box()["height"] >= 44 and b.bounding_box()["width"] >= 44
-    assert pg.locator("#dkExcelMau").inner_text() == "Tải file mẫu" and pg.locator("#dkExcelChon").is_visible()
+    assert pg.locator("#dkExcelMau").inner_text() == "Tải tệp mẫu" and pg.locator("#dkExcelChon").is_visible()
     assert pg.locator("#dkExcelKhoa").count() == 0
 
 

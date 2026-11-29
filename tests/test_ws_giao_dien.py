@@ -340,11 +340,11 @@ def test_doi_ngon_ngu_khi_man_chon_dang_mo(mo_trang):
     page, _, _, loi = mo_trang()
     page.locator("#btnWorkspace").click()
     page.wait_for_selector("#wsTieuDe")          # danh sách vẽ sau khi backend trả lời
-    assert "Chọn không gian làm việc" in page.locator("#wsHop").inner_text()
+    assert "Không gian làm việc" in page.locator("#wsHop").inner_text()
     page.evaluate("window.I18N.setLang('en')")   # nút EN nằm sau màn chọn nên không bấm được
     page.wait_for_function("document.documentElement.lang === 'en'")
     chu = page.locator("#wsHop").inner_text()
-    assert "Choose a workspace" in chu and "Chọn không gian làm việc" not in chu
+    assert "Workspace" in chu and "Không gian làm việc" not in chu
     assert not loi, loi
 
 

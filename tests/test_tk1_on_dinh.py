@@ -361,3 +361,70 @@ def test_vung_xoa_du_lieu_goi_dung_ten_hau_qua_va_tran_an_sao_luu():
         assert "Làm lại từ đầu" not in s[lang].values() and "Start over" not in s[lang].values()
     h = open(INDEX_HTML, encoding="utf-8").read()
     assert "Làm lại từ đầu" not in h
+
+
+# ---------------------------------------------------------------- L5: rà chữ toàn phần mềm (audit TK1 §6.3, §6.4)
+RECOVERY_HTML = os.path.join(GOC, "recovery.html")
+DK_QT2_JS = os.path.join(GOC, "js", "dang_ky_quan_tri_2.js")
+DONG_TU_DAU_TIEU_DE = {"vi": ("Xem ", "Chọn ", "Tải ", "Làm "), "en": ("View ", "Choose ", "Download ", "Select ")}
+
+
+def test_khong_tieu_de_h1_h2_nao_bat_dau_bang_dong_tu_thua():
+    """§6.4 quy tắc 1: tiêu đề = danh từ. Quét h1/h2 của index.html và h2 do JS dựng (ws_chon_title)."""
+    h = open(INDEX_HTML, encoding="utf-8").read()
+    khoa = [m.group(2) for m in re.finditer(r'<(h1|h2)\b[^>]*data-i18n="([^"]+)"', h)] + ["ws_chon_title"]
+    s = _chuoi_i18n()
+    loi = []
+    for lang, dong_tu in DONG_TU_DAU_TIEU_DE.items():
+        for k in khoa:
+            v = re.sub(r"^\d+\.\s*", "", s[lang].get(k, ""))
+            if v.startswith(dong_tu):
+                loi.append((lang, k, v))
+    assert not loi, loi
+
+
+def test_chuoi_vi_khong_con_tu_file_va_nhan_6_3_da_doi():
+    """§6.4 quy tắc 3 («tệp», không «file») + bảng §6.3 (khoá giữ nguyên, chỉ đổi chữ)."""
+    s = _chuoi_i18n()
+    co_file = [k for k, v in s["vi"].items() if re.search(r"\bfile\b", v, re.I)]
+    assert not co_file, co_file
+    mong = {
+        "btn_reset_entry": ("Xoá phiếu của {person_l} này", "Clear this {person_l}'s entry"),
+        "btn_wh_xoa_tat_ca": ("Xoá mọi điểm quyết tâm", "Delete all commitment points"),
+        "btn_restore_backup": ("Khôi phục bản sao lưu gần nhất", "Restore the latest backup"),
+        "btn_start_fresh": ("Bắt đầu dữ liệu mới", "Start with new data"),
+        "ws_chon_title": ("Không gian làm việc", "Workspace"),
+        "cb_duong_title": ("Cách làm việc", "Way of working"),
+        "admin_tai_buoi_title": ("Theo {session_l}", None),
+        "mt1_chon_nhom": ("Nhóm", "Group"),
+        "nkhd_reset_data": ("Xoá tất cả dữ liệu", "Delete all data"),
+        "recovery_kg_cach_tieu_de": ("Chọn một trong hai cách:", "Choose one of the two ways:"),
+        "recovery_error_detail_label": ("Chi tiết kỹ thuật", "Technical details"),
+        "recovery_error_detail_goi_y": ("Gửi cho người hỗ trợ nếu cần.", "Send to support if needed."),
+    }
+    for k, (vi, en) in mong.items():
+        assert s["vi"][k] == vi, (k, s["vi"][k])
+        if en:
+            assert s["en"][k] == en, (k, s["en"][k])
+
+
+def test_cong_dang_ky_dung_tep_va_tran_tieu_de_gon():
+    t = open(DK_QT2_JS, encoding="utf-8").read()
+    assert "Tải file mẫu" not in t and t.count("Tải tệp mẫu") == 2
+    assert 'buoc(3, "Xem trước, kết quả"' in t
+
+
+def test_man_phuc_hoi_khong_viet_hoa_nhan_manh_va_tach_goi_y_khoi_tieu_de():
+    h = open(RECOVERY_HTML, encoding="utf-8").read()
+    for tu in ("MỘT", "NGUYÊN", "KHÔNG bị mất"):
+        assert tu not in h, tu
+    assert 'data-i18n="recovery_error_detail_label">Chi tiết kỹ thuật</summary>' in h
+    assert 'data-i18n="recovery_error_detail_goi_y"' in h
+
+
+def test_thong_bao_loi_fa_noi_ro_sai_gi_khong_dung_khong_hop_le():
+    """§6.4 quy tắc 5: câu đã nói rõ sai gì thì bỏ «không hợp lệ» / «isn't valid» (mã lỗi giữ nguyên)."""
+    from i18n_errors import MESSAGES
+    for ma in ("fa_loai_sai", "fa_diem_san_sai", "fa_toi_thieu_sai", "fa_suc_chua_phong_sai", "so_nhap_fa_loai_sai"):
+        assert "không hợp lệ" not in MESSAGES[ma]["vi"], ma
+        assert "isn't valid" not in MESSAGES[ma]["en"], ma

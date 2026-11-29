@@ -27,18 +27,19 @@
       <p><span data-i18n="recovery_kg_thu_muc">Thư mục của chương trình:</span>
         <code id="khongGhiDuocThuMuc"></code></p>
       <p data-i18n="recovery_kg_vi_sao">Windows đang chặn chương trình tạo tệp trong thư mục này, nên nó không lưu được dữ liệu.</p>
-      <p class="recovery-kg-cach" data-i18n="recovery_kg_cach_tieu_de">Cách sửa — làm MỘT trong hai cách:</p>
+      <p class="recovery-kg-cach" data-i18n="recovery_kg_cach_tieu_de">Chọn một trong hai cách:</p>
       <ol>
-        <li data-i18n="recovery_kg_cach_1">Đóng chương trình. Chuyển NGUYÊN thư mục chương trình sang một chỗ đơn giản, ví dụ C:\RBDA (tạo thư mục này ngay trong ổ C:, không đặt trong Documents, Desktop hay OneDrive). Rồi mở lại PhanBoCauLacBo.exe.</li>
+        <li data-i18n="recovery_kg_cach_1">Đóng chương trình. Chuyển cả thư mục chương trình sang một chỗ đơn giản, ví dụ C:\RBDA (tạo thư mục này ngay trong ổ C:, không đặt trong Documents, Desktop hay OneDrive). Rồi mở lại PhanBoCauLacBo.exe.</li>
         <li data-i18n="recovery_kg_cach_2">Hoặc giữ nguyên chỗ cũ và cho phép chương trình: Bảo mật Windows → Bảo vệ khỏi vi-rút và mối đe doạ → Bảo vệ khỏi mã độc tống tiền → Quyền truy cập thư mục được kiểm soát → Cho phép ứng dụng → thêm PhanBoCauLacBo.exe. Rồi mở lại chương trình.</li>
       </ol>
-      <p data-i18n="recovery_kg_khong_mat">Dữ liệu cũ (nếu có) KHÔNG bị mất — không cần bấm khôi phục hay bắt đầu lại.</p>
+      <p data-i18n="recovery_kg_khong_mat">Dữ liệu cũ (nếu có) không bị mất. Không cần bấm khôi phục hay bắt đầu lại.</p>
       <button type="button" class="btn btn-primary" id="btnKiemLaiThuMuc" data-i18n="btn_kiem_lai_thu_muc">Kiểm tra lại</button>
     </div>
 
     <div id="phanKhoiPhuc">
     <details class="recovery-error-detail">
-      <summary data-i18n="recovery_error_detail_label">Chi tiết kỹ thuật (gửi cho người hỗ trợ nếu cần)</summary>
+      <summary data-i18n="recovery_error_detail_label">Chi tiết kỹ thuật</summary>
+      <p class="hint-text" data-i18n="recovery_error_detail_goi_y">Gửi cho người hỗ trợ nếu cần.</p>
       <pre id="initErrorDetail"></pre>
     </details>
 
@@ -56,8 +57,8 @@
     <p id="noBackupsMsg" hidden></p>
 
     <div class="recovery-actions">
-      <button type="button" class="btn btn-primary" id="btnRestoreBackup" data-i18n="btn_restore_backup">Khôi phục từ bản sao lưu gần nhất</button>
-      <button type="button" class="btn btn-danger" id="btnStartFresh" data-i18n="btn_start_fresh">Bắt đầu với dữ liệu trống</button>
+      <button type="button" class="btn btn-primary" id="btnRestoreBackup" data-i18n="btn_restore_backup">Khôi phục bản sao lưu gần nhất</button>
+      <button type="button" class="btn btn-danger" id="btnStartFresh" data-i18n="btn_start_fresh">Bắt đầu dữ liệu mới</button>
     </div>
     </div>
 
