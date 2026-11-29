@@ -22,7 +22,7 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
       sidebar "Tài khoản" as secondary/quiet.
 - [ ] Final: 3 screenshots (before/after) at 1366×768 in branch file notes; CHANGELOG + TIEN_DO (rule 6).
 
-- [ ] L3b (must, added by Truong 2026-11-29, AFTER L4) Trim needless words: headings/tabs/menu = nouns, buttons =
+- [x] L3b (must, added by Truong 2026-11-29, AFTER L4) Trim needless words: headings/tabs/menu = nouns, buttons =
       verb+object. Table + rule in `docs/ke_hoach/TK1_DESLOP_GIAO_DIEN.md` §2b (e.g. "Xem cảnh báo" → "Cảnh báo").
       Sweep every visible h1/h2/h3/summary/tab label in i18n.js vi+en and index.html defaults; keep keys; no
       i18n_errors.py change. Tests matching old text (seen: test_giao_dien_ux5b_l2, test_ws_nhan,
@@ -30,22 +30,23 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
       Truong 2026-11-29: `admin_club_form_title` KEEP "Thêm hoặc sửa"; `gt_hs_tieu_de` = "Tra cứu kết quả" /
       "Look up results". Use common VN terms "Xuất" (export) and "Tra cứu" (look up); unsure label -> "Decisions".
 
-- [ ] L3c (must, Truong 2026-11-29) Rename "Làm lại từ đầu"/"Start over" (`ql_tab_du_lieu`, `danger_zone_title`) to
+- [x] L3c (must, Truong 2026-11-29) Rename "Làm lại từ đầu"/"Start over" (`ql_tab_du_lieu`, `danger_zone_title`) to
       "Xoá dữ liệu"/"Delete data" + reassurance line in `danger_zone_desc` (auto-backup). Audit §6.3 rows 1–4.
-- [ ] L5 (must, Truong 2026-11-29: scope = WHOLE software) Copy sweep by audit §6.4 rules over i18n.js (vi+en),
+- [x] L5 (must, Truong 2026-11-29: scope = WHOLE software) Copy sweep by audit §6.4 rules over i18n.js (vi+en),
       portal js/dang_ky*.js + dang_ky.html, recovery.html/recovery.js, i18n_errors.py (then `python tao_i18n_js.py`),
       human-readable PDF/Excel titles. Table §6.3 = known changes; anything else ambiguous -> "Decisions" for Truong.
       Never change i18n keys, CSV headers, or error codes. Test: no "file" in vi strings; no h1/h2 starting with a verb
       from {Xem, Chọn, Tải, Làm}; i18n sync test green.
 ## Current state (overwrite each handoff)
-- MILESTONE 2 READY (L0–L4 done and pushed). Truong: start the checker for L3–L4 (protocol §4); checker for L0–L2
-  (milestone 1) had not written its file when last looked. Then: final gate (CI green), CHANGELOG, TIEN_DO.
-- L4: KPI cards lost the 4 px left bar (meaning stays in `.kpi-phu` text, colours now `--rust-text`/`--gold-text`);
-  «?» of «Chia CLB theo loại» inline with its label (`.mt2-dong`, note opens as a floating box); sidebar «Tài khoản» is a
-  quiet outlined button (44 px kept); `.import-queue[hidden]` fix removes the extra bottom padding of «1. Nhập sổ».
-- Tests: `tests/test_tk1_on_dinh.py` 13 green; 8 related files (116 tests: mt2, tom_tat_ket_qua, ux6_l1, upload, ux2_nut,
-  fg9, sg10, ux5a_l2) green; `kiem_nhanh.py` 7/7; `ruff` clean; portal login pixel-identical.
-- Not yet: checker verdicts, GitHub Actions (coverage ≥ 85 %, Windows build), CHANGELOG, TIEN_DO.
+- MILESTONE READY for the checker: L3b, L3c, L5 done and pushed (commits d3ef8f4, 73fcf71, cba0c8e), on top of L0–L4.
+  CHANGELOG + TIEN_DO written. Checker for L0–L2 / L3–L4 verdicts still not seen by this session.
+- Tests: `tests/test_tk1_on_dinh.py` 21 green; related files per lot green (ux5a_l3, ux5b_l2, ws_nhan, ux4_l2, xoa_du_lieu,
+  t3_l1, quan_ly_tab_con, doi_ngon_ngu, ws_giao_dien, dk9_l2, t3_l2_van_hanh, t3_l2_buoi, i18n_sync, phuc_hoi, fa_du_lieu);
+  `kiem_nhanh.py` 7/7 after `git fetch origin main`; `ruff` clean.
+- Not yet (final gate, protocol §5): GitHub Actions (coverage ≥ 85 %, Windows build) cannot run here; `soat-ma` four tiers not
+  run (only `kiem_nhanh`); 3 before/after screenshots at 1366×768; full suite not run (Truong did not ask).
+- Environment note: this container had no `.venv` and no `playwright` module; installed `playwright ruff pypdf pillow python-docx`
+  with pip (pywebview does not build on Linux, tests do not need it).
 
 ## Decisions and gotchas (keep short)
 - Control heights 36/44 chosen because both already exist (6× and 10× in style.css) and 44 = kiosk touch target.
@@ -72,13 +73,38 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
   padding of the panel); fixed with `.import-queue[hidden]{display:none}`. «?» popover is scoped to `#mt2ChiaLoai` only;
   the other three `.ux6-hoi` keep the old stacked layout (not in the audit).
 
+- L3b: `ux1a_nut_canh_bao` (button «Xem cảnh báo» in the «Việc tiếp theo» strip) KEPT: it is verb+object, a button. The audit table
+  row means the step heading `health_panel_title` («2. Xem cảnh báo» → «2. Cảnh báo» / «2. Warnings»); done there. Also
+  `ux5b_xem_chi_tiet` («Xem chi tiết» summary) → «Chi tiết» / «Details» (the only other «Xem …» heading/summary). The sentence
+  `ux5b_tt_buoc_chay` («… Xem cảnh báo rồi bấm …») is prose, kept. «Xuất tệp khác» (`ux1a_xuat_menu`) and new «Tệp xuất khác»
+  (`xuat_tuy_chon_khac`) are near-identical but sit in different panels; left as in the audit table.
+- Old-text tests updated (one reason each): `test_giao_dien_ux5a_l3` (xuat_title/xuat_tuy_chon_khac new text), `test_giao_dien_ux5b_l2`
+  (summary «Chi tiết»), `test_ws_nhan` `SUA_CO_Y` (baseline→new for every renamed key; keys unchanged), `test_giao_dien_ux4_l2`,
+  `test_giao_dien_t3_l1`, `test_giao_dien_quan_ly_tab_con`, `test_giao_dien_xoa_du_lieu`, `test_giao_dien_ux5b_l4` («Làm lại từ đầu» →
+  «Xoá dữ liệu»), `test_giao_dien_dk9_l2` («Tải file mẫu» → «Tải tệp mẫu»), `test_giao_dien_t3_l2_van_hanh` (btn_reset_entry),
+  `test_ws_giao_dien` (ws_chon_title).
+- L3c: `btn_reset_all` is now «Xoá tất cả dữ liệu»; the confirm text `confirm_reset_all` does not mention CLB unless results exist, but the
+  toast afterwards does (`toast_reset_all_done`). Audit §6.3 asserted «cả CLB đã có trong câu xác nhận» — only partly true.
+- L5 judgement calls: `btn_reset_entry` uses the placeholder («Xoá phiếu của {person_l} này», not literal «em») so other sectors still
+  read right. New key `recovery_error_detail_goi_y` added (vi + en) for the hint moved out of the summary; no existing key renamed.
+  `nkhd_reset_data` («Xoá toàn bộ dữ liệu» → «Xoá tất cả dữ liệu», en «Reset all data» → «Delete all data») aligned with the button.
+  Five FA error messages lost «không hợp lệ»/«isn't valid» because the sentence already says what is wrong; the other ~15 «không hợp lệ»
+  messages (e.g. `csv_club_fa_invalid`, attendance, round 2, feedback, role, block) were NOT touched: the cause is a variable or a list.
+- FOR TRUONG (ambiguous, not done): (1) export buttons with «(Excel)» / «(CSV)» (e.g. `btn_xuat_ly_do`, `btn_xuat_khieu_nai`,
+  `btn_xuat_bien_ban`, 8 in all): rule 4 says parentheses → hint line; format tag is useful, so left. (2) `admin_tai_buoi_title`
+  vi «Theo buổi» is vaguer than «Tải theo buổi» («tải» = demand); en kept «Demand by {session_l}». (3) Portal h1 «Xem lại và gửi» and
+  h3 steps «Bước 1. Chọn CLB dự thi…» start with verbs: they are instructions in a flow, left. (4) PDF/Excel titles: grep found no verb-led
+  or «file» titles, no change. (5) Microsoft vi style guide still unchecked (audit §6.2): «xoá/khoá» spelling kept.
+
 ## Next steps (ordered)
-0. L3b (trim words) — do it after the MILESTONE 2 checker verdict (or now if no checker is running); it joins MILESTONE 2 review.
+0. L3b/L3c/L5 done (copy lots): checker reviews them together with L3–L4 (protocol §4).
 1. Checker reviews L0–L2 → `docs/phien/claude__tk1-deslop-giao-dien__checker.md`; fix findings (≤ 2 rounds).
 2. Checker for milestone 2 → verdict file; fix findings (≤ 2 rounds).
 3. Final gate (protocol §5), CHANGELOG, TIEN_DO, 3 screenshots.
 
 ## Files touched
+- L3b/L3c/L5: i18n.js, i18n_errors.py (+ i18n_loi.js regenerated), index.html, recovery.html, js/dang_ky_quan_tri_2.js, 11 old-text test files,
+  tests/test_tk1_on_dinh.py, CHANGELOG.md, docs/ke_hoach/TIEN_DO.md
 - docs/ke_hoach/TK1_DESLOP_GIAO_DIEN.md: audit + research
 - docs/phien/claude__tk1-deslop-giao-dien.md, docs/phien/TK1_GIAO_THUC.md: plan
 - L0: docs/ke_hoach/SO_DANG_KY_33_MUC.md, ke_hoach_thay_doi.json. L1: style.css, tests/test_tk1_on_dinh.py,
@@ -96,3 +122,4 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | 2026-11-29 | Opus (planner) | Added lot L3b (trim needless words) per Truong; audit §2b | coder picks up next |
 | 2026-11-29 | Opus (planner) | L3b labels fixed by Truong; common-term check (SMAS/VnEdu/MISA) | audit §2b |
 | 2026-11-29 | Opus (planner) | Deep copy research, whole-software scope: audit §6, lots L3c + L5 | Truong |
+| 2026-11-29 | Sonnet (coder) | L3b, L3c, L5 (copy lots), test first, one commit each; CHANGELOG, TIEN_DO | MILESTONE READY; CI + checker pending |

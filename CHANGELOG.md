@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-11-29 — TK1 (gỡ "slop" giao diện kiosk: thang token, một hệ điều khiển, tab chung, chữ gọn; chỉ giao diện)
+
+- L1–L4 (đã đẩy trước): token chữ/khoảng cách/chiều cao 36·44/bo góc/bóng/thời lượng và `scrollbar-gutter` trong `style.css`; một hệ nút/ô nhập (bỏ `.btn-goi-y`); một thành phần tab + thanh «Việc tiếp theo» cao cố định; KPI bỏ vạch trái, «?» cùng dòng nhãn, nút «Tài khoản» tĩnh.
+- L3b (gọt chữ thừa ở tiêu đề): `health_panel_title` «2. Cảnh báo», `gt_tieu_de` «Tra cứu {person_l}», `xuat_title` «Xuất kết quả», `xuat_tuy_chon_khac` «Tệp xuất khác», `gt_hs_tieu_de` «Tra cứu kết quả», `ux5b_xem_chi_tiet` «Chi tiết» (vi + en; `admin_club_form_title` giữ nguyên theo Truong).
+- L3c: «Làm lại từ đầu» → «Xoá dữ liệu» (`ql_tab_du_lieu`, `danger_zone_title`); `danger_zone_desc` thêm câu «Trước khi xoá, chương trình tự sao lưu.»; `btn_reset_students` «Xoá {person_l}, giữ {slot_sl}», `btn_reset_all` «Xoá tất cả dữ liệu».
+- L5 (rà chữ toàn phần mềm, audit §6.3–§6.4): tiêu đề danh từ (`ws_chon_title`, `cb_duong_title`, `admin_tai_buoi_title`, `mt1_chon_nhom`); nút gọn (`btn_reset_entry`, `btn_wh_xoa_tat_ca`, `btn_restore_backup`, `btn_start_fresh`, `nkhd_reset_data`); cổng đăng ký «Tải tệp mẫu» (hết «file») và «Xem trước, kết quả»; màn phục hồi bỏ chữ HOA nhấn mạnh, «Chi tiết kỹ thuật» + dòng gợi ý riêng (khoá mới `recovery_error_detail_goi_y`, vi + en); `i18n_errors.py`: năm lỗi FA (`fa_loai_sai`, `fa_diem_san_sai`, `fa_toi_thieu_sai`, `fa_suc_chua_phong_sai`, `so_nhap_fa_loai_sai`) nói rõ sai gì, bỏ «không hợp lệ» (mã lỗi giữ nguyên; `python tao_i18n_js.py` đã chạy).
+- Test mới: `tests/test_tk1_on_dinh.py` (21 ca; L3b +2, L3c +1, L5 +5). Test chữ cũ sửa kèm lý do trong `docs/phien/claude__tk1-deslop-giao-dien.md` (mục Decisions): `test_ws_nhan.py` (`SUA_CO_Y`), `test_giao_dien_ux5a_l3.py`, `test_giao_dien_ux5b_l2.py`, `test_giao_dien_ux4_l2.py`, `test_giao_dien_t3_l1.py`, `test_giao_dien_quan_ly_tab_con.py`, `test_giao_dien_xoa_du_lieu.py`, `test_giao_dien_ux5b_l4.py`, `test_giao_dien_dk9_l2.py`, `test_giao_dien_t3_l2_van_hanh.py`, `test_ws_giao_dien.py`.
+- Không đổi khoá i18n có sẵn, tiêu đề cột CSV, mã lỗi, schema hay thuật toán; `kiem_nhanh.py` 7/7 (15 ca trùng khít).
+
 ## 2026-11-28 — CT1-FIX5 (sửa 6 test đỏ của bộ đầy đủ trên CI, run 46102624745)
 
 - `tests/test_gt4_nhat_ky_doc.py` (vi, en): thiếu nhãn nhật ký cho hai hàm xuất mới → thêm `nkhd_export_de_xuat_chi_tieu_csv`, `nkhd_export_xem_xet_chi_tieu_csv` (vi + en) trong `i18n.js`.
