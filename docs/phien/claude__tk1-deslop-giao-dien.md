@@ -30,6 +30,13 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
       Truong 2026-11-29: `admin_club_form_title` KEEP "Thêm hoặc sửa"; `gt_hs_tieu_de` = "Tra cứu kết quả" /
       "Look up results". Use common VN terms "Xuất" (export) and "Tra cứu" (look up); unsure label -> "Decisions".
 
+- [ ] L3c (must, Truong 2026-11-29) Rename "Làm lại từ đầu"/"Start over" (`ql_tab_du_lieu`, `danger_zone_title`) to
+      "Xoá dữ liệu"/"Delete data" + reassurance line in `danger_zone_desc` (auto-backup). Audit §6.3 rows 1–4.
+- [ ] L5 (must, Truong 2026-11-29: scope = WHOLE software) Copy sweep by audit §6.4 rules over i18n.js (vi+en),
+      portal js/dang_ky*.js + dang_ky.html, recovery.html/recovery.js, i18n_errors.py (then `python tao_i18n_js.py`),
+      human-readable PDF/Excel titles. Table §6.3 = known changes; anything else ambiguous -> "Decisions" for Truong.
+      Never change i18n keys, CSV headers, or error codes. Test: no "file" in vi strings; no h1/h2 starting with a verb
+      from {Xem, Chọn, Tải, Làm}; i18n sync test green.
 ## Current state (overwrite each handoff)
 - MILESTONE 2 READY (L0–L4 done and pushed). Truong: start the checker for L3–L4 (protocol §4); checker for L0–L2
   (milestone 1) had not written its file when last looked. Then: final gate (CI green), CHANGELOG, TIEN_DO.
@@ -88,3 +95,4 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | 2026-11-29 | Sonnet (coder) | L4 detail cleanup; MILESTONE 2 READY | stopped for checker |
 | 2026-11-29 | Opus (planner) | Added lot L3b (trim needless words) per Truong; audit §2b | coder picks up next |
 | 2026-11-29 | Opus (planner) | L3b labels fixed by Truong; common-term check (SMAS/VnEdu/MISA) | audit §2b |
+| 2026-11-29 | Opus (planner) | Deep copy research, whole-software scope: audit §6, lots L3c + L5 | Truong |

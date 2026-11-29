@@ -1,6 +1,7 @@
 # TK1 — Gỡ "slop" giao diện kiosk: bản soát và hướng nghiên cứu (28/11/2026)
 
-> Phạm vi: chỉ giao diện kiosk (`index.html`, `style.css`, `js/*.js`), KHÔNG đụng backend, thuật toán, CSV, schema.
+> Phạm vi: §1–§5 giao diện kiosk; **§6 (29/11) mở rộng phần ngôn từ ra TOÀN phần mềm** (kiosk, cổng đăng ký, màn phục hồi,
+> thông báo lỗi, tiêu đề tệp xuất). KHÔNG đụng thuật toán, schema, tên cột CSV (bất biến 7), tên khoá i18n.
 > Bằng chứng: đo trực tiếp `style.css` + chụp 6 thẻ ở 1366×768 và 1024×700 với bộ 120 HS (seed 42).
 > "Slop" ở đây = những dấu hiệu khiến giao diện trông như ghép vội: kích thước đoán mò, nhiều kiểu cho cùng một việc,
 > bố cục nhảy khi đổi thẻ, trang trí không mang nghĩa.
@@ -78,3 +79,58 @@ Bảng màu ít, trung tính, có token và bản tối; font Be Vietnam Pro đ�
 | L4 | Dọn chi tiết: KPI bỏ viền trái, "?" mồ côi, đệm thẻ, nút Tài khoản | Tuỳ chọn |
 Kiểm nhận: test Chromium đo (a) mọi nút trong một hàng cùng cao, (b) tọa độ trái của `h1` bằng nhau ở mọi thẻ,
 (c) bề rộng tab không đổi khi chọn và khi đổi vi↔en, (d) số cỡ chữ khác nhau trong `style.css` ≤ 8.
+
+## 6. Ngôn từ toàn phần mềm — nghiên cứu sâu (29/11/2026)
+
+### 6.1 Quét số liệu (vi)
+| Đo | Số | Nhận xét |
+|---|---|---|
+| Chuỗi giao diện vi (`i18n.js`) | 1 621 | — |
+| Thông báo lỗi (`i18n_errors.py`) | 490 mã; 136 có "Hãy/Vui lòng" | "Hãy …" trong lỗi là tự nhiên trong tiếng Việt → giữ; chỉ bỏ ở tiêu đề/nút |
+| Tiêu đề bắt đầu bằng động từ thừa | 9 | xem bảng 6.3 |
+| Nút dài > 5 từ | 12 | xem bảng 6.3 |
+| "tệp" vs "file" | kiosk 60/2, cổng 14/7 | cổng đăng ký lẫn tiếng Anh "file" → thống nhất **tệp** |
+| "xoá/khoá" vs "xóa/khóa" | 113 / 0 | đã nhất quán kiểu đặt dấu cũ (xoá, khoá) → GIỮ, không trộn |
+| "Bấm" vs "Nhấn" | 22 / 0 | nhất quán → giữ "Bấm" |
+| "không hợp lệ" | 9+ (lỗi) | từ máy móc; nói rõ sai gì ("Chỉ tiêu phải lớn hơn 0") — chỉ sửa khi câu đã có phần giải thích thì bỏ cụm này |
+
+### 6.2 Nguồn và điều rút ra
+- **Hệ điều hành điện thoại tiếng Việt** (Apple vi-VN): việc nguy hiểm được gọi thẳng tên hậu quả — "Xoá tất cả nội dung và
+  cài đặt", tách bạch với "Đặt lại tất cả cài đặt" (không mất dữ liệu). → Gọi đúng việc: **"Xoá dữ liệu"**, không nói tránh
+  "Làm lại từ đầu" (vừa mơ hồ, vừa nghe như trách người dùng làm hỏng).
+- **GitHub Primer "danger zone"**: việc xoá lớn để trong vùng riêng ở phần cài đặt, nhãn chữ rõ ("Delete repository"),
+  không chỉ dựa vào màu đỏ. **GOV.UK**: nút đỏ dùng rất ít; nhãn nêu hậu quả ("Delete draft").
+- **NN/g UI copy**: nhãn lệnh nói đúng việc bằng ít chữ nhất; nút xác nhận lặp lại động từ, không dùng "OK".
+- **Phần mềm trường học/kế toán VN** (SMAS, VnEdu, MISA): "Xuất Excel", "Tra cứu" là từ quen → dùng.
+- **Material (bản vi)** và bài UX tiếng Việt: viết như người nói với người, đơn giản, nhất quán một tên cho một việc.
+- **Chưa kiểm được**: Microsoft Vietnamese Style Guide (PDF) — không mở được trong phiên này; Quyết định 1989/QĐ-BGDĐT
+  về vị trí dấu thanh — tìm thấy văn bản nhưng không đọc được điều khoản. Vì vậy giữ kiểu "xoá" đang dùng nhất quán.
+
+### 6.3 Đổi cụ thể (vi / en) — ngoài bảng §2b
+| Khoá | Hiện tại | Đề xuất | Ghi chú |
+|---|---|---|---|
+| `ql_tab_du_lieu`, `danger_zone_title` | Làm lại từ đầu / Start over | **Xoá dữ liệu / Delete data** | Truong chốt 29/11 |
+| `danger_zone_desc` | "…Muốn làm lại với bộ dữ liệu khác, hãy xoá ở đây trước…" | thêm câu trấn an: "Trước khi xoá, chương trình tự sao lưu." | đúng thực tế: toast có `{backup_name}` |
+| `btn_reset_students` | Xoá toàn bộ {person_l} (giữ {slot_sl}) | Xoá {person_l}, giữ {slot_sl} | bỏ "toàn bộ" + ngoặc |
+| `btn_reset_all` | Xoá toàn bộ dữ liệu (cả {slot_sl}) | Xoá tất cả dữ liệu | phần "cả CLB" đã có trong câu xác nhận |
+| `btn_reset_entry` | Xoá toàn bộ phiếu của {person_l} này | Xoá phiếu của em này | |
+| `btn_wh_xoa_tat_ca` | Xoá điểm quyết tâm của tất cả {person_l} | Xoá mọi điểm quyết tâm | |
+| `btn_restore_backup` | Khôi phục từ bản sao lưu gần nhất | Khôi phục bản sao lưu gần nhất | |
+| `btn_start_fresh` | Bắt đầu với dữ liệu trống | Bắt đầu dữ liệu mới | |
+| `ws_chon_title` | Chọn không gian làm việc | Không gian làm việc | tiêu đề = danh từ |
+| `cb_duong_title` | Chọn đường làm việc | Cách làm việc | Truong duyệt |
+| `admin_tai_buoi_title` | Tải theo {session_l} | Theo {session_l} | |
+| `mt1_chon_nhom` | Chọn nhóm: | Nhóm | nhãn ô chọn không cần động từ |
+| cổng: "Tải file mẫu" | — | Tải tệp mẫu | thống nhất "tệp" |
+| cổng: "Xem trước và kết quả" | — | Xem trước, kết quả | |
+| recovery: "Cách sửa — làm MỘT trong hai cách:" | — | Chọn một trong hai cách: | bỏ CHỮ HOA để nhấn mạnh (nghe như quát) |
+| recovery: "Chi tiết kỹ thuật (gửi cho người hỗ trợ nếu cần)" | — | Chi tiết kỹ thuật | phần ngoặc thành dòng gợi ý nhỏ |
+
+### 6.4 Bộ quy tắc ngôn từ (dán vào đầu giao thức coder)
+1. Tiêu đề / tab / menu / nhãn ô = **danh từ**. Nút = **động từ + đối tượng**, ≤ 4 từ nếu được.
+2. Việc nguy hiểm gọi **thẳng tên hậu quả** ("Xoá…"), lịch sự bằng câu trấn an (có sao lưu), không bằng nói tránh.
+3. Một việc một tên: **tệp** (không "file"), **Xuất** (lưu ra máy), **Tra cứu** (tìm xem), **Bấm**, **xoá/khoá** (kiểu dấu đang dùng).
+4. Không viết HOA để nhấn mạnh; không dấu "!" trong thông báo; ngoặc đơn trong nút → chuyển vào câu gợi ý.
+5. Thông báo lỗi: nói **sai gì + làm gì**; "Hãy …" được giữ ở lỗi; bỏ "không hợp lệ" khi câu đã nói rõ sai gì.
+6. en đổi song song vi; không đổi tên khoá; lỗi chỉ sửa trong `i18n_errors.py` rồi chạy `python tao_i18n_js.py` (bất biến 6).
+7. Không đổi tiêu đề cột CSV (bất biến 7). Chữ trong PDF/Excel người đọc thấy được sửa theo cùng quy tắc.
