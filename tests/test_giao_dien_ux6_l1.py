@@ -49,7 +49,7 @@ def test_cau_va_nut_thanh_tiep_theo_ngan_va_khong_lap_so():
         vi = re.search(r"\bux1a_cau_%s: \"([^\"]*)\"" % ten, NGUON["i18n.js"]).group(1)
         assert len(vi) <= 45, (ten, vi)
         nut = re.search(r"\bux1a_nut_%s: \"([^\"]*)\"" % ten, NGUON["i18n.js"]).group(1)
-        assert "{n}" not in nut, (ten, nut)
+        assert ("{n}" in nut) == (ten == "xu_ly") and "{n}" not in vi, (ten, vi, nut)   # TK1-L3: số em nằm ở NÚT «Xem {n} … chưa có …», câu không lặp số
 
 
 def test_thanh_tiep_theo_mot_cau_mot_nut_cung_cho_moi_the(mo_ux5a):  # noqa: F811
