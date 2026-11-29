@@ -58,7 +58,7 @@ def test_a_khong_cuon_ngang_o_cac_man_chinh(cong):
     _khong_cuon_ngang(pg, "đăng nhập")
     pg.fill("input[name=ma]", "matkhau")
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị: Giáo viên đăng ký")
     _khong_cuon_ngang(pg, "quản trị, việc bây giờ")
     for ten in ("Danh sách", "Cài đặt", "Thêm"):
         pg.get_by_role("tab", name=ten).click()

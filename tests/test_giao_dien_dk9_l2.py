@@ -42,7 +42,7 @@ def cong(tmp_path):
             pg.get_by_role("button", name="Quản trị", exact=True).click()
             pg.fill("input[name=ma]", "matkhau")
             pg.get_by_role("button", name="Đăng nhập").click()
-            pg.wait_for_selector("text=Quản trị, " + TEN_GD[gd])
+            pg.wait_for_selector("text=Quản trị: " + TEN_GD[gd])
             pg.get_by_role("tab", name="Cài đặt").click()
             pg.wait_for_selector("#dkExcel")
             trang.append(pg)

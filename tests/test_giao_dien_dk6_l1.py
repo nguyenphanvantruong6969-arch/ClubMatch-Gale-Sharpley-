@@ -46,7 +46,7 @@ def _vao(tmp_path, giai_doan):
         pg.get_by_role("button", name="Quản trị", exact=True).click()
         pg.fill("input[name=ma]", "matkhau")
         pg.get_by_role("button", name="Đăng nhập").click()
-        pg.wait_for_selector("text=Quản trị, " + ten_gd)
+        pg.wait_for_selector("text=Quản trị: " + ten_gd)
         pg.wait_for_timeout(300)
         yield pg
         br.close()

@@ -1,4 +1,4 @@
-"""DK8-L1 (Playwright + Chromium): khung cổng giống bản mẫu v8 — thanh trên dính (thương hiệu + chip “Giai đoạn k/6, tên” + vai trò +
+"""DK8-L1 (Playwright + Chromium): khung cổng giống bản mẫu v8 — thanh trên dính (thương hiệu + chip “Giai đoạn k/6: tên” + vai trò +
 Đăng xuất), trang đầu = ba thẻ vai trò lớn (mục đích, chip trạng thái, dòng đếm), thẻ đăng nhập hẹp. Một fixture trang dùng chung.
 Dữ liệu MÔ PHỎNG."""
 import datetime
@@ -83,13 +83,13 @@ def test_d_thanh_tren_dinh_co_thuong_hieu_va_chip_giai_doan(cong):
     dau = pg.locator("header.dk-dau")
     assert dau.count() == 1
     assert dau.locator(".dk-thuong-hieu").inner_text() == "Cổng đăng ký CLB"
-    assert dau.locator(".dk-chip").inner_text() == "Giai đoạn 2/6, Giáo viên đăng ký"
+    assert dau.locator(".dk-chip").inner_text() == "Giai đoạn 2/6: Giáo viên đăng ký"
     assert dau.evaluate("e => getComputedStyle(e).position") == "sticky"
     assert pg.locator("#dkVePhanMem").count() == 0 and dau.get_by_role("button").count() == 0     # chưa đăng nhập: không nút, không lối ra
     pg.get_by_role("button", name="Quản trị", exact=True).click()
     pg.fill("input[name=ma]", "matkhau")
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị: Giáo viên đăng ký")
     dau = pg.locator("header.dk-dau")
     assert dau.count() == 1 and dau.inner_text().count("Quản trị") == 1                     # không lặp nhãn vai trò
     assert dau.locator(".dk-thuong-hieu").count() == 1 and dau.locator(".dk-chip").count() == 0       # VG3: màn quản trị đã có thanh sáu bước, thanh trên không lặp tên giai đoạn

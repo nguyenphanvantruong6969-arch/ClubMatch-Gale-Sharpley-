@@ -51,7 +51,7 @@ def vao(tmp_path):
             pg.get_by_role("button", name="Quản trị", exact=True).click()
             pg.fill("input[name=ma]", "matkhau")
             pg.get_by_role("button", name="Đăng nhập").click()
-            pg.wait_for_selector("text=Quản trị, " + TEN_GD[gd])
+            pg.wait_for_selector("text=Quản trị: " + TEN_GD[gd])
             if tab:
                 pg.get_by_role("tab", name=tab).click()
             pg.wait_for_timeout(400)
@@ -107,7 +107,7 @@ def test_l3_lui_ve_giai_doan_chon_duoc_hoi_xac_nhan_khi_co_nguyen_vong(vao):
     assert pg.locator("#dkLuiVe option").all_inner_texts() == ["Chuẩn bị", "Giáo viên đăng ký", "Duyệt CLB"]
     pg.select_option("#dkLuiVe", "gv_dang_ky")                                    # lùi 2 bước một lần
     pg.click("#dkLui")
-    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị: Giáo viên đăng ký")
     assert pg.hop and "1 học sinh đã gửi nguyện vọng" in pg.hop[0]
     assert pg.api.dk_trang_thai()["data"]["giai_doan"] == "gv_dang_ky"
     import sqlite3
