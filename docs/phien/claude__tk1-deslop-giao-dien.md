@@ -27,7 +27,8 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
       Sweep every visible h1/h2/h3/summary/tab label in i18n.js vi+en and index.html defaults; keep keys; no
       i18n_errors.py change. Tests matching old text (seen: test_giao_dien_ux5b_l2, test_ws_nhan,
       test_giao_dien_ux1_tiep_theo) updated with a reason each. New test: no visible h1/h2 starts with "Xem "/"View ".
-      `admin_club_form_title` wording: safe default "Sửa {slot_sl}" / "Edit {slot_la}", note it for Truong.
+      Truong 2026-11-29: `admin_club_form_title` KEEP "Thêm hoặc sửa"; `gt_hs_tieu_de` = "Tra cứu kết quả" /
+      "Look up results". Use common VN terms "Xuất" (export) and "Tra cứu" (look up); unsure label -> "Decisions".
 
 ## Current state (overwrite each handoff)
 - MILESTONE 2 READY (L0–L4 done and pushed). Truong: start the checker for L3–L4 (protocol §4); checker for L0–L2
@@ -86,3 +87,4 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | 2026-11-29 | Sonnet (coder) | L3 tab component + alert strip, test first | MILESTONE 2 after L4 |
 | 2026-11-29 | Sonnet (coder) | L4 detail cleanup; MILESTONE 2 READY | stopped for checker |
 | 2026-11-29 | Opus (planner) | Added lot L3b (trim needless words) per Truong; audit §2b | coder picks up next |
+| 2026-11-29 | Opus (planner) | L3b labels fixed by Truong; common-term check (SMAS/VnEdu/MISA) | audit §2b |

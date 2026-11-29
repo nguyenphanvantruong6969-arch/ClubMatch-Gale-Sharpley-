@@ -45,11 +45,14 @@ Tiêu đề không cần "Xem / Tra cứu / Tải … về máy" vì người d�
 |---|---|---|---|
 | `ux1a_nut_canh_bao` | Xem cảnh báo / View warnings | Cảnh báo / Warnings | tiêu đề bước 2 |
 | `gt_tieu_de` | Tra cứu một {person_l} / Look up one … | Tra cứu {person_l} / Look up … | tiêu đề khối |
-| `xuat_title` | Tải kết quả về máy / Save results | Xuất kết quả / Export | tiêu đề khối |
-| `xuat_tuy_chon_khac` | Chọn thêm tệp để xuất | Tệp khác / More files | gập (summary) |
-| `admin_club_form_title` | Thêm hoặc sửa {slot_sl} | {slot_sl} mới hoặc sửa → hoặc chỉ "Sửa {slot_sl}" | tiêu đề form — Truong chọn |
-| `gt_hs_tieu_de` | Xem kết quả của mình | Kết quả của em / Your result | tiêu đề trang HS |
+| `xuat_title` | Tải kết quả về máy / Save results | Xuất kết quả / Export results | tiêu đề khối |
+| `xuat_tuy_chon_khac` | Chọn thêm tệp để xuất | Tệp xuất khác / Other export files | gập (summary) |
+| `admin_club_form_title` | Thêm hoặc sửa {slot_sl} | **GIỮ NGUYÊN** (Truong duyệt 29/11) | tiêu đề form |
+| `gt_hs_tieu_de` | Xem kết quả của mình | **Tra cứu kết quả** / Look up results (Truong chốt 29/11) | tiêu đề trang HS |
 | `btn_tai_so_mau` | Tải sổ nhập mẫu | Sổ mẫu (nút có icon tải) — hoặc giữ | nút: giữ động từ nếu bỏ icon |
+Từ phổ thông (tra 29/11): phần mềm trường học và kế toán VN (SMAS, VnEdu, MISA) dùng "Xuất Excel" cho việc lưu tệp
+và "Tra cứu" cho việc tìm/xem điểm → ưu tiên hai từ này; tránh "Tải … về máy", "Save". Nếu một nhãn không chắc,
+coder ghi vào "Decisions" để Truong xem, không tự sáng tác từ mới.
 GIỮ động từ khi nó phân biệt hai việc khác nhau: "Nhập nguyện vọng", "Nhập điểm" (nhập ≠ xem), "Chạy sắp xếp", "Xuất theo lớp".
 Phạm vi: chỉ chữ hiển thị trong `i18n.js` (vi + en) và chữ mặc định trong `index.html`; KHÔNG đổi tên khoá, KHÔNG đổi thông báo lỗi (`i18n_errors.py`).
 
