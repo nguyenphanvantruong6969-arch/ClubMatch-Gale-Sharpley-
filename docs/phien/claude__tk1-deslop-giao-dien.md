@@ -18,6 +18,10 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
       reservation (`::after{content:attr(data-label);font-weight:700;visibility:hidden;height:0}`). Top alert strip:
       fixed height, quiet style, button text "Xem <n> em chưa có CLB" via i18n key (vi + en).
       Test: tab widths unchanged after click and after vi↔en toggle.
+- [ ] L3b (must, Truong 2026-11-29) Trim needless words: headings/tabs/menu = nouns, buttons = verb+object.
+      Table + rule in audit §2b (e.g. "Xem cảnh báo" → "Cảnh báo"). Sweep every visible h1/h2/h3/summary/tab label
+      in i18n.js vi+en and index.html defaults; keep keys; no i18n_errors.py change. Update tests that match old
+      text (reason per test). Test: no visible h1/h2 starts with "Xem " / "View ". `admin_club_form_title`: ask Truong.
 - [ ] L4 (optional) KPI cards drop left accent bar; "?" inline with its label; card padding from tokens;
       sidebar "Tài khoản" as secondary/quiet.
 - [ ] Final: 3 screenshots (before/after) at 1366×768 in branch file notes; CHANGELOG + TIEN_DO (rule 6).
@@ -43,3 +47,4 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-11-28 | Opus (planner) | Measured style.css, screenshots 6 tabs × 2 widths, wrote audit + plan | no product code |
+| 2026-11-29 | Opus (planner) | Added L3b trim-words lot per Truong | audit §2b |

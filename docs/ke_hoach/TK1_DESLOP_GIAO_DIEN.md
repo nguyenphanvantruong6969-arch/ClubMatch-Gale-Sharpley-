@@ -38,6 +38,21 @@
    hàng nhưng khác mũi tên, khác viền. Một kiểu mũi tên, một kiểu viền.
 9. **Nút "Tài khoản" ở chân thanh bên**: khối trắng lớn, sáng nhất màn hình, cho việc ít dùng nhất. Hạ xuống kiểu phụ.
 
+## 2b. Chữ thừa trong tiêu đề (Truong, 29/11/2026)
+Quy tắc: **tiêu đề, tab, mục menu = danh từ** (tên của vùng); **nút = động từ + đối tượng** (việc sẽ xảy ra).
+Tiêu đề không cần "Xem / Tra cứu / Tải … về máy" vì người dùng đã đang ở đó. Bỏ "một", "của mình", "về máy" khi không thêm nghĩa.
+| Khoá i18n | Hiện tại (vi / en) | Đề xuất (vi / en) | Loại |
+|---|---|---|---|
+| `ux1a_nut_canh_bao` | Xem cảnh báo / View warnings | Cảnh báo / Warnings | tiêu đề bước 2 |
+| `gt_tieu_de` | Tra cứu một {person_l} / Look up one … | Tra cứu {person_l} / Look up … | tiêu đề khối |
+| `xuat_title` | Tải kết quả về máy / Save results | Xuất kết quả / Export | tiêu đề khối |
+| `xuat_tuy_chon_khac` | Chọn thêm tệp để xuất | Tệp khác / More files | gập (summary) |
+| `admin_club_form_title` | Thêm hoặc sửa {slot_sl} | {slot_sl} mới hoặc sửa → hoặc chỉ "Sửa {slot_sl}" | tiêu đề form — Truong chọn |
+| `gt_hs_tieu_de` | Xem kết quả của mình | Kết quả của em / Your result | tiêu đề trang HS |
+| `btn_tai_so_mau` | Tải sổ nhập mẫu | Sổ mẫu (nút có icon tải) — hoặc giữ | nút: giữ động từ nếu bỏ icon |
+GIỮ động từ khi nó phân biệt hai việc khác nhau: "Nhập nguyện vọng", "Nhập điểm" (nhập ≠ xem), "Chạy sắp xếp", "Xuất theo lớp".
+Phạm vi: chỉ chữ hiển thị trong `i18n.js` (vi + en) và chữ mặc định trong `index.html`; KHÔNG đổi tên khoá, KHÔNG đổi thông báo lỗi (`i18n_errors.py`).
+
 ## 3. Điều đã tốt — giữ nguyên
 Bảng màu ít, trung tính, có token và bản tối; font Be Vietnam Pro đóng gói offline; `tabular-nums` cho số;
 `:focus-visible` (38 chỗ) và `prefers-reduced-motion` (24 chỗ); thanh bên đánh số theo luồng việc 1→2→3.
@@ -56,6 +71,7 @@ Bảng màu ít, trung tính, có token và bản tối; font Be Vietnam Pro đ�
 | L1 | Token: thang chữ 6 bậc, thang khoảng cách, chiều cao điều khiển 36/44, bo góc, bóng, thời lượng; `scrollbar-gutter` | Bắt buộc |
 | L2 | Nút + ô nhập + select + dropdown: một hệ, cùng chiều cao theo hàng; bỏ `.btn-goi-y` viền đen/bóng đèn | Bắt buộc |
 | L3 | Tab: một thành phần, `min-width`, giữ chỗ chữ đậm; thanh cảnh báo chiều cao cố định, chữ nút rõ | Bắt buộc |
+| L3b | Gọt chữ thừa ở tiêu đề/tab/menu theo §2b (soát toàn bộ `h1`/`h2`/`summary`/tab, không chỉ bảng trên) | Bắt buộc |
 | L4 | Dọn chi tiết: KPI bỏ viền trái, "?" mồ côi, đệm thẻ, nút Tài khoản | Tuỳ chọn |
 Kiểm nhận: test Chromium đo (a) mọi nút trong một hàng cùng cao, (b) tọa độ trái của `h1` bằng nhau ở mọi thẻ,
 (c) bề rộng tab không đổi khi chọn và khi đổi vi↔en, (d) số cỡ chữ khác nhau trong `style.css` ≤ 8.
