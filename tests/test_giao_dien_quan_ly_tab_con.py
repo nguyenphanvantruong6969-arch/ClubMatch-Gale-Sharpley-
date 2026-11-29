@@ -230,5 +230,5 @@ def test_tieng_anh_ten_tab_doi_theo(mo):
     page.evaluate("window.I18N.setLang('en')")
     page.wait_for_function("document.documentElement.lang === 'en'")
     chu = page.eval_on_selector_all(TAB + ":not([hidden])", "ns => ns.map(n => n.textContent.trim())")
-    assert chu[2:] == ["How to rank", "Commitment points", "Cut-off points", "Start over"]
+    assert chu[2:] == ["How to rank", "Commitment points", "Cut-off points", "Delete data"]
     assert not loi, loi

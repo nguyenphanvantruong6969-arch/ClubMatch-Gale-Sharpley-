@@ -18,7 +18,7 @@ def _gioi_han_the(page, view, toi_da_o, toi_da_vang=1):
     o = dem_nhap(page, view) if view == "#view-fallback" else dem(page, view)
     assert len(o) <= toi_da_o, (view, len(o), o)
     assert len(page.evaluate(JS_VANG, view)) <= toi_da_vang, page.evaluate(JS_VANG, view)
-    assert page.evaluate(JS_DO, view) == []            # đỏ chỉ ở "Làm lại từ đầu" (thẻ Quản lý), không ở ba thẻ này
+    assert page.evaluate(JS_DO, view) == []            # đỏ chỉ ở "Xoá dữ liệu" (thẻ Quản lý), không ở ba thẻ này
 
 
 # ---------------------------------------------------------------- Hick + Von Restorff mỗi thẻ

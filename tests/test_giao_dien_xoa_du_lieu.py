@@ -78,7 +78,7 @@ def test_nhan_hien_ra_bang_tieng_viet_khong_phai_khoa_i18n(trang):
         assert "_" not in chu, "hien ra khoa i18n thay vi cau chu: %r" % chu
 
     khoi = page.locator('[data-i18n="danger_zone_title"]')
-    assert "Làm lại từ đầu" in khoi.inner_text()   # UX4-L2: đổi tên khung
+    assert "Xoá dữ liệu" in khoi.inner_text()   # TK1-L3c: gọi đúng tên hậu quả
     # UX6-L1: hai câu hứa "sao lưu" và "lịch sử được giữ" (danger_zone_safety) đã bỏ khỏi khung; nút Xoá vẫn tự sao lưu.
     assert page.locator('[data-i18n="danger_zone_safety"]').count() == 0
     assert not loi, loi

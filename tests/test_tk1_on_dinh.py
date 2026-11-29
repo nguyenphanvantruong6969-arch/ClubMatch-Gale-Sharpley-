@@ -342,3 +342,22 @@ def test_nhan_tieu_de_da_gon_theo_bang_2b():
         assert s["vi"][k] == vi, (k, s["vi"][k])
         if en:
             assert s["en"][k] == en, (k, s["en"][k])
+
+
+def test_vung_xoa_du_lieu_goi_dung_ten_hau_qua_va_tran_an_sao_luu():
+    """L3c: «Làm lại từ đầu» → «Xoá dữ liệu» (tab + tiêu đề vùng); mô tả nói rõ có tự sao lưu; nút bỏ «toàn bộ»."""
+    s = _chuoi_i18n()
+    mong = {
+        "ql_tab_du_lieu": ("Xoá dữ liệu", "Delete data"),
+        "danger_zone_title": ("Xoá dữ liệu", "Delete data"),
+        "btn_reset_students": ("Xoá {person_l}, giữ {slot_sl}", "Delete {person_pl}, keep {slot_pl}"),
+        "btn_reset_all": ("Xoá tất cả dữ liệu", "Delete all data"),
+    }
+    for k, (vi, en) in mong.items():
+        assert (s["vi"][k], s["en"][k]) == (vi, en), (k, s["vi"][k], s["en"][k])
+    assert "tự sao lưu" in s["vi"]["danger_zone_desc"]
+    assert "backup" in s["en"]["danger_zone_desc"].lower()
+    for lang in ("vi", "en"):
+        assert "Làm lại từ đầu" not in s[lang].values() and "Start over" not in s[lang].values()
+    h = open(INDEX_HTML, encoding="utf-8").read()
+    assert "Làm lại từ đầu" not in h

@@ -2,10 +2,10 @@
 
 Luật Hick (ít lựa chọn mỗi màn) và Von Restorff (một nút vàng, đỏ cô lập):
   * dải tab ≤ 4 mục: Danh sách CLB, Học sinh, Cách xếp, Thêm ▾ (Điểm quyết tâm*, Điểm chuẩn*, Bảng điều khiển*,
-    Làm lại từ đầu nằm trong Thêm ▾);
+    Xoá dữ liệu nằm trong Thêm ▾);
   * mỗi tab con có dòng mục đích + dòng trạng thái; "Nâng cao" không còn ở đâu cả;
   * khung Cài đặt (thẻ MT1) và Tiêu chí/Thử nằm trong tab Cách xếp, không còn trên đầu mọi tab;
-  * ≤ 1 nút `.btn-primary` mỗi tab con, `.btn-danger` chỉ ở "Làm lại từ đầu", nút của thanh Việc tiếp theo không vàng.
+  * ≤ 1 nút `.btn-primary` mỗi tab con, `.btn-danger` chỉ ở "Xoá dữ liệu", nút của thanh Việc tiếp theo không vàng.
 Ngân sách Hick của tab Cách xếp được siết ở L4 (test_giao_dien_ux4_l4.py)."""
 
 import base64
@@ -68,7 +68,7 @@ def test_dai_tab_bon_muc_va_them_chua_cac_muc_con_lai(trang):
     assert page.get_attribute("#qlNutThem", "aria-expanded") == "true"
     # điểm quyết tâm bật (mặc định): ba mục; "Bảng điều khiển" chỉ hiện khi FA-DAA bật
     assert page.locator("#qlThemMenu [role=tab]:visible").all_inner_texts() == [
-        "Điểm quyết tâm", "Điểm chuẩn", "Làm lại từ đầu"]
+        "Điểm quyết tâm", "Điểm chuẩn", "Xoá dữ liệu"]
     page.click("#qlTabDuLieu")
     assert page.locator("#qlThemMenu").is_hidden()
     assert page.locator('#qlPanelDuLieu').is_visible()
