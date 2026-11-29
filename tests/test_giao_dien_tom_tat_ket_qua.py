@@ -168,7 +168,7 @@ def test_bam_o_tom_tat_mo_muc_chi_tiet(trang):
 
 
 def test_chua_chay_thi_khong_hien_tom_tat(api):
-    """Chưa chạy lần nào mà hiện "0 em chưa có chỗ · Ổn" là nói sai theo
+    """Chưa chạy lần nào mà hiện "0 em chưa có chỗ, Ổn" là nói sai theo
     hướng yên lòng nhất."""
     if CHROMIUM is None:
         pytest.skip("khong tim thay Chromium")

@@ -41,7 +41,7 @@ def cong(tmp_path):
         pg.get_by_role("button", name="Quản trị", exact=True).click()
         pg.fill("input[name=ma]", "matkhau")
         pg.get_by_role("button", name="Đăng nhập").click()
-        pg.wait_for_selector("text=Quản trị · Giáo viên đăng ký")
+        pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
         pg.wait_for_timeout(300)
         yield pg
         br.close()
@@ -105,7 +105,7 @@ def test_4_danh_sach_chia_khoi_dung_so_lieu(cong):
     _the(pg, "Danh sách")
     pg.locator("summary", has_text="Học sinh (5)").evaluate("e => e.parentElement.open = true")
     tieu_de = pg.locator("details details > summary").all_inner_texts()
-    assert tieu_de == ["Khối 10 · 2 HS · 0 đã nộp", "Khối 11 · 1 HS · 0 đã nộp", "Khối 12 · 2 HS · 0 đã nộp"]
+    assert tieu_de == ["Khối 10, 2 HS, 0 đã nộp", "Khối 11, 1 HS, 0 đã nộp", "Khối 12, 2 HS, 0 đã nộp"]
     assert not pg.loi, pg.loi
 
 

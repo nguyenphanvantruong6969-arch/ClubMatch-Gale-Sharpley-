@@ -29,7 +29,7 @@ BỐN THỨ ĐƯỢC CANH, VÀ VÌ SAO TỪNG THỨ CÓ MẶT
 Mỗi test chỉ đáng tin nếu nó BẮT được lỗi mà nó nói là canh. Ba lần thử:
 
   a. Đảo dấu trong `hieu_theo_cap` (`x - y` thành `y - x`):
-     -> ĐỎ 3/23: test_chieu_dau_khi_a_tot_hon · test_chieu_dau_khi_b_tot_hon ·
+     -> ĐỎ 3/23: test_chieu_dau_khi_a_tot_hon, test_chieu_dau_khi_b_tot_hon ·
         test_chieu_dau_dao_lai_khi_cang_lon_cang_tot.
 
   b. Đổi `mo_ta_chieu` thành nhãn gõ tay kiểu cũ — bỏ `cang_nho_cang_tot`,

@@ -156,7 +156,7 @@ function wsBanPhim(ev) {
    Chạy với đường dẫn CSDL riêng thì giữ tiêu đề cũ, không đụng gì. */
 function wsCapNhatTieuDe() {
   if (!wsTrangThai || !wsTrangThai.enabled) return;
-  const tieuDe = window.I18N.nounText("slot", "", window.I18N.getLang()) + " · " +
+  const tieuDe = window.I18N.nounText("slot", "", window.I18N.getLang()) + " - " +
     (wsTrangThai.name || wsTrangThai.slug || "");
   document.title = tieuDe;
   callApi("dat_tieu_de_cua_so", tieuDe);
@@ -854,7 +854,7 @@ function wsTaoWorkspace() {
 /* SG-6: giờ và địa điểm sinh hoạt của một CLB (do giáo viên khai trên Phiếu thiết lập CLB).
    Chỉ có khi CLB đã khai: chưa khai thì "" và màn hình y như cũ. Dùng chung cho các bảng. */
 function chuGioDiaDiem(c) {
-  return [c && c.gio, c && c.dia_diem].map((x) => String(x || "").trim()).filter(Boolean).join(" · ");
+  return [c && c.gio, c && c.dia_diem].map((x) => String(x || "").trim()).filter(Boolean).join(", ");
 }
 
 function gioDiaDiemHtml(c) {

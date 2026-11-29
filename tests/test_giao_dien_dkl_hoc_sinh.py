@@ -97,7 +97,7 @@ def test_2_gui_roi_bien_nhan_co_link_bai_thi_gio_gui_va_xong_thoat(cong):
         pg.locator("button:has-text('+ Thêm')").first.click()
         pg.wait_for_timeout(120)
     for _ in range(4):                                    # đi tới bước "Buổi T2 · Bài kiểm tra"
-        if pg.get_by_role("heading", name="Buổi T2 · Bài kiểm tra").count():
+        if pg.get_by_role("heading", name="Buổi T2: Bài kiểm tra").count():
             break
         pg.locator("#dkApp .btn-primary:visible").first.click()
         pg.wait_for_timeout(120)
@@ -144,7 +144,7 @@ def test_3b_xac_nhan_danh_tinh_dung_la_em_khong_phai_em(cong):
     _vao_hs(pg, "H2", xac_nhan=False)                                            # G1: chưa gửi lần nào
     pg.get_by_role("heading", name="Đúng là em chứ?").wait_for()
     txt = pg.locator("#dkApp").inner_text()
-    assert "Bình" in txt and "Lớp 10A1 · Khối 10 · Mã H2" in txt
+    assert "Bình" in txt and "Lớp 10A1, Khối 10, Mã H2" in txt
     assert "Em đã gửi lúc" not in txt and pg.get_by_text("Buổi T2").count() == 0
     pg.get_by_role("button", name="Không phải em").click()
     pg.wait_for_selector("text=Chọn vai trò")
@@ -161,7 +161,7 @@ def test_3c_moi_buoi_toi_da_7_the_roi_xem_them(cong):
     pg = cong
     _vao_hs(pg, "H2")
     for _ in range(6):                                                           # đi tới bước xếp nguyện vọng buổi T3
-        if pg.get_by_role("heading", name="Buổi T3 · Xếp nguyện vọng").count():
+        if pg.get_by_role("heading", name="Buổi T3: Xếp nguyện vọng").count():
             break
         pg.locator("#dkApp .btn-primary:visible").first.click()
         pg.wait_for_timeout(120)
@@ -191,7 +191,7 @@ def test_3d_gioi_han_nguyen_vong_va_bai_thi_noi_ro_la_tinh_rieng_tung_buoi(cong)
             pg.locator("button:has-text('+ Thêm')").first.click()
             pg.wait_for_timeout(100)
         for _ in range(4):                                                    # tới bước bài kiểm tra T2
-            if pg.get_by_role("heading", name="Buổi T2 · Bài kiểm tra").count():
+            if pg.get_by_role("heading", name="Buổi T2: Bài kiểm tra").count():
                 break
             pg.locator("#dkApp .btn-primary:visible").first.click()
             pg.wait_for_timeout(120)
@@ -200,7 +200,7 @@ def test_3d_gioi_han_nguyen_vong_va_bai_thi_noi_ro_la_tinh_rieng_tung_buoi(cong)
         chu = pg.locator("#dkApp").inner_text()
         assert "Buổi T2 đã tick đủ 1 bài thi" in chu and "bỏ tick" in chu
         pg.locator("#dkApp .btn-primary:visible").first.click()              # sang buổi T3
-        pg.wait_for_selector("text=Buổi T3 · Xếp nguyện vọng")
+        pg.wait_for_selector("text=Buổi T3: Xếp nguyện vọng")
         for _ in range(3):
             pg.locator("button:has-text('+ Thêm'):not([disabled])").first.click()
             pg.wait_for_timeout(100)

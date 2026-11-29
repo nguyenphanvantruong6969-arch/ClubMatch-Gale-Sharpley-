@@ -1,5 +1,5 @@
 """FG-9 (STEP0, spec §3) (Playwright + Chromium): "Tải sổ nhập mẫu" có nút "Mở thư mục" trong thông báo (đường đầy đủ
-nằm ở tooltip); thanh bên bỏ số 01–07; chỉ số "chưa có chỗ nào · Cần xử lý" bấm được và mở + cuộn tới khung
+nằm ở tooltip); thanh bên bỏ số 01–07; chỉ số "chưa có chỗ nào, Cần xử lý" bấm được và mở + cuộn tới khung
 "Học sinh chưa có CLB nào". Dữ liệu MÔ PHỎNG.
 
 Ghi chú STEP0: bản thảo spec nói "01–06"; trên HEAD có thêm thẻ "Chuẩn bị đợt" (07, ẩn mặc định) nên test kiểm MỌI số.

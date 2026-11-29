@@ -546,7 +546,7 @@ function moDanhSachCLB(club_id) {
     const vung = el("clbDsArea");
     el("clbDsTieuDe").textContent =
       t("clb_ds_tieu_de", { ten: d.club_name || d.club_id }) +
-      (chuGioDiaDiem(d) ? " · " + chuGioDiaDiem(d) : "");
+      (chuGioDiaDiem(d) ? ", " + chuGioDiaDiem(d) : "");
 
     const body = el("clbDsBody");
     clear(body);
@@ -634,7 +634,7 @@ function loadPhanBoNguyenVong() {
         `<span class="do-phu-track"><span class="do-phu-bar" ` +
         `style="width:${(m.so_em / lonNhat) * 100}%"></span></span>` +
         `<span class="do-phu-so-em">${esc(m.so_em)}` +
-        `<span class="nv-ti-le"> · ${esc(soThapPhan(m.ti_le))}%</span></span>`;
+        `<span class="nv-ti-le">, ${esc(soThapPhan(m.ti_le))}%</span></span>`;
       ganTooltip(dong, noiDungTooltip(m));
       box.appendChild(dong);
     });

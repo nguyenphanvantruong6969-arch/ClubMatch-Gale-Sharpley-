@@ -357,7 +357,7 @@ function ct1VeThieu(d) {
         ux1aEl("div", { class: "ct1-hai-thanh", role: "img", "aria-label": t("ct1_t_dong", { a: c.nv1, b: c.cap }) + ", " + the },
           ux1aEl("div", { class: "ct1-thanh-mong la-cho", style: "width:" + (100 * c.cap / lon).toFixed(1) + "%" }),
           ux1aEl("div", { class: "ct1-thanh-mong " + cls, style: "width:" + (100 * c.nv1 / lon).toFixed(1) + "%" })),
-        ux1aEl("span", { class: "ct1-ghi", text: t("ct1_t_dong", { a: c.nv1, b: c.cap }) + " · " + the })));
+        ux1aEl("span", { class: "ct1-ghi", text: t("ct1_t_dong", { a: c.nv1, b: c.cap }) + ", " + the })));
     });
   const nho = d.clb.filter((c) => !c.loai_tru && c.doi === 0 && c.cap <= 8 && c.nv1 < c.cap);
   const gc = el("ct1ThieuGhiChu");

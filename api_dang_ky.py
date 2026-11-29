@@ -1175,8 +1175,8 @@ class DangKyMixin:
             bm = self._dk_ban_mau(cur)
             clb = [[c["ten"], c["buoi"], c["loai"], c["chiTieu"], c["diemSan"], c["ma"], c["phong"], c["sucChuaPhong"]] for c in bm["clb"]]
             ten = {c["ma"]: c["ten"] for c in bm["clb"]}
-            hs = [[x["ma"], x["hoTen"], x["lop"], "; ".join("%s%s%s" % (ten.get(n["clb"], n["clb"]), "" if n["diem"] is None else " · " + str(n["diem"]),
-                                                              "" if not n["huyChuong"] else " · " + n["huyChuong"]) for n in x["nv"])]
+            hs = [[x["ma"], x["hoTen"], x["lop"], "; ".join("%s%s%s" % (ten.get(n["clb"], n["clb"]), "" if n["diem"] is None else ", " + str(n["diem"]),
+                                                              "" if not n["huyChuong"] else ", " + n["huyChuong"]) for n in x["nv"])]
                   for x in bm["hocSinh"][:max(1, int(toi_da))]]
             return {"clb": clb, "hoc_sinh": hs, "tong_hoc_sinh": len(bm["hocSinh"]),
                     "so_lan_xuat": _so_nguyen(self._dk_cai_dat(cur, "so_lan_xuat", "0")) or 0}

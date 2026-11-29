@@ -12,7 +12,7 @@ Nhóm test                  Canh mệnh đề nào
 -------------------------  ---------------------------------------------
 TestTrungKhit              MỘT buổi ⇒ kết quả Y HỆT phần mềm trước khi có
                            tính năng này. Đây là test QUAN TRỌNG NHẤT
-TestRangBuocBuoi           ≤1 câu lạc bộ mỗi buổi · 0 cặp phá vỡ mỗi buổi
+TestRangBuocBuoi           ≤1 câu lạc bộ mỗi buổi, 0 cặp phá vỡ mỗi buổi
 TestBaCachBocTham          ba cách cho kết quả KHÁC nhau, và cách nào cũng
                            tái lập được giữa hai tiến trình
 TestDiTru                  cơ sở dữ liệu lược đồ cũ mở được, không mất gì

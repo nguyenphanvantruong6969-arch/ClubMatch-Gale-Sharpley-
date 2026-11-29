@@ -88,15 +88,15 @@ def test_1_giao_vien_dang_ky_va_thay_clb_cua_minh(cong):
 def test_2_quan_tri_duyet_va_mo_cho_hoc_sinh(cong):
     pg = cong
     _vao_quan_tri(pg)
-    pg.wait_for_selector("text=Quản trị · Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
     pg.once("dialog", lambda d: d.accept())      # VG2-L3: hỏi xác nhận
     pg.get_by_role("button", name="Đóng ngay").click()
-    pg.wait_for_selector("text=Quản trị · Duyệt CLB")
+    pg.wait_for_selector("text=Quản trị, Duyệt CLB")
     for ten in ("Tự do UI", "Cờ vua", "Robot"):
         pg.locator("tr:has-text('%s')" % ten).get_by_role("button", name="Duyệt", exact=True).click()
         pg.wait_for_selector("tr:has-text('%s'):has-text('Đã duyệt')" % ten)
     pg.get_by_role("button", name="Mở cho học sinh").click()
-    pg.wait_for_selector("text=Quản trị · Học sinh đăng ký")
+    pg.wait_for_selector("text=Quản trị, Học sinh đăng ký")
     assert _ok(pg.api.dk_trang_thai())["giai_doan"] == "hs_dang_ky"
     assert not pg.loi, pg.loi
 
@@ -121,7 +121,7 @@ def test_3_hoc_sinh_chon_thi_va_gui(cong):
         pg.locator("button:has-text('+ Thêm')").first.click()
         pg.wait_for_timeout(120)
     for _ in range(4):                                      # tới bước bài kiểm tra
-        if pg.get_by_role("heading", name="Buổi T2 · Bài kiểm tra").count():
+        if pg.get_by_role("heading", name="Buổi T2: Bài kiểm tra").count():
             break
         pg.locator("#dkApp .btn-primary:visible").first.click()
         pg.wait_for_timeout(120)
@@ -148,7 +148,7 @@ def test_4_quan_tri_nhap_diem_chot_va_xep_xem_ket_qua(cong):
     pg, api, qt = cong, cong.api, cong.qt
     _ok(api.dk_chuyen_giai_doan(qt, "nhap_diem"))
     _vao_quan_tri(pg)
-    pg.wait_for_selector("text=Quản trị · Nhập điểm")
+    pg.wait_for_selector("text=Quản trị, Nhập điểm")
     pg.locator("textarea").first.fill("H01\t8")
     pg.get_by_role("button", name="Lưu điểm đã dán").click()
     pg.wait_for_function("document.body.innerText.includes('Đã lưu 1 điểm')")

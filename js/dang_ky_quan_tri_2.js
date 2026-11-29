@@ -29,7 +29,7 @@
   QT2.phieuPin = function (ds, tieuDe, vai) {
     const laCua = (x) => (x.vai || vai) === "gv" ? "Đăng nhập: họ tên + PIN này." : "Đăng nhập: mã học sinh + PIN này.";    // DK9: một phiếu gộp học sinh và giáo viên
     const vung = h("section#dkIn.dk-in", { "aria-label": "Phiếu PIN" }, ds.map((x) => h("div.dk-phieu", {},
-      h("b", {}, x.ten || x.ma), x.lop ? h("span", {}, " · " + x.lop) : null, h("div.dk-phieu-ma", {}, "Mã: ", x.ma), h("div.dk-phieu-pin", {}, "PIN ", h("b", {}, x.pin)),
+      h("b", {}, x.ten || x.ma), x.lop ? h("span", {}, ", " + x.lop) : null, h("div.dk-phieu-ma", {}, "Mã: ", x.ma), h("div.dk-phieu-pin", {}, "PIN ", h("b", {}, x.pin)),
       h("small", {}, laCua(x) + " Giữ kín PIN, không đưa bạn."))));
     const khung = h("div.dk-khung-pin", {}, h("h3", {}, tieuDe),
       DK.bang(["Mã / tên", "PIN"], ds.map((x) => [x.nhan || (x.ten ? x.ten : x.ma), x.pin])),      // DK9: `nhan` = tên kèm mã, lớp
@@ -212,7 +212,7 @@
       const r = await DK.goi("dk_excel_nap", T(), tep.b64, tep.ten, khoa);
       if (!r.ok) return r;
       const d = r.data, hs = d.hoc_sinh, gv = d.giao_vien;
-      const ds = hs.pin.map((x) => ({ ma: x.ma, ten: x.ten, lop: x.lop, pin: x.pin, nhan: x.ten + " · " + x.ma + " · " + x.lop })).concat(gv.pin.map((x) => ({ ma: x.ma, ten: x.ten, pin: x.pin, vai: "gv", nhan: x.ten + " (giáo viên)" })));
+      const ds = hs.pin.map((x) => ({ ma: x.ma, ten: x.ten, lop: x.lop, pin: x.pin, nhan: x.ten + ", " + x.ma + ", " + x.lop })).concat(gv.pin.map((x) => ({ ma: x.ma, ten: x.ten, pin: x.pin, vai: "gv", nhan: x.ten + " (giáo viên)" })));
       pin.replaceChildren(ds.length ? QT2.phieuPin(ds, "Mã PIN vừa tạo (chỉ hiện lúc này)", "hs") : h("p.dk-phu", {}, "Không có tài khoản mới nên không có PIN mới."));
       const tomTat = "Đã nạp: học sinh mới " + hs.moi + " (cập nhật " + hs.da_co + "), giáo viên mới " + gv.moi + " (đã có " + gv.da_co + "), phòng mới " + d.phong.moi + " (đã có " + d.phong.da_co + ")." + (d.loi.length ? " Bỏ qua " + d.loi.length + " dòng lỗi." : "");
       DK.thongBao(tomTat);

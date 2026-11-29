@@ -77,12 +77,12 @@ def test_a_giao_vien_danh_sach_the_va_chip_giai_doan(cong):
     pg = cong("gv")
     dau = pg.locator(".dk-khung", has=pg.locator("h1", has_text="CLB của tôi")).first
     hang = dau.locator(".dk-hang-nut").first
-    assert hang.locator("h1").inner_text() == "CLB của tôi" and "Đang mở · còn 2 ngày" in hang.locator(".dk-chip").inner_text()
+    assert hang.locator("h1").inner_text() == "CLB của tôi" and "Đang mở, còn 2 ngày" in hang.locator(".dk-chip").inner_text()
     li = pg.locator("ul.dk-ds li")
     assert li.count() == 2
     cv = pg.locator("ul.dk-ds li", has_text="Cờ vua")
     assert cv.locator(".dk-chip").inner_text() == "Chờ duyệt"
-    assert "T3 · P2 · nhận 10 · khối 10–12 · Giới hạn" in cv.inner_text()
+    assert "T3, P2, nhận 10, khối 10–12, Giới hạn" in cv.inner_text()
     assert "nhận mọi em" in pg.locator("ul.dk-ds li", has_text="Tự do 1").inner_text()
     assert cv.get_by_role("button", name="Sửa Cờ vua").count() == 1 and cv.get_by_role("button", name="Xoá Cờ vua").count() == 1
     assert cv.evaluate("e => getComputedStyle(e).borderRadius") == "10px"
@@ -115,7 +115,7 @@ def test_c_hoc_sinh_xac_nhan_the_hep_ten_lon(cong):
     the = pg.locator(".dk-hep .dk-khung")
     assert the.count() == 1 and the.locator("h1").inner_text() == "Đúng là em chứ?" and the.bounding_box()["width"] <= 481
     assert float(pg.locator(".dk-ten-hs").evaluate("e => parseFloat(getComputedStyle(e).fontSize)")) >= 19      # 1,4rem như v8 `.big`
-    assert "Lớp 10A1 · Khối 10 · Mã H1" in pg.locator("#dkThongTinHs").inner_text()
+    assert "Lớp 10A1, Khối 10, Mã H1" in pg.locator("#dkThongTinHs").inner_text()
     assert the.get_by_role("button", name="Đúng là em", exact=True).evaluate("e => e.classList.contains('btn-primary')")
     assert the.get_by_role("button", name="Không phải em").evaluate("e => e.classList.contains('btn-secondary')")
 

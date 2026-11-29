@@ -85,7 +85,7 @@ def test_xuat_clb_tu_do_khong_ghi_12_tren_5(api, tmp_path):
     tat_ca = _chu_xuat(api, tmp_path)
     van = "\n".join(" | ".join(r) for dong in tat_ca.values() for r in dong)
     assert "12/5" not in van and "240" not in van
-    assert "Đã xếp 12 · không giới hạn chỗ" in van     # đầu khối "Theo CLB"
+    assert "Đã xếp 12, không giới hạn chỗ" in van     # đầu khối "Theo CLB"
     # dòng CLB T trong trang Thống kê: sức chứa "không giới hạn chỗ", tỉ lệ lấp đầy trống
     dong_t = [r for dong in tat_ca.values() for r in dong if r and "T" in r and "không giới hạn chỗ" in r]
     assert dong_t

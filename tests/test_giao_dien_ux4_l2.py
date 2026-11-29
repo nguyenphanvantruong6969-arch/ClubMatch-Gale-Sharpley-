@@ -93,7 +93,7 @@ def test_dong_trang_thai_ban_clb_va_hoc_sinh(trang):
     n = len(api.list_clubs_admin()["data"])
     cho = sum(c["capacity"] for c in api.list_clubs_admin()["data"])
     ds = page.locator("#qlTtClb").inner_text()
-    assert ds.startswith("%d CLB · %d chỗ" % (n, cho)), ds
+    assert ds.startswith("%d CLB, %d chỗ" % (n, cho)), ds
     _mo_tab(page, "hs")
     page.wait_for_function("document.getElementById('qlTtHs').innerText.includes('120')")
     assert page.locator("#qlTtHs").inner_text().strip() == "120 học sinh"

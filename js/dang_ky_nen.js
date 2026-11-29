@@ -132,7 +132,7 @@
     const tt = DK.S.tt, k = tt && tt.giai_doan ? DK.THU_TU.indexOf(tt.giai_doan) : -1;
     const quanTri = DK.S.vai === "quan_tri";       // VG3: màn quản trị đã có thanh sáu bước và tiêu đề giai đoạn nên thanh trên không nhắc lại
     return h("header.dk-dau", {}, h("div.dk-top-in", {}, h("img.dk-logo", { src: "logo.png", alt: "", width: "32", height: "32" }), h("span.dk-thuong-hieu", {}, "Cổng đăng ký CLB"),
-      k >= 0 && !(vaiTro && quanTri) ? h("span.dk-chip" + (k === DK.THU_TU.length - 1 ? ".on" : ".wait"), {}, "Giai đoạn " + (k + 1) + "/" + DK.THU_TU.length + " · " + DK.TEN_GD[tt.giai_doan]) : null,
+      k >= 0 && !(vaiTro && quanTri) ? h("span.dk-chip" + (k === DK.THU_TU.length - 1 ? ".on" : ".wait"), {}, "Giai đoạn " + (k + 1) + "/" + DK.THU_TU.length + ": " + DK.TEN_GD[tt.giai_doan]) : null,
       vaiTro ? [h("span.dk-gian"), h("div.dk-top-vai", {}, (quanTri ? h("h1.dk-vai", { style: "font-size:inherit;margin:0" }, vaiTro) : h("strong.dk-vai", {}, vaiTro)), DK.S.ten && !vaiTro.startsWith(DK.S.ten) ? h("span.dk-phu", {}, DK.S.ten) : null,
         quanTri ? h("a.dk-ve-phan-mem#dkVePhanMem", { href: "index.html" + location.search }, "← Mở phần mềm xếp CLB") : null),
         DK.nutNhe("Đăng xuất", () => DK.dangXuatCuc())] : null));
@@ -176,7 +176,7 @@
   /* DK8-L1: chip trạng thái của giai đoạn giáo viên / học sinh: “Chưa mở” · “Đang mở · còn N ngày” · “Đã đóng” (v8 `phaseChip`). */
   DK.chipVai = function (vai) {
     const tt = DK.S.tt || {}, i = DK.THU_TU.indexOf(tt.giai_doan), j = DK.THU_TU.indexOf(vai === "gv" ? "gv_dang_ky" : "hs_dang_ky");
-    if (i === j) return h("span.dk-chip.on", {}, "Đang mở" + (tt.han_chot ? " · " + DK.conLai(tt.han_chot) : ""));
+    if (i === j) return h("span.dk-chip.on", {}, "Đang mở" + (tt.han_chot ? ", " + DK.conLai(tt.han_chot) : ""));
     return i < j ? h("span.dk-chip.wait", {}, "Chưa mở") : h("span.dk-chip.off", {}, "Đã đóng");
   };
   /* Thẻ vai trò: cả thẻ bấm được (nút ở tiêu đề phủ kín thẻ bằng ::after) nhưng nút vẫn tên đúng là tên vai trò (test và trình đọc màn hình). */

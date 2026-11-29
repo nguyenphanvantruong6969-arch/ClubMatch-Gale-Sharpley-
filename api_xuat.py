@@ -325,7 +325,7 @@ class XuatKetQuaMixin:
             if du["nhieu_buoi"]:
                 phan.append(t.n("{session}: ") + str(c.get("buoi")))
             if c.get("tu_do"):      # CLB Tự do: chỉ tiêu lưu chỉ là số tạm, không in "x/y"
-                phan.append("Đã xếp %d · không giới hạn chỗ" % (c.get("matched") or 0))
+                phan.append("Đã xếp %d, không giới hạn chỗ" % (c.get("matched") or 0))
             else:
                 phan.append("Đã xếp %d/%d chỗ" % (c.get("matched") or 0,
                                                   c.get("capacity") or 0))
@@ -334,7 +334,7 @@ class XuatKetQuaMixin:
                 phan.append(t.n("Giờ: ") + c["gio"].strip())
             if (c.get("dia_diem") or "").strip():
                 phan.append(t.n("Địa điểm: ") + c["dia_diem"].strip())
-            t.khoi(" · ".join(phan), len(cot))
+            t.khoi(", ".join(phan), len(cot))
             t.bang(cot, [
                 [i, r["student_id"], r["ho_ten"] or "", r["lop"] or "",
                  r["rank_in_student_pref"] or "",
@@ -384,7 +384,7 @@ class XuatKetQuaMixin:
                 t.n("%d {person_l}" % len(dong))]
         if n_chua:
             phan.append(t.n("%d {person_l} chưa có chỗ" % n_chua))
-        t.khoi(" · ".join(phan), len(tl["cot"]))
+        t.khoi(", ".join(phan), len(tl["cot"]))
         t.bang(tl["cot"], [[i] + d for i, d in enumerate(dong, 1)],
                to_do=lambda d: not any(d[3:]), rong="(chưa có {person_l} nào)")
         t.hang += 1
@@ -719,7 +719,7 @@ class XuatKetQuaMixin:
         if muc.get("con_cho"):
             return "0 (còn %d chỗ)" % muc["con_cho"]
         if tang == 1:
-            return "%s điểm thi · %s điểm quyết tâm" % (
+            return "%s điểm thi, %s điểm quyết tâm" % (
                 self._so_chuan(muc["diem_thi"]), self._so_chuan(muc["diem_quyet_tam"]))
         return self._so_chuan(muc["diem_quyet_tam"])
 

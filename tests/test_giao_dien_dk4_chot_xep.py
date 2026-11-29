@@ -34,7 +34,7 @@ def test_chot_va_xep_qua_giao_dien(tmp_path):
         pg.get_by_role("button", name="Quản trị", exact=True).click()
         pg.fill("input[name=ma]", "matkhau")
         pg.get_by_role("button", name="Đăng nhập").click()
-        pg.wait_for_selector("text=Quản trị · Nhập điểm")
+        pg.wait_for_selector("text=Quản trị, Nhập điểm")
         assert pg.locator("#dkApp .btn-primary:visible").count() == 1
         pg.click("#dkChot")
         pg.wait_for_selector("#dkKetQua")

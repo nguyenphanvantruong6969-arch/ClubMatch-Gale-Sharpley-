@@ -64,7 +64,7 @@ def test_1_khoi_tao_qua_giao_dien_va_vao_quan_tri(cong):
     pg.wait_for_selector(".dk-thongbao.la-loi")
     pg.fill("input[name=ma]", "matkhau")
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị · Chuẩn bị")
+    pg.wait_for_selector("text=Quản trị, Chuẩn bị")
     _mot_vang(pg)
     assert pg.locator(".dk-the-nut").count() <= 4
 
@@ -78,7 +78,7 @@ def test_2_quan_tri_dung_du_lieu_va_mo_cho_giao_vien(cong):
     pg.get_by_role("tab", name="Danh sách").click()           # DKL-A8: nút chỉ hiện khi đủ phòng + học sinh; vẽ lại màn sau khi dựng bằng API
     pg.get_by_role("tab", name="Việc bây giờ").click()
     pg.get_by_role("button", name="Mở đăng ký giáo viên").click()
-    pg.wait_for_selector("text=Quản trị · Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
     pg.fill("textarea", "Cô An\nCô Bê\nCô Chi")
     pg.get_by_role("button", name="Tạo tài khoản giáo viên").click()
     pg.wait_for_selector("#dkPin table")
@@ -114,15 +114,15 @@ def test_3_giao_vien_dang_ky_clb_ba_buoc(cong):
 def test_4_duyet_va_mo_cho_hoc_sinh(cong):
     pg = cong
     _dang_nhap(pg, "quan_tri", None, "matkhau")
-    pg.wait_for_selector("text=Quản trị · Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
     pg.get_by_role("button", name="Đóng đăng ký giáo viên").click()
-    pg.wait_for_selector("text=Quản trị · Duyệt CLB")
+    pg.wait_for_selector("text=Quản trị, Duyệt CLB")
     for _ in range(3):
         pg.get_by_role("button", name="Duyệt", exact=True).first.click()
         pg.wait_for_timeout(250)
     _mot_vang(pg)
     pg.get_by_role("button", name="Mở cho học sinh").click()
-    pg.wait_for_selector("text=Quản trị · Học sinh đăng ký")
+    pg.wait_for_selector("text=Quản trị, Học sinh đăng ký")
 
 
 def _sang_buoc_cuoi(pg):
@@ -240,7 +240,7 @@ def test_8_mot_nut_vang_moi_man_va_khong_nut_vang_bi_khoa(cong):
 def test_9_quan_tri_thanh_sau_giai_doan_va_khong_lap_nhan_vai_tro(cong):
     pg = cong
     _dang_nhap(pg, "quan_tri", None, "matkhau")
-    pg.wait_for_selector("text=Quản trị · Học sinh đăng ký")
+    pg.wait_for_selector("text=Quản trị, Học sinh đăng ký")
     li = pg.locator("ol.dk-gd li")
     assert li.count() == 6
     assert pg.locator("ol.dk-gd li.cur").inner_text().endswith("Học sinh đăng ký")

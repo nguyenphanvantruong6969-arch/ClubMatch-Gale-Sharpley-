@@ -111,7 +111,7 @@ def test_3_quan_tri_duyet(cong):
     _clb(pg, "Cô Bê", {"ten": "Cờ vua", "loai": "Giới hạn", "phong": "P2", "chi_tieu": 12})
     _ok(api.dk_chuyen_giai_doan(qt, "duyet"))
     _vao_quan_tri(pg)
-    pg.wait_for_selector("text=Quản trị · Duyệt CLB")
+    pg.wait_for_selector("text=Quản trị, Duyệt CLB")
     assert _tran_ngang(pg) <= 0
     chi_tieu = pg.locator("input[aria-label='Chỉ tiêu Cờ vua']")
     pg.set_viewport_size({"width": 1280, "height": 900})

@@ -1,4 +1,4 @@
-"""Thẻ "Nhập tại chỗ" — Bước 3 · Điểm Wharton (Playwright + Chromium, qua `browser_host`).
+"""Thẻ "Nhập tại chỗ" — Bước 3, Điểm Wharton (Playwright + Chromium, qua `browser_host`).
 
 Dữ liệu dưới đây là dữ liệu MÔ PHỎNG dựng trong test. Mọi phép kiểm cuối cùng nhìn vào CSDL,
 không chỉ nhìn chữ trên màn hình.

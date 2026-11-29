@@ -30,7 +30,7 @@ VIET_KHAC = {
         "6/10": "một phần của \"6/100\", đã có",
     },
     "KE_HOACH_NHIEU_BUOI": {
-        "0/300": "bản html viết \"A1 0 · A2 0\" trên \"300 lượt\"",
+        "0/300": "bản html viết \"A1 0, A2 0\" trên \"300 lượt\"",
         "113/300": "bản html viết \"A3 113 (37,7%)\" trên \"300 lượt\"",
     },
     "NGHIEN_CUU_TOI_UU": {
@@ -39,7 +39,7 @@ VIET_KHAC = {
         "1,570": "cột trong biểu đồ TN4 (dữ liệu JS), không in thành chữ",
         "120/120": "bản html viết \"120 em\" ở tiêu đề bảng",
         "160/200": "bản html tóm tắt thành tỉ lệ phần trăm",
-        "258/1400": "bản html viết \"0 / 1 400 em · Boston: 258\"",
+        "258/1400": "bản html viết \"0 / 1 400 em, Boston: 258\"",
         "8,3%": "bản html chỉ ghi số em (10), không ghi tỉ lệ",
         "0/10": "bản html viết bằng chữ",
     },

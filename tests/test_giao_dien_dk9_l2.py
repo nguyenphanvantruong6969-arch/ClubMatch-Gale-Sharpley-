@@ -42,7 +42,7 @@ def cong(tmp_path):
             pg.get_by_role("button", name="Quản trị", exact=True).click()
             pg.fill("input[name=ma]", "matkhau")
             pg.get_by_role("button", name="Đăng nhập").click()
-            pg.wait_for_selector("text=Quản trị · " + TEN_GD[gd])
+            pg.wait_for_selector("text=Quản trị, " + TEN_GD[gd])
             pg.get_by_role("tab", name="Cài đặt").click()
             pg.wait_for_selector("#dkExcel")
             trang.append(pg)
@@ -116,7 +116,7 @@ def test_c_chon_tep_xem_truoc_roi_nap_hien_phieu_pin_mot_lan(cong):
     assert pg.locator("#dkExcelNap").is_disabled() and pg.locator("#dkExcelXem details").count() == 0            # không có dòng lỗi
     assert "học sinh mới 3" in pg.locator("#dkExcelKq").inner_text()                                              # kết quả ở lại trên thẻ
     nhan = [r.locator("td").first.inner_text() for r in pg.locator("#dkPin tbody tr").all()]
-    assert "Nguyễn An · H1 · 10A1" in nhan and "Cô Hoa (giáo viên)" in nhan                                       # bảng PIN có mã và lớp
+    assert "Nguyễn An, H1, 10A1" in nhan and "Cô Hoa (giáo viên)" in nhan                                       # bảng PIN có mã và lớp
     assert len(ok(pg.api.dk_hs_danh_sach(pg.qt))) == 3 and len(ok(pg.api.dk_gv_danh_sach(pg.qt))) == 2
     assert len(ok(pg.api.dk_phong_danh_sach(pg.qt))) == 3 + 2                                # 3 phòng của fixture + 2 phòng nạp
 

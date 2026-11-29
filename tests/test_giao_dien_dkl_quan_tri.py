@@ -69,7 +69,7 @@ def test_1_chuan_bi_danh_sach_kiem_phong_xoa_thay_danh_sach(cong):
     pg.get_by_role("button", name="Quản trị", exact=True).click()
     pg.fill("input[name=ma]", "matkhau")
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.wait_for_selector("text=Quản trị · Chuẩn bị")
+    pg.wait_for_selector("text=Quản trị, Chuẩn bị")
     assert pg.get_by_role("button", name="Mở đăng ký giáo viên").count() == 1
     # A5: xoá phòng chưa dùng
     pg.locator("tr:has-text('PX')").get_by_role("button", name="Xoá").click()
@@ -102,7 +102,7 @@ def test_2_gia_han_dong_ngay_va_duyet_sua_chi_tieu_phong(cong):
     _clb(api, ("Cô Bê", pin["Cô Bê"]), "Robot", "T3", "Tuyển chọn", phong["P2"], ct=10, san=6, link="https://f.example/x")
     _clb(api, ("Cô An", pin["Cô An"]), "Tự do T3", "T3", "Tự do", phong["P1"])
     _vao_quan_tri(pg)
-    pg.wait_for_selector("text=Quản trị · Giáo viên đăng ký")
+    pg.wait_for_selector("text=Quản trị, Giáo viên đăng ký")
     # A1: gia hạn +1 giờ đặt hạn chót, hiện lại trên màn
     pg.get_by_role("button", name="+1 giờ").click()
     pg.wait_for_selector("#dkHan b")
@@ -111,7 +111,7 @@ def test_2_gia_han_dong_ngay_va_duyet_sua_chi_tieu_phong(cong):
     # Đóng ngay -> sang Duyệt CLB
     pg.once("dialog", lambda d: d.accept())      # VG2-L3: hỏi xác nhận
     pg.get_by_role("button", name="Đóng ngay").click()
-    pg.wait_for_selector("text=Quản trị · Duyệt CLB")
+    pg.wait_for_selector("text=Quản trị, Duyệt CLB")
     # A8: còn CLB chờ duyệt -> có lý do, chưa có nút "Mở cho học sinh"
     assert "chờ duyệt" in pg.locator("#dkChuaDi").inner_text()
     assert pg.get_by_role("button", name="Mở cho học sinh").count() == 0
@@ -127,7 +127,7 @@ def test_2_gia_han_dong_ngay_va_duyet_sua_chi_tieu_phong(cong):
         pg.locator("tr:has-text('%s')" % ten).get_by_role("button", name="Duyệt", exact=True).click()
         pg.wait_for_selector("tr:has-text('%s'):has-text('Đã duyệt')" % ten)
     pg.get_by_role("button", name="Mở cho học sinh").click()
-    pg.wait_for_selector("text=Quản trị · Học sinh đăng ký")
+    pg.wait_for_selector("text=Quản trị, Học sinh đăng ký")
 
 
 def test_3_hoc_sinh_dang_ky_nhu_cau_chua_dang_ky_va_sua_sau_mo(cong):
@@ -151,7 +151,7 @@ def test_3_hoc_sinh_dang_ky_nhu_cau_chua_dang_ky_va_sua_sau_mo(cong):
     dong = pg.locator("tr:has-text('Cờ vua')")
     dong.locator("input[type=number]").fill("18")
     dong.get_by_role("button", name="Tăng chỉ tiêu").click()
-    pg.wait_for_function("document.body.innerText.includes('Quản trị · Học sinh đăng ký')")
+    pg.wait_for_function("document.body.innerText.includes('Quản trị, Học sinh đăng ký')")
     cv = [c for c in _ok(api.dk_clb_danh_sach(qt)) if c["ten"] == "Cờ vua"][0]
     assert cv["chi_tieu"] == 18
 
@@ -160,7 +160,7 @@ def test_4_nhap_diem_dan_go_duoi_san_chot_diem(cong):
     pg, api, qt = cong, cong.api, cong.qt
     _ok(api.dk_chuyen_giai_doan(qt, "nhap_diem"))
     _vao_quan_tri(pg)
-    pg.wait_for_selector("text=Quản trị · Nhập điểm")
+    pg.wait_for_selector("text=Quản trị, Nhập điểm")
     assert pg.locator("details[open] summary:has-text('Robot')").count() == 1   # một CLB thi: mở sẵn
     # A2: gõ một điểm (dấu phẩy) -> chip Đạt; gõ dưới sàn -> chip "Dưới sàn"
     o = pg.locator("input.dk-diem").first
@@ -232,7 +232,7 @@ def test_7_doi_phong_va_xoa_clb_sau_khi_mo_can_xac_nhan_va_bao_so_em_bi_anh_huon
     pg, api, qt = cong, cong.api, cong.qt
     _ok(api.dk_chuyen_giai_doan(qt, "hs_dang_ky"))
     _vao_quan_tri(pg)
-    pg.wait_for_selector("text=Quản trị · Học sinh đăng ký")
+    pg.wait_for_selector("text=Quản trị, Học sinh đăng ký")
     pg.locator("details:has(summary:has-text('Sửa CLB đã duyệt')) summary").click()
     loi = []
     pg.on("dialog", lambda d: (loi.append(d.message), d.accept()))

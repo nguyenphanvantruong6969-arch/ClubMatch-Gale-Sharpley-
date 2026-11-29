@@ -133,8 +133,8 @@ function loadTaiTheoBuoi() {
 /* ---- Chọn buổi sẽ xếp (thẻ Vận hành) ----
 
    Hai cách chọn cho hai thói quen khác nhau, cùng sửa một tập:
-     · bấm từng chip  -> chọn đúng một buổi, hoặc một tập rời rạc
-     · Từ ... đến ... -> chọn một dải liên tiếp trong tuần
+    , bấm từng chip  -> chọn đúng một buổi, hoặc một tập rời rạc
+    , Từ ... đến ... -> chọn một dải liên tiếp trong tuần
 
    Buổi không chọn GIỮ NGUYÊN kết quả lần xếp trước — đó là lý do tính
    năng này tồn tại, nên dòng nhắc phải nằm ngay đây chứ không nằm trong
@@ -321,7 +321,7 @@ function loadDoPhu() {
         `<span class="do-phu-track"><span class="do-phu-bar" ` +
         `style="width:${(p.so_em / lonNhat) * 100}%"></span></span>` +
         `<span class="do-phu-so-em">${esc(p.so_em)}` +
-        `<span class="nv-ti-le"> · ${esc(ti_le)}%</span></span>`;
+        `<span class="nv-ti-le">, ${esc(ti_le)}%</span></span>`;
       ganTooltip(dong, () => ({
         tieu_de: nhan,
         dong: [[t("tt_so_em"), String(p.so_em)],
@@ -1827,7 +1827,7 @@ function veChiTietDiemChuan(goc, d) {
                                   tabindex: 0, role: "img", "data-student-id": e.student_id,
                                   "aria-label": `${e.student_id} ${e.ho_ten}: ${dcSo(e.diem)}, ${nhan}` }, svg);
     ganTooltip(hit, () => ({
-      tieu_de: e.student_id + (e.ho_ten ? " · " + e.ho_ten : ""),
+      tieu_de: e.student_id + (e.ho_ten ? ", " + e.ho_ten : ""),
       dong: [[t("dc_tooltip_diem"), dcSo(e.diem)], [t("dc_tooltip_kq"), nhan]],
     }));
   });

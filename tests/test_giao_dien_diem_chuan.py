@@ -134,7 +134,7 @@ def test_bieu_do_co_tieu_de_chu_giai_va_bang_chu_va_bang_tong_quan(mo):
     hang = page.locator("#dcQlTongQuan tbody tr")
     assert hang.count() == 3
     a = page.locator('#dcQlTongQuan tr[data-club-id="A"]')
-    assert a.locator("td").nth(3).inner_text().strip() == "8 đơn · 4 chỗ"
+    assert a.locator("td").nth(3).inner_text().strip() == "8 đơn, 4 chỗ"
     assert page.locator("#dcQlTongQuan svg, #dcQlTongQuan .dc-chip, #dcQlTongQuan .dc-chu-giai").count() == 0
     assert not loi, loi
 

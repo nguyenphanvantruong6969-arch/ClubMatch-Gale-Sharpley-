@@ -20,7 +20,7 @@
   const khoiChu = (a, b) => (a === b ? "khối " + a : "khối " + a + "–" + b);
   /* Chip ngắn theo loại: "Tự do" · "Giới hạn · 15 chỗ" · "Tuyển chọn · 15 chỗ". */
   const chipLoai = (c) => c.loai === "Tự do" ? chip("Tự do", "on")
-    : chip(c.loai + (c.chi_tieu ? " · " + c.chi_tieu + " chỗ" : ""), c.loai === "Tuyển chọn" ? "wait" : "");
+    : chip(c.loai + (c.chi_tieu ? ", " + c.chi_tieu + " chỗ" : ""), c.loai === "Tuyển chọn" ? "wait" : "");
   const ghiChuLoai = (c) => c.loai === "Tự do" ? "Em chắc chắn có chỗ."
     : c.loai === "Tuyển chọn" ? "Có kiểm tra đầu vào. Dưới " + (c.diem_san === null || c.diem_san === undefined ? "điểm sàn" : c.diem_san + " điểm") + " thì không được xét."
       : "Không kiểm tra. Nếu đông, xét huy chương rồi bốc thăm.";
@@ -35,7 +35,7 @@
     const mo = tt.giai_doan === "gv_dang_ky";
     const soCho = (c) => (c.loai === "Tự do" ? "nhận mọi em" : "nhận " + (c.chi_tieu !== null && c.chi_tieu !== undefined ? c.chi_tieu : (c.chi_tieu_gv === null || c.chi_tieu_gv === undefined ? "?" : c.chi_tieu_gv)));
     const danh = h("ul.dk-ds.dk-cac-the", {}, ds.map((c) => h("li.dk-clb-gv", {}, h("span.dk-than", {}, h("strong.dk-ten-clb", {}, c.ten),
-      h("span.dk-phu", {}, [c.buoi, c.phong, soCho(c), khoiChu(c.khoi_tu, c.khoi_den), c.loai].filter(Boolean).join(" · ")),
+      h("span.dk-phu", {}, [c.buoi, c.phong, soCho(c), khoiChu(c.khoi_tu, c.khoi_den), c.loai].filter(Boolean).join(", ")),
       c.ly_do_tu_choi ? h("span.dk-phu", {}, "Lý do từ chối: " + c.ly_do_tu_choi) : null),
       chip(TRANG_THAI[c.trang_thai], c.trang_thai === "duyet" ? "on" : c.trang_thai === "tu_choi" ? "off" : "wait"),
       mo && c.trang_thai !== "duyet" ? h("span.dk-thao-tac", {}, DK.nut("Sửa", () => DK.giaoVien(c), { "aria-label": "Sửa " + c.ten }),
@@ -94,7 +94,7 @@
         d.loai === "Tuyển chọn" ? [nhap("Điểm sàn (0–10): dưới mốc này không nhận", "diem_san", { type: "number", min: "0", max: "10" }), nhap("Đường dẫn bài thi (link Google Forms)", "link_forms")]
           : h("p.dk-ghichu", {}, "CLB " + d.loai + " không có bài kiểm tra. Muốn kiểm tra đầu vào thì chọn loại Tuyển chọn ở bước 1.")];
       const tomTat = [d.ten ? d.ten.trim() : "", d.loai, d.buoi, prRoom ? prRoom.ten : "", d.loai === "Tự do" ? "nhận mọi em" : "nhận " + (d.chi_tieu === undefined ? "" : d.chi_tieu),
-        khoiChu(d.khoi_tu, d.khoi_den)].concat(d.loai === "Tuyển chọn" ? ["điểm sàn " + (d.diem_san === undefined ? "" : d.diem_san)] : []).filter(Boolean).join(" · ");
+        khoiChu(d.khoi_tu, d.khoi_den)].concat(d.loai === "Tuyển chọn" ? ["điểm sàn " + (d.diem_san === undefined ? "" : d.diem_san)] : []).filter(Boolean).join(", ");
       const b3 = [nhap("Tên CLB", "ten", { "data-hl": "ten", maxlength: "80" }), nhap("Mô tả CLB (học sinh đọc khi chọn)", "mo_ta"), nhap("Yêu cầu cơ bản (ghi “Không” nếu không có)", "yeu_cau"), h("p.dk-ghichu.dk-tom-tat", {}, tomTat)];
       const noi = [b1, b2, b3][buoc - 1];
       const nutTrai = buoc > 1 ? DK.nutNhe("← Quay lại", () => { buoc--; ve(); }) : null;
@@ -103,7 +103,7 @@
         if (!kiem()) return;
         DK.chay(this, async () => { const r = await DK.goi("dk_clb_luu", DK.S.token, Object.assign({}, d, { phong_id: +d.phong_id }), sua ? sua.clb_id : null);
           if (r.ok) DK.giaoVien(); return r; }); });
-      hop.replaceChildren(h("h2.dk-tieude", {}, (sua ? "Sửa CLB “" + sua.ten + "”" : "Đăng ký CLB mới") + " · Bước " + buoc + "/3 · " + TEN_BUOC[buoc - 1]),
+      hop.replaceChildren(h("h2.dk-tieude", {}, (sua ? "Sửa CLB “" + sua.ten + "”" : "Đăng ký CLB mới") + ", bước " + buoc + "/3: " + TEN_BUOC[buoc - 1]),
         thanhBuoc(TEN_BUOC, buoc - 1),
         h("form.dk-form", { novalidate: true, onsubmit: (e) => e.preventDefault() }, noi),
         h("div.dk-hang-nut", {}, nutTrai, sua ? DK.nutNhe("+ Đăng ký CLB mới", () => DK.giaoVien(), { id: "dkCLBMoi" }) : null, h("span.dk-gian"), nutPhai));
@@ -130,7 +130,7 @@
       DK.henGio(60);
       DK.hien(DK.thanhDau("Học sinh"), DK.hep(DK.khung("Đúng là em chứ?",
         h("p.dk-ten-hs", {}, h("strong", {}, DK.S.ten)),
-        h("p#dkThongTinHs", {}, "Lớp " + DK.S.lop + " · Khối " + DK.S.khoi + " · Mã " + DK.S.ma),
+        h("p#dkThongTinHs", {}, "Lớp " + DK.S.lop + ", Khối " + DK.S.khoi + ", Mã " + DK.S.ma),
         cu.nop_luc ? h("p.dk-ghichu#dkDaGui", {}, "Em đã gửi lúc " + DK.guiLuc(cu.nop_luc) + ". Em có thể sửa rồi gửi lại; lần gửi cuối cùng được tính.") : null,
         h("div.dk-hang-nut", {}, DK.nutVang("Đúng là em", () => { DK.S.daXacNhan = true; DK.hocSinh(); }),
           DK.nut("Không phải em", () => DK.dangXuatCuc())))));
@@ -166,7 +166,7 @@
         return h("ol.dk-buoc", { "aria-label": "Các bước" }, h("li", {}, "Đã xong " + N + "/" + N + " buổi"), h("li.cur", { "aria-current": "step" }, "Xem lại và gửi"));
       const ten = ["rank", "medals", "tests"], nh = ["Xếp nguyện vọng", "Đặt huy chương", "Bài kiểm tra"];
       return h("ol.dk-buoc", { "aria-label": "Các bước", "data-buoi": String(i + 1) },
-        h("li.dk-buoc-buoi", {}, h("strong", {}, "Buổi " + (i + 1) + "/" + N + " · " + tt.buoi[i])),
+        h("li.dk-buoc-buoi", {}, h("strong", {}, "Buổi " + (i + 1) + "/" + N + ": " + tt.buoi[i])),
         nh.map((t, k) => h("li", ten[k] === bc ? { class: "cur", "aria-current": "step" } : {}, (k + 1) + ". " + t)),
         h("li", {}, "Xem lại và gửi"));
     }
@@ -179,23 +179,23 @@
       const doi = (k, j) => { const t = ds[k]; ds[k] = ds[j]; ds[j] = t; ve(); };
       const the = (c) => h("li.dk-the-clb", {}, h("div.dk-than", {},
         h("strong.dk-ten-clb", {}, c.ten), chipLoai(c), h("span.dk-phu", {}, ghiChuLoai(c)),
-        h("span.dk-phu", {}, [c.giao_vien, c.phong, khoiChu(c.khoi_tu, c.khoi_den)].filter(Boolean).join(" · ")),
+        h("span.dk-phu", {}, [c.giao_vien, c.phong, khoiChu(c.khoi_tu, c.khoi_den)].filter(Boolean).join(", ")),
         c.mo_ta ? h("span.dk-mota", {}, c.mo_ta) : null,
         c.yeu_cau && c.yeu_cau.trim().toLowerCase() !== "không" ? h("span.dk-mota", {}, h("b", {}, "Yêu cầu: "), c.yeu_cau) : null),
       DK.nut("+ Thêm", () => { ds.push({ clb_id: c.clb_id, thi: false, hc: null }); ve(); }, { disabled: day, title: day ? "Buổi " + b + " đã đủ " + tt.toi_da_nv + " CLB. Bấm ✕ ở cột bên cạnh để bỏ bớt một CLB." : null }));
       const hang = ds.map((x, k) => h("li.dk-hang", {}, h("span.dk-nv", {}, "NV" + (k + 1)),
-        h("span.dk-nm", {}, cua(x.clb_id).ten, h("span.dk-phu", {}, " · " + cua(x.clb_id).loai)),
+        h("span.dk-nm", {}, cua(x.clb_id).ten, h("span.dk-phu", {}, ", " + cua(x.clb_id).loai)),
         DK.nutNhe("↑", () => doi(k, k - 1), { "aria-label": "Lên", disabled: k === 0 }),
         DK.nutNhe("↓", () => doi(k, k + 1), { "aria-label": "Xuống", disabled: k === ds.length - 1 }),
         DK.nutNhe("✕", () => { ds.splice(k, 1); ve(); }, { "aria-label": "Bỏ" })));
       const thieuTuDo = ds.length && !ds.some((x) => cua(x.clb_id).loai === "Tự do") && clb.some((c) => c.buoi === b && c.loai === "Tự do");
-      return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + " · Xếp nguyện vọng"),
+      return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + ": Xếp nguyện vọng"),
         h("p.dk-phu", {}, "Xếp đúng thứ tự em thích. Xếp CLB khó vào lên đầu không làm em mất cơ hội ở CLB sau. Mỗi buổi tối đa " + tt.toi_da_nv +
           " CLB, em vào nhiều nhất một CLB; buổi để trống là em không học buổi đó."),
         nopXong ? h("p.dk-ghichu#dkDaGui", {}, "Đã gửi lúc " + DK.guiLuc(cu.nop_luc) + ". Em có thể sửa rồi gửi lại; lần gửi cuối cùng được tính.") : null,
         thieuTuDo ? h("p.dk-ghichu", {}, "Thêm một CLB Tự do để chắc chắn có chỗ ở buổi này.") : null,
         h("div.dk-chia", {},
-          h("section.dk-khung", {}, h("h2", {}, "CLB cho khối " + DK.S.khoi + " · " + b),
+          h("section.dk-khung", {}, h("h2", {}, "CLB cho khối " + DK.S.khoi + ", " + b),
             chua.length ? h("ul.dk-ds.dk-cac-the", {}, (moHet.has(b) ? chua : chua.slice(0, TOI_DA_THE)).map(the)) : h("div.dk-rong", {}, ds.length ? "Em đã thêm hết CLB của buổi này." : "Buổi này không có CLB nào cho khối của em."),
             chua.length > TOI_DA_THE && !moHet.has(b) ? DK.nutNhe("Xem thêm (" + (chua.length - TOI_DA_THE) + ")", () => { moHet.add(b); ve(); }) : null),
           h("section.dk-khung", {}, h("h2", {}, "Nguyện vọng " + b + " ", chip(ds.length + "/" + tt.toi_da_nv, day ? "off" : "")),
@@ -226,9 +226,9 @@
           HC.map((m, k) => h("label.dk-huychuong.m-" + HC_LOP[k], {}, h("span.dk-hc-ten", {}, h("span.dk-cham", { "aria-hidden": "true" }), h("b", {}, m)),
             h("select.dk-nhap", { "aria-label": "Huy chương " + m, onchange: (e) => dat(m, e.target.value) },
               h("option", { value: "" }, "Không đặt"),
-              opts.map((x) => h("option", { value: String(x.clb_id), selected: hcCua(b, x) === m }, "NV" + (ds.indexOf(x) + 1) + " · " + cua(x.clb_id).ten))))));
+              opts.map((x) => h("option", { value: String(x.clb_id), selected: hcCua(b, x) === m }, "NV" + (ds.indexOf(x) + 1) + ", " + cua(x.clb_id).ten))))));
       }
-      return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + " · Đặt huy chương"),
+      return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + ": Đặt huy chương"),
         h("p.dk-phu", {}, "Mỗi buổi em có một huy chương Vàng, một Bạc, một Đồng. Khi CLB có nhiều bạn muốn vào hơn số chỗ, huy chương giúp em được ưu tiên: Vàng mạnh nhất. " +
           "Mỗi CLB nhận tối đa một huy chương. CLB Tự do luôn có chỗ nên không cần huy chương."),
         opts.length ? h("p.dk-ghichu", {}, "Đã đặt sẵn theo thứ tự nguyện vọng. Em đổi nếu muốn dồn huy chương cho CLB khác; thứ tự nguyện vọng vẫn giữ nguyên.") : null,   // VG3: không có CLB nào để đặt huy chương thì không nhắc
@@ -241,7 +241,7 @@
       const b = tt.buoi[i], ds = theo[b], ung = ds.filter((x) => cua(x.clb_id).loai === "Tuyển chọn");
       const dem = ds.filter((x) => x.thi).length, cuoi = i === N - 1;
       const chuaTick = ung.filter((x) => !x.thi).map((x) => cua(x.clb_id).ten);
-      return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + " · Bài kiểm tra"),
+      return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + ": Bài kiểm tra"),
         h("p.dk-phu", {}, "CLB Tuyển chọn có bài kiểm tra trên Google Forms; link hiện sau khi em gửi. Mỗi buổi tick tối đa " + tt.toi_da_thi +
           " CLB em sẽ làm bài. ", h("b", {}, "Không làm bài, hoặc dưới mốc điểm, thì em không được xét vào CLB đó"), " và phần mềm xét nguyện vọng tiếp theo."),
         h("p.dk-phu", {}, "Giới hạn " + tt.toi_da_thi + " bài thi tính riêng cho từng buổi (không phải cả tuần)."),
@@ -290,7 +290,7 @@
 
     function ve() {
       const noi = { rank: vRank, medals: vMedals, tests: vTests, review: vReview, receipt: vReceipt }[bc]();
-      DK.hien(DK.thanhDau("Học sinh · " + DK.S.lop), ...noi);
+      DK.hien(DK.thanhDau("Học sinh: " + DK.S.lop), ...noi);
     }
     async function nop(nut) {
       const nv = [], buoiTay = [...tay];

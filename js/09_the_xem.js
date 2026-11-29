@@ -292,7 +292,7 @@ function veKqTheoClb() {
       (d.tu_do
         ? t(hang.length === 1 ? "clb_tu_do_theo_clb" : "clb_tu_do_theo_clb_nhieu", { x: hang.length })
         : t("members_dem", { x: hang.length, y: d.capacity }))
-        + (chuGioDiaDiem(d) ? " · " + chuGioDiaDiem(d) : ""), 3, 2);
+        + (chuGioDiaDiem(d) ? ", " + chuGioDiaDiem(d) : ""), 3, 2);
   });
 }
 

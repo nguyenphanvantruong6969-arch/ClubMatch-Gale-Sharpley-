@@ -213,7 +213,7 @@ def _doc_theo_clb(ws):
     for r in ws.iter_rows(values_only=True):
         a = r[0]
         if isinstance(a, str) and "Mã CLB: " in a:
-            hien_tai = next(p[len("Mã CLB: "):] for p in a.split(" · ")
+            hien_tai = next(p[len("Mã CLB: "):] for p in a.split(", ")
                             if p.startswith("Mã CLB: "))
             ra[hien_tai] = []
             cot_ma = None

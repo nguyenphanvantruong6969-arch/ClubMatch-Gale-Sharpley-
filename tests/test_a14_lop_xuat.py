@@ -75,7 +75,7 @@ def test_khoi_thu_tu_tu_nhien_ngat_trang_va_chua_co_lop(api, tmp_path):
     _nap(api)
     _, ws = _sheet_theo_lop(_xuat(api, tmp_path))
     khoi = [r[0] for r in _cac_o(ws) if r[0] and str(r[0]).startswith(("Lớp:", "Chưa có lớp"))]
-    assert [k.split(" · ")[0] for k in khoi] == ["Lớp: 10A1", "Lớp: 10A2", "Lớp: 10A10",
+    assert [k.split(", ")[0] for k in khoi] == ["Lớp: 10A1", "Lớp: 10A2", "Lớp: 10A10",
                                                    "Chưa có lớp"]
     assert len(ws.row_breaks.brk) == 3
 
@@ -321,6 +321,6 @@ def test_lop_ten_la_10_mu_2_khong_lam_hong_xuat(api, tmp_path):
     assert r["ok"], r["errors"]
     p = _xuat(api, tmp_path, "kq2.xlsx")
     ws = load_workbook(p)["Theo lớp"]
-    khoi = [str(row[0].value).split(" · ")[0] for row in ws.iter_rows()
+    khoi = [str(row[0].value).split(", ")[0] for row in ws.iter_rows()
             if row[0].value and str(row[0].value).startswith("Lớp:")]
     assert "Lớp: 10²" in khoi

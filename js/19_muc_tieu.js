@@ -231,7 +231,7 @@ function mt1VeKetQua() {
     let chu = t("mt1_kq_dong", { ten });
     if (d.dat) chu += " — " + t("mt1_kq_dat", { k: d.dat.so_dat, m: d.dat.so_clb });
     if (d.co_so_sanh) {
-      chu += (d.dat ? " · " : " — ") + t("mt1_kq_giup", { n: mt1So(d.duoc_giup) }) + " · " + t("mt1_kq_nhuong", { n: mt1So(d.nhuong_cho) });
+      chu += (d.dat ? ", " : " — ") + t("mt1_kq_giup", { n: mt1So(d.duoc_giup) }) + ", " + t("mt1_kq_nhuong", { n: mt1So(d.nhuong_cho) });
     }
     const ct = ux1aEl("details", { class: "mt1-chi-tiet", id: "mt1KetQuaChiTiet" }, ux1aEl("summary", { text: t("mt1_kq_xem_them") }));
     const ds = ux1aEl("ul", { class: "mt1-ds" });

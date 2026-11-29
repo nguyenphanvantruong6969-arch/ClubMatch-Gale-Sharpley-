@@ -320,7 +320,7 @@ def dung_docx(khoi, anh):
     tieu = d.add_heading("Phần mềm xếp câu lạc bộ chạy thế nào", level=0)
     tieu.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p = d.add_paragraph(
-        "Báo cáo kỹ thuật · dự án rbda-kiosk\n"
+        "Báo cáo kỹ thuật, dự án rbda-kiosk\n"
         "Toàn bộ đường đi của chương trình, kèm sơ đồ, mô phỏng và trích dẫn "
         "tới từng dòng mã nguồn.")
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -440,7 +440,7 @@ def dung_docx(khoi, anh):
 def main():
     if not NGUON.exists():
         sys.exit("Khong tim thay %s" % NGUON)
-    print("1/3 · chup so do va mo phong tu trang HTML...")
+    print("1/3, chup so do va mo phong tu trang HTML...")
     try:
         anh = chup_anh()
     except Exception as e:
@@ -448,10 +448,10 @@ def main():
         print("   Van sinh .docx nhung SE THIEU HINH. Cai playwright roi chay lai.")
         anh = {}
     print("      %d anh" % len(anh))
-    print("2/3 · doc BAO_CAO_CACH_CHAY.html...")
+    print("2/3, doc BAO_CAO_CACH_CHAY.html...")
     khoi = doc_html()
     print("      %d khoi noi dung" % len(khoi))
-    print("3/3 · dung .docx...")
+    print("3/3, dung .docx...")
     p = dung_docx(khoi, anh)
     print("Xong: %s (%.1f KB)" % (p, p.stat().st_size / 1024))
 

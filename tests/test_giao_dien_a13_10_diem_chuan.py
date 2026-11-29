@@ -94,7 +94,7 @@ def test_bang_khong_con_dong_chu_nho_duoi_ten_clb(mo):
 def test_don_va_cho_la_so_ro_don_vi_khong_chip_khong_muc_dong(mo):
     page, loi = mo()
     assert page.locator("#dcQlTongQuan .dc-nong").count() == 0
-    mong = {"A": "8 đơn · 4 chỗ", "B": "8 đơn · 10 chỗ", "C": "0 đơn · 3 chỗ"}
+    mong = {"A": "8 đơn, 4 chỗ", "B": "8 đơn, 10 chỗ", "C": "0 đơn, 3 chỗ"}
     for cid, chu in mong.items():
         o = page.locator('#dcQlTongQuan tr[data-club-id="%s"] td.dc-don' % cid)
         assert o.inner_text().strip() == chu

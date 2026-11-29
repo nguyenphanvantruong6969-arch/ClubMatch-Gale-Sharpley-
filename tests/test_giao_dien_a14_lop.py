@@ -320,7 +320,7 @@ def test_theo_lop_mot_buoi_mot_cot_va_dong_do(mo):
     assert [x.casefold() for x in page.locator("#kqDau th").all_inner_texts()] == [
         "mã học sinh▲", "họ tên", "câu lạc bộ"]
     assert page.locator("#kqThan tr").count() == 2
-    assert page.locator("#kqDem").inner_text() == "2 học sinh · 0 chưa có chỗ"
+    assert page.locator("#kqDem").inner_text() == "2 học sinh, 0 chưa có chỗ"
     page.select_option("#kqChonLop", "")                       # Chưa có lớp
     page.wait_for_function("() => document.querySelectorAll('#kqThan tr').length === 1")
     assert not loi, loi

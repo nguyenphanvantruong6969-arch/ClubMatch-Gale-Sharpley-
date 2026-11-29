@@ -31,12 +31,12 @@ def test_xuat_clb_tu_do_co_ca_khong_gioi_han_va_gio(api, tmp_path):
     _khai_gio(api)
     van = "\n".join(" | ".join(r) for dong in _chu_xuat(api, tmp_path).values() for r in dong)
     assert "12/5" not in van
-    dau = [d for d in van.splitlines() if "Đã xếp 12 · không giới hạn chỗ" in d]
+    dau = [d for d in van.splitlines() if "Đã xếp 12, không giới hạn chỗ" in d]
     assert dau and GIO in dau[0] and DIA in dau[0]
 
 
 def test_giao_dien_theo_clb_tu_do_co_ca_khong_gioi_han_va_gio(api):
-    """Màn Kết quả → Theo CLB: dòng đếm của CLB Tự do có khai giờ = "… không giới hạn chỗ · <giờ> · <địa điểm>"."""
+    """Màn Kết quả → Theo CLB: dòng đếm của CLB Tự do có khai giờ = "… không giới hạn chỗ, <giờ>, <địa điểm>"."""
     import pytest
     pytest.importorskip("playwright", reason="chưa cài playwright")
     import test_giao_dien_sg10_clb_tu_do as ui

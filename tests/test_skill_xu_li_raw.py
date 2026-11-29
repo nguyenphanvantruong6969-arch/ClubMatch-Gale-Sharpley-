@@ -268,4 +268,4 @@ def test_clb_chon_o_nhieu_top_khong_chan_ca_bo(tmp_path, xr, de):
     _, hs, bc = xr.chay(str(tmp_path / "RAW_PHIEU.xlsx"), str(tmp_path / "ra"),
                         str(tmp_path / "DAP_AN.xlsx"), str(tmp_path / "01.xlsx"))
     assert hs[0]["nguyen_vong"]["thu_2"] == [T2[2], T2[0]]
-    assert bc["clb_nhieu_top"] == ["HS001 · thu_2: %s ở Top 1 và Top 3, giữ Top 1" % T2[2]]
+    assert bc["clb_nhieu_top"] == ["HS001, thu_2: %s ở Top 1 và Top 3, giữ Top 1" % T2[2]]

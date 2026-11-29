@@ -75,7 +75,7 @@ def test_co_du_tru_thi_KHONG_bang_mo_hinh_Qj():
 
 
 def test_bang_phan_1_cua_bo_do_giu_nguyen(bo_do):
-    """Bảng ba dòng mà tài liệu trích: 2 suất LỆCH · 1 suất LỆCH · 0 KHỚP."""
+    """Bảng ba dòng mà tài liệu trích: 2 suất LỆCH, 1 suất LỆCH, 0 KHỚP."""
     pool = ["A", "B", "C", "D", "E"]
     mo_hinh = bo_do.mo_hinh_mot_danh_sach(pool)
     assert mo_hinh == ["A", "B", "C"]

@@ -275,7 +275,7 @@ def test_soat_de_thi_bat_du_moi_loi(de):
 def test_re_nhanh_moi_cau_cong_di_toi_phan_sau_de_thi(de):
     ten = [p[0] for p in bm.cac_phan(de)]
     for clb, toi in bm.re_nhanh(de):
-        cong = ten.index("%s · Dự thi %s" % (bm.ten_buoi(de, clb["buoi"]), clb["name"]))
+        cong = ten.index("%s, Dự thi %s" % (bm.ten_buoi(de, clb["buoi"]), clb["name"]))
         assert ten[cong + 1].endswith("Đề thi " + clb["name"])
         assert toi == (ten[cong + 2] if cong + 2 < len(ten) else "End of the form")
 

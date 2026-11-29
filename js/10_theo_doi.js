@@ -43,7 +43,7 @@ function veDiemDanh(d) {
   d.clubs.forEach((c) => {
     const o = document.createElement("option");
     o.value = c.club_id;
-    o.textContent = c.buoi ? c.name + " · " + nhanBuoi(c.buoi) : c.name;
+    o.textContent = c.buoi ? c.name + ", " + nhanBuoi(c.buoi) : c.name;
     chon.appendChild(o);
   });
   chon.value = d.club_id;
@@ -74,7 +74,7 @@ function veDiemDanh(d) {
       s.className = "text-input text-input-sm dd-o";
       s.dataset.studentId = h.student_id;
       s.dataset.buoiSo = String(so);
-      s.setAttribute("aria-label", h.student_id + " · " + t("dd_buoi_n", { n: so }));
+      s.setAttribute("aria-label", h.student_id + ", " + t("dd_buoi_n", { n: so }));
       DD_TRANG_THAI.forEach(([gt, khoa]) => {
         const o = document.createElement("option");
         o.value = gt;
@@ -224,7 +224,7 @@ function veVong2(d) {
     const s = document.createElement("select");
     s.className = "text-input text-input-sm v2-chon";
     s.dataset.studentId = h.student_id;
-    s.setAttribute("aria-label", h.student_id + " · " + t("v2_chon"));
+    s.setAttribute("aria-label", h.student_id + ", " + t("v2_chon"));
     const o0 = document.createElement("option");
     o0.value = "";
     o0.textContent = t("v2_khong_chon");

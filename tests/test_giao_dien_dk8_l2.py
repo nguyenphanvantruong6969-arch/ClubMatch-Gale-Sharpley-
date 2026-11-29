@@ -72,7 +72,7 @@ def cong(tmp_path):
             pg.get_by_role("button", name="Quản trị", exact=True).click()
             pg.fill("input[name=ma]", "matkhau")
             pg.get_by_role("button", name="Đăng nhập").click()
-            pg.wait_for_selector("text=Quản trị · " + TEN_GD[gd])
+            pg.wait_for_selector("text=Quản trị, " + TEN_GD[gd])
             pg.wait_for_timeout(500)
             trang.append(pg)
             return pg
@@ -97,7 +97,7 @@ def test_a_thanh_the_tren_the_giai_doan_mot_the_noi(cong):
     assert the.locator("ol.dk-gd li").count() == 6 and pg.locator("ol.dk-gd").count() == 1   # thanh sáu bước nằm TRONG thẻ
     assert the.locator("h2").inner_text() == "Giáo viên đang đăng ký"
     assert "Thầy cô tự tạo tài khoản bằng mã trường" in the.inner_text()
-    assert the.locator(".dk-dem").inner_text() == "2 giáo viên · 2 CLB đã gửi"
+    assert the.locator(".dk-dem").inner_text() == "2 giáo viên, 2 CLB đã gửi"
     han = the.locator("#dkHan")
     assert "Hạn chót" in han.inner_text() and "còn 2 ngày" in han.inner_text() and "Đến hạn tự đóng." in han.inner_text()
     ngay, dong = the.get_by_role("button", name="+1 ngày"), the.get_by_role("button", name="Đóng ngay")
@@ -141,7 +141,7 @@ def test_d_chuan_bi_danh_sach_kiem(cong):
     kiem = the.locator("ul.dk-kiem li")
     assert kiem.count() == 3
     txt = [x.inner_text() for x in kiem.all()]
-    assert "3 phòng · tổng sức chứa 90" in txt[0] and "0 học sinh" in txt[1] and "Mã trường cho giáo viên" in txt[2] and "TRUONG1" in txt[2]
+    assert "3 phòng, tổng sức chứa 90" in txt[0] and "0 học sinh" in txt[1] and "Mã trường cho giáo viên" in txt[2] and "TRUONG1" in txt[2]
     assert kiem.nth(0).locator(".dk-tick.on").count() == 1 and kiem.nth(1).locator(".dk-tick.on").count() == 0
     assert pg.locator("#dkChuaDi").count() == 1                                    # lý do chưa mở được vẫn hiện
 
@@ -150,7 +150,7 @@ def test_e_duyet_dem_theo_trang_thai(cong):
     pg = cong("duyet")
     the = pg.locator("section.dk-gd-the")
     assert the.locator("h2").inner_text() == "Duyệt CLB"
-    assert the.locator(".dk-dem").inner_text() == "2 chờ duyệt · 0 đã duyệt · 0 từ chối"
+    assert the.locator(".dk-dem").inner_text() == "2 chờ duyệt, 0 đã duyệt, 0 từ chối"
     assert pg.locator("section.dk-khung table").count() >= 1 and pg.get_by_role("button", name="Duyệt", exact=True).count() == 2
 
 
