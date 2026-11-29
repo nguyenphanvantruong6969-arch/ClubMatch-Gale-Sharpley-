@@ -4097,7 +4097,7 @@ select.text-input {
 .tab-bar .tab:hover { background-color: var(--paper-hover); color: var(--ink); }
 .tab-bar .tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .tab-bar .tab:is([aria-selected="true"], .is-on, .is-chon) { background-color: transparent; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); }
-.tab-bar .tab.ux6-mui-ten { padding-right: var(--sp-6); }
+.tab-bar .tab.ux6-mui-ten { min-width: 0; padding-left: var(--sp-4); padding-right: var(--sp-6); }   /* nút "Thêm ▾": mũi tên sát chữ, không giãn 160 px */
 
 /* TK1-L3: màn hình hẹp (điện thoại, cửa sổ nhỏ): dải trạng thái được xuống dòng, không còn cao cố định để không tràn ngang. */
 @media (max-width: 640px) {
