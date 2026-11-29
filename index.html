@@ -462,7 +462,7 @@
             <details class="ct1-thu" id="ct1ThuMuc">
               <summary class="btn btn-secondary ux6-mui-ten" id="ct1ThuTom" data-i18n="ct1_thu_tom">Tự thử một thay đổi</summary>
               <div class="ct1-thu-than">
-                <details class="ux6-hoi"><summary class="ux6-hoi-nut" data-i18n-aria-label="ux6_hoi" aria-label="Giải thích" title="Giải thích">?</summary><p class="ux6-hoi-nd" data-i18n="ct1_thu_goi_y">Thử chuyển chỗ giữa hai {slot_s} cùng buổi và xem kết quả ngay. Không lưu gì.</p></details>
+                <details class="ux6-hoi"><summary class="ux6-hoi-nut" data-i18n-aria-label="ux6_hoi" aria-label="Giải thích" title="Giải thích">?</summary><p class="ux6-hoi-nd" data-i18n="ct1_thu_goi_y">Có thể thử chuyển chỗ giữa hai {slot_s} cùng buổi và xem kết quả ngay, không lưu gì.</p></details>
                 <div class="ct1-thu-hang">
                   <label class="ct1-truong"><span data-i18n="ct1_thu_tu">Lấy chỗ từ</span><select id="ct1ThuTu" class="text-input text-input-sm"></select></label>
                   <label class="ct1-truong"><span data-i18n="ct1_thu_den">Chuyển cho</span><select id="ct1ThuDen" class="text-input text-input-sm"></select></label>
@@ -949,7 +949,7 @@
             <button class="btn btn-secondary" id="btnCreateStudent" data-i18n="btn_create_student">Tạo học sinh mới</button>
           </div>
         </details>
-        <p class="ux5b-tt" id="ux5bTtNhap" role="status" data-i18n="ux5b_tt_chua_chon">Chọn một học sinh ở trên để bắt đầu.</p>
+        <p class="ux5b-tt" id="ux5bTtNhap" role="status" data-i18n="ux5b_tt_chua_chon">Có thể bắt đầu sau khi chọn một học sinh ở trên.</p>
         <div id="studentSearchResults" class="search-results"></div>
         <div class="pagination-row" id="fallbackStudentPagination" hidden>
           <button class="btn btn-ghost" id="btnFallbackPrevPage" data-i18n="btn_prev_page">‹ Trước</button>
@@ -982,7 +982,7 @@
           <span class="lop-hien" id="kioskLopChu" hidden></span>
           <button type="button" class="btn btn-ghost btn-nho" id="btnKioskLopSua" hidden data-i18n="phieu_doi_lop">Đổi</button>
           <span class="chua-luu" id="kioskLopChuaLuu" hidden data-i18n="fallback_chua_luu">• Chưa lưu</span>
-          <span class="chua-luu" id="kioskLopNhac" role="status" hidden data-i18n="kiosk_lop_nhac">Chọn {cohort_l} của {person_l} này trước khi lưu.</span>
+          <span class="chua-luu" id="kioskLopNhac" role="status" hidden data-i18n="kiosk_lop_nhac">Cần chọn {cohort_l} của {person_l} này trước khi lưu.</span>
         </div>
         <div class="fallback-steps">
           <div class="fallback-step" id="fbBuoc1" data-muc="thi">
@@ -999,7 +999,7 @@
           <div class="fallback-step" id="fbBuoc2" data-muc="nv">
             <h3 data-i18n="fallback_step2_title">Bước 2. Xếp hạng nguyện vọng</h3>
             <div class="ux5b-muc-tom"><span class="ux5b-muc-tom-chu"></span><button type="button" class="btn btn-secondary btn-nho ux5b-muc-sua" id="ux5bSuaNv" data-muc="nv" data-i18n="ux5b_sua">Sửa</button></div>
-            <p class="hint-text" data-i18n="fallback_step2_hint">Bấm vào CLB theo thứ tự muốn vào nhất trước, mỗi buổi tối đa 10 CLB. Có thể chọn cả CLB không có ở Bước 1.</p>
+            <p class="hint-text" data-i18n="fallback_step2_hint">Thứ tự bấm là thứ tự nguyện vọng: CLB muốn vào nhất bấm trước, mỗi buổi tối đa 10 CLB. Có thể chọn cả CLB không có ở Bước 1.</p>
             <div class="phu-buoi" id="fallbackPhuBuoi" hidden></div>
             <div id="rankingSourceGrid" class="option-list"></div>
             <div class="ranking-result">
@@ -1601,7 +1601,7 @@
       <button type="button" class="lang-toggle" id="btnGtHsNgonNgu" data-i18n="lang_toggle_label">EN</button>
     </div>
     <h1 id="gtHsTieuDe" data-i18n="gt_hs_tieu_de">Tra cứu kết quả</h1>
-    <p class="gt-hs-huong-dan" data-i18n="gt_hs_huong_dan">Nhập mã và mã tra cứu in trên phiếu.</p>
+    <p class="gt-hs-huong-dan" data-i18n="gt_hs_huong_dan">Mã học sinh và mã tra cứu đều in trên phiếu.</p>
     <form id="gtHsForm" class="gt-hs-form" autocomplete="off">
       <div class="gt-hs-o">
         <label for="gtHsMa" data-i18n="gt_hs_ma_nhan">Mã {person_l}</label>
@@ -1627,7 +1627,7 @@
     </div>
     <!-- I2: có tài khoản thì thoát chế độ này cần đăng nhập quản trị -->
     <form id="gtHsQuanTri" class="gt-hs-qt" autocomplete="off" hidden>
-      <p data-i18n="gt_hs_qt_huong_dan">Nhập tài khoản quản trị để thoát.</p>
+      <p data-i18n="gt_hs_qt_huong_dan">Cần tài khoản quản trị để thoát.</p>
       <input type="text" id="gtHsQtTen" class="text-input" data-i18n-placeholder="tk_ten" placeholder="Tên tài khoản" autocomplete="off">
       <input type="password" id="gtHsQtMk" class="text-input" data-i18n-placeholder="tk_mat_khau" placeholder="Mật khẩu" autocomplete="off">
       <button type="submit" class="btn btn-primary" id="btnGtHsQtThoat" data-i18n="gt_hs_co">Thoát</button>
