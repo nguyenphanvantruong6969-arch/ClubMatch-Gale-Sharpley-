@@ -14,7 +14,7 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 - [x] L2 (must) One control system: `.btn`, `input`, `select`, custom dropdown share height per row (36 or 44),
       same border/arrow. Remove `.btn-goi-y` 2px black border + lightbulb; `btnCt1Mo` becomes `.btn-secondary`.
       Max one `.btn-primary` per toolbar. Test: all visible controls in `#view-results` toolbar have equal height.
-- [ ] L3 (must) One tab component for Kết quả segmented tabs and Quản lý `#qlTabs`; `min-width` + bold-width
+- [x] L3 (must) One tab component for Kết quả segmented tabs and Quản lý `#qlTabs`; `min-width` + bold-width
       reservation (`::after{content:attr(data-label);font-weight:700;visibility:hidden;height:0}`). Top alert strip:
       fixed height, quiet style, button text "Xem <n> em chưa có CLB" via i18n key (vi + en).
       Test: tab widths unchanged after click and after vi↔en toggle.
@@ -23,13 +23,13 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 - [ ] Final: 3 screenshots (before/after) at 1366×768 in branch file notes; CHANGELOG + TIEN_DO (rule 6).
 
 ## Current state (overwrite each handoff)
-- MILESTONE 1 READY (L0–L2 done, pushed). Truong: start the checker for L0–L2 (protocol §4, 3 own edge cases).
-- Done: L0 registry+JSON; L1 tokens + `scrollbar-gutter`; L2 one control system (`--ctl-h` per zone: 36 default, 44 in
-  `.kq-thanh-cong-cu`, `.gt-ui`, `.kq-chon-hang-phu`; `select.text-input` uses the shared `--mui-ten` arrow; `.btn-goi-y` removed).
-- Tests: `tests/test_tk1_on_dinh.py` 6 green; + ct1, ux2_nut, ux5a_l2, ux2_chuyen_canh green; `kiem_nhanh.py` 7/7;
-  portal login screenshot pixel-identical. Local env: no `.venv`; `pip install playwright pillow python-docx pypdf
-  reportlab ruff` into system python3 works; `git fetch origin main` before `kiem_nhanh.py`.
-- Not yet: L3 (tabs + alert strip), L4 (optional), final gate (CI green, CHANGELOG, TIEN_DO, 3 screenshots).
+- L0–L3 done and pushed (L3 after Truong said "do l3"; checker for MILESTONE 1 may still be running — fix its findings first).
+- L3: one `.tab-bar > .tab` component for `#kqTang1` and `#qlTabs` (Thêm button too; menu items inside `#qlThemMenu` keep
+  plain `.ql-tab`); fixed `--tab-w: 160px`; alert strip `#viecTiepTheo` height 52 px, quiet (hairline border, no ink border),
+  button «Xem {n} {person_l} chưa có {slot_l}» (vi + en), sentence no longer repeats the number.
+- Tests: `tests/test_tk1_on_dinh.py` 9 green; ux1_tiep_theo, ux6_l1, ux4_l2/l3/l4, ux6_l3, t2_ket_qua, ct1, ux5a_l2 green;
+  `kiem_nhanh.py` 7/7; portal login pixel-identical.
+- Not yet: MILESTONE 2 (write after L3/L4), L4 (optional), final gate (CI green, CHANGELOG, TIEN_DO, 3 screenshots).
 
 ## Decisions and gotchas (keep short)
 - Control heights 36/44 chosen because both already exist (6× and 10× in style.css) and 44 = kiosk touch target.
@@ -45,10 +45,17 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 - Test updated: `test_giao_dien_ux2_chuyen_canh.py::test_o_nhap_trong_hang_55px_…` row height 55→53 (cell padding 14→12 px
   on the 4-pt scale + input min 36 px; 51 after L1). The test is about the no-slide-in effect, not the height.
 - Test updated: `test_giao_dien_ct1.py` line ~39: `btnCt1Mo` is now `.btn-secondary` with 1 px border (was `.btn-goi-y`, 2 px) — L2 removes that variant.
+- L3 tabs: constant min-width instead of the `::after` bold-width trick (Plan said reservation): `--tab-w` 160 px ≥ widest bold
+  label in vi and en ("Theo mã học sinh" 121 px + 32 px padding), so select/bold/vi↔en never change width. Longer labels from
+  other sector vocabularies still grow (cannot be fixed by a constant). Underline style chosen (Quản lý look); kq tabs lose the
+  framed/moss look. `.kq-seg-nut` / `.ql-tab` classes kept for JS and tests.
+- L3 alert strip: ≤ 640 px it wraps and is no longer fixed-height (otherwise 455 px horizontal overflow at 390 px, `test_khong_tran_ngang_o_390px`).
+- Tests updated (old look/text): `test_giao_dien_ux1_tiep_theo.py` ×2 (button «Xử lý» → «Xem …»); `test_giao_dien_ux6_l1.py`
+  (number now lives in the button `{n}`, sentence still has none).
 
 ## Next steps (ordered)
 1. Checker reviews L0–L2 → `docs/phien/claude__tk1-deslop-giao-dien__checker.md`; fix findings (≤ 2 rounds).
-2. L3 (tabs + alert strip), then L4 if budget allows, then write `MILESTONE 2 READY`.
+2. L4 if budget allows (optional), then write `MILESTONE 2 READY`.
 3. Final gate (protocol §5), CHANGELOG, TIEN_DO, 3 screenshots.
 
 ## Files touched
@@ -64,3 +71,4 @@ Out of scope: registration portal `dang_ky.html` (VG3 just redesigned it).
 | 2026-11-28 | Opus (planner) | Measured style.css, screenshots 6 tabs × 2 widths, wrote audit + plan | no product code |
 | 2026-11-28 | Sonnet (coder) | L0 registry; L1 tokens + gutter, test first | portal login pixel-identical |
 | 2026-11-28 | Sonnet (coder) | L2 one control system; MILESTONE 1 READY | stopped for checker |
+| 2026-11-29 | Sonnet (coder) | L3 tab component + alert strip, test first | MILESTONE 2 after L4 |

@@ -2266,16 +2266,6 @@ html.tat-hieu-ung .status-strip:hover {
 .kq-chon-lop-goi[hidden] { display: none; }
 .kq-chon-hang-phu { margin-bottom: var(--sp-3); }
 .kq-chon-hang-phu[hidden] { display: none; }   /* .search-row đặt display:flex nên đè thuộc tính hidden */
-.kq-seg { display: inline-flex; border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; background: var(--paper); }
-.kq-seg-nut {
-  appearance: none; border: 0; background: transparent; color: var(--ink);
-  font: inherit; font-weight: 600; font-size: var(--fs-lg); padding: var(--sp-3) var(--sp-5); cursor: pointer;
-  border-right: 1px solid var(--hairline);
-}
-.kq-seg-nut:last-child { border-right: 0; }
-.kq-seg-nut:hover { background: var(--paper-hover); }
-.kq-seg-nut:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.kq-seg-nut.is-on { background: var(--moss); color: #fff; }
 .kq-nut-tai { margin-left: auto; }
 .kq-sx-cot {
   appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: inherit;
@@ -2903,13 +2893,6 @@ tr.ws-dang-mo td { background: var(--moss-soft); }
 .ws-goi-y-ngan [hidden] { display: none; }
 
 /* ============ Tab con của thẻ Quản lý (A13.5) ============ */
-.ql-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1);
-  margin: 0 0 var(--sp-4);
-  border-bottom: 1px solid var(--hairline);
-}
 .ql-tab {
   background: transparent;
   border: 1px solid transparent;
@@ -3164,12 +3147,16 @@ body[data-vai="giao_vien"] [data-quyen="quan_tri"] { display: none !important; }
 
 /* UX1A-L1: thanh "Việc tiếp theo" */
 .viec-tiep-theo {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap;
-  margin-bottom: var(--sp-4); padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--slate); border-radius: var(--radius-sm); background: var(--surface, #fff);
+  /* TK1-L3: dải trạng thái nhẹ, cao CỐ ĐỊNH (36 px nút + đệm) ở mọi thẻ và mọi ngôn ngữ; câu dài thì cắt bằng dấu ba chấm. */
+  --ctl-h: var(--control-h-sm);
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: nowrap;
+  height: calc(var(--control-h-sm) + var(--sp-4)); padding: 0 var(--sp-4);
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--hairline); border-radius: var(--radius-sm); background: var(--paper-raised);
 }
 .viec-tiep-theo[hidden] { display: none; }
-.viec-tiep-theo-cau { font-weight: 600; margin-right: auto; }
+.viec-tiep-theo-cau { font-weight: 500; margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viec-tiep-theo .btn { flex: none; white-space: nowrap; }
 
 /* UX1A-L2: nhóm điều hướng */
 .nav-nhom { display: flex; flex-direction: column; gap: var(--sp-1); margin-bottom: var(--sp-2); }
@@ -3449,7 +3436,7 @@ details:not([open]) :where(input, select, textarea, label) { position: static; z
 .ql-them-menu .ql-tab[aria-selected="true"] { box-shadow: none; border-color: var(--hairline); font-weight: 600; }
 .ql-tt { margin: 0 0 var(--sp-3); min-height: 1.4em; font-weight: 600; color: var(--ink); }   /* giữ chỗ để bố cục không nhảy khi dữ liệu về */
 .btn-canh-bao {
-  background: transparent; color: var(--gold-text); border: 2px solid var(--gold-text); font-weight: 600;
+  background: transparent; color: var(--gold-text); border: 1px solid var(--gold-text); font-weight: 600;
 }
 .btn-canh-bao:hover { background: var(--gold-soft); }
 .ux1a-nang-cao { margin-top: 0; }
@@ -3934,9 +3921,6 @@ img.brand-mark { background: none; object-fit: contain; display: block; }
 .ux6-ba-cham::-webkit-details-marker { display: none; }
 
 /* Nút phân đoạn của Kết quả: cùng cỡ chữ, font và màu nhấn (vàng) với các nút tab khác */
-.kq-seg-nut { min-height: var(--control-h); font-size: var(--fs-md); padding: var(--sp-2) var(--sp-4); font-weight: 500; color: var(--slate); }
-.kq-seg-nut:hover { color: var(--ink); }
-.kq-seg-nut.is-on { background: var(--paper-raised); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); }
 
 /* Chữ đơn (mono) chỉ dành cho mã máy; nhãn giao diện dùng font thân */
 .lang-toggle, .lang-toggle-light, .motion-toggle, .ws-switcher-nhan, .seed-input-wrap, .seed-lock-hint, .brand-sub {
@@ -4094,4 +4078,30 @@ select.text-input {
   appearance: none; -webkit-appearance: none;
   padding-right: var(--sp-6);
   background-image: var(--mui-ten); background-repeat: no-repeat; background-position: right 11px center; background-size: 12px;
+}
+
+/* ============================================================
+   TK1-L3: MỘT thành phần tab (.tab-bar > .tab) cho tab Kết quả (#kqTang1) và Quản lý (#qlTabs)
+   Bề rộng cố định theo --tab-w (≥ chữ đậm dài nhất của cả hai ngôn ngữ: "Theo mã học sinh" 121 px + đệm) nên chọn tab
+   (chữ đậm hơn) hay đổi vi↔en không xô các tab bên cạnh. Tab quá dài (từ vựng ngành khác) vẫn nở vừa chữ.
+   ============================================================ */
+.tab-bar { --tab-w: 160px; display: flex; flex-wrap: wrap; gap: var(--sp-1); border-bottom: 1px solid var(--hairline); }
+.kq-seg.tab-bar { display: inline-flex; }
+.ql-tabs.tab-bar { margin: 0 0 var(--sp-4); }
+.tab-bar .tab {
+  appearance: none; background-color: transparent; border: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: -1px; min-width: var(--tab-w); min-height: var(--control-h); padding: 0 var(--sp-4);
+  font: inherit; font-size: var(--fs-md); font-weight: 500; color: var(--slate); text-align: center; cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.tab-bar .tab:hover { background-color: var(--paper-hover); color: var(--ink); }
+.tab-bar .tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.tab-bar .tab:is([aria-selected="true"], .is-on, .is-chon) { background-color: transparent; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); }
+.tab-bar .tab.ux6-mui-ten { padding-right: var(--sp-6); }
+
+/* TK1-L3: màn hình hẹp (điện thoại, cửa sổ nhỏ): dải trạng thái được xuống dòng, không còn cao cố định để không tràn ngang. */
+@media (max-width: 640px) {
+  .viec-tiep-theo { height: auto; min-height: calc(var(--control-h-sm) + var(--sp-4)); flex-wrap: wrap; padding: var(--sp-2) var(--sp-4); }
+  .viec-tiep-theo-cau { flex: 1 1 100%; white-space: normal; }
+  .tab-bar { --tab-w: 0px; }
 }

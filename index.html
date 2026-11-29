@@ -344,10 +344,10 @@
       <!-- UX6-L2: MỘT thanh công cụ phía trên bảng (cách xem · chọn lớp · xuất theo lớp · báo cáo · tải bảng); bảng không nằm trong khung.
            UX1B/UX1F-L4: #ux1bPanel (js/19_ux1b_gv.js) là nhóm "lớp và báo cáo" của thanh; MỘT ô "Chọn lớp" (#kqChonLop) cho cả bảng và "In phiếu cả lớp". -->
       <div class="kq-thanh-cong-cu" id="kqThanhCongCu">
-        <div class="kq-seg" id="kqTang1" role="group" data-i18n-aria-label="kq_aria_tang1">
-          <button type="button" class="kq-seg-nut" data-kq="lop" aria-pressed="false" data-i18n="kq_theo_lop">Theo {cohort_l}</button>
-          <button type="button" class="kq-seg-nut" data-kq="clb" aria-pressed="false" data-i18n="kq_theo_clb">Theo {slot_sl}</button>
-          <button type="button" class="kq-seg-nut" data-kq="ma" aria-pressed="false" data-i18n="kq_theo_ma">Theo mã {person_l}</button>
+        <div class="kq-seg tab-bar" id="kqTang1" role="group" data-i18n-aria-label="kq_aria_tang1">
+          <button type="button" class="kq-seg-nut tab" data-kq="lop" aria-pressed="false" data-i18n="kq_theo_lop">Theo {cohort_l}</button>
+          <button type="button" class="kq-seg-nut tab" data-kq="clb" aria-pressed="false" data-i18n="kq_theo_clb">Theo {slot_sl}</button>
+          <button type="button" class="kq-seg-nut tab" data-kq="ma" aria-pressed="false" data-i18n="kq_theo_ma">Theo mã {person_l}</button>
         </div>
         <div class="kq-nhom-lop" id="ux1bPanel">
           <span class="kq-chon-lop-goi" id="kqChonLopHang" hidden>
@@ -1050,13 +1050,13 @@
 
       <!-- Tab con của thẻ Quản lý (A13.5). Hai tab điểm (wh, dc) chỉ hiện khi bật điểm quyết tâm:
            js/05_quan_ly.js (capNhatTabConQl) bỏ thuộc tính hidden khi khối tương ứng hiện. -->
-      <div class="ql-tabs" id="qlTabs" role="tablist" data-i18n-aria-label="ql_tab_nhom_aria" aria-label="Các mục của thẻ Quản lý">
-        <button type="button" role="tab" class="ql-tab" id="qlTabClb" data-ql-tab="clb" aria-controls="qlPanelClb" aria-selected="true" tabindex="0" data-i18n="ql_tab_clb">Danh sách CLB</button>
-        <button type="button" role="tab" class="ql-tab" id="qlTabHs" data-ql-tab="hs" aria-controls="qlPanelHs" aria-selected="false" tabindex="-1" data-i18n="ql_tab_hs">Học sinh</button>
-        <button type="button" role="tab" class="ql-tab" id="qlTabCachXep" data-ql-tab="cach_xep" aria-controls="qlPanelCachXep" aria-selected="false" tabindex="-1" data-i18n="ux4_ql_tab_cach_xep">Cách xếp</button>
+      <div class="ql-tabs tab-bar" id="qlTabs" role="tablist" data-i18n-aria-label="ql_tab_nhom_aria" aria-label="Các mục của thẻ Quản lý">
+        <button type="button" role="tab" class="ql-tab tab" id="qlTabClb" data-ql-tab="clb" aria-controls="qlPanelClb" aria-selected="true" tabindex="0" data-i18n="ql_tab_clb">Danh sách CLB</button>
+        <button type="button" role="tab" class="ql-tab tab" id="qlTabHs" data-ql-tab="hs" aria-controls="qlPanelHs" aria-selected="false" tabindex="-1" data-i18n="ql_tab_hs">Học sinh</button>
+        <button type="button" role="tab" class="ql-tab tab" id="qlTabCachXep" data-ql-tab="cach_xep" aria-controls="qlPanelCachXep" aria-selected="false" tabindex="-1" data-i18n="ux4_ql_tab_cach_xep">Cách xếp</button>
         <!-- UX4-L2: mục ít dùng hoặc nguy hiểm gom vào "Thêm ▾"; id và data-ql-tab của các tab cũ giữ nguyên -->
         <div class="ql-them" id="qlThem">
-          <button type="button" class="ql-tab ql-tab-them ux6-mui-ten" id="qlNutThem" aria-haspopup="true" aria-expanded="false" aria-controls="qlThemMenu" data-i18n="ux4_ql_tab_them">Thêm</button>
+          <button type="button" class="ql-tab tab ql-tab-them ux6-mui-ten" id="qlNutThem" aria-haspopup="true" aria-expanded="false" aria-controls="qlThemMenu" data-i18n="ux4_ql_tab_them">Thêm</button>
           <div class="ql-them-menu" id="qlThemMenu" role="group" hidden>
             <button type="button" role="tab" class="ql-tab" id="qlTabWh" data-ql-tab="wh" aria-controls="qlPanelWh" aria-selected="false" tabindex="-1" hidden data-i18n="ql_tab_wh">Điểm quyết tâm</button>
             <button type="button" role="tab" class="ql-tab" id="qlTabDc" data-ql-tab="dc" aria-controls="qlPanelDc" aria-selected="false" tabindex="-1" hidden data-i18n="ql_tab_dc">Điểm chuẩn</button>

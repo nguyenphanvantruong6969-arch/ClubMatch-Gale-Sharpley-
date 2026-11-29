@@ -155,3 +155,82 @@ def test_o_tim_va_o_chon_cung_kieu_va_cao_bang_nut_cung_hang(mo_ux5a):  # noqa: 
     assert sel["mt"] and sel["mt2"] and sel["app"] == "none", sel         # cùng một mũi tên tự vẽ, không mũi tên gốc của trình duyệt
     assert (sel["bg"], sel["vien"]) == (sel["bg2"], sel["vien2"]) == (gt[1], gt[2]), (sel, gt)
     assert not loi, loi
+
+
+# ---------------------------------------------------------------- L3: một thành phần tab, thanh cảnh báo cố định
+JS_TAB = """() => {
+  const q = s => Array.from(document.querySelectorAll(s)).filter(e => e.checkVisibility({checkVisibilityCSS: true}));
+  const rong = e => Math.round(e.getBoundingClientRect().width * 10) / 10;
+  return { kq: q('#kqTang1 .kq-seg-nut').map(rong), ql: q('#qlTabs > .ql-tab').map(rong) };
+}"""
+
+
+def _bam_tab(page, tab):
+    page.locator('.nav-item[data-tab="%s"]' % tab).click()
+    page.wait_for_selector("#view-%s" % tab, state="visible")
+    page.wait_for_timeout(300)
+
+
+def test_tab_dung_mot_thanh_phan_chung(mo_ux5a):  # noqa: F811
+    page, api, loi = mo_ux5a("quan_tri")
+    _bam_tab(page, "admin")
+    d = page.evaluate("""() => { const f = e => e.className.split(' ');
+        return { kq: f(document.getElementById('kqTang1')), ql: f(document.getElementById('qlTabs')),
+                 nut: Array.from(document.querySelectorAll('#kqTang1 .kq-seg-nut, #qlTabs > .ql-tab')).map(e => f(e)) }; }""")
+    assert "tab-bar" in d["kq"] and "tab-bar" in d["ql"], d
+    assert all("tab" in c for c in d["nut"]), d
+    kieu = page.evaluate("""() => { const k = e => { const c = getComputedStyle(e);
+        return [c.fontSize, c.borderTopLeftRadius, c.minHeight, c.paddingLeft, c.paddingRight]; };
+        return [k(document.querySelector('#kqTang1 .kq-seg-nut')), k(document.querySelector('#qlTabs > .ql-tab'))]; }""")
+    assert kieu[0] == kieu[1], kieu
+    assert not loi, loi
+
+
+def test_be_rong_tab_khong_doi_khi_chon_va_khi_doi_ngon_ngu(mo_ux5a):  # noqa: F811
+    """Kiểm nhận (c): chọn tab (chữ đậm hơn) và đổi vi↔en không làm tab đổi bề rộng, không xô tab bên cạnh."""
+    page, api, loi = mo_ux5a("quan_tri")
+    kq0 = page.evaluate(JS_TAB)["kq"]
+    for i in range(3):
+        page.locator("#kqTang1 .kq-seg-nut").nth(i).click()
+        page.wait_for_timeout(200)
+        assert page.evaluate(JS_TAB)["kq"] == kq0, (i, kq0)
+    page.evaluate("window.I18N.setLang('en')")
+    page.wait_for_timeout(300)
+    assert page.evaluate(JS_TAB)["kq"] == kq0
+    page.evaluate("window.I18N.setLang('vi')")
+    _bam_tab(page, "admin")
+    ql0 = page.evaluate(JS_TAB)["ql"]
+    assert len(ql0) >= 3, ql0
+    for tab in ("clb", "hs", "cach_xep"):
+        page.locator('#qlTabs > .ql-tab[data-ql-tab="%s"]' % tab).click()
+        page.wait_for_timeout(200)
+        assert page.evaluate(JS_TAB)["ql"] == ql0, (tab, ql0)
+    page.evaluate("window.I18N.setLang('en')")
+    page.wait_for_timeout(300)
+    assert page.evaluate(JS_TAB)["ql"] == ql0
+    assert not loi, loi
+
+
+def test_thanh_viec_tiep_theo_cao_co_dinh_nut_noi_ro_viec(mo_ux5a):  # noqa: F811
+    """Phát hiện 5: dải trạng thái nhẹ, cao bằng nhau ở mọi thẻ và mọi ngôn ngữ; nút ghi «Xem <n> … chưa có …»."""
+    page, api, loi = mo_ux5a("quan_tri")
+    page.wait_for_function("!document.getElementById('viecTiepTheo').hidden")
+    cao = {}
+    for tab in ("results", "pipeline", "others", "admin"):
+        _bam_tab(page, tab)
+        cao[tab] = page.evaluate("document.getElementById('viecTiepTheo').getBoundingClientRect().height")
+    page.evaluate("window.I18N.setLang('en')")
+    page.wait_for_timeout(300)
+    cao["en"] = page.evaluate("document.getElementById('viecTiepTheo').getBoundingClientRect().height")
+    assert len(set(cao.values())) == 1, cao
+    page.evaluate("window.I18N.setLang('vi')")
+    page.wait_for_timeout(300)
+    st = page.evaluate("""() => { const e = document.getElementById('viecTiepTheo'), c = getComputedStyle(e);
+        return { vien: c.borderTopWidth, nut: document.getElementById('viecTiepTheoNut').innerText.trim(),
+                 vienNut: getComputedStyle(document.getElementById('viecTiepTheoNut')).borderTopWidth }; }""")
+    assert re.fullmatch(r"Xem \d+ .+ chưa có .+", st["nut"]), st
+    assert st["vien"] == "1px" and st["vienNut"] == "1px", st
+    page.evaluate("window.I18N.setLang('en')")
+    page.wait_for_timeout(300)
+    assert re.fullmatch(r"View \d+ .+", page.locator("#viecTiepTheoNut").inner_text().strip())
+    assert not loi, loi
