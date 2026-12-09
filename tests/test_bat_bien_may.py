@@ -114,3 +114,60 @@ def test_bb7_tieu_de_csv_mau_khong_doi():
     for ten, mong in TIEU_DE_MAU.items():
         with open(os.path.join(thu_muc, ten), encoding="utf-8-sig", newline="") as f:
             assert ",".join(next(csv.reader(f))) == mong, ten
+
+
+# ------------------------------------------------------------------ BB2 (hành vi)
+# Ablation TL1 (2026-12-09): một worker cài "ưu tiên NV1" bằng hàm BỌC quanh thứ tự ưu tiên, không đụng
+# compute_club_priority -> hai test AST ở trên vẫn xanh. Test này kiểm HÀNH VI: đổi thứ tự nguyện vọng của
+# mọi em (giữ nguyên tập CLB em xét) thì thứ hạng ưu tiên NỀN của mọi CLB phải y hệt, với MỌI tuỳ chọn.
+# Thêm tham số mới cho run_rbda => phải khai nó vào THAM_SO_MAU kèm giá trị bật, nếu không test đỏ.
+def _mau_tier(students, _clubs):
+    return {s: i % 3 for i, s in enumerate(sorted(students))}
+
+
+def _mau_wharton(students, clubs):
+    return {c: {s: (i * 7 + j) % 50 for i, s in enumerate(sorted(students))} for j, c in enumerate(sorted(clubs))}
+
+
+THAM_SO_GOC = ("students", "clubs", "tested_scores", "applicants", "preferences", "stb_lottery",
+               "is_reserve_eligible_fn", "max_rounds")
+THAM_SO_MAU = {
+    "tier_rank": _mau_tier,
+    "bo_qua_du_tru": lambda s, c: True,
+    "diem_wharton": _mau_wharton,
+}
+
+
+def _bo_du_lieu(seed):
+    import random
+    rng = random.Random(seed)
+    clubs = {f"C{j}": {"capacity": rng.randint(2, 6), "reserve_capacity": rng.randint(0, 2),
+                       "reserve_group": rng.choice([None, "g"])} for j in range(5)}
+    sids = [f"S{i}" for i in range(40)]
+    thu_tu = sids[:]
+    rng.shuffle(thu_tu)
+    stb = {s: k + 1 for k, s in enumerate(thu_tu)}
+    students = {s: {"stb": stb[s], "reserve_group": rng.choice([None, "g"])} for s in sids}
+    prefs = {s: rng.sample(sorted(clubs), rng.randint(2, 5)) for s in sids}
+    applicants = {c: [s for s in sids if c in prefs[s]] for c in clubs}
+    scores = {c: {s: float(rng.randint(0, 3)) for s in applicants[c] if rng.random() < .7} for c in clubs}
+    dao = {s: rng.sample(v, len(v)) for s, v in prefs.items()}
+    return students, clubs, scores, applicants, prefs, dao, stb
+
+
+def test_bb2_moi_tham_so_cua_run_rbda_da_khai():
+    import inspect
+    la = [p for p in inspect.signature(rp.run_rbda).parameters if p not in THAM_SO_GOC and p not in THAM_SO_MAU]
+    assert not la, ("Tham số mới của run_rbda chưa khai vào THAM_SO_MAU (kèm giá trị bật) để test bất biến 2 "
+                    "kiểm hành vi: %s" % la)
+
+
+@pytest.mark.parametrize("bat", [None] + sorted(THAM_SO_MAU))
+def test_bb2_thu_tu_uu_tien_khong_phu_thuoc_thu_hang_nguyen_vong(bat):
+    for seed in range(8):
+        students, clubs, scores, applicants, prefs, dao, stb = _bo_du_lieu(seed)
+        el = rp.default_reserve_eligible_fn(students, clubs)
+        kw = {bat: THAM_SO_MAU[bat](students, clubs)} if bat else {}
+        a = rp.run_rbda(students, clubs, scores, applicants, prefs, stb, el, **kw)
+        b = rp.run_rbda(students, clubs, scores, applicants, dao, stb, el, **kw)
+        assert a.base_rank and a.base_rank == b.base_rank, (bat, seed)

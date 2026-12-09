@@ -4,7 +4,7 @@
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
 - CI `bat-bien`: `kiem_nhanh.py --so-seed 20` so với điểm rẽ nhánh (bất biến 1, 4, 6, i18n) + `.github/kiem_changelog.py` (luật 6). Trước đây chỉ chạy khi agent tự nhớ gọi skill `soat-ma`.
-- Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
+- Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); thêm BB2 hành vi (đảo thứ tự nguyện vọng không được đổi `base_rank` với mọi tuỳ chọn của `run_rbda`; tham số mới phải khai vào `THAM_SO_MAU`) — sinh ra từ lỗi lặp lại ở ablation TL1; sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
 
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
