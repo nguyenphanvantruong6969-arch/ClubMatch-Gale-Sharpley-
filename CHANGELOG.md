@@ -6,7 +6,7 @@
 - Mặc định None = đường chạy cũ: `kiem_nhanh trung_khit` 60 ca (3 bộ × 20 seed) trùng khít. Chưa nối vào `api.py`, giao diện hay cấu hình workspace; nơi gọi hiện tại không đổi.
 - Bất biến: chỉ rút ngắn danh sách nguyện vọng, không đọc thứ hạng nguyện vọng hay kết quả cũ vào ưu tiên của CLB (test `base_rank` không đổi theo k; `tests/test_bat_bien_may.py` xanh, không sửa). Không đổi schema, CSV, hàm lựa chọn của CLB.
 - Lưu ý chính sách: cắt danh sách là ràng buộc lên điều học sinh được khai, nên "khai thật" chỉ còn đúng trong k nguyện vọng đầu; chưa đo thêm tính chất này.
-- Tests: `tests/test_gioi_han_nguyen_vong.py` (mới, 14 ca). Liên quan xanh: `test_pipeline_core.py`, `test_bat_bien_may.py`; `kiem_nhanh` 7/7. Chưa chạy bộ test đầy đủ (~22 phút, CI chạy).
+- Tests: `tests/test_gioi_han_nguyen_vong.py` (mới, 15 ca). Liên quan xanh: `test_pipeline_core.py`, `test_bat_bien_may.py`; `kiem_nhanh` 7/7. Chưa chạy bộ test đầy đủ (~22 phút, CI chạy).
 
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
