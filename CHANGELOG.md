@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-09 — TL1-B: cắt văn bản agent theo ablation đăng ký trước (ngoài sổ 33 mục; Truong yêu cầu)
+
+- Ablation 18 phiên (2 tác vụ × 3 điều kiện × 3 bản sao), kết quả và luật: `docs/ke_hoach/TL1_ABLATION_DANG_KY.md`; probe, bảng điểm: `docs/ke_hoach/tl1_probe/`. Số liệu mô phỏng.
+- `CLAUDE.md` 6,9 KB → 3,1 KB (bản B + khối quy trình nhiều phiên). Bỏ: Read order (~210 KB), bản đồ mã, phần chữ đã có máy giữ.
+- Xoá: `docs/ke_hoach/CLAUDE_CHI_TIET.md` (không phiên nào mở), `.claude/skills/soat-ma/SKILL.md` (phần máy đã vào CI `bat-bien`; `kiem_nhanh.py` giữ nguyên), `LATEST_INSTRUCTION.md`, `INSTRUCTION_FILL_GAPS.md`, `START_HERE.md` (cũ, tự xưng "mới nhất").
+- Tests: bỏ test chỉ canh văn bản đã xoá (`test_a13_12_tai_lieu`: 4 test bản đồ mã; `test_skill_soat_ma`: khung SKILL.md, dòng CLAUDE.md). `pyproject.toml`: bỏ qua F401 cho probe công bố nguyên văn.
+
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
