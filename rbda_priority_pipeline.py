@@ -842,6 +842,25 @@ class MatchResult:
     # student_id -> thứ hạng nguyện vọng (1-indexed) đã được xếp.
 
 
+def cat_nguyen_vong(
+    preferences: dict[str, list[str]], k: Optional[int]
+) -> dict[str, list[str]]:
+    """Chỉ giữ k nguyện vọng đầu của mỗi học sinh (TL1-T1). Trả về bản SAO.
+
+    k = None: trả bản sao nguyên vẹn (hành vi cũ). k phải là số nguyên >= 1
+    (không nhận bool). Dùng cùng `run_rbda(gioi_han_nguyen_vong=k)`: truyền
+    danh sách đã cắt này cho `verify_stability`, vì phép kiểm ổn định phải
+    xét đúng tập nguyện vọng mà thuật toán đã xét.
+    """
+    if k is not None and (isinstance(k, bool) or not isinstance(k, int) or k < 1):
+        raise ValueError(
+            "gioi_han_nguyen_vong phai la None hoac so nguyen >= 1, nhan %r" % (k,)
+        )
+    if k is None:
+        return {sid: list(p) for sid, p in preferences.items()}
+    return {sid: list(p[:k]) for sid, p in preferences.items()}
+
+
 def run_rbda(
     students: dict[str, dict],
     clubs: dict[str, dict],
@@ -854,6 +873,7 @@ def run_rbda(
     tier_rank: Optional[dict[str, int]] = None,
     bo_qua_du_tru: bool = False,
     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
+    gioi_han_nguyen_vong: Optional[int] = None,
 ) -> MatchResult:
     """
     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
@@ -882,10 +902,18 @@ def run_rbda(
             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
+        gioi_han_nguyen_vong: số nguyên k >= 1 thì mỗi học sinh chỉ được xét k nguyện vọng ĐẦU
+            (chính sách thử của nhà trường, mục TL1-T1); em không có chỗ trong k nguyện vọng ấy
+            thì không được xếp. Không sửa `preferences` của bên gọi. Mặc định None = xét hết,
+            kết quả trùng khít như cũ. Gọi `verify_stability` thì truyền
+            `cat_nguyen_vong(preferences, k)` chứ không phải danh sách gốc. Giá trị không hợp
+            lệ (0, âm, không nguyên, bool) -> ValueError.
 
     Returns:
         MatchResult
     """
+    if gioi_han_nguyen_vong is not None:
+        preferences = cat_nguyen_vong(preferences, gioi_han_nguyen_vong)
     held: dict[str, list[str]] = {cid: [] for cid in clubs}
     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}

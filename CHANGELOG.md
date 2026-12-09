@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-09 — TL1-T1: `gioi_han_nguyen_vong` (chỉ xét k nguyện vọng đầu; ngoài sổ 33 mục; Truong đã duyệt)
+
+- `rbda_priority_pipeline.py`: `run_rbda(..., gioi_han_nguyen_vong=None)`. Là số nguyên k >= 1 thì mỗi học sinh chỉ được xét k nguyện vọng đầu (cắt `preferences` thành bản sao ở đầu hàm, không sửa đầu vào của bên gọi). Hàm mới `cat_nguyen_vong(preferences, k)` dùng chung, để `verify_stability` được truyền đúng danh sách đã cắt. Giá trị sai (0, âm, không nguyên, bool) -> `ValueError`.
+- Mặc định None = như cũ: `kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít với `origin/main` (bất biến 1). Không đổi `compute_club_priority` (bất biến 2), STB, schema, CSV. Chưa nối vào `run_rbda_nhieu_buoi`, `api.run_pipeline` hay giao diện: đó là việc của một mục sau nếu nhà trường chọn chính sách này.
+- Tests: `tests/test_tl1_gioi_han_nguyen_vong.py` (mới, 14): mặc định trùng khít, k >= độ dài dài nhất giống không giới hạn, mọi em chỉ vào trong k nguyện vọng đầu, ổn định trên danh sách đã cắt, không sửa đầu vào, k sai bị từ chối, chữ ký.
+
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
