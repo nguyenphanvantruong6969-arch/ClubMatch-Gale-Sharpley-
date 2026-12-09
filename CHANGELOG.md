@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-09 — TL1-T1: tham số `gioi_han_nguyen_vong` cho `run_rbda` (ngoài sổ 33 mục; Truong đã duyệt)
+
+- `rbda_priority_pipeline.py` `run_rbda`: tham số tuỳ chọn `gioi_han_nguyen_vong` (mặc định `None`). Số nguyên k >= 1 thì mỗi học sinh chỉ được xét k nguyện vọng đầu (cắt bản sao `preferences`, không sửa dữ liệu người gọi); giá trị khác (0, âm, số thực, chuỗi, bool) → `ValueError`. Em hết k nguyện vọng mà chưa có chỗ thì không được xếp. `None` = như cũ, không đổi một kết quả nào. Chỉ nối vào `run_rbda`; `run_rbda_nhieu_buoi`, `api.py`, giao diện chưa nhận tham số (chưa được yêu cầu). Không đụng `compute_club_priority`, schema, CSV.
+- Tests: `tests/test_gioi_han_nguyen_vong.py` (mới).
+
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
