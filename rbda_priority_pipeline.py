@@ -854,6 +854,7 @@ def run_rbda(
     tier_rank: Optional[dict[str, int]] = None,
     bo_qua_du_tru: bool = False,
     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
+    gioi_han_nguyen_vong: Optional[int] = None,
 ) -> MatchResult:
     """
     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
@@ -882,10 +883,30 @@ def run_rbda(
             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
+        gioi_han_nguyen_vong: số nguyên k >= 0 thì mỗi học sinh CHỈ được xét k nguyện vọng đầu
+            tiên trong danh sách của mình (chính sách «chỉ xét k nguyện vọng đầu»); nguyện vọng
+            từ thứ k+1 trở đi bị bỏ qua. Đếm theo vị trí trong danh sách, kể cả nguyện vọng trỏ
+            tới CLB không tồn tại. k = 0: không ai được xếp. k lớn hơn độ dài danh sách thì
+            không có tác dụng. Mặc định None = không giới hạn, kết quả trùng khít như cũ.
+            Không đổi `preferences` của người gọi. Muốn `verify_stability` kiểm đúng chính sách
+            này thì phải truyền cho nó danh sách đã cắt tới k (phần bị bỏ qua không còn là
+            nguyện vọng được xét). Sai kiểu (không phải int, hoặc bool) hay k < 0 -> ValueError.
 
     Returns:
         MatchResult
     """
+    if gioi_han_nguyen_vong is not None:
+        if (isinstance(gioi_han_nguyen_vong, bool)
+                or not isinstance(gioi_han_nguyen_vong, int)
+                or gioi_han_nguyen_vong < 0):
+            raise ValueError(
+                "gioi_han_nguyen_vong phai la so nguyen >= 0 hoac None, nhan %r"
+                % (gioi_han_nguyen_vong,)
+            )
+        preferences = {
+            sid: list(prefs[:gioi_han_nguyen_vong])
+            for sid, prefs in preferences.items()
+        }
     held: dict[str, list[str]] = {cid: [] for cid in clubs}
     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}

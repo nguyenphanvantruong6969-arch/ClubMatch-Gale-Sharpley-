@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-09 — TL1-T1: tham số `gioi_han_nguyen_vong` của `run_rbda` (chính sách «chỉ xét k nguyện vọng đầu»; ngoài sổ 33 mục; Truong đã duyệt)
+
+- `rbda_priority_pipeline.py` `run_rbda`: tham số tuỳ chọn `gioi_han_nguyen_vong` (mặc định `None`). Là số nguyên k >= 0 thì mỗi em chỉ được xét k nguyện vọng đầu (cắt bản sao `preferences` ở đầu hàm, không sửa dữ liệu người gọi); k = 0 không ai được xếp; sai kiểu, bool hoặc k < 0 -> `ValueError`. Mặc định `None` giữ nguyên hành vi: kết quả trùng khít bản cũ.
+- Chưa nối vào `run_rbda_nhieu_buoi`, `api.run_pipeline` hay giao diện: đây mới là tham số ở lõi để nhà trường thử chính sách. `verify_stability` phải nhận danh sách đã cắt tới k mới kiểm đúng chính sách (ghi trong docstring).
+- Tests: `tests/test_gioi_han_nguyen_vong.py` (mới, 10).
+
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
