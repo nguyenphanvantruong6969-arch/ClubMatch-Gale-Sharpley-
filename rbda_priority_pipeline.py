@@ -2229,6 +2229,12 @@ CREATE TRIGGER IF NOT EXISTS nhat_ky_thao_tac_khong_sua BEFORE UPDATE ON nhat_ky
 BEGIN SELECT RAISE(ABORT, 'nhat_ky_thao_tac chi duoc them dong'); END;
 CREATE TRIGGER IF NOT EXISTS nhat_ky_thao_tac_khong_xoa BEFORE DELETE ON nhat_ky_thao_tac
 BEGIN SELECT RAISE(ABORT, 'nhat_ky_thao_tac chi duoc them dong'); END;
+-- TL1: bat bien 4 do CSDL giu, khong chi do chu trong CLAUDE.md. init_db chay lai DEFAULT_SCHEMA
+-- moi lan mo, nen app.db cu cung nhan trigger (IF NOT EXISTS: chay bao nhieu lan cung duoc).
+CREATE TRIGGER IF NOT EXISTS run_history_khong_sua BEFORE UPDATE ON run_history
+BEGIN SELECT RAISE(ABORT, 'run_history chi duoc them dong'); END;
+CREATE TRIGGER IF NOT EXISTS run_history_khong_xoa BEFORE DELETE ON run_history
+BEGIN SELECT RAISE(ABORT, 'run_history chi duoc them dong'); END;
 """
 
 # busy_timeout dai hon mac dinh (5s) — nhieu tien trinh cung mo app.db
