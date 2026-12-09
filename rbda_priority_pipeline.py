@@ -826,6 +826,26 @@ def club_choice_function(
 # BƯỚC C — VÒNG LẶP DEFERRED ACCEPTANCE (student-proposing)
 # ---------------------------------------------------------------------------
 
+def cat_nguyen_vong(
+    preferences: dict[str, list[str]],
+    gioi_han_nguyen_vong: Optional[int],
+) -> dict[str, list[str]]:
+    """Giữ `k` nguyện vọng ĐẦU của mỗi em (k = `gioi_han_nguyen_vong`).
+
+    None trả lại đúng `preferences` đã nhận (không sao chép) nên mặc định giữ nguyên kết quả cũ.
+    Ngược lại trả bản sao MỚI, không sửa danh sách của người gọi. k phải là số nguyên >= 1
+    (bool không tính); sai thì ValueError. Chỉ đụng phía học sinh: thứ tự ưu tiên của CLB
+    không đọc nguyện vọng nên không đổi theo k.
+    """
+    if gioi_han_nguyen_vong is None:
+        return preferences
+    k = gioi_han_nguyen_vong
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        raise ValueError(
+            "gioi_han_nguyen_vong phai la so nguyen >= 1 hoac None, nhan %r" % (k,))
+    return {sid: list(prefs[:k]) for sid, prefs in preferences.items()}
+
+
 @dataclass
 class MatchResult:
     assignment: dict[str, Optional[str]]  # student_id -> club_id | None
@@ -854,6 +874,7 @@ def run_rbda(
     tier_rank: Optional[dict[str, int]] = None,
     bo_qua_du_tru: bool = False,
     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
+    gioi_han_nguyen_vong: Optional[int] = None,
 ) -> MatchResult:
     """
     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
@@ -882,10 +903,16 @@ def run_rbda(
             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
+        gioi_han_nguyen_vong: số nguyên k >= 1 thì mỗi em chỉ được xét k nguyện vọng ĐẦU của
+            mình (chính sách "chỉ xét k nguyện vọng đầu"); em không được chỗ trong k đó thì
+            chưa xếp. Chỉ cắt phía học sinh, không đổi thứ tự ưu tiên của CLB (không đọc thứ
+            hạng nguyện vọng). `verify_stability` PHẢI nhận cùng giá trị. Mặc định None = như
+            cũ, kết quả trùng khít.
 
     Returns:
         MatchResult
     """
+    preferences = cat_nguyen_vong(preferences, gioi_han_nguyen_vong)
     held: dict[str, list[str]] = {cid: [] for cid in clubs}
     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}
@@ -1008,6 +1035,7 @@ def verify_stability(
     preferences: dict[str, list[str]],
     is_reserve_eligible_fn: Callable[[str, str], bool],
     bo_qua_du_tru: bool = False,
+    gioi_han_nguyen_vong: Optional[int] = None,
 ) -> list[dict]:
     """
     Kiểm chứng KHÔNG TỒN TẠI blocking pair, dùng ĐÚNG hàm lựa chọn
@@ -1021,6 +1049,8 @@ def verify_stability(
 
     `bo_qua_du_tru` PHẢI giống lần chạy đã tạo `result` (xem `run_rbda`): kiểm bằng hàm
     lựa chọn khác với hàm đã xếp thì báo cặp phá vỡ giả (hoặc bỏ sót cặp thật).
+    `gioi_han_nguyen_vong` cũng PHẢI giống lần chạy đã tạo `result`: em bị cắt nguyện vọng
+    không được coi là thích CLB nằm ngoài k nguyện vọng đầu (mặc định None = như cũ).
 
     Định nghĩa blocking pair (student sid, club cid):
         sid thích cid hơn club hiện tại của mình (hoặc đang unmatched
@@ -1036,6 +1066,7 @@ def verify_stability(
     """
     from i18n_errors import err
 
+    preferences = cat_nguyen_vong(preferences, gioi_han_nguyen_vong)
     problems: list[dict] = []
     assignment = result.assignment
 
