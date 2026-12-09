@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-09 — TL1-T2: tuỳ chọn `uu_tien_nv1` cho `run_rbda` (Ban giám hiệu đề nghị; ngoài sổ 33 mục; Truong đã duyệt)
+
+- `rbda_priority_pipeline.py`: `run_rbda(..., uu_tien_nv1=False)`. Bật thì hai em BẰNG ĐIỂM THI ở một CLB: em xếp CLB đó là nguyện vọng 1 đứng trước em xếp thấp hơn, xét trước số bốc thăm. Hàm bọc mới `sap_lai_theo_nv1` chỉ sắp lại trong cụm liền nhau cùng (nhóm, điểm thi) nên không đảo thứ tự giữa điểm khác nhau, nhóm khác nhau, hay tầng 1 với tầng 2; tầng 2 (không điểm) giữ nguyên.
+- Mặc định tắt, kết quả trùng khít cũ. `compute_club_priority` không bị đụng (bất biến 2 còn nguyên, `tests/test_bat_bien_may.py` xanh).
+- ĐÁNH ĐỔI: bật tuỳ chọn này thì thứ hạng em khai đi vào thứ tự ưu tiên của CLB, nên kết quả «không em nào khai gian mà có lợi» (0/1 400 lượt, `docs/CO_CHE_THUAT_TOAN.md`) KHÔNG còn áp dụng cho lần chạy đó (em có thể đặt CLB muốn vào làm nguyện vọng 1 để thắng người bằng điểm). Các tài liệu đó chưa sửa: chúng mô tả cấu hình mặc định.
+- Chưa ghép với `diem_wharton` (BGH chưa nói Wharton đứng trước hay sau nguyện vọng 1): truyền cả hai thì `ValueError`. Chưa nối vào `run_rbda_nhieu_buoi`, `api.run_pipeline` hay giao diện: chỉ là tham số của `run_rbda` như yêu cầu.
+- Tests: `tests/test_uu_tien_nv1.py` (mới, 9).
+
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).

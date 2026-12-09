@@ -366,6 +366,52 @@ def uu_tien_wharton(
     return sorted(applicants_for_club, key=khoa)
 
 
+def sap_lai_theo_nv1(
+    club_id: str,
+    base_order: list[str],
+    preferences: dict[str, list[str]],
+    tested_scores_for_club: dict[str, float],
+    tier_rank: Optional[dict[str, int]] = None,
+) -> list[str]:
+    """Chính sách `uu_tien_nv1` (BGH đề nghị, TL1-T2): bằng điểm thi thì ai xếp CLB này là
+    nguyện vọng 1 đứng trước ai xếp thấp hơn, xét TRƯỚC số bốc thăm.
+
+    Nhận `base_order` (đã sắp bởi `compute_club_priority` / `uu_tien_theo_nhom`) rồi chỉ sắp lại
+    BÊN TRONG mỗi cụm liền nhau cùng (nhóm, đã-chấm, điểm thi): em có CLB này là nguyện vọng 1
+    lên trước, hai bên giữ nguyên thứ tự cũ (số bốc thăm, rồi mã). Chỉ so trong cùng điểm thi,
+    nên không bao giờ đảo thứ tự giữa hai điểm thi khác nhau, giữa hai nhóm khác nhau, hay giữa
+    tầng 1 và tầng 2. Tầng 2 (không điểm thi) không có "bằng điểm" nên giữ nguyên.
+
+    Cố ý là hàm BỌC: `compute_club_priority` vẫn KHÔNG nhận thứ hạng nguyện vọng (bất biến 2,
+    có test canh chữ ký và thân hàm). Đánh đổi phải biết: khi bật, thứ hạng em khai ĐI VÀO thứ
+    tự ưu tiên của CLB, nên đảm bảo "không ai khai gian mà có lợi" (0/1 400 lượt vét cạn, xem
+    docs/CO_CHE_THUAT_TOAN.md) KHÔNG còn đúng cho lần chạy đó — em có thể đổi CLB muốn vào
+    thành nguyện vọng 1 để thắng người bằng điểm. Mặc định tắt.
+    """
+    ra: list[str] = []
+    cum: list[str] = []
+    khoa_cum = None
+
+    def dong_cum() -> None:
+        ra.extend(sorted(cum, key=lambda sid: 0 if (preferences.get(sid) or [None])[0] == club_id else 1))
+        cum.clear()
+
+    for sid in base_order:
+        if sid in tested_scores_for_club:
+            khoa = (tier_rank.get(sid) if tier_rank is not None else None, tested_scores_for_club[sid])
+        else:
+            khoa = None
+        if khoa is None or khoa != khoa_cum:
+            dong_cum()
+        khoa_cum = khoa
+        if khoa is None:
+            ra.append(sid)
+        else:
+            cum.append(sid)
+    dong_cum()
+    return ra
+
+
 def kiem_ho_so_wharton(
     preferences: dict[str, list[str]],
     clb_thi: dict[str, set],
@@ -854,6 +900,7 @@ def run_rbda(
     tier_rank: Optional[dict[str, int]] = None,
     bo_qua_du_tru: bool = False,
     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
+    uu_tien_nv1: bool = False,
 ) -> MatchResult:
     """
     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
@@ -882,10 +929,19 @@ def run_rbda(
             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
+        uu_tien_nv1: True thì hai em BẰNG ĐIỂM THI ở một CLB: em xếp CLB đó là nguyện vọng 1
+            đứng trước em xếp thấp hơn, xét trước số bốc thăm (xem `sap_lai_theo_nv1` ở trên, kèm
+            đánh đổi về khai gian). Mặc định False = như cũ, kết quả trùng khít. Chưa ghép với
+            `diem_wharton` (chưa quy định Wharton đứng trước hay sau nguyện vọng 1): truyền cả
+            hai thì ValueError, không đoán.
 
     Returns:
         MatchResult
     """
+    if uu_tien_nv1 and diem_wharton is not None:
+        raise ValueError(
+            "uu_tien_nv1 chua ghep duoc voi diem_wharton: chua quy dinh diem Wharton dung "
+            "truoc hay sau nguyen vong 1 khi bang diem thi.")
     held: dict[str, list[str]] = {cid: [] for cid in clubs}
     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}
@@ -909,6 +965,9 @@ def run_rbda(
         else:
             base_order = (compute_club_priority(**chung) if tier_rank is None
                           else uu_tien_theo_nhom(tier_rank=tier_rank, **chung))
+        if uu_tien_nv1:
+            base_order = sap_lai_theo_nv1(
+                club_id, base_order, preferences, chung["tested_scores_for_club"], tier_rank)
         base_rank[club_id] = {sid: i for i, sid in enumerate(base_order)}
 
     unassigned = [
