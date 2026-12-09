@@ -854,6 +854,7 @@ def run_rbda(
     tier_rank: Optional[dict[str, int]] = None,
     bo_qua_du_tru: bool = False,
     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
+    gioi_han_nguyen_vong: Optional[int] = None,
 ) -> MatchResult:
     """
     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
@@ -882,10 +883,27 @@ def run_rbda(
             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
+        gioi_han_nguyen_vong: số nguyên k ≥ 1 thì mỗi học sinh chỉ được xét k nguyện vọng ĐẦU
+            TIÊN của mình (chính sách thử của nhà trường); nguyện vọng thứ k+1 trở đi bị bỏ qua
+            như chưa từng khai. Mặc định None = xét hết, kết quả trùng khít bản cũ. Chỉ cắt
+            nguyện vọng của học sinh; thứ tự ưu tiên nền của CLB không đổi. LƯU Ý: `verify_stability`
+            và `sanity_check_result` vẫn đọc danh sách ĐẦY ĐỦ, nên khi kiểm kết quả của lần chạy có
+            giới hạn phải truyền cùng danh sách đã cắt (`{s: p[:k] for s, p in preferences.items()}`),
+            nếu không em có nguyện vọng ngoài k sẽ bị báo là cặp phá vỡ.
 
     Returns:
         MatchResult
     """
+    if gioi_han_nguyen_vong is not None:
+        if (isinstance(gioi_han_nguyen_vong, bool)
+                or not isinstance(gioi_han_nguyen_vong, int)
+                or gioi_han_nguyen_vong < 1):
+            raise ValueError(
+                "gioi_han_nguyen_vong phai la so nguyen >= 1 hoac None, nhan duoc %r"
+                % (gioi_han_nguyen_vong,))
+        preferences = {sid: list(prefs[:gioi_han_nguyen_vong])
+                       for sid, prefs in preferences.items()}
+
     held: dict[str, list[str]] = {cid: [] for cid in clubs}
     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}

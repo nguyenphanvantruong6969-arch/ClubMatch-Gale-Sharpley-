@@ -317,3 +317,43 @@ def test_run_rbda_cham_tran_vong_thi_BAO_LOI_chu_khong_tra_ket_qua_do_dang():
     # trần mặc định: chạy trọn, số vòng đúng bằng số nguyện vọng
     kq = run_rbda(students, clubs, {c: {} for c in clubs}, applicants, prefs, stb, fn)
     assert kq.rounds_run == 5
+
+
+def _bo_gioi_han_nv():
+    students = {"s1": {}, "s2": {}, "s3": {}}
+    clubs = {"A": {"capacity": 1, "reserve_capacity": 0},
+             "B": {"capacity": 1, "reserve_capacity": 0},
+             "C": {"capacity": 1, "reserve_capacity": 0}}
+    applicants = {"A": ["s1", "s2", "s3"], "B": ["s1", "s2", "s3"], "C": ["s1", "s2", "s3"]}
+    prefs = {"s1": ["A", "B", "C"], "s2": ["A", "B", "C"], "s3": ["A", "B", "C"]}
+    stb = {"s1": 0, "s2": 1, "s3": 2}
+    return students, clubs, {}, applicants, prefs, stb, (lambda sid, cid: False)
+
+
+def test_run_rbda_gioi_han_nguyen_vong_none_va_du_lon_trung_khit_ban_cu():
+    args = _bo_gioi_han_nv()
+    cu = run_rbda(*args)
+    assert run_rbda(*args, gioi_han_nguyen_vong=None).assignment == cu.assignment
+    kq = run_rbda(*args, gioi_han_nguyen_vong=3)
+    assert kq.assignment == cu.assignment == {"s1": "A", "s2": "B", "s3": "C"}
+    assert kq.rounds_run == cu.rounds_run
+    assert kq.rejection_log == cu.rejection_log
+
+
+def test_run_rbda_gioi_han_nguyen_vong_chi_xet_k_nguyen_vong_dau():
+    args = _bo_gioi_han_nv()
+    kq = run_rbda(*args, gioi_han_nguyen_vong=2)
+    assert kq.assignment == {"s1": "A", "s2": "B", "s3": None}   # s3 hết 2 nguyện vọng
+    kq1 = run_rbda(*args, gioi_han_nguyen_vong=1)
+    assert kq1.assignment == {"s1": "A", "s2": None, "s3": None}
+    assert kq1.rounds_run == 1
+    # không sửa danh sách nguyện vọng của người gọi
+    assert args[4]["s3"] == ["A", "B", "C"]
+    cat = {s: p[:2] for s, p in args[4].items()}
+    assert verify_stability(kq, args[1], cat, args[6]) == []
+
+
+@pytest.mark.parametrize("xau", [0, -1, True, 2.0, "2"])
+def test_run_rbda_gioi_han_nguyen_vong_gia_tri_sai_bi_tu_choi(xau):
+    with pytest.raises(ValueError, match="gioi_han_nguyen_vong"):
+        run_rbda(*_bo_gioi_han_nv(), gioi_han_nguyen_vong=xau)
