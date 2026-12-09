@@ -854,6 +854,7 @@ def run_rbda(
     tier_rank: Optional[dict[str, int]] = None,
     bo_qua_du_tru: bool = False,
     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
+    gioi_han_nguyen_vong: Optional[int] = None,
 ) -> MatchResult:
     """
     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
@@ -882,10 +883,26 @@ def run_rbda(
             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
+        gioi_han_nguyen_vong: số nguyên k >= 1 thì mỗi em CHỈ được xét k nguyện vọng ĐẦU
+            (chính sách thử «chỉ xét k nguyện vọng đầu»). Mặc định None = xét hết, kết quả trùng
+            khít. Chỉ cắt danh sách ĐỀ NGHỊ của học sinh; thứ tự ưu tiên của CLB không đọc
+            thứ hạng nguyện vọng nên không đổi (bất biến chống nội sinh giữ nguyên). Em hết k
+            nguyện vọng mà chưa có chỗ thì không xếp được (None). LƯU Ý: `verify_stability` và
+            `sanity_check_result` phải nhận danh sách ĐÃ CẮT (`{s: p[:k]}`), vì danh sách đầy đủ
+            sẽ báo cặp phá vỡ ở các nguyện vọng ngoài k. Cơ chế cắt danh sách này không còn
+            bảo đảm chống khai man nguyện vọng như DA thuần (em bị chặn khai ngoài k nguyện vọng).
 
     Returns:
         MatchResult
     """
+    if gioi_han_nguyen_vong is not None:
+        if (isinstance(gioi_han_nguyen_vong, bool) or not isinstance(gioi_han_nguyen_vong, int)
+                or gioi_han_nguyen_vong < 1):
+            raise ValueError(
+                "gioi_han_nguyen_vong phai la so nguyen >= 1 hoac None, nhan %r"
+                % (gioi_han_nguyen_vong,))
+        preferences = {sid: list(prefs)[:gioi_han_nguyen_vong]
+                       for sid, prefs in preferences.items()}
     held: dict[str, list[str]] = {cid: [] for cid in clubs}
     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}

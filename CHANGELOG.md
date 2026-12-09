@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-09 — TL1-T1: tham số `gioi_han_nguyen_vong` cho `run_rbda` (chính sách thử «chỉ xét k nguyện vọng đầu»; Truong đã duyệt, ngoài sổ 33 mục)
+
+- `rbda_priority_pipeline.py` `run_rbda`: tham số mới `gioi_han_nguyen_vong: Optional[int] = None`. Số nguyên k >= 1 thì mỗi em chỉ đề nghị k nguyện vọng đầu (cắt bản sao danh sách, không sửa đầu vào); `None` = như cũ, kết quả trùng khít (`kiem_nhanh trung_khit` 3 bộ × 20 seed đạt). k không hợp lệ (0, âm, không nguyên, bool) → `ValueError`.
+- Bất biến: chỉ cắt danh sách đề nghị của em, KHÔNG đụng `compute_club_priority` hay thứ tự nền, nên ưu tiên vẫn không phụ thuộc thứ hạng nguyện vọng (luật 2). Không đổi schema, CSV, i18n.
+- Lưu ý cho người gọi: `verify_stability` / `sanity_check_result` phải nhận danh sách ĐÃ CẮT, và cơ chế cắt không còn bảo đảm chống khai man như DA thuần (ghi trong docstring). Chưa nối vào `api.run_pipeline` / `run_rbda_nhieu_buoi` / giao diện (ngoài phạm vi mục này).
+- Tests: `tests/test_gioi_han_nguyen_vong.py` (mới, 12). Liên quan xanh: `test_pipeline_core`, `test_bat_bien_may`; `kiem_nhanh` 7/7. Chưa chạy bộ đầy đủ (~22 phút, CI chạy).
+
 ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
