@@ -88,7 +88,9 @@ function capNhatViecTiepTheo(sucCoSan) {
       if (lk) lk.href = "dang_ky.html" + location.search;
     }
     if (!tt) { khung.hidden = true; return; }
-    khung.hidden = false;
+    /* UX7: sổ trống thì dòng «Việc tiếp theo: nhập sổ.» (#ux5bTtPipeline) và ô thả tệp đã là tín hiệu duy nhất; thanh này trùng ý nên ẩn
+       (vẫn ghi trạng thái để các nơi khác đọc). */
+    khung.hidden = tt.ten === "nap_so";
     khung.dataset.trangThai = tt.ten;
     khung.dataset.n = tt.n === undefined ? "" : String(tt.n);
     const tienTo = tt.ten === "huy_chuong_sai" ? "ux1b_" : "ux1a_";

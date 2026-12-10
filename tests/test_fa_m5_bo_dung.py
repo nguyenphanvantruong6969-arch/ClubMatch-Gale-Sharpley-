@@ -125,7 +125,7 @@ def test_dac_ta_muc_12_noi_dung_bat_buoc():
     m = _muc_12()
     for tu in ("Shuffle(", "▲", "▼", "DRAFT", "SUBMITTED", "HC_TuChinh", "WP1", "6.000", "NC-13", "TH", "D8",
                "Thêm một CLB Tự do để chắc chắn có chỗ", "Huy chương ở CLB Tuyển chọn chỉ dùng khi bằng điểm",
-               "Xếp đúng thứ tự em thích", "thay"):
+               "Xếp CLB thích nhất lên đầu", "thay"):
         assert tu in m, tu
     assert "khuyến nghị" not in m.lower() and "nên chọn" not in m.lower()          # D8 còn mở
     assert "Đã dùng X / 100" in m                                                   # nêu rõ cái bị thay thế

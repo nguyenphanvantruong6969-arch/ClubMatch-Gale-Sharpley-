@@ -4075,11 +4075,9 @@ html.tat-hieu-ung .ct1-vua-xong { animation: none; }
   .btn-primary:hover:not(:disabled) { transform: none; filter: none; }
 }
 
-/* Điểm nhìn: MỘT việc chính mỗi màn đầu. Sổ trống: ô thả tệp là tâm điểm, thanh "Việc tiếp theo" lùi lại. */
+/* Điểm nhìn: MỘT việc chính mỗi màn đầu. Sổ trống: ô thả tệp là tâm điểm, thanh "Việc tiếp theo" ẩn ở trạng thái nap_so (js/17). */
 #view-pipeline[data-trang-thai="trong"] .drop-zone { background: var(--gold-soft); padding: 44px 20px; }
 #view-pipeline[data-trang-thai="trong"] .drop-zone-main { font-size: 20px; }
-body:has(#view-pipeline.is-active[data-trang-thai="trong"]) .viec-tiep-theo { border-color: var(--hairline); background: transparent; }
-body:has(#view-pipeline.is-active[data-trang-thai="trong"]) .viec-tiep-theo .btn-canh-bao { background: var(--paper); border-color: var(--hairline); color: var(--slate); }
 /* Cổng đăng ký: thẻ vai trò đang mở nổi lên; nút "+ Thêm" (việc chính của bước xếp nguyện vọng) rõ hơn nút phụ khác. */
 .dk-cua.dk-cua-mo { border-color: var(--gold); border-width: 2px; background: var(--paper-raised); box-shadow: 0 6px 18px -8px rgba(201,138,31,0.45); }
 .dk-cua.dk-cua-mo .dk-cua-vao { color: var(--gold-text); font-weight: 700; }

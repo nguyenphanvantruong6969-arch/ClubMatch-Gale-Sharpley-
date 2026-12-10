@@ -22,23 +22,23 @@ import do_anh_huong_seed as d  # noqa: E402
 CLB = "CLB Bóng rổ"
 DAY_DU = {"rank_in_list": 2, "cut_score": 7.5, "diem_em": 6.0}
 
-# Chụp từ mã TRƯỚC GT4-L4 (giọng học sinh, mặc định). Không sửa các chuỗi này.
+# Giọng học sinh (mặc định). UX7: bỏ «em»/«các bạn» (chữ trung tính), nội dung câu giữ nguyên; đổi chữ cố ý, không đổi logic.
 CAU_CU = {
-    ("ACCEPTED", True): "Em được xếp vào CLB Bóng rổ – nguyện vọng 2 của em.",
-    ("ACCEPTED", False): "Em được xếp vào CLB Bóng rổ.",
-    ("HIGHER_CHOICE_ACCEPTED", True): "Em đã được xếp vào một CLB em xếp cao hơn nên CLB Bóng rổ không cần xét.",
-    ("FULL_SCORE", True): "CLB Bóng rổ đã đủ chỗ với các bạn có điểm thử thách cao hơn (điểm chuẩn 7.5, em 6).",
-    ("FULL_SCORE", False): "CLB Bóng rổ đã đủ chỗ với các bạn có điểm thử thách cao hơn.",
-    ("FULL_LOTTERY", True): "CLB Bóng rổ đã đủ chỗ; em bằng các bạn ở mọi tiêu chí nên chỗ cuối được quyết định bằng bốc "
-                            "thăm, và số bốc thăm của em chưa trúng.",
-    ("FULL_GROUP", True): "CLB Bóng rổ đã đủ chỗ; các bạn thuộc nhóm ưu tiên cao hơn được xét trước.",
-    ("FULL_WHARTON", True): "CLB Bóng rổ đã đủ chỗ; em bằng các bạn ở các tiêu chí trước, và các bạn có điểm quyết tâm "
+    ("ACCEPTED", True): "Học sinh được xếp vào CLB Bóng rổ – nguyện vọng 2.",
+    ("ACCEPTED", False): "Học sinh được xếp vào CLB Bóng rổ.",
+    ("HIGHER_CHOICE_ACCEPTED", True): "Học sinh đã được xếp vào một CLB xếp cao hơn nên CLB Bóng rổ không cần xét.",
+    ("FULL_SCORE", True): "CLB Bóng rổ đã đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 7.5, điểm của học sinh 6).",
+    ("FULL_SCORE", False): "CLB Bóng rổ đã đủ chỗ với học sinh có điểm thử thách cao hơn.",
+    ("FULL_LOTTERY", True): "CLB Bóng rổ đã đủ chỗ; học sinh bằng các học sinh khác ở mọi tiêu chí nên chỗ cuối được quyết định bằng bốc "
+                            "thăm, và số bốc thăm chưa trúng.",
+    ("FULL_GROUP", True): "CLB Bóng rổ đã đủ chỗ; học sinh thuộc nhóm ưu tiên cao hơn được xét trước.",
+    ("FULL_WHARTON", True): "CLB Bóng rổ đã đủ chỗ; học sinh bằng các học sinh khác ở các tiêu chí trước, và học sinh có điểm quyết tâm "
                             "cao hơn được xét trước.",
-    ("RESERVED", True): "CLB Bóng rổ dành một số chỗ cho nhóm được giữ chỗ nên em chưa vào được.",
-    ("NOT_TESTED", True): "CLB Bóng rổ có thử thách đầu vào; em chưa có điểm nên được xét sau các bạn đã có điểm, và CLB "
+    ("RESERVED", True): "CLB Bóng rổ dành một số chỗ cho nhóm được giữ chỗ nên học sinh chưa vào được.",
+    ("NOT_TESTED", True): "CLB Bóng rổ có thử thách đầu vào; học sinh chưa có điểm nên được xét sau học sinh đã có điểm, và CLB "
                           "đã đủ chỗ.",
-    ("NO_CHOICES", True): "Em chưa đăng ký nguyện vọng nào ở buổi này nên chưa được xếp CLB.",
-    ("UNASSIGNED", True): "Em chưa có chỗ ở buổi này: các CLB em chọn đều đã đủ chỗ.",
+    ("NO_CHOICES", True): "Học sinh chưa đăng ký nguyện vọng nào ở buổi này nên chưa được xếp CLB.",
+    ("UNASSIGNED", True): "Học sinh chưa có chỗ ở buổi này: các CLB đã chọn đều đã đủ chỗ.",
     (None, True): "",
 }
 MA = ["ACCEPTED", "HIGHER_CHOICE_ACCEPTED", "FULL_SCORE", "FULL_LOTTERY", "FULL_GROUP", "FULL_WHARTON", "RESERVED",
@@ -143,7 +143,7 @@ def test_man_giao_vien_trung_tinh_con_phieu_va_man_hoc_sinh_giu_giong_em(ws_sach
                 assert not TU_EM.search(c), (sid, c)
         em = api.tra_cuu_hoc_sinh(sid, ma[sid])["data"]
         giu_em += sum(1 for b in em["buoi"] for x in b["cac_lua_chon"] if TU_EM.search(x["cau"]))
-    assert giu_em > 0
+    assert giu_em == 0                                     # UX7: giọng học sinh cũng không xưng «em»
 
 
 def test_phu_de_the_ket_qua_khong_noi_mau_thuan_voi_o_tra_cuu():

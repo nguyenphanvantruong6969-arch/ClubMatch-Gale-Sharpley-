@@ -135,4 +135,4 @@ def test_trang_xep_clb_trong_o_tha_tep_la_tam_diem(trang):
               bNen: b && b.checkVisibility() ? cs(b).backgroundColor : null};
     }""")
     assert kt["zCao"] >= 120 and kt["zFont"] >= 20
-    assert kt["bNen"] in (None, "rgb(243, 244, 241)")                      # nút «Nạp sổ» lùi về màu giấy, không tranh với ô thả tệp
+    assert kt["bNen"] is None                                              # thanh «Nạp sổ» trùng ý đã ẩn: chỉ còn ô thả tệp
