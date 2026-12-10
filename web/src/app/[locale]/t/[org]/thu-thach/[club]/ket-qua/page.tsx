@@ -69,6 +69,7 @@ export default async function Page({ params, searchParams }: {
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, coMa)} />}
       {!choCham && <ThongBao loai="info" tieuDe={t("kq.khoaGiaiDoan")} />}
+      {thuThach.kind === "MEDIA" && !admin && dong.some((x) => x.student_code === null) && <ThongBao loai="info" tieuDe={t("kq.anDanh")} />}
 
       <section className="section" aria-labelledby="s-tom-tat">
         <h2 id="s-tom-tat">{t("kq.tomTat")}</h2>
@@ -84,8 +85,8 @@ export default async function Page({ params, searchParams }: {
           <table>
             <thead><tr><th>{t("kq.ma")}</th><th>{t("kq.ten")}</th><th>{t("kq.lop")}</th><th>{t("kq.diem")}</th><th>{t("kq.trangThai")}</th></tr></thead>
             <tbody>
-              {dong.map((x) => (
-                <tr key={x.membership_id}>
+              {dong.map((x, i) => (
+                <tr key={x.membership_id ?? i}>
                   <td>{x.student_code ?? ""}</td><td>{x.full_name}</td><td>{x.class_name ?? ""}</td>
                   <td>{x.final_score ?? "–"}{x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}</td>
                   <td>{t(`trangThai.${x.status}`)}</td>

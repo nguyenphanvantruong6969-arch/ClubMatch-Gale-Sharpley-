@@ -622,3 +622,102 @@ def test_cong_precheck_open_chap_nhan_thu_thach_dong_bo(pg):  # noqa: F811
     rc, out, err = run(pg, "a1", sql)
     sa = js(out[-1])
     assert sa["diem_san"] == 4 and sa["loai_thu_thach"] in ("VIDEO", "ANH")
+
+
+# ------------------------------------------------------------------ FIX 1: cham MEDIA an danh (nguoi cham khong ghep duoc clip voi ten)
+U.update(X)          # pg.as_actor("g2", ...) dung U
+
+
+def vai(actor, body):
+    """Chay `body` bang quyen chu so huu roi doi sang role `authenticated` voi uid = actor (RLS that), trong giao dich bi huy."""
+    pre = "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$; set local role authenticated;" % U[actor]
+    return pre + "\n" + body
+
+
+def hai_bai_da_gan():
+    return (as_("s1") + MEDIA_NOP.format(v="a1id") + as_("s2") + MEDIA_NOP.format(v="a2id") + GAN_G2_G3.replace(
+        "delete from public.grader_assignment;\n", "delete from public.grader_assignment;\n"))
+
+
+def chay_vai(pg, actor, truoc, sau):  # noqa: F811
+    rc, out, err = pg.psql("begin; %s %s %s rollback;" % (truoc and _sub(truoc, **X, **A), vai(actor, _sub(sau, **X, **A)), ""))
+    return rc, out.splitlines(), err
+
+
+@pytest.mark.parametrize("actor", ["g2", "g3", "c1"])
+def test_nguoi_cham_khong_doc_danh_tinh_khi_chua_cham_xong(pg, actor):  # noqa: F811
+    truoc = hai_bai_da_gan()
+    sau = ("select count(*) from public.attempt where challenge_id = '%(CHM)s';\n"
+           "select count(*) from public.answer where question_id = '" + QM + "';\n"
+           "select count(*) from public.score where challenge_id = '%(CHM)s';\n"
+           "select (public.bang_diem_thu_thach('%(CHM)s')->'data')::text;\n")
+    rc, out, err = chay_vai(pg, actor, truoc, sau)
+    assert rc == 0, err
+    assert out[-4:-1] == ["0", "0", "0"], out
+    d = js(out[-1])
+    assert len(d) >= 2
+    for x in d:
+        assert x["membership_id"] is None and x["student_code"] is None and x["full_name"] == "" and x["class_name"] is None
+    txt = out[-1]
+    for banned in ("S001", "S002", "u01", "u02", U["s1"], U["s2"]):
+        assert banned not in txt, banned
+
+
+def test_nguoi_cham_van_cham_duoc_qua_hang_doi(pg):  # noqa: F811
+    sau = "select jsonb_array_length(public.hang_doi_cham('%(CHM)s')->'data');\nselect public.cham_bai(:'a1id', 7)::text;"
+    rc, out, err = pg.psql("begin; %s %s rollback;" % (_sub(hai_bai_da_gan() + as_("c1") + "select public.phan_cong_cham('%(CHM)s');\n" + GAN_G2_G3, **X, **A),
+                                                       vai("g2", _sub(sau, **X, **A))))
+    assert rc == 0, err
+    o = out.splitlines()
+    assert o[-2] == "2" and js(o[-1])["ok"] is True
+
+
+def test_admin_doc_tat_ca_ngay_tu_dau_va_staff_doc_sau_khi_cham_xong(pg):  # noqa: F811
+    truoc = hai_bai_da_gan() + "".join("update public.grader_assignment set score = %d where attempt_id = :'%s' and slot = %d;\n" % (v, a, sl)
+                                       for a, v1, v2 in (("a1id", 7, 8), ("a2id", 5, 6)) for sl, v in ((1, v1), (2, v2)))
+    # chua cham gi: admin thay het
+    sau = ("select count(*) from public.attempt where challenge_id = '%(CHM)s';\n"
+           "select (public.bang_diem_thu_thach('%(CHM)s')->'data'->0->>'student_code');\n")
+    rc, out, err = chay_vai(pg, "a1", hai_bai_da_gan(), sau)
+    assert rc == 0, err
+    assert out[-2] == "2" and out[-1] in ("S001", "S002")
+    # da du hai diem moi bai (trigger tinh final): staff doc duoc
+    rc, out, err = chay_vai(pg, "g2", truoc, sau.replace("'%(CHM)s';\n\"", ""))
+    assert rc == 0, err
+    assert out[-2] == "2" and out[-1] in ("S001", "S002")
+
+
+def test_quiz_giao_vien_van_doc_nhu_cu(pg):  # noqa: F811
+    rc, out, err = chay_vai(pg, "c1", "", "select count(*) from public.attempt where challenge_id = '%(CHAN)s';\nselect count(*) from public.score where challenge_id = '%(CHAN)s';")
+    assert rc == 0, err
+    assert out[-2:] == ["9", "9"]
+
+
+def test_hoc_sinh_van_doc_luot_cua_minh_media(pg):  # noqa: F811
+    rc, out, err = chay_vai(pg, "s1", hai_bai_da_gan(), "select count(*) from public.attempt where challenge_id = '%(CHM)s';")
+    assert rc == 0, err
+    assert out[-1] == "1"
+
+
+# ------------------------------------------------------------------ FIX 2: chot luot bo do khi xuat So nhap
+DO_DANG = (lam_bai() + tra_loi(4) + "update public.attempt set deadline_at = clock_timestamp() - interval '1 minute' where id = :'aid';\n")
+
+
+def test_chot_hoc_ky_cham_luot_bo_do_cua_admin(pg):  # noqa: F811
+    rc, out, err = run(pg, "s1", DO_DANG + as_("a1") +
+                       "select public.chot_qua_han_hoc_ky('%(TO)s')::text;\n"
+                       "select final_score || '|' || source from public.score where challenge_id = '%(CH1)s';")
+    assert rc == 0, err
+    assert js(out[-2])["data"]["da_chot"] == 1 and out[-1] == "8|auto"
+
+
+def test_chot_hoc_ky_quyen_va_giai_doan(pg):  # noqa: F811
+    for actor in ("c1", "s1", "p1", "a2", "o1"):
+        rc, out, err = run(pg, actor, "select public.chot_qua_han_hoc_ky('%(TO)s')::text;")
+        assert code(js(out[-1])) == "khong_du_quyen", actor
+    rc, out, err = run(pg, "s1", DO_DANG + as_("a1") + "update public.term set phase = 'ALLOCATED' where id = '%(TO)s';\n"
+                       "select public.chot_qua_han_hoc_ky('%(TO)s')::text;\nselect count(*) from public.score where challenge_id = '%(CH1)s';")
+    assert js(out[-2])["data"]["da_chot"] == 0 and out[-1] == "0"                 # da xep: diem khong doi nua
+    rc, out, err = run(pg, "s1", DO_DANG + as_("c1") + "update public.term set phase = 'ALLOCATED' where id = '%(TO)s';\n"
+                       "select public.chot_qua_han('%(CH1)s')::text;\nselect count(*) from public.score where challenge_id = '%(CH1)s';")
+    assert js(out[-2])["data"]["da_chot"] == 0 and out[-1] == "0"

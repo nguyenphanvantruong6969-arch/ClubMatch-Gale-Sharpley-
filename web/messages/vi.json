@@ -1018,7 +1018,8 @@
       "chamMedia": "Chấm bài quay/chụp",
       "lechTb": "Độ lệch trung bình giữa hai người chấm: {lech} điểm ({cap} bài đã đủ hai điểm, {cho} bài còn thiếu).",
       "canhBaoLech": "Độ lệch trung bình lớn hơn 1,5 điểm: nên sửa tiêu chí chấm.",
-      "phanCong": "Gán người chấm cho các bài chưa gán"
+      "phanCong": "Gán người chấm cho các bài chưa gán",
+      "anDanh": "Bài quay/chụp đang được chấm ẩn danh: tên và mã học sinh chỉ hiện với giáo viên sau khi mọi bài đã có điểm (quản trị trường thấy ngay)."
     },
     "csv": {
       "title": "Nhập điểm từ tệp CSV",

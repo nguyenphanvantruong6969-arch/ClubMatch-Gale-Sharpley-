@@ -1018,7 +1018,8 @@
       "chamMedia": "Grade video/photo submissions",
       "lechTb": "Average gap between the two graders: {lech} points ({cap} submissions with both scores, {cho} still missing).",
       "canhBaoLech": "The average gap is above 1.5 points: consider revising the grading criteria.",
-      "phanCong": "Assign graders to ungraded submissions"
+      "phanCong": "Assign graders to ungraded submissions",
+      "anDanh": "Video/photo submissions are graded blind: names and codes show to teachers only after every submission has a score (school admins see them at once)."
     },
     "csv": {
       "title": "Import scores from a CSV file",

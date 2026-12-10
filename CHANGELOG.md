@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-10 — W4-L4 FIX 1+2 (web): chấm MEDIA ẩn danh thật sự, chốt lượt bỏ dở khi xuất Sổ nhập
+
+- FIX 1: migration `20261212100000_w4_l4_fix_an_danh.sql`. Với thử thách MEDIA, giáo viên không phải quản trị trường (kể cả người chấm) không đọc được `attempt`, `answer` (đường dẫn clip), `score` và danh tính trong `bang_diem_thu_thach` cho tới khi mọi bài đã nộp đều có điểm (`w4_cham_xong`, `w4_danh_tinh_mo`); quản trị trường và thử thách QUIZ không đổi. Người chấm vẫn làm việc qua `hang_doi_cham` và `cham_bai`.
+- FIX 2: `chot_qua_han_hoc_ky(p_term)` (quản trị trường, chỉ giai đoạn OPEN đến DEMAND_REVIEW) được `docNguonXuat` gọi trước khi đọc điểm; `chot_qua_han` cũng không chốt sau khi đã xếp.
+- Tests: `tests/test_w4_l4.py` thêm 9 ca (91 ca; bỏ migration mới thì 5 ca đỏ), `web/tests/xuat_chot_qua_han.test.ts`.
+
 ## 2026-12-10 — W4-L4 (web): chấm điểm, phân tích câu hỏi, điểm vào Sổ nhập (mục W4 (web), không đụng kiosk)
 
 - Mục/tệp: `web/supabase/migrations/20261212090000_w4_l4_cham_diem.sql` (chấm tự động khi `nop_bai`, `w4_chot_qua_han` cho dịch vụ + `chot_qua_han` cho quản lý, MEDIA: `phan_cong_cham` / `hang_doi_cham` ẩn danh / `cham_bai` + trigger trung bình hai người chấm làm tròn, `bang_diem_thu_thach`, `phan_tich_cau_hoi`, `huy_cau_hoi` + chấm lại + nhật ký, `nhap_diem_csv` xem trước rồi một giao dịch, đồng bộ `challenge.pass_mark` với `club.setup_answers.diem_san`), `web/src/lib/thu_thach/{diem,cham_diem,api_diem}.ts`, `components/thu_thach/NhapCsv.tsx`, trang `/t/[org]/thu-thach/[club]/{ket-qua,cham}`, `app/api/thu-thach/nhap-diem`, `lib/hoc_ky/du_lieu.ts` (cột điểm và điểm sàn của Sổ nhập đọc từ `score`/`challenge`), messages vi/en (kể cả câu chữ cho mã lỗi mới), `.github/workflows/web.yml`.

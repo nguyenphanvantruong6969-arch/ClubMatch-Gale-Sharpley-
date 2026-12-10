@@ -6,7 +6,7 @@ import type { Kq, Rest } from "../supabase/rest";
 import type { DongCsv, TrangThaiDiem } from "./diem";
 
 export interface DongBangDiem {
-  membership_id: string; student_code: string | null; full_name: string; class_name: string | null;
+  membership_id: string | null; student_code: string | null; full_name: string; class_name: string | null;
   attempt_no: number | null; final_score: number | null; source: "auto" | "manual" | "import" | null; status: TrangThaiDiem;
 }
 export interface MucPhanTich {

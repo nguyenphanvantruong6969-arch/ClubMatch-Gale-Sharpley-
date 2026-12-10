@@ -161,6 +161,9 @@ export function ghepDauVaoXuat(n: NguonXuat): DauVaoXuat {
 
 /** Đọc mọi thứ cần cho Sổ nhập (admin). */
 export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXuat>> {
+  // W4-L4 FIX 2: chốt các lượt thử thách đã quá hạn mà chưa nộp (chấm từ bài đã lưu) TRƯỚC khi đọc điểm, để em bỏ dở không bị xuất như "không thi".
+  // Chỉ quản trị trường chạy được và chỉ trong giai đoạn còn chấm; lỗi quyền thì các lần đọc dưới đây cũng từ chối.
+  await rest.rpc("chot_qua_han_hoc_ky", { p_term: term.id });
   const q = `term_id=eq.${term.id}`;
   const [buoi, clb, hs, phieu, nv, hc] = await Promise.all([
     rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday`),
