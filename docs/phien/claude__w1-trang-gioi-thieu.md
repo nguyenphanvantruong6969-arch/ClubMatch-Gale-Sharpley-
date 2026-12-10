@@ -84,7 +84,7 @@ MILESTONE 2 READY | base 87cda69 head 8fb7e5e | screenshots docs/ke_hoach/web/w1
 - [ ] Contact email to show on `/lien-he` (placeholder text until then).
 
 ## Current state
-- L1, L2 done and pushed; web CI green. L1-L4 done; web gate green locally; waiting on CI and checker (MILESTONE 2).
+- L1, L2 done and pushed; web CI green. L1-L4 done; web gate green locally; CI green on 6feb567 (Tests rbda-kiosk after one re-run of a Chromium-install flake; Web green). Waiting on checker (MILESTONE 2).
 
 MILESTONE 1 READY | base 54eaf86 head 87cda69 | screenshots docs/ke_hoach/web/w1_anh/w1_l2_home_360.png, w1_l2_home_1280.png
 
