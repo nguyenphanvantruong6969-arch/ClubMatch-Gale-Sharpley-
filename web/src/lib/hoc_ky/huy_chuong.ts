@@ -54,6 +54,8 @@ export function hoanDoi(t: TrangThaiNgay, a: string, b: string, loaiCua: LoaiCua
   const hc = { ...t.huyChuong };
   const ma = hc[a];
   const mb = hc[b];
+  // Hai CLB đều chưa có huy chương: không có gì để đổi, KHÔNG coi là chỉnh tay (giữ khả năng tự suy lại khi đổi thứ tự).
+  if (!ma && !mb) return { ok: true, trangThai: t };
   delete hc[a];
   delete hc[b];
   if (mb) hc[a] = mb;

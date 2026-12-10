@@ -48,6 +48,14 @@ describe("hoán đổi", () => {
     expect(r.trangThai.huyChuong).toEqual({ D: "GOLD", B: "SILVER", C: "BRONZE" });
   });
 
+  it("đổi hai CLB đều chưa có huy chương: không đổi gì và vẫn còn mặc định", () => {
+    const t = macDinh(["A", "B", "C", "D", "E"], loai({}));
+    const r = hoanDoi(t, "D", "E", loai({}));
+    expect(r.ok).toBe(true);
+    expect(r.trangThai).toEqual(t);
+    expect(r.trangThai.laMacDinh).toBe(true);
+  });
+
   it("không đặt huy chương vào CLB Tự do hay CLB ngoài danh sách", () => {
     const t = macDinh(["A", "B", "F"], loai({ F: "FREE" }));
     expect(hoanDoi(t, "A", "F", loai({ F: "FREE" })).ok).toBe(false);
