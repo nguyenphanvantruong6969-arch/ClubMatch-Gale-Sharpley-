@@ -575,7 +575,8 @@
       "ketQuaChuyen": "Moved to phase: {giaiDoan}.",
       "ketQuaLuu": "Saved.",
       "nhanHienTai": "Current",
-      "nhanDaQua": "Done"
+      "nhanDaQua": "Done",
+      "ketQuaNhac": "Reminded {n} students who have not submitted."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -663,7 +664,25 @@
       "chua_cau_hinh": "The server is not configured to reach the database.",
       "khong_xac_thuc_duoc": "Could not confirm admin rights. Try again in a few minutes.",
       "dk_khong_xuat_duoc": "The registration data could not be exported: {detail}",
-      "tep_khong_hop_le": "Invalid request."
+      "tep_khong_hop_le": "Invalid request.",
+      "ngay_chua_chon": "Session {ngay} has no club yet. Choose at least one club in every session before submitting.",
+      "khong_phai_hoc_sinh": "This account is not a student of the school, so it cannot register.",
+      "chua_mo_dang_ky": "Registration is not open right now."
+    },
+    "tienDo": {
+      "tieuDe": "Registration progress",
+      "moNut": "View progress",
+      "moTa": "How many students have submitted, are drafting, or have not started, by class. Counts only: no one's choices are shown.",
+      "chuaMo": "Registration has not opened, so there is no data yet.",
+      "tong": "{nop} of {tong} students submitted",
+      "lop": "Class",
+      "khongLop": "No class",
+      "daNop": "Submitted",
+      "nhap": "Draft",
+      "chua": "Not started",
+      "tiLe": "Submitted share",
+      "nhacNut": "Remind students who have not submitted",
+      "nhacGhiChu": "Sends an in-app notification, at most once per student every 24 hours."
     }
   },
   "auth": {
@@ -718,5 +737,70 @@
       "title": "System admin",
       "lede": "Approve new schools and watch the quotas."
     }
+  },
+  "dangKy": {
+    "title": "Club registration",
+    "lede": "Choose clubs for each session, rank them from your favourite, then submit. You can change your mind until registration closes.",
+    "chuaCoHocKy": "Your school has not opened a term yet. You will register here once it does.",
+    "giaiDoan": {
+      "chuaMo": "It is not time to register yet. When registration opens, the clubs will appear here.",
+      "daDong": "Registration is closed. Your form is kept as it is; results will show here once published."
+    },
+    "daNop": "You have submitted your form.",
+    "han": "Registration closes in {ngay} days {gio} hours.",
+    "dangLuu": "Saving draft…",
+    "daLuuNhap": "Draft saved at {luc}.",
+    "buoiThu": "Session {ten} ({i}/{n})",
+    "chon": {
+      "tieuDe": "Choose clubs",
+      "goiY": "Tap a club to choose or remove it. Choose up to {toiDa}. Next you will put them in order.",
+      "khongCo": "There are no clubs to choose in this session yet.",
+      "daChon": "Chosen",
+      "chon": "Choose"
+    },
+    "cho": {
+      "dem": "{n} chosen / {cho} seats",
+      "nhan": "{n} students chose this club for {cho} seats",
+      "dong": "Busy",
+      "tuDo": "Free club: there is always room for you."
+    },
+    "xep": {
+      "tieuDe": "Rank your choices",
+      "goiY": "Put your favourite club first. Drag with the ⠿ handle, or use the Up / Down buttons.",
+      "rong": "You have not chosen any club in this session. Go back to choose.",
+      "len": "Move {ten} up one place",
+      "lenChu": "Up",
+      "xuong": "Move {ten} down one place",
+      "xuongChu": "Down",
+      "keo": "Drag {ten} to reorder"
+    },
+    "vaoViTri": "Club {ten}, position {vt} of {tong}",
+    "huyChuong": {
+      "tieuDe": "Medals",
+      "goiY": "Medals tell the school what you care about most when several students want the same club. You can change them freely; at first they follow the order you just set.",
+      "GOLD": "Gold",
+      "SILVER": "Silver",
+      "BRONZE": "Bronze",
+      "daDoi": "{m} medal is now on {ten}",
+      "nhacTuyenChon": "A Gold medal on a Selective club only counts as a tie-breaker, and only if you reach that club's score threshold.",
+      "daChinhTay": "You changed the medals by hand, so they no longer follow the order automatically.",
+      "chuaDat": "Not set"
+    },
+    "loai": {
+      "FREE": "Free",
+      "LIMITED": "Limited",
+      "SELECTIVE": "Selective"
+    },
+    "xem": {
+      "tieuDe": "Review and submit",
+      "goiY": "Check each session. After you submit you can still edit until registration closes.",
+      "chuaChon": "No club chosen.",
+      "sua": "Edit this session",
+      "suaSauNop": "You have submitted. If you edit, press Submit again at the bottom."
+    },
+    "quayLai": "Back",
+    "tiep": "Continue",
+    "nop": "Submit form",
+    "nopLai": "Submit again"
   }
 }

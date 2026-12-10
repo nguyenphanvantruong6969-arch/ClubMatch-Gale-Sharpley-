@@ -1,0 +1,83 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import FlashView from "@/components/hoc_ky/Flash";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TienDoLive from "@/components/hoc_ky/TienDoLive";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { layPhien } from "@/lib/auth/phien";
+import { docHocKy, docOrg, docTienDo } from "@/lib/hoc_ky/du_lieu";
+import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { nhacDangKyAction } from "../../actions";
+
+export const dynamic = "force-dynamic";
+
+/** Tiến độ đăng ký theo lớp: đã nộp / nháp / chưa bắt đầu. Chỉ số đếm, không có nguyện vọng của ai. */
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org, term } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "hocKy" });
+  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const coMa = (k: string) => t.has(k as never);
+  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  if (!SLUG.test(org) || !UUID.test(term)) return khong;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
+  if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
+  const tien = await docTienDo(p.rest, term);
+  if (!tien.ok || !tien.data) return <TrangCan tieuDe={t("chung.loi")} noiDung={moTaLoi(tt, tien.errors[0], coMa)} />;
+  const lop = tien.data.lop;
+  const tong = lop.reduce((a, l) => ({ nop: a.nop + l.da_nop, nhap: a.nhap + l.nhap, chua: a.chua + l.chua_bat_dau, tong: a.tong + l.tong }), { nop: 0, nhap: 0, chua: 0, tong: 0 });
+  const flash = docFlash(await searchParams);
+  const dangMo = h.data.phase === "OPEN";
+  const daQuaMo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("OPEN");
+  return (
+    <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</a>
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name}</p>
+        <h1>{t("tienDo.tieuDe")}</h1>
+        <p className="lede">{t("tienDo.moTa")}</p>
+      </div>
+      {dangMo && <TienDoLive termId={term} />}
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      {!daQuaMo && <ThongBao loai="info" tieuDe={t("tienDo.chuaMo")} />}
+      <p className="figure-line" role="status">
+        {t("tienDo.tong", { nop: tong.nop, tong: tong.tong })}
+        <span className="muted"> · {t("tienDo.nhap")}: {tong.nhap} · {t("tienDo.chua")}: {tong.chua}</span>
+      </p>
+      <div className="table-wrap">
+        <table className="progress-table">
+          <caption className="visually-hidden">{t("tienDo.tieuDe")}</caption>
+          <thead>
+            <tr><th scope="col">{t("tienDo.lop")}</th><th scope="col">{t("tienDo.daNop")}</th><th scope="col">{t("tienDo.nhap")}</th><th scope="col">{t("tienDo.chua")}</th><th scope="col">{t("tienDo.tiLe")}</th></tr>
+          </thead>
+          <tbody>
+            {lop.map((l) => (
+              <tr key={l.lop}>
+                <th scope="row">{l.lop || t("tienDo.khongLop")}</th>
+                <td>{l.da_nop}</td><td>{l.nhap}</td><td>{l.chua_bat_dau}</td>
+                <td>
+                  <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%` }} /></span>
+                  <span>{l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {dangMo && (
+        <form action={nhacDangKyAction} className="row-actions">
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="org" value={org} />
+          <input type="hidden" name="term" value={term} />
+          <button type="submit" className="btn btn-primary">{t("tienDo.nhacNut")}</button>
+          <span className="muted">{t("tienDo.nhacGhiChu")}</span>
+        </form>
+      )}
+    </div>
+  );
+}

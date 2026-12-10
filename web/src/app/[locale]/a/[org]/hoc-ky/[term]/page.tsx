@@ -208,6 +208,13 @@ export default async function Page({ params, searchParams }: {
         ) : <p className="muted">{t("chiTiet.nhomKhoa")}</p>}
       </section>
 
+      {GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf("OPEN") && (
+        <section className="section" aria-labelledby="tien-do">
+          <h2 id="tien-do">{t("tienDo.tieuDe")}</h2>
+          <p className="muted">{t("tienDo.moTa")}</p>
+          <div className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tien-do`)}>{t("tienDo.moNut")}</a></div>
+        </section>
+      )}
       <section className="section" aria-labelledby="xuat">
         <h2 id="xuat">{t("chiTiet.xuatTieuDe")}</h2>
         <p className="muted">{t("chiTiet.xuatMoTa")}</p>

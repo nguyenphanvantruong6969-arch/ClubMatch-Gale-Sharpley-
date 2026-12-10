@@ -1,17 +1,60 @@
-import { setRequestLocale } from "next-intl/server";
-import PortalPlaceholder from "@/components/PortalPlaceholder";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import DangKyForm from "@/components/dang_ky/DangKyForm";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import ThongBao from "@/components/hoc_ky/ThongBao";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
+import { layPhien } from "@/lib/auth/phien";
+import { docTrangDangKy } from "@/lib/dang_ky/du_lieu";
+import { docOrg } from "@/lib/hoc_ky/du_lieu";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { privateMetadata } from "@/lib/seo";
+import { SLUG } from "@/lib/portal/dieu_huong";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return privateMetadata(locale, "/s/[org]");
 }
 
+/** Trang học sinh: đăng ký câu lạc bộ khi học kỳ đang mở (OPEN); các giai đoạn khác chỉ nói rõ đang ở đâu. */
 export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
-  const user = await requirePortal(locale as Locale, "/s/[org]", org);
-  return <PortalPlaceholder kind="student" org={org} email={user.email} />;
+  await requirePortal(locale as Locale, "/s/[org]", org);
+  const t = await getTranslations({ locale, namespace: "hocKy" });
+  const td = await getTranslations({ locale, namespace: "dangKy" });
+  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const r = await docTrangDangKy(p.rest, o.data.id);
+  if (!r.ok) return <TrangCan tieuDe={td("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
+  if (!r.data) return <TrangCan tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
+  const d = r.data;
+  if (d.hocKy.phase !== "OPEN") {
+    return (
+      <div className="wrap page portal">
+        <div className="page-head">
+          <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
+          <h1>{td("title")}</h1>
+        </div>
+        <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
+        {d.trangThai === "submitted" && <p className="muted">{td("daNop")}</p>}
+      </div>
+    );
+  }
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
+        <h1>{td("title")}</h1>
+        <p className="lede">{td("lede")}</p>
+      </div>
+      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={d.clb} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
+    </div>
+  );
 }

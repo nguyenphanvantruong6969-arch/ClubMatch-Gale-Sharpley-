@@ -15,7 +15,9 @@ function maLoiTrongMa(): Set<string> {
     them(doc(f), /(?:\bl\(|\bloi\(|\bthat(?:<[^>]*>)?\()\s*"([a-z_0-9]+)"/g);
   }
   them(doc("src/lib/supabase/rest.ts"), /return "([a-z_0-9]+)";/g);
-  for (const f of ["src/app/[locale]/a/[org]/hoc-ky/actions.ts", "src/app/[locale]/t/[org]/actions.ts", "src/app/api/hoc-ky/[term]/so-nhap/route.ts"]) {
+  for (const f of ["src/app/[locale]/a/[org]/hoc-ky/actions.ts", "src/app/[locale]/t/[org]/actions.ts", "src/app/api/hoc-ky/[term]/so-nhap/route.ts",
+    "src/app/[locale]/s/[org]/actions.ts", "src/app/api/dang-ky/[term]/cho/route.ts"]) {
+    them(doc(f), /\bsai\("([a-z_0-9]+)"/g);
     them(doc(f), /(?:\be\(|\bloi\(\d+, |code: )"([a-z_0-9]+)"/g);
     them(doc(f), /loi\(\d+,\s*"([a-z_0-9]+)"/g);
   }
@@ -37,7 +39,8 @@ describe("mọi mã lỗi đều có câu chữ ở cả hai ngôn ngữ", () =>
   const ma = maLoiTrongMa();
   it("quét được đủ mã (chống quét rỗng)", () => {
     for (const k of ["chua_co_ngay", "ngay_thieu_suc_chua", "tuyen_chon_thieu_thu_thach", "khong_du_quyen", "ten_hoc_ky_da_co", "diem_san_sai",
-      "khong_dang_nhap", "chua_cau_hinh", "khong_xac_thuc_duoc", "dk_khong_xuat_duoc", "ma_khong_tim_thay"]) expect(ma.has(k), k).toBe(true);
+      "khong_dang_nhap", "chua_cau_hinh", "khong_xac_thuc_duoc", "dk_khong_xuat_duoc", "ma_khong_tim_thay",
+      "ngay_chua_chon", "khong_phai_hoc_sinh", "chua_mo_dang_ky"]) expect(ma.has(k), k).toBe(true);
     expect(ma.size).toBeGreaterThan(30);
   });
   it.each([["vi", vi], ["en", en]] as const)("%s", (_ten, m) => {

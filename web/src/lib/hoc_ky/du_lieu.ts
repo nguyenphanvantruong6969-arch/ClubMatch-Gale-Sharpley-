@@ -178,3 +178,7 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
     },
   };
 }
+
+export interface DongTienDo { lop: string; da_nop: number; nhap: number; chua_bat_dau: number; tong: number }
+export const docTienDo = (rest: Rest, termId: string) => rest.rpc<{ lop: DongTienDo[] }>("tien_do_dang_ky", { p_term: termId });
+export const nhacDangKy = (rest: Rest, termId: string) => rest.rpc<{ da_nhac: number }>("nhac_dang_ky", { p_term: termId });
