@@ -73,6 +73,8 @@ DESIGN.md Don'ts respected (no gradient text, no side-stripe borders, no identic
 - W0 may still change (checker FIXes): before each lot `git fetch origin claude/w0-web-khung && git merge --no-edit FETCH_HEAD`.
   If W0 merges to main, merge `origin/main` instead. Never rebase or force-push.
 
+MILESTONE 2 READY | base 87cda69 head 8fb7e5e | screenshots docs/ke_hoach/web/w1_anh/w1_l4_demo_360.png (+ w1_l2_home_360.png, w1_l2_home_1280.png)
+
 ## Decision made by coder
 - Kiosk default config has `rules.wharton=True` (needs 100 points per student). The demo fixtures turn it OFF through the kiosk's own `cau_hinh_ws.ghi_cau_hinh` (no kiosk code touched), because the mini engine has no medals.
 
