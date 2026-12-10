@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-10 — W3-L1 (web): logic thuần của học kỳ + xuất Sổ nhập qua mã kiosk (mục W3 (web), không đụng kiosk)
+
+- `web/src/lib/hoc_ky/giai_doan.ts` (mới): 10 giai đoạn SETUP → … → ARCHIVED, bảng chuyển cho phép (tiến một bước, và PRECHECK → SETUP để sửa phiếu) kèm điều kiện từng lần chuyển: PRECHECK→OPEN theo FA_DAA_VISION §4.2 (mỗi ngày ≥ 1 CLB Tự do, sức chứa ngày ≥ số học sinh, CLB Tuyển chọn đã duyệt + có thử thách; cảnh báo từ kỳ 2), OPEN→CLOSED ≥ 5 ngày, DEMAND_REVIEW→ALLOCATED ≥ 48 giờ, ALLOCATED→PUBLISHED có lần xếp, APPEAL→MONITORING ≥ 3 ngày. Lỗi là `{code, params}`; câu chữ để i18n ở L3.
+- `huy_chuong.ts` (mới): FA_DAA_VISION §6.1 — vàng/bạc/đồng cho 3 CLB không Tự do đầu danh sách, hoán đổi tự do (kể cả sang CLB chưa có huy chương), tự suy lại khi đổi thứ tự CHỈ khi còn `laMacDinh`, đã chỉnh tay thì giữ và nhắc; liệt kê mọi cách đặt (3 CLB = 6, 4 CLB = 24). Ngoại lệ bất biến 2: mặc định lấy từ thứ hạng chỉ ở lớp đăng ký này.
+- `loai_clb.ts` (mới): phiếu 5 câu → FREE / LIMITED / SELECTIVE (§4.1), điểm sàn số nguyên 0–10 như `so_nhap.kiem_thuoc_tinh`, loại khoá từ OPEN, mặc định khi giáo viên không nộp.
+- `xuat_so_nhap.ts` (mới): dựng JSON `dinhDang` 1 từ mô hình web. KHÔNG ghi xlsx trong TypeScript. `web/api/so_nhap/xuat.py` (mới): JSON → `dang_ky_sang_xep.so_nhap_b64_tu_dk` → Sổ nhập base64 (một nguồn sự thật định dạng là `so_nhap.py`); lỗi dữ liệu → `dk_khong_xuat_duoc`, không có tệp. `web/scripts/dong_goi_dong_co.py`: thêm `DIEM_VAO_THEM` (module vào gói), `web/vercel.json`: khai hàm `api/so_nhap/xuat.py`. Cổng xác thực quản trị cho đường xuất gắn ở L3.
+- Tests: vitest `giai_doan` / `huy_chuong` / `loai_clb` / `xuat_so_nhap` (54 ca) + mẫu `web/tests/fixtures/dang_ky_mau.json` (+ `.dau_vao.json`: mô hình web, TypeScript phải dựng ra đúng mẫu); `tests/test_w3_xuat_so_nhap.py` (8 ca): mẫu == `dk_xuat_ban_mau` do kiosk tự xuất (có huy chương chỉnh tay), nội dung Sổ nhập web == kiosk, `match_results` + số bốc thăm trùng khít qua đường kiosk (`dk_xuat_so_nhap`) và đường web, 3 seed. Dữ liệu MÔ PHỎNG. `kiem_nhanh` 7/7 (so với `origin/claude/w3-hoc-ky-dang-ky`, vì kho chưa có `origin/main`).
+
 ## 2026-12-10 — W2-L1 (web): lược đồ định danh + Row-Level Security + ma trận test RLS (mục W2 (web), không đụng kiosk)
 
 - `web/supabase/migrations/20261210120000_w2_dinh_danh.sql` (mới, chạy lại nhiều lần an toàn): 10 bảng `profile, organization, membership, guardian_link, invite, consent, audit_log, notification, email_quota, platform_admin` đúng KIEN_TRUC_WEB §5. Dữ liệu tối thiểu (chỉ `dob_year`). RLS BẬT cả 10 bảng, mặc định từ chối; mọi policy `to authenticated` (anon không đọc/ghi được gì); quyền cấp bảng thu hồi rồi cấp lại đúng mức (`notification` chỉ cột `read_at`).

@@ -21,6 +21,8 @@ import time
 GOC = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *([os.pardir] * 2)))
 DICH = os.path.join(GOC, "web", "api", "_dong_co")
 DIEM_VAO = "api"
+# W3: mô-đun mà web/api/so_nhap/xuat.py gọi thêm (đã nằm trong bao đóng của api.py; ghi rõ để không mất khi api.py đổi).
+DIEM_VAO_THEM = ("dang_ky_sang_xep", "dk2_so_nhap")
 # Mã giao diện / dựng gói: không bao giờ thuộc động cơ.
 CAM = {"main", "browser_host", "webview", "pywebview", "tao_logo", "tao_bao_cao_docx", "recovery"}
 
@@ -52,7 +54,7 @@ def _import_cua(duong, noi_bo):
 def tim_module():
     """Bao đóng import nội bộ của api.py -> danh sách tên module đã sắp xếp."""
     noi_bo = _module_goc()
-    thay, hang = set(), [DIEM_VAO]
+    thay, hang = set(), [DIEM_VAO, *DIEM_VAO_THEM]
     while hang:
         ten = hang.pop()
         if ten in thay:
