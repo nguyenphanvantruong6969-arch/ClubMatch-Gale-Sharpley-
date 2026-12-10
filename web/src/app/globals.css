@@ -1,1 +1,154 @@
 @import "tailwindcss";
+@import "./tokens.css";
+
+/* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
+@theme inline {
+  --color-*: initial;
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-raised: var(--surface-raised);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-brand: var(--brand);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-selected: var(--selected);
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-draw: var(--draw);
+  --color-draw-wash: var(--draw-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-focus: var(--focus);
+  --font-sans: var(--font);
+  --text-display: var(--fs-display);
+  --text-display--line-height: var(--lh-tight);
+  --text-headline: var(--fs-headline);
+  --text-headline--line-height: var(--lh-head);
+  --text-title: var(--fs-title);
+  --text-title--line-height: 1.3;
+  --text-figure: var(--fs-figure);
+  --text-label: var(--fs-label);
+  --text-label--line-height: 1.4;
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+}
+
+:root {
+  --font: var(--font-bvp), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 72rem;
+  --gutter: var(--s-md);
+  --header-h: 4rem;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--s-md)); }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    font-variant-numeric: lining-nums;
+  }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  p, ul, ol, dl, figure { margin: 0; }
+  p { text-wrap: pretty; max-width: var(--measure); }
+  a { color: var(--action); text-underline-offset: 0.2em; }
+  a:hover { color: var(--action-hover); }
+  :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  button, input, select, textarea { font: inherit; }
+  img, svg { max-width: 100%; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+}
+
+@layer components {
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+  @media (min-width: 40rem) { :root { --gutter: var(--s-lg); } }
+
+  .skip-link {
+    position: absolute; inset-inline-start: var(--s-md); inset-block-start: -4rem; z-index: 50;
+    background: var(--action); color: var(--on-action); padding: var(--s-sm) var(--s-md); border-radius: var(--r-md);
+  }
+  .skip-link:focus { inset-block-start: var(--s-xs); color: var(--on-action); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-xs);
+    min-height: var(--tap); padding: var(--s-sm) 1.25rem; border-radius: var(--r-md);
+    border: 1px solid transparent; font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none;
+    cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--action); color: var(--on-action); }
+  .btn-primary:hover { background: var(--action-hover); color: var(--on-action); }
+  .btn-secondary { background: var(--surface-raised); color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { background: var(--surface-2); color: var(--text); }
+  .btn-ink { background: var(--text); color: var(--surface-raised); }
+  .btn-ink:hover { background: var(--text-2); color: var(--surface-raised); }
+  .btn-line { background: transparent; color: var(--text); border-color: var(--text); }
+  .btn-line:hover { background: oklch(0.235 0.014 55 / 0.08); color: var(--text); }
+
+  /* ---------- Header ---------- */
+  .site-header { position: sticky; inset-block-start: 0; z-index: 20; background: var(--surface); border-block-end: 1px solid var(--border); }
+  .site-header .wrap { display: flex; align-items: center; gap: var(--s-sm); min-height: var(--header-h); }
+  .brand { display: inline-flex; align-items: center; gap: var(--s-xs); color: var(--text); font-weight: 700; text-decoration: none; min-height: var(--tap); }
+  .brand:hover { color: var(--text); }
+  .nav-inline { display: none; margin-inline-start: var(--s-lg); gap: var(--s-xs); }
+  .nav-link {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-sm);
+    color: var(--text-2); font-weight: 500; text-decoration: none; border-block-end: 2px solid transparent;
+  }
+  .nav-link:hover { color: var(--text); }
+  .nav-link[aria-current="page"] { color: var(--action); border-block-end-color: var(--action); }
+  .header-tools { display: flex; align-items: center; gap: var(--s-xs); margin-inline-start: auto; }
+  .menu-btn {
+    display: inline-flex; align-items: center; gap: var(--s-xs); min-height: var(--tap); padding-inline: var(--s-sm);
+    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); font-weight: 600; cursor: pointer;
+  }
+  .menu-pop {
+    margin: 0; inset: var(--header-h) 0 auto auto; width: min(20rem, 100vw); padding: var(--s-sm);
+    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text);
+    box-shadow: var(--shadow-lift);
+  }
+  .menu-pop .nav-link { display: flex; width: 100%; border-block-end: 0; border-radius: var(--r-sm); }
+  .menu-pop .nav-link[aria-current="page"] { background: var(--selected); }
+  .lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-md); overflow: clip; background: var(--surface-raised); }
+  .lang-switch a {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 3rem; min-height: var(--tap);
+    padding-inline: var(--s-xs); color: var(--text-2); font-weight: 600; text-decoration: none;
+  }
+  .lang-switch a[aria-current="true"] { background: var(--text); color: var(--surface-raised); }
+  @media (min-width: 56rem) {
+    .nav-inline { display: flex; }
+    .menu-btn { display: none; }
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer { margin-block-start: var(--s-2xl); background: var(--surface-2); border-block-start: 1px solid var(--border); padding-block: var(--s-xl); }
+  .site-footer .wrap { display: grid; gap: var(--s-lg); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-lg); padding: 0; list-style: none; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .footer-note { color: var(--text-2); font-size: var(--fs-label); max-width: 48ch; }
+  @media (min-width: 48rem) { .site-footer .wrap { grid-template-columns: 1fr auto; align-items: start; } }
+
+  /* ---------- Page scaffolding ---------- */
+  .page { padding-block: var(--s-xl) var(--s-2xl); }
+  .page-head { display: grid; gap: var(--s-sm); padding-block-end: var(--s-lg); }
+  .page-head h1 { font-size: var(--fs-headline); line-height: var(--lh-head); letter-spacing: -0.015em; font-weight: 700; }
+  .page-head .lede { color: var(--text-2); }
+  .eyebrow { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+  .section { display: grid; gap: var(--s-sm); padding-block: var(--s-xl); border-block-start: 1px solid var(--border); }
+  .section > h2 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
+  .prose { display: grid; gap: var(--s-md); }
+  .prose h2 { font-size: var(--fs-title); font-weight: 600; margin-block-start: var(--s-lg); }
+  .prose ul { padding-inline-start: 1.25rem; display: grid; gap: var(--s-xs); max-width: var(--measure); }
+  .draft-banner {
+    display: flex; gap: var(--s-sm); align-items: flex-start; padding: var(--s-sm) var(--s-md); border-radius: var(--r-md);
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border); margin-block-end: var(--s-lg);
+  }
+}

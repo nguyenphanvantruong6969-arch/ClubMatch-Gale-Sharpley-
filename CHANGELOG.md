@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-10 — W1-L1 (web): bộ thiết kế, khung trang, định tuyến vi/en
+
+- Token «The Open Ledger» chép vào `web/src/app/tokens.css`, ánh xạ vào Tailwind `@theme` (xoá bảng màu mặc định để không dùng màu thô); Be Vietnam Pro qua `next/font/google` (latin + vietnamese); `text-scale` meta.
+- Ngôn ngữ nằm trong URL: `/` = vi, `/en/...` = en (next-intl `localePrefix: as-needed`, `proxy.ts`, không cookie, không chuyển hướng theo Accept-Language); bảng đường dẫn duy nhất `web/src/i18n/routes.ts` (vi: /cach-hoat-dong, /hoi-dap...).
+- Khung: header (logo, tên từ MỘT khoá `brand.name`, menu native `popover` ở màn hẹp, liên kết ngang ở màn rộng, `aria-current`), công tắc VI/EN là liên kết, chân trang, liên kết bỏ qua, trang 404.
+- Tests: `web/tests/routes.test.ts` (5 ca). Không đụng mã kiosk.
+
 ## 2026-12-10 — W0-L3/L4 (web): cấu hình Vercel, hướng dẫn tài khoản, bản ghi quyết định A/D, sổ đăng ký W0–W5
 
 - `web/vercel.json` (vùng `sin1`; hàm `api/engine/run.py`: `maxDuration` 60, `includeFiles` `api/_dong_co/**`; lệnh dựng = đóng gói rồi `next build`), `web/requirements.txt` (chỉ `openpyxl==3.1.5`, đúng phiên bản ghim ở gốc; không pywebview/reportlab), `web/.python-version` (3.12, mặc định của Vercel). Engine đã chạy ra cùng sha256 trên Python 3.11, 3.12, 3.13 chỉ với openpyxl.

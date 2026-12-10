@@ -1,8 +1,69 @@
 {
-  "home": {
-    "title": "ClubMatch",
-    "subtitle": "Tên sản phẩm sẽ được đặt sau",
-    "building": "Đang xây dựng"
+  "brand": {
+    "name": "ClubMatch"
   },
-  "lang": { "label": "Ngôn ngữ", "vi": "Tiếng Việt", "en": "English" }
+  "a11y": {
+    "skip": "Bỏ qua, đến nội dung chính"
+  },
+  "nav": {
+    "label": "Mục chính",
+    "menu": "Mục lục",
+    "/how-it-works": "Cách hoạt động",
+    "/demo": "Chạy thử",
+    "/research": "Nghiên cứu",
+    "/faq": "Hỏi đáp"
+  },
+  "lang": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "footer": {
+    "label": "Liên kết cuối trang",
+    "project": "Dự án nghiên cứu khoa học học sinh.",
+    "links": {
+      "/privacy": "Quyền riêng tư",
+      "/terms": "Điều khoản",
+      "/contact": "Liên hệ"
+    }
+  },
+  "meta": {
+    "/": {
+      "title": "ClubMatch: mỗi kết quả đều có lý do",
+      "description": "Xếp học sinh vào câu lạc bộ công bằng, bốc thăm công khai, ai cũng đọc được lý do."
+    },
+    "/how-it-works": {
+      "title": "Cách hoạt động",
+      "description": "Từ đăng ký đến kết quả có lý do: bốn bước xếp câu lạc bộ công bằng."
+    },
+    "/demo": {
+      "title": "Chạy thử thuật toán",
+      "description": "Xem từng bước học sinh đề nghị, câu lạc bộ giữ chỗ hoặc từ chối."
+    },
+    "/research": {
+      "title": "Nghiên cứu",
+      "description": "Câu hỏi nghiên cứu, cơ chế và tài liệu tham khảo của dự án."
+    },
+    "/faq": {
+      "title": "Hỏi đáp",
+      "description": "Những câu hỏi thường gặp của học sinh, phụ huynh và nhà trường."
+    },
+    "/privacy": {
+      "title": "Quyền riêng tư (bản nháp)",
+      "description": "Dữ liệu nào được lưu, ở đâu, giữ bao lâu. Bản nháp, chưa có hiệu lực."
+    },
+    "/terms": {
+      "title": "Điều khoản (bản nháp)",
+      "description": "Điều khoản sử dụng. Bản nháp, chưa có hiệu lực."
+    },
+    "/contact": {
+      "title": "Liên hệ",
+      "description": "Cách liên hệ với nhóm dự án."
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Địa chỉ này không có trang nào. Hãy quay về trang chủ.",
+    "home": "Về trang chủ"
+  }
 }

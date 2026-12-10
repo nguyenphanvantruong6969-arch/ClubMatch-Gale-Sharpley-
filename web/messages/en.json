@@ -1,8 +1,69 @@
 {
-  "home": {
-    "title": "ClubMatch",
-    "subtitle": "Product name to be decided",
-    "building": "Under construction"
+  "brand": {
+    "name": "ClubMatch"
   },
-  "lang": { "label": "Language", "vi": "Tiếng Việt", "en": "English" }
+  "a11y": {
+    "skip": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main sections",
+    "menu": "Menu",
+    "/how-it-works": "How it works",
+    "/demo": "Try the demo",
+    "/research": "Research",
+    "/faq": "FAQ"
+  },
+  "lang": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "footer": {
+    "label": "Footer links",
+    "project": "A student research project.",
+    "links": {
+      "/privacy": "Privacy",
+      "/terms": "Terms",
+      "/contact": "Contact"
+    }
+  },
+  "meta": {
+    "/": {
+      "title": "ClubMatch: every result has a reason",
+      "description": "Fair school club allocation with a public lottery, so everyone can read why they got their club."
+    },
+    "/how-it-works": {
+      "title": "How it works",
+      "description": "From registration to a result with a reason: four steps to a fair club allocation."
+    },
+    "/demo": {
+      "title": "Try the algorithm",
+      "description": "Watch students propose, clubs hold or reject, one step at a time."
+    },
+    "/research": {
+      "title": "Research",
+      "description": "The research question, the mechanism and the references of the project."
+    },
+    "/faq": {
+      "title": "FAQ",
+      "description": "Common questions from students, parents and schools."
+    },
+    "/privacy": {
+      "title": "Privacy (draft)",
+      "description": "What data is kept, where and for how long. A draft, not yet in force."
+    },
+    "/terms": {
+      "title": "Terms (draft)",
+      "description": "Terms of use. A draft, not yet in force."
+    },
+    "/contact": {
+      "title": "Contact",
+      "description": "How to reach the project team."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address. Try going back to the home page.",
+    "home": "Back to home"
+  }
 }
