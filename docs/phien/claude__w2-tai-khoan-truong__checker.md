@@ -45,3 +45,12 @@ before. Simplest: `joined_at` is set (by a trigger, not client-writable) only wh
 (`invited -> active`, or PA approval), and the admin may set `left -> active` only when `old.joined_at is not null`;
 admin may also not set `invited -> left -> ...` as a path (covered by the same rule). Add matrix cases for the
 chain `invited -> left -> active` and `invited -> left -> pending` (O1 admin vs O2 student).
+
+## L1 round 3 (9c2bb3a..a130314): PASS
+
+Matrix 287 passed. Re-ran all attacks: `invited -> left -> active`, `invited -> left -> pending`, `invited -> pending`,
+admin writing `joined_at`/`left_at` on insert or update, insert `left`/`invited` with `joined_at`, forged
+`guardian_link`, forged parent consent, self-promotion/self-approval by a pending admin, member re-activating
+themself after leaving: all rejected. Admin O1 still cannot read an O2 student's profile after every chain.
+Remaining legal paths are intentional: owner `invited -> active`; admin `pending -> active`; admin `left -> active`
+only when the member really joined (`joined_at` set by trigger). No other `status`/`joined_at` path found.
