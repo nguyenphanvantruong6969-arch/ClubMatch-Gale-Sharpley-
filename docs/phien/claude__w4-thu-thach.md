@@ -1,0 +1,85 @@
+# Branch handoff: claude/w4-thu-thach
+
+Status: PLANNED 2026-12-10 (Opus). Not started. Base: `claude/w3-hoc-ky-dang-ky` @ `41b9b74` (W3-L2 PASS).
+
+## Feature / goal
+W4 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (challenge part), §7.5, §10: timed entry challenges for
+SELECTIVE clubs, per `docs/ke_hoach/FA_DAA_VISION.md` §7 (design, anti-rush, anti-cheat, grading, item analysis).
+Teachers author, students take on their phones with server-side timing, answers auto- or hand-graded (MEDIA by two
+blind graders), `final_score` 0–10 flows into W3's Sổ nhập export as the club's score column. Outcome: Google
+Forms is no longer needed. Allocation itself stays in the kiosk (W5). No kiosk code change.
+
+## Plan (written by Opus; ticked by Sonnet). Size L: lead + coder + checker every lot.
+
+### L1 — schema, RLS, server-side timing (security core)
+- [ ] Migration `<ts>_w4_thu_thach.sql` (timestamp after W3's): `challenge, question, question_key, attempt,
+      answer, score, grader_assignment` per KIEN_TRUC §5, with: answer keys in `question_key` (NO policy for
+      `authenticated`/`anon`: service role only); `question.difficulty` (easy/medium/hard) and `bank_group`;
+      `attempt.question_order uuid[]`, `per_question_started_at jsonb`, `fast_ratio`, `retake_offered`, `flags`.
+- [ ] Functions (SECURITY DEFINER, pinned search_path): `bat_dau_thu_thach(challenge)` = only students who listed
+      the club, inside the window, one attempt (or retake when `retake_offered`); draws the student's question set
+      from the bank with the same difficulty mix (FA §7.3), shuffles questions and options, stores `deadline_at`
+      server-side. `luu_cau(attempt, question, response)` = before deadline + per-question limit (default 60 s),
+      stamps time; `nop_bai(attempt)` = rejects after deadline + 30 s grace. Clock pauses are NOT trusted from the
+      client: the server only records reconnect gaps as `flags`.
+- [ ] RLS matrix (extend W2/W3): student sees only own attempts and only questions of an attempt in progress (no
+      key, no other bank items); teacher sees own clubs' challenges and attempts, never `question_key` via the
+      browser (grading reads keys inside server functions); cross-org denied; parent sees nothing of challenges.
+
+### L2 — teacher authoring (`/t/[org]/thu-thach`)
+- [ ] Builder: kinds QUIZ (MCQ + numeric answer, FA §7.1: 10–15 items, 8–12 min) and MEDIA (video ≤ 30 s or photo);
+      bank by difficulty, target mix (e.g. 4/4/2), pass mark 0–10, window, per-question limit, `first_session_check`
+      flag; authoring tips from FA §7.3 ("hỏi cách hiểu, không hỏi ghi nhớ"); preview as a student (no attempt row).
+- [ ] Validation: bank large enough for the mix; numeric answers with tolerance; MCQ exactly one key.
+- [ ] Import/export of a question bank as JSON (backup, reuse next term).
+
+### L3 — student taking (`/s/[org]/thu-thach/[id]`), mobile-first
+- [ ] Start screen: rules, "Điểm bài này quyết định thứ tự xét của em vào CLB." (FA §7.1), first-session notice if
+      flagged; one question per screen; timer shows server deadline (no countdown theatrics, DESIGN.md calm);
+      saves after each answer; reconnect resumes; submit + confirmation.
+- [ ] Anti-rush: answer faster than the threshold (static admin value for the first term, else 10 % of the item's
+      median) shows "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi."; `fast_ratio > 0.3` → one retake offered (FA §7.2).
+- [ ] Flags only, never auto-disqualify: tab hidden (`visibilitychange` count), too-fast, reconnect gaps.
+- [ ] MEDIA: capture/upload on the phone (`<input type="file" accept="video/*,image/*" capture>`), size/duration
+      checked server-side, private Storage bucket `challenge-media`, RLS by attempt owner + assigned graders.
+- [ ] Answer keys never reach the browser: test that the student bundle and every response body lack them.
+
+### L4 — grading, item analysis, scores into the Sổ nhập
+- [ ] Auto-grade MCQ/numeric on submit (server). MEDIA: two independent blind graders (names hidden), mean rounded
+      to integer; grader gap > 1.5 on average → warning (FA §7.5). `final_score` integer 0–10; below pass mark →
+      `BELOW_PASS`; no attempt → `NOT_ATTEMPTED` (FA §7.4).
+- [ ] Item analysis before allocation: % correct, discrimination (top third − bottom third); discrimination < 0 →
+      flagged; admin voids an item → regrade everyone (audit-logged); report items > 90 % or < 20 % correct.
+- [ ] Score CSV import as fallback (`student_code, club, score`), preview then one transaction.
+- [ ] Scores into W3's Sổ nhập export: the club's "Điểm k" column (kiosk format unchanged, invariant 7); parity test
+      `tests/test_w4_diem_so_nhap.py`: web scores → export → kiosk import → `run_pipeline` gives the same
+      `match_results` as the kiosk fed the same scores directly (3 seeds); BELOW_PASS/NOT_ATTEMPTED mapped the way
+      the kiosk expects (find it in `so_nhap.py` by name, do not invent a code).
+- [ ] CHANGELOG, TIEN_DO, registry W4 state, Vietnamese summary.
+
+## Acceptance
+RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-side); parity test green;
+`web.yml` + `tests.yml` green; checker PASS every lot; lead does one full take on a 360 px phone + one MEDIA grading.
+
+## Decisions and gotchas
+- No new libraries (W0 + W2 set). Timer and capture with platform APIs only.
+- Score feeds Tier-1 priority in the kiosk (−score then STB). Invariant 2: priority may read the score, never rank
+  or a previous run; nothing in W4 writes rank-derived data into `score`.
+- Academic integrity: FA §7.4's simulation percentages are simulated; never show them to students as facts.
+- Parallel branches: W3 L3/L4 still in progress. Before every lot:
+  `git fetch origin claude/w3-hoc-ky-dang-ky && git merge --no-edit FETCH_HEAD` (W3 already carries W1/W2 merges);
+  keep both key sets in `messages/*.json`; W4 migration timestamp must sort after every W3 migration.
+- Storage, live media capture and real grading need the Supabase TEST project (Needs Truong); everything else
+  is tested on local Postgres 16 like W2/W3.
+
+## Needs Truong
+- [ ] Supabase `clubmatch-test` (shared with W2/W3) for live media upload checks.
+- [ ] Static "too fast" threshold for the first term (default proposed: 3 seconds per item).
+
+## Current state
+- Plan + protocol written. Nothing coded.
+
+## Session log (append only)
+| Date | Model | What was done | Notes |
+|---|---|---|---|
+| 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W3 @ 41b9b74 |
