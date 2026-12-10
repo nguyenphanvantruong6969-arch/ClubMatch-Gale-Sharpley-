@@ -1,6 +1,6 @@
 # Branch handoff: claude/w4-thu-thach
 
-Status: PLANNED 2026-12-10 (Opus). Not started. Base: `claude/w3-hoc-ky-dang-ky` @ `41b9b74` (W3-L2 PASS).
+Status: IN PROGRESS 2026-12-10 (lead running; coder + checker being created). L1–L4 not started. Base: `claude/w3-hoc-ky-dang-ky` @ `41b9b74` (W3-L2 PASS).
 
 ## Feature / goal
 W4 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (challenge part), §7.5, §10: timed entry challenges for
@@ -71,6 +71,13 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
   keep both key sets in `messages/*.json`; W4 migration timestamp must sort after every W3 migration.
 - Storage, live media capture and real grading need the Supabase TEST project (Needs Truong); everything else
   is tested on local Postgres 16 like W2/W3.
+
+## Sessions
+| Role | Model | Session id | Notes |
+|---|---|---|---|
+| lead | Sonnet | session_01VfPzNtz2M9CRn9A8V4mHQq | this session |
+| coder | Sonnet | (pending) | |
+| checker | Sonnet | (pending) | |
 
 ## Needs Truong
 - [ ] Supabase `clubmatch-test` (shared with W2/W3) for live media upload checks.
