@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-10 — UX7: đánh bóng giao diện (chữ trung tính, bớt chữ giải thích, chuyển động nhẹ, một điểm nhìn mỗi màn đầu)
+
+- Chữ: cổng đăng ký (`js/dang_ky_gv_hs.js`, `dang_ky_nen.js`, `dang_ky_quan_tri.js`, `dang_ky_quan_tri_2.js`) không còn gọi học sinh là «em»/«bạn»: «Đúng là em chứ?» → «Xác nhận học sinh» (nút «Đúng học sinh này» / «Không phải học sinh này»), «nhận mọi em» → «nhận mọi học sinh», «N em đã gửi» → «N học sinh đã gửi», v.v. Chuỗi backend (`fa_ly_do.py`, `giai_trinh.py`: «Em chưa…») chưa đổi vì ngoài phạm vi giao diện.
+- Bớt chữ: câu chọn nguyện vọng, huy chương, bài thi, gửi/sửa lại (bỏ câu lặp «giới hạn tính riêng từng buổi», «Em bấm tiếp»); `i18n.js` rút `danger_zone_desc`, `fallback_step3_hint`, `dk_loi_dan`, `hc_nhac_da_chinh` (vi + en).
+- Chuyển động (`style.css`, khối «UX7», chỉ transform/opacity, 200 ms, trong `prefers-reduced-motion: no-preference`): khối trong thẻ vừa mở và thẻ vai trò hiện lần lượt; nút vàng nhấc 1 px khi rê chuột.
+- Điểm nhìn: sổ trống thì ô thả tệp to hơn, nền vàng nhạt, thanh «Việc tiếp theo» lùi về màu giấy; cổng đăng ký: thẻ vai trò đang mở có viền vàng (`dk-cua-mo`), nút «+ Thêm» đậm hơn.
+- Tests: `tests/test_giao_dien_ux7.py` (mới, 6); cập nhật chữ trong 10 tệp `test_giao_dien_*`/`test_dk4_*` và `tests/test_ws_nhan.py` (`SUA_CO_Y` cho `danger_zone_desc`). Không đổi backend, thuật toán, schema, CSV.
+
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
 - CI run 46114453369 đỏ ở `tests/test_a13_13_kiem_nhan.py::test_F1_script_do_tat_wharton_ro_rang` (Windows 7/9 và Linux 3/6, 1 test, 711+839 test còn lại xanh): `bo_demo_hackathon/tao_bo_demo.py`, `tao_excel_dang_ky.py` dựa vào mặc định.
