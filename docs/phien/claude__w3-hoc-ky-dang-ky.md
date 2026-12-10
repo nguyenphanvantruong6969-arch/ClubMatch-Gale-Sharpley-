@@ -72,8 +72,8 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | Role | Session id | State |
 |---|---|---|
 | lead | session_01YVAytzZQxB6pf7KojBBW1T | running |
-| coder | (pending) | - |
-| checker | (pending) | - |
+| coder | session_01YVAytzdDuNZyBzuFmSGeyV | created, set up |
+| checker | session_01YVAytyUbD63dDh1SNqZqj7 | created, waiting |
 
 ## Needs Truong
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
