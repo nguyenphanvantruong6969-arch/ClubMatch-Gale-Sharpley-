@@ -1,6 +1,6 @@
 # Branch handoff: claude/w0-web-khung
 
-Status: IN PROGRESS (coder, Sonnet). L1 done 2026-12-10.
+Status: IN PROGRESS (coder, Sonnet). L1, L2 done 2026-12-10.
 
 ## Feature / goal
 W0 of the web ecosystem (`docs/ke_hoach/web/KIEN_TRUC_WEB.md` §10): a `web/` Next.js skeleton with CI and a
@@ -22,18 +22,18 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
       coverage `omit` + ruff `extend-exclude` for `web/node_modules`, `web/api/_dong_co` (generated copy).
 
 ### L2 — engine spike, local (MILESTONE 1)
-- [ ] `web/scripts/dong_goi_dong_co.py`: copies the engine's runtime modules from the repo root into
+- [x] `web/scripts/dong_goi_dong_co.py`: copies the engine's runtime modules from the repo root into
       `web/api/_dong_co/`. Module list is FOUND by import tracing from `api.py` (modulefinder or AST walk of
       local imports), not hand-typed; excludes `main.py`, `browser_host.py`, pywebview. Idempotent.
-- [ ] `web/api/engine/run.py`: Vercel Python handler (`BaseHTTPRequestHandler` class named `handler`). Body
+- [x] `web/api/engine/run.py`: Vercel Python handler (`BaseHTTPRequestHandler` class named `handler`). Body
       `{dataset, seed}`; `dataset` ∈ a fixed whitelist of bundled sample Sổ nhập files (no uploads in W0).
       Builds a workspace under `/tmp` the SAME way the kiosk test harness does (`kiem_nhanh.py::_CHAY_BO`),
       calls `run_pipeline(seed)`, returns `{ok, data:{rows, sha256 of match_results rows + STB numbers,
       seconds_import, seconds_solve}, errors:[{code, params}]}` (invariant 6). Logic in a plain function
       `chay(dataset, seed)` so tests call it without HTTP.
-- [ ] `tests/test_w0_dong_co_web.py`: after packaging, `chay()` vs kiosk `_chay_bo` on 3 datasets × 5 seeds →
+- [x] `tests/test_w0_dong_co_web.py`: after packaging, `chay()` vs kiosk `_chay_bo` on 3 datasets × 5 seeds →
       identical rows and STB (invariant 1, 3); unknown dataset → `ok:false`; `run_history` gains one row per run.
-- [ ] `web/scripts/do_spike.py`: local numbers — time for 120 / 800 HS (`SO_NHAP_DQT_800HS_HOP_LE.xlsx`),
+- [x] `web/scripts/do_spike.py`: local numbers — time for 120 / 800 HS (`SO_NHAP_DQT_800HS_HOP_LE.xlsx`),
       size of `_dong_co/` + needed site-packages (openpyxl; reportlab only if imported by the run path).
 
 ### L3 — Vercel deployment config + deployed measurement
@@ -60,8 +60,8 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
 memo states A or D with measured seconds and MB (local always; deployed if Truong deployed).
 
 ## Current state (overwrite each handoff)
-- Done so far: plan + protocol; L1 (`web/` skeleton + `web.yml`, local lint/typecheck/test/build green).
-- In progress: L2 (engine spike). Tests: web/tests/i18n.test.ts. Open problems: see Needs Truong.
+- Done so far: L1 (`web/` skeleton + `web.yml`), L2 (packager, `run.py`, `do_spike.py`, 25 tests green; local 800 HS = 0.69 s).
+- In progress: L3 (vercel.json, requirements, account guide). Open problems: see Needs Truong.
 
 ## Decisions and gotchas (keep short)
 - Engine = existing Python code, NOT a TypeScript port (KIEN_TRUC_WEB §6.1 option A). The TS demo is W1.
