@@ -65,5 +65,254 @@
     "title": "Page not found",
     "body": "There is no page at this address. Try going back to the home page.",
     "home": "Back to home"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Club allocation for schools",
+      "title": "Every result has a reason.",
+      "lede": "Students rank clubs honestly. The school allocates places fairly with a public lottery, and everyone can read why they landed in their club.",
+      "ctaDemo": "Try the algorithm",
+      "ctaHow": "See how it works",
+      "figure": "Illustration: one student proposes to three clubs. One club holds the place, two clubs reject.",
+      "student": "Student",
+      "clubA": "Robotics",
+      "clubB": "Drama",
+      "clubC": "Chess"
+    },
+    "school": {
+      "eyebrow": "For schools",
+      "title": "One place for the whole term, instead of paper lists and loose spreadsheets.",
+      "body": "Teachers describe their clubs and seats, students register, the school runs the allocation once and publishes it. The offline Windows edition still works when there is no network.",
+      "points": {
+        "p1": {
+          "term": "Clear capacities",
+          "text": "Every club has seats, a type (free, limited, selective) and a person in charge."
+        },
+        "p2": {
+          "term": "Results you can explain",
+          "text": "Each student gets one sentence of reason. The school answers parents with that same sentence."
+        },
+        "p3": {
+          "term": "Re-runs give the same result",
+          "text": "The same data and the same lottery numbers always give the same allocation."
+        }
+      }
+    },
+    "family": {
+      "eyebrow": "For students and parents",
+      "title": "Rank in the order you really like. The algorithm does the rest.",
+      "body": "With this method, reporting your true order is the best strategy for every student. You do not need to guess which club will be less popular. When the result arrives you see the reason and, if the lottery decided, your lottery number.",
+      "sampleNote": "Example with sample data"
+    },
+    "judge": {
+      "eyebrow": "For judges",
+      "title": "Three things you can check yourself.",
+      "rows": {
+        "r1": {
+          "name": "Mechanism",
+          "text": "Student-proposing deferred acceptance by Gale and Shapley, with soft reserves and one public lottery.",
+          "link": "Read the research page"
+        },
+        "r2": {
+          "name": "Step by step",
+          "text": "Watch students propose, clubs hold or reject, then compare the final allocation.",
+          "link": "Try the demo"
+        },
+        "r3": {
+          "name": "Matches the real software",
+          "text": "The web demo gives results identical to the software engine on three sample scenarios.",
+          "link": "See the FAQ"
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Four steps",
+      "title": "From registration to result",
+      "items": {
+        "s1": {
+          "name": "Register",
+          "text": "Students pick clubs and rank them in the order they like."
+        },
+        "s2": {
+          "name": "Challenge",
+          "text": "Selective clubs have a short test. Scores decide who gets priority."
+        },
+        "s3": {
+          "name": "Allocate",
+          "text": "The algorithm runs once, using a lottery order that was published first."
+        },
+        "s4": {
+          "name": "Result",
+          "text": "Each student sees their club and the reason."
+        }
+      }
+    },
+    "cta": {
+      "title": "Want to see the algorithm at work?",
+      "body": "Step through three small scenarios. No sign-in needed.",
+      "button": "Try the algorithm"
+    }
+  },
+  "sample": {
+    "label": "Sample data, not a real student",
+    "club": "Chess Club",
+    "chip": "Placed · choice 2",
+    "reason": "Robotics filled up with students who scored higher on the challenge. Chess is the next club on your list with a free seat, and you keep that seat.",
+    "stubLabel": "Lottery number",
+    "stubNumber": "0427",
+    "stubNote": "This number sets the order when other students have the same standing."
+  },
+  "how": {
+    "lede": "Four steps. Each has a person who does it and something you can check afterwards.",
+    "steps": {
+      "s1": {
+        "name": "Register choices",
+        "body": "Students pick the clubs they want and rank them from most liked. Clubs come in three types: free (anyone can join), limited (a fixed number of seats) and selective (seats and an entry test). Each day a student has three medals, gold, silver and bronze, to show which clubs matter most; each club receives at most one medal."
+      },
+      "s2": {
+        "name": "Challenge",
+        "body": "Only selective clubs have a short test. The club sets a pass mark. A student below the pass mark is not considered for that club; among those who pass, a higher score has priority."
+      },
+      "s3": {
+        "name": "Allocate",
+        "body": "Each student proposes to the first club on their list. A club tentatively holds its highest-priority proposers up to its seats and rejects the rest. A rejected student proposes to the next club. When nobody is rejected any more, the allocation is final. When several students stand equal, a lottery order published in advance breaks the tie, and it does not change after it is locked."
+      },
+      "s4": {
+        "name": "Result and reason",
+        "body": "The student sees the club they were placed in, which choice it was, and one sentence of reason. If the lottery decided, they see their lottery number. A student who did not register, or who was rejected everywhere, is placed in a free club that still has seats."
+      }
+    },
+    "exampleTitle": "This is what a result looks like",
+    "exampleBody": "This is sample data to show the layout. The reason is always one short sentence, and the lottery number appears only when the draw itself decided.",
+    "ctaDemo": "Watch each step in the demo"
+  },
+  "faq": {
+    "lede": "Short answers to what students, parents and schools often ask.",
+    "items": [
+      {
+        "q": "Do I lose out if I rank in the order I really like?",
+        "a": "No. This method has the students propose first (Gale and Shapley, 1962). When the clubs' priority rules are fixed, reporting your true order is the best strategy for a student, so there is no need to work out which club fewer people will pick."
+      },
+      {
+        "q": "How does the lottery work?",
+        "a": "Each student gets one lottery number for the whole run. It is used only when students stand equal. The order is locked after the first run and the same seed always gives the same numbers. A late student is inserted at random without changing the relative order of students already in."
+      },
+      {
+        "q": "What are medals?",
+        "a": "Each day a student has three medals, gold, silver and bronze. They say which clubs matter more to you when students need to be told apart. Each club receives at most one medal."
+      },
+      {
+        "q": "What are the three club types?",
+        "a": "Free: unlimited, anyone who picks it gets in. Limited: a fixed number of seats, priority by medal and then the lottery. Selective: seats and an entry test, priority by test score first."
+      },
+      {
+        "q": "What if I do not register in time?",
+        "a": "A student with no valid registration is placed in the free club with the fewest members that day, ties broken by lottery order. The student and the homeroom teacher are both told."
+      },
+      {
+        "q": "What if I am rejected by every choice?",
+        "a": "That cannot happen if the list contains a free club. If it does not, the student is placed in a free club with seats left and invited to a later round."
+      },
+      {
+        "q": "Is the demo the real engine?",
+        "a": "No. The demo is a small version for watching each step. It has no reserved seats or medals and does not produce real results. The project checked that the demo gives results identical to the software engine on three sample scenarios."
+      },
+      {
+        "q": "Are the numbers on this site from a real survey?",
+        "a": "No. All test numbers in the project are simulated data. This site publishes no real survey or statistics yet."
+      },
+      {
+        "q": "Where is my data stored?",
+        "a": "This introduction site stores no student data. When the version with accounts launches, the data is planned to live in Singapore and only necessary information will be collected. Details are in the privacy draft, which is waiting for legal advice."
+      },
+      {
+        "q": "Who can see my result?",
+        "a": "Planned: a student sees their own, a parent sees their child's (read only), a club teacher sees the club they run, and the school admin sees the whole school."
+      },
+      {
+        "q": "What if I think a result is wrong?",
+        "a": "The design lets a student file a complaint and the school reviews it under the published rules. Every run is recorded and repeatable, so the school can check each step."
+      },
+      {
+        "q": "Why is it called Gale–Shapley?",
+        "a": "After the mathematicians David Gale and Lloyd Shapley, who published the algorithm in 1962. Lloyd Shapley and Alvin Roth received the 2012 Nobel Prize in Economics for work on stable matching."
+      },
+      {
+        "q": "Does it work without a network?",
+        "a": "Yes. The Windows software runs offline for one school and is the cross-check for the web version."
+      }
+    ]
+  },
+  "draft": {
+    "banner": "Draft, not in force, waiting for legal advice.",
+    "updated": "Last updated: 10 December 2026"
+  },
+  "privacy": {
+    "lede": "What data is kept, where, who can see it and for how long.",
+    "sections": [
+      {
+        "title": "This introduction site",
+        "body": "This site has no accounts and stores no student information. There are no ads and no third-party trackers."
+      },
+      {
+        "title": "What is planned once accounts exist",
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results and lottery numbers. No phone numbers and no full date of birth."
+      },
+      {
+        "title": "Where data lives",
+        "body": "Planned: servers in Singapore, the closest region to Vietnam. Storing data outside Vietnam needs the school's consent under personal data protection rules. This point is not settled."
+      },
+      {
+        "title": "Who can see it",
+        "body": "A student sees their own data. A parent sees, but cannot edit, the linked child's data. A club teacher sees the club they run. The school admin sees their own school's data."
+      },
+      {
+        "title": "Students are minors",
+        "body": "The school's consent and a parent's consent are needed before processing a student's data. Only the minimum needed to allocate clubs is collected."
+      },
+      {
+        "title": "Deleting data",
+        "body": "A student, parent or school can ask for data to be deleted. The log of allocation runs is kept without names so that results can still be checked."
+      },
+      {
+        "title": "Backups",
+        "body": "Backups are encrypted and kept for at most 90 days."
+      }
+    ]
+  },
+  "terms": {
+    "lede": "The conditions for using this site and, later, the club allocation service.",
+    "sections": [
+      {
+        "title": "Purpose",
+        "body": "This is a student science research project. The site introduces how clubs are allocated and lets you try an illustrative demo."
+      },
+      {
+        "title": "The demo is for illustration only",
+        "body": "The demo is not the real engine and produces no allocation that counts for any school."
+      },
+      {
+        "title": "Simulated numbers",
+        "body": "All test numbers stated are simulated data. They are not a survey or the results of a real school."
+      },
+      {
+        "title": "Once accounts exist",
+        "body": "Each school owns its own data. Results follow the rules the school publishes before registration opens."
+      },
+      {
+        "title": "No warranty",
+        "body": "The site and the software are provided as they are, during a trial period. Content may change."
+      },
+      {
+        "title": "Changes to these terms",
+        "body": "This draft will be replaced by a final version after legal advice."
+      }
+    ]
+  },
+  "contact": {
+    "lede": "The project team answers by email.",
+    "emailLabel": "Email",
+    "email": "To be announced when the official site opens.",
+    "note": "Please do not send students' personal information by email."
   }
 }

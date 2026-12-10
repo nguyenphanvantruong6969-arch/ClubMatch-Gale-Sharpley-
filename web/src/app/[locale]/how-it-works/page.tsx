@@ -1,7 +1,11 @@
-import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import ResultBlock from "@/components/ResultBlock";
+import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
+
+const STEPS = ["s1", "s2", "s3", "s4"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -11,10 +15,39 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
-  const t = useTranslations("meta");
+  const t = useTranslations("how");
+  const m = useTranslations("meta");
   return (
     <div className="wrap page">
-      <h1>{t("/how-it-works.title")}</h1>
+      <div className="page-head">
+        <h1>{m("/how-it-works.title")}</h1>
+        <p className="lede">{t("lede")}</p>
+      </div>
+      <ol className="flow">
+        {STEPS.map((s, i) => (
+          <li key={s} className="flow-step">
+            <span className="flow-num num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h2>{t(`steps.${s}.name`)}</h2>
+              <p>{t(`steps.${s}.body`)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section className="section example">
+        <div>
+          <h2>{t("exampleTitle")}</h2>
+          <p>{t("exampleBody")}</p>
+          <p>
+            <Link href="/demo" className="btn btn-primary">
+              {t("ctaDemo")}
+            </Link>
+          </p>
+        </div>
+        <ResultBlock />
+      </section>
     </div>
   );
 }

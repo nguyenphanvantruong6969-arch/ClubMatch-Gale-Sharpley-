@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-10 — W1-L2 (web): trang chủ, cách hoạt động, hỏi đáp, riêng tư và điều khoản (bản nháp), liên hệ, sitemap
+
+- Trang chủ (hero đất nung, đường đề nghị vẽ một lần, ba khối khác bố cục cho trường / học sinh-phụ huynh / giám khảo, bốn bước, lời kêu gọi), Cách hoạt động (kèm khối Kết quả mẫu có nhãn dữ liệu mẫu), Hỏi đáp 13 câu (`<details>`), Quyền riêng tư và Điều khoản có biểu ngữ DRAFT, Liên hệ (email chờ Truong).
+- Metadata từng trang (tiêu đề, mô tả, Open Graph, canonical, hreflang), `sitemap.ts`, `robots.ts`. Kiểm bằng Chromium: 11 URL không cuộn ngang ở 360 px, menu popover mở và tự đóng sau khi chuyển trang.
+
 ## 2026-12-10 — W1-L1 (web): bộ thiết kế, khung trang, định tuyến vi/en
 
 - Token «The Open Ledger» chép vào `web/src/app/tokens.css`, ánh xạ vào Tailwind `@theme` (xoá bảng màu mặc định để không dùng màu thô); Be Vietnam Pro qua `next/font/google` (latin + vietnamese); `text-scale` meta.

@@ -65,5 +65,254 @@
     "title": "Không tìm thấy trang",
     "body": "Địa chỉ này không có trang nào. Hãy quay về trang chủ.",
     "home": "Về trang chủ"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Xếp câu lạc bộ cho trường học",
+      "title": "Mỗi kết quả đều có lý do.",
+      "lede": "Học sinh xếp nguyện vọng thật lòng. Nhà trường xếp chỗ công bằng, bốc thăm công khai, và ai cũng đọc được vì sao mình vào câu lạc bộ đó.",
+      "ctaDemo": "Chạy thử thuật toán",
+      "ctaHow": "Xem cách hoạt động",
+      "figure": "Minh hoạ: một học sinh đề nghị vào ba câu lạc bộ. Một câu lạc bộ giữ chỗ, hai câu lạc bộ từ chối.",
+      "student": "Học sinh",
+      "clubA": "Robot",
+      "clubB": "Sân khấu",
+      "clubC": "Cờ vua"
+    },
+    "school": {
+      "eyebrow": "Dành cho nhà trường",
+      "title": "Một nơi cho cả học kỳ, thay cho danh sách giấy và bảng tính rời.",
+      "body": "Giáo viên mô tả câu lạc bộ và chỗ ngồi, học sinh đăng ký, nhà trường chạy xếp chỗ một lần và công bố. Bản ngoại tuyến cho Windows vẫn dùng được khi không có mạng.",
+      "points": {
+        "p1": {
+          "term": "Chỉ tiêu rõ ràng",
+          "text": "Mỗi câu lạc bộ có số chỗ, loại (tự do, giới hạn, tuyển chọn) và người phụ trách."
+        },
+        "p2": {
+          "term": "Kết quả giải thích được",
+          "text": "Mỗi học sinh nhận một câu lý do. Ban giám hiệu trả lời phụ huynh bằng chính câu đó."
+        },
+        "p3": {
+          "term": "Chạy lại ra đúng kết quả",
+          "text": "Cùng dữ liệu và cùng số bốc thăm luôn cho cùng một bảng xếp."
+        }
+      }
+    },
+    "family": {
+      "eyebrow": "Dành cho học sinh và phụ huynh",
+      "title": "Xếp đúng thứ tự mình thích. Phần còn lại là việc của thuật toán.",
+      "body": "Với cách xếp này, khai thật thứ tự mong muốn là cách tốt nhất cho mỗi bạn. Không cần đoán câu lạc bộ nào ít người đăng ký. Khi có kết quả, bạn thấy lý do và, nếu máy bốc thăm quyết định, thấy cả số bốc thăm của mình.",
+      "sampleNote": "Ví dụ với dữ liệu mẫu"
+    },
+    "judge": {
+      "eyebrow": "Dành cho giám khảo",
+      "title": "Ba điều có thể tự kiểm tra.",
+      "rows": {
+        "r1": {
+          "name": "Cơ chế",
+          "text": "Student-proposing deferred acceptance của Gale và Shapley, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
+          "link": "Đọc trang nghiên cứu"
+        },
+        "r2": {
+          "name": "Từng bước",
+          "text": "Xem học sinh đề nghị, câu lạc bộ giữ hoặc từ chối, rồi đối chiếu bảng xếp cuối cùng.",
+          "link": "Chạy thử"
+        },
+        "r3": {
+          "name": "Khớp với phần mềm thật",
+          "text": "Bản chạy thử trên web cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu.",
+          "link": "Xem hỏi đáp"
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Bốn bước",
+      "title": "Từ đăng ký đến kết quả",
+      "items": {
+        "s1": {
+          "name": "Đăng ký",
+          "text": "Học sinh chọn câu lạc bộ và xếp theo thứ tự thích."
+        },
+        "s2": {
+          "name": "Thử thách",
+          "text": "Câu lạc bộ tuyển chọn có bài thi ngắn. Điểm quyết định ai được ưu tiên."
+        },
+        "s3": {
+          "name": "Xếp chỗ",
+          "text": "Thuật toán chạy một lần, dùng một dãy số bốc thăm đã công bố."
+        },
+        "s4": {
+          "name": "Kết quả",
+          "text": "Mỗi học sinh xem câu lạc bộ của mình và lý do."
+        }
+      }
+    },
+    "cta": {
+      "title": "Muốn thấy thuật toán làm việc?",
+      "body": "Chạy thử từng bước với ba tình huống nhỏ. Không cần đăng nhập.",
+      "button": "Chạy thử thuật toán"
+    }
+  },
+  "sample": {
+    "label": "Dữ liệu mẫu, không phải học sinh thật",
+    "club": "Câu lạc bộ Cờ vua",
+    "chip": "Đã xếp · nguyện vọng 2",
+    "reason": "Robot đã đủ chỗ cho các bạn có điểm thử thách cao hơn. Cờ vua là câu lạc bộ kế tiếp trong danh sách của em còn chỗ, và em được giữ chỗ.",
+    "stubLabel": "Số bốc thăm",
+    "stubNumber": "0427",
+    "stubNote": "Con số này quyết định thứ tự khi các bạn khác có cùng điều kiện."
+  },
+  "how": {
+    "lede": "Bốn bước, mỗi bước có người làm và có thứ để kiểm tra lại.",
+    "steps": {
+      "s1": {
+        "name": "Đăng ký nguyện vọng",
+        "body": "Học sinh chọn các câu lạc bộ mình muốn và xếp theo thứ tự từ thích nhất. Câu lạc bộ có ba loại: tự do (ai cũng vào được), giới hạn (có số chỗ) và tuyển chọn (có số chỗ và bài thi). Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng để nói câu lạc bộ nào quan trọng nhất; mỗi câu lạc bộ nhận tối đa một huy chương."
+      },
+      "s2": {
+        "name": "Thử thách",
+        "body": "Chỉ câu lạc bộ tuyển chọn có bài thi ngắn. Câu lạc bộ đặt điểm đạt. Học sinh dưới điểm đạt không được xét ở câu lạc bộ đó; học sinh đạt thì điểm cao hơn được ưu tiên hơn."
+      },
+      "s3": {
+        "name": "Xếp chỗ",
+        "body": "Học sinh lần lượt đề nghị vào câu lạc bộ đầu tiên trong danh sách. Câu lạc bộ giữ tạm những bạn ưu tiên cao nhất đến hết số chỗ và từ chối phần còn lại. Bạn bị từ chối đề nghị tiếp câu lạc bộ kế. Khi không ai bị từ chối nữa, bảng xếp là cuối cùng. Khi nhiều bạn ngang điều kiện, một dãy số bốc thăm được công bố trước quyết định thứ tự, và dãy này không đổi sau khi khoá."
+      },
+      "s4": {
+        "name": "Kết quả và lý do",
+        "body": "Học sinh xem câu lạc bộ mình được xếp, thứ hạng nguyện vọng đó, và một câu lý do. Nếu máy bốc thăm quyết định, học sinh thấy số bốc thăm của mình. Học sinh không đăng ký hoặc bị từ chối hết sẽ được xếp vào một câu lạc bộ tự do còn chỗ."
+      }
+    },
+    "exampleTitle": "Một kết quả trông như thế này",
+    "exampleBody": "Đây là dữ liệu mẫu để minh hoạ cách trình bày. Lý do luôn là một câu ngắn, và con số bốc thăm chỉ hiện khi chính lần bốc thăm quyết định.",
+    "ctaDemo": "Xem từng bước trong bản chạy thử"
+  },
+  "faq": {
+    "lede": "Câu trả lời ngắn cho những điều học sinh, phụ huynh và nhà trường hay hỏi.",
+    "items": [
+      {
+        "q": "Xếp đúng thứ tự mình thích có bị thiệt không?",
+        "a": "Không. Cách xếp này do học sinh đề nghị trước (Gale và Shapley, 1962). Khi quy tắc ưu tiên của câu lạc bộ đã cố định, khai thật thứ tự mong muốn là cách tốt nhất cho học sinh, nên không cần tính toán xem câu lạc bộ nào ít người chọn."
+      },
+      {
+        "q": "Bốc thăm hoạt động thế nào?",
+        "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một hạt giống luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+      },
+      {
+        "q": "Huy chương là gì?",
+        "a": "Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng. Huy chương nói câu lạc bộ nào quan trọng với mình hơn khi cần phân biệt giữa các bạn ngang nhau. Mỗi câu lạc bộ nhận tối đa một huy chương."
+      },
+      {
+        "q": "Có ba loại câu lạc bộ khác nhau thế nào?",
+        "a": "Tự do: không giới hạn, ai chọn cũng vào được. Giới hạn: có số chỗ, ưu tiên theo huy chương rồi bốc thăm. Tuyển chọn: có số chỗ và bài thi, ưu tiên theo điểm thi trước."
+      },
+      {
+        "q": "Em không đăng ký kịp thì sao?",
+        "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong ngày, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
+      },
+      {
+        "q": "Nếu bị từ chối ở mọi nguyện vọng?",
+        "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
+      },
+      {
+        "q": "Bản chạy thử có phải động cơ thật không?",
+        "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu."
+      },
+      {
+        "q": "Con số trên trang này có phải khảo sát thật không?",
+        "a": "Không. Mọi số liệu kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa công bố khảo sát hay thống kê thật."
+      },
+      {
+        "q": "Dữ liệu của em được lưu ở đâu?",
+        "a": "Trang giới thiệu này không lưu dữ liệu học sinh. Khi bản có tài khoản ra mắt, dự kiến dữ liệu nằm ở Singapore và chỉ thu những thông tin cần thiết. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
+      },
+      {
+        "q": "Ai xem được kết quả của em?",
+        "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
+      },
+      {
+        "q": "Em thấy kết quả sai thì sao?",
+        "a": "Thiết kế cho phép học sinh gửi khiếu nại và nhà trường xem lại theo quy tắc đã công bố. Vì mọi lần chạy đều ghi lại và lặp lại được, nhà trường có thể kiểm tra từng bước."
+      },
+      {
+        "q": "Vì sao gọi là Gale–Shapley?",
+        "a": "Đó là tên hai nhà toán học David Gale và Lloyd Shapley, người công bố thuật toán năm 1962. Lloyd Shapley cùng Alvin Roth nhận giải Nobel Kinh tế năm 2012 cho các nghiên cứu về cách ghép cặp ổn định."
+      },
+      {
+        "q": "Có dùng được khi không có mạng không?",
+        "a": "Có. Phần mềm Windows chạy ngoại tuyến cho một trường và là công cụ đối chiếu với bản web."
+      }
+    ]
+  },
+  "draft": {
+    "banner": "Bản nháp, chưa có hiệu lực, chờ cố vấn pháp lý.",
+    "updated": "Cập nhật lần cuối: 10/12/2026"
+  },
+  "privacy": {
+    "lede": "Dữ liệu nào được lưu, ở đâu, ai xem được và giữ bao lâu.",
+    "sections": [
+      {
+        "title": "Trang giới thiệu này",
+        "body": "Trang này không có tài khoản và không lưu thông tin học sinh. Không có quảng cáo và không có công cụ theo dõi bên thứ ba."
+      },
+      {
+        "title": "Khi có tài khoản, dự kiến thu những gì",
+        "body": "Họ tên, lớp, địa chỉ email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ và số bốc thăm. Không thu số điện thoại và không thu ngày sinh đầy đủ."
+      },
+      {
+        "title": "Dữ liệu nằm ở đâu",
+        "body": "Dự kiến ở máy chủ tại Singapore, vì đó là vùng gần Việt Nam nhất. Việc lưu ngoài Việt Nam cần nhà trường đồng ý theo quy định về bảo vệ dữ liệu cá nhân. Mục này chưa được chốt."
+      },
+      {
+        "title": "Ai xem được",
+        "body": "Học sinh xem phần của mình. Phụ huynh xem, không sửa, phần của con đã liên kết. Giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách. Quản trị nhà trường xem dữ liệu của trường mình."
+      },
+      {
+        "title": "Học sinh là người chưa thành niên",
+        "body": "Cần có sự đồng ý của nhà trường và của phụ huynh trước khi xử lý dữ liệu của học sinh. Chỉ thu mức tối thiểu cần để xếp câu lạc bộ."
+      },
+      {
+        "title": "Xoá dữ liệu",
+        "body": "Học sinh, phụ huynh hoặc nhà trường có thể yêu cầu xoá dữ liệu. Nhật ký các lần chạy xếp chỗ được giữ ở dạng không nêu danh để kết quả vẫn kiểm tra lại được."
+      },
+      {
+        "title": "Sao lưu",
+        "body": "Bản sao lưu được mã hoá và giữ tối đa 90 ngày."
+      }
+    ]
+  },
+  "terms": {
+    "lede": "Điều kiện khi dùng trang và, sau này, dịch vụ xếp câu lạc bộ.",
+    "sections": [
+      {
+        "title": "Mục đích",
+        "body": "Đây là dự án nghiên cứu khoa học của học sinh. Trang này giới thiệu cách xếp câu lạc bộ và cho chạy thử một bản minh hoạ."
+      },
+      {
+        "title": "Bản chạy thử chỉ để minh hoạ",
+        "body": "Bản chạy thử không phải động cơ thật và không tạo ra kết quả xếp chỗ có giá trị với bất kỳ trường nào."
+      },
+      {
+        "title": "Số liệu mô phỏng",
+        "body": "Mọi số liệu kiểm thử được nêu là dữ liệu mô phỏng. Chúng không phải khảo sát hay kết quả của trường thật."
+      },
+      {
+        "title": "Khi có tài khoản",
+        "body": "Mỗi trường là chủ của dữ liệu của mình. Kết quả xếp chỗ theo quy tắc mà nhà trường công bố trước khi mở đăng ký."
+      },
+      {
+        "title": "Không bảo đảm",
+        "body": "Trang và phần mềm được cung cấp như hiện có, trong giai đoạn thử nghiệm. Nội dung có thể thay đổi."
+      },
+      {
+        "title": "Thay đổi điều khoản",
+        "body": "Bản nháp này sẽ được thay bằng bản chính thức sau khi có tư vấn pháp lý."
+      }
+    ]
+  },
+  "contact": {
+    "lede": "Nhóm dự án trả lời qua email.",
+    "emailLabel": "Email",
+    "email": "Đang cập nhật, sẽ công bố khi trang chính thức mở.",
+    "note": "Vui lòng không gửi thông tin cá nhân của học sinh qua email."
   }
 }
