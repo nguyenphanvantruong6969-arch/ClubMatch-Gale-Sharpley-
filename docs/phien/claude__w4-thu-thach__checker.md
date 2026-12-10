@@ -130,3 +130,20 @@ Nits (no FIX needed):
 - A retake that is started and abandoned is auto-closed and its (lower) score replaces attempt 1's score; FA §7.2 says "no retake -> keep attempt 1". Decide whether starting but abandoning should keep the better score.
 - MEDIA with only one grader score, or fewer than two staff, leaves the student without a score, and the export silently treats it as not attempted; a warning in the export summary would help.
 - `chotQuaHan` writes inside a page render (a GET with side effects); acceptable, but see FIX-2 for a better place.
+
+## L4 re-check (6cf820e..a471a6f): FIX 1
+
+Ran myself on a clean `git archive` of a471a6f: RLS/W4 set (`test_w2_rls, test_w3_rls, test_w3_l4, test_w4_rls, test_w4_l3, test_w4_l4, test_w4_diem_so_nhap`) = 1020 passed; web `npm test` 395 passed, lint and tsc clean.
+
+Original FIX-2 (abandoned attempts): RESOLVED. `docNguonXuat` now awaits `chot_qua_han_hoc_ky` before any score read; the RPC is term-admin only, loops only over challenges where `w4_con_cham_duoc` (OPEN..DEMAND_REVIEW), so after ALLOCATED it settles 0 and writes nothing; the manager RPC `chot_qua_han` has the same gate. Tests `test_chot_hoc_ky_cham_luot_bo_do_cua_admin` (expired unsubmitted attempt with 4 saved answers exported as 8|auto) and `..._quyen_va_giai_doan` (c1, s1, p1, a2, o1 refused; no score after ALLOCATED) pass.
+
+Original FIX-1 (MEDIA blind): mostly resolved. Scratch probe on a MEDIA challenge with two submitted attempts and no grading yet (`set local role authenticated`):
+- assigned grader g2: `attempt` 0 rows, `answer` 0 MEDIA rows, `score` 0, `bang_diem_thu_thach` has `student_code`/`membership_id` null and `full_name` '' (shuffled order);
+- non-grader teacher c1 (staff of the same club): same blind view (the 45 `answer` rows he sees are the QUIZ club he manages; QUIZ unchanged);
+- admin a1: sees both attempts, answers, codes and names from the start; students still read their own attempt. `media_read_ok` for storage objects is unchanged (own student, ASSIGNED grader via `attempt_grader`, term admin) and the object path holds only the attempt id, so listing/signing exposes no name.
+
+### FIX-1 (important): a grader can trigger "grading complete" early with `nhap_diem_csv` and unblind everything
+`w4_cham_xong` is true once every submitted MEDIA attempt has ANY `score` row, and `nhap_diem_csv` lets any club staff (`challenge_manage`) write `source = 'import'` scores for their own club. Probe: as g2 (assigned grader, nothing graded), call
+`nhap_diem_csv(<term>, '[{"student_code":"S001","club":"SX","score":"5"},{"student_code":"S002","club":"SX","score":"5"}]', true)` -> `ok`, 2 rows committed; immediately afterwards g2 reads
+`attempt` (2 rows with `membership_id`), `answer` (2 clip paths) and `bang_diem_thu_thach` with `student_code`, `full_name`, `membership_id` for each, so every clip is mapped to a name. The same call is also a per-code oracle (`ma_hoc_sinh_khong_ton_tai` vs `ok`) and overwrites the real grading with unremovable `import` scores (graders cannot override `import`).
+Suggested fix: make `nhap_diem_csv` refuse MEDIA challenges for non-admin callers (staff may import only for QUIZ, admin for both), and/or compute `w4_cham_xong` from graded scores only (`source in ('manual','auto')` with both graders scored, or no `import` rows), plus a test: assigned grader imports CSV for a MEDIA club before grading, then asserts `attempt`/`answer`/`bang_diem_thu_thach` stay blind and the import is refused.
