@@ -27,7 +27,11 @@ cut over-explanation, subtle motion, one focal point per first screen. UI only; 
 - style.css "UX7" block: 200 ms stagger (opacity + 4 px), primary-button hover lift; all in no-preference, none under reduce.
 - Admin empty state: drop zone bigger, gold-soft; "Việc tiếp theo" bar demoted. Registration: open role card highlighted; "+ Thêm" bolder.
 
+## Follow-up (approved by Truong)
+- Python student-facing strings neutralised (fa_ly_do, giai_trinh, phieu_giai_trinh, muc_tieu, phuong_an_xep, so_nhap help): "Em ..." -> "Học sinh ...", "các bạn" -> "học sinh (khác)"; text only.
+- Spec T4M_DAC_TA_SUA_APP.md §12 + test_fa_m5_bo_dung aligned; CLAUDE_CHI_TIET test-file count 466.
+- "Việc tiếp theo" bar hidden in state nap_so (js/17); test_giao_dien_ux1_tiep_theo asserts single cue.
+
 ## Not done / remains
-- Backend student-facing strings still say "Em chưa…" (fa_ly_do.py, giai_trinh.py, phieu PDF/HTML, tests test_gt4/test_ux1b_l7): Python, out of scope; needs Truong's OK (invariant: pure wording).
-- docs/ke_hoach spec (muc 12) still quotes "Xếp đúng thứ tự em thích" (test_fa_m5_bo_dung reads it).
-- Admin-side JS comments still contain "em" (not visible).
+- Historical docs still quote old UI text: docs/fable/06b, docs/ke_hoach/FA_DAA_VISION.md, docs/phien/DK1_BAN_MAU_V7/V8.html.
+- Admin-side JS/Python comments and docstrings still contain "em" (not visible).
