@@ -1,0 +1,31 @@
+# W2 checker verdicts
+
+## L1 (5d69de9..ea1b7d3): 2 FIX
+
+Run: `python3 -m pytest tests/test_w2_rls.py` = 258 passed (coder's matrix). Structure OK: RLS on every table,
+SECURITY DEFINER functions pin `search_path`, anon has no grants, `audit_log` append-only even for service_role
+(DELETE/TRUNCATE rejected), invite `code` not written to audit, member cannot raise own role/status/org_id, pending
+admin cannot approve, admin of one school cannot change status/slug or touch another org's rows.
+Own attacks (scratch script, not committed): forged `org_id` on self-insert (blocked), student reading other
+students/profiles (blocked), parent p1 of s1 only sees s1 (blocked from s2). Two attacks succeeded:
+
+### FIX 1 — cross-org read of any user's profile (important)
+`school_admin` of O1 can read `profile` (full_name, dob_year of a minor) of a student in O2:
+1. `insert into guardian_link values (<a1>, <s3 of O2>, <O1>, now())` succeeds (insert policy checks only the
+   admin role of `org_id`; `verified_at` may be set on insert; the student need not belong to `org_id`), then
+   `profile_select` guardian branch returns s3's profile (that branch does not check org membership).
+2. Same result by `insert into membership (O1, <s3>, 'student', 'active')`, then `is_admin_of_member(s3)` is true.
+Fix: guardian_link insert/update `with check`: `verified_at is null` unless admin AND the student has an active
+`student` membership in `org_id`; profile guardian branch must also require that membership; membership insert by
+admin only with `status='invited'` and `is_admin_of_member` ignoring `invited`/`pending` rows (user joins by
+redeeming, L3). Add matrix cases for both attacks (O1 admin vs O2 student).
+
+### FIX 2 — consent evidence can be forged (important)
+Student s1 inserts `consent(user_id=s1, org_id=O1, subject_user_id=s1, kind='parent')` and it is accepted: parent
+consent for a minor can be self-asserted, defeating the L3 "parent consent for under-18" gate.
+Fix: `kind='parent'` insert only when `is_guardian_of(subject_user_id, org_id)`; for `tos`/`privacy`
+require `subject_user_id is null`. Add a matrix case.
+
+### Nits (no action required now)
+Invite code is 40 bits (10 hex chars): rely on L3 rate limiting + expiry. `organization` DELETE grant is
+harmless (policy PA only).
