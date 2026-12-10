@@ -707,7 +707,19 @@
       "nguong_nhanh_sai": "Ngưỡng trả lời nhanh từ 0 đến 600 giây, hoặc để trống.",
       "media_khong_hop_le": "Tệp chưa dùng được: sai loại, sai đường dẫn hoặc chưa có trong kho.",
       "media_qua_lon": "Tệp lớn hơn 30 MB.",
-      "media_qua_dai": "Video dài hơn 30 giây."
+      "media_qua_dai": "Video dài hơn 30 giây.",
+      "khong_phai_media": "Chỉ thử thách quay/chụp mới có người chấm.",
+      "het_giai_doan_cham": "Học kỳ không còn ở giai đoạn cho phép chấm, huỷ câu hay nhập điểm.",
+      "thieu_nguoi_cham": "Cần ít nhất {can} giáo viên được gán vào câu lạc bộ để chấm (hiện có {co}).",
+      "diem_khong_hop_le": "Điểm phải là số nguyên từ 0 đến 10.",
+      "chua_nop": "Học sinh chưa nộp bài này.",
+      "csv_khong_hop_le": "Tệp CSV không đọc được. Cần cột student_code, club, score và ít nhất một dòng.",
+      "csv_co_loi": "Tệp có {so_loi} dòng lỗi nên chưa ghi gì. Sửa các dòng đó rồi nhập lại.",
+      "ma_hoc_sinh_khong_ton_tai": "Mã học sinh không có trong trường.",
+      "clb_khong_ton_tai": "Không có câu lạc bộ với tên này trong học kỳ.",
+      "clb_khong_co_thu_thach": "Câu lạc bộ này chưa có thử thách.",
+      "khong_liet_ke_clb": "Học sinh không có câu lạc bộ này trong danh sách nguyện vọng.",
+      "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -857,7 +869,11 @@
       "cauDaLuu": "Đã lưu câu hỏi.",
       "cauDaXoa": "Đã xóa câu hỏi.",
       "daNhap": "Đã nhập {n} câu hỏi.",
-      "thuThachDaXoa": "Đã xóa thử thách."
+      "thuThachDaXoa": "Đã xóa thử thách.",
+      "daGanNguoiCham": "Đã gán người chấm cho {n} lượt chấm.",
+      "daChamBai": "Đã lưu điểm của bài.",
+      "cauDaHuy": "Đã bỏ câu và chấm lại {n} bài.",
+      "cauDaKhoiPhuc": "Đã khôi phục câu và chấm lại {n} bài."
     },
     "loaiThuThach": {
       "QUIZ": "Bài trắc nghiệm và điền số",
@@ -939,7 +955,8 @@
       "nhapHint": "Dùng tệp JSON đã tải từ nút trên (sao lưu hoặc dùng lại kỳ sau). Tất cả câu phải hợp lệ thì mới nhập; câu nhập vào được thêm vào cuối ngân hàng hiện có.",
       "tep": "Tệp JSON",
       "nhapNut": "Nhập",
-      "xoaThuThach": "Xóa cả thử thách này"
+      "xoaThuThach": "Xóa cả thử thách này",
+      "ketQua": "Kết quả và chấm điểm"
     },
     "meo": {
       "title": "Cách ra câu hỏi tốt",
@@ -958,6 +975,73 @@
       "dauBai": "Điểm bài này quyết định thứ tự xét của em vào câu lạc bộ.",
       "dienSo": "Học sinh nhập một con số.",
       "nopMedia": "Học sinh quay video hoặc chụp ảnh ngay trên điện thoại."
+    },
+    "trangThai": {
+      "GRADED": "Đạt mốc",
+      "BELOW_PASS": "Dưới mốc",
+      "NOT_ATTEMPTED": "Chưa làm",
+      "IN_PROGRESS": "Đang làm dở",
+      "PENDING": "Chờ chấm"
+    },
+    "co": {
+      "negative_discrimination": "Độ phân biệt âm: câu có thể lỗi",
+      "too_easy": "Quá dễ (hơn 90 phần trăm đúng)",
+      "too_hard": "Quá khó (dưới 20 phần trăm đúng)"
+    },
+    "kq": {
+      "title": "Kết quả thử thách: {clb}",
+      "lede": "Điểm nguyên từ 0 đến 10, mốc đạt là {diem}. Điểm này đi vào cột «Điểm» của Sổ nhập.",
+      "veSoan": "Về soạn thử thách",
+      "denHangDoi": "Hàng đợi chấm ẩn danh",
+      "khoaGiaiDoan": "Học kỳ không còn ở giai đoạn cho phép chấm, huỷ câu hay nhập điểm.",
+      "tomTat": "Tóm tắt",
+      "ghiChuSoNhap": "Em dưới mốc vẫn được ghi điểm thật vào Sổ nhập (phần mềm xếp tự áp điểm sàn); em chưa làm bài để trống, nghĩa là không thi.",
+      "bang": "Bảng điểm",
+      "ma": "Mã",
+      "ten": "Họ tên",
+      "lop": "Lớp",
+      "diem": "Điểm",
+      "trangThai": "Trạng thái",
+      "nhapTay": "nhập từ tệp",
+      "phanTich": "Phân tích câu hỏi",
+      "phanTichHint": "Độ phân biệt = tỉ lệ đúng của nhóm điểm cao nhất (một phần ba) trừ nhóm thấp nhất; cần ít nhất {m} bài đã nộp. Cờ «quá dễ/quá khó» chỉ đặt khi có ít nhất {n} lượt thấy câu.",
+      "cau": "Câu",
+      "soLuot": "Số lượt",
+      "phanTramDung": "Tỉ lệ đúng",
+      "doPhanBiet": "Độ phân biệt",
+      "co": "Ghi chú",
+      "daHuy": "đã bỏ",
+      "lyDo": "Lý do",
+      "huyCau": "Bỏ câu và chấm lại",
+      "khoiPhuc": "Khôi phục câu",
+      "huyHint": "Bỏ một câu sẽ chấm lại cho mọi học sinh và được ghi vào nhật ký. Chỉ quản trị trường làm được.",
+      "chamMedia": "Chấm bài quay/chụp",
+      "lechTb": "Độ lệch trung bình giữa hai người chấm: {lech} điểm ({cap} bài đã đủ hai điểm, {cho} bài còn thiếu).",
+      "canhBaoLech": "Độ lệch trung bình lớn hơn 1,5 điểm: nên sửa tiêu chí chấm.",
+      "phanCong": "Gán người chấm cho các bài chưa gán"
+    },
+    "csv": {
+      "title": "Nhập điểm từ tệp CSV",
+      "hint": "Dùng khi chấm ngoài hệ thống. Mỗi dòng có mã học sinh, tên câu lạc bộ và điểm nguyên 0 đến 10. Có dòng lỗi thì không ghi dòng nào.",
+      "tep": "Tệp CSV",
+      "dinhDang": "Cột: student_code, club, score (hoặc ma_hoc_sinh, clb, diem).",
+      "xemTruoc": "Xem trước: {ok} dòng hợp lệ, {loi} dòng lỗi, {ghide} dòng sẽ thay điểm đã có.",
+      "daGhi": "Đã ghi {n} điểm.",
+      "dong": "Dòng {dong}: {loi}",
+      "ghi": "Ghi {n} điểm"
+    },
+    "cham": {
+      "title": "Chấm bài: {clb}",
+      "lede": "Bài được ẩn danh: thầy/cô chỉ thấy mã bài. Cho điểm nguyên từ 0 đến 10 theo tiêu chí đã thống nhất. Điểm cuối là trung bình của hai người chấm, làm tròn.",
+      "veKetQua": "Về kết quả",
+      "trong": "Chưa có bài nào được gán cho thầy/cô.",
+      "bai": "Bài {ma}",
+      "anhBai": "Ảnh bài {ma}",
+      "khongMoDuoc": "Không mở được tệp của bài này.",
+      "quaDai": "Clip dài {giay} giây, quá 30 giây: theo quy ước chấm 0 điểm.",
+      "diem": "Điểm (0 đến 10)",
+      "luu": "Lưu điểm",
+      "sua": "Sửa điểm"
     }
   },
   "lamBai": {

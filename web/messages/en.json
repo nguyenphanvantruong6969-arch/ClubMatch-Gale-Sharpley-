@@ -707,7 +707,19 @@
       "nguong_nhanh_sai": "The too-fast threshold is 0 to 600 seconds, or empty.",
       "media_khong_hop_le": "The file cannot be used: wrong type, wrong path or not in storage.",
       "media_qua_lon": "The file is larger than 30 MB.",
-      "media_qua_dai": "The video is longer than 30 seconds."
+      "media_qua_dai": "The video is longer than 30 seconds.",
+      "khong_phai_media": "Only video/photo challenges have graders.",
+      "het_giai_doan_cham": "The term is no longer in a phase that allows grading, voiding or importing scores.",
+      "thieu_nguoi_cham": "At least {can} teachers must be assigned to the club to grade (currently {co}).",
+      "diem_khong_hop_le": "The score must be a whole number from 0 to 10.",
+      "chua_nop": "The student has not submitted this attempt.",
+      "csv_khong_hop_le": "The CSV file could not be read. It needs the columns student_code, club, score and at least one row.",
+      "csv_co_loi": "The file has {so_loi} rows with errors, so nothing was saved. Fix those rows and import again.",
+      "ma_hoc_sinh_khong_ton_tai": "This student code is not in the school.",
+      "clb_khong_ton_tai": "No club with this name in the term.",
+      "clb_khong_co_thu_thach": "This club has no challenge yet.",
+      "khong_liet_ke_clb": "The student did not list this club.",
+      "trung_dong": "This student and club already appear in an earlier row."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -857,7 +869,11 @@
       "cauDaLuu": "Question saved.",
       "cauDaXoa": "Question deleted.",
       "daNhap": "Imported {n} questions.",
-      "thuThachDaXoa": "Challenge deleted."
+      "thuThachDaXoa": "Challenge deleted.",
+      "daGanNguoiCham": "Assigned graders to {n} grading slots.",
+      "daChamBai": "Saved your score for this submission.",
+      "cauDaHuy": "Question voided and {n} attempts regraded.",
+      "cauDaKhoiPhuc": "Question restored and {n} attempts regraded."
     },
     "loaiThuThach": {
       "QUIZ": "Multiple choice and numeric quiz",
@@ -939,7 +955,8 @@
       "nhapHint": "Use a JSON file downloaded with the button above (backup, or reuse next term). Every question must be valid for anything to be imported; imported questions are added after the existing bank.",
       "tep": "JSON file",
       "nhapNut": "Import",
-      "xoaThuThach": "Delete this whole challenge"
+      "xoaThuThach": "Delete this whole challenge",
+      "ketQua": "Results and grading"
     },
     "meo": {
       "title": "Writing good questions",
@@ -958,6 +975,73 @@
       "dauBai": "This score decides your order of consideration for the club.",
       "dienSo": "The student types a number.",
       "nopMedia": "The student films a video or takes a photo on the phone."
+    },
+    "trangThai": {
+      "GRADED": "Passed mark",
+      "BELOW_PASS": "Below mark",
+      "NOT_ATTEMPTED": "Not attempted",
+      "IN_PROGRESS": "In progress",
+      "PENDING": "Awaiting grading"
+    },
+    "co": {
+      "negative_discrimination": "Negative discrimination: the item may be faulty",
+      "too_easy": "Too easy (over 90 percent correct)",
+      "too_hard": "Too hard (under 20 percent correct)"
+    },
+    "kq": {
+      "title": "Challenge results: {clb}",
+      "lede": "Whole-number scores from 0 to 10; the pass mark is {diem}. These scores go into the score column of the allocation workbook.",
+      "veSoan": "Back to editing the challenge",
+      "denHangDoi": "Blind grading queue",
+      "khoaGiaiDoan": "The term is no longer in a phase that allows grading, voiding or importing scores.",
+      "tomTat": "Summary",
+      "ghiChuSoNhap": "Students below the mark keep their real score in the workbook (the allocation software applies the floor itself); students who did not take it are left blank, meaning not examined.",
+      "bang": "Score table",
+      "ma": "Code",
+      "ten": "Name",
+      "lop": "Class",
+      "diem": "Score",
+      "trangThai": "Status",
+      "nhapTay": "imported",
+      "phanTich": "Item analysis",
+      "phanTichHint": "Discrimination = share correct in the top third by score minus the bottom third; needs at least {m} submitted attempts. The too-easy/too-hard flags need at least {n} attempts that saw the item.",
+      "cau": "Item",
+      "soLuot": "Attempts",
+      "phanTramDung": "Share correct",
+      "doPhanBiet": "Discrimination",
+      "co": "Notes",
+      "daHuy": "voided",
+      "lyDo": "Reason",
+      "huyCau": "Void and regrade",
+      "khoiPhuc": "Restore item",
+      "huyHint": "Voiding an item regrades every student and is written to the audit log. School admins only.",
+      "chamMedia": "Grade video/photo submissions",
+      "lechTb": "Average gap between the two graders: {lech} points ({cap} submissions with both scores, {cho} still missing).",
+      "canhBaoLech": "The average gap is above 1.5 points: consider revising the grading criteria.",
+      "phanCong": "Assign graders to ungraded submissions"
+    },
+    "csv": {
+      "title": "Import scores from a CSV file",
+      "hint": "For grading done elsewhere. Each row has the student code, the club name and a whole score from 0 to 10. If any row has an error, no row is written.",
+      "tep": "CSV file",
+      "dinhDang": "Columns: student_code, club, score.",
+      "xemTruoc": "Preview: {ok} valid rows, {loi} rows with errors, {ghide} rows will replace an existing score.",
+      "daGhi": "Saved {n} scores.",
+      "dong": "Row {dong}: {loi}",
+      "ghi": "Save {n} scores"
+    },
+    "cham": {
+      "title": "Grade submissions: {clb}",
+      "lede": "Submissions are anonymous: you only see a code. Give a whole score from 0 to 10 using the agreed criteria. The final score is the average of the two graders, rounded.",
+      "veKetQua": "Back to results",
+      "trong": "No submission has been assigned to you yet.",
+      "bai": "Submission {ma}",
+      "anhBai": "Photo of submission {ma}",
+      "khongMoDuoc": "This submission's file cannot be opened.",
+      "quaDai": "The clip is {giay} seconds, over 30: by convention it scores 0.",
+      "diem": "Score (0 to 10)",
+      "luu": "Save score",
+      "sua": "Change score"
     }
   },
   "lamBai": {

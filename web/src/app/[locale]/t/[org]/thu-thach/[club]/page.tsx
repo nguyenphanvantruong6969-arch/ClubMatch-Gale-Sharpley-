@@ -118,6 +118,7 @@ export default async function Page({ params, searchParams }: {
         <div className="row-actions">
           <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t("soan.xemThu")}</a>
           <a className="btn btn-secondary" href={`/api/thu-thach/${clb.id}/ngan-hang`} download>{t("soan.xuat")}</a>
+          <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>{t("soan.ketQua")}</a>
         </div>
       </section>
 

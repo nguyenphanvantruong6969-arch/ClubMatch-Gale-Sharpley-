@@ -1,0 +1,158 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import NhapCsv from "@/components/thu_thach/NhapCsv";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
+import { layPhien } from "@/lib/auth/phien";
+import { privateMetadata } from "@/lib/seo";
+import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
+import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { chotQuaHan, docBangDiem, docPhanTich, laAdminHocKy, type DongBangDiem } from "@/lib/thu_thach/cham_diem";
+import { docThuThach } from "@/lib/thu_thach/du_lieu";
+import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
+import { huyCauAction, phanCongChamAction } from "../../cham-actions";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/t/[org]");
+}
+
+const MA_CSV = ["ma_hoc_sinh_khong_ton_tai", "clb_khong_ton_tai", "clb_khong_co_thu_thach", "khong_liet_ke_clb", "diem_khong_hop_le", "trung_dong",
+  "khong_du_quyen", "csv_khong_hop_le", "csv_co_loi", "het_giai_doan_cham", "khong_dang_nhap", "khong_ket_noi", "loi_chung"];
+
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org, club } = await params;
+  setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/t/[org]", org);
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const t = await getTranslations({ locale, namespace: "thuThach" });
+  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const coMa = (k: string) => h.has(k as never);
+  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const c = await p.rest.select<Clb>("club", `id=eq.${club}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&limit=1`);
+  const clb = c.data?.[0];
+  const hk = clb ? await p.rest.select<HocKy>("term", `id=eq.${clb.term_id}&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&limit=1`) : null;
+  const hocKy = hk?.data?.[0];
+  const tc = clb && hocKy ? await docThuThach(p.rest, clb.id) : null;
+  const thuThach = tc?.data;
+  if (!clb || !hocKy || !thuThach) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+
+  await chotQuaHan(p.rest, thuThach.id);       // chốt các lượt quá hạn chưa nộp (chấm từ bài đã lưu); lỗi quyền thì bảng điểm dưới đây cũng từ chối
+  const [bang, pt, admin] = await Promise.all([docBangDiem(p.rest, thuThach.id), docPhanTich(p.rest, thuThach.id), laAdminHocKy(p.rest, hocKy.id)]);
+  if (!bang.ok) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const flash = docFlash(await searchParams);
+  const dong: DongBangDiem[] = bang.data ?? [];
+  const dem = (s: string) => dong.filter((x) => x.status === s).length;
+  const choCham = hocKy.phase === "OPEN" || hocKy.phase === "CLOSED" || hocKy.phase === "DEMAND_REVIEW";
+  const phanTich = pt.ok ? pt.data : null;
+  const bangMa = Object.fromEntries(MA_CSV.map((k) => [k, h.has(`loi.${k}` as never) ? hh(`loi.${k}`) : hh("loi.loi_chung")]));
+
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name} · {hocKy.name}</p>
+        <h1>{t("kq.title", { clb: clb.name })}</h1>
+        <p className="lede">{t("kq.lede", { diem: thuThach.pass_mark })}</p>
+        <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}`)}>{t("kq.veSoan")}</a>
+        {thuThach.kind === "MEDIA" && <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/cham`)}>{t("kq.denHangDoi")}</a>}
+      </div>
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, coMa)} />}
+      {!choCham && <ThongBao loai="info" tieuDe={t("kq.khoaGiaiDoan")} />}
+
+      <section className="section" aria-labelledby="s-tom-tat">
+        <h2 id="s-tom-tat">{t("kq.tomTat")}</h2>
+        <ul>
+          {(["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => <li key={s}>{t(`trangThai.${s}`)}: {dem(s)}</li>)}
+        </ul>
+        <p className="muted">{t("kq.ghiChuSoNhap")}</p>
+      </section>
+
+      <section className="section" aria-labelledby="s-bang">
+        <h2 id="s-bang">{t("kq.bang")}</h2>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>{t("kq.ma")}</th><th>{t("kq.ten")}</th><th>{t("kq.lop")}</th><th>{t("kq.diem")}</th><th>{t("kq.trangThai")}</th></tr></thead>
+            <tbody>
+              {dong.map((x) => (
+                <tr key={x.membership_id}>
+                  <td>{x.student_code ?? ""}</td><td>{x.full_name}</td><td>{x.class_name ?? ""}</td>
+                  <td>{x.final_score ?? "–"}{x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}</td>
+                  <td>{t(`trangThai.${x.status}`)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {thuThach.kind === "QUIZ" && phanTich && (
+        <section className="section" aria-labelledby="s-cau">
+          <h2 id="s-cau">{t("kq.phanTich")}</h2>
+          <p className="muted">{t("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>{t("kq.cau")}</th><th>{t("kq.soLuot")}</th><th>{t("kq.phanTramDung")}</th><th>{t("kq.doPhanBiet")}</th><th>{t("kq.co")}</th>{admin && <th />}</tr></thead>
+              <tbody>
+                {phanTich.items.map((m) => (
+                  <tr key={m.question_id}>
+                    <td>{(m.stem ?? "").slice(0, 80)}{m.voided ? ` (${t("kq.daHuy")})` : ""}</td>
+                    <td>{m.n_seen}</td>
+                    <td>{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
+                    <td>{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
+                    <td>{m.flags.map((f) => t(`co.${f}`)).join("; ")}</td>
+                    {admin && (
+                      <td>
+                        <form action={huyCauAction}>
+                          <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
+                          <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
+                          <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t("kq.lyDo")}</label>
+                          <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
+                          <button className="btn btn-line btn-sm" type="submit" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</button>
+                        </form>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {admin && <p className="muted">{t("kq.huyHint")}</p>}
+        </section>
+      )}
+
+      {thuThach.kind === "MEDIA" && (
+        <section className="section" aria-labelledby="s-cham">
+          <h2 id="s-cham">{t("kq.chamMedia")}</h2>
+          {phanTich?.grader_gap && (
+            <>
+              <p>{t("kq.lechTb", { lech: phanTich.grader_gap.avg_gap ?? 0, cap: phanTich.grader_gap.n_pairs, cho: phanTich.grader_gap.n_pending })}</p>
+              {phanTich.grader_gap.warning && <ThongBao loai="err" tieuDe={t("kq.canhBaoLech")} />}
+            </>
+          )}
+          <form action={phanCongChamAction}>
+            <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
+            <input type="hidden" name="challengeId" value={thuThach.id} />
+            <button className="btn btn-secondary" type="submit" disabled={!choCham}>{t("kq.phanCong")}</button>
+          </form>
+        </section>
+      )}
+
+      <section className="section" aria-labelledby="s-csv">
+        <h2 id="s-csv">{t("csv.title")}</h2>
+        <p className="muted">{t("csv.hint")}</p>
+        {choCham ? <NhapCsv t={tt} termId={hocKy.id} moTaLoi={bangMa} /> : <ThongBao loai="info" tieuDe={t("kq.khoaGiaiDoan")} />}
+      </section>
+    </div>
+  );
+}

@@ -7,6 +7,10 @@ import { GIAI_DOAN } from "./giai_doan";
 import type { Medal } from "./huy_chuong";
 import type { Kq, Loi, Rest } from "../supabase/rest";
 import type { DauVaoXuat, NguyenVongXuat } from "./xuat_so_nhap";
+import { banDoDiem, type HangDiem } from "../thu_thach/diem";
+
+/** Giới hạn dòng điểm đọc cho một lần xuất (PostgREST còn có `max_rows` riêng của dự án). */
+const TOI_DA_DIEM = 20000;
 
 export interface Org { id: string; name: string; slug: string; status: string }
 export interface HocKy { id: string; org_id: string; name: string; phase: GiaiDoan; opens_at: string | null; closes_at: string | null; copied_from: string | null }
@@ -110,8 +114,10 @@ interface HangHc { registration_id: string; club_id: string; medal: Medal; is_de
 export interface NguonXuat {
   buoi: Buoi[]; clb: Clb[]; hocSinh: HangHs[]; ten: Map<string, string>;
   phieu: HangPhieu[]; nguyenVong: HangNv[]; huyChuong: HangHc[];
-  /** `${membership_id}:${club_id}` -> điểm thử thách (0–10). Chưa có bảng điểm ở W3: mặc định rỗng (W4 sẽ điền). */
+  /** `${membership_id}:${club_id}` -> điểm thử thách (0–10), từ bảng `score` (W4-L4, `banDoDiem`). Không có điểm = không thi. */
   diem?: Map<string, number>;
+  /** Điểm đạt của thử thách theo CLB (W4): nguồn DUY NHẤT của điểm sàn khi CLB có thử thách (khớp `setup_answers.diem_san` qua trigger SQL). */
+  diemDat?: Map<string, number>;
 }
 
 /** Ghép các hàng đọc được thành `DauVaoXuat` cho `dungBanMau`. Chỉ phiếu ĐÃ NỘP vào danh sách nguyện vọng. */
@@ -133,7 +139,7 @@ export function ghepDauVaoXuat(n: NguonXuat): DauVaoXuat {
     days: [...n.buoi].sort((a, b) => a.label.localeCompare(b.label)).map((b) => b.label),
     clubs: n.clb.map((c) => ({
       code: maClb.get(c.id) ?? c.id, name: c.name, day: nhanNgay.get(c.day_id) ?? "", type: c.type, capacity: c.type === "FREE" ? null : c.capacity,
-      floorScore: c.type === "SELECTIVE" ? Number((c.setup_answers as { diem_san?: unknown }).diem_san ?? NaN) || 0 : null,
+      floorScore: c.type === "SELECTIVE" ? (n.diemDat?.get(c.id) ?? (Number((c.setup_answers as { diem_san?: unknown }).diem_san ?? NaN) || 0)) : null,
       room: null, roomCapacity: c.room_capacity,
     })),
     students: n.hocSinh.map((h) => {
@@ -169,12 +175,20 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
   const ten = uids.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${uids.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
   if (!ten.ok) return { ok: false, data: null, errors: ten.errors };
   const nop = new Set((phieu.data ?? []).map((p) => p.id));
+  const dsChon = (clb.data ?? []).filter((c) => c.type === "SELECTIVE").map((c) => c.id);
+  const tt = dsChon.length ? await rest.select<{ id: string; club_id: string; pass_mark: number }>("challenge", `club_id=in.(${dsChon.join(",")})&select=id,club_id,pass_mark`) : { ok: true as const, data: [], errors: [] as Loi[] };
+  if (!tt.ok) return { ok: false, data: null, errors: tt.errors };
+  const idTt = (tt.data ?? []).map((x) => x.id);
+  const sc = idTt.length ? await rest.select<HangDiem>("score", `challenge_id=in.(${idTt.join(",")})&select=challenge_id,membership_id,final_score&limit=${TOI_DA_DIEM}`) : { ok: true as const, data: [], errors: [] as Loi[] };
+  if (!sc.ok) return { ok: false, data: null, errors: sc.errors };
   return {
     ok: true, errors: [],
     data: {
       buoi: buoi.data ?? [], clb: clb.data ?? [], hocSinh: hs.data ?? [], ten: new Map((ten.data ?? []).map((p) => [p.user_id, p.full_name])),
       phieu: phieu.data ?? [], nguyenVong: (nv.data ?? []).filter((v) => nop.has(v.registration_id)),
       huyChuong: (hc.data ?? []).filter((m) => nop.has(m.registration_id)),
+      diem: banDoDiem(tt.data ?? [], sc.data ?? []),
+      diemDat: new Map((tt.data ?? []).map((x) => [x.club_id, x.pass_mark])),
     },
   };
 }
