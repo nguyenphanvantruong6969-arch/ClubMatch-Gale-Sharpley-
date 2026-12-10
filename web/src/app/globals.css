@@ -123,6 +123,7 @@
     padding-inline: var(--s-xs); color: var(--text-2); font-weight: 600; text-decoration: none;
   }
   .lang-switch a[aria-current="true"] { background: var(--text); color: var(--surface-raised); }
+  @media (max-width: 24rem) { .menu-label { display: none; } .brand { font-size: var(--fs-label); } }
   @media (min-width: 56rem) {
     .nav-inline { display: flex; }
     .menu-btn { display: none; }
@@ -307,4 +308,9 @@
   .demo-score input { width: 5rem; }
   .icon-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); cursor: pointer; }
   .icon-btn:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ---------- Research ---------- */
+  .placeholder-box { padding: var(--s-md); border: 1px dashed var(--text-3); border-radius: var(--r-md); color: var(--text-2); background: var(--surface-2); }
+  .plain-list { padding-inline-start: 1.25rem; display: grid; gap: var(--s-sm); max-width: var(--measure); }
+  .refs { padding-inline-start: 1.5rem; display: grid; gap: var(--s-sm); max-width: var(--measure); color: var(--text-2); }
 }

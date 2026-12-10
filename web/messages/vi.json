@@ -393,5 +393,64 @@
       "restore": "Khôi phục tình huống mẫu",
       "choiceN": "Nguyện vọng {n}"
     }
+  },
+  "research": {
+    "lede": "Cơ chế, tính chất đã biết trong tài liệu và danh mục tham khảo. Các mục do tác giả dự án viết được để trống có chủ ý.",
+    "simNote": "Mọi con số kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa nêu số liệu nào.",
+    "placeholder": "Mục này do tác giả dự án viết. Hiện chưa có nội dung.",
+    "question": {
+      "title": "Câu hỏi nghiên cứu"
+    },
+    "mechanism": {
+      "title": "Cơ chế: RB-DA",
+      "intro": "RB-DA là một thuật toán ghép học sinh với câu lạc bộ gồm bốn phần ghép lại.",
+      "items": {
+        "i1": {
+          "name": "Chấp nhận hoãn lại do học sinh đề nghị",
+          "text": "Học sinh đề nghị theo thứ tự nguyện vọng. Câu lạc bộ giữ tạm những đề nghị tốt nhất đến hết chỗ và từ chối phần còn lại; không ai được xếp chắc chắn cho đến khi thuật toán dừng (Gale và Shapley, 1962)."
+        },
+        "i2": {
+          "name": "Chỗ dành riêng mềm, hai lượt",
+          "text": "Một phần chỗ của câu lạc bộ dành cho nhóm được ưu tiên, nhưng chỗ chưa dùng được trả lại cho những người còn lại (Kominers và Sönmez, 2016)."
+        },
+        "i3": {
+          "name": "Một lần bốc thăm duy nhất",
+          "text": "Mỗi học sinh có một số bốc thăm dùng chung cho mọi câu lạc bộ để phá thế ngang bằng. Dãy số được khoá sau lần chạy đầu, sinh bằng hàm xác định, và có thể công bố trước."
+        },
+        "i4": {
+          "name": "Ưu tiên hai tầng",
+          "text": "Ở câu lạc bộ có thi, học sinh có điểm đứng trước người chưa có điểm; trong mỗi nhóm, điểm cao trước, rồi số bốc thăm. Thứ hạng nguyện vọng và kết quả kỳ trước không bao giờ được dùng để tính ưu tiên."
+        }
+      }
+    },
+    "properties": {
+      "title": "Tính chất theo tài liệu",
+      "intro": "Các câu dưới đây nêu lại kết luận của tài liệu cho thuật toán chấp nhận hoãn lại với quy tắc ưu tiên cố định. Chúng không phải kết quả đo của dự án.",
+      "items": {
+        "p1": "Kết quả ổn định: không có cặp học sinh và câu lạc bộ nào cùng muốn rời kết quả để về với nhau (Gale và Shapley, 1962).",
+        "p2": "Trong mọi kết quả ổn định, bản do học sinh đề nghị tốt nhất cho mọi học sinh cùng lúc (Gale và Shapley, 1962).",
+        "p3": "Khai thật thứ tự nguyện vọng là chiến lược tốt nhất cho học sinh (Dubins và Freedman, 1981; Roth, 1982; Abdulkadiroğlu và Sönmez, 2003).",
+        "p4": "Với chỗ dành riêng mềm, các tính chất trên giữ được khi hàm chọn của câu lạc bộ thoả điều kiện thay thế được (Kominers và Sönmez, 2016). Dự án kiểm điều kiện này trước khi dùng một hàm chọn mới.",
+        "p5": "Tách tín hiệu mức độ quan tâm khỏi thứ hạng nguyện vọng, như huy chương của dự án, theo hướng của Abdulkadiroğlu, Che và Yasuda (2015), để học sinh vẫn khai thật thứ hạng."
+      }
+    },
+    "refs": {
+      "title": "Tài liệu tham khảo",
+      "items": [
+        "Gale, D. và Shapley, L. S. (1962). College admissions and the stability of marriage. American Mathematical Monthly, 69(1), 9–15.",
+        "Dubins, L. E. và Freedman, D. A. (1981). Machiavelli and the Gale–Shapley algorithm. American Mathematical Monthly, 88(7), 485–494.",
+        "Roth, A. E. (1982). The economics of matching: stability and incentives. Mathematics of Operations Research, 7(4), 617–628.",
+        "Abdulkadiroğlu, A. và Sönmez, T. (2003). School choice: a mechanism design approach. American Economic Review, 93(3), 729–747.",
+        "Abdulkadiroğlu, A., Che, Y.-K. và Yasuda, Y. (2015). Expanding “choice” in school choice. American Economic Journal: Microeconomics, 7(1), 1–42.",
+        "Kominers, S. D. và Sönmez, T. (2016). Matching with slot-specific priorities: theory. Theoretical Economics, 11(2), 683–710."
+      ]
+    },
+    "results": {
+      "title": "Kết quả"
+    },
+    "commentary": {
+      "title": "Nhận định"
+    },
+    "demoLink": "Xem thuật toán chạy từng bước"
   }
 }

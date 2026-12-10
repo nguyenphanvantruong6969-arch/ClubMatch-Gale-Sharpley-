@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-10 — W1-L4 (web): trang nghiên cứu, rà chất lượng, sổ đăng ký
+
+- `/nghien-cuu` (en `/research`): cơ chế RB-DA (4 phần), tính chất NHƯ TÀI LIỆU NÊU (ổn định, tối ưu phía học sinh, khai thật là tốt nhất, điều kiện thay thế được, tín hiệu tách riêng kiểu Abdulkadiroğlu-Che-Yasuda), 6 tài liệu tham khảo (đúng chính tả Gale–Shapley). Các mục «Câu hỏi nghiên cứu», «Kết quả», «Nhận định» để TRỐNG cho tác giả (toàn vẹn học thuật); trang không nêu con số nào.
+- Rà chất lượng bằng Chromium: 15 URL x 4 độ rộng (320, 360, 640 = 200 % phóng của 1280 theo bề rộng, 1280) không cuộn ngang; mọi điểm dừng Tab có viền focus; CLS hero = 0; trọng lượng trang ~420 KB (chủ yếu JS khung + phông). Menu hẹp ở 320 px chỉ còn biểu tượng (đã gắn aria-label).
+- DESIGN.md: thêm mục «Public-site components (W1)» (hàng sổ cái, sân khấu demo, ô chờ tác giả). Sổ đăng ký: W1 xong.
+
 ## 2026-12-10 — W1-L3 (web): trang /demo: động cơ mini TypeScript, đối chiếu với động cơ kiosk
 
 - `web/src/lib/demo/engine.ts`: thuật toán đề nghị-giữ-từ chối thuần hàm (ưu tiên hai tầng: có điểm trước, điểm cao trước, rồi số bốc thăm), số bốc thăm là ĐẦU VÀO (không viết lại crc32/STB); trả kết quả cuối và nhật ký sự kiện.

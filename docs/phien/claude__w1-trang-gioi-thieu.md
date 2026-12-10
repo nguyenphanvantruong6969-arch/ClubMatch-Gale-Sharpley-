@@ -50,14 +50,14 @@ Size M (`docs/phien/W1_GIAO_THUC.md`). L1–L3 must-ship; L4 must-ship except bo
       permanently visible: "Minh hoạ, không phải động cơ thật".
 
 ### L4 — research page + polish (MILESTONE 2 after this lot)
-- [ ] `/nghien-cuu` (en `/research`): research question, mechanism (RB-DA + soft reserves + STB, citations:
+- [x] `/nghien-cuu` (en `/research`): research question, mechanism (RB-DA + soft reserves + STB, citations:
       Gale–Shapley 1962, Abdulkadiroğlu & Sönmez 2003, Kominers & Sönmez 2016, Abdulkadiroğlu, Che & Yasuda 2015),
       properties stated as the literature states them. Sections "Kết quả" and "Nhận định" are EMPTY placeholders
       for Truong (academic integrity: conclusions are the student's). Any number shown is labelled "mô phỏng".
-- [ ] Quality pass: 360 px and 1280 px, 200 % zoom, keyboard-only walk, focus visible, contrast as DESIGN.md;
+- [x] Quality pass: 360 px and 1280 px, 200 % zoom, keyboard-only walk, focus visible, contrast as DESIGN.md;
       `next build` page weight noted; no layout shift on hero.
-- [ ] Optional: `opengraph-image` with the logo + headline; YouTube "cách hoạt động" slot hidden until a URL exists.
-- [ ] `CHANGELOG.md` (W1 (web)), `TIEN_DO.md` row, registry W1 state, Vietnamese summary here.
+- [ ] (dropped, optional) Optional: `opengraph-image` with the logo + headline; YouTube "cách hoạt động" slot hidden until a URL exists.
+- [x] `CHANGELOG.md` (W1 (web)), `TIEN_DO.md` row, registry W1 state, Vietnamese summary here.
 
 ## Acceptance
 `web.yml` + `tests.yml` green; demo parity 3/3; every page exists in vi and en; checker PASS at both milestones;
@@ -77,18 +77,30 @@ DESIGN.md Don'ts respected (no gradient text, no side-stripe borders, no identic
 - Kiosk default config has `rules.wharton=True` (needs 100 points per student). The demo fixtures turn it OFF through the kiosk's own `cau_hinh_ws.ghi_cau_hinh` (no kiosk code touched), because the mini engine has no medals.
 
 ## Needs Truong
+- [ ] Research question, "Kết quả" and "Nhận định" on `/nghien-cuu` (left empty by design, student-written).
 - [ ] Product name and whether "ClubMatch" may appear publicly (Q4).
 - [ ] Contact email to show on `/lien-he` (placeholder text until then).
 
 ## Current state
-- L1, L2 done and pushed; web CI green. L3 (demo) done; L4 (research page, polish) in progress.
+- L1, L2 done and pushed; web CI green. L1-L4 done; web gate green locally; waiting on CI and checker (MILESTONE 2).
 
 MILESTONE 1 READY | base 54eaf86 head 87cda69 | screenshots docs/ke_hoach/web/w1_anh/w1_l2_home_360.png, w1_l2_home_1280.png
 
 ## Next steps
-1. Truong starts the CODER with `W1_GIAO_THUC.md` §4.
+1. Truong starts the CHECKER (W1_GIAO_THUC.md §4) for MILESTONE 2.
+2. Set `NEXT_PUBLIC_SITE_URL` on Vercel once the real address is known (sitemap, canonical and Open Graph use `https://clubmatch.vercel.app` until then).
 
 ## Session log (append only)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size M, base W0 @ f1efe56 |
+| 2026-12-10 | Sonnet | L1-L4 coded, pushed | demo parity 3/3; Wharton switched off via kiosk config for fixtures |
+
+## Tóm tắt (tiếng Việt)
+- Trang web công khai song ngữ đã xong: trang chủ, cách hoạt động, hỏi đáp (13 câu), nghiên cứu, riêng tư và điều khoản (bản nháp có biểu ngữ DRAFT), liên hệ.
+- Ngôn ngữ nằm trong địa chỉ: `/` là tiếng Việt, `/en/...` là tiếng Anh; có sitemap, robots, metadata từng trang.
+- Trang `/demo` chạy thuật toán từng bước, có nhật ký chữ cho trình đọc màn hình và tôn trọng giảm chuyển động.
+- Bản mini TypeScript cho kết quả giống hệt động cơ thật của kiosk trên 3 tình huống (vitest và pytest cùng kiểm, tệp mẫu sinh từ `run_pipeline`).
+- Trang nghiên cứu chỉ nêu cơ chế, tính chất theo tài liệu và tài liệu tham khảo; «Câu hỏi nghiên cứu», «Kết quả», «Nhận định» để trống cho Truong.
+- Không sửa mã kiosk; `kiem_nhanh` 7/7. Một lưu ý: mặc định kiosk đang bật điểm quyết tâm, nên tệp mẫu tắt nó bằng cấu hình của chính kiosk.
+- Truong cần: tên sản phẩm, email liên hệ, nội dung ba mục nghiên cứu, địa chỉ thật để đặt `NEXT_PUBLIC_SITE_URL`.

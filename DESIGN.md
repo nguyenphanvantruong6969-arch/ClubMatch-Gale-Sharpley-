@@ -251,6 +251,11 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
   mask) showing "Số bốc thăm 0427" in Figure type. Waitlist position uses the same stub. Three one-tap feedback
   buttons below.
 
+### Public-site components (W1)
+- **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for school benefits and mechanism parts.
+- **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
+- **Author placeholder:** a dashed Ink Quiet box with Paper Shade fill marks a section the project author writes (research question, results, commentary); it never holds drafted conclusions.
+
 ### Proposal Lines (brand motif)
 - From the logo: thin radiating lines from a student dot to club circles. Used on the public site hero and in the
   interactive demo (student proposes → club holds → rejects → next). 1.5px Lamp Ink lines, Kiln Clay circles.
