@@ -17,7 +17,7 @@
 --                 insert/delete: chi PA. update: admin (khong doi slug/status/kind/data_consent_signed_at) | PA
 --   membership    select: chinh minh | admin | phu huynh da xac minh cua con | PA
 --                 insert: admin (chi status='invited') | PA. update: admin | PA | chinh minh (chap nhan loi moi, hoac roi 'left').
---                 Admin khong kich hoat duoc dong 'invited' (nguoi duoc moi tu chap nhan); is_admin_of_member chi tinh dong pending|active.
+--                 Admin khong kich hoat duoc dong 'invited' hay 'left' chua tung vao (joined_at do trigger dat); nguoi duoc moi tu chap nhan; is_admin_of_member chi tinh dong pending|active.
 --                 Khong ai (ke ca admin) tu doi role/status cua chinh minh tru PA. delete: chi PA.
 --   guardian_link select: phu huynh | hoc sinh | admin | PA. insert: admin cua org co hoc sinh active do | PA.
 --                 update: admin | PA | hoc sinh (chi dat verified_at). delete: phu huynh | hoc sinh | admin | PA.
@@ -240,31 +240,63 @@ begin
   return new;
 end $$;
 
+-- Chuyen trang thai membership (khong phai platform admin):
+--   chinh nguoi do : invited -> active (chap nhan loi moi); moi trang thai -> left (tu roi). Khong gi khac.
+--   school_admin   : pending -> active; pending|active|invited -> left;
+--                    left -> pending|active CHI khi old.joined_at khong null (tung thuc su vao truong).
+--                    Khong the dat 'invited' qua UPDATE, va khong kich hoat dong 'invited'/'left' chua tung vao.
+-- joined_at / left_at do trigger dat (khong ghi duoc tu API): joined_at khi lan dau thanh active, left_at khi thanh left.
 create or replace function public.guard_membership_update() returns trigger
 language plpgsql set search_path = ''
 as $$
+declare
+  api boolean := current_user in ('anon', 'authenticated') and not public.is_platform_admin();
+  moved boolean := new.status is distinct from old.status;
 begin
-  if current_user in ('anon', 'authenticated') and not public.is_platform_admin() then
+  if api then
     if new.id is distinct from old.id or new.org_id is distinct from old.org_id
        or new.user_id is distinct from old.user_id then
       raise exception 'membership: id, org_id and user_id are immutable' using errcode = '42501';
     end if;
-    if old.user_id is distinct from auth.uid() and old.status = 'invited'
-       and new.status is distinct from old.status and new.status <> 'left' then
-      -- Admin khong the kich hoat ho "da moi": nguoi duoc moi phai tu chap nhan (chong gan nguoi la vao truong).
-      raise exception 'membership: an invited member must accept the invitation themself' using errcode = '42501';
+    if new.joined_at is distinct from old.joined_at or new.left_at is distinct from old.left_at then
+      raise exception 'membership: joined_at and left_at are managed by the system' using errcode = '42501';
     end if;
     if old.user_id = auth.uid() then
-      -- Khong ai tu nang quyen / tu duyet minh; chi duoc tu roi (active/pending/invited -> left).
       if new.role is distinct from old.role or new.student_code is distinct from old.student_code
-         or new.class_name is distinct from old.class_name or new.joined_at is distinct from old.joined_at
-         or (new.status is distinct from old.status and new.status <> 'left'
-             and not (old.status = 'invited' and new.status = 'active'))
-         or (new.status = 'left' and old.status = 'left' and new.left_at is distinct from old.left_at) then
-        raise exception 'membership: a member may not change their own role or status (except leaving)'
+         or new.class_name is distinct from old.class_name
+         or (moved and not ((old.status = 'invited' and new.status = 'active')
+                            or (new.status = 'left' and old.status <> 'left'))) then
+        raise exception 'membership: a member may not change their own role or status (except accepting an invitation or leaving)'
           using errcode = '42501';
       end if;
+    elsif moved and not (
+        (old.status = 'pending' and new.status in ('active', 'left'))
+        or (old.status in ('active', 'invited') and new.status = 'left' )
+        or (old.status = 'left' and new.status in ('pending', 'active') and old.joined_at is not null)) then
+      raise exception 'membership: this status change is not allowed (an invited member must accept themself)'
+        using errcode = '42501';
     end if;
+  end if;
+  if moved and new.status = 'active' and new.joined_at is null then
+    new.joined_at := now();
+  end if;
+  if moved and new.status = 'left' and new.left_at is null then
+    new.left_at := now();
+  end if;
+  return new;
+end $$;
+
+-- Them dong tu API: chi 'invited' (policy), khong tu dat joined_at/left_at.
+create or replace function public.guard_membership_insert() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if current_user in ('anon', 'authenticated') and not public.is_platform_admin()
+     and (new.joined_at is not null or new.left_at is not null) then
+    raise exception 'membership: joined_at and left_at are managed by the system' using errcode = '42501';
+  end if;
+  if new.status = 'active' and new.joined_at is null then
+    new.joined_at := now();
   end if;
   return new;
 end $$;
@@ -340,6 +372,9 @@ create trigger organization_guard_update before update on public.organization
 drop trigger if exists membership_guard_update on public.membership;
 create trigger membership_guard_update before update on public.membership
   for each row execute function public.guard_membership_update();
+drop trigger if exists membership_guard_insert on public.membership;
+create trigger membership_guard_insert before insert on public.membership
+  for each row execute function public.guard_membership_insert();
 drop trigger if exists guardian_link_guard_update on public.guardian_link;
 create trigger guardian_link_guard_update before update on public.guardian_link
   for each row execute function public.guard_guardian_link_update();
@@ -386,7 +421,7 @@ grant select on public.email_quota to authenticated;
 revoke all on function public.is_platform_admin(), public.has_role(uuid, text[]), public.is_member(uuid),
   public.is_guardian_of(uuid, uuid), public.is_guardian_of_any(uuid), public.admin_has_student(uuid, uuid),
   public.is_admin_of_member(uuid),
-  public.guard_organization_update(), public.guard_membership_update(),
+  public.guard_organization_update(), public.guard_membership_update(), public.guard_membership_insert(),
   public.guard_guardian_link_update(), public.guard_invite_update(),
   public.audit_log_append_only(), public.audit_row_change() from public, anon, authenticated;
 grant execute on function public.is_platform_admin(), public.has_role(uuid, text[]), public.is_member(uuid),

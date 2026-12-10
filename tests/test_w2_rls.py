@@ -311,6 +311,12 @@ WRITES = [
     ("mem: admin sua HS truong khac", "a1", _upd("membership", "class_name='10A'", "user_id='%s'" % U["s3"]), False),
     ("mem: admin sua lop HS truong minh", "a1", _upd("membership", "class_name='10A'", "user_id='%s'" % U["s1"]), True),
     ("mem: admin chuyen HS sang truong khac", "a1", _upd("membership", "org_id='%s'" % ORG2, "user_id='%s'" % U["s1"]), False),
+    ("mem: admin dat joined_at khi them", "a1", "insert into public.membership (org_id, user_id, role, status, joined_at) values ('%s','%s','student','invited', now())" % (ORG1, U["n1"]), False),
+    ("mem: admin sua joined_at", "a1", _upd("membership", "joined_at=now() - interval '1 day'", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin sua left_at", "a1", _upd("membership", "left_at=now()", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin ha active xuong pending", "a1", _upd("membership", "status='pending'", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin dat lai invited", "a1", _upd("membership", "status='invited'", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin cho HS (da vao truong) roi truong", "a1", _upd("membership", "status='left'", "user_id='%s'" % U["s1"]), True),
     ("mem: HS tu roi truong", "s1", _upd("membership", "status='left'", "user_id='%s'" % U["s1"]), True),
     ("mem: HS tu doi ma HS", "s1", _upd("membership", "student_code='S999'", "user_id='%s'" % U["s1"]), False),
     ("mem: HS sua HS khac", "s1", _upd("membership", "status='left'", "user_id='%s'" % U["s2"]), False),
@@ -518,3 +524,50 @@ def test_phu_huynh_mat_quyen_khi_con_roi_truong(pg):
         select 'org=' || count(*) from public.organization;""" % (U["s1"], U["s1"]))
     assert rc == 0, err
     assert "prof=0" in out and "mem=0" in out and "org=0" in out
+
+
+# ------------------------------------------------------------------ vong invited -> left -> active (checker L1 vong 2, FIX 3)
+@pytest.mark.parametrize("dich", ["active", "pending"])
+def test_admin_khong_kich_hoat_dong_left_chua_tung_vao_truong(pg, dich):
+    rc, out, err = _as(pg, "a1", "", """
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
+        update public.membership set status = 'left' where org_id = '%s' and user_id = '%s';
+        update public.membership set status = '%s' where org_id = '%s' and user_id = '%s';"""
+                       % (ORG1, U["s3"], ORG1, U["s3"], dich, ORG1, U["s3"]))
+    assert rc != 0 and "not allowed" in err
+
+
+def test_admin_khong_the_doc_ho_so_HS_O2_sau_vong_left(pg):
+    rc, out, err = _as(pg, "a1", "", """
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
+        update public.membership set status = 'left' where org_id = '%s' and user_id = '%s';
+        select 'seen=' || count(*) from public.profile where user_id = '%s';"""
+                       % (ORG1, U["s3"], ORG1, U["s3"], U["s3"]))
+    assert rc == 0, err
+    assert out.endswith("seen=0")
+
+
+def test_admin_cho_vao_lai_nguoi_tung_vao_truong(pg):
+    rc, out, err = _as(pg, "a1", "", """
+        update public.membership set status = 'left' where user_id = '%s';
+        update public.membership set status = 'active' where user_id = '%s' returning 'back';
+        select 'joined=' || (joined_at is not null) || ' left=' || (left_at is not null)
+          from public.membership where user_id = '%s';""" % (U["s1"], U["s1"], U["s1"]))
+    assert rc == 0, err
+    assert "back" in out and out.endswith("joined=true left=true")
+
+
+def test_joined_at_do_he_thong_dat_khi_chap_nhan_va_khi_duyet(pg):
+    rc, out, err = _as(pg, "n1", "insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');"
+                       % (ORG1, U["n1"]), """
+        select 'before=' || (joined_at is null) from public.membership where user_id = '%s';
+        update public.membership set status = 'active' where user_id = '%s';
+        select 'after=' || (joined_at is not null) from public.membership where user_id = '%s';"""
+                       % (U["n1"], U["n1"], U["n1"]))
+    assert rc == 0, err
+    assert "before=true" in out and out.endswith("after=true")
+    rc, out, err = _as(pg, "a1", "", """
+        update public.membership set status = 'active' where user_id = '%s';
+        select 'x1=' || (joined_at is not null) from public.membership where user_id = '%s';""" % (U["x1"], U["x1"]))
+    assert rc == 0, err
+    assert out.endswith("x1=true")

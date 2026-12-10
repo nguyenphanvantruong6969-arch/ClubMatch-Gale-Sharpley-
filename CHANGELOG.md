@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-10 — W2-L1 FIX 2 (web): sửa lỗi vòng `invited → left → active` (checker vòng 2)
+
+- Migration: `guard_membership_update` viết lại thành bảng chuyển trạng thái: chính người đó chỉ `invited→active` hoặc `→left`; admin chỉ `pending→active|left`, `active|invited→left`, `left→pending|active` CHỈ khi `old.joined_at` không null; không đặt lại `invited`, không hạ `active→pending`. `joined_at`/`left_at` do trigger đặt (không ghi được từ API, kể cả khi thêm); thêm trigger `guard_membership_insert`.
+- Rà đường trạng thái khác: không còn đường nào để admin đưa người chưa từng chấp nhận/được duyệt thành `pending|active` (là điều kiện để đọc hồ sơ qua `is_admin_of_member`).
+- Tests: 276 → 287 ca (vòng left cho cả `active` và `pending`, không đọc được hồ sơ HS O2 sau vòng left, cho vào lại người từng vào, `joined_at` do hệ thống đặt, admin không sửa/đặt `joined_at`/`left_at`). `kiem_nhanh` 7/7.
+
 ## 2026-12-10 — W2-L1 FIX 1 (web): sửa 2 lỗi checker — đọc hồ sơ xuyên trường, giả mạo đồng ý của phụ huynh
 
 - Migration: admin chỉ được thêm `membership` ở trạng thái `invited` (người được mời tự chấp nhận `invited→active`; admin không kích hoạt hộ); `is_admin_of_member` chỉ tính dòng `pending|active`; `guardian_link` chỉ tạo/xác nhận khi con LÀ học sinh `active` của `org_id` (hàm mới `admin_has_student`); mọi nhánh phụ huynh (`is_member`, `is_guardian_of`, hàm mới `is_guardian_of_any`) đòi con còn là học sinh active (con rời trường → phụ huynh mất quyền). `consent`: `tos/privacy` không có `subject_user_id`; `parent` chỉ khi là phụ huynh đã xác minh của con.
