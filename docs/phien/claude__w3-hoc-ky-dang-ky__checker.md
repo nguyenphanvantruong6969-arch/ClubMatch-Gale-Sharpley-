@@ -20,3 +20,25 @@ RLS matrix: L1 has no SQL, so nothing new to test. `tests/test_w2_rls.py` was NO
 Notes (not blocking):
 1. `web/api/so_nhap/xuat.py` has no auth and accepts up to 8 MB: L3 must put the admin gate in front (the file says so). Do not ship before that.
 2. `web/api/_dong_co` is generated at build time; the parity test works because it imports kiosk modules from the repo root.
+
+## L2 — cc2249d..9dba22e — PASS (0 FIX)
+
+Checked at head `9dba22e` (range includes W2 + W1 merges). Real Postgres 16 started locally (not skipped).
+
+| Check (§2 L2) | Result |
+|---|---|
+| RLS enabled on all 9 new tables, default deny, 4 verbs each | OK: grants revoked from anon/authenticated first, then column-level grants; every table has select/insert/update(or none by design)/delete policies. |
+| Student writes only own rows and only in OPEN; not another student's | OK: registration/preference/medal policies use `my_student_membership`/`owns_registration` + `term_phase = 'OPEN'`; composite FKs `(registration_id, term_id)` stop a row pointing at a different term's phase. |
+| Teacher cannot read rankings | OK: registration/preference/medal select = owner, term admin, verified guardian only; staff excluded (test `test_staff_khong_doc_duoc_nguyen_vong_du_gan_va_co_so_dem`). |
+| `club_demand` counts only | OK: view yields club_id, chosen (submitted only), capacity; filtered by `club_demand_visible`; no student column. |
+| Type lock + capacity/max_groups only up | OK in `guard_club` (type locked rk≥2; DEMAND_REVIEW allows only capacity/max_groups up + description/photo). |
+| Phase moves only via `chuyen_giai_doan` | OK: direct admin `UPDATE term SET phase` fails twice over: no column grant, and trigger `guard_term_update` still blocks when the grant is given (tests at `test_authenticated_khong_co_quyen_cot_phase`, `test_trigger_chan_doi_phase_ke_ca_khi_co_quyen_cot`). Function is SECURITY DEFINER, `search_path=''`, executable only by authenticated/service_role, anon refused. |
+| Audit rows written | OK: `chuyen_giai_doan` and W3 table changes logged; drafts not logged; other school's admin cannot read them. |
+| SQL guards match TS | OK: `test_bang_chuyen_trung_voi_typescript`, `test_ma_loi_guard_cua_sql_co_trong_typescript`. |
+
+Gates run by checker: `pytest tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w1_mau_demo.py` = 696 passed (W2 matrix still green after merge); web lint, typecheck, vitest 7 files / 74 tests green; L1 parity test still 8 passed. `web.yml` now runs both RLS files.
+
+Notes (not blocking):
+1. SQL `PRECHECK>OPEN` counts ALL active students of the school as demand per day, while TS `soHocSinhCoHoatDong` is per day. SQL is the stricter (safer) side; L3 should decide which number the PRECHECK screen shows so words and gate agree.
+2. SQL returns `warnings: []`; the TS warning `free_du_bao_vuot_phong` (from term 2) has no SQL twin yet. Fine for the first term.
+3. Direct admin `UPDATE term SET opens_at/closes_at` is allowed in any phase (only `engine_config` locks from OPEN). Acceptable; confirm in L3 UI.
