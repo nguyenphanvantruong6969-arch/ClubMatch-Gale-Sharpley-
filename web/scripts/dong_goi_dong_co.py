@@ -10,13 +10,13 @@ trong hàm và `__import__("x")` / `importlib.import_module("x")` với chuỗi 
 (main.py, browser_host.py, pywebview) không được kéo vào; nếu đường import chạm tới chúng thì dừng báo lỗi.
 
 Tệp sinh ra là BẢN SAO (gitignore): một nguồn sự thật duy nhất ở thư mục gốc kho. Chạy lại bao nhiêu lần
-cũng ra cùng kết quả (xoá thư mục đích rồi chép lại).
+cũng ra cùng kết quả; chỉ ghi tệp khi nội dung khác nên chạy song song không đụng nhau.
 """
 
 import ast
 import os
-import shutil
 import sys
+import time
 
 GOC = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *([os.pardir] * 2)))
 DICH = os.path.join(GOC, "web", "api", "_dong_co")
@@ -61,7 +61,7 @@ def tim_module():
         hang.extend(_import_cua(os.path.join(GOC, ten + ".py"), noi_bo) - thay)
     bi_cam = sorted(thay & CAM)
     if bi_cam:
-        raise SystemExit("động cơ kéo theo module giao diện/dựng gói: %s" % ", ".join(bi_cam))
+        raise SystemExit("dong co keo theo module giao dien/dung goi: %s" % ", ".join(bi_cam))
     return sorted(thay)
 
 
@@ -73,17 +73,47 @@ DU_LIEU_MAU = {
 }
 
 
+def _chep_neu_khac(nguon, dich):
+    """Chỉ ghi khi nội dung khác: chạy lại hoặc chạy song song (test xdist trên Windows) không đụng tệp đang được nạp."""
+    with open(nguon, "rb") as f:
+        moi = f.read()
+    try:
+        with open(dich, "rb") as f:
+            if f.read() == moi:
+                return
+    except OSError:
+        pass
+    os.makedirs(os.path.dirname(dich), exist_ok=True)
+    tam = "%s.tmp%d" % (dich, os.getpid())
+    with open(tam, "wb") as f:
+        f.write(moi)
+    for lan in range(20):
+        try:
+            os.replace(tam, dich)
+            return
+        except PermissionError:      # Windows: tệp đang mở bởi tiến trình khác; thử lại ngắn
+            time.sleep(0.1)
+    os.replace(tam, dich)
+
+
 def dong_goi():
+    """Làm cho DICH chứa đúng và chỉ các tệp mong đợi. Tất định, idempotent, an toàn khi chạy song song."""
     ds = tim_module()
-    if os.path.isdir(DICH):
-        shutil.rmtree(DICH)
-    os.makedirs(DICH)
-    for ten in ds:
-        shutil.copy2(os.path.join(GOC, ten + ".py"), os.path.join(DICH, ten + ".py"))
-    mau = os.path.join(DICH, "du_lieu_mau")
-    os.makedirs(mau)
+    mong = {ten + ".py": os.path.join(GOC, ten + ".py") for ten in ds}
     for tep in DU_LIEU_MAU.values():
-        shutil.copy2(os.path.join(GOC, "du_lieu_test", tep), os.path.join(mau, tep))
+        mong[os.path.join("du_lieu_mau", tep)] = os.path.join(GOC, "du_lieu_test", tep)
+    os.makedirs(DICH, exist_ok=True)
+    for rel, nguon in mong.items():
+        _chep_neu_khac(nguon, os.path.join(DICH, rel))
+    for goc_, thu_muc, tep_ in os.walk(DICH):       # xoá tệp thừa (module đã bị bỏ khỏi động cơ), không đụng __pycache__
+        thu_muc[:] = [d for d in thu_muc if d != "__pycache__"]
+        for f in tep_:
+            rel = os.path.relpath(os.path.join(goc_, f), DICH)
+            if rel not in mong and ".tmp" not in f:
+                try:
+                    os.remove(os.path.join(goc_, f))
+                except OSError:
+                    pass
     return ds
 
 
@@ -92,4 +122,4 @@ if __name__ == "__main__":
         print("\n".join(tim_module()))
     else:
         ds = dong_goi()
-        print("đã chép %d module vào %s" % (len(ds), os.path.relpath(DICH, GOC)))
+        print("da chep %d module vao %s" % (len(ds), os.path.relpath(DICH, GOC)))

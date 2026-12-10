@@ -78,8 +78,9 @@ def _chay(ma, *args):
 
 @pytest.fixture(scope="module")
 def goi():
-    r = subprocess.run([sys.executable, SCRIPT_GOI], capture_output=True, text=True, encoding="utf-8")
-    assert r.returncode == 0, r.stderr
+    r = subprocess.run([sys.executable, "-B", SCRIPT_GOI], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       text=True, encoding="utf-8", errors="replace")
+    assert r.returncode == 0, r.stdout[-1500:]
     return r
 
 
@@ -142,7 +143,7 @@ def _nap_run():
 
 @pytest.mark.parametrize("ten", ["../etc/passwd", "/etc/passwd", "dqt120/../dqt800", "khong_co", "", None, 7,
                                  "DQT120", "dqt120.xlsx"])
-def test_ten_bo_khong_hop_le_bi_tu_choi(ten):
+def test_ten_bo_khong_hop_le_bi_tu_choi(ten, goi):
     m = _nap_run()
     kq = m.chay(ten, 1)
     assert kq["ok"] is False and kq["data"] is None
@@ -150,7 +151,7 @@ def test_ten_bo_khong_hop_le_bi_tu_choi(ten):
 
 
 @pytest.mark.parametrize("seed", [True, -1, 1.5, "1", None, 2 ** 31])
-def test_seed_khong_hop_le_bi_tu_choi(seed):
+def test_seed_khong_hop_le_bi_tu_choi(seed, goi):
     kq = _nap_run().chay("dqt120", seed)
     assert kq["ok"] is False and kq["errors"][0]["code"] == "dk_chot_seed_sai"
 
@@ -166,19 +167,19 @@ def test_ma_loi_co_trong_i18n_errors():
     assert ma <= set(i18n_errors.MESSAGES), ma - set(i18n_errors.MESSAGES)
 
 
-def test_chi_ghi_duoi_tmp_va_don_sach(tmp_path):
+def test_chi_ghi_duoi_tmp_va_don_sach(tmp_path, goi):
     m = _nap_run()
     goc_tam = tmp_path / "w0"
     goc_tam.mkdir()
     kq = m.chay("dqt120", 3, thu_muc_tam=str(goc_tam))
-    assert kq["ok"]
+    assert kq["ok"], kq["errors"]
     assert list(goc_tam.iterdir()) == []            # workspace tạm bị xoá sau khi chạy
     # Không có đường nào ghi ra ngoài thư mục tạm: không có tham số đường dẫn từ người gọi.
     import inspect
     assert "path" not in str(inspect.signature(m.chay)).replace("thu_muc_tam", "")
 
 
-def test_handler_http_tra_ok_data_errors():
+def test_handler_http_tra_ok_data_errors(goi):
     import io
     m = _nap_run()
 
@@ -200,7 +201,7 @@ def test_handler_http_tra_ok_data_errors():
     h = Gia(json.dumps({"dataset": "dqt120", "seed": 5}).encode())
     h.do_POST()
     kq = json.loads(h.wfile.getvalue())
-    assert h.ma == 200 and set(kq) == {"ok", "data", "errors"} and kq["ok"] and len(kq["data"]["sha256"]) == 64
+    assert h.ma == 200 and set(kq) == {"ok", "data", "errors"} and kq["ok"] and len(kq["data"]["sha256"]) == 64, kq
     for body in (b"khong phai json", b"[1]", json.dumps({"dataset": "../x"}).encode()):
         h = Gia(body)
         h.do_POST()
