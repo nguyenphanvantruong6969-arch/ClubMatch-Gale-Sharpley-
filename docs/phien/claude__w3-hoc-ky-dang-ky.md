@@ -40,10 +40,10 @@ with the kiosk. Challenges/quiz = W4; allocation on the web = W5. No kiosk code 
       demand, never another student's ranking; cross-org denied; parent read-only of child.
 
 ### L3 — admin + teacher screens
-- [ ] `/a/[org]/hoc-ky`: create term (or copy previous: clubs, staff, reserve groups), session days, phase bar
+- [x] `/a/[org]/hoc-ky`: create term (or copy previous: clubs, staff, reserve groups), session days, phase bar
       with the next action and the guard failures listed in words (PRECHECK screen), Sổ nhập export button.
-- [ ] Clubs: list, approve SELECTIVE, assign staff, reserve groups (old members / board) by CSV of student codes.
-- [ ] `/t/[org]`: teacher setup form (5 questions, plain Vietnamese, auto type shown with the reason), own clubs.
+- [x] Clubs: list, approve SELECTIVE, assign staff, reserve groups (old members / board) by CSV of student codes.
+- [x] `/t/[org]`: teacher setup form (5 questions, plain Vietnamese, auto type shown with the reason), own clubs.
 
 ### L4 — student registration + progress dashboard
 - [ ] `/s/[org]`: per day: club tiles (DESIGN.md: initial or photo, one line, type chip, Seat Counter polled every
@@ -78,6 +78,8 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 ## Needs Truong
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
 - [ ] FA_DAA_VISION §4.3 says students do NOT see demand while registering; the W3 plan (L4 Seat Counter) shows it. L2 follows the plan (members see `club_demand` counts from OPEN). To hide it: one line in `club_demand_visible`. Truong decides.
+- [ ] L3: Sổ nhập has no challenge scores until W4 (no score table), so the kiosk drops SELECTIVE choices without a score. Enter those scores in the kiosk, or do W4 first. Default: leave as is.
+- [ ] L3: sign-in does not exist yet (W2-L2). Portal pages read the access token from cookie `sb-access-token` (`web/src/lib/auth/phien.ts::layToken`); W2-L2 must change only that function and set the cookie `SameSite=Lax`. Env names in `web/.env.example`: SUPABASE_URL, SUPABASE_ANON_KEY (also needed by the Python function `api/so_nhap/xuat.py`).
 - [ ] L2 added columns beyond KIEN_TRUC §5: `club.max_groups`, `term.phase_changed_at`, `term.allocation_done_at` (needed for FREE capacity and the 5-day/48-hour/3-day guards). SELECTIVE "valid challenge" reads `club.setup_answers` until W4 adds `challenge`.
 
 ## Current state

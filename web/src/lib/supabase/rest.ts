@@ -1,0 +1,110 @@
+/**
+ * Máy khách PostgREST tối giản (Supabase) bằng `fetch`, không thêm thư viện. Mọi lời gọi mang token của CHÍNH người dùng,
+ * nên Row-Level Security (W2/W3 L2) quyết định ai thấy và ghi gì; mã ở đây không tự kiểm quyền.
+ * Trả `{ok, data, errors}` với `errors = [{code, params}]` (bất biến 6); câu chữ nằm ở messages `hocKy.loi.*`.
+ */
+export interface Loi {
+  code: string;
+  params: Record<string, string | number>;
+}
+
+export interface Kq<T> {
+  ok: boolean;
+  data: T | null;
+  errors: Loi[];
+}
+
+export interface CauHinhRest {
+  url: string;
+  anonKey: string;
+}
+
+export function cauHinhTuMoiTruong(env: Record<string, string | undefined> = process.env): CauHinhRest | null {
+  const url = (env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
+  const anonKey = env.SUPABASE_ANON_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+  return url && anonKey ? { url, anonKey } : null;
+}
+
+const loi = (code: string, params: Loi["params"] = {}): Loi => ({ code, params });
+const that = <T = never>(code: string, params: Loi["params"] = {}): Kq<T> => ({ ok: false, data: null, errors: [loi(code, params)] });
+
+/** Mã lỗi hiển thị cho một phản hồi lỗi của PostgREST. */
+export function maLoiTuHttp(status: number, body: unknown): string {
+  const pg = typeof body === "object" && body !== null ? String((body as { code?: unknown }).code ?? "") : "";
+  if (status === 401) return "khong_dang_nhap";
+  if (status === 403 || pg === "42501") return "khong_du_quyen";
+  if (pg === "23505") return "da_ton_tai";
+  if (pg.startsWith("23") || pg === "22P02" || status === 400 || status === 422) return "du_lieu_sai";
+  if (status === 404 || status === 406) return "khong_tim_thay";
+  return "loi_chung";
+}
+
+export class Rest {
+  constructor(
+    private readonly cfg: CauHinhRest,
+    private readonly token: string,
+    private readonly goi: typeof fetch = fetch,
+  ) {}
+
+  private async chay<T>(duong: string, init: RequestInit, hopLe: (b: unknown) => boolean = () => true): Promise<Kq<T>> {
+    let res: Response;
+    try {
+      res = await this.goi(`${this.cfg.url}/rest/v1/${duong}`, {
+        ...init,
+        cache: "no-store",
+        headers: {
+          apikey: this.cfg.anonKey,
+          Authorization: `Bearer ${this.token}`,
+          "Content-Type": "application/json",
+          ...((init.headers as Record<string, string>) ?? {}),
+        },
+      });
+    } catch {
+      return that("khong_ket_noi");
+    }
+    let body: unknown = null;
+    const text = await res.text();
+    if (text) {
+      try {
+        body = JSON.parse(text);
+      } catch {
+        return that("loi_chung");
+      }
+    }
+    if (!res.ok) return that(maLoiTuHttp(res.status, body));
+    if (!hopLe(body)) return that("khong_du_quyen");
+    return { ok: true, data: body as T, errors: [] };
+  }
+
+  /** `query` đã mã hóa, ví dụ `org_id=eq.<uuid>&select=id,name&order=name`. */
+  select<T>(bang: string, query = ""): Promise<Kq<T[]>> {
+    return this.chay<T[]>(`${bang}${query ? `?${query}` : ""}`, { method: "GET" });
+  }
+
+  insert<T>(bang: string, dong: object | object[]): Promise<Kq<T[]>> {
+    return this.chay<T[]>(bang, { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(dong) },
+      (b) => Array.isArray(b) && b.length > 0);
+  }
+
+  /** RLS lọc im lặng: không dòng nào bị sửa nghĩa là không có quyền (hoặc không có dòng), nên coi là `khong_du_quyen`. */
+  patch<T>(bang: string, query: string, thayDoi: object): Promise<Kq<T[]>> {
+    return this.chay<T[]>(`${bang}?${query}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(thayDoi) },
+      (b) => Array.isArray(b) && b.length > 0);
+  }
+
+  delete<T>(bang: string, query: string): Promise<Kq<T[]>> {
+    return this.chay<T[]>(`${bang}?${query}`, { method: "DELETE", headers: { Prefer: "return=representation" } },
+      (b) => Array.isArray(b) && b.length > 0);
+  }
+
+  /** Hàm SQL của chúng ta (`chuyen_giai_doan`, `kiem_tra_chuyen`, `sao_chep_hoc_ky`) đã trả sẵn `{ok, data, errors}`. */
+  async rpc<T>(ham: string, tham: object): Promise<Kq<T>> {
+    const r = await this.chay<unknown>(`rpc/${ham}`, { method: "POST", body: JSON.stringify(tham) });
+    if (!r.ok) return that<T>(r.errors[0].code, r.errors[0].params);
+    const b = r.data as { ok?: unknown; data?: unknown; errors?: unknown } | null;
+    if (b && typeof b === "object" && typeof b.ok === "boolean" && Array.isArray(b.errors)) {
+      return { ok: b.ok, data: (b.data ?? null) as T | null, errors: b.errors as Loi[] };
+    }
+    return { ok: true, data: r.data as T, errors: [] };
+  }
+}

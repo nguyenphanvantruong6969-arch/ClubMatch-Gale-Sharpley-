@@ -8,6 +8,7 @@ Moi lan thu ghi nam trong BEGIN ... ROLLBACK. Khong co Postgres thi skip (nhu W2
 Vai (tu fixture W2): a1 admin O1, a2 admin O2, s1/s2 HS O1, s3 HS O2, p1 phu huynh DA xac minh cua s1, p2 chua xac minh cua s2,
 c1 club_staff O1, x1 school_admin dang cho duyet O1, o1 khong thuoc truong nao, z1 platform admin. Them: s4 HS O1 (chua dang ky).
 """
+import glob
 import os
 import re
 
@@ -690,7 +691,7 @@ def test_bang_chuyen_trung_voi_typescript(pg):  # noqa: F811
 
 def test_ma_loi_guard_cua_sql_co_trong_typescript(pg):  # noqa: F811
     ts = open(os.path.join(ROOT, "web", "src", "lib", "hoc_ky", "giai_doan.ts"), encoding="utf-8").read()
-    sql = open(os.path.join(ROOT, "web", "supabase", "migrations", "20261210130000_w3_hoc_ky.sql"), encoding="utf-8").read()
+    sql = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(ROOT, "web", "supabase", "migrations", "*_w3_*.sql"))))
     ma_sql = set(re.findall(r"'((?:chua_|ngay_|tuyen_chon_|cong_mo_|demand_review_|khieu_nai_|chuyen_khong_)[a-z_0-9]+)'", sql))
     assert ma_sql, "khong tim thay ma loi trong SQL"
     thieu = {m for m in ma_sql if '"%s"' % m not in ts and "'%s'" % m not in ts}
@@ -854,3 +855,92 @@ def test_chuyen_open_closed_ranh_gioi_120_gio(pg):  # noqa: F811
         j, phase, _ = _json_va_phase(_goi(pg, "a1", "TO", "CLOSED", pre)[1])
         assert j["ok"] is ok and phase == ("CLOSED" if ok else "OPEN"), gio
 
+
+
+# ------------------------------------------------------------------ L3: kiem_tra_chuyen (chay thu), sao_chep_hoc_ky, khoa han dang ky
+def _kt(pg, actor, term, to, pre_su=""):  # noqa: F811
+    import json
+    rc, out, err = _as(pg, actor, pre_su, "select public.kiem_tra_chuyen('%s', '%s')::text;" % (G[term], to) +
+                       "reset role; select phase from public.term where id = '%s';" % G[term] +
+                       "select count(*) from public.audit_log where entity_id = '%s' and action = 'chuyen_giai_doan';" % G[term])
+    assert rc == 0, err
+    lines = out.splitlines()
+    return json.loads(lines[-3]), lines[-2], int(lines[-1])
+
+
+def test_kiem_tra_chuyen_khong_doi_gi_va_cho_cung_ket_qua_voi_chuyen(pg):  # noqa: F811
+    j, phase, n = _kt(pg, "a1", "TP", "OPEN")
+    assert j["ok"] is False and {e["code"] for e in j["errors"]} >= {"ngay_thieu_clb_tu_do", "tuyen_chon_chua_duyet"}
+    assert phase == "PRECHECK" and n == 0
+    rc, out, err = _goi(pg, "a1", "TP", "OPEN")
+    assert _json_va_phase(out)[0]["errors"] == j["errors"]            # cung loi, cung thu tu
+    j, phase, n = _kt(pg, "a1", "TS", "PRECHECK")                     # hop le: van KHONG doi pha, khong ghi nhat ky
+    assert j["ok"] is True and phase == "SETUP" and n == 0
+
+
+@pytest.mark.parametrize("actor", ["s1", "c1", "a2", "x1", "p1", "o1"])
+def test_kiem_tra_chuyen_chi_admin(pg, actor):  # noqa: F811
+    j, _, _ = _kt(pg, actor, "TS", "PRECHECK")
+    assert [e["code"] for e in j["errors"]] == ["khong_du_quyen"]
+
+
+def _copy(pg, actor, src, ten, tail=""):  # noqa: F811
+    import json
+    rc, out, err = _as(pg, actor, "", "select public.sao_chep_hoc_ky('%s', '%s')::text;" % (G[src], ten) + tail)
+    assert rc == 0, err
+    lines = out.splitlines()
+    return json.loads(lines[0]), lines[1:]
+
+
+def test_sao_chep_chi_copy_cau_truc_khong_copy_du_lieu_hoc_sinh(pg):  # noqa: F811
+    tail = ("reset role; select 'reg=' || (select count(*) from public.registration) || ' pref=' || (select count(*) from public.preference) "
+            "|| ' med=' || (select count(*) from public.medal);"
+            "select 'rm=' || (select count(*) from public.reserve_member m join public.reserve_group g on g.id = m.group_id "
+            "where g.name = 'Ban dieu hanh' and g.term_id <> '%s');" % G["TO"] +
+            "select 'cp=' || copied_from::text || ' ph=' || phase || ' al=' || (allocation_done_at is null)::text || ' op=' || (opens_at is null)::text "
+            "from public.term where name = 'Ky sau';"
+            "select 'ap=' || string_agg(c.name || ':' || c.approved, ',' order by c.name) from public.club c join public.term t on t.id = c.term_id "
+            "where t.name = 'Ky sau';"
+            "select 'by=' || count(*) from public.club c join public.term t on t.id = c.term_id where t.name = 'Ky sau' and c.created_by = '%s';" % U["a1"] +
+            "select 'au=' || count(*) from public.audit_log where action = 'sao_chep_hoc_ky' and actor_id = '%s';" % U["a1"])
+    j, rest = _copy(pg, "a1", "TO", "Ky sau", tail)
+    assert j["ok"] is True, j
+    assert j["data"] == {"term_id": j["data"]["term_id"], "days": 2, "clubs": 6, "staff": 2, "reserve_groups": 1}
+    got = "\n".join(rest)
+    assert "reg=5 pref=6 med=2" in got                        # 5 phieu, 6 nguyen vong, 2 huy chuong: khong them dong nao
+    assert "rm=0" in got                                       # nhom du tru chi mang TEN, khong mang thanh vien
+    assert "cp=%s ph=SETUP al=true op=true" % G["TO"] in got
+    assert "F1:true,F2:true,L1:true,L2:true,S1:false,SU:false" in got     # Tuyen chon phai duyet lai
+    assert "by=6" in got and "au=1" in got
+
+
+@pytest.mark.parametrize("actor", ["s1", "c1", "a2", "x1", "p1", "o1", "n1"])
+def test_sao_chep_chi_admin_cua_truong(pg, actor):  # noqa: F811
+    j, _ = _copy(pg, actor, "TO", "Ky x")
+    assert j["ok"] is False and [e["code"] for e in j["errors"]] == ["khong_du_quyen"]
+
+
+def test_sao_chep_hoc_ky_truong_khac_bi_tu_choi(pg):  # noqa: F811
+    j, _ = _copy(pg, "a1", "T2", "Ky x")
+    assert [e["code"] for e in j["errors"]] == ["khong_du_quyen"]
+
+
+def test_sao_chep_ten_sai_hoac_trung(pg):  # noqa: F811
+    assert _copy(pg, "a1", "TO", "   ")[0]["errors"][0]["code"] == "ten_hoc_ky_sai"
+    assert _copy(pg, "a1", "TO", "Open")[0]["errors"][0]["code"] == "ten_hoc_ky_da_co"
+
+
+def test_sao_chep_giu_staff_chi_khi_van_la_club_staff_active(pg):  # noqa: F811
+    pre = "update public.membership set status = 'left' where user_id = '%s' and role = 'club_staff';" % U["c1"]
+    import json
+    rc, out, err = _as(pg, "a1", pre, "select public.sao_chep_hoc_ky('%s', 'Ky y')::text;" % G["TO"])
+    assert rc == 0, err
+    assert json.loads(out.splitlines()[-1])["data"]["staff"] == 0
+
+
+def test_han_dang_ky_khoa_tu_CLOSED(pg):  # noqa: F811
+    ok_open = pg.changes("a1", _up("term", "closes_at = now() + interval '30 days'", "TO"))
+    assert ok_open is True                                     # OPEN: gia han duoc
+    assert pg.changes("a1", _up("term", "closes_at = now() + interval '30 days'", "TC")) is False
+    assert pg.changes("a1", _up("term", "opens_at = now() - interval '30 days'", "TD")) is False
+    assert pg.changes("a1", _up("term", "name = 'Doi ten khi dong'", "TC")) is True

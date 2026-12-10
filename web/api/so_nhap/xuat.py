@@ -3,18 +3,28 @@
 
 Một nguồn sự thật cho định dạng Sổ nhập là `so_nhap.py` (qua `dk2_so_nhap` -> `dang_ky_sang_xep.so_nhap_b64_tu_dk`);
 TypeScript không ghi xlsx. Mã động cơ nằm ở ../_dong_co/ (bản sao sinh bởi web/scripts/dong_goi_dong_co.py).
-POST {"dinhDang": 1, ...} -> {ok, data: {so_nhap_b64, so_clb, so_hs}, errors} (bất biến 6).
-Cổng xác thực quản trị gắn ở L3 (trang xuất của /a/[org]/hoc-ky); hàm này chỉ đổi định dạng, không lưu gì.
+POST {"term_id": "<uuid>", "du_lieu": {"dinhDang": 1, ...}} + header `Authorization: Bearer <jwt Supabase>`
+  -> {ok, data: {so_nhap_b64, so_clb, so_hs}, errors} (bất biến 6).
+L3: CỔNG XÁC THỰC. Trước khi đổi định dạng, hàm hỏi Supabase bằng CHÍNH token của người gọi: `rpc/term_admin(t)` (SQL, SECURITY DEFINER)
+chỉ trả true cho school_admin đang active của trường có học kỳ đó (hoặc platform admin). Đóng kín khi lỗi: thiếu cấu hình, token sai,
+Supabase không trả lời -> từ chối, không bao giờ cho qua. Địa chỉ Supabase lấy từ biến môi trường, không từ yêu cầu (không SSRF).
 """
 
 import json
 import os
+import re
 import sys
+import urllib.error
+import urllib.request
 from http.server import BaseHTTPRequestHandler
+from urllib.parse import urlparse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DONG_CO = os.environ.get("W0_DONG_CO_DIR") or os.path.join(AQUI, os.pardir, "_dong_co")
 TOI_DA_BYTE = 8 * 1024 * 1024
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+JWT = re.compile(r"^[A-Za-z0-9_-]{4,4096}\.[A-Za-z0-9_-]{4,4096}\.[A-Za-z0-9_-]{0,4096}$")
+HAN_GIAY = 8
 
 
 def _loi(code, **params):
@@ -29,6 +39,30 @@ def _nap_dong_co():
     import dang_ky_sang_xep
     import dk2_so_nhap
     return dk2_so_nhap, dang_ky_sang_xep
+
+
+def xac_thuc_admin(term_id, authorization, mo=urllib.request.urlopen):
+    """(ma_http, ma_loi | None). Chỉ trả (200, None) khi Supabase xác nhận token là admin của trường của `term_id`."""
+    token = authorization[7:].strip() if isinstance(authorization, str) and authorization[:7].lower() == "bearer " else ""
+    if not token or not JWT.match(token):
+        return 401, "khong_dang_nhap"
+    if not isinstance(term_id, str) or not UUID.match(term_id):
+        return 400, "tep_khong_hop_le"
+    goc = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    khoa = os.environ.get("SUPABASE_ANON_KEY") or ""
+    p = urlparse(goc)
+    if not khoa or not ((p.scheme == "https" and p.hostname) or (p.scheme == "http" and p.hostname in ("127.0.0.1", "localhost"))):
+        return 503, "chua_cau_hinh"
+    req = urllib.request.Request(goc + "/rest/v1/rpc/term_admin", data=json.dumps({"t": term_id}).encode("utf-8"), method="POST",
+                                 headers={"apikey": khoa, "Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    try:
+        with mo(req, timeout=HAN_GIAY) as r:
+            ket = json.loads(r.read(1024).decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        return (401, "khong_dang_nhap") if e.code in (401, 403) else (503, "khong_xac_thuc_duoc")
+    except (urllib.error.URLError, OSError, ValueError):
+        return 503, "khong_xac_thuc_duoc"
+    return (200, None) if ket is True else (403, "khong_du_quyen")
 
 
 def xuat(du_lieu):
@@ -57,11 +91,14 @@ class handler(BaseHTTPRequestHandler):
             if n > TOI_DA_BYTE:
                 return self._tra(413, _loi("tep_khong_hop_le", path="request"))
             body = json.loads(self.rfile.read(n) or b"{}")
-            if not isinstance(body, dict):
+            if not isinstance(body, dict) or not isinstance(body.get("du_lieu"), dict):
                 raise ValueError("body")
         except (ValueError, TypeError):
             return self._tra(400, _loi("tep_khong_hop_le", path="request"))
-        kq = xuat(body)
+        ma, loi = xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"))
+        if loi:
+            return self._tra(ma, _loi(loi))
+        kq = xuat(body["du_lieu"])
         self._tra(200 if kq["ok"] else 400, kq)
 
     def do_GET(self):
