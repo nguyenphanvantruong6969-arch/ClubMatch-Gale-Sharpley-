@@ -42,3 +42,24 @@ Notes (not blocking):
 1. SQL `PRECHECK>OPEN` counts ALL active students of the school as demand per day, while TS `soHocSinhCoHoatDong` is per day. SQL is the stricter (safer) side; L3 should decide which number the PRECHECK screen shows so words and gate agree.
 2. SQL returns `warnings: []`; the TS warning `free_du_bao_vuot_phong` (from term 2) has no SQL twin yet. Fine for the first term.
 3. Direct admin `UPDATE term SET opens_at/closes_at` is allowed in any phase (only `engine_config` locks from OPEN). Acceptable; confirm in L3 UI.
+
+## L3 — 9dba22e..ce61cfb — PASS (0 FIX)
+
+Checked at head `ce61cfb` (checker session, Sonnet). Real Postgres 16 started by the test harness (no skips).
+
+| Check (§2 L3) | Result |
+|---|---|
+| Guard failures shown in words | OK: `kiem_tra_chuyen` (dry run) and `chuyen_giai_doan` share one body; page maps each code via `moTaLoi` to vi/en text with params (`ngay_thieu_suc_chua`, `tuyen_chon_chua_duyet`, `cong_mo_chua_du_5_ngay`, ...). `loi_thong_bao.test.ts` scans TS, SQL and Python for codes, so a code without text fails CI. |
+| Copy-term copies no student data | OK: `sao_chep_hoc_ky` copies term (name, engine_config), session_day, club, club_staff (only if `can_be_staff`), reserve_group names. No registration, preference, medal, reserve_member. Audit row written; admin-only; name checked unique. |
+| SELECTIVE needs approval before OPEN | OK: copied clubs get `approved = (type <> 'SELECTIVE')`, so every copied SELECTIVE club needs fresh approval; PRECHECK guard `tuyen_chon_chua_duyet` blocks OPEN. |
+| L2 note 1 (PRECHECK number) | Resolved: the screen shows `soHocSinhActive` (all active students), the same number the SQL gate uses, and the message says "tất cả N học sinh đang học của trường". Words and gate agree. |
+| L2 note 3 (dates) | Resolved: L3 migration locks `opens_at/closes_at` from CLOSED. |
+| Export auth gate (L1 note 1) | OK: `xuat.py` calls `rpc/term_admin` with the caller's own token; missing config, bad token, Supabase down all refuse (fail closed); Supabase URL from env only (https, or http on localhost); `tests/test_w3_xuat_auth.py` covers it. Route also reads data with the caller's token (RLS). |
+| No kiosk file changed | OK: diff touches only `web/**`, `tests/test_w3_*`, docs, CHANGELOG. |
+
+Gates run by checker: `pytest tests/test_w3_rls.py tests/test_w2_rls.py tests/test_w3_xuat_auth.py tests/test_w3_xuat_so_nhap.py` = 735 passed; web `lint`, `typecheck`, `vitest` (12 files / 117 tests), `next build` green; `ruff check web/api tests/test_w3_*.py` clean.
+
+Notes (not blocking):
+1. `route.ts` builds the Python function URL from `req.url`; behind a proxy that trusts a spoofed Host header, the caller's own token could go to a host they chose. Only their own token, so low risk; prefer a fixed base URL from env in L4 or later.
+2. `sao_chep_hoc_ky` copies `engine_config` as is. Fine while it holds only options; if a seed or STB is ever stored there, strip it on copy (invariant 3: a new term needs a new lottery).
+3. Not verified here: sign-in does not exist yet (W2-L2), no live Supabase run, 360 px not measured (lead's manual pass is in the acceptance list).
