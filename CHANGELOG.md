@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-10 — W3-L2 (web): lược đồ học kỳ / CLB / đăng ký + RLS + ma trận test (mục W3 (web), không đụng kiosk)
+
+- `web/supabase/migrations/20261210130000_w3_hoc_ky.sql` (mới, chạy lại an toàn; sau migration W2): 9 bảng `term, session_day, club, club_staff, reserve_group, reserve_member, registration, preference, medal` + view `club_demand(club_id, chosen, capacity)` (chỉ số đếm, phiếu đã nộp). RLS bật cả 9 bảng, mặc định từ chối, mọi policy `to authenticated`. Khoá ngoại ghép `(day_id, term_id)`, `(club_id, term_id, day_id)`, `(registration_id, term_id)`... để CSDL tự ép mọi dòng con thuộc đúng học kỳ. Cột thêm so với KIEN_TRUC §5: `club.setup_answers`, `club.max_groups`, `term.copied_from`, `term.phase_changed_at`, `term.allocation_done_at`.
+- `chuyen_giai_doan(term, to)` (SECURITY DEFINER, `search_path` ghim): kiểm vai (admin của trường hoặc platform admin), bảng chuyển, điều kiện (cùng mã lỗi và tham số với `giai_doan.ts`), ghi `audit_log`; trả `{ok, data, errors}`. `term.phase` không có quyền UPDATE cho authenticated (+ trigger chặn dự phòng).
+- Trigger: loại CLB khoá từ OPEN; capacity/max_groups chỉ TĂNG ở DEMAND_REVIEW, ngoài SETUP/PRECHECK chỉ sửa được mô tả và ảnh; duyệt SELECTIVE chỉ admin; `engine_config` khoá từ OPEN; `registration.version/submitted_at` do hệ thống đặt; nhật ký cho bảng W3 (tự lưu nháp không ghi).
+- Quyền: học sinh chỉ ghi phiếu của mình và chỉ khi OPEN (huy chương: tối đa 1 mỗi CLB, mỗi loại 1 lần mỗi ngày, không cho CLB Tự do, hoán đổi vàng/bạc/đồng trong một giao dịch); giáo viên KHÔNG đọc được nguyện vọng của ai; phụ huynh đã xác minh chỉ đọc; admin đọc để xuất Sổ nhập.
+- `.github/workflows/web.yml`: job `rls` chạy thêm `tests/test_w3_rls.py`.
+- Tests: `tests/test_w3_rls.py` (mới, 401 ca, ~20 s, dùng lại hạ tầng Postgres của `test_w2_rls.py`): đọc 14 vai × 8 bảng + `club_demand`, ~190 ca ghi, đúng bảng chuyển giai đoạn của TypeScript (100 cặp), điều kiện PRECHECK→OPEN và các mốc giờ, nhật ký, vai mất quyền (invited/pending/left), phụ huynh chưa xác minh. Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L2.md` (1 lỗi chặn do test tìm ra và đã sửa: `capacity` NULL lọt ràng buộc). `kiem_nhanh` 7/7. Chưa chạy trên Actions.
+
 ## 2026-12-10 — W3-L1 (web): logic thuần của học kỳ + xuất Sổ nhập qua mã kiosk (mục W3 (web), không đụng kiosk)
 
 - `web/src/lib/hoc_ky/giai_doan.ts` (mới): 10 giai đoạn SETUP → … → ARCHIVED, bảng chuyển cho phép (tiến một bước, và PRECHECK → SETUP để sửa phiếu) kèm điều kiện từng lần chuyển: PRECHECK→OPEN theo FA_DAA_VISION §4.2 (mỗi ngày ≥ 1 CLB Tự do, sức chứa ngày ≥ số học sinh, CLB Tuyển chọn đã duyệt + có thử thách; cảnh báo từ kỳ 2), OPEN→CLOSED ≥ 5 ngày, DEMAND_REVIEW→ALLOCATED ≥ 48 giờ, ALLOCATED→PUBLISHED có lần xếp, APPEAL→MONITORING ≥ 3 ngày. Lỗi là `{code, params}`; câu chữ để i18n ở L3.

@@ -30,13 +30,13 @@ with the kiosk. Challenges/quiz = W4; allocation on the web = W5. No kiosk code 
       CSV/Sổ nhập column change.
 
 ### L2 — schema + RLS (merge W2 after its L1 PASS: needs `organization`, `membership`, `has_role`)
-- [ ] Migration `<ts>_w3_hoc_ky.sql`: `term, session_day, club, club_staff, reserve_group, reserve_member,
+- [x] Migration `<ts>_w3_hoc_ky.sql`: `term, session_day, club, club_staff, reserve_group, reserve_member,
       registration, preference, medal` per KIEN_TRUC §5 (+ `club.setup_answers jsonb`, `term.copied_from`).
-- [ ] Phase changes only through `chuyen_giai_doan(term_id, to)` (SECURITY DEFINER, pinned search_path): checks
+- [x] Phase changes only through `chuyen_giai_doan(term_id, to)` (SECURITY DEFINER, pinned search_path): checks
       role + allowed transition + guards, writes `audit_log`. Club `type` immutable from OPEN (trigger);
       `capacity` may only increase in DEMAND_REVIEW (trigger); preferences writable only in OPEN by their owner.
-- [ ] View `club_demand(club_id, chosen, capacity)`: counts only, no student rows, readable by members of the org.
-- [ ] Extend W2's RLS matrix: student edits only own registration and only in OPEN; teacher sees own clubs'
+- [x] View `club_demand(club_id, chosen, capacity)`: counts only, no student rows, readable by members of the org.
+- [x] Extend W2's RLS matrix: student edits only own registration and only in OPEN; teacher sees own clubs'
       demand, never another student's ranking; cross-org denied; parent read-only of child.
 
 ### L3 — admin + teacher screens
@@ -77,6 +77,8 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 
 ## Needs Truong
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
+- [ ] FA_DAA_VISION §4.3 says students do NOT see demand while registering; the W3 plan (L4 Seat Counter) shows it. L2 follows the plan (members see `club_demand` counts from OPEN). To hide it: one line in `club_demand_visible`. Truong decides.
+- [ ] L2 added columns beyond KIEN_TRUC §5: `club.max_groups`, `term.phase_changed_at`, `term.allocation_done_at` (needed for FREE capacity and the 5-day/48-hour/3-day guards). SELECTIVE "valid challenge" reads `club.setup_answers` until W4 adds `challenge`.
 
 ## Current state
 - Plan + protocol written. Nothing coded.

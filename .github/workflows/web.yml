@@ -55,5 +55,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pytest
-      - name: Ma tran RLS (stub Supabase + migrations + 250 ca)
-        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py
+      - name: Ma tran RLS W2 + W3 (stub Supabase + migrations)
+        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py
