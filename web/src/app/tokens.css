@@ -1,0 +1,88 @@
+/* ClubMatch web: design tokens ("The Open Ledger"). Source of truth: DESIGN.md (repo root).
+   W0-L1 copies this file to web/app/tokens.css and maps it into Tailwind's @theme.
+   Tier 1 = literal palette, tier 2 = semantic roles. Components read tier 2 only. */
+
+:root {
+  color-scheme: light;
+
+  /* Tier 1: palette (OKLCH canonical; hex in comments) */
+  --c-paper:        oklch(0.972 0.008 75);   /* #f9f5f0 */
+  --c-paper-shade:  oklch(0.948 0.010 75);   /* #f2ede7 */
+  --c-paper-raised: oklch(0.992 0.004 75);   /* #fefcf9 */
+  --c-hairline:     oklch(0.885 0.012 70);   /* #ded8d1 */
+  --c-ink:          oklch(0.235 0.014 55);   /* #231c18  15.4:1 */
+  --c-ink-soft:     oklch(0.420 0.014 55);   /* #534b46   7.8:1 */
+  --c-ink-quiet:    oklch(0.540 0.012 60);   /* #746d68   4.7:1 */
+  --c-clay:         oklch(0.640 0.115 42);   /* #c67352  logo; large graphics only */
+  --c-clay-deep:    oklch(0.520 0.120 40);   /* #a14d2f   5.4:1 */
+  --c-clay-deeper:  oklch(0.470 0.115 40);
+  --c-clay-wash:    oklch(0.930 0.030 50);   /* #f9e3d7 */
+  --c-moss:         oklch(0.500 0.070 155);  /* #416f52   5.3:1 */
+  --c-moss-wash:    oklch(0.940 0.025 155);  /* #dff0e4 */
+  --c-gold:         oklch(0.500 0.090 75);   /* #815b1f   5.6:1 */
+  --c-gold-wash:    oklch(0.930 0.050 85);   /* #f7e6c3 */
+  --c-rust:         oklch(0.500 0.130 28);   /* #a04037   5.9:1 */
+  --c-rust-wash:    oklch(0.940 0.030 28);   /* #ffe4e0 */
+  --c-indigo:       oklch(0.400 0.130 262);  /* #1d438c   8.7:1 */
+
+  /* Tier 2: semantic roles */
+  --surface:          var(--c-paper);
+  --surface-2:        var(--c-paper-shade);
+  --surface-raised:   var(--c-paper-raised);
+  --border:           var(--c-hairline);
+  --text:             var(--c-ink);
+  --text-2:           var(--c-ink-soft);
+  --text-3:           var(--c-ink-quiet);
+  --brand:            var(--c-clay);
+  --action:           var(--c-clay-deep);
+  --action-hover:     var(--c-clay-deeper);
+  --on-action:        var(--c-paper-raised);
+  --selected:         var(--c-clay-wash);
+  --ok:               var(--c-moss);
+  --ok-wash:          var(--c-moss-wash);
+  --draw:             var(--c-gold);       /* Gold Is the Draw: lottery numbers only */
+  --draw-wash:        var(--c-gold-wash);
+  --danger:           var(--c-rust);       /* Red Means Wrong: errors only */
+  --danger-wash:      var(--c-rust-wash);
+  --focus:            var(--c-indigo);
+
+  /* Type */
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --fs-headline: 1.75rem;
+  --fs-title: 1.25rem;
+  --fs-figure: 1.125rem;
+  --fs-body: 1rem;
+  --fs-label: 0.875rem;
+  --lh-tight: 1.05;
+  --lh-head: 1.2;
+  --lh-body: 1.6;
+  --measure: 68ch;
+
+  /* Space (rem so it follows text scale) */
+  --s-2xs: 0.25rem;
+  --s-xs: 0.5rem;
+  --s-sm: 0.75rem;
+  --s-md: 1rem;
+  --s-lg: 1.5rem;
+  --s-xl: 2.5rem;
+  --s-2xl: 4rem;
+
+  /* Shape, depth, motion */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-pill: 999px;
+  --tap: 48px;
+  --shadow-lift: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10);
+  --shadow-sheet: 0 -1px 0 var(--c-hairline), 0 -8px 24px oklch(0.235 0.014 55 / 0.06);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --t-fast: 150ms;
+  --t-base: 200ms;
+  --t-slow: 250ms;
+  --focus-ring: 3px solid var(--focus);
+  --focus-offset: 2px;
+
+  @media (pointer: coarse) {
+    --tap: 52px;
+  }
+}
