@@ -23,3 +23,10 @@ a failed edit does not leave a stale `question_key`.
 - `bank_group` and `difficulty` of questions in the student's own attempt are readable via `question_select` (no key leaked).
 - `soan_cau_hoi`'s blanket `exception when others` hides real errors; narrow it to the check/cast codes.
 - Open from the soat-ma report (not blocking L1): an unsubmitted attempt past deadline+30 s stays `submitted_at is null`; L4 must settle it.
+
+## L1 re-check (6135ae7..04d0dfe): PASS
+
+FIX-1 resolved: variable renamed `v_body`, exception handler narrowed to check/cast codes, three new tests (edit by id changes stem,
+difficulty, key; failed edit keeps old row and old key; cross-challenge edit refused). My own edit-by-id probe now returns ok.
+`tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w4_rls.py`: all green (863 + 3 new, plus the probe). Nits from the first
+verdict (students can read `fast_threshold_ms`/`mix`; L4 must settle expired unsubmitted attempts) remain open and are not blocking.
