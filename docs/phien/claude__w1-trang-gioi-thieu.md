@@ -12,27 +12,27 @@ contact. Outcome: a link Truong can send to judges and schools. No accounts, no 
 Size M (`docs/phien/W1_GIAO_THUC.md`). L1–L3 must-ship; L4 must-ship except boxes marked optional.
 
 ### L1 — design system + site shell + locale routing
-- [ ] Tokens: copy `docs/ke_hoach/web/tokens.css` → `web/src/app/tokens.css`, map tier-2 tokens into Tailwind v4
+- [x] Tokens: copy `docs/ke_hoach/web/tokens.css` → `web/src/app/tokens.css`, map tier-2 tokens into Tailwind v4
       `@theme` in `globals.css`; remove `slate`/`amber` defaults from W0's page. Be Vietnam Pro via `next/font/google`
       (400/500/600/700, subsets `latin` + `vietnamese`, `display: swap`); `<meta name="text-scale" content="scale">`.
-- [ ] Locale in the URL for SEO and sharing: `/` = vi, `/en/...` = en (next-intl `localePrefix: "as-needed"`,
+- [x] Locale in the URL for SEO and sharing: `/` = vi, `/en/...` = en (next-intl `localePrefix: "as-needed"`,
       `[locale]` segment, middleware/proxy). Keep the cookie only as the switcher's memory. `<html lang>` correct.
-- [ ] Shell: header (logo mark SVG from `logo.svg`, product name from ONE i18n key `brand.name` = "ClubMatch" until
+- [x] Shell: header (logo mark SVG from `logo.svg`, product name from ONE i18n key `brand.name` = "ClubMatch" until
       Truong names it, nav, VI/EN switch); narrow layout = native `popover` menu, wide = inline links,
       `aria-current="page"`. Footer: privacy, terms, contact, "Dự án nghiên cứu khoa học học sinh" line.
-- [ ] Tests (vitest): vi/en message files same keys (extend W0 test); every nav href resolves to an existing route.
+- [x] Tests (vitest): vi/en message files same keys (extend W0 test); every nav href resolves to an existing route.
 
 ### L2 — content pages (MILESTONE 1 after this lot)
-- [ ] Home `/`: hero (clay band, display headline, proposal-lines SVG drawn once on load, reduced-motion = static),
+- [x] Home `/`: hero (clay band, display headline, proposal-lines SVG drawn once on load, reduced-motion = static),
       then three audience sections (Trường / Học sinh và phụ huynh / Giám khảo) as DIFFERENT layouts, not an
       identical card grid; "how it works" in 4 numbered steps with the real phase names; CTA to `/demo`.
-- [ ] `/cach-hoat-dong` (en `/how-it-works`): register → challenge → allocation → result with reason; one example
+- [x] `/cach-hoat-dong` (en `/how-it-works`): register → challenge → allocation → result with reason; one example
       result block (DESIGN.md "Result Block" + lottery stub) using clearly labelled sample data.
-- [ ] `/hoi-dap` FAQ (native `<details>`; ≥ 10 questions from KIEN_TRUC §7, FA_DAA_VISION §5–§8: "xếp thật lòng có
+- [x] `/hoi-dap` FAQ (native `<details>`; ≥ 10 questions from KIEN_TRUC §7, FA_DAA_VISION §5–§8: "xếp thật lòng có
       thiệt không", "bốc thăm thế nào", "huy chương là gì", "dữ liệu lưu ở đâu"...).
-- [ ] `/quyen-rieng-tu`, `/dieu-khoan`: DRAFT banner "Bản nháp, chưa có hiệu lực, chờ cố vấn pháp lý"; content
+- [x] `/quyen-rieng-tu`, `/dieu-khoan`: DRAFT banner "Bản nháp, chưa có hiệu lực, chờ cố vấn pháp lý"; content
       from KIEN_TRUC §4, §8, §11 (data kept, Singapore, minors, deletion on request). `/lien-he`: email shown as text.
-- [ ] Metadata per page (title, description, Open Graph, `alternates.languages`), `sitemap.ts`, `robots.ts`.
+- [x] Metadata per page (title, description, Open Graph, `alternates.languages`), `sitemap.ts`, `robots.ts`.
 
 ### L3 — interactive demo `/demo` (TS mini engine + parity with Python)
 - [ ] `web/src/lib/demo/engine.ts`: pure functions, student-proposing deferred acceptance, clubs FREE (priority =
@@ -78,7 +78,9 @@ DESIGN.md Don'ts respected (no gradient text, no side-stripe borders, no identic
 - [ ] Contact email to show on `/lien-he` (placeholder text until then).
 
 ## Current state
-- Plan + protocol written. Nothing coded.
+- L1, L2 done and pushed; web CI green. L3 (demo) in progress.
+
+MILESTONE 1 READY | base 54eaf86 head 87cda69 | screenshots docs/ke_hoach/web/w1_anh/w1_l2_home_360.png, w1_l2_home_1280.png
 
 ## Next steps
 1. Truong starts the CODER with `W1_GIAO_THUC.md` §4.
