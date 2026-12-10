@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { luuDangKy } from "@/app/[locale]/s/[org]/actions";
 import { nhacVangTuyenChon, type Loai, type Medal, type TrangThaiNgay } from "@/lib/hoc_ky/huy_chuong";
 import {
@@ -204,6 +204,23 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
   const t = useTranslations("dangKy");
   const dong = useRef<(HTMLLIElement | null)[]>([]);
   const [keo, setKeo] = useState<{ tu: number; den: number } | null>(null);
+  // FLIP: sau khi đổi thứ tự, mỗi dòng trượt từ chỗ cũ về chỗ mới (bỏ qua khi người dùng chọn giảm chuyển động).
+  const topCu = useRef<Map<string, number>>(new Map());
+  useLayoutEffect(() => {
+    const giam = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const moi = new Map<string, number>();
+    dong.current.forEach((el, i) => {
+      const id = t0.thuTu[i];
+      if (!el || !id) return;
+      const top = el.getBoundingClientRect().top;
+      moi.set(id, top);
+      const cu = topCu.current.get(id);
+      if (!giam && cu !== undefined && Math.abs(cu - top) > 1 && typeof el.animate === "function") {
+        el.animate([{ transform: `translateY(${cu - top}px)` }, { transform: "none" }], { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      }
+    });
+    topCu.current = moi;
+  }, [t0.thuTu]);
   const thongBao = (id: string, vt: number, tong: number) => datNhac(t("vaoViTri", { ten: ten(id), vt: vt + 1, tong }));
 
   const di = (vt: number, h: -1 | 1) => {

@@ -394,7 +394,7 @@
   .reg-review h3 { font-size: var(--fs-title); font-weight: 600; }
   .review-list li { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
   .action-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; display: flex; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) var(--gutter); background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); }
-  .action-bar .btn { flex: 1; max-width: 20rem; }
+  .action-bar .btn { flex: 1 1 0; min-width: 0; max-width: 20rem; padding-inline: var(--s-xs); }
   .figure-line { font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
   .table-wrap { overflow-x: auto; }
   .progress-table { width: 100%; border-collapse: collapse; font-feature-settings: "tnum" 1, "lnum" 1; }

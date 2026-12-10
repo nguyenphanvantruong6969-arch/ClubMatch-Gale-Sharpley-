@@ -77,6 +77,7 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | checker | session_01YVAytyUbD63dDh1SNqZqj7 | reviewing L3 (L1, L2 PASS) |
 
 ## Needs Truong
+- [ ] L4: email reminder needs a mail sender (none in repo; W2 has only `email_quota`). Kept in-app only. Also §4.3 vs Seat Counter (above).
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
 - [ ] FA_DAA_VISION §4.3 says students do NOT see demand while registering; the W3 plan (L4 Seat Counter) shows it. L2 follows the plan (members see `club_demand` counts from OPEN). To hide it: one line in `club_demand_visible`. Truong decides.
 - [ ] L3: Sổ nhập has no challenge scores until W4 (no score table), so the kiosk drops SELECTIVE choices without a score. Enter those scores in the kiosk, or do W4 first. Default: leave as is.
@@ -87,7 +88,7 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 - L1, L2, L3 checker PASS. L4 coded and pushed (see Session log); awaiting checker L4 (`REVIEW L4 580dd88..<head>`), then the CI gate.
 - Merged W2 (L2 sign-in) and W1 into this branch; `layToken` now reads the `@supabase/ssr` session. Resolved conflicts: CHANGELOG/TIEN_DO/.env.example/globals.css (kept both), messages (both key sets), `/t/[org]/page.tsx` (kept W3 page).
 - L4 built: SQL `luu_dang_ky` (atomic, invoker, RLS), `tien_do_dang_ky`, `nhac_dang_ky`; `phieu_dang_ky.ts`; `DangKyForm` (choose -> rank + medals -> review/submit, autosave draft, poll 15 s); `/s/[org]`; `/a/[org]/hoc-ky/[term]/tien-do` (Realtime admin only); report `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L4.md`.
-- Known gaps: no email reminder; no FLIP on drop; never run against live Supabase; keyboard walk on a real device and 200 % zoom not done.
+- Known gaps: no email reminder (repo has no mail sender; Needs Truong); never run against live Supabase; real-phone pass by the lead. Keyboard walk + 200 % zoom + FLIP done (Playwright, scratch page).
 
 ## Next steps
 0. (L4 done) Checker L4 verdict, then lead runs the CI gate (W3_GIAO_THUC §3): `web.yml` (job `rls` now also runs `tests/test_w3_l4.py`) and `tests.yml` green on the head; then Status DONE + Vietnamese summary.

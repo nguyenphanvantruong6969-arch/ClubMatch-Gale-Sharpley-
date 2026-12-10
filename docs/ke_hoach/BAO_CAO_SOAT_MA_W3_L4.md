@@ -22,8 +22,8 @@ Phát hiện:
 | 1 | nên sửa (đã sửa) | unique hạng/huy chương là DEFERRED nên hai huy chương Vàng cùng buổi chỉ lỗi lúc commit, sau khi hàm đã trả `ok` | `set constraints all immediate` trong khối bắt lỗi; test |
 | 2 | nên sửa (đã sửa) | ô huy chương đang trống (đã chỉnh tay, CLB giữ ô bị bỏ) không đặt lại được; ban đầu hàm thoát sớm | `datHuyChuongVaoO` xử lý ô trống, vẫn chặn CLB Tự do; test |
 | 3 | sửa test cũ | `test_ma_loi_guard_cua_sql_co_trong_typescript` quét mọi migration `_w3_` nên nhặt mã lỗi của L4 | loại migration L4 khỏi phép quét (mã L4 có test riêng) |
-| 4 | ghi nhận | Nhắc chỉ trong ứng dụng; email chờ bước gửi thư dùng `email_quota` | ghi trong CHANGELOG |
-| 5 | ghi nhận | Không có hiệu ứng FLIP khi thả; kéo-thả chỉ qua tay nắm (đúng DESIGN.md), Lên/Xuống luôn có | để polish |
+| 4 | ghi nhận | Nhắc chỉ trong ứng dụng. Repo chưa có bước gửi email nào (W2 chỉ có bảng `email_quota`, chưa có nhà cung cấp thư), nên email không làm được mà không thêm dịch vụ mới | Needs Truong |
+| 5 | đã làm | FLIP khi đổi thứ tự (xem Tầng 3); kéo-thả chỉ qua tay nắm (đúng DESIGN.md), Lên/Xuống luôn có | xong |
 
 ## Tầng 3: giao diện
 Chạy `next dev` với trang thử (không commit) dựng `DangKyForm` bằng dữ liệu giả, Chromium 360 px.
@@ -35,7 +35,10 @@ Chạy `next dev` với trang thử (không commit) dựng `DangKyForm` bằng d
 | Hạn đóng cổng không đỏ | ĐẠT | chữ thường, màu `muted` |
 | Gói học sinh không có Realtime | ĐẠT | test quét `components/dang_ky`, trang và hành động học sinh: không `channel(`, `postgres_changes`, `@supabase/`; chỉ trang tiến độ admin import `TienDoLive` |
 | Chu kỳ bộ đếm | ĐẠT | hằng số 15 giây, chỉ khi tab hiện và ở bước chọn; route `private, max-age=10` |
-| Đi bàn phím toàn luồng, 200 % zoom, Supabase thật | CHƯA ĐO | nút đều là `<button>`/`<select>` gốc; lead làm lượt tay theo kế hoạch |
+| Đi bàn phím toàn luồng | ĐẠT | Playwright, chỉ bàn phím: Space chọn 3 CLB, Enter qua bước, Enter trên "Đưa Robot xuống" (thông báo "vị trí 2 trên 3"), đổi ô Vàng bằng `<select>` (thẻ huy chương đổi theo), tới nút "Nộp phiếu"; viền focus 3px |
+| 200 % zoom (viền 180 px) | ĐẠT cho L4 | thanh hành động từng tràn 10 px, đã sửa (`min-width: 0`); phần còn tràn ở 180 px là logo SVG của đầu trang chung (W1/W2), không thuộc L4 |
+| Hiệu ứng FLIP khi đổi thứ tự | ĐÃ LÀM | Web Animations API 200 ms, bỏ qua khi `prefers-reduced-motion: reduce` |
+| Supabase thật | CHƯA | chưa có dự án Supabase |
 
 ## Tầng 4: vệ sinh, tài liệu, test
 Gây hỏng tạm 6 chỗ, mỗi lần chạy nhóm test đúng chủ đề: bỏ `set constraints immediate` (ĐỎ), bỏ kiểm quyền admin của `tien_do_dang_ky` (ĐỎ), bỏ giới hạn 24 giờ của nhắc (ĐỎ), đổi chu kỳ đếm thành 5 giây (ĐỎ), bỏ chặn CLB Tự do ở ô trống (lọt lần đầu → thêm test → ĐỎ). Hoàn tác bằng `git checkout` về bản đã stage.
