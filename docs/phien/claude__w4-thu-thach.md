@@ -1,6 +1,6 @@
 # Branch handoff: claude/w4-thu-thach
 
-Status: IN PROGRESS 2026-12-10 (lead running; coder + checker being created). L1–L4 not started. Base: `claude/w3-hoc-ky-dang-ky` @ `41b9b74` (W3-L2 PASS).
+Status: IN PROGRESS 2026-12-10 — L1 sent to coder. L1–L4 not yet passed.
 
 ## Feature / goal
 W4 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (challenge part), §7.5, §10: timed entry challenges for
@@ -76,8 +76,8 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
 | Role | Model | Session id | Notes |
 |---|---|---|---|
 | lead | Sonnet | session_01VfPzNtz2M9CRn9A8V4mHQq | this session |
-| coder | Sonnet | (pending) | |
-| checker | Sonnet | (pending) | |
+| coder | Sonnet | session_01VfPzNsug7x639QmWELYxas | |
+| checker | Sonnet | session_01VfPzNsSpbTdHEaVLjoXf16 | |
 
 ## Needs Truong
 - [ ] Supabase `clubmatch-test` (shared with W2/W3) for live media upload checks.
