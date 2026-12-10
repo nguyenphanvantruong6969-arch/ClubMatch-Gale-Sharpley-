@@ -291,9 +291,12 @@ WRITES = [
     ("org: admin xoa", "a1", "delete from public.organization where id='%s'" % ORG1, False),
     ("org: PA xoa", "z1", "delete from public.organization where id='%s'" % ORG2, True),
     # --- membership
-    ("mem: admin them HS vao truong minh", "a1", _ins_member(ORG1, U["n1"]), True),
-    ("mem: admin gia org_id (truong khac)", "a1", _ins_member(ORG2, U["n1"]), False),
-    ("mem: admin truong 2 them vao truong 1", "a2", _ins_member(ORG1, U["n1"]), False),
+    ("mem: admin moi HS vao truong minh", "a1", _ins_member(ORG1, U["n1"], status="invited"), True),
+    ("mem: admin them thang o trang thai active", "a1", _ins_member(ORG1, U["n1"]), False),
+    ("mem: admin them thang o trang thai pending", "a1", _ins_member(ORG1, U["n1"], status="pending"), False),
+    ("mem: admin gan HS truong khac vao truong minh (active)", "a1", _ins_member(ORG1, U["s3"]), False),
+    ("mem: admin gia org_id (truong khac)", "a1", _ins_member(ORG2, U["n1"], status="invited"), False),
+    ("mem: admin truong 2 them vao truong 1", "a2", _ins_member(ORG1, U["n1"], status="invited"), False),
     ("mem: HS tu them school_admin", "s1", _ins_member(ORG1, U["s1"], "school_admin"), False),
     ("mem: nguoi la tu them vao truong", "o1", _ins_member(ORG1, U["o1"], "student", "pending"), False),
     ("mem: club_staff them", "c1", _ins_member(ORG1, U["n1"]), False),
@@ -308,6 +311,12 @@ WRITES = [
     ("mem: admin sua HS truong khac", "a1", _upd("membership", "class_name='10A'", "user_id='%s'" % U["s3"]), False),
     ("mem: admin sua lop HS truong minh", "a1", _upd("membership", "class_name='10A'", "user_id='%s'" % U["s1"]), True),
     ("mem: admin chuyen HS sang truong khac", "a1", _upd("membership", "org_id='%s'" % ORG2, "user_id='%s'" % U["s1"]), False),
+    ("mem: admin dat joined_at khi them", "a1", "insert into public.membership (org_id, user_id, role, status, joined_at) values ('%s','%s','student','invited', now())" % (ORG1, U["n1"]), False),
+    ("mem: admin sua joined_at", "a1", _upd("membership", "joined_at=now() - interval '1 day'", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin sua left_at", "a1", _upd("membership", "left_at=now()", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin ha active xuong pending", "a1", _upd("membership", "status='pending'", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin dat lai invited", "a1", _upd("membership", "status='invited'", "user_id='%s'" % U["s1"]), False),
+    ("mem: admin cho HS (da vao truong) roi truong", "a1", _upd("membership", "status='left'", "user_id='%s'" % U["s1"]), True),
     ("mem: HS tu roi truong", "s1", _upd("membership", "status='left'", "user_id='%s'" % U["s1"]), True),
     ("mem: HS tu doi ma HS", "s1", _upd("membership", "student_code='S999'", "user_id='%s'" % U["s1"]), False),
     ("mem: HS sua HS khac", "s1", _upd("membership", "status='left'", "user_id='%s'" % U["s2"]), False),
@@ -316,9 +325,14 @@ WRITES = [
     ("mem: HS xoa dong cua minh", "s1", "delete from public.membership where user_id='%s'" % U["s1"], False),
     ("mem: admin xoa", "a1", "delete from public.membership where user_id='%s'" % U["s1"], False),
     ("mem: PA xoa", "z1", "delete from public.membership where user_id='%s'" % U["s1"], True),
+    ("mem: PA them active", "z1", _ins_member(ORG1, U["n1"]), True),
     ("mem: PA duyet admin dau tien", "z1", _upd("membership", "status='active'", "user_id='%s'" % U["x1"]), True),
     # --- guardian_link
     ("gl: admin lien ket", "a1", "insert into public.guardian_link (parent_user_id, student_user_id, org_id) values ('%s','%s','%s')" % (U["p1"], U["s2"], ORG1), True),
+    ("gl: admin O1 lien ket voi HS truong O2 (da xac minh)", "a1", "insert into public.guardian_link (parent_user_id, student_user_id, org_id, verified_at) values ('%s','%s','%s', now())" % (U["a1"], U["s3"], ORG1), False),
+    ("gl: admin O1 lien ket voi HS truong O2 (chua xac minh)", "a1", "insert into public.guardian_link (parent_user_id, student_user_id, org_id) values ('%s','%s','%s')" % (U["a1"], U["s3"], ORG1), False),
+    ("gl: admin lien ket voi nguoi khong phai HS", "a1", "insert into public.guardian_link (parent_user_id, student_user_id, org_id) values ('%s','%s','%s')" % (U["p1"], U["c1"], ORG1), False),
+    ("gl: admin xac nhan lien ket khi con khong con la HS active", "a2", _upd("guardian_link", "verified_at=now()", "student_user_id='%s'" % U["s2"]), False),
     ("gl: phu huynh tu lien ket", "p1", "insert into public.guardian_link (parent_user_id, student_user_id, org_id) values ('%s','%s','%s')" % (U["p1"], U["s2"], ORG1), False),
     ("gl: HS gan phu huynh la", "s1", "insert into public.guardian_link (parent_user_id, student_user_id, org_id) values ('%s','%s','%s')" % (U["n1"], U["s1"], ORG1), False),
     ("gl: admin truong khac", "a2", "insert into public.guardian_link (parent_user_id, student_user_id, org_id) values ('%s','%s','%s')" % (U["p1"], U["s2"], ORG1), False),
@@ -354,6 +368,12 @@ WRITES = [
     ("con: dong y thay nguoi khac", "s1", "insert into public.consent (user_id, org_id, kind, version) values ('%s','%s','tos','v1')" % (U["s2"], ORG1), False),
     ("con: dong y cho truong khong thuoc", "s1", "insert into public.consent (user_id, org_id, kind, version) values ('%s','%s','tos','v1')" % (U["s1"], ORG2), False),
     ("con: admin dong y thay HS", "a1", "insert into public.consent (user_id, org_id, kind, version) values ('%s','%s','tos','v1')" % (U["s1"], ORG1), False),
+    ("con: phu huynh da xac minh dong y cho con", "p1", "insert into public.consent (user_id, org_id, subject_user_id, kind, version) values ('%s','%s','%s','parent','v1')" % (U["p1"], ORG1, U["s1"]), True),
+    ("con: HS tu khai dong y cua phu huynh", "s1", "insert into public.consent (user_id, org_id, subject_user_id, kind, version) values ('%s','%s','%s','parent','v1')" % (U["s1"], ORG1, U["s1"]), False),
+    ("con: HS khai dong y phu huynh khong subject", "s1", "insert into public.consent (user_id, org_id, kind, version) values ('%s','%s','parent','v1')" % (U["s1"], ORG1), False),
+    ("con: phu huynh chua xac minh", "p2", "insert into public.consent (user_id, org_id, subject_user_id, kind, version) values ('%s','%s','%s','parent','v1')" % (U["p2"], ORG1, U["s2"]), False),
+    ("con: phu huynh dong y cho con nguoi khac", "p1", "insert into public.consent (user_id, org_id, subject_user_id, kind, version) values ('%s','%s','%s','parent','v1')" % (U["p1"], ORG1, U["s2"]), False),
+    ("con: tos co subject", "s1", "insert into public.consent (user_id, org_id, subject_user_id, kind, version) values ('%s','%s','%s','tos','v1')" % (U["s1"], ORG1, U["s1"]), False),
     ("con: sua", "s1", _upd("consent", "version='v9'", "id='%s'" % CON1), False),
     ("con: xoa", "s1", "delete from public.consent where id='%s'" % CON1, False),
     ("con: PA xoa", "z1", "delete from public.consent where id='%s'" % CON1, False),
@@ -403,7 +423,7 @@ def test_pha_vo_ten_bi_trung(pg):
 def test_audit_ghi_actor_va_khong_lo_ma_moi(pg):
     rc, out, err = pg.as_actor("a1", """
         insert into public.invite (org_id, role, created_by, code) values ('%s','student','%s','CODEPRIVAT');
-        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','active');
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
         update public.organization set name = 'Doi ten' where id = '%s';
         reset role;
         select string_agg(entity || ':' || action || ':' || (actor_id = '%s')::text, ' ' order by id)
@@ -456,3 +476,98 @@ def test_luong_tao_truong_duyet_va_admin_hoat_dong(pg):
     """ % U)
     assert rc == 0, err
     assert "truoc:0" in out and "org:1" in out and "sau:Ten moi" in out
+
+
+# ------------------------------------------------------------------ tan cong xuyen truong (checker L1, FIX 1)
+def _as(pg, actor, pre_su, body):
+    """pre_su chay voi quyen chu so huu (dung du lieu), roi `body` voi vai actor."""
+    return pg.psql("begin; %s set local role authenticated; do $$ begin perform set_config("
+                   "'request.jwt.claim.sub', '%s', true); end $$; %s rollback;" % (pre_su, U[actor], body))
+
+
+def test_admin_O1_khong_doc_duoc_ho_so_HS_O2_bang_moi_truong(pg):
+    # Moi HS O2 vao O1 (status invited) khong mo quyen doc ho so; admin cung khong tu kich hoat duoc dong "invited".
+    rc, out, err = _as(pg, "a1", "", """
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
+        select 'seen=' || count(*) from public.profile where user_id = '%s';""" % (ORG1, U["s3"], U["s3"]))
+    assert rc == 0, err
+    assert out.endswith("seen=0")
+    rc, _, err = _as(pg, "a1", "", """
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
+        update public.membership set status = 'active' where org_id = '%s' and user_id = '%s';""" % (ORG1, U["s3"], ORG1, U["s3"]))
+    assert rc != 0 and "accept" in err
+
+
+def test_admin_O1_khong_doc_duoc_ho_so_HS_O2_bang_guardian_link_gia(pg):
+    # Du dong guardian_link da nam san trong CSDL (vd. con da roi truong), phu huynh/admin cung khong doc duoc.
+    rc, out, err = _as(pg, "a1", """
+        insert into public.guardian_link (parent_user_id, student_user_id, org_id, verified_at)
+          values ('%s', '%s', '%s', now());""" % (U["a1"], U["s3"], ORG1), """
+        select 'seen=' || count(*) from public.profile where user_id = '%s';""" % U["s3"])
+    assert rc == 0, err
+    assert out.endswith("seen=0")  # s3 khong phai HS active cua O1 -> lien ket khong co hieu luc
+
+
+def test_hoc_sinh_duoc_moi_tu_chap_nhan(pg):
+    rc, out, err = _as(pg, "n1", "insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');"
+                       % (ORG1, U["n1"]), """
+        update public.membership set status = 'active' where user_id = '%s' returning 'ok';
+        update public.membership set role = 'school_admin' where user_id = '%s' returning 'bad';""" % (U["n1"], U["n1"]))
+    assert rc != 0 and "ok" in out  # chap nhan duoc, nhung van khong tu nang vai
+    assert "bad" not in out
+
+
+def test_phu_huynh_mat_quyen_khi_con_roi_truong(pg):
+    rc, out, err = _as(pg, "p1", "update public.membership set status = 'left' where user_id = '%s';" % U["s1"], """
+        select 'prof=' || count(*) from public.profile where user_id = '%s';
+        select 'mem=' || count(*) from public.membership where user_id = '%s';
+        select 'org=' || count(*) from public.organization;""" % (U["s1"], U["s1"]))
+    assert rc == 0, err
+    assert "prof=0" in out and "mem=0" in out and "org=0" in out
+
+
+# ------------------------------------------------------------------ vong invited -> left -> active (checker L1 vong 2, FIX 3)
+@pytest.mark.parametrize("dich", ["active", "pending"])
+def test_admin_khong_kich_hoat_dong_left_chua_tung_vao_truong(pg, dich):
+    rc, out, err = _as(pg, "a1", "", """
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
+        update public.membership set status = 'left' where org_id = '%s' and user_id = '%s';
+        update public.membership set status = '%s' where org_id = '%s' and user_id = '%s';"""
+                       % (ORG1, U["s3"], ORG1, U["s3"], dich, ORG1, U["s3"]))
+    assert rc != 0 and "not allowed" in err
+
+
+def test_admin_khong_the_doc_ho_so_HS_O2_sau_vong_left(pg):
+    rc, out, err = _as(pg, "a1", "", """
+        insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');
+        update public.membership set status = 'left' where org_id = '%s' and user_id = '%s';
+        select 'seen=' || count(*) from public.profile where user_id = '%s';"""
+                       % (ORG1, U["s3"], ORG1, U["s3"], U["s3"]))
+    assert rc == 0, err
+    assert out.endswith("seen=0")
+
+
+def test_admin_cho_vao_lai_nguoi_tung_vao_truong(pg):
+    rc, out, err = _as(pg, "a1", "", """
+        update public.membership set status = 'left' where user_id = '%s';
+        update public.membership set status = 'active' where user_id = '%s' returning 'back';
+        select 'joined=' || (joined_at is not null) || ' left=' || (left_at is not null)
+          from public.membership where user_id = '%s';""" % (U["s1"], U["s1"], U["s1"]))
+    assert rc == 0, err
+    assert "back" in out and out.endswith("joined=true left=true")
+
+
+def test_joined_at_do_he_thong_dat_khi_chap_nhan_va_khi_duyet(pg):
+    rc, out, err = _as(pg, "n1", "insert into public.membership (org_id, user_id, role, status) values ('%s','%s','student','invited');"
+                       % (ORG1, U["n1"]), """
+        select 'before=' || (joined_at is null) from public.membership where user_id = '%s';
+        update public.membership set status = 'active' where user_id = '%s';
+        select 'after=' || (joined_at is not null) from public.membership where user_id = '%s';"""
+                       % (U["n1"], U["n1"], U["n1"]))
+    assert rc == 0, err
+    assert "before=true" in out and out.endswith("after=true")
+    rc, out, err = _as(pg, "a1", "", """
+        update public.membership set status = 'active' where user_id = '%s';
+        select 'x1=' || (joined_at is not null) from public.membership where user_id = '%s';""" % (U["x1"], U["x1"]))
+    assert rc == 0, err
+    assert out.endswith("x1=true")

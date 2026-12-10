@@ -9,6 +9,17 @@
 - Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L1.md` (bốn tầng; 1 lỗi nhỏ ở `hoanDoi` đã sửa, xác thực cho `xuat.py` hoãn L3).
 - Tests: vitest `giai_doan` / `huy_chuong` / `loai_clb` / `xuat_so_nhap` (55 ca) + mẫu `web/tests/fixtures/dang_ky_mau.json` (+ `.dau_vao.json`: mô hình web, TypeScript phải dựng ra đúng mẫu); `tests/test_w3_xuat_so_nhap.py` (8 ca): mẫu == `dk_xuat_ban_mau` do kiosk tự xuất (có huy chương chỉnh tay), nội dung Sổ nhập web == kiosk, `match_results` + số bốc thăm trùng khít qua đường kiosk (`dk_xuat_so_nhap`) và đường web, 3 seed. Dữ liệu MÔ PHỎNG. `kiem_nhanh` 7/7 (so với `origin/claude/w3-hoc-ky-dang-ky`, vì kho chưa có `origin/main`).
 
+## 2026-12-10 — W2-L1 FIX 2 (web): sửa lỗi vòng `invited → left → active` (checker vòng 2)
+
+- Migration: `guard_membership_update` viết lại thành bảng chuyển trạng thái: chính người đó chỉ `invited→active` hoặc `→left`; admin chỉ `pending→active|left`, `active|invited→left`, `left→pending|active` CHỈ khi `old.joined_at` không null; không đặt lại `invited`, không hạ `active→pending`. `joined_at`/`left_at` do trigger đặt (không ghi được từ API, kể cả khi thêm); thêm trigger `guard_membership_insert`.
+- Rà đường trạng thái khác: không còn đường nào để admin đưa người chưa từng chấp nhận/được duyệt thành `pending|active` (là điều kiện để đọc hồ sơ qua `is_admin_of_member`).
+- Tests: 276 → 287 ca (vòng left cho cả `active` và `pending`, không đọc được hồ sơ HS O2 sau vòng left, cho vào lại người từng vào, `joined_at` do hệ thống đặt, admin không sửa/đặt `joined_at`/`left_at`). `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W2-L1 FIX 1 (web): sửa 2 lỗi checker — đọc hồ sơ xuyên trường, giả mạo đồng ý của phụ huynh
+
+- Migration: admin chỉ được thêm `membership` ở trạng thái `invited` (người được mời tự chấp nhận `invited→active`; admin không kích hoạt hộ); `is_admin_of_member` chỉ tính dòng `pending|active`; `guardian_link` chỉ tạo/xác nhận khi con LÀ học sinh `active` của `org_id` (hàm mới `admin_has_student`); mọi nhánh phụ huynh (`is_member`, `is_guardian_of`, hàm mới `is_guardian_of_any`) đòi con còn là học sinh active (con rời trường → phụ huynh mất quyền). `consent`: `tos/privacy` không có `subject_user_id`; `parent` chỉ khi là phụ huynh đã xác minh của con.
+- Tests: `tests/test_w2_rls.py` 258 → 276 ca (tấn công xuyên trường của admin O1 lên học sinh O2 bằng `guardian_link` giả và bằng `membership` giả; chấp nhận lời mời; con rời trường; đồng ý phụ huynh). `kiem_nhanh` 7/7.
+
 ## 2026-12-10 — W2-L1 (web): lược đồ định danh + Row-Level Security + ma trận test RLS (mục W2 (web), không đụng kiosk)
 
 - `web/supabase/migrations/20261210120000_w2_dinh_danh.sql` (mới, chạy lại nhiều lần an toàn): 10 bảng `profile, organization, membership, guardian_link, invite, consent, audit_log, notification, email_quota, platform_admin` đúng KIEN_TRUC_WEB §5. Dữ liệu tối thiểu (chỉ `dob_year`). RLS BẬT cả 10 bảng, mặc định từ chối; mọi policy `to authenticated` (anon không đọc/ghi được gì); quyền cấp bảng thu hồi rồi cấp lại đúng mức (`notification` chỉ cột `read_at`).
