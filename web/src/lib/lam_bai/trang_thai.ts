@@ -128,6 +128,9 @@ export function tenTepKho(type: string, ngauNhien: string): string | null {
 
 export const DUONG_DAN_KHO = /^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[A-Za-z0-9._-]{1,100}$/;
 
+/** Mã lượt dùng cho `lay-de`: lượt ĐANG GIỮ trong bộ nhớ (vừa bắt đầu hoặc vừa làm lại) thắng lượt cũ lúc dựng trang (có thể null hoặc đã nộp). */
+export const idLuotHienTai = (de: { attempt_id: string } | null, luot: { id: string } | null): string | undefined => de?.attempt_id ?? luot?.id;
+
 // ------------------------------------------------------------------ lỗi
 /** Mã lỗi từ lời gọi mạng thất bại (không phải lỗi nghiệp vụ). */
 export const LOI_MANG: Loi = { code: "khong_ket_noi", params: {} };

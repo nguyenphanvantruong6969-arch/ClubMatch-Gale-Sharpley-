@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  apDungKetQuaLuu, cauHienTai, conLaiCauGiay, conLaiGiay, gioVn, kiemTraTep, laLoiKetThuc, laLoiTamThoi, LOI_MANG, loaiMedia, manHinhTuDe, moTaConLai,
+  apDungKetQuaLuu, cauHienTai, conLaiCauGiay, conLaiGiay, gioVn, idLuotHienTai, kiemTraTep, laLoiKetThuc, laLoiTamThoi, LOI_MANG, loaiMedia, manHinhTuDe, moTaConLai,
   thanTraLoi, tienDo, tinhLech, type CauLamBai, type DeThi, type DuLieuLuu,
 } from "@/lib/lam_bai/trang_thai";
 import type { Loi } from "@/lib/supabase/rest";
@@ -97,7 +97,8 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     lanCuoi.current = { loai: "tai", hd };
     dangRef.current = true;
     setDang(true);
-    const r = hd === "bat-dau" ? await goi<DeThi>("bat-dau", { challenge: thuThach.id }) : await goi<DeThi>("lay-de", { attempt: luot?.id });
+    setMat(false);
+    const r = hd === "bat-dau" ? await goi<DeThi>("bat-dau", { challenge: thuThach.id }) : await goi<DeThi>("lay-de", { attempt: idLuotHienTai(deRef.current, luot) });
     dangRef.current = false;
     setDang(false);
     if (r.ok && r.data) return datDe(r.data);
@@ -106,7 +107,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     if (hd === "lay-de" && laLoiKetThuc(l)) return ketThuc(l);
     setLoi(l);
     setMan((m) => (m === "dangTai" ? "daNop" : m));
-  }, [datDe, ketThuc, luot?.id, thuThach.id]);
+  }, [datDe, ketThuc, luot, thuThach.id]);
 
   useEffect(() => { if (luot && !luot.submitted) void Promise.resolve().then(() => taiDe("lay-de")); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -290,6 +291,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
       <div className="lam-bai">
         {dongHo}
         <div className="page-head"><h1>{t("xacNhan.title")}</h1><p className="lede">{t("xacNhan.body")}</p></div>
+        {nhacNhanh && <div className="notice notice-info" role="status"><p>{t("lam.nhacNhanh")}</p></div>}
         {hetGioCau && <div className="notice notice-info" role="status"><p>{t("lam.hetGioCau", { giay: de.per_question_sec ?? 0 })}</p></div>}
         {thongLoi}
         <div className="row-actions"><button type="button" className="btn btn-primary" disabled={dang} onClick={() => void nop()}>{dang ? t("lam.dangNop") : t("xacNhan.nop")}</button></div>
