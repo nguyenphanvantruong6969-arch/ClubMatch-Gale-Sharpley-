@@ -1,6 +1,6 @@
 # Branch handoff: claude/w2-tai-khoan-truong
 
-Status: PLANNED 2026-12-10 (Opus). Not started. Base: `claude/w0-web-khung` @ `f1efe56`.
+Status: IN PROGRESS 2026-12-10 — lead started; L1 next (waiting for coder). Base: `claude/w0-web-khung` @ `f1efe56`.
 
 ## Feature / goal
 W2 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §4, §5 (identity part), §7.2, §10: accounts and schools. Postgres
@@ -78,6 +78,13 @@ reachable from client bundles (grep the `.next` output); every Server Action ret
   and every later lot: `git fetch origin claude/w1-trang-gioi-thieu && git merge --no-edit FETCH_HEAD`; resolve
   `messages/*.json` by keeping both key sets. Never rebase or force-push.
 
+## Sessions
+| Role | Session id | Model | State |
+|---|---|---|---|
+| lead | session_01YVAyu2sYfgMTPwFJp5qnEX | sonnet | running |
+| coder | (pending) | sonnet | - |
+| checker | (pending) | sonnet | - |
+
 ## Needs Truong
 - [ ] Create Supabase `clubmatch-test` (+ later `clubmatch-prod`), Google OAuth client, Brevo account, Turnstile keys
       (guide written in L4). Until then live checks wait.
@@ -90,3 +97,4 @@ reachable from client bundles (grep the `.next` output); every Server Action ret
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W0 @ f1efe56 |
+| 2026-12-10 | Sonnet (lead) | Added Status + Sessions table; creating coder/checker | - |
