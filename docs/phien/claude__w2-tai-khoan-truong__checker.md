@@ -80,3 +80,12 @@ Fix: make the form use `useActionState` with a small client component (like `Sig
   email rate limits. Decide in L4 (cannot be tested without a project).
 - `safeNextPath` accepts `/..//host` (stays same-origin in browsers and in `new URL`); rejecting `..` segments
   would be cleaner (nit).
+
+## L2 round 2 (5c8c3c4..f9bc4ef): PASS
+
+Gate: lint, typecheck clean; vitest 44/44 (new `sign-out.test.ts` covers `auth.not_configured`, `auth.failed`,
+redirect only on success, messages exist); `next build` with sentinels OK; bundle scan 16 client files clean and no
+hit for the env var names or sentinel values in `.next/static` or `.next/server`. `SignOutForm` (client) imports
+only `next-intl`, `react` and the `"use server"` action reference: nothing server-only or secret. FIX 4 closed: the
+action returns `{ok, data, errors}` and the form shows `errors.<code>`. Redirect fuzz re-run: every hostile input
+falls back to `/`, `/..//x` and `/.//x` now rejected too. Notes from round 1 (Supabase CAPTCHA protection) stay for L4.
