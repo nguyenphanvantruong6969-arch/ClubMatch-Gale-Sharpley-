@@ -1,6 +1,6 @@
 # Branch handoff: claude/w0-web-khung
 
-Status: IN PROGRESS (coder, Sonnet). L1, L2 done 2026-12-10.
+Status: L1–L4 DONE 2026-12-10 (coder, Sonnet); deployed measurement waits for Truong.
 
 ## Feature / goal
 W0 of the web ecosystem (`docs/ke_hoach/web/KIEN_TRUC_WEB.md` §10): a `web/` Next.js skeleton with CI and a
@@ -37,23 +37,23 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
       size of `_dong_co/` + needed site-packages (openpyxl; reportlab only if imported by the run path).
 
 ### L3 — Vercel deployment config + deployed measurement
-- [ ] `web/vercel.json`: region `sin1`; Python function config for `api/engine/run.py` (runtime, maxDuration,
+- [x] `web/vercel.json`: region `sin1`; Python function config for `api/engine/run.py` (runtime, maxDuration,
       includeFiles for `_dong_co/**` and the sample data); build command runs the packaging script then
       `next build`. `web/requirements.txt` with the engine's pinned runtime deps only (from root
       `requirements.txt`, without pywebview/pythonnet).
-- [ ] `docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` (Vietnamese, plain words, numbered clicks): Vercel account
+- [x] `docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` (Vietnamese, plain words, numbered clicks): Vercel account
       via GitHub, import repo, Root Directory `web`, deploy; create Supabase projects `clubmatch-test` and
       `clubmatch-prod` (Singapore) — NOT used in W0, prepared for W2.
-- [ ] If a deploy URL exists (Truong writes it under "Needs Truong"): 5 cold + 5 warm calls per dataset,
+- [ ] (WAITING FOR TRUONG: no deploy URL yet) If a deploy URL exists (Truong writes it under "Needs Truong"): 5 cold + 5 warm calls per dataset,
       compare `sha256` with local. Otherwise mark this box "waiting for Truong" and continue to L4.
 
 ### L4 — decision memo + bookkeeping (MILESTONE 2)
-- [ ] `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md` (Vietnamese, ≤ 80 lines): free-tier limits re-checked TODAY
+- [x] `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md` (Vietnamese, ≤ 80 lines): free-tier limits re-checked TODAY
       with source URL + date (Vercel Hobby function duration/size/Python version, Supabase Free, Brevo,
       Turnstile, Sentry); measurement table; recommendation A or D with the numbers; open risks.
-- [ ] Registry: add W0–W5 (one line each, from KIEN_TRUC_WEB §10) to `SO_DANG_KY_33_MUC.md` and
+- [x] Registry: add W0–W5 (one line each, from KIEN_TRUC_WEB §10) to `SO_DANG_KY_33_MUC.md` and
       `ke_hoach_thay_doi.json` (valid JSON, same fields as existing items); W0 state = done.
-- [ ] `CHANGELOG.md` (W0, files, tests), `TIEN_DO.md` row, this file's final summary.
+- [x] `CHANGELOG.md` (W0, files, tests), `TIEN_DO.md` row, this file's final summary.
 
 MILESTONE 1 READY | base b47fb42 head ba27ddc
 
@@ -62,8 +62,8 @@ MILESTONE 1 READY | base b47fb42 head ba27ddc
 memo states A or D with measured seconds and MB (local always; deployed if Truong deployed).
 
 ## Current state (overwrite each handoff)
-- Done so far: L1 (`web/` skeleton + `web.yml`), L2 (packager, `run.py`, `do_spike.py`, 25 tests green; local 800 HS = 0.69 s).
-- In progress: L3 (vercel.json, requirements, account guide). Open problems: see Needs Truong.
+- Done: L1–L4 (web skeleton + CI, packager + `run.py` + `do_spike.py`, vercel config + account guide, memo + registry). 26 tests in tests/test_w0_dong_co_web.py.
+- Waiting: Truong deploys on Vercel and pastes the URL; then run `do_spike.py --url …` and fill memo §2. Checker for MILESTONE 1 and 2.
 
 ## Decisions and gotchas (keep short)
 - Engine = existing Python code, NOT a TypeScript port (KIEN_TRUC_WEB §6.1 option A). The TS demo is W1.
@@ -81,17 +81,25 @@ memo states A or D with measured seconds and MB (local always; deployed if Truon
   kiosk DEFAULT config only.
 
 ## Needs Truong
-- [ ] Create Vercel account + import repo (guide from L3). Paste the deploy URL here.
-- [ ] Confirm: W0–W5 item codes and the new web libraries above are approved (planner assumed yes).
+- [ ] Create Vercel account + import repo (`docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` §A, Root Directory `web`, branch this one). Paste here: `Deploy URL: …`. Then run `python web/scripts/do_spike.py --url <URL>/api/engine/run` and fill memo §2.
+- [ ] Create 2 Supabase projects (guide §B) — not used until W2.
+- [ ] Read Vercel Hobby terms about commercial use (memo §4.1) before W2; decide plan.
+- [ ] Planner assumed W0–W5 codes and new web libraries (Next.js, React, TS, Tailwind, next-intl, Vitest, ESLint) are approved; please confirm.
+- [ ] Sentry free quota (5k vs 50k errors) and Turnstile widget limits: sources disagree (memo §3); check dashboards when accounts exist.
+- [ ] A web-specific error code set (`i18n_errors.py`) is not in W0 (kiosk file); run.py reuses `tep_khong_hop_le` and `dk_chot_seed_sai`. Decide at W2.
 
 ## Next steps (ordered)
-1. Truong starts the CODER with the prompt in `W0_GIAO_THUC.md` §4.
+1. Truong pastes the CHECKER prompt for MILESTONE 1 and 2 (`W0_GIAO_THUC.md` §4).
+2. Truong deploys (guide §A), pastes the URL; coder or Truong runs the deployed measurement.
 
 ## Files touched
 - docs/ke_hoach/web/KIEN_TRUC_WEB.md: architecture (Truong's upload)
 - docs/phien/claude__w0-web-khung.md, docs/phien/W0_GIAO_THUC.md: plan + protocol
+- web/** (skeleton, api/engine/run.py, scripts/, vercel.json), .github/workflows/web.yml, tests/test_w0_dong_co_web.py
+- docs/ke_hoach/web/W0_KET_QUA_SPIKE.md, W0_HUONG_DAN_TAI_KHOAN.md; registry (json + md), CHANGELOG, TIEN_DO, .gitignore, pyproject.toml
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol, saved architecture | size M |
+| 2026-12-10 | Sonnet | Coder: L1–L4 | CI gate: see summary below |

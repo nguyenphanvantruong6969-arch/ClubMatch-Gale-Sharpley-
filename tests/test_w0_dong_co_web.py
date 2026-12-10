@@ -239,3 +239,20 @@ def test_dong_goi_chan_module_giao_dien(monkeypatch):
     monkeypatch.setattr(dg, "_import_cua", lambda duong, noi_bo: {"main"} if duong.endswith("api.py") else set())
     with pytest.raises(SystemExit):
         dg.tim_module()
+
+
+def test_cau_hinh_vercel_va_phien_ban_thu_vien_khop_goc():
+    web = os.path.join(GOC, "web")
+    with open(os.path.join(web, "vercel.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    assert cfg["regions"] == ["sin1"]
+    ham = cfg["functions"]["api/engine/run.py"]
+    assert ham["includeFiles"] == "api/_dong_co/**" and 0 < ham["maxDuration"] <= 300
+    assert "dong_goi_dong_co.py" in cfg["buildCommand"] and cfg["buildCommand"].rstrip().endswith("next build")
+
+    def dong(tep):
+        with open(tep, encoding="utf-8") as f:
+            return {x.split(";")[0].strip() for x in f.read().splitlines() if x.strip() and not x.startswith("#")}
+    web_req, goc_req = dong(os.path.join(web, "requirements.txt")), dong(os.path.join(GOC, "requirements.txt"))
+    assert web_req and web_req <= goc_req                       # cùng phiên bản đã ghim ở gốc
+    assert not any(x.lower().startswith(("pywebview", "pythonnet", "clr_loader")) for x in web_req)

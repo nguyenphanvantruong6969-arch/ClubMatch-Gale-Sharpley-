@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-10 — W0-L3/L4 (web): cấu hình Vercel, hướng dẫn tài khoản, bản ghi quyết định A/D, sổ đăng ký W0–W5
+
+- `web/vercel.json` (vùng `sin1`; hàm `api/engine/run.py`: `maxDuration` 60, `includeFiles` `api/_dong_co/**`; lệnh dựng = đóng gói rồi `next build`), `web/requirements.txt` (chỉ `openpyxl==3.1.5`, đúng phiên bản ghim ở gốc; không pywebview/reportlab), `web/.python-version` (3.12, mặc định của Vercel). Engine đã chạy ra cùng sha256 trên Python 3.11, 3.12, 3.13 chỉ với openpyxl.
+- `docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` (mới, tiếng Việt, từng bước bấm): Vercel qua GitHub, Root Directory `web`; hai dự án Supabase `clubmatch-test`/`clubmatch-prod` (Singapore), CHƯA dùng ở W0.
+- `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md` (mới): bảng số đo, hạn mức miễn phí kiểm ngày 10/12/2026 kèm nguồn, khuyến nghị **A (có điều kiện)**, rủi ro mở. Đo trên Vercel CHƯA làm (cần địa chỉ triển khai của Truong).
+- Sổ đăng ký: thêm W0–W5 vào `ke_hoach_thay_doi.json` (chỉ thêm 6 mục; mục cũ không đổi) và `SO_DANG_KY_33_MUC.md`; W0 = xong.
+- Tests: thêm 1 ca vào `tests/test_w0_dong_co_web.py` (cấu hình vercel.json, phiên bản thư viện khớp gốc); tổng 26 ca. `kiem_nhanh` 7/7.
+
 ## 2026-12-10 — W0-L2 (web): động cơ kiosk chạy trong Vercel Python Function, đo cục bộ (mục W0 (web))
 
 - `web/scripts/dong_goi_dong_co.py` (mới): chép module động cơ vào `web/api/_dong_co/` (gitignore, bản sao SINH RA). Danh sách module do DÒ import từ `api.py` bằng AST (gồm import trong hàm, `__import__`/`import_module`): 51 module; chặn nếu kéo theo `main`, `browser_host`, pywebview… Chép thêm 3 Sổ nhập mẫu (`dqt120`, `dqt800`, `doiche150`) vào `_dong_co/du_lieu_mau/`. Chạy lại bao nhiêu lần cũng ra cùng kết quả.
