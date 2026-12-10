@@ -571,7 +571,7 @@ def test_csv_quyen_va_giai_doan(pg):  # noqa: F811
     r, _ = csv(pg, "c1", rows(("S001", "AN", "5")), "false")                   # c1 la staff cua AN
     assert r["ok"] and r["data"]["n_ok"] == 1
     r, _ = csv(pg, "c1", rows(("S001", "SX", "5")), "false")
-    assert r["ok"] and r["data"]["n_ok"] == 1                                 # c1 cung duoc gan SX
+    assert r["ok"] and r["data"]["n_ok"] == 0 and r["data"]["rows"][0]["code"] == "khong_du_quyen"      # SX la MEDIA: chi admin nhap diem
     rc, out, err = run(pg, "a1", "update public.term set phase = 'ALLOCATED' where id = '%%(TO)s'; select public.nhap_diem_csv('%%(TO)s', '%s', true)::text;" % rows(("S001", "AN", "5")))
     assert code(js(out[-1])) == "het_giai_doan_cham"
     for bad in ("[]", "{}", "null"):
@@ -585,7 +585,7 @@ def test_csv_staff_chi_clb_cua_minh(pg):  # noqa: F811
     r = js(out[-1])
     assert r["data"]["n_ok"] == 0 and r["data"]["rows"][0]["code"] == "khong_du_quyen"
     rc, out, err = run(pg, "c1", "select public.nhap_diem_csv('%%(TO)s', '%s', false)::text;" % rows(("S001", "SX", "5"), ("S001", "AN", "5")))
-    assert js(out[-1])["data"]["n_ok"] == 2
+    assert js(out[-1])["data"]["n_ok"] == 1                                    # dong SX (MEDIA) bi tu choi, dong AN (QUIZ) hop le
 
 
 # ------------------------------------------------------------------ pass_mark <-> setup_answers.diem_san
@@ -721,3 +721,46 @@ def test_chot_hoc_ky_quyen_va_giai_doan(pg):  # noqa: F811
     rc, out, err = run(pg, "s1", DO_DANG + as_("c1") + "update public.term set phase = 'ALLOCATED' where id = '%(TO)s';\n"
                        "select public.chot_qua_han('%(CH1)s')::text;\nselect count(*) from public.score where challenge_id = '%(CH1)s';")
     assert js(out[-2])["data"]["da_chot"] == 0 and out[-1] == "0"
+
+
+# ------------------------------------------------------------------ FIX 3: nhap CSV tren MEDIA chi cho admin; khong mo khoa danh tinh som
+def test_csv_media_nguoi_cham_bi_tu_choi_khong_ghi_va_van_an_danh(pg):  # noqa: F811
+    truoc = hai_bai_da_gan() + GAN_G2_G3.replace("delete from public.grader_assignment;\n", "delete from public.grader_assignment;\n")
+    sau = ("select public.nhap_diem_csv('%(TO)s', '" + rows(("S001", "SX", "7"), ("S002", "SX", "6"), ("ZZZ", "SX", "6")) + "', true)::text;\n"
+           "select count(*) from public.score where source = 'import' and challenge_id = '%(CHM)s';\n"
+           "select count(*) from public.attempt where challenge_id = '%(CHM)s';\n"
+           "select (public.bang_diem_thu_thach('%(CHM)s')->'data'->0->>'student_code') is null;")
+    for actor in ("g2", "c1"):
+        rc, out, err = chay_vai(pg, actor, truoc, sau)
+        assert rc == 0, err
+        r = js(out[-4])
+        assert r["ok"] is False and code(r) == "csv_co_loi"
+        assert [x["code"] for x in r["data"]["rows"]] == ["khong_du_quyen"] * 3          # khong lo ma hoc sinh nao co that
+        assert out[-3] == "0" and out[-2] == "0" and out[-1] == "t"
+
+
+def test_csv_media_xem_truoc_khong_lo_ma_hoc_sinh(pg):  # noqa: F811
+    sau = "select public.nhap_diem_csv('%(TO)s', '" + rows(("S001", "SX", "7"), ("KHONGCO", "SX", "7")) + "', false)::text;"
+    rc, out, err = chay_vai(pg, "g2", hai_bai_da_gan(), sau)
+    assert [x["code"] for x in js(out[-1])["data"]["rows"]] == ["khong_du_quyen", "khong_du_quyen"]
+
+
+def test_csv_media_admin_nhap_duoc(pg):  # noqa: F811
+    sau = ("select public.nhap_diem_csv('%(TO)s', '" + rows(("S001", "SX", "7"), ("S002", "SX", "6")) + "', true)::text;\n"
+           "select count(*) from public.score where source = 'import' and challenge_id = '%(CHM)s';")
+    rc, out, err = chay_vai(pg, "a1", hai_bai_da_gan(), sau)
+    assert rc == 0, err
+    assert js(out[-2])["ok"] is True and out[-1] == "2"
+
+
+def test_diem_import_khong_mo_khoa_danh_tinh_cho_nguoi_cham(pg):  # noqa: F811
+    # admin import xong (moi bai deu co diem 'import'), nguoi cham van khong doc duoc attempt cho toi khi hai nguoi cham xong
+    truoc = hai_bai_da_gan() + as_("a1") + "select public.nhap_diem_csv('%(TO)s', '" + rows(("S001", "SX", "7"), ("S002", "SX", "6")) + "', true);\n"
+    rc, out, err = chay_vai(pg, "g2", truoc, "select count(*) from public.attempt where challenge_id = '%(CHM)s';\nselect count(*) from public.score where challenge_id = '%(CHM)s';")
+    assert rc == 0, err
+    assert out[-2:] == ["0", "0"]
+
+
+def test_csv_quiz_giao_vien_khong_doi(pg):  # noqa: F811
+    r, _ = csv(pg, "c1", rows(("S001", "AN", "5")), "true")
+    assert r["ok"] and r["data"]["n_ok"] == 1 and r["data"]["committed"] is True

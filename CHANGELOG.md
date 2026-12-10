@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-10 — W4-L4 FIX 3 (web): nhập CSV trên MEDIA chỉ cho quản trị trường, không mở khoá danh tính sớm
+
+- Migration `20261212110000_w4_l4_fix_csv_media.sql`: `nhap_diem_csv` trên thử thách MEDIA từ chối người không phải quản trị trường (mã `khong_du_quyen`, có chữ vi/en) và kiểm CLB/quyền TRƯỚC khi tra mã học sinh nên không còn dò được mã nào tồn tại; `w4_cham_xong` chỉ tính điểm do người chấm hoặc chấm tự động, bỏ điểm `import`.
+- Tests: `tests/test_w4_l4.py` thêm 5 ca (96 ca; bỏ migration thì 5 ca đỏ): người chấm và giáo viên nhập CSV trên MEDIA bị từ chối, không ghi gì, vẫn ẩn danh; xem trước không lộ mã; admin nhập được; điểm import không mở khoá; QUIZ do giáo viên nhập không đổi.
+
 ## 2026-12-10 — W4-L4 FIX 1+2 (web): chấm MEDIA ẩn danh thật sự, chốt lượt bỏ dở khi xuất Sổ nhập
 
 - FIX 1: migration `20261212100000_w4_l4_fix_an_danh.sql`. Với thử thách MEDIA, giáo viên không phải quản trị trường (kể cả người chấm) không đọc được `attempt`, `answer` (đường dẫn clip), `score` và danh tính trong `bang_diem_thu_thach` cho tới khi mọi bài đã nộp đều có điểm (`w4_cham_xong`, `w4_danh_tinh_mo`); quản trị trường và thử thách QUIZ không đổi. Người chấm vẫn làm việc qua `hang_doi_cham` và `cham_bai`.
