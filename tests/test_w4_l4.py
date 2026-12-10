@@ -196,11 +196,12 @@ select final_score from public.score where challenge_id <> '%(CHAN)s';
     sql2 = ("select set_config('w4.aid', :'aid2', true);\n"
             "do $$ declare qo uuid[]; q uuid; begin select question_order into qo from public.attempt where id = current_setting('w4.aid')::uuid;\n"
             "foreach q in array qo loop insert into public.answer (attempt_id, question_id, response, elapsed_ms) values (current_setting('w4.aid')::uuid, q, pg_temp.resp(q, true), 20000); end loop; end $$;\n"
-            "select public.nop_bai(:'aid2') is not null;\nselect final_score from public.score where challenge_id <> '%(CHAN)s';")
+            "select public.nop_bai(:'aid2') is not null;\nselect final_score from public.score where challenge_id <> '%(CHAN)s';\n"
+            "select public.w4_cham_luot(:'aid') is not null;\nselect final_score from public.score where challenge_id <> '%(CHAN)s';")      # cham lai luot 1 KHONG de len luot 2
     rc, out, err = run(pg, "s1", sql + sql2)
     assert rc == 0, err
-    assert out[-1] == "10"
-    assert out[-5] == "4" and out[-4] == "4" and out[-2] == "t"   # luot 2 dang lam: van giu diem luot 1
+    assert out[-1] == "10" and out[-3] == "10"
+    assert out[-7] == "4" and out[-6] == "4" and out[-4] == "t"   # luot 2 dang lam: van giu diem luot 1
 
 
 # ------------------------------------------------------------------ chot luot qua han

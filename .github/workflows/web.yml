@@ -66,6 +66,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pytest
+      - run: pip install -r requirements-dev.txt
       - name: Ma tran RLS W2 + W3 + W4 (stub Supabase + migrations)
-        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py
+        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py

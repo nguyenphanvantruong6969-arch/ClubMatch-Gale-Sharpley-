@@ -1,6 +1,6 @@
 # Branch handoff: claude/w4-thu-thach
 
-Status: IN PROGRESS 2026-12-10 — L1 PASS (checker 596a5a3); L2–L4 to be coded back to back (Truong 2026-12-10: checker after L4, not per lot).
+Status: IN PROGRESS 2026-12-10 — L1 PASS; L2 PASS, L3 FIX 1 done (537e516); L4 coded, awaiting checker (Truong 2026-12-10: checker after L4, not per lot).
 
 ## Feature / goal
 W4 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (challenge part), §7.5, §10: timed entry challenges for
@@ -45,17 +45,17 @@ Forms is no longer needed. Allocation itself stays in the kiosk (W5). No kiosk c
 - [x] Answer keys never reach the browser: test that the student bundle and every response body lack them.
 
 ### L4 — grading, item analysis, scores into the Sổ nhập
-- [ ] Auto-grade MCQ/numeric on submit (server). MEDIA: two independent blind graders (names hidden), mean rounded
+- [x] Auto-grade MCQ/numeric on submit (server). MEDIA: two independent blind graders (names hidden), mean rounded
       to integer; grader gap > 1.5 on average → warning (FA §7.5). `final_score` integer 0–10; below pass mark →
       `BELOW_PASS`; no attempt → `NOT_ATTEMPTED` (FA §7.4).
-- [ ] Item analysis before allocation: % correct, discrimination (top third − bottom third); discrimination < 0 →
+- [x] Item analysis before allocation: % correct, discrimination (top third − bottom third); discrimination < 0 →
       flagged; admin voids an item → regrade everyone (audit-logged); report items > 90 % or < 20 % correct.
-- [ ] Score CSV import as fallback (`student_code, club, score`), preview then one transaction.
-- [ ] Scores into W3's Sổ nhập export: the club's "Điểm k" column (kiosk format unchanged, invariant 7); parity test
+- [x] Score CSV import as fallback (`student_code, club, score`), preview then one transaction.
+- [x] Scores into W3's Sổ nhập export: the club's "Điểm k" column (kiosk format unchanged, invariant 7); parity test
       `tests/test_w4_diem_so_nhap.py`: web scores → export → kiosk import → `run_pipeline` gives the same
       `match_results` as the kiosk fed the same scores directly (3 seeds); BELOW_PASS/NOT_ATTEMPTED mapped the way
       the kiosk expects (find it in `so_nhap.py` by name, do not invent a code).
-- [ ] CHANGELOG, TIEN_DO, registry W4 state, Vietnamese summary.
+- [x] CHANGELOG, TIEN_DO, registry W4 state, Vietnamese summary.
 
 ## Acceptance
 RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-side); parity test green;
@@ -81,9 +81,13 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
 
 ## Needs Truong
 - [ ] Supabase `clubmatch-test` (shared with W2/W3) for live media upload checks.
+- [ ] Live check of the grader signed video URL (`kyUrlMedia`) and a full MEDIA grading pass against the Supabase TEST project.
 - [ ] Static "too fast" threshold for the first term (default proposed: 3 seconds per item).
 
 ## Current state
+- L4 coded (coder, awaiting checker): migration `20261212090000_w4_l4_cham_diem.sql` (grading, finaliser, blind MEDIA queue, item analysis, void + regrade, CSV import, pass_mark <-> `setup_answers.diem_san` sync triggers); web `lib/thu_thach/{diem,cham_diem,api_diem}.ts`, `NhapCsv.tsx`, pages `/t/[org]/thu-thach/[club]/{ket-qua,cham}`, `api/thu-thach/nhap-diem`; So nhap export reads `score` and `challenge.pass_mark` (`lib/hoc_ky/du_lieu.ts`). Tests: `tests/test_w4_l4.py` (82), `tests/test_w4_diem_so_nhap.py` (parity, 3 seeds), `web/tests/thu_thach_diem.test.ts`. Report: `docs/ke_hoach/BAO_CAO_SOAT_MA_W4_L4.md`.
+- Decisions: score of a retaker = latest SUBMITTED attempt; `import` scores are never overwritten by auto grading; BELOW_PASS exports the real score (kiosk applies `diem_san`), NOT_ATTEMPTED exports a blank cell; item flags too_easy/too_hard need >= 5 attempts that saw the item, discrimination needs >= 6 submitted attempts; void is school-admin only; grading/import/void allowed in phases OPEN..DEMAND_REVIEW only. Grader blindness is by API shape (`hang_doi_cham` returns no student data); a club teacher can still read rosters through RLS.
+- Open observation: `docNguonXuat` (W3) and the new score read do not paginate; a PostgREST `max_rows` (default 1000) can truncate `preference`/`score` for large schools. Not fixed here (W3 export scope).
 - L3 coded (coder): student side `web/src/lib/lam_bai`, `components/lam_bai/LamBai.tsx`, `app/[locale]/s/[org]/thu-thach/**`, bridge `app/api/lam-bai/[hanhDong]`, SQL `20261211110000_w4_l3_lam_bai.sql` (server_now, `fast`, `bao_co`, MEDIA checks, bucket + storage policies). Walked at 360 px with Chromium against a fake PostgREST (scratch scripts, not committed). Not done: live Storage upload/grading (needs the Supabase TEST project).
 - For L4: attempts past deadline+30 s that were never submitted still have `submitted_at is null`; grading must treat them as submitted (use saved answers). `answer.auto_score` exists but nothing fills it yet. Student `luu_cau` never reveals correctness.
 - L2 coded (coder, awaiting checker): teacher authoring under `web/src/lib/thu_thach`, `components/thu_thach`, `app/[locale]/t/[org]/thu-thach`, export route `app/api/thu-thach`. Keys are read ONLY in `lib/thu_thach/dich_vu.ts` (service role) after `challenge_manage`; student code must never import `lib/thu_thach/{dich_vu,du_lieu,ngan_hang}` (`tests/thu_thach_khoa.test.ts` enforces). L3 can reuse the pure draw logic only by re-implementing it student-side from SQL output: students get questions from `bat_dau_thu_thach`/`lay_de_thi`, never from `ngan_hang.ts`. Open for L4: reconcile `challenge.pass_mark` with W3 `club.setup_answers.diem_san` and the PRECHECK->OPEN check that still reads `setup_answers`.
@@ -99,3 +103,4 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W3 @ 41b9b74 |
+| 2026-12-10 | Sonnet | L3 FIX 1 (537e516), L4 coded and pushed | checker next |
