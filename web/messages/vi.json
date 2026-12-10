@@ -59,6 +59,30 @@
     "/contact": {
       "title": "Liên hệ",
       "description": "Cách liên hệ với nhóm dự án."
+    },
+    "/sign-in": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập bằng Google hoặc mã 6 số gửi qua email."
+    },
+    "/sign-out": {
+      "title": "Đăng xuất",
+      "description": "Kết thúc phiên đăng nhập."
+    },
+    "/s/[org]": {
+      "title": "Trang học sinh",
+      "description": "Khu vực dành cho học sinh."
+    },
+    "/t/[org]": {
+      "title": "Trang giáo viên",
+      "description": "Khu vực dành cho giáo viên."
+    },
+    "/a/[org]": {
+      "title": "Trang quản trị trường",
+      "description": "Khu vực dành cho quản trị trường."
+    },
+    "/super": {
+      "title": "Quản trị hệ thống",
+      "description": "Khu vực dành cho quản trị hệ thống."
     }
   },
   "notFound": {
@@ -640,6 +664,59 @@
       "khong_xac_thuc_duoc": "Chưa xác nhận được quyền quản trị. Thử lại sau ít phút.",
       "dk_khong_xuat_duoc": "Dữ liệu đăng ký chưa xuất được: {detail}",
       "tep_khong_hop_le": "Yêu cầu không hợp lệ."
+    }
+  },
+  "auth": {
+    "title": "Đăng nhập",
+    "lede": "Dùng tài khoản Google hoặc nhận mã 6 số qua email. Không cần mật khẩu.",
+    "google": "Tiếp tục với Google",
+    "or": "hoặc",
+    "emailLabel": "Email",
+    "emailHint": "Mã đăng nhập gồm 6 số sẽ gửi tới địa chỉ này.",
+    "sendCode": "Gửi mã qua email",
+    "codeSent": "Đã gửi mã tới {email}. Mã có hiệu lực trong ít phút.",
+    "codeLabel": "Mã 6 số",
+    "codeHint": "Kiểm tra cả thư mục thư rác nếu chưa thấy.",
+    "verify": "Đăng nhập",
+    "noCaptcha": "Bước xác minh chống tự động chưa được cấu hình trên máy chủ này.",
+    "googleFailed": "Đăng nhập chưa thành công. Hãy thử lại.",
+    "noSchool": "Đã đăng nhập bằng {email}. Tài khoản này chưa thuộc trường nào. Hãy nhập mã mời của trường khi có.",
+    "signOutTitle": "Đăng xuất",
+    "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
+    "signOut": "Đăng xuất"
+  },
+  "errors": {
+    "auth": {
+      "invalid_email": "Địa chỉ email chưa đúng. Hãy kiểm tra lại.",
+      "invalid_code": "Mã gồm đúng 6 chữ số.",
+      "code_wrong": "Mã chưa đúng. Hãy kiểm tra lại hoặc xin mã mới.",
+      "code_expired": "Mã đã hết hạn. Hãy xin mã mới.",
+      "captcha_failed": "Chưa xác minh được. Hãy tải lại trang và thử lại.",
+      "rate_limited": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+      "not_configured": "Đăng nhập chưa sẵn sàng trên máy chủ này.",
+      "failed": "Có lỗi xảy ra. Hãy thử lại."
+    }
+  },
+  "portal": {
+    "school": "Trường",
+    "account": "Tài khoản",
+    "soon": "Các chức năng của học kỳ, câu lạc bộ và đăng ký sẽ có ở bước tiếp theo.",
+    "signOut": "Đăng xuất",
+    "student": {
+      "title": "Trang học sinh",
+      "lede": "Nơi đăng ký câu lạc bộ và xem kết quả."
+    },
+    "staff": {
+      "title": "Trang giáo viên",
+      "lede": "Nơi quản lý câu lạc bộ của mình."
+    },
+    "admin": {
+      "title": "Trang quản trị trường",
+      "lede": "Nơi chạy học kỳ, duyệt thành viên và công bố kết quả."
+    },
+    "super": {
+      "title": "Quản trị hệ thống",
+      "lede": "Duyệt trường mới và theo dõi hạn mức."
     }
   }
 }

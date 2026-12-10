@@ -54,3 +54,38 @@ admin writing `joined_at`/`left_at` on insert or update, insert `left`/`invited`
 themself after leaving: all rejected. Admin O1 still cannot read an O2 student's profile after every chain.
 Remaining legal paths are intentional: owner `invited -> active`; admin `pending -> active`; admin `left -> active`
 only when the member really joined (`joined_at` set by trigger). No other `status`/`joined_at` path found.
+
+## L2 (6138d59..5c8c3c4, W2 files only): 1 FIX
+
+Gate run by checker (Node 22): `npm ci`, lint, typecheck clean; vitest 41/41; `next build` with sentinel secrets OK;
+`check-bundle-secrets.mjs` = 15 client files clean; extra grep of `.next/static` AND `.next/server` for
+`SERVICE_ROLE` and the sentinel values: no hit. `createAdminClient` has no importer yet and is `server-only`;
+no client component imports supabase server/admin (boundary test + manual grep).
+Open redirect: fuzzed `safeNextPath` (`//x`, `/\x`, `/%2f/x`, `/%5Cx`, `https:`, `javascript:`, tab/NUL, `///x`,
+`%252f`, fullwidth slash, RLO) and resolved each against an origin: none leaves the origin; the callback and the
+Server Actions only follow the sanitized path; Google `redirectTo` is built from env, not from the Host header.
+Turnstile is verified server-side, fails closed without secret, token length capped. OTP code is 6 digits only.
+Session is checked with `getUser()` (not the cookie), portal guard is convenience over RLS.
+
+### FIX 4 — sign-out Server Action does not return the contract (important, small)
+`sign-out/page.tsx` wraps `signOut()` in an inline `"use server"` action that `await`s it and returns nothing, so a
+failed sign-out (`auth.failed`, `auth.not_configured`) is swallowed and the user believes they are signed out.
+Fix: make the form use `useActionState` with a small client component (like `SignInForm`) or move the action to
+`actions.ts` returning `ActionResult`, and show `errors.<code>`. Add a test that the failure is surfaced.
+
+### Notes (no action this round; put in the L4 guide / Needs Truong)
+- Turnstile is only enforced inside our Server Action. The Supabase anon key is public, so anyone can call
+  Supabase Auth `signInWithOtp` directly and skip it. Real gate = enable Supabase Auth "CAPTCHA protection" and
+  pass `captchaToken` (Supabase then verifies it; a token is single-use, so do not verify it twice), plus Supabase
+  email rate limits. Decide in L4 (cannot be tested without a project).
+- `safeNextPath` accepts `/..//host` (stays same-origin in browsers and in `new URL`); rejecting `..` segments
+  would be cleaner (nit).
+
+## L2 round 2 (5c8c3c4..f9bc4ef): PASS
+
+Gate: lint, typecheck clean; vitest 44/44 (new `sign-out.test.ts` covers `auth.not_configured`, `auth.failed`,
+redirect only on success, messages exist); `next build` with sentinels OK; bundle scan 16 client files clean and no
+hit for the env var names or sentinel values in `.next/static` or `.next/server`. `SignOutForm` (client) imports
+only `next-intl`, `react` and the `"use server"` action reference: nothing server-only or secret. FIX 4 closed: the
+action returns `{ok, data, errors}` and the form shows `errors.<code>`. Redirect fuzz re-run: every hostile input
+falls back to `/`, `/..//x` and `/.//x` now rejected too. Notes from round 1 (Supabase CAPTCHA protection) stay for L4.

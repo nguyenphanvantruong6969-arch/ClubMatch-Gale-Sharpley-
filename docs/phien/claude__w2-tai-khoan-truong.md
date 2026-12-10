@@ -30,14 +30,14 @@ accounts for its students. Terms (term/club/registration) are W3, NOT here. No k
 - [x] CI: job `rls` in `web.yml` with a `postgres:16` service, applies stub + migrations, runs the matrix.
 
 ### L2 — Supabase client + sign-in (merge W1 L1 first: needs `[locale]` routing)
-- [ ] `@supabase/supabase-js` + `@supabase/ssr` (approved as part of Supabase, see Decisions). `web/src/lib/supabase/`
+- [x] `@supabase/supabase-js` + `@supabase/ssr` (approved as part of Supabase, see Decisions). `web/src/lib/supabase/`
       server + browser clients; service-role client ONLY in server files (`import "server-only"`).
-- [ ] `/dang-nhap`: Google button (primary), email OTP (6 digits, one input, `autocomplete="one-time-code"`),
+- [x] `/dang-nhap`: Google button (primary), email OTP (6 digits, one input, `autocomplete="one-time-code"`),
       Turnstile on the email form, verified server-side (`/api/turnstile` or in the Server Action). Cloudflare's
       published TEST keys in `.env.example` and tests; real keys = Truong.
-- [ ] `/dang-xuat`, session refresh middleware, redirect to the right portal by role (`/s/[org]`, `/t/[org]`,
+- [x] `/dang-xuat`, session refresh middleware, redirect to the right portal by role (`/s/[org]`, `/t/[org]`,
       `/a/[org]`, `/super`), empty placeholder pages for each portal.
-- [ ] Contract `{ok, data, errors:[{code, params}]}` for every Server Action; web error codes in
+- [x] Contract `{ok, data, errors:[{code, params}]}` for every Server Action; web error codes in
       `web/messages/*.json` under `errors.*` (kiosk `i18n_errors.py` untouched, decided in W0).
 
 ### L3 — schools, invites, CSV, parents, consent
