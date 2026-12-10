@@ -160,7 +160,10 @@ def main(argv):
         chuoi = dung_chuoi(sinh(th))
         duong = os.path.join(DICH, f"demo_{th['id']}.json")
         if kiem:
-            cu = open(duong, encoding="utf-8").read() if os.path.isfile(duong) else None
+            cu = None
+            if os.path.isfile(duong):
+                with open(duong, encoding="utf-8") as f:
+                    cu = f.read()
             if cu != chuoi:
                 lech += 1
                 print("LECH", duong)

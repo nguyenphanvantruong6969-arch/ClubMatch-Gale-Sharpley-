@@ -6,7 +6,6 @@ là tệp mà vitest dùng để kiểm bản mini TypeScript.
 """
 import importlib.util
 import os
-import sys
 
 import pytest
 
@@ -20,7 +19,8 @@ spec.loader.exec_module(tao)
 def test_tep_mau_trung_dong_co(th, tmp_path):
     duong = os.path.join(tao.DICH, f"demo_{th['id']}.json")
     assert os.path.isfile(duong), "thiếu tệp mẫu: chạy python web/scripts/tao_mau_demo.py"
-    assert open(duong, encoding="utf-8").read() == tao.dung_chuoi(tao.sinh(th, str(tmp_path)))
+    with open(duong, encoding="utf-8") as f:
+        assert f.read() == tao.dung_chuoi(tao.sinh(th, str(tmp_path)))
 
 
 def test_sinh_hai_lan_cung_ket_qua(tmp_path):
