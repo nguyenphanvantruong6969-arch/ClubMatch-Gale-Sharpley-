@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 2026-12-10 — W0-L3/L4 (web): cấu hình Vercel, hướng dẫn tài khoản, bản ghi quyết định A/D, sổ đăng ký W0–W5
+
+- `web/vercel.json` (vùng `sin1`; hàm `api/engine/run.py`: `maxDuration` 60, `includeFiles` `api/_dong_co/**`; lệnh dựng = đóng gói rồi `next build`), `web/requirements.txt` (chỉ `openpyxl==3.1.5`, đúng phiên bản ghim ở gốc; không pywebview/reportlab), `web/.python-version` (3.12, mặc định của Vercel). Engine đã chạy ra cùng sha256 trên Python 3.11, 3.12, 3.13 chỉ với openpyxl.
+- `docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` (mới, tiếng Việt, từng bước bấm): Vercel qua GitHub, Root Directory `web`; hai dự án Supabase `clubmatch-test`/`clubmatch-prod` (Singapore), CHƯA dùng ở W0.
+- `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md` (mới): bảng số đo, hạn mức miễn phí kiểm ngày 10/12/2026 kèm nguồn, khuyến nghị **A (có điều kiện)**, rủi ro mở. Đo trên Vercel CHƯA làm (cần địa chỉ triển khai của Truong).
+- Sổ đăng ký: thêm W0–W5 vào `ke_hoach_thay_doi.json` (chỉ thêm 6 mục; mục cũ không đổi) và `SO_DANG_KY_33_MUC.md`; W0 = xong.
+- Tests: thêm 1 ca vào `tests/test_w0_dong_co_web.py` (cấu hình vercel.json, phiên bản thư viện khớp gốc); tổng 26 ca. `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W0-L2 (web): động cơ kiosk chạy trong Vercel Python Function, đo cục bộ (mục W0 (web))
+
+- `web/scripts/dong_goi_dong_co.py` (mới): chép module động cơ vào `web/api/_dong_co/` (gitignore, bản sao SINH RA). Danh sách module do DÒ import từ `api.py` bằng AST (gồm import trong hàm, `__import__`/`import_module`): 51 module; chặn nếu kéo theo `main`, `browser_host`, pywebview… Chép thêm 3 Sổ nhập mẫu (`dqt120`, `dqt800`, `doiche150`) vào `_dong_co/du_lieu_mau/`. Chạy lại bao nhiêu lần cũng ra cùng kết quả.
+- `web/api/engine/run.py` (mới): `chay(dataset, seed)` dựng workspace tạm dưới thư mục tạm, nạp Sổ nhập, `run_pipeline(seed)`, trả `{ok, data{rows, stb, sha256, seconds_import, seconds_solve, runs_in_history}, errors}`; lớp `handler` (HTTP POST). Chỉ nhận khoá trong danh sách trắng (không nhận đường dẫn). Mã lỗi dùng toàn mã CÓ SẴN trong `i18n_errors.py` (`tep_khong_hop_le`, `dk_chot_seed_sai`); mã riêng cho web để W2, không sửa tệp sản phẩm.
+- `web/scripts/do_spike.py` (mới): đo giây và MB trong tiến trình riêng chỉ thấy bản sao; `--url` để đo bản đã triển khai và so sha256.
+- Số cục bộ (Python 3.13, 1 máy): `dqt120` 0,26 s, `doiche150` 0,29 s, `dqt800` (800 em, 4 buổi, 3200 dòng) 0,69 s cả nạp + giải; khởi động `import api` 0,27 s; `_dong_co` 2,07 MB (mã 1,51 + dữ liệu mẫu 0,56). Chỉ cần `openpyxl==3.1.5` (+ `et_xmlfile`); `reportlab` không được import trên đường chạy. Kiểm bằng venv sạch chỉ có openpyxl: cùng sha256.
+- Tests: `tests/test_w0_dong_co_web.py` (mới, 25 ca): bản đóng gói (tiến trình `-I` lạ thư mục) so với mã gốc, TỪNG DÒNG `match_results` và số bốc thăm, 3 bộ × 5 seed (cấu hình mặc định); seed khác → số khác; mỗi lần chạy đúng 1 dòng `run_history`; danh sách trắng chặn `../`, đường tuyệt đối, tên lạ, kiểu sai; mã lỗi ⊂ `i18n_errors.MESSAGES`; handler HTTP trả `{ok,data,errors}`; thư mục tạm được dọn. Đã thử gây hỏng (`seed+1` trong run.py) → test đỏ.
+- Ghi chú: `SO_NHAP_MAU_120HS_3BUOI` và vài sổ mẫu khác bị luật Wharton MẶC ĐỊNH chặn (vốn được tắt trong bộ kiểm của kiosk); web ở W0 chạy cấu hình mặc định nên chọn các sổ chạy được. Không đổi mã sản phẩm kiosk, schema, CSV hay thuật toán.
+
+## 2026-12-10 — W0-L1 (web): khung `web/` + CI web (mục W0 (web), ngoài sổ 33 mục; Truong duyệt bảng W0–W5 ngày 10/12)
+
+- `web/` (mới): Next.js 16 (App Router) + TypeScript strict + Tailwind 4 + next-intl (vi mặc định, en; ngôn ngữ lưu cookie `NEXT_LOCALE`, đổi bằng server action). Một trang `/`: tên sản phẩm tạm + «Đang xây dựng». `package-lock.json` đã commit; `npm audit` 0 lỗ hổng (vitest 5).
+- Test: `web/tests/i18n.test.ts` (2 ca: `vi.json` và `en.json` cùng bộ khoá, không giá trị rỗng).
+- `.github/workflows/web.yml` (mới): chỉ chạy khi đổi `web/**` hoặc chính tệp này; `npm ci`, lint, typecheck, test, `next build`. Không sửa `tests.yml`.
+- `.gitignore`, `pyproject.toml` (coverage `omit` + ruff `extend-exclude` cho `web/node_modules`, `web/api/_dong_co` — bản sao SINH RA của động cơ, L2).
+- Không đổi mã sản phẩm kiosk. `kiem_nhanh` 7/7. Soát `soat-ma`: tầng 1–3 không áp dụng (không chạm lõi, backend, giao diện kiosk); tầng 4 ruff sạch.
+
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
 - CI run 46114453369 đỏ ở `tests/test_a13_13_kiem_nhan.py::test_F1_script_do_tat_wharton_ro_rang` (Windows 7/9 và Linux 3/6, 1 test, 711+839 test còn lại xanh): `bo_demo_hackathon/tao_bo_demo.py`, `tao_excel_dang_ky.py` dựa vào mặc định.

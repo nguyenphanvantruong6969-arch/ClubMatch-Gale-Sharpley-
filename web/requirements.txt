@@ -1,0 +1,4 @@
+# Thu vien CHAY cua dong co tren Vercel Python Function (W0 (web)). Chi liet ke thu vien dong co THAT SU import tren duong
+# chay (do bang web/scripts/do_spike.py -> third_party_imported). Phien ban GIONG HET requirements.txt o thu muc goc.
+# KHONG co pywebview / pythonnet (chi kiosk) va KHONG co reportlab (xuat PDF khong nam tren duong chay cua W0).
+openpyxl==3.1.5

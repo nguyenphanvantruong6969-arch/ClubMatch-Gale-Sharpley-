@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["sin1"],
+  "buildCommand": "python3 scripts/dong_goi_dong_co.py && next build",
+  "functions": {
+    "api/engine/run.py": {
+      "maxDuration": 60,
+      "includeFiles": "api/_dong_co/**"
+    }
+  }
+}

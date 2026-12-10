@@ -833,3 +833,12 @@ Ký hiệu áp dụng: **R** cần làm · **O** tuỳ chọn · **–** không 
 - **Rủi ro:** thấp; không đụng thuật toán xếp hay bộ số bốc thăm. Số đo là DỮ LIỆU MÔ PHỎNG.
 - **Kiểm nhận:** tests/test_ct1_khuyen_nghi.py, test_ct1_api.py, test_ct1_ca_kiem_tay.py (ba ca tính tay × 5 seed), test_giao_dien_ct1.py; số hồi quy trên SO_NHAP_TEST.xlsx (NV1 64→74, chưa có CLB 12→8, 15 em tốt hơn / 0 kém hơn).
 - **Phụ thuộc:** không · **Ngành:** áp dụng cho mọi ngành có chỉ tiêu (O).
+
+## W0–W5 (web) — hệ sinh thái web (thêm 10/12/2026; Truong duyệt bảng W0–W5; viết «W0 (web)» để khỏi lẫn với nhãn W1–W9 của luật Wharton)
+Nguồn: `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §10. Chi tiết từng mục nằm trong `ke_hoach_thay_doi.json` (phụ lục web).
+- **W0 (web)** — Khung + spike động cơ · M · **xong 10/12/2026** (quyết định: A, có điều kiện, xem `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md`). Tệp: `web/**`, `.github/workflows/web.yml`, `tests/test_w0_dong_co_web.py`. Không đổi mã kiosk.
+- **W1** — Trang giới thiệu (hero, tính năng, VISEF, demo TS, FAQ, VI/EN, chính sách riêng tư nháp) · M · chưa làm.
+- **W2** — Tài khoản + trường (RLS, Google + OTP, Brevo, Turnstile, mã mời, đồng ý, audit_log) · L · chưa làm.
+- **W3** — Học kỳ + đăng ký (nguyện vọng + huy chương 6 cách đặt, xuất Sổ nhập cho kiosk) · L · chưa làm.
+- **W4** — Thử thách (đề, quiz có giờ phía máy chủ, chấm, phân tích) · L · chưa làm.
+- **W5** — Xếp + sau xếp trên web (bộ chuyển Postgres↔SQLite, run append-only, khiếu nại, điểm danh, lưu trữ) · L (bất biến 1–5) · chưa làm.
