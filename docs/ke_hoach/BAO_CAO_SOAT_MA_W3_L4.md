@@ -23,6 +23,7 @@ Phát hiện:
 | 2 | nên sửa (đã sửa) | ô huy chương đang trống (đã chỉnh tay, CLB giữ ô bị bỏ) không đặt lại được; ban đầu hàm thoát sớm | `datHuyChuongVaoO` xử lý ô trống, vẫn chặn CLB Tự do; test |
 | 3 | sửa test cũ | `test_ma_loi_guard_cua_sql_co_trong_typescript` quét mọi migration `_w3_` nên nhặt mã lỗi của L4 | loại migration L4 khỏi phép quét (mã L4 có test riêng) |
 | 4 | ghi nhận | Nhắc chỉ trong ứng dụng. Repo chưa có bước gửi email nào (W2 chỉ có bảng `email_quota`, chưa có nhà cung cấp thư), nên email không làm được mà không thêm dịch vụ mới | Needs Truong |
+| 6 | nên sửa (đã sửa, do vòng checker) | gọi thẳng `luu_dang_ky(nop=false)` trên phiếu ĐÃ nộp có thể để phiếu đã nộp thiếu buổi | kiểm đủ buổi cả khi sửa phiếu đã nộp; test |
 | 5 | đã làm | FLIP khi đổi thứ tự (xem Tầng 3); kéo-thả chỉ qua tay nắm (đúng DESIGN.md), Lên/Xuống luôn có | xong |
 
 ## Tầng 3: giao diện

@@ -119,3 +119,30 @@ def test_nhac_chi_cho_hs_chua_nop_mot_lan_moi_24_gio_va_chi_admin(pg):  # noqa: 
         assert json.loads(out.splitlines()[-1])["errors"][0]["code"] == "khong_du_quyen", actor
     rc, out, _ = pg.as_actor("a1", "select public.nhac_dang_ky('%s')::text;" % G["TC"])
     assert json.loads(out.splitlines()[-1])["errors"][0]["code"] == "chua_mo_dang_ky"
+
+
+def test_phieu_da_nop_hien_cho_admin_dung_hang_va_huy_chuong_cho_xuat_so_nhap(pg):  # noqa: F811
+    """Dong dang ky -> xuat: admin doc duoc phieu vua nop voi dung hang va huy chuong (nguon cua Tai So nhap)."""
+    ngay = _ngay(["L2", "L1"], ["F2"], m1={"L2": "GOLD", "L1": "SILVER"}, df=False)
+    sql = ("select public.luu_dang_ky('%s', '%s'::jsonb, true); " % (G["TO"], json.dumps(ngay))
+           + "reset role; set local role authenticated; do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$; " % U["a1"]
+           + "select string_agg(c.name || ':' || p.rank || ':' || coalesce(m.medal, '-'), ',' order by p.day_id, p.rank) "
+             "from public.registration r join public.membership mb on mb.id = r.membership_id "
+             "join public.preference p on p.registration_id = r.id join public.club c on c.id = p.club_id "
+             "left join public.medal m on m.registration_id = r.id and m.club_id = p.club_id "
+             "where mb.user_id = '%s' and r.status = 'submitted';" % U["s5"])
+    rc, out, err = pg.as_actor("s5", sql)
+    assert rc == 0, err
+    assert out.splitlines()[-1] == "L2:1:GOLD,L1:2:SILVER,F2:1:-"
+
+
+def test_phieu_da_nop_khong_the_bi_sua_thanh_thieu_buoi_qua_luu_nhap(pg):  # noqa: F811
+    day_du = _ngay(["L1"], ["F2"])
+    sql = ("select public.luu_dang_ky('%s', '%s'::jsonb, true); " % (G["TO"], json.dumps(day_du))
+           + "select public.luu_dang_ky('%s', '%s'::jsonb, false)::text; " % (G["TO"], json.dumps(_ngay(["L1"])))
+           + "select count(*) from public.preference p join public.registration r on r.id = p.registration_id join public.membership m on m.id = r.membership_id where m.user_id = '%s';" % U["s5"])
+    rc, out, err = pg.as_actor("s5", sql)
+    assert rc == 0, err
+    dong = out.splitlines()
+    assert json.loads(dong[-2])["errors"][0]["code"] == "ngay_chua_chon"
+    assert dong[-1] == "2"          # phieu cu con nguyen

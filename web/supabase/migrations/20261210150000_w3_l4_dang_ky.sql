@@ -51,8 +51,8 @@ begin
     return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'du_lieu_sai', 'params', '{}'::jsonb)));
   end if;
 
-  -- Khi NỘP: mỗi buổi của học kỳ phải có ít nhất một nguyện vọng.
-  if p_nop then
+  -- Khi NỘP (hoặc sửa một phiếu ĐÃ nộp): mỗi buổi của học kỳ phải có ít nhất một nguyện vọng, để phiếu đã nộp không bao giờ thiếu buổi.
+  if p_nop or exists (select 1 from public.registration r where r.term_id = p_term and r.membership_id = v_mem and r.status = 'submitted') then
     select string_agg(sd.label, ', ' order by sd.label) into v_thieu
       from public.session_day sd
      where sd.term_id = p_term
