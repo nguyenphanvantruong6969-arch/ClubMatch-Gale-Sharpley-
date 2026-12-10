@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-10 — W2-L2 FIX 1 (web): đăng xuất trả đúng hợp đồng; `safeNextPath` chặn `..`
+
+- `signOut` (Server Action) trả `{ok, data, errors}`: lỗi `auth.failed` / `auth.not_configured` hiện cho người dùng qua `SignOutForm` (`useActionState`), không còn nuốt lỗi; thành công mới chuyển về trang chủ. `safeNextPath` từ chối đoạn `.` và `..`.
+- Tests: `tests/auth/sign-out.test.ts` (mới, 3 ca; thêm alias `@` cho vitest) và 4 ca `..` trong `safe-next.test.ts`; vitest 44. Ghi chú cho L4: Turnstile chỉ được ép trong Server Action; cần bật CAPTCHA protection của Supabase Auth và truyền `captchaToken` (token dùng một lần, không xác minh hai lần).
+
 ## 2026-12-10 — W2-L2 (web): Supabase client, đăng nhập (Google + mã email 6 số + Turnstile), cổng theo vai trò
 
 - Thư viện mới (đã duyệt cùng lựa chọn Supabase): `@supabase/supabase-js`, `@supabase/ssr`, `server-only`. Đã gộp nhánh W1 (`[locale]`, next-intl) trước khi làm.

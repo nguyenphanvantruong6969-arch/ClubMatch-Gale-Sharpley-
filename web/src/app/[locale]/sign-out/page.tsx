@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import { privateMetadata } from "@/lib/seo";
-import { signOut } from "./actions";
+import SignOutForm from "@/components/SignOutForm";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -20,16 +20,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         <h1>{t("signOutTitle")}</h1>
         <p className="lede">{t("signOutLede")}</p>
       </div>
-      <form
-        action={async () => {
-          "use server";
-          await signOut();
-        }}
-      >
-        <button type="submit" className="btn btn-primary">
-          {t("signOut")}
-        </button>
-      </form>
+      <SignOutForm />
     </div>
   );
 }

@@ -28,6 +28,8 @@ export function safeNextPath(raw: string | null | undefined, fallback = "/"): st
 function isPlainPath(p: string): boolean {
   if (!p.startsWith("/") || p.startsWith("//")) return false;
   if (p.includes("\\")) return false;
+  // No dot segments: `/a/../b` is harmless on its own but a classic filter-evasion building block.
+  if (p.split(/[?#]/)[0].split("/").some((seg) => seg === ".." || seg === ".")) return false;
   if (/[\u0000-\u001f\u007f\s]/.test(p)) return false;
   return true;
 }

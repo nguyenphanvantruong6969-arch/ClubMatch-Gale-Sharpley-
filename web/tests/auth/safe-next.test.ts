@@ -10,7 +10,7 @@ describe("safeNextPath (open redirect)", () => {
     const attacks = [
       "https://evil.example", "http://evil.example/x", "//evil.example", "///evil.example", "/\\evil.example", "\\\\evil.example",
       "/\\/evil.example", "javascript:alert(1)", "data:text/html,x", "evil.example", "", "   /x", "/ /evil", "/\t/evil.example",
-      "/\n/evil.example", "%2F%2Fevil.example", "/%2F%2Fevil.example", "/%5Cevil.example", "/%09/evil.example", "/%0d%0aSet-Cookie:a=b",
+      "/\n/evil.example", "/..//evil.example", "/a/../b", "/./a", "/a/..?x=1", "%2F%2Fevil.example", "/%2F%2Fevil.example", "/%5Cevil.example", "/%09/evil.example", "/%0d%0aSet-Cookie:a=b",
       "/x\u0000y", "mailto:a@b.c", "/" + "a".repeat(600),
     ];
     for (const a of attacks) expect(safeNextPath(a, "/fb"), JSON.stringify(a)).toBe("/fb");
