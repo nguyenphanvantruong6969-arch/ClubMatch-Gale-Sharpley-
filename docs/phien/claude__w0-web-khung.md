@@ -55,6 +55,8 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
       `ke_hoach_thay_doi.json` (valid JSON, same fields as existing items); W0 state = done.
 - [ ] `CHANGELOG.md` (W0, files, tests), `TIEN_DO.md` row, this file's final summary.
 
+MILESTONE 1 READY | base b47fb42 head ba27ddc
+
 ## Acceptance
 `web.yml` green; `tests.yml` green incl. coverage ≥ 85 % and `test_w0_dong_co_web.py`; `kiem_nhanh.py` 7/7;
 memo states A or D with measured seconds and MB (local always; deployed if Truong deployed).
