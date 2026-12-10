@@ -83,10 +83,36 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 - [ ] L2 added columns beyond KIEN_TRUC §5: `club.max_groups`, `term.phase_changed_at`, `term.allocation_done_at` (needed for FREE capacity and the 5-day/48-hour/3-day guards). SELECTIVE "valid challenge" reads `club.setup_answers` until W4 adds `challenge`.
 
 ## Current state
-- Plan + protocol written. Nothing coded.
+- L1, L2 done and checker PASS (L2 web CI incl. `rls` green on 9dba22e). L3 pushed at `ce61cfb` (coder done, awaiting checker L3). L4 not started.
+- Coder role (session_01YVAytzdDuNZyBzuFmSGeyV) is at its context limit: a NEW coder session continues from here; lead and checker are separate sessions.
+- L3 built: SQL `kiem_tra_chuyen` (dry run) + `chuyen_giai_doan` (shared body) + `sao_chep_hoc_ky` + term date lock from CLOSED; `xuat.py` auth gate
+  (rpc `term_admin` with the caller's own token, fail-closed); pages `/a/[org]/hoc-ky`, `/a/[org]/hoc-ky/[term]`, `/t/[org]`; `GET /api/hoc-ky/[term]/so-nhap`;
+  fetch-based PostgREST client (no new libraries); messages `hocKy` (vi, en).
+- Known gaps: no sign-in yet (W2-L2; token read in `web/src/lib/auth/phien.ts::layToken` from cookie `sb-access-token`); never run against a live Supabase
+  (only a fake PostgREST); 360 px not measured; export has no challenge scores until W4.
+
+## Next steps
+1. Wait for the checker L3 verdict (`docs/phien/claude__w3-hoc-ky-dang-ky__checker.md`); on FIX do `FIX L3` (max 2 rounds).
+2. On `GO L4` (lead): merge origin W1/W2 branches one at a time (`--no-edit`, no rebase), keep both sides of CHANGELOG/TIEN_DO.
+3. L4 per Plan: `/s/[org]` student registration (tiles with Seat Counter polled every 15 s from `club_demand`, Ranking List with Lên/Xuống + live
+   region, medals via `huy_chuong.ts` reaching all 6 placements, draft autosave, review, submit; no Realtime in student bundle), admin progress dashboard
+   (submitted/draft/not started per class; Realtime for admin only), remind button, then CHANGELOG, TIEN_DO, registry W3 state, Vietnamese summary.
+4. Reuse: `lib/supabase/rest.ts`, `lib/auth/phien.ts`, `lib/portal/dieu_huong.ts` (flash in URL), `moTaLoi`; every new error code needs vi+en text
+   (`tests/loi_thong_bao.test.ts` scans TS, SQL and Python for codes). RLS for registration/preference/medal already exists (L2, 420-case matrix).
+5. Before every push: tests for the lot, `ruff`, `tsc`, `eslint`, `next build`, `kiem_nhanh.py --co-so origin/claude/w3-hoc-ky-dang-ky`, soat-ma report
+   `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L<n>.md` with mutation checks, CHANGELOG + TIEN_DO.
+
+## Files touched (W3 so far)
+- Pure logic: `web/src/lib/hoc_ky/{giai_doan,huy_chuong,loai_clb,xuat_so_nhap,du_lieu,loi}.ts`; `web/src/lib/{supabase/rest,auth/phien,portal/dieu_huong}.ts`.
+- SQL: `web/supabase/migrations/20261210130000_w3_hoc_ky.sql`, `20261210140000_w3_l3_giai_doan_sao_chep.sql`.
+- Python: `web/api/so_nhap/xuat.py`; `web/scripts/dong_goi_dong_co.py` (DIEM_VAO_THEM); `web/vercel.json`.
+- UI: `web/src/components/hoc_ky/*`, `web/src/app/[locale]/{a,t}/...`, `web/src/app/api/hoc-ky/[term]/so-nhap/route.ts`, `web/messages/*.json` (`hocKy`), CSS in `globals.css`.
+- Tests: `web/tests/*.test.ts` (117), `tests/test_w3_xuat_so_nhap.py`, `tests/test_w3_rls.py`, `tests/test_w3_xuat_auth.py`; `.github/workflows/web.yml` (rls job runs W3 file).
+- Reports: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L{1,2,3}.md`.
 
 ## Session log (append only)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W2 @ f3b334a |
 | 2026-12-10 | Sonnet (lead) | Status + Sessions table, create coder/checker | L2 blocked until W2-L1 checker PASS |
+| 2026-12-10 | Sonnet (coder) | L1, L2, L3 built, soat-ma reports, pushed (head ce61cfb) | context limit reached; new coder session continues |
