@@ -104,3 +104,9 @@ bao_cao_hinh/
 # Vai cua phien tu dong (hook ban giao doc), rieng tung container
 .claude/phien_vai.json
 junit_*.xml
+
+# W0 (web): thu vien va ban dung cua web/. web/api/_dong_co/ la BAN SAO SINH RA tu ma goc
+# (web/scripts/dong_goi_dong_co.py) — mot nguon su that duy nhat o thu muc goc.
+web/node_modules/
+web/.next/
+web/api/_dong_co/

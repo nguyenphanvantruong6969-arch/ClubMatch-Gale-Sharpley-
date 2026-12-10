@@ -1,6 +1,6 @@
 # Branch handoff: claude/w0-web-khung
 
-Status: PLANNED 2026-12-10 (Opus). Not started.
+Status: IN PROGRESS (coder, Sonnet). L1 done 2026-12-10.
 
 ## Feature / goal
 W0 of the web ecosystem (`docs/ke_hoach/web/KIEN_TRUC_WEB.md` §10): a `web/` Next.js skeleton with CI and a
@@ -13,12 +13,12 @@ Item code W0 is NEW (outside Z1…G5): Truong sent the W0–W5 table on 2026-12-
 Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed part may wait on Truong.
 
 ### L1 — `web/` skeleton + web CI
-- [ ] `web/`: Next.js (App Router) + TypeScript strict + Tailwind + `next-intl` (vi default, en). One page `/`
+- [x] `web/`: Next.js (App Router) + TypeScript strict + Tailwind + `next-intl` (vi default, en). One page `/`
       showing product name placeholder + "đang xây dựng"; VI/EN switch. `npm` with committed `package-lock.json`.
-- [ ] Scripts `lint`, `typecheck`, `test` (Vitest, one test of the i18n message files having the same keys).
-- [ ] `.github/workflows/web.yml`: on push/PR touching `web/**` or itself; Node LTS; `npm ci`, lint, typecheck,
+- [x] Scripts `lint`, `typecheck`, `test` (Vitest, one test of the i18n message files having the same keys).
+- [x] `.github/workflows/web.yml`: on push/PR touching `web/**` or itself; Node LTS; `npm ci`, lint, typecheck,
       test, `next build`. Do NOT edit `tests.yml`.
-- [ ] Root hygiene: `.gitignore` for `web/node_modules`, `web/.next`, `web/api/_dong_co/`; `pyproject.toml`
+- [x] Root hygiene: `.gitignore` for `web/node_modules`, `web/.next`, `web/api/_dong_co/`; `pyproject.toml`
       coverage `omit` + ruff `extend-exclude` for `web/node_modules`, `web/api/_dong_co` (generated copy).
 
 ### L2 — engine spike, local (MILESTONE 1)
@@ -60,8 +60,8 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
 memo states A or D with measured seconds and MB (local always; deployed if Truong deployed).
 
 ## Current state (overwrite each handoff)
-- Done so far: plan + protocol written; architecture saved at `docs/ke_hoach/web/KIEN_TRUC_WEB.md`.
-- In progress: nothing. Tests: none yet. Open problems: see Needs Truong.
+- Done so far: plan + protocol; L1 (`web/` skeleton + `web.yml`, local lint/typecheck/test/build green).
+- In progress: L2 (engine spike). Tests: web/tests/i18n.test.ts. Open problems: see Needs Truong.
 
 ## Decisions and gotchas (keep short)
 - Engine = existing Python code, NOT a TypeScript port (KIEN_TRUC_WEB §6.1 option A). The TS demo is W1.

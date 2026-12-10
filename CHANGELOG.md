@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-10 — W0-L1 (web): khung `web/` + CI web (mục W0 (web), ngoài sổ 33 mục; Truong duyệt bảng W0–W5 ngày 10/12)
+
+- `web/` (mới): Next.js 16 (App Router) + TypeScript strict + Tailwind 4 + next-intl (vi mặc định, en; ngôn ngữ lưu cookie `NEXT_LOCALE`, đổi bằng server action). Một trang `/`: tên sản phẩm tạm + «Đang xây dựng». `package-lock.json` đã commit; `npm audit` 0 lỗ hổng (vitest 5).
+- Test: `web/tests/i18n.test.ts` (2 ca: `vi.json` và `en.json` cùng bộ khoá, không giá trị rỗng).
+- `.github/workflows/web.yml` (mới): chỉ chạy khi đổi `web/**` hoặc chính tệp này; `npm ci`, lint, typecheck, test, `next build`. Không sửa `tests.yml`.
+- `.gitignore`, `pyproject.toml` (coverage `omit` + ruff `extend-exclude` cho `web/node_modules`, `web/api/_dong_co` — bản sao SINH RA của động cơ, L2).
+- Không đổi mã sản phẩm kiosk. `kiem_nhanh` 7/7. Soát `soat-ma`: tầng 1–3 không áp dụng (không chạm lõi, backend, giao diện kiosk); tầng 4 ruff sạch.
+
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
 - CI run 46114453369 đỏ ở `tests/test_a13_13_kiem_nhan.py::test_F1_script_do_tat_wharton_ro_rang` (Windows 7/9 và Linux 3/6, 1 test, 711+839 test còn lại xanh): `bo_demo_hackathon/tao_bo_demo.py`, `tao_excel_dang_ky.py` dựa vào mặc định.
