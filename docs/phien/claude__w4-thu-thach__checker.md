@@ -89,3 +89,44 @@ Nits (no FIX needed, coder may fold in):
 - FA §7.3 says the clock stops while offline; the branch decision (server clock, no trusted pauses) differs on purpose. Per-question timer keeps running while offline: a long outage can time out several questions on the next save. Make sure the intro copy says so (`gioiThieu.matMang`).
 - No limit on number of uploaded files per question/attempt (signed upload token is valid for 2 h): minor storage abuse; consider a per-attempt count in `media_upload_ok`.
 - Unsubmitted attempts past deadline + 30 s are still not settled (L4).
+
+## L3 re-check (4c9d5e8..537e516): PASS
+
+Re-ran my scratch Playwright repro (360 px, `LamBai` bundled from the pushed tree, `/api/lam-bai/*` mocked): first `luu-cau` response dropped, press "Thu lai",
+server answers `da_tra_loi`. Now `lay-de` carries `{"attempt": "<current id>"}` (`idLuotHienTai`: the attempt held in memory wins over the page-render `luot`), `mat` is cleared at the start of
+`taiDe`, and the screen advances to question 2 with no stale "Mat ket noi" notice. The retake path uses the same helper (in-memory attempt after `bat-dau`), covered by the new
+`web/tests/lam_bai_lay_de.test.ts`; I did not drive a full retake in the browser harness. The fast reminder now also shows on the confirm screen (my L3 nit). Web gate: lint, tsc clean, 394 tests passed.
+
+## L4 (537e516..4296462): FIX 2
+
+Ran myself (on a clean `git archive` of 4296462, because my worktree index was stale: the coder shares the branch ref): RLS matrix `test_w2_rls, test_w3_rls, test_w3_l4, test_w4_rls, test_w4_l3,
+test_w4_l4, test_w4_diem_so_nhap` = 1011 passed (parity test not skipped; openpyxl present); web `npm test` 394 passed, lint and tsc clean. A scratch probe (not committed) covered the grader's REST/RPC view.
+`git diff --stat 356736f..4296462 -- ':!web' ':!tests' ':!docs' ':!.github' ':!CHANGELOG.md'` is empty: no kiosk product file changed.
+
+Passed against §2 L4 focus:
+- Void/unvoid (`huy_cau_hoi`): admin only, only mcq/numeric, only OPEN..DEMAND_REVIEW; `w4_cham_lai_thu_thach` regrades EVERY submitted attempt of the challenge (older attempts do not overwrite a newer retake score;
+  `import` scores are never overwritten), `audit_log` row with before/after, reason and `regraded` count; restoring returns old scores (tests present and green).
+- Grading: QUIZ `round(10*got/tot)` over non-voided points, unanswered/timed-out = 0, numeric within tolerance; MEDIA mean of two graders with round-half-away (7,5 -> 8), final only when both scored;
+  `final_score` clamped to an integer 0..10; BELOW_PASS / NOT_ATTEMPTED / IN_PROGRESS / PENDING are derived in `bang_diem_thu_thach`, never stored. Gap warning = mean gap > 1.5 over complete pairs.
+- Internal `w4_*` functions have no EXECUTE for authenticated/anon; `nop_bai` grades on submit; students cannot read `score`/`answer`.
+- CSV: preview writes nothing, per-line errors, one transaction, any error means nothing written (`csv_co_loi`), audit row, staff limited to their own clubs, phase-gated; it reads `preference` only to check the club is listed (no rank).
+- `pass_mark` <-> `setup_answers.diem_san`: `challenge_dong_bo` (after insert/update of pass_mark, kind on challenge) writes club; `club_giu_diem_san` (before update on club) only reads challenge and edits NEW. No write back to challenge, so no loop.
+- Parity test really runs two independent kiosk pipelines (kiosk `dk_*` direct entry vs Postgres-graded scores -> `xuat.py` -> `import_so_nhap`) for 3 seeds and compares `match_results` and STB, plus a guard test that changing one score changes the So nhap. Caveat (nit): the score -> JSON mapping inside the test is a Python copy of `banDoDiem`, not the TS code (the TS has its own unit test).
+- No rank-derived data is written to `score` (invariant 2).
+
+### FIX-1 (important): MEDIA grading is not blind; a grader can map clips to student names
+A grader is a `club_staff` of the club, hence `challenge_manage` is true for them. Probe (as g2, `set local role authenticated`, two submitted MEDIA attempts, g2 assigned to both):
+`select membership_id from attempt where challenge_id = <MEDIA>` returns the `membership_id` of ALL attempts of the challenge (not only assigned ones); `select count(*) from answer` returns every clip path (`answer_select` is `attempt_manage`);
+and `public.bang_diem_thu_thach(<MEDIA>)` returns `[{"membership_id": ..., "student_code": "S001", "full_name": "u03", "class_name": ..., "status": "PENDING"}, ...]`.
+Joining `attempt.id/membership_id` with `bang_diem_thu_thach` de-anonymises every clip before grading. `hang_doi_cham` itself is clean (codes B001.., no names), so the unit test passes, but the guarantee in W4_GIAO_THUC §2 ("grader cannot see names") does not hold through REST/RPC.
+Suggested fix (new SQL migration): for MEDIA challenges, make `attempt_select` / `answer_select` / `score_select` return rows to non-admin staff only once grading of that attempt is complete (or never, using `hang_doi_cham` plus a results RPC), and make `bang_diem_thu_thach` omit `membership_id`, `student_code`, `full_name`, `class_name` for non-admin callers on MEDIA while any attempt is still ungraded. Add a test that selects `attempt`, `answer`, `score` and calls `bang_diem_thu_thach` as a grader and asserts no membership id or name is reachable before both scores exist.
+
+### FIX-2 (important): abandoned attempts are graded only if someone opens the results page
+`w4_chot_qua_han` (settles unsubmitted attempts past deadline + 30 s and grades them from saved answers) is called only from `chot_qua_han` (RPC), `phan_cong_cham` (MEDIA) and `chotQuaHan` in `ket-qua/page.tsx`. The So nhap export path
+(`hoc_ky/du_lieu.ts` `docNguonXuat`) just reads `score`, and no cron or trigger settles them. So a QUIZ attempt that was started but never submitted yields no `score` row, and the export treats the student as "did not take it" unless a teacher happened to visit the results page first.
+Suggested fix: settle in the export path (call `chot_qua_han` for each SELECTIVE challenge of the term at the start of `docNguonXuat`, or add a term-level RPC and call it from the "export So nhap" action and on the phase change into the ranking stage), with a test that an expired unsubmitted attempt with saved answers gets a score in the exported So nhap without opening the results page.
+
+Nits (no FIX needed):
+- A retake that is started and abandoned is auto-closed and its (lower) score replaces attempt 1's score; FA §7.2 says "no retake -> keep attempt 1". Decide whether starting but abandoning should keep the better score.
+- MEDIA with only one grader score, or fewer than two staff, leaves the student without a score, and the export silently treats it as not attempted; a warning in the export summary would help.
+- `chotQuaHan` writes inside a page render (a GET with side effects); acceptable, but see FIX-2 for a better place.
