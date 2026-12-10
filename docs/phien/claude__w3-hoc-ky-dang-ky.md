@@ -72,8 +72,9 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | Role | Session id | State |
 |---|---|---|
 | lead | session_01YVAytzZQxB6pf7KojBBW1T | running |
-| coder | session_01YVAytzdDuNZyBzuFmSGeyV | L1 done cc2249d |
-| checker | session_01YVAytyUbD63dDh1SNqZqj7 | reviewing L1 |
+| coder | session_01YVAytzdDuNZyBzuFmSGeyV | retired at context limit after L3 (handoff eb6772d) |
+| coder 2 | session_01YVAyu1DYtrjmqU47KVLJFw | created 2026-12-10, takes L4 / FIX L3 |
+| checker | session_01YVAytyUbD63dDh1SNqZqj7 | reviewing L3 (L1, L2 PASS) |
 
 ## Needs Truong
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
