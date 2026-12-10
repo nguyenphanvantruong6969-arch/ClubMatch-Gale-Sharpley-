@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-10 — W2-L1 (web): lược đồ định danh + Row-Level Security + ma trận test RLS (mục W2 (web), không đụng kiosk)
+
+- `web/supabase/migrations/20261210120000_w2_dinh_danh.sql` (mới, chạy lại nhiều lần an toàn): 10 bảng `profile, organization, membership, guardian_link, invite, consent, audit_log, notification, email_quota, platform_admin` đúng KIEN_TRUC_WEB §5. Dữ liệu tối thiểu (chỉ `dob_year`). RLS BẬT cả 10 bảng, mặc định từ chối; mọi policy `to authenticated` (anon không đọc/ghi được gì); quyền cấp bảng thu hồi rồi cấp lại đúng mức (`notification` chỉ cột `read_at`).
+- Hàm hỗ trợ `has_role(org, roles[])`, `is_platform_admin()`, `is_member`, `is_guardian_of`, `is_admin_of_member`: `SECURITY DEFINER`, `search_path = ''`, chỉ nhìn `auth.uid()` (không thành "oracle" khi gọi qua RPC).
+- Bất biến bằng trigger: `audit_log` chỉ thêm (chặn UPDATE/DELETE/TRUNCATE với mọi vai, kể cả service role và superuser); thành viên không tự đổi `role`/`status`/`org_id` (chỉ được tự rời → `left`); `organization.status/slug/data_consent_signed_at` chỉ platform admin đổi; `invite.code/org_id` bất biến; học sinh chỉ xác nhận (không rút) liên kết phụ huynh. Trigger nhật ký trên `organization`, `membership`, `invite` (actor = `auth.uid()`; mã mời không ghi vào nhật ký).
+- Không có đường ghi trực tiếp để vào trường / tạo trường / đổi mã: để hàm `SECURITY DEFINER` hoặc service role ở L3. Phụ huynh chỉ thấy con khi `guardian_link.verified_at` có giá trị.
+- `web/supabase/tests/stub_supabase.sql` (mới): chỉ dựng phần Supabase cung cấp (`auth.users`, `auth.uid()` đọc `request.jwt.claim.sub`, vai `anon/authenticated/service_role`).
+- Tests: `tests/test_w2_rls.py` (mới, 258 ca, ~8 s, `psql`, giao dịch hủy sau mỗi ca): 12 người dùng × 10 bảng đọc (hai trường không đọc chéo, HS chỉ thấy mình, phụ huynh chỉ thấy con đã xác minh, anon rỗng), 100+ ca ghi (giả `org_id`, tự nâng quyền, tự duyệt, phụ huynh tự liên kết, mã mời `school_admin`, ghi/sửa/xóa/cắt nhật ký…), cấu trúc (RLS bật hết, hàm ghim `search_path`, không policy cho anon), luồng tạo trường → duyệt → admin hoạt động. Tự dựng Postgres tạm; không có Postgres thì skip (tests.yml không đỏ).
+- CI: job `rls` trong `web.yml` với service `postgres:16` (`W2_PG_HOST`). Chưa chạy trên Actions (chờ lead đọc CI). `kiem_nhanh` 7/7 (trùng khít 3 bộ × 5 seed so với `5d69de9`).
+
 ## 2026-12-10 — W0-L3/L4 (web): cấu hình Vercel, hướng dẫn tài khoản, bản ghi quyết định A/D, sổ đăng ký W0–W5
 
 - `web/vercel.json` (vùng `sin1`; hàm `api/engine/run.py`: `maxDuration` 60, `includeFiles` `api/_dong_co/**`; lệnh dựng = đóng gói rồi `next build`), `web/requirements.txt` (chỉ `openpyxl==3.1.5`, đúng phiên bản ghim ở gốc; không pywebview/reportlab), `web/.python-version` (3.12, mặc định của Vercel). Engine đã chạy ra cùng sha256 trên Python 3.11, 3.12, 3.13 chỉ với openpyxl.

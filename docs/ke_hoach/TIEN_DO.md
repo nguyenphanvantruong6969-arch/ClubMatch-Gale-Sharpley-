@@ -4,6 +4,7 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 
 | Mã | Trạng thái (chưa / đang / xong / chặn) | Ngày | Tệp đã sửa | Test mới | Ghi chú |
 |---|---|---|---|---|---|
+| W2-L1 (web) (lược đồ định danh + RLS + ma trận test) | xong (chờ checker L1) | 2026-12-10 | web/supabase/migrations/20261210120000_w2_dinh_danh.sql, web/supabase/tests/stub_supabase.sql, .github/workflows/web.yml, CHANGELOG.md | tests/test_w2_rls.py (258 ca) | RLS bật 10/10 bảng; chạy lại migration an toàn; kiem_nhanh 7/7; đăng nhập/đổi mã/tạo trường qua hàm ở L3 |
 | W0-L4 (web) (bản ghi quyết định A/D, sổ đăng ký W0–W5) | xong (chờ checker MILESTONE 2) | 2026-12-10 | docs/ke_hoach/web/W0_KET_QUA_SPIKE.md, docs/ke_hoach/ke_hoach_thay_doi.json, docs/ke_hoach/SO_DANG_KY_33_MUC.md, CHANGELOG.md | — | khuyến nghị A có điều kiện; hạn mức kiểm 10/12/2026 |
 | W0-L3 (web) (vercel.json, requirements, hướng dẫn tài khoản) | xong phần cấu hình; đo trên Vercel chờ Truong | 2026-12-10 | web/vercel.json, web/requirements.txt, web/.python-version, docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md | tests/test_w0_dong_co_web.py (+1) | cần Deploy URL |
 | W0-L2 (web) (động cơ kiosk trong Vercel Python Function, đo cục bộ) | xong (chờ checker MILESTONE 1) | 2026-12-10 | web/scripts/dong_goi_dong_co.py, web/scripts/do_spike.py, web/api/engine/run.py, CHANGELOG.md | tests/test_w0_dong_co_web.py (25 ca) | trùng khít 3 bộ × 5 seed; 800 em 0,69 s; chỉ cần openpyxl |

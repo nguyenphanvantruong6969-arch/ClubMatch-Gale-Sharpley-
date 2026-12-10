@@ -12,22 +12,22 @@ accounts for its students. Terms (term/club/registration) are W3, NOT here. No k
 ## Plan (written by Opus; ticked by Sonnet). Size L: lead + coder + checker every lot.
 
 ### L1 — schema + RLS + RLS tests (no account needed)
-- [ ] `web/supabase/migrations/<ts>_w2_dinh_danh.sql` (Supabase CLI layout, plain SQL, idempotent-safe):
+- [x] `web/supabase/migrations/<ts>_w2_dinh_danh.sql` (Supabase CLI layout, plain SQL, idempotent-safe):
       `profile, organization, membership, guardian_link, invite, consent, audit_log, notification, email_quota,
       platform_admin` exactly as KIEN_TRUC §5 (+ `platform_admin(user_id)`; no UI grants it, seeded by SQL).
       Minimal personal data: `dob_year` only, no phone, no full birth date.
-- [ ] Helpers: `has_role(org uuid, roles text[])`, `is_platform_admin()` — `SECURITY DEFINER`, `SET search_path = ''`,
+- [x] Helpers: `has_role(org uuid, roles text[])`, `is_platform_admin()` — `SECURITY DEFINER`, `SET search_path = ''`,
       `STABLE`. RLS ENABLED on every table; default deny; policies per KIEN_TRUC §5 "RLS (mẫu)".
-- [ ] Invariants: `audit_log` append-only (trigger rejects UPDATE/DELETE, mirrors kiosk invariant 4); a member can
+- [x] Invariants: `audit_log` append-only (trigger rejects UPDATE/DELETE, mirrors kiosk invariant 4); a member can
       never change own `role`/`status`/`org_id`; only `school_admin` of that org or platform admin approves.
       Audit triggers on membership, invite, organization (actor = `auth.uid()`).
-- [ ] Test harness: `web/supabase/tests/` runs on a THROWAWAY local Postgres 16 (`/usr/lib/postgresql/16/bin`
+- [x] Test harness: `web/supabase/tests/` runs on a THROWAWAY local Postgres 16 (`/usr/lib/postgresql/16/bin`
       in this container; `postgres:16` service in CI). `stub_supabase.sql` creates only what Supabase provides
       (`auth.users`, `auth.uid()` reading `request.jwt.claim.sub`, roles `anon`/`authenticated`/`service_role`).
       Tests in pytest (`tests/test_w2_rls.py`, `psycopg` is NOT installed: use `psql` subprocess) or plain SQL
       files with `DO $$ … ASSERT … $$`. Matrix: each role × each table × read/insert/update/delete, two schools
       (no cross-org read), student reads only own rows, parent reads only linked child, anon reads nothing.
-- [ ] CI: job `rls` in `web.yml` with a `postgres:16` service, applies stub + migrations, runs the matrix.
+- [x] CI: job `rls` in `web.yml` with a `postgres:16` service, applies stub + migrations, runs the matrix.
 
 ### L2 — Supabase client + sign-in (merge W1 L1 first: needs `[locale]` routing)
 - [ ] `@supabase/supabase-js` + `@supabase/ssr` (approved as part of Supabase, see Decisions). `web/src/lib/supabase/`
