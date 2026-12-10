@@ -56,6 +56,7 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
 - [x] `CHANGELOG.md` (W0, files, tests), `TIEN_DO.md` row, this file's final summary.
 
 MILESTONE 1 READY | base b47fb42 head ba27ddc
+MILESTONE 2 READY | base ba27ddc head e836211 (CI green on e836211: web.yml + tests.yml incl. coverage)
 
 ## Acceptance
 `web.yml` green; `tests.yml` green incl. coverage ≥ 85 % and `test_w0_dong_co_web.py`; `kiem_nhanh.py` 7/7;
@@ -81,6 +82,16 @@ memo states A or D with measured seconds and MB (local always; deployed if Truon
 - Algorithm mode on the web (RB-DA vs FA-DAA layer) is an open question (KIEN_TRUC_WEB §12 Q6); W0 runs the
   kiosk DEFAULT config only.
 
+## Tóm tắt (tiếng Việt)
+- W0 (web) xong L1–L4; CI xanh ở `e836211` (web.yml và tests.yml, gồm độ phủ ≥ 85 %); `kiem_nhanh` 7/7; kiosk không đổi mã.
+- `web/`: Next.js + TS + Tailwind + next-intl (vi/en), lint/typecheck/test/build xanh; `web.yml` chỉ chạy khi đổi `web/**`.
+- Động cơ: `dong_goi_dong_co.py` dò import chép 51 module; `api/engine/run.py` chạy `run_pipeline`; trùng khít từng dòng + số bốc thăm, 3 bộ × 5 seed (26 ca test).
+- Đo cục bộ: 120 em 0,26 s; 800 em × 4 buổi 0,69 s; gói 2,1 MB; chỉ cần `openpyxl`; cùng kết quả trên Python 3.11/3.12/3.13.
+- Khuyến nghị: **A (Python Function trên Vercel)**, có điều kiện (xem `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md`): đo thật trên Vercel và điều khoản thương mại của gói Hobby.
+- Sổ đăng ký đã thêm W0–W5; hướng dẫn tài khoản Vercel/Supabase ở `W0_HUONG_DAN_TAI_KHOAN.md`.
+- Chưa làm được: đo trên Vercel (cần Truong triển khai và dán Deploy URL, mục «Needs Truong»).
+- Lỗi CI gặp và đã sửa: bản đóng gói song song trên Windows, test chạy xdist, che module qua `sys.path`, số tệp test trong tài liệu.
+
 ## Needs Truong
 - [ ] Create Vercel account + import repo (`docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` §A, Root Directory `web`, branch this one). Paste here: `Deploy URL: …`. Then run `python web/scripts/do_spike.py --url <URL>/api/engine/run` and fill memo §2.
 - [ ] Create 2 Supabase projects (guide §B) — not used until W2.
@@ -103,4 +114,4 @@ memo states A or D with measured seconds and MB (local always; deployed if Truon
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol, saved architecture | size M |
-| 2026-12-10 | Sonnet | Coder: L1–L4 | CI gate: see summary below |
+| 2026-12-10 | Sonnet | Coder: L1–L4 | CI green at e836211 |
