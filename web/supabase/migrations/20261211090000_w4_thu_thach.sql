@@ -612,19 +612,19 @@ declare
   ch   public.challenge%rowtype;
   qid  uuid;
   kind_ text := p_question ->> 'kind';
-  body jsonb := p_question -> 'body';
+  v_body jsonb := p_question -> 'body';
   n    integer;
 begin
   select * into ch from public.challenge where id = p_challenge;
   if not found or not public.challenge_manage(p_challenge) then return public.w4_loi('khong_du_quyen'); end if;
   if not public.challenge_editable(p_challenge) then return public.w4_loi('thu_thach_da_khoa'); end if;
-  if kind_ not in ('mcq', 'numeric', 'upload') or jsonb_typeof(body) is distinct from 'object' then
+  if kind_ not in ('mcq', 'numeric', 'upload') or jsonb_typeof(v_body) is distinct from 'object' then
     return public.w4_loi('cau_hoi_khong_hop_le');
   end if;
   if kind_ = 'mcq' then
-    if jsonb_typeof(body -> 'options') is distinct from 'array' then return public.w4_loi('cau_hoi_khong_hop_le'); end if;
-    n := jsonb_array_length(body -> 'options');
-    if n < 2 or n > 6 or exists (select 1 from jsonb_array_elements(body -> 'options') o where jsonb_typeof(o) <> 'string')
+    if jsonb_typeof(v_body -> 'options') is distinct from 'array' then return public.w4_loi('cau_hoi_khong_hop_le'); end if;
+    n := jsonb_array_length(v_body -> 'options');
+    if n < 2 or n > 6 or exists (select 1 from jsonb_array_elements(v_body -> 'options') o where jsonb_typeof(o) <> 'string')
        or jsonb_typeof(p_key -> 'choice') is distinct from 'number' or coalesce(p_key ->> 'choice', '') !~ '^[0-9]+$'
        or (p_key ->> 'choice')::int >= n then
       return public.w4_loi('cau_hoi_khong_hop_le');
@@ -642,7 +642,7 @@ begin
   begin
     if p_question ? 'id' then
       qid := (p_question ->> 'id')::uuid;
-      update public.question set kind = kind_, body = body,
+      update public.question set kind = kind_, body = v_body,
              difficulty = coalesce(p_question ->> 'difficulty', difficulty),
              bank_group = p_question ->> 'bank_group',
              points = coalesce((p_question ->> 'points')::smallint, points),
@@ -651,11 +651,12 @@ begin
       if not found then return public.w4_loi('cau_hoi_khong_hop_le'); end if;
     else
       insert into public.question (challenge_id, kind, body, difficulty, bank_group, points, sort)
-      values (p_challenge, kind_, body, coalesce(p_question ->> 'difficulty', 'medium'), p_question ->> 'bank_group',
+      values (p_challenge, kind_, v_body, coalesce(p_question ->> 'difficulty', 'medium'), p_question ->> 'bank_group',
               coalesce((p_question ->> 'points')::smallint, 1), coalesce((p_question ->> 'sort')::int, 0))
       returning id into qid;
     end if;
-  exception when others then
+  exception when check_violation or invalid_text_representation or numeric_value_out_of_range
+                or datetime_field_overflow or invalid_parameter_value then
     return public.w4_loi('cau_hoi_khong_hop_le');
   end;
   insert into public.question_key (question_id, answer_key) values (qid, p_key)

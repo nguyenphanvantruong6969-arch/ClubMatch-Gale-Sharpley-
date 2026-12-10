@@ -820,3 +820,36 @@ def test_khong_tao_thu_thach_khi_hoc_ky_da_dong(pg):  # noqa: F811
            "values ('%(SX)s', 'QUIZ', 600, now(), now() + interval '1 day');")
     rc, out, err = pg.psql("begin; " + _sub(sql) + " rollback;")
     assert rc != 0 and "row-level security" in err
+
+
+def test_soan_cau_sua_theo_id_doi_noi_dung_do_kho_va_dap_an(pg):  # noqa: F811
+    rc, out, err = beh(pg, "c1", soan("CHP", _q(body='{"stem": "cu", "options": ["a", "b", "c"]}', difficulty="easy"), '{"choice": 0}')
+                       + "\nselect id as qid from public.question where challenge_id = '%(CHP)s' \\gset\n"
+                       "select public.soan_cau_hoi('%(CHP)s', jsonb_build_object('id', :'qid', 'kind', 'mcq', "
+                       "'body', '{\"stem\": \"moi\", \"options\": [\"x\", \"y\"]}'::jsonb, 'difficulty', 'hard'), '{\"choice\": 1}')::text;\n"
+                       "select body ->> 'stem', difficulty, (select answer_key::text from public.question_key where question_id = :'qid'),"
+                       " (select count(*) from public.question where challenge_id = '%(CHP)s') from public.question where id = :'qid';")
+    assert rc == 0, err
+    assert js(out[-2])["ok"] is True
+    assert out[-1] == 'moi|hard|{"choice": 1}|1'
+
+
+def test_sua_hong_khong_de_lai_dap_an_cu(pg):  # noqa: F811
+    for bad_q, bad_key in (("'difficulty', 'impossible'", '{"choice": 0}'), ("'difficulty', 'hard'", '{"choice": 9}')):
+        rc, out, err = beh(pg, "c1", soan("CHP", _q(body='{"stem": "cu", "options": ["a", "b", "c"]}', difficulty="easy"), '{"choice": 2}')
+                           + "\nselect id as qid from public.question where challenge_id = '%(CHP)s' \\gset\n"
+                           "select public.soan_cau_hoi('%(CHP)s', jsonb_build_object('id', :'qid', 'kind', 'mcq', "
+                           "'body', '{\"stem\": \"moi\", \"options\": [\"x\", \"y\"]}'::jsonb, " + bad_q + "), '" + bad_key + "')::text;\n"
+                           "select body ->> 'stem', difficulty, (select answer_key::text from public.question_key where question_id = :'qid')"
+                           " from public.question where id = :'qid';")
+        assert rc == 0, err
+        assert code(js(out[-2])) == "cau_hoi_khong_hop_le"
+        assert out[-1] == 'cu|easy|{"choice": 2}', out[-1]
+
+
+def test_sua_cau_cua_thu_thach_khac_bi_tu_choi(pg):  # noqa: F811
+    rc, out, err = beh(pg, "a1", soan("CHP", _q(), '{"choice": 0}')
+                       + "\nselect id as qid from public.question where challenge_id = '%(CHP)s' \\gset\n"
+                       "select public.soan_cau_hoi('%(CH1)s', jsonb_build_object('id', :'qid', 'kind', 'mcq', "
+                       "'body', '{\"stem\": \"x\", \"options\": [\"x\", \"y\"]}'::jsonb), '{\"choice\": 1}')::text;")
+    assert js(out[-1])["ok"] is False
