@@ -30,6 +30,30 @@
 - Tests: `tests/test_w2_rls.py` (mới, 258 ca, ~8 s, `psql`, giao dịch hủy sau mỗi ca): 12 người dùng × 10 bảng đọc (hai trường không đọc chéo, HS chỉ thấy mình, phụ huynh chỉ thấy con đã xác minh, anon rỗng), 100+ ca ghi (giả `org_id`, tự nâng quyền, tự duyệt, phụ huynh tự liên kết, mã mời `school_admin`, ghi/sửa/xóa/cắt nhật ký…), cấu trúc (RLS bật hết, hàm ghim `search_path`, không policy cho anon), luồng tạo trường → duyệt → admin hoạt động. Tự dựng Postgres tạm; không có Postgres thì skip (tests.yml không đỏ).
 - CI: job `rls` trong `web.yml` với service `postgres:16` (`W2_PG_HOST`). Chưa chạy trên Actions (chờ lead đọc CI). `kiem_nhanh` 7/7 (trùng khít 3 bộ × 5 seed so với `5d69de9`).
 
+## 2026-12-10 — W1-L4 (web): trang nghiên cứu, rà chất lượng, sổ đăng ký
+
+- `/nghien-cuu` (en `/research`): cơ chế RB-DA (4 phần), tính chất NHƯ TÀI LIỆU NÊU (ổn định, tối ưu phía học sinh, khai thật là tốt nhất, điều kiện thay thế được, tín hiệu tách riêng kiểu Abdulkadiroğlu-Che-Yasuda), 6 tài liệu tham khảo (đúng chính tả Gale–Shapley). Các mục «Câu hỏi nghiên cứu», «Kết quả», «Nhận định» để TRỐNG cho tác giả (toàn vẹn học thuật); trang không nêu con số nào.
+- Rà chất lượng bằng Chromium: 15 URL x 4 độ rộng (320, 360, 640 = 200 % phóng của 1280 theo bề rộng, 1280) không cuộn ngang; mọi điểm dừng Tab có viền focus; CLS hero = 0; trọng lượng trang ~420 KB (chủ yếu JS khung + phông). Menu hẹp ở 320 px chỉ còn biểu tượng (đã gắn aria-label).
+- DESIGN.md: thêm mục «Public-site components (W1)» (hàng sổ cái, sân khấu demo, ô chờ tác giả). Sổ đăng ký: W1 xong.
+
+## 2026-12-10 — W1-L3 (web): trang /demo: động cơ mini TypeScript, đối chiếu với động cơ kiosk
+
+- `web/src/lib/demo/engine.ts`: thuật toán đề nghị-giữ-từ chối thuần hàm (ưu tiên hai tầng: có điểm trước, điểm cao trước, rồi số bốc thăm), số bốc thăm là ĐẦU VÀO (không viết lại crc32/STB); trả kết quả cuối và nhật ký sự kiện.
+- `web/scripts/tao_mau_demo.py` dựng 3 tình huống (8, 10, 14 em; 3-4 CLB; đúng một CLB có thi) thành Sổ nhập nhỏ, chạy `api.run_pipeline` THẬT, ghi `web/tests/fixtures/demo_*.json` (đầu vào, số bốc thăm, `match_results`). Cấu hình = mặc định của kiosk, chỉ TẮT điểm quyết tâm/huy chương (`rules.wharton=False`; mặc định của kiosk đang BẬT và đòi 100 điểm mỗi em, bản mini không có huy chương). Vitest so toàn bộ phân bổ và hạng nguyện vọng; pytest sinh lại và so từng byte.
+- Giao diện: chọn tình huống, Bước tiếp theo / Bước trước / Chạy tự động / Làm lại, tốc độ; nhật ký dạng danh sách chữ, vùng `aria-live=polite` cho bước hiện tại, giảm chuyển động thì không vẽ đường; nhãn «Minh hoạ, không phải động cơ thật» luôn hiện; sửa điểm / đổi thứ tự (nút Lên, Xuống) thì ẩn nhãn «khớp phần mềm».
+
+## 2026-12-10 — W1-L2 (web): trang chủ, cách hoạt động, hỏi đáp, riêng tư và điều khoản (bản nháp), liên hệ, sitemap
+
+- Trang chủ (hero đất nung, đường đề nghị vẽ một lần, ba khối khác bố cục cho trường / học sinh-phụ huynh / giám khảo, bốn bước, lời kêu gọi), Cách hoạt động (kèm khối Kết quả mẫu có nhãn dữ liệu mẫu), Hỏi đáp 13 câu (`<details>`), Quyền riêng tư và Điều khoản có biểu ngữ DRAFT, Liên hệ (email chờ Truong).
+- Metadata từng trang (tiêu đề, mô tả, Open Graph, canonical, hreflang), `sitemap.ts`, `robots.ts`. Kiểm bằng Chromium: 11 URL không cuộn ngang ở 360 px, menu popover mở và tự đóng sau khi chuyển trang.
+
+## 2026-12-10 — W1-L1 (web): bộ thiết kế, khung trang, định tuyến vi/en
+
+- Token «The Open Ledger» chép vào `web/src/app/tokens.css`, ánh xạ vào Tailwind `@theme` (xoá bảng màu mặc định để không dùng màu thô); Be Vietnam Pro qua `next/font/google` (latin + vietnamese); `text-scale` meta.
+- Ngôn ngữ nằm trong URL: `/` = vi, `/en/...` = en (next-intl `localePrefix: as-needed`, `proxy.ts`, không cookie, không chuyển hướng theo Accept-Language); bảng đường dẫn duy nhất `web/src/i18n/routes.ts` (vi: /cach-hoat-dong, /hoi-dap...).
+- Khung: header (logo, tên từ MỘT khoá `brand.name`, menu native `popover` ở màn hẹp, liên kết ngang ở màn rộng, `aria-current`), công tắc VI/EN là liên kết, chân trang, liên kết bỏ qua, trang 404.
+- Tests: `web/tests/routes.test.ts` (5 ca). Không đụng mã kiosk.
+
 ## 2026-12-10 — W0-L3/L4 (web): cấu hình Vercel, hướng dẫn tài khoản, bản ghi quyết định A/D, sổ đăng ký W0–W5
 
 - `web/vercel.json` (vùng `sin1`; hàm `api/engine/run.py`: `maxDuration` 60, `includeFiles` `api/_dong_co/**`; lệnh dựng = đóng gói rồi `next build`), `web/requirements.txt` (chỉ `openpyxl==3.1.5`, đúng phiên bản ghim ở gốc; không pywebview/reportlab), `web/.python-version` (3.12, mặc định của Vercel). Engine đã chạy ra cùng sha256 trên Python 3.11, 3.12, 3.13 chỉ với openpyxl.

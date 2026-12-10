@@ -1,0 +1,329 @@
+{
+  "clubs": [
+    {
+      "capacity": 3,
+      "id": "robot",
+      "selective": true
+    },
+    {
+      "capacity": 4,
+      "id": "drama",
+      "selective": false
+    },
+    {
+      "capacity": 3,
+      "id": "chess",
+      "selective": false
+    },
+    {
+      "capacity": 4,
+      "id": "garden",
+      "selective": false
+    }
+  ],
+  "expected": {
+    "assignment": {
+      "S01": "robot",
+      "S02": "garden",
+      "S03": "robot",
+      "S04": "chess",
+      "S05": "drama",
+      "S06": "chess",
+      "S07": "drama",
+      "S08": "drama",
+      "S09": "chess",
+      "S10": "garden",
+      "S11": "garden",
+      "S12": "robot",
+      "S13": "garden",
+      "S14": "drama"
+    },
+    "choiceRank": {
+      "S01": 1,
+      "S02": 3,
+      "S03": 1,
+      "S04": 2,
+      "S05": 1,
+      "S06": 2,
+      "S07": 1,
+      "S08": 1,
+      "S09": 1,
+      "S10": 3,
+      "S11": 3,
+      "S12": 1,
+      "S13": 1,
+      "S14": 1
+    }
+  },
+  "id": "day-chuyen",
+  "seed": 37,
+  "source": "kiosk run_pipeline, default config, no reserve groups, no medals",
+  "students": [
+    {
+      "id": "S01",
+      "lottery": 8,
+      "name": "An",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 9
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "lottery": 11,
+      "name": "Bình",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 6
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "lottery": 2,
+      "name": "Chi",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 8
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "lottery": 6,
+      "name": "Dũng",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "lottery": 5,
+      "name": "Giang",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "robot",
+          "score": 7
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "lottery": 7,
+      "name": "Hà",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "lottery": 3,
+      "name": "Khoa",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "lottery": 0,
+      "name": "Lan",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "lottery": 9,
+      "name": "Mai",
+      "prefs": [
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "lottery": 12,
+      "name": "Nam",
+      "prefs": [
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "lottery": 13,
+      "name": "Oanh",
+      "prefs": [
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "robot",
+          "score": 5
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "lottery": 1,
+      "name": "Phúc",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 7
+        },
+        {
+          "club": "garden",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "lottery": 10,
+      "name": "Quân",
+      "prefs": [
+        {
+          "club": "garden",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "lottery": 4,
+      "name": "Rồng",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    }
+  ]
+}

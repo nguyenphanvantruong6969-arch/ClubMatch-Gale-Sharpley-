@@ -1,0 +1,32 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
+import NavLinks from "./NavLinks";
+
+/** Narrow-screen menu: a native `popover` (light dismiss and Esc for free); we only close it after navigation. */
+export default function MenuPopover() {
+  const t = useTranslations("nav");
+  const pathname = usePathname();
+  const pop = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = pop.current;
+    if (el?.matches(":popover-open")) el.hidePopover();
+  }, [pathname]);
+
+  return (
+    <>
+      <button type="button" className="menu-btn" popoverTarget="site-menu" aria-label={t("menu")}>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <span className="menu-label">{t("menu")}</span>
+      </button>
+      <nav id="site-menu" ref={pop} popover="auto" className="menu-pop" aria-label={t("label")}>
+        <NavLinks />
+      </nav>
+    </>
+  );
+}

@@ -1,34 +1,28 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { setLocale } from "@/i18n/actions";
+import { Link, usePathname } from "@/i18n/navigation";
 import { LOCALES } from "@/i18n/config";
 
+/** Language switch = plain links to the same page in the other language (the URL is the source of truth). */
 export default function LocaleSwitch() {
   const t = useTranslations("lang");
   const current = useLocale();
-  const router = useRouter();
-
-  async function choose(locale: string) {
-    await setLocale(locale);
-    router.refresh();
-  }
-
+  const pathname = usePathname();
   return (
-    <div role="group" aria-label={t("label")} className="flex gap-2">
+    <div role="group" aria-label={t("label")} className="lang-switch">
       {LOCALES.map((l) => (
-        <button
+        <Link
           key={l}
-          type="button"
-          onClick={() => choose(l)}
-          aria-pressed={current === l}
-          className={`rounded border px-3 py-1 text-sm ${
-            current === l ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300"
-          }`}
+          href={pathname}
+          locale={l}
+          lang={l}
+          hrefLang={l}
+          aria-current={current === l ? "true" : undefined}
+          aria-label={t(l)}
         >
-          {t(l)}
-        </button>
+          {l.toUpperCase()}
+        </Link>
       ))}
     </div>
   );
