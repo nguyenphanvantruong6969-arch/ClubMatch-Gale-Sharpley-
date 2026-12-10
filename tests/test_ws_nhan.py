@@ -315,6 +315,9 @@ SUA_CO_Y = {
     ("ui", 'steps_panel_title'): [('Các bước xử lý', '3. Chạy xếp'), ('Processing steps', '3. Run')],
     ("ui", 'btn_toggle'): [('Hiện/ẩn', 'Xem lịch sử'), ('Show/hide', 'Show history')],
     # UX5B-L3: chủ ý đổi chữ thẻ Nhập nguyện vọng ("Tạo" chuyển sang mục gập riêng); docs/ke_hoach/ux/UX5B_TU_NGU.md §2.2. Chuỗi đã điền nhãn mặc định.
+    # UX7: bớt chữ giải thích (chủ ý đổi chữ; chuỗi đã điền nhãn mặc định).
+    ("ui", 'danger_zone_desc'): [('Muốn làm lại với bộ dữ liệu khác, hãy xoá ở đây trước, nếu không học sinh cũ vẫn chiếm chỗ.', 'Muốn làm lại với bộ khác, xoá ở đây trước.'),
+                                 ("Importing a file only adds students. It doesn't remove existing ones. To start over with a different set, delete here first, or the old students will keep taking seats.", "Importing only adds students; it never removes existing ones. To start over with a different set, delete here first.")],
     ("ui", 'fallback_step0_title'): [('Tìm hoặc tạo học sinh', 'Tìm học sinh'), ('Find or create a student', 'Find a student')],
 }
 
