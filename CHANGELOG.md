@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-10 — W1-L3 (web): trang /demo: động cơ mini TypeScript, đối chiếu với động cơ kiosk
+
+- `web/src/lib/demo/engine.ts`: thuật toán đề nghị-giữ-từ chối thuần hàm (ưu tiên hai tầng: có điểm trước, điểm cao trước, rồi số bốc thăm), số bốc thăm là ĐẦU VÀO (không viết lại crc32/STB); trả kết quả cuối và nhật ký sự kiện.
+- `web/scripts/tao_mau_demo.py` dựng 3 tình huống (8, 10, 14 em; 3-4 CLB; đúng một CLB có thi) thành Sổ nhập nhỏ, chạy `api.run_pipeline` THẬT, ghi `web/tests/fixtures/demo_*.json` (đầu vào, số bốc thăm, `match_results`). Cấu hình = mặc định của kiosk, chỉ TẮT điểm quyết tâm/huy chương (`rules.wharton=False`; mặc định của kiosk đang BẬT và đòi 100 điểm mỗi em, bản mini không có huy chương). Vitest so toàn bộ phân bổ và hạng nguyện vọng; pytest sinh lại và so từng byte.
+- Giao diện: chọn tình huống, Bước tiếp theo / Bước trước / Chạy tự động / Làm lại, tốc độ; nhật ký dạng danh sách chữ, vùng `aria-live=polite` cho bước hiện tại, giảm chuyển động thì không vẽ đường; nhãn «Minh hoạ, không phải động cơ thật» luôn hiện; sửa điểm / đổi thứ tự (nút Lên, Xuống) thì ẩn nhãn «khớp phần mềm».
+
 ## 2026-12-10 — W1-L2 (web): trang chủ, cách hoạt động, hỏi đáp, riêng tư và điều khoản (bản nháp), liên hệ, sitemap
 
 - Trang chủ (hero đất nung, đường đề nghị vẽ một lần, ba khối khác bố cục cho trường / học sinh-phụ huynh / giám khảo, bốn bước, lời kêu gọi), Cách hoạt động (kèm khối Kết quả mẫu có nhãn dữ liệu mẫu), Hỏi đáp 13 câu (`<details>`), Quyền riêng tư và Điều khoản có biểu ngữ DRAFT, Liên hệ (email chờ Truong).

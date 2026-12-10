@@ -35,16 +35,16 @@ Size M (`docs/phien/W1_GIAO_THUC.md`). L1–L3 must-ship; L4 must-ship except bo
 - [x] Metadata per page (title, description, Open Graph, `alternates.languages`), `sitemap.ts`, `robots.ts`.
 
 ### L3 — interactive demo `/demo` (TS mini engine + parity with Python)
-- [ ] `web/src/lib/demo/engine.ts`: pure functions, student-proposing deferred acceptance, clubs FREE (priority =
+- [x] `web/src/lib/demo/engine.ts`: pure functions, student-proposing deferred acceptance, clubs FREE (priority =
       lottery) and ONE SELECTIVE (priority = −score then lottery), capacities, no reserves, no medals. Input
       includes the lottery order (the demo does NOT reimplement crc32/STB). Output: final matching + an event log
       (propose / hold / reject) for animation.
-- [ ] Parity: `web/scripts/tao_mau_demo.py` builds 3 tiny scenarios (8–15 students, 3–4 clubs, 1 SELECTIVE),
+- [x] Parity: `web/scripts/tao_mau_demo.py` builds 3 tiny scenarios (8–15 students, 3–4 clubs, 1 SELECTIVE),
       runs the REAL kiosk engine (`api.run_pipeline`, default config, no reserve groups, as W0's `chay()` does),
       writes `web/tests/fixtures/demo_*.json` (inputs, STB numbers, `match_results`). Vitest: engine(inputs +
       kiosk lottery) == kiosk matching, all 3. Pytest `tests/test_w1_mau_demo.py`: regenerating gives the same
       fixtures (they cannot drift from the kiosk).
-- [ ] UI: scenario picker (3 presets + "đổi điểm/đổi thứ tự"), stage with proposal lines (DESIGN.md motif),
+- [x] UI: scenario picker (3 presets + "đổi điểm/đổi thứ tự"), stage with proposal lines (DESIGN.md motif),
       Step / Play / Reset, speed; event log as text list in sync (screen readers read the log, not the SVG);
       `aria-live="polite"` on the current step; reduced motion = no line animation, steps still work. Label
       permanently visible: "Minh hoạ, không phải động cơ thật".
@@ -73,12 +73,15 @@ DESIGN.md Don'ts respected (no gradient text, no side-stripe borders, no identic
 - W0 may still change (checker FIXes): before each lot `git fetch origin claude/w0-web-khung && git merge --no-edit FETCH_HEAD`.
   If W0 merges to main, merge `origin/main` instead. Never rebase or force-push.
 
+## Decision made by coder
+- Kiosk default config has `rules.wharton=True` (needs 100 points per student). The demo fixtures turn it OFF through the kiosk's own `cau_hinh_ws.ghi_cau_hinh` (no kiosk code touched), because the mini engine has no medals.
+
 ## Needs Truong
 - [ ] Product name and whether "ClubMatch" may appear publicly (Q4).
 - [ ] Contact email to show on `/lien-he` (placeholder text until then).
 
 ## Current state
-- L1, L2 done and pushed; web CI green. L3 (demo) in progress.
+- L1, L2 done and pushed; web CI green. L3 (demo) done; L4 (research page, polish) in progress.
 
 MILESTONE 1 READY | base 54eaf86 head 87cda69 | screenshots docs/ke_hoach/web/w1_anh/w1_l2_home_360.png, w1_l2_home_1280.png
 

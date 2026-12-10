@@ -314,5 +314,84 @@
     "emailLabel": "Email",
     "email": "Đang cập nhật, sẽ công bố khi trang chính thức mở.",
     "note": "Vui lòng không gửi thông tin cá nhân của học sinh qua email."
+  },
+  "demo": {
+    "lede": "Xem từng bước: học sinh đề nghị, câu lạc bộ giữ chỗ hoặc từ chối. Chọn một tình huống rồi bấm Bước tiếp theo.",
+    "label": "Minh hoạ, không phải động cơ thật",
+    "labelNote": "Bản thu nhỏ này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt động cơ của phần mềm.",
+    "scenarioLabel": "Tình huống",
+    "scenarios": {
+      "co-ban": {
+        "name": "Cơ bản",
+        "desc": "8 bạn, 3 câu lạc bộ. Robot có bài thi."
+      },
+      "bang-diem": {
+        "name": "Điểm bằng nhau",
+        "desc": "10 bạn, 4 câu lạc bộ. Nhiều bạn cùng điểm ở Robot nên bốc thăm quyết định."
+      },
+      "day-chuyen": {
+        "name": "Chuỗi từ chối",
+        "desc": "14 bạn, 4 câu lạc bộ. Một lần từ chối kéo theo nhiều lần đề nghị lại."
+      }
+    },
+    "clubs": {
+      "robot": "Robot",
+      "drama": "Sân khấu",
+      "chess": "Cờ vua",
+      "garden": "Làm vườn"
+    },
+    "clubTest": "có bài thi",
+    "stageLabel": "Sân khấu minh hoạ",
+    "stageSummary": "Bên trái là học sinh, bên phải là câu lạc bộ kèm số chỗ đã giữ trên tổng chỗ. Nội dung đầy đủ nằm ở nhật ký bên dưới.",
+    "seats": "{held} / {capacity} chỗ",
+    "controls": {
+      "label": "Điều khiển",
+      "step": "Bước tiếp theo",
+      "back": "Bước trước",
+      "play": "Chạy tự động",
+      "pause": "Tạm dừng",
+      "reset": "Làm lại",
+      "speed": "Tốc độ",
+      "slow": "Chậm",
+      "normal": "Vừa",
+      "fast": "Nhanh"
+    },
+    "progress": "Bước {n} trên {total}",
+    "now": {
+      "start": "Chưa bắt đầu. Bấm Bước tiếp theo.",
+      "done": "Xong: không còn ai bị từ chối. Bảng xếp bên dưới là bảng cuối cùng."
+    },
+    "events": {
+      "propose": "Vòng {round}: {student} đề nghị vào {club}.",
+      "hold": "Vòng {round}: {club} giữ chỗ cho {student}.",
+      "reject": "Vòng {round}: {club} từ chối {student}. Lý do: {reason}.",
+      "bumped": "Vòng {round}: {club} thôi giữ chỗ của {student}. Lý do: {reason}.",
+      "out": "Vòng {round}: {student} hết nguyện vọng, chưa có câu lạc bộ."
+    },
+    "reason": {
+      "score": "các bạn có điểm thi cao hơn đã lấp đầy chỗ",
+      "lottery": "ngang điều kiện, số bốc thăm quyết định"
+    },
+    "logTitle": "Nhật ký từng bước",
+    "logLabel": "Nhật ký các bước đã chạy",
+    "result": {
+      "title": "Bảng xếp cuối cùng",
+      "choice": "nguyện vọng {n}",
+      "none": "chưa có chỗ",
+      "placed": "Đã xếp",
+      "matchKiosk": "Khớp kết quả của phần mềm thật",
+      "edited": "Bạn đã đổi dữ liệu, nên bảng này không còn đối chiếu được với phần mềm."
+    },
+    "edit": {
+      "title": "Đổi điểm hoặc thứ tự nguyện vọng",
+      "hint": "Đổi xong, bản chạy thử bắt đầu lại từ đầu.",
+      "lottery": "Số bốc thăm",
+      "score": "Điểm thi tại {club}",
+      "up": "Đưa {club} của {student} lên",
+      "down": "Đưa {club} của {student} xuống",
+      "moved": "{club} của {student}: vị trí {pos} trên {total}",
+      "restore": "Khôi phục tình huống mẫu",
+      "choiceN": "Nguyện vọng {n}"
+    }
   }
 }

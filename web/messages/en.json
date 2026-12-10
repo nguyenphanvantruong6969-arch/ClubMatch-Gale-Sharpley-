@@ -314,5 +314,84 @@
     "emailLabel": "Email",
     "email": "To be announced when the official site opens.",
     "note": "Please do not send students' personal information by email."
+  },
+  "demo": {
+    "lede": "Watch each step: students propose, clubs hold or reject. Pick a scenario, then press Next step.",
+    "label": "Illustration, not the real engine",
+    "labelNote": "This small version has no reserved seats or medals. The three built-in scenarios give results identical to the software engine.",
+    "scenarioLabel": "Scenario",
+    "scenarios": {
+      "co-ban": {
+        "name": "Basic",
+        "desc": "8 students, 3 clubs. Robotics has an entry test."
+      },
+      "bang-diem": {
+        "name": "Equal scores",
+        "desc": "10 students, 4 clubs. Several students tie at Robotics, so the lottery decides."
+      },
+      "day-chuyen": {
+        "name": "Chain of rejections",
+        "desc": "14 students, 4 clubs. One rejection triggers many new proposals."
+      }
+    },
+    "clubs": {
+      "robot": "Robotics",
+      "drama": "Drama",
+      "chess": "Chess",
+      "garden": "Gardening"
+    },
+    "clubTest": "entry test",
+    "stageLabel": "Illustration stage",
+    "stageSummary": "Students are on the left, clubs on the right with seats held out of total seats. The full content is in the log below.",
+    "seats": "{held} / {capacity} seats",
+    "controls": {
+      "label": "Controls",
+      "step": "Next step",
+      "back": "Previous step",
+      "play": "Play",
+      "pause": "Pause",
+      "reset": "Start over",
+      "speed": "Speed",
+      "slow": "Slow",
+      "normal": "Medium",
+      "fast": "Fast"
+    },
+    "progress": "Step {n} of {total}",
+    "now": {
+      "start": "Not started. Press Next step.",
+      "done": "Done: nobody is rejected any more. The allocation below is final."
+    },
+    "events": {
+      "propose": "Round {round}: {student} proposes to {club}.",
+      "hold": "Round {round}: {club} holds a seat for {student}.",
+      "reject": "Round {round}: {club} rejects {student}. Reason: {reason}.",
+      "bumped": "Round {round}: {club} releases the seat held for {student}. Reason: {reason}.",
+      "out": "Round {round}: {student} has no choices left and no club."
+    },
+    "reason": {
+      "score": "students with higher test scores filled the seats",
+      "lottery": "equal standing, the lottery number decides"
+    },
+    "logTitle": "Step-by-step log",
+    "logLabel": "Log of the steps run so far",
+    "result": {
+      "title": "Final allocation",
+      "choice": "choice {n}",
+      "none": "no seat",
+      "placed": "Placed",
+      "matchKiosk": "Matches the real software's result",
+      "edited": "You changed the data, so this can no longer be compared with the software."
+    },
+    "edit": {
+      "title": "Change scores or choice order",
+      "hint": "After a change the demo starts over.",
+      "lottery": "Lottery number",
+      "score": "Test score at {club}",
+      "up": "Move {club} up for {student}",
+      "down": "Move {club} down for {student}",
+      "moved": "{club} for {student}: position {pos} of {total}",
+      "restore": "Restore the sample scenario",
+      "choiceN": "Choice {n}"
+    }
   }
 }
