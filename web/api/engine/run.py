@@ -38,7 +38,9 @@ def _loi(code, **params):
 def _nap_dong_co():
     """Đặt ../_dong_co lên sys.path và trả về module `api`. Mã lỗi/chuỗi do i18n_errors giữ."""
     goc = os.path.abspath(DONG_CO)
-    if goc not in sys.path:
+    # Nếu một `api` đã được nạp trong tiến trình (test chạy chung với bộ kiosk) thì KHÔNG chèn đường dẫn: bản sao sẽ
+    # che các module nạp muộn (xuat_pdf...) và làm lệch đường dẫn tài nguyên của bộ test khác. Trên Vercel `api` chưa nạp.
+    if "api" not in sys.modules and goc not in sys.path:
         sys.path.insert(0, goc)
     import api as api_mod
     return api_mod

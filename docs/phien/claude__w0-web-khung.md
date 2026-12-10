@@ -63,6 +63,7 @@ memo states A or D with measured seconds and MB (local always; deployed if Truon
 
 ## Current state (overwrite each handoff)
 - Done: L1–L4 (web skeleton + CI, packager + `run.py` + `do_spike.py`, vercel config + account guide, memo + registry). 26 tests in tests/test_w0_dong_co_web.py.
+- CI: web.yml green; Tests run on 3934058 had 1 failure (sys.path pollution by my in-process test, test_xp1_dong_goi), fixed in the next commit; Windows 9/9 green.
 - Waiting: Truong deploys on Vercel and pastes the URL; then run `do_spike.py --url …` and fill memo §2. Checker for MILESTONE 1 and 2.
 
 ## Decisions and gotchas (keep short)

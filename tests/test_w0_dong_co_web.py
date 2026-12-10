@@ -76,6 +76,14 @@ def _chay(ma, *args):
     return json.loads(r.stdout)
 
 
+@pytest.fixture(autouse=True)
+def _khong_de_lai_dong_co_tren_sys_path():
+    """Test chạy chung tiến trình với bộ kiosk: bản sao đóng gói không được che module gốc của test khác."""
+    truoc = list(sys.path)
+    yield
+    sys.path[:] = [p for p in sys.path if os.path.abspath(p) != os.path.abspath(DONG_CO) or p in truoc]
+
+
 @pytest.fixture(scope="module")
 def goi():
     r = subprocess.run([sys.executable, "-B", SCRIPT_GOI], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
