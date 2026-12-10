@@ -4053,3 +4053,34 @@ html.tat-hieu-ung .ct1-vua-xong { animation: none; }
   .ct1-buoc-phai { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .ct1-buoc-cot { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+/* UX7 — đánh bóng: (1) điểm nhìn đầu tiên, (2) chuyển động nhẹ.
+   Chuyển động chỉ dùng transform/opacity, 150–250 ms, nằm trong no-preference; reduce thì tắt hẳn.
+   Mọi khối vẫn bấm được từ khung hình đầu (fill `backwards`: không giữ transform sau khi xong, nên hover của .panel vẫn chạy). */
+@keyframes ux7Vao { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .view.is-active > .panel, .view.is-active > .status-strip, .view.is-active > details,
+  .dk-cuas > .dk-cua, .dk-chia > .dk-khung { animation: ux7Vao 200ms var(--ease-out) backwards; }
+  .view.is-active > :nth-child(3), .dk-cuas > .dk-cua:nth-child(2), .dk-chia > .dk-khung:nth-child(2) { animation-delay: 30ms; }
+  .view.is-active > :nth-child(4), .dk-cuas > .dk-cua:nth-child(3) { animation-delay: 60ms; }
+  .view.is-active > :nth-child(n+5) { animation-delay: 90ms; }
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+  }
+  .btn-primary { transition: transform 150ms var(--ease-out), filter 150ms ease, background 150ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view.is-active > .panel, .view.is-active > .status-strip, .view.is-active > details,
+  .dk-cuas > .dk-cua, .dk-chia > .dk-khung { animation: none; }
+  .btn-primary:hover:not(:disabled) { transform: none; filter: none; }
+}
+
+/* Điểm nhìn: MỘT việc chính mỗi màn đầu. Sổ trống: ô thả tệp là tâm điểm, thanh "Việc tiếp theo" lùi lại. */
+#view-pipeline[data-trang-thai="trong"] .drop-zone { background: var(--gold-soft); padding: 44px 20px; }
+#view-pipeline[data-trang-thai="trong"] .drop-zone-main { font-size: 20px; }
+body:has(#view-pipeline.is-active[data-trang-thai="trong"]) .viec-tiep-theo { border-color: var(--hairline); background: transparent; }
+body:has(#view-pipeline.is-active[data-trang-thai="trong"]) .viec-tiep-theo .btn-canh-bao { background: var(--paper); border-color: var(--hairline); color: var(--slate); }
+/* Cổng đăng ký: thẻ vai trò đang mở nổi lên; nút "+ Thêm" (việc chính của bước xếp nguyện vọng) rõ hơn nút phụ khác. */
+.dk-cua.dk-cua-mo { border-color: var(--gold); border-width: 2px; background: var(--paper-raised); box-shadow: 0 6px 18px -8px rgba(201,138,31,0.45); }
+.dk-cua.dk-cua-mo .dk-cua-vao { color: var(--gold-text); font-weight: 700; }
+.dk-cac-the .btn-secondary { border-color: var(--gold); color: var(--gold-text); font-weight: 700; }
