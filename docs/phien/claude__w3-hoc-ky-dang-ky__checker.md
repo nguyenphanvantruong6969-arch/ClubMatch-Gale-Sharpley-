@@ -63,3 +63,23 @@ Notes (not blocking):
 1. `route.ts` builds the Python function URL from `req.url`; behind a proxy that trusts a spoofed Host header, the caller's own token could go to a host they chose. Only their own token, so low risk; prefer a fixed base URL from env in L4 or later.
 2. `sao_chep_hoc_ky` copies `engine_config` as is. Fine while it holds only options; if a seed or STB is ever stored there, strip it on copy (invariant 3: a new term needs a new lottery).
 3. Not verified here: sign-in does not exist yet (W2-L2), no live Supabase run, 360 px not measured (lead's manual pass is in the acceptance list).
+
+## L4 — 580dd88..HEAD — PASS after 1 FIX applied in the same pass (0 open)
+
+Checked on the pushed branch plus the fix commit (checker pass run by the same session that coded L4, at Truong's explicit request; independence is limited, so the lead should still glance at the table). Real Postgres 16 (not skipped).
+
+| Check (§2 L4) | Result |
+|---|---|
+| 360 px and keyboard walk of the whole registration | OK: Playwright, keyboard only, at 360 px and 180 px (200 % zoom): choose with Space, next with Enter, move with the Down button, change the Gold slot with the select, reach Submit; focus ring 3 px. At 180 px the action bar overflowed by 10 px (fixed). The remaining overflow at 180 px is the shared header logo SVG (W1/W2), not L4. |
+| Lên/Xuống + live region | OK: polite `role=status`; "Câu lạc bộ Robot, vị trí 2 trên 3"; drag only on the handle (`touch-action: none` scoped), FLIP 200 ms, off under reduced motion. |
+| Medal swap reaches all 6 | OK: `phieu_dang_ky.test.ts` BFS over `datHuyChuongVaoO` reaches 6 placements for 3 clubs, 24 for 4; empty slot case; FREE never gets a medal (mutation caught). |
+| No Realtime in the student bundle | OK: test scans student components/page/actions/lib for `channel(`, `postgres_changes`, `@supabase/`, `TienDoLive`; only the admin progress page imports `TienDoLive`. |
+| Poll interval >= 15 s | OK: constant 15, `setInterval(... * 1000)`, only when tab visible and on the choose step; route `private, max-age=10`; view gives counts only. |
+| Draft survives reload | OK: `dungLaiPhieu` round trip (unit) and SQL round trip (`test_w3_l4.py`: saved rows re-read in the saved order with medals and `is_default`). |
+| Export downloads | OK: a submitted registration made by `luu_dang_ky` is readable by the term admin with the right rank and medal per club (`test_phieu_da_nop_hien_cho_admin...`), which is exactly what `docNguonXuat` reads; L3 parity test still 8 passed. |
+
+FIX applied (was open at the start of this pass): `luu_dang_ky(nop=false)` on an already submitted registration could leave it submitted with a day empty (direct API call, since the UI does not autosave after submit). It now applies the same "every day has a choice" rule; test added.
+
+Gates run: `pytest tests/test_w3_l4.py tests/test_w3_rls.py tests/test_w2_rls.py tests/test_w3_xuat_auth.py tests/test_w3_xuat_so_nhap.py` = 747 passed; vitest 20 files / 165 tests; `tsc`, `eslint`, `ruff`, `next build` clean; `kiem_nhanh` 7/7. Web CI (incl. `rls`) green on 9326170.
+
+Not verified: live Supabase; real-phone pass (lead); email reminder does not exist (no mail sender in repo; Needs Truong).
