@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { GIAI_DOAN, type GiaiDoan, type LoaiClb } from "@/lib/hoc_ky/giai_doan";
-import { chuyenGiaiDoan, docHocKy, saoChepHocKy, tachMaHocSinh } from "@/lib/hoc_ky/du_lieu";
+import { chuyenGiaiDoan, docHocKy, nhacDangKy, saoChepHocKy, tachMaHocSinh } from "@/lib/hoc_ky/du_lieu";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import type { Kq, Loi } from "@/lib/supabase/rest";
@@ -130,4 +130,9 @@ export async function themVaoNhom(f: F) {
     if (!gr.ok || !gr.data) return e("khong_tim_thay");
     return p.rest.insert("reserve_member", (hs.data ?? []).map((h) => ({ group_id: nhom, term_id: term, membership_id: h.id })));
   }, () => ({ ok: "ketQuaLuu" }));
+}
+
+/** Nhắc các em chưa nộp (thông báo trong ứng dụng; hàm SQL kiểm quyền admin, giai đoạn OPEN và giới hạn 1 lần / 24 giờ / em). */
+export async function nhacDangKyAction(f: F) {
+  await chay(f, true, async (p, term) => nhacDangKy(p.rest, term), (d) => ({ ok: "ketQuaNhac", params: { n: (d as { da_nhac: number }).da_nhac } }));
 }

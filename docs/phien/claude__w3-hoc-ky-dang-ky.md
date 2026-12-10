@@ -1,6 +1,6 @@
 # Branch handoff: claude/w3-hoc-ky-dang-ky
 
-Status: IN PROGRESS 2026-12-10 (lead running; coder + checker being created, L1 next). Planned by Opus. Base: `claude/w2-tai-khoan-truong` @ `f3b334a` (W2-L1 under FIX).
+Status: IN PROGRESS 2026-12-10 (L1-L3 checker PASS; L4 coded, awaiting checker L4 + CI gate). Planned by Opus. Base: `claude/w2-tai-khoan-truong` @ `f3b334a` (W2-L1 under FIX).
 
 ## Feature / goal
 W3 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (term/club/registration), §7.3, §7.4, §10: terms with a phase
@@ -46,13 +46,13 @@ with the kiosk. Challenges/quiz = W4; allocation on the web = W5. No kiosk code 
 - [x] `/t/[org]`: teacher setup form (5 questions, plain Vietnamese, auto type shown with the reason), own clubs.
 
 ### L4 — student registration + progress dashboard
-- [ ] `/s/[org]`: per day: club tiles (DESIGN.md: initial or photo, one line, type chip, Seat Counter polled every
+- [x] `/s/[org]`: per day: club tiles (DESIGN.md: initial or photo, one line, type chip, Seat Counter polled every
       15 s from `club_demand`, cached; NO Realtime for students) → choose → Ranking List (drag on handle + visible
       Lên/Xuống, live region) → medals (default shown, swap control reaching all 6 placements, SELECTIVE hint
       text from §6.1) → review → submit; autosave draft; edit until close; deadline shown without red.
-- [ ] Admin progress: submitted / draft / not started per class (Realtime for admin only), remind button
+- [x] Admin progress: submitted / draft / not started per class (Realtime for admin only), remind button
       (in-app notification; email only within W2's daily cap).
-- [ ] CHANGELOG, TIEN_DO, registry W3 state, Vietnamese summary.
+- [x] CHANGELOG, TIEN_DO, registry W3 state, Vietnamese summary.
 
 ## Acceptance
 Parity test green (web export = kiosk export, 3 seeds); RLS matrix incl. W3 tables green; medal 6-placement test
@@ -77,6 +77,7 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | checker | session_01YVAytyUbD63dDh1SNqZqj7 | reviewing L3 (L1, L2 PASS) |
 
 ## Needs Truong
+- [ ] L4: email reminder needs a mail sender (none in repo; W2 has only `email_quota`). Kept in-app only. Also §4.3 vs Seat Counter (above).
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
 - [ ] FA_DAA_VISION §4.3 says students do NOT see demand while registering; the W3 plan (L4 Seat Counter) shows it. L2 follows the plan (members see `club_demand` counts from OPEN). To hide it: one line in `club_demand_visible`. Truong decides.
 - [ ] L3: Sổ nhập has no challenge scores until W4 (no score table), so the kiosk drops SELECTIVE choices without a score. Enter those scores in the kiosk, or do W4 first. Default: leave as is.
@@ -84,15 +85,13 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 - [ ] L2 added columns beyond KIEN_TRUC §5: `club.max_groups`, `term.phase_changed_at`, `term.allocation_done_at` (needed for FREE capacity and the 5-day/48-hour/3-day guards). SELECTIVE "valid challenge" reads `club.setup_answers` until W4 adds `challenge`.
 
 ## Current state
-- L1, L2 done and checker PASS (L2 web CI incl. `rls` green on 9dba22e). L3 pushed at `ce61cfb` (coder done, awaiting checker L3). L4 not started.
-- Coder role (session_01YVAytzdDuNZyBzuFmSGeyV) is at its context limit: a NEW coder session continues from here; lead and checker are separate sessions.
-- L3 built: SQL `kiem_tra_chuyen` (dry run) + `chuyen_giai_doan` (shared body) + `sao_chep_hoc_ky` + term date lock from CLOSED; `xuat.py` auth gate
-  (rpc `term_admin` with the caller's own token, fail-closed); pages `/a/[org]/hoc-ky`, `/a/[org]/hoc-ky/[term]`, `/t/[org]`; `GET /api/hoc-ky/[term]/so-nhap`;
-  fetch-based PostgREST client (no new libraries); messages `hocKy` (vi, en).
-- Known gaps: no sign-in yet (W2-L2; token read in `web/src/lib/auth/phien.ts::layToken` from cookie `sb-access-token`); never run against a live Supabase
-  (only a fake PostgREST); 360 px not measured; export has no challenge scores until W4.
+- L1, L2, L3 checker PASS. L4 coded and pushed (see Session log); awaiting checker L4 (`REVIEW L4 580dd88..<head>`), then the CI gate.
+- Merged W2 (L2 sign-in) and W1 into this branch; `layToken` now reads the `@supabase/ssr` session. Resolved conflicts: CHANGELOG/TIEN_DO/.env.example/globals.css (kept both), messages (both key sets), `/t/[org]/page.tsx` (kept W3 page).
+- L4 built: SQL `luu_dang_ky` (atomic, invoker, RLS), `tien_do_dang_ky`, `nhac_dang_ky`; `phieu_dang_ky.ts`; `DangKyForm` (choose -> rank + medals -> review/submit, autosave draft, poll 15 s); `/s/[org]`; `/a/[org]/hoc-ky/[term]/tien-do` (Realtime admin only); report `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L4.md`.
+- Known gaps: no email reminder (repo has no mail sender; Needs Truong); never run against live Supabase; real-phone pass by the lead. Keyboard walk + 200 % zoom + FLIP done (Playwright, scratch page).
 
 ## Next steps
+0. (L4 done) Checker L4 verdict, then lead runs the CI gate (W3_GIAO_THUC §3): `web.yml` (job `rls` now also runs `tests/test_w3_l4.py`) and `tests.yml` green on the head; then Status DONE + Vietnamese summary.
 1. Wait for the checker L3 verdict (`docs/phien/claude__w3-hoc-ky-dang-ky__checker.md`); on FIX do `FIX L3` (max 2 rounds).
 2. On `GO L4` (lead): merge origin W1/W2 branches one at a time (`--no-edit`, no rebase), keep both sides of CHANGELOG/TIEN_DO.
 3. L4 per Plan: `/s/[org]` student registration (tiles with Seat Counter polled every 15 s from `club_demand`, Ranking List with Lên/Xuống + live
@@ -117,3 +116,4 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W2 @ f3b334a |
 | 2026-12-10 | Sonnet (lead) | Status + Sessions table, create coder/checker | L2 blocked until W2-L1 checker PASS |
 | 2026-12-10 | Sonnet (coder) | L1, L2, L3 built, soat-ma reports, pushed (head ce61cfb) | context limit reached; new coder session continues |
+| 2026-12-10 | Sonnet (coder 2, user-directed) | Merged W2/W1; layToken -> ssr session; L4 built, soat-ma report, docs | checker L3 verdict (PASS) was written by a separate checker session at 580dd88 |

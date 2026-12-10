@@ -1,13 +1,15 @@
-import { cookies } from "next/headers";
+import { createClient } from "../supabase/server";
 import { cauHinhTuMoiTruong, Rest } from "../supabase/rest";
 
 /**
- * Phiên đăng nhập. Bước tài khoản (W2-L2: @supabase/ssr) chưa có, nên tạm đọc access token từ cookie `sb-access-token`;
- * khi W2-L2 vào, CHỈ hàm `layToken` này đổi (đọc cookie của supabase/ssr). Không token = coi như chưa đăng nhập.
- * Token chỉ để gửi lại cho Supabase: RLS mới là ranh giới quyền.
+ * Phiên đăng nhập (W2-L2): token truy cập lấy từ phiên của `@supabase/ssr` (cookie `sb-*`, được proxy làm mới).
+ * Token chỉ để gửi lại cho Supabase: RLS mới là ranh giới quyền. Không phiên = coi như chưa đăng nhập.
  */
 export async function layToken(): Promise<string | null> {
-  const t = (await cookies()).get("sb-access-token")?.value ?? "";
+  const supabase = await createClient();
+  if (!supabase) return null;
+  const { data } = await supabase.auth.getSession();
+  const t = data.session?.access_token ?? "";
   return /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/.test(t) ? t : null;
 }
 

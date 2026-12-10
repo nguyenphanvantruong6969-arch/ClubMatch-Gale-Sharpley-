@@ -8,7 +8,7 @@ import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy, suaDuoc } from "@/lib/thu_thach/du_lieu";
-import { docDapAn, restDichVu } from "@/lib/thu_thach/dich_vu";
+import { docDapAn, khachDichVu } from "@/lib/thu_thach/dich_vu";
 import { DO_KHO, kiemTraNganHang, type CauHoi } from "@/lib/thu_thach/ngan_hang";
 import { luuCaiDat, luuCauHoi, nhapNganHang, xoaCauHoi, xoaThuThachAction } from "../actions";
 
@@ -73,9 +73,9 @@ export default async function Page({ params, searchParams }: {
   const choSua = await suaDuoc(p.rest, thuThach.id);
   const khoa = !choSua;
   const cauTho = await docCauHoi(p.rest, thuThach.id);
-  const svc = restDichVu();
+  const svc = await khachDichVu();
   const dap = svc && cauTho.ok ? await docDapAn(svc, (cauTho.data ?? []).map((x) => x.id!).filter(Boolean)) : null;
-  const cau: CauHoi[] = ganDapAn(cauTho.data ?? [], dap?.ok && dap.data ? dap.data : new Map());
+  const cau: CauHoi[] = ganDapAn(cauTho.data ?? [], dap?.ok ? dap.data : new Map());
   // Khi chưa đọc được đáp án (thiếu khóa dịch vụ), tình trạng ngân hàng chỉ đếm câu, không phạt thiếu đáp án.
   const choDem: CauHoi[] = dap?.ok ? cau : cau.map((x) => ({ ...x, key: x.kind === "mcq" ? { choice: 0 } : x.kind === "numeric" ? { value: 0, tolerance: 0 } : null }));
   const tinhTrang = kiemTraNganHang(thuThach.kind, choDem, thuThach.mix);

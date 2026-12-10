@@ -691,7 +691,9 @@ def test_bang_chuyen_trung_voi_typescript(pg):  # noqa: F811
 
 def test_ma_loi_guard_cua_sql_co_trong_typescript(pg):  # noqa: F811
     ts = open(os.path.join(ROOT, "web", "src", "lib", "hoc_ky", "giai_doan.ts"), encoding="utf-8").read()
-    sql = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(ROOT, "web", "supabase", "migrations", "*_w3_*.sql"))))
+    files = sorted(glob.glob(os.path.join(ROOT, "web", "supabase", "migrations", "*_w3_*.sql")))
+    # L4 co ma loi cua hoc sinh (luu_dang_ky), khong phai ma chuyen giai doan
+    sql = "".join(open(f, encoding="utf-8").read() for f in files if "_w3_l4_" not in f)
     ma_sql = set(re.findall(r"'((?:chua_|ngay_|tuyen_chon_|cong_mo_|demand_review_|khieu_nai_|chuyen_khong_)[a-z_0-9]+)'", sql))
     assert ma_sql, "khong tim thay ma loi trong SQL"
     thieu = {m for m in ma_sql if '"%s"' % m not in ts and "'%s'" % m not in ts}

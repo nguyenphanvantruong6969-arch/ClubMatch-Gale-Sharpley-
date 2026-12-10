@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Rest } from "../src/lib/supabase/rest";
-import { docDapAn, restDichVu } from "../src/lib/thu_thach/dich_vu";
+import { docDapAn, type KhachDichVu } from "../src/lib/thu_thach/dich_vu";
 import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy, luuCau, suaThuThach, taoThuThach, xoaCau } from "../src/lib/thu_thach/du_lieu";
 import { moTaLoiThuThach } from "../src/lib/thu_thach/loi";
 import type { CauHoi } from "../src/lib/thu_thach/ngan_hang";
@@ -77,36 +77,40 @@ describe("đọc thử thách bằng token của giáo viên", () => {
   });
 });
 
-describe("đáp án chỉ đọc bằng khóa dịch vụ", () => {
-  it("restDichVu cần cả địa chỉ, khóa anon và khóa service role", () => {
-    expect(restDichVu({ SUPABASE_URL: "https://x.co", SUPABASE_ANON_KEY: "a" })).toBeNull();
-    expect(restDichVu({ SUPABASE_URL: "https://x.co", SUPABASE_SERVICE_ROLE_KEY: "s" })).toBeNull();
-    expect(restDichVu({ SUPABASE_URL: "https://x.co", SUPABASE_ANON_KEY: "a", SUPABASE_SERVICE_ROLE_KEY: "s" })).not.toBeNull();
-  });
-  it("docDapAn: dùng khóa service role (không phải token giáo viên), đọc theo lô 40, chỉ nhận dạng đáp án hợp lệ", async () => {
-    const ghi: Goi[] = [];
-    const svc = restDichVu({ SUPABASE_URL: "https://x.co", SUPABASE_ANON_KEY: "a", SUPABASE_SERVICE_ROLE_KEY: "SERVICE" },
-      gia((url) => {
-        const ids = /in\.\(([^)]*)\)/.exec(url)![1].split(",");
-        return { status: 200, body: ids.map((id, i) => ({ question_id: id, answer_key: i % 3 === 0 ? { choice: 1 } : i % 3 === 1 ? { value: 2.5, tolerance: 0.1 } : { loai: "la" } })) };
-      }, ghi))!;
+function khachGia(tra: (ids: string[]) => { data: unknown[] | null; error: { message: string } | null }, ghi: { bang: string; cot: string; ids: string[] }[] = []): KhachDichVu {
+  return {
+    from: (bang) => ({
+      select: (cot) => ({
+        in: async (_c, ids) => {
+          ghi.push({ bang, cot, ids });
+          return tra(ids);
+        },
+      }),
+    }),
+  };
+}
+
+describe("đáp án chỉ đọc bằng client dịch vụ", () => {
+  it("docDapAn: đọc bảng question_key theo lô 40, chỉ nhận dạng đáp án hợp lệ", async () => {
+    const ghi: { bang: string; cot: string; ids: string[] }[] = [];
+    const svc = khachGia((ids) => ({
+      error: null,
+      data: ids.map((id, i) => ({ question_id: id, answer_key: i % 3 === 0 ? { choice: 1 } : i % 3 === 1 ? { value: 2.5, tolerance: 0.1 } : { loai: "la" } })),
+    }), ghi);
     const ids = Array.from({ length: 90 }, (_, i) => `q${i}`);
     const kq = await docDapAn(svc, ids);
-    expect(ghi.length).toBe(3);
-    for (const g of ghi) {
-      expect(header(g, "Authorization")).toBe("Bearer SERVICE");
-      expect(g.url).toContain("/rest/v1/question_key?");
+    expect(ghi.map((g) => g.ids.length)).toEqual([40, 40, 10]);
+    expect(ghi.every((g) => g.bang === "question_key" && g.cot === "question_id,answer_key")).toBe(true);
+    expect(kq.ok && kq.data.size).toBe(90);
+    if (kq.ok) {
+      expect(kq.data.get("q0")).toEqual({ choice: 1 });
+      expect(kq.data.get("q1")).toEqual({ value: 2.5, tolerance: 0.1 });
+      expect(kq.data.get("q2")).toBeNull();
     }
-    expect(kq.data?.size).toBe(90);
-    expect(kq.data?.get("q0")).toEqual({ choice: 1 });
-    expect(kq.data?.get("q1")).toEqual({ value: 2.5, tolerance: 0.1 });
-    expect(kq.data?.get("q2")).toBeNull();
   });
-  it("lỗi khi đọc đáp án -> trả lỗi, không trả nửa chừng", async () => {
-    const svc = restDichVu({ SUPABASE_URL: "https://x.co", SUPABASE_ANON_KEY: "a", SUPABASE_SERVICE_ROLE_KEY: "s" }, gia(() => ({ status: 500, body: null })))!;
-    const kq = await docDapAn(svc, ["a"]);
-    expect(kq.ok).toBe(false);
-    expect(kq.data).toBeNull();
+  it("lỗi khi đọc đáp án -> báo lỗi, không trả nửa chừng", async () => {
+    const kq = await docDapAn(khachGia(() => ({ data: null, error: { message: "boom" } })), ["a"]);
+    expect(kq).toEqual({ ok: false, data: null });
   });
   it("ganDapAn gắn đúng câu, câu thiếu đáp án giữ null", () => {
     const c = (id: string): CauHoi => ({ id, kind: "mcq", stem: "x", options: ["a", "b"], difficulty: "easy", bankGroup: null, points: 1, sort: 0, key: null });

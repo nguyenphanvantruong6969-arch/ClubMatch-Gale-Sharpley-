@@ -59,6 +59,30 @@
     "/contact": {
       "title": "Liên hệ",
       "description": "Cách liên hệ với nhóm dự án."
+    },
+    "/sign-in": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập bằng Google hoặc mã 6 số gửi qua email."
+    },
+    "/sign-out": {
+      "title": "Đăng xuất",
+      "description": "Kết thúc phiên đăng nhập."
+    },
+    "/s/[org]": {
+      "title": "Trang học sinh",
+      "description": "Khu vực dành cho học sinh."
+    },
+    "/t/[org]": {
+      "title": "Trang giáo viên",
+      "description": "Khu vực dành cho giáo viên."
+    },
+    "/a/[org]": {
+      "title": "Trang quản trị trường",
+      "description": "Khu vực dành cho quản trị trường."
+    },
+    "/super": {
+      "title": "Quản trị hệ thống",
+      "description": "Khu vực dành cho quản trị hệ thống."
     }
   },
   "notFound": {
@@ -551,7 +575,8 @@
       "ketQuaChuyen": "Đã chuyển sang giai đoạn: {giaiDoan}.",
       "ketQuaLuu": "Đã lưu.",
       "nhanHienTai": "Hiện tại",
-      "nhanDaQua": "Đã qua"
+      "nhanDaQua": "Đã qua",
+      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -641,6 +666,9 @@
       "khong_xac_thuc_duoc": "Chưa xác nhận được quyền quản trị. Thử lại sau ít phút.",
       "dk_khong_xuat_duoc": "Dữ liệu đăng ký chưa xuất được: {detail}",
       "tep_khong_hop_le": "Yêu cầu không hợp lệ.",
+      "ngay_chua_chon": "Buổi {ngay} chưa có câu lạc bộ nào. Mỗi buổi cần chọn ít nhất một câu lạc bộ trước khi nộp.",
+      "khong_phai_hoc_sinh": "Tài khoản này không phải học sinh của trường nên không đăng ký được.",
+      "chua_mo_dang_ky": "Cổng đăng ký không mở lúc này.",
       "chua_mo_thu_thach": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
       "khong_co_thu_thach": "Không tìm thấy thử thách này.",
       "ngoai_thoi_gian": "Hiện không nằm trong thời gian mở thử thách.",
@@ -677,7 +705,140 @@
       "diem_dat_sai": "Điểm đạt là số nguyên từ 0 đến 10.",
       "cua_so_sai": "Nhập giờ mở và giờ đóng hợp lệ, giờ đóng sau giờ mở.",
       "nguong_nhanh_sai": "Ngưỡng trả lời nhanh từ 0 đến 600 giây, hoặc để trống."
+    },
+    "tienDo": {
+      "tieuDe": "Tiến độ đăng ký",
+      "moNut": "Xem tiến độ",
+      "moTa": "Số em đã nộp, đang nháp và chưa bắt đầu theo lớp. Chỉ có số đếm, không có nguyện vọng của ai.",
+      "chuaMo": "Cổng đăng ký chưa mở, nên chưa có số liệu.",
+      "tong": "Đã nộp {nop} trên {tong} em",
+      "lop": "Lớp",
+      "khongLop": "Chưa có lớp",
+      "daNop": "Đã nộp",
+      "nhap": "Nháp",
+      "chua": "Chưa bắt đầu",
+      "tiLe": "Tỉ lệ nộp",
+      "nhacNut": "Nhắc các em chưa nộp",
+      "nhacGhiChu": "Gửi thông báo trong ứng dụng, mỗi em tối đa một lần mỗi 24 giờ."
     }
+  },
+  "auth": {
+    "title": "Đăng nhập",
+    "lede": "Dùng tài khoản Google hoặc nhận mã 6 số qua email. Không cần mật khẩu.",
+    "google": "Tiếp tục với Google",
+    "or": "hoặc",
+    "emailLabel": "Email",
+    "emailHint": "Mã đăng nhập gồm 6 số sẽ gửi tới địa chỉ này.",
+    "sendCode": "Gửi mã qua email",
+    "codeSent": "Đã gửi mã tới {email}. Mã có hiệu lực trong ít phút.",
+    "codeLabel": "Mã 6 số",
+    "codeHint": "Kiểm tra cả thư mục thư rác nếu chưa thấy.",
+    "verify": "Đăng nhập",
+    "noCaptcha": "Bước xác minh chống tự động chưa được cấu hình trên máy chủ này.",
+    "googleFailed": "Đăng nhập chưa thành công. Hãy thử lại.",
+    "noSchool": "Đã đăng nhập bằng {email}. Tài khoản này chưa thuộc trường nào. Hãy nhập mã mời của trường khi có.",
+    "signOutTitle": "Đăng xuất",
+    "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
+    "signOut": "Đăng xuất"
+  },
+  "errors": {
+    "auth": {
+      "invalid_email": "Địa chỉ email chưa đúng. Hãy kiểm tra lại.",
+      "invalid_code": "Mã gồm đúng 6 chữ số.",
+      "code_wrong": "Mã chưa đúng. Hãy kiểm tra lại hoặc xin mã mới.",
+      "code_expired": "Mã đã hết hạn. Hãy xin mã mới.",
+      "captcha_failed": "Chưa xác minh được. Hãy tải lại trang và thử lại.",
+      "rate_limited": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+      "not_configured": "Đăng nhập chưa sẵn sàng trên máy chủ này.",
+      "failed": "Có lỗi xảy ra. Hãy thử lại."
+    }
+  },
+  "portal": {
+    "school": "Trường",
+    "account": "Tài khoản",
+    "soon": "Các chức năng của học kỳ, câu lạc bộ và đăng ký sẽ có ở bước tiếp theo.",
+    "signOut": "Đăng xuất",
+    "student": {
+      "title": "Trang học sinh",
+      "lede": "Nơi đăng ký câu lạc bộ và xem kết quả."
+    },
+    "staff": {
+      "title": "Trang giáo viên",
+      "lede": "Nơi quản lý câu lạc bộ của mình."
+    },
+    "admin": {
+      "title": "Trang quản trị trường",
+      "lede": "Nơi chạy học kỳ, duyệt thành viên và công bố kết quả."
+    },
+    "super": {
+      "title": "Quản trị hệ thống",
+      "lede": "Duyệt trường mới và theo dõi hạn mức."
+    }
+  },
+  "dangKy": {
+    "title": "Đăng ký câu lạc bộ",
+    "lede": "Chọn câu lạc bộ cho từng buổi, xếp theo mức em thích nhất, rồi nộp. Em sửa được cho tới khi cổng đóng.",
+    "chuaCoHocKy": "Trường chưa mở học kỳ nào. Khi mở, em sẽ đăng ký ở đây.",
+    "giaiDoan": {
+      "chuaMo": "Chưa đến lúc đăng ký. Khi cổng mở, em sẽ thấy các câu lạc bộ ở đây.",
+      "daDong": "Cổng đăng ký đã đóng. Phiếu của em được giữ nguyên; kết quả sẽ hiện ở đây khi được công bố."
+    },
+    "daNop": "Em đã nộp phiếu.",
+    "han": "Cổng đóng sau {ngay} ngày {gio} giờ.",
+    "dangLuu": "Đang lưu nháp…",
+    "daLuuNhap": "Đã lưu nháp lúc {luc}.",
+    "buoiThu": "Buổi {ten} ({i}/{n})",
+    "chon": {
+      "tieuDe": "Chọn câu lạc bộ",
+      "goiY": "Chạm vào câu lạc bộ để chọn hoặc bỏ chọn. Chọn tối đa {toiDa}. Bước sau em sẽ xếp thứ tự.",
+      "khongCo": "Buổi này chưa có câu lạc bộ nào để chọn.",
+      "daChon": "Đã chọn",
+      "chon": "Chọn"
+    },
+    "cho": {
+      "dem": "{n} người đã chọn / {cho} chỗ",
+      "nhan": "{n} người đã chọn trên {cho} chỗ",
+      "dong": "Đông",
+      "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
+    },
+    "xep": {
+      "tieuDe": "Xếp thứ tự",
+      "goiY": "Câu lạc bộ em thích nhất để ở trên cùng. Kéo bằng tay nắm ⠿, hoặc dùng nút Lên / Xuống.",
+      "rong": "Em chưa chọn câu lạc bộ nào ở buổi này. Quay lại bước trước để chọn.",
+      "len": "Đưa {ten} lên một bậc",
+      "lenChu": "Lên",
+      "xuong": "Đưa {ten} xuống một bậc",
+      "xuongChu": "Xuống",
+      "keo": "Kéo {ten} để đổi thứ tự"
+    },
+    "vaoViTri": "Câu lạc bộ {ten}, vị trí {vt} trên {tong}",
+    "huyChuong": {
+      "tieuDe": "Huy chương",
+      "goiY": "Huy chương cho nhà trường biết em ưu tiên điều gì khi nhiều bạn cùng chọn. Em có thể đổi tự do; ban đầu máy gợi ý theo thứ tự em vừa xếp.",
+      "GOLD": "Vàng",
+      "SILVER": "Bạc",
+      "BRONZE": "Đồng",
+      "daDoi": "Huy chương {m} giờ ở {ten}",
+      "nhacTuyenChon": "Huy chương Vàng ở câu lạc bộ Tuyển chọn chỉ dùng khi bằng điểm, và chỉ khi em vượt mốc điểm của câu lạc bộ đó.",
+      "daChinhTay": "Em đã chỉnh huy chương bằng tay, nên máy không tự đổi theo thứ tự nữa.",
+      "chuaDat": "Chưa đặt"
+    },
+    "loai": {
+      "FREE": "Tự do",
+      "LIMITED": "Giới hạn",
+      "SELECTIVE": "Tuyển chọn"
+    },
+    "xem": {
+      "tieuDe": "Xem lại và nộp",
+      "goiY": "Kiểm tra từng buổi. Nộp xong em vẫn sửa được cho tới khi cổng đóng.",
+      "chuaChon": "Chưa chọn câu lạc bộ nào.",
+      "sua": "Sửa buổi này",
+      "suaSauNop": "Em đã nộp. Nếu sửa, nhớ bấm Nộp lại ở cuối trang."
+    },
+    "quayLai": "Quay lại",
+    "tiep": "Tiếp tục",
+    "nop": "Nộp phiếu",
+    "nopLai": "Nộp lại"
   },
   "thuThach": {
     "ds": {

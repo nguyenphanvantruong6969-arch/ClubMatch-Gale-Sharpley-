@@ -28,15 +28,12 @@ describe("đáp án không có đường nào sang phía học sinh", () => {
     expect(co.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("khóa service role và bảng question_key chỉ xuất hiện trong dich_vu.ts (và định nghĩa cấu hình)", () => {
+  it("bảng question_key chỉ được nhắc trong dich_vu.ts; khóa service role chỉ trong lib/supabase/admin.ts", () => {
     for (const p of src) {
       const r = rel(p);
-      if (r === "src/lib/thu_thach/dich_vu.ts") continue;
-      const s = doc(p);
-      // Chuỗi thật (không tính chú thích) nhắc tới khóa hay bảng đáp án
-      const khongChuThich = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-      expect(khongChuThich, r).not.toMatch(/SERVICE_ROLE/);
-      expect(khongChuThich, r).not.toMatch(/question_key/);
+      const khongChuThich = doc(p).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      if (r !== "src/lib/thu_thach/dich_vu.ts") expect(khongChuThich, r).not.toMatch(/question_key/);
+      if (r !== "src/lib/supabase/admin.ts") expect(khongChuThich, r).not.toMatch(/SERVICE_ROLE/);
     }
   });
 

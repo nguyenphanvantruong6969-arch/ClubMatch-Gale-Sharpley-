@@ -59,6 +59,30 @@
     "/contact": {
       "title": "Contact",
       "description": "How to reach the project team."
+    },
+    "/sign-in": {
+      "title": "Sign in",
+      "description": "Sign in with Google or a 6-digit code sent by email."
+    },
+    "/sign-out": {
+      "title": "Sign out",
+      "description": "End your session."
+    },
+    "/s/[org]": {
+      "title": "Student home",
+      "description": "Area for students."
+    },
+    "/t/[org]": {
+      "title": "Teacher home",
+      "description": "Area for teachers."
+    },
+    "/a/[org]": {
+      "title": "School admin home",
+      "description": "Area for school admins."
+    },
+    "/super": {
+      "title": "System admin",
+      "description": "Area for system admins."
     }
   },
   "notFound": {
@@ -551,7 +575,8 @@
       "ketQuaChuyen": "Moved to phase: {giaiDoan}.",
       "ketQuaLuu": "Saved.",
       "nhanHienTai": "Current",
-      "nhanDaQua": "Done"
+      "nhanDaQua": "Done",
+      "ketQuaNhac": "Reminded {n} students who have not submitted."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -641,6 +666,9 @@
       "khong_xac_thuc_duoc": "Could not confirm admin rights. Try again in a few minutes.",
       "dk_khong_xuat_duoc": "The registration data could not be exported: {detail}",
       "tep_khong_hop_le": "Invalid request.",
+      "ngay_chua_chon": "Session {ngay} has no club yet. Choose at least one club in every session before submitting.",
+      "khong_phai_hoc_sinh": "This account is not a student of the school, so it cannot register.",
+      "chua_mo_dang_ky": "Registration is not open right now.",
       "chua_mo_thu_thach": "The challenge is only open while the term is in the registration stage.",
       "khong_co_thu_thach": "That challenge was not found.",
       "ngoai_thoi_gian": "The challenge is not open right now.",
@@ -677,7 +705,140 @@
       "diem_dat_sai": "The pass mark is a whole number from 0 to 10.",
       "cua_so_sai": "Enter a valid opening and closing time, with closing after opening.",
       "nguong_nhanh_sai": "The too-fast threshold is 0 to 600 seconds, or empty."
+    },
+    "tienDo": {
+      "tieuDe": "Registration progress",
+      "moNut": "View progress",
+      "moTa": "How many students have submitted, are drafting, or have not started, by class. Counts only: no one's choices are shown.",
+      "chuaMo": "Registration has not opened, so there is no data yet.",
+      "tong": "{nop} of {tong} students submitted",
+      "lop": "Class",
+      "khongLop": "No class",
+      "daNop": "Submitted",
+      "nhap": "Draft",
+      "chua": "Not started",
+      "tiLe": "Submitted share",
+      "nhacNut": "Remind students who have not submitted",
+      "nhacGhiChu": "Sends an in-app notification, at most once per student every 24 hours."
     }
+  },
+  "auth": {
+    "title": "Sign in",
+    "lede": "Use your Google account or get a 6-digit code by email. No password.",
+    "google": "Continue with Google",
+    "or": "or",
+    "emailLabel": "Email",
+    "emailHint": "A 6-digit sign-in code will be sent to this address.",
+    "sendCode": "Send code by email",
+    "codeSent": "Code sent to {email}. It is valid for a few minutes.",
+    "codeLabel": "6-digit code",
+    "codeHint": "Check your spam folder if it has not arrived.",
+    "verify": "Sign in",
+    "noCaptcha": "The anti-bot check is not configured on this server.",
+    "googleFailed": "Sign-in did not work. Please try again.",
+    "noSchool": "Signed in as {email}. This account does not belong to a school yet. Enter your school's invite code when you have one.",
+    "signOutTitle": "Sign out",
+    "signOutLede": "End your session on this device.",
+    "signOut": "Sign out"
+  },
+  "errors": {
+    "auth": {
+      "invalid_email": "That email address does not look right. Please check it.",
+      "invalid_code": "The code is exactly 6 digits.",
+      "code_wrong": "That code is not right. Check it or ask for a new one.",
+      "code_expired": "That code has expired. Ask for a new one.",
+      "captcha_failed": "Verification failed. Reload the page and try again.",
+      "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+      "not_configured": "Sign-in is not ready on this server.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "portal": {
+    "school": "School",
+    "account": "Account",
+    "soon": "Terms, clubs and registration will arrive in the next step.",
+    "signOut": "Sign out",
+    "student": {
+      "title": "Student home",
+      "lede": "Where you register for clubs and see your result."
+    },
+    "staff": {
+      "title": "Teacher home",
+      "lede": "Where you manage your clubs."
+    },
+    "admin": {
+      "title": "School admin home",
+      "lede": "Where you run the term, approve members and publish results."
+    },
+    "super": {
+      "title": "System admin",
+      "lede": "Approve new schools and watch the quotas."
+    }
+  },
+  "dangKy": {
+    "title": "Club registration",
+    "lede": "Choose clubs for each session, rank them from your favourite, then submit. You can change your mind until registration closes.",
+    "chuaCoHocKy": "Your school has not opened a term yet. You will register here once it does.",
+    "giaiDoan": {
+      "chuaMo": "It is not time to register yet. When registration opens, the clubs will appear here.",
+      "daDong": "Registration is closed. Your form is kept as it is; results will show here once published."
+    },
+    "daNop": "You have submitted your form.",
+    "han": "Registration closes in {ngay} days {gio} hours.",
+    "dangLuu": "Saving draft…",
+    "daLuuNhap": "Draft saved at {luc}.",
+    "buoiThu": "Session {ten} ({i}/{n})",
+    "chon": {
+      "tieuDe": "Choose clubs",
+      "goiY": "Tap a club to choose or remove it. Choose up to {toiDa}. Next you will put them in order.",
+      "khongCo": "There are no clubs to choose in this session yet.",
+      "daChon": "Chosen",
+      "chon": "Choose"
+    },
+    "cho": {
+      "dem": "{n} chosen / {cho} seats",
+      "nhan": "{n} students chose this club for {cho} seats",
+      "dong": "Busy",
+      "tuDo": "Free club: there is always room for you."
+    },
+    "xep": {
+      "tieuDe": "Rank your choices",
+      "goiY": "Put your favourite club first. Drag with the ⠿ handle, or use the Up / Down buttons.",
+      "rong": "You have not chosen any club in this session. Go back to choose.",
+      "len": "Move {ten} up one place",
+      "lenChu": "Up",
+      "xuong": "Move {ten} down one place",
+      "xuongChu": "Down",
+      "keo": "Drag {ten} to reorder"
+    },
+    "vaoViTri": "Club {ten}, position {vt} of {tong}",
+    "huyChuong": {
+      "tieuDe": "Medals",
+      "goiY": "Medals tell the school what you care about most when several students want the same club. You can change them freely; at first they follow the order you just set.",
+      "GOLD": "Gold",
+      "SILVER": "Silver",
+      "BRONZE": "Bronze",
+      "daDoi": "{m} medal is now on {ten}",
+      "nhacTuyenChon": "A Gold medal on a Selective club only counts as a tie-breaker, and only if you reach that club's score threshold.",
+      "daChinhTay": "You changed the medals by hand, so they no longer follow the order automatically.",
+      "chuaDat": "Not set"
+    },
+    "loai": {
+      "FREE": "Free",
+      "LIMITED": "Limited",
+      "SELECTIVE": "Selective"
+    },
+    "xem": {
+      "tieuDe": "Review and submit",
+      "goiY": "Check each session. After you submit you can still edit until registration closes.",
+      "chuaChon": "No club chosen.",
+      "sua": "Edit this session",
+      "suaSauNop": "You have submitted. If you edit, press Submit again at the bottom."
+    },
+    "quayLai": "Back",
+    "tiep": "Continue",
+    "nop": "Submit form",
+    "nopLai": "Submit again"
   },
   "thuThach": {
     "ds": {
