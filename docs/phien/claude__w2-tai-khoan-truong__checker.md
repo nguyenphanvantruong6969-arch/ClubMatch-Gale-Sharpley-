@@ -29,3 +29,19 @@ require `subject_user_id is null`. Add a matrix case.
 ### Nits (no action required now)
 Invite code is 40 bits (10 hex chars): rely on L3 rate limiting + expiry. `organization` DELETE grant is
 harmless (policy PA only).
+
+## L1 round 2 (ea1b7d3..9c2bb3a): 1 FIX
+
+Matrix 276 passed. Original FIX 2 closed (forged parent consent rejected). Original direct attacks of FIX 1
+(forged guardian_link, direct `active` membership insert) now rejected. But FIX 1 is still reachable:
+
+### FIX 3 — `invited` guard bypass via `left` (important)
+`guard_membership_update` only blocks an admin moving `invited -> non-left`. The admin can chain it:
+`insert membership(O1, <s3 of O2>, 'student', 'invited')` -> `update set status='left'` -> `update set status='active'`
+(`left -> active` is unrestricted). Result: `select full_name, dob_year from profile where user_id = <s3>` returns the
+O2 student's profile, and a verified `guardian_link` can then be inserted for that student (profile count = 1).
+Fix: an admin (non-PA, not the row's owner) may not move any row to `pending`/`active` unless the owner accepted it
+before. Simplest: `joined_at` is set (by a trigger, not client-writable) only when the owner accepts
+(`invited -> active`, or PA approval), and the admin may set `left -> active` only when `old.joined_at is not null`;
+admin may also not set `invited -> left -> ...` as a path (covered by the same rule). Add matrix cases for the
+chain `invited -> left -> active` and `invited -> left -> pending` (O1 admin vs O2 student).
