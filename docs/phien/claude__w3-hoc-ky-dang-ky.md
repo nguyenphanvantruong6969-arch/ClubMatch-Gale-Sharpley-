@@ -1,6 +1,6 @@
 # Branch handoff: claude/w3-hoc-ky-dang-ky
 
-Status: PLANNED 2026-12-10 (Opus). Not started. Base: `claude/w2-tai-khoan-truong` @ `f3b334a` (W2-L1 under FIX).
+Status: IN PROGRESS 2026-12-10 (lead running; coder + checker being created, L1 next). Planned by Opus. Base: `claude/w2-tai-khoan-truong` @ `f3b334a` (W2-L1 under FIX).
 
 ## Feature / goal
 W3 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (term/club/registration), §7.3, §7.4, §10: terms with a phase
@@ -68,6 +68,13 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 - Algorithm mode (RB-DA default vs FA-DAA layer) stays open (KIEN_TRUC §12 Q6): W3 stores medals and types
   always; the kiosk decides how to use them at allocation.
 
+## Sessions
+| Role | Session id | State |
+|---|---|---|
+| lead | session_01YVAytzZQxB6pf7KojBBW1T | running |
+| coder | (pending) | - |
+| checker | (pending) | - |
+
 ## Needs Truong
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
 
@@ -78,3 +85,4 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W2 @ f3b334a |
+| 2026-12-10 | Sonnet (lead) | Status + Sessions table, create coder/checker | L2 blocked until W2-L1 checker PASS |
