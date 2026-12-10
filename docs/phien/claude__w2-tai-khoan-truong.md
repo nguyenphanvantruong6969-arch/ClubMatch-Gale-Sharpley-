@@ -82,8 +82,8 @@ reachable from client bundles (grep the `.next` output); every Server Action ret
 | Role | Session id | Model | State |
 |---|---|---|---|
 | lead | session_01YVAyu2sYfgMTPwFJp5qnEX | sonnet | running |
-| coder | (pending) | sonnet | - |
-| checker | (pending) | sonnet | - |
+| coder | session_01YVAyu4CyzQg26JxwnfKPSb | sonnet | started |
+| checker | session_01YVAyu3RsrBhCTDQBz98gAM | sonnet | started |
 
 ## Needs Truong
 - [ ] Create Supabase `clubmatch-test` (+ later `clubmatch-prod`), Google OAuth client, Brevo account, Turnstile keys
