@@ -704,7 +704,10 @@
       "gioi_han_cau_sai": "The limit per question is between 5 and 3600 seconds.",
       "diem_dat_sai": "The pass mark is a whole number from 0 to 10.",
       "cua_so_sai": "Enter a valid opening and closing time, with closing after opening.",
-      "nguong_nhanh_sai": "The too-fast threshold is 0 to 600 seconds, or empty."
+      "nguong_nhanh_sai": "The too-fast threshold is 0 to 600 seconds, or empty.",
+      "media_khong_hop_le": "The file cannot be used: wrong type, wrong path or not in storage.",
+      "media_qua_lon": "The file is larger than 30 MB.",
+      "media_qua_dai": "The video is longer than 30 seconds."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -955,6 +958,104 @@
       "dauBai": "This score decides your order of consideration for the club.",
       "dienSo": "The student types a number.",
       "nopMedia": "The student films a video or takes a photo on the phone."
+    }
+  },
+  "lamBai": {
+    "ds": {
+      "title": "Entry challenges",
+      "lede": "The Selective clubs you chose have their own short challenge. The score decides your order of consideration for the club.",
+      "chuaCo": "You have not chosen a Selective club with a challenge yet. Go to registration, choose a club, then come back here.",
+      "vao": "Take it",
+      "xem": "View",
+      "daNop": "Submitted",
+      "chuaLam": "Not started",
+      "dangLam": "In progress",
+      "dongLuc": "Closes at {gio}",
+      "veDangKy": "Back to registration"
+    },
+    "trang": {
+      "chuaMoDangKy": "The challenge is only open while the term is in the registration stage.",
+      "khongCo": "The challenge was not found, or you have not chosen this club."
+    },
+    "gioiThieu": {
+      "title": "Entry challenge",
+      "quyetDinh": "This score decides your order of consideration for the club.",
+      "quiz": "The challenge has multiple choice and numeric questions, one at a time.",
+      "media": "You film a video under 30 seconds or take a photo right on your phone.",
+      "thoiGian": "You have {phut} minutes.",
+      "moiCau": "Each question has at most {giay} seconds.",
+      "motLan": "You can only do it once. Your answers are saved after every question.",
+      "matMang": "If you lose connection, reopen this page and continue. The clock keeps running while you are offline.",
+      "buoiDau": "The first club session has a similar quick check.",
+      "batDau": "Start the challenge",
+      "chuaMo": "It is not the time to take this challenge, or you have already finished."
+    },
+    "lam": {
+      "dangTai": "Loading",
+      "conLai": "About {phut} minutes left",
+      "conDuoi1": "Less than 1 minute left",
+      "hetGio": "Time is up",
+      "han": "due {gio}",
+      "matMang": "Connection lost. Your work is saved up to the previous question. Keep this page open and you will continue when the connection is back.",
+      "thuLai": "Try again",
+      "cauSo": "Question {so} of {tong}",
+      "nhacNhanh": "You answered very fast – read the question carefully.",
+      "hetGioCau": "The previous question ran past {giay} seconds, so it counts as blank.",
+      "chonDapAn": "Choose one answer",
+      "dapSo": "Answer",
+      "dapSoHint": "Enter a number. A comma or a dot both work.",
+      "conCau": "{giay} seconds left on this question",
+      "sapHetGioCau": "This question is about to time out",
+      "moiCau": "Each question has at most {giay} seconds.",
+      "dangLuu": "Saving",
+      "luuTiep": "Save and go to the next question",
+      "luuCuoi": "Save the last question",
+      "dangNop": "Submitting"
+    },
+    "xacNhan": {
+      "title": "You have answered every question",
+      "body": "Press submit to finish. You cannot change answers after submitting.",
+      "nop": "Submit"
+    },
+    "daNop": {
+      "title": "You have submitted",
+      "hetGio": "Time ran out",
+      "body": "Your work has been recorded. The score will be used to consider you for the club.",
+      "lamLaiTitle": "You may retake once",
+      "lamLaiBody": "You answered many questions very fast, so you may retake the challenge once before the deadline. If you do not retake, your first score is kept.",
+      "lamLai": "Retake"
+    },
+    "media": {
+      "chon": "Film a video or take a photo",
+      "hint": "Video up to 30 seconds, file up to 30 MB. The phone camera opens.",
+      "dangTai": "Uploading",
+      "xong": "Uploaded: {ten}. Press save to send."
+    },
+    "loi": {
+      "khong_ket_noi": "Cannot connect. Keep this page open and try again.",
+      "khong_dang_nhap": "Your session ended. Sign in again and reopen the challenge to continue.",
+      "khong_du_quyen": "You cannot take this challenge. Check that you chose this club.",
+      "chua_mo_thu_thach": "The challenge is only open while the term is in the registration stage.",
+      "khong_co_thu_thach": "The challenge was not found.",
+      "ngoai_thoi_gian": "The challenge is not open right now.",
+      "da_lam_thu_thach": "You have already taken this challenge.",
+      "ngan_hang_thieu": "The challenge is not ready. Tell the teacher in charge of the club.",
+      "het_gio": "Time is up.",
+      "het_gio_cau": "This question ran out of time so it counts as blank.",
+      "da_nop": "Already submitted.",
+      "sai_thu_tu": "Your attempt was just updated. Continue with the question shown.",
+      "da_tra_loi": "This question was already answered.",
+      "dap_an_khong_hop_le": "That answer is not valid.",
+      "cau_khong_thuoc_bai": "This question is not part of your attempt.",
+      "qua_han_nop": "The submission deadline has passed.",
+      "media_khong_hop_le": "That file cannot be used. Choose another video or photo.",
+      "media_qua_lon": "The file is larger than 30 MB. Film a shorter clip or choose a smaller file.",
+      "media_qua_dai": "The video is longer than 30 seconds. Film a shorter one.",
+      "tai_len_loi": "Upload failed. Try again.",
+      "du_lieu_sai": "That request is not valid.",
+      "tep_khong_hop_le": "That request is not valid.",
+      "chua_cau_hinh": "The server is not ready. Try again later.",
+      "loi_chung": "Something went wrong. Try again."
     }
   }
 }

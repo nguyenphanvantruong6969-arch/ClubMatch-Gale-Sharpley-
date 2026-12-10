@@ -1,13 +1,21 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
+import { privateMetadata } from "@/lib/seo";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { docCauHoi, docThuThach, laNguoiQuanLy } from "@/lib/thu_thach/du_lieu";
 import { mulberry32, rutBoXemThu, type CauHoi } from "@/lib/thu_thach/ngan_hang";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/t/[org]");
+}
 
 /**
  * Xem thử như học sinh: một bộ câu rút đúng cơ cấu, đã xáo. KHÔNG tạo lượt làm (không ghi dòng nào), KHÔNG đọc đáp án
@@ -18,6 +26,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, club } = await params;
   setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);

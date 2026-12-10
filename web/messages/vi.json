@@ -704,7 +704,10 @@
       "gioi_han_cau_sai": "Giới hạn mỗi câu từ 5 đến 3600 giây.",
       "diem_dat_sai": "Điểm đạt là số nguyên từ 0 đến 10.",
       "cua_so_sai": "Nhập giờ mở và giờ đóng hợp lệ, giờ đóng sau giờ mở.",
-      "nguong_nhanh_sai": "Ngưỡng trả lời nhanh từ 0 đến 600 giây, hoặc để trống."
+      "nguong_nhanh_sai": "Ngưỡng trả lời nhanh từ 0 đến 600 giây, hoặc để trống.",
+      "media_khong_hop_le": "Tệp chưa dùng được: sai loại, sai đường dẫn hoặc chưa có trong kho.",
+      "media_qua_lon": "Tệp lớn hơn 30 MB.",
+      "media_qua_dai": "Video dài hơn 30 giây."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -955,6 +958,104 @@
       "dauBai": "Điểm bài này quyết định thứ tự xét của em vào câu lạc bộ.",
       "dienSo": "Học sinh nhập một con số.",
       "nopMedia": "Học sinh quay video hoặc chụp ảnh ngay trên điện thoại."
+    }
+  },
+  "lamBai": {
+    "ds": {
+      "title": "Thử thách đầu vào",
+      "lede": "Các câu lạc bộ Tuyển chọn em đã chọn có bài thử riêng. Điểm bài thử quyết định thứ tự xét của em vào câu lạc bộ.",
+      "chuaCo": "Em chưa chọn câu lạc bộ Tuyển chọn nào có thử thách. Vào đăng ký, chọn câu lạc bộ rồi quay lại đây.",
+      "vao": "Làm bài",
+      "xem": "Xem",
+      "daNop": "Đã nộp",
+      "chuaLam": "Chưa làm",
+      "dangLam": "Đang làm dở",
+      "dongLuc": "Đóng lúc {gio}",
+      "veDangKy": "Về đăng ký"
+    },
+    "trang": {
+      "chuaMoDangKy": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
+      "khongCo": "Không tìm thấy thử thách, hoặc em chưa chọn câu lạc bộ này."
+    },
+    "gioiThieu": {
+      "title": "Thử thách đầu vào",
+      "quyetDinh": "Điểm bài này quyết định thứ tự xét của em vào câu lạc bộ.",
+      "quiz": "Bài gồm câu trắc nghiệm và câu điền số, mỗi lần hiện một câu.",
+      "media": "Em quay video dưới 30 giây hoặc chụp ảnh ngay trên điện thoại.",
+      "thoiGian": "Em có {phut} phút để làm bài.",
+      "moiCau": "Mỗi câu tối đa {giay} giây.",
+      "motLan": "Em chỉ làm một lần. Hệ thống lưu sau mỗi câu.",
+      "matMang": "Nếu mất mạng, mở lại trang này để làm tiếp. Đồng hồ vẫn chạy trong lúc mất mạng.",
+      "buoiDau": "Buổi sinh hoạt đầu có phần thử nhanh tương tự.",
+      "batDau": "Bắt đầu làm bài",
+      "chuaMo": "Hiện chưa trong thời gian làm bài, hoặc em đã làm xong."
+    },
+    "lam": {
+      "dangTai": "Đang tải bài",
+      "conLai": "Còn khoảng {phut} phút",
+      "conDuoi1": "Còn dưới 1 phút",
+      "hetGio": "Hết giờ",
+      "han": "hạn nộp {gio}",
+      "matMang": "Mất kết nối. Bài đã lưu đến câu trước. Giữ nguyên trang này, có mạng lại em sẽ làm tiếp.",
+      "thuLai": "Thử lại",
+      "cauSo": "Câu {so} trên {tong}",
+      "nhacNhanh": "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi.",
+      "hetGioCau": "Câu trước đã quá {giay} giây nên được tính là bỏ trống.",
+      "chonDapAn": "Chọn một đáp án",
+      "dapSo": "Đáp số",
+      "dapSoHint": "Nhập một con số. Dùng dấu phẩy hoặc dấu chấm đều được.",
+      "conCau": "Còn {giay} giây cho câu này",
+      "sapHetGioCau": "Câu này sắp hết giờ",
+      "moiCau": "Mỗi câu tối đa {giay} giây.",
+      "dangLuu": "Đang lưu",
+      "luuTiep": "Lưu và sang câu tiếp",
+      "luuCuoi": "Lưu câu cuối",
+      "dangNop": "Đang nộp"
+    },
+    "xacNhan": {
+      "title": "Em đã trả lời hết các câu",
+      "body": "Bấm nộp bài để hoàn tất. Nộp rồi em không sửa được.",
+      "nop": "Nộp bài"
+    },
+    "daNop": {
+      "title": "Em đã nộp bài",
+      "hetGio": "Đã hết giờ làm bài",
+      "body": "Bài của em đã được ghi nhận. Điểm sẽ được dùng để xét em vào câu lạc bộ.",
+      "lamLaiTitle": "Em được làm lại một lần",
+      "lamLaiBody": "Em trả lời nhanh ở nhiều câu nên được làm lại một lần trước hạn. Nếu em không làm lại, hệ thống giữ điểm lần đầu.",
+      "lamLai": "Làm lại"
+    },
+    "media": {
+      "chon": "Quay video hoặc chụp ảnh",
+      "hint": "Video tối đa 30 giây, tệp tối đa 30 MB. Máy ảnh trên điện thoại sẽ mở ra.",
+      "dangTai": "Đang tải lên",
+      "xong": "Đã tải lên: {ten}. Bấm lưu để gửi."
+    },
+    "loi": {
+      "khong_ket_noi": "Không kết nối được. Giữ nguyên trang này và thử lại.",
+      "khong_dang_nhap": "Phiên đăng nhập đã hết. Đăng nhập lại rồi mở lại bài, em sẽ làm tiếp.",
+      "khong_du_quyen": "Em không làm được thử thách này. Kiểm tra em đã chọn câu lạc bộ này chưa.",
+      "chua_mo_thu_thach": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
+      "khong_co_thu_thach": "Không tìm thấy thử thách.",
+      "ngoai_thoi_gian": "Hiện không nằm trong thời gian làm thử thách.",
+      "da_lam_thu_thach": "Em đã làm thử thách này rồi.",
+      "ngan_hang_thieu": "Thử thách chưa sẵn sàng. Báo với thầy cô phụ trách câu lạc bộ.",
+      "het_gio": "Đã hết giờ làm bài.",
+      "het_gio_cau": "Câu này đã quá giờ nên được tính là bỏ trống.",
+      "da_nop": "Bài đã nộp rồi.",
+      "sai_thu_tu": "Bài vừa được cập nhật. Em làm tiếp câu đang hiện.",
+      "da_tra_loi": "Câu này đã trả lời rồi.",
+      "dap_an_khong_hop_le": "Câu trả lời chưa hợp lệ.",
+      "cau_khong_thuoc_bai": "Câu này không thuộc bài của em.",
+      "qua_han_nop": "Đã quá hạn nộp bài.",
+      "media_khong_hop_le": "Tệp chưa dùng được. Chọn video hoặc ảnh khác.",
+      "media_qua_lon": "Tệp lớn hơn 30 MB. Quay ngắn hơn hoặc chọn tệp nhỏ hơn.",
+      "media_qua_dai": "Video dài hơn 30 giây. Quay lại ngắn hơn.",
+      "tai_len_loi": "Tải lên chưa được. Thử lại.",
+      "du_lieu_sai": "Yêu cầu chưa hợp lệ.",
+      "tep_khong_hop_le": "Yêu cầu chưa hợp lệ.",
+      "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
+      "loi_chung": "Có lỗi không mong muốn. Thử lại."
     }
   }
 }

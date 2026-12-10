@@ -34,15 +34,15 @@ Forms is no longer needed. Allocation itself stays in the kiosk (W5). No kiosk c
 - [x] Import/export of a question bank as JSON (backup, reuse next term).
 
 ### L3 — student taking (`/s/[org]/thu-thach/[id]`), mobile-first
-- [ ] Start screen: rules, "Điểm bài này quyết định thứ tự xét của em vào CLB." (FA §7.1), first-session notice if
+- [x] Start screen: rules, "Điểm bài này quyết định thứ tự xét của em vào CLB." (FA §7.1), first-session notice if
       flagged; one question per screen; timer shows server deadline (no countdown theatrics, DESIGN.md calm);
       saves after each answer; reconnect resumes; submit + confirmation.
-- [ ] Anti-rush: answer faster than the threshold (static admin value for the first term, else 10 % of the item's
+- [x] Anti-rush: answer faster than the threshold (static admin value for the first term, else 10 % of the item's
       median) shows "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi."; `fast_ratio > 0.3` → one retake offered (FA §7.2).
-- [ ] Flags only, never auto-disqualify: tab hidden (`visibilitychange` count), too-fast, reconnect gaps.
-- [ ] MEDIA: capture/upload on the phone (`<input type="file" accept="video/*,image/*" capture>`), size/duration
+- [x] Flags only, never auto-disqualify: tab hidden (`visibilitychange` count), too-fast, reconnect gaps.
+- [x] MEDIA: capture/upload on the phone (`<input type="file" accept="video/*,image/*" capture>`), size/duration
       checked server-side, private Storage bucket `challenge-media`, RLS by attempt owner + assigned graders.
-- [ ] Answer keys never reach the browser: test that the student bundle and every response body lack them.
+- [x] Answer keys never reach the browser: test that the student bundle and every response body lack them.
 
 ### L4 — grading, item analysis, scores into the Sổ nhập
 - [ ] Auto-grade MCQ/numeric on submit (server). MEDIA: two independent blind graders (names hidden), mean rounded
@@ -84,6 +84,8 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
 - [ ] Static "too fast" threshold for the first term (default proposed: 3 seconds per item).
 
 ## Current state
+- L3 coded (coder): student side `web/src/lib/lam_bai`, `components/lam_bai/LamBai.tsx`, `app/[locale]/s/[org]/thu-thach/**`, bridge `app/api/lam-bai/[hanhDong]`, SQL `20261211110000_w4_l3_lam_bai.sql` (server_now, `fast`, `bao_co`, MEDIA checks, bucket + storage policies). Walked at 360 px with Chromium against a fake PostgREST (scratch scripts, not committed). Not done: live Storage upload/grading (needs the Supabase TEST project).
+- For L4: attempts past deadline+30 s that were never submitted still have `submitted_at is null`; grading must treat them as submitted (use saved answers). `answer.auto_score` exists but nothing fills it yet. Student `luu_cau` never reveals correctness.
 - L2 coded (coder, awaiting checker): teacher authoring under `web/src/lib/thu_thach`, `components/thu_thach`, `app/[locale]/t/[org]/thu-thach`, export route `app/api/thu-thach`. Keys are read ONLY in `lib/thu_thach/dich_vu.ts` (service role) after `challenge_manage`; student code must never import `lib/thu_thach/{dich_vu,du_lieu,ngan_hang}` (`tests/thu_thach_khoa.test.ts` enforces). L3 can reuse the pure draw logic only by re-implementing it student-side from SQL output: students get questions from `bat_dau_thu_thach`/`lay_de_thi`, never from `ngan_hang.ts`. Open for L4: reconcile `challenge.pass_mark` with W3 `club.setup_answers.diem_san` and the PRECHECK->OPEN check that still reads `setup_answers`.
 - L1 coded (coder, awaiting checker): migration `20261211090000_w4_thu_thach.sql`, `tests/test_w4_rls.py` (156 cases), `web.yml` runs it.
 - Design notes for L2–L4: attempt questions advance strictly in `question_order`; a per-question timeout stores `answer.timed_out`

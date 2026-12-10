@@ -3,7 +3,10 @@ import CaiDatForm from "@/components/thu_thach/CaiDatForm";
 import CauHoiForm from "@/components/thu_thach/CauHoiForm";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
+import { privateMetadata } from "@/lib/seo";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
@@ -14,11 +17,17 @@ import { luuCaiDat, luuCauHoi, nhapNganHang, xoaCauHoi, xoaThuThachAction } from
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/t/[org]");
+}
+
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale, org, club } = await params;
   setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);

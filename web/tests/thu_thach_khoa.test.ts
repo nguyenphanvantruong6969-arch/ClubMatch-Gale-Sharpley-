@@ -49,6 +49,16 @@ describe("đáp án không có đường nào sang phía học sinh", () => {
     }
   });
 
+  it("phía làm bài (lib/lam_bai, components/lam_bai, api/lam-bai, trang /s/) không nhập gì từ lib/thu_thach (soạn đề, đáp án)", () => {
+    const phiaHocSinh = src.filter((x) => /^src\/(lib\/lam_bai|components\/lam_bai|app\/api\/lam-bai|app\/\[locale\]\/s)\//.test(rel(x)));
+    expect(phiaHocSinh.length).toBeGreaterThanOrEqual(8);
+    for (const p of phiaHocSinh) {
+      const khongChuThich = doc(p).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      expect(khongChuThich, rel(p)).not.toMatch(/from "[^"]*thu_thach\//);
+      expect(khongChuThich, rel(p)).not.toMatch(/thu-thach\/ngan-hang/);
+    }
+  });
+
   it(".env.example chỉ có tên biến, khóa service role không có giá trị", () => {
     const e = doc(join(goc, ".env.example"));
     expect(e).toMatch(/^SUPABASE_SERVICE_ROLE_KEY=$/m);

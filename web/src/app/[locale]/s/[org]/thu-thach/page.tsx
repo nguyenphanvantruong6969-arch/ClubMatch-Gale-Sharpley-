@@ -1,0 +1,58 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
+import { layPhien } from "@/lib/auth/phien";
+import { docOrg } from "@/lib/hoc_ky/du_lieu";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docDanhSachHs } from "@/lib/lam_bai/du_lieu";
+import { gioVn } from "@/lib/lam_bai/trang_thai";
+import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { privateMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/s/[org]");
+}
+
+/** Danh sách thử thách của học sinh: chỉ các CLB Tuyển chọn em đã liệt kê (RLS lọc ở cơ sở dữ liệu). */
+export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
+  const { locale, org } = await params;
+  setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/s/[org]", org);
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const t = await getTranslations({ locale, namespace: "lamBai" });
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const ds = await docDanhSachHs(p.rest);
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name}</p>
+        <h1>{t("ds.title")}</h1>
+        <p className="lede">{t("ds.lede")}</p>
+        <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t("ds.veDangKy")}</a>
+      </div>
+      {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(hh, ds.errors[0], (k) => h.has(k as never))} />}
+      {ds.ok && (ds.data ?? []).length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}
+      <ul className="portal-list">
+        {(ds.data ?? []).map(({ thuThach, clb, luot }) => (
+          <li key={thuThach.id} className="section">
+            <h2>{clb}</h2>
+            <p className="muted">
+              {luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")} · {t("ds.dongLuc", { gio: gioVn(thuThach.closes_at) })}
+            </p>
+            <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

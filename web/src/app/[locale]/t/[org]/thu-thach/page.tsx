@@ -1,7 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
+import { privateMetadata } from "@/lib/seo";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
@@ -9,11 +12,17 @@ import { docThuThachNhieuClb } from "@/lib/thu_thach/du_lieu";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/t/[org]");
+}
+
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);

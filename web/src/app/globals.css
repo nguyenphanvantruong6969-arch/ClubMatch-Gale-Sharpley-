@@ -401,6 +401,17 @@
   .progress-table th, .progress-table td { padding: var(--s-xs) var(--s-sm); text-align: start; border-block-end: 1px solid var(--border); vertical-align: middle; }
   .progress-table .seat-bar { width: 6rem; display: inline-block; margin-inline-end: var(--s-xs); vertical-align: middle; }
   @media (prefers-reduced-motion: no-preference) { .seat-fill { transition: width 200ms cubic-bezier(0.23, 1, 0.32, 1); } }
+  /* ---------- Student challenge (W4-L3) ---------- */
+  .lam-bai { display: grid; gap: var(--s-md); max-width: 40rem; padding-block-end: var(--s-xl); }
+  .lb-gio { color: var(--text-2); font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; }
+  .lb-tien-do { font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
+  .lb-cau { display: grid; gap: var(--s-md); }
+  .lb-stem { font-size: var(--fs-title); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .lb-lua-chon { display: grid; gap: var(--s-xs); border: 0; padding: 0; }
+  .lua-chon { display: flex; gap: var(--s-sm); align-items: center; min-height: var(--tap); padding: var(--s-xs) var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; }
+  .lua-chon:has(input:checked) { border-color: var(--action); background: var(--selected); }
+  .lua-chon input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--action); }
+  .lb-gio-cau { font-weight: 600; }
   /* ---------- Accounts (W2): sign-in ---------- */
   .auth { display: grid; gap: var(--s-lg); max-width: 26rem; }
   .auth-block { display: grid; gap: var(--s-md); }
