@@ -12,19 +12,19 @@ with the kiosk. Challenges/quiz = W4; allocation on the web = W5. No kiosk code 
 ## Plan (written by Opus; ticked by Sonnet). Size L: lead + coder + checker every lot.
 
 ### L1 — pure logic + Sổ nhập export through the kiosk's own code (no DB needed)
-- [ ] `web/src/lib/hoc_ky/giai_doan.ts`: phases SETUP → PRECHECK → OPEN → CLOSED → DEMAND_REVIEW → ALLOCATED →
+- [x] `web/src/lib/hoc_ky/giai_doan.ts`: phases SETUP → PRECHECK → OPEN → CLOSED → DEMAND_REVIEW → ALLOCATED →
       PUBLISHED → APPEAL → MONITORING → ARCHIVED; allowed transitions + guard list per transition (PRECHECK rules
       from `docs/ke_hoach/FA_DAA_VISION.md` §4.2). Pure, table-tested.
-- [ ] `huy_chuong.ts`: FA_DAA_VISION §6.1 exactly: 3 medals per day, default to the top-3 non-FREE clubs by rank,
+- [x] `huy_chuong.ts`: FA_DAA_VISION §6.1 exactly: 3 medals per day, default to the top-3 non-FREE clubs by rank,
       one per club, swap freely, re-derive on reorder only while `is_default`; enumerate the 6 placements.
       Invariant 2 exception (CLAUDE.md): defaults come from rank ONLY here; every placement reachable by the
       student (test mirrors `tests/test_fa_m3_huy_chuong_b.py`).
-- [ ] `loai_clb.ts`: FA_DAA_VISION §4.1 classification from the 5-question form; type locked from OPEN.
-- [ ] Export: web builds the kiosk's registration JSON (`dinhDang` 1, the format `dk2_so_nhap.ghi_tu_ban_mau`
+- [x] `loai_clb.ts`: FA_DAA_VISION §4.1 classification from the 5-question form; type locked from OPEN.
+- [x] Export: web builds the kiosk's registration JSON (`dinhDang` 1, the format `dk2_so_nhap.ghi_tu_ban_mau`
       reads) and a Python function `web/api/so_nhap/xuat.py` turns it into `SO_NHAP_CLB.xlsx` with
       `dang_ky_sang_xep.so_nhap_b64_tu_dk` (packaged by W0's `dong_goi_dong_co.py`; add the entry module there).
       ONE source of truth for the Sổ nhập format (`so_nhap.py` docstring); never write xlsx in TypeScript.
-- [ ] Parity test `tests/test_w3_xuat_so_nhap.py`: fixture JSON (2 days, FREE/LIMITED/SELECTIVE, medals moved by
+- [x] Parity test `tests/test_w3_xuat_so_nhap.py`: fixture JSON (2 days, FREE/LIMITED/SELECTIVE, medals moved by
       hand, scores) → web export → kiosk `import_so_nhap` → `run_pipeline(seed)` gives `match_results` IDENTICAL
       to the kiosk's own `dk_xuat_so_nhap` path on the same JSON (invariant 1 spirit, 3 seeds). Invariant 7: no
       CSV/Sổ nhập column change.
