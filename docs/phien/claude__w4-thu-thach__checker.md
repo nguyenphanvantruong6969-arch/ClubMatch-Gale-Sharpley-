@@ -147,3 +147,13 @@ Original FIX-1 (MEDIA blind): mostly resolved. Scratch probe on a MEDIA challeng
 `nhap_diem_csv(<term>, '[{"student_code":"S001","club":"SX","score":"5"},{"student_code":"S002","club":"SX","score":"5"}]', true)` -> `ok`, 2 rows committed; immediately afterwards g2 reads
 `attempt` (2 rows with `membership_id`), `answer` (2 clip paths) and `bang_diem_thu_thach` with `student_code`, `full_name`, `membership_id` for each, so every clip is mapped to a name. The same call is also a per-code oracle (`ma_hoc_sinh_khong_ton_tai` vs `ok`) and overwrites the real grading with unremovable `import` scores (graders cannot override `import`).
 Suggested fix: make `nhap_diem_csv` refuse MEDIA challenges for non-admin callers (staff may import only for QUIZ, admin for both), and/or compute `w4_cham_xong` from graded scores only (`source in ('manual','auto')` with both graders scored, or no `import` rows), plus a test: assigned grader imports CSV for a MEDIA club before grading, then asserts `attempt`/`answer`/`bang_diem_thu_thach` stay blind and the import is refused.
+
+## L4 FIX 3 re-check (dd16542..361b594): PASS
+
+Ran myself on a clean `git archive` of 361b594: RLS/W4 set (`test_w2_rls, test_w3_rls, test_w3_l4, test_w4_rls, test_w4_l3, test_w4_l4, test_w4_diem_so_nhap`) = 1025 passed; web `npm test` 395 passed, lint and tsc clean.
+Scratch probe (not committed) on a MEDIA challenge with two submitted, ungraded attempts (`set local role authenticated`):
+- Assigned grader g2 and non-grader teacher c1 calling `nhap_diem_csv` on the MEDIA club, with an existing code (S001) and a non-existing code (ZZZ999), both preview and commit: every response is the same `khong_du_quyen` row, `n_ok` 0, nothing written (`score` 0 rows), and afterwards `attempt` 0 rows and `bang_diem_thu_thach` identity still null/empty. The club/permission check now runs before the student lookup, so no existence oracle for MEDIA; g2 on a QUIZ club he does not manage is also `khong_du_quyen`.
+- `w4_cham_xong` now counts only non-`import` scores. After an ADMIN imports MEDIA scores, g2's view is still identity-blind (`student_code`/`membership_id` null) while the status/score columns show GRADED/5; no non-admin path writes `score` (select-only grant, `cham_bai` needs both graders, auto-0 only for attempts without a clip).
+- Admin a1 imports MEDIA scores fine (`ok`, committed, audit row); teacher c1 on his own QUIZ club imports as before (`replaces: true`; a non-existing code still reports `ma_hoc_sinh_khong_ton_tai`, acceptable because QUIZ is not blind).
+
+Nits (no FIX): after an admin imports every MEDIA score, non-admin staff stay blind for those attempts (identity opens only when real grades exist); that is the safe direction but say so in the UI help.
