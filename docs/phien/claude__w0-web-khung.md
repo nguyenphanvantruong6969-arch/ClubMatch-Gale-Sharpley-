@@ -15,6 +15,10 @@ Size M (protocol `docs/phien/W0_GIAO_THUC.md`). L1–L4 must-ship; L3's deployed
 ### L1 — `web/` skeleton + web CI
 - [ ] `web/`: Next.js (App Router) + TypeScript strict + Tailwind + `next-intl` (vi default, en). One page `/`
       showing product name placeholder + "đang xây dựng"; VI/EN switch. `npm` with committed `package-lock.json`.
+- [ ] Design system wired in: copy `docs/ke_hoach/web/tokens.css` to `web/app/tokens.css`, map tier-2 tokens
+      into Tailwind `@theme`; Be Vietnam Pro via `next/font` (400/500/600/700, latin + vietnamese subsets);
+      `<meta name="text-scale" content="scale">`. Rules: `DESIGN.md` + `PRODUCT.md` (repo root); visual
+      reference `docs/ke_hoach/web/BO_THIET_KE.html`. The placeholder page follows DESIGN.md (light, warm paper).
 - [ ] Scripts `lint`, `typecheck`, `test` (Vitest, one test of the i18n message files having the same keys).
 - [ ] `.github/workflows/web.yml`: on push/PR touching `web/**` or itself; Node LTS; `npm ci`, lint, typecheck,
       test, `next build`. Do NOT edit `tests.yml`.
