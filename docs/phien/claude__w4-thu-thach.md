@@ -1,6 +1,6 @@
 # Branch handoff: claude/w4-thu-thach
 
-Status: IN PROGRESS 2026-12-10 — L1 PASS (checker 596a5a3); L2 sent to coder.
+Status: IN PROGRESS 2026-12-10 — L1 PASS (checker 596a5a3); L2–L4 to be coded back to back (Truong 2026-12-10: checker after L4, not per lot).
 
 ## Feature / goal
 W4 (web) of `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §5 (challenge part), §7.5, §10: timed entry challenges for
