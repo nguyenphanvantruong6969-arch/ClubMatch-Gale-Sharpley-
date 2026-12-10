@@ -12,17 +12,17 @@ Forms is no longer needed. Allocation itself stays in the kiosk (W5). No kiosk c
 ## Plan (written by Opus; ticked by Sonnet). Size L: lead + coder + checker every lot.
 
 ### L1 — schema, RLS, server-side timing (security core)
-- [ ] Migration `<ts>_w4_thu_thach.sql` (timestamp after W3's): `challenge, question, question_key, attempt,
+- [x] Migration `<ts>_w4_thu_thach.sql` (timestamp after W3's): `challenge, question, question_key, attempt,
       answer, score, grader_assignment` per KIEN_TRUC §5, with: answer keys in `question_key` (NO policy for
       `authenticated`/`anon`: service role only); `question.difficulty` (easy/medium/hard) and `bank_group`;
       `attempt.question_order uuid[]`, `per_question_started_at jsonb`, `fast_ratio`, `retake_offered`, `flags`.
-- [ ] Functions (SECURITY DEFINER, pinned search_path): `bat_dau_thu_thach(challenge)` = only students who listed
+- [x] Functions (SECURITY DEFINER, pinned search_path): `bat_dau_thu_thach(challenge)` = only students who listed
       the club, inside the window, one attempt (or retake when `retake_offered`); draws the student's question set
       from the bank with the same difficulty mix (FA §7.3), shuffles questions and options, stores `deadline_at`
       server-side. `luu_cau(attempt, question, response)` = before deadline + per-question limit (default 60 s),
       stamps time; `nop_bai(attempt)` = rejects after deadline + 30 s grace. Clock pauses are NOT trusted from the
       client: the server only records reconnect gaps as `flags`.
-- [ ] RLS matrix (extend W2/W3): student sees only own attempts and only questions of an attempt in progress (no
+- [x] RLS matrix (extend W2/W3): student sees only own attempts and only questions of an attempt in progress (no
       key, no other bank items); teacher sees own clubs' challenges and attempts, never `question_key` via the
       browser (grading reads keys inside server functions); cross-org denied; parent sees nothing of challenges.
 
@@ -84,7 +84,13 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
 - [ ] Static "too fast" threshold for the first term (default proposed: 3 seconds per item).
 
 ## Current state
-- Plan + protocol written. Nothing coded.
+- L1 coded (coder, awaiting checker): migration `20261211090000_w4_thu_thach.sql`, `tests/test_w4_rls.py` (156 cases), `web.yml` runs it.
+- Design notes for L2–L4: attempt questions advance strictly in `question_order`; a per-question timeout stores `answer.timed_out`
+  and returns `het_gio_cau`. Keys are written only by `soan_cau_hoi`; L2's teacher UI must read keys via a SERVER route (service role,
+  checking the session user manages the club), never from the browser. `answer` is readable by managers only; students read their own
+  responses via `lay_de_thi`. Attempts never submitted after deadline+30 s stay `submitted_at is null`: L4 must grade them from saved
+  answers (add a service-role finaliser). `challenge.fast_threshold_ms` default 3000 (null = 10 % of median, needs >= 5 samples).
+  New error codes still need web i18n text (list in CHANGELOG).
 
 ## Session log (append only)
 | Date | Model | What was done | Notes |
