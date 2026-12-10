@@ -4,12 +4,12 @@ import { use } from "react";
 import ProposalLines from "@/components/ProposalLines";
 import ResultBlock from "@/components/ResultBlock";
 import { Link } from "@/i18n/navigation";
-import type { AppPathname } from "@/i18n/routes";
+import type { StaticPathname } from "@/i18n/routes";
 import { pageMetadata } from "@/lib/seo";
 
 const POINTS = ["p1", "p2", "p3"] as const;
 const STEPS = ["s1", "s2", "s3", "s4"] as const;
-const JUDGE: ReadonlyArray<readonly ["r1" | "r2" | "r3", AppPathname]> = [
+const JUDGE: ReadonlyArray<readonly ["r1" | "r2" | "r3", StaticPathname]> = [
   ["r1", "/research"],
   ["r2", "/demo"],
   ["r3", "/faq"],

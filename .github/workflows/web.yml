@@ -32,7 +32,19 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npx next build
+      - name: Build (sentinel secrets, to prove they never reach the browser)
+        run: npx next build
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
+          TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sentinel-anon-key
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      - name: No secret in client bundles
+        run: node scripts/check-bundle-secrets.mjs
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
+          TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
 
   rls:
     name: RLS matrix (Postgres 16)

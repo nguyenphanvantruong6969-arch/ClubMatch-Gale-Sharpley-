@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-10 — W2-L2 (web): Supabase client, đăng nhập (Google + mã email 6 số + Turnstile), cổng theo vai trò
+
+- Thư viện mới (đã duyệt cùng lựa chọn Supabase): `@supabase/supabase-js`, `@supabase/ssr`, `server-only`. Đã gộp nhánh W1 (`[locale]`, next-intl) trước khi làm.
+- `web/src/lib/supabase/`: `server.ts` (theo từng yêu cầu, cookie phiên, RLS áp dụng), `browser.ts`, `admin.ts` (service role, `import "server-only"`, tệp DUY NHẤT đọc `SUPABASE_SERVICE_ROLE_KEY`), `proxy.ts` (làm mới phiên bằng `getClaims`, chép cookie + header chống cache). `src/proxy.ts` chạy next-intl rồi làm mới phiên.
+- `web/src/lib/auth/`: `result.ts` (hợp đồng `{ok, data, errors:[{code, params}]}`), `safe-next.ts` (chỉ nhận đường dẫn cùng gốc; chặn `//`, `\`, mã hóa `%2f`, ký tự điều khiển, scheme), `turnstile.ts` (xác minh phía máy chủ, đóng khi thiếu khóa/lỗi), `flows.ts` (logic có thể tiêm phụ thuộc để test), `portal.ts` (vai trò mạnh nhất → `/a|/t|/s/[org]`, platform admin → `/super`), `session.ts`, `guard.ts`.
+- Trang/đường: `/dang-nhap` (`/en/sign-in`: nút Google chính, email + mã 6 số một ô `autocomplete="one-time-code"`, Turnstile, lỗi qua `errors.auth.*`), `/dang-xuat` (POST bằng Server Action, không phải GET), `/api/auth/callback` (PKCE, `next` qua `safeNextPath`), trang rỗng `/s|t|a/[org]` và `/super` (có kiểm quyền, `noindex`, không vào sitemap). Đa ngôn ngữ vi/en, thông báo lỗi trong `messages/*.json` (`errors.auth.*`).
+- `.env.example` (chỉ tên biến + khóa THỬ công khai của Cloudflare), `.gitignore` chặn `.env.local`. `scripts/check-bundle-secrets.mjs` + bước CI: build với giá trị mồi, rồi quét `.next/static` không thấy tên hay giá trị bí mật.
+- Tests (vitest, tổng 8 tệp / 41 ca, mới 20 ca trong `web/tests/auth/`): open-redirect 23 kiểu tấn công, Turnstile (đóng khi lỗi), luồng OTP/Google với Supabase giả + hợp đồng + mọi mã lỗi có thông báo, `portalFor`, ranh giới máy chủ/trình duyệt (không client component nào nhập module server-only, không `NEXT_PUBLIC_*SECRET`). Đã chạy thật: build, `next start`, 4 cổng chuyển hướng về đăng nhập khi chưa đăng nhập, ảnh chụp 360 px không cuộn ngang. CHƯA kiểm với Supabase thật (cần `clubmatch-test`, mục Needs Truong).
+
 ## 2026-12-10 — W2-L1 FIX 2 (web): sửa lỗi vòng `invited → left → active` (checker vòng 2)
 
 - Migration: `guard_membership_update` viết lại thành bảng chuyển trạng thái: chính người đó chỉ `invited→active` hoặc `→left`; admin chỉ `pending→active|left`, `active|invited→left`, `left→pending|active` CHỈ khi `old.joined_at` không null; không đặt lại `invited`, không hạ `active→pending`. `joined_at`/`left_at` do trigger đặt (không ghi được từ API, kể cả khi thêm); thêm trigger `guard_membership_insert`.

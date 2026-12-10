@@ -313,4 +313,19 @@
   .placeholder-box { padding: var(--s-md); border: 1px dashed var(--text-3); border-radius: var(--r-md); color: var(--text-2); background: var(--surface-2); }
   .plain-list { padding-inline-start: 1.25rem; display: grid; gap: var(--s-sm); max-width: var(--measure); }
   .refs { padding-inline-start: 1.5rem; display: grid; gap: var(--s-sm); max-width: var(--measure); color: var(--text-2); }
+
+  /* ---------- Accounts (W2): sign-in ---------- */
+  .auth { display: grid; gap: var(--s-lg); max-width: 26rem; }
+  .auth-block { display: grid; gap: var(--s-md); }
+  .btn-block { width: 100%; }
+  .auth-or { display: flex; align-items: center; gap: var(--s-sm); color: var(--text-3); font-size: var(--fs-label); }
+  .auth-or::before, .auth-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border); }
+  .field { display: grid; gap: var(--s-2xs); }
+  .field label { font-weight: 600; }
+  .field input { min-height: var(--tap); padding-inline: var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-size: max(1rem, 1em); }
+  .field input:user-invalid { border-color: var(--danger); }
+  .field input[autocomplete="one-time-code"] { letter-spacing: 0.3em; font-variant-numeric: tabular-nums lining-nums; }
+  .hint { color: var(--text-3); font-size: var(--fs-label); }
+  .field-error { color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
+  .field-error::before { content: "! "; font-weight: 700; }
 }

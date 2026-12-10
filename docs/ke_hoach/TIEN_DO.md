@@ -4,6 +4,7 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 
 | Mã | Trạng thái (chưa / đang / xong / chặn) | Ngày | Tệp đã sửa | Test mới | Ghi chú |
 |---|---|---|---|---|---|
+| W2-L2 (web) (Supabase client, đăng nhập Google + OTP + Turnstile, cổng theo vai trò) | xong phần mã (chờ checker L2; đăng nhập thật chờ Supabase `clubmatch-test`) | 2026-12-10 | web/src/lib/supabase/**, web/src/lib/auth/**, web/src/app/[locale]/{sign-in,sign-out,s,t,a,super}/**, web/src/app/api/auth/callback/route.ts, web/src/proxy.ts, web/messages/*.json, web/scripts/check-bundle-secrets.mjs, .github/workflows/web.yml | web/tests/auth/*.test.ts (20 ca mới) | lint, typecheck, vitest 41, next build xanh cục bộ |
 | W2-L1 (web) (lược đồ định danh + RLS + ma trận test) | xong (chờ checker L1) | 2026-12-10 | web/supabase/migrations/20261210120000_w2_dinh_danh.sql, web/supabase/tests/stub_supabase.sql, .github/workflows/web.yml, CHANGELOG.md | tests/test_w2_rls.py (258 ca) | RLS bật 10/10 bảng; chạy lại migration an toàn; kiem_nhanh 7/7; đăng nhập/đổi mã/tạo trường qua hàm ở L3 |
 
 | W1-L1 (web) (bộ thiết kế, khung trang, định tuyến vi/en) | xong (chờ CI) | 2026-12-10 | web/src/**, web/messages/*.json, web/tests/routes.test.ts, CHANGELOG.md | web/tests/routes.test.ts (5 ca) | lint, typecheck, test, next build xanh; kiem_nhanh 7/7 |

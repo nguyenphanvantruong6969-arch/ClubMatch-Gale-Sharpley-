@@ -1,0 +1,52 @@
+import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/config";
+import { currentUser } from "@/lib/auth/session";
+import { privateMetadata } from "@/lib/seo";
+import SignInForm from "@/components/SignInForm";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/sign-in");
+}
+
+export default async function Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ auth_error?: string }>;
+}) {
+  const { locale } = await params;
+  const { auth_error } = await searchParams;
+  setRequestLocale(locale);
+
+  const user = await currentUser();
+  const portal = user?.portal;
+  if (portal) {
+    redirect({ href: "org" in portal ? { pathname: portal.route, params: { org: portal.org } } : portal.route, locale });
+  }
+  return <Body locale={locale as Locale} signedInEmail={user?.email ?? null} failed={auth_error === "1"} />;
+}
+
+function Body({ locale, signedInEmail, failed }: { locale: Locale; signedInEmail: string | null; failed: boolean }) {
+  const t = useTranslations("auth");
+  const next = getPathname({ href: "/sign-in", locale }); // after sign-in this page sends the user to their portal
+  return (
+    <div className="wrap page auth-page">
+      <div className="page-head">
+        <h1>{t("title")}</h1>
+        <p className="lede">{t("lede")}</p>
+      </div>
+      {signedInEmail ? (
+        <p className="note" role="status">
+          {t("noSchool", { email: signedInEmail })}
+        </p>
+      ) : (
+        <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
+      )}
+    </div>
+  );
+}
