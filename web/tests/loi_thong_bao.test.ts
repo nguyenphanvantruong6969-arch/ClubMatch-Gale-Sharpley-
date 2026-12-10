@@ -19,6 +19,16 @@ function maLoiTrongMa(): Set<string> {
     them(doc(f), /(?:\be\(|\bloi\(\d+, |code: )"([a-z_0-9]+)"/g);
     them(doc(f), /loi\(\d+,\s*"([a-z_0-9]+)"/g);
   }
+  for (const f of ["src/lib/thu_thach/ngan_hang.ts", "src/lib/thu_thach/form.ts"]) {
+    them(doc(f), /(?:\bloi|\bl)\("([a-z_0-9]+)"/g);
+    them(doc(f), /code: "([a-z_0-9]+)"/g);
+  }
+  for (const f of ["src/app/[locale]/t/[org]/thu-thach/actions.ts", "src/app/api/thu-thach/[club]/ngan-hang/route.ts"]) {
+    them(doc(f), /(?:\be\(|\bloi\(\d+, |code: )"([a-z_0-9]+)"/g);
+  }
+  for (const f of readdirSync(goc("supabase/migrations")).filter((x) => x.includes("_w4_"))) {
+    them(doc(`supabase/migrations/${f}`), /w4_loi\('([a-z_0-9]+)'/g);
+  }
   for (const f of readdirSync(goc("supabase/migrations")).filter((x) => x.includes("_w3_"))) {
     const s = doc(`supabase/migrations/${f}`);
     them(s, /'code',\s*'([a-z_0-9]+)'/g);
@@ -37,8 +47,9 @@ describe("mọi mã lỗi đều có câu chữ ở cả hai ngôn ngữ", () =>
   const ma = maLoiTrongMa();
   it("quét được đủ mã (chống quét rỗng)", () => {
     for (const k of ["chua_co_ngay", "ngay_thieu_suc_chua", "tuyen_chon_thieu_thu_thach", "khong_du_quyen", "ten_hoc_ky_da_co", "diem_san_sai",
-      "khong_dang_nhap", "chua_cau_hinh", "khong_xac_thuc_duoc", "dk_khong_xuat_duoc", "ma_khong_tim_thay"]) expect(ma.has(k), k).toBe(true);
-    expect(ma.size).toBeGreaterThan(30);
+      "khong_dang_nhap", "chua_cau_hinh", "khong_xac_thuc_duoc", "dk_khong_xuat_duoc", "ma_khong_tim_thay",
+      "het_gio_cau", "qua_han_nop", "ngan_hang_thieu", "cau_thieu_dap_an_dung", "tep_sai_loai", "co_cau_sai", "thu_thach_da_khoa"]) expect(ma.has(k), k).toBe(true);
+    expect(ma.size).toBeGreaterThan(60);
   });
   it.each([["vi", vi], ["en", en]] as const)("%s", (_ten, m) => {
     const loi = (m as { hocKy: { loi: Loi } }).hocKy.loi;

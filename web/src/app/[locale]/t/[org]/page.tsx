@@ -6,7 +6,7 @@ import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { loaiBiKhoa } from "@/lib/hoc_ky/loai_clb";
-import { docFlash, SLUG } from "@/lib/portal/dieu_huong";
+import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { luuPhieu } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +46,7 @@ export default async function Page({ params, searchParams }: {
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("giaoVien.title")}</h1>
         <p className="lede">{t("giaoVien.lede")}</p>
+        <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach`)}>{t("giaoVien.thuThachLink")}</a>
       </div>
       {flash && "ok" in flash
         ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />

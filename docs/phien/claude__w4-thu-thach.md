@@ -27,11 +27,11 @@ Forms is no longer needed. Allocation itself stays in the kiosk (W5). No kiosk c
       browser (grading reads keys inside server functions); cross-org denied; parent sees nothing of challenges.
 
 ### L2 — teacher authoring (`/t/[org]/thu-thach`)
-- [ ] Builder: kinds QUIZ (MCQ + numeric answer, FA §7.1: 10–15 items, 8–12 min) and MEDIA (video ≤ 30 s or photo);
+- [x] Builder: kinds QUIZ (MCQ + numeric answer, FA §7.1: 10–15 items, 8–12 min) and MEDIA (video ≤ 30 s or photo);
       bank by difficulty, target mix (e.g. 4/4/2), pass mark 0–10, window, per-question limit, `first_session_check`
       flag; authoring tips from FA §7.3 ("hỏi cách hiểu, không hỏi ghi nhớ"); preview as a student (no attempt row).
-- [ ] Validation: bank large enough for the mix; numeric answers with tolerance; MCQ exactly one key.
-- [ ] Import/export of a question bank as JSON (backup, reuse next term).
+- [x] Validation: bank large enough for the mix; numeric answers with tolerance; MCQ exactly one key.
+- [x] Import/export of a question bank as JSON (backup, reuse next term).
 
 ### L3 — student taking (`/s/[org]/thu-thach/[id]`), mobile-first
 - [ ] Start screen: rules, "Điểm bài này quyết định thứ tự xét của em vào CLB." (FA §7.1), first-session notice if
@@ -84,6 +84,7 @@ RLS matrix incl. W4 green (no key leak, one attempt, deadline enforced server-si
 - [ ] Static "too fast" threshold for the first term (default proposed: 3 seconds per item).
 
 ## Current state
+- L2 coded (coder, awaiting checker): teacher authoring under `web/src/lib/thu_thach`, `components/thu_thach`, `app/[locale]/t/[org]/thu-thach`, export route `app/api/thu-thach`. Keys are read ONLY in `lib/thu_thach/dich_vu.ts` (service role) after `challenge_manage`; student code must never import `lib/thu_thach/{dich_vu,du_lieu,ngan_hang}` (`tests/thu_thach_khoa.test.ts` enforces). L3 can reuse the pure draw logic only by re-implementing it student-side from SQL output: students get questions from `bat_dau_thu_thach`/`lay_de_thi`, never from `ngan_hang.ts`. Open for L4: reconcile `challenge.pass_mark` with W3 `club.setup_answers.diem_san` and the PRECHECK->OPEN check that still reads `setup_answers`.
 - L1 coded (coder, awaiting checker): migration `20261211090000_w4_thu_thach.sql`, `tests/test_w4_rls.py` (156 cases), `web.yml` runs it.
 - Design notes for L2–L4: attempt questions advance strictly in `question_order`; a per-question timeout stores `answer.timed_out`
   and returns `het_gio_cau`. Keys are written only by `soan_cau_hoi`; L2's teacher UI must read keys via a SERVER route (service role,

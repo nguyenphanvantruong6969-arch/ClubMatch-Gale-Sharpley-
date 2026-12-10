@@ -1,0 +1,63 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { layPhien } from "@/lib/auth/phien";
+import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
+import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
+import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { docThuThachNhieuClb } from "@/lib/thu_thach/du_lieu";
+
+export const dynamic = "force-dynamic";
+
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org } = await params;
+  setRequestLocale(locale);
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const t = await getTranslations({ locale, namespace: "thuThach" });
+  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const gan = await p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`);
+  const ids = (gan.data ?? []).map((g) => g.club_id);
+  const clbs = ids.length
+    ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&type=eq.SELECTIVE&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`)
+    : { ok: true as const, data: [] as Clb[], errors: [] };
+  const termIds = [...new Set((clbs.data ?? []).map((c) => c.term_id))];
+  const hk = termIds.length ? await p.rest.select<HocKy>("term", `id=in.(${termIds.join(",")})&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from`) : { ok: true as const, data: [] as HocKy[], errors: [] };
+  const hocKy = new Map((hk.data ?? []).map((x) => [x.id, x]));
+  const dsClb = (clbs.data ?? []).filter((c) => hocKy.has(c.term_id));
+  const tc = await docThuThachNhieuClb(p.rest, dsClb.map((c) => c.id));
+  const coThuThach = new Map((tc.data ?? []).map((x) => [x.club_id, x]));
+  const flash = docFlash(await searchParams);
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name}</p>
+        <h1>{t("ds.title")}</h1>
+        <p className="lede">{t("ds.lede")}</p>
+      </div>
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never))} />}
+      {!clbs.ok && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, clbs.errors[0], (k) => h.has(k as never))} />}
+      {dsClb.length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}
+      <ul className="portal-list">
+        {dsClb.map((c) => {
+          const x = coThuThach.get(c.id);
+          return (
+            <li key={c.id} className="section">
+              <h2>{c.name}</h2>
+              <p className="muted">{hocKy.get(c.term_id)!.name} · {x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}</p>
+              <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t("ds.soan") : t("ds.tao")}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

@@ -12,7 +12,7 @@ export function hrefCong(locale: string, duong: string): string {
 
 export type Flash = { ok: string; params: Record<string, string | number> } | { loi: Loi } | null;
 
-const OK_HOP_LE = new Set(["ketQuaTao", "ketQuaSaoChep", "ketQuaChuyen", "ketQuaLuu"]);
+const OK_HOP_LE = new Set(["ketQuaTao", "ketQuaSaoChep", "ketQuaChuyen", "ketQuaLuu", "thuThachDaLuu", "cauDaLuu", "cauDaXoa", "daNhap", "thuThachDaXoa"]);
 
 function thamSo(p: unknown): Record<string, string | number> {
   const ra: Record<string, string | number> = {};

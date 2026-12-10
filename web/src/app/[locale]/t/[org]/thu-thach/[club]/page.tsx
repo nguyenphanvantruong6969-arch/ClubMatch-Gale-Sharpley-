@@ -1,0 +1,177 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import CaiDatForm from "@/components/thu_thach/CaiDatForm";
+import CauHoiForm from "@/components/thu_thach/CauHoiForm";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { layPhien } from "@/lib/auth/phien";
+import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
+import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
+import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy, suaDuoc } from "@/lib/thu_thach/du_lieu";
+import { docDapAn, restDichVu } from "@/lib/thu_thach/dich_vu";
+import { DO_KHO, kiemTraNganHang, type CauHoi } from "@/lib/thu_thach/ngan_hang";
+import { luuCaiDat, luuCauHoi, nhapNganHang, xoaCauHoi, xoaThuThachAction } from "../actions";
+
+export const dynamic = "force-dynamic";
+
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org, club } = await params;
+  setRequestLocale(locale);
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const t = await getTranslations({ locale, namespace: "thuThach" });
+  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const c = await p.rest.select<Clb>("club", `id=eq.${club}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&limit=1`);
+  const clb = c.data?.[0];
+  const hk = clb ? await p.rest.select<HocKy>("term", `id=eq.${clb.term_id}&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&limit=1`) : null;
+  const hocKy = hk?.data?.[0];
+  if (!clb || !hocKy || clb.type !== "SELECTIVE") return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+
+  const flash = docFlash(await searchParams);
+  const co = { clubId: clb.id, locale, org };
+  const diemSan = typeof (clb.setup_answers as { diem_san?: unknown }).diem_san === "number" ? ((clb.setup_answers as { diem_san: number }).diem_san) : undefined;
+  const tc = await docThuThach(p.rest, clb.id);
+  const baoLoi = (flash && "loi" in flash) ? moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never)) : !tc.ok ? moTaLoiThuThach(hh, tt, tc.errors[0], (k) => h.has(k as never)) : null;
+  const thongBao = (
+    <>
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
+      {baoLoi && <ThongBao loai="err" tieuDe={baoLoi} />}
+    </>
+  );
+  const dau = (
+    <div className="page-head">
+      <p className="eyebrow">{o.data.name} · {hocKy.name}</p>
+      <h1>{t("soan.title", { clb: clb.name })}</h1>
+      <p className="lede">{t("soan.lede")}</p>
+      <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach`)}>{t("soan.veDanhSach")}</a>
+    </div>
+  );
+
+  // Chưa có thử thách: chỉ có biểu mẫu tạo.
+  if (!tc.data) {
+    const khoaGd = hocKy.phase !== "SETUP" && hocKy.phase !== "PRECHECK" && hocKy.phase !== "OPEN";
+    return (
+      <div className="wrap page portal">
+        {dau}
+        {thongBao}
+        {!clb.approved && <ThongBao loai="info" tieuDe={t("soan.chuaDuyet")} />}
+        {khoaGd ? <ThongBao loai="info" tieuDe={t("soan.khoaGiaiDoan")} /> : <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={null} khoa={false} diemDatGoiY={diemSan} />}
+      </div>
+    );
+  }
+
+  const thuThach = tc.data;
+  const quanLy = await laNguoiQuanLy(p.rest, thuThach.id);
+  if (!quanLy) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const choSua = await suaDuoc(p.rest, thuThach.id);
+  const khoa = !choSua;
+  const cauTho = await docCauHoi(p.rest, thuThach.id);
+  const svc = restDichVu();
+  const dap = svc && cauTho.ok ? await docDapAn(svc, (cauTho.data ?? []).map((x) => x.id!).filter(Boolean)) : null;
+  const cau: CauHoi[] = ganDapAn(cauTho.data ?? [], dap?.ok && dap.data ? dap.data : new Map());
+  // Khi chưa đọc được đáp án (thiếu khóa dịch vụ), tình trạng ngân hàng chỉ đếm câu, không phạt thiếu đáp án.
+  const choDem: CauHoi[] = dap?.ok ? cau : cau.map((x) => ({ ...x, key: x.kind === "mcq" ? { choice: 0 } : x.kind === "numeric" ? { value: 0, tolerance: 0 } : null }));
+  const tinhTrang = kiemTraNganHang(thuThach.kind, choDem, thuThach.mix);
+  const theoDoKho = (d: (typeof DO_KHO)[number]) => cau.filter((x) => x.difficulty === d && x.kind !== "upload");
+  const nhomCau = thuThach.kind === "QUIZ" ? DO_KHO.map((d) => ({ d, ds: theoDoKho(d) })) : [{ d: null, ds: cau }];
+  const loiMuc = tinhTrang.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)));
+
+  return (
+    <div className="wrap page portal">
+      {dau}
+      {thongBao}
+      {khoa && <ThongBao loai="info" tieuDe={t("soan.daKhoa")} />}
+      {!svc && <ThongBao loai="info" tieuDe={t("soan.thieuKhoaDichVu")} />}
+
+      <section className="section" aria-labelledby="s-cai-dat">
+        <h2 id="s-cai-dat">{t("soan.caiDat")}</h2>
+        <p className="muted">{t(`loaiThuThach.${thuThach.kind}`)}</p>
+        <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={thuThach} khoa={khoa} />
+      </section>
+
+      <section className="section" aria-labelledby="s-tinh-trang">
+        <h2 id="s-tinh-trang">{t("soan.tinhTrang")}</h2>
+        {thuThach.kind === "QUIZ" && (
+          <ul>
+            {DO_KHO.map((d) => (
+              <li key={d}>{t("soan.dem", { do_kho: t(`doKho.${d}`), co: tinhTrang.moiDoKho[d].co, can: tinhTrang.moiDoKho[d].can })}</li>
+            ))}
+          </ul>
+        )}
+        {loiMuc.length === 0 ? <ThongBao loai="ok" tieuDe={t("soan.nganHangDu")} /> : <ThongBao loai="err" tieuDe={t("soan.nganHangChuaDu")} muc={loiMuc} />}
+        <div className="row-actions">
+          <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t("soan.xemThu")}</a>
+          <a className="btn btn-secondary" href={`/api/thu-thach/${clb.id}/ngan-hang`} download>{t("soan.xuat")}</a>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="s-meo">
+        <h2 id="s-meo">{t("meo.title")}</h2>
+        <ul>
+          {["hoiCachHieu", "mucDo", "bienThe", "ngan"].map((k) => <li key={k}>{t(`meo.${k}`)}</li>)}
+        </ul>
+      </section>
+
+      <section className="section" aria-labelledby="s-cau-hoi">
+        <h2 id="s-cau-hoi">{t("soan.nganHang", { n: cau.length })}</h2>
+        {nhomCau.map(({ d, ds }) => (
+          <div key={d ?? "media"}>
+            {d && <h3>{t(`doKho.${d}`)} ({ds.length})</h3>}
+            {ds.map((x, i) => (
+              <details key={x.id} className="cau">
+                <summary>{`${i + 1}. ${x.stem.slice(0, 80)}`}</summary>
+                <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} cau={x} khoa={khoa} hau={x.id!} />
+                {!khoa && (
+                  <form action={xoaCauHoi}>
+                    <input type="hidden" name="clubId" value={clb.id} />
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="org" value={org} />
+                    <input type="hidden" name="challengeId" value={thuThach.id} />
+                    <input type="hidden" name="id" value={x.id} />
+                    <button className="btn btn-line btn-sm" type="submit">{t("soan.xoaCau")}</button>
+                  </form>
+                )}
+              </details>
+            ))}
+          </div>
+        ))}
+        {!khoa && (
+          <details className="cau" open={cau.length === 0}>
+            <summary>{t("soan.themCau")}</summary>
+            <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} khoa={false} hau="moi" />
+          </details>
+        )}
+      </section>
+
+      {!khoa && (
+        <section className="section" aria-labelledby="s-nhap">
+          <h2 id="s-nhap">{t("soan.nhap")}</h2>
+          <p className="muted">{t("soan.nhapHint")}</p>
+          <form action={nhapNganHang} className="form-grid" encType="multipart/form-data">
+            <input type="hidden" name="clubId" value={clb.id} />
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="org" value={org} />
+            <div className="field">
+              <label htmlFor="tep">{t("soan.tep")}</label>
+              <input id="tep" name="tep" type="file" accept="application/json,.json" required />
+            </div>
+            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("soan.nhapNut")}</button></div>
+          </form>
+          <form action={xoaThuThachAction}>
+            <input type="hidden" name="clubId" value={clb.id} />
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="org" value={org} />
+            <button className="btn btn-line btn-sm" type="submit">{t("soan.xoaThuThach")}</button>
+          </form>
+        </section>
+      )}
+    </div>
+  );
+}
