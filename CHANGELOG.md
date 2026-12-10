@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-10 — W2-L1 FIX 1 (web): sửa 2 lỗi checker — đọc hồ sơ xuyên trường, giả mạo đồng ý của phụ huynh
+
+- Migration: admin chỉ được thêm `membership` ở trạng thái `invited` (người được mời tự chấp nhận `invited→active`; admin không kích hoạt hộ); `is_admin_of_member` chỉ tính dòng `pending|active`; `guardian_link` chỉ tạo/xác nhận khi con LÀ học sinh `active` của `org_id` (hàm mới `admin_has_student`); mọi nhánh phụ huynh (`is_member`, `is_guardian_of`, hàm mới `is_guardian_of_any`) đòi con còn là học sinh active (con rời trường → phụ huynh mất quyền). `consent`: `tos/privacy` không có `subject_user_id`; `parent` chỉ khi là phụ huynh đã xác minh của con.
+- Tests: `tests/test_w2_rls.py` 258 → 276 ca (tấn công xuyên trường của admin O1 lên học sinh O2 bằng `guardian_link` giả và bằng `membership` giả; chấp nhận lời mời; con rời trường; đồng ý phụ huynh). `kiem_nhanh` 7/7.
+
 ## 2026-12-10 — W2-L1 (web): lược đồ định danh + Row-Level Security + ma trận test RLS (mục W2 (web), không đụng kiosk)
 
 - `web/supabase/migrations/20261210120000_w2_dinh_danh.sql` (mới, chạy lại nhiều lần an toàn): 10 bảng `profile, organization, membership, guardian_link, invite, consent, audit_log, notification, email_quota, platform_admin` đúng KIEN_TRUC_WEB §5. Dữ liệu tối thiểu (chỉ `dob_year`). RLS BẬT cả 10 bảng, mặc định từ chối; mọi policy `to authenticated` (anon không đọc/ghi được gì); quyền cấp bảng thu hồi rồi cấp lại đúng mức (`notification` chỉ cột `read_at`).

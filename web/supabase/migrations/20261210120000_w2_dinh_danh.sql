@@ -16,12 +16,13 @@
 --   organization  select: thanh vien (invited/pending/active) | phu huynh da xac minh | PA
 --                 insert/delete: chi PA. update: admin (khong doi slug/status/kind/data_consent_signed_at) | PA
 --   membership    select: chinh minh | admin | phu huynh da xac minh cua con | PA
---                 insert: admin | PA. update: admin | PA | chinh minh chi de chuyen sang 'left'.
+--                 insert: admin (chi status='invited') | PA. update: admin | PA | chinh minh (chap nhan loi moi, hoac roi 'left').
+--                 Admin khong kich hoat duoc dong 'invited' (nguoi duoc moi tu chap nhan); is_admin_of_member chi tinh dong pending|active.
 --                 Khong ai (ke ca admin) tu doi role/status cua chinh minh tru PA. delete: chi PA.
---   guardian_link select: phu huynh | hoc sinh | admin | PA. insert: admin | PA.
+--   guardian_link select: phu huynh | hoc sinh | admin | PA. insert: admin cua org co hoc sinh active do | PA.
 --                 update: admin | PA | hoc sinh (chi dat verified_at). delete: phu huynh | hoc sinh | admin | PA.
 --   invite        select/insert/update/delete: admin | PA (khong co vai school_admin).
---   consent       select: chinh minh | admin | PA. insert: chinh minh. update/delete: khong ai.
+--   consent       select: chinh minh | admin | PA. insert: chinh minh (tos/privacy khong co subject; parent chi khi la phu huynh da xac minh). update/delete: khong ai.
 --   audit_log     select: admin | PA. Khong ai ghi truc tiep; chi trigger ghi. Chong sua/xoa/cat (ke ca service role).
 --   notification  select/delete: chinh minh. update: chi cot read_at cua chinh minh. insert: khong (service role).
 --   email_quota   select: PA. Ghi: chi service role.
@@ -165,6 +166,8 @@ as $$
     where m.org_id = org and m.user_id = auth.uid() and m.status <> 'left'
   ) or exists (
     select 1 from public.guardian_link g
+    join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
+                              and sm.role = 'student' and sm.status = 'active'
     where g.org_id = org and g.parent_user_id = auth.uid() and g.verified_at is not null
   )
 $$;
@@ -175,8 +178,35 @@ language sql stable security definer set search_path = ''
 as $$
   select exists (
     select 1 from public.guardian_link g
+    join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
+                              and sm.role = 'student' and sm.status = 'active'
     where g.parent_user_id = auth.uid() and g.student_user_id = student
       and g.org_id = org and g.verified_at is not null
+  )
+$$;
+
+-- Phu huynh da xac minh cua `student` o BAT KY truong nao (con phai dang la hoc sinh active o truong do).
+create or replace function public.is_guardian_of_any(student uuid) returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.guardian_link g
+    join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
+                              and sm.role = 'student' and sm.status = 'active'
+    where g.parent_user_id = auth.uid() and g.student_user_id = student and g.verified_at is not null
+  )
+$$;
+
+-- Nguoi dang dang nhap la school_admin (active) cua `org` VA `student` dang la hoc sinh active cua `org`?
+-- Chi tra loi cho admin cua chinh org do (khong thanh oracle cho truong khac).
+create or replace function public.admin_has_student(org uuid, student uuid) returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.membership a
+    join public.membership sm on sm.org_id = a.org_id
+    where a.org_id = org and a.user_id = auth.uid() and a.status = 'active' and a.role = 'school_admin'
+      and sm.user_id = student and sm.role = 'student' and sm.status = 'active'
   )
 $$;
 
@@ -187,7 +217,7 @@ as $$
   select exists (
     select 1 from public.membership t
     join public.membership a on a.org_id = t.org_id
-    where t.user_id = target
+    where t.user_id = target and t.status in ('pending', 'active')   -- 'invited' do admin tu dat: khong mo quyen doc
       and a.user_id = auth.uid() and a.status = 'active' and a.role = 'school_admin'
   )
 $$;
@@ -219,11 +249,17 @@ begin
        or new.user_id is distinct from old.user_id then
       raise exception 'membership: id, org_id and user_id are immutable' using errcode = '42501';
     end if;
+    if old.user_id is distinct from auth.uid() and old.status = 'invited'
+       and new.status is distinct from old.status and new.status <> 'left' then
+      -- Admin khong the kich hoat ho "da moi": nguoi duoc moi phai tu chap nhan (chong gan nguoi la vao truong).
+      raise exception 'membership: an invited member must accept the invitation themself' using errcode = '42501';
+    end if;
     if old.user_id = auth.uid() then
       -- Khong ai tu nang quyen / tu duyet minh; chi duoc tu roi (active/pending/invited -> left).
       if new.role is distinct from old.role or new.student_code is distinct from old.student_code
          or new.class_name is distinct from old.class_name or new.joined_at is distinct from old.joined_at
-         or (new.status is distinct from old.status and new.status <> 'left')
+         or (new.status is distinct from old.status and new.status <> 'left'
+             and not (old.status = 'invited' and new.status = 'active'))
          or (new.status = 'left' and old.status = 'left' and new.left_at is distinct from old.left_at) then
         raise exception 'membership: a member may not change their own role or status (except leaving)'
           using errcode = '42501';
@@ -348,12 +384,14 @@ grant select on public.email_quota to authenticated;
 
 -- Ham: bo quyen mac dinh cua PUBLIC; chi authenticated (va service role) goi duoc ham ho tro.
 revoke all on function public.is_platform_admin(), public.has_role(uuid, text[]), public.is_member(uuid),
-  public.is_guardian_of(uuid, uuid), public.is_admin_of_member(uuid),
+  public.is_guardian_of(uuid, uuid), public.is_guardian_of_any(uuid), public.admin_has_student(uuid, uuid),
+  public.is_admin_of_member(uuid),
   public.guard_organization_update(), public.guard_membership_update(),
   public.guard_guardian_link_update(), public.guard_invite_update(),
   public.audit_log_append_only(), public.audit_row_change() from public, anon, authenticated;
 grant execute on function public.is_platform_admin(), public.has_role(uuid, text[]), public.is_member(uuid),
-  public.is_guardian_of(uuid, uuid), public.is_admin_of_member(uuid) to authenticated, service_role;
+  public.is_guardian_of(uuid, uuid), public.is_guardian_of_any(uuid), public.admin_has_student(uuid, uuid),
+  public.is_admin_of_member(uuid) to authenticated, service_role;
 
 -- ------------------------------------------------------------------ RLS
 
@@ -372,9 +410,7 @@ alter table public.platform_admin enable row level security;
 drop policy if exists profile_select on public.profile;
 create policy profile_select on public.profile for select to authenticated
   using (user_id = auth.uid() or public.is_admin_of_member(user_id) or public.is_platform_admin()
-         or exists (select 1 from public.guardian_link g
-                    where g.parent_user_id = auth.uid() and g.student_user_id = profile.user_id
-                      and g.verified_at is not null));
+         or public.is_guardian_of_any(user_id));
 drop policy if exists profile_insert on public.profile;
 create policy profile_insert on public.profile for insert to authenticated
   with check (user_id = auth.uid());
@@ -404,7 +440,8 @@ create policy membership_select on public.membership for select to authenticated
          or public.is_guardian_of(user_id, org_id) or public.is_platform_admin());
 drop policy if exists membership_insert on public.membership;
 create policy membership_insert on public.membership for insert to authenticated
-  with check (public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
+  with check ((public.has_role(org_id, array['school_admin']) and status = 'invited')
+              or public.is_platform_admin());
 drop policy if exists membership_update on public.membership;
 create policy membership_update on public.membership for update to authenticated
   using (user_id = auth.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
@@ -420,11 +457,12 @@ create policy guardian_link_select on public.guardian_link for select to authent
          or public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
 drop policy if exists guardian_link_insert on public.guardian_link;
 create policy guardian_link_insert on public.guardian_link for insert to authenticated
-  with check (public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
+  with check (public.admin_has_student(org_id, student_user_id) or public.is_platform_admin());
 drop policy if exists guardian_link_update on public.guardian_link;
 create policy guardian_link_update on public.guardian_link for update to authenticated
   using (student_user_id = auth.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
-  with check (student_user_id = auth.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
+  with check (student_user_id = auth.uid() or public.admin_has_student(org_id, student_user_id)
+              or public.is_platform_admin());
 drop policy if exists guardian_link_delete on public.guardian_link;
 create policy guardian_link_delete on public.guardian_link for delete to authenticated
   using (parent_user_id = auth.uid() or student_user_id = auth.uid()
@@ -455,7 +493,10 @@ create policy consent_select on public.consent for select to authenticated
 drop policy if exists consent_insert on public.consent;
 create policy consent_insert on public.consent for insert to authenticated
   with check (user_id = auth.uid()
-              and (org_id is null or public.is_member(org_id)));
+              and (org_id is null or public.is_member(org_id))
+              and ((kind in ('tos', 'privacy') and subject_user_id is null)
+                   or (kind = 'parent' and org_id is not null and subject_user_id is not null
+                       and public.is_guardian_of(subject_user_id, org_id))));
 
 -- audit_log: chi doc; ghi qua trigger
 drop policy if exists audit_log_select on public.audit_log;
