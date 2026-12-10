@@ -40,10 +40,10 @@ with the kiosk. Challenges/quiz = W4; allocation on the web = W5. No kiosk code 
       demand, never another student's ranking; cross-org denied; parent read-only of child.
 
 ### L3 — admin + teacher screens
-- [ ] `/a/[org]/hoc-ky`: create term (or copy previous: clubs, staff, reserve groups), session days, phase bar
+- [x] `/a/[org]/hoc-ky`: create term (or copy previous: clubs, staff, reserve groups), session days, phase bar
       with the next action and the guard failures listed in words (PRECHECK screen), Sổ nhập export button.
-- [ ] Clubs: list, approve SELECTIVE, assign staff, reserve groups (old members / board) by CSV of student codes.
-- [ ] `/t/[org]`: teacher setup form (5 questions, plain Vietnamese, auto type shown with the reason), own clubs.
+- [x] Clubs: list, approve SELECTIVE, assign staff, reserve groups (old members / board) by CSV of student codes.
+- [x] `/t/[org]`: teacher setup form (5 questions, plain Vietnamese, auto type shown with the reason), own clubs.
 
 ### L4 — student registration + progress dashboard
 - [ ] `/s/[org]`: per day: club tiles (DESIGN.md: initial or photo, one line, type chip, Seat Counter polled every
@@ -72,19 +72,48 @@ green; `web.yml` + `tests.yml` green; checker PASS every lot; one manual pass on
 | Role | Session id | State |
 |---|---|---|
 | lead | session_01YVAytzZQxB6pf7KojBBW1T | running |
-| coder | session_01YVAytzdDuNZyBzuFmSGeyV | L1 done cc2249d |
-| checker | session_01YVAytyUbD63dDh1SNqZqj7 | reviewing L1 |
+| coder | session_01YVAytzdDuNZyBzuFmSGeyV | retired at context limit after L3 (handoff eb6772d) |
+| coder 2 | session_01YVAyu1DYtrjmqU47KVLJFw | created 2026-12-10, takes L4 / FIX L3 |
+| checker | session_01YVAytyUbD63dDh1SNqZqj7 | reviewing L3 (L1, L2 PASS) |
 
 ## Needs Truong
 - [ ] Q6: which mode the first real term uses (affects only the kiosk run, not W3 code).
 - [ ] FA_DAA_VISION §4.3 says students do NOT see demand while registering; the W3 plan (L4 Seat Counter) shows it. L2 follows the plan (members see `club_demand` counts from OPEN). To hide it: one line in `club_demand_visible`. Truong decides.
+- [ ] L3: Sổ nhập has no challenge scores until W4 (no score table), so the kiosk drops SELECTIVE choices without a score. Enter those scores in the kiosk, or do W4 first. Default: leave as is.
+- [ ] L3: sign-in does not exist yet (W2-L2). Portal pages read the access token from cookie `sb-access-token` (`web/src/lib/auth/phien.ts::layToken`); W2-L2 must change only that function and set the cookie `SameSite=Lax`. Env names in `web/.env.example`: SUPABASE_URL, SUPABASE_ANON_KEY (also needed by the Python function `api/so_nhap/xuat.py`).
 - [ ] L2 added columns beyond KIEN_TRUC §5: `club.max_groups`, `term.phase_changed_at`, `term.allocation_done_at` (needed for FREE capacity and the 5-day/48-hour/3-day guards). SELECTIVE "valid challenge" reads `club.setup_answers` until W4 adds `challenge`.
 
 ## Current state
-- Plan + protocol written. Nothing coded.
+- L1, L2 done and checker PASS (L2 web CI incl. `rls` green on 9dba22e). L3 pushed at `ce61cfb` (coder done, awaiting checker L3). L4 not started.
+- Coder role (session_01YVAytzdDuNZyBzuFmSGeyV) is at its context limit: a NEW coder session continues from here; lead and checker are separate sessions.
+- L3 built: SQL `kiem_tra_chuyen` (dry run) + `chuyen_giai_doan` (shared body) + `sao_chep_hoc_ky` + term date lock from CLOSED; `xuat.py` auth gate
+  (rpc `term_admin` with the caller's own token, fail-closed); pages `/a/[org]/hoc-ky`, `/a/[org]/hoc-ky/[term]`, `/t/[org]`; `GET /api/hoc-ky/[term]/so-nhap`;
+  fetch-based PostgREST client (no new libraries); messages `hocKy` (vi, en).
+- Known gaps: no sign-in yet (W2-L2; token read in `web/src/lib/auth/phien.ts::layToken` from cookie `sb-access-token`); never run against a live Supabase
+  (only a fake PostgREST); 360 px not measured; export has no challenge scores until W4.
+
+## Next steps
+1. Wait for the checker L3 verdict (`docs/phien/claude__w3-hoc-ky-dang-ky__checker.md`); on FIX do `FIX L3` (max 2 rounds).
+2. On `GO L4` (lead): merge origin W1/W2 branches one at a time (`--no-edit`, no rebase), keep both sides of CHANGELOG/TIEN_DO.
+3. L4 per Plan: `/s/[org]` student registration (tiles with Seat Counter polled every 15 s from `club_demand`, Ranking List with Lên/Xuống + live
+   region, medals via `huy_chuong.ts` reaching all 6 placements, draft autosave, review, submit; no Realtime in student bundle), admin progress dashboard
+   (submitted/draft/not started per class; Realtime for admin only), remind button, then CHANGELOG, TIEN_DO, registry W3 state, Vietnamese summary.
+4. Reuse: `lib/supabase/rest.ts`, `lib/auth/phien.ts`, `lib/portal/dieu_huong.ts` (flash in URL), `moTaLoi`; every new error code needs vi+en text
+   (`tests/loi_thong_bao.test.ts` scans TS, SQL and Python for codes). RLS for registration/preference/medal already exists (L2, 420-case matrix).
+5. Before every push: tests for the lot, `ruff`, `tsc`, `eslint`, `next build`, `kiem_nhanh.py --co-so origin/claude/w3-hoc-ky-dang-ky`, soat-ma report
+   `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L<n>.md` with mutation checks, CHANGELOG + TIEN_DO.
+
+## Files touched (W3 so far)
+- Pure logic: `web/src/lib/hoc_ky/{giai_doan,huy_chuong,loai_clb,xuat_so_nhap,du_lieu,loi}.ts`; `web/src/lib/{supabase/rest,auth/phien,portal/dieu_huong}.ts`.
+- SQL: `web/supabase/migrations/20261210130000_w3_hoc_ky.sql`, `20261210140000_w3_l3_giai_doan_sao_chep.sql`.
+- Python: `web/api/so_nhap/xuat.py`; `web/scripts/dong_goi_dong_co.py` (DIEM_VAO_THEM); `web/vercel.json`.
+- UI: `web/src/components/hoc_ky/*`, `web/src/app/[locale]/{a,t}/...`, `web/src/app/api/hoc-ky/[term]/so-nhap/route.ts`, `web/messages/*.json` (`hocKy`), CSS in `globals.css`.
+- Tests: `web/tests/*.test.ts` (117), `tests/test_w3_xuat_so_nhap.py`, `tests/test_w3_rls.py`, `tests/test_w3_xuat_auth.py`; `.github/workflows/web.yml` (rls job runs W3 file).
+- Reports: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L{1,2,3}.md`.
 
 ## Session log (append only)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-10 | Opus | Plan L1–L4, protocol | size L, base W2 @ f3b334a |
 | 2026-12-10 | Sonnet (lead) | Status + Sessions table, create coder/checker | L2 blocked until W2-L1 checker PASS |
+| 2026-12-10 | Sonnet (coder) | L1, L2, L3 built, soat-ma reports, pushed (head ce61cfb) | context limit reached; new coder session continues |

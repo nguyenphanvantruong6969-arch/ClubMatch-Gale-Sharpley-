@@ -1,0 +1,133 @@
+"use server";
+import { redirect } from "next/navigation";
+import { GIAI_DOAN, type GiaiDoan, type LoaiClb } from "@/lib/hoc_ky/giai_doan";
+import { chuyenGiaiDoan, docHocKy, saoChepHocKy, tachMaHocSinh } from "@/lib/hoc_ky/du_lieu";
+import { layPhien } from "@/lib/auth/phien";
+import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import type { Kq, Loi } from "@/lib/supabase/rest";
+
+type F = FormData;
+const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
+
+/** Mọi thao tác: kiểm đầu vào cơ bản, gọi Supabase bằng token của người dùng (RLS quyết quyền), rồi quay lại trang kèm thông báo. */
+async function chay(f: F, termTrang: boolean, lam: (p: { rest: import("@/lib/supabase/rest").Rest; uid: string }, termId: string, orgId: string) => Promise<Kq<unknown> | Loi>, ok: (d: unknown) => { ok: string; params?: object }) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const term = chuoi(f, "term");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || (termTrang && !UUID.test(term))) redirect("/");
+  const goc = hrefCong(locale, `/a/${org}/hoc-ky${termTrang ? `/${term}` : ""}`);
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await lam(p, term, chuoi(f, "orgId"));
+  if ("code" in r) redirect(urlVoiFlash(goc, { loi: r }));
+  redirect(r.ok ? urlVoiFlash(goc, ok(r.data)) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+const tenHopLe = (s: string, toiDa: number) => s.length >= 1 && s.length <= toiDa;
+const e = (code: string): Loi => ({ code, params: {} });
+
+export async function taoHocKy(f: F) {
+  await chay(f, false, async (p, _t, orgId) => {
+    const ten = chuoi(f, "ten");
+    if (!UUID.test(orgId) || !tenHopLe(ten, 200)) return e("ten_hoc_ky_sai");
+    return p.rest.insert("term", { org_id: orgId, name: ten });
+  }, () => ({ ok: "ketQuaTao" }));
+}
+
+export async function saoChepHocKyAction(f: F) {
+  await chay(f, false, async (p) => {
+    const nguon = chuoi(f, "nguon");
+    const ten = chuoi(f, "ten");
+    if (!UUID.test(nguon)) return e("khong_tim_thay");
+    if (!tenHopLe(ten, 200)) return e("ten_hoc_ky_sai");
+    return saoChepHocKy(p.rest, nguon, ten);
+  }, (d) => ({ ok: "ketQuaSaoChep", params: d as object }));
+}
+
+export async function chuyenGiaiDoanAction(f: F) {
+  await chay(f, true, async (p, term) => {
+    const den = chuoi(f, "den") as GiaiDoan;
+    if (!GIAI_DOAN.includes(den)) return e("chuyen_khong_hop_le");
+    return chuyenGiaiDoan(p.rest, term, den);
+  }, (d) => ({ ok: "ketQuaChuyen", params: { giaiDoan: (d as { phase: string }).phase } }));
+}
+
+export async function themBuoi(f: F) {
+  await chay(f, true, async (p, term) => {
+    const ten = chuoi(f, "ten");
+    const thu = Number(chuoi(f, "thu"));
+    if (!tenHopLe(ten, 64)) return e("ten_buoi_sai");
+    return p.rest.insert("session_day", { term_id: term, label: ten, ...(Number.isInteger(thu) && thu >= 1 && thu <= 7 ? { weekday: thu } : {}) });
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+export async function xoaBuoi(f: F) {
+  await chay(f, true, async (p, term) => {
+    const id = chuoi(f, "id");
+    return UUID.test(id) ? p.rest.delete("session_day", `id=eq.${id}&term_id=eq.${term}`) : e("khong_tim_thay");
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+export async function themClb(f: F) {
+  await chay(f, true, async (p, term) => {
+    const ten = chuoi(f, "ten");
+    const buoi = chuoi(f, "buoi");
+    const loai = chuoi(f, "loai") as LoaiClb;
+    const cho = Number(chuoi(f, "cho"));
+    if (!tenHopLe(ten, 200)) return e("ten_clb_sai");
+    if (!UUID.test(buoi) || !["FREE", "LIMITED", "SELECTIVE"].includes(loai)) return e("du_lieu_sai");
+    if (loai !== "FREE" && !(Number.isInteger(cho) && cho > 0)) return e("thieu_so_cho");
+    return p.rest.insert("club", { term_id: term, day_id: buoi, name: ten, type: loai, capacity: loai === "FREE" ? null : cho, created_by: p.uid });
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+/** Duyệt CLB Tuyển chọn: chỉ admin (trigger SQL kiểm lại) và chỉ trước khi mở đăng ký. */
+export async function duyetClb(f: F) {
+  await chay(f, true, async (p, term) => {
+    const id = chuoi(f, "id");
+    return UUID.test(id) ? p.rest.patch("club", `id=eq.${id}&term_id=eq.${term}`, { approved: true }) : e("khong_tim_thay");
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+export async function ganGiaoVien(f: F) {
+  await chay(f, true, async (p) => {
+    const clb = chuoi(f, "clb");
+    const gv = chuoi(f, "gv");
+    return UUID.test(clb) && UUID.test(gv) ? p.rest.insert("club_staff", { club_id: clb, user_id: gv }) : e("khong_tim_thay");
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+export async function goGiaoVien(f: F) {
+  await chay(f, true, async (p) => {
+    const clb = chuoi(f, "clb");
+    const gv = chuoi(f, "gv");
+    return UUID.test(clb) && UUID.test(gv) ? p.rest.delete("club_staff", `club_id=eq.${clb}&user_id=eq.${gv}`) : e("khong_tim_thay");
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+export async function taoNhomDuTru(f: F) {
+  await chay(f, true, async (p, term) => {
+    const ten = chuoi(f, "ten");
+    return tenHopLe(ten, 200) ? p.rest.insert("reserve_group", { term_id: term, name: ten }) : e("ten_nhom_sai");
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+/** Dán mã học sinh vào một nhóm dự trữ: mọi mã phải là học sinh đang học của trường, nếu không thì KHÔNG thêm mã nào. */
+export async function themVaoNhom(f: F) {
+  await chay(f, true, async (p, term, orgId) => {
+    const nhom = chuoi(f, "nhom");
+    if (!UUID.test(nhom) || !UUID.test(orgId)) return e("khong_tim_thay");
+    const { ma, sai, qua } = tachMaHocSinh(chuoi(f, "ma"));
+    if (sai.length) return { code: "ma_hoc_sinh_sai", params: { ma: sai.slice(0, 5).join(", ") } };
+    if (qua || ma.length === 0) return e("du_lieu_sai");
+    const hs = await p.rest.select<{ id: string; student_code: string }>(
+      "membership", `org_id=eq.${orgId}&role=eq.student&status=eq.active&student_code=in.(${ma.map((x) => encodeURIComponent(x)).join(",")})&select=id,student_code`);
+    if (!hs.ok) return hs;
+    const co = new Set((hs.data ?? []).map((h) => h.student_code));
+    const thieu = ma.filter((x) => !co.has(x));
+    if (thieu.length) return { code: "ma_khong_tim_thay", params: { ma: thieu.slice(0, 5).join(", ") } };
+    const gr = await docHocKy(p.rest, term);
+    if (!gr.ok || !gr.data) return e("khong_tim_thay");
+    return p.rest.insert("reserve_member", (hs.data ?? []).map((h) => ({ group_id: nhom, term_id: term, membership_id: h.id })));
+  }, () => ({ ok: "ketQuaLuu" }));
+}

@@ -34,6 +34,11 @@ export interface ClbNguCanh {
   thuThachHopLe: boolean;
 }
 
+/**
+ * Lưu ý khớp với SQL (`kiem_tra_chuyen`): ở web, `soHocSinhCoHoatDong` của MỌI ngày là TỔNG số học sinh đang học của trường
+ * (mỗi buổi em nào cũng phải có chỗ), nên bản SQL, bản TypeScript và câu chữ trên màn hình cùng một nghĩa.
+ * Cảnh báo `free_du_bao_vuot_phong` (từ kỳ 2) chưa có bản SQL vì chưa có dữ liệu nhu cầu kỳ trước.
+ */
 export interface NgayNguCanh {
   ngay: string;
   soHocSinhCoHoatDong: number;

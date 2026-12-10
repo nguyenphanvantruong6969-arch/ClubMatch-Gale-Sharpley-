@@ -1,0 +1,49 @@
+"use server";
+import { redirect } from "next/navigation";
+import { layPhien } from "@/lib/auth/phien";
+import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
+import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+
+const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
+const soTuForm = (f: FormData, k: string): number | null => {
+  const v = chuoi(f, k);
+  return v === "" ? null : Number(v);
+};
+
+/**
+ * Lưu phiếu thiết lập (5 câu hỏi). Loại CLB do `phanLoai` tính lại Ở MÁY CHỦ (không tin giá trị hiển thị ở trình duyệt);
+ * quyền sửa và khoá loại do RLS + trigger SQL quyết (loại khoá từ OPEN; SELECTIVE phải được admin duyệt, giáo viên không tự duyệt được).
+ */
+export async function luuPhieu(f: FormData) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const clubId = chuoi(f, "clubId");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/t/${org}`);
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  if (!UUID.test(clubId)) redirect(urlVoiFlash(goc, { loi: { code: "khong_tim_thay", params: {} } }));
+
+  const moNhom = chuoi(f, "moNhom") === "co";
+  const phieu: PhieuThietLap = {
+    lichSinhHoat: chuoi(f, "lich").slice(0, 200), moNhom, sucChuaToiDa: moNhom ? null : soTuForm(f, "cho"), lyDoGioiHan: chuoi(f, "lyDo").slice(0, 200),
+    sucChuaPhong: moNhom ? soTuForm(f, "phong") : null, soThanhVienToiThieu: Number(chuoi(f, "thanhVien")),
+    canKyNang: !moNhom && chuoi(f, "kyNang") === "co",
+    loaiThuThach: ["TRAC_NGHIEM", "VIDEO", "ANH"].includes(chuoi(f, "thuThach")) ? (chuoi(f, "thuThach") as LoaiThuThach) : undefined,
+    diemSan: soTuForm(f, "diemSan") ?? undefined,
+  };
+  const kq = phanLoai(phieu);
+  if (!kq.ok || !kq.loai) redirect(urlVoiFlash(goc, { loi: kq.loi[0] ?? { code: "du_lieu_sai", params: {} } }));
+
+  const r = await p.rest.patch("club", `id=eq.${clubId}`, {
+    type: kq.loai,
+    capacity: kq.chiTieu,
+    ...(kq.loai === "FREE" ? { room_capacity: phieu.sucChuaPhong, max_groups: null } : {}),
+    min_members: phieu.soThanhVienToiThieu,
+    setup_answers: {
+      lich_sinh_hoat: phieu.lichSinhHoat, mo_nhom: phieu.moNhom, ly_do_gioi_han: phieu.lyDoGioiHan, can_ky_nang: phieu.canKyNang,
+      loai_thu_thach: phieu.loaiThuThach ?? null, diem_san: kq.diemSan, so_thanh_vien_toi_thieu: phieu.soThanhVienToiThieu,
+    },
+  });
+  redirect(urlVoiFlash(goc, r.ok ? { ok: "ketQuaLuu", params: { loai: kq.loai } } : { loi: r.errors[0] }));
+}

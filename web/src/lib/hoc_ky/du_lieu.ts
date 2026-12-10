@@ -1,0 +1,180 @@
+/**
+ * Đọc/ghi dữ liệu học kỳ qua `Rest` (RLS quyết quyền) và các hàm THUẦN dựng dữ liệu hiển thị / xuất.
+ * Không có thao tác nào ở đây bỏ qua RLS; mọi chuyển giai đoạn đi qua hàm SQL `chuyen_giai_doan`.
+ */
+import type { GiaiDoan, LoaiClb } from "./giai_doan";
+import { GIAI_DOAN } from "./giai_doan";
+import type { Medal } from "./huy_chuong";
+import type { Kq, Loi, Rest } from "../supabase/rest";
+import type { DauVaoXuat, NguyenVongXuat } from "./xuat_so_nhap";
+
+export interface Org { id: string; name: string; slug: string; status: string }
+export interface HocKy { id: string; org_id: string; name: string; phase: GiaiDoan; opens_at: string | null; closes_at: string | null; copied_from: string | null }
+export interface Buoi { id: string; term_id: string; label: string; weekday: number | null }
+export interface Clb {
+  id: string; term_id: string; day_id: string; name: string; description: string; type: LoaiClb; capacity: number | null;
+  room_capacity: number | null; min_members: number | null; max_groups: number | null; approved: boolean; setup_answers: Record<string, unknown>;
+}
+export interface NhanSu { club_id: string; user_id: string }
+export interface NhomDuTru { id: string; term_id: string; name: string }
+export interface ThanhVienGv { user_id: string; name: string }
+
+const sach = (s: string) => encodeURIComponent(s);
+
+export async function docOrg(rest: Rest, slug: string): Promise<Kq<Org | null>> {
+  const r = await rest.select<Org>("organization", `slug=eq.${sach(slug)}&select=id,name,slug,status&limit=1`);
+  return r.ok ? { ok: true, data: r.data?.[0] ?? null, errors: [] } : { ok: false, data: null, errors: r.errors };
+}
+
+export const docDanhSachHocKy = (rest: Rest, orgId: string) =>
+  rest.select<HocKy>("term", `org_id=eq.${orgId}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&order=created_at.desc`);
+
+export async function docHocKy(rest: Rest, termId: string): Promise<Kq<HocKy | null>> {
+  const r = await rest.select<HocKy>("term", `id=eq.${sach(termId)}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&limit=1`);
+  return r.ok ? { ok: true, data: r.data?.[0] ?? null, errors: [] } : { ok: false, data: null, errors: r.errors };
+}
+
+export interface ChiTiet {
+  buoi: Buoi[]; clb: Clb[]; nhanSu: NhanSu[]; nhom: NhomDuTru[]; soThanhVienNhom: Record<string, number>;
+  giaoVien: ThanhVienGv[]; soHocSinhActive: number;
+}
+
+/** Mọi bảng của một học kỳ (admin). Lỗi bất kỳ -> trả lỗi đầu tiên. */
+export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> {
+  const q = `term_id=eq.${term.id}`;
+  const [buoi, clb, nhom, thanhVienNhom, hs, gv] = await Promise.all([
+    rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday&order=label`),
+    rest.select<Clb>("club", `${q}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`),
+    rest.select<NhomDuTru>("reserve_group", `${q}&select=id,term_id,name&order=name`),
+    rest.select<{ group_id: string }>("reserve_member", `${q}&select=group_id`),
+    rest.select<{ id: string }>("membership", `org_id=eq.${term.org_id}&role=eq.student&status=eq.active&select=id`),
+    rest.select<{ user_id: string }>("membership", `org_id=eq.${term.org_id}&role=eq.club_staff&status=eq.active&select=user_id`),
+  ]);
+  for (const r of [buoi, clb, nhom, thanhVienNhom, hs, gv]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
+  const ids = (clb.data ?? []).map((c) => c.id);
+  const staff = ids.length ? await rest.select<NhanSu>("club_staff", `club_id=in.(${ids.join(",")})&select=club_id,user_id`) : { ok: true as const, data: [] as NhanSu[], errors: [] as Loi[] };
+  if (!staff.ok) return { ok: false, data: null, errors: staff.errors };
+  const userIds = [...new Set([...(gv.data ?? []).map((g) => g.user_id)])];
+  const ten = userIds.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${userIds.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
+  const tenCua = new Map((ten.ok ? ten.data ?? [] : []).map((p) => [p.user_id, p.full_name]));
+  const dem: Record<string, number> = {};
+  for (const m of thanhVienNhom.data ?? []) dem[m.group_id] = (dem[m.group_id] ?? 0) + 1;
+  return {
+    ok: true, errors: [],
+    data: {
+      buoi: buoi.data ?? [], clb: clb.data ?? [], nhanSu: staff.data ?? [], nhom: nhom.data ?? [], soThanhVienNhom: dem,
+      giaoVien: userIds.map((u) => ({ user_id: u, name: tenCua.get(u) || u.slice(0, 8) })), soHocSinhActive: (hs.data ?? []).length,
+    },
+  };
+}
+
+// ------------------------------------------------------------------ chuyển giai đoạn
+export interface KetQuaKiemTra { phase: GiaiDoan; warnings: Loi[] }
+
+export const kiemTraChuyen = (rest: Rest, termId: string, den: GiaiDoan) =>
+  rest.rpc<KetQuaKiemTra>("kiem_tra_chuyen", { p_term: termId, p_to: den });
+export const chuyenGiaiDoan = (rest: Rest, termId: string, den: GiaiDoan) =>
+  rest.rpc<KetQuaKiemTra>("chuyen_giai_doan", { p_term: termId, p_to: den });
+export const saoChepHocKy = (rest: Rest, nguonId: string, ten: string) =>
+  rest.rpc<{ term_id: string; days: number; clubs: number; staff: number; reserve_groups: number }>("sao_chep_hoc_ky", { p_src: nguonId, p_name: ten });
+
+/** Các giai đoạn có thể đi tới từ `g` (bảng của `giai_doan.ts`, một nguồn sự thật), theo thứ tự hiển thị: tiến trước, lùi sau. */
+export function buocTiep(g: GiaiDoan): { tien: GiaiDoan | null; lui: GiaiDoan | null } {
+  const i = GIAI_DOAN.indexOf(g);
+  return { tien: i + 1 < GIAI_DOAN.length ? GIAI_DOAN[i + 1] : null, lui: g === "PRECHECK" ? "SETUP" : null };
+}
+
+// ------------------------------------------------------------------ mã học sinh dán vào (nhóm dự trữ)
+export const MA_HS = /^[A-Za-z0-9._-]{1,64}$/;
+export const TOI_DA_MA_DAN = 2000;
+
+/** Tách văn bản dán thành danh sách mã (dòng, dấu phẩy, chấm phẩy, tab), bỏ trống và trùng. Mã sai dạng đi vào `sai`. */
+export function tachMaHocSinh(vanBan: string): { ma: string[]; sai: string[]; qua: boolean } {
+  const tho = vanBan.split(/[\n\r,;\t]+/).map((x) => x.trim()).filter(Boolean);
+  const ma: string[] = [];
+  const sai: string[] = [];
+  const thay = new Set<string>();
+  for (const x of tho.slice(0, TOI_DA_MA_DAN)) {
+    if (!MA_HS.test(x)) { if (!sai.includes(x)) sai.push(x); continue; }
+    if (!thay.has(x)) { thay.add(x); ma.push(x); }
+  }
+  return { ma, sai, qua: tho.length > TOI_DA_MA_DAN };
+}
+
+// ------------------------------------------------------------------ xuất Sổ nhập
+interface HangHs { id: string; user_id: string; student_code: string | null; class_name: string | null }
+interface HangPhieu { id: string; membership_id: string }
+interface HangNv { registration_id: string; day_id: string; club_id: string; rank: number }
+interface HangHc { registration_id: string; club_id: string; medal: Medal; is_default: boolean }
+
+export interface NguonXuat {
+  buoi: Buoi[]; clb: Clb[]; hocSinh: HangHs[]; ten: Map<string, string>;
+  phieu: HangPhieu[]; nguyenVong: HangNv[]; huyChuong: HangHc[];
+  /** `${membership_id}:${club_id}` -> điểm thử thách (0–10). Chưa có bảng điểm ở W3: mặc định rỗng (W4 sẽ điền). */
+  diem?: Map<string, number>;
+}
+
+/** Ghép các hàng đọc được thành `DauVaoXuat` cho `dungBanMau`. Chỉ phiếu ĐÃ NỘP vào danh sách nguyện vọng. */
+export function ghepDauVaoXuat(n: NguonXuat): DauVaoXuat {
+  const ngayCua = new Map(n.clb.map((c) => [c.id, c.day_id]));
+  // Mã CLB trong Sổ nhập: CLB001... theo (buổi, tên), như kiosk tự sinh, thay vì uuid dài.
+  const thuTuBuoi = new Map(n.buoi.map((b) => [b.id, b.label]));
+  const maClb = new Map(
+    [...n.clb]
+      .sort((a, b) => (thuTuBuoi.get(a.day_id) ?? "").localeCompare(thuTuBuoi.get(b.day_id) ?? "") || a.name.localeCompare(b.name))
+      .map((c, i) => [c.id, `CLB${String(i + 1).padStart(3, "0")}`]),
+  );
+  const nhanNgay = new Map(n.buoi.map((b) => [b.id, b.label]));
+  const phieuCua = new Map(n.phieu.map((p) => [p.membership_id, p.id]));
+  const hc = new Map(n.huyChuong.map((m) => [`${m.registration_id}:${m.club_id}`, m.medal]));
+  const nvTheoPhieu = new Map<string, HangNv[]>();
+  for (const v of n.nguyenVong) nvTheoPhieu.set(v.registration_id, [...(nvTheoPhieu.get(v.registration_id) ?? []), v]);
+  return {
+    days: [...n.buoi].sort((a, b) => a.label.localeCompare(b.label)).map((b) => b.label),
+    clubs: n.clb.map((c) => ({
+      code: maClb.get(c.id) ?? c.id, name: c.name, day: nhanNgay.get(c.day_id) ?? "", type: c.type, capacity: c.type === "FREE" ? null : c.capacity,
+      floorScore: c.type === "SELECTIVE" ? Number((c.setup_answers as { diem_san?: unknown }).diem_san ?? NaN) || 0 : null,
+      room: null, roomCapacity: c.room_capacity,
+    })),
+    students: n.hocSinh.map((h) => {
+      const pid = phieuCua.get(h.id);
+      const etNgay = (v: HangNv) => nhanNgay.get(ngayCua.get(v.club_id) ?? "") ?? "";
+      // Hạng tính trong từng buổi: sắp theo (buổi, hạng) để mỗi buổi giữ đúng thứ tự em xếp.
+      const nv = [...(pid ? nvTheoPhieu.get(pid) ?? [] : [])].sort((a, b) => etNgay(a).localeCompare(etNgay(b)) || a.rank - b.rank);
+      const preferences: NguyenVongXuat[] = nv.map((v) => {
+        const diem = n.diem?.get(`${h.id}:${v.club_id}`);
+        return {
+          day: nhanNgay.get(ngayCua.get(v.club_id) ?? "") ?? "", club: maClb.get(v.club_id) ?? v.club_id, takesChallenge: diem !== undefined,
+          score: diem ?? null, medal: pid ? hc.get(`${pid}:${v.club_id}`) ?? null : null,
+        };
+      });
+      return { code: h.student_code ?? h.id, name: n.ten.get(h.user_id) ?? "", className: h.class_name ?? "", preferences };
+    }),
+  };
+}
+
+/** Đọc mọi thứ cần cho Sổ nhập (admin). */
+export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXuat>> {
+  const q = `term_id=eq.${term.id}`;
+  const [buoi, clb, hs, phieu, nv, hc] = await Promise.all([
+    rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday`),
+    rest.select<Clb>("club", `${q}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers`),
+    rest.select<HangHs>("membership", `org_id=eq.${term.org_id}&role=eq.student&status=eq.active&select=id,user_id,student_code,class_name`),
+    rest.select<HangPhieu>("registration", `${q}&status=eq.submitted&select=id,membership_id`),
+    rest.select<HangNv>("preference", `${q}&select=registration_id,day_id,club_id,rank`),
+    rest.select<HangHc>("medal", `${q}&select=registration_id,club_id,medal,is_default`),
+  ]);
+  for (const r of [buoi, clb, hs, phieu, nv, hc]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
+  const uids = [...new Set((hs.data ?? []).map((h) => h.user_id))];
+  const ten = uids.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${uids.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
+  if (!ten.ok) return { ok: false, data: null, errors: ten.errors };
+  const nop = new Set((phieu.data ?? []).map((p) => p.id));
+  return {
+    ok: true, errors: [],
+    data: {
+      buoi: buoi.data ?? [], clb: clb.data ?? [], hocSinh: hs.data ?? [], ten: new Map((ten.data ?? []).map((p) => [p.user_id, p.full_name])),
+      phieu: phieu.data ?? [], nguyenVong: (nv.data ?? []).filter((v) => nop.has(v.registration_id)),
+      huyChuong: (hc.data ?? []).filter((m) => nop.has(m.registration_id)),
+    },
+  };
+}
