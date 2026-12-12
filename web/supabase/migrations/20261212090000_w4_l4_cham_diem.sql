@@ -224,7 +224,7 @@ language plpgsql stable security definer set search_path = ''
 as $$
 declare out_ jsonb;
 begin
-  if auth.uid() is null then return public.w4_loi('khong_du_quyen'); end if;
+  if app.uid() is null then return public.w4_loi('khong_du_quyen'); end if;
   select coalesce(jsonb_agg(jsonb_build_object(
            'attempt_id', t.id, 'ma', 'B' || lpad(t.rn::text, 3, '0'), 'slot', t.slot, 'my_score', t.score,
            'media', t.media) order by t.rn), '[]'::jsonb) into out_
@@ -238,8 +238,8 @@ begin
              where an.attempt_id = a.id and an.response is not null and not an.timed_out) as media
       from public.grader_assignment g
       join public.attempt a on a.id = g.attempt_id
-     where g.grader_user_id = auth.uid() and a.challenge_id = p_challenge and a.submitted_at is not null
-       and public.attempt_can_grade(a.id, auth.uid())
+     where g.grader_user_id = app.uid() and a.challenge_id = p_challenge and a.submitted_at is not null
+       and public.attempt_can_grade(a.id, app.uid())
   ) t;
   return jsonb_build_object('ok', true, 'data', out_, 'errors', '[]'::jsonb);
 end $$;
@@ -250,16 +250,16 @@ language plpgsql security definer set search_path = ''
 as $$
 declare a public.attempt%rowtype; n integer;
 begin
-  if auth.uid() is null then return public.w4_loi('khong_du_quyen'); end if;
+  if app.uid() is null then return public.w4_loi('khong_du_quyen'); end if;
   select * into a from public.attempt where id = p_attempt;
-  if not found or not exists (select 1 from public.grader_assignment g where g.attempt_id = p_attempt and g.grader_user_id = auth.uid())
-     or not public.attempt_can_grade(p_attempt, auth.uid()) then
+  if not found or not exists (select 1 from public.grader_assignment g where g.attempt_id = p_attempt and g.grader_user_id = app.uid())
+     or not public.attempt_can_grade(p_attempt, app.uid()) then
     return public.w4_loi('khong_du_quyen');
   end if;
   if p_diem is null or p_diem < 0 or p_diem > 10 then return public.w4_loi('diem_khong_hop_le'); end if;
   if a.submitted_at is null then return public.w4_loi('chua_nop'); end if;
   if not public.w4_con_cham_duoc(a.challenge_id) then return public.w4_loi('het_giai_doan_cham'); end if;
-  update public.grader_assignment set score = p_diem where attempt_id = p_attempt and grader_user_id = auth.uid();
+  update public.grader_assignment set score = p_diem where attempt_id = p_attempt and grader_user_id = app.uid();
   select count(*) into n from public.grader_assignment where attempt_id = p_attempt and score is not null;
   return jsonb_build_object('ok', true, 'data', jsonb_build_object('da_cham', n, 'can', 2), 'errors', '[]'::jsonb);
 end $$;
@@ -401,7 +401,7 @@ begin
   update public.question set voided_at = case when coalesce(p_huy, true) then now() end where id = q.id;
   n := public.w4_cham_lai_thu_thach(ch.id);
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (org_, auth.uid(), case when coalesce(p_huy, true) then 'void_question' else 'unvoid_question' end, 'question', q.id,
+  values (org_, app.uid(), case when coalesce(p_huy, true) then 'void_question' else 'unvoid_question' end, 'question', q.id,
           jsonb_build_object('voided_at', q.voided_at),
           jsonb_build_object('challenge_id', ch.id, 'reason', left(coalesce(p_ly_do, ''), 500), 'regraded', n));
   return jsonb_build_object('ok', true, 'data', jsonb_build_object('da_cham_lai', n, 'khong_doi', false), 'errors', '[]'::jsonb);
@@ -484,7 +484,7 @@ begin
         set final_score = excluded.final_score, source = 'import', computed_at = excluded.computed_at;
     end loop;
     insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-    values (t.org_id, auth.uid(), 'import_scores', 'term', p_term, null, jsonb_build_object('rows', n_ok));
+    values (t.org_id, app.uid(), 'import_scores', 'term', p_term, null, jsonb_build_object('rows', n_ok));
   end if;
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb,
     'data', jsonb_build_object('rows', res, 'n_ok', n_ok, 'n_error', n_err, 'committed', p_commit));
@@ -546,7 +546,7 @@ revoke all on function
   public.chot_qua_han(uuid), public.phan_cong_cham(uuid), public.hang_doi_cham(uuid), public.cham_bai(uuid, integer),
   public.bang_diem_thu_thach(uuid), public.phan_tich_cau_hoi(uuid), public.huy_cau_hoi(uuid, boolean, text),
   public.nhap_diem_csv(uuid, jsonb, boolean), public.nop_bai(uuid)
-  from public, anon, authenticated;
+  from public, anonymous, authenticated;
 -- Noi bo: chi service role (ham DEFINER khac goi duoc vi chay bang quyen chu so huu).
 grant execute on function
   public.w4_con_cham_duoc(uuid), public.w4_ghi_diem(uuid, integer, text), public.w4_tinh_media(uuid), public.w4_cham_luot(uuid),

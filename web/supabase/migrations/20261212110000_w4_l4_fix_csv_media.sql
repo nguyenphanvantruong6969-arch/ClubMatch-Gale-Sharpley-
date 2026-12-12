@@ -91,12 +91,12 @@ begin
         set final_score = excluded.final_score, source = 'import', computed_at = excluded.computed_at;
     end loop;
     insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-    values (t.org_id, auth.uid(), 'import_scores', 'term', p_term, null, jsonb_build_object('rows', n_ok));
+    values (t.org_id, app.uid(), 'import_scores', 'term', p_term, null, jsonb_build_object('rows', n_ok));
   end if;
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb,
     'data', jsonb_build_object('rows', res, 'n_ok', n_ok, 'n_error', n_err, 'committed', p_commit));
 end $$;
 
 
-revoke all on function public.nhap_diem_csv(uuid, jsonb, boolean), public.w4_cham_xong(uuid) from public, anon, authenticated;
+revoke all on function public.nhap_diem_csv(uuid, jsonb, boolean), public.w4_cham_xong(uuid) from public, anonymous, authenticated;
 grant execute on function public.nhap_diem_csv(uuid, jsonb, boolean), public.w4_cham_xong(uuid) to authenticated, service_role;

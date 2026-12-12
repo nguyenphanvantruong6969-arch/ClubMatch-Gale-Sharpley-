@@ -222,7 +222,7 @@ as $$
 $$;
 
 revoke all on function public.media_kiem_tra(uuid, uuid, jsonb), public.bao_co(uuid, integer), public.media_attempt_of(text),
-  public.media_upload_ok(text), public.media_read_ok(text) from public, anon, authenticated;
+  public.media_upload_ok(text), public.media_read_ok(text) from public, anonymous, authenticated;
 grant execute on function public.bao_co(uuid, integer), public.media_attempt_of(text), public.media_upload_ok(text),
   public.media_read_ok(text) to authenticated, service_role;
 

@@ -33,7 +33,7 @@ def du_lieu_l3(pg, du_lieu_w4):  # noqa: F811
 
 
 # C0: Neon khong co kho tep (schema storage); muc C4 chuyen tep sang Vercel Blob va viet lai cac test nay.
-CAN_KHO = pytest.mark.skipif(KIEU == "neon", reason="C0: Neon khong co kho tep; muc C4 chuyen sang Vercel Blob")
+CAN_KHO = pytest.mark.skipif(KIEU == "neon", reason="Neon khong co kho tep; muc C4 chuyen sang Vercel Blob")
 
 START_M = "select (public.bat_dau_thu_thach('%(CHM)s')->'data'->>'attempt_id') as aid \\gset\n"
 
@@ -349,5 +349,5 @@ def test_chay_lai_migration_an_toan(pg):  # noqa: F811
     import glob
     import os
     f = [x for x in glob.glob(os.path.join(os.path.dirname(__file__), "..", "web", "supabase", "migrations", "*_w4_l3_*.sql"))][0]
-    rc, _, err = pg.psql(open(f, encoding="utf-8").read())
+    rc, _, err = pg.psql(open(f, encoding="utf-8").read(), migration=True)
     assert rc == 0, err

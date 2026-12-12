@@ -101,7 +101,7 @@ begin
 end $$;
 
 revoke all on function public.w4_cham_xong(uuid), public.w4_danh_tinh_mo(uuid), public.attempt_manage(uuid), public.bang_diem_thu_thach(uuid),
-  public.chot_qua_han_hoc_ky(uuid), public.chot_qua_han(uuid) from public, anon, authenticated;
+  public.chot_qua_han_hoc_ky(uuid), public.chot_qua_han(uuid) from public, anonymous, authenticated;
 grant execute on function public.w4_cham_xong(uuid), public.w4_danh_tinh_mo(uuid) to authenticated, service_role;   -- dung trong policy RLS (chi tra boolean)
 grant execute on function public.attempt_manage(uuid), public.bang_diem_thu_thach(uuid), public.chot_qua_han_hoc_ky(uuid), public.chot_qua_han(uuid)
   to authenticated, service_role;
