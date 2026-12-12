@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — UI7 (web): hỏi đáp chia ba nhóm có tiêu đề; bước 1 của "Cách hoạt động" tách nhỏ
+
+- `web/src/app/[locale]/faq/page.tsx`: 13 câu hỏi trước nằm một danh sách dài; nay chia ba nhóm có tiêu đề (Đăng ký và xếp chỗ; Ai xem được, và khi có sai sót; Về dự án và bản chạy thử), mỗi nhóm tối đa 6 câu (luật Miller, luật Hick). Không bỏ câu nào. `faq.items` đổi thành `faq.groups[].items` (vi/en).
+- Tiếng Việt: "Mỗi ngày" thành "Mỗi buổi" (huy chương), "trong ngày" thành "trong buổi đó" (đăng ký muộn), cho khớp cách gọi buổi ở trang đăng ký. Câu "Con số trên trang này…" nói rõ là "trang web này".
+- `web/src/app/[locale]/how-it-works/page.tsx`: bước 1 trước là một đoạn dài; nay là một câu, danh sách ba loại câu lạc bộ, rồi một câu về huy chương. Lời mới `how.steps.s1.typesLead`, `.types[]`, `.medals`.
+- CSS: `.faq-group`, `.flow-list`; câu hỏi nhỏ hơn tiêu đề nhóm một bậc.
+- Tests: `web/tests/hoi_dap_nhom.test.ts`.
+
 ## 2026-12-12 — UI6 (web): bản chạy thử trên điện thoại giữ nút "Bước tiếp theo" trong tầm tay
 
 - `web/src/components/demo/DemoClient.tsx`: trên màn hẹp (dưới 64rem), sân khấu nằm trên và nút điều khiển nằm dưới, nên mỗi lần bấm "Bước tiếp theo" phải cuộn xuống rồi cuộn lên xem. Nay có thanh dính đáy (Quay lại, "Bước n/tổng" kèm một dòng việc vừa xảy ra, Bước tiếp theo) chỉ trong vùng bản chạy thử; màn rộng ẩn thanh này. Nút cũ giữ nguyên.
