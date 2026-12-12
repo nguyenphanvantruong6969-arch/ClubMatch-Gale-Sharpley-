@@ -628,8 +628,7 @@
       "khoa": "Loại đã khóa vì đã mở đăng ký. Chỉ sửa được mô tả.",
       "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
       "canDuyet": "Câu lạc bộ này cần ban quản lý duyệt trước khi mở đăng ký.",
-      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
-      "thuThachLink": "Soạn thử thách vào câu lạc bộ Tuyển chọn"
+      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này."
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền làm việc đó.",
@@ -800,6 +799,21 @@
     "super": {
       "title": "Quản trị hệ thống",
       "lede": "Duyệt trường mới và theo dõi hạn mức."
+    }
+  },
+  "congTab": {
+    "label": "Các mục",
+    "hs": {
+      "dangKy": "Đăng ký",
+      "thuThach": "Thử thách"
+    },
+    "gv": {
+      "clb": "Câu lạc bộ",
+      "thuThach": "Thử thách"
+    },
+    "qt": {
+      "hocKy": "Học kỳ",
+      "tienDo": "Tiến độ"
     }
   },
   "dangKy": {
@@ -1067,8 +1081,7 @@
       "daNop": "Đã nộp",
       "chuaLam": "Chưa làm",
       "dangLam": "Đang làm dở",
-      "dongLuc": "Đóng lúc {gio}",
-      "veDangKy": "Về đăng ký"
+      "dongLuc": "Đóng lúc {gio}"
     },
     "trang": {
       "chuaMoDangKy": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",

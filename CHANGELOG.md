@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-12 — UI3 (web): thanh mục nhỏ trong mỗi cổng
+
+- `web/src/components/PortalTabs.tsx` (mới) và `web/src/lib/portal/tab_cong.ts` (mới): một hàng liên kết ở đầu trang, mục đang xem có `aria-current="page"`, chữ đậm và gạch chân dày (không chỉ dựa vào màu).
+- Học sinh: Đăng ký | Thử thách (`/s/[org]`, `/s/[org]/thu-thach`); trước đây trang đăng ký không có lối sang thử thách. Giáo viên: Câu lạc bộ | Thử thách. Quản trị, trong một học kỳ: Học kỳ | Tiến độ.
+- Bỏ hai nút thay thế bằng thanh mục: "Quay lại đăng ký" (`lamBai.ds.veDangKy`) và "Soạn thử thách…" (`hocKy.giaoVien.thuThachLink`). Trang Tiến độ: đường quay lại dẫn về danh sách học kỳ, tên học kỳ chuyển lên dòng trên tiêu đề.
+- `TrangCan` nhận thêm `tabs` (mặc định không có, như cũ) để trang đăng ký vẫn hiện thanh mục khi chưa có học kỳ mở.
+- Lời mới `congTab.*` (vi/en). CSS `.portal-tabs`.
+- Tests: `tests/tab_cong.test.ts`.
+
 ## 2026-12-12 — UI2 (web): trang chủ quản trị thật thay cho trang "sắp có"
 
 - `web/src/app/[locale]/a/[org]/page.tsx`: trước đây quản trị viên vào `/a/[trường]` chỉ thấy dòng "sẽ có ở bước tiếp theo", không có lối tới trang Học kỳ đã có sẵn. Nay trang hiện tên trường, ba học kỳ gần nhất (giai đoạn, nút "Mở" và "Tiến độ đăng ký"), nút "Xem tất cả học kỳ" (hoặc "Tạo học kỳ đầu tiên" khi chưa có) và email tài khoản. Đọc lỗi thì vẫn hiện lối vào Học kỳ.

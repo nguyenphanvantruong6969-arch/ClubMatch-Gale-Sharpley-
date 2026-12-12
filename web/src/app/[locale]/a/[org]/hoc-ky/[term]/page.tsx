@@ -3,11 +3,13 @@ import FlashView from "@/components/hoc_ky/Flash";
 import PhaseBar from "@/components/hoc_ky/PhaseBar";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
   chuyenGiaiDoanAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, taoNhomDuTru, xoaBuoi,
 } from "../actions";
@@ -22,6 +24,7 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   const gd = (g: string) => t(`giaiDoan.${g}` as never);
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
@@ -55,6 +58,7 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
+      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc(k as never))} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{hocKy.name}</h1>

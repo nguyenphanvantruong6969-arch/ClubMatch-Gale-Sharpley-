@@ -628,8 +628,7 @@
       "khoa": "The type is locked because registration has opened. Only the description can change.",
       "daLuu": "Form saved. Club type: {loai}.",
       "canDuyet": "This club needs school board approval before registration opens.",
-      "chuaCoQuyen": "You cannot change the form in this phase.",
-      "thuThachLink": "Write entry challenges for Selective clubs"
+      "chuaCoQuyen": "You cannot change the form in this phase."
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -800,6 +799,21 @@
     "super": {
       "title": "System admin",
       "lede": "Approve new schools and watch the quotas."
+    }
+  },
+  "congTab": {
+    "label": "Sections",
+    "hs": {
+      "dangKy": "Registration",
+      "thuThach": "Challenges"
+    },
+    "gv": {
+      "clb": "Clubs",
+      "thuThach": "Challenges"
+    },
+    "qt": {
+      "hocKy": "Term",
+      "tienDo": "Progress"
     }
   },
   "dangKy": {
@@ -1067,8 +1081,7 @@
       "daNop": "Submitted",
       "chuaLam": "Not started",
       "dangLam": "In progress",
-      "dongLuc": "Closes at {gio}",
-      "veDangKy": "Back to registration"
+      "dongLuc": "Closes at {gio}"
     },
     "trang": {
       "chuaMoDangKy": "The challenge is only open while the term is in the registration stage.",
