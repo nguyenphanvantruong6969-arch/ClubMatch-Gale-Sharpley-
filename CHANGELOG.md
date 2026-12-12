@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — UI5 (web): lời tự nhiên hơn, thống nhất từ ngữ (vi/en)
+
+- Tiếng Việt: "động cơ" thành "phần mềm" (nhãn bản chạy thử, hỏi đáp, trang chủ); "Mục lục" thành "Menu"; "Bước {n} trên {total}" thành "Bước {n}/{total}" (cùng kiểu cho vị trí, số câu, số phiếu đã nộp); dòng tiếng Anh trên trang chủ được dịch; "hạt giống" thành "mã khởi tạo"; "Sân khấu minh hoạ" thành "Khu minh hoạ" (khỏi trùng tên CLB Sân khấu).
+- Tiếng Anh: "buổi" thống nhất là "Session" (trước đây trang quản trị gọi "Day", trang học sinh gọi "Session"); "engine" thành "software"; "school board" thành "school admin"; "Busy" thành "Popular".
+- Bỏ các dòng đã lỗi thời: "sẽ có ở bước tiếp theo" (`portal.soon`, đã gỡ khỏi `PortalPlaceholder`), "đăng nhập sẽ có ở bước tài khoản kế tiếp", và câu hỏi đáp "khi bản có tài khoản ra mắt" (nay nói cơ sở dữ liệu tài khoản đặt ở Singapore).
+- Không sửa nội dung bản nháp quyền riêng tư và điều khoản (đang chờ cố vấn pháp lý).
+
 ## 2026-12-12 — UI4 (web): trang học kỳ của quản trị có menu nhảy; chọn thứ bằng tên
 
 - `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: thêm hàng "Trên trang này" (Giai đoạn, Buổi, Câu lạc bộ, Nhóm dự trữ, Tải tệp) nhảy tới từng phần của trang dài.
