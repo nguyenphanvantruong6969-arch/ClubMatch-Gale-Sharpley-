@@ -121,15 +121,19 @@ export interface NguonXuat {
 }
 
 /** Ghép các hàng đọc được thành `DauVaoXuat` cho `dungBanMau`. Chỉ phiếu ĐÃ NỘP vào danh sách nguyện vọng. */
-export function ghepDauVaoXuat(n: NguonXuat): DauVaoXuat {
-  const ngayCua = new Map(n.clb.map((c) => [c.id, c.day_id]));
-  // Mã CLB trong Sổ nhập: CLB001... theo (buổi, tên), như kiosk tự sinh, thay vì uuid dài.
+/** Mã CLB trong Sổ nhập: CLB001... theo (buổi, tên), như kiosk tự sinh, thay vì uuid dài. Trả club id -> mã. */
+export function maClbXuat(n: Pick<NguonXuat, "buoi" | "clb">): Map<string, string> {
   const thuTuBuoi = new Map(n.buoi.map((b) => [b.id, b.label]));
-  const maClb = new Map(
+  return new Map(
     [...n.clb]
       .sort((a, b) => (thuTuBuoi.get(a.day_id) ?? "").localeCompare(thuTuBuoi.get(b.day_id) ?? "") || a.name.localeCompare(b.name))
       .map((c, i) => [c.id, `CLB${String(i + 1).padStart(3, "0")}`]),
   );
+}
+
+export function ghepDauVaoXuat(n: NguonXuat): DauVaoXuat {
+  const ngayCua = new Map(n.clb.map((c) => [c.id, c.day_id]));
+  const maClb = maClbXuat(n);
   const nhanNgay = new Map(n.buoi.map((b) => [b.id, b.label]));
   const phieuCua = new Map(n.phieu.map((p) => [p.membership_id, p.id]));
   const hc = new Map(n.huyChuong.map((m) => [`${m.registration_id}:${m.club_id}`, m.medal]));

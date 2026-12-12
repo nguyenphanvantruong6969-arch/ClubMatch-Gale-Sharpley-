@@ -598,7 +598,9 @@
       "tvDaLuuTenMien": "Domain saved.",
       "daBatChiDoc": "Read-only mode is on.",
       "daTatChiDoc": "Read-only mode is off.",
-      "tvDaLuuLop": "Homeroom classes saved."
+      "tvDaLuuLop": "Homeroom classes saved.",
+      "daXepThu": "Trial run done: {pt} percent got their first choice, {chua} placements without a place.",
+      "daChonLanXep": "This run is chosen for publishing."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -762,10 +764,16 @@
       "ma_moi_het_luot": "This invite code has no uses left. Ask your school for a new one.",
       "so_luot_sai": "The number of uses must be between 1 and 100000.",
       "ten_mien_sai": "This domain is not valid, or it is a public mail service (like gmail.com), so it cannot be used for automatic approval.",
-      "che_do_chi_doc": "The system is in read-only mode for maintenance. Nothing was saved; please try again later.",
+      "che_do_chi_doc": "The system is in read-only maintenance mode. Try again later.",
       "chua_gan_lop": "The school has not assigned you a homeroom class yet. Ask the school admin to assign one on the Members page.",
       "khong_phai_chu_nhiem": "This person is not an active homeroom teacher at this school.",
-      "lop_chu_nhiem_sai": "At most 20 classes, each class name up to 64 characters."
+      "lop_chu_nhiem_sai": "At most 20 classes, each class name up to 64 characters.",
+      "sai_giai_doan_xep": "Allocation is not possible at this stage. Allocate after registration closes and before publishing.",
+      "hat_giong_da_khoa": "This term's lottery seed is locked and cannot change.",
+      "qua_nhieu_lan_xep": "{toi_da} runs in the last hour. Wait a while and try again.",
+      "khong_phai_lan_moi_nhat": "Only the latest run can be chosen. To use an older one, run again: the same data gives the same result.",
+      "khong_co_hoc_sinh": "The school has no active students to allocate.",
+      "dk_chot_seed_sai": "The lottery seed is not valid."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -781,6 +789,39 @@
       "tiLe": "Submitted share",
       "nhacNut": "Remind students who have not submitted",
       "nhacGhiChu": "Sends an in-app notification, at most once per student every 24 hours."
+    },
+    "phanBo": {
+      "tieuDe": "Club allocation",
+      "moNut": "Open allocation",
+      "moTa": "Run trial allocations as often as you like, compare them, then choose one to publish. The engine is exactly the kiosk's \"Lock and allocate\" (Gale–Shapley with priorities).",
+      "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
+      "daCongBo": "Results are published. The chosen allocation can no longer change.",
+      "hatGiong": "Lottery seed for this term: {seed}. The server created it once and locked it, so re-running on the same data always gives the same result.",
+      "hatGiongChua": "The server will create and lock the lottery seed on the first run.",
+      "xepNut": "Run a trial allocation",
+      "xepGhiChu": "Takes a few seconds to a minute. Trial runs are not shown to students.",
+      "lanXep": "Allocation runs",
+      "chuaCo": "No allocation runs yet.",
+      "cotLuc": "Run at",
+      "cotNv1": "Got first choice",
+      "cotNv23": "Choice 2–3",
+      "cotTuDo": "Placed in a Free club instead",
+      "cotChuaXep": "No place",
+      "cotDoi": "Changed since previous run",
+      "cotTrangThai": "Status",
+      "daChon": "Chosen",
+      "moiNhat": "Latest",
+      "chonNut": "Choose this run to publish",
+      "chonGhiChu": "Only the latest run (on current data) can be chosen. Then move the term to \"Published\" so students can see it.",
+      "duLieuDoi": "Registration data changed since the previous run.",
+      "theoClb": "Latest run by club",
+      "cotBuoi": "Day",
+      "cotClb": "Club",
+      "cotCho": "Places",
+      "cotDaXep": "Placed",
+      "khongGioiHan": "No limit",
+      "phanTram": "{n} ({pt} percent)",
+      "soDong": "{n} student-day placements"
     }
   },
   "auth": {

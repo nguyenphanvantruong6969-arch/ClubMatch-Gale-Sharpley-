@@ -220,6 +220,13 @@ export default async function Page({ params, searchParams }: {
           <div className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tien-do`)}>{t("tienDo.moNut")}</a></div>
         </section>
       )}
+      {GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf("CLOSED") && (
+        <section className="section" aria-labelledby="phan-bo">
+          <h2 id="phan-bo">{t("phanBo.tieuDe")}</h2>
+          <p className="muted">{t("phanBo.moTa")}</p>
+          <div className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("phanBo.moNut")}</a></div>
+        </section>
+      )}
       <section className="section" aria-labelledby="xuat">
         <h2 id="xuat">{t("chiTiet.xuatTieuDe")}</h2>
         <p className="muted">{t("chiTiet.xuatMoTa")}</p>

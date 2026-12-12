@@ -598,7 +598,9 @@
       "tvDaLuuTenMien": "Đã lưu tên miền.",
       "daBatChiDoc": "Đã bật chế độ chỉ đọc.",
       "daTatChiDoc": "Đã tắt chế độ chỉ đọc.",
-      "tvDaLuuLop": "Đã lưu lớp chủ nhiệm."
+      "tvDaLuuLop": "Đã lưu lớp chủ nhiệm.",
+      "daXepThu": "Đã xếp thử: {pt} phần trăm vào nguyện vọng 1, {chua} lượt chưa có chỗ.",
+      "daChonLanXep": "Đã chọn lần xếp này để công bố."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -762,10 +764,16 @@
       "ma_moi_het_luot": "Mã mời này đã dùng hết lượt. Hãy xin trường mã mới.",
       "so_luot_sai": "Số lượt dùng phải từ 1 đến 100000.",
       "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được.",
-      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Chưa lưu được; thử lại sau.",
+      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Thử lại sau.",
       "chua_gan_lop": "Trường chưa gán lớp chủ nhiệm cho thầy cô. Nhờ quản trị trường gán ở trang Thành viên.",
       "khong_phai_chu_nhiem": "Người này chưa là giáo viên chủ nhiệm đang hoạt động của trường.",
-      "lop_chu_nhiem_sai": "Tối đa 20 lớp, mỗi tên lớp tối đa 64 ký tự."
+      "lop_chu_nhiem_sai": "Tối đa 20 lớp, mỗi tên lớp tối đa 64 ký tự.",
+      "sai_giai_doan_xep": "Không xếp được ở giai đoạn này. Chỉ xếp sau khi đóng cổng đăng ký và trước khi công bố.",
+      "hat_giong_da_khoa": "Số bốc thăm của học kỳ đã khoá và không đổi được.",
+      "qua_nhieu_lan_xep": "Đã xếp {toi_da} lần trong một giờ qua. Đợi một lúc rồi thử lại.",
+      "khong_phai_lan_moi_nhat": "Chỉ chọn được lần xếp mới nhất. Muốn dùng lại lần cũ, hãy xếp lại: cùng dữ liệu sẽ ra cùng kết quả.",
+      "khong_co_hoc_sinh": "Trường chưa có học sinh đang học nào để xếp.",
+      "dk_chot_seed_sai": "Số bốc thăm không hợp lệ."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -781,6 +789,39 @@
       "tiLe": "Tỉ lệ nộp",
       "nhacNut": "Nhắc các em chưa nộp",
       "nhacGhiChu": "Gửi thông báo trong ứng dụng, mỗi em tối đa một lần mỗi 24 giờ."
+    },
+    "phanBo": {
+      "tieuDe": "Xếp câu lạc bộ",
+      "moNut": "Mở trang xếp",
+      "moTa": "Xếp thử bao nhiêu lần cũng được, so sánh các lần, rồi chọn một lần để công bố. Động cơ giống hệt nút \"Chốt và xếp\" của kiosk (Gale–Shapley có ưu tiên).",
+      "chuaDenLuc": "Chỉ xếp được sau khi đóng cổng đăng ký và trước khi công bố kết quả.",
+      "daCongBo": "Kết quả đã công bố. Lần xếp đã chọn không đổi được nữa.",
+      "hatGiong": "Số bốc thăm của học kỳ: {seed}. Máy chủ tạo một lần và khoá lại, nên xếp lại trên cùng dữ liệu luôn ra cùng kết quả.",
+      "hatGiongChua": "Số bốc thăm sẽ được máy chủ tạo và khoá ở lần xếp đầu tiên.",
+      "xepNut": "Xếp thử",
+      "xepGhiChu": "Mất khoảng vài giây đến một phút. Lần xếp thử chưa công bố cho học sinh.",
+      "lanXep": "Các lần xếp",
+      "chuaCo": "Chưa có lần xếp nào.",
+      "cotLuc": "Lúc xếp",
+      "cotNv1": "Vào nguyện vọng 1",
+      "cotNv23": "Nguyện vọng 2–3",
+      "cotTuDo": "Xếp vào CLB Tự do thay thế",
+      "cotChuaXep": "Chưa có chỗ",
+      "cotDoi": "Đổi chỗ so với lần trước",
+      "cotTrangThai": "Trạng thái",
+      "daChon": "Đã chọn",
+      "moiNhat": "Mới nhất",
+      "chonNut": "Chọn lần này để công bố",
+      "chonGhiChu": "Chỉ chọn được lần xếp mới nhất (trên dữ liệu hiện tại). Sau đó chuyển học kỳ sang \"Đã công bố\" để học sinh xem.",
+      "duLieuDoi": "Dữ liệu đăng ký đã đổi so với lần trước.",
+      "theoClb": "Lần mới nhất theo câu lạc bộ",
+      "cotBuoi": "Buổi",
+      "cotClb": "Câu lạc bộ",
+      "cotCho": "Số chỗ",
+      "cotDaXep": "Đã xếp",
+      "khongGioiHan": "Không giới hạn",
+      "phanTram": "{n} ({pt} phần trăm)",
+      "soDong": "{n} lượt học sinh x buổi"
     }
   },
   "auth": {

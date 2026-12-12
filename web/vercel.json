@@ -13,6 +13,10 @@
     "api/so_nhap/xuat.py": {
       "maxDuration": 30,
       "includeFiles": "api/_dong_co/**"
+    },
+    "api/phan_bo/chay.py": {
+      "maxDuration": 60,
+      "includeFiles": "api/**"
     }
   },
   "crons": [
