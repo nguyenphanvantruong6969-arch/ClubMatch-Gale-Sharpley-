@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import DanhSachCho from "@/components/ket_qua/DanhSachCho";
+import DiemDanhCuaEm from "@/components/ket_qua/DiemDanhCuaEm";
 import KhieuNai from "@/components/ket_qua/KhieuNai";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -12,6 +13,7 @@ import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
 import { choHienTai, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
+import { docDiemDanhCuaToi } from "@/lib/phan_bo/diem_danh";
 import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
 import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
 import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
@@ -64,10 +66,11 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const [traLoi, kn, cho] = await Promise.all([
+  const [traLoi, kn, cho, dd] = await Promise.all([
     moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
     docKhieuNaiCuaToi(p.rest, d.hocKy.id),
     docChoCuaToi(p.rest, d.hocKy.id),
+    docDiemDanhCuaToi(p.rest, d.hocKy.id),
   ]);
   const doi = cho.ok && cho.data ? cho.data.doi : [];
   const hienTai = choHienTai(d.dong, doi);
@@ -133,6 +136,7 @@ export default async function Page({ params, searchParams }: {
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
       </section>
+      {dd.ok && dd.data && <DiemDanhCuaEm locale={locale} dong={dd.data} tenClb={ten} />}
       {cho.ok && cho.data && (
         <DanhSachCho locale={locale} org={org} termId={d.hocKy.id} phase={d.hocKy.phase} ngay={d.ngay} tenClb={ten}
           hienTai={hienTai} loiMoi={cho.data.loiMoi} doi={doi} />

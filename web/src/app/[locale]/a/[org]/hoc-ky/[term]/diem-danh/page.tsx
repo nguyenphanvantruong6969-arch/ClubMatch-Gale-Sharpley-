@@ -1,0 +1,41 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import DsClbDiemDanh from "@/components/diem_danh/DsClbDiemDanh";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { layPhien } from "@/lib/auth/phien";
+import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
+import { docClbDiemDanh } from "@/lib/phan_bo/diem_danh";
+import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+
+export const dynamic = "force-dynamic";
+
+/** D6: admin xem điểm danh mọi CLB của học kỳ; CLB có em vắng nhiều được đánh dấu. */
+export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
+  const { locale, org, term } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "diemDanh" });
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!SLUG.test(org) || !UUID.test(term)) return khong;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const [o, hk] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
+  if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
+  const r = await docClbDiemDanh(p.rest, term);
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
+        <h1>{t("tieuDe")}</h1>
+        <p className="lede">{t("ledeAdmin")}</p>
+      </div>
+      {!moChoGiaiDoan(hk.data.phase) && <ThongBao loai="info" tieuDe={t("ngoaiGiaiDoan")} />}
+      <DsClbDiemDanh locale={locale} clb={r.data.clb} href={(id) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh/${id}`)} />
+      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("veXep")}</a></p>
+    </div>
+  );
+}

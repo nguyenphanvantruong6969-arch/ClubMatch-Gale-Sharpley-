@@ -607,7 +607,9 @@
       "daNhanLoiMoi": "Em đã nhận chỗ. Câu lạc bộ mới đã có trong kết quả của em.",
       "daTuChoiLoiMoi": "Em đã từ chối lời mời. Chỗ được mời cho bạn kế tiếp.",
       "daTraCho": "Em đã trả chỗ. Chỗ được mời cho bạn kế tiếp.",
-      "daMoiTiepTheo": "Đã gửi {n} lời mời."
+      "daMoiTiepTheo": "Đã gửi {n} lời mời.",
+      "daLuuDiemDanh": "Đã lưu điểm danh của {n} em.",
+      "daTraChoDoVang": "Đã trả chỗ. Em được báo và chỗ được mời cho em kế tiếp."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -789,7 +791,10 @@
       "chua_chon_lan_xep": "Chưa chọn lần xếp nào cho học kỳ này.",
       "loi_moi_da_dong": "Lời mời này đã đóng (đã trả lời hoặc đã hết hạn).",
       "sai_giai_doan_cho": "Chỉ đổi chỗ được sau khi công bố và trước khi lưu trữ.",
-      "khong_co_cho_de_tra": "Em không có chỗ nào ở buổi này để trả."
+      "khong_co_cho_de_tra": "Em không có chỗ nào ở buổi này để trả.",
+      "ngay_diem_danh_sai": "Ngày không hợp lệ: không ở tương lai và không quá 120 ngày trước.",
+      "khong_con_trong_clb": "Em này không còn ở câu lạc bộ.",
+      "chua_du_vang": "Em này mới vắng không phép {vang} trong 3 buổi gần nhất, chưa đủ để trả chỗ."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -894,6 +899,11 @@
         "conCho": "Còn trong danh sách chờ",
         "thaoTac": "Thao tác"
       }
+    },
+    "diemDanh": {
+      "tieuDe": "Điểm danh",
+      "lienKetMoTa": "Giáo viên câu lạc bộ điểm danh từng buổi; em vắng không phép 2 trong 3 buổi gần nhất có thể được trả chỗ cho danh sách chờ.",
+      "moTrang": "Mở điểm danh"
     }
   },
   "auth": {
@@ -1505,7 +1515,9 @@
       "khieu_nai_moi": "Có đơn báo sai dữ liệu mới cho {hocKy}.",
       "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}.",
       "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in.",
-      "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ."
+      "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ.",
+      "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
+      "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy})."
     },
     "xemKetQua": "Xem kết quả",
     "xemKhieuNai": "Xem đơn",
@@ -1642,6 +1654,11 @@
         "het_han": "Đã hết hạn",
         "huy": "Đã huỷ"
       }
+    },
+    "diemDanh": {
+      "tieuDe": "Điểm danh của em",
+      "dem": "Có mặt {co_mat}, vắng không phép {vang}, vắng có phép {vang_phep}.",
+      "nhac": "Em đã vắng không phép {vang} trong {so} buổi gần nhất. Vắng {nguong} trong {so} buổi thì nhà trường có thể trả chỗ của em cho bạn khác."
     }
   },
   "danhSach": {
@@ -1675,6 +1692,47 @@
       "buoi": "Buổi",
       "clb": "CLB",
       "kyTen": "Có mặt"
+    },
+    "moDiemDanh": "Điểm danh"
+  },
+  "diemDanh": {
+    "tieuDe": "Điểm danh",
+    "lede": "Chọn câu lạc bộ em phụ trách để điểm danh từng buổi.",
+    "ledeAdmin": "Điểm danh của mọi câu lạc bộ trong học kỳ. Cột cuối là số em vắng không phép từ 2 trong 3 buổi gần nhất.",
+    "veCong": "Về cổng giáo viên",
+    "veDs": "Về danh sách câu lạc bộ",
+    "veXep": "Về trang xếp câu lạc bộ",
+    "chuaMo": "Chưa có học kỳ nào đã công bố kết quả để điểm danh.",
+    "khongCoClb": "Bạn chưa phụ trách câu lạc bộ nào trong học kỳ này.",
+    "khongCoEm": "Câu lạc bộ này chưa có học sinh.",
+    "ngoaiGiaiDoan": "Chỉ điểm danh được sau khi công bố và trước khi lưu trữ.",
+    "ghiTieuDe": "Ghi điểm danh",
+    "ngay": "Ngày",
+    "chonNgay": "Chọn ngày",
+    "daCoBuoi": "Buổi {ngay} đã có điểm danh; lưu lại sẽ ghi đè.",
+    "moiBuoi": "Buổi mới ngày {ngay}. Mọi em mặc định có mặt; chỉ cần chọn em vắng.",
+    "luu": "Lưu điểm danh",
+    "khongTen": "(chưa có tên)",
+    "lichSu": "Các buổi gần đây",
+    "chuThich": "✓ có mặt, V vắng không phép, P vắng có phép. Vắng không phép {nguong} trong {so} buổi gần nhất thì có thể trả chỗ.",
+    "traChoTieuDe": "Có thể trả chỗ",
+    "traChoMoTa": "Các em này vắng không phép từ {nguong} trong {so} buổi gần nhất. Trả chỗ thì em rời câu lạc bộ, được báo, và chỗ được mời cho em kế tiếp trong danh sách chờ.",
+    "traChoXacNhan": "Trả chỗ của {ten} (vắng {vang} trong {so} buổi gần nhất)",
+    "traCho": "Trả chỗ",
+    "moDiemDanh": "Điểm danh",
+    "trangThai": {
+      "co_mat": "Có mặt",
+      "vang": "Vắng không phép",
+      "vang_phep": "Vắng có phép"
+    },
+    "cot": {
+      "clb": "Câu lạc bộ",
+      "soEm": "Số em",
+      "soBuoi": "Số buổi đã điểm danh",
+      "canXem": "Em vắng nhiều",
+      "ten": "Học sinh",
+      "lop": "Lớp",
+      "vangGanDay": "Vắng trong {so} buổi gần nhất"
     }
   }
 }

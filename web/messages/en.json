@@ -607,7 +607,9 @@
       "daNhanLoiMoi": "Seat accepted. Your new club is now in your results.",
       "daTuChoiLoiMoi": "Offer declined. The seat goes to the next student.",
       "daTraCho": "Seat given up. It goes to the next student.",
-      "daMoiTiepTheo": "Sent {n} offers."
+      "daMoiTiepTheo": "Sent {n} offers.",
+      "daLuuDiemDanh": "Saved attendance for {n} students.",
+      "daTraChoDoVang": "Seat released. The student was told and the seat goes to the next student."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -789,7 +791,10 @@
       "chua_chon_lan_xep": "No allocation has been chosen for this term yet.",
       "loi_moi_da_dong": "This offer is closed (already answered or expired).",
       "sai_giai_doan_cho": "Seats can only change after results are published and before the term is archived.",
-      "khong_co_cho_de_tra": "You have no seat on this day to give up."
+      "khong_co_cho_de_tra": "You have no seat on this day to give up.",
+      "ngay_diem_danh_sai": "Invalid date: it cannot be in the future or more than 120 days ago.",
+      "khong_con_trong_clb": "This student is no longer in the club.",
+      "chua_du_vang": "This student was absent without leave in only {vang} of the last 3 sessions, which is not enough to release the seat."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -894,6 +899,11 @@
         "conCho": "Still waiting",
         "thaoTac": "Actions"
       }
+    },
+    "diemDanh": {
+      "tieuDe": "Attendance",
+      "lienKetMoTa": "Club teachers take attendance each session; a student absent without leave in 2 of their last 3 sessions can have the seat released to the waitlist.",
+      "moTrang": "Open attendance"
     }
   },
   "auth": {
@@ -1505,7 +1515,9 @@
       "khieu_nai_moi": "A new data error report was sent for {hocKy}.",
       "khieu_nai_tra_loi": "Your school replied to your data error report for {hocKy}.",
       "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
-      "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours."
+      "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
+      "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
+      "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy})."
     },
     "xemKetQua": "See results",
     "xemKhieuNai": "See reports",
@@ -1642,6 +1654,11 @@
         "het_han": "Expired",
         "huy": "Cancelled"
       }
+    },
+    "diemDanh": {
+      "tieuDe": "Your attendance",
+      "dem": "Present {co_mat}, absent without leave {vang}, excused {vang_phep}.",
+      "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong} of {so}, the school can give your seat to someone else."
     }
   },
   "danhSach": {
@@ -1675,6 +1692,47 @@
       "buoi": "Session",
       "clb": "Club",
       "kyTen": "Present"
+    },
+    "moDiemDanh": "Attendance"
+  },
+  "diemDanh": {
+    "tieuDe": "Attendance",
+    "lede": "Choose a club you run to take attendance for each session.",
+    "ledeAdmin": "Attendance for every club this term. The last column counts students absent without leave in 2 of their last 3 sessions.",
+    "veCong": "Back to teacher portal",
+    "veDs": "Back to clubs",
+    "veXep": "Back to allocation",
+    "chuaMo": "No term has published results yet, so there is nothing to take attendance for.",
+    "khongCoClb": "You do not run any club this term.",
+    "khongCoEm": "This club has no students yet.",
+    "ngoaiGiaiDoan": "Attendance can only be taken after results are published and before the term is archived.",
+    "ghiTieuDe": "Take attendance",
+    "ngay": "Date",
+    "chonNgay": "Pick date",
+    "daCoBuoi": "The session on {ngay} already has attendance; saving again replaces it.",
+    "moiBuoi": "New session on {ngay}. Everyone starts as present; only mark who is absent.",
+    "luu": "Save attendance",
+    "khongTen": "(no name yet)",
+    "lichSu": "Recent sessions",
+    "chuThich": "✓ present, V absent without leave, P excused. Absent without leave in {nguong} of the last {so} sessions means the seat can be released.",
+    "traChoTieuDe": "Seats that can be released",
+    "traChoMoTa": "These students were absent without leave in at least {nguong} of their last {so} sessions. Releasing the seat removes them from the club, tells them, and offers the seat to the next student on the waitlist.",
+    "traChoXacNhan": "Release the seat of {ten} (absent {vang} of the last {so} sessions)",
+    "traCho": "Release seat",
+    "moDiemDanh": "Attendance",
+    "trangThai": {
+      "co_mat": "Present",
+      "vang": "Absent without leave",
+      "vang_phep": "Excused"
+    },
+    "cot": {
+      "clb": "Club",
+      "soEm": "Students",
+      "soBuoi": "Sessions recorded",
+      "canXem": "Often absent",
+      "ten": "Student",
+      "lop": "Class",
+      "vangGanDay": "Absent in last {so} sessions"
     }
   }
 }

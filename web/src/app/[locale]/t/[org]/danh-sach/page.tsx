@@ -45,6 +45,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeGiaoVien")}</p>
       </div>
+      <p className="no-print"><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</a></p>
       {congBo.length > 1 && (
         <form method="get" className="form-row no-print">
           <label htmlFor="hk">{t("hocKy")}</label>
