@@ -77,7 +77,9 @@ def xep(du_lieu, seed, thu_muc_tam=None):
                 # Câu cho chính học sinh đó (không chứa mã/tên em khác); số bốc thăm (cut_stb) của em khác KHÔNG gửi đi.
                 ly_do.append({"student_id": d["student_id"], "buoi": d["buoi"], "club_id": d["club_id"],
                               "rank": d["rank_in_list"], "outcome": d["outcome"], "reason": d["reason"],
-                              "waitlist_pos": d["waitlist_pos"], "cau": fa_ly_do.cau_ly_do(d, ten_clb.get(d["club_id"], ""))})
+                              "waitlist_pos": d["waitlist_pos"], "cut_score": d["cut_score"], "diem_em": d["diem_em"],
+                              "n_hoa": d["n_hoa"], "k_cho": d["k_cho"],
+                              "cau": fa_ly_do.cau_ly_do(d, ten_clb.get(d["club_id"], ""))})
         kieu = json.dumps({"rows": rows, "stb": stb}, sort_keys=True, separators=(",", ":"))
         return {"ok": True, "errors": [], "data": {
             "seed": seed, "run_id": run_id, "rows": rows, "stb": stb, "ly_do": ly_do,

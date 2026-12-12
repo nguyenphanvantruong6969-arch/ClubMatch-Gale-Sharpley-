@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-13 — C2 (web): học sinh xem kết quả câu lạc bộ, lý do bằng lời, số bốc thăm, vị trí danh sách chờ
+
+- Web: trang `/s/[org]/ket-qua` (chỉ đọc): mỗi buổi một khối với CLB được xếp, nguyện vọng mấy và câu lý do; các lựa chọn khác của em kèm nhãn (Đã vào, CLB Tự do, Danh sách chờ thứ n, Chưa vào, Không mở kỳ này) và vì sao; số bốc thăm của em và giải thích ngắn. Dải báo "Kết quả đã công bố" trên cổng học sinh (ẩn trên chính trang kết quả). Thông báo `ket_qua_cong_bo` có nút "Xem kết quả" ở trang thông báo. `web/src/lib/phan_bo/ly_do.ts` dựng câu theo ngôn ngữ: bản tiếng Việt trùng từng chữ `fa_ly_do.cau_ly_do` của động cơ; `cua_toi.ts` đọc kết quả qua RLS của C1.
+- Động cơ web (`web/api/phan_bo/chay.py`): mỗi dòng lý do gửi kèm số của câu (điểm chuẩn CLB, điểm của chính em, số em hoà, số chỗ cuối) như bảng `fa_ly_do` của kiosk; không gửi số bốc thăm của em khác.
+- Migration mới `web/neon/migrations/20261213150000_c2_ket_qua.sql`: trigger khi học kỳ chuyển sang PUBLISHED -> mỗi học sinh có dòng trong lần xếp đã chọn nhận MỘT thông báo trong ứng dụng (không trùng khi đổi giai đoạn qua lại; không email). Không bảng mới, không đổi quyền đọc.
+- Tests: `tests/test_c2_ket_qua.py` (7: công bố báo đúng học sinh có kết quả; chưa chọn lần nào thì không báo; không trùng; giai đoạn khác không báo; học sinh chỉ thấy thông báo của mình; học sinh đọc được đủ dữ liệu trang, em trường khác không). `tests/test_c2_ly_do.py` (2: tệp mẫu câu khớp động cơ; số gửi đi trùng kiosk và không có số bốc thăm của em khác). `web/tests/ly_do.test.ts` (7: câu tiếng Việt trùng động cơ cho 14 dòng mẫu, đủ mọi mã lý do). CI chạy `test_c2_ket_qua.py` trong ma trận RLS.
+
 ## 2026-12-13 — C1 (web): xếp CLB trên web bằng đúng động cơ kiosk; xếp thử, so sánh các lần, chọn một lần để công bố
 
 - Hàm Python mới `web/api/phan_bo/chay.py` (`xep(JSON, seed)`): JSON đăng ký `dinhDang` 1 -> Sổ nhập -> bật luật `fa_daa` + `wharton` -> `import_so_nhap` -> `run_pipeline(seed)`, đúng đường của nút "Chốt và xếp" (`dk_chot_va_xep`); trả `match_results`, số bốc thăm (`stb`) và bảng lý do `fa_ly_do` kèm câu tiếng Việt (`fa_ly_do.cau_ly_do`, không lộ mã em khác hay số bốc thăm của em khác). Cổng xác thực dùng lại `xac_thuc_admin` (Neon `term_admin` bằng token người gọi). `web/vercel.json`: hàm mới, 60 giây.

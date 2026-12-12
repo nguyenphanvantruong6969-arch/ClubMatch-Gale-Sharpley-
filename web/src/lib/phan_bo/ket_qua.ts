@@ -14,6 +14,8 @@ export const coTheXep = (g: GiaiDoan) => GIAI_DOAN_XEP.includes(g);
 export interface LyDoDongCo {
   student_id: string; buoi: string; club_id: string; rank: number | null; outcome: string; reason: string;
   waitlist_pos: number | null; cau: string;
+  /** C2: số cho câu lý do (điểm chuẩn CLB, điểm của chính em, số em hoà, số chỗ cuối). Không có số bốc thăm của em khác. */
+  cut_score?: number | null; diem_em?: number | null; n_hoa?: number | null; k_cho?: number | null;
 }
 
 /** `data` của `/api/phan_bo/chay`. rows: [mã HS, buổi, mã CLB, tier, hạng nguyện vọng, vòng]. */
@@ -24,7 +26,13 @@ export interface KetQuaDongCo {
   ly_do: LyDoDongCo[];
 }
 
-export interface DongLyDo { club_id: string; rank: number | null; outcome: string; reason: string; waitlist_pos: number | null; cau: string }
+export interface DongLyDo {
+  club_id: string; rank: number | null; outcome: string; reason: string; waitlist_pos: number | null; cau: string;
+  cut_score: number | null; diem_em: number | null; n_hoa: number | null; k_cho: number | null;
+}
+
+/** Số hữu hạn hoặc null (dữ liệu từ hàm Python, không tin mù). */
+const so = (x: unknown): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
 
 /** Một dòng gửi `ghi_lan_xep`: một học sinh x một buổi. */
 export interface DongGhi {
@@ -66,7 +74,8 @@ export function ghepKetQua(kq: KetQuaDongCo, bd: BanDo): { ok: true; rows: DongG
     if (!clb) continue;
     const k = `${l.student_id}\u0000${l.buoi}`;
     lyDo.set(k, [...(lyDo.get(k) ?? []), {
-      club_id: clb, rank: l.rank, outcome: l.outcome, reason: l.reason, waitlist_pos: l.waitlist_pos, cau: cat(l.cau ?? ""),
+      club_id: clb, rank: so(l.rank), outcome: l.outcome, reason: l.reason, waitlist_pos: so(l.waitlist_pos), cau: cat(l.cau ?? ""),
+      cut_score: so(l.cut_score), diem_em: so(l.diem_em), n_hoa: so(l.n_hoa), k_cho: so(l.k_cho),
     }]);
   }
   const rows: DongGhi[] = [];

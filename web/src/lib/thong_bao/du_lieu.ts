@@ -4,8 +4,8 @@ import type { Kq, Rest } from "@/lib/db/rest";
  * B2: thông báo trong ứng dụng (kênh chính). `thong_bao_cua_toi` tự tạo nhắc hạn của chính người gọi rồi trả số chưa đọc và
  * các thông báo mới nhất; RLS/hàm SQL chỉ cho thấy thông báo của mình.
  */
-export type LoaiThongBao = "bien_nhan_nop" | "nhac_han_48h" | "nhac_han_6h" | "nhac_dang_ky";
-export const LOAI_BIET: readonly LoaiThongBao[] = ["bien_nhan_nop", "nhac_han_48h", "nhac_han_6h", "nhac_dang_ky"];
+export type LoaiThongBao = "bien_nhan_nop" | "nhac_han_48h" | "nhac_han_6h" | "nhac_dang_ky" | "ket_qua_cong_bo";
+export const LOAI_BIET: readonly LoaiThongBao[] = ["bien_nhan_nop", "nhac_han_48h", "nhac_han_6h", "nhac_dang_ky", "ket_qua_cong_bo"];
 
 export type MucThongBao = {
   id: string;

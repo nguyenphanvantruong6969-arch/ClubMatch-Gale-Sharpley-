@@ -1427,7 +1427,54 @@
       "nhac_han_48h": "Less than 2 days left to submit your club choices for {hocKy}.",
       "nhac_han_6h": "Less than 6 hours left to submit your club choices for {hocKy}.",
       "nhac_dang_ky": "Your school reminds you to submit your club choices for {hocKy}.",
+      "ket_qua_cong_bo": "Club results for {hocKy} have been published.",
       "khac": "You have a new notification."
+    },
+    "xemKetQua": "See results"
+  },
+  "ketQua": {
+    "tieuDe": "Club results",
+    "lede": "You have one club for each session. Below is your club, the reason, and why your other choices did not work out.",
+    "chuaCo": "Your school has not published club results yet.",
+    "veCong": "Back to clubs",
+    "clbKhongRo": "Club (no longer listed)",
+    "nguyenVong": "Choice {nv}",
+    "chuaCoCho": "No place in this session yet",
+    "chuaCoChoGiaiThich": "Your school will contact you to place you in a club with free seats.",
+    "cacLuaChonKhac": "Your other choices",
+    "chip": {
+      "vao": "Placed",
+      "tuDo": "Open club",
+      "cho": "Waiting list number {vt}",
+      "chuaVao": "Not placed",
+      "khongMo": "Not running this term"
+    },
+    "bocTham": {
+      "tieuDe": "Your lottery number",
+      "so": "Lottery number: {so}",
+      "khong": "Your lottery number was not needed this term.",
+      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it."
+    },
+    "dai": {
+      "coKetQua": "Club results have been published.",
+      "xem": "See results"
+    },
+    "lyDo": {
+      "vao": "The student was placed in {clb}, choice {nv}.",
+      "vaoKhongHang": "The student was placed in {clb}.",
+      "diem": "{clb} filled its seats with students who scored higher on the challenge (cut-off {chuan}, the student's score {diem}).",
+      "diemKhongSo": "{clb} filled its seats with students who scored higher on the challenge.",
+      "huyChuong": "Students who ranked {clb} with a higher medal were considered first.",
+      "huyChuongBangDiem": "The student tied on score with other students; those who gave {clb} a higher medal were considered first.",
+      "giuCho": "{clb} kept seats for students with a reserved place, so the student did not get in.",
+      "bocTham": "The student tied with {n} other students on everything, competing for the last {k} seats; the lottery number did not win.",
+      "bocThamCho": "The student tied with {n} other students on everything, competing for the last {k} seats; the lottery number did not win. Number {vt} on the waiting list.",
+      "chuaDat": "The student did not reach the {moc} point mark for {clb}.",
+      "chuaLam": "The student did not take the challenge for {clb}, so was not considered for this club.",
+      "dongClb": "{clb} did not have enough members, so it is not running this term.",
+      "khongDangKy": "No club was chosen for this session, so the student was placed in {clb} (open club).",
+      "hetNguyenVong": "All chosen clubs in this session were full, so the student was placed in {clb} (open club).",
+      "khac": "Your school can explain this result in more detail."
     }
   }
 }

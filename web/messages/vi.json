@@ -1427,7 +1427,54 @@
       "nhac_han_48h": "Còn dưới 2 ngày để nộp đăng ký câu lạc bộ cho {hocKy}.",
       "nhac_han_6h": "Còn dưới 6 giờ để nộp đăng ký câu lạc bộ cho {hocKy}.",
       "nhac_dang_ky": "Nhà trường nhắc bạn nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "ket_qua_cong_bo": "Kết quả câu lạc bộ cho {hocKy} đã được công bố.",
       "khac": "Bạn có một thông báo mới."
+    },
+    "xemKetQua": "Xem kết quả"
+  },
+  "ketQua": {
+    "tieuDe": "Kết quả câu lạc bộ",
+    "lede": "Mỗi buổi bạn có một câu lạc bộ. Bên dưới là câu lạc bộ của bạn, lý do, và vì sao các lựa chọn khác chưa vào được.",
+    "chuaCo": "Nhà trường chưa công bố kết quả câu lạc bộ.",
+    "veCong": "Về trang câu lạc bộ",
+    "clbKhongRo": "Câu lạc bộ (không còn trong danh sách)",
+    "nguyenVong": "Nguyện vọng {nv}",
+    "chuaCoCho": "Chưa có chỗ ở buổi này",
+    "chuaCoChoGiaiThich": "Nhà trường sẽ liên hệ để xếp bạn vào một câu lạc bộ còn chỗ.",
+    "cacLuaChonKhac": "Các lựa chọn khác của bạn",
+    "chip": {
+      "vao": "Đã vào",
+      "tuDo": "CLB Tự do",
+      "cho": "Danh sách chờ thứ {vt}",
+      "chuaVao": "Chưa vào",
+      "khongMo": "Không mở kỳ này"
+    },
+    "bocTham": {
+      "tieuDe": "Số bốc thăm của bạn",
+      "so": "Số bốc thăm: {so}",
+      "khong": "Kỳ này không cần dùng số bốc thăm của bạn.",
+      "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi bạn bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được."
+    },
+    "dai": {
+      "coKetQua": "Kết quả câu lạc bộ đã được công bố.",
+      "xem": "Xem kết quả"
+    },
+    "lyDo": {
+      "vao": "Học sinh được xếp vào {clb} – nguyện vọng {nv}.",
+      "vaoKhongHang": "Học sinh được xếp vào {clb}.",
+      "diem": "{clb} đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn {chuan}, điểm của học sinh {diem}).",
+      "diemKhongSo": "{clb} đủ chỗ với học sinh có điểm thử thách cao hơn.",
+      "huyChuong": "Học sinh đặt huy chương cao hơn ở {clb} được xét trước.",
+      "huyChuongBangDiem": "Học sinh bằng điểm với học sinh khác; học sinh có huy chương cao hơn ở {clb} được xét trước.",
+      "giuCho": "{clb} dành chỗ cho học sinh đã được giữ chỗ nên học sinh chưa vào được.",
+      "bocTham": "Học sinh bằng {n} học sinh khác ở mọi tiêu chí, tranh {k} chỗ cuối; số bốc thăm chưa trúng.",
+      "bocThamCho": "Học sinh bằng {n} học sinh khác ở mọi tiêu chí, tranh {k} chỗ cuối; số bốc thăm chưa trúng. Đứng thứ {vt} danh sách chờ.",
+      "chuaDat": "Học sinh chưa đạt mốc {moc} điểm của {clb}.",
+      "chuaLam": "Học sinh chưa làm bài thử thách của {clb} nên chưa được xét ở CLB này.",
+      "dongClb": "{clb} không đủ thành viên tối thiểu nên tạm không mở kỳ này.",
+      "khongDangKy": "Chưa đăng ký CLB nào ở buổi này nên được xếp vào {clb} (CLB Tự do).",
+      "hetNguyenVong": "Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào {clb} (CLB Tự do).",
+      "khac": "Nhà trường có thể giải thích thêm về kết quả này."
     }
   }
 }
