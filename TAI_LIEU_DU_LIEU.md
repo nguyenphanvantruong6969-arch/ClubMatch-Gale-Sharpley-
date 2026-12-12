@@ -453,7 +453,7 @@ tìm chỗ sai.
             └── sinh_du_lieu.py     21 734 B · 496 dòng
 ```
 
-`.claude/settings.json` chỉ đăng ký một hook Stop cho phiên làm việc của Claude (`.claude/hooks/handoff_khi_day_ngu_canh.py`: nhắc ghi tệp bàn giao `docs/phien/` khi ngữ cảnh gần đầy); nó không đụng tới phần mềm hay dữ liệu. Các kỹ năng khác trong `.claude/skills/` (soát mã, Google Forms, xử lí raw, dựng workspace) nằm ngoài phạm vi mục này.
+`.claude/settings.json` chỉ cấu hình phiên làm việc của Claude: danh sách lệnh được chạy không cần hỏi (test, lint, git trên nhánh `claude/…`) và lệnh phải hỏi (force-push, xoá nhánh/CSDL Neon), cùng hai hook Stop (`.claude/hooks/handoff_khi_day_ngu_canh.py`: nhắc ghi tệp bàn giao `docs/phien/` khi ngữ cảnh gần đầy; `.claude/hooks/chua_xong_khi_dung.py`: nhắc commit, push, mở PR khi việc trên nhánh còn dở); nó không đụng tới phần mềm hay dữ liệu. Các kỹ năng khác trong `.claude/skills/` (soát mã, Google Forms, xử lí raw, dựng workspace) nằm ngoài phạm vi mục này.
 
 ### 4.1 · Toàn văn `SKILL.md`
 
