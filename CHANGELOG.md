@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — C0 (web): thử nền Neon cho phương án C (không đổi migration, không đụng kiosk)
+
+- Mục/tệp: `scripts/neon/chuyen_doi.py` (đổi SQL Supabase sang Neon: `auth.uid()` thành `app.uid()`, `auth.users` thành `neon_auth."user"`, vai `anon` thành `anonymous`), `web/neon/tests/stub_neon.sql` (giả lập Neon, chỉ cho test), `web/neon/00_nen_neon.sql` (nền của ứng dụng trên Neon: `app.uid()`, `service_role`), `tests/test_w2_rls.py` (biến `W2_DB_KIEU=neon`), `tests/test_w4_l3.py` (30 ca kho tệp bỏ qua ở kiểu Neon, thêm 1 ca đóng cửa), `.github/workflows/web.yml` (bước Neon trong job `rls`), `docs/ke_hoach/web/C0_KET_QUA_THU_NEON.md`.
+- Kết quả: kiểu Neon 996 ca đạt, 30 bỏ qua (kho tệp, mục C4); kiểu Supabase vẫn 1025 đạt. Kết luận: đi tiếp C1, còn 4 điều kiểm trên Neon thật.
+- Tests: `tests/test_c0_neon.py` (4 ca), `tests/test_w4_l3.py::test_neon_khong_co_kho_thi_tu_choi_moi_tep`.
+
 ## 2026-12-12 — W4 (web): kiểm tra địa chỉ blob: trước khi đọc thời lượng video
 
 - `web/src/components/lam_bai/LamBai.tsx` (`docThoiLuong`): tạo địa chỉ blob: từ một `Blob` mới bọc tệp (không chép dữ liệu) và chỉ gán `src` khi địa chỉ bắt đầu bằng `blob:`. Cảnh báo CodeQL js/xss-through-dom trên PR #52 (thẻ video tách rời, chỉ đọc thời lượng tệp của chính học sinh). Không đổi hành vi.
