@@ -1,0 +1,857 @@
+{
+ "dinhDang": 1,
+ "buoi": [
+  "T2",
+  "T3"
+ ],
+ "clb": [
+  {
+   "ma": "CLB001",
+   "ten": "A Cờ vua",
+   "buoi": "T2",
+   "loai": "Tự do",
+   "chiTieu": null,
+   "diemSan": null,
+   "phong": "P1",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB002",
+   "ten": "B Robot",
+   "buoi": "T2",
+   "loai": "Giới hạn",
+   "chiTieu": 4,
+   "diemSan": null,
+   "phong": "P2",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB003",
+   "ten": "C Toán",
+   "buoi": "T2",
+   "loai": "Tuyển chọn",
+   "chiTieu": 3,
+   "diemSan": 5,
+   "phong": "P3",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB004",
+   "ten": "D Cầu lông",
+   "buoi": "T2",
+   "loai": "Giới hạn",
+   "chiTieu": 4,
+   "diemSan": null,
+   "phong": "P4",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB005",
+   "ten": "A Bóng rổ",
+   "buoi": "T3",
+   "loai": "Tự do",
+   "chiTieu": null,
+   "diemSan": null,
+   "phong": "P5",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB006",
+   "ten": "B Âm nhạc",
+   "buoi": "T3",
+   "loai": "Giới hạn",
+   "chiTieu": 4,
+   "diemSan": null,
+   "phong": "P6",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB007",
+   "ten": "C Lập trình",
+   "buoi": "T3",
+   "loai": "Tuyển chọn",
+   "chiTieu": 3,
+   "diemSan": 6,
+   "phong": "P7",
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB008",
+   "ten": "D Hội họa",
+   "buoi": "T3",
+   "loai": "Giới hạn",
+   "chiTieu": 4,
+   "diemSan": null,
+   "phong": "P8",
+   "sucChuaPhong": 30
+  }
+ ],
+ "hocSinh": [
+  {
+   "ma": "S000",
+   "hoTen": "HS 0",
+   "lop": "10A0",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 5,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S003",
+   "hoTen": "HS 3",
+   "lop": "10A0",
+   "nv": [
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB007",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S006",
+   "hoTen": "HS 6",
+   "lop": "10A0",
+   "nv": [
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 9,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 6,
+     "huyChuong": "Đồng"
+    }
+   ]
+  },
+  {
+   "ma": "S009",
+   "hoTen": "HS 9",
+   "lop": "10A0",
+   "nv": [
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB003",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S012",
+   "hoTen": "HS 12",
+   "lop": "10A0",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    }
+   ]
+  },
+  {
+   "ma": "S015",
+   "hoTen": "HS 15",
+   "lop": "10A0",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 9,
+     "huyChuong": "Vàng"
+    }
+   ]
+  },
+  {
+   "ma": "S001",
+   "hoTen": "HS 1",
+   "lop": "10A1",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB003",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB007",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    }
+   ]
+  },
+  {
+   "ma": "S004",
+   "hoTen": "HS 4",
+   "lop": "10A1",
+   "nv": [
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S007",
+   "hoTen": "HS 7",
+   "lop": "10A1",
+   "nv": [
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB003",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 9,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S010",
+   "hoTen": "HS 10",
+   "lop": "10A1",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 4,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    }
+   ]
+  },
+  {
+   "ma": "S013",
+   "hoTen": "HS 13",
+   "lop": "10A1",
+   "nv": [
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 8,
+     "huyChuong": "Đồng"
+    }
+   ]
+  },
+  {
+   "ma": "S002",
+   "hoTen": "HS 2",
+   "lop": "10A2",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 10,
+     "huyChuong": "Vàng"
+    }
+   ]
+  },
+  {
+   "ma": "S005",
+   "hoTen": "HS 5",
+   "lop": "10A2",
+   "nv": [
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 10,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S008",
+   "hoTen": "HS 8",
+   "lop": "10A2",
+   "nv": [
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 10,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB007",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "S011",
+   "hoTen": "HS 11",
+   "lop": "10A2",
+   "nv": [
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 5,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": "Vàng"
+    }
+   ]
+  },
+  {
+   "ma": "S014",
+   "hoTen": "HS 14",
+   "lop": "10A2",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB004",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 9,
+     "huyChuong": "Đồng"
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB007",
+     "thi": true,
+     "diem": 8,
+     "huyChuong": "Vàng"
+    },
+    {
+     "clb": "CLB008",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Bạc"
+    },
+    {
+     "clb": "CLB005",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB006",
+     "thi": false,
+     "diem": null,
+     "huyChuong": "Đồng"
+    }
+   ]
+  }
+ ]
+}

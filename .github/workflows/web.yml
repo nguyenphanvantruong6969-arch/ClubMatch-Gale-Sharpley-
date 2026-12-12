@@ -1,0 +1,71 @@
+name: Web (clubmatch-web)
+
+# Chi chay khi doi web/** hoac chinh tep nay. KHONG sua tests.yml.
+on:
+  push:
+    paths: ["web/**", ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["web/**", ".github/workflows/web.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  web:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Build (sentinel secrets, to prove they never reach the browser)
+        run: npx next build
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
+          TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sentinel-anon-key
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      - name: No secret in client bundles
+        run: node scripts/check-bundle-secrets.mjs
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
+          TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
+
+  rls:
+    name: RLS matrix (Postgres 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      W2_PG_HOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-dev.txt
+      - name: Ma tran RLS W2 + W3 + W4 (stub Supabase + migrations)
+        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py

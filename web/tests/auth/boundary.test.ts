@@ -1,0 +1,36 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const SRC = join(__dirname, "..", "..", "src");
+function files(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? files(p) : /\.(ts|tsx)$/.test(n) ? [p] : [];
+  });
+}
+const ALL = files(SRC).map((p) => ({ p: p.slice(SRC.length + 1), s: readFileSync(p, "utf8") }));
+const SERVER_ONLY = ["lib/supabase/admin", "lib/supabase/server", "lib/auth/session", "lib/auth/guard"];
+
+describe("server/client boundary", () => {
+  it("service-role code is `server-only` and the only file that reads the key", () => {
+    const admin = ALL.find((f) => f.p === join("lib", "supabase", "admin.ts"))!;
+    expect(admin.s).toContain('import "server-only"');
+    const readers = ALL.filter((f) => f.s.includes("SUPABASE_SERVICE_ROLE_KEY")).map((f) => f.p);
+    expect(readers).toEqual([join("lib", "supabase", "admin.ts")]);
+  });
+  it("no client component imports a server-only module", () => {
+    const clients = ALL.filter((f) => /^\s*["']use client["']/.test(f.s));
+    expect(clients.length).toBeGreaterThan(0);
+    for (const c of clients) for (const m of SERVER_ONLY) expect(c.s, `${c.p} imports ${m}`).not.toContain(m);
+  });
+  it("no NEXT_PUBLIC_ variable holds a secret", () => {
+    for (const f of ALL) expect(f.s, f.p).not.toMatch(/NEXT_PUBLIC_[A-Z_]*(SERVICE|SECRET)/);
+  });
+  it("server-only modules declare it", () => {
+    for (const m of SERVER_ONLY) {
+      const f = ALL.find((x) => x.p === `${m}.ts`)!;
+      expect(f.s, m).toContain('import "server-only"');
+    }
+  });
+});

@@ -1,0 +1,1146 @@
+{
+  "brand": {
+    "name": "ClubMatch"
+  },
+  "a11y": {
+    "skip": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main sections",
+    "menu": "Menu",
+    "/how-it-works": "How it works",
+    "/demo": "Try the demo",
+    "/research": "Research",
+    "/faq": "FAQ"
+  },
+  "lang": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "footer": {
+    "label": "Footer links",
+    "project": "A student research project.",
+    "links": {
+      "/privacy": "Privacy",
+      "/terms": "Terms",
+      "/contact": "Contact"
+    }
+  },
+  "meta": {
+    "/": {
+      "title": "ClubMatch: every result has a reason",
+      "description": "Fair school club allocation with a public lottery, so everyone can read why they got their club."
+    },
+    "/how-it-works": {
+      "title": "How it works",
+      "description": "From registration to a result with a reason: four steps to a fair club allocation."
+    },
+    "/demo": {
+      "title": "Try the algorithm",
+      "description": "Watch students propose, clubs hold or reject, one step at a time."
+    },
+    "/research": {
+      "title": "Research",
+      "description": "The research question, the mechanism and the references of the project."
+    },
+    "/faq": {
+      "title": "FAQ",
+      "description": "Common questions from students, parents and schools."
+    },
+    "/privacy": {
+      "title": "Privacy (draft)",
+      "description": "What data is kept, where and for how long. A draft, not yet in force."
+    },
+    "/terms": {
+      "title": "Terms (draft)",
+      "description": "Terms of use. A draft, not yet in force."
+    },
+    "/contact": {
+      "title": "Contact",
+      "description": "How to reach the project team."
+    },
+    "/sign-in": {
+      "title": "Sign in",
+      "description": "Sign in with Google or a 6-digit code sent by email."
+    },
+    "/sign-out": {
+      "title": "Sign out",
+      "description": "End your session."
+    },
+    "/s/[org]": {
+      "title": "Student home",
+      "description": "Area for students."
+    },
+    "/t/[org]": {
+      "title": "Teacher home",
+      "description": "Area for teachers."
+    },
+    "/a/[org]": {
+      "title": "School admin home",
+      "description": "Area for school admins."
+    },
+    "/super": {
+      "title": "System admin",
+      "description": "Area for system admins."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address. Try going back to the home page.",
+    "home": "Back to home"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Club allocation for schools",
+      "title": "Every result has a reason.",
+      "lede": "Students rank clubs honestly. The school allocates places fairly with a public lottery, and everyone can read why they landed in their club.",
+      "ctaDemo": "Try the algorithm",
+      "ctaHow": "See how it works",
+      "figure": "Illustration: one student proposes to three clubs. One club holds the place, two clubs reject.",
+      "student": "Student",
+      "clubA": "Robotics",
+      "clubB": "Drama",
+      "clubC": "Chess"
+    },
+    "school": {
+      "eyebrow": "For schools",
+      "title": "One place for the whole term, instead of paper lists and loose spreadsheets.",
+      "body": "Teachers describe their clubs and seats, students register, the school runs the allocation once and publishes it. The offline Windows edition still works when there is no network.",
+      "points": {
+        "p1": {
+          "term": "Clear capacities",
+          "text": "Every club has seats, a type (free, limited, selective) and a person in charge."
+        },
+        "p2": {
+          "term": "Results you can explain",
+          "text": "Each student gets one sentence of reason. The school answers parents with that same sentence."
+        },
+        "p3": {
+          "term": "Re-runs give the same result",
+          "text": "The same data and the same lottery numbers always give the same allocation."
+        }
+      }
+    },
+    "family": {
+      "eyebrow": "For students and parents",
+      "title": "Rank in the order you really like. The algorithm does the rest.",
+      "body": "With this method, reporting your true order is the best strategy for every student. You do not need to guess which club will be less popular. When the result arrives you see the reason and, if the lottery decided, your lottery number.",
+      "sampleNote": "Example with sample data"
+    },
+    "judge": {
+      "eyebrow": "For judges",
+      "title": "Three things you can check yourself.",
+      "rows": {
+        "r1": {
+          "name": "Mechanism",
+          "text": "Student-proposing deferred acceptance by Gale and Shapley, with soft reserves and one public lottery.",
+          "link": "Read the research page"
+        },
+        "r2": {
+          "name": "Step by step",
+          "text": "Watch students propose, clubs hold or reject, then compare the final allocation.",
+          "link": "Try the demo"
+        },
+        "r3": {
+          "name": "Matches the real software",
+          "text": "The web demo gives results identical to the software engine on three sample scenarios.",
+          "link": "See the FAQ"
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Four steps",
+      "title": "From registration to result",
+      "items": {
+        "s1": {
+          "name": "Register",
+          "text": "Students pick clubs and rank them in the order they like."
+        },
+        "s2": {
+          "name": "Challenge",
+          "text": "Selective clubs have a short test. Scores decide who gets priority."
+        },
+        "s3": {
+          "name": "Allocate",
+          "text": "The algorithm runs once, using a lottery order that was published first."
+        },
+        "s4": {
+          "name": "Result",
+          "text": "Each student sees their club and the reason."
+        }
+      }
+    },
+    "cta": {
+      "title": "Want to see the algorithm at work?",
+      "body": "Step through three small scenarios. No sign-in needed.",
+      "button": "Try the algorithm"
+    }
+  },
+  "sample": {
+    "label": "Sample data, not a real student",
+    "club": "Chess Club",
+    "chip": "Placed · choice 2",
+    "reason": "Robotics filled up with students who scored higher on the challenge. Chess is the next club on your list with a free seat, and you keep that seat.",
+    "stubLabel": "Lottery number",
+    "stubNumber": "0427",
+    "stubNote": "This number sets the order when other students have the same standing."
+  },
+  "how": {
+    "lede": "Four steps. Each has a person who does it and something you can check afterwards.",
+    "steps": {
+      "s1": {
+        "name": "Register choices",
+        "body": "Students pick the clubs they want and rank them from most liked. Clubs come in three types: free (anyone can join), limited (a fixed number of seats) and selective (seats and an entry test). Each day a student has three medals, gold, silver and bronze, to show which clubs matter most; each club receives at most one medal."
+      },
+      "s2": {
+        "name": "Challenge",
+        "body": "Only selective clubs have a short test. The club sets a pass mark. A student below the pass mark is not considered for that club; among those who pass, a higher score has priority."
+      },
+      "s3": {
+        "name": "Allocate",
+        "body": "Each student proposes to the first club on their list. A club tentatively holds its highest-priority proposers up to its seats and rejects the rest. A rejected student proposes to the next club. When nobody is rejected any more, the allocation is final. When several students stand equal, a lottery order published in advance breaks the tie, and it does not change after it is locked."
+      },
+      "s4": {
+        "name": "Result and reason",
+        "body": "The student sees the club they were placed in, which choice it was, and one sentence of reason. If the lottery decided, they see their lottery number. A student who did not register, or who was rejected everywhere, is placed in a free club that still has seats."
+      }
+    },
+    "exampleTitle": "This is what a result looks like",
+    "exampleBody": "This is sample data to show the layout. The reason is always one short sentence, and the lottery number appears only when the draw itself decided.",
+    "ctaDemo": "Watch each step in the demo"
+  },
+  "faq": {
+    "lede": "Short answers to what students, parents and schools often ask.",
+    "items": [
+      {
+        "q": "Do I lose out if I rank in the order I really like?",
+        "a": "No. This method has the students propose first (Gale and Shapley, 1962). When the clubs' priority rules are fixed, reporting your true order is the best strategy for a student, so there is no need to work out which club fewer people will pick."
+      },
+      {
+        "q": "How does the lottery work?",
+        "a": "Each student gets one lottery number for the whole run. It is used only when students stand equal. The order is locked after the first run and the same seed always gives the same numbers. A late student is inserted at random without changing the relative order of students already in."
+      },
+      {
+        "q": "What are medals?",
+        "a": "Each day a student has three medals, gold, silver and bronze. They say which clubs matter more to you when students need to be told apart. Each club receives at most one medal."
+      },
+      {
+        "q": "What are the three club types?",
+        "a": "Free: unlimited, anyone who picks it gets in. Limited: a fixed number of seats, priority by medal and then the lottery. Selective: seats and an entry test, priority by test score first."
+      },
+      {
+        "q": "What if I do not register in time?",
+        "a": "A student with no valid registration is placed in the free club with the fewest members that day, ties broken by lottery order. The student and the homeroom teacher are both told."
+      },
+      {
+        "q": "What if I am rejected by every choice?",
+        "a": "That cannot happen if the list contains a free club. If it does not, the student is placed in a free club with seats left and invited to a later round."
+      },
+      {
+        "q": "Is the demo the real engine?",
+        "a": "No. The demo is a small version for watching each step. It has no reserved seats or medals and does not produce real results. The project checked that the demo gives results identical to the software engine on three sample scenarios."
+      },
+      {
+        "q": "Are the numbers on this site from a real survey?",
+        "a": "No. All test numbers in the project are simulated data. This site publishes no real survey or statistics yet."
+      },
+      {
+        "q": "Where is my data stored?",
+        "a": "This introduction site stores no student data. When the version with accounts launches, the data is planned to live in Singapore and only necessary information will be collected. Details are in the privacy draft, which is waiting for legal advice."
+      },
+      {
+        "q": "Who can see my result?",
+        "a": "Planned: a student sees their own, a parent sees their child's (read only), a club teacher sees the club they run, and the school admin sees the whole school."
+      },
+      {
+        "q": "What if I think a result is wrong?",
+        "a": "The design lets a student file a complaint and the school reviews it under the published rules. Every run is recorded and repeatable, so the school can check each step."
+      },
+      {
+        "q": "Why is it called Gale–Shapley?",
+        "a": "After the mathematicians David Gale and Lloyd Shapley, who published the algorithm in 1962. Lloyd Shapley and Alvin Roth received the 2012 Nobel Prize in Economics for work on stable matching."
+      },
+      {
+        "q": "Does it work without a network?",
+        "a": "Yes. The Windows software runs offline for one school and is the cross-check for the web version."
+      }
+    ]
+  },
+  "draft": {
+    "banner": "Draft, not in force, waiting for legal advice.",
+    "updated": "Last updated: 10 December 2026"
+  },
+  "privacy": {
+    "lede": "What data is kept, where, who can see it and for how long.",
+    "sections": [
+      {
+        "title": "This introduction site",
+        "body": "This site has no accounts and stores no student information. There are no ads and no third-party trackers."
+      },
+      {
+        "title": "What is planned once accounts exist",
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results and lottery numbers. No phone numbers and no full date of birth."
+      },
+      {
+        "title": "Where data lives",
+        "body": "Planned: servers in Singapore, the closest region to Vietnam. Storing data outside Vietnam needs the school's consent under personal data protection rules. This point is not settled."
+      },
+      {
+        "title": "Who can see it",
+        "body": "A student sees their own data. A parent sees, but cannot edit, the linked child's data. A club teacher sees the club they run. The school admin sees their own school's data."
+      },
+      {
+        "title": "Students are minors",
+        "body": "The school's consent and a parent's consent are needed before processing a student's data. Only the minimum needed to allocate clubs is collected."
+      },
+      {
+        "title": "Deleting data",
+        "body": "A student, parent or school can ask for data to be deleted. The log of allocation runs is kept without names so that results can still be checked."
+      },
+      {
+        "title": "Backups",
+        "body": "Backups are encrypted and kept for at most 90 days."
+      }
+    ]
+  },
+  "terms": {
+    "lede": "The conditions for using this site and, later, the club allocation service.",
+    "sections": [
+      {
+        "title": "Purpose",
+        "body": "This is a student science research project. The site introduces how clubs are allocated and lets you try an illustrative demo."
+      },
+      {
+        "title": "The demo is for illustration only",
+        "body": "The demo is not the real engine and produces no allocation that counts for any school."
+      },
+      {
+        "title": "Simulated numbers",
+        "body": "All test numbers stated are simulated data. They are not a survey or the results of a real school."
+      },
+      {
+        "title": "Once accounts exist",
+        "body": "Each school owns its own data. Results follow the rules the school publishes before registration opens."
+      },
+      {
+        "title": "No warranty",
+        "body": "The site and the software are provided as they are, during a trial period. Content may change."
+      },
+      {
+        "title": "Changes to these terms",
+        "body": "This draft will be replaced by a final version after legal advice."
+      }
+    ]
+  },
+  "contact": {
+    "lede": "The project team answers by email.",
+    "emailLabel": "Email",
+    "email": "To be announced when the official site opens.",
+    "note": "Please do not send students' personal information by email."
+  },
+  "demo": {
+    "lede": "Watch each step: students propose, clubs hold or reject. Pick a scenario, then press Next step.",
+    "label": "Illustration, not the real engine",
+    "labelNote": "This small version has no reserved seats or medals. The three built-in scenarios give results identical to the software engine.",
+    "scenarioLabel": "Scenario",
+    "scenarios": {
+      "co-ban": {
+        "name": "Basic",
+        "desc": "8 students, 3 clubs. Robotics has an entry test."
+      },
+      "bang-diem": {
+        "name": "Equal scores",
+        "desc": "10 students, 4 clubs. Several students tie at Robotics, so the lottery decides."
+      },
+      "day-chuyen": {
+        "name": "Chain of rejections",
+        "desc": "14 students, 4 clubs. One rejection triggers many new proposals."
+      }
+    },
+    "clubs": {
+      "robot": "Robotics",
+      "drama": "Drama",
+      "chess": "Chess",
+      "garden": "Gardening"
+    },
+    "clubTest": "entry test",
+    "stageLabel": "Illustration stage",
+    "stageSummary": "Students are on the left, clubs on the right with seats held out of total seats. The full content is in the log below.",
+    "seats": "{held} / {capacity} seats",
+    "controls": {
+      "label": "Controls",
+      "step": "Next step",
+      "back": "Previous step",
+      "play": "Play",
+      "pause": "Pause",
+      "reset": "Start over",
+      "speed": "Speed",
+      "slow": "Slow",
+      "normal": "Medium",
+      "fast": "Fast"
+    },
+    "progress": "Step {n} of {total}",
+    "now": {
+      "start": "Not started. Press Next step.",
+      "done": "Done: nobody is rejected any more. The allocation below is final."
+    },
+    "events": {
+      "propose": "Round {round}: {student} proposes to {club}.",
+      "hold": "Round {round}: {club} holds a seat for {student}.",
+      "reject": "Round {round}: {club} rejects {student}. Reason: {reason}.",
+      "bumped": "Round {round}: {club} releases the seat held for {student}. Reason: {reason}.",
+      "out": "Round {round}: {student} has no choices left and no club."
+    },
+    "reason": {
+      "score": "students with higher test scores filled the seats",
+      "lottery": "equal standing, the lottery number decides"
+    },
+    "logTitle": "Step-by-step log",
+    "logLabel": "Log of the steps run so far",
+    "result": {
+      "title": "Final allocation",
+      "choice": "choice {n}",
+      "none": "no seat",
+      "placed": "Placed",
+      "matchKiosk": "Matches the real software's result",
+      "edited": "You changed the data, so this can no longer be compared with the software."
+    },
+    "edit": {
+      "title": "Change scores or choice order",
+      "hint": "After a change the demo starts over.",
+      "lottery": "Lottery number",
+      "score": "Test score at {club}",
+      "up": "Move {club} up for {student}",
+      "down": "Move {club} down for {student}",
+      "moved": "{club} for {student}: position {pos} of {total}",
+      "restore": "Restore the sample scenario",
+      "choiceN": "Choice {n}"
+    }
+  },
+  "research": {
+    "lede": "The mechanism, the properties known from the literature and the references. Sections written by the project author are left empty on purpose.",
+    "simNote": "All test numbers in the project are simulated data. This page states no figures yet.",
+    "placeholder": "This section is written by the project author. It has no content yet.",
+    "question": {
+      "title": "Research question"
+    },
+    "mechanism": {
+      "title": "Mechanism: RB-DA",
+      "intro": "RB-DA is a student-club matching algorithm made of four parts.",
+      "items": {
+        "i1": {
+          "name": "Student-proposing deferred acceptance",
+          "text": "Students propose in order of preference. A club tentatively holds its best proposals up to its capacity and rejects the rest; nobody is placed for sure until the algorithm stops (Gale and Shapley, 1962)."
+        },
+        "i2": {
+          "name": "Soft reserves, two passes",
+          "text": "Part of a club's seats is set aside for a priority group, but unused reserved seats go back to everyone else (Kominers and Sönmez, 2016)."
+        },
+        "i3": {
+          "name": "One single lottery",
+          "text": "Each student has one lottery number shared by all clubs to break ties. The order is locked after the first run, generated by a deterministic function, and can be published in advance."
+        },
+        "i4": {
+          "name": "Two-tier priority",
+          "text": "At a club with a test, students with a score come before those without; inside each group a higher score comes first, then the lottery number. Preference rank and earlier terms' outcomes are never used to compute priority."
+        }
+      }
+    },
+    "properties": {
+      "title": "Properties as stated in the literature",
+      "intro": "The sentences below restate what the literature shows for deferred acceptance with fixed priorities. They are not measurements made by this project.",
+      "items": {
+        "p1": "The outcome is stable: no student and club pair both prefer to leave the outcome and be matched to each other (Gale and Shapley, 1962).",
+        "p2": "Among all stable outcomes, the student-proposing one is best for every student at once (Gale and Shapley, 1962).",
+        "p3": "Reporting the true preference order is the best strategy for a student (Dubins and Freedman, 1981; Roth, 1982; Abdulkadiroğlu and Sönmez, 2003).",
+        "p4": "With soft reserves these properties hold when each club's choice function is substitutable (Kominers and Sönmez, 2016). The project checks this condition before using a new choice function.",
+        "p5": "Separating a signal of how much a student cares from the preference rank, like the project's medals, follows the direction of Abdulkadiroğlu, Che and Yasuda (2015), so that students still report their rank truthfully."
+      }
+    },
+    "refs": {
+      "title": "References",
+      "items": [
+        "Gale, D. and Shapley, L. S. (1962). College admissions and the stability of marriage. American Mathematical Monthly, 69(1), 9–15.",
+        "Dubins, L. E. and Freedman, D. A. (1981). Machiavelli and the Gale–Shapley algorithm. American Mathematical Monthly, 88(7), 485–494.",
+        "Roth, A. E. (1982). The economics of matching: stability and incentives. Mathematics of Operations Research, 7(4), 617–628.",
+        "Abdulkadiroğlu, A. and Sönmez, T. (2003). School choice: a mechanism design approach. American Economic Review, 93(3), 729–747.",
+        "Abdulkadiroğlu, A., Che, Y.-K. and Yasuda, Y. (2015). Expanding “choice” in school choice. American Economic Journal: Microeconomics, 7(1), 1–42.",
+        "Kominers, S. D. and Sönmez, T. (2016). Matching with slot-specific priorities: theory. Theoretical Economics, 11(2), 683–710."
+      ]
+    },
+    "results": {
+      "title": "Results"
+    },
+    "commentary": {
+      "title": "Commentary"
+    },
+    "demoLink": "Watch the algorithm step by step"
+  },
+  "hocKy": {
+    "canDangNhap": {
+      "title": "Sign in required",
+      "body": "This page is for school admins and club teachers. Sign in with your school account, then come back. Sign-in arrives with the next accounts step."
+    },
+    "chuaCauHinh": {
+      "title": "Database not connected",
+      "body": "The server has no Supabase address and key (SUPABASE_URL, SUPABASE_ANON_KEY). Tell whoever installed it."
+    },
+    "khongTimThay": {
+      "title": "Not found",
+      "body": "There is no such school or term, or your account is not allowed to see it."
+    },
+    "chung": {
+      "quayLai": "Back to the list of terms",
+      "daLuu": "Saved.",
+      "dong": "Close",
+      "chon": "Choose",
+      "xoa": "Delete",
+      "them": "Add",
+      "luu": "Save",
+      "khong": "No",
+      "co": "Yes",
+      "buoi": "Day",
+      "chiTieu": "Seats",
+      "chiTieuTuDo": "Unlimited",
+      "trangThai": "Status",
+      "chuaDuyet": "Awaiting approval",
+      "daDuyet": "Approved",
+      "khongCan": "No approval needed",
+      "loi": "Could not do that"
+    },
+    "admin": {
+      "title": "Terms",
+      "lede": "Each term moves through ten phases, from setup to archive. At every change of phase the system checks the conditions and says plainly what is missing.",
+      "danhSach": "Terms of this school",
+      "chuaCo": "No terms yet. Create the first one below.",
+      "taoTieuDe": "Create a new term",
+      "tenLabel": "Term name",
+      "tenHint": "For example: Term 1, 2026 to 2027",
+      "taoNut": "Create term",
+      "saoChepTieuDe": "Start from a previous term",
+      "saoChepMoTa": "Copies days, clubs, assigned teachers and the names of reserve groups. Copies no student data at all: no registrations, choices, medals, scores or results. Selective clubs must be approved again.",
+      "nguonLabel": "Source term",
+      "saoChepNut": "Copy",
+      "mo": "Open term"
+    },
+    "chiTiet": {
+      "giaiDoan": "Phase",
+      "hienTai": "Current phase: {giaiDoan}",
+      "tiepTheo": "Next step",
+      "chuyenNut": "Move to: {giaiDoan}",
+      "quayVe": "Go back to: {giaiDoan}",
+      "duDieuKien": "All conditions are met to move to {giaiDoan}.",
+      "thieuDieuKien": "Cannot move to {giaiDoan} yet. {n} things to do:",
+      "khongCoBuocTiep": "The term is archived; there is no later phase.",
+      "canhBao": "Note",
+      "hocSinhActive": "The school has {n} active students. Every day needs enough seats for all of them.",
+      "buoiTieuDe": "Days",
+      "buoiChuaCo": "No days yet.",
+      "buoiTen": "Day name",
+      "buoiThu": "Weekday",
+      "buoiKhoa": "Days can only be changed while the term is in Setup or Precheck.",
+      "clbTieuDe": "Clubs",
+      "clbChuaCo": "No clubs yet.",
+      "clbThemTieuDe": "Add a club",
+      "clbTen": "Club name",
+      "clbLoai": "Type",
+      "clbChoToiDa": "Maximum seats",
+      "clbChoHint": "Leave empty for a Free club.",
+      "clbLoaiHint": "Teachers can change the type when they fill in the setup form; it locks when registration opens.",
+      "duyetNut": "Approve",
+      "duyetHint": "Selective clubs must be approved before registration opens.",
+      "phuTrach": "In charge",
+      "chuaGan": "Nobody yet",
+      "ganNut": "Assign",
+      "goNut": "Remove",
+      "ganChon": "Choose a teacher",
+      "nhomTieuDe": "Reserve groups",
+      "nhomMoTa": "Seats held for the board or former members. Enter student codes, one per line (or separated by commas).",
+      "nhomTen": "Group name",
+      "nhomMa": "Student codes",
+      "nhomTaoNut": "Create group",
+      "nhomThemNut": "Add to group",
+      "nhomThanhVien": "{n} members",
+      "nhomChuaCo": "No reserve groups yet.",
+      "nhomChon": "Choose a group",
+      "nhomKhoa": "Reserve groups can only be changed up to the end of the Demand review phase.",
+      "xuatTieuDe": "Import workbook for the allocation software",
+      "xuatMoTa": "Download SO_NHAP_CLB.xlsx and import it into the allocation software on the school computer. It holds submitted registrations only.",
+      "xuatNut": "Download workbook",
+      "xuatCanhBao": "Registration is still open: the file holds only the registrations submitted so far.",
+      "xuatChuaMo": "The workbook is available once registration opens.",
+      "ketQuaTao": "Term created.",
+      "ketQuaSaoChep": "Copied: {days} days, {clubs} clubs, {staff} teachers, {reserve_groups} reserve groups.",
+      "ketQuaChuyen": "Moved to phase: {giaiDoan}.",
+      "ketQuaLuu": "Saved.",
+      "nhanHienTai": "Current",
+      "nhanDaQua": "Done",
+      "ketQuaNhac": "Reminded {n} students who have not submitted."
+    },
+    "giaiDoan": {
+      "SETUP": "Setup",
+      "PRECHECK": "Precheck",
+      "OPEN": "Open for registration",
+      "CLOSED": "Closed",
+      "DEMAND_REVIEW": "Demand review",
+      "ALLOCATED": "Allocated",
+      "PUBLISHED": "Published",
+      "APPEAL": "Appeals",
+      "MONITORING": "Monitoring",
+      "ARCHIVED": "Archived"
+    },
+    "loai": {
+      "FREE": "Free",
+      "LIMITED": "Limited",
+      "SELECTIVE": "Selective"
+    },
+    "lyDoLoai": {
+      "mo_nhom_duoc": "Because the club can open extra groups when it is crowded, every student who signs up gets a seat.",
+      "co_gioi_han_khong_ky_nang": "Because the club has limited seats and asks for no minimum skill: if crowded, medals first, then a draw.",
+      "co_gioi_han_can_ky_nang": "Because the club has limited seats and asks for a minimum skill: students take the challenge and must reach the score. The school board must approve it before registration opens."
+    },
+    "giaoVien": {
+      "title": "Your clubs",
+      "lede": "Fill in the setup form for each club. The system works out the club type from your answers and shows the reason.",
+      "chuaCo": "You have no clubs assigned yet. Ask the school board.",
+      "lichLabel": "1. Day, time and place of meetings",
+      "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
+      "choToiDaLabel": "Maximum seats",
+      "lyDoLabel": "Why extra groups are not possible",
+      "lyDoHint": "For example: the room holds only 30, or there is not enough equipment.",
+      "phongLabel": "Room capacity for each group",
+      "thanhVienLabel": "3. Minimum members for the club to run",
+      "kyNangLabel": "4. Does the club need a minimum skill?",
+      "thuThachLabel": "Challenge type",
+      "thuThach": {
+        "TRAC_NGHIEM": "Multiple choice",
+        "VIDEO": "Video",
+        "ANH": "Photo"
+      },
+      "diemSanLabel": "Minimum score, out of 10",
+      "diemSanHint": "A whole number from 0 to 10. Students below it are not considered.",
+      "loaiTuDong": "Club type (automatic)",
+      "luuNut": "Save form",
+      "khoa": "The type is locked because registration has opened. Only the description can change.",
+      "daLuu": "Form saved. Club type: {loai}.",
+      "canDuyet": "This club needs school board approval before registration opens.",
+      "chuaCoQuyen": "You cannot change the form in this phase.",
+      "thuThachLink": "Write entry challenges for Selective clubs"
+    },
+    "loi": {
+      "khong_du_quyen": "This account is not allowed to do that.",
+      "truong_chua_hoat_dong": "The school has not been approved yet.",
+      "chuyen_khong_hop_le": "Cannot move directly from phase {tu} to {den}.",
+      "chua_co_ngay": "There are no days yet. Add at least one.",
+      "chua_co_clb": "There are no clubs yet. Add at least one.",
+      "ngay_thieu_clb_tu_do": "Day {ngay} has no Free club. Every day needs at least one so every student surely has a seat.",
+      "ngay_thieu_suc_chua": "Day {ngay}: total seats are {suc_chua}, but there must be room for all {can} active students of the school. Add seats or a Free club.",
+      "tuyen_chon_chua_duyet": "Day {ngay} has a Selective club that is not approved. Approve it before registration opens.",
+      "tuyen_chon_thieu_thu_thach": "Day {ngay} has a Selective club without a valid challenge (challenge type and a score from 0 to 10).",
+      "cong_mo_chua_du_5_ngay": "Registration has been open for only {gio} hours. It must stay open at least 5 days (120 hours) before it can close.",
+      "demand_review_chua_du_48_gio": "Only {gio} hours of demand review have passed. 48 hours are needed so teachers can respond.",
+      "chua_co_lan_xep": "No allocation has run yet. Allocate before publishing.",
+      "khieu_nai_chua_du_3_ngay": "Appeals have been open for only {gio} hours. 3 days (72 hours) are needed.",
+      "free_du_bao_vuot_phong": "The forecast for Free club {clb} exceeds its room capacity. Prepare extra groups.",
+      "ten_hoc_ky_sai": "The term name must be 1 to 200 characters.",
+      "ten_hoc_ky_da_co": "The school already has a term with this name. Choose another.",
+      "thanh_vien_toi_thieu_sai": "Minimum members must be a positive whole number.",
+      "thieu_suc_chua_phong": "Enter the room capacity for each group (a positive whole number).",
+      "thieu_so_cho": "Enter the maximum seats (a positive whole number).",
+      "thieu_ly_do_gioi_han": "Say why extra groups are not possible.",
+      "thieu_loai_thu_thach": "Choose a challenge type.",
+      "diem_san_sai": "The minimum must be a whole number from 0 to 10.",
+      "khong_dang_nhap": "The sign-in session is missing or has expired. Sign in again.",
+      "khong_ket_noi": "Could not reach the data server. Try again in a few minutes.",
+      "da_ton_tai": "This data already exists.",
+      "du_lieu_sai": "The data is invalid or not allowed in this phase.",
+      "khong_tim_thay": "Data not found, or the account is not allowed to see it.",
+      "loi_chung": "Something unexpected went wrong. Try again.",
+      "ma_hoc_sinh_sai": "Student code {ma} is not valid.",
+      "ma_khong_tim_thay": "No active student found with code: {ma}.",
+      "ten_nhom_sai": "The group name must be 1 to 200 characters.",
+      "ten_clb_sai": "The club name must be 1 to 200 characters.",
+      "ten_buoi_sai": "The day name must be 1 to 64 characters.",
+      "chua_cau_hinh": "The server is not configured to reach the database.",
+      "khong_xac_thuc_duoc": "Could not confirm admin rights. Try again in a few minutes.",
+      "dk_khong_xuat_duoc": "The registration data could not be exported: {detail}",
+      "tep_khong_hop_le": "Invalid request.",
+      "ngay_chua_chon": "Session {ngay} has no club yet. Choose at least one club in every session before submitting.",
+      "khong_phai_hoc_sinh": "This account is not a student of the school, so it cannot register.",
+      "chua_mo_dang_ky": "Registration is not open right now.",
+      "chua_mo_thu_thach": "The challenge is only open while the term is in the registration stage.",
+      "khong_co_thu_thach": "That challenge was not found.",
+      "ngoai_thoi_gian": "The challenge is not open right now.",
+      "da_lam_thu_thach": "You have already taken this challenge.",
+      "ngan_hang_thieu": "The question bank is too small: difficulty {do_kho} needs {can} distinct ideas but has {co}.",
+      "het_gio": "Time is up.",
+      "het_gio_cau": "This question ran past {gioi_han_giay} seconds, so it counts as blank.",
+      "da_nop": "This attempt was already submitted.",
+      "sai_thu_tu": "Answer the question that is currently shown.",
+      "da_tra_loi": "This question was already answered.",
+      "dap_an_khong_hop_le": "That answer is not valid.",
+      "cau_khong_thuoc_bai": "This question is not part of your attempt.",
+      "qua_han_nop": "The submission deadline has passed.",
+      "thu_thach_da_khoa": "The challenge is locked: a student has started or the term is past the stage where it can be edited.",
+      "cau_hoi_khong_hop_le": "The question is not valid. Check the text, the choices and the answer.",
+      "co_cau_sai": "The difficulty mix must be non-negative whole numbers with a total of at least 1.",
+      "cau_thieu_noi_dung": "The question needs text (up to 1000 characters).",
+      "cau_do_kho_sai": "Difficulty must be Easy, Medium or Hard.",
+      "cau_nhom_sai": "A group name may only use letters, digits, dots, hyphens and underscores (up to 64 characters).",
+      "cau_diem_sai": "Points for a question are a whole number from 1 to 10.",
+      "cau_so_dap_an_sai": "A multiple choice question needs 2 to 6 choices, none left blank.",
+      "cau_dap_an_trung": "Two choices cannot be the same.",
+      "cau_thieu_dap_an_dung": "Select exactly one correct answer among the choices.",
+      "cau_dap_an_so_sai": "Enter the answer as a number.",
+      "cau_sai_so_sai": "Allowed tolerance is a number that is not negative.",
+      "cau_loai_sai": "The question type is not valid.",
+      "ngan_hang_qua_lon": "A bank holds at most {toi_da} questions.",
+      "cau_khong_hop_loai": "The question type does not fit this kind of challenge.",
+      "tep_qua_lon": "The file is too large.",
+      "tep_sai_loai": "The file is for another kind of challenge ({loai}).",
+      "loai_thu_thach_sai": "Choose a challenge type.",
+      "thoi_luong_sai": "Time to complete is between half a minute and 120 minutes.",
+      "gioi_han_cau_sai": "The limit per question is between 5 and 3600 seconds.",
+      "diem_dat_sai": "The pass mark is a whole number from 0 to 10.",
+      "cua_so_sai": "Enter a valid opening and closing time, with closing after opening.",
+      "nguong_nhanh_sai": "The too-fast threshold is 0 to 600 seconds, or empty.",
+      "media_khong_hop_le": "The file cannot be used: wrong type, wrong path or not in storage.",
+      "media_qua_lon": "The file is larger than 30 MB.",
+      "media_qua_dai": "The video is longer than 30 seconds.",
+      "khong_phai_media": "Only video/photo challenges have graders.",
+      "het_giai_doan_cham": "The term is no longer in a phase that allows grading, voiding or importing scores.",
+      "thieu_nguoi_cham": "At least {can} teachers must be assigned to the club to grade (currently {co}).",
+      "diem_khong_hop_le": "The score must be a whole number from 0 to 10.",
+      "chua_nop": "The student has not submitted this attempt.",
+      "csv_khong_hop_le": "The CSV file could not be read. It needs the columns student_code, club, score and at least one row.",
+      "csv_co_loi": "The file has {so_loi} rows with errors, so nothing was saved. Fix those rows and import again.",
+      "ma_hoc_sinh_khong_ton_tai": "This student code is not in the school.",
+      "clb_khong_ton_tai": "No club with this name in the term.",
+      "clb_khong_co_thu_thach": "This club has no challenge yet.",
+      "khong_liet_ke_clb": "The student did not list this club.",
+      "trung_dong": "This student and club already appear in an earlier row."
+    },
+    "tienDo": {
+      "tieuDe": "Registration progress",
+      "moNut": "View progress",
+      "moTa": "How many students have submitted, are drafting, or have not started, by class. Counts only: no one's choices are shown.",
+      "chuaMo": "Registration has not opened, so there is no data yet.",
+      "tong": "{nop} of {tong} students submitted",
+      "lop": "Class",
+      "khongLop": "No class",
+      "daNop": "Submitted",
+      "nhap": "Draft",
+      "chua": "Not started",
+      "tiLe": "Submitted share",
+      "nhacNut": "Remind students who have not submitted",
+      "nhacGhiChu": "Sends an in-app notification, at most once per student every 24 hours."
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "lede": "Use your Google account or get a 6-digit code by email. No password.",
+    "google": "Continue with Google",
+    "or": "or",
+    "emailLabel": "Email",
+    "emailHint": "A 6-digit sign-in code will be sent to this address.",
+    "sendCode": "Send code by email",
+    "codeSent": "Code sent to {email}. It is valid for a few minutes.",
+    "codeLabel": "6-digit code",
+    "codeHint": "Check your spam folder if it has not arrived.",
+    "verify": "Sign in",
+    "noCaptcha": "The anti-bot check is not configured on this server.",
+    "googleFailed": "Sign-in did not work. Please try again.",
+    "noSchool": "Signed in as {email}. This account does not belong to a school yet. Enter your school's invite code when you have one.",
+    "signOutTitle": "Sign out",
+    "signOutLede": "End your session on this device.",
+    "signOut": "Sign out"
+  },
+  "errors": {
+    "auth": {
+      "invalid_email": "That email address does not look right. Please check it.",
+      "invalid_code": "The code is exactly 6 digits.",
+      "code_wrong": "That code is not right. Check it or ask for a new one.",
+      "code_expired": "That code has expired. Ask for a new one.",
+      "captcha_failed": "Verification failed. Reload the page and try again.",
+      "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+      "not_configured": "Sign-in is not ready on this server.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "portal": {
+    "school": "School",
+    "account": "Account",
+    "soon": "Terms, clubs and registration will arrive in the next step.",
+    "signOut": "Sign out",
+    "student": {
+      "title": "Student home",
+      "lede": "Where you register for clubs and see your result."
+    },
+    "staff": {
+      "title": "Teacher home",
+      "lede": "Where you manage your clubs."
+    },
+    "admin": {
+      "title": "School admin home",
+      "lede": "Where you run the term, approve members and publish results."
+    },
+    "super": {
+      "title": "System admin",
+      "lede": "Approve new schools and watch the quotas."
+    }
+  },
+  "dangKy": {
+    "title": "Club registration",
+    "lede": "Choose clubs for each session, rank them from your favourite, then submit. You can change your mind until registration closes.",
+    "chuaCoHocKy": "Your school has not opened a term yet. You will register here once it does.",
+    "giaiDoan": {
+      "chuaMo": "It is not time to register yet. When registration opens, the clubs will appear here.",
+      "daDong": "Registration is closed. Your form is kept as it is; results will show here once published."
+    },
+    "daNop": "You have submitted your form.",
+    "han": "Registration closes in {ngay} days {gio} hours.",
+    "dangLuu": "Saving draft…",
+    "daLuuNhap": "Draft saved at {luc}.",
+    "buoiThu": "Session {ten} ({i}/{n})",
+    "chon": {
+      "tieuDe": "Choose clubs",
+      "goiY": "Tap a club to choose or remove it. Choose up to {toiDa}. Next you will put them in order.",
+      "khongCo": "There are no clubs to choose in this session yet.",
+      "daChon": "Chosen",
+      "chon": "Choose"
+    },
+    "cho": {
+      "dem": "{n} chosen / {cho} seats",
+      "nhan": "{n} students chose this club for {cho} seats",
+      "dong": "Busy",
+      "tuDo": "Free club: there is always room for you."
+    },
+    "xep": {
+      "tieuDe": "Rank your choices",
+      "goiY": "Put your favourite club first. Drag with the ⠿ handle, or use the Up / Down buttons.",
+      "rong": "You have not chosen any club in this session. Go back to choose.",
+      "len": "Move {ten} up one place",
+      "lenChu": "Up",
+      "xuong": "Move {ten} down one place",
+      "xuongChu": "Down",
+      "keo": "Drag {ten} to reorder"
+    },
+    "vaoViTri": "Club {ten}, position {vt} of {tong}",
+    "huyChuong": {
+      "tieuDe": "Medals",
+      "goiY": "Medals tell the school what you care about most when several students want the same club. You can change them freely; at first they follow the order you just set.",
+      "GOLD": "Gold",
+      "SILVER": "Silver",
+      "BRONZE": "Bronze",
+      "daDoi": "{m} medal is now on {ten}",
+      "nhacTuyenChon": "A Gold medal on a Selective club only counts as a tie-breaker, and only if you reach that club's score threshold.",
+      "daChinhTay": "You changed the medals by hand, so they no longer follow the order automatically.",
+      "chuaDat": "Not set"
+    },
+    "loai": {
+      "FREE": "Free",
+      "LIMITED": "Limited",
+      "SELECTIVE": "Selective"
+    },
+    "xem": {
+      "tieuDe": "Review and submit",
+      "goiY": "Check each session. After you submit you can still edit until registration closes.",
+      "chuaChon": "No club chosen.",
+      "sua": "Edit this session",
+      "suaSauNop": "You have submitted. If you edit, press Submit again at the bottom."
+    },
+    "quayLai": "Back",
+    "tiep": "Continue",
+    "nop": "Submit form",
+    "nopLai": "Submit again"
+  },
+  "thuThach": {
+    "ds": {
+      "title": "Entry challenges",
+      "lede": "For Selective clubs, write a short challenge that students take on their phones. The score decides each student's order of consideration for the club.",
+      "chuaCo": "You have not been assigned a Selective club yet.",
+      "chuaTao": "No challenge yet",
+      "soan": "Edit challenge",
+      "tao": "Create challenge"
+    },
+    "ok": {
+      "thuThachDaLuu": "Challenge settings saved.",
+      "cauDaLuu": "Question saved.",
+      "cauDaXoa": "Question deleted.",
+      "daNhap": "Imported {n} questions.",
+      "thuThachDaXoa": "Challenge deleted.",
+      "daGanNguoiCham": "Assigned graders to {n} grading slots.",
+      "daChamBai": "Saved your score for this submission.",
+      "cauDaHuy": "Question voided and {n} attempts regraded.",
+      "cauDaKhoiPhuc": "Question restored and {n} attempts regraded."
+    },
+    "loaiThuThach": {
+      "QUIZ": "Multiple choice and numeric quiz",
+      "MEDIA": "Video or photo submission"
+    },
+    "doKho": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "chung": {
+      "co": "Yes",
+      "khong": "No"
+    },
+    "cd": {
+      "loai": "Challenge type",
+      "loaiHint": "Multiple choice and numeric answers are marked automatically. Video or photo is graded by two independent graders. Cannot be changed after creation.",
+      "ten": "Challenge title (optional)",
+      "phut": "Time to complete (minutes)",
+      "phutHint": "Suggested: 8 to 12 minutes for 10 to 15 questions.",
+      "moiCau": "Limit per question (seconds)",
+      "moiCauHint": "Default 60 seconds. When a question runs out of time it counts as blank and the attempt moves to the next one.",
+      "diemDat": "Pass mark (0 to 10)",
+      "diemDatHint": "Below this mark a student is not considered for the club; from the mark upward students are ranked by score.",
+      "mo": "Opens at",
+      "dong": "Closes at",
+      "gioVn": "Vietnam time. Students must start before the closing time.",
+      "coCau": "Mix for each question set",
+      "coCauHint": "How many questions of each difficulty a student gets, for example 4 easy, 4 medium, 2 hard. Every student gets a different set with the same mix.",
+      "buoiDau": "Does the first session include a similar quick check?",
+      "buoiDauHint": "Choose Yes only if the club will really do it. Students see this notice before they start.",
+      "nguongNhanh": "Too-fast threshold (seconds)",
+      "nguongNhanhHint": "Answers faster than this show a reminder to read carefully. Leave empty to let the system work it out from other students (needs at least 5 attempts; otherwise 3 seconds).",
+      "luu": "Save settings",
+      "tao": "Create challenge"
+    },
+    "cau": {
+      "loai": "Question type",
+      "loaiMcq": "Multiple choice",
+      "loaiSo": "Numeric answer",
+      "loaiHint": "Pick the type, then fill in the matching part below; the other part is ignored.",
+      "noiDung": "Question text",
+      "deMedia": "Submission instructions (for example: film a video under 30 seconds introducing an experiment)",
+      "doKho": "Difficulty",
+      "dapAnMcq": "Choices (multiple choice)",
+      "dapAnDungSo": "Choice {so} is the correct answer",
+      "luaChon": "Choice {so}",
+      "dapAnMcqHint": "2 to 6 choices; leave unused boxes empty. Select exactly one correct answer.",
+      "dapAnSo": "Answer (numeric)",
+      "giaTri": "Answer",
+      "saiSo": "Allowed tolerance",
+      "dapAnSoHint": "An answer counts as correct if it differs by no more than the tolerance. Use 0 for an exact match.",
+      "nhom": "Variant group (optional)",
+      "nhomHint": "Questions in the same group ask the same idea in different ways. Each question set takes only one question per group, so neighbours do not get the same idea.",
+      "diem": "Points for this question",
+      "luu": "Save question",
+      "them": "Add question"
+    },
+    "soan": {
+      "title": "Challenge: {clb}",
+      "lede": "Write a question bank by difficulty. Every student gets a different set with the same mix, with questions and choices shuffled.",
+      "veDanhSach": "Club list",
+      "chuaDuyet": "This club has not been approved by the administrators yet. Students cannot take the challenge until it is approved.",
+      "khoaGiaiDoan": "The term is past the registration stage, so a new challenge cannot be created.",
+      "daKhoa": "A student has started the challenge or the term is past the registration stage, so settings and questions can no longer change (only the closing time can be extended).",
+      "thieuKhoaDichVu": "The server has no key configured for reading answers, so correct answers are not prefilled when editing; when you edit a question, choose the correct answer again.",
+      "caiDat": "Settings",
+      "tinhTrang": "Is the question bank big enough",
+      "dem": "{do_kho}: {co} distinct ideas, {can} needed.",
+      "nganHangDu": "The bank is big enough for the chosen mix.",
+      "nganHangChuaDu": "The bank is too small or has invalid questions:",
+      "loiCauSo": "Question {vi_tri}: {loi}",
+      "xemThu": "Preview as a student",
+      "xuat": "Download bank (JSON)",
+      "nganHang": "Question bank ({n} questions)",
+      "xoaCau": "Delete this question",
+      "themCau": "Add a question",
+      "nhap": "Import a bank from a file",
+      "nhapHint": "Use a JSON file downloaded with the button above (backup, or reuse next term). Every question must be valid for anything to be imported; imported questions are added after the existing bank.",
+      "tep": "JSON file",
+      "nhapNut": "Import",
+      "xoaThuThach": "Delete this whole challenge",
+      "ketQua": "Results and grading"
+    },
+    "meo": {
+      "title": "Writing good questions",
+      "hoiCachHieu": "Ask about understanding, not memory: a student who understands can work out the answer, one who only memorised cannot.",
+      "mucDo": "Each difficulty needs enough questions to draw a set without repeating an idea: write more than the number needed.",
+      "bienThe": "Write a few variants of the same idea and give them one group, so each student gets a different variant.",
+      "ngan": "Keep questions short and readable on a phone. Aim for about 8 to 12 minutes and 10 to 15 questions, including numeric answers."
+    },
+    "xem": {
+      "title": "Preview as a student",
+      "lede": "This is one question set drawn with the chosen mix, with questions and choices shuffled, as a student would see it.",
+      "quayLai": "Back to editing",
+      "boKhac": "Draw another set",
+      "khongGhi": "Preview only: no attempt is recorded and correct answers are not shown.",
+      "nganHangChuaDu": "A set could not be drawn because the bank is too small:",
+      "dauBai": "This score decides your order of consideration for the club.",
+      "dienSo": "The student types a number.",
+      "nopMedia": "The student films a video or takes a photo on the phone."
+    },
+    "trangThai": {
+      "GRADED": "Passed mark",
+      "BELOW_PASS": "Below mark",
+      "NOT_ATTEMPTED": "Not attempted",
+      "IN_PROGRESS": "In progress",
+      "PENDING": "Awaiting grading"
+    },
+    "co": {
+      "negative_discrimination": "Negative discrimination: the item may be faulty",
+      "too_easy": "Too easy (over 90 percent correct)",
+      "too_hard": "Too hard (under 20 percent correct)"
+    },
+    "kq": {
+      "title": "Challenge results: {clb}",
+      "lede": "Whole-number scores from 0 to 10; the pass mark is {diem}. These scores go into the score column of the allocation workbook.",
+      "veSoan": "Back to editing the challenge",
+      "denHangDoi": "Blind grading queue",
+      "khoaGiaiDoan": "The term is no longer in a phase that allows grading, voiding or importing scores.",
+      "tomTat": "Summary",
+      "ghiChuSoNhap": "Students below the mark keep their real score in the workbook (the allocation software applies the floor itself); students who did not take it are left blank, meaning not examined.",
+      "bang": "Score table",
+      "ma": "Code",
+      "ten": "Name",
+      "lop": "Class",
+      "diem": "Score",
+      "trangThai": "Status",
+      "nhapTay": "imported",
+      "phanTich": "Item analysis",
+      "phanTichHint": "Discrimination = share correct in the top third by score minus the bottom third; needs at least {m} submitted attempts. The too-easy/too-hard flags need at least {n} attempts that saw the item.",
+      "cau": "Item",
+      "soLuot": "Attempts",
+      "phanTramDung": "Share correct",
+      "doPhanBiet": "Discrimination",
+      "co": "Notes",
+      "daHuy": "voided",
+      "lyDo": "Reason",
+      "huyCau": "Void and regrade",
+      "khoiPhuc": "Restore item",
+      "huyHint": "Voiding an item regrades every student and is written to the audit log. School admins only.",
+      "chamMedia": "Grade video/photo submissions",
+      "lechTb": "Average gap between the two graders: {lech} points ({cap} submissions with both scores, {cho} still missing).",
+      "canhBaoLech": "The average gap is above 1.5 points: consider revising the grading criteria.",
+      "phanCong": "Assign graders to ungraded submissions",
+      "anDanh": "Video/photo submissions are graded blind: names and codes show to teachers only after every submission has a score (school admins see them at once)."
+    },
+    "csv": {
+      "title": "Import scores from a CSV file",
+      "hint": "For grading done elsewhere. Each row has the student code, the club name and a whole score from 0 to 10. If any row has an error, no row is written.",
+      "tep": "CSV file",
+      "dinhDang": "Columns: student_code, club, score.",
+      "xemTruoc": "Preview: {ok} valid rows, {loi} rows with errors, {ghide} rows will replace an existing score.",
+      "daGhi": "Saved {n} scores.",
+      "dong": "Row {dong}: {loi}",
+      "ghi": "Save {n} scores"
+    },
+    "cham": {
+      "title": "Grade submissions: {clb}",
+      "lede": "Submissions are anonymous: you only see a code. Give a whole score from 0 to 10 using the agreed criteria. The final score is the average of the two graders, rounded.",
+      "veKetQua": "Back to results",
+      "trong": "No submission has been assigned to you yet.",
+      "bai": "Submission {ma}",
+      "anhBai": "Photo of submission {ma}",
+      "khongMoDuoc": "This submission's file cannot be opened.",
+      "quaDai": "The clip is {giay} seconds, over 30: by convention it scores 0.",
+      "diem": "Score (0 to 10)",
+      "luu": "Save score",
+      "sua": "Change score"
+    }
+  },
+  "lamBai": {
+    "ds": {
+      "title": "Entry challenges",
+      "lede": "The Selective clubs you chose have their own short challenge. The score decides your order of consideration for the club.",
+      "chuaCo": "You have not chosen a Selective club with a challenge yet. Go to registration, choose a club, then come back here.",
+      "vao": "Take it",
+      "xem": "View",
+      "daNop": "Submitted",
+      "chuaLam": "Not started",
+      "dangLam": "In progress",
+      "dongLuc": "Closes at {gio}",
+      "veDangKy": "Back to registration"
+    },
+    "trang": {
+      "chuaMoDangKy": "The challenge is only open while the term is in the registration stage.",
+      "khongCo": "The challenge was not found, or you have not chosen this club."
+    },
+    "gioiThieu": {
+      "title": "Entry challenge",
+      "quyetDinh": "This score decides your order of consideration for the club.",
+      "quiz": "The challenge has multiple choice and numeric questions, one at a time.",
+      "media": "You film a video under 30 seconds or take a photo right on your phone.",
+      "thoiGian": "You have {phut} minutes.",
+      "moiCau": "Each question has at most {giay} seconds.",
+      "motLan": "You can only do it once. Your answers are saved after every question.",
+      "matMang": "If you lose connection, reopen this page and continue. The clock keeps running while you are offline.",
+      "buoiDau": "The first club session has a similar quick check.",
+      "batDau": "Start the challenge",
+      "chuaMo": "It is not the time to take this challenge, or you have already finished."
+    },
+    "lam": {
+      "dangTai": "Loading",
+      "conLai": "About {phut} minutes left",
+      "conDuoi1": "Less than 1 minute left",
+      "hetGio": "Time is up",
+      "han": "due {gio}",
+      "matMang": "Connection lost. Your work is saved up to the previous question. Keep this page open and you will continue when the connection is back.",
+      "thuLai": "Try again",
+      "cauSo": "Question {so} of {tong}",
+      "nhacNhanh": "You answered very fast – read the question carefully.",
+      "hetGioCau": "The previous question ran past {giay} seconds, so it counts as blank.",
+      "chonDapAn": "Choose one answer",
+      "dapSo": "Answer",
+      "dapSoHint": "Enter a number. A comma or a dot both work.",
+      "conCau": "{giay} seconds left on this question",
+      "sapHetGioCau": "This question is about to time out",
+      "moiCau": "Each question has at most {giay} seconds.",
+      "dangLuu": "Saving",
+      "luuTiep": "Save and go to the next question",
+      "luuCuoi": "Save the last question",
+      "dangNop": "Submitting"
+    },
+    "xacNhan": {
+      "title": "You have answered every question",
+      "body": "Press submit to finish. You cannot change answers after submitting.",
+      "nop": "Submit"
+    },
+    "daNop": {
+      "title": "You have submitted",
+      "hetGio": "Time ran out",
+      "body": "Your work has been recorded. The score will be used to consider you for the club.",
+      "lamLaiTitle": "You may retake once",
+      "lamLaiBody": "You answered many questions very fast, so you may retake the challenge once before the deadline. If you do not retake, your first score is kept.",
+      "lamLai": "Retake"
+    },
+    "media": {
+      "chon": "Film a video or take a photo",
+      "hint": "Video up to 30 seconds, file up to 30 MB. The phone camera opens.",
+      "dangTai": "Uploading",
+      "xong": "Uploaded: {ten}. Press save to send."
+    },
+    "loi": {
+      "khong_ket_noi": "Cannot connect. Keep this page open and try again.",
+      "khong_dang_nhap": "Your session ended. Sign in again and reopen the challenge to continue.",
+      "khong_du_quyen": "You cannot take this challenge. Check that you chose this club.",
+      "chua_mo_thu_thach": "The challenge is only open while the term is in the registration stage.",
+      "khong_co_thu_thach": "The challenge was not found.",
+      "ngoai_thoi_gian": "The challenge is not open right now.",
+      "da_lam_thu_thach": "You have already taken this challenge.",
+      "ngan_hang_thieu": "The challenge is not ready. Tell the teacher in charge of the club.",
+      "het_gio": "Time is up.",
+      "het_gio_cau": "This question ran out of time so it counts as blank.",
+      "da_nop": "Already submitted.",
+      "sai_thu_tu": "Your attempt was just updated. Continue with the question shown.",
+      "da_tra_loi": "This question was already answered.",
+      "dap_an_khong_hop_le": "That answer is not valid.",
+      "cau_khong_thuoc_bai": "This question is not part of your attempt.",
+      "qua_han_nop": "The submission deadline has passed.",
+      "media_khong_hop_le": "That file cannot be used. Choose another video or photo.",
+      "media_qua_lon": "The file is larger than 30 MB. Film a shorter clip or choose a smaller file.",
+      "media_qua_dai": "The video is longer than 30 seconds. Film a shorter one.",
+      "tai_len_loi": "Upload failed. Try again.",
+      "du_lieu_sai": "That request is not valid.",
+      "tep_khong_hop_le": "That request is not valid.",
+      "chua_cau_hinh": "The server is not ready. Try again later.",
+      "loi_chung": "Something went wrong. Try again."
+    }
+  }
+}

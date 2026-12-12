@@ -1,0 +1,1146 @@
+{
+  "brand": {
+    "name": "ClubMatch"
+  },
+  "a11y": {
+    "skip": "Bỏ qua, đến nội dung chính"
+  },
+  "nav": {
+    "label": "Mục chính",
+    "menu": "Mục lục",
+    "/how-it-works": "Cách hoạt động",
+    "/demo": "Chạy thử",
+    "/research": "Nghiên cứu",
+    "/faq": "Hỏi đáp"
+  },
+  "lang": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "footer": {
+    "label": "Liên kết cuối trang",
+    "project": "Dự án nghiên cứu khoa học học sinh.",
+    "links": {
+      "/privacy": "Quyền riêng tư",
+      "/terms": "Điều khoản",
+      "/contact": "Liên hệ"
+    }
+  },
+  "meta": {
+    "/": {
+      "title": "ClubMatch: mỗi kết quả đều có lý do",
+      "description": "Xếp học sinh vào câu lạc bộ công bằng, bốc thăm công khai, ai cũng đọc được lý do."
+    },
+    "/how-it-works": {
+      "title": "Cách hoạt động",
+      "description": "Từ đăng ký đến kết quả có lý do: bốn bước xếp câu lạc bộ công bằng."
+    },
+    "/demo": {
+      "title": "Chạy thử thuật toán",
+      "description": "Xem từng bước học sinh đề nghị, câu lạc bộ giữ chỗ hoặc từ chối."
+    },
+    "/research": {
+      "title": "Nghiên cứu",
+      "description": "Câu hỏi nghiên cứu, cơ chế và tài liệu tham khảo của dự án."
+    },
+    "/faq": {
+      "title": "Hỏi đáp",
+      "description": "Những câu hỏi thường gặp của học sinh, phụ huynh và nhà trường."
+    },
+    "/privacy": {
+      "title": "Quyền riêng tư (bản nháp)",
+      "description": "Dữ liệu nào được lưu, ở đâu, giữ bao lâu. Bản nháp, chưa có hiệu lực."
+    },
+    "/terms": {
+      "title": "Điều khoản (bản nháp)",
+      "description": "Điều khoản sử dụng. Bản nháp, chưa có hiệu lực."
+    },
+    "/contact": {
+      "title": "Liên hệ",
+      "description": "Cách liên hệ với nhóm dự án."
+    },
+    "/sign-in": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập bằng Google hoặc mã 6 số gửi qua email."
+    },
+    "/sign-out": {
+      "title": "Đăng xuất",
+      "description": "Kết thúc phiên đăng nhập."
+    },
+    "/s/[org]": {
+      "title": "Trang học sinh",
+      "description": "Khu vực dành cho học sinh."
+    },
+    "/t/[org]": {
+      "title": "Trang giáo viên",
+      "description": "Khu vực dành cho giáo viên."
+    },
+    "/a/[org]": {
+      "title": "Trang quản trị trường",
+      "description": "Khu vực dành cho quản trị trường."
+    },
+    "/super": {
+      "title": "Quản trị hệ thống",
+      "description": "Khu vực dành cho quản trị hệ thống."
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Địa chỉ này không có trang nào. Hãy quay về trang chủ.",
+    "home": "Về trang chủ"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Xếp câu lạc bộ cho trường học",
+      "title": "Mỗi kết quả đều có lý do.",
+      "lede": "Học sinh xếp nguyện vọng thật lòng. Nhà trường xếp chỗ công bằng, bốc thăm công khai, và ai cũng đọc được vì sao mình vào câu lạc bộ đó.",
+      "ctaDemo": "Chạy thử thuật toán",
+      "ctaHow": "Xem cách hoạt động",
+      "figure": "Minh hoạ: một học sinh đề nghị vào ba câu lạc bộ. Một câu lạc bộ giữ chỗ, hai câu lạc bộ từ chối.",
+      "student": "Học sinh",
+      "clubA": "Robot",
+      "clubB": "Sân khấu",
+      "clubC": "Cờ vua"
+    },
+    "school": {
+      "eyebrow": "Dành cho nhà trường",
+      "title": "Một nơi cho cả học kỳ, thay cho danh sách giấy và bảng tính rời.",
+      "body": "Giáo viên mô tả câu lạc bộ và chỗ ngồi, học sinh đăng ký, nhà trường chạy xếp chỗ một lần và công bố. Bản ngoại tuyến cho Windows vẫn dùng được khi không có mạng.",
+      "points": {
+        "p1": {
+          "term": "Chỉ tiêu rõ ràng",
+          "text": "Mỗi câu lạc bộ có số chỗ, loại (tự do, giới hạn, tuyển chọn) và người phụ trách."
+        },
+        "p2": {
+          "term": "Kết quả giải thích được",
+          "text": "Mỗi học sinh nhận một câu lý do. Ban giám hiệu trả lời phụ huynh bằng chính câu đó."
+        },
+        "p3": {
+          "term": "Chạy lại ra đúng kết quả",
+          "text": "Cùng dữ liệu và cùng số bốc thăm luôn cho cùng một bảng xếp."
+        }
+      }
+    },
+    "family": {
+      "eyebrow": "Dành cho học sinh và phụ huynh",
+      "title": "Xếp đúng thứ tự mình thích. Phần còn lại là việc của thuật toán.",
+      "body": "Với cách xếp này, khai thật thứ tự mong muốn là cách tốt nhất cho mỗi bạn. Không cần đoán câu lạc bộ nào ít người đăng ký. Khi có kết quả, bạn thấy lý do và, nếu máy bốc thăm quyết định, thấy cả số bốc thăm của mình.",
+      "sampleNote": "Ví dụ với dữ liệu mẫu"
+    },
+    "judge": {
+      "eyebrow": "Dành cho giám khảo",
+      "title": "Ba điều có thể tự kiểm tra.",
+      "rows": {
+        "r1": {
+          "name": "Cơ chế",
+          "text": "Student-proposing deferred acceptance của Gale và Shapley, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
+          "link": "Đọc trang nghiên cứu"
+        },
+        "r2": {
+          "name": "Từng bước",
+          "text": "Xem học sinh đề nghị, câu lạc bộ giữ hoặc từ chối, rồi đối chiếu bảng xếp cuối cùng.",
+          "link": "Chạy thử"
+        },
+        "r3": {
+          "name": "Khớp với phần mềm thật",
+          "text": "Bản chạy thử trên web cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu.",
+          "link": "Xem hỏi đáp"
+        }
+      }
+    },
+    "steps": {
+      "eyebrow": "Bốn bước",
+      "title": "Từ đăng ký đến kết quả",
+      "items": {
+        "s1": {
+          "name": "Đăng ký",
+          "text": "Học sinh chọn câu lạc bộ và xếp theo thứ tự thích."
+        },
+        "s2": {
+          "name": "Thử thách",
+          "text": "Câu lạc bộ tuyển chọn có bài thi ngắn. Điểm quyết định ai được ưu tiên."
+        },
+        "s3": {
+          "name": "Xếp chỗ",
+          "text": "Thuật toán chạy một lần, dùng một dãy số bốc thăm đã công bố."
+        },
+        "s4": {
+          "name": "Kết quả",
+          "text": "Mỗi học sinh xem câu lạc bộ của mình và lý do."
+        }
+      }
+    },
+    "cta": {
+      "title": "Muốn thấy thuật toán làm việc?",
+      "body": "Chạy thử từng bước với ba tình huống nhỏ. Không cần đăng nhập.",
+      "button": "Chạy thử thuật toán"
+    }
+  },
+  "sample": {
+    "label": "Dữ liệu mẫu, không phải học sinh thật",
+    "club": "Câu lạc bộ Cờ vua",
+    "chip": "Đã xếp · nguyện vọng 2",
+    "reason": "Robot đã đủ chỗ cho các bạn có điểm thử thách cao hơn. Cờ vua là câu lạc bộ kế tiếp trong danh sách của em còn chỗ, và em được giữ chỗ.",
+    "stubLabel": "Số bốc thăm",
+    "stubNumber": "0427",
+    "stubNote": "Con số này quyết định thứ tự khi các bạn khác có cùng điều kiện."
+  },
+  "how": {
+    "lede": "Bốn bước, mỗi bước có người làm và có thứ để kiểm tra lại.",
+    "steps": {
+      "s1": {
+        "name": "Đăng ký nguyện vọng",
+        "body": "Học sinh chọn các câu lạc bộ mình muốn và xếp theo thứ tự từ thích nhất. Câu lạc bộ có ba loại: tự do (ai cũng vào được), giới hạn (có số chỗ) và tuyển chọn (có số chỗ và bài thi). Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng để nói câu lạc bộ nào quan trọng nhất; mỗi câu lạc bộ nhận tối đa một huy chương."
+      },
+      "s2": {
+        "name": "Thử thách",
+        "body": "Chỉ câu lạc bộ tuyển chọn có bài thi ngắn. Câu lạc bộ đặt điểm đạt. Học sinh dưới điểm đạt không được xét ở câu lạc bộ đó; học sinh đạt thì điểm cao hơn được ưu tiên hơn."
+      },
+      "s3": {
+        "name": "Xếp chỗ",
+        "body": "Học sinh lần lượt đề nghị vào câu lạc bộ đầu tiên trong danh sách. Câu lạc bộ giữ tạm những bạn ưu tiên cao nhất đến hết số chỗ và từ chối phần còn lại. Bạn bị từ chối đề nghị tiếp câu lạc bộ kế. Khi không ai bị từ chối nữa, bảng xếp là cuối cùng. Khi nhiều bạn ngang điều kiện, một dãy số bốc thăm được công bố trước quyết định thứ tự, và dãy này không đổi sau khi khoá."
+      },
+      "s4": {
+        "name": "Kết quả và lý do",
+        "body": "Học sinh xem câu lạc bộ mình được xếp, thứ hạng nguyện vọng đó, và một câu lý do. Nếu máy bốc thăm quyết định, học sinh thấy số bốc thăm của mình. Học sinh không đăng ký hoặc bị từ chối hết sẽ được xếp vào một câu lạc bộ tự do còn chỗ."
+      }
+    },
+    "exampleTitle": "Một kết quả trông như thế này",
+    "exampleBody": "Đây là dữ liệu mẫu để minh hoạ cách trình bày. Lý do luôn là một câu ngắn, và con số bốc thăm chỉ hiện khi chính lần bốc thăm quyết định.",
+    "ctaDemo": "Xem từng bước trong bản chạy thử"
+  },
+  "faq": {
+    "lede": "Câu trả lời ngắn cho những điều học sinh, phụ huynh và nhà trường hay hỏi.",
+    "items": [
+      {
+        "q": "Xếp đúng thứ tự mình thích có bị thiệt không?",
+        "a": "Không. Cách xếp này do học sinh đề nghị trước (Gale và Shapley, 1962). Khi quy tắc ưu tiên của câu lạc bộ đã cố định, khai thật thứ tự mong muốn là cách tốt nhất cho học sinh, nên không cần tính toán xem câu lạc bộ nào ít người chọn."
+      },
+      {
+        "q": "Bốc thăm hoạt động thế nào?",
+        "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một hạt giống luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+      },
+      {
+        "q": "Huy chương là gì?",
+        "a": "Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng. Huy chương nói câu lạc bộ nào quan trọng với mình hơn khi cần phân biệt giữa các bạn ngang nhau. Mỗi câu lạc bộ nhận tối đa một huy chương."
+      },
+      {
+        "q": "Có ba loại câu lạc bộ khác nhau thế nào?",
+        "a": "Tự do: không giới hạn, ai chọn cũng vào được. Giới hạn: có số chỗ, ưu tiên theo huy chương rồi bốc thăm. Tuyển chọn: có số chỗ và bài thi, ưu tiên theo điểm thi trước."
+      },
+      {
+        "q": "Em không đăng ký kịp thì sao?",
+        "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong ngày, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
+      },
+      {
+        "q": "Nếu bị từ chối ở mọi nguyện vọng?",
+        "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
+      },
+      {
+        "q": "Bản chạy thử có phải động cơ thật không?",
+        "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu."
+      },
+      {
+        "q": "Con số trên trang này có phải khảo sát thật không?",
+        "a": "Không. Mọi số liệu kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa công bố khảo sát hay thống kê thật."
+      },
+      {
+        "q": "Dữ liệu của em được lưu ở đâu?",
+        "a": "Trang giới thiệu này không lưu dữ liệu học sinh. Khi bản có tài khoản ra mắt, dự kiến dữ liệu nằm ở Singapore và chỉ thu những thông tin cần thiết. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
+      },
+      {
+        "q": "Ai xem được kết quả của em?",
+        "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
+      },
+      {
+        "q": "Em thấy kết quả sai thì sao?",
+        "a": "Thiết kế cho phép học sinh gửi khiếu nại và nhà trường xem lại theo quy tắc đã công bố. Vì mọi lần chạy đều ghi lại và lặp lại được, nhà trường có thể kiểm tra từng bước."
+      },
+      {
+        "q": "Vì sao gọi là Gale–Shapley?",
+        "a": "Đó là tên hai nhà toán học David Gale và Lloyd Shapley, người công bố thuật toán năm 1962. Lloyd Shapley cùng Alvin Roth nhận giải Nobel Kinh tế năm 2012 cho các nghiên cứu về cách ghép cặp ổn định."
+      },
+      {
+        "q": "Có dùng được khi không có mạng không?",
+        "a": "Có. Phần mềm Windows chạy ngoại tuyến cho một trường và là công cụ đối chiếu với bản web."
+      }
+    ]
+  },
+  "draft": {
+    "banner": "Bản nháp, chưa có hiệu lực, chờ cố vấn pháp lý.",
+    "updated": "Cập nhật lần cuối: 10/12/2026"
+  },
+  "privacy": {
+    "lede": "Dữ liệu nào được lưu, ở đâu, ai xem được và giữ bao lâu.",
+    "sections": [
+      {
+        "title": "Trang giới thiệu này",
+        "body": "Trang này không có tài khoản và không lưu thông tin học sinh. Không có quảng cáo và không có công cụ theo dõi bên thứ ba."
+      },
+      {
+        "title": "Khi có tài khoản, dự kiến thu những gì",
+        "body": "Họ tên, lớp, địa chỉ email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ và số bốc thăm. Không thu số điện thoại và không thu ngày sinh đầy đủ."
+      },
+      {
+        "title": "Dữ liệu nằm ở đâu",
+        "body": "Dự kiến ở máy chủ tại Singapore, vì đó là vùng gần Việt Nam nhất. Việc lưu ngoài Việt Nam cần nhà trường đồng ý theo quy định về bảo vệ dữ liệu cá nhân. Mục này chưa được chốt."
+      },
+      {
+        "title": "Ai xem được",
+        "body": "Học sinh xem phần của mình. Phụ huynh xem, không sửa, phần của con đã liên kết. Giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách. Quản trị nhà trường xem dữ liệu của trường mình."
+      },
+      {
+        "title": "Học sinh là người chưa thành niên",
+        "body": "Cần có sự đồng ý của nhà trường và của phụ huynh trước khi xử lý dữ liệu của học sinh. Chỉ thu mức tối thiểu cần để xếp câu lạc bộ."
+      },
+      {
+        "title": "Xoá dữ liệu",
+        "body": "Học sinh, phụ huynh hoặc nhà trường có thể yêu cầu xoá dữ liệu. Nhật ký các lần chạy xếp chỗ được giữ ở dạng không nêu danh để kết quả vẫn kiểm tra lại được."
+      },
+      {
+        "title": "Sao lưu",
+        "body": "Bản sao lưu được mã hoá và giữ tối đa 90 ngày."
+      }
+    ]
+  },
+  "terms": {
+    "lede": "Điều kiện khi dùng trang và, sau này, dịch vụ xếp câu lạc bộ.",
+    "sections": [
+      {
+        "title": "Mục đích",
+        "body": "Đây là dự án nghiên cứu khoa học của học sinh. Trang này giới thiệu cách xếp câu lạc bộ và cho chạy thử một bản minh hoạ."
+      },
+      {
+        "title": "Bản chạy thử chỉ để minh hoạ",
+        "body": "Bản chạy thử không phải động cơ thật và không tạo ra kết quả xếp chỗ có giá trị với bất kỳ trường nào."
+      },
+      {
+        "title": "Số liệu mô phỏng",
+        "body": "Mọi số liệu kiểm thử được nêu là dữ liệu mô phỏng. Chúng không phải khảo sát hay kết quả của trường thật."
+      },
+      {
+        "title": "Khi có tài khoản",
+        "body": "Mỗi trường là chủ của dữ liệu của mình. Kết quả xếp chỗ theo quy tắc mà nhà trường công bố trước khi mở đăng ký."
+      },
+      {
+        "title": "Không bảo đảm",
+        "body": "Trang và phần mềm được cung cấp như hiện có, trong giai đoạn thử nghiệm. Nội dung có thể thay đổi."
+      },
+      {
+        "title": "Thay đổi điều khoản",
+        "body": "Bản nháp này sẽ được thay bằng bản chính thức sau khi có tư vấn pháp lý."
+      }
+    ]
+  },
+  "contact": {
+    "lede": "Nhóm dự án trả lời qua email.",
+    "emailLabel": "Email",
+    "email": "Đang cập nhật, sẽ công bố khi trang chính thức mở.",
+    "note": "Vui lòng không gửi thông tin cá nhân của học sinh qua email."
+  },
+  "demo": {
+    "lede": "Xem từng bước: học sinh đề nghị, câu lạc bộ giữ chỗ hoặc từ chối. Chọn một tình huống rồi bấm Bước tiếp theo.",
+    "label": "Minh hoạ, không phải động cơ thật",
+    "labelNote": "Bản thu nhỏ này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt động cơ của phần mềm.",
+    "scenarioLabel": "Tình huống",
+    "scenarios": {
+      "co-ban": {
+        "name": "Cơ bản",
+        "desc": "8 bạn, 3 câu lạc bộ. Robot có bài thi."
+      },
+      "bang-diem": {
+        "name": "Điểm bằng nhau",
+        "desc": "10 bạn, 4 câu lạc bộ. Nhiều bạn cùng điểm ở Robot nên bốc thăm quyết định."
+      },
+      "day-chuyen": {
+        "name": "Chuỗi từ chối",
+        "desc": "14 bạn, 4 câu lạc bộ. Một lần từ chối kéo theo nhiều lần đề nghị lại."
+      }
+    },
+    "clubs": {
+      "robot": "Robot",
+      "drama": "Sân khấu",
+      "chess": "Cờ vua",
+      "garden": "Làm vườn"
+    },
+    "clubTest": "có bài thi",
+    "stageLabel": "Sân khấu minh hoạ",
+    "stageSummary": "Bên trái là học sinh, bên phải là câu lạc bộ kèm số chỗ đã giữ trên tổng chỗ. Nội dung đầy đủ nằm ở nhật ký bên dưới.",
+    "seats": "{held} / {capacity} chỗ",
+    "controls": {
+      "label": "Điều khiển",
+      "step": "Bước tiếp theo",
+      "back": "Bước trước",
+      "play": "Chạy tự động",
+      "pause": "Tạm dừng",
+      "reset": "Làm lại",
+      "speed": "Tốc độ",
+      "slow": "Chậm",
+      "normal": "Vừa",
+      "fast": "Nhanh"
+    },
+    "progress": "Bước {n} trên {total}",
+    "now": {
+      "start": "Chưa bắt đầu. Bấm Bước tiếp theo.",
+      "done": "Xong: không còn ai bị từ chối. Bảng xếp bên dưới là bảng cuối cùng."
+    },
+    "events": {
+      "propose": "Vòng {round}: {student} đề nghị vào {club}.",
+      "hold": "Vòng {round}: {club} giữ chỗ cho {student}.",
+      "reject": "Vòng {round}: {club} từ chối {student}. Lý do: {reason}.",
+      "bumped": "Vòng {round}: {club} thôi giữ chỗ của {student}. Lý do: {reason}.",
+      "out": "Vòng {round}: {student} hết nguyện vọng, chưa có câu lạc bộ."
+    },
+    "reason": {
+      "score": "các bạn có điểm thi cao hơn đã lấp đầy chỗ",
+      "lottery": "ngang điều kiện, số bốc thăm quyết định"
+    },
+    "logTitle": "Nhật ký từng bước",
+    "logLabel": "Nhật ký các bước đã chạy",
+    "result": {
+      "title": "Bảng xếp cuối cùng",
+      "choice": "nguyện vọng {n}",
+      "none": "chưa có chỗ",
+      "placed": "Đã xếp",
+      "matchKiosk": "Khớp kết quả của phần mềm thật",
+      "edited": "Bạn đã đổi dữ liệu, nên bảng này không còn đối chiếu được với phần mềm."
+    },
+    "edit": {
+      "title": "Đổi điểm hoặc thứ tự nguyện vọng",
+      "hint": "Đổi xong, bản chạy thử bắt đầu lại từ đầu.",
+      "lottery": "Số bốc thăm",
+      "score": "Điểm thi tại {club}",
+      "up": "Đưa {club} của {student} lên",
+      "down": "Đưa {club} của {student} xuống",
+      "moved": "{club} của {student}: vị trí {pos} trên {total}",
+      "restore": "Khôi phục tình huống mẫu",
+      "choiceN": "Nguyện vọng {n}"
+    }
+  },
+  "research": {
+    "lede": "Cơ chế, tính chất đã biết trong tài liệu và danh mục tham khảo. Các mục do tác giả dự án viết được để trống có chủ ý.",
+    "simNote": "Mọi con số kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa nêu số liệu nào.",
+    "placeholder": "Mục này do tác giả dự án viết. Hiện chưa có nội dung.",
+    "question": {
+      "title": "Câu hỏi nghiên cứu"
+    },
+    "mechanism": {
+      "title": "Cơ chế: RB-DA",
+      "intro": "RB-DA là một thuật toán ghép học sinh với câu lạc bộ gồm bốn phần ghép lại.",
+      "items": {
+        "i1": {
+          "name": "Chấp nhận hoãn lại do học sinh đề nghị",
+          "text": "Học sinh đề nghị theo thứ tự nguyện vọng. Câu lạc bộ giữ tạm những đề nghị tốt nhất đến hết chỗ và từ chối phần còn lại; không ai được xếp chắc chắn cho đến khi thuật toán dừng (Gale và Shapley, 1962)."
+        },
+        "i2": {
+          "name": "Chỗ dành riêng mềm, hai lượt",
+          "text": "Một phần chỗ của câu lạc bộ dành cho nhóm được ưu tiên, nhưng chỗ chưa dùng được trả lại cho những người còn lại (Kominers và Sönmez, 2016)."
+        },
+        "i3": {
+          "name": "Một lần bốc thăm duy nhất",
+          "text": "Mỗi học sinh có một số bốc thăm dùng chung cho mọi câu lạc bộ để phá thế ngang bằng. Dãy số được khoá sau lần chạy đầu, sinh bằng hàm xác định, và có thể công bố trước."
+        },
+        "i4": {
+          "name": "Ưu tiên hai tầng",
+          "text": "Ở câu lạc bộ có thi, học sinh có điểm đứng trước người chưa có điểm; trong mỗi nhóm, điểm cao trước, rồi số bốc thăm. Thứ hạng nguyện vọng và kết quả kỳ trước không bao giờ được dùng để tính ưu tiên."
+        }
+      }
+    },
+    "properties": {
+      "title": "Tính chất theo tài liệu",
+      "intro": "Các câu dưới đây nêu lại kết luận của tài liệu cho thuật toán chấp nhận hoãn lại với quy tắc ưu tiên cố định. Chúng không phải kết quả đo của dự án.",
+      "items": {
+        "p1": "Kết quả ổn định: không có cặp học sinh và câu lạc bộ nào cùng muốn rời kết quả để về với nhau (Gale và Shapley, 1962).",
+        "p2": "Trong mọi kết quả ổn định, bản do học sinh đề nghị tốt nhất cho mọi học sinh cùng lúc (Gale và Shapley, 1962).",
+        "p3": "Khai thật thứ tự nguyện vọng là chiến lược tốt nhất cho học sinh (Dubins và Freedman, 1981; Roth, 1982; Abdulkadiroğlu và Sönmez, 2003).",
+        "p4": "Với chỗ dành riêng mềm, các tính chất trên giữ được khi hàm chọn của câu lạc bộ thoả điều kiện thay thế được (Kominers và Sönmez, 2016). Dự án kiểm điều kiện này trước khi dùng một hàm chọn mới.",
+        "p5": "Tách tín hiệu mức độ quan tâm khỏi thứ hạng nguyện vọng, như huy chương của dự án, theo hướng của Abdulkadiroğlu, Che và Yasuda (2015), để học sinh vẫn khai thật thứ hạng."
+      }
+    },
+    "refs": {
+      "title": "Tài liệu tham khảo",
+      "items": [
+        "Gale, D. và Shapley, L. S. (1962). College admissions and the stability of marriage. American Mathematical Monthly, 69(1), 9–15.",
+        "Dubins, L. E. và Freedman, D. A. (1981). Machiavelli and the Gale–Shapley algorithm. American Mathematical Monthly, 88(7), 485–494.",
+        "Roth, A. E. (1982). The economics of matching: stability and incentives. Mathematics of Operations Research, 7(4), 617–628.",
+        "Abdulkadiroğlu, A. và Sönmez, T. (2003). School choice: a mechanism design approach. American Economic Review, 93(3), 729–747.",
+        "Abdulkadiroğlu, A., Che, Y.-K. và Yasuda, Y. (2015). Expanding “choice” in school choice. American Economic Journal: Microeconomics, 7(1), 1–42.",
+        "Kominers, S. D. và Sönmez, T. (2016). Matching with slot-specific priorities: theory. Theoretical Economics, 11(2), 683–710."
+      ]
+    },
+    "results": {
+      "title": "Kết quả"
+    },
+    "commentary": {
+      "title": "Nhận định"
+    },
+    "demoLink": "Xem thuật toán chạy từng bước"
+  },
+  "hocKy": {
+    "canDangNhap": {
+      "title": "Cần đăng nhập",
+      "body": "Trang này dành cho quản trị và giáo viên của trường. Đăng nhập bằng tài khoản trường rồi quay lại. Chức năng đăng nhập sẽ có ở bước tài khoản kế tiếp."
+    },
+    "chuaCauHinh": {
+      "title": "Chưa kết nối cơ sở dữ liệu",
+      "body": "Máy chủ chưa có địa chỉ và khóa Supabase (SUPABASE_URL, SUPABASE_ANON_KEY). Báo người cài đặt."
+    },
+    "khongTimThay": {
+      "title": "Không tìm thấy",
+      "body": "Không có trường hoặc học kỳ này, hoặc tài khoản của bạn chưa có quyền xem."
+    },
+    "chung": {
+      "quayLai": "Quay lại danh sách học kỳ",
+      "daLuu": "Đã lưu.",
+      "dong": "Đóng",
+      "chon": "Chọn",
+      "xoa": "Xóa",
+      "them": "Thêm",
+      "luu": "Lưu",
+      "khong": "Không",
+      "co": "Có",
+      "buoi": "Buổi",
+      "chiTieu": "Chỉ tiêu",
+      "chiTieuTuDo": "Không giới hạn",
+      "trangThai": "Trạng thái",
+      "chuaDuyet": "Chờ duyệt",
+      "daDuyet": "Đã duyệt",
+      "khongCan": "Không cần duyệt",
+      "loi": "Chưa làm được"
+    },
+    "admin": {
+      "title": "Học kỳ",
+      "lede": "Mỗi học kỳ đi qua mười giai đoạn, từ chuẩn bị đến lưu trữ. Mỗi lần chuyển giai đoạn, hệ thống kiểm tra điều kiện và nói rõ điều gì còn thiếu.",
+      "danhSach": "Các học kỳ của trường",
+      "chuaCo": "Chưa có học kỳ nào. Tạo học kỳ đầu tiên bên dưới.",
+      "taoTieuDe": "Tạo học kỳ mới",
+      "tenLabel": "Tên học kỳ",
+      "tenHint": "Ví dụ: Học kỳ 1, 2026 đến 2027",
+      "taoNut": "Tạo học kỳ",
+      "saoChepTieuDe": "Tạo từ học kỳ trước",
+      "saoChepMoTa": "Sao chép buổi, câu lạc bộ, giáo viên phụ trách và tên nhóm dự trữ. Không sao chép bất kỳ dữ liệu học sinh nào: đăng ký, nguyện vọng, huy chương, điểm và kết quả. Câu lạc bộ Tuyển chọn phải được duyệt lại.",
+      "nguonLabel": "Học kỳ nguồn",
+      "saoChepNut": "Sao chép",
+      "mo": "Mở học kỳ"
+    },
+    "chiTiet": {
+      "giaiDoan": "Giai đoạn",
+      "hienTai": "Đang ở giai đoạn: {giaiDoan}",
+      "tiepTheo": "Bước tiếp theo",
+      "chuyenNut": "Chuyển sang: {giaiDoan}",
+      "quayVe": "Quay về: {giaiDoan}",
+      "duDieuKien": "Đủ điều kiện để chuyển sang {giaiDoan}.",
+      "thieuDieuKien": "Chưa thể chuyển sang {giaiDoan}. Còn {n} điều cần làm:",
+      "khongCoBuocTiep": "Học kỳ đã lưu trữ, không còn giai đoạn nào sau.",
+      "canhBao": "Lưu ý",
+      "hocSinhActive": "Trường hiện có {n} học sinh đang học. Mỗi buổi phải có đủ chỗ cho tất cả các em.",
+      "buoiTieuDe": "Các buổi",
+      "buoiChuaCo": "Chưa có buổi nào.",
+      "buoiTen": "Tên buổi",
+      "buoiThu": "Thứ",
+      "buoiKhoa": "Chỉ sửa được buổi khi học kỳ còn ở giai đoạn Chuẩn bị hoặc Kiểm tra.",
+      "clbTieuDe": "Câu lạc bộ",
+      "clbChuaCo": "Chưa có câu lạc bộ nào.",
+      "clbThemTieuDe": "Thêm câu lạc bộ",
+      "clbTen": "Tên câu lạc bộ",
+      "clbLoai": "Loại",
+      "clbChoToiDa": "Số chỗ tối đa",
+      "clbChoHint": "Câu lạc bộ Tự do để trống.",
+      "clbLoaiHint": "Giáo viên có thể đổi loại khi điền phiếu thiết lập; loại khóa lại khi mở đăng ký.",
+      "duyetNut": "Duyệt",
+      "duyetHint": "Câu lạc bộ Tuyển chọn phải được duyệt trước khi mở đăng ký.",
+      "phuTrach": "Phụ trách",
+      "chuaGan": "Chưa gán",
+      "ganNut": "Gán",
+      "goNut": "Gỡ",
+      "ganChon": "Chọn giáo viên",
+      "nhomTieuDe": "Nhóm dự trữ",
+      "nhomMoTa": "Chỗ giữ cho ban điều hành hoặc thành viên cũ. Nhập mã học sinh, mỗi dòng một mã (hoặc cách nhau bằng dấu phẩy).",
+      "nhomTen": "Tên nhóm",
+      "nhomMa": "Mã học sinh",
+      "nhomTaoNut": "Tạo nhóm",
+      "nhomThemNut": "Thêm vào nhóm",
+      "nhomThanhVien": "{n} thành viên",
+      "nhomChuaCo": "Chưa có nhóm dự trữ nào.",
+      "nhomChon": "Chọn nhóm",
+      "nhomKhoa": "Chỉ sửa được nhóm dự trữ đến hết giai đoạn Xem nhu cầu.",
+      "xuatTieuDe": "Sổ nhập cho phần mềm xếp",
+      "xuatMoTa": "Tải tệp SO_NHAP_CLB.xlsx rồi nhập vào phần mềm xếp trên máy trường. Chỉ gồm phiếu đã nộp.",
+      "xuatNut": "Tải Sổ nhập",
+      "xuatCanhBao": "Cổng đăng ký chưa đóng: tệp chỉ gồm các phiếu đã nộp đến lúc này.",
+      "xuatChuaMo": "Sổ nhập có sau khi mở đăng ký.",
+      "ketQuaTao": "Đã tạo học kỳ.",
+      "ketQuaSaoChep": "Đã sao chép: {days} buổi, {clubs} câu lạc bộ, {staff} giáo viên, {reserve_groups} nhóm dự trữ.",
+      "ketQuaChuyen": "Đã chuyển sang giai đoạn: {giaiDoan}.",
+      "ketQuaLuu": "Đã lưu.",
+      "nhanHienTai": "Hiện tại",
+      "nhanDaQua": "Đã qua",
+      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu."
+    },
+    "giaiDoan": {
+      "SETUP": "Chuẩn bị",
+      "PRECHECK": "Kiểm tra",
+      "OPEN": "Nhận đăng ký",
+      "CLOSED": "Đã đóng cổng",
+      "DEMAND_REVIEW": "Xem nhu cầu",
+      "ALLOCATED": "Đã xếp",
+      "PUBLISHED": "Đã công bố",
+      "APPEAL": "Khiếu nại",
+      "MONITORING": "Theo dõi",
+      "ARCHIVED": "Lưu trữ"
+    },
+    "loai": {
+      "FREE": "Tự do",
+      "LIMITED": "Giới hạn",
+      "SELECTIVE": "Tuyển chọn"
+    },
+    "lyDoLoai": {
+      "mo_nhom_duoc": "Vì câu lạc bộ mở thêm nhóm được nếu đông, nên em nào đăng ký cũng có chỗ.",
+      "co_gioi_han_khong_ky_nang": "Vì câu lạc bộ có giới hạn chỗ và không đòi kỹ năng tối thiểu: nếu đông, xét huy chương rồi bốc thăm.",
+      "co_gioi_han_can_ky_nang": "Vì câu lạc bộ có giới hạn chỗ và đòi kỹ năng tối thiểu: em phải làm thử thách và đạt mốc điểm. Cần ban quản lý duyệt trước khi mở đăng ký."
+    },
+    "giaoVien": {
+      "title": "Câu lạc bộ của thầy cô",
+      "lede": "Điền phiếu thiết lập cho từng câu lạc bộ. Hệ thống tự xác định loại câu lạc bộ từ các câu trả lời và cho thấy lý do.",
+      "chuaCo": "Thầy cô chưa được gán câu lạc bộ nào. Báo ban quản lý trường.",
+      "lichLabel": "1. Ngày, giờ và địa điểm sinh hoạt",
+      "moNhomLabel": "2. Nếu đông, câu lạc bộ có mở thêm nhóm được không?",
+      "choToiDaLabel": "Số chỗ tối đa",
+      "lyDoLabel": "Lý do không mở thêm nhóm",
+      "lyDoHint": "Ví dụ: phòng chỉ chứa 30 người, hoặc thiếu dụng cụ.",
+      "phongLabel": "Sức chứa của phòng mỗi nhóm",
+      "thanhVienLabel": "3. Số thành viên tối thiểu để câu lạc bộ hoạt động",
+      "kyNangLabel": "4. Câu lạc bộ có cần kỹ năng tối thiểu không?",
+      "thuThachLabel": "Loại thử thách",
+      "thuThach": {
+        "TRAC_NGHIEM": "Trắc nghiệm",
+        "VIDEO": "Video",
+        "ANH": "Ảnh"
+      },
+      "diemSanLabel": "Mốc tối thiểu, thang 10",
+      "diemSanHint": "Số nguyên từ 0 đến 10. Dưới mốc này sẽ không được xét.",
+      "loaiTuDong": "Loại câu lạc bộ (tự động)",
+      "luuNut": "Lưu phiếu",
+      "khoa": "Loại đã khóa vì đã mở đăng ký. Chỉ sửa được mô tả.",
+      "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
+      "canDuyet": "Câu lạc bộ này cần ban quản lý duyệt trước khi mở đăng ký.",
+      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
+      "thuThachLink": "Soạn thử thách vào câu lạc bộ Tuyển chọn"
+    },
+    "loi": {
+      "khong_du_quyen": "Tài khoản này không có quyền làm việc đó.",
+      "truong_chua_hoat_dong": "Trường chưa được duyệt hoạt động.",
+      "chuyen_khong_hop_le": "Không thể chuyển trực tiếp từ giai đoạn {tu} sang {den}.",
+      "chua_co_ngay": "Chưa có buổi nào. Thêm ít nhất một buổi.",
+      "chua_co_clb": "Chưa có câu lạc bộ nào. Thêm ít nhất một câu lạc bộ.",
+      "ngay_thieu_clb_tu_do": "Buổi {ngay} chưa có câu lạc bộ Tự do. Mỗi buổi cần ít nhất một để em nào cũng chắc chắn có chỗ.",
+      "ngay_thieu_suc_chua": "Buổi {ngay}: tổng chỗ là {suc_chua}, nhưng cần đủ chỗ cho tất cả {can} học sinh đang học của trường. Tăng chỗ hoặc thêm câu lạc bộ Tự do.",
+      "tuyen_chon_chua_duyet": "Buổi {ngay} có câu lạc bộ Tuyển chọn chưa được duyệt. Duyệt trước khi mở đăng ký.",
+      "tuyen_chon_thieu_thu_thach": "Buổi {ngay} có câu lạc bộ Tuyển chọn chưa có thử thách hợp lệ (loại thử thách và mốc điểm từ 0 đến 10).",
+      "cong_mo_chua_du_5_ngay": "Cổng mới mở được {gio} giờ. Cần mở ít nhất 5 ngày (120 giờ) mới đóng được.",
+      "demand_review_chua_du_48_gio": "Mới qua {gio} giờ xem nhu cầu. Cần đủ 48 giờ để giáo viên kịp phản hồi.",
+      "chua_co_lan_xep": "Chưa có lần xếp nào. Hãy xếp chỗ trước khi công bố.",
+      "khieu_nai_chua_du_3_ngay": "Khiếu nại mới mở {gio} giờ. Cần đủ 3 ngày (72 giờ).",
+      "free_du_bao_vuot_phong": "Dự báo câu lạc bộ Tự do {clb} vượt sức chứa phòng. Chuẩn bị thêm nhóm.",
+      "ten_hoc_ky_sai": "Tên học kỳ cần từ 1 đến 200 ký tự.",
+      "ten_hoc_ky_da_co": "Trường đã có học kỳ tên này. Chọn tên khác.",
+      "thanh_vien_toi_thieu_sai": "Số thành viên tối thiểu phải là số nguyên dương.",
+      "thieu_suc_chua_phong": "Nhập sức chứa của phòng cho mỗi nhóm (số nguyên dương).",
+      "thieu_so_cho": "Nhập số chỗ tối đa (số nguyên dương).",
+      "thieu_ly_do_gioi_han": "Cho biết lý do không mở thêm nhóm được.",
+      "thieu_loai_thu_thach": "Chọn loại thử thách.",
+      "diem_san_sai": "Mốc tối thiểu phải là số nguyên từ 0 đến 10.",
+      "khong_dang_nhap": "Phiên đăng nhập đã hết hoặc chưa có. Đăng nhập lại.",
+      "khong_ket_noi": "Không kết nối được máy chủ dữ liệu. Thử lại sau ít phút.",
+      "da_ton_tai": "Dữ liệu này đã có rồi.",
+      "du_lieu_sai": "Dữ liệu chưa hợp lệ hoặc không được phép ở giai đoạn này.",
+      "khong_tim_thay": "Không tìm thấy dữ liệu, hoặc tài khoản chưa có quyền.",
+      "loi_chung": "Có lỗi không mong muốn. Thử lại.",
+      "ma_hoc_sinh_sai": "Mã học sinh {ma} không hợp lệ.",
+      "ma_khong_tim_thay": "Không tìm thấy học sinh đang học có mã: {ma}.",
+      "ten_nhom_sai": "Tên nhóm cần từ 1 đến 200 ký tự.",
+      "ten_clb_sai": "Tên câu lạc bộ cần từ 1 đến 200 ký tự.",
+      "ten_buoi_sai": "Tên buổi cần từ 1 đến 64 ký tự.",
+      "chua_cau_hinh": "Máy chủ chưa cấu hình kết nối cơ sở dữ liệu.",
+      "khong_xac_thuc_duoc": "Chưa xác nhận được quyền quản trị. Thử lại sau ít phút.",
+      "dk_khong_xuat_duoc": "Dữ liệu đăng ký chưa xuất được: {detail}",
+      "tep_khong_hop_le": "Yêu cầu không hợp lệ.",
+      "ngay_chua_chon": "Buổi {ngay} chưa có câu lạc bộ nào. Mỗi buổi cần chọn ít nhất một câu lạc bộ trước khi nộp.",
+      "khong_phai_hoc_sinh": "Tài khoản này không phải học sinh của trường nên không đăng ký được.",
+      "chua_mo_dang_ky": "Cổng đăng ký không mở lúc này.",
+      "chua_mo_thu_thach": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
+      "khong_co_thu_thach": "Không tìm thấy thử thách này.",
+      "ngoai_thoi_gian": "Hiện không nằm trong thời gian mở thử thách.",
+      "da_lam_thu_thach": "Em đã làm thử thách này rồi.",
+      "ngan_hang_thieu": "Ngân hàng câu hỏi chưa đủ: độ khó {do_kho} cần {can} ý khác nhau nhưng mới có {co}.",
+      "het_gio": "Đã hết giờ làm bài.",
+      "het_gio_cau": "Câu này đã quá {gioi_han_giay} giây nên được tính là bỏ trống.",
+      "da_nop": "Bài đã nộp rồi.",
+      "sai_thu_tu": "Cần trả lời đúng câu đang hiện.",
+      "da_tra_loi": "Câu này đã trả lời rồi.",
+      "dap_an_khong_hop_le": "Câu trả lời không hợp lệ.",
+      "cau_khong_thuoc_bai": "Câu này không thuộc bài làm của em.",
+      "qua_han_nop": "Đã quá hạn nộp bài.",
+      "thu_thach_da_khoa": "Thử thách đã khóa: đã có học sinh làm bài hoặc đã qua giai đoạn cho phép sửa.",
+      "cau_hoi_khong_hop_le": "Câu hỏi chưa hợp lệ. Kiểm tra nội dung, các lựa chọn và đáp án.",
+      "co_cau_sai": "Cơ cấu độ khó cần là số nguyên không âm, tổng ít nhất 1.",
+      "cau_thieu_noi_dung": "Câu hỏi cần có nội dung (tối đa 1000 ký tự).",
+      "cau_do_kho_sai": "Độ khó phải là Dễ, Vừa hoặc Khó.",
+      "cau_nhom_sai": "Tên nhóm chỉ gồm chữ, số, dấu chấm, gạch ngang, gạch dưới (tối đa 64 ký tự).",
+      "cau_diem_sai": "Điểm của câu là số nguyên từ 1 đến 10.",
+      "cau_so_dap_an_sai": "Câu trắc nghiệm cần từ 2 đến 6 lựa chọn, mỗi lựa chọn không để trống.",
+      "cau_dap_an_trung": "Hai lựa chọn không được giống nhau.",
+      "cau_thieu_dap_an_dung": "Hãy chọn đúng một đáp án đúng trong các lựa chọn.",
+      "cau_dap_an_so_sai": "Nhập đáp số là một con số.",
+      "cau_sai_so_sai": "Sai số cho phép là số không âm.",
+      "cau_loai_sai": "Loại câu không hợp lệ.",
+      "ngan_hang_qua_lon": "Ngân hàng tối đa {toi_da} câu.",
+      "cau_khong_hop_loai": "Loại câu không hợp với loại thử thách này.",
+      "tep_qua_lon": "Tệp quá lớn.",
+      "tep_sai_loai": "Tệp thuộc loại thử thách khác ({loai}).",
+      "loai_thu_thach_sai": "Chọn loại thử thách.",
+      "thoi_luong_sai": "Thời gian làm bài từ nửa phút đến 120 phút.",
+      "gioi_han_cau_sai": "Giới hạn mỗi câu từ 5 đến 3600 giây.",
+      "diem_dat_sai": "Điểm đạt là số nguyên từ 0 đến 10.",
+      "cua_so_sai": "Nhập giờ mở và giờ đóng hợp lệ, giờ đóng sau giờ mở.",
+      "nguong_nhanh_sai": "Ngưỡng trả lời nhanh từ 0 đến 600 giây, hoặc để trống.",
+      "media_khong_hop_le": "Tệp chưa dùng được: sai loại, sai đường dẫn hoặc chưa có trong kho.",
+      "media_qua_lon": "Tệp lớn hơn 30 MB.",
+      "media_qua_dai": "Video dài hơn 30 giây.",
+      "khong_phai_media": "Chỉ thử thách quay/chụp mới có người chấm.",
+      "het_giai_doan_cham": "Học kỳ không còn ở giai đoạn cho phép chấm, huỷ câu hay nhập điểm.",
+      "thieu_nguoi_cham": "Cần ít nhất {can} giáo viên được gán vào câu lạc bộ để chấm (hiện có {co}).",
+      "diem_khong_hop_le": "Điểm phải là số nguyên từ 0 đến 10.",
+      "chua_nop": "Học sinh chưa nộp bài này.",
+      "csv_khong_hop_le": "Tệp CSV không đọc được. Cần cột student_code, club, score và ít nhất một dòng.",
+      "csv_co_loi": "Tệp có {so_loi} dòng lỗi nên chưa ghi gì. Sửa các dòng đó rồi nhập lại.",
+      "ma_hoc_sinh_khong_ton_tai": "Mã học sinh không có trong trường.",
+      "clb_khong_ton_tai": "Không có câu lạc bộ với tên này trong học kỳ.",
+      "clb_khong_co_thu_thach": "Câu lạc bộ này chưa có thử thách.",
+      "khong_liet_ke_clb": "Học sinh không có câu lạc bộ này trong danh sách nguyện vọng.",
+      "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước."
+    },
+    "tienDo": {
+      "tieuDe": "Tiến độ đăng ký",
+      "moNut": "Xem tiến độ",
+      "moTa": "Số em đã nộp, đang nháp và chưa bắt đầu theo lớp. Chỉ có số đếm, không có nguyện vọng của ai.",
+      "chuaMo": "Cổng đăng ký chưa mở, nên chưa có số liệu.",
+      "tong": "Đã nộp {nop} trên {tong} em",
+      "lop": "Lớp",
+      "khongLop": "Chưa có lớp",
+      "daNop": "Đã nộp",
+      "nhap": "Nháp",
+      "chua": "Chưa bắt đầu",
+      "tiLe": "Tỉ lệ nộp",
+      "nhacNut": "Nhắc các em chưa nộp",
+      "nhacGhiChu": "Gửi thông báo trong ứng dụng, mỗi em tối đa một lần mỗi 24 giờ."
+    }
+  },
+  "auth": {
+    "title": "Đăng nhập",
+    "lede": "Dùng tài khoản Google hoặc nhận mã 6 số qua email. Không cần mật khẩu.",
+    "google": "Tiếp tục với Google",
+    "or": "hoặc",
+    "emailLabel": "Email",
+    "emailHint": "Mã đăng nhập gồm 6 số sẽ gửi tới địa chỉ này.",
+    "sendCode": "Gửi mã qua email",
+    "codeSent": "Đã gửi mã tới {email}. Mã có hiệu lực trong ít phút.",
+    "codeLabel": "Mã 6 số",
+    "codeHint": "Kiểm tra cả thư mục thư rác nếu chưa thấy.",
+    "verify": "Đăng nhập",
+    "noCaptcha": "Bước xác minh chống tự động chưa được cấu hình trên máy chủ này.",
+    "googleFailed": "Đăng nhập chưa thành công. Hãy thử lại.",
+    "noSchool": "Đã đăng nhập bằng {email}. Tài khoản này chưa thuộc trường nào. Hãy nhập mã mời của trường khi có.",
+    "signOutTitle": "Đăng xuất",
+    "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
+    "signOut": "Đăng xuất"
+  },
+  "errors": {
+    "auth": {
+      "invalid_email": "Địa chỉ email chưa đúng. Hãy kiểm tra lại.",
+      "invalid_code": "Mã gồm đúng 6 chữ số.",
+      "code_wrong": "Mã chưa đúng. Hãy kiểm tra lại hoặc xin mã mới.",
+      "code_expired": "Mã đã hết hạn. Hãy xin mã mới.",
+      "captcha_failed": "Chưa xác minh được. Hãy tải lại trang và thử lại.",
+      "rate_limited": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+      "not_configured": "Đăng nhập chưa sẵn sàng trên máy chủ này.",
+      "failed": "Có lỗi xảy ra. Hãy thử lại."
+    }
+  },
+  "portal": {
+    "school": "Trường",
+    "account": "Tài khoản",
+    "soon": "Các chức năng của học kỳ, câu lạc bộ và đăng ký sẽ có ở bước tiếp theo.",
+    "signOut": "Đăng xuất",
+    "student": {
+      "title": "Trang học sinh",
+      "lede": "Nơi đăng ký câu lạc bộ và xem kết quả."
+    },
+    "staff": {
+      "title": "Trang giáo viên",
+      "lede": "Nơi quản lý câu lạc bộ của mình."
+    },
+    "admin": {
+      "title": "Trang quản trị trường",
+      "lede": "Nơi chạy học kỳ, duyệt thành viên và công bố kết quả."
+    },
+    "super": {
+      "title": "Quản trị hệ thống",
+      "lede": "Duyệt trường mới và theo dõi hạn mức."
+    }
+  },
+  "dangKy": {
+    "title": "Đăng ký câu lạc bộ",
+    "lede": "Chọn câu lạc bộ cho từng buổi, xếp theo mức em thích nhất, rồi nộp. Em sửa được cho tới khi cổng đóng.",
+    "chuaCoHocKy": "Trường chưa mở học kỳ nào. Khi mở, em sẽ đăng ký ở đây.",
+    "giaiDoan": {
+      "chuaMo": "Chưa đến lúc đăng ký. Khi cổng mở, em sẽ thấy các câu lạc bộ ở đây.",
+      "daDong": "Cổng đăng ký đã đóng. Phiếu của em được giữ nguyên; kết quả sẽ hiện ở đây khi được công bố."
+    },
+    "daNop": "Em đã nộp phiếu.",
+    "han": "Cổng đóng sau {ngay} ngày {gio} giờ.",
+    "dangLuu": "Đang lưu nháp…",
+    "daLuuNhap": "Đã lưu nháp lúc {luc}.",
+    "buoiThu": "Buổi {ten} ({i}/{n})",
+    "chon": {
+      "tieuDe": "Chọn câu lạc bộ",
+      "goiY": "Chạm vào câu lạc bộ để chọn hoặc bỏ chọn. Chọn tối đa {toiDa}. Bước sau em sẽ xếp thứ tự.",
+      "khongCo": "Buổi này chưa có câu lạc bộ nào để chọn.",
+      "daChon": "Đã chọn",
+      "chon": "Chọn"
+    },
+    "cho": {
+      "dem": "{n} người đã chọn / {cho} chỗ",
+      "nhan": "{n} người đã chọn trên {cho} chỗ",
+      "dong": "Đông",
+      "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
+    },
+    "xep": {
+      "tieuDe": "Xếp thứ tự",
+      "goiY": "Câu lạc bộ em thích nhất để ở trên cùng. Kéo bằng tay nắm ⠿, hoặc dùng nút Lên / Xuống.",
+      "rong": "Em chưa chọn câu lạc bộ nào ở buổi này. Quay lại bước trước để chọn.",
+      "len": "Đưa {ten} lên một bậc",
+      "lenChu": "Lên",
+      "xuong": "Đưa {ten} xuống một bậc",
+      "xuongChu": "Xuống",
+      "keo": "Kéo {ten} để đổi thứ tự"
+    },
+    "vaoViTri": "Câu lạc bộ {ten}, vị trí {vt} trên {tong}",
+    "huyChuong": {
+      "tieuDe": "Huy chương",
+      "goiY": "Huy chương cho nhà trường biết em ưu tiên điều gì khi nhiều bạn cùng chọn. Em có thể đổi tự do; ban đầu máy gợi ý theo thứ tự em vừa xếp.",
+      "GOLD": "Vàng",
+      "SILVER": "Bạc",
+      "BRONZE": "Đồng",
+      "daDoi": "Huy chương {m} giờ ở {ten}",
+      "nhacTuyenChon": "Huy chương Vàng ở câu lạc bộ Tuyển chọn chỉ dùng khi bằng điểm, và chỉ khi em vượt mốc điểm của câu lạc bộ đó.",
+      "daChinhTay": "Em đã chỉnh huy chương bằng tay, nên máy không tự đổi theo thứ tự nữa.",
+      "chuaDat": "Chưa đặt"
+    },
+    "loai": {
+      "FREE": "Tự do",
+      "LIMITED": "Giới hạn",
+      "SELECTIVE": "Tuyển chọn"
+    },
+    "xem": {
+      "tieuDe": "Xem lại và nộp",
+      "goiY": "Kiểm tra từng buổi. Nộp xong em vẫn sửa được cho tới khi cổng đóng.",
+      "chuaChon": "Chưa chọn câu lạc bộ nào.",
+      "sua": "Sửa buổi này",
+      "suaSauNop": "Em đã nộp. Nếu sửa, nhớ bấm Nộp lại ở cuối trang."
+    },
+    "quayLai": "Quay lại",
+    "tiep": "Tiếp tục",
+    "nop": "Nộp phiếu",
+    "nopLai": "Nộp lại"
+  },
+  "thuThach": {
+    "ds": {
+      "title": "Thử thách đầu vào",
+      "lede": "Với câu lạc bộ Tuyển chọn, thầy/cô soạn bài thử để học sinh làm trên điện thoại. Điểm bài thử quyết định thứ tự xét của em vào câu lạc bộ.",
+      "chuaCo": "Thầy/cô chưa được gán câu lạc bộ Tuyển chọn nào.",
+      "chuaTao": "Chưa tạo thử thách",
+      "soan": "Soạn thử thách",
+      "tao": "Tạo thử thách"
+    },
+    "ok": {
+      "thuThachDaLuu": "Đã lưu cài đặt thử thách.",
+      "cauDaLuu": "Đã lưu câu hỏi.",
+      "cauDaXoa": "Đã xóa câu hỏi.",
+      "daNhap": "Đã nhập {n} câu hỏi.",
+      "thuThachDaXoa": "Đã xóa thử thách.",
+      "daGanNguoiCham": "Đã gán người chấm cho {n} lượt chấm.",
+      "daChamBai": "Đã lưu điểm của bài.",
+      "cauDaHuy": "Đã bỏ câu và chấm lại {n} bài.",
+      "cauDaKhoiPhuc": "Đã khôi phục câu và chấm lại {n} bài."
+    },
+    "loaiThuThach": {
+      "QUIZ": "Bài trắc nghiệm và điền số",
+      "MEDIA": "Nộp video hoặc ảnh"
+    },
+    "doKho": {
+      "easy": "Dễ",
+      "medium": "Vừa",
+      "hard": "Khó"
+    },
+    "chung": {
+      "co": "Có",
+      "khong": "Không"
+    },
+    "cd": {
+      "loai": "Loại thử thách",
+      "loaiHint": "Trắc nghiệm và điền số được chấm tự động. Video hoặc ảnh do hai người chấm độc lập. Không đổi được sau khi tạo.",
+      "ten": "Tên thử thách (tùy chọn)",
+      "phut": "Thời gian làm bài (phút)",
+      "phutHint": "Gợi ý: 8 đến 12 phút cho 10 đến 15 câu.",
+      "moiCau": "Giới hạn mỗi câu (giây)",
+      "moiCauHint": "Mặc định 60 giây. Hết giờ một câu thì câu đó được tính là bỏ trống và bài chuyển sang câu kế.",
+      "diemDat": "Điểm đạt (0 đến 10)",
+      "diemDatHint": "Dưới mốc này em không được xét vào câu lạc bộ; từ mốc trở lên xếp theo điểm.",
+      "mo": "Mở lúc",
+      "dong": "Đóng lúc",
+      "gioVn": "Giờ Việt Nam. Học sinh phải bắt đầu làm trước giờ đóng.",
+      "coCau": "Cơ cấu mỗi bộ đề",
+      "coCauHint": "Số câu mỗi độ khó trong bộ của một học sinh, ví dụ 4 dễ, 4 vừa, 2 khó. Mỗi em nhận một bộ khác nhau nhưng cùng cơ cấu.",
+      "buoiDau": "Buổi sinh hoạt đầu có phần thử nhanh tương tự?",
+      "buoiDauHint": "Chỉ chọn Có nếu câu lạc bộ sẽ làm thật. Học sinh sẽ thấy thông báo này trước khi làm bài.",
+      "nguongNhanh": "Ngưỡng trả lời quá nhanh (giây)",
+      "nguongNhanhHint": "Trả lời nhanh hơn ngưỡng này thì hiện nhắc đọc kỹ câu hỏi. Để trống để hệ thống tự tính từ các bạn khác (cần ít nhất 5 bài; chưa đủ thì dùng 3 giây).",
+      "luu": "Lưu cài đặt",
+      "tao": "Tạo thử thách"
+    },
+    "cau": {
+      "loai": "Loại câu",
+      "loaiMcq": "Trắc nghiệm",
+      "loaiSo": "Điền số",
+      "loaiHint": "Chọn loại rồi điền đúng phần bên dưới; phần của loại kia sẽ bị bỏ qua.",
+      "noiDung": "Nội dung câu hỏi",
+      "deMedia": "Yêu cầu nộp bài (ví dụ: quay video dưới 30 giây giới thiệu một thí nghiệm)",
+      "doKho": "Độ khó",
+      "dapAnMcq": "Các lựa chọn (trắc nghiệm)",
+      "dapAnDungSo": "Lựa chọn {so} là đáp án đúng",
+      "luaChon": "Lựa chọn {so}",
+      "dapAnMcqHint": "Từ 2 đến 6 lựa chọn, bỏ trống ô không dùng. Chọn đúng một đáp án đúng.",
+      "dapAnSo": "Đáp số (điền số)",
+      "giaTri": "Đáp số",
+      "saiSo": "Sai số cho phép",
+      "dapAnSoHint": "Đáp số được tính đúng nếu lệch không quá sai số. Để 0 nếu phải đúng tuyệt đối.",
+      "nhom": "Nhóm biến thể (tùy chọn)",
+      "nhomHint": "Các câu cùng nhóm là cùng một ý hỏi theo cách khác. Mỗi bộ đề chỉ nhận một câu của mỗi nhóm, để hai em ngồi cạnh nhau không có cùng ý.",
+      "diem": "Điểm của câu",
+      "luu": "Lưu câu hỏi",
+      "them": "Thêm câu hỏi"
+    },
+    "soan": {
+      "title": "Thử thách: {clb}",
+      "lede": "Soạn ngân hàng câu hỏi theo độ khó. Mỗi học sinh nhận một bộ khác nhau, cùng cơ cấu, đã xáo câu và đáp án.",
+      "veDanhSach": "Danh sách câu lạc bộ",
+      "chuaDuyet": "Câu lạc bộ này chưa được ban quản lý duyệt. Học sinh chưa làm được thử thách cho đến khi được duyệt.",
+      "khoaGiaiDoan": "Học kỳ đã qua giai đoạn mở đăng ký nên không tạo thêm thử thách được.",
+      "daKhoa": "Đã có học sinh bắt đầu làm bài hoặc học kỳ đã qua giai đoạn mở đăng ký, nên không sửa được cài đặt và câu hỏi nữa (chỉ gia hạn được giờ đóng).",
+      "thieuKhoaDichVu": "Máy chủ chưa cấu hình khóa đọc đáp án nên đáp án đúng không hiện sẵn khi sửa; khi sửa một câu, hãy chọn lại đáp án đúng.",
+      "caiDat": "Cài đặt",
+      "tinhTrang": "Ngân hàng câu hỏi đã đủ chưa",
+      "dem": "{do_kho}: có {co} ý khác nhau, cần {can}.",
+      "nganHangDu": "Ngân hàng đủ cho cơ cấu đã chọn.",
+      "nganHangChuaDu": "Ngân hàng chưa đủ hoặc có câu chưa hợp lệ:",
+      "loiCauSo": "Câu số {vi_tri}: {loi}",
+      "xemThu": "Xem thử như học sinh",
+      "xuat": "Tải ngân hàng (JSON)",
+      "nganHang": "Ngân hàng câu hỏi ({n} câu)",
+      "xoaCau": "Xóa câu này",
+      "themCau": "Thêm câu hỏi",
+      "nhap": "Nhập ngân hàng từ tệp",
+      "nhapHint": "Dùng tệp JSON đã tải từ nút trên (sao lưu hoặc dùng lại kỳ sau). Tất cả câu phải hợp lệ thì mới nhập; câu nhập vào được thêm vào cuối ngân hàng hiện có.",
+      "tep": "Tệp JSON",
+      "nhapNut": "Nhập",
+      "xoaThuThach": "Xóa cả thử thách này",
+      "ketQua": "Kết quả và chấm điểm"
+    },
+    "meo": {
+      "title": "Cách ra câu hỏi tốt",
+      "hoiCachHieu": "Hỏi cách hiểu, không hỏi ghi nhớ: một em hiểu bài có thể tự suy ra đáp án, em chỉ học thuộc thì không.",
+      "mucDo": "Mỗi độ khó cần đủ câu để rút ra một bộ mà không trùng ý: viết thừa so với số cần.",
+      "bienThe": "Viết vài biến thể cho cùng một ý và gán chung một nhóm, để mỗi em nhận một biến thể khác nhau.",
+      "ngan": "Câu ngắn, ít chữ, đọc được trên điện thoại. Mỗi bài khoảng 8 đến 12 phút, 10 đến 15 câu, có cả câu điền số."
+    },
+    "xem": {
+      "title": "Xem thử như học sinh",
+      "lede": "Đây là một bộ câu rút đúng cơ cấu, đã xáo câu và đáp án, như học sinh sẽ thấy.",
+      "quayLai": "Quay lại soạn",
+      "boKhac": "Rút bộ khác",
+      "khongGhi": "Chỉ là bản xem thử: không có lượt làm nào được ghi và đáp án đúng không hiện.",
+      "nganHangChuaDu": "Chưa rút được bộ đề vì ngân hàng chưa đủ:",
+      "dauBai": "Điểm bài này quyết định thứ tự xét của em vào câu lạc bộ.",
+      "dienSo": "Học sinh nhập một con số.",
+      "nopMedia": "Học sinh quay video hoặc chụp ảnh ngay trên điện thoại."
+    },
+    "trangThai": {
+      "GRADED": "Đạt mốc",
+      "BELOW_PASS": "Dưới mốc",
+      "NOT_ATTEMPTED": "Chưa làm",
+      "IN_PROGRESS": "Đang làm dở",
+      "PENDING": "Chờ chấm"
+    },
+    "co": {
+      "negative_discrimination": "Độ phân biệt âm: câu có thể lỗi",
+      "too_easy": "Quá dễ (hơn 90 phần trăm đúng)",
+      "too_hard": "Quá khó (dưới 20 phần trăm đúng)"
+    },
+    "kq": {
+      "title": "Kết quả thử thách: {clb}",
+      "lede": "Điểm nguyên từ 0 đến 10, mốc đạt là {diem}. Điểm này đi vào cột «Điểm» của Sổ nhập.",
+      "veSoan": "Về soạn thử thách",
+      "denHangDoi": "Hàng đợi chấm ẩn danh",
+      "khoaGiaiDoan": "Học kỳ không còn ở giai đoạn cho phép chấm, huỷ câu hay nhập điểm.",
+      "tomTat": "Tóm tắt",
+      "ghiChuSoNhap": "Em dưới mốc vẫn được ghi điểm thật vào Sổ nhập (phần mềm xếp tự áp điểm sàn); em chưa làm bài để trống, nghĩa là không thi.",
+      "bang": "Bảng điểm",
+      "ma": "Mã",
+      "ten": "Họ tên",
+      "lop": "Lớp",
+      "diem": "Điểm",
+      "trangThai": "Trạng thái",
+      "nhapTay": "nhập từ tệp",
+      "phanTich": "Phân tích câu hỏi",
+      "phanTichHint": "Độ phân biệt = tỉ lệ đúng của nhóm điểm cao nhất (một phần ba) trừ nhóm thấp nhất; cần ít nhất {m} bài đã nộp. Cờ «quá dễ/quá khó» chỉ đặt khi có ít nhất {n} lượt thấy câu.",
+      "cau": "Câu",
+      "soLuot": "Số lượt",
+      "phanTramDung": "Tỉ lệ đúng",
+      "doPhanBiet": "Độ phân biệt",
+      "co": "Ghi chú",
+      "daHuy": "đã bỏ",
+      "lyDo": "Lý do",
+      "huyCau": "Bỏ câu và chấm lại",
+      "khoiPhuc": "Khôi phục câu",
+      "huyHint": "Bỏ một câu sẽ chấm lại cho mọi học sinh và được ghi vào nhật ký. Chỉ quản trị trường làm được.",
+      "chamMedia": "Chấm bài quay/chụp",
+      "lechTb": "Độ lệch trung bình giữa hai người chấm: {lech} điểm ({cap} bài đã đủ hai điểm, {cho} bài còn thiếu).",
+      "canhBaoLech": "Độ lệch trung bình lớn hơn 1,5 điểm: nên sửa tiêu chí chấm.",
+      "phanCong": "Gán người chấm cho các bài chưa gán",
+      "anDanh": "Bài quay/chụp đang được chấm ẩn danh: tên và mã học sinh chỉ hiện với giáo viên sau khi mọi bài đã có điểm (quản trị trường thấy ngay)."
+    },
+    "csv": {
+      "title": "Nhập điểm từ tệp CSV",
+      "hint": "Dùng khi chấm ngoài hệ thống. Mỗi dòng có mã học sinh, tên câu lạc bộ và điểm nguyên 0 đến 10. Có dòng lỗi thì không ghi dòng nào.",
+      "tep": "Tệp CSV",
+      "dinhDang": "Cột: student_code, club, score (hoặc ma_hoc_sinh, clb, diem).",
+      "xemTruoc": "Xem trước: {ok} dòng hợp lệ, {loi} dòng lỗi, {ghide} dòng sẽ thay điểm đã có.",
+      "daGhi": "Đã ghi {n} điểm.",
+      "dong": "Dòng {dong}: {loi}",
+      "ghi": "Ghi {n} điểm"
+    },
+    "cham": {
+      "title": "Chấm bài: {clb}",
+      "lede": "Bài được ẩn danh: thầy/cô chỉ thấy mã bài. Cho điểm nguyên từ 0 đến 10 theo tiêu chí đã thống nhất. Điểm cuối là trung bình của hai người chấm, làm tròn.",
+      "veKetQua": "Về kết quả",
+      "trong": "Chưa có bài nào được gán cho thầy/cô.",
+      "bai": "Bài {ma}",
+      "anhBai": "Ảnh bài {ma}",
+      "khongMoDuoc": "Không mở được tệp của bài này.",
+      "quaDai": "Clip dài {giay} giây, quá 30 giây: theo quy ước chấm 0 điểm.",
+      "diem": "Điểm (0 đến 10)",
+      "luu": "Lưu điểm",
+      "sua": "Sửa điểm"
+    }
+  },
+  "lamBai": {
+    "ds": {
+      "title": "Thử thách đầu vào",
+      "lede": "Các câu lạc bộ Tuyển chọn em đã chọn có bài thử riêng. Điểm bài thử quyết định thứ tự xét của em vào câu lạc bộ.",
+      "chuaCo": "Em chưa chọn câu lạc bộ Tuyển chọn nào có thử thách. Vào đăng ký, chọn câu lạc bộ rồi quay lại đây.",
+      "vao": "Làm bài",
+      "xem": "Xem",
+      "daNop": "Đã nộp",
+      "chuaLam": "Chưa làm",
+      "dangLam": "Đang làm dở",
+      "dongLuc": "Đóng lúc {gio}",
+      "veDangKy": "Về đăng ký"
+    },
+    "trang": {
+      "chuaMoDangKy": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
+      "khongCo": "Không tìm thấy thử thách, hoặc em chưa chọn câu lạc bộ này."
+    },
+    "gioiThieu": {
+      "title": "Thử thách đầu vào",
+      "quyetDinh": "Điểm bài này quyết định thứ tự xét của em vào câu lạc bộ.",
+      "quiz": "Bài gồm câu trắc nghiệm và câu điền số, mỗi lần hiện một câu.",
+      "media": "Em quay video dưới 30 giây hoặc chụp ảnh ngay trên điện thoại.",
+      "thoiGian": "Em có {phut} phút để làm bài.",
+      "moiCau": "Mỗi câu tối đa {giay} giây.",
+      "motLan": "Em chỉ làm một lần. Hệ thống lưu sau mỗi câu.",
+      "matMang": "Nếu mất mạng, mở lại trang này để làm tiếp. Đồng hồ vẫn chạy trong lúc mất mạng.",
+      "buoiDau": "Buổi sinh hoạt đầu có phần thử nhanh tương tự.",
+      "batDau": "Bắt đầu làm bài",
+      "chuaMo": "Hiện chưa trong thời gian làm bài, hoặc em đã làm xong."
+    },
+    "lam": {
+      "dangTai": "Đang tải bài",
+      "conLai": "Còn khoảng {phut} phút",
+      "conDuoi1": "Còn dưới 1 phút",
+      "hetGio": "Hết giờ",
+      "han": "hạn nộp {gio}",
+      "matMang": "Mất kết nối. Bài đã lưu đến câu trước. Giữ nguyên trang này, có mạng lại em sẽ làm tiếp.",
+      "thuLai": "Thử lại",
+      "cauSo": "Câu {so} trên {tong}",
+      "nhacNhanh": "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi.",
+      "hetGioCau": "Câu trước đã quá {giay} giây nên được tính là bỏ trống.",
+      "chonDapAn": "Chọn một đáp án",
+      "dapSo": "Đáp số",
+      "dapSoHint": "Nhập một con số. Dùng dấu phẩy hoặc dấu chấm đều được.",
+      "conCau": "Còn {giay} giây cho câu này",
+      "sapHetGioCau": "Câu này sắp hết giờ",
+      "moiCau": "Mỗi câu tối đa {giay} giây.",
+      "dangLuu": "Đang lưu",
+      "luuTiep": "Lưu và sang câu tiếp",
+      "luuCuoi": "Lưu câu cuối",
+      "dangNop": "Đang nộp"
+    },
+    "xacNhan": {
+      "title": "Em đã trả lời hết các câu",
+      "body": "Bấm nộp bài để hoàn tất. Nộp rồi em không sửa được.",
+      "nop": "Nộp bài"
+    },
+    "daNop": {
+      "title": "Em đã nộp bài",
+      "hetGio": "Đã hết giờ làm bài",
+      "body": "Bài của em đã được ghi nhận. Điểm sẽ được dùng để xét em vào câu lạc bộ.",
+      "lamLaiTitle": "Em được làm lại một lần",
+      "lamLaiBody": "Em trả lời nhanh ở nhiều câu nên được làm lại một lần trước hạn. Nếu em không làm lại, hệ thống giữ điểm lần đầu.",
+      "lamLai": "Làm lại"
+    },
+    "media": {
+      "chon": "Quay video hoặc chụp ảnh",
+      "hint": "Video tối đa 30 giây, tệp tối đa 30 MB. Máy ảnh trên điện thoại sẽ mở ra.",
+      "dangTai": "Đang tải lên",
+      "xong": "Đã tải lên: {ten}. Bấm lưu để gửi."
+    },
+    "loi": {
+      "khong_ket_noi": "Không kết nối được. Giữ nguyên trang này và thử lại.",
+      "khong_dang_nhap": "Phiên đăng nhập đã hết. Đăng nhập lại rồi mở lại bài, em sẽ làm tiếp.",
+      "khong_du_quyen": "Em không làm được thử thách này. Kiểm tra em đã chọn câu lạc bộ này chưa.",
+      "chua_mo_thu_thach": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
+      "khong_co_thu_thach": "Không tìm thấy thử thách.",
+      "ngoai_thoi_gian": "Hiện không nằm trong thời gian làm thử thách.",
+      "da_lam_thu_thach": "Em đã làm thử thách này rồi.",
+      "ngan_hang_thieu": "Thử thách chưa sẵn sàng. Báo với thầy cô phụ trách câu lạc bộ.",
+      "het_gio": "Đã hết giờ làm bài.",
+      "het_gio_cau": "Câu này đã quá giờ nên được tính là bỏ trống.",
+      "da_nop": "Bài đã nộp rồi.",
+      "sai_thu_tu": "Bài vừa được cập nhật. Em làm tiếp câu đang hiện.",
+      "da_tra_loi": "Câu này đã trả lời rồi.",
+      "dap_an_khong_hop_le": "Câu trả lời chưa hợp lệ.",
+      "cau_khong_thuoc_bai": "Câu này không thuộc bài của em.",
+      "qua_han_nop": "Đã quá hạn nộp bài.",
+      "media_khong_hop_le": "Tệp chưa dùng được. Chọn video hoặc ảnh khác.",
+      "media_qua_lon": "Tệp lớn hơn 30 MB. Quay ngắn hơn hoặc chọn tệp nhỏ hơn.",
+      "media_qua_dai": "Video dài hơn 30 giây. Quay lại ngắn hơn.",
+      "tai_len_loi": "Tải lên chưa được. Thử lại.",
+      "du_lieu_sai": "Yêu cầu chưa hợp lệ.",
+      "tep_khong_hop_le": "Yêu cầu chưa hợp lệ.",
+      "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
+      "loi_chung": "Có lỗi không mong muốn. Thử lại."
+    }
+  }
+}

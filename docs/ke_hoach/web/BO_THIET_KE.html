@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>Bộ thiết kế web · The Open Ledger</title>
+<meta name="claude:search" content="A design specimen sheet for a school club allocation website: warm paper and terracotta palette with contrast ratios, a Be Vietnam Pro type scale, and three phone mockups for choosing clubs, ranking them, and reading a result with its lottery number. Similar to a style tile or design system board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;subset=vietnamese&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; max-width: var(--measure); }
+  :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+
+  .wrap { max-width: 75rem; margin-inline: auto; padding-inline: var(--s-lg); }
+  section.block { padding-block: var(--s-2xl); border-top: 1px solid var(--border); }
+  .eyebrow { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); margin-block-end: var(--s-xs); }
+  .block > .wrap > h2 { font-size: var(--fs-headline); line-height: var(--lh-head); letter-spacing: -0.015em; }
+  .lede { color: var(--text-2); margin-block: var(--s-sm) var(--s-xl); }
+
+  /* ---------- Masthead ---------- */
+  .mast { display: flex; align-items: center; gap: var(--s-sm); padding-block: var(--s-md); }
+  .mast b { font-weight: 700; }
+  .mast span { color: var(--text-3); font-size: var(--fs-label); margin-inline-start: auto; }
+
+  /* ---------- Brand band (public site, Committed clay) ---------- */
+  .band {
+    background: var(--brand);
+    color: var(--c-ink);
+    overflow: clip;
+  }
+  .band .wrap {
+    display: grid;
+    gap: var(--s-xl);
+    padding-block: var(--s-2xl);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+  @media (min-width: 52rem) {
+    .band .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  }
+  .band h1 {
+    font-size: var(--fs-display);
+    line-height: calc(var(--lh-tight) + 0.05);
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    max-width: 12ch;
+  }
+  .band p { margin-block: var(--s-lg) var(--s-xl); font-size: 1.125rem; line-height: 1.65; max-width: 40ch; }
+  .band .btn-ink { background: var(--c-ink); color: var(--c-paper-raised); border-color: var(--c-ink); }
+  .band .btn-ink:hover { background: oklch(0.32 0.014 55); }
+  .band .btn-line { background: transparent; color: var(--c-ink); border-color: var(--c-ink); }
+  .band .tag { font-size: var(--fs-label); font-weight: 600; margin-block-end: var(--s-md); }
+  .lines { width: 100%; height: auto; max-width: 30rem; justify-self: center; }
+  .lines line { stroke: var(--c-ink); stroke-width: 1.5; stroke-linecap: round; }
+  .lines .held { stroke-width: 3; }
+  .lines .rejected { stroke-dasharray: 4 6; opacity: 0.55; }
+  .lines circle.club { fill: var(--c-paper-raised); stroke: var(--c-ink); stroke-width: 1.5; }
+  .lines circle.student { fill: var(--c-ink); }
+  .lines text { font: 600 13px var(--font); fill: var(--c-ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lines .held { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.1s var(--ease-out) 0.3s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-xs);
+    min-block-size: var(--tap);
+    padding: var(--s-sm) 1.25rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    color: var(--text);
+    font: inherit; font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--t-fast) var(--ease-out), translate var(--t-fast) var(--ease-out);
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { translate: 0 1px; }
+  .btn-primary { background: var(--action); border-color: var(--action); color: var(--on-action); }
+  .btn-primary:hover { background: var(--action-hover); }
+  .btn-quiet { background: transparent; border-color: transparent; color: var(--action); padding-inline: var(--s-xs); }
+  .btn-quiet:hover { background: var(--selected); }
+  .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: center; }
+
+  /* ---------- Palette ---------- */
+  .palette { display: grid; gap: var(--s-xl) var(--s-lg); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .family h3 { font-size: var(--fs-title); font-weight: 600; margin-block-end: var(--s-2xs); }
+  .family > p { color: var(--text-2); font-size: var(--fs-label); margin-block-end: var(--s-sm); }
+  .chips-sw { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
+  .sw { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--s-sm); align-items: center; }
+  .sw i { display: block; inline-size: 3rem; block-size: 2.25rem; border-radius: var(--r-sm); border: 1px solid oklch(0.235 0.014 55 / 0.08); }
+  .sw b { font-weight: 500; font-size: var(--fs-label); }
+  .sw small { color: var(--text-3); font-size: 0.8125rem; display: block; }
+  .sw .num { font-size: var(--fs-label); color: var(--text-2); }
+
+  /* ---------- Type specimen ---------- */
+  .type { display: grid; gap: var(--s-lg); }
+  .type > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--s-md); align-items: baseline; padding-block-end: var(--s-lg); border-bottom: 1px solid var(--border); }
+  .type dt { font-size: var(--fs-label); color: var(--text-3); }
+  .type dt b { display: block; color: var(--text); font-weight: 600; }
+  .t-display { font-size: var(--fs-display); line-height: var(--lh-tight); font-weight: 700; letter-spacing: -0.025em; }
+  .t-headline { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 700; letter-spacing: -0.015em; }
+  .t-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
+  .t-label { font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.01em; }
+  .t-figure { font-size: var(--fs-figure); font-weight: 600; }
+  @media (max-width: 40rem) { .type > div { grid-template-columns: minmax(0, 1fr); gap: var(--s-2xs); } }
+
+  /* ---------- Phone frames ---------- */
+  .phones { display: grid; gap: var(--s-xl) var(--s-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22.5rem), 1fr)); justify-items: center; }
+  .phone-cap { font-size: var(--fs-label); color: var(--text-2); margin-block-start: var(--s-sm); text-align: center; }
+  .phone {
+    inline-size: 100%; max-inline-size: 22.5rem; /* 360 px */
+    block-size: 46rem;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--surface);
+    display: flex; flex-direction: column;
+    overflow: clip;
+    container-type: inline-size;
+  }
+  .p-bar { display: flex; align-items: center; gap: var(--s-xs); padding: var(--s-sm) var(--s-md); border-bottom: 1px solid var(--border); font-size: var(--fs-label); }
+  .p-bar .school { font-weight: 600; }
+  .p-bar .avatar { margin-inline-start: auto; inline-size: 2rem; block-size: 2rem; border-radius: var(--r-pill); background: var(--surface-2); display: grid; place-items: center; font-weight: 600; color: var(--text-2); }
+  .p-body { flex: 1; overflow: auto; padding: var(--s-lg) var(--s-md); display: grid; align-content: start; gap: var(--s-md); }
+  .p-body h3 { font-size: var(--fs-headline); line-height: var(--lh-head); letter-spacing: -0.015em; }
+  .p-body .sub { color: var(--text-2); font-size: var(--fs-label); }
+  .steps { display: flex; gap: var(--s-2xs); list-style: none; margin: 0; padding: 0; }
+  .steps li { flex: 1; block-size: 4px; border-radius: var(--r-pill); background: var(--border); }
+  .steps li.done { background: var(--text-2); }
+  .steps li.now { background: var(--action); }
+  .p-action { padding: var(--s-sm) var(--s-md); background: var(--surface-raised); box-shadow: var(--shadow-sheet); display: flex; gap: var(--s-xs); align-items: center; }
+  .p-action .btn-primary { flex: 1; }
+  .p-action small { color: var(--text-3); font-size: 0.8125rem; }
+
+  /* Club tile */
+  .tabs { display: flex; gap: var(--s-md); border-bottom: 1px solid var(--border); font-size: var(--fs-label); font-weight: 500; }
+  .tabs a { color: var(--text-2); text-decoration: none; padding-block: var(--s-xs); border-bottom: 2px solid transparent; margin-block-end: -1px; }
+  .tabs a[aria-current] { color: var(--text); border-color: var(--action); }
+  .club {
+    display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--s-sm);
+    padding: var(--s-md); border-radius: var(--r-md);
+    background: var(--surface-raised); border: 1px solid var(--border);
+  }
+  .club[aria-selected="true"] { background: var(--selected); border-color: oklch(0.82 0.05 45); }
+  .club .mono { inline-size: 3rem; block-size: 3rem; border-radius: var(--r-pill); background: var(--brand); color: var(--c-ink); display: grid; place-items: center; font-weight: 700; }
+  .club .mono.m2 { background: var(--c-moss-wash); color: var(--c-moss); }
+  .club .mono.m3 { background: var(--c-gold-wash); color: var(--c-gold); }
+  .club h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+  .club p { font-size: var(--fs-label); color: var(--text-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; margin-block-start: var(--s-xs); }
+
+  .chip { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.2rem 0.6rem; border-radius: var(--r-pill); font-size: 0.8125rem; font-weight: 500; background: var(--surface-2); color: var(--text-2); }
+  .chip svg { inline-size: 0.95em; block-size: 0.95em; }
+  .chip.ok { background: var(--ok-wash); color: var(--ok); }
+  .chip.draw { background: var(--draw-wash); color: var(--draw); }
+  .chip.bad { background: var(--danger-wash); color: var(--danger); }
+
+  .seats { display: grid; gap: var(--s-2xs); inline-size: 100%; }
+  .seats .num { font-size: var(--fs-label); font-weight: 600; }
+  .seats .num span { color: var(--text-3); font-weight: 400; }
+  .bar { block-size: 4px; border-radius: var(--r-pill); background: var(--border); overflow: hidden; }
+  .bar i { display: block; block-size: 100%; background: var(--text-2); transition: inline-size var(--t-base) var(--ease-out); }
+  .bar.over i { background: var(--brand); }
+
+  /* Ranking list (signature) */
+  .rank { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-xs); }
+  .rank li {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: var(--s-sm); align-items: center;
+    padding: var(--s-sm) var(--s-xs) var(--s-sm) var(--s-sm);
+    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md);
+    scroll-margin: var(--s-md);
+  }
+  .rank li.lifted { box-shadow: var(--shadow-lift); scale: 1.02; background: var(--selected); position: relative; z-index: 1; }
+  .rank .n { font-size: 1.5rem; font-weight: 700; color: var(--action); text-align: center; }
+  .rank .name { font-weight: 600; line-height: 1.3; }
+  .rank .medal { font-size: 0.8125rem; color: var(--text-2); }
+  .moves { display: flex; }
+  .moves button { inline-size: 2.75rem; block-size: var(--tap); border: 0; background: transparent; color: var(--text-2); border-radius: var(--r-sm); cursor: pointer; display: grid; place-items: center; }
+  .moves button:hover { background: var(--surface-2); color: var(--text); }
+  .moves button[disabled] { opacity: 0.3; cursor: default; background: transparent; }
+  .moves svg { inline-size: 1.25rem; block-size: 1.25rem; }
+  .handle { cursor: grab; touch-action: none; }
+  .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Result block (signature) */
+  .result { display: grid; gap: var(--s-sm); padding-block: var(--s-xs) var(--s-md); border-bottom: 1px solid var(--border); }
+  .result .club-name { font-size: var(--fs-headline); font-weight: 700; line-height: var(--lh-head); letter-spacing: -0.015em; }
+  .why { font-size: var(--fs-body); }
+  .why b { font-weight: 600; }
+  .stub {
+    display: inline-flex; align-items: baseline; gap: var(--s-xs);
+    padding: 0.4rem 0.8rem 0.4rem 1.1rem;
+    background: var(--draw-wash); color: var(--draw);
+    border-radius: var(--r-sm);
+    font-size: var(--fs-label); font-weight: 500;
+    justify-self: start;
+    /* perforated left edge: the ticket stub of a public draw */
+    mask: radial-gradient(circle 3px at 0 50%, transparent 98%, #000) 0 0 / 100% 10px repeat-y;
+  }
+  .stub .num { font-size: var(--fs-figure); font-weight: 700; letter-spacing: 0.02em; }
+  .fb { display: grid; gap: var(--s-xs); }
+  .fb p { font-size: var(--fs-label); color: var(--text-2); }
+  .fb .row .btn { flex: 1; font-size: var(--fs-label); min-block-size: 44px; padding-inline: var(--s-xs); }
+  .others { display: grid; gap: var(--s-xs); font-size: var(--fs-label); }
+  .others div { display: flex; justify-content: space-between; gap: var(--s-sm); color: var(--text-2); padding-block: var(--s-2xs); }
+
+  /* ---------- Components sheet ---------- */
+  .comp { display: grid; gap: var(--s-xl); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .comp h3 { font-size: var(--fs-title); font-weight: 600; margin-block-end: var(--s-md); }
+  .field { display: grid; gap: var(--s-2xs); margin-block-end: var(--s-lg); }
+  .field label { font-size: var(--fs-label); font-weight: 500; }
+  .field input {
+    font: inherit; font-size: max(1rem, 1em);
+    min-block-size: var(--tap); padding: var(--s-sm);
+    border: 1px solid var(--border); border-radius: var(--r-sm);
+    background: var(--surface-raised); color: var(--text);
+  }
+  .field input:focus-visible { outline: var(--focus-ring); outline-offset: 0; border-color: var(--focus); }
+  .field .hint { font-size: 0.8125rem; color: var(--text-3); }
+  .field.err input, .field input:user-invalid { border-color: var(--danger); }
+  .field .msg { display: flex; gap: 0.35em; align-items: center; font-size: 0.8125rem; color: var(--danger); }
+
+  /* ---------- Rules ---------- */
+  .rules { display: grid; gap: var(--s-lg) var(--s-xl); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); counter-reset: r; }
+  .rules div { counter-increment: r; }
+  .rules div::before { content: counter(r, decimal-leading-zero); display: block; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--action); margin-block-end: var(--s-2xs); }
+  .rules h3 { font-size: 1.0625rem; font-weight: 600; margin-block-end: var(--s-2xs); }
+  .rules p { font-size: var(--fs-label); color: var(--text-2); }
+
+  footer { padding-block: var(--s-xl); color: var(--text-3); font-size: var(--fs-label); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header class="wrap mast">
+  <svg width="32" height="32" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="200" fill="oklch(0.640 0.115 42)"/>
+    <g stroke="oklch(0.972 0.008 75)" stroke-width="14" stroke-linecap="round">
+      <line x1="200" y1="200" x2="95" y2="120"/><line x1="200" y1="200" x2="20" y2="200"/>
+      <line x1="200" y1="200" x2="88" y2="270"/><line x1="200" y1="200" x2="115" y2="368"/>
+    </g>
+    <circle cx="200" cy="200" r="34" fill="oklch(0.972 0.008 75)"/>
+  </svg>
+  <b>ClubMatch</b>
+  <span>Bộ thiết kế web · bản 1 · 10/12/2026</span>
+</header>
+
+<!-- 1. Brand band -->
+<section class="band" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div>
+      <p class="tag">Mẫu trang giới thiệu (W1) · màu đất nung phủ cả khối</p>
+      <h1 id="hero-h">Mỗi kết quả đều có lý do.</h1>
+      <p>Học sinh xếp nguyện vọng thật lòng. Trường xếp chỗ công bằng, bốc thăm công khai, và ai cũng đọc được vì sao mình vào câu lạc bộ đó.</p>
+      <div class="row">
+        <a class="btn btn-ink" href="#mau-dien-thoai">Trường đăng ký</a>
+        <a class="btn btn-line" href="#mau-dien-thoai">Học sinh đăng nhập</a>
+      </div>
+    </div>
+    <svg class="lines" viewBox="0 0 420 340" role="img" aria-label="Minh hoạ: một học sinh đề nghị vào ba câu lạc bộ; một câu lạc bộ giữ chỗ, hai câu lạc bộ từ chối.">
+      <line class="rejected" x1="70" y1="170" x2="300" y2="60"/>
+      <line class="held" x1="70" y1="170" x2="330" y2="180"/>
+      <line class="rejected" x1="70" y1="170" x2="290" y2="290"/>
+      <line x1="40" y1="70" x2="300" y2="60" opacity="0.35"/>
+      <line x1="40" y1="280" x2="290" y2="290" opacity="0.35"/>
+      <circle class="student" cx="70" cy="170" r="9"/>
+      <circle class="student" cx="40" cy="70" r="6" opacity="0.5"/>
+      <circle class="student" cx="40" cy="280" r="6" opacity="0.5"/>
+      <circle class="club" cx="300" cy="60" r="30"/><text x="300" y="65" text-anchor="middle">Robot</text>
+      <circle class="club" cx="330" cy="180" r="38"/><text x="330" y="185" text-anchor="middle">Sân khấu</text>
+      <circle class="club" cx="290" cy="290" r="30"/><text x="290" y="295" text-anchor="middle">Cờ vua</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. Principle -->
+<section class="block">
+  <div class="wrap">
+    <p class="eyebrow">Ý tưởng chủ đạo</p>
+    <h2>The Open Ledger: sổ cái mở</h2>
+    <p class="lede">Xếp câu lạc bộ như một cuộc bốc thăm công khai được giải thích thành lời: giấy ấm, mực rõ, mọi lý do viết ra ở chỗ ai cũng đọc được. Cổng sử dụng thì tiết chế (90 % là nền giấy, đất nung chỉ cho nút chính). Trang giới thiệu thì mạnh tay (đất nung phủ cả khối như ở trên).</p>
+    <div class="rules">
+      <div><h3>Vàng là bốc thăm</h3><p>Số bốc thăm và vị trí danh sách chờ, chỉ chúng, có màu vàng. Nhìn là biết kết quả do dữ liệu hay do may rủi.</p></div>
+      <div><h3>Đỏ là sai</h3><p>Màu gạch chỉ cho lỗi thật và thao tác xoá. Hạn chót, "chưa nộp" dùng mực và biểu tượng đồng hồ.</p></div>
+      <div><h3>Một nút đất nung</h3><p>Mỗi màn hình tối đa một nút tô đất nung. Trên điện thoại nó nằm ở thanh hành động dưới đáy.</p></div>
+      <div><h3>Bóng là đang di chuyển</h3><p>Không gì đứng yên có bóng đổ. Chỉ hàng đang kéo và menu nổi mới có.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Palette -->
+<section class="block" aria-labelledby="pal-h">
+  <div class="wrap">
+    <p class="eyebrow">Màu (OKLCH, tỉ lệ tương phản trên nền giấy)</p>
+    <h2 id="pal-h">Bảng màu lò nung và sổ cái</h2>
+    <p class="lede">Giữ đúng màu logo của kiosk. Mọi màu trung tính đều ngả nhẹ về sắc đất nung; không dùng đen tuyền hay trắng tuyền.</p>
+    <div class="palette">
+      <div class="family">
+        <h3>Đất nung</h3><p>Thương hiệu và hành động chính.</p>
+        <ul class="chips-sw">
+          <li class="sw"><i style="background:var(--c-clay)"></i><span><b>Kiln Clay</b><small>logo, khối lớn</small></span><span class="num">3,2</span></li>
+          <li class="sw"><i style="background:var(--c-clay-deep)"></i><span><b>Kiln Clay Deep</b><small>nút chính, liên kết</small></span><span class="num">5,4</span></li>
+          <li class="sw"><i style="background:var(--c-clay-wash)"></i><span><b>Clay Wash</b><small>đang chọn</small></span><span class="num">nền</span></li>
+        </ul>
+      </div>
+      <div class="family">
+        <h3>Trạng thái</h3><p>Luôn đi kèm chữ và biểu tượng.</p>
+        <ul class="chips-sw">
+          <li class="sw"><i style="background:var(--c-moss)"></i><span><b>Ledger Moss</b><small>đã xếp, đã lưu</small></span><span class="num">5,3</span></li>
+          <li class="sw"><i style="background:var(--c-gold)"></i><span><b>Lottery Gold</b><small>chỉ cho bốc thăm</small></span><span class="num">5,6</span></li>
+          <li class="sw"><i style="background:var(--c-rust)"></i><span><b>Brick Rust</b><small>chỉ cho lỗi</small></span><span class="num">5,9</span></li>
+          <li class="sw"><i style="background:var(--c-indigo)"></i><span><b>Focus Indigo</b><small>viền tiêu điểm</small></span><span class="num">8,7</span></li>
+        </ul>
+      </div>
+      <div class="family">
+        <h3>Giấy và mực</h3><p>Ba lớp nền, ba mức chữ.</p>
+        <ul class="chips-sw">
+          <li class="sw"><i style="background:var(--c-paper)"></i><span><b>Warm Paper</b><small>nền trang</small></span><span class="num">nền</span></li>
+          <li class="sw"><i style="background:var(--c-paper-shade)"></i><span><b>Paper Shade</b><small>bảng bên, đầu bảng</small></span><span class="num">nền</span></li>
+          <li class="sw"><i style="background:var(--c-ink)"></i><span><b>Lamp Ink</b><small>chữ chính</small></span><span class="num">15,4</span></li>
+          <li class="sw"><i style="background:var(--c-ink-soft)"></i><span><b>Ink Soft</b><small>chữ phụ</small></span><span class="num">7,8</span></li>
+          <li class="sw"><i style="background:var(--c-ink-quiet)"></i><span><b>Ink Quiet</b><small>gợi ý, nhạt nhất cho phép</small></span><span class="num">4,7</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Type -->
+<section class="block" aria-labelledby="type-h">
+  <div class="wrap">
+    <p class="eyebrow">Chữ</p>
+    <h2 id="type-h">Be Vietnam Pro, một họ chữ</h2>
+    <p class="lede">Do người Việt thiết kế cho dấu tiếng Việt; dấu chồng vẫn gọn ở mọi cỡ. Phân cấp bằng độ đậm và cỡ, không dùng chữ đơn cách. Số dùng chữ số đều cột.</p>
+    <dl class="type">
+      <div><dt><b>Display</b>700 · co giãn 40–72 px</dt><dd class="t-display" style="margin:0">Chọn thật lòng.</dd></div>
+      <div><dt><b>Headline</b>700 · 28 px</dt><dd class="t-headline" style="margin:0">Kết quả của em</dd></div>
+      <div><dt><b>Title</b>600 · 20 px</dt><dd class="t-title" style="margin:0">Câu lạc bộ Nghiên cứu khoa học và Sáng tạo</dd></div>
+      <div><dt><b>Body</b>400 · 16 px · tối đa 68 ký tự</dt><dd style="margin:0"><p>Em được xếp vào nguyện vọng 2 vì câu lạc bộ nguyện vọng 1 đã đủ chỗ trước khi đến lượt em theo điểm thử thách. Em vẫn đứng thứ 3 trong danh sách chờ.</p></dd></div>
+      <div><dt><b>Label</b>500 · 14 px</dt><dd class="t-label" style="margin:0">Mã học sinh · Hạn nộp 17:00 thứ Sáu</dd></div>
+      <div><dt><b>Figure</b>600 · 18 px · số đều cột</dt><dd class="t-figure num" style="margin:0">37 / 40 chỗ · 0427 · 1 2 3 4 5</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 5. Phone screens -->
+<section class="block" id="mau-dien-thoai" aria-labelledby="ph-h">
+  <div class="wrap">
+    <p class="eyebrow">Cổng học sinh · khung 360 px</p>
+    <h2 id="ph-h">Ba màn hình chính của học sinh</h2>
+    <p class="lede">Mỗi màn hình một việc. Tiến độ luôn hiện ở trên, nút chính luôn ở đáy. Danh sách nguyện vọng ở giữa bấm thử được: nút Lên/Xuống là đường cho bàn phím và trình đọc màn hình, kéo tay cầm là đường cho chạm.</p>
+    <div class="phones">
+
+      <figure style="margin:0">
+        <div class="phone">
+          <div class="p-bar"><span class="school">THPT Mẫu</span><span class="chip">Buổi thứ Ba</span><span class="avatar" aria-hidden="true">LA</span></div>
+          <div class="p-body">
+            <ol class="steps" aria-label="Bước 1 trên 3"><li class="now"></li><li></li><li></li></ol>
+            <h3>Chọn câu lạc bộ</h3>
+            <p class="sub">Chọn 3 đến 5 câu lạc bộ em muốn vào. Bước sau em sẽ xếp thứ tự.</p>
+            <nav class="tabs" aria-label="Buổi"><a href="#" aria-current="page">Thứ Ba</a><a href="#">Thứ Năm</a></nav>
+            <article class="club" aria-selected="true">
+              <span class="mono" aria-hidden="true">R</span>
+              <div>
+                <h4>Robot và Lập trình</h4>
+                <p>Lắp robot thi đấu, học lập trình Arduino.</p>
+                <div class="meta"><span class="chip">Tuyển chọn</span><span class="chip ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Đã chọn</span></div>
+                <div class="meta seats"><span class="num">52 người đã chọn <span>/ 40 chỗ · Đông</span></span><div class="bar over"><i style="inline-size:100%"></i></div></div>
+              </div>
+            </article>
+            <article class="club">
+              <span class="mono m2" aria-hidden="true">S</span>
+              <div>
+                <h4>Sân khấu kịch</h4>
+                <p>Diễn kịch ngắn, viết kịch bản, dựng cảnh.</p>
+                <div class="meta"><span class="chip">Giới hạn</span></div>
+                <div class="meta seats"><span class="num">21 người đã chọn <span>/ 30 chỗ</span></span><div class="bar"><i style="inline-size:70%"></i></div></div>
+              </div>
+            </article>
+            <article class="club">
+              <span class="mono m3" aria-hidden="true">C</span>
+              <div>
+                <h4>Cờ vua</h4>
+                <p>Luyện khai cuộc, giải cờ nhanh hằng tháng.</p>
+                <div class="meta"><span class="chip">Tự do</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="p-action"><small class="num">Đã chọn 3</small><button class="btn btn-primary" type="button">Tiếp tục</button></div>
+        </div>
+        <figcaption class="phone-cap">Ô câu lạc bộ: ảnh hoặc chữ cái đầu, một dòng mô tả, loại, bộ đếm chỗ 15 giây.</figcaption>
+      </figure>
+
+      <figure style="margin:0">
+        <div class="phone">
+          <div class="p-bar"><span class="school">THPT Mẫu</span><span class="chip">Buổi thứ Ba</span><span class="avatar" aria-hidden="true">LA</span></div>
+          <div class="p-body">
+            <ol class="steps" aria-label="Bước 2 trên 3"><li class="done"></li><li class="now"></li><li></li></ol>
+            <h3>Xếp thứ tự</h3>
+            <p class="sub">Đặt câu lạc bộ em thích nhất lên đầu. Xếp thật lòng là cách tốt nhất cho em.</p>
+            <ol class="rank" id="rank" aria-label="Thứ tự nguyện vọng">
+              <li class="lifted" data-name="Robot và Lập trình"><span class="n num">1</span><span><span class="name">Robot và Lập trình</span><br><span class="medal">Huy chương vàng</span></span><span class="moves"></span></li>
+              <li data-name="Sân khấu kịch"><span class="n num">2</span><span><span class="name">Sân khấu kịch</span><br><span class="medal">Huy chương bạc</span></span><span class="moves"></span></li>
+              <li data-name="Cờ vua"><span class="n num">3</span><span><span class="name">Cờ vua</span><br><span class="medal">Huy chương đồng</span></span><span class="moves"></span></li>
+              <li data-name="Nhiếp ảnh"><span class="n num">4</span><span><span class="name">Nhiếp ảnh</span></span><span class="moves"></span></li>
+            </ol>
+            <p class="sub">Hàng đầu đang ở trạng thái "đang kéo" để xem bóng đổ và màu chọn.</p>
+            <div class="sr" aria-live="polite" id="rank-live"></div>
+          </div>
+          <div class="p-action"><button class="btn" type="button">Quay lại</button><button class="btn btn-primary" type="button">Lưu và tiếp tục</button></div>
+        </div>
+        <figcaption class="phone-cap">Danh sách xếp hạng (thành phần đặc trưng). Bấm Lên/Xuống để thử.</figcaption>
+      </figure>
+
+      <figure style="margin:0">
+        <div class="phone">
+          <div class="p-bar"><span class="school">THPT Mẫu</span><span class="avatar" aria-hidden="true">LA</span></div>
+          <div class="p-body">
+            <p class="sub">Kết quả học kỳ I · công bố 20/12</p>
+            <div class="result">
+              <span class="chip ok" style="justify-self:start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Đã xếp · nguyện vọng 2</span>
+              <span class="club-name">Sân khấu kịch</span>
+              <p class="why">Câu lạc bộ <b>Robot và Lập trình</b> nhận 40 bạn có điểm thử thách cao hơn em; em đứng thứ 3 trong danh sách chờ. Ở <b>Sân khấu kịch</b>, các bạn bằng điểm được xếp theo số bốc thăm.</p>
+              <span class="stub">Số bốc thăm <span class="num">0427</span></span>
+            </div>
+            <div class="others">
+              <div><span>Danh sách chờ Robot và Lập trình</span><span class="chip draw num">Thứ 3</span></div>
+              <div><span>Buổi thứ Năm</span><span class="chip ok">Cờ vua · NV1</span></div>
+            </div>
+            <div class="fb">
+              <p>Em hiểu vì sao mình có kết quả này không?</p>
+              <div class="row"><button class="btn" type="button">Hiểu rõ</button><button class="btn" type="button">Hơi khó</button><button class="btn" type="button">Không hiểu</button></div>
+            </div>
+          </div>
+          <div class="p-action"><button class="btn btn-quiet" type="button">Báo sai dữ liệu</button></div>
+        </div>
+        <figcaption class="phone-cap">Khối kết quả (thành phần đặc trưng): lý do một câu, vé bốc thăm màu vàng có mép răng cưa.</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. Components -->
+<section class="block" aria-labelledby="cp-h">
+  <div class="wrap">
+    <p class="eyebrow">Thành phần</p>
+    <h2 id="cp-h">Nút, ô nhập, nhãn trạng thái</h2>
+    <p class="lede">Mọi nút cao tối thiểu 48 px (52 px trên màn chạm). Viền tiêu điểm màu chàm 3 px, cách 2 px, luôn hiện. Nhấn Tab để xem.</p>
+    <div class="comp">
+      <div>
+        <h3>Nút</h3>
+        <div class="row" style="margin-block-end:var(--s-md)">
+          <button class="btn btn-primary" type="button">Nộp nguyện vọng</button>
+          <button class="btn" type="button">Lưu nháp</button>
+          <button class="btn btn-quiet" type="button">Xem lý do</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="button" disabled>Đang gửi…</button>
+          <button class="btn" type="button" disabled>Không khả dụng</button>
+        </div>
+      </div>
+      <div>
+        <h3>Ô nhập</h3>
+        <div class="field">
+          <label for="f1">Mã học sinh</label>
+          <input id="f1" name="ma" inputmode="numeric" autocomplete="off" value="10A3-027">
+          <span class="hint">In trên thẻ học sinh, dạng 10A3-027.</span>
+        </div>
+        <div class="field err">
+          <label for="f2">Mã mời của trường</label>
+          <input id="f2" name="moi" value="VAS-12" aria-invalid="true" aria-describedby="f2m">
+          <span class="msg" id="f2m"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.2M8 11v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mã có 8 ký tự, ví dụ VAS-2026. Em kiểm lại giấy mời nhé.</span>
+        </div>
+        <div class="field">
+          <label for="f3">Mã xác nhận qua email</label>
+          <input id="f3" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="6 chữ số">
+        </div>
+      </div>
+      <div>
+        <h3>Nhãn trạng thái</h3>
+        <div class="row" style="margin-block-end:var(--s-md)">
+          <span class="chip ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Đã xếp</span>
+          <span class="chip draw">Danh sách chờ · <span class="num">3</span></span>
+          <span class="chip"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Chưa nộp</span>
+          <span class="chip bad">Lỗi dữ liệu</span>
+        </div>
+        <div class="row" style="margin-block-end:var(--s-lg)">
+          <span class="chip">Tự do</span><span class="chip">Giới hạn</span><span class="chip">Tuyển chọn</span>
+        </div>
+        <span class="stub">Số bốc thăm <span class="num">0427</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Nguồn: DESIGN.md và PRODUCT.md ở gốc kho; mã màu trong docs/ke_hoach/web/tokens.css. Dữ liệu trên trang là ví dụ minh hoạ, không phải dữ liệu thật.</div>
+</footer>
+
+<script>
+  // Ranking list demo: visible Lên/Xuống buttons (keyboard + screen-reader path), polite announcement.
+  const list = document.getElementById('rank');
+  const live = document.getElementById('rank-live');
+  const up = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const down = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function render() {
+    const items = [...list.children];
+    items.forEach((li, i) => {
+      li.querySelector('.n').textContent = i + 1;
+      const name = li.dataset.name;
+      const m = li.querySelector('.moves');
+      m.innerHTML =
+        `<button type="button" data-d="-1" aria-label="Đưa ${name} lên" ${i === 0 ? 'disabled' : ''}>${up}</button>` +
+        `<button type="button" data-d="1" aria-label="Đưa ${name} xuống" ${i === items.length - 1 ? 'disabled' : ''}>${down}</button>`;
+    });
+  }
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-d]');
+    if (!b) return;
+    const li = b.closest('li');
+    const d = Number(b.dataset.d);
+    const items = [...list.children];
+    const i = items.indexOf(li);
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    const before = new Map(items.map((x) => [x, x.getBoundingClientRect().top]));
+    if (d < 0) list.insertBefore(li, items[j]); else list.insertBefore(li, items[j].nextSibling);
+    render();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const x of list.children) {
+        const dy = before.get(x) - x.getBoundingClientRect().top;
+        if (dy) x.animate([{ translate: `0 ${dy}px` }, { translate: '0 0' }], { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+      }
+    }
+    const pos = [...list.children].indexOf(li) + 1;
+    const again = li.querySelector(`button[data-d="${d}"]:not([disabled])`) || li.querySelector('button[data-d]:not([disabled])');
+    if (again) again.focus({ preventScroll: true });
+    live.textContent = '';
+    setTimeout(() => { live.textContent = `${li.dataset.name}, vị trí ${pos} trên ${list.children.length}`; }, 50);
+  });
+  render();
+</script>
+</body>
+</html>

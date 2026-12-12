@@ -1,0 +1,19 @@
+import { layToken } from "@/lib/auth/phien";
+import { xuLyLamBai } from "@/lib/lam_bai/api";
+import { cauHinhTuMoiTruong } from "@/lib/supabase/rest";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Cầu nối làm bài của học sinh: mỗi hành động gọi MỘT hàm SQL bằng token của chính học sinh (RLS và kiểm tra trong SQL quyết định).
+ * Không đọc, không trả đáp án: file này và `lib/lam_bai/*` không nhập gì từ `lib/thu_thach/*`.
+ */
+export async function POST(req: Request, ctx: { params: Promise<{ hanhDong: string }> }) {
+  const { hanhDong } = await ctx.params;
+  const cfg = cauHinhTuMoiTruong();
+  if (!cfg) return Response.json({ ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: {} }] }, { status: 503 });
+  const token = await layToken();
+  if (!token) return Response.json({ ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] }, { status: 401 });
+  const r = await xuLyLamBai(hanhDong, await req.text(), cfg, token);
+  return Response.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store" } });
+}
