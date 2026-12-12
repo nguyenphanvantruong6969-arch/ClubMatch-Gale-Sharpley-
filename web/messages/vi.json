@@ -8,6 +8,9 @@
   "nav": {
     "label": "Mục chính",
     "menu": "Mục lục",
+    "signIn": "Đăng nhập",
+    "myPage": "Trang của tôi",
+    "signOut": "Đăng xuất",
     "/how-it-works": "Cách hoạt động",
     "/demo": "Chạy thử",
     "/research": "Nghiên cứu",
