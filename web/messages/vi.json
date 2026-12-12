@@ -603,7 +603,11 @@
       "daChonLanXep": "Đã chọn lần xếp này để công bố.",
       "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn bạn.",
       "daGuiKhieuNai": "Đã gửi đơn. Nhà trường sẽ trả lời em trong ứng dụng.",
-      "daXuLyKhieuNai": "Đã cập nhật đơn."
+      "daXuLyKhieuNai": "Đã cập nhật đơn.",
+      "daNhanLoiMoi": "Em đã nhận chỗ. Câu lạc bộ mới đã có trong kết quả của em.",
+      "daTuChoiLoiMoi": "Em đã từ chối lời mời. Chỗ được mời cho bạn kế tiếp.",
+      "daTraCho": "Em đã trả chỗ. Chỗ được mời cho bạn kế tiếp.",
+      "daMoiTiepTheo": "Đã gửi {n} lời mời."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -782,7 +786,10 @@
       "qua_nhieu_khieu_nai": "Mỗi học sinh gửi tối đa {toi_da} đơn cho một học kỳ.",
       "khieu_nai_da_luu_tru": "Học kỳ đã lưu trữ, không đổi được đơn nữa.",
       "chua_cong_bo": "Kết quả của học kỳ này chưa được công bố.",
-      "chua_chon_lan_xep": "Chưa chọn lần xếp nào cho học kỳ này."
+      "chua_chon_lan_xep": "Chưa chọn lần xếp nào cho học kỳ này.",
+      "loi_moi_da_dong": "Lời mời này đã đóng (đã trả lời hoặc đã hết hạn).",
+      "sai_giai_doan_cho": "Chỉ đổi chỗ được sau khi công bố và trước khi lưu trữ.",
+      "khong_co_cho_de_tra": "Em không có chỗ nào ở buổi này để trả."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -866,6 +873,27 @@
       "veTrang": "Về trang phân bổ",
       "lienKetMoTa": "Học sinh báo lỗi điểm, huy chương hoặc phiếu trong 3 ngày đầu giai đoạn phúc khảo.",
       "moTrang": "Mở danh sách đơn"
+    },
+    "cho": {
+      "tieuDe": "Danh sách chờ",
+      "lede": "Khi có chỗ trống, hệ thống tự mời em kế tiếp trong danh sách chờ; em có {gio} giờ để nhận hoặc từ chối.",
+      "lienKetMoTa": "Xem chỗ trống, lời mời đang chờ và số em còn trong danh sách chờ của từng câu lạc bộ.",
+      "moTrang": "Mở danh sách chờ",
+      "ngoaiGiaiDoan": "Lời mời chỉ chạy khi học kỳ đã công bố và chưa lưu trữ.",
+      "trong": "Học kỳ này không có câu lạc bộ giới hạn chỗ.",
+      "moiTiep": "Mời ngay ({n} chỗ)",
+      "hetNguoiCho": "Không còn ai chờ",
+      "du": "Đủ chỗ",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "cot": {
+        "clb": "Câu lạc bộ",
+        "sucChua": "Sức chứa",
+        "dangGiu": "Đang giữ chỗ",
+        "moiMo": "Đang chờ trả lời",
+        "daNhan": "Đã nhận lời mời",
+        "conCho": "Còn trong danh sách chờ",
+        "thaoTac": "Thao tác"
+      }
     }
   },
   "auth": {
@@ -1476,7 +1504,8 @@
       "khac": "Bạn có một thông báo mới.",
       "khieu_nai_moi": "Có đơn báo sai dữ liệu mới cho {hocKy}.",
       "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}.",
-      "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in."
+      "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in.",
+      "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ."
     },
     "xemKetQua": "Xem kết quả",
     "xemKhieuNai": "Xem đơn",
@@ -1585,6 +1614,34 @@
         "tu_choi": "Không chấp nhận"
       },
       "ghiChu": "Đơn được chấp nhận nghĩa là nhà trường sửa dữ liệu rồi báo lại em nếu chỗ của em thay đổi. Đơn này chỉ dành cho lỗi dữ liệu, không dùng để đổi câu lạc bộ."
+    },
+    "cho": {
+      "tieuDe": "Danh sách chờ và đổi chỗ",
+      "moTa": "Khi một câu lạc bộ em đang chờ có chỗ trống, em được mời và có 48 giờ để nhận hoặc từ chối. Em cũng có thể trả chỗ của mình để nhường cho bạn khác.",
+      "coCho": "Có chỗ cho em ở {clb} ({buoi})",
+      "han": "Trả lời trước {het}. Sau giờ đó lời mời hết hạn và chỗ được mời cho bạn kế tiếp.",
+      "roiChoCu": "Nếu nhận, em rời {clb} ở buổi này.",
+      "chuaCoChoCu": "Hiện em chưa có câu lạc bộ ở buổi này.",
+      "nhan": "Nhận chỗ",
+      "tuChoi": "Từ chối",
+      "khongCoLoiMoi": "Hiện em không có lời mời nào. Em sẽ nhận thông báo khi có chỗ trống.",
+      "traChoTieuDe": "Trả chỗ của em",
+      "traChoMoTa": "Trả chỗ thì em rời câu lạc bộ ở buổi đó và chỗ được mời cho bạn kế tiếp. Không lấy lại được.",
+      "traChoXacNhan": "Em chắc chắn trả chỗ ở {clb} ({buoi})",
+      "traCho": "Trả chỗ",
+      "lichSu": "Đã thay đổi",
+      "daTra": "Em đã trả chỗ ở {buoi}",
+      "daVao": "Em đã nhận chỗ ở {clb} ({buoi})",
+      "loiMoiVao": "Lời mời vào {clb} ({buoi})",
+      "hienTai": "Chỗ hiện tại của em ở buổi này: {clb}",
+      "hienTaiKhong": "Em đã trả chỗ ở buổi này.",
+      "trangThai": {
+        "cho": "Đang chờ trả lời",
+        "nhan": "Đã nhận",
+        "tu_choi": "Đã từ chối",
+        "het_han": "Đã hết hạn",
+        "huy": "Đã huỷ"
+      }
     }
   },
   "danhSach": {

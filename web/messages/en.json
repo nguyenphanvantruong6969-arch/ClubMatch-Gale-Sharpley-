@@ -603,7 +603,11 @@
       "daChonLanXep": "This run is chosen for publishing.",
       "daGuiPhanHoi": "Answer saved. Thank you.",
       "daGuiKhieuNai": "Report sent. Your school will reply in the app.",
-      "daXuLyKhieuNai": "Report updated."
+      "daXuLyKhieuNai": "Report updated.",
+      "daNhanLoiMoi": "Seat accepted. Your new club is now in your results.",
+      "daTuChoiLoiMoi": "Offer declined. The seat goes to the next student.",
+      "daTraCho": "Seat given up. It goes to the next student.",
+      "daMoiTiepTheo": "Sent {n} offers."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -782,7 +786,10 @@
       "qua_nhieu_khieu_nai": "Each student can send at most {toi_da} reports per term.",
       "khieu_nai_da_luu_tru": "This term is archived, so reports can no longer be changed.",
       "chua_cong_bo": "Results for this term have not been published yet.",
-      "chua_chon_lan_xep": "No allocation has been chosen for this term yet."
+      "chua_chon_lan_xep": "No allocation has been chosen for this term yet.",
+      "loi_moi_da_dong": "This offer is closed (already answered or expired).",
+      "sai_giai_doan_cho": "Seats can only change after results are published and before the term is archived.",
+      "khong_co_cho_de_tra": "You have no seat on this day to give up."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -866,6 +873,27 @@
       "veTrang": "Back to allocation",
       "lienKetMoTa": "Students report score, medal or choice errors in the first 3 days of the appeal phase.",
       "moTrang": "Open the reports"
+    },
+    "cho": {
+      "tieuDe": "Waitlists",
+      "lede": "When a seat frees up, the next student on the waitlist gets an offer automatically and has {gio} hours to accept or decline.",
+      "lienKetMoTa": "See free seats, open offers and how many students are still waiting for each club.",
+      "moTrang": "Open waitlists",
+      "ngoaiGiaiDoan": "Offers only run after results are published and before the term is archived.",
+      "trong": "This term has no clubs with limited seats.",
+      "moiTiep": "Offer now ({n} seats)",
+      "hetNguoiCho": "No one waiting",
+      "du": "Full",
+      "veXep": "Back to allocation",
+      "cot": {
+        "clb": "Club",
+        "sucChua": "Seats",
+        "dangGiu": "Holding a seat",
+        "moiMo": "Waiting for reply",
+        "daNhan": "Accepted offers",
+        "conCho": "Still waiting",
+        "thaoTac": "Actions"
+      }
     }
   },
   "auth": {
@@ -1476,7 +1504,8 @@
       "khac": "You have a new notification.",
       "khieu_nai_moi": "A new data error report was sent for {hocKy}.",
       "khieu_nai_tra_loi": "Your school replied to your data error report for {hocKy}.",
-      "danh_sach_san_sang": "Club lists for {hocKy} are ready to print."
+      "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
+      "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours."
     },
     "xemKetQua": "See results",
     "xemKhieuNai": "See reports",
@@ -1585,6 +1614,34 @@
         "tu_choi": "Not accepted"
       },
       "ghiChu": "Accepted means your school fixes the data and tells you if your place changes. These reports are for data errors only, not for changing clubs."
+    },
+    "cho": {
+      "tieuDe": "Waitlist and seat changes",
+      "moTa": "When a club you are waiting for has a free seat, you get an offer and have 48 hours to accept or decline. You can also give up your seat for someone else.",
+      "coCho": "A seat is free for you in {clb} ({buoi})",
+      "han": "Reply before {het}. After that the offer expires and the seat goes to the next student.",
+      "roiChoCu": "If you accept, you leave {clb} on this day.",
+      "chuaCoChoCu": "You have no club on this day yet.",
+      "nhan": "Accept seat",
+      "tuChoi": "Decline",
+      "khongCoLoiMoi": "You have no offers right now. You will get a notification when a seat is free.",
+      "traChoTieuDe": "Give up your seat",
+      "traChoMoTa": "Giving up a seat removes you from that club on that day and offers the seat to the next student. This cannot be undone.",
+      "traChoXacNhan": "I am sure I want to give up my seat in {clb} ({buoi})",
+      "traCho": "Give up seat",
+      "lichSu": "Changes",
+      "daTra": "You gave up your seat on {buoi}",
+      "daVao": "You accepted a seat in {clb} ({buoi})",
+      "loiMoiVao": "Offer for {clb} ({buoi})",
+      "hienTai": "Your current club on this day: {clb}",
+      "hienTaiKhong": "You gave up your seat on this day.",
+      "trangThai": {
+        "cho": "Waiting for your reply",
+        "nhan": "Accepted",
+        "tu_choi": "Declined",
+        "het_han": "Expired",
+        "huy": "Cancelled"
+      }
     }
   },
   "danhSach": {

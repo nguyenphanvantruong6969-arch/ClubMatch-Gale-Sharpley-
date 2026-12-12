@@ -43,3 +43,36 @@ export async function guiKhieuNaiAction(f: FormData) {
   const r = await p.rest.rpc("gui_khieu_nai", { p_term: term, p_day: buoi || null, p_loai: loai, p_noi_dung: noiDung });
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daGuiKhieuNai" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }
+
+/** C6: nhận hoặc từ chối một lời mời từ danh sách chờ. Hàm SQL kiểm lời mời là của em, còn hạn 48 giờ, đúng giai đoạn. */
+export async function traLoiLoiMoiAction(f: FormData) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const id = chuoi(f, "id");
+  const nhan = chuoi(f, "nhan");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/s/${org}/ket-qua`);
+  if (!UUID.test(id) || (nhan !== "1" && nhan !== "0")) redirect(urlVoiFlash(goc, { loi: { code: "du_lieu_sai", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await p.rest.rpc("tra_loi_loi_moi", { p_offer: id, p_nhan: nhan === "1" });
+  redirect(r.ok ? urlVoiFlash(goc, { ok: nhan === "1" ? "daNhanLoiMoi" : "daTuChoiLoiMoi" })
+    : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** C6: em trả chỗ của mình ở một buổi; chỗ đó được mời cho em kế tiếp trong danh sách chờ. */
+export async function traChoAction(f: FormData) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const term = chuoi(f, "term");
+  const buoi = chuoi(f, "buoi");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/s/${org}/ket-qua`);
+  if (!UUID.test(term) || !UUID.test(buoi) || chuoi(f, "xac_nhan") !== "1") {
+    redirect(urlVoiFlash(goc, { loi: { code: "du_lieu_sai", params: {} } }));
+  }
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await p.rest.rpc("tra_cho", { p_term: term, p_day: buoi });
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daTraCho" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}

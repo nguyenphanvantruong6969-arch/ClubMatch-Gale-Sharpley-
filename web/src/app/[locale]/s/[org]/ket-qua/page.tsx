@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import DanhSachCho from "@/components/ket_qua/DanhSachCho";
 import KhieuNai from "@/components/ket_qua/KhieuNai";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -10,6 +11,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
+import { choHienTai, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
 import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
 import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
 import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
@@ -62,10 +64,13 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const [traLoi, kn] = await Promise.all([
+  const [traLoi, kn, cho] = await Promise.all([
     moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
     docKhieuNaiCuaToi(p.rest, d.hocKy.id),
+    docChoCuaToi(p.rest, d.hocKy.id),
   ]);
+  const doi = cho.ok && cho.data ? cho.data.doi : [];
+  const hienTai = choHienTai(d.dong, doi);
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
   const boc = d.dong.find((x) => x.lottery_no !== null)?.lottery_no ?? null;
   return (
@@ -97,6 +102,9 @@ export default async function Page({ params, searchParams }: {
               )}
               <p>{chinh ? cauLyDo(tt, chinh, ten(chinh.club_id)) : x.club_id ? "" : t("chuaCoChoGiaiThich")}</p>
             </div>
+            {doi.some((c) => c.day_id === n.id) && (
+              <ThongBao loai="info" tieuDe={hienTai.get(n.id) ? t("cho.hienTai", { clb: ten(hienTai.get(n.id) ?? null) }) : t("cho.hienTaiKhong")} />
+            )}
             {khac.length > 0 && (
               <>
                 <h3>{t("cacLuaChonKhac")}</h3>
@@ -125,6 +133,10 @@ export default async function Page({ params, searchParams }: {
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
       </section>
+      {cho.ok && cho.data && (
+        <DanhSachCho locale={locale} org={org} termId={d.hocKy.id} phase={d.hocKy.phase} ngay={d.ngay} tenClb={ten}
+          hienTai={hienTai} loiMoi={cho.data.loiMoi} doi={doi} />
+      )}
       {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
         <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
       )}
