@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — D1 (web): bảng công bằng của lần xếp (nguyện vọng 1, bốc thăm, theo lớp)
+
+- Migration mới `web/neon/migrations/20261213210000_d1_cong_bang.sql`: hàm chỉ đọc `public.cong_bang(term, run)` cho admin trường và platform admin. Mặc định lần xếp đã chọn; truyền một lần xếp thử của cùng học kỳ để so sánh. Đếm theo lượt (một em ở một buổi): nguyện vọng 1, có nguyện vọng, CLB tự do, chưa có chỗ, có bốc thăm chạm tới, vào CLB nhờ bốc thăm; chia theo hạng nguyện vọng, theo buổi, theo lớp. Lớp dưới 5 lượt chỉ có tổng số. Không bảng mới.
+- Web: trang `/a/[org]/hoc-ky/[term]/cong-bang` (ghi rõ số thật của lần đã chọn hay số mô phỏng của lần xếp thử; chọn lần xếp để xem), liên kết từ trang xếp khi đã có lần xếp. `web/src/lib/phan_bo/cong_bang.ts`.
+- Tests: `tests/test_d1_cong_bang.py` (14: người ngoài, chưa chọn, lần xếp khác học kỳ, số của lần đã chọn, lần thử, lớp nhỏ ẩn phân bố, lớp đủ 5 lượt có phân bố, bốc thăm, chế độ chỉ đọc). `web/tests/cong_bang.test.ts` (3). CI chạy `test_d1_cong_bang.py` trong ma trận RLS.
+
 ## 2026-12-13 — D6 (web): điểm danh từng buổi CLB, trả chỗ sau 2 trong 3 buổi vắng không phép
 
 - Migration mới `web/neon/migrations/20261213200000_d6_diem_danh.sql`: bảng `attendance_session` (một buổi của một CLB, mỗi ngày một buổi) và `attendance_mark` (có mặt / vắng không phép / vắng có phép) cho các em đang giữ chỗ (chỗ hiện tại của C6). Admin trường, platform admin và giáo viên CLB đọc buổi của CLB; học sinh đọc điểm danh của mình; không ai ghi thẳng; trigger chỉ đọc A6. Hàm `clb_diem_danh(term)`, `diem_danh_clb(club)`, `diem_danh(club, ngay, marks)` (ngày không ở tương lai, không quá 120 ngày; ghi đè được; em mới bị ghi vắng không phép được báo `vang_canh_bao`; ghi `audit_log`), `tra_cho_do_vang(club, ms)` (chỉ khi vắng không phép từ 2 trong 3 buổi gần nhất; ghi `placement_change` lý do `vang`, báo em `tra_cho_vang`, mời em kế tiếp trong danh sách chờ). Không bao giờ tự trả chỗ. `placement_change.ly_do` thêm `vang`.

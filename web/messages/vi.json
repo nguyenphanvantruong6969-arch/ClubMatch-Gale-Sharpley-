@@ -904,6 +904,49 @@
       "tieuDe": "Điểm danh",
       "lienKetMoTa": "Giáo viên câu lạc bộ điểm danh từng buổi; em vắng không phép 2 trong 3 buổi gần nhất có thể được trả chỗ cho danh sách chờ.",
       "moTrang": "Mở điểm danh"
+    },
+    "congBang": {
+      "tieuDe": "Bảng công bằng",
+      "lede": "Bao nhiêu em vào nguyện vọng 1, bao nhiêu kết quả có bốc thăm chạm tới, chia theo hạng nguyện vọng, theo buổi và theo lớp.",
+      "veXep": "Về xếp câu lạc bộ",
+      "lienKetMoTa": "Xem lần xếp đã chọn công bằng tới đâu: tỉ lệ nguyện vọng 1, số kết quả do bốc thăm quyết định, chia theo lớp.",
+      "moTrang": "Mở bảng công bằng",
+      "chuaChon": "Chưa chọn lần xếp nào. Chọn một lần xếp thử bên dưới để xem số mô phỏng.",
+      "soThat": "Số thật của lần xếp đã chọn lúc {luc}.",
+      "moPhong": "Số mô phỏng: lần xếp thử lúc {luc}, chưa được chọn làm kết quả chính thức.",
+      "tongQuan": "Tổng quan",
+      "donVi": "Đếm theo lượt: {n} lượt là {em} em nhân số buổi mỗi em được xếp.",
+      "phanTram": "{n} ({pt} phần trăm)",
+      "tong": {
+        "nv1": "Vào nguyện vọng 1: {v}",
+        "nvSau": "Vào nguyện vọng 2 trở xuống: {v}",
+        "tuDo": "Về câu lạc bộ tự do: {v}",
+        "chuaCo": "Chưa có chỗ: {n}",
+        "bocTham": "Có bốc thăm chạm tới: {v}",
+        "nhoBocTham": "Vào câu lạc bộ nhờ bốc thăm: {v}"
+      },
+      "giaiThichBocTham": "Bốc thăm chỉ dùng khi hai em bằng điểm và bằng thứ tự ưu tiên. Số bốc thăm khóa từ trước khi xếp, nên chạy lại vẫn ra cùng kết quả.",
+      "theoHang": "Theo hạng nguyện vọng",
+      "theoBuoi": "Theo buổi",
+      "theoLop": "Theo lớp",
+      "lopNho": "Lớp dưới {n} lượt chỉ hiện tổng số để không lộ kết quả của từng em.",
+      "an": "Lớp nhỏ, chỉ hiện tổng số.",
+      "khongLop": "Chưa ghi lớp",
+      "nguyenVong": "Nguyện vọng {n}",
+      "chonLan": "Các lần xếp",
+      "daChon": "Đã chọn",
+      "lanThu": "Lần xếp thử",
+      "cot": {
+        "hang": "Hạng nguyện vọng",
+        "n": "Số lượt",
+        "nv1": "Nguyện vọng 1",
+        "nvSau": "Nguyện vọng 2 trở xuống",
+        "tuDo": "Câu lạc bộ tự do",
+        "chuaCo": "Chưa có chỗ",
+        "bocTham": "Có bốc thăm",
+        "buoi": "Buổi",
+        "lop": "Lớp"
+      }
     }
   },
   "auth": {

@@ -904,6 +904,49 @@
       "tieuDe": "Attendance",
       "lienKetMoTa": "Club teachers take attendance each session; a student absent without leave in 2 of their last 3 sessions can have the seat released to the waitlist.",
       "moTrang": "Open attendance"
+    },
+    "congBang": {
+      "tieuDe": "Fairness report",
+      "lede": "How many students got their first choice and how many results a lottery touched, by choice rank, by day and by class.",
+      "veXep": "Back to club allocation",
+      "lienKetMoTa": "See how fair the chosen run is: first choice share, results decided by lottery, broken down by class.",
+      "moTrang": "Open the fairness report",
+      "chuaChon": "No run has been chosen yet. Pick a trial run below to see simulated numbers.",
+      "soThat": "Real numbers of the run chosen at {luc}.",
+      "moPhong": "Simulated numbers: trial run from {luc}, not chosen as the official result.",
+      "tongQuan": "Overview",
+      "donVi": "Counted per placement: {n} placements are {em} students times the days each was placed on.",
+      "phanTram": "{n} ({pt} percent)",
+      "tong": {
+        "nv1": "Got first choice: {v}",
+        "nvSau": "Got second choice or lower: {v}",
+        "tuDo": "Placed in an open club: {v}",
+        "chuaCo": "Without a place: {n}",
+        "bocTham": "Touched by the lottery: {v}",
+        "nhoBocTham": "Got in thanks to the lottery: {v}"
+      },
+      "giaiThichBocTham": "The lottery is only used when two students tie on score and priority. Lottery numbers are locked before allocation, so a rerun gives the same result.",
+      "theoHang": "By choice rank",
+      "theoBuoi": "By day",
+      "theoLop": "By class",
+      "lopNho": "Classes under {n} placements show only a total so no single student's result is revealed.",
+      "an": "Small class, total only.",
+      "khongLop": "No class recorded",
+      "nguyenVong": "Choice {n}",
+      "chonLan": "Runs",
+      "daChon": "Chosen",
+      "lanThu": "Trial run",
+      "cot": {
+        "hang": "Choice rank",
+        "n": "Placements",
+        "nv1": "First choice",
+        "nvSau": "Second choice or lower",
+        "tuDo": "Open club",
+        "chuaCo": "Without a place",
+        "bocTham": "Lottery",
+        "buoi": "Day",
+        "lop": "Class"
+      }
     }
   },
   "auth": {
