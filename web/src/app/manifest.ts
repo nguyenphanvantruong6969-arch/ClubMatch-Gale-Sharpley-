@@ -1,0 +1,29 @@
+import type { MetadataRoute } from "next";
+
+/**
+ * Tệp kê khai ứng dụng (F6/D3, nửa đầu): để "Thêm vào màn hình chính" hoạt động trên Chrome Android và Safari iOS.
+ * Chỉ là khai báo tĩnh: KHÔNG có service worker, KHÔNG lưu trang để dùng khi mất mạng; mất mạng thì trình duyệt báo như thường.
+ * Màu lấy từ tokens.css (`--c-paper`, #f9f5f0, trùng `viewport.themeColor` ở layout). Biểu tượng sinh từ `public/logo.svg`.
+ * Không đụng trang đăng nhập: `start_url` là trang chủ công khai.
+ */
+const MANIFEST_MAU = "#f9f5f0";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    id: "/",
+    name: "ClubMatch",
+    short_name: "ClubMatch",
+    description: "Đăng ký và xếp câu lạc bộ cho trường học.",
+    lang: "vi",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    background_color: MANIFEST_MAU,
+    theme_color: MANIFEST_MAU,
+    icons: [
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  };
+}

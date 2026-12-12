@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — F6/D3 (web, nửa đầu): ứng dụng cài được lên điện thoại (không có chế độ ngoại tuyến)
+
+- Mới: `web/src/app/manifest.ts` (tên, tên ngắn, `start_url` là trang chủ công khai, `display: standalone`, màu nền và màu giao diện `#f9f5f0` lấy từ `--c-paper` trong `tokens.css`, trùng `viewport.themeColor`); biểu tượng PNG 192 và 512 (loại any) và 512 maskable sinh từ `web/public/logo.svg`; `web/src/app/apple-icon.png` 180 px nền đặc cho "Thêm vào màn hình chính" trên iOS Safari. Next tự thêm `<link rel="manifest">` và `<link rel="apple-touch-icon">` vào đầu trang.
+- Không làm: không service worker, không lưu trang để dùng khi mất mạng (đúng yêu cầu "no offline"). Không đụng trang đăng nhập, `lib/auth`, `lib/db`, migration, `web/api`, mã Python, `package.json`.
+- Kiểm trên bản build chạy cục bộ: `Page.getInstallabilityErrors` của Chrome trả danh sách rỗng, manifest không lỗi. Chưa kiểm trên bản xem trước trên Vercel.
+- Tests: `web/tests/ung_dung_cai_dat.test.ts` (trường manifest, màu trùng tokens và layout, tệp PNG có thật và đúng kích thước khai báo, không có tệp hay lời gọi đăng ký service worker).
+
 ## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
 
 - Lỗi (mức cao): Turnstile chạy ở chế độ tự quét (`div.cf-turnstile`), chỉ quét trang một lần khi api.js tải xong. Tới trang đăng nhập bằng điều hướng phía khách (đổi VI/EN, bấm liên kết trong trang) thì api.js đã tải từ trước nên hộp không được vẽ: không có mã Turnstile, không gửi được mã email. Đã thấy trên trang thật: tải thẳng `/dang-nhap` có hộp, bấm EN sang `/en/sign-in` thì hộp mất.
