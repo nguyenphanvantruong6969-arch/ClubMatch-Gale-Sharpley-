@@ -10,8 +10,9 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { danhSachChuNhiem } from "@/lib/chu_nhiem/du_lieu";
 import { demDanhSach, docChoDuyet, docMaMoi, maHetHieuLuc, VAI_MOI } from "@/lib/thanh_vien/du_lieu";
-import { duyetAction, luuTenMienAction, taoMaAction, tuChoiAction, xoaMaAction } from "./actions";
+import { duyetAction, luuLopChuNhiemAction, luuTenMienAction, taoMaAction, tuChoiAction, xoaMaAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +36,7 @@ export default async function Page({ params, searchParams }: {
   const o = await p.rest.select<Org>("organization", `slug=eq.${org}&select=id,name,email_domain&limit=1`);
   const truong = o.ok ? o.data?.[0] : undefined;
   if (!truong) return khong;
-  const [cho, ma, ds] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id)]);
+  const [cho, ma, ds, gvcn] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id)]);
   const flash = docFlash(await searchParams);
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
@@ -124,6 +125,32 @@ export default async function Page({ params, searchParams }: {
                 </li>
               );
             })}
+          </ul>
+        )}
+      </section>
+
+      <section className="section" aria-labelledby="gvcn">
+        <h2 id="gvcn">{t("cnTitle")}</h2>
+        <p className="muted">{t("cnMoTa")}</p>
+        {!gvcn.ok ? (
+          <ThongBao loai="err" tieuDe={moTaLoi(tt, gvcn.errors[0], coMa)} />
+        ) : (gvcn.data ?? []).length === 0 ? (
+          <p className="muted">{t("cnRong")}</p>
+        ) : (
+          <ul className="list-rows">
+            {(gvcn.data ?? []).map((g) => (
+              <li key={g.user_id} className="list-row">
+                <span><strong>{g.ten || g.email}</strong> <span className="muted">{g.email}</span></span>
+                <form action={luuLopChuNhiemAction} className="form-row">
+                  {an({ userId: g.user_id })}
+                  <div className="field">
+                    <label htmlFor={`lop-${g.user_id}`}>{t("cnLop")}</label>
+                    <input id={`lop-${g.user_id}`} name="lop" type="text" maxLength={1400} defaultValue={g.lop.join(", ")} placeholder="10A1, 10A2" />
+                  </div>
+                  <button type="submit" className="btn btn-secondary">{th("chung.luu")}</button>
+                </form>
+              </li>
+            ))}
           </ul>
         )}
       </section>

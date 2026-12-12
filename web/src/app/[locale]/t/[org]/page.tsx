@@ -23,7 +23,10 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
-  const gan = await p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`);
+  const [gan, chuNhiem] = await Promise.all([
+    p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`),
+    p.rest.select<{ class_name: string }>("homeroom_class", `org_id=eq.${o.data.id}&user_id=eq.${p.uid}&select=class_name&limit=1`),
+  ]);
   const ids = (gan.data ?? []).map((g) => g.club_id);
   const clbs = ids.length ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`) : { ok: true, data: [] as Clb[], errors: [] };
   const termIds = [...new Set((clbs.data ?? []).map((c) => c.term_id))];
@@ -47,6 +50,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("giaoVien.title")}</h1>
         <p className="lede">{t("giaoVien.lede")}</p>
         <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach`)}>{t("giaoVien.thuThachLink")}</a>
+        {(chuNhiem.data ?? []).length > 0 && <a className="btn btn-primary" href={hrefCong(locale, `/t/${org}/lop`)}>{t("giaoVien.lopChuNhiemLink")}</a>}
       </div>
       {flash && "ok" in flash
         ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />

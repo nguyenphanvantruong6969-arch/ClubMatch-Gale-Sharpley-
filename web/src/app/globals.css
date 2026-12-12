@@ -246,6 +246,11 @@
   /* A5: trang đồng ý và thỏa thuận dữ liệu */
   .consent-points { display: grid; gap: var(--s-xs); padding-inline-start: 1.25rem; max-width: 65ch; }
   .consent-form { display: grid; gap: var(--s-sm); justify-items: start; margin-block-start: var(--s-md); max-width: 65ch; }
+  .section-head { display: flex; flex-wrap: wrap; gap: var(--s-sm); justify-content: space-between; align-items: center; }
+  .class-progress { list-style: none; padding: 0; display: grid; gap: var(--s-xs); margin-block: var(--s-md); }
+  .class-progress li { display: grid; grid-template-columns: minmax(5rem, auto) minmax(8rem, 16rem) 1fr; gap: var(--s-sm); align-items: center; }
+  .class-progress .class-name { font-weight: 600; }
+  .class-progress meter { inline-size: 100%; block-size: 0.75rem; }
   .read-only-bar { background: var(--danger-wash); color: var(--danger); border-block-end: 1px solid var(--border); padding-block: var(--s-xs); font-size: 0.95rem; }
   .check { display: flex; gap: var(--s-xs); align-items: flex-start; }
   .check input { margin-block-start: 0.3rem; inline-size: 1.1rem; block-size: 1.1rem; flex: none; }
@@ -447,4 +452,12 @@
   .hint { color: var(--text-3); font-size: var(--fs-label); }
   .field-error { color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
   .field-error::before { content: "! "; font-weight: 700; }
+}
+
+/* B1: in danh sách lớp chủ nhiệm: chỉ còn nội dung trang. */
+@media print {
+  header, footer, nav, .no-print, .read-only-bar, .draft-banner { display: none !important; }
+  body { background: #fff; color: #000; }
+  .page { padding: 0; }
+  table { font-size: 11pt; }
 }

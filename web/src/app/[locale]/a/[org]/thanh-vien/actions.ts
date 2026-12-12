@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import type { Kq, Loi, Rest } from "@/lib/db/rest";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { datLopChuNhiem, tachLop, TOI_DA_LOP } from "@/lib/chu_nhiem/du_lieu";
 import type { DongNhap } from "@/lib/thanh_vien/csv";
 import { TOI_DA_DONG } from "@/lib/thanh_vien/csv";
 import {
@@ -82,4 +83,15 @@ export async function nhapAction(orgId: string, rows: DongNhap[], xemTruoc: bool
   const p = await layPhien();
   if ("loi" in p) return { ok: false, data: null, errors: [e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh")] };
   return nhapDanhSach(p.rest, orgId, sach, xemTruoc);
+}
+
+/** B1: gán (thay cả bộ) lớp cho một giáo viên chủ nhiệm. Hàm SQL kiểm quyền admin và vai homeroom của người được gán. */
+export async function luuLopChuNhiemAction(f: F) {
+  await chay(f, async (rest, _u, orgId) => {
+    const id = chuoi(f, "userId");
+    const lop = tachLop(chuoi(f, "lop"));
+    if (!UUID.test(id)) return e("khong_tim_thay");
+    if (lop.length > TOI_DA_LOP || lop.some((l) => l.length > 64)) return e("lop_chu_nhiem_sai");
+    return datLopChuNhiem(rest, orgId, id, lop);
+  }, "tvDaLuuLop");
 }

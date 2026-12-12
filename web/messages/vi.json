@@ -593,7 +593,8 @@
       "tvDaXoaMa": "Đã xoá mã mời.",
       "tvDaLuuTenMien": "Đã lưu tên miền.",
       "daBatChiDoc": "Đã bật chế độ chỉ đọc.",
-      "daTatChiDoc": "Đã tắt chế độ chỉ đọc."
+      "daTatChiDoc": "Đã tắt chế độ chỉ đọc.",
+      "tvDaLuuLop": "Đã lưu lớp chủ nhiệm."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -643,7 +644,8 @@
       "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
       "canDuyet": "Câu lạc bộ này cần ban quản lý duyệt trước khi mở đăng ký.",
       "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
-      "thuThachLink": "Soạn thử thách vào câu lạc bộ Tuyển chọn"
+      "thuThachLink": "Soạn thử thách vào câu lạc bộ Tuyển chọn",
+      "lopChuNhiemLink": "Lớp chủ nhiệm"
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền làm việc đó.",
@@ -756,7 +758,10 @@
       "ma_moi_het_luot": "Mã mời này đã dùng hết lượt. Hãy xin trường mã mới.",
       "so_luot_sai": "Số lượt dùng phải từ 1 đến 100000.",
       "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được.",
-      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Chưa lưu được; thử lại sau."
+      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Chưa lưu được; thử lại sau.",
+      "chua_gan_lop": "Trường chưa gán lớp chủ nhiệm cho thầy cô. Nhờ quản trị trường gán ở trang Thành viên.",
+      "khong_phai_chu_nhiem": "Người này chưa là giáo viên chủ nhiệm đang hoạt động của trường.",
+      "lop_chu_nhiem_sai": "Tối đa 20 lớp, mỗi tên lớp tối đa 64 ký tự."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1313,7 +1318,11 @@
       "daNhap": "Đã ghi: thêm {them}, cập nhật {sua} học sinh.",
       "conLoi": "{n} dòng có lỗi. Chưa ghi gì.",
       "chiHien": "Bảng chỉ hiện {n} trên {tong} dòng; lỗi ở các dòng sau liệt kê bên dưới."
-    }
+    },
+    "cnTitle": "Giáo viên chủ nhiệm",
+    "cnMoTa": "Gán lớp cho từng thầy cô để họ xem lớp mình đã đăng ký chưa và in danh sách em chưa nộp. Tên lớp phải trùng với cột lớp trong danh sách học sinh.",
+    "cnRong": "Chưa có giáo viên chủ nhiệm. Tạo mã mời cho vai Giáo viên chủ nhiệm ở trên.",
+    "cnLop": "Lớp (cách nhau bằng dấu phẩy)"
   },
   "chiDoc": {
     "title": "Chế độ chỉ đọc",
@@ -1327,5 +1336,33 @@
     "bangTitle": "Hệ thống đang bảo trì.",
     "bangMoTa": "Em vẫn xem được, nhưng tạm thời chưa lưu hay nộp được.",
     "lyDo": "Ghi chú: {lyDo}"
+  },
+  "chuNhiem": {
+    "title": "Lớp chủ nhiệm",
+    "lede": "Lớp của thầy cô đã đăng ký câu lạc bộ tới đâu, và những em nào cần nhắc.",
+    "quayLai": "Quay lại trang giáo viên",
+    "chuaCoHocKy": "Trường chưa có học kỳ nào.",
+    "hocKy": "Học kỳ",
+    "xem": "Xem",
+    "dongLuc": "đóng lúc {luc}",
+    "lopTrong": "Lớp chưa có học sinh nào trong trường.",
+    "chuaXepLop": "Chưa xếp lớp",
+    "daNopTren": "{a}/{b} đã nộp",
+    "dangLam": "{n} em đang làm dở",
+    "chuaNopTitle": "Chưa nộp ({n})",
+    "tatCaTitle": "Tất cả học sinh",
+    "hienTatCa": "Hiện tất cả",
+    "chiChuaNop": "Chỉ em chưa nộp",
+    "in": "In danh sách",
+    "daNopHet": "Cả lớp đã nộp.",
+    "cotLop": "Lớp",
+    "cotTen": "Họ tên",
+    "cotMa": "Mã",
+    "cotTrangThai": "Trạng thái",
+    "trangThai": {
+      "chua": "Chưa mở",
+      "nhap": "Đang làm dở",
+      "da_nop": "Đã nộp"
+    }
   }
 }

@@ -593,7 +593,8 @@
       "tvDaXoaMa": "Invite code deleted.",
       "tvDaLuuTenMien": "Domain saved.",
       "daBatChiDoc": "Read-only mode is on.",
-      "daTatChiDoc": "Read-only mode is off."
+      "daTatChiDoc": "Read-only mode is off.",
+      "tvDaLuuLop": "Homeroom classes saved."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -643,7 +644,8 @@
       "daLuu": "Form saved. Club type: {loai}.",
       "canDuyet": "This club needs school board approval before registration opens.",
       "chuaCoQuyen": "You cannot change the form in this phase.",
-      "thuThachLink": "Write entry challenges for Selective clubs"
+      "thuThachLink": "Write entry challenges for Selective clubs",
+      "lopChuNhiemLink": "My homeroom class"
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -756,7 +758,10 @@
       "ma_moi_het_luot": "This invite code has no uses left. Ask your school for a new one.",
       "so_luot_sai": "The number of uses must be between 1 and 100000.",
       "ten_mien_sai": "This domain is not valid, or it is a public mail service (like gmail.com), so it cannot be used for automatic approval.",
-      "che_do_chi_doc": "The system is in read-only mode for maintenance. Nothing was saved; please try again later."
+      "che_do_chi_doc": "The system is in read-only mode for maintenance. Nothing was saved; please try again later.",
+      "chua_gan_lop": "The school has not assigned you a homeroom class yet. Ask the school admin to assign one on the Members page.",
+      "khong_phai_chu_nhiem": "This person is not an active homeroom teacher at this school.",
+      "lop_chu_nhiem_sai": "At most 20 classes, each class name up to 64 characters."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1313,7 +1318,11 @@
       "daNhap": "Saved: {them} added, {sua} updated.",
       "conLoi": "{n} rows have errors. Nothing was saved.",
       "chiHien": "The table shows {n} of {tong} rows; errors in later rows are listed below."
-    }
+    },
+    "cnTitle": "Homeroom teachers",
+    "cnMoTa": "Assign classes to each teacher so they can see whether their class has registered and print a list of students who have not submitted. Class names must match the class column of the student list.",
+    "cnRong": "No homeroom teachers yet. Create an invite code for the Homeroom teacher role above.",
+    "cnLop": "Classes (separated by commas)"
   },
   "chiDoc": {
     "title": "Read-only mode",
@@ -1327,5 +1336,33 @@
     "bangTitle": "Maintenance in progress.",
     "bangMoTa": "You can still view pages, but saving and submitting are paused for now.",
     "lyDo": "Note: {lyDo}"
+  },
+  "chuNhiem": {
+    "title": "My homeroom class",
+    "lede": "How far your class has got with club registration, and who needs a reminder.",
+    "quayLai": "Back to the teacher page",
+    "chuaCoHocKy": "The school has no terms yet.",
+    "hocKy": "Term",
+    "xem": "Show",
+    "dongLuc": "closes {luc}",
+    "lopTrong": "No students in this class yet.",
+    "chuaXepLop": "No class",
+    "daNopTren": "{a}/{b} submitted",
+    "dangLam": "{n} in progress",
+    "chuaNopTitle": "Not submitted ({n})",
+    "tatCaTitle": "All students",
+    "hienTatCa": "Show everyone",
+    "chiChuaNop": "Only not submitted",
+    "in": "Print list",
+    "daNopHet": "Everyone in the class has submitted.",
+    "cotLop": "Class",
+    "cotTen": "Name",
+    "cotMa": "Code",
+    "cotTrangThai": "Status",
+    "trangThai": {
+      "chua": "Not started",
+      "nhap": "In progress",
+      "da_nop": "Submitted"
+    }
   }
 }

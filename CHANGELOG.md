@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — B1 (web): giáo viên chủ nhiệm xem tiến độ đăng ký của lớp và in danh sách em chưa nộp
+
+- Migration mới `web/neon/migrations/20261213120000_b1_chu_nhiem.sql`: bảng `homeroom_class` (trường, giáo viên, lớp; RLS: giáo viên đọc dòng của mình, admin/PA đọc hết; không ghi thẳng; có trigger chỉ đọc A6). Hàm `dat_lop_chu_nhiem` (admin/PA gán cả bộ lớp, tối đa 20, chỉ cho giáo viên chủ nhiệm đang hoạt động; ghi `audit_log`), `danh_sach_chu_nhiem` (admin xem giáo viên kèm email và lớp), `tien_do_lop(học kỳ)` (giáo viên chỉ thấy lớp được gán, admin/PA thấy mọi lớp): số đã nộp/đang làm/tổng theo lớp và từng em (tên, mã, trạng thái, giờ nộp), không lộ nguyện vọng. Quyền đọc mới chỉ qua hàm này; RLS của `registration`/`preference`/`profile` không mở cho homeroom.
+- Web: trang `/t/[org]/lop` (chọn học kỳ, thanh tiến độ từng lớp, bảng em chưa nộp hoặc tất cả, nút In; khi in chỉ còn nội dung bảng). Trang giáo viên có nút "Lớp chủ nhiệm" khi đã được gán lớp. Trang Thành viên của admin có mục gán lớp cho giáo viên chủ nhiệm.
+- Tests: `tests/test_b1_chu_nhiem.py` (19: giáo viên chỉ thấy lớp mình và đúng trạng thái; tên lấy từ danh sách khi hồ sơ trống; chưa gán lớp; 5 vai khác bị chặn; học kỳ trường khác; giáo viên đã rời trường; admin/PA thấy hết; homeroom vẫn không đọc thẳng nguyện vọng; gán lớp thay cả bộ, chỉ admin, chỉ cho homeroom, giới hạn; RLS bảng mới; danh sách giáo viên). `web/tests/chu_nhiem.test.ts` (5). CI chạy `test_b1_chu_nhiem.py` trong ma trận RLS.
+
 ## 2026-12-13 — A6 (web): sao lưu CSDL hằng tuần (mã hoá, có thử khôi phục) và chế độ chỉ đọc khi bảo trì
 
 - Workflow mới `.github/workflows/sao-luu.yml` (02:00 thứ Hai giờ Sài Gòn, hoặc chạy tay): `pg_dump` 18 nhánh chính Neon, thử khôi phục vào Postgres 18 sạch, so bảng và số dòng bằng `.github/sao_luu_kiem.py` (thiếu bảng thì đỏ, lệch số dòng chỉ cảnh báo), mã hoá GPG AES256, lưu artifact 90 ngày. Repo công khai nên chỉ tải lên bản đã mã hoá. Cần secret `NEON_BACKUP_DATABASE_URL` và `BACKUP_PASSPHRASE` (chưa đặt; thiếu thì workflow báo rõ). Hướng dẫn: `docs/huong_dan/SAO_LUU_KHOI_PHUC.md`.
