@@ -117,7 +117,9 @@ def test_toi_da_5_bai_moi_buoi_co_canh_bao(trang):
         for(let i=0;i<6;i++){const id='TT'+i;S.clubs.push({id,name:'Tuyển '+i,sessionId:se,roomId:S.rooms[0].id,quota:5,
           adminQuota:null,grades:[st.khoi],loai:'tuyen',diemSan:5,hasTest:true,link:'',desc:'',req:'',status:'duyet',
           teacherId:S.teachers[0].id});ids.push(id)}
-        V.hs.draft.prefs[se]=ids;V.hs.step='tests';render()}""")
+        V.hs.draft.prefs[se]=ids;V.hs.step='tests';save();render()}""")
+    # save(): bản mẫu đọc lại localStorage mỗi 3 giây (pull) và ghi đè S nếu khác; không lưu thì 6 CLB vừa thêm biến mất
+    # giữa chừng và ô tick bị gỡ khỏi trang (CI: Locator.check hết 30 giây, lúc có lúc không).
     hop = pg.locator("input[data-chg=hsTest]")
     assert hop.count() == 6
     for i in range(5):
