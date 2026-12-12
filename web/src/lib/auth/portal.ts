@@ -2,6 +2,7 @@ export type MembershipRow = { role: string; status: string; slug: string; joined
 
 export type Portal =
   | { route: "/super" }
+  | { route: "/parent" }
   | { route: "/a/[org]" | "/t/[org]" | "/s/[org]"; org: string };
 
 const ROLE_ROUTE: Record<string, "/a/[org]" | "/t/[org]" | "/s/[org]"> = {
@@ -12,7 +13,7 @@ const ROLE_ROUTE: Record<string, "/a/[org]" | "/t/[org]" | "/s/[org]"> = {
 };
 const ROLE_ORDER = ["school_admin", "club_staff", "homeroom", "student"];
 
-/** Which portal a signed-in user lands on: platform admin first, then the most powerful ACTIVE role (earliest joined). */
+/** Which portal a signed-in user lands on: platform admin first, then the most powerful ACTIVE role (earliest joined), parent last. */
 export function portalFor(isPlatformAdmin: boolean, memberships: MembershipRow[]): Portal | null {
   if (isPlatformAdmin) return { route: "/super" };
   const active = memberships
@@ -24,5 +25,7 @@ export function portalFor(isPlatformAdmin: boolean, memberships: MembershipRow[]
         a.slug.localeCompare(b.slug),
     );
   const first = active[0];
-  return first ? { route: ROLE_ROUTE[first.role], org: first.slug } : null;
+  if (first) return { route: ROLE_ROUTE[first.role], org: first.slug };
+  // D5: chỉ là phụ huynh (không có vai nào khác đang hoạt động) thì vào trang phụ huynh.
+  return memberships.some((m) => m.status === "active" && m.role === "parent") ? { route: "/parent" } : null;
 }

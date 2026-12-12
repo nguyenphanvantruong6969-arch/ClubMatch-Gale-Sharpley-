@@ -60,6 +60,11 @@ export default async function Page({ params, searchParams }: {
           <h1>{t("tieuDe")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={t("chuaCo")} />
+        <section className="section" aria-labelledby="phu-huynh">
+          <h2 id="phu-huynh">{t("phuHuynh.tieuDe")}</h2>
+          <p className="muted">{t("phuHuynh.moTa")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
+        </section>
         <p>{ve}</p>
       </div>
     );
@@ -150,6 +155,11 @@ export default async function Page({ params, searchParams }: {
         <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
       )}
       {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
+      <section className="section" aria-labelledby="phu-huynh">
+        <h2 id="phu-huynh">{t("phuHuynh.tieuDe")}</h2>
+        <p className="muted">{t("phuHuynh.moTa")}</p>
+        <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
+      </section>
       <p>{ve}</p>
     </div>
   );

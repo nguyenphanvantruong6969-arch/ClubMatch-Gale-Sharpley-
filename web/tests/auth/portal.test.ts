@@ -12,8 +12,12 @@ describe("portalFor", () => {
     expect(portalFor(false, [m("club_staff", "c"), m("student", "a")])).toEqual({ route: "/t/[org]", org: "c" });
     expect(portalFor(false, [m("student", "z", "active", "2026-02-01"), m("student", "y", "active", "2026-01-01")])).toEqual({ route: "/s/[org]", org: "y" });
   });
-  it("ignores pending, invited, left and parent-only memberships", () => {
-    expect(portalFor(false, [m("school_admin", "a", "pending"), m("student", "b", "invited"), m("student", "c", "left"), m("parent", "d")])).toBeNull();
+  it("sends a parent-only account to the parent page, any other active role first", () => {
+    expect(portalFor(false, [m("parent", "d")])).toEqual({ route: "/parent" });
+    expect(portalFor(false, [m("parent", "d"), m("student", "a")])).toEqual({ route: "/s/[org]", org: "a" });
+  });
+  it("ignores pending, invited and left memberships", () => {
+    expect(portalFor(false, [m("school_admin", "a", "pending"), m("student", "b", "invited"), m("student", "c", "left"), m("parent", "d", "pending")])).toBeNull();
     expect(portalFor(false, [])).toBeNull();
   });
 });

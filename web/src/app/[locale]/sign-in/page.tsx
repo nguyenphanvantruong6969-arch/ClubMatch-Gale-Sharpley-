@@ -60,7 +60,10 @@ function Body({ locale, signedInEmail, failed }: { locale: Locale; signedInEmail
           <p className="note" role="status">
             {t("noSchool", { email: signedInEmail })}
           </p>
-          <Link href="/join" className="btn btn-primary">{t("nhapMaMoi")}</Link>
+          <p className="row-actions">
+            <Link href="/join" className="btn btn-primary">{t("nhapMaMoi")}</Link>
+            <Link href="/parent" className="btn btn-secondary">{t("laPhuHuynh")}</Link>
+          </p>
         </>
       ) : (
         <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />

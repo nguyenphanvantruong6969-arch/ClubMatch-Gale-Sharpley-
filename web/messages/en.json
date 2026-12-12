@@ -95,6 +95,10 @@
     "/notifications": {
       "title": "Notifications",
       "description": "Your ClubMatch notifications."
+    },
+    "/parent": {
+      "title": "Parents",
+      "description": "Parents see their child's clubs and attendance on ClubMatch."
     }
   },
   "notFound": {
@@ -610,7 +614,11 @@
       "daMoiTiepTheo": "Sent {n} offers.",
       "daLuuDiemDanh": "Saved attendance for {n} students.",
       "daTraChoDoVang": "Seat released. The student was told and the seat goes to the next student.",
-      "daLuuLich": "Club calendar saved."
+      "daLuuLich": "Club calendar saved.",
+      "daTaoMaPhuHuynh": "Parent code created.",
+      "daHuyMaPhuHuynh": "Code cancelled.",
+      "daGoLienKet": "Parent link removed.",
+      "daLienKetCon": "Linked to your child. Their results are shown below."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -798,7 +806,13 @@
       "chua_du_vang": "This student was absent without leave in only {vang} of the last 3 sessions, which is not enough to release the seat.",
       "ngay_lich_sai": "The last date must be after the first date and at most one year later.",
       "gio_sai": "Check the times: both start and end are needed, as hours:minutes, with the end after the start.",
-      "chua_co_lich": "The school has not set the club calendar for this term yet."
+      "chua_co_lich": "The school has not set the club calendar for this term yet.",
+      "ma_ph_sai": "That parent code is not right. Codes have 8 characters; your child makes one in the Parents section.",
+      "ma_ph_da_dung": "This code was already used or cancelled. Ask your child for a new one.",
+      "ma_ph_het_han": "This code is older than 7 days. Ask your child for a new one.",
+      "qua_nhieu_ma": "You already have {toi_da} unused codes. Cancel one before making a new one.",
+      "can_dong_y": "Tick the consent box before linking.",
+      "khong_tu_lien_ket": "You cannot use your own code."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1000,7 +1014,8 @@
     "signOutTitle": "Sign out",
     "signOutLede": "End your session on this device.",
     "signOut": "Sign out",
-    "nhapMaMoi": "Enter an invite code"
+    "nhapMaMoi": "Enter an invite code",
+    "laPhuHuynh": "I am a parent"
   },
   "errors": {
     "auth": {
@@ -1593,11 +1608,13 @@
       "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
       "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
       "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
-      "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy})."
+      "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
+      "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now."
     },
     "xemKetQua": "See results",
     "xemKhieuNai": "See reports",
-    "xemDanhSach": "See lists"
+    "xemDanhSach": "See lists",
+    "xemPhuHuynh": "See linked parents"
   },
   "ketQua": {
     "tieuDe": "Club results",
@@ -1740,6 +1757,11 @@
       "tieuDe": "Club calendar",
       "moTa": "Download your club days to your phone (Google Calendar, Apple Calendar, Outlook). If your place changes, download it again.",
       "tai": "Download calendar (.ics)"
+    },
+    "phuHuynh": {
+      "tieuDe": "Parents",
+      "moTa": "Make a code so a parent can see your clubs and attendance. Parents can only look, not change anything.",
+      "nut": "Open the parents section"
     }
   },
   "danhSach": {
@@ -1827,6 +1849,59 @@
       "hocSinh": "student",
       "giaoVien": "teacher in charge",
       "moTa": "{buoi} · {hocKy} · {truong}. Made with ClubMatch."
+    }
+  },
+  "phuHuynhEm": {
+    "tieuDe": "Your parents",
+    "lede": "A linked parent can see your clubs and how many sessions you attended or missed. They cannot change your choices or answers.",
+    "ma": {
+      "tieuDe": "Link codes",
+      "buoc1": "Press Make a new code.",
+      "buoc2": "Send the code to your parent and ask them to open {trang} on ClubMatch.",
+      "buoc3": "Your parent signs in, enters the code and agrees. A code works once and expires after 7 days.",
+      "hetHan": "Expires {ngay}",
+      "huy": "Cancel code",
+      "tao": "Make a new code",
+      "toiDa": "You have 5 unused codes. Cancel one to make a new one."
+    },
+    "ds": {
+      "tieuDe": "Linked parents",
+      "rong": "No parent has linked yet.",
+      "khongTen": "Parent",
+      "tu": "Linked since {ngay}",
+      "go": "Remove link",
+      "thay": "If someone here is not your parent, remove them now and tell a teacher."
+    },
+    "veKetQua": "Back to results"
+  },
+  "phuHuynh": {
+    "tieuDe": "Your child's results",
+    "lede": "See which club your child joined for each session and how many sessions they attended. This page is view only.",
+    "lop": "Class {lop}",
+    "conKhongTen": "Your child",
+    "chuaCongBo": "The school has not published club results for this term yet.",
+    "hocKy": "Term: {ten}",
+    "khongCoBuoi": "Your child has no club sessions this term.",
+    "cot": {
+      "buoi": "Session",
+      "clb": "Club",
+      "coMat": "Present",
+      "vang": "Absent"
+    },
+    "chuaCoCho": "No place yet",
+    "nguyenVong": "choice {nv}",
+    "tuDo": "Free club",
+    "vangCoPhep": "{vang} (plus {phep} excused)",
+    "thoiTheoDoi": "Stop following this child",
+    "nhap": {
+      "tieuDe": "Enter your child's code",
+      "themCon": "Add another child",
+      "moTa": "Your child makes an 8 character code in the Parents section of their results page. Each code works once.",
+      "ma": "Your child's code",
+      "maHint": "For example ABCD-EFGH. Upper or lower case both work.",
+      "dongY": "I am the parent or guardian of this student and I agree that ClubMatch shows me their club results.",
+      "dongYChiTiet": "For students under 18 this is recorded as parental consent. You can stop following at any time.",
+      "nut": "Link"
     }
   }
 }

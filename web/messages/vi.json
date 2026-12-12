@@ -95,6 +95,10 @@
     "/notifications": {
       "title": "Thông báo",
       "description": "Thông báo của bạn trên ClubMatch."
+    },
+    "/parent": {
+      "title": "Phụ huynh",
+      "description": "Phụ huynh xem câu lạc bộ và số buổi có mặt của con trên ClubMatch."
     }
   },
   "notFound": {
@@ -610,7 +614,11 @@
       "daMoiTiepTheo": "Đã gửi {n} lời mời.",
       "daLuuDiemDanh": "Đã lưu điểm danh của {n} em.",
       "daTraChoDoVang": "Đã trả chỗ. Em được báo và chỗ được mời cho em kế tiếp.",
-      "daLuuLich": "Đã lưu lịch sinh hoạt."
+      "daLuuLich": "Đã lưu lịch sinh hoạt.",
+      "daTaoMaPhuHuynh": "Đã tạo mã cho phụ huynh.",
+      "daHuyMaPhuHuynh": "Đã huỷ mã.",
+      "daGoLienKet": "Đã gỡ liên kết phụ huynh.",
+      "daLienKetCon": "Đã liên kết với con. Kết quả của con hiện ở dưới đây."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -798,7 +806,13 @@
       "chua_du_vang": "Em này mới vắng không phép {vang} trong 3 buổi gần nhất, chưa đủ để trả chỗ.",
       "ngay_lich_sai": "Ngày kết thúc phải sau ngày bắt đầu và cách nhau không quá một năm.",
       "gio_sai": "Giờ chưa đúng: cần cả giờ bắt đầu và kết thúc, dạng giờ:phút, kết thúc sau bắt đầu.",
-      "chua_co_lich": "Nhà trường chưa đặt lịch sinh hoạt cho học kỳ này."
+      "chua_co_lich": "Nhà trường chưa đặt lịch sinh hoạt cho học kỳ này.",
+      "ma_ph_sai": "Mã phụ huynh không đúng. Mã có 8 ký tự, con tạo trong mục Phụ huynh.",
+      "ma_ph_da_dung": "Mã này đã được dùng hoặc đã bị huỷ. Nhờ con tạo mã mới.",
+      "ma_ph_het_han": "Mã này đã hết hạn 7 ngày. Nhờ con tạo mã mới.",
+      "qua_nhieu_ma": "Em đang có {toi_da} mã chưa dùng. Huỷ bớt một mã rồi tạo mã mới.",
+      "can_dong_y": "Cần đánh dấu ô đồng ý trước khi liên kết.",
+      "khong_tu_lien_ket": "Không thể dùng mã của chính mình."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1000,7 +1014,8 @@
     "signOutTitle": "Đăng xuất",
     "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
     "signOut": "Đăng xuất",
-    "nhapMaMoi": "Nhập mã mời"
+    "nhapMaMoi": "Nhập mã mời",
+    "laPhuHuynh": "Tôi là phụ huynh"
   },
   "errors": {
     "auth": {
@@ -1593,11 +1608,13 @@
       "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in.",
       "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ.",
       "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
-      "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy})."
+      "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy}).",
+      "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay."
     },
     "xemKetQua": "Xem kết quả",
     "xemKhieuNai": "Xem đơn",
-    "xemDanhSach": "Xem danh sách"
+    "xemDanhSach": "Xem danh sách",
+    "xemPhuHuynh": "Xem phụ huynh đã liên kết"
   },
   "ketQua": {
     "tieuDe": "Kết quả câu lạc bộ",
@@ -1740,6 +1757,11 @@
       "tieuDe": "Lịch sinh hoạt",
       "moTa": "Tải lịch các buổi câu lạc bộ của em về điện thoại (Google Calendar, Apple Calendar, Outlook). Nếu em đổi chỗ, tải lại để lịch đúng.",
       "tai": "Tải lịch (.ics)"
+    },
+    "phuHuynh": {
+      "tieuDe": "Phụ huynh",
+      "moTa": "Tạo mã để phụ huynh xem câu lạc bộ và số buổi có mặt của em. Phụ huynh chỉ xem, không sửa được gì.",
+      "nut": "Mở mục phụ huynh"
     }
   },
   "danhSach": {
@@ -1827,6 +1849,59 @@
       "hocSinh": "học sinh",
       "giaoVien": "giáo viên phụ trách",
       "moTa": "{buoi} · {hocKy} · {truong}. Tạo bởi ClubMatch."
+    }
+  },
+  "phuHuynhEm": {
+    "tieuDe": "Phụ huynh của em",
+    "lede": "Phụ huynh đã liên kết xem được câu lạc bộ của em và số buổi có mặt, vắng. Phụ huynh không sửa được nguyện vọng hay bài làm.",
+    "ma": {
+      "tieuDe": "Mã liên kết",
+      "buoc1": "Bấm Tạo mã mới.",
+      "buoc2": "Gửi mã cho phụ huynh và nhờ mở trang {trang} trên ClubMatch.",
+      "buoc3": "Phụ huynh đăng nhập, nhập mã và đồng ý. Mã dùng một lần, hết hạn sau 7 ngày.",
+      "hetHan": "Hết hạn {ngay}",
+      "huy": "Huỷ mã",
+      "tao": "Tạo mã mới",
+      "toiDa": "Em đã có 5 mã chưa dùng. Huỷ bớt một mã để tạo mã mới."
+    },
+    "ds": {
+      "tieuDe": "Phụ huynh đã liên kết",
+      "rong": "Chưa có phụ huynh nào liên kết.",
+      "khongTen": "Phụ huynh",
+      "tu": "Liên kết từ {ngay}",
+      "go": "Gỡ liên kết",
+      "thay": "Nếu thấy một người không phải phụ huynh của em, hãy gỡ ngay và báo thầy cô."
+    },
+    "veKetQua": "Về trang kết quả"
+  },
+  "phuHuynh": {
+    "tieuDe": "Kết quả của con",
+    "lede": "Xem con vào câu lạc bộ nào mỗi buổi và số buổi có mặt. Trang này chỉ để xem.",
+    "lop": "Lớp {lop}",
+    "conKhongTen": "Con của bạn",
+    "chuaCongBo": "Nhà trường chưa công bố kết quả câu lạc bộ của học kỳ này.",
+    "hocKy": "Học kỳ: {ten}",
+    "khongCoBuoi": "Con chưa có buổi sinh hoạt nào trong học kỳ này.",
+    "cot": {
+      "buoi": "Buổi",
+      "clb": "Câu lạc bộ",
+      "coMat": "Có mặt",
+      "vang": "Vắng"
+    },
+    "chuaCoCho": "Chưa có chỗ",
+    "nguyenVong": "nguyện vọng {nv}",
+    "tuDo": "CLB Tự do",
+    "vangCoPhep": "{vang} (thêm {phep} có phép)",
+    "thoiTheoDoi": "Thôi theo dõi con này",
+    "nhap": {
+      "tieuDe": "Nhập mã của con",
+      "themCon": "Thêm một con khác",
+      "moTa": "Con tạo mã 8 ký tự trong mục Phụ huynh của trang kết quả. Mỗi mã dùng một lần.",
+      "ma": "Mã của con",
+      "maHint": "Ví dụ: ABCD-EFGH. Không phân biệt chữ hoa, chữ thường.",
+      "dongY": "Tôi là cha, mẹ hoặc người giám hộ của học sinh này và đồng ý để ClubMatch cho tôi xem kết quả câu lạc bộ của con.",
+      "dongYChiTiet": "Với học sinh dưới 18 tuổi, đây là sự đồng ý của phụ huynh và được lưu lại. Bạn có thể thôi theo dõi bất cứ lúc nào.",
+      "nut": "Liên kết"
     }
   }
 }
