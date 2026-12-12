@@ -609,7 +609,8 @@
       "daTraCho": "Seat given up. It goes to the next student.",
       "daMoiTiepTheo": "Sent {n} offers.",
       "daLuuDiemDanh": "Saved attendance for {n} students.",
-      "daTraChoDoVang": "Seat released. The student was told and the seat goes to the next student."
+      "daTraChoDoVang": "Seat released. The student was told and the seat goes to the next student.",
+      "daLuuLich": "Club calendar saved."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -794,7 +795,10 @@
       "khong_co_cho_de_tra": "You have no seat on this day to give up.",
       "ngay_diem_danh_sai": "Invalid date: it cannot be in the future or more than 120 days ago.",
       "khong_con_trong_clb": "This student is no longer in the club.",
-      "chua_du_vang": "This student was absent without leave in only {vang} of the last 3 sessions, which is not enough to release the seat."
+      "chua_du_vang": "This student was absent without leave in only {vang} of the last 3 sessions, which is not enough to release the seat.",
+      "ngay_lich_sai": "The last date must be after the first date and at most one year later.",
+      "gio_sai": "Check the times: both start and end are needed, as hours:minutes, with the end after the start.",
+      "chua_co_lich": "The school has not set the club calendar for this term yet."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -947,6 +951,35 @@
         "buoi": "Day",
         "lop": "Class"
       }
+    },
+    "lich": {
+      "tieuDe": "Club calendar",
+      "lede": "Set the dates clubs meet and which weekday and time each club day runs. After results are published, students and teachers can download the calendar to their phones.",
+      "lienKetMoTa": "Set meeting dates, weekdays and times so students and teachers can download a calendar (.ics) for Google Calendar, Apple Calendar or Outlook.",
+      "moTrang": "Set the club calendar",
+      "veXep": "Back to club allocation",
+      "chuaCoBuoi": "This term has no club days yet.",
+      "tu": "First meeting date",
+      "den": "Last meeting date",
+      "bang": "Weekday and time of each club day",
+      "cot": {
+        "buoi": "Club day",
+        "thu": "Weekday",
+        "batDau": "Starts",
+        "ketThuc": "Ends"
+      },
+      "khongLich": "Not on the calendar",
+      "thu": {
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday",
+        "7": "Sunday"
+      },
+      "goiY": "Leave the times empty for an all-day event. The date range can be at most one year.",
+      "luu": "Save calendar"
     }
   },
   "auth": {
@@ -1702,6 +1735,11 @@
       "tieuDe": "Your attendance",
       "dem": "Present {co_mat}, absent without leave {vang}, excused {vang_phep}.",
       "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong} of {so}, the school can give your seat to someone else."
+    },
+    "lich": {
+      "tieuDe": "Club calendar",
+      "moTa": "Download your club days to your phone (Google Calendar, Apple Calendar, Outlook). If your place changes, download it again.",
+      "tai": "Download calendar (.ics)"
     }
   },
   "danhSach": {
@@ -1776,6 +1814,19 @@
       "ten": "Student",
       "lop": "Class",
       "vangGanDay": "Absent in last {so} sessions"
+    },
+    "lich": {
+      "tieuDe": "Club calendar",
+      "moTa": "Download the clubs you run to your phone calendar.",
+      "tai": "Download calendar (.ics)"
+    }
+  },
+  "lich": {
+    "ics": {
+      "tenLich": "Clubs {hocKy} · {truong}",
+      "hocSinh": "student",
+      "giaoVien": "teacher in charge",
+      "moTa": "{buoi} · {hocKy} · {truong}. Made with ClubMatch."
     }
   }
 }

@@ -136,6 +136,11 @@ export default async function Page({ params, searchParams }: {
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
       </section>
+      <section className="section" aria-labelledby="lich">
+        <h2 id="lich">{t("lich.tieuDe")}</h2>
+        <p className="muted">{t("lich.moTa")}</p>
+        <p><a className="btn btn-secondary" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
+      </section>
       {dd.ok && dd.data && <DiemDanhCuaEm locale={locale} dong={dd.data} tenClb={ten} />}
       {cho.ok && cho.data && (
         <DanhSachCho locale={locale} org={org} termId={d.hocKy.id} phase={d.hocKy.phase} ngay={d.ngay} tenClb={ten}

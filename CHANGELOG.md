@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — D2 (web): lịch sinh hoạt CLB tải về dạng .ics
+
+- Migration mới `web/neon/migrations/20261213220000_d2_lich.sql`: bảng `term_calendar` (khoảng ngày CLB sinh hoạt của học kỳ, tối đa một năm) và `day_time` (mỗi buổi vào thứ mấy, 1 = thứ Hai .. 7 = Chủ nhật, ghi rõ vì `session_day.weekday` chỉ là số tự do; giờ bắt đầu / kết thúc, để trống là cả ngày). Chỉ admin của học kỳ đọc bảng; không ai ghi thẳng; trigger chỉ đọc A6. Hàm `dat_lich(term, tu, den, gio)` (admin trường / platform admin; kiểm ngày, thứ, giờ, buổi thuộc học kỳ; lỗi thì không ghi gì; ghi `audit_log`), `lich_hoc_ky(term)` (admin), `lich_cua_toi(term)` (học sinh: CLB đang giữ chỗ theo C6; giáo viên CLB: CLB mình phụ trách; chỉ từ khi công bố).
+- Web: trang admin `/a/[org]/hoc-ky/[term]/lich` (liên kết từ trang xếp), tải lịch `/api/lich/[term]` (iCalendar: sự kiện lặp hằng tuần, giờ Asia/Ho_Chi_Minh, cả ngày khi không có giờ) từ trang kết quả của học sinh và trang điểm danh của giáo viên. `web/src/lib/lich/ics.ts`.
+- Tests: `tests/test_d2_lich.py` (31: admin và PA đặt / đọc lịch; người khác không đặt; ngày sai; giờ, thứ, buổi sai không ghi gì; cả ngày; bỏ buổi khỏi lịch; audit; chỉ đọc; không ghi thẳng; học sinh thấy CLB của mình; giáo viên thấy CLB phụ trách; đổi chỗ theo chỗ hiện tại; trước công bố; chưa có lịch; người ngoài trường; học sinh không đọc bảng). `web/tests/lich_ics.test.ts` (7). CI chạy `test_d2_lich.py` trong ma trận RLS.
+
 ## 2026-12-13 — D1 (web): bảng công bằng của lần xếp (nguyện vọng 1, bốc thăm, theo lớp)
 
 - Migration mới `web/neon/migrations/20261213210000_d1_cong_bang.sql`: hàm chỉ đọc `public.cong_bang(term, run)` cho admin trường và platform admin. Mặc định lần xếp đã chọn; truyền một lần xếp thử của cùng học kỳ để so sánh. Đếm theo lượt (một em ở một buổi): nguyện vọng 1, có nguyện vọng, CLB tự do, chưa có chỗ, có bốc thăm chạm tới, vào CLB nhờ bốc thăm; chia theo hạng nguyện vọng, theo buổi, theo lớp. Lớp dưới 5 lượt chỉ có tổng số. Không bảng mới.

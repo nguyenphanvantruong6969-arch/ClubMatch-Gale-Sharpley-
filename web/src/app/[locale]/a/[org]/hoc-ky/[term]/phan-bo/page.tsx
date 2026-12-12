@@ -134,6 +134,11 @@ export default async function Page({ params, searchParams }: {
         {runs.length > 0 && xepDuoc && <p className="muted">{t("phanBo.chonGhiChu")}</p>}
       </section>
 
+      <section className="section" aria-labelledby="lich">
+        <h2 id="lich">{t("lich.tieuDe")}</h2>
+        <p className="muted">{t("lich.lienKetMoTa")}</p>
+        <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/lich`)}>{t("lich.moTrang")}</a></p>
+      </section>
       {runs.length > 0 && (
         <section className="section" aria-labelledby="cong-bang">
           <h2 id="cong-bang">{t("congBang.tieuDe")}</h2>

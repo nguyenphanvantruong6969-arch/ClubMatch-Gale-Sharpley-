@@ -609,7 +609,8 @@
       "daTraCho": "Em đã trả chỗ. Chỗ được mời cho bạn kế tiếp.",
       "daMoiTiepTheo": "Đã gửi {n} lời mời.",
       "daLuuDiemDanh": "Đã lưu điểm danh của {n} em.",
-      "daTraChoDoVang": "Đã trả chỗ. Em được báo và chỗ được mời cho em kế tiếp."
+      "daTraChoDoVang": "Đã trả chỗ. Em được báo và chỗ được mời cho em kế tiếp.",
+      "daLuuLich": "Đã lưu lịch sinh hoạt."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -794,7 +795,10 @@
       "khong_co_cho_de_tra": "Em không có chỗ nào ở buổi này để trả.",
       "ngay_diem_danh_sai": "Ngày không hợp lệ: không ở tương lai và không quá 120 ngày trước.",
       "khong_con_trong_clb": "Em này không còn ở câu lạc bộ.",
-      "chua_du_vang": "Em này mới vắng không phép {vang} trong 3 buổi gần nhất, chưa đủ để trả chỗ."
+      "chua_du_vang": "Em này mới vắng không phép {vang} trong 3 buổi gần nhất, chưa đủ để trả chỗ.",
+      "ngay_lich_sai": "Ngày kết thúc phải sau ngày bắt đầu và cách nhau không quá một năm.",
+      "gio_sai": "Giờ chưa đúng: cần cả giờ bắt đầu và kết thúc, dạng giờ:phút, kết thúc sau bắt đầu.",
+      "chua_co_lich": "Nhà trường chưa đặt lịch sinh hoạt cho học kỳ này."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -947,6 +951,35 @@
         "buoi": "Buổi",
         "lop": "Lớp"
       }
+    },
+    "lich": {
+      "tieuDe": "Lịch sinh hoạt câu lạc bộ",
+      "lede": "Đặt khoảng ngày câu lạc bộ sinh hoạt và mỗi buổi vào thứ mấy, mấy giờ. Sau khi công bố, học sinh và giáo viên tải lịch về điện thoại.",
+      "lienKetMoTa": "Đặt ngày, thứ và giờ sinh hoạt để học sinh và giáo viên tải lịch (.ics) về Google Calendar, Apple Calendar hoặc Outlook.",
+      "moTrang": "Đặt lịch sinh hoạt",
+      "veXep": "Về xếp câu lạc bộ",
+      "chuaCoBuoi": "Học kỳ chưa có buổi nào.",
+      "tu": "Ngày bắt đầu sinh hoạt",
+      "den": "Ngày kết thúc sinh hoạt",
+      "bang": "Thứ và giờ của từng buổi",
+      "cot": {
+        "buoi": "Buổi",
+        "thu": "Thứ",
+        "batDau": "Bắt đầu",
+        "ketThuc": "Kết thúc"
+      },
+      "khongLich": "Không đưa lên lịch",
+      "thu": {
+        "1": "Thứ Hai",
+        "2": "Thứ Ba",
+        "3": "Thứ Tư",
+        "4": "Thứ Năm",
+        "5": "Thứ Sáu",
+        "6": "Thứ Bảy",
+        "7": "Chủ nhật"
+      },
+      "goiY": "Để trống giờ thì lịch là sự kiện cả ngày. Khoảng ngày tối đa một năm.",
+      "luu": "Lưu lịch"
     }
   },
   "auth": {
@@ -1702,6 +1735,11 @@
       "tieuDe": "Điểm danh của em",
       "dem": "Có mặt {co_mat}, vắng không phép {vang}, vắng có phép {vang_phep}.",
       "nhac": "Em đã vắng không phép {vang} trong {so} buổi gần nhất. Vắng {nguong} trong {so} buổi thì nhà trường có thể trả chỗ của em cho bạn khác."
+    },
+    "lich": {
+      "tieuDe": "Lịch sinh hoạt",
+      "moTa": "Tải lịch các buổi câu lạc bộ của em về điện thoại (Google Calendar, Apple Calendar, Outlook). Nếu em đổi chỗ, tải lại để lịch đúng.",
+      "tai": "Tải lịch (.ics)"
     }
   },
   "danhSach": {
@@ -1776,6 +1814,19 @@
       "ten": "Học sinh",
       "lop": "Lớp",
       "vangGanDay": "Vắng trong {so} buổi gần nhất"
+    },
+    "lich": {
+      "tieuDe": "Lịch sinh hoạt",
+      "moTa": "Tải lịch các câu lạc bộ thầy cô phụ trách về điện thoại.",
+      "tai": "Tải lịch (.ics)"
+    }
+  },
+  "lich": {
+    "ics": {
+      "tenLich": "CLB {hocKy} · {truong}",
+      "hocSinh": "học sinh",
+      "giaoVien": "giáo viên phụ trách",
+      "moTa": "{buoi} · {hocKy} · {truong}. Tạo bởi ClubMatch."
     }
   }
 }
