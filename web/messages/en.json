@@ -788,6 +788,15 @@
       "title": "School admin home",
       "lede": "Where you run the term, approve members and publish results."
     },
+    "adminHome": {
+      "hocKyTieuDe": "Terms",
+      "chuaCo": "This school has no terms yet. Create the first one.",
+      "loiDoc": "The list of terms could not be read. Open Terms to try again.",
+      "mo": "Open",
+      "tienDo": "Registration progress",
+      "tatCa": "See all terms",
+      "taoDau": "Create the first term"
+    },
     "super": {
       "title": "System admin",
       "lede": "Approve new schools and watch the quotas."

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-12 — UI2 (web): trang chủ quản trị thật thay cho trang "sắp có"
+
+- `web/src/app/[locale]/a/[org]/page.tsx`: trước đây quản trị viên vào `/a/[trường]` chỉ thấy dòng "sẽ có ở bước tiếp theo", không có lối tới trang Học kỳ đã có sẵn. Nay trang hiện tên trường, ba học kỳ gần nhất (giai đoạn, nút "Mở" và "Tiến độ đăng ký"), nút "Xem tất cả học kỳ" (hoặc "Tạo học kỳ đầu tiên" khi chưa có) và email tài khoản. Đọc lỗi thì vẫn hiện lối vào Học kỳ.
+- Lời mới `portal.adminHome.*` (vi/en). Trang `/super` giữ nguyên.
+
 ## 2026-12-12 — UI1 (web): nút Đăng nhập ở đầu trang; đã đăng nhập thì có "Trang của tôi" và "Đăng xuất"
 
 - Trước đây không trang nào dẫn tới trang đăng nhập, và người đã đăng nhập không có lối về trang riêng của mình.

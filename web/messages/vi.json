@@ -788,6 +788,15 @@
       "title": "Trang quản trị trường",
       "lede": "Nơi chạy học kỳ, duyệt thành viên và công bố kết quả."
     },
+    "adminHome": {
+      "hocKyTieuDe": "Học kỳ",
+      "chuaCo": "Trường chưa có học kỳ nào. Hãy tạo học kỳ đầu tiên.",
+      "loiDoc": "Chưa đọc được danh sách học kỳ. Mở trang Học kỳ để thử lại.",
+      "mo": "Mở",
+      "tienDo": "Tiến độ đăng ký",
+      "tatCa": "Xem tất cả học kỳ",
+      "taoDau": "Tạo học kỳ đầu tiên"
+    },
     "super": {
       "title": "Quản trị hệ thống",
       "lede": "Duyệt trường mới và theo dõi hạn mức."
