@@ -222,7 +222,7 @@ List `CLB_GIA` (hoặc `CLB`) cần thêm các cột lấy từ Phiếu thiết 
 
 ### 12.2 Màn đăng ký (V§5.1)
 
-1. **Một câu hướng dẫn** duy nhất ở đầu màn: "Xếp đúng thứ tự em thích. Xếp CLB khó vào lên đầu không làm em mất cơ hội ở CLB sau." (lấy từ `colNhan`, hai ngôn ngữ).
+1. **Một câu hướng dẫn** duy nhất ở đầu màn: "Xếp CLB thích nhất lên đầu; xếp CLB khó lên đầu không làm mất cơ hội ở CLB sau." (lấy từ `colNhan`, hai ngôn ngữ).
 2. **Thứ tự CLB xáo ngẫu nhiên cho từng em:** `ClearCollect(colCLBNgau, Shuffle(Filter(CLB_GIA, Thu = <ngày>)))` ở `OnVisible` của thẻ ngày; chỉ chạy một lần mỗi lần mở ngày (thứ tự không đổi khi em chạm), để mỗi em thấy một thứ tự khác nhau.
 3. **Hai khu:** "Các CLB của ngày" (`colCLBNgau` trừ `colXep`) và "Danh sách của em" (`colXep`, tối đa 7). Mỗi thẻ trong "Danh sách của em" có nút **▲**, **▼** (đổi chỗ với dòng kề, `Patch` trên `colXep`), **Bỏ**; không bắt buộc kéo thả. Hoán đổi hai dòng: `Patch(colXep, Index(colXep, i), {Ma: Index(colXep, i - 1).Ma, ...})` rồi ngược lại (GĐ).
 4. **Thẻ CLB:** tên, mô tả một dòng, lịch, số chỗ, nhãn loại, có thử thách hay không, một ảnh. Nhãn: Tự do: "Tự do tham gia – em chắc chắn có chỗ." Giới hạn: "Giới hạn N chỗ – nếu đông, xét huy chương rồi bốc thăm." Tuyển chọn: "Tuyển chọn – N chỗ – có thử thách X phút. Dưới mốc M điểm sẽ không được xét." Học sinh **không** thấy số liệu nhu cầu và số huy chương mỗi CLB đang nhận.

@@ -68,7 +68,7 @@ def test_che_do_huy_chuong_co_cot_va_chu_giai(mo):
     heads = page.evaluate(
         "() => Array.from(document.querySelectorAll('#gtKetQua table.gt-bang th')).map(e => e.textContent)")
     assert heads[:3] == ["Nguyện vọng", "CLB", "Huy chương"]
-    assert "Em đặt huy chương Đồng; các bạn đặt Bạc ở CLB G được xét trước." in page.inner_text("#gtKetQua")
+    assert "Học sinh đặt huy chương Đồng; học sinh đặt Bạc ở CLB G được xét trước." in page.inner_text("#gtKetQua")
     assert "Vàng, rồi Bạc, rồi Đồng" in page.inner_text("#gtKetQua")
     assert not loi, loi
 
@@ -92,5 +92,5 @@ def test_the_hoc_sinh_khong_co_so_khoa_boc_tham(mo):
     page.press("#gtHsMaTra", "Enter")
     page.wait_for_selector("#gtHsKetQua .gt-ten")
     txt = page.inner_text("#gtHsKetQua")
-    assert "Lần xếp lúc" in txt and "số khoá" not in txt and "Em được xếp vào CLB A." in txt
+    assert "Lần xếp lúc" in txt and "số khoá" not in txt and "Học sinh được xếp vào CLB A." in txt
     assert not loi, loi

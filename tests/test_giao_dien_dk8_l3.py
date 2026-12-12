@@ -1,5 +1,5 @@
 """DK8-L3 (Playwright + Chromium): màn giáo viên và học sinh giống bản mẫu v8 — danh sách CLB dạng thẻ (chip trạng thái, dòng chi tiết),
-tiêu đề «CLB của tôi» kèm chip giai đoạn, form trong thẻ hẹp với nhãn và dòng giải thích như v8; học sinh: «Đúng là em chứ?» trong thẻ hẹp,
+tiêu đề «CLB của tôi» kèm chip giai đoạn, form trong thẻ hẹp với nhãn và dòng giải thích như v8; học sinh: «Xác nhận học sinh» trong thẻ hẹp,
 tên lớn, thẻ CLB / hàng nguyện vọng bo góc 10 px; ô đặt huy chương VẪN dùng được (ngoại lệ bất biến 2). Một fixture trang dùng chung.
 Dữ liệu MÔ PHỎNG."""
 import datetime
@@ -64,7 +64,7 @@ def cong(tmp_path):
                 pg.fill("input[name=ten]", "H1")
                 pg.fill("input[name=ma]", pin)
                 pg.get_by_role("button", name="Đăng nhập").click()
-                pg.wait_for_selector("text=Đúng là em chứ?")
+                pg.wait_for_selector("text=Xác nhận học sinh")
             pg.wait_for_timeout(300)
             trang.append(pg)
             return pg
@@ -83,7 +83,7 @@ def test_a_giao_vien_danh_sach_the_va_chip_giai_doan(cong):
     cv = pg.locator("ul.dk-ds li", has_text="Cờ vua")
     assert cv.locator(".dk-chip").inner_text() == "Chờ duyệt"
     assert "T3 · P2 · nhận 10 · khối 10–12 · Giới hạn" in cv.inner_text()
-    assert "nhận mọi em" in pg.locator("ul.dk-ds li", has_text="Tự do 1").inner_text()
+    assert "nhận mọi học sinh" in pg.locator("ul.dk-ds li", has_text="Tự do 1").inner_text()
     assert cv.get_by_role("button", name="Sửa Cờ vua").count() == 1 and cv.get_by_role("button", name="Xoá Cờ vua").count() == 1
     assert cv.evaluate("e => getComputedStyle(e).borderRadius") == "10px"
 
@@ -93,11 +93,11 @@ def test_b_giao_vien_form_the_hep_nhan_nhu_v8(cong):
     the = pg.locator(".dk-hep .dk-khung", has_text="Bước 1/3")
     assert the.count() == 1 and the.bounding_box()["width"] <= 481
     opt = pg.locator("select").nth(1).locator("option").all_inner_texts()
-    assert opt == ["Tự do – nhận mọi em, không kiểm tra", "Giới hạn – có số chỗ, không kiểm tra", "Tuyển chọn – có số chỗ và bài kiểm tra"]
+    assert opt == ["Tự do – nhận mọi học sinh, không kiểm tra", "Giới hạn – có số chỗ, không kiểm tra", "Tuyển chọn – có số chỗ và bài kiểm tra"]
     pg.locator("select").nth(1).select_option("Tuyển chọn")                       # giá trị cũ giữ nguyên (test cũ chọn theo giá trị)
     assert pg.locator("label:has-text('Số học sinh nhận')").count() == 1
     pg.locator("select").nth(1).select_option("Tự do")
-    assert "CLB Tự do nhận mọi em đăng ký" in pg.locator(".dk-ghichu").inner_text()
+    assert "CLB Tự do nhận mọi học sinh, không cần chỉ tiêu" in pg.locator(".dk-ghichu").inner_text()
     pg.locator("select").nth(1).select_option("Giới hạn")
     pg.locator("label:has-text('Số học sinh nhận') input").fill("20")
     pg.get_by_role("button", name="Tiếp theo").click()
@@ -113,16 +113,16 @@ def test_b_giao_vien_form_the_hep_nhan_nhu_v8(cong):
 def test_c_hoc_sinh_xac_nhan_the_hep_ten_lon(cong):
     pg = cong("hs")
     the = pg.locator(".dk-hep .dk-khung")
-    assert the.count() == 1 and the.locator("h1").inner_text() == "Đúng là em chứ?" and the.bounding_box()["width"] <= 481
+    assert the.count() == 1 and the.locator("h1").inner_text() == "Xác nhận học sinh" and the.bounding_box()["width"] <= 481
     assert float(pg.locator(".dk-ten-hs").evaluate("e => parseFloat(getComputedStyle(e).fontSize)")) >= 19      # 1,4rem như v8 `.big`
     assert "Lớp 10A1 · Khối 10 · Mã H1" in pg.locator("#dkThongTinHs").inner_text()
-    assert the.get_by_role("button", name="Đúng là em", exact=True).evaluate("e => e.classList.contains('btn-primary')")
-    assert the.get_by_role("button", name="Không phải em").evaluate("e => e.classList.contains('btn-secondary')")
+    assert the.get_by_role("button", name="Đúng học sinh này", exact=True).evaluate("e => e.classList.contains('btn-primary')")
+    assert the.get_by_role("button", name="Không phải học sinh này").evaluate("e => e.classList.contains('btn-secondary')")
 
 
 def test_d_hoc_sinh_the_clb_bo_goc_va_huy_chuong_van_dat_duoc(cong):
     pg = cong("hs")
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("text=Buổi T2")
     for ten in ("Cờ vua", "Tự do 1"):
         pg.locator("li.dk-the-clb", has_text=ten).get_by_role("button", name="+ Thêm").click()
@@ -133,4 +133,4 @@ def test_d_hoc_sinh_the_clb_bo_goc_va_huy_chuong_van_dat_duoc(cong):
     sel = pg.locator("select[aria-label='Huy chương Bạc']")
     assert sel.count() == 1 and sel.is_enabled()                                    # học sinh vẫn tự đổi được huy chương
     sel.select_option(index=1)
-    assert pg.locator("text=Em đã tự đổi huy chương buổi này").count() == 1
+    assert pg.locator("text=Đã tự đổi huy chương buổi này").count() == 1

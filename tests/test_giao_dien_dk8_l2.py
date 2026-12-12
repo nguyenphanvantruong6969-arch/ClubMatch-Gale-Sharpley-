@@ -113,7 +113,7 @@ def test_b_the_thu_hai_clb_da_gui(cong):
     assert the2.count() == 1 and _y(the2) > _y(pg.locator("section.dk-gd-the"))
     cot = [x.strip() for x in the2.locator("thead th").all_inner_texts()]
     assert cot == ["CLB", "Giáo viên", "Buổi", "Phòng", "Nhận"]
-    assert the2.locator("tbody tr").count() == 2 and "Cờ vua" in the2.inner_text() and "Mọi em" in the2.inner_text()
+    assert the2.locator("tbody tr").count() == 2 and "Cờ vua" in the2.inner_text() and "Mọi học sinh" in the2.inner_text()
     assert pg.locator("textarea").count() == 1 and pg.get_by_role("button", name="Tạo tài khoản giáo viên").count() == 1   # giữ nơi tạo hộ GV
 
 
@@ -157,7 +157,7 @@ def test_e_duyet_dem_theo_trang_thai(cong):
 def test_f_hoc_sinh_dang_ky_hai_the_canh_nhau(cong):
     pg = cong("hs_dang_ky")
     the = pg.locator("section.dk-gd-the")
-    assert the.locator("h2").inner_text() == "Học sinh đang đăng ký" and the.locator(".dk-dem").inner_text() == "1/3 em đã gửi"
+    assert the.locator("h2").inner_text() == "Học sinh đang đăng ký" and the.locator(".dk-dem").inner_text() == "1/3 học sinh đã gửi"
     tien, cau = pg.locator("section.dk-khung", has=pg.locator("h3", has_text="Tiến độ theo lớp")), pg.locator("#dkNhuCau")
     assert tien.count() == 1 and abs(_y(tien) - _y(cau)) < 2 and _x(cau) > _x(tien) + 200
     assert pg.locator("#dkHan").count() == 1 and pg.locator("progress.dk-tien").count() >= 1
