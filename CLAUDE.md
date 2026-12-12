@@ -36,11 +36,11 @@ Truong is usually away. A turn that ends on a question stalls the work for hours
 4. Errors: `{ok, data, errors}`, messages only in `i18n_errors.py`, then `python tao_i18n_js.py`.
 5. A new choice function must pass substitutability and the law of aggregate demand, or be labelled "không bảo đảm ổn định".
 6. Blocked item (skip + "Needs Truong", see Autonomy): an invariant conflicts with the request; a kiosk CSV header or `app.db` schema contract change; a new runtime dependency of the Windows kiosk exe (stdlib first). Not blocked: web/ packages and dev/test tools (widely used, pinned, lockfile committed, named in the PR); web migrations (apply on a Neon test branch first).
-7. Work maps to one item code (registry `docs/ke_hoach/SO_DANG_KY_33_MUC.md`); test first. Subagents only for read-only search and for review/checker roles; they never push.
+7. Work maps to one item code (registry `docs/ke_hoach/SO_DANG_KY_33_MUC.md`); test first. Subagents: read-only search, and the checker for size M and L items only (Truong, 2026-12-12; size S = self-check, no checker); they never push.
 
 ## Multi-session workflow (Truong's decisions; not measurable by a one-session eval, kept by fiat — TL1)
 - Progress line in `docs/ke_hoach/TIEN_DO.md` after each item. Branch handoff `docs/phien/<branch, "/"→"__">.md` from `_TEMPLATE.md` (≤150 lines). Near ~400k tokens the Stop hook asks you to write state there; then keep working (it is the recovery point). Never ask Truong to open a new session or paste a prompt.
-- Roles: Opus plans (branch + handoff + `docs/phien/<ITEM>_GIAO_THUC.md`, never codes the feature) and then starts the lead/coder session itself (`create_session`; without that tool it continues as lead). Sonnet codes and checks; it starts its own checker (subagent or `create_session`). Haiku only reads; Fable researches into `docs/fable/`. Team size and budget: `docs/phien/_GIAO_THUC_GON.md`.
+- Roles: Opus plans (branch + handoff + `docs/phien/<ITEM>_GIAO_THUC.md`, never codes the feature) and then starts the lead/coder session itself (`create_session`; without that tool it continues as lead). Sonnet codes and checks; for M/L items it starts its own checker (subagent or `create_session`). Haiku only reads; Fable researches into `docs/fable/`. Team size and budget: `docs/phien/_GIAO_THUC_GON.md`.
 - Keep control modes (`stb_tuan`, `stb_co_bu`, A1/A3) — `du_lieu_test/` scripts reproduce numbers with them.
 
 ## Academic integrity
