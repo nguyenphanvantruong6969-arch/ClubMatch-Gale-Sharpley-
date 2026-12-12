@@ -2,12 +2,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import PhaseBar from "@/components/hoc_ky/PhaseBar";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import XoaCoXacNhan from "@/components/hoc_ky/XoaCoXacNhan";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { cauHoiXoaBuoi } from "@/lib/hoc_ky/xoa_buoi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
@@ -78,7 +80,7 @@ export default async function Page({ params, searchParams }: {
       <section className="section" aria-labelledby="gd">
         <h2 id="gd">{t("chiTiet.giaiDoan")}</h2>
         <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t("chiTiet.nhanHienTai")} nhanDaQua={t("chiTiet.nhanDaQua")} />
-        <h2>{t("chiTiet.tiepTheo")}</h2>
+        <h3 className="section-sub">{t("chiTiet.tiepTheo")}</h3>
         {hocKy.phase === "PRECHECK" && <p className="muted">{t("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
         {tien ? (
           loiThu.length === 0 ? (
@@ -115,7 +117,20 @@ export default async function Page({ params, searchParams }: {
                   <span className="club-row-name">{b.label}</span>
                   {b.weekday && THU.includes(b.weekday) ? <span className="chip">{t(`chung.thu.t${b.weekday}` as never)}</span> : null}
                   {sanSangSoanBuoi && (
-                    <form action={xoaBuoi} className="inline-form">{hidden({ id: b.id })}<button className="btn btn-secondary btn-sm" type="submit">{t("chung.xoa")}</button></form>
+                    <XoaCoXacNhan
+                      action={xoaBuoi}
+                      an={{ locale, org, term, orgId: hocKy.org_id, id: b.id }}
+                      nhan={{
+                        xoa: t("chung.xoa"),
+                        xacNhan: t("chiTiet.xoaHan"),
+                        huy: t("chung.huy"),
+                        cauHoi: cauHoiXoaBuoi(
+                          { xoaBuoiHoi: t.raw("chiTiet.xoaBuoiHoi") as string, xoaBuoiHoiCoClb: t.raw("chiTiet.xoaBuoiHoiCoClb") as string },
+                          b.label,
+                          d.clb.filter((c) => c.day_id === b.id).length,
+                        ),
+                      }}
+                    />
                   )}
                 </div>
               </li>

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — UI8 (web): hỏi lại trước khi xóa một buổi
+
+- `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: nút "Xóa" của buổi trước đây xóa ngay, và xóa buổi kéo theo mọi câu lạc bộ của buổi đó cùng phân công giáo viên (khóa ngoại on delete cascade). Nay bấm "Xóa" chỉ mở câu hỏi nêu tên buổi và số câu lạc bộ sẽ mất, với hai nút "Xóa hẳn" và "Hủy". Hành động máy chủ `xoaBuoi` không đổi.
+- `web/src/components/hoc_ky/XoaCoXacNhan.tsx` (mới, nút xóa hai bước) và `web/src/lib/hoc_ky/xoa_buoi.ts` (mới, câu hỏi theo số câu lạc bộ).
+- Tiêu đề "Bước tiếp theo" trong phần Giai đoạn đổi từ h2 thành h3 (nằm trong phần, không phải phần riêng).
+- Lời mới `hocKy.chiTiet.xoaBuoiHoi`, `xoaBuoiHoiCoClb`, `xoaHan`, `hocKy.chung.huy` (vi/en). CSS `.confirm-inline`, `.section-sub`.
+- Tests: `web/tests/xoa_xac_nhan.test.ts`.
+
 ## 2026-12-12 — UI7 (web): hỏi đáp chia ba nhóm có tiêu đề; bước 1 của "Cách hoạt động" tách nhỏ
 
 - `web/src/app/[locale]/faq/page.tsx`: 13 câu hỏi trước nằm một danh sách dài; nay chia ba nhóm có tiêu đề (Đăng ký và xếp chỗ; Ai xem được, và khi có sai sót; Về dự án và bản chạy thử), mỗi nhóm tối đa 6 câu (luật Miller, luật Hick). Không bỏ câu nào. `faq.items` đổi thành `faq.groups[].items` (vi/en).
