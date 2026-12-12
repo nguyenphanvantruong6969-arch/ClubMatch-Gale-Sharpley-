@@ -510,7 +510,16 @@
       "chuaDuyet": "Awaiting approval",
       "daDuyet": "Approved",
       "khongCan": "No approval needed",
-      "loi": "Could not do that"
+      "loi": "Could not do that",
+      "thu": {
+        "t1": "Monday",
+        "t2": "Tuesday",
+        "t3": "Wednesday",
+        "t4": "Thursday",
+        "t5": "Friday",
+        "t6": "Saturday",
+        "t7": "Sunday"
+      }
     },
     "admin": {
       "title": "Terms",
@@ -579,7 +588,15 @@
       "ketQuaLuu": "Saved.",
       "nhanHienTai": "Current",
       "nhanDaQua": "Done",
-      "ketQuaNhac": "Reminded {n} students who have not submitted."
+      "ketQuaNhac": "Reminded {n} students who have not submitted.",
+      "nhay": {
+        "label": "On this page",
+        "gd": "Phase",
+        "buoi": "Sessions",
+        "clb": "Clubs",
+        "nhom": "Reserve groups",
+        "xuat": "Download"
+      }
     },
     "giaiDoan": {
       "SETUP": "Setup",

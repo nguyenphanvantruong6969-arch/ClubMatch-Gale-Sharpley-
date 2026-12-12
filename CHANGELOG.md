@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — UI4 (web): trang học kỳ của quản trị có menu nhảy; chọn thứ bằng tên
+
+- `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: thêm hàng "Trên trang này" (Giai đoạn, Buổi, Câu lạc bộ, Nhóm dự trữ, Tải tệp) nhảy tới từng phần của trang dài.
+- Ô chọn thứ của buổi hiện tên ("Thứ Hai" … "Chủ nhật") thay cho số 1–7; giá trị gửi đi vẫn là số 1–7 như cũ (quy ước ISO: 1 là Thứ Hai, 7 là Chủ nhật). Danh sách buổi hiện thêm thứ nếu có.
+- Lời mới `hocKy.chung.thu.*`, `hocKy.chiTiet.nhay.*` (vi/en). CSS `.jump-nav`.
+- Tests: `tests/thu_trong_tuan.test.ts`.
+
 ## 2026-12-12 — UI3 (web): thanh mục nhỏ trong mỗi cổng
 
 - `web/src/components/PortalTabs.tsx` (mới) và `web/src/lib/portal/tab_cong.ts` (mới): một hàng liên kết ở đầu trang, mục đang xem có `aria-current="page"`, chữ đậm và gạch chân dày (không chỉ dựa vào màu).

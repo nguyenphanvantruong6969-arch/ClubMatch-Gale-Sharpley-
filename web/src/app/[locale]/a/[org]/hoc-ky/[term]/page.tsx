@@ -16,6 +16,9 @@ import {
 
 export const dynamic = "force-dynamic";
 
+/** Thứ trong tuần theo ISO: 1 là Thứ Hai, 7 là Chủ nhật. */
+const THU = [1, 2, 3, 4, 5, 6, 7];
+
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
@@ -64,6 +67,12 @@ export default async function Page({ params, searchParams }: {
         <h1>{hocKy.name}</h1>
         <p className="lede">{t("chiTiet.hienTai", { giaiDoan: gd(hocKy.phase) })}</p>
       </div>
+      <nav className="jump-nav" aria-label={t("chiTiet.nhay.label")}>
+        <span className="jump-nav-label">{t("chiTiet.nhay.label")}</span>
+        {(["gd", "buoi", "clb", "nhom", "xuat"] as const).map((id) => (
+          <a key={id} href={`#${id}`}>{t(`chiTiet.nhay.${id}` as never)}</a>
+        ))}
+      </nav>
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gd} />
 
       <section className="section" aria-labelledby="gd">
@@ -104,6 +113,7 @@ export default async function Page({ params, searchParams }: {
               <li key={b.id} className="club-row">
                 <div className="club-row-head">
                   <span className="club-row-name">{b.label}</span>
+                  {b.weekday && THU.includes(b.weekday) ? <span className="chip">{t(`chung.thu.t${b.weekday}` as never)}</span> : null}
                   {sanSangSoanBuoi && (
                     <form action={xoaBuoi} className="inline-form">{hidden({ id: b.id })}<button className="btn btn-secondary btn-sm" type="submit">{t("chung.xoa")}</button></form>
                   )}
@@ -117,7 +127,7 @@ export default async function Page({ params, searchParams }: {
             {hidden()}
             <div className="field"><label htmlFor="bt">{t("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} /></div>
             <div className="field"><label htmlFor="bw">{t("chiTiet.buoiThu")}</label>
-              <select id="bw" name="thu"><option value="" />{[1, 2, 3, 4, 5, 6, 7].map((n) => (<option key={n} value={n}>{n}</option>))}</select></div>
+              <select id="bw" name="thu"><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</select></div>
             <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chung.them")}</button></div>
           </form>
         ) : <p className="muted">{t("chiTiet.buoiKhoa")}</p>}

@@ -510,7 +510,16 @@
       "chuaDuyet": "Chờ duyệt",
       "daDuyet": "Đã duyệt",
       "khongCan": "Không cần duyệt",
-      "loi": "Chưa làm được"
+      "loi": "Chưa làm được",
+      "thu": {
+        "t1": "Thứ Hai",
+        "t2": "Thứ Ba",
+        "t3": "Thứ Tư",
+        "t4": "Thứ Năm",
+        "t5": "Thứ Sáu",
+        "t6": "Thứ Bảy",
+        "t7": "Chủ nhật"
+      }
     },
     "admin": {
       "title": "Học kỳ",
@@ -579,7 +588,15 @@
       "ketQuaLuu": "Đã lưu.",
       "nhanHienTai": "Hiện tại",
       "nhanDaQua": "Đã qua",
-      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu."
+      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu.",
+      "nhay": {
+        "label": "Trên trang này",
+        "gd": "Giai đoạn",
+        "buoi": "Buổi",
+        "clb": "Câu lạc bộ",
+        "nhom": "Nhóm dự trữ",
+        "xuat": "Tải tệp"
+      }
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",

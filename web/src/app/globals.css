@@ -332,6 +332,11 @@
   }
   .portal-tabs a:hover { color: var(--text); }
   .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; border-block-end-color: var(--action); }
+  /* Menu nhảy trong trang học kỳ (UI4). */
+  .jump-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs); margin-block: var(--s-sm) var(--s-md); }
+  .jump-nav-label { color: var(--text-2); font-size: var(--fs-label); font-weight: 600; margin-inline-end: var(--s-2xs); }
+  .jump-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s-sm); border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface-raised); color: var(--text); text-decoration: none; font-size: var(--fs-label); font-weight: 500; }
+  .jump-nav a:hover { background: var(--surface-2); }
   .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
   .term-list { display: grid; gap: var(--s-sm); padding: 0; list-style: none; }
   .term-item { display: flex; flex-wrap: wrap; gap: var(--s-sm) var(--s-md); align-items: center; justify-content: space-between; padding: var(--s-sm) var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
