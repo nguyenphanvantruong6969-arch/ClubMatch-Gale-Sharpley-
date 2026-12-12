@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — C7 (web): cơ sở dữ liệu đủ trên Neon (nhánh thử), cổng xuất Sổ nhập hỏi Data API của Neon, động cơ trùng khít 20 seed
+
+- Nhánh thử Neon `c1-chay-sach` (chưa phải nhánh chính): đã chạy đủ 9 migration còn lại sau W2 theo đúng thứ tự (học kỳ W3, sao chép, đăng ký; thử thách W4, làm bài, chấm điểm, hai bản sửa; sổ cái tệp C4). So danh mục với một Postgres 16 cục bộ chạy cùng các tệp: trùng 27 bảng, 93 hàm (khác duy nhất một dòng chú thích trong `guard_guardian_link_update` của W2, đã có từ C1), cột, 73 policy, quyền bảng, quyền gọi hàm, ràng buộc, chỉ mục, trigger. Khối `supabase_realtime` và kho `storage` tự bỏ qua trên Neon như thiết kế. Không xoá hay đặt lại gì.
+- `web/api/so_nhap/xuat.py`: cổng xác thực (`dich_xac_thuc`) ưu tiên `NEON_DATA_API_URL` (https, kết thúc `/rest/v1`, không userinfo/truy vấn), gọi `<url>/rpc/term_admin` bằng chính JWT Neon Auth của người gọi, KHÔNG gửi apikey, giống `cauHinhTuMoiTruong` bên TypeScript. Địa chỉ Neon sai dạng thì không dùng; chưa có Neon thì Supabase như cũ (gỡ ở C8). Vẫn đóng kín khi lỗi.
+- `tests/test_w0_dong_co_web.py`: biến `W0_SEEDS` để chạy nhiều seed; đã chạy 3 bộ × 20 seed (1, 7, 42, 99, 12345, 2, 3, 5, 11, 13, 17, 23, 29, 31, 101, 2024, 2026, 65535, 777, 31337): `match_results` và số bốc thăm trùng khít với mã gốc (bất biến 1, 3). CI giữ 5 seed.
+- Tests: `tests/test_c7_xuat_neon.py` (10 ca: đúng địa chỉ, không apikey, Neon trước Supabase, 7 dạng địa chỉ sai, false/401/500/mất mạng); `test_w3_xuat_auth.py` xoá `NEON_DATA_API_URL` khỏi môi trường của ca Supabase.
+
 ## 2026-12-12 — C6 (web): PostHog cho phân tích trang và theo dõi lỗi (trình duyệt, máy chủ Next, hàm động cơ), thay Sentry
 
 - Gói mới `posthog-js` 1.458.9, `posthog-node` 6.9.0. Chỉ bật khi đặt CẢ `NEXT_PUBLIC_POSTHOG_KEY` (khoá dự án `phc_…`, công khai chỉ-ghi) và `NEXT_PUBLIC_POSTHOG_HOST` (https); thiếu thì không tải gì, không gửi gì.

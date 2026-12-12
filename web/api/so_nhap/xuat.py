@@ -8,6 +8,8 @@ POST {"term_id": "<uuid>", "du_lieu": {"dinhDang": 1, ...}} + header `Authorizat
 L3: CỔNG XÁC THỰC. Trước khi đổi định dạng, hàm hỏi Supabase bằng CHÍNH token của người gọi: `rpc/term_admin(t)` (SQL, SECURITY DEFINER)
 chỉ trả true cho school_admin đang active của trường có học kỳ đó (hoặc platform admin). Đóng kín khi lỗi: thiếu cấu hình, token sai,
 Supabase không trả lời -> từ chối, không bao giờ cho qua. Địa chỉ Supabase lấy từ biến môi trường, không từ yêu cầu (không SSRF).
+C7: ưu tiên Data API của Neon (`NEON_DATA_API_URL`, dạng `https://…/rest/v1`, chỉ https, không anon key), giống `cauHinhTuMoiTruong`
+bên TypeScript; token của người gọi là JWT Neon Auth. Chưa có Neon thì dùng Supabase như cũ (gỡ ở C8).
 """
 
 import json
@@ -41,20 +43,34 @@ def _nap_dong_co():
     return dk2_so_nhap, dang_ky_sang_xep
 
 
+def dich_xac_thuc(env):
+    """(url rpc/term_admin, header thêm) hoặc None. C7: Neon Data API trước (https, kết thúc /rest/v1, không anon key)."""
+    neon = (env.get("NEON_DATA_API_URL") or "").rstrip("/")
+    p = urlparse(neon)
+    if (p.scheme == "https" and p.hostname and not p.username and not p.password and not p.query and not p.fragment
+            and re.match(r"^/.+/rest/v1$", p.path or "")):
+        return neon + "/rpc/term_admin", {}
+    goc = (env.get("SUPABASE_URL") or "").rstrip("/")
+    khoa = env.get("SUPABASE_ANON_KEY") or ""
+    p = urlparse(goc)
+    if not khoa or not ((p.scheme == "https" and p.hostname) or (p.scheme == "http" and p.hostname in ("127.0.0.1", "localhost"))):
+        return None
+    return goc + "/rest/v1/rpc/term_admin", {"apikey": khoa}
+
+
 def xac_thuc_admin(term_id, authorization, mo=urllib.request.urlopen):
-    """(ma_http, ma_loi | None). Chỉ trả (200, None) khi Supabase xác nhận token là admin của trường của `term_id`."""
+    """(ma_http, ma_loi | None). Chỉ trả (200, None) khi Neon (hoặc Supabase) xác nhận token là admin của trường của `term_id`."""
     token = authorization[7:].strip() if isinstance(authorization, str) and authorization[:7].lower() == "bearer " else ""
     if not token or not JWT.match(token):
         return 401, "khong_dang_nhap"
     if not isinstance(term_id, str) or not UUID.match(term_id):
         return 400, "tep_khong_hop_le"
-    goc = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
-    khoa = os.environ.get("SUPABASE_ANON_KEY") or ""
-    p = urlparse(goc)
-    if not khoa or not ((p.scheme == "https" and p.hostname) or (p.scheme == "http" and p.hostname in ("127.0.0.1", "localhost"))):
+    dich = dich_xac_thuc(os.environ)
+    if dich is None:
         return 503, "chua_cau_hinh"
-    req = urllib.request.Request(goc + "/rest/v1/rpc/term_admin", data=json.dumps({"t": term_id}).encode("utf-8"), method="POST",
-                                 headers={"apikey": khoa, "Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    url, them = dich
+    req = urllib.request.Request(url, data=json.dumps({"t": term_id}).encode("utf-8"), method="POST",
+                                 headers=dict(them, **{"Authorization": "Bearer " + token, "Content-Type": "application/json"}))
     try:
         with mo(req, timeout=HAN_GIAY) as r:
             ket = json.loads(r.read(1024).decode("utf-8"))

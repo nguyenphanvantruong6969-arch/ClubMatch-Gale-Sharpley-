@@ -61,6 +61,7 @@ def supa(monkeypatch):
     srv = HTTPServer(("127.0.0.1", 0), _Supabase)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     _Supabase.log.clear()
+    monkeypatch.delenv("NEON_DATA_API_URL", raising=False)
     monkeypatch.setenv("SUPABASE_URL", "http://127.0.0.1:%d" % srv.server_port)
     monkeypatch.setenv("SUPABASE_ANON_KEY", "anon-key")
     yield srv
@@ -146,6 +147,7 @@ def test_thieu_cau_hinh_thi_dong_kin(api, mau, monkeypatch, thieu):
 
 
 def test_chi_nhan_dia_chi_https_hoac_localhost(mod, monkeypatch):
+    monkeypatch.delenv("NEON_DATA_API_URL", raising=False)
     for url in ("http://evil.example.com", "http://127.0.0.1.evil.com", "http://localhost.evil.com", "ftp://x", "file:///etc/passwd", "https://", ""):
         monkeypatch.setenv("SUPABASE_URL", url)
         monkeypatch.setenv("SUPABASE_ANON_KEY", "k")
