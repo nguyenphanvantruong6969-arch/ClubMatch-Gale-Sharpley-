@@ -7,7 +7,7 @@ import { googleFlow, requestOtpFlow, verifyOtpFlow } from "@/lib/auth/flows";
 import { fail, type ActionResult } from "@/lib/auth/result";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
-import { createClient } from "@/lib/supabase/server";
+import { neonAuthApi } from "@/lib/auth/neon-api";
 
 const text = (fd: FormData, key: string) => {
   const v = fd.get(key);
@@ -15,11 +15,10 @@ const text = (fd: FormData, key: string) => {
 };
 
 async function deps(fd: FormData) {
-  const supabase = await createClient();
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined;
   return {
-    auth: supabase?.auth ?? null,
+    auth: neonAuthApi(),
     verifyCaptcha: (token: string | null) => verifyTurnstile(token ?? text(fd, "cf-turnstile-response"), { remoteIp: ip }),
   };
 }

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-12 — C2 (web): đăng nhập bằng Neon Auth (mã email 6 số, Google), Turnstile vẫn kiểm trước
+
+- Gói mới `@neon/auth` 0.8.2 (`web/package.json`, `web/package-lock.json`). `web/src/lib/auth/neon.ts`: một phiên bản Neon Auth, đọc `NEON_AUTH_BASE_URL` (https) và `NEON_AUTH_COOKIE_SECRET` (từ 32 ký tự); thiếu thì coi như chưa cấu hình (`auth.not_configured`). `neon-api.ts` nối các luồng với `emailOtp.sendVerificationOtp`, `signIn.emailOtp`, `signIn.social` (tự khai kiểu vì gói chưa khai plugin email OTP phía máy chủ).
+- `flows.ts`: giữ nguyên hợp đồng và mã lỗi; Turnstile vẫn trước khi gửi mã; quá nhiều lần thử tính là `auth.rate_limited`, Neon Auth không trả lời thì `auth.failed` (không đổ lỗi cho mã); URL Google phải là https. KHÔNG gắn trình xử lý `/api/auth/[...path]` của gói: trình duyệt không gọi thẳng Neon Auth được, nên không lách được Turnstile.
+- Google: `/api/auth/callback` nay đổi mã xác minh một lần của Neon lấy cookie phiên (qua middleware của gói), lần sau hỏi Neon Auth có phiên không rồi mới về `next` (vẫn chặn chuyển hướng ra ngoài); không phiên thì `auth_error=1`.
+- Phiên: `lib/auth/token.ts` lấy JWT 15 phút từ `/token` của Neon Auth (bỏ qua Set-Cookie vì trang không được ghi cookie); `currentUser` và `layPhien` dùng JWT này, đọc `membership` và `is_platform_admin` qua `Rest`. `lib/auth/proxy.ts` làm mới phiên trong proxy, không chặn trang nào. Đăng xuất bằng `auth.signOut()`.
+- `lib/supabase/rest.ts`: ưu tiên `NEON_DATA_API_URL` (Data API của Neon, không gửi `apikey`), chưa có thì dùng Supabase như cũ. Gỡ `lib/supabase/server.ts`, `lib/supabase/proxy.ts`.
+- Tests: `web/tests/auth/neon.test.ts` (10 ca), `flows.test.ts`, `sign-out.test.ts`, `boundary.test.ts` (khoá ký cookie chỉ đọc ở `neon.ts`), `rest.test.ts`; vitest 408 đạt; lint, typecheck, build sạch.
+
 ## 2026-12-12 — C1 (web): migration chạy thật trên Neon (`app.uid()`, `neon_auth."user"`, vai `anonymous`), kiểm trên Neon thật
 
 - Migration mới chạy ĐẦU TIÊN `web/supabase/migrations/20261210110000_c1_nen_xac_thuc.sql`: kiểm có `auth.uid()` và vai `authenticated`/`anonymous` (chưa bật Data API thì dừng với lời nhắc rõ); tạo `service_role` (`BYPASSRLS`, không đăng nhập) và cấp cho vai chạy migration để `set role` được; schema `app` và `app.uid()` là `SECURITY DEFINER` (trên Neon thật, vai API KHÔNG có quyền dùng schema `auth` và chủ cơ sở dữ liệu không cấp được, nên RLS phải gọi qua hàm này); quyền mặc định cho `service_role`. Thay `web/neon/00_nen_neon.sql` (đã xoá).

@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import type { NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
-import { refreshSession } from "./lib/supabase/proxy";
+import { refreshSession } from "./lib/auth/proxy";
 
 const intl = createMiddleware(routing);
 
