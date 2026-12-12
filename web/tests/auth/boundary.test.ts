@@ -10,7 +10,9 @@ function files(dir: string): string[] {
   });
 }
 const ALL = files(SRC).map((p) => ({ p: p.slice(SRC.length + 1), s: readFileSync(p, "utf8") }));
-const SERVER_ONLY = ["lib/supabase/admin", "lib/supabase/server", "lib/auth/session", "lib/auth/guard"];
+const SERVER_ONLY = ["lib/supabase/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api"];
+// Read by the proxy too, so it cannot be `server-only`; it must still never reach a client component.
+const SERVER_SIDE = [...SERVER_ONLY, "lib/auth/neon"];
 
 describe("server/client boundary", () => {
   it("service-role code is `server-only` and the only file that reads the key", () => {
@@ -22,7 +24,11 @@ describe("server/client boundary", () => {
   it("no client component imports a server-only module", () => {
     const clients = ALL.filter((f) => /^\s*["']use client["']/.test(f.s));
     expect(clients.length).toBeGreaterThan(0);
-    for (const c of clients) for (const m of SERVER_ONLY) expect(c.s, `${c.p} imports ${m}`).not.toContain(m);
+    for (const c of clients) for (const m of SERVER_SIDE) expect(c.s, `${c.p} imports ${m}`).not.toContain(m);
+  });
+  it("the Neon Auth cookie secret is read in one file only", () => {
+    const readers = ALL.filter((f) => f.s.includes("NEON_AUTH_COOKIE_SECRET")).map((f) => f.p);
+    expect(readers).toEqual([join("lib", "auth", "neon.ts")]);
   });
   it("no NEXT_PUBLIC_ variable holds a secret", () => {
     for (const f of ALL) expect(f.s, f.p).not.toMatch(/NEXT_PUBLIC_[A-Z_]*(SERVICE|SECRET)/);

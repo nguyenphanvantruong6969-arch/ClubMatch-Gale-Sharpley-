@@ -19,7 +19,13 @@ export interface CauHinhRest {
   anonKey: string;
 }
 
+/**
+ * C2: ưu tiên Data API của Neon (`NEON_DATA_API_URL`, dạng `https://…/neondb/rest/v1`, không cần anon key). Chưa có thì
+ * dùng Supabase như cũ (gỡ ở C8).
+ */
 export function cauHinhTuMoiTruong(env: Record<string, string | undefined> = process.env): CauHinhRest | null {
+  const neon = (env.NEON_DATA_API_URL ?? "").replace(/\/+$/, "");
+  if (/^https:\/\/.+\/rest\/v1$/.test(neon)) return { url: neon.replace(/\/rest\/v1$/, ""), anonKey: "" };
   const url = (env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
   const anonKey = env.SUPABASE_ANON_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
   return url && anonKey ? { url, anonKey } : null;
@@ -53,7 +59,7 @@ export class Rest {
         ...init,
         cache: "no-store",
         headers: {
-          apikey: this.cfg.anonKey,
+          ...(this.cfg.anonKey ? { apikey: this.cfg.anonKey } : {}),
           Authorization: `Bearer ${this.token}`,
           "Content-Type": "application/json",
           ...((init.headers as Record<string, string>) ?? {}),

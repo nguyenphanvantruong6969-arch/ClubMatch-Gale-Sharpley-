@@ -16,6 +16,14 @@ describe("cauHinhTuMoiTruong", () => {
     expect(cauHinhTuMoiTruong({ SUPABASE_URL: "https://a.co/", SUPABASE_ANON_KEY: "k" })).toEqual({ url: "https://a.co", anonKey: "k" });
     expect(cauHinhTuMoiTruong({ SUPABASE_URL: "https://a.co" })).toBeNull();
     expect(cauHinhTuMoiTruong({})).toBeNull();
+    // C2: Neon Data API wins and needs no anon key; a URL that is not .../rest/v1 over https is ignored.
+    const neon = "https://ep-x.apirest.c-2.ap-southeast-1.aws.neon.tech/neondb/rest/v1/";
+    expect(cauHinhTuMoiTruong({ NEON_DATA_API_URL: neon, SUPABASE_URL: "https://a.co", SUPABASE_ANON_KEY: "k" })).toEqual({
+      url: "https://ep-x.apirest.c-2.ap-southeast-1.aws.neon.tech/neondb",
+      anonKey: "",
+    });
+    expect(cauHinhTuMoiTruong({ NEON_DATA_API_URL: "http://x/rest/v1" })).toBeNull();
+    expect(cauHinhTuMoiTruong({ NEON_DATA_API_URL: "https://x/neondb" })).toBeNull();
   });
 });
 
@@ -37,6 +45,15 @@ describe("Rest", () => {
     expect(h.apikey).toBe("anon");
     expect(h.Authorization).toBe("Bearer tok.en.x");
     expect(ghi[0].init.cache).toBe("no-store");
+  });
+
+  it("Neon Data API: không gửi apikey rỗng, vẫn gửi token", async () => {
+    const ghi: Goi[] = [];
+    await new Rest({ url: "https://ep.neon.tech/neondb", anonKey: "" }, "tok.en.x", gia(200, [], ghi)).select("term");
+    expect(ghi[0].url).toBe("https://ep.neon.tech/neondb/rest/v1/term");
+    const h = ghi[0].init.headers as Record<string, string>;
+    expect("apikey" in h).toBe(false);
+    expect(h.Authorization).toBe("Bearer tok.en.x");
   });
 
   it("lỗi mạng -> khong_ket_noi, không ném", async () => {
