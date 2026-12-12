@@ -600,7 +600,8 @@
       "daTatChiDoc": "Read-only mode is off.",
       "tvDaLuuLop": "Homeroom classes saved.",
       "daXepThu": "Trial run done: {pt} percent got their first choice, {chua} placements without a place.",
-      "daChonLanXep": "This run is chosen for publishing."
+      "daChonLanXep": "This run is chosen for publishing.",
+      "daGuiPhanHoi": "Answer saved. Thank you."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -773,7 +774,8 @@
       "qua_nhieu_lan_xep": "{toi_da} runs in the last hour. Wait a while and try again.",
       "khong_phai_lan_moi_nhat": "Only the latest run can be chosen. To use an older one, run again: the same data gives the same result.",
       "khong_co_hoc_sinh": "The school has no active students to allocate.",
-      "dk_chot_seed_sai": "The lottery seed is not valid."
+      "dk_chot_seed_sai": "The lottery seed is not valid.",
+      "phan_hoi_da_dong": "Feedback for this term is closed."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1475,6 +1477,37 @@
       "khongDangKy": "No club was chosen for this session, so the student was placed in {clb} (open club).",
       "hetNguyenVong": "All chosen clubs in this session were full, so the student was placed in {clb} (open club).",
       "khac": "Your school can explain this result in more detail."
+    },
+    "phanHoi": {
+      "tieuDe": "Three quick questions",
+      "moTa": "Optional, one tap each. Your answers only help your school improve placement; they do not change your result.",
+      "camOn": "Thank you for answering. You can still change an answer by tapping another button.",
+      "cau": {
+        "hai_long": {
+          "hoi": "How do you feel about your result?",
+          "1": "Not happy",
+          "2": "It is okay",
+          "3": "Happy"
+        },
+        "hieu": {
+          "hoi": "Do you understand why you got this result?",
+          "1": "Not really",
+          "2": "Partly",
+          "3": "Clearly"
+        },
+        "cong_bang": {
+          "hoi": "Was the placement fair?",
+          "1": "Not fair",
+          "2": "Not sure",
+          "3": "Fair"
+        }
+      },
+      "admin": {
+        "tieuDe": "Student feedback",
+        "moTa": "{tra} of {co} students with a result have answered. These are real answers, shown only as totals.",
+        "itNguoi": "At least {toi} answers are needed before details are shown, so no single student can be identified.",
+        "dong": "{nhan}: {n} ({pt} percent)"
+      }
     }
   }
 }

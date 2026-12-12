@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import PhanHoi from "@/components/ket_qua/PhanHoi";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
@@ -8,7 +10,8 @@ import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
 import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
-import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
+import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -24,8 +27,11 @@ const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "
  * C2: kết quả câu lạc bộ của chính học sinh, mỗi buổi một khối: CLB được xếp, nguyện vọng mấy, lý do bằng lời; các CLB
  * khác em đã chọn và vì sao chưa vào (vị trí danh sách chờ nếu có); số bốc thăm của em. Chỉ đọc.
  */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale, org } = await params;
+  const flash = docFlash(await searchParams);
   setRequestLocale(locale);
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
@@ -53,6 +59,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     );
   }
   const d = r.data;
+  const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
+  const traLoi = moPhanHoi ? await docTraLoi(p.rest, d.hocKy.id) : null;
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
   const boc = d.dong.find((x) => x.lottery_no !== null)?.lottery_no ?? null;
   return (
@@ -62,6 +70,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
       {d.ngay.map((n) => {
         const x = d.dong.find((y) => y.day_id === n.id);
         if (!x) return null;
@@ -111,6 +120,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
       </section>
+      {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
       <p>{ve}</p>
     </div>
   );

@@ -600,7 +600,8 @@
       "daTatChiDoc": "Đã tắt chế độ chỉ đọc.",
       "tvDaLuuLop": "Đã lưu lớp chủ nhiệm.",
       "daXepThu": "Đã xếp thử: {pt} phần trăm vào nguyện vọng 1, {chua} lượt chưa có chỗ.",
-      "daChonLanXep": "Đã chọn lần xếp này để công bố."
+      "daChonLanXep": "Đã chọn lần xếp này để công bố.",
+      "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn bạn."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -773,7 +774,8 @@
       "qua_nhieu_lan_xep": "Đã xếp {toi_da} lần trong một giờ qua. Đợi một lúc rồi thử lại.",
       "khong_phai_lan_moi_nhat": "Chỉ chọn được lần xếp mới nhất. Muốn dùng lại lần cũ, hãy xếp lại: cùng dữ liệu sẽ ra cùng kết quả.",
       "khong_co_hoc_sinh": "Trường chưa có học sinh đang học nào để xếp.",
-      "dk_chot_seed_sai": "Số bốc thăm không hợp lệ."
+      "dk_chot_seed_sai": "Số bốc thăm không hợp lệ.",
+      "phan_hoi_da_dong": "Đã hết thời gian trả lời phản hồi cho học kỳ này."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1475,6 +1477,37 @@
       "khongDangKy": "Chưa đăng ký CLB nào ở buổi này nên được xếp vào {clb} (CLB Tự do).",
       "hetNguyenVong": "Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào {clb} (CLB Tự do).",
       "khac": "Nhà trường có thể giải thích thêm về kết quả này."
+    },
+    "phanHoi": {
+      "tieuDe": "Ba câu hỏi nhanh",
+      "moTa": "Không bắt buộc, mỗi câu một chạm. Câu trả lời chỉ giúp nhà trường cải thiện cách xếp, không thay đổi kết quả của bạn.",
+      "camOn": "Cảm ơn bạn đã trả lời. Bạn vẫn đổi được câu trả lời bằng cách chạm nút khác.",
+      "cau": {
+        "hai_long": {
+          "hoi": "Bạn thấy kết quả của mình thế nào?",
+          "1": "Chưa hài lòng",
+          "2": "Tạm được",
+          "3": "Hài lòng"
+        },
+        "hieu": {
+          "hoi": "Bạn có hiểu vì sao có kết quả này không?",
+          "1": "Chưa hiểu",
+          "2": "Hiểu một phần",
+          "3": "Hiểu rõ"
+        },
+        "cong_bang": {
+          "hoi": "Bạn thấy cách xếp có công bằng không?",
+          "1": "Chưa công bằng",
+          "2": "Không chắc",
+          "3": "Công bằng"
+        }
+      },
+      "admin": {
+        "tieuDe": "Phản hồi của học sinh",
+        "moTa": "{tra} trên {co} học sinh có kết quả đã trả lời. Đây là câu trả lời thật, chỉ có số tổng.",
+        "itNguoi": "Cần ít nhất {toi} người trả lời mới hiện số chi tiết, để không đoán ra từng em.",
+        "dong": "{nhan}: {n} ({pt} phần trăm)"
+      }
     }
   }
 }

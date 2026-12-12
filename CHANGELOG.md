@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — C3 (web): ba câu hỏi một chạm sau khi xem kết quả; admin xem tổng hợp
+
+- Migration mới `web/neon/migrations/20261213160000_c3_phan_hoi.sql`: bảng `result_feedback` (mỗi học sinh mỗi học kỳ một dòng: hài lòng, hiểu lý do, thấy công bằng; mỗi câu 1..3). Học sinh chỉ đọc dòng của mình; không ai ghi thẳng; trigger chỉ đọc A6. Hàm `gui_phan_hoi(term, cau, gia_tri)`: chỉ học sinh có kết quả trong lần xếp đã chọn, học kỳ PUBLISHED/APPEAL/MONITORING, không khi chỉ đọc; trả lời hoặc đổi từng câu. Hàm `thong_ke_phan_hoi(term)`: admin trường và platform admin; dưới 5 người trả lời thì chỉ có số người, không có phân bố.
+- Web: trang kết quả của học sinh có mục "Ba câu hỏi nhanh" (mỗi nút một form, nút đang chọn `aria-pressed`); trang xếp của admin có mục "Phản hồi của học sinh" từ khi công bố (số thật, chỉ tổng). `web/src/lib/phan_bo/phan_hoi.ts`.
+- Tests: `tests/test_c3_phan_hoi.py` (29: trả lời và đổi ý; dữ liệu sai; không có kết quả, chưa công bố, đã lưu trữ, chưa chọn lần xếp, chỉ đọc đều bị từ chối; anon không gọi được; không ai ghi thẳng; chỉ đọc dòng của mình; thống kê ẩn phân bố dưới 5 người, đúng phân bố khi đủ; chỉ admin và platform admin xem). `web/tests/ly_do.test.ts` thêm 3. CI chạy `test_c3_phan_hoi.py` trong ma trận RLS.
+
 ## 2026-12-13 — C2 (web): học sinh xem kết quả câu lạc bộ, lý do bằng lời, số bốc thăm, vị trí danh sách chờ
 
 - Web: trang `/s/[org]/ket-qua` (chỉ đọc): mỗi buổi một khối với CLB được xếp, nguyện vọng mấy và câu lý do; các lựa chọn khác của em kèm nhãn (Đã vào, CLB Tự do, Danh sách chờ thứ n, Chưa vào, Không mở kỳ này) và vì sao; số bốc thăm của em và giải thích ngắn. Dải báo "Kết quả đã công bố" trên cổng học sinh (ẩn trên chính trang kết quả). Thông báo `ket_qua_cong_bo` có nút "Xem kết quả" ở trang thông báo. `web/src/lib/phan_bo/ly_do.ts` dựng câu theo ngôn ngữ: bản tiếng Việt trùng từng chữ `fa_ly_do.cau_ly_do` của động cơ; `cua_toi.ts` đọc kết quả qua RLS của C1.

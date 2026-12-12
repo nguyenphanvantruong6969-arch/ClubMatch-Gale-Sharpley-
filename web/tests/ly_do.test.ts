@@ -55,3 +55,21 @@ describe("C2: câu lý do", () => {
     expect(en.thongBao.loai.ket_qua_cong_bo).toContain("{hocKy}");
   });
 });
+
+describe("C3: phản hồi một chạm", () => {
+  it("ba câu, mỗi câu ba nhãn ở cả hai ngôn ngữ", async () => {
+    const { CAU_PHAN_HOI } = await import("@/lib/phan_bo/phan_hoi");
+    for (const bo of [vi, en]) {
+      const cau = (bo.ketQua.phanHoi.cau as Record<string, Record<string, string>>);
+      for (const c of CAU_PHAN_HOI) for (const k of ["hoi", "1", "2", "3"]) expect(cau[c][k], `${c}.${k}`).toBeTruthy();
+    }
+  });
+  it("phần trăm làm tròn, 0 khi chưa ai trả lời", async () => {
+    const { phanTram } = await import("@/lib/phan_bo/phan_hoi");
+    expect([phanTram([1, 1, 1], 0), phanTram([0, 0, 0], 2), phanTram([1, 3, 0], 1)]).toEqual([33, 0, 75]);
+  });
+  it("lưu xong có câu cảm ơn và mã lỗi đóng phản hồi có câu", () => {
+    expect(vi.hocKy.chiTiet.daGuiPhanHoi && en.hocKy.chiTiet.daGuiPhanHoi).toBeTruthy();
+    expect(vi.hocKy.loi.phan_hoi_da_dong && en.hocKy.loi.phan_hoi_da_dong).toBeTruthy();
+  });
+});
