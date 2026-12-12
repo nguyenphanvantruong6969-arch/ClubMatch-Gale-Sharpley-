@@ -1,16 +1,15 @@
-"""W2 L1: ma tran RLS cho web/supabase/migrations/*_w2_dinh_danh.sql.
+"""W2 L1: ma tran RLS cho web/neon/migrations/*_w2_dinh_danh.sql.
 
-Chay tren Postgres THUONG (khong can Supabase): stub_supabase.sql dung auth.users, auth.uid(), cac vai
-anon/authenticated/service_role. Moi lan thu ghi deu bao trong BEGIN ... ROLLBACK nen khong lam ban du lieu.
+Chay tren Postgres THUONG (khong can Neon): web/neon/tests/stub_neon.sql dung neon_auth."user", auth.uid(),
+cac vai anonymous/authenticated. Moi lan thu ghi deu bao trong BEGIN ... ROLLBACK nen khong lam ban du lieu.
 
 Nguon Postgres, theo thu tu:
   1. W2_PG_HOST (CI: service postgres:16; doc PGUSER/PGPASSWORD/PGPORT nhu libpq) -> tao CSDL tam rieng.
   2. Tu dung cum Postgres tam bang initdb (neu la root thi chay bang nguoi dung `postgres`).
   3. Khong co ca hai -> bo qua (skip), de tests.yml khong do.
 
-C1: migration da viet thang cho Neon. W2_DB_KIEU=neon (mac dinh) chay tren web/neon/tests/stub_neon.sql; SQL cua
-test (viet kieu Supabase) di qua chuyen_doi.sang_neon. W2_DB_KIEU=supabase chay CUNG ma tran tren stub_supabase.sql,
-moi doan SQL di qua chuyen_doi.sang_supabase (giu den C8 de so sanh).
+C1: migration da viet thang cho Neon. SQL cua test (viet kieu Supabase) di qua chuyen_doi.sang_neon.
+C8: bo nen stub_supabase va bien W2_DB_KIEU; ma tran chi chay tren nen Neon.
 """
 
 import glob
@@ -28,13 +27,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import chuyen_doi  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SUPA = os.path.join(ROOT, "web", "supabase")
-MIGRATIONS = sorted(glob.glob(os.path.join(SUPA, "migrations", "*.sql")))
-STUB = os.path.join(SUPA, "tests", "stub_supabase.sql")
-KIEU = os.environ.get("W2_DB_KIEU", "neon")
-if KIEU not in ("supabase", "neon"):
-    raise ValueError("W2_DB_KIEU phai la supabase hoac neon, khong phai %r" % KIEU)
-NEN = [STUB] if KIEU == "supabase" else [os.path.join(ROOT, "web", "neon", "tests", "stub_neon.sql")]
+NEON = os.path.join(ROOT, "web", "neon")
+MIGRATIONS = sorted(glob.glob(os.path.join(NEON, "migrations", "*.sql")))
+STUB = os.path.join(NEON, "tests", "stub_neon.sql")
+KIEU = "neon"
+NEN = [STUB]
 PG_BIN_CANDIDATES = sorted(glob.glob("/usr/lib/postgresql/*/bin"), reverse=True)
 
 # ------------------------------------------------------------------ ten doc duoc -> uuid
@@ -93,10 +90,8 @@ class Pg:
         self.env, self.db = env, db
 
     def psql(self, script, ok_rc=(0,), migration=False):
-        """SQL cua test (viet kieu Supabase) duoc doi theo KIEU; nen + migration (migration=True) chi doi o kieu Supabase."""
-        if KIEU == "supabase":
-            script = chuyen_doi.sang_supabase(script)
-        elif not migration:
+        """SQL cua test (viet kieu Supabase) duoc doi sang kieu Neon; nen + migration (migration=True) giu nguyen."""
+        if not migration:
             script = chuyen_doi.sang_neon(script)
         r = subprocess.run(
             ["psql", "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1", "-d", self.db, "-f", "-"],

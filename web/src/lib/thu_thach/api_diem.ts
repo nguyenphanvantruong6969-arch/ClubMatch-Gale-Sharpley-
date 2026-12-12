@@ -3,7 +3,7 @@
  * (`nhap_diem_csv`, một giao dịch) với token của chính người gọi. Hàm thuần: nhận thân yêu cầu dạng chữ, trả `{status, body}`.
  */
 import { UUID } from "../portal/dieu_huong";
-import { Rest, type CauHinhRest, type Loi } from "../supabase/rest";
+import { Rest, type CauHinhRest, type Loi } from "../db/rest";
 import { nhapDiemCsv } from "./cham_diem";
 import { TOI_DA_DONG_CSV, type DongCsv } from "./diem";
 

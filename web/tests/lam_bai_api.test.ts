@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { xuLyLamBai } from "../src/lib/lam_bai/api";
 
-const cfg = { url: "https://x.supabase.co", anonKey: "anon" };
+const cfg = { url: "https://x.neon.tech/neondb" };
 const A = "11111111-1111-4111-8111-111111111111";
 const Q = "22222222-2222-4222-8222-222222222222";
 type Goi = { url: string; init: RequestInit };
@@ -28,7 +28,7 @@ describe("xuLyLamBai: gọi đúng hàm SQL bằng token của học sinh, chỉ
     expect(r.status).toBe(200);
     expect(r.body).toEqual({ ok: true, data: { x: 1 }, errors: [] });
     expect(ghi.length).toBe(1);
-    expect(ghi[0].url).toBe(`https://x.supabase.co/rest/v1/rpc/${ham}`);
+    expect(ghi[0].url).toBe(`https://x.neon.tech/neondb/rest/v1/rpc/${ham}`);
     expect((ghi[0].init.headers as Record<string, string>).Authorization).toBe("Bearer tok-hs");
     expect(goiBody(ghi[0])).toEqual(args);                     // trường lạ (kể cả p_attempt tiêm vào) không đi qua
   });
@@ -107,7 +107,7 @@ describe("xuLyLamBai: tai-len (token tải lên Vercel Blob)", () => {
     const goiDb: Goi[] = [];
     const { kho, ghi } = khoGia();
     const r = await xuLyLamBai("tai-len", than, cfg, "tok-hs", gia(() => ({ status: 200, body: true }), goiDb), () => "abcdef1234", kho);
-    expect(goiDb[0].url).toBe("https://x.supabase.co/rest/v1/rpc/media_upload_ok");
+    expect(goiDb[0].url).toBe("https://x.neon.tech/neondb/rest/v1/rpc/media_upload_ok");
     expect((goiDb[0].init.headers as Record<string, string>).Authorization).toBe("Bearer tok-hs");
     expect(goiBody(goiDb[0])).toEqual({ p_name: path });
     expect(ghi.ky).toEqual([[path, "video/mp4"]]);

@@ -6,7 +6,7 @@
  */
 import { randomUUID } from "node:crypto";
 import { UUID } from "../portal/dieu_huong";
-import { Rest, type CauHinhRest, type Loi } from "../supabase/rest";
+import { Rest, type CauHinhRest, type Loi } from "../db/rest";
 import { DUONG_DAN_KHO, TOI_DA_BYTE, tenTepKho } from "./trang_thai";
 
 export const TOI_DA_THAN = 4000;

@@ -7,7 +7,7 @@ import {
   CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, THU_TU_HUY_CHUONG, boKhoiDanhSach, capNhatThuTu, chiSoTha, clbNhanHuyChuong, conLai,
   datHuyChuongVaoO, dichChuyen, dua, giuHuyChuong, kiemTraNop, mucCho, themVaoDanhSach, thanhPayload, type ClbDangKy, type NgayDangKy, type Phieu,
 } from "@/lib/hoc_ky/phieu_dang_ky";
-import type { Loi } from "@/lib/supabase/rest";
+import type { Loi } from "@/lib/db/rest";
 
 type Cho = Record<string, { chosen: number; capacity: number | null }>;
 type Buoc = { kieu: "chon" | "xep"; ngay: number } | { kieu: "xem" };

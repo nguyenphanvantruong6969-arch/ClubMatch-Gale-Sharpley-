@@ -1,4 +1,4 @@
-import { cauHinhTuMoiTruong, Rest } from "../supabase/rest";
+import { cauHinhTuMoiTruong, Rest } from "../db/rest";
 import { layJwt } from "./token";
 
 /**

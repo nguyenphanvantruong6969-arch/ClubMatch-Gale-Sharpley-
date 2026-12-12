@@ -3,7 +3,7 @@
  * Quyền do hàm SQL media_read_ok quyết, gọi bằng token của CHÍNH người xem. Không có quyền hoặc không có tệp đều trả 404
  * (không lộ tệp nào tồn tại). Tệp đi qua máy chủ, không có URL công khai nào.
  */
-import { Rest, type CauHinhRest } from "../supabase/rest";
+import { Rest, type CauHinhRest } from "../db/rest";
 import { DUONG_DAN_KHO } from "../lam_bai/trang_thai";
 
 const MIME_CHO_PHEP = ["video/mp4", "video/webm", "video/quicktime", "image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];

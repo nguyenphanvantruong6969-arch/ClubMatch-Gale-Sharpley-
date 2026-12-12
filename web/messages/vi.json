@@ -484,7 +484,7 @@
     },
     "chuaCauHinh": {
       "title": "Chưa kết nối cơ sở dữ liệu",
-      "body": "Máy chủ chưa có địa chỉ và khóa Supabase (SUPABASE_URL, SUPABASE_ANON_KEY). Báo người cài đặt."
+      "body": "Máy chủ chưa có địa chỉ Data API của Neon (NEON_DATA_API_URL). Báo người cài đặt."
     },
     "khongTimThay": {
       "title": "Không tìm thấy",

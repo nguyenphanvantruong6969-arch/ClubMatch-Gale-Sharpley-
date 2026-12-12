@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
-import type { Loi } from "@/lib/supabase/rest";
+import type { Loi } from "@/lib/db/rest";
 import { chamBai, huyCauHoi, phanCongCham } from "@/lib/thu_thach/cham_diem";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");

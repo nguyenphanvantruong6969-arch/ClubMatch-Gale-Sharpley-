@@ -2,7 +2,7 @@
 import { layPhien } from "@/lib/auth/phien";
 import { TOI_DA_NGUYEN_VONG } from "@/lib/hoc_ky/phieu_dang_ky";
 import { UUID } from "@/lib/portal/dieu_huong";
-import type { Kq } from "@/lib/supabase/rest";
+import type { Kq } from "@/lib/db/rest";
 
 export interface NgayGui { day_id: string; clubs: string[]; medals: Record<string, string>; is_default: boolean }
 export interface KetQuaLuu { registration_id: string; status: "draft" | "submitted"; version: number }

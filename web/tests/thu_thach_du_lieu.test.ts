@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { Rest } from "../src/lib/supabase/rest";
+import { Rest } from "../src/lib/db/rest";
 import { docDapAn, type KhachDichVu } from "../src/lib/thu_thach/dich_vu";
 import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy, luuCau, suaThuThach, taoThuThach, xoaCau } from "../src/lib/thu_thach/du_lieu";
 import { moTaLoiThuThach } from "../src/lib/thu_thach/loi";
 import type { CauHoi } from "../src/lib/thu_thach/ngan_hang";
 
-const cfg = { url: "https://x.supabase.co", anonKey: "anon" };
+const cfg = { url: "https://x.neon.tech/neondb" };
 type Goi = { url: string; init: RequestInit };
 function gia(tra: (url: string, init: RequestInit) => { status: number; body: unknown }, ghi: Goi[] = []) {
   return (async (url: string, init: RequestInit) => {

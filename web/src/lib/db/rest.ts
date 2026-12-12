@@ -1,5 +1,5 @@
 /**
- * Máy khách PostgREST tối giản (Supabase) bằng `fetch`, không thêm thư viện. Mọi lời gọi mang token của CHÍNH người dùng,
+ * Máy khách PostgREST tối giản (Data API của Neon) bằng `fetch`, không thêm thư viện. Mọi lời gọi mang token của CHÍNH người dùng,
  * nên Row-Level Security (W2/W3 L2) quyết định ai thấy và ghi gì; mã ở đây không tự kiểm quyền.
  * Trả `{ok, data, errors}` với `errors = [{code, params}]` (bất biến 6); câu chữ nằm ở messages `hocKy.loi.*`.
  */
@@ -16,19 +16,15 @@ export interface Kq<T> {
 
 export interface CauHinhRest {
   url: string;
-  anonKey: string;
 }
 
 /**
- * C2: ưu tiên Data API của Neon (`NEON_DATA_API_URL`, dạng `https://…/neondb/rest/v1`, không cần anon key). Chưa có thì
- * dùng Supabase như cũ (gỡ ở C8).
+ * Data API của Neon (`NEON_DATA_API_URL`, dạng `https://…/neondb/rest/v1`, chỉ https). Không có hay sai dạng thì `null`
+ * (gọi nơi dùng trả `chua_cau_hinh`). C8: bỏ Supabase, không còn anon key hay `apikey`.
  */
 export function cauHinhTuMoiTruong(env: Record<string, string | undefined> = process.env): CauHinhRest | null {
   const neon = (env.NEON_DATA_API_URL ?? "").replace(/\/+$/, "");
-  if (/^https:\/\/.+\/rest\/v1$/.test(neon)) return { url: neon.replace(/\/rest\/v1$/, ""), anonKey: "" };
-  const url = (env.SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
-  const anonKey = env.SUPABASE_ANON_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
-  return url && anonKey ? { url, anonKey } : null;
+  return /^https:\/\/[^/?#@\s]+\/[^?#\s]+\/rest\/v1$/.test(neon) ? { url: neon.replace(/\/rest\/v1$/, "") } : null;
 }
 
 const loi = (code: string, params: Loi["params"] = {}): Loi => ({ code, params });
@@ -59,7 +55,6 @@ export class Rest {
         ...init,
         cache: "no-store",
         headers: {
-          ...(this.cfg.anonKey ? { apikey: this.cfg.anonKey } : {}),
           Authorization: `Bearer ${this.token}`,
           "Content-Type": "application/json",
           ...((init.headers as Record<string, string>) ?? {}),

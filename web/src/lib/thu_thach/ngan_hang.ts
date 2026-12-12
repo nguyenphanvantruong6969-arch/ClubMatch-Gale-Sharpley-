@@ -4,7 +4,7 @@
  * và nhập/xuất JSON. Mã lỗi `{code, params}` (bất biến 6); câu chữ ở messages `hocKy.loi.*`.
  * Mọi giới hạn ở đây KHỚP với `soan_cau_hoi` và các ràng buộc trong migration W4 (SQL vẫn là hàng rào thật).
  */
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 
 export const DO_KHO = ["easy", "medium", "hard"] as const;
 export type DoKho = (typeof DO_KHO)[number];

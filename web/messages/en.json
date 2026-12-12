@@ -484,7 +484,7 @@
     },
     "chuaCauHinh": {
       "title": "Database not connected",
-      "body": "The server has no Supabase address and key (SUPABASE_URL, SUPABASE_ANON_KEY). Tell whoever installed it."
+      "body": "The server has no Neon Data API address (NEON_DATA_API_URL). Tell whoever installed it."
     },
     "khongTimThay": {
       "title": "Not found",

@@ -1,6 +1,6 @@
 /** Đường dẫn và thông báo qua URL cho các trang cổng (admin/giáo viên): không cần JavaScript, bấm "quay lại" vẫn đúng. */
 import { DEFAULT_LOCALE } from "@/i18n/config";
-import type { Loi } from "@/lib/supabase/rest";
+import type { Loi } from "@/lib/db/rest";
 
 export const SLUG = /^[a-z0-9][a-z0-9-]{1,62}$/;
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

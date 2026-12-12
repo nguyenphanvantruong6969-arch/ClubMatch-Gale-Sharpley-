@@ -6,7 +6,7 @@
  *  - `docCsvDiem`: đọc tệp CSV `student_code, club, score` thành các dòng gửi cho `nhap_diem_csv`.
  * Bất biến 2: không có gì ở đây đọc hạng nguyện vọng hay kết quả phiên trước.
  */
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 
 export type TrangThaiDiem = "GRADED" | "BELOW_PASS" | "NOT_ATTEMPTED" | "IN_PROGRESS" | "PENDING";
 

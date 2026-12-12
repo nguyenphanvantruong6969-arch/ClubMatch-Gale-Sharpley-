@@ -90,7 +90,7 @@ describe("ghepDauVaoXuat", () => {
 describe("docNguonXuat", () => {
   it("chỉ lấy phiếu ĐÃ NỘP: truy vấn có status=eq.submitted và nguyện vọng/huy chương của phiếu khác bị loại", async () => {
     const { docNguonXuat } = await import("../src/lib/hoc_ky/du_lieu");
-    const { Rest } = await import("../src/lib/supabase/rest");
+    const { Rest } = await import("../src/lib/db/rest");
     const goi: string[] = [];
     const bang: Record<string, unknown[]> = {
       session_day: [{ id: "d1", term_id: "T", label: "T2", weekday: 1 }],
@@ -106,7 +106,7 @@ describe("docNguonXuat", () => {
       const t = /\/rest\/v1\/([a-z_]+)/.exec(url)![1];
       return new Response(JSON.stringify(bang[t] ?? []), { status: 200 });
     }) as unknown as typeof fetch;
-    const rest = new Rest({ url: "https://x.co", anonKey: "k" }, "t", f);
+    const rest = new Rest({ url: "https://x.neon.tech/neondb" }, "t", f);
     const r = await docNguonXuat(rest, { id: "T", org_id: "O", name: "x", phase: "CLOSED", opens_at: null, closes_at: null, copied_from: null });
     expect(r.ok).toBe(true);
     expect(goi.some((u) => u.includes("/registration?") && u.includes("status=eq.submitted"))).toBe(true);

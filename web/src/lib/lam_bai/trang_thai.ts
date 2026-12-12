@@ -3,7 +3,7 @@
  * kiểm tra tệp MEDIA ở trình duyệt (hàng rào sớm; máy chủ và kho kiểm lại bằng SQL).
  * File này KHÔNG nhập gì từ `lib/thu_thach/*` (soạn đề, đáp án): học sinh không có đường nào tới đó.
  */
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 
 export interface CauLamBai {
   id: string;

@@ -35,19 +35,15 @@ jobs:
       - name: Build (sentinel secrets, to prove they never reach the browser)
         run: npx next build
         env:
-          SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
           TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
           DATABASE_URL: postgresql://sentinel:sentinel-db-password-0123456789@example.neon.tech/neondb
           NEON_AUTH_BASE_URL: https://example.neonauth.tech/neondb/auth
           NEON_AUTH_COOKIE_SECRET: sentinel-neon-auth-cookie-secret-0123456789
           BLOB_READ_WRITE_TOKEN: vercel_blob_rw_sentinel_0123456789abcdef
-          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: sentinel-anon-key
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
       - name: No secret in client bundles
         run: node scripts/check-bundle-secrets.mjs
         env:
-          SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
           TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
           DATABASE_URL: postgresql://sentinel:sentinel-db-password-0123456789@example.neon.tech/neondb
           NEON_AUTH_COOKIE_SECRET: sentinel-neon-auth-cookie-secret-0123456789
@@ -74,11 +70,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements-dev.txt
-      - name: Ma tran RLS W2 + W3 + W4 tren nen kieu Neon (C1, cum moi nen service_role do migration tao)
-        env:
-          W2_DB_KIEU: neon
+      - name: Ma tran RLS W2 + W3 + W4 tren nen Neon (C1, cum moi nen service_role do migration tao)
         run: python -m pytest -q -p no:cacheprovider tests/test_c0_neon.py tests/test_c1_neon.py tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py
-      - name: Cung ma tran tren stub Supabase (so sanh, bo o C8)
-        env:
-          W2_DB_KIEU: supabase
-        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py

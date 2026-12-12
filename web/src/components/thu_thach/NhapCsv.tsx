@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { docCsvDiem, type DongCsv } from "@/lib/thu_thach/diem";
 import type { KqCsv } from "@/lib/thu_thach/cham_diem";
-import type { Loi } from "@/lib/supabase/rest";
+import type { Loi } from "@/lib/db/rest";
 
 type T = (k: string, v?: Record<string, string | number>) => string;
 

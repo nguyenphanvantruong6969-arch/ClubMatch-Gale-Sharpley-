@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""W4 L1: ma tran RLS + do gio phia may chu cho web/supabase/migrations/*_w4_thu_thach.sql
+"""W4 L1: ma tran RLS + do gio phia may chu cho web/neon/migrations/*_w4_thu_thach.sql
 (challenge, question, question_key, attempt, answer, score, grader_assignment; bat_dau_thu_thach, lay_de_thi, luu_cau,
 nop_bai, soan_cau_hoi).
 

@@ -2,7 +2,7 @@
  * Đọc dữ liệu cho trang làm bài của học sinh bằng token của CHÍNH học sinh (RLS quyết quyền). Chỉ chọn các cột cần hiển thị:
  * không `mix`, `pass_mark`, `fast_threshold_ms`. Không nhập gì từ `lib/thu_thach/*`.
  */
-import type { Kq, Rest } from "../supabase/rest";
+import type { Kq, Rest } from "../db/rest";
 
 export interface ThuThachDong {
   id: string; club_id: string; kind: "QUIZ" | "MEDIA"; title: string; duration_sec: number; per_question_sec: number;

@@ -5,7 +5,7 @@ import { xuLyNhapDiem } from "../src/lib/thu_thach/api_diem";
 import { banDoDiem, docCsvDiem, trangThaiDiem } from "../src/lib/thu_thach/diem";
 
 const U1 = "11111111-1111-4111-8111-111111111111";
-const cfg = { url: "https://x.supabase.co", anonKey: "anon" };
+const cfg = { url: "https://x.neon.tech/neondb" };
 const TOKEN = "aaaa.bbbb.cccc";
 
 describe("banDoDiem + trangThaiDiem", () => {
@@ -85,7 +85,7 @@ describe("xuLyNhapDiem (cầu nối CSV)", () => {
     const r = await xuLyNhapDiem(JSON.stringify({ term: U1, commit: false, rows: [dong] }), cfg, TOKEN, goi);
     expect(r.status).toBe(200);
     expect(r.body.ok).toBe(true);
-    expect(thay!.url).toBe("https://x.supabase.co/rest/v1/rpc/nhap_diem_csv");
+    expect(thay!.url).toBe("https://x.neon.tech/neondb/rest/v1/rpc/nhap_diem_csv");
     expect(thay!.auth).toBe(`Bearer ${TOKEN}`);
     expect(JSON.parse(thay!.body)).toEqual({ p_term: U1, p_rows: [dong], p_commit: false });
   });

@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 """W4 L3: man hinh lam bai. Kiem: `fast` + server_now cua luu_cau/w4_de_thi, ham bao_co, kiem tra tep MEDIA o may chu
-(media_kiem_tra qua luu_cau, doc bang public.media_object tu C4) va policy kho `challenge-media` (storage.objects, chi kieu Supabase).
+(media_kiem_tra qua luu_cau, doc bang public.media_object tu C4).
+C8: bo cac test policy kho Supabase (storage.objects); tep nam tren Vercel Blob tu C4.
 
 Dung lai ha tang va fixture cua test_w4_rls.py (mot CSDL tam rieng cho moi tep test). Them: CLB SX (Tuyen chon) co thu thach MEDIA
 (CHM) voi mot cau upload; s1 liet ke SX.
 """
 
 import pytest
-from test_w2_rls import KIEU, ORG1, U, pg  # noqa: F401
+from test_w2_rls import ORG1, U, pg  # noqa: F401
 from test_w3_rls import G, du_lieu_w3  # noqa: F401
 from test_w4_rls import W, _sub, beh, code, js, start, du_lieu_w4  # noqa: F401
 
 QM = "00000000-0000-0000-0000-00000000b4a1"          # cau upload cua CHM
-BUCKET = "challenge-media"
 
 FIX = """
 insert into public.preference (registration_id, term_id, day_id, club_id, rank) values ('%(r1)s', '%(TO)s', '%(d1)s', '%(SX)s', 4);
@@ -32,8 +32,7 @@ def du_lieu_l3(pg, du_lieu_w4):  # noqa: F811
     assert rc == 0, err
 
 
-# Policy kho Supabase (storage.objects) chi con o kieu Supabase. Tu C4 tep nam tren Vercel Blob; so cai la public.media_object.
-CAN_KHO = pytest.mark.skipif(KIEU == "neon", reason="Neon khong co kho tep Supabase; tep nam tren Vercel Blob")
+# Tu C4 tep nam tren Vercel Blob; so cai la public.media_object.
 
 START_M = "select (public.bat_dau_thu_thach('%(CHM)s')->'data'->>'attempt_id') as aid \\gset\n"
 
@@ -229,6 +228,15 @@ def test_so_cai_tu_choi_tep_sai(pg, ten, dong):  # noqa: F811
     assert rc != 0 and "violates check constraint" in err, ten
 
 
+def objects_as(pg, actor, body, nguoi_lam="s1"):  # noqa: F811
+    """s1 bat dau bai MEDIA (quyen chu so huu), roi chay `body` voi vai Postgres that cua `actor`."""
+    s = ("do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$;\n" % U[nguoi_lam] + START_M
+         + "set local role %s;\n" % ("anon" if actor == "anon" else "authenticated")
+         + ("" if actor == "anon" else "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$;\n" % U[actor])
+         + body)
+    return pg.psql("begin; " + _sub(s) + " rollback;")
+
+
 def test_so_cai_chi_service_role_ghi(pg):  # noqa: F811
     for a in ("s1", "a1", "c1", "anon"):
         rc, out, err = pg.as_actor(a, "select count(*) from public.media_object;")
@@ -242,7 +250,6 @@ def test_so_cai_chi_service_role_ghi(pg):  # noqa: F811
     assert out.splitlines()[-1] == "1"
 
 
-@pytest.mark.skipif(KIEU != "neon", reason="chi chay o kieu Neon")
 def test_neon_khong_co_kho_thi_tu_choi_moi_tep(pg):  # noqa: F811
     """Chua co dong so cai (chua tai len Vercel Blob) thi nop bai MEDIA bi tu choi (dong cua), khong ghi gi."""
     rc, out, err = beh(pg, "s1", START_M + luu(resp()))
@@ -250,115 +257,9 @@ def test_neon_khong_co_kho_thi_tu_choi_moi_tep(pg):  # noqa: F811
     assert code(js(out[-1])) == "media_khong_hop_le"
 
 
-# ------------------------------------------------------------------ chinh sach kho
-def objects_as(pg, actor, body, nguoi_lam="s1"):  # noqa: F811
-    """s1 bat dau bai MEDIA (quyen chu so huu), roi chay `body` voi vai Postgres that cua `actor`."""
-    s = ("do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$;\n" % U[nguoi_lam] + START_M
-         + "set local role %s;\n" % ("anon" if actor == "anon" else "authenticated")
-         + ("" if actor == "anon" else "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$;\n" % U[actor])
-         + body)
-    return pg.psql("begin; " + _sub(s) + " rollback;")
-
-
-INS = "insert into storage.objects (bucket_id, name, metadata) values ('%s', %s, '{}');\n"
-
-
-@CAN_KHO
-def test_chi_chu_bai_tai_len_dung_duong_dan(pg):  # noqa: F811
-    rc, out, err = objects_as(pg, "s1", INS % (BUCKET, NAME))
-    assert rc == 0, err
-    # bai cua nguoi khac
-    rc, out, err = objects_as(pg, "s2", INS % (BUCKET, NAME))
-    assert rc != 0 and "row-level security" in err
-    # nguoi khong phai hoc sinh
-    for a in ("c1", "a1", "p1", "s3", "s5", "anon"):
-        rc, out, err = objects_as(pg, a, INS % (BUCKET, NAME))
-        assert rc != 0, a
-
-
-@pytest.mark.parametrize("ten", [
-    "(:'aid' || '/00000000-0000-0000-0000-000000000009/clip.mp4')",   # cau khong thuoc bai
-    "('00000000-0000-0000-0000-000000000001/%s/clip.mp4')" % QM,      # luot khac
-    "(:'aid' || '/%s/clip.mp4/x')" % QM,                              # them cap thu muc
-    "(:'aid' || '/%s/clip..mp4 ')" % QM,                              # ky tu la
-    "(:'aid' || '/%s/' || repeat('a', 101))" % QM,                    # ten qua dai
-    "('x/' || :'aid' || '/%s/clip.mp4')" % QM,                        # tien to la
-])
-@CAN_KHO
-def test_duong_dan_sai_bi_chan(pg, ten):  # noqa: F811
-    rc, out, err = objects_as(pg, "s1", INS % (BUCKET, ten))
-    assert rc != 0 and "row-level security" in err
-
-
-def test_kho_khac_va_bai_quiz_khong_duoc_tai(pg):  # noqa: F811
-    pg.psql("insert into storage.buckets (id, name) values ('khac', 'khac') on conflict do nothing;")
-    rc, out, err = objects_as(pg, "s1", INS % ("khac", NAME))
-    assert rc != 0
-    # bai QUIZ (CH1) khong cho tai tep len du dung duong dan
-    s = ("do $$ begin perform set_config('request.jwt.claim.sub', '%(s1)s', true); end $$;\n" + start() +
-         "set local role authenticated;\ndo $$ begin perform set_config('request.jwt.claim.sub', '%(s1)s', true); end $$;\n"
-         "insert into storage.objects (bucket_id, name, metadata) values ('challenge-media', :'aid' || '/' || (select question_order[1] from public.attempt where id = :'aid') || '/a.mp4', '{}');\n")
-    rc, out, err = pg.psql("begin; " + _sub(s) + " rollback;")
-    assert rc != 0
-
-
-def test_khong_tai_sau_han_hoac_sau_khi_nop(pg):  # noqa: F811
-    rc, out, err = objects_as(pg, "s1", "reset role;\nupdate public.attempt set deadline_at = clock_timestamp() - interval '1 second' where id = :'aid';\n"
-                              "set local role authenticated;\ndo $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$;\n" % U["s1"] + INS % (BUCKET, NAME))
-    assert rc != 0
-    rc, out, err = objects_as(pg, "s1", "reset role;\nupdate public.attempt set submitted_at = now() where id = :'aid';\n"
-                              "set local role authenticated;\ndo $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$;\n" % U["s1"] + INS % (BUCKET, NAME))
-    assert rc != 0
-
-
-def count_objs(pg, actor, extra_setup=""):  # noqa: F811
-    s = ("do $$ begin perform set_config('request.jwt.claim.sub', '%(s1)s', true); end $$;\n" + START_M +
-         "insert into storage.objects (bucket_id, name, metadata) values ('challenge-media', :'aid' || '/" + QM + "/clip.mp4', '{}');\n"
-         + extra_setup + "set local role authenticated;\n"
-         "do $$ begin perform set_config('request.jwt.claim.sub', '" + U[actor] + "', true); end $$;\n"
-         "select count(*) from storage.objects where bucket_id = 'challenge-media';\n")
-    rc, out, err = pg.psql("begin; " + _sub(s) + " rollback;")
-    assert rc == 0, err
-    return int(out.splitlines()[-1])
-
-
-@CAN_KHO
-def test_doc_tep_chu_bai_nguoi_cham_va_admin(pg):  # noqa: F811
-    cham = "insert into public.grader_assignment (attempt_id, slot, grader_user_id) values (:'aid', 1, '%(c1)s');\n"
-    assert count_objs(pg, "s1") == 1
-    assert count_objs(pg, "a1") == 1
-    assert count_objs(pg, "c1") == 0                    # staff chua duoc phan cong cham: khong doc duoc
-    assert count_objs(pg, "c1", cham) == 1              # duoc phan cong thi doc duoc
-    for a in ("s2", "s3", "p1", "a2", "o1", "s5"):
-        assert count_objs(pg, a) == 0, a
-    assert count_objs(pg, "a2", cham) == 0
-    # anon
-    rc, out, err = pg.as_actor("anon", "select count(*) from storage.objects;")
-    assert rc != 0 or out == "0"
-
-
-def test_khong_sua_khong_xoa_tep(pg):  # noqa: F811
-    for dml in ("update storage.objects set name = name || 'x'", "delete from storage.objects"):
-        s = ("do $$ begin perform set_config('request.jwt.claim.sub', '%(s1)s', true); end $$;\n" + START_M +
-             "insert into storage.objects (bucket_id, name, metadata) values ('challenge-media', :'aid' || '/" + QM + "/clip.mp4', '{}');\n"
-             "set local role authenticated;\ndo $$ begin perform set_config('request.jwt.claim.sub', '%(s1)s', true); end $$;\n"
-             "with x as (" + dml + " returning 1) select 'N=' || count(*) from x;\n")
-        rc, out, err = pg.psql("begin; " + _sub(s) + " rollback;")
-        assert rc != 0 or out.splitlines()[-1] == "N=0", dml
-
-
-@CAN_KHO
-def test_kho_rieng_tu_gioi_han_va_mime(pg):  # noqa: F811
-    rc, out, err = pg.psql("select public, file_size_limit, array_to_string(allowed_mime_types, ',') from storage.buckets where id = 'challenge-media';")
-    assert rc == 0, err
-    p, lim, mimes = out.split("|")
-    assert p == "f" and int(lim) == 31457280
-    assert "video/mp4" in mimes and "image/jpeg" in mimes and "text/html" not in mimes and "application/pdf" not in mimes
-
-
 def test_chay_lai_migration_an_toan(pg):  # noqa: F811
     import glob
     import os
-    f = [x for x in glob.glob(os.path.join(os.path.dirname(__file__), "..", "web", "supabase", "migrations", "*_w4_l3_*.sql"))][0]
+    f = [x for x in glob.glob(os.path.join(os.path.dirname(__file__), "..", "web", "neon", "migrations", "*_w4_l3_*.sql"))][0]
     rc, _, err = pg.psql(open(f, encoding="utf-8").read(), migration=True)
     assert rc == 0, err
