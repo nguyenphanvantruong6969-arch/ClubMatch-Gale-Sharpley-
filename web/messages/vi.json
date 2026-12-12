@@ -99,6 +99,10 @@
     "/parent": {
       "title": "Phụ huynh",
       "description": "Phụ huynh xem câu lạc bộ và số buổi có mặt của con trên ClubMatch."
+    },
+    "/register-school": {
+      "title": "Đăng ký trường",
+      "description": "Đăng ký trường của bạn để dùng ClubMatch xếp câu lạc bộ."
     }
   },
   "notFound": {
@@ -618,7 +622,11 @@
       "daTaoMaPhuHuynh": "Đã tạo mã cho phụ huynh.",
       "daHuyMaPhuHuynh": "Đã huỷ mã.",
       "daGoLienKet": "Đã gỡ liên kết phụ huynh.",
-      "daLienKetCon": "Đã liên kết với con. Kết quả của con hiện ở dưới đây."
+      "daLienKetCon": "Đã liên kết với con. Kết quả của con hiện ở dưới đây.",
+      "daGuiDonTruong": "Đã gửi đơn. ClubMatch sẽ xem và báo cho bạn.",
+      "daRutDonTruong": "Đã rút đơn.",
+      "daDuyetTruong": "Đã duyệt. Trường có đường dẫn {slug}.",
+      "daTuChoiTruong": "Đã từ chối đơn."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -812,7 +820,13 @@
       "ma_ph_het_han": "Mã này đã hết hạn 7 ngày. Nhờ con tạo mã mới.",
       "qua_nhieu_ma": "Em đang có {toi_da} mã chưa dùng. Huỷ bớt một mã rồi tạo mã mới.",
       "can_dong_y": "Cần đánh dấu ô đồng ý trước khi liên kết.",
-      "khong_tu_lien_ket": "Không thể dùng mã của chính mình."
+      "khong_tu_lien_ket": "Không thể dùng mã của chính mình.",
+      "slug_sai": "Đường dẫn chỉ gồm chữ thường không dấu, số và gạch nối, từ 2 đến 63 ký tự, và không trùng tên trang của ứng dụng.",
+      "slug_da_dung": "Đường dẫn {slug} đã có trường dùng. Chọn đường dẫn khác.",
+      "da_co_don_cho": "Bạn đang có một đơn chờ duyệt. Rút đơn đó nếu muốn gửi lại.",
+      "qua_nhieu_don": "Bạn đã gửi {toi_da} đơn trong 30 ngày. Hãy liên hệ ClubMatch nếu cần thêm.",
+      "don_da_xu_ly": "Đơn này đã được xử lý.",
+      "can_ly_do": "Cần ghi lý do từ chối (tối đa 500 ký tự)."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1015,7 +1029,8 @@
     "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
     "signOut": "Đăng xuất",
     "nhapMaMoi": "Nhập mã mời",
-    "laPhuHuynh": "Tôi là phụ huynh"
+    "laPhuHuynh": "Tôi là phụ huynh",
+    "dangKyTruong": "Đăng ký trường mới"
   },
   "errors": {
     "auth": {
@@ -1609,12 +1624,18 @@
       "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ.",
       "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
       "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy}).",
-      "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay."
+      "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay.",
+      "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
+      "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
+      "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn."
     },
     "xemKetQua": "Xem kết quả",
     "xemKhieuNai": "Xem đơn",
     "xemDanhSach": "Xem danh sách",
-    "xemPhuHuynh": "Xem phụ huynh đã liên kết"
+    "xemPhuHuynh": "Xem phụ huynh đã liên kết",
+    "xemDonTruong": "Xem đơn",
+    "xemDonCuaToi": "Xem đơn của tôi",
+    "vaoTruong": "Vào trang quản trị trường"
   },
   "ketQua": {
     "tieuDe": "Kết quả câu lạc bộ",
@@ -1902,6 +1923,47 @@
       "dongY": "Tôi là cha, mẹ hoặc người giám hộ của học sinh này và đồng ý để ClubMatch cho tôi xem kết quả câu lạc bộ của con.",
       "dongYChiTiet": "Với học sinh dưới 18 tuổi, đây là sự đồng ý của phụ huynh và được lưu lại. Bạn có thể thôi theo dõi bất cứ lúc nào.",
       "nut": "Liên kết"
+    }
+  },
+  "dangKyTruong": {
+    "tieuDe": "Đăng ký trường",
+    "lede": "Thầy cô gửi thông tin trường. Sau khi ClubMatch duyệt, thầy cô thành quản trị của trường, ký thoả thuận dữ liệu rồi mời giáo viên và học sinh.",
+    "trangThai": {
+      "cho": "Đang chờ duyệt",
+      "duyet": "Đã duyệt",
+      "tu_choi": "Chưa được duyệt",
+      "huy": "Đã rút"
+    },
+    "don": {
+      "tieuDe": "Đơn của bạn",
+      "guiLuc": "Gửi ngày {ngay}",
+      "choGiaiThich": "ClubMatch sẽ xác minh trường rồi báo cho bạn trong mục Thông báo.",
+      "rut": "Rút đơn",
+      "lyDo": "Lý do: {ly_do}",
+      "vaoTruong": "Vào trang quản trị trường"
+    },
+    "form": {
+      "tieuDe": "Thông tin trường",
+      "moTa": "Mỗi người một đơn chờ duyệt một lúc. Người gửi đơn sẽ là quản trị đầu tiên của trường.",
+      "ten": "Tên trường",
+      "slug": "Đường dẫn của trường (không bắt buộc)",
+      "slugHint": "Để trống thì tạo từ tên trường. Ví dụ: {vi_du}",
+      "tinh": "Tỉnh / thành phố",
+      "chucVu": "Chức vụ của bạn ở trường",
+      "soHs": "Số học sinh (ước tính)",
+      "ghiChu": "Ghi chú cho ClubMatch",
+      "ghiChuHint": "Ví dụ: trang web của trường, số điện thoại văn phòng để xác minh.",
+      "nut": "Gửi đơn"
+    },
+    "pa": {
+      "tieuDe": "Đơn đăng ký trường đang chờ",
+      "rong": "Không có đơn nào đang chờ.",
+      "nguoiNop": "Người gửi: {ten} ({email}), {chuc_vu}",
+      "chiTiet": "Khoảng {so} học sinh · gửi {ngay}",
+      "slug": "Đường dẫn của trường",
+      "duyet": "Duyệt",
+      "lyDo": "Lý do từ chối",
+      "tuChoi": "Từ chối"
     }
   }
 }

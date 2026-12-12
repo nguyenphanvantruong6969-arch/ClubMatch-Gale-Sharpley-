@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import { chuanHoaLyDo } from "@/lib/che_do/chi_doc";
 import { hrefCong, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { duyetDon, SLUG_DON, tuChoiDon } from "@/lib/truong/dang_ky";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string) : "");
 
@@ -18,4 +19,34 @@ export async function datCheDoAction(f: FormData) {
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc("dat_che_do_chi_doc", { p_bat: bat, p_ly_do: bat && lyDo ? lyDo : null });
   redirect(r.ok ? urlVoiFlash(goc, { ok: bat ? "daBatChiDoc" : "daTatChiDoc" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+const UUID_DON = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** D7: PA duyệt một đơn đăng ký trường (tạo trường, người nộp thành admin). Quyền nằm trong hàm SQL. */
+export async function duyetDonAction(f: FormData) {
+  const locale = chuoi(f, "locale").trim();
+  if (!/^[a-z]{2}$/.test(locale)) redirect("/");
+  const goc = hrefCong(locale, "/super");
+  const id = chuoi(f, "id").trim();
+  const slug = chuoi(f, "slug").trim().toLowerCase();
+  if (!UUID_DON.test(id) || (slug !== "" && !SLUG_DON.test(slug))) redirect(urlVoiFlash(goc, { loi: { code: "slug_sai", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await duyetDon(p.rest, id, slug || null);
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daDuyetTruong", params: { slug: r.data?.slug ?? "" } }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** D7: PA từ chối một đơn, kèm lý do người nộp sẽ đọc. */
+export async function tuChoiDonAction(f: FormData) {
+  const locale = chuoi(f, "locale").trim();
+  if (!/^[a-z]{2}$/.test(locale)) redirect("/");
+  const goc = hrefCong(locale, "/super");
+  const id = chuoi(f, "id").trim();
+  const lyDo = chuoi(f, "ly_do").trim();
+  if (!UUID_DON.test(id) || lyDo.length < 1 || lyDo.length > 500) redirect(urlVoiFlash(goc, { loi: { code: "can_ly_do", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await tuChoiDon(p.rest, id, lyDo);
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daTuChoiTruong" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

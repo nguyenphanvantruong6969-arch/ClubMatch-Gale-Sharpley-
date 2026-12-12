@@ -99,6 +99,10 @@
     "/parent": {
       "title": "Parents",
       "description": "Parents see their child's clubs and attendance on ClubMatch."
+    },
+    "/register-school": {
+      "title": "Register a school",
+      "description": "Register your school to use ClubMatch for club placement."
     }
   },
   "notFound": {
@@ -618,7 +622,11 @@
       "daTaoMaPhuHuynh": "Parent code created.",
       "daHuyMaPhuHuynh": "Code cancelled.",
       "daGoLienKet": "Parent link removed.",
-      "daLienKetCon": "Linked to your child. Their results are shown below."
+      "daLienKetCon": "Linked to your child. Their results are shown below.",
+      "daGuiDonTruong": "Application sent. ClubMatch will review it and let you know.",
+      "daRutDonTruong": "Application withdrawn.",
+      "daDuyetTruong": "Approved. The school's address is {slug}.",
+      "daTuChoiTruong": "Application declined."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -812,7 +820,13 @@
       "ma_ph_het_han": "This code is older than 7 days. Ask your child for a new one.",
       "qua_nhieu_ma": "You already have {toi_da} unused codes. Cancel one before making a new one.",
       "can_dong_y": "Tick the consent box before linking.",
-      "khong_tu_lien_ket": "You cannot use your own code."
+      "khong_tu_lien_ket": "You cannot use your own code.",
+      "slug_sai": "The address can only use lower case letters without accents, digits and hyphens, 2 to 63 characters, and cannot match an app page.",
+      "slug_da_dung": "The address {slug} is already taken. Choose another one.",
+      "da_co_don_cho": "You already have an application waiting. Withdraw it to send a new one.",
+      "qua_nhieu_don": "You sent {toi_da} applications in 30 days. Contact ClubMatch if you need more.",
+      "don_da_xu_ly": "This application has already been handled.",
+      "can_ly_do": "Write a reason for declining (up to 500 characters)."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1015,7 +1029,8 @@
     "signOutLede": "End your session on this device.",
     "signOut": "Sign out",
     "nhapMaMoi": "Enter an invite code",
-    "laPhuHuynh": "I am a parent"
+    "laPhuHuynh": "I am a parent",
+    "dangKyTruong": "Register a new school"
   },
   "errors": {
     "auth": {
@@ -1609,12 +1624,18 @@
       "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
       "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
       "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
-      "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now."
+      "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now.",
+      "truong_dang_ky_moi": "A new school has sent an application.",
+      "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
+      "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application."
     },
     "xemKetQua": "See results",
     "xemKhieuNai": "See reports",
     "xemDanhSach": "See lists",
-    "xemPhuHuynh": "See linked parents"
+    "xemPhuHuynh": "See linked parents",
+    "xemDonTruong": "See application",
+    "xemDonCuaToi": "See my application",
+    "vaoTruong": "Open school admin"
   },
   "ketQua": {
     "tieuDe": "Club results",
@@ -1902,6 +1923,47 @@
       "dongY": "I am the parent or guardian of this student and I agree that ClubMatch shows me their club results.",
       "dongYChiTiet": "For students under 18 this is recorded as parental consent. You can stop following at any time.",
       "nut": "Link"
+    }
+  },
+  "dangKyTruong": {
+    "tieuDe": "Register a school",
+    "lede": "Send your school's details. Once ClubMatch approves, you become the school's admin, sign the data agreement and invite teachers and students.",
+    "trangThai": {
+      "cho": "Waiting for review",
+      "duyet": "Approved",
+      "tu_choi": "Not approved",
+      "huy": "Withdrawn"
+    },
+    "don": {
+      "tieuDe": "Your applications",
+      "guiLuc": "Sent on {ngay}",
+      "choGiaiThich": "ClubMatch will check the school and tell you in Notifications.",
+      "rut": "Withdraw",
+      "lyDo": "Reason: {ly_do}",
+      "vaoTruong": "Open school admin"
+    },
+    "form": {
+      "tieuDe": "School details",
+      "moTa": "One waiting application per person at a time. The person who applies becomes the school's first admin.",
+      "ten": "School name",
+      "slug": "School address (optional)",
+      "slugHint": "Leave empty to build it from the name. Example: {vi_du}",
+      "tinh": "Province or city",
+      "chucVu": "Your role at the school",
+      "soHs": "Number of students (estimate)",
+      "ghiChu": "Note for ClubMatch",
+      "ghiChuHint": "For example the school's website or office phone so we can check.",
+      "nut": "Send application"
+    },
+    "pa": {
+      "tieuDe": "School applications waiting",
+      "rong": "No applications are waiting.",
+      "nguoiNop": "Sent by {ten} ({email}), {chuc_vu}",
+      "chiTiet": "About {so} students · sent {ngay}",
+      "slug": "School address",
+      "duyet": "Approve",
+      "lyDo": "Reason for declining",
+      "tuChoi": "Decline"
     }
   }
 }

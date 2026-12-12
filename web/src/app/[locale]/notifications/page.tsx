@@ -74,8 +74,11 @@ export default async function Page({ params, searchParams }: {
                   {toi && k === "danh_sach_san_sang" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
                     <a href={`${hrefCong(locale, `/t/${m.org_slug}/danh-sach`)}?hk=${m.payload.term_id}`} className="btn btn-secondary btn-small">{t("xemDanhSach")}</a>
                   )}
+                  {k === "truong_dang_ky_moi" && <a href={hrefCong(locale, "/super")} className="btn btn-secondary btn-small">{t("xemDonTruong")}</a>}
+                  {k === "truong_bi_tu_choi" && <Link href="/register-school" className="btn btn-secondary btn-small">{t("xemDonCuaToi")}</Link>}
+                  {toi && k === "truong_duoc_duyet" && <a href={hrefCong(locale, `/a/${m.org_slug}`)} className="btn btn-secondary btn-small">{t("vaoTruong")}</a>}
                   {toi && k === "phu_huynh_lien_ket" && <a href={hrefCong(locale, `/s/${m.org_slug}/phu-huynh`)} className="btn btn-secondary btn-small">{t("xemPhuHuynh")}</a>}
-                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
+                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "truong_duoc_duyet"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
                   {!m.read_at && (
                     <form action={daDocAction}>
                       <input type="hidden" name="locale" value={locale} />
