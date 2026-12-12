@@ -1,0 +1,86 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { Link, redirect } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/config";
+import { layPhien } from "@/lib/auth/phien";
+import { SLUG } from "@/lib/portal/dieu_huong";
+import { privateMetadata } from "@/lib/seo";
+import { docThongBao, khoaNoiDung, thamSoNoiDung } from "@/lib/thong_bao/du_lieu";
+import { daDocAction } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/notifications");
+}
+
+/** B2: hộp thông báo trong ứng dụng (biên nhận, nhắc hạn, lời nhắc của trường). Đọc trong ứng dụng thì không nhận thư nhắc. */
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string }>; searchParams: Promise<{ loi?: string }>;
+}) {
+  const { locale } = await params;
+  const sp = await searchParams;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "thongBao" });
+  const th = await getTranslations({ locale, namespace: "hocKy" });
+  const p = await layPhien();
+  if ("loi" in p) {
+    if (p.loi === "canDangNhap") return redirect({ href: "/sign-in", locale: locale as Locale });
+    return <TrangCan tieuDe={th(`${p.loi}.title`)} noiDung={th(`${p.loi}.body`)} />;
+  }
+  const r = await docThongBao(p.rest);
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={th("loi.loi_chung")} />;
+  const { chua_doc, muc } = r.data;
+  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? (th.has(`loi.${sp.loi}` as never) ? th(`loi.${sp.loi}` as never) : th("loi.loi_chung")) : null;
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <h1>{t("tieuDe")}</h1>
+        <p className="lede">{chua_doc ? t("chuaDoc", { so: chua_doc }) : t("daDocHet")}</p>
+      </div>
+      {loi && <ThongBao loai="err" tieuDe={loi} />}
+      {chua_doc > 0 && (
+        <form action={daDocAction} className="section-head">
+          <input type="hidden" name="locale" value={locale} />
+          <button type="submit" className="btn btn-secondary">{t("docHet")}</button>
+        </form>
+      )}
+      {muc.length === 0 ? (
+        <p className="muted">{t("rong")}</p>
+      ) : (
+        <ul className="notice-list">
+          {muc.map((m) => {
+            const k = khoaNoiDung(m.kind);
+            const ts = thamSoNoiDung(m);
+            const toi = m.org_slug && SLUG.test(m.org_slug) && k !== "khac";
+            return (
+              <li key={m.id} className={m.read_at ? "notice-item" : "notice-item is-unread"}>
+                <p className="notice-text">
+                  {!m.read_at && <span className="visually-hidden">{t("moi")} </span>}
+                  {t(`loai.${k}` as never, { hocKy: ts.hocKy || t("hocKyNay"), lan: ts.lan } as never)}
+                </p>
+                <p className="notice-meta muted">
+                  <time dateTime={m.created_at}>{ngay(m.created_at)}</time>
+                  {m.org_name ? <> · {m.org_name}</> : null}
+                </p>
+                <div className="notice-actions">
+                  {toi && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
+                  {!m.read_at && (
+                    <form action={daDocAction}>
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="id" value={m.id} />
+                      <button type="submit" className="btn btn-secondary btn-small">{t("danhDau")}</button>
+                    </form>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

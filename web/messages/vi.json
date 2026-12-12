@@ -91,6 +91,10 @@
     "/join": {
       "title": "Tham gia trường",
       "description": "Dùng mã mời của trường để vào ClubMatch."
+    },
+    "/notifications": {
+      "title": "Thông báo",
+      "description": "Thông báo của bạn trên ClubMatch."
     }
   },
   "notFound": {
@@ -1363,6 +1367,26 @@
       "chua": "Chưa mở",
       "nhap": "Đang làm dở",
       "da_nop": "Đã nộp"
+    }
+  },
+  "thongBao": {
+    "tieuDe": "Thông báo",
+    "chuongKhong": "Thông báo, không có thông báo mới",
+    "chuongCo": "Thông báo, {so} chưa đọc",
+    "chuaDoc": "Bạn có {so} thông báo chưa đọc.",
+    "daDocHet": "Bạn đã đọc hết thông báo.",
+    "docHet": "Đánh dấu đã đọc hết",
+    "danhDau": "Đánh dấu đã đọc",
+    "moDangKy": "Mở trang đăng ký",
+    "rong": "Chưa có thông báo nào. Khi bạn nộp phiếu hoặc sắp đến hạn đóng cổng, thông báo sẽ hiện ở đây.",
+    "moi": "Mới:",
+    "hocKyNay": "học kỳ này",
+    "loai": {
+      "bien_nhan_nop": "Đã nhận phiếu đăng ký câu lạc bộ cho {hocKy} (lần lưu {lan}). Bạn vẫn sửa được đến khi cổng đóng.",
+      "nhac_han_48h": "Còn dưới 2 ngày để nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "nhac_han_6h": "Còn dưới 6 giờ để nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "nhac_dang_ky": "Nhà trường nhắc bạn nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "khac": "Bạn có một thông báo mới."
     }
   }
 }

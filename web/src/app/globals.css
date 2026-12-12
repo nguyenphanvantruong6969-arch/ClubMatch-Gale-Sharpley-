@@ -251,6 +251,22 @@
   .class-progress li { display: grid; grid-template-columns: minmax(5rem, auto) minmax(8rem, 16rem) 1fr; gap: var(--s-sm); align-items: center; }
   .class-progress .class-name { font-weight: 600; }
   .class-progress meter { inline-size: 100%; block-size: 0.75rem; }
+  /* B2: chuông thông báo + hộp thông báo */
+  .bell-bar { border-block-end: 1px solid var(--border); padding-block: var(--s-xs); }
+  .bell-bar .wrap { display: flex; justify-content: flex-end; }
+  .bell-link { display: inline-flex; align-items: center; gap: var(--s-xs); min-block-size: var(--tap); padding-inline: var(--s-sm); color: var(--text-2); text-decoration: none; border-radius: var(--r-pill); }
+  .bell-link:hover, .bell-link:focus-visible { color: var(--text); background: var(--surface-2); }
+  .bell-link.has-unread { color: var(--text); font-weight: 600; }
+  .bell-count { min-inline-size: 1.5rem; padding-inline: 0.4rem; border-radius: var(--r-pill); background: var(--action); color: var(--on-action); font-size: 0.8rem; text-align: center; line-height: 1.5rem; }
+  .btn-small { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+  .notice-list { list-style: none; padding: 0; display: grid; gap: var(--s-sm); }
+  .notice-item { border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-sm) var(--s-md); background: var(--surface-raised); }
+  .notice-item.is-unread { border-inline-start: 4px solid var(--action); }
+  .notice-text { margin: 0; }
+  .notice-item.is-unread .notice-text { font-weight: 600; }
+  .notice-meta { margin: var(--s-xs) 0 0; font-size: 0.9rem; }
+  .notice-actions { display: flex; flex-wrap: wrap; gap: var(--s-xs); margin-block-start: var(--s-xs); }
+  .notice-actions:empty { display: none; }
   .read-only-bar { background: var(--danger-wash); color: var(--danger); border-block-end: 1px solid var(--border); padding-block: var(--s-xs); font-size: 0.95rem; }
   .check { display: flex; gap: var(--s-xs); align-items: flex-start; }
   .check input { margin-block-start: 0.3rem; inline-size: 1.1rem; block-size: 1.1rem; flex: none; }

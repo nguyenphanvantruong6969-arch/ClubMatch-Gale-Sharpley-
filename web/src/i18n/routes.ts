@@ -17,6 +17,7 @@ export const PATHNAMES = {
   "/sign-out": { vi: "/dang-xuat", en: "/sign-out" },
   "/consent": { vi: "/dong-y", en: "/consent" },
   "/join": { vi: "/tham-gia", en: "/join" },
+  "/notifications": { vi: "/thong-bao", en: "/notifications" },
   "/s/[org]": "/s/[org]",
   "/t/[org]": "/t/[org]",
   "/a/[org]": "/a/[org]",
@@ -32,4 +33,4 @@ export const NAV_PAGES = ["/how-it-works", "/demo", "/research", "/faq"] as cons
 export const FOOTER_PAGES = ["/privacy", "/terms", "/contact"] as const satisfies readonly AppPathname[];
 
 /** Routes behind sign-in: excluded from the sitemap and marked `noindex`. */
-export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/consent", "/join", "/s/[org]", "/t/[org]", "/a/[org]", "/super"] as const satisfies readonly AppPathname[];
+export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/consent", "/join", "/notifications", "/s/[org]", "/t/[org]", "/a/[org]", "/super"] as const satisfies readonly AppPathname[];

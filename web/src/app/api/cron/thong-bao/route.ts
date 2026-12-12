@@ -1,0 +1,32 @@
+import { sqlDichVu } from "@/lib/db/admin";
+import { cauHinhThu, dungBiMat, guiHangLoat, tranNgay, type ThuCanGui } from "@/lib/thong_bao/email";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+const tra = (status: number, body: object) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+/**
+ * B2: chạy theo lịch (cron của Vercel mỗi ngày + GitHub Actions mỗi giờ). Tạo nhắc hạn cho mọi học sinh chưa nộp, rồi gửi thư
+ * nhắc trong hạn mức ngày (`email_quota`). Chỉ người có `CRON_SECRET` gọi được. Thiếu khoá Brevo thì vẫn tạo nhắc trong
+ * ứng dụng và báo tên biến còn thiếu.
+ */
+export async function GET(req: Request) {
+  if (!process.env.CRON_SECRET) return tra(503, { ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: { thieu: "CRON_SECRET" } }] });
+  if (!dungBiMat(req.headers.get("authorization"), process.env.CRON_SECRET)) {
+    return tra(401, { ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] });
+  }
+  let sql;
+  try {
+    sql = sqlDichVu();
+  } catch {
+    return tra(503, { ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: {} }] });
+  }
+  const [{ quet_nhac_han: daTao }] = await sql<{ quet_nhac_han: number }>("select public.quet_nhac_han()", []);
+  const cfg = cauHinhThu(process.env);
+  if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, da_gui: 0, thieu: cfg.thieu } });
+  const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
+  const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
+  if (hong.length) await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
+  return tra(200, { ok: true, errors: [], data: { da_tao: daTao, da_gui: daGui, hong: hong.length } });
+}

@@ -7,6 +7,7 @@ const ROOT = join(process.cwd(), ".next", "static");
 const NAMES = [
   "TURNSTILE_SECRET_KEY", "BREVO_API_KEY", "BREVO_SMTP_KEY",
   "DATABASE_URL", "NEON_AUTH_COOKIE_SECRET", // C2, C3
+  "CRON_SECRET", // B2
 ];
 // C4: the browser-side Vercel Blob client ships its own (empty in the browser) lookup of this name, so only its VALUE
 // is checked here; tests/auth/boundary.test.ts keeps our own client code from naming it.

@@ -1,0 +1,33 @@
+# B2: mỗi giờ gọi route cron của web để tạo nhắc hạn và gửi thư nhắc (Vercel Hobby chỉ cho cron mỗi ngày một lần).
+# Chỉ chạy khi biến kho THONG_BAO_BAT = 1 (không tốn máy chạy nếu chưa bật). Cần secret CRON_SECRET giống biến cùng tên
+# trên Vercel; THONG_BAO_URL (biến kho) là địa chỉ trang, mặc định https://clubmatch-mauve.vercel.app.
+name: Thong bao (B2)
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thong-bao
+  cancel-in-progress: false
+
+jobs:
+  goi:
+    if: ${{ vars.THONG_BAO_BAT == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Gọi route cron
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          URL_GOC: ${{ vars.THONG_BAO_URL || 'https://clubmatch-mauve.vercel.app' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::error::Thiếu secret CRON_SECRET"; exit 1; fi
+          code=$(curl -sS -o ket_qua.json -w '%{http_code}' --max-time 90 \
+            -H "Authorization: Bearer $CRON_SECRET" "$URL_GOC/api/cron/thong-bao")
+          cat ket_qua.json; echo
+          if [ "$code" != "200" ]; then echo "::error::Route cron trả $code"; exit 1; fi

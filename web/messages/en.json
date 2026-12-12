@@ -91,6 +91,10 @@
     "/join": {
       "title": "Join a school",
       "description": "Use your school's invite code to join ClubMatch."
+    },
+    "/notifications": {
+      "title": "Notifications",
+      "description": "Your ClubMatch notifications."
     }
   },
   "notFound": {
@@ -1363,6 +1367,26 @@
       "chua": "Not started",
       "nhap": "In progress",
       "da_nop": "Submitted"
+    }
+  },
+  "thongBao": {
+    "tieuDe": "Notifications",
+    "chuongKhong": "Notifications, nothing new",
+    "chuongCo": "Notifications, {so} unread",
+    "chuaDoc": "You have {so} unread notifications.",
+    "daDocHet": "You're all caught up.",
+    "docHet": "Mark all as read",
+    "danhDau": "Mark as read",
+    "moDangKy": "Open registration",
+    "rong": "No notifications yet. When you submit your choices or the deadline gets close, you'll see it here.",
+    "moi": "New:",
+    "hocKyNay": "this term",
+    "loai": {
+      "bien_nhan_nop": "Your club choices for {hocKy} were received (save {lan}). You can still edit them until registration closes.",
+      "nhac_han_48h": "Less than 2 days left to submit your club choices for {hocKy}.",
+      "nhac_han_6h": "Less than 6 hours left to submit your club choices for {hocKy}.",
+      "nhac_dang_ky": "Your school reminds you to submit your club choices for {hocKy}.",
+      "khac": "You have a new notification."
     }
   }
 }
