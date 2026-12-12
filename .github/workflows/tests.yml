@@ -31,6 +31,36 @@ jobs:
       - run: pip install "ruff>=0.6,<1"
       - run: ruff check .
 
+  # TL1: luat trong CLAUDE.md do MAY giu, khong do agent nho doc chu. kiem_nhanh.py: bat bien 1
+  # (trung khit tung dong match_results, 3 bo x 20 seed, so voi diem re nhanh), 4, 6, i18n.
+  # kiem_changelog.py: luat 6. Truoc TL1 ca hai chi chay khi agent tu goi skill soat-ma.
+  bat-bien:
+    name: Bat bien CLAUDE.md (kiem_nhanh 20 seed + CHANGELOG)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt "ruff>=0.6,<1"
+      - name: Tim diem so sanh
+        id: co_so
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            CS=$(git merge-base HEAD "origin/${{ github.base_ref }}")
+          elif [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            CS="${{ github.event.before }}"
+            git cat-file -e "$CS^{commit}" 2>/dev/null || CS=$(git rev-parse HEAD~1)
+          else
+            CS=$(git merge-base HEAD origin/main)
+          fi
+          echo "cs=$CS" >> "$GITHUB_OUTPUT"
+      - run: python .claude/skills/soat-ma/scripts/kiem_nhanh.py --co-so ${{ steps.co_so.outputs.cs }} --so-seed 20
+      - run: python .github/kiem_changelog.py ${{ steps.co_so.outputs.cs }}
+
   # Bo test chia 6 phan chay song song (truoc: 4 phan, phan cham nhat ~26 phut) (.github/chia_test.py, chia tat dinh theo kich thuoc tep):
   # truoc day mot may chay noi tiep 51-73 phut. Moi phan ghi do phu rieng; job "do-phu" gop lai.
   test-linux:

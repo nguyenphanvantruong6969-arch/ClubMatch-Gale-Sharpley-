@@ -75,7 +75,7 @@ def _svg_diem(diem, chuan):
     không tệp hay địa chỉ ngoài."""
     cao = max(float(diem), float(chuan) if chuan is not None else 0.0, 1.0)
     rong, w = 180.0, float(diem) / cao * 180.0
-    mo_ta = "Điểm của em %s" % _so(diem) + ("; mức vào được %s" % _so(chuan) if chuan is not None else "")
+    mo_ta = "Điểm của học sinh %s" % _so(diem) + ("; mức vào được %s" % _so(chuan) if chuan is not None else "")
     kq = ['<svg class="thanh-diem" width="%d" height="16" viewBox="0 0 %d 16" '
           'role="img" aria-label="%s"><title>%s</title>' % (rong + 4, rong + 4, escape(mo_ta), escape(mo_ta)),
           '<rect x="0" y="3" width="%d" height="10" fill="#e5e7eb"/>' % rong,
@@ -95,7 +95,7 @@ def _bang_diem_thi(b):
     dong = ['<tr><td>%s</td><td>%s</td><td>%s</td><td class="thanh">%s</td></tr>' % (
         escape(str(x["ten_clb"])), escape(_so(x["diem_em"])), escape(_o_chuan(x)),
         _svg_diem(x["diem_em"], x["diem_chuan"] if x.get("diem_chuan_loai") == "diem" else None)) for x in thi]
-    return ('<h3>Điểm các CLB em đã thi</h3><table class="diem-thi"><thead><tr><th>CLB</th><th>Điểm thi</th>'
+    return ('<h3>Điểm các CLB đã thi</h3><table class="diem-thi"><thead><tr><th>CLB</th><th>Điểm thi</th>'
             '<th>Mức vào được</th><th>Em so với mức vào được (vạch đỏ)</th></tr></thead><tbody>%s</tbody></table>'
             % "".join(dong))
 
@@ -147,7 +147,7 @@ def _trang(gt, hs, so_ngay, ma_tra_cuu, tieu_de):
     if fa and gt["buoi"] and gt.get("chu_thich_huy_chuong"):
         p.append('<p class="chu-thich">%s</p>' % escape(gt["chu_thich_huy_chuong"]))
     if gt.get("buoc_tiep"):
-        p.append('<div class="tiep-theo"><b>Em nên làm gì tiếp</b><ul>%s</ul></div>' % "".join(
+        p.append('<div class="tiep-theo"><b>Nên làm gì tiếp</b><ul>%s</ul></div>' % "".join(
             "<li>%s</li>" % escape(c) for c in gt["buoc_tiep"]))
     if not gt["buoi"]:
         p.append("<p>Chưa có thông tin xếp cho em.</p>")
@@ -209,7 +209,7 @@ def _khoi_pdf(xp, gt, hs, so_ngay, ma_tra_cuu, tieu_de):
             if b.get("chu_thich"):
                 k.append(xp.dong_khoa_gia_tri("Ghi chú", b["chu_thich"]))
         if b.get("diem_da_thi"):                          # UX1B-L7: điểm mọi CLB em đã thi (bản PDF: bảng chữ, không thanh)
-            k.append(xp.tieu_de("Điểm các CLB em đã thi"))
+            k.append(xp.tieu_de("Điểm các CLB đã thi"))
             k.append(xp.bang(["CLB", "Điểm thi", "Mức vào được"], [
                 [x["ten_clb"], _so(x["diem_em"]), _o_chuan(x)] for x in b["diem_da_thi"]], [2, 1, 1]))
         if i_buoi < len(gt["buoi"]) - 1:                  # mỗi buổi liền một khối: tiêu đề buổi không nằm một mình ở đáy trang
@@ -217,9 +217,9 @@ def _khoi_pdf(xp, gt, hs, so_ngay, ma_tra_cuu, tieu_de):
     if fa and gt["buoi"] and gt.get("chu_thich_huy_chuong"):
         k.append(xp.dong_khoa_gia_tri("Ghi chú", gt["chu_thich_huy_chuong"]))
     if gt.get("buoc_tiep"):
-        k.append(xp.dong_khoa_gia_tri("Em nên làm gì tiếp", " ".join("(%d) %s" % (i, c) for i, c in enumerate(gt["buoc_tiep"], 1))))
+        k.append(xp.dong_khoa_gia_tri("Nên làm gì tiếp", " ".join("(%d) %s" % (i, c) for i, c in enumerate(gt["buoc_tiep"], 1))))
     if not gt["buoi"]:
-        k.append(xp.dong_khoa_gia_tri("Lưu ý", "Chưa có thông tin xếp cho em."))
+        k.append(xp.dong_khoa_gia_tri("Lưu ý", "Chưa có thông tin xếp."))
     k.append(xp.dong_khoa_gia_tri(
         "Khiếu nại", "Nếu thấy kết quả chưa đúng, hãy liên hệ giáo viên phụ trách" +
         (" trong %s ngày." % so_ngay if so_ngay else ".")))

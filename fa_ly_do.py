@@ -22,33 +22,33 @@ def cau_ly_do(dong: dict, ten_clb: str) -> str:
     """Câu tiếng Việt giải thích `dong` (một dòng `fa_ly_do`) cho chính học sinh đó."""
     ma = dong.get("reason")
     if dong.get("outcome") == "ACCEPTED":
-        return "Em được xếp vào %s – nguyện vọng %s của em." % (ten_clb, dong.get("rank_in_list"))
+        return "Học sinh được xếp vào %s – nguyện vọng %s." % (ten_clb, dong.get("rank_in_list"))
     if ma == "SCORE":
-        return ("%s đủ chỗ với các bạn có điểm thử thách cao hơn (điểm chuẩn %s, em %s)."
+        return ("%s đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn %s, điểm của học sinh %s)."
                 % (ten_clb, _so(dong.get("cut_score")), _so(dong.get("diem_em"))))
     if ma == "MEDAL":
         if dong.get("diem_em") is None:        # CLB không có điểm thi (xét huy chương ngay): không nói "bằng điểm"
-            return "Các bạn đặt huy chương cao hơn ở %s được xét trước." % ten_clb
-        return ("Em và các bạn bằng điểm; các bạn có huy chương cao hơn ở %s được xét trước."
+            return "Học sinh đặt huy chương cao hơn ở %s được xét trước." % ten_clb
+        return ("Học sinh bằng điểm với học sinh khác; học sinh có huy chương cao hơn ở %s được xét trước."
                 % ten_clb)
     if ma == "RESERVED":
-        return "%s dành chỗ cho các bạn đã được giữ chỗ nên em chưa vào được." % ten_clb
+        return "%s dành chỗ cho học sinh đã được giữ chỗ nên học sinh chưa vào được." % ten_clb
     if ma == "LOTTERY":
-        cau = ("Em bằng %s bạn khác ở mọi tiêu chí, tranh %s chỗ cuối; số bốc thăm của em chưa trúng."
+        cau = ("Học sinh bằng %s học sinh khác ở mọi tiêu chí, tranh %s chỗ cuối; số bốc thăm chưa trúng."
                % (dong.get("n_hoa"), dong.get("k_cho")))
         if dong.get("waitlist_pos"):
-            cau += " Em đứng thứ %s danh sách chờ." % dong["waitlist_pos"]
+            cau += " Đứng thứ %s danh sách chờ." % dong["waitlist_pos"]
         return cau
     if ma == "BELOW_PASS":
-        return "Em chưa đạt mốc %s điểm của %s." % (_so(dong.get("cut_score")), ten_clb)
+        return "Học sinh chưa đạt mốc %s điểm của %s." % (_so(dong.get("cut_score")), ten_clb)
     if ma == "NOT_ATTEMPTED":
-        return "Em chưa làm bài thử thách của %s nên chưa được xét ở CLB này." % ten_clb
+        return "Học sinh chưa làm bài thử thách của %s nên chưa được xét ở CLB này." % ten_clb
     if ma == "CLUB_CLOSED":
         return "%s không đủ thành viên tối thiểu nên tạm không mở kỳ này." % ten_clb
     if ma == "KHONG_DANG_KY":
-        return "Em chưa đăng ký CLB nào ở buổi này nên được xếp vào %s (CLB Tự do)." % ten_clb
+        return "Chưa đăng ký CLB nào ở buổi này nên được xếp vào %s (CLB Tự do)." % ten_clb
     if ma == "HET_NGUYEN_VONG":
-        return ("Các CLB em đã chọn ở buổi này đều đủ chỗ nên em được xếp vào %s (CLB Tự do)."
+        return ("Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào %s (CLB Tự do)."
                 % ten_clb)
     return ""
 
@@ -108,30 +108,30 @@ def cau_ly_do_rbda(dong: dict, ten_clb: str, giong: str = GIONG_HOC_SINH) -> str
         return _cau_rbda_giao_vien(ma, dong.get("rank_in_list"), dong.get("cut_score"), dong.get("diem_em"), ten_clb)
     if ma == "ACCEPTED":
         hang = dong.get("rank_in_list")
-        return ("Em được xếp vào %s – nguyện vọng %s của em." % (ten_clb, hang) if hang
-                else "Em được xếp vào %s." % ten_clb)
+        return ("Học sinh được xếp vào %s – nguyện vọng %s." % (ten_clb, hang) if hang
+                else "Học sinh được xếp vào %s." % ten_clb)
     if ma == "HIGHER_CHOICE_ACCEPTED":
-        return "Em đã được xếp vào một CLB em xếp cao hơn nên %s không cần xét." % ten_clb
+        return "Học sinh đã được xếp vào một CLB xếp cao hơn nên %s không cần xét." % ten_clb
     if ma == "FULL_SCORE":
-        cau = "%s đã đủ chỗ với các bạn có điểm thử thách cao hơn" % ten_clb
+        cau = "%s đã đủ chỗ với học sinh có điểm thử thách cao hơn" % ten_clb
         if dong.get("cut_score") is not None and dong.get("diem_em") is not None:
-            cau += " (điểm chuẩn %s, em %s)" % (_so(dong["cut_score"]), _so(dong["diem_em"]))
+            cau += " (điểm chuẩn %s, điểm của học sinh %s)" % (_so(dong["cut_score"]), _so(dong["diem_em"]))
         return cau + "."
     if ma == "FULL_LOTTERY":
-        return ("%s đã đủ chỗ; em bằng các bạn ở mọi tiêu chí nên chỗ cuối được quyết định bằng bốc thăm, "
-                "và số bốc thăm của em chưa trúng." % ten_clb)
+        return ("%s đã đủ chỗ; học sinh bằng các học sinh khác ở mọi tiêu chí nên chỗ cuối được quyết định bằng bốc thăm, "
+                "và số bốc thăm chưa trúng." % ten_clb)
     if ma == "FULL_GROUP":
-        return "%s đã đủ chỗ; các bạn thuộc nhóm ưu tiên cao hơn được xét trước." % ten_clb
+        return "%s đã đủ chỗ; học sinh thuộc nhóm ưu tiên cao hơn được xét trước." % ten_clb
     if ma == "FULL_WHARTON":
-        return ("%s đã đủ chỗ; em bằng các bạn ở các tiêu chí trước, và các bạn có điểm quyết tâm "
+        return ("%s đã đủ chỗ; học sinh bằng các học sinh khác ở các tiêu chí trước, và học sinh có điểm quyết tâm "
                 "cao hơn được xét trước." % ten_clb)
     if ma == "RESERVED":
-        return "%s dành một số chỗ cho nhóm được giữ chỗ nên em chưa vào được." % ten_clb
+        return "%s dành một số chỗ cho nhóm được giữ chỗ nên học sinh chưa vào được." % ten_clb
     if ma == "NOT_TESTED":
-        return ("%s có thử thách đầu vào; em chưa có điểm nên được xét sau các bạn đã có điểm, "
+        return ("%s có thử thách đầu vào; học sinh chưa có điểm nên được xét sau học sinh đã có điểm, "
                 "và CLB đã đủ chỗ." % ten_clb)
     if ma == "NO_CHOICES":
-        return "Em chưa đăng ký nguyện vọng nào ở buổi này nên chưa được xếp CLB."
+        return "Học sinh chưa đăng ký nguyện vọng nào ở buổi này nên chưa được xếp CLB."
     if ma == "UNASSIGNED":
-        return "Em chưa có chỗ ở buổi này: các CLB em chọn đều đã đủ chỗ."
+        return "Học sinh chưa có chỗ ở buổi này: các CLB đã chọn đều đã đủ chỗ."
     return ""

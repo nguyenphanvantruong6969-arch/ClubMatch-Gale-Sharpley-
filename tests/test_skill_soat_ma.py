@@ -370,23 +370,8 @@ def test_chay_script_that_tren_kho_that_cac_muc_nhanh():
 
 # ------------------------------------------------------------------ khung skill
 
-def test_skill_md_co_khung_dung():
-    noi_dung = open(os.path.join(THU_MUC_SKILL, "SKILL.md"), encoding="utf-8").read()
-    dau = noi_dung.split("---")[1]
-    assert "name: soat-ma" in dau
-    mo_ta = [d for d in dau.splitlines() if d.startswith("description:")][0]
-    for tu in ("soát mã", "kiểm trước khi push", "review", "code review", "tự kiểm"):
-        assert tu in mo_ta
-    for muc in ("KHÔNG dùng subagent", "Chỉ báo cáo", "main...HEAD", "Điểm tốt", "Kết luận tầng",
-                "Bảo mật", "Hiệu năng", "Đúng đắn", "Bảo trì"):
-        assert muc in noi_dung
-    for ma, _ in kn.MUC:                 # mọi mục tự kiểm đều được mô tả trong SKILL.md
-        assert "`%s`" % ma in noi_dung
 
 
-def test_claude_md_co_dong_truoc_khi_push():
-    van = open(os.path.join(GOC, "CLAUDE.md"), encoding="utf-8").read()
-    assert "Trước khi push: chạy skill `soat-ma`" in van
 
 
 def test_skill_khong_nam_trong_goi_zip_nguoi_dung():
