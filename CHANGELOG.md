@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — C1-FIX1 (web): vai máy chủ luôn vào được service_role; policy gọi app.uid() một lần mỗi câu lệnh
+
+- Migration mới `web/neon/migrations/20261212140000_c1_fix1_quyen_va_policy.sql` (không sửa tệp C1 vì đã chạy trên nhánh chính Neon). Idempotent.
+- Quyền vai máy chủ (mức vừa): ở C1, lệnh cấp `service_role` cho vai chạy migration nằm trong khối "if not exists", nên chỉ chạy khi vai được tạo lần đầu. Nhánh Neon có sẵn `service_role` thì vai của `DATABASE_URL` không `set local role service_role` được, làm hỏng cửa máy chủ C3 (`lib/db/admin.ts`) và sổ cái tệp Blob C4. Nay lệnh cấp chạy mọi lần.
+- Tốc độ policy (mức thấp): mọi policy trong `public` gọi `app.uid()` trực tiếp được viết lại thành `(select app.uid())`, để Postgres gọi hàm một lần mỗi câu lệnh thay vì từng dòng. Kết quả RLS không đổi.
+- Kiểm trên nhánh chính Neon (chỉ đọc): `DATABASE_URL` đăng nhập bằng `neondb_owner` (vai mật khẩu duy nhất ngoài `authenticator` của Data API); vai này đang `set local role service_role` được và đọc được `media_object`. Lỗi chỉ xảy ra ở nhánh mới hoặc khi chạy lại.
+- Tests: `tests/test_c1_fix1.py` (4 ca: thành viên `service_role` sau mọi migration; `service_role` có sẵn thì C1 bỏ qua còn C1-FIX1 cấp lại; chạy lại không đổi gì; không policy nào còn gọi `app.uid()` trực tiếp). `test_c1_neon.py::test_dem_cho_doi` không đếm tệp C1-FIX1. Ma trận RLS W2–W4 trên Postgres 16 (nền Neon) đạt.
+
 ## 2026-12-12 — C8 (web): gỡ hẳn Supabase; dự án chỉ chạy trên Neon (Data API + Neon Auth), Vercel Blob, Brevo, PostHog
 
 - Gỡ gói `@supabase/ssr` và `@supabase/supabase-js` (`package.json`, `package-lock.json`). `@supabase/auth-js` còn trong khoá vì là gói con của `@neon/auth`, mã của ta không nhập.
