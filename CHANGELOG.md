@@ -8,6 +8,19 @@
 - Điểm nhìn: sổ trống thì ô thả tệp to hơn, nền vàng nhạt, thanh «Việc tiếp theo» lùi về màu giấy; cổng đăng ký: thẻ vai trò đang mở có viền vàng (`dk-cua-mo`), nút «+ Thêm» đậm hơn.
 - Tests: `tests/test_giao_dien_ux7.py` (mới, 6); cập nhật chữ trong 10 tệp `test_giao_dien_*`/`test_dk4_*` và `tests/test_ws_nhan.py` (`SUA_CO_Y` cho `danger_zone_desc`). Không đổi backend, thuật toán, schema, CSV.
 
+## 2026-12-09 — TL1-B: cắt văn bản agent theo ablation đăng ký trước (ngoài sổ 33 mục; Truong yêu cầu)
+
+- Ablation 18 phiên (2 tác vụ × 3 điều kiện × 3 bản sao), kết quả và luật: `docs/ke_hoach/TL1_ABLATION_DANG_KY.md`; probe, bảng điểm: `docs/ke_hoach/tl1_probe/`. Số liệu mô phỏng.
+- `CLAUDE.md` 6,9 KB → 3,1 KB (bản B + khối quy trình nhiều phiên). Bỏ: Read order (~210 KB), bản đồ mã, phần chữ đã có máy giữ.
+- Xoá: `docs/ke_hoach/CLAUDE_CHI_TIET.md` (không phiên nào mở), `.claude/skills/soat-ma/SKILL.md` (phần máy đã vào CI `bat-bien`; `kiem_nhanh.py` giữ nguyên), `LATEST_INSTRUCTION.md`, `INSTRUCTION_FILL_GAPS.md`, `START_HERE.md` (cũ, tự xưng "mới nhất").
+- Tests: bỏ test chỉ canh văn bản đã xoá (`test_a13_12_tai_lieu`: 4 test bản đồ mã; `test_skill_soat_ma`: khung SKILL.md, dòng CLAUDE.md). `pyproject.toml`: bỏ qua F401 cho probe công bố nguyên văn.
+
+## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
+
+- `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
+- CI `bat-bien`: `kiem_nhanh.py --so-seed 20` so với điểm rẽ nhánh (bất biến 1, 4, 6, i18n) + `.github/kiem_changelog.py` (luật 6). Trước đây chỉ chạy khi agent tự nhớ gọi skill `soat-ma`.
+- Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); thêm BB2 hành vi (đảo thứ tự nguyện vọng không được đổi `base_rank` với mọi tuỳ chọn của `run_rbda`; tham số mới phải khai vào `THAM_SO_MAU`) — sinh ra từ lỗi lặp lại ở ablation TL1; sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
+
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
 - CI run 46114453369 đỏ ở `tests/test_a13_13_kiem_nhan.py::test_F1_script_do_tat_wharton_ro_rang` (Windows 7/9 và Linux 3/6, 1 test, 711+839 test còn lại xanh): `bo_demo_hackathon/tao_bo_demo.py`, `tao_excel_dang_ky.py` dựa vào mặc định.

@@ -45,8 +45,8 @@ Theo `docs/nhat_ky_ai/NHAT_KY_AI_DE_DOC.md`, mục 2:
   (`docs/ke_hoach/FA_DAA_VISION.md`), duyệt từng kế hoạch, chọn phương án ở các điểm cần quyết định, cho phép hoặc từ chối
   ngoại lệ với quy tắc, quyết định gộp mã vào bản chính. Những quyết định cụ thể kèm ngày nằm ở mục 4 của
   `docs/nhat_ky_ai/NHAT_KY_AI_DE_DOC.md` và mục 1 của `docs/nhat_ky_ai/NHAT_KY_AI.md`.
-- **Việc kiểm tra:** bộ test tự động chạy trên dữ liệu mô phỏng (số ca ghi ở `docs/ke_hoach/CLAUDE_CHI_TIET.md`, dòng
-  `tests/`), kiểm "trùng khít" nói ở mục 1, và các biên bản soát mã trong `docs/ke_hoach/`.
+- **Việc kiểm tra:** bộ test tự động chạy trên dữ liệu mô phỏng (các tệp trong `tests/`, chạy tự động ở mỗi lần đưa mã lên qua
+  `.github/workflows/tests.yml`), kiểm "trùng khít" nói ở mục 1, và các biên bản soát mã trong `docs/ke_hoach/`.
 
 ## 3. Quy ước đang áp dụng với AI trong kho mã
 
