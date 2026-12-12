@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — C1 (web): migration chạy thật trên Neon (`app.uid()`, `neon_auth."user"`, vai `anonymous`), kiểm trên Neon thật
+
+- Migration mới chạy ĐẦU TIÊN `web/supabase/migrations/20261210110000_c1_nen_xac_thuc.sql`: kiểm có `auth.uid()` và vai `authenticated`/`anonymous` (chưa bật Data API thì dừng với lời nhắc rõ); tạo `service_role` (`BYPASSRLS`, không đăng nhập) và cấp cho vai chạy migration để `set role` được; schema `app` và `app.uid()` là `SECURITY DEFINER` (trên Neon thật, vai API KHÔNG có quyền dùng schema `auth` và chủ cơ sở dữ liệu không cấp được, nên RLS phải gọi qua hàm này); quyền mặc định cho `service_role`. Thay `web/neon/00_nen_neon.sql` (đã xoá).
+- 9 migration W2–W4 đổi tại chỗ: `auth.uid()` thành `app.uid()` (66 chỗ), `auth.users` thành `neon_auth."user"` (14 khoá ngoại), `anon` thành `anonymous` (29 chỗ). Chưa có dữ liệu thật nên sửa tại chỗ an toàn.
+- `scripts/neon/chuyen_doi.py`: thêm chiều ngược `sang_supabase` (và `--supabase`) để ma trận RLS vẫn chạy được trên nền Supabase để so sánh cho tới C8. `stub_neon.sql` giống Neon thật hơn: có `auth.uid()`, vai API không có quyền schema `auth`.
+- Neon thật (nhánh thử `c1-chay-sach`, Postgres 18, Singapore): migration nền + W2 chạy sạch; người đăng nhập chỉ thấy hồ sơ của mình, không sửa được hồ sơ người khác, không gọi thẳng `auth.uid()` được; khách không đọc được bảng; `service_role` thấy hết; xoá người dùng Neon Auth thì xoá dây chuyền hồ sơ. Bốn điều mở ở C0 đều đạt.
+- Tests: `tests/test_c1_neon.py` (9 ca), `tests/test_c0_neon.py` còn 2 ca bộ đổi; ma trận RLS mặc định nay là kiểu Neon (996 đạt, 30 bỏ qua là kho tệp, mục C4), kiểu Supabase 1030 đạt; CI job `rls` chạy kiểu Neon trước, Supabase sau.
+
 ## 2026-12-12 — C0 (web): thử nền Neon cho phương án C (không đổi migration, không đụng kiosk)
 
 - Mục/tệp: `scripts/neon/chuyen_doi.py` (đổi SQL Supabase sang Neon: `auth.uid()` thành `app.uid()`, `auth.users` thành `neon_auth."user"`, vai `anon` thành `anonymous`), `web/neon/tests/stub_neon.sql` (giả lập Neon, chỉ cho test), `web/neon/00_nen_neon.sql` (nền của ứng dụng trên Neon: `app.uid()`, `service_role`), `tests/test_w2_rls.py` (biến `W2_DB_KIEU=neon`), `tests/test_w4_l3.py` (30 ca kho tệp bỏ qua ở kiểu Neon, thêm 1 ca đóng cửa), `.github/workflows/web.yml` (bước Neon trong job `rls`), `docs/ke_hoach/web/C0_KET_QUA_THU_NEON.md`.

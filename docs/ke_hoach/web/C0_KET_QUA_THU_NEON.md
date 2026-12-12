@@ -17,7 +17,7 @@
 | vai `anon` | vai `anonymous` | 29 (gồm chú thích) |
 
 - `web/neon/tests/stub_neon.sql`: giả lập phần Neon có sẵn (vai `authenticated`/`anonymous`, `auth.user_id()` trả chữ, `neon_auth."user"`). Chỉ cho test.
-- `web/neon/00_nen_neon.sql`: phần CỦA ỨNG DỤNG, sẽ chạy thật trên Neon: `app.uid()` là chỗ DUY NHẤT gọi nhà cung cấp xác thực (đổi nhà sau này chỉ sửa một hàm, giữ khả năng chuyển nhà khi thương mại hoá); vai `service_role` cho máy chủ cùng quyền mặc định mà Supabase vốn cấp sẵn.
+- `web/neon/00_nen_neon.sql` (C1 chuyển thành migration `20261210110000_c1_nen_xac_thuc.sql`): phần CỦA ỨNG DỤNG, sẽ chạy thật trên Neon: `app.uid()` là chỗ DUY NHẤT gọi nhà cung cấp xác thực (đổi nhà sau này chỉ sửa một hàm, giữ khả năng chuyển nhà khi thương mại hoá); vai `service_role` cho máy chủ cùng quyền mặc định mà Supabase vốn cấp sẵn.
 - Test: `W2_DB_KIEU=neon` cho `tests/test_w2_rls.py` (mọi đoạn SQL của migration và test đi qua bộ đổi); `tests/test_c0_neon.py` (bộ đổi, 4 ca); CI job `rls` chạy thêm bước Neon.
 
 ## 3. Việc còn lại đã biết (đúng như kế hoạch C1–C8)
@@ -30,3 +30,13 @@
 2. `auth.user_id()` trả về kiểu gì, và có tạo được hàm trong schema `app` không.
 3. Khoá ngoại tới `neon_auth."user"(id)` có được phép không (14 chỗ dựa vào nó; nếu không, giữ bảng `profile` làm gốc).
 4. Tạo được vai `service_role` có `BYPASSRLS` không; nếu không, máy chủ dùng vai chủ sở hữu của Neon.
+
+## 5. Kết quả trên Neon thật (12/12/2026, làm trong C1)
+Dự án `shiny-haze-16071879`, Postgres 18, gói miễn phí. Kiểm trên nhánh thử, không đụng nhánh chính.
+1. **Vùng:** `aws-ap-southeast-1` (Singapore). Đạt.
+2. **Kiểu id:** bật Data API (Neon Auth) thì có `pg_session_jwt`: `auth.user_id()` trả `text`, `auth.uid()` trả `uuid`. Tạo được schema `app`. **Điều bất ngờ:** schema `auth` thuộc `cloud_admin`; vai `authenticated`/`anonymous` KHÔNG có quyền dùng schema này và `neondb_owner` không cấp được (lệnh `grant` không báo lỗi nhưng không có tác dụng). Cách làm: `app.uid()` là `SECURITY DEFINER` do vai chạy migration sở hữu. Đã kiểm: chạy được với vai `authenticated`.
+3. **Khoá ngoại tới `neon_auth."user"(id)`:** `id` kiểu `uuid`, chủ cơ sở dữ liệu có quyền `REFERENCES`. 14 khoá ngoại tạo được; xoá người dùng thì xoá dây chuyền. Đạt.
+4. **`service_role` có `BYPASSRLS`:** tạo được (chủ có `bypassrls`). Trên Postgres 16 trở lên cần `grant service_role to <vai chạy migration> with set true, inherit false` thì mới `set role` được. Đạt.
+- Bật Data API phải chọn KHÔNG cấp quyền mặc định: migration tự cấp từng quyền.
+- Một lần duy nhất ngay sau khi bật Data API, `app.uid()` trả rỗng; chạy lại thì đúng và không tái hiện được. Nếu có xảy ra thì người dùng thấy ít hơn chứ không thấy nhiều hơn.
+

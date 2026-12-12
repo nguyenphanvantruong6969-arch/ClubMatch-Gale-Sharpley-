@@ -67,9 +67,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements-dev.txt
-      - name: Ma tran RLS W2 + W3 + W4 (stub Supabase + migrations)
-        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py
-      - name: C0 cung ma tran tren nen kieu Neon (stub Neon + migration da doi)
+      - name: Ma tran RLS W2 + W3 + W4 tren nen kieu Neon (C1, cum moi nen service_role do migration tao)
         env:
           W2_DB_KIEU: neon
-        run: python -m pytest -q -p no:cacheprovider tests/test_c0_neon.py tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py
+        run: python -m pytest -q -p no:cacheprovider tests/test_c0_neon.py tests/test_c1_neon.py tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py
+      - name: Cung ma tran tren stub Supabase (so sanh, bo o C8)
+        env:
+          W2_DB_KIEU: supabase
+        run: python -m pytest -q -p no:cacheprovider tests/test_w2_rls.py tests/test_w3_rls.py tests/test_w3_l4.py tests/test_w4_rls.py tests/test_w4_l3.py tests/test_w4_l4.py tests/test_w4_diem_so_nhap.py

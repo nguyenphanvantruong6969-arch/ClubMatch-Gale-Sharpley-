@@ -3,7 +3,7 @@
 -- Nguon: docs/ke_hoach/web/KIEN_TRUC_WEB.md muc 5, FA_DAA_VISION.md muc 3, 4.1-4.3, 6.1.
 --
 -- Nguyen tac (nhu W2): RLS la ranh gioi bao mat; moi bang BAT RLS, mac dinh TU CHOI; moi policy "to authenticated";
--- ham ho tro SECURITY DEFINER, search_path = '', chi nhin auth.uid(), chi tra boolean/phase cho nguoi co quyen doc.
+-- ham ho tro SECURITY DEFINER, search_path = '', chi nhin app.uid(), chi tra boolean/phase cho nguoi co quyen doc.
 --
 -- Bai hoc tu W2 (tan cong xuyen truong) ap dung o day:
 --   * Khoa ngoai ghep (day_id, term_id), (club_id, term_id, day_id), (registration_id, term_id) ... de CSDL tu ep
@@ -67,7 +67,7 @@ create table if not exists public.club (
   max_groups    integer check (max_groups is null or max_groups > 0),   -- FREE: so nhom toi da; null = khong gioi han
   approved      boolean not null default false,
   setup_answers jsonb not null default '{}'::jsonb,
-  created_by    uuid references auth.users (id) on delete set null,
+  created_by    uuid references neon_auth."user" (id) on delete set null,
   created_at    timestamptz not null default now(),
   check ((type = 'FREE' and capacity is null) or (type <> 'FREE' and capacity is not null and capacity > 0)),
   check (type = 'FREE' or max_groups is null),
@@ -78,7 +78,7 @@ create index if not exists club_term_idx on public.club (term_id);
 
 create table if not exists public.club_staff (
   club_id uuid not null references public.club (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
+  user_id uuid not null references neon_auth."user" (id) on delete cascade,
   primary key (club_id, user_id)
 );
 create index if not exists club_staff_user_idx on public.club_staff (user_id);
@@ -179,7 +179,7 @@ as $$
               select 1 from public.guardian_link g
               join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
                                         and sm.role = 'student' and sm.status = 'active'
-              where g.parent_user_id = auth.uid() and g.org_id = x.org_id and g.verified_at is not null))))
+              where g.parent_user_id = app.uid() and g.org_id = x.org_id and g.verified_at is not null))))
   )
 $$;
 
@@ -206,7 +206,7 @@ as $$
     select 1 from public.club_staff s
     join public.club cl on cl.id = s.club_id
     join public.term x on x.id = cl.term_id
-    where s.club_id = c and s.user_id = auth.uid() and public.has_role(x.org_id, array['club_staff']))
+    where s.club_id = c and s.user_id = app.uid() and public.has_role(x.org_id, array['club_staff']))
 $$;
 
 -- `u` co the duoc gan lam staff cua CLB `c` (club_staff active cua dung org)?
@@ -225,7 +225,7 @@ create or replace function public.my_student_membership(mid uuid) returns boolea
 language sql stable security definer set search_path = ''
 as $$
   select exists (select 1 from public.membership m
-                 where m.id = mid and m.user_id = auth.uid() and m.role = 'student' and m.status = 'active')
+                 where m.id = mid and m.user_id = app.uid() and m.role = 'student' and m.status = 'active')
 $$;
 
 -- ... va thuoc dung org cua hoc ky `t`.
@@ -233,7 +233,7 @@ create or replace function public.own_student_membership(t uuid, mid uuid) retur
 language sql stable security definer set search_path = ''
 as $$
   select exists (select 1 from public.membership m join public.term x on x.org_id = m.org_id
-                 where x.id = t and m.id = mid and m.user_id = auth.uid()
+                 where x.id = t and m.id = mid and m.user_id = app.uid()
                    and m.role = 'student' and m.status = 'active')
 $$;
 
@@ -251,7 +251,7 @@ as $$
     select 1 from public.membership sm
     join public.guardian_link g on g.student_user_id = sm.user_id and g.org_id = sm.org_id
     where sm.id = mid and sm.role = 'student' and sm.status = 'active'
-      and g.parent_user_id = auth.uid() and g.verified_at is not null)
+      and g.parent_user_id = app.uid() and g.verified_at is not null)
 $$;
 
 create or replace function public.reg_guardian(reg uuid) returns boolean
@@ -390,7 +390,7 @@ begin
 
   update public.term set phase = p_to, phase_changed_at = now() where id = t.id;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (t.org_id, auth.uid(), 'chuyen_giai_doan', 'term', t.id,
+  values (t.org_id, app.uid(), 'chuyen_giai_doan', 'term', t.id,
           jsonb_build_object('phase', t.phase), jsonb_build_object('phase', p_to));
   return jsonb_build_object('ok', true, 'data', jsonb_build_object('phase', p_to, 'warnings', '[]'::jsonb), 'errors', '[]'::jsonb);
 end $$;
@@ -401,7 +401,7 @@ create or replace function public.guard_term_insert() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') then
+  if current_user in ('anonymous', 'authenticated') then
     if new.phase <> 'SETUP' or new.allocation_done_at is not null then
       raise exception 'term: a new term starts at SETUP' using errcode = '42501';
     end if;
@@ -418,7 +418,7 @@ create or replace function public.guard_term_update() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') then
+  if current_user in ('anonymous', 'authenticated') then
     if new.phase is distinct from old.phase or new.phase_changed_at is distinct from old.phase_changed_at then
       raise exception 'term: phase changes only through chuyen_giai_doan()' using errcode = '42501';
     end if;
@@ -440,7 +440,7 @@ language plpgsql set search_path = ''
 as $$
 declare k text;
 begin
-  if current_user in ('anon', 'authenticated') then
+  if current_user in ('anonymous', 'authenticated') then
     foreach k in array tg_argv loop
       if to_jsonb(new) -> k is distinct from to_jsonb(old) -> k then
         raise exception '%: column % is immutable', tg_table_name, k using errcode = '42501';
@@ -456,7 +456,7 @@ create or replace function public.guard_club() returns trigger
 language plpgsql set search_path = ''
 as $$
 declare
-  api   boolean := current_user in ('anon', 'authenticated');
+  api   boolean := current_user in ('anonymous', 'authenticated');
   adm   boolean;
   ph    text;
   rk    integer;
@@ -550,7 +550,7 @@ begin
     select x.org_id into v_org from public.term x where x.id = (r ->> 'term_id')::uuid;
   end if;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (v_org, auth.uid(), lower(tg_op), tg_table_name, nullif(r ->> 'id', '')::uuid, r_old, r_new);
+  values (v_org, app.uid(), lower(tg_op), tg_table_name, nullif(r ->> 'id', '')::uuid, r_old, r_new);
   return null;
 end $$;
 
@@ -612,7 +612,7 @@ create or replace view public.club_demand as
 
 revoke all on public.term, public.session_day, public.club, public.club_staff, public.reserve_group,
   public.reserve_member, public.registration, public.preference, public.medal, public.club_demand
-  from anon, authenticated;
+  from anonymous, authenticated;
 
 grant select on public.term, public.session_day, public.club, public.club_staff, public.reserve_group,
   public.reserve_member, public.registration, public.preference, public.medal, public.club_demand to authenticated;
@@ -643,7 +643,7 @@ revoke all on function
   public.reserve_member_ok(uuid, uuid), public.club_demand_visible(uuid), public.chuyen_giai_doan(uuid, text),
   public.guard_term_insert(), public.guard_term_update(), public.guard_immutable_keys(), public.guard_club(),
   public.touch_registration(), public.audit_w3_change()
-  from public, anon, authenticated;
+  from public, anonymous, authenticated;
 grant execute on function
   public.phase_rank(text), public.term_admin(uuid), public.term_has_role(uuid, text[]), public.term_readable(uuid),
   public.term_phase(uuid), public.club_has_role(uuid, text[]), public.is_club_staff(uuid), public.can_be_staff(uuid, uuid),
@@ -700,7 +700,7 @@ create policy club_select on public.club for select to authenticated
 drop policy if exists club_insert on public.club;
 create policy club_insert on public.club for insert to authenticated
   with check (public.term_admin(term_id) and public.term_phase(term_id) in ('SETUP', 'PRECHECK')
-              and created_by = auth.uid());
+              and created_by = app.uid());
 drop policy if exists club_update on public.club;
 create policy club_update on public.club for update to authenticated
   using (public.term_admin(term_id) or public.is_club_staff(id))
@@ -712,7 +712,7 @@ create policy club_delete on public.club for delete to authenticated
 -- club_staff
 drop policy if exists club_staff_select on public.club_staff;
 create policy club_staff_select on public.club_staff for select to authenticated
-  using (user_id = auth.uid() or public.club_has_role(club_id, array['school_admin']));
+  using (user_id = app.uid() or public.club_has_role(club_id, array['school_admin']));
 drop policy if exists club_staff_insert on public.club_staff;
 create policy club_staff_insert on public.club_staff for insert to authenticated
   with check (public.club_has_role(club_id, array['school_admin']) and public.can_be_staff(club_id, user_id));

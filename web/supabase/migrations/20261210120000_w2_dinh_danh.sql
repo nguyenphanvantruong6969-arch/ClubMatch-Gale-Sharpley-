@@ -3,8 +3,8 @@
 --
 -- Nguyen tac:
 --   * RLS la ranh gioi bao mat; moi bang BAT RLS, mac dinh TU CHOI (khong co policy = khong ai qua API).
---   * Moi policy deu "to authenticated": anon khong doc/ghi duoc gi.
---   * Ham ho tro SECURITY DEFINER, SET search_path = '', chi nhin auth.uid() (khong nhan uid tu ngoai)
+--   * Moi policy deu "to authenticated": anonymous khong doc/ghi duoc gi.
+--   * Ham ho tro SECURITY DEFINER, SET search_path = '', chi nhin app.uid() (khong nhan uid tu ngoai)
 --     de khong thanh "oracle" khi bi goi qua RPC.
 --   * Tham gia truong / doi ma / tao truong di qua ham SECURITY DEFINER hoac service role o L3,
 --     KHONG co duong ghi truc tiep cho nguoi dung thuong.
@@ -31,7 +31,7 @@
 -- ------------------------------------------------------------------ bang
 
 create table if not exists public.profile (
-  user_id    uuid primary key references auth.users (id) on delete cascade,
+  user_id    uuid primary key references neon_auth."user" (id) on delete cascade,
   full_name  text not null default '' check (char_length(full_name) <= 200),
   dob_year   smallint check (dob_year between 1900 and 2100),
   locale     text not null default 'vi' check (locale in ('vi', 'en')),
@@ -53,7 +53,7 @@ create table if not exists public.organization (
 create table if not exists public.membership (
   id           uuid primary key default gen_random_uuid(),
   org_id       uuid not null references public.organization (id) on delete cascade,
-  user_id      uuid not null references auth.users (id) on delete cascade,
+  user_id      uuid not null references neon_auth."user" (id) on delete cascade,
   role         text not null check (role in ('school_admin', 'club_staff', 'homeroom', 'student', 'parent')),
   status       text not null default 'pending' check (status in ('invited', 'pending', 'active', 'left')),
   student_code text check (student_code is null or char_length(student_code) <= 64),
@@ -69,8 +69,8 @@ create unique index if not exists membership_student_code_uq
 create index if not exists membership_user_idx on public.membership (user_id);
 
 create table if not exists public.guardian_link (
-  parent_user_id  uuid not null references auth.users (id) on delete cascade,
-  student_user_id uuid not null references auth.users (id) on delete cascade,
+  parent_user_id  uuid not null references neon_auth."user" (id) on delete cascade,
+  student_user_id uuid not null references neon_auth."user" (id) on delete cascade,
   org_id          uuid not null references public.organization (id) on delete cascade,
   verified_at     timestamptz,           -- null = dang cho truong hoac hoc sinh xac nhan
   created_at      timestamptz not null default now(),
@@ -89,15 +89,15 @@ create table if not exists public.invite (
   max_uses   integer not null default 1 check (max_uses between 1 and 100000),
   used       integer not null default 0 check (used >= 0 and used <= max_uses),
   expires_at timestamptz,
-  created_by uuid references auth.users (id) on delete set null,
+  created_by uuid references neon_auth."user" (id) on delete set null,
   created_at timestamptz not null default now()
 );
 
 create table if not exists public.consent (
   id              uuid primary key default gen_random_uuid(),
-  user_id         uuid not null references auth.users (id) on delete cascade,
+  user_id         uuid not null references neon_auth."user" (id) on delete cascade,
   org_id          uuid references public.organization (id) on delete cascade,
-  subject_user_id uuid references auth.users (id) on delete cascade,  -- con, khi kind = 'parent'
+  subject_user_id uuid references neon_auth."user" (id) on delete cascade,  -- con, khi kind = 'parent'
   kind            text not null check (kind in ('tos', 'privacy', 'parent')),
   version         text not null check (char_length(version) between 1 and 32),
   accepted_at     timestamptz not null default now(),
@@ -120,7 +120,7 @@ create index if not exists audit_log_org_idx on public.audit_log (org_id, at des
 
 create table if not exists public.notification (
   id         uuid primary key default gen_random_uuid(),
-  user_id    uuid not null references auth.users (id) on delete cascade,
+  user_id    uuid not null references neon_auth."user" (id) on delete cascade,
   org_id     uuid references public.organization (id) on delete cascade,
   kind       text not null,
   payload    jsonb not null default '{}'::jsonb,
@@ -136,7 +136,7 @@ create table if not exists public.email_quota (
 );
 
 create table if not exists public.platform_admin (
-  user_id    uuid primary key references auth.users (id) on delete cascade,
+  user_id    uuid primary key references neon_auth."user" (id) on delete cascade,
   created_at timestamptz not null default now()
 );
 
@@ -145,7 +145,7 @@ create table if not exists public.platform_admin (
 create or replace function public.is_platform_admin() returns boolean
 language sql stable security definer set search_path = ''
 as $$
-  select exists (select 1 from public.platform_admin where user_id = auth.uid())
+  select exists (select 1 from public.platform_admin where user_id = app.uid())
 $$;
 
 create or replace function public.has_role(org uuid, roles text[]) returns boolean
@@ -153,7 +153,7 @@ language sql stable security definer set search_path = ''
 as $$
   select exists (
     select 1 from public.membership m
-    where m.org_id = org and m.user_id = auth.uid() and m.status = 'active' and m.role = any (roles)
+    where m.org_id = org and m.user_id = app.uid() and m.status = 'active' and m.role = any (roles)
   )
 $$;
 
@@ -163,12 +163,12 @@ language sql stable security definer set search_path = ''
 as $$
   select exists (
     select 1 from public.membership m
-    where m.org_id = org and m.user_id = auth.uid() and m.status <> 'left'
+    where m.org_id = org and m.user_id = app.uid() and m.status <> 'left'
   ) or exists (
     select 1 from public.guardian_link g
     join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
                               and sm.role = 'student' and sm.status = 'active'
-    where g.org_id = org and g.parent_user_id = auth.uid() and g.verified_at is not null
+    where g.org_id = org and g.parent_user_id = app.uid() and g.verified_at is not null
   )
 $$;
 
@@ -180,7 +180,7 @@ as $$
     select 1 from public.guardian_link g
     join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
                               and sm.role = 'student' and sm.status = 'active'
-    where g.parent_user_id = auth.uid() and g.student_user_id = student
+    where g.parent_user_id = app.uid() and g.student_user_id = student
       and g.org_id = org and g.verified_at is not null
   )
 $$;
@@ -193,7 +193,7 @@ as $$
     select 1 from public.guardian_link g
     join public.membership sm on sm.org_id = g.org_id and sm.user_id = g.student_user_id
                               and sm.role = 'student' and sm.status = 'active'
-    where g.parent_user_id = auth.uid() and g.student_user_id = student and g.verified_at is not null
+    where g.parent_user_id = app.uid() and g.student_user_id = student and g.verified_at is not null
   )
 $$;
 
@@ -205,7 +205,7 @@ as $$
   select exists (
     select 1 from public.membership a
     join public.membership sm on sm.org_id = a.org_id
-    where a.org_id = org and a.user_id = auth.uid() and a.status = 'active' and a.role = 'school_admin'
+    where a.org_id = org and a.user_id = app.uid() and a.status = 'active' and a.role = 'school_admin'
       and sm.user_id = student and sm.role = 'student' and sm.status = 'active'
   )
 $$;
@@ -218,18 +218,18 @@ as $$
     select 1 from public.membership t
     join public.membership a on a.org_id = t.org_id
     where t.user_id = target and t.status in ('pending', 'active')   -- 'invited' do admin tu dat: khong mo quyen doc
-      and a.user_id = auth.uid() and a.status = 'active' and a.role = 'school_admin'
+      and a.user_id = app.uid() and a.status = 'active' and a.role = 'school_admin'
   )
 $$;
 
 -- ------------------------------------------------------------------ trigger bao ve
 
--- Chi ap dung cho yeu cau tu API (anon/authenticated); service role va chu so huu migration khong bi chan.
+-- Chi ap dung cho yeu cau tu API (anonymous/authenticated); service role va chu so huu migration khong bi chan.
 create or replace function public.guard_organization_update() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') and not public.is_platform_admin() then
+  if current_user in ('anonymous', 'authenticated') and not public.is_platform_admin() then
     if new.id is distinct from old.id or new.slug is distinct from old.slug
        or new.kind is distinct from old.kind or new.status is distinct from old.status
        or new.data_consent_signed_at is distinct from old.data_consent_signed_at then
@@ -250,7 +250,7 @@ create or replace function public.guard_membership_update() returns trigger
 language plpgsql set search_path = ''
 as $$
 declare
-  api boolean := current_user in ('anon', 'authenticated') and not public.is_platform_admin();
+  api boolean := current_user in ('anonymous', 'authenticated') and not public.is_platform_admin();
   moved boolean := new.status is distinct from old.status;
 begin
   if api then
@@ -261,7 +261,7 @@ begin
     if new.joined_at is distinct from old.joined_at or new.left_at is distinct from old.left_at then
       raise exception 'membership: joined_at and left_at are managed by the system' using errcode = '42501';
     end if;
-    if old.user_id = auth.uid() then
+    if old.user_id = app.uid() then
       if new.role is distinct from old.role or new.student_code is distinct from old.student_code
          or new.class_name is distinct from old.class_name
          or (moved and not ((old.status = 'invited' and new.status = 'active')
@@ -291,7 +291,7 @@ create or replace function public.guard_membership_insert() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') and not public.is_platform_admin()
+  if current_user in ('anonymous', 'authenticated') and not public.is_platform_admin()
      and (new.joined_at is not null or new.left_at is not null) then
     raise exception 'membership: joined_at and left_at are managed by the system' using errcode = '42501';
   end if;
@@ -305,7 +305,7 @@ create or replace function public.guard_guardian_link_update() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') and not public.is_platform_admin() then
+  if current_user in ('anonymous', 'authenticated') and not public.is_platform_admin() then
     if new.parent_user_id is distinct from old.parent_user_id
        or new.student_user_id is distinct from old.student_user_id
        or new.org_id is distinct from old.org_id then
@@ -325,7 +325,7 @@ create or replace function public.guard_invite_update() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') and not public.is_platform_admin() then
+  if current_user in ('anonymous', 'authenticated') and not public.is_platform_admin() then
     if new.id is distinct from old.id or new.org_id is distinct from old.org_id
        or new.code is distinct from old.code or new.created_by is distinct from old.created_by then
       raise exception 'invite: id, org_id, code and created_by are immutable' using errcode = '42501';
@@ -342,7 +342,7 @@ begin
   raise exception 'audit_log is append-only' using errcode = '42501';
 end $$;
 
--- Ghi nhat ky; actor = auth.uid(). SECURITY DEFINER de ghi duoc du nguoi goi khong co quyen insert audit_log.
+-- Ghi nhat ky; actor = app.uid(). SECURITY DEFINER de ghi duoc du nguoi goi khong co quyen insert audit_log.
 create or replace function public.audit_row_change() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
@@ -362,7 +362,7 @@ begin
     r_new := r_new - 'code';
   end if;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (v_org, auth.uid(), lower(tg_op), tg_table_name, (r ->> 'id')::uuid, r_old, r_new);
+  values (v_org, app.uid(), lower(tg_op), tg_table_name, (r ->> 'id')::uuid, r_old, r_new);
   return null;
 end $$;
 
@@ -404,7 +404,7 @@ create trigger invite_audit after insert or update or delete on public.invite
 -- Bat dau tu 0 (Supabase cap san quyen rong), roi cap lai dung muc can.
 revoke all on public.profile, public.organization, public.membership, public.guardian_link,
   public.invite, public.consent, public.audit_log, public.notification, public.email_quota,
-  public.platform_admin from anon, authenticated;
+  public.platform_admin from anonymous, authenticated;
 
 grant select, insert, update on public.profile to authenticated;
 grant select, insert, update, delete on public.organization to authenticated;   -- policy chi cho PA insert/delete
@@ -423,7 +423,7 @@ revoke all on function public.is_platform_admin(), public.has_role(uuid, text[])
   public.is_admin_of_member(uuid),
   public.guard_organization_update(), public.guard_membership_update(), public.guard_membership_insert(),
   public.guard_guardian_link_update(), public.guard_invite_update(),
-  public.audit_log_append_only(), public.audit_row_change() from public, anon, authenticated;
+  public.audit_log_append_only(), public.audit_row_change() from public, anonymous, authenticated;
 grant execute on function public.is_platform_admin(), public.has_role(uuid, text[]), public.is_member(uuid),
   public.is_guardian_of(uuid, uuid), public.is_guardian_of_any(uuid), public.admin_has_student(uuid, uuid),
   public.is_admin_of_member(uuid) to authenticated, service_role;
@@ -444,14 +444,14 @@ alter table public.platform_admin enable row level security;
 -- profile
 drop policy if exists profile_select on public.profile;
 create policy profile_select on public.profile for select to authenticated
-  using (user_id = auth.uid() or public.is_admin_of_member(user_id) or public.is_platform_admin()
+  using (user_id = app.uid() or public.is_admin_of_member(user_id) or public.is_platform_admin()
          or public.is_guardian_of_any(user_id));
 drop policy if exists profile_insert on public.profile;
 create policy profile_insert on public.profile for insert to authenticated
-  with check (user_id = auth.uid());
+  with check (user_id = app.uid());
 drop policy if exists profile_update on public.profile;
 create policy profile_update on public.profile for update to authenticated
-  using (user_id = auth.uid()) with check (user_id = auth.uid());
+  using (user_id = app.uid()) with check (user_id = app.uid());
 
 -- organization
 drop policy if exists organization_select on public.organization;
@@ -471,7 +471,7 @@ create policy organization_delete on public.organization for delete to authentic
 -- membership
 drop policy if exists membership_select on public.membership;
 create policy membership_select on public.membership for select to authenticated
-  using (user_id = auth.uid() or public.has_role(org_id, array['school_admin'])
+  using (user_id = app.uid() or public.has_role(org_id, array['school_admin'])
          or public.is_guardian_of(user_id, org_id) or public.is_platform_admin());
 drop policy if exists membership_insert on public.membership;
 create policy membership_insert on public.membership for insert to authenticated
@@ -479,8 +479,8 @@ create policy membership_insert on public.membership for insert to authenticated
               or public.is_platform_admin());
 drop policy if exists membership_update on public.membership;
 create policy membership_update on public.membership for update to authenticated
-  using (user_id = auth.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
-  with check (user_id = auth.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
+  using (user_id = app.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
+  with check (user_id = app.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
 drop policy if exists membership_delete on public.membership;
 create policy membership_delete on public.membership for delete to authenticated
   using (public.is_platform_admin());
@@ -488,19 +488,19 @@ create policy membership_delete on public.membership for delete to authenticated
 -- guardian_link
 drop policy if exists guardian_link_select on public.guardian_link;
 create policy guardian_link_select on public.guardian_link for select to authenticated
-  using (parent_user_id = auth.uid() or student_user_id = auth.uid()
+  using (parent_user_id = app.uid() or student_user_id = app.uid()
          or public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
 drop policy if exists guardian_link_insert on public.guardian_link;
 create policy guardian_link_insert on public.guardian_link for insert to authenticated
   with check (public.admin_has_student(org_id, student_user_id) or public.is_platform_admin());
 drop policy if exists guardian_link_update on public.guardian_link;
 create policy guardian_link_update on public.guardian_link for update to authenticated
-  using (student_user_id = auth.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
-  with check (student_user_id = auth.uid() or public.admin_has_student(org_id, student_user_id)
+  using (student_user_id = app.uid() or public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
+  with check (student_user_id = app.uid() or public.admin_has_student(org_id, student_user_id)
               or public.is_platform_admin());
 drop policy if exists guardian_link_delete on public.guardian_link;
 create policy guardian_link_delete on public.guardian_link for delete to authenticated
-  using (parent_user_id = auth.uid() or student_user_id = auth.uid()
+  using (parent_user_id = app.uid() or student_user_id = app.uid()
          or public.has_role(org_id, array['school_admin']) or public.is_platform_admin());
 
 -- invite
@@ -510,7 +510,7 @@ create policy invite_select on public.invite for select to authenticated
 drop policy if exists invite_insert on public.invite;
 create policy invite_insert on public.invite for insert to authenticated
   with check ((public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
-              and created_by = auth.uid());
+              and created_by = app.uid());
 drop policy if exists invite_update on public.invite;
 create policy invite_update on public.invite for update to authenticated
   using (public.has_role(org_id, array['school_admin']) or public.is_platform_admin())
@@ -522,12 +522,12 @@ create policy invite_delete on public.invite for delete to authenticated
 -- consent (bang chung: chi them)
 drop policy if exists consent_select on public.consent;
 create policy consent_select on public.consent for select to authenticated
-  using (user_id = auth.uid()
+  using (user_id = app.uid()
          or (org_id is not null and public.has_role(org_id, array['school_admin']))
          or public.is_platform_admin());
 drop policy if exists consent_insert on public.consent;
 create policy consent_insert on public.consent for insert to authenticated
-  with check (user_id = auth.uid()
+  with check (user_id = app.uid()
               and (org_id is null or public.is_member(org_id))
               and ((kind in ('tos', 'privacy') and subject_user_id is null)
                    or (kind = 'parent' and org_id is not null and subject_user_id is not null
@@ -541,13 +541,13 @@ create policy audit_log_select on public.audit_log for select to authenticated
 -- notification
 drop policy if exists notification_select on public.notification;
 create policy notification_select on public.notification for select to authenticated
-  using (user_id = auth.uid());
+  using (user_id = app.uid());
 drop policy if exists notification_update on public.notification;
 create policy notification_update on public.notification for update to authenticated
-  using (user_id = auth.uid()) with check (user_id = auth.uid());
+  using (user_id = app.uid()) with check (user_id = app.uid());
 drop policy if exists notification_delete on public.notification;
 create policy notification_delete on public.notification for delete to authenticated
-  using (user_id = auth.uid());
+  using (user_id = app.uid());
 
 -- email_quota: chi platform admin doc; ghi bang service role
 drop policy if exists email_quota_select on public.email_quota;

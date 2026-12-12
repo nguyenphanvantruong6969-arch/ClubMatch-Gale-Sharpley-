@@ -1,7 +1,9 @@
--- C0 stub: dung NHUNG GI Neon (Data API + Neon Auth) cung cap san, de chay migration tren Postgres thuong.
+-- C0/C1 stub: dung NHUNG GI Neon (Data API + Neon Auth) cung cap san, de chay migration tren Postgres thuong.
 -- KHONG chay tren Neon that. Chi cho test (tests/test_w2_rls.py voi W2_DB_KIEU=neon) va job `rls` trong web.yml.
--- Theo tai lieu Neon (doc 12/12/2026): vai `authenticated` va `anonymous` (khong co `anon`, khong co `service_role`);
--- auth.user_id() tra ve "sub" cua JWT dang TEXT (pg_session_jwt); bang nguoi dung la neon_auth."user" (id uuid).
+-- Theo Neon that (kiem tren nhanh thu 12/12/2026, Postgres 18, pg_session_jwt 0.5.0): vai `authenticated` va
+-- `anonymous` (khong co `anon`, khong co `service_role`); auth.user_id() tra TEXT, auth.uid() tra uuid;
+-- bang nguoi dung la neon_auth."user" (id uuid). Hai vai API KHONG co USAGE tren schema auth (nhu Neon that):
+-- goi thang auth.* tu policy se loi, nen migration phai di qua app.uid().
 do $$
 begin
   if not exists (select 1 from pg_roles where rolname = 'anonymous') then
@@ -20,6 +22,12 @@ language sql stable as $$
   select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub',
                   nullif(current_setting('request.jwt.claim.sub', true), ''))
 $$;
+-- Nhu pg_session_jwt: sub khong phai uuid thi tra null.
+create or replace function auth.uid() returns uuid
+language sql stable as $$
+  select case when auth.user_id() ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+              then auth.user_id()::uuid end
+$$;
 
 create schema if not exists neon_auth;
 create table if not exists neon_auth."user" (
@@ -30,8 +38,9 @@ create table if not exists neon_auth."user" (
   "createdAt" timestamptz not null default now()
 );
 
-grant usage on schema public, auth to anonymous, authenticated;
-grant execute on function auth.user_id() to anonymous, authenticated;
+grant usage on schema public to anonymous, authenticated;
+-- Nhu Neon that: co quyen EXECUTE tren ham auth.* nhung KHONG co USAGE tren schema auth.
+grant execute on function auth.user_id(), auth.uid() to anonymous, authenticated;
 -- Gia dinh xau nhat: quyen mac dinh rong rai nhu Supabase; migration phai tu thu hoi lai.
 alter default privileges in schema public grant all on tables to anonymous, authenticated;
 alter default privileges in schema public grant all on functions to anonymous, authenticated;

@@ -8,8 +8,9 @@ Nguon Postgres, theo thu tu:
   2. Tu dung cum Postgres tam bang initdb (neu la root thi chay bang nguoi dung `postgres`).
   3. Khong co ca hai -> bo qua (skip), de tests.yml khong do.
 
-C0 (thu Neon): W2_DB_KIEU=neon chay CUNG ma tran tren nen kieu Neon: web/neon/tests/stub_neon.sql +
-web/neon/00_nen_neon.sql, va moi doan SQL (migration lan SQL cua test) di qua scripts/neon/chuyen_doi.py.
+C1: migration da viet thang cho Neon. W2_DB_KIEU=neon (mac dinh) chay tren web/neon/tests/stub_neon.sql; SQL cua
+test (viet kieu Supabase) di qua chuyen_doi.sang_neon. W2_DB_KIEU=supabase chay CUNG ma tran tren stub_supabase.sql,
+moi doan SQL di qua chuyen_doi.sang_supabase (giu den C8 de so sanh).
 """
 
 import glob
@@ -30,11 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUPA = os.path.join(ROOT, "web", "supabase")
 MIGRATIONS = sorted(glob.glob(os.path.join(SUPA, "migrations", "*.sql")))
 STUB = os.path.join(SUPA, "tests", "stub_supabase.sql")
-KIEU = os.environ.get("W2_DB_KIEU", "supabase")
+KIEU = os.environ.get("W2_DB_KIEU", "neon")
 if KIEU not in ("supabase", "neon"):
     raise ValueError("W2_DB_KIEU phai la supabase hoac neon, khong phai %r" % KIEU)
-NEN = [STUB] if KIEU == "supabase" else [os.path.join(ROOT, "web", "neon", "tests", "stub_neon.sql"),
-                                         os.path.join(ROOT, "web", "neon", "00_nen_neon.sql")]
+NEN = [STUB] if KIEU == "supabase" else [os.path.join(ROOT, "web", "neon", "tests", "stub_neon.sql")]
 PG_BIN_CANDIDATES = sorted(glob.glob("/usr/lib/postgresql/*/bin"), reverse=True)
 
 # ------------------------------------------------------------------ ten doc duoc -> uuid
@@ -92,8 +92,11 @@ class Pg:
     def __init__(self, env, db):
         self.env, self.db = env, db
 
-    def psql(self, script, ok_rc=(0,)):
-        if KIEU == "neon":
+    def psql(self, script, ok_rc=(0,), migration=False):
+        """SQL cua test (viet kieu Supabase) duoc doi theo KIEU; nen + migration (migration=True) chi doi o kieu Supabase."""
+        if KIEU == "supabase":
+            script = chuyen_doi.sang_supabase(script)
+        elif not migration:
             script = chuyen_doi.sang_neon(script)
         r = subprocess.run(
             ["psql", "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1", "-d", self.db, "-f", "-"],
@@ -181,7 +184,7 @@ def pg():
             pytest.skip("khong tao duoc CSDL tam: " + r.stderr[-200:])
         p = Pg(env, db)
         for f in NEN + MIGRATIONS:
-            rc, _, err = p.psql(open(f, encoding="utf-8").read())
+            rc, _, err = p.psql(open(f, encoding="utf-8").read(), migration=True)
             assert rc == 0, "%s: %s" % (os.path.basename(f), err)
         rc, _, err = p.psql(_fixture_sql())
         assert rc == 0, "fixture: " + err

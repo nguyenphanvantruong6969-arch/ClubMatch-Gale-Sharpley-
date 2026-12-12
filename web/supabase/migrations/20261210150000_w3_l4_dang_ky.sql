@@ -13,7 +13,7 @@ create or replace function public.luu_dang_ky(p_term uuid, p_ngay jsonb, p_nop b
 language plpgsql set search_path = ''
 as $$
 declare
-  v_uid   uuid := auth.uid();
+  v_uid   uuid := app.uid();
   v_org   uuid;
   v_mem   uuid;
   v_reg   uuid;
@@ -156,12 +156,12 @@ begin
                         and n.created_at > now() - interval '24 hours');
   get diagnostics v_n = row_count;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (v_org, auth.uid(), 'nhac_dang_ky', 'term', p_term, null, jsonb_build_object('da_nhac', v_n));
+  values (v_org, app.uid(), 'nhac_dang_ky', 'term', p_term, null, jsonb_build_object('da_nhac', v_n));
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('da_nhac', v_n));
 end $$;
 
 revoke all on function public.luu_dang_ky(uuid, jsonb, boolean), public.tien_do_dang_ky(uuid), public.nhac_dang_ky(uuid)
-  from public, anon, authenticated;
+  from public, anonymous, authenticated;
 grant execute on function public.luu_dang_ky(uuid, jsonb, boolean), public.tien_do_dang_ky(uuid), public.nhac_dang_ky(uuid)
   to authenticated, service_role;
 

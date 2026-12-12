@@ -5,7 +5,7 @@
 --
 -- Nguyen tac (nhu W2/W3): RLS la ranh gioi bao mat; moi bang BAT RLS, mac dinh TU CHOI; moi policy "to authenticated";
 -- ham ho tro SECURITY DEFINER, search_path = ''. Rieng W4:
---   * DAP AN nam trong question_key: bang BAT RLS, KHONG co policy, KHONG co quyen cho anon/authenticated.
+--   * DAP AN nam trong question_key: bang BAT RLS, KHONG co policy, KHONG co quyen cho anonymous/authenticated.
 --     Chi service role (bypassrls) va cac ham SECURITY DEFINER doc duoc. Khong view, khong RPC nao tra dap an cho trinh duyet.
 --   * attempt, answer, score KHONG ghi truc tiep tu API: chi qua bat_dau_thu_thach / luu_cau / nop_bai (SECURITY DEFINER).
 --   * Gio chay theo clock_timestamp() cua MAY CHU; deadline_at luu o may chu; khong tin dong ho trinh duyet.
@@ -38,7 +38,7 @@ create table if not exists public.challenge (
   mix                jsonb not null default '{"easy": 4, "medium": 4, "hard": 2}'::jsonb,   -- co cau do kho moi bo cau
   first_session_check boolean not null default false,        -- buoi sinh hoat dau co phan thu nhanh tuong tu (FA 7.3)
   fast_threshold_ms  integer default 3000 check (fast_threshold_ms is null or fast_threshold_ms >= 0),  -- null = 10 % trung vi
-  created_by         uuid references auth.users (id) on delete set null,
+  created_by         uuid references neon_auth."user" (id) on delete set null,
   created_at         timestamptz not null default now(),
   check (closes_at > opens_at),
   check (jsonb_typeof(mix) = 'object')
@@ -93,7 +93,7 @@ create table if not exists public.answer (
   elapsed_ms   integer check (elapsed_ms is null or elapsed_ms >= 0),
   auto_score   numeric(5, 2),
   manual_score numeric(5, 2),
-  graded_by    uuid references auth.users (id) on delete set null,
+  graded_by    uuid references neon_auth."user" (id) on delete set null,
   primary key (attempt_id, question_id)
 );
 
@@ -109,7 +109,7 @@ create table if not exists public.score (
 create table if not exists public.grader_assignment (
   attempt_id      uuid not null references public.attempt (id) on delete cascade,
   slot            smallint not null check (slot in (1, 2)),
-  grader_user_id  uuid not null references auth.users (id) on delete cascade,
+  grader_user_id  uuid not null references neon_auth."user" (id) on delete cascade,
   score           smallint check (score is null or score between 0 and 10),
   graded_at       timestamptz,
   primary key (attempt_id, slot),
@@ -159,7 +159,7 @@ as $$
   select exists (
     select 1 from public.club cl
     join public.term x on x.id = cl.term_id
-    join public.membership m on m.org_id = x.org_id and m.user_id = auth.uid()
+    join public.membership m on m.org_id = x.org_id and m.user_id = app.uid()
                              and m.role = 'student' and m.status = 'active'
     join public.registration r on r.term_id = cl.term_id and r.membership_id = m.id
     join public.preference p on p.registration_id = r.id and p.club_id = cl.id
@@ -191,7 +191,7 @@ $$;
 
 create or replace function public.attempt_grader(a uuid) returns boolean
 language sql stable security definer set search_path = ''
-as $$ select exists (select 1 from public.grader_assignment g where g.attempt_id = a and g.grader_user_id = auth.uid()) $$;
+as $$ select exists (select 1 from public.grader_assignment g where g.attempt_id = a and g.grader_user_id = app.uid()) $$;
 
 create or replace function public.attempt_manage(a uuid) returns boolean
 language sql stable security definer set search_path = ''
@@ -236,7 +236,7 @@ end $$;
 create or replace function public.guard_challenge() returns trigger
 language plpgsql set search_path = ''
 as $$
-declare api boolean := current_user in ('anon', 'authenticated');
+declare api boolean := current_user in ('anonymous', 'authenticated');
 begin
   -- mix hop le: khoa trong {easy, medium, hard}, gia tri nguyen >= 0, tong >= 1
   if exists (select 1 from jsonb_each(new.mix) e
@@ -249,7 +249,7 @@ begin
     if not exists (select 1 from public.club c where c.id = new.club_id and c.type = 'SELECTIVE') then
       raise exception 'challenge: only SELECTIVE clubs have a challenge' using errcode = '42501';
     end if;
-    new.created_by := auth.uid();
+    new.created_by := app.uid();
   else
     if new.id is distinct from old.id or new.club_id is distinct from old.club_id or new.kind is distinct from old.kind
        or new.created_by is distinct from old.created_by or new.created_at is distinct from old.created_at then
@@ -272,7 +272,7 @@ begin
   if (k = 'QUIZ' and new.kind not in ('mcq', 'numeric')) or (k = 'MEDIA' and new.kind <> 'upload') then
     raise exception 'question: kind % does not fit a % challenge', new.kind, k using errcode = '23514';
   end if;
-  if tg_op = 'UPDATE' and current_user in ('anon', 'authenticated')
+  if tg_op = 'UPDATE' and current_user in ('anonymous', 'authenticated')
      and (new.id is distinct from old.id or new.challenge_id is distinct from old.challenge_id) then
     raise exception 'question: id and challenge_id are immutable' using errcode = '42501';
   end if;
@@ -283,7 +283,7 @@ create or replace function public.guard_attempt_grader() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') then
+  if current_user in ('anonymous', 'authenticated') then
     if new.attempt_id is distinct from old.attempt_id or new.slot is distinct from old.slot
        or new.grader_user_id is distinct from old.grader_user_id then
       raise exception 'grader_assignment: only score may change' using errcode = '42501';
@@ -310,7 +310,7 @@ begin
   end if;
   if v_org is null then return null; end if;      -- cha da bi xoa (cascade): bo qua
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (v_org, auth.uid(), lower(tg_op), tg_table_name, nullif(r ->> 'id', '')::uuid, r_old, r_new);
+  values (v_org, app.uid(), lower(tg_op), tg_table_name, nullif(r ->> 'id', '')::uuid, r_old, r_new);
   return null;
 end $$;
 
@@ -397,13 +397,13 @@ declare
   oo      jsonb := '{}'::jsonb;
   new_id  uuid;
 begin
-  if auth.uid() is null then return public.w4_loi('khong_du_quyen'); end if;
+  if app.uid() is null then return public.w4_loi('khong_du_quyen'); end if;
   select * into ch from public.challenge where id = p_challenge;
   if not found then return public.w4_loi('khong_co_thu_thach'); end if;
   select * into cl from public.club where id = ch.club_id;
   select m.id into mid from public.membership m
     join public.term x on x.org_id = m.org_id
-    where x.id = cl.term_id and m.user_id = auth.uid() and m.role = 'student' and m.status = 'active';
+    where x.id = cl.term_id and m.user_id = app.uid() and m.role = 'student' and m.status = 'active';
   if mid is null or not cl.approved or not public.student_listed_club(cl.id) then
     return public.w4_loi('khong_du_quyen');
   end if;
@@ -667,11 +667,11 @@ end $$;
 -- ------------------------------------------------------------------ quyen cap bang
 
 revoke all on public.challenge, public.question, public.question_key, public.attempt, public.answer, public.score,
-  public.grader_assignment from anon, authenticated;
+  public.grader_assignment from anonymous, authenticated;
 
 grant select on public.challenge, public.question, public.attempt, public.answer, public.score,
   public.grader_assignment to authenticated;
--- question_key: KHONG cap quyen nao cho authenticated/anon.
+-- question_key: KHONG cap quyen nao cho authenticated/anonymous.
 grant insert (club_id, kind, title, duration_sec, per_question_sec, pass_mark, opens_at, closes_at, mix,
               first_session_check, fast_threshold_ms) on public.challenge to authenticated;
 grant update (title, duration_sec, per_question_sec, pass_mark, opens_at, closes_at, mix,
@@ -690,7 +690,7 @@ revoke all on function
   public.guard_challenge(), public.guard_question(), public.guard_attempt_grader(), public.audit_w4_change(),
   public.w4_loi(text, jsonb, jsonb), public.w4_de_thi(uuid), public.bat_dau_thu_thach(uuid), public.lay_de_thi(uuid),
   public.luu_cau(uuid, uuid, jsonb), public.nop_bai(uuid), public.soan_cau_hoi(uuid, jsonb, jsonb)
-  from public, anon, authenticated;
+  from public, anonymous, authenticated;
 grant execute on function
   public.club_term_of(uuid), public.club_manage(uuid), public.challenge_manage(uuid), public.challenge_has_attempt(uuid), public.challenge_editable(uuid),
   public.student_listed_club(uuid), public.challenge_student_visible(uuid), public.question_in_my_attempt(uuid),
@@ -748,13 +748,13 @@ create policy score_select on public.score for select to authenticated
 
 drop policy if exists grader_assignment_select on public.grader_assignment;
 create policy grader_assignment_select on public.grader_assignment for select to authenticated
-  using (grader_user_id = auth.uid() or public.attempt_admin(attempt_id));
+  using (grader_user_id = app.uid() or public.attempt_admin(attempt_id));
 drop policy if exists grader_assignment_insert on public.grader_assignment;
 create policy grader_assignment_insert on public.grader_assignment for insert to authenticated
   with check (public.attempt_admin(attempt_id) and public.attempt_can_grade(attempt_id, grader_user_id));
 drop policy if exists grader_assignment_update on public.grader_assignment;
 create policy grader_assignment_update on public.grader_assignment for update to authenticated
-  using (grader_user_id = auth.uid()) with check (grader_user_id = auth.uid());
+  using (grader_user_id = app.uid()) with check (grader_user_id = app.uid());
 drop policy if exists grader_assignment_delete on public.grader_assignment;
 create policy grader_assignment_delete on public.grader_assignment for delete to authenticated
   using (public.attempt_admin(attempt_id));

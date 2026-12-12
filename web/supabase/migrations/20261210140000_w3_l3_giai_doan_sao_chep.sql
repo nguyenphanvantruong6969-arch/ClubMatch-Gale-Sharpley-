@@ -112,7 +112,7 @@ begin
   end if;
   update public.term set phase = p_to, phase_changed_at = now() where id = t.id;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (t.org_id, auth.uid(), 'chuyen_giai_doan', 'term', t.id,
+  values (t.org_id, app.uid(), 'chuyen_giai_doan', 'term', t.id,
           jsonb_build_object('phase', t.phase), jsonb_build_object('phase', p_to));
   return r;
 end $$;
@@ -122,7 +122,7 @@ create or replace function public.guard_term_update() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if current_user in ('anon', 'authenticated') then
+  if current_user in ('anonymous', 'authenticated') then
     if new.phase is distinct from old.phase or new.phase_changed_at is distinct from old.phase_changed_at then
       raise exception 'term: phase changes only through chuyen_giai_doan()' using errcode = '42501';
     end if;
@@ -190,7 +190,7 @@ begin
   insert into public.club (id, term_id, day_id, name, description, photo_path, type, capacity, room_capacity, min_members,
                            max_groups, approved, setup_answers, created_by)
     select cm.new_id, v_new, dm.new_id, c.name, c.description, c.photo_path, c.type, c.capacity, c.room_capacity, c.min_members,
-           c.max_groups, c.type <> 'SELECTIVE', c.setup_answers, auth.uid()
+           c.max_groups, c.type <> 'SELECTIVE', c.setup_answers, app.uid()
     from public.club c
     join pg_temp.w3_club_map cm on cm.old_id = c.id
     join pg_temp.w3_day_map dm on dm.old_id = c.day_id;
@@ -206,13 +206,13 @@ begin
   get diagnostics n_groups = row_count;
 
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
-  values (s.org_id, auth.uid(), 'sao_chep_hoc_ky', 'term', v_new, jsonb_build_object('copied_from', s.id),
+  values (s.org_id, app.uid(), 'sao_chep_hoc_ky', 'term', v_new, jsonb_build_object('copied_from', s.id),
           jsonb_build_object('days', n_days, 'clubs', n_clubs, 'staff', n_staff, 'reserve_groups', n_groups));
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb,
     'data', jsonb_build_object('term_id', v_new, 'days', n_days, 'clubs', n_clubs, 'staff', n_staff, 'reserve_groups', n_groups));
 end $$;
 
 revoke all on function public.kiem_tra_chuyen(uuid, text), public.sao_chep_hoc_ky(uuid, text),
-  public.chuyen_giai_doan(uuid, text), public.guard_term_update() from public, anon, authenticated;
+  public.chuyen_giai_doan(uuid, text), public.guard_term_update() from public, anonymous, authenticated;
 grant execute on function public.kiem_tra_chuyen(uuid, text), public.sao_chep_hoc_ky(uuid, text),
   public.chuyen_giai_doan(uuid, text) to authenticated, service_role;
