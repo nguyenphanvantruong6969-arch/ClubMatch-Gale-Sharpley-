@@ -7,6 +7,7 @@
 - Web: trang `/a/[org]/thoa-thuan-du-lieu` cho admin đọc nội dung (bản nháp), xem trạng thái đã ký và ký (họ tên, chức vụ, xác nhận ủy quyền). Trang học kỳ có liên kết tới đây khi lỗi chặn mở cổng là chưa ký. `giai_doan.ts` có trường tuỳ chọn `chuaKyThoaThuan` (mặc định như cũ). Thông báo vi/en: `dongY`, `thoaThuan`, `hocKy.loi.chua_ky_thoa_thuan_du_lieu`, `meta./consent`.
 - Văn bản pháp lý đều đánh dấu BẢN NHÁP, chờ cố vấn pháp lý; phiên bản `2026-12-draft`.
 - Tests: `tests/test_a5_dong_y.py` (admin ký; 6 vai khác bị chặn; admin trường khác bị chặn; dữ liệu sai; không tự thêm `school_data`; tos/privacy vẫn tự thêm được; lỗi PRECHECK → OPEN có rồi mất sau khi ký; admin không sửa thẳng cột). `tests/test_w3_rls.py`: hai ca PRECHECK → OPEN đặt trường đã ký. `web/tests/dong_y.test.ts` (8), `web/tests/giai_doan.test.ts` (+2). CI chạy `test_a5_dong_y.py` trong ma trận RLS.
+- Tests (máy tính, không đổi khẳng định): `test_giao_dien_tom_tat_ket_qua.py::test_nhieu_thu_hang_thi_cung_dung_ti_le_va_cong_du_vong` cuộn vành vào khung nhìn trước khi rê chuột và tính lại toạ độ điểm giữa cung tới khi chú thích hiện (tối đa 2 giây). Thêm tệp test làm đổi cách chia mảnh CI, khiến bài này chạy sau bài khác và vành nằm ngoài khung nhìn.
 
 ## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
 
