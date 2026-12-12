@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
+
+- `CLAUDE.md`: thêm mục Autonomy (chọn mặc định an toàn rồi làm tiếp; chỉ hỏi về tài khoản, khoá bí mật, tiền, thao tác phá CSDL Neon chính, force-push, đổi bất biến; gom câu hỏi một lần), Done (5 bước tới PR + CI xanh), CI (chờ sự kiện PR, không poll; tối đa 3 vòng sửa), lệnh kiểm cho `web/`. Luật 6: việc vướng thì bỏ qua + ghi «Needs Truong», không dừng cả việc; gói web/dev và migration web không còn là việc vướng. Luật 7: cho subagent đọc, và làm checker chỉ cho việc cỡ M/L (Truong chọn 12/12; cỡ S tự soát). Quy trình nhiều phiên: phiên tự mở phiên kế/phiên soát, không nhờ Truong dán prompt.
+- `.claude/settings.json`: danh sách lệnh chạy không cần hỏi (pytest, kiem_nhanh, ruff, npm lint/typecheck/test/build, git trên `claude/…`, gh đọc), lệnh phải hỏi (force-push, push main, xoá nhánh, `reset --hard`, `rm -rf`, xoá/khôi phục Neon), cấm đọc `.env`.
+- `.claude/hooks/chua_xong_khi_dung.py` (mới): hook Stop nhắc một lần khi nhánh `claude/…` còn tệp chưa commit hoặc commit chưa đẩy. `handoff_khi_day_ngu_canh.py`: phiên không vai ghi bàn giao rồi làm tiếp (trước: bảo Truong mở phiên mới), tệp bàn giao còn mới (< 1 giờ) thì không nhắc lại.
+- `docs/phien/_GIAO_THUC_GON.md`: coder tự mở checker. `TAI_LIEU_DU_LIEU.md` mục 4 tả settings mới.
+- Tests: `tests/test_hook_chua_xong.py` (mới, 6), `tests/test_hook_ban_giao.py` (8, đổi 2 test theo hành vi mới, thêm 2). Không đổi mã sản phẩm, thuật toán, schema, CSV.
+
 ## 2026-12-10 — UX7: đánh bóng giao diện (chữ trung tính, bớt chữ giải thích, chuyển động nhẹ, một điểm nhìn mỗi màn đầu)
 
 - Chữ: cổng đăng ký (`js/dang_ky_gv_hs.js`, `dang_ky_nen.js`, `dang_ky_quan_tri.js`, `dang_ky_quan_tri_2.js`) không còn gọi học sinh là «em»/«bạn»: «Đúng là em chứ?» → «Xác nhận học sinh» (nút «Đúng học sinh này» / «Không phải học sinh này»), «nhận mọi em» → «nhận mọi học sinh», «N em đã gửi» → «N học sinh đã gửi», v.v. Phần bổ sung (Truong duyệt): chuỗi Python hiển thị/in cho học sinh (`fa_ly_do.py`, `giai_trinh.py`, `phieu_giai_trinh.py`, `muc_tieu.py`, `phuong_an_xep.py`, hướng dẫn trong `so_nhap.py`) bỏ «Em»/«các bạn» → «Học sinh»/«học sinh khác» (chỉ đổi chữ, không đổi logic hay `match_results`); spec `docs/he_sinh_thai/T4M_DAC_TA_SUA_APP.md` §12 khớp chữ mới; thanh «Việc tiếp theo» bị ẩn khi sổ trống (`js/17_viec_tiep_theo.js`, trạng thái `nap_so`), chỉ còn dòng «Việc tiếp theo: nhập sổ.» và ô thả tệp (`tests/test_giao_dien_ux1_tiep_theo.py` đổi theo).

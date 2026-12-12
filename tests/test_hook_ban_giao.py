@@ -28,10 +28,28 @@ def _chay(tmp_path, tokens, vai=None, env_nguong=None):
     return r.returncode, r.stderr
 
 
-def test_khong_co_vai_giu_hanh_vi_cu(tmp_path):
+def test_khong_co_vai_ban_giao_roi_lam_tiep(tmp_path):
+    """TL2: phiên không vai ghi bàn giao rồi làm tiếp, không bắt Truong mở phiên mới."""
     assert _chay(tmp_path, 399_000)[0] == 0
     ma, loi = _chay(tmp_path, 401_000)
-    assert ma == 2 and "docs/phien/claude__x.md" in loi and "NEW session" in loi
+    assert ma == 2 and "docs/phien/claude__x.md" in loi
+    assert "keep working" in loi and "Do not ask Truong" in loi
+
+
+def test_khong_co_vai_tep_ban_giao_moi_thi_khong_nhac_lai(tmp_path):
+    (tmp_path / "docs" / "phien").mkdir(parents=True)
+    tep = tmp_path / "docs" / "phien" / "claude__x.md"
+    tep.write_text("# Branch handoff", encoding="utf-8")
+    assert _chay(tmp_path, 401_000)[0] == 0
+    cu = tep.stat().st_mtime - 7200
+    os.utime(tep, (cu, cu))
+    assert _chay(tmp_path, 401_000)[0] == 2
+
+
+def test_co_vai_van_nhac_du_tep_ban_giao_moi(tmp_path):
+    (tmp_path / "docs" / "phien").mkdir(parents=True)
+    (tmp_path / "docs" / "phien" / "claude__x.md").write_text("x", encoding="utf-8")
+    assert _chay(tmp_path, 401_000, {"vai": "impl", "coord_id": "s", "nguong": 400000})[0] == 2
 
 
 def test_impl_bao_coordinator(tmp_path):
@@ -56,7 +74,7 @@ def test_tep_vai_hong_thi_nhu_cu(tmp_path):
     (tmp_path / ".claude").mkdir()
     (tmp_path / ".claude" / "phien_vai.json").write_text("{hong", encoding="utf-8")
     ma, loi = _chay(tmp_path, 401_000)
-    assert ma == 2 and "NEW session" in loi
+    assert ma == 2 and "keep working" in loi
 
 
 def test_stop_hook_active_khong_chan(tmp_path):
