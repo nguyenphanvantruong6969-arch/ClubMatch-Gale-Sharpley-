@@ -20,8 +20,10 @@ describe("gói của học sinh KHÔNG có Realtime (KIEN_TRUC §1.6)", () => {
     const s = doc(f);
     expect(s).not.toMatch(/\.channel\(|postgres_changes|WebSocket|EventSource|supabase\/browser|TienDoLive|@supabase\//);
   });
-  it("chỉ trang tiến độ của admin dùng Realtime", () => {
-    expect(doc("src/components/hoc_ky/TienDoLive.tsx")).toMatch(/postgres_changes/);
+  it("chỉ trang tiến độ của admin tự làm mới (C5: hỏi định kỳ, không còn Realtime)", () => {
+    const live = doc("src/components/hoc_ky/TienDoLive.tsx");
+    expect(live).toMatch(/batDauHoiDinhKy/);
+    expect(live).not.toMatch(/\.channel\(|postgres_changes|WebSocket|EventSource|@supabase\//);
     const dung = tep("src").filter((f) => /\.tsx?$/.test(f) && doc(f).includes("TienDoLive") && !f.endsWith("TienDoLive.tsx"));
     expect(dung).toEqual(["src/app/[locale]/a/[org]/hoc-ky/[term]/tien-do/page.tsx"]);
   });

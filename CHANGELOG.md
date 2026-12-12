@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — C5 (web): trang tiến độ của admin hỏi định kỳ thay Realtime của Supabase
+
+- `web/src/lib/hoc_ky/hoi_dinh_ky.ts` (mới): làm mới mỗi 15 giây, CHỈ khi tab đang hiện và có mạng; tab ẩn hay mất mạng thì dừng hẳn, quay lại hay có mạng lại thì làm mới ngay một lần. `TienDoLive.tsx` dùng nó với `router.refresh()`; mỗi lần vẫn đọc qua RLS bằng token của admin, không giữ kết nối nào.
+- Gỡ `web/src/lib/supabase/browser.ts`, `web/src/lib/supabase/env.ts` (client Supabase phía trình duyệt). Gói `@supabase/*` còn trong `package.json`, gỡ ở C8.
+- Tests: `web/tests/hoi_dinh_ky.test.ts` (4 ca), `dang_ky.test.ts` (trang học sinh vẫn không tự làm mới; `TienDoLive` không còn kênh Realtime); vitest 437 đạt; lint, typecheck, build sạch.
+
 ## 2026-12-12 — C4 (web): tệp MEDIA chuyển sang Vercel Blob (kho riêng tư), máy chủ xem tệp thật rồi mới ghi sổ
 
 - Gói mới `@vercel/blob` 2.9.0. `web/src/lib/media/kho.ts` (`server-only`, tệp DUY NHẤT đọc `BLOB_READ_WRITE_TOKEN`): token tải lên cho trình duyệt chỉ đúng một đường dẫn `challenge-media/<lượt>/<câu>/<tên>`, đúng một MIME, tối đa 30 MiB, 10 phút, không ghi đè; xem tệp (`head`), đọc tệp riêng tư (`get`, có khoảng byte), ghi sổ cái qua `lib/db/admin.ts`.
