@@ -1,7 +1,7 @@
 import { layToken } from "@/lib/auth/phien";
 import { docDemand } from "@/lib/dang_ky/du_lieu";
 import { UUID } from "@/lib/portal/dieu_huong";
-import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/supabase/rest";
+import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 
 export const dynamic = "force-dynamic";
 

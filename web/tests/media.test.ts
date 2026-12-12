@@ -22,7 +22,7 @@ const A = "11111111-1111-4111-8111-111111111111";
 const Q = "22222222-2222-4222-8222-222222222222";
 const PATH = `${A}/${Q}/abcdef1234.mp4`;
 const ENV = { BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_store1_SECRET", DATABASE_URL: "postgresql://u:p@h/db" };
-const cfg = { url: "https://x.neon.tech", anonKey: "" };
+const cfg = { url: "https://x.neon.tech/neondb" };
 
 beforeEach(() => { blob.head.mockReset(); blob.get.mockReset(); blob.token.mockReset(); db.calls = []; });
 
@@ -92,7 +92,7 @@ describe("phucVuMedia", () => {
     const ghi: string[] = [];
     const k = kho();
     const r = await phucVuMedia(manh, cfg, "tok", k.kho, quyen(true, 200, ghi));
-    expect(ghi).toEqual([`https://x.neon.tech/rest/v1/rpc/media_read_ok Bearer tok {"p_name":"${PATH}"}`]);
+    expect(ghi).toEqual([`https://x.neon.tech/neondb/rest/v1/rpc/media_read_ok Bearer tok {"p_name":"${PATH}"}`]);
     expect(r.status).toBe(200);
     expect(r.headers.get("content-type")).toBe("video/mp4");
     expect(r.headers.get("cache-control")).toBe("private, no-store");

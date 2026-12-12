@@ -2,7 +2,7 @@ import { layToken } from "@/lib/auth/phien";
 import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "@/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "@/lib/hoc_ky/xuat_so_nhap";
 import { UUID } from "@/lib/portal/dieu_huong";
-import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/supabase/rest";
+import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +13,7 @@ const loi = (status: number, code: string, params: Loi["params"] = {}) =>
  * Tải SO_NHAP_CLB.xlsx của một học kỳ. Chỉ admin của trường đó:
  *  1. đọc dữ liệu bằng token của CHÍNH người gọi (RLS: người không phải admin đọc ra rỗng, và học kỳ của trường khác không thấy);
  *  2. dựng JSON `dinhDang` 1 bằng TypeScript (`dungBanMau`);
- *  3. gửi sang hàm Python `/api/so_nhap/xuat` kèm token: hàm đó hỏi lại Supabase `term_admin` rồi mới đổi định dạng bằng mã của kiosk.
+ *  3. gửi sang hàm Python `/api/so_nhap/xuat` kèm token: hàm đó hỏi lại Neon `term_admin` rồi mới đổi định dạng bằng mã của kiosk.
  * Không có xlsx nào được viết trong TypeScript.
  */
 export async function GET(req: Request, ctx: { params: Promise<{ term: string }> }) {

@@ -2,7 +2,7 @@
  * Chấm điểm, phân tích câu hỏi, nhập CSV (W4-L4): bọc các hàm SQL của migration `*_w4_l4_cham_diem.sql`, bằng token của CHÍNH người gọi
  * (SQL tự kiểm quyền: quản lý thử thách / admin / người chấm được gán). Không đáp án nào đi qua file này.
  */
-import type { Kq, Rest } from "../supabase/rest";
+import type { Kq, Rest } from "../db/rest";
 import type { DongCsv, TrangThaiDiem } from "./diem";
 
 export interface DongBangDiem {

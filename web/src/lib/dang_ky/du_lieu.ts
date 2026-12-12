@@ -2,7 +2,7 @@
  * Đọc dữ liệu cho màn hình đăng ký của học sinh (W3-L4), qua `Rest` với token của CHÍNH học sinh: RLS quyết định thấy gì.
  * Học sinh chỉ đọc được phiếu của mình; bộ đếm chỗ chỉ là số đếm (view `club_demand`).
  */
-import type { Kq, Rest } from "../supabase/rest";
+import type { Kq, Rest } from "../db/rest";
 import type { HocKy } from "../hoc_ky/du_lieu";
 import type { Medal } from "../hoc_ky/huy_chuong";
 import { dungLaiPhieu, type ClbDangKy, type NgayDangKy, type Phieu } from "../hoc_ky/phieu_dang_ky";

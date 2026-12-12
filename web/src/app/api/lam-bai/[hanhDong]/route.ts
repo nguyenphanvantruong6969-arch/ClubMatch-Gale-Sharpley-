@@ -1,7 +1,7 @@
 import { layToken } from "@/lib/auth/phien";
 import { xuLyLamBai } from "@/lib/lam_bai/api";
 import { khoMedia } from "@/lib/media/kho";
-import { cauHinhTuMoiTruong } from "@/lib/supabase/rest";
+import { cauHinhTuMoiTruong } from "@/lib/db/rest";
 
 export const dynamic = "force-dynamic";
 

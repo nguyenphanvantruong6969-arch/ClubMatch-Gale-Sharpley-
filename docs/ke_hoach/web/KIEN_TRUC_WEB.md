@@ -9,12 +9,12 @@
 ## 1. Tóm tắt (10 dòng)
 
 1. **Một ứng dụng Next.js (TypeScript) trên Vercel** chứa cả trang giới thiệu, cổng học sinh/phụ huynh, cổng giáo viên, cổng quản trị trường và quản trị hệ thống.
-2. **Supabase (vùng Singapore)** giữ dữ liệu (Postgres), đăng nhập (Google + mã email), tệp (ảnh CLB, video), và Realtime cho bảng điều khiển quản trị.
+2. **Neon (vùng Singapore, aws-ap-southeast-1)** giữ dữ liệu (Postgres + RLS, gọi qua Data API) và đăng nhập (**Neon Auth**: Google + mã email). Tệp (video bài thi) nằm ở **Vercel Blob** riêng tư. Màn tiến độ của admin tự làm mới bằng hỏi định kỳ (C5). *(C8, 12/12/2026: thay Supabase; xem §8.)*
 3. **Tách dữ liệu giữa trường bằng Row-Level Security**: mọi bảng nghiệp vụ có `org_id`; chính sách RLS đọc bảng `membership`.
 4. **Thuật toán: KHÔNG port sang TypeScript ở bước đầu.** Đề xuất chạy chính mã Python hiện có (`rbda_priority_pipeline.py`, `fa_daa.py`…) trong một **Vercel Python Function** (cùng dự án, không thêm dịch vụ). Lý do: bất biến 1 (kết quả trùng khít từng byte) và 3400+ dòng lõi đã kiểm. Bản port TS chỉ dùng cho **bản demo tương tác** trên trang giới thiệu (§6.3).
-5. **Email: Brevo (300/ngày)** làm SMTP riêng cho Supabase Auth và cho thông báo. **Google sign-in là đường đăng nhập chính** để không cháy hạn mức email ngày mở cổng.
-6. **Bộ đếm chỗ "trực tiếp" cho học sinh dùng thăm dò có cache (15 giây)**, KHÔNG dùng Realtime: Realtime miễn phí chỉ có ~200 kết nối đồng thời, không đủ cho 1.000 học sinh. Realtime chỉ dành cho màn quản trị.
-7. **GitHub Actions**: CI, triển khai, sao lưu CSDL hằng tuần, ping chống tạm dừng Supabase, chạy kiểm trùng khít Python↔web.
+5. **Email: Brevo (300/ngày)** làm SMTP riêng cho Neon Auth và cho thông báo. **Google sign-in là đường đăng nhập chính** để không cháy hạn mức email ngày mở cổng.
+6. **Bộ đếm chỗ "trực tiếp" cho học sinh dùng thăm dò có cache (15 giây)**, không mở kết nối thời gian thực. Màn quản trị cũng hỏi định kỳ (C5).
+7. **GitHub Actions**: CI, triển khai, sao lưu CSDL hằng tuần, chạy kiểm trùng khít Python↔web (Neon không tạm dừng dự án, chỉ ngủ máy tính sau 5 phút rảnh).
 8. Thêm: Cloudflare Turnstile (chống bot), PostHog (phân tích + lỗi, từ C6), nhật ký kiểm toán trong CSDL, i18n VI/EN.
 9. Mô hình dữ liệu dùng **`organization` chung** (loại = trường) để sau này mở cho 12 ngành khác mà không đổi lược đồ.
 10. Làm theo 6 giai đoạn W0…W5, mỗi giai đoạn dùng được trước khi sang giai đoạn sau (§10).
@@ -28,7 +28,7 @@ Kiosk là ứng dụng Windows offline (Python + SQLite + giao diện HTML trong
 | Nhóm | Mô-đun | Tính năng | Trên web ở |
 |---|---|---|---|
 | Workspace | `api_workspace.py`, `cau_hinh_ws.py` | Nhiều không gian làm việc, mẫu, nhập/xuất workspace, từ vựng theo ngành | `term` (học kỳ) trong `organization`; từ vựng = `org_settings` |
-| Tài khoản | `api_tai_khoan.py`, `phan_quyen.py` | Tài khoản cục bộ, mật khẩu, chế độ học sinh | Supabase Auth + `membership` |
+| Tài khoản | `api_tai_khoan.py`, `phan_quyen.py` | Tài khoản cục bộ, mật khẩu, chế độ học sinh | Neon Auth + `membership` |
 | Cổng đăng ký | `api_dang_ky.py`, `api_dang_ky_excel.py` | Giai đoạn, hạn, phòng, GV tự đăng ký / tạo hàng loạt, nạp HS, PIN, CLB (lưu/duyệt/sửa sau mở), nguyện vọng, điểm, tiến độ, nhật ký, xuất Sổ nhập | W2–W4 |
 | Nhập dữ liệu | `api_nhap.py`, `so_nhap.py` | Sổ nhập Excel, CSV CLB / nguyện vọng / chọn bài thi, xem trước, tự nhận dạng | Nhập CSV/Excel ở cổng quản trị (giữ hợp đồng CSV, bất biến 7) |
 | Google Forms | `api_forms*.py`, `forms_dot.py` | Tạo bộ biểu mẫu, nạp phiếu, đối chiếu hai lần, ai chưa đăng ký | Bị thay bằng biểu mẫu trong web; giữ **nhập Forms** làm đường dự phòng |
@@ -64,24 +64,27 @@ Kiosk là ứng dụng Windows offline (Python + SQLite + giao diện HTML trong
 │   ├─ Server Actions + Route Handlers (/api/*)                   │
 │   └─ Python Function  /api/engine/run   ← mã Python của kiosk   │
 └──────────┬──────────────────────┬───────────────────────────────┘
-           │ supabase-js (RLS)    │ service role (chỉ phía máy chủ)
+           │ Data API (RLS, JWT)  │ DATABASE_URL, vai service_role (chỉ máy chủ)
            ▼                      ▼
-┌──────── Supabase (ap-southeast-1, Free) ────────┐      ┌─ Brevo ─┐
-│ Postgres + RLS │ Auth (Google, OTP email) │     │─SMTP─│ 300/ngày│
-│ Storage (ảnh, video demo) │ Realtime (admin)    │      └─────────┘
+┌──────── Neon (aws-ap-southeast-1, Free) ────────┐      ┌─ Brevo ─┐
+│ Postgres + RLS │ Data API │ Neon Auth (Google,  │─SMTP─│ 300/ngày│
+│ OTP email)                                      │      └─────────┘
+└─────────────────────────────────────────────────┘
+┌──────── Vercel Blob (riêng tư) ─────────────────┐
+│ Video/ảnh bài thi MEDIA; sổ cái public.media_object│
 └─────────────────────────────────────────────────┘
            ▲
 ┌──────── GitHub ─────────────────────────────────┐
 │ Mã │ Actions: CI, kiểm trùng khít Python↔web,   │
 │    │ sao lưu tuần (pg_dump → artifact mã hoá),  │
-│    │ ping chống tạm dừng, cron đóng/mở cổng     │
+│    │ cron đóng/mở cổng                          │
 └─────────────────────────────────────────────────┘
 Phụ: Cloudflare Turnstile (chống bot), PostHog (phân tích + lỗi, từ C6).
 ```
 
 **Nguyên tắc:**
 - Một codebase, một lần triển khai. Không máy chủ riêng.
-- Trình duyệt chỉ nói chuyện với Supabase qua RLS; mọi thao tác nhạy cảm (chạy xếp, chấm bài, đổi giai đoạn) đi qua Server Action kiểm quyền rồi mới dùng khoá service role.
+- Mọi đọc/ghi của người dùng đi qua Data API của Neon bằng JWT Neon Auth của CHÍNH họ, nên RLS là ranh giới; thao tác nhạy cảm (chạy xếp, chấm bài, đổi giai đoạn) đi qua Server Action kiểm quyền rồi mới dùng cửa máy chủ `DATABASE_URL` (vai `service_role`).
 - Hợp đồng `{ok, data, errors}` + `errors=[{code, params}]` (bất biến 6) giữ nguyên cho API web; mã lỗi sinh từ cùng nguồn `i18n_errors.py` (bước build xuất JSON).
 - Ứng dụng giữ tính **di động** (không dùng tính năng chỉ Vercel có ngoài Python Function) để chuyển sang Netlify nếu trường trả tiền.
 
@@ -261,7 +264,8 @@ Bản TS nhỏ (Gale–Shapley học sinh đề nghị + một CLB SELECTIVE + b
 |---|---|---|---|
 | **GitHub** | Mã, CI/CD, cron, sao lưu | Actions free cho kho công khai; kho riêng có phút giới hạn | `gh` |
 | **Vercel Hobby** | Next.js + Python Function, tên miền `*.vercel.app` | Phi thương mại; giới hạn thời gian/kích thước hàm | Vercel MCP |
-| **Supabase Free** | Postgres, Auth, Storage, Realtime | 500 MB CSDL, 1 GB tệp, 50.000 MAU, ~200 kết nối Realtime, **tạm dừng sau 7 ngày không hoạt động**, không có PITR | Supabase connector (chỉ dự án TEST) |
+| **Neon Free** (C0–C8, thay Supabase) | Postgres + RLS, Data API, Neon Auth (Google, OTP email) | 100 CU-giờ/tháng, dung lượng gói Free (kiểm lại ở trang giá), ngủ sau 5 phút rảnh, không tạm dừng dự án; Neon Auth 60.000 MAU | Neon MCP (nhánh thử; nhánh chính chỉ qua migration đã duyệt) |
+| **Vercel Blob** (C4) | Tệp MEDIA của bài thi (kho riêng tư) | Theo gói Hobby (kiểm lại) | Bảng điều khiển Vercel (Truong) |
 | **Brevo Free** | SMTP cho Auth + thông báo | 300 email/ngày | Brevo MCP |
 | **Cloudflare Turnstile** | Chống bot ở form đăng ký/đăng nhập | Free | Bảng điều khiển (Truong) |
 | **PostHog Free** (C6, thay Sentry) | Phân tích trang + theo dõi lỗi (trình duyệt, máy chủ Next, hàm động cơ) | 1 triệu sự kiện/tháng, 100.000 lỗi/tháng, chỉ 1 dự án (tách test/prod bằng thuộc tính `environment`); chế độ không cookie, không hồ sơ người, không ghi phiên | Bảng điều khiển (Truong) |
@@ -270,8 +274,9 @@ Bản TS nhỏ (Gale–Shapley học sinh đề nghị + một CLB SELECTIVE + b
 Không cần: máy chủ Python riêng, Redis, hàng đợi trả tiền.
 
 **Lưu ý quan trọng:**
-- Supabase Auth mặc định gửi rất ít email/giờ: **bắt buộc cấu hình SMTP riêng (Brevo)** trước ngày mở cổng.
-- Supabase có 2 dự án free: `clubmatch-test` (Claude/MCP được dùng) và `clubmatch-prod` (chỉ thay đổi qua migration đã duyệt trong kho).
+- Neon Auth cần SMTP riêng (Brevo) trước ngày mở cổng để gửi mã email.
+- Neon: thử trên nhánh riêng (ví dụ `c1-chay-sach`), nhánh chính chỉ thay đổi qua migration đã duyệt trong kho (`web/neon/migrations/`).
+- C8 (12/12/2026): đã gỡ hết Supabase (gói npm, biến môi trường, nền thử `stub_supabase.sql`, khối Realtime/Storage trong migration).
 
 ---
 
@@ -280,15 +285,15 @@ Không cần: máy chủ Python riêng, Redis, hàng đợi trả tiền.
 | Câu hỏi | Trả lời |
 |---|---|
 | Website chạy ở đâu? | **Vercel**, gói Hobby, địa chỉ `<ten>.vercel.app`. Vùng hàm: Singapore (`sin1`) cho gần CSDL. |
-| Dữ liệu nằm ở đâu? | **Supabase, vùng Singapore (ap-southeast-1)** — gần Việt Nam nhất trong các vùng có sẵn. Trường phải đồng ý lưu ngoài Việt Nam (câu hỏi mở, Nghị định 13/2023). |
+| Dữ liệu nằm ở đâu? | **Neon, vùng Singapore (aws-ap-southeast-1)** — gần Việt Nam nhất trong các vùng có sẵn. Trường phải đồng ý lưu ngoài Việt Nam (câu hỏi mở, Nghị định 13/2023). |
 | Mã nằm ở đâu? | **GitHub**, kho hiện tại, thư mục mới `web/` (monorepo: động cơ Python dùng chung với kiosk). |
-| Tệp (ảnh CLB, video) ở đâu? | Supabase Storage (1 GB). Video "cách hoạt động" đặt YouTube (không tốn dung lượng). |
+| Tệp (ảnh CLB, video) ở đâu? | Vercel Blob, kho riêng tư (C4). Video "cách hoạt động" đặt YouTube (không tốn dung lượng). |
 | Email gửi từ đâu? | Brevo; địa chỉ gửi tạm là email đã xác minh của dự án, sau này tên miền riêng. |
 | Sao lưu ở đâu? | GitHub Actions `pg_dump` hằng tuần → mã hoá → artifact riêng tư (giữ 90 ngày). |
-| Khi trường trả tiền? | Chuyển hosting sang Netlify (cho phép thương mại); Supabase giữ nguyên. |
+| Khi trường trả tiền? | Chuyển Vercel sang gói trả phí hoặc hosting khác cho phép thương mại; Neon giữ nguyên (mã không dùng tính năng chỉ một nhà cung cấp có). |
 | Kiosk Windows còn dùng? | Có: là chế độ offline và công cụ đối chiếu; web xuất được Sổ nhập cho kiosk và ngược lại. |
 
-**Tải cao điểm** (1.000 HS/giờ): trung bình < 1 yêu cầu/giây, đỉnh ước ~20–50/giây — trong khả năng của Vercel + Supabase free nếu: dùng connection pooler của Supabase, cache trang CLB 15 giây, bộ đếm chỗ đọc từ một view tổng hợp, không mở Realtime cho học sinh. Thử tải bằng k6 trên dự án TEST trước khi dùng thật (W2).
+**Tải cao điểm** (1.000 HS/giờ): trung bình < 1 yêu cầu/giây, đỉnh ước ~20–50/giây — trong khả năng của Vercel + Neon free nếu: dùng connection pooler của Neon, cache trang CLB 15 giây, bộ đếm chỗ đọc từ một view tổng hợp, chỉ hỏi định kỳ (không kết nối thời gian thực). Thử tải bằng k6 trên dự án TEST trước khi dùng thật (W2).
 
 ---
 
@@ -320,11 +325,11 @@ Mã mục mới đề xuất (cần Truong duyệt để thêm vào sổ đăng 
 | Rủi ro | Mức | Giảm thiểu |
 |---|---|---|
 | Python Function của Vercel không đủ thời gian/kích thước cho pipeline | Trung bình | Spike ở W0; dự phòng GitHub Actions (D) hoặc Pyodide (C) |
-| Realtime vượt 200 kết nối nếu mở cho HS | Cao nếu làm sai | Thăm dò cache 15 s cho HS; Realtime chỉ admin |
+| Hỏi định kỳ quá dày làm cạn CU-giờ của Neon | Trung bình | Cache 15 s cho HS; admin hỏi định kỳ có giãn cách (C5) |
 | Email OTP vượt 300/ngày | Cao ngày mở cổng | Google là chính; hàng đợi có trần; mã mời không cần email |
 | Rò đáp án quiz | Trung bình | Đáp án chỉ service role; chấm ở máy chủ; test RLS |
 | Lệch kết quả web vs kiosk | Cao (mất tin cậy) | Cùng mã Python + test trùng khít trong CI |
-| Supabase tạm dừng giữa kỳ | Trung bình | Ping cron; kiểm điều khoản (ping có được phép không) |
+| Neon ngủ máy tính làm chậm lần gọi đầu | Thấp | Ngủ sau 5 phút rảnh, thức lại trong vài trăm ms; không cần ping |
 | Dữ liệu trẻ vị thành niên | Cao | Đồng ý của trường + phụ huynh, thu tối thiểu (không SĐT, không ngày sinh đầy đủ), xoá theo yêu cầu, cố vấn pháp lý |
 
 ---

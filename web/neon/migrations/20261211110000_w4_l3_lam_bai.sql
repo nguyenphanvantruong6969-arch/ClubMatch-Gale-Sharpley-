@@ -2,9 +2,9 @@
 --   * w4_de_thi tra them server_now (dong ho may chu) de trinh duyet chi hien thi gio con lai, khong tu quyet.
 --   * luu_cau tra them `fast` (tra loi nhanh hon nguong -> trinh duyet hien nhac) va kiem tra tep MEDIA o may chu.
 --   * bao_co: trinh duyet bao so lan roi tab (chi la co, tang don dieu, khong bao gio loai thi sinh).
---   * Kho `challenge-media` (rieng tu) + policy storage.objects: hoc sinh chi tai len bai CUA MINH dang lam, doc chi chu bai /
---     nguoi cham duoc phan cong / admin. Chi chay khi co schema `storage` (Supabase); Postgres thuong bo qua.
--- Gioi han MEDIA: dung luong (30 MiB) va MIME do KHO va ham nay ep that su (doc storage.objects); thoi luong <= 30 giay do
+--   * media_upload_ok / media_read_ok: hoc sinh chi tai len bai CUA MINH dang lam, doc chi chu bai / nguoi cham duoc phan cong /
+--     admin (C4: route Vercel Blob goi hai ham nay). C8: bo khoi kho + policy storage.objects cua Supabase.
+-- Gioi han MEDIA: dung luong (30 MiB) va MIME do ham nay ep that su (tu C4 doc public.media_object); thoi luong <= 30 giay do
 -- trinh duyet KHAI (may chu khong giai ma duoc video) va chi la tang kiem tra thu hai; nguoi cham thay clip dai hon thi cho diem 0.
 
 create or replace function public.w4_de_thi(p_attempt uuid) returns jsonb
@@ -225,23 +225,3 @@ revoke all on function public.media_kiem_tra(uuid, uuid, jsonb), public.bao_co(u
   public.media_upload_ok(text), public.media_read_ok(text) from public, anonymous, authenticated;
 grant execute on function public.bao_co(uuid, integer), public.media_attempt_of(text), public.media_upload_ok(text),
   public.media_read_ok(text) to authenticated, service_role;
-
--- ------------------------------------------------------------------ kho challenge-media (chi khi co schema storage)
-do $$
-begin
-  if to_regclass('storage.objects') is not null and to_regclass('storage.buckets') is not null then
-    execute $q$insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-      values ('challenge-media', 'challenge-media', false, 31457280,
-              array['video/mp4', 'video/webm', 'video/quicktime', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'])
-      on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit,
-        allowed_mime_types = excluded.allowed_mime_types$q$;
-    execute 'alter table storage.objects enable row level security';
-    execute 'drop policy if exists challenge_media_insert on storage.objects';
-    execute $q$create policy challenge_media_insert on storage.objects for insert to authenticated
-      with check (bucket_id = 'challenge-media' and public.media_upload_ok(name))$q$;
-    execute 'drop policy if exists challenge_media_select on storage.objects';
-    execute $q$create policy challenge_media_select on storage.objects for select to authenticated
-      using (bucket_id = 'challenge-media' and public.media_read_ok(name))$q$;
-    -- Khong co policy update/delete: tep da tai len khong sua/xoa duoc tu trinh duyet (moi lan chon tep la ten moi).
-  end if;
-end $$;

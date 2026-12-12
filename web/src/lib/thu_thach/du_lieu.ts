@@ -2,7 +2,7 @@
  * Đọc/ghi thử thách qua `Rest` bằng token của CHÍNH giáo viên (RLS quyết quyền). Không có đáp án ở file này:
  * đáp án chỉ đọc được ở `dich_vu.ts` (khóa service role, chỉ gọi từ trang giáo viên và đường xuất JSON).
  */
-import type { Kq, Loi, Rest } from "../supabase/rest";
+import type { Kq, Loi, Rest } from "../db/rest";
 import { thanSoanCau, type CauHoi, type CoCau, type DapAn, type DoKho, type LoaiCau, type LoaiThuThach } from "./ngan_hang";
 
 export interface ThuThach {

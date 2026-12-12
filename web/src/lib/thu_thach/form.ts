@@ -2,7 +2,7 @@
  * Đổi dữ liệu biểu mẫu (FormData / chuỗi) của màn hình soạn thử thách thành dữ liệu có kiểu, và ngược lại cho ô nhập ngày giờ.
  * Thuần và kiểm được bằng test; máy chủ vẫn kiểm lại bằng `kiemTraCau` rồi SQL (RLS + trigger) mới là hàng rào cuối.
  */
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 import { CO_CAU_MAC_DINH, DO_KHO, kiemTraCoCau, NHOM, TOI_DA_DAP_AN, type CauHoi, type CoCau, type DoKho, type LoaiCau, type LoaiThuThach } from "./ngan_hang";
 
 type Nguon = { get(k: string): FormDataEntryValue | null };

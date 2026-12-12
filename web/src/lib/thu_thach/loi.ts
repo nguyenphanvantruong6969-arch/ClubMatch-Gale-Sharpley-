@@ -1,6 +1,6 @@
 /** Mã lỗi thử thách -> câu chữ: thêm "Câu số N" khi lỗi có `vi_tri`, và dịch tên độ khó trong `ngan_hang_thieu`. Thuần. */
 import { moTaLoi, type Dich } from "../hoc_ky/loi";
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 
 /**
  * @param hh bộ dịch `hocKy` (lỗi); @param t bộ dịch `thuThach` (nhãn). `coMa` kiểm khoá lỗi có tồn tại.

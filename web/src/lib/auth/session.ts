@@ -1,5 +1,5 @@
 import "server-only";
-import { cauHinhTuMoiTruong, Rest } from "@/lib/supabase/rest";
+import { cauHinhTuMoiTruong, Rest } from "@/lib/db/rest";
 import { emailTrongToken, idNguoiDung } from "./phien";
 import { portalFor, type MembershipRow, type Portal } from "./portal";
 import { layJwt } from "./token";

@@ -6,8 +6,7 @@
 --  tien_do_dang_ky(term)   admin của trường: đếm đã nộp / nháp / chưa bắt đầu theo lớp. Chỉ số đếm + tên lớp, KHÔNG có hàng nguyện vọng.
 --  nhac_dang_ky(term)      admin: tạo thông báo trong ứng dụng cho HS chưa nộp (tối đa 1 lần / 24 giờ / HS). Không gửi email ở đây
 --                          (email chỉ qua hạn mức ngày của W2 `email_quota`, do bước gửi thư riêng đảm nhiệm).
---  Realtime: bảng registration vào publication supabase_realtime (nếu có) để màn hình tiến độ của admin tự cập nhật;
---            RLS vẫn áp dụng cho Realtime nên học sinh không nhận được dòng của người khác. Gói của học sinh KHÔNG đăng ký kênh nào.
+--  Tiến độ của admin tự làm mới bằng hỏi định kỳ (C5). C8: bỏ khối Realtime của Supabase. Gói của học sinh KHÔNG đăng ký kênh nào.
 
 create or replace function public.luu_dang_ky(p_term uuid, p_ngay jsonb, p_nop boolean) returns jsonb
 language plpgsql set search_path = ''
@@ -164,12 +163,3 @@ revoke all on function public.luu_dang_ky(uuid, jsonb, boolean), public.tien_do_
   from public, anonymous, authenticated;
 grant execute on function public.luu_dang_ky(uuid, jsonb, boolean), public.tien_do_dang_ky(uuid), public.nhac_dang_ky(uuid)
   to authenticated, service_role;
-
--- Realtime cho admin (bỏ qua khi không phải Supabase: không có publication).
-do $$
-begin
-  if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
-     and not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'registration') then
-    alter publication supabase_realtime add table public.registration;
-  end if;
-end $$;

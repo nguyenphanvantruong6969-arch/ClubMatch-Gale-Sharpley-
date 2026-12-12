@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-12 — C8 (web): gỡ hẳn Supabase; dự án chỉ chạy trên Neon (Data API + Neon Auth), Vercel Blob, Brevo, PostHog
+
+- Gỡ gói `@supabase/ssr` và `@supabase/supabase-js` (`package.json`, `package-lock.json`). `@supabase/auth-js` còn trong khoá vì là gói con của `@neon/auth`, mã của ta không nhập.
+- `web/src/lib/supabase/rest.ts` chuyển thành `web/src/lib/db/rest.ts`: `cauHinhTuMoiTruong` chỉ đọc `NEON_DATA_API_URL` (https, kết thúc `/rest/v1`); bỏ `anonKey` và tiêu đề `apikey`. Mọi chỗ nhập đổi đường dẫn.
+- Migration chuyển `web/supabase/migrations/` sang `web/neon/migrations/`. Bỏ khối Realtime (`supabase_realtime`) ở W3-L4 và khối kho + policy `storage.objects` ở W4-L3: hai khối này vốn tự bỏ qua trên Neon nên danh mục CSDL của Neon không đổi.
+- `web/api/so_nhap/xuat.py`: bỏ đường dự phòng Supabase; chỉ còn `NEON_DATA_API_URL` (http chỉ cho 127.0.0.1/localhost để thử).
+- CI (`.github/workflows/web.yml`): bỏ bước "Cùng ma trận trên stub Supabase" và các biến Supabase giả. Bỏ `SUPABASE_SERVICE_ROLE_KEY` khỏi `check-bundle-secrets.mjs`; `.env.example` bỏ 4 biến Supabase; thông báo `chua_cau_hinh` (vi/en) nói `NEON_DATA_API_URL`.
+- Thử: xoá `web/supabase/tests/stub_supabase.sql`, `chuyen_doi.sang_supabase` và biến `W2_DB_KIEU`; ma trận RLS chỉ chạy trên `stub_neon.sql`. Bỏ các test policy `storage.objects` trong `test_w4_l3.py` và `test_doi_nguoc_sang_supabase` trong `test_c1_neon.py`. `test_w3_xuat_auth.py` dùng Data API Neon giả (không apikey); `test_c7_xuat_neon.py`: biến Supabase không còn tác dụng.
+- `KIEN_TRUC_WEB.md` §1, §3, §8, §9, rủi ro: Neon + Neon Auth + Vercel Blob thay Supabase.
+- Kiểm: vitest 444 đạt; lint, typecheck, `next build` với khoá canh + `check-bundle-secrets` sạch; ma trận RLS W2–W4 trên Postgres 16 (nền Neon) đạt.
+
 ## 2026-12-12 — C7 (web): cơ sở dữ liệu đủ trên Neon (nhánh thử), cổng xuất Sổ nhập hỏi Data API của Neon, động cơ trùng khít 20 seed
 
 - Nhánh thử Neon `c1-chay-sach` (chưa phải nhánh chính): đã chạy đủ 9 migration còn lại sau W2 theo đúng thứ tự (học kỳ W3, sao chép, đăng ký; thử thách W4, làm bài, chấm điểm, hai bản sửa; sổ cái tệp C4). So danh mục với một Postgres 16 cục bộ chạy cùng các tệp: trùng 27 bảng, 93 hàm (khác duy nhất một dòng chú thích trong `guard_guardian_link_update` của W2, đã có từ C1), cột, 73 policy, quyền bảng, quyền gọi hàm, ràng buộc, chỉ mục, trigger. Khối `supabase_realtime` và kho `storage` tự bỏ qua trên Neon như thiết kế. Không xoá hay đặt lại gì.

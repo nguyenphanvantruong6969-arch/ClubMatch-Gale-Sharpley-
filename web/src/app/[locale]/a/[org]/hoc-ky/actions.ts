@@ -4,13 +4,13 @@ import { GIAI_DOAN, type GiaiDoan, type LoaiClb } from "@/lib/hoc_ky/giai_doan";
 import { chuyenGiaiDoan, docHocKy, nhacDangKy, saoChepHocKy, tachMaHocSinh } from "@/lib/hoc_ky/du_lieu";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
-import type { Kq, Loi } from "@/lib/supabase/rest";
+import type { Kq, Loi } from "@/lib/db/rest";
 
 type F = FormData;
 const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
-/** Mọi thao tác: kiểm đầu vào cơ bản, gọi Supabase bằng token của người dùng (RLS quyết quyền), rồi quay lại trang kèm thông báo. */
-async function chay(f: F, termTrang: boolean, lam: (p: { rest: import("@/lib/supabase/rest").Rest; uid: string }, termId: string, orgId: string) => Promise<Kq<unknown> | Loi>, ok: (d: unknown) => { ok: string; params?: object }) {
+/** Mọi thao tác: kiểm đầu vào cơ bản, gọi Data API của Neon bằng token của người dùng (RLS quyết quyền), rồi quay lại trang kèm thông báo. */
+async function chay(f: F, termTrang: boolean, lam: (p: { rest: import("@/lib/db/rest").Rest; uid: string }, termId: string, orgId: string) => Promise<Kq<unknown> | Loi>, ok: (d: unknown) => { ok: string; params?: object }) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");

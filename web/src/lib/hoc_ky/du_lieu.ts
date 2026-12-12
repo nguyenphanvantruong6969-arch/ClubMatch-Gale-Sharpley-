@@ -5,7 +5,7 @@
 import type { GiaiDoan, LoaiClb } from "./giai_doan";
 import { GIAI_DOAN } from "./giai_doan";
 import type { Medal } from "./huy_chuong";
-import type { Kq, Loi, Rest } from "../supabase/rest";
+import type { Kq, Loi, Rest } from "../db/rest";
 import type { DauVaoXuat, NguyenVongXuat } from "./xuat_so_nhap";
 import { banDoDiem, type HangDiem } from "../thu_thach/diem";
 

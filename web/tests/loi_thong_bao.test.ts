@@ -11,10 +11,10 @@ const doc = (p: string) => readFileSync(goc(p), "utf-8");
 function maLoiTrongMa(): Set<string> {
   const ma = new Set<string>();
   const them = (s: string, re: RegExp) => { for (const m of s.matchAll(re)) ma.add(m[1]); };
-  for (const f of ["src/lib/hoc_ky/giai_doan.ts", "src/lib/hoc_ky/loai_clb.ts", "src/lib/supabase/rest.ts"]) {
+  for (const f of ["src/lib/hoc_ky/giai_doan.ts", "src/lib/hoc_ky/loai_clb.ts", "src/lib/db/rest.ts"]) {
     them(doc(f), /(?:\bl\(|\bloi\(|\bthat(?:<[^>]*>)?\()\s*"([a-z_0-9]+)"/g);
   }
-  them(doc("src/lib/supabase/rest.ts"), /return "([a-z_0-9]+)";/g);
+  them(doc("src/lib/db/rest.ts"), /return "([a-z_0-9]+)";/g);
   for (const f of ["src/app/[locale]/a/[org]/hoc-ky/actions.ts", "src/app/[locale]/t/[org]/actions.ts", "src/app/api/hoc-ky/[term]/so-nhap/route.ts",
     "src/app/[locale]/s/[org]/actions.ts", "src/app/api/dang-ky/[term]/cho/route.ts"]) {
     them(doc(f), /\bsai\("([a-z_0-9]+)"/g);
@@ -29,13 +29,13 @@ function maLoiTrongMa(): Set<string> {
     "src/lib/thu_thach/api_diem.ts"]) {
     them(doc(f), /(?:\be\(|\bloi\(\d+, |code: )"([a-z_0-9]+)"/g);
   }
-  for (const f of readdirSync(goc("supabase/migrations")).filter((x) => x.includes("_w4_"))) {
-    them(doc(`supabase/migrations/${f}`), /w4_loi\('([a-z_0-9]+)'/g);
-    them(doc(`supabase/migrations/${f}`), /'code',\s*'([a-z_0-9]+)'/g);
-    them(doc(`supabase/migrations/${f}`), /\be := '([a-z_0-9]+)'/g);        // mã lỗi từng dòng của nhap_diem_csv
+  for (const f of readdirSync(goc("neon/migrations")).filter((x) => x.includes("_w4_"))) {
+    them(doc(`neon/migrations/${f}`), /w4_loi\('([a-z_0-9]+)'/g);
+    them(doc(`neon/migrations/${f}`), /'code',\s*'([a-z_0-9]+)'/g);
+    them(doc(`neon/migrations/${f}`), /\be := '([a-z_0-9]+)'/g);        // mã lỗi từng dòng của nhap_diem_csv
   }
-  for (const f of readdirSync(goc("supabase/migrations")).filter((x) => x.includes("_w3_"))) {
-    const s = doc(`supabase/migrations/${f}`);
+  for (const f of readdirSync(goc("neon/migrations")).filter((x) => x.includes("_w3_"))) {
+    const s = doc(`neon/migrations/${f}`);
     them(s, /'code',\s*'([a-z_0-9]+)'/g);
     them(s, /then '([a-z_0-9]+)'/g);
   }

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""W3 L2: ma tran RLS cho web/supabase/migrations/*_w3_hoc_ky.sql (term, session_day, club, club_staff, reserve_*,
+"""W3 L2: ma tran RLS cho web/neon/migrations/*_w3_hoc_ky.sql (term, session_day, club, club_staff, reserve_*,
 registration, preference, medal, view club_demand, ham chuyen_giai_doan).
 
-Dung lai ha tang Postgres tam cua tests/test_w2_rls.py (stub Supabase + moi migration + fixture W2); them du lieu W3.
+Dung lai ha tang Postgres tam cua tests/test_w2_rls.py (stub Neon + moi migration + fixture W2); them du lieu W3.
 Moi lan thu ghi nam trong BEGIN ... ROLLBACK. Khong co Postgres thi skip (nhu W2).
 
 Vai (tu fixture W2): a1 admin O1, a2 admin O2, s1/s2 HS O1, s3 HS O2, p1 phu huynh DA xac minh cua s1, p2 chua xac minh cua s2,
@@ -691,7 +691,7 @@ def test_bang_chuyen_trung_voi_typescript(pg):  # noqa: F811
 
 def test_ma_loi_guard_cua_sql_co_trong_typescript(pg):  # noqa: F811
     ts = open(os.path.join(ROOT, "web", "src", "lib", "hoc_ky", "giai_doan.ts"), encoding="utf-8").read()
-    files = sorted(glob.glob(os.path.join(ROOT, "web", "supabase", "migrations", "*_w3_*.sql")))
+    files = sorted(glob.glob(os.path.join(ROOT, "web", "neon", "migrations", "*_w3_*.sql")))
     # L4 co ma loi cua hoc sinh (luu_dang_ky), khong phai ma chuyen giai doan
     sql = "".join(open(f, encoding="utf-8").read() for f in files if "_w3_l4_" not in f)
     ma_sql = set(re.findall(r"'((?:chua_|ngay_|tuyen_chon_|cong_mo_|demand_review_|khieu_nai_|chuyen_khong_)[a-z_0-9]+)'", sql))

@@ -4,7 +4,7 @@
  * và mọi cách đặt đều với tới được bằng `datHuyChuongVaoO`).
  */
 import { doiThuTu, hoanDoi, macDinh, type Loai, type Medal, type TrangThaiNgay } from "./huy_chuong";
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 
 export const TOI_DA_NGUYEN_VONG = 10;
 /** Chu kỳ cập nhật bộ đếm chỗ (giây): KHÔNG nhỏ hơn 15 (KIEN_TRUC §1.6; không dùng Realtime cho học sinh). */

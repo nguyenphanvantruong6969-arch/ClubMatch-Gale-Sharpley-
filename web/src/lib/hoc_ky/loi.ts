@@ -1,5 +1,5 @@
 /** Mã lỗi `{code, params}` -> câu chữ qua messages `hocKy.loi.*` (cả vi và en). Hàm thuần: test truyền bộ dịch giả. */
-import type { Loi } from "../supabase/rest";
+import type { Loi } from "../db/rest";
 
 export type Dich = (khoa: string, tham?: Record<string, string | number>) => string;
 

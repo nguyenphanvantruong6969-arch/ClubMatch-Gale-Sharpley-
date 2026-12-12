@@ -2,7 +2,7 @@
 """C7: cổng xác thực của web/api/so_nhap/xuat.py hỏi Data API của Neon trước (không mạng thật: `mo` giả bắt Request).
 
 Bảo đảm: có NEON_DATA_API_URL hợp lệ (https, kết thúc /rest/v1) thì gọi `<url>/rpc/term_admin` bằng CHÍNH token của người gọi,
-KHÔNG gửi apikey, và Neon được ưu tiên hơn Supabase. Địa chỉ Neon sai dạng thì không dùng (rơi về Supabase hoặc đóng kín)."""
+KHÔNG gửi apikey. Địa chỉ Neon sai dạng thì đóng kín. C8: biến Supabase không còn tác dụng (đã gỡ đường dự phòng)."""
 import importlib.util
 import io
 import json
@@ -67,11 +67,12 @@ def test_neon_nhan_dung_token_khong_co_apikey(mod, env):
     assert json.loads(req.data) == {"t": TERM}
 
 
-def test_neon_uu_tien_hon_supabase(mod, env):
-    env.setenv("NEON_DATA_API_URL", NEON)
+def test_bien_supabase_khong_con_tac_dung(mod, env):
     env.setenv("SUPABASE_URL", "https://abc.supabase.co")
     env.setenv("SUPABASE_ANON_KEY", "anon-key")
     log = []
+    assert mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo(log)) == (503, "chua_cau_hinh") and log == []
+    env.setenv("NEON_DATA_API_URL", NEON)
     mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo(log))
     assert log[0].full_url.startswith("https://ep-test-123.") and "apikey" not in {k.lower() for k, _ in log[0].header_items()}
 
@@ -85,8 +86,7 @@ def test_dia_chi_neon_sai_dang_khong_dung(mod, env, sai):
     assert mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo(log)) == (503, "chua_cau_hinh") and log == []
     env.setenv("SUPABASE_URL", "https://abc.supabase.co")
     env.setenv("SUPABASE_ANON_KEY", "anon-key")
-    mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo(log))
-    assert log[0].full_url == "https://abc.supabase.co/rest/v1/rpc/term_admin"
+    assert mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo(log)) == (503, "chua_cau_hinh") and log == []
 
 
 def test_neon_tra_false_hoac_401_thi_tu_choi(mod, env):

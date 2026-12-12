@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
-import type { Loi } from "@/lib/supabase/rest";
+import type { Loi } from "@/lib/db/rest";
 import { docThuThach, luuCau, suaDuoc, suaThuThach, taoThuThach, xoaCau, xoaThuThach, docCauHoi } from "@/lib/thu_thach/du_lieu";
 import { docCaiDat, docCauHoi as docCauTuForm } from "@/lib/thu_thach/form";
 import { docJson, kiemTraCau, TOI_DA_CAU, TOI_DA_JSON } from "@/lib/thu_thach/ngan_hang";

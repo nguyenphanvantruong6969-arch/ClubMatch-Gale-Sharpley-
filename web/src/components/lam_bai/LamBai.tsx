@@ -5,7 +5,7 @@ import {
   apDungKetQuaLuu, cauHienTai, conLaiCauGiay, conLaiGiay, gioVn, idLuotHienTai, kiemTraTep, laLoiKetThuc, laLoiTamThoi, LOI_MANG, loaiMedia, manHinhTuDe, moTaConLai,
   thanTraLoi, tienDo, tinhLech, type CauLamBai, type DeThi, type DuLieuLuu,
 } from "@/lib/lam_bai/trang_thai";
-import type { Loi } from "@/lib/supabase/rest";
+import type { Loi } from "@/lib/db/rest";
 
 export interface ThuThachHs {
   id: string; kind: "QUIZ" | "MEDIA"; title: string; durationSec: number; perQuestionSec: number | null; firstSessionCheck: boolean; closesAt: string;

@@ -1,6 +1,6 @@
 import { layToken } from "@/lib/auth/phien";
 import { UUID } from "@/lib/portal/dieu_huong";
-import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/supabase/rest";
+import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy } from "@/lib/thu_thach/du_lieu";
 import { docDapAn, khachDichVu } from "@/lib/thu_thach/dich_vu";
 import { xuatJson } from "@/lib/thu_thach/ngan_hang";
