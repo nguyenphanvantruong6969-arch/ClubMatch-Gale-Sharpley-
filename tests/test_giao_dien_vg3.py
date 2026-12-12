@@ -62,7 +62,7 @@ def _vao_hs(pg, ma):
     pg.fill("input[name=ten]", ma)
     pg.fill("input[name=ma]", pin)
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("ol.dk-buoc")
 
 

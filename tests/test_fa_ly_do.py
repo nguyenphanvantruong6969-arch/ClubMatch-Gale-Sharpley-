@@ -190,18 +190,18 @@ def test_cau_giai_thich_khong_chua_ma_hoc_sinh_khac():
 
 def test_cau_theo_mau_v9_1():
     r = {"outcome": "ACCEPTED", "reason": "ACCEPTED", "rank_in_list": 1}
-    assert fa_ly_do.cau_ly_do(r, "CLB X") == "Em được xếp vào CLB X – nguyện vọng 1 của em."
+    assert fa_ly_do.cau_ly_do(r, "CLB X") == "Học sinh được xếp vào CLB X – nguyện vọng 1."
     r = {"outcome": "REJECTED", "reason": "SCORE", "cut_score": 8.0, "diem_em": 6.0}
     assert fa_ly_do.cau_ly_do(r, "CLB X") == (
-        "CLB X đủ chỗ với các bạn có điểm thử thách cao hơn (điểm chuẩn 8, em 6).")
+        "CLB X đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 8, điểm của học sinh 6).")
     r = {"outcome": "REJECTED", "reason": "MEDAL"}
     assert "huy chương cao hơn ở CLB X được xét trước" in fa_ly_do.cau_ly_do(r, "CLB X")
     r = {"outcome": "REJECTED", "reason": "LOTTERY", "n_hoa": 3, "k_cho": 2, "waitlist_pos": 1}
     cau = fa_ly_do.cau_ly_do(r, "CLB X")
-    assert "bằng 3 bạn khác ở mọi tiêu chí, tranh 2 chỗ cuối" in cau and "thứ 1 danh sách chờ" in cau
+    assert "bằng 3 học sinh khác ở mọi tiêu chí, tranh 2 chỗ cuối" in cau and "thứ 1 danh sách chờ" in cau
     assert "ưu tiên bù" not in cau                      # D1 hoãn: không hứa điều chưa có
     r = {"outcome": "REMOVED", "reason": "BELOW_PASS", "cut_score": 5}
-    assert fa_ly_do.cau_ly_do(r, "CLB X") == "Em chưa đạt mốc 5 điểm của CLB X."
+    assert fa_ly_do.cau_ly_do(r, "CLB X") == "Học sinh chưa đạt mốc 5 điểm của CLB X."
     r = {"outcome": "REMOVED", "reason": "CLUB_CLOSED"}
     assert fa_ly_do.cau_ly_do(r, "CLB X") == (
         "CLB X không đủ thành viên tối thiểu nên tạm không mở kỳ này.")
