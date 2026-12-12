@@ -37,7 +37,7 @@ _NHAN_BUOI = {ma: nhan for nhan, ma in NHAN_BUOI}
 _BUOI_MAC_DINH = "__mac_dinh__"
 # Khớp khoá ưu tiên FA (`fa_daa.ly_do_ket_qua`): giữ chỗ, điểm thi (chỉ CLB có thi), huy chương cao hơn trước (Vàng 60 >
 # Bạc 30 > Đồng 10 > chưa đặt 0), rồi bốc thăm.
-CHU_THICH_HUY_CHUONG = ("Huy chương: khi các bạn bằng nhau ở các bước trước, bạn đặt huy chương cao hơn "
+CHU_THICH_HUY_CHUONG = ("Huy chương: khi các học sinh bằng nhau ở các bước trước, học sinh đặt huy chương cao hơn "
                         "(Vàng, rồi Bạc, rồi Đồng) được xét trước; chưa đặt huy chương thì xét sau; "
                         "vẫn bằng nhau thì bốc thăm.")
 
@@ -54,7 +54,7 @@ def tom_tat_dong(ra_buoi: list, giong: str = fa_ly_do.GIONG_HOC_SINH) -> str:
     `giong` "giao_vien": cùng câu nhưng nói "Học sinh" (khung tra cứu của giáo viên / quản trị)."""
     if not ra_buoi:
         return ""
-    em = "Học sinh" if giong == fa_ly_do.GIONG_GIAO_VIEN else "Em"
+    em = "Học sinh" if giong == fa_ly_do.GIONG_GIAO_VIEN else "Học sinh"
     co = [b for b in ra_buoi if b["ket_qua"]]
     if len(ra_buoi) == 1 and not _nhan_buoi(ra_buoi[0]["buoi"]):
         return ("%s được xếp vào %s." % (em, co[0].get("ten_clb") or co[0]["ket_qua"])) if co else \
@@ -73,15 +73,15 @@ def cac_buoc_tiep(tinh_nang: dict | None, giong: str = fa_ly_do.GIONG_HOC_SINH) 
     ra = []
     if t.get("vong_2"):
         ra.append("Nhà trường có vòng 2 cho các học sinh chưa có CLB: học sinh theo dõi thông báo và đăng ký lại."
-                  if gv else "Nhà trường có vòng 2 cho các em chưa có CLB: em theo dõi thông báo và đăng ký lại.")
+                  if gv else "Nhà trường có vòng 2 cho các học sinh chưa có CLB: học sinh theo dõi thông báo và đăng ký lại.")
     if t.get("moi_cho_trong"):
         ra.append("Nếu CLB còn chỗ trống, nhà trường có thể mời học sinh từ danh sách chờ."
-                  if gv else "Nếu CLB còn chỗ trống, nhà trường có thể mời em từ danh sách chờ: em nhớ trả lời lời mời.")
+                  if gv else "Nếu CLB còn chỗ trống, nhà trường có thể mời học sinh từ danh sách chờ: nhớ trả lời lời mời.")
     if t.get("khieu_nai"):
         so = t.get("so_ngay") or 3
         ra.append("Nếu học sinh thấy dữ liệu bị sai (điểm, nguyện vọng), có thể khiếu nại trong %s ngày." % so if gv else
-                  "Nếu em thấy dữ liệu của em bị sai (điểm, nguyện vọng), em có thể khiếu nại trong %s ngày." % so)
-    ra.append("Học sinh hỏi giáo viên phụ trách để biết thêm." if gv else "Em hỏi giáo viên phụ trách để biết thêm.")
+                  "Nếu thấy dữ liệu bị sai (điểm, nguyện vọng), có thể khiếu nại trong %s ngày." % so)
+    ra.append("Học sinh hỏi giáo viên phụ trách để biết thêm." if gv else "Hỏi giáo viên phụ trách để biết thêm.")
     return ra
 
 
@@ -236,8 +236,8 @@ def _cau_huy_chuong(r, cua_em, ten_clb):
     own = NHAN_HUY_CHUONG.get(cua_em)
     khac = NHAN_HUY_CHUONG.get(cut, str(cut))
     if own:
-        return "Em đặt huy chương %s; các bạn đặt %s ở %s được xét trước." % (own, khac, ten_clb)
-    return "Em chưa đặt huy chương ở %s; các bạn đặt %s được xét trước." % (ten_clb, khac)
+        return "Học sinh đặt huy chương %s; học sinh đặt %s ở %s được xét trước." % (own, khac, ten_clb)
+    return "Chưa đặt huy chương ở %s; học sinh đặt %s được xét trước." % (ten_clb, khac)
 
 
 def _chuan_clb_fa(cid, b):

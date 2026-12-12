@@ -36,7 +36,7 @@ BO_MUC_TIEU = {
     CO_HOI: {
         "id": CO_HOI,
         "tieu_de": {"vi": "Cơ hội như nhau", "en": "Equal chance"},
-        "cau": {"vi": "Mọi em có cơ hội như nhau: bốc thăm, không xét điểm thi.",
+        "cau": {"vi": "Mọi học sinh có cơ hội như nhau: bốc thăm, không xét điểm thi.",
                 "en": "Everyone has the same chance: a lottery, test scores are not used."},
         "luat": {"priority": "tier", "tiers": []},
         "doi_cho": False,

@@ -1,0 +1,145 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0f614ee..b1206b5 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # CHANGELOG
+ 
++## 2026-12-09 — TL1-T1: tham số `gioi_han_nguyen_vong` cho `run_rbda` (ngoài sổ 33 mục; Truong duyệt)
++
++- `rbda_priority_pipeline.py` `run_rbda`: tham số mới `gioi_han_nguyen_vong: Optional[int] = None`. Số nguyên k ≥ 1 thì mỗi học sinh chỉ được xét k nguyện vọng đầu (cắt bản sao của `preferences`, không sửa dữ liệu người gọi); sai kiểu / 0 / âm / bool → `ValueError`. Mặc định None = như cũ. Chưa nối vào `run_rbda_nhieu_buoi`, `api.py`, giao diện (ngoài phạm vi mục). `verify_stability` phải nhận danh sách đã cắt (ghi trong docstring).
++- Không đổi schema, CSV, hay kết quả mặc định: `kiem_nhanh` `trung_khit` 3 bộ × 20 seed trùng khít; `ruff` sạch.
++- Tests: `tests/test_tl1_t1_gioi_han_nguyen_vong.py` (mới, 11). Liên quan xanh: test_wharton, test_bat_bien_may, test_nhieu_buoi (271).
++
+ ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
+ 
+ - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
+diff --git a/docs/ke_hoach/TIEN_DO.md b/docs/ke_hoach/TIEN_DO.md
+index 8989fa1..df8a794 100644
+--- a/docs/ke_hoach/TIEN_DO.md
++++ b/docs/ke_hoach/TIEN_DO.md
+@@ -356,3 +356,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
+ | UX6-L3 (logo, biểu tượng SVG, nút phân đoạn, bảng CLB, form thiết lập cổng) | xong; chờ checker M2 | 2026-11-27 | index.html, style.css, js/05_quan_ly.js, js/075_workspace.js, js/dang_ky_nen.js | tests/test_giao_dien_ux6_l3.py | |
+ | VG3 (dọn giao diện cổng đăng ký) | xong, CI xanh (run 1815) | 2026-11-27 | style.css, js/dang_ky_*.js, tests/test_giao_dien_dk8_l1.py, CHANGELOG.md | tests/test_giao_dien_vg3.py (5) |
+ | CT1 (Xem xét chỉ tiêu: màn chỉ đọc, đề xuất + kết quả sau từng bước, CSV) | xong L1–L4 + CT1-FIX (soát mã: 1, 2, 3b, 4, 5 đã sửa); chờ CI | 2026-11-28 | chi_tieu_ct1.py, api_chi_tieu.py, api.py, phan_quyen.py, i18n_errors.py, i18n_loi.js, index.html, i18n.js, style.css, js/20_xem_xet_chi_tieu.js | tests/test_ct1_khuyen_nghi.py, test_ct1_api.py, test_ct1_ca_kiem_tay.py, test_giao_dien_ct1.py | |
++| TL1-T1 (`gioi_han_nguyen_vong` cho `run_rbda`: chỉ xét k nguyện vọng đầu) | xong; chưa nối vào nhiều buổi / api / giao diện | 2026-12-09 | rbda_priority_pipeline.py, CHANGELOG.md | tests/test_tl1_t1_gioi_han_nguyen_vong.py (11) | |
+diff --git a/rbda_priority_pipeline.py b/rbda_priority_pipeline.py
+index 6fc6fc1..eca011b 100644
+--- a/rbda_priority_pipeline.py
++++ b/rbda_priority_pipeline.py
+@@ -854,6 +854,7 @@ def run_rbda(
+     tier_rank: Optional[dict[str, int]] = None,
+     bo_qua_du_tru: bool = False,
+     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
++    gioi_han_nguyen_vong: Optional[int] = None,
+ ) -> MatchResult:
+     """
+     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
+@@ -882,10 +883,27 @@ def run_rbda(
+             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
+             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
+             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
++        gioi_han_nguyen_vong: số nguyên k ≥ 1 — chính sách "chỉ xét k nguyện vọng đầu" (mục
++            TL1-T1): mỗi học sinh chỉ được xét k nguyện vọng đầu tiên trong `preferences`; em
++            thua cả k thì không có chỗ (None trong `assignment`), kể cả khi CLB thứ k+1 còn
++            trống. Không sửa `preferences` của người gọi. LƯU Ý: `verify_stability` phải nhận
++            danh sách ĐÃ CẮT (`{s: p[:k]}`), nếu không nó coi nguyện vọng bị bỏ là cặp phá vỡ.
++            Mặc định None = như cũ, kết quả trùng khít. Không nhận bool, 0, số âm, số thực.
+ 
+     Returns:
+         MatchResult
+     """
++    if gioi_han_nguyen_vong is not None:
++        if (not isinstance(gioi_han_nguyen_vong, int)
++                or isinstance(gioi_han_nguyen_vong, bool)
++                or gioi_han_nguyen_vong < 1):
++            raise ValueError(
++                "gioi_han_nguyen_vong phai la so nguyen >= 1 hoac None, nhan %r"
++                % (gioi_han_nguyen_vong,)
++            )
++        preferences = {sid: list(prefs[:gioi_han_nguyen_vong])
++                       for sid, prefs in preferences.items()}
++
+     held: dict[str, list[str]] = {cid: [] for cid in clubs}
+     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
+     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}
+diff --git a/tests/test_tl1_t1_gioi_han_nguyen_vong.py b/tests/test_tl1_t1_gioi_han_nguyen_vong.py
+new file mode 100644
+index 0000000..972e288
+--- /dev/null
++++ b/tests/test_tl1_t1_gioi_han_nguyen_vong.py
+@@ -0,0 +1,74 @@
++"""TL1-T1: tham số `gioi_han_nguyen_vong` của `run_rbda` (chỉ xét k nguyện vọng đầu)."""
++import copy
++
++import pytest
++
++import rbda_priority_pipeline as rp
++
++
++def _du_lieu():
++    clubs = {"A": {"capacity": 1, "reserve_capacity": 0},
++             "B": {"capacity": 1, "reserve_capacity": 0},
++             "C": {"capacity": 5, "reserve_capacity": 0}}
++    prefs = {s: ["A", "B", "C"] for s in ("s1", "s2", "s3")}
++    students = {s: {} for s in prefs}
++    tested = {c: {} for c in clubs}
++    applicants = {c: list(prefs) for c in clubs}
++    stb = {"s1": 0, "s2": 1, "s3": 2}
++    return students, clubs, tested, applicants, prefs, stb
++
++
++def _chay(**kw):
++    students, clubs, tested, applicants, prefs, stb = _du_lieu()
++    return rp.run_rbda(students, clubs, tested, applicants, prefs, stb,
++                       lambda s, c: False, **kw)
++
++
++def test_mac_dinh_none_giong_khong_truyen():
++    a, b = _chay(), _chay(gioi_han_nguyen_vong=None)
++    assert a.assignment == b.assignment
++    assert a.rejection_log == b.rejection_log
++    assert a.rank_in_student_pref == b.rank_in_student_pref
++    assert a.rounds_run == b.rounds_run
++
++
++def test_k_lon_hon_hoac_bang_do_dai_giong_khong_gioi_han():
++    goc = _chay()
++    for k in (3, 4, 100):
++        kq = _chay(gioi_han_nguyen_vong=k)
++        assert kq.assignment == goc.assignment
++        assert kq.rejection_log == goc.rejection_log
++
++
++def test_k_bang_2_em_thua_hai_nguyen_vong_dau_khong_duoc_xet_nguyen_vong_3():
++    goc = _chay()
++    assert goc.assignment["s3"] == "C"
++    kq = _chay(gioi_han_nguyen_vong=2)
++    assert kq.assignment == {"s1": "A", "s2": "B", "s3": None}
++
++
++def test_k_bang_1_chi_xet_nguyen_vong_dau():
++    kq = _chay(gioi_han_nguyen_vong=1)
++    assert kq.assignment == {"s1": "A", "s2": None, "s3": None}
++
++
++def test_khong_sua_preferences_cua_nguoi_goi():
++    students, clubs, tested, applicants, prefs, stb = _du_lieu()
++    truoc = copy.deepcopy(prefs)
++    rp.run_rbda(students, clubs, tested, applicants, prefs, stb,
++                lambda s, c: False, gioi_han_nguyen_vong=1)
++    assert prefs == truoc
++
++
++def test_verify_stability_voi_danh_sach_da_cat_ngan():
++    students, clubs, tested, applicants, prefs, stb = _du_lieu()
++    kq = rp.run_rbda(students, clubs, tested, applicants, prefs, stb,
++                     lambda s, c: False, gioi_han_nguyen_vong=2)
++    cat = {s: p[:2] for s, p in prefs.items()}
++    assert not rp.verify_stability(kq, clubs, cat, lambda s, c: False)
++
++
++@pytest.mark.parametrize("sai", [0, -1, 1.5, "2", True])
++def test_gia_tri_khong_hop_le_bi_tu_choi(sai):
++    with pytest.raises(ValueError):
++        _chay(gioi_han_nguyen_vong=sai)

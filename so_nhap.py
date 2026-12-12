@@ -1385,10 +1385,10 @@ def _huong_dan_fa(ra: list, cfg=None) -> list:
         "        Sheet \"%s\", cột Loại: Tự do, Giới hạn hoặc Tuyển chọn (bắt buộc ở chế độ này);" % ten_sheet_clb(cfg),
         "        mỗi buổi cần ít nhất một %s Tự do. Giới hạn / Tuyển chọn cần Chỉ tiêu lớn hơn 0;" % slot_l,
         "        Tuyển chọn cần thêm Điểm sàn.",
-        "        Cột %s (sau cột %s): mỗi em đặt tối đa ba huy chương cho mỗi buổi:" % (
+        "        Cột %s (sau cột %s): mỗi học sinh đặt tối đa ba huy chương cho mỗi buổi:" % (
             TEN_COT_HUY_CHUONG, ten_cot_diem_thi(cfg)),
         "        Vàng / Bạc / Đồng hoặc 60 / 30 / 10, mỗi huy chương một lần mỗi buổi, chỉ đặt vào %s" % slot_l,
-        "        em đã xếp trong nguyện vọng và không phải %s Tự do. Ô trống = không đặt." % slot_l,
+        "        học sinh đã xếp trong nguyện vọng và không phải %s Tự do. Ô trống = không đặt." % slot_l,
         "        Sổ này chỉ dùng được khi chế độ \"Xếp theo loại %s và huy chương\" đang BẬT ở Cài đặt." % slot_l,
         "",
     ]

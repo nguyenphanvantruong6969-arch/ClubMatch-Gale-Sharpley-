@@ -74,12 +74,12 @@
       const muc = (xong, noi, sua) => h("li", {}, h("span.dk-tick" + (xong ? ".on" : ""), { "aria-hidden": "true" }, xong ? "✓" : "!"), h("span.dk-gian", {}, noi), DK.nutNhe("Sửa", sua));
       const kiem = h("ul.dk-kiem", {},
         muc(ph.length, ph.length + " phòng · tổng sức chứa " + ph.reduce((a, x) => a + x.suc_chua, 0), toi("dkKhungPhong")),
-        muc(hs.length, hs.length + " học sinh · " + new Set(hs.map((x) => x.lop)).size + " lớp" + (hs.length ? " · mỗi em đã có PIN" : ""), toi("dkKhungHs")),
+        muc(hs.length, hs.length + " học sinh · " + new Set(hs.map((x) => x.lop)).size + " lớp" + (hs.length ? " · đều đã có PIN" : ""), toi("dkKhungHs")),
         muc(!!cd.ma_truong, ["Mã trường cho giáo viên: ", h("span.dk-so", {}, cd.ma_truong || "—")], () => { the = "cai"; DK.quanTri(); }));
       return h("div", {},
         theGd(gd, "Chuẩn bị", "Kiểm tra ba mục dưới đây, rồi mở cho giáo viên đăng ký CLB.", "", kiem, DK.QT2.kiemTra(ly, chuyen("gv_dang_ky", "Mở đăng ký giáo viên"))),
         h("section#dkKhungPhong.dk-khung", {}, h("h3", {}, "1. Phòng"), DK.QT2.bangPhong(ph), fp),
-        h("section#dkKhungHs.dk-khung", {}, h("h3", {}, "2. Danh sách học sinh"), h("p.dk-phu", {}, "Chỉ học sinh có tên ở đây mới đăng nhập được. Mỗi em một PIN in trên phiếu."),
+        h("section#dkKhungHs.dk-khung", {}, h("h3", {}, "2. Danh sách học sinh"), h("p.dk-phu", {}, "Chỉ học sinh có tên ở đây mới đăng nhập được. Mỗi học sinh một PIN in trên phiếu."),
           van, DK.QT2.napHocSinh(van, hienPin), h("div#dkPin")));
     }
     if (gd === "gv_dang_ky") {
@@ -93,7 +93,7 @@
           gv.length + " giáo viên · " + ds.length + " CLB đã gửi", hangHan(tt, gd, thieuTd.length > 0), khungHan(gd), chuyen("duyet", "Đóng đăng ký giáo viên", thieuTd.length > 0),
           DK.QT2.tuDoThieu(thieuTd, "gv")),
         DK.theCon("CLB đã gửi", ds.length ? bang(["CLB", "Giáo viên", "Buổi", "Phòng", "Nhận"], ds.map((c) => [c.ten, c.giao_vien || "", c.buoi, c.phong || "",
-          c.loai === "Tự do" ? "Mọi em" : String(c.chi_tieu !== null && c.chi_tieu !== undefined ? c.chi_tieu : (c.chi_tieu_gv === null || c.chi_tieu_gv === undefined ? "" : c.chi_tieu_gv))]))
+          c.loai === "Tự do" ? "Mọi học sinh" : String(c.chi_tieu !== null && c.chi_tieu !== undefined ? c.chi_tieu : (c.chi_tieu_gv === null || c.chi_tieu_gv === undefined ? "" : c.chi_tieu_gv))]))
           : h("div.dk-rong", {}, "Chưa có CLB nào. Danh sách hiện ở đây khi giáo viên gửi.")),
         DK.theCon("Tạo hộ tài khoản giáo viên", h("p.dk-phu", {}, "Mã trường dùng để giáo viên tự đăng ký do quản trị đặt lúc thiết lập. Hoặc dán tên (mỗi dòng một giáo viên) để tạo hộ; phần mềm tạo PIN 4 số cho từng người."),
           van, tao, h("div#dkPin")));
@@ -111,7 +111,7 @@
       const [tdo, hs, ds, phs] = [(await goi("dk_tien_do", T)).data, await dsOf("dk_hs_danh_sach"), await dsOf("dk_clb_danh_sach"), await dsOf("dk_phong_danh_sach")];
       return h("div", {},
         theGd(gd, "Học sinh đang đăng ký", "Theo dõi lớp nào chưa đăng ký để nhắc. Học sinh không thấy các con số này.",
-          hs.filter((x) => x.da_nop).length + "/" + hs.length + " em đã gửi", hangHan(tt, gd), khungHan("hs_dang_ky"), chuyen("nhap_diem", "Đóng đăng ký học sinh")),
+          hs.filter((x) => x.da_nop).length + "/" + hs.length + " học sinh đã gửi", hangHan(tt, gd), khungHan("hs_dang_ky"), chuyen("nhap_diem", "Đóng đăng ký học sinh")),
         h("div.dk-luoi2", {},
           DK.theCon("Tiến độ theo lớp (lớp chậm nhất ở trên)", bang(["Lớp", "Đã nộp", "Tổng", "Tiến độ"], tdo.theo_lop.map((x) => [x.lop, x.da_nop, x.tong,
             h("progress.dk-tien", { max: String(x.tong || 1), value: String(x.da_nop || 0), "aria-label": "Lớp " + x.lop + ": " + x.da_nop + "/" + x.tong })]))),
@@ -121,7 +121,7 @@
     if (gd === "nhap_diem") {
       const [thieu, dsd] = [await dsOf("dk_diem_thieu"), await dsOf("dk_diem_danh_sach")];
       const tong = dsd.reduce((a, c) => a + c.hoc_sinh.length, 0), co = dsd.reduce((a, c) => a + c.hoc_sinh.filter((x) => x.diem !== null && x.diem !== undefined).length, 0);
-      return h("div", {}, theGd(gd, "Nhập điểm", "Nhập điểm bài kiểm tra (0–10) từ Google Forms. Dưới điểm sàn hoặc không có điểm thì em không được xét vào CLB Tuyển chọn đó.",
+      return h("div", {}, theGd(gd, "Nhập điểm", "Nhập điểm bài kiểm tra (0–10) từ Google Forms. Dưới điểm sàn hoặc không có điểm thì không được xét vào CLB Tuyển chọn đó.",
         co + "/" + tong + " bài đã có điểm", nutXep("Chốt và xếp", true), DK.QT2.khungThieuDiem(thieu)),
       h("section.dk-khung", {}, h("p", {}, thieu.length ? "Còn " + thieu.length + " bài thi chưa có điểm." : "Mọi bài thi đã có điểm."), await DK.QT2.nhapDiem(dsd)));
     }
@@ -196,7 +196,7 @@
     const nhomHs = khoiHs.map((k) => { const ds = hs.filter((x) => x.khoi === k);
       return ct("hs-khoi-" + k, khoiHs.length === 1 || hs.length <= 60, "Khối " + k + " · " + ds.length + " HS · " + ds.filter((x) => x.da_nop).length + " đã nộp", bang(cotHs, ds.map(dongHs))); });
     return h("div", {}, h("section.dk-khung", {}, h("div.dk-gd-dau", {}, h("h2", {}, "Danh sách"),
-        h("p.dk-phu", {}, "Phòng, giáo viên và học sinh. Chỉ học sinh có tên ở đây mới đăng nhập được; mỗi em một PIN in trên phiếu."),
+        h("p.dk-phu", {}, "Phòng, giáo viên và học sinh. Chỉ học sinh có tên ở đây mới đăng nhập được; mỗi học sinh một PIN in trên phiếu."),
         h("p.dk-dem", {}, ph.length + " phòng · " + gv.length + " giáo viên · " + hs.length + " học sinh · " + hs.filter((x) => x.da_nop).length + " đã gửi nguyện vọng")),
       khoa ? h("p.dk-phu#dkKhoaDs", {}, "Học sinh đã bắt đầu đăng ký nên không thêm hay thay danh sách được nữa.") : null,
       ct("phong", true, "Phòng (" + ph.length + ")", ph.length ? bang(["Phòng", "Sức chứa"], ph.map((x) => [x.ten, x.suc_chua])) : trong("Chưa có phòng nào.", "Thêm phòng", khoa)),

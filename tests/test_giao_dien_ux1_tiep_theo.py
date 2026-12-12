@@ -47,14 +47,14 @@ def _trang_thai(page, ten):
         " && document.getElementById('viecTiepTheo').dataset.trangThai === n", arg=ten)
 
 
-def test_chua_co_du_lieu_nut_nap_so_dua_con_tro_vao_o_tha(mo):
+def test_chua_co_du_lieu_chi_con_mot_tin_hieu_nhap_so(mo):
+    """UX7: sổ trống thì thanh «Việc tiếp theo» ẩn (trùng ý); tín hiệu duy nhất là dòng «Việc tiếp theo: nhập sổ.» và ô thả tệp."""
     page, loi = mo()
     _trang_thai(page, "nap_so")
-    nut = page.locator("#viecTiepTheoNut")
-    assert nut.inner_text().strip() == "Nạp sổ"
     assert page.locator("#viecTiepTheo").get_attribute("data-quyen") == "quan_tri"
-    nut.click()
-    assert page.evaluate("document.activeElement.id") == "dropZone"
+    assert page.locator("#viecTiepTheo").is_hidden() and page.locator("#viecTiepTheoNut").is_hidden()
+    assert "nhập sổ" in page.locator("#ux5bTtPipeline").inner_text()
+    assert page.locator("#dropZone").is_visible()
     assert not loi, loi
 
 
