@@ -77,30 +77,26 @@ describe("đọc thử thách bằng token của giáo viên", () => {
   });
 });
 
-function khachGia(tra: (ids: string[]) => { data: unknown[] | null; error: { message: string } | null }, ghi: { bang: string; cot: string; ids: string[] }[] = []): KhachDichVu {
+function khachGia(tra: (ids: string[]) => unknown[] | null, ghi: { ids: string[] }[] = []): KhachDichVu {
   return {
-    from: (bang) => ({
-      select: (cot) => ({
-        in: async (_c, ids) => {
-          ghi.push({ bang, cot, ids });
-          return tra(ids);
-        },
-      }),
-    }),
+    docKhoa: async (ids) => {
+      ghi.push({ ids });
+      const r = tra(ids);
+      if (!r) throw new Error("boom");
+      return r as { question_id: string; answer_key: unknown }[];
+    },
   };
 }
 
-describe("đáp án chỉ đọc bằng client dịch vụ", () => {
+describe("đáp án chỉ đọc bằng cửa dịch vụ", () => {
   it("docDapAn: đọc bảng question_key theo lô 40, chỉ nhận dạng đáp án hợp lệ", async () => {
-    const ghi: { bang: string; cot: string; ids: string[] }[] = [];
-    const svc = khachGia((ids) => ({
-      error: null,
-      data: ids.map((id, i) => ({ question_id: id, answer_key: i % 3 === 0 ? { choice: 1 } : i % 3 === 1 ? { value: 2.5, tolerance: 0.1 } : { loai: "la" } })),
-    }), ghi);
+    const ghi: { ids: string[] }[] = [];
+    const svc = khachGia((ids) =>
+      ids.map((id, i) => ({ question_id: id, answer_key: i % 3 === 0 ? { choice: 1 } : i % 3 === 1 ? { value: 2.5, tolerance: 0.1 } : { loai: "la" } })),
+    ghi);
     const ids = Array.from({ length: 90 }, (_, i) => `q${i}`);
     const kq = await docDapAn(svc, ids);
     expect(ghi.map((g) => g.ids.length)).toEqual([40, 40, 10]);
-    expect(ghi.every((g) => g.bang === "question_key" && g.cot === "question_id,answer_key")).toBe(true);
     expect(kq.ok && kq.data.size).toBe(90);
     if (kq.ok) {
       expect(kq.data.get("q0")).toEqual({ choice: 1 });
@@ -109,7 +105,7 @@ describe("đáp án chỉ đọc bằng client dịch vụ", () => {
     }
   });
   it("lỗi khi đọc đáp án -> báo lỗi, không trả nửa chừng", async () => {
-    const kq = await docDapAn(khachGia(() => ({ data: null, error: { message: "boom" } })), ["a"]);
+    const kq = await docDapAn(khachGia(() => null), ["a"]);
     expect(kq).toEqual({ ok: false, data: null });
   });
   it("ganDapAn gắn đúng câu, câu thiếu đáp án giữ null", () => {

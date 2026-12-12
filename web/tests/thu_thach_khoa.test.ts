@@ -28,12 +28,12 @@ describe("đáp án không có đường nào sang phía học sinh", () => {
     expect(co.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("bảng question_key chỉ được nhắc trong dich_vu.ts; khóa service role chỉ trong lib/supabase/admin.ts", () => {
+  it("bảng question_key chỉ được nhắc trong dich_vu.ts; DATABASE_URL (vai service_role) chỉ trong lib/db/admin.ts", () => {
     for (const p of src) {
       const r = rel(p);
       const khongChuThich = doc(p).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
       if (r !== "src/lib/thu_thach/dich_vu.ts") expect(khongChuThich, r).not.toMatch(/question_key/);
-      if (r !== "src/lib/supabase/admin.ts") expect(khongChuThich, r).not.toMatch(/SERVICE_ROLE/);
+      if (r !== "src/lib/db/admin.ts") expect(khongChuThich, r).not.toMatch(/SERVICE_ROLE|DATABASE_URL|service_role/);
     }
   });
 
@@ -59,8 +59,10 @@ describe("đáp án không có đường nào sang phía học sinh", () => {
     }
   });
 
-  it(".env.example chỉ có tên biến, khóa service role không có giá trị", () => {
+  it(".env.example chỉ có tên biến: chuỗi nối CSDL (vai service_role) và khóa Neon Auth không có giá trị", () => {
     const e = doc(join(goc, ".env.example"));
-    expect(e).toMatch(/^SUPABASE_SERVICE_ROLE_KEY=$/m);
+    expect(e).toMatch(/^DATABASE_URL=$/m);
+    expect(e).toMatch(/^NEON_AUTH_COOKIE_SECRET=$/m);
+    for (const dong of e.split("\n").filter((d) => /^[A-Z_]+=/.test(d))) expect(dong, dong).toMatch(/^[A-Z_]+=$/);
   });
 });

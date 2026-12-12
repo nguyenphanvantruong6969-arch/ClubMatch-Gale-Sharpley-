@@ -10,16 +10,17 @@ function files(dir: string): string[] {
   });
 }
 const ALL = files(SRC).map((p) => ({ p: p.slice(SRC.length + 1), s: readFileSync(p, "utf8") }));
-const SERVER_ONLY = ["lib/supabase/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api"];
+const SERVER_ONLY = ["lib/db/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api"];
 // Read by the proxy too, so it cannot be `server-only`; it must still never reach a client component.
 const SERVER_SIDE = [...SERVER_ONLY, "lib/auth/neon"];
 
 describe("server/client boundary", () => {
-  it("service-role code is `server-only` and the only file that reads the key", () => {
-    const admin = ALL.find((f) => f.p === join("lib", "supabase", "admin.ts"))!;
+  it("RLS-bypassing code is `server-only` and the only file that reads the database URL", () => {
+    const admin = ALL.find((f) => f.p === join("lib", "db", "admin.ts"))!;
     expect(admin.s).toContain('import "server-only"');
-    const readers = ALL.filter((f) => f.s.includes("SUPABASE_SERVICE_ROLE_KEY")).map((f) => f.p);
-    expect(readers).toEqual([join("lib", "supabase", "admin.ts")]);
+    expect(admin.s).toContain("set local role service_role");
+    const readers = ALL.filter((f) => /DATABASE_URL|SERVICE_ROLE_KEY/.test(f.s)).map((f) => f.p);
+    expect(readers).toEqual([join("lib", "db", "admin.ts")]);
   });
   it("no client component imports a server-only module", () => {
     const clients = ALL.filter((f) => /^\s*["']use client["']/.test(f.s));

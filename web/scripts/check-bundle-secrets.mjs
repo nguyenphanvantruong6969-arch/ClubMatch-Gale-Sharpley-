@@ -4,7 +4,10 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(process.cwd(), ".next", "static");
-const NAMES = ["SUPABASE_SERVICE_ROLE_KEY", "TURNSTILE_SECRET_KEY", "BREVO_API_KEY", "BREVO_SMTP_KEY"];
+const NAMES = [
+  "SUPABASE_SERVICE_ROLE_KEY", "TURNSTILE_SECRET_KEY", "BREVO_API_KEY", "BREVO_SMTP_KEY",
+  "DATABASE_URL", "NEON_AUTH_COOKIE_SECRET", // C2, C3
+];
 const VALUES = NAMES.map((n) => process.env[n]).filter((v) => v && v.length >= 12);
 
 function* walk(dir) {

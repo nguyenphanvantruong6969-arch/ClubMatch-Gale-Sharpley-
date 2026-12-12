@@ -37,6 +37,9 @@ jobs:
         env:
           SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
           TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
+          DATABASE_URL: postgresql://sentinel:sentinel-db-password-0123456789@example.neon.tech/neondb
+          NEON_AUTH_BASE_URL: https://example.neonauth.tech/neondb/auth
+          NEON_AUTH_COOKIE_SECRET: sentinel-neon-auth-cookie-secret-0123456789
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: sentinel-anon-key
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
@@ -45,6 +48,8 @@ jobs:
         env:
           SUPABASE_SERVICE_ROLE_KEY: sentinel-service-role-key-0123456789
           TURNSTILE_SECRET_KEY: sentinel-turnstile-secret-0123456789
+          DATABASE_URL: postgresql://sentinel:sentinel-db-password-0123456789@example.neon.tech/neondb
+          NEON_AUTH_COOKIE_SECRET: sentinel-neon-auth-cookie-secret-0123456789
 
   rls:
     name: RLS matrix (Postgres 16)
