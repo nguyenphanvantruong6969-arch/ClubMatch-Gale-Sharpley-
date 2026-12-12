@@ -87,6 +87,10 @@
     "/consent": {
       "title": "Agree to the terms",
       "description": "Agree to the terms and the privacy policy before using ClubMatch."
+    },
+    "/join": {
+      "title": "Join a school",
+      "description": "Use your school's invite code to join ClubMatch."
     }
   },
   "notFound": {
@@ -582,7 +586,12 @@
       "nhanDaQua": "Done",
       "ketQuaNhac": "Reminded {n} students who have not submitted.",
       "daKyThoaThuan": "The data processing agreement is signed.",
-      "moThoaThuan": "Open the Data agreement page"
+      "moThoaThuan": "Open the Data agreement page",
+      "tvDaDuyet": "Approved.",
+      "tvDaTuChoi": "Declined.",
+      "tvDaTaoMa": "Invite code created.",
+      "tvDaXoaMa": "Invite code deleted.",
+      "tvDaLuuTenMien": "Domain saved."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -727,7 +736,24 @@
       "khong_liet_ke_clb": "The student did not list this club.",
       "trung_dong": "This student and club already appear in an earlier row.",
       "chua_ky_thoa_thuan_du_lieu": "The school has not signed the data processing agreement with ClubMatch yet. A school admin signs it on the Data agreement page.",
-      "chua_xac_nhan_uy_quyen": "Please confirm that the school has authorised you to sign."
+      "chua_xac_nhan_uy_quyen": "Please confirm that the school has authorised you to sign.",
+      "email_sai": "This email is not valid.",
+      "ten_qua_dai": "The name is longer than 200 characters.",
+      "lop_sai": "The class name is longer than 64 characters.",
+      "trung_email_trong_tep": "This email already appears in an earlier row.",
+      "trung_ma_trong_tep": "Student code {ma} already appears in an earlier row.",
+      "ma_da_dung": "Student code {ma} belongs to another student at this school.",
+      "dong_sai": "This row could not be read.",
+      "tep_trong": "The file has no data rows.",
+      "thieu_cot_email": "No email column found. The first row needs headings, for example: email, name, class, student_code.",
+      "danh_sach_qua_dai": "Import at most {toi_da} rows at a time. Please split the file.",
+      "danh_sach_trong": "The list is empty.",
+      "danh_sach_co_loi": "The list has {n} errors. Nothing was saved; fix them and preview again.",
+      "ma_moi_sai": "This invite code is not right. Codes have 10 letters and digits.",
+      "ma_moi_het_han": "This invite code has expired. Ask your school for a new one.",
+      "ma_moi_het_luot": "This invite code has no uses left. Ask your school for a new one.",
+      "so_luot_sai": "The number of uses must be between 1 and 100000.",
+      "ten_mien_sai": "This domain is not valid, or it is a public mail service (like gmail.com), so it cannot be used for automatic approval."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -762,7 +788,8 @@
     "noSchool": "Signed in as {email}. This account does not belong to a school yet. Enter your school's invite code when you have one.",
     "signOutTitle": "Sign out",
     "signOutLede": "End your session on this device.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "nhapMaMoi": "Enter an invite code"
   },
   "errors": {
     "auth": {
@@ -1216,5 +1243,73 @@
     "chucVu": "Title",
     "uyQuyen": "The school has authorised me to sign this agreement, and I agree to the text above on the school's behalf.",
     "nut": "Sign the agreement"
+  },
+  "thamGia": {
+    "title": "Join a school",
+    "lede": "Enter the invite code your school sent, or scan its QR code. Once the school approves, you are in.",
+    "ma": "Invite code",
+    "maHint": "10 letters and digits, any case.",
+    "nut": "Join",
+    "nutDangNhap": "Sign in to join",
+    "choDuyet": "Request sent. The school will approve it; sign in again after that."
+  },
+  "thanhVien": {
+    "title": "Members",
+    "lede": "Bring students and teachers into the school: import a list, hand out invite codes, approve people who are waiting.",
+    "quayLai": "Back to the admin page",
+    "vai": {
+      "student": "Student",
+      "club_staff": "Club teacher",
+      "homeroom": "Homeroom teacher",
+      "parent": "Parent",
+      "school_admin": "School admin"
+    },
+    "choTitle": "Waiting for approval ({n})",
+    "choRong": "Nobody is waiting.",
+    "duyet": "Approve",
+    "tuChoi": "Decline",
+    "dsTitle": "Student list",
+    "dsDem": "{tong} students imported; {vao} have signed in and joined.",
+    "dsChuaCo": "No list imported yet.",
+    "dsMoTa": "A student on the list who signs in with that exact email joins straight away, with their class and code, without an invite code or approval.",
+    "dsNhapNut": "Import from a CSV file",
+    "maTitle": "Invite codes",
+    "maMoTa": "Send the code or its QR code to people who need to join. Anyone not on the list and not using a school email waits for approval.",
+    "maVai": "For",
+    "maLuot": "Number of uses",
+    "maNgay": "Valid for (days)",
+    "maNgayHint": "0 = never expires.",
+    "maTao": "Create code",
+    "maRong": "No invite codes yet.",
+    "maDaDung": "used {dung}/{toiDa}",
+    "maHetHan": "expires {ngay}",
+    "maHetHieuLuc": "no longer valid",
+    "maXoa": "Delete code",
+    "tmTitle": "School email domain",
+    "tmMoTa": "Anyone who uses an invite code with a verified email at this domain joins without approval. Does not apply to parents. Leave empty to turn off.",
+    "tmNhan": "Domain",
+    "nhap": {
+      "title": "Import the student list",
+      "lede": "A CSV file with headings in the first row. An email column is required; name, class and student code are recommended. Preview, fix errors, then save.",
+      "chonTep": "Choose a CSV file",
+      "dan": "Or paste the contents",
+      "danHint": "From Excel: Save as CSV UTF-8. Commas, semicolons or tabs all work.",
+      "doc": "Read",
+      "xemTruoc": "Preview",
+      "nhap": "Save {n} students",
+      "dangXuLy": "Checking…",
+      "cot": "Columns found",
+      "dong": "Row",
+      "email": "Email",
+      "ten": "Name",
+      "lop": "Class",
+      "ma": "Student code",
+      "loi": "Error",
+      "tomTat": "No errors: {them} will be added and {sua} updated.",
+      "khongLoi": "No errors.",
+      "daNhap": "Saved: {them} added, {sua} updated.",
+      "conLoi": "{n} rows have errors. Nothing was saved.",
+      "chiHien": "The table shows {n} of {tong} rows; errors in later rows are listed below."
+    }
   }
 }

@@ -351,6 +351,21 @@
   .radio-row { display: flex; flex-wrap: wrap; gap: var(--s-md); border: 0; padding: 0; }
   .radio-row label { display: inline-flex; gap: var(--s-xs); align-items: center; min-height: var(--tap); font-size: var(--fs-body); font-weight: 400; }
   .row-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: center; }
+  /* A7: thành viên, mã mời, nhập danh sách */
+  .small { font-size: var(--fs-label); }
+  .list-rows { list-style: none; padding: 0; display: grid; gap: var(--s-xs); }
+  .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-sm); align-items: center; padding: var(--s-sm) var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .form-row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: flex-end; margin-block: var(--s-md); }
+  .invite-list { list-style: none; padding: 0; display: grid; gap: var(--s-sm); }
+  .invite-card { display: flex; flex-wrap: wrap; gap: var(--s-md); align-items: center; padding: var(--s-sm) var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .invite-qr svg { display: block; inline-size: 132px; block-size: 132px; background: #fff; border-radius: var(--r-sm, 4px); }
+  .invite-body { display: grid; gap: var(--s-2xs); justify-items: start; min-inline-size: 0; }
+  .invite-code { font-family: ui-monospace, monospace; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.08em; }
+  .invite-link { overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; max-block-size: 28rem; border: 1px solid var(--border); border-radius: var(--r-md); }
+  .table-wrap table { border-collapse: collapse; inline-size: 100%; font-size: var(--fs-label); }
+  .table-wrap th, .table-wrap td { padding: var(--s-2xs) var(--s-sm); border-block-end: 1px solid var(--border); text-align: start; }
+  .table-wrap tr.co-loi td { background: var(--surface-2); }
   .club-rows { display: grid; gap: var(--s-sm); padding: 0; list-style: none; }
   .club-row { display: grid; gap: var(--s-xs); padding: var(--s-sm) var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
   .club-row-head { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-sm); align-items: center; }

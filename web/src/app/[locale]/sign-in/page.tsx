@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { cookies } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getPathname } from "@/i18n/navigation";
@@ -6,6 +7,9 @@ import type { Locale } from "@/i18n/config";
 import { currentUser } from "@/lib/auth/session";
 import { privateMetadata } from "@/lib/seo";
 import SignInForm from "@/components/SignInForm";
+import { Link } from "@/i18n/navigation";
+import { layPhien } from "@/lib/auth/phien";
+import { chuanHoaMaMoi, COOKIE_MA, thamGia } from "@/lib/thanh_vien/du_lieu";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,7 +27,18 @@ export default async function Page({
   const { auth_error } = await searchParams;
   setRequestLocale(locale);
 
-  const user = await currentUser();
+  let user = await currentUser();
+  if (user && !user.portal) {
+    // A7: vừa đăng nhập mà chưa thuộc trường nào. Có mã mời đang chờ (từ trang tham gia) thì quay lại đó;
+    // không thì nhận danh sách trường đã nhập sẵn cho email này (nếu có) rồi đọc lại cổng.
+    const ma = chuanHoaMaMoi((await cookies()).get(COOKIE_MA)?.value ?? "");
+    if (ma) redirect({ href: { pathname: "/join", query: { ma } }, locale });
+    const p = await layPhien();
+    if (!("loi" in p)) {
+      const r = await thamGia(p.rest, null);
+      if (r.ok && (r.data?.vao ?? []).some((v) => v.status === "active")) user = await currentUser();
+    }
+  }
   const portal = user?.portal;
   if (portal) {
     redirect({ href: "org" in portal ? { pathname: portal.route, params: { org: portal.org } } : portal.route, locale });
@@ -41,9 +56,12 @@ function Body({ locale, signedInEmail, failed }: { locale: Locale; signedInEmail
         <p className="lede">{t("lede")}</p>
       </div>
       {signedInEmail ? (
-        <p className="note" role="status">
-          {t("noSchool", { email: signedInEmail })}
-        </p>
+        <>
+          <p className="note" role="status">
+            {t("noSchool", { email: signedInEmail })}
+          </p>
+          <Link href="/join" className="btn btn-primary">{t("nhapMaMoi")}</Link>
+        </>
       ) : (
         <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
       )}

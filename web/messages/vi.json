@@ -87,6 +87,10 @@
     "/consent": {
       "title": "Đồng ý điều khoản",
       "description": "Đồng ý điều khoản và chính sách quyền riêng tư trước khi dùng ClubMatch."
+    },
+    "/join": {
+      "title": "Tham gia trường",
+      "description": "Dùng mã mời của trường để vào ClubMatch."
     }
   },
   "notFound": {
@@ -582,7 +586,12 @@
       "nhanDaQua": "Đã qua",
       "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu.",
       "daKyThoaThuan": "Đã ký thỏa thuận xử lý dữ liệu.",
-      "moThoaThuan": "Mở trang Thỏa thuận dữ liệu"
+      "moThoaThuan": "Mở trang Thỏa thuận dữ liệu",
+      "tvDaDuyet": "Đã duyệt.",
+      "tvDaTuChoi": "Đã từ chối.",
+      "tvDaTaoMa": "Đã tạo mã mời.",
+      "tvDaXoaMa": "Đã xoá mã mời.",
+      "tvDaLuuTenMien": "Đã lưu tên miền."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -727,7 +736,24 @@
       "khong_liet_ke_clb": "Học sinh không có câu lạc bộ này trong danh sách nguyện vọng.",
       "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước.",
       "chua_ky_thoa_thuan_du_lieu": "Trường chưa ký thỏa thuận xử lý dữ liệu với ClubMatch. Quản trị trường ký ở trang Thỏa thuận dữ liệu.",
-      "chua_xac_nhan_uy_quyen": "Hãy xác nhận mình được trường ủy quyền ký."
+      "chua_xac_nhan_uy_quyen": "Hãy xác nhận mình được trường ủy quyền ký.",
+      "email_sai": "Email không hợp lệ.",
+      "ten_qua_dai": "Họ tên dài quá 200 ký tự.",
+      "lop_sai": "Tên lớp dài quá 64 ký tự.",
+      "trung_email_trong_tep": "Email này đã có ở một dòng trước.",
+      "trung_ma_trong_tep": "Mã học sinh {ma} đã có ở một dòng trước.",
+      "ma_da_dung": "Mã học sinh {ma} đang thuộc một học sinh khác của trường.",
+      "dong_sai": "Dòng này không đọc được.",
+      "tep_trong": "Tệp không có dòng dữ liệu nào.",
+      "thieu_cot_email": "Không thấy cột email. Hàng đầu của tệp cần có tiêu đề, ví dụ: email, ho_ten, lop, ma_hoc_sinh.",
+      "danh_sach_qua_dai": "Mỗi lần nhập tối đa {toi_da} dòng. Hãy chia tệp nhỏ hơn.",
+      "danh_sach_trong": "Danh sách trống.",
+      "danh_sach_co_loi": "Có {n} lỗi trong danh sách. Chưa ghi gì; sửa rồi xem trước lại.",
+      "ma_moi_sai": "Mã mời không đúng. Mã gồm 10 chữ và số.",
+      "ma_moi_het_han": "Mã mời này đã hết hạn. Hãy xin trường mã mới.",
+      "ma_moi_het_luot": "Mã mời này đã dùng hết lượt. Hãy xin trường mã mới.",
+      "so_luot_sai": "Số lượt dùng phải từ 1 đến 100000.",
+      "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -762,7 +788,8 @@
     "noSchool": "Đã đăng nhập bằng {email}. Tài khoản này chưa thuộc trường nào. Hãy nhập mã mời của trường khi có.",
     "signOutTitle": "Đăng xuất",
     "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "nhapMaMoi": "Nhập mã mời"
   },
   "errors": {
     "auth": {
@@ -1216,5 +1243,73 @@
     "chucVu": "Chức vụ",
     "uyQuyen": "Tôi được nhà trường ủy quyền ký thỏa thuận này và đồng ý với nội dung trên thay mặt nhà trường.",
     "nut": "Ký thỏa thuận"
+  },
+  "thamGia": {
+    "title": "Tham gia trường",
+    "lede": "Nhập mã mời mà trường gửi, hoặc quét mã QR. Trường duyệt xong là em vào được.",
+    "ma": "Mã mời",
+    "maHint": "10 chữ và số, không phân biệt hoa thường.",
+    "nut": "Tham gia",
+    "nutDangNhap": "Đăng nhập để tham gia",
+    "choDuyet": "Đã gửi yêu cầu. Trường sẽ duyệt, sau đó đăng nhập lại là vào được."
+  },
+  "thanhVien": {
+    "title": "Thành viên",
+    "lede": "Đưa học sinh và giáo viên vào trường: nhập danh sách, phát mã mời, duyệt người đang chờ.",
+    "quayLai": "Quay lại trang quản trị",
+    "vai": {
+      "student": "Học sinh",
+      "club_staff": "Giáo viên câu lạc bộ",
+      "homeroom": "Giáo viên chủ nhiệm",
+      "parent": "Phụ huynh",
+      "school_admin": "Quản trị trường"
+    },
+    "choTitle": "Đang chờ duyệt ({n})",
+    "choRong": "Không có ai đang chờ.",
+    "duyet": "Duyệt",
+    "tuChoi": "Từ chối",
+    "dsTitle": "Danh sách học sinh",
+    "dsDem": "Đã nhập {tong} học sinh, {vao} em đã đăng nhập và vào trường.",
+    "dsChuaCo": "Chưa nhập danh sách.",
+    "dsMoTa": "Học sinh có tên trong danh sách đăng nhập bằng đúng email đó thì vào thẳng, đúng lớp và mã, không cần mã mời hay duyệt.",
+    "dsNhapNut": "Nhập từ tệp CSV",
+    "maTitle": "Mã mời",
+    "maMoTa": "Gửi mã hoặc mã QR cho người cần vào trường. Người không có trong danh sách và không dùng email của trường sẽ chờ duyệt.",
+    "maVai": "Dành cho",
+    "maLuot": "Số lượt dùng",
+    "maNgay": "Hiệu lực (ngày)",
+    "maNgayHint": "0 = không hết hạn.",
+    "maTao": "Tạo mã",
+    "maRong": "Chưa có mã mời nào.",
+    "maDaDung": "đã dùng {dung}/{toiDa}",
+    "maHetHan": "hết hạn {ngay}",
+    "maHetHieuLuc": "hết hiệu lực",
+    "maXoa": "Xoá mã",
+    "tmTitle": "Tên miền email của trường",
+    "tmMoTa": "Ai dùng mã mời bằng email thuộc tên miền này (đã xác minh) thì vào thẳng, không cần duyệt. Không áp dụng cho phụ huynh. Để trống để tắt.",
+    "tmNhan": "Tên miền",
+    "nhap": {
+      "title": "Nhập danh sách học sinh",
+      "lede": "Tệp CSV, hàng đầu là tiêu đề. Cần cột email; nên có họ tên, lớp và mã học sinh. Xem trước, sửa lỗi, rồi mới ghi.",
+      "chonTep": "Chọn tệp CSV",
+      "dan": "Hoặc dán nội dung",
+      "danHint": "Từ Excel: Lưu thành CSV UTF-8. Dấu phẩy, chấm phẩy hoặc tab đều được.",
+      "doc": "Đọc",
+      "xemTruoc": "Xem trước",
+      "nhap": "Ghi {n} học sinh",
+      "dangXuLy": "Đang kiểm tra…",
+      "cot": "Cột nhận được",
+      "dong": "Dòng",
+      "email": "Email",
+      "ten": "Họ tên",
+      "lop": "Lớp",
+      "ma": "Mã học sinh",
+      "loi": "Lỗi",
+      "tomTat": "Không có lỗi: sẽ thêm {them} và cập nhật {sua} học sinh.",
+      "khongLoi": "Không có lỗi.",
+      "daNhap": "Đã ghi: thêm {them}, cập nhật {sua} học sinh.",
+      "conLoi": "{n} dòng có lỗi. Chưa ghi gì.",
+      "chiHien": "Bảng chỉ hiện {n} trên {tong} dòng; lỗi ở các dòng sau liệt kê bên dưới."
+    }
   }
 }
