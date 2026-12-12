@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """W4 L3: man hinh lam bai. Kiem: `fast` + server_now cua luu_cau/w4_de_thi, ham bao_co, kiem tra tep MEDIA o may chu
-(media_kiem_tra qua luu_cau) va policy kho `challenge-media` (storage.objects) tren Postgres thuong co stub kho.
+(media_kiem_tra qua luu_cau, doc bang public.media_object tu C4) va policy kho `challenge-media` (storage.objects, chi kieu Supabase).
 
 Dung lai ha tang va fixture cua test_w4_rls.py (mot CSDL tam rieng cho moi tep test). Them: CLB SX (Tuyen chon) co thu thach MEDIA
 (CHM) voi mot cau upload; s1 liet ke SX.
@@ -32,15 +32,16 @@ def du_lieu_l3(pg, du_lieu_w4):  # noqa: F811
     assert rc == 0, err
 
 
-# C0: Neon khong co kho tep (schema storage); muc C4 chuyen tep sang Vercel Blob va viet lai cac test nay.
-CAN_KHO = pytest.mark.skipif(KIEU == "neon", reason="Neon khong co kho tep; muc C4 chuyen sang Vercel Blob")
+# Policy kho Supabase (storage.objects) chi con o kieu Supabase. Tu C4 tep nam tren Vercel Blob; so cai la public.media_object.
+CAN_KHO = pytest.mark.skipif(KIEU == "neon", reason="Neon khong co kho tep Supabase; tep nam tren Vercel Blob")
 
 START_M = "select (public.bat_dau_thu_thach('%(CHM)s')->'data'->>'attempt_id') as aid \\gset\n"
 
 
-def obj(name, size=1_000_000, mime="video/mp4"):
-    return ("insert into storage.objects (bucket_id, name, metadata) values ('challenge-media', %s, "
-            "jsonb_build_object('size', %d, 'mimetype', '%s'));\n" % (name, size, mime))
+def obj(name, size=1_000_000, mime="video/mp4", attempt=":'aid'"):
+    """C4: may chu ghi so cai sau khi xem tep tren Vercel Blob (o day: quyen chu so huu)."""
+    return ("insert into public.media_object (path, attempt_id, size_bytes, mime) values (%s, %s::uuid, %d, '%s');\n"
+            % (name, attempt, size, mime))
 
 
 NAME = "(:'aid' || '/%s/clip.mp4')" % QM
@@ -153,7 +154,6 @@ def test_authenticated_goi_duoc_bao_co_nhung_khong_media_kiem_tra(pg):  # noqa: 
 
 
 # ------------------------------------------------------------------ MEDIA qua luu_cau
-@CAN_KHO
 def test_media_hop_le_duoc_luu_va_chuan_hoa(pg):  # noqa: F811
     sql = START_M + obj(NAME) + luu(resp(extra=', "bay": 1') ) + "select response::text from public.answer where attempt_id = :'aid';\n"
     rc, out, err = beh(pg, "s1", sql)
@@ -164,7 +164,6 @@ def test_media_hop_le_duoc_luu_va_chuan_hoa(pg):  # noqa: F811
     assert r["size_bytes"] == 1000000 and r["duration_s"] == 12.5
 
 
-@CAN_KHO
 def test_media_anh_khong_can_thoi_luong(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", START_M + obj("(:'aid' || '/%s/a.jpg')" % QM, mime="image/jpeg") +
                        luu("('{\"path\": \"' || :'aid' || '/%s/a.jpg\", \"media\": \"photo\"}')" % QM))
@@ -183,7 +182,6 @@ def test_media_anh_khong_can_thoi_luong(pg):  # noqa: F811
     ("khong phai doi tuong", "('\"x\"')", "media_khong_hop_le"),
     ("duong dan khong phai chuoi", "('{\"path\": 5, \"media\": \"video\", \"duration_s\": 5}')", "media_khong_hop_le"),
 ])
-@CAN_KHO
 def test_media_sai_bi_tu_choi_va_khong_ghi(pg, ten, sql_resp, ma):  # noqa: F811
     sql = START_M + obj(NAME) + luu(sql_resp or "('{\"path\": \"' || :'aid' || '/%s/khac.mp4\", \"media\": \"video\", \"duration_s\": 5}')" % QM) \
         + "select count(*) from public.answer where attempt_id = :'aid';\n"
@@ -193,21 +191,16 @@ def test_media_sai_bi_tu_choi_va_khong_ghi(pg, ten, sql_resp, ma):  # noqa: F811
     assert out[-1] == "0"
 
 
-@CAN_KHO
 def test_media_dung_30_giay_nhan(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", START_M + obj(NAME) + luu(resp(dur=30)))
     assert js(out[-1])["ok"] is True
 
 
 @pytest.mark.parametrize("size,mime,media_,ma", [
-    (31457281, "video/mp4", "video", "media_qua_lon"),
     (31457280, "video/mp4", "video", None),
-    (1000, "application/pdf", "video", "media_khong_hop_le"),
     (1000, "image/jpeg", "video", "media_khong_hop_le"),          # khai video nhung tep la anh
     (1000, "video/mp4", "photo", "media_khong_hop_le"),           # khai anh nhung tep la video
-    (1000, "text/html", "photo", "media_khong_hop_le"),
 ])
-@CAN_KHO
 def test_media_dung_luong_va_mime(pg, size, mime, media_, ma):  # noqa: F811
     r = resp(media=media_, dur=5 if media_ == "video" else None)
     rc, out, err = beh(pg, "s1", START_M + obj(NAME, size=size, mime=mime) + luu(r))
@@ -215,7 +208,6 @@ def test_media_dung_luong_va_mime(pg, size, mime, media_, ma):  # noqa: F811
     assert (code(j) if ma else j["ok"]) == (ma or True)
 
 
-@CAN_KHO
 def test_media_chi_cho_cau_upload_va_khong_nop_cho_quiz(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", start() + obj("(:'aid' || '/00000000-0000-0000-0000-000000000009/a.mp4')") +
                        "select (public.lay_de_thi(:'aid')->'data'->>'current_question_id') as q1 \\gset\n"
@@ -223,17 +215,36 @@ def test_media_chi_cho_cau_upload_va_khong_nop_cho_quiz(pg):  # noqa: F811
     assert code(js(out[-1])) == "dap_an_khong_hop_le"
 
 
-@CAN_KHO
-def test_media_khong_co_kho_thi_dong_cua(pg):  # noqa: F811
-    rc, out, err = beh(pg, "s1", START_M + obj(NAME) + "alter table storage.objects rename to objects_tam;\n" + luu(resp()) +
-                       "alter table storage.objects_tam rename to objects;\n")
+@pytest.mark.parametrize("ten,dong", [
+    ("qua 30 MiB", obj(NAME, size=31457281)),
+    ("rong", obj(NAME, size=0)),
+    ("MIME pdf", obj(NAME, mime="application/pdf")),
+    ("MIME html", obj(NAME, mime="text/html")),
+    ("duong dan cua luot khac", obj("('00000000-0000-0000-0000-000000000001/%s/clip.mp4')" % QM)),
+    ("them cap thu muc", obj("(:'aid' || '/%s/clip.mp4/x')" % QM)),
+    ("ten qua dai", obj("(:'aid' || '/%s/' || repeat('a', 101))" % QM)),
+])
+def test_so_cai_tu_choi_tep_sai(pg, ten, dong):  # noqa: F811
+    rc, out, err = beh(pg, "s1", START_M + dong)
+    assert rc != 0 and "violates check constraint" in err, ten
+
+
+def test_so_cai_chi_service_role_ghi(pg):  # noqa: F811
+    for a in ("s1", "a1", "c1", "anon"):
+        rc, out, err = pg.as_actor(a, "select count(*) from public.media_object;")
+        assert rc != 0 and "permission denied" in err, a
+    rc, out, err = objects_as(pg, "s1", obj(NAME))
+    assert rc != 0 and "permission denied" in err
+    rc, out, err = pg.psql("begin; " + _sub("do $$ begin perform set_config('request.jwt.claim.sub', '%(s1)s', true); end $$;\n"
+                                            + START_M + "set local role service_role;\n" + obj(NAME)
+                                            + "select count(*) from public.media_object;\n") + " rollback;")
     assert rc == 0, err
-    assert code(js(out[-1])) == "media_khong_hop_le"
+    assert out.splitlines()[-1] == "1"
 
 
 @pytest.mark.skipif(KIEU != "neon", reason="chi chay o kieu Neon")
 def test_neon_khong_co_kho_thi_tu_choi_moi_tep(pg):  # noqa: F811
-    """C0: tren Neon chua co kho tep, nop bai MEDIA bi tu choi (dong cua), khong ghi gi."""
+    """Chua co dong so cai (chua tai len Vercel Blob) thi nop bai MEDIA bi tu choi (dong cua), khong ghi gi."""
     rc, out, err = beh(pg, "s1", START_M + luu(resp()))
     assert rc == 0, err
     assert code(js(out[-1])) == "media_khong_hop_le"

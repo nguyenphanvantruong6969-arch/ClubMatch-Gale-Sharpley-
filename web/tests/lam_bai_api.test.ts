@@ -79,33 +79,107 @@ describe("xuLyLamBai: đầu vào xấu bị chặn trước khi gọi mạng", 
   });
 });
 
-describe("xuLyLamBai: tai-len (URL ký tải lên kho challenge-media)", () => {
+function khoGia(o: { tep?: { size: number; mime: string } | null; loiKy?: boolean; loiXem?: boolean; loiGhi?: boolean } = {}) {
+  const ghi: { ky: [string, string][]; xem: string[]; so: [string, string, { size: number; mime: string }][] } = { ky: [], xem: [], so: [] };
+  const kho = {
+    async kyTaiLen(path: string, mime: string) {
+      ghi.ky.push([path, mime]);
+      if (o.loiKy) throw new Error("kho");
+      return { token: "vercel_blob_client_TOK", pathname: `challenge-media/${path}` };
+    },
+    async xemTep(path: string) {
+      ghi.xem.push(path);
+      if (o.loiXem) throw new Error("kho");
+      return o.tep === undefined ? { size: 5_000_000, mime: "video/mp4" } : o.tep;
+    },
+    async ghiTep(path: string, attempt: string, tep: { size: number; mime: string }) {
+      if (o.loiGhi) throw new Error("db");
+      ghi.so.push([path, attempt, tep]);
+    },
+  };
+  return { kho, ghi };
+}
+
+describe("xuLyLamBai: tai-len (token tải lên Vercel Blob)", () => {
   const than = JSON.stringify({ attempt: A, question: Q, type: "video/mp4", size: 5_000_000 });
-  it("xin URL ký bằng token của học sinh, tên tệp ngẫu nhiên an toàn, trả URL tải lên đầy đủ", async () => {
-    const ghi: Goi[] = [];
-    const path = `${A}/${Q}/abcdef1234.mp4`;
-    const r = await xuLyLamBai("tai-len", than, cfg, "tok-hs",
-      gia(() => ({ status: 200, body: { url: `/object/upload/sign/challenge-media/${path}?token=T0K` } }), ghi), () => "abcdef1234");
-    expect(ghi[0].url).toBe(`https://x.supabase.co/storage/v1/object/upload/sign/challenge-media/${path}`);
-    expect((ghi[0].init.headers as Record<string, string>).Authorization).toBe("Bearer tok-hs");
-    expect((ghi[0].init.headers as Record<string, string>)["x-upsert"]).toBe("false");
-    expect(r.body).toEqual({ ok: true, data: { upload_url: `https://x.supabase.co/storage/v1/object/upload/sign/challenge-media/${path}?token=T0K`, path }, errors: [] });
+  const path = `${A}/${Q}/abcdef1234.mp4`;
+  it("hỏi media_upload_ok bằng token của học sinh, rồi mới xin token cho đúng đường dẫn + MIME", async () => {
+    const goiDb: Goi[] = [];
+    const { kho, ghi } = khoGia();
+    const r = await xuLyLamBai("tai-len", than, cfg, "tok-hs", gia(() => ({ status: 200, body: true }), goiDb), () => "abcdef1234", kho);
+    expect(goiDb[0].url).toBe("https://x.supabase.co/rest/v1/rpc/media_upload_ok");
+    expect((goiDb[0].init.headers as Record<string, string>).Authorization).toBe("Bearer tok-hs");
+    expect(goiBody(goiDb[0])).toEqual({ p_name: path });
+    expect(ghi.ky).toEqual([[path, "video/mp4"]]);
+    expect(r.body).toEqual({ ok: true, data: { client_token: "vercel_blob_client_TOK", pathname: `challenge-media/${path}`, path }, errors: [] });
   });
-  it("kích thước vượt giới hạn bị từ chối ngay, không gọi kho", async () => {
+  it("kích thước vượt giới hạn bị từ chối ngay, không gọi gì", async () => {
     const khong = (async () => { throw new Error("x"); }) as unknown as typeof fetch;
-    const r = await xuLyLamBai("tai-len", JSON.stringify({ attempt: A, question: Q, type: "video/mp4", size: 31_457_281 }), cfg, "t", khong);
+    const { kho, ghi } = khoGia();
+    const r = await xuLyLamBai("tai-len", JSON.stringify({ attempt: A, question: Q, type: "video/mp4", size: 31_457_281 }), cfg, "t", khong, undefined, kho);
     expect(r.body.errors[0].code).toBe("media_qua_lon");
+    expect(ghi.ky).toEqual([]);
   });
-  it("kho từ chối (RLS) -> khong_du_quyen; kho trả URL lạ -> lỗi, không đưa URL cho trình duyệt", async () => {
-    expect((await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 403, body: { error: "x" } })))).body.errors[0].code).toBe("khong_du_quyen");
-    const r = await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 200, body: { url: "https://ke-xau.example/steal" } })), () => "abcdef1234");
-    expect(r.status).toBe(502);
-    expect(JSON.stringify(r.body)).not.toContain("ke-xau");
-    const r2 = await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 200, body: { url: `/object/upload/sign/challenge-media/${A}/${Q}/KHAC.mp4?token=x` } })), () => "abcdef1234");
-    expect(r2.status).toBe(502);
+  it("SQL nói không (không phải bài của em, hết giờ, đã nộp) -> khong_du_quyen, không xin token", async () => {
+    for (const body of [false, null, { ok: false, data: null, errors: [{ code: "x", params: {} }] }]) {
+      const { kho, ghi } = khoGia();
+      const r = await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 200, body })), undefined, kho);
+      expect(r.body.errors[0].code).toBe("khong_du_quyen");
+      expect(ghi.ky).toEqual([]);
+    }
   });
-  it("mất mạng -> 503", async () => {
+  it("chưa cấu hình kho -> 503; mất mạng tới CSDL hay kho -> 503; hết phiên -> 401", async () => {
+    expect((await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 200, body: true })))).status).toBe(503);
     const roi = (async () => { throw new Error("net"); }) as unknown as typeof fetch;
-    expect((await xuLyLamBai("tai-len", than, cfg, "t", roi)).status).toBe(503);
+    expect((await xuLyLamBai("tai-len", than, cfg, "t", roi, undefined, khoGia().kho)).status).toBe(503);
+    expect((await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 200, body: true })), undefined, khoGia({ loiKy: true }).kho)).status).toBe(503);
+    expect((await xuLyLamBai("tai-len", than, cfg, "t", gia(() => ({ status: 401, body: {} })), undefined, khoGia().kho)).status).toBe(401);
+  });
+});
+
+describe("xuLyLamBai: xac-nhan-tep (máy chủ xem tệp thật rồi mới ghi sổ)", () => {
+  const path = `${A}/${Q}/abcdef1234.mp4`;
+  const than = (p: string = path, extra = {}) => JSON.stringify({ attempt: A, question: Q, path: p, ...extra });
+  const dung = gia(() => ({ status: 200, body: true }));
+  it("tệp có thật -> ghi sổ với kích thước + MIME do KHO báo (không tin trình duyệt)", async () => {
+    const { kho, ghi } = khoGia({ tep: { size: 1234, mime: "video/webm" } });
+    const r = await xuLyLamBai("xac-nhan-tep", than(path, { size: 1, type: "video/mp4" }), cfg, "t", dung, undefined, kho);
+    expect(r.body).toEqual({ ok: true, data: { path, size_bytes: 1234 }, errors: [] });
+    expect(ghi.so).toEqual([[path, A, { size: 1234, mime: "video/webm" }]]);
+  });
+  it.each([
+    ["đường dẫn của lượt khác", `22222222-2222-4222-8222-222222222222/${Q}/a.mp4`],
+    ["đường dẫn câu khác", `${A}/${A}/a.mp4`],
+    ["có ..", `${A}/${Q}/../a.mp4`],
+    ["thêm cấp", `${A}/${Q}/a/b.mp4`],
+    ["không phải chuỗi", 5],
+  ])("%s -> 400, không xem kho", async (_t, p) => {
+    const { kho, ghi } = khoGia();
+    const r = await xuLyLamBai("xac-nhan-tep", JSON.stringify({ attempt: A, question: Q, path: p }), cfg, "t", dung, undefined, kho);
+    expect(r.status).toBe(400);
+    expect(ghi.xem).toEqual([]);
+  });
+  it("SQL nói không -> khong_du_quyen, không xem kho, không ghi", async () => {
+    const { kho, ghi } = khoGia();
+    const r = await xuLyLamBai("xac-nhan-tep", than(), cfg, "t", gia(() => ({ status: 200, body: false })), undefined, kho);
+    expect(r.body.errors[0].code).toBe("khong_du_quyen");
+    expect(ghi.xem).toEqual([]);
+    expect(ghi.so).toEqual([]);
+  });
+  it.each([
+    ["chưa có tệp", null, "tai_len_loi"],
+    ["quá 30 MiB", { size: 31_457_281, mime: "video/mp4" }, "media_qua_lon"],
+    ["MIME lạ", { size: 10, mime: "text/html" }, "media_khong_hop_le"],
+    ["rỗng", { size: 0, mime: "video/mp4" }, "media_khong_hop_le"],
+  ])("%s -> %s, không ghi sổ", async (_t, tep, ma) => {
+    const { kho, ghi } = khoGia({ tep });
+    const r = await xuLyLamBai("xac-nhan-tep", than(), cfg, "t", dung, undefined, kho);
+    expect(r.body.errors[0].code).toBe(ma);
+    expect(ghi.so).toEqual([]);
+  });
+  it("kho hay CSDL hỏng -> 503; chưa cấu hình -> 503", async () => {
+    expect((await xuLyLamBai("xac-nhan-tep", than(), cfg, "t", dung, undefined, khoGia({ loiXem: true }).kho)).status).toBe(503);
+    expect((await xuLyLamBai("xac-nhan-tep", than(), cfg, "t", dung, undefined, khoGia({ loiGhi: true }).kho)).status).toBe(503);
+    expect((await xuLyLamBai("xac-nhan-tep", than(), cfg, "t", dung)).status).toBe(503);
   });
 });

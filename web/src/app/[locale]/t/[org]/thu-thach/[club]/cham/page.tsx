@@ -7,8 +7,8 @@ import { layPhien } from "@/lib/auth/phien";
 import { privateMetadata } from "@/lib/seo";
 import { docOrg, type Clb } from "@/lib/hoc_ky/du_lieu";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
-import { cauHinhTuMoiTruong } from "@/lib/supabase/rest";
-import { hangDoiCham, kyUrlMedia } from "@/lib/thu_thach/cham_diem";
+import { hangDoiCham } from "@/lib/thu_thach/cham_diem";
+import { urlMedia } from "@/lib/media/phuc_vu";
 import { docThuThach } from "@/lib/thu_thach/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { chamBaiAction } from "../../cham-actions";
@@ -46,10 +46,10 @@ export default async function Page({ params, searchParams }: {
   if (!clb || !thuThach || thuThach.kind !== "MEDIA") return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const hang = await hangDoiCham(p.rest, thuThach.id);
   const flash = docFlash(await searchParams);
-  const cfg = cauHinhTuMoiTruong();
   const bai = hang.ok ? hang.data ?? [] : [];
   const urls = new Map<string, string | null>();
-  if (cfg) for (const b of bai) for (const m of b.media) if (m.path) urls.set(m.path, await kyUrlMedia({ url: cfg.url, anonKey: cfg.anonKey }, p.token, m.path));
+  // Tệp riêng tư đi qua máy chủ (/api/media/...), route đó kiểm lại quyền đọc bằng token của người chấm.
+  for (const b of bai) for (const m of b.media) if (m.path) urls.set(m.path, urlMedia(m.path));
 
   return (
     <div className="wrap page portal">

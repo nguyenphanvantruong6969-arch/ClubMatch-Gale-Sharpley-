@@ -10,7 +10,7 @@ function files(dir: string): string[] {
   });
 }
 const ALL = files(SRC).map((p) => ({ p: p.slice(SRC.length + 1), s: readFileSync(p, "utf8") }));
-const SERVER_ONLY = ["lib/db/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api"];
+const SERVER_ONLY = ["lib/db/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api", "lib/media/kho"];
 // Read by the proxy too, so it cannot be `server-only`; it must still never reach a client component.
 const SERVER_SIDE = [...SERVER_ONLY, "lib/auth/neon"];
 
@@ -30,6 +30,12 @@ describe("server/client boundary", () => {
   it("the Neon Auth cookie secret is read in one file only", () => {
     const readers = ALL.filter((f) => f.s.includes("NEON_AUTH_COOKIE_SECRET")).map((f) => f.p);
     expect(readers).toEqual([join("lib", "auth", "neon.ts")]);
+  });
+  it("the Vercel Blob read-write key is read in one server-only file; the browser only gets the Blob client", () => {
+    const readers = ALL.filter((f) => f.s.includes("BLOB_READ_WRITE_TOKEN")).map((f) => f.p);
+    expect(readers).toEqual([join("lib", "media", "kho.ts")]);
+    const clients = ALL.filter((f) => /^\s*["']use client["']/.test(f.s));
+    for (const c of clients) expect(c.s, c.p).not.toMatch(/from "@vercel\/blob"|import\("@vercel\/blob"\)/);
   });
   it("no NEXT_PUBLIC_ variable holds a secret", () => {
     for (const f of ALL) expect(f.s, f.p).not.toMatch(/NEXT_PUBLIC_[A-Z_]*(SERVICE|SECRET)/);

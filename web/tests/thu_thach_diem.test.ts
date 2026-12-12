@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { ghepDauVaoXuat, type NguonXuat } from "../src/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "../src/lib/hoc_ky/xuat_so_nhap";
 import { xuLyNhapDiem } from "../src/lib/thu_thach/api_diem";
-import { kyUrlMedia } from "../src/lib/thu_thach/cham_diem";
 import { banDoDiem, docCsvDiem, trangThaiDiem } from "../src/lib/thu_thach/diem";
 
 const U1 = "11111111-1111-4111-8111-111111111111";
@@ -109,26 +108,5 @@ describe("xuLyNhapDiem (cầu nối CSV)", () => {
     expect(r.body.data).toEqual(sql.data);
     const r401 = await xuLyNhapDiem(JSON.stringify({ term: U1, commit: true, rows: [dong] }), cfg, TOKEN, fetchGia({}, 401));
     expect(r401.status).toBe(401);
-  });
-});
-
-describe("kyUrlMedia", () => {
-  const A = "11111111-1111-4111-8111-111111111111";
-  const duong = `${A}/${A}/clip.mp4`;
-  it("hỏi kho riêng bằng token người chấm, trả URL tuyệt đối", async () => {
-    let thay = "";
-    const goi = (async (url: string, init: RequestInit) => {
-      thay = `${url} ${(init.headers as Record<string, string>).Authorization}`;
-      return new Response(JSON.stringify({ signedURL: "/object/sign/challenge-media/x?token=t" }));
-    }) as unknown as typeof fetch;
-    const u = await kyUrlMedia(cfg, TOKEN, duong, goi);
-    expect(u).toBe("https://x.supabase.co/storage/v1/object/sign/challenge-media/x?token=t");
-    expect(thay).toBe(`https://x.supabase.co/storage/v1/object/sign/challenge-media/${duong} Bearer ${TOKEN}`);
-  });
-  it("đường dẫn lạ, kho từ chối hay mạng hỏng thì null (không ném lỗi)", async () => {
-    const khong = (async () => { throw new Error("không gọi"); }) as unknown as typeof fetch;
-    for (const d of ["../etc/passwd", `${A}/${A}/../x`, "abc", `${A}/${A}/a b.mp4`]) expect(await kyUrlMedia(cfg, TOKEN, d, khong)).toBeNull();
-    expect(await kyUrlMedia(cfg, TOKEN, duong, (async () => new Response("{}", { status: 403 })) as unknown as typeof fetch)).toBeNull();
-    expect(await kyUrlMedia(cfg, TOKEN, duong, (async () => { throw new Error("mạng"); }) as unknown as typeof fetch)).toBeNull();
   });
 });

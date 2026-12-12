@@ -1,5 +1,6 @@
 import { layToken } from "@/lib/auth/phien";
 import { xuLyLamBai } from "@/lib/lam_bai/api";
+import { khoMedia } from "@/lib/media/kho";
 import { cauHinhTuMoiTruong } from "@/lib/supabase/rest";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,6 @@ export async function POST(req: Request, ctx: { params: Promise<{ hanhDong: stri
   if (!cfg) return Response.json({ ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: {} }] }, { status: 503 });
   const token = await layToken();
   if (!token) return Response.json({ ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] }, { status: 401 });
-  const r = await xuLyLamBai(hanhDong, await req.text(), cfg, token);
+  const r = await xuLyLamBai(hanhDong, await req.text(), cfg, token, fetch, undefined, khoMedia());
   return Response.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store" } });
 }

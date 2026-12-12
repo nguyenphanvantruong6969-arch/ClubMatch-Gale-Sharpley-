@@ -42,23 +42,3 @@ export async function laAdminHocKy(r: Rest, termId: string): Promise<boolean> {
   return k.ok && k.data === true;
 }
 
-/**
- * URL ký sẵn (10 phút) để người chấm xem bài quay/chụp trong kho riêng `challenge-media`, bằng token của CHÍNH người chấm
- * (policy storage cho phép chủ bài, người chấm được gán và admin). Trả null khi kho không trả URL.
- * Cần dự án Supabase thật để chạy; kiểm thử dùng `fetch` giả.
- */
-export async function kyUrlMedia(cfg: { url: string; anonKey: string }, token: string, duongDan: string, goi: typeof fetch = fetch): Promise<string | null> {
-  if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[A-Za-z0-9._-]{1,100}$/.test(duongDan)) return null;
-  try {
-    const res = await goi(`${cfg.url}/storage/v1/object/sign/challenge-media/${duongDan}`, {
-      method: "POST", cache: "no-store", body: JSON.stringify({ expiresIn: 600 }),
-      headers: { apikey: cfg.anonKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    });
-    if (!res.ok) return null;
-    const b = (await res.json()) as { signedURL?: unknown };
-    if (typeof b.signedURL !== "string") return null;
-    return b.signedURL.startsWith("http") ? b.signedURL : `${cfg.url}/storage/v1${b.signedURL.startsWith("/") ? "" : "/"}${b.signedURL}`;
-  } catch {
-    return null;
-  }
-}
