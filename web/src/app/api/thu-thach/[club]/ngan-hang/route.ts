@@ -13,7 +13,7 @@ const loi = (status: number, code: string, params: Loi["params"] = {}) =>
 /**
  * Xuất ngân hàng câu hỏi (kèm đáp án) thành tệp JSON để sao lưu hoặc dùng lại kỳ sau. CHỈ người quản lý thử thách:
  *  1. đọc thử thách bằng token của CHÍNH người gọi (RLS) và hỏi `challenge_manage`: không phải người quản lý thì 403;
- *  2. chỉ sau đó mới đọc đáp án bằng client service role của W2 (`khachDichVu`).
+ *  2. chỉ sau đó mới đọc đáp án bằng cửa dịch vụ (`khachDichVu`, vai service_role trên Neon).
  */
 export async function GET(_req: Request, ctx: { params: Promise<{ club: string }> }) {
   const { club } = await ctx.params;

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — C3 (web): cửa máy chủ bỏ qua RLS chuyển sang Postgres của Neon (vai `service_role`), gỡ client service role của Supabase
+
+- Gói mới `@neondatabase/serverless` 1.2.2. `web/src/lib/db/admin.ts` (`server-only`, tệp DUY NHẤT đọc `DATABASE_URL`): nối Postgres của Neon qua HTTPS, mỗi truy vấn chạy trong giao dịch riêng với `set local role service_role` (vai C1), nên chỉ có quyền migration cấp cho vai đó; câu SQL luôn có tham số. Gỡ `web/src/lib/supabase/admin.ts`.
+- `lib/thu_thach/dich_vu.ts`: đọc `question_key` bằng `question_id = any($1::uuid[])`, mã không phải uuid bị bỏ trước khi tới SQL; chưa cấu hình thì trang vẫn chạy (không điền sẵn đáp án) như cũ. Mọi lời gọi dữ liệu khác đã đi qua `Rest` (Data API Neon khi có `NEON_DATA_API_URL`, từ C2).
+- CI: bản dựng mẫu thêm giá trị giả cho `DATABASE_URL`, `NEON_AUTH_*`; `check-bundle-secrets.mjs` kiểm cả hai tên mới. `.env.example`: `DATABASE_URL` thay `SUPABASE_SERVICE_ROLE_KEY`.
+- Tests: `web/tests/db_admin.test.ts` (4 ca), `thu_thach_du_lieu.test.ts`, `thu_thach_khoa.test.ts` (chuỗi nối CSDL và vai service_role chỉ ở `lib/db/admin.ts`; `.env.example` không có giá trị), `auth/boundary.test.ts`; vitest 412 đạt; lint, typecheck, build sạch.
+
 ## 2026-12-12 — C2 (web): đăng nhập bằng Neon Auth (mã email 6 số, Google), Turnstile vẫn kiểm trước
 
 - Gói mới `@neon/auth` 0.8.2 (`web/package.json`, `web/package-lock.json`). `web/src/lib/auth/neon.ts`: một phiên bản Neon Auth, đọc `NEON_AUTH_BASE_URL` (https) và `NEON_AUTH_COOKIE_SECRET` (từ 32 ký tự); thiếu thì coi như chưa cấu hình (`auth.not_configured`). `neon-api.ts` nối các luồng với `emailOtp.sendVerificationOtp`, `signIn.emailOtp`, `signIn.social` (tự khai kiểu vì gói chưa khai plugin email OTP phía máy chủ).
