@@ -246,6 +246,7 @@
   /* A5: trang đồng ý và thỏa thuận dữ liệu */
   .consent-points { display: grid; gap: var(--s-xs); padding-inline-start: 1.25rem; max-width: 65ch; }
   .consent-form { display: grid; gap: var(--s-sm); justify-items: start; margin-block-start: var(--s-md); max-width: 65ch; }
+  .read-only-bar { background: var(--danger-wash); color: var(--danger); border-block-end: 1px solid var(--border); padding-block: var(--s-xs); font-size: 0.95rem; }
   .check { display: flex; gap: var(--s-xs); align-items: flex-start; }
   .check input { margin-block-start: 0.3rem; inline-size: 1.1rem; block-size: 1.1rem; flex: none; }
   .draft-date { color: var(--text-2); }

@@ -591,7 +591,9 @@
       "tvDaTuChoi": "Đã từ chối.",
       "tvDaTaoMa": "Đã tạo mã mời.",
       "tvDaXoaMa": "Đã xoá mã mời.",
-      "tvDaLuuTenMien": "Đã lưu tên miền."
+      "tvDaLuuTenMien": "Đã lưu tên miền.",
+      "daBatChiDoc": "Đã bật chế độ chỉ đọc.",
+      "daTatChiDoc": "Đã tắt chế độ chỉ đọc."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -753,7 +755,8 @@
       "ma_moi_het_han": "Mã mời này đã hết hạn. Hãy xin trường mã mới.",
       "ma_moi_het_luot": "Mã mời này đã dùng hết lượt. Hãy xin trường mã mới.",
       "so_luot_sai": "Số lượt dùng phải từ 1 đến 100000.",
-      "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được."
+      "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được.",
+      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Chưa lưu được; thử lại sau."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1311,5 +1314,18 @@
       "conLoi": "{n} dòng có lỗi. Chưa ghi gì.",
       "chiHien": "Bảng chỉ hiện {n} trên {tong} dòng; lỗi ở các dòng sau liệt kê bên dưới."
     }
+  },
+  "chiDoc": {
+    "title": "Chế độ chỉ đọc",
+    "moTa": "Dùng khi bảo trì hoặc khôi phục dữ liệu. Mọi người vẫn xem được, nhưng không ai lưu, nộp hay sửa được cho tới khi tắt. Việc của máy chủ (sao lưu, chạy cập nhật) vẫn chạy.",
+    "dangBat": "Đang bật.",
+    "dangBatTu": "Đang bật từ {luc}.",
+    "bat": "Bật chế độ chỉ đọc",
+    "tat": "Tắt, mở lại cho mọi người",
+    "lyDoNhan": "Lý do hiện cho mọi người (không bắt buộc)",
+    "lyDoGoiY": "Ví dụ: Bảo trì đến 22:00",
+    "bangTitle": "Hệ thống đang bảo trì.",
+    "bangMoTa": "Em vẫn xem được, nhưng tạm thời chưa lưu hay nộp được.",
+    "lyDo": "Ghi chú: {lyDo}"
   }
 }
