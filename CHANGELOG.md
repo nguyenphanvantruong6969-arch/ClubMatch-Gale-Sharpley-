@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-10 — UX7: đánh bóng giao diện (chữ trung tính, bớt chữ giải thích, chuyển động nhẹ, một điểm nhìn mỗi màn đầu)
+
+- Chữ: cổng đăng ký (`js/dang_ky_gv_hs.js`, `dang_ky_nen.js`, `dang_ky_quan_tri.js`, `dang_ky_quan_tri_2.js`) không còn gọi học sinh là «em»/«bạn»: «Đúng là em chứ?» → «Xác nhận học sinh» (nút «Đúng học sinh này» / «Không phải học sinh này»), «nhận mọi em» → «nhận mọi học sinh», «N em đã gửi» → «N học sinh đã gửi», v.v. Phần bổ sung (Truong duyệt): chuỗi Python hiển thị/in cho học sinh (`fa_ly_do.py`, `giai_trinh.py`, `phieu_giai_trinh.py`, `muc_tieu.py`, `phuong_an_xep.py`, hướng dẫn trong `so_nhap.py`) bỏ «Em»/«các bạn» → «Học sinh»/«học sinh khác» (chỉ đổi chữ, không đổi logic hay `match_results`); spec `docs/he_sinh_thai/T4M_DAC_TA_SUA_APP.md` §12 khớp chữ mới; thanh «Việc tiếp theo» bị ẩn khi sổ trống (`js/17_viec_tiep_theo.js`, trạng thái `nap_so`), chỉ còn dòng «Việc tiếp theo: nhập sổ.» và ô thả tệp (`tests/test_giao_dien_ux1_tiep_theo.py` đổi theo).
+- Bớt chữ: câu chọn nguyện vọng, huy chương, bài thi, gửi/sửa lại (bỏ câu lặp «giới hạn tính riêng từng buổi», «Em bấm tiếp»); `i18n.js` rút `danger_zone_desc`, `fallback_step3_hint`, `dk_loi_dan`, `hc_nhac_da_chinh` (vi + en).
+- Chuyển động (`style.css`, khối «UX7», chỉ transform/opacity, 200 ms, trong `prefers-reduced-motion: no-preference`): khối trong thẻ vừa mở và thẻ vai trò hiện lần lượt; nút vàng nhấc 1 px khi rê chuột.
+- Sửa bố cục (`style.css`, `.ux1b-sx-hang .ux1a-so`): ô số ngày ở bảng sau xếp về 72 px (trước bị `.text-input { min-width: 240px }` đè thành 240 px nên hàng nút + ô + «ngày» gãy dòng; `tests/test_giao_dien_ux1b_l5c.py` hỏng trên CI). Nguyên nhân thật của lỗi đó: thanh «Việc tiếp theo» hiện lại bất đồng bộ sau khi nạp sổ qua API, đẩy trang xuống giữa ba lần đo; test nay đợi thanh xong trạng thái rồi đo ba khung trong một lần (điều kiện giữ nguyên). `tests/test_giao_dien_dk2_ban_mau.py::test_toi_da_5_bai_moi_buoi_co_canh_bao` (hỏng lúc có lúc không trên main từ sau TL1): test thêm CLB vào `S` mà không `save()`, nên vòng `pull()` 3 giây của bản mẫu ghi đè lại; nay gọi `save()`.
+- Điểm nhìn: sổ trống thì ô thả tệp to hơn, nền vàng nhạt, thanh «Việc tiếp theo» lùi về màu giấy; cổng đăng ký: thẻ vai trò đang mở có viền vàng (`dk-cua-mo`), nút «+ Thêm» đậm hơn.
+- Tests: `tests/test_giao_dien_ux7.py` (mới, 6); cập nhật chữ trong 10 tệp `test_giao_dien_*`/`test_dk4_*` và `tests/test_ws_nhan.py` (`SUA_CO_Y` cho `danger_zone_desc`). Không đổi backend, thuật toán, schema, CSV.
+
 ## 2026-12-09 — TL1-B: cắt văn bản agent theo ablation đăng ký trước (ngoài sổ 33 mục; Truong yêu cầu)
 
 - Ablation 18 phiên (2 tác vụ × 3 điều kiện × 3 bản sao), kết quả và luật: `docs/ke_hoach/TL1_ABLATION_DANG_KY.md`; probe, bảng điểm: `docs/ke_hoach/tl1_probe/`. Số liệu mô phỏng.
