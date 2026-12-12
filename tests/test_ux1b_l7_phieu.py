@@ -1,4 +1,4 @@
-"""UX1B-L7: nội dung phiếu giải trình — dòng tóm tắt, điểm CLB đã thi (có thanh SVG), "Em nên làm gì tiếp", cột và
+"""UX1B-L7: nội dung phiếu giải trình — dòng tóm tắt, điểm CLB đã thi (có thanh SVG), "Nên làm gì tiếp", cột và
 chú giải huy chương (chế độ FA), chữ đời thường. KHÔNG có loại CLB (XP1). Dữ liệu MÔ PHỎNG."""
 
 import re
@@ -42,10 +42,10 @@ def _dung_fa(api):
 # ---------------------------------------------------------------- 1. dòng tóm tắt
 def test_dong_tom_tat_mot_buoi(api, tmp_path):
     _dung_thuong(api)
-    assert "Em được xếp vào CLB A." in _phieu(api, tmp_path, "s1").split("<h2>")[0] or \
-        "Em được xếp vào CLB A." in _phieu(api, tmp_path, "s1")
+    assert "Học sinh được xếp vào CLB A." in _phieu(api, tmp_path, "s1").split("<h2>")[0] or \
+        "Học sinh được xếp vào CLB A." in _phieu(api, tmp_path, "s1")
     p4 = _phieu(api, tmp_path, "s4")
-    assert 'class="tom-tat"' in p4 and "Em chưa có CLB nào." in p4
+    assert 'class="tom-tat"' in p4 and "Học sinh chưa có CLB nào." in p4
 
 
 def test_dong_tom_tat_nhieu_buoi_dem_k_tren_n():
@@ -55,20 +55,20 @@ def test_dong_tom_tat_nhieu_buoi_dem_k_tren_n():
     du = {"fa_bat": False, "du_lieu_da_doi": False, "run": {}, "ds_buoi": ["thu_4", "thu_6"],
           "buoi": {"thu_4": b("X", "CLB Làm vườn", "X"), "thu_6": b("Y", "CLB Mỹ thuật", None)}}
     gt = giai_trinh.giai_trinh_mot_hoc_sinh(du, "s")
-    assert gt["tom_tat_dong"] == "Em có 1/2 buổi: CLB Làm vườn (Thứ 4)."
+    assert gt["tom_tat_dong"] == "Học sinh có 1/2 buổi: CLB Làm vườn (Thứ 4)."
     du["buoi"]["thu_6"]["assign"]["s"] = "Y"
     assert giai_trinh.giai_trinh_mot_hoc_sinh(du, "s")["tom_tat_dong"] == \
-        "Em có 2/2 buổi: CLB Làm vườn (Thứ 4), CLB Mỹ thuật (Thứ 6)."
+        "Học sinh có 2/2 buổi: CLB Làm vườn (Thứ 4), CLB Mỹ thuật (Thứ 6)."
     du["buoi"]["thu_4"]["assign"]["s"] = du["buoi"]["thu_6"]["assign"]["s"] = None
-    assert giai_trinh.giai_trinh_mot_hoc_sinh(du, "s")["tom_tat_dong"] == "Em chưa có CLB ở buổi nào."
+    assert giai_trinh.giai_trinh_mot_hoc_sinh(du, "s")["tom_tat_dong"] == "Học sinh chưa có CLB ở buổi nào."
 
 
 # ---------------------------------------------------------------- 2-3. điểm CLB đã thi + SVG
 def test_diem_da_thi_va_svg_chi_voi_clb_em_da_thi(api, tmp_path):
     _dung_thuong(api)
     p1, p3 = _phieu(api, tmp_path, "s1"), _phieu(api, tmp_path, "s3")
-    assert "<svg" in p1 and "9" in p1 and "Điểm các CLB em đã thi" in p1
-    assert "<svg" not in p3 and "Điểm các CLB em đã thi" not in p3
+    assert "<svg" in p1 and "9" in p1 and "Điểm các CLB đã thi" in p1
+    assert "<svg" not in p3 and "Điểm các CLB đã thi" not in p3
     assert "<script" not in p1 and "http" not in p1                    # tự đủ
 
 
@@ -86,13 +86,13 @@ def test_clb_da_thi_ngoai_nguyen_vong_van_co_diem_va_muc_vao_duoc():
     assert html.count("<svg") == 2 and "u" not in re.findall(r"<b>Mã:</b> (\w+)", html)
 
 
-# ---------------------------------------------------------------- 4. "Em nên làm gì tiếp"
+# ---------------------------------------------------------------- 4. "Nên làm gì tiếp"
 def test_buoc_tiep_chi_khi_chua_co_cho_va_chi_ghi_tinh_nang_dang_bat(api, tmp_path):
     _dung_thuong(api)
     p1, p4 = _phieu(api, tmp_path, "s1"), _phieu(api, tmp_path, "s4")
-    assert "Em nên làm gì tiếp" not in p1
-    assert "Em nên làm gì tiếp" in p4 and "hỏi giáo viên phụ trách" in p4
-    assert "vòng 2" not in p4 and "khiếu nại" not in p4.split("Em nên làm gì tiếp")[1].split("</ul>")[0]
+    assert "Nên làm gì tiếp" not in p1
+    assert "Nên làm gì tiếp" in p4 and "Hỏi giáo viên phụ trách" in p4
+    assert "vòng 2" not in p4 and "khiếu nại" not in p4.split("Nên làm gì tiếp")[1].split("</ul>")[0]
 
 
 def test_buoc_tiep_ghi_vong_2_va_khieu_nai_khi_bat():
@@ -121,9 +121,9 @@ def test_fa_moi_dong_co_huy_chuong_dung_va_chu_giai(api, tmp_path):
 def test_fa_dong_ly_do_medal_goi_ten_huy_chuong(api, tmp_path):
     _dung_fa(api)
     p3 = _phieu(api, tmp_path, "s3")
-    assert "Em đặt huy chương Đồng; các bạn đặt Bạc ở CLB G được xét trước." in p3
+    assert "Học sinh đặt huy chương Đồng; học sinh đặt Bạc ở CLB G được xét trước." in p3
     p4 = _phieu(api, tmp_path, "s4")
-    assert "Em chưa đặt huy chương ở CLB G; các bạn đặt Bạc được xét trước." in p4
+    assert "Chưa đặt huy chương ở CLB G; học sinh đặt Bạc được xét trước." in p4
     assert "Em s1" not in p3 and "Em s2" not in p3                     # không dữ liệu em khác
 
 
@@ -149,10 +149,10 @@ def test_fa_clb_khong_thi_ly_do_medal_khong_noi_bang_diem(api, tmp_path):
     for sid in ("s3", "s4"):
         p = _phieu(api, tmp_path, sid)
         assert "bằng điểm" not in p
-        assert "các bạn đặt Bạc" in p and "Các bạn đặt huy chương cao hơn" not in p      # MỘT câu, không lặp ý
+        assert "học sinh đặt Bạc" in p and "Học sinh đặt huy chương cao hơn" not in p      # MỘT câu, không lặp ý
     gt = api.get_giai_trinh_hoc_sinh("s3")["data"]
     g = next(x for x in gt["buoi"][0]["cac_lua_chon"] if x["club_id"] == "G")
-    assert g["cau"] == "Em đặt huy chương Đồng; các bạn đặt Bạc ở CLB G được xét trước."
+    assert g["cau"] == "Học sinh đặt huy chương Đồng; học sinh đặt Bạc ở CLB G được xét trước."
     assert g["diem_chuan_loai"] == "huy_chuong" and g["diem_chuan"] == "Bạc"      # CLB không thi: mức vào được là huy chương
 
 

@@ -64,7 +64,7 @@ def cong(tmp_path):
                 pg.fill("input[name=ten]", "H1")
                 pg.fill("input[name=ma]", pin)
                 pg.get_by_role("button", name="Đăng nhập").click()
-                pg.wait_for_selector("text=Đúng là em chứ?")
+                pg.wait_for_selector("text=Xác nhận học sinh")
             elif gd == "qt":
                 pg.get_by_role("button", name="Quản trị", exact=True).click()
                 pg.fill("input[name=ma]", "matkhau")
@@ -283,7 +283,7 @@ def test_n_ten_clb_bat_buoc_co_dau_khi_co_chu(cong):
 
 def test_o_khong_bao_gio_o_nguyen_vong_huy_chuong_dap_an(cong):
     pg = cong("hs")
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("text=Buổi T2")
     dem = "document.querySelectorAll('[data-hl], .is-hop-le, select.is-xong, input[type=checkbox].is-xong').length"
     assert pg.evaluate(dem) == 0                                                 # bước xếp nguyện vọng
@@ -302,7 +302,7 @@ def test_o_khong_bao_gio_o_nguyen_vong_huy_chuong_dap_an(cong):
 # ---------------------------------------------------------------- (c) màn Đã gửi
 def test_p_man_da_gui_mot_dau_tick_tieu_de_giu_chu(cong):
     pg = cong("hs")
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("text=Buổi T2")
     for ten in ("Tự do 1", "Robot"):                                                  # VG2-L4: màn huy chương / bài thi chỉ hiện khi có CLB tương ứng
         pg.locator("li.dk-the-clb", has_text=ten).get_by_role("button", name="+ Thêm").click()

@@ -201,6 +201,7 @@ def test_chua_co_ket_qua_hien_cau_thuong(tmp_path, mo_ux5a):  # noqa: F811
     page, api, loi = _mo(mo_ux5a)
     import sqlite3
     c = sqlite3.connect(api.db_path)
+    c.execute("DROP TRIGGER run_history_khong_xoa")   # TL1: bất biến 4 có trigger; test cần CSDL "chưa chạy"
     c.execute("DELETE FROM run_history")
     c.commit()
     c.close()
