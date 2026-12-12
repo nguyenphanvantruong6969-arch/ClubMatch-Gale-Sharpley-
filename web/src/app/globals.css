@@ -285,6 +285,16 @@
   @media (prefers-reduced-motion: no-preference) {
     .dl-proposing, .dl-held { animation: pl-draw var(--t-slow) var(--ease-out) backwards; }
   }
+  /* UI6: thanh dính đáy trên màn hẹp; nằm trong .demo-main nên chỉ dính khi đang xem bản chạy thử. */
+  .demo-dock {
+    position: sticky; inset-block-end: 0; z-index: 5; display: flex; align-items: center; gap: var(--s-xs);
+    margin-inline: calc(-1 * var(--s-xs)); padding: var(--s-xs); padding-block-end: max(var(--s-xs), env(safe-area-inset-bottom));
+    background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px oklch(0.235 0.014 55 / 0.08);
+  }
+  .demo-dock .btn-primary { margin-inline-start: auto; }
+  .demo-dock-mid { display: grid; min-width: 0; flex: 1; text-align: center; }
+  .demo-dock-now { color: var(--text-2); font-size: var(--fs-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (min-width: 64rem) { .demo-dock { display: none; } }
   .demo-side { display: grid; gap: var(--s-sm); align-content: start; }
   .demo-controls { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
   .demo-speed { display: inline-flex; align-items: center; gap: var(--s-xs); font-size: var(--fs-label); font-weight: 500; }

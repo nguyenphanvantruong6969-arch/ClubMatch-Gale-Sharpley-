@@ -381,7 +381,8 @@
       "speed": "Speed",
       "slow": "Slow",
       "normal": "Medium",
-      "fast": "Fast"
+      "fast": "Fast",
+      "dockLabel": "Quick controls"
     },
     "progress": "Step {n} of {total}",
     "now": {

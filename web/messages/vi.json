@@ -381,7 +381,8 @@
       "speed": "Tốc độ",
       "slow": "Chậm",
       "normal": "Vừa",
-      "fast": "Nhanh"
+      "fast": "Nhanh",
+      "dockLabel": "Điều khiển nhanh"
     },
     "progress": "Bước {n}/{total}",
     "now": {

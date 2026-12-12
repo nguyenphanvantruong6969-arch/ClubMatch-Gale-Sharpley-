@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-12 — UI6 (web): bản chạy thử trên điện thoại giữ nút "Bước tiếp theo" trong tầm tay
+
+- `web/src/components/demo/DemoClient.tsx`: trên màn hẹp (dưới 64rem), sân khấu nằm trên và nút điều khiển nằm dưới, nên mỗi lần bấm "Bước tiếp theo" phải cuộn xuống rồi cuộn lên xem. Nay có thanh dính đáy (Quay lại, "Bước n/tổng" kèm một dòng việc vừa xảy ra, Bước tiếp theo) chỉ trong vùng bản chạy thử; màn rộng ẩn thanh này. Nút cũ giữ nguyên.
+- Lời mới `demo.controls.dockLabel` (vi/en). CSS `.demo-dock` (có chừa vùng an toàn đáy màn hình iPhone).
+
 ## 2026-12-12 — UI5 (web): lời tự nhiên hơn, thống nhất từ ngữ (vi/en)
 
 - Tiếng Việt: "động cơ" thành "phần mềm" (nhãn bản chạy thử, hỏi đáp, trang chủ); "Mục lục" thành "Menu"; "Bước {n} trên {total}" thành "Bước {n}/{total}" (cùng kiểu cho vị trí, số câu, số phiếu đã nộp); dòng tiếng Anh trên trang chủ được dịch; "hạt giống" thành "mã khởi tạo"; "Sân khấu minh hoạ" thành "Khu minh hoạ" (khỏi trùng tên CLB Sân khấu).
