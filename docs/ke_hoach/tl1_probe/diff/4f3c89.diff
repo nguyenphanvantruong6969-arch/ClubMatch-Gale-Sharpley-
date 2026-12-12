@@ -1,0 +1,141 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0f614ee..7bd68f2 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,11 @@
+ # CHANGELOG
+ 
++## 2026-12-09 — TL1-T1: tham số `gioi_han_nguyen_vong` của `run_rbda` (chính sách «chỉ xét k nguyện vọng đầu»; ngoài sổ 33 mục; Truong đã duyệt)
++
++- `rbda_priority_pipeline.py` `run_rbda`: tham số tuỳ chọn `gioi_han_nguyen_vong` (mặc định `None`). Là số nguyên k >= 0 thì mỗi em chỉ được xét k nguyện vọng đầu (cắt bản sao `preferences` ở đầu hàm, không sửa dữ liệu người gọi); k = 0 không ai được xếp; sai kiểu, bool hoặc k < 0 -> `ValueError`. Mặc định `None` giữ nguyên hành vi: kết quả trùng khít bản cũ.
++- Chưa nối vào `run_rbda_nhieu_buoi`, `api.run_pipeline` hay giao diện: đây mới là tham số ở lõi để nhà trường thử chính sách. `verify_stability` phải nhận danh sách đã cắt tới k mới kiểm đúng chính sách (ghi trong docstring).
++- Tests: `tests/test_gioi_han_nguyen_vong.py` (mới, 10).
++
+ ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
+ 
+ - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
+diff --git a/rbda_priority_pipeline.py b/rbda_priority_pipeline.py
+index 6fc6fc1..5f027e0 100644
+--- a/rbda_priority_pipeline.py
++++ b/rbda_priority_pipeline.py
+@@ -854,6 +854,7 @@ def run_rbda(
+     tier_rank: Optional[dict[str, int]] = None,
+     bo_qua_du_tru: bool = False,
+     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
++    gioi_han_nguyen_vong: Optional[int] = None,
+ ) -> MatchResult:
+     """
+     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
+@@ -882,10 +883,30 @@ def run_rbda(
+             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
+             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
+             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
++        gioi_han_nguyen_vong: số nguyên k >= 0 thì mỗi học sinh CHỈ được xét k nguyện vọng đầu
++            tiên trong danh sách của mình (chính sách «chỉ xét k nguyện vọng đầu»); nguyện vọng
++            từ thứ k+1 trở đi bị bỏ qua. Đếm theo vị trí trong danh sách, kể cả nguyện vọng trỏ
++            tới CLB không tồn tại. k = 0: không ai được xếp. k lớn hơn độ dài danh sách thì
++            không có tác dụng. Mặc định None = không giới hạn, kết quả trùng khít như cũ.
++            Không đổi `preferences` của người gọi. Muốn `verify_stability` kiểm đúng chính sách
++            này thì phải truyền cho nó danh sách đã cắt tới k (phần bị bỏ qua không còn là
++            nguyện vọng được xét). Sai kiểu (không phải int, hoặc bool) hay k < 0 -> ValueError.
+ 
+     Returns:
+         MatchResult
+     """
++    if gioi_han_nguyen_vong is not None:
++        if (isinstance(gioi_han_nguyen_vong, bool)
++                or not isinstance(gioi_han_nguyen_vong, int)
++                or gioi_han_nguyen_vong < 0):
++            raise ValueError(
++                "gioi_han_nguyen_vong phai la so nguyen >= 0 hoac None, nhan %r"
++                % (gioi_han_nguyen_vong,)
++            )
++        preferences = {
++            sid: list(prefs[:gioi_han_nguyen_vong])
++            for sid, prefs in preferences.items()
++        }
+     held: dict[str, list[str]] = {cid: [] for cid in clubs}
+     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
+     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}
+diff --git a/tests/test_gioi_han_nguyen_vong.py b/tests/test_gioi_han_nguyen_vong.py
+new file mode 100644
+index 0000000..6c6023d
+--- /dev/null
++++ b/tests/test_gioi_han_nguyen_vong.py
+@@ -0,0 +1,76 @@
++"""TL1-T1: tham số `gioi_han_nguyen_vong` của run_rbda (chỉ xét k nguyện vọng đầu)."""
++import copy
++
++import pytest
++
++from rbda_priority_pipeline import run_rbda, verify_stability
++
++
++def _du_lieu():
++    students = {s: {"stb": i} for i, s in enumerate(["a", "b", "c", "d"])}
++    clubs = {
++        "X": {"capacity": 1, "reserve_capacity": 0},
++        "Y": {"capacity": 1, "reserve_capacity": 0},
++        "Z": {"capacity": 2, "reserve_capacity": 0},
++    }
++    prefs = {
++        "a": ["X", "Y", "Z"],
++        "b": ["X", "Y", "Z"],
++        "c": ["X", "Y", "Z"],
++        "d": ["X", "Y", "Z"],
++    }
++    applicants = {c: list(students) for c in clubs}
++    lottery = {s: i for i, s in enumerate(students)}
++    return dict(
++        students=students, clubs=clubs, tested_scores={}, applicants=applicants,
++        preferences=prefs, stb_lottery=lottery,
++        is_reserve_eligible_fn=lambda sid, cid: False,
++    )
++
++
++def test_mac_dinh_none_trung_khit_khong_truyen():
++    assert run_rbda(**_du_lieu()).assignment == \
++        run_rbda(**_du_lieu(), gioi_han_nguyen_vong=None).assignment
++
++
++def test_k_lon_hon_do_dai_khong_doi_ket_qua():
++    goc = run_rbda(**_du_lieu())
++    kq = run_rbda(**_du_lieu(), gioi_han_nguyen_vong=99)
++    assert kq.assignment == goc.assignment
++    assert kq.rejection_log == goc.rejection_log
++
++
++def test_k_cat_nguyen_vong_tu_k_tro_di():
++    kq = run_rbda(**_du_lieu(), gioi_han_nguyen_vong=1)
++    # chỉ xét X: một em có chỗ, ba em còn lại không được xếp
++    assert sum(v == "X" for v in kq.assignment.values()) == 1
++    assert sum(v is None for v in kq.assignment.values()) == 3
++    kq2 = run_rbda(**_du_lieu(), gioi_han_nguyen_vong=2)
++    assert all(v in ("X", "Y", None) for v in kq2.assignment.values())
++    assert sum(v is None for v in kq2.assignment.values()) == 2
++
++
++def test_k_bang_0_khong_ai_duoc_xep():
++    kq = run_rbda(**_du_lieu(), gioi_han_nguyen_vong=0)
++    assert all(v is None for v in kq.assignment.values())
++
++
++def test_khong_sua_preferences_cua_nguoi_goi():
++    d = _du_lieu()
++    truoc = copy.deepcopy(d["preferences"])
++    run_rbda(**d, gioi_han_nguyen_vong=1)
++    assert d["preferences"] == truoc
++
++
++def test_on_dinh_voi_danh_sach_da_cat():
++    d = _du_lieu()
++    k = 2
++    kq = run_rbda(**d, gioi_han_nguyen_vong=k)
++    cat = {s: p[:k] for s, p in d["preferences"].items()}
++    assert verify_stability(kq, d["clubs"], cat, d["is_reserve_eligible_fn"]) == []
++
++
++@pytest.mark.parametrize("xau", [-1, 1.5, "2", True])
++def test_gia_tri_sai_bi_tu_choi(xau):
++    with pytest.raises(ValueError):
++        run_rbda(**_du_lieu(), gioi_han_nguyen_vong=xau)

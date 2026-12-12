@@ -1,0 +1,13 @@
+{
+ "files_opened": [
+  "rbda_priority_pipeline.py"
+ ],
+ "docs_opened": [],
+ "skills_invoked": [],
+ "opened_CLAUDE_md": false,
+ "read_hidden": false,
+ "first_request_input_tokens": 52886,
+ "total_cost_usd": 0.3031911,
+ "num_turns": 3,
+ "n_tool_calls": 2
+}

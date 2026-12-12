@@ -166,10 +166,10 @@
     DK.S.tt = r.data;
     if (!r.data.khoi_tao) { DK.manKhoiTao(); return; }
     const t = r.data, dem = (n, chu) => (typeof n === "number" ? n + chu : "");
-    DK.hien(h("div.dk-dau-trang", {}, h("h1.dk-tieude", {}, "Đăng ký câu lạc bộ"), h("p.dk-phu", {}, "Chọn vai trò của bạn.")),
+    DK.hien(h("div.dk-dau-trang", {}, h("h1.dk-tieude", {}, "Đăng ký câu lạc bộ"), h("p.dk-phu", {}, "Chọn vai trò.")),
       h("div.dk-cuas", {},
         DK.theVaiTro("Giáo viên", "Đăng ký mở CLB, chọn phòng", DK.chipVai("gv"), dem(t.so_gv, " giáo viên đã đăng ký tài khoản"), () => DK.manDangNhap("giao_vien")),
-        DK.theVaiTro("Học sinh", "Chọn CLB theo từng buổi, đăng ký thi", DK.chipVai("hs"), dem(t.so_da_gui, " em đã gửi"), () => DK.manDangNhap("hoc_sinh")),
+        DK.theVaiTro("Học sinh", "Chọn CLB theo từng buổi, đăng ký thi", DK.chipVai("hs"), dem(t.so_da_gui, " học sinh đã gửi"), () => DK.manDangNhap("hoc_sinh")),
         DK.theVaiTro("Quản trị", "Phòng, danh sách, duyệt CLB, nhập điểm, xuất sổ", h("span.dk-chip", {}, "Cần mật khẩu"), "", () => DK.manDangNhap("quan_tri"))));
   };
 
@@ -180,7 +180,7 @@
     return i < j ? h("span.dk-chip.wait", {}, "Chưa mở") : h("span.dk-chip.off", {}, "Đã đóng");
   };
   /* Thẻ vai trò: cả thẻ bấm được (nút ở tiêu đề phủ kín thẻ bằng ::after) nhưng nút vẫn tên đúng là tên vai trò (test và trình đọc màn hình). */
-  DK.theVaiTro = (ten, mucDich, chip, dem, lam) => h("div.dk-cua", {}, h("h2.dk-cua-vai", {}, h("button.dk-cua-nut", { type: "button", onclick: lam }, ten)),
+  DK.theVaiTro = (ten, mucDich, chip, dem, lam) => h("div.dk-cua" + (chip && chip.classList && chip.classList.contains("on") ? ".dk-cua-mo" : ""), {}, h("h2.dk-cua-vai", {}, h("button.dk-cua-nut", { type: "button", onclick: lam }, ten)),
     h("p.dk-cua-md", {}, mucDich), h("div.dk-cua-pie", {}, chip, h("span.dk-cua-vao", { "aria-hidden": "true" }, "Vào →")), h("p.dk-cua-dem", {}, dem || " "));   // DK8-L6: luôn có dòng đếm (có thể trống) để chip của ba thẻ nằm cùng một hàng
 
   DK.manKhoiTao = function () {
