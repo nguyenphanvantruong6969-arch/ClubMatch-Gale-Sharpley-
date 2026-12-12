@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — F5/D4 (web): trang nhật ký thao tác cho quản trị trường (chỉ đọc)
+
+- Mới: `/a/[org]/nhat-ky` hiện các dòng `audit_log` của trường, mới nhất trước, 50 dòng một trang (trang trước/sau), lọc theo hành động và khoảng ngày (giờ Việt Nam, ngày cuối tính cả ngày). Mỗi dòng nêu hành động, đối tượng, giờ, mã người làm (tám ký tự đầu) và các cột đổi dưới dạng so sánh trước/sau (thêm, xóa, đổi). Hành động hay đối tượng chưa có nhãn hiện nguyên mã.
+- Chỉ đọc: một lệnh GET `audit_log` bằng phiên của chính quản trị; RLS `audit_log_select` quyết quyền. Trang bảo vệ bằng `requirePortal(locale, "/a/[org]", org)`. Không đụng `lib/auth`, `lib/db`, migration, `web/api`, mã Python.
+- Tệp: `web/src/lib/nhat_ky/nhat_ky.ts` (bộ lọc, truy vấn, so sánh), `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/app/[locale]/a/[org]/nhat-ky/page.tsx`, `web/messages/vi.json` và `en.json` (namespace `nhatKy`).
+- Chưa làm: liên kết tới trang từ trang chủ quản trị (đang do PR giao diện khác sửa); chưa hiện tên người làm vì trang chỉ đọc bảng nhật ký.
+- Tests: `web/tests/nhat_ky.test.ts` (đọc bộ lọc, dựng truy vấn và phân trang 50/51 dòng, so sánh trước/sau, định dạng giờ, lỗi quyền, giao diện vi/en không có đường ghi).
+
 ## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
 
 - Lỗi (mức cao): Turnstile chạy ở chế độ tự quét (`div.cf-turnstile`), chỉ quét trang một lần khi api.js tải xong. Tới trang đăng nhập bằng điều hướng phía khách (đổi VI/EN, bấm liên kết trong trang) thì api.js đã tải từ trước nên hộp không được vẽ: không có mã Turnstile, không gửi được mã email. Đã thấy trên trang thật: tải thẳng `/dang-nhap` có hộp, bấm EN sang `/en/sign-in` thì hộp mất.

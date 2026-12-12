@@ -1142,5 +1142,47 @@
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
       "loi_chung": "Có lỗi không mong muốn. Thử lại."
     }
+  },
+  "nhatKy": {
+    "title": "Nhật ký thao tác",
+    "lede": "Mọi thay đổi quan trọng của trường, mới nhất trước. Trang này chỉ để xem, không sửa được.",
+    "loc": {
+      "tieuDe": "Lọc nhật ký",
+      "hanhDong": "Hành động",
+      "tatCa": "Tất cả",
+      "tu": "Từ ngày",
+      "den": "Đến ngày",
+      "loc": "Lọc"
+    },
+    "hanhDong": {
+      "insert": "Thêm",
+      "update": "Sửa",
+      "delete": "Xóa",
+      "chuyen_giai_doan": "Chuyển giai đoạn",
+      "sao_chep_hoc_ky": "Sao chép học kỳ",
+      "nhac_dang_ky": "Nhắc đăng ký",
+      "import_scores": "Nhập điểm",
+      "void_question": "Hủy câu hỏi",
+      "unvoid_question": "Khôi phục câu hỏi"
+    },
+    "doiTuong": {
+      "organization": "Trường",
+      "membership": "Thành viên",
+      "invite": "Mã mời",
+      "term": "Học kỳ",
+      "question": "Câu hỏi"
+    },
+    "nguoiLam": "Người làm: {ma}",
+    "heThong": "Hệ thống",
+    "khongDoi": "Không có thay đổi nào để hiển thị.",
+    "them": "thêm",
+    "xoa": "xóa",
+    "trong": "Chưa có dòng nhật ký nào khớp bộ lọc.",
+    "trang": {
+      "nhan": "Chuyển trang",
+      "truoc": "Trang trước",
+      "sau": "Trang sau",
+      "so": "Trang {so}"
+    }
   }
 }
