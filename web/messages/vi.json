@@ -1142,5 +1142,36 @@
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
       "loi_chung": "Có lỗi không mong muốn. Thử lại."
     }
+  },
+  "viecCanLam": {
+    "title": "Việc cần làm",
+    "conLai": "Em còn {so} việc cần làm.",
+    "xong": "Em đã xong mọi việc đến lúc này.",
+    "han": {
+      "dong": "Cổng đăng ký đã đóng.",
+      "phut": "Cổng đăng ký đóng sau khoảng {so} phút.",
+      "gio": "Cổng đăng ký đóng sau khoảng {so} giờ.",
+      "ngay": "Cổng đăng ký đóng sau khoảng {so} ngày."
+    },
+    "phieu": {
+      "ten": "Phiếu đăng ký câu lạc bộ",
+      "none": "Chưa bắt đầu",
+      "draft": "Đang làm dở, chưa nộp",
+      "submitted": "Đã nộp",
+      "batDau": "Bắt đầu đăng ký",
+      "tiepTuc": "Tiếp tục đăng ký"
+    },
+    "thuThach": {
+      "ten": "Thử thách: {clb}",
+      "nop": "Đã nộp",
+      "dangLam": "Đang làm dở",
+      "chuaLam": "Chưa làm",
+      "chuaMo": "Chưa đến giờ mở",
+      "quaHan": "Đã quá hạn",
+      "moDong": "mở {mo}, đóng {dong}",
+      "vao": "Làm bài",
+      "xem": "Xem"
+    },
+    "quaHan": "Có {so} thử thách đã quá hạn mà chưa nộp. Em hỏi thầy cô phụ trách nếu cần."
   }
 }

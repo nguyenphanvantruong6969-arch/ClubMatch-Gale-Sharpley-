@@ -8,8 +8,11 @@ import { layPhien } from "@/lib/auth/phien";
 import { docTrangDangKy } from "@/lib/dang_ky/du_lieu";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { bayGio, docDanhSachHs } from "@/lib/lam_bai/du_lieu";
+import { gomViecCanLam } from "@/lib/viec_can_lam/tong_hop";
+import ViecCanLam from "@/components/viec_can_lam/ViecCanLam";
 import { privateMetadata } from "@/lib/seo";
-import { SLUG } from "@/lib/portal/dieu_huong";
+import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +50,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </div>
     );
   }
+  const tv = await getTranslations({ locale, namespace: "viecCanLam" });
+  const ds = await docDanhSachHs(p.rest);
   return (
     <div className="wrap page portal">
       <div className="page-head">
@@ -54,7 +59,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h1>{td("title")}</h1>
         <p className="lede">{td("lede")}</p>
       </div>
+      {ds.ok ? (
+        <ViecCanLam
+          viec={gomViecCanLam(d.trangThai, d.hocKy.closes_at, ds.data ?? [], bayGio())}
+          hrefDangKy="#dang-ky"
+          hrefThuThach={(id) => hrefCong(locale, `/s/${org}/thu-thach/${id}`)}
+          tx={(k, v) => tv(k as never, v as never)}
+        />
+      ) : (
+        <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />
+      )}
+      <div id="dang-ky">
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={d.clb} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
+      </div>
     </div>
   );
 }
