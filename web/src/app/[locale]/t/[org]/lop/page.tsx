@@ -46,6 +46,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("title")}</h1>
         <p className="lede no-print">{t("lede")}</p>
       </div>
+      <p className="no-print"><a href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</a></p>
       {!hk ? (
         <p className="muted">{t("chuaCoHocKy")}</p>
       ) : (

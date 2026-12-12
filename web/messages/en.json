@@ -780,7 +780,9 @@
       "phan_hoi_da_dong": "Feedback for this term is closed.",
       "ngoai_han_khieu_nai": "Not within the time for data error reports (the first 3 days of the appeal phase).",
       "qua_nhieu_khieu_nai": "Each student can send at most {toi_da} reports per term.",
-      "khieu_nai_da_luu_tru": "This term is archived, so reports can no longer be changed."
+      "khieu_nai_da_luu_tru": "This term is archived, so reports can no longer be changed.",
+      "chua_cong_bo": "Results for this term have not been published yet.",
+      "chua_chon_lan_xep": "No allocation has been chosen for this term yet."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -828,7 +830,8 @@
       "cotDaXep": "Placed",
       "khongGioiHan": "No limit",
       "phanTram": "{n} ({pt} percent)",
-      "soDong": "{n} student-day placements"
+      "soDong": "{n} student-day placements",
+      "moDanhSach": "Club and class lists (print, PDF, Excel)"
     },
     "khieuNai": {
       "tieuDe": "Data error reports",
@@ -1449,7 +1452,8 @@
       "chua": "Not started",
       "nhap": "In progress",
       "da_nop": "Submitted"
-    }
+    },
+    "danhSachClb": "See your class club list"
   },
   "thongBao": {
     "tieuDe": "Notifications",
@@ -1471,10 +1475,12 @@
       "ket_qua_cong_bo": "Club results for {hocKy} have been published.",
       "khac": "You have a new notification.",
       "khieu_nai_moi": "A new data error report was sent for {hocKy}.",
-      "khieu_nai_tra_loi": "Your school replied to your data error report for {hocKy}."
+      "khieu_nai_tra_loi": "Your school replied to your data error report for {hocKy}.",
+      "danh_sach_san_sang": "Club lists for {hocKy} are ready to print."
     },
     "xemKetQua": "See results",
-    "xemKhieuNai": "See reports"
+    "xemKhieuNai": "See reports",
+    "xemDanhSach": "See lists"
   },
   "ketQua": {
     "tieuDe": "Club results",
@@ -1579,6 +1585,39 @@
         "tu_choi": "Not accepted"
       },
       "ghiChu": "Accepted means your school fixes the data and tells you if your place changes. These reports are for data errors only, not for changing clubs."
+    }
+  },
+  "danhSach": {
+    "tieuDe": "Club lists",
+    "ledeAdmin": "Lists from the chosen allocation. Print or save as PDF for the first club day, or download Excel.",
+    "ledeGiaoVien": "Students in the clubs you run, or the clubs of students in your homeroom class. Print or save as PDF, or download Excel.",
+    "veXep": "Back to club allocation",
+    "veCong": "Back to the teacher portal",
+    "hocKy": "Term",
+    "xem": "Show",
+    "chonKieu": "Choose the list type",
+    "kieu": {
+      "clb": "By club",
+      "lop": "By class"
+    },
+    "inPdf": "Print or save PDF",
+    "taiExcel": "Download Excel",
+    "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog. Each club or class starts on a new page.",
+    "soEm": "{n} students",
+    "clbTrong": "No students in this club yet.",
+    "trong": "There are no lists within your scope.",
+    "chuaCongBo": "No term has published results yet.",
+    "chuaCoCho": "No place yet",
+    "khongTen": "(no name yet)",
+    "khongLop": "No class",
+    "cot": {
+      "stt": "No.",
+      "ten": "Full name",
+      "ma": "Student code",
+      "lop": "Class",
+      "buoi": "Session",
+      "clb": "Club",
+      "kyTen": "Present"
     }
   }
 }

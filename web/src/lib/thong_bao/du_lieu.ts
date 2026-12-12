@@ -5,9 +5,10 @@ import type { Kq, Rest } from "@/lib/db/rest";
  * các thông báo mới nhất; RLS/hàm SQL chỉ cho thấy thông báo của mình.
  */
 export type LoaiThongBao = "bien_nhan_nop" | "nhac_han_48h" | "nhac_han_6h" | "nhac_dang_ky" | "ket_qua_cong_bo"
-  | "khieu_nai_moi" | "khieu_nai_tra_loi";
+  | "khieu_nai_moi" | "khieu_nai_tra_loi" | "danh_sach_san_sang";
 export const LOAI_BIET: readonly LoaiThongBao[] = [
   "bien_nhan_nop", "nhac_han_48h", "nhac_han_6h", "nhac_dang_ky", "ket_qua_cong_bo", "khieu_nai_moi", "khieu_nai_tra_loi",
+  "danh_sach_san_sang",
 ];
 
 export type MucThongBao = {

@@ -74,6 +74,9 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
       {daCongBo ? <ThongBao loai="info" tieuDe={t("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t("phanBo.chuaDenLuc")} />}
       <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
+      {runs.some((r) => r.chosen_at) && (
+        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`)}>{t("phanBo.moDanhSach")}</a></p>
+      )}
       {xepDuoc && (
         <form action={xepThuAction} className="row-actions">
           {hidden}

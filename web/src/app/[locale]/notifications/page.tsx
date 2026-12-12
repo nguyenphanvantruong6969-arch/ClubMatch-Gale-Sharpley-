@@ -71,7 +71,10 @@ export default async function Page({ params, searchParams }: {
                   {toi && k === "khieu_nai_moi" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
                     <a href={hrefCong(locale, `/a/${m.org_slug}/hoc-ky/${m.payload.term_id}/khieu-nai`)} className="btn btn-secondary btn-small">{t("xemKhieuNai")}</a>
                   )}
-                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
+                  {toi && k === "danh_sach_san_sang" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
+                    <a href={`${hrefCong(locale, `/t/${m.org_slug}/danh-sach`)}?hk=${m.payload.term_id}`} className="btn btn-secondary btn-small">{t("xemDanhSach")}</a>
+                  )}
+                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
                   {!m.read_at && (
                     <form action={daDocAction}>
                       <input type="hidden" name="locale" value={locale} />

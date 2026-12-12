@@ -780,7 +780,9 @@
       "phan_hoi_da_dong": "Đã hết thời gian trả lời phản hồi cho học kỳ này.",
       "ngoai_han_khieu_nai": "Không trong thời gian báo sai dữ liệu (3 ngày đầu giai đoạn phúc khảo).",
       "qua_nhieu_khieu_nai": "Mỗi học sinh gửi tối đa {toi_da} đơn cho một học kỳ.",
-      "khieu_nai_da_luu_tru": "Học kỳ đã lưu trữ, không đổi được đơn nữa."
+      "khieu_nai_da_luu_tru": "Học kỳ đã lưu trữ, không đổi được đơn nữa.",
+      "chua_cong_bo": "Kết quả của học kỳ này chưa được công bố.",
+      "chua_chon_lan_xep": "Chưa chọn lần xếp nào cho học kỳ này."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -828,7 +830,8 @@
       "cotDaXep": "Đã xếp",
       "khongGioiHan": "Không giới hạn",
       "phanTram": "{n} ({pt} phần trăm)",
-      "soDong": "{n} lượt học sinh x buổi"
+      "soDong": "{n} lượt học sinh x buổi",
+      "moDanhSach": "Danh sách CLB và lớp (in, PDF, Excel)"
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
@@ -1449,7 +1452,8 @@
       "chua": "Chưa mở",
       "nhap": "Đang làm dở",
       "da_nop": "Đã nộp"
-    }
+    },
+    "danhSachClb": "Xem danh sách câu lạc bộ của lớp"
   },
   "thongBao": {
     "tieuDe": "Thông báo",
@@ -1471,10 +1475,12 @@
       "ket_qua_cong_bo": "Kết quả câu lạc bộ cho {hocKy} đã được công bố.",
       "khac": "Bạn có một thông báo mới.",
       "khieu_nai_moi": "Có đơn báo sai dữ liệu mới cho {hocKy}.",
-      "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}."
+      "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}.",
+      "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in."
     },
     "xemKetQua": "Xem kết quả",
-    "xemKhieuNai": "Xem đơn"
+    "xemKhieuNai": "Xem đơn",
+    "xemDanhSach": "Xem danh sách"
   },
   "ketQua": {
     "tieuDe": "Kết quả câu lạc bộ",
@@ -1579,6 +1585,39 @@
         "tu_choi": "Không chấp nhận"
       },
       "ghiChu": "Đơn được chấp nhận nghĩa là nhà trường sửa dữ liệu rồi báo lại em nếu chỗ của em thay đổi. Đơn này chỉ dành cho lỗi dữ liệu, không dùng để đổi câu lạc bộ."
+    }
+  },
+  "danhSach": {
+    "tieuDe": "Danh sách câu lạc bộ",
+    "ledeAdmin": "Danh sách theo kết quả xếp đã chọn. In hoặc lưu PDF cho buổi đầu tiên, hoặc tải Excel.",
+    "ledeGiaoVien": "Danh sách học sinh của câu lạc bộ bạn phụ trách, hoặc câu lạc bộ của các em trong lớp bạn chủ nhiệm. In hoặc lưu PDF, hoặc tải Excel.",
+    "veXep": "Về trang xếp câu lạc bộ",
+    "veCong": "Về cổng giáo viên",
+    "hocKy": "Học kỳ",
+    "xem": "Xem",
+    "chonKieu": "Chọn kiểu danh sách",
+    "kieu": {
+      "clb": "Theo câu lạc bộ",
+      "lop": "Theo lớp"
+    },
+    "inPdf": "In hoặc lưu PDF",
+    "taiExcel": "Tải Excel",
+    "goiYIn": "Để lưu PDF, chọn \"Lưu dưới dạng PDF\" trong hộp in. Mỗi câu lạc bộ hoặc mỗi lớp in sang trang mới.",
+    "soEm": "{n} học sinh",
+    "clbTrong": "Chưa có học sinh nào trong câu lạc bộ này.",
+    "trong": "Không có danh sách nào trong phạm vi của bạn.",
+    "chuaCongBo": "Chưa có học kỳ nào công bố kết quả.",
+    "chuaCoCho": "Chưa có chỗ",
+    "khongTen": "(chưa có tên)",
+    "khongLop": "Chưa xếp lớp",
+    "cot": {
+      "stt": "STT",
+      "ten": "Họ và tên",
+      "ma": "Mã học sinh",
+      "lop": "Lớp",
+      "buoi": "Buổi",
+      "clb": "CLB",
+      "kyTen": "Có mặt"
     }
   }
 }
