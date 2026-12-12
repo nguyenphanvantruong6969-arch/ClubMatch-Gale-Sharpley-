@@ -217,17 +217,18 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     const sai = kiemTraTep({ size: f.size, type: f.type, name: f.name }, gio);
     if (sai) return setTep({ s: "loi", ten: f.name, loi: sai });
     setTep({ s: "tai", ten: f.name });
-    const u = await goi<{ upload_url: string; path: string }>("tai-len", { attempt: de.attempt_id, question: cau.id, type: f.type, size: f.size });
+    const u = await goi<{ client_token: string; pathname: string; path: string }>("tai-len", { attempt: de.attempt_id, question: cau.id, type: f.type, size: f.size });
     if (!u.ok || !u.data) return setTep({ s: "loi", ten: f.name, loi: u.errors[0] ?? LOI_MANG });
     try {
-      const fd = new FormData();
-      fd.append("cacheControl", "3600");
-      fd.append("", f);
-      const r = await fetch(u.data.upload_url, { method: "PUT", body: fd, headers: { "x-upsert": "false" } });
-      if (!r.ok) return setTep({ s: "loi", ten: f.name, loi: { code: "tai_len_loi", params: {} } });
+      // Tải thẳng lên kho riêng tư (Vercel Blob) bằng token ngắn hạn chỉ cho đúng đường dẫn này.
+      const { put } = await import("@vercel/blob/client");   // chỉ tải thư viện khi có bài MEDIA
+      await put(u.data.pathname, f, { access: "private", token: u.data.client_token, contentType: f.type });
     } catch {
-      return setTep({ s: "loi", ten: f.name, loi: LOI_MANG });
+      return setTep({ s: "loi", ten: f.name, loi: { code: "tai_len_loi", params: {} } });
     }
+    // Máy chủ xem tệp thật trên kho rồi ghi sổ; chỉ khi đó lưu câu mới nhận tệp.
+    const x = await goi<{ path: string }>("xac-nhan-tep", { attempt: de.attempt_id, question: cau.id, path: u.data.path });
+    if (!x.ok) return setTep({ s: "loi", ten: f.name, loi: x.errors[0] ?? LOI_MANG });
     setTep({ s: "xong", ten: f.name, media: { path: u.data.path, media: loaiMedia(f.type), ...(gio !== null ? { duration_s: Math.round(gio * 10) / 10 } : {}) } });
   };
 

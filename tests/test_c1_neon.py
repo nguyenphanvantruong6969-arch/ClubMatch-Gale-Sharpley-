@@ -53,7 +53,7 @@ def test_dem_cho_doi():
     tat_ca = "\n".join(_doc(f) for f in MIGRATIONS if f != NEN)
     assert tat_ca.count("app.uid()") == 66
     assert tat_ca.count('neon_auth."user"') == 14
-    assert len(re.findall(r"\banonymous\b", tat_ca)) == 29
+    assert len(re.findall(r"\banonymous\b", tat_ca)) == 30   # 29 tu C1 + 1 (C4: thu hoi bang media_object)
 
 
 def test_doi_nguoc_sang_supabase():

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-12 — C4 (web): tệp MEDIA chuyển sang Vercel Blob (kho riêng tư), máy chủ xem tệp thật rồi mới ghi sổ
+
+- Gói mới `@vercel/blob` 2.9.0. `web/src/lib/media/kho.ts` (`server-only`, tệp DUY NHẤT đọc `BLOB_READ_WRITE_TOKEN`): token tải lên cho trình duyệt chỉ đúng một đường dẫn `challenge-media/<lượt>/<câu>/<tên>`, đúng một MIME, tối đa 30 MiB, 10 phút, không ghi đè; xem tệp (`head`), đọc tệp riêng tư (`get`, có khoảng byte), ghi sổ cái qua `lib/db/admin.ts`.
+- Migration `web/supabase/migrations/20261212130000_c4_media_blob.sql`: bảng `public.media_object` (sổ cái tệp: đường dẫn, lượt, dung lượng, MIME; ràng buộc 30 MiB, 8 MIME, đường dẫn đúng lượt), bật RLS, không policy, chỉ `service_role` đọc/ghi. `media_kiem_tra` đọc sổ cái thay cho `storage.objects`; không có dòng thì từ chối như trước.
+- Làm bài (`lib/lam_bai/api.ts`): `tai-len` hỏi `media_upload_ok` bằng token của chính học sinh rồi mới xin token tải lên; hành động mới `xac-nhan-tep`: sau khi trình duyệt tải xong, máy chủ hỏi lại quyền, xem tệp THẬT trên kho (dung lượng, MIME do kho báo, không tin trình duyệt) rồi ghi sổ. `LamBai.tsx` tải bằng `@vercel/blob/client` (chỉ nạp khi có bài MEDIA).
+- Chấm (`/api/media/[...duong]`, `lib/media/phuc_vu.ts`): tệp đi qua máy chủ, hỏi `media_read_ok` bằng token người xem; không quyền hay không có tệp đều 404; tiêu đề `no-store`, `nosniff`, CSP `sandbox`; hỗ trợ khoảng byte (Safari cần để phát video). Gỡ `kyUrlMedia` (URL ký của kho Supabase).
+- CI: bản dựng mẫu có giá trị giả cho `BLOB_READ_WRITE_TOKEN`; `check-bundle-secrets.mjs` kiểm GIÁ TRỊ của khoá này (thư viện Blob phía trình duyệt có sẵn tên biến, rỗng ở trình duyệt). `.env.example` thêm `BLOB_READ_WRITE_TOKEN`.
+- Tests: `web/tests/media.test.ts` (12 ca), `lam_bai_api.test.ts` (tai-len, xac-nhan-tep), `auth/boundary.test.ts`; `tests/test_w4_l3.py` viết lại phần MEDIA theo sổ cái (chạy cả kiểu Neon), `tests/test_c1_neon.py` đếm `anonymous` 30. vitest 433 đạt; pytest SQL kiểu Neon 594 đạt, kiểu Supabase 309 đạt; lint, typecheck, build sạch.
+
 ## 2026-12-12 — C3 (web): cửa máy chủ bỏ qua RLS chuyển sang Postgres của Neon (vai `service_role`), gỡ client service role của Supabase
 
 - Gói mới `@neondatabase/serverless` 1.2.2. `web/src/lib/db/admin.ts` (`server-only`, tệp DUY NHẤT đọc `DATABASE_URL`): nối Postgres của Neon qua HTTPS, mỗi truy vấn chạy trong giao dịch riêng với `set local role service_role` (vai C1), nên chỉ có quyền migration cấp cho vai đó; câu SQL luôn có tham số. Gỡ `web/src/lib/supabase/admin.ts`.
