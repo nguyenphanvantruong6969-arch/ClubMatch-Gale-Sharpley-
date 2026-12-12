@@ -21,7 +21,8 @@ DONG_CO = os.path.join(GOC, "web", "api", "_dong_co")
 SCRIPT_GOI = os.path.join(GOC, "web", "scripts", "dong_goi_dong_co.py")
 RUN_PY = os.path.join(GOC, "web", "api", "engine", "run.py")
 BO = ("dqt120", "dqt800", "doiche150")
-SEEDS = (1, 7, 42, 99, 12345)
+# C7: `W0_SEEDS=1,2,...` chạy nhiều seed hơn (ví dụ 20 seed trước khi chuyển sang Neon); CI giữ 5 seed mặc định.
+SEEDS = tuple(int(x) for x in os.environ["W0_SEEDS"].split(",")) if os.environ.get("W0_SEEDS") else (1, 7, 42, 99, 12345)
 
 # Chạy trong tiến trình riêng, thư mục lạ: chỉ thấy bản sao đóng gói (chứng minh bản sao ĐỦ module).
 _CHAY_WEB = r'''
