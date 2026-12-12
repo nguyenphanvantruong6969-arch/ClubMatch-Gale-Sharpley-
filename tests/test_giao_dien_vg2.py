@@ -99,7 +99,7 @@ def test_hoc_sinh_chi_di_qua_buoc_co_viec(vao):
     pg.fill("input[name=ten]", "H2")
     pg.fill("input[name=ma]", pin)
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("text=Buổi T2")
     pg.locator("li.dk-the-clb", has_text="Tự do 1").get_by_role("button", name="+ Thêm").click()
     pg.get_by_role("button", name="Tiếp: T3").click()                              # chỉ CLB Tự do: không qua huy chương / bài thi

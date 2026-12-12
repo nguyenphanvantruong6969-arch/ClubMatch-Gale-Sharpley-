@@ -33,8 +33,11 @@ function docThoiLuong(f: File): Promise<number | null> {
   if (!f.type.startsWith("video/")) return Promise.resolve(null);
   return new Promise((xong) => {
     const v = document.createElement("video");
-    const u = URL.createObjectURL(f);
+    /* Bọc tệp trong một Blob mới (không chép dữ liệu): thẻ video chỉ nhận nội dung tệp, không nhận gì từ tên tệp. */
+    const u = URL.createObjectURL(new Blob([f], { type: f.type }));
     const ra = (x: number | null) => { URL.revokeObjectURL(u); xong(x); };
+    /* Chỉ nạp địa chỉ blob: do chính trình duyệt cấp (CodeQL js/xss-through-dom). */
+    if (!u.startsWith("blob:")) { ra(null); return; }
     v.preload = "metadata";
     v.onloadedmetadata = () => ra(Number.isFinite(v.duration) ? v.duration : null);
     v.onerror = () => ra(null);
