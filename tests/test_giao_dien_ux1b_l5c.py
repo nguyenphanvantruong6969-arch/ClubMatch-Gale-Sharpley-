@@ -132,9 +132,12 @@ def test_r3_sau_khi_xep_co_dong_he_qua_va_o_so_thang_hang(mo_trang):  # noqa: F8
     for i in range(dong.count()):
         assert len(dong.nth(i).locator(".ux1b-sx-he-qua").inner_text().strip()) > 20      # mỗi hành động có một dòng hệ quả
     assert "mã tra cứu" in page.locator('[data-co="fa_khieu_nai"] .ux1b-sx-he-qua').inner_text()
-    nut = page.locator("#ux1aSx_fa_khieu_nai").bounding_box()
-    o = page.locator("#ux1aSxNgay").bounding_box()
-    ngay = page.locator('[data-co="fa_khieu_nai"] .ux1b-sx-ngay').bounding_box()
+    # UX7: thanh «Việc tiếp theo» ẩn khi sổ trống và hiện lại sau khi trang nhận sổ (gọi API bất đồng bộ), đẩy cả trang xuống.
+    # Đợi thanh xong rồi đo ba khung trong cùng một lần, để không đo giữa lúc trang đang dịch.
+    page.wait_for_function("(() => { const k = document.getElementById('viecTiepTheo');"
+                           " return !!k && !!k.dataset.trangThai && k.dataset.trangThai !== 'nap_so'; })()")
+    nut, o, ngay = page.evaluate("""() => ['#ux1aSx_fa_khieu_nai', '#ux1aSxNgay', '[data-co="fa_khieu_nai"] .ux1b-sx-ngay']
+        .map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { y: r.y, height: r.height }; })""")
     tam = lambda b: b["y"] + b["height"] / 2  # noqa: E731
     assert abs(tam(nut) - tam(o)) <= 2 and abs(tam(o) - tam(ngay)) <= 2          # nút, ô số, chữ "ngày" cùng một hàng
     page.locator("#ux1aSx_fa_khieu_nai").click()

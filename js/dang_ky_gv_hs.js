@@ -21,7 +21,7 @@
   /* Chip ngắn theo loại: "Tự do" · "Giới hạn · 15 chỗ" · "Tuyển chọn · 15 chỗ". */
   const chipLoai = (c) => c.loai === "Tự do" ? chip("Tự do", "on")
     : chip(c.loai + (c.chi_tieu ? " · " + c.chi_tieu + " chỗ" : ""), c.loai === "Tuyển chọn" ? "wait" : "");
-  const ghiChuLoai = (c) => c.loai === "Tự do" ? "Em chắc chắn có chỗ."
+  const ghiChuLoai = (c) => c.loai === "Tự do" ? "Luôn có chỗ."
     : c.loai === "Tuyển chọn" ? "Có kiểm tra đầu vào. Dưới " + (c.diem_san === null || c.diem_san === undefined ? "điểm sàn" : c.diem_san + " điểm") + " thì không được xét."
       : "Không kiểm tra. Nếu đông, xét huy chương rồi bốc thăm.";
   const thanhBuoc = (nhan, cur, them) => h("ol.dk-buoc", { "aria-label": "Các bước" }, them || null,
@@ -33,7 +33,7 @@
     const tt = DK.S.tt = (await global.RBDA.callApi("dk_trang_thai")).data;
     const ds = (await DK.goi("dk_clb_danh_sach", T)).data || [];
     const mo = tt.giai_doan === "gv_dang_ky";
-    const soCho = (c) => (c.loai === "Tự do" ? "nhận mọi em" : "nhận " + (c.chi_tieu !== null && c.chi_tieu !== undefined ? c.chi_tieu : (c.chi_tieu_gv === null || c.chi_tieu_gv === undefined ? "?" : c.chi_tieu_gv)));
+    const soCho = (c) => (c.loai === "Tự do" ? "nhận mọi học sinh" : "nhận " + (c.chi_tieu !== null && c.chi_tieu !== undefined ? c.chi_tieu : (c.chi_tieu_gv === null || c.chi_tieu_gv === undefined ? "?" : c.chi_tieu_gv)));
     const danh = h("ul.dk-ds.dk-cac-the", {}, ds.map((c) => h("li.dk-clb-gv", {}, h("span.dk-than", {}, h("strong.dk-ten-clb", {}, c.ten),
       h("span.dk-phu", {}, [c.buoi, c.phong, soCho(c), khoiChu(c.khoi_tu, c.khoi_den), c.loai].filter(Boolean).join(" · ")),
       c.ly_do_tu_choi ? h("span.dk-phu", {}, "Lý do từ chối: " + c.ly_do_tu_choi) : null),
@@ -87,13 +87,13 @@
       const phong = phongTheo[d.buoi] || [];
       const prRoom = phong.find((p) => String(p.phong_id) === String(d.phong_id));
       const b1 = [chon("Buổi", "buoi", tt.buoi.map((b) => [b, b]), () => taiPhong(d.buoi)),
-        chon("Loại CLB", "loai", [["Tự do", "Tự do – nhận mọi em, không kiểm tra"], ["Giới hạn", "Giới hạn – có số chỗ, không kiểm tra"], ["Tuyển chọn", "Tuyển chọn – có số chỗ và bài kiểm tra"]]),
+        chon("Loại CLB", "loai", [["Tự do", "Tự do – nhận mọi học sinh, không kiểm tra"], ["Giới hạn", "Giới hạn – có số chỗ, không kiểm tra"], ["Tuyển chọn", "Tuyển chọn – có số chỗ và bài kiểm tra"]]),
         chon("Phòng (chỉ hiện phòng trống buổi này)", "phong_id", phong.length ? phong.map((p) => [p.phong_id, p.ten + " (" + p.suc_chua + " chỗ)"]) : [["", "Chọn phòng…"]]),   // VG3: chưa có phòng trống thì không để ô trắng
-        d.loai === "Tự do" ? h("p.dk-ghichu", {}, "CLB Tự do nhận mọi em đăng ký, không cần chỉ tiêu.") : nhap("Số học sinh nhận" + (prRoom ? " (tối đa " + prRoom.suc_chua + ")" : ""), "chi_tieu", { type: "number", min: "1" })];
+        d.loai === "Tự do" ? h("p.dk-ghichu", {}, "CLB Tự do nhận mọi học sinh, không cần chỉ tiêu.") : nhap("Số học sinh nhận" + (prRoom ? " (tối đa " + prRoom.suc_chua + ")" : ""), "chi_tieu", { type: "number", min: "1" })];
       const b2 = [h("div.dk-nhom", {}, nhap("Từ khối", "khoi_tu", { type: "number" }), nhap("Đến khối", "khoi_den", { type: "number" })),
         d.loai === "Tuyển chọn" ? [nhap("Điểm sàn (0–10): dưới mốc này không nhận", "diem_san", { type: "number", min: "0", max: "10" }), nhap("Đường dẫn bài thi (link Google Forms)", "link_forms")]
           : h("p.dk-ghichu", {}, "CLB " + d.loai + " không có bài kiểm tra. Muốn kiểm tra đầu vào thì chọn loại Tuyển chọn ở bước 1.")];
-      const tomTat = [d.ten ? d.ten.trim() : "", d.loai, d.buoi, prRoom ? prRoom.ten : "", d.loai === "Tự do" ? "nhận mọi em" : "nhận " + (d.chi_tieu === undefined ? "" : d.chi_tieu),
+      const tomTat = [d.ten ? d.ten.trim() : "", d.loai, d.buoi, prRoom ? prRoom.ten : "", d.loai === "Tự do" ? "nhận mọi học sinh" : "nhận " + (d.chi_tieu === undefined ? "" : d.chi_tieu),
         khoiChu(d.khoi_tu, d.khoi_den)].concat(d.loai === "Tuyển chọn" ? ["điểm sàn " + (d.diem_san === undefined ? "" : d.diem_san)] : []).filter(Boolean).join(" · ");
       const b3 = [nhap("Tên CLB", "ten", { "data-hl": "ten", maxlength: "80" }), nhap("Mô tả CLB (học sinh đọc khi chọn)", "mo_ta"), nhap("Yêu cầu cơ bản (ghi «Không» nếu không có)", "yeu_cau"), h("p.dk-ghichu.dk-tom-tat", {}, tomTat)];
       const noi = [b1, b2, b3][buoc - 1];
@@ -118,7 +118,7 @@
     const tt = DK.S.tt = (await global.RBDA.callApi("dk_trang_thai")).data;
     if (tt.giai_doan !== "hs_dang_ky") {
       DK.hien(DK.thanhDau("Học sinh"), DK.hep(DK.khung(SAU_HS.includes(tt.giai_doan) ? "Đã hết hạn đăng ký" : "Chưa mở đăng ký",
-        h("p#dkHsDong", {}, SAU_HS.includes(tt.giai_doan) ? "Đã hết hạn đăng ký. Nguyện vọng em đã gửi vẫn được tính." : "Chưa mở đăng ký cho học sinh. Em quay lại khi thầy cô thông báo."),
+        h("p#dkHsDong", {}, SAU_HS.includes(tt.giai_doan) ? "Đã hết hạn đăng ký. Nguyện vọng đã gửi vẫn được tính." : "Chưa mở đăng ký cho học sinh. Quay lại khi thầy cô thông báo."),
         DK.nut("Về trang đầu", () => DK.dangXuatCuc()))));
       return;
     }
@@ -126,14 +126,14 @@
     const cu = (await DK.goi("dk_hs_nguyen_vong", T)).data || { nguyen_vong: [], nop_luc: null };
     const theo = {}; tt.buoi.forEach((b) => { theo[b] = []; });
     cu.nguyen_vong.forEach((x) => { (theo[x.buoi] = theo[x.buoi] || []).push({ clb_id: x.clb_id, thi: x.thi, hc: x.huy_chuong }); });
-    if (!DK.S.daXacNhan) {                          // DKL-G1: "Đúng là em chứ?" trước khi vào xếp nguyện vọng (v8 `confirm`)
+    if (!DK.S.daXacNhan) {                          // DKL-G1: "Xác nhận học sinh" trước khi vào xếp nguyện vọng (v8 `confirm`)
       DK.henGio(60);
-      DK.hien(DK.thanhDau("Học sinh"), DK.hep(DK.khung("Đúng là em chứ?",
+      DK.hien(DK.thanhDau("Học sinh"), DK.hep(DK.khung("Xác nhận học sinh",
         h("p.dk-ten-hs", {}, h("strong", {}, DK.S.ten)),
         h("p#dkThongTinHs", {}, "Lớp " + DK.S.lop + " · Khối " + DK.S.khoi + " · Mã " + DK.S.ma),
-        cu.nop_luc ? h("p.dk-ghichu#dkDaGui", {}, "Em đã gửi lúc " + DK.guiLuc(cu.nop_luc) + ". Em có thể sửa rồi gửi lại; lần gửi cuối cùng được tính.") : null,
-        h("div.dk-hang-nut", {}, DK.nutVang("Đúng là em", () => { DK.S.daXacNhan = true; DK.hocSinh(); }),
-          DK.nut("Không phải em", () => DK.dangXuatCuc())))));
+        cu.nop_luc ? h("p.dk-ghichu#dkDaGui", {}, "Đã gửi lúc " + DK.guiLuc(cu.nop_luc) + ". Có thể sửa và gửi lại; lần gửi cuối được tính.") : null,
+        h("div.dk-hang-nut", {}, DK.nutVang("Đúng học sinh này", () => { DK.S.daXacNhan = true; DK.hocSinh(); }),
+          DK.nut("Không phải học sinh này", () => DK.dangXuatCuc())))));
       return;
     }
     const tay = new Set();
@@ -190,18 +190,17 @@
         DK.nutNhe("✕", () => { ds.splice(k, 1); ve(); }, { "aria-label": "Bỏ" })));
       const thieuTuDo = ds.length && !ds.some((x) => cua(x.clb_id).loai === "Tự do") && clb.some((c) => c.buoi === b && c.loai === "Tự do");
       return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + " · Xếp nguyện vọng"),
-        h("p.dk-phu", {}, "Xếp đúng thứ tự em thích. Xếp CLB khó vào lên đầu không làm em mất cơ hội ở CLB sau. Mỗi buổi tối đa " + tt.toi_da_nv +
-          " CLB, em vào nhiều nhất một CLB; buổi để trống là em không học buổi đó."),
-        nopXong ? h("p.dk-ghichu#dkDaGui", {}, "Đã gửi lúc " + DK.guiLuc(cu.nop_luc) + ". Em có thể sửa rồi gửi lại; lần gửi cuối cùng được tính.") : null,
+        h("p.dk-phu", {}, "Xếp CLB thích nhất lên đầu; xếp CLB khó lên đầu không làm mất cơ hội ở CLB sau. Mỗi buổi vào nhiều nhất một CLB; để trống là không học buổi đó."),
+        nopXong ? h("p.dk-ghichu#dkDaGui", {}, "Đã gửi lúc " + DK.guiLuc(cu.nop_luc) + ". Có thể sửa và gửi lại; lần gửi cuối được tính.") : null,
         thieuTuDo ? h("p.dk-ghichu", {}, "Thêm một CLB Tự do để chắc chắn có chỗ ở buổi này.") : null,
         h("div.dk-chia", {},
           h("section.dk-khung", {}, h("h2", {}, "CLB cho khối " + DK.S.khoi + " · " + b),
-            chua.length ? h("ul.dk-ds.dk-cac-the", {}, (moHet.has(b) ? chua : chua.slice(0, TOI_DA_THE)).map(the)) : h("div.dk-rong", {}, ds.length ? "Em đã thêm hết CLB của buổi này." : "Buổi này không có CLB nào cho khối của em."),
+            chua.length ? h("ul.dk-ds.dk-cac-the", {}, (moHet.has(b) ? chua : chua.slice(0, TOI_DA_THE)).map(the)) : h("div.dk-rong", {}, ds.length ? "Đã thêm hết CLB của buổi này." : "Buổi này không có CLB nào cho khối này."),
             chua.length > TOI_DA_THE && !moHet.has(b) ? DK.nutNhe("Xem thêm (" + (chua.length - TOI_DA_THE) + ")", () => { moHet.add(b); ve(); }) : null),
           h("section.dk-khung", {}, h("h2", {}, "Nguyện vọng " + b + " ", chip(ds.length + "/" + tt.toi_da_nv, day ? "off" : "")),
-            h("p.dk-phu", {}, "Giới hạn " + tt.toi_da_nv + " CLB tính riêng cho từng buổi (không phải cả tuần): sang buổi khác em chọn lại từ đầu."),
+            h("p.dk-phu", {}, "Tối đa " + tt.toi_da_nv + " CLB, tính riêng cho từng buổi."),
             ds.length ? h("ol.dk-xep", {}, hang) : h("div.dk-rong", {}, "Chưa chọn. Bấm \"+ Thêm\" ở bên cạnh."),
-            day ? h("p.dk-ghichu", {}, "Buổi " + b + " đã đủ " + tt.toi_da_nv + " CLB (giới hạn tính riêng cho từng buổi). Muốn thêm CLB khác, bấm ✕ để bỏ bớt một CLB.") : null)),
+            day ? h("p.dk-ghichu", {}, "Buổi " + b + " đã đủ " + tt.toi_da_nv + " CLB . Muốn thêm CLB khác, bấm ✕ để bỏ bớt một CLB.") : null)),
         h("div.dk-hang-nut", {}, i > 0 ? DK.nutNhe("← Buổi trước", () => dich(truoc())) : null, h("span.dk-gian"),
           DK.nutVang(nhanTiep(), () => dich(sau()))),
       ];
@@ -210,7 +209,7 @@
     /* ---- bước 2: đặt huy chương ---- */
     function vMedals() {
       const b = tt.buoi[i], ds = theo[b], opts = ds.filter((x) => cua(x.clb_id).loai !== "Tự do");
-      let than = h("div.dk-rong", {}, "Nguyện vọng buổi này chỉ có CLB Tự do (luôn có chỗ) hoặc để trống, nên không cần huy chương. Em bấm tiếp.");
+      let than = h("div.dk-rong", {}, "Nguyện vọng buổi này chỉ có CLB Tự do (luôn có chỗ) hoặc để trống, nên không cần huy chương.");
       if (opts.length) {
         const dat = (m, v) => {
           if (!tay.has(b)) { const md = macDinh(ds); ds.forEach((q) => { q.hc = md[q.clb_id] || null; }); tay.add(b); }
@@ -222,16 +221,15 @@
           h("div.dk-hang-nut", {}, h("h2.dk-gian", {}, b), tay.has(b)
             ? DK.nutNhe("Đặt lại theo nguyện vọng", () => { tay.delete(b); ds.forEach((q) => { q.hc = null; }); ve(); })
             : chip("Đang đặt theo thứ tự nguyện vọng")),
-          tay.has(b) ? h("p.dk-phu", {}, "Em đã tự đổi huy chương buổi này. Đổi thứ tự nguyện vọng sẽ không làm huy chương đổi theo.") : null,
+          tay.has(b) ? h("p.dk-phu", {}, "Đã tự đổi huy chương buổi này; đổi thứ tự nguyện vọng không làm huy chương đổi theo.") : null,
           HC.map((m, k) => h("label.dk-huychuong.m-" + HC_LOP[k], {}, h("span.dk-hc-ten", {}, h("span.dk-cham", { "aria-hidden": "true" }), h("b", {}, m)),
             h("select.dk-nhap", { "aria-label": "Huy chương " + m, onchange: (e) => dat(m, e.target.value) },
               h("option", { value: "" }, "Không đặt"),
               opts.map((x) => h("option", { value: String(x.clb_id), selected: hcCua(b, x) === m }, "NV" + (ds.indexOf(x) + 1) + " · " + cua(x.clb_id).ten))))));
       }
       return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + " · Đặt huy chương"),
-        h("p.dk-phu", {}, "Mỗi buổi em có một huy chương Vàng, một Bạc, một Đồng. Khi CLB có nhiều bạn muốn vào hơn số chỗ, huy chương giúp em được ưu tiên: Vàng mạnh nhất. " +
-          "Mỗi CLB nhận tối đa một huy chương. CLB Tự do luôn có chỗ nên không cần huy chương."),
-        opts.length ? h("p.dk-ghichu", {}, "Đã đặt sẵn theo thứ tự nguyện vọng. Em đổi nếu muốn dồn huy chương cho CLB khác; thứ tự nguyện vọng vẫn giữ nguyên.") : null,   // VG3: không có CLB nào để đặt huy chương thì không nhắc
+        h("p.dk-phu", {}, "Mỗi buổi có một huy chương Vàng, một Bạc, một Đồng; khi CLB đông người muốn vào, Vàng được ưu tiên nhất. Mỗi CLB nhận một huy chương, CLB Tự do không cần."),
+        opts.length ? h("p.dk-ghichu", {}, "Đã đặt sẵn theo thứ tự nguyện vọng. Đổi nếu muốn dồn huy chương cho CLB khác; thứ tự nguyện vọng giữ nguyên.") : null,   // VG3: không có CLB nào để đặt huy chương thì không nhắc
         than,
         h("div.dk-hang-nut", {}, DK.nutNhe("← Quay lại", () => dich(truoc())), h("span.dk-gian"), DK.nutVang(nhanTiep(), () => dich(sau())))];
     }
@@ -242,16 +240,15 @@
       const dem = ds.filter((x) => x.thi).length, cuoi = i === N - 1;
       const chuaTick = ung.filter((x) => !x.thi).map((x) => cua(x.clb_id).ten);
       return [bar(), h("h1.dk-tieude", {}, "Buổi " + b + " · Bài kiểm tra"),
-        h("p.dk-phu", {}, "CLB Tuyển chọn có bài kiểm tra trên Google Forms; link hiện sau khi em gửi. Mỗi buổi tick tối đa " + tt.toi_da_thi +
-          " CLB em sẽ làm bài. ", h("b", {}, "Không làm bài, hoặc dưới mốc điểm, thì em không được xét vào CLB đó"), " và phần mềm xét nguyện vọng tiếp theo."),
-        h("p.dk-phu", {}, "Giới hạn " + tt.toi_da_thi + " bài thi tính riêng cho từng buổi (không phải cả tuần)."),
-        dem >= tt.toi_da_thi ? h("p.dk-ghichu", {}, "Buổi " + b + " đã tick đủ " + tt.toi_da_thi + " bài thi (giới hạn tính riêng cho từng buổi). Muốn chọn CLB khác, bỏ tick một CLB trước.") : null,
-        chuaTick.length ? h("p.dk-ghichu", {}, "CLB Tuyển chọn em xếp nhưng chưa tick sẽ không được xét: " + chuaTick.join(", ") + ".") : null,
+        h("p.dk-phu", {}, "CLB Tuyển chọn có bài kiểm tra trên Google Forms; link hiện sau khi gửi. Tick các CLB sẽ làm bài. ", h("b", {}, "Không làm bài, hoặc dưới mốc điểm, thì không được xét vào CLB đó"), " và phần mềm xét nguyện vọng tiếp theo."),
+        h("p.dk-phu", {}, "Giới hạn " + tt.toi_da_thi + " bài thi tính riêng cho từng buổi."),
+        dem >= tt.toi_da_thi ? h("p.dk-ghichu", {}, "Buổi " + b + " đã tick đủ " + tt.toi_da_thi + " bài thi . Muốn chọn CLB khác, bỏ tick một CLB trước.") : null,
+        chuaTick.length ? h("p.dk-ghichu", {}, "CLB Tuyển chọn đã xếp nhưng chưa tick sẽ không được xét: " + chuaTick.join(", ") + ".") : null,
         h("section.dk-khung", {}, h("div.dk-hang-nut", {}, h("h2.dk-gian", {}, "CLB Tuyển chọn trong nguyện vọng"), chip(dem + "/" + tt.toi_da_thi, dem >= tt.toi_da_thi ? "off" : "wait")),
           ung.length ? h("div.dk-cac-the", {}, ung.map((x) => h("label.dk-thi.dk-the-clb", {},
             h("input", { type: "checkbox", checked: x.thi, disabled: !x.thi && dem >= tt.toi_da_thi, title: !x.thi && dem >= tt.toi_da_thi ? "Đã đủ " + tt.toi_da_thi + " bài thi cho buổi này. Bỏ tick một CLB khác trước." : null, onchange: (e) => { x.thi = e.target.checked; ve(); } }),
             h("span.dk-than", {}, h("strong", {}, cua(x.clb_id).ten), " ", cua(x.clb_id).diem_san === null || cua(x.clb_id).diem_san === undefined ? null : h("span.chip.off.dk-san", {}, "Dưới " + cua(x.clb_id).diem_san + " thì không xét"), h("span.dk-phu", {}, ghiChuLoai(cua(x.clb_id)))))))
-            : h("div.dk-rong", {}, "Nguyện vọng buổi này không có CLB Tuyển chọn nào. Em bấm tiếp.")),
+            : h("div.dk-rong", {}, "Nguyện vọng buổi này không có CLB Tuyển chọn nào.")),
         h("div.dk-hang-nut", {}, DK.nutNhe("← Quay lại", () => dich(truoc())), h("span.dk-gian"),
           DK.nutVang(nhanTiep(), () => dich(sau())))];
     }
@@ -276,7 +273,7 @@
     function vReview() {
       const co = tt.buoi.some((b) => theo[b].length);
       return [bar(), h("h1.dk-tieude", {}, "Xem lại và gửi"),
-        co ? null : h("p.dk-ghichu", {}, "Em chưa chọn CLB nào. Gửi như vậy nghĩa là em không tham gia CLB nào học kỳ này."),
+        co ? null : h("p.dk-ghichu", {}, "Chưa chọn CLB nào: gửi như vậy là không tham gia CLB nào học kỳ này."),
         h("section.dk-khung", {}, tomTat()),
         h("div.dk-hang-nut", {}, DK.nutNhe("← Quay lại", () => { const L = dongBuoc(); dich(L[L.length - 2] || L[0]); }), h("span.dk-gian"),   // VG2: bước cuối THẬT (có thể không phải bài kiểm tra)
           DK.nutVang(nopXong ? "Gửi lại nguyện vọng" : "Gửi nguyện vọng", function () { nop(this); }, { id: "dkGui" }))];
@@ -284,7 +281,7 @@
     function vReceipt() {
       return [bar(), h("section.dk-khung", {}, h("div.dk-hang-nut", {}, h("span.dk-xong-dau.ux2-xong", { "aria-hidden": "true" }), h("h1.dk-tieude", {}, "Đã gửi")),   // DK8-L5: dấu ✓ vẽ một lần (tái dùng ux2Xong)
         h("p#dkBienNhan.dk-bien-nhan", {}, "Đã gửi lúc " + DK.guiLuc(cu.nop_luc)), tomTat(),
-        h("p.dk-phu", {}, "Em có thể đăng nhập lại để sửa trước hạn chót" + (tt.han_chot ? " (" + String(tt.han_chot).replace("T", " ") + ")" : "") + ". Máy sẽ tự thoát sau 30 giây."),
+        h("p.dk-phu", {}, "Có thể đăng nhập lại để sửa trước hạn chót" + (tt.han_chot ? " (" + String(tt.han_chot).replace("T", " ") + ")" : "") + ". Máy tự thoát sau 30 giây."),
         h("div.dk-hang-nut", {}, h("span.dk-gian"), DK.nutVang("Xong, thoát", () => DK.dangXuatCuc())))];
     }
 

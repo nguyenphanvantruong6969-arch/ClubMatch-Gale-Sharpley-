@@ -30,6 +30,10 @@
 - Kết quả: kiểu Neon 996 ca đạt, 30 bỏ qua (kho tệp, mục C4); kiểu Supabase vẫn 1025 đạt. Kết luận: đi tiếp C1, còn 4 điều kiểm trên Neon thật.
 - Tests: `tests/test_c0_neon.py` (4 ca), `tests/test_w4_l3.py::test_neon_khong_co_kho_thi_tu_choi_moi_tep`.
 
+## 2026-12-12 — W4 (web): kiểm tra địa chỉ blob: trước khi đọc thời lượng video
+
+- `web/src/components/lam_bai/LamBai.tsx` (`docThoiLuong`): tạo địa chỉ blob: từ một `Blob` mới bọc tệp (không chép dữ liệu) và chỉ gán `src` khi địa chỉ bắt đầu bằng `blob:`. Cảnh báo CodeQL js/xss-through-dom trên PR #52 (thẻ video tách rời, chỉ đọc thời lượng tệp của chính học sinh). Không đổi hành vi.
+
 ## 2026-12-10 — W4-L4 FIX 3 (web): nhập CSV trên MEDIA chỉ cho quản trị trường, không mở khoá danh tính sớm
 
 - Migration `20261212110000_w4_l4_fix_csv_media.sql`: `nhap_diem_csv` trên thử thách MEDIA từ chối người không phải quản trị trường (mã `khong_du_quyen`, có chữ vi/en) và kiểm CLB/quyền TRƯỚC khi tra mã học sinh nên không còn dò được mã nào tồn tại; `w4_cham_xong` chỉ tính điểm do người chấm hoặc chấm tự động, bỏ điểm `import`.
@@ -74,6 +78,7 @@
 - Tests: `tests/test_w4_rls.py` (mới, 156 ca, ~10 giây, dùng lại hạ tầng W2/W3): cấu trúc, đáp án không đọc được bằng mọi vai, ngoài cửa sổ/giai đoạn, rút 50 lần đúng cơ cấu 2/2/1, xáo, một lượt + làm lại, giới hạn mỗi câu và hạn nộp ở SQL, mất kết nối, khoá cấu hình, ma trận ghi `challenge`, người chấm. Gây hỏng thử 6 chỗ then chốt (bỏ kiểm deadline, nới hạn nộp, cấp SELECT `question_key`, bỏ giới hạn câu, bỏ giới hạn một lượt, bỏ `bank_group`): cả 6 đều làm test đỏ. Dữ liệu MÔ PHỎNG. `kiem_nhanh` 7/7. Chưa chạy trên Actions.
 - FIX 1 (checker): `soan_cau_hoi` sửa theo `id` (biến plpgsql `body` trùng tên cột, đã đổi `v_body`); `exception` thu hẹp còn các mã kiểm tra/ép kiểu; thêm 3 test (sửa theo id đổi cả nội dung, độ khó, đáp án; sửa hỏng không để lại đáp án cũ lệch; sửa câu của thử thách khác bị từ chối). Còn để ngỏ (nit): `fast_threshold_ms` và `mix` học sinh đọc được qua REST.
 - Chưa làm (lô sau): màn hình giáo viên (L2) và học sinh (L3), chấm điểm, bài hết hạn mà chưa nộp, thông báo chữ cho các mã lỗi mới (`het_gio`, `het_gio_cau`, `qua_han_nop`, `da_lam_thu_thach`, `ngan_hang_thieu`, `ngoai_thoi_gian`, `chua_mo_thu_thach`, `thu_thach_da_khoa`, `cau_hoi_khong_hop_le`, `dap_an_khong_hop_le`, `sai_thu_tu`, `da_tra_loi`, `da_nop`, `cau_khong_thuoc_bai`, `khong_co_thu_thach`).
+
 ## 2026-12-10 — W3-L4 (web): đăng ký của học sinh, bộ đếm chỗ, bảng tiến độ cho admin (mục W3 (web), không đụng kiosk)
 
 - Merge W2-L2 và W1 vào nhánh; `lib/auth/phien.ts::layToken` đổi sang phiên `@supabase/ssr` (đúng chỗ duy nhất đã hẹn); trang giáo viên cũ của W2 được thay bằng trang W3 (có `requirePortal` ở trang học sinh).
@@ -107,6 +112,7 @@
 - `xuat_so_nhap.ts` (mới): dựng JSON `dinhDang` 1 từ mô hình web. KHÔNG ghi xlsx trong TypeScript. `web/api/so_nhap/xuat.py` (mới): JSON → `dang_ky_sang_xep.so_nhap_b64_tu_dk` → Sổ nhập base64 (một nguồn sự thật định dạng là `so_nhap.py`); lỗi dữ liệu → `dk_khong_xuat_duoc`, không có tệp. `web/scripts/dong_goi_dong_co.py`: thêm `DIEM_VAO_THEM` (module vào gói), `web/vercel.json`: khai hàm `api/so_nhap/xuat.py`. Cổng xác thực quản trị cho đường xuất gắn ở L3.
 - Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L1.md` (bốn tầng; 1 lỗi nhỏ ở `hoanDoi` đã sửa, xác thực cho `xuat.py` hoãn L3).
 - Tests: vitest `giai_doan` / `huy_chuong` / `loai_clb` / `xuat_so_nhap` (55 ca) + mẫu `web/tests/fixtures/dang_ky_mau.json` (+ `.dau_vao.json`: mô hình web, TypeScript phải dựng ra đúng mẫu); `tests/test_w3_xuat_so_nhap.py` (8 ca): mẫu == `dk_xuat_ban_mau` do kiosk tự xuất (có huy chương chỉnh tay), nội dung Sổ nhập web == kiosk, `match_results` + số bốc thăm trùng khít qua đường kiosk (`dk_xuat_so_nhap`) và đường web, 3 seed. Dữ liệu MÔ PHỎNG. `kiem_nhanh` 7/7 (so với `origin/claude/w3-hoc-ky-dang-ky`, vì kho chưa có `origin/main`).
+
 ## 2026-12-10 — W2-L2 FIX 1 (web): đăng xuất trả đúng hợp đồng; `safeNextPath` chặn `..`
 
 - `signOut` (Server Action) trả `{ok, data, errors}`: lỗi `auth.failed` / `auth.not_configured` hiện cho người dùng qua `SignOutForm` (`useActionState`), không còn nuốt lỗi; thành công mới chuyển về trang chủ. `safeNextPath` từ chối đoạn `.` và `..`.
@@ -190,6 +196,29 @@
 - `.github/workflows/web.yml` (mới): chỉ chạy khi đổi `web/**` hoặc chính tệp này; `npm ci`, lint, typecheck, test, `next build`. Không sửa `tests.yml`.
 - `.gitignore`, `pyproject.toml` (coverage `omit` + ruff `extend-exclude` cho `web/node_modules`, `web/api/_dong_co` — bản sao SINH RA của động cơ, L2).
 - Không đổi mã sản phẩm kiosk. `kiem_nhanh` 7/7. Soát `soat-ma`: tầng 1–3 không áp dụng (không chạm lõi, backend, giao diện kiosk); tầng 4 ruff sạch.
+
+## 2026-12-10 — UX7: đánh bóng giao diện (chữ trung tính, bớt chữ giải thích, chuyển động nhẹ, một điểm nhìn mỗi màn đầu)
+
+- Chữ: cổng đăng ký (`js/dang_ky_gv_hs.js`, `dang_ky_nen.js`, `dang_ky_quan_tri.js`, `dang_ky_quan_tri_2.js`) không còn gọi học sinh là «em»/«bạn»: «Đúng là em chứ?» → «Xác nhận học sinh» (nút «Đúng học sinh này» / «Không phải học sinh này»), «nhận mọi em» → «nhận mọi học sinh», «N em đã gửi» → «N học sinh đã gửi», v.v. Phần bổ sung (Truong duyệt): chuỗi Python hiển thị/in cho học sinh (`fa_ly_do.py`, `giai_trinh.py`, `phieu_giai_trinh.py`, `muc_tieu.py`, `phuong_an_xep.py`, hướng dẫn trong `so_nhap.py`) bỏ «Em»/«các bạn» → «Học sinh»/«học sinh khác» (chỉ đổi chữ, không đổi logic hay `match_results`); spec `docs/he_sinh_thai/T4M_DAC_TA_SUA_APP.md` §12 khớp chữ mới; thanh «Việc tiếp theo» bị ẩn khi sổ trống (`js/17_viec_tiep_theo.js`, trạng thái `nap_so`), chỉ còn dòng «Việc tiếp theo: nhập sổ.» và ô thả tệp (`tests/test_giao_dien_ux1_tiep_theo.py` đổi theo).
+- Bớt chữ: câu chọn nguyện vọng, huy chương, bài thi, gửi/sửa lại (bỏ câu lặp «giới hạn tính riêng từng buổi», «Em bấm tiếp»); `i18n.js` rút `danger_zone_desc`, `fallback_step3_hint`, `dk_loi_dan`, `hc_nhac_da_chinh` (vi + en).
+- Chuyển động (`style.css`, khối «UX7», chỉ transform/opacity, 200 ms, trong `prefers-reduced-motion: no-preference`): khối trong thẻ vừa mở và thẻ vai trò hiện lần lượt; nút vàng nhấc 1 px khi rê chuột.
+- Sửa bố cục (`style.css`, `.ux1b-sx-hang .ux1a-so`): ô số ngày ở bảng sau xếp về 72 px (trước bị `.text-input { min-width: 240px }` đè thành 240 px nên hàng nút + ô + «ngày» gãy dòng; `tests/test_giao_dien_ux1b_l5c.py` hỏng trên CI). Nguyên nhân thật của lỗi đó: thanh «Việc tiếp theo» hiện lại bất đồng bộ sau khi nạp sổ qua API, đẩy trang xuống giữa ba lần đo; test nay đợi thanh xong trạng thái rồi đo ba khung trong một lần (điều kiện giữ nguyên). `tests/test_giao_dien_dk2_ban_mau.py::test_toi_da_5_bai_moi_buoi_co_canh_bao` (hỏng lúc có lúc không trên main từ sau TL1): test thêm CLB vào `S` mà không `save()`, nên vòng `pull()` 3 giây của bản mẫu ghi đè lại; nay gọi `save()`.
+- Điểm nhìn: sổ trống thì ô thả tệp to hơn, nền vàng nhạt, thanh «Việc tiếp theo» lùi về màu giấy; cổng đăng ký: thẻ vai trò đang mở có viền vàng (`dk-cua-mo`), nút «+ Thêm» đậm hơn.
+- Tests: `tests/test_giao_dien_ux7.py` (mới, 6); cập nhật chữ trong 10 tệp `test_giao_dien_*`/`test_dk4_*` và `tests/test_ws_nhan.py` (`SUA_CO_Y` cho `danger_zone_desc`). Không đổi backend, thuật toán, schema, CSV.
+
+## 2026-12-09 — TL1-B: cắt văn bản agent theo ablation đăng ký trước (ngoài sổ 33 mục; Truong yêu cầu)
+
+- Ablation 18 phiên (2 tác vụ × 3 điều kiện × 3 bản sao), kết quả và luật: `docs/ke_hoach/TL1_ABLATION_DANG_KY.md`; probe, bảng điểm: `docs/ke_hoach/tl1_probe/`. Số liệu mô phỏng.
+- `CLAUDE.md` 6,9 KB → 3,1 KB (bản B + khối quy trình nhiều phiên). Bỏ: Read order (~210 KB), bản đồ mã, phần chữ đã có máy giữ.
+- Xoá: `docs/ke_hoach/CLAUDE_CHI_TIET.md` (không phiên nào mở), `.claude/skills/soat-ma/SKILL.md` (phần máy đã vào CI `bat-bien`; `kiem_nhanh.py` giữ nguyên), `LATEST_INSTRUCTION.md`, `INSTRUCTION_FILL_GAPS.md`, `START_HERE.md` (cũ, tự xưng "mới nhất").
+- Tests: bỏ test chỉ canh văn bản đã xoá (`test_a13_12_tai_lieu`: 4 test bản đồ mã; `test_skill_soat_ma`: khung SKILL.md, dòng CLAUDE.md). `pyproject.toml`: bỏ qua F401 cho probe công bố nguyên văn.
+
+## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
+
+- `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
+- CI `bat-bien`: `kiem_nhanh.py --so-seed 20` so với điểm rẽ nhánh (bất biến 1, 4, 6, i18n) + `.github/kiem_changelog.py` (luật 6). Trước đây chỉ chạy khi agent tự nhớ gọi skill `soat-ma`.
+- Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); thêm BB2 hành vi (đảo thứ tự nguyện vọng không được đổi `base_rank` với mọi tuỳ chọn của `run_rbda`; tham số mới phải khai vào `THAM_SO_MAU`) — sinh ra từ lỗi lặp lại ở ablation TL1; sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
+
 
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
