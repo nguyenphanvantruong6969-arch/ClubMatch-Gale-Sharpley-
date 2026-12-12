@@ -74,6 +74,21 @@ describe("PRECHECK → OPEN (FA_DAA_VISION §4.2)", () => {
     expect(r.loi).toEqual([]);
   });
 
+  it("A5: trường chưa ký thỏa thuận dữ liệu thì chưa mở được, lỗi nằm sau các lỗi kiểm tra", () => {
+    const c = structuredClone(tot);
+    c.chuaKyThoaThuan = true;
+    c.cacNgay[0].clb = c.cacNgay[0].clb.filter((x) => x.loai !== "FREE");
+    c.cacNgay[0].soHocSinhCoHoatDong = 30;
+    const r = kiemTraChuyen("PRECHECK", "OPEN", c);
+    expect(r.ok).toBe(false);
+    expect(r.loi.map((l) => l.code)).toEqual(["ngay_thieu_clb_tu_do", "chua_ky_thoa_thuan_du_lieu"]);
+    expect(kiemTraChuyen("PRECHECK", "OPEN", { ...tot, chuaKyThoaThuan: false }).ok).toBe(true);
+  });
+
+  it("A5: chỉ chặn PRECHECK → OPEN, không chặn bước khác", () => {
+    expect(kiemTraChuyen("SETUP", "PRECHECK", { ...tot, chuaKyThoaThuan: true }).ok).toBe(true);
+  });
+
   it("mỗi ngày phải có ít nhất 1 CLB Tự do", () => {
     const c = structuredClone(tot);
     c.cacNgay[0].clb = c.cacNgay[0].clb.filter((x) => x.loai !== "FREE");

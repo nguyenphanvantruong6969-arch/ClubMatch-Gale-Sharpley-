@@ -83,6 +83,10 @@
     "/super": {
       "title": "Quản trị hệ thống",
       "description": "Khu vực dành cho quản trị hệ thống."
+    },
+    "/consent": {
+      "title": "Đồng ý điều khoản",
+      "description": "Đồng ý điều khoản và chính sách quyền riêng tư trước khi dùng ClubMatch."
     }
   },
   "notFound": {
@@ -576,7 +580,9 @@
       "ketQuaLuu": "Đã lưu.",
       "nhanHienTai": "Hiện tại",
       "nhanDaQua": "Đã qua",
-      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu."
+      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu.",
+      "daKyThoaThuan": "Đã ký thỏa thuận xử lý dữ liệu.",
+      "moThoaThuan": "Mở trang Thỏa thuận dữ liệu"
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -719,7 +725,9 @@
       "clb_khong_ton_tai": "Không có câu lạc bộ với tên này trong học kỳ.",
       "clb_khong_co_thu_thach": "Câu lạc bộ này chưa có thử thách.",
       "khong_liet_ke_clb": "Học sinh không có câu lạc bộ này trong danh sách nguyện vọng.",
-      "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước."
+      "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước.",
+      "chua_ky_thoa_thuan_du_lieu": "Trường chưa ký thỏa thuận xử lý dữ liệu với ClubMatch. Quản trị trường ký ở trang Thỏa thuận dữ liệu.",
+      "chua_xac_nhan_uy_quyen": "Hãy xác nhận mình được trường ủy quyền ký."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1142,5 +1150,71 @@
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
       "loi_chung": "Có lỗi không mong muốn. Thử lại."
     }
+  },
+  "dongY": {
+    "title": "Trước khi bắt đầu",
+    "lede": "ClubMatch cần em đồng ý với điều khoản sử dụng và chính sách quyền riêng tư. Chỉ hỏi một lần, và hỏi lại khi văn bản thay đổi.",
+    "diem": [
+      "ClubMatch dùng dữ liệu của em chỉ để xếp câu lạc bộ cho trường em.",
+      "Dữ liệu gồm họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách và kết quả xếp chỗ.",
+      "Chỉ em, phụ huynh đã liên kết, giáo viên phụ trách và quản trị trường em xem được phần liên quan.",
+      "Em, phụ huynh hoặc nhà trường có thể yêu cầu xoá dữ liệu."
+    ],
+    "docDayDu": "Đọc đầy đủ <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách quyền riêng tư</privacy>.",
+    "tick": "Tôi đã đọc và đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư.",
+    "nut": "Đồng ý và tiếp tục",
+    "phienBan": "Phiên bản văn bản: {v}",
+    "loi": {
+      "chua_tick": "Hãy đánh dấu ô đồng ý trước khi tiếp tục.",
+      "khong_luu_duoc": "Chưa lưu được lựa chọn. Hãy thử lại."
+    }
+  },
+  "thoaThuan": {
+    "title": "Thỏa thuận xử lý dữ liệu",
+    "lede": "Nhà trường là chủ dữ liệu của học sinh. ClubMatch chỉ xử lý dữ liệu theo thỏa thuận này. Trường cần ký trước khi mở cổng đăng ký.",
+    "quayLai": "Quay lại trang quản trị",
+    "daKy": "Trường đã ký ngày {ngay} (phiên bản {v}).",
+    "chuaKy": "Trường chưa ký. Chưa thể mở cổng đăng ký cho học sinh.",
+    "noiDung": "Nội dung (phiên bản {v})",
+    "dieu": [
+      {
+        "title": "Vai trò",
+        "body": "Nhà trường quyết định mục đích xử lý và là bên kiểm soát dữ liệu. ClubMatch xử lý dữ liệu thay cho nhà trường."
+      },
+      {
+        "title": "Mục đích",
+        "body": "Chỉ để tổ chức đăng ký, thử thách tuyển chọn, xếp câu lạc bộ, công bố kết quả và xử lý khiếu nại của trường."
+      },
+      {
+        "title": "Dữ liệu",
+        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ và số bốc thăm. Không thu số điện thoại và không thu ngày sinh đầy đủ."
+      },
+      {
+        "title": "Học sinh chưa thành niên",
+        "body": "Nhà trường bảo đảm đã có sự đồng ý cần thiết, kể cả của phụ huynh, trước khi đưa dữ liệu học sinh vào ClubMatch."
+      },
+      {
+        "title": "Nơi lưu",
+        "body": "Máy chủ tại Singapore. Nhà trường đồng ý việc lưu dữ liệu ngoài Việt Nam khi ký thỏa thuận này."
+      },
+      {
+        "title": "Người xem được",
+        "body": "Học sinh xem phần của mình, phụ huynh đã liên kết xem phần của con, giáo viên xem câu lạc bộ mình phụ trách, quản trị trường xem dữ liệu của trường."
+      },
+      {
+        "title": "Xoá và sao lưu",
+        "body": "Nhà trường, học sinh hoặc phụ huynh có thể yêu cầu xoá. Bản sao lưu được mã hoá và giữ tối đa 90 ngày. Nhật ký các lần xếp chỗ được giữ ở dạng không nêu danh."
+      },
+      {
+        "title": "Ghi nhận",
+        "body": "Mỗi lần ký được ghi lại kèm tên, chức vụ người ký, thời điểm và phiên bản văn bản."
+      }
+    ],
+    "xemThem": "Xem thêm <privacy>Chính sách quyền riêng tư</privacy>.",
+    "kyTitle": "Ký thay mặt trường",
+    "ten": "Họ tên người ký",
+    "chucVu": "Chức vụ",
+    "uyQuyen": "Tôi được nhà trường ủy quyền ký thỏa thuận này và đồng ý với nội dung trên thay mặt nhà trường.",
+    "nut": "Ký thỏa thuận"
   }
 }

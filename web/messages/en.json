@@ -83,6 +83,10 @@
     "/super": {
       "title": "System admin",
       "description": "Area for system admins."
+    },
+    "/consent": {
+      "title": "Agree to the terms",
+      "description": "Agree to the terms and the privacy policy before using ClubMatch."
     }
   },
   "notFound": {
@@ -576,7 +580,9 @@
       "ketQuaLuu": "Saved.",
       "nhanHienTai": "Current",
       "nhanDaQua": "Done",
-      "ketQuaNhac": "Reminded {n} students who have not submitted."
+      "ketQuaNhac": "Reminded {n} students who have not submitted.",
+      "daKyThoaThuan": "The data processing agreement is signed.",
+      "moThoaThuan": "Open the Data agreement page"
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -719,7 +725,9 @@
       "clb_khong_ton_tai": "No club with this name in the term.",
       "clb_khong_co_thu_thach": "This club has no challenge yet.",
       "khong_liet_ke_clb": "The student did not list this club.",
-      "trung_dong": "This student and club already appear in an earlier row."
+      "trung_dong": "This student and club already appear in an earlier row.",
+      "chua_ky_thoa_thuan_du_lieu": "The school has not signed the data processing agreement with ClubMatch yet. A school admin signs it on the Data agreement page.",
+      "chua_xac_nhan_uy_quyen": "Please confirm that the school has authorised you to sign."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1142,5 +1150,71 @@
       "chua_cau_hinh": "The server is not ready. Try again later.",
       "loi_chung": "Something went wrong. Try again."
     }
+  },
+  "dongY": {
+    "title": "Before you start",
+    "lede": "ClubMatch needs you to agree to the terms of use and the privacy policy. We ask once, and again when either text changes.",
+    "diem": [
+      "ClubMatch uses your data only to place you in clubs at your school.",
+      "The data is your name, class, school email, choices, medals, challenge scores and placement result.",
+      "Only you, a linked parent, the teachers in charge and your school admins can see the parts that concern them.",
+      "You, a parent or the school can ask for the data to be deleted."
+    ],
+    "docDayDu": "Read the full <terms>Terms of use</terms> and <privacy>Privacy policy</privacy>.",
+    "tick": "I have read and agree to the Terms of use and the Privacy policy.",
+    "nut": "Agree and continue",
+    "phienBan": "Text version: {v}",
+    "loi": {
+      "chua_tick": "Please tick the box before you continue.",
+      "khong_luu_duoc": "Your choice was not saved. Please try again."
+    }
+  },
+  "thoaThuan": {
+    "title": "Data processing agreement",
+    "lede": "The school owns its students' data. ClubMatch processes the data only under this agreement. The school signs it before opening registration.",
+    "quayLai": "Back to the admin page",
+    "daKy": "The school signed on {ngay} (version {v}).",
+    "chuaKy": "The school has not signed yet. Registration cannot open for students.",
+    "noiDung": "Text (version {v})",
+    "dieu": [
+      {
+        "title": "Roles",
+        "body": "The school decides why the data is processed and is the data controller. ClubMatch processes the data on the school's behalf."
+      },
+      {
+        "title": "Purpose",
+        "body": "Only to run the school's registration, selection challenges, club placement, result publishing and appeals."
+      },
+      {
+        "title": "Data",
+        "body": "Name, class, school email, choices, medals, challenge scores, placement result and lottery number. No phone number and no full date of birth."
+      },
+      {
+        "title": "Students are minors",
+        "body": "The school makes sure the required consent, including parents', is in place before student data goes into ClubMatch."
+      },
+      {
+        "title": "Where it is stored",
+        "body": "Servers in Singapore. By signing, the school agrees to the data being stored outside Vietnam."
+      },
+      {
+        "title": "Who can see it",
+        "body": "Students see their own part, linked parents see their child's, teachers see the clubs they run, school admins see the school's data."
+      },
+      {
+        "title": "Deletion and backups",
+        "body": "The school, a student or a parent can ask for deletion. Backups are encrypted and kept for at most 90 days. Placement run logs are kept without names."
+      },
+      {
+        "title": "Record",
+        "body": "Each signature is recorded with the signer's name, title, time and the text version."
+      }
+    ],
+    "xemThem": "See also the <privacy>Privacy policy</privacy>.",
+    "kyTitle": "Sign on behalf of the school",
+    "ten": "Signer's full name",
+    "chucVu": "Title",
+    "uyQuyen": "The school has authorised me to sign this agreement, and I agree to the text above on the school's behalf.",
+    "nut": "Sign the agreement"
   }
 }

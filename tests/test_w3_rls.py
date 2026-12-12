@@ -596,7 +596,8 @@ def test_chuyen_precheck_open_thanh_cong_khi_du_dieu_kien(pg):  # noqa: F811
     fix = _sub("""
         insert into public.club (term_id, day_id, name, type, capacity, room_capacity, created_by)
           values ('%(TP)s', '%(dP)s', 'Tu do', 'FREE', null, 30, '%(a1)s');
-        update public.club set approved = true, setup_answers = '{"diem_san":"6","loai_thu_thach":"TRAC_NGHIEM"}' where id = '%(cp)s';""")
+        update public.club set approved = true, setup_answers = '{"diem_san":"6","loai_thu_thach":"TRAC_NGHIEM"}' where id = '%(cp)s';
+        update public.organization set data_consent_signed_at = now() where id = '%(O1)s';""")  # A5: truong da ky
     rc, out, err = _goi(pg, "a1", "TP", "OPEN", pre_su=fix)
     assert rc == 0, err
     j, phase, _ = _json_va_phase(out)
@@ -608,7 +609,8 @@ def test_chuyen_precheck_thieu_thu_thach(pg):  # noqa: F811
     fix = _sub("""
         insert into public.club (term_id, day_id, name, type, capacity, room_capacity, created_by)
           values ('%(TP)s', '%(dP)s', 'Tu do', 'FREE', null, 30, '%(a1)s');
-        update public.club set approved = true where id = '%(cp)s';""")
+        update public.club set approved = true where id = '%(cp)s';
+        update public.organization set data_consent_signed_at = now() where id = '%(O1)s';""")  # A5: truong da ky
     rc, out, err = _goi(pg, "a1", "TP", "OPEN", pre_su=fix)
     j, phase, _ = _json_va_phase(out)
     assert [e["code"] for e in j["errors"]] == ["tuyen_chon_thieu_thu_thach"] and phase == "PRECHECK"

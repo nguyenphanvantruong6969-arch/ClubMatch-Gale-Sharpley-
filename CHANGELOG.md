@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-13 — A5 (web): đồng ý điều khoản và quyền riêng tư khi vào cổng; trường ký thỏa thuận xử lý dữ liệu trước khi mở đăng ký
+
+- Migration mới `web/neon/migrations/20261213090000_a5_dong_y.sql`: `consent.kind` thêm `school_data`; hàm `ky_thoa_thuan_du_lieu(org, phiên bản, tên, chức vụ)` (chỉ school_admin của trường hoặc PA) đặt `organization.data_consent_signed_at`, thêm bản ghi `consent` `school_data`, ghi `audit_log` kèm tên và chức vụ người ký. Người dùng vẫn không tự thêm được `school_data` (policy `consent_insert` giữ nguyên). `kiem_tra_chuyen` (bản đầy đủ chép từ W3-L3) thêm lỗi `chua_ky_thoa_thuan_du_lieu` ở bước PRECHECK → OPEN, nằm sau các lỗi cũ.
+- Web: trang `/dong-y` (`/en/consent`, `web/src/app/[locale]/consent/`) hiện bản nháp, liên kết Điều khoản và Quyền riêng tư, ô đánh dấu bắt buộc; ghi `consent` tos + privacy cho chính người dùng ở phiên bản hiện tại (`web/src/lib/dong_y/phien_ban.ts`). Cổng `/a`, `/s`, `/t`, `/super` có `layout.tsx` gọi `chanChuaDongY` (`web/src/lib/dong_y/chan.ts`): chưa đồng ý thì sang `/dong-y`. Đổi phiên bản văn bản = hỏi lại một lần.
+- Web: trang `/a/[org]/thoa-thuan-du-lieu` cho admin đọc nội dung (bản nháp), xem trạng thái đã ký và ký (họ tên, chức vụ, xác nhận ủy quyền). Trang học kỳ có liên kết tới đây khi lỗi chặn mở cổng là chưa ký. `giai_doan.ts` có trường tuỳ chọn `chuaKyThoaThuan` (mặc định như cũ). Thông báo vi/en: `dongY`, `thoaThuan`, `hocKy.loi.chua_ky_thoa_thuan_du_lieu`, `meta./consent`.
+- Văn bản pháp lý đều đánh dấu BẢN NHÁP, chờ cố vấn pháp lý; phiên bản `2026-12-draft`.
+- Tests: `tests/test_a5_dong_y.py` (admin ký; 6 vai khác bị chặn; admin trường khác bị chặn; dữ liệu sai; không tự thêm `school_data`; tos/privacy vẫn tự thêm được; lỗi PRECHECK → OPEN có rồi mất sau khi ký; admin không sửa thẳng cột). `tests/test_w3_rls.py`: hai ca PRECHECK → OPEN đặt trường đã ký. `web/tests/dong_y.test.ts` (8), `web/tests/giai_doan.test.ts` (+2). CI chạy `test_a5_dong_y.py` trong ma trận RLS.
+
 ## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
 
 - Lỗi (mức cao): Turnstile chạy ở chế độ tự quét (`div.cf-turnstile`), chỉ quét trang một lần khi api.js tải xong. Tới trang đăng nhập bằng điều hướng phía khách (đổi VI/EN, bấm liên kết trong trang) thì api.js đã tải từ trước nên hộp không được vẽ: không có mã Turnstile, không gửi được mã email. Đã thấy trên trang thật: tải thẳng `/dang-nhap` có hộp, bấm EN sang `/en/sign-in` thì hộp mất.

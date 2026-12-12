@@ -71,7 +71,12 @@ export default async function Page({ params, searchParams }: {
           loiThu.length === 0 ? (
             <ThongBao loai="ok" tieuDe={t("chiTiet.duDieuKien", { giaiDoan: gd(tien) })} />
           ) : (
-            <ThongBao loai="info" tieuDe={t("chiTiet.thieuDieuKien", { giaiDoan: gd(tien), n: loiThu.length })} muc={loiThu} />
+            <>
+              <ThongBao loai="info" tieuDe={t("chiTiet.thieuDieuKien", { giaiDoan: gd(tien), n: loiThu.length })} muc={loiThu} />
+              {thu?.errors.some((e) => e.code === "chua_ky_thoa_thuan_du_lieu") && (
+                <p><a href={hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`)}>{t("chiTiet.moThoaThuan")} →</a></p>
+              )}
+            </>
           )
         ) : (
           <p className="muted">{t("chiTiet.khongCoBuocTiep")}</p>
