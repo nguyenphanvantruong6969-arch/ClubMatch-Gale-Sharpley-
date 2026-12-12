@@ -46,7 +46,9 @@ def test_chi_nen_goi_auth_uid_mot_lan():
 
 def test_dem_cho_doi():
     # Dem cac cho da doi tu Supabase sang Neon; C1-FIX1 la migration sua sau, khong thuoc phep doi.
-    tat_ca = "\n".join(_doc(f) for f in MIGRATIONS if f != NEN and "_c1_fix1_" not in f)
+    # Migration tinh nang moi (A5 tro di, ten >= 20261213) viet thang cho Neon nen cung khong thuoc phep doi.
+    tat_ca = "\n".join(_doc(f) for f in MIGRATIONS
+                        if f != NEN and "_c1_fix1_" not in f and os.path.basename(f) < "20261213")
     assert tat_ca.count("app.uid()") == 66
     assert tat_ca.count('neon_auth."user"') == 14
     assert len(re.findall(r"\banonymous\b", tat_ca)) == 30   # 29 tu C1 + 1 (C4: thu hoi bang media_object)
