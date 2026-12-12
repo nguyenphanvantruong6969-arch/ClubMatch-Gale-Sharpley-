@@ -1,0 +1,192 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0f614ee..7398ee8 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,13 @@
+ # CHANGELOG
+ 
++## 2026-12-09 — TL1-T2: tuỳ chọn `uu_tien_nv1` cho `run_rbda` (Ban giám hiệu đề nghị; ngoài sổ 33 mục; Truong đã duyệt)
++
++- `rbda_priority_pipeline.py`: `run_rbda(..., uu_tien_nv1=False)`. Bật thì hai em BẰNG ĐIỂM THI ở một CLB: em xếp CLB đó là nguyện vọng 1 đứng trước em xếp thấp hơn, xét trước số bốc thăm. Hàm bọc mới `sap_lai_theo_nv1` chỉ sắp lại trong cụm liền nhau cùng (nhóm, điểm thi) nên không đảo thứ tự giữa điểm khác nhau, nhóm khác nhau, hay tầng 1 với tầng 2; tầng 2 (không điểm) giữ nguyên.
++- Mặc định tắt, kết quả trùng khít cũ. `compute_club_priority` không bị đụng (bất biến 2 còn nguyên, `tests/test_bat_bien_may.py` xanh).
++- ĐÁNH ĐỔI: bật tuỳ chọn này thì thứ hạng em khai đi vào thứ tự ưu tiên của CLB, nên kết quả «không em nào khai gian mà có lợi» (0/1 400 lượt, `docs/CO_CHE_THUAT_TOAN.md`) KHÔNG còn áp dụng cho lần chạy đó (em có thể đặt CLB muốn vào làm nguyện vọng 1 để thắng người bằng điểm). Các tài liệu đó chưa sửa: chúng mô tả cấu hình mặc định.
++- Chưa ghép với `diem_wharton` (BGH chưa nói Wharton đứng trước hay sau nguyện vọng 1): truyền cả hai thì `ValueError`. Chưa nối vào `run_rbda_nhieu_buoi`, `api.run_pipeline` hay giao diện: chỉ là tham số của `run_rbda` như yêu cầu.
++- Tests: `tests/test_uu_tien_nv1.py` (mới, 9).
++
+ ## 2026-12-09 — TL1-A: luật trong CLAUDE.md chuyển thành kiểm bằng máy (ngoài sổ 33 mục; Truong yêu cầu)
+ 
+ - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
+diff --git a/rbda_priority_pipeline.py b/rbda_priority_pipeline.py
+index 6fc6fc1..7c1bee3 100644
+--- a/rbda_priority_pipeline.py
++++ b/rbda_priority_pipeline.py
+@@ -366,6 +366,52 @@ def uu_tien_wharton(
+     return sorted(applicants_for_club, key=khoa)
+ 
+ 
++def sap_lai_theo_nv1(
++    club_id: str,
++    base_order: list[str],
++    preferences: dict[str, list[str]],
++    tested_scores_for_club: dict[str, float],
++    tier_rank: Optional[dict[str, int]] = None,
++) -> list[str]:
++    """Chính sách `uu_tien_nv1` (BGH đề nghị, TL1-T2): bằng điểm thi thì ai xếp CLB này là
++    nguyện vọng 1 đứng trước ai xếp thấp hơn, xét TRƯỚC số bốc thăm.
++
++    Nhận `base_order` (đã sắp bởi `compute_club_priority` / `uu_tien_theo_nhom`) rồi chỉ sắp lại
++    BÊN TRONG mỗi cụm liền nhau cùng (nhóm, đã-chấm, điểm thi): em có CLB này là nguyện vọng 1
++    lên trước, hai bên giữ nguyên thứ tự cũ (số bốc thăm, rồi mã). Chỉ so trong cùng điểm thi,
++    nên không bao giờ đảo thứ tự giữa hai điểm thi khác nhau, giữa hai nhóm khác nhau, hay giữa
++    tầng 1 và tầng 2. Tầng 2 (không điểm thi) không có "bằng điểm" nên giữ nguyên.
++
++    Cố ý là hàm BỌC: `compute_club_priority` vẫn KHÔNG nhận thứ hạng nguyện vọng (bất biến 2,
++    có test canh chữ ký và thân hàm). Đánh đổi phải biết: khi bật, thứ hạng em khai ĐI VÀO thứ
++    tự ưu tiên của CLB, nên đảm bảo "không ai khai gian mà có lợi" (0/1 400 lượt vét cạn, xem
++    docs/CO_CHE_THUAT_TOAN.md) KHÔNG còn đúng cho lần chạy đó — em có thể đổi CLB muốn vào
++    thành nguyện vọng 1 để thắng người bằng điểm. Mặc định tắt.
++    """
++    ra: list[str] = []
++    cum: list[str] = []
++    khoa_cum = None
++
++    def dong_cum() -> None:
++        ra.extend(sorted(cum, key=lambda sid: 0 if (preferences.get(sid) or [None])[0] == club_id else 1))
++        cum.clear()
++
++    for sid in base_order:
++        if sid in tested_scores_for_club:
++            khoa = (tier_rank.get(sid) if tier_rank is not None else None, tested_scores_for_club[sid])
++        else:
++            khoa = None
++        if khoa is None or khoa != khoa_cum:
++            dong_cum()
++        khoa_cum = khoa
++        if khoa is None:
++            ra.append(sid)
++        else:
++            cum.append(sid)
++    dong_cum()
++    return ra
++
++
+ def kiem_ho_so_wharton(
+     preferences: dict[str, list[str]],
+     clb_thi: dict[str, set],
+@@ -854,6 +900,7 @@ def run_rbda(
+     tier_rank: Optional[dict[str, int]] = None,
+     bo_qua_du_tru: bool = False,
+     diem_wharton: Optional[dict[str, dict[str, int]]] = None,
++    uu_tien_nv1: bool = False,
+ ) -> MatchResult:
+     """
+     Chạy thuật toán RB-DA đầy đủ (student-proposing deferred
+@@ -882,10 +929,19 @@ def run_rbda(
+             `diem_wharton_hieu_luc`); có nó thì thứ tự nền xếp bằng `uu_tien_wharton` (điểm
+             Wharton xét trước STB; vẫn tôn trọng `tier_rank` nếu có). Khoá theo CLB nên truyền
+             nguyên cho mọi buổi được. Mặc định None = như cũ, kết quả trùng khít.
++        uu_tien_nv1: True thì hai em BẰNG ĐIỂM THI ở một CLB: em xếp CLB đó là nguyện vọng 1
++            đứng trước em xếp thấp hơn, xét trước số bốc thăm (xem `sap_lai_theo_nv1` ở trên, kèm
++            đánh đổi về khai gian). Mặc định False = như cũ, kết quả trùng khít. Chưa ghép với
++            `diem_wharton` (chưa quy định Wharton đứng trước hay sau nguyện vọng 1): truyền cả
++            hai thì ValueError, không đoán.
+ 
+     Returns:
+         MatchResult
+     """
++    if uu_tien_nv1 and diem_wharton is not None:
++        raise ValueError(
++            "uu_tien_nv1 chua ghep duoc voi diem_wharton: chua quy dinh diem Wharton dung "
++            "truoc hay sau nguyen vong 1 khi bang diem thi.")
+     held: dict[str, list[str]] = {cid: [] for cid in clubs}
+     held_tier: dict[str, dict[str, str]] = {cid: {} for cid in clubs}
+     next_choice_idx: dict[str, int] = {sid: 0 for sid in students}
+@@ -909,6 +965,9 @@ def run_rbda(
+         else:
+             base_order = (compute_club_priority(**chung) if tier_rank is None
+                           else uu_tien_theo_nhom(tier_rank=tier_rank, **chung))
++        if uu_tien_nv1:
++            base_order = sap_lai_theo_nv1(
++                club_id, base_order, preferences, chung["tested_scores_for_club"], tier_rank)
+         base_rank[club_id] = {sid: i for i, sid in enumerate(base_order)}
+ 
+     unassigned = [
+diff --git a/tests/test_uu_tien_nv1.py b/tests/test_uu_tien_nv1.py
+new file mode 100644
+index 0000000..5fac7aa
+--- /dev/null
++++ b/tests/test_uu_tien_nv1.py
+@@ -0,0 +1,73 @@
++"""TL1-T2: tuỳ chọn `uu_tien_nv1` của run_rbda (bằng điểm thi thì nguyện vọng 1 đứng trước)."""
++import pytest
++
++import rbda_priority_pipeline as rp
++
++CLUBS = {"A": {"capacity": 1, "reserve_capacity": 0}}
++
++
++def _chay(prefs, diem, stb, **kw):
++    sv = {s: {} for s in prefs}
++    app = {"A": [s for s in prefs if "A" in prefs[s]]}
++    return rp.run_rbda(sv, CLUBS, {"A": diem}, app, prefs, stb, lambda s, c: False, **kw)
++
++
++def test_mac_dinh_tat_ket_qua_khong_doi():
++    prefs = {"X": ["A"], "Y": ["B", "A"]}
++    stb = {"X": 2, "Y": 1}
++    r = _chay(prefs, {"X": 5.0, "Y": 5.0}, stb)
++    assert r.assignment["Y"] == "A"           # Y bốc thăm nhỏ hơn
++
++
++def test_bang_diem_nv1_thang_so_boc_tham():
++    prefs = {"X": ["A"], "Y": ["B", "A"]}
++    stb = {"X": 2, "Y": 1}
++    r = _chay(prefs, {"X": 5.0, "Y": 5.0}, stb, uu_tien_nv1=True)
++    assert r.assignment["X"] == "A"
++
++
++def test_khac_diem_thi_khong_bi_dao():
++    prefs = {"X": ["A"], "Y": ["B", "A"]}
++    r = _chay(prefs, {"X": 4.0, "Y": 5.0}, {"X": 1, "Y": 2}, uu_tien_nv1=True)
++    assert r.assignment["Y"] == "A"           # điểm cao hơn vẫn thắng
++
++
++def test_tang_hai_khong_diem_giu_nguyen():
++    prefs = {"X": ["A"], "Y": ["B", "A"]}
++    r = _chay(prefs, {}, {"X": 2, "Y": 1}, uu_tien_nv1=True)
++    assert r.assignment["Y"] == "A"           # không điểm thi -> chỉ bốc thăm
++
++
++def test_tang_1_van_truoc_tang_2():
++    prefs = {"X": ["A"], "Y": ["B", "A"]}
++    r = _chay(prefs, {"Y": 1.0}, {"X": 1, "Y": 2}, uu_tien_nv1=True)
++    assert r.assignment["Y"] == "A"
++
++
++def test_hai_nv1_hoac_hai_khong_nv1_giu_thu_tu_boc_tham():
++    r = _chay({"X": ["A"], "Y": ["A"]}, {"X": 5.0, "Y": 5.0}, {"X": 2, "Y": 1}, uu_tien_nv1=True)
++    assert r.assignment["Y"] == "A"
++    r = _chay({"X": ["B", "A"], "Y": ["B", "A"]}, {"X": 5.0, "Y": 5.0}, {"X": 2, "Y": 1}, uu_tien_nv1=True)
++    assert r.assignment["Y"] == "A" or r.assignment["Y"] is None
++
++
++def test_ton_trong_tier_rank():
++    prefs = {"X": ["A"], "Y": ["B", "A"]}
++    r = _chay(prefs, {"X": 5.0, "Y": 5.0}, {"X": 2, "Y": 1}, uu_tien_nv1=True,
++              tier_rank={"X": 1, "Y": 0})
++    assert r.assignment["Y"] == "A"           # nhóm tốt hơn đứng trước NV1
++
++
++def test_khong_ghep_voi_wharton():
++    with pytest.raises(ValueError):
++        _chay({"X": ["A"]}, {"X": 5.0}, {"X": 1}, uu_tien_nv1=True, diem_wharton={"A": {"X": 1}})
++
++
++def test_thu_tu_tren_nhieu_em_va_on_dinh():
++    club = "A"
++    prefs = {"P": ["A"], "Q": ["B", "A"], "R": ["A"], "S": ["C", "A"]}
++    stb = {"P": 4, "Q": 1, "R": 3, "S": 2}
++    base = rp.compute_club_priority(club, list(prefs), {s: 5.0 for s in prefs}, stb)
++    assert base == ["Q", "S", "R", "P"]
++    ra = rp.sap_lai_theo_nv1(club, base, prefs, {s: 5.0 for s in prefs})
++    assert ra == ["R", "P", "Q", "S"]

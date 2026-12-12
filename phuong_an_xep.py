@@ -24,7 +24,7 @@ CAU = {
     "vi": {
         "tieu_de": {"du_kien": "Phương án xếp — BẢN DỰ KIẾN", "chot": "Phương án xếp — BẢN CHỐT"},
         "gioi_thieu": {
-            "du_kien": "Nhà trường gửi đến các em và quý phụ huynh cách dự định xếp học sinh vào câu lạc bộ. Mọi người cùng xem trước, rồi mới đến lần xếp chính thức.",
+            "du_kien": "Nhà trường gửi đến học sinh và quý phụ huynh cách dự định xếp học sinh vào câu lạc bộ. Mọi người cùng xem trước, rồi mới đến lần xếp chính thức.",
             "chot": "Đây là cách nhà trường đã chốt để xếp học sinh vào câu lạc bộ. Luật dưới đây sẽ được dùng cho lần xếp chính thức.",
         },
         "banner": "CÁCH XẾP HỌC SINH VÀO CÂU LẠC BỘ",
@@ -32,8 +32,8 @@ CAU = {
         "muc_tieu": "Nhà trường ưu tiên điều gì?",
         "tieu_chi": "Khi một câu lạc bộ hết chỗ, ai được xét trước?",
         "quy_trinh": "Từng bước đi đến kết quả",
-        "tang_1_tt": "Trước hết", "tang_1": "Các bạn đã làm bài thi của CLB",
-        "tang_2_tt": "Sau đó", "tang_2": "Các bạn còn lại",
+        "tang_1_tt": "Trước hết", "tang_1": "Học sinh đã làm bài thi của CLB",
+        "tang_2_tt": "Sau đó", "tang_2": "Học sinh còn lại",
         "tang_chung_tt": "Với tất cả", "tang_chung": "Mọi học sinh cùng một thứ tự",
         "luu_y": "Lưu ý",
         "xac_nhan": "Dấu xác nhận",

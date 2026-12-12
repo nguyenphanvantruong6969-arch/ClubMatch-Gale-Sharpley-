@@ -68,8 +68,8 @@ def _vao_hs(pg, ma, xac_nhan=True):
     pg.fill("input[name=ten]", ma)
     pg.fill("input[name=ma]", pin)
     pg.get_by_role("button", name="Đăng nhập").click()
-    if xac_nhan:                                                          # DKL-G1: bước "Đúng là em chứ?"
-        pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    if xac_nhan:                                                          # DKL-G1: bước "Xác nhận học sinh"
+        pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
 
 
 def _toi_xem_lai(pg):
@@ -136,23 +136,23 @@ def test_3_nop_rong_co_canh_bao_va_han_chot_hien_cho_hoc_sinh(cong):
     _vao_hs(pg, "H2")
     pg.wait_for_selector("text=Buổi T2")
     _toi_xem_lai(pg)
-    assert "Em chưa chọn CLB nào" in pg.locator("#dkApp").inner_text()          # S5
+    assert "Chưa chọn CLB nào" in pg.locator("#dkApp").inner_text()          # S5
 
 
 def test_3b_xac_nhan_danh_tinh_dung_la_em_khong_phai_em(cong):
     pg = cong
     _vao_hs(pg, "H2", xac_nhan=False)                                            # G1: chưa gửi lần nào
-    pg.get_by_role("heading", name="Đúng là em chứ?").wait_for()
+    pg.get_by_role("heading", name="Xác nhận học sinh").wait_for()
     txt = pg.locator("#dkApp").inner_text()
     assert "Bình" in txt and "Lớp 10A1 · Khối 10 · Mã H2" in txt
-    assert "Em đã gửi lúc" not in txt and pg.get_by_text("Buổi T2").count() == 0
-    pg.get_by_role("button", name="Không phải em").click()
+    assert "Đã gửi lúc" not in txt and pg.get_by_text("Buổi T2").count() == 0
+    pg.get_by_role("button", name="Không phải học sinh này").click()
     pg.wait_for_selector("text=Chọn vai trò")
     _vao_hs(pg, "H1", xac_nhan=False)                                            # đã gửi ở test_2
-    pg.get_by_role("heading", name="Đúng là em chứ?").wait_for()
-    assert "Em đã gửi lúc" in pg.locator("#dkApp").inner_text()
-    assert "lần gửi cuối cùng được tính" in pg.locator("#dkApp").inner_text()
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("heading", name="Xác nhận học sinh").wait_for()
+    assert "Đã gửi lúc" in pg.locator("#dkApp").inner_text()
+    assert "lần gửi cuối được tính" in pg.locator("#dkApp").inner_text()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("text=Buổi T2")
     assert not pg.loi, pg.loi
 
@@ -220,5 +220,5 @@ def test_4_het_han_hien_cau_nguyen_vong_da_gui_van_duoc_tinh(cong):
     _ok(pg.api.dk_chuyen_giai_doan(pg.qt, "nhap_diem"))
     _vao_hs(pg, "H1", xac_nhan=False)                                           # hết hạn: không qua bước xác nhận
     pg.wait_for_selector("#dkHsDong")
-    assert "Nguyện vọng em đã gửi vẫn được tính" in pg.locator("#dkHsDong").inner_text()
+    assert "Nguyện vọng đã gửi vẫn được tính" in pg.locator("#dkHsDong").inner_text()
     assert not pg.loi, pg.loi

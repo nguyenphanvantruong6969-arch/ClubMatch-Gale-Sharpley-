@@ -115,7 +115,7 @@ def test_3_hoc_sinh_chon_thi_va_gui(cong):
     pg.fill("input[name=ten]", "H01")
     pg.fill("input[name=ma]", pin)
     pg.get_by_role("button", name="Đăng nhập").click()
-    pg.get_by_role("button", name="Đúng là em", exact=True).click()
+    pg.get_by_role("button", name="Đúng học sinh này", exact=True).click()
     pg.wait_for_selector("text=Buổi T2")
     for _ in range(3):                                      # chọn cả ba CLB (thứ tự hiện được xáo theo từng em)
         pg.locator("button:has-text('+ Thêm')").first.click()

@@ -30,7 +30,7 @@
     const laCua = (x) => (x.vai || vai) === "gv" ? "Đăng nhập: họ tên + PIN này." : "Đăng nhập: mã học sinh + PIN này.";    // DK9: một phiếu gộp học sinh và giáo viên
     const vung = h("section#dkIn.dk-in", { "aria-label": "Phiếu PIN" }, ds.map((x) => h("div.dk-phieu", {},
       h("b", {}, x.ten || x.ma), x.lop ? h("span", {}, " · " + x.lop) : null, h("div.dk-phieu-ma", {}, "Mã: ", x.ma), h("div.dk-phieu-pin", {}, "PIN ", h("b", {}, x.pin)),
-      h("small", {}, laCua(x) + " Giữ kín PIN, không đưa bạn."))));
+      h("small", {}, laCua(x) + " Giữ kín PIN, không chia sẻ."))));
     const khung = h("div.dk-khung-pin", {}, h("h3", {}, tieuDe),
       DK.bang(["Mã / tên", "PIN"], ds.map((x) => [x.nhan || (x.ten ? x.ten : x.ma), x.pin])),      // DK9: `nhan` = tên kèm mã, lớp
       DK.nut("Xem phiếu PIN", function () { vung.classList.toggle("mo"); }, { id: "dkXemPhieu" }),
@@ -53,7 +53,7 @@
       return r;
     };
     const them = DK.nut("Thêm vào danh sách học sinh", function () { DK.chay(this, () => goiNap("them")); });
-    const hop = h("div#dkThayHop.dk-xacnhan", { hidden: true }, h("p", {}, "Thay cả danh sách học sinh? Mọi nguyện vọng đã có sẽ bị xoá. Em cũ không có trong danh sách mới sẽ mất tài khoản."),
+    const hop = h("div#dkThayHop.dk-xacnhan", { hidden: true }, h("p", {}, "Thay cả danh sách học sinh? Mọi nguyện vọng đã có sẽ bị xoá. Học sinh cũ không có trong danh sách mới sẽ mất tài khoản."),
       DK.nutNhe("Đồng ý, thay", function () { DK.chay(this, async () => { const r = await goiNap("thay"); hop.hidden = true; return r; }); }, { id: "dkThayCo" }),
       DK.nutNhe("Huỷ", () => { hop.hidden = true; }));
     const thay = DK.nutNhe("Thay cả danh sách", () => { hop.hidden = false; }, { id: "dkThay" });
@@ -76,7 +76,7 @@
     if (!thieu || !thieu.length) return null;
     const theo = {};
     thieu.forEach((x) => { (theo[x.clb] = theo[x.clb] || []).push(x.ma); });
-    const ds = Object.entries(theo).map(([clb, ma]) => clb + " (" + ma.length + " em: " + ma.slice(0, 5).join(", ") + (ma.length > 5 ? "…" : "") + ")");
+    const ds = Object.entries(theo).map(([clb, ma]) => clb + " (" + ma.length + " học sinh: " + ma.slice(0, 5).join(", ") + (ma.length > 5 ? "…" : "") + ")");
     return h("p#dkThieuDiem.dk-chua-di", { role: "alert" }, h("span.dk-chua-di-bieu", { "aria-hidden": "true" }, "!"),
       "Còn " + thieu.length + " bài thi chưa có điểm: " + ds.join("; ") + ". Nhập đủ rồi bấm «Chốt và xếp».");
   };
@@ -102,8 +102,8 @@
         if (!van.value.trim()) return { ok: false, errors: ["Dán ít nhất một dòng trước."] };       // DK8-L5: là lỗi nhập, không phải «xong»
         const r = await DK.goi("dk_diem_dan", T(), c.clb_id, van.value);
         if (r.ok) { const chu = "Đã lưu " + r.data.da_luu + " điểm" + (r.data.loi.length ? ", " + r.data.loi.length + " dòng lỗi (dòng " + r.data.loi.map((e) => e.dong).join(", ") + ")." : "."); await lamMoi(); DK.thongBao(chu); } return r; }); });
-      return h("details", { open: ds.length === 1 }, h("summary", {}, c.ten + " (" + c.hoc_sinh.length + " em" + (c.diem_san !== null ? ", điểm sàn " + c.diem_san : "") + ")"),
-        h("p.dk-phu", {}, "Điểm từ 0 đến 10, dấu phẩy hoặc chấm (8,5 = 8.5). Không làm bài, hoặc dưới mốc điểm, thì em không được xét vào CLB đó."),
+      return h("details", { open: ds.length === 1 }, h("summary", {}, c.ten + " (" + c.hoc_sinh.length + " học sinh" + (c.diem_san !== null ? ", điểm sàn " + c.diem_san : "") + ")"),
+        h("p.dk-phu", {}, "Điểm từ 0 đến 10, dấu phẩy hoặc chấm (8,5 = 8.5). Không làm bài, hoặc dưới mốc điểm, thì không được xét vào CLB đó."),
         van, dan, DK.bang(["Mã", "Họ tên", "Lớp", "Điểm", ""], hang));
     });
     const kq = h("p#dkChotDiemKq.dk-phu");
@@ -176,9 +176,9 @@
     const chua = hs.filter((x) => !x.da_nop);
     const theoLop = {}; chua.forEach((x) => { (theoLop[x.lop] = theoLop[x.lop] || []).push(x); });
     return h("section#dkNhuCau.dk-khung", {}, h("h3", {}, "Nhu cầu theo CLB"), h("p.dk-phu", {}, "Theo dõi lớp nào chưa đăng ký để nhắc. Học sinh không thấy các con số này."),
-      DK.bang(["CLB", "Số em chọn"], tdo.theo_clb.map((x) => [x.ten, x.so_em])),
-      h("details#dkChuaDangKy", {}, h("summary", {}, "Chưa đăng ký (" + chua.length + " em)"),
-        chua.length ? DK.bang(["Lớp", "Chưa nộp"], Object.keys(theoLop).sort().map((l) => [l, theoLop[l].map((x) => x.ma + " " + x.ho_ten).join("; ")])) : h("p.dk-phu", {}, "Mọi em đã gửi.")),
+      DK.bang(["CLB", "Số học sinh chọn"], tdo.theo_clb.map((x) => [x.ten, x.so_em])),
+      h("details#dkChuaDangKy", {}, h("summary", {}, "Chưa đăng ký (" + chua.length + " học sinh)"),
+        chua.length ? DK.bang(["Lớp", "Chưa nộp"], Object.keys(theoLop).sort().map((l) => [l, theoLop[l].map((x) => x.ma + " " + x.ho_ten).join("; ")])) : h("p.dk-phu", {}, "Mọi học sinh đã gửi.")),
       DK.nutNhe("Làm mới", () => lamMoi(), { id: "dkLamMoi" }));
   };
 
@@ -302,7 +302,7 @@
   };
 
   /* ---------- VG1-L4: ràng buộc «mỗi buổi có CLB Tự do» ---------- */
-  QT2.CHU_RUI_RO = "CLB Tự do là chỗ đảm bảo mọi em đều có nơi xếp khi không trúng nguyện vọng nào. Nếu chỉ có CLB Giới hạn và Tuyển chọn, em không đỗ CLB nào sẽ KHÔNG có CLB trong buổi đó (hiện trong danh sách «chưa xếp»). Chỉ tắt nếu nhà trường chấp nhận điều này.";
+  QT2.CHU_RUI_RO = "CLB Tự do là chỗ đảm bảo mọi học sinh đều có nơi xếp khi không trúng nguyện vọng nào. Nếu chỉ có CLB Giới hạn và Tuyển chọn, học sinh không đỗ CLB nào sẽ KHÔNG có CLB trong buổi đó (hiện trong danh sách «chưa xếp»). Chỉ tắt nếu nhà trường chấp nhận điều này.";
   /* Bật / tắt ràng buộc. Tắt phải qua hộp xác nhận rủi ro (máy chủ cũng đòi `xac_nhan_rui_ro`). Trả phản hồi API, hoặc ok không dữ liệu nếu bấm Huỷ. */
   QT2.datBatBuoc = async function (bat) {
     if (!bat && global.confirm && !global.confirm(QT2.CHU_RUI_RO + "\n\nTắt ràng buộc «phải có CLB Tự do»?")) return { ok: true, errors: [] };
@@ -366,7 +366,7 @@
       h("p.dk-phu", {}, "Đã xuất " + x.so_lan_xuat + " lần. Mỗi lần xuất là một phiên bản mới."),
       h("h3", {}, "1. CLB"), DK.bang(["Tên", "Buổi", "Loại", "Chỉ tiêu", "Điểm sàn", "Mã", "Phòng", "Sức chứa phòng"], x.clb.map((r) => r.map((v) => (v === null ? "" : v)))),
       h("h3", {}, "2. Học sinh"), DK.bang(["Mã", "Họ tên", "Lớp", "Nguyện vọng"], x.hoc_sinh),
-      x.tong_hoc_sinh > x.hoc_sinh.length ? h("p.dk-phu", {}, "Hiện " + x.hoc_sinh.length + " em đầu.") : null);
+      x.tong_hoc_sinh > x.hoc_sinh.length ? h("p.dk-phu", {}, "Hiện " + x.hoc_sinh.length + " học sinh đầu.") : null);
   };
 
   /* ---------- A11: sao lưu ---------- */
