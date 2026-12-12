@@ -10,7 +10,7 @@ function files(dir: string): string[] {
   });
 }
 const ALL = files(SRC).map((p) => ({ p: p.slice(SRC.length + 1), s: readFileSync(p, "utf8") }));
-const SERVER_ONLY = ["lib/db/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api", "lib/media/kho"];
+const SERVER_ONLY = ["lib/db/admin", "lib/auth/session", "lib/auth/guard", "lib/auth/token", "lib/auth/neon-api", "lib/media/kho", "lib/phan_tich/loi_may_chu"];
 // Read by the proxy too, so it cannot be `server-only`; it must still never reach a client component.
 const SERVER_SIDE = [...SERVER_ONLY, "lib/auth/neon"];
 
@@ -36,6 +36,14 @@ describe("server/client boundary", () => {
     expect(readers).toEqual([join("lib", "media", "kho.ts")]);
     const clients = ALL.filter((f) => /^\s*["']use client["']/.test(f.s));
     for (const c of clients) expect(c.s, c.p).not.toMatch(/from "@vercel\/blob"|import\("@vercel\/blob"\)/);
+  });
+  it("PostHog: the browser loads only posthog-js; posthog-node stays on the server", () => {
+    const clients = ALL.filter((f) => /^\s*["']use client["']/.test(f.s));
+    for (const c of clients) expect(c.s, c.p).not.toContain("posthog-node");
+    const node = ALL.filter((f) => f.s.includes('from "posthog-node"')).map((f) => f.p);
+    expect(node).toEqual([join("lib", "phan_tich", "loi_may_chu.ts")]);
+    const js = ALL.filter((f) => f.s.includes('"posthog-js"')).map((f) => f.p);
+    expect(js).toEqual([join("components", "PhanTich.tsx")]);
   });
   it("no NEXT_PUBLIC_ variable holds a secret", () => {
     for (const f of ALL) expect(f.s, f.p).not.toMatch(/NEXT_PUBLIC_[A-Z_]*(SERVICE|SECRET)/);
