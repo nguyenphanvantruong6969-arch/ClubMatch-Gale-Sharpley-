@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
+
+- Lỗi (mức cao): Turnstile chạy ở chế độ tự quét (`div.cf-turnstile`), chỉ quét trang một lần khi api.js tải xong. Tới trang đăng nhập bằng điều hướng phía khách (đổi VI/EN, bấm liên kết trong trang) thì api.js đã tải từ trước nên hộp không được vẽ: không có mã Turnstile, không gửi được mã email. Đã thấy trên trang thật: tải thẳng `/dang-nhap` có hộp, bấm EN sang `/en/sign-in` thì hộp mất.
+- Sửa: thành phần mới `web/src/components/TurnstileWidget.tsx` tải `api.js?render=explicit` và tự gọi `turnstile.render` mỗi lần gắn vào trang (ngay nếu api.js đã có, hoặc ở `onReady` của Script), gỡ hộp khi rời trang, đặt lại đúng hộp sau mỗi lần gửi. Logic thuần ở `web/src/lib/auth/turnstile_widget.ts`. `SignInForm.tsx` dùng thành phần này. Máy chủ vẫn kiểm mã như cũ (`cf-turnstile-response`).
+- Tests: `web/tests/auth/turnstile_widget.test.ts` (6 ca: render=explicit; vẽ khi api sẵn; không vẽ hai lần; lỗi render không làm vỡ trang; gỡ/đặt lại theo id; HTML không còn class tự quét).
+
 ## 2026-12-12 — C1-FIX1 (web): vai máy chủ luôn vào được service_role; policy gọi app.uid() một lần mỗi câu lệnh
 
 - Migration mới `web/neon/migrations/20261212140000_c1_fix1_quyen_va_policy.sql` (không sửa tệp C1 vì đã chạy trên nhánh chính Neon). Idempotent.

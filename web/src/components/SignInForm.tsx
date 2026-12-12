@@ -1,16 +1,10 @@
 "use client";
 
-import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef } from "react";
 import { requestOtp, signInWithGoogle, verifyOtp } from "@/app/[locale]/sign-in/actions";
 import type { ActionResult } from "@/lib/auth/result";
-
-declare global {
-  interface Window {
-    turnstile?: { reset: (widget?: string | HTMLElement) => void };
-  }
-}
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 function ErrorLine({ result, id }: { result: ActionResult<unknown> | null; id: string }) {
   const t = useTranslations("errors");
@@ -30,10 +24,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
   const codeRef = useRef<HTMLInputElement>(null);
   const email = sent?.ok ? sent.data.email : null;
 
-  // A Turnstile token works once: get a fresh one after every attempt; move focus to the code field when it appears.
-  useEffect(() => {
-    if (sent) window.turnstile?.reset();
-  }, [sent]);
+  // Move focus to the code field when it appears. (TurnstileWidget gets a fresh token after every attempt.)
   useEffect(() => {
     if (email) codeRef.current?.focus();
   }, [email]);
@@ -108,10 +99,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
             <ErrorLine result={sent} id="email-error" />
           </div>
           {siteKey ? (
-            <>
-              <div className="cf-turnstile" data-sitekey={siteKey} data-theme="light" />
-              <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-            </>
+            <TurnstileWidget siteKey={siteKey} resetKey={sent} />
           ) : (
             <p className="note">{t("noCaptcha")}</p>
           )}
