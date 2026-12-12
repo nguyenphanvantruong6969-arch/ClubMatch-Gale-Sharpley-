@@ -15,7 +15,7 @@
 5. **Email: Brevo (300/ngày)** làm SMTP riêng cho Supabase Auth và cho thông báo. **Google sign-in là đường đăng nhập chính** để không cháy hạn mức email ngày mở cổng.
 6. **Bộ đếm chỗ "trực tiếp" cho học sinh dùng thăm dò có cache (15 giây)**, KHÔNG dùng Realtime: Realtime miễn phí chỉ có ~200 kết nối đồng thời, không đủ cho 1.000 học sinh. Realtime chỉ dành cho màn quản trị.
 7. **GitHub Actions**: CI, triển khai, sao lưu CSDL hằng tuần, ping chống tạm dừng Supabase, chạy kiểm trùng khít Python↔web.
-8. Thêm: Cloudflare Turnstile (chống bot), Sentry (lỗi), nhật ký kiểm toán trong CSDL, i18n VI/EN.
+8. Thêm: Cloudflare Turnstile (chống bot), PostHog (phân tích + lỗi, từ C6), nhật ký kiểm toán trong CSDL, i18n VI/EN.
 9. Mô hình dữ liệu dùng **`organization` chung** (loại = trường) để sau này mở cho 12 ngành khác mà không đổi lược đồ.
 10. Làm theo 6 giai đoạn W0…W5, mỗi giai đoạn dùng được trước khi sang giai đoạn sau (§10).
 
@@ -76,7 +76,7 @@ Kiosk là ứng dụng Windows offline (Python + SQLite + giao diện HTML trong
 │    │ sao lưu tuần (pg_dump → artifact mã hoá),  │
 │    │ ping chống tạm dừng, cron đóng/mở cổng     │
 └─────────────────────────────────────────────────┘
-Phụ: Cloudflare Turnstile (chống bot), Sentry (lỗi).
+Phụ: Cloudflare Turnstile (chống bot), PostHog (phân tích + lỗi, từ C6).
 ```
 
 **Nguyên tắc:**
@@ -264,7 +264,7 @@ Bản TS nhỏ (Gale–Shapley học sinh đề nghị + một CLB SELECTIVE + b
 | **Supabase Free** | Postgres, Auth, Storage, Realtime | 500 MB CSDL, 1 GB tệp, 50.000 MAU, ~200 kết nối Realtime, **tạm dừng sau 7 ngày không hoạt động**, không có PITR | Supabase connector (chỉ dự án TEST) |
 | **Brevo Free** | SMTP cho Auth + thông báo | 300 email/ngày | Brevo MCP |
 | **Cloudflare Turnstile** | Chống bot ở form đăng ký/đăng nhập | Free | Bảng điều khiển (Truong) |
-| **Sentry Developer** | Theo dõi lỗi | ~5.000 lỗi/tháng | — |
+| **PostHog Free** (C6, thay Sentry) | Phân tích trang + theo dõi lỗi (trình duyệt, máy chủ Next, hàm động cơ) | 1 triệu sự kiện/tháng, 100.000 lỗi/tháng, chỉ 1 dự án (tách test/prod bằng thuộc tính `environment`); chế độ không cookie, không hồ sơ người, không ghi phiên | Bảng điều khiển (Truong) |
 | Google Cloud Console | OAuth client cho đăng nhập Google | Free; cần màn đồng ý OAuth | Truong tạo |
 
 Không cần: máy chủ Python riêng, Redis, hàng đợi trả tiền.

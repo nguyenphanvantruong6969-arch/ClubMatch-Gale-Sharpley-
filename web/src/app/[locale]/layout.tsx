@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import PhanTich from "@/components/PhanTich";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { SITE_URL } from "@/i18n/config";
@@ -53,6 +54,7 @@ export default async function LocaleLayout({
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
+          <PhanTich />
         </NextIntlClientProvider>
       </body>
     </html>

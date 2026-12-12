@@ -15,6 +15,8 @@ import shutil
 import sys
 import tempfile
 import time
+import traceback
+import urllib.request
 from http.server import BaseHTTPRequestHandler
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +92,39 @@ def chay(dataset, seed, thu_muc_tam=None):
         shutil.rmtree(tam, ignore_errors=True)
 
 
+# C6: báo lỗi BẤT NGỜ của hàm (không phải lỗi nghiệp vụ {ok:false}) sang PostHog Error tracking. Chỉ thư viện chuẩn.
+# Chỉ gửi loại lỗi + khung ngăn xếp (tệp, hàm, dòng); KHÔNG gửi thông điệp lỗi hay biến cục bộ (có thể chứa dữ liệu học sinh).
+# Không cấu hình (thiếu khoá/máy chủ) hoặc gửi hỏng thì im lặng bỏ qua; không đổi kết quả của động cơ.
+def _khung(tb):
+    goc = os.path.abspath(os.path.join(AQUI, os.pardir))
+    ra = []
+    for f in traceback.extract_tb(tb)[-30:]:
+        ten = os.path.abspath(f.filename)
+        ra.append({"platform": "python", "filename": os.path.relpath(ten, goc) if ten.startswith(goc) else os.path.basename(ten),
+                   "function": f.name, "lineno": f.lineno, "in_app": ten.startswith(goc)})
+    return ra
+
+
+def bao_loi(loi, env=None, gui=None):
+    env = os.environ if env is None else env
+    khoa = env.get("NEXT_PUBLIC_POSTHOG_KEY") or ""
+    host = (env.get("NEXT_PUBLIC_POSTHOG_HOST") or "").rstrip("/")
+    if not (khoa.startswith("phc_") and 24 <= len(khoa) <= 68 and khoa[4:].isalnum() and host.startswith("https://")):
+        return False
+    su_kien = {"api_key": khoa, "event": "$exception", "distinct_id": "dong-co", "properties": {
+        "$process_person_profile": False, "$geoip_disable": True, "environment": env.get("VERCEL_ENV") or "development",
+        "nguon": "engine", "$exception_list": [{
+            "type": type(loi).__name__, "value": "", "mechanism": {"type": "generic", "handled": False},
+            "stacktrace": {"type": "raw", "frames": _khung(loi.__traceback__)}}]}}
+    try:
+        yc = urllib.request.Request(host + "/i/v0/e/", data=json.dumps(su_kien).encode("utf-8"),
+                                    headers={"Content-Type": "application/json"}, method="POST")
+        (gui or urllib.request.urlopen)(yc, timeout=3).close()
+        return True
+    except Exception:  # noqa: BLE001 - báo lỗi không bao giờ được che lỗi gốc
+        return False
+
+
 class handler(BaseHTTPRequestHandler):
     def _tra(self, ma, kq):
         than = json.dumps(kq, ensure_ascii=False).encode("utf-8")
@@ -107,7 +142,11 @@ class handler(BaseHTTPRequestHandler):
                 raise ValueError("body")
         except (ValueError, TypeError):
             return self._tra(400, _loi("tep_khong_hop_le", path="request"))
-        kq = chay(body.get("dataset"), body.get("seed", 42))
+        try:
+            kq = chay(body.get("dataset"), body.get("seed", 42))
+        except Exception as loi:
+            bao_loi(loi)
+            raise
         self._tra(200 if kq["ok"] else 400, kq)
 
     def do_GET(self):

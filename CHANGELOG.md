@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-12 — C6 (web): PostHog cho phân tích trang và theo dõi lỗi (trình duyệt, máy chủ Next, hàm động cơ), thay Sentry
+
+- Gói mới `posthog-js` 1.458.9, `posthog-node` 6.9.0. Chỉ bật khi đặt CẢ `NEXT_PUBLIC_POSTHOG_KEY` (khoá dự án `phc_…`, công khai chỉ-ghi) và `NEXT_PUBLIC_POSTHOG_HOST` (https); thiếu thì không tải gì, không gửi gì.
+- Trình duyệt (`web/src/lib/phan_tich/cau_hinh.ts`, `web/src/components/PhanTich.tsx` trong layout `[locale]`): học sinh là trẻ vị thành niên nên mặc định riêng tư tối đa: không cookie/localStorage (`cookieless_mode: "always"`), không hồ sơ người, không ghi phiên, không tự bắt cú nhấp, che chữ và thuộc tính phần tử, tắt khảo sát/cờ tính năng/heatmap. Chỉ gửi lượt xem trang (cả khi chuyển trang trong ứng dụng) và lỗi. `before_send` bỏ chuỗi truy vấn và `#…` khỏi mọi địa chỉ, bỏ referrer/UTM, xoá thông điệp lỗi (chỉ giữ loại lỗi + ngăn xếp). Thuộc tính `environment` (từ `NEXT_PUBLIC_VERCEL_ENV`) tách test với production vì gói miễn phí chỉ có một dự án. PostHog chỉ nạp sau khi trang hiện (import động).
+- Máy chủ Next (`web/src/instrumentation.ts`, `web/src/lib/phan_tich/loi_may_chu.ts` `server-only`): `onRequestError` gửi lỗi của trang, route handler, Server Action ngay lập tức (`captureExceptionImmediate`), không hồ sơ người, không IP/vị trí, bỏ thông điệp lỗi và chuỗi truy vấn, giữ tuyến, loại tuyến, digest. Gửi hỏng thì bỏ qua, không che lỗi gốc.
+- Hàm động cơ (`web/api/engine/run.py`): lỗi BẤT NGỜ (không phải lỗi nghiệp vụ `{ok:false}`) được báo bằng thư viện chuẩn (`urllib`, không thêm gói) rồi ném lại như cũ; chỉ loại lỗi + khung ngăn xếp (tệp, hàm, dòng), không thông điệp, không biến cục bộ. Logic động cơ không đổi (bất biến 1).
+- `KIEN_TRUC_WEB.md` §8 và phần dịch vụ phụ: PostHog thay Sentry. `.env.example` thêm hai biến và lời nhắc bật "Cookieless server hash mode" trong dự án PostHog.
+- Tests: `web/tests/phan_tich.test.ts` (7 ca), `auth/boundary.test.ts` (`posthog-node` chỉ ở máy chủ, `posthog-js` chỉ ở `PhanTich.tsx`), `tests/test_c6_bao_loi.py` (4 ca: không cấu hình thì không gửi; không lộ thông điệp; gửi hỏng không che lỗi; run.py chỉ dùng thư viện chuẩn).
+
 ## 2026-12-12 — C5 (web): trang tiến độ của admin hỏi định kỳ thay Realtime của Supabase
 
 - `web/src/lib/hoc_ky/hoi_dinh_ky.ts` (mới): làm mới mỗi 15 giây, CHỈ khi tab đang hiện và có mạng; tab ẩn hay mất mạng thì dừng hẳn, quay lại hay có mạng lại thì làm mới ngay một lần. `TienDoLive.tsx` dùng nó với `router.refresh()`; mỗi lần vẫn đọc qua RLS bằng token của admin, không giữ kết nối nào.
