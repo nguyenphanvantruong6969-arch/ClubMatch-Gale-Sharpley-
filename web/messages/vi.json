@@ -443,14 +443,15 @@
     },
     "edit": {
       "title": "Đổi điểm hoặc thứ tự nguyện vọng",
-      "hint": "Đổi xong, bản chạy thử bắt đầu lại từ đầu.",
+      "hint": "Đổi xong, bản chạy thử bắt đầu lại từ đầu. Ô điểm để trống (\"chưa thi\") nghĩa là bạn đó không có điểm ở câu lạc bộ ấy và xếp sau các bạn có điểm.",
       "lottery": "Số bốc thăm",
       "score": "Điểm thi tại {club}",
       "up": "Đưa {club} của {student} lên",
       "down": "Đưa {club} của {student} xuống",
       "moved": "{club} của {student}: vị trí {pos}/{total}",
       "restore": "Khôi phục tình huống mẫu",
-      "choiceN": "Nguyện vọng {n}"
+      "choiceN": "Nguyện vọng {n}",
+      "scoreEmpty": "chưa thi"
     }
   },
   "research": {
