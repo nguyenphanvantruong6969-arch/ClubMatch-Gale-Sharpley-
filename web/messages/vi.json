@@ -601,7 +601,9 @@
       "tvDaLuuLop": "Đã lưu lớp chủ nhiệm.",
       "daXepThu": "Đã xếp thử: {pt} phần trăm vào nguyện vọng 1, {chua} lượt chưa có chỗ.",
       "daChonLanXep": "Đã chọn lần xếp này để công bố.",
-      "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn bạn."
+      "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn bạn.",
+      "daGuiKhieuNai": "Đã gửi đơn. Nhà trường sẽ trả lời em trong ứng dụng.",
+      "daXuLyKhieuNai": "Đã cập nhật đơn."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -775,7 +777,10 @@
       "khong_phai_lan_moi_nhat": "Chỉ chọn được lần xếp mới nhất. Muốn dùng lại lần cũ, hãy xếp lại: cùng dữ liệu sẽ ra cùng kết quả.",
       "khong_co_hoc_sinh": "Trường chưa có học sinh đang học nào để xếp.",
       "dk_chot_seed_sai": "Số bốc thăm không hợp lệ.",
-      "phan_hoi_da_dong": "Đã hết thời gian trả lời phản hồi cho học kỳ này."
+      "phan_hoi_da_dong": "Đã hết thời gian trả lời phản hồi cho học kỳ này.",
+      "ngoai_han_khieu_nai": "Không trong thời gian báo sai dữ liệu (3 ngày đầu giai đoạn phúc khảo).",
+      "qua_nhieu_khieu_nai": "Mỗi học sinh gửi tối đa {toi_da} đơn cho một học kỳ.",
+      "khieu_nai_da_luu_tru": "Học kỳ đã lưu trữ, không đổi được đơn nữa."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -824,6 +829,40 @@
       "khongGioiHan": "Không giới hạn",
       "phanTram": "{n} ({pt} phần trăm)",
       "soDong": "{n} lượt học sinh x buổi"
+    },
+    "khieuNai": {
+      "tieuDe": "Báo sai dữ liệu",
+      "lede": "Mọi đơn báo sai dữ liệu của học sinh ở một chỗ. Đơn chưa xử lý ở trên cùng.",
+      "dangMo": "Học sinh còn gửi được đến {het}.",
+      "chuaMo": "Học sinh gửi được khi học kỳ chuyển sang giai đoạn phúc khảo, trong 3 ngày.",
+      "daDong": "Hết thời gian gửi đơn. Bạn vẫn trả lời được các đơn còn mở.",
+      "conMo": "{n} đơn chưa xong trên tổng {tong} đơn.",
+      "trong": "Chưa có đơn nào.",
+      "khongTen": "Học sinh chưa ghi tên",
+      "loai": {
+        "diem_sai": "Điểm thử thách bị ghi sai",
+        "huy_chuong_sai": "Huy chương hoặc thành tích bị ghi sai",
+        "phieu_sai": "Phiếu nguyện vọng bị ghi sai",
+        "khac": "Lỗi dữ liệu khác"
+      },
+      "trangThai": {
+        "cho": "Đang chờ",
+        "dang_xem": "Đang xem",
+        "chap_nhan": "Đã chấp nhận",
+        "tu_choi": "Không chấp nhận"
+      },
+      "traLoiDaGui": "Đã trả lời:",
+      "traLoiNhan": "Trả lời học sinh",
+      "traLoiGoiY": "Cần khi chấp nhận hoặc không chấp nhận, từ 5 ký tự. Học sinh nhận được thông báo.",
+      "nut": {
+        "chap_nhan": "Chấp nhận",
+        "tu_choi": "Không chấp nhận",
+        "dang_xem": "Đánh dấu đang xem"
+      },
+      "ghiChu": "Chấp nhận không tự đổi kết quả xếp. Hãy sửa dữ liệu (điểm, huy chương, phiếu) rồi báo học sinh nếu chỗ thay đổi.",
+      "veTrang": "Về trang phân bổ",
+      "lienKetMoTa": "Học sinh báo lỗi điểm, huy chương hoặc phiếu trong 3 ngày đầu giai đoạn phúc khảo.",
+      "moTrang": "Mở danh sách đơn"
     }
   },
   "auth": {
@@ -1430,9 +1469,12 @@
       "nhac_han_6h": "Còn dưới 6 giờ để nộp đăng ký câu lạc bộ cho {hocKy}.",
       "nhac_dang_ky": "Nhà trường nhắc bạn nộp đăng ký câu lạc bộ cho {hocKy}.",
       "ket_qua_cong_bo": "Kết quả câu lạc bộ cho {hocKy} đã được công bố.",
-      "khac": "Bạn có một thông báo mới."
+      "khac": "Bạn có một thông báo mới.",
+      "khieu_nai_moi": "Có đơn báo sai dữ liệu mới cho {hocKy}.",
+      "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}."
     },
-    "xemKetQua": "Xem kết quả"
+    "xemKetQua": "Xem kết quả",
+    "xemKhieuNai": "Xem đơn"
   },
   "ketQua": {
     "tieuDe": "Kết quả câu lạc bộ",
@@ -1508,6 +1550,35 @@
         "itNguoi": "Cần ít nhất {toi} người trả lời mới hiện số chi tiết, để không đoán ra từng em.",
         "dong": "{nhan}: {n} ({pt} phần trăm)"
       }
+    },
+    "khieuNai": {
+      "tieuDe": "Báo sai dữ liệu",
+      "moTa": "Nếu điểm, huy chương hoặc phiếu nguyện vọng của em bị ghi sai, hãy báo ở đây. Nhà trường đọc mọi đơn ở một chỗ và trả lời em trong ứng dụng.",
+      "han": "Em còn gửi được đến {het}, tối đa {con} đơn nữa.",
+      "loaiNhan": "Lỗi gì?",
+      "loai": {
+        "diem_sai": "Điểm thử thách bị ghi sai",
+        "huy_chuong_sai": "Huy chương hoặc thành tích bị ghi sai",
+        "phieu_sai": "Phiếu nguyện vọng bị ghi sai",
+        "khac": "Lỗi dữ liệu khác"
+      },
+      "buoiNhan": "Buổi nào?",
+      "moiBuoi": "Không riêng buổi nào",
+      "noiDungNhan": "Em thấy sai ở đâu?",
+      "noiDungGoiY": "Viết rõ con số đúng nếu em biết, ví dụ điểm em nhớ là bao nhiêu. Từ 10 đến 1000 ký tự.",
+      "gui": "Gửi",
+      "hetLuot": "Em đã gửi đủ {toi_da} đơn cho học kỳ này.",
+      "chuaMo": "Nhà trường chưa mở thời gian báo sai dữ liệu. Khi mở, em có 3 ngày để gửi.",
+      "daDong": "Thời gian báo sai dữ liệu cho học kỳ này đã hết.",
+      "cuaEm": "Đơn em đã gửi",
+      "traLoi": "Nhà trường trả lời:",
+      "trangThai": {
+        "cho": "Đang chờ",
+        "dang_xem": "Đang xem",
+        "chap_nhan": "Đã chấp nhận",
+        "tu_choi": "Không chấp nhận"
+      },
+      "ghiChu": "Đơn được chấp nhận nghĩa là nhà trường sửa dữ liệu rồi báo lại em nếu chỗ của em thay đổi. Đơn này chỉ dành cho lỗi dữ liệu, không dùng để đổi câu lạc bộ."
     }
   }
 }

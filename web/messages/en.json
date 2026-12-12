@@ -601,7 +601,9 @@
       "tvDaLuuLop": "Homeroom classes saved.",
       "daXepThu": "Trial run done: {pt} percent got their first choice, {chua} placements without a place.",
       "daChonLanXep": "This run is chosen for publishing.",
-      "daGuiPhanHoi": "Answer saved. Thank you."
+      "daGuiPhanHoi": "Answer saved. Thank you.",
+      "daGuiKhieuNai": "Report sent. Your school will reply in the app.",
+      "daXuLyKhieuNai": "Report updated."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -775,7 +777,10 @@
       "khong_phai_lan_moi_nhat": "Only the latest run can be chosen. To use an older one, run again: the same data gives the same result.",
       "khong_co_hoc_sinh": "The school has no active students to allocate.",
       "dk_chot_seed_sai": "The lottery seed is not valid.",
-      "phan_hoi_da_dong": "Feedback for this term is closed."
+      "phan_hoi_da_dong": "Feedback for this term is closed.",
+      "ngoai_han_khieu_nai": "Not within the time for data error reports (the first 3 days of the appeal phase).",
+      "qua_nhieu_khieu_nai": "Each student can send at most {toi_da} reports per term.",
+      "khieu_nai_da_luu_tru": "This term is archived, so reports can no longer be changed."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -824,6 +829,40 @@
       "khongGioiHan": "No limit",
       "phanTram": "{n} ({pt} percent)",
       "soDong": "{n} student-day placements"
+    },
+    "khieuNai": {
+      "tieuDe": "Data error reports",
+      "lede": "Every data error report from students in one place. Open reports come first.",
+      "dangMo": "Students can send reports until {het}.",
+      "chuaMo": "Students can send reports for 3 days once the term moves to the appeal phase.",
+      "daDong": "The time to send reports has ended. You can still reply to open reports.",
+      "conMo": "{n} open out of {tong} reports.",
+      "trong": "No reports yet.",
+      "khongTen": "Student has no name on file",
+      "loai": {
+        "diem_sai": "My challenge score is wrong",
+        "huy_chuong_sai": "My medal or award is wrong",
+        "phieu_sai": "My saved choices are wrong",
+        "khac": "Another data error"
+      },
+      "trangThai": {
+        "cho": "Waiting",
+        "dang_xem": "Being reviewed",
+        "chap_nhan": "Accepted",
+        "tu_choi": "Not accepted"
+      },
+      "traLoiDaGui": "Reply sent:",
+      "traLoiNhan": "Reply to the student",
+      "traLoiGoiY": "Needed to accept or decline, at least 5 characters. The student gets a notification.",
+      "nut": {
+        "chap_nhan": "Accept",
+        "tu_choi": "Decline",
+        "dang_xem": "Mark as being reviewed"
+      },
+      "ghiChu": "Accepting does not change the allocation by itself. Fix the data (score, medal, choices), then tell the student if their place changes.",
+      "veTrang": "Back to allocation",
+      "lienKetMoTa": "Students report score, medal or choice errors in the first 3 days of the appeal phase.",
+      "moTrang": "Open the reports"
     }
   },
   "auth": {
@@ -1430,9 +1469,12 @@
       "nhac_han_6h": "Less than 6 hours left to submit your club choices for {hocKy}.",
       "nhac_dang_ky": "Your school reminds you to submit your club choices for {hocKy}.",
       "ket_qua_cong_bo": "Club results for {hocKy} have been published.",
-      "khac": "You have a new notification."
+      "khac": "You have a new notification.",
+      "khieu_nai_moi": "A new data error report was sent for {hocKy}.",
+      "khieu_nai_tra_loi": "Your school replied to your data error report for {hocKy}."
     },
-    "xemKetQua": "See results"
+    "xemKetQua": "See results",
+    "xemKhieuNai": "See reports"
   },
   "ketQua": {
     "tieuDe": "Club results",
@@ -1508,6 +1550,35 @@
         "itNguoi": "At least {toi} answers are needed before details are shown, so no single student can be identified.",
         "dong": "{nhan}: {n} ({pt} percent)"
       }
+    },
+    "khieuNai": {
+      "tieuDe": "Report a data error",
+      "moTa": "If your score, medal or saved choices were recorded wrongly, report it here. Your school reads every report in one place and replies to you in the app.",
+      "han": "You can send reports until {het}, up to {con} more.",
+      "loaiNhan": "What is wrong?",
+      "loai": {
+        "diem_sai": "My challenge score is wrong",
+        "huy_chuong_sai": "My medal or award is wrong",
+        "phieu_sai": "My saved choices are wrong",
+        "khac": "Another data error"
+      },
+      "buoiNhan": "Which session?",
+      "moiBuoi": "Not one session in particular",
+      "noiDungNhan": "What did you notice?",
+      "noiDungGoiY": "Give the correct number if you know it, for example the score you remember. 10 to 1000 characters.",
+      "gui": "Send",
+      "hetLuot": "You have sent all {toi_da} reports for this term.",
+      "chuaMo": "Your school has not opened data error reports yet. Once open, you have 3 days to send one.",
+      "daDong": "The time to report data errors for this term has ended.",
+      "cuaEm": "Your reports",
+      "traLoi": "Your school replied:",
+      "trangThai": {
+        "cho": "Waiting",
+        "dang_xem": "Being reviewed",
+        "chap_nhan": "Accepted",
+        "tu_choi": "Not accepted"
+      },
+      "ghiChu": "Accepted means your school fixes the data and tells you if your place changes. These reports are for data errors only, not for changing clubs."
     }
   }
 }

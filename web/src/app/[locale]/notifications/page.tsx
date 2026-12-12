@@ -4,7 +4,7 @@ import TrangCan from "@/components/hoc_ky/TrangCan";
 import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
-import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 import { docThongBao, khoaNoiDung, thamSoNoiDung } from "@/lib/thong_bao/du_lieu";
 import { daDocAction } from "./actions";
@@ -67,8 +67,11 @@ export default async function Page({ params, searchParams }: {
                   {m.org_name ? <> · {m.org_name}</> : null}
                 </p>
                 <div className="notice-actions">
-                  {toi && k === "ket_qua_cong_bo" && <a href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className="btn btn-secondary btn-small">{t("xemKetQua")}</a>}
-                  {toi && k !== "ket_qua_cong_bo" && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
+                  {toi && (k === "ket_qua_cong_bo" || k === "khieu_nai_tra_loi") && <a href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className="btn btn-secondary btn-small">{t("xemKetQua")}</a>}
+                  {toi && k === "khieu_nai_moi" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
+                    <a href={hrefCong(locale, `/a/${m.org_slug}/hoc-ky/${m.payload.term_id}/khieu-nai`)} className="btn btn-secondary btn-small">{t("xemKhieuNai")}</a>
+                  )}
+                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
                   {!m.read_at && (
                     <form action={daDocAction}>
                       <input type="hidden" name="locale" value={locale} />

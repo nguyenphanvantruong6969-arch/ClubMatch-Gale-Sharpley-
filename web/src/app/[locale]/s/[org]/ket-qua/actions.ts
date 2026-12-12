@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
+import { LOAI_KHIEU_NAI, noiDungHopLe } from "@/lib/phan_bo/khieu_nai";
 import { CAU_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 
@@ -22,4 +23,23 @@ export async function guiPhanHoiAction(f: FormData) {
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc("gui_phan_hoi", { p_term: term, p_cau: cau, p_gia_tri: giaTri });
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daGuiPhanHoi" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** C4: gửi một khiếu nại về dữ liệu. Hàm SQL `gui_khieu_nai` kiểm hạn 3 ngày, tối đa 3 đơn, em có kết quả, không chỉ đọc. */
+export async function guiKhieuNaiAction(f: FormData) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const term = chuoi(f, "term");
+  const buoi = chuoi(f, "buoi");
+  const loai = chuoi(f, "loai");
+  const noiDung = chuoi(f, "noi_dung");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/s/${org}/ket-qua`);
+  if (!UUID.test(term) || (buoi !== "" && !UUID.test(buoi)) || !(LOAI_KHIEU_NAI as readonly string[]).includes(loai) || !noiDungHopLe(noiDung)) {
+    redirect(urlVoiFlash(goc, { loi: { code: "du_lieu_sai", params: {} } }));
+  }
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await p.rest.rpc("gui_khieu_nai", { p_term: term, p_day: buoi || null, p_loai: loai, p_noi_dung: noiDung });
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daGuiKhieuNai" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

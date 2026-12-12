@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import KhieuNai from "@/components/ket_qua/KhieuNai";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -9,6 +10,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
+import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
 import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
 import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
@@ -60,7 +62,10 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const traLoi = moPhanHoi ? await docTraLoi(p.rest, d.hocKy.id) : null;
+  const [traLoi, kn] = await Promise.all([
+    moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
+    docKhieuNaiCuaToi(p.rest, d.hocKy.id),
+  ]);
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
   const boc = d.dong.find((x) => x.lottery_no !== null)?.lottery_no ?? null;
   return (
@@ -120,6 +125,9 @@ export default async function Page({ params, searchParams }: {
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
       </section>
+      {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
+        <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
+      )}
       {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
       <p>{ve}</p>
     </div>
