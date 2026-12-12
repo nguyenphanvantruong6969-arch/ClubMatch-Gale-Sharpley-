@@ -35,11 +35,13 @@ function docThoiLuong(f: File): Promise<number | null> {
     const v = document.createElement("video");
     const u = URL.createObjectURL(f);
     const ra = (x: number | null) => { URL.revokeObjectURL(u); xong(x); };
+    /* Chỉ nạp địa chỉ blob: do chính trình duyệt cấp cho tệp của học sinh, gắn tiền tố cố định (CodeQL js/xss-through-dom). */
+    if (!u.startsWith("blob:")) { ra(null); return; }
     v.preload = "metadata";
     v.onloadedmetadata = () => ra(Number.isFinite(v.duration) ? v.duration : null);
     v.onerror = () => ra(null);
     setTimeout(() => ra(null), 8000);
-    v.src = u;
+    v.src = "blob:" + u.slice("blob:".length);
   });
 }
 

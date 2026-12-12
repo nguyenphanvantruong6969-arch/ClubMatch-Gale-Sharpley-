@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-12 — W4 (web): kiểm tra địa chỉ blob: trước khi đọc thời lượng video
+
+- `web/src/components/lam_bai/LamBai.tsx` (`docThoiLuong`): chỉ gán `src` khi địa chỉ do `URL.createObjectURL` trả về bắt đầu bằng `blob:`, và gắn tiền tố cố định. Cảnh báo CodeQL js/xss-through-dom trên PR #52 (thẻ video tách rời, chỉ đọc thời lượng tệp của chính học sinh). Không đổi hành vi.
+
 ## 2026-12-10 — W4-L4 FIX 3 (web): nhập CSV trên MEDIA chỉ cho quản trị trường, không mở khoá danh tính sớm
 
 - Migration `20261212110000_w4_l4_fix_csv_media.sql`: `nhap_diem_csv` trên thử thách MEDIA từ chối người không phải quản trị trường (mã `khong_du_quyen`, có chữ vi/en) và kiểm CLB/quyền TRƯỚC khi tra mã học sinh nên không còn dò được mã nào tồn tại; `w4_cham_xong` chỉ tính điểm do người chấm hoặc chấm tự động, bỏ điểm `import`.
