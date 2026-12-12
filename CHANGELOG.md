@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — C0 (web): thử nền Neon cho phương án C (không đổi migration, không đụng kiosk)
+
+- Mục/tệp: `scripts/neon/chuyen_doi.py` (đổi SQL Supabase sang Neon: `auth.uid()` thành `app.uid()`, `auth.users` thành `neon_auth."user"`, vai `anon` thành `anonymous`), `web/neon/tests/stub_neon.sql` (giả lập Neon, chỉ cho test), `web/neon/00_nen_neon.sql` (nền của ứng dụng trên Neon: `app.uid()`, `service_role`), `tests/test_w2_rls.py` (biến `W2_DB_KIEU=neon`), `tests/test_w4_l3.py` (30 ca kho tệp bỏ qua ở kiểu Neon, thêm 1 ca đóng cửa), `.github/workflows/web.yml` (bước Neon trong job `rls`), `docs/ke_hoach/web/C0_KET_QUA_THU_NEON.md`.
+- Kết quả: kiểu Neon 996 ca đạt, 30 bỏ qua (kho tệp, mục C4); kiểu Supabase vẫn 1025 đạt. Kết luận: đi tiếp C1, còn 4 điều kiểm trên Neon thật.
+- Tests: `tests/test_c0_neon.py` (4 ca), `tests/test_w4_l3.py::test_neon_khong_co_kho_thi_tu_choi_moi_tep`.
+
 ## 2026-12-10 — W4-L4 FIX 3 (web): nhập CSV trên MEDIA chỉ cho quản trị trường, không mở khoá danh tính sớm
 
 - Migration `20261212110000_w4_l4_fix_csv_media.sql`: `nhap_diem_csv` trên thử thách MEDIA từ chối người không phải quản trị trường (mã `khong_du_quyen`, có chữ vi/en) và kiểm CLB/quyền TRƯỚC khi tra mã học sinh nên không còn dò được mã nào tồn tại; `w4_cham_xong` chỉ tính điểm do người chấm hoặc chấm tự động, bỏ điểm `import`.

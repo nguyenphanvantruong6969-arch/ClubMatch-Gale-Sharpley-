@@ -7,6 +7,9 @@ Nguon Postgres, theo thu tu:
   1. W2_PG_HOST (CI: service postgres:16; doc PGUSER/PGPASSWORD/PGPORT nhu libpq) -> tao CSDL tam rieng.
   2. Tu dung cum Postgres tam bang initdb (neu la root thi chay bang nguoi dung `postgres`).
   3. Khong co ca hai -> bo qua (skip), de tests.yml khong do.
+
+C0 (thu Neon): W2_DB_KIEU=neon chay CUNG ma tran tren nen kieu Neon: web/neon/tests/stub_neon.sql +
+web/neon/00_nen_neon.sql, va moi doan SQL (migration lan SQL cua test) di qua scripts/neon/chuyen_doi.py.
 """
 
 import glob
@@ -18,10 +21,20 @@ import uuid
 
 import pytest
 
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "neon"))
+import chuyen_doi  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUPA = os.path.join(ROOT, "web", "supabase")
 MIGRATIONS = sorted(glob.glob(os.path.join(SUPA, "migrations", "*.sql")))
 STUB = os.path.join(SUPA, "tests", "stub_supabase.sql")
+KIEU = os.environ.get("W2_DB_KIEU", "supabase")
+if KIEU not in ("supabase", "neon"):
+    raise ValueError("W2_DB_KIEU phai la supabase hoac neon, khong phai %r" % KIEU)
+NEN = [STUB] if KIEU == "supabase" else [os.path.join(ROOT, "web", "neon", "tests", "stub_neon.sql"),
+                                         os.path.join(ROOT, "web", "neon", "00_nen_neon.sql")]
 PG_BIN_CANDIDATES = sorted(glob.glob("/usr/lib/postgresql/*/bin"), reverse=True)
 
 # ------------------------------------------------------------------ ten doc duoc -> uuid
@@ -80,6 +93,8 @@ class Pg:
         self.env, self.db = env, db
 
     def psql(self, script, ok_rc=(0,)):
+        if KIEU == "neon":
+            script = chuyen_doi.sang_neon(script)
         r = subprocess.run(
             ["psql", "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1", "-d", self.db, "-f", "-"],
             input=script, capture_output=True, text=True, env=self.env,
@@ -165,7 +180,7 @@ def pg():
         if r.returncode != 0:
             pytest.skip("khong tao duoc CSDL tam: " + r.stderr[-200:])
         p = Pg(env, db)
-        for f in [STUB] + MIGRATIONS:
+        for f in NEN + MIGRATIONS:
             rc, _, err = p.psql(open(f, encoding="utf-8").read())
             assert rc == 0, "%s: %s" % (os.path.basename(f), err)
         rc, _, err = p.psql(_fixture_sql())

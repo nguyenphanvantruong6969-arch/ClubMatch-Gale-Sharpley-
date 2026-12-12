@@ -7,7 +7,7 @@ Dung lai ha tang va fixture cua test_w4_rls.py (mot CSDL tam rieng cho moi tep t
 """
 
 import pytest
-from test_w2_rls import ORG1, U, pg  # noqa: F401
+from test_w2_rls import KIEU, ORG1, U, pg  # noqa: F401
 from test_w3_rls import G, du_lieu_w3  # noqa: F401
 from test_w4_rls import W, _sub, beh, code, js, start, du_lieu_w4  # noqa: F401
 
@@ -31,6 +31,9 @@ def du_lieu_l3(pg, du_lieu_w4):  # noqa: F811
     rc, _, err = pg.psql(FIX % d)
     assert rc == 0, err
 
+
+# C0: Neon khong co kho tep (schema storage); muc C4 chuyen tep sang Vercel Blob va viet lai cac test nay.
+CAN_KHO = pytest.mark.skipif(KIEU == "neon", reason="C0: Neon khong co kho tep; muc C4 chuyen sang Vercel Blob")
 
 START_M = "select (public.bat_dau_thu_thach('%(CHM)s')->'data'->>'attempt_id') as aid \\gset\n"
 
@@ -150,6 +153,7 @@ def test_authenticated_goi_duoc_bao_co_nhung_khong_media_kiem_tra(pg):  # noqa: 
 
 
 # ------------------------------------------------------------------ MEDIA qua luu_cau
+@CAN_KHO
 def test_media_hop_le_duoc_luu_va_chuan_hoa(pg):  # noqa: F811
     sql = START_M + obj(NAME) + luu(resp(extra=', "bay": 1') ) + "select response::text from public.answer where attempt_id = :'aid';\n"
     rc, out, err = beh(pg, "s1", sql)
@@ -160,6 +164,7 @@ def test_media_hop_le_duoc_luu_va_chuan_hoa(pg):  # noqa: F811
     assert r["size_bytes"] == 1000000 and r["duration_s"] == 12.5
 
 
+@CAN_KHO
 def test_media_anh_khong_can_thoi_luong(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", START_M + obj("(:'aid' || '/%s/a.jpg')" % QM, mime="image/jpeg") +
                        luu("('{\"path\": \"' || :'aid' || '/%s/a.jpg\", \"media\": \"photo\"}')" % QM))
@@ -178,6 +183,7 @@ def test_media_anh_khong_can_thoi_luong(pg):  # noqa: F811
     ("khong phai doi tuong", "('\"x\"')", "media_khong_hop_le"),
     ("duong dan khong phai chuoi", "('{\"path\": 5, \"media\": \"video\", \"duration_s\": 5}')", "media_khong_hop_le"),
 ])
+@CAN_KHO
 def test_media_sai_bi_tu_choi_va_khong_ghi(pg, ten, sql_resp, ma):  # noqa: F811
     sql = START_M + obj(NAME) + luu(sql_resp or "('{\"path\": \"' || :'aid' || '/%s/khac.mp4\", \"media\": \"video\", \"duration_s\": 5}')" % QM) \
         + "select count(*) from public.answer where attempt_id = :'aid';\n"
@@ -187,6 +193,7 @@ def test_media_sai_bi_tu_choi_va_khong_ghi(pg, ten, sql_resp, ma):  # noqa: F811
     assert out[-1] == "0"
 
 
+@CAN_KHO
 def test_media_dung_30_giay_nhan(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", START_M + obj(NAME) + luu(resp(dur=30)))
     assert js(out[-1])["ok"] is True
@@ -200,6 +207,7 @@ def test_media_dung_30_giay_nhan(pg):  # noqa: F811
     (1000, "video/mp4", "photo", "media_khong_hop_le"),           # khai anh nhung tep la video
     (1000, "text/html", "photo", "media_khong_hop_le"),
 ])
+@CAN_KHO
 def test_media_dung_luong_va_mime(pg, size, mime, media_, ma):  # noqa: F811
     r = resp(media=media_, dur=5 if media_ == "video" else None)
     rc, out, err = beh(pg, "s1", START_M + obj(NAME, size=size, mime=mime) + luu(r))
@@ -207,6 +215,7 @@ def test_media_dung_luong_va_mime(pg, size, mime, media_, ma):  # noqa: F811
     assert (code(j) if ma else j["ok"]) == (ma or True)
 
 
+@CAN_KHO
 def test_media_chi_cho_cau_upload_va_khong_nop_cho_quiz(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", start() + obj("(:'aid' || '/00000000-0000-0000-0000-000000000009/a.mp4')") +
                        "select (public.lay_de_thi(:'aid')->'data'->>'current_question_id') as q1 \\gset\n"
@@ -214,9 +223,18 @@ def test_media_chi_cho_cau_upload_va_khong_nop_cho_quiz(pg):  # noqa: F811
     assert code(js(out[-1])) == "dap_an_khong_hop_le"
 
 
+@CAN_KHO
 def test_media_khong_co_kho_thi_dong_cua(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", START_M + obj(NAME) + "alter table storage.objects rename to objects_tam;\n" + luu(resp()) +
                        "alter table storage.objects_tam rename to objects;\n")
+    assert rc == 0, err
+    assert code(js(out[-1])) == "media_khong_hop_le"
+
+
+@pytest.mark.skipif(KIEU != "neon", reason="chi chay o kieu Neon")
+def test_neon_khong_co_kho_thi_tu_choi_moi_tep(pg):  # noqa: F811
+    """C0: tren Neon chua co kho tep, nop bai MEDIA bi tu choi (dong cua), khong ghi gi."""
+    rc, out, err = beh(pg, "s1", START_M + luu(resp()))
     assert rc == 0, err
     assert code(js(out[-1])) == "media_khong_hop_le"
 
@@ -234,6 +252,7 @@ def objects_as(pg, actor, body, nguoi_lam="s1"):  # noqa: F811
 INS = "insert into storage.objects (bucket_id, name, metadata) values ('%s', %s, '{}');\n"
 
 
+@CAN_KHO
 def test_chi_chu_bai_tai_len_dung_duong_dan(pg):  # noqa: F811
     rc, out, err = objects_as(pg, "s1", INS % (BUCKET, NAME))
     assert rc == 0, err
@@ -254,6 +273,7 @@ def test_chi_chu_bai_tai_len_dung_duong_dan(pg):  # noqa: F811
     "(:'aid' || '/%s/' || repeat('a', 101))" % QM,                    # ten qua dai
     "('x/' || :'aid' || '/%s/clip.mp4')" % QM,                        # tien to la
 ])
+@CAN_KHO
 def test_duong_dan_sai_bi_chan(pg, ten):  # noqa: F811
     rc, out, err = objects_as(pg, "s1", INS % (BUCKET, ten))
     assert rc != 0 and "row-level security" in err
@@ -291,6 +311,7 @@ def count_objs(pg, actor, extra_setup=""):  # noqa: F811
     return int(out.splitlines()[-1])
 
 
+@CAN_KHO
 def test_doc_tep_chu_bai_nguoi_cham_va_admin(pg):  # noqa: F811
     cham = "insert into public.grader_assignment (attempt_id, slot, grader_user_id) values (:'aid', 1, '%(c1)s');\n"
     assert count_objs(pg, "s1") == 1
@@ -315,6 +336,7 @@ def test_khong_sua_khong_xoa_tep(pg):  # noqa: F811
         assert rc != 0 or out.splitlines()[-1] == "N=0", dml
 
 
+@CAN_KHO
 def test_kho_rieng_tu_gioi_han_va_mime(pg):  # noqa: F811
     rc, out, err = pg.psql("select public, file_size_limit, array_to_string(allowed_mime_types, ',') from storage.buckets where id = 'challenge-media';")
     assert rc == 0, err
