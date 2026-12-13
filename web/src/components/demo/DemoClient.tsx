@@ -275,6 +275,7 @@ export default function DemoClient() {
                             max={10}
                             step={0.5}
                             value={p.score ?? ""}
+                            placeholder={t("edit.scoreEmpty")}
                             onChange={(e) => setScore(s.id, p.club, e.target.value)}
                             aria-label={t("edit.score", { club })}
                           />

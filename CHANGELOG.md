@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — UI9 (web): ô điểm trống trong bản chạy thử nói rõ nghĩa là "chưa thi"
+
+- `web/src/components/demo/DemoClient.tsx`: trong bảng "Đổi điểm hoặc thứ tự nguyện vọng", ô điểm của một số bạn để trống mà không giải thích, trông như bị lỗi. Nay ô trống hiện chữ mờ "chưa thi" / "no test", và dòng gợi ý giải thích bạn không có điểm thì xếp sau các bạn có điểm (đúng quy tắc của phần mềm). Không đổi dữ liệu mẫu hay cách xếp.
+- Lời mới `demo.edit.scoreEmpty`; `demo.edit.hint` thêm một câu (vi/en). Ô điểm rộng 6rem cho vừa chữ.
+- Tests: `web/tests/demo_o_diem.test.ts`.
+
 ## 2026-12-12 — UI8 (web): hỏi lại trước khi xóa một buổi
 
 - `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: nút "Xóa" của buổi trước đây xóa ngay, và xóa buổi kéo theo mọi câu lạc bộ của buổi đó cùng phân công giáo viên (khóa ngoại on delete cascade). Nay bấm "Xóa" chỉ mở câu hỏi nêu tên buổi và số câu lạc bộ sẽ mất, với hai nút "Xóa hẳn" và "Hủy". Hành động máy chủ `xoaBuoi` không đổi.

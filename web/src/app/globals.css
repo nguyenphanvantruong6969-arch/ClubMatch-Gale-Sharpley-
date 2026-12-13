@@ -326,7 +326,8 @@
   .demo-prefs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
   .demo-prefs li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto auto auto; gap: var(--s-xs); align-items: center; }
   .demo-pref-n { color: var(--action); font-weight: 600; font-size: var(--fs-figure); }
-  .demo-score input { width: 5rem; }
+  .demo-score input { width: 6rem; }
+  .demo-score input::placeholder { color: var(--text-2); opacity: 1; font-size: var(--fs-label); }
   .icon-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); cursor: pointer; }
   .icon-btn:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 

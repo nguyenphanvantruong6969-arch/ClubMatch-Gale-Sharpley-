@@ -443,14 +443,15 @@
     },
     "edit": {
       "title": "Change scores or choice order",
-      "hint": "After a change the demo starts over.",
+      "hint": "After a change the demo starts over. An empty score box (\"no test\") means that student has no score at that club and comes after students who have one.",
       "lottery": "Lottery number",
       "score": "Test score at {club}",
       "up": "Move {club} up for {student}",
       "down": "Move {club} down for {student}",
       "moved": "{club} for {student}: position {pos} of {total}",
       "restore": "Restore the sample scenario",
-      "choiceN": "Choice {n}"
+      "choiceN": "Choice {n}",
+      "scoreEmpty": "no test"
     }
   },
   "research": {
