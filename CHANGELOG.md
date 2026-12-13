@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — F2/A2 (web): trang chủ quản trị có "Việc tiếp theo" và lối vào nhật ký
+
+- `web/src/app/[locale]/a/[org]/page.tsx`: thêm mục "Việc tiếp theo" cho học kỳ đang chạy (mới nhất, chưa lưu trữ): giai đoạn hiện tại, số học sinh đã nộp phiếu (từ OPEN), còn mấy điều kiện trước bước kế (gọi đúng hàm SQL `kiem_tra_chuyen` như trang học kỳ, không chép logic), mỗi dòng dẫn tới trang học kỳ hoặc trang tiến độ. Thêm mục "Nhật ký thao tác" dẫn tới `/a/[org]/nhat-ky` (F5, PR #74). Danh sách học kỳ và mục tài khoản giữ nguyên (UI2).
+- Mới: `web/src/lib/trang_chu_admin/viec_tiep.ts` (hàm thuần `chonHocKyHienTai`, `congTienDo`, `coTienDo`, `viecTiepTheo`); lời mới `trangChuAdmin.*` (vi/en).
+- Chỉ đọc: không form, không server action, không nút chuyển giai đoạn. Không đổi migration, `lib/auth`, `lib/db`, Python.
+- Tests: `web/tests/trang_chu_admin.test.ts`.
 ## 2026-12-12 — F5/D4 (web): trang nhật ký thao tác cho quản trị trường (chỉ đọc)
 
 - Mới: `/a/[org]/nhat-ky` hiện các dòng `audit_log` của trường, mới nhất trước, 50 dòng một trang (trang trước/sau), lọc theo hành động và khoảng ngày (giờ Việt Nam, ngày cuối tính cả ngày). Mỗi dòng nêu hành động, đối tượng, giờ, mã người làm (tám ký tự đầu) và các cột đổi dưới dạng so sánh trước/sau (thêm, xóa, đổi). Hành động hay đối tượng chưa có nhãn hiện nguyên mã.
