@@ -854,6 +854,24 @@
       "lede": "Approve new schools and watch the quotas."
     }
   },
+  "trangChuAdmin": {
+    "tieuDe": "Next steps",
+    "hocKyHienTai": "Current term: {ten}",
+    "daNop": "Forms submitted: {nop} of {tong} students",
+    "viec": {
+      "thieuDieuKien": "{n, plural, one {# condition} other {# conditions}} left before moving to {giaiDoan}. Open the term to see them.",
+      "chuyenDuoc": "Ready to move to {giaiDoan}. Open the term to move it.",
+      "chuaKiemDuoc": "Could not check the conditions for {giaiDoan}. Open the term to see them.",
+      "conChuaNop": "{n} of {tong} students have not submitted. See progress by class.",
+      "daNopHet": "{tong, plural, one {The only student has} other {All # students have}} submitted.",
+      "hetBuoc": "This term has been through every phase."
+    },
+    "nhatKy": {
+      "tieuDe": "Activity log",
+      "moTa": "Who changed what in your school's data, newest first. Read only.",
+      "mo": "Open the log"
+    }
+  },
   "congTab": {
     "label": "Sections",
     "hs": {
