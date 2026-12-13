@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-12 — F1/A1 (web): trang học sinh có danh sách "Việc cần làm" ở đầu trang
+
+- Mới: ở đầu `/s/[org]` (khi học kỳ OPEN) hiện một danh sách gồm trạng thái phiếu đăng ký (chưa bắt đầu / đang làm dở / đã nộp, có nút tới phiếu), từng thử thách em phải làm kèm giờ mở, giờ đóng và trạng thái (chưa mở, chưa làm, đang làm dở, đã nộp, quá hạn), và đếm ngược tới giờ đóng cổng. Các giai đoạn khác OPEN giữ nguyên thông điệp cũ.
+- Chỉ đọc: dùng đúng `docTrangDangKy` và `docDanhSachHs` mà hai trang học sinh đã gọi, bằng phiên của chính học sinh. Không đụng `lib/auth`, `lib/db`, migration, `web/api`, mã Python, phiếu đăng ký và dữ liệu gửi đi.
+- Tệp: `web/src/lib/viec_can_lam/tong_hop.ts` (logic thuần), `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/app/[locale]/s/[org]/page.tsx` (gắn danh sách, bọc phiếu trong `#dang-ky`), `web/messages/vi.json` và `en.json` (namespace `viecCanLam`).
+- Tests: `web/tests/viec_can_lam.test.ts` (36 ca: mọi tổ hợp phiếu × trạng thái thử thách, đếm ngược, giờ Việt Nam, giao diện vi/en có/không có nút).
+
+
 ## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `CLAUDE.md`: thêm mục Autonomy (chọn mặc định an toàn rồi làm tiếp; chỉ hỏi về tài khoản, khoá bí mật, tiền, thao tác phá CSDL Neon chính, force-push, đổi bất biến; gom câu hỏi một lần), Done (5 bước tới PR + CI xanh), CI (chờ sự kiện PR, không poll; tối đa 3 vòng sửa), lệnh kiểm cho `web/`. Luật 6: việc vướng thì bỏ qua + ghi «Needs Truong», không dừng cả việc; gói web/dev và migration web không còn là việc vướng. Luật 7: cho subagent đọc, và làm checker chỉ cho việc cỡ M/L (Truong chọn 12/12; cỡ S tự soát). Quy trình nhiều phiên: phiên tự mở phiên kế/phiên soát, không nhờ Truong dán prompt.
