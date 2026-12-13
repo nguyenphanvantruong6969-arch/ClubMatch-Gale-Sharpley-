@@ -86,7 +86,7 @@ def test_khong_tra_loi_hai_lan(pg):  # noqa: F811
 def test_het_han_sau_48_gio(pg):  # noqa: F811
     pre = (_san(pg) + "do $x$ begin perform set_config('request.jwt.claim.sub', '%s', true); "
            "perform public.tra_cho('%s', '%s'); end $x$; " % (U["s1"], TD, DD) +
-           "update public.seat_offer set het_luc = now() - interval '1 second'; ")
+           "set local session_replication_role = replica; update public.seat_offer set het_luc = now() - interval '1 second'; set local session_replication_role = origin; ")
     out = _chay(pg, "s2", pre, "select public.tra_loi_loi_moi(%s, true)::text; reset role; " % LOI_MOI + TRANG + _cho_cua("s2"))
     kq = _j(out[0])
     assert _ma(kq) == "loi_moi_da_dong" and kq["errors"][0]["params"]["trang_thai"] == "het_han"
@@ -96,7 +96,7 @@ def test_het_han_sau_48_gio(pg):  # noqa: F811
 def test_quet_cron_chi_service_role(pg):  # noqa: F811
     pre = (_san(pg) + "do $x$ begin perform set_config('request.jwt.claim.sub', '%s', true); "
            "perform public.tra_cho('%s', '%s'); end $x$; " % (U["s1"], TD, DD) +
-           "update public.seat_offer set het_luc = now() - interval '1 second'; ")
+           "set local session_replication_role = replica; update public.seat_offer set het_luc = now() - interval '1 second'; set local session_replication_role = origin; ")
     out = _chay(pg, "a1", pre, "reset role; set local role service_role; select public.quet_loi_moi()::text; reset role; " + TRANG)
     assert _j(out[0])["data"]["clb_het_han"] == 1 and out[1] == "het_han"
     rc, _, err = _as(pg, "a1", pre, "select public.quet_loi_moi();")
