@@ -1137,6 +1137,24 @@
       "lede": "Duyệt trường mới và theo dõi hạn mức."
     }
   },
+  "trangChuAdmin": {
+    "tieuDe": "Việc tiếp theo",
+    "hocKyHienTai": "Học kỳ đang chạy: {ten}",
+    "daNop": "Đã nộp phiếu: {nop} trên {tong} học sinh",
+    "viec": {
+      "thieuDieuKien": "Còn {n} điều kiện trước khi chuyển sang {giaiDoan}. Mở học kỳ để xem.",
+      "chuyenDuoc": "Đủ điều kiện chuyển sang {giaiDoan}. Mở học kỳ để chuyển.",
+      "chuaKiemDuoc": "Chưa kiểm được điều kiện chuyển sang {giaiDoan}. Mở học kỳ để xem.",
+      "conChuaNop": "Còn {n} trên {tong} học sinh chưa nộp phiếu. Xem tiến độ theo lớp.",
+      "daNopHet": "Cả {tong} học sinh đã nộp phiếu.",
+      "hetBuoc": "Học kỳ này đã qua mọi giai đoạn."
+    },
+    "nhatKy": {
+      "tieuDe": "Nhật ký thao tác",
+      "moTa": "Ai đã đổi gì trong dữ liệu của trường, mới nhất trước. Chỉ xem.",
+      "mo": "Mở nhật ký"
+    }
+  },
   "congTab": {
     "label": "Các mục",
     "hs": {
@@ -1177,6 +1195,23 @@
       "nhan": "{n} người đã chọn, có {cho} chỗ",
       "dong": "Đông",
       "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
+    },
+    "chiTiet": {
+      "mo": "Chi tiết",
+      "moNhan": "Xem chi tiết câu lạc bộ {ten}",
+      "khongMoTa": "Câu lạc bộ chưa có mô tả.",
+      "sucChua": "Sức chứa phòng",
+      "soCho": "{n} chỗ",
+      "khongRo": "Chưa ghi",
+      "thuThach": "Thử thách",
+      "khungGio": "Từ {mo} đến {dong}",
+      "sauKhiChon": "Giờ thử thách hiện sau khi em chọn câu lạc bộ này.",
+      "dong": "Đóng"
+    },
+    "goiY": {
+      "thatLong": "Xếp các câu lạc bộ em đã chọn đúng theo thứ tự em thích thật. Thứ tự chỉ ảnh hưởng tới cách câu lạc bộ xét em qua huy chương: nếu em để huy chương mặc định, câu lạc bộ đứng đầu nhận huy chương cao nhất. Muốn được một câu lạc bộ xét cao hơn, hãy tự đặt lại huy chương thay vì đổi thứ tự, để không mất câu lạc bộ em thích hơn.",
+      "xemCach": "Xem cách xếp câu lạc bộ",
+      "duPhong": "{n, plural, other {Ở buổi {buoi}, mọi câu lạc bộ em chọn đang có nhiều người chọn hơn số chỗ. Em có thể thêm một câu lạc bộ Tự do ở cuối danh sách để chắc chắn có chỗ mình chọn.}}"
     },
     "xep": {
       "tieuDe": "Xếp thứ tự",

@@ -127,6 +127,29 @@
 - Văn bản pháp lý đều đánh dấu BẢN NHÁP, chờ cố vấn pháp lý; phiên bản `2026-12-draft`.
 - Tests: `tests/test_a5_dong_y.py` (admin ký; 6 vai khác bị chặn; admin trường khác bị chặn; dữ liệu sai; không tự thêm `school_data`; tos/privacy vẫn tự thêm được; lỗi PRECHECK → OPEN có rồi mất sau khi ký; admin không sửa thẳng cột). `tests/test_w3_rls.py`: hai ca PRECHECK → OPEN đặt trường đã ký. `web/tests/dong_y.test.ts` (8), `web/tests/giai_doan.test.ts` (+2). CI chạy `test_a5_dong_y.py` trong ma trận RLS.
 - Tests (máy tính, không đổi khẳng định): `test_giao_dien_tom_tat_ket_qua.py::test_nhieu_thu_hang_thi_cung_dung_ti_le_va_cong_du_vong` cuộn vành vào khung nhìn trước khi rê chuột và tính lại toạ độ điểm giữa cung tới khi chú thích hiện (tối đa 2 giây). Thêm tệp test làm đổi cách chia mảnh CI, khiến bài này chạy sau bài khác và vành nằm ngoài khung nhìn.
+## 2026-12-12 — F6/D3 (web, nửa đầu): ứng dụng cài được lên điện thoại (không có chế độ ngoại tuyến)
+
+- Mới: `web/src/app/manifest.ts` (tên, tên ngắn, `start_url` là trang chủ công khai, `display: standalone`, màu nền và màu giao diện `#f9f5f0` lấy từ `--c-paper` trong `tokens.css`, trùng `viewport.themeColor`); biểu tượng PNG 192 và 512 (loại any) và 512 maskable sinh từ `web/public/logo.svg`; `web/src/app/apple-icon.png` 180 px nền đặc cho "Thêm vào màn hình chính" trên iOS Safari. Next tự thêm `<link rel="manifest">` và `<link rel="apple-touch-icon">` vào đầu trang.
+- Không làm: không service worker, không lưu trang để dùng khi mất mạng (đúng yêu cầu "no offline"). Không đụng trang đăng nhập, `lib/auth`, `lib/db`, migration, `web/api`, mã Python, `package.json`.
+- Kiểm trên bản build chạy cục bộ: `Page.getInstallabilityErrors` của Chrome trả danh sách rỗng, manifest không lỗi. Chưa kiểm trên bản xem trước trên Vercel.
+- Tests: `web/tests/ung_dung_cai_dat.test.ts` (trường manifest, màu trùng tokens và layout, tệp PNG có thật và đúng kích thước khai báo, không có tệp hay lời gọi đăng ký service worker).
+## 2026-12-13 — F4/A4 (web): gợi ý khi đăng ký (chỉ là lời khuyên)
+
+- Bước xếp hạng (khi đã chọn từ 2 CLB): một dòng khuyên xếp đúng thứ tự em thích thật, kèm liên kết tới trang "Cách hoạt động". Lời `dangKy.goiY.thatLong` là BẢN NHÁP, chờ Truong duyệt.
+- Bước xem lại: nếu ở một buổi mọi CLB em chọn đều đang có nhiều người chọn hơn số chỗ, không có CLB Tự do nào, và buổi đó có CLB Tự do để chọn, hiện một lời nhắc thêm CLB Tự do ở cuối danh sách. Không chặn nộp, không đổi nguyện vọng, huy chương hay dữ liệu gửi đi.
+- `web/src/lib/dang_ky/goi_y.ts` (mới, thuần). Lời mới `dangKy.goiY` (vi/en). Tests: `web/tests/goi_y_dang_ky.test.ts` (6, gồm payload và kiểm tra nộp y hệt).
+
+## 2026-12-13 — F3/A3 (web): thẻ chi tiết câu lạc bộ ở bước chọn
+
+- `web/src/components/dang_ky/ChiTietClb.tsx` (mới): cạnh mỗi thẻ CLB ở bước chọn có nút "Chi tiết" mở hộp thoại (thẻ `<dialog>` gốc): tên, loại, mô tả, sức chứa phòng, và với CLB Tuyển chọn là khung giờ thử thách (hoặc câu "giờ thử thách hiện sau khi em chọn câu lạc bộ này" khi RLS chưa cho thấy). Escape hoặc nút Đóng đóng hộp, focus về lại nút đã mở. Nút chọn CLB không đổi.
+- `web/src/lib/dang_ky/chi_tiet.ts` (mới, thuần) dựng nội dung; `du_lieu.ts` đọc thêm `room_capacity` và `ganThuThach` đọc khung giờ thử thách qua phiên của học sinh (lỗi đọc thì bỏ qua). `ClbDangKy` thêm hai trường tuỳ chọn chỉ để hiển thị. Chưa có ảnh: route media hiện chỉ phục vụ bài làm, không phục vụ ảnh CLB.
+- Lời mới `dangKy.chiTiet` (vi/en). Tests: `web/tests/the_clb.test.ts` (11, gồm payload gửi đi y hệt).
+## 2026-12-13 — F2/A2 (web): trang chủ quản trị có "Việc tiếp theo" và lối vào nhật ký
+
+- `web/src/app/[locale]/a/[org]/page.tsx`: thêm mục "Việc tiếp theo" cho học kỳ đang chạy (mới nhất, chưa lưu trữ): giai đoạn hiện tại, số học sinh đã nộp phiếu (từ OPEN), còn mấy điều kiện trước bước kế (gọi đúng hàm SQL `kiem_tra_chuyen` như trang học kỳ, không chép logic), mỗi dòng dẫn tới trang học kỳ hoặc trang tiến độ. Thêm mục "Nhật ký thao tác" dẫn tới `/a/[org]/nhat-ky` (F5, PR #74). Danh sách học kỳ và mục tài khoản giữ nguyên (UI2).
+- Mới: `web/src/lib/trang_chu_admin/viec_tiep.ts` (hàm thuần `chonHocKyHienTai`, `congTienDo`, `coTienDo`, `viecTiepTheo`); lời mới `trangChuAdmin.*` (vi/en).
+- Chỉ đọc: không form, không server action, không nút chuyển giai đoạn. Không đổi migration, `lib/auth`, `lib/db`, Python.
+- Tests: `web/tests/trang_chu_admin.test.ts`.
 ## 2026-12-12 — F5/D4 (web): trang nhật ký thao tác cho quản trị trường (chỉ đọc)
 
 - Mới: `/a/[org]/nhat-ky` hiện các dòng `audit_log` của trường, mới nhất trước, 50 dòng một trang (trang trước/sau), lọc theo hành động và khoảng ngày (giờ Việt Nam, ngày cuối tính cả ngày). Mỗi dòng nêu hành động, đối tượng, giờ, mã người làm (tám ký tự đầu) và các cột đổi dưới dạng so sánh trước/sau (thêm, xóa, đổi). Hành động hay đối tượng chưa có nhãn hiện nguyên mã.

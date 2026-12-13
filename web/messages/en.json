@@ -1137,6 +1137,24 @@
       "lede": "Approve new schools and watch the quotas."
     }
   },
+  "trangChuAdmin": {
+    "tieuDe": "Next steps",
+    "hocKyHienTai": "Current term: {ten}",
+    "daNop": "Forms submitted: {nop} of {tong} students",
+    "viec": {
+      "thieuDieuKien": "{n, plural, one {# condition} other {# conditions}} left before moving to {giaiDoan}. Open the term to see them.",
+      "chuyenDuoc": "Ready to move to {giaiDoan}. Open the term to move it.",
+      "chuaKiemDuoc": "Could not check the conditions for {giaiDoan}. Open the term to see them.",
+      "conChuaNop": "{n} of {tong} students have not submitted. See progress by class.",
+      "daNopHet": "{tong, plural, one {The only student has} other {All # students have}} submitted.",
+      "hetBuoc": "This term has been through every phase."
+    },
+    "nhatKy": {
+      "tieuDe": "Activity log",
+      "moTa": "Who changed what in your school's data, newest first. Read only.",
+      "mo": "Open the log"
+    }
+  },
   "congTab": {
     "label": "Sections",
     "hs": {
@@ -1177,6 +1195,23 @@
       "nhan": "{n} students chose this club for {cho} seats",
       "dong": "Popular",
       "tuDo": "Free club: there is always room for you."
+    },
+    "chiTiet": {
+      "mo": "Details",
+      "moNhan": "See details for {ten}",
+      "khongMoTa": "This club has no description yet.",
+      "sucChua": "Room capacity",
+      "soCho": "{n, plural, one {# seat} other {# seats}}",
+      "khongRo": "Not given",
+      "thuThach": "Challenge",
+      "khungGio": "From {mo} to {dong}",
+      "sauKhiChon": "The challenge time shows after you pick this club.",
+      "dong": "Close"
+    },
+    "goiY": {
+      "thatLong": "Rank the clubs you picked in the order you really like them. The order only changes how a club ranks you through medals: if you keep the default medals, your top club gets your highest medal. To be ranked higher by a club, set your medals yourself instead of changing the order, so you do not lose a club you like more.",
+      "xemCach": "See how clubs are allocated",
+      "duPhong": "{n, plural, one {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of your list so you're sure of a place you chose.} other {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of each list so you're sure of a place you chose.}}"
     },
     "xep": {
       "tieuDe": "Rank your choices",
