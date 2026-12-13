@@ -26,7 +26,7 @@ describe("D2 lịch .ics", () => {
   });
 
   it("thoát ký tự đặc biệt", () => {
-    expect(thoat("a,b;c\\d\ne")).toBe("a\\,b\;c\\\\d\\ne");
+    expect(thoat("a,b;c\\d\ne")).toBe("a\\,b\\;c\\\\d\\ne");
   });
 
   it("gập dòng dài không quá 75 byte và không cắt ký tự", () => {
@@ -46,7 +46,7 @@ describe("D2 lịch .ics", () => {
     expect(s).toContain("DTSTART;VALUE=DATE:20270109");
     expect(s).toContain("DTEND;VALUE=DATE:20270110");
     expect(s).toContain("BYDAY=SA");
-    expect(s).toContain("Robot\\, AI\; và\\nKhoa học");
+    expect(s).toContain("Robot\\, AI\\; và\\nKhoa học");
     expect(s).toContain("DTSTAMP:20270101T000000Z");
     expect(s.split("\r\n").every((d) => !d.includes("\n"))).toBe(true);
   });
