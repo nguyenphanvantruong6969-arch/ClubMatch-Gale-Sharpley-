@@ -907,6 +907,11 @@
       "sauKhiChon": "Giờ thử thách hiện sau khi em chọn câu lạc bộ này.",
       "dong": "Đóng"
     },
+    "goiY": {
+      "thatLong": "Xếp các câu lạc bộ em đã chọn đúng theo thứ tự em thích thật. Vị trí em đặt một câu lạc bộ không làm câu lạc bộ đó xét em cao hơn hay thấp hơn, nên đưa một câu lạc bộ lên trên cho chắc không giúp em vào đó dễ hơn, mà còn có thể làm em mất câu lạc bộ em thích hơn.",
+      "xemCach": "Xem cách xếp câu lạc bộ",
+      "duPhong": "{n, plural, other {Ở buổi {buoi}, mọi câu lạc bộ em chọn đang có nhiều người chọn hơn số chỗ. Em có thể thêm một câu lạc bộ Tự do ở cuối danh sách để chắc chắn có chỗ mình chọn.}}"
+    },
     "xep": {
       "tieuDe": "Xếp thứ tự",
       "goiY": "Câu lạc bộ em thích nhất để ở trên cùng. Kéo bằng tay nắm ⠿, hoặc dùng nút Lên / Xuống.",

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — F4/A4 (web): gợi ý khi đăng ký (chỉ là lời khuyên)
+
+- Bước xếp hạng (khi đã chọn từ 2 CLB): một dòng khuyên xếp đúng thứ tự em thích thật, kèm liên kết tới trang "Cách hoạt động". Lời `dangKy.goiY.thatLong` là BẢN NHÁP, chờ Truong duyệt.
+- Bước xem lại: nếu ở một buổi mọi CLB em chọn đều đang có nhiều người chọn hơn số chỗ, không có CLB Tự do nào, và buổi đó có CLB Tự do để chọn, hiện một lời nhắc thêm CLB Tự do ở cuối danh sách. Không chặn nộp, không đổi nguyện vọng, huy chương hay dữ liệu gửi đi.
+- `web/src/lib/dang_ky/goi_y.ts` (mới, thuần). Lời mới `dangKy.goiY` (vi/en). Tests: `web/tests/goi_y_dang_ky.test.ts` (6, gồm payload và kiểm tra nộp y hệt).
+
 ## 2026-12-13 — F3/A3 (web): thẻ chi tiết câu lạc bộ ở bước chọn
 
 - `web/src/components/dang_ky/ChiTietClb.tsx` (mới): cạnh mỗi thẻ CLB ở bước chọn có nút "Chi tiết" mở hộp thoại (thẻ `<dialog>` gốc): tên, loại, mô tả, sức chứa phòng, và với CLB Tuyển chọn là khung giờ thử thách (hoặc câu "giờ thử thách hiện sau khi em chọn câu lạc bộ này" khi RLS chưa cho thấy). Escape hoặc nút Đóng đóng hộp, focus về lại nút đã mở. Nút chọn CLB không đổi.
