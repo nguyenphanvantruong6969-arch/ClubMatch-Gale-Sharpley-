@@ -913,6 +913,18 @@
       "dong": "Đông",
       "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
     },
+    "chiTiet": {
+      "mo": "Chi tiết",
+      "moNhan": "Xem chi tiết câu lạc bộ {ten}",
+      "khongMoTa": "Câu lạc bộ chưa có mô tả.",
+      "sucChua": "Sức chứa phòng",
+      "soCho": "{n} chỗ",
+      "khongRo": "Chưa ghi",
+      "thuThach": "Thử thách",
+      "khungGio": "Từ {mo} đến {dong}",
+      "sauKhiChon": "Giờ thử thách hiện sau khi em chọn câu lạc bộ này.",
+      "dong": "Đóng"
+    },
     "xep": {
       "tieuDe": "Xếp thứ tự",
       "goiY": "Câu lạc bộ em thích nhất để ở trên cùng. Kéo bằng tay nắm ⠿, hoặc dùng nút Lên / Xuống.",

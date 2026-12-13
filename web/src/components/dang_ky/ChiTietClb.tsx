@@ -1,0 +1,56 @@
+"use client";
+/**
+ * F3/A3: nút "Chi tiết" cạnh mỗi thẻ CLB ở bước chọn, mở một hộp thoại (thẻ <dialog> gốc, showModal):
+ * Escape đóng, focus trả về nút đã mở. Chỉ hiển thị; không đổi lựa chọn, nguyện vọng hay dữ liệu gửi đi.
+ */
+import { useTranslations } from "next-intl";
+import { useId, useRef } from "react";
+import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
+import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
+
+export default function ChiTietClb({ clb }: { clb: ClbDangKy }) {
+  const t = useTranslations("dangKy.chiTiet");
+  const tl = useTranslations("hocKy");
+  const hop = useRef<HTMLDialogElement>(null);
+  const nut = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const ct = chiTietClb(clb);
+
+  const mo = () => {
+    const d = hop.current;
+    if (d && !d.open) d.showModal();
+  };
+  const dong = () => hop.current?.close();
+
+  return (
+    <>
+      <button ref={nut} type="button" className="btn btn-line btn-sm tile-more" aria-haspopup="dialog" aria-label={t("moNhan", { ten: ct.ten })} onClick={mo}>
+        {t("mo")}
+      </button>
+      <dialog
+        ref={hop}
+        className="sheet"
+        aria-labelledby={`${id}-ten`}
+        onClose={() => nut.current?.focus()}
+        onClick={(e) => { if (e.target === e.currentTarget) dong(); }}
+      >
+        <div className="sheet-body">
+          <h2 id={`${id}-ten`} className="sheet-title">{ct.ten}</h2>
+          <p><span className={`chip chip-${ct.loai.toLowerCase()}`}>{tl(`loai.${ct.loai}` as never)}</span></p>
+          <p className={ct.moTa ? undefined : "muted"}>{ct.moTa || t("khongMoTa")}</p>
+          <dl className="sheet-facts">
+            <dt>{t("sucChua")}</dt>
+            <dd>{ct.sucChuaPhong === null ? t("khongRo") : t("soCho", { n: ct.sucChuaPhong })}</dd>
+            {ct.tuyenChon && (
+              <>
+                <dt>{t("thuThach")}</dt>
+                <dd>{ct.thuThach && ct.thuThach !== "sauKhiChon" ? t("khungGio", { mo: ct.thuThach.mo, dong: ct.thuThach.dong }) : t("sauKhiChon")}</dd>
+              </>
+            )}
+          </dl>
+          <button type="button" className="btn" onClick={dong} autoFocus>{t("dong")}</button>
+        </div>
+      </dialog>
+    </>
+  );
+}

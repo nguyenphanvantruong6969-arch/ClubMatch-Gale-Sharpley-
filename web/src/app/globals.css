@@ -408,6 +408,16 @@
   .tile-desc { color: var(--text-2); font-size: var(--fs-label); overflow-wrap: anywhere; }
   .tile-state { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); white-space: nowrap; }
   .chip-selective { background: var(--draw-wash); color: var(--draw); }
+  /* F3/A3: thẻ chi tiết CLB (hộp thoại gốc) */
+  .tile-item { display: grid; gap: var(--s-2xs); }
+  .tile-more { justify-self: end; }
+  .sheet { inline-size: min(32rem, calc(100vw - 2 * var(--gutter))); max-block-size: calc(100dvh - 2 * var(--gutter)); padding: 0; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-lift); }
+  .sheet::backdrop { background: oklch(0.2 0.01 55 / 0.45); }
+  .sheet-body { display: grid; gap: var(--s-sm); padding: var(--s-md); overflow-wrap: anywhere; }
+  .sheet-title { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 600; }
+  .sheet-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2xs) var(--s-sm); margin: 0; }
+  .sheet-facts dt { color: var(--text-2); font-size: var(--fs-label); }
+  .sheet-facts dd { margin: 0; font-feature-settings: "tnum" 1, "lnum" 1; }
   .seat { display: grid; gap: var(--s-2xs); }
   .seat-text { font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; color: var(--text-2); }
   .seat-bar { display: block; height: 0.25rem; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }

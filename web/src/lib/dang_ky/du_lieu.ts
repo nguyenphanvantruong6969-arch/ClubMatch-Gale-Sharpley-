@@ -36,7 +36,7 @@ export async function docTrangDangKy(rest: Rest, orgId: string): Promise<Kq<Tran
   if (!h) return { ok: true, data: null, errors: [] };
   const [ngay, clb, reg] = await Promise.all([
     rest.select<NgayDangKy>("session_day", `term_id=eq.${h.id}&select=id,label&order=label`),
-    rest.select<ClbDangKy>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type&order=name`),
+    rest.select<ClbDangKy>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type,room_capacity&order=name`),
     rest.select<{ id: string; status: "draft" | "submitted"; submitted_at: string | null }>("registration", `term_id=eq.${h.id}&select=id,status,submitted_at&limit=1`),
   ]);
   for (const r of [ngay, clb, reg]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
@@ -56,11 +56,25 @@ export async function docTrangDangKy(rest: Rest, orgId: string): Promise<Kq<Tran
   const dem = h.phase === "OPEN" ? await docDemand(rest, h.id) : { ok: true as const, data: [] as DongDemand[], errors: [] };
   const cho = Object.fromEntries(((dem.ok ? dem.data : []) ?? []).map((d) => [d.club_id, { chosen: d.chosen, capacity: d.capacity }]));
   const ds = ngay.data ?? [];
+  const dsClb = await ganThuThach(rest, clb.data ?? []);
   return {
     ok: true, errors: [],
     data: {
-      hocKy: h, ngay: ds, clb: clb.data ?? [], phieu: dungLaiPhieu(ds, pref, hc), trangThai: dk ? dk.status : "none",
+      hocKy: h, ngay: ds, clb: dsClb, phieu: dungLaiPhieu(ds, pref, hc), trangThai: dk ? dk.status : "none",
       nopLuc: dk?.submitted_at ?? null, cho,
     },
   };
+}
+
+/**
+ * F3/A3: gắn khung giờ thử thách vào CLB Tuyển chọn (chỉ để hiển thị trong thẻ CLB). RLS chỉ trả thử thách của CLB em đã liệt kê;
+ * CLB khác không có khung giờ. Đọc lỗi thì bỏ qua: thẻ CLB không được làm hỏng trang đăng ký.
+ */
+export async function ganThuThach(rest: Rest, ds: ClbDangKy[]): Promise<ClbDangKy[]> {
+  const ids = ds.filter((c) => c.type === "SELECTIVE").map((c) => c.id);
+  if (!ids.length) return ds;
+  const r = await rest.select<{ club_id: string; opens_at: string; closes_at: string }>("challenge", `club_id=in.(${ids.join(",")})&select=club_id,opens_at,closes_at`);
+  if (!r.ok) return ds;
+  const theo = new Map((r.data ?? []).map((x) => [x.club_id, { opens_at: x.opens_at, closes_at: x.closes_at }]));
+  return ds.map((c) => (theo.has(c.id) ? { ...c, thuThach: theo.get(c.id) } : c));
 }
