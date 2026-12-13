@@ -6,6 +6,20 @@
 - Mới: `web/src/lib/trang_chu_admin/viec_tiep.ts` (hàm thuần `chonHocKyHienTai`, `congTienDo`, `coTienDo`, `viecTiepTheo`); lời mới `trangChuAdmin.*` (vi/en).
 - Chỉ đọc: không form, không server action, không nút chuyển giai đoạn. Không đổi migration, `lib/auth`, `lib/db`, Python.
 - Tests: `web/tests/trang_chu_admin.test.ts`.
+## 2026-12-12 — F5/D4 (web): trang nhật ký thao tác cho quản trị trường (chỉ đọc)
+
+- Mới: `/a/[org]/nhat-ky` hiện các dòng `audit_log` của trường, mới nhất trước, 50 dòng một trang (trang trước/sau), lọc theo hành động và khoảng ngày (giờ Việt Nam, ngày cuối tính cả ngày). Mỗi dòng nêu hành động, đối tượng, giờ, mã người làm (tám ký tự đầu) và các cột đổi dưới dạng so sánh trước/sau (thêm, xóa, đổi). Hành động hay đối tượng chưa có nhãn hiện nguyên mã.
+- Chỉ đọc: một lệnh GET `audit_log` bằng phiên của chính quản trị; RLS `audit_log_select` quyết quyền. Trang bảo vệ bằng `requirePortal(locale, "/a/[org]", org)`. Không đụng `lib/auth`, `lib/db`, migration, `web/api`, mã Python.
+- Tệp: `web/src/lib/nhat_ky/nhat_ky.ts` (bộ lọc, truy vấn, so sánh), `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/app/[locale]/a/[org]/nhat-ky/page.tsx`, `web/messages/vi.json` và `en.json` (namespace `nhatKy`).
+- Chưa làm: liên kết tới trang từ trang chủ quản trị (đang do PR giao diện khác sửa); chưa hiện tên người làm vì trang chỉ đọc bảng nhật ký.
+- Tests: `web/tests/nhat_ky.test.ts` (đọc bộ lọc, dựng truy vấn và phân trang 50/51 dòng, so sánh trước/sau, định dạng giờ, lỗi quyền, giao diện vi/en không có đường ghi).
+## 2026-12-12 — F1/A1 (web): trang học sinh có danh sách "Việc cần làm" ở đầu trang
+
+- Mới: ở đầu `/s/[org]` (khi học kỳ OPEN) hiện một danh sách gồm trạng thái phiếu đăng ký (chưa bắt đầu / đang làm dở / đã nộp, có nút tới phiếu), từng thử thách em phải làm kèm giờ mở, giờ đóng và trạng thái (chưa mở, chưa làm, đang làm dở, đã nộp, quá hạn), và đếm ngược tới giờ đóng cổng. Các giai đoạn khác OPEN giữ nguyên thông điệp cũ.
+- Chỉ đọc: dùng đúng `docTrangDangKy` và `docDanhSachHs` mà hai trang học sinh đã gọi, bằng phiên của chính học sinh. Không đụng `lib/auth`, `lib/db`, migration, `web/api`, mã Python, phiếu đăng ký và dữ liệu gửi đi.
+- Tệp: `web/src/lib/viec_can_lam/tong_hop.ts` (logic thuần), `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/app/[locale]/s/[org]/page.tsx` (gắn danh sách, bọc phiếu trong `#dang-ky`), `web/messages/vi.json` và `en.json` (namespace `viecCanLam`).
+- Tests: `web/tests/viec_can_lam.test.ts` (36 ca: mọi tổ hợp phiếu × trạng thái thử thách, đếm ngược, giờ Việt Nam, giao diện vi/en có/không có nút).
+
 
 ## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
 

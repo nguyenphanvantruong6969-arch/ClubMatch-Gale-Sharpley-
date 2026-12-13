@@ -1238,5 +1238,78 @@
       "chua_cau_hinh": "The server is not ready. Try again later.",
       "loi_chung": "Something went wrong. Try again."
     }
+  },
+  "viecCanLam": {
+    "title": "To do",
+    "conLai": "You have {so} things left to do.",
+    "xong": "You are all caught up for now.",
+    "han": {
+      "dong": "Registration is closed.",
+      "phut": "Registration closes in about {so} minutes.",
+      "gio": "Registration closes in about {so} hours.",
+      "ngay": "Registration closes in about {so} days."
+    },
+    "phieu": {
+      "ten": "Club registration form",
+      "none": "Not started",
+      "draft": "In progress, not submitted",
+      "submitted": "Submitted",
+      "batDau": "Start registering",
+      "tiepTuc": "Continue registering"
+    },
+    "thuThach": {
+      "ten": "Challenge: {clb}",
+      "nop": "Submitted",
+      "dangLam": "In progress",
+      "chuaLam": "Not started",
+      "chuaMo": "Not open yet",
+      "quaHan": "Past the deadline",
+      "moDong": "opens {mo}, closes {dong}",
+      "vao": "Take the challenge",
+      "xem": "View"
+    },
+    "quaHan": "{so} challenges are past the deadline and not submitted. Ask the teacher in charge if needed."
+  },
+  "nhatKy": {
+    "title": "Activity log",
+    "lede": "Every important change in your school, newest first. This page is read-only.",
+    "loc": {
+      "tieuDe": "Filter the log",
+      "hanhDong": "Action",
+      "tatCa": "All",
+      "tu": "From date",
+      "den": "To date",
+      "loc": "Filter"
+    },
+    "hanhDong": {
+      "insert": "Added",
+      "update": "Changed",
+      "delete": "Deleted",
+      "chuyen_giai_doan": "Phase change",
+      "sao_chep_hoc_ky": "Term copy",
+      "nhac_dang_ky": "Registration reminder",
+      "import_scores": "Score import",
+      "void_question": "Question voided",
+      "unvoid_question": "Question restored"
+    },
+    "doiTuong": {
+      "organization": "School",
+      "membership": "Member",
+      "invite": "Invite code",
+      "term": "Term",
+      "question": "Question"
+    },
+    "nguoiLam": "By: {ma}",
+    "heThong": "System",
+    "khongDoi": "No changes to show.",
+    "them": "added",
+    "xoa": "removed",
+    "trong": "No log entries match the filter.",
+    "trang": {
+      "nhan": "Page navigation",
+      "truoc": "Previous page",
+      "sau": "Next page",
+      "so": "Page {so}"
+    }
   }
 }
