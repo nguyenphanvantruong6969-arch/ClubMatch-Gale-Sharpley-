@@ -340,3 +340,42 @@ def test_b12_tao_ma_phu_huynh_khong_vuot_5_khi_chay_dua(csdl_tam):
     assert json.loads(b.stdout.splitlines()[-1])["errors"][0]["code"] == "qua_nhieu_ma"
     r = _chay(env, db, "select count(*) from public.parent_link_code where student_user_id = '%s' and used_at is null and huy_at is null;" % U["s1"])
     assert r.stdout.strip() == "5"
+
+
+def _phien_that(env, db, uid, sql):
+    return subprocess.Popen(["psql", "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1", "-d", db, "-c",
+                             "begin; set local role authenticated; select set_config('request.jwt.claim.sub', '%s', true); %s commit;" % (uid, sql)],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env)
+
+
+def test_gioi_han_song_song_khong_qua_5_lan_doan_va_that_bai_duoc_giu_sau_commit(csdl_tam):
+    """Nhieu ket noi that, moi cai mot giao dich da commit: tong so lan doan sai duoc chap nhan toi da 5; dong that bai con lai sau commit."""
+    env, db = csdl_tam
+    ps = [_phien_that(env, db, U["o1"], "select public.tham_gia('ZZZZZZZZZ1')::text;") for _ in range(10)]
+    ma = []
+    for p in ps:
+        out, err = p.communicate()
+        assert p.returncode == 0, err
+        ma.append(json.loads([x for x in out.splitlines() if x.startswith("{")][-1])["errors"][0]["code"])
+    assert ma.count("ma_moi_sai") == 5 and ma.count("qua_nhieu_lan_thu") == 5, ma
+    r = _chay(env, db, "select kind || ':' || fails from public.lan_thu_that_bai where user_id = '%s';" % U["o1"])
+    assert r.stdout.strip() == "ma_moi:5"
+
+
+def test_gioi_han_song_song_ma_phu_huynh(csdl_tam):
+    env, db = csdl_tam
+    ps = [_phien_that(env, db, U["o1"], "select public.lien_ket_phu_huynh('ABCDEFGH', true)::text;") for _ in range(8)]
+    ma = []
+    for p in ps:
+        out, err = p.communicate()
+        assert p.returncode == 0, err
+        ma.append(json.loads([x for x in out.splitlines() if x.startswith("{")][-1])["errors"][0]["code"])
+    assert ma.count("ma_ph_khong_hop_le") == 5 and ma.count("qua_nhieu_lan_thu") == 3, ma
+
+
+def test_ten_truong_khong_chua_ky_tu_la_ke_ca_admin_doi_ten(pg):  # noqa: F811
+    for ai in ("a1", "z1"):
+        rc, _, err = _as(pg, ai, "", "update public.organization set name = 'Truong' || chr(8203) || 'X' where id = '%s';" % ORG1)
+        assert rc != 0 and "ky tu" in err, ai
+    rc, _, err = _as(pg, "a1", "", "update public.organization set name = 'Truong Moi' where id = '%s';" % ORG1)
+    assert rc == 0, err

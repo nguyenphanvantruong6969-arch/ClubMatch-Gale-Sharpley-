@@ -1,11 +1,10 @@
-import { headers } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import QRCode from "qrcode";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { getPathname } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/config";
+import { type Locale, SITE_URL } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { currentUser } from "@/lib/auth/session";
@@ -40,9 +39,7 @@ export default async function Page({ params, searchParams }: {
   const [cho, ma, ds, gvcn] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id)]);
   const laPa = (await currentUser())?.isPlatformAdmin === true;
   const flash = docFlash(await searchParams);
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
-  const goc = `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
+  const goc = SITE_URL.replace(/\/+$/, ""); // gốc của CHÍNH trang (môi trường), không lấy từ header Host
   const linkThamGia = (code: string) => `${goc}${getPathname({ href: "/join", locale: locale as Locale })}?ma=${code}`;
   const qr = await Promise.all((ma.data ?? []).map((m) => QRCode.toString(linkThamGia(m.code), { type: "svg", margin: 1, width: 132 })));
   const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));

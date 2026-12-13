@@ -68,6 +68,11 @@ export async function xepThu(p: { rest: Rest; token: string; uid: string }, term
   if (kq.data.seed !== hat.data.seed) return loi("hat_giong_da_khoa");
   const g = ghepKetQua(kq.data, bd);
   if (!g.ok) return loi(g.code);
+  // SUA-F1 S7: đọc lại dữ liệu NGAY trước khi ghi; khác dữ liệu đã đưa cho động cơ thì từ chối (ghi_lan_xep còn so dấu vân tay SQL).
+  const bamDaXep = bamDauVao(duLieu);
+  const lai = await docNguonXuat(p.rest, h.data);
+  if (!lai.ok || !lai.data) return { ok: false, data: null, errors: lai.errors.length ? lai.errors : [{ code: "khong_du_quyen", params: {} }] };
+  if (bamDauVao(dungBanMau(ghepDauVaoXuat(lai.data))) !== bamDaXep) return loi("du_lieu_da_doi");
   return goiSql("select public.ghi_lan_xep($1::uuid, $2::uuid, $3::int, $4, $5, $6::jsonb, $7) as kq",
-    [termId, p.uid, hat.data.seed, bamDauVao(duLieu), kq.data.sha256, JSON.stringify(g.rows), hat.data.dau_van_tay]);
+    [termId, p.uid, hat.data.seed, bamDaXep, kq.data.sha256, JSON.stringify(g.rows), hat.data.dau_van_tay]);
 }

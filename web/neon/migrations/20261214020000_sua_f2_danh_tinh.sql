@@ -65,6 +65,15 @@ as $$
                     where t.user_id = p_uid and t.kind = p_kind and t.window_start = app.cua_so_gio()), 0) >= 5
 $$;
 
+-- Tuan tu hoa theo (nguoi, loai): khoa tu van (giu den het giao dich, tuc la den khi dong that bai da ghi), nen N yeu cau
+-- song song khong cung thay fails < 5.
+create or replace function app.khoa_thu(p_uid uuid, p_kind text) returns void
+language plpgsql volatile security definer set search_path = ''
+as $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended(p_uid::text || ':' || p_kind, 0));
+end $$;
+
 create or replace function app.ghi_that_bai_thu(p_uid uuid, p_kind text) returns void
 language plpgsql volatile security definer set search_path = ''
 as $$
@@ -75,8 +84,8 @@ begin
   on conflict (user_id, kind, window_start) do update set fails = t.fails + 1;
 end $$;
 -- Chi ham SECURITY DEFINER goi (chay bang quyen chu so huu); khong ai khac duoc goi, neu khong se tu gay khoa nguoi khac.
-revoke all on function app.bi_khoa_thu(uuid, text), app.ghi_that_bai_thu(uuid, text) from public, anonymous, authenticated;
-grant execute on function app.bi_khoa_thu(uuid, text), app.ghi_that_bai_thu(uuid, text) to service_role;
+revoke all on function app.bi_khoa_thu(uuid, text), app.ghi_that_bai_thu(uuid, text), app.khoa_thu(uuid, text) from public, anonymous, authenticated;
+grant execute on function app.bi_khoa_thu(uuid, text), app.ghi_that_bai_thu(uuid, text), app.khoa_thu(uuid, text) to service_role;
 
 create or replace function app.loi_f2(p_code text, p_params jsonb default '{}'::jsonb) returns jsonb
 language sql immutable set search_path = ''
@@ -125,6 +134,10 @@ begin
       raise exception 'organization: only a platform admin may change id, slug, kind, status, email_domain or data_consent_signed_at'
         using errcode = '42501';
     end if;
+  end if;
+  -- I8: ten truong (moi nguoi sua duoc, ke ca admin truong) khong chua ky tu dieu khien / rong bang khong / bidi.
+  if new.name is distinct from old.name and app.ky_tu_la(new.name) then
+    raise exception 'organization: ten truong chua ky tu khong hop le' using errcode = '22023';
   end if;
   return new;
 end $$;
@@ -295,6 +308,7 @@ begin
   end if;
 
   -- Co ma: gioi han that bai (S2) truoc moi viec khac.
+  perform app.khoa_thu(v_uid, 'ma_moi');
   if app.bi_khoa_thu(v_uid, 'ma_moi') then return app.loi_f2('qua_nhieu_lan_thu', jsonb_build_object('toi_da', 5)); end if;
   if v_ma !~ '^[A-Z0-9]{10}$' then
     perform app.ghi_that_bai_thu(v_uid, 'ma_moi');
@@ -406,6 +420,7 @@ begin
   if app.chi_doc_dang_bat() then return app.loi_d5('che_do_chi_doc'); end if;
   -- Chua dong y thi dung truoc khi tra cuu ma: khong co cach nao do xem ma co that khong (S1).
   if not coalesce(p_dong_y, false) then return app.loi_d5('can_dong_y'); end if;
+  perform app.khoa_thu(v_uid, 'ma_phu_huynh');
   if app.bi_khoa_thu(v_uid, 'ma_phu_huynh') then return app.loi_d5('qua_nhieu_lan_thu', jsonb_build_object('toi_da', 5)); end if;
   if v_ma !~ '^[A-HJ-NP-Z2-9]{8}$' then
     perform app.ghi_that_bai_thu(v_uid, 'ma_phu_huynh');

@@ -1710,6 +1710,7 @@
       "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in.",
       "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ.",
       "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
+      "loi_moi_huy": "Lời mời vào câu lạc bộ đã bị huỷ vì câu lạc bộ không còn chỗ ({hocKy}).",
       "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy}).",
       "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay.",
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",

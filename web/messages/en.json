@@ -1710,6 +1710,7 @@
       "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
       "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
       "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
+      "loi_moi_huy": "Your club invitation was cancelled because the club no longer has a free seat ({hocKy}).",
       "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
       "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now.",
       "truong_dang_ky_moi": "A new school has sent an application.",
