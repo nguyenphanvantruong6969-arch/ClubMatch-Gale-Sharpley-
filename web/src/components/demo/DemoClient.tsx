@@ -200,6 +200,19 @@ export default function DemoClient() {
             ))}
           </ol>
         </div>
+        {/* Màn hẹp (UI6): thanh dính đáy giữ "Bước tiếp theo" trong tầm tay khi cuộn qua sân khấu. Màn rộng ẩn. */}
+        <div role="group" aria-label={t("controls.dockLabel")} className="demo-dock">
+          <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+            {t("controls.back")}
+          </button>
+          <span className="demo-dock-mid">
+            <span className="demo-progress num">{t("progress", { n: step, total })}</span>
+            <span className="demo-dock-now" aria-hidden="true">{now}</span>
+          </span>
+          <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
+            {t("controls.step")}
+          </button>
+        </div>
       </div>
 
       {done && (
@@ -262,6 +275,7 @@ export default function DemoClient() {
                             max={10}
                             step={0.5}
                             value={p.score ?? ""}
+                            placeholder={t("edit.scoreEmpty")}
                             onChange={(e) => setScore(s.id, p.club, e.target.value)}
                             aria-label={t("edit.score", { club })}
                           />

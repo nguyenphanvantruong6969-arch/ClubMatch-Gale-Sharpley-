@@ -12,6 +12,25 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/how-it-works");
 }
 
+/** Step 1 in small pieces: one lead line, the three club types as a list, then medals (Miller's law). */
+function StepOneDetail() {
+  const t = useTranslations("how.steps.s1");
+  const types = t.raw("types") as Array<{ name: string; body: string }>;
+  return (
+    <>
+      <p>{t("typesLead")}</p>
+      <ul className="flow-list">
+        {types.map((ty) => (
+          <li key={ty.name}>
+            <strong>{ty.name}:</strong> {ty.body}
+          </li>
+        ))}
+      </ul>
+      <p>{t("medals")}</p>
+    </>
+  );
+}
+
 export default function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -32,6 +51,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
             <div>
               <h2>{t(`steps.${s}.name`)}</h2>
               <p>{t(`steps.${s}.body`)}</p>
+              {s === "s1" && <StepOneDetail />}
             </div>
           </li>
         ))}

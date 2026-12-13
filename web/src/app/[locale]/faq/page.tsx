@@ -13,21 +13,26 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
   setRequestLocale(locale);
   const t = useTranslations("faq");
   const m = useTranslations("meta");
-  const items = t.raw("items") as Array<{ q: string; a: string }>;
+  const groups = t.raw("groups") as Array<{ title: string; items: Array<{ q: string; a: string }> }>;
   return (
     <div className="wrap page">
       <div className="page-head">
         <h1>{m("/faq.title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <div className="faq-list">
-        {items.map((it) => (
-          <details key={it.q} className="faq-item">
-            <summary>{it.q}</summary>
-            <p>{it.a}</p>
-          </details>
-        ))}
-      </div>
+      {groups.map((g, i) => (
+        <section key={g.title} className="faq-group" aria-labelledby={`faq-g${i}`}>
+          <h2 id={`faq-g${i}`}>{g.title}</h2>
+          <div className="faq-list">
+            {g.items.map((it) => (
+              <details key={it.q} className="faq-item">
+                <summary>{it.q}</summary>
+                <p>{it.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

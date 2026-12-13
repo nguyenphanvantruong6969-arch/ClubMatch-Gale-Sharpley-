@@ -7,7 +7,10 @@
   },
   "nav": {
     "label": "Mục chính",
-    "menu": "Mục lục",
+    "menu": "Menu",
+    "signIn": "Đăng nhập",
+    "myPage": "Trang của tôi",
+    "signOut": "Đăng xuất",
     "/how-it-works": "Cách hoạt động",
     "/demo": "Chạy thử",
     "/research": "Nghiên cứu",
@@ -154,7 +157,7 @@
       "rows": {
         "r1": {
           "name": "Cơ chế",
-          "text": "Student-proposing deferred acceptance của Gale và Shapley, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
+          "text": "Thuật toán chấp nhận trì hoãn của Gale và Shapley, với học sinh là bên đề nghị, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
           "link": "Đọc trang nghiên cứu"
         },
         "r2": {
@@ -164,7 +167,7 @@
         },
         "r3": {
           "name": "Khớp với phần mềm thật",
-          "text": "Bản chạy thử trên web cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu.",
+          "text": "Bản chạy thử trên web cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu.",
           "link": "Xem hỏi đáp"
         }
       }
@@ -211,7 +214,23 @@
     "steps": {
       "s1": {
         "name": "Đăng ký nguyện vọng",
-        "body": "Học sinh chọn các câu lạc bộ mình muốn và xếp theo thứ tự từ thích nhất. Câu lạc bộ có ba loại: tự do (ai cũng vào được), giới hạn (có số chỗ) và tuyển chọn (có số chỗ và bài thi). Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng để nói câu lạc bộ nào quan trọng nhất; mỗi câu lạc bộ nhận tối đa một huy chương."
+        "body": "Học sinh chọn các câu lạc bộ mình muốn và xếp theo thứ tự, thích nhất lên đầu.",
+        "typesLead": "Câu lạc bộ có ba loại:",
+        "types": [
+          {
+            "name": "Tự do",
+            "body": "ai chọn cũng vào được."
+          },
+          {
+            "name": "Giới hạn",
+            "body": "có số chỗ."
+          },
+          {
+            "name": "Tuyển chọn",
+            "body": "có số chỗ và một bài thi ngắn."
+          }
+        ],
+        "medals": "Mỗi buổi học sinh có ba huy chương vàng, bạc, đồng để nói câu lạc bộ nào quan trọng nhất. Mỗi câu lạc bộ nhận tối đa một huy chương."
       },
       "s2": {
         "name": "Thử thách",
@@ -232,58 +251,73 @@
   },
   "faq": {
     "lede": "Câu trả lời ngắn cho những điều học sinh, phụ huynh và nhà trường hay hỏi.",
-    "items": [
+    "groups": [
       {
-        "q": "Xếp đúng thứ tự mình thích có bị thiệt không?",
-        "a": "Không. Cách xếp này do học sinh đề nghị trước (Gale và Shapley, 1962). Khi quy tắc ưu tiên của câu lạc bộ đã cố định, khai thật thứ tự mong muốn là cách tốt nhất cho học sinh, nên không cần tính toán xem câu lạc bộ nào ít người chọn."
+        "title": "Đăng ký và xếp chỗ",
+        "items": [
+          {
+            "q": "Xếp đúng thứ tự mình thích có bị thiệt không?",
+            "a": "Không. Cách xếp này do học sinh đề nghị trước (Gale và Shapley, 1962). Khi quy tắc ưu tiên của câu lạc bộ đã cố định, khai thật thứ tự mong muốn là cách tốt nhất cho học sinh, nên không cần tính toán xem câu lạc bộ nào ít người chọn."
+          },
+          {
+            "q": "Có ba loại câu lạc bộ khác nhau thế nào?",
+            "a": "Tự do: không giới hạn, ai chọn cũng vào được. Giới hạn: có số chỗ, ưu tiên theo huy chương rồi bốc thăm. Tuyển chọn: có số chỗ và bài thi, ưu tiên theo điểm thi trước."
+          },
+          {
+            "q": "Huy chương là gì?",
+            "a": "Mỗi buổi học sinh có ba huy chương vàng, bạc, đồng. Huy chương nói câu lạc bộ nào quan trọng với mình hơn khi cần phân biệt giữa các bạn ngang nhau. Mỗi câu lạc bộ nhận tối đa một huy chương."
+          },
+          {
+            "q": "Bốc thăm hoạt động thế nào?",
+            "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một mã khởi tạo luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+          },
+          {
+            "q": "Em không đăng ký kịp thì sao?",
+            "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong buổi đó, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
+          },
+          {
+            "q": "Nếu bị từ chối ở mọi nguyện vọng?",
+            "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
+          }
+        ]
       },
       {
-        "q": "Bốc thăm hoạt động thế nào?",
-        "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một hạt giống luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+        "title": "Ai xem được, và khi có sai sót",
+        "items": [
+          {
+            "q": "Ai xem được kết quả của em?",
+            "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
+          },
+          {
+            "q": "Em thấy kết quả sai thì sao?",
+            "a": "Thiết kế cho phép học sinh gửi khiếu nại và nhà trường xem lại theo quy tắc đã công bố. Vì mọi lần chạy đều ghi lại và lặp lại được, nhà trường có thể kiểm tra từng bước."
+          },
+          {
+            "q": "Dữ liệu của em được lưu ở đâu?",
+            "a": "Các trang giới thiệu không lưu dữ liệu học sinh. Cơ sở dữ liệu tài khoản của trường đặt ở Singapore. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
+          }
+        ]
       },
       {
-        "q": "Huy chương là gì?",
-        "a": "Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng. Huy chương nói câu lạc bộ nào quan trọng với mình hơn khi cần phân biệt giữa các bạn ngang nhau. Mỗi câu lạc bộ nhận tối đa một huy chương."
-      },
-      {
-        "q": "Có ba loại câu lạc bộ khác nhau thế nào?",
-        "a": "Tự do: không giới hạn, ai chọn cũng vào được. Giới hạn: có số chỗ, ưu tiên theo huy chương rồi bốc thăm. Tuyển chọn: có số chỗ và bài thi, ưu tiên theo điểm thi trước."
-      },
-      {
-        "q": "Em không đăng ký kịp thì sao?",
-        "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong ngày, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
-      },
-      {
-        "q": "Nếu bị từ chối ở mọi nguyện vọng?",
-        "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
-      },
-      {
-        "q": "Bản chạy thử có phải động cơ thật không?",
-        "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu."
-      },
-      {
-        "q": "Con số trên trang này có phải khảo sát thật không?",
-        "a": "Không. Mọi số liệu kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa công bố khảo sát hay thống kê thật."
-      },
-      {
-        "q": "Dữ liệu của em được lưu ở đâu?",
-        "a": "Trang giới thiệu này không lưu dữ liệu học sinh. Khi bản có tài khoản ra mắt, dự kiến dữ liệu nằm ở Singapore và chỉ thu những thông tin cần thiết. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
-      },
-      {
-        "q": "Ai xem được kết quả của em?",
-        "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
-      },
-      {
-        "q": "Em thấy kết quả sai thì sao?",
-        "a": "Thiết kế cho phép học sinh gửi khiếu nại và nhà trường xem lại theo quy tắc đã công bố. Vì mọi lần chạy đều ghi lại và lặp lại được, nhà trường có thể kiểm tra từng bước."
-      },
-      {
-        "q": "Vì sao gọi là Gale–Shapley?",
-        "a": "Đó là tên hai nhà toán học David Gale và Lloyd Shapley, người công bố thuật toán năm 1962. Lloyd Shapley cùng Alvin Roth nhận giải Nobel Kinh tế năm 2012 cho các nghiên cứu về cách ghép cặp ổn định."
-      },
-      {
-        "q": "Có dùng được khi không có mạng không?",
-        "a": "Có. Phần mềm Windows chạy ngoại tuyến cho một trường và là công cụ đối chiếu với bản web."
+        "title": "Về dự án và bản chạy thử",
+        "items": [
+          {
+            "q": "Bản chạy thử có phải phần mềm thật không?",
+            "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu."
+          },
+          {
+            "q": "Các con số trên trang web này có lấy từ khảo sát thật không?",
+            "a": "Không. Mọi số liệu kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa công bố khảo sát hay thống kê thật."
+          },
+          {
+            "q": "Vì sao gọi là Gale–Shapley?",
+            "a": "Đó là tên hai nhà toán học David Gale và Lloyd Shapley, người công bố thuật toán năm 1962. Lloyd Shapley cùng Alvin Roth nhận giải Nobel Kinh tế năm 2012 cho các nghiên cứu về cách ghép cặp ổn định."
+          },
+          {
+            "q": "Có dùng được khi không có mạng không?",
+            "a": "Có. Phần mềm Windows chạy ngoại tuyến cho một trường và là công cụ đối chiếu với bản web."
+          }
+        ]
       }
     ]
   },
@@ -361,8 +395,8 @@
   },
   "demo": {
     "lede": "Xem từng bước: học sinh đề nghị, câu lạc bộ giữ chỗ hoặc từ chối. Chọn một tình huống rồi bấm Bước tiếp theo.",
-    "label": "Minh hoạ, không phải động cơ thật",
-    "labelNote": "Bản thu nhỏ này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt động cơ của phần mềm.",
+    "label": "Minh hoạ, không phải phần mềm thật",
+    "labelNote": "Bản thu nhỏ này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt phần mềm đầy đủ.",
     "scenarioLabel": "Tình huống",
     "scenarios": {
       "co-ban": {
@@ -385,7 +419,7 @@
       "garden": "Làm vườn"
     },
     "clubTest": "có bài thi",
-    "stageLabel": "Sân khấu minh hoạ",
+    "stageLabel": "Khu minh hoạ",
     "stageSummary": "Bên trái là học sinh, bên phải là câu lạc bộ kèm số chỗ đã giữ trên tổng chỗ. Nội dung đầy đủ nằm ở nhật ký bên dưới.",
     "seats": "{held} / {capacity} chỗ",
     "controls": {
@@ -398,9 +432,10 @@
       "speed": "Tốc độ",
       "slow": "Chậm",
       "normal": "Vừa",
-      "fast": "Nhanh"
+      "fast": "Nhanh",
+      "dockLabel": "Điều khiển nhanh"
     },
-    "progress": "Bước {n} trên {total}",
+    "progress": "Bước {n}/{total}",
     "now": {
       "start": "Chưa bắt đầu. Bấm Bước tiếp theo.",
       "done": "Xong: không còn ai bị từ chối. Bảng xếp bên dưới là bảng cuối cùng."
@@ -428,14 +463,15 @@
     },
     "edit": {
       "title": "Đổi điểm hoặc thứ tự nguyện vọng",
-      "hint": "Đổi xong, bản chạy thử bắt đầu lại từ đầu.",
+      "hint": "Đổi xong, bản chạy thử bắt đầu lại từ đầu. Ô điểm để trống (\"chưa thi\") nghĩa là bạn đó không có điểm ở câu lạc bộ ấy và xếp sau các bạn có điểm.",
       "lottery": "Số bốc thăm",
       "score": "Điểm thi tại {club}",
       "up": "Đưa {club} của {student} lên",
       "down": "Đưa {club} của {student} xuống",
-      "moved": "{club} của {student}: vị trí {pos} trên {total}",
+      "moved": "{club} của {student}: vị trí {pos}/{total}",
       "restore": "Khôi phục tình huống mẫu",
-      "choiceN": "Nguyện vọng {n}"
+      "choiceN": "Nguyện vọng {n}",
+      "scoreEmpty": "chưa thi"
     }
   },
   "research": {
@@ -500,7 +536,7 @@
   "hocKy": {
     "canDangNhap": {
       "title": "Cần đăng nhập",
-      "body": "Trang này dành cho quản trị và giáo viên của trường. Đăng nhập bằng tài khoản trường rồi quay lại. Chức năng đăng nhập sẽ có ở bước tài khoản kế tiếp."
+      "body": "Trang này dành cho quản trị và giáo viên của trường. Đăng nhập bằng tài khoản trường rồi quay lại."
     },
     "chuaCauHinh": {
       "title": "Chưa kết nối cơ sở dữ liệu",
@@ -527,7 +563,17 @@
       "chuaDuyet": "Chờ duyệt",
       "daDuyet": "Đã duyệt",
       "khongCan": "Không cần duyệt",
-      "loi": "Chưa làm được"
+      "loi": "Chưa làm được",
+      "thu": {
+        "t1": "Thứ Hai",
+        "t2": "Thứ Ba",
+        "t3": "Thứ Tư",
+        "t4": "Thứ Năm",
+        "t5": "Thứ Sáu",
+        "t6": "Thứ Bảy",
+        "t7": "Chủ nhật"
+      },
+      "huy": "Hủy"
     },
     "admin": {
       "title": "Học kỳ",
@@ -626,7 +672,18 @@
       "daGuiDonTruong": "Đã gửi đơn. ClubMatch sẽ xem và báo cho bạn.",
       "daRutDonTruong": "Đã rút đơn.",
       "daDuyetTruong": "Đã duyệt. Trường có đường dẫn {slug}.",
-      "daTuChoiTruong": "Đã từ chối đơn."
+      "daTuChoiTruong": "Đã từ chối đơn.",
+      "nhay": {
+        "label": "Trên trang này",
+        "gd": "Giai đoạn",
+        "buoi": "Buổi",
+        "clb": "Câu lạc bộ",
+        "nhom": "Nhóm dự trữ",
+        "xuat": "Tải tệp"
+      },
+      "xoaBuoiHoi": "Xóa buổi {ten}? Không hoàn tác được.",
+      "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Không hoàn tác được.",
+      "xoaHan": "Xóa hẳn"
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -676,7 +733,6 @@
       "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
       "canDuyet": "Câu lạc bộ này cần ban quản lý duyệt trước khi mở đăng ký.",
       "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
-      "thuThachLink": "Soạn thử thách vào câu lạc bộ Tuyển chọn",
       "lopChuNhiemLink": "Lớp chủ nhiệm"
     },
     "loi": {
@@ -833,7 +889,7 @@
       "moNut": "Xem tiến độ",
       "moTa": "Số em đã nộp, đang nháp và chưa bắt đầu theo lớp. Chỉ có số đếm, không có nguyện vọng của ai.",
       "chuaMo": "Cổng đăng ký chưa mở, nên chưa có số liệu.",
-      "tong": "Đã nộp {nop} trên {tong} em",
+      "tong": "Đã nộp: {nop}/{tong} em",
       "lop": "Lớp",
       "khongLop": "Chưa có lớp",
       "daNop": "Đã nộp",
@@ -1047,7 +1103,6 @@
   "portal": {
     "school": "Trường",
     "account": "Tài khoản",
-    "soon": "Các chức năng của học kỳ, câu lạc bộ và đăng ký sẽ có ở bước tiếp theo.",
     "signOut": "Đăng xuất",
     "student": {
       "title": "Trang học sinh",
@@ -1061,9 +1116,33 @@
       "title": "Trang quản trị trường",
       "lede": "Nơi chạy học kỳ, duyệt thành viên và công bố kết quả."
     },
+    "adminHome": {
+      "hocKyTieuDe": "Học kỳ",
+      "chuaCo": "Trường chưa có học kỳ nào. Hãy tạo học kỳ đầu tiên.",
+      "loiDoc": "Chưa đọc được danh sách học kỳ. Mở trang Học kỳ để thử lại.",
+      "mo": "Mở",
+      "tienDo": "Tiến độ đăng ký",
+      "tatCa": "Xem tất cả học kỳ",
+      "taoDau": "Tạo học kỳ đầu tiên"
+    },
     "super": {
       "title": "Quản trị hệ thống",
       "lede": "Duyệt trường mới và theo dõi hạn mức."
+    }
+  },
+  "congTab": {
+    "label": "Các mục",
+    "hs": {
+      "dangKy": "Đăng ký",
+      "thuThach": "Thử thách"
+    },
+    "gv": {
+      "clb": "Câu lạc bộ",
+      "thuThach": "Thử thách"
+    },
+    "qt": {
+      "hocKy": "Học kỳ",
+      "tienDo": "Tiến độ"
     }
   },
   "dangKy": {
@@ -1088,7 +1167,7 @@
     },
     "cho": {
       "dem": "{n} người đã chọn / {cho} chỗ",
-      "nhan": "{n} người đã chọn trên {cho} chỗ",
+      "nhan": "{n} người đã chọn, có {cho} chỗ",
       "dong": "Đông",
       "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
     },
@@ -1102,7 +1181,7 @@
       "xuongChu": "Xuống",
       "keo": "Kéo {ten} để đổi thứ tự"
     },
-    "vaoViTri": "Câu lạc bộ {ten}, vị trí {vt} trên {tong}",
+    "vaoViTri": "Câu lạc bộ {ten}, vị trí {vt}/{tong}",
     "huyChuong": {
       "tieuDe": "Huy chương",
       "goiY": "Huy chương cho nhà trường biết em ưu tiên điều gì khi nhiều bạn cùng chọn. Em có thể đổi tự do; ban đầu máy gợi ý theo thứ tự em vừa xếp.",
@@ -1331,8 +1410,7 @@
       "daNop": "Đã nộp",
       "chuaLam": "Chưa làm",
       "dangLam": "Đang làm dở",
-      "dongLuc": "Đóng lúc {gio}",
-      "veDangKy": "Về đăng ký"
+      "dongLuc": "Đóng lúc {gio}"
     },
     "trang": {
       "chuaMoDangKy": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
@@ -1359,7 +1437,7 @@
       "han": "hạn nộp {gio}",
       "matMang": "Mất kết nối. Bài đã lưu đến câu trước. Giữ nguyên trang này, có mạng lại em sẽ làm tiếp.",
       "thuLai": "Thử lại",
-      "cauSo": "Câu {so} trên {tong}",
+      "cauSo": "Câu {so}/{tong}",
       "nhacNhanh": "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi.",
       "hetGioCau": "Câu trước đã quá {giay} giây nên được tính là bỏ trống.",
       "chonDapAn": "Chọn một đáp án",

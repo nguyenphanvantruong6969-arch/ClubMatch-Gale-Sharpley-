@@ -3,11 +3,13 @@ import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TienDoLive from "@/components/hoc_ky/TienDoLive";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg, docTienDo } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { tabQuanTri } from "@/lib/portal/tab_cong";
 import { nhacDangKyAction } from "../../actions";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +23,7 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
@@ -36,9 +39,10 @@ export default async function Page({ params, searchParams }: {
   const daQuaMo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("OPEN");
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
+      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc(k as never))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
+        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
         <h1>{t("tienDo.tieuDe")}</h1>
         <p className="lede">{t("tienDo.moTa")}</p>
       </div>

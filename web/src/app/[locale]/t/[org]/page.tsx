@@ -3,10 +3,12 @@ import FlashView from "@/components/hoc_ky/Flash";
 import PhieuThietLapForm, { type NhanPhieu } from "@/components/hoc_ky/PhieuThietLapForm";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { loaiBiKhoa } from "@/lib/hoc_ky/loai_clb";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { tabGiaoVien } from "@/lib/portal/tab_cong";
 import { luuPhieu } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +20,7 @@ export default async function Page({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
@@ -45,11 +48,11 @@ export default async function Page({ params, searchParams }: {
   const sa = (c: Clb) => c.setup_answers as Record<string, unknown>;
   return (
     <div className="wrap page portal">
+      <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc(k as never))} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("giaoVien.title")}</h1>
         <p className="lede">{t("giaoVien.lede")}</p>
-        <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach`)}>{t("giaoVien.thuThachLink")}</a>
         {(chuNhiem.data ?? []).length > 0 && <a className="btn btn-primary" href={hrefCong(locale, `/t/${org}/lop`)}>{t("giaoVien.lopChuNhiemLink")}</a>}
       </div>
       {flash && "ok" in flash

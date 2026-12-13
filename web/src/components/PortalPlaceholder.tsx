@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
-/** Empty portal shell (W2). Terms, clubs and registration arrive in W3. */
+/** Simple portal shell: title, school, account and sign-out. */
 export default function PortalPlaceholder({ kind, org, email }: { kind: "student" | "staff" | "admin" | "super"; org?: string; email: string }) {
   const t = useTranslations("portal");
   return (
@@ -20,7 +20,6 @@ export default function PortalPlaceholder({ kind, org, email }: { kind: "student
         <dt>{t("account")}</dt>
         <dd>{email}</dd>
       </dl>
-      <p className="note">{t("soon")}</p>
       <p>
         <Link href="/sign-out" className="btn btn-secondary">
           {t("signOut")}

@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DangKyForm from "@/components/dang_ky/DangKyForm";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
@@ -10,6 +11,7 @@ import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { privateMetadata } from "@/lib/seo";
 import { SLUG } from "@/lib/portal/dieu_huong";
+import { tabHocSinh } from "@/lib/portal/tab_cong";
 
 export const dynamic = "force-dynamic";
 
@@ -26,18 +28,21 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const td = await getTranslations({ locale, namespace: "dangKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tc = await getTranslations({ locale, namespace: "congTab" });
+  const tabs = <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "dangKy", (k) => tc(k as never))} />;
   if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   const r = await docTrangDangKy(p.rest, o.data.id);
-  if (!r.ok) return <TrangCan tieuDe={td("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
-  if (!r.data) return <TrangCan tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
+  if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
+  if (!r.data) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
   const d = r.data;
   if (d.hocKy.phase !== "OPEN") {
     return (
       <div className="wrap page portal">
+        {tabs}
         <div className="page-head">
           <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
           <h1>{td("title")}</h1>
@@ -49,6 +54,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   }
   return (
     <div className="wrap page portal">
+      {tabs}
       <div className="page-head">
         <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
         <h1>{td("title")}</h1>
