@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Hook Stop: khi ngữ cảnh vượt ngưỡng (mặc định 400k token), yêu cầu Claude
-ghi bàn giao vào docs/phien/<nhánh>.md rồi dừng để mở phiên mới.
+ghi bàn giao vào docs/phien/<nhánh>.md. Có vai (coord/impl/tester): bàn giao rồi dừng để phiên kế thay.
+Không vai (TL2): bàn giao rồi làm tiếp; tệp bàn giao còn mới (< HANDOFF_MOI_GIAY, mặc định 1 giờ) thì im.
 
 Kích thước lấy từ mục `usage` cuối cùng của transcript; không có thì ước bytes/4.
 Chặn tối đa một lần mỗi lượt (stop_hook_active). Đổi ngưỡng: biến môi trường HANDOFF_TOKENS,
@@ -10,6 +11,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 NGUONG = int(os.environ.get("HANDOFF_TOKENS", "400000"))
 
@@ -84,11 +86,27 @@ def loi_nhan(vai: dict, nhanh: str, nguong: int) -> str:
             "coordinator, send_message the new id to every live child, PushNotification to Truong. "
             "Do not start new work."
         )
+    # Không vai (phiên lẻ, TL2): ghi bàn giao rồi LÀM TIẾP. Trước đây câu này bảo phiên nhờ Truong mở
+    # phiên mới và dán prompt — phiên dừng chờ người, việc đứng hàng giờ. Tệp bàn giao là điểm phục hồi
+    # nếu phiên bị nén ngữ cảnh hoặc đứt; có công cụ create_session thì tự mở phiên kế.
     return (
         dau + f"Update {tep} (create from docs/phien/_TEMPLATE.md if missing): " + chung
-        + "Then tell Truong to open a NEW session with the prompt: "
-        f"'Read CLAUDE.md and {tep}, then continue.' Do not start new work."
+        + "Then keep working on the task: the file is your recovery point. Do not ask Truong to open a new "
+        f"session. If you have create_session, you may start a successor yourself with the prompt "
+        f"'Read CLAUDE.md and {tep}, then continue.' and stop."
     )
+
+
+MOI_GIAY = int(os.environ.get("HANDOFF_MOI_GIAY", "3600"))
+
+
+def ban_giao_con_moi(goc: str, nhanh: str) -> bool:
+    """Phiên không vai làm tiếp sau khi bàn giao: tệp vừa ghi (< 1 giờ) thì không nhắc lại mỗi lượt."""
+    tep = os.path.join(goc, "docs", "phien", nhanh.replace("/", "__") + ".md")
+    try:
+        return time.time() - os.path.getmtime(tep) < MOI_GIAY
+    except OSError:
+        return False
 
 
 def main() -> int:
@@ -110,6 +128,8 @@ def main() -> int:
         ).stdout.strip() or "unknown"
     except Exception:
         nhanh = "unknown"
+    if not vai.get("vai") and ban_giao_con_moi(goc, nhanh):
+        return 0
     sys.stderr.write(loi_nhan(vai, nhanh, nguong))
     return 2
 

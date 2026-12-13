@@ -7,6 +7,14 @@
 - Kiểm trên bản build chạy cục bộ: `Page.getInstallabilityErrors` của Chrome trả danh sách rỗng, manifest không lỗi. Chưa kiểm trên bản xem trước trên Vercel.
 - Tests: `web/tests/ung_dung_cai_dat.test.ts` (trường manifest, màu trùng tokens và layout, tệp PNG có thật và đúng kích thước khai báo, không có tệp hay lời gọi đăng ký service worker).
 
+
+## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
+
+- `CLAUDE.md`: thêm mục Autonomy (chọn mặc định an toàn rồi làm tiếp; chỉ hỏi về tài khoản, khoá bí mật, tiền, thao tác phá CSDL Neon chính, force-push, đổi bất biến; gom câu hỏi một lần), Done (5 bước tới PR + CI xanh), CI (chờ sự kiện PR, không poll; tối đa 3 vòng sửa), lệnh kiểm cho `web/`. Luật 6: việc vướng thì bỏ qua + ghi «Needs Truong», không dừng cả việc; gói web/dev và migration web không còn là việc vướng. Luật 7: cho subagent đọc, và làm checker chỉ cho việc cỡ M/L (Truong chọn 12/12; cỡ S tự soát). Quy trình nhiều phiên: phiên tự mở phiên kế/phiên soát, không nhờ Truong dán prompt.
+- `.claude/settings.json`: danh sách lệnh chạy không cần hỏi (pytest, kiem_nhanh, ruff, npm lint/typecheck/test/build, git trên `claude/…`, gh đọc), lệnh phải hỏi (force-push ở mọi dạng kể cả cờ đặt sau tên nhánh `claude/x --force`/`-f`/`--force-with-lease` và refspec `+claude/x`, push lên main kể cả `claude/x:main`, xoá nhánh, `--mirror`/`--all`, `reset --hard`, `rm -rf`, xoá/khôi phục Neon; luật «ask» thắng luật «allow» theo tài liệu Claude Code), cấm đọc `.env`.
+- `.claude/hooks/chua_xong_khi_dung.py` (mới): hook Stop nhắc một lần khi nhánh `claude/…` còn tệp chưa commit hoặc commit chưa đẩy. `handoff_khi_day_ngu_canh.py`: phiên không vai ghi bàn giao rồi làm tiếp (trước: bảo Truong mở phiên mới), tệp bàn giao còn mới (< 1 giờ) thì không nhắc lại.
+- `docs/phien/_GIAO_THUC_GON.md`: coder tự mở checker. `TAI_LIEU_DU_LIEU.md` mục 4 tả settings mới.
+- Tests: `tests/test_hook_chua_xong.py` (mới, 6), `tests/test_hook_ban_giao.py` (8, đổi 2 test theo hành vi mới, thêm 2). Không đổi mã sản phẩm, thuật toán, schema, CSV.
 ## 2026-12-12 — UI9 (web): ô điểm trống trong bản chạy thử nói rõ nghĩa là "chưa thi"
 
 - `web/src/components/demo/DemoClient.tsx`: trong bảng "Đổi điểm hoặc thứ tự nguyện vọng", ô điểm của một số bạn để trống mà không giải thích, trông như bị lỗi. Nay ô trống hiện chữ mờ "chưa thi" / "no test", và dòng gợi ý giải thích bạn không có điểm thì xếp sau các bạn có điểm (đúng quy tắc của phần mềm). Không đổi dữ liệu mẫu hay cách xếp.
