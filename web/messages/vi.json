@@ -194,7 +194,23 @@
     "steps": {
       "s1": {
         "name": "Đăng ký nguyện vọng",
-        "body": "Học sinh chọn các câu lạc bộ mình muốn và xếp theo thứ tự từ thích nhất. Câu lạc bộ có ba loại: tự do (ai cũng vào được), giới hạn (có số chỗ) và tuyển chọn (có số chỗ và bài thi). Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng để nói câu lạc bộ nào quan trọng nhất; mỗi câu lạc bộ nhận tối đa một huy chương."
+        "body": "Học sinh chọn các câu lạc bộ mình muốn và xếp theo thứ tự, thích nhất lên đầu.",
+        "typesLead": "Câu lạc bộ có ba loại:",
+        "types": [
+          {
+            "name": "Tự do",
+            "body": "ai chọn cũng vào được."
+          },
+          {
+            "name": "Giới hạn",
+            "body": "có số chỗ."
+          },
+          {
+            "name": "Tuyển chọn",
+            "body": "có số chỗ và một bài thi ngắn."
+          }
+        ],
+        "medals": "Mỗi buổi học sinh có ba huy chương vàng, bạc, đồng để nói câu lạc bộ nào quan trọng nhất. Mỗi câu lạc bộ nhận tối đa một huy chương."
       },
       "s2": {
         "name": "Thử thách",
@@ -215,58 +231,73 @@
   },
   "faq": {
     "lede": "Câu trả lời ngắn cho những điều học sinh, phụ huynh và nhà trường hay hỏi.",
-    "items": [
+    "groups": [
       {
-        "q": "Xếp đúng thứ tự mình thích có bị thiệt không?",
-        "a": "Không. Cách xếp này do học sinh đề nghị trước (Gale và Shapley, 1962). Khi quy tắc ưu tiên của câu lạc bộ đã cố định, khai thật thứ tự mong muốn là cách tốt nhất cho học sinh, nên không cần tính toán xem câu lạc bộ nào ít người chọn."
+        "title": "Đăng ký và xếp chỗ",
+        "items": [
+          {
+            "q": "Xếp đúng thứ tự mình thích có bị thiệt không?",
+            "a": "Không. Cách xếp này do học sinh đề nghị trước (Gale và Shapley, 1962). Khi quy tắc ưu tiên của câu lạc bộ đã cố định, khai thật thứ tự mong muốn là cách tốt nhất cho học sinh, nên không cần tính toán xem câu lạc bộ nào ít người chọn."
+          },
+          {
+            "q": "Có ba loại câu lạc bộ khác nhau thế nào?",
+            "a": "Tự do: không giới hạn, ai chọn cũng vào được. Giới hạn: có số chỗ, ưu tiên theo huy chương rồi bốc thăm. Tuyển chọn: có số chỗ và bài thi, ưu tiên theo điểm thi trước."
+          },
+          {
+            "q": "Huy chương là gì?",
+            "a": "Mỗi buổi học sinh có ba huy chương vàng, bạc, đồng. Huy chương nói câu lạc bộ nào quan trọng với mình hơn khi cần phân biệt giữa các bạn ngang nhau. Mỗi câu lạc bộ nhận tối đa một huy chương."
+          },
+          {
+            "q": "Bốc thăm hoạt động thế nào?",
+            "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một mã khởi tạo luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+          },
+          {
+            "q": "Em không đăng ký kịp thì sao?",
+            "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong buổi đó, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
+          },
+          {
+            "q": "Nếu bị từ chối ở mọi nguyện vọng?",
+            "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
+          }
+        ]
       },
       {
-        "q": "Bốc thăm hoạt động thế nào?",
-        "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một mã khởi tạo luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+        "title": "Ai xem được, và khi có sai sót",
+        "items": [
+          {
+            "q": "Ai xem được kết quả của em?",
+            "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
+          },
+          {
+            "q": "Em thấy kết quả sai thì sao?",
+            "a": "Thiết kế cho phép học sinh gửi khiếu nại và nhà trường xem lại theo quy tắc đã công bố. Vì mọi lần chạy đều ghi lại và lặp lại được, nhà trường có thể kiểm tra từng bước."
+          },
+          {
+            "q": "Dữ liệu của em được lưu ở đâu?",
+            "a": "Các trang giới thiệu không lưu dữ liệu học sinh. Cơ sở dữ liệu tài khoản của trường đặt ở Singapore. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
+          }
+        ]
       },
       {
-        "q": "Huy chương là gì?",
-        "a": "Mỗi ngày học sinh có ba huy chương vàng, bạc, đồng. Huy chương nói câu lạc bộ nào quan trọng với mình hơn khi cần phân biệt giữa các bạn ngang nhau. Mỗi câu lạc bộ nhận tối đa một huy chương."
-      },
-      {
-        "q": "Có ba loại câu lạc bộ khác nhau thế nào?",
-        "a": "Tự do: không giới hạn, ai chọn cũng vào được. Giới hạn: có số chỗ, ưu tiên theo huy chương rồi bốc thăm. Tuyển chọn: có số chỗ và bài thi, ưu tiên theo điểm thi trước."
-      },
-      {
-        "q": "Em không đăng ký kịp thì sao?",
-        "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong ngày, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
-      },
-      {
-        "q": "Nếu bị từ chối ở mọi nguyện vọng?",
-        "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
-      },
-      {
-        "q": "Bản chạy thử có phải phần mềm thật không?",
-        "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu."
-      },
-      {
-        "q": "Con số trên trang này có phải khảo sát thật không?",
-        "a": "Không. Mọi số liệu kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa công bố khảo sát hay thống kê thật."
-      },
-      {
-        "q": "Dữ liệu của em được lưu ở đâu?",
-        "a": "Các trang giới thiệu không lưu dữ liệu học sinh. Cơ sở dữ liệu tài khoản của trường đặt ở Singapore. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
-      },
-      {
-        "q": "Ai xem được kết quả của em?",
-        "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
-      },
-      {
-        "q": "Em thấy kết quả sai thì sao?",
-        "a": "Thiết kế cho phép học sinh gửi khiếu nại và nhà trường xem lại theo quy tắc đã công bố. Vì mọi lần chạy đều ghi lại và lặp lại được, nhà trường có thể kiểm tra từng bước."
-      },
-      {
-        "q": "Vì sao gọi là Gale–Shapley?",
-        "a": "Đó là tên hai nhà toán học David Gale và Lloyd Shapley, người công bố thuật toán năm 1962. Lloyd Shapley cùng Alvin Roth nhận giải Nobel Kinh tế năm 2012 cho các nghiên cứu về cách ghép cặp ổn định."
-      },
-      {
-        "q": "Có dùng được khi không có mạng không?",
-        "a": "Có. Phần mềm Windows chạy ngoại tuyến cho một trường và là công cụ đối chiếu với bản web."
+        "title": "Về dự án và bản chạy thử",
+        "items": [
+          {
+            "q": "Bản chạy thử có phải phần mềm thật không?",
+            "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu."
+          },
+          {
+            "q": "Các con số trên trang web này có lấy từ khảo sát thật không?",
+            "a": "Không. Mọi số liệu kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa công bố khảo sát hay thống kê thật."
+          },
+          {
+            "q": "Vì sao gọi là Gale–Shapley?",
+            "a": "Đó là tên hai nhà toán học David Gale và Lloyd Shapley, người công bố thuật toán năm 1962. Lloyd Shapley cùng Alvin Roth nhận giải Nobel Kinh tế năm 2012 cho các nghiên cứu về cách ghép cặp ổn định."
+          },
+          {
+            "q": "Có dùng được khi không có mạng không?",
+            "a": "Có. Phần mềm Windows chạy ngoại tuyến cho một trường và là công cụ đối chiếu với bản web."
+          }
+        ]
       }
     ]
   },
