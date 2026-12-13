@@ -8,6 +8,7 @@ import {
   datHuyChuongVaoO, dichChuyen, dua, giuHuyChuong, kiemTraNop, mucCho, themVaoDanhSach, thanhPayload, type ClbDangKy, type NgayDangKy, type Phieu,
 } from "@/lib/hoc_ky/phieu_dang_ky";
 import type { Loi } from "@/lib/db/rest";
+import ChiTietClb from "./ChiTietClb";
 
 type Cho = Record<string, { chosen: number; capacity: number | null }>;
 type Buoc = { kieu: "chon" | "xep"; ngay: number } | { kieu: "xem" };
@@ -120,7 +121,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                 const chon = t0.thuTu.includes(c.id);
                 const m = mucCho(cho[c.id]?.chosen ?? 0, c.type === "FREE" ? null : cho[c.id]?.capacity ?? null);
                 return (
-                  <li key={c.id}>
+                  <li key={c.id} className="tile-item">
                     <button
                       type="button" className="tile" aria-pressed={chon}
                       onClick={() => capNhat(d.id, (x) => (chon ? boKhoiDanhSach(x, c.id, loaiCua) : themVaoDanhSach(x, c.id, loaiCua)))}
@@ -140,6 +141,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                       </span>
                       <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t("chon.chon")}</span>
                     </button>
+                    <ChiTietClb clb={c} />
                   </li>
                 );
               })}

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — F3/A3 (web): thẻ chi tiết câu lạc bộ ở bước chọn
+
+- `web/src/components/dang_ky/ChiTietClb.tsx` (mới): cạnh mỗi thẻ CLB ở bước chọn có nút "Chi tiết" mở hộp thoại (thẻ `<dialog>` gốc): tên, loại, mô tả, sức chứa phòng, và với CLB Tuyển chọn là khung giờ thử thách (hoặc câu "giờ thử thách hiện sau khi em chọn câu lạc bộ này" khi RLS chưa cho thấy). Escape hoặc nút Đóng đóng hộp, focus về lại nút đã mở. Nút chọn CLB không đổi.
+- `web/src/lib/dang_ky/chi_tiet.ts` (mới, thuần) dựng nội dung; `du_lieu.ts` đọc thêm `room_capacity` và `ganThuThach` đọc khung giờ thử thách qua phiên của học sinh (lỗi đọc thì bỏ qua). `ClbDangKy` thêm hai trường tuỳ chọn chỉ để hiển thị. Chưa có ảnh: route media hiện chỉ phục vụ bài làm, không phục vụ ảnh CLB.
+- Lời mới `dangKy.chiTiet` (vi/en). Tests: `web/tests/the_clb.test.ts` (11, gồm payload gửi đi y hệt).
+
 ## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `CLAUDE.md`: thêm mục Autonomy (chọn mặc định an toàn rồi làm tiếp; chỉ hỏi về tài khoản, khoá bí mật, tiền, thao tác phá CSDL Neon chính, force-push, đổi bất biến; gom câu hỏi một lần), Done (5 bước tới PR + CI xanh), CI (chờ sự kiện PR, không poll; tối đa 3 vòng sửa), lệnh kiểm cho `web/`. Luật 6: việc vướng thì bỏ qua + ghi «Needs Truong», không dừng cả việc; gói web/dev và migration web không còn là việc vướng. Luật 7: cho subagent đọc, và làm checker chỉ cho việc cỡ M/L (Truong chọn 12/12; cỡ S tự soát). Quy trình nhiều phiên: phiên tự mở phiên kế/phiên soát, không nhờ Truong dán prompt.

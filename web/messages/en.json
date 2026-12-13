@@ -895,6 +895,18 @@
       "dong": "Popular",
       "tuDo": "Free club: there is always room for you."
     },
+    "chiTiet": {
+      "mo": "Details",
+      "moNhan": "See details for {ten}",
+      "khongMoTa": "This club has no description yet.",
+      "sucChua": "Room capacity",
+      "soCho": "{n, plural, one {# seat} other {# seats}}",
+      "khongRo": "Not given",
+      "thuThach": "Challenge",
+      "khungGio": "From {mo} to {dong}",
+      "sauKhiChon": "The challenge time shows after you pick this club.",
+      "dong": "Close"
+    },
     "xep": {
       "tieuDe": "Rank your choices",
       "goiY": "Put your favourite club first. Drag with the ⠿ handle, or use the Up / Down buttons.",
