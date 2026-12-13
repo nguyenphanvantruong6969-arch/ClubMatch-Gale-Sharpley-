@@ -231,3 +231,54 @@ def test_hat_giong_chi_admin_doc(pg):  # noqa: F811
     assert _doc(pg, "a1", pre, "select count(*) from public.term_lottery;") == "1"
     assert _doc(pg, "s1", pre, "select count(*) from public.term_lottery;") == "0"
     assert _doc(pg, "a2", pre, "select count(*) from public.term_lottery;") == "0"
+
+
+# ------------------------------------------------------------------ du lieu doi sau lan xep -> khong cong bo duoc
+DOI_DU_LIEU = {
+    "suc_chua": "update public.club set capacity = coalesce(capacity, 0) + 1 where id = '%s';" % G["LD"],
+    "ten_clb": "update public.club set name = name || ' 2' where id = '%s';" % G["LD"],
+    "hoc_sinh_nghi": "update public.membership set status = 'left' where user_id = '%s' and role = 'student';" % U["s2"],
+    "lop": "update public.membership set class_name = '12Z' where user_id = '%s' and role = 'student';" % U["s1"],
+}
+
+
+@pytest.mark.parametrize("doi", sorted(DOI_DU_LIEU))
+def test_du_lieu_doi_sau_lan_xep_thi_khong_chon_duoc(pg, doi):  # noqa: F811
+    rc, out, err = _as(pg, "a1", _lan(pg) + DOI_DU_LIEU[doi],
+                       "select public.chon_lan_xep(%s)::text; reset role; "
+                       "select count(*) from public.allocation_run where chosen_at is not null; "
+                       "select allocation_done_at is null from public.term where id = '%s';" % (MOI, G["TD"]))
+    assert rc == 0, err
+    dong = out.splitlines()
+    assert _ma(json.loads(dong[0])) == "du_lieu_da_doi"
+    assert dong[1:] == ["0", "t"]
+
+
+def test_xep_lai_sau_khi_doi_thi_chon_duoc(pg):  # noqa: F811
+    pre = _lan(pg) + DOI_DU_LIEU["suc_chua"] + _lan(pg)
+    rc, out, err = _as(pg, "a1", pre, "select public.chon_lan_xep(%s)::text;" % MOI)
+    assert rc == 0, err
+    assert json.loads(out.splitlines()[0])["ok"]
+
+
+def test_lan_xep_khong_co_dau_van_tay_thi_khong_chon_duoc(pg):  # noqa: F811
+    pre = ("insert into public.term_lottery (term_id, org_id, seed) values ('%(t)s', '%(o)s', 9); "
+           "insert into public.allocation_run (org_id, term_id, seed, input_hash, result_hash) "
+           "values ('%(o)s', '%(t)s', 9, '%(h)s', '%(h)s');" % {"t": G["TD"], "o": ORG1, "h": HASH})
+    rc, out, err = _as(pg, "a1", pre, "select public.chon_lan_xep(%s)::text;" % MOI)
+    assert rc == 0, err
+    assert _ma(json.loads(out.splitlines()[0])) == "du_lieu_da_doi"
+
+
+def test_ghi_so_dau_van_tay_luc_doc(pg):  # noqa: F811
+    """Dau van tay lay_hat_giong tra truoc khi doc: dung thi ghi duoc; du lieu doi giua chung thi tu choi, khong luu gi."""
+    rows = _rows(_dong("s1"), _dong("s2", club="FD", rank=None))
+    dvt = "(public.lay_hat_giong('%s', '%s') -> 'data' ->> 'dau_van_tay')" % (G["TD"], U["a1"])
+    seed = "(select seed from public.term_lottery where term_id = '%s')" % G["TD"]
+    ghi = "public.ghi_lan_xep('%s', '%s', %s, '%s', '%s', %s, %%s)" % (G["TD"], U["a1"], seed, HASH, HASH, rows)
+    out = _dv(pg, "select %s ~ '^[0-9a-f]{64}$'; select %s::text; select %s::text; select count(*) from public.allocation_run;"
+              % (dvt, ghi % dvt, ghi % ("'%s'" % ("b" * 64)),))
+    assert out[0] == "t"
+    assert json.loads(out[1])["ok"]
+    assert _ma(json.loads(out[2])) == "du_lieu_da_doi"
+    assert out[3] == "1"

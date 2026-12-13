@@ -152,7 +152,8 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   v_ngay date := (now() at time zone 'utc')::date;
-  v_tran integer := least(greatest(coalesce(p_toi_da, 0), 0), 300);
+  -- Tran cung 100 thu/ngay: Brevo Free 300/ngay dung chung voi ma dang nhap, chua 200 cho ma dang nhap.
+  v_tran integer := least(greatest(coalesce(p_toi_da, 0), 0), 100);
   v_da   integer;
   v_con  integer;
   v_muc  jsonb;

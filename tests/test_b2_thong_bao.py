@@ -6,6 +6,8 @@ Moi lan thu nam trong BEGIN ... ROLLBACK.
 """
 import json
 
+import pytest
+
 from test_w2_rls import ORG1, U, _as, pg  # noqa: F401
 from test_w3_rls import G, du_lieu_w3  # noqa: F401
 from test_w3_l4 import _ngay
@@ -206,8 +208,18 @@ def test_che_do_chi_doc_khong_lay_thu(pg):  # noqa: F811
     assert out.splitlines() == ["[]", "0"]
 
 
-def test_tran_khong_vuot_300(pg):  # noqa: F811
-    pre = HAN_5H + XAC_MINH + "insert into public.email_quota (day, sent) values ((now() at time zone 'utc')::date, 299);"
+def test_tran_khong_vuot_100(pg):  # noqa: F811
+    pre = HAN_5H + XAC_MINH + "insert into public.email_quota (day, sent) values ((now() at time zone 'utc')::date, 99);"
     rc, out, err = _dich_vu(pg, pre, "select public.quet_nhac_han(); select public.lay_thu_can_gui(100000)::text;")
     assert rc == 0, err
     assert len(json.loads(out.splitlines()[1])) == 1
+
+
+@pytest.mark.parametrize("xin", [101, 300, 5000])
+def test_tran_cung_100_thu_moi_ngay(pg, xin):  # noqa: F811
+    """Da gui 100 thu hom nay: xin bao nhieu cung khong lay them (chua 200 thu Brevo cho ma dang nhap)."""
+    pre = HAN_5H + XAC_MINH + "insert into public.email_quota (day, sent) values ((now() at time zone 'utc')::date, 100);"
+    rc, out, err = _dich_vu(pg, pre, "select public.quet_nhac_han(); select public.lay_thu_can_gui(%d)::text;" % xin)
+    assert rc == 0, err
+    assert json.loads(out.splitlines()[-1]) == []
+

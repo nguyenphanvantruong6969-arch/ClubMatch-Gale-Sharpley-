@@ -22,11 +22,13 @@ describe("B2 thông báo trong ứng dụng", () => {
 });
 
 describe("B2 thư nhắc", () => {
-  it("hạn mức ngày mặc định 200, không vượt 300, không âm", () => {
-    expect(tranNgay({})).toBe(200);
-    expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "1000" })).toBe(300);
+  it("hạn mức ngày mặc định 100, không vượt 100 (chừa 200 thư Brevo cho mã đăng nhập), hạ được, không âm", () => {
+    expect(tranNgay({})).toBe(100);
+    expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "1000" })).toBe(100);
+    expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "250" })).toBe(100);
+    expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "40" })).toBe(40);
     expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "-5" })).toBe(0);
-    expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "abc" })).toBe(200);
+    expect(tranNgay({ EMAIL_THONG_BAO_TOI_DA: "abc" })).toBe(100);
   });
   it("thiếu cấu hình thì chỉ trả TÊN biến thiếu", () => {
     expect(cauHinhThu({})).toEqual({ ok: false, thieu: ["BREVO_API_KEY", "EMAIL_GUI_TU"] });

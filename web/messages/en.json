@@ -854,6 +854,7 @@
       "hat_giong_da_khoa": "This term's lottery seed is locked and cannot change.",
       "qua_nhieu_lan_xep": "{toi_da} runs in the last hour. Wait a while and try again.",
       "khong_phai_lan_moi_nhat": "Only the latest run can be chosen. To use an older one, run again: the same data gives the same result.",
+      "du_lieu_da_doi": "Clubs, places, students, choices or scores changed after this run. Run again, then choose the new run.",
       "khong_co_hoc_sinh": "The school has no active students to allocate.",
       "dk_chot_seed_sai": "The lottery seed is not valid.",
       "phan_hoi_da_dong": "Feedback for this term is closed.",

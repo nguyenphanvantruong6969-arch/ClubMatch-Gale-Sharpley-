@@ -854,6 +854,7 @@
       "hat_giong_da_khoa": "Số bốc thăm của học kỳ đã khoá và không đổi được.",
       "qua_nhieu_lan_xep": "Đã xếp {toi_da} lần trong một giờ qua. Đợi một lúc rồi thử lại.",
       "khong_phai_lan_moi_nhat": "Chỉ chọn được lần xếp mới nhất. Muốn dùng lại lần cũ, hãy xếp lại: cùng dữ liệu sẽ ra cùng kết quả.",
+      "du_lieu_da_doi": "CLB, chỉ tiêu, học sinh, nguyện vọng hoặc điểm đã đổi sau lần xếp này. Hãy xếp lại rồi chọn lần mới.",
       "khong_co_hoc_sinh": "Trường chưa có học sinh đang học nào để xếp.",
       "dk_chot_seed_sai": "Số bốc thăm không hợp lệ.",
       "phan_hoi_da_dong": "Đã hết thời gian trả lời phản hồi cho học kỳ này.",

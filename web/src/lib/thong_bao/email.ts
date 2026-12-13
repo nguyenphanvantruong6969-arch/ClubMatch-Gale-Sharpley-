@@ -15,9 +15,10 @@ export type ThuCanGui = {
 
 export type CauHinhThu = { khoa: string; guiTu: string; tenGui: string; trangChu: string };
 
-/** Brevo Free cho 300 thư/ngày, dùng chung với mã đăng nhập: mặc định để 200 cho thông báo. */
-export const TRAN_MAC_DINH = 200;
-export const TRAN_TOI_DA = 300;
+/** Brevo Free cho 300 thư/ngày, dùng chung với mã đăng nhập: thư thông báo tối đa 100/ngày, chừa 200 cho mã đăng nhập.
+ *  Hàm SQL lay_thu_can_gui cũng chặn cứng ở 100, biến môi trường chỉ hạ được, không nâng được. */
+export const TRAN_MAC_DINH = 100;
+export const TRAN_TOI_DA = 100;
 
 export function tranNgay(env: Record<string, string | undefined>): number {
   const raw = env.EMAIL_THONG_BAO_TOI_DA;

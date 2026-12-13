@@ -8,6 +8,9 @@
 --     giai doan, hat giong da khoa; ghi trong MOT giao dich (mot cau lenh ham).
 --   * public.chon_lan_xep(run): admin chon lan xep MOI NHAT lam ket qua chinh thuc -> term.allocation_done_at (mo khoa
 --     ALLOCATED -> PUBLISHED trong kiem_tra_chuyen). Tu PUBLISHED tro di khong doi duoc nua.
+--   * Dau van tay du lieu dau vao (app.dau_van_tay_xep): moi lan xep luu dau van tay cua buoi, CLB, hoc sinh, phieu da nop,
+--     nguyen vong, huy chuong, bai thi va diem LUC DONG CO DOC. chon_lan_xep tu choi (du_lieu_da_doi) neu du lieu da doi
+--     sau lan xep do: admin phai xep lai truoc khi cong bo.
 --   * Hoc sinh chi doc dong cua chinh minh, cua lan da chon, khi hoc ky tu PUBLISHED tro di (C2 dung).
 -- Tra {ok, data, errors}. Bang moi gan trigger chi doc (A6); ham dich vu tu kiem tra che do chi doc.
 
@@ -26,6 +29,7 @@ create table if not exists public.allocation_run (
   input_hash  text not null check (input_hash ~ '^[0-9a-f]{64}$'),
   result_hash text not null check (result_hash ~ '^[0-9a-f]{64}$'),
   stats       jsonb not null default '{}'::jsonb,
+  dau_van_tay text check (dau_van_tay is null or dau_van_tay ~ '^[0-9a-f]{64}$'),  -- null: khong ro du lieu -> khong cong bo duoc
   created_by  uuid,                         -- khong khoa ngoai: dau vet song sot khi xoa tai khoan
   created_at  timestamptz not null default clock_timestamp(),
   chosen_at   timestamptz
@@ -89,6 +93,45 @@ select app.gan_chan_chi_doc('public.term_lottery');
 select app.gan_chan_chi_doc('public.allocation_run');
 select app.gan_chan_chi_doc('public.allocation_result');
 
+-- ------------------------------------------------------------------ dau van tay du lieu dau vao cua dong co
+-- sha256 cua moi dong ma dong co doc (cung cac cot docNguonXuat doc), sap thu tu co dinh. row(...)::text giu null khac rong.
+create or replace function app.dau_van_tay_xep(p_term uuid) returns text
+language sql stable security definer set search_path = ''
+as $$
+  select encode(sha256(convert_to(concat_ws(E'\n',
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(d.id, d.label, d.weekday)::text as x from public.session_day d where d.term_id = p_term) k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(c.id, c.day_id, c.name, c.type, c.capacity, c.room_capacity, c.min_members, c.max_groups, c.approved,
+                  c.setup_answers)::text as x
+       from public.club c where c.term_id = p_term) k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(m.id, m.student_code, m.class_name)::text as x
+       from public.membership m join public.term t on t.org_id = m.org_id
+       where t.id = p_term and m.role = 'student' and m.status = 'active') k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(r.id, r.membership_id)::text as x
+       from public.registration r where r.term_id = p_term and r.status = 'submitted') k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(p.registration_id, p.day_id, p.club_id, p.rank)::text as x
+       from public.preference p join public.registration r on r.id = p.registration_id and r.status = 'submitted'
+       where p.term_id = p_term) k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(h.registration_id, h.club_id, h.medal, h.is_default)::text as x
+       from public.medal h join public.registration r on r.id = h.registration_id and r.status = 'submitted'
+       where h.term_id = p_term) k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(ch.id, ch.club_id, ch.pass_mark)::text as x
+       from public.challenge ch join public.club c on c.id = ch.club_id
+       where c.term_id = p_term and c.type = 'SELECTIVE') k),
+    (select coalesce(string_agg(x, ';' order by x), '') from (
+       select row(sc.challenge_id, sc.membership_id, sc.final_score)::text as x
+       from public.score sc join public.challenge ch on ch.id = sc.challenge_id join public.club c on c.id = ch.club_id
+       where c.term_id = p_term and c.type = 'SELECTIVE') k)
+  ), 'UTF8')), 'hex')
+$$;
+revoke all on function app.dau_van_tay_xep(uuid) from public;
+
 -- ------------------------------------------------------------------ kiem tra chung cho ham dich vu
 -- Loi (jsonb) hoac null neu p_user duoc xep hoc ky p_term luc nay.
 create or replace function app.kiem_tra_xep(p_term uuid, p_user uuid) returns jsonb
@@ -133,14 +176,19 @@ begin
   from public.term t where t.id = p_term
   on conflict (term_id) do nothing;
   select seed into v_seed from public.term_lottery where term_id = p_term;
-  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('seed', v_seed));
+  -- Dau van tay TRUOC khi dong co doc du lieu; ghi_lan_xep so lai de biet du lieu khong doi trong luc xep.
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb,
+    'data', jsonb_build_object('seed', v_seed, 'dau_van_tay', app.dau_van_tay_xep(p_term)));
 end $$;
 
 -- ------------------------------------------------------------------ ghi_lan_xep (service_role)
 -- p_rows: [{membership_id, day_id, club_id|null, rank|null, tier|null, round|null, lottery_no|null, reason, lines[]}]
 -- Moi hoc sinh x buoi dung MOT dong; hoc sinh phai la hoc sinh cua truong, buoi/CLB phai thuoc hoc ky va CLB dung buoi.
+-- p_dau_van_tay: dau van tay lay_hat_giong tra TRUOC khi doc du lieu; khac voi luc ghi -> du_lieu_da_doi (xep lai).
+-- Bo trong (null): luu dau van tay luc ghi (chi cho test va cong cu; duong xep tren web luon truyen).
 create or replace function public.ghi_lan_xep(p_term uuid, p_user uuid, p_seed integer, p_input_hash text,
-                                              p_result_hash text, p_rows jsonb) returns jsonb
+                                              p_result_hash text, p_rows jsonb, p_dau_van_tay text default null)
+  returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -151,6 +199,7 @@ declare
   v_hop_le integer;
   v_run uuid;
   v_stats jsonb;
+  v_dvt text;
   sai jsonb := jsonb_build_array(jsonb_build_object('code', 'du_lieu_sai', 'params', '{}'::jsonb));
 begin
   if v_loi is not null then
@@ -161,6 +210,11 @@ begin
   if v_khoa is null or p_seed is distinct from v_khoa then
     return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object(
       'code', 'hat_giong_da_khoa', 'params', jsonb_build_object('cu', v_khoa))));
+  end if;
+  v_dvt := app.dau_van_tay_xep(p_term);
+  if p_dau_van_tay is not null and p_dau_van_tay is distinct from v_dvt then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object(
+      'code', 'du_lieu_da_doi', 'params', '{}'::jsonb)));
   end if;
   if (select count(*) from public.allocation_run r where r.term_id = p_term and r.created_at > now() - interval '1 hour') >= 20 then
     return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object(
@@ -210,8 +264,8 @@ begin
                              else round(100.0 * count(*) filter (where rank = 1) / count(*), 1) end)
     into v_stats from pg_temp.c1_dong;
 
-  insert into public.allocation_run (org_id, term_id, seed, input_hash, result_hash, stats, created_by)
-  values (t.org_id, p_term, p_seed, p_input_hash, p_result_hash, v_stats, p_user)
+  insert into public.allocation_run (org_id, term_id, seed, input_hash, result_hash, stats, dau_van_tay, created_by)
+  values (t.org_id, p_term, p_seed, p_input_hash, p_result_hash, v_stats, v_dvt, p_user)
   returning id into v_run;
   insert into public.allocation_result (run_id, term_id, membership_id, day_id, club_id, rank, tier, round_num,
                                         lottery_no, reason, lines)
@@ -255,6 +309,11 @@ begin
     return jsonb_build_object('ok', false, 'data', null,
       'errors', jsonb_build_array(jsonb_build_object('code', 'khong_phai_lan_moi_nhat', 'params', '{}'::jsonb)));
   end if;
+  -- CLB, suc chua, hoc sinh, nguyen vong hay diem doi sau lan xep nay -> ket qua cu khong con dung: phai xep lai.
+  if r.dau_van_tay is null or r.dau_van_tay is distinct from app.dau_van_tay_xep(r.term_id) then
+    return jsonb_build_object('ok', false, 'data', null,
+      'errors', jsonb_build_array(jsonb_build_object('code', 'du_lieu_da_doi', 'params', '{}'::jsonb)));
+  end if;
   select id into v_cu from public.allocation_run where term_id = r.term_id and chosen_at is not null;
   update public.allocation_run set chosen_at = null where term_id = r.term_id and chosen_at is not null and id <> r.id;
   update public.allocation_run set chosen_at = now() where id = r.id and chosen_at is null;
@@ -265,8 +324,8 @@ begin
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('run_id', r.id));
 end $$;
 
-revoke all on function public.lay_hat_giong(uuid, uuid), public.ghi_lan_xep(uuid, uuid, integer, text, text, jsonb),
+revoke all on function public.lay_hat_giong(uuid, uuid), public.ghi_lan_xep(uuid, uuid, integer, text, text, jsonb, text),
   public.chon_lan_xep(uuid) from public, anonymous, authenticated;
-grant execute on function public.lay_hat_giong(uuid, uuid), public.ghi_lan_xep(uuid, uuid, integer, text, text, jsonb)
+grant execute on function public.lay_hat_giong(uuid, uuid), public.ghi_lan_xep(uuid, uuid, integer, text, text, jsonb, text)
   to service_role;
 grant execute on function public.chon_lan_xep(uuid) to authenticated, service_role;
