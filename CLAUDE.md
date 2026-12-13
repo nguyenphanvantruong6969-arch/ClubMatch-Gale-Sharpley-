@@ -4,7 +4,7 @@
 
 ## Project
 Offline Windows kiosk (Python 3.11, SQLite `app.db`, HTML/JS UI in pywebview) allocating ~800 students to ~20 clubs; a student's science-research project. Algorithm RB-DA: student-proposing Deferred Acceptance (Gale–Shapley) + two-pass soft reserves (Kominers & Sönmez 2016) + single tie-breaking (STB) + two-tier priority (tested: −score then STB; untested: STB). Core: `rbda_priority_pipeline.py`; UI↔backend: `api*.py`.
-Web app (Next.js in `web/`, on PR branches until #52 merges): Neon Postgres + Neon Auth, Vercel (+ Blob), Brevo, PostHog; migrations `web/neon/migrations/`; CI `.github/workflows/web.yml`.
+Web app (Next.js in `web/`): Neon Postgres + Neon Auth, Vercel (+ Blob), Brevo, PostHog; migrations `web/neon/migrations/`; CI `.github/workflows/web.yml`.
 
 ## Autonomy (Truong, 2026-12-12: "I want you to not ask any more question but just code.")
 Truong is usually away. A turn that ends on a question stalls the work for hours.

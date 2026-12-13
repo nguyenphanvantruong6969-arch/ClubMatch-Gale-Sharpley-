@@ -1,0 +1,190 @@
+{
+  "clubs": [
+    {
+      "capacity": 2,
+      "id": "robot",
+      "selective": true
+    },
+    {
+      "capacity": 3,
+      "id": "drama",
+      "selective": false
+    },
+    {
+      "capacity": 3,
+      "id": "chess",
+      "selective": false
+    }
+  ],
+  "expected": {
+    "assignment": {
+      "S01": "robot",
+      "S02": "robot",
+      "S03": "drama",
+      "S04": "drama",
+      "S05": "chess",
+      "S06": "drama",
+      "S07": "chess",
+      "S08": "chess"
+    },
+    "choiceRank": {
+      "S01": 1,
+      "S02": 1,
+      "S03": 2,
+      "S04": 1,
+      "S05": 2,
+      "S06": 1,
+      "S07": 1,
+      "S08": 2
+    }
+  },
+  "id": "co-ban",
+  "seed": 11,
+  "source": "kiosk run_pipeline, default config, no reserve groups, no medals",
+  "students": [
+    {
+      "id": "S01",
+      "lottery": 1,
+      "name": "An",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 9
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "lottery": 0,
+      "name": "Bình",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 8
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "lottery": 2,
+      "name": "Chi",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 7
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "lottery": 4,
+      "name": "Dũng",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "robot",
+          "score": 10
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "lottery": 5,
+      "name": "Giang",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 6
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "lottery": 3,
+      "name": "Hà",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "lottery": 6,
+      "name": "Khoa",
+      "prefs": [
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "lottery": 7,
+      "name": "Lan",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "robot",
+          "score": null
+        }
+      ]
+    }
+  ]
+}

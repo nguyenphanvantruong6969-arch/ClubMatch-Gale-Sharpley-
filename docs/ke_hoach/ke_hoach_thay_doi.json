@@ -2606,6 +2606,94 @@
    "kiem_nhan": "tests/test_giao_dien_vg3.py xanh; các test giao diện dk* liên quan xanh.",
    "phu_thuoc": [],
    "ap_dung": {}
+  },
+  {
+   "id": "W0",
+   "nhom": "Phụ lục web (10/12/2026)",
+   "pham_vi": "web",
+   "ten": "Khung web + spike động cơ: `web/` Next.js, CI, Vercel, động cơ Python chạy `run_pipeline` trùng khít kiosk",
+   "tep": "web/**, .github/workflows/web.yml, tests/test_w0_dong_co_web.py",
+   "muc": "Viết mới",
+   "quy_mo": "M",
+   "rui_ro": "Thấp với kiosk (không đổi mã sản phẩm); rủi ro nằm ở Vercel (xem W0_KET_QUA_SPIKE.md).",
+   "kiem_nhan": "web.yml xanh; tests/test_w0_dong_co_web.py trùng khít 3 bộ × 5 seed; kiem_nhanh 7/7; bản ghi quyết định A hay D.",
+   "phu_thuoc": [],
+   "ap_dung": {}
+  },
+  {
+   "id": "W1",
+   "nhom": "Phụ lục web (10/12/2026)",
+   "pham_vi": "web",
+   "ten": "Trang giới thiệu: hero, tính năng, trang VISEF, demo TS, FAQ, VI/EN, chính sách quyền riêng tư (bản nháp)",
+   "tep": "web/**",
+   "muc": "Viết mới",
+   "quy_mo": "M",
+   "rui_ro": "Thấp.",
+   "kiem_nhan": "Trang chạy trên vercel.app, đủ VI/EN.",
+   "phu_thuoc": [
+    "W0"
+   ],
+   "ap_dung": {}
+  },
+  {
+   "id": "W2",
+   "nhom": "Phụ lục web (10/12/2026)",
+   "pham_vi": "web",
+   "ten": "Tài khoản + trường: lược đồ định danh + RLS, Google + OTP, Brevo, Turnstile, đăng ký trường, mã mời, đồng ý, audit_log",
+   "tep": "web/**, Supabase",
+   "muc": "Viết mới",
+   "quy_mo": "L",
+   "rui_ro": "Cao (dữ liệu trẻ vị thành niên, RLS).",
+   "kiem_nhan": "Test RLS; thử tải; trường tạo được tài khoản cho HS.",
+   "phu_thuoc": [
+    "W1"
+   ],
+   "ap_dung": {}
+  },
+  {
+   "id": "W3",
+   "nhom": "Phụ lục web (10/12/2026)",
+   "pham_vi": "web",
+   "ten": "Học kỳ + đăng ký: term/day/club, máy trạng thái, phiếu thiết lập CLB, nguyện vọng + huy chương (6 cách đặt), xuất Sổ nhập cho kiosk",
+   "tep": "web/**, Supabase",
+   "muc": "Viết mới",
+   "quy_mo": "L",
+   "rui_ro": "Trung bình.",
+   "kiem_nhan": "Dùng thật: đăng ký trên web, xếp bằng kiosk.",
+   "phu_thuoc": [
+    "W2"
+   ],
+   "ap_dung": {}
+  },
+  {
+   "id": "W4",
+   "nhom": "Phụ lục web (10/12/2026)",
+   "pham_vi": "web",
+   "ten": "Thử thách: soạn đề, quiz có giờ phía máy chủ, cờ nghi vấn, chấm tự động/tay, phân tích câu hỏi",
+   "tep": "web/**, Supabase",
+   "muc": "Viết mới",
+   "quy_mo": "L",
+   "rui_ro": "Trung bình (rò đáp án).",
+   "kiem_nhan": "Thay hẳn Google Forms; test RLS đáp án.",
+   "phu_thuoc": [
+    "W3"
+   ],
+   "ap_dung": {}
+  },
+  {
+   "id": "W5",
+   "nhom": "Phụ lục web (10/12/2026)",
+   "pham_vi": "web",
+   "ten": "Xếp + sau xếp trên web: bộ chuyển Postgres↔SQLite, động cơ trên web, run append-only, kết quả + lý do, khiếu nại, danh sách chờ, điểm danh, lưu trữ học kỳ",
+   "tep": "web/**, Supabase, động cơ",
+   "muc": "Viết mới",
+   "quy_mo": "L",
+   "rui_ro": "Cao (bất biến 1–5 phải giữ trên web).",
+   "kiem_nhan": "CI so từng dòng assignment với match_results, 3 bộ × 20 seed.",
+   "phu_thuoc": [
+    "W4"
+   ],
+   "ap_dung": {}
   }
  ],
  "so_do": {

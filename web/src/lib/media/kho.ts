@@ -1,0 +1,73 @@
+import "server-only";
+import { BlobNotFoundError, get, head } from "@vercel/blob";
+import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
+import { sqlDichVu } from "@/lib/db/admin";
+
+/**
+ * Kho tệp MEDIA trên Vercel Blob (kho RIÊNG TƯ). Chỉ máy chủ giữ khoá đọc-ghi; trình duyệt chỉ nhận một token tải lên
+ * ngắn hạn cho ĐÚNG một đường dẫn, đúng một MIME, tối đa 30 MiB, không ghi đè. Quyền (chủ bài, người chấm, admin) do
+ * hàm SQL quyết, gọi trước khi tới đây (`lib/lam_bai/api.ts`, `lib/media/phuc_vu.ts`).
+ */
+export const TIEN_TO = "challenge-media/";
+const TOI_DA = 31_457_280;
+const HAN_TOKEN_MS = 10 * 60 * 1000;
+
+export interface TepKho { size: number; mime: string }
+export interface TepDoc { stream: ReadableStream<Uint8Array>; size: number; mime: string; contentRange: string | null }
+export interface KhoMedia {
+  /** Token tải lên cho trình duyệt (một đường dẫn, một MIME, 10 phút). */
+  kyTaiLen(path: string, mime: string): Promise<{ token: string; pathname: string }>;
+  /** Tệp đã có trên kho? Kích thước + MIME do KHO báo. null nếu chưa có. */
+  xemTep(path: string): Promise<TepKho | null>;
+  /** Ghi sổ cái public.media_object (vai service_role), sau khi đã xem tệp thật. */
+  ghiTep(path: string, attempt: string, tep: TepKho): Promise<void>;
+  /** Đọc tệp để phục vụ lại (sau khi đã kiểm quyền đọc), có thể một khoảng byte (Safari cần để phát video). null nếu không có. */
+  docTep(path: string, khoang?: string | null): Promise<TepDoc | null>;
+}
+
+export function khoMedia(env: Record<string, string | undefined> = process.env): KhoMedia | null {
+  const token = env.BLOB_READ_WRITE_TOKEN ?? "";
+  if (!/^vercel_blob_rw_[A-Za-z0-9_]+$/.test(token)) return null;
+  let sql: ReturnType<typeof sqlDichVu>;
+  try {
+    sql = sqlDichVu(env as NodeJS.ProcessEnv);
+  } catch {
+    return null;
+  }
+  return {
+    async kyTaiLen(path, mime) {
+      const pathname = TIEN_TO + path;
+      const t = await generateClientTokenFromReadWriteToken({
+        token, pathname, allowedContentTypes: [mime], maximumSizeInBytes: TOI_DA,
+        validUntil: Date.now() + HAN_TOKEN_MS, addRandomSuffix: false, allowOverwrite: false,
+      });
+      return { token: t, pathname };
+    },
+    async xemTep(path) {
+      try {
+        const h = await head(TIEN_TO + path, { token });
+        return { size: h.size, mime: h.contentType };
+      } catch (e) {
+        if (e instanceof BlobNotFoundError) return null;
+        throw e;
+      }
+    },
+    async ghiTep(path, attempt, tep) {
+      await sql(
+        "insert into public.media_object (path, attempt_id, size_bytes, mime) values ($1, $2::uuid, $3, $4) on conflict (path) do nothing",
+        [path, attempt, tep.size, tep.mime],
+      );
+    },
+    async docTep(path, khoang) {
+      try {
+        const headers: Record<string, string> = khoang ? { range: khoang } : {};
+        const r = await get(TIEN_TO + path, { access: "private", token, useCache: false, headers });
+        if (!r || r.statusCode !== 200) return null;
+        return { stream: r.stream, size: r.blob.size, mime: r.blob.contentType, contentRange: khoang ? r.headers.get("content-range") : null };
+      } catch (e) {
+        if (e instanceof BlobNotFoundError) return null;
+        throw e;
+      }
+    },
+  };
+}

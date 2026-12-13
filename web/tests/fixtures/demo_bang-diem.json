@@ -1,0 +1,241 @@
+{
+  "clubs": [
+    {
+      "capacity": 3,
+      "id": "robot",
+      "selective": true
+    },
+    {
+      "capacity": 3,
+      "id": "drama",
+      "selective": false
+    },
+    {
+      "capacity": 2,
+      "id": "chess",
+      "selective": false
+    },
+    {
+      "capacity": 3,
+      "id": "garden",
+      "selective": false
+    }
+  ],
+  "expected": {
+    "assignment": {
+      "S01": "robot",
+      "S02": "garden",
+      "S03": "robot",
+      "S04": "drama",
+      "S05": "garden",
+      "S06": "robot",
+      "S07": "drama",
+      "S08": "chess",
+      "S09": "chess",
+      "S10": "drama"
+    },
+    "choiceRank": {
+      "S01": 1,
+      "S02": 3,
+      "S03": 1,
+      "S04": 3,
+      "S05": 2,
+      "S06": 1,
+      "S07": 1,
+      "S08": 1,
+      "S09": 1,
+      "S10": 1
+    }
+  },
+  "id": "bang-diem",
+  "seed": 23,
+  "source": "kiosk run_pipeline, default config, no reserve groups, no medals",
+  "students": [
+    {
+      "id": "S01",
+      "lottery": 7,
+      "name": "An",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 8
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "lottery": 8,
+      "name": "Bình",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 8
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "lottery": 5,
+      "name": "Chi",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 8
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "lottery": 4,
+      "name": "Dũng",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 7
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "lottery": 9,
+      "name": "Giang",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 7
+        },
+        {
+          "club": "garden",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "lottery": 2,
+      "name": "Hà",
+      "prefs": [
+        {
+          "club": "robot",
+          "score": 9
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "lottery": 3,
+      "name": "Khoa",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "robot",
+          "score": 8
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "lottery": 0,
+      "name": "Lan",
+      "prefs": [
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "lottery": 1,
+      "name": "Mai",
+      "prefs": [
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "lottery": 6,
+      "name": "Nam",
+      "prefs": [
+        {
+          "club": "drama",
+          "score": null
+        },
+        {
+          "club": "chess",
+          "score": null
+        },
+        {
+          "club": "garden",
+          "score": null
+        }
+      ]
+    }
+  ]
+}

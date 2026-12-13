@@ -7,6 +7,322 @@
 - `.claude/hooks/chua_xong_khi_dung.py` (mới): hook Stop nhắc một lần khi nhánh `claude/…` còn tệp chưa commit hoặc commit chưa đẩy. `handoff_khi_day_ngu_canh.py`: phiên không vai ghi bàn giao rồi làm tiếp (trước: bảo Truong mở phiên mới), tệp bàn giao còn mới (< 1 giờ) thì không nhắc lại.
 - `docs/phien/_GIAO_THUC_GON.md`: coder tự mở checker. `TAI_LIEU_DU_LIEU.md` mục 4 tả settings mới.
 - Tests: `tests/test_hook_chua_xong.py` (mới, 6), `tests/test_hook_ban_giao.py` (8, đổi 2 test theo hành vi mới, thêm 2). Không đổi mã sản phẩm, thuật toán, schema, CSV.
+## 2026-12-12 — UI9 (web): ô điểm trống trong bản chạy thử nói rõ nghĩa là "chưa thi"
+
+- `web/src/components/demo/DemoClient.tsx`: trong bảng "Đổi điểm hoặc thứ tự nguyện vọng", ô điểm của một số bạn để trống mà không giải thích, trông như bị lỗi. Nay ô trống hiện chữ mờ "chưa thi" / "no test", và dòng gợi ý giải thích bạn không có điểm thì xếp sau các bạn có điểm (đúng quy tắc của phần mềm). Không đổi dữ liệu mẫu hay cách xếp.
+- Lời mới `demo.edit.scoreEmpty`; `demo.edit.hint` thêm một câu (vi/en). Ô điểm rộng 6rem cho vừa chữ.
+- Tests: `web/tests/demo_o_diem.test.ts`.
+
+## 2026-12-12 — UI8 (web): hỏi lại trước khi xóa một buổi
+
+- `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: nút "Xóa" của buổi trước đây xóa ngay, và xóa buổi kéo theo mọi câu lạc bộ của buổi đó cùng phân công giáo viên (khóa ngoại on delete cascade). Nay bấm "Xóa" chỉ mở câu hỏi nêu tên buổi và số câu lạc bộ sẽ mất, với hai nút "Xóa hẳn" và "Hủy". Hành động máy chủ `xoaBuoi` không đổi.
+- `web/src/components/hoc_ky/XoaCoXacNhan.tsx` (mới, nút xóa hai bước) và `web/src/lib/hoc_ky/xoa_buoi.ts` (mới, câu hỏi theo số câu lạc bộ).
+- Tiêu đề "Bước tiếp theo" trong phần Giai đoạn đổi từ h2 thành h3 (nằm trong phần, không phải phần riêng).
+- Lời mới `hocKy.chiTiet.xoaBuoiHoi`, `xoaBuoiHoiCoClb`, `xoaHan`, `hocKy.chung.huy` (vi/en). CSS `.confirm-inline`, `.section-sub`.
+- Tests: `web/tests/xoa_xac_nhan.test.ts`.
+
+## 2026-12-12 — UI7 (web): hỏi đáp chia ba nhóm có tiêu đề; bước 1 của "Cách hoạt động" tách nhỏ
+
+- `web/src/app/[locale]/faq/page.tsx`: 13 câu hỏi trước nằm một danh sách dài; nay chia ba nhóm có tiêu đề (Đăng ký và xếp chỗ; Ai xem được, và khi có sai sót; Về dự án và bản chạy thử), mỗi nhóm tối đa 6 câu (luật Miller, luật Hick). Không bỏ câu nào. `faq.items` đổi thành `faq.groups[].items` (vi/en).
+- Tiếng Việt: "Mỗi ngày" thành "Mỗi buổi" (huy chương), "trong ngày" thành "trong buổi đó" (đăng ký muộn), cho khớp cách gọi buổi ở trang đăng ký. Câu "Con số trên trang này…" nói rõ là "trang web này".
+- `web/src/app/[locale]/how-it-works/page.tsx`: bước 1 trước là một đoạn dài; nay là một câu, danh sách ba loại câu lạc bộ, rồi một câu về huy chương. Lời mới `how.steps.s1.typesLead`, `.types[]`, `.medals`.
+- CSS: `.faq-group`, `.flow-list`; câu hỏi nhỏ hơn tiêu đề nhóm một bậc.
+- Tests: `web/tests/hoi_dap_nhom.test.ts`.
+
+## 2026-12-12 — UI6 (web): bản chạy thử trên điện thoại giữ nút "Bước tiếp theo" trong tầm tay
+
+- `web/src/components/demo/DemoClient.tsx`: trên màn hẹp (dưới 64rem), sân khấu nằm trên và nút điều khiển nằm dưới, nên mỗi lần bấm "Bước tiếp theo" phải cuộn xuống rồi cuộn lên xem. Nay có thanh dính đáy (Quay lại, "Bước n/tổng" kèm một dòng việc vừa xảy ra, Bước tiếp theo) chỉ trong vùng bản chạy thử; màn rộng ẩn thanh này. Nút cũ giữ nguyên.
+- Lời mới `demo.controls.dockLabel` (vi/en). CSS `.demo-dock` (có chừa vùng an toàn đáy màn hình iPhone).
+
+## 2026-12-12 — UI5 (web): lời tự nhiên hơn, thống nhất từ ngữ (vi/en)
+
+- Tiếng Việt: "động cơ" thành "phần mềm" (nhãn bản chạy thử, hỏi đáp, trang chủ); "Mục lục" thành "Menu"; "Bước {n} trên {total}" thành "Bước {n}/{total}" (cùng kiểu cho vị trí, số câu, số phiếu đã nộp); dòng tiếng Anh trên trang chủ được dịch; "hạt giống" thành "mã khởi tạo"; "Sân khấu minh hoạ" thành "Khu minh hoạ" (khỏi trùng tên CLB Sân khấu).
+- Tiếng Anh: "buổi" thống nhất là "Session" (trước đây trang quản trị gọi "Day", trang học sinh gọi "Session"); "engine" thành "software"; "school board" thành "school admin"; "Busy" thành "Popular".
+- Bỏ các dòng đã lỗi thời: "sẽ có ở bước tiếp theo" (`portal.soon`, đã gỡ khỏi `PortalPlaceholder`), "đăng nhập sẽ có ở bước tài khoản kế tiếp", và câu hỏi đáp "khi bản có tài khoản ra mắt" (nay nói cơ sở dữ liệu tài khoản đặt ở Singapore).
+- Không sửa nội dung bản nháp quyền riêng tư và điều khoản (đang chờ cố vấn pháp lý).
+
+## 2026-12-12 — UI4 (web): trang học kỳ của quản trị có menu nhảy; chọn thứ bằng tên
+
+- `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: thêm hàng "Trên trang này" (Giai đoạn, Buổi, Câu lạc bộ, Nhóm dự trữ, Tải tệp) nhảy tới từng phần của trang dài.
+- Ô chọn thứ của buổi hiện tên ("Thứ Hai" … "Chủ nhật") thay cho số 1–7; giá trị gửi đi vẫn là số 1–7 như cũ (quy ước ISO: 1 là Thứ Hai, 7 là Chủ nhật). Danh sách buổi hiện thêm thứ nếu có.
+- Lời mới `hocKy.chung.thu.*`, `hocKy.chiTiet.nhay.*` (vi/en). CSS `.jump-nav`.
+- Tests: `tests/thu_trong_tuan.test.ts`.
+
+## 2026-12-12 — UI3 (web): thanh mục nhỏ trong mỗi cổng
+
+- `web/src/components/PortalTabs.tsx` (mới) và `web/src/lib/portal/tab_cong.ts` (mới): một hàng liên kết ở đầu trang, mục đang xem có `aria-current="page"`, chữ đậm và gạch chân dày (không chỉ dựa vào màu).
+- Học sinh: Đăng ký | Thử thách (`/s/[org]`, `/s/[org]/thu-thach`); trước đây trang đăng ký không có lối sang thử thách. Giáo viên: Câu lạc bộ | Thử thách. Quản trị, trong một học kỳ: Học kỳ | Tiến độ.
+- Bỏ hai nút thay thế bằng thanh mục: "Quay lại đăng ký" (`lamBai.ds.veDangKy`) và "Soạn thử thách…" (`hocKy.giaoVien.thuThachLink`). Trang Tiến độ: đường quay lại dẫn về danh sách học kỳ, tên học kỳ chuyển lên dòng trên tiêu đề.
+- `TrangCan` nhận thêm `tabs` (mặc định không có, như cũ) để trang đăng ký vẫn hiện thanh mục khi chưa có học kỳ mở.
+- Lời mới `congTab.*` (vi/en). CSS `.portal-tabs`.
+- Tests: `tests/tab_cong.test.ts`.
+
+## 2026-12-12 — UI2 (web): trang chủ quản trị thật thay cho trang "sắp có"
+
+- `web/src/app/[locale]/a/[org]/page.tsx`: trước đây quản trị viên vào `/a/[trường]` chỉ thấy dòng "sẽ có ở bước tiếp theo", không có lối tới trang Học kỳ đã có sẵn. Nay trang hiện tên trường, ba học kỳ gần nhất (giai đoạn, nút "Mở" và "Tiến độ đăng ký"), nút "Xem tất cả học kỳ" (hoặc "Tạo học kỳ đầu tiên" khi chưa có) và email tài khoản. Đọc lỗi thì vẫn hiện lối vào Học kỳ.
+- Lời mới `portal.adminHome.*` (vi/en). Trang `/super` giữ nguyên.
+
+## 2026-12-12 — UI1 (web): nút Đăng nhập ở đầu trang; đã đăng nhập thì có "Trang của tôi" và "Đăng xuất"
+
+- Trước đây không trang nào dẫn tới trang đăng nhập, và người đã đăng nhập không có lối về trang riêng của mình.
+- `web/src/components/TaiKhoanNav.tsx` (mới): mặc định hiện "Đăng nhập"; sau khi trang hiện, hỏi `/api/auth/toi` rồi đổi thành "Trang của tôi" + "Đăng xuất". Màn rộng (≥56rem) nằm cạnh nút ngôn ngữ; màn hẹp nằm cuối menu. Ẩn ở chính trang đăng nhập.
+- `web/src/app/api/auth/toi/route.ts` (mới): GET, không lưu đệm, chỉ trả `{dangNhap, trang}` (một đường dẫn trong site, không email hay vai trò). Trang công khai vẫn tĩnh.
+- `web/src/lib/auth/trang_cua_toi.ts` (mới): đường tới cổng theo vai và ngôn ngữ; chưa thuộc trường thì về trang đăng nhập.
+- Lời mới `nav.signIn`, `nav.myPage`, `nav.signOut` (vi/en). CSS `.account-nav`.
+- Tests: `tests/auth/trang_cua_toi.test.ts` (đường theo vai/ngôn ngữ; chỉ tin đường dẫn trong site).
+
+## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
+
+- Lỗi (mức cao): Turnstile chạy ở chế độ tự quét (`div.cf-turnstile`), chỉ quét trang một lần khi api.js tải xong. Tới trang đăng nhập bằng điều hướng phía khách (đổi VI/EN, bấm liên kết trong trang) thì api.js đã tải từ trước nên hộp không được vẽ: không có mã Turnstile, không gửi được mã email. Đã thấy trên trang thật: tải thẳng `/dang-nhap` có hộp, bấm EN sang `/en/sign-in` thì hộp mất.
+- Sửa: thành phần mới `web/src/components/TurnstileWidget.tsx` tải `api.js?render=explicit` và tự gọi `turnstile.render` mỗi lần gắn vào trang (ngay nếu api.js đã có, hoặc ở `onReady` của Script), gỡ hộp khi rời trang, đặt lại đúng hộp sau mỗi lần gửi. Logic thuần ở `web/src/lib/auth/turnstile_widget.ts`. `SignInForm.tsx` dùng thành phần này. Máy chủ vẫn kiểm mã như cũ (`cf-turnstile-response`).
+- Tests: `web/tests/auth/turnstile_widget.test.ts` (6 ca: render=explicit; vẽ khi api sẵn; không vẽ hai lần; lỗi render không làm vỡ trang; gỡ/đặt lại theo id; HTML không còn class tự quét).
+
+## 2026-12-12 — C1-FIX1 (web): vai máy chủ luôn vào được service_role; policy gọi app.uid() một lần mỗi câu lệnh
+
+- Migration mới `web/neon/migrations/20261212140000_c1_fix1_quyen_va_policy.sql` (không sửa tệp C1 vì đã chạy trên nhánh chính Neon). Idempotent.
+- Quyền vai máy chủ (mức vừa): ở C1, lệnh cấp `service_role` cho vai chạy migration nằm trong khối "if not exists", nên chỉ chạy khi vai được tạo lần đầu. Nhánh Neon có sẵn `service_role` thì vai của `DATABASE_URL` không `set local role service_role` được, làm hỏng cửa máy chủ C3 (`lib/db/admin.ts`) và sổ cái tệp Blob C4. Nay lệnh cấp chạy mọi lần.
+- Tốc độ policy (mức thấp): mọi policy trong `public` gọi `app.uid()` trực tiếp được viết lại thành `(select app.uid())`, để Postgres gọi hàm một lần mỗi câu lệnh thay vì từng dòng. Kết quả RLS không đổi.
+- Kiểm trên nhánh chính Neon (chỉ đọc): `DATABASE_URL` đăng nhập bằng `neondb_owner` (vai mật khẩu duy nhất ngoài `authenticator` của Data API); vai này đang `set local role service_role` được và đọc được `media_object`. Lỗi chỉ xảy ra ở nhánh mới hoặc khi chạy lại.
+- Tests: `tests/test_c1_fix1.py` (4 ca: thành viên `service_role` sau mọi migration; `service_role` có sẵn thì C1 bỏ qua còn C1-FIX1 cấp lại; chạy lại không đổi gì; không policy nào còn gọi `app.uid()` trực tiếp). `test_c1_neon.py::test_dem_cho_doi` không đếm tệp C1-FIX1. Ma trận RLS W2–W4 trên Postgres 16 (nền Neon) đạt.
+
+## 2026-12-12 — C8 (web): gỡ hẳn Supabase; dự án chỉ chạy trên Neon (Data API + Neon Auth), Vercel Blob, Brevo, PostHog
+
+- Gỡ gói `@supabase/ssr` và `@supabase/supabase-js` (`package.json`, `package-lock.json`). `@supabase/auth-js` còn trong khoá vì là gói con của `@neon/auth`, mã của ta không nhập.
+- `web/src/lib/supabase/rest.ts` chuyển thành `web/src/lib/db/rest.ts`: `cauHinhTuMoiTruong` chỉ đọc `NEON_DATA_API_URL` (https, kết thúc `/rest/v1`); bỏ `anonKey` và tiêu đề `apikey`. Mọi chỗ nhập đổi đường dẫn.
+- Migration chuyển `web/supabase/migrations/` sang `web/neon/migrations/`. Bỏ khối Realtime (`supabase_realtime`) ở W3-L4 và khối kho + policy `storage.objects` ở W4-L3: hai khối này vốn tự bỏ qua trên Neon nên danh mục CSDL của Neon không đổi.
+- `web/api/so_nhap/xuat.py`: bỏ đường dự phòng Supabase; chỉ còn `NEON_DATA_API_URL` (http chỉ cho 127.0.0.1/localhost để thử).
+- CI (`.github/workflows/web.yml`): bỏ bước "Cùng ma trận trên stub Supabase" và các biến Supabase giả. Bỏ `SUPABASE_SERVICE_ROLE_KEY` khỏi `check-bundle-secrets.mjs`; `.env.example` bỏ 4 biến Supabase; thông báo `chua_cau_hinh` (vi/en) nói `NEON_DATA_API_URL`.
+- Thử: xoá `web/supabase/tests/stub_supabase.sql`, `chuyen_doi.sang_supabase` và biến `W2_DB_KIEU`; ma trận RLS chỉ chạy trên `stub_neon.sql`. Bỏ các test policy `storage.objects` trong `test_w4_l3.py` và `test_doi_nguoc_sang_supabase` trong `test_c1_neon.py`. `test_w3_xuat_auth.py` dùng Data API Neon giả (không apikey); `test_c7_xuat_neon.py`: biến Supabase không còn tác dụng.
+- `KIEN_TRUC_WEB.md` §1, §3, §8, §9, rủi ro: Neon + Neon Auth + Vercel Blob thay Supabase.
+- Kiểm: vitest 444 đạt; lint, typecheck, `next build` với khoá canh + `check-bundle-secrets` sạch; ma trận RLS W2–W4 trên Postgres 16 (nền Neon) đạt.
+
+## 2026-12-12 — C7 (web): cơ sở dữ liệu đủ trên Neon (nhánh thử), cổng xuất Sổ nhập hỏi Data API của Neon, động cơ trùng khít 20 seed
+
+- Nhánh thử Neon `c1-chay-sach` (chưa phải nhánh chính): đã chạy đủ 9 migration còn lại sau W2 theo đúng thứ tự (học kỳ W3, sao chép, đăng ký; thử thách W4, làm bài, chấm điểm, hai bản sửa; sổ cái tệp C4). So danh mục với một Postgres 16 cục bộ chạy cùng các tệp: trùng 27 bảng, 93 hàm (khác duy nhất một dòng chú thích trong `guard_guardian_link_update` của W2, đã có từ C1), cột, 73 policy, quyền bảng, quyền gọi hàm, ràng buộc, chỉ mục, trigger. Khối `supabase_realtime` và kho `storage` tự bỏ qua trên Neon như thiết kế. Không xoá hay đặt lại gì.
+- `web/api/so_nhap/xuat.py`: cổng xác thực (`dich_xac_thuc`) ưu tiên `NEON_DATA_API_URL` (https, kết thúc `/rest/v1`, không userinfo/truy vấn), gọi `<url>/rpc/term_admin` bằng chính JWT Neon Auth của người gọi, KHÔNG gửi apikey, giống `cauHinhTuMoiTruong` bên TypeScript. Địa chỉ Neon sai dạng thì không dùng; chưa có Neon thì Supabase như cũ (gỡ ở C8). Vẫn đóng kín khi lỗi.
+- `tests/test_w0_dong_co_web.py`: biến `W0_SEEDS` để chạy nhiều seed; đã chạy 3 bộ × 20 seed (1, 7, 42, 99, 12345, 2, 3, 5, 11, 13, 17, 23, 29, 31, 101, 2024, 2026, 65535, 777, 31337): `match_results` và số bốc thăm trùng khít với mã gốc (bất biến 1, 3). CI giữ 5 seed.
+- Tests: `tests/test_c7_xuat_neon.py` (10 ca: đúng địa chỉ, không apikey, Neon trước Supabase, 7 dạng địa chỉ sai, false/401/500/mất mạng); `test_w3_xuat_auth.py` xoá `NEON_DATA_API_URL` khỏi môi trường của ca Supabase.
+
+## 2026-12-12 — C6 (web): PostHog cho phân tích trang và theo dõi lỗi (trình duyệt, máy chủ Next, hàm động cơ), thay Sentry
+
+- Gói mới `posthog-js` 1.458.9, `posthog-node` 6.9.0. Chỉ bật khi đặt CẢ `NEXT_PUBLIC_POSTHOG_KEY` (khoá dự án `phc_…`, công khai chỉ-ghi) và `NEXT_PUBLIC_POSTHOG_HOST` (https); thiếu thì không tải gì, không gửi gì.
+- Trình duyệt (`web/src/lib/phan_tich/cau_hinh.ts`, `web/src/components/PhanTich.tsx` trong layout `[locale]`): học sinh là trẻ vị thành niên nên mặc định riêng tư tối đa: không cookie/localStorage (`cookieless_mode: "always"`), không hồ sơ người, không ghi phiên, không tự bắt cú nhấp, che chữ và thuộc tính phần tử, tắt khảo sát/cờ tính năng/heatmap. Chỉ gửi lượt xem trang (cả khi chuyển trang trong ứng dụng) và lỗi. `before_send` bỏ chuỗi truy vấn và `#…` khỏi mọi địa chỉ, bỏ referrer/UTM, xoá thông điệp lỗi (chỉ giữ loại lỗi + ngăn xếp). Thuộc tính `environment` (từ `NEXT_PUBLIC_VERCEL_ENV`) tách test với production vì gói miễn phí chỉ có một dự án. PostHog chỉ nạp sau khi trang hiện (import động).
+- Máy chủ Next (`web/src/instrumentation.ts`, `web/src/lib/phan_tich/loi_may_chu.ts` `server-only`): `onRequestError` gửi lỗi của trang, route handler, Server Action ngay lập tức (`captureExceptionImmediate`), không hồ sơ người, không IP/vị trí, bỏ thông điệp lỗi và chuỗi truy vấn, giữ tuyến, loại tuyến, digest. Gửi hỏng thì bỏ qua, không che lỗi gốc.
+- Hàm động cơ (`web/api/engine/run.py`): lỗi BẤT NGỜ (không phải lỗi nghiệp vụ `{ok:false}`) được báo bằng thư viện chuẩn (`urllib`, không thêm gói) rồi ném lại như cũ; chỉ loại lỗi + khung ngăn xếp (tệp, hàm, dòng), không thông điệp, không biến cục bộ. Logic động cơ không đổi (bất biến 1).
+- `KIEN_TRUC_WEB.md` §8 và phần dịch vụ phụ: PostHog thay Sentry. `.env.example` thêm hai biến và lời nhắc bật "Cookieless server hash mode" trong dự án PostHog.
+- Tests: `web/tests/phan_tich.test.ts` (7 ca), `auth/boundary.test.ts` (`posthog-node` chỉ ở máy chủ, `posthog-js` chỉ ở `PhanTich.tsx`), `tests/test_c6_bao_loi.py` (4 ca: không cấu hình thì không gửi; không lộ thông điệp; gửi hỏng không che lỗi; run.py chỉ dùng thư viện chuẩn).
+
+## 2026-12-12 — C5 (web): trang tiến độ của admin hỏi định kỳ thay Realtime của Supabase
+
+- `web/src/lib/hoc_ky/hoi_dinh_ky.ts` (mới): làm mới mỗi 15 giây, CHỈ khi tab đang hiện và có mạng; tab ẩn hay mất mạng thì dừng hẳn, quay lại hay có mạng lại thì làm mới ngay một lần. `TienDoLive.tsx` dùng nó với `router.refresh()`; mỗi lần vẫn đọc qua RLS bằng token của admin, không giữ kết nối nào.
+- Gỡ `web/src/lib/supabase/browser.ts`, `web/src/lib/supabase/env.ts` (client Supabase phía trình duyệt). Gói `@supabase/*` còn trong `package.json`, gỡ ở C8.
+- Tests: `web/tests/hoi_dinh_ky.test.ts` (4 ca), `dang_ky.test.ts` (trang học sinh vẫn không tự làm mới; `TienDoLive` không còn kênh Realtime); vitest 437 đạt; lint, typecheck, build sạch.
+
+## 2026-12-12 — C4 (web): tệp MEDIA chuyển sang Vercel Blob (kho riêng tư), máy chủ xem tệp thật rồi mới ghi sổ
+
+- Gói mới `@vercel/blob` 2.9.0. `web/src/lib/media/kho.ts` (`server-only`, tệp DUY NHẤT đọc `BLOB_READ_WRITE_TOKEN`): token tải lên cho trình duyệt chỉ đúng một đường dẫn `challenge-media/<lượt>/<câu>/<tên>`, đúng một MIME, tối đa 30 MiB, 10 phút, không ghi đè; xem tệp (`head`), đọc tệp riêng tư (`get`, có khoảng byte), ghi sổ cái qua `lib/db/admin.ts`.
+- Migration `web/supabase/migrations/20261212130000_c4_media_blob.sql`: bảng `public.media_object` (sổ cái tệp: đường dẫn, lượt, dung lượng, MIME; ràng buộc 30 MiB, 8 MIME, đường dẫn đúng lượt), bật RLS, không policy, chỉ `service_role` đọc/ghi. `media_kiem_tra` đọc sổ cái thay cho `storage.objects`; không có dòng thì từ chối như trước.
+- Làm bài (`lib/lam_bai/api.ts`): `tai-len` hỏi `media_upload_ok` bằng token của chính học sinh rồi mới xin token tải lên; hành động mới `xac-nhan-tep`: sau khi trình duyệt tải xong, máy chủ hỏi lại quyền, xem tệp THẬT trên kho (dung lượng, MIME do kho báo, không tin trình duyệt) rồi ghi sổ. `LamBai.tsx` tải bằng `@vercel/blob/client` (chỉ nạp khi có bài MEDIA).
+- Chấm (`/api/media/[...duong]`, `lib/media/phuc_vu.ts`): tệp đi qua máy chủ, hỏi `media_read_ok` bằng token người xem; không quyền hay không có tệp đều 404; tiêu đề `no-store`, `nosniff`, CSP `sandbox`; hỗ trợ khoảng byte (Safari cần để phát video). Gỡ `kyUrlMedia` (URL ký của kho Supabase).
+- CI: bản dựng mẫu có giá trị giả cho `BLOB_READ_WRITE_TOKEN`; `check-bundle-secrets.mjs` kiểm GIÁ TRỊ của khoá này (thư viện Blob phía trình duyệt có sẵn tên biến, rỗng ở trình duyệt). `.env.example` thêm `BLOB_READ_WRITE_TOKEN`.
+- Tests: `web/tests/media.test.ts` (12 ca), `lam_bai_api.test.ts` (tai-len, xac-nhan-tep), `auth/boundary.test.ts`; `tests/test_w4_l3.py` viết lại phần MEDIA theo sổ cái (chạy cả kiểu Neon), `tests/test_c1_neon.py` đếm `anonymous` 30. vitest 433 đạt; pytest SQL kiểu Neon 594 đạt, kiểu Supabase 309 đạt; lint, typecheck, build sạch.
+
+## 2026-12-12 — C3 (web): cửa máy chủ bỏ qua RLS chuyển sang Postgres của Neon (vai `service_role`), gỡ client service role của Supabase
+
+- Gói mới `@neondatabase/serverless` 1.2.2. `web/src/lib/db/admin.ts` (`server-only`, tệp DUY NHẤT đọc `DATABASE_URL`): nối Postgres của Neon qua HTTPS, mỗi truy vấn chạy trong giao dịch riêng với `set local role service_role` (vai C1), nên chỉ có quyền migration cấp cho vai đó; câu SQL luôn có tham số. Gỡ `web/src/lib/supabase/admin.ts`.
+- `lib/thu_thach/dich_vu.ts`: đọc `question_key` bằng `question_id = any($1::uuid[])`, mã không phải uuid bị bỏ trước khi tới SQL; chưa cấu hình thì trang vẫn chạy (không điền sẵn đáp án) như cũ. Mọi lời gọi dữ liệu khác đã đi qua `Rest` (Data API Neon khi có `NEON_DATA_API_URL`, từ C2).
+- CI: bản dựng mẫu thêm giá trị giả cho `DATABASE_URL`, `NEON_AUTH_*`; `check-bundle-secrets.mjs` kiểm cả hai tên mới. `.env.example`: `DATABASE_URL` thay `SUPABASE_SERVICE_ROLE_KEY`.
+- Tests: `web/tests/db_admin.test.ts` (4 ca), `thu_thach_du_lieu.test.ts`, `thu_thach_khoa.test.ts` (chuỗi nối CSDL và vai service_role chỉ ở `lib/db/admin.ts`; `.env.example` không có giá trị), `auth/boundary.test.ts`; vitest 412 đạt; lint, typecheck, build sạch.
+
+## 2026-12-12 — C2 (web): đăng nhập bằng Neon Auth (mã email 6 số, Google), Turnstile vẫn kiểm trước
+
+- Gói mới `@neon/auth` 0.8.2 (`web/package.json`, `web/package-lock.json`). `web/src/lib/auth/neon.ts`: một phiên bản Neon Auth, đọc `NEON_AUTH_BASE_URL` (https) và `NEON_AUTH_COOKIE_SECRET` (từ 32 ký tự); thiếu thì coi như chưa cấu hình (`auth.not_configured`). `neon-api.ts` nối các luồng với `emailOtp.sendVerificationOtp`, `signIn.emailOtp`, `signIn.social` (tự khai kiểu vì gói chưa khai plugin email OTP phía máy chủ).
+- `flows.ts`: giữ nguyên hợp đồng và mã lỗi; Turnstile vẫn trước khi gửi mã; quá nhiều lần thử tính là `auth.rate_limited`, Neon Auth không trả lời thì `auth.failed` (không đổ lỗi cho mã); URL Google phải là https. KHÔNG gắn trình xử lý `/api/auth/[...path]` của gói: trình duyệt không gọi thẳng Neon Auth được, nên không lách được Turnstile.
+- Google: `/api/auth/callback` nay đổi mã xác minh một lần của Neon lấy cookie phiên (qua middleware của gói), lần sau hỏi Neon Auth có phiên không rồi mới về `next` (vẫn chặn chuyển hướng ra ngoài); không phiên thì `auth_error=1`.
+- Phiên: `lib/auth/token.ts` lấy JWT 15 phút từ `/token` của Neon Auth (bỏ qua Set-Cookie vì trang không được ghi cookie); `currentUser` và `layPhien` dùng JWT này, đọc `membership` và `is_platform_admin` qua `Rest`. `lib/auth/proxy.ts` làm mới phiên trong proxy, không chặn trang nào. Đăng xuất bằng `auth.signOut()`.
+- `lib/supabase/rest.ts`: ưu tiên `NEON_DATA_API_URL` (Data API của Neon, không gửi `apikey`), chưa có thì dùng Supabase như cũ. Gỡ `lib/supabase/server.ts`, `lib/supabase/proxy.ts`.
+- Tests: `web/tests/auth/neon.test.ts` (10 ca), `flows.test.ts`, `sign-out.test.ts`, `boundary.test.ts` (khoá ký cookie chỉ đọc ở `neon.ts`), `rest.test.ts`; vitest 408 đạt; lint, typecheck, build sạch.
+
+## 2026-12-12 — C1 (web): migration chạy thật trên Neon (`app.uid()`, `neon_auth."user"`, vai `anonymous`), kiểm trên Neon thật
+
+- Migration mới chạy ĐẦU TIÊN `web/supabase/migrations/20261210110000_c1_nen_xac_thuc.sql`: kiểm có `auth.uid()` và vai `authenticated`/`anonymous` (chưa bật Data API thì dừng với lời nhắc rõ); tạo `service_role` (`BYPASSRLS`, không đăng nhập) và cấp cho vai chạy migration để `set role` được; schema `app` và `app.uid()` là `SECURITY DEFINER` (trên Neon thật, vai API KHÔNG có quyền dùng schema `auth` và chủ cơ sở dữ liệu không cấp được, nên RLS phải gọi qua hàm này); quyền mặc định cho `service_role`. Thay `web/neon/00_nen_neon.sql` (đã xoá).
+- 9 migration W2–W4 đổi tại chỗ: `auth.uid()` thành `app.uid()` (66 chỗ), `auth.users` thành `neon_auth."user"` (14 khoá ngoại), `anon` thành `anonymous` (29 chỗ). Chưa có dữ liệu thật nên sửa tại chỗ an toàn.
+- `scripts/neon/chuyen_doi.py`: thêm chiều ngược `sang_supabase` (và `--supabase`) để ma trận RLS vẫn chạy được trên nền Supabase để so sánh cho tới C8. `stub_neon.sql` giống Neon thật hơn: có `auth.uid()`, vai API không có quyền schema `auth`.
+- Neon thật (nhánh thử `c1-chay-sach`, Postgres 18, Singapore): migration nền + W2 chạy sạch; người đăng nhập chỉ thấy hồ sơ của mình, không sửa được hồ sơ người khác, không gọi thẳng `auth.uid()` được; khách không đọc được bảng; `service_role` thấy hết; xoá người dùng Neon Auth thì xoá dây chuyền hồ sơ. Bốn điều mở ở C0 đều đạt.
+- Tests: `tests/test_c1_neon.py` (9 ca), `tests/test_c0_neon.py` còn 2 ca bộ đổi; ma trận RLS mặc định nay là kiểu Neon (996 đạt, 30 bỏ qua là kho tệp, mục C4), kiểu Supabase 1030 đạt; CI job `rls` chạy kiểu Neon trước, Supabase sau.
+
+## 2026-12-12 — C0 (web): thử nền Neon cho phương án C (không đổi migration, không đụng kiosk)
+
+- Mục/tệp: `scripts/neon/chuyen_doi.py` (đổi SQL Supabase sang Neon: `auth.uid()` thành `app.uid()`, `auth.users` thành `neon_auth."user"`, vai `anon` thành `anonymous`), `web/neon/tests/stub_neon.sql` (giả lập Neon, chỉ cho test), `web/neon/00_nen_neon.sql` (nền của ứng dụng trên Neon: `app.uid()`, `service_role`), `tests/test_w2_rls.py` (biến `W2_DB_KIEU=neon`), `tests/test_w4_l3.py` (30 ca kho tệp bỏ qua ở kiểu Neon, thêm 1 ca đóng cửa), `.github/workflows/web.yml` (bước Neon trong job `rls`), `docs/ke_hoach/web/C0_KET_QUA_THU_NEON.md`.
+- Kết quả: kiểu Neon 996 ca đạt, 30 bỏ qua (kho tệp, mục C4); kiểu Supabase vẫn 1025 đạt. Kết luận: đi tiếp C1, còn 4 điều kiểm trên Neon thật.
+- Tests: `tests/test_c0_neon.py` (4 ca), `tests/test_w4_l3.py::test_neon_khong_co_kho_thi_tu_choi_moi_tep`.
+
+## 2026-12-12 — W4 (web): kiểm tra địa chỉ blob: trước khi đọc thời lượng video
+
+- `web/src/components/lam_bai/LamBai.tsx` (`docThoiLuong`): tạo địa chỉ blob: từ một `Blob` mới bọc tệp (không chép dữ liệu) và chỉ gán `src` khi địa chỉ bắt đầu bằng `blob:`. Cảnh báo CodeQL js/xss-through-dom trên PR #52 (thẻ video tách rời, chỉ đọc thời lượng tệp của chính học sinh). Không đổi hành vi.
+
+## 2026-12-10 — W4-L4 FIX 3 (web): nhập CSV trên MEDIA chỉ cho quản trị trường, không mở khoá danh tính sớm
+
+- Migration `20261212110000_w4_l4_fix_csv_media.sql`: `nhap_diem_csv` trên thử thách MEDIA từ chối người không phải quản trị trường (mã `khong_du_quyen`, có chữ vi/en) và kiểm CLB/quyền TRƯỚC khi tra mã học sinh nên không còn dò được mã nào tồn tại; `w4_cham_xong` chỉ tính điểm do người chấm hoặc chấm tự động, bỏ điểm `import`.
+- Tests: `tests/test_w4_l4.py` thêm 5 ca (96 ca; bỏ migration thì 5 ca đỏ): người chấm và giáo viên nhập CSV trên MEDIA bị từ chối, không ghi gì, vẫn ẩn danh; xem trước không lộ mã; admin nhập được; điểm import không mở khoá; QUIZ do giáo viên nhập không đổi.
+
+## 2026-12-10 — W4-L4 FIX 1+2 (web): chấm MEDIA ẩn danh thật sự, chốt lượt bỏ dở khi xuất Sổ nhập
+
+- FIX 1: migration `20261212100000_w4_l4_fix_an_danh.sql`. Với thử thách MEDIA, giáo viên không phải quản trị trường (kể cả người chấm) không đọc được `attempt`, `answer` (đường dẫn clip), `score` và danh tính trong `bang_diem_thu_thach` cho tới khi mọi bài đã nộp đều có điểm (`w4_cham_xong`, `w4_danh_tinh_mo`); quản trị trường và thử thách QUIZ không đổi. Người chấm vẫn làm việc qua `hang_doi_cham` và `cham_bai`.
+- FIX 2: `chot_qua_han_hoc_ky(p_term)` (quản trị trường, chỉ giai đoạn OPEN đến DEMAND_REVIEW) được `docNguonXuat` gọi trước khi đọc điểm; `chot_qua_han` cũng không chốt sau khi đã xếp.
+- Tests: `tests/test_w4_l4.py` thêm 9 ca (91 ca; bỏ migration mới thì 5 ca đỏ), `web/tests/xuat_chot_qua_han.test.ts`.
+
+## 2026-12-10 — W4-L4 (web): chấm điểm, phân tích câu hỏi, điểm vào Sổ nhập (mục W4 (web), không đụng kiosk)
+
+- Mục/tệp: `web/supabase/migrations/20261212090000_w4_l4_cham_diem.sql` (chấm tự động khi `nop_bai`, `w4_chot_qua_han` cho dịch vụ + `chot_qua_han` cho quản lý, MEDIA: `phan_cong_cham` / `hang_doi_cham` ẩn danh / `cham_bai` + trigger trung bình hai người chấm làm tròn, `bang_diem_thu_thach`, `phan_tich_cau_hoi`, `huy_cau_hoi` + chấm lại + nhật ký, `nhap_diem_csv` xem trước rồi một giao dịch, đồng bộ `challenge.pass_mark` với `club.setup_answers.diem_san`), `web/src/lib/thu_thach/{diem,cham_diem,api_diem}.ts`, `components/thu_thach/NhapCsv.tsx`, trang `/t/[org]/thu-thach/[club]/{ket-qua,cham}`, `app/api/thu-thach/nhap-diem`, `lib/hoc_ky/du_lieu.ts` (cột điểm và điểm sàn của Sổ nhập đọc từ `score`/`challenge`), messages vi/en (kể cả câu chữ cho mã lỗi mới), `.github/workflows/web.yml`.
+- Quy ước: `final_score` nguyên 0 đến 10 (làm tròn xa số 0: 7,5 thành 8); QUIZ = 10 x điểm đúng / tổng điểm các câu (bỏ câu đã huỷ) của bộ đề lượt đó; học sinh làm lại thì lấy điểm lượt đã nộp mới nhất; điểm `import` không bị chấm tự động ghi đè. Dưới mốc (BELOW_PASS) xuất NGUYÊN điểm vào Sổ nhập (kiosk tự áp `diem_san`), chưa làm (NOT_ATTEMPTED) để ô trống = không thi; không đổi cột Sổ nhập (bất biến 7), không có dữ liệu thứ hạng nào ghi vào điểm (bất biến 2).
+- Tests: `tests/test_w4_l4.py` (82 ca), `tests/test_w4_diem_so_nhap.py` (6 ca: Postgres chấm, rồi Sổ nhập, rồi kiosk `run_pipeline`, 3 seed trùng khít với kiosk nhận điểm trực tiếp), vitest `thu_thach_diem.test.ts` (13 ca) và `loi_thong_bao` quét mã mới; đã sửa `tests/test_a13_12_tai_lieu` (số tệp test 476). Gây hỏng thử 16 chỗ ở SQL: cả 16 làm test đỏ.
+- Kèm: W4-L3 FIX 1 (`LamBai.tsx`: `lay-de` mang mã lượt đang giữ; nhắc nhanh hiện cả ở màn xác nhận; `tests/lam_bai_lay_de.test.ts`).
+
+## 2026-12-10 — W4-L3 (web): học sinh làm thử thách trên điện thoại `/s/[org]/thu-thach/[id]` (mục W4 (web), không đụng kiosk)
+
+- Migration `web/supabase/migrations/20261211110000_w4_l3_lam_bai.sql` (chạy lại an toàn): `w4_de_thi` và `luu_cau` trả thêm `server_now` (giờ máy chủ, trình duyệt chỉ hiển thị); `luu_cau` trả `fast` (trả lời nhanh hơn ngưỡng của câu, chỉ để nhắc: FA §7.2) và với câu upload gọi `media_kiem_tra` (đường dẫn đúng dạng `<lượt>/<câu thuộc bài>/<tên>`, loại `video` hoặc `photo`, dung lượng và MIME đọc THẬT từ `storage.objects` (30 MiB, danh sách MIME), video khai ≤ 30 giây; đóng cửa khi không có kho); `bao_co(lượt, số lần rời tab)` (chỉ tăng, 0 đến 1000, chỉ chủ bài, trước hạn nộp + 30 giây); kho riêng tư `challenge-media` (giới hạn 30 MiB và MIME ở cấp kho) cùng policy `storage.objects`: chỉ học sinh tải lên bài MEDIA CỦA MÌNH đang làm (chưa nộp, chưa hết giờ, đúng đường dẫn), đọc chỉ chủ bài, người chấm được phân công và admin, không sửa/xóa; chỉ chạy khi có schema `storage`. `stub_supabase.sql` thêm kho giả để test.
+- Web (không thêm thư viện): `lib/lam_bai/trang_thai.ts` (đồng hồ theo giờ máy chủ, câu hiện tại, `thanTraLoi`, `docSo` chấp nhận dấu phẩy, kiểm tệp MEDIA, tên tệp ngẫu nhiên, áp kết quả lưu), `api.ts` (cầu nối thuần: mỗi hành động gọi MỘT hàm SQL bằng token của học sinh, chỉ chuyển trường trong danh sách trắng, URL ký tải lên kho), `du_lieu.ts`; `POST /api/lam-bai/[hanhDong]` (bat-dau, lay-de, luu-cau, nop-bai, bao-co, tai-len); `components/lam_bai/LamBai.tsx` (một câu mỗi màn hình, hạn nộp cố định và "Còn khoảng N phút" làm tròn lên phút, không đếm ngược từng giây; lưu sau mỗi câu; tải lại là làm tiếp; mất mạng giữ câu trả lời và có nút thử lại; hết giờ câu thì gửi bỏ trống cho máy chủ quyết; nhắc "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi."; mời làm lại một lần; đếm rời tab chỉ để báo; MEDIA quay hoặc chụp bằng `<input capture>` rồi tải thẳng lên kho); trang `/s/[org]/thu-thach` (danh sách) và `/s/[org]/thu-thach/[id]` (CHỈ ĐỌC khi tải trang, việc bắt đầu là một lời gọi riêng). Trang giáo viên L2 thêm `requirePortal` và `noindex` (W2).
+- ĐÁP ÁN không có đường nào tới học sinh: `lib/lam_bai`, `components/lam_bai`, `api/lam-bai`, `app/[locale]/s/**` không nhập gì từ `lib/thu_thach` (test quét); `dich_vu.ts` nay dùng client service role của W2 (`lib/supabase/admin.ts`, file duy nhất đọc khóa, `server-only`) nạp động.
+- Giới hạn đã biết / Needs Truong: tải tệp thật lên Storage và chấm thật CHƯA thử (cần dự án Supabase test); thời lượng video do trình duyệt khai, máy chủ ép thật dung lượng và MIME (người chấm cho 0 nếu clip dài hơn); bài hết hạn mà chưa nộp vẫn `submitted_at is null` (L4 chốt); ngưỡng "quá nhanh" mặc định 3 giây vẫn chờ Truong xác nhận.
+- Tests: `tests/test_w4_l3.py` (45 ca: `fast`, `server_now`, `bao_co`, MEDIA hợp lệ và các kiểu sai, dung lượng và MIME, policy kho cho từng vai, chạy lại migration); vitest 376 ca (thêm `lam_bai_trang_thai` 46, `lam_bai_api` 28, `lam_bai_thanh_phan` 14, mở rộng `thu_thach_khoa`, `loi_thong_bao`). Gây hỏng 6 chỗ SQL và 5 chỗ TypeScript: đều làm test đỏ. Đi bộ thật bằng Chromium (360 px, máy chủ PostgREST giả): danh sách, giới thiệu, bàn phím (Tab, mũi tên, Space, Enter), nhắc trả lời nhanh, tải lại giữa chừng làm tiếp, mất mạng giữ câu trả lời rồi thử lại, nộp, làm lại, tên chứa HTML bị thoát, không cuộn ngang, phản hồi mạng không có `answer_key`/`question_key`; `.next/static` không chứa khóa. `kiem_nhanh` 7/7, lint, typecheck, `next build` sạch.
+
+## 2026-12-10 — W4-L2 (web): giáo viên soạn thử thách `/t/[org]/thu-thach` (mục W4 (web), không đụng kiosk, không đổi SQL)
+
+- Trang (không thêm thư viện): `/t/[org]/thu-thach` (CLB Tuyển chọn của giáo viên, tạo hoặc soạn), `/t/[org]/thu-thach/[club]` (cài đặt: loại QUIZ hoặc MEDIA, thời gian theo phút, giới hạn mỗi câu, điểm đạt, cửa sổ mở/đóng theo giờ Việt Nam, cơ cấu độ khó 4/4/2, cờ `first_session_check`, ngưỡng "quá nhanh"; tình trạng ngân hàng so với cơ cấu; thêm, sửa, xóa câu; nhập JSON; mẹo ra đề theo FA §7.3), `/t/[org]/thu-thach/[club]/xem-thu` (bộ rút thử như học sinh, KHÔNG tạo lượt làm, `?mau=N` đổi bộ), `GET /api/thu-thach/[club]/ngan-hang` (tải JSON ngân hàng kèm đáp án, chỉ người quản lý). `/t/[org]` có nút sang trang mới.
+- `lib/thu_thach/ngan_hang.ts` (thuần): kiểm từng câu (trắc nghiệm đúng MỘT đáp án đúng, 2 đến 6 lựa chọn; điền số có sai số không âm), kiểm ngân hàng so với cơ cấu (đếm theo nhóm ý như phép rút của SQL, MEDIA cần câu upload), `rutBoXemThu` (cùng cách rút với SQL, xáo câu và đáp án, hạt giống để lặp lại), nhập/xuất JSON nghiêm ngặt (một câu sai là không nhập câu nào, lỗi kèm vị trí, giới hạn 300 câu và 400 000 ký tự). `form.ts` (FormData và giờ Việt Nam), `du_lieu.ts` (đọc/ghi bằng token của giáo viên, RLS quyết quyền; ghi câu qua `soan_cau_hoi`), `loi.ts`.
+- ĐÁP ÁN: chỉ đọc ở `lib/thu_thach/dich_vu.ts` bằng client service role của W2 (`lib/supabase/admin.ts`), và chỉ sau khi RPC `challenge_manage` (RLS của chính người gọi) xác nhận người quản lý. Chỉ trang giáo viên và đường xuất JSON được nhập file này; thiếu khóa thì trang vẫn chạy, đáp án đúng không điền sẵn khi sửa. Kiểm tra gói: không có `SERVICE_ROLE`, `question_key` hay `answer_key` trong `.next/static`.
+- Messages: namespace `thuThach` (vi và en) và 36 mã lỗi mới trong `hocKy.loi` (mã SQL của L1 và mã TypeScript); `OK_HOP_LE` thêm 5 mã thành công.
+- Giới hạn đã biết: nhập JSON ghi theo lô 10 câu song song, KHÔNG nguyên tử (đã kiểm trước toàn bộ, lỗi giữa chừng báo `da_nhap`); chưa chạy với Supabase thật (đã duyệt trang bằng máy chủ PostgREST giả); chưa đo 360 px; `pass_mark` chưa đồng bộ với `setup_answers.diem_san` của phiếu W3 (lô L4 đối chiếu); `fast_threshold_ms` và `mix` của thử thách mình đã liệt kê vẫn đọc được qua REST (nit L1).
+- Tests: vitest 241 ca (thêm `thu_thach_ngan_hang` 56, `thu_thach_form` 40, `thu_thach_du_lieu` 10, `thu_thach_thanh_phan` 11, `thu_thach_khoa` 5, và `loi_thong_bao` quét mã của W4). Gây hỏng thử 6 chỗ (bỏ gộp nhóm khi rút, nhận sai loại tệp, cho phép sai số âm, bỏ múi giờ, lệch chỉ số đáp án đúng, nhập `dich_vu` từ thành phần client): cả 6 làm test đỏ. `kiem_nhanh` 7/7, lint, typecheck, `next build` sạch.
+
+## 2026-12-10 — W4-L1 (web): thử thách vào CLB Tuyển chọn, lược đồ + RLS + đồng hồ phía máy chủ (mục W4 (web), không đụng kiosk)
+
+- Migration `web/supabase/migrations/20261211090000_w4_thu_thach.sql` (chạy lại an toàn; sau W2/W3): 7 bảng `challenge, question, question_key, attempt, answer, score, grader_assignment`, RLS bật cả 7, mặc định từ chối. ĐÁP ÁN nằm riêng ở `question_key`: bảng bật RLS, KHÔNG policy, KHÔNG quyền nào cho `anon`/`authenticated`/`public` (chỉ service role và hàm SECURITY DEFINER); không view nào, không RPC nào của `authenticated` đọc nó (`soan_cau_hoi` chỉ GHI). Nội dung câu hỏi không được chứa khoá `answer_key`/`answer`/`key`.
+- Hàm (SECURITY DEFINER, `search_path` ghim, trả `{ok, data, errors}`): `bat_dau_thu_thach` (chỉ học sinh đã liệt kê CLB, CLB đã duyệt, học kỳ OPEN, trong cửa sổ `opens_at..closes_at`; một lượt, hoặc một lượt làm lại khi `retake_offered`; đang có lượt dở thì trả lại lượt đó; rút bộ câu theo cơ cấu độ khó của `mix`, mỗi `bank_group` tối đa một câu; xáo câu và đáp án; `deadline_at` đặt ở máy chủ), `lay_de_thi` (vào lại sau mất mạng, chỉ ghi khoảng trống vào `flags.reconnect`, đồng hồ KHÔNG dừng), `luu_cau` (đúng câu đang đến lượt, trước deadline, giới hạn mỗi câu 60 giây tính bằng giờ máy chủ: quá giới hạn thì ghi `timed_out` và trả `het_gio_cau`), `nop_bai` (từ chối sau deadline + 30 giây; tính `fast_ratio`, `> 0,3` ở lượt 1 và còn trong cửa sổ thì `retake_offered`), `soan_cau_hoi` (giáo viên/admin ghi câu và đáp án, kiểm hình dạng; khoá khi đã có lượt làm). Không có hàm nào tính điểm (L4).
+- Ma trận quyền: học sinh chỉ thấy lượt của mình và chỉ câu của lượt ĐANG diễn ra (hết khi nộp hay quá deadline); giáo viên và admin thấy thử thách và lượt của CLB mình, không bao giờ thấy đáp án qua trình duyệt; phụ huynh, người lạ, trường khác không thấy gì. `attempt/answer/score` không ghi trực tiếp từ API. Trigger: chỉ CLB Tuyển chọn, `mix` hợp lệ, cấu hình khoá sau lượt làm đầu (chỉ gia hạn `closes_at`), loại câu đúng loại thử thách; nhật ký `audit_log` cho `challenge` và `question` (không có đáp án).
+- `.github/workflows/web.yml`: job `rls` chạy thêm `tests/test_w4_rls.py`.
+- Tests: `tests/test_w4_rls.py` (mới, 156 ca, ~10 giây, dùng lại hạ tầng W2/W3): cấu trúc, đáp án không đọc được bằng mọi vai, ngoài cửa sổ/giai đoạn, rút 50 lần đúng cơ cấu 2/2/1, xáo, một lượt + làm lại, giới hạn mỗi câu và hạn nộp ở SQL, mất kết nối, khoá cấu hình, ma trận ghi `challenge`, người chấm. Gây hỏng thử 6 chỗ then chốt (bỏ kiểm deadline, nới hạn nộp, cấp SELECT `question_key`, bỏ giới hạn câu, bỏ giới hạn một lượt, bỏ `bank_group`): cả 6 đều làm test đỏ. Dữ liệu MÔ PHỎNG. `kiem_nhanh` 7/7. Chưa chạy trên Actions.
+- FIX 1 (checker): `soan_cau_hoi` sửa theo `id` (biến plpgsql `body` trùng tên cột, đã đổi `v_body`); `exception` thu hẹp còn các mã kiểm tra/ép kiểu; thêm 3 test (sửa theo id đổi cả nội dung, độ khó, đáp án; sửa hỏng không để lại đáp án cũ lệch; sửa câu của thử thách khác bị từ chối). Còn để ngỏ (nit): `fast_threshold_ms` và `mix` học sinh đọc được qua REST.
+- Chưa làm (lô sau): màn hình giáo viên (L2) và học sinh (L3), chấm điểm, bài hết hạn mà chưa nộp, thông báo chữ cho các mã lỗi mới (`het_gio`, `het_gio_cau`, `qua_han_nop`, `da_lam_thu_thach`, `ngan_hang_thieu`, `ngoai_thoi_gian`, `chua_mo_thu_thach`, `thu_thach_da_khoa`, `cau_hoi_khong_hop_le`, `dap_an_khong_hop_le`, `sai_thu_tu`, `da_tra_loi`, `da_nop`, `cau_khong_thuoc_bai`, `khong_co_thu_thach`).
+
+## 2026-12-10 — W3-L4 (web): đăng ký của học sinh, bộ đếm chỗ, bảng tiến độ cho admin (mục W3 (web), không đụng kiosk)
+
+- Merge W2-L2 và W1 vào nhánh; `lib/auth/phien.ts::layToken` đổi sang phiên `@supabase/ssr` (đúng chỗ duy nhất đã hẹn); trang giáo viên cũ của W2 được thay bằng trang W3 (có `requirePortal` ở trang học sinh).
+- Migration `20261210150000_w3_l4_dang_ky.sql`: `luu_dang_ky(term, ngay jsonb, nop)` SECURITY INVOKER, một giao dịch, chạy bằng quyền của CHÍNH học sinh nên RLS vẫn là ranh giới (chỉ phiếu của mình, chỉ OPEN, chỉ CLB đã duyệt, không huy chương cho CLB Tự do); `set constraints all immediate` để lỗi trùng hạng/huy chương nằm trong khối bắt lỗi; nộp thiếu buổi, hoặc sửa phiếu đã nộp thành thiếu buổi → `ngay_chua_chon`. `tien_do_dang_ky(term)` (admin; chỉ đếm theo lớp, không có hàng nguyện vọng). `nhac_dang_ky(term)` (admin; thông báo trong ứng dụng, 1 lần / 24 giờ / em, ghi nhật ký; chưa gửi email). `registration` vào publication `supabase_realtime` (nếu có) cho admin.
+- Web: `lib/hoc_ky/phieu_dang_ky.ts` (thuần: Lên/Xuống, kéo-thả, `datHuyChuongVaoO` tới đủ 6 cách, kiểm nộp, payload, dựng lại phiếu, bộ đếm, hạn), `lib/dang_ky/du_lieu.ts`, `GET /api/dang-ky/[term]/cho` (chỉ số đếm, `private, max-age=10`), `components/dang_ky/DangKyForm.tsx` (chọn CLB → xếp hạng + huy chương cho từng buổi → xem lại và nộp; lưu nháp tự động sau 1,5 giây; đã nộp thì chỉ lưu khi bấm Nộp lại; bộ đếm tra mỗi 15 giây khi tab hiện; không Realtime ở gói học sinh), `/s/[org]`, `/a/[org]/hoc-ky/[term]/tien-do` (Realtime CHỈ ở admin, gom 2 giây) và nút nhắc; messages `dangKy`, `hocKy.tienDo`.
+- Giới hạn đã biết: email nhắc chưa làm được (repo chưa có bước gửi thư); chưa chạy với Supabase thật. Đã làm thêm: FLIP khi đổi thứ tự (tôn trọng giảm chuyển động); đã đi hết luồng chỉ bằng bàn phím bằng Playwright ở 360 px và 180 px (200 % zoom), thanh hành động hết tràn ngang.
+- Tests: vitest 165 ca (thêm `phieu_dang_ky` 14, `dang_ky` canh Realtime/chu kỳ/chữ vi-en); `tests/test_w3_l4.py` 12 ca với Postgres thật; `web.yml` job `rls` chạy thêm tệp này. Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L4.md`. `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W3-L3 (web): màn hình quản trị và giáo viên, sao chép học kỳ, cổng xác thực xuất Sổ nhập (mục W3 (web), không đụng kiosk)
+
+- Migration `20261210140000_w3_l3_giai_doan_sao_chep.sql`: `kiem_tra_chuyen(term, to)` (chạy thử, không đổi gì) và `chuyen_giai_doan` dùng chung MỘT thân kiểm tra nên màn hình PRECHECK hiện đúng lỗi mà nút bấm sẽ gặp; `sao_chep_hoc_ky(src, name)` (buổi, CLB, nhân sự còn hiệu lực, TÊN nhóm dự trữ; KHÔNG sao chép phiếu, nguyện vọng, huy chương, thành viên nhóm dự trữ, điểm, hạn đăng ký; Tuyển chọn phải duyệt lại); `opens_at/closes_at` khóa từ CLOSED (gia hạn được khi OPEN). Nit L2: cảnh báo `free_du_bao_vuot_phong` chưa có bản SQL (chưa có dữ liệu nhu cầu kỳ trước); SQL đếm TỔNG học sinh đang học cho mọi buổi, TypeScript và câu chữ màn hình đã thống nhất theo đó.
+- `web/api/so_nhap/xuat.py`: CỔNG XÁC THỰC. Hỏi Supabase `rpc/term_admin` bằng token của người gọi; đóng kín khi thiếu cấu hình, token sai, Supabase lỗi; địa chỉ chỉ từ biến môi trường (https hoặc localhost). Yêu cầu đổi thành `{term_id, du_lieu}`. `.env.example` (chỉ tên biến).
+- Web (không thêm thư viện): `lib/supabase/rest.ts` (máy khách PostgREST bằng `fetch`, RLS quyết quyền, ghi không dòng nào = `khong_du_quyen`), `lib/auth/phien.ts` (token từ cookie `sb-access-token`, chờ W2-L2), `lib/hoc_ky/du_lieu.ts`, `loi.ts`, `lib/portal/dieu_huong.ts`; trang `/a/[org]/hoc-ky` (danh sách, tạo, sao chép), `/a/[org]/hoc-ky/[term]` (thanh 10 giai đoạn, lỗi chặn bằng lời, buổi, CLB, duyệt Tuyển chọn, gán giáo viên, nhóm dự trữ bằng mã học sinh dán vào, tải Sổ nhập), `/t/[org]` (phiếu 5 câu hỏi, loại tự động kèm lý do), `GET /api/hoc-ky/[term]/so-nhap`; messages `hocKy` (vi và en).
+- Giới hạn đã biết: chưa có đăng nhập (W2-L2); chưa chạy với Supabase thật (chỉ bản giả); Sổ nhập chưa có điểm thử thách (W4) nên kiosk bỏ nguyện vọng Tuyển chọn không điểm; chưa đo 360 px.
+- Tests: vitest 117 ca (thêm `rest`, `du_lieu`, `dieu_huong`, `loi_thong_bao` quét mã lỗi ở TypeScript, SQL, Python, `thanh_phan` dựng HTML); `tests/test_w3_rls.py` thêm 19 ca (chạy thử, sao chép, khóa hạn); `tests/test_w3_xuat_auth.py` 20 ca. Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L3.md`. `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W3-L2 (web): lược đồ học kỳ / CLB / đăng ký + RLS + ma trận test (mục W3 (web), không đụng kiosk)
+
+- `web/supabase/migrations/20261210130000_w3_hoc_ky.sql` (mới, chạy lại an toàn; sau migration W2): 9 bảng `term, session_day, club, club_staff, reserve_group, reserve_member, registration, preference, medal` + view `club_demand(club_id, chosen, capacity)` (chỉ số đếm, phiếu đã nộp). RLS bật cả 9 bảng, mặc định từ chối, mọi policy `to authenticated`. Khoá ngoại ghép `(day_id, term_id)`, `(club_id, term_id, day_id)`, `(registration_id, term_id)`... để CSDL tự ép mọi dòng con thuộc đúng học kỳ. Cột thêm so với KIEN_TRUC §5: `club.setup_answers`, `club.max_groups`, `term.copied_from`, `term.phase_changed_at`, `term.allocation_done_at`.
+- `chuyen_giai_doan(term, to)` (SECURITY DEFINER, `search_path` ghim): kiểm vai (admin của trường hoặc platform admin), bảng chuyển, điều kiện (cùng mã lỗi và tham số với `giai_doan.ts`), ghi `audit_log`; trả `{ok, data, errors}`. `term.phase` không có quyền UPDATE cho authenticated (+ trigger chặn dự phòng).
+- Trigger: loại CLB khoá từ OPEN; capacity/max_groups chỉ TĂNG ở DEMAND_REVIEW, ngoài SETUP/PRECHECK chỉ sửa được mô tả và ảnh; duyệt SELECTIVE chỉ admin; `engine_config` khoá từ OPEN; `registration.version/submitted_at` do hệ thống đặt; nhật ký cho bảng W3 (tự lưu nháp không ghi).
+- Quyền: học sinh chỉ ghi phiếu của mình và chỉ khi OPEN (huy chương: tối đa 1 mỗi CLB, mỗi loại 1 lần mỗi ngày, không cho CLB Tự do, hoán đổi vàng/bạc/đồng trong một giao dịch); giáo viên KHÔNG đọc được nguyện vọng của ai; phụ huynh đã xác minh chỉ đọc; admin đọc để xuất Sổ nhập.
+- `.github/workflows/web.yml`: job `rls` chạy thêm `tests/test_w3_rls.py`.
+- Tests: `tests/test_w3_rls.py` (mới, 401 ca, ~20 s, dùng lại hạ tầng Postgres của `test_w2_rls.py`): đọc 14 vai × 8 bảng + `club_demand`, ~190 ca ghi, đúng bảng chuyển giai đoạn của TypeScript (100 cặp), điều kiện PRECHECK→OPEN và các mốc giờ, nhật ký, vai mất quyền (invited/pending/left), phụ huynh chưa xác minh. Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L2.md` (1 lỗi chặn do test tìm ra và đã sửa: `capacity` NULL lọt ràng buộc). `kiem_nhanh` 7/7. Chưa chạy trên Actions.
+
+## 2026-12-10 — W3-L1 (web): logic thuần của học kỳ + xuất Sổ nhập qua mã kiosk (mục W3 (web), không đụng kiosk)
+
+- `web/src/lib/hoc_ky/giai_doan.ts` (mới): 10 giai đoạn SETUP → … → ARCHIVED, bảng chuyển cho phép (tiến một bước, và PRECHECK → SETUP để sửa phiếu) kèm điều kiện từng lần chuyển: PRECHECK→OPEN theo FA_DAA_VISION §4.2 (mỗi ngày ≥ 1 CLB Tự do, sức chứa ngày ≥ số học sinh, CLB Tuyển chọn đã duyệt + có thử thách; cảnh báo từ kỳ 2), OPEN→CLOSED ≥ 5 ngày, DEMAND_REVIEW→ALLOCATED ≥ 48 giờ, ALLOCATED→PUBLISHED có lần xếp, APPEAL→MONITORING ≥ 3 ngày. Lỗi là `{code, params}`; câu chữ để i18n ở L3.
+- `huy_chuong.ts` (mới): FA_DAA_VISION §6.1 — vàng/bạc/đồng cho 3 CLB không Tự do đầu danh sách, hoán đổi tự do (kể cả sang CLB chưa có huy chương), tự suy lại khi đổi thứ tự CHỈ khi còn `laMacDinh`, đã chỉnh tay thì giữ và nhắc; liệt kê mọi cách đặt (3 CLB = 6, 4 CLB = 24). Ngoại lệ bất biến 2: mặc định lấy từ thứ hạng chỉ ở lớp đăng ký này.
+- `loai_clb.ts` (mới): phiếu 5 câu → FREE / LIMITED / SELECTIVE (§4.1), điểm sàn số nguyên 0–10 như `so_nhap.kiem_thuoc_tinh`, loại khoá từ OPEN, mặc định khi giáo viên không nộp.
+- `xuat_so_nhap.ts` (mới): dựng JSON `dinhDang` 1 từ mô hình web. KHÔNG ghi xlsx trong TypeScript. `web/api/so_nhap/xuat.py` (mới): JSON → `dang_ky_sang_xep.so_nhap_b64_tu_dk` → Sổ nhập base64 (một nguồn sự thật định dạng là `so_nhap.py`); lỗi dữ liệu → `dk_khong_xuat_duoc`, không có tệp. `web/scripts/dong_goi_dong_co.py`: thêm `DIEM_VAO_THEM` (module vào gói), `web/vercel.json`: khai hàm `api/so_nhap/xuat.py`. Cổng xác thực quản trị cho đường xuất gắn ở L3.
+- Soát mã: `docs/ke_hoach/BAO_CAO_SOAT_MA_W3_L1.md` (bốn tầng; 1 lỗi nhỏ ở `hoanDoi` đã sửa, xác thực cho `xuat.py` hoãn L3).
+- Tests: vitest `giai_doan` / `huy_chuong` / `loai_clb` / `xuat_so_nhap` (55 ca) + mẫu `web/tests/fixtures/dang_ky_mau.json` (+ `.dau_vao.json`: mô hình web, TypeScript phải dựng ra đúng mẫu); `tests/test_w3_xuat_so_nhap.py` (8 ca): mẫu == `dk_xuat_ban_mau` do kiosk tự xuất (có huy chương chỉnh tay), nội dung Sổ nhập web == kiosk, `match_results` + số bốc thăm trùng khít qua đường kiosk (`dk_xuat_so_nhap`) và đường web, 3 seed. Dữ liệu MÔ PHỎNG. `kiem_nhanh` 7/7 (so với `origin/claude/w3-hoc-ky-dang-ky`, vì kho chưa có `origin/main`).
+
+## 2026-12-10 — W2-L2 FIX 1 (web): đăng xuất trả đúng hợp đồng; `safeNextPath` chặn `..`
+
+- `signOut` (Server Action) trả `{ok, data, errors}`: lỗi `auth.failed` / `auth.not_configured` hiện cho người dùng qua `SignOutForm` (`useActionState`), không còn nuốt lỗi; thành công mới chuyển về trang chủ. `safeNextPath` từ chối đoạn `.` và `..`.
+- Tests: `tests/auth/sign-out.test.ts` (mới, 3 ca; thêm alias `@` cho vitest) và 4 ca `..` trong `safe-next.test.ts`; vitest 44. Ghi chú cho L4: Turnstile chỉ được ép trong Server Action; cần bật CAPTCHA protection của Supabase Auth và truyền `captchaToken` (token dùng một lần, không xác minh hai lần).
+
+## 2026-12-10 — W2-L2 (web): Supabase client, đăng nhập (Google + mã email 6 số + Turnstile), cổng theo vai trò
+
+- Thư viện mới (đã duyệt cùng lựa chọn Supabase): `@supabase/supabase-js`, `@supabase/ssr`, `server-only`. Đã gộp nhánh W1 (`[locale]`, next-intl) trước khi làm.
+- `web/src/lib/supabase/`: `server.ts` (theo từng yêu cầu, cookie phiên, RLS áp dụng), `browser.ts`, `admin.ts` (service role, `import "server-only"`, tệp DUY NHẤT đọc `SUPABASE_SERVICE_ROLE_KEY`), `proxy.ts` (làm mới phiên bằng `getClaims`, chép cookie + header chống cache). `src/proxy.ts` chạy next-intl rồi làm mới phiên.
+- `web/src/lib/auth/`: `result.ts` (hợp đồng `{ok, data, errors:[{code, params}]}`), `safe-next.ts` (chỉ nhận đường dẫn cùng gốc; chặn `//`, `\`, mã hóa `%2f`, ký tự điều khiển, scheme), `turnstile.ts` (xác minh phía máy chủ, đóng khi thiếu khóa/lỗi), `flows.ts` (logic có thể tiêm phụ thuộc để test), `portal.ts` (vai trò mạnh nhất → `/a|/t|/s/[org]`, platform admin → `/super`), `session.ts`, `guard.ts`.
+- Trang/đường: `/dang-nhap` (`/en/sign-in`: nút Google chính, email + mã 6 số một ô `autocomplete="one-time-code"`, Turnstile, lỗi qua `errors.auth.*`), `/dang-xuat` (POST bằng Server Action, không phải GET), `/api/auth/callback` (PKCE, `next` qua `safeNextPath`), trang rỗng `/s|t|a/[org]` và `/super` (có kiểm quyền, `noindex`, không vào sitemap). Đa ngôn ngữ vi/en, thông báo lỗi trong `messages/*.json` (`errors.auth.*`).
+- `.env.example` (chỉ tên biến + khóa THỬ công khai của Cloudflare), `.gitignore` chặn `.env.local`. `scripts/check-bundle-secrets.mjs` + bước CI: build với giá trị mồi, rồi quét `.next/static` không thấy tên hay giá trị bí mật.
+- Tests (vitest, tổng 8 tệp / 41 ca, mới 20 ca trong `web/tests/auth/`): open-redirect 23 kiểu tấn công, Turnstile (đóng khi lỗi), luồng OTP/Google với Supabase giả + hợp đồng + mọi mã lỗi có thông báo, `portalFor`, ranh giới máy chủ/trình duyệt (không client component nào nhập module server-only, không `NEXT_PUBLIC_*SECRET`). Đã chạy thật: build, `next start`, 4 cổng chuyển hướng về đăng nhập khi chưa đăng nhập, ảnh chụp 360 px không cuộn ngang. CHƯA kiểm với Supabase thật (cần `clubmatch-test`, mục Needs Truong).
+
+## 2026-12-10 — W2-L1 FIX 2 (web): sửa lỗi vòng `invited → left → active` (checker vòng 2)
+
+- Migration: `guard_membership_update` viết lại thành bảng chuyển trạng thái: chính người đó chỉ `invited→active` hoặc `→left`; admin chỉ `pending→active|left`, `active|invited→left`, `left→pending|active` CHỈ khi `old.joined_at` không null; không đặt lại `invited`, không hạ `active→pending`. `joined_at`/`left_at` do trigger đặt (không ghi được từ API, kể cả khi thêm); thêm trigger `guard_membership_insert`.
+- Rà đường trạng thái khác: không còn đường nào để admin đưa người chưa từng chấp nhận/được duyệt thành `pending|active` (là điều kiện để đọc hồ sơ qua `is_admin_of_member`).
+- Tests: 276 → 287 ca (vòng left cho cả `active` và `pending`, không đọc được hồ sơ HS O2 sau vòng left, cho vào lại người từng vào, `joined_at` do hệ thống đặt, admin không sửa/đặt `joined_at`/`left_at`). `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W2-L1 FIX 1 (web): sửa 2 lỗi checker — đọc hồ sơ xuyên trường, giả mạo đồng ý của phụ huynh
+
+- Migration: admin chỉ được thêm `membership` ở trạng thái `invited` (người được mời tự chấp nhận `invited→active`; admin không kích hoạt hộ); `is_admin_of_member` chỉ tính dòng `pending|active`; `guardian_link` chỉ tạo/xác nhận khi con LÀ học sinh `active` của `org_id` (hàm mới `admin_has_student`); mọi nhánh phụ huynh (`is_member`, `is_guardian_of`, hàm mới `is_guardian_of_any`) đòi con còn là học sinh active (con rời trường → phụ huynh mất quyền). `consent`: `tos/privacy` không có `subject_user_id`; `parent` chỉ khi là phụ huynh đã xác minh của con.
+- Tests: `tests/test_w2_rls.py` 258 → 276 ca (tấn công xuyên trường của admin O1 lên học sinh O2 bằng `guardian_link` giả và bằng `membership` giả; chấp nhận lời mời; con rời trường; đồng ý phụ huynh). `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W2-L1 (web): lược đồ định danh + Row-Level Security + ma trận test RLS (mục W2 (web), không đụng kiosk)
+
+- `web/supabase/migrations/20261210120000_w2_dinh_danh.sql` (mới, chạy lại nhiều lần an toàn): 10 bảng `profile, organization, membership, guardian_link, invite, consent, audit_log, notification, email_quota, platform_admin` đúng KIEN_TRUC_WEB §5. Dữ liệu tối thiểu (chỉ `dob_year`). RLS BẬT cả 10 bảng, mặc định từ chối; mọi policy `to authenticated` (anon không đọc/ghi được gì); quyền cấp bảng thu hồi rồi cấp lại đúng mức (`notification` chỉ cột `read_at`).
+- Hàm hỗ trợ `has_role(org, roles[])`, `is_platform_admin()`, `is_member`, `is_guardian_of`, `is_admin_of_member`: `SECURITY DEFINER`, `search_path = ''`, chỉ nhìn `auth.uid()` (không thành "oracle" khi gọi qua RPC).
+- Bất biến bằng trigger: `audit_log` chỉ thêm (chặn UPDATE/DELETE/TRUNCATE với mọi vai, kể cả service role và superuser); thành viên không tự đổi `role`/`status`/`org_id` (chỉ được tự rời → `left`); `organization.status/slug/data_consent_signed_at` chỉ platform admin đổi; `invite.code/org_id` bất biến; học sinh chỉ xác nhận (không rút) liên kết phụ huynh. Trigger nhật ký trên `organization`, `membership`, `invite` (actor = `auth.uid()`; mã mời không ghi vào nhật ký).
+- Không có đường ghi trực tiếp để vào trường / tạo trường / đổi mã: để hàm `SECURITY DEFINER` hoặc service role ở L3. Phụ huynh chỉ thấy con khi `guardian_link.verified_at` có giá trị.
+- `web/supabase/tests/stub_supabase.sql` (mới): chỉ dựng phần Supabase cung cấp (`auth.users`, `auth.uid()` đọc `request.jwt.claim.sub`, vai `anon/authenticated/service_role`).
+- Tests: `tests/test_w2_rls.py` (mới, 258 ca, ~8 s, `psql`, giao dịch hủy sau mỗi ca): 12 người dùng × 10 bảng đọc (hai trường không đọc chéo, HS chỉ thấy mình, phụ huynh chỉ thấy con đã xác minh, anon rỗng), 100+ ca ghi (giả `org_id`, tự nâng quyền, tự duyệt, phụ huynh tự liên kết, mã mời `school_admin`, ghi/sửa/xóa/cắt nhật ký…), cấu trúc (RLS bật hết, hàm ghim `search_path`, không policy cho anon), luồng tạo trường → duyệt → admin hoạt động. Tự dựng Postgres tạm; không có Postgres thì skip (tests.yml không đỏ).
+- CI: job `rls` trong `web.yml` với service `postgres:16` (`W2_PG_HOST`). Chưa chạy trên Actions (chờ lead đọc CI). `kiem_nhanh` 7/7 (trùng khít 3 bộ × 5 seed so với `5d69de9`).
+
+## 2026-12-10 — W1-L4 (web): trang nghiên cứu, rà chất lượng, sổ đăng ký
+
+- `/nghien-cuu` (en `/research`): cơ chế RB-DA (4 phần), tính chất NHƯ TÀI LIỆU NÊU (ổn định, tối ưu phía học sinh, khai thật là tốt nhất, điều kiện thay thế được, tín hiệu tách riêng kiểu Abdulkadiroğlu-Che-Yasuda), 6 tài liệu tham khảo (đúng chính tả Gale–Shapley). Các mục «Câu hỏi nghiên cứu», «Kết quả», «Nhận định» để TRỐNG cho tác giả (toàn vẹn học thuật); trang không nêu con số nào.
+- Rà chất lượng bằng Chromium: 15 URL x 4 độ rộng (320, 360, 640 = 200 % phóng của 1280 theo bề rộng, 1280) không cuộn ngang; mọi điểm dừng Tab có viền focus; CLS hero = 0; trọng lượng trang ~420 KB (chủ yếu JS khung + phông). Menu hẹp ở 320 px chỉ còn biểu tượng (đã gắn aria-label).
+- DESIGN.md: thêm mục «Public-site components (W1)» (hàng sổ cái, sân khấu demo, ô chờ tác giả). Sổ đăng ký: W1 xong.
+
+## 2026-12-10 — W1-L3 (web): trang /demo: động cơ mini TypeScript, đối chiếu với động cơ kiosk
+
+- `web/src/lib/demo/engine.ts`: thuật toán đề nghị-giữ-từ chối thuần hàm (ưu tiên hai tầng: có điểm trước, điểm cao trước, rồi số bốc thăm), số bốc thăm là ĐẦU VÀO (không viết lại crc32/STB); trả kết quả cuối và nhật ký sự kiện.
+- `web/scripts/tao_mau_demo.py` dựng 3 tình huống (8, 10, 14 em; 3-4 CLB; đúng một CLB có thi) thành Sổ nhập nhỏ, chạy `api.run_pipeline` THẬT, ghi `web/tests/fixtures/demo_*.json` (đầu vào, số bốc thăm, `match_results`). Cấu hình = mặc định của kiosk, chỉ TẮT điểm quyết tâm/huy chương (`rules.wharton=False`; mặc định của kiosk đang BẬT và đòi 100 điểm mỗi em, bản mini không có huy chương). Vitest so toàn bộ phân bổ và hạng nguyện vọng; pytest sinh lại và so từng byte.
+- Giao diện: chọn tình huống, Bước tiếp theo / Bước trước / Chạy tự động / Làm lại, tốc độ; nhật ký dạng danh sách chữ, vùng `aria-live=polite` cho bước hiện tại, giảm chuyển động thì không vẽ đường; nhãn «Minh hoạ, không phải động cơ thật» luôn hiện; sửa điểm / đổi thứ tự (nút Lên, Xuống) thì ẩn nhãn «khớp phần mềm».
+
+## 2026-12-10 — W1-L2 (web): trang chủ, cách hoạt động, hỏi đáp, riêng tư và điều khoản (bản nháp), liên hệ, sitemap
+
+- Trang chủ (hero đất nung, đường đề nghị vẽ một lần, ba khối khác bố cục cho trường / học sinh-phụ huynh / giám khảo, bốn bước, lời kêu gọi), Cách hoạt động (kèm khối Kết quả mẫu có nhãn dữ liệu mẫu), Hỏi đáp 13 câu (`<details>`), Quyền riêng tư và Điều khoản có biểu ngữ DRAFT, Liên hệ (email chờ Truong).
+- Metadata từng trang (tiêu đề, mô tả, Open Graph, canonical, hreflang), `sitemap.ts`, `robots.ts`. Kiểm bằng Chromium: 11 URL không cuộn ngang ở 360 px, menu popover mở và tự đóng sau khi chuyển trang.
+
+## 2026-12-10 — W1-L1 (web): bộ thiết kế, khung trang, định tuyến vi/en
+
+- Token «The Open Ledger» chép vào `web/src/app/tokens.css`, ánh xạ vào Tailwind `@theme` (xoá bảng màu mặc định để không dùng màu thô); Be Vietnam Pro qua `next/font/google` (latin + vietnamese); `text-scale` meta.
+- Ngôn ngữ nằm trong URL: `/` = vi, `/en/...` = en (next-intl `localePrefix: as-needed`, `proxy.ts`, không cookie, không chuyển hướng theo Accept-Language); bảng đường dẫn duy nhất `web/src/i18n/routes.ts` (vi: /cach-hoat-dong, /hoi-dap...).
+- Khung: header (logo, tên từ MỘT khoá `brand.name`, menu native `popover` ở màn hẹp, liên kết ngang ở màn rộng, `aria-current`), công tắc VI/EN là liên kết, chân trang, liên kết bỏ qua, trang 404.
+- Tests: `web/tests/routes.test.ts` (5 ca). Không đụng mã kiosk.
+
+## 2026-12-10 — W0-L3/L4 (web): cấu hình Vercel, hướng dẫn tài khoản, bản ghi quyết định A/D, sổ đăng ký W0–W5
+
+- `web/vercel.json` (vùng `sin1`; hàm `api/engine/run.py`: `maxDuration` 60, `includeFiles` `api/_dong_co/**`; lệnh dựng = đóng gói rồi `next build`), `web/requirements.txt` (chỉ `openpyxl==3.1.5`, đúng phiên bản ghim ở gốc; không pywebview/reportlab), `web/.python-version` (3.12, mặc định của Vercel). Engine đã chạy ra cùng sha256 trên Python 3.11, 3.12, 3.13 chỉ với openpyxl.
+- `docs/ke_hoach/web/W0_HUONG_DAN_TAI_KHOAN.md` (mới, tiếng Việt, từng bước bấm): Vercel qua GitHub, Root Directory `web`; hai dự án Supabase `clubmatch-test`/`clubmatch-prod` (Singapore), CHƯA dùng ở W0.
+- `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md` (mới): bảng số đo, hạn mức miễn phí kiểm ngày 10/12/2026 kèm nguồn, khuyến nghị **A (có điều kiện)**, rủi ro mở. Đo trên Vercel CHƯA làm (cần địa chỉ triển khai của Truong).
+- Sổ đăng ký: thêm W0–W5 vào `ke_hoach_thay_doi.json` (chỉ thêm 6 mục; mục cũ không đổi) và `SO_DANG_KY_33_MUC.md`; W0 = xong.
+- Tests: thêm 1 ca vào `tests/test_w0_dong_co_web.py` (cấu hình vercel.json, phiên bản thư viện khớp gốc); tổng 26 ca. `kiem_nhanh` 7/7.
+
+## 2026-12-10 — W0-L2 (web): động cơ kiosk chạy trong Vercel Python Function, đo cục bộ (mục W0 (web))
+
+- `web/scripts/dong_goi_dong_co.py` (mới): chép module động cơ vào `web/api/_dong_co/` (gitignore, bản sao SINH RA). Danh sách module do DÒ import từ `api.py` bằng AST (gồm import trong hàm, `__import__`/`import_module`): 51 module; chặn nếu kéo theo `main`, `browser_host`, pywebview… Chép thêm 3 Sổ nhập mẫu (`dqt120`, `dqt800`, `doiche150`) vào `_dong_co/du_lieu_mau/`. Chạy lại bao nhiêu lần cũng ra cùng kết quả.
+- `web/api/engine/run.py` (mới): `chay(dataset, seed)` dựng workspace tạm dưới thư mục tạm, nạp Sổ nhập, `run_pipeline(seed)`, trả `{ok, data{rows, stb, sha256, seconds_import, seconds_solve, runs_in_history}, errors}`; lớp `handler` (HTTP POST). Chỉ nhận khoá trong danh sách trắng (không nhận đường dẫn). Mã lỗi dùng toàn mã CÓ SẴN trong `i18n_errors.py` (`tep_khong_hop_le`, `dk_chot_seed_sai`); mã riêng cho web để W2, không sửa tệp sản phẩm.
+- `web/scripts/do_spike.py` (mới): đo giây và MB trong tiến trình riêng chỉ thấy bản sao; `--url` để đo bản đã triển khai và so sha256.
+- Số cục bộ (Python 3.13, 1 máy): `dqt120` 0,26 s, `doiche150` 0,29 s, `dqt800` (800 em, 4 buổi, 3200 dòng) 0,69 s cả nạp + giải; khởi động `import api` 0,27 s; `_dong_co` 2,07 MB (mã 1,51 + dữ liệu mẫu 0,56). Chỉ cần `openpyxl==3.1.5` (+ `et_xmlfile`); `reportlab` không được import trên đường chạy. Kiểm bằng venv sạch chỉ có openpyxl: cùng sha256.
+- Tests: `tests/test_w0_dong_co_web.py` (mới, 25 ca): bản đóng gói (tiến trình `-I` lạ thư mục) so với mã gốc, TỪNG DÒNG `match_results` và số bốc thăm, 3 bộ × 5 seed (cấu hình mặc định); seed khác → số khác; mỗi lần chạy đúng 1 dòng `run_history`; danh sách trắng chặn `../`, đường tuyệt đối, tên lạ, kiểu sai; mã lỗi ⊂ `i18n_errors.MESSAGES`; handler HTTP trả `{ok,data,errors}`; thư mục tạm được dọn. Đã thử gây hỏng (`seed+1` trong run.py) → test đỏ.
+- Ghi chú: `SO_NHAP_MAU_120HS_3BUOI` và vài sổ mẫu khác bị luật Wharton MẶC ĐỊNH chặn (vốn được tắt trong bộ kiểm của kiosk); web ở W0 chạy cấu hình mặc định nên chọn các sổ chạy được. Không đổi mã sản phẩm kiosk, schema, CSV hay thuật toán.
+
+## 2026-12-10 — W0-L1 (web): khung `web/` + CI web (mục W0 (web), ngoài sổ 33 mục; Truong duyệt bảng W0–W5 ngày 10/12)
+
+- `web/` (mới): Next.js 16 (App Router) + TypeScript strict + Tailwind 4 + next-intl (vi mặc định, en; ngôn ngữ lưu cookie `NEXT_LOCALE`, đổi bằng server action). Một trang `/`: tên sản phẩm tạm + «Đang xây dựng». `package-lock.json` đã commit; `npm audit` 0 lỗ hổng (vitest 5).
+- Test: `web/tests/i18n.test.ts` (2 ca: `vi.json` và `en.json` cùng bộ khoá, không giá trị rỗng).
+- `.github/workflows/web.yml` (mới): chỉ chạy khi đổi `web/**` hoặc chính tệp này; `npm ci`, lint, typecheck, test, `next build`. Không sửa `tests.yml`.
+- `.gitignore`, `pyproject.toml` (coverage `omit` + ruff `extend-exclude` cho `web/node_modules`, `web/api/_dong_co` — bản sao SINH RA của động cơ, L2).
+- Không đổi mã sản phẩm kiosk. `kiem_nhanh` 7/7. Soát `soat-ma`: tầng 1–3 không áp dụng (không chạm lõi, backend, giao diện kiosk); tầng 4 ruff sạch.
 
 ## 2026-12-10 — UX7: đánh bóng giao diện (chữ trung tính, bớt chữ giải thích, chuyển động nhẹ, một điểm nhìn mỗi màn đầu)
 
@@ -29,6 +345,7 @@
 - `rbda_priority_pipeline.py` `DEFAULT_SCHEMA`: trigger `run_history_khong_sua` / `run_history_khong_xoa` (bất biến 4 do CSDL giữ; `init_db` chạy lại schema nên app.db cũ cũng nhận). Không đổi kết quả xếp (`kiem_nhanh trung_khit` 3 bộ × 20 seed trùng khít).
 - CI `bat-bien`: `kiem_nhanh.py --so-seed 20` so với điểm rẽ nhánh (bất biến 1, 4, 6, i18n) + `.github/kiem_changelog.py` (luật 6). Trước đây chỉ chạy khi agent tự nhớ gọi skill `soat-ma`.
 - Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); thêm BB2 hành vi (đảo thứ tự nguyện vọng không được đổi `base_rank` với mọi tuỳ chọn của `run_rbda`; tham số mới phải khai vào `THAM_SO_MAU`) — sinh ra từ lỗi lặp lại ở ablation TL1; sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
+
 
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 

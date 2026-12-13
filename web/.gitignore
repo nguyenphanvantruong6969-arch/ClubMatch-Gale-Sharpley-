@@ -1,0 +1,10 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# secrets: local env files are never committed (.env.example holds names only)
+.env
+.env.local
+.env.*.local

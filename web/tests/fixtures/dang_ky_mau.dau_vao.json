@@ -1,0 +1,965 @@
+{
+ "days": [
+  "T2",
+  "T3"
+ ],
+ "clubs": [
+  {
+   "code": "CLB001",
+   "name": "A Cờ vua",
+   "day": "T2",
+   "type": "FREE",
+   "capacity": null,
+   "floorScore": null,
+   "room": "P1",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB002",
+   "name": "B Robot",
+   "day": "T2",
+   "type": "LIMITED",
+   "capacity": 4,
+   "floorScore": null,
+   "room": "P2",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB003",
+   "name": "C Toán",
+   "day": "T2",
+   "type": "SELECTIVE",
+   "capacity": 3,
+   "floorScore": 5,
+   "room": "P3",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB004",
+   "name": "D Cầu lông",
+   "day": "T2",
+   "type": "LIMITED",
+   "capacity": 4,
+   "floorScore": null,
+   "room": "P4",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB005",
+   "name": "A Bóng rổ",
+   "day": "T3",
+   "type": "FREE",
+   "capacity": null,
+   "floorScore": null,
+   "room": "P5",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB006",
+   "name": "B Âm nhạc",
+   "day": "T3",
+   "type": "LIMITED",
+   "capacity": 4,
+   "floorScore": null,
+   "room": "P6",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB007",
+   "name": "C Lập trình",
+   "day": "T3",
+   "type": "SELECTIVE",
+   "capacity": 3,
+   "floorScore": 6,
+   "room": "P7",
+   "roomCapacity": 30
+  },
+  {
+   "code": "CLB008",
+   "name": "D Hội họa",
+   "day": "T3",
+   "type": "LIMITED",
+   "capacity": 4,
+   "floorScore": null,
+   "room": "P8",
+   "roomCapacity": 30
+  }
+ ],
+ "students": [
+  {
+   "code": "S000",
+   "name": "HS 0",
+   "className": "10A0",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 3,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 5,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S001",
+   "name": "HS 1",
+   "className": "10A1",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    }
+   ]
+  },
+  {
+   "code": "S002",
+   "name": "HS 2",
+   "className": "10A2",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 10,
+     "medal": "GOLD"
+    }
+   ]
+  },
+  {
+   "code": "S003",
+   "name": "HS 3",
+   "className": "10A0",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 3,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S004",
+   "name": "HS 4",
+   "className": "10A1",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 3,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S005",
+   "name": "HS 5",
+   "className": "10A2",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 10,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S006",
+   "name": "HS 6",
+   "className": "10A0",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 9,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 6,
+     "medal": "BRONZE"
+    }
+   ]
+  },
+  {
+   "code": "S007",
+   "name": "HS 7",
+   "className": "10A1",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 9,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S008",
+   "name": "HS 8",
+   "className": "10A2",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 10,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S009",
+   "name": "HS 9",
+   "className": "10A0",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 3,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    }
+   ]
+  },
+  {
+   "code": "S010",
+   "name": "HS 10",
+   "className": "10A1",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 4,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    }
+   ]
+  },
+  {
+   "code": "S011",
+   "name": "HS 11",
+   "className": "10A2",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 5,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 3,
+     "medal": "GOLD"
+    }
+   ]
+  },
+  {
+   "code": "S012",
+   "name": "HS 12",
+   "className": "10A0",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    }
+   ]
+  },
+  {
+   "code": "S013",
+   "name": "HS 13",
+   "className": "10A1",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 8,
+     "medal": "BRONZE"
+    }
+   ]
+  },
+  {
+   "code": "S014",
+   "name": "HS 14",
+   "className": "10A2",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 9,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 8,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T3",
+     "club": "CLB008",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    }
+   ]
+  },
+  {
+   "code": "S015",
+   "name": "HS 15",
+   "className": "10A0",
+   "preferences": [
+    {
+     "day": "T2",
+     "club": "CLB002",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "BRONZE"
+    },
+    {
+     "day": "T2",
+     "club": "CLB003",
+     "takesChallenge": true,
+     "score": 3,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T2",
+     "club": "CLB004",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "GOLD"
+    },
+    {
+     "day": "T2",
+     "club": "CLB001",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB006",
+     "takesChallenge": false,
+     "score": null,
+     "medal": "SILVER"
+    },
+    {
+     "day": "T3",
+     "club": "CLB005",
+     "takesChallenge": false,
+     "score": null,
+     "medal": null
+    },
+    {
+     "day": "T3",
+     "club": "CLB007",
+     "takesChallenge": true,
+     "score": 9,
+     "medal": "GOLD"
+    }
+   ]
+  }
+ ]
+}

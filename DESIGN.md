@@ -1,0 +1,286 @@
+---
+name: ClubMatch web (RB-DA)
+description: Fair, explainable club allocation for schools; the web sibling of the rbda-kiosk.
+colors:
+  warm-paper: "oklch(0.972 0.008 75)"        # #f9f5f0 page background
+  paper-shade: "oklch(0.948 0.010 75)"       # #f2ede7 second neutral layer (side panels, table header)
+  paper-raised: "oklch(0.992 0.004 75)"      # #fefcf9 inputs, the one raised sheet per screen
+  hairline: "oklch(0.885 0.012 70)"          # #ded8d1 dividers, input strokes
+  lamp-ink: "oklch(0.235 0.014 55)"          # #231c18 body text 15.4:1
+  ink-soft: "oklch(0.420 0.014 55)"          # #534b46 secondary text 7.8:1
+  ink-quiet: "oklch(0.540 0.012 60)"         # #746d68 hints, meta 4.7:1 (never below this)
+  kiln-clay: "oklch(0.640 0.115 42)"         # #c67352 logo, brand fills, large graphics only
+  kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f primary action, links, text-on-paper clay 5.4:1
+  clay-wash: "oklch(0.930 0.030 50)"         # #f9e3d7 selected row, current step
+  ledger-moss: "oklch(0.500 0.070 155)"      # #416f52 placed / success 5.3:1
+  moss-wash: "oklch(0.940 0.025 155)"        # #dff0e4
+  lottery-gold: "oklch(0.500 0.090 75)"      # #815b1f lottery numbers, waitlist 5.6:1
+  gold-wash: "oklch(0.930 0.050 85)"         # #f7e6c3
+  brick-rust: "oklch(0.500 0.130 28)"        # #a04037 errors only 5.9:1
+  rust-wash: "oklch(0.940 0.030 28)"         # #ffe4e0
+  focus-indigo: "oklch(0.400 0.130 262)"     # #1d438c focus ring 8.7:1 on paper
+typography:
+  display:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.025em"
+  headline:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
+  title:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  body:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0.01em"
+  figure:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    fontFeature: "'tnum' 1, 'lnum' 1"
+rounded:
+  sm: "6px"
+  md: "10px"
+  pill: "999px"
+spacing:
+  2xs: "0.25rem"
+  xs: "0.5rem"
+  sm: "0.75rem"
+  md: "1rem"
+  lg: "1.5rem"
+  xl: "2.5rem"
+  2xl: "4rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.kiln-clay-deep}"
+    textColor: "{colors.paper-raised}"
+    rounded: "{rounded.md}"
+    padding: "0.75rem 1.25rem"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "oklch(0.470 0.115 40)"
+  button-secondary:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.lamp-ink}"
+    rounded: "{rounded.md}"
+    padding: "0.75rem 1.25rem"
+    height: "48px"
+  input:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.lamp-ink}"
+    rounded: "{rounded.sm}"
+    padding: "0.75rem"
+    height: "48px"
+  chip-placed:
+    backgroundColor: "{colors.moss-wash}"
+    textColor: "{colors.ledger-moss}"
+    rounded: "{rounded.pill}"
+    padding: "0.25rem 0.625rem"
+  lottery-stub:
+    backgroundColor: "{colors.gold-wash}"
+    textColor: "{colors.lottery-gold}"
+    typography: "{typography.figure}"
+    rounded: "{rounded.sm}"
+    padding: "0.375rem 0.75rem"
+---
+
+# Design System: ClubMatch web
+
+## 1. Overview: The Open Ledger
+
+**Creative North Star: "The Open Ledger".** A school club allocation done the way a fair public draw should be:
+on warm paper, in clear ink, with every entry and every reason written where anyone can read it. The system
+continues the kiosk's identity (terracotta circle logo with radiating proposal lines, Be Vietnam Pro, paper and
+ink) and refines it for phones and the open web.
+
+Physical scene that sets the theme: *a grade-10 student on a mid-range Android phone in a bright corridor during
+the five-minute break, ranking clubs before the bell; a vice-principal on a laptop in a sunlit office reading why
+each student got their club.* Both are bright rooms and short attention: **light theme, warm paper, high contrast.**
+No dark mode at launch (the kiosk has none either); tokens are named semantically so one can be added later.
+
+Two registers share the tokens:
+- **Portals (default, product register):** Restrained color. Tinted neutrals carry 90 % of the surface; kiln clay
+  only for the primary action and current selection. Fixed rem type scale (ratio ~1.25). Motion 150–250 ms,
+  state only.
+- **Public site (brand register, W1):** Committed color. Kiln clay may carry 30–50 % of a fold (hero band, demo
+  stage). Fluid display type. One orchestrated reveal on the demo; nothing else moves on load.
+
+Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
+(max 72rem) with an optional side panel in `paper-shade` from 1024 px. Spacing varies for rhythm: tight inside a
+group (`xs`–`sm`), generous between groups (`xl`–`2xl`). Breakpoints are structural (column count, side panel),
+never fluid body type. Use container queries for components that live in both a phone column and a desktop panel
+(club tile, result block).
+
+Anti-references (from PRODUCT.md): SaaS template, old government / school portal, kids' app, Google Forms.
+
+## 2. Colors: The Kiln and Ledger Palette
+
+OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. Every neutral is tinted toward the
+clay hue (h 55–75, chroma 0.004–0.014). No `#000`, no `#fff`.
+
+### Primary
+- **Kiln Clay** (oklch 0.640 0.115 42, #c67352): the logo color. Brand fills, illustration, the demo's club
+  circles, hero bands on the public site. Never body text (3.2:1 on paper); large display text only (≥ 24 px bold).
+- **Kiln Clay Deep** (oklch 0.520 0.120 40, #a14d2f): primary buttons, links, active tab underline, selected
+  rank number. 5.4:1 on paper, so it is also the clay used for text.
+- **Clay Wash** (oklch 0.930 0.030 50, #f9e3d7): background of the selected club tile, the current step in a
+  progress list, the row being dragged.
+
+### Secondary
+- **Ledger Moss** (oklch 0.500 0.070 155, #416f52) + **Moss Wash**: placed, saved, submitted, success. Always
+  paired with a word ("Đã xếp", "Đã lưu") and a check icon.
+
+### Tertiary
+- **Lottery Gold** (oklch 0.500 0.090 75, #815b1f) + **Gold Wash**: the lottery number and waitlist position, and
+  nothing else. Gold means "decided by the draw", so the student can tell data from chance at a glance.
+
+### Neutral
+- **Warm Paper** (#f9f5f0) page; **Paper Shade** (#f2ede7) side panel, table header, the second neutral layer;
+  **Paper Raised** (#fefcf9) inputs and the one raised sheet per screen; **Hairline** (#ded8d1) dividers and input
+  strokes.
+- **Lamp Ink** (#231c18) body text; **Ink Soft** (#534b46) secondary; **Ink Quiet** (#746d68) hints and meta, the
+  lightest allowed text (4.7:1).
+- **Brick Rust** (#a04037) + **Rust Wash**: errors and destructive actions only.
+- **Focus Indigo** (#1d438c): focus ring, the only cool color, so focus is never confused with brand or state.
+
+### Named Rules
+- **Gold Is the Draw.** Lottery numbers, and only lottery numbers, are gold. A reason that came from scores or
+  priority is ink; a reason that came from the lottery shows the gold stub.
+- **Red Means Wrong.** Rust appears only for an actual error or a destructive action. Deadlines, closing soon and
+  "chưa nộp" are ink with a clock icon, not red.
+- **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button.
+
+## 3. Typography
+
+**Be Vietnam Pro** for everything (self-hosted woff2, weights 400/500/600/700, `latin` + `vietnamese` subsets,
+`font-display: swap`). Chosen for voice, not by reflex: it was drawn by Vietnamese designers for Vietnamese
+diacritics, which stack cleanly at every size, and it is already the kiosk's face (one family across products).
+Hierarchy comes from weight and size contrast inside the family. No monospace anywhere; numbers use tabular
+figures instead.
+
+### Hierarchy
+- **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
+  only. Max ratio 1.8× min, so 200 % zoom still works.
+- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả của em").
+- **Title** (600, 1.25rem, 1.3): section and club names.
+- **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
+- **Label** (500, 0.875rem, 0.01em): form labels, table headers, chips. Sentence case, never all caps.
+- **Figure** (600, 1.125rem, `tnum` + `lnum`): counters ("37 / 40 chỗ"), lottery numbers, ranks, scores.
+
+### Named Rules
+- **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
+  Unitless line-height. `<meta name="text-scale" content="scale">` in the root layout.
+- **Balance the Headline.** `text-wrap: balance` on h1–h3 without a visible box; never on `*`.
+- **Light on Clay Breathes.** Text on a Kiln Clay band gets +0.05 line-height.
+
+## 4. Elevation
+
+Flat by default; depth comes from tonal layers (paper → paper-shade → paper-raised), not shadows.
+
+### Shadow Vocabulary
+- **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
+  a club tile while it is being dragged, and popovers/menus.
+- **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
+  bottom action bar on phones.
+
+### Named Rules
+- **Shadow Means Moving or Floating.** Nothing at rest has a shadow. No glass, no blur.
+
+## 5. Components
+
+### Buttons
+- **Shape:** 10px radius; min height 48px (52px under `pointer: coarse`); label 1rem 600.
+- **Primary:** Kiln Clay Deep fill, Paper Raised text (5.7:1). Hover darkens to oklch 0.47; active +translate 1px.
+- **Secondary:** Paper Raised fill, 1px Hairline stroke, Lamp Ink text. **Quiet:** text only, Kiln Clay Deep.
+- **Focus:** 3px Focus Indigo outline, 2px offset (ring sits on paper, 8.7:1). Never remove outline.
+- **Loading:** label stays, spinner replaces the icon; button disabled only after a valid submit.
+
+### Chips
+- **Status chips** (pill, label type, icon + word): Placed (moss), Waitlist (gold), Not submitted (paper-shade +
+  ink-soft), Error (rust). Club type chips: Tự do / Giới hạn / Tuyển chọn in paper-shade with ink text, differing
+  by word and icon, not color.
+
+### Cards / Containers
+- Prefer plain sections with a Hairline divider and spacing over boxes. A container earns a box only when it is a
+  thing the user acts on as a unit: a **club tile** or a **result block**. Radius 10px, Paper Raised, 1px
+  Hairline, padding `md`–`lg`. Never nest boxes.
+
+### Inputs / Fields
+- Paper Raised, 1px Hairline, 6px radius, 48px min height, label above (never placeholder-as-label), hint below in
+  Ink Quiet. Focus: Focus Indigo ring. Error: Brick Rust stroke + message below with an icon, shown via
+  `:user-invalid` after blur or submit, cleared on input; on submit, focus moves to the first invalid field.
+- OTP / PIN: one input with `autocomplete="one-time-code"` and `inputmode="numeric"`, not six boxes.
+
+### Navigation
+- **Phone:** top bar (logo mark + school name + avatar menu); primary sections in a native `popover` menu.
+  Sticky bottom **action bar** (Sheet shadow) for the screen's one primary action ("Lưu và tiếp tục").
+- **Desktop:** top bar with inline section links; current page = Kiln Clay Deep 2px underline + `aria-current`.
+  Admin adds a Paper Shade side panel for term phases.
+
+### Ranking List (signature)
+- Vertical list of chosen clubs. Each row: large rank Figure in Kiln Clay Deep, club name (Title), club type chip,
+  medal control, and a drag handle at the inline end. Drag via pointer on the handle only (`touch-action: none`
+  scoped to the handle), a drop marker line between rows, the real row lifted (Lift shadow, scale 1.02), FLIP
+  animation on release. Visible **Lên / Xuống** buttons on every row for keyboard and screen-reader users; moves
+  announced in a polite live region ("Câu lạc bộ Robot, vị trí 2 trên 5").
+
+### Seat Counter
+- "37 người đã chọn / 40 chỗ" in Figure type with a thin bar (Hairline track, Ink Soft fill; Kiln Clay only when
+  over capacity, with the word "Đông" so color is not the only signal). Updates every 15 s by polling, no motion
+  beyond a 200 ms width transition.
+
+### Result Block (signature)
+- The student's result: club name in Headline, a **Placed** chip, then the reason as one plain sentence, and, when
+  the draw decided, the **Lottery Stub**: a small gold-wash tag with a perforated left edge (CSS radial-gradient
+  mask) showing "Số bốc thăm 0427" in Figure type. Waitlist position uses the same stub. Three one-tap feedback
+  buttons below.
+
+### Public-site components (W1)
+- **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for school benefits and mechanism parts.
+- **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
+- **Author placeholder:** a dashed Ink Quiet box with Paper Shade fill marks a section the project author writes (research question, results, commentary); it never holds drafted conclusions.
+
+### Proposal Lines (brand motif)
+- From the logo: thin radiating lines from a student dot to club circles. Used on the public site hero and in the
+  interactive demo (student proposes → club holds → rejects → next). 1.5px Lamp Ink lines, Kiln Clay circles.
+  Not used as decoration inside portals.
+
+## 6. Do's and Don'ts
+
+### Do:
+- **Do** show the reason next to every result, and the gold Lottery Stub whenever the draw decided it.
+- **Do** keep each phone screen to one task with one Kiln Clay Deep primary button in the sticky action bar.
+- **Do** use Be Vietnam Pro tabular figures for every number a student compares (seats, ranks, lottery numbers).
+- **Do** give every status a word and an icon as well as a color; test at 360 px and 200 % zoom.
+- **Do** wrap entrance and spatial motion in `@media (prefers-reduced-motion: no-preference)`; keep color/background
+  transitions for everyone. Ease out with `cubic-bezier(0.23, 1, 0.32, 1)`.
+
+### Don't:
+- **Don't** look like a **SaaS template**: no dark hero, no gradient text (`background-clip: text`), no identical
+  icon-card grids, no giant vanity metrics with tiny labels.
+- **Don't** look like an **old government / school portal**: no dense default tables, no text below 0.875rem, no
+  boxes inside boxes, no default blue links.
+- **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 10px on containers.
+- **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
+  club tiles show photo or initial, one-line description and type.
+- **Don't** use `border-left`/`border-right` > 1px as a colored accent stripe on any row, card or callout.
+- **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
+- **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
+  `<dialog>` only for destructive confirmation.
+- **Don't** use `#000`, `#fff`, monospace, all-caps labels, glassmorphism or countdown animations.

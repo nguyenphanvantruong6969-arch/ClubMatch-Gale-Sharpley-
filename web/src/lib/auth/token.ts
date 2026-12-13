@@ -1,0 +1,34 @@
+import "server-only";
+import { cookies } from "next/headers";
+import { cache } from "react";
+import { SITE_URL } from "@/i18n/config";
+import { COOKIE_PHIEN, neonAuthEnv } from "./neon";
+
+const JWT = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/;
+
+/**
+ * JWT ngắn hạn (15 phút, EdDSA) của người đang đăng nhập, do Neon Auth ký sau khi tự kiểm phiên. Gửi kèm mọi lời gọi
+ * Data API để RLS biết là ai. Gọi thẳng `/token` và BỎ QUA Set-Cookie: trang (Server Component) không được ghi cookie;
+ * proxy lo làm mới phiên. Một lần mỗi yêu cầu (React `cache`). Không phiên hoặc lỗi mạng = chưa đăng nhập.
+ */
+export const layJwt = cache(async (): Promise<string | null> => {
+  const store = await cookies(); // luôn gọi: mọi trang hỏi người dùng đều động, dù đã cấu hình hay chưa
+  const env = neonAuthEnv();
+  if (!env || !store.get(COOKIE_PHIEN)) return null;
+  const cookie = store
+    .getAll()
+    .filter((c) => c.name.includes("neon-auth"))
+    .map((c) => `${c.name}=${c.value}`)
+    .join("; ");
+  try {
+    const res = await fetch(`${env.baseUrl}/token`, {
+      headers: { Cookie: cookie, Origin: process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { token?: unknown };
+    return typeof body.token === "string" && JWT.test(body.token) ? body.token : null;
+  } catch {
+    return null;
+  }
+});
