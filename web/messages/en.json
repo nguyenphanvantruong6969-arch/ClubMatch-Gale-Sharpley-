@@ -908,7 +908,7 @@
       "dong": "Close"
     },
     "goiY": {
-      "thatLong": "Rank the clubs you picked in the order you really like them. Where you put a club does not change how that club ranks you, so moving a club up to play safe does not make it easier to get in, and it can cost you a club you like more.",
+      "thatLong": "Rank the clubs you picked in the order you really like them. The order only changes how a club ranks you through medals: if you keep the default medals, your top club gets your highest medal. To be ranked higher by a club, set your medals yourself instead of changing the order, so you do not lose a club you like more.",
       "xemCach": "See how clubs are allocated",
       "duPhong": "{n, plural, one {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of your list so you're sure of a place you chose.} other {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of each list so you're sure of a place you chose.}}"
     },
