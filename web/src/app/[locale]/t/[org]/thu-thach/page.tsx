@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
@@ -8,6 +9,7 @@ import { privateMetadata } from "@/lib/seo";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { tabGiaoVien } from "@/lib/portal/tab_cong";
 import { docThuThachNhieuClb } from "@/lib/thu_thach/du_lieu";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +29,7 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const tTab = await getTranslations({ locale, namespace: "congTab" });
   if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
@@ -46,6 +49,7 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
+      <PortalTabs nhanVung={tTab("label")} muc={tabGiaoVien(locale, org, "thuThach", (k) => tTab(k as never))} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("ds.title")}</h1>
