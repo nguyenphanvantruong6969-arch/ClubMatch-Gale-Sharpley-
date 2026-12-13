@@ -854,6 +854,24 @@
       "lede": "Duyệt trường mới và theo dõi hạn mức."
     }
   },
+  "trangChuAdmin": {
+    "tieuDe": "Việc tiếp theo",
+    "hocKyHienTai": "Học kỳ đang chạy: {ten}",
+    "daNop": "Đã nộp phiếu: {nop} trên {tong} học sinh",
+    "viec": {
+      "thieuDieuKien": "Còn {n} điều kiện trước khi chuyển sang {giaiDoan}. Mở học kỳ để xem.",
+      "chuyenDuoc": "Đủ điều kiện chuyển sang {giaiDoan}. Mở học kỳ để chuyển.",
+      "chuaKiemDuoc": "Chưa kiểm được điều kiện chuyển sang {giaiDoan}. Mở học kỳ để xem.",
+      "conChuaNop": "Còn {n} trên {tong} học sinh chưa nộp phiếu. Xem tiến độ theo lớp.",
+      "daNopHet": "Cả {tong} học sinh đã nộp phiếu.",
+      "hetBuoc": "Học kỳ này đã qua mọi giai đoạn."
+    },
+    "nhatKy": {
+      "tieuDe": "Nhật ký thao tác",
+      "moTa": "Ai đã đổi gì trong dữ liệu của trường, mới nhất trước. Chỉ xem.",
+      "mo": "Mở nhật ký"
+    }
+  },
   "congTab": {
     "label": "Các mục",
     "hs": {
@@ -894,6 +912,23 @@
       "nhan": "{n} người đã chọn, có {cho} chỗ",
       "dong": "Đông",
       "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
+    },
+    "chiTiet": {
+      "mo": "Chi tiết",
+      "moNhan": "Xem chi tiết câu lạc bộ {ten}",
+      "khongMoTa": "Câu lạc bộ chưa có mô tả.",
+      "sucChua": "Sức chứa phòng",
+      "soCho": "{n} chỗ",
+      "khongRo": "Chưa ghi",
+      "thuThach": "Thử thách",
+      "khungGio": "Từ {mo} đến {dong}",
+      "sauKhiChon": "Giờ thử thách hiện sau khi em chọn câu lạc bộ này.",
+      "dong": "Đóng"
+    },
+    "goiY": {
+      "thatLong": "Xếp các câu lạc bộ em đã chọn đúng theo thứ tự em thích thật. Thứ tự chỉ ảnh hưởng tới cách câu lạc bộ xét em qua huy chương: nếu em để huy chương mặc định, câu lạc bộ đứng đầu nhận huy chương cao nhất. Muốn được một câu lạc bộ xét cao hơn, hãy tự đặt lại huy chương thay vì đổi thứ tự, để không mất câu lạc bộ em thích hơn.",
+      "xemCach": "Xem cách xếp câu lạc bộ",
+      "duPhong": "{n, plural, other {Ở buổi {buoi}, mọi câu lạc bộ em chọn đang có nhiều người chọn hơn số chỗ. Em có thể thêm một câu lạc bộ Tự do ở cuối danh sách để chắc chắn có chỗ mình chọn.}}"
     },
     "xep": {
       "tieuDe": "Xếp thứ tự",
@@ -1219,6 +1254,79 @@
       "tep_khong_hop_le": "Yêu cầu chưa hợp lệ.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
       "loi_chung": "Có lỗi không mong muốn. Thử lại."
+    }
+  },
+  "viecCanLam": {
+    "title": "Việc cần làm",
+    "conLai": "Em còn {so} việc cần làm.",
+    "xong": "Em đã xong mọi việc đến lúc này.",
+    "han": {
+      "dong": "Cổng đăng ký đã đóng.",
+      "phut": "Cổng đăng ký đóng sau khoảng {so} phút.",
+      "gio": "Cổng đăng ký đóng sau khoảng {so} giờ.",
+      "ngay": "Cổng đăng ký đóng sau khoảng {so} ngày."
+    },
+    "phieu": {
+      "ten": "Phiếu đăng ký câu lạc bộ",
+      "none": "Chưa bắt đầu",
+      "draft": "Đang làm dở, chưa nộp",
+      "submitted": "Đã nộp",
+      "batDau": "Bắt đầu đăng ký",
+      "tiepTuc": "Tiếp tục đăng ký"
+    },
+    "thuThach": {
+      "ten": "Thử thách: {clb}",
+      "nop": "Đã nộp",
+      "dangLam": "Đang làm dở",
+      "chuaLam": "Chưa làm",
+      "chuaMo": "Chưa đến giờ mở",
+      "quaHan": "Đã quá hạn",
+      "moDong": "mở {mo}, đóng {dong}",
+      "vao": "Làm bài",
+      "xem": "Xem"
+    },
+    "quaHan": "Có {so} thử thách đã quá hạn mà chưa nộp. Em hỏi thầy cô phụ trách nếu cần."
+  },
+  "nhatKy": {
+    "title": "Nhật ký thao tác",
+    "lede": "Mọi thay đổi quan trọng của trường, mới nhất trước. Trang này chỉ để xem, không sửa được.",
+    "loc": {
+      "tieuDe": "Lọc nhật ký",
+      "hanhDong": "Hành động",
+      "tatCa": "Tất cả",
+      "tu": "Từ ngày",
+      "den": "Đến ngày",
+      "loc": "Lọc"
+    },
+    "hanhDong": {
+      "insert": "Thêm",
+      "update": "Sửa",
+      "delete": "Xóa",
+      "chuyen_giai_doan": "Chuyển giai đoạn",
+      "sao_chep_hoc_ky": "Sao chép học kỳ",
+      "nhac_dang_ky": "Nhắc đăng ký",
+      "import_scores": "Nhập điểm",
+      "void_question": "Hủy câu hỏi",
+      "unvoid_question": "Khôi phục câu hỏi"
+    },
+    "doiTuong": {
+      "organization": "Trường",
+      "membership": "Thành viên",
+      "invite": "Mã mời",
+      "term": "Học kỳ",
+      "question": "Câu hỏi"
+    },
+    "nguoiLam": "Người làm: {ma}",
+    "heThong": "Hệ thống",
+    "khongDoi": "Không có thay đổi nào để hiển thị.",
+    "them": "thêm",
+    "xoa": "xóa",
+    "trong": "Chưa có dòng nhật ký nào khớp bộ lọc.",
+    "trang": {
+      "nhan": "Chuyển trang",
+      "truoc": "Trang trước",
+      "sau": "Trang sau",
+      "so": "Trang {so}"
     }
   }
 }

@@ -11,7 +11,13 @@ export const TOI_DA_NGUYEN_VONG = 10;
 export const CHU_KY_DEM_CHO_GIAY = 15;
 export const THU_TU_HUY_CHUONG: Medal[] = ["GOLD", "SILVER", "BRONZE"];
 
-export interface ClbDangKy { id: string; day_id: string; name: string; description: string; type: Loai }
+export interface ClbDangKy {
+  id: string; day_id: string; name: string; description: string; type: Loai;
+  /** F3/A3 (thẻ CLB, chỉ để hiển thị): sức chứa phòng; không có thì null/không đặt. */
+  room_capacity?: number | null;
+  /** F3/A3: khung giờ thử thách của CLB Tuyển chọn, nếu RLS cho học sinh thấy (chỉ sau khi em đã liệt kê CLB). */
+  thuThach?: { opens_at: string; closes_at: string } | null;
+}
 export interface NgayDangKy { id: string; label: string }
 /** dayId → trạng thái của ngày đó. */
 export type Phieu = Record<string, TrangThaiNgay>;
