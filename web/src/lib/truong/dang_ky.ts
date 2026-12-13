@@ -22,7 +22,7 @@ export type DonTruong = {
   reviewed_at: string | null;
   org_slug: string | null;
 };
-export type DonChoPa = DonTruong & { nguoi_nop: { email: string; ten: string } };
+export type DonChoPa = DonTruong & { nguoi_nop: { email: string; email_xac_minh: boolean; ten: string } };
 
 /** Gợi ý đường dẫn từ tên trường: bỏ dấu tiếng Việt, chữ thường, nối bằng gạch, tối đa 40 ký tự. */
 export function goiYSlug(ten: string): string {

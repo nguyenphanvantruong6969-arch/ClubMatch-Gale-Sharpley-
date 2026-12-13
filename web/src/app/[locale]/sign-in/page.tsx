@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { cookies } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
+import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -28,6 +29,10 @@ export default async function Page({
   setRequestLocale(locale);
 
   let user = await currentUser();
+  // B9: mã mời đã nhớ (cookie) được dùng ngay cả khi người dùng đã có cổng; route xoá cookie rồi quay lại trang này.
+  if (user && user.portal && chuanHoaMaMoi((await cookies()).get(COOKIE_MA)?.value ?? "")) {
+    nextRedirect(`/api/moi/dung-ma?locale=${locale}`);
+  }
   if (user && !user.portal) {
     // A7: vừa đăng nhập mà chưa thuộc trường nào. Có mã mời đang chờ (từ trang tham gia) thì quay lại đó;
     // không thì nhận danh sách trường đã nhập sẵn cho email này (nếu có) rồi đọc lại cổng.

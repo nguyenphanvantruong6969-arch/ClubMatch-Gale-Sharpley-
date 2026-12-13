@@ -22,14 +22,19 @@ export async function GET(req: Request) {
   } catch {
     return tra(503, { ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: {} }] });
   }
-  const [{ quet_nhac_han: daTao }] = await sql<{ quet_nhac_han: number }>("select public.quet_nhac_han()", []);
-  // C6: lời mời danh sách chờ quá 48 giờ -> hết hạn, rồi mời em kế tiếp (cũng chạy mỗi khi có người trả lời / trả chỗ).
-  const [{ quet_loi_moi: q }] = await sql<{ quet_loi_moi: { data?: { clb_het_han?: number } } }>("select public.quet_loi_moi()", []);
-  const hetHan = q?.data?.clb_het_han ?? 0;
-  const cfg = cauHinhThu(process.env);
-  if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu } });
-  const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
-  const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
-  if (hong.length) await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
-  return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length } });
+  // SUA-F1 B14: lỗi SQL / thư không bao giờ lộ nguyên văn ra ngoài.
+  try {
+    const [{ quet_nhac_han: daTao }] = await sql<{ quet_nhac_han: number }>("select public.quet_nhac_han()", []);
+    // C6: lời mời danh sách chờ quá 48 giờ -> hết hạn, rồi mời em kế tiếp (cũng chạy mỗi khi có người trả lời / trả chỗ).
+    const [{ quet_loi_moi: q }] = await sql<{ quet_loi_moi: { data?: { clb_het_han?: number } } }>("select public.quet_loi_moi()", []);
+    const hetHan = q?.data?.clb_het_han ?? 0;
+    const cfg = cauHinhThu(process.env);
+    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu } });
+    const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
+    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
+    if (hong.length) await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
+    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length } });
+  } catch {
+    return tra(500, { ok: false, data: null, errors: [{ code: "loi_chung", params: {} }] });
+  }
 }

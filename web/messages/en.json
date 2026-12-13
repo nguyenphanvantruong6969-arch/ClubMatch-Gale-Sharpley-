@@ -883,7 +883,13 @@
       "da_co_don_cho": "You already have an application waiting. Withdraw it to send a new one.",
       "qua_nhieu_don": "You sent {toi_da} applications in 30 days. Contact ClubMatch if you need more.",
       "don_da_xu_ly": "This application has already been handled.",
-      "can_ly_do": "Write a reason for declining (up to 500 characters)."
+      "can_ly_do": "Write a reason for declining (up to 500 characters).",
+      "qua_nhieu_lan_thu": "Too many wrong attempts. Wait about an hour and try again, or ask for a new code.",
+      "ma_ph_khong_hop_le": "This code cannot be used: wrong, already used, cancelled or expired. Ask your child for a new one.",
+      "email_chua_xac_minh": "Verify your email before sending a school application. Open the verification email and try again.",
+      "ten_mien_da_co": "This domain already belongs to another school.",
+      "ten_mien_chi_pa": "Only a platform admin can change the school's email domain. Ask a platform admin.",
+      "thu_lai_sau": "The system is busy. Try again in a few seconds."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1606,6 +1612,8 @@
     "maHetHieuLuc": "no longer valid",
     "maXoa": "Delete code",
     "tmTitle": "School email domain",
+    "tmChiPa": "Only a platform admin sets or changes the email domain. To change it, ask a ClubMatch platform admin.",
+    "tmChuaDat": "Not set",
     "tmMoTa": "Anyone who uses an invite code with a verified email at this domain joins without approval. Does not apply to parents. Leave empty to turn off.",
     "tmNhan": "Domain",
     "nhap": {
@@ -1702,11 +1710,13 @@
       "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
       "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
       "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
+      "loi_moi_huy": "Your club invitation was cancelled because the club no longer has a free seat ({hocKy}).",
       "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
       "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now.",
       "truong_dang_ky_moi": "A new school has sent an application.",
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
-      "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application."
+      "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
+      "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn."
     },
     "xemKetQua": "See results",
     "xemKhieuNai": "See reports",
@@ -2038,6 +2048,8 @@
       "tieuDe": "School applications waiting",
       "rong": "No applications are waiting.",
       "nguoiNop": "Sent by {ten} ({email}), {chuc_vu}",
+      "emailDaXacMinh": "Email verified",
+      "emailChuaXacMinh": "Email NOT verified",
       "chiTiet": "About {so} students · sent {ngay}",
       "slug": "School address",
       "duyet": "Approve",

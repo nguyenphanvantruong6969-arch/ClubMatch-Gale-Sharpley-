@@ -234,7 +234,8 @@ def test_ma_hoc_sinh_da_bi_chiem_van_vao_nhung_bo_ma(pg):  # noqa: F811
 # ------------------------------------------------------------------ ten mien
 @pytest.mark.parametrize("ten,ok", [("thpt-abc.edu.vn", True), ("gmail.com", False), ("Khong Hop Le", False), ("a", False)])
 def test_ten_mien_truong(pg, ten, ok):  # noqa: F811
-    rc, _, err = _as(pg, "a1", "", "update public.organization set email_domain = '%s' where id = '%s';" % (ten, ORG1))
+    # F2/S4: tu nay chi platform admin (z1) dat duoc ten mien; admin truong bi chan (xem test_sua_f2_dinh_danh.py).
+    rc, _, err = _as(pg, "z1", "", "update public.organization set email_domain = '%s' where id = '%s';" % (ten, ORG1))
     assert (rc == 0) is ok, err
 
 
