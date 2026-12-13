@@ -3,7 +3,7 @@ name: Sao luu CSDL hang tuan
 # A6: moi tuan dump CSDL Neon (nhanh chinh), thu khoi phuc vao Postgres 18 sach de chac ban dump dung duoc,
 # ma hoa (GPG AES256) roi luu thanh artifact 90 ngay. Repo cong khai: artifact ai cung tai duoc, nen KHONG BAO GIO
 # luu ban chua ma hoa. Can hai secret: NEON_BACKUP_DATABASE_URL (chuoi ket noi truc tiep, khong qua pooler)
-# va BACKUP_PASSPHRASE (cum mat khau dai, giu ngoai GitHub). Cach khoi phuc: docs/van_hanh/SAO_LUU_KHOI_PHUC.md.
+# va BACKUP_PASSPHRASE (cum mat khau dai, giu ngoai GitHub). Cach khoi phuc: docs/huong_dan/SAO_LUU_KHOI_PHUC.md.
 
 on:
   schedule:
@@ -53,16 +53,20 @@ jobs:
       - name: Dump
         run: |
           umask 077
+          # Chuoi ket noi di qua bien PG* (khong nam tren dong lenh, khong hien trong danh sach tien trinh).
+          eval "$(python .github/sao_luu_kiem.py --xuat-pg NGUON)"
           pg_dump --version
-          pg_dump "$NGUON" --format=custom --compress=9 --no-owner --file=csdl.dump
+          pg_dump --format=custom --compress=9 --no-owner --file=csdl.dump
           pg_restore --list csdl.dump > /dev/null
           ls -l csdl.dump
       - name: Thu khoi phuc vao Postgres sach
         env:
+          PGHOST: localhost
+          PGUSER: postgres
           PGPASSWORD: postgres
         run: |
-          psql -X -q -h localhost -U postgres -d postgres -c "create database khoi_phuc"
-          psql -X -q -h localhost -U postgres -d khoi_phuc -v ON_ERROR_STOP=1 <<'SQL'
+          psql -X -q -d postgres -c "create database khoi_phuc"
+          psql -X -q -d khoi_phuc -v ON_ERROR_STOP=1 <<'SQL'
           do $$ begin
             if not exists (select 1 from pg_roles where rolname = 'anonymous') then create role anonymous nologin; end if;
             if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
@@ -71,11 +75,11 @@ jobs:
           end $$;
           SQL
           # Mot so muc rieng cua Neon (extension, quyen) co the bao loi o Postgres thuong; buoc sau moi quyet dinh dat hay truot.
-          pg_restore --no-owner --no-privileges --dbname="$DICH" csdl.dump 2> khoi_phuc.log || true
+          PGDATABASE=khoi_phuc pg_restore --no-owner --no-privileges csdl.dump 2> khoi_phuc.log || true
           echo "So loi pg_restore: $(grep -c 'error:' khoi_phuc.log || true)"
           grep 'error:' khoi_phuc.log | head -20 || true
       - name: So sanh bang va so dong
-        run: python .github/sao_luu_kiem.py --nguon "$NGUON" --dich "$DICH"
+        run: python .github/sao_luu_kiem.py --nguon-env NGUON --dich-env DICH
       - name: Ma hoa
         run: |
           umask 077

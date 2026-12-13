@@ -8,6 +8,7 @@ import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
+import { currentUser } from "@/lib/auth/session";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { danhSachChuNhiem } from "@/lib/chu_nhiem/du_lieu";
@@ -37,6 +38,7 @@ export default async function Page({ params, searchParams }: {
   const truong = o.ok ? o.data?.[0] : undefined;
   if (!truong) return khong;
   const [cho, ma, ds, gvcn] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id)]);
+  const laPa = (await currentUser())?.isPlatformAdmin === true;
   const flash = docFlash(await searchParams);
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
@@ -158,11 +160,18 @@ export default async function Page({ params, searchParams }: {
       <section className="section" aria-labelledby="tm">
         <h2 id="tm">{t("tmTitle")}</h2>
         <p className="muted">{t("tmMoTa")}</p>
-        <form action={luuTenMienAction} className="form-row">
-          {an()}
-          <div className="field"><label htmlFor="ten_mien">{t("tmNhan")}</label><input id="ten_mien" name="ten_mien" type="text" maxLength={253} defaultValue={truong.email_domain ?? ""} placeholder="thpt-vidu.edu.vn" /></div>
-          <button type="submit" className="btn btn-primary">{th("chung.luu")}</button>
-        </form>
+        {laPa ? (
+          <form action={luuTenMienAction} className="form-row">
+            {an()}
+            <div className="field"><label htmlFor="ten_mien">{t("tmNhan")}</label><input id="ten_mien" name="ten_mien" type="text" maxLength={253} defaultValue={truong.email_domain ?? ""} placeholder="thpt-vidu.edu.vn" /></div>
+            <button type="submit" className="btn btn-primary">{th("chung.luu")}</button>
+          </form>
+        ) : (
+          <>
+            <p><strong>{t("tmNhan")}:</strong> {truong.email_domain ?? t("tmChuaDat")}</p>
+            <p className="muted">{t("tmChiPa")}</p>
+          </>
+        )}
       </section>
     </div>
   );

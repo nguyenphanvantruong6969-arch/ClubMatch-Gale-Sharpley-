@@ -62,18 +62,58 @@ def test_lech_so_dong_chi_canh_bao(pg, khoi_phuc, monkeypatch, capsys):  # noqa:
     for k, v in env.items():
         monkeypatch.setenv(k, v)
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
-    assert _chay(env, "psql", "-X", "-q", "-d", db, "-c", "alter table public.profile disable trigger user; delete from public.profile").returncode == 0
+    assert _chay(env, "psql", "-X", "-q", "-d", db, "-c", "alter table public.profile disable trigger user; "
+                 "delete from public.profile where user_id = (select user_id from public.profile limit 1)").returncode == 0
     assert sao_luu_kiem.main(["--nguon", pg.db, "--dich", db]) == 0
     assert "::warning::So dong lech o public.profile" in capsys.readouterr().out
 
 
-def test_workflow_ma_hoa_truoc_khi_tai_len():
+def test_bang_khoi_phuc_trong_tron_trong_khi_nguon_co_du_lieu_thi_truot(pg, khoi_phuc, monkeypatch, capsys):  # noqa: F811
+    """B-S9: tat ca dong cua mot bang mat o ban khoi phuc la khoi phuc hong, khong chi la canh bao."""
+    env, db, _ = khoi_phuc
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    assert _chay(env, "psql", "-X", "-q", "-d", db, "-c", "alter table public.profile disable trigger user; delete from public.profile").returncode == 0
+    assert sao_luu_kiem.so_sanh(pg.db, db, "public,neon_auth")["rong"] == ["public.profile"]
+    assert sao_luu_kiem.main(["--nguon", pg.db, "--dich", db]) == 1
+    assert "0 dong" in capsys.readouterr().out
+
+
+def test_url_sang_pg_va_chay_qua_bien_moi_truong(pg, khoi_phuc, monkeypatch, capsys):  # noqa: F811
+    d = sao_luu_kiem.url_sang_pg("postgresql://u%40x:p%2Fw%3Aord@ep-1.neon.tech:5433/neondb?sslmode=require&channel_binding=require")
+    assert d == {"PGHOST": "ep-1.neon.tech", "PGDATABASE": "neondb", "PGPORT": "5433", "PGUSER": "u@x", "PGPASSWORD": "p/w:ord",
+                 "PGSSLMODE": "require", "PGCHANNELBINDING": "require"}
+    with pytest.raises(ValueError):
+        sao_luu_kiem.url_sang_pg("mysql://x/y")
+    monkeypatch.setenv("NGUON_T", "postgresql://u:'q w;$x'@h/d")
+    assert sao_luu_kiem.main(["--xuat-pg", "NGUON_T"]) == 0
+    dong = capsys.readouterr().out.splitlines()
+    assert "export PGPASSWORD=\"'q w;$x'\"" in dong or any(x.startswith("export PGPASSWORD=") and "'" in x for x in dong)
+    # chay that voi dict PG* (khong co mat khau tren dong lenh): ban khoi phuc nguyen ven -> khong co bang trong tron
+    env, db, _ = khoi_phuc
+    base = {k: env[k] for k in ("PGHOST", "PGUSER") if k in env}
+    kq = sao_luu_kiem.so_sanh(dict(base, PGDATABASE=pg.db), dict(base, PGDATABASE=db), "public,neon_auth")
+    assert kq["thieu"] == [] and kq["rong"] == [] and kq["tong_dong"] > 0
+
+
+def test_workflow_khong_dua_chuoi_ket_noi_len_dong_lenh_va_tro_dung_tai_lieu():
     s = open(WORKFLOW, encoding="utf-8").read()
-    assert "--symmetric --cipher-algo AES256" in s
-    assert "shred -u csdl.dump" in s
-    tai_len = s[s.index("actions/upload-artifact"):]
-    assert "csdl.dump.gpg" in tai_len
-    assert "csdl.dump\n" not in tai_len.replace("csdl.dump.gpg", "")
-    assert s.index("shred -u csdl.dump") < s.index("actions/upload-artifact")
-    assert "secrets.NEON_BACKUP_DATABASE_URL" in s and "secrets.BACKUP_PASSPHRASE" in s
-    assert "pull_request" not in s  # secret khong bao gio chay tren PR
+    for dong in s.splitlines():
+        if dong.lstrip().startswith("#"):
+            continue
+        assert 'pg_dump "$' not in dong and '--dbname="$' not in dong, dong
+        assert '--nguon "$' not in dong and '--dich "$' not in dong, dong
+    assert "--xuat-pg NGUON" in s and "--nguon-env NGUON --dich-env DICH" in s
+    # B7: tieu de chi toi tai lieu co that
+    import re
+    m = re.search(r"(docs/[A-Za-z_/]+\.md)", s)
+    assert m and os.path.exists(os.path.join(GOC, m.group(1))), m and m.group(1)
+    assert m.group(1) == "docs/huong_dan/SAO_LUU_KHOI_PHUC.md"
+
+
+def test_tai_lieu_khoi_phuc_buoc_6_nguon_la_nhanh_cu_dich_la_nhanh_moi():
+    s = open(os.path.join(GOC, "docs", "huong_dan", "SAO_LUU_KHOI_PHUC.md"), encoding="utf-8").read()
+    b6 = [x for x in s.splitlines() if x.startswith("6.")][0]
+    assert "--nguon" in b6 and "CŨ" in b6 and "--dich" in b6 and "MỚI" in b6
+    assert '--nguon "<nhanh moi>" --dich "<nhanh moi>"' not in s

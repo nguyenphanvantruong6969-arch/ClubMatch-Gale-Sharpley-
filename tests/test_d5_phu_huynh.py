@@ -92,7 +92,7 @@ def test_con_duoi_18_va_khong_biet_nam_sinh(pg):  # noqa: F811
         assert _goi(pg, "o1", pre, _lk())[0]["data"]["con_duoi_18"] is tre
 
 
-@pytest.mark.parametrize("ma,loi", [("'abc'", "ma_ph_sai"), ("'ABCDEFGH'", "ma_ph_sai"), ("null", "ma_ph_sai")])
+@pytest.mark.parametrize("ma,loi", [("'abc'", "ma_ph_khong_hop_le"), ("'ABCDEFGH'", "ma_ph_khong_hop_le"), ("null", "ma_ph_khong_hop_le")])
 def test_ma_sai(pg, ma, loi):  # noqa: F811
     assert _ma(_goi(pg, "o1", _co_ma(), _lk(ma=ma))[0]) == loi
 
@@ -111,15 +111,15 @@ def test_can_dong_y_va_khong_ghi_gi(pg):  # noqa: F811
 
 def test_ma_dung_mot_lan_het_han_tu_lien_ket(pg):  # noqa: F811
     kq = _goi(pg, "o1", _co_ma(), _lk() + _lk())
-    assert kq[0]["ok"] and _ma(kq[1]) == "ma_ph_da_dung"
+    assert kq[0]["ok"] and _ma(kq[1]) == "ma_ph_khong_hop_le"
     het = _co_ma() + "update public.parent_link_code set het_han = now() - interval '1 minute';"
-    assert _ma(_goi(pg, "o1", het, _lk())[0]) == "ma_ph_het_han"
+    assert _ma(_goi(pg, "o1", het, _lk())[0]) == "ma_ph_khong_hop_le"
     assert _ma(_goi(pg, "s1", _co_ma(), _lk())[0]) == "khong_tu_lien_ket"
 
 
 def test_hoc_sinh_roi_truong_ma_vo_hieu(pg):  # noqa: F811
     pre = _co_ma() + "update public.membership set status = 'left' where user_id = '%s' and role = 'student';" % U["s1"]
-    assert _ma(_goi(pg, "o1", pre, _lk())[0]) == "ma_ph_sai"
+    assert _ma(_goi(pg, "o1", pre, _lk())[0]) == "ma_ph_khong_hop_le"
 
 
 def test_chi_doc(pg):  # noqa: F811

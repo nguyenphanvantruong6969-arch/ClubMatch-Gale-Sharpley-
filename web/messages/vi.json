@@ -883,7 +883,13 @@
       "da_co_don_cho": "Bạn đang có một đơn chờ duyệt. Rút đơn đó nếu muốn gửi lại.",
       "qua_nhieu_don": "Bạn đã gửi {toi_da} đơn trong 30 ngày. Hãy liên hệ ClubMatch nếu cần thêm.",
       "don_da_xu_ly": "Đơn này đã được xử lý.",
-      "can_ly_do": "Cần ghi lý do từ chối (tối đa 500 ký tự)."
+      "can_ly_do": "Cần ghi lý do từ chối (tối đa 500 ký tự).",
+      "qua_nhieu_lan_thu": "Bạn đã nhập sai quá nhiều lần. Đợi khoảng một giờ rồi thử lại, hoặc xin mã mới.",
+      "ma_ph_khong_hop_le": "Mã không dùng được: sai, đã dùng, đã huỷ hoặc đã hết hạn. Nhờ con tạo mã mới.",
+      "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
+      "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
+      "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1608,6 +1614,8 @@
     "tmTitle": "Tên miền email của trường",
     "tmMoTa": "Ai dùng mã mời bằng email thuộc tên miền này (đã xác minh) thì vào thẳng, không cần duyệt. Không áp dụng cho phụ huynh. Để trống để tắt.",
     "tmNhan": "Tên miền",
+    "tmChiPa": "Tên miền email chỉ quản trị nền tảng đặt hoặc đổi. Muốn thay đổi, hãy nhờ quản trị nền tảng của ClubMatch.",
+    "tmChuaDat": "Chưa đặt",
     "nhap": {
       "title": "Nhập danh sách học sinh",
       "lede": "Tệp CSV, hàng đầu là tiêu đề. Cần cột email; nên có họ tên, lớp và mã học sinh. Xem trước, sửa lỗi, rồi mới ghi.",
@@ -1706,7 +1714,8 @@
       "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay.",
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
-      "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn."
+      "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
     },
     "xemKetQua": "Xem kết quả",
     "xemKhieuNai": "Xem đơn",
@@ -2038,6 +2047,8 @@
       "tieuDe": "Đơn đăng ký trường đang chờ",
       "rong": "Không có đơn nào đang chờ.",
       "nguoiNop": "Người gửi: {ten} ({email}), {chuc_vu}",
+      "emailDaXacMinh": "Email đã xác minh",
+      "emailChuaXacMinh": "Email CHƯA xác minh",
       "chiTiet": "Khoảng {so} học sinh · gửi {ngay}",
       "slug": "Đường dẫn của trường",
       "duyet": "Duyệt",

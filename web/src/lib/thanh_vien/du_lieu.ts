@@ -38,6 +38,20 @@ export function chuanHoaTenMien(s: string): string | null {
   return t === "" ? null : t;
 }
 
+/**
+ * S4: tên miền email tự duyệt chỉ platform admin đặt hoặc đổi (CSDL cũng chặn bằng trigger; kiểm ở đây để báo lỗi rõ).
+ * Mỗi tên miền chỉ một trường (chỉ mục duy nhất): trùng -> `ten_mien_da_co`.
+ */
+export async function luuTenMien(rest: Rest, orgId: string, tenMien: string | null): Promise<Kq<unknown>> {
+  const pa = await rest.rpc<boolean>("is_platform_admin", {});
+  if (!pa.ok || pa.data !== true) return { ok: false, data: null, errors: [{ code: "ten_mien_chi_pa", params: {} }] };
+  const r = await rest.patch("organization", `id=eq.${orgId}`, { email_domain: tenMien });
+  if (r.ok) return r;
+  const c = r.errors[0]?.code;
+  const code = c === "du_lieu_sai" ? "ten_mien_sai" : c === "da_ton_tai" ? "ten_mien_da_co" : (c ?? "loi_chung");
+  return { ok: false, data: null, errors: [{ code, params: {} }] };
+}
+
 /** Mã mời: 10 chữ/số in hoa (bảng `invite`). Người dùng có thể gõ thường hoặc có khoảng trắng. */
 export function chuanHoaMaMoi(s: string): string | null {
   const t = s.replace(/\s+/g, "").toUpperCase();
