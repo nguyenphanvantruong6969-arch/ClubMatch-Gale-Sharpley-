@@ -8,6 +8,8 @@
 
 - Gộp main (UI1–UI9) vào chồng PR: trang giáo viên bỏ nút Thử thách (đã có thẻ mục), giữ nút Lớp chủ nhiệm; `trangCuaToi` đưa phụ huynh tới `/phu-huynh` (`/en/parent`) thay vì đường sai; bỏ khoá `giaoVien.thuThachLink` không còn dùng.
 
+- Bảo mật (A7): `tham_gia` chỉ tự duyệt theo tên miền email trường cho mã mời HỌC SINH (đúng KIEN_TRUC_WEB §7.2). Mã mời `club_staff`/`homeroom` luôn chờ duyệt, để lộ mã giáo viên thì học sinh có email trường cũng không thành giáo viên. Test: `test_ma_moi_giao_vien_luon_cho_duyet_ke_ca_cung_ten_mien` (2 vai). Sửa thẳng tệp migration A7 vì chưa chạy trên Neon.
+
 ## 2026-12-13 — D5 (web): phụ huynh liên kết bằng mã của con và xem kết quả của con (chỉ đọc)
 
 - Migration mới `web/neon/migrations/20261213230000_d5_phu_huynh.sql`: bảng `parent_link_code` (mã 8 ký tự không có chữ dễ nhầm, hạn 7 ngày, dùng một lần; chỉ học sinh chủ mã đọc; không ai ghi thẳng; trigger chỉ đọc A6). Hàm `tao_ma_phu_huynh(org)` (học sinh đang học; tối đa 5 mã còn hiệu lực), `huy_ma_phu_huynh(id)`, `phu_huynh_cua_em(org)`, `lien_ket_phu_huynh(ma, dong_y)` (bắt buộc đồng ý; ghi `guardian_link` đã xác minh, vai `parent` của trường, `consent` loại `parent` bản nháp `draft-2026-12`, báo học sinh `phu_huynh_lien_ket`, `audit_log` có cờ dưới 18 tuổi; không biết năm sinh thì coi như dưới 18), `bo_lien_ket_phu_huynh(parent, student)` (một trong hai bên gỡ; phụ huynh hết con ở trường thì vai thành `left`), `con_cua_toi()` (mỗi con đã xác minh: học kỳ đã công bố gần nhất, CLB từng buổi theo chỗ hiện tại C6, nguyện vọng mấy, số buổi có mặt / vắng / vắng có phép). Không mở RLS của `allocation_result` hay `profile` cho phụ huynh. Mã lỗi mới `ma_ph_sai`, `ma_ph_da_dung`, `ma_ph_het_han`, `qua_nhieu_ma`, `can_dong_y`, `khong_tu_lien_ket`.

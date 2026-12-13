@@ -179,6 +179,18 @@ def test_ma_moi_phu_huynh_luon_cho_duyet_ke_ca_cung_ten_mien(pg):  # noqa: F811
     assert kq["data"]["vao"][0] == {"org": "o1", "role": "parent", "status": "pending"}
 
 
+@pytest.mark.parametrize("vai", ["club_staff", "homeroom"])
+def test_ma_moi_giao_vien_luon_cho_duyet_ke_ca_cung_ten_mien(pg, vai):  # noqa: F811
+    """Lo ma giao vien: hoc sinh co email truong da xac minh cung chi cho duyet, khong thanh giao vien ngay."""
+    pre = XAC_MINH + ("update public.organization set email_domain = 't.test' where id = '%s';"
+                      "insert into public.invite (org_id, role, code) values ('%s', '%s', 'GGGGGGGGGG');" % (ORG1, ORG1, vai))
+    sau = ("reset role; select status from public.membership where user_id = '%s' and org_id = '%s' and role = '%s';"
+           % (U["o1"], ORG1, vai))
+    kq, du = _rpc(pg, "o1", "public.tham_gia('GGGGGGGGGG')", pre_su=pre, sau=sau)
+    assert kq["data"]["vao"][0] == {"org": "o1", "role": vai, "status": "pending"}
+    assert du == ["pending"]
+
+
 @pytest.mark.parametrize("ma,pre,code", [
     ("ZZZZZZZZZZ", "", "ma_moi_sai"),
     ("ngan", "", "ma_moi_sai"),

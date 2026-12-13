@@ -277,7 +277,9 @@ begin
     if v_tt = 'active' then
       update public.roster_entry set claimed_by = v_uid, claimed_at = now() where id = e.id;
     end if;
-  elsif v_inv.role <> 'parent' and v_xac_minh and v_org.email_domain is not null
+  -- Ten mien truong chi tu duyet HOC SINH (KIEN_TRUC_WEB 7.2). Ma moi club_staff / homeroom / parent luon cho duyet:
+  -- lo ma giao vien thi hoc sinh co email truong cung khong thanh giao vien.
+  elsif v_inv.role = 'student' and v_xac_minh and v_org.email_domain is not null
         and v_email like ('%@' || v_org.email_domain) then
     v_tt := public._a7_dat_thanh_vien(v_org.id, v_uid, v_inv.role, 'active', null, null, true);
   else
