@@ -263,6 +263,25 @@ end $$;
 revoke all on function app.moi_lai_cho_ngay(uuid, uuid, uuid) from public;
 grant execute on function app.moi_lai_cho_ngay(uuid, uuid, uuid) to service_role;
 
+-- Vòng 2 (checker): khoá MỌI CLB liên quan của một em theo thứ tự id trước khi mời lại (tránh bế tắc 40P01 giữa hai giao dịch).
+-- Thứ tự khoá chung: membership -> CLB (theo id) -> seat_offer. Trigger hạ sức chứa cũng đi CLB -> seat_offer.
+create or replace function app.khoa_clb_cho(p_term uuid, p_ms uuid, p_day uuid, p_them uuid[]) returns void
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  perform 1 from public.club c
+   where c.id = any (coalesce(p_them, '{}'::uuid[]) || array(
+           select distinct (l ->> 'club_id')::uuid
+             from public.allocation_run r
+             join public.allocation_result k on k.run_id = r.id
+             cross join lateral jsonb_array_elements(k.lines) l
+            where r.term_id = p_term and r.chosen_at is not null and k.membership_id = p_ms and k.day_id = p_day
+              and jsonb_typeof(l -> 'waitlist_pos') = 'number'))
+   order by c.id for update;
+end $$;
+revoke all on function app.khoa_clb_cho(uuid, uuid, uuid, uuid[]) from public;
+grant execute on function app.khoa_clb_cho(uuid, uuid, uuid, uuid[]) to service_role;
+
 -- moi_cho_trong: I9 một mốc het_luc; B6 giữ thứ tự (em đứng trước đang vướng lời mời khác cùng buổi -> dừng, không nhảy cóc).
 create or replace function app.moi_cho_trong(p_club uuid) returns integer
 language plpgsql security definer set search_path = ''
@@ -274,6 +293,7 @@ declare
   v_trong integer;
   v_moi integer := 0;
   v_het timestamptz;
+  v_ins integer;
   e record;
 begin
   select * into c from public.club where id = p_club for update;
@@ -307,8 +327,12 @@ begin
      limit 1;
     exit when e.membership_id is null or e.vuong;
     v_het := clock_timestamp() + interval '48 hours';
+    -- Hai CLB cùng mời một em một lúc: bản ghi thứ hai bị chỉ mục duy nhất chặn -> coi như em đang vướng, dừng (không lỗi 23505).
     insert into public.seat_offer (term_id, org_id, club_id, day_id, membership_id, rank, waitlist_pos, het_luc)
-    values (t.id, t.org_id, p_club, c.day_id, e.membership_id, e.hang, e.vt, v_het);
+    values (t.id, t.org_id, p_club, c.day_id, e.membership_id, e.hang, e.vt, v_het)
+    on conflict do nothing;
+    get diagnostics v_ins = row_count;
+    exit when v_ins = 0;
     insert into public.notification (user_id, org_id, kind, payload)
     select m.user_id, t.org_id, 'moi_vao_clb',
            jsonb_build_object('term_id', t.id, 'term_name', t.name, 'club_name', c.name, 'het_luc', v_het)
@@ -369,6 +393,8 @@ begin
     return app.loi_c6('khong_du_quyen');
   end if;
   perform 1 from public.membership m where m.id = o.membership_id for no key update;
+  select h.club_id into v_cu from app.cho_hien_tai(o.term_id) h where h.membership_id = o.membership_id and h.day_id = o.day_id;
+  perform app.khoa_clb_cho(o.term_id, o.membership_id, o.day_id, array[o.club_id, v_cu]);
   perform app.het_han_loi_moi(o.term_id);
   select * into o from public.seat_offer where id = p_offer for update;
   select phase into v_phase from public.term where id = o.term_id;
@@ -440,6 +466,7 @@ begin
   select phase into t.phase from public.term where id = p_term;
   if t.phase not in ('PUBLISHED', 'APPEAL', 'MONITORING') then return app.loi_c6('sai_giai_doan_cho'); end if;
   if v_clb is null then return app.loi_c6('khong_co_cho_de_tra'); end if;
+  perform app.khoa_clb_cho(p_term, v_ms, p_day, array[v_clb]);
   insert into public.placement_change (term_id, membership_id, day_id, club_id, rank, ly_do)
   values (p_term, v_ms, p_day, null, null, 'tra_cho');
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before)
@@ -474,6 +501,7 @@ begin
   end if;
   v_vang := app.vang_gan_day(p_club, p_ms);
   if v_vang < 2 then return app.loi_d6('chua_du_vang', jsonb_build_object('vang', v_vang)); end if;
+  perform app.khoa_clb_cho(t.id, p_ms, c.day_id, array[p_club]);
   insert into public.placement_change (term_id, membership_id, day_id, club_id, rank, ly_do)
   values (t.id, p_ms, c.day_id, null, null, 'vang');
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before)

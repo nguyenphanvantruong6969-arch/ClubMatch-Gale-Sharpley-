@@ -235,3 +235,61 @@ def test_B4_tra_cho_do_vang_hai_lan_cung_luc_lan_hai_khong_con_trong_clb(pg):  #
                          "select count(*) from public.notification where kind = 'tra_cho_vang';")
     assert out.splitlines() == ["1", "1"]
     _huy_du_lieu(pg)
+
+
+# ------------------------------------------------------------------ vòng 2 (checker): bế tắc, 23505, S8 không bị lách
+def _b6_cam(pg):  # noqa: F811
+    """B6 + s4 có thêm dòng chờ LD (để tra_cho của s4 đi LE -> LD); s1, s4 đã trả chỗ nhưng chưa ai được mời."""
+    _huy_du_lieu(pg)
+    ms = lambda hs: "(select id from public.membership where user_id = '%s' and role = 'student')" % U[hs]  # noqa: E731
+    s4 = ("update public.allocation_result set rank = 2, lines = jsonb_build_array("
+          "jsonb_build_object('club_id', '%s', 'rank', 1, 'outcome', 'waitlist', 'waitlist_pos', 5), "
+          "jsonb_build_object('club_id', '%s', 'rank', 2, 'outcome', 'placed')) where membership_id = %s; " % (LD, LE, ms("s4")))
+    _cam(pg, _b6(pg) + s4)
+
+
+def _tx_giu(sql_giu, ngu, sql_sau):
+    return "begin; %s select pg_sleep(%s); %s commit;" % (sql_giu, ngu, sql_sau)
+
+
+def test_vong2_tra_cho_khoa_clb_theo_thu_tu_id_khong_bi_dat_40P01(pg):  # noqa: F811
+    _b6_cam(pg)
+    giu = _tx_giu("select 1 from public.club where id = '%s' for update;" % LD, 2, "select 1 from public.club where id = '%s' for update;" % LE)
+    ket = _song_song(pg, giu, _tx("s4", "public.tra_cho('%s', '%s')" % (TD, DD)), tre=0.6)
+    assert json.loads(ket["b"][1])["ok"]
+    _huy_du_lieu(pg)
+
+
+def test_vong2_nhan_loi_moi_khoa_clb_truoc_seat_offer_khong_deadlock_voi_ha_suc_chua(pg):  # noqa: F811
+    _huy_du_lieu(pg)
+    s4 = ("insert into public.allocation_result (run_id, term_id, membership_id, day_id, club_id, rank, tier, round_num, lottery_no, reason, lines) "
+          "select run_id, term_id, (select id from public.membership where user_id = '%s' and role = 'student'), day_id, '%s', 1, "
+          "'regular', 1, 9, '', '[]'::jsonb from public.allocation_result limit 1; "
+          "update public.club set capacity = 2 where id = '%s'; " % (U["s4"], LD, LD))
+    _cam(pg, _san(pg) + s4 + _tra("s1"))                       # LD: s4 giữ, s2 có lời mời mở, sức chứa 2
+    giu = _tx_giu("select 1 from public.club where id = '%s' for update;" % LD, 2, "update public.club set capacity = 1 where id = '%s';" % LD)
+    nhan = "public.tra_loi_loi_moi((select id from public.seat_offer where club_id = '%s' and trang_thai = 'cho'), true)" % LD
+    ket = _song_song(pg, giu, _tx("s2", nhan), tre=0.6)
+    b = json.loads(ket["b"][1])
+    assert _ma(b) == "loi_moi_da_dong" and b["errors"][0]["params"]["trang_thai"] == "huy"
+    _huy_du_lieu(pg)
+
+
+def test_vong2_hai_clb_cung_moi_mot_em_khong_lo_23505(pg):  # noqa: F811
+    _huy_du_lieu(pg)
+    ms = lambda hs: "(select id from public.membership where user_id = '%s' and role = 'student')" % U[hs]  # noqa: E731
+    tra = "".join("insert into public.placement_change (term_id, membership_id, day_id, club_id, rank, ly_do) values ('%s', %s, '%s', null, null, 'tra_cho'); "
+                  % (TD, ms(h), DD) for h in ("s1", "s4"))
+    _cam(pg, _b6(pg) + tra)                                    # LD và LE cùng trống, s2 đứng đầu cả hai, chưa ai được mời
+    a = _tx_giu("select app.moi_cho_trong('%s');" % LD, 2, "")
+    b = "begin; select app.moi_cho_trong('%s'); commit;" % LE
+    _song_song(pg, a, b, tre=0.6)
+    rc, out, _ = pg.psql("select string_agg(c.name || ':' || o.trang_thai, ' ' order by c.name) from public.seat_offer o join public.club c on c.id = o.club_id;")
+    assert out == "LD:cho"                                     # s2 chỉ có MỘT lời mời; s5 không nhảy cóc vào LE
+    _huy_du_lieu(pg)
+
+
+def test_vong2_khong_ham_nao_xoa_hay_sua_placement_change(pg):  # noqa: F811
+    rc, out, err = pg.psql("select coalesce(string_agg(p.proname, ','), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
+                           "where n.nspname in ('public', 'app') and p.prosrc ~* '(delete[[:space:]]+from|update)[[:space:]]+(public\\.)?placement_change';")
+    assert rc == 0 and out == "", out
