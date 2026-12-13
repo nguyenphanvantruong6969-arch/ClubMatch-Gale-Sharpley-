@@ -392,7 +392,12 @@ def test_nhieu_thu_hang_thi_cung_dung_ti_le_va_cong_du_vong(api):
         page.wait_for_selector("#nvPanelBody", state="visible")
         # Rê vào ĐIỂM GIỮA CỦA CUNG trên nét vòng. `locator.hover()` nhắm
         # tâm khung bao — với vành khuyên đó là lỗ giữa, nơi không có cung.
-        diem = page.evaluate("""() => {
+        # Đưa vành vào khung nhìn rồi mới tính toạ độ: `mouse.move` dùng toạ
+        # độ khung nhìn, nên vành nằm dưới mép màn hình (hoặc bố cục còn xê
+        # dịch sau khi mở khung) thì chuột rơi ra ngoài cung. Tính lại toạ độ
+        # mỗi lượt cho tới khi bố cục đứng yên; khẳng định bên dưới giữ nguyên.
+        page.locator("#nvDonut svg").scroll_into_view_if_needed()
+        tinh_diem = """() => {
           const cs = [...document.querySelectorAll('#nvDonut .nv-cung')];
           const i = cs.findIndex(c => c.classList.contains('is-h2'));
           const C = 2 * Math.PI * 70;
@@ -404,9 +409,13 @@ def test_nhieu_thu_hang_thi_cung_dung_ti_le_va_cong_du_vong(api):
           const k = svg.width / 180;
           return { x: svg.left + (90 + 70 * Math.sin(goc)) * k,
                    y: svg.top + (90 - 70 * Math.cos(goc)) * k };
-        }""")
-        page.mouse.move(diem["x"], diem["y"])
-        page.wait_for_timeout(100)
+        }"""
+        for _ in range(20):
+            diem = page.evaluate(tinh_diem)
+            page.mouse.move(diem["x"], diem["y"])
+            page.wait_for_timeout(100)
+            if not _doc_tooltip(page)["an"]:
+                break
         tt = _doc_tooltip(page)
         assert not tt["an"]
         assert tt["dau"] == "Nguyện vọng 2"
