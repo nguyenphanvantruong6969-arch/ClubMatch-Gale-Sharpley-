@@ -5,6 +5,26 @@
 - `web/src/components/dang_ky/ChiTietClb.tsx` (mới): cạnh mỗi thẻ CLB ở bước chọn có nút "Chi tiết" mở hộp thoại (thẻ `<dialog>` gốc): tên, loại, mô tả, sức chứa phòng, và với CLB Tuyển chọn là khung giờ thử thách (hoặc câu "giờ thử thách hiện sau khi em chọn câu lạc bộ này" khi RLS chưa cho thấy). Escape hoặc nút Đóng đóng hộp, focus về lại nút đã mở. Nút chọn CLB không đổi.
 - `web/src/lib/dang_ky/chi_tiet.ts` (mới, thuần) dựng nội dung; `du_lieu.ts` đọc thêm `room_capacity` và `ganThuThach` đọc khung giờ thử thách qua phiên của học sinh (lỗi đọc thì bỏ qua). `ClbDangKy` thêm hai trường tuỳ chọn chỉ để hiển thị. Chưa có ảnh: route media hiện chỉ phục vụ bài làm, không phục vụ ảnh CLB.
 - Lời mới `dangKy.chiTiet` (vi/en). Tests: `web/tests/the_clb.test.ts` (11, gồm payload gửi đi y hệt).
+## 2026-12-13 — F2/A2 (web): trang chủ quản trị có "Việc tiếp theo" và lối vào nhật ký
+
+- `web/src/app/[locale]/a/[org]/page.tsx`: thêm mục "Việc tiếp theo" cho học kỳ đang chạy (mới nhất, chưa lưu trữ): giai đoạn hiện tại, số học sinh đã nộp phiếu (từ OPEN), còn mấy điều kiện trước bước kế (gọi đúng hàm SQL `kiem_tra_chuyen` như trang học kỳ, không chép logic), mỗi dòng dẫn tới trang học kỳ hoặc trang tiến độ. Thêm mục "Nhật ký thao tác" dẫn tới `/a/[org]/nhat-ky` (F5, PR #74). Danh sách học kỳ và mục tài khoản giữ nguyên (UI2).
+- Mới: `web/src/lib/trang_chu_admin/viec_tiep.ts` (hàm thuần `chonHocKyHienTai`, `congTienDo`, `coTienDo`, `viecTiepTheo`); lời mới `trangChuAdmin.*` (vi/en).
+- Chỉ đọc: không form, không server action, không nút chuyển giai đoạn. Không đổi migration, `lib/auth`, `lib/db`, Python.
+- Tests: `web/tests/trang_chu_admin.test.ts`.
+## 2026-12-12 — F5/D4 (web): trang nhật ký thao tác cho quản trị trường (chỉ đọc)
+
+- Mới: `/a/[org]/nhat-ky` hiện các dòng `audit_log` của trường, mới nhất trước, 50 dòng một trang (trang trước/sau), lọc theo hành động và khoảng ngày (giờ Việt Nam, ngày cuối tính cả ngày). Mỗi dòng nêu hành động, đối tượng, giờ, mã người làm (tám ký tự đầu) và các cột đổi dưới dạng so sánh trước/sau (thêm, xóa, đổi). Hành động hay đối tượng chưa có nhãn hiện nguyên mã.
+- Chỉ đọc: một lệnh GET `audit_log` bằng phiên của chính quản trị; RLS `audit_log_select` quyết quyền. Trang bảo vệ bằng `requirePortal(locale, "/a/[org]", org)`. Không đụng `lib/auth`, `lib/db`, migration, `web/api`, mã Python.
+- Tệp: `web/src/lib/nhat_ky/nhat_ky.ts` (bộ lọc, truy vấn, so sánh), `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/app/[locale]/a/[org]/nhat-ky/page.tsx`, `web/messages/vi.json` và `en.json` (namespace `nhatKy`).
+- Chưa làm: liên kết tới trang từ trang chủ quản trị (đang do PR giao diện khác sửa); chưa hiện tên người làm vì trang chỉ đọc bảng nhật ký.
+- Tests: `web/tests/nhat_ky.test.ts` (đọc bộ lọc, dựng truy vấn và phân trang 50/51 dòng, so sánh trước/sau, định dạng giờ, lỗi quyền, giao diện vi/en không có đường ghi).
+## 2026-12-12 — F1/A1 (web): trang học sinh có danh sách "Việc cần làm" ở đầu trang
+
+- Mới: ở đầu `/s/[org]` (khi học kỳ OPEN) hiện một danh sách gồm trạng thái phiếu đăng ký (chưa bắt đầu / đang làm dở / đã nộp, có nút tới phiếu), từng thử thách em phải làm kèm giờ mở, giờ đóng và trạng thái (chưa mở, chưa làm, đang làm dở, đã nộp, quá hạn), và đếm ngược tới giờ đóng cổng. Các giai đoạn khác OPEN giữ nguyên thông điệp cũ.
+- Chỉ đọc: dùng đúng `docTrangDangKy` và `docDanhSachHs` mà hai trang học sinh đã gọi, bằng phiên của chính học sinh. Không đụng `lib/auth`, `lib/db`, migration, `web/api`, mã Python, phiếu đăng ký và dữ liệu gửi đi.
+- Tệp: `web/src/lib/viec_can_lam/tong_hop.ts` (logic thuần), `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/app/[locale]/s/[org]/page.tsx` (gắn danh sách, bọc phiếu trong `#dang-ky`), `web/messages/vi.json` và `en.json` (namespace `viecCanLam`).
+- Tests: `web/tests/viec_can_lam.test.ts` (36 ca: mọi tổ hợp phiếu × trạng thái thử thách, đếm ngược, giờ Việt Nam, giao diện vi/en có/không có nút).
+
 
 ## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
 
