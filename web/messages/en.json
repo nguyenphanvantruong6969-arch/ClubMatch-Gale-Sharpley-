@@ -551,7 +551,8 @@
         "t5": "Friday",
         "t6": "Saturday",
         "t7": "Sunday"
-      }
+      },
+      "huy": "Cancel"
     },
     "admin": {
       "title": "Terms",
@@ -628,7 +629,10 @@
         "clb": "Clubs",
         "nhom": "Reserve groups",
         "xuat": "Download"
-      }
+      },
+      "xoaBuoiHoi": "Delete the session {ten}? This cannot be undone.",
+      "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
+      "xoaHan": "Delete for good"
     },
     "giaiDoan": {
       "SETUP": "Setup",

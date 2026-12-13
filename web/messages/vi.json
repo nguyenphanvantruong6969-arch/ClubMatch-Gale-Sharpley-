@@ -551,7 +551,8 @@
         "t5": "Thứ Sáu",
         "t6": "Thứ Bảy",
         "t7": "Chủ nhật"
-      }
+      },
+      "huy": "Hủy"
     },
     "admin": {
       "title": "Học kỳ",
@@ -628,7 +629,10 @@
         "clb": "Câu lạc bộ",
         "nhom": "Nhóm dự trữ",
         "xuat": "Tải tệp"
-      }
+      },
+      "xoaBuoiHoi": "Xóa buổi {ten}? Không hoàn tác được.",
+      "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Không hoàn tác được.",
+      "xoaHan": "Xóa hẳn"
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
