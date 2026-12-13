@@ -8,6 +8,9 @@
   "nav": {
     "label": "Main sections",
     "menu": "Menu",
+    "signIn": "Sign in",
+    "myPage": "My page",
+    "signOut": "Sign out",
     "/how-it-works": "How it works",
     "/demo": "Try the demo",
     "/research": "Research",
@@ -144,7 +147,7 @@
         },
         "r3": {
           "name": "Matches the real software",
-          "text": "The web demo gives results identical to the software engine on three sample scenarios.",
+          "text": "The web demo gives results identical to the full software on three sample scenarios.",
           "link": "See the FAQ"
         }
       }
@@ -191,7 +194,7 @@
     "steps": {
       "s1": {
         "name": "Register choices",
-        "body": "Students pick the clubs they want and rank them from most liked. Clubs come in three types: free (anyone can join), limited (a fixed number of seats) and selective (seats and an entry test). Each day a student has three medals, gold, silver and bronze, to show which clubs matter most; each club receives at most one medal."
+        "body": "Students pick the clubs they want and rank them from most liked. Clubs come in three types: free (anyone can join), limited (a fixed number of seats) and selective (seats and an entry test). In each session a student has three medals, gold, silver and bronze, to show which clubs matter most; each club receives at most one medal."
       },
       "s2": {
         "name": "Challenge",
@@ -223,7 +226,7 @@
       },
       {
         "q": "What are medals?",
-        "a": "Each day a student has three medals, gold, silver and bronze. They say which clubs matter more to you when students need to be told apart. Each club receives at most one medal."
+        "a": "In each session a student has three medals, gold, silver and bronze. They say which clubs matter more to you when students need to be told apart. Each club receives at most one medal."
       },
       {
         "q": "What are the three club types?",
@@ -231,15 +234,15 @@
       },
       {
         "q": "What if I do not register in time?",
-        "a": "A student with no valid registration is placed in the free club with the fewest members that day, ties broken by lottery order. The student and the homeroom teacher are both told."
+        "a": "A student with no valid registration is placed in the free club with the fewest members in that session, ties broken by lottery order. The student and the homeroom teacher are both told."
       },
       {
         "q": "What if I am rejected by every choice?",
         "a": "That cannot happen if the list contains a free club. If it does not, the student is placed in a free club with seats left and invited to a later round."
       },
       {
-        "q": "Is the demo the real engine?",
-        "a": "No. The demo is a small version for watching each step. It has no reserved seats or medals and does not produce real results. The project checked that the demo gives results identical to the software engine on three sample scenarios."
+        "q": "Is the demo the real software?",
+        "a": "No. The demo is a small version for watching each step. It has no reserved seats or medals and does not produce real results. The project checked that the demo gives results identical to the full software on three sample scenarios."
       },
       {
         "q": "Are the numbers on this site from a real survey?",
@@ -247,7 +250,7 @@
       },
       {
         "q": "Where is my data stored?",
-        "a": "This introduction site stores no student data. When the version with accounts launches, the data is planned to live in Singapore and only necessary information will be collected. Details are in the privacy draft, which is waiting for legal advice."
+        "a": "The introduction pages store no student data. The database for school accounts is hosted in Singapore. Details are in the privacy draft, which is waiting for legal advice."
       },
       {
         "q": "Who can see my result?",
@@ -341,8 +344,8 @@
   },
   "demo": {
     "lede": "Watch each step: students propose, clubs hold or reject. Pick a scenario, then press Next step.",
-    "label": "Illustration, not the real engine",
-    "labelNote": "This small version has no reserved seats or medals. The three built-in scenarios give results identical to the software engine.",
+    "label": "Illustration, not the real software",
+    "labelNote": "This small version has no reserved seats or medals. The three built-in scenarios give results identical to the full software.",
     "scenarioLabel": "Scenario",
     "scenarios": {
       "co-ban": {
@@ -365,7 +368,7 @@
       "garden": "Gardening"
     },
     "clubTest": "entry test",
-    "stageLabel": "Illustration stage",
+    "stageLabel": "Demo board",
     "stageSummary": "Students are on the left, clubs on the right with seats held out of total seats. The full content is in the log below.",
     "seats": "{held} / {capacity} seats",
     "controls": {
@@ -378,7 +381,8 @@
       "speed": "Speed",
       "slow": "Slow",
       "normal": "Medium",
-      "fast": "Fast"
+      "fast": "Fast",
+      "dockLabel": "Quick controls"
     },
     "progress": "Step {n} of {total}",
     "now": {
@@ -480,7 +484,7 @@
   "hocKy": {
     "canDangNhap": {
       "title": "Sign in required",
-      "body": "This page is for school admins and club teachers. Sign in with your school account, then come back. Sign-in arrives with the next accounts step."
+      "body": "This page is for school admins and club teachers. Sign in with your school account, then come back."
     },
     "chuaCauHinh": {
       "title": "Database not connected",
@@ -500,14 +504,23 @@
       "luu": "Save",
       "khong": "No",
       "co": "Yes",
-      "buoi": "Day",
+      "buoi": "Session",
       "chiTieu": "Seats",
       "chiTieuTuDo": "Unlimited",
       "trangThai": "Status",
       "chuaDuyet": "Awaiting approval",
       "daDuyet": "Approved",
       "khongCan": "No approval needed",
-      "loi": "Could not do that"
+      "loi": "Could not do that",
+      "thu": {
+        "t1": "Monday",
+        "t2": "Tuesday",
+        "t3": "Wednesday",
+        "t4": "Thursday",
+        "t5": "Friday",
+        "t6": "Saturday",
+        "t7": "Sunday"
+      }
     },
     "admin": {
       "title": "Terms",
@@ -519,7 +532,7 @@
       "tenHint": "For example: Term 1, 2026 to 2027",
       "taoNut": "Create term",
       "saoChepTieuDe": "Start from a previous term",
-      "saoChepMoTa": "Copies days, clubs, assigned teachers and the names of reserve groups. Copies no student data at all: no registrations, choices, medals, scores or results. Selective clubs must be approved again.",
+      "saoChepMoTa": "Copies sessions, clubs, assigned teachers and the names of reserve groups. Copies no student data at all: no registrations, choices, medals, scores or results. Selective clubs must be approved again.",
       "nguonLabel": "Source term",
       "saoChepNut": "Copy",
       "mo": "Open term"
@@ -534,12 +547,12 @@
       "thieuDieuKien": "Cannot move to {giaiDoan} yet. {n} things to do:",
       "khongCoBuocTiep": "The term is archived; there is no later phase.",
       "canhBao": "Note",
-      "hocSinhActive": "The school has {n} active students. Every day needs enough seats for all of them.",
-      "buoiTieuDe": "Days",
-      "buoiChuaCo": "No days yet.",
-      "buoiTen": "Day name",
+      "hocSinhActive": "The school has {n} active students. Every session needs enough seats for all of them.",
+      "buoiTieuDe": "Sessions",
+      "buoiChuaCo": "No sessions yet.",
+      "buoiTen": "Session name",
       "buoiThu": "Weekday",
-      "buoiKhoa": "Days can only be changed while the term is in Setup or Precheck.",
+      "buoiKhoa": "Sessions can only be changed while the term is in Setup or Precheck.",
       "clbTieuDe": "Clubs",
       "clbChuaCo": "No clubs yet.",
       "clbThemTieuDe": "Add a club",
@@ -571,12 +584,20 @@
       "xuatCanhBao": "Registration is still open: the file holds only the registrations submitted so far.",
       "xuatChuaMo": "The workbook is available once registration opens.",
       "ketQuaTao": "Term created.",
-      "ketQuaSaoChep": "Copied: {days} days, {clubs} clubs, {staff} teachers, {reserve_groups} reserve groups.",
+      "ketQuaSaoChep": "Copied: {days} sessions, {clubs} clubs, {staff} teachers, {reserve_groups} reserve groups.",
       "ketQuaChuyen": "Moved to phase: {giaiDoan}.",
       "ketQuaLuu": "Saved.",
       "nhanHienTai": "Current",
       "nhanDaQua": "Done",
-      "ketQuaNhac": "Reminded {n} students who have not submitted."
+      "ketQuaNhac": "Reminded {n} students who have not submitted.",
+      "nhay": {
+        "label": "On this page",
+        "gd": "Phase",
+        "buoi": "Sessions",
+        "clb": "Clubs",
+        "nhom": "Reserve groups",
+        "xuat": "Download"
+      }
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -598,12 +619,12 @@
     "lyDoLoai": {
       "mo_nhom_duoc": "Because the club can open extra groups when it is crowded, every student who signs up gets a seat.",
       "co_gioi_han_khong_ky_nang": "Because the club has limited seats and asks for no minimum skill: if crowded, medals first, then a draw.",
-      "co_gioi_han_can_ky_nang": "Because the club has limited seats and asks for a minimum skill: students take the challenge and must reach the score. The school board must approve it before registration opens."
+      "co_gioi_han_can_ky_nang": "Because the club has limited seats and asks for a minimum skill: students take the challenge and must reach the score. The school admin must approve it before registration opens."
     },
     "giaoVien": {
       "title": "Your clubs",
       "lede": "Fill in the setup form for each club. The system works out the club type from your answers and shows the reason.",
-      "chuaCo": "You have no clubs assigned yet. Ask the school board.",
+      "chuaCo": "You have no clubs assigned yet. Ask your school admin.",
       "lichLabel": "1. Day, time and place of meetings",
       "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
       "choToiDaLabel": "Maximum seats",
@@ -624,20 +645,19 @@
       "luuNut": "Save form",
       "khoa": "The type is locked because registration has opened. Only the description can change.",
       "daLuu": "Form saved. Club type: {loai}.",
-      "canDuyet": "This club needs school board approval before registration opens.",
-      "chuaCoQuyen": "You cannot change the form in this phase.",
-      "thuThachLink": "Write entry challenges for Selective clubs"
+      "canDuyet": "This club needs school admin approval before registration opens.",
+      "chuaCoQuyen": "You cannot change the form in this phase."
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
       "truong_chua_hoat_dong": "The school has not been approved yet.",
       "chuyen_khong_hop_le": "Cannot move directly from phase {tu} to {den}.",
-      "chua_co_ngay": "There are no days yet. Add at least one.",
+      "chua_co_ngay": "There are no sessions yet. Add at least one.",
       "chua_co_clb": "There are no clubs yet. Add at least one.",
-      "ngay_thieu_clb_tu_do": "Day {ngay} has no Free club. Every day needs at least one so every student surely has a seat.",
-      "ngay_thieu_suc_chua": "Day {ngay}: total seats are {suc_chua}, but there must be room for all {can} active students of the school. Add seats or a Free club.",
-      "tuyen_chon_chua_duyet": "Day {ngay} has a Selective club that is not approved. Approve it before registration opens.",
-      "tuyen_chon_thieu_thu_thach": "Day {ngay} has a Selective club without a valid challenge (challenge type and a score from 0 to 10).",
+      "ngay_thieu_clb_tu_do": "Session {ngay} has no Free club. Every session needs at least one so every student surely has a seat.",
+      "ngay_thieu_suc_chua": "Session {ngay}: total seats are {suc_chua}, but there must be room for all {can} active students of the school. Add seats or a Free club.",
+      "tuyen_chon_chua_duyet": "Session {ngay} has a Selective club that is not approved. Approve it before registration opens.",
+      "tuyen_chon_thieu_thu_thach": "Session {ngay} has a Selective club without a valid challenge (challenge type and a score from 0 to 10).",
       "cong_mo_chua_du_5_ngay": "Registration has been open for only {gio} hours. It must stay open at least 5 days (120 hours) before it can close.",
       "demand_review_chua_du_48_gio": "Only {gio} hours of demand review have passed. 48 hours are needed so teachers can respond.",
       "chua_co_lan_xep": "No allocation has run yet. Allocate before publishing.",
@@ -661,7 +681,7 @@
       "ma_khong_tim_thay": "No active student found with code: {ma}.",
       "ten_nhom_sai": "The group name must be 1 to 200 characters.",
       "ten_clb_sai": "The club name must be 1 to 200 characters.",
-      "ten_buoi_sai": "The day name must be 1 to 64 characters.",
+      "ten_buoi_sai": "The session name must be 1 to 64 characters.",
       "chua_cau_hinh": "The server is not configured to reach the database.",
       "khong_xac_thuc_duoc": "Could not confirm admin rights. Try again in a few minutes.",
       "dk_khong_xuat_duoc": "The registration data could not be exported: {detail}",
@@ -732,7 +752,7 @@
       "daNop": "Submitted",
       "nhap": "Draft",
       "chua": "Not started",
-      "tiLe": "Submitted share",
+      "tiLe": "Share submitted",
       "nhacNut": "Remind students who have not submitted",
       "nhacGhiChu": "Sends an in-app notification, at most once per student every 24 hours."
     }
@@ -771,7 +791,6 @@
   "portal": {
     "school": "School",
     "account": "Account",
-    "soon": "Terms, clubs and registration will arrive in the next step.",
     "signOut": "Sign out",
     "student": {
       "title": "Student home",
@@ -785,9 +804,33 @@
       "title": "School admin home",
       "lede": "Where you run the term, approve members and publish results."
     },
+    "adminHome": {
+      "hocKyTieuDe": "Terms",
+      "chuaCo": "This school has no terms yet. Create the first one.",
+      "loiDoc": "The list of terms could not be read. Open Terms to try again.",
+      "mo": "Open",
+      "tienDo": "Registration progress",
+      "tatCa": "See all terms",
+      "taoDau": "Create the first term"
+    },
     "super": {
       "title": "System admin",
       "lede": "Approve new schools and watch the quotas."
+    }
+  },
+  "congTab": {
+    "label": "Sections",
+    "hs": {
+      "dangKy": "Registration",
+      "thuThach": "Challenges"
+    },
+    "gv": {
+      "clb": "Clubs",
+      "thuThach": "Challenges"
+    },
+    "qt": {
+      "hocKy": "Term",
+      "tienDo": "Progress"
     }
   },
   "dangKy": {
@@ -813,7 +856,7 @@
     "cho": {
       "dem": "{n} chosen / {cho} seats",
       "nhan": "{n} students chose this club for {cho} seats",
-      "dong": "Busy",
+      "dong": "Popular",
       "tuDo": "Free club: there is always room for you."
     },
     "xep": {
@@ -1055,8 +1098,7 @@
       "daNop": "Submitted",
       "chuaLam": "Not started",
       "dangLam": "In progress",
-      "dongLuc": "Closes at {gio}",
-      "veDangKy": "Back to registration"
+      "dongLuc": "Closes at {gio}"
     },
     "trang": {
       "chuaMoDangKy": "The challenge is only open while the term is in the registration stage.",
