@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — F6/D3 (web, nửa đầu): ứng dụng cài được lên điện thoại (không có chế độ ngoại tuyến)
+
+- Mới: `web/src/app/manifest.ts` (tên, tên ngắn, `start_url` là trang chủ công khai, `display: standalone`, màu nền và màu giao diện `#f9f5f0` lấy từ `--c-paper` trong `tokens.css`, trùng `viewport.themeColor`); biểu tượng PNG 192 và 512 (loại any) và 512 maskable sinh từ `web/public/logo.svg`; `web/src/app/apple-icon.png` 180 px nền đặc cho "Thêm vào màn hình chính" trên iOS Safari. Next tự thêm `<link rel="manifest">` và `<link rel="apple-touch-icon">` vào đầu trang.
+- Không làm: không service worker, không lưu trang để dùng khi mất mạng (đúng yêu cầu "no offline"). Không đụng trang đăng nhập, `lib/auth`, `lib/db`, migration, `web/api`, mã Python, `package.json`.
+- Kiểm trên bản build chạy cục bộ: `Page.getInstallabilityErrors` của Chrome trả danh sách rỗng, manifest không lỗi. Chưa kiểm trên bản xem trước trên Vercel.
+- Tests: `web/tests/ung_dung_cai_dat.test.ts` (trường manifest, màu trùng tokens và layout, tệp PNG có thật và đúng kích thước khai báo, không có tệp hay lời gọi đăng ký service worker).
 ## 2026-12-13 — F4/A4 (web): gợi ý khi đăng ký (chỉ là lời khuyên)
 
 - Bước xếp hạng (khi đã chọn từ 2 CLB): một dòng khuyên xếp đúng thứ tự em thích thật, kèm liên kết tới trang "Cách hoạt động". Lời `dangKy.goiY.thatLong` là BẢN NHÁP, chờ Truong duyệt.
