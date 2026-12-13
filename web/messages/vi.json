@@ -7,7 +7,7 @@
   },
   "nav": {
     "label": "Mục chính",
-    "menu": "Mục lục",
+    "menu": "Menu",
     "signIn": "Đăng nhập",
     "myPage": "Trang của tôi",
     "signOut": "Đăng xuất",
@@ -137,7 +137,7 @@
       "rows": {
         "r1": {
           "name": "Cơ chế",
-          "text": "Student-proposing deferred acceptance của Gale và Shapley, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
+          "text": "Thuật toán chấp nhận trì hoãn của Gale và Shapley, với học sinh là bên đề nghị, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
           "link": "Đọc trang nghiên cứu"
         },
         "r2": {
@@ -147,7 +147,7 @@
         },
         "r3": {
           "name": "Khớp với phần mềm thật",
-          "text": "Bản chạy thử trên web cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu.",
+          "text": "Bản chạy thử trên web cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu.",
           "link": "Xem hỏi đáp"
         }
       }
@@ -222,7 +222,7 @@
       },
       {
         "q": "Bốc thăm hoạt động thế nào?",
-        "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một hạt giống luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
+        "a": "Mỗi học sinh có một số bốc thăm duy nhất cho cả lần xếp. Số này chỉ dùng khi các bạn ngang điều kiện. Dãy số được khoá sau lần chạy đầu và cùng một mã khởi tạo luôn cho cùng dãy số. Học sinh đến muộn được chèn ngẫu nhiên mà không làm đổi thứ tự tương đối của những bạn đã có."
       },
       {
         "q": "Huy chương là gì?",
@@ -241,8 +241,8 @@
         "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
       },
       {
-        "q": "Bản chạy thử có phải động cơ thật không?",
-        "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt động cơ của phần mềm trên ba tình huống mẫu."
+        "q": "Bản chạy thử có phải phần mềm thật không?",
+        "a": "Không. Bản chạy thử là một bản thu nhỏ để quan sát từng bước. Nó không có chỗ dành riêng hay huy chương và không tạo kết quả thật. Dự án có kiểm cho thấy bản chạy thử cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu."
       },
       {
         "q": "Con số trên trang này có phải khảo sát thật không?",
@@ -250,7 +250,7 @@
       },
       {
         "q": "Dữ liệu của em được lưu ở đâu?",
-        "a": "Trang giới thiệu này không lưu dữ liệu học sinh. Khi bản có tài khoản ra mắt, dự kiến dữ liệu nằm ở Singapore và chỉ thu những thông tin cần thiết. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
+        "a": "Các trang giới thiệu không lưu dữ liệu học sinh. Cơ sở dữ liệu tài khoản của trường đặt ở Singapore. Nội dung chi tiết nằm trong bản nháp quyền riêng tư và đang chờ cố vấn pháp lý."
       },
       {
         "q": "Ai xem được kết quả của em?",
@@ -344,8 +344,8 @@
   },
   "demo": {
     "lede": "Xem từng bước: học sinh đề nghị, câu lạc bộ giữ chỗ hoặc từ chối. Chọn một tình huống rồi bấm Bước tiếp theo.",
-    "label": "Minh hoạ, không phải động cơ thật",
-    "labelNote": "Bản thu nhỏ này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt động cơ của phần mềm.",
+    "label": "Minh hoạ, không phải phần mềm thật",
+    "labelNote": "Bản thu nhỏ này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt phần mềm đầy đủ.",
     "scenarioLabel": "Tình huống",
     "scenarios": {
       "co-ban": {
@@ -368,7 +368,7 @@
       "garden": "Làm vườn"
     },
     "clubTest": "có bài thi",
-    "stageLabel": "Sân khấu minh hoạ",
+    "stageLabel": "Khu minh hoạ",
     "stageSummary": "Bên trái là học sinh, bên phải là câu lạc bộ kèm số chỗ đã giữ trên tổng chỗ. Nội dung đầy đủ nằm ở nhật ký bên dưới.",
     "seats": "{held} / {capacity} chỗ",
     "controls": {
@@ -381,9 +381,10 @@
       "speed": "Tốc độ",
       "slow": "Chậm",
       "normal": "Vừa",
-      "fast": "Nhanh"
+      "fast": "Nhanh",
+      "dockLabel": "Điều khiển nhanh"
     },
-    "progress": "Bước {n} trên {total}",
+    "progress": "Bước {n}/{total}",
     "now": {
       "start": "Chưa bắt đầu. Bấm Bước tiếp theo.",
       "done": "Xong: không còn ai bị từ chối. Bảng xếp bên dưới là bảng cuối cùng."
@@ -416,7 +417,7 @@
       "score": "Điểm thi tại {club}",
       "up": "Đưa {club} của {student} lên",
       "down": "Đưa {club} của {student} xuống",
-      "moved": "{club} của {student}: vị trí {pos} trên {total}",
+      "moved": "{club} của {student}: vị trí {pos}/{total}",
       "restore": "Khôi phục tình huống mẫu",
       "choiceN": "Nguyện vọng {n}"
     }
@@ -483,7 +484,7 @@
   "hocKy": {
     "canDangNhap": {
       "title": "Cần đăng nhập",
-      "body": "Trang này dành cho quản trị và giáo viên của trường. Đăng nhập bằng tài khoản trường rồi quay lại. Chức năng đăng nhập sẽ có ở bước tài khoản kế tiếp."
+      "body": "Trang này dành cho quản trị và giáo viên của trường. Đăng nhập bằng tài khoản trường rồi quay lại."
     },
     "chuaCauHinh": {
       "title": "Chưa kết nối cơ sở dữ liệu",
@@ -510,7 +511,16 @@
       "chuaDuyet": "Chờ duyệt",
       "daDuyet": "Đã duyệt",
       "khongCan": "Không cần duyệt",
-      "loi": "Chưa làm được"
+      "loi": "Chưa làm được",
+      "thu": {
+        "t1": "Thứ Hai",
+        "t2": "Thứ Ba",
+        "t3": "Thứ Tư",
+        "t4": "Thứ Năm",
+        "t5": "Thứ Sáu",
+        "t6": "Thứ Bảy",
+        "t7": "Chủ nhật"
+      }
     },
     "admin": {
       "title": "Học kỳ",
@@ -579,7 +589,15 @@
       "ketQuaLuu": "Đã lưu.",
       "nhanHienTai": "Hiện tại",
       "nhanDaQua": "Đã qua",
-      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu."
+      "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu.",
+      "nhay": {
+        "label": "Trên trang này",
+        "gd": "Giai đoạn",
+        "buoi": "Buổi",
+        "clb": "Câu lạc bộ",
+        "nhom": "Nhóm dự trữ",
+        "xuat": "Tải tệp"
+      }
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -628,8 +646,7 @@
       "khoa": "Loại đã khóa vì đã mở đăng ký. Chỉ sửa được mô tả.",
       "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
       "canDuyet": "Câu lạc bộ này cần ban quản lý duyệt trước khi mở đăng ký.",
-      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
-      "thuThachLink": "Soạn thử thách vào câu lạc bộ Tuyển chọn"
+      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này."
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền làm việc đó.",
@@ -729,7 +746,7 @@
       "moNut": "Xem tiến độ",
       "moTa": "Số em đã nộp, đang nháp và chưa bắt đầu theo lớp. Chỉ có số đếm, không có nguyện vọng của ai.",
       "chuaMo": "Cổng đăng ký chưa mở, nên chưa có số liệu.",
-      "tong": "Đã nộp {nop} trên {tong} em",
+      "tong": "Đã nộp: {nop}/{tong} em",
       "lop": "Lớp",
       "khongLop": "Chưa có lớp",
       "daNop": "Đã nộp",
@@ -774,7 +791,6 @@
   "portal": {
     "school": "Trường",
     "account": "Tài khoản",
-    "soon": "Các chức năng của học kỳ, câu lạc bộ và đăng ký sẽ có ở bước tiếp theo.",
     "signOut": "Đăng xuất",
     "student": {
       "title": "Trang học sinh",
@@ -788,9 +804,33 @@
       "title": "Trang quản trị trường",
       "lede": "Nơi chạy học kỳ, duyệt thành viên và công bố kết quả."
     },
+    "adminHome": {
+      "hocKyTieuDe": "Học kỳ",
+      "chuaCo": "Trường chưa có học kỳ nào. Hãy tạo học kỳ đầu tiên.",
+      "loiDoc": "Chưa đọc được danh sách học kỳ. Mở trang Học kỳ để thử lại.",
+      "mo": "Mở",
+      "tienDo": "Tiến độ đăng ký",
+      "tatCa": "Xem tất cả học kỳ",
+      "taoDau": "Tạo học kỳ đầu tiên"
+    },
     "super": {
       "title": "Quản trị hệ thống",
       "lede": "Duyệt trường mới và theo dõi hạn mức."
+    }
+  },
+  "congTab": {
+    "label": "Các mục",
+    "hs": {
+      "dangKy": "Đăng ký",
+      "thuThach": "Thử thách"
+    },
+    "gv": {
+      "clb": "Câu lạc bộ",
+      "thuThach": "Thử thách"
+    },
+    "qt": {
+      "hocKy": "Học kỳ",
+      "tienDo": "Tiến độ"
     }
   },
   "dangKy": {
@@ -815,7 +855,7 @@
     },
     "cho": {
       "dem": "{n} người đã chọn / {cho} chỗ",
-      "nhan": "{n} người đã chọn trên {cho} chỗ",
+      "nhan": "{n} người đã chọn, có {cho} chỗ",
       "dong": "Đông",
       "tuDo": "Câu lạc bộ Tự do: em luôn có chỗ."
     },
@@ -829,7 +869,7 @@
       "xuongChu": "Xuống",
       "keo": "Kéo {ten} để đổi thứ tự"
     },
-    "vaoViTri": "Câu lạc bộ {ten}, vị trí {vt} trên {tong}",
+    "vaoViTri": "Câu lạc bộ {ten}, vị trí {vt}/{tong}",
     "huyChuong": {
       "tieuDe": "Huy chương",
       "goiY": "Huy chương cho nhà trường biết em ưu tiên điều gì khi nhiều bạn cùng chọn. Em có thể đổi tự do; ban đầu máy gợi ý theo thứ tự em vừa xếp.",
@@ -1058,8 +1098,7 @@
       "daNop": "Đã nộp",
       "chuaLam": "Chưa làm",
       "dangLam": "Đang làm dở",
-      "dongLuc": "Đóng lúc {gio}",
-      "veDangKy": "Về đăng ký"
+      "dongLuc": "Đóng lúc {gio}"
     },
     "trang": {
       "chuaMoDangKy": "Thử thách chỉ mở khi học kỳ đang trong giai đoạn đăng ký.",
@@ -1086,7 +1125,7 @@
       "han": "hạn nộp {gio}",
       "matMang": "Mất kết nối. Bài đã lưu đến câu trước. Giữ nguyên trang này, có mạng lại em sẽ làm tiếp.",
       "thuLai": "Thử lại",
-      "cauSo": "Câu {so} trên {tong}",
+      "cauSo": "Câu {so}/{tong}",
       "nhacNhanh": "Em trả lời rất nhanh – hãy đọc kỹ câu hỏi.",
       "hetGioCau": "Câu trước đã quá {giay} giây nên được tính là bỏ trống.",
       "chonDapAn": "Chọn một đáp án",

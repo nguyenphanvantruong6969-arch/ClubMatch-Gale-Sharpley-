@@ -1,5 +1,38 @@
 # CHANGELOG
 
+## 2026-12-12 — UI6 (web): bản chạy thử trên điện thoại giữ nút "Bước tiếp theo" trong tầm tay
+
+- `web/src/components/demo/DemoClient.tsx`: trên màn hẹp (dưới 64rem), sân khấu nằm trên và nút điều khiển nằm dưới, nên mỗi lần bấm "Bước tiếp theo" phải cuộn xuống rồi cuộn lên xem. Nay có thanh dính đáy (Quay lại, "Bước n/tổng" kèm một dòng việc vừa xảy ra, Bước tiếp theo) chỉ trong vùng bản chạy thử; màn rộng ẩn thanh này. Nút cũ giữ nguyên.
+- Lời mới `demo.controls.dockLabel` (vi/en). CSS `.demo-dock` (có chừa vùng an toàn đáy màn hình iPhone).
+
+## 2026-12-12 — UI5 (web): lời tự nhiên hơn, thống nhất từ ngữ (vi/en)
+
+- Tiếng Việt: "động cơ" thành "phần mềm" (nhãn bản chạy thử, hỏi đáp, trang chủ); "Mục lục" thành "Menu"; "Bước {n} trên {total}" thành "Bước {n}/{total}" (cùng kiểu cho vị trí, số câu, số phiếu đã nộp); dòng tiếng Anh trên trang chủ được dịch; "hạt giống" thành "mã khởi tạo"; "Sân khấu minh hoạ" thành "Khu minh hoạ" (khỏi trùng tên CLB Sân khấu).
+- Tiếng Anh: "buổi" thống nhất là "Session" (trước đây trang quản trị gọi "Day", trang học sinh gọi "Session"); "engine" thành "software"; "school board" thành "school admin"; "Busy" thành "Popular".
+- Bỏ các dòng đã lỗi thời: "sẽ có ở bước tiếp theo" (`portal.soon`, đã gỡ khỏi `PortalPlaceholder`), "đăng nhập sẽ có ở bước tài khoản kế tiếp", và câu hỏi đáp "khi bản có tài khoản ra mắt" (nay nói cơ sở dữ liệu tài khoản đặt ở Singapore).
+- Không sửa nội dung bản nháp quyền riêng tư và điều khoản (đang chờ cố vấn pháp lý).
+
+## 2026-12-12 — UI4 (web): trang học kỳ của quản trị có menu nhảy; chọn thứ bằng tên
+
+- `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: thêm hàng "Trên trang này" (Giai đoạn, Buổi, Câu lạc bộ, Nhóm dự trữ, Tải tệp) nhảy tới từng phần của trang dài.
+- Ô chọn thứ của buổi hiện tên ("Thứ Hai" … "Chủ nhật") thay cho số 1–7; giá trị gửi đi vẫn là số 1–7 như cũ (quy ước ISO: 1 là Thứ Hai, 7 là Chủ nhật). Danh sách buổi hiện thêm thứ nếu có.
+- Lời mới `hocKy.chung.thu.*`, `hocKy.chiTiet.nhay.*` (vi/en). CSS `.jump-nav`.
+- Tests: `tests/thu_trong_tuan.test.ts`.
+
+## 2026-12-12 — UI3 (web): thanh mục nhỏ trong mỗi cổng
+
+- `web/src/components/PortalTabs.tsx` (mới) và `web/src/lib/portal/tab_cong.ts` (mới): một hàng liên kết ở đầu trang, mục đang xem có `aria-current="page"`, chữ đậm và gạch chân dày (không chỉ dựa vào màu).
+- Học sinh: Đăng ký | Thử thách (`/s/[org]`, `/s/[org]/thu-thach`); trước đây trang đăng ký không có lối sang thử thách. Giáo viên: Câu lạc bộ | Thử thách. Quản trị, trong một học kỳ: Học kỳ | Tiến độ.
+- Bỏ hai nút thay thế bằng thanh mục: "Quay lại đăng ký" (`lamBai.ds.veDangKy`) và "Soạn thử thách…" (`hocKy.giaoVien.thuThachLink`). Trang Tiến độ: đường quay lại dẫn về danh sách học kỳ, tên học kỳ chuyển lên dòng trên tiêu đề.
+- `TrangCan` nhận thêm `tabs` (mặc định không có, như cũ) để trang đăng ký vẫn hiện thanh mục khi chưa có học kỳ mở.
+- Lời mới `congTab.*` (vi/en). CSS `.portal-tabs`.
+- Tests: `tests/tab_cong.test.ts`.
+
+## 2026-12-12 — UI2 (web): trang chủ quản trị thật thay cho trang "sắp có"
+
+- `web/src/app/[locale]/a/[org]/page.tsx`: trước đây quản trị viên vào `/a/[trường]` chỉ thấy dòng "sẽ có ở bước tiếp theo", không có lối tới trang Học kỳ đã có sẵn. Nay trang hiện tên trường, ba học kỳ gần nhất (giai đoạn, nút "Mở" và "Tiến độ đăng ký"), nút "Xem tất cả học kỳ" (hoặc "Tạo học kỳ đầu tiên" khi chưa có) và email tài khoản. Đọc lỗi thì vẫn hiện lối vào Học kỳ.
+- Lời mới `portal.adminHome.*` (vi/en). Trang `/super` giữ nguyên.
+
 ## 2026-12-12 — UI1 (web): nút Đăng nhập ở đầu trang; đã đăng nhập thì có "Trang của tôi" và "Đăng xuất"
 
 - Trước đây không trang nào dẫn tới trang đăng nhập, và người đã đăng nhập không có lối về trang riêng của mình.
