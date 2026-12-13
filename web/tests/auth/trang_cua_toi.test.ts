@@ -7,6 +7,8 @@ describe("trangCuaToi (UI1)", () => {
     expect(trangCuaToi("en", { route: "/t/[org]", org: "thpt-a" })).toBe("/en/t/thpt-a");
     expect(trangCuaToi("vi", { route: "/a/[org]", org: "thpt-a" })).toBe("/a/thpt-a");
     expect(trangCuaToi("en", { route: "/super" })).toBe("/en/super");
+    expect(trangCuaToi("vi", { route: "/parent" })).toBe("/phu-huynh");
+    expect(trangCuaToi("en", { route: "/parent" })).toBe("/en/parent");
   });
   it("chưa thuộc trường nào thì về trang đăng nhập (đúng đường theo ngôn ngữ)", () => {
     expect(trangCuaToi("vi", null)).toBe("/dang-nhap");

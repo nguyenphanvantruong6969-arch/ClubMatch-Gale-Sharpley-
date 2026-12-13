@@ -30,7 +30,7 @@ describe("A5: đồng ý điều khoản và quyền riêng tư", () => {
     expect(docFlash({ ok: "daKyThoaThuan" })).toEqual({ ok: "daKyThoaThuan", params: {} });
   });
   it("lỗi chặn mở cổng có câu chữ ở cả hai ngôn ngữ", () => {
-    for (const m of [vi, en] as Array<{ hocKy: { loi: Record<string, string>; chiTiet: Record<string, string> } }>) {
+    for (const m of [vi, en] as unknown as Array<{ hocKy: { loi: Record<string, string>; chiTiet: Record<string, string> } }>) {
       expect(m.hocKy.loi.chua_ky_thoa_thuan_du_lieu).toBeTruthy();
       expect(m.hocKy.chiTiet.daKyThoaThuan).toBeTruthy();
     }

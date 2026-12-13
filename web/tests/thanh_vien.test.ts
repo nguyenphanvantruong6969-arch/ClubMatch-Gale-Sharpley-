@@ -85,8 +85,8 @@ describe("A7: câu chữ", () => {
   it("thông báo thành công nằm trong danh sách cho phép", () => {
     for (const ok of ["tvDaDuyet", "tvDaTuChoi", "tvDaTaoMa", "tvDaXoaMa", "tvDaLuuTenMien"]) {
       expect(docFlash({ ok })).toMatchObject({ ok });
-      expect((vi.hocKy.chiTiet as Record<string, string>)[ok]).toBeTruthy();
-      expect((en.hocKy.chiTiet as Record<string, string>)[ok]).toBeTruthy();
+      expect((vi.hocKy.chiTiet as unknown as Record<string, string>)[ok]).toBeTruthy();
+      expect((en.hocKy.chiTiet as unknown as Record<string, string>)[ok]).toBeTruthy();
     }
   });
   it("hai ngôn ngữ có cùng bộ khoá cho trang thành viên và trang tham gia", () => {

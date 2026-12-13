@@ -16,8 +16,8 @@ describe("A6: chế độ chỉ đọc", () => {
     expect(en.hocKy.loi.che_do_chi_doc).toBeTruthy();
     for (const ok of ["daBatChiDoc", "daTatChiDoc"]) {
       expect(docFlash({ ok })).toMatchObject({ ok });
-      expect((vi.hocKy.chiTiet as Record<string, string>)[ok]).toBeTruthy();
-      expect((en.hocKy.chiTiet as Record<string, string>)[ok]).toBeTruthy();
+      expect((vi.hocKy.chiTiet as unknown as Record<string, string>)[ok]).toBeTruthy();
+      expect((en.hocKy.chiTiet as unknown as Record<string, string>)[ok]).toBeTruthy();
     }
   });
   it("hai ngôn ngữ cùng bộ khoá", () => {
