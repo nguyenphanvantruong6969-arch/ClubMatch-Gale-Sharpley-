@@ -7,6 +7,28 @@
 - Tệp: `web/src/lib/viec_can_lam/tong_hop.ts` (logic thuần), `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/app/[locale]/s/[org]/page.tsx` (gắn danh sách, bọc phiếu trong `#dang-ky`), `web/messages/vi.json` và `en.json` (namespace `viecCanLam`).
 - Tests: `web/tests/viec_can_lam.test.ts` (36 ca: mọi tổ hợp phiếu × trạng thái thử thách, đếm ngược, giờ Việt Nam, giao diện vi/en có/không có nút).
 
+## 2026-12-12 — UI9 (web): ô điểm trống trong bản chạy thử nói rõ nghĩa là "chưa thi"
+
+- `web/src/components/demo/DemoClient.tsx`: trong bảng "Đổi điểm hoặc thứ tự nguyện vọng", ô điểm của một số bạn để trống mà không giải thích, trông như bị lỗi. Nay ô trống hiện chữ mờ "chưa thi" / "no test", và dòng gợi ý giải thích bạn không có điểm thì xếp sau các bạn có điểm (đúng quy tắc của phần mềm). Không đổi dữ liệu mẫu hay cách xếp.
+- Lời mới `demo.edit.scoreEmpty`; `demo.edit.hint` thêm một câu (vi/en). Ô điểm rộng 6rem cho vừa chữ.
+- Tests: `web/tests/demo_o_diem.test.ts`.
+
+## 2026-12-12 — UI8 (web): hỏi lại trước khi xóa một buổi
+
+- `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`: nút "Xóa" của buổi trước đây xóa ngay, và xóa buổi kéo theo mọi câu lạc bộ của buổi đó cùng phân công giáo viên (khóa ngoại on delete cascade). Nay bấm "Xóa" chỉ mở câu hỏi nêu tên buổi và số câu lạc bộ sẽ mất, với hai nút "Xóa hẳn" và "Hủy". Hành động máy chủ `xoaBuoi` không đổi.
+- `web/src/components/hoc_ky/XoaCoXacNhan.tsx` (mới, nút xóa hai bước) và `web/src/lib/hoc_ky/xoa_buoi.ts` (mới, câu hỏi theo số câu lạc bộ).
+- Tiêu đề "Bước tiếp theo" trong phần Giai đoạn đổi từ h2 thành h3 (nằm trong phần, không phải phần riêng).
+- Lời mới `hocKy.chiTiet.xoaBuoiHoi`, `xoaBuoiHoiCoClb`, `xoaHan`, `hocKy.chung.huy` (vi/en). CSS `.confirm-inline`, `.section-sub`.
+- Tests: `web/tests/xoa_xac_nhan.test.ts`.
+
+## 2026-12-12 — UI7 (web): hỏi đáp chia ba nhóm có tiêu đề; bước 1 của "Cách hoạt động" tách nhỏ
+
+- `web/src/app/[locale]/faq/page.tsx`: 13 câu hỏi trước nằm một danh sách dài; nay chia ba nhóm có tiêu đề (Đăng ký và xếp chỗ; Ai xem được, và khi có sai sót; Về dự án và bản chạy thử), mỗi nhóm tối đa 6 câu (luật Miller, luật Hick). Không bỏ câu nào. `faq.items` đổi thành `faq.groups[].items` (vi/en).
+- Tiếng Việt: "Mỗi ngày" thành "Mỗi buổi" (huy chương), "trong ngày" thành "trong buổi đó" (đăng ký muộn), cho khớp cách gọi buổi ở trang đăng ký. Câu "Con số trên trang này…" nói rõ là "trang web này".
+- `web/src/app/[locale]/how-it-works/page.tsx`: bước 1 trước là một đoạn dài; nay là một câu, danh sách ba loại câu lạc bộ, rồi một câu về huy chương. Lời mới `how.steps.s1.typesLead`, `.types[]`, `.medals`.
+- CSS: `.faq-group`, `.flow-list`; câu hỏi nhỏ hơn tiêu đề nhóm một bậc.
+- Tests: `web/tests/hoi_dap_nhom.test.ts`.
+
 ## 2026-12-12 — UI6 (web): bản chạy thử trên điện thoại giữ nút "Bước tiếp theo" trong tầm tay
 
 - `web/src/components/demo/DemoClient.tsx`: trên màn hẹp (dưới 64rem), sân khấu nằm trên và nút điều khiển nằm dưới, nên mỗi lần bấm "Bước tiếp theo" phải cuộn xuống rồi cuộn lên xem. Nay có thanh dính đáy (Quay lại, "Bước n/tổng" kèm một dòng việc vừa xảy ra, Bước tiếp theo) chỉ trong vùng bản chạy thử; màn rộng ẩn thanh này. Nút cũ giữ nguyên.
