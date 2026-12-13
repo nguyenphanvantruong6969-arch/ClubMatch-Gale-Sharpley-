@@ -36,7 +36,7 @@ export function ngayDauTien(tu: string, thu: number): string | null {
 export function thoat(s: string): string {
   return s
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
-    .replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
+    .replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
 }
 
 /** Gập dòng dài 75 byte UTF-8 (không cắt giữa một ký tự), dòng tiếp bắt đầu bằng một dấu cách. */
