@@ -86,6 +86,26 @@
     "/super": {
       "title": "System admin",
       "description": "Area for system admins."
+    },
+    "/consent": {
+      "title": "Agree to the terms",
+      "description": "Agree to the terms and the privacy policy before using ClubMatch."
+    },
+    "/join": {
+      "title": "Join a school",
+      "description": "Use your school's invite code to join ClubMatch."
+    },
+    "/notifications": {
+      "title": "Notifications",
+      "description": "Your ClubMatch notifications."
+    },
+    "/parent": {
+      "title": "Parents",
+      "description": "Parents see their child's clubs and attendance on ClubMatch."
+    },
+    "/register-school": {
+      "title": "Register a school",
+      "description": "Register your school to use ClubMatch for club placement."
     }
   },
   "notFound": {
@@ -623,6 +643,36 @@
       "nhanHienTai": "Current",
       "nhanDaQua": "Done",
       "ketQuaNhac": "Reminded {n} students who have not submitted.",
+      "daKyThoaThuan": "The data processing agreement is signed.",
+      "moThoaThuan": "Open the Data agreement page",
+      "tvDaDuyet": "Approved.",
+      "tvDaTuChoi": "Declined.",
+      "tvDaTaoMa": "Invite code created.",
+      "tvDaXoaMa": "Invite code deleted.",
+      "tvDaLuuTenMien": "Domain saved.",
+      "daBatChiDoc": "Read-only mode is on.",
+      "daTatChiDoc": "Read-only mode is off.",
+      "tvDaLuuLop": "Homeroom classes saved.",
+      "daXepThu": "Trial run done: {pt} percent got their first choice, {chua} placements without a place.",
+      "daChonLanXep": "This run is chosen for publishing.",
+      "daGuiPhanHoi": "Answer saved. Thank you.",
+      "daGuiKhieuNai": "Report sent. Your school will reply in the app.",
+      "daXuLyKhieuNai": "Report updated.",
+      "daNhanLoiMoi": "Seat accepted. Your new club is now in your results.",
+      "daTuChoiLoiMoi": "Offer declined. The seat goes to the next student.",
+      "daTraCho": "Seat given up. It goes to the next student.",
+      "daMoiTiepTheo": "Sent {n} offers.",
+      "daLuuDiemDanh": "Saved attendance for {n} students.",
+      "daTraChoDoVang": "Seat released. The student was told and the seat goes to the next student.",
+      "daLuuLich": "Club calendar saved.",
+      "daTaoMaPhuHuynh": "Parent code created.",
+      "daHuyMaPhuHuynh": "Code cancelled.",
+      "daGoLienKet": "Parent link removed.",
+      "daLienKetCon": "Linked to your child. Their results are shown below.",
+      "daGuiDonTruong": "Application sent. ClubMatch will review it and let you know.",
+      "daRutDonTruong": "Application withdrawn.",
+      "daDuyetTruong": "Approved. The school's address is {slug}.",
+      "daTuChoiTruong": "Application declined.",
       "nhay": {
         "label": "On this page",
         "gd": "Phase",
@@ -682,7 +732,8 @@
       "khoa": "The type is locked because registration has opened. Only the description can change.",
       "daLuu": "Form saved. Club type: {loai}.",
       "canDuyet": "This club needs school admin approval before registration opens.",
-      "chuaCoQuyen": "You cannot change the form in this phase."
+      "chuaCoQuyen": "You cannot change the form in this phase.",
+      "lopChuNhiemLink": "My homeroom class"
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -775,7 +826,70 @@
       "clb_khong_ton_tai": "No club with this name in the term.",
       "clb_khong_co_thu_thach": "This club has no challenge yet.",
       "khong_liet_ke_clb": "The student did not list this club.",
-      "trung_dong": "This student and club already appear in an earlier row."
+      "trung_dong": "This student and club already appear in an earlier row.",
+      "chua_ky_thoa_thuan_du_lieu": "The school has not signed the data processing agreement with ClubMatch yet. A school admin signs it on the Data agreement page.",
+      "chua_xac_nhan_uy_quyen": "Please confirm that the school has authorised you to sign.",
+      "email_sai": "This email is not valid.",
+      "ten_qua_dai": "The name is longer than 200 characters.",
+      "lop_sai": "The class name is longer than 64 characters.",
+      "trung_email_trong_tep": "This email already appears in an earlier row.",
+      "trung_ma_trong_tep": "Student code {ma} already appears in an earlier row.",
+      "ma_da_dung": "Student code {ma} belongs to another student at this school.",
+      "dong_sai": "This row could not be read.",
+      "tep_trong": "The file has no data rows.",
+      "thieu_cot_email": "No email column found. The first row needs headings, for example: email, name, class, student_code.",
+      "danh_sach_qua_dai": "Import at most {toi_da} rows at a time. Please split the file.",
+      "danh_sach_trong": "The list is empty.",
+      "danh_sach_co_loi": "The list has {n} errors. Nothing was saved; fix them and preview again.",
+      "ma_moi_sai": "This invite code is not right. Codes have 10 letters and digits.",
+      "ma_moi_het_han": "This invite code has expired. Ask your school for a new one.",
+      "ma_moi_het_luot": "This invite code has no uses left. Ask your school for a new one.",
+      "so_luot_sai": "The number of uses must be between 1 and 100000.",
+      "ten_mien_sai": "This domain is not valid, or it is a public mail service (like gmail.com), so it cannot be used for automatic approval.",
+      "che_do_chi_doc": "The system is in read-only maintenance mode. Try again later.",
+      "chua_gan_lop": "The school has not assigned you a homeroom class yet. Ask the school admin to assign one on the Members page.",
+      "khong_phai_chu_nhiem": "This person is not an active homeroom teacher at this school.",
+      "lop_chu_nhiem_sai": "At most 20 classes, each class name up to 64 characters.",
+      "sai_giai_doan_xep": "Allocation is not possible at this stage. Allocate after registration closes and before publishing.",
+      "hat_giong_da_khoa": "This term's lottery seed is locked and cannot change.",
+      "qua_nhieu_lan_xep": "{toi_da} runs in the last hour. Wait a while and try again.",
+      "khong_phai_lan_moi_nhat": "Only the latest run can be chosen. To use an older one, run again: the same data gives the same result.",
+      "du_lieu_da_doi": "Clubs, places, students, choices or scores changed after this run. Run again, then choose the new run.",
+      "khong_co_hoc_sinh": "The school has no active students to allocate.",
+      "dk_chot_seed_sai": "The lottery seed is not valid.",
+      "phan_hoi_da_dong": "Feedback for this term is closed.",
+      "ngoai_han_khieu_nai": "Not within the time for data error reports (the first 3 days of the appeal phase).",
+      "qua_nhieu_khieu_nai": "Each student can send at most {toi_da} reports per term.",
+      "khieu_nai_da_luu_tru": "This term is archived, so reports can no longer be changed.",
+      "chua_cong_bo": "Results for this term have not been published yet.",
+      "chua_chon_lan_xep": "No allocation has been chosen for this term yet.",
+      "loi_moi_da_dong": "This offer is closed (already answered or expired).",
+      "sai_giai_doan_cho": "Seats can only change after results are published and before the term is archived.",
+      "khong_co_cho_de_tra": "You have no seat on this day to give up.",
+      "ngay_diem_danh_sai": "Invalid date: it cannot be in the future or more than 120 days ago.",
+      "khong_con_trong_clb": "This student is no longer in the club.",
+      "chua_du_vang": "This student was absent without leave in only {vang} of the last 3 sessions, which is not enough to release the seat.",
+      "ngay_lich_sai": "The last date must be after the first date and at most one year later.",
+      "gio_sai": "Check the times: both start and end are needed, as hours:minutes, with the end after the start.",
+      "chua_co_lich": "The school has not set the club calendar for this term yet.",
+      "ma_ph_sai": "That parent code is not right. Codes have 8 characters; your child makes one in the Parents section.",
+      "ma_ph_da_dung": "This code was already used or cancelled. Ask your child for a new one.",
+      "ma_ph_het_han": "This code is older than 7 days. Ask your child for a new one.",
+      "qua_nhieu_ma": "You already have {toi_da} unused codes. Cancel one before making a new one.",
+      "can_dong_y": "Tick the consent box before linking.",
+      "khong_tu_lien_ket": "You cannot use your own code.",
+      "slug_sai": "The address can only use lower case letters without accents, digits and hyphens, 2 to 63 characters, and cannot match an app page.",
+      "slug_da_dung": "The address {slug} is already taken. Choose another one.",
+      "da_co_don_cho": "You already have an application waiting. Withdraw it to send a new one.",
+      "qua_nhieu_don": "You sent {toi_da} applications in 30 days. Contact ClubMatch if you need more.",
+      "don_da_xu_ly": "This application has already been handled.",
+      "can_ly_do": "Write a reason for declining (up to 500 characters).",
+      "qua_nhieu_lan_thu": "Too many wrong attempts. Wait about an hour and try again, or ask for a new code.",
+      "ma_ph_khong_hop_le": "This code cannot be used: wrong, already used, cancelled or expired. Ask your child for a new one.",
+      "email_chua_xac_minh": "Verify your email before sending a school application. Open the verification email and try again.",
+      "ten_mien_da_co": "This domain already belongs to another school.",
+      "ten_mien_chi_pa": "Only a platform admin can change the school's email domain. Ask a platform admin.",
+      "thu_lai_sau": "The system is busy. Try again in a few seconds."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -791,6 +905,172 @@
       "tiLe": "Share submitted",
       "nhacNut": "Remind students who have not submitted",
       "nhacGhiChu": "Sends an in-app notification, at most once per student every 24 hours."
+    },
+    "phanBo": {
+      "tieuDe": "Club allocation",
+      "moNut": "Open allocation",
+      "moTa": "Run trial allocations as often as you like, compare them, then choose one to publish. The engine is exactly the kiosk's \"Lock and allocate\" (Gale–Shapley with priorities).",
+      "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
+      "daCongBo": "Results are published. The chosen allocation can no longer change.",
+      "hatGiong": "Lottery seed for this term: {seed}. The server created it once and locked it, so re-running on the same data always gives the same result.",
+      "hatGiongChua": "The server will create and lock the lottery seed on the first run.",
+      "xepNut": "Run a trial allocation",
+      "xepGhiChu": "Takes a few seconds to a minute. Trial runs are not shown to students.",
+      "lanXep": "Allocation runs",
+      "chuaCo": "No allocation runs yet.",
+      "cotLuc": "Run at",
+      "cotNv1": "Got first choice",
+      "cotNv23": "Choice 2–3",
+      "cotTuDo": "Placed in a Free club instead",
+      "cotChuaXep": "No place",
+      "cotDoi": "Changed since previous run",
+      "cotTrangThai": "Status",
+      "daChon": "Chosen",
+      "moiNhat": "Latest",
+      "chonNut": "Choose this run to publish",
+      "chonGhiChu": "Only the latest run (on current data) can be chosen. Then move the term to \"Published\" so students can see it.",
+      "duLieuDoi": "Registration data changed since the previous run.",
+      "theoClb": "Latest run by club",
+      "cotBuoi": "Day",
+      "cotClb": "Club",
+      "cotCho": "Places",
+      "cotDaXep": "Placed",
+      "khongGioiHan": "No limit",
+      "phanTram": "{n} ({pt} percent)",
+      "soDong": "{n} student-day placements",
+      "moDanhSach": "Club and class lists (print, PDF, Excel)"
+    },
+    "khieuNai": {
+      "tieuDe": "Data error reports",
+      "lede": "Every data error report from students in one place. Open reports come first.",
+      "dangMo": "Students can send reports until {het}.",
+      "chuaMo": "Students can send reports for 3 days once the term moves to the appeal phase.",
+      "daDong": "The time to send reports has ended. You can still reply to open reports.",
+      "conMo": "{n} open out of {tong} reports.",
+      "trong": "No reports yet.",
+      "khongTen": "Student has no name on file",
+      "loai": {
+        "diem_sai": "My challenge score is wrong",
+        "huy_chuong_sai": "My medal or award is wrong",
+        "phieu_sai": "My saved choices are wrong",
+        "khac": "Another data error"
+      },
+      "trangThai": {
+        "cho": "Waiting",
+        "dang_xem": "Being reviewed",
+        "chap_nhan": "Accepted",
+        "tu_choi": "Not accepted"
+      },
+      "traLoiDaGui": "Reply sent:",
+      "traLoiNhan": "Reply to the student",
+      "traLoiGoiY": "Needed to accept or decline, at least 5 characters. The student gets a notification.",
+      "nut": {
+        "chap_nhan": "Accept",
+        "tu_choi": "Decline",
+        "dang_xem": "Mark as being reviewed"
+      },
+      "ghiChu": "Accepting does not change the allocation by itself. Fix the data (score, medal, choices), then tell the student if their place changes.",
+      "veTrang": "Back to allocation",
+      "lienKetMoTa": "Students report score, medal or choice errors in the first 3 days of the appeal phase.",
+      "moTrang": "Open the reports"
+    },
+    "cho": {
+      "tieuDe": "Waitlists",
+      "lede": "When a seat frees up, the next student on the waitlist gets an offer automatically and has {gio} hours to accept or decline.",
+      "lienKetMoTa": "See free seats, open offers and how many students are still waiting for each club.",
+      "moTrang": "Open waitlists",
+      "ngoaiGiaiDoan": "Offers only run after results are published and before the term is archived.",
+      "trong": "This term has no clubs with limited seats.",
+      "moiTiep": "Offer now ({n} seats)",
+      "hetNguoiCho": "No one waiting",
+      "du": "Full",
+      "veXep": "Back to allocation",
+      "cot": {
+        "clb": "Club",
+        "sucChua": "Seats",
+        "dangGiu": "Holding a seat",
+        "moiMo": "Waiting for reply",
+        "daNhan": "Accepted offers",
+        "conCho": "Still waiting",
+        "thaoTac": "Actions"
+      }
+    },
+    "diemDanh": {
+      "tieuDe": "Attendance",
+      "lienKetMoTa": "Club teachers take attendance each session; a student absent without leave in 2 of their last 3 sessions can have the seat released to the waitlist.",
+      "moTrang": "Open attendance"
+    },
+    "congBang": {
+      "tieuDe": "Fairness report",
+      "lede": "How many students got their first choice and how many results a lottery touched, by choice rank, by day and by class.",
+      "veXep": "Back to club allocation",
+      "lienKetMoTa": "See how fair the chosen run is: first choice share, results decided by lottery, broken down by class.",
+      "moTrang": "Open the fairness report",
+      "chuaChon": "No run has been chosen yet. Pick a trial run below to see simulated numbers.",
+      "soThat": "Real numbers of the run chosen at {luc}.",
+      "moPhong": "Simulated numbers: trial run from {luc}, not chosen as the official result.",
+      "tongQuan": "Overview",
+      "donVi": "Counted per placement: {n} placements are {em} students times the days each was placed on.",
+      "phanTram": "{n} ({pt} percent)",
+      "tong": {
+        "nv1": "Got first choice: {v}",
+        "nvSau": "Got second choice or lower: {v}",
+        "tuDo": "Placed in an open club: {v}",
+        "chuaCo": "Without a place: {n}",
+        "bocTham": "Touched by the lottery: {v}",
+        "nhoBocTham": "Got in thanks to the lottery: {v}"
+      },
+      "giaiThichBocTham": "The lottery is only used when two students tie on score and priority. Lottery numbers are locked before allocation, so a rerun gives the same result.",
+      "theoHang": "By choice rank",
+      "theoBuoi": "By day",
+      "theoLop": "By class",
+      "lopNho": "Classes under {n} placements show only a total so no single student's result is revealed.",
+      "an": "Small class, total only.",
+      "khongLop": "No class recorded",
+      "nguyenVong": "Choice {n}",
+      "chonLan": "Runs",
+      "daChon": "Chosen",
+      "lanThu": "Trial run",
+      "cot": {
+        "hang": "Choice rank",
+        "n": "Placements",
+        "nv1": "First choice",
+        "nvSau": "Second choice or lower",
+        "tuDo": "Open club",
+        "chuaCo": "Without a place",
+        "bocTham": "Lottery",
+        "buoi": "Day",
+        "lop": "Class"
+      }
+    },
+    "lich": {
+      "tieuDe": "Club calendar",
+      "lede": "Set the dates clubs meet and which weekday and time each club day runs. After results are published, students and teachers can download the calendar to their phones.",
+      "lienKetMoTa": "Set meeting dates, weekdays and times so students and teachers can download a calendar (.ics) for Google Calendar, Apple Calendar or Outlook.",
+      "moTrang": "Set the club calendar",
+      "veXep": "Back to club allocation",
+      "chuaCoBuoi": "This term has no club days yet.",
+      "tu": "First meeting date",
+      "den": "Last meeting date",
+      "bang": "Weekday and time of each club day",
+      "cot": {
+        "buoi": "Club day",
+        "thu": "Weekday",
+        "batDau": "Starts",
+        "ketThuc": "Ends"
+      },
+      "khongLich": "Not on the calendar",
+      "thu": {
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday",
+        "7": "Sunday"
+      },
+      "goiY": "Leave the times empty for an all-day event. The date range can be at most one year.",
+      "luu": "Save calendar"
     }
   },
   "auth": {
@@ -810,7 +1090,10 @@
     "noSchool": "Signed in as {email}. This account does not belong to a school yet. Enter your school's invite code when you have one.",
     "signOutTitle": "Sign out",
     "signOutLede": "End your session on this device.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "nhapMaMoi": "Enter an invite code",
+    "laPhuHuynh": "I am a parent",
+    "dangKyTruong": "Register a new school"
   },
   "errors": {
     "auth": {
@@ -1254,6 +1537,559 @@
       "tep_khong_hop_le": "That request is not valid.",
       "chua_cau_hinh": "The server is not ready. Try again later.",
       "loi_chung": "Something went wrong. Try again."
+    }
+  },
+  "dongY": {
+    "title": "Before you start",
+    "lede": "ClubMatch needs you to agree to the terms of use and the privacy policy. We ask once, and again when either text changes.",
+    "diem": [
+      "ClubMatch uses your data only to place you in clubs at your school.",
+      "The data is your name, class, school email, choices, medals, challenge scores and placement result.",
+      "Only you, a linked parent, the teachers in charge and your school admins can see the parts that concern them.",
+      "You, a parent or the school can ask for the data to be deleted."
+    ],
+    "docDayDu": "Read the full <terms>Terms of use</terms> and <privacy>Privacy policy</privacy>.",
+    "tick": "I have read and agree to the Terms of use and the Privacy policy.",
+    "nut": "Agree and continue",
+    "phienBan": "Text version: {v}",
+    "loi": {
+      "chua_tick": "Please tick the box before you continue.",
+      "khong_luu_duoc": "Your choice was not saved. Please try again."
+    }
+  },
+  "thoaThuan": {
+    "title": "Data processing agreement",
+    "lede": "The school owns its students' data. ClubMatch processes the data only under this agreement. The school signs it before opening registration.",
+    "quayLai": "Back to the admin page",
+    "daKy": "The school signed on {ngay} (version {v}).",
+    "chuaKy": "The school has not signed yet. Registration cannot open for students.",
+    "noiDung": "Text (version {v})",
+    "dieu": [
+      {
+        "title": "Roles",
+        "body": "The school decides why the data is processed and is the data controller. ClubMatch processes the data on the school's behalf."
+      },
+      {
+        "title": "Purpose",
+        "body": "Only to run the school's registration, selection challenges, club placement, result publishing and appeals."
+      },
+      {
+        "title": "Data",
+        "body": "Name, class, school email, choices, medals, challenge scores, placement result and lottery number. No phone number and no full date of birth."
+      },
+      {
+        "title": "Students are minors",
+        "body": "The school makes sure the required consent, including parents', is in place before student data goes into ClubMatch."
+      },
+      {
+        "title": "Where it is stored",
+        "body": "Servers in Singapore. By signing, the school agrees to the data being stored outside Vietnam."
+      },
+      {
+        "title": "Who can see it",
+        "body": "Students see their own part, linked parents see their child's, teachers see the clubs they run, school admins see the school's data."
+      },
+      {
+        "title": "Deletion and backups",
+        "body": "The school, a student or a parent can ask for deletion. Backups are encrypted and kept for at most 90 days. Placement run logs are kept without names."
+      },
+      {
+        "title": "Record",
+        "body": "Each signature is recorded with the signer's name, title, time and the text version."
+      }
+    ],
+    "xemThem": "See also the <privacy>Privacy policy</privacy>.",
+    "kyTitle": "Sign on behalf of the school",
+    "ten": "Signer's full name",
+    "chucVu": "Title",
+    "uyQuyen": "The school has authorised me to sign this agreement, and I agree to the text above on the school's behalf.",
+    "nut": "Sign the agreement"
+  },
+  "thamGia": {
+    "title": "Join a school",
+    "lede": "Enter the invite code your school sent, or scan its QR code. Once the school approves, you are in.",
+    "ma": "Invite code",
+    "maHint": "10 letters and digits, any case.",
+    "nut": "Join",
+    "nutDangNhap": "Sign in to join",
+    "choDuyet": "Request sent. The school will approve it; sign in again after that."
+  },
+  "thanhVien": {
+    "title": "Members",
+    "lede": "Bring students and teachers into the school: import a list, hand out invite codes, approve people who are waiting.",
+    "quayLai": "Back to the admin page",
+    "vai": {
+      "student": "Student",
+      "club_staff": "Club teacher",
+      "homeroom": "Homeroom teacher",
+      "parent": "Parent",
+      "school_admin": "School admin"
+    },
+    "choTitle": "Waiting for approval ({n})",
+    "choRong": "Nobody is waiting.",
+    "duyet": "Approve",
+    "tuChoi": "Decline",
+    "dsTitle": "Student list",
+    "dsDem": "{tong} students imported; {vao} have signed in and joined.",
+    "dsChuaCo": "No list imported yet.",
+    "dsMoTa": "A student on the list who signs in with that exact email joins straight away, with their class and code, without an invite code or approval.",
+    "dsNhapNut": "Import from a CSV file",
+    "maTitle": "Invite codes",
+    "maMoTa": "Send the code or its QR code to people who need to join. Anyone not on the list and not using a school email waits for approval.",
+    "maVai": "For",
+    "maLuot": "Number of uses",
+    "maNgay": "Valid for (days)",
+    "maNgayHint": "0 = never expires.",
+    "maTao": "Create code",
+    "maRong": "No invite codes yet.",
+    "maDaDung": "used {dung}/{toiDa}",
+    "maHetHan": "expires {ngay}",
+    "maHetHieuLuc": "no longer valid",
+    "maXoa": "Delete code",
+    "tmTitle": "School email domain",
+    "tmChiPa": "Only a platform admin sets or changes the email domain. To change it, ask a ClubMatch platform admin.",
+    "tmChuaDat": "Not set",
+    "tmMoTa": "Anyone who uses an invite code with a verified email at this domain joins without approval. Does not apply to parents. Leave empty to turn off.",
+    "tmNhan": "Domain",
+    "nhap": {
+      "title": "Import the student list",
+      "lede": "A CSV file with headings in the first row. An email column is required; name, class and student code are recommended. Preview, fix errors, then save.",
+      "chonTep": "Choose a CSV file",
+      "dan": "Or paste the contents",
+      "danHint": "From Excel: Save as CSV UTF-8. Commas, semicolons or tabs all work.",
+      "doc": "Read",
+      "xemTruoc": "Preview",
+      "nhap": "Save {n} students",
+      "dangXuLy": "Checking…",
+      "cot": "Columns found",
+      "dong": "Row",
+      "email": "Email",
+      "ten": "Name",
+      "lop": "Class",
+      "ma": "Student code",
+      "loi": "Error",
+      "tomTat": "No errors: {them} will be added and {sua} updated.",
+      "khongLoi": "No errors.",
+      "daNhap": "Saved: {them} added, {sua} updated.",
+      "conLoi": "{n} rows have errors. Nothing was saved.",
+      "chiHien": "The table shows {n} of {tong} rows; errors in later rows are listed below."
+    },
+    "cnTitle": "Homeroom teachers",
+    "cnMoTa": "Assign classes to each teacher so they can see whether their class has registered and print a list of students who have not submitted. Class names must match the class column of the student list.",
+    "cnRong": "No homeroom teachers yet. Create an invite code for the Homeroom teacher role above.",
+    "cnLop": "Classes (separated by commas)"
+  },
+  "chiDoc": {
+    "title": "Read-only mode",
+    "moTa": "Use this during maintenance or a data restore. Everyone can still view pages, but nobody can save, submit or edit until you turn it off. Server jobs (backups, updates) keep running.",
+    "dangBat": "On.",
+    "dangBatTu": "On since {luc}.",
+    "bat": "Turn on read-only mode",
+    "tat": "Turn off and reopen for everyone",
+    "lyDoNhan": "Reason shown to everyone (optional)",
+    "lyDoGoiY": "For example: Maintenance until 22:00",
+    "bangTitle": "Maintenance in progress.",
+    "bangMoTa": "You can still view pages, but saving and submitting are paused for now.",
+    "lyDo": "Note: {lyDo}"
+  },
+  "chuNhiem": {
+    "title": "My homeroom class",
+    "lede": "How far your class has got with club registration, and who needs a reminder.",
+    "quayLai": "Back to the teacher page",
+    "chuaCoHocKy": "The school has no terms yet.",
+    "hocKy": "Term",
+    "xem": "Show",
+    "dongLuc": "closes {luc}",
+    "lopTrong": "No students in this class yet.",
+    "chuaXepLop": "No class",
+    "daNopTren": "{a}/{b} submitted",
+    "dangLam": "{n} in progress",
+    "chuaNopTitle": "Not submitted ({n})",
+    "tatCaTitle": "All students",
+    "hienTatCa": "Show everyone",
+    "chiChuaNop": "Only not submitted",
+    "in": "Print list",
+    "daNopHet": "Everyone in the class has submitted.",
+    "cotLop": "Class",
+    "cotTen": "Name",
+    "cotMa": "Code",
+    "cotTrangThai": "Status",
+    "trangThai": {
+      "chua": "Not started",
+      "nhap": "In progress",
+      "da_nop": "Submitted"
+    },
+    "danhSachClb": "See your class club list"
+  },
+  "thongBao": {
+    "tieuDe": "Notifications",
+    "chuongKhong": "Notifications, nothing new",
+    "chuongCo": "Notifications, {so} unread",
+    "chuaDoc": "You have {so} unread notifications.",
+    "daDocHet": "You're all caught up.",
+    "docHet": "Mark all as read",
+    "danhDau": "Mark as read",
+    "moDangKy": "Open registration",
+    "rong": "No notifications yet. When you submit your choices or the deadline gets close, you'll see it here.",
+    "moi": "New:",
+    "hocKyNay": "this term",
+    "loai": {
+      "bien_nhan_nop": "Your club choices for {hocKy} were received (save {lan}). You can still edit them until registration closes.",
+      "nhac_han_48h": "Less than 2 days left to submit your club choices for {hocKy}.",
+      "nhac_han_6h": "Less than 6 hours left to submit your club choices for {hocKy}.",
+      "nhac_dang_ky": "Your school reminds you to submit your club choices for {hocKy}.",
+      "ket_qua_cong_bo": "Club results for {hocKy} have been published.",
+      "khac": "You have a new notification.",
+      "khieu_nai_moi": "A new data error report was sent for {hocKy}.",
+      "khieu_nai_tra_loi": "Your school replied to your data error report for {hocKy}.",
+      "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
+      "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
+      "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
+      "loi_moi_huy": "Your club invitation was cancelled because the club no longer has a free seat ({hocKy}).",
+      "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
+      "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now.",
+      "truong_dang_ky_moi": "A new school has sent an application.",
+      "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
+      "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
+      "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn."
+    },
+    "xemKetQua": "See results",
+    "xemKhieuNai": "See reports",
+    "xemDanhSach": "See lists",
+    "xemPhuHuynh": "See linked parents",
+    "xemDonTruong": "See application",
+    "xemDonCuaToi": "See my application",
+    "vaoTruong": "Open school admin"
+  },
+  "ketQua": {
+    "tieuDe": "Club results",
+    "lede": "You have one club for each session. Below is your club, the reason, and why your other choices did not work out.",
+    "chuaCo": "Your school has not published club results yet.",
+    "veCong": "Back to clubs",
+    "clbKhongRo": "Club (no longer listed)",
+    "nguyenVong": "Choice {nv}",
+    "chuaCoCho": "No place in this session yet",
+    "chuaCoChoGiaiThich": "Your school will contact you to place you in a club with free seats.",
+    "cacLuaChonKhac": "Your other choices",
+    "chip": {
+      "vao": "Placed",
+      "tuDo": "Open club",
+      "cho": "Waiting list number {vt}",
+      "chuaVao": "Not placed",
+      "khongMo": "Not running this term"
+    },
+    "bocTham": {
+      "tieuDe": "Your lottery number",
+      "so": "Lottery number: {so}",
+      "khong": "Your lottery number was not needed this term.",
+      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it."
+    },
+    "dai": {
+      "coKetQua": "Club results have been published.",
+      "xem": "See results"
+    },
+    "lyDo": {
+      "vao": "The student was placed in {clb}, choice {nv}.",
+      "vaoKhongHang": "The student was placed in {clb}.",
+      "diem": "{clb} filled its seats with students who scored higher on the challenge (cut-off {chuan}, the student's score {diem}).",
+      "diemKhongSo": "{clb} filled its seats with students who scored higher on the challenge.",
+      "huyChuong": "Students who ranked {clb} with a higher medal were considered first.",
+      "huyChuongBangDiem": "The student tied on score with other students; those who gave {clb} a higher medal were considered first.",
+      "giuCho": "{clb} kept seats for students with a reserved place, so the student did not get in.",
+      "bocTham": "The student tied with {n} other students on everything, competing for the last {k} seats; the lottery number did not win.",
+      "bocThamCho": "The student tied with {n} other students on everything, competing for the last {k} seats; the lottery number did not win. Number {vt} on the waiting list.",
+      "chuaDat": "The student did not reach the {moc} point mark for {clb}.",
+      "chuaLam": "The student did not take the challenge for {clb}, so was not considered for this club.",
+      "dongClb": "{clb} did not have enough members, so it is not running this term.",
+      "khongDangKy": "No club was chosen for this session, so the student was placed in {clb} (open club).",
+      "hetNguyenVong": "All chosen clubs in this session were full, so the student was placed in {clb} (open club).",
+      "khac": "Your school can explain this result in more detail."
+    },
+    "phanHoi": {
+      "tieuDe": "Three quick questions",
+      "moTa": "Optional, one tap each. Your answers only help your school improve placement; they do not change your result.",
+      "camOn": "Thank you for answering. You can still change an answer by tapping another button.",
+      "cau": {
+        "hai_long": {
+          "hoi": "How do you feel about your result?",
+          "1": "Not happy",
+          "2": "It is okay",
+          "3": "Happy"
+        },
+        "hieu": {
+          "hoi": "Do you understand why you got this result?",
+          "1": "Not really",
+          "2": "Partly",
+          "3": "Clearly"
+        },
+        "cong_bang": {
+          "hoi": "Was the placement fair?",
+          "1": "Not fair",
+          "2": "Not sure",
+          "3": "Fair"
+        }
+      },
+      "admin": {
+        "tieuDe": "Student feedback",
+        "moTa": "{tra} of {co} students with a result have answered. These are real answers, shown only as totals.",
+        "itNguoi": "At least {toi} answers are needed before details are shown, so no single student can be identified.",
+        "dong": "{nhan}: {n} ({pt} percent)"
+      }
+    },
+    "khieuNai": {
+      "tieuDe": "Report a data error",
+      "moTa": "If your score, medal or saved choices were recorded wrongly, report it here. Your school reads every report in one place and replies to you in the app.",
+      "han": "You can send reports until {het}, up to {con} more.",
+      "loaiNhan": "What is wrong?",
+      "loai": {
+        "diem_sai": "My challenge score is wrong",
+        "huy_chuong_sai": "My medal or award is wrong",
+        "phieu_sai": "My saved choices are wrong",
+        "khac": "Another data error"
+      },
+      "buoiNhan": "Which session?",
+      "moiBuoi": "Not one session in particular",
+      "noiDungNhan": "What did you notice?",
+      "noiDungGoiY": "Give the correct number if you know it, for example the score you remember. 10 to 1000 characters.",
+      "gui": "Send",
+      "hetLuot": "You have sent all {toi_da} reports for this term.",
+      "chuaMo": "Your school has not opened data error reports yet. Once open, you have 3 days to send one.",
+      "daDong": "The time to report data errors for this term has ended.",
+      "cuaEm": "Your reports",
+      "traLoi": "Your school replied:",
+      "trangThai": {
+        "cho": "Waiting",
+        "dang_xem": "Being reviewed",
+        "chap_nhan": "Accepted",
+        "tu_choi": "Not accepted"
+      },
+      "ghiChu": "Accepted means your school fixes the data and tells you if your place changes. These reports are for data errors only, not for changing clubs."
+    },
+    "cho": {
+      "tieuDe": "Waitlist and seat changes",
+      "moTa": "When a club you are waiting for has a free seat, you get an offer and have 48 hours to accept or decline. You can also give up your seat for someone else.",
+      "coCho": "A seat is free for you in {clb} ({buoi})",
+      "han": "Reply before {het}. After that the offer expires and the seat goes to the next student.",
+      "roiChoCu": "If you accept, you leave {clb} on this day.",
+      "chuaCoChoCu": "You have no club on this day yet.",
+      "nhan": "Accept seat",
+      "tuChoi": "Decline",
+      "khongCoLoiMoi": "You have no offers right now. You will get a notification when a seat is free.",
+      "traChoTieuDe": "Give up your seat",
+      "traChoMoTa": "Giving up a seat removes you from that club on that day and offers the seat to the next student. This cannot be undone.",
+      "traChoXacNhan": "I am sure I want to give up my seat in {clb} ({buoi})",
+      "traCho": "Give up seat",
+      "lichSu": "Changes",
+      "daTra": "You gave up your seat on {buoi}",
+      "daVao": "You accepted a seat in {clb} ({buoi})",
+      "loiMoiVao": "Offer for {clb} ({buoi})",
+      "hienTai": "Your current club on this day: {clb}",
+      "hienTaiKhong": "You gave up your seat on this day.",
+      "trangThai": {
+        "cho": "Waiting for your reply",
+        "nhan": "Accepted",
+        "tu_choi": "Declined",
+        "het_han": "Expired",
+        "huy": "Cancelled"
+      }
+    },
+    "diemDanh": {
+      "tieuDe": "Your attendance",
+      "dem": "Present {co_mat}, absent without leave {vang}, excused {vang_phep}.",
+      "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong} of {so}, the school can give your seat to someone else."
+    },
+    "lich": {
+      "tieuDe": "Club calendar",
+      "moTa": "Download your club days to your phone (Google Calendar, Apple Calendar, Outlook). If your place changes, download it again.",
+      "tai": "Download calendar (.ics)"
+    },
+    "phuHuynh": {
+      "tieuDe": "Parents",
+      "moTa": "Make a code so a parent can see your clubs and attendance. Parents can only look, not change anything.",
+      "nut": "Open the parents section"
+    }
+  },
+  "danhSach": {
+    "tieuDe": "Club lists",
+    "ledeAdmin": "Lists from the chosen allocation. Print or save as PDF for the first club day, or download Excel.",
+    "ledeGiaoVien": "Students in the clubs you run, or the clubs of students in your homeroom class. Print or save as PDF, or download Excel.",
+    "veXep": "Back to club allocation",
+    "veCong": "Back to the teacher portal",
+    "hocKy": "Term",
+    "xem": "Show",
+    "chonKieu": "Choose the list type",
+    "kieu": {
+      "clb": "By club",
+      "lop": "By class"
+    },
+    "inPdf": "Print or save PDF",
+    "taiExcel": "Download Excel",
+    "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog. Each club or class starts on a new page.",
+    "soEm": "{n} students",
+    "clbTrong": "No students in this club yet.",
+    "trong": "There are no lists within your scope.",
+    "chuaCongBo": "No term has published results yet.",
+    "chuaCoCho": "No place yet",
+    "khongTen": "(no name yet)",
+    "khongLop": "No class",
+    "cot": {
+      "stt": "No.",
+      "ten": "Full name",
+      "ma": "Student code",
+      "lop": "Class",
+      "buoi": "Session",
+      "clb": "Club",
+      "kyTen": "Present"
+    },
+    "moDiemDanh": "Attendance"
+  },
+  "diemDanh": {
+    "tieuDe": "Attendance",
+    "lede": "Choose a club you run to take attendance for each session.",
+    "ledeAdmin": "Attendance for every club this term. The last column counts students absent without leave in 2 of their last 3 sessions.",
+    "veCong": "Back to teacher portal",
+    "veDs": "Back to clubs",
+    "veXep": "Back to allocation",
+    "chuaMo": "No term has published results yet, so there is nothing to take attendance for.",
+    "khongCoClb": "You do not run any club this term.",
+    "khongCoEm": "This club has no students yet.",
+    "ngoaiGiaiDoan": "Attendance can only be taken after results are published and before the term is archived.",
+    "ghiTieuDe": "Take attendance",
+    "ngay": "Date",
+    "chonNgay": "Pick date",
+    "daCoBuoi": "The session on {ngay} already has attendance; saving again replaces it.",
+    "moiBuoi": "New session on {ngay}. Everyone starts as present; only mark who is absent.",
+    "luu": "Save attendance",
+    "khongTen": "(no name yet)",
+    "lichSu": "Recent sessions",
+    "chuThich": "✓ present, V absent without leave, P excused. Absent without leave in {nguong} of the last {so} sessions means the seat can be released.",
+    "traChoTieuDe": "Seats that can be released",
+    "traChoMoTa": "These students were absent without leave in at least {nguong} of their last {so} sessions. Releasing the seat removes them from the club, tells them, and offers the seat to the next student on the waitlist.",
+    "traChoXacNhan": "Release the seat of {ten} (absent {vang} of the last {so} sessions)",
+    "traCho": "Release seat",
+    "moDiemDanh": "Attendance",
+    "trangThai": {
+      "co_mat": "Present",
+      "vang": "Absent without leave",
+      "vang_phep": "Excused"
+    },
+    "cot": {
+      "clb": "Club",
+      "soEm": "Students",
+      "soBuoi": "Sessions recorded",
+      "canXem": "Often absent",
+      "ten": "Student",
+      "lop": "Class",
+      "vangGanDay": "Absent in last {so} sessions"
+    },
+    "lich": {
+      "tieuDe": "Club calendar",
+      "moTa": "Download the clubs you run to your phone calendar.",
+      "tai": "Download calendar (.ics)"
+    }
+  },
+  "lich": {
+    "ics": {
+      "tenLich": "Clubs {hocKy} · {truong}",
+      "hocSinh": "student",
+      "giaoVien": "teacher in charge",
+      "moTa": "{buoi} · {hocKy} · {truong}. Made with ClubMatch."
+    }
+  },
+  "phuHuynhEm": {
+    "tieuDe": "Your parents",
+    "lede": "A linked parent can see your clubs and how many sessions you attended or missed. They cannot change your choices or answers.",
+    "ma": {
+      "tieuDe": "Link codes",
+      "buoc1": "Press Make a new code.",
+      "buoc2": "Send the code to your parent and ask them to open {trang} on ClubMatch.",
+      "buoc3": "Your parent signs in, enters the code and agrees. A code works once and expires after 7 days.",
+      "hetHan": "Expires {ngay}",
+      "huy": "Cancel code",
+      "tao": "Make a new code",
+      "toiDa": "You have 5 unused codes. Cancel one to make a new one."
+    },
+    "ds": {
+      "tieuDe": "Linked parents",
+      "rong": "No parent has linked yet.",
+      "khongTen": "Parent",
+      "tu": "Linked since {ngay}",
+      "go": "Remove link",
+      "thay": "If someone here is not your parent, remove them now and tell a teacher."
+    },
+    "veKetQua": "Back to results"
+  },
+  "phuHuynh": {
+    "tieuDe": "Your child's results",
+    "lede": "See which club your child joined for each session and how many sessions they attended. This page is view only.",
+    "lop": "Class {lop}",
+    "conKhongTen": "Your child",
+    "chuaCongBo": "The school has not published club results for this term yet.",
+    "hocKy": "Term: {ten}",
+    "khongCoBuoi": "Your child has no club sessions this term.",
+    "cot": {
+      "buoi": "Session",
+      "clb": "Club",
+      "coMat": "Present",
+      "vang": "Absent"
+    },
+    "chuaCoCho": "No place yet",
+    "nguyenVong": "choice {nv}",
+    "tuDo": "Free club",
+    "vangCoPhep": "{vang} (plus {phep} excused)",
+    "thoiTheoDoi": "Stop following this child",
+    "nhap": {
+      "tieuDe": "Enter your child's code",
+      "themCon": "Add another child",
+      "moTa": "Your child makes an 8 character code in the Parents section of their results page. Each code works once.",
+      "ma": "Your child's code",
+      "maHint": "For example ABCD-EFGH. Upper or lower case both work.",
+      "dongY": "I am the parent or guardian of this student and I agree that ClubMatch shows me their club results.",
+      "dongYChiTiet": "For students under 18 this is recorded as parental consent. You can stop following at any time.",
+      "nut": "Link"
+    }
+  },
+  "dangKyTruong": {
+    "tieuDe": "Register a school",
+    "lede": "Send your school's details. Once ClubMatch approves, you become the school's admin, sign the data agreement and invite teachers and students.",
+    "trangThai": {
+      "cho": "Waiting for review",
+      "duyet": "Approved",
+      "tu_choi": "Not approved",
+      "huy": "Withdrawn"
+    },
+    "don": {
+      "tieuDe": "Your applications",
+      "guiLuc": "Sent on {ngay}",
+      "choGiaiThich": "ClubMatch will check the school and tell you in Notifications.",
+      "rut": "Withdraw",
+      "lyDo": "Reason: {ly_do}",
+      "vaoTruong": "Open school admin"
+    },
+    "form": {
+      "tieuDe": "School details",
+      "moTa": "One waiting application per person at a time. The person who applies becomes the school's first admin.",
+      "ten": "School name",
+      "slug": "School address (optional)",
+      "slugHint": "Leave empty to build it from the name. Example: {vi_du}",
+      "tinh": "Province or city",
+      "chucVu": "Your role at the school",
+      "soHs": "Number of students (estimate)",
+      "ghiChu": "Note for ClubMatch",
+      "ghiChuHint": "For example the school's website or office phone so we can check.",
+      "nut": "Send application"
+    },
+    "pa": {
+      "tieuDe": "School applications waiting",
+      "rong": "No applications are waiting.",
+      "nguoiNop": "Sent by {ten} ({email}), {chuc_vu}",
+      "emailDaXacMinh": "Email verified",
+      "emailChuaXacMinh": "Email NOT verified",
+      "chiTiet": "About {so} students · sent {ngay}",
+      "slug": "School address",
+      "duyet": "Approve",
+      "lyDo": "Reason for declining",
+      "tuChoi": "Decline"
     }
   },
   "viecCanLam": {

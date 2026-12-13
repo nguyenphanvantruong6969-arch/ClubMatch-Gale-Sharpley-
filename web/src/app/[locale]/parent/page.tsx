@@ -1,0 +1,123 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import FlashView from "@/components/hoc_ky/Flash";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { redirect } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/config";
+import { layPhien } from "@/lib/auth/phien";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docCon, trangThaiBuoi } from "@/lib/phu_huynh/du_lieu";
+import { docFlash } from "@/lib/portal/dieu_huong";
+import { privateMetadata } from "@/lib/seo";
+import { boLienKetAction, lienKetAction } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/parent");
+}
+
+/**
+ * D5: trang của phụ huynh. Nhập mã con tạo (kèm đồng ý), rồi xem chỉ đọc: con vào CLB nào mỗi buổi, nguyện vọng mấy,
+ * số buổi có mặt và vắng. Phụ huynh không sửa được gì của con.
+ */
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale } = await params;
+  const sp = await searchParams;
+  const flash = docFlash(sp);
+  setRequestLocale(locale);
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const t = await getTranslations({ locale, namespace: "phuHuynh" });
+  const nhap = await getTranslations({ locale, namespace: "draft" });
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const p = await layPhien();
+  if ("loi" in p) {
+    if (p.loi === "canDangNhap") return redirect({ href: "/sign-in", locale: locale as Locale });
+    return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  }
+  const r = await docCon(p.rest);
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  const con = r.data;
+  const an = (ten: string, v: string) => <input type="hidden" name={ten} value={v} />;
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <h1>{t("tieuDe")}</h1>
+        <p className="lede">{t("lede")}</p>
+      </div>
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      {con.map((c) => (
+        <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
+          <p className="eyebrow">{c.org.name}{c.lop ? ` · ${t("lop", { lop: c.lop })}` : ""}</p>
+          <h2 id={`con-${c.student_user_id}`}>{c.ten || t("conKhongTen")}</h2>
+          {!c.hoc_ky ? (
+            <p className="muted">{t("chuaCongBo")}</p>
+          ) : (
+            <>
+              <p>{t("hocKy", { ten: c.hoc_ky.name })}</p>
+              {c.hoc_ky.buoi.length === 0 ? (
+                <p className="muted">{t("khongCoBuoi")}</p>
+              ) : (
+                <div className="table-wrap">
+                  <table className="progress-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">{t("cot.buoi")}</th>
+                        <th scope="col">{t("cot.clb")}</th>
+                        <th scope="col">{t("cot.coMat")}</th>
+                        <th scope="col">{t("cot.vang")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {c.hoc_ky.buoi.map((b, i) => {
+                        const tt = trangThaiBuoi(b);
+                        return (
+                          <tr key={i}>
+                            <th scope="row">{b.label}</th>
+                            <td>
+                              {b.club_name ?? t("chuaCoCho")}
+                              {tt.loai === "nv" && <span className="muted"> · {t("nguyenVong", { nv: tt.nv })}</span>}
+                              {tt.loai === "tuDo" && <span className="muted"> · {t("tuDo")}</span>}
+                            </td>
+                            <td>{b.co_mat}</td>
+                            <td>{b.vang_phep > 0 ? t("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )}
+          <form action={boLienKetAction} className="row-actions">
+            {an("locale", locale)}{an("hoc_sinh", c.student_user_id)}
+            <button type="submit" className="btn btn-secondary btn-small">{t("thoiTheoDoi")}</button>
+          </form>
+        </section>
+      ))}
+      <section className="section" aria-labelledby="nhap-ma">
+        <h2 id="nhap-ma">{con.length ? t("nhap.themCon") : t("nhap.tieuDe")}</h2>
+        <p className="muted">{t("nhap.moTa")}</p>
+        <form action={lienKetAction} className="consent-form">
+          {an("locale", locale)}
+          <div className="field">
+            <label htmlFor="ma">{t("nhap.ma")}</label>
+            <input id="ma" name="ma" type="text" required minLength={8} maxLength={11} autoComplete="off" autoCapitalize="characters"
+              spellCheck={false} className="invite-code" defaultValue={typeof sp.ma === "string" ? sp.ma.slice(0, 11) : ""} />
+            <span className="hint">{t("nhap.maHint")}</span>
+          </div>
+          <div className="field">
+            <label>
+              <input type="checkbox" name="dong_y" value="1" required /> {t("nhap.dongY")}
+            </label>
+            <span className="hint">{t("nhap.dongYChiTiet")} {nhap("banner")}</span>
+          </div>
+          <button type="submit" className="btn btn-primary">{t("nhap.nut")}</button>
+        </form>
+      </section>
+    </div>
+  );
+}

@@ -86,6 +86,26 @@
     "/super": {
       "title": "Quản trị hệ thống",
       "description": "Khu vực dành cho quản trị hệ thống."
+    },
+    "/consent": {
+      "title": "Đồng ý điều khoản",
+      "description": "Đồng ý điều khoản và chính sách quyền riêng tư trước khi dùng ClubMatch."
+    },
+    "/join": {
+      "title": "Tham gia trường",
+      "description": "Dùng mã mời của trường để vào ClubMatch."
+    },
+    "/notifications": {
+      "title": "Thông báo",
+      "description": "Thông báo của bạn trên ClubMatch."
+    },
+    "/parent": {
+      "title": "Phụ huynh",
+      "description": "Phụ huynh xem câu lạc bộ và số buổi có mặt của con trên ClubMatch."
+    },
+    "/register-school": {
+      "title": "Đăng ký trường",
+      "description": "Đăng ký trường của bạn để dùng ClubMatch xếp câu lạc bộ."
     }
   },
   "notFound": {
@@ -623,6 +643,36 @@
       "nhanHienTai": "Hiện tại",
       "nhanDaQua": "Đã qua",
       "ketQuaNhac": "Đã nhắc {n} em chưa nộp phiếu.",
+      "daKyThoaThuan": "Đã ký thỏa thuận xử lý dữ liệu.",
+      "moThoaThuan": "Mở trang Thỏa thuận dữ liệu",
+      "tvDaDuyet": "Đã duyệt.",
+      "tvDaTuChoi": "Đã từ chối.",
+      "tvDaTaoMa": "Đã tạo mã mời.",
+      "tvDaXoaMa": "Đã xoá mã mời.",
+      "tvDaLuuTenMien": "Đã lưu tên miền.",
+      "daBatChiDoc": "Đã bật chế độ chỉ đọc.",
+      "daTatChiDoc": "Đã tắt chế độ chỉ đọc.",
+      "tvDaLuuLop": "Đã lưu lớp chủ nhiệm.",
+      "daXepThu": "Đã xếp thử: {pt} phần trăm vào nguyện vọng 1, {chua} lượt chưa có chỗ.",
+      "daChonLanXep": "Đã chọn lần xếp này để công bố.",
+      "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn bạn.",
+      "daGuiKhieuNai": "Đã gửi đơn. Nhà trường sẽ trả lời em trong ứng dụng.",
+      "daXuLyKhieuNai": "Đã cập nhật đơn.",
+      "daNhanLoiMoi": "Em đã nhận chỗ. Câu lạc bộ mới đã có trong kết quả của em.",
+      "daTuChoiLoiMoi": "Em đã từ chối lời mời. Chỗ được mời cho bạn kế tiếp.",
+      "daTraCho": "Em đã trả chỗ. Chỗ được mời cho bạn kế tiếp.",
+      "daMoiTiepTheo": "Đã gửi {n} lời mời.",
+      "daLuuDiemDanh": "Đã lưu điểm danh của {n} em.",
+      "daTraChoDoVang": "Đã trả chỗ. Em được báo và chỗ được mời cho em kế tiếp.",
+      "daLuuLich": "Đã lưu lịch sinh hoạt.",
+      "daTaoMaPhuHuynh": "Đã tạo mã cho phụ huynh.",
+      "daHuyMaPhuHuynh": "Đã huỷ mã.",
+      "daGoLienKet": "Đã gỡ liên kết phụ huynh.",
+      "daLienKetCon": "Đã liên kết với con. Kết quả của con hiện ở dưới đây.",
+      "daGuiDonTruong": "Đã gửi đơn. ClubMatch sẽ xem và báo cho bạn.",
+      "daRutDonTruong": "Đã rút đơn.",
+      "daDuyetTruong": "Đã duyệt. Trường có đường dẫn {slug}.",
+      "daTuChoiTruong": "Đã từ chối đơn.",
       "nhay": {
         "label": "Trên trang này",
         "gd": "Giai đoạn",
@@ -682,7 +732,8 @@
       "khoa": "Loại đã khóa vì đã mở đăng ký. Chỉ sửa được mô tả.",
       "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
       "canDuyet": "Câu lạc bộ này cần ban quản lý duyệt trước khi mở đăng ký.",
-      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này."
+      "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
+      "lopChuNhiemLink": "Lớp chủ nhiệm"
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền làm việc đó.",
@@ -775,7 +826,70 @@
       "clb_khong_ton_tai": "Không có câu lạc bộ với tên này trong học kỳ.",
       "clb_khong_co_thu_thach": "Câu lạc bộ này chưa có thử thách.",
       "khong_liet_ke_clb": "Học sinh không có câu lạc bộ này trong danh sách nguyện vọng.",
-      "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước."
+      "trung_dong": "Học sinh và câu lạc bộ này đã xuất hiện ở dòng trước.",
+      "chua_ky_thoa_thuan_du_lieu": "Trường chưa ký thỏa thuận xử lý dữ liệu với ClubMatch. Quản trị trường ký ở trang Thỏa thuận dữ liệu.",
+      "chua_xac_nhan_uy_quyen": "Hãy xác nhận mình được trường ủy quyền ký.",
+      "email_sai": "Email không hợp lệ.",
+      "ten_qua_dai": "Họ tên dài quá 200 ký tự.",
+      "lop_sai": "Tên lớp dài quá 64 ký tự.",
+      "trung_email_trong_tep": "Email này đã có ở một dòng trước.",
+      "trung_ma_trong_tep": "Mã học sinh {ma} đã có ở một dòng trước.",
+      "ma_da_dung": "Mã học sinh {ma} đang thuộc một học sinh khác của trường.",
+      "dong_sai": "Dòng này không đọc được.",
+      "tep_trong": "Tệp không có dòng dữ liệu nào.",
+      "thieu_cot_email": "Không thấy cột email. Hàng đầu của tệp cần có tiêu đề, ví dụ: email, ho_ten, lop, ma_hoc_sinh.",
+      "danh_sach_qua_dai": "Mỗi lần nhập tối đa {toi_da} dòng. Hãy chia tệp nhỏ hơn.",
+      "danh_sach_trong": "Danh sách trống.",
+      "danh_sach_co_loi": "Có {n} lỗi trong danh sách. Chưa ghi gì; sửa rồi xem trước lại.",
+      "ma_moi_sai": "Mã mời không đúng. Mã gồm 10 chữ và số.",
+      "ma_moi_het_han": "Mã mời này đã hết hạn. Hãy xin trường mã mới.",
+      "ma_moi_het_luot": "Mã mời này đã dùng hết lượt. Hãy xin trường mã mới.",
+      "so_luot_sai": "Số lượt dùng phải từ 1 đến 100000.",
+      "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được.",
+      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Thử lại sau.",
+      "chua_gan_lop": "Trường chưa gán lớp chủ nhiệm cho thầy cô. Nhờ quản trị trường gán ở trang Thành viên.",
+      "khong_phai_chu_nhiem": "Người này chưa là giáo viên chủ nhiệm đang hoạt động của trường.",
+      "lop_chu_nhiem_sai": "Tối đa 20 lớp, mỗi tên lớp tối đa 64 ký tự.",
+      "sai_giai_doan_xep": "Không xếp được ở giai đoạn này. Chỉ xếp sau khi đóng cổng đăng ký và trước khi công bố.",
+      "hat_giong_da_khoa": "Số bốc thăm của học kỳ đã khoá và không đổi được.",
+      "qua_nhieu_lan_xep": "Đã xếp {toi_da} lần trong một giờ qua. Đợi một lúc rồi thử lại.",
+      "khong_phai_lan_moi_nhat": "Chỉ chọn được lần xếp mới nhất. Muốn dùng lại lần cũ, hãy xếp lại: cùng dữ liệu sẽ ra cùng kết quả.",
+      "du_lieu_da_doi": "CLB, chỉ tiêu, học sinh, nguyện vọng hoặc điểm đã đổi sau lần xếp này. Hãy xếp lại rồi chọn lần mới.",
+      "khong_co_hoc_sinh": "Trường chưa có học sinh đang học nào để xếp.",
+      "dk_chot_seed_sai": "Số bốc thăm không hợp lệ.",
+      "phan_hoi_da_dong": "Đã hết thời gian trả lời phản hồi cho học kỳ này.",
+      "ngoai_han_khieu_nai": "Không trong thời gian báo sai dữ liệu (3 ngày đầu giai đoạn phúc khảo).",
+      "qua_nhieu_khieu_nai": "Mỗi học sinh gửi tối đa {toi_da} đơn cho một học kỳ.",
+      "khieu_nai_da_luu_tru": "Học kỳ đã lưu trữ, không đổi được đơn nữa.",
+      "chua_cong_bo": "Kết quả của học kỳ này chưa được công bố.",
+      "chua_chon_lan_xep": "Chưa chọn lần xếp nào cho học kỳ này.",
+      "loi_moi_da_dong": "Lời mời này đã đóng (đã trả lời hoặc đã hết hạn).",
+      "sai_giai_doan_cho": "Chỉ đổi chỗ được sau khi công bố và trước khi lưu trữ.",
+      "khong_co_cho_de_tra": "Em không có chỗ nào ở buổi này để trả.",
+      "ngay_diem_danh_sai": "Ngày không hợp lệ: không ở tương lai và không quá 120 ngày trước.",
+      "khong_con_trong_clb": "Em này không còn ở câu lạc bộ.",
+      "chua_du_vang": "Em này mới vắng không phép {vang} trong 3 buổi gần nhất, chưa đủ để trả chỗ.",
+      "ngay_lich_sai": "Ngày kết thúc phải sau ngày bắt đầu và cách nhau không quá một năm.",
+      "gio_sai": "Giờ chưa đúng: cần cả giờ bắt đầu và kết thúc, dạng giờ:phút, kết thúc sau bắt đầu.",
+      "chua_co_lich": "Nhà trường chưa đặt lịch sinh hoạt cho học kỳ này.",
+      "ma_ph_sai": "Mã phụ huynh không đúng. Mã có 8 ký tự, con tạo trong mục Phụ huynh.",
+      "ma_ph_da_dung": "Mã này đã được dùng hoặc đã bị huỷ. Nhờ con tạo mã mới.",
+      "ma_ph_het_han": "Mã này đã hết hạn 7 ngày. Nhờ con tạo mã mới.",
+      "qua_nhieu_ma": "Em đang có {toi_da} mã chưa dùng. Huỷ bớt một mã rồi tạo mã mới.",
+      "can_dong_y": "Cần đánh dấu ô đồng ý trước khi liên kết.",
+      "khong_tu_lien_ket": "Không thể dùng mã của chính mình.",
+      "slug_sai": "Đường dẫn chỉ gồm chữ thường không dấu, số và gạch nối, từ 2 đến 63 ký tự, và không trùng tên trang của ứng dụng.",
+      "slug_da_dung": "Đường dẫn {slug} đã có trường dùng. Chọn đường dẫn khác.",
+      "da_co_don_cho": "Bạn đang có một đơn chờ duyệt. Rút đơn đó nếu muốn gửi lại.",
+      "qua_nhieu_don": "Bạn đã gửi {toi_da} đơn trong 30 ngày. Hãy liên hệ ClubMatch nếu cần thêm.",
+      "don_da_xu_ly": "Đơn này đã được xử lý.",
+      "can_ly_do": "Cần ghi lý do từ chối (tối đa 500 ký tự).",
+      "qua_nhieu_lan_thu": "Bạn đã nhập sai quá nhiều lần. Đợi khoảng một giờ rồi thử lại, hoặc xin mã mới.",
+      "ma_ph_khong_hop_le": "Mã không dùng được: sai, đã dùng, đã huỷ hoặc đã hết hạn. Nhờ con tạo mã mới.",
+      "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
+      "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
+      "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -791,6 +905,172 @@
       "tiLe": "Tỉ lệ nộp",
       "nhacNut": "Nhắc các em chưa nộp",
       "nhacGhiChu": "Gửi thông báo trong ứng dụng, mỗi em tối đa một lần mỗi 24 giờ."
+    },
+    "phanBo": {
+      "tieuDe": "Xếp câu lạc bộ",
+      "moNut": "Mở trang xếp",
+      "moTa": "Xếp thử bao nhiêu lần cũng được, so sánh các lần, rồi chọn một lần để công bố. Động cơ giống hệt nút \"Chốt và xếp\" của kiosk (Gale–Shapley có ưu tiên).",
+      "chuaDenLuc": "Chỉ xếp được sau khi đóng cổng đăng ký và trước khi công bố kết quả.",
+      "daCongBo": "Kết quả đã công bố. Lần xếp đã chọn không đổi được nữa.",
+      "hatGiong": "Số bốc thăm của học kỳ: {seed}. Máy chủ tạo một lần và khoá lại, nên xếp lại trên cùng dữ liệu luôn ra cùng kết quả.",
+      "hatGiongChua": "Số bốc thăm sẽ được máy chủ tạo và khoá ở lần xếp đầu tiên.",
+      "xepNut": "Xếp thử",
+      "xepGhiChu": "Mất khoảng vài giây đến một phút. Lần xếp thử chưa công bố cho học sinh.",
+      "lanXep": "Các lần xếp",
+      "chuaCo": "Chưa có lần xếp nào.",
+      "cotLuc": "Lúc xếp",
+      "cotNv1": "Vào nguyện vọng 1",
+      "cotNv23": "Nguyện vọng 2–3",
+      "cotTuDo": "Xếp vào CLB Tự do thay thế",
+      "cotChuaXep": "Chưa có chỗ",
+      "cotDoi": "Đổi chỗ so với lần trước",
+      "cotTrangThai": "Trạng thái",
+      "daChon": "Đã chọn",
+      "moiNhat": "Mới nhất",
+      "chonNut": "Chọn lần này để công bố",
+      "chonGhiChu": "Chỉ chọn được lần xếp mới nhất (trên dữ liệu hiện tại). Sau đó chuyển học kỳ sang \"Đã công bố\" để học sinh xem.",
+      "duLieuDoi": "Dữ liệu đăng ký đã đổi so với lần trước.",
+      "theoClb": "Lần mới nhất theo câu lạc bộ",
+      "cotBuoi": "Buổi",
+      "cotClb": "Câu lạc bộ",
+      "cotCho": "Số chỗ",
+      "cotDaXep": "Đã xếp",
+      "khongGioiHan": "Không giới hạn",
+      "phanTram": "{n} ({pt} phần trăm)",
+      "soDong": "{n} lượt học sinh x buổi",
+      "moDanhSach": "Danh sách CLB và lớp (in, PDF, Excel)"
+    },
+    "khieuNai": {
+      "tieuDe": "Báo sai dữ liệu",
+      "lede": "Mọi đơn báo sai dữ liệu của học sinh ở một chỗ. Đơn chưa xử lý ở trên cùng.",
+      "dangMo": "Học sinh còn gửi được đến {het}.",
+      "chuaMo": "Học sinh gửi được khi học kỳ chuyển sang giai đoạn phúc khảo, trong 3 ngày.",
+      "daDong": "Hết thời gian gửi đơn. Bạn vẫn trả lời được các đơn còn mở.",
+      "conMo": "{n} đơn chưa xong trên tổng {tong} đơn.",
+      "trong": "Chưa có đơn nào.",
+      "khongTen": "Học sinh chưa ghi tên",
+      "loai": {
+        "diem_sai": "Điểm thử thách bị ghi sai",
+        "huy_chuong_sai": "Huy chương hoặc thành tích bị ghi sai",
+        "phieu_sai": "Phiếu nguyện vọng bị ghi sai",
+        "khac": "Lỗi dữ liệu khác"
+      },
+      "trangThai": {
+        "cho": "Đang chờ",
+        "dang_xem": "Đang xem",
+        "chap_nhan": "Đã chấp nhận",
+        "tu_choi": "Không chấp nhận"
+      },
+      "traLoiDaGui": "Đã trả lời:",
+      "traLoiNhan": "Trả lời học sinh",
+      "traLoiGoiY": "Cần khi chấp nhận hoặc không chấp nhận, từ 5 ký tự. Học sinh nhận được thông báo.",
+      "nut": {
+        "chap_nhan": "Chấp nhận",
+        "tu_choi": "Không chấp nhận",
+        "dang_xem": "Đánh dấu đang xem"
+      },
+      "ghiChu": "Chấp nhận không tự đổi kết quả xếp. Hãy sửa dữ liệu (điểm, huy chương, phiếu) rồi báo học sinh nếu chỗ thay đổi.",
+      "veTrang": "Về trang phân bổ",
+      "lienKetMoTa": "Học sinh báo lỗi điểm, huy chương hoặc phiếu trong 3 ngày đầu giai đoạn phúc khảo.",
+      "moTrang": "Mở danh sách đơn"
+    },
+    "cho": {
+      "tieuDe": "Danh sách chờ",
+      "lede": "Khi có chỗ trống, hệ thống tự mời em kế tiếp trong danh sách chờ; em có {gio} giờ để nhận hoặc từ chối.",
+      "lienKetMoTa": "Xem chỗ trống, lời mời đang chờ và số em còn trong danh sách chờ của từng câu lạc bộ.",
+      "moTrang": "Mở danh sách chờ",
+      "ngoaiGiaiDoan": "Lời mời chỉ chạy khi học kỳ đã công bố và chưa lưu trữ.",
+      "trong": "Học kỳ này không có câu lạc bộ giới hạn chỗ.",
+      "moiTiep": "Mời ngay ({n} chỗ)",
+      "hetNguoiCho": "Không còn ai chờ",
+      "du": "Đủ chỗ",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "cot": {
+        "clb": "Câu lạc bộ",
+        "sucChua": "Sức chứa",
+        "dangGiu": "Đang giữ chỗ",
+        "moiMo": "Đang chờ trả lời",
+        "daNhan": "Đã nhận lời mời",
+        "conCho": "Còn trong danh sách chờ",
+        "thaoTac": "Thao tác"
+      }
+    },
+    "diemDanh": {
+      "tieuDe": "Điểm danh",
+      "lienKetMoTa": "Giáo viên câu lạc bộ điểm danh từng buổi; em vắng không phép 2 trong 3 buổi gần nhất có thể được trả chỗ cho danh sách chờ.",
+      "moTrang": "Mở điểm danh"
+    },
+    "congBang": {
+      "tieuDe": "Bảng công bằng",
+      "lede": "Bao nhiêu em vào nguyện vọng 1, bao nhiêu kết quả có bốc thăm chạm tới, chia theo hạng nguyện vọng, theo buổi và theo lớp.",
+      "veXep": "Về xếp câu lạc bộ",
+      "lienKetMoTa": "Xem lần xếp đã chọn công bằng tới đâu: tỉ lệ nguyện vọng 1, số kết quả do bốc thăm quyết định, chia theo lớp.",
+      "moTrang": "Mở bảng công bằng",
+      "chuaChon": "Chưa chọn lần xếp nào. Chọn một lần xếp thử bên dưới để xem số mô phỏng.",
+      "soThat": "Số thật của lần xếp đã chọn lúc {luc}.",
+      "moPhong": "Số mô phỏng: lần xếp thử lúc {luc}, chưa được chọn làm kết quả chính thức.",
+      "tongQuan": "Tổng quan",
+      "donVi": "Đếm theo lượt: {n} lượt là {em} em nhân số buổi mỗi em được xếp.",
+      "phanTram": "{n} ({pt} phần trăm)",
+      "tong": {
+        "nv1": "Vào nguyện vọng 1: {v}",
+        "nvSau": "Vào nguyện vọng 2 trở xuống: {v}",
+        "tuDo": "Về câu lạc bộ tự do: {v}",
+        "chuaCo": "Chưa có chỗ: {n}",
+        "bocTham": "Có bốc thăm chạm tới: {v}",
+        "nhoBocTham": "Vào câu lạc bộ nhờ bốc thăm: {v}"
+      },
+      "giaiThichBocTham": "Bốc thăm chỉ dùng khi hai em bằng điểm và bằng thứ tự ưu tiên. Số bốc thăm khóa từ trước khi xếp, nên chạy lại vẫn ra cùng kết quả.",
+      "theoHang": "Theo hạng nguyện vọng",
+      "theoBuoi": "Theo buổi",
+      "theoLop": "Theo lớp",
+      "lopNho": "Lớp dưới {n} lượt chỉ hiện tổng số để không lộ kết quả của từng em.",
+      "an": "Lớp nhỏ, chỉ hiện tổng số.",
+      "khongLop": "Chưa ghi lớp",
+      "nguyenVong": "Nguyện vọng {n}",
+      "chonLan": "Các lần xếp",
+      "daChon": "Đã chọn",
+      "lanThu": "Lần xếp thử",
+      "cot": {
+        "hang": "Hạng nguyện vọng",
+        "n": "Số lượt",
+        "nv1": "Nguyện vọng 1",
+        "nvSau": "Nguyện vọng 2 trở xuống",
+        "tuDo": "Câu lạc bộ tự do",
+        "chuaCo": "Chưa có chỗ",
+        "bocTham": "Có bốc thăm",
+        "buoi": "Buổi",
+        "lop": "Lớp"
+      }
+    },
+    "lich": {
+      "tieuDe": "Lịch sinh hoạt câu lạc bộ",
+      "lede": "Đặt khoảng ngày câu lạc bộ sinh hoạt và mỗi buổi vào thứ mấy, mấy giờ. Sau khi công bố, học sinh và giáo viên tải lịch về điện thoại.",
+      "lienKetMoTa": "Đặt ngày, thứ và giờ sinh hoạt để học sinh và giáo viên tải lịch (.ics) về Google Calendar, Apple Calendar hoặc Outlook.",
+      "moTrang": "Đặt lịch sinh hoạt",
+      "veXep": "Về xếp câu lạc bộ",
+      "chuaCoBuoi": "Học kỳ chưa có buổi nào.",
+      "tu": "Ngày bắt đầu sinh hoạt",
+      "den": "Ngày kết thúc sinh hoạt",
+      "bang": "Thứ và giờ của từng buổi",
+      "cot": {
+        "buoi": "Buổi",
+        "thu": "Thứ",
+        "batDau": "Bắt đầu",
+        "ketThuc": "Kết thúc"
+      },
+      "khongLich": "Không đưa lên lịch",
+      "thu": {
+        "1": "Thứ Hai",
+        "2": "Thứ Ba",
+        "3": "Thứ Tư",
+        "4": "Thứ Năm",
+        "5": "Thứ Sáu",
+        "6": "Thứ Bảy",
+        "7": "Chủ nhật"
+      },
+      "goiY": "Để trống giờ thì lịch là sự kiện cả ngày. Khoảng ngày tối đa một năm.",
+      "luu": "Lưu lịch"
     }
   },
   "auth": {
@@ -810,7 +1090,10 @@
     "noSchool": "Đã đăng nhập bằng {email}. Tài khoản này chưa thuộc trường nào. Hãy nhập mã mời của trường khi có.",
     "signOutTitle": "Đăng xuất",
     "signOutLede": "Kết thúc phiên đăng nhập trên thiết bị này.",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "nhapMaMoi": "Nhập mã mời",
+    "laPhuHuynh": "Tôi là phụ huynh",
+    "dangKyTruong": "Đăng ký trường mới"
   },
   "errors": {
     "auth": {
@@ -1254,6 +1537,559 @@
       "tep_khong_hop_le": "Yêu cầu chưa hợp lệ.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
       "loi_chung": "Có lỗi không mong muốn. Thử lại."
+    }
+  },
+  "dongY": {
+    "title": "Trước khi bắt đầu",
+    "lede": "ClubMatch cần em đồng ý với điều khoản sử dụng và chính sách quyền riêng tư. Chỉ hỏi một lần, và hỏi lại khi văn bản thay đổi.",
+    "diem": [
+      "ClubMatch dùng dữ liệu của em chỉ để xếp câu lạc bộ cho trường em.",
+      "Dữ liệu gồm họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách và kết quả xếp chỗ.",
+      "Chỉ em, phụ huynh đã liên kết, giáo viên phụ trách và quản trị trường em xem được phần liên quan.",
+      "Em, phụ huynh hoặc nhà trường có thể yêu cầu xoá dữ liệu."
+    ],
+    "docDayDu": "Đọc đầy đủ <terms>Điều khoản sử dụng</terms> và <privacy>Chính sách quyền riêng tư</privacy>.",
+    "tick": "Tôi đã đọc và đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư.",
+    "nut": "Đồng ý và tiếp tục",
+    "phienBan": "Phiên bản văn bản: {v}",
+    "loi": {
+      "chua_tick": "Hãy đánh dấu ô đồng ý trước khi tiếp tục.",
+      "khong_luu_duoc": "Chưa lưu được lựa chọn. Hãy thử lại."
+    }
+  },
+  "thoaThuan": {
+    "title": "Thỏa thuận xử lý dữ liệu",
+    "lede": "Nhà trường là chủ dữ liệu của học sinh. ClubMatch chỉ xử lý dữ liệu theo thỏa thuận này. Trường cần ký trước khi mở cổng đăng ký.",
+    "quayLai": "Quay lại trang quản trị",
+    "daKy": "Trường đã ký ngày {ngay} (phiên bản {v}).",
+    "chuaKy": "Trường chưa ký. Chưa thể mở cổng đăng ký cho học sinh.",
+    "noiDung": "Nội dung (phiên bản {v})",
+    "dieu": [
+      {
+        "title": "Vai trò",
+        "body": "Nhà trường quyết định mục đích xử lý và là bên kiểm soát dữ liệu. ClubMatch xử lý dữ liệu thay cho nhà trường."
+      },
+      {
+        "title": "Mục đích",
+        "body": "Chỉ để tổ chức đăng ký, thử thách tuyển chọn, xếp câu lạc bộ, công bố kết quả và xử lý khiếu nại của trường."
+      },
+      {
+        "title": "Dữ liệu",
+        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ và số bốc thăm. Không thu số điện thoại và không thu ngày sinh đầy đủ."
+      },
+      {
+        "title": "Học sinh chưa thành niên",
+        "body": "Nhà trường bảo đảm đã có sự đồng ý cần thiết, kể cả của phụ huynh, trước khi đưa dữ liệu học sinh vào ClubMatch."
+      },
+      {
+        "title": "Nơi lưu",
+        "body": "Máy chủ tại Singapore. Nhà trường đồng ý việc lưu dữ liệu ngoài Việt Nam khi ký thỏa thuận này."
+      },
+      {
+        "title": "Người xem được",
+        "body": "Học sinh xem phần của mình, phụ huynh đã liên kết xem phần của con, giáo viên xem câu lạc bộ mình phụ trách, quản trị trường xem dữ liệu của trường."
+      },
+      {
+        "title": "Xoá và sao lưu",
+        "body": "Nhà trường, học sinh hoặc phụ huynh có thể yêu cầu xoá. Bản sao lưu được mã hoá và giữ tối đa 90 ngày. Nhật ký các lần xếp chỗ được giữ ở dạng không nêu danh."
+      },
+      {
+        "title": "Ghi nhận",
+        "body": "Mỗi lần ký được ghi lại kèm tên, chức vụ người ký, thời điểm và phiên bản văn bản."
+      }
+    ],
+    "xemThem": "Xem thêm <privacy>Chính sách quyền riêng tư</privacy>.",
+    "kyTitle": "Ký thay mặt trường",
+    "ten": "Họ tên người ký",
+    "chucVu": "Chức vụ",
+    "uyQuyen": "Tôi được nhà trường ủy quyền ký thỏa thuận này và đồng ý với nội dung trên thay mặt nhà trường.",
+    "nut": "Ký thỏa thuận"
+  },
+  "thamGia": {
+    "title": "Tham gia trường",
+    "lede": "Nhập mã mời mà trường gửi, hoặc quét mã QR. Trường duyệt xong là em vào được.",
+    "ma": "Mã mời",
+    "maHint": "10 chữ và số, không phân biệt hoa thường.",
+    "nut": "Tham gia",
+    "nutDangNhap": "Đăng nhập để tham gia",
+    "choDuyet": "Đã gửi yêu cầu. Trường sẽ duyệt, sau đó đăng nhập lại là vào được."
+  },
+  "thanhVien": {
+    "title": "Thành viên",
+    "lede": "Đưa học sinh và giáo viên vào trường: nhập danh sách, phát mã mời, duyệt người đang chờ.",
+    "quayLai": "Quay lại trang quản trị",
+    "vai": {
+      "student": "Học sinh",
+      "club_staff": "Giáo viên câu lạc bộ",
+      "homeroom": "Giáo viên chủ nhiệm",
+      "parent": "Phụ huynh",
+      "school_admin": "Quản trị trường"
+    },
+    "choTitle": "Đang chờ duyệt ({n})",
+    "choRong": "Không có ai đang chờ.",
+    "duyet": "Duyệt",
+    "tuChoi": "Từ chối",
+    "dsTitle": "Danh sách học sinh",
+    "dsDem": "Đã nhập {tong} học sinh, {vao} em đã đăng nhập và vào trường.",
+    "dsChuaCo": "Chưa nhập danh sách.",
+    "dsMoTa": "Học sinh có tên trong danh sách đăng nhập bằng đúng email đó thì vào thẳng, đúng lớp và mã, không cần mã mời hay duyệt.",
+    "dsNhapNut": "Nhập từ tệp CSV",
+    "maTitle": "Mã mời",
+    "maMoTa": "Gửi mã hoặc mã QR cho người cần vào trường. Người không có trong danh sách và không dùng email của trường sẽ chờ duyệt.",
+    "maVai": "Dành cho",
+    "maLuot": "Số lượt dùng",
+    "maNgay": "Hiệu lực (ngày)",
+    "maNgayHint": "0 = không hết hạn.",
+    "maTao": "Tạo mã",
+    "maRong": "Chưa có mã mời nào.",
+    "maDaDung": "đã dùng {dung}/{toiDa}",
+    "maHetHan": "hết hạn {ngay}",
+    "maHetHieuLuc": "hết hiệu lực",
+    "maXoa": "Xoá mã",
+    "tmTitle": "Tên miền email của trường",
+    "tmMoTa": "Ai dùng mã mời bằng email thuộc tên miền này (đã xác minh) thì vào thẳng, không cần duyệt. Không áp dụng cho phụ huynh. Để trống để tắt.",
+    "tmNhan": "Tên miền",
+    "tmChiPa": "Tên miền email chỉ quản trị nền tảng đặt hoặc đổi. Muốn thay đổi, hãy nhờ quản trị nền tảng của ClubMatch.",
+    "tmChuaDat": "Chưa đặt",
+    "nhap": {
+      "title": "Nhập danh sách học sinh",
+      "lede": "Tệp CSV, hàng đầu là tiêu đề. Cần cột email; nên có họ tên, lớp và mã học sinh. Xem trước, sửa lỗi, rồi mới ghi.",
+      "chonTep": "Chọn tệp CSV",
+      "dan": "Hoặc dán nội dung",
+      "danHint": "Từ Excel: Lưu thành CSV UTF-8. Dấu phẩy, chấm phẩy hoặc tab đều được.",
+      "doc": "Đọc",
+      "xemTruoc": "Xem trước",
+      "nhap": "Ghi {n} học sinh",
+      "dangXuLy": "Đang kiểm tra…",
+      "cot": "Cột nhận được",
+      "dong": "Dòng",
+      "email": "Email",
+      "ten": "Họ tên",
+      "lop": "Lớp",
+      "ma": "Mã học sinh",
+      "loi": "Lỗi",
+      "tomTat": "Không có lỗi: sẽ thêm {them} và cập nhật {sua} học sinh.",
+      "khongLoi": "Không có lỗi.",
+      "daNhap": "Đã ghi: thêm {them}, cập nhật {sua} học sinh.",
+      "conLoi": "{n} dòng có lỗi. Chưa ghi gì.",
+      "chiHien": "Bảng chỉ hiện {n} trên {tong} dòng; lỗi ở các dòng sau liệt kê bên dưới."
+    },
+    "cnTitle": "Giáo viên chủ nhiệm",
+    "cnMoTa": "Gán lớp cho từng thầy cô để họ xem lớp mình đã đăng ký chưa và in danh sách em chưa nộp. Tên lớp phải trùng với cột lớp trong danh sách học sinh.",
+    "cnRong": "Chưa có giáo viên chủ nhiệm. Tạo mã mời cho vai Giáo viên chủ nhiệm ở trên.",
+    "cnLop": "Lớp (cách nhau bằng dấu phẩy)"
+  },
+  "chiDoc": {
+    "title": "Chế độ chỉ đọc",
+    "moTa": "Dùng khi bảo trì hoặc khôi phục dữ liệu. Mọi người vẫn xem được, nhưng không ai lưu, nộp hay sửa được cho tới khi tắt. Việc của máy chủ (sao lưu, chạy cập nhật) vẫn chạy.",
+    "dangBat": "Đang bật.",
+    "dangBatTu": "Đang bật từ {luc}.",
+    "bat": "Bật chế độ chỉ đọc",
+    "tat": "Tắt, mở lại cho mọi người",
+    "lyDoNhan": "Lý do hiện cho mọi người (không bắt buộc)",
+    "lyDoGoiY": "Ví dụ: Bảo trì đến 22:00",
+    "bangTitle": "Hệ thống đang bảo trì.",
+    "bangMoTa": "Em vẫn xem được, nhưng tạm thời chưa lưu hay nộp được.",
+    "lyDo": "Ghi chú: {lyDo}"
+  },
+  "chuNhiem": {
+    "title": "Lớp chủ nhiệm",
+    "lede": "Lớp của thầy cô đã đăng ký câu lạc bộ tới đâu, và những em nào cần nhắc.",
+    "quayLai": "Quay lại trang giáo viên",
+    "chuaCoHocKy": "Trường chưa có học kỳ nào.",
+    "hocKy": "Học kỳ",
+    "xem": "Xem",
+    "dongLuc": "đóng lúc {luc}",
+    "lopTrong": "Lớp chưa có học sinh nào trong trường.",
+    "chuaXepLop": "Chưa xếp lớp",
+    "daNopTren": "{a}/{b} đã nộp",
+    "dangLam": "{n} em đang làm dở",
+    "chuaNopTitle": "Chưa nộp ({n})",
+    "tatCaTitle": "Tất cả học sinh",
+    "hienTatCa": "Hiện tất cả",
+    "chiChuaNop": "Chỉ em chưa nộp",
+    "in": "In danh sách",
+    "daNopHet": "Cả lớp đã nộp.",
+    "cotLop": "Lớp",
+    "cotTen": "Họ tên",
+    "cotMa": "Mã",
+    "cotTrangThai": "Trạng thái",
+    "trangThai": {
+      "chua": "Chưa mở",
+      "nhap": "Đang làm dở",
+      "da_nop": "Đã nộp"
+    },
+    "danhSachClb": "Xem danh sách câu lạc bộ của lớp"
+  },
+  "thongBao": {
+    "tieuDe": "Thông báo",
+    "chuongKhong": "Thông báo, không có thông báo mới",
+    "chuongCo": "Thông báo, {so} chưa đọc",
+    "chuaDoc": "Bạn có {so} thông báo chưa đọc.",
+    "daDocHet": "Bạn đã đọc hết thông báo.",
+    "docHet": "Đánh dấu đã đọc hết",
+    "danhDau": "Đánh dấu đã đọc",
+    "moDangKy": "Mở trang đăng ký",
+    "rong": "Chưa có thông báo nào. Khi bạn nộp phiếu hoặc sắp đến hạn đóng cổng, thông báo sẽ hiện ở đây.",
+    "moi": "Mới:",
+    "hocKyNay": "học kỳ này",
+    "loai": {
+      "bien_nhan_nop": "Đã nhận phiếu đăng ký câu lạc bộ cho {hocKy} (lần lưu {lan}). Bạn vẫn sửa được đến khi cổng đóng.",
+      "nhac_han_48h": "Còn dưới 2 ngày để nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "nhac_han_6h": "Còn dưới 6 giờ để nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "nhac_dang_ky": "Nhà trường nhắc bạn nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "ket_qua_cong_bo": "Kết quả câu lạc bộ cho {hocKy} đã được công bố.",
+      "khac": "Bạn có một thông báo mới.",
+      "khieu_nai_moi": "Có đơn báo sai dữ liệu mới cho {hocKy}.",
+      "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}.",
+      "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in.",
+      "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ.",
+      "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
+      "loi_moi_huy": "Lời mời vào câu lạc bộ đã bị huỷ vì câu lạc bộ không còn chỗ ({hocKy}).",
+      "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy}).",
+      "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay.",
+      "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
+      "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
+      "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
+    },
+    "xemKetQua": "Xem kết quả",
+    "xemKhieuNai": "Xem đơn",
+    "xemDanhSach": "Xem danh sách",
+    "xemPhuHuynh": "Xem phụ huynh đã liên kết",
+    "xemDonTruong": "Xem đơn",
+    "xemDonCuaToi": "Xem đơn của tôi",
+    "vaoTruong": "Vào trang quản trị trường"
+  },
+  "ketQua": {
+    "tieuDe": "Kết quả câu lạc bộ",
+    "lede": "Mỗi buổi bạn có một câu lạc bộ. Bên dưới là câu lạc bộ của bạn, lý do, và vì sao các lựa chọn khác chưa vào được.",
+    "chuaCo": "Nhà trường chưa công bố kết quả câu lạc bộ.",
+    "veCong": "Về trang câu lạc bộ",
+    "clbKhongRo": "Câu lạc bộ (không còn trong danh sách)",
+    "nguyenVong": "Nguyện vọng {nv}",
+    "chuaCoCho": "Chưa có chỗ ở buổi này",
+    "chuaCoChoGiaiThich": "Nhà trường sẽ liên hệ để xếp bạn vào một câu lạc bộ còn chỗ.",
+    "cacLuaChonKhac": "Các lựa chọn khác của bạn",
+    "chip": {
+      "vao": "Đã vào",
+      "tuDo": "CLB Tự do",
+      "cho": "Danh sách chờ thứ {vt}",
+      "chuaVao": "Chưa vào",
+      "khongMo": "Không mở kỳ này"
+    },
+    "bocTham": {
+      "tieuDe": "Số bốc thăm của bạn",
+      "so": "Số bốc thăm: {so}",
+      "khong": "Kỳ này không cần dùng số bốc thăm của bạn.",
+      "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi bạn bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được."
+    },
+    "dai": {
+      "coKetQua": "Kết quả câu lạc bộ đã được công bố.",
+      "xem": "Xem kết quả"
+    },
+    "lyDo": {
+      "vao": "Học sinh được xếp vào {clb} – nguyện vọng {nv}.",
+      "vaoKhongHang": "Học sinh được xếp vào {clb}.",
+      "diem": "{clb} đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn {chuan}, điểm của học sinh {diem}).",
+      "diemKhongSo": "{clb} đủ chỗ với học sinh có điểm thử thách cao hơn.",
+      "huyChuong": "Học sinh đặt huy chương cao hơn ở {clb} được xét trước.",
+      "huyChuongBangDiem": "Học sinh bằng điểm với học sinh khác; học sinh có huy chương cao hơn ở {clb} được xét trước.",
+      "giuCho": "{clb} dành chỗ cho học sinh đã được giữ chỗ nên học sinh chưa vào được.",
+      "bocTham": "Học sinh bằng {n} học sinh khác ở mọi tiêu chí, tranh {k} chỗ cuối; số bốc thăm chưa trúng.",
+      "bocThamCho": "Học sinh bằng {n} học sinh khác ở mọi tiêu chí, tranh {k} chỗ cuối; số bốc thăm chưa trúng. Đứng thứ {vt} danh sách chờ.",
+      "chuaDat": "Học sinh chưa đạt mốc {moc} điểm của {clb}.",
+      "chuaLam": "Học sinh chưa làm bài thử thách của {clb} nên chưa được xét ở CLB này.",
+      "dongClb": "{clb} không đủ thành viên tối thiểu nên tạm không mở kỳ này.",
+      "khongDangKy": "Chưa đăng ký CLB nào ở buổi này nên được xếp vào {clb} (CLB Tự do).",
+      "hetNguyenVong": "Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào {clb} (CLB Tự do).",
+      "khac": "Nhà trường có thể giải thích thêm về kết quả này."
+    },
+    "phanHoi": {
+      "tieuDe": "Ba câu hỏi nhanh",
+      "moTa": "Không bắt buộc, mỗi câu một chạm. Câu trả lời chỉ giúp nhà trường cải thiện cách xếp, không thay đổi kết quả của bạn.",
+      "camOn": "Cảm ơn bạn đã trả lời. Bạn vẫn đổi được câu trả lời bằng cách chạm nút khác.",
+      "cau": {
+        "hai_long": {
+          "hoi": "Bạn thấy kết quả của mình thế nào?",
+          "1": "Chưa hài lòng",
+          "2": "Tạm được",
+          "3": "Hài lòng"
+        },
+        "hieu": {
+          "hoi": "Bạn có hiểu vì sao có kết quả này không?",
+          "1": "Chưa hiểu",
+          "2": "Hiểu một phần",
+          "3": "Hiểu rõ"
+        },
+        "cong_bang": {
+          "hoi": "Bạn thấy cách xếp có công bằng không?",
+          "1": "Chưa công bằng",
+          "2": "Không chắc",
+          "3": "Công bằng"
+        }
+      },
+      "admin": {
+        "tieuDe": "Phản hồi của học sinh",
+        "moTa": "{tra} trên {co} học sinh có kết quả đã trả lời. Đây là câu trả lời thật, chỉ có số tổng.",
+        "itNguoi": "Cần ít nhất {toi} người trả lời mới hiện số chi tiết, để không đoán ra từng em.",
+        "dong": "{nhan}: {n} ({pt} phần trăm)"
+      }
+    },
+    "khieuNai": {
+      "tieuDe": "Báo sai dữ liệu",
+      "moTa": "Nếu điểm, huy chương hoặc phiếu nguyện vọng của em bị ghi sai, hãy báo ở đây. Nhà trường đọc mọi đơn ở một chỗ và trả lời em trong ứng dụng.",
+      "han": "Em còn gửi được đến {het}, tối đa {con} đơn nữa.",
+      "loaiNhan": "Lỗi gì?",
+      "loai": {
+        "diem_sai": "Điểm thử thách bị ghi sai",
+        "huy_chuong_sai": "Huy chương hoặc thành tích bị ghi sai",
+        "phieu_sai": "Phiếu nguyện vọng bị ghi sai",
+        "khac": "Lỗi dữ liệu khác"
+      },
+      "buoiNhan": "Buổi nào?",
+      "moiBuoi": "Không riêng buổi nào",
+      "noiDungNhan": "Em thấy sai ở đâu?",
+      "noiDungGoiY": "Viết rõ con số đúng nếu em biết, ví dụ điểm em nhớ là bao nhiêu. Từ 10 đến 1000 ký tự.",
+      "gui": "Gửi",
+      "hetLuot": "Em đã gửi đủ {toi_da} đơn cho học kỳ này.",
+      "chuaMo": "Nhà trường chưa mở thời gian báo sai dữ liệu. Khi mở, em có 3 ngày để gửi.",
+      "daDong": "Thời gian báo sai dữ liệu cho học kỳ này đã hết.",
+      "cuaEm": "Đơn em đã gửi",
+      "traLoi": "Nhà trường trả lời:",
+      "trangThai": {
+        "cho": "Đang chờ",
+        "dang_xem": "Đang xem",
+        "chap_nhan": "Đã chấp nhận",
+        "tu_choi": "Không chấp nhận"
+      },
+      "ghiChu": "Đơn được chấp nhận nghĩa là nhà trường sửa dữ liệu rồi báo lại em nếu chỗ của em thay đổi. Đơn này chỉ dành cho lỗi dữ liệu, không dùng để đổi câu lạc bộ."
+    },
+    "cho": {
+      "tieuDe": "Danh sách chờ và đổi chỗ",
+      "moTa": "Khi một câu lạc bộ em đang chờ có chỗ trống, em được mời và có 48 giờ để nhận hoặc từ chối. Em cũng có thể trả chỗ của mình để nhường cho bạn khác.",
+      "coCho": "Có chỗ cho em ở {clb} ({buoi})",
+      "han": "Trả lời trước {het}. Sau giờ đó lời mời hết hạn và chỗ được mời cho bạn kế tiếp.",
+      "roiChoCu": "Nếu nhận, em rời {clb} ở buổi này.",
+      "chuaCoChoCu": "Hiện em chưa có câu lạc bộ ở buổi này.",
+      "nhan": "Nhận chỗ",
+      "tuChoi": "Từ chối",
+      "khongCoLoiMoi": "Hiện em không có lời mời nào. Em sẽ nhận thông báo khi có chỗ trống.",
+      "traChoTieuDe": "Trả chỗ của em",
+      "traChoMoTa": "Trả chỗ thì em rời câu lạc bộ ở buổi đó và chỗ được mời cho bạn kế tiếp. Không lấy lại được.",
+      "traChoXacNhan": "Em chắc chắn trả chỗ ở {clb} ({buoi})",
+      "traCho": "Trả chỗ",
+      "lichSu": "Đã thay đổi",
+      "daTra": "Em đã trả chỗ ở {buoi}",
+      "daVao": "Em đã nhận chỗ ở {clb} ({buoi})",
+      "loiMoiVao": "Lời mời vào {clb} ({buoi})",
+      "hienTai": "Chỗ hiện tại của em ở buổi này: {clb}",
+      "hienTaiKhong": "Em đã trả chỗ ở buổi này.",
+      "trangThai": {
+        "cho": "Đang chờ trả lời",
+        "nhan": "Đã nhận",
+        "tu_choi": "Đã từ chối",
+        "het_han": "Đã hết hạn",
+        "huy": "Đã huỷ"
+      }
+    },
+    "diemDanh": {
+      "tieuDe": "Điểm danh của em",
+      "dem": "Có mặt {co_mat}, vắng không phép {vang}, vắng có phép {vang_phep}.",
+      "nhac": "Em đã vắng không phép {vang} trong {so} buổi gần nhất. Vắng {nguong} trong {so} buổi thì nhà trường có thể trả chỗ của em cho bạn khác."
+    },
+    "lich": {
+      "tieuDe": "Lịch sinh hoạt",
+      "moTa": "Tải lịch các buổi câu lạc bộ của em về điện thoại (Google Calendar, Apple Calendar, Outlook). Nếu em đổi chỗ, tải lại để lịch đúng.",
+      "tai": "Tải lịch (.ics)"
+    },
+    "phuHuynh": {
+      "tieuDe": "Phụ huynh",
+      "moTa": "Tạo mã để phụ huynh xem câu lạc bộ và số buổi có mặt của em. Phụ huynh chỉ xem, không sửa được gì.",
+      "nut": "Mở mục phụ huynh"
+    }
+  },
+  "danhSach": {
+    "tieuDe": "Danh sách câu lạc bộ",
+    "ledeAdmin": "Danh sách theo kết quả xếp đã chọn. In hoặc lưu PDF cho buổi đầu tiên, hoặc tải Excel.",
+    "ledeGiaoVien": "Danh sách học sinh của câu lạc bộ bạn phụ trách, hoặc câu lạc bộ của các em trong lớp bạn chủ nhiệm. In hoặc lưu PDF, hoặc tải Excel.",
+    "veXep": "Về trang xếp câu lạc bộ",
+    "veCong": "Về cổng giáo viên",
+    "hocKy": "Học kỳ",
+    "xem": "Xem",
+    "chonKieu": "Chọn kiểu danh sách",
+    "kieu": {
+      "clb": "Theo câu lạc bộ",
+      "lop": "Theo lớp"
+    },
+    "inPdf": "In hoặc lưu PDF",
+    "taiExcel": "Tải Excel",
+    "goiYIn": "Để lưu PDF, chọn \"Lưu dưới dạng PDF\" trong hộp in. Mỗi câu lạc bộ hoặc mỗi lớp in sang trang mới.",
+    "soEm": "{n} học sinh",
+    "clbTrong": "Chưa có học sinh nào trong câu lạc bộ này.",
+    "trong": "Không có danh sách nào trong phạm vi của bạn.",
+    "chuaCongBo": "Chưa có học kỳ nào công bố kết quả.",
+    "chuaCoCho": "Chưa có chỗ",
+    "khongTen": "(chưa có tên)",
+    "khongLop": "Chưa xếp lớp",
+    "cot": {
+      "stt": "STT",
+      "ten": "Họ và tên",
+      "ma": "Mã học sinh",
+      "lop": "Lớp",
+      "buoi": "Buổi",
+      "clb": "CLB",
+      "kyTen": "Có mặt"
+    },
+    "moDiemDanh": "Điểm danh"
+  },
+  "diemDanh": {
+    "tieuDe": "Điểm danh",
+    "lede": "Chọn câu lạc bộ em phụ trách để điểm danh từng buổi.",
+    "ledeAdmin": "Điểm danh của mọi câu lạc bộ trong học kỳ. Cột cuối là số em vắng không phép từ 2 trong 3 buổi gần nhất.",
+    "veCong": "Về cổng giáo viên",
+    "veDs": "Về danh sách câu lạc bộ",
+    "veXep": "Về trang xếp câu lạc bộ",
+    "chuaMo": "Chưa có học kỳ nào đã công bố kết quả để điểm danh.",
+    "khongCoClb": "Bạn chưa phụ trách câu lạc bộ nào trong học kỳ này.",
+    "khongCoEm": "Câu lạc bộ này chưa có học sinh.",
+    "ngoaiGiaiDoan": "Chỉ điểm danh được sau khi công bố và trước khi lưu trữ.",
+    "ghiTieuDe": "Ghi điểm danh",
+    "ngay": "Ngày",
+    "chonNgay": "Chọn ngày",
+    "daCoBuoi": "Buổi {ngay} đã có điểm danh; lưu lại sẽ ghi đè.",
+    "moiBuoi": "Buổi mới ngày {ngay}. Mọi em mặc định có mặt; chỉ cần chọn em vắng.",
+    "luu": "Lưu điểm danh",
+    "khongTen": "(chưa có tên)",
+    "lichSu": "Các buổi gần đây",
+    "chuThich": "✓ có mặt, V vắng không phép, P vắng có phép. Vắng không phép {nguong} trong {so} buổi gần nhất thì có thể trả chỗ.",
+    "traChoTieuDe": "Có thể trả chỗ",
+    "traChoMoTa": "Các em này vắng không phép từ {nguong} trong {so} buổi gần nhất. Trả chỗ thì em rời câu lạc bộ, được báo, và chỗ được mời cho em kế tiếp trong danh sách chờ.",
+    "traChoXacNhan": "Trả chỗ của {ten} (vắng {vang} trong {so} buổi gần nhất)",
+    "traCho": "Trả chỗ",
+    "moDiemDanh": "Điểm danh",
+    "trangThai": {
+      "co_mat": "Có mặt",
+      "vang": "Vắng không phép",
+      "vang_phep": "Vắng có phép"
+    },
+    "cot": {
+      "clb": "Câu lạc bộ",
+      "soEm": "Số em",
+      "soBuoi": "Số buổi đã điểm danh",
+      "canXem": "Em vắng nhiều",
+      "ten": "Học sinh",
+      "lop": "Lớp",
+      "vangGanDay": "Vắng trong {so} buổi gần nhất"
+    },
+    "lich": {
+      "tieuDe": "Lịch sinh hoạt",
+      "moTa": "Tải lịch các câu lạc bộ thầy cô phụ trách về điện thoại.",
+      "tai": "Tải lịch (.ics)"
+    }
+  },
+  "lich": {
+    "ics": {
+      "tenLich": "CLB {hocKy} · {truong}",
+      "hocSinh": "học sinh",
+      "giaoVien": "giáo viên phụ trách",
+      "moTa": "{buoi} · {hocKy} · {truong}. Tạo bởi ClubMatch."
+    }
+  },
+  "phuHuynhEm": {
+    "tieuDe": "Phụ huynh của em",
+    "lede": "Phụ huynh đã liên kết xem được câu lạc bộ của em và số buổi có mặt, vắng. Phụ huynh không sửa được nguyện vọng hay bài làm.",
+    "ma": {
+      "tieuDe": "Mã liên kết",
+      "buoc1": "Bấm Tạo mã mới.",
+      "buoc2": "Gửi mã cho phụ huynh và nhờ mở trang {trang} trên ClubMatch.",
+      "buoc3": "Phụ huynh đăng nhập, nhập mã và đồng ý. Mã dùng một lần, hết hạn sau 7 ngày.",
+      "hetHan": "Hết hạn {ngay}",
+      "huy": "Huỷ mã",
+      "tao": "Tạo mã mới",
+      "toiDa": "Em đã có 5 mã chưa dùng. Huỷ bớt một mã để tạo mã mới."
+    },
+    "ds": {
+      "tieuDe": "Phụ huynh đã liên kết",
+      "rong": "Chưa có phụ huynh nào liên kết.",
+      "khongTen": "Phụ huynh",
+      "tu": "Liên kết từ {ngay}",
+      "go": "Gỡ liên kết",
+      "thay": "Nếu thấy một người không phải phụ huynh của em, hãy gỡ ngay và báo thầy cô."
+    },
+    "veKetQua": "Về trang kết quả"
+  },
+  "phuHuynh": {
+    "tieuDe": "Kết quả của con",
+    "lede": "Xem con vào câu lạc bộ nào mỗi buổi và số buổi có mặt. Trang này chỉ để xem.",
+    "lop": "Lớp {lop}",
+    "conKhongTen": "Con của bạn",
+    "chuaCongBo": "Nhà trường chưa công bố kết quả câu lạc bộ của học kỳ này.",
+    "hocKy": "Học kỳ: {ten}",
+    "khongCoBuoi": "Con chưa có buổi sinh hoạt nào trong học kỳ này.",
+    "cot": {
+      "buoi": "Buổi",
+      "clb": "Câu lạc bộ",
+      "coMat": "Có mặt",
+      "vang": "Vắng"
+    },
+    "chuaCoCho": "Chưa có chỗ",
+    "nguyenVong": "nguyện vọng {nv}",
+    "tuDo": "CLB Tự do",
+    "vangCoPhep": "{vang} (thêm {phep} có phép)",
+    "thoiTheoDoi": "Thôi theo dõi con này",
+    "nhap": {
+      "tieuDe": "Nhập mã của con",
+      "themCon": "Thêm một con khác",
+      "moTa": "Con tạo mã 8 ký tự trong mục Phụ huynh của trang kết quả. Mỗi mã dùng một lần.",
+      "ma": "Mã của con",
+      "maHint": "Ví dụ: ABCD-EFGH. Không phân biệt chữ hoa, chữ thường.",
+      "dongY": "Tôi là cha, mẹ hoặc người giám hộ của học sinh này và đồng ý để ClubMatch cho tôi xem kết quả câu lạc bộ của con.",
+      "dongYChiTiet": "Với học sinh dưới 18 tuổi, đây là sự đồng ý của phụ huynh và được lưu lại. Bạn có thể thôi theo dõi bất cứ lúc nào.",
+      "nut": "Liên kết"
+    }
+  },
+  "dangKyTruong": {
+    "tieuDe": "Đăng ký trường",
+    "lede": "Thầy cô gửi thông tin trường. Sau khi ClubMatch duyệt, thầy cô thành quản trị của trường, ký thoả thuận dữ liệu rồi mời giáo viên và học sinh.",
+    "trangThai": {
+      "cho": "Đang chờ duyệt",
+      "duyet": "Đã duyệt",
+      "tu_choi": "Chưa được duyệt",
+      "huy": "Đã rút"
+    },
+    "don": {
+      "tieuDe": "Đơn của bạn",
+      "guiLuc": "Gửi ngày {ngay}",
+      "choGiaiThich": "ClubMatch sẽ xác minh trường rồi báo cho bạn trong mục Thông báo.",
+      "rut": "Rút đơn",
+      "lyDo": "Lý do: {ly_do}",
+      "vaoTruong": "Vào trang quản trị trường"
+    },
+    "form": {
+      "tieuDe": "Thông tin trường",
+      "moTa": "Mỗi người một đơn chờ duyệt một lúc. Người gửi đơn sẽ là quản trị đầu tiên của trường.",
+      "ten": "Tên trường",
+      "slug": "Đường dẫn của trường (không bắt buộc)",
+      "slugHint": "Để trống thì tạo từ tên trường. Ví dụ: {vi_du}",
+      "tinh": "Tỉnh / thành phố",
+      "chucVu": "Chức vụ của bạn ở trường",
+      "soHs": "Số học sinh (ước tính)",
+      "ghiChu": "Ghi chú cho ClubMatch",
+      "ghiChuHint": "Ví dụ: trang web của trường, số điện thoại văn phòng để xác minh.",
+      "nut": "Gửi đơn"
+    },
+    "pa": {
+      "tieuDe": "Đơn đăng ký trường đang chờ",
+      "rong": "Không có đơn nào đang chờ.",
+      "nguoiNop": "Người gửi: {ten} ({email}), {chuc_vu}",
+      "emailDaXacMinh": "Email đã xác minh",
+      "emailChuaXacMinh": "Email CHƯA xác minh",
+      "chiTiet": "Khoảng {so} học sinh · gửi {ngay}",
+      "slug": "Đường dẫn của trường",
+      "duyet": "Duyệt",
+      "lyDo": "Lý do từ chối",
+      "tuChoi": "Từ chối"
     }
   },
   "viecCanLam": {

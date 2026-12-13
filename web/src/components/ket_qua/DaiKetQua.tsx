@@ -1,0 +1,31 @@
+import { getTranslations } from "next-intl/server";
+import AnTrenTrang from "@/components/ket_qua/AnTrenTrang";
+import { layPhien } from "@/lib/auth/phien";
+import { docOrg } from "@/lib/hoc_ky/du_lieu";
+import { coKetQua } from "@/lib/phan_bo/cua_toi";
+import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+
+/**
+ * C2: dải báo trên cổng học sinh khi kết quả câu lạc bộ đã công bố, kèm đường tới trang kết quả. Không hiện trên chính trang
+ * kết quả. Lỗi đọc thì không hiện gì để không chặn cổng.
+ */
+export default async function DaiKetQua({ locale, org }: { locale: string; org: string }) {
+  if (!SLUG.test(org)) return null;
+  const p = await layPhien();
+  if ("loi" in p) return null;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data || !(await coKetQua(p.rest, o.data.id))) return null;
+  const t = await getTranslations({ locale, namespace: "ketQua" });
+  return (
+    <AnTrenTrang duoi="/ket-qua">
+      <div className="wrap no-print">
+        <div className="notice notice-info" role="status">
+          <p>
+            {t("dai.coKetQua")}{" "}
+            <a className="btn btn-primary btn-small" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("dai.xem")}</a>
+          </p>
+        </div>
+      </div>
+    </AnTrenTrang>
+  );
+}

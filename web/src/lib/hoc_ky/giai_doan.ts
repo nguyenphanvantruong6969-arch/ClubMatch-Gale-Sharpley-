@@ -55,6 +55,8 @@ export interface NguCanhTerm {
   gioKhieuNai: number;
   coCLBTuKyTruoc: boolean;
   clbFreeDuBaoVuotPhong: string[];
+  /** A5: trường chưa ký thỏa thuận xử lý dữ liệu (organization.data_consent_signed_at rỗng). Không truyền = coi như đã ký (hành vi cũ). */
+  chuaKyThoaThuan?: boolean;
 }
 
 export interface Loi {
@@ -129,6 +131,7 @@ export function kiemTraChuyen(tu: GiaiDoan, den: GiaiDoan, c: NguCanhTerm): KetQ
     if (c.soClb < 1) loi.push(l("chua_co_clb"));
   } else if (khoa === "PRECHECK>OPEN") {
     loi.push(...loiPrecheck(c));
+    if (c.chuaKyThoaThuan) loi.push(l("chua_ky_thoa_thuan_du_lieu"));
     if (c.coCLBTuKyTruoc && c.clbFreeDuBaoVuotPhong.length > 0) {
       canhBao.push(l("free_du_bao_vuot_phong", { clb: c.clbFreeDuBaoVuotPhong.join(", ") }));
     }

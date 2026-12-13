@@ -1,0 +1,85 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import DraftBanner from "@/components/DraftBanner";
+import FlashView from "@/components/hoc_ky/Flash";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
+import { layPhien } from "@/lib/auth/phien";
+import { PHIEN_BAN_THOA_THUAN_DU_LIEU } from "@/lib/dong_y/phien_ban";
+import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { kyThoaThuanAction } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+type Org = { id: string; name: string; data_consent_signed_at: string | null };
+type BanKy = { version: string; accepted_at: string };
+
+/** A5: thỏa thuận xử lý dữ liệu giữa trường và ClubMatch. Trường phải ký trước khi mở cổng đăng ký (PRECHECK → OPEN). */
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "thoaThuan" });
+  const th = await getTranslations({ locale, namespace: "hocKy" });
+  const tt = (k: string, v?: Record<string, string | number>) => th(k as never, v as never);
+  const coMa = (k: string) => th.has(k as never);
+  if (!SLUG.test(org)) return <TrangCan tieuDe={th("khongTimThay.title")} noiDung={th("khongTimThay.body")} />;
+  await requirePortal(locale as Locale, "/a/[org]", org);
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={th(`${p.loi}.title`)} noiDung={th(`${p.loi}.body`)} />;
+  const o = await p.rest.select<Org>("organization", `slug=eq.${org}&select=id,name,data_consent_signed_at&limit=1`);
+  const truong = o.ok ? o.data?.[0] : undefined;
+  if (!truong) return <TrangCan tieuDe={th("khongTimThay.title")} noiDung={th("khongTimThay.body")} />;
+  const k = await p.rest.select<BanKy>("consent", `org_id=eq.${truong.id}&kind=eq.school_data&select=version,accepted_at&order=accepted_at.desc&limit=1`);
+  const banKy = k.ok ? k.data?.[0] : undefined;
+  const flash = docFlash(await searchParams);
+  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "long", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const dieu = t.raw("dieu") as Array<{ title: string; body: string }>;
+  const daKyBanHienTai = !!truong.data_consent_signed_at && banKy?.version === PHIEN_BAN_THOA_THUAN_DU_LIEU;
+  return (
+    <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
+      <DraftBanner />
+      <div className="page-head">
+        <p className="eyebrow">{truong.name}</p>
+        <h1>{t("title")}</h1>
+        <p className="lede">{t("lede")}</p>
+      </div>
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
+      {truong.data_consent_signed_at ? (
+        <ThongBao loai="ok" tieuDe={t("daKy", { ngay: ngay(truong.data_consent_signed_at), v: banKy?.version ?? "?" })} />
+      ) : (
+        <ThongBao loai="info" tieuDe={t("chuaKy")} />
+      )}
+      <section className="section" aria-labelledby="noi-dung">
+        <h2 id="noi-dung">{t("noiDung", { v: PHIEN_BAN_THOA_THUAN_DU_LIEU })}</h2>
+        <ol className="consent-points">
+          {dieu.map((d) => (<li key={d.title}><strong>{d.title}.</strong> {d.body}</li>))}
+        </ol>
+        <p>
+          {t.rich("xemThem", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
+        </p>
+      </section>
+      {!daKyBanHienTai && (
+        <section className="section" aria-labelledby="ky">
+          <h2 id="ky">{t("kyTitle")}</h2>
+          <form action={kyThoaThuanAction} className="consent-form">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="org" value={org} />
+            <input type="hidden" name="orgId" value={truong.id} />
+            <div className="field"><label htmlFor="ten">{t("ten")}</label><input id="ten" name="ten" type="text" required maxLength={200} autoComplete="name" /></div>
+            <div className="field"><label htmlFor="cv">{t("chucVu")}</label><input id="cv" name="chuc_vu" type="text" required maxLength={200} /></div>
+            <label className="check">
+              <input type="checkbox" name="uy_quyen" value="1" required />
+              <span>{t("uyQuyen")}</span>
+            </label>
+            <button type="submit" className="btn btn-primary">{t("nut")}</button>
+          </form>
+        </section>
+      )}
+    </div>
+  );
+}

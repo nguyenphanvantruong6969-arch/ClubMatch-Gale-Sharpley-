@@ -29,6 +29,7 @@ describe("maLoiTuHttp", () => {
   it.each([
     [401, null, "khong_dang_nhap"], [403, null, "khong_du_quyen"], [409, { code: "23505" }, "da_ton_tai"],
     [400, { code: "23514" }, "du_lieu_sai"], [403, { code: "42501" }, "khong_du_quyen"], [404, null, "khong_tim_thay"], [500, null, "loi_chung"],
+    [405, { code: "25006" }, "che_do_chi_doc"], [400, { code: "25006" }, "che_do_chi_doc"],
   ])("%s %j -> %s", (st, body, ma) => expect(maLoiTuHttp(st, body)).toBe(ma));
 });
 

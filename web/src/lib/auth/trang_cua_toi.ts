@@ -9,6 +9,7 @@ import { PATHNAMES } from "@/i18n/routes";
 export function trangCuaToi(locale: "vi" | "en", portal: Portal | null): string {
   if (!portal) return hrefCong(locale, PATHNAMES["/sign-in"][locale]);
   if (portal.route === "/super") return hrefCong(locale, "/super");
+  if (portal.route === "/parent") return hrefCong(locale, PATHNAMES["/parent"][locale]);
   return hrefCong(locale, portal.route.replace("[org]", portal.org));
 }
 

@@ -1,0 +1,95 @@
+"use server";
+import { redirect } from "next/navigation";
+import { layPhien } from "@/lib/auth/phien";
+import type { Kq, Loi, Rest } from "@/lib/db/rest";
+import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { datLopChuNhiem, tachLop, TOI_DA_LOP } from "@/lib/chu_nhiem/du_lieu";
+import type { DongNhap } from "@/lib/thanh_vien/csv";
+import { TOI_DA_DONG } from "@/lib/thanh_vien/csv";
+import {
+  chuanHoaTenMien, hetHanSau, luuTenMien, nhapDanhSach, quyetDinh, taoMaMoi, VAI_MOI, xoaMaMoi, type KetQuaNhap, type VaiMoi,
+} from "@/lib/thanh_vien/du_lieu";
+
+type F = FormData;
+const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
+const e = (code: string): Loi => ({ code, params: {} });
+
+/** Mọi thao tác trên trang Thành viên: kiểm đầu vào cơ bản, gọi Data API bằng token của người dùng, quay lại kèm thông báo. */
+async function chay(f: F, lam: (rest: Rest, uid: string, orgId: string) => Promise<Kq<unknown> | Loi>, ok: string) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const orgId = chuoi(f, "orgId");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/a/${org}/thanh-vien`);
+  if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: e("khong_tim_thay") }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh") }));
+  const r = await lam(p.rest, p.uid, orgId);
+  if ("code" in r) redirect(urlVoiFlash(goc, { loi: r }));
+  redirect(r.ok ? urlVoiFlash(goc, { ok }) : urlVoiFlash(goc, { loi: r.errors[0] ?? e("loi_chung") }));
+}
+
+export async function duyetAction(f: F) {
+  await chay(f, async (rest, _u, orgId) => {
+    const id = chuoi(f, "id");
+    return UUID.test(id) ? quyetDinh(rest, orgId, id, true) : e("khong_tim_thay");
+  }, "tvDaDuyet");
+}
+
+export async function tuChoiAction(f: F) {
+  await chay(f, async (rest, _u, orgId) => {
+    const id = chuoi(f, "id");
+    return UUID.test(id) ? quyetDinh(rest, orgId, id, false) : e("khong_tim_thay");
+  }, "tvDaTuChoi");
+}
+
+export async function taoMaAction(f: F) {
+  await chay(f, async (rest, uid, orgId) => {
+    const vai = chuoi(f, "vai") as VaiMoi;
+    const luot = Number(chuoi(f, "luot"));
+    const ngay = Number(chuoi(f, "ngay") || "0");
+    if (!VAI_MOI.includes(vai)) return e("du_lieu_sai");
+    if (!Number.isInteger(luot) || luot < 1 || luot > 100000) return e("so_luot_sai");
+    return taoMaMoi(rest, orgId, uid, vai, luot, hetHanSau(ngay));
+  }, "tvDaTaoMa");
+}
+
+export async function xoaMaAction(f: F) {
+  await chay(f, async (rest, _u, orgId) => {
+    const id = chuoi(f, "id");
+    return UUID.test(id) ? xoaMaMoi(rest, orgId, id) : e("khong_tim_thay");
+  }, "tvDaXoaMa");
+}
+
+export async function luuTenMienAction(f: F) {
+  await chay(f, async (rest, _u, orgId) => {
+    return luuTenMien(rest, orgId, chuanHoaTenMien(chuoi(f, "ten_mien")));
+  }, "tvDaLuuTenMien");
+}
+
+/** Nhập danh sách (gọi từ thành phần phía trình duyệt): trả kết quả, không chuyển trang, để giữ bảng xem trước. */
+export async function nhapAction(orgId: string, rows: DongNhap[], xemTruoc: boolean): Promise<Kq<KetQuaNhap>> {
+  if (!UUID.test(orgId) || !Array.isArray(rows) || rows.length === 0 || rows.length > TOI_DA_DONG) {
+    return { ok: false, data: null, errors: [e("du_lieu_sai")] };
+  }
+  const sach: DongNhap[] = rows.map((r) => ({
+    email: String(r?.email ?? "").slice(0, 300),
+    full_name: String(r?.full_name ?? "").slice(0, 300),
+    class_name: String(r?.class_name ?? "").slice(0, 100),
+    student_code: String(r?.student_code ?? "").slice(0, 100),
+  }));
+  const p = await layPhien();
+  if ("loi" in p) return { ok: false, data: null, errors: [e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh")] };
+  return nhapDanhSach(p.rest, orgId, sach, xemTruoc);
+}
+
+/** B1: gán (thay cả bộ) lớp cho một giáo viên chủ nhiệm. Hàm SQL kiểm quyền admin và vai homeroom của người được gán. */
+export async function luuLopChuNhiemAction(f: F) {
+  await chay(f, async (rest, _u, orgId) => {
+    const id = chuoi(f, "userId");
+    const lop = tachLop(chuoi(f, "lop"));
+    if (!UUID.test(id)) return e("khong_tim_thay");
+    if (lop.length > TOI_DA_LOP || lop.some((l) => l.length > 64)) return e("lop_chu_nhiem_sai");
+    return datLopChuNhiem(rest, orgId, id, lop);
+  }, "tvDaLuuLop");
+}

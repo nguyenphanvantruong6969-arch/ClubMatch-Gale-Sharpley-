@@ -1,0 +1,166 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import FlashView from "@/components/hoc_ky/Flash";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import DanhSachCho from "@/components/ket_qua/DanhSachCho";
+import DiemDanhCuaEm from "@/components/ket_qua/DiemDanhCuaEm";
+import KhieuNai from "@/components/ket_qua/KhieuNai";
+import PhanHoi from "@/components/ket_qua/PhanHoi";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
+import { layPhien } from "@/lib/auth/phien";
+import { docOrg } from "@/lib/hoc_ky/du_lieu";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
+import { choHienTai, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
+import { docDiemDanhCuaToi } from "@/lib/phan_bo/diem_danh";
+import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
+import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
+import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
+import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { privateMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/s/[org]");
+}
+
+const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-selective", chuaVao: "chip", khongMo: "chip" };
+
+/**
+ * C2: kết quả câu lạc bộ của chính học sinh, mỗi buổi một khối: CLB được xếp, nguyện vọng mấy, lý do bằng lời; các CLB
+ * khác em đã chọn và vì sao chưa vào (vị trí danh sách chờ nếu có); số bốc thăm của em. Chỉ đọc.
+ */
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org } = await params;
+  const flash = docFlash(await searchParams);
+  setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/s/[org]", org);
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const t = await getTranslations({ locale, namespace: "ketQua" });
+  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const r = await docKetQuaCuaToi(p.rest, o.data.id);
+  if (!r.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
+  const ve = <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t("veCong")}</a>;
+  if (!r.data) {
+    return (
+      <div className="wrap page portal">
+        <div className="page-head">
+          <p className="eyebrow">{o.data.name}</p>
+          <h1>{t("tieuDe")}</h1>
+        </div>
+        <ThongBao loai="info" tieuDe={t("chuaCo")} />
+        <section className="section" aria-labelledby="phu-huynh">
+          <h2 id="phu-huynh">{t("phuHuynh.tieuDe")}</h2>
+          <p className="muted">{t("phuHuynh.moTa")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
+        </section>
+        <p>{ve}</p>
+      </div>
+    );
+  }
+  const d = r.data;
+  const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
+  const [traLoi, kn, cho, dd] = await Promise.all([
+    moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
+    docKhieuNaiCuaToi(p.rest, d.hocKy.id),
+    docChoCuaToi(p.rest, d.hocKy.id),
+    docDiemDanhCuaToi(p.rest, d.hocKy.id),
+  ]);
+  const doi = cho.ok && cho.data ? cho.data.doi : [];
+  const hienTai = choHienTai(d.dong, doi);
+  const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
+  const boc = d.dong.find((x) => x.lottery_no !== null)?.lottery_no ?? null;
+  return (
+    <div className="wrap page portal">
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
+        <h1>{t("tieuDe")}</h1>
+        <p className="lede">{t("lede")}</p>
+      </div>
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      {d.ngay.map((n) => {
+        const x = d.dong.find((y) => y.day_id === n.id);
+        if (!x) return null;
+        const chinh = x.lines.find((l) => l.club_id === x.club_id && (l.outcome === "ACCEPTED" || l.outcome === "FALLBACK"));
+        const khac = sapDong(x.lines.filter((l) => l !== chinh));
+        return (
+          <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
+            <h2 id={`buoi-${n.id}`}>{n.label}</h2>
+            <div className="notice-item">
+              {x.club_id ? (
+                <p className="notice-text">
+                  <strong>{ten(x.club_id)}</strong>{" "}
+                  <span className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
+                    {chinh?.outcome === "FALLBACK" ? t("chip.tuDo") : x.rank ? t("nguyenVong", { nv: x.rank }) : t("chip.vao")}
+                  </span>
+                </p>
+              ) : (
+                <p className="notice-text"><strong>{t("chuaCoCho")}</strong></p>
+              )}
+              <p>{chinh ? cauLyDo(tt, chinh, ten(chinh.club_id)) : x.club_id ? "" : t("chuaCoChoGiaiThich")}</p>
+            </div>
+            {doi.some((c) => c.day_id === n.id) && (
+              <ThongBao loai="info" tieuDe={hienTai.get(n.id) ? t("cho.hienTai", { clb: ten(hienTai.get(n.id) ?? null) }) : t("cho.hienTaiKhong")} />
+            )}
+            {khac.length > 0 && (
+              <>
+                <h3>{t("cacLuaChonKhac")}</h3>
+                <ul className="notice-list">
+                  {khac.map((l) => {
+                    const tt2 = trangThaiDong(l);
+                    return (
+                      <li key={`${l.club_id}-${l.rank ?? "x"}`} className="notice-item">
+                        <p className="notice-text">
+                          {l.rank ? <span className="muted">{t("nguyenVong", { nv: l.rank })}: </span> : null}
+                          <strong>{ten(l.club_id)}</strong>{" "}
+                          <span className={CHIP[tt2]}>{tt2 === "cho" ? t("chip.cho", { vt: l.waitlist_pos ?? 0 }) : t(`chip.${tt2}` as never)}</span>
+                        </p>
+                        <p>{cauLyDo(tt, l, ten(l.club_id))}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
+          </section>
+        );
+      })}
+      <section className="section" aria-labelledby="boc-tham">
+        <h2 id="boc-tham">{t("bocTham.tieuDe")}</h2>
+        <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
+        <p className="muted">{t("bocTham.giaiThich")}</p>
+      </section>
+      <section className="section" aria-labelledby="lich">
+        <h2 id="lich">{t("lich.tieuDe")}</h2>
+        <p className="muted">{t("lich.moTa")}</p>
+        <p><a className="btn btn-secondary" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
+      </section>
+      {dd.ok && dd.data && <DiemDanhCuaEm locale={locale} dong={dd.data} tenClb={ten} />}
+      {cho.ok && cho.data && (
+        <DanhSachCho locale={locale} org={org} termId={d.hocKy.id} phase={d.hocKy.phase} ngay={d.ngay} tenClb={ten}
+          hienTai={hienTai} loiMoi={cho.data.loiMoi} doi={doi} />
+      )}
+      {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
+        <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
+      )}
+      {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
+      <section className="section" aria-labelledby="phu-huynh">
+        <h2 id="phu-huynh">{t("phuHuynh.tieuDe")}</h2>
+        <p className="muted">{t("phuHuynh.moTa")}</p>
+        <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
+      </section>
+      <p>{ve}</p>
+    </div>
+  );
+}

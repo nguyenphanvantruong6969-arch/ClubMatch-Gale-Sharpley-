@@ -1,0 +1,127 @@
+/**
+ * B2: thư nhắc hạn gửi qua Brevo (API HTTP), chỉ từ route cron trên máy chủ. Hàm ở đây thuần (nhận `fetch` và cấu hình làm tham
+ * số) để test được mà không cần mạng. Khoá Brevo không bao giờ ra trình duyệt (scripts/check-bundle-secrets.mjs canh).
+ */
+export type ThuCanGui = {
+  id: string;
+  kind: string;
+  email: string;
+  ten: string | null;
+  term_name: string | null;
+  closes_at: string | null;
+  org_slug: string | null;
+  org_name: string | null;
+};
+
+export type CauHinhThu = { khoa: string; guiTu: string; tenGui: string; trangChu: string };
+
+/** Brevo Free cho 300 thư/ngày, dùng chung với mã đăng nhập: thư thông báo tối đa 100/ngày, chừa 200 cho mã đăng nhập.
+ *  Hàm SQL lay_thu_can_gui cũng chặn cứng ở 100, biến môi trường chỉ hạ được, không nâng được. */
+export const TRAN_MAC_DINH = 100;
+export const TRAN_TOI_DA = 100;
+
+export function tranNgay(env: Record<string, string | undefined>): number {
+  const raw = env.EMAIL_THONG_BAO_TOI_DA;
+  const n = raw === undefined || raw.trim() === "" ? TRAN_MAC_DINH : Number(raw);
+  if (!Number.isFinite(n)) return TRAN_MAC_DINH;
+  return Math.max(0, Math.min(TRAN_TOI_DA, Math.trunc(n)));
+}
+
+const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+/** Đủ cấu hình để gửi thư chưa; thiếu thì trả tên các biến còn thiếu (không bao giờ trả giá trị). */
+export function cauHinhThu(env: Record<string, string | undefined>): { ok: true; cfg: CauHinhThu } | { ok: false; thieu: string[] } {
+  const thieu: string[] = [];
+  const khoa = (env.BREVO_API_KEY ?? "").trim();
+  const guiTu = (env.EMAIL_GUI_TU ?? "").trim();
+  if (!khoa) thieu.push("BREVO_API_KEY");
+  if (!EMAIL.test(guiTu)) thieu.push("EMAIL_GUI_TU");
+  if (thieu.length) return { ok: false, thieu };
+  const trangChu = (env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch.vercel.app").replace(/\/+$/, "");
+  return { ok: true, cfg: { khoa, guiTu, tenGui: (env.EMAIL_TEN_GUI ?? "ClubMatch").trim().slice(0, 60) || "ClubMatch", trangChu } };
+}
+
+/** So khớp bí mật của cron không lộ thời gian; thiếu bí mật thì luôn từ chối. */
+export function dungBiMat(header: string | null, biMat: string | undefined): boolean {
+  if (!biMat || biMat.length < 16 || !header) return false;
+  const mong = `Bearer ${biMat}`;
+  if (header.length !== mong.length) return false;
+  let khac = 0;
+  for (let i = 0; i < mong.length; i++) khac |= header.charCodeAt(i) ^ mong.charCodeAt(i);
+  return khac === 0;
+}
+
+export function thoatHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
+
+function gioHan(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(d);
+}
+
+/** Nội dung thư (tiếng Việt, kèm một dòng tiếng Anh). Chỉ có tên học kỳ, tên trường, giờ đóng và liên kết về cổng học sinh. */
+export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
+  const hocKy = (t.term_name ?? "").slice(0, 120) || "học kỳ này";
+  const truong = (t.org_name ?? "").slice(0, 120);
+  const han = gioHan(t.closes_at);
+  const lienKet = t.org_slug && SLUG.test(t.org_slug) ? `${trangChu}/s/${t.org_slug}` : trangChu;
+  const gap = t.kind === "nhac_han_6h";
+  const tieuDe = gap ? `Còn dưới 6 giờ để nộp đăng ký câu lạc bộ: ${hocKy}` : `Còn 2 ngày để nộp đăng ký câu lạc bộ: ${hocKy}`;
+  const chao = t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Chào bạn,";
+  const dong = [
+    chao,
+    "",
+    `Bạn chưa nộp phiếu đăng ký câu lạc bộ cho ${hocKy}${truong ? ` (${truong})` : ""}.${han ? ` Cổng đóng lúc ${han}.` : ""}`,
+    `Nộp tại: ${lienKet}`,
+    "",
+    "You have not submitted your club choices yet. Submit before the deadline at the link above.",
+    "",
+    "Bạn nhận thư này vì có tài khoản học sinh trên ClubMatch. Mở thông báo trong ứng dụng thì sẽ không nhận thư nhắc nữa.",
+  ];
+  const van = dong.join("\n");
+  const html = dong
+    .map((d) => (d === "" ? "<br>" : `<p>${d.startsWith("Nộp tại: ") ? `Nộp tại: <a href="${thoatHtml(lienKet)}">${thoatHtml(lienKet)}</a>` : thoatHtml(d)}</p>`))
+    .join("");
+  return { tieuDe, van, html };
+}
+
+/** Gửi một thư qua Brevo. Trả true khi Brevo nhận (2xx). Không ném lỗi. */
+export async function guiQuaBrevo(fetchFn: typeof fetch, cfg: CauHinhThu, t: ThuCanGui): Promise<boolean> {
+  if (!EMAIL.test(t.email)) return false;
+  const nd = noiDungThu(t, cfg.trangChu);
+  try {
+    const r = await fetchFn("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": cfg.khoa, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        sender: { email: cfg.guiTu, name: cfg.tenGui },
+        to: [{ email: t.email, ...(t.ten ? { name: t.ten.slice(0, 80) } : {}) }],
+        subject: nd.tieuDe,
+        textContent: nd.van,
+        htmlContent: nd.html,
+        tags: ["clubmatch", t.kind],
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Gửi theo từng đợt nhỏ để không vượt thời gian của hàm; trả danh sách id gửi hỏng. */
+export async function guiHangLoat(fetchFn: typeof fetch, cfg: CauHinhThu, thu: ThuCanGui[], moiDot = 8): Promise<{ daGui: number; hong: string[] }> {
+  const hong: string[] = [];
+  let daGui = 0;
+  for (let i = 0; i < thu.length; i += moiDot) {
+    const dot = thu.slice(i, i + moiDot);
+    const kq = await Promise.all(dot.map((t) => guiQuaBrevo(fetchFn, cfg, t)));
+    kq.forEach((ok, j) => (ok ? (daGui += 1) : hong.push(dot[j].id)));
+  }
+  return { daGui, hong };
+}

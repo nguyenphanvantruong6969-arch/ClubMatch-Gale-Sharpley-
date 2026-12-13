@@ -36,6 +36,7 @@ export function maLoiTuHttp(status: number, body: unknown): string {
   if (status === 401) return "khong_dang_nhap";
   if (status === 403 || pg === "42501") return "khong_du_quyen";
   if (pg === "23505") return "da_ton_tai";
+  if (pg === "25006") return "che_do_chi_doc";
   if (pg.startsWith("23") || pg === "22P02" || status === 400 || status === 422) return "du_lieu_sai";
   if (status === 404 || status === 406) return "khong_tim_thay";
   return "loi_chung";

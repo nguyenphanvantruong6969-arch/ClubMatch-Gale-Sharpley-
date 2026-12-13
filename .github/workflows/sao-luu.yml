@@ -1,0 +1,98 @@
+name: Sao luu CSDL hang tuan
+
+# A6: moi tuan dump CSDL Neon (nhanh chinh), thu khoi phuc vao Postgres 18 sach de chac ban dump dung duoc,
+# ma hoa (GPG AES256) roi luu thanh artifact 90 ngay. Repo cong khai: artifact ai cung tai duoc, nen KHONG BAO GIO
+# luu ban chua ma hoa. Can hai secret: NEON_BACKUP_DATABASE_URL (chuoi ket noi truc tiep, khong qua pooler)
+# va BACKUP_PASSPHRASE (cum mat khau dai, giu ngoai GitHub). Cach khoi phuc: docs/huong_dan/SAO_LUU_KHOI_PHUC.md.
+
+on:
+  schedule:
+    - cron: "0 19 * * 0" # 02:00 sang thu Hai, gio Sai Gon
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sao-luu
+  cancel-in-progress: false
+
+jobs:
+  sao-luu:
+    name: Dump, thu khoi phuc, ma hoa
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NGUON: ${{ secrets.NEON_BACKUP_DATABASE_URL }}
+      CUM_MAT_KHAU: ${{ secrets.BACKUP_PASSPHRASE }}
+      DICH: postgresql://postgres:postgres@localhost:5432/khoi_phuc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem secret
+        run: |
+          thieu=""
+          [ -n "$NGUON" ] || thieu="$thieu NEON_BACKUP_DATABASE_URL"
+          [ -n "$CUM_MAT_KHAU" ] || thieu="$thieu BACKUP_PASSPHRASE"
+          if [ -n "$thieu" ]; then echo "::error::Chua dat secret:$thieu"; exit 1; fi
+          if [ "${#CUM_MAT_KHAU}" -lt 20 ]; then echo "::error::BACKUP_PASSPHRASE can it nhat 20 ky tu"; exit 1; fi
+      - name: Cai psql/pg_dump 18
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common gnupg
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-18
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+      - name: Dump
+        run: |
+          umask 077
+          # Chuoi ket noi di qua bien PG* (khong nam tren dong lenh, khong hien trong danh sach tien trinh).
+          eval "$(python .github/sao_luu_kiem.py --xuat-pg NGUON)"
+          pg_dump --version
+          pg_dump --format=custom --compress=9 --no-owner --file=csdl.dump
+          pg_restore --list csdl.dump > /dev/null
+          ls -l csdl.dump
+      - name: Thu khoi phuc vao Postgres sach
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          psql -X -q -d postgres -c "create database khoi_phuc"
+          psql -X -q -d khoi_phuc -v ON_ERROR_STOP=1 <<'SQL'
+          do $$ begin
+            if not exists (select 1 from pg_roles where rolname = 'anonymous') then create role anonymous nologin; end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+            if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator nologin; end if;
+          end $$;
+          SQL
+          # Mot so muc rieng cua Neon (extension, quyen) co the bao loi o Postgres thuong; buoc sau moi quyet dinh dat hay truot.
+          PGDATABASE=khoi_phuc pg_restore --no-owner --no-privileges csdl.dump 2> khoi_phuc.log || true
+          echo "So loi pg_restore: $(grep -c 'error:' khoi_phuc.log || true)"
+          grep 'error:' khoi_phuc.log | head -20 || true
+      - name: So sanh bang va so dong
+        run: python .github/sao_luu_kiem.py --nguon-env NGUON --dich-env DICH
+      - name: Ma hoa
+        run: |
+          umask 077
+          printf '%s' "$CUM_MAT_KHAU" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 --output csdl.dump.gpg csdl.dump
+          shred -u csdl.dump
+          sha256sum csdl.dump.gpg | tee csdl.dump.gpg.sha256
+          echo "TEN=sao-luu-$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.TEN }}
+          path: |
+            csdl.dump.gpg
+            csdl.dump.gpg.sha256
+          retention-days: 90
+          if-no-files-found: error

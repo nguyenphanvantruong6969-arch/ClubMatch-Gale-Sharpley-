@@ -1,0 +1,198 @@
+[
+ {
+  "ten_clb": "CLB Robot",
+  "line": {
+   "rank": 1,
+   "outcome": "ACCEPTED",
+   "reason": "ACCEPTED",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Học sinh được xếp vào CLB Robot – nguyện vọng 1."
+ },
+ {
+  "ten_clb": "CLB Cờ vua",
+  "line": {
+   "rank": 3,
+   "outcome": "ACCEPTED",
+   "reason": "ACCEPTED",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Học sinh được xếp vào CLB Cờ vua – nguyện vọng 3."
+ },
+ {
+  "ten_clb": "CLB Tự do",
+  "line": {
+   "rank": 1,
+   "outcome": "REJECTED",
+   "reason": "SCORE",
+   "waitlist_pos": null,
+   "cut_score": 12.0,
+   "diem_em": 9.5,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "CLB Tự do đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 12, điểm của học sinh 9.5)."
+ },
+ {
+  "ten_clb": "CLB Robot",
+  "line": {
+   "rank": 2,
+   "outcome": "REJECTED",
+   "reason": "SCORE",
+   "waitlist_pos": null,
+   "cut_score": 7.25,
+   "diem_em": 7.0,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "CLB Robot đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 7.25, điểm của học sinh 7)."
+ },
+ {
+  "ten_clb": "CLB Cờ vua",
+  "line": {
+   "rank": 1,
+   "outcome": "REJECTED",
+   "reason": "MEDAL",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": 10.0,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Học sinh bằng điểm với học sinh khác; học sinh có huy chương cao hơn ở CLB Cờ vua được xét trước."
+ },
+ {
+  "ten_clb": "CLB Tự do",
+  "line": {
+   "rank": 2,
+   "outcome": "REJECTED",
+   "reason": "MEDAL",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Học sinh đặt huy chương cao hơn ở CLB Tự do được xét trước."
+ },
+ {
+  "ten_clb": "CLB Robot",
+  "line": {
+   "rank": 1,
+   "outcome": "REJECTED",
+   "reason": "RESERVED",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "CLB Robot dành chỗ cho học sinh đã được giữ chỗ nên học sinh chưa vào được."
+ },
+ {
+  "ten_clb": "CLB Cờ vua",
+  "line": {
+   "rank": 1,
+   "outcome": "REJECTED",
+   "reason": "LOTTERY",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": 4,
+   "k_cho": 2
+  },
+  "cau": "Học sinh bằng 4 học sinh khác ở mọi tiêu chí, tranh 2 chỗ cuối; số bốc thăm chưa trúng."
+ },
+ {
+  "ten_clb": "CLB Tự do",
+  "line": {
+   "rank": 2,
+   "outcome": "REJECTED",
+   "reason": "LOTTERY",
+   "waitlist_pos": 2,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": 3,
+   "k_cho": 1
+  },
+  "cau": "Học sinh bằng 3 học sinh khác ở mọi tiêu chí, tranh 1 chỗ cuối; số bốc thăm chưa trúng. Đứng thứ 2 danh sách chờ."
+ },
+ {
+  "ten_clb": "CLB Robot",
+  "line": {
+   "rank": 1,
+   "outcome": "REJECTED",
+   "reason": "BELOW_PASS",
+   "waitlist_pos": null,
+   "cut_score": 5.0,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Học sinh chưa đạt mốc 5 điểm của CLB Robot."
+ },
+ {
+  "ten_clb": "CLB Cờ vua",
+  "line": {
+   "rank": 2,
+   "outcome": "REJECTED",
+   "reason": "NOT_ATTEMPTED",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Học sinh chưa làm bài thử thách của CLB Cờ vua nên chưa được xét ở CLB này."
+ },
+ {
+  "ten_clb": "CLB Tự do",
+  "line": {
+   "rank": 1,
+   "outcome": "REMOVED",
+   "reason": "CLUB_CLOSED",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "CLB Tự do không đủ thành viên tối thiểu nên tạm không mở kỳ này."
+ },
+ {
+  "ten_clb": "CLB Tự do",
+  "line": {
+   "rank": null,
+   "outcome": "FALLBACK",
+   "reason": "KHONG_DANG_KY",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Chưa đăng ký CLB nào ở buổi này nên được xếp vào CLB Tự do (CLB Tự do)."
+ },
+ {
+  "ten_clb": "CLB Tự do",
+  "line": {
+   "rank": null,
+   "outcome": "FALLBACK",
+   "reason": "HET_NGUYEN_VONG",
+   "waitlist_pos": null,
+   "cut_score": null,
+   "diem_em": null,
+   "n_hoa": null,
+   "k_cho": null
+  },
+  "cau": "Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào CLB Tự do (CLB Tự do)."
+ }
+]

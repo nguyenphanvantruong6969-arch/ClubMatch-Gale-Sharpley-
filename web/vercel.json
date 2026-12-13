@@ -1,7 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "regions": ["sin1"],
+  "regions": [
+    "sin1"
+  ],
   "buildCommand": "python3 scripts/dong_goi_dong_co.py && next build",
   "functions": {
     "api/engine/run.py": {
@@ -11,6 +13,16 @@
     "api/so_nhap/xuat.py": {
       "maxDuration": 30,
       "includeFiles": "api/_dong_co/**"
+    },
+    "api/phan_bo/chay.py": {
+      "maxDuration": 60,
+      "includeFiles": "api/**"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/thong-bao",
+      "schedule": "0 1 * * *"
+    }
+  ]
 }
