@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
@@ -9,6 +10,7 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docDanhSachHs } from "@/lib/lam_bai/du_lieu";
 import { gioVn } from "@/lib/lam_bai/trang_thai";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { tabHocSinh } from "@/lib/portal/tab_cong";
 import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "lamBai" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
@@ -34,11 +37,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const ds = await docDanhSachHs(p.rest);
   return (
     <div className="wrap page portal">
+      <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "thuThach", (k) => tc(k as never))} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("ds.title")}</h1>
         <p className="lede">{t("ds.lede")}</p>
-        <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t("ds.veDangKy")}</a>
       </div>
       {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(hh, ds.errors[0], (k) => h.has(k as never))} />}
       {ds.ok && (ds.data ?? []).length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}

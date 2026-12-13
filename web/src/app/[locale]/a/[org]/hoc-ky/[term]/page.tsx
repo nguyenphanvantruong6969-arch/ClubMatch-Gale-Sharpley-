@@ -2,17 +2,24 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import PhaseBar from "@/components/hoc_ky/PhaseBar";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import XoaCoXacNhan from "@/components/hoc_ky/XoaCoXacNhan";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { cauHoiXoaBuoi } from "@/lib/hoc_ky/xoa_buoi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
   chuyenGiaiDoanAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, taoNhomDuTru, xoaBuoi,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
+
+/** Thứ trong tuần theo ISO: 1 là Thứ Hai, 7 là Chủ nhật. */
+const THU = [1, 2, 3, 4, 5, 6, 7];
 
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -22,6 +29,7 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   const gd = (g: string) => t(`giaiDoan.${g}` as never);
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
@@ -55,17 +63,24 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
+      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc(k as never))} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{hocKy.name}</h1>
         <p className="lede">{t("chiTiet.hienTai", { giaiDoan: gd(hocKy.phase) })}</p>
       </div>
+      <nav className="jump-nav" aria-label={t("chiTiet.nhay.label")}>
+        <span className="jump-nav-label">{t("chiTiet.nhay.label")}</span>
+        {(["gd", "buoi", "clb", "nhom", "xuat"] as const).map((id) => (
+          <a key={id} href={`#${id}`}>{t(`chiTiet.nhay.${id}` as never)}</a>
+        ))}
+      </nav>
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gd} />
 
       <section className="section" aria-labelledby="gd">
         <h2 id="gd">{t("chiTiet.giaiDoan")}</h2>
         <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t("chiTiet.nhanHienTai")} nhanDaQua={t("chiTiet.nhanDaQua")} />
-        <h2>{t("chiTiet.tiepTheo")}</h2>
+        <h3 className="section-sub">{t("chiTiet.tiepTheo")}</h3>
         {hocKy.phase === "PRECHECK" && <p className="muted">{t("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
         {tien ? (
           loiThu.length === 0 ? (
@@ -100,8 +115,22 @@ export default async function Page({ params, searchParams }: {
               <li key={b.id} className="club-row">
                 <div className="club-row-head">
                   <span className="club-row-name">{b.label}</span>
+                  {b.weekday && THU.includes(b.weekday) ? <span className="chip">{t(`chung.thu.t${b.weekday}` as never)}</span> : null}
                   {sanSangSoanBuoi && (
-                    <form action={xoaBuoi} className="inline-form">{hidden({ id: b.id })}<button className="btn btn-secondary btn-sm" type="submit">{t("chung.xoa")}</button></form>
+                    <XoaCoXacNhan
+                      action={xoaBuoi}
+                      an={{ locale, org, term, orgId: hocKy.org_id, id: b.id }}
+                      nhan={{
+                        xoa: t("chung.xoa"),
+                        xacNhan: t("chiTiet.xoaHan"),
+                        huy: t("chung.huy"),
+                        cauHoi: cauHoiXoaBuoi(
+                          { xoaBuoiHoi: t.raw("chiTiet.xoaBuoiHoi") as string, xoaBuoiHoiCoClb: t.raw("chiTiet.xoaBuoiHoiCoClb") as string },
+                          b.label,
+                          d.clb.filter((c) => c.day_id === b.id).length,
+                        ),
+                      }}
+                    />
                   )}
                 </div>
               </li>
@@ -113,7 +142,7 @@ export default async function Page({ params, searchParams }: {
             {hidden()}
             <div className="field"><label htmlFor="bt">{t("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} /></div>
             <div className="field"><label htmlFor="bw">{t("chiTiet.buoiThu")}</label>
-              <select id="bw" name="thu"><option value="" />{[1, 2, 3, 4, 5, 6, 7].map((n) => (<option key={n} value={n}>{n}</option>))}</select></div>
+              <select id="bw" name="thu"><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</select></div>
             <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chung.them")}</button></div>
           </form>
         ) : <p className="muted">{t("chiTiet.buoiKhoa")}</p>}

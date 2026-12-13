@@ -10,12 +10,14 @@
 | S | ≤ 3 UI/doc changes, no backend | 1 Sonnet coder | self-check + Truong tries it |
 | M | UI/UX item, export, report (UX2, XP1) | coder (Sonnet) + checker (Sonnet), NO lead: coder runs the CI gate | checker at 2 milestones |
 | L | touches algorithm, pipeline, schema, invariants 1–5 | lead + coder + checker (lead may be Sonnet; Opus only if design decisions remain) | checker every lot |
-- For M, Truong starts the checker by pasting its prompt when the coder writes `MILESTONE <k> READY`.
+- For M, at `MILESTONE <k> READY` the coder starts the checker itself (subagent with the checker prompt, or
+  `create_session`) and keeps coding the next lot; it never asks Truong to paste a prompt (TL2, 2026-12-12).
 
 ## 2. Lots
 - At most **4 lots** per item; group by shared helper / file area, not by feature number.
 - Mark which lots are must-ship and which are optional; optional lots may be dropped without asking.
 - Max **2** FIX rounds per review, then "Needs Truong" + `git revert` of that lot, move on.
+- "Needs Truong" items are batched: one question list in the PR body at the end, never a mid-item stop.
 
 ## 3. Token budget rules (every session)
 - Read by function name: `grep -n` then `sed -n a,b` ≤ 80 lines. Never print whole `style.css`, `i18n.js`,
