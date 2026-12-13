@@ -925,6 +925,11 @@
       "sauKhiChon": "The challenge time shows after you pick this club.",
       "dong": "Close"
     },
+    "goiY": {
+      "thatLong": "Rank the clubs you picked in the order you really like them. The order only changes how a club ranks you through medals: if you keep the default medals, your top club gets your highest medal. To be ranked higher by a club, set your medals yourself instead of changing the order, so you do not lose a club you like more.",
+      "xemCach": "See how clubs are allocated",
+      "duPhong": "{n, plural, one {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of your list so you're sure of a place you chose.} other {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of each list so you're sure of a place you chose.}}"
+    },
     "xep": {
       "tieuDe": "Rank your choices",
       "goiY": "Put your favourite club first. Drag with the ⠿ handle, or use the Up / Down buttons.",
