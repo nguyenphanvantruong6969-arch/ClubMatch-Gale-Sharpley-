@@ -4,6 +4,7 @@ import Logo from "./Logo";
 import LocaleSwitch from "./LocaleSwitch";
 import MenuPopover from "./MenuPopover";
 import NavLinks from "./NavLinks";
+import TaiKhoanNav from "./TaiKhoanNav";
 
 export default function SiteHeader() {
   const t = useTranslations();
@@ -19,6 +20,7 @@ export default function SiteHeader() {
         </nav>
         <div className="header-tools">
           <LocaleSwitch />
+          <TaiKhoanNav kieu="dau" />
           <MenuPopover />
         </div>
       </div>

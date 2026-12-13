@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-12 — UI1 (web): nút Đăng nhập ở đầu trang; đã đăng nhập thì có "Trang của tôi" và "Đăng xuất"
+
+- Trước đây không trang nào dẫn tới trang đăng nhập, và người đã đăng nhập không có lối về trang riêng của mình.
+- `web/src/components/TaiKhoanNav.tsx` (mới): mặc định hiện "Đăng nhập"; sau khi trang hiện, hỏi `/api/auth/toi` rồi đổi thành "Trang của tôi" + "Đăng xuất". Màn rộng (≥56rem) nằm cạnh nút ngôn ngữ; màn hẹp nằm cuối menu. Ẩn ở chính trang đăng nhập.
+- `web/src/app/api/auth/toi/route.ts` (mới): GET, không lưu đệm, chỉ trả `{dangNhap, trang}` (một đường dẫn trong site, không email hay vai trò). Trang công khai vẫn tĩnh.
+- `web/src/lib/auth/trang_cua_toi.ts` (mới): đường tới cổng theo vai và ngôn ngữ; chưa thuộc trường thì về trang đăng nhập.
+- Lời mới `nav.signIn`, `nav.myPage`, `nav.signOut` (vi/en). CSS `.account-nav`.
+- Tests: `tests/auth/trang_cua_toi.test.ts` (đường theo vai/ngôn ngữ; chỉ tin đường dẫn trong site).
+
 ## 2026-12-12 — C2-FIX1 (web): hộp "Verify you are human" ở trang đăng nhập luôn hiện, kể cả khi tới bằng điều hướng phía khách
 
 - Lỗi (mức cao): Turnstile chạy ở chế độ tự quét (`div.cf-turnstile`), chỉ quét trang một lần khi api.js tải xong. Tới trang đăng nhập bằng điều hướng phía khách (đổi VI/EN, bấm liên kết trong trang) thì api.js đã tải từ trước nên hộp không được vẽ: không có mã Turnstile, không gửi được mã email. Đã thấy trên trang thật: tải thẳng `/dang-nhap` có hộp, bấm EN sang `/en/sign-in` thì hộp mất.

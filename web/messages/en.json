@@ -8,6 +8,9 @@
   "nav": {
     "label": "Main sections",
     "menu": "Menu",
+    "signIn": "Sign in",
+    "myPage": "My page",
+    "signOut": "Sign out",
     "/how-it-works": "How it works",
     "/demo": "Try the demo",
     "/research": "Research",

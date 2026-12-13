@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import NavLinks from "./NavLinks";
+import TaiKhoanNav from "./TaiKhoanNav";
 
 /** Narrow-screen menu: a native `popover` (light dismiss and Esc for free); we only close it after navigation. */
 export default function MenuPopover() {
@@ -26,6 +27,7 @@ export default function MenuPopover() {
       </button>
       <nav id="site-menu" ref={pop} popover="auto" className="menu-pop" aria-label={t("label")}>
         <NavLinks />
+        <TaiKhoanNav kieu="menu" />
       </nav>
     </>
   );
