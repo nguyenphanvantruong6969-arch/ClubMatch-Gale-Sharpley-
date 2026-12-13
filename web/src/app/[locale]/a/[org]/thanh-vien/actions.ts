@@ -7,7 +7,7 @@ import { datLopChuNhiem, tachLop, TOI_DA_LOP } from "@/lib/chu_nhiem/du_lieu";
 import type { DongNhap } from "@/lib/thanh_vien/csv";
 import { TOI_DA_DONG } from "@/lib/thanh_vien/csv";
 import {
-  chuanHoaTenMien, hetHanSau, nhapDanhSach, quyetDinh, taoMaMoi, VAI_MOI, xoaMaMoi, type KetQuaNhap, type VaiMoi,
+  chuanHoaTenMien, hetHanSau, luuTenMien, nhapDanhSach, quyetDinh, taoMaMoi, VAI_MOI, xoaMaMoi, type KetQuaNhap, type VaiMoi,
 } from "@/lib/thanh_vien/du_lieu";
 
 type F = FormData;
@@ -63,9 +63,7 @@ export async function xoaMaAction(f: F) {
 
 export async function luuTenMienAction(f: F) {
   await chay(f, async (rest, _u, orgId) => {
-    const t = chuanHoaTenMien(chuoi(f, "ten_mien"));
-    const r = await rest.patch("organization", `id=eq.${orgId}`, { email_domain: t });
-    return !r.ok && r.errors[0]?.code === "du_lieu_sai" ? e("ten_mien_sai") : r;
+    return luuTenMien(rest, orgId, chuanHoaTenMien(chuoi(f, "ten_mien")));
   }, "tvDaLuuTenMien");
 }
 

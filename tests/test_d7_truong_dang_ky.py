@@ -5,7 +5,14 @@ import json
 import pytest
 
 from test_c1_phan_bo import BAT_CHI_DOC, _ma
-from test_w2_rls import U, _as, pg  # noqa: F401
+from test_w2_rls import U, _as as _as_goc, pg  # noqa: F401
+
+XAC_MINH = "update neon_auth.\"user\" set \"emailVerified\" = true;"  # F2/S5: nop don can email da xac minh
+
+
+def _as(pg, actor, pre, body):  # noqa: F811
+    return _as_goc(pg, actor, XAC_MINH + pre, body)
+
 
 DK = "select public.dang_ky_truong(%s, %s, 'Ha Noi', 'Hieu pho', 900, 'ghi chu')::text;"
 DK_MAU = DK % ("'THPT Moi'", "'thpt-moi'")

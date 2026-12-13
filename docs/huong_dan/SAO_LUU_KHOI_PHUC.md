@@ -23,5 +23,5 @@
 3. Giải mã: `gpg --decrypt --output csdl.dump csdl.dump.gpg` (nhập `BACKUP_PASSPHRASE`).
 4. Tạo một nhánh Neon mới (không ghi đè nhánh chính), lấy chuỗi kết nối trực tiếp của nhánh đó.
 5. `pg_restore --no-owner --no-privileges --dbname="<chuoi nhanh moi>" csdl.dump`, rồi chạy lại các migration trong `web/neon/migrations/` theo thứ tự (idempotent) để dựng lại quyền và policy.
-6. So với bản gốc: `python .github/sao_luu_kiem.py --nguon "<nhanh moi>" --dich "<nhanh moi>"` để in số dòng, đối chiếu với tóm tắt của lần chạy sao lưu.
+6. So với bản gốc: `NGUON="<chuoi nhanh chinh cu>" DICH="<chuoi nhanh moi>" python .github/sao_luu_kiem.py --nguon-env NGUON --dich-env DICH`. `--nguon` là nhánh chính CŨ (bản gốc), `--dich` là nhánh MỚI vừa khôi phục (mật khẩu đi qua biến môi trường, không nằm trên dòng lệnh). Lệnh thoát với mã 1 khi nhánh mới thiếu bảng hoặc có bảng 0 dòng trong khi nhánh cũ có dữ liệu.
 7. Khi đã chắc: đặt nhánh mới làm nhánh mặc định trên Neon (hoặc đổi `DATABASE_URL`/`NEON_DATA_API_URL` trên Vercel), rồi tắt chế độ chỉ đọc. Bước đổi nhánh và xoá nhánh cũ cần người phụ trách đồng ý.
