@@ -1251,5 +1251,47 @@
       "xem": "View"
     },
     "quaHan": "{so} challenges are past the deadline and not submitted. Ask the teacher in charge if needed."
+  },
+  "nhatKy": {
+    "title": "Activity log",
+    "lede": "Every important change in your school, newest first. This page is read-only.",
+    "loc": {
+      "tieuDe": "Filter the log",
+      "hanhDong": "Action",
+      "tatCa": "All",
+      "tu": "From date",
+      "den": "To date",
+      "loc": "Filter"
+    },
+    "hanhDong": {
+      "insert": "Added",
+      "update": "Changed",
+      "delete": "Deleted",
+      "chuyen_giai_doan": "Phase change",
+      "sao_chep_hoc_ky": "Term copy",
+      "nhac_dang_ky": "Registration reminder",
+      "import_scores": "Score import",
+      "void_question": "Question voided",
+      "unvoid_question": "Question restored"
+    },
+    "doiTuong": {
+      "organization": "School",
+      "membership": "Member",
+      "invite": "Invite code",
+      "term": "Term",
+      "question": "Question"
+    },
+    "nguoiLam": "By: {ma}",
+    "heThong": "System",
+    "khongDoi": "No changes to show.",
+    "them": "added",
+    "xoa": "removed",
+    "trong": "No log entries match the filter.",
+    "trang": {
+      "nhan": "Page navigation",
+      "truoc": "Previous page",
+      "sau": "Next page",
+      "so": "Page {so}"
+    }
   }
 }
