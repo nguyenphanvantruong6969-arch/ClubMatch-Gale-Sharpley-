@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-14 — SUA-F3 (web): khoá tranh chấp khi lời mời hết hạn và giới hạn thử mã 60 phút
+
+- Migration mới `web/neon/migrations/20261214030000_sua_f3_khoa_va_gioi_han_thu.sql` (chỉ CREATE OR REPLACE thân hàm; không đổi bảng, cột, quyền, chữ ký).
+- K1: `tra_loi_loi_moi` (nhận / từ chối lời mời), `tra_cho` (trả chỗ), `tra_cho_do_vang` (trả chỗ do vắng) gọi `app.het_han_loi_moi` TRƯỚC rồi mới khoá membership và CLB (trước: khoá rồi mới dọn, hai em cùng làm trên một lời mời đã hết hạn thì bế tắc 40P01). `app.het_han_loi_moi` khoá tư vấn theo học kỳ (một lần dọn mỗi lúc) và khoá CLB có lời mời hết hạn theo id trước khi đổi `seat_offer` (nên các hành động chỗ ngồi của cùng một học kỳ chạy lần lượt); `quet_loi_moi` duyệt học kỳ theo id. `tra_cho` chỉ dọn khi học kỳ đang ở giai đoạn chỗ ngồi (như F1).
+- K2: `app.ghi_that_bai_thu` ghi theo khối 10 phút, `app.bi_khoa_thu` cộng các khối trong một giờ qua (khối hiện tại + 6 khối trước): không ai quá 5 lần sai trong bất kỳ 60 phút nào (trước: theo giờ đồng hồ, sai vắt qua đầu giờ vẫn lọt). `app.cua_so_gio()` giữ nguyên, không còn ai gọi.
+- Tests: `tests/test_sua_f3_khoa_va_thu.py` (2: hai em cùng làm trên lời mời hết hạn, ba kết nối thật, không lỗi; 5 lần sai vắt qua đầu giờ thì lần 6 bị khoá). `tests/test_sua_f2_dinh_danh.py::test_cua_so_mot_gio_that_bai_cu_khong_tinh` dời dòng thất bại cũ ra ngoài cửa sổ mới (80 phút trước). Thêm file test vào ma trận RLS `.github/workflows/web.yml`.
+
 ## 2026-12-14 — F2 (web): sửa danh tính và truy cập (S1–S5, S12, B7–B12, I8, A7, A6)
 
 - Migration mới `web/neon/migrations/20261214020000_sua_f2_danh_tinh.sql` (chỉ CREATE OR REPLACE / ALTER; không sửa migration cũ). Bảng `lan_thu_that_bai` (RLS, không ai ghi thẳng, trigger chỉ đọc A6): sai quá 5 lần / giờ / người / loại (`ma_moi`, `ma_phu_huynh`) thì `tham_gia` và `lien_ket_phu_huynh` trả `qua_nhieu_lan_thu` (hàm trả về chứ không raise nên dòng thất bại được giữ). D5: mã sai / đã dùng / đã huỷ / hết hạn / học sinh đã rời trường cùng trả `ma_ph_khong_hop_le`; chưa đồng ý thì trả `can_dong_y` trước khi tra mã. Mã mời tạo mới hết hạn sau 30 ngày (mã cũ giữ nguyên; chọn "0 ngày" ở giao diện vẫn không hết hạn).
