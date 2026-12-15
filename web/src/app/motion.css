@@ -17,6 +17,14 @@
 
 .nav-hover { display: none; }
 
+/* UI13: nhãn rộng bằng nhãn dài nhất của mọi ngôn ngữ (ChuCoDinh): đổi VI / EN không xê dịch đầu trang. */
+.chu-co-dinh { display: inline-grid; justify-items: center; }
+.chu-co-dinh > * { grid-area: 1 / 1; white-space: nowrap; }
+.chu-bong { visibility: hidden; }
+.menu-pop .chu-co-dinh { justify-items: start; }
+/* UI13: vừa đổi ngôn ngữ thì không chạy lại hiệu ứng vào trang (chỉ chữ đổi, trang đứng yên). */
+html[data-giu-yen] :is(main > *, .text-effect .w, .pl, .pl-club, .pl-student, .slide-col, .text-shimmer) { animation: none !important; }
+
 /* ---------- Mọi người (kể cả giảm chuyển động): chỉ đổi màu / bóng, không dịch chuyển ---------- */
 .scroll-progress {
   position: fixed; inset-inline: 0; inset-block-start: 0; z-index: 30; block-size: 3px;
@@ -65,8 +73,8 @@
   /* TextShimmer: một dải sáng chạy ngang chữ nhỏ (eyebrow). Dùng mask (độ trong suốt), không tô chữ bằng gradient
      (DESIGN.md cấm background-clip: text). */
   .text-shimmer {
-    -webkit-mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% no-repeat;
-    mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% no-repeat;
+    -webkit-mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% repeat-x;
+    mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% repeat-x;
     animation: cm-shimmer 3.2s linear 1.2s infinite;
   }
   @keyframes cm-shimmer { from { --shimmer-x: 150%; } to { --shimmer-x: -50%; } }

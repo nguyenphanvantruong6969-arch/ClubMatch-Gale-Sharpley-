@@ -38,6 +38,12 @@ describe("motion.css", () => {
     expect(trang).not.toMatch(/opacity:\s*0;/);
   });
 
+  it("dải sáng (mask) luôn phủ hết chữ: lặp ngang, không no-repeat (chữ không bị mất nửa)", () => {
+    const k = /\.text-shimmer \{([^}]*)\}/.exec(trong)?.[1] ?? "";
+    expect(k).toMatch(/mask:[^;]*repeat-x/);
+    expect(k).not.toMatch(/no-repeat/);
+  });
+
   it("hiệu ứng cuộn chỉ bật khi trình duyệt hỗ trợ", () => {
     expect(trong).toMatch(/@supports \(animation-timeline: view\(\)\)/);
   });

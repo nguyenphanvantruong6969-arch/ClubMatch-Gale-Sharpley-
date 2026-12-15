@@ -35,8 +35,11 @@ load), UI12 (real-user polish). Web only; no DB, auth or engine change.
 - web/src/i18n/tin_nhan_khach.ts, web/src/components/TinNhanKhach.tsx, layout.tsx, 3 pages: UI11 i18n
 - web/src/lib/dang_ky/hoi_cho.ts, DangKyForm.tsx, api/dang-ky/[term]/cho/route.ts: UI11 load
 - web/src/app/[locale]/error.tsx, web/src/app/global-error.tsx, */loading.tsx, components/trang/DangTai.tsx, next.config.ts: UI12
+- web/src/components/ChuCoDinh.tsx, LocaleSwitch.tsx, NavLinks.tsx, TaiKhoanNav.tsx, layout.tsx (navMoiNgonNgu): UI13 VI/EN steadiness
+- web/src/app/globals.css (.stub, .demo-dock), web/messages/*.json, DESIGN.md: UI14 stub, UI15 dock + copy
 
 ## Session log
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-15 | Opus | UI10-UI12 implemented, tested, measured | PR opened |
+| 2026-12-15 | Opus | UI10-FIX1 shimmer; UI13-UI15 (PR #102) | VI/EN header shift 34 px -> 0; dock height constant; copy smoothed |

@@ -8,6 +8,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { SITE_URL } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
+import { LOCALES } from "@/i18n/config";
 import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
 import "../globals.css";
 
@@ -50,6 +51,10 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "a11y" });
   // UI11: chỉ nhóm bản dịch client dùng ở mọi trang; trang cần thêm thì tự bọc <TinNhanKhach>.
   const messages = chonTinNhan(await getMessages({ locale }), NS_CHUNG);
+  // UI13: nhãn đầu trang của mọi ngôn ngữ, để ô nhãn rộng bằng nhau khi đổi VI / EN (ChuCoDinh).
+  messages.navMoiNgonNgu = Object.fromEntries(
+    await Promise.all(LOCALES.map(async (l) => [l, (await getMessages({ locale: l })).nav] as const)),
+  );
   return (
     <html lang={locale} className={bvp.variable}>
       <body>

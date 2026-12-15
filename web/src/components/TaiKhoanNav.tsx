@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { docTrangThai, type TrangThai } from "@/lib/auth/trang_cua_toi";
+import ChuCoDinh from "./ChuCoDinh";
 
 // Đầu trang (màn rộng) và menu (màn hẹp) cùng hỏi một lần cho mỗi trang.
 let lanHoi: { khoa: string; hua: Promise<unknown> } | null = null;
@@ -25,7 +26,6 @@ function hoiPhien(locale: string, pathname: string): Promise<unknown> {
  * Mặc định hiện "Đăng nhập" (đa số người xem trang công khai), rồi hỏi `/api/auth/toi` sau khi trang đã hiện.
  */
 export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" }) {
-  const t = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
   const [tt, setTt] = useState<TrangThai>({ dangNhap: false });
@@ -45,14 +45,14 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" }) {
     if (pathname === "/sign-in") return null;
     return (
       <div className={lop}>
-        <Link href="/sign-in" className="btn btn-primary">{t("signIn")}</Link>
+        <Link href="/sign-in" className="btn btn-primary"><ChuCoDinh khoa="signIn" /></Link>
       </div>
     );
   }
   return (
     <div className={lop}>
-      <a href={tt.trang} className="btn btn-primary">{t("myPage")}</a>
-      <Link href="/sign-out" className="btn btn-secondary">{t("signOut")}</Link>
+      <a href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></a>
+      <Link href="/sign-out" className="btn btn-secondary"><ChuCoDinh khoa="signOut" /></Link>
     </div>
   );
 }
