@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-15 — BS5 (web): dùng khi mất mạng (service worker, trang offline VI/EN)
+
+- `web/public/sw.js` + `web/public/sw-quy-tac.js` (mới, không thêm thư viện): tải trước `/offline.html` và biểu tượng; cache-first chỉ cho `/_next/static/*` và biểu tượng; mở trang thì mạng trước, đứt mạng mới trả trang offline. KHÔNG lưu HTML đã đăng nhập hay phản hồi API (máy trường dùng chung); phản hồi `no-store`/`private` không bao giờ được lưu. Cache có phiên bản (`clubmatch-*-v1`), kích hoạt xoá cache cũ.
+- `web/public/offline.html` (VI + EN: cái gì dùng được khi mất mạng, nút thử lại); `web/src/components/DangKyOffline.tsx` (chỉ đăng ký ở production) gắn vào `web/src/app/[locale]/layout.tsx`; `web/next.config.ts` header `no-cache` cho `sw.js`; cập nhật chú thích `web/src/app/manifest.ts`.
+- `web/scripts/kiem_offline.mjs`: kiểm bằng Chromium thật (tải lại khi mất mạng hiện trang offline, cache không chứa trang động). Không chạy trong CI.
+- Tests: `web/tests/mat_mang.test.ts` (23: định tuyến, 5xx, giới hạn cache, riêng tư, cache có phiên bản, mô phỏng sw.js bằng vm, tệp tĩnh).
+- Truong đã duyệt (2026-12-15) thay 2 test bảo vệ «không có chế độ ngoại tuyến» (`web/tests/ung_dung_cai_dat.test.ts`) bằng bản siết: chỉ sw.js + sw-quy-tac.js, chỉ DangKyOffline.tsx đăng ký.
+
 ## 2026-12-15 — UI13 / UI14 / UI15 (web): đổi VI/EN không xê dịch, phiếu bốc thăm bớt màu, câu chữ liền mạch
 
 - UI13: `web/src/components/ChuCoDinh.tsx` (mới) giữ chỗ cho nhãn điều hướng bằng nhãn dài nhất của mọi ngôn ngữ (bản ẩn `aria-hidden`), nên thanh đầu trang không xê dịch khi đổi VI/EN (đo: lệch tới 34 px → 0 px trên mọi trang, 360–1440 px). `web/src/app/[locale]/layout.tsx` nạp `navMoiNgonNgu`; `NavLinks.tsx`, `TaiKhoanNav.tsx` dùng `ChuCoDinh`. `LocaleSwitch.tsx`: `scroll={false}` và giữ đúng vị trí cuộn (đổi ngôn ngữ ở giữa trang không nhảy về đầu), cờ `data-giu-yen` tắt hiệu ứng vào trang trong 1,2 giây sau khi đổi (`motion.css`).
