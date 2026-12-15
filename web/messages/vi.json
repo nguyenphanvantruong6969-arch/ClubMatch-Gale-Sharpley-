@@ -2211,7 +2211,8 @@
       "kyTen": "Chữ ký",
       "nguoiLap": "Người lập biên bản",
       "nguoiChungKien": "Người chứng kiến",
-      "ngayKy": "Ngày ký"
+      "ngayKy": "Ngày ký",
+      "pt": "{n} ({pt} phần trăm)"
     },
     "phieu": {
       "tieuDe": "Phiếu giải trình kết quả",
@@ -2252,7 +2253,7 @@
       "nvSau": "Vào nguyện vọng 3 trở xuống",
       "tuDo": "Vào CLB Tự do",
       "chuaCo": "Chưa có chỗ",
-      "pt": "{n} ({pt}%)",
+      "pt": "{n} ({pt} phần trăm)",
       "cho": "Danh sách chờ",
       "choXep": "Em đang đứng chờ",
       "choGiu": "Chỗ đang giữ cho lời mời",
@@ -2267,6 +2268,11 @@
       "phanHoiSo": "{n} trả lời trên {tong} em có kết quả.",
       "phanHoiAn": "Chưa đủ {min} câu trả lời nên chưa hiển thị phân bố.",
       "ghiChu": "Tỉ lệ tính trên số lượt xếp. Số liệu từ lần xếp thật; không có thông tin cá nhân của từng em."
+    },
+    "lienKet": {
+      "bienBan": "Biên bản bốc thăm",
+      "baoCao": "Báo cáo tổng hợp",
+      "phieu": "Phiếu giải trình"
     }
   }
 }

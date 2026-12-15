@@ -2211,7 +2211,8 @@
       "kyTen": "Signatures",
       "nguoiLap": "Prepared by",
       "nguoiChungKien": "Witness",
-      "ngayKy": "Date"
+      "ngayKy": "Date",
+      "pt": "{n} ({pt} percent)"
     },
     "phieu": {
       "tieuDe": "Result explanation slip",
@@ -2252,7 +2253,7 @@
       "nvSau": "Got third choice or lower",
       "tuDo": "Placed in the Free club",
       "chuaCo": "Not placed",
-      "pt": "{n} ({pt}%)",
+      "pt": "{n} ({pt} percent)",
       "cho": "Waitlist",
       "choXep": "Students waiting",
       "choGiu": "Seats held for offers",
@@ -2267,6 +2268,11 @@
       "phanHoiSo": "{n} answers from {tong} students with a result.",
       "phanHoiAn": "Fewer than {min} answers, so the distribution is hidden.",
       "ghiChu": "Rates are over placements. Real numbers from the actual run; no personal data of individual students."
+    },
+    "lienKet": {
+      "bienBan": "Lottery record",
+      "baoCao": "Summary report",
+      "phieu": "Explanation slips"
     }
   }
 }
