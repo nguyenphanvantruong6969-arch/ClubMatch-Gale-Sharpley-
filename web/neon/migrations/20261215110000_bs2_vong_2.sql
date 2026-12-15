@@ -20,7 +20,7 @@
 
 -- ------------------------------------------------------------------ lịch sử xếp: nhãn vòng
 alter table public.allocation_run add column if not exists vong smallint not null default 1;
-alter table public.allocation_run add column if not exists base_run_id uuid references public.allocation_run (id) on delete restrict;
+alter table public.allocation_run add column if not exists base_run_id uuid references public.allocation_run (id) on delete cascade;
 alter table public.allocation_run drop constraint if exists allocation_run_vong_check;
 alter table public.allocation_run add constraint allocation_run_vong_check check (vong in (1, 2));
 alter table public.allocation_run drop constraint if exists allocation_run_vong_cho_check;
@@ -39,12 +39,12 @@ create table if not exists public.round2_window (
   org_id       uuid not null references public.organization (id) on delete cascade,
   trang_thai   text not null default 'mo' check (trang_thai in ('mo', 'dong', 'cong_bo')),
   pham_vi      text not null default 'chua_co_cho' check (pham_vi = 'chua_co_cho'),
-  base_run_id  uuid not null references public.allocation_run (id) on delete restrict,
+  base_run_id  uuid not null references public.allocation_run (id),
   het_han      timestamptz,                          -- null: admin tự đóng
   opened_by    uuid,                                 -- không khoá ngoại: dấu vết sống sót khi xoá tài khoản
   opened_at    timestamptz not null default clock_timestamp(),
   closed_at    timestamptz,
-  run_id       uuid references public.allocation_run (id) on delete restrict,   -- lần xếp vòng 2 mới nhất (xem trước) / đã công bố
+  run_id       uuid references public.allocation_run (id),   -- lần xếp vòng 2 mới nhất (xem trước) / đã công bố
   published_at timestamptz,
   check ((trang_thai = 'cong_bo') = (published_at is not null and run_id is not null))
 );
@@ -78,7 +78,7 @@ select app.gan_chan_chi_doc('public.round2_window');
 select app.gan_chan_chi_doc('public.round2_preference');
 
 -- ------------------------------------------------------------------ ai đủ điều kiện
--- Không có chỗ ở lần vòng 1 đã chọn VÀ hiện cũng không có chỗ (chưa nhận lời mời nào). Em từng có chỗ rồi tự trả (tra_cho) KHÔNG vào đây.
+-- Không có chỗ ở lần vòng 1 đã chọn VÀ hiện cũng không có chỗ, và không đang giữ lời mời C6 mở. Em từng có chỗ rồi tự trả (tra_cho) KHÔNG vào đây.
 create or replace function app.vong2_du_dieu_kien(p_term uuid)
 returns table (membership_id uuid, day_id uuid)
 language sql stable security definer set search_path = ''
@@ -89,6 +89,8 @@ as $$
     join public.allocation_result k on k.run_id = r.id and k.membership_id = h.membership_id and k.day_id = h.day_id
     join public.membership m on m.id = h.membership_id and m.role = 'student' and m.status = 'active'
    where h.club_id is null and k.club_id is null
+     and not exists (select 1 from public.seat_offer o where o.term_id = p_term and o.membership_id = h.membership_id
+                        and o.day_id = h.day_id and o.trang_thai = 'cho')   -- đang có lời mời C6 mở thì để C6 lo, không chen vòng 2
 $$;
 revoke all on function app.vong2_du_dieu_kien(uuid) from public;
 grant execute on function app.vong2_du_dieu_kien(uuid) to service_role;
@@ -113,7 +115,7 @@ grant execute on function app.vong2_chi_tieu(uuid) to service_role;
 
 -- ------------------------------------------------------------------ kiểm tra chung cho hàm admin
 -- Trả lỗi (jsonb) hoặc null. Khoá hàng term TRƯỚC (cùng thứ tự với ghi_lan_xep), rồi đọc lại giai đoạn.
-create or replace function app.kiem_tra_vong2(p_term uuid, p_user uuid) returns jsonb
+create or replace function app.kiem_tra_vong2(p_term uuid, p_user uuid, p_them_monitoring boolean default false) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -134,13 +136,13 @@ begin
           or exists (select 1 from public.platform_admin pa where pa.user_id = p_user)) then
     return jsonb_build_object('code', 'khong_du_quyen', 'params', '{}'::jsonb);
   end if;
-  if t.phase not in ('PUBLISHED', 'APPEAL') then
+  if t.phase not in ('PUBLISHED', 'APPEAL') and not (p_them_monitoring and t.phase = 'MONITORING') then
     return jsonb_build_object('code', 'sai_giai_doan_vong_2', 'params', jsonb_build_object('giai_doan', t.phase));
   end if;
   return null;
 end $$;
-revoke all on function app.kiem_tra_vong2(uuid, uuid) from public;
-grant execute on function app.kiem_tra_vong2(uuid, uuid) to service_role;
+revoke all on function app.kiem_tra_vong2(uuid, uuid, boolean) from public;
+grant execute on function app.kiem_tra_vong2(uuid, uuid, boolean) to service_role;
 
 -- ------------------------------------------------------------------ mở / đóng vòng 2 (admin)
 create or replace function public.mo_vong_2(p_term uuid, p_het_han timestamptz default null) returns jsonb
@@ -205,7 +207,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   v_uid uuid := app.uid();
-  v_loi jsonb := app.kiem_tra_vong2(p_term, v_uid);
+  v_loi jsonb := app.kiem_tra_vong2(p_term, v_uid, true);
   w public.round2_window;
   v_nop integer;
 begin
@@ -225,3 +227,98 @@ end $$;
 
 revoke all on function public.mo_vong_2(uuid, timestamptz), public.dong_vong_2(uuid) from public, anonymous;
 grant execute on function public.mo_vong_2(uuid, timestamptz), public.dong_vong_2(uuid) to authenticated, service_role;
+
+-- ================================================================== L2: học sinh nộp danh sách vòng 2
+-- Cửa đang mở thật sự = trang_thai 'mo' và chưa quá het_han. Em chỉ chọn CLB giới hạn còn chỗ ở CHÍNH buổi em chưa có chỗ,
+-- tối đa 5 CLB theo thứ tự. CLB tuyển chọn chỉ hiện cho em đã có điểm thử thách của CLB đó (không có điểm thì không xếp được).
+create or replace function app.vong2_clb_chon_duoc(p_term uuid, p_ms uuid, p_day uuid)
+returns table (club_id uuid, name text, type text)
+language sql stable security definer set search_path = ''
+as $$
+  select c.id, c.name, c.type
+    from app.vong2_chi_tieu(p_term) k
+    join public.club c on c.id = k.club_id
+   where k.day_id = p_day and k.con_lai > 0
+     and (c.type <> 'SELECTIVE' or exists (
+            select 1 from public.score sc join public.challenge ch on ch.id = sc.challenge_id
+             where ch.club_id = c.id and sc.membership_id = p_ms))
+$$;
+revoke all on function app.vong2_clb_chon_duoc(uuid, uuid, uuid) from public;
+grant execute on function app.vong2_clb_chon_duoc(uuid, uuid, uuid) to service_role;
+
+create or replace function public.vong2_cua_toi(p_term uuid) returns jsonb
+language plpgsql stable security definer set search_path = ''
+as $$
+declare
+  v_uid uuid := app.uid();
+  w public.round2_window;
+  t public.term;
+  v_ngay jsonb;
+begin
+  if v_uid is null then return app.loi_c6('khong_dang_nhap'); end if;
+  select * into t from public.term where id = p_term;
+  select * into w from public.round2_window where term_id = p_term;
+  if t.id is null or w.term_id is null
+     or not exists (select 1 from public.membership m where m.org_id = t.org_id and m.user_id = v_uid and m.role = 'student' and m.status = 'active') then
+    return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', null);
+  end if;
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'day_id', d.id, 'label', d.label,
+           'clb', (select coalesce(jsonb_agg(jsonb_build_object('id', x.club_id, 'name', x.name, 'type', x.type) order by x.name), '[]'::jsonb)
+                     from app.vong2_clb_chon_duoc(p_term, e.membership_id, d.id) x),
+           'da_chon', (select coalesce(jsonb_agg(p.club_id order by p.rank), '[]'::jsonb)
+                         from public.round2_preference p where p.membership_id = e.membership_id and p.day_id = d.id))
+         order by d.label), '[]'::jsonb)
+    into v_ngay
+    from app.vong2_du_dieu_kien(p_term) e
+    join public.membership m on m.id = e.membership_id and m.user_id = v_uid
+    join public.session_day d on d.id = e.day_id;
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object(
+    'trang_thai', w.trang_thai, 'het_han', w.het_han, 'toi_da', 5,
+    'dang_mo', (w.trang_thai = 'mo' and (w.het_han is null or w.het_han > now())), 'ngay', v_ngay));
+end $$;
+
+create or replace function public.gui_nguyen_vong_vong2(p_term uuid, p_day uuid, p_clubs uuid[]) returns jsonb
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_uid uuid := app.uid();
+  t public.term;
+  w public.round2_window;
+  v_ms uuid;
+  v_n integer;
+  v_hop_le integer;
+begin
+  if v_uid is null then return app.loi_c6('khong_dang_nhap'); end if;
+  if app.chi_doc_dang_bat() then return app.loi_c6('che_do_chi_doc'); end if;
+  if p_day is null or p_clubs is null or coalesce(array_length(p_clubs, 1), 0) > 5 or array_position(p_clubs, null) is not null
+     or (select count(distinct x) from unnest(p_clubs) x) <> coalesce(array_length(p_clubs, 1), 0) then
+    return app.loi_c6('du_lieu_sai');
+  end if;
+  select * into t from public.term where id = p_term;
+  select m.id into v_ms from public.membership m
+   where m.org_id = t.org_id and m.user_id = v_uid and m.role = 'student' and m.status = 'active';
+  if t.id is null or v_ms is null then return app.loi_c6('khong_du_quyen'); end if;
+  -- khoá chia sẻ hàng cửa: dong_vong_2 (for update) và lần nộp loại trừ nhau, nên không có danh sách nào lọt sau lúc đóng
+  select * into w from public.round2_window where term_id = p_term for share;
+  if w.term_id is null then return app.loi_c6('vong_2_chua_mo'); end if;
+  if w.trang_thai = 'cong_bo' then return app.loi_c6('vong_2_da_cong_bo'); end if;
+  if w.trang_thai <> 'mo' or (w.het_han is not null and w.het_han <= now()) then return app.loi_c6('vong_2_da_dong'); end if;
+  if t.phase not in ('PUBLISHED', 'APPEAL') then
+    return app.loi_c6('sai_giai_doan_vong_2', jsonb_build_object('giai_doan', t.phase));
+  end if;
+  if not exists (select 1 from app.vong2_du_dieu_kien(p_term) e where e.membership_id = v_ms and e.day_id = p_day) then
+    return app.loi_c6('khong_du_quyen');
+  end if;
+  v_n := coalesce(array_length(p_clubs, 1), 0);
+  select count(*) into v_hop_le from unnest(p_clubs) x(id)
+   where exists (select 1 from app.vong2_clb_chon_duoc(p_term, v_ms, p_day) k where k.club_id = x.id);
+  if v_hop_le <> v_n then return app.loi_c6('vong_2_clb_khong_hop_le'); end if;
+  delete from public.round2_preference where membership_id = v_ms and day_id = p_day;
+  insert into public.round2_preference (term_id, org_id, membership_id, day_id, club_id, rank)
+  select p_term, t.org_id, v_ms, p_day, x.id, x.rn::smallint from unnest(p_clubs) with ordinality x(id, rn);
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('da_chon', to_jsonb(p_clubs)));
+end $$;
+
+revoke all on function public.vong2_cua_toi(uuid), public.gui_nguyen_vong_vong2(uuid, uuid, uuid[]) from public, anonymous;
+grant execute on function public.vong2_cua_toi(uuid), public.gui_nguyen_vong_vong2(uuid, uuid, uuid[]) to authenticated, service_role;

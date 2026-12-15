@@ -181,3 +181,17 @@ def test_placement_change_giu_moi_ly_do_cu(pg, ly_do):  # noqa: F811
     ghi = ("insert into public.placement_change (term_id, membership_id, day_id, club_id, ly_do) values ('%s', %s, '%s', null, '%s'); "
            % (G["TD"], MS % U["s2"], G["dD"], ly_do))
     assert _dv(pg, _vong1() + ghi, "select count(*) from public.placement_change;") == ["1"]
+
+
+def test_em_dang_giu_loi_moi_mo_khong_du_dieu_kien(pg):  # noqa: F811
+    moi = ("insert into public.seat_offer (term_id, org_id, club_id, day_id, membership_id, het_luc) select '%s', org_id, '%s', '%s', %s, now() + interval '1 day' "
+           "from public.term where id = '%s'; " % (G["TD"], G["LD"], G["dD"], MS % U["s2"], G["TD"]))
+    assert _dv(pg, _vong1() + moi, "select count(*) from app.vong2_du_dieu_kien('%s');" % G["TD"]) == ["0"]
+
+
+def test_dong_duoc_o_giai_doan_monitoring(pg):  # noqa: F811
+    pre = _vong1()
+    mo = "set local role authenticated; do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); perform public.mo_vong_2('%s'); end $$; reset role; " % (U["a1"], G["TD"])
+    mon = "update public.term set phase = 'MONITORING' where id = '%s'; " % G["TD"]
+    assert _chay(pg, "a1", pre + mo + mon, DONG)[0]["ok"]
+    assert _ma(_chay(pg, "a1", pre + mon, MO)[0]) == "sai_giai_doan_vong_2"
