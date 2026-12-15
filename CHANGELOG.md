@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-15 — UI10-FIX1 (web): dải sáng ở eyebrow trang chủ không còn làm mất nửa dòng chữ
+
+- `web/src/app/motion.css`: mask của `.text-shimmer` dùng `repeat-x` thay `no-repeat` (ngoài vùng ảnh mask chữ bị trong suốt, ảnh chụp thấy "Xếp câu lạc bộ cho t…").
+- Tests: `web/tests/chuyen_dong.test.ts` (+1: mask lặp ngang, không no-repeat).
+
 ## 2026-12-15 — UI10 / UI11 / UI12 (web): chuyển động, tải nhanh hơn, chịu tải đông, dùng thật
 
 - UI10 (chuyển động, chuyển thể các mẫu của motion-primitives, MIT, không thêm thư viện): `web/src/app/motion.css` (cuộn tới đâu hiện tới đó bằng `animation-timeline: view()`, thanh tiến độ cuộn, đầu trang nổi bóng khi cuộn, tiêu đề hiện từng từ, dải sáng chạy qua eyebrow bằng mask, viền sáng chạy quanh thẻ kết quả mẫu, quầng sáng sau nút kêu gọi, số bốc thăm lăn từng chữ số, FAQ mở / đóng mượt, menu popover trượt vào, gạch chân trượt ở thanh cổng, nút co khi nhấn, khung chờ lấp lánh). Thành phần `web/src/components/chuyen_dong/` (`ChuHienTungTu`, `SoTruot` là server, không JS; `Spotlight`, `HieuUngTroChuot` nghiêng / nam châm, `VetDieuHuong` chỉ chạy với chuột chính xác). Mọi dịch chuyển nằm trong `prefers-reduced-motion: no-preference`; chữ LCP không bắt đầu ở opacity 0; không chữ gradient, không vàng ngoài số bốc thăm. DESIGN.md: thay "nothing else moves on load" bằng quy tắc chuyển động mới.

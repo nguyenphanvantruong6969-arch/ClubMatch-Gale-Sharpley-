@@ -65,8 +65,8 @@
   /* TextShimmer: một dải sáng chạy ngang chữ nhỏ (eyebrow). Dùng mask (độ trong suốt), không tô chữ bằng gradient
      (DESIGN.md cấm background-clip: text). */
   .text-shimmer {
-    -webkit-mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% no-repeat;
-    mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% no-repeat;
+    -webkit-mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% repeat-x;
+    mask: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.35) 50%, #000 60%) var(--shimmer-x) 0 / 250% 100% repeat-x;
     animation: cm-shimmer 3.2s linear 1.2s infinite;
   }
   @keyframes cm-shimmer { from { --shimmer-x: 150%; } to { --shimmer-x: -50%; } }
