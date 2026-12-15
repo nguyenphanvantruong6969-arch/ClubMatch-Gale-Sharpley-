@@ -16,6 +16,7 @@
   var TRANG_OFFLINE = "/offline.html";
   var BIEU_TUONG = ["/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/logo.svg"];
   var TAI_TRUOC = [TRANG_OFFLINE].concat(BIEU_TUONG);
+  var GIOI_HAN_TINH = 150; // số tệp tối đa trong CACHE_TINH; vượt thì xoá tệp cũ nhất (mỗi lần triển khai sinh tệp băm mới)
 
   /** "tinh" = cache-first; "dieu_huong" = mạng trước, đứt thì trang offline; "bo_qua" = không can thiệp. */
   function phanLoai(yeuCau, goc_) {
@@ -36,9 +37,14 @@
 
   /** Chỉ lưu phản hồi thành công, cùng nguồn, và máy chủ không cấm lưu (no-store / private). */
   function duocLuu(phanHoi) {
-    if (!phanHoi || !phanHoi.ok || phanHoi.type === "opaque" || phanHoi.type === "error") return false;
+    if (!phanHoi || !phanHoi.ok || phanHoi.redirected || phanHoi.type === "opaque" || phanHoi.type === "opaqueredirect" || phanHoi.type === "error") return false;
     var cc = (phanHoi.headers && phanHoi.headers.get && phanHoi.headers.get("Cache-Control")) || "";
-    return !/no-store|private/i.test(cc);
+    return !/no-store|private/i.test(cc) && !(phanHoi.headers.has && phanHoi.headers.has("Set-Cookie"));
+  }
+
+  /** Máy chủ/cổng trả lỗi hoặc trang chắn của wifi công cộng khi mở trang: coi như mất mạng. */
+  function nenDungTrangOffline(phanHoi) {
+    return !phanHoi || phanHoi.status === 502 || phanHoi.status === 503 || phanHoi.status === 504;
   }
 
   /** Cache nào còn giữ khi kích hoạt: chỉ hai cache của phiên bản hiện tại; cache "clubmatch-*" khác bị xoá. */
@@ -58,6 +64,8 @@
     phanLoai: phanLoai,
     duocLuu: duocLuu,
     cacheCanXoa: cacheCanXoa,
+    GIOI_HAN_TINH: GIOI_HAN_TINH,
+    nenDungTrangOffline: nenDungTrangOffline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = xuat;
   else goc.ClubMatchSW = xuat;

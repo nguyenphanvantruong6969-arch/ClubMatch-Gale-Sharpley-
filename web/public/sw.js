@@ -8,7 +8,10 @@ self.addEventListener("install", function (event) {
     caches
       .open(Q.CACHE_VO)
       .then(function (cache) {
-        return cache.addAll(Q.TAI_TRUOC);
+        // Trang offline là bắt buộc; biểu tượng chỉ là phụ (một tệp 404 không được làm hỏng việc cài).
+        return cache.addAll([Q.TRANG_OFFLINE]).then(function () {
+          return Promise.all(Q.TAI_TRUOC.slice(1).map(function (u) { return cache.add(u).catch(function () {}); }));
+        });
       })
       .then(function () {
         return self.skipWaiting();
@@ -41,7 +44,15 @@ self.addEventListener("fetch", function (event) {
         return fetch(yeuCau).then(function (phanHoi) {
           if (Q.duocLuu(phanHoi)) {
             var ban = phanHoi.clone();
-            event.waitUntil(caches.open(Q.CACHE_TINH).then(function (cache) { return cache.put(yeuCau, ban); }));
+            event.waitUntil(
+              caches.open(Q.CACHE_TINH).then(function (cache) {
+                return cache.put(yeuCau, ban).then(function () {
+                  return cache.keys().then(function (ks) {
+                    return Promise.all(ks.slice(0, Math.max(0, ks.length - Q.GIOI_HAN_TINH)).map(function (k) { return cache.delete(k); }));
+                  });
+                });
+              }),
+            );
           }
           return phanHoi;
         });
@@ -51,9 +62,13 @@ self.addEventListener("fetch", function (event) {
   }
 
   // dieu_huong: phản hồi mạng trả thẳng, KHÔNG lưu. Chỉ khi fetch ném lỗi (mất mạng) mới dùng trang offline.
+  function trangOffline() {
+    return caches.match(Q.TRANG_OFFLINE, { cacheName: Q.CACHE_VO }).then(function (r) { return r || Response.error(); });
+  }
   event.respondWith(
-    fetch(yeuCau).catch(function () {
-      return caches.match(Q.TRANG_OFFLINE, { cacheName: Q.CACHE_VO });
-    }),
+    fetch(yeuCau).then(
+      function (phanHoi) { return Q.nenDungTrangOffline(phanHoi) ? trangOffline() : phanHoi; },
+      trangOffline,
+    ),
   );
 });

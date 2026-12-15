@@ -18,7 +18,7 @@ const tieuDe = await page.title();
 const co = await page.locator("text=Bạn đang ngoại tuyến").count();
 const coEn = await page.locator("text=You are offline").count();
 await ctx.setOffline(false);
-const html = (Object.values(caches).flat()).filter((p) => p.endsWith(".html") === false && !p.startsWith("/_next/static") && !/\.(png|svg)$/.test(p));
+const html = (Object.values(caches).flat()).filter((p) => p !== "/offline.html" && !p.startsWith("/_next/static") && !/\.(png|svg)$/.test(p));
 console.log(JSON.stringify({ dieuKhien, caches: Object.fromEntries(Object.entries(caches).map(([k, v]) => [k, v.length])), tieuDe, co, coEn, luuNhamTrang: html }));
 await b.close();
 if (!dieuKhien || !co || !coEn || html.length) { console.error("FAIL"); process.exit(1); }

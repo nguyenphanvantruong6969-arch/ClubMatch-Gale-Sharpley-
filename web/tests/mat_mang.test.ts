@@ -41,6 +41,9 @@ describe("duocLuu và cacheCanXoa", () => {
     expect(Q.duocLuu(ph({ type: "opaque" }))).toBe(false);
     expect(Q.duocLuu(ph({ cc: "no-store" }))).toBe(false);
     expect(Q.duocLuu(ph({ cc: "private, max-age=0" }))).toBe(false);
+    expect(Q.duocLuu({ ...ph({}), redirected: true })).toBe(false);
+    expect(Q.duocLuu(ph({ type: "opaqueredirect" }))).toBe(false);
+    expect(Q.duocLuu({ ...ph({}), headers: new Headers({ "Set-Cookie": "a=b" }) })).toBe(false);
     expect(Q.duocLuu(ph({ cc: "public, max-age=31536000, immutable" }))).toBe(true);
   });
   it("xoá cache clubmatch-* cũ, giữ cache hiện tại và cache của người khác", () => {
@@ -62,7 +65,7 @@ function chaySW(mang: (url: string) => Promise<unknown>, cacheCu: string[] = [])
     open: async (t: string) => {
       if (!kho.has(t)) kho.set(t, new Map());
       const m = kho.get(t)!;
-      return { addAll: async (ds: string[]) => ds.forEach((d) => m.set(G + d, { ok: true, url: G + d, body: "tai-truoc" })), put: async (r: unknown, p: unknown) => void m.set(key(r), p) };
+      return { add: async (d: string) => void m.set(G + d, { ok: true, url: G + d, body: "tai-truoc" }), delete: async (k: unknown) => m.delete(key(k)), keys: async () => [...m.keys()].map((url) => ({ url })), addAll: async (ds: string[]) => ds.forEach((d) => m.set(G + d, { ok: true, url: G + d, body: "tai-truoc" })), put: async (r: unknown, p: unknown) => void m.set(key(r), p) };
     },
     keys: async () => [...kho.keys()],
     delete: async (t: string) => kho.delete(t),
@@ -73,7 +76,7 @@ function chaySW(mang: (url: string) => Promise<unknown>, cacheCu: string[] = [])
     },
   };
   const self = { location: { origin: G }, addEventListener: (t: string, f: (e: unknown) => void) => (nghe[t] = f), skipWaiting: async () => {}, clients: { claim: async () => {} }, ClubMatchSW: undefined as unknown };
-  const ctx = vm.createContext({ self, caches, fetch: (r: { url: string }) => mang(r.url), importScripts: () => vm.runInContext(readFileSync(join(PUB, "sw-quy-tac.js"), "utf8"), ctx), Promise, URL });
+  const ctx = vm.createContext({ self, caches, Response: { error: () => ({ loi: true }) }, fetch: (r: { url: string }) => mang(r.url), importScripts: () => vm.runInContext(readFileSync(join(PUB, "sw-quy-tac.js"), "utf8"), ctx), Promise, URL });
   vm.runInContext(readFileSync(join(PUB, "sw.js"), "utf8"), ctx);
   const chay = async (t: string, extra: Record<string, unknown> = {}) => {
     const cho: Promise<unknown>[] = [];
@@ -86,7 +89,7 @@ function chaySW(mang: (url: string) => Promise<unknown>, cacheCu: string[] = [])
 }
 
 describe("sw.js (mô phỏng)", () => {
-  const phanHoi = (body: string, cc = "") => ({ ok: true, type: "basic", body, headers: new Headers(cc ? { "Cache-Control": cc } : {}), clone() { return this; } });
+  const phanHoi = (body: string, cc = "", status = 200) => ({ ok: status < 400, status, type: "basic", body, headers: new Headers(cc ? { "Cache-Control": cc } : {}), clone() { return this; } });
 
   it("cài: tải trước trang offline + biểu tượng vào cache có phiên bản", async () => {
     const sw = chaySW(async () => phanHoi("x"));
@@ -128,6 +131,36 @@ describe("sw.js (mô phỏng)", () => {
     await sw.chay("install");
     await sw.chay("fetch", { request: yc(`${G}/_next/static/a.js`) });
     expect(sw.kho.get(Q.CACHE_TINH)?.size ?? 0).toBe(0);
+  });
+  it("điều hướng gặp 502/503/504: trang offline; 404 vẫn trả nguyên", async () => {
+    for (const st of [502, 503, 504]) {
+      const sw = chaySW(async () => phanHoi("loi", "", st));
+      await sw.chay("install");
+      const r = (await sw.chay("fetch", { request: yc(`${G}/vi/s`, { mode: "navigate" }) })) as { url: string };
+      expect(r.url).toBe(G + "/offline.html");
+    }
+    const sw = chaySW(async () => phanHoi("khong-co", "", 404));
+    await sw.chay("install");
+    expect(((await sw.chay("fetch", { request: yc(`${G}/vi/x`, { mode: "navigate" }) })) as { status: number }).status).toBe(404);
+  });
+  it("mất mạng mà chưa có trang offline: lỗi mạng chuẩn, không phải undefined", async () => {
+    const sw = chaySW(async () => { throw new TypeError("offline"); });
+    expect(await sw.chay("fetch", { request: yc(`${G}/vi/a`, { mode: "navigate" }) })).toEqual({ loi: true });
+  });
+  it("cache tĩnh bị cắt về GIOI_HAN_TINH, giữ tệp mới", async () => {
+    const sw = chaySW(async (u) => phanHoi("js " + u));
+    await sw.chay("install");
+    const n = Q.GIOI_HAN_TINH + 5;
+    for (let i = 0; i < n; i++) await sw.chay("fetch", { request: yc(`${G}/_next/static/c${i}.js`) });
+    const k = [...sw.kho.get(Q.CACHE_TINH)!.keys()];
+    expect(k.length).toBe(Q.GIOI_HAN_TINH);
+    expect(k).toContain(`${G}/_next/static/c${n - 1}.js`);
+    expect(k).not.toContain(`${G}/_next/static/c0.js`);
+  });
+  it("biểu tượng 404 không làm hỏng việc cài", async () => {
+    const sw = chaySW(async () => phanHoi("x"));
+    await sw.chay("install");
+    expect(sw.kho.get(Q.CACHE_VO)!.has(G + "/offline.html")).toBe(true);
   });
   it("API: không respondWith, không lưu", async () => {
     const sw = chaySW(async () => phanHoi("json"));
