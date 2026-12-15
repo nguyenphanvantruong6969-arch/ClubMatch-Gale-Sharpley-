@@ -33,7 +33,9 @@ describe("bộ đếm chỗ", () => {
   it("tra mỗi 15 giây, không nhanh hơn; dùng hằng số, không số cứng", () => {
     expect(CHU_KY_DEM_CHO_GIAY).toBeGreaterThanOrEqual(15);
     const s = doc("src/components/dang_ky/DangKyForm.tsx");
-    expect(s).toMatch(/setInterval\(.*CHU_KY_DEM_CHO_GIAY \* 1000\)/);
+    // UI11: hẹn lần sau bằng khoangHoiTiep (rải đều / lùi dần), không bao giờ ngắn hơn chu kỳ (tests/hoi_cho.test.ts).
+    expect(s).toMatch(/setTimeout\(.*khoangHoiTiep\(CHU_KY_DEM_CHO_GIAY \* 1000/);
+    expect(s).not.toMatch(/setInterval\(/);
     expect(s).toMatch(/visibilityState/);
   });
   it("route chỉ trả số đếm và cho phép dùng lại 10 giây", () => {

@@ -1,0 +1,25 @@
+/**
+ * UI11: chỉ gửi xuống trình duyệt những nhóm bản dịch mà thành phần client thật sự dùng.
+ * Trước đây `<NextIntlClientProvider>` ở layout gửi CẢ tệp messages (~115 KB) vào mọi trang, kể cả trang tĩnh.
+ * Thành phần server vẫn đọc đủ bản dịch qua `getTranslations` / `useTranslations` ở máy chủ, không bị ảnh hưởng.
+ *
+ * - `NS_CHUNG`: client có mặt ở mọi trang (đầu trang, menu, đổi ngôn ngữ, đăng nhập / xuất, trang lỗi).
+ * - `NS_TRANG`: client chỉ có ở vài trang; trang đó bọc thành phần bằng `<TinNhanKhach ns={NS_TRANG.x}>`.
+ * `web/tests/tin_nhan_khach.test.ts` quét mọi tệp "use client" để không quên nhóm nào.
+ */
+export const NS_CHUNG = ["nav", "lang", "auth", "errors", "a11y"] as const;
+
+export const NS_TRANG = {
+  dangKy: ["dangKy", "hocKy"],
+  lamBai: ["lamBai"],
+  demo: ["demo"],
+} as const;
+
+type Messages = Record<string, unknown>;
+
+/** Bản sao chỉ gồm các nhóm `ns` (nhóm không có thì bỏ qua). Không đổi `messages`. */
+export function chonTinNhan(messages: Messages, ns: readonly string[]): Messages {
+  const ra: Messages = {};
+  for (const k of ns) if (k in messages) ra[k] = messages[k];
+  return ra;
+}

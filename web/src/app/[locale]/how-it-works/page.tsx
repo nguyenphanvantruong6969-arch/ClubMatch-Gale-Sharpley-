@@ -42,7 +42,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         <h1>{m("/how-it-works.title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <ol className="flow">
+      <ol className="flow reveal-group">
         {STEPS.map((s, i) => (
           <li key={s} className="flow-step">
             <span className="flow-num num" aria-hidden="true">
@@ -56,7 +56,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
           </li>
         ))}
       </ol>
-      <section className="section example">
+      <section className="section example reveal">
         <div>
           <h2>{t("exampleTitle")}</h2>
           <p>{t("exampleBody")}</p>

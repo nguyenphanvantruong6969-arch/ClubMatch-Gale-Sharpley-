@@ -3,7 +3,8 @@
     "name": "ClubMatch"
   },
   "a11y": {
-    "skip": "Bỏ qua, đến nội dung chính"
+    "skip": "Bỏ qua, đến nội dung chính",
+    "loading": "Đang tải trang"
   },
   "nav": {
     "label": "Mục chính",
@@ -1105,6 +1106,13 @@
       "rate_limited": "Thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
       "not_configured": "Đăng nhập chưa sẵn sàng trên máy chủ này.",
       "failed": "Có lỗi xảy ra. Hãy thử lại."
+    },
+    "trang": {
+      "title": "Trang này đang gặp lỗi",
+      "body": "Dữ liệu đã nhập vẫn được giữ trên máy chủ. Hãy thử lại; nếu vẫn lỗi, đợi một phút rồi tải lại trang.",
+      "retry": "Thử lại",
+      "home": "Về trang chủ",
+      "ma": "Mã lỗi: {ma}"
     }
   },
   "portal": {

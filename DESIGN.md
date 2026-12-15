@@ -119,7 +119,11 @@ Two registers share the tokens:
   only for the primary action and current selection. Fixed rem type scale (ratio ~1.25). Motion 150–250 ms,
   state only.
 - **Public site (brand register, W1):** Committed color. Kiln clay may carry 30–50 % of a fold (hero band, demo
-  stage). Fluid display type. One orchestrated reveal on the demo; nothing else moves on load.
+  stage). Fluid display type. Motion register (UI10, Truong 2026-12-15, replaces "nothing else moves on load"):
+  CSS-first patterns adapted from motion-primitives (`web/src/app/motion.css`): scroll reveal, per-word hero
+  title, shimmer eyebrow, border trail / glow on the sample result and CTA, sliding lottery digits, smooth FAQ,
+  scroll progress, pointer spotlight / tilt / magnetic on fine pointers only. Portals keep state-only motion
+  (button press, tab underline, skeleton while loading). Never delay the LCP text (no opacity 0 start).
 
 Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
 (max 72rem) with an optional side panel in `paper-shade` from 1024 px. Spacing varies for rhythm: tight inside a

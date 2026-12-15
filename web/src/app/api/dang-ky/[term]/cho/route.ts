@@ -21,5 +21,5 @@ export async function GET(_req: Request, ctx: { params: Promise<{ term: string }
   if (!token) return loi(401, "khong_dang_nhap");
   const r = await docDemand(new Rest(cfg, token), term);
   if (!r.ok) return loi(r.errors[0].code === "khong_dang_nhap" ? 401 : 503, r.errors[0].code, r.errors[0].params);
-  return Response.json({ ok: true, data: r.data, errors: [] }, { headers: { "Cache-Control": "private, max-age=10" } });
+  return Response.json({ ok: true, data: r.data, errors: [] }, { headers: { "Cache-Control": "private, max-age=10, stale-while-revalidate=20" } });
 }

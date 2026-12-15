@@ -1,6 +1,9 @@
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
+import ChuHienTungTu from "@/components/chuyen_dong/ChuHienTungTu";
+import HieuUngTroChuot from "@/components/chuyen_dong/HieuUngTroChuot";
+import Spotlight from "@/components/chuyen_dong/Spotlight";
 import ProposalLines from "@/components/ProposalLines";
 import ResultBlock from "@/components/ResultBlock";
 import { Link } from "@/i18n/navigation";
@@ -27,15 +30,18 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   return (
     <>
       <section className="band" aria-labelledby="hero-h">
+        <Spotlight />
         <div className="wrap band-grid">
           <div className="band-copy">
-            <p className="band-eyebrow">{t("hero.eyebrow")}</p>
-            <h1 id="hero-h">{t("hero.title")}</h1>
+            <p className="band-eyebrow text-shimmer">{t("hero.eyebrow")}</p>
+            <ChuHienTungTu as="h1" id="hero-h" chu={t("hero.title")} />
             <p>{t("hero.lede")}</p>
             <p className="band-actions">
-              <Link href="/demo" className="btn btn-ink">
-                {t("hero.ctaDemo")}
-              </Link>
+              <HieuUngTroChuot kieu="nam-cham">
+                <Link href="/demo" className="btn btn-ink">
+                  {t("hero.ctaDemo")}
+                </Link>
+              </HieuUngTroChuot>
               <Link href="/how-it-works" className="btn btn-line">
                 {t("hero.ctaHow")}
               </Link>
@@ -47,12 +53,12 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
       <section className="aud aud-school" aria-labelledby="school-h">
         <div className="wrap aud-grid">
-          <div>
+          <div className="reveal">
             <p className="eyebrow">{t("school.eyebrow")}</p>
             <h2 id="school-h">{t("school.title")}</h2>
             <p>{t("school.body")}</p>
           </div>
-          <dl className="ledger">
+          <dl className="ledger reveal-group">
             {POINTS.map((p) => (
               <div key={p} className="ledger-row">
                 <dt>{t(`school.points.${p}.term`)}</dt>
@@ -65,20 +71,22 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
       <section className="aud aud-family" aria-labelledby="family-h">
         <div className="wrap aud-grid">
-          <div>
+          <div className="reveal">
             <p className="eyebrow">{t("family.eyebrow")}</p>
             <h2 id="family-h">{t("family.title")}</h2>
             <p>{t("family.body")}</p>
           </div>
-          <ResultBlock />
+          <HieuUngTroChuot kieu="nghieng">
+            <ResultBlock hieuUng />
+          </HieuUngTroChuot>
         </div>
       </section>
 
       <section className="aud aud-judge" aria-labelledby="judge-h">
-        <div className="wrap">
+        <div className="wrap reveal">
           <p className="eyebrow">{t("judge.eyebrow")}</p>
           <h2 id="judge-h">{t("judge.title")}</h2>
-          <ul className="checks">
+          <ul className="checks reveal-group">
             {JUDGE.map(([r, href]) => (
               <li key={r} className="check-row">
                 <span className="check-name">{t(`judge.rows.${r}.name`)}</span>
@@ -91,10 +99,10 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
       </section>
 
       <section className="aud aud-steps" aria-labelledby="steps-h">
-        <div className="wrap">
+        <div className="wrap reveal">
           <p className="eyebrow">{t("steps.eyebrow")}</p>
           <h2 id="steps-h">{t("steps.title")}</h2>
-          <ol className="steps">
+          <ol className="steps reveal-group">
             {STEPS.map((s, i) => (
               <li key={s}>
                 <span className="step-num num" aria-hidden="true">
@@ -109,12 +117,12 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
       </section>
 
       <section className="aud aud-cta" aria-labelledby="cta-h">
-        <div className="wrap cta-grid">
+        <div className="wrap cta-grid reveal">
           <div>
             <h2 id="cta-h">{t("cta.title")}</h2>
             <p>{t("cta.body")}</p>
           </div>
-          <Link href="/demo" className="btn btn-primary">
+          <Link href="/demo" className="btn btn-primary glow">
             {t("cta.button")}
           </Link>
         </div>
