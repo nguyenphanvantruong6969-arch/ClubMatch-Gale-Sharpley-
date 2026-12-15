@@ -52,7 +52,7 @@ def test_bien_ban_admin_thay_hat_giong_va_dem(pg, actor):  # noqa: F811
     kq = _bb(pg, actor, _cong_bo(pg))
     assert kq["ok"]
     d = kq["data"]
-    assert d["run"]["seed"] == 9 or d["run"]["seed"] >= 0
+    assert isinstance(d["run"]["seed"], int) and d["run"]["seed"] >= 0
     assert len(d["run"]["input_hash"]) == 64 and len(d["run"]["result_hash"]) == 64
     assert d["khoa_luc"] is not None and d["so_lan_xep"] == 1
     assert d["tong"]["n"] == 2 and d["tong"]["so_em"] == 2
@@ -149,3 +149,23 @@ def test_phieu_anon_va_hoc_ky_khong_ton_tai(pg):  # noqa: F811
     rc, out, err = _as(pg, "a1", "", "select public.phieu_giai_trinh(gen_random_uuid())::text;")
     assert rc == 0, err
     assert _ma(json.loads(out.splitlines()[-1])) == "khong_tim_thay"
+
+
+def test_giao_vien_clb_khong_thay_buoi_cua_clb_khac(pg):  # noqa: F811
+    # s1 có thêm một buổi xếp vào FD (CLB c1 không phụ trách): c1 không được thấy hàng đó (club_id, tên, hạng).
+    them = ("insert into public.session_day (id, term_id, label, weekday) values ('%s', '%s', 'T9', 5); "
+            "insert into public.allocation_result (run_id, term_id, membership_id, day_id, club_id, rank) "
+            "select run_id, term_id, membership_id, '%s', '%s', 2 from public.allocation_result where club_id = '%s'; "
+            % ("00000000-0000-0000-0000-00000000bb09", TD, "00000000-0000-0000-0000-00000000bb09", G["FD"], G["LD"]))
+    pre = _cong_bo(pg) + them
+    kq = _gt(pg, "c1", pre)
+    assert kq["ok"] and len(kq["data"]["phieu"]) == 1
+    assert [d["club_id"] for d in kq["data"]["phieu"][0]["dong"]] == [G["LD"]]
+    assert "FD" not in json.dumps(kq) and G["FD"] not in json.dumps(kq)
+    assert len(_gt(pg, "a1", pre)["data"]["phieu"][0]["dong"]) >= 1
+
+
+def test_hat_giong_khop_term_lottery(pg):  # noqa: F811
+    rc, out, err = _as(pg, "a1", _cong_bo(pg), "select (public.bien_ban_boc_tham('%s') -> 'data' -> 'run' ->> 'seed')::int = (select seed from public.term_lottery where term_id = '%s');" % (TD, TD))
+    assert rc == 0, err
+    assert out.splitlines()[-1] == "t"

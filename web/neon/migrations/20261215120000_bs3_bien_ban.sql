@@ -114,7 +114,9 @@ begin
                                          or (l ->> 'club_id') = any (select u::text from unnest(v_clb) u))
                          ) order by sd.weekday nulls last, sd.label)
                     from public.allocation_result k join public.session_day sd on sd.id = k.day_id
-                   where k.run_id = v_run and k.membership_id = m.id) as dong
+                   where k.run_id = v_run and k.membership_id = m.id
+                     and (v_admin or m.user_id = v_uid or (cardinality(v_lop) > 0 and m.class_name = any (v_lop))
+                          or k.club_id = any (v_clb))) as dong
             from public.membership m
             left join public.profile p on p.user_id = m.user_id
             left join public.roster_entry re on re.org_id = m.org_id and re.claimed_by = m.user_id
