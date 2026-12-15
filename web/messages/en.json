@@ -1753,6 +1753,7 @@
       "danh_sach_san_sang": "Club lists for {hocKy} are ready to print.",
       "moi_vao_clb": "A seat is free for you in a club you were waiting for ({hocKy}). Please reply within 48 hours.",
       "vong_2_mo": "The school opened round 2 for students without a club ({hocKy}). Pick a club with free seats.",
+      "vong_2_ket_qua": "Round 2 is published ({hocKy}). See your result.",
       "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
       "loi_moi_huy": "Your club invitation was cancelled because the club no longer has a free seat ({hocKy}).",
       "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
@@ -2205,6 +2206,50 @@
       "vong_2_clb_khong_hop_le": "A club is invalid or full. Reload the page and choose again.",
       "sai_giai_doan_vong_2": "Round 2 only runs after round 1 results are published.",
       "chua_chon_lan_xep": "No round 1 run has been chosen."
+    },
+    "admin": {
+      "tieuDe": "Round 2 for students without a club",
+      "moTa": "Round 1 seats stay as they are. Round 2 only places students without a club into free seats, using the same seed, lottery numbers and scores.",
+      "moTrang": "Round 2 (students without a club)",
+      "sauCongBo": "Round 2 can only open after round 1 results are published.",
+      "trangThai": "Status",
+      "tt": {
+        "chuaMo": "Not open",
+        "mo": "Accepting lists",
+        "dong": "Closed, waiting to run",
+        "cong_bo": "Published"
+      },
+      "demHocSinh": "{n} eligible students, {nop} have submitted a list.",
+      "choConLai": "Remaining seats",
+      "khongClb": "No limited clubs.",
+      "cotBuoi": "Session",
+      "cotSucChua": "Capacity",
+      "cotDangGiu": "Held",
+      "cotLoiMoi": "Open offers",
+      "cotConLai": "Left",
+      "hanhDong": "Actions",
+      "hanTuChon": "Deadline (Vietnam time, optional)",
+      "mo": "Open round 2",
+      "moLai": "Reopen",
+      "dong": "Close submissions",
+      "dongGhiChu": "Close before running so lists cannot change midway.",
+      "xep": "Run round 2 trial",
+      "xepGhiChu": "Run as often as needed; each run is a new, unpublished run.",
+      "xemTruoc": "Preview",
+      "chuaXep": "No round 2 run yet.",
+      "lanMoi": "Latest run ({luc}): {xep} placed, {chua} without a seat.",
+      "cotHocSinh": "Student",
+      "cotKetQua": "Result",
+      "nguyenVong": "choice {so}",
+      "chuaCoCho": "No seat",
+      "congBo": "Publish round 2",
+      "congBoGhiChu": "Cannot be changed after publishing. Placed students are notified."
+    },
+    "ketQua": {
+      "nhan": "Round 2",
+      "chuaCoCho": "No seat in round 2",
+      "chuaCoChoGiaiThich": "The clubs you chose in round 2 are full.",
+      "daXep": "You were placed in this club in round 2 (choice {nv})."
     }
   }
 }

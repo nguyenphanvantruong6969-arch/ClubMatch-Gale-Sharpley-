@@ -552,3 +552,23 @@ revoke all on function public.vong2_dau_vao(uuid, uuid), public.ghi_vong_2(uuid,
 grant execute on function public.vong2_dau_vao(uuid, uuid), public.ghi_vong_2(uuid, uuid, integer, text, text, jsonb, text) to service_role;
 revoke all on function public.cong_bo_vong_2(uuid), public.vong2_ket_qua_cua_toi(uuid) from public, anonymous;
 grant execute on function public.cong_bo_vong_2(uuid), public.vong2_ket_qua_cua_toi(uuid) to authenticated, service_role;
+
+-- Admin: tổng quan vòng 2 (cửa, ai đủ điều kiện, đã nộp, chỗ còn lại từng CLB giới hạn). Không có dòng của từng học sinh.
+create or replace function public.vong2_tong_quan(p_term uuid) returns jsonb
+language plpgsql stable security definer set search_path = ''
+as $$
+begin
+  if app.uid() is null then return app.loi_c6('khong_dang_nhap'); end if;
+  if not public.term_admin(p_term) then return app.loi_c6('khong_du_quyen'); end if;
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object(
+    'cua', (select jsonb_build_object('trang_thai', w.trang_thai, 'het_han', w.het_han, 'run_id', w.run_id, 'published_at', w.published_at, 'opened_at', w.opened_at)
+              from public.round2_window w where w.term_id = p_term),
+    'hoc_sinh', (select count(distinct e.membership_id) from app.vong2_du_dieu_kien(p_term) e),
+    'da_nop', (select count(distinct p.membership_id) from public.round2_preference p where p.term_id = p_term),
+    'clb', (select coalesce(jsonb_agg(jsonb_build_object('club_id', c.club_id, 'name', k.name, 'day_id', c.day_id, 'suc_chua', c.suc_chua,
+                                                         'dang_giu', c.dang_giu, 'loi_moi_mo', c.loi_moi_mo, 'con_lai', c.con_lai)
+                                      order by k.name), '[]'::jsonb)
+              from app.vong2_chi_tieu(p_term) c join public.club k on k.id = c.club_id)));
+end $$;
+revoke all on function public.vong2_tong_quan(uuid) from public, anonymous;
+grant execute on function public.vong2_tong_quan(uuid) to authenticated, service_role;

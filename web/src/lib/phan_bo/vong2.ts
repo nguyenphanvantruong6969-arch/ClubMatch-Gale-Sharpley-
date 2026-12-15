@@ -30,3 +30,14 @@ export function gomDanhSach(giaTri: readonly string[], uuid: RegExp): string[] |
   if (ds.length > TOI_DA_NGUYEN_VONG_VONG2 || ds.some((x) => !uuid.test(x))) return null;
   return ds;
 }
+
+export type TongQuanVong2 = {
+  cua: { trang_thai: TrangThaiVong2; het_han: string | null; run_id: string | null; published_at: string | null; opened_at: string } | null;
+  hoc_sinh: number;
+  da_nop: number;
+  clb: { club_id: string; name: string; day_id: string; suc_chua: number; dang_giu: number; loi_moi_mo: number; con_lai: number }[];
+};
+export const docTongQuanVong2 = (rest: Rest, termId: string) => rest.rpc<TongQuanVong2>("vong2_tong_quan", { p_term: termId });
+
+export type KetQuaVong2Cua = { day_id: string; club_id: string | null; rank: number | null; reason: string };
+export const docKetQuaVong2CuaToi = (rest: Rest, termId: string) => rest.rpc<KetQuaVong2Cua[]>("vong2_ket_qua_cua_toi", { p_term: termId });

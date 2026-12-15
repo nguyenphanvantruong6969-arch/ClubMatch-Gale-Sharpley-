@@ -8,6 +8,7 @@ import json
 import pytest
 
 from test_bs2_hoc_sinh import LE, LE_SQL  # noqa: F401
+from test_bs2_vong_2 import _chay as _chay  # noqa: F401
 from test_bs2_vong_2 import HASH, _chay, _dv, _vong1  # noqa: F401
 from test_c1_phan_bo import BAT_CHI_DOC, MS, _dong, _ma, _rows  # noqa: F401
 from test_w2_rls import U, _as, pg  # noqa: F401
@@ -187,3 +188,15 @@ def test_sau_cong_bo_c6_thay_cho_moi(pg):  # noqa: F811
     cb = _ar("a1", CONG_BO.replace("select ", "", 1).rstrip(";").replace("::text", ""))
     out = _dv(pg, pre + cb, "select count(*) from app.cho_hien_tai('%s') where club_id = '%s'; select count(*) from app.vong2_du_dieu_kien('%s');" % (TD, LE, TD))
     assert out == ["1", "0"]
+
+
+def test_tong_quan_admin(pg):  # noqa: F811
+    kq = _chay(pg, "a1", _san(), "select public.vong2_tong_quan('%s')::text;" % TD)[0]
+    d = kq["data"]
+    assert kq["ok"] and d["hoc_sinh"] == 1 and d["da_nop"] == 1 and d["cua"]["trang_thai"] == "dong"
+    assert {(c["name"], c["con_lai"]) for c in d["clb"]} == {("LD", 4), ("LE", 3)}
+
+
+@pytest.mark.parametrize("actor", ["s2", "c1", "a2", "o1"])
+def test_tong_quan_chi_admin(pg, actor):  # noqa: F811
+    assert _ma(_chay(pg, actor, _san(), "select public.vong2_tong_quan('%s')::text;" % TD)[0]) == "khong_du_quyen"
