@@ -838,7 +838,17 @@ Ký hiệu áp dụng: **R** cần làm · **O** tuỳ chọn · **–** không 
 Nguồn: `docs/ke_hoach/web/KIEN_TRUC_WEB.md` §10. Chi tiết từng mục nằm trong `ke_hoach_thay_doi.json` (phụ lục web).
 - **W0 (web)** — Khung + spike động cơ · M · **xong 10/12/2026** (quyết định: A, có điều kiện, xem `docs/ke_hoach/web/W0_KET_QUA_SPIKE.md`). Tệp: `web/**`, `.github/workflows/web.yml`, `tests/test_w0_dong_co_web.py`. Không đổi mã kiosk.
 - **W1** — Trang giới thiệu (hero, tính năng, VISEF, demo TS, FAQ, VI/EN, chính sách riêng tư nháp) · M · **xong L1–L4 10/12/2026** (chờ checker MILESTONE 2). Tệp: `web/**`, `tests/test_w1_mau_demo.py`. Demo khớp động cơ kiosk 3/3 tình huống.
-- **W2** — Tài khoản + trường (RLS, Google + OTP, Brevo, Turnstile, mã mời, đồng ý, audit_log) · L · chưa làm.
+- **W2** — Tài khoản + trường (RLS, Google + OTP, Brevo, Turnstile, mã mời, đồng ý, audit_log) · L · **đã code** (W2-L1/L2, sau đó chuyển sang Neon Auth ở C0–C3; xem TIEN_DO).
 - **W3** — Học kỳ + đăng ký (nguyện vọng + huy chương 6 cách đặt, xuất Sổ nhập cho kiosk) · L · L1–L4 đã code (11/12/2026, chờ checker L4 và CI); còn Q6 và chạy với Supabase thật.
-- **W4** — Thử thách (đề, quiz có giờ phía máy chủ, chấm, phân tích) · L · chưa làm.
-- **W5** — Xếp + sau xếp trên web (bộ chuyển Postgres↔SQLite, run append-only, khiếu nại, điểm danh, lưu trữ) · L (bất biến 1–5) · chưa làm.
+- **W4** — Thử thách (đề, quiz có giờ phía máy chủ, chấm, phân tích) · L · **đã code** (W4-L1–L4, 10/12/2026; xem TIEN_DO).
+- **W5** — Xếp + sau xếp trên web (bộ chuyển Postgres↔SQLite, run append-only, khiếu nại, điểm danh, lưu trữ) · L (bất biến 1–5) · **phần lớn đã code** qua C1–C6, D1, D6 (13/12/2026); phần còn thiếu ở BS1–BS5.
+
+## BS1–BS5 (web) — bổ sung phần còn thiếu so với KIEN_TRUC_WEB §7 (thêm 15/12/2026; Truong: «Start building»)
+Giao thức: `docs/phien/BS_GIAO_THUC.md`. Năm phiên Sonnet chạy song song, mỗi mục một nhánh `claude/bs<N>-…`.
+- **BS1** — Khảo sát tuần 3 sau khi vào CLB (câu trả lời thật, chỉ số tổng, ngưỡng 5 người) · M · đang làm.
+- **BS2** — Vòng 2 cho học sinh chưa có CLB (chỗ còn trống, giữ nguyên STB và ưu tiên vòng 1) · L (bất biến 1–5) · đang làm.
+- **BS3** — Biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / lưu PDF) · M · đang làm.
+- **BS4** — So sánh giữa các học kỳ (chỉ đọc; số mô phỏng có nhãn) · M · đang làm.
+- **BS5** — Dùng khi mất mạng (service worker, không lưu dữ liệu cá nhân) · M · đang làm.
+- Bỏ: «ưu tiên bù kỳ sau» (§7.6) — ưu tiên phụ thuộc kết quả kỳ trước, trái quy tắc 2 (chống nội sinh).
+- Chờ Truong: bảng công bằng theo giới (thêm cột dữ liệu cá nhân mới).
