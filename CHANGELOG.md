@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-15 — BS3 (web): biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / Lưu PDF)
+
+- `web/neon/migrations/20261215120000_bs3_bien_ban.sql`: `public.bien_ban_boc_tham(term, run)` (admin: hạt giống, giờ khoá, dấu vết dữ liệu, người chạy, số kết quả do bốc thăm / do dữ liệu; ghép `cong_bang`) và `public.phieu_giai_trinh(term, ms)` (admin: mọi em; học sinh: chỉ phiếu mình; giáo viên CLB: chỉ hàng và dòng của CLB mình; chủ nhiệm: lớp được gán; ngoài admin từ PUBLISHED). Chỉ đọc, không bảng mới, không số bốc thăm của từng em.
+- `web/src/lib/phan_bo/bien_ban.ts` (hàm đọc, `nguonQuyetDinh`, `baoCaoTongHop` ghép D1 + C3 + C4 + C6, không đường ghi), `web/src/components/bien_ban/{BienBanView,PhieuView,BaoCaoView}.tsx`, trang `/a/[org]/hoc-ky/[term]/{bien-ban,phieu,bao-cao}`, `/t/[org]/phieu`, `/s/[org]/phieu`; liên kết từ trang xếp (admin), kết quả (học sinh), lớp (giáo viên). Khối `bs3` trong `web/messages/{vi,en}.json`. Lần xếp thử ghi «mô phỏng».
+- Tests: `tests/test_bs3_bien_ban.py` (28, đã thêm vào dòng pytest của job `rls`), `web/tests/bien_ban.test.ts` (7).
+
 ## 2026-12-15 — UI13 / UI14 / UI15 (web): đổi VI/EN không xê dịch, phiếu bốc thăm bớt màu, câu chữ liền mạch
 
 - UI13: `web/src/components/ChuCoDinh.tsx` (mới) giữ chỗ cho nhãn điều hướng bằng nhãn dài nhất của mọi ngôn ngữ (bản ẩn `aria-hidden`), nên thanh đầu trang không xê dịch khi đổi VI/EN (đo: lệch tới 34 px → 0 px trên mọi trang, 360–1440 px). `web/src/app/[locale]/layout.tsx` nạp `navMoiNgonNgu`; `NavLinks.tsx`, `TaiKhoanNav.tsx` dùng `ChuCoDinh`. `LocaleSwitch.tsx`: `scroll={false}` và giữ đúng vị trí cuộn (đổi ngôn ngữ ở giữa trang không nhảy về đầu), cờ `data-giu-yen` tắt hiệu ứng vào trang trong 1,2 giây sau khi đổi (`motion.css`).
