@@ -6,26 +6,29 @@
 BS3 — biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp. Full spec: `docs/phien/BS_GIAO_THUC.md` §BS3. Size M.
 
 ## Plan (written by Opus; ticked by Sonnet)
-- [ ] Read §0 + §BS3 and the files it names (grep + sed ≤ 80 lines)
+- [x] Read §0 + §BS3 and the files it names (grep + sed ≤ 80 lines)
 - [ ] Lots as listed in §BS3, test first, one commit per lot
 - [ ] Checks (§0), CHANGELOG entry, TIEN_DO line, merge origin/main, push, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done so far: planning only (2026-12-15, Opus).
-- In progress: —
-- Tests: —
+- Done so far: L1 (migration 20261215120000_bs3_bien_ban.sql: bien_ban_boc_tham, phieu_giai_trinh; web/src/lib/phan_bo/bien_ban.ts).
+- In progress: milestone-1 checker, then L2 (three print views).
+- Tests: tests/test_bs3_bien_ban.py (26 pass), web/tests/bien_ban.test.ts (7 pass)
 - Open problems: —
 
 ## Decisions and gotchas (keep short)
+- Báo cáo tổng hợp needs NO new SQL: composes cong_bang + thong_ke_phan_hoi + ds_khieu_nai + tong_quan_cho.
+- Club teacher sees only own-club lines of a slip (privacy); homeroom sees all lines of own class.
 - Four other BS sessions run in parallel; obey the shared-file rules in §0.
 
 ## Next steps (ordered)
-1. Lot L1.
+1. L2 print views (admin/a/.../bien-ban, phieu, bao-cao; t/ and s/ slips). 2. L3 links. 3. CHANGELOG, TIEN_DO, i18n block bs3, merge main, PR.
 
 ## Files touched
-- (none yet)
+- web/neon/migrations/20261215120000_bs3_bien_ban.sql, web/src/lib/phan_bo/bien_ban.ts, web/tests/bien_ban.test.ts, tests/test_bs3_bien_ban.py, .github/workflows/web.yml (rls line)
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-15 | Opus | branch planned | |
+| 2026-12-15 | Sonnet | L1 done | |
