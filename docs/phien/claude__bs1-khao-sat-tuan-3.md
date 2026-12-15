@@ -11,10 +11,10 @@ BS1 — khảo sát tuần 3 sau khi vào CLB. Full spec: `docs/phien/BS_GIAO_TH
 - [ ] Checks (§0), CHANGELOG entry, TIEN_DO line, merge origin/main, push, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done so far: L1 (migration `20261215100000_bs1_khao_sat_tuan3.sql` + `tests/test_bs1_khao_sat.py`, 71 passed; test_w2/w3/b2/c2/c3 still green).
-- In progress: milestone-1 checker, then L2 (student form + to-do + bell label).
-- Tests: `PATH=$PATH:/usr/lib/postgresql/16/bin python3 -m pytest -q tests/test_bs1_khao_sat.py` (local Postgres works).
-- Open problems: none.
+- Done: L1 (SQL+RLS+72 pytest), L2 (student page /s/[org]/khao-sat, to-do, bell), L3 (admin TongHopKhaoSat). Checker M1 findings fixed (shared `app.khao_sat_clb_hien` so per-club function can't defeat complementary suppression; distinct-student count).
+- In progress: merge origin/main, checker M2, push, PR, subscribe.
+- Tests: pytest tests/test_bs1_khao_sat.py (needs PATH to /usr/lib/postgresql/16/bin); web lint/typecheck/test(741)/build green; kiem_nhanh 7/7.
+- Open problems: differencing over time (admin polls while window open and sees the 6th answer) accepted; see Needs Truong.
 
 ## Decisions and gotchas (keep short)
 - Four other BS sessions run in parallel; obey the shared-file rules in §0.
@@ -34,3 +34,4 @@ BS1 — khảo sát tuần 3 sau khi vào CLB. Full spec: `docs/phien/BS_GIAO_TH
 |---|---|---|---|
 | 2026-12-15 | Opus | branch planned | |
 | 2026-12-15 | Sonnet | L1 schema+RLS+tests | |
+| 2026-12-15 | Sonnet | L2+L3, M1 fixes, checks | |

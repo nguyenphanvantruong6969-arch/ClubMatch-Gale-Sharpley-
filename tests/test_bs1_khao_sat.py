@@ -271,3 +271,9 @@ def test_chuong_mot_lan_va_ngung_khi_da_tra_loi(pg):  # noqa: F811
     assert _bao(pg, "s1", _pre(pg, 25, "insert into public.khao_sat_tuan3 (term_id, org_id, membership_id, club_id, hai_long, chon_lai) "
                                        "select '%s', org_id, id, '%s', 4, true from public.membership where id = %s;"
                                        % (TD, G["LD"], MS % U["s1"]))) == []
+
+
+def test_che_bu_ca_o_ham_theo_clb(pg):  # noqa: F811
+    """LD 5 câu, FD 2 câu: hỏi thẳng thong_ke_khao_sat_clb(LD) cũng không được trả số liệu (nếu không, tổng trừ LD lộ FD)."""
+    kq = json.loads(_doc(pg, "a1", _pre(pg, 25, _them({"LD": [5, 4, 3, 2, 1], "FD": [4, 4]})), TK_CLB % G["LD"]))
+    assert kq["ok"] and kq["data"]["tra_loi"] == 5 and kq["data"]["tong"] is None

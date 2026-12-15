@@ -175,6 +175,25 @@ $$;
 revoke all on function app.khao_sat_gop(uuid, uuid) from public;
 grant execute on function app.khao_sat_gop(uuid, uuid) to service_role;
 
+-- CLB được phép hiện số liệu riêng: có từ 5 câu trả lời. Che bù: nếu các CLB bị che gộp lại có 1..4 HỌC SINH thì tổng trừ các CLB hiện
+-- sẽ lộ họ, nên che thêm CLB hiện nhỏ nhất. Dùng chung cho thong_ke_khao_sat và thong_ke_khao_sat_clb (nếu không, hàm sau phá che bù).
+create or replace function app.khao_sat_clb_hien(p_term uuid) returns table (club_id uuid)
+language sql stable security definer set search_path = ''
+as $$
+  with dem as (
+    select k.club_id, count(*) as n from public.khao_sat_tuan3 k where k.term_id = p_term group by k.club_id
+  ), che as (
+    select count(distinct k.membership_id) as hs
+      from public.khao_sat_tuan3 k join dem d on d.club_id = k.club_id and d.n < 5 where k.term_id = p_term
+  ), nho as (
+    select d.club_id from dem d where d.n >= 5 order by d.n asc, d.club_id limit 1
+  )
+  select d.club_id from dem d, che
+   where d.n >= 5 and not (che.hs between 1 and 4 and d.club_id = (select club_id from nho))
+$$;
+revoke all on function app.khao_sat_clb_hien(uuid) from public;
+grant execute on function app.khao_sat_clb_hien(uuid) to service_role;
+
 create or replace function public.thong_ke_khao_sat(p_term uuid) returns jsonb
 language plpgsql stable security definer set search_path = ''
 as $$
@@ -193,22 +212,10 @@ begin
   if v_hs >= 5 then
     v_tong := app.khao_sat_gop(p_term, null);
   end if;
-  -- Theo CLB: chỉ CLB có từ 5 câu trả lời. Che bù: nếu phần bị che còn 1..4 câu thì tổng hiển thị trừ tổng toàn bộ sẽ lộ ra
-  -- chúng, nên che thêm CLB hiển thị nhỏ nhất để phần che gộp lại ≥ 5.
-  with dem as (
-    select k.club_id, count(*) as n from public.khao_sat_tuan3 k where k.term_id = p_term group by k.club_id
-  ), che as (
-    select coalesce(sum(n) filter (where n < 5), 0) as tong_che from dem
-  ), nho as (
-    select club_id from dem where n >= 5 order by n asc, club_id limit 1
-  ), hien as (
-    select d.club_id from dem d, che
-     where d.n >= 5 and not (che.tong_che between 1 and 4 and d.club_id = (select club_id from nho))
-  )
   select coalesce(jsonb_agg(jsonb_build_object('club_id', c.id, 'ten', c.name) || app.khao_sat_gop(p_term, c.id)
                             order by c.name, c.id), '[]'::jsonb)
     into v_clb
-    from hien h join public.club c on c.id = h.club_id;
+    from app.khao_sat_clb_hien(p_term) h join public.club c on c.id = h.club_id;
   select count(*) into v_an from (select distinct club_id from public.khao_sat_tuan3 where term_id = p_term) x;
   v_an := v_an - jsonb_array_length(v_clb);
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object(
@@ -232,7 +239,9 @@ begin
   end if;
   select count(*) into v_n from public.khao_sat_tuan3 k where k.club_id = p_club;
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object(
-    'tra_loi', v_n, 'toi_thieu', 5, 'tong', case when v_n >= 5 then app.khao_sat_gop(v_term, p_club) end));
+    'tra_loi', v_n, 'toi_thieu', 5,
+    'tong', case when exists (select 1 from app.khao_sat_clb_hien(v_term) h where h.club_id = p_club)
+                 then app.khao_sat_gop(v_term, p_club) end));
 end $$;
 
 -- ------------------------------------------------------------------ thông báo (chuông)
