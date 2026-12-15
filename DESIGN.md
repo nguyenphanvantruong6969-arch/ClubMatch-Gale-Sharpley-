@@ -251,8 +251,9 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 
 ### Result Block (signature)
 - The student's result: club name in Headline, a **Placed** chip, then the reason as one plain sentence, and, when
-  the draw decided, the **Lottery Stub**: a small gold-wash tag with a perforated left edge (CSS radial-gradient
-  mask) showing "Số bốc thăm 0427" in Figure type. Waitlist position uses the same stub. Three one-tap feedback
+  the draw decided, the **Lottery Stub**: a quiet paper ticket (raised paper, 1px dashed hairline, ink Figure-type
+  number, label in ink-soft) with one small gold dot as the only gold (UI14, Truong 2026-12-15: less colourful)
+  showing "Số bốc thăm 0427". Waitlist position uses the same stub. Three one-tap feedback
   buttons below.
 
 ### Public-site components (W1)
@@ -268,7 +269,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ## 6. Do's and Don'ts
 
 ### Do:
-- **Do** show the reason next to every result, and the gold Lottery Stub whenever the draw decided it.
+- **Do** show the reason next to every result, and the Lottery Stub (gold dot) whenever the draw decided it.
 - **Do** keep each phone screen to one task with one Kiln Clay Deep primary button in the sticky action bar.
 - **Do** use Be Vietnam Pro tabular figures for every number a student compares (seats, ranks, lottery numbers).
 - **Do** give every status a word and an icon as well as a color; test at 360 px and 200 % zoom.

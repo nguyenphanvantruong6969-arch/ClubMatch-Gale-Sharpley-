@@ -154,7 +154,7 @@
     },
     "judge": {
       "eyebrow": "For judges",
-      "title": "Three things you can check yourself.",
+      "title": "Three things a judge can check independently.",
       "rows": {
         "r1": {
           "name": "Mechanism",
@@ -211,7 +211,7 @@
     "stubNote": "This number sets the order when other students have the same standing."
   },
   "how": {
-    "lede": "Four steps. Each has a person who does it and something you can check afterwards.",
+    "lede": "The process has four steps. Each step has someone in charge and data you can check afterwards.",
     "steps": {
       "s1": {
         "name": "Register choices",
@@ -228,7 +228,7 @@
           },
           {
             "name": "Selective",
-            "body": "seats and a short entry test."
+            "body": "a fixed number of seats and a short entry test."
           }
         ],
         "medals": "In each session a student has three medals, gold, silver and bronze, to show which clubs matter most. Each club receives at most one medal."
@@ -287,7 +287,7 @@
         "items": [
           {
             "q": "Who can see my result?",
-            "a": "Planned: a student sees their own, a parent sees their child's (read only), a club teacher sees the club they run, and the school admin sees the whole school."
+            "a": "As planned, a student sees their own, a parent sees their child's (read only), a club teacher sees the club they run, and the school admin sees the whole school."
           },
           {
             "q": "What if I think a result is wrong?",
@@ -323,7 +323,7 @@
     ]
   },
   "draft": {
-    "banner": "Draft, not in force, waiting for legal advice.",
+    "banner": "This is a draft. It is not in force and is waiting for legal review.",
     "updated": "Last updated: 10 December 2026"
   },
   "privacy": {
@@ -402,15 +402,15 @@
     "scenarios": {
       "co-ban": {
         "name": "Basic",
-        "desc": "8 students, 3 clubs. Robotics has an entry test."
+        "desc": "8 students and 3 clubs. The Robotics club has an entry test."
       },
       "bang-diem": {
         "name": "Equal scores",
-        "desc": "10 students, 4 clubs. Several students tie at Robotics, so the lottery decides."
+        "desc": "10 students and 4 clubs. Several students tie at Robotics, so the lottery number decides."
       },
       "day-chuyen": {
         "name": "Chain of rejections",
-        "desc": "14 students, 4 clubs. One rejection triggers many new proposals."
+        "desc": "14 students and 4 clubs. One rejection triggers many new proposals."
       }
     },
     "clubs": {
@@ -438,15 +438,15 @@
     },
     "progress": "Step {n} of {total}",
     "now": {
-      "start": "Not started. Press Next step.",
-      "done": "Done: nobody is rejected any more. The allocation below is final."
+      "start": "Not started yet. Press Next step to see the first step.",
+      "done": "Finished, because nobody is rejected any more. The allocation below is final."
     },
     "events": {
       "propose": "Round {round}: {student} proposes to {club}.",
       "hold": "Round {round}: {club} holds a seat for {student}.",
       "reject": "Round {round}: {club} rejects {student}. Reason: {reason}.",
       "bumped": "Round {round}: {club} releases the seat held for {student}. Reason: {reason}.",
-      "out": "Round {round}: {student} has no choices left and no club."
+      "out": "Round {round}: {student} has no choices left and still has no club."
     },
     "reason": {
       "score": "students with higher test scores filled the seats",
@@ -476,7 +476,7 @@
     }
   },
   "research": {
-    "lede": "The mechanism, the properties known from the literature and the references. Sections written by the project author are left empty on purpose.",
+    "lede": "This page sets out the mechanism, the properties known from the literature and the references. Sections written by the project author are left empty on purpose.",
     "simNote": "All test numbers in the project are simulated data. This page states no figures yet.",
     "placeholder": "This section is written by the project author. It has no content yet.",
     "question": {
@@ -512,7 +512,7 @@
         "p2": "Among all stable outcomes, the student-proposing one is best for every student at once (Gale and Shapley, 1962).",
         "p3": "Reporting the true preference order is the best strategy for a student (Dubins and Freedman, 1981; Roth, 1982; Abdulkadiroğlu and Sönmez, 2003).",
         "p4": "With soft reserves these properties hold when each club's choice function is substitutable (Kominers and Sönmez, 2016). The project checks this condition before using a new choice function.",
-        "p5": "Separating a signal of how much a student cares from the preference rank, like the project's medals, follows the direction of Abdulkadiroğlu, Che and Yasuda (2015), so that students still report their rank truthfully."
+        "p5": "The project's medals separate how much a student cares from the preference rank, following Abdulkadiroğlu, Che and Yasuda (2015), so that students still report their rank truthfully."
       }
     },
     "refs": {
@@ -764,7 +764,7 @@
       "da_ton_tai": "This data already exists.",
       "du_lieu_sai": "The data is invalid or not allowed in this phase.",
       "khong_tim_thay": "Data not found, or the account is not allowed to see it.",
-      "loi_chung": "Something unexpected went wrong. Try again.",
+      "loi_chung": "Something unexpected went wrong. Please try again.",
       "ma_hoc_sinh_sai": "Student code {ma} is not valid.",
       "ma_khong_tim_thay": "No active student found with code: {ma}.",
       "ten_nhom_sai": "The group name must be 1 to 200 characters.",
@@ -1159,7 +1159,7 @@
     },
     "nhatKy": {
       "tieuDe": "Activity log",
-      "moTa": "Who changed what in your school's data, newest first. Read only.",
+      "moTa": "Who changed what in your school's data, newest first. This page is read only.",
       "mo": "Open the log"
     }
   },
@@ -1540,11 +1540,11 @@
       "media_khong_hop_le": "That file cannot be used. Choose another video or photo.",
       "media_qua_lon": "The file is larger than 30 MB. Film a shorter clip or choose a smaller file.",
       "media_qua_dai": "The video is longer than 30 seconds. Film a shorter one.",
-      "tai_len_loi": "Upload failed. Try again.",
+      "tai_len_loi": "Upload failed. Please try again.",
       "du_lieu_sai": "That request is not valid.",
       "tep_khong_hop_le": "That request is not valid.",
       "chua_cau_hinh": "The server is not ready. Try again later.",
-      "loi_chung": "Something went wrong. Try again."
+      "loi_chung": "Something went wrong. Please try again."
     }
   },
   "dongY": {
@@ -1679,7 +1679,7 @@
       "tomTat": "No errors: {them} will be added and {sua} updated.",
       "khongLoi": "No errors.",
       "daNhap": "Saved: {them} added, {sua} updated.",
-      "conLoi": "{n} rows have errors. Nothing was saved.",
+      "conLoi": "{n} rows have errors, so nothing was saved.",
       "chiHien": "The table shows {n} of {tong} rows; errors in later rows are listed below."
     },
     "cnTitle": "Homeroom teachers",

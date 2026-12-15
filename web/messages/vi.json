@@ -154,7 +154,7 @@
     },
     "judge": {
       "eyebrow": "Dành cho giám khảo",
-      "title": "Ba điều có thể tự kiểm tra.",
+      "title": "Ba điều giám khảo có thể tự kiểm tra.",
       "rows": {
         "r1": {
           "name": "Cơ chế",
@@ -211,7 +211,7 @@
     "stubNote": "Con số này quyết định thứ tự khi các bạn khác có cùng điều kiện."
   },
   "how": {
-    "lede": "Bốn bước, mỗi bước có người làm và có thứ để kiểm tra lại.",
+    "lede": "Quy trình có bốn bước. Mỗi bước có người phụ trách và có dữ liệu để kiểm tra lại.",
     "steps": {
       "s1": {
         "name": "Đăng ký nguyện vọng",
@@ -224,7 +224,7 @@
           },
           {
             "name": "Giới hạn",
-            "body": "có số chỗ."
+            "body": "có số chỗ cố định."
           },
           {
             "name": "Tuyển chọn",
@@ -277,7 +277,7 @@
             "a": "Học sinh không có đăng ký hợp lệ được xếp vào câu lạc bộ tự do ít người nhất trong buổi đó, hoà thì theo thứ tự bốc thăm. Học sinh và giáo viên chủ nhiệm đều được báo."
           },
           {
-            "q": "Nếu bị từ chối ở mọi nguyện vọng?",
+            "q": "Nếu em bị từ chối ở mọi nguyện vọng thì sao?",
             "a": "Nếu danh sách có một câu lạc bộ tự do thì điều này không xảy ra. Nếu không có, học sinh được xếp vào một câu lạc bộ tự do còn chỗ và được mời vào vòng sau."
           }
         ]
@@ -287,7 +287,7 @@
         "items": [
           {
             "q": "Ai xem được kết quả của em?",
-            "a": "Dự kiến: học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
+            "a": "Theo thiết kế dự kiến, học sinh xem phần của mình, phụ huynh xem (không sửa) phần của con, giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách, quản trị nhà trường xem toàn trường."
           },
           {
             "q": "Em thấy kết quả sai thì sao?",
@@ -323,7 +323,7 @@
     ]
   },
   "draft": {
-    "banner": "Bản nháp, chưa có hiệu lực, chờ cố vấn pháp lý.",
+    "banner": "Đây là bản nháp, chưa có hiệu lực và đang chờ cố vấn pháp lý xem lại.",
     "updated": "Cập nhật lần cuối: 10/12/2026"
   },
   "privacy": {
@@ -402,15 +402,15 @@
     "scenarios": {
       "co-ban": {
         "name": "Cơ bản",
-        "desc": "8 bạn, 3 câu lạc bộ. Robot có bài thi."
+        "desc": "8 bạn và 3 câu lạc bộ. Câu lạc bộ Robot có bài thi."
       },
       "bang-diem": {
         "name": "Điểm bằng nhau",
-        "desc": "10 bạn, 4 câu lạc bộ. Nhiều bạn cùng điểm ở Robot nên bốc thăm quyết định."
+        "desc": "10 bạn và 4 câu lạc bộ. Nhiều bạn cùng điểm ở Robot nên số bốc thăm quyết định."
       },
       "day-chuyen": {
         "name": "Chuỗi từ chối",
-        "desc": "14 bạn, 4 câu lạc bộ. Một lần từ chối kéo theo nhiều lần đề nghị lại."
+        "desc": "14 bạn và 4 câu lạc bộ. Một lần từ chối kéo theo nhiều lần đề nghị lại."
       }
     },
     "clubs": {
@@ -438,15 +438,15 @@
     },
     "progress": "Bước {n}/{total}",
     "now": {
-      "start": "Chưa bắt đầu. Bấm Bước tiếp theo.",
-      "done": "Xong: không còn ai bị từ chối. Bảng xếp bên dưới là bảng cuối cùng."
+      "start": "Chưa bắt đầu. Hãy bấm Bước tiếp theo để xem bước đầu tiên.",
+      "done": "Đã xong vì không còn ai bị từ chối. Bảng xếp bên dưới là bảng cuối cùng."
     },
     "events": {
       "propose": "Vòng {round}: {student} đề nghị vào {club}.",
       "hold": "Vòng {round}: {club} giữ chỗ cho {student}.",
       "reject": "Vòng {round}: {club} từ chối {student}. Lý do: {reason}.",
       "bumped": "Vòng {round}: {club} thôi giữ chỗ của {student}. Lý do: {reason}.",
-      "out": "Vòng {round}: {student} hết nguyện vọng, chưa có câu lạc bộ."
+      "out": "Vòng {round}: {student} đã hết nguyện vọng nhưng chưa có câu lạc bộ."
     },
     "reason": {
       "score": "các bạn có điểm thi cao hơn đã lấp đầy chỗ",
@@ -476,7 +476,7 @@
     }
   },
   "research": {
-    "lede": "Cơ chế, tính chất đã biết trong tài liệu và danh mục tham khảo. Các mục do tác giả dự án viết được để trống có chủ ý.",
+    "lede": "Trang này trình bày cơ chế, các tính chất đã biết trong tài liệu và danh mục tham khảo. Các mục do tác giả dự án viết được để trống có chủ ý.",
     "simNote": "Mọi con số kiểm thử của dự án là dữ liệu mô phỏng. Trang này chưa nêu số liệu nào.",
     "placeholder": "Mục này do tác giả dự án viết. Hiện chưa có nội dung.",
     "question": {
@@ -512,7 +512,7 @@
         "p2": "Trong mọi kết quả ổn định, bản do học sinh đề nghị tốt nhất cho mọi học sinh cùng lúc (Gale và Shapley, 1962).",
         "p3": "Khai thật thứ tự nguyện vọng là chiến lược tốt nhất cho học sinh (Dubins và Freedman, 1981; Roth, 1982; Abdulkadiroğlu và Sönmez, 2003).",
         "p4": "Với chỗ dành riêng mềm, các tính chất trên giữ được khi hàm chọn của câu lạc bộ thoả điều kiện thay thế được (Kominers và Sönmez, 2016). Dự án kiểm điều kiện này trước khi dùng một hàm chọn mới.",
-        "p5": "Tách tín hiệu mức độ quan tâm khỏi thứ hạng nguyện vọng, như huy chương của dự án, theo hướng của Abdulkadiroğlu, Che và Yasuda (2015), để học sinh vẫn khai thật thứ hạng."
+        "p5": "Huy chương của dự án tách mức độ quan tâm khỏi thứ hạng nguyện vọng, theo hướng của Abdulkadiroğlu, Che và Yasuda (2015), để học sinh vẫn khai thật thứ hạng."
       }
     },
     "refs": {
@@ -682,8 +682,8 @@
         "nhom": "Nhóm dự trữ",
         "xuat": "Tải tệp"
       },
-      "xoaBuoiHoi": "Xóa buổi {ten}? Không hoàn tác được.",
-      "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Không hoàn tác được.",
+      "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
+      "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
       "xoaHan": "Xóa hẳn"
     },
     "giaiDoan": {
@@ -752,19 +752,19 @@
       "khieu_nai_chua_du_3_ngay": "Khiếu nại mới mở {gio} giờ. Cần đủ 3 ngày (72 giờ).",
       "free_du_bao_vuot_phong": "Dự báo câu lạc bộ Tự do {clb} vượt sức chứa phòng. Chuẩn bị thêm nhóm.",
       "ten_hoc_ky_sai": "Tên học kỳ cần từ 1 đến 200 ký tự.",
-      "ten_hoc_ky_da_co": "Trường đã có học kỳ tên này. Chọn tên khác.",
+      "ten_hoc_ky_da_co": "Trường đã có học kỳ tên này. Hãy chọn tên khác.",
       "thanh_vien_toi_thieu_sai": "Số thành viên tối thiểu phải là số nguyên dương.",
       "thieu_suc_chua_phong": "Nhập sức chứa của phòng cho mỗi nhóm (số nguyên dương).",
       "thieu_so_cho": "Nhập số chỗ tối đa (số nguyên dương).",
       "thieu_ly_do_gioi_han": "Cho biết lý do không mở thêm nhóm được.",
       "thieu_loai_thu_thach": "Chọn loại thử thách.",
       "diem_san_sai": "Mốc tối thiểu phải là số nguyên từ 0 đến 10.",
-      "khong_dang_nhap": "Phiên đăng nhập đã hết hoặc chưa có. Đăng nhập lại.",
+      "khong_dang_nhap": "Phiên đăng nhập đã hết hoặc chưa có. Hãy đăng nhập lại.",
       "khong_ket_noi": "Không kết nối được máy chủ dữ liệu. Thử lại sau ít phút.",
       "da_ton_tai": "Dữ liệu này đã có rồi.",
       "du_lieu_sai": "Dữ liệu chưa hợp lệ hoặc không được phép ở giai đoạn này.",
       "khong_tim_thay": "Không tìm thấy dữ liệu, hoặc tài khoản chưa có quyền.",
-      "loi_chung": "Có lỗi không mong muốn. Thử lại.",
+      "loi_chung": "Có lỗi không mong muốn. Hãy thử lại.",
       "ma_hoc_sinh_sai": "Mã học sinh {ma} không hợp lệ.",
       "ma_khong_tim_thay": "Không tìm thấy học sinh đang học có mã: {ma}.",
       "ten_nhom_sai": "Tên nhóm cần từ 1 đến 200 ký tự.",
@@ -847,7 +847,7 @@
       "ma_moi_het_luot": "Mã mời này đã dùng hết lượt. Hãy xin trường mã mới.",
       "so_luot_sai": "Số lượt dùng phải từ 1 đến 100000.",
       "ten_mien_sai": "Tên miền không hợp lệ, hoặc là hộp thư công cộng (như gmail.com) nên không dùng để tự duyệt được.",
-      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Thử lại sau.",
+      "che_do_chi_doc": "Hệ thống đang bảo trì ở chế độ chỉ đọc. Hãy thử lại sau.",
       "chua_gan_lop": "Trường chưa gán lớp chủ nhiệm cho thầy cô. Nhờ quản trị trường gán ở trang Thành viên.",
       "khong_phai_chu_nhiem": "Người này chưa là giáo viên chủ nhiệm đang hoạt động của trường.",
       "lop_chu_nhiem_sai": "Tối đa 20 lớp, mỗi tên lớp tối đa 64 ký tự.",
@@ -1159,7 +1159,7 @@
     },
     "nhatKy": {
       "tieuDe": "Nhật ký thao tác",
-      "moTa": "Ai đã đổi gì trong dữ liệu của trường, mới nhất trước. Chỉ xem.",
+      "moTa": "Ai đã đổi gì trong dữ liệu của trường, mới nhất trước. Trang này chỉ để xem.",
       "mo": "Mở nhật ký"
     }
   },
@@ -1540,11 +1540,11 @@
       "media_khong_hop_le": "Tệp chưa dùng được. Chọn video hoặc ảnh khác.",
       "media_qua_lon": "Tệp lớn hơn 30 MB. Quay ngắn hơn hoặc chọn tệp nhỏ hơn.",
       "media_qua_dai": "Video dài hơn 30 giây. Quay lại ngắn hơn.",
-      "tai_len_loi": "Tải lên chưa được. Thử lại.",
+      "tai_len_loi": "Tải lên chưa được. Hãy thử lại.",
       "du_lieu_sai": "Yêu cầu chưa hợp lệ.",
       "tep_khong_hop_le": "Yêu cầu chưa hợp lệ.",
-      "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Thử lại sau.",
-      "loi_chung": "Có lỗi không mong muốn. Thử lại."
+      "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Hãy thử lại sau.",
+      "loi_chung": "Có lỗi không mong muốn. Hãy thử lại."
     }
   },
   "dongY": {
@@ -1679,7 +1679,7 @@
       "tomTat": "Không có lỗi: sẽ thêm {them} và cập nhật {sua} học sinh.",
       "khongLoi": "Không có lỗi.",
       "daNhap": "Đã ghi: thêm {them}, cập nhật {sua} học sinh.",
-      "conLoi": "{n} dòng có lỗi. Chưa ghi gì.",
+      "conLoi": "{n} dòng có lỗi nên chưa có dòng nào được ghi.",
       "chiHien": "Bảng chỉ hiện {n} trên {tong} dòng; lỗi ở các dòng sau liệt kê bên dưới."
     },
     "cnTitle": "Giáo viên chủ nhiệm",

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-15 — UI13 / UI14 / UI15 (web): đổi VI/EN không xê dịch, phiếu bốc thăm bớt màu, câu chữ liền mạch
+
+- UI13: `web/src/components/ChuCoDinh.tsx` (mới) giữ chỗ cho nhãn điều hướng bằng nhãn dài nhất của mọi ngôn ngữ (bản ẩn `aria-hidden`), nên thanh đầu trang không xê dịch khi đổi VI/EN (đo: lệch tới 34 px → 0 px trên mọi trang, 360–1440 px). `web/src/app/[locale]/layout.tsx` nạp `navMoiNgonNgu`; `NavLinks.tsx`, `TaiKhoanNav.tsx` dùng `ChuCoDinh`. `LocaleSwitch.tsx`: `scroll={false}` và giữ đúng vị trí cuộn (đổi ngôn ngữ ở giữa trang không nhảy về đầu), cờ `data-giu-yen` tắt hiệu ứng vào trang trong 1,2 giây sau khi đổi (`motion.css`).
+- UI14: phiếu bốc thăm (`.stub`, `web/src/app/globals.css`) thành phiếu giấy viền nét đứt, số màu mực, chỉ một chấm vàng nhỏ (trước: nền vàng cả phiếu). DESIGN.md cập nhật mô tả Lottery Stub.
+- UI15: thanh điều khiển chạy thử trên điện thoại đặt câu trạng thái thành một dòng riêng, xuống dòng thay vì cắt "…", giữ cao 3 dòng nên không nhảy giữa các bước. Câu chữ (`web/messages/vi.json`, `en.json`): làm liền mạch các câu cụt ở trang Cách hoạt động, Chạy thử, Nghiên cứu, Hỏi đáp, bản nháp pháp lý và vài thông báo lỗi ở cổng ("Thử lại." → "Hãy thử lại.").
+- Tests: `web/tests/doi_ngon_ngu.test.ts` (6: ChuCoDinh và nhãn ẩn, layout nạp nhãn mọi ngôn ngữ, khoá nav khớp hai ngôn ngữ, giữ cuộn, phiếu không tô vàng, câu trạng thái không bị cắt).
+
 ## 2026-12-15 — UI10-FIX1 (web): dải sáng ở eyebrow trang chủ không còn làm mất nửa dòng chữ
 
 - `web/src/app/motion.css`: mask của `.text-shimmer` dùng `repeat-x` thay `no-repeat` (ngoài vùng ảnh mask chữ bị trong suốt, ảnh chụp thấy "Xếp câu lạc bộ cho t…").
