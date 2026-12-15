@@ -62,8 +62,9 @@ def test_gioi_han_theo_nguoi_dung_va_theo_loai(pg):  # noqa: F811
 
 
 def test_cua_so_mot_gio_that_bai_cu_khong_tinh(pg):  # noqa: F811
+    # SUA-F3 K2: cua so la 60 phut truot theo khoi 10 phut (phu toi ~70 phut); khoi bat dau truoc do 80 phut thi khong tinh.
     cu = ("insert into %s (user_id, kind, window_start, fails) values ('%s', 'ma_moi', "
-          "date_trunc('hour', now()) - interval '1 hour', 5);" % (BANG, U["o1"]))
+          "to_timestamp(floor(extract(epoch from now() - interval '80 minutes') / 600) * 600), 5);" % (BANG, U["o1"]))
     assert _goi(pg, "o1", cu, "select public.tham_gia('AAAAAAAAAA')::text;")[0]["ok"]
 
 
