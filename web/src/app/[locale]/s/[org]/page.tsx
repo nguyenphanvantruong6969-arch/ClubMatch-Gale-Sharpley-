@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DangKyForm from "@/components/dang_ky/DangKyForm";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -76,7 +78,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />
       )}
       <div id="dang-ky">
+      <TinNhanKhach ns={NS_TRANG.dangKy}>
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={d.clb} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
+      </TinNhanKhach>
       </div>
     </div>
   );

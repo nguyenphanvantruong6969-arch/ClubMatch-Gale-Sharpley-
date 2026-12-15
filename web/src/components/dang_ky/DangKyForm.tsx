@@ -11,6 +11,7 @@ import type { Loi } from "@/lib/db/rest";
 import ChiTietClb from "./ChiTietClb";
 import { Link } from "@/i18n/navigation";
 import { buoiCanDuPhong } from "@/lib/dang_ky/goi_y";
+import { khoangHoiTiep, phanLoaiTraLoi } from "@/lib/dang_ky/hoi_cho";
 
 type Cho = Record<string, { chosen: number; capacity: number | null }>;
 type Buoc = { kieu: "chon" | "xep"; ngay: number } | { kieu: "xem" };
@@ -62,22 +63,35 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     return () => clearTimeout(h);
   }, [daSua, trangThai, luuNhap]);
 
-  // ---- bộ đếm chỗ: tra mỗi 15 giây, chỉ khi tab hiện và đang ở bước chọn
+  // ---- bộ đếm chỗ: tra khoảng 15 giây (rải đều, lùi dần khi máy chủ bận: UI11), chỉ khi tab hiện và đang ở bước chọn
   useEffect(() => {
     if (buoc.kieu !== "chon") return;
     let dung = false;
+    let hen: ReturnType<typeof setTimeout> | undefined;
+    let loi = 0;
+    const hoiSau = () => {
+      if (!dung) hen = setTimeout(() => void tai(), khoangHoiTiep(CHU_KY_DEM_CHO_GIAY * 1000, loi, Math.random()));
+    };
     const tai = async () => {
-      if (document.visibilityState !== "visible") return;
+      if (document.visibilityState !== "visible") return hoiSau();
+      let status: number | null = null;
       try {
         const r = await fetch(`/api/dang-ky/${termId}/cho`, { credentials: "same-origin" });
-        const j = (await r.json()) as { ok: boolean; data: { club_id: string; chosen: number; capacity: number | null }[] | null };
-        if (!dung && j.ok && j.data) setCho(Object.fromEntries(j.data.map((d) => [d.club_id, { chosen: d.chosen, capacity: d.capacity }])));
+        status = r.status;
+        if (r.ok) {
+          const j = (await r.json()) as { ok: boolean; data: { club_id: string; chosen: number; capacity: number | null }[] | null };
+          if (!dung && j.ok && j.data) setCho(Object.fromEntries(j.data.map((d) => [d.club_id, { chosen: d.chosen, capacity: d.capacity }])));
+        }
       } catch {
-        /* lần sau thử lại; giữ số cũ */
+        /* mất mạng: giữ số cũ, lùi dần */
       }
+      const kq = phanLoaiTraLoi(status);
+      if (kq === "dung") return; // chưa đăng nhập / yêu cầu sai: không gọi lại vô ích
+      loi = kq === "ok" ? 0 : loi + 1;
+      hoiSau();
     };
-    const h = setInterval(() => void tai(), CHU_KY_DEM_CHO_GIAY * 1000);
-    return () => { dung = true; clearInterval(h); };
+    hoiSau();
+    return () => { dung = true; clearTimeout(hen); };
   }, [buoc.kieu, termId]);
 
   const nop = async () => {

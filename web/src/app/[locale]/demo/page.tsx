@@ -2,6 +2,8 @@ import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import DemoClient from "@/components/demo/DemoClient";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,7 +22,9 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         <h1>{m("/demo.title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <DemoClient />
+      <TinNhanKhach ns={NS_TRANG.demo}>
+        <DemoClient />
+      </TinNhanKhach>
     </div>
   );
 }

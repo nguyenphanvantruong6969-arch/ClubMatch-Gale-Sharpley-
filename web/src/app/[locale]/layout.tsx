@@ -1,19 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import PhanTich from "@/components/PhanTich";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { SITE_URL } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
+import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
 import "../globals.css";
 
 const bvp = Be_Vietnam_Pro({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin", "vietnamese"],
   display: "swap",
+  // UI11: 4 độ đậm x 3 bộ chữ = 12 tệp. Tải trước cả 12 làm chúng giành băng thông với HTML và JS trên mạng chậm;
+  // để trình duyệt tự tải khi CSS cần (chữ hiện ngay bằng phông dự phòng đã chỉnh cỡ, không xô lệch bố cục).
+  preload: false,
   variable: "--font-bvp",
 });
 
@@ -44,10 +48,12 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "a11y" });
+  // UI11: chỉ nhóm bản dịch client dùng ở mọi trang; trang cần thêm thì tự bọc <TinNhanKhach>.
+  const messages = chonTinNhan(await getMessages({ locale }), NS_CHUNG);
   return (
     <html lang={locale} className={bvp.variable}>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <a href="#main" className="skip-link">
             {t("skip")}
           </a>

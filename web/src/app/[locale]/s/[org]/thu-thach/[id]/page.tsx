@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LamBai from "@/components/lam_bai/LamBai";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
@@ -49,12 +51,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const choBatDau = coTheBatDau(c, l, hocKy.phase === "OPEN", bayGio());
   return (
     <div className="wrap page portal">
+      <TinNhanKhach ns={NS_TRANG.lamBai}>
       <LamBai
         clbTen={club.name}
         choBatDau={choBatDau}
         thuThach={{ id: c.id, kind: c.kind, title: c.title, durationSec: c.duration_sec, perQuestionSec: c.kind === "QUIZ" ? c.per_question_sec : null, firstSessionCheck: c.first_session_check, closesAt: c.closes_at }}
         luot={l ? { id: l.id, attemptNo: l.attempt_no, submitted: Boolean(l.submitted_at), retakeOffered: Boolean(l.submitted_at) && l.retake_offered && l.attempt_no === 1 && choBatDau } : null}
       />
+      </TinNhanKhach>
     </div>
   );
 }

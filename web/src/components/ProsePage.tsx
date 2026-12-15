@@ -15,7 +15,7 @@ export default function ProsePage({ ns }: { ns: "privacy" | "terms" }) {
         <p className="lede">{t("lede")}</p>
       </div>
       <DraftBanner />
-      <div className="prose">
+      <div className="prose reveal-group">
         {sections.map((s) => (
           <section key={s.title}>
             <h2>{s.title}</h2>

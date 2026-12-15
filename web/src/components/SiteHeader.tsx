@@ -5,17 +5,20 @@ import LocaleSwitch from "./LocaleSwitch";
 import MenuPopover from "./MenuPopover";
 import NavLinks from "./NavLinks";
 import TaiKhoanNav from "./TaiKhoanNav";
+import VetDieuHuong from "./chuyen_dong/VetDieuHuong";
 
 export default function SiteHeader() {
   const t = useTranslations();
   return (
     <header className="site-header">
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="wrap">
         <Link href="/" className="brand">
           <Logo />
           <span>{t("brand.name")}</span>
         </Link>
         <nav className="nav-inline" aria-label={t("nav.label")}>
+          <VetDieuHuong />
           <NavLinks />
         </nav>
         <div className="header-tools">

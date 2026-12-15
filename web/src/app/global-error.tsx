@@ -1,0 +1,25 @@
+"use client";
+
+/**
+ * UI12: lỗi ở chính layout gốc (không còn bản dịch, không còn CSS của trang): một trang tối giản hai thứ tiếng,
+ * kiểu chữ inline, có nút thử lại. Hiếm khi xảy ra; chỉ để người dùng không thấy màn hình trắng.
+ */
+export default function LoiToanTrang({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  return (
+    <html lang="vi">
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f9f5f0", color: "#231c18" }}>
+        <main style={{ maxWidth: "36rem", margin: "4rem auto", padding: "0 1rem", lineHeight: 1.6 }} role="alert">
+          <h1 style={{ fontSize: "1.75rem" }}>Trang đang gặp lỗi · Something went wrong</h1>
+          <p>Hãy thử lại sau ít phút. · Please try again in a few minutes.</p>
+          <button
+            type="button"
+            onClick={() => reset()}
+            style={{ minHeight: 48, padding: "0.75rem 1.25rem", border: 0, borderRadius: 10, background: "#a14d2f", color: "#fefcf9", fontWeight: 600, cursor: "pointer" }}
+          >
+            Thử lại · Try again
+          </button>
+        </main>
+      </body>
+    </html>
+  );
+}

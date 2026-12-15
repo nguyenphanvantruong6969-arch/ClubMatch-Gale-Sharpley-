@@ -3,7 +3,8 @@
     "name": "ClubMatch"
   },
   "a11y": {
-    "skip": "Skip to main content"
+    "skip": "Skip to main content",
+    "loading": "Loading the page"
   },
   "nav": {
     "label": "Main sections",
@@ -1105,6 +1106,13 @@
       "rate_limited": "Too many attempts. Wait a few minutes and try again.",
       "not_configured": "Sign-in is not ready on this server.",
       "failed": "Something went wrong. Please try again."
+    },
+    "trang": {
+      "title": "This page ran into a problem",
+      "body": "Anything already saved is still on the server. Try again; if it keeps failing, wait a minute and reload the page.",
+      "retry": "Try again",
+      "home": "Back to home",
+      "ma": "Error code: {ma}"
     }
   },
   "portal": {

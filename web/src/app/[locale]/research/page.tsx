@@ -38,7 +38,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
 
       <Placeholder title={t("question.title")} />
 
-      <section className="section" aria-labelledby="mech-h">
+      <section className="section reveal" aria-labelledby="mech-h">
         <h2 id="mech-h">{t("mechanism.title")}</h2>
         <p>{t("mechanism.intro")}</p>
         <dl className="ledger">
@@ -54,7 +54,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         </p>
       </section>
 
-      <section className="section" aria-labelledby="prop-h">
+      <section className="section reveal" aria-labelledby="prop-h">
         <h2 id="prop-h">{t("properties.title")}</h2>
         <p>{t("properties.intro")}</p>
         <ul className="plain-list">
@@ -67,7 +67,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
       <Placeholder title={t("results.title")} />
       <Placeholder title={t("commentary.title")} />
 
-      <section className="section" aria-labelledby="refs-h">
+      <section className="section reveal" aria-labelledby="refs-h">
         <h2 id="refs-h">{t("refs.title")}</h2>
         <ol className="refs">
           {refs.map((r) => (
