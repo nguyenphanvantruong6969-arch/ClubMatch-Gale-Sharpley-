@@ -11,8 +11,8 @@ BS3 — biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp. 
 - [ ] Checks (§0), CHANGELOG entry, TIEN_DO line, merge origin/main, push, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done so far: L1 (migration 20261215120000_bs3_bien_ban.sql: bien_ban_boc_tham, phieu_giai_trinh; web/src/lib/phan_bo/bien_ban.ts).
-- In progress: milestone-1 checker, then L2 (three print views).
+- Done so far: L1+L2+L3 (views, links, i18n, CHANGELOG, TIEN_DO, PR #105). L1 (migration 20261215120000_bs3_bien_ban.sql: bien_ban_boc_tham, phieu_giai_trinh; web/src/lib/phan_bo/bien_ban.ts).
+- In progress: waiting for CI on PR #105; final checker done (minor: admin slips before PUBLISHED carry no draft chip — left as is).
 - Tests: tests/test_bs3_bien_ban.py (26 pass), web/tests/bien_ban.test.ts (7 pass)
 - Open problems: —
 
@@ -32,3 +32,4 @@ BS3 — biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp. 
 |---|---|---|---|
 | 2026-12-15 | Opus | branch planned | |
 | 2026-12-15 | Sonnet | L1 done | |
+| 2026-12-15 | Sonnet | L2/L3, PR #105, checkers x2 | club-only teachers link added on t/danh-sach |
