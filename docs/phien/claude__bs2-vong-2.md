@@ -14,7 +14,7 @@ BS2 — vòng 2 cho học sinh chưa có CLB. Full spec: `docs/phien/BS_GIAO_THU
 - Done so far: L1 (schema, residual capacity, open/close), L2 (student form), L3 (engine run, preview, publish, student result text). Checker ran after L1, L2, L3.
 - In progress: PR + CI. L4 (fairness board label) NOT done: optional; D1/cong-bang just reads `vong=1`.
 - Tests: tests/test_bs2_{vong_2,hoc_sinh,xep,dong_co}.py, web/tests/vong2*.test.ts; kiem_nhanh 7/7; web lint/typecheck/test/build green.
-- Open problems: migration NOT applied to a Neon test branch (no access); Needs Truong list is in the PR body.
+- Open problems: checker L3 findings (stale prefs MEDIUM, membership lock LOW) are in PR #107 body under Needs Truong; not fixed per planner.  migration NOT applied to a Neon test branch (no access); Needs Truong list is in the PR body.
 
 ## Decisions and gotchas (keep short)
 - Four other BS sessions run in parallel; obey the shared-file rules in §0.
