@@ -6,7 +6,7 @@
 - `web/public/offline.html` (VI + EN: cái gì dùng được khi mất mạng, nút thử lại); `web/src/components/DangKyOffline.tsx` (chỉ đăng ký ở production) gắn vào `web/src/app/[locale]/layout.tsx`; `web/next.config.ts` header `no-cache` cho `sw.js`; cập nhật chú thích `web/src/app/manifest.ts`.
 - `web/scripts/kiem_offline.mjs`: kiểm bằng Chromium thật (tải lại khi mất mạng hiện trang offline, cache không chứa trang động). Không chạy trong CI.
 - Tests: `web/tests/mat_mang.test.ts` (23: định tuyến, 5xx, giới hạn cache, riêng tư, cache có phiên bản, mô phỏng sw.js bằng vm, tệp tĩnh).
-- CHỜ TRUONG: `web/tests/ung_dung_cai_dat.test.ts` (2 test «không có chế độ ngoại tuyến») đang đỏ vì cấm service worker; xem `docs/phien/BS5_DE_XUAT_SUA_BAO_VE.md` (không tự sửa test bảo vệ).
+- Truong đã duyệt (2026-12-15) thay 2 test bảo vệ «không có chế độ ngoại tuyến» (`web/tests/ung_dung_cai_dat.test.ts`) bằng bản siết: chỉ sw.js + sw-quy-tac.js, chỉ DangKyOffline.tsx đăng ký.
 
 ## 2026-12-15 — UI13 / UI14 / UI15 (web): đổi VI/EN không xê dịch, phiếu bốc thăm bớt màu, câu chữ liền mạch
 

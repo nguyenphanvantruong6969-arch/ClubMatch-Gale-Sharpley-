@@ -24,3 +24,5 @@ describe("chế độ ngoại tuyến: phạm vi hẹp (BS5)", () => {
 });
 ```
 Nếu Truong KHÔNG muốn service worker: bỏ commit `BS5 L1` (`git revert`), đóng PR.
+
+> Truong đã duyệt áp dụng đề xuất này (2026-12-15); đã áp dụng ở commit sau commit BS5 L1.
