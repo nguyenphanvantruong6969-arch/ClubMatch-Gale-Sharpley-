@@ -33,6 +33,11 @@ describe("BS4 so sánh học kỳ", () => {
     expect(r[1].diem[0]).toEqual({ nhuCau: 5, cho: 0, tiSo: null });
   });
 
+  it("CLB tự do (cho null) không làm hỏng tỉ số", () => {
+    const r = xuHuongClb([ky({ ten: "HK1", theo_clb: [{ ten: "Tự do", nhu_cau: 4, cho: null }] })]);
+    expect(r[0].diem[0]).toEqual({ nhuCau: 4, cho: 0, tiSo: null });
+  });
+
   it("hướng đổi: cần hai kỳ có số liệu, dưới ngưỡng là đứng yên", () => {
     expect(huongDoi([70])).toBeNull();
     expect(huongDoi([null, 70, null])).toBeNull();

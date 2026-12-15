@@ -10,7 +10,7 @@ export type KyTho = {
   tong: { n: number; so_em: number; nv1: number; top2: number; tu_do: number; chua_co: number; cham_boc_tham: number };
   phan_hoi: { tra_loi: number; diem_tb: number | null };
   khieu_nai: number;
-  theo_clb: { ten: string; nhu_cau: number; cho: number }[];
+  theo_clb: { ten: string; nhu_cau: number; cho: number | null }[]; // cho null: CLB tự do, không giới hạn chỗ
 };
 export type SoSanh = { toi_thieu: number; ky: KyTho[] };
 
@@ -52,7 +52,7 @@ export function xuHuongClb(ky: readonly KyTho[]): XuHuongClb[] {
       if (!e) { e = { ten: c.ten.trim(), diem: ky.map(() => null), tong: 0 }; m.set(kh, e); }
       const cu = e.diem[i];
       const nhuCau = (cu?.nhuCau ?? 0) + c.nhu_cau;
-      const cho = (cu?.cho ?? 0) + c.cho;
+      const cho = (cu?.cho ?? 0) + (c.cho ?? 0);
       e.diem[i] = { nhuCau, cho, tiSo: cho > 0 ? Math.round((nhuCau / cho) * 100) / 100 : null };
       e.tong += c.nhu_cau;
     }
@@ -78,4 +78,16 @@ export function hangXuat(
       d.moPhong ? `${d.ten} (${nhan})` : d.ten, d.soEm, d.n, d.nv1, d.top2, d.chuaCo, d.bocTham, d.hailong, d.traLoi, d.khieuNai,
     ]),
   ];
+}
+
+/** Trang tính cho Excel: trang 1 so sánh kỳ, trang 2 nhu cầu từng CLB (cột là kỳ, ô là "nhu cầu / chỗ"). */
+export function trangXlsxSoSanh(
+  ky: readonly KyTho[],
+  nhan: { tieuDe: readonly string[]; moPhong: string; khongCo: string; trangTong: string; trangClb: string; cotClb: string },
+): { ten: string; dong: (string | number | null)[][] }[] {
+  const hang = hangXuat(ky, nhan.tieuDe, nhan.moPhong);
+  const clb = xuHuongClb(ky);
+  const dauClb = [nhan.cotClb, ...ky.map((k) => (k.mo_phong ? `${k.ten} (${nhan.moPhong})` : k.ten))];
+  const dongClb = clb.map((c) => [c.ten, ...c.diem.map((d) => (d ? `${d.nhuCau} / ${d.cho}` : nhan.khongCo))]);
+  return [{ ten: nhan.trangTong, dong: hang }, { ten: nhan.trangClb, dong: [dauClb, ...dongClb] }];
 }

@@ -2172,5 +2172,69 @@
       "sau": "Trang sau",
       "so": "Trang {so}"
     }
+  },
+  "bs4": {
+    "tieuDe": "So sánh giữa các học kỳ",
+    "lede": "Đặt các học kỳ đã công bố cạnh nhau: tỉ lệ vào nguyện vọng 1, vào hai nguyện vọng đầu, chưa có chỗ, do bốc thăm quyết định, mức hài lòng, số khiếu nại và nhu cầu từng CLB.",
+    "lienKet": "So sánh các học kỳ",
+    "lienKetMoTa": "Xem các học kỳ đã công bố cạnh nhau, theo từng chỉ số.",
+    "veHocKy": "Về danh sách học kỳ",
+    "moPhong": "mô phỏng",
+    "chuaCo": "Chưa có học kỳ nào đã công bố và đã chọn lần xếp để so sánh.",
+    "chuaCoGhiChu": "Học kỳ chỉ xuất hiện sau khi được công bố. Mỗi học kỳ lấy đúng một lần xếp: lần đã chọn.",
+    "gomThu": "Hiện cả học kỳ chưa công bố",
+    "gomThuBo": "Chỉ học kỳ đã công bố",
+    "canhBaoMoPhong": "Có học kỳ chưa công bố trong bảng: số liệu của học kỳ đó là số «mô phỏng», chưa phải kết quả chính thức.",
+    "donVi": "Tỉ lệ tính trên số lượt xếp (một em ở một buổi). Chỉ số hài lòng lấy từ phản hồi 1 đến 3 của học sinh (C3), chỉ hiện khi có ít nhất {n} người trả lời.",
+    "bang": {
+      "tieuDe": "Bảng số liệu",
+      "ky": "Học kỳ",
+      "em": "Số em",
+      "luot": "Số lượt",
+      "nv1": "Nguyện vọng 1",
+      "top2": "Hai nguyện vọng đầu",
+      "chuaCo": "Chưa có chỗ",
+      "bocTham": "Bốc thăm chạm tới",
+      "hailong": "Hài lòng (1 đến 3)",
+      "traLoi": "Số trả lời",
+      "khieuNai": "Khiếu nại",
+      "khongDu": "chưa đủ {n} trả lời"
+    },
+    "bieuDo": {
+      "tieuDe": "Từng chỉ số qua các học kỳ",
+      "nv1": "Vào nguyện vọng 1 (phần trăm)",
+      "top2": "Vào hai nguyện vọng đầu (phần trăm)",
+      "chuaCo": "Chưa có chỗ (phần trăm)",
+      "bocTham": "Bốc thăm chạm tới (phần trăm)",
+      "hailong": "Hài lòng (1 đến 3)",
+      "khieuNai": "Số khiếu nại",
+      "tang": "tăng",
+      "giam": "giảm",
+      "dung": "gần như không đổi",
+      "khongDu": "chưa đủ số liệu",
+      "moTa": "Biểu đồ cột: {ten}. {chuoi}.",
+      "gachCheo": "Cột gạch chéo là số mô phỏng"
+    },
+    "clb": {
+      "tieuDe": "Nhu cầu từng CLB",
+      "lede": "Số em đã nộp nguyện vọng vào CLB, ghép theo tên CLB giữa các học kỳ. Tỉ số là nhu cầu chia chỗ; trên 1 nghĩa là nhiều em muốn hơn số chỗ.",
+      "ten": "CLB",
+      "khongCo": "không có",
+      "cho": "{nhuCau} em, {cho} chỗ",
+      "choKhong": "{nhuCau} em, chưa có chỗ",
+      "tiSo": "{v} lần số chỗ"
+    },
+    "xuat": "Tải Excel",
+    "tenTep": "so-sanh-hoc-ky.xlsx",
+    "trangTong": "So sánh kỳ",
+    "trangClb": "Nhu cầu CLB",
+    "loi": {
+      "du_lieu_sai": "Yêu cầu không hợp lệ.",
+      "khong_dang_nhap": "Cần đăng nhập.",
+      "khong_du_quyen": "Bạn không có quyền xem so sánh này.",
+      "khong_tim_thay": "Không tìm thấy trường.",
+      "chua_cau_hinh": "Máy chủ chưa được cấu hình.",
+      "loi_chung": "Chưa tải được, thử lại sau."
+    }
   }
 }
