@@ -2210,7 +2210,7 @@
       "khao_sat_chua_mo": "The survey is not open yet.",
       "khao_sat_da_dong": "The survey is closed and can no longer be changed.",
       "du_lieu_sai": "The answer is not valid. Pick a satisfaction score, choose yes or no, and keep the comment under 300 characters.",
-      "khong_du_quyen": "You do not have this club this term.",
+      "khong_du_quyen": "This survey is only for students who have a club this term.",
       "khong_dang_nhap": "Please sign in.",
       "che_do_chi_doc": "The system is in read-only maintenance. Please try again later.",
       "loi_chung": "Could not save. Please try again later."

@@ -86,7 +86,7 @@ export function kiemTraGui(d: DauVaoGui): KetQuaKiem {
   if (!Number.isInteger(hl) || hl < 1 || hl > 5) return { ok: false };
   if (d.chon_lai !== "1" && d.chon_lai !== "0") return { ok: false };
   const nx = typeof d.nhan_xet === "string" ? d.nhan_xet.trim() : "";
-  if ([...nx].length > NHAN_XET_TOI_DA) return { ok: false };
+  if ([...nx].length > NHAN_XET_TOI_DA || nx.includes("\u0000")) return { ok: false };
   return { ok: true, hai_long: hl, chon_lai: d.chon_lai === "1", nhan_xet: nx === "" ? null : nx };
 }
 
