@@ -3,7 +3,6 @@
 
 Fixture như test_bs2_vong_2: s1 có chỗ ở LD, s2 chưa có chỗ (buổi dD). Thêm CLB LE (giới hạn, 3 chỗ) cùng buổi để có thứ tự để chọn.
 """
-import json
 
 import pytest
 

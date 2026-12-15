@@ -8,7 +8,6 @@ import json
 import pytest
 
 from test_bs2_hoc_sinh import LE, LE_SQL  # noqa: F401
-from test_bs2_vong_2 import _chay as _chay  # noqa: F401
 from test_bs2_vong_2 import HASH, _chay, _dv, _vong1  # noqa: F401
 from test_c1_phan_bo import BAT_CHI_DOC, MS, _dong, _ma, _rows  # noqa: F401
 from test_w2_rls import U, _as, pg  # noqa: F401
