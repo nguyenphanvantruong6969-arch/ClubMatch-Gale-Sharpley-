@@ -73,7 +73,7 @@ export default async function Page({ params, searchParams }: {
       {dau}
       {coMoPhong && <ThongBao loai="info" tieuDe={t("canhBaoMoPhong")} />}
       <p className="muted">{t("donVi", { n: toi_thieu })}</p>
-      <p>{chuyen.props.children} <a className="btn btn-secondary" href={xuat}>{t("xuat")}</a></p>
+      <p><a className="btn btn-secondary" href={gomThu ? goc : `${goc}?thu=1`}>{gomThu ? t("gomThuBo") : t("gomThu")}</a> <a className="btn btn-secondary" href={xuat}>{t("xuat")}</a></p>
 
       <section className="section" aria-labelledby="ss-ve">
         <h2 id="ss-ve">{t("bieuDo.tieuDe")}</h2>
@@ -87,7 +87,7 @@ export default async function Page({ params, searchParams }: {
               <div key={c.ma}>
                 <BieuDoCot ten={ten} max={c.max} dinhDang={c.dinhDang} idMau={`bs4-${c.ma}`}
                   moTa={t("bieuDo.moTa", { ten, chuoi })}
-                  cot={hang.map((x, i) => ({ nhan: x.ten, v: c.chuoi[i], moPhong: x.moPhong }))} />
+                  cot={hang.map((x, i) => ({ nhan: x.moPhong ? `${x.ten} (${t("moPhong")})` : x.ten, v: c.chuoi[i], moPhong: x.moPhong }))} />
                 {h && <p className="muted">{t(`bieuDo.${h}` as never)}</p>}
               </div>
             );
