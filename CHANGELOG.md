@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — UX16 (web): ô nhập mã mời mượt hơn
+
+- `web/src/components/thanh_vien/OMaMoi.tsx` (mới, client): viết hoa và bỏ cách/gạch ngay khi gõ; dán nguyên đường dẫn `…/join?ma=…` (kể cả kèm chữ khác trong tin nhắn) vẫn lấy đúng mã; đếm `n/10 ký tự`; báo ký tự lạ / thừa ký tự ngay (`aria-live`); nút gửi chỉ bật khi đủ 10 ký tự. Bỏ `maxLength` để dán đường dẫn không bị cắt.
+- `web/src/lib/thanh_vien/ma_moi.ts` (mới, thuần): `boMaMoi`, `chuanHoaMaMoi` (nhận thêm gạch và đường dẫn; luật 10 chữ/số giữ nguyên), `trangThaiGo`, `hienMaMoi`; `du_lieu.ts` xuất lại `chuanHoaMaMoi` nên máy chủ và trình duyệt dùng một luật.
+- `web/src/app/[locale]/join/page.tsx` dùng `OMaMoi`; `web/messages/{vi,en}.json` (`thamGia.dem/du/kyTuLa/thua`, `maHint`); `globals.css` (`.hint-loi`, viền đỏ khi `aria-invalid`).
+- Tests: `web/tests/ux16_o_nhap_ma.test.ts` (4). Kiểm tay bằng Chromium 390 px: gõ "abc d" → "ABCD", nút tắt, "4/10 ký tự"; dán câu có đường dẫn → "ABCDE12345", nút bật.
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.

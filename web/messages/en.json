@@ -1617,10 +1617,14 @@
     "title": "Join a school",
     "lede": "Enter the invite code your school sent, or scan its QR code. Once the school approves, you are in.",
     "ma": "Invite code",
-    "maHint": "10 letters and digits, any case.",
+    "maHint": "10 letters and digits, not case-sensitive. You can also paste the whole link from the message.",
     "nut": "Join",
     "nutDangNhap": "Sign in to join",
-    "choDuyet": "Request sent. The school will approve it; sign in again after that."
+    "choDuyet": "Request sent. The school will approve it; sign in again after that.",
+    "dem": "{n}/{tong} characters",
+    "du": "All 10 characters entered.",
+    "kyTuLa": "The code has only letters and digits. Check the last character you typed.",
+    "thua": "The code is longer than 10 characters. Check it again."
   },
   "thanhVien": {
     "title": "Members",
