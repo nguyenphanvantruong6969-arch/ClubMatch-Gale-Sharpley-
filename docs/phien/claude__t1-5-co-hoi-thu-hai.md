@@ -8,8 +8,8 @@ admin-opened in MONITORING at publication +14..+18 days. Approved by Truong 2026
 Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_CHECKER.md`.
 
 ## Plan (written by Opus; ticked by the writer)
-- [ ] L0 verify (Selective rule in main round; BS2 residual vs B6 holds / waitlisters)
-- [ ] L1 residual seats for `doi_clb`
+- [x] L0 verify (Selective rule in main round; BS2 residual vs B6 holds / waitlisters)
+- [x] L1 residual seats for `doi_clb`
 - [ ] L2 scope, window, eligibility, ly_do, guards (migration)
 - [ ] L3 engine reuse + guards + label
 - [ ] L4 publish transaction, waitlist cleanup, no later offers
@@ -17,9 +17,10 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 - [ ] L6 checks, CHANGELOG, TIEN_DO, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done so far: protocol, handoff and Duet prompts written by Opus. No code. An earlier coder session was stopped by Truong's request before it did anything.
-- In progress: —
-- Tests: —
+- Done: L0 findings; L1 `app.c6_ung_vien` (shared C6 predicate, `moi_cho_trong` now reads it), `app.da_doi_co_hoi_2`,
+  `app.vong2_chi_tieu_doi` in `web/neon/migrations/20261221090000_t15_doi_clb.sql`.
+- In progress: L2.
+- Tests: `tests/test_t15_doi_clb.py` 8 passed; related BS2/C6/F1/D6/BS1 258 passed.
 - Open problems: —
 
 ## Decisions and gotchas (keep short)
@@ -63,6 +64,7 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 |---|---|---|---|
 | 2026-12-20 | Opus | Branch, protocol, handoff | Truong approved defaults 1–9; 10 open |
 | 2026-12-20 | Opus | Rewrote protocol onto BS2; Duet prompts | Truong: plan only, Duet codes |
+| 2026-12-20 | writer | L0 findings, L1 residual seats | checker pass done by writer (no create_session) |
 
 ## Sessions
 | Role | Session id | Started |
