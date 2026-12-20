@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """T1-5 "Cơ hội thứ hai": BS2 vòng 2 phạm vi `doi_clb` (đổi CLB trên chỗ dư, danh sách chờ đi trước, ưu tiên đóng băng).
 
-Fixture của C1/C3 (học kỳ TD, buổi dD, CLB LD giới hạn 5 chỗ, FD tự do) + 6 học sinh h1..h6 + CLB CE (giới hạn 3), CF (giới hạn 2),
+Fixture của C1/C3 (học kỳ TD, buổi dD, CLB LD giới hạn 5 chỗ, FD tự do) + 6 học sinh q1..q6 + CLB CE (giới hạn 3), CF (giới hạn 2),
 CS (tuyển chọn 3, điểm đạt 5). Lần xếp vòng 1 do từng test dựng (kể cả dòng chờ C6 trong `lines`), rồi học kỳ sang MONITORING,
 công bố cách đây 15 ngày (audit_log, như BS1). Mỗi lần thử nằm trong BEGIN ... ROLLBACK. Dữ liệu MÔ PHỎNG.
 """
@@ -14,7 +14,7 @@ from test_w2_rls import U, _as, pg  # noqa: F401
 from test_w3_rls import G, du_lieu_w3  # noqa: F401
 
 TD = G["TD"]
-HS = ["h%d" % i for i in range(1, 7)]
+HS = ["q%d" % i for i in range(1, 7)]
 for _i, _h in enumerate(HS):
     U[_h] = "00000000-0000-0000-0000-0000000015%02x" % (0xa1 + _i)
 CLB = {"CE": ("LIMITED", 3), "CF": ("LIMITED", 2), "CS": ("SELECTIVE", 3)}
@@ -48,17 +48,18 @@ def dong(hs, club=None, rank=None, lottery=None, cho=()):
             % (ms(hs), G["dD"], "null" if club is None else "'%s'" % G[club], "null" if rank is None else rank, so, lines))
 
 
-def vong1(*rows, phase="MONITORING", ngay_cong_bo=15):
+def vong1(*rows, phase="MONITORING", ngay_cong_bo=15):  # ngay_cong_bo None: chưa từng công bố
     """SQL quyền chủ: dữ liệu nền + khoá hạt giống + ghi/chọn lần xếp vòng 1 + giai đoạn + mốc công bố (audit_log)."""
     body = ("perform public.lay_hat_giong('%s', '%s'); perform public.ghi_lan_xep('%s', '%s', "
             "(select seed from public.term_lottery where term_id = '%s'), '%s', '%s', jsonb_build_array(%s));"
             % (TD, U["a1"], TD, U["a1"], TD, "1" * 64, "a" * 64, ", ".join(rows)))
     return (NEN + "set local role service_role; do $x$ begin " + body + " end $x$; reset role; "
             "update public.allocation_run set chosen_at = now() where term_id = '%s' and vong = 1; "
-            "update public.term set phase = '%s' where id = '%s'; "
-            "insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after, at) "
+            "update public.term set phase = '%s' where id = '%s'; " % (TD, phase, TD)
+            + ("" if ngay_cong_bo is None else
+               "insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after, at) "
             "select org_id, null, 'chuyen_giai_doan', 'term', id, '{\"phase\":\"ALLOCATED\"}', '{\"phase\":\"PUBLISHED\"}', "
-            "now() - interval '%d days' from public.term where id = '%s'; " % (TD, phase, TD, ngay_cong_bo, TD))
+            "now() - interval '%d days' from public.term where id = '%s'; " % (ngay_cong_bo, TD)))
 
 
 def chay(pg, actor, pre, *cau):  # noqa: F811
@@ -85,19 +86,19 @@ def chi_tieu(club, ham="vong2_chi_tieu_doi"):
 
 
 # ------------------------------------------------------------------ L0 / L1: chỗ dư
-# Vòng 1: s1, h1 ở LD; h2 ở CF (nguyện vọng 2) và đứng chờ LD (hạng 1, vị trí 1); h3 ở FD.
-CO_NGUOI_CHO = (dong("s1", "LD", 1), dong("h1", "LD", 1), dong("h2", "CF", 2, cho=[("LD", 1, 1)]), dong("h3", "FD", 1))
+# Vòng 1: s1, q1 ở LD; q2 ở CF (nguyện vọng 2) và đứng chờ LD (hạng 1, vị trí 1); q3 ở FD.
+CO_NGUOI_CHO = (dong("s1", "LD", 1), dong("q1", "LD", 1), dong("q2", "CF", 2, cho=[("LD", 1, 1)]), dong("q3", "FD", 1))
 
 
 def test_l0_chua_co_cho_dem_cho_dang_giu_cho_w1(pg):  # noqa: F811
-    """L0 b (ghi nhận, không sửa): h2 đang vướng lời mời mở ở CE nên C6 (B6) cố ý để trống chỗ ở LD cho h2; phạm vi cũ
+    """L0 b (ghi nhận, không sửa): q2 đang vướng lời mời mở ở CE nên C6 (B6) cố ý để trống chỗ ở LD cho q2; phạm vi cũ
     `chua_co_cho` vẫn đếm chỗ đó là còn (5 - 2 = 3). Quy tắc 1: số của `chua_co_cho` giữ nguyên; xem "Needs Truong"."""
-    pre = vong1(*CO_NGUOI_CHO) + moi("h2", "CE")
+    pre = vong1(*CO_NGUOI_CHO) + moi("q2", "CE")
     assert dv(pg, pre, chi_tieu("LD", "vong2_chi_tieu")) == ["5,2,0,3"]
 
 
 def test_doi_clb_dong_cho_dang_giu_b6(pg):  # noqa: F811
-    pre = vong1(*CO_NGUOI_CHO) + moi("h2", "CE")
+    pre = vong1(*CO_NGUOI_CHO) + moi("q2", "CE")
     assert dv(pg, pre, chi_tieu("LD")) == ["5,2,0,0"]
 
 
@@ -108,30 +109,241 @@ def test_doi_clb_dong_clb_con_nguoi_cho_du_dieu_kien(pg):  # noqa: F811
 
 def test_doi_clb_mo_khi_nguoi_cho_da_tung_duoc_moi(pg):  # noqa: F811
     """Cùng vị từ với moi_cho_trong: em đã có lời mời của CLB này (dù đã từ chối) không còn là người chờ."""
-    pre = vong1(*CO_NGUOI_CHO) + moi("h2", "LD", "tu_choi")
+    pre = vong1(*CO_NGUOI_CHO) + moi("q2", "LD", "tu_choi")
     assert dv(pg, pre, chi_tieu("LD")) == ["5,2,0,3"]
 
 
 def test_doi_clb_mo_khi_nguoi_cho_da_co_cho_tot_hon(pg):  # noqa: F811
-    rows = (dong("s1", "LD", 1), dong("h1", "LD", 1), dong("h2", "CF", 1, cho=[("LD", 2, 1)]))
+    rows = (dong("s1", "LD", 1), dong("q1", "LD", 1), dong("q2", "CF", 1, cho=[("LD", 2, 1)]))
     assert dv(pg, vong1(*rows), chi_tieu("LD")) == ["5,2,0,3"]
 
 
 def test_doi_clb_tru_loi_moi_mo_nhu_bs2(pg):  # noqa: F811
-    rows = (dong("s1", "LD", 1), dong("h1", "CE", 1))
-    pre = vong1(*rows) + moi("h2", "CE")
+    rows = (dong("s1", "LD", 1), dong("q1", "CE", 1))
+    pre = vong1(*rows) + moi("q2", "CE")
     assert dv(pg, pre, chi_tieu("CE")) == ["3,1,1,1"]
     assert dv(pg, pre, chi_tieu("CE", "vong2_chi_tieu")) == ["3,1,1,1"]
 
 
 def test_doi_clb_clb_tu_do_khong_gioi_han(pg):  # noqa: F811
     sql = "select concat_ws(',', loai, coalesce(con_lai::text, 'null')) from app.vong2_chi_tieu_doi('%s') where club_id = '%s';" % (TD, G["FD"])
-    assert dv(pg, vong1(dong("h3", "FD", 1)), sql) == ["FREE,null"]
+    assert dv(pg, vong1(dong("q3", "FD", 1)), sql) == ["FREE,null"]
 
 
 def test_ung_vien_c6_dung_chung_voi_moi_cho_trong(pg):  # noqa: F811
-    """moi_cho_trong đọc ứng viên từ app.c6_ung_vien: h2 được mời vào chỗ trống ở LD như trước."""
+    """moi_cho_trong đọc ứng viên từ app.c6_ung_vien: q2 được mời vào chỗ trống ở LD như trước."""
     pre = vong1(*CO_NGUOI_CHO)
     out = dv(pg, pre, "select count(*) from app.c6_ung_vien('%s'); select app.moi_cho_trong('%s'); "
                       "select count(*) from public.seat_offer where club_id = '%s' and trang_thai = 'cho';" % (G["LD"], G["LD"], G["LD"]))
     assert out == ["1", "1", "1"], out
+
+
+# ------------------------------------------------------------------ L2: phạm vi, cửa sổ, ai đủ điều kiện
+def ar(user, stmt):
+    """Câu SQL chạy với vai authenticated + uid của `user` (trong phần chuẩn bị), rồi trả lại quyền chủ."""
+    return ("set local role authenticated; do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); perform %s; end $$; reset role; "
+            % (U[user], stmt))
+
+
+def mo_sql(het_han="null", cho_vang="false", tran="null", term=TD):
+    return "public.mo_vong_2('%s', %s, 'doi_clb', %s, %s)" % (term, het_han, cho_vang, tran)
+
+
+MO = "select %s::text;" % mo_sql()
+DONG = "select public.dong_vong_2('%s', 'doi_clb')::text;" % TD
+# Vòng 1 thường: s1, q1 ở LD; q2 ở CE; q3 ở FD; q4 chưa có chỗ; s2 ở CE.
+CO_BAN = (dong("s1", "LD", 1), dong("s2", "CE", 1), dong("q1", "LD", 2), dong("q2", "CE", 1), dong("q3", "FD", 1), dong("q4"))
+DK = "select string_agg(right(membership_id::text, 4), ',' order by membership_id) from app.vong2_du_dieu_kien_doi('%s', %s);"
+
+
+def test_mo_doi_clb_trong_cua_so_14_18(pg):  # noqa: F811
+    kq = chay(pg, "a1", vong1(*CO_BAN), MO)[0]
+    assert kq["ok"] and kq["data"]["hoc_sinh"] == 5, kq
+
+
+@pytest.mark.parametrize("ngay", [13, 18, 30])
+def test_ngoai_cua_so_bi_tu_choi(pg, ngay):  # noqa: F811
+    assert _ma(chay(pg, "a1", vong1(*CO_BAN, ngay_cong_bo=ngay), MO)[0]) == "vong_2_ngoai_cua_so"
+
+
+def test_chua_cong_bo_khong_co_moc(pg):  # noqa: F811
+    assert _ma(chay(pg, "a1", vong1(*CO_BAN, ngay_cong_bo=None), MO)[0]) == "vong_2_ngoai_cua_so"
+
+
+@pytest.mark.parametrize("phase", ["PUBLISHED", "APPEAL", "ARCHIVED"])
+def test_sai_giai_doan(pg, phase):  # noqa: F811
+    assert _ma(chay(pg, "a1", vong1(*CO_BAN, phase=phase), MO)[0]) == "sai_giai_doan_vong_2"
+
+
+@pytest.mark.parametrize("actor", ["s1", "c1", "a2", "o1"])
+def test_chi_admin_mo(pg, actor):  # noqa: F811
+    assert _ma(chay(pg, actor, vong1(*CO_BAN), MO)[0]) == "khong_du_quyen"
+
+
+def test_che_do_chi_doc(pg):  # noqa: F811
+    assert _ma(chay(pg, "a1", vong1(*CO_BAN) + BAT_CHI_DOC, MO)[0]) == "che_do_chi_doc"
+
+
+@pytest.mark.parametrize("tham", [("null", "false", "0"), ("null", "null", "null"), ("now() - interval '1 hour'", "false", "null")])
+def test_tham_so_sai(pg, tham):  # noqa: F811
+    assert _ma(chay(pg, "a1", vong1(*CO_BAN), "select %s::text;" % mo_sql(*tham))[0]) == "du_lieu_sai"
+
+
+def test_han_bi_cat_o_ngay_18(pg):  # noqa: F811
+    out = chay(pg, "a1", vong1(*CO_BAN), "select %s::text;" % mo_sql("now() + interval '30 days'"),
+               "select (het_han <= (select min(at) from public.audit_log where action = 'chuyen_giai_doan') + interval '18 days' + interval '1 second')::text "
+               "from public.round2_window where pham_vi = 'doi_clb';")
+    assert out[0]["ok"] and out[1] == "true", out
+
+
+def test_luu_cho_vang_va_tran_roi(pg):  # noqa: F811
+    out = dv(pg, vong1(*CO_BAN) + ar("a1", mo_sql(cho_vang="true", tran="2")),
+             "select concat_ws(',', pham_vi, trang_thai, cho_vang, tran_roi_clb) from public.round2_window;")
+    assert out == ["doi_clb,mo,t,2"]
+
+
+def test_mo_hai_lan_dong_mo_lai(pg):  # noqa: F811
+    a, b, c, d, e = chay(pg, "a1", vong1(*CO_BAN), MO, MO, DONG, DONG, MO)
+    assert a["ok"] and _ma(b) == "vong_2_da_mo" and c["ok"] and _ma(d) == "vong_2_da_dong" and e["ok"]
+
+
+def test_mot_cua_mo_moi_hoc_ky(pg):  # noqa: F811
+    """Cửa chua_co_cho mở từ lúc PUBLISHED vẫn còn mở khi sang MONITORING: không mở doi_clb chồng lên."""
+    cu = ("insert into public.round2_window (term_id, org_id, base_run_id) select id, org_id, "
+          "(select id from public.allocation_run where vong = 1) from public.term where id = '%s'; " % TD)
+    assert _ma(chay(pg, "a1", vong1(*CO_BAN) + cu, MO)[0]) == "vong_2_pham_vi_khac_dang_mo"
+
+
+def test_hai_pham_vi_cung_hoc_ky(pg):  # noqa: F811
+    """chua_co_cho đã công bố (vòng 2 của BS2) rồi doi_clb mở: hai dòng cửa, BS2 vẫn đọc đúng dòng của mình."""
+    cu = ("insert into public.round2_window (term_id, org_id, base_run_id, trang_thai, run_id, published_at) select t.id, t.org_id, r.id, 'cong_bo', r.id, now() "
+          "from public.term t, (select id from public.allocation_run where vong = 1) r where t.id = '%s'; " % TD)
+    out = chay(pg, "a1", vong1(*CO_BAN) + cu, MO, "select string_agg(pham_vi || ':' || trang_thai, ',' order by pham_vi) from public.round2_window;",
+               "select public.vong2_tong_quan('%s')::text;" % TD)
+    assert out[0]["ok"] and out[1] == "chua_co_cho:cong_bo,doi_clb:mo" and out[2]["data"]["cua"]["trang_thai"] == "cong_bo", out
+
+
+def test_du_dieu_kien_chi_em_dang_co_cho(pg):  # noqa: F811
+    out = dv(pg, vong1(*CO_BAN), DK % (TD, "false"))[0].split(",")
+    assert len(out) == 5   # s1, s2, q1, q2, q3 (q4 chưa có chỗ: thuộc chua_co_cho)
+
+
+def test_em_nha_do_vang_chi_khi_bat(pg):  # noqa: F811
+    vang = ("insert into public.placement_change (term_id, membership_id, day_id, club_id, ly_do) values ('%s', %s, '%s', null, 'vang'); "
+            % (TD, ms("q3"), G["dD"]))
+    assert len(dv(pg, vong1(*CO_BAN) + vang, DK % (TD, "false"))[0].split(",")) == 4
+    assert len(dv(pg, vong1(*CO_BAN) + vang, DK % (TD, "true"))[0].split(",")) == 5
+    tra = vang.replace("'vang'", "'tra_cho'")
+    assert len(dv(pg, vong1(*CO_BAN) + tra, DK % (TD, "true"))[0].split(",")) == 4   # tự trả chỗ: không phải D6
+
+
+def test_da_doi_trong_ky_khong_xin_lan_hai(pg):  # noqa: F811
+    doi = ("insert into public.placement_change (term_id, membership_id, day_id, club_id, ly_do) values ('%s', %s, '%s', '%s', 'co_hoi_2'); "
+           % (TD, ms("q1"), G["dD"], G["CF"]))
+    assert len(dv(pg, vong1(*CO_BAN) + doi, DK % (TD, "false"))[0].split(",")) == 4
+
+
+def test_hoc_sinh_ngung_hoat_dong_khong_du_dieu_kien(pg):  # noqa: F811
+    tat = "update public.membership set status = 'left' where id = %s; " % ms("q1")
+    assert len(dv(pg, vong1(*CO_BAN) + tat, DK % (TD, "false"))[0].split(",")) == 4
+
+
+@pytest.mark.parametrize("ly_do", ["nhan_loi_moi", "tra_cho", "vang", "vong_2", "co_hoi_2"])
+def test_placement_change_nhan_moi_ly_do(pg, ly_do):  # noqa: F811
+    ghi = ("insert into public.placement_change (term_id, membership_id, day_id, club_id, ly_do) values ('%s', %s, '%s', null, '%s'); "
+           % (TD, ms("q1"), G["dD"], ly_do))
+    assert dv(pg, vong1(*CO_BAN) + ghi, "select count(*) from public.placement_change;") == ["1"]
+
+
+def test_khao_sat_khong_doi_dieu_kien_va_cho_du(pg):  # noqa: F811
+    """Không đọc khao_sat_tuan3: thêm câu trả lời 'không chọn lại' không đổi ai đủ điều kiện, chỗ dư hay danh sách chọn được."""
+    ks = ("insert into public.khao_sat_tuan3 (term_id, org_id, membership_id, club_id, hai_long, chon_lai) select '%s', org_id, %s, '%s', 1, false "
+          "from public.term where id = '%s'; " % (TD, ms("q1"), G["LD"], TD))
+    sql = (DK % (TD, "false") + " select string_agg(concat_ws(':', club_id, con_lai), ',' order by club_id) from app.vong2_chi_tieu_doi('%s');" % TD
+           + " select string_agg(club_id::text, ',' order by club_id) from app.vong2_clb_chon_duoc_doi('%s', %s, '%s');" % (TD, ms("q1"), G["dD"]))
+    out = dv(pg, vong1(*CO_BAN), sql + " " + ks + sql)
+    assert out[:3] == out[3:] and out[0], out
+
+
+# ------------------------------------------------------------------ L2: học sinh nộp danh sách doi_clb
+CUA_TOI = "select public.vong2_cua_toi('%s', 'doi_clb')::text;" % TD
+
+
+def gui(clubs, day="dD"):
+    arr = "array[%s]::uuid[]" % ", ".join("'%s'" % G[c] for c in clubs)
+    return "select public.gui_nguyen_vong_vong2('%s', '%s', %s, 'doi_clb')::text;" % (TD, G[day], arr)
+
+
+def diem(hs, so):
+    return ("insert into public.score (challenge_id, membership_id, final_score, source) values ('%s', %s, %d, 'manual'); " % (CH_CS, ms(hs), so))
+
+
+def test_hoc_sinh_thay_clb_mo_khong_thay_so_cho(pg):  # noqa: F811
+    pre = vong1(*CO_BAN) + ar("a1", mo_sql())
+    kq = chay(pg, "q1", pre, CUA_TOI)[0]
+    d = kq["data"]
+    assert kq["ok"] and d["dang_mo"] is True and d["pham_vi"] == "doi_clb" and len(d["ngay"]) == 1
+    n = d["ngay"][0]
+    assert n["clb_hien_tai"]["name"] == "LD" and {c["name"] for c in n["clb"]} == {"CE", "CF", "FD"}   # không có LD (đang học), CS (chưa thi)
+    assert all(set(c) == {"id", "name", "type"} for c in n["clb"])                                       # không lộ số chỗ
+
+
+def test_clb_tuyen_chon_chi_hien_khi_da_thi_va_dat(pg):  # noqa: F811
+    pre = vong1(*CO_BAN) + ar("a1", mo_sql())
+    ten = lambda kq: {c["name"] for c in kq["data"]["ngay"][0]["clb"]}  # noqa: E731
+    assert "CS" not in ten(chay(pg, "q1", pre + diem("q1", 4), CUA_TOI)[0])
+    assert "CS" in ten(chay(pg, "q1", pre + diem("q1", 5), CUA_TOI)[0])
+
+
+def test_clb_con_nguoi_cho_khong_hien(pg):  # noqa: F811
+    rows = CO_BAN[:3] + (dong("q2", "CE", 2, cho=[("CF", 1, 1)]),) + CO_BAN[4:]
+    kq = chay(pg, "q1", vong1(*rows) + ar("a1", mo_sql()), CUA_TOI)[0]
+    assert {c["name"] for c in kq["data"]["ngay"][0]["clb"]} == {"CE", "FD"}
+
+
+def test_nop_danh_sach_khong_gioi_han_5(pg):  # noqa: F811
+    extra = "".join("insert into public.club (term_id, day_id, name, type, capacity, approved, created_by) values ('%s', '%s', 'X%d', 'LIMITED', 2, true, '%s'); "
+                    % (TD, G["dD"], i, U["a1"]) for i in range(4))
+    pre = vong1(*CO_BAN) + extra + ar("a1", mo_sql())
+    sql = ("select public.gui_nguyen_vong_vong2('%s', '%s', array(select id from public.club where term_id = '%s' and name in ('CE','CF','FD','X0','X1','X2','X3') "
+           "order by name), 'doi_clb')::text; select count(*) from public.round2_preference where pham_vi = 'doi_clb';" % (TD, G["dD"], TD))
+    kq, n = chay(pg, "q1", pre, sql)
+    assert kq["ok"] and n == "7", kq
+
+
+@pytest.mark.parametrize("clubs", [["LD"], ["CS"], ["CE", "CE"]])
+def test_nop_clb_khong_hop_le(pg, clubs):  # noqa: F811
+    kq = chay(pg, "q1", vong1(*CO_BAN) + ar("a1", mo_sql()), gui(clubs))[0]
+    assert _ma(kq) in ("vong_2_clb_khong_hop_le", "du_lieu_sai")
+
+
+def test_em_chua_co_cho_khong_nop_doi_clb(pg):  # noqa: F811
+    assert _ma(chay(pg, "q4", vong1(*CO_BAN) + ar("a1", mo_sql()), gui(["CE"]))[0]) == "khong_du_quyen"
+
+
+def test_nop_sau_khi_dong_bi_tu_choi(pg):  # noqa: F811
+    pre = vong1(*CO_BAN) + ar("a1", mo_sql()) + ar("a1", "public.dong_vong_2('%s', 'doi_clb')" % TD)
+    assert _ma(chay(pg, "q1", pre, gui(["CE"]))[0]) == "vong_2_da_dong"
+
+
+def test_nop_rieng_tung_pham_vi(pg):  # noqa: F811
+    """Danh sách doi_clb không chạm danh sách chua_co_cho và ngược lại; BS2 không thấy dòng doi_clb."""
+    pre = vong1(*CO_BAN) + ar("a1", mo_sql())
+    out = chay(pg, "q1", pre, gui(["CE", "FD"]), "select public.vong2_cua_toi('%s')::text;" % TD,
+               "select string_agg(pham_vi || rank, ',' order by rank) from public.round2_preference;")
+    assert out[0]["ok"] and out[1]["data"] is None and out[2] == "doi_clb1,doi_clb2", out
+
+
+def test_rls_doi_clb_khong_doc_danh_sach_nguoi_khac(pg):  # noqa: F811
+    pre = vong1(*CO_BAN) + ar("a1", mo_sql()) + ar("q1", gui(["CE"])[7:-7])
+    sql = "select count(*) from public.round2_preference;"
+    out = {a: chay(pg, a, pre, sql)[0] for a in ("q1", "q2", "s1", "c1", "a1", "a2")}
+    assert out == {"q1": "1", "q2": "0", "s1": "0", "c1": "0", "a1": "1", "a2": "0"}, out
+
+
+def test_dau_van_tay_bs2_khong_doi_khi_co_doi_clb(pg):  # noqa: F811
+    sql = "select app.dau_van_tay_vong2('%s');" % TD
+    rc, out, err = pg.psql("begin; %s %s %s %s %s rollback;" % (vong1(*CO_BAN), sql, ar("a1", mo_sql()), ar("q1", gui(["CE"])[7:-7]), sql))
+    assert rc == 0, err
+    a, b = out.splitlines()
+    assert a == b and len(a) == 64

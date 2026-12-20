@@ -8,6 +8,7 @@
 | Lot | Status | Notes |
 |---|---|---|
 | L0 | checked | Findings a–f in the handoff "Decisions". |
+| L2 | checked | Window only at MONITORING and +14..+18 (13, 18, 30 days and no publication rejected); one open window per term; second `doi_clb` move per term not eligible; D6-released only with `cho_vang`; survey rows change nothing (same transaction compare); BS2 fingerprint unchanged by a `doi_clb` window/list; RLS: q2, s1, c1, a2 read none of q1's list. Whole CI `rls` list green. |
 | L1 | checked | B6-held seat and C6-eligible waitlister close the club for `doi_clb`; `chua_co_cho` numbers unchanged; `moi_cho_trong` reads the shared predicate (258 related tests green). |
 
 ## Findings

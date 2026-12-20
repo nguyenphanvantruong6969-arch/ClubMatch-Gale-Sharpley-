@@ -10,17 +10,18 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 ## Plan (written by Opus; ticked by the writer)
 - [x] L0 verify (Selective rule in main round; BS2 residual vs B6 holds / waitlisters)
 - [x] L1 residual seats for `doi_clb`
-- [ ] L2 scope, window, eligibility, ly_do, guards (migration)
+- [x] L2 scope, window, eligibility, ly_do, guards (migration)
 - [ ] L3 engine reuse + guards + label
 - [ ] L4 publish transaction, waitlist cleanup, no later offers
 - [ ] L5 web UI (vong-2 page, admin)
 - [ ] L6 checks, CHANGELOG, TIEN_DO, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done: L0 findings; L1 `app.c6_ung_vien` (shared C6 predicate, `moi_cho_trong` now reads it), `app.da_doi_co_hoi_2`,
-  `app.vong2_chi_tieu_doi` in `web/neon/migrations/20261221090000_t15_doi_clb.sql`.
-- In progress: L2.
-- Tests: `tests/test_t15_doi_clb.py` 8 passed; related BS2/C6/F1/D6/BS1 258 passed.
+- Done: L0, L1, L2 in `web/neon/migrations/20261221090000_t15_doi_clb.sql`: `co_hoi_2`, window PK (term_id, pham_vi) + one open window
+  per term, `cho_vang`, `tran_roi_clb`, `round2_preference.pham_vi`, `allocation_run.pham_vi`, `app.co_hoi_2_moc`, eligibility,
+  `mo_vong_2`/`dong_vong_2`/`vong2_cua_toi`/`gui_nguyen_vong_vong2` with `p_pham_vi` default `chua_co_cho`; BS2 readers filter their scope.
+- In progress: L3 (engine path, guards, label).
+- Tests: `tests/test_t15_doi_clb.py` 51 passed; whole CI `rls` list + bs2_dong_co + c6_bao_loi: 1786 passed.
 - Open problems: —
 
 ## Decisions and gotchas (keep short)
@@ -65,6 +66,7 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 | 2026-12-20 | Opus | Branch, protocol, handoff | Truong approved defaults 1–9; 10 open |
 | 2026-12-20 | Opus | Rewrote protocol onto BS2; Duet prompts | Truong: plan only, Duet codes |
 | 2026-12-20 | writer | L0 findings, L1 residual seats | checker pass done by writer (no create_session) |
+| 2026-12-20 | writer | L2 scope, window, eligibility, student lists | test ids q1..q6 (h1 is taken by B1 tests) |
 
 ## Sessions
 | Role | Session id | Started |
