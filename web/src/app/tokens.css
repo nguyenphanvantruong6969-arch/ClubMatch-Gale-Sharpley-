@@ -169,6 +169,13 @@
   --action-hover:   oklch(0.470 0.115 40);
   --on-action:      oklch(0.992 0.004 75);
   --focus:          oklch(0.400 0.130 262);
+  --text-3:         oklch(0.540 0.012 60);
+  --surface-2:      oklch(0.948 0.010 75);
+  --border:         oklch(0.885 0.012 70);
+  --selected:       oklch(0.930 0.030 50);
+  --ok:             oklch(0.500 0.070 155);
+  --draw:           oklch(0.500 0.090 75);
+  --danger:         oklch(0.500 0.130 28);
   --ink-tint:       oklch(0.235 0.014 55 / 0.08);
   --sheen:          oklch(0.992 0.004 75 / 0.7);
   --spot:           oklch(0.992 0.004 75 / 0.28);

@@ -63,6 +63,8 @@ CAP.push(["--text", "--selected", 4.5], ["--action", "--selected", 4.5]);
 CAP.push(["--ok", "--ok-wash", 4.5], ["--ok", "--surface", 4.5]);
 CAP.push(["--draw", "--draw-wash", 4.5], ["--draw", "--surface", 4.5]);
 CAP.push(["--danger", "--danger-wash", 4.5], ["--danger", "--surface", 4.5]);
+for (const nen of ["--surface-2", "--surface-raised"]) CAP.push(["--ok", nen, 4.5], ["--draw", nen, 4.5], ["--danger", nen, 4.5]);
+for (const nen of ["--selected", "--ok-wash", "--draw-wash", "--danger-wash"]) CAP.push(["--text-2", nen, 4.5]);
 CAP.push(["--text", "--ok-wash", 4.5], ["--text", "--draw-wash", 4.5], ["--text", "--danger-wash", 4.5]);
 
 describe("PX2 bảng màu sáng giữ đúng DESIGN.md", () => {
@@ -97,6 +99,10 @@ describe("PX2 băng giới thiệu giữ mực tối trên sét ở cả hai gia
     expect(band["--brand"]).toBe(sang["--c-clay"]);
     expect(tuongPhan(band["--text"], band["--brand"])).toBeGreaterThanOrEqual(4.5);
   });
+  it("nút chính trong băng đọc được và mọi token chức năng được khai báo lại", () => {
+    expect(tuongPhan(band["--on-action"], band["--action"])).toBeGreaterThanOrEqual(4.5);
+    for (const k of ["--text-3", "--selected", "--border", "--surface-2", "--ok", "--draw", "--danger"]) expect(band[k], k).toBeTruthy();
+  });
   it("giá trị khớp bộ sáng", () => {
     expect(band["--text"]).toBe(sang["--c-ink"]);
     expect(band["--action"]).toBe(sang["--c-clay-deep"]);
@@ -107,6 +113,13 @@ describe("PX2 băng giới thiệu giữ mực tối trên sét ở cả hai gia
 describe("PX2 bộ token đêm", () => {
   it("theo hệ thống và đặt tay là cùng một bộ giá trị", () => {
     expect(toiHeThong).toEqual(toi);
+  });
+  it("hai khối đêm giống nhau từng dòng (không trôi)", () => {
+    const dong = (mo: string) => {
+      const i = tokens.indexOf(mo), a = tokens.indexOf("{", i), b = tokens.indexOf("\n  }\n}", a) > 0 && mo.startsWith(":root:not") ? tokens.indexOf("\n  }\n}", a) : tokens.indexOf("\n}\n", a);
+      return tokens.slice(a + 1, b).split("\n").map((l) => l.trim()).filter(Boolean).join("\n");
+    };
+    expect(dong(':root:not([data-theme="light"]) {')).toBe(dong(':root[data-theme="dark"] {'));
   });
   it("đổi cả bóng, lớp phủ và color-scheme", () => {
     expect(tokens.match(/^\s*color-scheme:\s*dark;/gm)?.length).toBe(2);
