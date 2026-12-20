@@ -75,7 +75,7 @@ Mỗi tính năng: câu chuyện người dùng, phạm vi tối thiểu (MVP), 
 - **Rào chắn:** đường dẫn cho phụ huynh dùng cơ chế liên kết phụ huynh D5 hiện có, không tạo cửa mới.
 - **Chỉ số:** % em có mặt ở buổi đầu (D6), đích ≥ 90 %.
 
-### 3.5 Cơ hội thứ hai (M) — đã phản biện, cần Truong duyệt (xem `08_PHAN_BIEN_CO_HOI_THU_HAI.md`)
+### 3.5 Cơ hội thứ hai (M) — Truong đã duyệt 2026-12-20, mục T1-5 (xem `08_PHAN_BIEN_CO_HOI_THU_HAI.md`)
 - **Câu chuyện:** ngày 14–18 sau công bố, Minh thấy CLB mình chọn không hợp. Minh mở "Xin đổi CLB", xếp các CLB đang mở theo thứ tự,
   nộp (ràng buộc). Hết cửa sổ, hệ thống xếp vào **chỗ dư**.
 - **Không đọc khảo sát.** Khảo sát tuần 3 (BS1, ngày 21–35) giữ nguyên, không mở quyền gì.
@@ -108,7 +108,7 @@ Mỗi tính năng: câu chuyện người dùng, phạm vi tối thiểu (MVP), 
 | 5 | 3.6c Hồ sơ hoạt động | M | D6 | Không (admin trường tự xác nhận) |
 | 6 | 3.6b Báo cáo cuối kỳ | M | BS1, D6 | Không |
 | 7 | 3.2 Tuần học thử | M | D2, B2 | Không, nhưng phải có test bất biến |
-| 8 | 3.5 Cơ hội thứ hai | M | BS1, C6 | **Duyệt cơ chế** |
+| 8 | 3.5 Cơ hội thứ hai | M | BS1, C6, F1 | Đã duyệt 2026-12-20 |
 
 ## 5. Đo "hài lòng" thế nào (không đo thì không biết có 10× hay không)
 
@@ -161,7 +161,7 @@ Mục T1-2 (tuần học thử). Mục 3.2. Bảng trial_slot/trial_booking; t�
 BẮT BUỘC test bất biến: kết quả xếp và ưu tiên byte-identical khi thêm/xoá mọi dữ liệu học thử; người chấm CLB Tuyển chọn không đọc được trial_booking.
 ```
 ```
-Mục T1-5 (cơ hội thứ hai). Mục 3.5 + 08_PHAN_BIEN_CO_HOI_THU_HAI.md. CHỈ làm sau khi Truong duyệt. Không đọc khao_sat_tuan3.
+Mục T1-5 (cơ hội thứ hai). Mục 3.5 + 08_PHAN_BIEN_CO_HOI_THU_HAI.md. Đã duyệt 2026-12-20; giao thức docs/phien/T1-5_GIAO_THUC.md. Không đọc khao_sat_tuan3.
 Chỗ dư trừ lời mời C6 + chỗ B6; danh sách chờ đi trước; Tuyển chọn chỉ em đạt ngưỡng; ly_do co_hoi_2; chỗ cũ → moi_cho_trong cùng giao dịch.
 Làm đủ bộ test ở mục 2 của 08 (gồm test đồng thời với tra_loi_loi_moi).
 ```

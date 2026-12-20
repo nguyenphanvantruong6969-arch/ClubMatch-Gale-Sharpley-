@@ -49,9 +49,9 @@ người đã đổi không nhận lời mời sau đó; kiosk và web cùng k�
 Tính năng có tồn tại; khảo sát không dùng để quyết định; báo riêng nhóm đổi và nhóm ở lại; "% tìm được chỗ mới" là tự chọn, chỉ tương quan;
 mọi mô phỏng ghi MÔ PHỎNG; kết luận do học sinh viết.
 
-## 5. Cần Truong quyết (mặc định anh chọn ở cột phải)
+## 5. Quyết định — Truong duyệt theo mặc định ngày 2026-12-20 (câu 10 còn mở)
 
-| # | Câu hỏi | Mặc định |
+| # | Câu hỏi | Đã duyệt |
 |---|---|---|
 | 1 | Bản mạnh hơn: Gale–Shapley mỗi ngày cho mọi người, người đang giữ chỗ có "quyền ở lại" (gần với Guillen–Kesten 2012 ở MIT; **anh chưa kiểm nguồn**). Chạy được chuỗi và hoán đổi, nhưng "quyền ở lại" có thể bị coi là ưu tiên phụ thuộc kết quả cũ (bất biến luật 2). | **Không làm** bản này; chỉ xếp trên chỗ dư (không đụng bất biến) |
 | 2 | Danh sách chờ đi trước hay ưu tiên thuần? | Danh sách chờ đi trước |
