@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — PX3 (web): rà lời văn tiếng Việt, thống nhất từ vựng
+
+- `web/messages/vi.json` (không đổi khoá, EN giữ nguyên): trang kết quả, phản hồi và thông báo gửi học sinh gọi học sinh là "em" thay cho "bạn" (17 chuỗi; "các bạn", "bạn khác" giữ nguyên); "Các lựa chọn khác" thành "Các nguyện vọng khác"; lỗi lưu đồng ý không còn nói "lựa chọn".
+- Bảng từ vựng: `docs/ke_hoach/ux/PX3_TU_VUNG.md` (có mục "chưa làm": giọng "bạn" ở trang giới thiệu cần Truong chọn).
+- Tests: `web/tests/tu_vung.test.ts`.
+
 ## 2026-12-20 — PX4 (web): viết lại Điều khoản và Chính sách quyền riêng tư (bản nháp)
 
 - Nội dung dựa trên Basecamp open-source policies (github.com/basecamp/policies, `LICENSE.md` = CC BY 4.0, đã kiểm; repo đã lưu trữ ngày 06/10/2026), có dòng ghi nguồn ở cuối mỗi trang (`terms.credit`, `privacy.credit`). Basecamp là CC BY (không SA) nên không cần chuyển trang sang SA.

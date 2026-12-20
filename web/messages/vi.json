@@ -698,7 +698,7 @@
       "tvDaLuuLop": "Đã lưu lớp chủ nhiệm.",
       "daXepThu": "Đã xếp thử: {pt} phần trăm vào nguyện vọng 1, {chua} lượt chưa có chỗ.",
       "daChonLanXep": "Đã chọn lần xếp này để công bố.",
-      "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn bạn.",
+      "daGuiPhanHoi": "Đã lưu câu trả lời. Cảm ơn em.",
       "daGuiKhieuNai": "Đã gửi đơn. Nhà trường sẽ trả lời em trong ứng dụng.",
       "daXuLyKhieuNai": "Đã cập nhật đơn.",
       "daNhanLoiMoi": "Em đã nhận chỗ. Câu lạc bộ mới đã có trong kết quả của em.",
@@ -1604,7 +1604,7 @@
     "phienBan": "Phiên bản văn bản: {v}",
     "loi": {
       "chua_tick": "Hãy đánh dấu ô đồng ý trước khi tiếp tục.",
-      "khong_luu_duoc": "Chưa lưu được lựa chọn. Hãy thử lại."
+      "khong_luu_duoc": "Chưa lưu được sự đồng ý. Hãy thử lại."
     }
   },
   "thoaThuan": {
@@ -1787,24 +1787,24 @@
       "bien_nhan_nop": "Đã nhận phiếu đăng ký câu lạc bộ cho {hocKy} (lần lưu {lan}). Bạn vẫn sửa được đến khi cổng đóng.",
       "nhac_han_48h": "Còn dưới 2 ngày để nộp đăng ký câu lạc bộ cho {hocKy}.",
       "nhac_han_6h": "Còn dưới 6 giờ để nộp đăng ký câu lạc bộ cho {hocKy}.",
-      "nhac_dang_ky": "Nhà trường nhắc bạn nộp đăng ký câu lạc bộ cho {hocKy}.",
+      "nhac_dang_ky": "Nhà trường nhắc em nộp đăng ký câu lạc bộ cho {hocKy}.",
       "ket_qua_cong_bo": "Kết quả câu lạc bộ cho {hocKy} đã được công bố.",
       "khac": "Bạn có một thông báo mới.",
       "khieu_nai_moi": "Có đơn báo sai dữ liệu mới cho {hocKy}.",
-      "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của bạn cho {hocKy}.",
+      "khieu_nai_tra_loi": "Nhà trường đã trả lời đơn báo sai dữ liệu của em cho {hocKy}.",
       "danh_sach_san_sang": "Danh sách câu lạc bộ của {hocKy} đã sẵn sàng để in.",
       "moi_vao_clb": "Có chỗ trống cho em ở một câu lạc bộ em đang chờ ({hocKy}). Hãy trả lời trong 48 giờ.",
       "vong_2_mo": "Trường đã mở vòng 2 cho học sinh chưa có CLB ({hocKy}). Hãy chọn CLB còn chỗ.",
-      "vong_2_ket_qua": "Vòng 2 đã công bố ({hocKy}). Xem kết quả của bạn.",
+      "vong_2_ket_qua": "Vòng 2 đã công bố ({hocKy}). Xem kết quả của em.",
       "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
       "loi_moi_huy": "Lời mời vào câu lạc bộ đã bị huỷ vì câu lạc bộ không còn chỗ ({hocKy}).",
       "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy}).",
       "khao_sat_tuan3": "Mời em trả lời khảo sát tuần 3 về câu lạc bộ của em ({hocKy}).",
-      "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay.",
+      "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của em. Nếu không phải phụ huynh của em, hãy gỡ ngay.",
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
-      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của em đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn CLB vòng 2",
@@ -1817,14 +1817,14 @@
   },
   "ketQua": {
     "tieuDe": "Kết quả câu lạc bộ",
-    "lede": "Mỗi buổi bạn có một câu lạc bộ. Bên dưới là câu lạc bộ của bạn, lý do, và vì sao các lựa chọn khác chưa vào được.",
+    "lede": "Mỗi buổi em có một câu lạc bộ. Bên dưới là câu lạc bộ của em, lý do, và vì sao các nguyện vọng khác chưa vào được.",
     "chuaCo": "Nhà trường chưa công bố kết quả câu lạc bộ.",
     "veCong": "Về trang câu lạc bộ",
     "clbKhongRo": "Câu lạc bộ (không còn trong danh sách)",
     "nguyenVong": "Nguyện vọng {nv}",
     "chuaCoCho": "Chưa có chỗ ở buổi này",
-    "chuaCoChoGiaiThich": "Nhà trường sẽ liên hệ để xếp bạn vào một câu lạc bộ còn chỗ.",
-    "cacLuaChonKhac": "Các lựa chọn khác của bạn",
+    "chuaCoChoGiaiThich": "Nhà trường sẽ liên hệ để xếp em vào một câu lạc bộ còn chỗ.",
+    "cacLuaChonKhac": "Các nguyện vọng khác của em",
     "chip": {
       "vao": "Đã vào",
       "tuDo": "CLB Tự do",
@@ -1833,10 +1833,10 @@
       "khongMo": "Không mở kỳ này"
     },
     "bocTham": {
-      "tieuDe": "Số bốc thăm của bạn",
+      "tieuDe": "Số bốc thăm của em",
       "so": "Số bốc thăm: {so}",
-      "khong": "Kỳ này không cần dùng số bốc thăm của bạn.",
-      "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi bạn bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được."
+      "khong": "Kỳ này không cần dùng số bốc thăm của em.",
+      "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi em bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được."
     },
     "dai": {
       "coKetQua": "Kết quả câu lạc bộ đã được công bố.",
@@ -1861,23 +1861,23 @@
     },
     "phanHoi": {
       "tieuDe": "Ba câu hỏi nhanh",
-      "moTa": "Không bắt buộc, mỗi câu một chạm. Câu trả lời chỉ giúp nhà trường cải thiện cách xếp, không thay đổi kết quả của bạn.",
-      "camOn": "Cảm ơn bạn đã trả lời. Bạn vẫn đổi được câu trả lời bằng cách chạm nút khác.",
+      "moTa": "Không bắt buộc, mỗi câu một chạm. Câu trả lời chỉ giúp nhà trường cải thiện cách xếp, không thay đổi kết quả của em.",
+      "camOn": "Cảm ơn em đã trả lời. Em vẫn đổi được câu trả lời bằng cách chạm nút khác.",
       "cau": {
         "hai_long": {
-          "hoi": "Bạn thấy kết quả của mình thế nào?",
+          "hoi": "Em thấy kết quả của mình thế nào?",
           "1": "Chưa hài lòng",
           "2": "Tạm được",
           "3": "Hài lòng"
         },
         "hieu": {
-          "hoi": "Bạn có hiểu vì sao có kết quả này không?",
+          "hoi": "Em có hiểu vì sao có kết quả này không?",
           "1": "Chưa hiểu",
           "2": "Hiểu một phần",
           "3": "Hiểu rõ"
         },
         "cong_bang": {
-          "hoi": "Bạn thấy cách xếp có công bằng không?",
+          "hoi": "Em thấy cách xếp có công bằng không?",
           "1": "Chưa công bằng",
           "2": "Không chắc",
           "3": "Công bằng"
