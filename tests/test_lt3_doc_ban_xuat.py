@@ -14,7 +14,7 @@ MAU = {
     "hoc_ky": {"giai_doan": "PUBLISHED", "so_hoc_sinh_nop_phieu": 2, "co_ket_qua": True},
     "clb": [{"nhan": "CLB Lon", "buoi": "Thu hai"}, {"nhan": "nhom_nho", "buoi": "Thu hai"}],
     "nguyen_vong": [{"hs": "0123456789abcdef", "buoi": "Thu hai", "nv": 1, "clb": "CLB Lon"}],
-    "ket_qua": [{"hs": "0123456789abcdef", "buoi": "Thu hai", "clb": "CLB Lon", "nv": 1, "tang": "T1", "vong": 1, "so_boc_tham": 7}],
+    "ket_qua": [{"hs": "0123456789abcdef", "buoi": "Thu hai", "clb": "CLB Lon", "nv": 1, "tang": "T1", "vong": 1}],
     "khao_sat": [], "phan_hoi": None, "khieu_nai": {},
 }
 
@@ -25,7 +25,7 @@ def test_doc_va_ghi_csv(tmp_path):
     assert dbx.main(["x", str(tep), str(tmp_path / "ra")]) == 0
     with open(tmp_path / "ra" / "ket_qua.csv", encoding="utf-8") as f:
         dong = list(csv.DictReader(f))
-    assert dong == [{"hs": "0123456789abcdef", "buoi": "Thu hai", "clb": "CLB Lon", "nv": "1", "tang": "T1", "vong": "1", "so_boc_tham": "7"}]
+    assert dong == [{"hs": "0123456789abcdef", "buoi": "Thu hai", "clb": "CLB Lon", "nv": "1", "tang": "T1", "vong": "1"}]
     assert json.loads((tmp_path / "ra" / "tong_hop.json").read_text(encoding="utf-8"))["nguong_nhom"] == 5
 
 

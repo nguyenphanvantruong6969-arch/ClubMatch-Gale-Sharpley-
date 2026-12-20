@@ -85,7 +85,7 @@ def test_N2_khong_co_dinh_danh_hay_chu_tu_do(pg):  # noqa: F811
     d = kq["data"]
     assert d["hoc_ky"]["so_hoc_sinh_nop_phieu"] == 7 and d["nguong_nhom"] == 5
     assert len(d["nguyen_vong"]) == 9 and len(d["ket_qua"]) == 7
-    assert set(d["ket_qua"][0]) == {"hs", "buoi", "clb", "nv", "tang", "vong", "so_boc_tham"}
+    assert set(d["ket_qua"][0]) == {"hs", "buoi", "clb", "nv", "tang", "vong"}   # không số bốc thăm
 
 
 def test_N3_bam_co_muoi_moi_lan_xuat(pg):  # noqa: F811
@@ -98,9 +98,9 @@ def test_N3_bam_co_muoi_moi_lan_xuat(pg):  # noqa: F811
 
 def test_N4_gop_nhom_nho(pg):  # noqa: F811
     d = _xuat(pg, "a1")[0]["data"]
-    nhan = {c["nhan"] for c in d["clb"]}
-    assert nhan == {"CLB Lon", "nhom_nho"}
-    assert {r["clb"] for r in d["nguyen_vong"] if r["nv"] == 2} == {"nhom_nho"}
+    assert sorted(d["clb"], key=lambda c: c["nhan"]) == [{"nhan": "CLB Lon", "buoi": "Thu hai"}, {"nhan": "nhom_nho", "buoi": None}]
+    assert {(r["clb"], r["buoi"]) for r in d["nguyen_vong"] if r["nv"] == 2} == {("nhom_nho", None)}
+    assert {r["tang"] for r in d["ket_qua"]} == {"T1"}    # 7 em cùng tầng T1: giữ
     assert d["khao_sat"] == [{"clb": "CLB Lon", "n": 7, "hai_long_tb": 4.00, "ty_le_chon_lai": 0.43}]
     assert d["phan_hoi"]["n"] == 7
     assert d["khieu_nai"] == {"diem_sai": 5}   # "phieu_sai" (1) gộp vào "khac" rồi bị bỏ vì < 5
@@ -120,3 +120,25 @@ def test_N1_ghi_nhat_ky(pg):  # noqa: F811
                                        "select count(*) from public.audit_log where action = 'xuat_nghien_cuu' and entity_id = '%s';" % (TERM, TERM))
     assert rc == 0, err
     assert out.strip().splitlines()[-1] == "1"
+
+
+def test_N4_tang_nho_gop_va_em_da_roi_truong_khong_xuat(pg):  # noqa: F811
+    it = ("update public.allocation_result set tier = 'UU_TIEN_HIEM' where membership_id = '%s';"
+          "update public.membership set status = 'left' where id = '%s';" % (MS[0], MS[6]))
+    rc, out, err = _as(pg, "a1", GIEO + it, "select 'KQ:' || public.xuat_nghien_cuu('%s')::text;" % TERM)
+    assert rc == 0, err
+    d = json.loads([x for x in out.splitlines() if x.startswith("KQ:")][0][3:])["data"]
+    assert {r["tang"] for r in d["ket_qua"]} == {"T1", "nhom_nho"} and "UU_TIEN_HIEM" not in out
+    assert len(d["ket_qua"]) == 6 and d["hoc_ky"]["so_hoc_sinh_nop_phieu"] == 6
+
+
+def test_N1_hoc_ky_khong_co_cung_loi_voi_khong_quyen(pg):  # noqa: F811
+    rc, out, err = _as(pg, "a2", "", "select public.xuat_nghien_cuu('00000000-0000-0000-0000-00000000dead')::text;")
+    assert rc == 0, err
+    assert json.loads(out.strip())["errors"][0]["code"] == "khong_du_quyen"
+
+
+def test_N2_dong_xep_theo_ma_bam_khong_theo_thu_tu_nop(pg):  # noqa: F811
+    d = _xuat(pg, "a1")[0]["data"]
+    hs = [r["hs"] for r in d["ket_qua"]]
+    assert hs == sorted(hs)

@@ -6,9 +6,9 @@ export interface BanXuatNghienCuu {
   tao_luc: string;
   nguong_nhom: number;
   hoc_ky: { giai_doan: string; so_hoc_sinh_nop_phieu: number; co_ket_qua: boolean };
-  clb: Array<{ nhan: string; buoi: string }>;
-  nguyen_vong: Array<{ hs: string; buoi: string; nv: number; clb: string }>;
-  ket_qua: Array<{ hs: string; buoi: string; clb: string | null; nv: number | null; tang: string | null; vong: number | null; so_boc_tham: number | null }>;
+  clb: Array<{ nhan: string; buoi: string | null }>;
+  nguyen_vong: Array<{ hs: string; buoi: string | null; nv: number; clb: string }>;
+  ket_qua: Array<{ hs: string; buoi: string | null; clb: string | null; nv: number | null; tang: string | null; vong: number | null }>;
   khao_sat: Array<{ clb: string; n: number; hai_long_tb: number; ty_le_chon_lai: number }>;
   phan_hoi: { n: number; hai_long_tb: number; hieu_tb: number; cong_bang_tb: number } | null;
   khieu_nai: Record<string, number>;

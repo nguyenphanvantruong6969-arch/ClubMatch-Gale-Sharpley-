@@ -12,7 +12,7 @@ import re
 import sys
 
 COT_NV = ["hs", "buoi", "nv", "clb"]
-COT_KQ = ["hs", "buoi", "clb", "nv", "tang", "vong", "so_boc_tham"]
+COT_KQ = ["hs", "buoi", "clb", "nv", "tang", "vong"]
 KHOA = {"phien_ban", "tao_luc", "nguong_nhom", "hoc_ky", "clb", "nguyen_vong", "ket_qua", "khao_sat", "phan_hoi", "khieu_nai"}
 HS = re.compile(r"^[0-9a-f]{16}$")
 
@@ -36,12 +36,12 @@ def ghi(d, ra):
         with open(os.path.join(ra, ten + ".csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=cot)
             w.writeheader()
-            for dong in sorted(d[ten], key=lambda r: (r["hs"], r["buoi"], r.get("nv") or 0)):
+            for dong in sorted(d[ten], key=lambda r: (r["hs"], r["buoi"] or "", r.get("nv") or 0)):
                 w.writerow(dong)
     with open(os.path.join(ra, "clb.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["buoi", "nhan"])
         w.writeheader()
-        for dong in sorted(d["clb"], key=lambda r: (r["buoi"], r["nhan"])):
+        for dong in sorted(d["clb"], key=lambda r: (r["buoi"] or "", r["nhan"])):
             w.writerow(dong)
     with open(os.path.join(ra, "tong_hop.json"), "w", encoding="utf-8") as f:
         json.dump({k: d[k] for k in ("nguong_nhom", "hoc_ky", "khao_sat", "phan_hoi", "khieu_nai")}, f, ensure_ascii=False, indent=2)
