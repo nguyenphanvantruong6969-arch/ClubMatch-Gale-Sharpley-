@@ -313,7 +313,8 @@ begin
     if r.relname = 'guardian_link' then dk := dk || format('student_user_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
     if cardinality(dk) = 0 then
       -- Bảng mới không nối được về trường nào: phải khai báo ở đây, không được bị bỏ qua lặng lẽ.
-      if r.relname in ('app_setting', 'email_quota') then continue; end if;
+      -- Bảng của cả nền tảng (không thuộc trường nào): cờ bảo trì, hạn mức thư, nhật ký dọn dữ liệu LT1.
+      if r.relname in ('app_setting', 'email_quota', 'lan_don_du_lieu') then continue; end if;
       raise exception 'BM2: bang public.% khong noi duoc ve truong; them dieu kien vao bm2_kiem.dong_b', r.relname;
     end if;
     execute format('select coalesce(string_agg(t::text, %L order by t::text), %L) from public.%I t where %s',
