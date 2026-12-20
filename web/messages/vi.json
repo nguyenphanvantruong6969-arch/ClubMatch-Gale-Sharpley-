@@ -836,6 +836,8 @@
       "trung_email_trong_tep": "Email này đã có ở một dòng trước.",
       "trung_ma_trong_tep": "Mã học sinh {ma} đã có ở một dòng trước.",
       "ma_da_dung": "Mã học sinh {ma} đang thuộc một học sinh khác của trường.",
+      "thieu_email_va_ma": "Dòng này thiếu cả email lẫn mã học sinh, nên không biết là ai.",
+      "vai_tro_sai": "Vai trò chỉ được là student (học sinh) hoặc teacher (giáo viên).",
       "dong_sai": "Dòng này không đọc được.",
       "tep_trong": "Tệp không có dòng dữ liệu nào.",
       "thieu_cot_email": "Không thấy cột email. Hàng đầu của tệp cần có tiêu đề, ví dụ: email, ho_ten, lop, ma_hoc_sinh.",

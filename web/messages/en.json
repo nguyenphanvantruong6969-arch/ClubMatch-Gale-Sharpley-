@@ -836,6 +836,8 @@
       "trung_email_trong_tep": "This email already appears in an earlier row.",
       "trung_ma_trong_tep": "Student code {ma} already appears in an earlier row.",
       "ma_da_dung": "Student code {ma} belongs to another student at this school.",
+      "thieu_email_va_ma": "This row has neither an email nor a student code, so it cannot be matched to a person.",
+      "vai_tro_sai": "Role must be student or teacher.",
       "dong_sai": "This row could not be read.",
       "tep_trong": "The file has no data rows.",
       "thieu_cot_email": "No email column found. The first row needs headings, for example: email, name, class, student_code.",
