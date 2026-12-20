@@ -185,22 +185,6 @@ $$;
 revoke all on function app.vong2_du_dieu_kien_doi(uuid, boolean) from public;
 grant execute on function app.vong2_du_dieu_kien_doi(uuid, boolean) to service_role;
 
--- Cùng hàm cho hai phạm vi (doi_clb đọc cho_vang của cửa).
-create or replace function app.vong2_dk(p_term uuid, p_pham_vi text)
-returns table (membership_id uuid, day_id uuid)
-language plpgsql stable security definer set search_path = ''
-as $$
-begin
-  if p_pham_vi = 'doi_clb' then
-    return query select e.membership_id, e.day_id from app.vong2_du_dieu_kien_doi(p_term,
-      coalesce((select w.cho_vang from public.round2_window w where w.term_id = p_term and w.pham_vi = 'doi_clb'), false)) e;
-  else
-    return query select e.membership_id, e.day_id from app.vong2_du_dieu_kien(p_term) e;
-  end if;
-end $$;
-revoke all on function app.vong2_dk(uuid, text) from public;
-grant execute on function app.vong2_dk(uuid, text) to service_role;
-
 -- CLB em được chọn khi xin đổi: CLB đã duyệt cùng buổi đang mở (tự do, hoặc còn chỗ dư theo L1), trừ CLB em đang học;
 -- CLB tuyển chọn chỉ khi em ĐÃ THI và ĐẠT điểm đạt (đúng luật vòng chính: FA-DAA bỏ em chưa thi/dưới sàn). Không trả số chỗ.
 create or replace function app.vong2_clb_chon_duoc_doi(p_term uuid, p_ms uuid, p_day uuid)

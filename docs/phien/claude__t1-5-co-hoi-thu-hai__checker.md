@@ -1,5 +1,8 @@
 # T1-5 checker verdict
 
+> Summary: verdict PASS (self-check by the writer; no independent checker session could be created). L0–L6 checked against 08 §1–2.
+> Open: K2 MINOR (pre-existing D6 race). Not tested: Playwright at 390/1280 px (no Neon Auth/DB locally).
+
 > Checker session: none. `create_session` is not available to the writer session, so per Truong's fallback the WRITER
 > (session_01YVAyu3CN1kmxUV7J7GMW2G) runs the checker pass itself at the end of each lot, with `08_PHAN_BIEN_CO_HOI_THU_HAI.md`
 > §1–2 as the checklist. This is a self-check, not an independent review; the PR says so.
@@ -26,4 +29,10 @@ Playwright screenshots at 390 px / 1280 px were not taken. Checked instead: `nex
 review (labels, `aria-current` on the scope selector, no counts sent to students). Needs a Preview deployment on a Neon test branch.
 
 ## Verdict
-In progress.
+PASS (self-check; only MINOR K2 open, pre-existing). Every test in the spec list exists and passes:
+survey rows changed → identical output · `chua_co_cho` outputs unchanged (all BS2 tests unchanged + fingerprint test) · no non-mover's
+seat changes · no club opened while a C6-eligible waitlister exists · B6-held seat never given away · Selective rule identical to main
+round · reserves as main round (none on web; vitest) · no blocking pair among requesters on residual seats · 200 random small markets:
+permuting/truncating never helps · window outside +14..+18 or wrong phase rejected · second `doi_clb` move per term rejected ·
+concurrent publish vs `tra_loi_loi_moi` (two connections): no overflow, no deadlock · mover gets no later offer · RLS on lists.
+Not tested: browser "user in the chair" (no auth backend here).

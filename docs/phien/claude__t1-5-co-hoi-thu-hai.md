@@ -14,16 +14,14 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 - [x] L3 engine reuse + guards + label
 - [x] L4 publish transaction, waitlist cleanup, no later offers
 - [x] L5 web UI (vong-2 page, admin)
-- [ ] L6 checks, CHANGELOG, TIEN_DO, PR, subscribe
+- [x] L6 checks, CHANGELOG, TIEN_DO, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done: L0–L5. L5: student `/s/[org]/vong-2` shows a "Cơ hội thứ hai" section (current club, open clubs without counts, rule
-  sentence, uncapped ordered list, binding note, withdraw = empty list, own result after publish); result page banner; admin vòng 2 page
-  scope selector (`?pv=doi_clb`, `AdminDoiClb`): dates, residual table, open with `cho_vang` + outflow cap (default 3), close, run,
-  preview with the stability label or the guard warning, publish; phan-bo link; 5 notification kinds; vi + en messages.
-- In progress: L6 (close-out).
-- Tests: SQL 85 (t15_doi_clb + t15_dong_thoi), engine 403, vitest 12 (t15) / 765 all; lint, typecheck, next build OK.
-- Open problems: Playwright "user in the chair" not possible here (no Neon Auth / DB behind `next start`); listed in the checker file.
+- Done: L0–L6. Checks: kiem_nhanh `--so-seed 20` 7/7; Python: CI `rls` list + bs2_dong_co + c6_bao_loi + t15_dong_co 2223 passed;
+  web lint, typecheck, vitest 765 + 12, `next build` OK. CHANGELOG + TIEN_DO written. PR opened as draft (see PR body).
+- In progress: waiting for CI; then mark ready and report.
+- Open problems: see PR "Needs Truong" (migration on main Neon BEFORE merge; decision 10; BS2 `chua_co_cho` same residual fix?;
+  no independent checker / no Playwright run; pre-existing D6 race K2).
 
 ## Decisions and gotchas (keep short)
 - No survey gate; never read `khao_sat_tuan3`.
@@ -55,11 +53,15 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 - f. Publication timestamp = `app.khao_sat_cua_so(term).cong_bo` (first PUBLISHED in `audit_log`); it reads only `audit_log`.
 
 ## Next steps (ordered)
-1. Plan step 1.
+1. CI green -> mark PR ready -> report to Truong. Do not merge; do not run the migration on main Neon.
 
 ## Files touched
 - docs/phien/T1-5_GIAO_THUC.md: protocol
 - docs/kien_truc_10x/08_PHAN_BIEN_CO_HOI_THU_HAI.md: approved review/spec
+- web/neon/migrations/20261221090000_t15_doi_clb.sql: all SQL (L1–L4)
+- web/src/lib/phan_bo/{vong2,vong2_dau_vao,chay_vong2}.ts, web/src/components/vong2/{FormVong2,AdminDoiClb}.tsx, student/admin vòng 2
+  pages + actions, phan-bo and ket-qua pages, notifications page, thong_bao/du_lieu.ts, danh_sach_cho.ts, DanhSachCho.tsx, messages
+- tests/test_t15_doi_clb.py, tests/test_t15_dong_thoi.py, tests/test_t15_dong_co.py, web/tests/t15_doi_clb.test.ts, .github/workflows/web.yml
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
@@ -71,6 +73,7 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 | 2026-12-20 | writer | L3 engine path, guards, SQL re-checks | guard = after engine, by STB; label in L5 |
 | 2026-12-20 | writer | L4 publish, offers cancelled, movers out of C6, concurrency | publish also refused once BS1 survey opens (+21 d) |
 | 2026-12-20 | writer | L5 student + admin UI, notifications, messages | no Playwright run (no auth backend locally) |
+| 2026-12-20 | writer | L6 checks, CHANGELOG, TIEN_DO, PR | removed unused app.vong2_dk |
 
 ## Sessions
 | Role | Session id | Started |
