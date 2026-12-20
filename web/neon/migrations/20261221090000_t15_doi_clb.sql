@@ -751,6 +751,7 @@ begin
   if r.id is null then
     return app.loi_c6(case when v_uid is null then 'khong_dang_nhap' else 'khong_du_quyen' end);
   end if;
+  if r.pham_vi = 'doi_clb' then return app.cong_bo_doi_clb(r.id); end if;
   v_loi := app.kiem_tra_vong2(r.term_id, v_uid);    -- khoá term, kiểm quyền admin + giai đoạn + chế độ chỉ đọc
   if v_loi is not null then return app.loi_c6(v_loi ->> 'code', v_loi -> 'params'); end if;
   select * into t from public.term where id = r.term_id;
@@ -788,13 +789,16 @@ begin
 end $$;
 
 -- Kết quả vòng 2 của CHÍNH em (sau khi công bố): mỗi buổi em thuộc diện một dòng, kèm câu lý do của em.
-create or replace function public.vong2_ket_qua_cua_toi(p_term uuid) returns jsonb
+drop function if exists public.vong2_ket_qua_cua_toi(uuid);
+create or replace function public.vong2_ket_qua_cua_toi(p_term uuid, p_pham_vi text default 'chua_co_cho') returns jsonb
 language plpgsql stable security definer set search_path = ''
 as $$
 declare
   v_uid uuid := app.uid();
 begin
   if v_uid is null then return app.loi_c6('khong_dang_nhap'); end if;
+  if p_pham_vi = 'doi_clb' then return app.vong2_ket_qua_doi(p_term); end if;
+  if p_pham_vi is distinct from 'chua_co_cho' then return app.loi_c6('du_lieu_sai'); end if;
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', (
     select coalesce(jsonb_agg(jsonb_build_object('day_id', k.day_id, 'club_id', k.club_id, 'rank', k.rank, 'reason', k.reason, 'lines', k.lines)
                               order by k.day_id), '[]'::jsonb)
@@ -806,8 +810,8 @@ end $$;
 
 revoke all on function public.vong2_dau_vao(uuid, uuid, text), public.ghi_vong_2(uuid, uuid, integer, text, text, jsonb, text, text) from public, anonymous, authenticated;
 grant execute on function public.vong2_dau_vao(uuid, uuid, text), public.ghi_vong_2(uuid, uuid, integer, text, text, jsonb, text, text) to service_role;
-revoke all on function public.cong_bo_vong_2(uuid), public.vong2_ket_qua_cua_toi(uuid) from public, anonymous;
-grant execute on function public.cong_bo_vong_2(uuid), public.vong2_ket_qua_cua_toi(uuid) to authenticated, service_role;
+revoke all on function public.cong_bo_vong_2(uuid), public.vong2_ket_qua_cua_toi(uuid, text) from public, anonymous;
+grant execute on function public.cong_bo_vong_2(uuid), public.vong2_ket_qua_cua_toi(uuid, text) to authenticated, service_role;
 
 -- Admin: tổng quan vòng 2 (cửa, ai đủ điều kiện, đã nộp, chỗ còn lại từng CLB giới hạn). Không có dòng của từng học sinh.
 drop function if exists public.vong2_tong_quan(uuid);
@@ -1046,3 +1050,141 @@ begin
 end $$;
 revoke all on function app.vong2_tong_quan_doi(uuid) from public;
 grant execute on function app.vong2_tong_quan_doi(uuid) to service_role;
+
+-- ================================================================== L4: công bố doi_clb
+-- MỘT giao dịch, khoá theo thứ tự của F1: học kỳ -> hàng membership của người đổi (theo id) -> CLB liên quan (theo id) -> seat_offer.
+-- Kiểm lại dấu vân tay đầu vào (khác -> du_lieu_da_doi) và chỗ dư; ghi placement_change 'co_hoi_2'; huỷ mọi lời mời C6 đang mở của người đổi
+-- trong học kỳ ('huy'); người đổi không bao giờ được C6 mời nữa (app.c6_ung_vien); mời người chờ vào các chỗ vừa trống (moi_cho_trong);
+-- báo học sinh, giáo viên CLB cũ, giáo viên CLB mới, phụ huynh (D5). Phải xong trước khi khảo sát BS1 mở (công bố + 21 ngày).
+create or replace function app.cong_bo_doi_clb(p_run uuid) returns jsonb
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_uid uuid := app.uid();
+  r public.allocation_run;
+  w public.round2_window;
+  t public.term;
+  m record;
+  v_loi jsonb;
+  v_n integer;
+  v_dat integer;
+  v_huy integer;
+  v_clb uuid;
+begin
+  select * into r from public.allocation_run where id = p_run and vong = 2 and pham_vi = 'doi_clb';
+  if r.id is null then return app.loi_c6(case when v_uid is null then 'khong_dang_nhap' else 'khong_du_quyen' end); end if;
+  v_loi := app.kiem_tra_doi_clb(r.term_id, v_uid);         -- khoá term, kiểm quyền admin + MONITORING + chế độ chỉ đọc
+  if v_loi is not null then return app.loi_c6(v_loi ->> 'code', v_loi -> 'params'); end if;
+  select * into t from public.term where id = r.term_id;
+  select * into w from public.round2_window where term_id = r.term_id and pham_vi = 'doi_clb' for update;
+  if w.term_id is null then return app.loi_c6('vong_2_chua_mo'); end if;
+  if w.trang_thai = 'cong_bo' then return app.loi_c6('vong_2_da_cong_bo'); end if;
+  if w.trang_thai <> 'dong' then return app.loi_c6('vong_2_chua_dong'); end if;
+  if w.run_id is distinct from r.id then return app.loi_c6('khong_phai_lan_moi_nhat'); end if;
+  select * into m from app.co_hoi_2_moc(r.term_id);
+  if m.khao_sat_mo is null or now() >= m.khao_sat_mo then
+    return app.loi_c6('vong_2_ngoai_cua_so', jsonb_build_object('mo', m.mo, 'dong', m.khao_sat_mo));
+  end if;
+  -- khoá: membership người đổi, rồi mọi CLB liên quan (mới, cũ, CLB có lời mời mở của họ) theo id
+  perform 1 from public.membership mb
+   where mb.id in (select k.membership_id from public.allocation_result k where k.run_id = r.id and k.club_id is not null)
+   order by mb.id for no key update;
+  create temporary table if not exists pg_temp.t15_doi (membership_id uuid, day_id uuid, club_moi uuid, rank integer, club_cu uuid) on commit drop;
+  truncate pg_temp.t15_doi;
+  insert into pg_temp.t15_doi
+  select k.membership_id, k.day_id, k.club_id, k.rank, h.club_id
+    from public.allocation_result k
+    left join app.cho_hien_tai(r.term_id) h on h.membership_id = k.membership_id and h.day_id = k.day_id
+   where k.run_id = r.id and k.club_id is not null;
+  perform 1 from public.club c
+   where c.id in (select club_moi from pg_temp.t15_doi union select club_cu from pg_temp.t15_doi
+                  union select o.club_id from public.seat_offer o
+                         where o.term_id = r.term_id and o.trang_thai = 'cho' and o.membership_id in (select membership_id from pg_temp.t15_doi))
+   order by c.id for update;
+  if r.dau_van_tay is null or r.dau_van_tay is distinct from app.dau_van_tay_doi(r.term_id) then
+    return app.loi_c6('du_lieu_da_doi');
+  end if;
+  if exists (select 1 from (select club_moi, count(*) n from pg_temp.t15_doi group by club_moi) g
+               left join app.vong2_chi_tieu_doi(r.term_id) c on c.club_id = g.club_moi
+              where c.club_id is null or (c.loai <> 'FREE' and g.n > coalesce(c.con_lai, 0))) then
+    return app.loi_c6('vong_2_vuot_cho');
+  end if;
+  insert into public.placement_change (term_id, membership_id, day_id, club_id, rank, ly_do)
+  select r.term_id, d.membership_id, d.day_id, d.club_moi, d.rank, 'co_hoi_2' from pg_temp.t15_doi d order by d.membership_id, d.day_id;
+  get diagnostics v_dat = row_count;
+  -- người đổi rời mọi danh sách chờ của học kỳ: huỷ lời mời đang mở (người đổi không còn là ứng viên C6, xem app.c6_ung_vien)
+  create temporary table if not exists pg_temp.t15_huy (club_id uuid) on commit drop;
+  truncate pg_temp.t15_huy;
+  with x as (
+    update public.seat_offer o set trang_thai = 'huy', tra_loi_luc = clock_timestamp()
+     where o.term_id = r.term_id and o.trang_thai = 'cho' and o.membership_id in (select membership_id from pg_temp.t15_doi)
+    returning o.id, o.club_id, o.membership_id)
+  insert into pg_temp.t15_huy select x.club_id from x;
+  get diagnostics v_huy = row_count;
+  -- chỗ vừa trống (CLB cũ, CLB có lời mời vừa huỷ) mời ngay người chờ kế tiếp, cùng giao dịch, theo thứ tự id
+  for v_clb in
+    select x.club_id from (select club_cu as club_id from pg_temp.t15_doi where club_cu is not null union select club_id from pg_temp.t15_huy) x
+     order by 1
+  loop
+    perform app.moi_cho_trong(v_clb);
+  end loop;
+  select count(*) into v_n from public.allocation_result where run_id = r.id;
+  update public.round2_window set trang_thai = 'cong_bo', published_at = clock_timestamp(), run_id = r.id
+   where term_id = r.term_id and pham_vi = 'doi_clb';
+  -- học sinh đã xin: kết quả (đổi hay ở lại)
+  insert into public.notification (user_id, org_id, kind, payload)
+  select distinct on (mb.user_id) mb.user_id, t.org_id, 'co_hoi_2_ket_qua',
+         jsonb_build_object('term_id', t.id, 'term_name', t.name, 'da_doi', d.club_moi is not null, 'club_name', c.name)
+    from public.round2_preference p
+    join public.membership mb on mb.id = p.membership_id and mb.user_id is not null
+    left join pg_temp.t15_doi d on d.membership_id = p.membership_id and d.day_id = p.day_id
+    left join public.club c on c.id = d.club_moi
+   where p.term_id = r.term_id and p.pham_vi = 'doi_clb'
+   order by mb.user_id, (d.club_moi is null);
+  -- giáo viên CLB cũ và CLB mới: số em rời / đến
+  insert into public.notification (user_id, org_id, kind, payload)
+  select s.user_id, t.org_id, 'co_hoi_2_roi_clb', jsonb_build_object('term_id', t.id, 'term_name', t.name, 'club_name', c.name, 'so_em', g.n)
+    from (select club_cu, count(*) n from pg_temp.t15_doi where club_cu is not null group by club_cu) g
+    join public.club c on c.id = g.club_cu
+    join public.club_staff s on s.club_id = g.club_cu;
+  insert into public.notification (user_id, org_id, kind, payload)
+  select s.user_id, t.org_id, 'co_hoi_2_vao_clb', jsonb_build_object('term_id', t.id, 'term_name', t.name, 'club_name', c.name, 'so_em', g.n)
+    from (select club_moi, count(*) n from pg_temp.t15_doi group by club_moi) g
+    join public.club c on c.id = g.club_moi
+    join public.club_staff s on s.club_id = g.club_moi;
+  -- phụ huynh đã liên kết (D5): con đổi sang CLB mới
+  insert into public.notification (user_id, org_id, kind, payload)
+  select distinct gl.parent_user_id, t.org_id, 'co_hoi_2_con', jsonb_build_object('term_id', t.id, 'term_name', t.name, 'club_name', c.name)
+    from pg_temp.t15_doi d
+    join public.membership mb on mb.id = d.membership_id
+    join public.guardian_link gl on gl.student_user_id = mb.user_id and gl.org_id = t.org_id and gl.verified_at is not null
+    join public.club c on c.id = d.club_moi;
+  insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
+  values (t.org_id, v_uid, 'cong_bo_vong_2', 'term', r.term_id, null,
+          jsonb_build_object('pham_vi', 'doi_clb', 'run_id', r.id, 'so_dong', v_n, 'da_xep', v_dat, 'huy_loi_moi', v_huy, 'stats', r.stats));
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb,
+    'data', jsonb_build_object('run_id', r.id, 'da_xep', v_dat, 'so_dong', v_n, 'huy_loi_moi', v_huy));
+end $$;
+revoke all on function app.cong_bo_doi_clb(uuid) from public;
+grant execute on function app.cong_bo_doi_clb(uuid) to service_role;
+
+-- Kết quả doi_clb của CHÍNH em (sau công bố): mỗi buổi em đã nộp danh sách một dòng (đổi sang CLB nào, hay ở lại chỗ cũ).
+create or replace function app.vong2_ket_qua_doi(p_term uuid) returns jsonb
+language plpgsql stable security definer set search_path = ''
+as $$
+declare
+  v_uid uuid := app.uid();
+begin
+  if v_uid is null then return app.loi_c6('khong_dang_nhap'); end if;
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', (
+    select coalesce(jsonb_agg(jsonb_build_object('day_id', k.day_id, 'club_id', k.club_id, 'rank', k.rank, 'reason', k.reason)
+                              order by k.day_id), '[]'::jsonb)
+      from public.round2_window w
+      join public.allocation_result k on k.run_id = w.run_id
+      join public.membership m on m.id = k.membership_id and m.user_id = v_uid and m.role = 'student'
+     where w.term_id = p_term and w.pham_vi = 'doi_clb' and w.trang_thai = 'cong_bo'
+       and exists (select 1 from public.round2_preference p where p.pham_vi = 'doi_clb' and p.membership_id = k.membership_id
+                                                             and p.day_id = k.day_id)));
+end $$;
+revoke all on function app.vong2_ket_qua_doi(uuid) from public;
+grant execute on function app.vong2_ket_qua_doi(uuid) to service_role;

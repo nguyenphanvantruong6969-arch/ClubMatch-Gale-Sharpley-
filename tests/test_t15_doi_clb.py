@@ -484,3 +484,102 @@ def test_tong_quan_doi_clb(pg):  # noqa: F811
     ld = [c for c in d["clb"] if c["name"] == "LD"][0]
     assert ld["con_lai"] == 3 and ld["dang_giu"] == 2
     assert _ma(chay(pg, "s1", san(), "select public.vong2_tong_quan('%s', 'doi_clb')::text;" % TD)[0]) == "khong_du_quyen"
+
+
+# ------------------------------------------------------------------ L4: công bố
+RUN = "(select run_id from public.round2_window where term_id = '%s' and pham_vi = 'doi_clb')" % TD
+CONG_BO = "select public.cong_bo_vong_2(%s)::text;" % RUN
+
+
+def xep(*dong_kq, **kw):
+    """SQL (quyền chủ): ghi một lần xếp doi_clb như máy chủ (service_role)."""
+    return "set local role service_role; do $x$ begin perform %s; end $x$; reset role; " % ghi(*dong_kq, **kw)[7:-7]
+
+
+HIEN_TAI = ("select string_agg(right(membership_id::text, 6) || ':' || coalesce(right(club_id::text, 4), '-'), ',' order by membership_id) "
+            "from app.cho_hien_tai('%s');" % TD)
+
+
+def test_cong_bo_doi_clb_chi_nguoi_doi_doi_cho(pg):  # noqa: F811
+    pre = san(("q1", ["CE"]), ("s1", ["FD"])) + xep(("q1", "CE", 1), ("s1", "FD", 1))
+    rc, out, err = pg.psql("begin; %s %s %s %s %s rollback;" % (pre, HIEN_TAI, ar("a1", CONG_BO[7:-7]), HIEN_TAI,
+                                                               "select string_agg(ly_do, ',') from public.placement_change;"))
+    assert rc == 0, err
+    truoc, sau, ly_do = out.splitlines()
+    doi = {x.split(":")[0] for x in set(truoc.split(",")) ^ set(sau.split(","))}
+    assert len(doi) == 2 and ly_do == "co_hoi_2,co_hoi_2", (truoc, sau)        # chỉ q1 và s1 đổi chỗ, không ai khác
+    assert sau.count(G["CE"][-4:]) == truoc.count(G["CE"][-4:]) + 1
+
+
+def test_cong_bo_ghi_cua_va_ket_qua_hoc_sinh(pg):  # noqa: F811
+    pre = san(("q1", ["CE"])) + xep(("q1", "CE", 1))
+    kq = chay(pg, "a1", pre, CONG_BO, "select trang_thai from public.round2_window where pham_vi = 'doi_clb';")
+    assert kq[0]["ok"] and kq[0]["data"]["da_xep"] == 1 and kq[1] == "cong_bo", kq
+    out = chay(pg, "q1", pre + ar("a1", CONG_BO[7:-7]), "select public.vong2_ket_qua_cua_toi('%s', 'doi_clb')::text;" % TD,
+               "select public.vong2_cua_toi('%s', 'doi_clb')::text;" % TD)
+    assert out[0]["data"][0]["club_id"] == G["CE"] and out[1]["data"]["da_doi"] is True and out[1]["data"]["ngay"] == []
+    assert chay(pg, "q2", pre + ar("a1", CONG_BO[7:-7]), "select public.vong2_ket_qua_cua_toi('%s', 'doi_clb')::text;" % TD)[0]["data"] == []
+
+
+def test_cong_bo_bao_hoc_sinh_giao_vien_phu_huynh(pg):  # noqa: F811
+    """s1 rời LD (giáo viên c1) sang FD; phụ huynh p1 đã xác minh của s1 được báo; q2 xin mà ở lại cũng được báo."""
+    pre = san(("s1", ["FD"]), ("q2", ["CF"])) + xep(("s1", "FD", 1))
+    out = dv(pg, pre + ar("a1", CONG_BO[7:-7]),
+             "select string_agg(n.kind || ':' || coalesce(n.payload ->> 'da_doi', n.payload ->> 'so_em', '-'), ',' order by n.kind, n.payload::text) "
+             "from public.notification n where n.kind like 'co_hoi_2_%%' and n.kind <> 'co_hoi_2_mo';")
+    assert out == ["co_hoi_2_con:-,co_hoi_2_ket_qua:false,co_hoi_2_ket_qua:true,co_hoi_2_roi_clb:1"], out
+
+
+def test_cong_bo_huy_loi_moi_mo_cua_nguoi_doi(pg):  # noqa: F811
+    pre = san(("q3", ["CE"])) + xep(("q3", "CE", 1))
+    pre_moi = moi("q3", "CF")
+    out = dv(pg, vong1(*CO_BAN) + pre_moi + pre[len(vong1(*CO_BAN)):] + ar("a1", CONG_BO[7:-7]),
+             "select string_agg(trang_thai, ',') from public.seat_offer where membership_id = %s;" % ms("q3"))
+    assert out == ["huy"], out
+
+
+def test_cho_trong_moi_ngay_nguoi_cho_va_nguoi_doi_khong_duoc_moi_nua(pg):  # noqa: F811
+    """LD đầy (2 chỗ: s1, q1). q3 (FD) chờ LD; q1 (LD, hạng 2) chờ CF hạng 1. q1 đổi sang CE: chỗ LD mời ngay q3;
+    q1 đã đổi thì không còn là ứng viên của CF (bịt lỗ hạng: hạng mới 1 vẫn 'tệ hơn' không áp dụng, loại hẳn)."""
+    rows = (dong("s1", "LD", 1), dong("s2", "CE", 1), dong("q1", "LD", 2, cho=[("CF", 1, 1)]), dong("q2", "CE", 1),
+            dong("q3", "FD", 2, cho=[("LD", 1, 1)]))
+    hep = "update public.club set capacity = 2 where id = '%s'; " % G["LD"]
+    pre = san(("q1", ["CE"]), rows=rows, truoc=hep) + xep(("q1", "CE", 1), khac=("q4",))
+    sql = ("select count(*) from app.c6_ung_vien('%s') where membership_id = %s; %s "
+           "select count(*) from app.c6_ung_vien('%s') where membership_id = %s; "
+           "select string_agg(right(club_id::text, 4), ',') from public.seat_offer where membership_id = %s and trang_thai = 'cho';"
+           % (G["CF"], ms("q1"), ar("a1", CONG_BO[7:-7]), G["CF"], ms("q1"), ms("q3")))
+    assert dv(pg, pre, sql) == ["1", "0", G["LD"][-4:]]
+
+
+@pytest.mark.parametrize("ngay", [22])
+def test_cong_bo_sau_khi_khao_sat_mo_bi_tu_choi(pg, ngay):  # noqa: F811
+    som = ("insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after, at) select org_id, null, 'chuyen_giai_doan', "
+           "'term', id, '{\"phase\":\"ALLOCATED\"}', '{\"phase\":\"PUBLISHED\"}', now() - interval '%d days' from public.term where id = '%s'; " % (ngay, TD))
+    pre = san(("q1", ["CE"])) + xep(("q1", "CE", 1)) + som
+    assert _ma(chay(pg, "a1", pre, CONG_BO)[0]) == "vong_2_ngoai_cua_so"
+
+
+def test_cong_bo_du_lieu_doi_bi_tu_choi(pg):  # noqa: F811
+    pre = san(("q1", ["CE"])) + xep(("q1", "CE", 1)) + "update public.club set capacity = 4 where id = '%s'; " % G["CE"]
+    assert _ma(chay(pg, "a1", pre, CONG_BO)[0]) == "du_lieu_da_doi"
+
+
+def test_cong_bo_hai_lan_va_xin_lan_hai(pg):  # noqa: F811
+    pre = san(("q1", ["CE"])) + xep(("q1", "CE", 1))
+    a, b = chay(pg, "a1", pre, CONG_BO, CONG_BO)
+    assert a["ok"] and _ma(b) == "vong_2_da_cong_bo"
+    assert _ma(chay(pg, "a1", pre + ar("a1", CONG_BO[7:-7]), MO)[0]) == "vong_2_da_cong_bo"
+    assert len(dv(pg, pre + ar("a1", CONG_BO[7:-7]), DK % (TD, "false"))[0].split(",")) == 4    # q1 không còn đủ điều kiện
+
+
+@pytest.mark.parametrize("actor", ["s1", "q1", "c1", "a2"])
+def test_cong_bo_chi_admin(pg, actor):  # noqa: F811
+    pre = san(("q1", ["CE"])) + xep(("q1", "CE", 1))
+    assert _ma(chay(pg, actor, pre, CONG_BO)[0]) == "khong_du_quyen"
+
+
+def test_cong_bo_khong_phai_lan_moi_nhat(pg):  # noqa: F811
+    pre = san(("q1", ["CE"])) + xep(("q1", "CE", 1)) + xep()
+    cu = "(select id from public.allocation_run where pham_vi = 'doi_clb' and id <> %s)" % RUN
+    assert _ma(chay(pg, "a1", pre, "select public.cong_bo_vong_2(%s)::text;" % cu)[0]) == "khong_phai_lan_moi_nhat"

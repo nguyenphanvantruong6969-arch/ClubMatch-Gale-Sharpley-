@@ -12,17 +12,16 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 - [x] L1 residual seats for `doi_clb`
 - [x] L2 scope, window, eligibility, ly_do, guards (migration)
 - [x] L3 engine reuse + guards + label
-- [ ] L4 publish transaction, waitlist cleanup, no later offers
+- [x] L4 publish transaction, waitlist cleanup, no later offers
 - [ ] L5 web UI (vong-2 page, admin)
 - [ ] L6 checks, CHANGELOG, TIEN_DO, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done: L0–L3. L3: `app.dau_van_tay_doi`, `app.vong2_dau_vao_doi`, `app.ghi_doi_clb` (re-checks list/rank, own club, Selective pass,
-  residual seats, outflow cap and `min_members`, STB), `app.vong2_tong_quan_doi`; `vong2_dau_vao`/`ghi_vong_2`/`vong2_tong_quan` take
-  `p_pham_vi` (default `chua_co_cho`). Web: `chanDoiClb` (guard by STB order, `chan` flag), `xepVong2(..., phamVi)`.
-- In progress: L4 (publish).
-- Tests: `tests/test_t15_doi_clb.py` 70 passed; `tests/test_t15_dong_co.py` 403 passed (200 residual markets: capacity, Selective
-  rule, stability; 200 markets permutation/truncation; one full web-engine run); vitest `t15_doi_clb.test.ts` 10 passed.
+- Done: L0–L4. L4: `cong_bo_vong_2` dispatches `doi_clb` runs to `app.cong_bo_doi_clb` (one transaction; locks term -> mover memberships
+  -> clubs by id; fingerprint and residual re-check; `co_hoi_2` rows; open offers of movers cancelled; `moi_cho_trong` on vacated clubs;
+  notifications student / old teacher / new teacher / parent; must finish before BS1 opens at +21 days); `vong2_ket_qua_cua_toi(term, pham_vi)`.
+- In progress: L5 (web UI).
+- Tests: `test_t15_doi_clb.py` 83, `test_t15_dong_thoi.py` 2 (two real connections), related BS2/C6/F1/D6/BS1/C2/D5: 381 passed.
 - Open problems: —
 
 ## Decisions and gotchas (keep short)
@@ -69,6 +68,7 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 | 2026-12-20 | writer | L0 findings, L1 residual seats | checker pass done by writer (no create_session) |
 | 2026-12-20 | writer | L2 scope, window, eligibility, student lists | test ids q1..q6 (h1 is taken by B1 tests) |
 | 2026-12-20 | writer | L3 engine path, guards, SQL re-checks | guard = after engine, by STB; label in L5 |
+| 2026-12-20 | writer | L4 publish, offers cancelled, movers out of C6, concurrency | publish also refused once BS1 survey opens (+21 d) |
 
 ## Sessions
 | Role | Session id | Started |
