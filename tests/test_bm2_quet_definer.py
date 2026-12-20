@@ -25,6 +25,7 @@ from test_w2_rls import ORG1, ORG2, U, pg  # noqa: F401
 
 SCHEMAS = ("public", "app")
 DAU = "BIMATB"            # chuỗi đánh dấu trong mọi ô chữ của trường B
+NHAP = "NHAPVAO"          # chuỗi đánh dấu của đối số truyền vào (hàm trả lại đối số thì không tính là rò)
 HAT_B = 987_654_321       # hạt giống bốc thăm của trường B
 HAT_A = 123_456_789
 
@@ -41,6 +42,9 @@ KHONG_GOI = {
 }
 
 ACTORS_A = ("a1", "s1", "c1")
+
+# Hàm mà mọi đối số sinh tự động đều dừng ở kiểm dữ liệu vào (`du_lieu_sai`), kèm lý do. Hiện chưa có.
+DUNG_O_KIEM_DAU_VAO: dict[str, str] = {}
 
 # ------------------------------------------------------------------ id của từng trường
 LOAI = ["term", "term_mo", "day", "club", "club2", "ms", "ms_admin", "ms_staff", "reg", "run", "offer", "appeal",
@@ -156,8 +160,9 @@ DOAN = [  # (mẫu tên đối số, loại id); dò theo thứ tự
     (r"reg", ("reg",)), (r"^g$|group", ("group",)),
     (r"user|uid|student|parent|target|^u$", ("user_hs", "user_staff", "user_ph", "user_admin")),
 ]
-MOI_LOAI = ["term", "term_mo", "club", "org", "ms", "day", "run", "offer", "attempt", "challenge", "question", "reg",
-            "group", "appeal", "notif", "plc", "app_id", "session", "invite", "roster", "user_hs", "user_ph"]
+MOI_LOAI = ["term", "term_mo", "club", "club2", "org", "ms", "ms_admin", "ms_staff", "day", "run", "offer", "attempt",
+            "challenge", "question", "reg", "group", "appeal", "notif", "plc", "app_id", "session", "invite", "roster",
+            "user_hs", "user_ph", "user_staff", "user_admin"]
 TOI_DA_TO_HOP = 60
 
 
@@ -175,7 +180,7 @@ def _gia_tri(kieu, ten, b):
     if kieu == "uuid[]":
         return ["array[%s]::uuid[]" % ", ".join("'%s'" % b[k] for k in MOI_LOAI)]
     if kieu == "text[]":
-        return ["array['school_admin','club_staff','homeroom','student','parent']::text[]", "array['%s-10A']" % DAU]
+        return ["array['school_admin','club_staff','homeroom','student','parent']::text[]", "array['%s-10A']" % NHAP]
     if kieu == "text":
         if re.search(r"ma$|code", t):
             # Mã mời / mã phụ huynh là GIẤY PHÉP: ai cầm mã thật thì được vào trường đó (đúng thiết kế), nên chỉ thử
@@ -183,13 +188,21 @@ def _gia_tri(kieu, ten, b):
             return ["'%s'" % ("C" * 9 + "2"), "'CCCCCCC3'"]
         if "slug" in t:
             return ["'o2'", "'tr%s'" % DAU.lower()]
-        if re.search(r"_to$|phase|trang_thai", t):
-            return ["'PUBLISHED'", "'OPEN'", "'cho'"]
+        if re.search(r"_to$|phase", t):
+            return ["'PUBLISHED'", "'OPEN'"]
+        if "trang_thai" in t:
+            return ["'cho'", "'dang_xem'", "'chap_nhan'", "'tu_choi'"]
+        if re.search(r"cau$", t):
+            return ["'hai_long'"]
+        if "loai" in t:
+            return ["'diem_sai'"]
+        if re.search(r"tra_loi|noi_dung|ly_do|nhan_xet|ghi_chu", t):
+            return ["'Noi dung %s du dai de qua kiem tra'" % NHAP]
         if "kind" in t:
             return ["'ma_moi'"]
         if "name" in t:
             return ["'o2'"]
-        return ["'%s-10A'" % DAU, "'x'"]
+        return ["'%s-10A'" % NHAP, "'x'"]
     if kieu in ("numeric", "real", "double precision"):
         return ["1"]
     if kieu == "interval":
@@ -221,16 +234,16 @@ def _to_hop(args, b):
                 return None
             lua_chon.append(["%s::%s" % (x, kieu) if not x.endswith("]") and "::" not in x else x for x in v])
     out = list(itertools.islice(itertools.product(*lua_chon), TOI_DA_TO_HOP))
+    # Mỗi giá trị của mỗi đối số xuất hiện ít nhất một lần (tích Descartes bị cắt có thể bỏ sót).
+    mac_dinh = [c[0] for c in lua_chon]
+    for i, cs in enumerate(lua_chon):
+        for v in cs:
+            out.append(tuple(mac_dinh[:i] + [v] + mac_dinh[i + 1:]))
     # Thêm: mọi uuid cùng một loại (bắt hàm có tên đối số chung chung như `id`).
     so_uuid = sum(1 for _, k in args if k == "uuid")
     if so_uuid:
-        mac_dinh = [c[0] for c in lua_chon]
         for loai in MOI_LOAI:
-            it = iter(range(len(args)))
-            bo = []
-            for i in it:
-                bo.append("'%s'::uuid" % b[loai] if args[i][1] == "uuid" else mac_dinh[i])
-            out.append(tuple(bo))
+            out.append(tuple("'%s'::uuid" % b[loai] if k == "uuid" else mac_dinh[i] for i, (_, k) in enumerate(args)))
     return list(dict.fromkeys(out))
 
 
@@ -274,7 +287,7 @@ def du_lieu(pg):  # noqa: F811
 # Dấu vân tay các dòng của trường B (đặt ở schema riêng, KHÔNG thuộc public/app nên không bị quét).
 HO_TRO = """
 create schema if not exists bm2_kiem;
-create or replace function bm2_kiem.dau_van_tay_b(p_org uuid) returns text
+create or replace function bm2_kiem.dong_b(p_org uuid) returns text
 language plpgsql security definer set search_path = '' as $f$
 declare r record; v text := ''; d text; dk text[];
 begin
@@ -291,17 +304,29 @@ begin
     if 'challenge_id' = any (r.cot) then dk := dk || format('challenge_id in (select h.id from public.challenge h join public.club c on c.id = h.club_id join public.term t on t.id = c.term_id where t.org_id = %L)', p_org); end if;
     if 'question_id' = any (r.cot) then dk := dk || format('question_id in (select q.id from public.question q join public.challenge h on h.id = q.challenge_id join public.club c on c.id = h.club_id join public.term t on t.id = c.term_id where t.org_id = %L)', p_org); end if;
     if 'registration_id' = any (r.cot) then dk := dk || format('registration_id in (select g.id from public.registration g join public.term t on t.id = g.term_id where t.org_id = %L)', p_org); end if;
+    if 'session_id' = any (r.cot) then dk := dk || format('session_id in (select s.id from public.attendance_session s join public.term t on t.id = s.term_id where t.org_id = %L)', p_org); end if;
+    if 'group_id' = any (r.cot) then dk := dk || format('group_id in (select g.id from public.reserve_group g join public.term t on t.id = g.term_id where t.org_id = %L)', p_org); end if;
+    if 'day_id' = any (r.cot) then dk := dk || format('day_id in (select s.id from public.session_day s join public.term t on t.id = s.term_id where t.org_id = %L)', p_org); end if;
     if 'user_id' = any (r.cot) then dk := dk || format('user_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
     if r.relname = 'organization' then dk := dk || format('id = %L', p_org); end if;
     if r.relname = 'school_application' then dk := dk || format('applicant_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
-    if cardinality(dk) = 0 then continue; end if;
-    execute format('select coalesce(md5(string_agg(t::text, ''|'' order by t::text)), '''') from public.%I t where %s',
-                   r.relname, array_to_string(dk, ' or ')) into d;
+    if r.relname = 'guardian_link' then dk := dk || format('student_user_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
+    if cardinality(dk) = 0 then
+      -- Bảng mới không nối được về trường nào: phải khai báo ở đây, không được bị bỏ qua lặng lẽ.
+      if r.relname in ('app_setting', 'email_quota') then continue; end if;
+      raise exception 'BM2: bang public.% khong noi duoc ve truong; them dieu kien vao bm2_kiem.dong_b', r.relname;
+    end if;
+    execute format('select coalesce(string_agg(t::text, %L order by t::text), %L) from public.%I t where %s',
+                   '|', '', r.relname, array_to_string(dk, ' or ')) into d;
     v := v || r.relname || ':' || d || ';';
   end loop;
+  select v || 'neon_auth.user:' || coalesce(string_agg(u::text, '|' order by u::text), '') into v
+    from neon_auth."user" u where u.id in (select user_id from public.membership where org_id = p_org);
   return v;
 end $f$;
-revoke all on function bm2_kiem.dau_van_tay_b(uuid) from public;
+create or replace function bm2_kiem.dau_van_tay_b(p_org uuid) returns text
+language sql security definer set search_path = '' as $f$ select md5(bm2_kiem.dong_b(p_org)) $f$;
+revoke all on function bm2_kiem.dong_b(uuid), bm2_kiem.dau_van_tay_b(uuid) from public;
 grant usage on schema bm2_kiem to authenticated;
 grant execute on function bm2_kiem.dau_van_tay_b(uuid) to authenticated;
 
@@ -363,11 +388,21 @@ def test_danh_sach_cho_phep_khong_cu(ham):
 
 
 # ------------------------------------------------------------------ 3: không rò trường B
+def _bi_mat_b(pg):  # noqa: F811
+    """Mọi uuid trong các dòng của trường B, cùng mã mời / mã phụ huynh của B (đọc thẳng từ CSDL)."""
+    rc, out, err = pg.psql("select bm2_kiem.dong_b('%s');" % ORG2, migration=True)
+    assert rc == 0, err
+    rc, ma, err = pg.psql("select code from public.invite where org_id = '%s' union all "
+                          "select ma from public.parent_link_code where org_id = '%s';" % (ORG2, ORG2), migration=True)
+    assert rc == 0, err
+    return _ids_trong(out), [m for m in ma.split() if m]
+
+
 def _quet(pg, ham, actor):  # noqa: F811
     b = ids(2)
-    id_b = {v for k, v in b.items()} | {EXTRA[2]["staff"], EXTRA[2]["ph"]}
-    cau, nguon = [], []
-    bo_qua = []
+    id_b, ma_b = _bi_mat_b(pg)
+    assert len(id_b) > 30 and len(ma_b) >= 3, (len(id_b), ma_b)
+    cau, nguon, bo_qua = [], [], []
     for h in ham:
         if h["tra"] == "trigger" or not h["auth"] or h["ten"] in KHONG_GOI:
             continue
@@ -377,7 +412,7 @@ def _quet(pg, ham, actor):  # noqa: F811
             continue
         for bo in to_hop:
             cau.append(_cau_goi(h, bo))
-            nguon.append((h["ten"], bo))
+            nguon.append((h, bo))
     assert not bo_qua, "không sinh được đối số cho (thêm kiểu vào _gia_tri): " + ", ".join(bo_qua)
     mang = "array[%s]::text[]" % ", ".join("$q$%s$q$" % c for c in cau)
     rc, out, err = pg.psql("select bm2_kiem.goi('%s', '%s', %s)::text;" % (U[actor], ORG2, mang), migration=True)
@@ -385,26 +420,36 @@ def _quet(pg, ham, actor):  # noqa: F811
     ket_qua = json.loads(out)
     assert len(ket_qua) == len(cau)
     ro, doi = [], []
+    chi_du_lieu_sai = {}
     so_chay = 0
-    for (ten, bo), r in zip(nguon, ket_qua):
+    for (h, bo), r in zip(nguon, ket_qua):
+        ten = h["ten"]
+        chi_du_lieu_sai.setdefault(ten, True)
         if "loi" in r:
             continue
         so_chay += 1
         kq = r.get("kq") or ""
-        da_truyen = _ids_trong(" ".join(bo))
-        la = (_ids_trong(kq) & id_b) - da_truyen
-        if DAU in kq or str(HAT_B) in kq or la:
+        if '"du_lieu_sai"' not in kq:
+            chi_du_lieu_sai[ten] = False
+        la = (_ids_trong(kq) & id_b) - _ids_trong(" ".join(bo))
+        # Hàm vị từ (một giá trị) nhận id của B: chỉ được trả false / null, không lộ dù một bit.
+        mot_bit = (any("::uuid" in x for x in bo) and h["tra"] in ("boolean", "text", "uuid", "integer", "smallint")
+                   and kq not in ("[false]", "[null]", "null", ""))
+        if DAU in kq or str(HAT_B) in kq or la or any(m in kq for m in ma_b) or mot_bit:
             ro.append("%s(%s) -> %s" % (ten, ", ".join(bo), kq[:300]))
         if r.get("doi"):
             doi.append("%s(%s)" % (ten, ", ".join(bo)))
-    print("%s: %d lần gọi chạy xong, %d bị từ chối, %d hàm" % (actor, so_chay, len(cau) - so_chay, len({n for n, _ in nguon})))
-    return so_chay, ro, doi
+    ket = sorted(t for t, v in chi_du_lieu_sai.items() if v and t not in DUNG_O_KIEM_DAU_VAO)
+    print("%s: %d lần gọi chạy xong, %d lỗi SQL, %d hàm" % (actor, so_chay, len(cau) - so_chay, len(chi_du_lieu_sai)))
+    return so_chay, ro, doi, ket
 
 
 @pytest.mark.parametrize("actor", ACTORS_A)
 def test_vai_truong_A_khong_doc_khong_sua_du_lieu_truong_B(du_lieu, ham, actor):  # noqa: F811
-    so_chay, ro, doi = _quet(du_lieu, ham, actor)
+    so_chay, ro, doi, ket = _quet(du_lieu, ham, actor)
     assert so_chay > 0
+    assert not ket, ("mọi lần gọi đều dừng ở `du_lieu_sai` (bộ quét không chạm tới phần kiểm quyền; sửa _gia_tri): "
+                     + ", ".join(ket))
     assert not ro, "%s (trường A) đọc được dữ liệu trường B:\n" % actor + "\n".join(ro[:40])
     assert not doi, "%s (trường A) sửa được dòng của trường B:\n" % actor + "\n".join(doi[:40])
 
