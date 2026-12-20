@@ -892,7 +892,9 @@
       "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
-      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
+      "thu_lai": "Có người khác vừa phát mã cùng lúc. Hãy tải lại trang rồi thử lại.",
+      "khong_co_ai_can_ma": "Mọi người trong danh sách đều đã có mã. Muốn in lại thì dùng Cấp lại."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -2239,6 +2241,31 @@
       "theoClb": "Theo câu lạc bộ",
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
+    }
+  },
+  "maDangNhap": {
+    "title": "Mã đăng nhập cá nhân",
+    "moTa": "Mỗi học sinh và giáo viên trong danh sách nhận một mã riêng để vào ClubMatch mà không cần email. Mã chỉ hiện một lần, trong tệp PDF phiếu tải về ngay khi phát; hệ thống chỉ giữ bản băm.",
+    "dem": "{co} trên {tong} người đã có mã.",
+    "nutPhat": "Phát mã cho {n} người chưa có (tải PDF)",
+    "daDuHet": "Mọi người trong danh sách đều đã có mã.",
+    "capLaiTitle": "Cấp lại",
+    "capLaiMoTa": "Cấp lại làm mã cũ hết hiệu lực ngay. Dùng khi học sinh mất phiếu hoặc mã bị lộ.",
+    "chonLop": "Lớp",
+    "nutCapLaiLop": "Cấp lại cả lớp (tải PDF)",
+    "maHs": "Mã học sinh hoặc mã giáo viên",
+    "nutCapLaiNguoi": "Cấp lại một người (tải PDF)",
+    "chuaCauHinh": "Chưa đặt khóa bí mật MA_DANG_NHAP_PEPPER trên máy chủ, nên chưa phát được mã.",
+    "pdf": {
+      "tieuDe": "Mã đăng nhập ClubMatch",
+      "lop": "Lớp",
+      "maHs": "Mã HS",
+      "giaoVien": "Giáo viên",
+      "khongLop": "Chưa có lớp",
+      "huongDan": "Vào {url}, gõ mã hoặc quét QR.",
+      "giuKin": "Giữ kín mã này. Mất mã thì báo thầy cô quản trị để cấp lại.",
+      "trang": "Trang {n}",
+      "tenTep": "ma-dang-nhap"
     }
   }
 }

@@ -892,7 +892,9 @@
       "email_chua_xac_minh": "Verify your email before sending a school application. Open the verification email and try again.",
       "ten_mien_da_co": "This domain already belongs to another school.",
       "ten_mien_chi_pa": "Only a platform admin can change the school's email domain. Ask a platform admin.",
-      "thu_lai_sau": "The system is busy. Try again in a few seconds."
+      "thu_lai_sau": "The system is busy. Try again in a few seconds.",
+      "thu_lai": "Someone else issued codes at the same moment. Reload the page and try again.",
+      "khong_co_ai_can_ma": "Everyone on the list already has a code. To print again, use Reissue."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -2239,6 +2241,31 @@
       "theoClb": "By club",
       "clbAn": "{n} club(s) hidden because they have too few answers.",
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
+    }
+  },
+  "maDangNhap": {
+    "title": "Personal sign-in codes",
+    "moTa": "Every student and teacher on the list gets their own code to sign in to ClubMatch without an email address. A code is shown only once, in the PDF of slips that downloads when you issue it; the system keeps only a hash.",
+    "dem": "{co} of {tong} people have a code.",
+    "nutPhat": "Issue codes for {n} people without one (download PDF)",
+    "daDuHet": "Everyone on the list already has a code.",
+    "capLaiTitle": "Reissue",
+    "capLaiMoTa": "Reissuing cancels the old code immediately. Use it when a student loses their slip or a code leaks.",
+    "chonLop": "Class",
+    "nutCapLaiLop": "Reissue for the whole class (download PDF)",
+    "maHs": "Student or teacher code",
+    "nutCapLaiNguoi": "Reissue for one person (download PDF)",
+    "chuaCauHinh": "The secret MA_DANG_NHAP_PEPPER is not set on the server yet, so codes cannot be issued.",
+    "pdf": {
+      "tieuDe": "ClubMatch sign-in code",
+      "lop": "Class",
+      "maHs": "Code",
+      "giaoVien": "Teachers",
+      "khongLop": "No class",
+      "huongDan": "Go to {url}, type the code or scan the QR.",
+      "giuKin": "Keep this code private. If you lose it, ask your school admin for a new one.",
+      "trang": "Page {n}",
+      "tenTep": "sign-in-codes"
     }
   }
 }
