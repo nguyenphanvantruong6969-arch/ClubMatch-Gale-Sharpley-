@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER
+
+- `tests/test_bm2_quet_definer.py` (mới, 10 test) đọc `pg_proc` nên tự quét cả hàm thêm sau này (hiện 153 hàm ở schema `public` và `app`): (1) mọi hàm có `set search_path = ''`; (2) `anonymous`/PUBLIC không có EXECUTE, trừ `app.uid()` và `app.chi_doc_dang_bat()` (danh sách cho phép ghi rõ lý do); (3) gọi 2 336 lần mỗi vai với admin, học sinh, phụ trách CLB của trường A trên id của trường B (đối số sinh theo kiểu và tên đối số, mỗi lần gọi bị huỷ ngay): kết quả không chứa chuỗi đánh dấu, hạt giống hay id nào khác của trường B, và không dòng nào của trường B đổi. Dữ liệu gieo đủ 40 bảng cho cả hai trường. Ba test tự kiểm: bộ quét bắt được một hàm cố ý rò, một hàm cố ý sửa dữ liệu B, và lời gọi chạy đúng vai + uid.
+- Kết quả: không hàm nào trượt, nên không có migration sửa. Mã mời và mã phụ huynh THẬT của trường B được coi là giấy phép (ai cầm mã được vào, đúng thiết kế); test chỉ thử mã đúng dạng nhưng không tồn tại.
+- `.github/workflows/web.yml`: thêm file test vào job `rls`.
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
