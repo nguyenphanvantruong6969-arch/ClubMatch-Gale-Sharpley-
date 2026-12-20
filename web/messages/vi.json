@@ -1781,7 +1781,8 @@
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
-      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút.",
+      "dang_nhap_thiet_bi_moi": "Tài khoản của em vừa được đăng nhập bằng mã từ một thiết bị mới. Không phải em thì báo ngay thầy cô quản trị để cấp mã mới."
     },
     "xemKetQua": "Xem kết quả",
     "xemKhieuNai": "Xem đơn",
