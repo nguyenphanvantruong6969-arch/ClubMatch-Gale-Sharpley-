@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — LT5 (vận hành): diễn tập khôi phục hằng tháng từ bản sao lưu A6
+
+- `.github/workflows/dien-tap-khoi-phuc.yml` (mới): 03:00 ngày 2 hằng tháng (giờ Sài Gòn) hoặc chạy tay; tải artifact `sao-luu-*` mới nhất, kiểm sha256, giải mã bằng `BACKUP_PASSPHRASE`, `pg_restore` vào Postgres 18 tạm (không đụng Neon), đo thời gian khôi phục, chấm điểm, `shred` bản giải mã.
+- `.github/dien_tap_khoi_phuc.py` (mới): chọn bản còn hạn mới nhất; chấm số bảng, tổng dòng, mọi bảng `public` bật RLS, `audit_log` còn trigger chỉ-thêm, mọi hàm SECURITY DEFINER có `search_path` rỗng, tuổi bản ≤ 8 ngày; in một dòng kết quả Markdown.
+- `docs/huong_dan/DIEN_TAP_KHOI_PHUC.md` (mới): quy trình và bảng ghi kết quả từng tháng.
+- Tests: `tests/test_lt5_dien_tap.py` (5), thêm vào job `rls` của `web.yml`.
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
