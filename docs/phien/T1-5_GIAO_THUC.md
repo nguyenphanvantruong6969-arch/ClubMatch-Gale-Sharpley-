@@ -1,67 +1,60 @@
-# T1-5 — "Cơ hội thứ hai" (residual-seat switch round), web only
+# T1-5 — "Cơ hội thứ hai" = BS2 round 2 with a new scope `doi_clb` (web only)
 
-Approved by Truong 2026-12-20 ("Duyệt theo mặc định"). Spec: `docs/kien_truc_10x/08_PHAN_BIEN_CO_HOI_THU_HAI.md` §2, §5
-(decisions 1–9 = the defaults listed there; decision 10, research report, stays open — do not write report text).
-Size M → coder starts its own checker at the end (CLAUDE.md rule 7). Test first.
+Approved by Truong 2026-12-20 ("Duyệt theo mặc định"): decisions 1–9 in `docs/kien_truc_10x/08_PHAN_BIEN_CO_HOI_THU_HAI.md` §5.
+Decision 10 (research report) is open: write no report text.
 
-## Invariants (non-negotiable)
-- Main allocation results byte-identical (`kiem_nhanh.py --co-so origin/main --so-seed 20`). Kiosk `fa_vong_2` untouched (control mode).
-- Never read `public.khao_sat_tuan3` anywhere in this feature. Test: changing survey rows changes nothing.
-- Priority = the club's existing frozen key; no new input, nothing from preference rank or past outcomes (CLAUDE.md rule 2).
-  Selective: only students tested at the club with score ≥ `diem_san`/`pass_mark` (untested = ineligible), key (−score, −medal, STB).
-  Limited: (−medal, STB). FREE: everyone who asks gets it. Soft reserves: two-pass as in `rbda_priority_pipeline.py`.
-  STB = `term_lottery` seed of the term (never a new seed).
-- No current holder is displaced. Only residual seats are allocated.
-- New behaviour is off by default (admin toggle per term, default false) — rule 1.
-- Errors `{ok,data,errors}`; message keys in i18n (web messages vi/en; SQL error codes via an `app.loi_t15` helper like `app.loi_c6`).
+## Correction (Opus, 2026-12-20)
+The review (08) and the first draft of this protocol said only the kiosk has a round 2. Wrong: **BS2 (PR #107, on main)** already runs a web
+round 2 on residual seats with the locked seed, same scores and STB, preview → publish, `placement_change.ly_do='vong_2'`, and table
+`round2_window.pham_vi` constrained to `'chua_co_cho'` (`web/neon/migrations/20261215110000_bs2_vong_2.sql:41`). So T1-5 **extends BS2**
+with a second scope `doi_clb`; it builds no parallel tables, engine or pages. One rule for post-allocation seats on the web.
 
-## Data model (one migration `web/neon/migrations/2026122xxxxxxx_t15_co_hoi_2.sql`)
-- `term` setting: `co_hoi_2_bat boolean default false` (or a settings row — follow how C6/D6 store toggles).
-- Table `co_hoi_2_don` (term_id, membership_id, clubs uuid[] ordered, created_at); RLS: student sees own, admin sees term; one row
-  per (term, membership); editable only inside the window; binding after close.
-- Table `co_hoi_2_lan` (term_id unique, input_hash, result_hash, stats jsonb, created_by, created_at): idempotency — second run rejected.
-- `placement_change.ly_do` check += `'co_hoi_2'` (drop/re-add constraint as D6 did, keep old values).
-- Window: publication + 14 days → + 18 days (same computation style as BS1 `cong_bo`).
-- Eligibility: active membership in the term; unassigned students included; D6-released (`ly_do='vang'` last change) only when a
-  second toggle `co_hoi_2_cho_vang` (default false) is on. One accepted move per term.
+## Invariants
+- Main results byte-identical (`kiem_nhanh --co-so origin/main --so-seed 20`). BS2 scope `chua_co_cho` behaves exactly as today
+  (every existing `tests/test_bs2_*.py` passes unchanged). Kiosk `fa_vong_2` untouched (control mode).
+- Never read `khao_sat_tuan3` in this feature.
+- Priority = the same frozen key BS2 already uses; nothing new, nothing from rank or past outcomes (CLAUDE.md rule 2).
+- No current holder displaced; only residual seats. Default off (scope must be chosen explicitly by admin).
+- `{ok,data,errors}`; SQL error codes + vi/en messages; `python tao_i18n_js.py` if kiosk messages touched (they should not be).
 
-## Algorithm (pure Python, stdlib only: `web/api/phan_bo/co_hoi_2.py` or a root module if the kiosk may reuse it)
-1. Residual seats per club per day = capacity − current holders − open C6 offers (`seat_offer` trang_thai='cho') − B6-held seats
-   (reuse the exact rule of `app.moi_cho_trong` in `sua_f1_xep_cho_ngoi.sql:286–335`).
-2. A club with any C6-eligible waitlisted student (same predicate as `moi_cho_trong`) is closed for this round.
-3. Student-proposing Gale–Shapley over residual seats among requesters, with the frozen key above; uncapped ordered lists.
-4. Outflow guards: per-club outflow cap (default = admin-set, null = none) and block a move that takes the old club below
-   `min_members`. Implement as a rejection of that student's move (document that this guard may cost stability; label it).
-5. Output: list of (membership, from_club|null, to_club, day) + stats. Label on admin screen:
-   "Ổn định trên phần chỗ dư, với điều kiện không ai đang giữ chỗ bị đẩy ra" (and note if guards fired).
+## Lots (one commit each, prefix `T1-5-L<n>: `; test first in every lot)
+**L0 — Verify, no code (write findings in the handoff "Decisions").**
+  a. Main-round Selective rule in the web engine (`web/api/phan_bo/chay.py` → engine): are untested applicants admitted to a Selective
+     club (tier 2 of `compute_club_priority`) and are tested-below-`diem_san` excluded? T1-5 must use **exactly the main-round rule**
+     (consistency beats the review's stricter proposal). If the main round admits untested students, record it under "Needs Truong"
+     as a pre-existing question; do not change the main round.
+  b. `app.vong2_chi_tieu` subtracts holders + open C6 offers but **not B6 holds** (`moi_cho_trong` in `sua_f1_xep_cho_ngoi.sql:286–335`),
+     and does not close clubs that have C6-eligible waitlisters. Confirm with a failing test; it is the waitlist-jump bug (08, #3).
+**L1 — Residual seats fixed for scope `doi_clb` only.** New `app.vong2_chi_tieu_doi(p_term)` (or a parameter defaulting to today's
+  behaviour): also subtract B6 holds; return 0 for a club with any C6-eligible waitlister (same predicate as `moi_cho_trong`).
+  Do not change `chua_co_cho` numbers (rule 1). Note in PR whether `chua_co_cho` should get the same fix → "Needs Truong".
+**L2 — Scope, window, eligibility (migration `2026122xxxxxxx_t15_doi_clb.sql`).**
+  - `round2_window.pham_vi` check → `in ('chua_co_cho','doi_clb')`; one open window per term at a time.
+  - `mo_vong_2(..., p_pham_vi default 'chua_co_cho')`: `doi_clb` may open only when phase = MONITORING, between publication +14 and
+    +18 days (closing by +18 keeps BS1, which opens at +21, clean). Use the same publication timestamp BS1 uses.
+  - `app.vong2_du_dieu_kien` for `doi_clb`: active student with a current seat that day; not already moved by `doi_clb` this term;
+    D6-released students (last change `ly_do='vang'`) only when `round2_window.cho_vang` (new, default false) is true; unassigned
+    students stay with `chua_co_cho`.
+  - `placement_change.ly_do` += `'co_hoi_2'` (keep all old values).
+  - Columns `tran_roi_clb integer null` (per-club outflow cap) on the window; guard `min_members`.
+**L3 — Engine.** Reuse the BS2 engine path; input = requesters with their ordered lists (uncapped, only clubs open in L1) and residual
+  seats; student-proposing Gale–Shapley; reserves two-pass as main round; FREE clubs: everyone gets it. Outflow cap / `min_members`
+  guard rejects that student's move (deterministic: process by STB), and the admin preview labels when a guard fired.
+  Admin label: "Ổn định trên phần chỗ dư, với điều kiện không ai đang giữ chỗ bị đẩy ra".
+**L4 — Publish.** `cong_bo_vong_2` for `doi_clb`, one transaction, lock order as F1 (membership rows, then clubs by id):
+  re-check input fingerprint (`dau_van_tay_vong2`) else `du_lieu_da_doi`; insert `placement_change` (`co_hoi_2`) for the new club;
+  remove mover from every waitlist of the term and cancel open offers (`trang_thai='huy'`); then `app.moi_cho_trong` for each vacated
+  club. Close the null-rank hole: a mover never receives a later C6 offer. audit_log; notify student, old teacher, new teacher, parent (D5).
+**L5 — Web UI.** Reuse `/s/[org]/vong-2` with scope-specific copy: student sees open clubs (no counts), ordered list, binding submit,
+  rule sentence "Danh sách chờ được trước, sau đó theo ưu tiên sẵn có của CLB". Admin vòng 2 page: scope selector, `cho_vang`, outflow
+  cap, preview with label, publish. vi + en.
+**L6 — Close-out.** Related tests, `kiem_nhanh`, web lint/typecheck/test/build, CHANGELOG (T1-5), TIEN_DO line, PR (Before/After,
+  "Defaults I chose", "Needs Truong"), subscribe. Do not merge. Migration on a Neon test branch or local Postgres only.
 
-## Apply (SQL, one transaction, SECURITY DEFINER `public.ap_dung_co_hoi_2(p_term, p_ket_qua jsonb, p_input_hash text)`)
-- Only phase MONITORING, not read-only mode, toggle on, window closed, no prior `co_hoi_2_lan` row.
-- Lock order exactly as F1 (membership rows first, then clubs ordered by id) — avoids deadlock with `tra_loi_loi_moi`.
-- Recompute input hash under lock; if it differs from `p_input_hash` → error `du_lieu_da_doi` (admin re-previews).
-- For each move: insert `placement_change` (ly_do `co_hoi_2`); remove mover from every waitlist of the term; cancel their open
-  offers (`trang_thai='huy'`); after all moves call `app.moi_cho_trong` for every vacated club.
-- Fix the null-rank hole: a mover must never receive a later C6 offer (test it).
-- audit_log entries; notify old teacher, new teacher, student, linked parent (D5) via existing notification helpers.
-- Admin flow: preview (no writes) → confirm (apply). Undo = compensating rows only (append-only tables).
-
-## UI (web)
-- Student: "Xin đổi CLB" page inside the window: open clubs only (no counts), drag/ordered list, one-sentence rule
-  "Danh sách chờ được trước, sau đó theo ưu tiên sẵn có của CLB", submit = binding, receipt.
-- Admin: toggle(s), outflow cap, preview table, label, confirm. Teacher: notification only.
-- vi + en messages; run the i18n checks.
-
-## Tests (write first)
-Python/Postgres (`tests/test_t15_co_hoi_2.py`, add to the `rls` job in `.github/workflows/web.yml`):
-- survey rows changed → identical output; no non-mover's placement changes; no club opened while a C6-eligible waitlister exists;
-  no untested/below-floor student in Selective; reserve counts respected; no blocking pair among requesters on residual seats;
-  random small markets (≥200 seeds): permuting/truncating a list never helps; second run rejected; wrong phase/toggle off rejected;
-  concurrent test with `tra_loi_loi_moi` (two connections): capacity never exceeded, no deadlock; mover gets no later offer;
-  RLS: student cannot read others' `co_hoi_2_don`.
-Web vitest: form normalisation, window display, admin preview rendering.
-Related existing tests to re-run: test_c6_danh_sach_cho.py, test_c6_bao_loi.py, test_sua_f1_c6.py, test_sua_f1_c1.py,
-test_d6_diem_danh.py, test_bs1_khao_sat.py, plus web `npm test`.
-
-## Done
-CLAUDE.md "Done" (5 items). CHANGELOG entry (T1-5). TIEN_DO line. Migration applied on a Neon **test branch** only, never main.
-PR body: Before/After, "Defaults I chose", "Needs Truong" (decision 10; applying the migration on main). Do not merge.
+## Tests (new file `tests/test_t15_doi_clb.py`, add to the `rls` job in `.github/workflows/web.yml`; plus vitest)
+survey rows changed → identical output · `chua_co_cho` outputs unchanged · no non-mover's seat changes · no club opened while a
+C6-eligible waitlister exists · B6-held seat never given away · Selective rule identical to main round · reserves respected ·
+no blocking pair among requesters on residual seats · ≥200 random small markets: permuting/truncating a list never helps ·
+window outside +14..+18 or wrong phase rejected · second `doi_clb` move per term rejected · concurrent publish vs `tra_loi_loi_moi`
+(two connections): capacity never exceeded, no deadlock · mover gets no later offer · RLS: student cannot read others' lists.
+Re-run: tests/test_bs2_*.py, test_c6_*.py, test_sua_f1_c6.py, test_sua_f1_c1.py, test_d6_diem_danh.py, test_bs1_khao_sat.py.
