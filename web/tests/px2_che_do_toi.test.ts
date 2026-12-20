@@ -85,8 +85,9 @@ describe("PX2 bảng màu sáng giữ đúng DESIGN.md", () => {
 describe("PX2 độ tương phản (WCAG): chữ ≥ 4.5:1, vòng focus ≥ 3:1", () => {
   for (const [ten, bang] of [["sáng", sang], ["đêm", { ...sang, ...toi }]] as const) {
     it.each(CAP)(`${ten}: %s trên %s ≥ %s`, (chu, nen, min) => {
-      // Ngoại lệ ghi nhận (màu DESIGN.md giữ nguyên): ink-quiet trên paper-shade = 4.36:1 (DESIGN chỉ bảo đảm 4.7 trên paper).
-      if (ten === "sáng" && chu === "--text-3" && nen === "--surface-2") return expect(tuongPhan(giai(bang, chu), giai(bang, nen))).toBeGreaterThanOrEqual(4.3);
+      // ink-quiet trên paper-shade = 4.36:1 (màu DESIGN.md giữ nguyên) nên cặp này bị CẤM dùng, không phải được miễn:
+      // xem test "mọi mặt phẳng --surface-2 đổi --text-3 sang --text-2" bên dưới.
+      if (chu === "--text-3" && nen === "--surface-2") return;
       const r = tuongPhan(giai(bang, chu), giai(bang, nen));
       expect(r, `${chu} / ${nen} = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(min);
     });
@@ -107,6 +108,23 @@ describe("PX2 băng giới thiệu giữ mực tối trên sét ở cả hai gia
     expect(band["--text"]).toBe(sang["--c-ink"]);
     expect(band["--action"]).toBe(sang["--c-clay-deep"]);
     expect(band["--surface-raised"]).toBe(sang["--c-paper-raised"]);
+  });
+});
+
+describe("PX2 ink-quiet không bao giờ nằm trên paper-shade", () => {
+  const css = ["globals", "motion", "ui"].map((f) => doc(`../src/app/${f}.css`).replace(/\/\*[\s\S]*?\*\//g, "")).join("\n");
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].split(",").map((x) => x.trim()).filter(Boolean), body: m[2] }));
+  it("pairing --text-3 / --surface-2 ở bộ sáng thật sự dưới 4.5 (nên cần luật này)", () => {
+    expect(tuongPhan(giai(sang, "--text-3"), giai(sang, "--surface-2"))).toBeLessThan(4.5);
+  });
+  it("mọi mặt phẳng --surface-2 đổi --text-3 sang --text-2", () => {
+    const phang = rules.filter((r) => /background(-color)?\s*:\s*var\(--surface-2\)/.test(r.body)).flatMap((r) => r.sel).filter((x) => !/:hover|:focus|::|@/.test(x));
+    const daDoi = new Set(rules.filter((r) => /--text-3\s*:\s*var\(--text-2\)/.test(r.body)).flatMap((r) => r.sel));
+    expect(phang.length).toBeGreaterThan(5);
+    expect(phang.filter((x) => !daDoi.has(x))).toEqual([]);
+  });
+  it("--text-2 trên --surface-2 đạt 4.5 ở cả hai giao diện", () => {
+    for (const bang of [sang, { ...sang, ...toi }]) expect(tuongPhan(giai(bang, "--text-2"), giai(bang, "--surface-2"))).toBeGreaterThanOrEqual(4.5);
   });
 });
 

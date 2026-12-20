@@ -18,9 +18,11 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
   const ds = locMuc(muc, q);
   const viTri = ds.length ? Math.min(chon, ds.length - 1) : -1;
 
+  const oNhap = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const el = dlg.current;
     if (el && !el.open) el.showModal();
+    oNhap.current?.focus();
   }, []);
 
   function chay(m: Muc | undefined) {
@@ -44,6 +46,7 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
     <dialog ref={dlg} className="dlg bl" aria-label={t("tieuDe")} onClose={onDong} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
       <div className="bl-body">
         <input
+          ref={oNhap}
           className="bl-input"
           type="text"
           role="combobox"
@@ -58,7 +61,6 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
           value={q}
           onChange={(e) => { setQ(e.target.value); setChon(0); }}
           onKeyDown={phim}
-          autoFocus
         />
         <ul id={idDs} role="listbox" className="bl-list" aria-label={t("tieuDe")}>
           {ds.map((m, i) => (

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — PX1 (đo LCP vòng 2) và sửa theo planner
+
+- LCP của `/vi`: phần tử LCP là đoạn mô tả trong băng giới thiệu (`section.band > .band-copy > p`), không phải tiêu đề; đoạn này đã hiện ngay (không opacity 0), tải 0 ms, 82% thời gian là "render delay". Đo thật (Chromium, mạng 1.6 Mb/s, độ trễ 150 ms, CPU chậm 4 lần): FCP = LCP = 768 ms. Lighthouse mô phỏng cho 2.4–3.5 s giữa các lần đo (trung vị 3.3 s) vì tính cả 172 KB JS và 107 KB phông (12 tệp) trên CPU chậm. Đã thử: bỏ hiệu ứng vào trang của băng (trung vị 3.33 s) và `font-display: optional` (3.24 s): không cải thiện, đã hoàn lại. Ghi chú, không chặn: muốn giảm tiếp thì phải bớt JS hoặc số tệp phông (4 độ đậm × 3 bộ chữ).
+- PX2: chữ phụ `--text-3` (ink-quiet) không bao giờ nằm trên nền `--surface-2` (paper-shade): mọi mặt phẳng `--surface-2` đổi `--text-3` sang `--text-2` (`ui.css`); test quét CSS và báo nếu thêm mặt phẳng mới mà quên.
+- PX7: thêm test bàn phím trong jsdom (`web/tests/px7_ban_phim.test.ts`: Ctrl+K, ⌘K, mũi tên, Enter, Esc, trả focus) kèm `jsdom@31.3.0` (devDependency, ghim, có lockfile). Test bắt được lỗi thật: `autoFocus` làm "nơi để trả focus" bị ghi nhầm là chính ô nhập; nay `BangLenhGoi` ghi nhớ phần tử có focus trước khi mở.
+
 ## 2026-12-20 — PX7 (web): bảng lệnh Ctrl/⌘K cho quản trị và giáo viên
 
 - `web/src/components/bang_lenh/` (`BangLenhGoi` chỉ nghe phím và nạp trễ `BangLenh` ở lần bấm đầu; `BangLenhCong` dựng mục theo vai trò), `web/src/lib/bang_lenh/muc.ts` (mục theo vai trò, lọc bỏ dấu, phím mũi tên). `<dialog>` gốc + `role="combobox"` / `listbox`; mũi tên, Home/End, Enter, Esc. Không thêm gói nào.
