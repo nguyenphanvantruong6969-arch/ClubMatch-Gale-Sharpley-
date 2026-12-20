@@ -13,6 +13,9 @@ import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { bayGio, docDanhSachHs } from "@/lib/lam_bai/du_lieu";
 import { gomViecCanLam } from "@/lib/viec_can_lam/tong_hop";
+import { docKhaoSatCuaToi, GIAI_DOAN_KHAO_SAT } from "@/lib/phan_bo/khao_sat";
+import { mucKhaoSat } from "@/lib/viec_can_lam/khao_sat";
+import ViecKhaoSat from "@/components/viec_can_lam/ViecKhaoSat";
 import ViecCanLam from "@/components/viec_can_lam/ViecCanLam";
 import { privateMetadata } from "@/lib/seo";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
@@ -45,6 +48,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!r.data) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
   const d = r.data;
   if (d.hocKy.phase !== "OPEN") {
+    const tk = await getTranslations({ locale, namespace: "bs1" });
+    const ks = GIAI_DOAN_KHAO_SAT.includes(d.hocKy.phase) ? await docKhaoSatCuaToi(p.rest, d.hocKy.id) : null;
     return (
       <div className="wrap page portal">
         {tabs}
@@ -54,6 +59,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
         <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
         {d.trangThai === "submitted" && <p className="muted">{td("daNop")}</p>}
+        <ViecKhaoSat muc={mucKhaoSat(ks?.ok ? ks.data : null)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
       </div>
     );
   }

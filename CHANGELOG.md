@@ -6,6 +6,20 @@
 - Web: `web/src/lib/phan_bo/so_sanh_ky.ts`, trang `/a/[org]/so-sanh` (biểu đồ cột nhỏ SVG + bảng + nhu cầu CLB), `web/src/components/so_sanh/BieuDoCot.tsx`, tải Excel `/api/so-sanh/[org]`, lối vào ở danh sách học kỳ, khối `bs4` trong `web/messages/{vi,en}.json`.
 - Tests: `web/tests/so_sanh_ky.test.ts` (6), `tests/test_bs4_so_sanh_hoc_ky.py` (RLS; chạy ở job `rls`, thêm vào `web.yml`).
 
+## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
+
+- Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
+- Chỗ vòng 1 cố định; vòng 2 chỉ lấy chỗ trống (sức chứa - đang giữ - lời mời C6 mở). Cùng hạt giống khoá, cùng tập học sinh nên cùng bộ số bốc thăm (SQL từ chối nếu lệch), cùng điểm và huy chương; độ ưu tiên không dùng kết quả vòng 1 hay hạng nguyện vọng.
+- Web: `web/src/lib/phan_bo/{vong2,vong2_dau_vao,chay_vong2}.ts`, trang học sinh `/s/[org]/vong-2`, trang admin `/a/[org]/hoc-ky/[term]/vong-2`, kết quả vòng 2 ở trang kết quả, thông báo `vong_2_mo` / `vong_2_ket_qua`; trang so sánh lần xếp và công bằng chỉ đọc `vong = 1`. Thông điệp ở khoá `bs2`.
+- Tests: `tests/test_bs2_vong_2.py` (32), `tests/test_bs2_hoc_sinh.py` (25), `tests/test_bs2_xep.py` (29), `tests/test_bs2_dong_co.py` (4, động cơ kiosk: STB trùng, chỉ chỗ còn lại, ưu tiên không phụ thuộc vòng 1), `web/tests/vong2.test.ts`, `web/tests/vong2_dau_vao.test.ts`.
+
+## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
+
+- Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
+- SQL: `web/neon/migrations/20261215100000_bs1_khao_sat_tuan3.sql` (bảng `khao_sat_tuan3` RLS chỉ đọc dòng của mình; `khao_sat_cua_toi`, `gui_khao_sat`, `thong_ke_khao_sat`, `thong_ke_khao_sat_clb`, `app.tao_nhac_khao_sat`; `thong_bao_cua_toi` thêm một dòng gọi nhắc). Admin/phụ trách CLB chỉ thấy tổng hợp từ 5 câu trả lời, che bù để không suy ra nhóm nhỏ; nhận xét chữ không bao giờ được trả ra.
+- Web: `web/src/lib/phan_bo/khao_sat.ts`, `web/src/lib/viec_can_lam/khao_sat.ts`, trang `/s/[org]/khao-sat`, `KhaoSatForm`, `ViecKhaoSat` (Việc cần làm), `TongHopKhaoSat` (trang phân bổ của admin), chuông `khao_sat_tuan3`, khối `bs1` trong `web/messages/*.json`.
+- Tests: `tests/test_bs1_khao_sat.py` (72), `web/tests/bs1_khao_sat.test.ts`.
+
 ## 2026-12-15 — UI13 / UI14 / UI15 (web): đổi VI/EN không xê dịch, phiếu bốc thăm bớt màu, câu chữ liền mạch
 
 - UI13: `web/src/components/ChuCoDinh.tsx` (mới) giữ chỗ cho nhãn điều hướng bằng nhãn dài nhất của mọi ngôn ngữ (bản ẩn `aria-hidden`), nên thanh đầu trang không xê dịch khi đổi VI/EN (đo: lệch tới 34 px → 0 px trên mọi trang, 360–1440 px). `web/src/app/[locale]/layout.tsx` nạp `navMoiNgonNgu`; `NavLinks.tsx`, `TaiKhoanNav.tsx` dùng `ChuCoDinh`. `LocaleSwitch.tsx`: `scroll={false}` và giữ đúng vị trí cuộn (đổi ngôn ngữ ở giữa trang không nhảy về đầu), cờ `data-giu-yen` tắt hiệu ứng vào trang trong 1,2 giây sau khi đổi (`motion.css`).
