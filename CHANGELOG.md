@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-20 — MD4a (web): thử người dùng Neon Auth "bóng" đăng nhập bằng mã (chỉ thử nghiệm)
+
+- `docs/ke_hoach/MD4A_KET_QUA.md`: trên nhánh thử Neon, người dùng email `<uuid>@ma.clubmatch.invalid` + mật khẩu = mã đăng nhập được không cần xác minh email, nhận cookie phiên và JWT mà RLS (`app.uid()`) chấp nhận; người dùng tạo thẳng bằng SQL (scrypt kiểu Better Auth) cũng đăng nhập được. Đăng ký qua API bị giới hạn tần suất (429) nên MD4 tạo người dùng bóng bằng SQL.
+- `web/scripts/md4a_thu_tai_khoan_bong.mjs`: script thử (chỉ đọc biến môi trường, không in mã); không phải tính năng, không chạy trong CI thường.
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
