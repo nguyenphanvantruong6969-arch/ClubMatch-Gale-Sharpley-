@@ -6,8 +6,12 @@
 --  * lan_thu_ma_dang_nhap(loai, khoa, cua_so, so_lan): bo dem theo gio. loai 'ip' (that bai theo IP da bam), 'toan_cuc'
 --    (that bai moi noi), 'truong' (lan vao THANH CONG theo truong, chan dung kich ban dung phieu bi lo hang loat).
 --    Khong ai doc/ghi thang ngoai service_role. Mo rong y tuong cua lan_thu_that_bai (F2), nhung khoa khong phai user_id.
---  * app.md4_gioi_han(ip): {chan, can_xac_minh}. IP >= 20 lan sai/gio -> chan; IP >= 3 lan sai hoac toan cuc >= 1000 lan
---    sai/gio -> can Turnstile.
+--  * app.md4_gioi_han(ip): {chan, can_xac_minh}. IP >= 3 lan sai hoac toan cuc >= 1000 lan sai/gio -> can Turnstile;
+--    IP >= 100 lan sai/gio -> chan (nguong cao vi ca truong co the chung mot IP; Turnstile moi la hang rao chinh).
+--    md4_vao kiem LAI ca hai nguong duoi khoa theo IP (yeu cau song song khong lot qua).
+--  * nguoi_dung_bong(user_id): danh dau nguoi dung bong do md4_vao tao (khong dua vao mau email, vi email co the doi).
+--  * Trigger thu hoi: ma co user_id chuyen sang da_thu_hoi -> xoa phien cua nguoi dung bong va doi mat khau thanh chuoi
+--    khong dung duoc (ma cu het dung ca o Neon Auth, ke ca khi chua phat ma moi).
 --  * app.md4_ghi_that_bai(ip): +1 cho IP va toan cuc (dung cho ma sai dang, truoc khi cham CSDL ma).
 --  * app.md4_vao(ma_bam, ip, mat_khau_bam, thiet_bi_moi): kiem gioi han, tra ma (hieu_luc), tao/nhan nguoi dung bong, gan
 --    membership (hoc sinh -> student, giao vien -> club_staff), cap lai -> dat mat khau moi + xoa phien cu, cap nhat
@@ -25,6 +29,39 @@ alter table public.lan_thu_ma_dang_nhap enable row level security;   -- khong po
 revoke all on public.lan_thu_ma_dang_nhap from public, anonymous, authenticated;
 grant all on public.lan_thu_ma_dang_nhap to service_role;
 select app.gan_chan_chi_doc('public.lan_thu_ma_dang_nhap');
+
+create table if not exists public.nguoi_dung_bong (
+  user_id uuid primary key references neon_auth."user" (id) on delete cascade,
+  tao_luc timestamptz not null default now()
+);
+alter table public.nguoi_dung_bong enable row level security;      -- khong policy: khong ai doc/ghi thang
+revoke all on public.nguoi_dung_bong from public, anonymous, authenticated;
+grant all on public.nguoi_dung_bong to service_role;
+select app.gan_chan_chi_doc('public.nguoi_dung_bong');
+
+-- Chuoi bam khong ung voi mat khau nao (dung dang Better Auth de khong lam hong bang).
+create or replace function app.md4_mat_khau_vo_hieu() returns text
+language sql volatile set search_path = ''
+as $$ select md5(random()::text || clock_timestamp()::text) || ':' || md5(random()::text) || md5(random()::text)
+             || md5(random()::text) || md5(random()::text) $$;
+revoke all on function app.md4_mat_khau_vo_hieu() from public, anonymous, authenticated;
+
+create or replace function app.md4_khi_thu_hoi() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if new.trang_thai = 'da_thu_hoi' and old.trang_thai = 'hieu_luc' and new.user_id is not null
+     and exists (select 1 from public.nguoi_dung_bong b where b.user_id = new.user_id) then
+    delete from neon_auth.session where "userId" = new.user_id;
+    update neon_auth.account set password = app.md4_mat_khau_vo_hieu(), "updatedAt" = now()
+     where "userId" = new.user_id and "providerId" = 'credential';
+  end if;
+  return null;
+end $$;
+revoke all on function app.md4_khi_thu_hoi() from public, anonymous, authenticated;
+drop trigger if exists ma_dang_nhap_khi_thu_hoi on public.ma_dang_nhap;
+create trigger ma_dang_nhap_khi_thu_hoi after update of trang_thai on public.ma_dang_nhap
+  for each row execute function app.md4_khi_thu_hoi();
 
 create or replace function app.md4_dem(p_loai text, p_khoa text) returns integer
 language sql stable security definer set search_path = ''
@@ -47,7 +84,7 @@ declare
   v_ip integer := app.md4_dem('ip', coalesce(p_ip, '?'));
   v_tc integer := app.md4_dem('toan_cuc', '*');
 begin
-  return jsonb_build_object('chan', v_ip >= 20, 'can_xac_minh', v_ip >= 3 or v_tc >= 1000);
+  return jsonb_build_object('chan', v_ip >= 100, 'can_xac_minh', v_ip >= 3 or v_tc >= 1000);
 end $$;
 
 create or replace function app.md4_ghi_that_bai(p_ip text) returns void
@@ -59,7 +96,8 @@ begin
   perform app.md4_cong('toan_cuc', '*');
 end $$;
 
-create or replace function app.md4_vao(p_bam bytea, p_ip text, p_mat_khau_bam text, p_thiet_bi_moi boolean default false)
+create or replace function app.md4_vao(p_bam bytea, p_ip text, p_mat_khau_bam text, p_thiet_bi_moi boolean default false,
+                                       p_da_xac_minh boolean default false)
 returns jsonb
 language plpgsql volatile security definer set search_path = ''
 as $$
@@ -81,7 +119,10 @@ begin
   end if;
   -- Tuan tu hoa theo IP: N yeu cau song song khong cung thay so_lan < nguong.
   perform pg_advisory_xact_lock(hashtextextended('md4:' || v_ip, 0));
-  if app.md4_dem('ip', v_ip) >= 20 then return app.loi_f2('qua_nhieu_lan_thu', jsonb_build_object('toi_da', 20)); end if;
+  if app.md4_dem('ip', v_ip) >= 100 then return app.loi_f2('qua_nhieu_lan_thu', jsonb_build_object('toi_da', 100)); end if;
+  if not coalesce(p_da_xac_minh, false) and (app.md4_dem('ip', v_ip) >= 3 or app.md4_dem('toan_cuc', '*') >= 1000) then
+    return app.loi_f2('can_xac_minh');
+  end if;
 
   select * into d from public.ma_dang_nhap m where m.ma_bam = p_bam for update;
   if not found or d.trang_thai <> 'hieu_luc' then
@@ -96,11 +137,16 @@ begin
 
   v_u := coalesce(d.user_id, e.claimed_by);
   if v_u is not null then
-    select u.email into v_email from neon_auth."user" u where u.id = v_u;
     -- Dong da duoc mot tai khoan email that nhan (A7): khong bao gio dat mat khau cho tai khoan do.
-    if v_email is null or v_email !~ '^[0-9a-f-]{36}@ma\.clubmatch\.invalid$' then
+    if not exists (select 1 from public.nguoi_dung_bong b where b.user_id = v_u) then
       return app.loi_f2('da_co_tai_khoan');
     end if;
+    -- Da roi truong: tu choi TRUOC khi doi bat cu gi.
+    if exists (select 1 from public.membership m where m.org_id = d.org_id and m.user_id = v_u and m.role = v_vai
+               and m.status = 'left') then
+      return app.loi_f2('khong_con_thanh_vien');
+    end if;
+    select u.email into v_email from neon_auth."user" u where u.id = v_u;
   else
     v_u := gen_random_uuid();
     v_email := gen_random_uuid()::text || '@ma.clubmatch.invalid';   -- khong trung id, khong doan duoc
@@ -108,6 +154,7 @@ begin
     values (v_u, coalesce(nullif(e.full_name, ''), 'ClubMatch'), v_email, false, now(), now());
     insert into neon_auth.account (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt")
     values (gen_random_uuid(), v_u::text, 'credential', v_u, p_mat_khau_bam, now(), now());
+    insert into public.nguoi_dung_bong (user_id) values (v_u);
     update public.roster_entry set claimed_by = v_u, claimed_at = now() where id = e.id;
     v_tai_khoan_moi := true;
   end if;
@@ -133,7 +180,8 @@ begin
   end;
   if not exists (select 1 from public.membership m where m.org_id = d.org_id and m.user_id = v_u and m.role = v_vai
                  and m.status = 'active') then
-    return app.loi_f2('khong_con_thanh_vien');
+    -- Khong ngo toi (da kiem 'left' o tren): huy ca lenh, khong de lai gi.
+    raise exception 'md4_vao: membership khong hoat dong' using errcode = 'MD401';
   end if;
 
   v_lan_dau_ma := d.dung_lan_cuoi is null;
@@ -148,6 +196,6 @@ begin
 end $$;
 
 revoke all on function app.md4_dem(text, text), app.md4_cong(text, text), app.md4_gioi_han(text), app.md4_ghi_that_bai(text),
-  app.md4_vao(bytea, text, text, boolean) from public, anonymous, authenticated;
-grant execute on function app.md4_gioi_han(text), app.md4_ghi_that_bai(text), app.md4_vao(bytea, text, text, boolean)
+  app.md4_vao(bytea, text, text, boolean, boolean) from public, anonymous, authenticated;
+grant execute on function app.md4_gioi_han(text), app.md4_ghi_that_bai(text), app.md4_vao(bytea, text, text, boolean, boolean)
   to service_role;

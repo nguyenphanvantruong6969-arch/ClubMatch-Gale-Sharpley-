@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { bamMa, taoMa, dinhDang } from "../src/lib/ma_ca_nhan/ma";
 import { bamMatKhauBetterAuth } from "../src/lib/ma_ca_nhan/mat_khau";
-import { bamIp, vaoBangMaFlow, type DepsVao, type KetQuaVao } from "../src/lib/ma_ca_nhan/vao";
+import { bamIp, khoaIp, vaoBangMaFlow, type DepsVao, type KetQuaVao } from "../src/lib/ma_ca_nhan/vao";
 import { PRIVATE_PAGES } from "../src/i18n/routes";
 import { SU_KIEN_PHEU } from "../src/lib/phan_tich/su_kien";
 
@@ -53,6 +53,7 @@ describe("MD4 vaoBangMaFlow", () => {
     expect(ip).not.toContain("203.0.113.7");
     expect(mk).toBe(`mk(${ma.length})`);
     expect(moi).toBe(true);
+    expect((d.vao as unknown as ReturnType<typeof vi.fn>).mock.calls[0][4]).toBe(false); // chưa xác minh Turnstile
     expect(JSON.stringify((d.vao as unknown as ReturnType<typeof vi.fn>).mock.calls)).not.toContain(ma);
     expect(d.dangNhap).toHaveBeenCalledWith(KQ.email, ma);
     expect(d.ghiThatBai).not.toHaveBeenCalled();
@@ -75,6 +76,12 @@ describe("MD4 vaoBangMaFlow", () => {
     expect((await vao(taoMa(), d)).errors[0].code).toBe("vao.can_xac_minh");
     expect(d.vao).not.toHaveBeenCalled();
     expect((await vao(taoMa(), d, { captchaToken: "tok" })).ok).toBe(true);
+    expect((d.vao as unknown as ReturnType<typeof vi.fn>).mock.calls[0][4]).toBe(true); // CSDL biết đã xác minh
+  });
+
+  it("CSDL đòi xác minh (vượt ngưỡng giữa chừng) -> vao.can_xac_minh để trang hiện Turnstile", async () => {
+    const d = deps({ vao: vi.fn(async () => ({ ok: false, data: null, errors: [{ code: "can_xac_minh" }] })) });
+    expect((await vao(taoMa(), d)).errors[0].code).toBe("vao.can_xac_minh");
   });
 
   it("sai dạng (gõ nhầm 1 ký tự) -> ma_go_sai, vẫn tính một lần sai, không tra CSDL", async () => {
@@ -102,6 +109,19 @@ describe("MD4 vaoBangMaFlow", () => {
     expect((await vao(taoMa(), a)).errors[0].code).toBe("vao.thu_lai_sau");
     const b = deps({ dangNhap: vi.fn(async () => ({ error: { status: 401 } })) });
     expect((await vao(taoMa(), b)).errors[0].code).toBe("vao.loi_chung");
+  });
+});
+
+describe("MD4 khoá IP", () => {
+  it("IPv4 nguyên địa chỉ; IPv6 theo khối /64; thiếu IP gộp '?'", () => {
+    expect(khoaIp("203.0.113.7")).toBe("203.0.113.7");
+    expect(khoaIp("2001:db8:1:2:aaaa:bbbb:cccc:dddd")).toBe("2001:db8:1:2::/64");
+    expect(khoaIp("2001:0db8:0001:0002::1")).toBe("2001:db8:1:2::/64");
+    expect(khoaIp("2001:db8::1")).toBe("2001:db8:0:0::/64");
+    expect(khoaIp("[2001:db8:1:2::ffff]")).toBe("2001:db8:1:2::/64");
+    expect(khoaIp("::ffff:198.51.100.4")).toBe("198.51.100.4");
+    expect(khoaIp(null)).toBe("?");
+    expect(bamIp("2001:db8:1:2::1", PEPPER)).toBe(bamIp("2001:db8:1:2:ffff::9", PEPPER));
   });
 });
 

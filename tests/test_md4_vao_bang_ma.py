@@ -29,8 +29,8 @@ insert into public.ma_dang_nhap (org_id, roster_id, ma_bam, goi_y) values
 """ % dict(HS=R_HS, GV=R_GV, S1=R_S1, O1=ORG1, s1=U["s1"], b1=bam(1), b2=bam(2), b3=bam(3))
 
 
-def vao(b, ip="ip1", mk=MK, moi=False):
-    return "app.md4_vao(%s, '%s', '%s', %s)" % (b, ip, mk, "true" if moi else "false")
+def vao(b, ip="ip1", mk=MK, moi=False, xm=False):
+    return "app.md4_vao(%s, '%s', '%s', %s, %s)" % (b, ip, mk, "true" if moi else "false", "true" if xm else "false")
 
 
 def _sv(pg, body, pre=""):  # noqa: F811
@@ -110,14 +110,14 @@ def test_ma_sai_va_ma_thu_hoi_cung_mot_loi(pg):  # noqa: F811
 def test_1000_lan_do_sai_bi_chan_ca_ma_dung(pg):  # noqa: F811
     body = ("do $$ declare i integer; c text; chan integer := 0; sai integer := 0; begin "
             "for i in 1..1000 loop "
-            "c := app.md4_vao(decode(lpad(to_hex(i), 64, 'f'), 'hex'), 'ke-do', '%s', false) -> 'errors' -> 0 ->> 'code'; "
+            "c := app.md4_vao(decode(lpad(to_hex(i), 64, 'f'), 'hex'), 'ke-do', '%s', false, true) -> 'errors' -> 0 ->> 'code'; "
             "if c = 'qua_nhieu_lan_thu' then chan := chan + 1; elsif c = 'ma_sai' then sai := sai + 1; end if; "
             "end loop; raise warning 'KQ %%:%%', sai, chan; end $$;"
             "select %s::text; select app.md4_gioi_han('ke-do')::text; select app.md4_gioi_han('ip-khac')::text;"
-            % (MK, vao(bam(1), ip="ke-do")))
+            % (MK, vao(bam(1), ip="ke-do", xm=True)))
     rc, out, err = pg.psql("begin; %s set local role service_role; %s rollback;" % (NAP, body))
     assert rc == 0, err
-    assert "KQ 20:980" in err   # chi 20 lan duoc tra ma, 980 lan bi chan truoc khi cham bang ma
+    assert "KQ 100:900" in err   # ke da qua Turnstile: chi 100 lan duoc tra ma, 900 lan bi chan truoc khi cham bang ma
     lines = out.splitlines()
     assert J(lines[0])["errors"][0]["code"] == "qua_nhieu_lan_thu"   # ma dung cung bi chan tu IP do
     assert J(lines[1]) == {"chan": True, "can_xac_minh": True}
@@ -172,3 +172,57 @@ def test_nguoi_dung_bong_dung_rls_nhu_moi_nguoi(pg):  # noqa: F811
         "set local role authenticated; select count(*) || ':' || min(role) from public.membership; rollback;" % (NAP, vao(bam(1)), R_HS))
     assert rc == 0, err
     assert out2.splitlines()[-1] == "1:student"
+
+
+def test_khong_turnstile_thi_sau_3_lan_sai_can_xac_minh_ngay_trong_csdl(pg):  # noqa: F811
+    out = _sv(pg, "select %s::text; select %s::text; select %s::text; select %s::text; select %s::text;"
+                  % (vao(bam(71)), vao(bam(72)), vao(bam(73)), vao(bam(74)), vao(bam(1))))
+    codes = [J(x)["errors"][0]["code"] for x in out[:4]]
+    assert codes == ["ma_sai", "ma_sai", "ma_sai", "can_xac_minh"]
+    assert J(out[4])["errors"][0]["code"] == "can_xac_minh"          # ca ma dung cung can xac minh
+    out = _sv(pg, "select %s::text;" % vao(bam(1), xm=True),
+              pre="insert into public.lan_thu_ma_dang_nhap values ('ip', 'ip1', app.cua_so_gio(), 5);")
+    assert J(out[0])["ok"] is True
+
+
+def test_thu_hoi_khoa_ngay_nguoi_dung_bong(pg):  # noqa: F811
+    """Thu hoi (chua phat ma moi): phien bi xoa, mat khau doi thanh chuoi khong dung duoc."""
+    out = _sv(pg, "select %s::text; reset role;"
+                  "insert into neon_auth.session (\"userId\") select claimed_by from public.roster_entry where id = '%s';"
+                  "update public.ma_dang_nhap set trang_thai = 'da_thu_hoi', thu_hoi_luc = now() where roster_id = '%s';"
+                  "select count(*) from neon_auth.session s join public.roster_entry e on e.claimed_by = s.\"userId\" where e.id = '%s';"
+                  "select (a.password <> '%s')::text || ':' || (a.password ~ '^[0-9a-f]{32}:[0-9a-f]{128}$')::text "
+                  "from neon_auth.account a join public.roster_entry e on e.claimed_by = a.\"userId\" where e.id = '%s';"
+                  % (vao(bam(1)), R_HS, R_HS, R_HS, MK, R_HS))
+    assert out[-2:] == ["0", "true:true"]
+
+
+def test_thu_hoi_khong_dung_tai_khoan_email_that(pg):  # noqa: F811
+    pre = ("insert into neon_auth.account (\"accountId\", \"providerId\", \"userId\", password) values ('x', 'credential', '%s', 'giu');"
+           "insert into neon_auth.session (\"userId\") values ('%s');"
+           "update public.ma_dang_nhap set user_id = '%s' where roster_id = '%s';" % (U["s1"], U["s1"], U["s1"], R_S1))
+    out = _sv(pg, "reset role; update public.ma_dang_nhap set trang_thai = 'da_thu_hoi', thu_hoi_luc = now() where roster_id = '%s';"
+                  "select (select count(*) from neon_auth.session where \"userId\" = '%s') || ':' || "
+                  "(select password from neon_auth.account where \"userId\" = '%s');" % (R_S1, U["s1"], U["s1"]), pre=pre)
+    assert out[-1] == "1:giu"
+
+
+def test_doi_email_khong_lam_mat_dau_bong(pg):  # noqa: F811
+    """Nguoi dung bong tu doi email (qua Neon Auth) van duoc nhan la bong; tai khoan that thi khong."""
+    out = _sv(pg, "select %s::text; reset role; update neon_auth.\"user\" set email = 'doi@vi.du' "
+                  "where id = (select claimed_by from public.roster_entry where id = '%s'); set local role service_role;"
+                  "select %s::text;" % (vao(bam(1)), R_HS, vao(bam(1))))
+    assert J(out[-1])["ok"] is True and J(out[-1])["data"]["email"] == "doi@vi.du"
+
+
+def test_da_roi_truong_khong_ghi_gi(pg):  # noqa: F811
+    """Nguoi dung bong da 'left': tu choi va KHONG cap nhat dung_lan_cuoi, khong doi mat khau."""
+    out = _sv(pg, "select %s::text; reset role;"
+                  "update public.membership set status = 'left', left_at = now() where user_id = "
+                  "(select claimed_by from public.roster_entry where id = '%s');"
+                  "update public.ma_dang_nhap set dung_lan_cuoi = null where roster_id = '%s';"
+                  "set local role service_role; select %s::text; reset role;"
+                  "select (dung_lan_cuoi is null)::text from public.ma_dang_nhap where roster_id = '%s';"
+                  % (vao(bam(1)), R_HS, R_HS, vao(bam(1), mk=MK2), R_HS))
+    assert J(out[-2])["errors"][0]["code"] == "khong_con_thanh_vien"
+    assert out[-1] == "true"

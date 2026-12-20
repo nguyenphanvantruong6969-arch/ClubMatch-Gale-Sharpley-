@@ -27,7 +27,9 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
     return fail("vao.chua_cau_hinh");
   }
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
+  // Vercel đặt x-vercel-forwarded-for (không do người dùng ghi đè); dự phòng x-forwarded-for / x-real-ip.
+  const ip = h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || h.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || h.get("x-real-ip") || null;
   const store = await cookies();
   const thietBiMoi = !/^[0-9a-f]{32}$/.test(store.get(COOKIE_THIET_BI)?.value ?? "");
   const p = docPepper();
@@ -40,8 +42,8 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
       ghiThatBai: async (k) => {
         await sql("select app.md4_ghi_that_bai($1)", [k]);
       },
-      vao: async (bam, k, mk, moi) =>
-        (await sql<{ kq: never }>("select app.md4_vao(decode($1, 'hex'), $2, $3, $4) as kq", [bam, k, mk, moi]))[0].kq,
+      vao: async (bam, k, mk, moi, xm) =>
+        (await sql<{ kq: never }>("select app.md4_vao(decode($1, 'hex'), $2, $3, $4, $5) as kq", [bam, k, mk, moi, xm]))[0].kq,
       bamMatKhau: bamMatKhauBetterAuth,
       dangNhap: (email, password) => auth.signIn.email({ email, password }),
       xacMinh: (t) => verifyTurnstile(t, { remoteIp: ip ?? undefined }),

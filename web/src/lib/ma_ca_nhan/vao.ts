@@ -16,18 +16,34 @@ export interface DepsVao {
   pepper: string | null;
   gioiHan: (ip: string) => Promise<{ chan: boolean; can_xac_minh: boolean }>;
   ghiThatBai: (ip: string) => Promise<void>;
-  vao: (bamHex: string, ip: string, matKhauBam: string, thietBiMoi: boolean) => Promise<JsonKq<KetQuaVao>>;
+  vao: (bamHex: string, ip: string, matKhauBam: string, thietBiMoi: boolean, daXacMinh: boolean) => Promise<JsonKq<KetQuaVao>>;
   bamMatKhau: (ma: string) => Promise<string>;
   dangNhap: (email: string, matKhau: string) => Promise<{ error: { status?: number; code?: string; message?: string } | null }>;
   xacMinh: (token: string | null) => Promise<boolean>;
 }
 
-/** IP chỉ đi vào CSDL dưới dạng HMAC (không lưu IP thật). Thiếu IP thì gộp chung một khoá "?". */
-export function bamIp(ip: string | null | undefined, pepper: string): string {
-  return createHmac("sha256", pepper).update(`ip:${ip ?? "?"}`).digest("hex").slice(0, 40);
+/**
+ * Khoá giới hạn của một IP: IPv4 nguyên địa chỉ; IPv6 lấy khối /64 (một máy thường có cả khối /64, đổi địa chỉ trong khối
+ * không được thêm lượt thử). Thiếu IP thì gộp chung "?".
+ */
+export function khoaIp(ip: string | null | undefined): string {
+  const s = (ip ?? "").trim().toLowerCase().replace(/^\[|\]$/g, "");
+  if (!s) return "?";
+  if (!s.includes(":")) return s;
+  if (/^::ffff:\d+\.\d+\.\d+\.\d+$/.test(s)) return s.slice(7);
+  const [dau, cuoi] = s.split("::");
+  const a = dau ? dau.split(":") : [];
+  const b = cuoi !== undefined && cuoi !== "" ? cuoi.split(":") : [];
+  const day = cuoi === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return day.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "") || "0").join(":") + "::/64";
 }
 
-const LOI_CSDL = new Set(["ma_sai", "qua_nhieu_lan_thu", "da_co_tai_khoan", "truong_chua_hoat_dong", "khong_con_thanh_vien",
+/** IP chỉ đi vào CSDL dưới dạng HMAC (không lưu IP thật). */
+export function bamIp(ip: string | null | undefined, pepper: string): string {
+  return createHmac("sha256", pepper).update(`ip:${khoaIp(ip)}`).digest("hex").slice(0, 40);
+}
+
+const LOI_CSDL = new Set(["ma_sai", "can_xac_minh", "qua_nhieu_lan_thu", "da_co_tai_khoan", "truong_chua_hoat_dong", "khong_con_thanh_vien",
   "thu_lai_sau", "che_do_chi_doc"]);
 
 export async function vaoBangMaFlow(
@@ -38,13 +54,15 @@ export async function vaoBangMaFlow(
   const ip = bamIp(input.ip, d.pepper);
   const gh = await d.gioiHan(ip);
   if (gh.chan) return fail("vao.qua_nhieu_lan_thu");
-  if (gh.can_xac_minh && !(await d.xacMinh(input.captchaToken))) return fail("vao.can_xac_minh");
+  // Có token thì luôn kiểm (CSDL kiểm lại ngưỡng dưới khoá; yêu cầu song song có thể vừa vượt ngưỡng).
+  const daXacMinh = input.captchaToken ? await d.xacMinh(input.captchaToken) : false;
+  if (gh.can_xac_minh && !daXacMinh) return fail("vao.can_xac_minh");
   const k = kiemMa(typeof input.ma === "string" ? input.ma.slice(0, 200) : "");
   if (!k.ok) {
     await d.ghiThatBai(ip);
     return fail("vao.ma_go_sai");
   }
-  const kq = await d.vao(bamMa(k.ma, d.pepper), ip, await d.bamMatKhau(k.ma), input.thietBiMoi);
+  const kq = await d.vao(bamMa(k.ma, d.pepper), ip, await d.bamMatKhau(k.ma), input.thietBiMoi, daXacMinh);
   if (!kq.ok || !kq.data) {
     const c = kq.errors[0]?.code ?? "";
     return fail(`vao.${LOI_CSDL.has(c) ? c : "loi_chung"}`);
