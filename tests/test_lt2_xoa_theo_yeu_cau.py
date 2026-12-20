@@ -102,14 +102,14 @@ def test_X2_an_ngay_khoi_moi_trang(pg):  # noqa: F811
       reset role;
       select coalesce(nullif(full_name, ''), '<rong>') from public.profile where user_id = '{s1}';
       select count(*) from public.roster_entry where claimed_by = '{s1}';
-      select coalesce(student_code, '-') || '/' || coalesce(class_name, '-') || '/' || (an_luc is not null)::text
+      select coalesce(student_code, '-') || '/' || coalesce(class_name, '-') || '/' || (an_luc is not null)::text || '/' || status
         from public.membership where user_id = '{s1}' and org_id = '{O1}';
       select count(*) from public.audit_log where (coalesce(before::text, '') || coalesce(after::text, '')) like '%S001%'
         and action <> 'insert' and at > now() - interval '1 minute';
     """.format(s1=U["s1"], O1=ORG1)
     kq, d = _rpc(pg, "a1", _yc("a1"), sau=sau)
     assert kq["ok"], kq
-    assert d == ["0", "<rong>", "0", "-/-/true", "0"]
+    assert d == ["0", "<rong>", "0", "-/-/true/left", "0"]
     # Các vai khác cũng không thấy dòng thành viên đã ẩn; PA vẫn thấy.
     for ai, mong in (("s1", "0"), ("p1", "0"), ("z1", "1")):
         rc, out, err = _as(pg, ai, GIEO + _yc_boi("a1"),
@@ -140,14 +140,14 @@ def test_X4_huy_khoi_phuc_nhu_cu(pg):  # noqa: F811
             "select public.yeu_cau_xoa_hoc_sinh(%s); reset role;" % (U["p1"], MS_S1)
     sau = """
       reset role;
-      select student_code || '/' || class_name || '/' || (an_luc is null)::text from public.membership where user_id = '{s1}' and org_id = '{O1}';
+      select student_code || '/' || class_name || '/' || (an_luc is null)::text || '/' || status from public.membership where user_id = '{s1}' and org_id = '{O1}';
       select full_name from public.profile where user_id = '{s1}';
       select count(*) from public.roster_entry where claimed_by = '{s1}' and email = 's1@t.test';
       select trang_thai || '/' || (sao_luu is null)::text from public.yeu_cau_xoa;
     """.format(s1=U["s1"], O1=ORG1)
     kq, d = _rpc(pg, "a1", "public.huy_yeu_cau_xoa(%s)" % _id_yc(), truoc=truoc, sau=sau)
     assert kq["ok"] and kq["data"]["ma_hs_da_dung"] is False, kq
-    assert d == ["S001/10A1/true", "Nguyen Van S1", "1", "da_huy/true"]
+    assert d == ["S001/10A1/true/active", "Nguyen Van S1", "1", "da_huy/true"]
 
 
 def test_X4_nguoi_la_va_qua_han_khong_huy_duoc(pg):  # noqa: F811
@@ -178,7 +178,9 @@ select json_build_object(
   'ma_ph', (select count(*) from public.parent_link_code where student_user_id = '{s1}'),
   'tb', (select count(*) from public.notification where user_id = '{s1}' and kind = 'lt2'),
   'bai', (select count(*) from public.attempt where id = '{att}'),
-  'yc', (select trang_thai || '/' || (sao_luu is null)::text from public.yeu_cau_xoa),
+  'yc', (select trang_thai || '/' || (sao_luu is null)::text
+              || case when trang_thai = 'da_xoa' then '/' || (membership_id is null and student_user_id is null and ly_do is null)::text else '' end
+         from public.yeu_cau_xoa),
   'nhat_ky', (select count(*) from public.audit_log where action = 'xoa_du_lieu_hoc_sinh'))::text;
 """.format(s1=U["s1"], run=RUN, att=ATT)
 
@@ -202,8 +204,8 @@ def test_X5_xoa_han_giu_ket_qua_an_danh(pg):  # noqa: F811
     assert kq["ok"] and kq["data"]["so_dong"]["yeu_cau_xoa"] == 1
     assert con["ms"] == 0 and con["kq"] == 0 and con["bai"] == 0
     assert con["ho_so"] == 0 and con["ph"] == 0 and con["ma_ph"] == 0 and con["tb"] == 0
-    assert con["yc"] == "da_xoa/true" and con["nhat_ky"] == 1
-    assert con["tep"] == "%s/00000000-0000-0000-0000-000000000099/bai.mp4" % ATT
+    assert con["yc"] == "da_xoa/true/true" and con["nhat_ky"] == 1
+    assert con["tep"] == "%s/" % ATT   # cả thư mục lượt làm, kể cả tệp chưa xác nhận
     dd = con["an_danh"]
     assert dd and re.fullmatch(r"[0-9a-f]{64}", dd)
     # Băm có muối: không trùng sha256 trần của id thành viên, và muối riêng mỗi trường không ra API.
@@ -243,3 +245,17 @@ def test_X6_hang_doi_tep_chi_may_chu(pg):  # noqa: F811
                            "select public.da_xoa_tep(array['a/b']); select count(*) from public.tep_cho_xoa; rollback;" % ORG1)
     assert rc == 0, err
     assert out.strip().splitlines()[-3:] == ['["a/b"]', "1", "0"]
+
+
+def test_X2_em_bi_an_mat_quyen_o_truong(pg):  # noqa: F811
+    """Ẩn = không còn là thành viên đang hoạt động: mọi hàm kiểm quyền (has_role, is_member) trả false."""
+    rc, out, err = _as(pg, "s1", GIEO + _yc_boi("a1"),
+                       "select public.has_role('%s', array['student'])::text || '/' || public.is_member('%s')::text;" % (ORG1, ORG1))
+    assert rc == 0, err
+    assert out.strip().splitlines()[-1] == "false/false"
+
+
+def test_X4_phu_huynh_bi_go_lien_ket_khong_huy_duoc(pg):  # noqa: F811
+    truoc = _yc_boi("p1") + "delete from public.guardian_link where parent_user_id = '%s';" % U["p1"]
+    kq, _ = _rpc(pg, "p1", "public.huy_yeu_cau_xoa(%s)" % _id_yc(), truoc=truoc)
+    assert _ma_loi(kq) in ("khong_du_quyen", "khong_tim_thay"), kq

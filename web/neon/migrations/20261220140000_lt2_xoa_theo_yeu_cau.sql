@@ -1,6 +1,7 @@
 -- LT2: xoá dữ liệu MỘT học sinh theo yêu cầu (admin trường hoặc phụ huynh đã xác minh). CHÍNH SÁCH CHỜ TRUONG DUYỆT.
 -- Cách làm (học theo nguyên tắc công bố: "biến mất ngay khỏi giao diện, xoá khỏi hệ thống trong 30 ngày"):
---   1. Yêu cầu -> ẩn NGAY: cờ membership.an_luc; mã HS, lớp, tên (nếu em không còn ở trường nào khác) được cất vào
+--   1. Yêu cầu -> ẩn NGAY: cờ membership.an_luc + status 'left' (mọi hàm kiểm quyền và mọi danh sách chỉ lấy thành viên
+--      đang hoạt động, nên em không đăng nhập vào trường, không được xếp, không nhận nhắc); mã HS, lớp, tên (nếu em không còn ở trường nào khác) được cất vào
 --      yeu_cau_xoa.sao_luu (chỉ máy chủ đọc) rồi xoá khỏi chỗ cũ; dòng danh sách (roster_entry) của em bị gỡ.
 --      Policy RESTRICTIVE: dòng membership đã ẩn không ai đọc được qua API (trừ platform admin).
 --   2. Trong 30 ngày: người yêu cầu, admin trường hoặc PA huỷ được -> khôi phục y như cũ từ sao_luu.
@@ -17,8 +18,8 @@ alter table public.membership add column if not exists an_luc timestamptz;
 create table if not exists public.yeu_cau_xoa (
   id              uuid primary key default gen_random_uuid(),
   org_id          uuid not null references public.organization (id) on delete cascade,
-  membership_id   uuid not null,              -- không FK: membership bị xoá ở bước 3, yêu cầu ở lại làm hồ sơ
-  student_user_id uuid not null,
+  membership_id   uuid,                       -- không FK; đặt null khi đã xoá hẳn (không còn trỏ về ai)
+  student_user_id uuid,                       -- như trên
   yeu_cau_boi     uuid not null,
   vai             text not null check (vai in ('school_admin', 'parent', 'platform_admin')),
   ly_do           text check (ly_do is null or char_length(ly_do) between 1 and 300),
@@ -28,7 +29,8 @@ create table if not exists public.yeu_cau_xoa (
   huy_boi         uuid,
   huy_luc         timestamptz,
   da_xoa_luc      timestamptz,
-  sao_luu         jsonb check (sao_luu is null or jsonb_typeof(sao_luu) = 'object')
+  sao_luu         jsonb check (sao_luu is null or jsonb_typeof(sao_luu) = 'object'),
+  check (trang_thai = 'da_xoa' or (membership_id is not null and student_user_id is not null))
 );
 create unique index if not exists yeu_cau_xoa_mot_cho on public.yeu_cau_xoa (membership_id) where trang_thai = 'cho';
 create index if not exists yeu_cau_xoa_den_han on public.yeu_cau_xoa (xoa_luc) where trang_thai = 'cho';
@@ -163,9 +165,8 @@ begin
     return app.lt2_loi('du_lieu_sai');
   end if;
   select * into m from public.membership where id = p_membership for update;
-  if not found or m.role <> 'student' or m.an_luc is not null then
-    return app.lt2_loi(case when found and m.an_luc is not null then 'da_co_yeu_cau' else 'khong_tim_thay' end);
-  end if;
+  if not found then return app.lt2_loi('khong_tim_thay'); end if;
+  -- Quyền trước, rồi mới nói tình trạng (người không có quyền không dò được gì).
   if public.has_role(m.org_id, array['school_admin']) then
     v_vai := 'school_admin';
   elsif exists (select 1 from public.guardian_link g where g.parent_user_id = v_uid and g.student_user_id = m.user_id
@@ -176,7 +177,8 @@ begin
   else
     return app.lt2_loi('khong_du_quyen');
   end if;
-  if exists (select 1 from public.yeu_cau_xoa where membership_id = m.id and trang_thai = 'cho') then
+  if m.role <> 'student' then return app.lt2_loi('khong_tim_thay'); end if;
+  if m.an_luc is not null or exists (select 1 from public.yeu_cau_xoa where membership_id = m.id and trang_thai = 'cho') then
     return app.lt2_loi('da_co_yeu_cau');
   end if;
 
@@ -189,11 +191,11 @@ begin
 
   insert into public.yeu_cau_xoa (org_id, membership_id, student_user_id, yeu_cau_boi, vai, ly_do, xoa_luc, sao_luu)
   values (m.org_id, m.id, m.user_id, v_uid, v_vai, v_ly_do, v_han,
-          jsonb_build_object('student_code', m.student_code, 'class_name', m.class_name,
-                             'full_name', case when v_khac then null else v_ten end, 'roster', v_roster))
+          jsonb_build_object('student_code', m.student_code, 'class_name', m.class_name, 'status', m.status,
+                             'left_at', m.left_at, 'full_name', v_ten, 'roster', v_roster))
   returning id into v_id;
 
-  update public.membership set an_luc = now(), student_code = null, class_name = null where id = m.id;
+  update public.membership set an_luc = now(), student_code = null, class_name = null, status = 'left' where id = m.id;
   delete from public.roster_entry where org_id = m.org_id and claimed_by = m.user_id;
   if not v_khac then
     update public.profile set full_name = '' where user_id = m.user_id;
@@ -214,12 +216,17 @@ declare
   s jsonb;
   v_ma text;
   v_ma_trung boolean := false;
+  v_ds_mat integer := 0;
   r jsonb;
 begin
   if v_uid is null then return app.lt2_loi('khong_du_quyen'); end if;
   select * into y from public.yeu_cau_xoa where id = p_id for update;
   if not found then return app.lt2_loi('khong_tim_thay'); end if;
-  if not (public.has_role(y.org_id, array['school_admin']) or y.yeu_cau_boi = v_uid or public.is_platform_admin()) then
+  -- Người yêu cầu là phụ huynh thì phải VẪN là phụ huynh đã xác minh của em lúc huỷ.
+  if not (public.has_role(y.org_id, array['school_admin']) or public.is_platform_admin()
+          or (y.yeu_cau_boi = v_uid and (y.vai <> 'parent' or exists (
+                select 1 from public.guardian_link g where g.parent_user_id = v_uid and g.student_user_id = y.student_user_id
+                   and g.org_id = y.org_id and g.verified_at is not null)))) then
     return app.lt2_loi('khong_du_quyen');
   end if;
   if y.trang_thai <> 'cho' or now() >= y.xoa_luc then return app.lt2_loi('khong_huy_duoc'); end if;
@@ -232,8 +239,10 @@ begin
     v_ma_trung := true;
     v_ma := null;
   end if;
-  update public.membership set an_luc = null, student_code = v_ma, class_name = s ->> 'class_name'
+  update public.membership set an_luc = null, student_code = v_ma, class_name = s ->> 'class_name',
+         status = coalesce(s ->> 'status', 'active'), left_at = (s ->> 'left_at')::timestamptz
    where id = y.membership_id;
+  -- Tên luôn được cất; chỉ điền lại khi hồ sơ đang để trống (trường khác có thể đã đổi tên trong lúc chờ).
   if s ->> 'full_name' is not null then
     update public.profile set full_name = s ->> 'full_name' where user_id = y.student_user_id and full_name = '';
   end if;
@@ -241,11 +250,13 @@ begin
     insert into public.roster_entry
       select * from jsonb_populate_record(null::public.roster_entry, r)
     on conflict do nothing;
+    if not found then v_ds_mat := v_ds_mat + 1; end if;
   end loop;
   update public.yeu_cau_xoa set trang_thai = 'da_huy', huy_boi = v_uid, huy_luc = now(), sao_luu = null where id = y.id;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, after)
   values (y.org_id, v_uid, 'huy_yeu_cau_xoa_du_lieu', 'membership', y.membership_id, jsonb_build_object('yeu_cau', y.id));
-  return jsonb_build_object('ok', true, 'data', jsonb_build_object('id', y.id, 'ma_hs_da_dung', v_ma_trung), 'errors', '[]'::jsonb);
+  return jsonb_build_object('ok', true, 'data', jsonb_build_object('id', y.id, 'ma_hs_da_dung', v_ma_trung, 'dong_ds_khong_khoi_phuc', v_ds_mat),
+                            'errors', '[]'::jsonb);
 end $$;
 
 -- Danh sách cho admin trường (và PA): kèm tên / mã đã cất để admin biết là em nào, chỉ cho yêu cầu đang chờ.
@@ -308,10 +319,10 @@ begin
   end if;
   perform set_config('app.lt2_xoa', 'on', true);
   for y in select * from public.yeu_cau_xoa where trang_thai = 'cho' and xoa_luc <= now() order by xoa_luc for update skip locked loop
-    -- 1. Tệp Blob của bài làm: vào hàng đợi trước khi dòng media_object bị xoá theo membership.
+    -- 1. Tệp Blob của bài làm: vào hàng đợi trước khi dòng bài làm bị xoá theo membership. Xếp cả THƯ MỤC của mỗi
+    --    lượt làm (`<attempt>/`): tệp đã tải lên mà chưa xác nhận (không có dòng media_object) cũng bị xoá.
     insert into public.tep_cho_xoa (path, org_id)
-      select mo.path, y.org_id from public.media_object mo join public.attempt a on a.id = mo.attempt_id
-       where a.membership_id = y.membership_id
+      select a.id::text || '/', y.org_id from public.attempt a where a.membership_id = y.membership_id
     on conflict (path) do nothing;
     -- 2. Kết quả xếp giữ lại, định danh thay bằng sha256(muối của trường ‖ id thành viên).
     insert into public.muoi_an_danh (org_id) values (y.org_id) on conflict (org_id) do nothing;
@@ -332,7 +343,10 @@ begin
     if not v_con_truong_khac then
       delete from public.profile where user_id = y.student_user_id;
     end if;
-    update public.yeu_cau_xoa set trang_thai = 'da_xoa', da_xoa_luc = now(), sao_luu = null where id = y.id;
+    -- Không còn trỏ về em: bỏ id thành viên, id người dùng, lý do (chữ tự do).
+    update public.yeu_cau_xoa set trang_thai = 'da_xoa', da_xoa_luc = now(), sao_luu = null,
+           membership_id = null, student_user_id = null, ly_do = null
+     where id = y.id;
     insert into public.audit_log (org_id, actor_id, action, entity, entity_id, after)
     values (y.org_id, null, 'xoa_du_lieu_hoc_sinh', 'membership', y.membership_id,
             jsonb_build_object('yeu_cau', y.id, 'xoa_ho_so', not v_con_truong_khac));

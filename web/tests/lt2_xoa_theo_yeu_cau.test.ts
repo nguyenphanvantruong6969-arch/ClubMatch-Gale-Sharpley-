@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { chuanHoaLyDo, soNgayCon } from "@/lib/luu_giu/yeu_cau_xoa";
-import { TIEN_TO_MEDIA, xoaTepCho } from "@/lib/luu_giu/xoa_tep";
+import { mucHopLe, xoaTepCho } from "@/lib/luu_giu/xoa_tep";
 
 const P = "11111111-1111-1111-1111-111111111111/22222222-2222-2222-2222-222222222222/bai.mp4";
+const THU_MUC = "11111111-1111-1111-1111-111111111111/";
 
 describe("LT2 lý do và số ngày", () => {
   it("lý do rỗng = không có; quá dài hoặc ký tự điều khiển = sai", () => {
@@ -29,18 +30,24 @@ describe("LT2 xoá tệp Blob theo hàng đợi", () => {
     expect(sql).not.toHaveBeenCalled();
   });
 
-  it("xoá trên Blob TRƯỚC, rồi mới gỡ khỏi hàng đợi; bỏ đường dẫn lạ", async () => {
+  it("mục hợp lệ: một tệp hoặc thư mục một lượt làm; không gì khác", () => {
+    expect(mucHopLe(P)).toBe(true);
+    expect(mucHopLe(THU_MUC)).toBe(true);
+    for (const x of ["../../khac/tep", "", "11111111-1111-1111-1111-111111111111", "/" + P, P + "/x", 3]) expect(mucHopLe(x)).toBe(false);
+  });
+
+  it("xoá trên Blob TRƯỚC, rồi mới gỡ khỏi hàng đợi; mục sai dạng chỉ bị gỡ", async () => {
     const thuTu: string[] = [];
     const sql = vi.fn(async (q: string, _p: unknown[]) => {
       void _p;
       thuTu.push(q.includes("lay_tep") ? "lay" : "go");
-      return q.includes("lay_tep") ? [{ ds: [P, "../../khac/tep"] }] : [{ n: 1 }];
+      return q.includes("lay_tep") ? [{ ds: [P, THU_MUC, "../../khac/tep"] }] : [{ n: 3 }];
     });
     const xoa = vi.fn(async () => { thuTu.push("blob"); });
-    expect(await xoaTepCho(sql as never, xoa, env)).toEqual({ tep_da_xoa: 1 });
-    expect(xoa).toHaveBeenCalledWith([TIEN_TO_MEDIA + P]);
+    expect(await xoaTepCho(sql as never, xoa, env)).toEqual({ tep_da_xoa: 2, muc_sai: 1 });
+    expect(xoa).toHaveBeenCalledWith([P, THU_MUC]);
     expect(thuTu).toEqual(["lay", "blob", "go"]);
-    expect(sql.mock.calls[1][1]).toEqual([[P]]);
+    expect(sql.mock.calls[1][1]).toEqual([[P, THU_MUC, "../../khac/tep"]]);
   });
 
   it("Blob hỏng thì KHÔNG gỡ khỏi hàng đợi (lần sau thử lại)", async () => {
