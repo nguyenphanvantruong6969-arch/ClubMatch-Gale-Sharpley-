@@ -4,6 +4,7 @@ import ThongBao from "@/components/hoc_ky/ThongBao";
 import DanhSachCho from "@/components/ket_qua/DanhSachCho";
 import DiemDanhCuaEm from "@/components/ket_qua/DiemDanhCuaEm";
 import KhieuNai from "@/components/ket_qua/KhieuNai";
+import ViSaoClb from "@/components/ket_qua/ViSaoClb";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -122,6 +123,7 @@ export default async function Page({ params, searchParams }: {
               )}
               <p>{chinh ? cauLyDo(tt, chinh, ten(chinh.club_id)) : x.club_id ? "" : t("chuaCoChoGiaiThich")}</p>
             </div>
+            <ViSaoClb dong={x} tenClb={ten} />
             {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
               <div key={k.day_id} className="notice-item">
                 <p className="notice-text">

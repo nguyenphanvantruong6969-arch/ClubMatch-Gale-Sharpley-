@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — PX6 (web): thẻ «Vì sao bạn vào câu lạc bộ này?» trên trang kết quả
+
+- Mỗi buổi, dưới câu lý do chính, học sinh thấy đường đi qua các nguyện vọng: nguyện vọng nào đủ chỗ vì điểm (điểm chuẩn so với điểm của em), nguyện vọng nào quyết bằng bốc thăm (số bạn ngang nhau, số chỗ cuối, số bốc thăm của em, vị trí chờ), nơi em được xếp, và các nguyện vọng sau đó «không cần xét».
+- CHỈ dùng dữ liệu trang kết quả đã đọc dưới RLS (`allocation_result.lines`, `lottery_no`). Không bảng mới, không migration, không đổi độ ưu tiên hay kết quả xếp. Thứ tự nguyện vọng chỉ để trình bày. Không có thông tin của học sinh khác.
+- Files: `web/src/lib/phan_bo/duong_di.ts`, `web/src/components/ket_qua/ViSaoClb.{tsx,css}`, `web/src/app/[locale]/s/[org]/ket-qua/page.tsx`, nhóm `px6` trong `web/messages/*.json`.
+- Tests: `web/tests/px6_vi_sao_clb.test.ts` (7), cùng `ly_do.test.ts`, `i18n.test.ts`, `tin_nhan_khach.test.ts`.
+
 ## 2026-12-20 — PX5 (web): mô phỏng Gale–Shapley chạy từng vòng trên trang chủ
 
 - Khối SVG trên `/vi` và `/en` (sau «Bốn bước», trước lời mời cuối): học sinh đề nghị → câu lạc bộ giữ chỗ → từ chối, chạy/tạm dừng/bước tới/bước lui/làm lại, phím ← → và cách. Mỗi khung hình là `viewAt(events, step)` trên sự kiện của `runDemo` (`web/src/lib/demo/engine.ts`), không có logic xếp riêng; dùng kịch bản «Cơ bản» (khớp kết quả phần mềm thật). Nhãn «Dữ liệu minh hoạ» luôn hiện.
