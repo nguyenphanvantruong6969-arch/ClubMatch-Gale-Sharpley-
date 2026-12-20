@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — MD5 (web): gợi ý gắn Google sau lần đầu vào bằng mã
+
+- Sau lần đầu dùng một mã ở `/vao` (cookie `cm_goi_y_gan`, 1 giờ), cổng học sinh và giáo viên hiện gợi ý KHÔNG bắt buộc "Lần sau khỏi gõ mã? Gắn Google / Để sau" (`web/src/components/vao/GoiYGan.tsx`, `web/src/app/[locale]/{s,t}/[org]/layout.tsx`). Mã trên phiếu vẫn dùng được tới khi admin cấp lại (không đụng mật khẩu).
+- `web/src/lib/ma_ca_nhan/gan.ts`: `POST /link-social` của Neon Auth (Better Auth) bằng cookie phiên của chính người dùng, quay về qua `/api/auth/callback`; `web/src/app/[locale]/vao/gan_actions.ts` (`ganGoogle`, `boQuaGan`). Không gắn được thì gợi ý hiện lời giải thích (cookie lỗi 2 phút; cổng học sinh không có flash). Câu chữ `ganTaiKhoan`, lỗi `gan_chua_san_sang`, `gan_that_bai` (vi/en).
+- Passkey chưa làm: Neon Auth của dự án chưa có plugin passkey.
+- Tests: `web/tests/md5_gan.test.ts` (3).
+
 ## 2026-12-20 — MD4 (web): trang /vao, học sinh và giáo viên vào bằng mã cá nhân
 
 - SQL `web/neon/migrations/20261220130000_md4_vao_bang_ma.sql` (chỉ `service_role`): bảng `lan_thu_ma_dang_nhap` (bộ đếm theo giờ: IP đã băm, toàn cục, trường), `app.md4_gioi_han` (IP ≥ 3 lần sai hoặc toàn cục ≥ 1000/giờ: cần Turnstile; IP ≥ 100 lần sai/giờ: chặn, ngưỡng cao vì cả trường có thể chung một IP; IPv6 tính theo khối /64; `md4_vao` kiểm lại cả hai ngưỡng dưới khoá theo IP), bảng `nguoi_dung_bong` (đánh dấu người dùng bóng, không dựa vào mẫu email), trigger thu hồi (mã có người dùng chuyển sang `da_thu_hoi` -> xoá phiên + đổi mật khẩu thành chuỗi không dùng được, nên mã cũ hết dùng ngay cả ở Neon Auth), `app.md4_ghi_that_bai`, `app.md4_vao` (tra `ma_bam`; lần đầu tạo người dùng Neon Auth bóng bằng SQL theo `MD4A_KET_QUA.md` với email `<uuid>@ma.clubmatch.invalid` + mật khẩu scrypt kiểu Better Auth; gắn `claimed_by`, membership học sinh (lớp, mã HS) hoặc `club_staff` cho giáo viên; mã cấp lại: đặt mật khẩu mới và xoá phiên cũ; dòng đã nhận bằng email thật thì trả `da_co_tai_khoan`, không bao giờ đổi mật khẩu tài khoản thật; mã sai và mã đã thu hồi cùng một lỗi `ma_sai`; báo `dang_nhap_thiet_bi_moi`).
