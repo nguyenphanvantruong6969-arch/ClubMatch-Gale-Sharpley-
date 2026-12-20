@@ -22,6 +22,8 @@ export const PATHNAMES = {
   "/parent": { vi: "/phu-huynh", en: "/parent" },
   // D7: một thầy cô đăng ký trường mới; quản trị nền tảng duyệt.
   "/register-school": { vi: "/dang-ky-truong", en: "/register-school" },
+  // MD4: vào bằng mã cá nhân trên phiếu (QR trỏ tới đây, mã nằm sau `#ma=`).
+  "/vao": "/vao",
   "/s/[org]": "/s/[org]",
   "/t/[org]": "/t/[org]",
   "/a/[org]": "/a/[org]",
@@ -37,4 +39,4 @@ export const NAV_PAGES = ["/how-it-works", "/demo", "/research", "/faq"] as cons
 export const FOOTER_PAGES = ["/privacy", "/terms", "/contact"] as const satisfies readonly AppPathname[];
 
 /** Routes behind sign-in: excluded from the sitemap and marked `noindex`. */
-export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/consent", "/join", "/notifications", "/parent", "/register-school", "/s/[org]", "/t/[org]", "/a/[org]", "/super"] as const satisfies readonly AppPathname[];
+export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/consent", "/join", "/notifications", "/parent", "/register-school", "/vao", "/s/[org]", "/t/[org]", "/a/[org]", "/super"] as const satisfies readonly AppPathname[];

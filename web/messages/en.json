@@ -107,6 +107,10 @@
     "/register-school": {
       "title": "Register a school",
       "description": "Register your school to use ClubMatch for club placement."
+    },
+    "/vao": {
+      "title": "Sign in with a code",
+      "description": "Students and teachers sign in to ClubMatch with the personal code on their slip."
     }
   },
   "notFound": {
@@ -1117,6 +1121,19 @@
       "retry": "Try again",
       "home": "Back to home",
       "ma": "Error code: {ma}"
+    },
+    "vao": {
+      "chua_cau_hinh": "Code sign-in is not ready on this server.",
+      "qua_nhieu_lan_thu": "Too many wrong tries from this network. Wait an hour and try again.",
+      "can_xac_minh": "Please complete the check below, then press Sign in again.",
+      "ma_go_sai": "The code is not in the right form. Check it again.",
+      "ma_sai": "The code is wrong or has been replaced. Check it, or ask your school for a new one.",
+      "da_co_tai_khoan": "You already have an email account at this school. Sign in with your email.",
+      "truong_chua_hoat_dong": "This school has not been approved yet.",
+      "khong_con_thanh_vien": "This account no longer belongs to the school. Ask your school admin.",
+      "thu_lai_sau": "The system is busy. Try again in a few seconds.",
+      "che_do_chi_doc": "The system is under maintenance. Try again later.",
+      "loi_chung": "Something went wrong. Try again."
     }
   },
   "portal": {
@@ -2267,5 +2284,20 @@
       "trang": "Page {n}",
       "tenTep": "sign-in-codes"
     }
+  },
+  "vao": {
+    "title": "Sign in with your personal code",
+    "lede": "Type the code on the slip from your school, or scan the QR. No email needed.",
+    "nhan": "Your code",
+    "goiY": "16 characters, with or without dashes.",
+    "dem": "{n}/{tong} characters typed.",
+    "du": "The code looks right.",
+    "goSai": "A character is mistyped. Check each group of 4.",
+    "thua": "The code is longer than 16 characters.",
+    "kyTuLa": "The code has only letters and digits.",
+    "nut": "Sign in",
+    "dangVao": "Signing in…",
+    "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
+    "dangNhapEmail": "Sign in with email or Google"
   }
 }

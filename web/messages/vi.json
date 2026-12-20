@@ -107,6 +107,10 @@
     "/register-school": {
       "title": "Đăng ký trường",
       "description": "Đăng ký trường của bạn để dùng ClubMatch xếp câu lạc bộ."
+    },
+    "/vao": {
+      "title": "Vào bằng mã",
+      "description": "Học sinh và giáo viên vào ClubMatch bằng mã cá nhân trên phiếu."
     }
   },
   "notFound": {
@@ -1117,6 +1121,19 @@
       "retry": "Thử lại",
       "home": "Về trang chủ",
       "ma": "Mã lỗi: {ma}"
+    },
+    "vao": {
+      "chua_cau_hinh": "Đăng nhập bằng mã chưa sẵn sàng trên máy chủ này.",
+      "qua_nhieu_lan_thu": "Thử sai quá nhiều lần từ mạng này. Hãy đợi một giờ rồi thử lại.",
+      "can_xac_minh": "Hãy xác minh bên dưới rồi bấm Vào lần nữa.",
+      "ma_go_sai": "Mã chưa đúng dạng. Em kiểm tra lại.",
+      "ma_sai": "Mã không đúng hoặc đã được cấp lại. Em kiểm tra lại, hoặc xin thầy cô mã mới.",
+      "da_co_tai_khoan": "Em đã có tài khoản bằng email ở trường này. Hãy đăng nhập bằng email.",
+      "truong_chua_hoat_dong": "Trường chưa được duyệt hoạt động.",
+      "khong_con_thanh_vien": "Tài khoản này không còn thuộc trường. Hãy hỏi thầy cô quản trị.",
+      "thu_lai_sau": "Hệ thống đang đông. Hãy thử lại sau vài giây.",
+      "che_do_chi_doc": "Hệ thống đang bảo trì. Hãy thử lại sau.",
+      "loi_chung": "Có lỗi xảy ra. Hãy thử lại."
     }
   },
   "portal": {
@@ -2267,5 +2284,20 @@
       "trang": "Trang {n}",
       "tenTep": "ma-dang-nhap"
     }
+  },
+  "vao": {
+    "title": "Vào bằng mã cá nhân",
+    "lede": "Gõ mã trên phiếu thầy cô phát, hoặc quét mã QR. Không cần email.",
+    "nhan": "Mã của em",
+    "goiY": "16 ký tự, có hoặc không có dấu gạch đều được.",
+    "dem": "Đã gõ {n}/{tong} ký tự.",
+    "du": "Mã đúng dạng.",
+    "goSai": "Có ký tự gõ nhầm. Em kiểm tra lại từng nhóm 4 ký tự.",
+    "thua": "Mã dài hơn 16 ký tự.",
+    "kyTuLa": "Mã chỉ gồm chữ và số.",
+    "nut": "Vào",
+    "dangVao": "Đang vào…",
+    "matPhieu": "Mất phiếu hoặc mã không vào được thì báo thầy cô quản trị để cấp mã mới.",
+    "dangNhapEmail": "Đăng nhập bằng email hoặc Google"
   }
 }

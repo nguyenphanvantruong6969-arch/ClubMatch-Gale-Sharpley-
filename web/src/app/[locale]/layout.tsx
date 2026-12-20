@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import PhanTich from "@/components/PhanTich";
+import SuKienVao from "@/components/vao/SuKienVao";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { SITE_URL } from "@/i18n/config";
@@ -66,6 +67,7 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <SiteFooter />
           <PhanTich />
+          <SuKienVao />
         </NextIntlClientProvider>
       </body>
     </html>

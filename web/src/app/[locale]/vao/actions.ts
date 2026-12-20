@@ -1,0 +1,58 @@
+"use server";
+
+import { randomBytes } from "node:crypto";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { neonAuth } from "@/lib/auth/neon";
+import { fail, type ActionResult } from "@/lib/auth/result";
+import { verifyTurnstile } from "@/lib/auth/turnstile";
+import { sqlDichVu } from "@/lib/db/admin";
+import { COOKIE_GOI_Y_GAN, COOKIE_SU_KIEN_VAO, COOKIE_THIET_BI } from "@/lib/ma_ca_nhan/cookie";
+import { docPepper } from "@/lib/ma_ca_nhan/phat";
+import { bamMatKhauBetterAuth } from "@/lib/ma_ca_nhan/mat_khau";
+import { vaoBangMaFlow, type KetQuaVao } from "@/lib/ma_ca_nhan/vao";
+import { hrefCong } from "@/lib/portal/dieu_huong";
+
+
+type Neon = { signIn: { email(a: { email: string; password: string }): Promise<{ error: { status?: number; code?: string; message?: string } | null }> } };
+
+export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormData): Promise<ActionResult<KetQuaVao>> {
+  const locale = fd.get("locale") === "en" ? "en" : "vi";
+  const auth = neonAuth() as unknown as Neon | null;
+  if (!auth) return fail("vao.chua_cau_hinh");
+  let sql;
+  try {
+    sql = sqlDichVu();
+  } catch {
+    return fail("vao.chua_cau_hinh");
+  }
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
+  const store = await cookies();
+  const thietBiMoi = !/^[0-9a-f]{32}$/.test(store.get(COOKIE_THIET_BI)?.value ?? "");
+  const p = docPepper();
+  const token = typeof fd.get("cf-turnstile-response") === "string" ? (fd.get("cf-turnstile-response") as string) : null;
+  let kq: ActionResult<KetQuaVao>;
+  try {
+    kq = await vaoBangMaFlow({ ma: fd.get("ma"), ip, captchaToken: token, thietBiMoi }, {
+      pepper: p?.pepper ?? null,
+      gioiHan: async (k) => (await sql<{ g: { chan: boolean; can_xac_minh: boolean } }>("select app.md4_gioi_han($1) as g", [k]))[0].g,
+      ghiThatBai: async (k) => {
+        await sql("select app.md4_ghi_that_bai($1)", [k]);
+      },
+      vao: async (bam, k, mk, moi) =>
+        (await sql<{ kq: never }>("select app.md4_vao(decode($1, 'hex'), $2, $3, $4) as kq", [bam, k, mk, moi]))[0].kq,
+      bamMatKhau: bamMatKhauBetterAuth,
+      dangNhap: (email, password) => auth.signIn.email({ email, password }),
+      xacMinh: (t) => verifyTurnstile(t, { remoteIp: ip ?? undefined }),
+    });
+  } catch {
+    return fail("vao.loi_chung");
+  }
+  if (!kq.ok) return kq;
+  const nam = 400 * 86_400;
+  if (thietBiMoi) store.set(COOKIE_THIET_BI, randomBytes(16).toString("hex"), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: nam });
+  if (kq.data.lan_dau_ma) store.set(COOKIE_GOI_Y_GAN, "1", { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 3600 });
+  if (kq.data.vai === "student") store.set(COOKIE_SU_KIEN_VAO, "1", { httpOnly: false, secure: true, sameSite: "lax", path: "/", maxAge: 600 });
+  redirect(hrefCong(locale, `/${kq.data.vai === "student" ? "s" : "t"}/${kq.data.org}`));
+}

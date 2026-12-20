@@ -9,6 +9,7 @@ import {
 } from "@/lib/hoc_ky/phieu_dang_ky";
 import type { Loi } from "@/lib/db/rest";
 import ChiTietClb from "./ChiTietClb";
+import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
 import { buoiCanDuPhong } from "@/lib/dang_ky/goi_y";
 import { khoangHoiTiep, phanLoaiTraLoi } from "@/lib/dang_ky/hoi_cho";
@@ -37,6 +38,12 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const [nhac, setNhac] = useState("");
   const [dangNop, setDangNop] = useState(false);
   const [daSua, setDaSua] = useState(false);
+
+  // MD4: phễu "vào bằng mã -> mở phiếu -> nộp phiếu" (không thuộc tính nào).
+  useEffect(() => {
+    const h = setTimeout(() => ghiSuKien("mo_phieu"), 1500);
+    return () => clearTimeout(h);
+  }, []);
 
   const loaiMap = useMemo(() => new Map(clb.map((c) => [c.id, c.type])), [clb]);
   const loaiCua = useCallback((id: string): Loai => loaiMap.get(id) ?? "LIMITED", [loaiMap]);
@@ -101,7 +108,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     setDangNop(true);
     const kq = await luuDangKy(termId, thanhPayload(phieu, ngay), true);
     setDangNop(false);
-    if (kq.ok) { setTrangThai("submitted"); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); }
+    if (kq.ok) { setTrangThai("submitted"); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); }
     else setLoiNop(kq.errors);
   };
 
