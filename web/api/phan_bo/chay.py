@@ -33,6 +33,36 @@ def _loi(code, **params):
     return {"ok": False, "data": None, "errors": [{"code": code, "params": params}]}
 
 
+def bam_ket_qua(ket_qua):
+    """BM4: băm kết quả ẩn danh (danh sách [hs, buổi, CLB, tầng, hạng, vòng] đã sắp)."""
+    return hashlib.sha256(json.dumps(ket_qua, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def an_danh_dau_vao(du_lieu):
+    """BM4: đầu vào động cơ đã ẩn danh + bảng đổi mã. Mã học sinh -> HS00001.. theo ĐÚNG thứ tự sắp của mã gốc (số bốc thăm chỉ phụ
+    thuộc tập mã đã sắp và hạt giống, xem generate_stb_lottery), họ tên = mã mới, lớp bỏ (động cơ không dùng lớp để xếp).
+    Danh sách học sinh sắp theo mã mới; CLB, buổi, nguyện vọng, điểm, huy chương giữ nguyên."""
+    ma = sorted({str(h.get("ma")) for h in du_lieu.get("hocSinh") or []})
+    doi = {m: "HS%05d" % (i + 1) for i, m in enumerate(ma)}
+    hs = [{"ma": doi[str(h.get("ma"))], "hoTen": doi[str(h.get("ma"))], "lop": "-", "nv": h.get("nv") or []}
+          for h in du_lieu.get("hocSinh") or []]
+    hs.sort(key=lambda h: h["ma"])
+    return {"dinhDang": du_lieu.get("dinhDang"), "buoi": du_lieu.get("buoi") or [], "clb": du_lieu.get("clb") or [],
+            "hocSinh": hs}, doi
+
+
+def ket_qua_an_danh(rows, doi):
+    """Dòng kết quả của động cơ [student_id, buổi, CLB, tầng, hạng, vòng] -> cùng dòng với mã ẩn danh, đã sắp."""
+    return sorted([[doi.get(str(r[0]), str(r[0]))] + list(r[1:]) for r in rows], key=lambda r: [str(x) for x in r])
+
+
+def goi_tu_kiem(du_lieu, rows):
+    """Gói ẩn danh để ai cũng chạy lại được động cơ (BM4); trang tự kiểm và scripts/tu_kiem_ket_qua.py đọc nó."""
+    an, doi = an_danh_dau_vao(du_lieu)
+    kq = ket_qua_an_danh(rows, doi)
+    return {"du_lieu": an, "ket_qua": kq, "bam_ket_qua": bam_ket_qua(kq)}
+
+
 def xep(du_lieu, seed, thu_muc_tam=None):
     """JSON `dinhDang` 1 + hạt giống -> kết quả xếp của động cơ kiosk. Không đụng mạng, không đụng Neon."""
     if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= SEED_TOI_DA:
@@ -83,7 +113,7 @@ def xep(du_lieu, seed, thu_muc_tam=None):
         kieu = json.dumps({"rows": rows, "stb": stb}, sort_keys=True, separators=(",", ":"))
         return {"ok": True, "errors": [], "data": {
             "seed": seed, "run_id": run_id, "rows": rows, "stb": stb, "ly_do": ly_do,
-            "sha256": hashlib.sha256(kieu.encode("utf-8")).hexdigest()}}
+            "sha256": hashlib.sha256(kieu.encode("utf-8")).hexdigest(), "goi_tu_kiem": goi_tu_kiem(du_lieu, rows)}}
     finally:
         shutil.rmtree(tam, ignore_errors=True)
 

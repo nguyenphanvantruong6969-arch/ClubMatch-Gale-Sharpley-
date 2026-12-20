@@ -107,6 +107,10 @@
     "/register-school": {
       "title": "Đăng ký trường",
       "description": "Đăng ký trường của bạn để dùng ClubMatch xếp câu lạc bộ."
+    },
+    "/self-check/[term]": {
+      "title": "Tự kiểm kết quả bốc thăm",
+      "description": "Kiểm cam kết hạt giống bốc thăm và chạy lại thuật toán xếp CLB của một học kỳ."
     }
   },
   "notFound": {
@@ -939,7 +943,8 @@
       "khongGioiHan": "Không giới hạn",
       "phanTram": "{n} ({pt} phần trăm)",
       "soDong": "{n} lượt học sinh x buổi",
-      "moDanhSach": "Danh sách CLB và lớp (in, PDF, Excel)"
+      "moDanhSach": "Danh sách CLB và lớp (in, PDF, Excel)",
+      "tuKiem": "Trang tự kiểm công khai (gửi cho học sinh và phụ huynh)"
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
@@ -1794,7 +1799,8 @@
       "tieuDe": "Số bốc thăm của bạn",
       "so": "Số bốc thăm: {so}",
       "khong": "Kỳ này không cần dùng số bốc thăm của bạn.",
-      "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi bạn bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được."
+      "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi bạn bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được.",
+      "tuKiem": "Tự kiểm rằng số bốc thăm không bị đổi"
     },
     "dai": {
       "coKetQua": "Kết quả câu lạc bộ đã được công bố.",
@@ -2175,7 +2181,18 @@
       "truoc": "Trang trước",
       "sau": "Trang sau",
       "so": "Trang {so}"
-    }
+    },
+    "chuoiTieuDe": "Chuỗi băm của nhật ký",
+    "chuoiHopLe": "Chuỗi nguyên vẹn: {n} dòng đã nối chuỗi, không dòng nào bị sửa hay xoá giữa chừng.",
+    "chuoiDut": "Chuỗi bị đứt ở dòng số {so}: {lyDo}. Hãy báo quản trị nền tảng.",
+    "chuoiCu": "{n} dòng ghi trước khi bật chuỗi băm không nằm trong chuỗi.",
+    "chuoiDau": "Mã băm đầu chuỗi (ghi lại để so lần sau):",
+    "chuoiLyDo": {
+      "thieu_dong": "thiếu dòng",
+      "sai_bam_truoc": "dòng trước đã bị thay",
+      "sai_noi_dung": "nội dung đã bị sửa"
+    },
+    "chuoiLoi": "Chưa kiểm được chuỗi băm lúc này."
   },
   "bs2": {
     "tieuDe": "Vòng 2: chọn CLB còn chỗ",
@@ -2316,6 +2333,55 @@
       "theoClb": "Theo câu lạc bộ",
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
+    }
+  },
+  "tuKiem": {
+    "tieuDe": "Tự kiểm kết quả bốc thăm",
+    "lede": "Trang này cho phép bất kỳ ai kiểm rằng nhà trường không đổi số bốc thăm sau khi thấy nguyện vọng, và kết quả công bố đúng là kết quả của thuật toán.",
+    "giaiDoanNay": "Học kỳ đang ở giai đoạn: {gd}.",
+    "khongTimThay": {
+      "title": "Không tìm thấy học kỳ",
+      "body": "Đường dẫn này không trỏ tới học kỳ nào. Hãy hỏi nhà trường đường dẫn đúng."
+    },
+    "camKet": {
+      "tieuDe": "1. Cam kết lúc mở cổng",
+      "moTa": "Lúc mở cổng đăng ký ({luc}), máy chủ đã chọn hạt giống bốc thăm và công bố mã cam kết dưới đây. Từ đó không ai đổi được hạt giống mà không làm mã này sai.",
+      "congThuc": "Mã cam kết là SHA-256 của chuỗi: hạt giống (chữ số) nối mã học kỳ nối muối. Muối giữ bí mật hạt giống cho tới khi công bố.",
+      "khongCo": "Học kỳ này mở cổng trước khi có tính năng cam kết, nên không có mã cam kết. Bạn vẫn chạy lại được thuật toán sau khi công bố."
+    },
+    "hatGiong": {
+      "tieuDe": "2. Hạt giống sau khi công bố",
+      "so": "Hạt giống bốc thăm: {so}",
+      "muoi": "Muối:",
+      "dangTinh": "Trình duyệt đang tính lại mã cam kết…",
+      "khop": "Khớp với mã cam kết lúc mở cổng",
+      "lech": "KHÔNG khớp với mã cam kết. Hãy báo nhà trường.",
+      "khongTinhDuoc": "Trình duyệt này không tính được SHA-256. Hãy dùng lệnh ở mục 3.",
+      "chuaCongBo": "Hạt giống sẽ hiện ở đây sau khi nhà trường công bố kết quả."
+    },
+    "chayLai": {
+      "tieuDe": "3. Chạy lại thuật toán",
+      "moTa": "Gói dữ liệu ẩn danh có nguyện vọng, điểm thi và huy chương của từng học sinh dưới mã HS00001, HS00002, …, không có họ tên hay lớp, cùng kết quả đã công bố.",
+      "tai": "Tải gói dữ liệu ẩn danh",
+      "canDangNhap": "Học sinh, thầy cô và phụ huynh của trường đăng nhập để tải gói dữ liệu.",
+      "b1": "Tải gói dữ liệu ẩn danh ở trên.",
+      "b2": "Lấy mã nguồn ClubMatch (nhà trường cung cấp) và cài Python 3.11 cùng các gói trong requirements.txt.",
+      "b3": "Chạy lệnh:",
+      "bam": "Mã băm kết quả đã công bố:",
+      "khongCoGoi": "Lần xếp này được làm trước khi có gói tự kiểm, nên chưa có gói dữ liệu để tải.",
+      "chuaCongBo": "Gói dữ liệu sẽ có sau khi nhà trường công bố kết quả."
+    },
+    "giaiDoan": {
+      "SETUP": "Chuẩn bị",
+      "PRECHECK": "Kiểm tra",
+      "OPEN": "Nhận đăng ký",
+      "CLOSED": "Đã đóng cổng",
+      "DEMAND_REVIEW": "Xem nhu cầu",
+      "ALLOCATED": "Đã xếp",
+      "PUBLISHED": "Đã công bố",
+      "APPEAL": "Khiếu nại",
+      "MONITORING": "Theo dõi",
+      "ARCHIVED": "Lưu trữ"
     }
   }
 }

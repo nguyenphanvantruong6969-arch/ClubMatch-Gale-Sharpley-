@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-20 — BM4 + BM5 (web): cam kết hạt giống bốc thăm, trang tự kiểm kết quả, chuỗi băm cho audit_log
+
+- BM4: `web/neon/migrations/20261220170000_bm4_cam_ket_hat_giong.sql`. Lúc học kỳ sang OPEN, trigger `term_cam_ket_hat_giong` sinh hạt giống bằng ĐÚNG biểu thức của `lay_hat_giong` (không đổi cách chọn) cùng muối 256 bit và ghi `term_lottery.cam_ket = SHA-256(hạt_giống ‖ term_id ‖ muối)`, `cam_ket_luc`, một dòng audit_log. Muối thêm vào công thức của đặc tả vì hạt giống 31 bit dò ngược được từ SHA-256(hạt_giống ‖ term_id) trong vài phút. Học kỳ mở cổng trước migration không được cam kết muộn.
+- BM4: bảng `goi_tu_kiem` (không policy, trigger chỉ đọc A6) giữ gói ẩn danh của mỗi lần xếp; `ghi_goi_tu_kiem` (service_role) chạy CÙNG câu lệnh với `ghi_lan_xep` trong `web/src/lib/phan_bo/chay.ts`, gói sai dạng huỷ cả lần xếp. `tu_kiem_ket_qua` (ai cũng gọi được) trả cam kết, và sau công bố hạt giống + muối + băm kết quả; `tai_goi_tu_kiem` chỉ cho thành viên trường (thành viên đang hoạt động, phụ huynh đã xác minh) sau công bố.
+- BM4 động cơ: `web/api/phan_bo/chay.py` trả thêm `goi_tu_kiem` (mã học sinh -> HS00001.. giữ thứ tự sắp, bỏ họ tên và lớp; kết quả ẩn danh; băm). `scripts/tu_kiem_ket_qua.py goi.json` kiểm cam kết, chạy lại động cơ, so kết quả.
+- BM4 web: trang công khai `/tu-kiem/[term]` (en `/en/self-check/[term]`, `noindex`), trình duyệt tự kiểm cam kết (`KiemCamKet`), route tải gói `/api/tu-kiem/[term]` bằng token của người gọi; liên kết từ trang phân bổ của admin và trang kết quả của học sinh; khối `tuKiem` trong `web/messages/*.json`.
+- BM5: `web/neon/migrations/20261220171000_bm5_chuoi_bam_audit.sql`. audit_log thêm `chuoi_so`, `bam_truoc`, `bam`; trigger `zz_audit_log_noi_chuoi` nối mỗi dòng mới vào chuỗi của trường (khoá cố vấn theo trường); `app.kiem_chuoi` / `kiem_chuoi_audit` (quản trị trường) trả chỗ đứt đầu tiên và băm đầu chuỗi. Dòng cũ giữ nguyên (cột mới null), không UPDATE dòng nào. Trang nhật ký của admin hiện kết quả kiểm chuỗi.
+- Tests: `tests/test_bm4_cam_ket.py` (27), `tests/test_bm4_tu_kiem_dong_co.py` (6), `tests/test_bm5_chuoi_bam.py` (16), `web/tests/bm4_tu_kiem.test.ts` (4); hai tệp SQL thêm vào job `rls` của `web.yml`.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
