@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — LT2 (web): xoá dữ liệu một học sinh theo yêu cầu (CHỜ TRUONG DUYỆT CHÍNH SÁCH)
+
+- Migration mới `web/neon/migrations/20261220140000_lt2_xoa_theo_yeu_cau.sql` (cần LT1 #109): admin trường, phụ huynh đã xác minh hoặc PA gửi yêu cầu (`yeu_cau_xoa_hoc_sinh`) → ẩn NGAY: cờ `membership.an_luc` + policy RESTRICTIVE (không ai đọc dòng đó trừ PA), mã HS / lớp / tên / dòng danh sách được cất vào `yeu_cau_xoa.sao_luu` (không cột nào ra API) rồi xoá khỏi chỗ cũ; chỉ hàm hệ thống đổi được cờ. Huỷ trong 30 ngày (`huy_yeu_cau_xoa`) khôi phục y như cũ. Đến hạn, `don_du_lieu_het_han(false)` (thêm loại `yeu_cau_xoa`) gọi `app.xoa_hoc_sinh_den_han`: tệp Blob vào hàng đợi `tep_cho_xoa`, kết quả xếp chép sang `ket_qua_an_danh` với định danh = sha256(muối riêng mỗi trường ‖ id), rồi xoá membership (kéo theo dữ liệu học tập), liên kết / mã phụ huynh, thông báo, đồng ý, hồ sơ nếu em không còn ở trường nào. Mỗi bước ghi `audit_log` không chứa mã HS / lớp (`audit_row_change` bỏ hai cột này khi đang xoá theo yêu cầu). `ds_yeu_cau_xoa`, `con_co_the_xoa` cho admin / phụ huynh; `lay_tep_cho_xoa`, `da_xoa_tep` chỉ vai máy chủ.
+- Web: trang `/a/[org]/xoa-du-lieu` (gõ lại mã HS để xác nhận, danh sách đang chờ, nút huỷ), lối vào ở trang chủ admin; mục "Xoá dữ liệu của con" ở `/parent`; cron `/api/cron/thong-bao` xoá tệp trên Vercel Blob TRƯỚC rồi mới gỡ khỏi hàng đợi (`web/src/lib/luu_giu/xoa_tep.ts`, `xoaBlobMedia` trong `web/src/lib/media/kho.ts`), chỉ khi `DON_DU_LIEU=1`. Lib `web/src/lib/luu_giu/yeu_cau_xoa.ts`; khối `xoaDuLieu` + mã lỗi mới trong `web/messages/*.json`.
+- Tests: `tests/test_lt2_xoa_theo_yeu_cau.py` (11, thêm vào job `rls`), `web/tests/lt2_xoa_theo_yeu_cau.test.ts` (6).
+
 ## 2026-12-20 — LT1 (web): dữ liệu tạm có thời hạn, tự dọn khi hết hạn
 
 - Học nguyên tắc công bố của các công ty lớn (mỗi loại dữ liệu có thời hạn giữ, hết hạn thì xoá). Bảng thời hạn và lý do: `docs/ke_hoach/LT_LUU_TRU_DU_LIEU.md`.

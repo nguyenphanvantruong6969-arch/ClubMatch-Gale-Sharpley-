@@ -1,5 +1,5 @@
 import "server-only";
-import { BlobNotFoundError, get, head } from "@vercel/blob";
+import { BlobNotFoundError, del, get, head } from "@vercel/blob";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import { sqlDichVu } from "@/lib/db/admin";
 
@@ -70,4 +70,11 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
       }
     },
   };
+}
+
+/** LT2: xoá hẳn các tệp (đường dẫn đầy đủ trên kho) của học sinh đã bị xoá dữ liệu. null nếu chưa cấu hình kho. */
+export function xoaBlobMedia(env: Record<string, string | undefined> = process.env): ((duong: string[]) => Promise<void>) | null {
+  const token = env.BLOB_READ_WRITE_TOKEN ?? "";
+  if (!/^vercel_blob_rw_[A-Za-z0-9_]+$/.test(token)) return null;
+  return (duong) => del(duong, { token });
 }
