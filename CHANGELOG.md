@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — LT1 (web): dữ liệu tạm có thời hạn, tự dọn khi hết hạn
+
+- Học nguyên tắc công bố của các công ty lớn (mỗi loại dữ liệu có thời hạn giữ, hết hạn thì xoá). Bảng thời hạn và lý do: `docs/ke_hoach/LT_LUU_TRU_DU_LIEU.md`.
+- SQL: `web/neon/migrations/20261220100000_lt1_luu_giu.sql`: `public.don_du_lieu_het_han(p_chi_dem default true)` (chỉ service_role; mặc định chỉ đếm; xoá dòng quá hạn của `lan_thu_that_bai`, `invite`, `parent_link_code`, `notification`, `email_quota`, `school_application` trong một giao dịch; từ chối khi chế độ chỉ đọc bật), bảng `lan_don_du_lieu` (chỉ thêm, chỉ quản trị nền tảng đọc, có chặn chỉ đọc A6).
+- Web: `web/src/lib/luu_giu/don.ts`; cron `web/src/app/api/cron/thong-bao/route.ts` chỉ gọi chế độ xoá khi `DON_DU_LIEU=1` (mặc định giữ hành vi cũ); lỗi dọn không chặn việc gửi nhắc.
+- Tests: `tests/test_lt1_luu_giu.py` (5, Postgres; thêm vào job `rls`), `web/tests/lt1_luu_giu.test.ts` (3).
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
