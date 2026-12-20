@@ -97,4 +97,4 @@ Giả định: các trường không mở cổng đúng cùng một phút; nếu
 
 ## 8. Câu hỏi chờ Truong (chặn MD2–MD4)
 
-Xem phần trả lời trong cuộc trò chuyện 2026-12-20; cập nhật tại đây khi có câu trả lời.
+Chưa có trả lời; bảng "Mặc định anh chọn" ở `docs/kien_truc_10x/05_LO_TRINH.md` đang áp dụng.
