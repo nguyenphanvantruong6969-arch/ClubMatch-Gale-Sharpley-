@@ -112,3 +112,50 @@ def test_chromium_giam_chuyen_dong_tat_transition(api, mo_trang):
     page.emulate_media(reduced_motion="reduce")
     ms = page.evaluate("""() => parseFloat(getComputedStyle(document.querySelector('.btn')).transitionDuration.split(',')[0]) * 1000""")
     assert ms <= 1, ms
+
+
+# ---- Lô 2: khoảng cách, thứ bậc nút, bảng, trạng thái rỗng ----
+def test_lo2_css_dung_token_khoang_cach_va_bang():
+    khoi = CSS[CSS.index("PX8 — LÔ 2"):]
+    assert "padding: var(--sp-lg)" in khoi                                   # khung: một lề
+    assert re.search(r"\.data-table th\s*\{[^}]*position:\s*sticky", khoi)    # tiêu đề bảng dính
+    assert "font-variant-numeric: tabular-nums" in khoi
+    assert re.search(r"\[aria-busy=\"true\"\][^{]*\{[^}]*cursor:\s*progress", khoi)
+    assert ":where(tbody tr:nth-child(even))" in khoi
+    assert ":where(.data-table th)" in khoi                         # kẻ sọc nhẹ, không thắng lớp trạng thái hàng
+
+
+KIEU_NUT = """() => { const mk = (c) => { const b = document.createElement('button'); b.className = 'btn ' + c; b.textContent = 'Aa';
+    b.style.cssText = 'position:fixed;left:10px;top:10px'; document.body.appendChild(b); const r = b.getBoundingClientRect().height; b.remove(); return r; };
+  return ['btn-primary', 'btn-secondary', 'btn-danger', 'btn-nho btn-secondary'].map(mk); }"""
+
+
+def test_chromium_nut_cung_chieu_cao(api, mo_trang):
+    page, _ = mo_trang()[:2]
+    h = page.evaluate(KIEU_NUT)
+    assert h[0] == h[1] == h[2] and h[0] >= 36 and h[3] < h[0], h   # .btn-nho vẫn gọn
+
+
+def test_chromium_khung_bang_va_rong(api, mo_trang):
+    page, _ = mo_trang()[:2]
+    page.set_viewport_size({"width": 1400, "height": 1000})
+    r = page.evaluate("""() => {
+      const p = document.createElement('div'); p.className = 'panel'; p.style.cssText = 'position:fixed;left:0;top:0;width:600px;z-index:99';
+      p.innerHTML = '<div class="empty-state">x</div><table class="data-table"><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr></tbody></table>';
+      document.body.appendChild(p);
+      const th = getComputedStyle(p.querySelector('th')), td2 = getComputedStyle(p.querySelectorAll('tbody tr')[1].children[0]),
+            td1 = getComputedStyle(p.querySelectorAll('tbody tr')[0].children[0]), es = getComputedStyle(p.querySelector('.empty-state'));
+      return {pad: getComputedStyle(p).paddingLeft, pos: th.position, bg: th.backgroundColor, zebra: getComputedStyle(p.querySelectorAll('tbody tr')[1]).backgroundColor !== getComputedStyle(p.querySelectorAll('tbody tr')[0]).backgroundColor,
+              tnum: td1.fontVariantNumeric, esPad: es.paddingTop}; }""")
+    r2 = page.evaluate("""() => { const t = document.createElement('table'); t.className = 'data-table gt2-bang-cuon'; t.style.cssText = 'position:fixed;left:0;top:0;z-index:99';
+      t.innerHTML = '<thead><tr><th>A</th></tr></thead>'; document.body.appendChild(t); const x = getComputedStyle(t.querySelector('th')).backgroundColor; return x; }""")
+    assert r2 != "rgb(255, 255, 255)", "nền riêng .gt2-bang-cuon th phải thắng"
+    assert r["pad"] == "24px" and r["pos"] == "sticky" and r["bg"] != "rgba(0, 0, 0, 0)" and r["zebra"] and "tabular-nums" in r["tnum"], r
+    assert r["esPad"] == "24px", r
+
+
+def test_chromium_nut_ban_con_tro_cho(api, mo_trang):
+    page, _ = mo_trang()[:2]
+    c = page.evaluate("""() => { const b = document.createElement('button'); b.className = 'btn btn-primary'; b.setAttribute('aria-busy', 'true');
+      b.style.cssText = 'position:fixed;left:10px;top:10px'; document.body.appendChild(b); return getComputedStyle(b).cursor; }""")
+    assert c == "progress"

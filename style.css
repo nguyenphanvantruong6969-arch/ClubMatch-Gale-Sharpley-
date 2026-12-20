@@ -4095,3 +4095,29 @@ html.tat-hieu-ung .ct1-vua-xong { animation: none; }
 .dk-cua.dk-cua-mo { border-color: var(--gold); border-width: 2px; background: var(--paper-raised); box-shadow: 0 6px 18px -8px rgba(201,138,31,0.45); }
 .dk-cua.dk-cua-mo .dk-cua-vao { color: var(--gold-text); font-weight: 700; }
 .dk-cac-the .btn-secondary { border-color: var(--gold); color: var(--gold-text); font-weight: 700; }
+
+/* ============================================================================================================
+   PX8 — LÔ 2: khoảng cách, thứ bậc nút, bảng, trạng thái rỗng. Chỉ dùng token sẵn có (màu KHÔNG đổi).
+   Đặt cuối tệp để thắng theo thứ tự (cùng độ đặc hiệu), không dùng !important.
+   ============================================================================================================ */
+
+/* Khung: MỘT lề (--sp-lg) và MỘT khoảng cách giữa các khung; đầu khung và cụm nút theo thang --sp-*. */
+.panel { padding: var(--sp-lg); margin-bottom: var(--sp-lg); }
+.panel-head { gap: var(--sp-md); margin-bottom: var(--sp-md); }
+.panel-actions { gap: var(--sp-sm); }
+
+/* Nút: cùng chiều cao tối thiểu cho mọi biến thể; đang bận thì con trỏ "chờ" và không bấm lại; tắt thì không nhấc lên khi rê. */
+.btn { min-height: 36px; line-height: 1.2; }
+.btn.btn-nho { min-height: 0; }
+.btn[aria-busy="true"], button[aria-busy="true"] { cursor: progress; }
+.btn:disabled:hover { transform: none; filter: none; }
+
+/* Bảng: tiêu đề dính khi bảng nằm trong khung cuộn dọc, số thẳng hàng (tabular-nums), kẻ sọc rất nhẹ. Sọc dùng :where()
+   (độ đặc hiệu thấp) và tô ở hàng, nên màu trạng thái / hover của hàng và ô vẫn thắng. */
+.data-table th { position: sticky; top: 0; z-index: 1; }
+:where(.data-table th) { background: var(--paper-raised); }   /* độ đặc hiệu 0: nền riêng của từng bảng (vd. .gt2-bang-cuon th) vẫn thắng */
+.data-table td, .data-table th.num { font-variant-numeric: tabular-nums; }
+.data-table :where(tbody tr:nth-child(even)) { background: var(--paper); }   /* nền ở HÀNG (không ở ô): hover/trạng thái của hàng và của ô đều đè lên được */
+
+/* Trạng thái rỗng: một kiểu (nét đứt, giữa, chữ phụ) với lề theo thang. */
+.empty-state { padding: var(--sp-lg) var(--sp-md); margin-top: var(--sp-sm); }

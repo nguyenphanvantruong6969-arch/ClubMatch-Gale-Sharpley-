@@ -33,3 +33,4 @@ Session D of the PX polish plan: PX8 kiosk UI polish. Later items in this sessio
 |---|---|---|---|
 | 2026-12-20 | Opus (planner) | protocol, registry, branches | |
 | 2026-12-20 | Sonnet (coder D) | PX8 CSS tokens/focus/transitions + tests | PR opened after this row |
+| 2026-12-20 | Sonnet (coder D) | Lô 2 (planner yêu cầu): khung/nút/bảng/rỗng + ảnh trước/sau + checker (3 MEDIUM đã sửa); 1299 test giao diện đạt | cùng PR #122 |
