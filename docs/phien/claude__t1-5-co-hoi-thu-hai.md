@@ -28,6 +28,28 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 - No tenure/daily-DA variant (would touch invariant rule 2) — rejected by Truong's default.
 - Kiosk `fa_vong_2` stays STB-only and untouched (control mode).
 - Build on BS2 (`20261215110000_bs2_vong_2.sql`), no parallel tables/engine/pages.
+- Checker: `create_session` is not available to the writer session, so (Truong's fallback) the writer does the checker pass itself
+  at the end of each lot, using 08 §1–2 as the checklist, and writes findings in `claude__t1-5-co-hoi-thu-hai__checker.md`.
+
+### L0 findings (read-only, 2026-12-20)
+- a. Selective rule, main round: the web engine (`web/api/phan_bo/chay.py:29`, `LUAT_BAT = ("fa_daa", "wharton")`) runs FA-DAA, which
+  removes a TUYEN_CHON club from a student's list when the student has no score (NOT_ATTEMPTED) or is below `diem_san` (BELOW_PASS)
+  before DA (`fa_daa.py:371-385`). `rbda_priority_pipeline.py:189` (tier 2 = STB only) applies only when `fa_daa` is off (kiosk control
+  modes). So the web main round admits NO untested / below-floor student to a Selective club. T1-5 runs the same engine path, so the rule
+  is identical. Nothing for Truong here.
+- b. `app.vong2_chi_tieu` (`bs2_vong_2.sql:118-131`) = capacity − holders − open C6 offers. It ignores the B6 hold (`moi_cho_trong`
+  stops when the first eligible waitlister is `vuong`, `sua_f1_xep_cho_ngoi.sql:328`, leaving that seat empty on purpose) and does not
+  close a club that has C6-eligible waitlisters, so round 2 can hand the held seat to someone else (08 #3). Shown by
+  `test_t15_doi_clb.py::test_l0_chua_co_cho_dem_cho_dang_giu_cho_w1` (documents today's `chua_co_cho` numbers, unchanged by rule 1).
+  Same bug exists for BS2 `chua_co_cho` → "Needs Truong".
+- c. Null-rank hole (08 #6): C6 eligibility is `coalesce(h.rank, 1000000) > line rank` (`sua_f1…sql:324`). T1-5 closes it by excluding
+  every `co_hoi_2` mover of the term from C6 candidates (one shared predicate used by `moi_cho_trong` and by the `doi_clb` closing rule).
+- d. `round2_window` has PK `term_id` (one row per term). A `doi_clb` window after a published `chua_co_cho` one needs a second row:
+  PK becomes `(term_id, pham_vi)`, a partial unique index keeps one OPEN (`mo`) window per term, and every BS2 function that read the
+  window or `round2_preference` by term alone gets a `pham_vi = 'chua_co_cho'` filter (same outputs).
+- e. The web export (`dungBanMau`) passes neither `min_members` nor reserve groups to the engine: no FA-5 club closing and no soft
+  reserves in the web main round. `doi_clb` reuses the same path, so "reserves as main round" = none; the `min_members` guard is ours (L3).
+- f. Publication timestamp = `app.khao_sat_cua_so(term).cong_bo` (first PUBLISHED in `audit_log`); it reads only `audit_log`.
 
 ## Next steps (ordered)
 1. Plan step 1.
@@ -45,5 +67,5 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 ## Sessions
 | Role | Session id | Started |
 |---|---|---|
-| Writer | | |
-| Checker | | |
+| Writer | session_01YVAyu3CN1kmxUV7J7GMW2G | 2026-12-20 16:07 UTC |
+| Checker | none: create_session not available; writer runs the checker pass (Truong's fallback) | |
