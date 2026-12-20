@@ -17,6 +17,7 @@ import { docDiemDanhCuaToi } from "@/lib/phan_bo/diem_danh";
 import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
 import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
 import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
+import { docKetQuaVong2CuaToi, docVong2CuaToi } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 
@@ -72,12 +73,17 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const [traLoi, kn, cho, dd] = await Promise.all([
+  const [traLoi, kn, cho, dd, v2, kq2] = await Promise.all([
     moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
     docKhieuNaiCuaToi(p.rest, d.hocKy.id),
     docChoCuaToi(p.rest, d.hocKy.id),
     docDiemDanhCuaToi(p.rest, d.hocKy.id),
+    docVong2CuaToi(p.rest, d.hocKy.id),
+    docKetQuaVong2CuaToi(p.rest, d.hocKy.id),
   ]);
+  const ketQua2 = kq2.ok ? kq2.data ?? [] : [];
+  const b2 = await getTranslations({ locale, namespace: "bs2" });
+  const coVong2 = v2.ok && !!v2.data && v2.data.dang_mo && v2.data.ngay.length > 0;
   const doi = cho.ok && cho.data ? cho.data.doi : [];
   const hienTai = choHienTai(d.dong, doi);
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
@@ -90,6 +96,12 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t("lede")}</p>
       </div>
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      {coVong2 && (
+        <div>
+          <ThongBao loai="info" tieuDe={b2("tieuDe")} />
+          <p><a className="btn btn-primary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("nop")}</a></p>
+        </div>
+      )}
       {d.ngay.map((n) => {
         const x = d.dong.find((y) => y.day_id === n.id);
         if (!x) return null;
@@ -111,6 +123,15 @@ export default async function Page({ params, searchParams }: {
               )}
               <p>{chinh ? cauLyDo(tt, chinh, ten(chinh.club_id)) : x.club_id ? "" : t("chuaCoChoGiaiThich")}</p>
             </div>
+            {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
+              <div key={k.day_id} className="notice-item">
+                <p className="notice-text">
+                  <span className="chip chip-ok">{b2("ketQua.nhan")}</span>{" "}
+                  {k.club_id ? <strong>{ten(k.club_id)}</strong> : <strong>{b2("ketQua.chuaCoCho")}</strong>}
+                </p>
+                <p>{k.club_id ? k.reason || b2("ketQua.daXep", { nv: k.rank ?? 0 }) : b2("ketQua.chuaCoChoGiaiThich")}</p>
+              </div>
+            ))}
             {doi.some((c) => c.day_id === n.id) && (
               <ThongBao loai="info" tieuDe={hienTai.get(n.id) ? t("cho.hienTai", { clb: ten(hienTai.get(n.id) ?? null) }) : t("cho.hienTaiKhong")} />
             )}
