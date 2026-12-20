@@ -1783,7 +1783,8 @@
       "truong_dang_ky_moi": "A new school has sent an application.",
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
       "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
-      "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn."
+      "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn.",
+      "dang_nhap_thiet_bi_moi": "Your account was just signed in with your code from a new device. If this was not you, tell your school admin right away so they can issue a new code."
     },
     "xemKetQua": "See results",
     "xemKhieuNai": "See reports",
