@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — PX8 (kiosk): token dùng chung với web, một kiểu vòng focus, chuyển động theo nhịp chung
+
+- `style.css` (chỉ CSS; không đổi `index.html`, `js/`, `i18n.js`, kết quả xếp): thêm token `--sp-xs…lg`, `--dur-fast/base/slow` (120/160/240 ms), `--focus-w`, `--focus-off` cùng thang với DESIGN.md của web. **Bảng màu giữ nguyên từng mã** (có test khoá).
+- 24 `border-radius: 10px/6px` chữ trần → `var(--radius-md)` / `var(--radius-sm)` (cùng giá trị, nên không đổi hình); mọi `transition` dùng `--dur-*` và `--ease-out` (trước: 120/150/160/200/220/240 ms và `ease` lẫn lộn).
+- Sửa lỗi tiếp cận: `.hs-card:focus-visible` chỉ có bóng `--gold-soft` (~1,3:1 trên giấy) → vòng `--focus-ring`; `.kpi-o`, `.ux1a-the` dùng màu dữ liệu (`--chart-general`) làm vòng focus → `--focus-ring`. Phương án giảm chuyển động đã có (`prefers-reduced-motion`, `html.tat-hieu-ung`) được khoá bằng test.
+- Tests: `tests/test_giao_dien_px8.py` (14: màu gốc, token, bo góc, vòng focus, transition, reduced-motion, không `blob:`/URL ngoài; 5 phép đo Chromium). Liên quan đã chạy: `test_giao_dien_ux2_nut/chuyen_canh/tro_nang/t3_l3/phong_chu/dk2_ban_mau`, `test_browser_host`, `test_bat_bien_may` (119 đạt); `kiem_nhanh.py` 7/7 (60 ca trùng khít).
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
