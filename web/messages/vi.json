@@ -1762,7 +1762,12 @@
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
-      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút.",
+      "co_hoi_2_mo": "Trường mở \"Cơ hội thứ hai\" ({hocKy}): nếu muốn, bạn có thể xin đổi sang CLB còn chỗ.",
+      "co_hoi_2_ket_qua": "Kết quả \"Cơ hội thứ hai\" đã có ({hocKy}). Xem bạn được đổi CLB hay giữ CLB cũ.",
+      "co_hoi_2_roi_clb": "Có học sinh rời CLB của bạn qua \"Cơ hội thứ hai\" ({hocKy}). Danh sách lớp đã cập nhật.",
+      "co_hoi_2_vao_clb": "Có học sinh mới vào CLB của bạn qua \"Cơ hội thứ hai\" ({hocKy}). Danh sách lớp đã cập nhật.",
+      "co_hoi_2_con": "Con bạn đã đổi sang CLB mới qua \"Cơ hội thứ hai\" ({hocKy})."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn CLB vòng 2",
@@ -1903,7 +1908,8 @@
         "tu_choi": "Đã từ chối",
         "het_han": "Đã hết hạn",
         "huy": "Đã huỷ"
-      }
+      },
+      "daDoiCoHoi2": "Em đã đổi sang {clb} qua Cơ hội thứ hai ({buoi})"
     },
     "diemDanh": {
       "tieuDe": "Điểm danh của em",
@@ -2195,7 +2201,13 @@
       "daMoVong2": "Đã mở vòng 2.",
       "daDongVong2": "Đã đóng cửa nhận danh sách vòng 2.",
       "daXepVong2": "Đã xếp thử vòng 2.",
-      "daCongBoVong2": "Đã công bố vòng 2."
+      "daCongBoVong2": "Đã công bố vòng 2.",
+      "daGuiDoiClb": "Đã lưu danh sách xin đổi CLB. Bạn sửa được cho tới khi cửa đóng.",
+      "daRutDoiClb": "Đã rút danh sách xin đổi CLB. Bạn giữ CLB hiện tại.",
+      "daMoDoiClb": "Đã mở \"Cơ hội thứ hai\".",
+      "daDongDoiClb": "Đã đóng cửa nhận danh sách đổi CLB.",
+      "daXepDoiClb": "Đã xếp thử \"Cơ hội thứ hai\".",
+      "daCongBoDoiClb": "Đã công bố \"Cơ hội thứ hai\". Học sinh, giáo viên và phụ huynh đã được báo."
     },
     "loi": {
       "vong_2_chua_mo": "Trường chưa mở vòng 2.",
@@ -2206,7 +2218,12 @@
       "vong_2_khong_con_cho": "Không còn CLB nào còn chỗ.",
       "vong_2_clb_khong_hop_le": "Có CLB không hợp lệ hoặc đã hết chỗ. Hãy tải lại trang và chọn lại.",
       "sai_giai_doan_vong_2": "Vòng 2 chỉ chạy sau khi công bố kết quả vòng 1.",
-      "chua_chon_lan_xep": "Chưa có lần xếp vòng 1 được chọn."
+      "chua_chon_lan_xep": "Chưa có lần xếp vòng 1 được chọn.",
+      "vong_2_ngoai_cua_so": "\"Cơ hội thứ hai\" chỉ mở được từ ngày 14 đến trước ngày 18 sau khi công bố kết quả, và phải công bố xong trước khi khảo sát tuần 3 mở (ngày 21).",
+      "vong_2_pham_vi_khac_dang_mo": "Đang có một vòng 2 khác mở nhận danh sách. Hãy đóng vòng đó trước.",
+      "vong_2_vuot_tran_roi": "Kết quả làm một CLB mất quá số học sinh cho phép hoặc dưới số thành viên tối thiểu. Hãy xếp lại.",
+      "vong_2_vuot_cho": "Kết quả xếp nhiều học sinh hơn số chỗ còn lại của một CLB. Hãy xếp lại.",
+      "vong_2_stb_lech": "Số bốc thăm của lần xếp không khớp với vòng 1. Hãy xếp lại."
     },
     "admin": {
       "tieuDe": "Vòng 2 cho học sinh chưa có CLB",
@@ -2244,13 +2261,66 @@
       "nguyenVong": "nguyện vọng {so}",
       "chuaCoCho": "Chưa có chỗ",
       "congBo": "Công bố vòng 2",
-      "congBoGhiChu": "Sau khi công bố không đổi được nữa. Em được xếp sẽ nhận thông báo."
+      "congBoGhiChu": "Sau khi công bố không đổi được nữa. Em được xếp sẽ nhận thông báo.",
+      "phamVi": "Chọn loại vòng 2",
+      "pvChuaCoCho": "Học sinh chưa có CLB",
+      "pvDoiClb": "Cơ hội thứ hai (đổi CLB)",
+      "doiClb": {
+        "tieuDe": "Cơ hội thứ hai: đổi CLB trên chỗ dư",
+        "moTa": "Học sinh đang có CLB xin đổi sang CLB còn chỗ. Chỉ chia phần chỗ dư: không ai đang giữ chỗ bị đẩy ra. CLB còn người trong danh sách chờ thì chưa mở (danh sách chờ đi trước). Ưu tiên là khoá sẵn có của vòng 1.",
+        "moTrang": "Cơ hội thứ hai (đổi CLB)",
+        "chiTheoDoi": "Chỉ chạy ở giai đoạn theo dõi (MONITORING), từ ngày 14 đến trước ngày 18 sau công bố.",
+        "moc": "Cửa sổ: mở từ {mo}, đóng trước {dong}. Công bố xong trước {ks} (khảo sát tuần 3 mở).",
+        "chuaCongBo": "Học kỳ chưa công bố kết quả, chưa có mốc.",
+        "thamSo": "Cho em bị nhả do vắng xin: {vang}. Trần số em rời mỗi CLB: {tran}.",
+        "co": "có",
+        "khong": "không",
+        "khongTran": "không giới hạn",
+        "demHocSinh": "{n} học sinh có thể xin đổi, {nop} em đã nộp danh sách.",
+        "choDu": "Chỗ dư từng CLB",
+        "cotChoDu": "Chỗ dư",
+        "cotToiThieu": "Tối thiểu",
+        "khongGioiHan": "Không giới hạn",
+        "dongVinhCho": "0 (còn người chờ)",
+        "hanTuChon": "Hạn nộp (giờ Việt Nam, tuỳ chọn; muộn nhất là mốc đóng)",
+        "choVang": "Cho học sinh bị nhả chỗ do vắng được xin",
+        "tranRoi": "Trần số học sinh rời mỗi CLB",
+        "tranGhiChu": "Để trống nếu không giới hạn. CLB cũ cũng không được xuống dưới số thành viên tối thiểu.",
+        "mo": "Mở Cơ hội thứ hai",
+        "lanMoi": "Lần xếp mới nhất ({luc}): {xin} lượt xin, {doi} học sinh được đổi.",
+        "nhanOnDinh": "Ổn định trên phần chỗ dư, với điều kiện không ai đang giữ chỗ bị đẩy ra.",
+        "daChan": "{n} học sinh được xếp nhưng bị chặn bởi trần rời CLB hoặc số thành viên tối thiểu; các em ở lại CLB cũ. Với các chỗ này, kết quả không còn bảo đảm ổn định.",
+        "khongAiDoi": "Lần xếp này không có học sinh nào được đổi.",
+        "cotClbMoi": "CLB mới",
+        "congBo": "Công bố Cơ hội thứ hai",
+        "congBoGhiChu": "Sau khi công bố, học sinh được xếp chuyển CLB ngay, rời mọi danh sách chờ; giáo viên cũ, mới và phụ huynh được báo."
+      }
     },
     "ketQua": {
       "nhan": "Vòng 2",
       "chuaCoCho": "Chưa có chỗ ở vòng 2",
       "chuaCoChoGiaiThich": "Các CLB bạn chọn ở vòng 2 đã hết chỗ.",
       "daXep": "Bạn được xếp vào CLB này ở vòng 2 (nguyện vọng {nv})."
+    },
+    "doiClb": {
+      "tieuDe": "Cơ hội thứ hai: đổi CLB",
+      "lede": "Nếu muốn đổi CLB, hãy chọn các CLB còn chỗ theo thứ tự bạn muốn. Không ai đang có chỗ bị đẩy ra; nếu không có chỗ phù hợp, bạn giữ CLB hiện tại.",
+      "luat": "Danh sách chờ được trước, sau đó theo ưu tiên sẵn có của CLB.",
+      "dangHoc": "CLB bạn đang học: {clb}.",
+      "daNha": "Bạn hiện chưa có CLB ở buổi này (chỗ đã được trả do vắng).",
+      "khongMo": "Buổi này hiện không có CLB nào nhận thêm học sinh.",
+      "nop": "Lưu danh sách xin đổi",
+      "rangBuoc": "Nộp là cam kết: khi kết quả công bố, nếu được xếp, bạn chuyển sang CLB mới ngay và không quay lại CLB cũ. Muốn rút, để trống mọi ô rồi lưu.",
+      "daCongBo": "Kết quả \"Cơ hội thứ hai\" đã công bố.",
+      "daDoi": "Bạn đã được chuyển sang {clb}.",
+      "clbMoi": "CLB mới",
+      "oLai": "Không có chỗ phù hợp trong danh sách của bạn. Bạn giữ CLB hiện tại.",
+      "daDong": "Cửa nhận danh sách đổi CLB đã đóng.",
+      "daDoiTrongKy": "Bạn đã dùng \"Cơ hội thứ hai\" trong học kỳ này.",
+      "khongThuocDien": "Hiện bạn không cần làm gì ở \"Cơ hội thứ hai\".",
+      "luuY": "Thứ tự ưu tiên dùng cùng số bốc thăm, điểm và huy chương như vòng 1. Câu trả lời khảo sát không ảnh hưởng. Mỗi học kỳ đổi được một lần.",
+      "dangMo": "\"Cơ hội thứ hai\" đang mở: bạn có thể xin đổi sang CLB còn chỗ.",
+      "xem": "Xem Cơ hội thứ hai"
     }
   },
   "bs1": {

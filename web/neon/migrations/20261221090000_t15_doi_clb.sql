@@ -1177,11 +1177,12 @@ declare
 begin
   if v_uid is null then return app.loi_c6('khong_dang_nhap'); end if;
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', (
-    select coalesce(jsonb_agg(jsonb_build_object('day_id', k.day_id, 'club_id', k.club_id, 'rank', k.rank, 'reason', k.reason)
-                              order by k.day_id), '[]'::jsonb)
+    select coalesce(jsonb_agg(jsonb_build_object('day_id', k.day_id, 'club_id', k.club_id, 'club_name', c.name, 'rank', k.rank,
+                                                  'reason', k.reason) order by k.day_id), '[]'::jsonb)
       from public.round2_window w
       join public.allocation_result k on k.run_id = w.run_id
       join public.membership m on m.id = k.membership_id and m.user_id = v_uid and m.role = 'student'
+      left join public.club c on c.id = k.club_id
      where w.term_id = p_term and w.pham_vi = 'doi_clb' and w.trang_thai = 'cong_bo'
        and exists (select 1 from public.round2_preference p where p.pham_vi = 'doi_clb' and p.membership_id = k.membership_id
                                                              and p.day_id = k.day_id)));

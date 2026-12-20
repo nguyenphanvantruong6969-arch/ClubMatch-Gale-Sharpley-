@@ -517,7 +517,8 @@ def test_cong_bo_ghi_cua_va_ket_qua_hoc_sinh(pg):  # noqa: F811
     assert kq[0]["ok"] and kq[0]["data"]["da_xep"] == 1 and kq[1] == "cong_bo", kq
     out = chay(pg, "q1", pre + ar("a1", CONG_BO[7:-7]), "select public.vong2_ket_qua_cua_toi('%s', 'doi_clb')::text;" % TD,
                "select public.vong2_cua_toi('%s', 'doi_clb')::text;" % TD)
-    assert out[0]["data"][0]["club_id"] == G["CE"] and out[1]["data"]["da_doi"] is True and out[1]["data"]["ngay"] == []
+    assert out[0]["data"][0]["club_id"] == G["CE"] and out[0]["data"][0]["club_name"] == "CE"
+    assert out[1]["data"]["da_doi"] is True and out[1]["data"]["ngay"] == []
     assert chay(pg, "q2", pre + ar("a1", CONG_BO[7:-7]), "select public.vong2_ket_qua_cua_toi('%s', 'doi_clb')::text;" % TD)[0]["data"] == []
 
 

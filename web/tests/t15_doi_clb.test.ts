@@ -4,7 +4,7 @@ import { ghepDauVaoXuat } from "../src/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "../src/lib/hoc_ky/xuat_so_nhap";
 import type { DongGhi } from "../src/lib/phan_bo/ket_qua";
 import { chanDoiClb, dungNguonVong2, type DauVaoDoiClb } from "../src/lib/phan_bo/vong2_dau_vao";
-import { GIAI_DOAN_DOI_CLB, laPhamVi } from "../src/lib/phan_bo/vong2";
+import { GIAI_DOAN_DOI_CLB, gomDanhSach, laPhamVi, TOI_DA_DOI_CLB, tranTuForm } from "../src/lib/phan_bo/vong2";
 
 /** T1-5 "Cơ hội thứ hai" (doi_clb): bước chặn sau động cơ và đầu vào động cơ. Dữ liệu MÔ PHỎNG. */
 const dong = (ms: string, club: string | null, lottery: number, o: Partial<DongGhi> = {}): DongGhi =>
@@ -89,5 +89,24 @@ describe("T1-5 đầu vào động cơ doi_clb", () => {
   it("phạm vi và giai đoạn", () => {
     expect(laPhamVi("doi_clb") && laPhamVi("chua_co_cho") && !laPhamVi("x")).toBe(true);
     expect(GIAI_DOAN_DOI_CLB).toEqual(["MONITORING"]);
+  });
+});
+
+describe("T1-5 biểu mẫu", () => {
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const id = (n: number) => `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`;
+  it("danh sách doi_clb không giới hạn 5 (tới trần 100 của SQL)", () => {
+    const ds = Array.from({ length: 12 }, (_, i) => id(i + 1));
+    expect(gomDanhSach(ds, UUID)).toBeNull();
+    expect(gomDanhSach(ds, UUID, TOI_DA_DOI_CLB)).toEqual(ds);
+    expect(gomDanhSach(Array.from({ length: TOI_DA_DOI_CLB + 1 }, (_, i) => id(i + 1)), UUID, TOI_DA_DOI_CLB)).toBeNull();
+  });
+  it("trần rời CLB: trống = không trần; số nguyên dương; còn lại là sai", () => {
+    expect(tranTuForm("")).toBeNull();
+    expect(tranTuForm(" 3 ")).toBe(3);
+    expect(tranTuForm("0")).toBe("sai");
+    expect(tranTuForm("-1")).toBe("sai");
+    expect(tranTuForm("2.5")).toBe("sai");
+    expect(tranTuForm("abc")).toBe("sai");
   });
 });

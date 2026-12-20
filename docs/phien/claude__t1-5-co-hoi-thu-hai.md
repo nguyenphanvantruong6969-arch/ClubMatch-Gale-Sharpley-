@@ -13,16 +13,17 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 - [x] L2 scope, window, eligibility, ly_do, guards (migration)
 - [x] L3 engine reuse + guards + label
 - [x] L4 publish transaction, waitlist cleanup, no later offers
-- [ ] L5 web UI (vong-2 page, admin)
+- [x] L5 web UI (vong-2 page, admin)
 - [ ] L6 checks, CHANGELOG, TIEN_DO, PR, subscribe
 
 ## Current state (overwrite each handoff)
-- Done: L0–L4. L4: `cong_bo_vong_2` dispatches `doi_clb` runs to `app.cong_bo_doi_clb` (one transaction; locks term -> mover memberships
-  -> clubs by id; fingerprint and residual re-check; `co_hoi_2` rows; open offers of movers cancelled; `moi_cho_trong` on vacated clubs;
-  notifications student / old teacher / new teacher / parent; must finish before BS1 opens at +21 days); `vong2_ket_qua_cua_toi(term, pham_vi)`.
-- In progress: L5 (web UI).
-- Tests: `test_t15_doi_clb.py` 83, `test_t15_dong_thoi.py` 2 (two real connections), related BS2/C6/F1/D6/BS1/C2/D5: 381 passed.
-- Open problems: —
+- Done: L0–L5. L5: student `/s/[org]/vong-2` shows a "Cơ hội thứ hai" section (current club, open clubs without counts, rule
+  sentence, uncapped ordered list, binding note, withdraw = empty list, own result after publish); result page banner; admin vòng 2 page
+  scope selector (`?pv=doi_clb`, `AdminDoiClb`): dates, residual table, open with `cho_vang` + outflow cap (default 3), close, run,
+  preview with the stability label or the guard warning, publish; phan-bo link; 5 notification kinds; vi + en messages.
+- In progress: L6 (close-out).
+- Tests: SQL 85 (t15_doi_clb + t15_dong_thoi), engine 403, vitest 12 (t15) / 765 all; lint, typecheck, next build OK.
+- Open problems: Playwright "user in the chair" not possible here (no Neon Auth / DB behind `next start`); listed in the checker file.
 
 ## Decisions and gotchas (keep short)
 - No survey gate; never read `khao_sat_tuan3`.
@@ -69,6 +70,7 @@ Run as a Duet: `docs/phien/T1-5_PROMPT_1_WRITER.md` + `docs/phien/T1-5_PROMPT_2_
 | 2026-12-20 | writer | L2 scope, window, eligibility, student lists | test ids q1..q6 (h1 is taken by B1 tests) |
 | 2026-12-20 | writer | L3 engine path, guards, SQL re-checks | guard = after engine, by STB; label in L5 |
 | 2026-12-20 | writer | L4 publish, offers cancelled, movers out of C6, concurrency | publish also refused once BS1 survey opens (+21 d) |
+| 2026-12-20 | writer | L5 student + admin UI, notifications, messages | no Playwright run (no auth backend locally) |
 
 ## Sessions
 | Role | Session id | Started |

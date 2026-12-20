@@ -72,17 +72,20 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const [traLoi, kn, cho, dd, v2, kq2] = await Promise.all([
+  const [traLoi, kn, cho, dd, v2, kq2, vdc] = await Promise.all([
     moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
     docKhieuNaiCuaToi(p.rest, d.hocKy.id),
     docChoCuaToi(p.rest, d.hocKy.id),
     docDiemDanhCuaToi(p.rest, d.hocKy.id),
     docVong2CuaToi(p.rest, d.hocKy.id),
     docKetQuaVong2CuaToi(p.rest, d.hocKy.id),
+    docVong2CuaToi(p.rest, d.hocKy.id, "doi_clb"),
   ]);
   const ketQua2 = kq2.ok ? kq2.data ?? [] : [];
   const b2 = await getTranslations({ locale, namespace: "bs2" });
   const coVong2 = v2.ok && !!v2.data && v2.data.dang_mo && v2.data.ngay.length > 0;
+  // T1-5: "Cơ hội thứ hai" đang mở và em thuộc diện (đang có chỗ, chưa đổi trong học kỳ).
+  const coDoiClb = vdc.ok && !!vdc.data && vdc.data.dang_mo && vdc.data.ngay.length > 0;
   const doi = cho.ok && cho.data ? cho.data.doi : [];
   const hienTai = choHienTai(d.dong, doi);
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
@@ -99,6 +102,12 @@ export default async function Page({ params, searchParams }: {
         <div>
           <ThongBao loai="info" tieuDe={b2("tieuDe")} />
           <p><a className="btn btn-primary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("nop")}</a></p>
+        </div>
+      )}
+      {coDoiClb && (
+        <div>
+          <ThongBao loai="info" tieuDe={b2("doiClb.dangMo")} />
+          <p><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a></p>
         </div>
       )}
       {d.ngay.map((n) => {
