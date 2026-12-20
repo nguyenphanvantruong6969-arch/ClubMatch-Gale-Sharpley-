@@ -6,6 +6,12 @@
 - Web: `GET /api/hoc-ky/[term]/nghien-cuu` (tải JSON bằng token của người gọi, tên tệp không lộ tên trường), nút "Tải bản xuất nghiên cứu" trên trang học kỳ của admin từ giai đoạn ALLOCATED; `web/src/lib/luu_giu/nghien_cuu.ts`; khoá `hocKy.chiTiet.nghienCuu*` (vi/en).
 - `du_lieu_test/nghien_cuu/doc_ban_xuat.py`: đọc tệp JSON, từ chối tệp có cột lạ hoặc định danh không phải mã băm, ghi `nguyen_vong.csv`, `ket_qua.csv`, `clb.csv`, `tong_hop.json` cho phần phân tích của báo cáo (chỉ thư viện chuẩn).
 - Tests: `tests/test_lt3_xuat_nghien_cuu.py` (9, thêm vào job `rls`), `tests/test_lt3_doc_ban_xuat.py` (2), `web/tests/lt3_nghien_cuu.test.ts` (2).
+## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
+
+- Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
+- Chỗ vòng 1 cố định; vòng 2 chỉ lấy chỗ trống (sức chứa - đang giữ - lời mời C6 mở). Cùng hạt giống khoá, cùng tập học sinh nên cùng bộ số bốc thăm (SQL từ chối nếu lệch), cùng điểm và huy chương; độ ưu tiên không dùng kết quả vòng 1 hay hạng nguyện vọng.
+- Web: `web/src/lib/phan_bo/{vong2,vong2_dau_vao,chay_vong2}.ts`, trang học sinh `/s/[org]/vong-2`, trang admin `/a/[org]/hoc-ky/[term]/vong-2`, kết quả vòng 2 ở trang kết quả, thông báo `vong_2_mo` / `vong_2_ket_qua`; trang so sánh lần xếp và công bằng chỉ đọc `vong = 1`. Thông điệp ở khoá `bs2`.
+- Tests: `tests/test_bs2_vong_2.py` (32), `tests/test_bs2_hoc_sinh.py` (25), `tests/test_bs2_xep.py` (29), `tests/test_bs2_dong_co.py` (4, động cơ kiosk: STB trùng, chỉ chỗ còn lại, ưu tiên không phụ thuộc vòng 1), `web/tests/vong2.test.ts`, `web/tests/vong2_dau_vao.test.ts`.
 
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
