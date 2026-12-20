@@ -15,8 +15,9 @@ export function chuanHoaLyDoMoKhoa(s: string): string | null {
 
 export const conHieuLuc = (k: MoKhoa, bayGio: number = Date.now()) => k.dong_luc === null && new Date(k.het_luc).getTime() > bayGio;
 
-export const docMoKhoa = (rest: Rest) =>
-  rest.select<MoKhoa>("mo_khoa_khan", "select=id,org_id,ly_do,mo_luc,het_luc,dong_luc&order=mo_luc.desc&limit=20");
+/** Các lần mở của CHÍNH PA này (PA khác không đóng được khoá của nhau). */
+export const docMoKhoa = (rest: Rest, uid: string) =>
+  rest.select<MoKhoa>("mo_khoa_khan", `pa_user_id=eq.${uid}&select=id,org_id,ly_do,mo_luc,het_luc,dong_luc&order=mo_luc.desc&limit=20`);
 export const docTruong = (rest: Rest) => rest.select<TruongNgan>("organization", "select=id,name,slug&order=name&limit=500");
 export const moKhoa = (rest: Rest, org: string, lyDo: string) => rest.rpc<{ id: string; het_luc: string }>("mo_khoa_khan", { p_org: org, p_ly_do: lyDo });
 export const dongMoKhoa = (rest: Rest, id: string) => rest.rpc<{ id: string }>("dong_mo_khoa", { p_id: id });

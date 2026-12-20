@@ -84,3 +84,22 @@ def test_K3_nhat_ky_va_minh_bach(pg):  # noqa: F811
     assert rc == 0 and out.strip().splitlines()[-1] == "1", err
     rc, out, err = _as(pg, "a2", DONG + _mo(ORG1), "select count(*) from public.mo_khoa_khan;")
     assert rc == 0 and out.strip().splitlines()[-1] == "0", err
+
+
+def test_K1_pa_khong_tu_cap_vai_lien_ket_ma_moi(pg):  # noqa: F811
+    for sql in ("insert into public.membership (org_id, user_id, role, status) values ('%s', '%s', 'school_admin', 'active');" % (ORG1, U["z1"]),
+                "insert into public.guardian_link (parent_user_id, student_user_id, org_id, verified_at) values ('%s', '%s', '%s', now());"
+                % (U["z1"], U["s1"], ORG1),
+                "insert into public.invite (org_id, role, code, created_by) values ('%s', 'club_staff', 'ZZZZZZZZZZ', '%s');" % (ORG1, U["z1"])):
+        rc, _, err = _as(pg, "z1", DONG, sql)
+        assert rc != 0 and "row-level security" in err, sql[:40]
+    # Có mở khoá thì được (can thiệp có lý do, có nhật ký).
+    rc, _, err = _as(pg, "z1", DONG + _mo(ORG1),
+                     "insert into public.invite (org_id, role, code, created_by) values ('%s', 'club_staff', 'ZZZZZZZZZZ', '%s');" % (ORG1, U["z1"]))
+    assert rc == 0, err
+
+
+def test_K2_khong_noi_dai_khi_dang_mo(pg):  # noqa: F811
+    rc, out, err = _as(pg, "z1", DONG + _mo(ORG1), "select public.mo_khoa_khan('%s', 'Mo them lan nua cho chac')::text;" % ORG1)
+    assert rc == 0, err
+    assert json.loads(out.strip().splitlines()[-1])["errors"][0]["code"] == "dang_mo_khoa"

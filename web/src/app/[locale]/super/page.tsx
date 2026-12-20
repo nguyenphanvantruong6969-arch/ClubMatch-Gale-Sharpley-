@@ -30,7 +30,7 @@ export default async function Page({ params, searchParams }: {
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const p = await layPhien();
   const [cheDo, don] = "loi" in p ? [null, null] : await Promise.all([docCheDo(p.rest), docDonChoPa(p.rest, "cho")]);
-  const [moKhoa, truong] = "loi" in p ? [null, null] : await Promise.all([docMoKhoa(p.rest), docTruong(p.rest)]);
+  const [moKhoa, truong] = "loi" in p ? [null, null] : await Promise.all([docMoKhoa(p.rest, p.uid), docTruong(p.rest)]);
   const tk = await getTranslations({ locale, namespace: "moKhoa" });
   const dsTruong = truong?.ok ? truong.data ?? [] : [];
   const tenTruong = (id: string) => dsTruong.find((x) => x.id === id)?.name ?? id.slice(0, 8);

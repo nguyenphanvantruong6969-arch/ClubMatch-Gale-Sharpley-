@@ -1,6 +1,7 @@
 -- LT4: quản trị nền tảng (PA) mặc định KHÔNG đọc dữ liệu học sinh của trường nào.
 -- Muốn xem / can thiệp một trường thì PA "mở khoá khẩn" cho ĐÚNG trường đó, ghi lý do (10-500 ký tự); khoá tự đóng sau
 -- 1 giờ (hoặc PA tự đóng sớm). Mỗi lần mở / đóng ghi audit_log; admin của trường đó thấy được mọi lần mở (minh bạch).
+-- Lưu ý: chế độ chỉ đọc (A6) chặn cả việc mở khoá (mọi ghi bị chặn); tắt chế độ chỉ đọc trước nếu cần can thiệp.
 -- Áp vào: policy SELECT của profile, membership, guardian_link, consent, roster_entry, homeroom_class, allocation_run,
 -- term_lottery, audit_log (dòng của trường); hàm term_admin / term_readable / club_has_role (mọi bảng học kỳ, phiếu,
 -- kết quả, thử thách, điểm danh... đi qua các hàm này); và 10 hàm SECURITY DEFINER đọc dữ liệu học sinh theo trường.
@@ -67,6 +68,10 @@ begin
   if not exists (select 1 from public.organization where id = p_org) then
     return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'khong_tim_thay', 'params', '{}'::jsonb)));
   end if;
+  -- Không nối dài: khoá đang mở cho trường này thì phải đóng (hoặc chờ hết giờ) rồi mới mở lần mới.
+  if app.pa_mo_khoa(p_org) then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'dang_mo_khoa', 'params', '{}'::jsonb)));
+  end if;
   insert into public.mo_khoa_khan (pa_user_id, org_id, ly_do, het_luc) values (app.uid(), p_org, v_ly_do, v_het) returning id into v_id;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, after)
   values (p_org, app.uid(), 'mo_khoa_khan', 'organization', p_org, jsonb_build_object('id', v_id, 'ly_do', v_ly_do, 'het_luc', v_het));
@@ -112,8 +117,7 @@ create policy guardian_link_select on public.guardian_link for select to authent
 drop policy if exists consent_select on public.consent;
 create policy consent_select on public.consent for select to authenticated
   using (user_id = (select app.uid())
-         or (org_id is not null and (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id)))
-         or (org_id is null and public.is_platform_admin()));
+         or (org_id is not null and (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id))));
 drop policy if exists roster_entry_select on public.roster_entry;
 create policy roster_entry_select on public.roster_entry for select to authenticated
   using (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id));
@@ -131,6 +135,43 @@ drop policy if exists audit_log_select on public.audit_log;
 create policy audit_log_select on public.audit_log for select to authenticated
   using ((org_id is not null and (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id)))
          or (org_id is null and public.is_platform_admin()));
+
+-- ------------------------------------------------------------------ ghi: PA không tự cấp vai / liên kết / mã mời cho mình
+-- (nếu không, PA chèn dòng school_admin hay phụ huynh đã xác minh cho chính mình rồi đọc mọi thứ mà không cần mở khoá).
+drop policy if exists membership_insert on public.membership;
+create policy membership_insert on public.membership for insert to authenticated
+  with check ((public.has_role(org_id, array['school_admin']) and status = 'invited') or app.pa_mo_khoa(org_id));
+drop policy if exists membership_update on public.membership;
+create policy membership_update on public.membership for update to authenticated
+  using (user_id = app.uid() or public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id))
+  with check (user_id = app.uid() or public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id));
+drop policy if exists membership_delete on public.membership;
+create policy membership_delete on public.membership for delete to authenticated
+  using (app.pa_mo_khoa(org_id));
+drop policy if exists guardian_link_insert on public.guardian_link;
+create policy guardian_link_insert on public.guardian_link for insert to authenticated
+  with check (public.admin_has_student(org_id, student_user_id) or app.pa_mo_khoa(org_id));
+drop policy if exists guardian_link_update on public.guardian_link;
+create policy guardian_link_update on public.guardian_link for update to authenticated
+  using (student_user_id = app.uid() or public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id))
+  with check (student_user_id = app.uid() or public.admin_has_student(org_id, student_user_id) or app.pa_mo_khoa(org_id));
+drop policy if exists guardian_link_delete on public.guardian_link;
+create policy guardian_link_delete on public.guardian_link for delete to authenticated
+  using (parent_user_id = app.uid() or student_user_id = app.uid()
+         or public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id));
+drop policy if exists invite_select on public.invite;
+create policy invite_select on public.invite for select to authenticated
+  using (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id));
+drop policy if exists invite_insert on public.invite;
+create policy invite_insert on public.invite for insert to authenticated
+  with check ((public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id)) and created_by = app.uid());
+drop policy if exists invite_update on public.invite;
+create policy invite_update on public.invite for update to authenticated
+  using (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id))
+  with check (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id));
+drop policy if exists invite_delete on public.invite;
+create policy invite_delete on public.invite for delete to authenticated
+  using (public.has_role(org_id, array['school_admin']) or app.pa_mo_khoa(org_id));
 
 -- ------------------------------------------------------------------ hàm quyền theo học kỳ / CLB
 create or replace function public.term_admin(t uuid) returns boolean

@@ -893,7 +893,8 @@
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
       "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
-      "ly_do_mo_khoa": "Hãy ghi lý do mở khoá từ 10 đến 500 ký tự."
+      "ly_do_mo_khoa": "Hãy ghi lý do mở khoá từ 10 đến 500 ký tự.",
+      "dang_mo_khoa": "Trường này đang mở khoá. Đóng khoá đang mở rồi mới mở lần mới."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",

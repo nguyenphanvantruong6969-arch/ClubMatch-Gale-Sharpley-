@@ -484,7 +484,10 @@ def test_luong_tao_truong_duyet_va_admin_hoat_dong(pg):
         select set_config('request.jwt.claim.sub', '%(n1)s', true);
         select 'truoc:' || count(*) from public.invite;   -- chua duyet: chua la admin
         select 'org:' || count(*) from public.organization;  -- nhung thay duoc truong cua minh
+        -- LT4: PA can mo khoa khan truong moi truoc khi sua dong thanh vien (luong that dung duyet_dang_ky_truong).
         reset role;
+        insert into public.mo_khoa_khan (pa_user_id, org_id, ly_do, het_luc)
+          select '%(z1)s', id, 'Duyet admin truong moi', now() + interval '1 hour' from public.organization where slug = 'truong-moi';
         set local role authenticated;
         select set_config('request.jwt.claim.sub', '%(z1)s', true);
         update public.membership set status = 'active' where user_id = '%(n1)s';
