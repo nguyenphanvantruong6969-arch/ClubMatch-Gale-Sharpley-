@@ -25,6 +25,10 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
     oNhap.current?.focus();
   }, []);
 
+  useEffect(() => {
+    if (viTri >= 0) document.getElementById(`${idDs}-${viTri}`)?.scrollIntoView?.({ block: "nearest" });
+  }, [viTri, idDs]);
+
   function chay(m: Muc | undefined) {
     if (!m) return;
     dlg.current?.close();
@@ -50,7 +54,7 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
           className="bl-input"
           type="text"
           role="combobox"
-          aria-expanded="true"
+          aria-expanded={ds.length > 0}
           aria-controls={idDs}
           aria-activedescendant={viTri >= 0 ? `${idDs}-${viTri}` : undefined}
           aria-autocomplete="list"

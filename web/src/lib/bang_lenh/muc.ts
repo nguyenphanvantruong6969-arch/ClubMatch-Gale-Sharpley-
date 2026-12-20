@@ -35,7 +35,7 @@ export function mucTheoVaiTro(vaiTro: "a" | "t", locale: string, org: string, nh
     for (const [id, duong] of TRANG[vaiTro]) ra.push({ id, nhan: nhan[id] ?? id, nhom: "trang", href: hrefCong(locale, `/${vaiTro}/${org}${duong}`) });
   }
   const lang = locale === "en" ? "en" : "vi";
-  ra.push({ id: "thongBao", nhan: nhan.thongBao ?? "thongBao", nhom: "trang", href: hrefCong(locale, "/notifications") });
+  ra.push({ id: "thongBao", nhan: nhan.thongBao ?? "thongBao", nhom: "trang", href: hrefCong(locale, PATHNAMES["/notifications"][lang]) });
   ra.push({ id: "dangXuat", nhan: nhan.dangXuat ?? "dangXuat", nhom: "trang", href: hrefCong(locale, PATHNAMES["/sign-out"][lang]) });
   ra.push({ id: "doiGiaoDien", nhan: nhan.doiGiaoDien ?? "doiGiaoDien", nhom: "hanhDong", hanhDong: "doiGiaoDien" });
   return ra;

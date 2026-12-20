@@ -40,7 +40,9 @@ const phim = (init: KeyboardEventInit, muc?: Element) => act(async () => { (muc 
 const hop = () => document.querySelector("dialog");
 const input = () => document.querySelector<HTMLInputElement>("input[role=combobox]")!;
 const chon = () => document.getElementById(input().getAttribute("aria-activedescendant")!)?.textContent ?? "";
-async function moBang() { await phim({ key: "k", ctrlKey: true }); await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); }
+/** Chờ phần nặng (nạp trễ) xuất hiện, tối đa 3 giây: không phụ thuộc máy chậm hay nhanh. */
+async function choHop() { for (let i = 0; i < 150 && !document.querySelector("dialog"); i++) await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); }
+async function moBang() { await phim({ key: "k", ctrlKey: true }); await choHop(); }
 
 afterEach(async () => { await act(async () => root.unmount()); document.body.innerHTML = ""; });
 
@@ -59,7 +61,7 @@ describe("PX7 bàn phím", () => {
     await phim({ key: "k" });
     expect(hop()).toBeNull();
     await phim({ key: "k", metaKey: true });
-    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+    await choHop();
     expect(hop()).not.toBeNull();
   });
   it("↓ ↑ đổi mục đang chọn (quay vòng), Home / End nhảy", async () => {

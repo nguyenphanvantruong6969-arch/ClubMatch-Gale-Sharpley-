@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { boDau, diChuyen, locMuc, mucTheoVaiTro, type Muc } from "../src/lib/bang_lenh/muc";
@@ -35,6 +35,22 @@ describe("PX7 mục theo vai trò", () => {
   });
   it("nhãn đủ ở cả hai ngôn ngữ", () => {
     expect(Object.keys(en.px7.muc).sort()).toEqual(Object.keys(vi.px7.muc).sort());
+  });
+});
+
+describe("PX7 đường dẫn có thật", () => {
+  const goc = fileURLToPath(new URL("../src/app/[locale]", import.meta.url));
+  it("mọi trang của a và t trỏ tới thư mục thật, Thông báo và Đăng xuất dùng đường dẫn đã dịch", () => {
+    for (const vr of ["a", "t"] as const) {
+      for (const m of mucTheoVaiTro(vr, "vi", "truong-a", nhan).filter((x) => x.href?.startsWith(`/${vr}/`))) {
+        const phan = m.href!.split("/").slice(3); // ["", vr, org, ...]
+        expect(existsSync(`${goc}/${vr}/[org]${phan.length ? "/" + phan.join("/") : ""}/page.tsx`), m.href).toBe(true);
+      }
+    }
+    const a = mucTheoVaiTro("a", "vi", "truong-a", nhan);
+    expect(a.find((m) => m.id === "thongBao")?.href).toBe("/thong-bao");
+    expect(a.find((m) => m.id === "dangXuat")?.href).toBe("/dang-xuat");
+    expect(mucTheoVaiTro("a", "en", "truong-a", nhan).find((m) => m.id === "thongBao")?.href).toBe("/en/notifications");
   });
 });
 
