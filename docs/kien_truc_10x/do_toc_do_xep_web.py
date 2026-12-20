@@ -33,7 +33,7 @@ def main():
     print(f"hoc_sinh={len(mau['hocSinh'])} clb={len(mau.get('clb') or [])}")
     for _ in range(args.lan):
         a = time.perf_counter()
-        b64 = dk_sx.so_nhap_b64_tu_dk(mau)
+        b64 = dk_sx.so_nhap_b64_tu_dk(mau, trang_tri=False)
         b = time.perf_counter()
         api = api_mod.PipelineAPI(os.path.join(tempfile.mkdtemp(), "app.db"))
         c = time.perf_counter()
@@ -41,7 +41,7 @@ def main():
         d = time.perf_counter()
         kq = chay.xep(mau, 7, thu_muc_tam=tempfile.mkdtemp())
         e = time.perf_counter()
-        print(f"ghi_xlsx={b - a:.3f}s tao_db={c - b:.3f}s nap_xlsx={d - c:.3f}s tong_xep={e - d:.3f}s ok={kq['ok']}")
+        print(f"ghi_xlsx_may={b - a:.3f}s tao_db={c - b:.3f}s nap_xlsx={d - c:.3f}s tong_xep={e - d:.3f}s ok={kq['ok']}")
 
 
 if __name__ == "__main__":
