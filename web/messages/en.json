@@ -327,44 +327,77 @@
     "updated": "Last updated: 10 December 2026"
   },
   "privacy": {
-    "lede": "What data is kept, where, who can see it and for how long.",
+    "lede": "What data we keep, why, where, who can see it and for how long. What rights you have over your data.",
     "sections": [
       {
+        "title": "Who is responsible",
+        "body": "[OPERATOR NAME] ([ADDRESS]) decides why and how data is processed on ClubMatch, so it is the data controller under Article 2(7) of Vietnam's Law on Personal Data Protection No. 91/2025/QH15 (in force from 1 January 2026). Each school owns its students' data; ClubMatch processes it under a data processing agreement with the school. Contact: [CONTACT EMAIL]."
+      },
+      {
         "title": "This introduction site",
-        "body": "This site has no accounts and stores no student information. There are no ads and no third-party trackers."
+        "body": "The introduction site has no accounts and stores no student information. There are no ads. It uses one analytics tool (PostHog), described below, and it runs only after you agree."
       },
       {
-        "title": "What is planned once accounts exist",
-        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results and lottery numbers. No phone numbers and no full date of birth."
+        "title": "Analytics (PostHog)",
+        "body": "We use PostHog to see which pages load slowly or fail. PostHog is a third party that processes data on our behalf.\n\nPostHog records: page views (path only, with everything after ? or # removed), browser type, device type and page errors (without the error message text).\n\nPostHog does not record: cookies, local storage, personal profiles, session recordings, text on the page, individual clicks or anything you type. It starts only after you agree, and you can withdraw at any time (Article 4(1)(b)). Silence or no reply does not count as consent (Article 9(4)(d))."
       },
       {
-        "title": "Where data lives",
-        "body": "Planned: servers in Singapore, the closest region to Vietnam. Storing data outside Vietnam needs the school's consent under personal data protection rules. This point is not settled."
+        "title": "With an account: what we collect and why",
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below."
+      },
+      {
+        "title": "Legal basis and consent",
+        "body": "Before processing personal data we need the data subject's consent (Article 11(1)). Consent must be voluntary, clear, given per purpose and not bundled with other purposes (Article 9(2) to (4)). You can withdraw consent; we then stop processing that data."
+      },
+      {
+        "title": "Students who are minors",
+        "body": "For children, the legal representative exercises the data subject's rights on their behalf (Article 24(2)). For data about a child's private life or personal secrets, where the child is 7 or older, both the child's and the representative's consent are needed (Article 24). So ClubMatch requires the school's consent and a parent's consent before processing a student's data, and collects only the minimum needed to allocate clubs."
+      },
+      {
+        "title": "Your rights",
+        "body": "You have the right to know about processing; to consent, refuse or withdraw consent; to view and correct your data; to request provision, deletion, restriction or to object to processing; to complain, report, sue and claim compensation; and to ask authorities to protect you (Article 4(1)). Withdrawal and restriction requests must be in writing (Article 10(2)); an email to the contact address counts. Response times follow Government rules."
+      },
+      {
+        "title": "Where data lives and transfers abroad",
+        "body": "The database servers are in Singapore. Moving data abroad falls under Article 20(1): the transferring party must prepare a cross-border transfer impact assessment and file it with the specialised agency within 60 days of the first transfer (Article 20(2)). That file must be prepared before real student data is accepted (a task for the operator)."
+      },
+      {
+        "title": "Processors",
+        "body": "Neon (database and sign-in, Singapore); Vercel (hosting and file storage); Brevo (notification email); PostHog (analytics, only after consent); Cloudflare Turnstile (bot check on sign-in). They process data only on our instructions."
       },
       {
         "title": "Who can see it",
-        "body": "A student sees their own data. A parent sees, but cannot edit, the linked child's data. A club teacher sees the club they run. The school admin sees their own school's data."
+        "body": "A student sees their own data. A parent sees, but cannot edit, the linked child's data. A club teacher sees the club they run. The school admin sees their own school's data. Survey results appear only as totals of 5 or more answers."
       },
       {
-        "title": "Students are minors",
-        "body": "The school's consent and a parent's consent are needed before processing a student's data. Only the minimum needed to allocate clubs is collected."
+        "title": "How long we keep it and deletion",
+        "body": "Data is kept for a period that fits the purpose of allocating clubs (Article 3(3)) and is deleted on your request or once the purpose is done (Article 14(1)). The log of allocation runs is kept without names so results can still be checked. If we cannot delete for a legitimate reason, we will tell you (Article 14(5)). Backups are encrypted and kept for at most 90 days."
       },
       {
-        "title": "Deleting data",
-        "body": "A student, parent or school can ask for data to be deleted. The log of allocation runs is kept without names so that results can still be checked."
+        "title": "If data is breached",
+        "body": "If a breach could harm a data subject's honour, dignity, property or safety, we notify the specialised agency within 72 hours of discovering it (Article 23(1)) and write a record confirming the breach (Article 23(2)). We also tell the school and the people affected."
       },
       {
-        "title": "Backups",
-        "body": "Backups are encrypted and kept for at most 90 days."
+        "title": "Contact",
+        "body": "[OPERATOR NAME], [ADDRESS]. Email: [CONTACT EMAIL]. Please do not send student personal information by email."
+      },
+      {
+        "title": "About this text",
+        "body": "This is a draft, not yet reviewed by a lawyer, and it is not legal advice. We checked the articles against the text of Law 91/2025/QH15; guiding decrees must be re-checked before real use."
       }
-    ]
+    ],
+    "credit": "Based on the Basecamp open-source policies (github.com/basecamp/policies), licensed CC BY 4.0. We changed the content to fit ClubMatch and Vietnamese law."
   },
   "terms": {
-    "lede": "The conditions for using this site and, later, the club allocation service.",
+    "lede": "The conditions for using this site and the ClubMatch club allocation service.",
     "sections": [
       {
+        "title": "Who provides the service",
+        "body": "ClubMatch is run by [OPERATOR NAME] ([ADDRESS]). Contact: [CONTACT EMAIL]. By using the site or service you agree to these terms and to the Privacy Policy."
+      },
+      {
         "title": "Purpose",
-        "body": "This is a student science research project. The site introduces how clubs are allocated and lets you try an illustrative demo."
+        "body": "ClubMatch is a student science research project that helps schools place students in clubs under a published rule. The introduction site lets you try an illustrative demo."
       },
       {
         "title": "The demo is for illustration only",
@@ -375,18 +408,27 @@
         "body": "All test numbers stated are simulated data. They are not a survey or the results of a real school."
       },
       {
-        "title": "Once accounts exist",
-        "body": "Each school owns its own data. Results follow the rules the school publishes before registration opens."
+        "title": "Accounts and school data",
+        "body": "Each school owns its own data. Results follow the rules the school publishes before registration opens. Use real information, keep your account private and tell us if you suspect it was exposed. Students who are minors use the service only once the school and a parent have agreed."
+      },
+      {
+        "title": "What you must not do",
+        "body": "Do not use someone else's account, try to get past sign-in limits or access rules, create several accounts to improve your chances, send automated bulk requests or disrupt the service. We may lock accounts that break these rules."
       },
       {
         "title": "No warranty",
-        "body": "The site and the software are provided as they are, during a trial period. Content may change."
+        "body": "The site and the software are provided as they are, during a trial period. The service may be interrupted and content may change. To the extent the law allows, we are not liable for indirect loss arising from use of the service."
       },
       {
         "title": "Changes to these terms",
-        "body": "This draft will be replaced by a final version after legal advice."
+        "body": "When the terms change in a way that affects you, we will tell you in advance and ask for consent again if needed. This draft will be replaced by a final version after legal advice."
+      },
+      {
+        "title": "About this text",
+        "body": "This is a draft, not yet reviewed by a lawyer, and it is not legal advice."
       }
-    ]
+    ],
+    "credit": "Based on the Basecamp open-source policies (github.com/basecamp/policies), licensed CC BY 4.0. We changed the content to fit ClubMatch and Vietnamese law."
   },
   "contact": {
     "lede": "The project team answers by email.",
