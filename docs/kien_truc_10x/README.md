@@ -9,6 +9,7 @@
 | `03_BAO_MAT.md` | Ai có thể tấn công, bằng cách nào, chặn ra sao |
 | `04_TRAI_NGHIEM_VA_RO_RANG.md` | Học sinh/giáo viên/admin đi qua mấy bước, thấy gì |
 | `05_LO_TRINH.md` | Làm mục nào trước, khi nào là xong, việc nào cần Truong |
+| `07_TANG1_DAC_TA.md` | Tầng 1 tính năng cho người dùng: chân dung, hành trình, 6 tính năng, rào chắn, prompt giao việc |
 | `do_toc_do_xep_web.py` | Script tái lập số đo tốc độ |
 | `../ke_hoach/MD_MA_DANG_NHAP_KIEN_TRUC.md` | Chi tiết mã đăng nhập cá nhân |
 
