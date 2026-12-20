@@ -2321,5 +2321,11 @@
   "px1": {
     "pending": "Đang xử lý…",
     "close": "Đóng"
+  },
+  "px2": {
+    "nhan": "Giao diện",
+    "system": "Theo thiết bị",
+    "light": "Sáng",
+    "dark": "Đêm"
   }
 }

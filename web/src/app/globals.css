@@ -93,7 +93,7 @@
   .btn-ink { background: var(--text); color: var(--surface-raised); }
   .btn-ink:hover { background: var(--text-2); color: var(--surface-raised); }
   .btn-line { background: transparent; color: var(--text); border-color: var(--text); }
-  .btn-line:hover { background: oklch(0.235 0.014 55 / 0.08); color: var(--text); }
+  .btn-line:hover { background: var(--ink-tint); color: var(--text); }
 
   /* ---------- Header ---------- */
   .site-header { position: sticky; inset-block-start: 0; z-index: 20; background: var(--surface); border-block-end: 1px solid var(--border); }
@@ -327,7 +327,7 @@
     position: sticky; inset-block-end: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs);
     grid-template-areas: "mid mid" "back next";
     margin-inline: calc(-1 * var(--s-xs)); padding: var(--s-xs); padding-block-end: max(var(--s-xs), env(safe-area-inset-bottom));
-    background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px oklch(0.235 0.014 55 / 0.08);
+    background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px var(--ink-tint);
   }
   .demo-dock > .btn-secondary { grid-area: back; }
   .demo-dock > .btn-primary { grid-area: next; }
@@ -461,7 +461,7 @@
   .tile-item { display: grid; gap: var(--s-2xs); }
   .tile-more { justify-self: end; }
   .sheet { inline-size: min(32rem, calc(100vw - 2 * var(--gutter))); max-block-size: calc(100dvh - 2 * var(--gutter)); padding: 0; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-lift); }
-  .sheet::backdrop { background: oklch(0.2 0.01 55 / 0.45); }
+  .sheet::backdrop { background: var(--scrim); }
   .sheet-body { display: grid; gap: var(--s-sm); padding: var(--s-md); overflow-wrap: anywhere; }
   .sheet-title { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 600; }
   .sheet-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2xs) var(--s-sm); margin: 0; }

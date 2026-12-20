@@ -7,7 +7,7 @@
  * - `NS_TRANG`: client chỉ có ở vài trang; trang đó bọc thành phần bằng `<TinNhanKhach ns={NS_TRANG.x}>`.
  * `web/tests/tin_nhan_khach.test.ts` quét mọi tệp "use client" để không quên nhóm nào.
  */
-export const NS_CHUNG = ["nav", "lang", "auth", "errors", "a11y", "px1"] as const;
+export const NS_CHUNG = ["nav", "lang", "auth", "errors", "a11y", "px1", "px2"] as const;
 
 export const NS_TRANG = {
   dangKy: ["dangKy", "hocKy", "px1"],

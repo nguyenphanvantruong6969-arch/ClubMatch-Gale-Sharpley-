@@ -2321,5 +2321,11 @@
   "px1": {
     "pending": "Working…",
     "close": "Close"
+  },
+  "px2": {
+    "nhan": "Appearance",
+    "system": "Match device",
+    "light": "Light",
+    "dark": "Dark"
   }
 }

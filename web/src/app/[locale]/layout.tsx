@@ -10,6 +10,7 @@ import { SITE_URL } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
 import { LOCALES } from "@/i18n/config";
 import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
+import { TAP_LENH_CHE_DO } from "@/lib/giao_dien/che_do";
 import "../globals.css";
 
 const bvp = Be_Vietnam_Pro({
@@ -56,7 +57,12 @@ export default async function LocaleLayout({
     await Promise.all(LOCALES.map(async (l) => [l, (await getMessages({ locale: l })).nav] as const)),
   );
   return (
-    <html lang={locale} className={bvp.variable}>
+    <html lang={locale} className={bvp.variable} suppressHydrationWarning>
+      <head>
+        {/* PX2: đặt chế độ sáng / đêm từ cookie trước khi vẽ, nên không nháy. Trang vẫn tĩnh (không đọc cookie ở máy chủ). */}
+        <meta name="theme-color" content="#1b1613" media="(prefers-color-scheme: dark)" />
+        <script dangerouslySetInnerHTML={{ __html: TAP_LENH_CHE_DO }} />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>
           <a href="#main" className="skip-link">

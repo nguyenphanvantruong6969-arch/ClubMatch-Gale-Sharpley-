@@ -6,6 +6,12 @@
   .btn[aria-busy="true"], .btn[aria-disabled="true"] { cursor: progress; opacity: 0.75; }
   .btn[disabled]:not([aria-busy]) { cursor: not-allowed; opacity: 0.55; }
 
+  .theme-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--tap); min-block-size: var(--tap);
+    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); cursor: pointer;
+  }
+  .theme-btn:hover { background: var(--surface-2); }
+
   .field-count { text-align: end; }
   .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
   .field textarea { padding: var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); }
