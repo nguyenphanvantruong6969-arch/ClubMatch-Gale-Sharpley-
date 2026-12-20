@@ -51,11 +51,12 @@ Mỗi tính năng: câu chuyện người dùng, phạm vi tối thiểu (MVP), 
 
 ### 3.2 Tuần học thử (M) — lạc quan nhất, phải cẩn thận nhất
 - **Câu chuyện:** trước khi mở cổng một tuần, Minh đăng ký thử tối đa 3 buổi ở 3 CLB, đi thử, rồi mới xếp nguyện vọng.
-- **MVP:** admin bật "tuần học thử" + chọn ngày; mỗi CLB đặt số chỗ thử mỗi buổi; học sinh giữ chỗ thử (tối đa 3, ai đến trước được trước,
-  huỷ được trước 12 giờ); giáo viên thấy **số lượng** và danh sách tên để đón; nhắc trước 1 ngày (B2).
+- **MVP:** admin bật "tuần học thử" + chọn ngày; mỗi CLB đặt số chỗ thử mỗi buổi; học sinh đăng ký thử (tối đa 3); khi quá chỗ thì **bốc thăm với hạt giống riêng** (không dùng STB, không "ai đến trước
+  được trước"); huỷ được trước 12 giờ; giáo viên thấy **số lượng** và danh sách tên để đón; nhắc trước 1 ngày (B2).
 - **Không làm:** chấm điểm buổi thử; ghi "đã thử" vào hồ sơ.
 - **Rào chắn (bất biến luật 2):** việc đi thử **không bao giờ** vào ưu tiên. Với CLB Tuyển chọn, người chấm bài thi **không thấy** ai đã đi
-  thử (tránh thiên vị). Test bảo vệ: ưu tiên và kết quả xếp không đổi khi thêm/xoá dữ liệu học thử.
+  thử (tránh thiên vị); **rủi ro còn lại:** giáo viên vẫn có thể nhận ra mặt/giọng trong bài thi MEDIA, nên đóng băng danh sách
+  `giu_cho` trước tuần thử và ghi nhật ký mọi thay đổi. Test bảo vệ: ưu tiên và kết quả xếp không đổi khi thêm/xoá dữ liệu học thử.
 - **Xong khi:** giữ chỗ an toàn khi đông (khoá dòng, như C6); test RLS; test bất biến trên.
 - **Chỉ số:** % học sinh lớp 10 đi ít nhất 1 buổi thử; tỉ lệ "muốn chọn lại" ở khảo sát tuần 3 của nhóm có thử so với nhóm không thử
   (**chỉ là tương quan**, không phải nhân quả, vì em chủ động đi thử có thể khác em không đi).
@@ -74,14 +75,17 @@ Mỗi tính năng: câu chuyện người dùng, phạm vi tối thiểu (MVP), 
 - **Rào chắn:** đường dẫn cho phụ huynh dùng cơ chế liên kết phụ huynh D5 hiện có, không tạo cửa mới.
 - **Chỉ số:** % em có mặt ở buổi đầu (D6), đích ≥ 90 %.
 
-### 3.5 Cơ hội thứ hai ở tuần 3 (M) — cần Truong duyệt
-- **Câu chuyện:** khảo sát tuần 3 (BS1), Minh trả lời "không muốn chọn lại". Trang hỏi: "Em muốn đổi sang CLB còn chỗ trống không?"
-  Minh chọn 1–3 CLB còn chỗ. Hết cửa sổ, hệ thống xếp vào **chỗ trống**.
-- **Cách xếp (cẩn thận):** chỉ dùng chỗ trống, **không đẩy ai ra**. Thứ tự giữa các em cùng xin một CLB dùng **đúng ưu tiên sẵn có** của CLB
-  đó (điểm + số bốc thăm STB), qua Gale–Shapley trên phần chỗ trống. Câu trả lời khảo sát chỉ mở quyền xin, không vào ưu tiên.
-  Chỗ cũ của em đổi được nhả ra và **mời người trong danh sách chờ** (C6).
-- **Nhãn:** vòng này **không bảo đảm ổn định** so với lần xếp chính (luật 5); ghi rõ trên màn hình admin. Admin bật/tắt.
-- **Chỉ số:** % em lạc lõng tìm được chỗ mới; tỉ lệ đi đủ buổi ở CLB mới.
+### 3.5 Cơ hội thứ hai (M) — đã phản biện, cần Truong duyệt (xem `08_PHAN_BIEN_CO_HOI_THU_HAI.md`)
+- **Câu chuyện:** ngày 14–18 sau công bố, Minh thấy CLB mình chọn không hợp. Minh mở "Xin đổi CLB", xếp các CLB đang mở theo thứ tự,
+  nộp (ràng buộc). Hết cửa sổ, hệ thống xếp vào **chỗ dư**.
+- **Không đọc khảo sát.** Khảo sát tuần 3 (BS1, ngày 21–35) giữ nguyên, không mở quyền gì.
+- **Chỗ dư** = sức chứa − người đang giữ − lời mời C6 đang mở − chỗ B6 đang giữ. CLB còn người chờ đủ điều kiện thì **không mở**.
+- **Cách xếp:** Gale–Shapley trên chỗ dư, khoá ưu tiên đóng băng; Tuyển chọn chỉ nhận em **đã thi và đạt ngưỡng**; suất ưu tiên mềm hai lượt;
+  CLB Tự do ai xin cũng vào. Không ai đang giữ chỗ bị đẩy ra. Chỉ chạy ở pha MONITORING, một giao dịch, khoá như F1.
+- **Sau khi đổi:** lý do `co_hoi_2`; rút em khỏi mọi danh sách chờ và huỷ lời mời mở; chỗ cũ đưa ngay cho `moi_cho_trong`.
+- **Giới hạn:** 1 lần/học kỳ; trần số em rời mỗi CLB; chặn khi CLB cũ tụt dưới `min_members`. Admin bật/tắt.
+- **Nhãn:** "Ổn định trên phần chỗ dư, với điều kiện không ai đang giữ chỗ bị đẩy ra".
+- **Chỉ số:** số em đổi; tỉ lệ đi đủ buổi ở CLB mới so với nhóm ở lại (**chỉ là tương quan**, nhóm đổi là tự chọn).
 
 ### 3.6 Bớt giấy tờ cho thầy cô (S + M)
 - **(S) Lối vào cho thứ đã có:** trang chủ admin gợi ý "Học kỳ mới? Sao chép từ HK trước" (`sao_chep_hoc_ky`).
@@ -126,7 +130,7 @@ hồ sơ hoạt động có xác nhận; giáo viên không còn làm báo cáo 
 | Rủi ro | Xác suất | Cách chặn |
 |---|---|---|
 | Tuần học thử làm lệch chấm thi CLB Tuyển chọn | Trung bình | Người chấm không thấy ai đi thử; test bất biến |
-| Cơ hội thứ hai bị lợi dụng ("nói không hài lòng để đổi") | Trung bình | Chỉ chỗ trống, theo ưu tiên sẵn có, admin bật/tắt, giới hạn 1 lần/học kỳ |
+| Cơ hội thứ hai chen hàng danh sách chờ, lách ngưỡng Tuyển chọn, làm hỏng khảo sát | Cao | Danh sách chờ đi trước; chỉ em đạt ngưỡng; không đọc khảo sát (xem 08) |
 | Hồ sơ hoạt động bị làm giả | Thấp | Trang kiểm tra trên tên miền của ClubMatch, mã ký HMAC, thu hồi được |
 | Giáo viên không điền thẻ CLB | Cao | Cảnh báo trước khi mở cổng; mẫu câu gợi ý; admin thấy danh sách thẻ trống |
 | Thêm tính năng làm trang rối | Trung bình | Mỗi màn hình một việc chính; kiểm 390 px; xem lại theo DESIGN.md |
@@ -153,10 +157,11 @@ Mục T1-6a/6b/6c. Mục 3.6. (a) gợi ý sao_chep_hoc_ky trên trang chủ adm
 (mã ký HMAC, thu hồi được). Mỗi phần một nhánh/PR; test RLS cho trang kiểm tra công khai.
 ```
 ```
-Mục T1-2 (tuần học thử). Mục 3.2. Bảng trial_slot/trial_booking; giữ chỗ khoá dòng như C6; tối đa 3/em; nhắc B2.
+Mục T1-2 (tuần học thử). Mục 3.2. Bảng trial_slot/trial_booking; tối đa 3/em; quá chỗ thì bốc thăm hạt giống riêng (không STB); nhắc B2.
 BẮT BUỘC test bất biến: kết quả xếp và ưu tiên byte-identical khi thêm/xoá mọi dữ liệu học thử; người chấm CLB Tuyển chọn không đọc được trial_booking.
 ```
 ```
-Mục T1-5 (cơ hội thứ hai). Mục 3.5. CHỈ làm sau khi Truong duyệt cơ chế. Gale–Shapley trên chỗ trống, ưu tiên sẵn có, nhả chỗ cũ mời C6.
-Nhãn "không bảo đảm ổn định" (luật 5). Admin bật/tắt; 1 lần/học kỳ. Test: không ai đang giữ chỗ bị đẩy ra.
+Mục T1-5 (cơ hội thứ hai). Mục 3.5 + 08_PHAN_BIEN_CO_HOI_THU_HAI.md. CHỈ làm sau khi Truong duyệt. Không đọc khao_sat_tuan3.
+Chỗ dư trừ lời mời C6 + chỗ B6; danh sách chờ đi trước; Tuyển chọn chỉ em đạt ngưỡng; ly_do co_hoi_2; chỗ cũ → moi_cho_trong cùng giao dịch.
+Làm đủ bộ test ở mục 2 của 08 (gồm test đồng thời với tra_loi_loi_moi).
 ```
