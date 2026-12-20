@@ -2327,5 +2327,29 @@
     "system": "Match device",
     "light": "Light",
     "dark": "Dark"
+  },
+  "px7": {
+    "tieuDe": "Command palette",
+    "go": "Type to find a page or an action",
+    "khongThay": "Nothing found.",
+    "chon": "select",
+    "mo": "open",
+    "dong": "close",
+    "trang": "Page",
+    "hanhDong": "Action",
+    "muc": {
+      "a_tongQuan": "Admin overview",
+      "a_thanhVien": "Members",
+      "a_nhatKy": "Activity log",
+      "a_thoaThuan": "Data agreement",
+      "t_tongQuan": "My clubs",
+      "t_danhSach": "Lists",
+      "t_lop": "Classes",
+      "t_diemDanh": "Attendance",
+      "t_thuThach": "Challenges",
+      "thongBao": "Notifications",
+      "dangXuat": "Sign out",
+      "doiGiaoDien": "Change appearance (light, dark, match device)"
+    }
   }
 }

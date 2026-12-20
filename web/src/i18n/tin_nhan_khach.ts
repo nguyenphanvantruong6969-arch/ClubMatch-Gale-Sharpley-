@@ -13,6 +13,7 @@ export const NS_TRANG = {
   dangKy: ["dangKy", "hocKy", "px1"],
   lamBai: ["lamBai"],
   demo: ["demo"],
+  bangLenh: ["px7"],
 } as const;
 
 type Messages = Record<string, unknown>;

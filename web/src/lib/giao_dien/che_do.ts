@@ -24,3 +24,22 @@ export function ghiCheDo(che: CheDo): string {
  * Không đọc cookie ở máy chủ để các trang giữ được bản tĩnh (nhanh, cache được).
  */
 export const TAP_LENH_CHE_DO = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)${TEN_COOKIE}=(light|dark)/);if(m)document.documentElement.dataset.theme=m[1]}catch(e){}})()`;
+
+const nguoiNghe = new Set<() => void>();
+/** Đăng ký nhận tin khi chế độ đổi (cho `useSyncExternalStore`). */
+export function dangKyCheDo(cb: () => void) {
+  nguoiNghe.add(cb);
+  return () => void nguoiNghe.delete(cb);
+}
+
+export function cheDoTiep(che: CheDo): CheDo {
+  return CHE_DO[(CHE_DO.indexOf(che) + 1) % CHE_DO.length];
+}
+
+/** Chỉ gọi trong trình duyệt: ghi cookie, đặt `data-theme`, báo cho các nút đang hiện. */
+export function datCheDo(che: CheDo) {
+  document.cookie = ghiCheDo(che);
+  if (che === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = che;
+  nguoiNghe.forEach((f) => f());
+}

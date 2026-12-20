@@ -2,13 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { CHE_DO, docCheDo, ghiCheDo, type CheDo } from "@/lib/giao_dien/che_do";
-
-const nguoiNghe = new Set<() => void>();
-function dangKy(cb: () => void) {
-  nguoiNghe.add(cb);
-  return () => void nguoiNghe.delete(cb);
-}
+import { cheDoTiep, dangKyCheDo, datCheDo, docCheDo, type CheDo } from "@/lib/giao_dien/che_do";
 
 const ICON: Record<CheDo, React.ReactNode> = {
   system: <path d="M10 3a7 7 0 1 0 0 14V3z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" />,
@@ -25,15 +19,9 @@ const ICON: Record<CheDo, React.ReactNode> = {
 export default function ChuyenCheDo() {
   const t = useTranslations("px2");
   // Máy chủ và lần vẽ đầu của trình duyệt luôn là "system" (khớp HTML tĩnh); ngay sau đó đọc cookie, không cần effect.
-  const che = useSyncExternalStore(dangKy, () => docCheDo(document.cookie), () => "system" as CheDo);
+  const che = useSyncExternalStore(dangKyCheDo, () => docCheDo(document.cookie), () => "system" as CheDo);
 
-  function doi() {
-    const tiep = CHE_DO[(CHE_DO.indexOf(che) + 1) % CHE_DO.length];
-    document.cookie = ghiCheDo(tiep);
-    if (tiep === "system") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = tiep;
-    nguoiNghe.forEach((f) => f());
-  }
+  const doi = () => datCheDo(cheDoTiep(che));
 
   return (
     <button type="button" className="theme-btn" onClick={doi} aria-label={`${t("nhan")}: ${t(che)}`} title={`${t("nhan")}: ${t(che)}`}>

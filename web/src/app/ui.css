@@ -12,6 +12,16 @@
   }
   .theme-btn:hover { background: var(--surface-2); }
 
+  /* PX7: bảng lệnh Ctrl/⌘K */
+  .bl { inline-size: min(36rem, calc(100vw - 2 * var(--gutter))); margin-block-start: 12vh; }
+  .bl-body { display: grid; gap: var(--s-xs); padding: var(--s-sm); }
+  .bl-input { min-block-size: var(--tap); padding-inline: var(--s-sm); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-size: max(1rem, 1em); }
+  .bl-list { list-style: none; margin: 0; padding: 0; display: grid; max-block-size: 50vh; overflow-y: auto; }
+  .bl-opt { display: flex; justify-content: space-between; gap: var(--s-sm); align-items: center; min-block-size: var(--tap); padding-inline: var(--s-sm); border-radius: var(--r-sm); cursor: pointer; }
+  .bl-opt[aria-selected="true"] { background: var(--selected); }
+  .bl-nhom { color: var(--text-3); font-size: var(--fs-label); }
+  .bl-rong, .bl-goiy { font-size: var(--fs-label); padding-inline: var(--s-sm); }
+
   .field-count { text-align: end; }
   .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
   .field textarea { padding: var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); }
