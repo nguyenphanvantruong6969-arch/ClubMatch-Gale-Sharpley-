@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-15 — BS4 (web): so sánh giữa các học kỳ
+
+- Hàm SQL chỉ đọc `public.so_sanh_hoc_ky(org, gom_thu)` (`web/neon/migrations/20261215130000_bs4_so_sanh_hoc_ky.sql`): mỗi học kỳ đã công bố một dòng (lần xếp đã chọn): nv1, top2, chưa có chỗ, bốc thăm, hài lòng C3 (chỉ khi ≥ 5 trả lời), số khiếu nại, nhu cầu từng CLB. Admin trường / platform admin. `gom_thu` mặc định false; học kỳ chưa công bố chỉ hiện khi bật và ghi «mô phỏng».
+- Web: `web/src/lib/phan_bo/so_sanh_ky.ts`, trang `/a/[org]/so-sanh` (biểu đồ cột nhỏ SVG + bảng + nhu cầu CLB), `web/src/components/so_sanh/BieuDoCot.tsx`, tải Excel `/api/so-sanh/[org]`, lối vào ở danh sách học kỳ, khối `bs4` trong `web/messages/{vi,en}.json`.
+- Tests: `web/tests/so_sanh_ky.test.ts` (6), `tests/test_bs4_so_sanh_hoc_ky.py` (RLS; chạy ở job `rls`, thêm vào `web.yml`).
+
 ## 2026-12-15 — UI13 / UI14 / UI15 (web): đổi VI/EN không xê dịch, phiếu bốc thăm bớt màu, câu chữ liền mạch
 
 - UI13: `web/src/components/ChuCoDinh.tsx` (mới) giữ chỗ cho nhãn điều hướng bằng nhãn dài nhất của mọi ngôn ngữ (bản ẩn `aria-hidden`), nên thanh đầu trang không xê dịch khi đổi VI/EN (đo: lệch tới 34 px → 0 px trên mọi trang, 360–1440 px). `web/src/app/[locale]/layout.tsx` nạp `navMoiNgonNgu`; `NavLinks.tsx`, `TaiKhoanNav.tsx` dùng `ChuCoDinh`. `LocaleSwitch.tsx`: `scroll={false}` và giữ đúng vị trí cuộn (đổi ngôn ngữ ở giữa trang không nhảy về đầu), cờ `data-giu-yen` tắt hiệu ứng vào trang trong 1,2 giây sau khi đổi (`motion.css`).

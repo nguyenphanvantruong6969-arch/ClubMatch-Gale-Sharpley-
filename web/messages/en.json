@@ -2172,5 +2172,69 @@
       "sau": "Next page",
       "so": "Page {so}"
     }
+  },
+  "bs4": {
+    "tieuDe": "Term comparison",
+    "lede": "Published terms side by side: share placed in first choice, in the first two choices, unplaced, decided by lottery, satisfaction, appeals and demand per club.",
+    "lienKet": "Compare terms",
+    "lienKetMoTa": "See the published terms side by side, metric by metric.",
+    "veHocKy": "Back to terms",
+    "moPhong": "simulated",
+    "chuaCo": "No published term with a chosen run to compare yet.",
+    "chuaCoGhiChu": "A term appears only once published. Each term uses exactly one run: the chosen one.",
+    "gomThu": "Also show unpublished terms",
+    "gomThuBo": "Published terms only",
+    "canhBaoMoPhong": "The table includes an unpublished term: its figures are “simulated”, not an official result.",
+    "donVi": "Rates are over placements (one student in one session). Satisfaction comes from the 1 to 3 student feedback (C3) and shows only with at least {n} answers.",
+    "bang": {
+      "tieuDe": "Data table",
+      "ky": "Term",
+      "em": "Students",
+      "luot": "Placements",
+      "nv1": "First choice",
+      "top2": "First two choices",
+      "chuaCo": "Unplaced",
+      "bocTham": "Touched by lottery",
+      "hailong": "Satisfaction (1 to 3)",
+      "traLoi": "Answers",
+      "khieuNai": "Appeals",
+      "khongDu": "under {n} answers"
+    },
+    "bieuDo": {
+      "tieuDe": "Each metric across terms",
+      "nv1": "Placed in first choice (percent)",
+      "top2": "Placed in first two choices (percent)",
+      "chuaCo": "Unplaced (percent)",
+      "bocTham": "Touched by lottery (percent)",
+      "hailong": "Satisfaction (1 to 3)",
+      "khieuNai": "Appeals",
+      "tang": "up",
+      "giam": "down",
+      "dung": "about the same",
+      "khongDu": "not enough data",
+      "moTa": "Bar chart: {ten}. {chuoi}.",
+      "gachCheo": "Hatched bars are simulated figures"
+    },
+    "clb": {
+      "tieuDe": "Demand per club",
+      "lede": "Students who submitted a choice for the club, matched by club name across terms. Ratio is demand over seats; above 1 means more students want it than there are seats.",
+      "ten": "Club",
+      "khongCo": "none",
+      "cho": "{nhuCau} students, {cho} seats",
+      "choKhong": "{nhuCau} students, no seats set",
+      "tiSo": "{v}x the seats"
+    },
+    "xuat": "Download Excel",
+    "tenTep": "term-comparison.xlsx",
+    "trangTong": "Term comparison",
+    "trangClb": "Club demand",
+    "loi": {
+      "du_lieu_sai": "Invalid request.",
+      "khong_dang_nhap": "Sign in required.",
+      "khong_du_quyen": "You are not allowed to see this comparison.",
+      "khong_tim_thay": "School not found.",
+      "chua_cau_hinh": "The server is not configured.",
+      "loi_chung": "Could not load, try again later."
+    }
   }
 }

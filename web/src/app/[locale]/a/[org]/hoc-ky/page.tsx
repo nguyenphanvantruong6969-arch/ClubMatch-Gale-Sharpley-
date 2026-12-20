@@ -14,6 +14,7 @@ export default async function Page({ params, searchParams }: {
   const { locale, org } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "hocKy" });
+  const tb = await getTranslations({ locale, namespace: "bs4" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   const p = await layPhien();
@@ -31,6 +32,9 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t("admin.lede")}</p>
       </div>
       <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      {dsHocKy.length > 1 && (
+        <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/so-sanh`)}>{tb("lienKet")}</a></p>
+      )}
       <section className="section" aria-labelledby="ds">
         <h2 id="ds">{t("admin.danhSach")}</h2>
         {dsHocKy.length === 0 ? (
