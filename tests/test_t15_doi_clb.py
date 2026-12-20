@@ -347,3 +347,140 @@ def test_dau_van_tay_bs2_khong_doi_khi_co_doi_clb(pg):  # noqa: F811
     assert rc == 0, err
     a, b = out.splitlines()
     assert a == b and len(a) == 64
+
+
+# ------------------------------------------------------------------ L3: đầu vào động cơ, ghi lần xếp doi_clb
+DONG_ADMIN = ar("a1", "public.dong_vong_2('%s', 'doi_clb')" % TD)
+SEED = "(select seed from public.term_lottery where term_id = '%s')" % TD
+DVT = "(public.vong2_dau_vao('%s', '%s', 'doi_clb') -> 'data' ->> 'dau_van_tay')" % (TD, U["a1"])
+DU_DK = ("s1", "s2", "q1", "q2", "q3")       # CO_BAN: em đang có chỗ
+
+
+def san(*nop, cho_vang="false", tran="null", truoc="", rows=CO_BAN):
+    """Vòng 1 + mở doi_clb + các em nộp danh sách [(em, [CLB...])] + đóng cửa."""
+    pre = vong1(*rows) + truoc + ar("a1", mo_sql(cho_vang=cho_vang, tran=tran))
+    for hs, ds in nop:
+        pre += ar(hs, gui(ds)[7:-7])
+    return pre + DONG_ADMIN
+
+
+def kq_dong(hs, club=None, rank=None, chan=False, lottery=None):
+    so = lottery if lottery is not None else (["s1", "s2"] + HS).index(hs) + 1
+    return ("jsonb_build_object('membership_id', %s, 'day_id', '%s', 'club_id', %s::uuid, 'rank', %s, 'tier', 'regular', 'round', 1, "
+            "'lottery_no', %d, 'reason', '', 'lines', '[]'::jsonb, 'chan', %s)"
+            % (ms(hs), G["dD"], "null" if club is None else "'%s'" % G[club], "null" if rank is None else rank, so, "true" if chan else "false"))
+
+
+def ghi(*dong_kq, seed=SEED, dvt=DVT, khac=()):
+    """Dòng cho đủ 5 em đủ điều kiện: em có trong `dong_kq` theo đó, em khác ở lại (club null)."""
+    co = {d[0] for d in dong_kq}
+    rows = [kq_dong(*d) for d in dong_kq] + [kq_dong(h) for h in DU_DK if h not in co and h not in khac]
+    return ("select public.ghi_vong_2('%s', '%s', %s, '%s', '%s', jsonb_build_array(%s), %s, 'doi_clb')::text;"
+            % (TD, U["a1"], seed, "2" * 64, "a" * 64, ", ".join(rows), dvt))
+
+
+def sv(pg, pre, *cau):  # noqa: F811
+    return [json.loads(x) if x[:1] in "{[" else x for x in dv(pg, pre, " ".join(cau))]
+
+
+DAU_VAO = "select public.vong2_dau_vao('%s', '%s', 'doi_clb')::text;" % (TD, U["a1"])
+
+
+def test_dau_vao_doi_clb(pg):  # noqa: F811
+    d = sv(pg, san(("q1", ["CE", "FD"])), DAU_VAO)[0]["data"]
+    assert d["pham_vi"] == "doi_clb" and len(d["du_dieu_kien"]) == 5 and len(d["nguyen_vong"]) == 2 and len(d["dau_van_tay"]) == 64
+    ct = {x["club_id"]: x for x in d["chi_tieu"]}
+    assert ct[G["FD"]]["con_lai"] is None and ct[G["CE"]]["con_lai"] == 1 and ct[G["LD"]]["dang_giu"] == 2
+    assert sorted(x["club_id"] for x in d["du_dieu_kien"]) == sorted([G["LD"], G["LD"], G["CE"], G["CE"], G["FD"]])
+
+
+def test_dau_vao_chi_khi_da_dong(pg):  # noqa: F811
+    pre = vong1(*CO_BAN) + ar("a1", mo_sql())
+    assert _ma(sv(pg, pre, DAU_VAO)[0]) == "vong_2_chua_dong"
+
+
+def test_dau_vao_bs2_mac_dinh_khong_doi(pg):  # noqa: F811
+    assert _ma(sv(pg, san(), "select public.vong2_dau_vao('%s', '%s')::text;" % (TD, U["a1"]))[0]) == "sai_giai_doan_vong_2"
+
+
+def test_ghi_doi_clb_tao_lan_xep(pg):  # noqa: F811
+    kq, pv, run = sv(pg, san(("q1", ["CE", "FD"])), ghi(("q1", "CE", 1)),
+                     "select string_agg(coalesce(pham_vi, '-'), ',' order by vong) from public.allocation_run;",
+                     "select (run_id = (select id from public.allocation_run where vong = 2))::text from public.round2_window where pham_vi = 'doi_clb';")
+    assert kq["ok"] and kq["data"]["stats"]["da_xep"] == 1 and kq["data"]["stats"]["so_xin"] == 1 and kq["data"]["stats"]["bi_chan"] == 0, kq
+    assert pv == "-,doi_clb" and run == "true"
+
+
+def test_ghi_vao_clb_tu_do_khong_gioi_han(pg):  # noqa: F811
+    kq = sv(pg, san(("q1", ["FD"]), ("s1", ["FD"]), ("q2", ["FD"])), ghi(("q1", "FD", 1), ("s1", "FD", 1), ("q2", "FD", 1)))[0]
+    assert kq["ok"] and kq["data"]["stats"]["da_xep"] == 3, kq
+
+
+@pytest.mark.parametrize("dong_kq, ma", [
+    ((("q1", "CF", 1),), "du_lieu_sai"),                 # CF không có trong danh sách của q1
+    ((("q1", "CE", 2),), "du_lieu_sai"),                 # sai hạng
+    ((("q1", "CE", None),), "du_lieu_sai"),              # có CLB mà không có hạng
+    ((("q1", "CE", 1, True),), "du_lieu_sai"),           # dòng bị chặn mà vẫn có CLB
+    ((("q1", "CE", 1, False, 99),), "vong_2_stb_lech"),  # số bốc thăm khác vòng 1
+])
+def test_ghi_tu_choi_dong_sai(pg, dong_kq, ma):  # noqa: F811
+    assert _ma(sv(pg, san(("q1", ["CE", "FD"])), ghi(*dong_kq))[0]) == ma
+
+
+def test_ghi_thieu_em_du_dieu_kien_bi_tu_choi(pg):  # noqa: F811
+    assert _ma(sv(pg, san(("q1", ["CE"])), ghi(("q1", "CE", 1), khac=("s1",)))[0]) == "du_lieu_sai"
+
+
+def test_ghi_khong_vuot_cho_du(pg):  # noqa: F811
+    """CE còn 1 chỗ dư (3 - s2, q2): hai em cùng vào là vượt."""
+    kq = sv(pg, san(("q1", ["CE"]), ("q3", ["CE"])), ghi(("q1", "CE", 1), ("q3", "CE", 1)))[0]
+    assert _ma(kq) == "vong_2_vuot_cho"
+
+
+def test_ghi_khong_vao_clb_con_nguoi_cho(pg):  # noqa: F811
+    """CF mở lúc q1 nộp; sau đó q2 được ghi là người chờ CF -> dữ liệu đổi; ghi lại với đầu vào mới thì CF đã đóng."""
+    rows = CO_BAN[:3] + (dong("q2", "CE", 2, cho=[("CF", 1, 1)]),) + CO_BAN[4:]
+    pre = san(rows=rows)
+    them = ("insert into public.round2_preference (term_id, org_id, membership_id, day_id, club_id, rank, pham_vi) select '%s', org_id, %s, '%s', '%s', 1, "
+            "'doi_clb' from public.term where id = '%s'; " % (TD, ms("q1"), G["dD"], G["CF"], TD))
+    assert _ma(sv(pg, pre + them, ghi(("q1", "CF", 1)))[0]) == "vong_2_vuot_cho"
+
+
+def test_ghi_tuyen_chon_chi_em_dat(pg):  # noqa: F811
+    nop = ("insert into public.round2_preference (term_id, org_id, membership_id, day_id, club_id, rank, pham_vi) select '%s', org_id, %s, '%s', '%s', 1, "
+           "'doi_clb' from public.term where id = '%s'; " % (TD, ms("q1"), G["dD"], G["CS"], TD))
+    assert _ma(sv(pg, san() + diem("q1", 4) + nop, ghi(("q1", "CS", 1)))[0]) == "vong_2_clb_khong_hop_le"
+    assert sv(pg, san() + diem("q1", 6) + nop, ghi(("q1", "CS", 1)))[0]["ok"]
+
+
+def test_ghi_tran_roi_clb(pg):  # noqa: F811
+    nop = (("s1", ["FD"]), ("q1", ["FD"]))
+    assert _ma(sv(pg, san(*nop, tran="1"), ghi(("s1", "FD", 1), ("q1", "FD", 1)))[0]) == "vong_2_vuot_tran_roi"
+    kq = sv(pg, san(*nop, tran="1"), ghi(("s1", "FD", 1), ("q1", None, None, True)))[0]
+    assert kq["ok"] and kq["data"]["stats"]["bi_chan"] == 1 and kq["data"]["stats"]["da_xep"] == 1, kq
+
+
+def test_ghi_min_members(pg):  # noqa: F811
+    toi_thieu = "update public.club set min_members = 2 where id = '%s'; " % G["LD"]
+    assert _ma(sv(pg, san(("q1", ["FD"]), truoc=toi_thieu), ghi(("q1", "FD", 1)))[0]) == "vong_2_vuot_tran_roi"
+
+
+def test_ghi_du_lieu_doi_sau_khi_doc(pg):  # noqa: F811
+    doi = "update public.club set capacity = 4 where id = '%s'; " % G["CE"]
+    sql = "select %s; %s %s" % (DVT, doi, ghi(("q1", "CE", 1), dvt="(select %s)" % DVT).replace(DVT, "'%s'" % ("0" * 64)))
+    assert _ma(sv(pg, san(("q1", ["CE"])), sql)[-1]) == "du_lieu_da_doi"
+
+
+def test_ghi_bs2_khong_nhan_dong_doi_clb(pg):  # noqa: F811
+    """ghi_vong_2 mặc định (chua_co_cho) không thấy cửa doi_clb."""
+    sql = ("select public.ghi_vong_2('%s', '%s', %s, '%s', '%s', jsonb_build_array(%s), %s)::text;"
+           % (TD, U["a1"], SEED, "2" * 64, "a" * 64, kq_dong("q1"), DVT))
+    assert _ma(sv(pg, san(("q1", ["CE"])), sql)[0]) == "sai_giai_doan_vong_2"
+
+
+def test_tong_quan_doi_clb(pg):  # noqa: F811
+    d = chay(pg, "a1", san(("q1", ["CE"])), "select public.vong2_tong_quan('%s', 'doi_clb')::text;" % TD)[0]["data"]
+    assert d["cua"]["trang_thai"] == "dong" and d["hoc_sinh"] == 5 and d["da_nop"] == 1 and d["moc"]["dong"]
+    ld = [c for c in d["clb"] if c["name"] == "LD"][0]
+    assert ld["con_lai"] == 3 and ld["dang_giu"] == 2
+    assert _ma(chay(pg, "s1", san(), "select public.vong2_tong_quan('%s', 'doi_clb')::text;" % TD)[0]) == "khong_du_quyen"

@@ -7,6 +7,11 @@ import type { Kq, Rest } from "@/lib/db/rest";
  */
 export const TOI_DA_NGUYEN_VONG_VONG2 = 5;
 export const GIAI_DOAN_VONG2 = ["PUBLISHED", "APPEAL"] as const;
+/** T1-5 "Cơ hội thứ hai": phạm vi doi_clb chỉ ở pha MONITORING, ngày 14-18 sau công bố (SQL `app.co_hoi_2_moc`). */
+export const GIAI_DOAN_DOI_CLB = ["MONITORING"] as const;
+export type PhamViVong2 = "chua_co_cho" | "doi_clb";
+export const PHAM_VI_VONG2: readonly PhamViVong2[] = ["chua_co_cho", "doi_clb"];
+export const laPhamVi = (x: unknown): x is PhamViVong2 => typeof x === "string" && (PHAM_VI_VONG2 as readonly string[]).includes(x);
 export type TrangThaiVong2 = "mo" | "dong" | "cong_bo";
 
 export type ClbChonDuoc = { id: string; name: string; type: string };
