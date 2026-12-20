@@ -28,6 +28,7 @@ export default async function Page({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const b2 = await getTranslations({ locale, namespace: "bs2" });
   const coMa = (k: string) => t.has(k as never);
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
@@ -36,7 +37,7 @@ export default async function Page({ params, searchParams }: {
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const [lan, hat, buoi, clb] = await Promise.all([
-    p.rest.select<LanXep>("allocation_run", `term_id=eq.${term}&select=id,seed,input_hash,result_hash,stats,created_at,chosen_at&order=created_at.desc&limit=10`),
+    p.rest.select<LanXep>("allocation_run", `term_id=eq.${term}&vong=eq.1&select=id,seed,input_hash,result_hash,stats,created_at,chosen_at&order=created_at.desc&limit=10`),
     p.rest.select<{ seed: number }>("term_lottery", `term_id=eq.${term}&select=seed&limit=1`),
     p.rest.select<Buoi>("session_day", `term_id=eq.${term}&select=id,term_id,label,weekday&order=label`),
     p.rest.select<Clb>("club", `term_id=eq.${term}&select=id,term_id,day_id,name,type,capacity&order=name`),
@@ -77,6 +78,9 @@ export default async function Page({ params, searchParams }: {
       <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
       {runs.some((r) => r.chosen_at) && (
         <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`)}>{t("phanBo.moDanhSach")}</a></p>
+      )}
+      {daCongBo && runs.some((r) => r.chosen_at) && (
+        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}>{b2("admin.moTrang")}</a></p>
       )}
       {xepDuoc && (
         <form action={xepThuAction} className="row-actions">

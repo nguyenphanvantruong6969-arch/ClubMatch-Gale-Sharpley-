@@ -178,7 +178,9 @@ def _gia_tri(kieu, ten, b):
     """Danh sách giá trị SQL thử cho một đối số không phải uuid."""
     t = ten.lower()
     if kieu == "uuid[]":
-        return ["array[%s]::uuid[]" % ", ".join("'%s'" % b[k] for k in MOI_LOAI)]
+        # mảng ngắn theo tên đối số (vd. danh sách CLB, tối đa 5) để qua bước kiểm độ dài, và mảng đủ mọi loại id
+        return ["array[%s]::uuid[]" % ", ".join("'%s'" % b[k] for k in _loai_uuid(ten)[:5]),
+                "array[%s]::uuid[]" % ", ".join("'%s'" % b[k] for k in MOI_LOAI)]
     if kieu == "text[]":
         return ["array['school_admin','club_staff','homeroom','student','parent']::text[]", "array['%s-10A']" % NHAP]
     if kieu == "text":
