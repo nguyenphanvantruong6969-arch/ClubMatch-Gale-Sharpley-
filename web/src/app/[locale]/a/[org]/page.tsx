@@ -4,7 +4,10 @@ import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docDanhSachHocKy, docOrg, docTienDo, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
-import { chonHocKyHienTai, congTienDo, coTienDo, type TongTienDo, viecTiepTheo, type Viec } from "@/lib/trang_chu_admin/viec_tiep";
+import {
+  buocThuatSi, chonHocKyHienTai, congTienDo, coTienDo, phanTramBuoc, phanTramTheoLop, type BuocThuatSi, type MaBuoc,
+  type PhanTramLop, type TongTienDo, viecTiepTheo, type Viec,
+} from "@/lib/trang_chu_admin/viec_tiep";
 import { hrefCong } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 
@@ -13,7 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return privateMetadata(locale, "/a/[org]");
 }
 
-/** Trang chủ quản trị (UI2 + F2/A2): việc tiếp theo của học kỳ đang chạy, lối vào Học kỳ, Tiến độ và Nhật ký. Chỉ đọc. */
+/**
+ * Trang chủ quản trị (UI2 + F2/A2 + UX1): thuật sĩ 5 bước có thanh tiến độ (Tạo trường → Nhập danh sách → Phát mã → Mở/đóng cổng →
+ * Xếp và công bố), việc tiếp theo của học kỳ đang chạy nằm trong bước đang làm, bảng % đã nộp theo lớp khi cổng đang mở; lối vào
+ * Học kỳ, Tiến độ và Nhật ký. Chỉ đọc.
+ */
 export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
@@ -21,19 +28,36 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale, namespace: "portal" });
   const tGd = await getTranslations({ locale, namespace: "hocKy.giaiDoan" });
   const tV = await getTranslations({ locale, namespace: "trangChuAdmin" });
+  const tW = await getTranslations({ locale, namespace: "trangChuAdmin.thuatSi" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
   let tenTruong: string | null = null;
   let dsHocKy: { id: string; name: string; phase: GiaiDoan }[] | null = null;
   let viec: Viec[] = [];
   let tienDo: TongTienDo | null = null;
+  let theoLop: PhanTramLop[] = [];
+  let coDanhSach: boolean | null = null;
+  let coMa: boolean | null = null;
   const p = await layPhien();
   if (!("loi" in p)) {
     const o = await docOrg(p.rest, org);
     if (o.ok && o.data) {
       tenTruong = o.data.name;
-      const ds = await docDanhSachHocKy(p.rest, o.data.id);
+      const id = o.data.id;
+      // Ba lần đọc song song; hai lần sau chỉ hỏi "có ít nhất một dòng không" (limit=1).
+      const [ds, ros, moi] = await Promise.all([
+        docDanhSachHocKy(p.rest, id),
+        p.rest.select<{ id: string }>("roster_entry", `org_id=eq.${id}&select=id&limit=1`),
+        p.rest.select<{ id: string }>("invite", `org_id=eq.${id}&role=eq.student&select=id&limit=1`),
+      ]);
       if (ds.ok) dsHocKy = ds.data ?? [];
+      coDanhSach = ros.ok ? (ros.data?.length ?? 0) > 0 : null;
+      coMa = moi.ok ? (moi.data?.length ?? 0) > 0 : null;
+      if (!coMa && coDanhSach) {
+        // Em đã vào trường theo danh sách cũng là đã nhận mã.
+        const vao = await p.rest.select<{ id: string }>("roster_entry", `org_id=eq.${id}&claimed_by=not.is.null&select=id&limit=1`);
+        if (vao.ok && (vao.data?.length ?? 0) > 0) coMa = true;
+      }
     }
     // Việc tiếp theo: chạy thử điều kiện của bước kế bằng ĐÚNG hàm SQL nút chuyển sẽ gọi (như trang học kỳ); không ghi gì.
     const hk = chonHocKyHienTai(dsHocKy ?? []);
@@ -44,6 +68,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         coTienDo(hk.phase) ? docTienDo(p.rest, hk.id) : Promise.resolve(null),
       ]);
       tienDo = td && td.ok && td.data ? congTienDo(td.data.lop) : null;
+      theoLop = hk.phase === "OPEN" && td && td.ok && td.data ? phanTramTheoLop(td.data.lop) : [];
       viec = viecTiepTheo({ phase: hk.phase, soThieu: thu === null ? 0 : thu.ok ? 0 : thu.errors.length || null, tienDo });
     }
   }
@@ -52,6 +77,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const denViec = (v: Viec) => hienTai ? hrefCong(locale, v.den === "tienDo" ? `/a/${org}/hoc-ky/${hienTai.id}/tien-do` : `/a/${org}/hoc-ky/${hienTai.id}`) : hrefCong(locale, `/a/${org}/hoc-ky`);
   const hocKy = hrefCong(locale, `/a/${org}/hoc-ky`);
   const ganDay = (dsHocKy ?? []).slice(0, 3);
+  const buoc: BuocThuatSi[] = buocThuatSi({ coDanhSach, coMa, phase: hienTai?.phase ?? null });
+  const pt = phanTramBuoc(buoc);
+  const soXong = buoc.filter((b) => b.trangThai === "xong").length;
+  const denBuoc: Record<MaBuoc, string> = {
+    taoTruong: hrefCong(locale, `/a/${org}/thanh-vien`),
+    nhapDanhSach: hrefCong(locale, `/a/${org}/thanh-vien/nhap`),
+    phatMa: hrefCong(locale, `/a/${org}/thanh-vien`),
+    moDongCong: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}`) : hocKy,
+    xepCongBo: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}/phan-bo`) : hocKy,
+  };
+  const nutBuoc = (ma: MaBuoc) => (ma === "moDongCong" && !hienTai ? tW("taoHocKy") : tW(`buoc.${ma}.nut` as never));
 
   return (
     <div className="wrap page portal">
@@ -60,22 +96,68 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h1>{t("admin.title")}</h1>
         <p className="lede">{t("admin.lede")}</p>
       </div>
-      {hienTai && (
-        <section className="section" aria-labelledby="viec">
-          <h2 id="viec">{tV("tieuDe")}</h2>
+      <section className="section" aria-labelledby="thuat-si">
+        <h2 id="thuat-si">{tW("tieuDe")}</h2>
+        <p className="figure-line">{tW("tienDo", { xong: soXong, tong: buoc.length })}</p>
+        <span className="seat-bar thuat-si-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pt}
+          aria-label={tW("tienDo", { xong: soXong, tong: buoc.length })}>
+          <span className="seat-fill" style={{ width: `${pt}%` }} />
+        </span>
+        {hienTai && (
           <p className="muted">
             {tV("hocKyHienTai", { ten: hienTai.name })} <span className="chip">{tGd(hienTai.phase as never)}</span>
           </p>
-          {tienDo && tienDo.tong > 0 && (
-            <p className="figure-line">{tV("daNop", { nop: tienDo.nop, tong: tienDo.tong })}</p>
-          )}
-          <ul>
-            {viec.map((v) => (
-              <li key={v.ma}><a href={denViec(v)}>{nhanViec(v)}</a></li>
-            ))}
-          </ul>
-        </section>
-      )}
+        )}
+        <ol className="thuat-si">
+          {buoc.map((b, i) => (
+            <li key={b.ma} data-trang-thai={b.trangThai} aria-current={b.trangThai === "dang" ? "step" : undefined}>
+              <span className="rank-n" aria-hidden="true">{i + 1}</span>
+              <div className="thuat-si-noi-dung">
+                <h3>
+                  {tW(`buoc.${b.ma}.ten` as never)}{" "}
+                  <span className={b.trangThai === "xong" ? "chip chip-ok" : "chip"}>{tW(`trangThai.${b.trangThai}` as never)}</span>
+                </h3>
+                <p className="muted">{tW(`buoc.${b.ma}.moTa` as never)}</p>
+                {b.trangThai === "dang" && (
+                  <>
+                    {(b.ma === "moDongCong" || b.ma === "xepCongBo") && hienTai && viec.length > 0 && (
+                      <ul>
+                        {viec.map((v) => (
+                          <li key={v.ma}><a href={denViec(v)}>{nhanViec(v)}</a></li>
+                        ))}
+                      </ul>
+                    )}
+                    {b.ma === "moDongCong" && tienDo && tienDo.tong > 0 && (
+                      <p className="figure-line">{tV("daNop", { nop: tienDo.nop, tong: tienDo.tong })}</p>
+                    )}
+                    {b.ma === "moDongCong" && theoLop.length > 0 && (
+                      <div className="table-wrap">
+                        <table className="progress-table">
+                          <caption className="muted">{tW("lop.tieuDe")}</caption>
+                          <thead><tr><th scope="col">{tW("lop.cotLop")}</th><th scope="col">{tW("lop.cotNop")}</th><th scope="col">{tW("lop.cotPhanTram")}</th></tr></thead>
+                          <tbody>
+                            {theoLop.map((l) => (
+                              <tr key={l.lop}>
+                                <th scope="row">{l.lop || tW("lop.chuaXepLop")}</th>
+                                <td>{tW("lop.nopTren", { nop: l.nop, tong: l.tong })}</td>
+                                <td>
+                                  <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.pt}%` }} /></span>
+                                  {l.pt}%
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                    <p className="row-actions"><a className="btn btn-primary" href={denBuoc[b.ma]}>{nutBuoc(b.ma)}</a></p>
+                  </>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="section" aria-labelledby="hk">
         <h2 id="hk">{t("adminHome.hocKyTieuDe")}</h2>
         {dsHocKy === null ? (
@@ -97,7 +179,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </ul>
         )}
         <p className="row-actions">
-          <a className="btn btn-primary" href={hocKy}>{dsHocKy && dsHocKy.length === 0 ? t("adminHome.taoDau") : t("adminHome.tatCa")}</a>
+          <a className="btn btn-secondary" href={hocKy}>{dsHocKy && dsHocKy.length === 0 ? t("adminHome.taoDau") : t("adminHome.tatCa")}</a>
         </p>
       </section>
       <section className="section" aria-labelledby="nk">

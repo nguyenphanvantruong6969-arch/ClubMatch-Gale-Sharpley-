@@ -1161,6 +1161,51 @@
       "tieuDe": "Activity log",
       "moTa": "Who changed what in your school's data, newest first. This page is read only.",
       "mo": "Open the log"
+    },
+    "thuatSi": {
+      "tieuDe": "Five steps to a club allocation",
+      "tienDo": "{xong} of {tong} steps done",
+      "taoHocKy": "Create a term",
+      "trangThai": {
+        "xong": "Done",
+        "dang": "In progress",
+        "chua": "Not started"
+      },
+      "buoc": {
+        "taoTruong": {
+          "ten": "Create the school",
+          "moTa": "Your school is on ClubMatch. You can change the email domain and members at any time.",
+          "nut": "Open members"
+        },
+        "nhapDanhSach": {
+          "ten": "Import the student list",
+          "moTa": "Upload the student list (email, name, class, student ID) so students join the right school and class.",
+          "nut": "Import the list"
+        },
+        "phatMa": {
+          "ten": "Give students their codes",
+          "moTa": "Create join codes for students and send them to the students or their homeroom teachers.",
+          "nut": "Create join codes"
+        },
+        "moDongCong": {
+          "ten": "Open and close sign-up",
+          "moTa": "Open sign-up so students choose clubs, see which classes are behind, then close it at the deadline.",
+          "nut": "Open the term"
+        },
+        "xepCongBo": {
+          "ten": "Allocate and publish",
+          "moTa": "Run trial allocations, compare them, choose one and publish the results to students.",
+          "nut": "Open the allocation page"
+        }
+      },
+      "lop": {
+        "tieuDe": "Submitted by class, slowest class first",
+        "cotLop": "Class",
+        "cotNop": "Submitted",
+        "cotPhanTram": "Rate",
+        "nopTren": "{nop} / {tong}",
+        "chuaXepLop": "No class yet"
+      }
     }
   },
   "congTab": {
@@ -1775,7 +1820,7 @@
   },
   "ketQua": {
     "tieuDe": "Club results",
-    "lede": "You have one club for each session. Below is your club, the reason, and why your other choices did not work out.",
+    "lede": "One card per session: the club you are in, why, and why your higher choices did not work out.",
     "chuaCo": "Your school has not published club results yet.",
     "veCong": "Back to clubs",
     "clbKhongRo": "Club (no longer listed)",
@@ -1794,7 +1839,8 @@
       "tieuDe": "Your lottery number",
       "so": "Lottery number: {so}",
       "khong": "Your lottery number was not needed this term.",
-      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it."
+      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it.",
+      "nhan": "Lottery number"
     },
     "dai": {
       "coKetQua": "Club results have been published.",
@@ -1919,7 +1965,10 @@
       "tieuDe": "Parents",
       "moTa": "Make a code so a parent can see your clubs and attendance. Parents can only look, not change anything.",
       "nut": "Open the parents section"
-    }
+    },
+    "banVao": "You're in {clb}",
+    "viSaoCaoHon": "Why your higher choices did not work out:",
+    "viSaoChuaVao": "Why your choices did not work out:"
   },
   "danhSach": {
     "tieuDe": "Club lists",

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — UX1 + UX2 (web): trang chủ quản trị thành thuật sĩ 5 bước; thẻ kết quả lớn cho học sinh, đọc một truy vấn
+
+- UX1: `/a/[org]` có thuật sĩ 5 bước (Tạo trường → Nhập danh sách → Phát mã → Mở/đóng cổng → Xếp và công bố) với thanh tiến độ; bước đang làm nền Clay Wash, có một nút chính và "việc tiếp theo" của học kỳ (dùng lại `viecTiepTheo`); khi cổng đang mở có bảng % đã nộp theo lớp, lớp chậm nhất ở trên. Hàm thuần `buocThuatSi`, `phanTramBuoc`, `phanTramTheoLop` trong `web/src/lib/trang_chu_admin/viec_tiep.ts`. Nút "Tất cả học kỳ" chuyển sang nút phụ (One Clay Action).
+- UX2: `/s/[org]/ket-qua` mỗi buổi MỘT thẻ lớn "Bạn vào CLB X" (giữ cách xưng "bạn" của trang), chip nguyện vọng, câu lý do, rồi một câu cho mỗi nguyện vọng CAO HƠN vì sao chưa vào (`lyDoCaoHon` trong `ly_do.ts`), phiếu bốc thăm khi bốc thăm quyết định. Bỏ danh sách các nguyện vọng thấp hơn.
+- UX2 SQL: `web/neon/migrations/20261220180000_ux2_ket_qua_cong_bo.sql`: bảng `ket_qua_cong_bo` dựng sẵn lúc học kỳ sang PUBLISHED (trigger `term_ket_qua_cong_bo`, chép lần xếp đã chọn kèm tên học kỳ, nhãn buổi, tên CLB của buổi; dựng một lần cho học kỳ đã công bố); RLS chỉ cho học sinh đọc dòng của mình; trigger chỉ đọc A6. `docKetQuaCuaToi` (`cua_toi.ts`) giờ là MỘT truy vấn (trước 4).
+- Tests: `tests/test_ux2_ket_qua_cong_bo.py` (14, thêm vào job `rls`), `web/tests/ux1_thuat_si.test.ts` (7).
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
