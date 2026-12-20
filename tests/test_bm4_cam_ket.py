@@ -167,3 +167,43 @@ def test_K6_an_danh_khong_tai_duoc_goi(pg):  # noqa: F811
 def test_K6_bang_goi_khong_doc_truc_tiep(pg):  # noqa: F811
     rc, out, err = _as(pg, "a1", _xep_tp(), "select count(*) from public.goi_tu_kiem;")
     assert (rc == 0 and out.splitlines()[-1] == "0") or "permission denied" in err, (out, err)
+
+
+# ------------------------------------------------------------------ sau kiểm tra độc lập (checker)
+@pytest.mark.parametrize("pha,thay", [("OPEN", "0"), ("CLOSED", "1"), ("DEMAND_REVIEW", "1")])
+def test_K7_khong_ai_doc_hat_giong_khi_cong_con_mo(pg, pha, thay):  # noqa: F811
+    pre = MO_TP + ("update public.term set phase = '%s' where id = '%s';" % (pha, G["TP"]) if pha != "OPEN" else "")
+    for vai in ("a1", "z1"):
+        rc, out, err = _as(pg, vai, pre, "select count(*) from public.term_lottery where term_id = '%s';" % G["TP"])
+        assert rc == 0, err
+        assert out.splitlines()[-1] == thay, (vai, pha)
+
+
+@pytest.mark.parametrize("vai", ["", "set local role service_role;"])
+@pytest.mark.parametrize("cot", ["seed = seed + 1", "muoi = repeat('0', 64)", "cam_ket = repeat('0', 64)",
+                                 "cam_ket_luc = now() + interval '1 day'"])
+def test_K8_hat_giong_va_cam_ket_khong_sua_duoc(pg, vai, cot):  # noqa: F811
+    rc, _, err = pg.psql("begin; %s %s update public.term_lottery set %s where term_id = '%s'; rollback;"
+                         % (MO_TP, vai, cot, G["TP"]))
+    assert rc != 0 and "hat_giong_da_khoa" in err
+
+
+def test_K9_chi_giu_goi_cua_5_lan_xep_moi_nhat(pg):  # noqa: F811
+    goi = json.dumps({"du_lieu": {}, "ket_qua": [], "bam_ket_qua": "b" * 64})
+
+    def lan(n, dau):
+        body = ""
+        for i in range(n):
+            body += ("r := public.ghi_lan_xep('%(t)s', '%(a)s', (select seed from public.term_lottery where term_id = '%(t)s'), "
+                     "'%(h)s', '%(h)s', %(rows)s); perform public.ghi_goi_tu_kiem((r -> 'data' ->> 'run_id')::uuid, '%(g)s'::jsonb);"
+                     % {"t": G["TP"], "a": U["a1"], "h": ("%x" % (dau + i)) * 64, "g": goi,
+                        "rows": _rows(_dong("s1", day="dP", club=None, rank=None))})
+        return "set local role service_role; do $x$ declare r jsonb; begin " + body + " end $x$; reset role; "
+
+    out = _chu(pg, CONG_BO_TP + "set local role service_role; select public.lay_hat_giong('%s', '%s'); reset role;"
+               % (G["TP"], U["a1"]) + lan(1, 1)
+               + lan(7, 2)
+               + "select count(*), count(*) filter (where exists (select 1 from public.allocation_run x "
+               "where x.id = run_id and x.chosen_at is not null)) from public.goi_tu_kiem;")
+    # (lần xếp mới xoá lần đã chọn - SUA-F1 - nên lần đã chọn luôn là lần mới nhất và nằm trong 5 gói được giữ)
+    assert out[-1] == "5|0"

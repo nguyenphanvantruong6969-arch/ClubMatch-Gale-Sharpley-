@@ -52,6 +52,29 @@ drop trigger if exists term_cam_ket_hat_giong on public.term;
 create trigger term_cam_ket_hat_giong after update of phase on public.term
   for each row execute function app.cam_ket_hat_giong();
 
+-- Hạt giống giờ có từ lúc mở cổng, nên KHÔNG ai (kể cả quản trị trường) đọc được nó khi cổng còn mở: chính sách HẠN CHẾ cộng thêm
+-- (AND với chính sách cho phép hiện có, không thay nó). Động cơ đọc hạt giống qua lay_hat_giong (service_role), không qua RLS.
+drop policy if exists term_lottery_sau_dong_cong on public.term_lottery;
+create policy term_lottery_sau_dong_cong on public.term_lottery as restrictive for select to authenticated
+  using (exists (select 1 from public.term t where t.id = term_id and t.phase not in ('SETUP', 'PRECHECK', 'OPEN')));
+
+-- Hạt giống, muối và cam kết không bao giờ đổi sau khi ghi (kể cả bằng service_role): đổi là làm cam kết vô nghĩa.
+-- Xoá cả dòng vẫn được (xoá học kỳ thì dòng đi theo).
+create or replace function app.khoa_term_lottery() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if new.seed is distinct from old.seed or new.muoi is distinct from old.muoi or new.cam_ket is distinct from old.cam_ket
+     or new.cam_ket_luc is distinct from old.cam_ket_luc or new.term_id is distinct from old.term_id then
+    raise exception 'hat_giong_da_khoa' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+revoke all on function app.khoa_term_lottery() from public, anonymous;
+drop trigger if exists term_lottery_khoa on public.term_lottery;
+create trigger term_lottery_khoa before update on public.term_lottery
+  for each row execute function app.khoa_term_lottery();
+
 -- ------------------------------------------------------------------ gói tự kiểm
 create table if not exists public.goi_tu_kiem (
   run_id      uuid primary key references public.allocation_run (id) on delete cascade,
@@ -87,6 +110,12 @@ begin
   insert into public.goi_tu_kiem (run_id, term_id, org_id, du_lieu, ket_qua, bam_ket_qua)
   values (r.id, r.term_id, r.org_id, p_goi -> 'du_lieu', p_goi -> 'ket_qua', p_goi ->> 'bam_ket_qua')
   on conflict (run_id) do nothing;
+  -- Chỉ giữ gói của lần đã chọn và 5 lần xếp thử mới nhất của học kỳ (mỗi gói tới 8 MB, tối đa 20 lần xếp mỗi giờ).
+  delete from public.goi_tu_kiem g
+   where g.term_id = r.term_id
+     and not exists (select 1 from public.allocation_run x where x.id = g.run_id and x.chosen_at is not null)
+     and g.run_id not in (select x.id from public.allocation_run x join public.goi_tu_kiem y on y.run_id = x.id
+                          where x.term_id = r.term_id order by x.created_at desc limit 5);
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('run_id', r.id));
 end $$;
 revoke all on function public.ghi_goi_tu_kiem(uuid, jsonb) from public, anonymous, authenticated;

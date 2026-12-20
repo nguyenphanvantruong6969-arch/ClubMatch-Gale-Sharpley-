@@ -918,7 +918,7 @@
       "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
       "daCongBo": "Results are published. The chosen allocation can no longer change.",
       "hatGiong": "Lottery seed for this term: {seed}. The server created it once and locked it, so re-running on the same data always gives the same result.",
-      "hatGiongChua": "The server will create and lock the lottery seed on the first run.",
+      "hatGiongChua": "The server created and locked the lottery seed when sign-up opened; it appears here once sign-up closes (nobody can see it while sign-up is open, admins included).",
       "xepNut": "Run a trial allocation",
       "xepGhiChu": "Takes a few seconds to a minute. Trial runs are not shown to students.",
       "lanXep": "Allocation runs",
@@ -1263,7 +1263,9 @@
     "quayLai": "Back",
     "tiep": "Continue",
     "nop": "Submit form",
-    "nopLai": "Submit again"
+    "nopLai": "Submit again",
+    "camKetBocTham": "This term's lottery was locked and its commitment published before you choose, so nobody can change it after seeing the choices.",
+    "camKetXem": "See the commitment"
   },
   "thuThach": {
     "ds": {
@@ -2192,7 +2194,9 @@
       "sai_bam_truoc": "the row before was replaced",
       "sai_noi_dung": "the content was edited"
     },
-    "chuoiLoi": "The hash chain could not be checked right now."
+    "chuoiLoi": "The hash chain could not be checked right now.",
+    "kiemChuoi": "Check the hash chain",
+    "kiemChuoiMoTa": "Recompute the hash of every log row of the school to make sure none was edited or removed."
   },
   "bs2": {
     "tieuDe": "Round 2: pick clubs with free seats",

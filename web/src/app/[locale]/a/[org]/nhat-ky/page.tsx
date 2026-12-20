@@ -33,8 +33,11 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
-  const loc = docBoLoc(await searchParams);
-  const [r, chuoi] = await Promise.all([docNhatKy(p.rest, o.data.id, loc), kiemChuoi(p.rest, o.data.id)]);
+  const sp = await searchParams;
+  const loc = docBoLoc(sp);
+  // BM5: kiểm chuỗi băm tính lại băm của MỌI dòng của trường, nên chỉ chạy khi admin bấm (?kiem=chuoi), không chạy mỗi lần mở trang.
+  const coKiem = sp.kiem === "chuoi";
+  const [r, chuoi] = await Promise.all([docNhatKy(p.rest, o.data.id, loc), coKiem ? kiemChuoi(p.rest, o.data.id) : Promise.resolve(null)]);
   const goc = hrefCong(locale, `/a/${org}/nhat-ky`);
   return (
     <div className="wrap page portal">
@@ -45,7 +48,12 @@ export default async function Page({ params, searchParams }: {
       </div>
       <section className="section" aria-labelledby="chuoi-bam">
         <h2 id="chuoi-bam">{t("chuoiTieuDe")}</h2>
-        {!chuoi.ok || !chuoi.data ? (
+        {!chuoi ? (
+          <>
+            <p className="muted">{t("kiemChuoiMoTa")}</p>
+            <p><a className="btn btn-secondary" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
+          </>
+        ) : !chuoi.ok || !chuoi.data ? (
           <p className="muted">{t("chuoiLoi")}</p>
         ) : (
           <>

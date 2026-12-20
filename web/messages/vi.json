@@ -918,7 +918,7 @@
       "chuaDenLuc": "Chỉ xếp được sau khi đóng cổng đăng ký và trước khi công bố kết quả.",
       "daCongBo": "Kết quả đã công bố. Lần xếp đã chọn không đổi được nữa.",
       "hatGiong": "Số bốc thăm của học kỳ: {seed}. Máy chủ tạo một lần và khoá lại, nên xếp lại trên cùng dữ liệu luôn ra cùng kết quả.",
-      "hatGiongChua": "Số bốc thăm sẽ được máy chủ tạo và khoá ở lần xếp đầu tiên.",
+      "hatGiongChua": "Số bốc thăm đã được máy chủ tạo và khoá lúc mở cổng; số hiện ở đây sau khi đóng cổng (khi cổng còn mở không ai xem được, kể cả quản trị).",
       "xepNut": "Xếp thử",
       "xepGhiChu": "Mất khoảng vài giây đến một phút. Lần xếp thử chưa công bố cho học sinh.",
       "lanXep": "Các lần xếp",
@@ -1263,7 +1263,9 @@
     "quayLai": "Quay lại",
     "tiep": "Tiếp tục",
     "nop": "Nộp phiếu",
-    "nopLai": "Nộp lại"
+    "nopLai": "Nộp lại",
+    "camKetBocTham": "Số bốc thăm của học kỳ đã được khoá và công bố mã cam kết trước khi em chọn, nên không ai đổi được sau khi thấy nguyện vọng.",
+    "camKetXem": "Xem mã cam kết"
   },
   "thuThach": {
     "ds": {
@@ -2192,7 +2194,9 @@
       "sai_bam_truoc": "dòng trước đã bị thay",
       "sai_noi_dung": "nội dung đã bị sửa"
     },
-    "chuoiLoi": "Chưa kiểm được chuỗi băm lúc này."
+    "chuoiLoi": "Chưa kiểm được chuỗi băm lúc này.",
+    "kiemChuoi": "Kiểm chuỗi băm",
+    "kiemChuoiMoTa": "Tính lại băm của mọi dòng nhật ký của trường để chắc không dòng nào bị sửa hay xoá."
   },
   "bs2": {
     "tieuDe": "Vòng 2: chọn CLB còn chỗ",

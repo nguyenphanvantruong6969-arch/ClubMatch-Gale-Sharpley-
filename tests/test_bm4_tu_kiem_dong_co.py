@@ -87,8 +87,27 @@ def test_T3_script_dat_va_truot(chay, tu_kiem, mau, tmp_path):  # noqa: F811
     assert [d for _, d, _ in tu_kiem.kiem(sua, chay, str(tmp_path))] == [True, True, False]
     assert [d for _, d, _ in tu_kiem.kiem(dict(goi, hat_giong=8), chay, str(tmp_path))][0] is False
     assert [d for _, d, _ in tu_kiem.kiem(dict(goi, muoi="cd" * 32), chay, str(tmp_path))][0] is False
+    # không có mã cam kết nào để so: không đạt; mã tự chép (--cam-ket) khác mã trong gói: không đạt
+    assert [d for _, d, _ in tu_kiem.kiem(dict(goi, cam_ket=None), chay, str(tmp_path))][0] is False
+    assert [d for _, d, _ in tu_kiem.kiem(dict(goi, cam_ket=None), chay, str(tmp_path), goi["cam_ket"])][0] is True
+    assert [d for _, d, _ in tu_kiem.kiem(goi, chay, str(tmp_path), "0" * 64)][0] is False
     p = tmp_path / "goi.json"
     p.write_text(json.dumps({"ok": True, "errors": [], "data": goi}), encoding="utf-8")
     assert tu_kiem.main([str(p)]) == 0
+    assert tu_kiem.main([str(p), "--cam-ket", goi["cam_ket"]]) == 0
+    assert tu_kiem.main([str(p), "--cam-ket", "1" * 64]) == 1
     p.write_text(json.dumps(sua), encoding="utf-8")
     assert tu_kiem.main([str(p)]) == 1
+
+
+def test_T4_ma_co_khoang_trang_va_ma_la(chay, mau, tmp_path):  # noqa: F811
+    # động cơ bỏ khoảng trắng đầu/cuối mã: gói vẫn tái lập đúng và không chứa mã gốc
+    du_lieu = copy.deepcopy(mau)
+    for h in du_lieu["hocSinh"]:
+        h["ma"] = "  %s " % h["ma"]
+    goc = chay.xep(du_lieu, 9, thu_muc_tam=str(tmp_path))["data"]
+    goi = goc["goi_tu_kiem"]
+    lai = chay.xep(goi["du_lieu"], 9, thu_muc_tam=str(tmp_path))["data"]
+    assert chay.goi_tu_kiem(goi["du_lieu"], lai["rows"]) == goi
+    # dòng có mã không có trong đầu vào: không có gói, chứ không để lộ mã gốc
+    assert chay.goi_tu_kiem(mau, [["MA-LA-999", "T2", "CLB001", None, None, None]]) is None

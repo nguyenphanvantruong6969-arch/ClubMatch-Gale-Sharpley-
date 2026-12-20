@@ -6,6 +6,11 @@
 --  * chuoi_so = số thứ tự trong chuỗi (1, 2, ...), gán DƯỚI khoá (id identity lấy trước trigger nên không dùng id để xếp chuỗi).
 --  * bam = SHA-256 của bản ghi chuẩn hoá: mỗi trường ghi dạng "độ_dài:giá_trị" (không nhầm ranh giới), thời điểm theo UTC,
 --    jsonb ở dạng văn bản chuẩn của Postgres; null ghi là "-" (khác chuỗi rỗng "0:").
+--    Tính lại ngoài Postgres: lấy before/after đúng dạng văn bản `jsonb::text` của Postgres (khoảng trắng, thứ tự khoá đã chuẩn hoá),
+--    không tự in lại JSON (tests/test_bm5_chuoi_bam.py C5 làm mẫu).
+--  * Khoá cố vấn mới giữ tới hết giao dịch: một giao dịch ghi nhật ký cho NHIỀU trường (vd. quét lời mời hết hạn của cron) giữ khoá
+--    của từng trường tới cuối; hai giao dịch như vậy chạy song song theo thứ tự trường ngược nhau có thể gặp deadlock (40P01, Postgres
+--    huỷ một bên, thử lại được). Hiện chỉ cron làm vậy và chạy một lượt một lúc.
 --  * Chỉ thêm: dòng CŨ (trước migration) giữ nguyên, ba cột mới để null, không UPDATE dòng nào. Trigger chỉ-thêm cũ vẫn chặn sửa/xoá.
 --  * Giới hạn: xoá vài dòng CUỐI chuỗi không để lại dấu trong chính chuỗi. `kiem_chuoi_audit` trả băm đầu chuỗi (dong_cuoi) để ghi
 --    ra ngoài (biên bản, bản sao lưu) và so lần sau.
