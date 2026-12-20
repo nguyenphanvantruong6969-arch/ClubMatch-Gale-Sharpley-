@@ -29,13 +29,20 @@ def _ds(actor, che_do, lop=None, ma=None, org=ORG1):
         org, U[actor], che_do, "'%s'" % lop if lop else "null", "'%s'" % ma if ma else "null")
 
 
-def _ghi(actor, che_do, ids, base=1, org=ORG1, goi_y=None):
+def _ghi(actor, che_do, ids, base=1, org=ORG1, goi_y=None, cu="array[]::uuid[]"):
+    """cu: bieu thuc SQL cho mang id ma cu can thu hoi (mac dinh rong)."""
     n = len(ids)
     goi_y = goi_y or ["AB%02d" % (base + i) for i in range(n)]
-    return "app.md3_ghi_ma('%s', '%s', '%s', array[%s]::uuid[], array[%s]::bytea[], array[%s]::text[], 1::smallint)" % (
+    return "app.md3_ghi_ma('%s', '%s', '%s', array[%s]::uuid[], array[%s]::bytea[], array[%s]::text[], %s, 1::smallint)" % (
         org, U[actor], che_do, ",".join("'%s'" % x for x in ids),
         ",".join("'%s'" % _bam(base + i).replace("\\\\", "\\") for i in range(n)),
-        ",".join("'%s'" % g for g in goi_y))
+        ",".join("'%s'" % g for g in goi_y), cu)
+
+
+def _cu(ids):
+    """Id ma dang hieu luc cua cac dong roster (nhu md3_ds_phat tra ve luc doc)."""
+    return ("(select array_agg(d.id) from public.ma_dang_nhap d where d.trang_thai = 'hieu_luc' and d.roster_id in (%s))"
+            % ",".join("'%s'" % x for x in ids))
 
 
 def _sv(pg, body, pre=""):  # noqa: F811
@@ -73,12 +80,46 @@ def test_cap_lai_lop_thu_hoi_ma_cu(pg):  # noqa: F811
                   "select trang_thai, count(*) from public.ma_dang_nhap group by 1 order by 1;"
                   "select action || ':' || (after->>'so_ma') || ':' || (after->>'thu_hoi') || ':' || actor_id "
                   "from public.audit_log where action like '%%ma_dang_nhap' order by id;"
-                  % (_ghi("a1", "moi", R), _ds("a1", "lop", lop="10A1"), _ghi("a1", "lop", R[:2], base=20)))
+                  % (_ghi("a1", "moi", R), _ds("a1", "lop", lop="10A1"), _ghi("a1", "lop", R[:2], base=20, cu=_cu(R[:2]))))
     ds = _j(out[1])
     assert sorted(x["ma_hs"] for x in ds["data"]) == ["HS1", "HS2"]
+    assert all(x["ma_cu"] for x in ds["data"])
     assert _j(out[2])["data"] == {"so_ma": 2, "thu_hoi": 2}
     assert out[3:5] == ["da_thu_hoi|2", "hieu_luc|4"]
     assert out[5:] == ["phat_ma_dang_nhap:4:0:%s" % U["a1"], "cap_lai_ma_dang_nhap:2:2:%s" % U["a1"]]
+
+
+def test_nhat_ky_tung_dong_co_nguoi_lam(pg):  # noqa: F811
+    out = _sv(pg, "select %s::text; reset role; select count(*) || ':' || count(*) filter (where actor_id = '%s') "
+                  "from public.audit_log where entity = 'ma_dang_nhap';" % (_ghi("a1", "moi", R), U["a1"]))
+    assert out[-1] == "4:4"
+
+
+def test_bam_hai_lan_khong_thu_hoi_ma_cua_pdf_kia(pg):  # noqa: F811
+    """Hai lan cap lai cung doc ma cu M; lan B ghi truoc. Lan A ghi sau -> thu_lai, ma cua B van hieu luc."""
+    cu = "(select array_agg(id) from tmp_cu)"
+    pre = "create temp table tmp_cu as select null::uuid as id limit 0;"
+    out = _sv(pg, "select %s::text; reset role; insert into tmp_cu select d.id from public.ma_dang_nhap d "
+                  "where d.roster_id = '%s'; grant select on tmp_cu to service_role; set local role service_role;"
+                  "select %s::text; select %s::text; reset role;"
+                  "select goi_y from public.ma_dang_nhap where roster_id = '%s' and trang_thai = 'hieu_luc';"
+                  % (_ghi("a1", "moi", R[:1]), R[0], _ghi("a1", "nguoi", R[:1], base=30, goi_y=["BBBB"], cu=cu),
+                     _ghi("a1", "nguoi", R[:1], base=40, goi_y=["AAAA"], cu=cu), R[0]), pre=pre)
+    assert _j(out[1])["ok"] is True
+    assert _j(out[2])["errors"][0]["code"] == "thu_lai"
+    assert out[3] == "BBBB"
+
+
+def test_moi_khong_nhan_ma_cu(pg):  # noqa: F811
+    out = _sv(pg, "select %s::text; select %s::text;" % (_ghi("a1", "moi", R[:1]), _ghi("a1", "moi", R[1:2], cu=_cu(R[:1]))))
+    assert _j(out[1])["errors"][0]["code"] == "du_lieu_sai"
+
+
+def test_ds_moi_toi_da_2000(pg):  # noqa: F811
+    nap = ("insert into public.roster_entry (org_id, full_name, student_code) "
+           "select '%s', 'HS ' || g, 'M' || g from generate_series(1, 2100) g;" % ORG1)
+    out = _sv(pg, "select jsonb_array_length(%s -> 'data');" % _ds("a1", "moi"), pre=nap)
+    assert out == ["2000"]
 
 
 def test_cap_lai_mot_nguoi(pg):  # noqa: F811
@@ -112,7 +153,9 @@ def test_chi_doc_thi_tu_choi(pg):  # noqa: F811
 
 
 @pytest.mark.parametrize("body", [
-    "app.md3_ghi_ma('%s', '%s', 'moi', array[]::uuid[], array[]::bytea[], array[]::text[], 1::smallint)" % (ORG1, U["a1"]),
+    "app.md3_ghi_ma('%s', '%s', 'moi', array[]::uuid[], array[]::bytea[], array[]::text[], array[]::uuid[], 1::smallint)" % (ORG1, U["a1"]),
+    "app.md3_ghi_ma('%s', '%s', null, array['%s']::uuid[], array['\\x%s']::bytea[], array['AB01']::text[], array[]::uuid[], 1::smallint)" % (ORG1, U["a1"], R[0], "01" * 32),
+    "app.md3_ds_phat('%s', '%s', null, null, null)" % (ORG1, U["a1"]),
     "app.md3_ds_phat('%s', '%s', 'xoa', null, null)" % (ORG1, U["a1"]),
     "app.md3_ds_phat('%s', '%s', 'lop', '  ', null)" % (ORG1, U["a1"]),
 ])
@@ -140,6 +183,6 @@ def test_phat_800_ma_mot_lenh(pg):  # noqa: F811
     body = ("select (app.md3_ghi_ma('%s', '%s', 'moi', (select array_agg(id order by id) from public.roster_entry "
             "where student_code like 'M%%'), (select array_agg(decode(md5(g::text) || md5(g::text), 'hex') order by g) "
             "from generate_series(1, 800) g), (select array_agg('ZZ' || lpad((g %% 100)::text, 2, '0') order by g) "
-            "from generate_series(1, 800) g), 1::smallint) ->> 'ok');" % (ORG1, U["a1"]))
+            "from generate_series(1, 800) g), array[]::uuid[], 1::smallint) ->> 'ok');" % (ORG1, U["a1"]))
     out = _sv(pg, body, pre=nap)
     assert out == ["true"]

@@ -2,11 +2,11 @@
 
 ## 2026-12-20 — MD3 (web): phát mã đăng nhập cá nhân + phiếu PDF theo lớp
 
-- SQL `web/neon/migrations/20261220120000_md3_phat_ma.sql` (chỉ `service_role` gọi): `app.md3_ds_phat` (ai cần mã: chưa có mã / cả một lớp / một người theo mã HS), `app.md3_ghi_ma` (MỘT lệnh: thu hồi mã cũ khi cấp lại, thêm mã mới, một dòng `audit_log` tổng không có mã; hai admin phát cùng lúc -> `thu_lai`, không ghi gì). Cả hai kiểm người gọi là school_admin đang hoạt động và từ chối khi chế độ chỉ đọc bật.
+- SQL `web/neon/migrations/20261220120000_md3_phat_ma.sql` (chỉ `service_role` gọi): `app.md3_ds_phat` (ai cần mã: chưa có mã / cả một lớp / một người theo mã HS), `app.md3_ghi_ma` (MỘT lệnh: chỉ thu hồi đúng các mã cũ đã thấy lúc đọc, thêm mã mới, một dòng `audit_log` tổng không có mã; bấm hai lần / hai admin cùng lúc -> `thu_lai`, không ghi gì, nên không bao giờ thu hồi mã vừa in trong một PDF khác). Mỗi lần phát tối đa 2000 người (PDF < 4,5 MB). `app.audit_ma_dang_nhap` ghi người làm cho từng dòng khi gọi từ máy chủ. Cả hai kiểm người gọi là school_admin đang hoạt động và từ chối khi chế độ chỉ đọc bật.
 - `web/src/lib/ma_ca_nhan/phat.ts`: `docPepper` (thiếu `MA_DANG_NHAP_PEPPER` ≥ 32 ký tự -> `chua_cau_hinh`), `taoLo` (taoMa + bamMa, không trùng trong lô), `phatMa`, `xepPhieu` (giáo viên trước, lớp theo số tự nhiên, tên tiếng Việt). Mã gốc chỉ nằm trong bộ nhớ của yêu cầu.
 - `web/src/lib/ma_ca_nhan/phieu_pdf.ts` (pdf-lib 1.17.1 + @pdf-lib/fontkit 1.1.1, ghim phiên bản; phông Be Vietnam Pro OFL chép vào `web/src/lib/ma_ca_nhan/phong/`): A4, 8 phiếu/trang, mỗi lớp trang mới, QR vẽ vector tới `/vao#ma=…` (mã nằm sau `#`, không tới máy chủ qua URL). 800 phiếu ~1–2 s (đích < 10 s).
-- `POST /api/ma-dang-nhap/phat` (kiểm cùng gốc chống CSRF, `Cache-Control: no-store`, không Blob, không log) và mục "Mã đăng nhập cá nhân" ở `/a/[org]/thanh-vien` (`MaDangNhap.tsx`, `docTinhTrangMa`): phát cho người chưa có mã, cấp lại cả lớp, cấp lại một người. `next.config.ts` kèm phông vào hàm. Câu chữ `maDangNhap` vi/en, lỗi `thu_lai`, `khong_co_ai_can_ma`.
-- Tests: `tests/test_md3_phat_ma.py` (20, thêm vào job `rls`), `web/tests/md3_phat_ma.test.ts` (15: băm đúng, mã không vào CSDL/console, 800 phiếu < 10 s, QR phủ đúng ô tối).
+- `POST /api/ma-dang-nhap/phat` (`xu_ly_phat.ts`: đọc + sinh mã trong bộ nhớ -> dựng PDF -> rồi mới ghi, nên PDF lỗi thì không mã nào đổi; kiểm cùng gốc chống CSRF, `Cache-Control: no-store`, không Blob, không log) và mục "Mã đăng nhập cá nhân" ở `/a/[org]/thanh-vien` (`MaDangNhap.tsx`, `docTinhTrangMa`): phát cho người chưa có mã, cấp lại cả lớp, cấp lại một người. `next.config.ts` kèm phông vào hàm. Câu chữ `maDangNhap` vi/en, lỗi `thu_lai`, `khong_co_ai_can_ma`.
+- Tests: `tests/test_md3_phat_ma.py` (26, thêm vào job `rls`), `web/tests/md3_phat_ma.test.ts` (20: băm đúng, mã không vào CSDL/console, 800 phiếu < 10 s, QR phủ đúng ô tối).
 
 ## 2026-12-20 — MD2 (web): lược đồ mã đăng nhập cá nhân
 

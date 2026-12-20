@@ -5,7 +5,8 @@ vi.mock("server-only", () => ({}));
 import { PDFDocument } from "pdf-lib";
 import QRCode from "qrcode";
 import { bamMa, chuanHoa, kiemMa, taoMa } from "../src/lib/ma_ca_nhan/ma";
-import { docPepper, phatMa, taoLo, xepPhieu, type DongPhat, type Phieu } from "../src/lib/ma_ca_nhan/phat";
+import { chuanBiPhat, docPepper, ghiPhat, taoLo, xepPhieu, type DongPhat, type Phieu } from "../src/lib/ma_ca_nhan/phat";
+import { xuLyPhat, type PhuThuoc } from "../src/lib/ma_ca_nhan/xu_ly_phat";
 import { duongQr, nhomTheoLop, taoPhieuPdf, type NhanPhieu } from "../src/lib/ma_ca_nhan/phieu_pdf";
 
 const PEPPER = "p".repeat(40);
@@ -49,32 +50,39 @@ describe("MD3 taoLo", () => {
   });
 });
 
-describe("MD3 phatMa", () => {
+const dongCan = (n: number) => dong(n).map((d, i) => ({ ...d, ma_cu: i === 0 ? "00000000-0000-4000-8000-0000000000aa" : null }));
+
+describe("MD3 chuanBiPhat / ghiPhat", () => {
   it("thiếu pepper: chua_cau_hinh, không gọi CSDL", async () => {
     const sql = vi.fn();
-    const kq = await phatMa(sql as never, { orgId: "o", uid: "u", cheDo: "moi" }, {});
+    const kq = await chuanBiPhat(sql as never, { orgId: "o", uid: "u", cheDo: "moi" }, {});
     expect(kq.errors[0].code).toBe("chua_cau_hinh");
     expect(sql).not.toHaveBeenCalled();
   });
 
-  it("ghi băm (hex) và gợi ý; mã gốc chỉ có trong phiếu trả về, không vào CSDL, không ra console", async () => {
+  it("ghi băm (hex), gợi ý và đúng các mã cũ đã đọc; mã gốc không vào CSDL, không ra console", async () => {
     const goi: unknown[][] = [];
     const sql = vi.fn(async (_t: string, p: unknown[]) => {
       goi.push(p);
       return goi.length === 1
-        ? [{ kq: { ok: true, data: dong(3), errors: [] } }]
-        : [{ kq: { ok: true, data: { so_ma: 3, thu_hoi: 0 }, errors: [] } }];
+        ? [{ kq: { ok: true, data: dongCan(3), errors: [] } }]
+        : [{ kq: { ok: true, data: { so_ma: 3, thu_hoi: 1 }, errors: [] } }];
     });
     const log = vi.spyOn(console, "log");
     const err = vi.spyOn(console, "error");
-    const kq = await phatMa(sql as never, { orgId: "o", uid: "u", cheDo: "moi" }, ENV);
-    expect(kq.ok).toBe(true);
-    const phieu = kq.data!.phieu;
-    const [, , cheDo, ids, bam, goiY, phienBan] = goi[1];
-    expect(cheDo).toBe("moi");
+    const a = { orgId: "o", uid: "u", cheDo: "lop" as const };
+    const lo = await chuanBiPhat(sql as never, { ...a, lop: "10A1" }, ENV);
+    expect(lo.ok).toBe(true);
+    expect(sql).toHaveBeenCalledTimes(1); // bước 1 chưa ghi gì
+    const gh = await ghiPhat(sql as never, a, lo.data!);
+    expect(gh.data).toEqual({ soMa: 3, thuHoi: 1 });
+    const phieu = lo.data!.phieu;
+    const [, , cheDo, ids, bam, goiY, cu, phienBan] = goi[1];
+    expect(cheDo).toBe("lop");
     expect(ids).toEqual(dong(3).map((d) => d.id));
     expect(bam).toEqual(phieu.map((p) => bamMa(p.ma, PEPPER)));
     expect(goiY).toEqual(phieu.map((p) => chuanHoa(p.ma).slice(-4)));
+    expect(cu).toEqual(["00000000-0000-4000-8000-0000000000aa"]);
     expect(phienBan).toBe(1);
     const chuoiCsdl = JSON.stringify(goi);
     for (const p of phieu) {
@@ -85,22 +93,89 @@ describe("MD3 phatMa", () => {
     expect(err).not.toHaveBeenCalled();
   });
 
-  it("lỗi từ CSDL được trả nguyên mã; danh sách rỗng -> khong_co_ai_can_ma", async () => {
+  it("lỗi từ CSDL được trả nguyên mã; danh sách rỗng -> khong_co_ai_can_ma; chế độ lạ -> du_lieu_sai", async () => {
     const loi = vi.fn(async () => [{ kq: { ok: false, data: null, errors: [{ code: "khong_du_quyen", params: {} }] } }]);
-    expect((await phatMa(loi as never, { orgId: "o", uid: "u", cheDo: "moi" }, ENV)).errors[0].code).toBe("khong_du_quyen");
+    expect((await chuanBiPhat(loi as never, { orgId: "o", uid: "u", cheDo: "moi" }, ENV)).errors[0].code).toBe("khong_du_quyen");
     const rong = vi.fn(async () => [{ kq: { ok: true, data: [], errors: [] } }]);
-    expect((await phatMa(rong as never, { orgId: "o", uid: "u", cheDo: "moi" }, ENV)).errors[0].code).toBe("khong_co_ai_can_ma");
-    expect(rong).toHaveBeenCalledTimes(1);
-    const thuLai = vi.fn()
-      .mockResolvedValueOnce([{ kq: { ok: true, data: dong(1), errors: [] } }])
-      .mockResolvedValueOnce([{ kq: { ok: false, data: null, errors: [{ code: "thu_lai", params: {} }] } }]);
-    expect((await phatMa(thuLai as never, { orgId: "o", uid: "u", cheDo: "moi" }, ENV)).errors[0].code).toBe("thu_lai");
+    expect((await chuanBiPhat(rong as never, { orgId: "o", uid: "u", cheDo: "moi" }, ENV)).errors[0].code).toBe("khong_co_ai_can_ma");
+    const sql = vi.fn();
+    expect((await chuanBiPhat(sql as never, { orgId: "o", uid: "u", cheDo: "xoa" as never }, ENV)).errors[0].code).toBe("du_lieu_sai");
+    expect(sql).not.toHaveBeenCalled();
+  });
+});
+
+describe("MD3 xuLyPhat (route)", () => {
+  const SITE = "https://clubmatch.example";
+  const ORG = "11111111-1111-4111-8111-111111111111";
+  const form = (o: Record<string, string> = {}) => {
+    const f = new FormData();
+    for (const [k, v] of Object.entries({ locale: "vi", org: "thpt-thu", orgId: ORG, che_do: "moi", ...o })) f.set(k, v);
+    return f;
+  };
+  const req = (origin: string | null, f = form()) =>
+    new Request(`${SITE}/api/ma-dang-nhap/phat`, { method: "POST", body: f, headers: origin ? { origin } : {} });
+  const deps = (sql: ReturnType<typeof vi.fn>, over: Partial<PhuThuoc> = {}): PhuThuoc => ({
+    siteUrl: SITE,
+    phien: async () => ({ uid: "22222222-2222-4222-8222-222222222222" }),
+    sql: () => sql as never,
+    nhan: async () => ({ ...NHAN, tenTep: "ma" }),
+    tenTruong: async () => "THPT Thử",
+    phong: async () => ({ thuong: phong("Regular"), dam: phong("Bold") }),
+    env: ENV,
+    ...over,
+  });
+  const sqlOk = () => vi.fn()
+    .mockResolvedValueOnce([{ kq: { ok: true, data: dongCan(2), errors: [] } }])
+    .mockResolvedValueOnce([{ kq: { ok: true, data: { so_ma: 2, thu_hoi: 1 }, errors: [] } }]);
+
+  it("khác gốc hoặc thiếu Origin -> 403, không chạm CSDL", async () => {
+    const sql = sqlOk();
+    expect((await xuLyPhat(req("https://evil.example"), deps(sql))).status).toBe(403);
+    expect((await xuLyPhat(req(null), deps(sql))).status).toBe(403);
+    expect(sql).not.toHaveBeenCalled();
   });
 
-  it("chế độ lạ -> du_lieu_sai", async () => {
-    const sql = vi.fn();
-    expect((await phatMa(sql as never, { orgId: "o", uid: "u", cheDo: "xoa" as never }, ENV)).errors[0].code).toBe("du_lieu_sai");
-    expect(sql).not.toHaveBeenCalled();
+  it("chưa đăng nhập -> quay lại trang với khong_dang_nhap", async () => {
+    const r = await xuLyPhat(req(SITE), deps(sqlOk(), { phien: async () => ({ loi: "canDangNhap" as const }) }));
+    expect(r.status).toBe(303);
+    expect(r.headers.get("location")).toContain("loi=khong_dang_nhap");
+  });
+
+  it("uid lấy từ phiên, không từ form; lỗi quyền của CSDL đưa về trang", async () => {
+    const sql = vi.fn(async () => [{ kq: { ok: false, data: null, errors: [{ code: "khong_du_quyen", params: {} }] } }]);
+    const r = await xuLyPhat(req(SITE, form({ uid: "33333333-3333-4333-8333-333333333333" })), deps(sql));
+    expect(r.headers.get("location")).toContain("loi=khong_du_quyen");
+    expect((sql.mock.calls[0] as unknown[][])[1][1]).toBe("22222222-2222-4222-8222-222222222222");
+  });
+
+  it("thành công: PDF, no-store; ghi SAU khi dựng PDF", async () => {
+    const sql = sqlOk();
+    const r = await xuLyPhat(req(SITE), deps(sql));
+    expect(r.status).toBe(200);
+    expect(r.headers.get("content-type")).toBe("application/pdf");
+    expect(r.headers.get("cache-control")).toContain("no-store");
+    expect((await PDFDocument.load(new Uint8Array(await r.arrayBuffer()))).getPageCount()).toBeGreaterThan(0);
+    expect(sql).toHaveBeenCalledTimes(2);
+  });
+
+  it("dựng PDF lỗi (thiếu phông) -> không ghi gì", async () => {
+    const sql = sqlOk();
+    const r = await xuLyPhat(req(SITE), deps(sql, { phong: async () => { throw new Error("ENOENT"); } }));
+    expect(r.headers.get("location")).toContain("loi=loi_chung");
+    expect(sql).toHaveBeenCalledTimes(0);
+    const sql2 = sqlOk();
+    const r2 = await xuLyPhat(req(SITE), deps(sql2, { phong: async () => ({ thuong: new Uint8Array([1, 2, 3]), dam: new Uint8Array([1]) }) }));
+    expect(r2.headers.get("location")).toContain("loi=loi_chung");
+    expect(sql2).toHaveBeenCalledTimes(1); // chỉ bước đọc
+  });
+
+  it("ghi báo thu_lai (bấm hai lần) -> quay lại trang, không trả PDF", async () => {
+    const sql = vi.fn()
+      .mockResolvedValueOnce([{ kq: { ok: true, data: dongCan(1), errors: [] } }])
+      .mockResolvedValueOnce([{ kq: { ok: false, data: null, errors: [{ code: "thu_lai", params: {} }] } }]);
+    const r = await xuLyPhat(req(SITE), deps(sql));
+    expect(r.status).toBe(303);
+    expect(r.headers.get("location")).toContain("loi=thu_lai");
   });
 });
 
@@ -154,11 +229,10 @@ describe("MD3 tình trạng mã (trang admin)", () => {
 
 describe("MD3 route và bố cục", () => {
   const nguon = (p: string) => readFileSync(p, "utf8");
-  it("route PDF kiểm cùng gốc, không lưu Blob, không ghi log, không cache", () => {
-    const s = nguon("src/app/api/ma-dang-nhap/phat/route.ts");
-    expect(s).toContain("cungGoc(req)");
-    expect(s).toContain("no-store");
-    expect(s).not.toMatch(/console\.|@vercel\/blob|posthog/i);
+  it("route PDF không lưu Blob, không ghi log", () => {
+    for (const f of ["src/app/api/ma-dang-nhap/phat/route.ts", "src/lib/ma_ca_nhan/xu_ly_phat.ts", "src/lib/ma_ca_nhan/phat.ts"]) {
+      expect(nguon(f)).not.toMatch(/console\.|@vercel\/blob|posthog/i);
+    }
   });
   it("phông chữ được kèm vào hàm PDF", () => {
     expect(nguon("next.config.ts")).toContain('"/api/ma-dang-nhap/phat": ["./src/lib/ma_ca_nhan/phong/*.ttf"]');
