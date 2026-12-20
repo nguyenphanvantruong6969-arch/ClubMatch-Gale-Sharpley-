@@ -15,6 +15,10 @@ export default function GsMoPhongLazy() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const id = window.setTimeout(() => setNear(true), 0);
+      return () => window.clearTimeout(id);
+    }
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: "300px 0px" });
     io.observe(el);
     return () => io.disconnect();
