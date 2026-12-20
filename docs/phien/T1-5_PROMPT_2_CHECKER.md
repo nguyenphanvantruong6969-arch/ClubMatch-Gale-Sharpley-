@@ -19,8 +19,7 @@ START
 2. Read: CLAUDE.md; docs/phien/T1-5_GIAO_THUC.md; docs/kien_truc_10x/08_PHAN_BIEN_CO_HOI_THU_HAI.md (all of it — it is your checklist);
    the handoff file. Same environment setup as the writer (venv, local Postgres, npm ci).
 3. Create your verdict file with sections: "Status per lot", "Findings" (id, severity BLOCKER/MAJOR/MINOR, lot, file:line,
-   failing scenario, how to reproduce), "User in the chair", "Verdict". Write your session id in the handoff "Sessions" table?
-   NO — that file is the writer's; put your session id at the top of your own file. Push.
+   failing scenario, how to reproduce), "User in the chair", "Verdict". Put your session id at the top of your own file (the handoff is the writer's). Push.
 
 LOOP (every time the writer pushes a lot; check `git log origin/claude/t1-5-co-hoi-thu-hai` after each of your own pushes,
        and between checks review earlier lots more deeply — never sleep or poll in a tight loop)
