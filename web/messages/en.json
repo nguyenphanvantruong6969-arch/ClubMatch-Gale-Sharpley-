@@ -1755,6 +1755,7 @@
       "vang_canh_bao": "You were marked absent without leave at a club session ({hocKy}). Missing 2 of 3 sessions can lose you the seat.",
       "loi_moi_huy": "Your club invitation was cancelled because the club no longer has a free seat ({hocKy}).",
       "tra_cho_vang": "Your club seat was given to another student because of repeated absences ({hocKy}).",
+      "khao_sat_tuan3": "Please answer the week 3 survey about your club ({hocKy}).",
       "phu_huynh_lien_ket": "A parent has just linked to your account. If it is not your parent, remove them now.",
       "truong_dang_ky_moi": "A new school has sent an application.",
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
@@ -2273,6 +2274,71 @@
       "bienBan": "Lottery record",
       "baoCao": "Summary report",
       "phieu": "Explanation slips"
+    }
+  },
+  "bs1": {
+    "tieuDe": "Week 3 survey",
+    "veCong": "Back to main page",
+    "lede": "After three weeks, tell us how the club you attend is going. It takes about a minute and does not affect your result or anyone else's.",
+    "chuaCongBo": "This term's results are not published yet, so there is no survey.",
+    "chuaMo": "The survey opens on {ngay}.",
+    "daDong": "The survey closed on {ngay}.",
+    "hanDong": "The survey closes on {ngay}. You can change your answers until then.",
+    "khongCoClb": "You have no club this term, so there is nothing to answer.",
+    "clb": "Club {ten}",
+    "cauHaiLong": "How satisfied are you with this club?",
+    "diem": {
+      "1": "Very dissatisfied",
+      "2": "Dissatisfied",
+      "3": "Neutral",
+      "4": "Satisfied",
+      "5": "Very satisfied"
+    },
+    "chonLai": {
+      "hoi": "If you could choose again, would you choose this club?",
+      "co": "Yes",
+      "khong": "No"
+    },
+    "nhanXet": {
+      "nhan": "Extra comment (optional)",
+      "goiY": "Up to 300 characters. Only you can read your comment; the school sees summary numbers only."
+    },
+    "gui": "Send answers",
+    "sua": "Change answers",
+    "daTraLoi": "You have answered for this club.",
+    "daGui": "Answers saved. Thank you.",
+    "riengTu": "The school only sees summary numbers once there are at least 5 answers. Answers are never used to place students in clubs.",
+    "loi": {
+      "khao_sat_chua_mo": "The survey is not open yet.",
+      "khao_sat_da_dong": "The survey is closed and can no longer be changed.",
+      "du_lieu_sai": "The answer is not valid. Pick a satisfaction score, choose yes or no, and keep the comment under 300 characters.",
+      "khong_du_quyen": "This survey is only for students who have a club this term.",
+      "khong_dang_nhap": "Please sign in.",
+      "che_do_chi_doc": "The system is in read-only maintenance. Please try again later.",
+      "loi_chung": "Could not save. Please try again later."
+    },
+    "viec": {
+      "tieuDe": "To do",
+      "ten": "Week 3 survey",
+      "conLai": "{so} club(s) still to answer",
+      "xong": "All answered",
+      "lam": "Answer the survey",
+      "sua": "View or change"
+    },
+    "chuong": {
+      "nut": "Open survey"
+    },
+    "admin": {
+      "tieuDe": "Week 3 survey (real answers)",
+      "moTa": "{tra} students answered, out of {co} students with a club.",
+      "itNguoi": "Fewer than {toi} answers, so no numbers are shown. This protects individual students.",
+      "diemTb": "Average satisfaction: {diem} out of 5",
+      "dong": "{nhan}: {n} ({pt} percent)",
+      "chonLai": "Would choose again: {co} yes, {khong} no",
+      "coNhanXet": "{n} students wrote a comment (text is not shown)",
+      "theoClb": "By club",
+      "clbAn": "{n} club(s) hidden because they have too few answers.",
+      "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
     }
   }
 }

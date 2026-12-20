@@ -1755,6 +1755,7 @@
       "vang_canh_bao": "Em được ghi vắng không phép ở một buổi câu lạc bộ ({hocKy}). Vắng 2 trong 3 buổi gần nhất thì có thể mất chỗ.",
       "loi_moi_huy": "Lời mời vào câu lạc bộ đã bị huỷ vì câu lạc bộ không còn chỗ ({hocKy}).",
       "tra_cho_vang": "Chỗ câu lạc bộ của em đã được trả cho bạn khác vì vắng nhiều buổi ({hocKy}).",
+      "khao_sat_tuan3": "Mời em trả lời khảo sát tuần 3 về câu lạc bộ của em ({hocKy}).",
       "phu_huynh_lien_ket": "Một phụ huynh vừa liên kết với tài khoản của bạn. Nếu không phải phụ huynh của bạn, hãy gỡ ngay.",
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
@@ -2273,6 +2274,71 @@
       "bienBan": "Biên bản bốc thăm",
       "baoCao": "Báo cáo tổng hợp",
       "phieu": "Phiếu giải trình"
+    }
+  },
+  "bs1": {
+    "tieuDe": "Khảo sát tuần 3",
+    "veCong": "Về trang chính",
+    "lede": "Sau ba tuần học, em cho biết câu lạc bộ em đang tham gia như thế nào. Chỉ mất một phút và không ảnh hưởng đến kết quả của em hay của bạn khác.",
+    "chuaCongBo": "Kết quả học kỳ này chưa được công bố nên chưa có khảo sát.",
+    "chuaMo": "Khảo sát sẽ mở từ ngày {ngay}.",
+    "daDong": "Khảo sát đã đóng từ ngày {ngay}.",
+    "hanDong": "Khảo sát đóng vào ngày {ngay}. Em sửa được câu trả lời đến lúc đó.",
+    "khongCoClb": "Em chưa có câu lạc bộ nào trong học kỳ này nên không có gì để khảo sát.",
+    "clb": "Câu lạc bộ {ten}",
+    "cauHaiLong": "Em hài lòng với câu lạc bộ này đến mức nào?",
+    "diem": {
+      "1": "Rất không hài lòng",
+      "2": "Không hài lòng",
+      "3": "Bình thường",
+      "4": "Hài lòng",
+      "5": "Rất hài lòng"
+    },
+    "chonLai": {
+      "hoi": "Nếu được chọn lại, em có chọn câu lạc bộ này không?",
+      "co": "Có",
+      "khong": "Không"
+    },
+    "nhanXet": {
+      "nhan": "Nhận xét thêm (không bắt buộc)",
+      "goiY": "Tối đa 300 ký tự. Chỉ có em đọc được nhận xét của mình; nhà trường chỉ thấy số liệu tổng hợp."
+    },
+    "gui": "Gửi câu trả lời",
+    "sua": "Sửa câu trả lời",
+    "daTraLoi": "Em đã trả lời cho câu lạc bộ này.",
+    "daGui": "Đã lưu câu trả lời. Cảm ơn em.",
+    "riengTu": "Nhà trường chỉ xem số liệu tổng hợp khi có từ 5 câu trả lời trở lên. Câu trả lời không dùng để xếp câu lạc bộ.",
+    "loi": {
+      "khao_sat_chua_mo": "Khảo sát chưa mở.",
+      "khao_sat_da_dong": "Khảo sát đã đóng, không sửa được nữa.",
+      "du_lieu_sai": "Câu trả lời chưa hợp lệ. Hãy chọn điểm hài lòng, chọn có hoặc không, và nhận xét tối đa 300 ký tự.",
+      "khong_du_quyen": "Khảo sát này chỉ dành cho học sinh có câu lạc bộ trong học kỳ này.",
+      "khong_dang_nhap": "Em cần đăng nhập.",
+      "che_do_chi_doc": "Hệ thống đang bảo trì, chỉ đọc. Em thử lại sau.",
+      "loi_chung": "Chưa lưu được. Em thử lại sau."
+    },
+    "viec": {
+      "tieuDe": "Việc cần làm",
+      "ten": "Khảo sát tuần 3",
+      "conLai": "Còn {so} câu lạc bộ chưa trả lời",
+      "xong": "Đã trả lời xong",
+      "lam": "Trả lời khảo sát",
+      "sua": "Xem hoặc sửa"
+    },
+    "chuong": {
+      "nut": "Mở khảo sát"
+    },
+    "admin": {
+      "tieuDe": "Khảo sát tuần 3 (câu trả lời thật)",
+      "moTa": "{tra} học sinh đã trả lời, trên {co} học sinh có câu lạc bộ.",
+      "itNguoi": "Dưới {toi} câu trả lời nên chưa hiện số liệu, để không đoán ra từng em.",
+      "diemTb": "Điểm hài lòng trung bình: {diem} trên 5",
+      "dong": "{nhan}: {n} ({pt} phần trăm)",
+      "chonLai": "Sẽ chọn lại: {co} có, {khong} không",
+      "coNhanXet": "{n} em có viết nhận xét (nội dung không hiển thị)",
+      "theoClb": "Theo câu lạc bộ",
+      "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
+      "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
   }
 }

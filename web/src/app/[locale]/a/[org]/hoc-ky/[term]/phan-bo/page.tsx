@@ -3,6 +3,7 @@ import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import TongHopPhanHoi from "@/components/ket_qua/TongHopPhanHoi";
+import TongHopKhaoSat from "@/components/khao_sat/TongHopKhaoSat";
 import { layPhien } from "@/lib/auth/phien";
 import type { Buoi, Clb } from "@/lib/hoc_ky/du_lieu";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
@@ -205,6 +206,7 @@ export default async function Page({ params, searchParams }: {
         </section>
       )}
       {daCongBo && <TongHopPhanHoi locale={locale} termId={term} />}
+      {daCongBo && <TongHopKhaoSat locale={locale} termId={term} />}
     </div>
   );
 }
