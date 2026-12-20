@@ -284,3 +284,100 @@ def test_khong_email_van_chi_admin_truong(pg, actor):  # noqa: F811
 def test_ham_cu_3_tham_so_da_bo(pg):  # noqa: F811
     rc, out, err = pg.psql("select count(*) from pg_proc where proname = 'nhap_danh_sach';")
     assert rc == 0 and out == "1", err
+
+
+# ------------------------------------------------------------------ cac ca tu checker
+def test_nhap_lai_khong_co_cot_vai_giu_giao_vien(pg):  # noqa: F811
+    """Nguoi goi cu (khong gui vai_tro) nhap lai: giao vien da luu khong bi doi thanh hoc sinh."""
+    kq, du = _rpc(pg, "a1", _nhap([{"email": "gv@t.test", "full_name": "Co", "vai_tro": "teacher"}]),
+                  sau="select %s::text; reset role; select vai_tro from public.roster_entry where email = 'gv@t.test';"
+                      % _nhap([{"email": "gv@t.test", "full_name": "Co (moi)"}]))
+    assert kq["ok"] and json.loads(du[0])["ok"]
+    assert du[1:] == ["teacher"]
+
+
+def test_giao_vien_trong_tep_khong_nha_ma_membership(pg):  # noqa: F811
+    """s1 la giao vien trong tep (khong nha ma S001 cua membership hoc sinh) -> dong khac lay S001 bi bao ma_da_dung,
+    khong vo unique_violation tho."""
+    rows = [{"email": "s1@t.test", "vai_tro": "teacher", "student_code": "GV9"},
+            {"email": "moi@t.test", "student_code": "S001"}]
+    kq, _ = _rpc(pg, "a1", _nhap(rows))
+    assert kq["ok"] is False
+    assert [(x["code"], x["params"]["dong"]) for x in kq["data"]["loi_dong"]] == [("ma_da_dung", 2)]
+
+
+def test_a7_hoan_doi_ma_van_chay_voi_false_tuong_minh(pg):  # noqa: F811
+    rows = [{"email": "s1@t.test", "student_code": "S002"}, {"email": "s2@t.test", "student_code": "S001"}]
+    kq, du = _rpc(pg, "a1", _nhap(rows, khong_email=False), sau=(
+        "reset role; select m.student_code from public.membership m where m.user_id in ('%s','%s') and m.role = 'student' "
+        "order by m.user_id;" % (U["s1"], U["s2"])))
+    assert kq["ok"], kq
+    assert du == ["S002", "S001"]
+
+
+def test_a7_ma_da_dung_voi_false_tuong_minh(pg):  # noqa: F811
+    kq, _ = _rpc(pg, "a1", _nhap([{"email": "d@t.test", "student_code": "S001"}], khong_email=False))
+    assert kq["ok"] is False and kq["data"]["loi_dong"][0]["code"] == "ma_da_dung"
+
+
+def test_dong_khong_email_lay_ma_dong_email_vua_nha_la_them(pg):  # noqa: F811
+    """Dong co email doi ma HS10 -> HS11; dong khong email lay HS10: dem la 'them' va ghi ra mot dong moi (khong trung nguoi)."""
+    pre = "insert into public.roster_entry (org_id, email, student_code) values ('%s', 'a@t.test', 'HS10');" % ORG1
+    rows = [{"email": "a@t.test", "student_code": "HS11"}, {"student_code": "HS10", "full_name": "Ban moi"}]
+    kq, du = _rpc(pg, "a1", _nhap(rows, xem=True, khong_email=True), pre_su=pre)
+    assert kq["ok"] and kq["data"]["them"] == 1 and kq["data"]["cap_nhat"] == 1
+    kq, du = _rpc(pg, "a1", _nhap(rows, khong_email=True), pre_su=pre,
+                  sau="reset role; select coalesce(email, '-') || ':' || student_code from public.roster_entry order by 1;")
+    assert kq["ok"], kq
+    assert du == ["-:HS10", "a@t.test:HS11"]
+
+
+def test_tham_gia_khong_nhan_dong_giao_vien(pg):  # noqa: F811
+    pre = ("update neon_auth.\"user\" set \"emailVerified\" = true;"
+           "insert into public.roster_entry (org_id, email, student_code, vai_tro) values ('%s', 'o1@t.test', 'GV1', 'teacher');"
+           % ORG1)
+    kq, du = _rpc(pg, "o1", "public.tham_gia(null)", pre_su=pre,
+                  sau="reset role; select count(*) from public.membership where user_id = '%s';" % U["o1"])
+    assert kq["ok"] and kq["data"]["vao"] == []
+    assert du == ["0"]
+
+
+def test_tham_gia_van_nhan_dong_hoc_sinh(pg):  # noqa: F811
+    pre = ("update neon_auth.\"user\" set \"emailVerified\" = true;"
+           "insert into public.roster_entry (org_id, email, student_code) values ('%s', 'o1@t.test', 'HS55');" % ORG1)
+    kq, _ = _rpc(pg, "o1", "public.tham_gia(null)", pre_su=pre)
+    assert kq["ok"] and kq["data"]["vao"][0]["status"] == "active"
+
+
+def test_nhat_ky_xoa_khong_co_ma_bam(pg):  # noqa: F811
+    rc, out, err = _sv(pg, "delete from public.roster_entry where id = '%s'; reset role;"
+                           "select (before ? 'ma_bam')::text from public.audit_log where entity = 'ma_dang_nhap' "
+                           "and action = 'delete';" % R1)
+    assert rc == 0, err
+    assert out.splitlines()[-1] == "false"
+
+
+@pytest.mark.parametrize("cau", [
+    # user_id dat mot lan
+    "update public.ma_dang_nhap set user_id = '%s' where id = '%s'; update public.ma_dang_nhap set user_id = '%s' where id = '%s';"
+    % (U["s1"], M1, U["s2"], M1),
+    # thu_hoi_luc chi dat mot lan
+    "update public.ma_dang_nhap set trang_thai = 'da_thu_hoi', thu_hoi_luc = now() - interval '1 day' where id = '%s';"
+    "update public.ma_dang_nhap set thu_hoi_luc = now() where id = '%s';" % (M1, M1),
+    # da thu hoi thi dong bang
+    "update public.ma_dang_nhap set trang_thai = 'da_thu_hoi', thu_hoi_luc = now() where id = '%s';"
+    "update public.ma_dang_nhap set dung_lan_cuoi = now() where id = '%s';" % (M1, M1),
+])
+def test_guard_them(pg, cau):  # noqa: F811
+    rc, _, err = _sv(pg, cau)
+    assert rc != 0 and "ma_dang_nhap:" in err, err
+
+
+def test_xoa_nguoi_dung_dua_user_id_ve_null(pg):  # noqa: F811
+    rc, out, err = _sv(pg, "update public.ma_dang_nhap set user_id = '%s' where id = '%s';"
+                           "update public.ma_dang_nhap set trang_thai = 'da_thu_hoi', thu_hoi_luc = now() where id = '%s';"
+                           "reset role; delete from neon_auth.\"user\" where id = '%s';"
+                           "select coalesce(user_id::text, '-') from public.ma_dang_nhap where id = '%s';"
+                           % (U["n1"], M1, M1, U["n1"], M1))
+    assert rc == 0, err
+    assert out.splitlines()[-1] == "-"
