@@ -6,7 +6,7 @@ const flat = (o: unknown): string[] => (typeof o === "string" ? [o] : o && typeo
 
 describe("PX3: từ vựng tiếng Việt", () => {
   it("trang kết quả gọi học sinh là em; chỉ còn 'bạn' khi nói về học sinh khác", () => {
-    for (const s of flat(vi.ketQua)) expect(s.replace(/các bạn|bạn khác/g, "")).not.toMatch(/\b[Bb]ạn\b/);
+    for (const s of flat(vi.ketQua)) expect(s.replace(/các bạn|bạn khác|bạn kế tiếp/g, "")).not.toMatch(/\b[Bb]ạn\b/);
   });
   it("thông báo gửi học sinh dùng em", () => {
     const l = vi.thongBao.loai as Record<string, string>;
