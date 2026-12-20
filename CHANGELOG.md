@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — LT3 (web): bản xuất nghiên cứu đã khử định danh
+
+- Migration mới `web/neon/migrations/20261220150000_lt3_xuat_nghien_cuu.sql`: `public.xuat_nghien_cuu(term)` (admin trường của học kỳ hoặc PA; ghi `audit_log`). Mỗi học sinh = 16 ký tự đầu của sha256(muối ‖ id thành viên), muối sinh mới mỗi lần xuất và không lưu (không đọc ngược, không nối được hai lần xuất). Bỏ tên, mã HS, lớp, email, id thật và mọi chữ tự do (nhận xét khảo sát, nội dung / trả lời khiếu nại, lý do xếp). Gộp nhóm < 5: CLB dưới 5 học sinh chọn thành `nhom_nho`; khảo sát theo CLB, phản hồi cả học kỳ, khiếu nại theo loại chỉ trả khi nhóm từ 5 người (loại nhỏ gộp vào `khac`, vẫn nhỏ thì bỏ).
+- Web: `GET /api/hoc-ky/[term]/nghien-cuu` (tải JSON bằng token của người gọi, tên tệp không lộ tên trường), nút "Tải bản xuất nghiên cứu" trên trang học kỳ của admin từ giai đoạn ALLOCATED; `web/src/lib/luu_giu/nghien_cuu.ts`; khoá `hocKy.chiTiet.nghienCuu*` (vi/en).
+- `du_lieu_test/nghien_cuu/doc_ban_xuat.py`: đọc tệp JSON, từ chối tệp có cột lạ hoặc định danh không phải mã băm, ghi `nguyen_vong.csv`, `ket_qua.csv`, `clb.csv`, `tong_hop.json` cho phần phân tích của báo cáo (chỉ thư viện chuẩn).
+- Tests: `tests/test_lt3_xuat_nghien_cuu.py` (6, thêm vào job `rls`), `tests/test_lt3_doc_ban_xuat.py` (2), `web/tests/lt3_nghien_cuu.test.ts` (2).
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.

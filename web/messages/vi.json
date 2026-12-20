@@ -684,7 +684,10 @@
       },
       "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
-      "xoaHan": "Xóa hẳn"
+      "xoaHan": "Xóa hẳn",
+      "nghienCuuTieuDe": "Bản xuất cho nghiên cứu",
+      "nghienCuuMoTa": "Tệp JSON đã khử định danh: không tên, mã học sinh, lớp hay ý kiến chữ; mỗi em là một mã băm chỉ dùng cho lần tải này; nhóm dưới 5 người được gộp.",
+      "nghienCuuNut": "Tải bản xuất nghiên cứu"
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",

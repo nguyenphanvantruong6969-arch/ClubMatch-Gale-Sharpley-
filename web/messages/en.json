@@ -684,7 +684,10 @@
       },
       "xoaBuoiHoi": "Delete the session {ten}? This cannot be undone.",
       "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
-      "xoaHan": "Delete for good"
+      "xoaHan": "Delete for good",
+      "nghienCuuTieuDe": "Research export",
+      "nghienCuuMoTa": "A de-identified JSON file: no names, student codes, classes or written comments; each student is a hash used only for this download; groups under 5 are merged.",
+      "nghienCuuNut": "Download research export"
     },
     "giaiDoan": {
       "SETUP": "Setup",

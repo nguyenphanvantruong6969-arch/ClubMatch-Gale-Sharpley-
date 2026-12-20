@@ -266,6 +266,13 @@ export default async function Page({ params, searchParams }: {
           </>
         )}
       </section>
+      {GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf("ALLOCATED") && (
+        <section className="section" aria-labelledby="nghien-cuu">
+          <h2 id="nghien-cuu">{t("chiTiet.nghienCuuTieuDe")}</h2>
+          <p className="muted">{t("chiTiet.nghienCuuMoTa")}</p>
+          <div className="row-actions"><a className="btn btn-secondary" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t("chiTiet.nghienCuuNut")}</a></div>
+        </section>
+      )}
     </div>
   );
 }
