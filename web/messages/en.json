@@ -2317,5 +2317,18 @@
       "clbAn": "{n} club(s) hidden because they have too few answers.",
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
     }
+  },
+  "px5": {
+    "eyebrow": "See it happen",
+    "title": "Gale–Shapley, round by round",
+    "lede": "Each student proposes to their favourite club. A club holds seats for now and rejects once enough better-placed students are in. Anyone rejected tries the next choice.",
+    "label": "Illustrative data",
+    "labelNote": "Eight sample students and three sample clubs, not real students. Results match the full software.",
+    "stageLabel": "Gale–Shapley simulation",
+    "keys": "Left and right arrow keys change the step. Space plays or pauses.",
+    "start": "Not started. Press Play or Next step.",
+    "round": "Round {n}",
+    "loading": "Loading the illustration…",
+    "more": "Edit scores and choice order yourself"
   }
 }

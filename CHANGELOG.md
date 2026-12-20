@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-20 — PX5 (web): mô phỏng Gale–Shapley chạy từng vòng trên trang chủ
+
+- Khối SVG trên `/vi` và `/en` (sau «Bốn bước», trước lời mời cuối): học sinh đề nghị → câu lạc bộ giữ chỗ → từ chối, chạy/tạm dừng/bước tới/bước lui/làm lại, phím ← → và cách. Mỗi khung hình là `viewAt(events, step)` trên sự kiện của `runDemo` (`web/src/lib/demo/engine.ts`), không có logic xếp riêng; dùng kịch bản «Cơ bản» (khớp kết quả phần mềm thật). Nhãn «Dữ liệu minh hoạ» luôn hiện.
+- Tải lười: `GsMoPhongLazy` chỉ `import()` phần nặng (engine, fixture, SVG) khi khối sắp cuộn tới (IntersectionObserver, lề 300 px); chỗ giữ `min-block-size` để không xê dịch bố cục. Reduced motion: thay bằng danh sách bước tĩnh theo từng vòng (`groupByRound`).
+- Không đổi kết quả xếp chỗ, độ ưu tiên, RLS, migration hay tiêu đề CSV. Chưa đo Lighthouse (không có trong môi trường phiên này): xem "Needs Truong" ở PR.
+- Files: `web/src/components/trang/{GsMoPhong.tsx,GsMoPhongLazy.tsx,GsMoPhong.css}`, `web/src/lib/demo/vong.ts`, `web/src/app/[locale]/page.tsx`, `web/src/i18n/tin_nhan_khach.ts` (nhóm `moPhong`), nhóm `px5` trong `web/messages/*.json`.
+- Tests: `web/tests/px5_mo_phong.test.ts` (10), cùng `tin_nhan_khach.test.ts`, `i18n.test.ts`, `demo-engine.test.ts`.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.

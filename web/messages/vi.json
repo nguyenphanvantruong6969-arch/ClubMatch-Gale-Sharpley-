@@ -2317,5 +2317,18 @@
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
+  },
+  "px5": {
+    "eyebrow": "Xem tận mắt",
+    "title": "Gale–Shapley chạy từng vòng",
+    "lede": "Học sinh đề nghị câu lạc bộ yêu thích nhất. Câu lạc bộ giữ chỗ tạm, từ chối khi đã đủ người xếp trên. Ai bị từ chối thì thử nguyện vọng kế tiếp.",
+    "label": "Dữ liệu minh hoạ",
+    "labelNote": "Tám bạn và ba câu lạc bộ mẫu, không phải học sinh thật. Kết quả giống phần mềm đầy đủ.",
+    "stageLabel": "Mô phỏng Gale–Shapley",
+    "keys": "Phím mũi tên trái, phải: đổi bước. Phím cách: chạy hoặc dừng.",
+    "start": "Chưa bắt đầu. Bấm Chạy tự động hoặc Bước tiếp theo.",
+    "round": "Vòng {n}",
+    "loading": "Đang tải phần minh hoạ…",
+    "more": "Tự đổi điểm và thứ tự nguyện vọng"
   }
 }

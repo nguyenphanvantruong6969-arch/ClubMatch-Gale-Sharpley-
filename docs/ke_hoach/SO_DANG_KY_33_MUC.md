@@ -860,7 +860,7 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX2** — Chế độ tối (cùng sắc độ, đủ tương phản) · M · chưa làm.
 - **PX3** — Rà lời văn VI/EN, bỏ câu gượng, thống nhất thuật ngữ · M · chưa làm.
 - **PX4** — Điều khoản + Chính sách riêng tư từ mẫu có giấy phép (Basecamp CC BY 4.0) + luật dữ liệu cá nhân Việt Nam · M · chưa làm (cần luật sư rà trước khi dùng thật).
-- **PX5** — Mô phỏng Gale–Shapley chạy trực tiếp trên trang chủ (dữ liệu minh hoạ) · M · chưa làm.
+- **PX5** — Mô phỏng Gale–Shapley chạy trực tiếp trên trang chủ (dữ liệu minh hoạ) · M · xong, chờ CI.
 - **PX6** — Thẻ «Vì sao em vào CLB này?» trên trang kết quả (chỉ dữ liệu đã có) · M · chưa làm.
 - **PX7** — Bảng lệnh Ctrl/⌘K cho quản trị và giáo viên · S · chưa làm.
 - **PX8** — Trau chuốt giao diện kiosk (không thêm phụ thuộc, kết quả giữ nguyên từng byte) · M · chưa làm.
