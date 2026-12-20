@@ -327,7 +327,8 @@ def test_dong_khong_email_lay_ma_dong_email_vua_nha_la_them(pg):  # noqa: F811
     kq, du = _rpc(pg, "a1", _nhap(rows, xem=True, khong_email=True), pre_su=pre)
     assert kq["ok"] and kq["data"]["them"] == 1 and kq["data"]["cap_nhat"] == 1
     kq, du = _rpc(pg, "a1", _nhap(rows, khong_email=True), pre_su=pre,
-                  sau="reset role; select coalesce(email, '-') || ':' || student_code from public.roster_entry order by 1;")
+                  sau="reset role; select coalesce(email, '-') || ':' || student_code from public.roster_entry "
+                      "order by email nulls first, student_code collate \"C\";")
     assert kq["ok"], kq
     assert du == ["-:HS10", "a@t.test:HS11"]
 
