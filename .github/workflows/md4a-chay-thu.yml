@@ -1,0 +1,20 @@
+name: md4a-chay-thu (tạm, nhánh thử Neon)
+on:
+  push:
+    branches: [claude/md4a-chay-thu]
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node web/scripts/md4a_thu_tai_khoan_bong.mjs
+        env:
+          MD4A_AUTH_BASE: https://ep-flat-thunder-biulg7ld.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth
+          MD4A_REST_URL: https://ep-flat-thunder-biulg7ld.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1
+          MD4A_SQL_EMAIL: 86572b37-2148-41f5-8a0e-b249348468ba@ma.clubmatch.invalid
+          MD4A_SQL_MA: MD4ATHU1SQL2CODE
