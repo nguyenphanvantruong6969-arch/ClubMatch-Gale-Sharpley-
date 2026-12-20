@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-20 — P1: xếp trên web và nút "Chốt và xếp" nhanh ~13× (bỏ tô hàng trống của Sổ nhập trung gian)
+
+- Đo (docs/kien_truc_10x/01_DO_DAC_HIEN_TRANG.md): ~80 % thời gian một lần xếp là tô nền/kẻ viền hàng trống của tệp Sổ nhập .xlsx chỉ để máy đọc lại ngay. Thuật toán chỉ ~4 %.
+- `so_nhap.ghi_so_nhap(..., trang_tri=True)`: tham số mới; `False` chỉ tô hàng có dữ liệu. Giá trị ô, sheet, tiêu đề, kiểm dữ liệu không đổi. Mặc định giữ sổ y như cũ (sổ tải về cho người vẫn đầy đủ).
+- `dk2_so_nhap.ghi_tu_ban_mau`, `dang_ky_sang_xep.so_nhap_b64_tu_dk` truyền tiếp tham số; hai đường chỉ-máy dùng `False`: `web/api/phan_bo/chay.py::xep` và `DangKySangXepMixin.dk_chot_va_xep` của kiosk. `web/api/so_nhap/xuat.py` (tải sổ cho người) giữ nguyên.
+- Đo trên dữ liệu mẫu 16 em × 8 CLB: `xep` 1,19 s → 0,088 s. Kết quả xếp trùng khít (kiem_nhanh 60 ca, test trùng khít kiosk ↔ web).
+- Tests: `tests/test_p1_so_may_nhanh.py` (4: đọc lại cùng dữ liệu, cùng giá trị ô, mặc định y như cũ, nhanh hơn ≥ 3×).
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
