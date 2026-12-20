@@ -684,7 +684,9 @@
       },
       "xoaBuoiHoi": "Delete the session {ten}? This cannot be undone.",
       "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
-      "xoaHan": "Delete for good"
+      "xoaHan": "Delete for good",
+      "daMoKhoa": "Emergency access opened for this school for 1 hour. The school's admins can see it.",
+      "daDongMoKhoa": "Access closed."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -890,7 +892,8 @@
       "email_chua_xac_minh": "Verify your email before sending a school application. Open the verification email and try again.",
       "ten_mien_da_co": "This domain already belongs to another school.",
       "ten_mien_chi_pa": "Only a platform admin can change the school's email domain. Ask a platform admin.",
-      "thu_lai_sau": "The system is busy. Try again in a few seconds."
+      "thu_lai_sau": "The system is busy. Try again in a few seconds.",
+      "ly_do_mo_khoa": "Please give a reason of 10 to 500 characters."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -2237,6 +2240,22 @@
       "theoClb": "By club",
       "clbAn": "{n} club(s) hidden because they have too few answers.",
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
+    }
+  },
+  "moKhoa": {
+    "tieuDe": "Emergency access",
+    "moTa": "By default, platform admins cannot see any school's student data. To fix a problem for one school, open access for that school only and give a reason; it closes by itself after 1 hour and the school's admins see every opening.",
+    "truong": "School",
+    "chonTruong": "Choose a school",
+    "lyDo": "Reason",
+    "lyDoGoiY": "10 to 500 characters, for example: the school reports a wrong allocation in class 10A1.",
+    "mo": "Open for 1 hour",
+    "dong": "Close now",
+    "denLuc": "open until {luc}",
+    "admin": {
+      "tieuDe": "Emergency access by platform admins",
+      "rong": "None yet.",
+      "dong": "{luc}: {ly_do}"
     }
   }
 }

@@ -684,7 +684,9 @@
       },
       "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
-      "xoaHan": "Xóa hẳn"
+      "xoaHan": "Xóa hẳn",
+      "daMoKhoa": "Đã mở khoá khẩn cho trường này trong 1 giờ. Admin trường thấy lần mở này.",
+      "daDongMoKhoa": "Đã đóng khoá."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -890,7 +892,8 @@
       "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
-      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
+      "ly_do_mo_khoa": "Hãy ghi lý do mở khoá từ 10 đến 500 ký tự."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -2237,6 +2240,22 @@
       "theoClb": "Theo câu lạc bộ",
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
+    }
+  },
+  "moKhoa": {
+    "tieuDe": "Mở khoá khẩn",
+    "moTa": "Mặc định quản trị nền tảng không xem được dữ liệu học sinh của trường nào. Khi cần xử lý sự cố cho một trường, mở khoá cho đúng trường đó, ghi lý do; khoá tự đóng sau 1 giờ và admin trường thấy mọi lần mở.",
+    "truong": "Trường",
+    "chonTruong": "Chọn trường",
+    "lyDo": "Lý do",
+    "lyDoGoiY": "Từ 10 đến 500 ký tự, ví dụ: trường báo xếp sai ở lớp 10A1.",
+    "mo": "Mở khoá 1 giờ",
+    "dong": "Đóng ngay",
+    "denLuc": "mở đến {luc}",
+    "admin": {
+      "tieuDe": "Lần mở khoá khẩn của quản trị nền tảng",
+      "rong": "Chưa có lần nào.",
+      "dong": "{luc}: {ly_do}"
     }
   }
 }

@@ -7,10 +7,11 @@ import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docCheDo, LY_DO_TOI_DA } from "@/lib/che_do/chi_doc";
+import { conHieuLuc, docMoKhoa, docTruong, LY_DO_MO_KHOA } from "@/lib/che_do/mo_khoa";
 import { docFlash } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 import { docDonChoPa } from "@/lib/truong/dang_ky";
-import { datCheDoAction } from "./actions";
+import { datCheDoAction, dongMoKhoaAction, moKhoaAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,11 @@ export default async function Page({ params, searchParams }: {
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const p = await layPhien();
   const [cheDo, don] = "loi" in p ? [null, null] : await Promise.all([docCheDo(p.rest), docDonChoPa(p.rest, "cho")]);
+  const [moKhoa, truong] = "loi" in p ? [null, null] : await Promise.all([docMoKhoa(p.rest), docTruong(p.rest)]);
+  const tk = await getTranslations({ locale, namespace: "moKhoa" });
+  const dsTruong = truong?.ok ? truong.data ?? [] : [];
+  const tenTruong = (id: string) => dsTruong.find((x) => x.id === id)?.name ?? id.slice(0, 8);
+  const dangMo = (moKhoa?.ok ? moKhoa.data ?? [] : []).filter((k) => conHieuLuc(k));
   const flash = docFlash(await searchParams);
   const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
   return (
@@ -57,6 +63,42 @@ export default async function Page({ params, searchParams }: {
                 <input id="ly-do" name="ly_do" type="text" maxLength={LY_DO_TOI_DA} placeholder={t("lyDoGoiY")} />
               </div>
               <button type="submit" className="btn btn-secondary">{t("bat")}</button>
+            </form>
+          )}
+        </section>
+        <section className="section" aria-labelledby="mo-khoa">
+          <h2 id="mo-khoa">{tk("tieuDe")}</h2>
+          <p className="lede">{tk("moTa")}</p>
+          {dangMo.length > 0 && (
+            <ul className="list-rows">
+              {dangMo.map((k) => (
+                <li key={k.id} className="list-row">
+                  <span><strong>{tenTruong(k.org_id)}</strong> <span className="muted">{tk("denLuc", { luc: ngay(k.het_luc) })} · {k.ly_do}</span></span>
+                  <form action={dongMoKhoaAction} className="row-actions">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="id" value={k.id} />
+                    <button type="submit" className="btn btn-secondary btn-small">{tk("dong")}</button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          )}
+          {dsTruong.length > 0 && (
+            <form action={moKhoaAction} className="consent-form">
+              <input type="hidden" name="locale" value={locale} />
+              <div className="field">
+                <label htmlFor="mk-truong">{tk("truong")}</label>
+                <select id="mk-truong" name="org" required defaultValue="">
+                  <option value="" disabled>{tk("chonTruong")}</option>
+                  {dsTruong.map((x) => (<option key={x.id} value={x.id}>{x.name} ({x.slug})</option>))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="mk-ly-do">{tk("lyDo")}</label>
+                <input id="mk-ly-do" name="ly_do" type="text" required minLength={LY_DO_MO_KHOA.min} maxLength={LY_DO_MO_KHOA.max} />
+                <span className="hint">{tk("lyDoGoiY")}</span>
+              </div>
+              <button type="submit" className="btn btn-secondary">{tk("mo")}</button>
             </form>
           )}
         </section>

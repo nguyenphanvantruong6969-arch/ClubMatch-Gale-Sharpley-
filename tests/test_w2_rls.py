@@ -74,6 +74,11 @@ insert into public.notification (id, user_id, org_id, kind) values
   ('%(n1id)s', '%(s1)s', '%(O1)s', 'x'), ('%(n2id)s', '%(s2)s', '%(O1)s', 'x');
 insert into public.email_quota (day, sent) values (current_date, 5);
 insert into public.platform_admin (user_id) values ('%(z1)s');
+-- LT4: PA mac dinh khong doc du lieu hoc sinh; fixture mo khoa khan cho z1 o ca hai truong (1 gio) de ma tran giu nghia cu.
+-- tests/test_lt4_mo_khoa_khan.py kiem rieng truong hop KHONG mo khoa.
+insert into public.mo_khoa_khan (pa_user_id, org_id, ly_do, het_luc) values
+  ('%(z1)s', '%(O1)s', 'Fixture W2: mo khoa de kiem ma tran', now() + interval '1 hour'),
+  ('%(z1)s', '%(O2)s', 'Fixture W2: mo khoa de kiem ma tran', now() + interval '1 hour');
 """
 
 
@@ -234,7 +239,8 @@ READS = {
     # bang: (bieu thuc khoa, {vai: tap mong doi}); thieu = tap rong
     "profile": ("user_id", {
         "a1": {"a1", "s1", "s2", "c1", "x1"}, "a2": {"a2", "s3"}, "s1": {"s1"}, "s2": {"s2"}, "s3": {"s3"},
-        "p1": {"p1", "s1"}, "p2": {"p2"}, "c1": {"c1"}, "x1": {"x1"}, "o1": {"o1"}, "z1": ALL}),
+        # LT4: PA chi doc ho so cua nguoi thuoc truong dang mo khoa khan (o1 khong thuoc truong nao).
+        "p1": {"p1", "s1"}, "p2": {"p2"}, "c1": {"c1"}, "x1": {"x1"}, "o1": {"o1"}, "z1": ALL - {"o1"}}),
     "organization": ("id", {
         "a1": {"O1"}, "a2": {"O2"}, "s1": {"O1"}, "s2": {"O1"}, "s3": {"O2"}, "p1": {"O1"}, "c1": {"O1"},
         "x1": {"O1"}, "z1": {"O1", "O2"}}),

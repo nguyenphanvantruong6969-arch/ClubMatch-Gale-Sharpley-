@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — LT4 (web): quản trị nền tảng mặc định không đọc dữ liệu học sinh; mở khoá khẩn có lý do, 1 giờ
+
+- Migration mới `web/neon/migrations/20261220160000_lt4_mo_khoa_khan.sql`: bảng `mo_khoa_khan` (PA, trường, lý do 10–500 ký tự, hết hạn ≤ 1 giờ, đóng sớm; chỉ ghi qua hàm), `public.mo_khoa_khan(org, ly_do)`, `public.dong_mo_khoa(id)`, mỗi lần mở / đóng ghi `audit_log`; admin trường đọc được các lần mở của trường mình. `app.pa_mo_khoa(org)`, `app.pa_xem_nguoi(user)` thay `is_platform_admin()` trong policy SELECT của `profile`, `membership` (PA vẫn thấy dòng nhân sự để duyệt admin trường mới), `guardian_link`, `consent`, `roster_entry`, `homeroom_class`, `allocation_run`, `term_lottery`, `audit_log` (dòng của trường); trong `term_admin`, `term_readable`, `club_has_role`; và trong 10 hàm SECURITY DEFINER đọc dữ liệu học sinh theo trường (`danh_sach_cho_duyet`, `danh_sach_chu_nhiem`, `tien_do_dang_ky`, `tien_do_lop`, `nhac_dang_ky`, `nhap_danh_sach`, `dat_lop_chu_nhiem`, `chon_lan_xep`, `kiem_tra_chuyen`, `sao_chep_hoc_ky`; thân hàm giữ nguyên, chỉ thay điều kiện PA).
+- Web: mục "Mở khoá khẩn" ở `/super` (chọn trường, lý do, đang mở đến giờ nào, đóng ngay), mục "Lần mở khoá khẩn" ở trang chủ admin trường; `web/src/lib/che_do/mo_khoa.ts`; khối `moKhoa` + mã lỗi `ly_do_mo_khoa` (vi/en).
+- Tests: `tests/test_lt4_mo_khoa_khan.py` (6, thêm vào job `rls`), `web/tests/lt4_mo_khoa.test.ts` (2). Fixture W2 (`tests/test_w2_rls.py`) mở khoá sẵn cho PA ở hai trường để ma trận cũ giữ nghĩa; kỳ vọng `z1` đọc `profile` bỏ người không thuộc trường nào (o1). Toàn bộ ma trận RLS: 1 647 xanh ở máy.
+
 ## 2026-12-15 — BS1 (web): khảo sát tuần 3 về CLB em thực sự đang học
 
 - Ba tuần sau khi công bố (mở +21 ngày, đóng +35 ngày; mốc công bố = lần đầu sang PUBLISHED trong `audit_log`), mỗi học sinh trả lời cho từng CLB đang học: hài lòng 1–5, có chọn lại không, nhận xét tùy chọn ≤ 300 ký tự. Dữ liệu THẬT, không vào ưu tiên xếp. Sửa được khi cửa sổ còn mở.
