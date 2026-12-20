@@ -9,7 +9,11 @@ type Ngu = { hien: (chu: string, kieu?: ToastKieu) => void };
 const Ctx = createContext<Ngu | null>(null);
 export const THOI_GIAN_TOAST_MS = 6000;
 
-/** Thông báo ngắn góc màn hình. Lỗi dùng `role="alert"`, còn lại `role="status"`. Tự tắt sau 6 giây; có nút đóng. */
+/**
+ * Thông báo ngắn góc màn hình. Hai vùng live luôn có mặt trong trang (`role="status"` cho ok/info, `role="alert"` cho lỗi),
+ * chỉ thêm / bớt phần tử bên trong nên trình đọc màn hình đọc được. Thông báo ok/info tự tắt sau 6 giây và dừng đếm khi
+ * rê chuột hoặc có focus; thông báo lỗi ở lại đến khi người dùng đóng.
+ */
 export function ToastProvider({ children, closeLabel }: { children: ReactNode; closeLabel: string }) {
   const [ds, setDs] = useState<Muc[]>([]);
   const dem = useRef(0);
@@ -19,23 +23,33 @@ export function ToastProvider({ children, closeLabel }: { children: ReactNode; c
     setDs((x) => [...x.slice(-2), { id, kieu, chu }]);
   }, []);
   const ngu = useMemo(() => ({ hien }), [hien]);
+  const item = (m: Muc) => <ToastItem key={m.id} muc={m} closeLabel={closeLabel} onDong={dong} />;
   return (
     <Ctx.Provider value={ngu}>
       {children}
       <div className="toast-region">
-        {ds.map((m) => <ToastItem key={m.id} muc={m} closeLabel={closeLabel} onDong={dong} />)}
+        <div role="status">{ds.filter((m) => m.kieu !== "loi").map(item)}</div>
+        <div role="alert">{ds.filter((m) => m.kieu === "loi").map(item)}</div>
       </div>
     </Ctx.Provider>
   );
 }
 
 function ToastItem({ muc, closeLabel, onDong }: { muc: Muc; closeLabel: string; onDong: (id: number) => void }) {
+  const [dung, setDung] = useState(false);
   useEffect(() => {
+    if (muc.kieu === "loi" || dung) return;
     const h = setTimeout(() => onDong(muc.id), THOI_GIAN_TOAST_MS);
     return () => clearTimeout(h);
-  }, [muc.id, onDong]);
+  }, [muc.id, muc.kieu, dung, onDong]);
   return (
-    <div className={`toast toast-${muc.kieu}`} role={muc.kieu === "loi" ? "alert" : "status"}>
+    <div
+      className={`toast toast-${muc.kieu}`}
+      onMouseEnter={() => setDung(true)}
+      onMouseLeave={() => setDung(false)}
+      onFocus={() => setDung(true)}
+      onBlur={() => setDung(false)}
+    >
       <span>{muc.chu}</span>
       <button type="button" className="toast-x" onClick={() => onDong(muc.id)} aria-label={closeLabel}>×</button>
     </div>

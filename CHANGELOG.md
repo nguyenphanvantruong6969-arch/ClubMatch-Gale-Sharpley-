@@ -7,7 +7,9 @@
 - Chuyển trang: `@view-transition { navigation: auto }` (khi tải trang đầy đủ, trình duyệt hỗ trợ) và đầu trang đứng yên, chỉ trong `prefers-reduced-motion: no-preference`. Điều hướng phía client của Next 16.5 chưa có cấu hình ổn định cho View Transitions: để sau.
 - PostHog (`PhanTich.tsx`): nạp lúc trình duyệt rảnh (`requestIdleCallback`) và không nạp khi trình duyệt gửi Global Privacy Control hoặc Do Not Track (`duocPhepPhanTich`). Cấu hình riêng tư tối đa (`cauHinhPostHog`) giữ nguyên.
 - Số đo (Lighthouse 12.6, mobile mô phỏng, `/vi`, bản build production, một lần đo mỗi bản; dao động giữa các lần): trước = điểm 0.91, FCP 2.0 s, LCP 3.3 s, CLS 0, JS 172 107 B, CSS 12 899 B; sau = điểm 0.95, FCP 2.0 s, LCP 2.6 s, CLS 0, JS 172 231 B (+124 B), CSS 13 448 B (+549 B). LCP chưa đạt ngân sách ≤ 2.0 s ở cả hai bản (có từ trước PX1).
-- Tests: `web/tests/px1_ui.test.ts` (17: từng thành phần, tín hiệu không theo dõi, CSS chuyển động chỉ trong no-preference và không màu thô). Giữ nguyên màu DESIGN.md; không đổi kết quả xếp, RLS, migration, tiêu đề CSV.
+- Kiểm toán phông / ảnh: phông Be Vietnam Pro 4 độ đậm, `preload: false`, `display: swap` (UI11) giữ nguyên; không có `<img>` ở trang công khai (chỉ ảnh bài làm ở trang chấm của giáo viên); `public/` chỉ có biểu tượng PWA (≤ 33 KB, cache 7 ngày) và `logo.svg` (2 KB). Không cần đổi.
+- Sửa theo người kiểm: token `--scrim`; Toast có hai vùng live cố định, ok/info tự tắt và dừng khi rê / focus, lỗi ở lại đến khi đóng; Dialog gọi `onClose` đúng một lần; Button dùng `aria-disabled` để giữ focus; Field giữ `aria-describedby` của người gọi. Chưa có test tương tác (không có jsdom trong repo): thêm khi một màn thật dùng Dialog / Toast.
+- Tests: `web/tests/px1_ui.test.ts` (19: từng thành phần, tín hiệu không theo dõi, CSS chuyển động chỉ trong no-preference và không màu thô). Giữ nguyên màu DESIGN.md; không đổi kết quả xếp, RLS, migration, tiêu đề CSV.
 
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 

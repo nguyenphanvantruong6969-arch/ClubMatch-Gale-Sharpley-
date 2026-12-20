@@ -17,11 +17,20 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   children: ReactNode;
 };
 
-export default function Button({ kieu = "primary", nho, block, pending = false, nhanDangXuLy, type = "button", disabled, children, ...rest }: Props) {
+export default function Button({ kieu = "primary", nho, block, pending = false, nhanDangXuLy, type = "button", disabled, onClick, children, ...rest }: Props) {
+  // Đang xử lý: dùng aria-disabled (không `disabled`) để nút không mất focus bàn phím; chặn nhấp và gửi lặp.
   return (
-    <button {...rest} type={type} className={lopNut(kieu, { nho, block })} disabled={disabled || pending} aria-busy={pending || undefined}>
+    <button
+      {...rest}
+      type={type}
+      className={lopNut(kieu, { nho, block })}
+      disabled={disabled}
+      aria-disabled={pending || undefined}
+      aria-busy={pending || undefined}
+      onClick={(e) => { if (pending) e.preventDefault(); else onClick?.(e); }}
+    >
       {children}
-      {pending && nhanDangXuLy ? <span className="visually-hidden" role="status">{nhanDangXuLy}</span> : null}
+      <span className="visually-hidden" aria-live="polite">{pending ? nhanDangXuLy : ""}</span>
     </button>
   );
 }

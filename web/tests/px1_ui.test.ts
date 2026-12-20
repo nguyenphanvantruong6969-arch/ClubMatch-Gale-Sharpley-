@@ -19,10 +19,11 @@ describe("PX1 Button", () => {
   });
   it("pending khoá nút, đặt aria-busy và đọc nhãn đang xử lý", () => {
     const h = r(createElement(Button, { pending: true, nhanDangXuLy: "Đang gửi", type: "submit" }, "Gửi"));
-    expect(h).toContain("disabled");
+    expect(h).toContain('aria-disabled="true"');
+    expect(h).not.toMatch(/ disabled/);
     expect(h).toContain('aria-busy="true"');
     expect(h).toContain("Đang gửi");
-    expect(h).toContain('role="status"');
+    expect(h).toContain('aria-live="polite"');
   });
   it("không pending thì không có aria-busy", () => {
     expect(r(createElement(Button, null, "x"))).not.toContain("aria-busy");
@@ -51,6 +52,10 @@ describe("PX1 Field", () => {
     const h = r(createElement(Field, { label: "Mã", count: "3/10", id: "c" }));
     expect(h).toContain('aria-live="polite"');
     expect(h).toContain('aria-describedby="c-dem"');
+  });
+  it("giữ aria-describedby do người gọi truyền vào", () => {
+    const h = r(createElement(Field, { label: "A", hint: "H", id: "k", "aria-describedby": "ngoai" }));
+    expect(h).toContain('aria-describedby="ngoai k-goiy"');
   });
   it("multiline sinh textarea", () => {
     expect(r(createElement(Field, { label: "Lý do", multiline: true, id: "t" }))).toContain("<textarea");
@@ -90,6 +95,11 @@ describe("PX1 Dialog và Toast", () => {
     expect(h).toContain("Cấp lại mã");
     expect(h).toContain("Đóng");
   });
+  it("ToastProvider có sẵn hai vùng live cố định (lịch sự và cảnh báo)", () => {
+    const h = r(createElement(ToastProvider, { closeLabel: "Đóng" }, createElement("p", null, "trang")));
+    expect(h).toContain('role="status"');
+    expect(h).toContain('role="alert"');
+  });
   it("ToastProvider render con và vùng thông báo rỗng", () => {
     const h = r(createElement(ToastProvider, { closeLabel: "Đóng" }, createElement("p", null, "trang")));
     expect(h).toContain("<p>trang</p>");
@@ -117,7 +127,7 @@ describe("PX1 CSS: chuyển động có phương án tĩnh, màu chỉ qua token
     const ngoai = css.slice(0, i);
     expect(ngoai).not.toMatch(/transition\s*:|animation\s*:|@view-transition/);
   });
-  it("không có màu thô (hex / rgb) ngoài oklch của lớp phủ", () => {
-    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+  it("không có màu thô (hex / rgb / oklch): mọi màu qua token", () => {
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|oklch\(/);
   });
 });

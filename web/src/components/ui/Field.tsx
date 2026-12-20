@@ -16,7 +16,8 @@ export default function Field(props: PropsInput | PropsTextarea) {
   const { label, hint, error, count, multiline, ref, id: idNgoai, ...rest } = props;
   const tuSinh = useId();
   const id = idNgoai ?? tuSinh;
-  const idMota = [error ? `${id}-loi` : hint ? `${id}-goiy` : null, count ? `${id}-dem` : null].filter(Boolean).join(" ") || undefined;
+  const ngoai = (rest as { "aria-describedby"?: string })["aria-describedby"];
+  const idMota = [ngoai, error ? `${id}-loi` : hint ? `${id}-goiy` : null, count ? `${id}-dem` : null].filter(Boolean).join(" ") || undefined;
   const chung = { id, "aria-describedby": idMota, "aria-invalid": error ? true : undefined };
   return (
     <div className="field">
