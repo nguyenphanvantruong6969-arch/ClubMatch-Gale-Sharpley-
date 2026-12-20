@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-20 — PX0 / PX1 (web): quét PR, bộ thành phần giao diện dùng chung, chuyển trang mượt
+
+- PX0: `docs/ke_hoach/ux/PX_QUET_PR.md` (PR #104–#121: màn mới, thành phần nên dùng sau khi gộp, câu chữ cần sửa cho PX3). Chỉ đọc, không đẩy gì lên nhánh PR khác.
+- PX1: `web/src/components/ui/` (`Button` có `pending`, `Field` nối `aria-describedby` + đếm ký tự, `Dialog` gốc `<dialog>`, `Toast` + `ToastCong`, `Skeleton`, `Badge`, `Kbd`, `EmptyState`), kiểu ở `web/src/app/ui.css`. Dùng lại lớp `.btn` / `.field` / `.chip` / `.skel` có sẵn nên ba màn đã chuyển (`SignInForm`, `DangKyForm` thanh bước, `notifications`) không đổi diện mạo. Toast chỉ nạp trong layout cổng `a`/`s`/`t`, không nằm ở layout gốc.
+- Chuyển trang: `@view-transition { navigation: auto }` (khi tải trang đầy đủ, trình duyệt hỗ trợ) và đầu trang đứng yên, chỉ trong `prefers-reduced-motion: no-preference`. Điều hướng phía client của Next 16.5 chưa có cấu hình ổn định cho View Transitions: để sau.
+- PostHog (`PhanTich.tsx`): nạp lúc trình duyệt rảnh (`requestIdleCallback`) và không nạp khi trình duyệt gửi Global Privacy Control hoặc Do Not Track (`duocPhepPhanTich`). Cấu hình riêng tư tối đa (`cauHinhPostHog`) giữ nguyên.
+- Số đo (Lighthouse 12.6, mobile mô phỏng, `/vi`, bản build production, một lần đo mỗi bản; dao động giữa các lần): trước = điểm 0.91, FCP 2.0 s, LCP 3.3 s, CLS 0, JS 172 107 B, CSS 12 899 B; sau = điểm 0.95, FCP 2.0 s, LCP 2.6 s, CLS 0, JS 172 231 B (+124 B), CSS 13 448 B (+549 B). LCP chưa đạt ngân sách ≤ 2.0 s ở cả hai bản (có từ trước PX1).
+- Tests: `web/tests/px1_ui.test.ts` (17: từng thành phần, tín hiệu không theo dõi, CSS chuyển động chỉ trong no-preference và không màu thô). Giữ nguyên màu DESIGN.md; không đổi kết quả xếp, RLS, migration, tiêu đề CSV.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.

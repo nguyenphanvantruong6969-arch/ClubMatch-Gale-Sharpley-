@@ -2317,5 +2317,9 @@
       "clbAn": "{n} club(s) hidden because they have too few answers.",
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
     }
+  },
+  "px1": {
+    "pending": "Working…",
+    "close": "Close"
   }
 }

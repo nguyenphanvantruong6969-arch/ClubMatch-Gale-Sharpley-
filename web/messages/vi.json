@@ -2317,5 +2317,9 @@
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
+  },
+  "px1": {
+    "pending": "Đang xử lý…",
+    "close": "Đóng"
   }
 }
