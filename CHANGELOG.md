@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — PX7 (web): bảng lệnh Ctrl/⌘K cho quản trị và giáo viên
+
+- `web/src/components/bang_lenh/` (`BangLenhGoi` chỉ nghe phím và nạp trễ `BangLenh` ở lần bấm đầu; `BangLenhCong` dựng mục theo vai trò), `web/src/lib/bang_lenh/muc.ts` (mục theo vai trò, lọc bỏ dấu, phím mũi tên). `<dialog>` gốc + `role="combobox"` / `listbox`; mũi tên, Home/End, Enter, Esc. Không thêm gói nào.
+- Chỉ gắn vào layout cổng `a` (quản trị) và `t` (giáo viên); học sinh và trang công khai không có. Mục: các trang không cần mã học kỳ của mỗi cổng, Thông báo, Đăng xuất, Đổi giao diện (dùng chung logic với nút ở đầu trang: `datCheDo` trong `che_do.ts`).
+- Lời nhắn: nhóm `px7` (vi/en), nạp qua `TinNhanKhach` chỉ ở hai cổng này.
+- Tests: `web/tests/px7_bang_lenh.test.ts` (lọc, vai trò, tiền tố ngôn ngữ, org sai định dạng, phím, tải trễ, nơi gắn). Chưa chạy trong trình duyệt thật vì cổng cần đăng nhập.
+
 ## 2026-12-20 — PX2 (web): chế độ đêm
 
 - `web/src/app/tokens.css`: bộ token ĐÊM cùng sắc độ với bộ sáng (`:root[data-theme="dark"]` và `@media (prefers-color-scheme: dark)` cho `:root:not([data-theme="light"])`, hai khối giống hệt nhau). Bộ sáng giữ nguyên từng giá trị DESIGN.md (có test đối chiếu). Thêm token tầng 2 `--scrim`, `--ink-tint`, `--sheen`, `--spot` để `globals.css` / `motion.css` / `ui.css` không còn màu thô. Băng giới thiệu `.band` giữ mực tối trên nền sét ở cả hai giao diện.

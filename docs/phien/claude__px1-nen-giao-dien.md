@@ -11,11 +11,11 @@ Session A of the PX polish plan: PX0 (write the PR scan file) → PX1 primitives
 - [x] PX1: web/src/components/ui/* primitives + vitest
 - [x] PX1: loading.tsx skeletons, view transitions, PostHog lazy init, 3 screens migrated; PR + subscribe
 - [x] PX2 (branch claude/px2-che-do-toi from PX1): night tokens, cookie toggle, contrast test; PR + subscribe
-- [ ] PX7 (branch claude/px7-bang-lenh from PX2): Ctrl/⌘K palette; PR + subscribe
+- [x] PX7 (branch claude/px7-bang-lenh from PX2): Ctrl/⌘K palette; PR + subscribe
 
 ## Current state (overwrite each handoff)
 - Done so far: PX0, PX1 (primitives, view transition CSS, PostHog idle + GPC/DNT, 3 screens migrated). PX1 PR opened (see session log).
-- In progress: PX7 on branch claude/px7-bang-lenh (stack on PX2). PX2 pushed on claude/px2-che-do-toi.
+- In progress: nothing; PX1 #126, PX2 #129 (base PX1), PX7 (base PX2) pushed. Waiting for CI events.
 - Tests: web vitest 75 files / 772 pass; typecheck, lint, next build clean; kiem_nhanh 7/7.
 - Open problems: landing LCP > 2.0 s (3.3 s before, 2.6 s after, simulated) is pre-existing; JS +124 B.
 
@@ -39,3 +39,4 @@ Session A of the PX polish plan: PX0 (write the PR scan file) → PX1 primitives
 | 2026-12-20 | Opus (planner) | protocol, registry, branches | |
 | 2026-12-20 | Sonnet | PX0 + PX1 coded, checks green | PR opened next |
 | 2026-12-20 | Sonnet | PX2 coded, 852 web tests green | PR next |
+| 2026-12-20 | Sonnet | PX7 coded; 887 web tests green | PR next; palette not exercised in a real browser (portals need sign-in) |
