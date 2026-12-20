@@ -112,6 +112,7 @@ export default async function Page({ params, searchParams }: {
           <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
             <h2 id={`buoi-${n.id}`}>{n.label}</h2>
             <figure className="result-block ket-qua-the">
+              {doi.some((c) => c.day_id === n.id) && <figcaption className="eyebrow">{t("lucCongBo")}</figcaption>}
               {x.club_id ? (
                 <>
                   <h3 className="result-club">{t("banVao", { clb: ten(x.club_id) })}</h3>
@@ -136,7 +137,12 @@ export default async function Page({ params, searchParams }: {
                     {cao.map((l) => (
                       <li key={`${l.club_id}-${l.rank ?? "x"}`}>
                         <span className="rank-n">{l.rank}</span>
-                        <span>{cauLyDo(tt, l, ten(l.club_id))}</span>
+                        <span>
+                          {cauLyDo(tt, l, ten(l.club_id))}
+                          {l.waitlist_pos && l.reason !== "LOTTERY" ? (
+                            <> <span className="stub"><span>{t("chip.cho", { vt: l.waitlist_pos })}</span></span></>
+                          ) : null}
+                        </span>
                       </li>
                     ))}
                   </ul>

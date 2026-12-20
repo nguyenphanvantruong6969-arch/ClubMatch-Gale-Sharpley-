@@ -100,6 +100,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h2 id="thuat-si">{tW("tieuDe")}</h2>
         <p className="figure-line">{tW("tienDo", { xong: soXong, tong: buoc.length })}</p>
         <span className="seat-bar thuat-si-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pt}
+          aria-valuetext={tW("tienDo", { xong: soXong, tong: buoc.length })}
           aria-label={tW("tienDo", { xong: soXong, tong: buoc.length })}>
           <span className="seat-fill" style={{ width: `${pt}%` }} />
         </span>
@@ -115,21 +116,18 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <div className="thuat-si-noi-dung">
                 <h3>
                   {tW(`buoc.${b.ma}.ten` as never)}{" "}
-                  <span className={b.trangThai === "xong" ? "chip chip-ok" : "chip"}>{tW(`trangThai.${b.trangThai}` as never)}</span>
+                  <span className={b.trangThai === "xong" ? "chip chip-ok" : "chip"}>
+                    {b.trangThai === "xong" && (
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
+                      </svg>
+                    )}
+                    {tW(`trangThai.${b.trangThai}` as never)}
+                  </span>
                 </h3>
                 <p className="muted">{tW(`buoc.${b.ma}.moTa` as never)}</p>
                 {b.trangThai === "dang" && (
                   <>
-                    {(b.ma === "moDongCong" || b.ma === "xepCongBo") && hienTai && viec.length > 0 && (
-                      <ul>
-                        {viec.map((v) => (
-                          <li key={v.ma}><a href={denViec(v)}>{nhanViec(v)}</a></li>
-                        ))}
-                      </ul>
-                    )}
-                    {b.ma === "moDongCong" && tienDo && tienDo.tong > 0 && (
-                      <p className="figure-line">{tV("daNop", { nop: tienDo.nop, tong: tienDo.tong })}</p>
-                    )}
                     {b.ma === "moDongCong" && theoLop.length > 0 && (
                       <div className="table-wrap">
                         <table className="progress-table">
@@ -158,6 +156,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ))}
         </ol>
       </section>
+      {hienTai && (
+        <section className="section" aria-labelledby="viec">
+          <h2 id="viec">{tV("tieuDe")}</h2>
+          {tienDo && tienDo.tong > 0 && (
+            <p className="figure-line">{tV("daNop", { nop: tienDo.nop, tong: tienDo.tong })}</p>
+          )}
+          <ul>
+            {viec.map((v) => (
+              <li key={v.ma}><a href={denViec(v)}>{nhanViec(v)}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="section" aria-labelledby="hk">
         <h2 id="hk">{t("adminHome.hocKyTieuDe")}</h2>
         {dsHocKy === null ? (

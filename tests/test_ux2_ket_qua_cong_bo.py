@@ -70,6 +70,20 @@ def test_U3_chua_dang_nhap_khong_doc(pg):  # noqa: F811
 @pytest.mark.parametrize("vai", ["a1", "s1"])
 def test_U3_khong_ghi_truc_tiep(pg, vai):  # noqa: F811
     rc, _, err = _as(pg, vai, _lan(pg) + CONG_BO, "delete from public.ket_qua_cong_bo; "
-                     "insert into public.ket_qua_cong_bo (term_id, org_id, membership_id, day_id, run_id, term_name, day_label) "
-                     "select term_id, org_id, membership_id, day_id, run_id, 'x', 'y' from public.ket_qua_cong_bo limit 1;")
+                     "insert into public.ket_qua_cong_bo (term_id, org_id, membership_id, day_id, run_id, term_name, term_created_at, "
+                     "day_label) select term_id, org_id, membership_id, day_id, run_id, 'x', now(), 'y' from public.ket_qua_cong_bo limit 1;")
     assert rc != 0 and "permission denied" in err
+
+
+def test_U4_chua_cong_bo_thi_ham_dung_khong_ghi(pg):  # noqa: F811
+    rc, out, err = pg.psql("begin; %s update public.allocation_run set chosen_at = now() where term_id = '%s'; "
+                           "select app.dung_ket_qua_cong_bo('%s'); rollback;" % (_lan(pg), G["TD"], G["TD"]))
+    assert rc == 0, err
+    assert out.splitlines()[-1] == "0"
+
+
+def test_U5_hoc_ky_moi_nhat_theo_ngay_tao(pg):  # noqa: F811
+    rc, out, err = pg.psql("begin; %s %s select term_created_at = (select created_at from public.term where id = '%s') "
+                           "from public.ket_qua_cong_bo limit 1; rollback;" % (_lan(pg), CONG_BO, G["TD"]))
+    assert rc == 0, err
+    assert out.splitlines()[-1] == "t"

@@ -5,7 +5,8 @@
 - UX1: `/a/[org]` có thuật sĩ 5 bước (Tạo trường → Nhập danh sách → Phát mã → Mở/đóng cổng → Xếp và công bố) với thanh tiến độ; bước đang làm nền Clay Wash, có một nút chính và "việc tiếp theo" của học kỳ (dùng lại `viecTiepTheo`); khi cổng đang mở có bảng % đã nộp theo lớp, lớp chậm nhất ở trên. Hàm thuần `buocThuatSi`, `phanTramBuoc`, `phanTramTheoLop` trong `web/src/lib/trang_chu_admin/viec_tiep.ts`. Nút "Tất cả học kỳ" chuyển sang nút phụ (One Clay Action).
 - UX2: `/s/[org]/ket-qua` mỗi buổi MỘT thẻ lớn "Bạn vào CLB X" (giữ cách xưng "bạn" của trang), chip nguyện vọng, câu lý do, rồi một câu cho mỗi nguyện vọng CAO HƠN vì sao chưa vào (`lyDoCaoHon` trong `ly_do.ts`), phiếu bốc thăm khi bốc thăm quyết định. Bỏ danh sách các nguyện vọng thấp hơn.
 - UX2 SQL: `web/neon/migrations/20261220180000_ux2_ket_qua_cong_bo.sql`: bảng `ket_qua_cong_bo` dựng sẵn lúc học kỳ sang PUBLISHED (trigger `term_ket_qua_cong_bo`, chép lần xếp đã chọn kèm tên học kỳ, nhãn buổi, tên CLB của buổi; dựng một lần cho học kỳ đã công bố); RLS chỉ cho học sinh đọc dòng của mình; trigger chỉ đọc A6. `docKetQuaCuaToi` (`cua_toi.ts`) giờ là MỘT truy vấn (trước 4).
-- Tests: `tests/test_ux2_ket_qua_cong_bo.py` (14, thêm vào job `rls`), `web/tests/ux1_thuat_si.test.ts` (7).
+- Sau kiểm tra độc lập: bảng dựng sẵn có `term_created_at` và trang chọn học kỳ mới nhất theo cột này (bản dựng lại cho học kỳ cũ cùng một `published_at`); hàm dựng chỉ ghi khi học kỳ đã công bố; "Việc tiếp theo" luôn hiện dưới thuật sĩ (cả sau công bố); vị trí danh sách chờ hiện bằng phiếu cạnh câu lý do; thẻ ghi "Kết quả lúc công bố" khi chỗ của em đã đổi sau đó; chip "Đã xong" có dấu tích, thanh tiến độ có `aria-valuetext`.
+- Tests: `tests/test_ux2_ket_qua_cong_bo.py` (16, thêm vào job `rls`), `web/tests/ux1_thuat_si.test.ts` (7).
 
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 

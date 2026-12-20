@@ -15,6 +15,7 @@ create table if not exists public.ket_qua_cong_bo (
   day_id        uuid not null references public.session_day (id) on delete cascade,
   run_id        uuid not null references public.allocation_run (id) on delete cascade,
   term_name     text not null,
+  term_created_at timestamptz not null,  -- trang chọn học kỳ mới nhất theo cột này (như trước: term.created_at)
   day_label     text not null,
   club_id       uuid,
   rank          integer,
@@ -25,8 +26,8 @@ create table if not exists public.ket_qua_cong_bo (
   published_at  timestamptz not null default now(),
   primary key (term_id, membership_id, day_id)
 );
-create index if not exists ket_qua_cong_bo_ms_idx on public.ket_qua_cong_bo (membership_id, published_at desc);
-create index if not exists ket_qua_cong_bo_org_idx on public.ket_qua_cong_bo (org_id, published_at desc);
+create index if not exists ket_qua_cong_bo_ms_idx on public.ket_qua_cong_bo (membership_id, term_created_at desc);
+create index if not exists ket_qua_cong_bo_org_idx on public.ket_qua_cong_bo (org_id, term_created_at desc);
 
 alter table public.ket_qua_cong_bo enable row level security;
 drop policy if exists ket_qua_cong_bo_select on public.ket_qua_cong_bo;
@@ -43,9 +44,9 @@ as $$
 declare
   v_n integer;
 begin
-  insert into public.ket_qua_cong_bo (term_id, org_id, membership_id, day_id, run_id, term_name, day_label, club_id, rank,
+  insert into public.ket_qua_cong_bo (term_id, org_id, membership_id, day_id, run_id, term_name, term_created_at, day_label, club_id, rank,
                                       lottery_no, reason, lines, clb)
-  select r.term_id, t.org_id, r.membership_id, r.day_id, r.run_id, t.name, sd.label, r.club_id, r.rank, r.lottery_no,
+  select r.term_id, t.org_id, r.membership_id, r.day_id, r.run_id, t.name, t.created_at, sd.label, r.club_id, r.rank, r.lottery_no,
          r.reason, r.lines,
          coalesce((select jsonb_object_agg(c.id, jsonb_build_object('name', c.name, 'type', c.type))
                    from public.club c where c.term_id = r.term_id and c.day_id = r.day_id), '{}'::jsonb)
@@ -53,7 +54,7 @@ begin
   join public.allocation_run run on run.id = r.run_id and run.chosen_at is not null
   join public.term t on t.id = r.term_id
   join public.session_day sd on sd.id = r.day_id
-  where r.term_id = p_term
+  where r.term_id = p_term and t.phase in ('PUBLISHED', 'APPEAL', 'MONITORING', 'ARCHIVED')
   on conflict (term_id, membership_id, day_id) do nothing;
   get diagnostics v_n = row_count;
   return v_n;

@@ -48,7 +48,7 @@ const dong = (rank: number | null, outcome: string, club_id = `c${rank}`) => ({ 
 
 describe("UX2 thẻ kết quả", () => {
   it("chỉ giữ nguyện vọng cao hơn chỗ được xếp, theo thứ tự", () => {
-    const lines = [dong(3, "ACCEPTED"), dong(1, "REJECTED"), dong(4, "REJECTED"), dong(2, "WAITLISTED"), dong(null, "FALLBACK", "td")];
+    const lines = [dong(3, "ACCEPTED"), dong(1, "REJECTED"), dong(4, "REJECTED"), dong(2, "REJECTED"), dong(null, "FALLBACK", "td")];
     expect(lyDoCaoHon({ club_id: "c3", rank: 3, lines }).map((l) => l.rank)).toEqual([1, 2]);
     expect(lyDoCaoHon({ club_id: null, rank: null, lines }).map((l) => l.rank)).toEqual([1, 2, 4]);
     expect(lyDoCaoHon({ club_id: "td", rank: null, lines }).map((l) => l.rank)).toEqual([1, 2, 4]);
@@ -57,7 +57,7 @@ describe("UX2 thẻ kết quả", () => {
 
   it("gom bảng dựng sẵn: học kỳ mới nhất, buổi theo nhãn, gộp tên CLB", () => {
     const r = (term: string, day: string, label: string, clb: Record<string, { name: string; type: string }>, at: string): DongSan => ({
-      term_id: term, term_name: `HK ${term}`, day_id: day, day_label: label, club_id: null, rank: null, lottery_no: 7, reason: "",
+      term_id: term, term_name: `HK ${term}`, term_created_at: at, day_id: day, day_label: label, club_id: null, rank: null, lottery_no: 7, reason: "",
       lines: [], clb, published_at: at, term: { phase: "APPEAL" },
     });
     const kq = gomKetQua([

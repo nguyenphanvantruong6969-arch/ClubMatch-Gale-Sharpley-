@@ -1968,7 +1968,8 @@
     },
     "banVao": "You're in {clb}",
     "viSaoCaoHon": "Why your higher choices did not work out:",
-    "viSaoChuaVao": "Why your choices did not work out:"
+    "viSaoChuaVao": "Why your choices did not work out:",
+    "lucCongBo": "Result at publication (your current seat is below)"
   },
   "danhSach": {
     "tieuDe": "Club lists",

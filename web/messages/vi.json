@@ -1968,7 +1968,8 @@
     },
     "banVao": "Bạn vào {clb}",
     "viSaoCaoHon": "Vì sao chưa vào các nguyện vọng cao hơn:",
-    "viSaoChuaVao": "Vì sao chưa vào các nguyện vọng của bạn:"
+    "viSaoChuaVao": "Vì sao chưa vào các nguyện vọng của bạn:",
+    "lucCongBo": "Kết quả lúc công bố (chỗ hiện tại ở bên dưới)"
   },
   "danhSach": {
     "tieuDe": "Danh sách câu lạc bộ",
