@@ -13,6 +13,7 @@ PX6: card "Vì sao bạn vào câu lạc bộ này?" on the student result page,
 
 ## Current state
 - Done: all code + local checks (lint, typecheck, 773 tests, build).
+- Checker (subagent) fixes applied: rank-less accepted line, chuaDat without number, "bạn khác" wording.
 - Not verified: rendering on a real signed-in result page (needs Neon + auth); only unit + build.
 
 ## Decisions and gotchas

@@ -65,3 +65,12 @@ describe("PX6 thẻ", () => {
     expect(a).toEqual(k((en as Record<string, unknown>).px6).sort());
   });
 });
+
+describe("PX6 thẻ: khoá dự phòng khi thiếu số", () => {
+  it("có khoá vaoKhongHang và chuaDatKhongSo ở cả vi và en", () => {
+    for (const m of [vi, en] as Array<{ px6: { buoc: Record<string, string> } }>) {
+      expect(m.px6.buoc.vaoKhongHang).toBeTruthy();
+      expect(m.px6.buoc.chuaDatKhongSo).toBeTruthy();
+    }
+  });
+});

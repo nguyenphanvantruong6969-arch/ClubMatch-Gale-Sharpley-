@@ -2347,7 +2347,9 @@
       "chuaLam": "Choice {nv}, {clb}: you have not done the challenge, so you were not considered here.",
       "dongClb": "Choice {nv}, {clb}: the club did not reach its minimum size, so it is not open this term.",
       "khongXet": "Choice {nv}, {clb}: not needed, because you already have a seat at a higher choice.",
-      "khac": "Choice {nv}, {clb}: the school can explain this result further."
+      "khac": "Choice {nv}, {clb}: the school can explain this result further.",
+      "vaoKhongHang": "{clb}: a seat was open for you. You are placed here.",
+      "chuaDatKhongSo": "Choice {nv}, {clb}: you did not reach the club's point mark."
     },
     "cho": "You are number {vt} on the waiting list.",
     "ghiChu": "This summarises the results the school published for you alone. It contains no information about other students."

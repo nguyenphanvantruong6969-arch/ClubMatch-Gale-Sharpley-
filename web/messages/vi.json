@@ -2341,15 +2341,17 @@
       "diemKhongSo": "Nguyện vọng {nv}, {clb}: đủ chỗ với các bạn có điểm thử thách cao hơn.",
       "bocTham": "Nguyện vọng {nv}, {clb}: bạn bằng {n} bạn khác ở mọi tiêu chí và cùng tranh {k} chỗ cuối. Số bốc thăm của bạn là {so}, chưa trúng.",
       "bocThamKhongSo": "Nguyện vọng {nv}, {clb}: bạn bằng {n} bạn khác ở mọi tiêu chí và cùng tranh {k} chỗ cuối. Số bốc thăm của bạn chưa trúng.",
-      "huyChuong": "Nguyện vọng {nv}, {clb}: bạn đặt huy chương cao hơn ở câu lạc bộ này được xét trước.",
-      "giuCho": "Nguyện vọng {nv}, {clb}: câu lạc bộ dành chỗ cho bạn đã được giữ chỗ.",
+      "huyChuong": "Nguyện vọng {nv}, {clb}: một bạn khác đặt huy chương cao hơn ở câu lạc bộ này nên được xét trước.",
+      "giuCho": "Nguyện vọng {nv}, {clb}: câu lạc bộ dành chỗ cho các bạn đã được giữ chỗ.",
       "chuaDat": "Nguyện vọng {nv}, {clb}: bạn chưa đạt mốc {chuan} điểm.",
       "chuaLam": "Nguyện vọng {nv}, {clb}: bạn chưa làm bài thử thách nên chưa được xét ở đây.",
       "dongClb": "Nguyện vọng {nv}, {clb}: câu lạc bộ không đủ thành viên tối thiểu nên tạm không mở kỳ này.",
       "khongXet": "Nguyện vọng {nv}, {clb}: không cần xét vì bạn đã có chỗ ở nguyện vọng cao hơn.",
-      "khac": "Nguyện vọng {nv}, {clb}: nhà trường có thể giải thích thêm về kết quả này."
+      "khac": "Nguyện vọng {nv}, {clb}: nhà trường có thể giải thích thêm về kết quả này.",
+      "vaoKhongHang": "{clb}: còn chỗ cho bạn. Bạn được xếp vào đây.",
+      "chuaDatKhongSo": "Nguyện vọng {nv}, {clb}: bạn chưa đạt mốc điểm của câu lạc bộ."
     },
     "cho": "Bạn đứng thứ {vt} trong danh sách chờ.",
-    "ghiChu": "Phần này tóm tắt từ kết quả nhà trường đã công bố riêng cho bạn. Không có thông tin của bạn khác."
+    "ghiChu": "Phần này tóm tắt từ kết quả nhà trường đã công bố riêng cho bạn. Không có thông tin của các bạn khác."
   }
 }

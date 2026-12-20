@@ -19,8 +19,8 @@ export default function ViSaoClb({ dong, tenClb }: { dong: DongKetQua; tenClb: (
       <p className="muted">{t("lede")}</p>
       <ol className="px6-path">
         {d.buoc.map((b) => {
-          const co = b.kieu === "diem" ? b.chuan !== null && b.diem !== null : b.kieu === "bocTham" ? b.soBocTham !== null : true;
-          const khoa = b.kieu === "diem" && !co ? "diemKhongSo" : b.kieu === "bocTham" && !co ? "bocThamKhongSo" : b.kieu;
+          const co = b.kieu === "diem" ? b.chuan !== null && b.diem !== null : b.kieu === "bocTham" ? b.soBocTham !== null : b.kieu === "chuaDat" ? b.chuan !== null : true;
+          const khoa = !co && b.kieu === "diem" ? "diemKhongSo" : !co && b.kieu === "bocTham" ? "bocThamKhongSo" : !co && b.kieu === "chuaDat" ? "chuaDatKhongSo" : b.kieu === "vao" && b.rank === null ? "vaoKhongHang" : b.kieu;
           return (
             <li key={`${b.club}-${b.rank ?? "x"}`} className={`px6-step px6-${b.kieu}`} aria-current={b.kieu === "vao" || b.kieu === "tuDo" ? "step" : undefined}>
               {tt(`buoc.${khoa}`, {
