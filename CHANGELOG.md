@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-21 — PX2-FIX1 (web): chế độ sáng / đêm đọc cookie ở máy chủ
+
+- Sau #112 (CSP có nonce) script nội tuyến trong `<head>` của PX2 bị chặn, nên lựa chọn giao diện bằng cookie không có tác dụng. `web/src/app/[locale]/layout.tsx` nay đọc cookie `cm_theme` ở máy chủ (`cheDoTuCookie`) và đặt `data-theme` trên `<html>`; bỏ `TAP_LENH_CHE_DO`. Layout đã vẽ động từ BM6 nên không mất bản tĩnh. Đã kiểm trên bản build: có cookie thì HTML có `data-theme="dark"`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thay ca script bằng ca đọc cookie ở máy chủ, cấm `dangerouslySetInnerHTML` trong layout).
+
 ## 2026-12-20 — UX1 + UX2 (web): trang chủ quản trị thành thuật sĩ 5 bước; thẻ kết quả lớn cho học sinh, đọc một truy vấn
 
 - UX1: `/a/[org]` có thuật sĩ 5 bước (Tạo trường → Nhập danh sách → Phát mã → Mở/đóng cổng → Xếp và công bố) với thanh tiến độ; bước đang làm nền Clay Wash, có một nút chính và "việc tiếp theo" của học kỳ (dùng lại `viecTiepTheo`); khi cổng đang mở có bảng % đã nộp theo lớp, lớp chậm nhất ở trên. Hàm thuần `buocThuatSi`, `phanTramBuoc`, `phanTramTheoLop` trong `web/src/lib/trang_chu_admin/viec_tiep.ts`. Nút "Tất cả học kỳ" chuyển sang nút phụ (One Clay Action).
