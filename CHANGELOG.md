@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-20 — MD1 (web): thư viện mã đăng nhập cá nhân
+
+- `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).
+- Tests: `web/tests/md1_ma_ca_nhan.test.ts` (9: 200 000 mã không trùng, bắt mọi lỗi sai một ký tự, lọt < 1 % lỗi đổi chỗ kề nhau, chuẩn hoá, băm).
 ## 2026-12-20 — LT1 (web): dữ liệu tạm có thời hạn, tự dọn khi hết hạn
 
 - Học nguyên tắc công bố của các công ty lớn (mỗi loại dữ liệu có thời hạn giữ, hết hạn thì xoá). Bảng thời hạn và lý do: `docs/ke_hoach/LT_LUU_TRU_DU_LIEU.md`.
