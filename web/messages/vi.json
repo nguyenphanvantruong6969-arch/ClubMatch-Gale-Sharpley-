@@ -684,7 +684,9 @@
       },
       "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
-      "xoaHan": "Xóa hẳn"
+      "xoaHan": "Xóa hẳn",
+      "daDoiChoTay": "Đã đổi chỗ. Em đã nhận thông báo.",
+      "daBoChoTay": "Đã bỏ chỗ. Em đã nhận thông báo."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -890,7 +892,13 @@
       "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
-      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
+      "ly_do_ngan": "Lý do cần từ {min} đến {max} ký tự.",
+      "clb_khac_buoi": "Câu lạc bộ này không thuộc buổi đã chọn.",
+      "don_khong_khop": "Đơn báo sai này không phải của em này.",
+      "het_cho": "Câu lạc bộ đã đủ chỗ ({dang_giu}/{suc_chua}). Đánh dấu ô vượt sức chứa nếu vẫn muốn cho vào.",
+      "khong_co_ket_qua": "Em này không có kết quả trong lần xếp đã chọn.",
+      "da_o_clb_nay": "Em đã ở câu lạc bộ này."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1072,6 +1080,44 @@
       },
       "goiY": "Để trống giờ thì lịch là sự kiện cả ngày. Khoảng ngày tối đa một năm.",
       "luu": "Lưu lịch"
+    },
+    "doiTay": {
+      "tieuDe": "Đổi chỗ bằng tay",
+      "lede": "Dùng cho trường hợp đặc biệt hoặc đơn báo sai đã chấp nhận. Mỗi lần đổi cần ghi lý do; chỉ nhà trường thấy lý do, em nhận thông báo không kèm lý do.",
+      "lienKetMoTa": "Chuyển một em sang câu lạc bộ khác hoặc bỏ chỗ của em, có ghi lý do.",
+      "moTrang": "Mở trang đổi chỗ",
+      "ngoaiGiaiDoan": "Chỉ đổi chỗ được sau khi công bố và trước khi lưu trữ.",
+      "timNhan": "Tìm học sinh",
+      "timGoiY": "Tên, mã học sinh hoặc lớp",
+      "tim": "Tìm",
+      "khongThay": "Không thấy học sinh nào khớp.",
+      "choHienTai": "Chỗ hiện tại: {clb}",
+      "chuaCoCho": "chưa có câu lạc bộ",
+      "clbMoi": "Câu lạc bộ mới",
+      "chonClb": "Chọn câu lạc bộ",
+      "khongGioiHan": "không giới hạn",
+      "conCho": "còn {n} chỗ",
+      "hetCho": "hết chỗ",
+      "boCho": "Bỏ chỗ ở buổi này",
+      "lyDoNhan": "Lý do",
+      "lyDoGoiY": "Từ 10 đến 500 ký tự. Chỉ nhà trường đọc được.",
+      "ganDon": "Gắn với đơn báo sai",
+      "khongGanDon": "Không gắn đơn",
+      "vuotSucChua": "Cho vào dù câu lạc bộ đã hết chỗ (ghi vào nhật ký)",
+      "luu": "Lưu thay đổi",
+      "daDoi": "Các lần đổi bằng tay",
+      "chuaDoi": "Chưa có lần đổi nào.",
+      "daBo": "Bỏ chỗ",
+      "daVuot": "vượt sức chứa",
+      "coDon": "có đơn báo sai",
+      "tuDon": "Đổi chỗ cho em này",
+      "cot": {
+        "luc": "Lúc",
+        "hocSinh": "Học sinh",
+        "buoi": "Buổi",
+        "clbMoi": "Câu lạc bộ mới",
+        "lyDo": "Lý do"
+      }
     }
   },
   "auth": {
@@ -1762,7 +1808,8 @@
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
-      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút.",
+      "doi_cho_tay": "Nhà trường đã đổi chỗ câu lạc bộ của em ({hocKy}). Xem kết quả của em."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn CLB vòng 2",
@@ -1903,7 +1950,9 @@
         "tu_choi": "Đã từ chối",
         "het_han": "Đã hết hạn",
         "huy": "Đã huỷ"
-      }
+      },
+      "nhaTruongChuyen": "Nhà trường đã chuyển em sang {clb} ({buoi}).",
+      "nhaTruongBo": "Nhà trường đã bỏ chỗ của em ở buổi {buoi}."
     },
     "diemDanh": {
       "tieuDe": "Điểm danh của em",

@@ -684,7 +684,9 @@
       },
       "xoaBuoiHoi": "Delete the session {ten}? This cannot be undone.",
       "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
-      "xoaHan": "Delete for good"
+      "xoaHan": "Delete for good",
+      "daDoiChoTay": "Moved. The student has been notified.",
+      "daBoChoTay": "Seat removed. The student has been notified."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -890,7 +892,13 @@
       "email_chua_xac_minh": "Verify your email before sending a school application. Open the verification email and try again.",
       "ten_mien_da_co": "This domain already belongs to another school.",
       "ten_mien_chi_pa": "Only a platform admin can change the school's email domain. Ask a platform admin.",
-      "thu_lai_sau": "The system is busy. Try again in a few seconds."
+      "thu_lai_sau": "The system is busy. Try again in a few seconds.",
+      "ly_do_ngan": "The reason needs {min} to {max} characters.",
+      "clb_khac_buoi": "This club is not in the chosen session.",
+      "don_khong_khop": "This report belongs to another student.",
+      "het_cho": "The club is full ({dang_giu}/{suc_chua}). Tick the over-capacity box to place the student anyway.",
+      "khong_co_ket_qua": "This student has no result in the chosen run.",
+      "da_o_clb_nay": "The student is already in this club."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1072,6 +1080,44 @@
       },
       "goiY": "Leave the times empty for an all-day event. The date range can be at most one year.",
       "luu": "Save calendar"
+    },
+    "doiTay": {
+      "tieuDe": "Move a student by hand",
+      "lede": "For special cases or an accepted data report. Every move needs a reason; only the school sees it, and the student is notified without it.",
+      "lienKetMoTa": "Move one student to another club, or remove their seat, with a reason.",
+      "moTrang": "Open manual moves",
+      "ngoaiGiaiDoan": "Moves are possible only after publication and before the term is archived.",
+      "timNhan": "Find a student",
+      "timGoiY": "Name, student code or class",
+      "tim": "Search",
+      "khongThay": "No student matches.",
+      "choHienTai": "Current seat: {clb}",
+      "chuaCoCho": "no club yet",
+      "clbMoi": "New club",
+      "chonClb": "Choose a club",
+      "khongGioiHan": "no limit",
+      "conCho": "{n} seats left",
+      "hetCho": "full",
+      "boCho": "Remove seat for this session",
+      "lyDoNhan": "Reason",
+      "lyDoGoiY": "10 to 500 characters. Only the school can read it.",
+      "ganDon": "Link a data report",
+      "khongGanDon": "No report",
+      "vuotSucChua": "Place even though the club is full (logged)",
+      "luu": "Save change",
+      "daDoi": "Manual moves",
+      "chuaDoi": "No manual moves yet.",
+      "daBo": "Seat removed",
+      "daVuot": "over capacity",
+      "coDon": "linked report",
+      "tuDon": "Move this student",
+      "cot": {
+        "luc": "When",
+        "hocSinh": "Student",
+        "buoi": "Session",
+        "clbMoi": "New club",
+        "lyDo": "Reason"
+      }
     }
   },
   "auth": {
@@ -1762,7 +1808,8 @@
       "truong_dang_ky_moi": "A new school has sent an application.",
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
       "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
-      "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn."
+      "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn.",
+      "doi_cho_tay": "The school changed your club seat ({hocKy}). See your result."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -1903,7 +1950,9 @@
         "tu_choi": "Declined",
         "het_han": "Expired",
         "huy": "Cancelled"
-      }
+      },
+      "nhaTruongChuyen": "The school moved you to {clb} ({buoi}).",
+      "nhaTruongBo": "The school removed your seat for {buoi}."
     },
     "diemDanh": {
       "tieuDe": "Your attendance",
