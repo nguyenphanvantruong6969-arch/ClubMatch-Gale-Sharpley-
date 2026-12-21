@@ -22,7 +22,7 @@ from rbda_priority_pipeline import (
 # Khoá luật của workspace mà thuật toán KHÔNG đọc để xếp (trần nhập liệu, cờ FA sau xếp).
 KHOA_NGOAI_LUAT_XEP = frozenset({
     "max_choices", "max_tests", "fa_diem_danh", "fa_khieu_nai", "fa_khieu_nai_so_ngay",
-    "fa_vong_2", "fa_phan_hoi", "fa_duong", "fa_vong_doi_cho",
+    "fa_vong_2", "fa_phan_hoi", "fa_duong", "fa_vong_doi_cho", "fa_diem_le",
 })
 
 GHI_CHU = {

@@ -20,7 +20,7 @@ from rbda_priority_pipeline import LUAT_XEP_MAC_DINH, luat_xep_hieu_luc, nhom_xe
 # thêm một khoá luật mới mà không sửa danh sách này thì test đỏ — tiêu chí mới không lọt lén được.
 KHOA_NGOAI_LUAT_XEP = {
     "max_choices", "max_tests", "fa_diem_danh", "fa_khieu_nai", "fa_khieu_nai_so_ngay",
-    "fa_vong_2", "fa_phan_hoi", "fa_duong", "fa_vong_doi_cho",
+    "fa_vong_2", "fa_phan_hoi", "fa_duong", "fa_vong_doi_cho", "fa_diem_le",
 }
 
 DAU_VIET = re.compile(

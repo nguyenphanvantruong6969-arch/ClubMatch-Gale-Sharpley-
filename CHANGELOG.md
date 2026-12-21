@@ -2691,6 +2691,50 @@ Cấu hình mặc định giữ từng byte (`kiem_nhanh` 7/7, 60 ca = 3 bộ ×
 - `i18n.js` (vi + en): `ws_btn_tinh_nang`, `ws_tn_*`. Không đổi mã backend (máy chủ đã chặn cờ khi thiếu FA).
 - Test: `tests/test_giao_dien_fg1_bat_tinh_nang.py` (3 đỏ → xanh), `tests/test_fg1_bat_tinh_nang.py` (giữ); sửa
   `tests/test_ws_giao_dien.py` (thứ tự menu thêm `tinh_nang`).
+## 2026-11-13 — FA-D7L (A13, giảm may rủi): điểm thi lẻ đến 0,1 — tuỳ chọn, mặc định TẮT
+
+- Bộ chuyển đổi: `phan_tich_cau_hoi.cat_mot_chu_so_le` / `diem_dieu_chinh_le` và `chuyen_forms_sang_phan_mem.quy_diem_10_le`
+  CẮT BỚT về một chữ số lẻ (Fraction), kẹp 0–10. `chuyen_fa_daa(..., diem_le=False)`, `chuyen_fa_daa_du_lieu(..., diem_le)`,
+  cờ dòng lệnh `--diem-le` (chỉ với `--fa-daa`). Tắt: Sổ nhập y hệt từng ô. So sánh đề (D11) vẫn tính trên điểm chưa làm tròn.
+- Workspace: `rules.fa_diem_le` (bool, mặc định False; không thuộc luật xếp, không vào `run_history.luat_xep`); API
+  `get_fa_diem_le`, `dat_fa_diem_le` (`api_forms.py`); bước 4 "Nạp kết quả từ biểu mẫu" đọc cờ khi chuyển tệp và có ô tick
+  "Ghi điểm lẻ đến 0,1" + dòng hướng dẫn (`js/12_chuan_bi_nap.js`, `i18n.js` vi + en).
+- Kiosk: `fa_daa.dat_diem_san(diem, san)` = floor(Fraction(str(diem)) + 1/2) >= san, dùng ở `chay_fa_daa` (lọc Tuyển chọn),
+  `bang_nhu_cau` (`so_dat_san`), `fa_vong_doi_cho.khoa_tho_fa`. Điểm nguyên: đúng bằng `diem >= san` cũ. Câu lý do
+  (`fa_ly_do._so`) hiện điểm lẻ bằng dấu phẩy ("điểm chuẩn 7,3, em 7,1").
+- Chứng minh tập đạt sàn không đổi: với x >= 0, t = floor(10x)/10 thì floor(t + 1/2) == floor(x + 1/2) (docstring
+  `cat_mot_chu_so_le`). Test tính chất: 10.000 ca mỗi hàm, 0 lệch.
+- MÔ PHỎNG (`tests/test_fa_d7l_diem_le.py`, 20 seed, 200 học sinh, 6 CLB/buổi, mô hình `du_lieu_test/mo_phong_fa_daa.py`):
+  tỉ lệ lý do "bốc thăm" trong các lần bị từ chối ở CLB Tuyển chọn: điểm nguyên 201/3065 = 6,6 %, điểm lẻ 13/3068 = 0,4 %;
+  tập em bị loại vì dưới điểm sàn giống hệt nhau ở cả 20 seed.
+- Không đụng lõi DA, khoá ưu tiên, STB, `run_history`, schema hay cột CSV. Bản đồ mã: 268 tệp test, tên hàm mới.
+- Test mới: `tests/test_fa_d7l_diem_le.py` (10 ca), `tests/test_giao_dien_fa_d7l.py` (1 ca Chromium).
+
+## 2026-11-13 — FA-CT2 (A13, giảm may rủi): "được thêm X chỗ thì thêm vào đâu" + tệp và nút cho giáo viên
+
+- `fa_daa.py`: `goi_y_tang_them(rows, them, gioi_han)` (hàm thuần): mỗi lần một chỗ cho CLB còn thừa cầu nhiều nhất (hoà:
+  NV1 lớn hơn, rồi mã CLB), không vượt giới hạn giáo viên hay nhu cầu; chỉ tăng nên `kiem_chi_tang` luôn sạch.
+- `api_xuat.py`: `export_chia_cho(output_path, buoi, tong, them, tep_nhu_cau)` ghi `chia_cho_theo_nhu_cau.xlsx`, mỗi buổi
+  một trang (chỉ tiêu hiện tại, xếp đầu tiên, đạt điểm sàn, đã giữ chỗ, giới hạn giáo viên, chỗ gợi ý FA-CT1, chênh lệch,
+  ghi chú; có `them` thì thêm "Chỗ thêm", "Chỗ sau khi thêm"). Không có dữ liệu học sinh, chỉ đọc app.db, không ghi chỉ tiêu.
+  `tep_nhu_cau`: đường dẫn hoặc `{ten, base64}` (giao diện) của tệp CSV/XLSX `club_id, nhu_cau`, chỉ đọc cho lần xuất.
+- Giao diện (`index.html`, `js/03_ket_qua.js`, `i18n.js` vi + en): nút "Gợi ý chia lại chỗ theo nhu cầu" cạnh các nút xuất
+  FA, hai ô số tuỳ chọn ("Tổng số chỗ mỗi buổi", "Được thêm bao nhiêu chỗ"), nút chọn tệp nhu cầu tham khảo, dòng hướng dẫn.
+- Mã lỗi mới: `chia_cho_so_sai`, `chia_cho_tep_nhu_cau_sai`, `chia_cho_ma_clb_la` (cảnh báo); đã thêm vào
+  `MA_MOI_SAU_ANH_CHUP`, đã chạy `tao_i18n_js.py`. Bản đồ mã: 266 tệp test, tên hàm mới.
+- Test mới: `tests/test_fa_ct2_tang_them.py` (63 ca: ví dụ tay, 50 bộ ngẫu nhiên tổng / trần / chỉ tăng, tệp xuất một
+  trang mỗi buổi, không có mã hay tên học sinh, app.db y hệt byte trước/sau, tệp nhu cầu CSV + XLSX, số sai, FA tắt),
+  `tests/test_giao_dien_fa_ct2.py` (3 ca Chromium). Dữ liệu MÔ PHỎNG.
+
+## 2026-11-13 — FA-CT1 (A13, giảm may rủi): gợi ý chia lại chỗ một buổi theo nhu cầu (chỉ báo cáo)
+
+- `fa_daa.py`: `chia_cho_theo_nhu_cau(rows, tong, gioi_han, nhu_cau=None)` (hàm thuần) chia `tong` chỗ của một buổi cho
+  CLB Giới hạn / Tuyển chọn theo tỉ lệ nhu cầu (NV1; Tuyển chọn: min(NV1, số đạt sàn); hoặc số giáo viên đưa), sàn
+  `max(1, số giữ chỗ)`, trần = giới hạn giáo viên; làm tròn số dư lớn nhất (Hamilton); chỗ thừa ở `du`. Lỗi mới
+  `LoiChiaCho` / mã `chia_cho_tong_qua_nho` (vi + en, `MA_MOI_SAU_ANH_CHUP`, đã chạy `tao_i18n_js.py`).
+- Không ghi `clubs.capacity`, không đụng lõi DA / khoá ưu tiên / STB / `run_history`.
+- Test mới: `tests/test_fa_ct1_chia_cho.py` (105 ca: ví dụ tay, tổng và cận trên 60 bộ ngẫu nhiên, tỉ lệ, tất định,
+  giữ chỗ, Tự do / nhu cầu ghi đè / Tuyển chọn, nhu cầu 0 và chỗ thừa). Dữ liệu MÔ PHỎNG.
 
 ## 2026-11-13 — GIAM-MAY-RUI-KH (Truong yêu cầu 13/11/2026): kế hoạch giảm may rủi cho Sonnet (chỉ tài liệu)
 

@@ -32,12 +32,12 @@ _CONG_KHAI = ("dang_nhap dang_xuat get_phien_dang_nhap tao_tai_khoan doi_mat_kha
 # Chỉ đọc, xuất, và việc của giáo viên (nhập điểm, điểm danh, nhập hộ học sinh tại chỗ, khiếu nại / phản hồi).
 _GIAO_VIEN = """
 check_data_integrity chuan_hoa_buoi chuan_hoa_nhom_du_tru detect_csv_kind dat_tieu_de_cua_so
-export_bang_dang_xem export_bang_nhu_cau export_bien_ban_boc_tham export_csv export_dashboard export_diem_danh
+export_bang_dang_xem export_bang_nhu_cau export_chia_cho export_bien_ban_boc_tham export_csv export_dashboard export_diem_danh
 export_du_lieu_dau_vao export_goi_y_chi_tieu export_hoc_sinh_csv export_ket_qua export_khieu_nai
 export_ly_do_csv export_phan_hoi export_thay_doi_ket_qua export_theo_lop export_wharton_can_sua
 get_bo_bieu_mau get_club_applicants_for_scoring get_club_fill_stats get_danh_sach_buoi get_danh_sach_clb
 get_dashboard get_dashboard_status get_data_health_report get_diem_chuan get_diem_chuan_clb get_diem_danh
-get_do_phu get_em_chua_co_cho get_fa_duong get_forms_buoc_12 get_forms_nap get_khieu_nai get_last_run_info
+get_do_phu get_em_chua_co_cho get_fa_diem_le get_fa_duong get_forms_buoc_12 get_forms_nap get_khieu_nai get_last_run_info
 get_ly_do_ket_qua get_match_results get_moi_cho_trong get_person_scoring_list get_phan_bo_nguyen_vong
 get_phan_hoi_tong_hop get_pipeline_run_warning get_run_history get_scoring_overview get_so_boc_tham_theo_buoi
 get_stb_lock_status get_student_entry_state get_suat_du_tru get_tai_theo_buoi get_thay_doi_ket_qua
@@ -58,7 +58,7 @@ get_tien_do_xuat
 # Ghi dữ liệu, cấu hình, xoá, đổi chỗ, nạp tệp, tài khoản.
 _QUAN_TRI = """
 admin_save_wharton ai_chua_dang_ky export_nhat_ky_thao_tac_csv get_nhat_ky_thao_tac bulk_set_reserve_group chay_vong_2_api chuyen_tep_forms clear_wharton
-create_or_update_club create_student_if_missing create_workspace dat_fa_duong delete_club delete_student
+create_or_update_club create_student_if_missing create_workspace dat_fa_diem_le dat_fa_duong delete_club delete_student
 delete_workspace doi_chieu_hai_lan duplicate_workspace export_workspace
 import_clubs_csv import_csv_auto import_preferences_csv import_so_nhap import_test_selection_csv
 import_workspace liet_ke_tai_khoan luu_gioi_han_gv mo_khoa_wharton nap_de_thi nap_phieu_clb

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 
 def _so(x) -> str:
-    """12.0 -> '12'; 7.5 -> '7.5'."""
+    """12.0 -> '12'; 7.5 -> '7.5' (giữ dấu chấm: mặc định không đổi, khớp bản web)."""
     if x is None:
         return ""
     f = float(x)
