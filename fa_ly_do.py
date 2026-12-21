@@ -11,11 +11,11 @@ from __future__ import annotations
 
 
 def _so(x) -> str:
-    """12.0 -> '12'; 7.3 -> '7,3' (dấu phẩy thập phân kiểu Việt, FA-D7L)."""
+    """12.0 -> '12'; 7.5 -> '7.5' (giữ dấu chấm: mặc định không đổi, khớp bản web)."""
     if x is None:
         return ""
     f = float(x)
-    return str(int(f)) if f.is_integer() else str(round(f, 2)).replace(".", ",")
+    return str(int(f)) if f.is_integer() else str(round(f, 2))
 
 
 def cau_ly_do(dong: dict, ten_clb: str) -> str:
