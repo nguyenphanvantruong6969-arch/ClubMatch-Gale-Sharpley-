@@ -1,0 +1,6 @@
+/* PX6: đường đi từng nguyện vọng; chỉ token DESIGN.md. Trạng thái không chỉ dựa vào màu (có chữ + dấu đầu dòng). */
+.px6-path { list-style: none; padding-inline-start: 0; display: grid; gap: var(--s-xs); margin-block: var(--s-sm); }
+.px6-step { position: relative; padding-inline-start: 1.5rem; border-inline-start: 3px solid var(--border); padding-block: var(--s-2xs); }
+.px6-vao, .px6-tuDo { border-inline-start-color: var(--action); font-weight: 600; }
+.px6-khongXet { color: var(--text-2); }
+.px6-note { font-size: var(--fs-label); }
