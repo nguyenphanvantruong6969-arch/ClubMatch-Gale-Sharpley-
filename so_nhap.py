@@ -1495,7 +1495,7 @@ def _ghi_tu_dien_cot(wb, tieu_de="TỪ ĐIỂN CỘT", ghi_chu=(), che_do_fa=Non
 
 def ghi_so_nhap(duong_dan_hoac_tep, clubs=(), students=(), so_nv=None, co_nhom=True,
                 cfg=None, luon_co_cot_w: bool = False, co_lop: bool = False, giu_cho=None,
-                che_do_fa: bool = False, day_du: bool = False):
+                che_do_fa: bool = False, day_du: bool = False, trang_tri: bool = True):
     """Ghi sổ nhập ra tệp .xlsx (đường dẫn hoặc tệp nhị phân đang mở).
 
     clubs:    dict có name, capacity, reserve_capacity, reserve_group, buoi, club_id
@@ -1530,6 +1530,9 @@ def ghi_so_nhap(duong_dan_hoac_tep, clubs=(), students=(), so_nv=None, co_nhom=T
     day_du:   SM2. True (sổ MẪU duy nhất của nút "Tải sổ mẫu") thì sổ luôn đủ cấu trúc: bốn cột FA,
               Giờ, Địa điểm, sheet Giữ chỗ (chỉ tiêu đề nếu `giu_cho` None) và bảng "TỪ ĐIỂN CỘT" ở
               Hướng dẫn. Nhãn cột thứ ba của nhóm NV vẫn theo `che_do_fa`. Mặc định False = như cũ.
+    trang_tri: P1. False (sổ chỉ để MÁY đọc lại ngay, như đường xếp trên web) thì bỏ tô nền và kẻ viền các hàng
+              trống dành cho người nhập tay — phần chiếm ~80 % thời gian ghi. Giá trị ô, tiêu đề, sheet, kiểm
+              dữ liệu không đổi nên đọc lại cho đúng cùng dữ liệu. Mặc định True = sổ y như cũ từng byte.
     """
     from openpyxl import Workbook
     from openpyxl.formatting.rule import FormulaRule
@@ -1592,7 +1595,7 @@ def ghi_so_nhap(duong_dan_hoac_tep, clubs=(), students=(), so_nv=None, co_nhom=T
     for o in ws[1]:
         o.fill, o.font, o.alignment = NEN_TIEU_DE, CHU_TIEU_DE, GIUA
     ws.row_dimensions[1].height = 30
-    for r in range(2, so_dong_clb + 1):
+    for r in range(2, (so_dong_clb if trang_tri else len(clubs) + 1) + 1):
         for col in range(1, 7 + (len(COT_FA) if che_do_fa or day_du else 0)):
             o = ws.cell(row=r, column=col)
             o.fill, o.border = NEN_NHAP, VIEN
@@ -1718,7 +1721,8 @@ def ghi_so_nhap(duong_dan_hoac_tep, clubs=(), students=(), so_nv=None, co_nhom=T
         o.fill, o.font, o.alignment = NEN_TIEU_DE_2, CHU_TIEU_DE, GIUA
     wh.row_dimensions[1].height = 30
     wh.row_dimensions[2].height = 22
-    for r in range(HANG_DAU_DU_LIEU_HS, so_dong_hs + 1):
+    cuoi_to = so_dong_hs if trang_tri else len(students) + HANG_DAU_DU_LIEU_HS - 1
+    for r in range(HANG_DAU_DU_LIEU_HS, cuoi_to + 1):
         for col in range(1, cot_cuoi + 1):
             o = wh.cell(row=r, column=col)
             la_cot_diem = (col == nv1 - 1) if ca_nhan else (col >= nv1 and (col - nv1) % buoc == 1)

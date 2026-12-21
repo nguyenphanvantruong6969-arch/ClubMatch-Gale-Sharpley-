@@ -183,12 +183,13 @@ def tu_ban_mau(du_lieu, bo=None):
     return clubs, students
 
 
-def ghi_tu_ban_mau(du_lieu, duong_dan) -> dict:
-    """Ghi Sổ nhập (.xlsx) từ JSON bản mẫu. Lỗi -> LoiBanMau, không ghi tệp. Trả số CLB, học sinh."""
+def ghi_tu_ban_mau(du_lieu, duong_dan, trang_tri: bool = True) -> dict:
+    """Ghi Sổ nhập (.xlsx) từ JSON bản mẫu. Lỗi -> LoiBanMau, không ghi tệp. Trả số CLB, học sinh.
+    `trang_tri=False` (P1): sổ chỉ để máy đọc lại, bỏ tô hàng trống (xem `so_nhap.ghi_so_nhap`)."""
     bo = []
     clubs, students = tu_ban_mau(du_lieu, bo)
     so_nhap.ghi_so_nhap(duong_dan, clubs, students, co_nhom=False, co_lop=True,
-                        che_do_fa=True, luon_co_cot_w=True)
+                        che_do_fa=True, luon_co_cot_w=True, trang_tri=trang_tri)
     return {"so_clb": len(clubs), "so_hs": len(students), "so_nv_bo": len(bo)}
 
 
