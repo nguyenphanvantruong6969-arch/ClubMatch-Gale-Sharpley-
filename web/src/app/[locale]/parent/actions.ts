@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getPathname } from "@/i18n/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
+import { huyYeuCauXoa, yeuCauXoa } from "@/lib/luu_giu/yeu_cau_xoa";
 import { boLienKet, chuanHoaMaPhuHuynh, lienKet } from "@/lib/phu_huynh/du_lieu";
 import { UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 
@@ -35,4 +36,26 @@ export async function boLienKetAction(f: FormData) {
   if ("loi" in p) redirect(signIn);
   const r = await boLienKet(p.rest, p.uid, hs);
   redirect(r.ok ? urlVoiFlash(trang, { ok: "daGoLienKet" }) : urlVoiFlash(trang, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** LT2: phụ huynh đã xác minh yêu cầu xoá dữ liệu của con (ẩn ngay, xoá hẳn sau 30 ngày). */
+export async function xoaConAction(f: FormData) {
+  const { trang, signIn } = boi(f);
+  const ms = chuoi(f, "membership");
+  if (!UUID.test(ms) || f.get("hieu") !== "1") redirect(urlVoiFlash(trang, { loi: { code: "du_lieu_sai", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(signIn);
+  const r = await yeuCauXoa(p.rest, ms, null);
+  redirect(r.ok ? urlVoiFlash(trang, { ok: "daYeuCauXoa" }) : urlVoiFlash(trang, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** LT2: phụ huynh huỷ yêu cầu xoá của mình (trong 30 ngày). */
+export async function huyXoaConAction(f: FormData) {
+  const { trang, signIn } = boi(f);
+  const id = chuoi(f, "id");
+  if (!UUID.test(id)) redirect(urlVoiFlash(trang, { loi: { code: "du_lieu_sai", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(signIn);
+  const r = await huyYeuCauXoa(p.rest, id);
+  redirect(r.ok ? urlVoiFlash(trang, { ok: "daHuyXoa" }) : urlVoiFlash(trang, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

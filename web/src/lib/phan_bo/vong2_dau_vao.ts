@@ -7,7 +7,8 @@ import type { DongGhi } from "./ket_qua";
 
 export interface DauVaoVong2 {
   seed: number; base_run_id: string; dau_van_tay: string;
-  chi_tieu: { club_id: string; con_lai: number }[];
+  /** con_lai null = CLB tự do (chỉ có ở doi_clb). */
+  chi_tieu: { club_id: string; con_lai: number | null }[];
   du_dieu_kien: { membership_id: string; day_id: string }[];
   nguyen_vong: { membership_id: string; day_id: string; club_id: string; rank: number }[];
   so_boc_tham: { membership_id: string; lottery_no: number | null }[];
@@ -64,3 +65,46 @@ export function chonDongGhi(rows: DongGhi[], dv: Pick<DauVaoVong2, "du_dieu_kien
   return { ok: true, rows: ra };
 }
 
+
+/**
+ * T1-5 (doi_clb): đầu vào thêm chỗ hiện tại của từng em, số đang giữ và min_members từng CLB, trần số em rời mỗi CLB.
+ * `club_id` của du_dieu_kien = CLB em đang học (null: em bị nhả do vắng và admin cho xin).
+ */
+export interface DauVaoDoiClb extends DauVaoVong2 {
+  pham_vi: "doi_clb";
+  tran_roi_clb: number | null;
+  chi_tieu: { club_id: string; con_lai: number | null; loai: string; dang_giu: number; min_members: number | null }[];
+  du_dieu_kien: { membership_id: string; day_id: string; club_id: string | null }[];
+}
+
+export type DongGhiDoi = DongGhi & { chan: boolean };
+
+/**
+ * Bước chặn sau động cơ (T1-5 L3): trần số em rời mỗi CLB và số thành viên tối thiểu của CLB cũ. Xét người đổi theo số bốc thăm tăng dần
+ * (cùng khoá STB, tất định); em làm vượt trần hay làm CLB cũ dưới min_members thì bị chặn: ở lại chỗ cũ (club_id null), `chan` = true.
+ * Chỗ em định vào để trống trong lần xếp này (không chuyền cho người khác), nên khi có em bị chặn, nhãn "ổn định" không còn bảo đảm.
+ */
+export function chanDoiClb(rows: DongGhi[], dv: Pick<DauVaoDoiClb, "du_dieu_kien" | "chi_tieu" | "tran_roi_clb">):
+  { rows: DongGhiDoi[]; biChan: number } {
+  const cu = new Map(dv.du_dieu_kien.map((e) => [`${e.membership_id}:${e.day_id}`, e.club_id]));
+  const clb = new Map(dv.chi_tieu.map((c) => [c.club_id, c]));
+  const nguoiDoi = rows
+    .filter((r) => r.club_id && cu.get(`${r.membership_id}:${r.day_id}`))
+    .sort((a, b) => (a.lottery_no ?? Number.MAX_SAFE_INTEGER) - (b.lottery_no ?? Number.MAX_SAFE_INTEGER)
+      || (a.membership_id < b.membership_id ? -1 : a.membership_id > b.membership_id ? 1 : 0) || (a.day_id < b.day_id ? -1 : 1));
+  const roi = new Map<string, number>();
+  const biChan = new Set<DongGhi>();
+  for (const r of nguoiDoi) {
+    const x = cu.get(`${r.membership_id}:${r.day_id}`) as string;
+    const n = (roi.get(x) ?? 0) + 1;
+    const c = clb.get(x);
+    const vuotTran = dv.tran_roi_clb !== null && n > dv.tran_roi_clb;
+    const duoiToiThieu = !!c && c.min_members !== null && c.dang_giu - n < c.min_members;
+    if (vuotTran || duoiToiThieu) biChan.add(r);
+    else roi.set(x, n);
+  }
+  return {
+    rows: rows.map((r) => (biChan.has(r) ? { ...r, club_id: null, rank: null, reason: "", chan: true } : { ...r, chan: false })),
+    biChan: biChan.size,
+  };
+}

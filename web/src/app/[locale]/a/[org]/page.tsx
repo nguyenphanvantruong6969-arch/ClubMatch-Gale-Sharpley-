@@ -21,6 +21,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale, namespace: "portal" });
   const tGd = await getTranslations({ locale, namespace: "hocKy.giaiDoan" });
   const tV = await getTranslations({ locale, namespace: "trangChuAdmin" });
+  const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
   let tenTruong: string | null = null;
@@ -104,6 +105,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h2 id="nk">{tV("nhatKy.tieuDe")}</h2>
         <p className="muted">{tV("nhatKy.moTa")}</p>
         <p className="row-actions"><a className="btn btn-line" href={hrefCong(locale, `/a/${org}/nhat-ky`)}>{tV("nhatKy.mo")}</a></p>
+      </section>
+      <section className="section" aria-labelledby="xdl">
+        <h2 id="xdl">{tX("tieuDe")}</h2>
+        <p className="muted">{tX("moTaNgan")}</p>
+        <p className="row-actions"><a className="btn btn-line" href={hrefCong(locale, `/a/${org}/xoa-du-lieu`)}>{tX("mo")}</a></p>
       </section>
       <section className="section" aria-labelledby="tk">
         <h2 id="tk">{t("account")}</h2>
