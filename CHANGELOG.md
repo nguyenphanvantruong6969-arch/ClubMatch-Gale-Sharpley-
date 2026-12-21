@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — BM6 + BM7 (web): Content-Security-Policy có nonce, HSTS, npm audit trong CI
+
+- BM6: `web/src/lib/bao_mat/csp.ts` (mới) dựng CSP theo từng yêu cầu: script chỉ chạy khi mang nonce của trang (+ `'strict-dynamic'` cho script do chúng nạp: Turnstile, PostHog), không `'unsafe-inline'`/`'unsafe-eval'` ở bản build; khung chỉ Turnstile; kết nối chỉ chính trang, Turnstile, máy chủ PostHog (`NEXT_PUBLIC_POSTHOG_HOST` + máy tài sản), Vercel Blob (tải bài MEDIA); `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. `web/src/proxy.ts` đặt nonce vào header CSP của yêu cầu (Next tự gắn nonce cho mọi script) và của phản hồi, giữ các header next-intl đã đè. `web/src/app/[locale]/layout.tsx` gọi `connection()`: mọi trang vẽ theo yêu cầu (trang dựng sẵn không có nonce). `web/next.config.ts`: `Strict-Transport-Security: max-age=63072000; includeSubDomains`.
+- BM7: `npm audit` báo 4 lỗ hổng high (zod 4.1.11 lồng trong `@vercel/blob` → `@vercel/oidc` → `@vercel/cli-config`); `web/package.json` thêm `overrides` để gói đó dùng zod ^4.6.6 (bản sửa), không đổi phiên bản `@vercel/blob`. CI `web.yml` thêm bước `npm audit --audit-level=high`.
+- Kiểm bằng Playwright: `web/scripts/kiem-csp.mjs` mở 36 trang công khai (vi + en) trên `next start` bằng Chromium, trượt nếu có vi phạm CSP trong console hoặc thiếu CSP/HSTS; chạy trong job `web` (thêm `playwright` 1.66.1 vào devDependencies). Bản build CI có khoá PostHog giả để trang thật sự nạp PostHog.
+- Tests: `web/tests/bao_mat_csp.test.ts` (9).
 ## 2026-12-20 — UX16 (web): ô nhập mã mời mượt hơn
 
 - `web/src/components/thanh_vien/OMaMoi.tsx` (mới, client): viết hoa và bỏ cách/gạch ngay khi gõ; dán nguyên đường dẫn `…/join?ma=…` (kể cả kèm chữ khác trong tin nhắn) vẫn lấy đúng mã; đếm `n/10 ký tự`; báo ký tự lạ / thừa ký tự ngay (`aria-live`); nút gửi chỉ bật khi đủ 10 ký tự. Bỏ `maxLength` để dán đường dẫn không bị cắt.
