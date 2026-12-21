@@ -18,7 +18,7 @@ import { choHienTai, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
 import { chuaXem, danhDauDaXem, docCuaToi as docThongBaoClb } from "@/lib/thong_bao_clb/du_lieu";
 import { docDiemDanhCuaToi } from "@/lib/phan_bo/diem_danh";
 import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
-import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
+import { cauLyDo, lyDoCaoHon, trangThaiDong } from "@/lib/phan_bo/ly_do";
 import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
 import { docKetQuaVong2CuaToi, docVong2CuaToi } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-selective", chuaVao: "chip", khongMo: "chip" };
 
 /**
- * C2: kết quả câu lạc bộ của chính học sinh, mỗi buổi một khối: CLB được xếp, nguyện vọng mấy, lý do bằng lời; các CLB
- * khác em đã chọn và vì sao chưa vào (vị trí danh sách chờ nếu có); số bốc thăm của em. Chỉ đọc.
+ * C2/UX2: kết quả câu lạc bộ của chính học sinh, mỗi buổi MỘT thẻ lớn: "Bạn vào CLB X", nguyện vọng mấy, lý do bằng lời, rồi một
+ * câu cho mỗi nguyện vọng CAO HƠN vì sao chưa vào (vị trí danh sách chờ nếu có); phiếu bốc thăm khi bốc thăm quyết định. Kết quả đọc
+ * bằng một truy vấn vào bảng dựng sẵn lúc công bố. Chỉ đọc.
  */
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -123,23 +124,54 @@ export default async function Page({ params, searchParams }: {
         const x = d.dong.find((y) => y.day_id === n.id);
         if (!x) return null;
         const chinh = x.lines.find((l) => l.club_id === x.club_id && (l.outcome === "ACCEPTED" || l.outcome === "FALLBACK"));
-        const khac = sapDong(x.lines.filter((l) => l !== chinh));
+        const cao = lyDoCaoHon(x);
+        const coBocTham = boc !== null && (chinh?.reason === "LOTTERY" || cao.some((l) => l.reason === "LOTTERY"));
         return (
           <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
             <h2 id={`buoi-${n.id}`}>{n.label}</h2>
-            <div className="notice-item">
+            <figure className="result-block ket-qua-the">
+              {doi.some((c) => c.day_id === n.id) && <figcaption className="eyebrow">{t("lucCongBo")}</figcaption>}
               {x.club_id ? (
-                <p className="notice-text">
-                  <strong>{ten(x.club_id)}</strong>{" "}
-                  <span className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
+                <>
+                  <h3 className="result-club">{t("banVao", { clb: ten(x.club_id) })}</h3>
+                  <p className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
+                    </svg>
                     {chinh?.outcome === "FALLBACK" ? t("chip.tuDo") : x.rank ? t("nguyenVong", { nv: x.rank }) : t("chip.vao")}
-                  </span>
-                </p>
+                  </p>
+                  {chinh && <p>{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                </>
               ) : (
-                <p className="notice-text"><strong>{t("chuaCoCho")}</strong></p>
+                <>
+                  <h3 className="result-club">{t("chuaCoCho")}</h3>
+                  <p>{t("chuaCoChoGiaiThich")}</p>
+                </>
               )}
-              <p>{chinh ? cauLyDo(tt, chinh, ten(chinh.club_id)) : x.club_id ? "" : t("chuaCoChoGiaiThich")}</p>
-            </div>
+              {cao.length > 0 && (
+                <>
+                  <p className="muted">{x.club_id ? t("viSaoCaoHon") : t("viSaoChuaVao")}</p>
+                  <ul className="ly-do-cao">
+                    {cao.map((l) => (
+                      <li key={`${l.club_id}-${l.rank ?? "x"}`}>
+                        <span className="rank-n">{l.rank}</span>
+                        <span>
+                          {cauLyDo(tt, l, ten(l.club_id))}
+                          {l.waitlist_pos && l.reason !== "LOTTERY" ? (
+                            <> <span className="stub"><span>{t("chip.cho", { vt: l.waitlist_pos })}</span></span></>
+                          ) : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {coBocTham && (
+                <p className="stub-row">
+                  <span className="stub"><span>{t("bocTham.nhan")}</span> <span className="stub-num num">{boc}</span></span>
+                </p>
+              )}
+            </figure>
             <ViSaoClb dong={x} tenClb={ten} />
             {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
               <div key={k.day_id} className="notice-item">
@@ -152,26 +184,6 @@ export default async function Page({ params, searchParams }: {
             ))}
             {doi.some((c) => c.day_id === n.id) && (
               <ThongBao loai="info" tieuDe={hienTai.get(n.id) ? t("cho.hienTai", { clb: ten(hienTai.get(n.id) ?? null) }) : t("cho.hienTaiKhong")} />
-            )}
-            {khac.length > 0 && (
-              <>
-                <h3>{t("cacLuaChonKhac")}</h3>
-                <ul className="notice-list">
-                  {khac.map((l) => {
-                    const tt2 = trangThaiDong(l);
-                    return (
-                      <li key={`${l.club_id}-${l.rank ?? "x"}`} className="notice-item">
-                        <p className="notice-text">
-                          {l.rank ? <span className="muted">{t("nguyenVong", { nv: l.rank })}: </span> : null}
-                          <strong>{ten(l.club_id)}</strong>{" "}
-                          <span className={CHIP[tt2]}>{tt2 === "cho" ? t("chip.cho", { vt: l.waitlist_pos ?? 0 }) : t(`chip.${tt2}` as never)}</span>
-                        </p>
-                        <p>{cauLyDo(tt, l, ten(l.club_id))}</p>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </>
             )}
           </section>
         );

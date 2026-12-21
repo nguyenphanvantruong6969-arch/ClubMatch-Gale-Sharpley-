@@ -1293,6 +1293,51 @@
       "tieuDe": "Nhật ký thao tác",
       "moTa": "Ai đã đổi gì trong dữ liệu của trường, mới nhất trước. Trang này chỉ để xem.",
       "mo": "Mở nhật ký"
+    },
+    "thuatSi": {
+      "tieuDe": "Năm bước cho một kỳ xếp câu lạc bộ",
+      "tienDo": "Đã xong {xong} trên {tong} bước",
+      "taoHocKy": "Tạo học kỳ",
+      "trangThai": {
+        "xong": "Đã xong",
+        "dang": "Đang làm",
+        "chua": "Chưa làm"
+      },
+      "buoc": {
+        "taoTruong": {
+          "ten": "Tạo trường",
+          "moTa": "Trường đã có trên ClubMatch. Bạn có thể chỉnh tên miền email và thành viên bất cứ lúc nào.",
+          "nut": "Mở trang thành viên"
+        },
+        "nhapDanhSach": {
+          "ten": "Nhập danh sách học sinh",
+          "moTa": "Tải lên danh sách học sinh (email, họ tên, lớp, mã học sinh) để các em vào đúng trường và đúng lớp.",
+          "nut": "Nhập danh sách"
+        },
+        "phatMa": {
+          "ten": "Phát mã cho học sinh",
+          "moTa": "Tạo mã tham gia cho học sinh và gửi cho các em hoặc giáo viên chủ nhiệm.",
+          "nut": "Tạo mã tham gia"
+        },
+        "moDongCong": {
+          "ten": "Mở và đóng cổng đăng ký",
+          "moTa": "Mở cổng để học sinh chọn câu lạc bộ, theo dõi lớp nào còn chậm, rồi đóng cổng khi tới hạn.",
+          "nut": "Mở học kỳ"
+        },
+        "xepCongBo": {
+          "ten": "Xếp và công bố",
+          "moTa": "Xếp thử, so sánh các lần, chọn một lần rồi công bố kết quả cho học sinh.",
+          "nut": "Mở trang xếp câu lạc bộ"
+        }
+      },
+      "lop": {
+        "tieuDe": "Đã nộp theo lớp, lớp chậm nhất ở trên",
+        "cotLop": "Lớp",
+        "cotNop": "Đã nộp",
+        "cotPhanTram": "Tỉ lệ",
+        "nopTren": "{nop} / {tong}",
+        "chuaXepLop": "Chưa xếp lớp"
+      }
     }
   },
   "congTab": {
@@ -1941,6 +1986,7 @@
       "so": "Số bốc thăm: {so}",
       "khong": "Kỳ này không cần dùng số bốc thăm của em.",
       "giaiThich": "Số bốc thăm do máy chủ tạo một lần cho cả học kỳ, trước khi xếp. Số này chỉ dùng khi em bằng các bạn khác ở mọi tiêu chí; không ai chọn hay đổi được.",
+      "nhan": "Số bốc thăm",
       "tuKiem": "Tự kiểm rằng số bốc thăm không bị đổi"
     },
     "dai": {
@@ -2069,7 +2115,11 @@
       "tieuDe": "Phụ huynh",
       "moTa": "Tạo mã để phụ huynh xem câu lạc bộ và số buổi có mặt của em. Phụ huynh chỉ xem, không sửa được gì.",
       "nut": "Mở mục phụ huynh"
-    }
+    },
+    "banVao": "Em vào {clb}",
+    "viSaoCaoHon": "Vì sao chưa vào các nguyện vọng cao hơn:",
+    "viSaoChuaVao": "Vì sao chưa vào các nguyện vọng của em:",
+    "lucCongBo": "Kết quả lúc công bố (chỗ hiện tại ở bên dưới)"
   },
   "danhSach": {
     "tieuDe": "Danh sách câu lạc bộ",
