@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-21 — PX3-FIX1 (web): xưng hô trung tính về tuổi, «em» → «bạn» / «học sinh»
+
+- Truong: «Change em into a more age neutral term». `web/messages/vi.json`: mọi chỗ xưng «em» với người dùng (≈250 chuỗi: trang kết quả, đăng ký, thử thách, thông báo, lỗi, cookie, chính sách quyền riêng tư) đổi thành «bạn»; chỗ «em» là danh từ chỉ học sinh (giao diện thầy cô và quản trị: «{n} em», «từng em», «mỗi em», «em này», «số em»…) đổi thành «học sinh». Giữ nguyên «trẻ em» (thuật ngữ pháp lý của Nghị định 13/2023) và tên tham số `{em}` của chuỗi.
+- Sửa tay các câu đổi máy móc dễ nhập nhằng (vd. «kết quả của bạn hay của người khác»). `DESIGN.md`: ví dụ tiêu đề «Kết quả của bạn».
+- Tests: `web/tests/tu_vung.test.ts` (PX3 từng khoá giọng «em»; nay khoá ngược lại: không chuỗi nào còn xưng «em», trừ «trẻ em»), cập nhật câu mong đợi ở `lam_bai_thanh_phan`, `thu_thach_thanh_phan`, `vao_loi_vao`. Không đổi tiếng Anh và kiosk Python.
+
 ## 2026-12-21 — CK1 (web): hộp đồng ý cookie và đo lường; PostHog chỉ chạy khi đã đồng ý
 
 - Lỗ hổng tìm thấy: chính sách quyền riêng tư viết «PostHog chỉ bắt đầu sau khi bạn đồng ý» nhưng `PhanTich.tsx` tải PostHog ngay cho mọi người không gửi tín hiệu «không theo dõi» (không hỏi). Nay khớp lời văn: mặc định TẮT, chỉ chạy khi có đồng ý còn hạn.
