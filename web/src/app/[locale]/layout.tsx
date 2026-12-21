@@ -3,6 +3,8 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
+import { connection } from "next/server";
 import PhanTich from "@/components/PhanTich";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -10,7 +12,7 @@ import { SITE_URL } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
 import { LOCALES } from "@/i18n/config";
 import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
-import { TAP_LENH_CHE_DO } from "@/lib/giao_dien/che_do";
+import { cheDoTuCookie, TEN_COOKIE } from "@/lib/giao_dien/che_do";
 import "../globals.css";
 
 const bvp = Be_Vietnam_Pro({
@@ -48,7 +50,12 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  // BM6: CSP có nonce chỉ dùng được khi trang được vẽ theo từng yêu cầu (trang dựng sẵn lúc build không có nonce,
+  // trình duyệt sẽ chặn hết script của nó). Nên mọi trang dưới layout này đều vẽ động.
+  await connection();
   setRequestLocale(locale);
+  // PX2: chế độ sáng / đêm đọc từ cookie ngay ở máy chủ (trang đã vẽ động vì nonce), nên không nháy và không cần script nội tuyến.
+  const cheDo = cheDoTuCookie((await cookies()).get(TEN_COOKIE)?.value);
   const t = await getTranslations({ locale, namespace: "a11y" });
   // UI11: chỉ nhóm bản dịch client dùng ở mọi trang; trang cần thêm thì tự bọc <TinNhanKhach>.
   const messages = chonTinNhan(await getMessages({ locale }), NS_CHUNG);
@@ -57,11 +64,9 @@ export default async function LocaleLayout({
     await Promise.all(LOCALES.map(async (l) => [l, (await getMessages({ locale: l })).nav] as const)),
   );
   return (
-    <html lang={locale} className={bvp.variable} suppressHydrationWarning>
+    <html lang={locale} className={bvp.variable} data-theme={cheDo === "system" ? undefined : cheDo} suppressHydrationWarning>
       <head>
-        {/* PX2: đặt chế độ sáng / đêm từ cookie trước khi vẽ, nên không nháy. Trang vẫn tĩnh (không đọc cookie ở máy chủ). */}
         <meta name="theme-color" content="#1b1613" media="(prefers-color-scheme: dark)" />
-        <script dangerouslySetInnerHTML={{ __html: TAP_LENH_CHE_DO }} />
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>

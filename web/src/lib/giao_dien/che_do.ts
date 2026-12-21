@@ -19,11 +19,10 @@ export function ghiCheDo(che: CheDo): string {
     : `${TEN_COOKIE}=${che}; Path=/; Max-Age=31536000; SameSite=Lax`;
 }
 
-/**
- * Tập lệnh chạy ĐỒNG BỘ trong <head>, trước khi vẽ: đặt `data-theme` từ cookie nên không nháy sáng → tối.
- * Không đọc cookie ở máy chủ để các trang giữ được bản tĩnh (nhanh, cache được).
- */
-export const TAP_LENH_CHE_DO = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)${TEN_COOKIE}=(light|dark)/);if(m)document.documentElement.dataset.theme=m[1]}catch(e){}})()`;
+/** Giá trị cookie (hoặc undefined) → chế độ. Dùng ở máy chủ (`cookies().get`). Giá trị lạ → theo hệ thống. */
+export function cheDoTuCookie(v: string | undefined | null): CheDo {
+  return v === "light" || v === "dark" ? v : "system";
+}
 
 const nguoiNghe = new Set<() => void>();
 /** Đăng ký nhận tin khi chế độ đổi (cho `useSyncExternalStore`). */
