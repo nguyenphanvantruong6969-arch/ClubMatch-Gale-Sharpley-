@@ -151,6 +151,10 @@
   .footer-note { color: var(--text-2); font-size: var(--fs-label); max-width: 48ch; }
   @media (min-width: 48rem) { .site-footer .wrap { grid-template-columns: 1fr auto; align-items: start; } }
 
+  /* PX2-FIX2: đổi sáng / đêm chạy mượt. JS bật lớp này trên <html> trong ~0,4 giây lúc đổi (không bật khi người dùng chọn giảm chuyển động). */
+  .doi-giao-dien, .doi-giao-dien *, .doi-giao-dien *::before, .doi-giao-dien *::after {
+    transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease, outline-color 350ms ease !important;
+  }
   .link-btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
   /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
   .cookie-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); max-block-size: 85vh; overflow-y: auto; padding-block: var(--s-md); }
