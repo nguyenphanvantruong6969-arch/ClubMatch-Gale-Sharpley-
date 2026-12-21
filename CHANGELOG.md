@@ -6,6 +6,11 @@
 - SQL: `web/neon/migrations/20261220100000_lt1_luu_giu.sql`: `public.don_du_lieu_het_han(p_chi_dem default true)` (chỉ service_role; mặc định chỉ đếm; xoá dòng quá hạn của `lan_thu_that_bai`, `invite`, `parent_link_code`, `notification`, `email_quota`, `school_application` trong một giao dịch; từ chối khi chế độ chỉ đọc bật), bảng `lan_don_du_lieu` (chỉ thêm, chỉ quản trị nền tảng đọc, có chặn chỉ đọc A6).
 - Web: `web/src/lib/luu_giu/don.ts`; cron `web/src/app/api/cron/thong-bao/route.ts` chỉ gọi chế độ xoá khi `DON_DU_LIEU=1` (mặc định giữ hành vi cũ); lỗi dọn không chặn việc gửi nhắc.
 - Tests: `tests/test_lt1_luu_giu.py` (5, Postgres; thêm vào job `rls`), `web/tests/lt1_luu_giu.test.ts` (3).
+## 2026-12-15 — BS3 (web): biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / Lưu PDF)
+
+- `web/neon/migrations/20261215120000_bs3_bien_ban.sql`: `public.bien_ban_boc_tham(term, run)` (admin: hạt giống, giờ khoá, dấu vết dữ liệu, người chạy, số kết quả do bốc thăm / do dữ liệu; ghép `cong_bang`) và `public.phieu_giai_trinh(term, ms)` (admin: mọi em; học sinh: chỉ phiếu mình; giáo viên CLB: chỉ hàng và dòng của CLB mình; chủ nhiệm: lớp được gán; ngoài admin từ PUBLISHED). Chỉ đọc, không bảng mới, không số bốc thăm của từng em.
+- `web/src/lib/phan_bo/bien_ban.ts` (hàm đọc, `nguonQuyetDinh`, `baoCaoTongHop` ghép D1 + C3 + C4 + C6, không đường ghi), `web/src/components/bien_ban/{BienBanView,PhieuView,BaoCaoView}.tsx`, trang `/a/[org]/hoc-ky/[term]/{bien-ban,phieu,bao-cao}`, `/t/[org]/phieu`, `/s/[org]/phieu`; liên kết từ trang xếp (admin), kết quả (học sinh), lớp (giáo viên). Khối `bs3` trong `web/messages/{vi,en}.json`. Lần xếp thử ghi «mô phỏng».
+- Tests: `tests/test_bs3_bien_ban.py` (28, đã thêm vào dòng pytest của job `rls`), `web/tests/bien_ban.test.ts` (7).
 
 ## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
 
