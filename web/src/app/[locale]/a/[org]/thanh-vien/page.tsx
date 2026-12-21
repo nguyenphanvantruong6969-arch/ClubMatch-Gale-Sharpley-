@@ -11,6 +11,9 @@ import { currentUser } from "@/lib/auth/session";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { danhSachChuNhiem } from "@/lib/chu_nhiem/du_lieu";
+import MaDangNhap from "@/components/thanh_vien/MaDangNhap";
+import { docTinhTrangMa } from "@/lib/ma_ca_nhan/du_lieu";
+import { docPepper } from "@/lib/ma_ca_nhan/phat";
 import { demDanhSach, docChoDuyet, docMaMoi, maHetHieuLuc, VAI_MOI } from "@/lib/thanh_vien/du_lieu";
 import { duyetAction, luuLopChuNhiemAction, luuTenMienAction, taoMaAction, tuChoiAction, xoaMaAction } from "./actions";
 
@@ -36,7 +39,8 @@ export default async function Page({ params, searchParams }: {
   const o = await p.rest.select<Org>("organization", `slug=eq.${org}&select=id,name,email_domain&limit=1`);
   const truong = o.ok ? o.data?.[0] : undefined;
   if (!truong) return khong;
-  const [cho, ma, ds, gvcn] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id)]);
+  const [cho, ma, ds, gvcn, tinhTrangMa] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id), docTinhTrangMa(p.rest, truong.id)]);
+  const tm = await getTranslations({ locale, namespace: "maDangNhap" });
   const laPa = (await currentUser())?.isPlatformAdmin === true;
   const flash = docFlash(await searchParams);
   const goc = SITE_URL.replace(/\/+$/, ""); // gốc của CHÍNH trang (môi trường), không lấy từ header Host
@@ -90,6 +94,10 @@ export default async function Page({ params, searchParams }: {
         <p className="muted">{t("dsMoTa")}</p>
         <a className="btn btn-primary" href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</a>
       </section>
+
+      {tinhTrangMa.ok && tinhTrangMa.data && (
+        <MaDangNhap t={(k, v) => tm(k as never, v as never)} an={an} tinhTrang={tinhTrangMa.data} daCauHinh={docPepper() !== null} />
+      )}
 
       <section className="section" aria-labelledby="ma">
         <h2 id="ma">{t("maTitle")}</h2>

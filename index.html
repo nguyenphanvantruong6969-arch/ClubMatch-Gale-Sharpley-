@@ -349,6 +349,12 @@
           <button type="button" class="kq-seg-nut" data-kq="clb" aria-pressed="false" data-i18n="kq_theo_clb">Theo {slot_sl}</button>
           <button type="button" class="kq-seg-nut" data-kq="ma" aria-pressed="false" data-i18n="kq_theo_ma">Theo mã {person_l}</button>
         </div>
+        <!-- PX8: ô lọc bảng nằm CÙNG HÀNG với cách xem (trước nằm riêng một hàng dưới thanh); id giữ nguyên. -->
+        <div class="search-row kq-tim-trong-thanh" id="kqTimHang" hidden>
+          <input type="text" id="kqTimKiem" class="text-input" data-i18n-placeholder="kq_tim_ph" data-i18n-aria-label="kq_tim_aria" placeholder="Lọc mã hoặc tên" aria-label="Lọc bảng bên dưới theo mã hoặc tên">
+        </div>
+        <!-- PX8: khối «việc làm» (lớp + báo cáo + gợi ý + tải) căn phải; hết chỗ thì cả khối xuống hàng dưới, vẫn căn phải. -->
+        <div class="kq-nhom-viec">
         <div class="kq-nhom-lop" id="ux1bPanel">
           <span class="kq-chon-lop-goi" id="kqChonLopHang" hidden>
             <label class="lop-nhan" for="kqChonLop" data-i18n="kq_chon_lop">Chọn {cohort_l}</label>
@@ -371,6 +377,7 @@
           <button type="button" class="btn btn-secondary btn-goi-y" id="btnCt1Mo" data-quyen="quan_tri" data-i18n="ct1_menu" data-i18n-title="ct1_menu_goi_y">Gợi ý thay đổi chỉ tiêu</button>
           <button type="button" class="btn btn-primary kq-nut-tai" id="btnKqTaiBang" data-i18n="kq_tai_bang">Tải bảng này (Excel)</button>
         </div>
+        </div>
       </div>
       <div class="save-feedback xuat-ket-qua" id="ux1bPhanHoi" role="status"></div>
       <div id="kqXuatPhanHoi" class="save-feedback xuat-ket-qua" role="status"></div>
@@ -378,9 +385,6 @@
         <div class="search-row kq-chon-hang-phu" id="kqChonClbHang" hidden>
           <label class="lop-nhan" for="kqChonClb" data-i18n="kq_chon_clb">Chọn {slot_l}</label>
           <select id="kqChonClb" class="text-input"></select>
-        </div>
-        <div class="search-row kq-chon-hang-phu" id="kqTimHang" hidden>
-          <input type="text" id="kqTimKiem" class="text-input" data-i18n-placeholder="kq_tim_ph" placeholder="Tìm mã hoặc tên">
         </div>
         <div id="kqRong" class="empty-state" hidden></div>
         <div class="scroll-x">

@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import PhanTich from "@/components/PhanTich";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -48,6 +49,9 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  // BM6: CSP có nonce chỉ dùng được khi trang được vẽ theo từng yêu cầu (trang dựng sẵn lúc build không có nonce,
+  // trình duyệt sẽ chặn hết script của nó). Nên mọi trang dưới layout này đều vẽ động.
+  await connection();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "a11y" });
   // UI11: chỉ nhóm bản dịch client dùng ở mọi trang; trang cần thêm thì tự bọc <TinNhanKhach>.
