@@ -289,3 +289,38 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
 - **Don't** use `#000`, `#fff`, monospace, all-caps labels, glassmorphism or countdown animations.
+
+## 7. Stability Rules (SP1): spacing and layout never move
+
+Truong, 2026-12-21: «make the spacing constant… 10x more constant, especially when switching between modes or tabs».
+Rule of thumb: **only color may change when state changes; size, space and position may not.** Enforced in part by
+`web/tests/sp1_khoang_cach_co_dinh.test.ts`; every new component follows the rules below.
+
+1. **Space comes from tokens only.** Padding, margin and gap use `--s-*`; type uses `--fs-*` and `--lh-*`; radius
+   `--r-*`; touch targets `--tap`. No raw `px`/`rem` for spacing, no one-off values.
+2. **Light and dark share one geometry.** The dark token block (`:root[data-theme="dark"]`) may only redefine
+   color and shadow tokens, never `--s-*`, `--fs-*`, `--lh-*`, `--r-*` or `--tap`. Mode switch animates color
+   properties only (`background`, `color`, `border-color`, `fill`, `stroke`, `box-shadow`, `outline-color`), never
+   width, height, padding, margin or font-size; never `transition: all`.
+3. **State changes keep the box.** Hover, active, selected, focus, loading and error states must not change
+   border width, padding, font-weight or font-size. Reserve the space up front: a selected tab or nav link keeps a
+   transparent border of the same width (`border-block-end: 2px solid transparent`) and only recolors it.
+   Use `outline` (with offset) or `box-shadow` for focus rings, not `border`.
+4. **Tabs and switchers have a fixed footprint.** Tab buttons keep equal height and a stable width (same weight in
+   every state; if text width differs per state, use `min-inline-size` or a grid track). Panels share one
+   `min-block-size` or sit in the same grid cell so switching tabs does not move the content below.
+5. **Reserve room for anything that arrives late.** Images, icons, charts, avatars and embeds carry `width`/`height`
+   or `aspect-ratio`. Async content (lists, results, counters) shows a skeleton or a `min-block-size` the final
+   content fits into. Messages and banners appear in a reserved slot or as overlays (`position: fixed`), never by
+   pushing content down.
+6. **Page frame is constant.** `html` keeps `scrollbar-gutter: stable`; `body` is a full-height column
+   (`min-block-size: 100dvh`) with a flexing `main`, so the footer sits at the bottom of short pages. Header height is
+   `--header-h`; do not let a page override it. Content width and `.wrap` gutters are identical on every page.
+7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
+8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
+   component to another font stack for a state.
+9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.
+10. **Verify, don't assume.** For a new component, measure in real Chromium in light and dark: document height,
+    header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare
+    `getBoundingClientRect()` before/after). Add the check to a test when it can be written as a CSS/token rule.
+

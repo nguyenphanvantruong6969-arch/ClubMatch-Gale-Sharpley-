@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-21 — SP1 (web): khoảng cách cố định khi chuyển chế độ, tab, trang
+
+- Truong: «make the spacing constant… 10x more constant, especially when switching between modes or tabs». `web/src/app/globals.css`: `html { scrollbar-gutter: stable }` (thanh cuộn không làm nội dung nhảy ngang giữa trang dài và ngắn); `body` là cột cao tối thiểu `100dvh`, `main` co giãn, chân trang luôn nằm đáy (trang ngắn như /vao không bị chân trang trôi lên).
+- Đo trong Chromium thật (`/vi`, `/vi/dang-nhap`, `/vi/faq`, `/vi/vao`, sáng và đêm): chiều cao tài liệu, header (65 px) và lề `.wrap` giống hệt giữa hai chế độ; /vao chân trang chạm đáy (800 = 800).
+- `DESIGN.md` mục 7 «Stability Rules (SP1)»: 10 luật cho mọi thành phần mới (token khoảng cách, sáng/đêm cùng hình học, trạng thái không đổi hộp, tab cố định, chừa chỗ nội dung đến muộn, khung trang, số tabular, kiểm đo).
+- Test mới `web/tests/sp1_khoang_cach_co_dinh.test.ts` (4): có `scrollbar-gutter`, bố cục cột, bộ token đêm không đổi `--s/--fs/--lh/--r/--tap`.
+
 ## 2026-12-21 — PX3-FIX1 (web): xưng hô trung tính về tuổi, «em» → «bạn» / «học sinh»
 
 - Truong: «Change em into a more age neutral term». `web/messages/vi.json`: mọi chỗ xưng «em» với người dùng (≈250 chuỗi: trang kết quả, đăng ký, thử thách, thông báo, lỗi, cookie, chính sách quyền riêng tư) đổi thành «bạn»; chỗ «em» là danh từ chỉ học sinh (giao diện thầy cô và quản trị: «{n} em», «từng em», «mỗi em», «em này», «số em»…) đổi thành «học sinh». Giữ nguyên «trẻ em» (thuật ngữ pháp lý của Nghị định 13/2023) và tên tham số `{em}` của chuỗi.
