@@ -71,8 +71,8 @@ export default async function Page({ params, searchParams }: {
                   {m.org_name ? <> · {m.org_name}</> : null}
                 </p>
                 <div className="notice-actions">
-                  {toi && ["ket_qua_cong_bo", "khieu_nai_tra_loi", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "vong_2_ket_qua"].includes(k) && <a href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className={lopNut("secondary", { nho: true })}>{t("xemKetQua")}</a>}
-                  {toi && k === "vong_2_mo" && <a href={hrefCong(locale, `/s/${m.org_slug}/vong-2`)} className={lopNut("secondary", { nho: true })}>{t("xemVong2")}</a>}
+                  {toi && ["ket_qua_cong_bo", "khieu_nai_tra_loi", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "vong_2_ket_qua", "co_hoi_2_ket_qua", "doi_cho_tay", "thong_bao_clb"].includes(k) && <a href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className={lopNut("secondary", { nho: true })}>{t("xemKetQua")}</a>}
+                  {toi && (k === "vong_2_mo" || k === "co_hoi_2_mo") && <a href={hrefCong(locale, `/s/${m.org_slug}/vong-2`)} className={lopNut("secondary", { nho: true })}>{t("xemVong2")}</a>}
                   {toi && k === "khao_sat_tuan3" && <a href={hrefCong(locale, `/s/${m.org_slug}/khao-sat`)} className={lopNut("secondary", { nho: true })}>{tk("chuong.nut")}</a>}
                   {toi && k === "khieu_nai_moi" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
                     <a href={hrefCong(locale, `/a/${m.org_slug}/hoc-ky/${m.payload.term_id}/khieu-nai`)} className={lopNut("secondary", { nho: true })}>{t("xemKhieuNai")}</a>
@@ -84,7 +84,7 @@ export default async function Page({ params, searchParams }: {
                   {k === "truong_bi_tu_choi" && <Link href="/register-school" className={lopNut("secondary", { nho: true })}>{t("xemDonCuaToi")}</Link>}
                   {toi && k === "truong_duoc_duyet" && <a href={hrefCong(locale, `/a/${m.org_slug}`)} className={lopNut("secondary", { nho: true })}>{t("vaoTruong")}</a>}
                   {toi && k === "phu_huynh_lien_ket" && <a href={hrefCong(locale, `/s/${m.org_slug}/phu-huynh`)} className={lopNut("secondary", { nho: true })}>{t("xemPhuHuynh")}</a>}
-                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket", "truong_duoc_duyet", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className={lopNut("secondary", { nho: true })}>{t("moDangKy")}</Link>}
+                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket", "truong_duoc_duyet", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3", "co_hoi_2_mo", "co_hoi_2_ket_qua", "co_hoi_2_roi_clb", "co_hoi_2_vao_clb", "co_hoi_2_con", "doi_cho_tay", "thong_bao_clb"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className={lopNut("secondary", { nho: true })}>{t("moDangKy")}</Link>}
                   {!m.read_at && (
                     <form action={daDocAction}>
                       <input type="hidden" name="locale" value={locale} />
