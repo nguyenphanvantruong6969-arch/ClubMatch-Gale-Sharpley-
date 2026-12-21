@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-21 — PX2-FIX2 (web): chỉ còn hai giao diện, Sáng (mặc định) và Đêm; đổi mượt
+
+- Bỏ chế độ «theo thiết bị»: `web/src/lib/giao_dien/che_do.ts` chỉ có `light` / `dark`; cookie `cm_theme` thiếu, rỗng hoặc giá trị lạ (kể cả cookie cũ `system`) là SÁNG. `web/src/app/tokens.css` bỏ khối `@media (prefers-color-scheme: dark)`: máy đang để tối vẫn hiện sáng cho tới khi người dùng bấm. Layout luôn đặt `data-theme` và `<meta name="theme-color">` theo cookie (`MAU_THANH`), nên không nháy khi tải trang. Nút ở đầu trang đổi qua lại Sáng ⇄ Đêm (`ChuyenCheDo.tsx`, bỏ khoá dịch `px2.system`).
+- Chuyển mượt: `datCheDo` bật lớp `doi-giao-dien` trên `<html>` ~0,4 giây (CSS `globals.css` chạy chuyển nền, chữ, viền, bóng 350 ms) rồi gỡ; đồng thời cập nhật màu thanh địa chỉ. Người dùng chọn «giảm chuyển động» thì đổi ngay, không gắn lớp.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (cập nhật theo yêu cầu mới: hai chế độ, mặc định sáng, một khối đêm, lớp chuyển mượt; các ca tương phản WCAG giữ nguyên), `web/tests/ung_dung_cai_dat.test.ts` (màu thanh địa chỉ sáng vẫn phải khớp manifest). Chromium thật: hệ thống tối + chưa có cookie = sáng; bấm đổi chạy qua 24 sắc trung gian rồi gỡ lớp; tải lại giữ Đêm ngay từ máy chủ; giảm chuyển động đổi ngay.
+
 ## 2026-12-21 — VAO-LINK (web): trang đăng nhập có lối vào «Vào bằng mã cá nhân» và «Đăng ký trường mới»
 
 - `web/src/app/[locale]/sign-in/page.tsx`: khi chưa đăng nhập, thêm hai liên kết dưới biểu mẫu: `/vao` (học sinh có phiếu mã) và `/register-school` (thầy cô). Trước đó `/vao` không được liên kết từ đâu, học sinh chỉ vào được bằng QR hoặc gõ địa chỉ.

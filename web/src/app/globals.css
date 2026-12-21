@@ -145,6 +145,11 @@
   .footer-note { color: var(--text-2); font-size: var(--fs-label); max-width: 48ch; }
   @media (min-width: 48rem) { .site-footer .wrap { grid-template-columns: 1fr auto; align-items: start; } }
 
+  /* PX2-FIX2: đổi sáng / đêm chạy mượt. JS bật lớp này trên <html> trong ~0,4 giây lúc đổi (không bật khi người dùng chọn giảm chuyển động). */
+  .doi-giao-dien, .doi-giao-dien *, .doi-giao-dien *::before, .doi-giao-dien *::after {
+    transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease, outline-color 350ms ease !important;
+  }
+
   /* ---------- Page scaffolding ---------- */
   .page { padding-block: var(--s-xl) var(--s-2xl); }
   .page-head { display: grid; gap: var(--s-sm); padding-block-end: var(--s-lg); }

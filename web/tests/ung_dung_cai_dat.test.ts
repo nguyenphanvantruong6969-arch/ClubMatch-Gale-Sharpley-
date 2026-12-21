@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import manifest from "../src/app/manifest";
+import { MAU_THANH } from "../src/lib/giao_dien/che_do";
 
 const WEB = join(__dirname, "..");
 const m = manifest();
@@ -30,7 +31,10 @@ describe("manifest", () => {
     expect(tokens).toMatch(/--c-paper:[^\n]*#f9f5f0/);
     expect(m.theme_color).toBe("#f9f5f0");
     expect(m.background_color).toBe("#f9f5f0");
-    expect(readFileSync(join(WEB, "src/app/[locale]/layout.tsx"), "utf8")).toContain('themeColor: "#f9f5f0"');
+    // PX2-FIX2: màu thanh địa chỉ nay theo chế độ sáng / đêm (cookie), đặt bằng <meta name="theme-color"> ở layout; bản sáng vẫn phải là màu của manifest.
+    expect(MAU_THANH.light).toBe(m.theme_color);
+    const layout = readFileSync(join(WEB, "src/app/[locale]/layout.tsx"), "utf8");
+    expect(layout).toContain('<meta name="theme-color" content={MAU_THANH[cheDo]} />');
   });
 });
 
