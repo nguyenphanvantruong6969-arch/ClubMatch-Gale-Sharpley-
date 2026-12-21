@@ -159,3 +159,76 @@ def test_chromium_nut_ban_con_tro_cho(api, mo_trang):
     c = page.evaluate("""() => { const b = document.createElement('button'); b.className = 'btn btn-primary'; b.setAttribute('aria-busy', 'true');
       b.style.cssText = 'position:fixed;left:10px;top:10px'; document.body.appendChild(b); return getComputedStyle(b).cursor; }""")
     assert c == "progress"
+
+
+# ---- Lô 3: màn Kết quả nhìn thấy được khác đi ----
+def _mo_ket_qua(mo_trang):
+    page, _ = mo_trang()[:2]
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.locator('.nav-item[data-tab="results"]').click()
+    page.wait_for_timeout(500)
+    page.evaluate("document.querySelector('#kqTang1 [data-kq=\"ma\"]').click()")
+    page.wait_for_selector("#kqTimKiem", state="visible")
+    return page
+
+
+def test_chromium_thanh_cong_cu_mot_hang(api, mo_trang):
+    page = _mo_ket_qua(mo_trang)
+    ys = page.evaluate("""() => ['#kqTang1', '#kqTimKiem', '#btnKqTaiBang', '#btnUx1bXuatLop', '#ux1bThemTom']
+      .map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.top + r.height / 2); })""")
+    assert max(ys) - min(ys) <= 6, ys                     # cùng một hàng (tâm lệch ≤ 6 px)
+    trai = page.evaluate("document.querySelector('#kqTimKiem').getBoundingClientRect().right < document.querySelector('#btnUx1bXuatLop').getBoundingClientRect().left")
+    assert trai                                           # tìm ở bên trái, việc ở bên phải
+
+
+def test_chromium_mot_nut_chinh_trong_thanh_cong_cu(api, mo_trang):
+    page = _mo_ket_qua(mo_trang)
+    chinh = page.evaluate("[...document.querySelectorAll('#kqThanhCongCu .btn-primary')].filter((b) => b.getClientRects().length).map((b) => b.id)")
+    assert chinh == ["btnKqTaiBang"], chinh
+
+
+@pytest.mark.parametrize("trang_thai,nen,nut_chinh", [("xu_ly", "rgb(241, 223, 184)", True), ("xuat", "rgb(220, 233, 224)", True), ("chay", "rgb(255, 255, 255)", True)])
+def test_chromium_banner_theo_muc_do(api, mo_trang, trang_thai, nen, nut_chinh):
+    page, _ = mo_trang()[:2]
+    r = page.evaluate("""(tt) => { const k = document.getElementById('viecTiepTheo'); k.hidden = false; k.dataset.trangThai = tt;
+        const n1 = document.getElementById('viecTiepTheoNut'), n2 = document.getElementById('viecTiepTheoNut2'); n1.textContent = 'A'; n2.hidden = false;
+        return {nen: getComputedStyle(k).backgroundColor, n1: getComputedStyle(n1).backgroundColor, n2: getComputedStyle(n2).backgroundColor,
+                bieuTuong: getComputedStyle(document.getElementById('viecTiepTheoCau'), '::before').content}; }""", trang_thai)
+    assert r["nen"] == nen, r
+    assert r["n1"] == "rgb(201, 138, 31)", r              # «Xử lý» là nút chính (vàng đặc)
+    assert r["n2"] != r["n1"] and r["bieuTuong"] not in ("none", "normal"), r
+
+
+def test_chromium_an_cot_lop_khi_rong(api, mo_trang):
+    page, _ = mo_trang()[:2]
+    r = page.evaluate("""() => {
+      const cot = ['Mã', 'Tên', 'Lớp', 'CLB'], o = (lop, clb) => `<td class="kq-cd">${lop}</td><td class="o-trong">${clb}</td>`;
+      const hang = (lop) => [1, 2].map((i) => ({student_id: 'S' + i, name: 'N' + i, class_id: lop, chuaCo: false, k: ['S' + i, 'N' + i, lop, '-'], o: [o(lop, '-')]}));
+      const an = () => { const th = [...document.querySelectorAll('#kqDau th')][2], td = document.querySelector('#kqThan tr td:nth-child(3)');
+        return [getComputedStyle(th).display, getComputedStyle(td).display]; };
+      kqVeBang(cot, hang(''), 'x', 3, 2); const rong = an();
+      kqVeBang(cot, hang('10A'), 'x', 3, 2); const co = an();
+      return {rong, co}; }""")
+    assert r["rong"] == ["none", "none"] and r["co"] != ["none", "none"], r
+
+
+def test_o_tim_co_nhan_rieng():
+    html = open(os.path.join(GOC, "index.html"), encoding="utf-8").read()
+    js = open(os.path.join(GOC, "i18n.js"), encoding="utf-8").read()
+    assert 'id="kqTimKiem"' in html and 'data-i18n-aria-label="kq_tim_aria"' in html
+    assert "kq_tim_aria:" in js and js.count("kq_tim_ph:") == 2
+    assert "Lọc mã hoặc tên" in js and "Filter ID or name" in js                       # ô lọc bảng nói rõ nó lọc bảng bên dưới
+
+
+def test_chromium_quan_ly_bieu_mau_mot_hang(api, mo_trang):
+    page, _ = mo_trang()[:2]
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.locator('.nav-item[data-tab="admin"]').click()
+    page.wait_for_selector("#clubFormName", state="visible")
+    ys = page.evaluate("""() => ['#clubFormName', '#clubFormCapacity', '#clubFormBuoi', '#btnSaveClub']
+      .map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.top + r.height / 2); })""")
+    assert max(ys) - min(ys) <= 24, ys                   # nút «Lưu CLB» cùng hàng với ô nhập (lệch do nhãn trên ô, không do xuống dòng)
+    h = page.evaluate("""() => { const p = document.getElementById('mt2ChiaLoai'); p.hidden = false;
+      const a = document.getElementById('mt2CongTac').getBoundingClientRect(), b = document.querySelector('#mt2ChiaLoai .ux6-hoi-nut').getBoundingClientRect();
+      return [Math.round(a.top + a.height / 2), Math.round(b.top + b.height / 2)]; }""")
+    assert abs(h[0] - h[1]) <= 6, h                       # công tắc và dấu «?» cùng một hàng
