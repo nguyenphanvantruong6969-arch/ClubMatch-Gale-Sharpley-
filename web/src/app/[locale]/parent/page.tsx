@@ -8,7 +8,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docCon, trangThaiBuoi } from "@/lib/phu_huynh/du_lieu";
 import { docFlash } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
-import { boLienKetAction, lienKetAction } from "./actions";
+import { conCoTheXoa, soNgayCon } from "@/lib/luu_giu/yeu_cau_xoa";
+import { boLienKetAction, huyXoaConAction, lienKetAction, xoaConAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,10 @@ export default async function Page({ params, searchParams }: {
   const r = await docCon(p.rest);
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   const con = r.data;
+  // LT2: con đã liên kết (đã xác minh) mà phụ huynh có thể yêu cầu xoá dữ liệu.
+  const cx = await conCoTheXoa(p.rest);
+  const conXoa = cx.ok ? cx.data ?? [] : [];
+  const tx = await getTranslations({ locale, namespace: "xoaDuLieu" });
   const an = (ten: string, v: string) => <input type="hidden" name={ten} value={v} />;
   return (
     <div className="wrap page portal">
@@ -118,6 +123,33 @@ export default async function Page({ params, searchParams }: {
           <button type="submit" className="btn btn-primary">{t("nhap.nut")}</button>
         </form>
       </section>
+      {conXoa.length > 0 && (
+        <section className="section" aria-labelledby="xoa-du-lieu">
+          <h2 id="xoa-du-lieu">{tx("phTieuDe")}</h2>
+          <p className="muted">{tx("phMoTa")}</p>
+          <ul className="list-rows">
+            {conXoa.map((c) => (
+              <li key={c.membership_id} className="list-row">
+                <span><strong>{c.ten || t("conKhongTen")}</strong> <span className="muted">{c.org_name}</span>
+                  {c.yeu_cau && <><br /><span className="muted">{tx("phDaYeuCau", { n: soNgayCon(c.yeu_cau.xoa_luc) })}</span></>}
+                </span>
+                {c.yeu_cau ? (
+                  <form action={huyXoaConAction} className="row-actions">
+                    {an("locale", locale)}{an("id", c.yeu_cau.id)}
+                    <button type="submit" className="btn btn-secondary btn-small">{tx("huy")}</button>
+                  </form>
+                ) : (
+                  <form action={xoaConAction} className="row-actions">
+                    {an("locale", locale)}{an("membership", c.membership_id)}
+                    <label><input type="checkbox" name="hieu" value="1" required /> {tx("phHieu")}</label>
+                    <button type="submit" className="btn btn-secondary btn-small">{tx("phGui")}</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

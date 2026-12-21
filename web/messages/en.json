@@ -107,6 +107,10 @@
     "/register-school": {
       "title": "Register a school",
       "description": "Register your school to use ClubMatch for club placement."
+    },
+    "/self-check/[term]": {
+      "title": "Check the lottery yourself",
+      "description": "Check the lottery seed commitment and rerun the club allocation for a term."
     }
   },
   "notFound": {
@@ -327,44 +331,77 @@
     "updated": "Last updated: 10 December 2026"
   },
   "privacy": {
-    "lede": "What data is kept, where, who can see it and for how long.",
+    "lede": "What data we keep, why, where, who can see it and for how long. What rights you have over your data.",
     "sections": [
       {
+        "title": "Who is responsible",
+        "body": "[OPERATOR NAME] ([ADDRESS]) decides why and how data is processed on ClubMatch, so it is the data controller under Article 2(7) of Vietnam's Law on Personal Data Protection No. 91/2025/QH15 (in force from 1 January 2026). Each school owns its students' data; ClubMatch processes it under a data processing agreement with the school. Contact: [CONTACT EMAIL]."
+      },
+      {
         "title": "This introduction site",
-        "body": "This site has no accounts and stores no student information. There are no ads and no third-party trackers."
+        "body": "The introduction site has no accounts and stores no student information. There are no ads. It uses one analytics tool (PostHog), described below, and it runs only after you agree."
       },
       {
-        "title": "What is planned once accounts exist",
-        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results and lottery numbers. No phone numbers and no full date of birth."
+        "title": "Analytics (PostHog)",
+        "body": "We use PostHog to see which pages load slowly or fail. PostHog is a third party that processes data on our behalf.\n\nPostHog records: page views (path only, with everything after ? or # removed), browser type, device type and page errors (without the error message text).\n\nPostHog does not record: cookies, local storage, personal profiles, session recordings, text on the page, individual clicks or anything you type. It starts only after you agree, and you can withdraw at any time (Article 4(1)(b)). Silence or no reply does not count as consent (Article 9(4)(d))."
       },
       {
-        "title": "Where data lives",
-        "body": "Planned: servers in Singapore, the closest region to Vietnam. Storing data outside Vietnam needs the school's consent under personal data protection rules. This point is not settled."
+        "title": "With an account: what we collect and why",
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below."
+      },
+      {
+        "title": "Legal basis and consent",
+        "body": "Before processing personal data we need the data subject's consent (Article 11(1)). Consent must be voluntary, clear, given per purpose and not bundled with other purposes (Article 9(2) to (4)). You can withdraw consent; we then stop processing that data."
+      },
+      {
+        "title": "Students who are minors",
+        "body": "For children, the legal representative exercises the data subject's rights on their behalf (Article 24(2)). For data about a child's private life or personal secrets, where the child is 7 or older, both the child's and the representative's consent are needed (Article 24). So ClubMatch requires the school's consent and a parent's consent before processing a student's data, and collects only the minimum needed to allocate clubs."
+      },
+      {
+        "title": "Your rights",
+        "body": "You have the right to know about processing; to consent, refuse or withdraw consent; to view and correct your data; to request provision, deletion, restriction or to object to processing; to complain, report, sue and claim compensation; and to ask authorities to protect you (Article 4(1)). Withdrawal and restriction requests must be in writing (Article 10(2)); an email to the contact address counts. Response times follow Government rules."
+      },
+      {
+        "title": "Where data lives and transfers abroad",
+        "body": "The database servers are in Singapore. Moving data abroad falls under Article 20(1): the transferring party must prepare a cross-border transfer impact assessment and file it with the specialised agency within 60 days of the first transfer (Article 20(2)). That file must be prepared before real student data is accepted (a task for the operator)."
+      },
+      {
+        "title": "Processors",
+        "body": "Neon (database and sign-in, Singapore); Vercel (hosting and file storage); Brevo (notification email); PostHog (analytics, only after consent); Cloudflare Turnstile (bot check on sign-in). They process data only on our instructions."
       },
       {
         "title": "Who can see it",
-        "body": "A student sees their own data. A parent sees, but cannot edit, the linked child's data. A club teacher sees the club they run. The school admin sees their own school's data."
+        "body": "A student sees their own data. A parent sees, but cannot edit, the linked child's data. A club teacher sees the club they run. The school admin sees their own school's data. Survey results appear only as totals of 5 or more answers."
       },
       {
-        "title": "Students are minors",
-        "body": "The school's consent and a parent's consent are needed before processing a student's data. Only the minimum needed to allocate clubs is collected."
+        "title": "How long we keep it and deletion",
+        "body": "Data is kept for a period that fits the purpose of allocating clubs (Article 3(3)) and is deleted on your request or once the purpose is done (Article 14(1)). The log of allocation runs is kept without names so results can still be checked. If we cannot delete for a legitimate reason, we will tell you (Article 14(5)). Backups are encrypted and kept for at most 90 days."
       },
       {
-        "title": "Deleting data",
-        "body": "A student, parent or school can ask for data to be deleted. The log of allocation runs is kept without names so that results can still be checked."
+        "title": "If data is breached",
+        "body": "If a breach could harm a data subject's honour, dignity, property or safety, we notify the specialised agency within 72 hours of discovering it (Article 23(1)) and write a record confirming the breach (Article 23(2)). We also tell the school and the people affected."
       },
       {
-        "title": "Backups",
-        "body": "Backups are encrypted and kept for at most 90 days."
+        "title": "Contact",
+        "body": "[OPERATOR NAME], [ADDRESS]. Email: [CONTACT EMAIL]. Please do not send student personal information by email."
+      },
+      {
+        "title": "About this text",
+        "body": "This is a draft, not yet reviewed by a lawyer, and it is not legal advice. We checked the articles against the text of Law 91/2025/QH15; guiding decrees must be re-checked before real use."
       }
-    ]
+    ],
+    "credit": "Based on the Basecamp open-source policies (github.com/basecamp/policies), licensed CC BY 4.0. We changed the content to fit ClubMatch and Vietnamese law."
   },
   "terms": {
-    "lede": "The conditions for using this site and, later, the club allocation service.",
+    "lede": "The conditions for using this site and the ClubMatch club allocation service.",
     "sections": [
       {
+        "title": "Who provides the service",
+        "body": "ClubMatch is run by [OPERATOR NAME] ([ADDRESS]). Contact: [CONTACT EMAIL]. By using the site or service you agree to these terms and to the Privacy Policy."
+      },
+      {
         "title": "Purpose",
-        "body": "This is a student science research project. The site introduces how clubs are allocated and lets you try an illustrative demo."
+        "body": "ClubMatch is a student science research project that helps schools place students in clubs under a published rule. The introduction site lets you try an illustrative demo."
       },
       {
         "title": "The demo is for illustration only",
@@ -375,18 +412,27 @@
         "body": "All test numbers stated are simulated data. They are not a survey or the results of a real school."
       },
       {
-        "title": "Once accounts exist",
-        "body": "Each school owns its own data. Results follow the rules the school publishes before registration opens."
+        "title": "Accounts and school data",
+        "body": "Each school owns its own data. Results follow the rules the school publishes before registration opens. Use real information, keep your account private and tell us if you suspect it was exposed. Students who are minors use the service only once the school and a parent have agreed."
+      },
+      {
+        "title": "What you must not do",
+        "body": "Do not use someone else's account, try to get past sign-in limits or access rules, create several accounts to improve your chances, send automated bulk requests or disrupt the service. We may lock accounts that break these rules."
       },
       {
         "title": "No warranty",
-        "body": "The site and the software are provided as they are, during a trial period. Content may change."
+        "body": "The site and the software are provided as they are, during a trial period. The service may be interrupted and content may change. To the extent the law allows, we are not liable for indirect loss arising from use of the service."
       },
       {
         "title": "Changes to these terms",
-        "body": "This draft will be replaced by a final version after legal advice."
+        "body": "When the terms change in a way that affects you, we will tell you in advance and ask for consent again if needed. This draft will be replaced by a final version after legal advice."
+      },
+      {
+        "title": "About this text",
+        "body": "This is a draft, not yet reviewed by a lawyer, and it is not legal advice."
       }
-    ]
+    ],
+    "credit": "Based on the Basecamp open-source policies (github.com/basecamp/policies), licensed CC BY 4.0. We changed the content to fit ClubMatch and Vietnamese law."
   },
   "contact": {
     "lede": "The project team answers by email.",
@@ -688,7 +734,10 @@
       "daDoiChoTay": "Moved. The student has been notified.",
       "daBoChoTay": "Seat removed. The student has been notified.",
       "daDangThongBao": "Notice sent to {n} students.",
-      "daXoaThongBao": "Notice deleted."
+      "daXoaThongBao": "Notice deleted.",
+      "daYeuCauXoa": "Deletion request saved. The student's data is hidden now and will be deleted for good in 30 days.",
+      "daHuyXoa": "Deletion request cancelled. The student's data is back as it was.",
+      "daHuyXoaMaTrung": "Deletion request cancelled. The old student code now belongs to another student, so please set a new code for this one."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -903,7 +952,15 @@
       "da_o_clb_nay": "The student is already in this club.",
       "hs_khong_hop_le": "This person is no longer an active student of the school.",
       "thong_bao_sai_do_dai": "The title needs 1 to {td} characters and the message 1 to {nd}.",
-      "qua_nhieu_thong_bao": "This club has sent {toi_da} notices in the last 24 hours. Try again later."
+      "qua_nhieu_thong_bao": "This club has sent {toi_da} notices in the last 24 hours. Try again later.",
+      "thieu_email_va_ma": "This row has neither an email nor a student code, so it cannot be matched to a person.",
+      "vai_tro_sai": "Role must be student or teacher.",
+      "thu_lai": "Someone else issued codes at the same moment. Reload the page and try again.",
+      "khong_co_ai_can_ma": "Everyone on the list already has a code. To print again, use Reissue.",
+      "da_co_yeu_cau": "This student already has a pending deletion request.",
+      "khong_huy_duoc": "This request can no longer be cancelled (more than 30 days have passed, or it is already done).",
+      "khong_tim_thay_hs": "No student with this code was found in this school.",
+      "xac_nhan_sai": "The code you typed again does not match. Please type the student code exactly."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -927,7 +984,7 @@
       "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
       "daCongBo": "Results are published. The chosen allocation can no longer change.",
       "hatGiong": "Lottery seed for this term: {seed}. The server created it once and locked it, so re-running on the same data always gives the same result.",
-      "hatGiongChua": "The server will create and lock the lottery seed on the first run.",
+      "hatGiongChua": "The server created and locked the lottery seed when sign-up opened; it appears here once sign-up closes (nobody can see it while sign-up is open, admins included).",
       "xepNut": "Run a trial allocation",
       "xepGhiChu": "Takes a few seconds to a minute. Trial runs are not shown to students.",
       "lanXep": "Allocation runs",
@@ -952,7 +1009,8 @@
       "khongGioiHan": "No limit",
       "phanTram": "{n} ({pt} percent)",
       "soDong": "{n} student-day placements",
-      "moDanhSach": "Club and class lists (print, PDF, Excel)"
+      "moDanhSach": "Club and class lists (print, PDF, Excel)",
+      "tuKiem": "Public self-check page (share with students and parents)"
     },
     "khieuNai": {
       "tieuDe": "Data error reports",
@@ -1309,7 +1367,9 @@
     "quayLai": "Back",
     "tiep": "Continue",
     "nop": "Submit form",
-    "nopLai": "Submit again"
+    "nopLai": "Submit again",
+    "camKetBocTham": "This term's lottery was locked and its commitment published before you choose, so nobody can change it after seeing the choices.",
+    "camKetXem": "See the commitment"
   },
   "thuThach": {
     "ds": {
@@ -1668,10 +1728,14 @@
     "title": "Join a school",
     "lede": "Enter the invite code your school sent, or scan its QR code. Once the school approves, you are in.",
     "ma": "Invite code",
-    "maHint": "10 letters and digits, any case.",
+    "maHint": "10 letters and digits, not case-sensitive. You can also paste the whole link from the message.",
     "nut": "Join",
     "nutDangNhap": "Sign in to join",
-    "choDuyet": "Request sent. The school will approve it; sign in again after that."
+    "choDuyet": "Request sent. The school will approve it; sign in again after that.",
+    "dem": "{n}/{tong} characters",
+    "du": "All 10 characters entered.",
+    "kyTuLa": "The code has only letters and digits. Check the last character you typed.",
+    "thua": "The code is longer than 10 characters. Check it again."
   },
   "thanhVien": {
     "title": "Members",
@@ -1815,7 +1879,12 @@
       "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
       "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn.",
       "doi_cho_tay": "The school changed your club seat ({hocKy}). See your result.",
-      "thong_bao_clb": "Your club has a new notice ({hocKy}). See it on your result page."
+      "thong_bao_clb": "Your club has a new notice ({hocKy}). See it on your result page.",
+      "co_hoi_2_mo": "Your school opened \"Second chance\" ({hocKy}): if you want, you can ask to move to a club with free seats.",
+      "co_hoi_2_ket_qua": "\"Second chance\" results are ready ({hocKy}). See whether you moved or kept your club.",
+      "co_hoi_2_roi_clb": "Some students left your club through \"Second chance\" ({hocKy}). The class list is updated.",
+      "co_hoi_2_vao_clb": "New students joined your club through \"Second chance\" ({hocKy}). The class list is updated.",
+      "co_hoi_2_con": "Your child moved to a new club through \"Second chance\" ({hocKy})."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -1847,7 +1916,8 @@
       "tieuDe": "Your lottery number",
       "so": "Lottery number: {so}",
       "khong": "Your lottery number was not needed this term.",
-      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it."
+      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it.",
+      "tuKiem": "Check that the lottery was not changed"
     },
     "dai": {
       "coKetQua": "Club results have been published.",
@@ -1958,7 +2028,8 @@
         "huy": "Cancelled"
       },
       "nhaTruongChuyen": "The school moved you to {clb} ({buoi}).",
-      "nhaTruongBo": "The school removed your seat for {buoi}."
+      "nhaTruongBo": "The school removed your seat for {buoi}.",
+      "daDoiCoHoi2": "You moved to {clb} through Second chance ({buoi})"
     },
     "diemDanh": {
       "tieuDe": "Your attendance",
@@ -2235,7 +2306,20 @@
       "truoc": "Previous page",
       "sau": "Next page",
       "so": "Page {so}"
-    }
+    },
+    "chuoiTieuDe": "Hash chain of the log",
+    "chuoiHopLe": "The chain is intact: {n} rows are chained and none was edited or removed along the way.",
+    "chuoiDut": "The chain breaks at row number {so}: {lyDo}. Please tell the platform admin.",
+    "chuoiCu": "{n} rows written before the hash chain was switched on are not part of it.",
+    "chuoiDau": "Hash at the head of the chain (note it down to compare next time):",
+    "chuoiLyDo": {
+      "thieu_dong": "a row is missing",
+      "sai_bam_truoc": "the row before was replaced",
+      "sai_noi_dung": "the content was edited"
+    },
+    "chuoiLoi": "The hash chain could not be checked right now.",
+    "kiemChuoi": "Check the hash chain",
+    "kiemChuoiMoTa": "Recompute the hash of every log row of the school to make sure none was edited or removed."
   },
   "bs2": {
     "tieuDe": "Round 2: pick clubs with free seats",
@@ -2255,7 +2339,13 @@
       "daMoVong2": "Round 2 opened.",
       "daDongVong2": "Round 2 submissions closed.",
       "daXepVong2": "Round 2 trial run done.",
-      "daCongBoVong2": "Round 2 published."
+      "daCongBoVong2": "Round 2 published.",
+      "daGuiDoiClb": "Your club change request is saved. You can edit it until the window closes.",
+      "daRutDoiClb": "Your club change request is withdrawn. You keep your current club.",
+      "daMoDoiClb": "\"Second chance\" is open.",
+      "daDongDoiClb": "The club change window is closed.",
+      "daXepDoiClb": "\"Second chance\" trial run done.",
+      "daCongBoDoiClb": "\"Second chance\" is published. Students, teachers and parents have been told."
     },
     "loi": {
       "vong_2_chua_mo": "The school has not opened round 2.",
@@ -2266,7 +2356,12 @@
       "vong_2_khong_con_cho": "No club has free seats.",
       "vong_2_clb_khong_hop_le": "A club is invalid or full. Reload the page and choose again.",
       "sai_giai_doan_vong_2": "Round 2 only runs after round 1 results are published.",
-      "chua_chon_lan_xep": "No round 1 run has been chosen."
+      "chua_chon_lan_xep": "No round 1 run has been chosen.",
+      "vong_2_ngoai_cua_so": "\"Second chance\" can only open from day 14 to before day 18 after results are published, and must be published before the week-3 survey opens (day 21).",
+      "vong_2_pham_vi_khac_dang_mo": "Another round 2 is open for lists. Close it first.",
+      "vong_2_vuot_tran_roi": "The result makes a club lose more students than allowed or fall below its minimum size. Run again.",
+      "vong_2_vuot_cho": "The result places more students than a club's free seats. Run again.",
+      "vong_2_stb_lech": "The lottery numbers of this run do not match round 1. Run again."
     },
     "admin": {
       "tieuDe": "Round 2 for students without a club",
@@ -2304,13 +2399,66 @@
       "nguyenVong": "choice {so}",
       "chuaCoCho": "No seat",
       "congBo": "Publish round 2",
-      "congBoGhiChu": "Cannot be changed after publishing. Placed students are notified."
+      "congBoGhiChu": "Cannot be changed after publishing. Placed students are notified.",
+      "phamVi": "Choose round-2 type",
+      "pvChuaCoCho": "Students without a club",
+      "pvDoiClb": "Second chance (change club)",
+      "doiClb": {
+        "tieuDe": "Second chance: change club on free seats",
+        "moTa": "Students who have a club ask to move to clubs with free seats. Only free seats are shared: nobody holding a seat is pushed out. A club with people on its waiting list stays closed (waiting list first). Priority is the existing round-1 key.",
+        "moTrang": "Second chance (change club)",
+        "chiTheoDoi": "Runs only in the MONITORING phase, from day 14 to before day 18 after publication.",
+        "moc": "Window: opens {mo}, closes before {dong}. Publish before {ks} (week-3 survey opens).",
+        "chuaCongBo": "Results are not published yet; no dates.",
+        "thamSo": "Students released for absences may apply: {vang}. Maximum students leaving each club: {tran}.",
+        "co": "yes",
+        "khong": "no",
+        "khongTran": "no limit",
+        "demHocSinh": "{n} students can apply, {nop} have submitted a list.",
+        "choDu": "Free seats per club",
+        "cotChoDu": "Free seats",
+        "cotToiThieu": "Minimum",
+        "khongGioiHan": "No limit",
+        "dongVinhCho": "0 (waiting list)",
+        "hanTuChon": "Deadline (Vietnam time, optional; at the latest the closing date)",
+        "choVang": "Let students released for absences apply",
+        "tranRoi": "Maximum students leaving each club",
+        "tranGhiChu": "Leave empty for no limit. An old club also cannot fall below its minimum size.",
+        "mo": "Open Second chance",
+        "lanMoi": "Latest run ({luc}): {xin} requests, {doi} students move.",
+        "nhanOnDinh": "Stable on the free seats, given that nobody holding a seat is pushed out.",
+        "daChan": "{n} students were placed but blocked by the leaving limit or minimum size; they stay in their old club. For these seats the result is no longer guaranteed stable.",
+        "khongAiDoi": "Nobody moves in this run.",
+        "cotClbMoi": "New club",
+        "congBo": "Publish Second chance",
+        "congBoGhiChu": "After publishing, placed students move at once and leave every waiting list; old and new teachers and parents are told."
+      }
     },
     "ketQua": {
       "nhan": "Round 2",
       "chuaCoCho": "No seat in round 2",
       "chuaCoChoGiaiThich": "The clubs you chose in round 2 are full.",
       "daXep": "You were placed in this club in round 2 (choice {nv})."
+    },
+    "doiClb": {
+      "tieuDe": "Second chance: change club",
+      "lede": "If you want to change club, pick clubs with free seats in your order. Nobody who has a seat is pushed out; if nothing fits, you keep your current club.",
+      "luat": "The waiting list goes first, then each club's existing priority.",
+      "dangHoc": "Your current club: {clb}.",
+      "daNha": "You have no club in this session right now (your seat was released for absences).",
+      "khongMo": "No club in this session is taking more students right now.",
+      "nop": "Save change request",
+      "rangBuoc": "Submitting is binding: when results are published, if you are placed you move to the new club at once and cannot go back. To withdraw, clear every box and save.",
+      "daCongBo": "\"Second chance\" results are published.",
+      "daDoi": "You have moved to {clb}.",
+      "clbMoi": "the new club",
+      "oLai": "No seat in your list was available. You keep your current club.",
+      "daDong": "The club change window is closed.",
+      "daDoiTrongKy": "You have already used \"Second chance\" this term.",
+      "khongThuocDien": "There is nothing for you to do in \"Second chance\" right now.",
+      "luuY": "Priority uses the same lottery numbers, scores and medals as round 1. Survey answers have no effect. One change per term.",
+      "dangMo": "\"Second chance\" is open: you can ask to move to a club with free seats.",
+      "xem": "Open Second chance"
     }
   },
   "bs1": {
@@ -2400,5 +2548,253 @@
     "ledeAdmin": "View, send and delete notices for each club this term.",
     "lienKetMoTa": "View and send notices to each club's students, and delete unsuitable ones.",
     "moTrang": "Open club notices"
+  },
+  "bs3": {
+    "bienBan": {
+      "tieuDe": "Lottery record",
+      "lede": "Records the lottery seed, the input hashes, and how many results were decided by lottery and how many by data. Print or save as PDF for the file.",
+      "veXep": "Back to club allocation",
+      "inPdf": "Print or save as PDF",
+      "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog.",
+      "chinhThuc": "Run chosen as the official result at {luc}.",
+      "moPhong": "Simulated: trial run at {luc}, not the official result.",
+      "chonLan": "Choose a run",
+      "lanThu": "Trial run",
+      "daChon": "Chosen",
+      "truong": "School",
+      "hocKy": "Term",
+      "giaiDoan": "Phase",
+      "soLan": "Runs in this term",
+      "hatGiong": "Lottery seed",
+      "khoaLuc": "Seed locked at",
+      "chayLuc": "Run at",
+      "nguoiChay": "Run by",
+      "khongRoNguoi": "Unknown (account deleted)",
+      "hashVao": "Input hash (SHA-256)",
+      "hashRa": "Result hash (SHA-256)",
+      "dauVanTay": "Registration data fingerprint",
+      "khongDauVanTay": "None",
+      "giaiThichHat": "The server generates the seed once per term and locks it; every run uses the same seed, so results change only when the data changes.",
+      "dem": "Placements (one student in one session)",
+      "tongLuot": "Total placements",
+      "soEm": "Students",
+      "daXep": "Placed",
+      "chuaCo": "Not placed",
+      "nhoDuLieu": "Decided by data (scores, medals, reserved seats)",
+      "nhoBocTham": "Placed thanks to the lottery",
+      "chamBocTham": "Touched by the lottery (including students not placed)",
+      "ghiChuDem": "Each placed student-session counts in exactly one group: lottery or data. Individual lottery numbers are not printed here.",
+      "kyTen": "Signatures",
+      "nguoiLap": "Prepared by",
+      "nguoiChungKien": "Witness",
+      "ngayKy": "Date",
+      "pt": "{n} ({pt} percent)"
+    },
+    "phieu": {
+      "tieuDe": "Result explanation slip",
+      "ledeAdmin": "One slip per student, one page each when printed: the club placed in each session and the reason in words.",
+      "ledeHocSinh": "A slip explaining why you were placed as you were. Print or save as PDF if needed.",
+      "ledeGiaoVien": "Slips for students in your scope. A club teacher sees only the lines for their own club.",
+      "veXep": "Back to club allocation",
+      "veCong": "Back to portal",
+      "inPdf": "Print or save as PDF",
+      "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog. Each slip prints on a new page.",
+      "soPhieu": "{n} slips",
+      "trong": "No slips in your scope.",
+      "chuaCongBo": "No term has published results yet.",
+      "hocKy": "Term",
+      "xem": "View",
+      "khongTen": "(no name)",
+      "khongLop": "No class",
+      "ma": "ID",
+      "lop": "Class",
+      "chuaCoCho": "No place in this session.",
+      "dacChon": "Result: {clb}",
+      "chonNv": "{clb} · choice {nv}",
+      "chonTuDo": "{clb} (Free club)",
+      "chuThich": "This slip is based on the published result. If you think the data is wrong, send a report within the appeal window; the slip does not change the result."
+    },
+    "baoCao": {
+      "tieuDe": "Term summary report",
+      "lede": "One summary page: first- and second-choice rates, students without a place, waitlist, reports of errors and feedback.",
+      "veXep": "Back to club allocation",
+      "inPdf": "Print or save as PDF",
+      "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog.",
+      "soThat": "Real numbers of the chosen run.",
+      "moPhong": "Simulated: trial run, not the official result.",
+      "xepHang": "Allocation result",
+      "luot": "Placements (one student in one session): {n}; students: {em}.",
+      "nv1": "Got first choice",
+      "top2": "Got first or second choice",
+      "nvSau": "Got third choice or lower",
+      "tuDo": "Placed in the Free club",
+      "chuaCo": "Not placed",
+      "pt": "{n} ({pt} percent)",
+      "cho": "Waitlist",
+      "choXep": "Students waiting",
+      "choGiu": "Seats held for offers",
+      "choNhan": "Offers accepted",
+      "khieuNai": "Data error reports",
+      "khieuNaiTong": "Total reports",
+      "khieuNaiCho": "Waiting",
+      "khieuNaiDangXem": "In review",
+      "khieuNaiChap": "Accepted",
+      "khieuNaiTu": "Rejected",
+      "phanHoi": "Student feedback",
+      "phanHoiSo": "{n} answers from {tong} students with a result.",
+      "phanHoiAn": "Fewer than {min} answers, so the distribution is hidden.",
+      "ghiChu": "Rates are over placements. Real numbers from the actual run; no personal data of individual students."
+    },
+    "lienKet": {
+      "bienBan": "Lottery record",
+      "baoCao": "Summary report",
+      "phieu": "Explanation slips"
+    }
+  },
+  "maDangNhap": {
+    "title": "Personal sign-in codes",
+    "moTa": "Every student and teacher on the list gets their own code to sign in to ClubMatch without an email address. A code is shown only once, in the PDF of slips that downloads when you issue it; the system keeps only a hash.",
+    "dem": "{co} of {tong} people have a code.",
+    "nutPhat": "Issue codes for {n} people without one (download PDF)",
+    "daDuHet": "Everyone on the list already has a code.",
+    "capLaiTitle": "Reissue",
+    "capLaiMoTa": "Reissuing cancels the old code immediately. Use it when a student loses their slip or a code leaks.",
+    "chonLop": "Class",
+    "nutCapLaiLop": "Reissue for the whole class (download PDF)",
+    "maHs": "Student or teacher code",
+    "nutCapLaiNguoi": "Reissue for one person (download PDF)",
+    "chuaCauHinh": "The secret MA_DANG_NHAP_PEPPER is not set on the server yet, so codes cannot be issued.",
+    "pdf": {
+      "tieuDe": "ClubMatch sign-in code",
+      "lop": "Class",
+      "maHs": "Code",
+      "giaoVien": "Teachers",
+      "khongLop": "No class",
+      "huongDan": "Go to {url}, type the code or scan the QR.",
+      "giuKin": "Keep this code private. If you lose it, ask your school admin for a new one.",
+      "trang": "Page {n}",
+      "tenTep": "sign-in-codes"
+    }
+  },
+  "tuKiem": {
+    "tieuDe": "Check the lottery yourself",
+    "lede": "Anyone can use this page to check that the school did not change the lottery after seeing the choices, and that the published result is exactly what the algorithm produced.",
+    "giaiDoanNay": "Current stage of this term: {gd}.",
+    "khongTimThay": {
+      "title": "Term not found",
+      "body": "This link does not point to a term. Ask the school for the right link."
+    },
+    "camKet": {
+      "tieuDe": "1. Commitment when sign-up opened",
+      "moTa": "When sign-up opened ({luc}), the server chose the lottery seed and published the commitment below. Nobody can change the seed after that without breaking this code.",
+      "congThuc": "The commitment is the SHA-256 of: the seed (digits), then the term ID, then the salt. The salt keeps the seed secret until results are published.",
+      "khongCo": "Sign-up for this term opened before commitments existed, so there is no commitment. You can still rerun the algorithm after results are published."
+    },
+    "hatGiong": {
+      "tieuDe": "2. The seed, after publication",
+      "so": "Lottery seed: {so}",
+      "muoi": "Salt:",
+      "dangTinh": "Your browser is recomputing the commitment…",
+      "khop": "Matches the commitment from sign-up",
+      "lech": "Does NOT match the commitment. Please tell the school.",
+      "khongTinhDuoc": "This browser cannot compute SHA-256. Use the command in step 3.",
+      "chuaCongBo": "The seed will appear here once the school publishes the results."
+    },
+    "chayLai": {
+      "tieuDe": "3. Rerun the algorithm",
+      "moTa": "The anonymous data file has every student's choices, test scores and medals under codes HS00001, HS00002, …, with no names or classes, plus the published result.",
+      "tai": "Download the anonymous data",
+      "canDangNhap": "Students, teachers and parents of the school can sign in to download the data.",
+      "b1": "Download the anonymous data above.",
+      "b2": "Get the ClubMatch source code (from the school) and install Python 3.11 with the packages in requirements.txt.",
+      "b3": "Run:",
+      "bam": "Hash of the published result:",
+      "khongCoGoi": "This allocation was run before self-check files existed, so there is no data file to download.",
+      "chuaCongBo": "The data file will be available once the school publishes the results."
+    },
+    "giaiDoan": {
+      "SETUP": "Setup",
+      "PRECHECK": "Precheck",
+      "OPEN": "Open for registration",
+      "CLOSED": "Closed",
+      "DEMAND_REVIEW": "Demand review",
+      "ALLOCATED": "Allocated",
+      "PUBLISHED": "Published",
+      "APPEAL": "Appeals",
+      "MONITORING": "Monitoring",
+      "ARCHIVED": "Archived"
+    }
+  },
+  "px5": {
+    "eyebrow": "See it happen",
+    "title": "Gale–Shapley, round by round",
+    "lede": "Each student proposes to their favourite club. A club holds seats for now and rejects once enough better-placed students are in. Anyone rejected tries the next choice.",
+    "label": "Illustrative data",
+    "labelNote": "Eight sample students and three sample clubs, not real students. Results match the full software.",
+    "stageLabel": "Gale–Shapley simulation",
+    "keys": "Left and right arrow keys change the step. Space plays or pauses.",
+    "start": "Not started. Press Play or Next step.",
+    "round": "Round {n}",
+    "loading": "Loading the illustration…",
+    "more": "Edit scores and choice order yourself"
+  },
+  "px6": {
+    "tieuDe": "Why did you get this club?",
+    "lede": "The system tries your choices one at a time, starting with choice 1, until a club has a seat for you.",
+    "buoc": {
+      "vao": "Choice {nv}, {clb}: a seat was open for you. You are placed here.",
+      "tuDo": "{clb} (Free club): every club you chose was full, so you are placed here.",
+      "diem": "Choice {nv}, {clb}: seats went to students with higher challenge scores. Cut-off {chuan}, your score {diem}.",
+      "diemKhongSo": "Choice {nv}, {clb}: seats went to students with higher challenge scores.",
+      "bocTham": "Choice {nv}, {clb}: you were level with {n} other students on every criterion, competing for the last {k} seats. Your lottery number is {so}, which did not come up.",
+      "bocThamKhongSo": "Choice {nv}, {clb}: you were level with {n} other students on every criterion, competing for the last {k} seats. Your lottery number did not come up.",
+      "huyChuong": "Choice {nv}, {clb}: a student who ranked this club's medal higher was considered first.",
+      "giuCho": "Choice {nv}, {clb}: the club kept seats for students who already held them.",
+      "chuaDat": "Choice {nv}, {clb}: you did not reach the {chuan}-point mark.",
+      "chuaLam": "Choice {nv}, {clb}: you have not done the challenge, so you were not considered here.",
+      "dongClb": "Choice {nv}, {clb}: the club did not reach its minimum size, so it is not open this term.",
+      "khongXet": "Choice {nv}, {clb}: not needed, because you already have a seat at a higher choice.",
+      "khac": "Choice {nv}, {clb}: the school can explain this result further.",
+      "vaoKhongHang": "{clb}: a seat was open for you. You are placed here.",
+      "chuaDatKhongSo": "Choice {nv}, {clb}: you did not reach the club's point mark."
+    },
+    "cho": "You are number {vt} on the waiting list.",
+    "ghiChu": "This summarises the results the school published for you alone. It contains no information about other students."
+  },
+  "xoaDuLieu": {
+    "quayLai": "Back to admin",
+    "tieuDe": "Delete student data",
+    "lede": "When a student or their family asks, the student's data is hidden at once and deleted for good after 30 days. It can be cancelled within those 30 days.",
+    "taoTieuDe": "Send a deletion request",
+    "buoc1": "Right away: the student disappears from every list; name, student code and class are set aside.",
+    "buoc2": "After 30 days: registration, work, scores, attendance, parent links and uploaded files are deleted for good.",
+    "buoc3": "Allocation results stay as evidence of fairness, but the student's name is replaced by a hash that cannot be read back.",
+    "maHs": "Student code",
+    "xacNhan": "Type the student code again to confirm",
+    "lyDo": "Reason (optional, up to 300 characters)",
+    "gui": "Send deletion request",
+    "choTieuDe": "Waiting to be deleted ({n})",
+    "choRong": "No pending requests.",
+    "khongTen": "Student",
+    "conNgay": "{n} days left, deleted for good on {ngay}",
+    "huy": "Cancel request",
+    "xongTieuDe": "Handled",
+    "vai": {
+      "school_admin": "requested by school admin",
+      "parent": "requested by parent",
+      "platform_admin": "requested by platform admin"
+    },
+    "trangThai": {
+      "cho": "Pending",
+      "da_huy": "Cancelled",
+      "da_xoa": "Deleted"
+    },
+    "moTaNgan": "Handle requests to delete a student's data: hidden at once, deleted after 30 days.",
+    "mo": "Open data deletion",
+    "phTieuDe": "Delete your child's data",
+    "phMoTa": "You can ask the school to delete your child's data. It is hidden at once and deleted for good after 30 days; you can cancel within those 30 days.",
+    "phHieu": "I understand my child will no longer be on the school's lists",
+    "phGui": "Request deletion",
+    "phDaYeuCau": "Deletion requested; {n} days until it is deleted for good."
   }
 }
