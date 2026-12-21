@@ -2456,6 +2456,29 @@
     "loading": "Loading the illustration…",
     "more": "Edit scores and choice order yourself"
   },
+  "px6": {
+    "tieuDe": "Why did you get this club?",
+    "lede": "The system tries your choices one at a time, starting with choice 1, until a club has a seat for you.",
+    "buoc": {
+      "vao": "Choice {nv}, {clb}: a seat was open for you. You are placed here.",
+      "tuDo": "{clb} (Free club): every club you chose was full, so you are placed here.",
+      "diem": "Choice {nv}, {clb}: seats went to students with higher challenge scores. Cut-off {chuan}, your score {diem}.",
+      "diemKhongSo": "Choice {nv}, {clb}: seats went to students with higher challenge scores.",
+      "bocTham": "Choice {nv}, {clb}: you were level with {n} other students on every criterion, competing for the last {k} seats. Your lottery number is {so}, which did not come up.",
+      "bocThamKhongSo": "Choice {nv}, {clb}: you were level with {n} other students on every criterion, competing for the last {k} seats. Your lottery number did not come up.",
+      "huyChuong": "Choice {nv}, {clb}: a student who ranked this club's medal higher was considered first.",
+      "giuCho": "Choice {nv}, {clb}: the club kept seats for students who already held them.",
+      "chuaDat": "Choice {nv}, {clb}: you did not reach the {chuan}-point mark.",
+      "chuaLam": "Choice {nv}, {clb}: you have not done the challenge, so you were not considered here.",
+      "dongClb": "Choice {nv}, {clb}: the club did not reach its minimum size, so it is not open this term.",
+      "khongXet": "Choice {nv}, {clb}: not needed, because you already have a seat at a higher choice.",
+      "khac": "Choice {nv}, {clb}: the school can explain this result further.",
+      "vaoKhongHang": "{clb}: a seat was open for you. You are placed here.",
+      "chuaDatKhongSo": "Choice {nv}, {clb}: you did not reach the club's point mark."
+    },
+    "cho": "You are number {vt} on the waiting list.",
+    "ghiChu": "This summarises the results the school published for you alone. It contains no information about other students."
+  },
   "bs3": {
     "bienBan": {
       "tieuDe": "Lottery record",
