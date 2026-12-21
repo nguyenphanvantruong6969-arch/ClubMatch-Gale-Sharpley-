@@ -53,10 +53,8 @@ export async function luuTenMien(rest: Rest, orgId: string, tenMien: string | nu
 }
 
 /** Mã mời: 10 chữ/số in hoa (bảng `invite`). Người dùng có thể gõ thường hoặc có khoảng trắng. */
-export function chuanHoaMaMoi(s: string): string | null {
-  const t = s.replace(/\s+/g, "").toUpperCase();
-  return /^[A-Z0-9]{10}$/.test(t) ? t : null;
-}
+// UX16: chuẩn hoá mã mời sống ở module thuần để ô nhập mã ở trình duyệt dùng chung đúng một luật.
+export { chuanHoaMaMoi } from "./ma_moi";
 
 /** Số ngày hiệu lực -> thời điểm hết hạn (ISO), hoặc null khi không giới hạn. */
 export function hetHanSau(ngay: number, bayGio = Date.now()): string | null {
