@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-21 — T1-5 + SUA-BS2 (web): gộp lại hai sửa vòng 2 mà migration T1-5 ghi đè
+
+- Migration mới `web/neon/migrations/20261221140000_t15_sua_bs2_hop_nhat.sql` (chỉ thân hàm; chạy sau `20261221090000_t15_doi_clb.sql`). T1-5 viết lại `app.dau_van_tay_vong2`, `public.vong2_dau_vao`, `public.cong_bo_vong_2` từ bản BS2 gốc nên mất sửa của SUA-BS2 (main đỏ: 4 test `tests/test_sua_bs2_vong2.py`). Nay giữ hành vi T1-5 (lọc `pham_vi`, rẽ nhánh `doi_clb`) và thêm lại: V1 danh sách của (em, buổi) không còn đủ điều kiện không vào động cơ / dấu vân tay (cả `doi_clb`: `app.dau_van_tay_doi`, `app.vong2_dau_vao_doi` lọc theo `vong2_du_dieu_kien_doi`); V2 khoá tư vấn `het_han_loi_moi` trước term, rồi membership, rồi CLB khi công bố (cả `app.cong_bo_doi_clb`).
 ## 2026-12-21 — LT4 sau khi gộp (web): nhập danh sách và xoá theo yêu cầu cũng cần mở khoá khẩn
 
 - Migration mới `web/neon/migrations/20261221130000_lt4_sau_md2_lt2.sql`. Migration LT4 tạo lại `nhap_danh_sach` bản 3 tham số mà MD2 đã bỏ: thành một hàm SECURITY DEFINER mới anonymous gọi được (quét BM2 trên main báo lỗi), gọi 3 tham số bị nhập nhằng giữa hai bản, còn bản 4 tham số của MD2 vẫn cho PA không cần mở khoá. Nay bỏ bản 3 tham số; bản 4 tham số và `yeu_cau_xoa_hoc_sinh`, `huy_yeu_cau_xoa`, `ds_yeu_cau_xoa`, policy đọc `yeu_cau_xoa`, `ket_qua_an_danh` (LT2) chỉ cho PA khi đang mở khoá. Thân hàm giữ nguyên.
