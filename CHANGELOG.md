@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-21 — SUA-MAIN (web): sửa lỗi typecheck sau khi gộp T1-5 và SUA-BS2
+
+- `web/tests/t15_doi_clb.test.ts`: dữ liệu thử thêm `du_dieu_kien` (SUA-BS2 đã bắt buộc trường này). Chỉ đổi test, không đổi mã sản phẩm. `typecheck`, 824 test web và `next build` đều qua ở máy.
+
 ## 2026-12-20 — MD2 (web): lược đồ mã đăng nhập cá nhân
 
 - `web/neon/migrations/20261220110000_md2_ma_dang_nhap.sql`: bảng `ma_dang_nhap` (org, roster, người dùng bóng, `ma_bam` bytea 32 byte duy nhất = HMAC-SHA256, `goi_y` 4 ký tự cuối, `phien_ban_pepper`, `trang_thai` hieu_luc/da_thu_hoi, `tao_luc`, `thu_hoi_luc`, `dung_lan_cuoi`). Một mã hiệu lực mỗi dòng roster (unique một phần); FK ghép (roster_id, org_id) nên mã không trỏ sang roster trường khác; trigger giữ bất biến (mã băm, gợi ý, trường, roster không đổi; đã thu hồi không sống lại). RLS: chỉ school_admin đang hoạt động của trường đọc, quyền theo cột KHÔNG có `ma_bam`; không vai người dùng nào ghi thẳng, chỉ `service_role`. Nhật ký riêng `app.audit_ma_dang_nhap` bỏ `ma_bam` và không ghi lần cập nhật chỉ đổi `dung_lan_cuoi`. Chặn chỉ đọc A6 gắn vào bảng mới.

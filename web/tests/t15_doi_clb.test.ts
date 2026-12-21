@@ -72,6 +72,7 @@ describe("T1-5 đầu vào động cơ doi_clb", () => {
   const v2 = dungNguonVong2(nguon, {
     chi_tieu: [{ club_id: "F", con_lai: null }, { club_id: "A", con_lai: 0 }, { club_id: "B", con_lai: 2 }],
     nguyen_vong: [{ membership_id: "m1", day_id: "d", club_id: "B", rank: 1 }, { membership_id: "m1", day_id: "d", club_id: "F", rank: 2 }],
+    du_dieu_kien: [{ membership_id: "m1", day_id: "d" }],
   });
   it("CLB tự do giữ nguyên (không giới hạn), CLB đóng (chỗ dư 0) bị bỏ, CLB giới hạn = chỗ dư", () => {
     expect(v2.clb.map((c) => [c.id, c.capacity])).toEqual([["F", null], ["B", 2]]);
