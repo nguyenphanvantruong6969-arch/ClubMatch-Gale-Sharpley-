@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — UX16 (web): ô nhập mã mời mượt hơn
+
+- `web/src/components/thanh_vien/OMaMoi.tsx` (mới, client): viết hoa và bỏ cách/gạch ngay khi gõ; dán nguyên đường dẫn `…/join?ma=…` (kể cả kèm chữ khác trong tin nhắn) vẫn lấy đúng mã; đếm `n/10 ký tự`; báo ký tự lạ / thừa ký tự ngay (`aria-live`); nút gửi chỉ bật khi đủ 10 ký tự. Bỏ `maxLength` để dán đường dẫn không bị cắt.
+- `web/src/lib/thanh_vien/ma_moi.ts` (mới, thuần): `boMaMoi`, `chuanHoaMaMoi` (nhận thêm gạch và đường dẫn; luật 10 chữ/số giữ nguyên), `trangThaiGo`, `hienMaMoi`; `du_lieu.ts` xuất lại `chuanHoaMaMoi` nên máy chủ và trình duyệt dùng một luật.
+- `web/src/app/[locale]/join/page.tsx` dùng `OMaMoi`; `web/messages/{vi,en}.json` (`thamGia.dem/du/kyTuLa/thua`, `maHint`); `globals.css` (`.hint-loi`, viền đỏ khi `aria-invalid`).
+- Tests: `web/tests/ux16_o_nhap_ma.test.ts` (4). Kiểm tay bằng Chromium 390 px: gõ "abc d" → "ABCD", nút tắt, "4/10 ký tự"; dán câu có đường dẫn → "ABCDE12345", nút bật.
 ## 2026-12-20 — MD1 (web): thư viện mã đăng nhập cá nhân
 
 - `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).

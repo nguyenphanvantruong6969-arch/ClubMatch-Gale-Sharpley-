@@ -1617,10 +1617,14 @@
     "title": "Tham gia trường",
     "lede": "Nhập mã mời mà trường gửi, hoặc quét mã QR. Trường duyệt xong là em vào được.",
     "ma": "Mã mời",
-    "maHint": "10 chữ và số, không phân biệt hoa thường.",
+    "maHint": "10 chữ và số, không phân biệt hoa thường. Dán cả đường dẫn trong tin nhắn cũng được.",
     "nut": "Tham gia",
     "nutDangNhap": "Đăng nhập để tham gia",
-    "choDuyet": "Đã gửi yêu cầu. Trường sẽ duyệt, sau đó đăng nhập lại là vào được."
+    "choDuyet": "Đã gửi yêu cầu. Trường sẽ duyệt, sau đó đăng nhập lại là vào được.",
+    "dem": "{n}/{tong} ký tự",
+    "du": "Đủ 10 ký tự.",
+    "kyTuLa": "Mã chỉ gồm chữ và số. Kiểm tra lại ký tự vừa gõ.",
+    "thua": "Mã dài hơn 10 ký tự. Kiểm tra lại."
   },
   "thanhVien": {
     "title": "Thành viên",
