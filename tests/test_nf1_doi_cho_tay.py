@@ -114,6 +114,12 @@ def test_gan_don_c4_dung_em(pg):  # noqa: F811
     assert _j(out[1])["ok"] and out[2] == DON_S1
 
 
+def test_don_bi_tu_choi_khong_gan_duoc(pg):  # noqa: F811
+    pre = _san(pg, them=DON % (DON_S1, TD, DD, MS % U["s1"]) + "update public.appeal set trang_thai = 'tu_choi'; ")
+    out = _chay(pg, "a1", pre, _doi("s1", FD, appeal="'%s'" % DON_S1))
+    assert _ma(_j(out[0])) == "don_khong_khop"
+
+
 CHO_S2 = ("update public.allocation_result set rank = 2, lines = jsonb_build_array("
           "jsonb_build_object('club_id', '%s', 'rank', 1, 'outcome', 'waitlist', 'waitlist_pos', 1), "
           "jsonb_build_object('club_id', '%s', 'rank', 2, 'outcome', 'placed')) "

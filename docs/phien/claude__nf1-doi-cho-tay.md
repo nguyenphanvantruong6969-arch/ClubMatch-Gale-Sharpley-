@@ -26,3 +26,4 @@ Code complete; PR open for review. Migration not applied anywhere but local Post
 
 ## Session log
 - 2026-12-21: branch created from main e9744aa, item built and tested locally.
+- 2026-12-21: checker subagent FAIL (flash URL double '?', ok keys missing) -> fixed; appeal must match day and be dang_xem/chap_nhan; seat count on page = engine count; new error hs_khong_hop_le. Kept by design: cancelled offers are final (unique membership+club), re-offer after removal like tra_cho_do_vang.

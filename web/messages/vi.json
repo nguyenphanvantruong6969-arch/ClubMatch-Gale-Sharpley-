@@ -898,7 +898,8 @@
       "don_khong_khop": "Đơn báo sai này không phải của em này.",
       "het_cho": "Câu lạc bộ đã đủ chỗ ({dang_giu}/{suc_chua}). Đánh dấu ô vượt sức chứa nếu vẫn muốn cho vào.",
       "khong_co_ket_qua": "Em này không có kết quả trong lần xếp đã chọn.",
-      "da_o_clb_nay": "Em đã ở câu lạc bộ này."
+      "da_o_clb_nay": "Em đã ở câu lạc bộ này.",
+      "hs_khong_hop_le": "Người này không còn là học sinh đang học của trường."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",

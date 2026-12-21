@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { docFlash, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { choConLai, chuanHoa, clbCuaBuoi, lyDoHopLe, moDoiTay, timHocSinh, type HsDoi } from "@/lib/phan_bo/doi_cho_tay";
 
 const hs = (ten: string, ma: string, lop: string): HsDoi => ({ membership_id: ma, ten, ma, lop, cho: {} });
@@ -30,5 +31,15 @@ describe("NF1 đổi chỗ bằng tay", () => {
     expect(lyDoHopLe("ngắn")).toBe(false);
     expect(lyDoHopLe("  Lịch học bù trùng buổi  ")).toBe(true);
     expect(lyDoHopLe("x".repeat(501))).toBe(false);
+  });
+
+  it("thông báo sau khi lưu đọc được và vẫn giữ em đang chọn", () => {
+    const hs = "6f1c2a7e-3b4d-4c5e-8f9a-0b1c2d3e4f5a";
+    for (const f of [{ ok: "daDoiChoTay", params: {} }, { loi: { code: "het_cho", params: { suc_chua: 1, dang_giu: 1 } } }] as const) {
+      const url = new URL(urlVoiFlash("/a/x/hoc-ky/y/doi-cho", f) + `&hs=${hs}`, "https://e.vn");
+      const sp = Object.fromEntries(url.searchParams);
+      expect(sp.hs).toBe(hs);
+      expect(docFlash(sp)).not.toBeNull();
+    }
   });
 });

@@ -105,12 +105,12 @@ export default async function Page({ params, searchParams }: {
                   <textarea id={`ld-${b.id}`} name="ly_do" required minLength={LY_DO_MIN} maxLength={LY_DO_MAX} />
                   <span className="hint">{t("doiTay.lyDoGoiY")}</span>
                 </div>
-                {donCuaEm.length > 0 && (
+                {donCuaEm.some((x) => x.day_id === null || x.day_id === b.id) && (
                   <div className="field">
                     <label htmlFor={`don-${b.id}`}>{t("doiTay.ganDon")}</label>
-                    <select id={`don-${b.id}`} name="don" defaultValue={donChon?.id ?? ""}>
+                    <select id={`don-${b.id}`} name="don" defaultValue={donChon && (donChon.day_id === null || donChon.day_id === b.id) ? donChon.id : ""}>
                       <option value="">{t("doiTay.khongGanDon")}</option>
-                      {donCuaEm.map((x) => (
+                      {donCuaEm.filter((x) => x.day_id === null || x.day_id === b.id).map((x) => (
                         <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)} · {fmt.format(new Date(x.created_at))}</option>
                       ))}
                     </select>

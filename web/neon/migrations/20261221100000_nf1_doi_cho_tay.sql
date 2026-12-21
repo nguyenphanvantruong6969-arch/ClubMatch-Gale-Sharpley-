@@ -71,7 +71,8 @@ begin
     if c.id is null or c.term_id <> p_term or c.day_id is distinct from p_day then return app.loi_nf1('clb_khac_buoi'); end if;
   end if;
   if p_appeal is not null and not exists (
-       select 1 from public.appeal a where a.id = p_appeal and a.term_id = p_term and a.membership_id = p_ms) then
+       select 1 from public.appeal a where a.id = p_appeal and a.term_id = p_term and a.membership_id = p_ms
+         and (a.day_id is null or a.day_id = p_day) and a.trang_thai in ('dang_xem', 'chap_nhan')) then
     return app.loi_nf1('don_khong_khop');
   end if;
   if t.phase not in ('PUBLISHED', 'APPEAL', 'MONITORING') then return app.loi_nf1('sai_giai_doan_cho'); end if;
@@ -82,7 +83,7 @@ begin
   if t.phase not in ('PUBLISHED', 'APPEAL', 'MONITORING') then return app.loi_nf1('sai_giai_doan_cho'); end if;
   if not exists (select 1 from public.membership m where m.id = p_ms and m.org_id = t.org_id
                    and m.role = 'student' and m.status = 'active') then
-    return app.loi_nf1('khong_phai_hoc_sinh');
+    return app.loi_nf1('hs_khong_hop_le');
   end if;
   select h.club_id into v_cu from app.cho_hien_tai(p_term) h where h.membership_id = p_ms and h.day_id = p_day;
   if not found then return app.loi_nf1('khong_co_ket_qua'); end if;
@@ -171,7 +172,7 @@ begin
                           from public.session_day d where d.term_id = p_term), '[]'::jsonb),
       'clb', coalesce((select jsonb_agg(jsonb_build_object(
                          'id', c.id, 'name', c.name, 'day_id', c.day_id, 'type', c.type, 'capacity', c.capacity,
-                         'dang_giu', (select count(*) from hs where hs.club_id = c.id),
+                         'dang_giu', (select count(*) from app.cho_hien_tai(p_term) x where x.club_id = c.id),
                          'moi_mo', (select count(*) from public.seat_offer o where o.club_id = c.id and o.trang_thai = 'cho'))
                          order by c.name) from public.club c where c.term_id = p_term), '[]'::jsonb),
       'hoc_sinh', coalesce((select jsonb_agg(jsonb_build_object('membership_id', x.membership_id, 'ten', x.ten, 'ma', x.ma, 'lop', x.lop,

@@ -898,7 +898,8 @@
       "don_khong_khop": "This report belongs to another student.",
       "het_cho": "The club is full ({dang_giu}/{suc_chua}). Tick the over-capacity box to place the student anyway.",
       "khong_co_ket_qua": "This student has no result in the chosen run.",
-      "da_o_clb_nay": "The student is already in this club."
+      "da_o_clb_nay": "The student is already in this club.",
+      "hs_khong_hop_le": "This person is no longer an active student of the school."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
