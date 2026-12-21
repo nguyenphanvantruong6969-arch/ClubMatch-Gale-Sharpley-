@@ -65,3 +65,12 @@ export function trangThaiDong(l: Pick<DongLyDo, "outcome" | "reason" | "waitlist
 export function sapDong<T extends Pick<DongLyDo, "rank">>(ds: readonly T[]): T[] {
   return [...ds].sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
 }
+
+/**
+ * UX2: các dòng của những nguyện vọng CAO HƠN chỗ em được xếp (hạng nhỏ hơn), theo thứ tự nguyện vọng. Chưa có chỗ hoặc vào CLB
+ * Tự do (không hạng): mọi nguyện vọng có hạng. Dòng đã vào, dòng không hạng và nguyện vọng thấp hơn bị bỏ.
+ */
+export function lyDoCaoHon<T extends Pick<DongLyDo, "rank" | "outcome" | "club_id">>(x: { club_id: string | null; rank: number | null; lines: readonly T[] }): T[] {
+  const tran = x.club_id && x.rank ? x.rank : Infinity;
+  return sapDong(x.lines.filter((l) => l.rank !== null && l.rank < tran && l.outcome !== "ACCEPTED"));
+}

@@ -14,16 +14,18 @@ import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "../hoc_ky/du_lieu";
 import { dungBanMau } from "../hoc_ky/xuat_so_nhap";
 import { goiPython } from "./chay";
 import { bamDauVao, banDoTuNguon, ghepKetQua, type KetQuaDongCo, type ThongKe } from "./ket_qua";
-import { chonDongGhi, dungNguonVong2, type DauVaoVong2 } from "./vong2_dau_vao";
-import { GIAI_DOAN_VONG2 } from "./vong2";
+import { chanDoiClb, chonDongGhi, dungNguonVong2, type DauVaoDoiClb, type DauVaoVong2 } from "./vong2_dau_vao";
+import { GIAI_DOAN_DOI_CLB, GIAI_DOAN_VONG2, type PhamViVong2 } from "./vong2";
 
 const loi = (code: string, params: Loi["params"] = {}): Kq<never> => ({ ok: false, data: null, errors: [{ code, params }] });
 
-export async function xepVong2(p: { rest: Rest; token: string; uid: string }, termId: string, goc: string): Promise<Kq<{ run_id: string; stats: ThongKe }>> {
+export async function xepVong2(p: { rest: Rest; token: string; uid: string }, termId: string, goc: string,
+  phamVi: PhamViVong2 = "chua_co_cho"): Promise<Kq<{ run_id: string; stats: ThongKe }>> {
   const h = await docHocKy(p.rest, termId);
   if (!h.ok) return { ok: false, data: null, errors: h.errors };
   if (!h.data) return loi("khong_tim_thay");
-  if (!(GIAI_DOAN_VONG2 as readonly string[]).includes(h.data.phase)) return loi("sai_giai_doan_vong_2", { giai_doan: h.data.phase });
+  const giaiDoan: readonly string[] = phamVi === "doi_clb" ? GIAI_DOAN_DOI_CLB : GIAI_DOAN_VONG2;
+  if (!giaiDoan.includes(h.data.phase)) return loi("sai_giai_doan_vong_2", { giai_doan: h.data.phase });
   const quyen = await p.rest.rpc<boolean>("term_admin", { t: termId });
   if (!quyen.ok) return { ok: false, data: null, errors: quyen.errors };
   if (quyen.data !== true) return loi("khong_du_quyen");
@@ -41,7 +43,7 @@ export async function xepVong2(p: { rest: Rest; token: string; uid: string }, te
       return loi("khong_ket_noi");
     }
   };
-  const dv = await goiSql<DauVaoVong2>("select public.vong2_dau_vao($1::uuid, $2::uuid) as kq", [termId, p.uid]);
+  const dv = await goiSql<DauVaoVong2>("select public.vong2_dau_vao($1::uuid, $2::uuid, $3) as kq", [termId, p.uid, phamVi]);
   if (!dv.ok || !dv.data) return dv as Kq<never>;
   if (!dv.data.du_dieu_kien.length) return loi("vong_2_khong_co_hoc_sinh");
   const nguon = await docNguonXuat(p.rest, h.data);
@@ -55,6 +57,8 @@ export async function xepVong2(p: { rest: Rest; token: string; uid: string }, te
   if (!g.ok) return loi(g.code);
   const ds = chonDongGhi(g.rows, dv.data);
   if (!ds.ok) return loi(ds.code);
-  return goiSql("select public.ghi_vong_2($1::uuid, $2::uuid, $3::int, $4, $5, $6::jsonb, $7) as kq",
-    [termId, p.uid, dv.data.seed, bamDauVao(duLieu), kq.data.sha256, JSON.stringify(ds.rows), dv.data.dau_van_tay]);
+  // T1-5: doi_clb chặn người vượt trần rời CLB / làm CLB cũ dưới min_members (SQL kiểm lại khi ghi và khi công bố).
+  const ghi = phamVi === "doi_clb" ? chanDoiClb(ds.rows, dv.data as DauVaoDoiClb).rows : ds.rows;
+  return goiSql("select public.ghi_vong_2($1::uuid, $2::uuid, $3::int, $4, $5, $6::jsonb, $7, $8) as kq",
+    [termId, p.uid, dv.data.seed, bamDauVao(duLieu), kq.data.sha256, JSON.stringify(ghi), dv.data.dau_van_tay, phamVi]);
 }

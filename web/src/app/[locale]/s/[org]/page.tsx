@@ -20,6 +20,7 @@ import ViecCanLam from "@/components/viec_can_lam/ViecCanLam";
 import { privateMetadata } from "@/lib/seo";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { tabHocSinh } from "@/lib/portal/tab_cong";
+import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +89,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={d.clb} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
       </TinNhanKhach>
       </div>
+      <p className="muted">{td("camKetBocTham")} <a href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</a></p>
     </div>
   );
 }

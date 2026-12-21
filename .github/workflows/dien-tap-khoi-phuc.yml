@@ -1,0 +1,94 @@
+name: Dien tap khoi phuc hang thang
+
+# LT5: moi thang tai ban sao luu A6 MOI NHAT (artifact sao-luu-YYYY-MM-DD cua sao-luu.yml), kiem sha256, giai ma,
+# khoi phuc vao Postgres 18 sach, cham diem (.github/dien_tap_khoi_phuc.py) va in mot dong ket qua de chep vao
+# docs/huong_dan/DIEN_TAP_KHOI_PHUC.md. Khong dung toi Neon; chi can secret BACKUP_PASSPHRASE.
+# Ban giai ma chi nam trong may chay va bi shred khi xong; khong tai len lai.
+
+on:
+  schedule:
+    - cron: "0 20 1 * *" # 03:00 sang ngay 2 hang thang, gio Sai Gon (sau ban sao luu thu Hai gan nhat)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dien-tap-khoi-phuc
+  cancel-in-progress: false
+
+jobs:
+  dien-tap:
+    name: Tai, giai ma, khoi phuc, cham diem
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CUM_MAT_KHAU: ${{ secrets.BACKUP_PASSPHRASE }}
+      GH_TOKEN: ${{ github.token }}
+      DICH: postgresql://postgres:postgres@localhost:5432/dien_tap
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem secret
+        run: |
+          if [ -z "$CUM_MAT_KHAU" ]; then echo "::error::Chua dat secret BACKUP_PASSPHRASE"; exit 1; fi
+      - name: Chon ban sao luu moi nhat
+        run: |
+          echo "BAT_DAU=$(date +%s)" >> "$GITHUB_ENV"
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" > artifacts.json
+          read -r ID TEN <<< "$(python .github/dien_tap_khoi_phuc.py --chon-ban artifacts.json)"
+          echo "ID_BAN=$ID" >> "$GITHUB_ENV"
+          echo "TEN_BAN=$TEN" >> "$GITHUB_ENV"
+          echo "Ban sao luu: $TEN ($ID)"
+      - name: Tai va kiem sha256
+        run: |
+          umask 077
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ID_BAN}/zip" > ban.zip
+          unzip -q ban.zip -d ban
+          cd ban && sha256sum -c csdl.dump.gpg.sha256
+      - name: Giai ma
+        run: |
+          umask 077
+          printf '%s' "$CUM_MAT_KHAU" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --decrypt --output csdl.dump ban/csdl.dump.gpg
+      - name: Cai pg_restore 18
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common gnupg
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-18
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+      - name: Khoi phuc vao Postgres sach
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          psql -X -q -d postgres -c "create database dien_tap"
+          psql -X -q -d dien_tap -v ON_ERROR_STOP=1 <<'SQL'
+          do $$ begin
+            if not exists (select 1 from pg_roles where rolname = 'anonymous') then create role anonymous nologin; end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+            if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator nologin; end if;
+          end $$;
+          SQL
+          PGDATABASE=dien_tap pg_restore --no-owner --no-privileges csdl.dump 2> khoi_phuc.log || true
+          echo "So loi pg_restore (muc rieng cua Neon co the bao loi o Postgres thuong): $(grep -c 'error:' khoi_phuc.log || true)"
+          psql -X -q -d dien_tap -c "analyze"
+          echo "GIAY=$(( $(date +%s) - BAT_DAU ))" >> "$GITHUB_ENV"
+      - name: Cham diem ban khoi phuc
+        run: python .github/dien_tap_khoi_phuc.py --dich-env DICH --ban "$TEN_BAN" --giay-khoi-phuc "$GIAY"
+      - name: Xoa ban giai ma
+        if: always()
+        run: |
+          [ -f csdl.dump ] && shred -u csdl.dump || true
+          rm -rf ban ban.zip

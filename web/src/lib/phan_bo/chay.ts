@@ -73,6 +73,9 @@ export async function xepThu(p: { rest: Rest; token: string; uid: string }, term
   const lai = await docNguonXuat(p.rest, h.data);
   if (!lai.ok || !lai.data) return { ok: false, data: null, errors: lai.errors.length ? lai.errors : [{ code: "khong_du_quyen", params: {} }] };
   if (bamDauVao(dungBanMau(ghepDauVaoXuat(lai.data))) !== bamDaXep) return loi("du_lieu_da_doi");
-  return goiSql("select public.ghi_lan_xep($1::uuid, $2::uuid, $3::int, $4, $5, $6::jsonb, $7) as kq",
-    [termId, p.uid, hat.data.seed, bamDaXep, kq.data.sha256, JSON.stringify(g.rows), hat.data.dau_van_tay]);
+  // BM4: gói tự kiểm ghi CÙNG câu lệnh với lần xếp (một giao dịch): có lần xếp thì có gói, lỗi gói thì không có lần xếp.
+  return goiSql("with k as (select public.ghi_lan_xep($1::uuid, $2::uuid, $3::int, $4, $5, $6::jsonb, $7) as kq) "
+    + "select k.kq, public.ghi_goi_tu_kiem((k.kq -> 'data' ->> 'run_id')::uuid, $8::jsonb) as goi from k",
+    [termId, p.uid, hat.data.seed, bamDaXep, kq.data.sha256, JSON.stringify(g.rows), hat.data.dau_van_tay,
+      JSON.stringify(kq.data.goi_tu_kiem ?? null)]);
 }
