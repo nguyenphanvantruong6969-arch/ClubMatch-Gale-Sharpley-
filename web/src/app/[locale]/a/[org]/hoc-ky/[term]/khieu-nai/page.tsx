@@ -68,6 +68,9 @@ export default async function Page({ params, searchParams }: {
                 </p>
                 <p>{d.noi_dung}</p>
                 {d.tra_loi && <p><span className="muted">{t("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</p>}
+                {(d.trang_thai === "dang_xem" || d.trang_thai === "chap_nhan") && !luuTru && (
+                  <p><a href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho?don=${d.id}`)}>{t("doiTay.tuDon")}</a></p>
+                )}
                 {!xong && !luuTru && (
                   <form action={xuLyKhieuNaiAction} className="form-grid">
                     <input type="hidden" name="locale" value={locale} />

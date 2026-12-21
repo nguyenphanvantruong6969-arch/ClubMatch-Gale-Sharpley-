@@ -59,3 +59,52 @@ export function viecTiepTheo(d: DauVaoViec): Viec[] {
   }
   return ra;
 }
+
+/* ------------------------------------------------------------------ UX1: thuật sĩ 5 bước của trang chủ quản trị */
+
+export const BUOC = ["taoTruong", "nhapDanhSach", "phatMa", "moDongCong", "xepCongBo"] as const;
+export type MaBuoc = (typeof BUOC)[number];
+export type TrangThaiBuoc = "xong" | "dang" | "chua";
+export interface BuocThuatSi { ma: MaBuoc; trangThai: TrangThaiBuoc }
+
+export interface DauVaoThuatSi {
+  /** Trường đã có danh sách học sinh (roster) chưa; null = không đọc được (coi như chưa). */
+  coDanhSach: boolean | null;
+  /** Đã phát mã cho học sinh (mã mời vai học sinh, hoặc đã có em vào trường theo danh sách) chưa. */
+  coMa: boolean | null;
+  /** Giai đoạn của học kỳ hiện tại; null = chưa có học kỳ. */
+  phase: GiaiDoan | null;
+}
+
+const tu = (g: GiaiDoan | null, moc: GiaiDoan) => g !== null && GIAI_DOAN.indexOf(g) >= GIAI_DOAN.indexOf(moc);
+
+/**
+ * Năm bước: Tạo trường (luôn xong: đang ở trang chủ của trường) → Nhập danh sách → Phát mã → Mở/đóng cổng (xong khi học kỳ đã qua
+ * OPEN, tức CLOSED trở đi) → Xếp và công bố (xong khi PUBLISHED trở đi). Bước "đang" là bước đầu tiên chưa xong; các bước sau nó là "chưa"
+ * dù có thể đã làm trước (vd. mở cổng trước khi nhập danh sách vẫn được tính xong).
+ */
+export function buocThuatSi(d: DauVaoThuatSi): BuocThuatSi[] {
+  const xong: Record<MaBuoc, boolean> = {
+    taoTruong: true,
+    nhapDanhSach: d.coDanhSach === true,
+    phatMa: d.coMa === true,
+    moDongCong: tu(d.phase, "CLOSED"),
+    xepCongBo: tu(d.phase, "PUBLISHED"),
+  };
+  const dau = BUOC.find((b) => !xong[b]);
+  return BUOC.map((ma) => ({ ma, trangThai: xong[ma] ? "xong" : ma === dau ? "dang" : "chua" }));
+}
+
+/** Phần trăm bước đã xong (0–100, số nguyên). */
+export const phanTramBuoc = (ds: readonly BuocThuatSi[]) =>
+  ds.length ? Math.round((ds.filter((b) => b.trangThai === "xong").length / ds.length) * 100) : 0;
+
+export interface PhanTramLop { lop: string; nop: number; tong: number; pt: number }
+
+/** Bảng % đã nộp theo lớp khi cổng đang mở: lớp chậm nhất lên đầu (cùng % thì theo tên lớp). Lớp không có em nào bị bỏ. */
+export function phanTramTheoLop(lop: readonly { lop: string; da_nop: number; tong: number }[]): PhanTramLop[] {
+  return lop
+    .filter((l) => l.tong > 0)
+    .map((l) => ({ lop: l.lop, nop: l.da_nop, tong: l.tong, pt: Math.round((l.da_nop / l.tong) * 100) }))
+    .sort((a, b) => a.pt - b.pt || a.lop.localeCompare(b.lop));
+}

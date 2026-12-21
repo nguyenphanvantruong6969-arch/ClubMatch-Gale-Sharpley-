@@ -5,6 +5,8 @@ import { useActionState, useEffect, useRef } from "react";
 import { requestOtp, signInWithGoogle, verifyOtp } from "@/app/[locale]/sign-in/actions";
 import type { ActionResult } from "@/lib/auth/result";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import Button from "@/components/ui/Button";
+import Field from "@/components/ui/Field";
 
 function ErrorLine({ result, id }: { result: ActionResult<unknown> | null; id: string }) {
   const t = useTranslations("errors");
@@ -18,6 +20,9 @@ function ErrorLine({ result, id }: { result: ActionResult<unknown> | null; id: s
 
 export default function SignInForm({ next, siteKey, failed }: { next: string; siteKey: string | null; failed: boolean }) {
   const t = useTranslations("auth");
+  const te = useTranslations("errors");
+  const tp = useTranslations("px1");
+  const loi = (r: ActionResult<unknown> | null) => (r && !r.ok ? r.errors.map((e) => te(e.code, e.params)).join(" ") : null);
   const [sent, sendCode, sending] = useActionState(requestOtp, null);
   const [checked, checkCode, checking] = useActionState(verifyOtp, null);
   const [google, startGoogle, googling] = useActionState(signInWithGoogle, null);
@@ -40,9 +45,9 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
 
       <form action={startGoogle} className="auth-block">
         <input type="hidden" name="next" value={next} />
-        <button type="submit" className="btn btn-primary btn-block" disabled={googling}>
+        <Button type="submit" block pending={googling} nhanDangXuLy={tp("pending")}>
           {t("google")}
-        </button>
+        </Button>
         <ErrorLine result={google} id="google-error" />
       </form>
 
@@ -57,55 +62,45 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
           <p className="note" role="status">
             {t("codeSent", { email })}
           </p>
-          <div className="field">
-            <label htmlFor="code">{t("codeLabel")}</label>
-            <input
-              ref={codeRef}
-              id="code"
-              name="code"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9 ]*"
-              maxLength={7}
-              required
-              aria-describedby={checked && !checked.ok ? "code-error" : "code-hint"}
-            />
-            <p className="hint" id="code-hint">
-              {t("codeHint")}
-            </p>
-            <ErrorLine result={checked} id="code-error" />
-          </div>
-          <button type="submit" className="btn btn-primary btn-block" disabled={checking}>
+          <Field
+            ref={codeRef}
+            label={t("codeLabel")}
+            hint={t("codeHint")}
+            error={loi(checked)}
+            id="code"
+            name="code"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9 ]*"
+            maxLength={7}
+            required
+          />
+          <Button type="submit" block pending={checking} nhanDangXuLy={tp("pending")}>
             {t("verify")}
-          </button>
+          </Button>
         </form>
       ) : (
         <form action={sendCode} className="auth-block">
-          <div className="field">
-            <label htmlFor="email">{t("emailLabel")}</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              required
-              aria-describedby={sent && !sent.ok ? "email-error" : "email-hint"}
-            />
-            <p className="hint" id="email-hint">
-              {t("emailHint")}
-            </p>
-            <ErrorLine result={sent} id="email-error" />
-          </div>
+          <Field
+            label={t("emailLabel")}
+            hint={t("emailHint")}
+            error={loi(sent)}
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            required
+          />
           {siteKey ? (
             <TurnstileWidget siteKey={siteKey} resetKey={sent} />
           ) : (
             <p className="note">{t("noCaptcha")}</p>
           )}
-          <button type="submit" className="btn btn-secondary btn-block" disabled={sending}>
+          <Button type="submit" kieu="secondary" block pending={sending} nhanDangXuLy={tp("pending")}>
             {t("sendCode")}
-          </button>
+          </Button>
         </form>
       )}
     </div>

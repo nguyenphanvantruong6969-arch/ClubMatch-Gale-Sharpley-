@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import OMaMoi from "@/components/thanh_vien/OMaMoi";
 import { layPhien } from "@/lib/auth/phien";
 import { privateMetadata } from "@/lib/seo";
 import { chuanHoaMaMoi } from "@/lib/thanh_vien/du_lieu";
@@ -35,13 +36,8 @@ export default async function Page({ params, searchParams }: {
       {loi && <ThongBao loai="err" tieuDe={loi} />}
       <form action={daDangNhap ? thamGiaAction : nhoMaRoiDangNhap} className="consent-form">
         <input type="hidden" name="locale" value={locale} />
-        <div className="field">
-          <label htmlFor="ma">{t("ma")}</label>
-          <input id="ma" name="ma" type="text" required minLength={10} maxLength={14} autoComplete="off" autoCapitalize="characters"
-            spellCheck={false} defaultValue={ma} className="invite-code" />
-          <span className="hint">{t("maHint")}</span>
-        </div>
-        <button type="submit" className="btn btn-primary">{daDangNhap ? t("nut") : t("nutDangNhap")}</button>
+        <OMaMoi nhan={t("ma")} goiY={t("maHint")} nut={daDangNhap ? t("nut") : t("nutDangNhap")} macDinh={ma}
+          chu={{ dem: t.raw("dem") as string, du: t("du"), kyTuLa: t("kyTuLa"), thua: t("thua") }} />
       </form>
     </div>
   );

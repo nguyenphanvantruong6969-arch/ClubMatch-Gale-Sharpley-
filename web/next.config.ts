@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { HSTS } from "./src/lib/bao_mat/csp";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -9,10 +10,14 @@ const BAO_MAT = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  // BM6: chỉ đi qua https trong 2 năm. Content-Security-Policy có nonce nên do proxy đặt theo từng trang (src/proxy.ts).
+  { key: "Strict-Transport-Security", value: HSTS },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // MD3: phông chữ tiếng Việt cho PDF phiếu mã (đọc bằng fs lúc chạy, nên phải kèm vào hàm).
+  outputFileTracingIncludes: { "/api/ma-dang-nhap/phat": ["./src/lib/ma_ca_nhan/phong/*.ttf"] },
   async headers() {
     return [
       { source: "/:path*", headers: BAO_MAT },
