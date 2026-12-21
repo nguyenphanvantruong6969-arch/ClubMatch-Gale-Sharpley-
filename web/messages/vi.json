@@ -24,6 +24,7 @@
   },
   "footer": {
     "label": "Liên kết cuối trang",
+    "cookie": "Cài đặt cookie",
     "project": "Dự án nghiên cứu khoa học học sinh.",
     "links": {
       "/privacy": "Quyền riêng tư",
@@ -348,6 +349,10 @@
       {
         "title": "Công cụ đo lường (PostHog)",
         "body": "Chúng tôi dùng PostHog để biết trang nào tải chậm hoặc bị lỗi. PostHog là bên thứ ba, đóng vai trò bên xử lý dữ liệu cho chúng tôi.\n\nPostHog ghi: lượt xem trang (chỉ phần đường dẫn, đã bỏ mọi tham số sau dấu ? và #), loại trình duyệt, loại thiết bị và lỗi của trang (không kèm nội dung thông báo lỗi).\n\nPostHog không ghi: cookie, bộ nhớ cục bộ, hồ sơ cá nhân, video phiên, chữ trên trang, từng cú nhấp chuột hay nội dung em nhập. Công cụ này chỉ bắt đầu sau khi bạn đồng ý, và bạn có thể rút lại bất cứ lúc nào (Điều 4 khoản 1 điểm b). Im lặng hoặc không trả lời không được tính là đồng ý (Điều 9 khoản 4 điểm d)."
+      },
+      {
+        "title": "Cookie và bộ nhớ trên máy của em",
+        "body": "ClubMatch chỉ dùng cookie của chính mình. Không có cookie quảng cáo, và chúng tôi không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ em đăng nhập, mất khi em đăng xuất hoặc hết phiên.\n\n• cm_tb: nhớ thiết bị em đã dùng, để báo cho em khi có thiết bị lạ vào bằng mã của em. Giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ tạm mã mời hoặc bước đang làm khi vào bằng mã, từ vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm em chọn. Giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của em ở bảng cookie. Giữ 180 ngày, sau đó hỏi lại.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chặn phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn: nếu em đồng ý, chúng tôi đo lượt truy cập bằng PostHog (xem mục «Công cụ đo lường (PostHog)»). Công cụ này không đặt cookie. Mặc định tắt. Em bật, tắt hoặc xem lại bất cứ lúc nào qua nút «Cài đặt cookie» ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu «không theo dõi» (GPC hoặc DNT), chúng tôi coi như em đã từ chối.\n\nEm dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật."
       },
       {
         "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
@@ -2959,5 +2964,24 @@
     },
     "cho": "Bạn đứng thứ {vt} trong danh sách chờ.",
     "ghiChu": "Phần này tóm tắt từ kết quả nhà trường đã công bố riêng cho bạn. Không có thông tin của các bạn khác."
+  },
+  "ck": {
+    "nhan": "Cookie và đo lường",
+    "tieuDe": "Cookie và đo lường",
+    "moTa": "ClubMatch cần vài cookie để đăng nhập và nhớ chế độ sáng / đêm; phần này không cần em đồng ý. Ngoài ra, chúng tôi muốn đo xem trang nào tải chậm hoặc bị lỗi (bằng PostHog). Việc này chỉ bắt đầu khi em đồng ý, và em đổi ý lúc nào cũng được.",
+    "treEm": "Em dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật.",
+    "tuChoi": "Từ chối tất cả",
+    "chapNhan": "Chấp nhận tất cả",
+    "tuyChon": "Chọn từng loại",
+    "luu": "Lưu lựa chọn",
+    "dong": "Đóng",
+    "thietYeu": "Thiết yếu",
+    "thietYeuMoTa": "Để đăng nhập, bảo mật, nhận ra thiết bị và nhớ chế độ sáng / đêm. Luôn bật vì thiếu thì trang không chạy được.",
+    "doLuong": "Đo lường truy cập (PostHog)",
+    "doLuongMoTa": "Ghi lại trang em xem (không kèm phần sau dấu ? và #), loại trình duyệt, loại thiết bị và lỗi của trang. Không dùng cookie, không lập hồ sơ, không ghi lại thao tác hay nội dung em nhập. Mặc định: tắt.",
+    "gpc": "Trình duyệt của em đang gửi tín hiệu «không theo dõi» nên đo lường luôn tắt.",
+    "chinhSach": "Xem <privacy>Chính sách quyền riêng tư</privacy>.",
+    "moLai": "Cài đặt cookie",
+    "daLuu": "Đã lưu lựa chọn của em."
   }
 }

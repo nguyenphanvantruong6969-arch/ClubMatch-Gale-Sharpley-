@@ -1,0 +1,124 @@
+"use client";
+
+// CK1: hộp đồng ý cookie và đo lường. Hiện khi CHƯA có lựa chọn hợp lệ; nút «Cài đặt cookie» ở chân trang mở lại.
+// Từ chối và chấp nhận cùng kiểu, cùng cỡ, cạnh nhau (không đẩy người dùng bấm «đồng ý»); không có ô nào được tick sẵn.
+// Không chặn trang (không phải hộp thoại bắt buộc): người dùng vẫn đọc và dùng trang khi chưa trả lời, và khi đó đo lường tắt.
+import { useTranslations } from "next-intl";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import {
+  SU_KIEN_DONG_Y_DOI, SU_KIEN_MO_CAI_DAT, docDongY, ghiDongY,
+} from "@/lib/dong_y_cookie/dong_y";
+
+type Che = "an" | "tomTat" | "tuyChon";
+
+export default function BangDongYCookie() {
+  const t = useTranslations("ck");
+  const [che, datChe] = useState<Che>("an");
+  const [phanTich, datPhanTich] = useState(false);
+  const [gpc, datGpc] = useState(false);
+  const [daLuu, datDaLuu] = useState(false);
+  const tieuDe = useRef<HTMLHeadingElement>(null);
+  const moTuNut = useRef(false);
+
+  useEffect(() => {
+    // Đọc cookie và tín hiệu trình duyệt sau lần vẽ đầu (máy chủ không biết), nên dùng hẹn giờ 0 để không vẽ lệch khi hydrate.
+    const dau = setTimeout(() => {
+      const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+      datGpc(nav.globalPrivacyControl === true || nav.doNotTrack === "1" || nav.doNotTrack === "yes");
+      const d = docDongY(document.cookie, Date.now());
+      datPhanTich(d?.phanTich ?? false);
+      if (!d) datChe("tomTat");
+    }, 0);
+    const mo = () => {
+      moTuNut.current = true;
+      const hienTai = docDongY(document.cookie, Date.now());
+      datPhanTich(hienTai?.phanTich ?? false);
+      datDaLuu(false);
+      datChe("tuyChon");
+    };
+    window.addEventListener(SU_KIEN_MO_CAI_DAT, mo);
+    return () => {
+      clearTimeout(dau);
+      window.removeEventListener(SU_KIEN_MO_CAI_DAT, mo);
+    };
+  }, []);
+
+  // Mở từ chân trang thì đưa tiêu đề vào tầm đọc của trình đọc màn hình.
+  useEffect(() => {
+    if (che !== "an" && moTuNut.current) tieuDe.current?.focus();
+  }, [che]);
+
+  const luu = useCallback((pt: boolean) => {
+    const d = { phanTich: pt, luc: Date.now() };
+    document.cookie = ghiDongY(d, window.location.protocol === "https:");
+    datPhanTich(pt);
+    window.dispatchEvent(new CustomEvent(SU_KIEN_DONG_Y_DOI));
+    datDaLuu(moTuNut.current);
+    datChe("an");
+    moTuNut.current = false;
+  }, []);
+
+  if (che === "an" && !daLuu) return null;
+  if (che === "an") {
+    return (
+      <p className="cookie-bar cookie-ok" role="status">
+        {t("daLuu")}
+      </p>
+    );
+  }
+  return (
+    <section className="cookie-bar" aria-labelledby="ck-tieu-de">
+      <div className="wrap cookie-in">
+        <h2 id="ck-tieu-de" ref={tieuDe} tabIndex={-1}>
+          {t("tieuDe")}
+        </h2>
+        <p>{t("moTa")}</p>
+        <p className="muted small">{t("treEm")}</p>
+        {che === "tuyChon" && (
+          <div className="cookie-loai">
+            <label className="cookie-hang">
+              <input type="checkbox" checked disabled />
+              <span>
+                <strong>{t("thietYeu")}</strong>
+                <span className="muted small">{t("thietYeuMoTa")}</span>
+              </span>
+            </label>
+            <label className="cookie-hang">
+              <input
+                type="checkbox"
+                checked={phanTich && !gpc}
+                disabled={gpc}
+                onChange={(e) => datPhanTich(e.target.checked)}
+              />
+              <span>
+                <strong>{t("doLuong")}</strong>
+                <span className="muted small">{gpc ? t("gpc") : t("doLuongMoTa")}</span>
+              </span>
+            </label>
+          </div>
+        )}
+        <p className="muted small">
+          {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
+        </p>
+        <div className="cookie-nut">
+          <button type="button" className="btn btn-line" onClick={() => luu(false)}>
+            {t("tuChoi")}
+          </button>
+          <button type="button" className="btn btn-line" onClick={() => luu(!gpc)}>
+            {t("chapNhan")}
+          </button>
+          {che === "tomTat" ? (
+            <button type="button" className="btn btn-secondary" onClick={() => datChe("tuyChon")}>
+              {t("tuyChon")}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-secondary" onClick={() => luu(phanTich && !gpc)}>
+              {t("luu")}
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

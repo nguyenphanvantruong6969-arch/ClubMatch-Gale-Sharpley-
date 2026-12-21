@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { FOOTER_PAGES } from "@/i18n/routes";
+import NutCaiDatCookie from "./NutCaiDatCookie";
 
 export default function SiteFooter() {
   const t = useTranslations();
@@ -18,6 +19,9 @@ export default function SiteFooter() {
                 <Link href={href}>{t(`footer.links.${href}`)}</Link>
               </li>
             ))}
+            <li>
+              <NutCaiDatCookie />
+            </li>
           </ul>
         </nav>
       </div>
