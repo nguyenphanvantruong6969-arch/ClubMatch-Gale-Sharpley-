@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-21 — NF3 (web): thông báo đẩy (Web Push) cho mọi thông báo trong ứng dụng
+
+- Gộp nhánh BS5 (#104, service worker + trang offline) vào đây vì tin đẩy cần service worker; gộp #104 trước PR này.
+- Migration mới `web/neon/migrations/20261221120000_nf3_day_push.sql`: bảng `push_subscription` (endpoint https, khoá p256dh / auth; chỉ chủ đọc; không ai ghi thẳng; trigger chỉ đọc A6; tối đa 10 máy mỗi người), cột `notification.pushed_at`. Hàm `luu_push` (chỉ endpoint của dịch vụ đẩy của trình duyệt: FCM, Mozilla, WNS, Apple; máy đã gắn người khác chỉ chuyển sang người đang đăng nhập khi cùng khoá của trình duyệt), `xoa_push`, `lay_push_can_gui` (chỉ service_role: khoá `skip locked` và đánh dấu thông báo mới trong 24 giờ của người có máy), `xoa_push_hong` (chỉ service_role).
+- Web: gói `web-push` 3.6.7 (+ `@types/web-push`); `web/src/lib/thong_bao/push.ts` (nội dung = câu của chuông, gửi theo nhóm 20, 404 / 410 thì xoá máy); route cron `/api/cron/thong-bao` đẩy SAU phần thư, trong khối lỗi riêng (lỗi đẩy không làm hỏng thư), mỗi tin chờ tối đa 5 giây, tối đa 1000 thông báo mỗi lần (GitHub Actions gọi mỗi giờ), 403 / 404 / 410 thì xoá máy, thiếu khoá VAPID thì báo tên biến; `public/sw.js` thêm sự kiện `push` và `notificationclick`, `sw-quy-tac.js` thêm `docTinDay` (chỉ mở đường dẫn cùng trang, kiểm bằng URL, chặn tab / xuống dòng / gạch chéo ngược); bấm tin thì đưa tab đang ở đúng trang lên hoặc mở tab mới (không tải lại tab đang làm dở); trang Thông báo có mục bật / tắt trên máy này (`BatThongBaoDay`: iPhone cần thêm vào Màn hình chính; mở trang thì gắn lại máy cho người đang đăng nhập; đổi khoá VAPID thì đăng ký lại; lưu hỏng thì huỷ đăng ký); `SignOutForm` gỡ máy khỏi tài khoản trước khi đăng xuất (máy dùng chung, tối đa 3 giây); `VAPID_PRIVATE_KEY` vào danh sách canh của `check-bundle-secrets.mjs`; `.env.example`.
+- Tests: `tests/test_nf3_day_push.py` (8: bật / tắt máy của mình; dữ liệu sai, chưa đăng nhập, chỉ đọc; máy chuyển người, không thấy máy người khác; biết endpoint không chiếm được máy người khác; endpoint ngoài dịch vụ đẩy bị từ chối; tối đa 10 máy; lấy tin chỉ service_role, đánh dấu một lần, bỏ thông báo cũ và người chưa bật; xoá máy hỏng; không ghi thẳng), thêm vào job `rls`. `web/tests/day_push.test.ts` (6). `tests/test_bm2_quet_definer.py`: `_gia_tri` sinh endpoint / p256dh / auth đúng dạng để bộ quét đi tới phần ghi của `luu_push` (mở rộng phạm vi quét, không nới điều kiện nào).
+
 ## 2026-12-20 — LT3 (web): bản xuất nghiên cứu đã khử định danh
 
 - Migration mới `web/neon/migrations/20261220150000_lt3_xuat_nghien_cuu.sql`: `public.xuat_nghien_cuu(term)` (admin trường của học kỳ hoặc PA; ghi `audit_log`). Mỗi học sinh = 16 ký tự đầu của sha256(muối ‖ id thành viên), muối sinh mới mỗi lần xuất và không lưu (không đọc ngược, không nối được hai lần xuất). Bỏ tên, mã HS, lớp, email, id thật, số bốc thăm (học sinh thấy số của mình, và số nối được hai lần xuất) và mọi chữ tự do (nhận xét khảo sát, nội dung / trả lời khiếu nại, lý do xếp); dòng xếp theo mã băm (không lộ thứ tự nộp); chỉ học sinh còn hoạt động. Gộp nhóm < 5: CLB dưới 5 học sinh chọn thành `nhom_nho` và bỏ tên buổi; tầng ưu tiên dưới 5 học sinh thành `nhom_nho`; khảo sát theo CLB, phản hồi cả học kỳ, khiếu nại theo loại chỉ trả khi nhóm từ 5 người (loại nhỏ gộp vào `khac`, vẫn nhỏ thì bỏ).
@@ -226,6 +233,13 @@
   - `public.w4_cham_xong`: trả true cho id không tồn tại hoặc của trường khác (cho biết đã chấm xong).
   - `public.w4_danh_tinh_mo`: trả true cho thử thách QUIZ của trường khác.
 - `.github/workflows/web.yml`: thêm file test vào job `rls`. Toàn bộ ma trận RLS chạy lại ở máy (Postgres 16): 1 651 test xanh.
+## 2026-12-15 — BS5 (web): dùng khi mất mạng (service worker, trang offline VI/EN)
+
+- `web/public/sw.js` + `web/public/sw-quy-tac.js` (mới, không thêm thư viện): tải trước `/offline.html` và biểu tượng; cache-first chỉ cho `/_next/static/*` và biểu tượng; mở trang thì mạng trước, đứt mạng mới trả trang offline. KHÔNG lưu HTML đã đăng nhập hay phản hồi API (máy trường dùng chung); phản hồi `no-store`/`private` không bao giờ được lưu. Cache có phiên bản (`clubmatch-*-v1`), kích hoạt xoá cache cũ.
+- `web/public/offline.html` (VI + EN: cái gì dùng được khi mất mạng, nút thử lại); `web/src/components/DangKyOffline.tsx` (chỉ đăng ký ở production) gắn vào `web/src/app/[locale]/layout.tsx`; `web/next.config.ts` header `no-cache` cho `sw.js`; cập nhật chú thích `web/src/app/manifest.ts`.
+- `web/scripts/kiem_offline.mjs`: kiểm bằng Chromium thật (tải lại khi mất mạng hiện trang offline, cache không chứa trang động). Không chạy trong CI.
+- Tests: `web/tests/mat_mang.test.ts` (23: định tuyến, 5xx, giới hạn cache, riêng tư, cache có phiên bản, mô phỏng sw.js bằng vm, tệp tĩnh).
+- Truong đã duyệt (2026-12-15) thay 2 test bảo vệ «không có chế độ ngoại tuyến» (`web/tests/ung_dung_cai_dat.test.ts`) bằng bản siết: chỉ sw.js + sw-quy-tac.js, chỉ DangKyOffline.tsx đăng ký.
 
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 

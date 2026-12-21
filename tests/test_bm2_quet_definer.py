@@ -217,6 +217,13 @@ def _gia_tri(kieu, ten, b):
             return ["'chua_co_cho'", "'doi_clb'"]
         if "slug" in t:
             return ["'o2'", "'tr%s'" % DAU.lower()]
+        # NF3: máy nhận thông báo đẩy (đúng dạng để đi qua kiểm dữ liệu vào và tới phần ghi).
+        if "endpoint" in t:
+            return ["'https://fcm.googleapis.com/fcm/send/%s-1234567890'" % NHAP]
+        if "p256dh" in t:
+            return ["'B%s'" % ("a" * 86)]
+        if re.search(r"(^|_)auth$", t):
+            return ["'%s'" % ("c" * 22)]
         if re.search(r"_to$|phase", t):
             return ["'PUBLISHED'", "'OPEN'"]
         if "trang_thai" in t:

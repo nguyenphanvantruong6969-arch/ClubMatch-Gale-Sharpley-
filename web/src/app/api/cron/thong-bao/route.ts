@@ -1,4 +1,6 @@
+import webpush from "web-push";
 import { sqlDichVu } from "@/lib/db/admin";
+import { cauHinhPush, guiHangLoat as guiPush, type PushCanGui } from "@/lib/thong_bao/push";
 import { donNeuBat } from "@/lib/luu_giu/don";
 import { xoaTepCho } from "@/lib/luu_giu/xoa_tep";
 import { xoaBlobMedia } from "@/lib/media/kho";
@@ -10,10 +12,30 @@ export const maxDuration = 60;
 const tra = (status: number, body: object) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 /**
- * B2 + C6: chạy theo lịch (cron của Vercel mỗi ngày + GitHub Actions mỗi giờ). Tạo nhắc hạn cho mọi học sinh chưa nộp, rồi gửi thư
+ * B2 + C6 + NF3: chạy theo lịch (cron của Vercel mỗi ngày + GitHub Actions mỗi giờ). Tạo nhắc hạn cho mọi học sinh chưa nộp, rồi gửi thư
  * nhắc trong hạn mức ngày (`email_quota`). Chỉ người có `CRON_SECRET` gọi được. Thiếu khoá Brevo thì vẫn tạo nhắc trong
  * ứng dụng và báo tên biến còn thiếu.
  */
+type Sql = ReturnType<typeof sqlDichVu>;
+
+/**
+ * NF3: đẩy các thông báo mới (24 giờ) tới máy đã bật, SAU phần thư và trong khối lỗi riêng: lỗi đẩy không làm hỏng thư.
+ * Mỗi tin chờ tối đa 5 giây. Thiếu khoá VAPID thì bỏ qua và báo tên biến còn thiếu.
+ */
+async function dayThongBao(sql: Sql): Promise<{ da_day: number; may_hong: number } | { thieu: string[] } | { loi: true }> {
+  const pcfg = cauHinhPush(process.env);
+  if (!pcfg.ok) return { thieu: pcfg.thieu };
+  try {
+    webpush.setVapidDetails(pcfg.cfg.lienHe, pcfg.cfg.congKhai, pcfg.cfg.rieng);
+    const [{ lay_push_can_gui: ds }] = await sql<{ lay_push_can_gui: PushCanGui[] }>("select public.lay_push_can_gui($1)", [1000]);
+    const kq = await guiPush((dich, duLieu) => webpush.sendNotification(dich, duLieu, { TTL: 24 * 3600, urgency: "normal", timeout: 5000 }), ds ?? []);
+    if (kq.hong.length) await sql("select public.xoa_push_hong($1::text[])", [kq.hong]);
+    return { da_day: kq.daGui, may_hong: kq.hong.length };
+  } catch {
+    return { loi: true };
+  }
+}
+
 export async function GET(req: Request) {
   if (!process.env.CRON_SECRET) return tra(503, { ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: { thieu: "CRON_SECRET" } }] });
   if (!dungBiMat(req.headers.get("authorization"), process.env.CRON_SECRET)) {
@@ -36,11 +58,11 @@ export async function GET(req: Request) {
     // LT2: tệp Blob của học sinh đã bị xoá hẳn (cũng chỉ khi DON_DU_LIEU=1).
     const tep = await xoaTepCho(sql as never, xoaBlobMedia(), process.env);
     const cfg = cauHinhThu(process.env);
-    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, ...don, ...tep } });
+    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
     const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
     if (hong.length) await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
-    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, ...don, ...tep } });
+    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, day: await dayThongBao(sql), ...don, ...tep } });
   } catch {
     return tra(500, { ok: false, data: null, errors: [{ code: "loi_chung", params: {} }] });
   }
