@@ -520,6 +520,8 @@
   .field input:user-invalid { border-color: var(--danger); }
   .field input[autocomplete="one-time-code"] { letter-spacing: 0.3em; font-variant-numeric: tabular-nums lining-nums; }
   .hint { color: var(--text-3); font-size: var(--fs-label); }
+  .hint-loi { color: var(--danger); }
+  .field input[aria-invalid="true"] { border-color: var(--danger); }
   .field-error { color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
   .field-error::before { content: "! "; font-weight: 700; }
 }
