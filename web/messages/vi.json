@@ -952,6 +952,8 @@
       "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
       "thu_lai": "Có người khác vừa phát mã cùng lúc. Hãy tải lại trang rồi thử lại.",
       "khong_co_ai_can_ma": "Mọi người trong danh sách đều đã có mã. Muốn in lại thì dùng Cấp lại.",
+      "gan_chua_san_sang": "Chưa gắn được Google trên máy chủ này. Em vẫn vào bằng mã như thường.",
+      "gan_that_bai": "Chưa gắn được Google lúc này. Em vẫn vào bằng mã như thường, thử lại sau nhé.",
       "ly_do_ngan": "Lý do cần từ {min} đến {max} ký tự.",
       "clb_khac_buoi": "Câu lạc bộ này không thuộc buổi đã chọn.",
       "don_khong_khop": "Đơn báo sai này không phải của em này.",
@@ -2685,6 +2687,12 @@
     "dangVao": "Đang vào…",
     "matPhieu": "Mất phiếu hoặc mã không vào được thì báo thầy cô quản trị để cấp mã mới.",
     "dangNhapEmail": "Đăng nhập bằng email hoặc Google"
+  },
+  "ganTaiKhoan": {
+    "tieuDe": "Lần sau khỏi gõ mã?",
+    "moTa": "Em có thể gắn tài khoản Google vào đây để lần sau bấm Đăng nhập bằng Google. Không bắt buộc; mã trên phiếu vẫn dùng được.",
+    "ganGoogle": "Gắn Google",
+    "deSau": "Để sau"
   },
   "px1": {
     "pending": "Đang xử lý…",

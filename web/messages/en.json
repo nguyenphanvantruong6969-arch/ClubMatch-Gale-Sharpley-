@@ -952,6 +952,8 @@
       "thu_lai_sau": "The system is busy. Try again in a few seconds.",
       "thu_lai": "Someone else issued codes at the same moment. Reload the page and try again.",
       "khong_co_ai_can_ma": "Everyone on the list already has a code. To print again, use Reissue.",
+      "gan_chua_san_sang": "Linking Google is not available on this server yet. You can keep signing in with your code.",
+      "gan_that_bai": "Could not link Google right now. You can keep signing in with your code and try again later.",
       "ly_do_ngan": "The reason needs {min} to {max} characters.",
       "clb_khac_buoi": "This club is not in the chosen session.",
       "don_khong_khop": "This report belongs to another student.",
@@ -2685,6 +2687,12 @@
     "dangVao": "Signing in…",
     "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
     "dangNhapEmail": "Sign in with email or Google"
+  },
+  "ganTaiKhoan": {
+    "tieuDe": "Skip the code next time?",
+    "moTa": "You can link a Google account here and sign in with Google next time. This is optional; the code on your slip keeps working.",
+    "ganGoogle": "Link Google",
+    "deSau": "Not now"
   },
   "px1": {
     "pending": "Working…",
