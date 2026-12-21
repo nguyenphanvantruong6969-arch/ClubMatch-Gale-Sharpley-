@@ -15,6 +15,7 @@ const nguon = {
 } as unknown as NguonXuat;
 const dv = {
   chi_tieu: [{ club_id: "B", con_lai: 2 }, { club_id: "C", con_lai: 0 }],
+  du_dieu_kien: [{ membership_id: "m2", day_id: "d" }],
   nguyen_vong: [{ membership_id: "m2", day_id: "d", club_id: "B", rank: 1 }],
 };
 
@@ -34,6 +35,19 @@ describe("BS2 dungNguonVong2", () => {
   });
   it("kết quả vòng 1 không có chỗ nào trong đầu vào (không có trường nào mang chỗ đã xếp)", () => {
     expect(Object.keys(v2).sort()).toEqual(Object.keys(nguon).sort());
+  });
+  it("SUA-BS2: danh sách cũ của em không còn đủ điều kiện (đã nhận lời mời C6) không vào động cơ, kể cả huy chương", () => {
+    const cu = dungNguonVong2(nguon, {
+      ...dv,
+      nguyen_vong: [{ membership_id: "m1", day_id: "d", club_id: "B", rank: 1 }, ...dv.nguyen_vong,
+                    { membership_id: "m2", day_id: "d2", club_id: "B", rank: 1 }],
+    });
+    expect(cu.nguyenVong).toEqual([{ registration_id: "v2:m2", day_id: "d", club_id: "B", rank: 1 }]);
+    expect(cu.huyChuong.map((h) => h.registration_id)).toEqual(["v2:m2"]);
+    expect(cu.hocSinh).toBe(nguon.hocSinh);          // em vẫn ở trong tập học sinh: cùng bộ số bốc thăm
+  });
+  it("SUA-BS2: không ai đủ điều kiện thì không có nguyện vọng nào", () => {
+    expect(dungNguonVong2(nguon, { ...dv, du_dieu_kien: [] }).nguyenVong).toEqual([]);
   });
 });
 

@@ -4,6 +4,7 @@ import ThongBao from "@/components/hoc_ky/ThongBao";
 import DanhSachCho from "@/components/ket_qua/DanhSachCho";
 import DiemDanhCuaEm from "@/components/ket_qua/DiemDanhCuaEm";
 import KhieuNai from "@/components/ket_qua/KhieuNai";
+import ViSaoClb from "@/components/ket_qua/ViSaoClb";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -20,6 +21,7 @@ import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
 import { docKetQuaVong2CuaToi, docVong2CuaToi } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
+import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 
 export const dynamic = "force-dynamic";
 
@@ -73,17 +75,20 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const [traLoi, kn, cho, dd, v2, kq2] = await Promise.all([
+  const [traLoi, kn, cho, dd, v2, kq2, vdc] = await Promise.all([
     moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
     docKhieuNaiCuaToi(p.rest, d.hocKy.id),
     docChoCuaToi(p.rest, d.hocKy.id),
     docDiemDanhCuaToi(p.rest, d.hocKy.id),
     docVong2CuaToi(p.rest, d.hocKy.id),
     docKetQuaVong2CuaToi(p.rest, d.hocKy.id),
+    docVong2CuaToi(p.rest, d.hocKy.id, "doi_clb"),
   ]);
   const ketQua2 = kq2.ok ? kq2.data ?? [] : [];
   const b2 = await getTranslations({ locale, namespace: "bs2" });
   const coVong2 = v2.ok && !!v2.data && v2.data.dang_mo && v2.data.ngay.length > 0;
+  // T1-5: "Cơ hội thứ hai" đang mở và em thuộc diện (đang có chỗ, chưa đổi trong học kỳ).
+  const coDoiClb = vdc.ok && !!vdc.data && vdc.data.dang_mo && vdc.data.ngay.length > 0;
   const doi = cho.ok && cho.data ? cho.data.doi : [];
   const hienTai = choHienTai(d.dong, doi);
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
@@ -100,6 +105,12 @@ export default async function Page({ params, searchParams }: {
         <div>
           <ThongBao loai="info" tieuDe={b2("tieuDe")} />
           <p><a className="btn btn-primary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("nop")}</a></p>
+        </div>
+      )}
+      {coDoiClb && (
+        <div>
+          <ThongBao loai="info" tieuDe={b2("doiClb.dangMo")} />
+          <p><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a></p>
         </div>
       )}
       {d.ngay.map((n) => {
@@ -123,6 +134,7 @@ export default async function Page({ params, searchParams }: {
               )}
               <p>{chinh ? cauLyDo(tt, chinh, ten(chinh.club_id)) : x.club_id ? "" : t("chuaCoChoGiaiThich")}</p>
             </div>
+            <ViSaoClb dong={x} tenClb={ten} />
             {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
               <div key={k.day_id} className="notice-item">
                 <p className="notice-text">
@@ -162,6 +174,7 @@ export default async function Page({ params, searchParams }: {
         <h2 id="boc-tham">{t("bocTham.tieuDe")}</h2>
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
+        <p><a href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</a></p>
       </section>
       <section className="section" aria-labelledby="lich">
         <h2 id="lich">{t("lich.tieuDe")}</h2>
