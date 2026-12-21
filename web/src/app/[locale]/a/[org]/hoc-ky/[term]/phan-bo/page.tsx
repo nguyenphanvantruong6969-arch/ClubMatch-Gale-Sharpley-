@@ -31,6 +31,7 @@ export default async function Page({ params, searchParams }: {
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const b2 = await getTranslations({ locale, namespace: "bs2" });
+  const tc = await getTranslations({ locale, namespace: "thongBaoClb" });
   const coMa = (k: string) => t.has(k as never);
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
@@ -210,6 +211,13 @@ export default async function Page({ params, searchParams }: {
           <h2 id="doi-tay">{t("doiTay.tieuDe")}</h2>
           <p className="muted">{t("doiTay.lienKetMoTa")}</p>
           <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho`)}>{t("doiTay.moTrang")}</a></p>
+        </section>
+      )}
+      {daCongBo && (
+        <section className="section" aria-labelledby="tb-clb">
+          <h2 id="tb-clb">{tc("tieuDe")}</h2>
+          <p className="muted">{tc("lienKetMoTa")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb`)}>{tc("moTrang")}</a></p>
         </section>
       )}
       {daCongBo && (

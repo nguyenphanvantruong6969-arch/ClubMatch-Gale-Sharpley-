@@ -40,6 +40,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         : !r.ok || !r.data ? <p>{t("khongCoClb")}</p>
           : <DsClbDiemDanh locale={locale} clb={r.data.clb} href={(id) => hrefCong(locale, `/t/${org}/diem-danh/${id}`)} />}
       {hk && r?.ok && (
+        <section className="section" aria-labelledby="thong-bao-clb">
+          <h2 id="thong-bao-clb">{t("thongBaoClb.tieuDe")}</h2>
+          <p className="muted">{t("thongBaoClb.moTa")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thong-bao-clb`)}>{t("thongBaoClb.nut")}</a></p>
+        </section>
+      )}
+      {hk && r?.ok && (
         <section className="section" aria-labelledby="lich">
           <h2 id="lich">{t("lich.tieuDe")}</h2>
           <p className="muted">{t("lich.moTa")}</p>
