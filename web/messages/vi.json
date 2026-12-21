@@ -2526,6 +2526,10 @@
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
   },
+  "px1": {
+    "pending": "Đang xử lý…",
+    "close": "Đóng"
+  },
   "thongBaoClb": {
     "tieuDe": "Thông báo của câu lạc bộ",
     "lede": "Gửi một thông báo ngắn cho mọi em đang ở câu lạc bộ bạn phụ trách. Các em đọc được, không trả lời được.",

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./motion.css";
+@import "./ui.css";
 
 /* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
 @theme inline {

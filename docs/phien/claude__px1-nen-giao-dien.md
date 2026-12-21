@@ -6,29 +6,34 @@
 Session A of the PX polish plan: PX0 (write the PR scan file) → PX1 primitives + perf → PX2 dark mode → PX7 command palette. Later items in this session are stacked branches created from this one.
 
 ## Plan (written by Opus; ticked by Sonnet)
-- [ ] PX0: docs/ke_hoach/ux/PX_QUET_PR.md (sections per PR #104–#120; sessions B/C/D append)
-- [ ] PX1: Lighthouse baseline of /vi (mobile) recorded
-- [ ] PX1: web/src/components/ui/* primitives + vitest
-- [ ] PX1: loading.tsx skeletons, view transitions, PostHog lazy init, 3 screens migrated; PR + subscribe
+- [x] PX0: docs/ke_hoach/ux/PX_QUET_PR.md (sections per PR #104–#120; sessions B/C/D append)
+- [x] PX1: Lighthouse baseline of /vi (mobile) recorded
+- [x] PX1: web/src/components/ui/* primitives + vitest
+- [x] PX1: loading.tsx skeletons, view transitions, PostHog lazy init, 3 screens migrated; PR + subscribe
 - [ ] PX2 (branch claude/px2-che-do-toi from PX1): night tokens, cookie toggle, contrast test; PR + subscribe
 - [ ] PX7 (branch claude/px7-bang-lenh from PX2): Ctrl/⌘K palette; PR + subscribe
 
 ## Current state (overwrite each handoff)
-- Done so far: branch created from origin/main @ 27cce3e with the plan docs.
-- In progress: —
-- Tests: —
-- Open problems: —
+- Done so far: PX0, PX1 (primitives, view transition CSS, PostHog idle + GPC/DNT, 3 screens migrated). PX1 PR opened (see session log).
+- In progress: PX2 on branch claude/px2-che-do-toi (stack on PX1).
+- Tests: web vitest 75 files / 772 pass; typecheck, lint, next build clean; kiem_nhanh 7/7.
+- Open problems: landing LCP > 2.0 s (3.3 s before, 2.6 s after, simulated) is pre-existing; JS +124 B.
 
 ## Decisions and gotchas (keep short)
 - Colours fixed (DESIGN.md). No pushes to PR branches #104–#120. Do not merge; leave PRs ready.
+- Next 16.5 has no stable app-router View Transitions config: used CSS `@view-transition` (full loads only).
+- Turbopack rejects a symlinked node_modules; use `npm ci` in a worktree. `git fetch origin main:refs/remotes/origin/main` before kiem_nhanh.
+- Toast provider lives in a/s/t portal layouts only (root layout would add landing JS).
 
 ## Next steps (ordered)
 1. First unticked box above.
 
 ## Files touched
 - docs/phien/PX_GIAO_THUC.md: plan
+- docs/ke_hoach/ux/PX_QUET_PR.md, web/src/components/ui/*, web/src/app/ui.css, web/tests/px1_ui.test.ts, PhanTich.tsx, cau_hinh.ts, SignInForm, DangKyForm, notifications page, a/s/t layouts, messages px1
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-20 | Opus (planner) | protocol, registry, branches | |
+| 2026-12-20 | Sonnet | PX0 + PX1 coded, checks green | PR opened next |

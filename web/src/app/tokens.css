@@ -45,6 +45,7 @@
   --danger:           var(--c-rust);       /* Red Means Wrong: errors only */
   --danger-wash:      var(--c-rust-wash);
   --focus:            var(--c-indigo);
+  --scrim:            oklch(0.235 0.014 55 / 0.45);
 
   /* Type */
   --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;

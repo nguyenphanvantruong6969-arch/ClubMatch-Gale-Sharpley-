@@ -2526,6 +2526,10 @@
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
     }
   },
+  "px1": {
+    "pending": "Working…",
+    "close": "Close"
+  },
   "thongBaoClb": {
     "tieuDe": "Club notices",
     "lede": "Send a short notice to every student in a club you lead. Students can read it but not reply.",

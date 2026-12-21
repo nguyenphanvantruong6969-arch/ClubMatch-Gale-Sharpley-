@@ -855,8 +855,8 @@ Giao thức: `docs/phien/BS_GIAO_THUC.md`. Năm phiên Sonnet chạy song song, 
 
 ## PX1–PX8 (web + kiosk) — trau chuốt trải nghiệm (thêm 20/12/2026; Truong: «make it 10x more professional», chọn cả 4 ý tưởng)
 Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1→PX2→PX7; B: PX4→PX3; C: PX5→PX6; D: PX8). Giữ nguyên bảng màu DESIGN.md.
-- **PX0** — Quét giao diện của PR #104–#120, ghi điểm cần dùng thành phần mới · S · chưa làm.
-- **PX1** — Bộ thành phần giao diện dùng chung, khung chờ, chuyển trang mượt, tải nhanh hơn · M · chưa làm.
+- **PX0** — Quét giao diện của PR #104–#120, ghi điểm cần dùng thành phần mới · S · xong (20/12/2026).
+- **PX1** — Bộ thành phần giao diện dùng chung, khung chờ, chuyển trang mượt, tải nhanh hơn · M · xong; chờ CI (20/12/2026).
 - **PX2** — Chế độ tối (cùng sắc độ, đủ tương phản) · M · chưa làm.
 - **PX3** — Rà lời văn VI/EN, bỏ câu gượng, thống nhất thuật ngữ · M · chưa làm.
 - **PX4** — Điều khoản + Chính sách riêng tư từ mẫu có giấy phép (Basecamp CC BY 4.0) + luật dữ liệu cá nhân Việt Nam · M · chưa làm (cần luật sư rà trước khi dùng thật).
