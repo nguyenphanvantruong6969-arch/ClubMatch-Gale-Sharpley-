@@ -14,8 +14,12 @@ export interface DauVaoVong2 {
   so_boc_tham: { membership_id: string; lottery_no: number | null }[];
 }
 
-/** Nguồn xuất của vòng 2 (hàm thuần): cùng học sinh, CLB còn chỗ với sức chứa = chỗ còn lại, nguyện vọng = danh sách vòng 2. */
-export function dungNguonVong2(n: NguonXuat, dv: Pick<DauVaoVong2, "chi_tieu" | "nguyen_vong">): NguonXuat {
+/**
+ * Nguồn xuất của vòng 2 (hàm thuần): cùng học sinh, CLB còn chỗ với sức chứa = chỗ còn lại, nguyện vọng = danh sách vòng 2
+ * của (em, buổi) CÒN đủ điều kiện. Danh sách cũ của em đã có chỗ (vd. nộp rồi nhận lời mời C6) bị bỏ: nếu để lại, động cơ xếp em
+ * vào chỗ trống rồi `chonDongGhi` bỏ dòng của em, chỗ bị phí và em xếp sau không có chỗ (SUA-BS2 V1; SQL `vong2_dau_vao` cũng lọc).
+ */
+export function dungNguonVong2(n: NguonXuat, dv: Pick<DauVaoVong2, "chi_tieu" | "nguyen_vong" | "du_dieu_kien">): NguonXuat {
   const conLai = new Map(dv.chi_tieu.map((c) => [c.club_id, c.con_lai]));
   const clb = n.clb
     .filter((c) => c.type === "FREE" || (conLai.get(c.id) ?? 0) > 0)
@@ -24,7 +28,8 @@ export function dungNguonVong2(n: NguonXuat, dv: Pick<DauVaoVong2, "chi_tieu" | 
   const phieuCu = new Map(n.phieu.map((p) => [p.membership_id, p.id]));
   const huy = new Map(n.huyChuong.map((m) => [`${m.registration_id}:${m.club_id}`, m]));
   const idMoi = (ms: string) => `v2:${ms}`;
-  const nv = dv.nguyen_vong.filter((v) => giu.has(v.club_id));
+  const duDk = new Set(dv.du_dieu_kien.map((e) => `${e.membership_id}:${e.day_id}`));
+  const nv = dv.nguyen_vong.filter((v) => giu.has(v.club_id) && duDk.has(`${v.membership_id}:${v.day_id}`));
   return {
     ...n,
     clb,
