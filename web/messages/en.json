@@ -107,6 +107,10 @@
     "/register-school": {
       "title": "Register a school",
       "description": "Register your school to use ClubMatch for club placement."
+    },
+    "/self-check/[term]": {
+      "title": "Check the lottery yourself",
+      "description": "Check the lottery seed commitment and rerun the club allocation for a term."
     }
   },
   "notFound": {
@@ -965,7 +969,7 @@
       "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
       "daCongBo": "Results are published. The chosen allocation can no longer change.",
       "hatGiong": "Lottery seed for this term: {seed}. The server created it once and locked it, so re-running on the same data always gives the same result.",
-      "hatGiongChua": "The server will create and lock the lottery seed on the first run.",
+      "hatGiongChua": "The server created and locked the lottery seed when sign-up opened; it appears here once sign-up closes (nobody can see it while sign-up is open, admins included).",
       "xepNut": "Run a trial allocation",
       "xepGhiChu": "Takes a few seconds to a minute. Trial runs are not shown to students.",
       "lanXep": "Allocation runs",
@@ -990,7 +994,8 @@
       "khongGioiHan": "No limit",
       "phanTram": "{n} ({pt} percent)",
       "soDong": "{n} student-day placements",
-      "moDanhSach": "Club and class lists (print, PDF, Excel)"
+      "moDanhSach": "Club and class lists (print, PDF, Excel)",
+      "tuKiem": "Public self-check page (share with students and parents)"
     },
     "khieuNai": {
       "tieuDe": "Data error reports",
@@ -1309,7 +1314,9 @@
     "quayLai": "Back",
     "tiep": "Continue",
     "nop": "Submit form",
-    "nopLai": "Submit again"
+    "nopLai": "Submit again",
+    "camKetBocTham": "This term's lottery was locked and its commitment published before you choose, so nobody can change it after seeing the choices.",
+    "camKetXem": "See the commitment"
   },
   "thuThach": {
     "ds": {
@@ -1854,7 +1861,8 @@
       "tieuDe": "Your lottery number",
       "so": "Lottery number: {so}",
       "khong": "Your lottery number was not needed this term.",
-      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it."
+      "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone. A number only matters when you are tied with other students on everything else; nobody can pick or change it.",
+      "tuKiem": "Check that the lottery was not changed"
     },
     "dai": {
       "coKetQua": "Club results have been published.",
@@ -2236,7 +2244,20 @@
       "truoc": "Previous page",
       "sau": "Next page",
       "so": "Page {so}"
-    }
+    },
+    "chuoiTieuDe": "Hash chain of the log",
+    "chuoiHopLe": "The chain is intact: {n} rows are chained and none was edited or removed along the way.",
+    "chuoiDut": "The chain breaks at row number {so}: {lyDo}. Please tell the platform admin.",
+    "chuoiCu": "{n} rows written before the hash chain was switched on are not part of it.",
+    "chuoiDau": "Hash at the head of the chain (note it down to compare next time):",
+    "chuoiLyDo": {
+      "thieu_dong": "a row is missing",
+      "sai_bam_truoc": "the row before was replaced",
+      "sai_noi_dung": "the content was edited"
+    },
+    "chuoiLoi": "The hash chain could not be checked right now.",
+    "kiemChuoi": "Check the hash chain",
+    "kiemChuoiMoTa": "Recompute the hash of every log row of the school to make sure none was edited or removed."
   },
   "bs2": {
     "tieuDe": "Round 2: pick clubs with free seats",
@@ -2441,6 +2462,55 @@
       "theoClb": "By club",
       "clbAn": "{n} club(s) hidden because they have too few answers.",
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
+    }
+  },
+  "tuKiem": {
+    "tieuDe": "Check the lottery yourself",
+    "lede": "Anyone can use this page to check that the school did not change the lottery after seeing the choices, and that the published result is exactly what the algorithm produced.",
+    "giaiDoanNay": "Current stage of this term: {gd}.",
+    "khongTimThay": {
+      "title": "Term not found",
+      "body": "This link does not point to a term. Ask the school for the right link."
+    },
+    "camKet": {
+      "tieuDe": "1. Commitment when sign-up opened",
+      "moTa": "When sign-up opened ({luc}), the server chose the lottery seed and published the commitment below. Nobody can change the seed after that without breaking this code.",
+      "congThuc": "The commitment is the SHA-256 of: the seed (digits), then the term ID, then the salt. The salt keeps the seed secret until results are published.",
+      "khongCo": "Sign-up for this term opened before commitments existed, so there is no commitment. You can still rerun the algorithm after results are published."
+    },
+    "hatGiong": {
+      "tieuDe": "2. The seed, after publication",
+      "so": "Lottery seed: {so}",
+      "muoi": "Salt:",
+      "dangTinh": "Your browser is recomputing the commitment…",
+      "khop": "Matches the commitment from sign-up",
+      "lech": "Does NOT match the commitment. Please tell the school.",
+      "khongTinhDuoc": "This browser cannot compute SHA-256. Use the command in step 3.",
+      "chuaCongBo": "The seed will appear here once the school publishes the results."
+    },
+    "chayLai": {
+      "tieuDe": "3. Rerun the algorithm",
+      "moTa": "The anonymous data file has every student's choices, test scores and medals under codes HS00001, HS00002, …, with no names or classes, plus the published result.",
+      "tai": "Download the anonymous data",
+      "canDangNhap": "Students, teachers and parents of the school can sign in to download the data.",
+      "b1": "Download the anonymous data above.",
+      "b2": "Get the ClubMatch source code (from the school) and install Python 3.11 with the packages in requirements.txt.",
+      "b3": "Run:",
+      "bam": "Hash of the published result:",
+      "khongCoGoi": "This allocation was run before self-check files existed, so there is no data file to download.",
+      "chuaCongBo": "The data file will be available once the school publishes the results."
+    },
+    "giaiDoan": {
+      "SETUP": "Setup",
+      "PRECHECK": "Precheck",
+      "OPEN": "Open for registration",
+      "CLOSED": "Closed",
+      "DEMAND_REVIEW": "Demand review",
+      "ALLOCATED": "Allocated",
+      "PUBLISHED": "Published",
+      "APPEAL": "Appeals",
+      "MONITORING": "Monitoring",
+      "ARCHIVED": "Archived"
     }
   },
   "px5": {

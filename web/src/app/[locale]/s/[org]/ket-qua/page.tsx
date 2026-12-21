@@ -21,6 +21,7 @@ import { docTraLoi, GIAI_DOAN_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
 import { docKetQuaVong2CuaToi, docVong2CuaToi } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
+import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 
 export const dynamic = "force-dynamic";
 
@@ -173,6 +174,7 @@ export default async function Page({ params, searchParams }: {
         <h2 id="boc-tham">{t("bocTham.tieuDe")}</h2>
         <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
         <p className="muted">{t("bocTham.giaiThich")}</p>
+        <p><a href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</a></p>
       </section>
       <section className="section" aria-labelledby="lich">
         <h2 id="lich">{t("lich.tieuDe")}</h2>

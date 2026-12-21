@@ -33,7 +33,31 @@ HAT_A = 123_456_789
 CHO_ANON = {
     "app.uid()": "chỉ trả uid của chính phiên (null khi chưa đăng nhập); policy RLS gọi nó cho cả vai anonymous",
     "app.chi_doc_dang_bat()": "chỉ trả cờ bảo trì toàn hệ thống (A6); trigger chỉ-đọc chạy cả với anonymous",
+    # BM4 (PR #132, chờ Truong duyệt): trang "Tự kiểm kết quả" công khai theo đường dẫn.
+    "public.tu_kiem_ket_qua(p_term uuid)": "BM4: trả tên trường/học kỳ và mã cam kết; hạt giống + muối + băm kết quả chỉ sau "
+                                           "khi công bố. Không có dữ liệu học sinh",
 }
+
+# Hàm CÔNG KHAI theo thiết kế: ai có đường dẫn cũng đọc được, nên trường A thấy phần công khai của trường B là đúng.
+# Chỉ miễn khi kết quả chỉ chứa ĐÚNG các khoá trong CONG_KHAI_KHOA (thêm khoá mới thì quét lại bắt). Thêm vào đây phải được
+# Truong duyệt.
+CONG_KHAI = {
+    "public.tu_kiem_ket_qua(p_term uuid)": "BM4 (PR #132, chờ Truong duyệt): trang tự kiểm kết quả công khai theo đường dẫn",
+}
+CONG_KHAI_KHOA = {"truong", "hoc_ky", "giai_doan", "cam_ket", "cam_ket_luc", "da_cong_bo", "hat_giong", "muoi",
+                  "bam_ket_qua", "co_goi"}
+
+
+def _khoa_data(kq):
+    """Các khoá trong `data` của kết quả {ok, data, errors} (kết quả bọc trong mảng một phần tử)."""
+    try:
+        v = json.loads(kq)
+    except ValueError:
+        return {"<khong_doc_duoc>"}
+    v = v[0] if isinstance(v, list) and v else v
+    d = v.get("data") if isinstance(v, dict) else None
+    return set(d) if isinstance(d, dict) else set()
+
 
 # Hàm không gọi được theo cách chung, kèm lý do.
 KHONG_GOI = {
@@ -441,7 +465,9 @@ def _quet(pg, ham, actor):  # noqa: F811
         # Hàm vị từ (một giá trị) nhận id của B: chỉ được trả false / null, không lộ dù một bit.
         mot_bit = (any("::uuid" in x for x in bo) and h["tra"] in ("boolean", "text", "uuid", "integer", "smallint")
                    and kq not in ("[false]", "[null]", "null", ""))
-        if DAU in kq or str(HAT_B) in kq or la or any(m in kq for m in ma_b) or mot_bit:
+        if ten in CONG_KHAI and CONG_KHAI_KHOA.issuperset(_khoa_data(kq)):
+            pass  # hàm công khai theo thiết kế: chỉ được trả đúng các khoá đã duyệt (không thêm khoá nào khác)
+        elif DAU in kq or str(HAT_B) in kq or la or any(m in kq for m in ma_b) or mot_bit:
             ro.append("%s(%s) -> %s" % (ten, ", ".join(bo), kq[:300]))
         if r.get("doi"):
             doi.append("%s(%s)" % (ten, ", ".join(bo)))
