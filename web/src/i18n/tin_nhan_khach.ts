@@ -13,6 +13,7 @@ export const NS_TRANG = {
   dangKy: ["dangKy", "hocKy", "px1"],
   lamBai: ["lamBai"],
   demo: ["demo"],
+  thongBaoDay: ["thongBaoDay"],
   bangLenh: ["px7"],
   moPhong: ["px5", "demo"],
   vao: ["vao"],

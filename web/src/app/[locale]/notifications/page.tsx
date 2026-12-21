@@ -1,5 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import BatThongBaoDay from "@/components/thong_bao/BatThongBaoDay";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -46,6 +49,7 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{chua_doc ? t("chuaDoc", { so: chua_doc }) : t("daDocHet")}</p>
       </div>
       {loi && <ThongBao loai="err" tieuDe={loi} />}
+      <TinNhanKhach ns={NS_TRANG.thongBaoDay}><BatThongBaoDay /></TinNhanKhach>
       {chua_doc > 0 && (
         <form action={daDocAction} className="section-head">
           <input type="hidden" name="locale" value={locale} />

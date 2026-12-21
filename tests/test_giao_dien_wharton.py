@@ -180,7 +180,8 @@ def test_luu_thieu_40_bao_loi_va_khong_ghi_gi_roi_luu_dung_100_thi_co_dong(mo):
         "() => document.getElementById('whartonFeedback').textContent.includes('Đã lưu')")
     # A13.12 (2.2, Truong chọn cách A): ô tự điền 100 của khung một CLB KHÔNG ghi vào CSDL.
     assert dong_bids(api) == [("HS1", "B", 2, 60), ("HS1", "C", 2, 40)]
-    assert page.locator("#chuaLuuWharton").is_hidden()
+    # "Đã lưu" hiện trước; dấu "Chưa lưu" chỉ tắt sau khi lamMoiBuoc3 (bất đồng bộ) nạp lại trạng thái đã lưu.
+    page.wait_for_function("() => document.getElementById('chuaLuuWharton').hidden")
     assert not loi, loi
 
 

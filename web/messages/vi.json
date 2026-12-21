@@ -735,15 +735,18 @@
       "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
       "xoaHan": "Xóa hẳn",
-      "daMoKhoa": "Đã mở khoá khẩn cho trường này trong 1 giờ. Admin trường thấy lần mở này.",
-      "daDongMoKhoa": "Đã đóng khoá.",
       "daDoiChoTay": "Đã đổi chỗ. Em đã nhận thông báo.",
       "daBoChoTay": "Đã bỏ chỗ. Em đã nhận thông báo.",
       "daDangThongBao": "Đã gửi thông báo cho {n} em.",
       "daXoaThongBao": "Đã xoá thông báo.",
+      "nghienCuuTieuDe": "Bản xuất cho nghiên cứu",
+      "nghienCuuMoTa": "Tệp JSON đã khử định danh: không tên, mã học sinh, lớp hay ý kiến chữ; mỗi em là một mã băm chỉ dùng cho lần tải này; nhóm dưới 5 người được gộp.",
+      "nghienCuuNut": "Tải bản xuất nghiên cứu",
       "daYeuCauXoa": "Đã ghi yêu cầu xoá. Dữ liệu của em đã được ẩn và sẽ bị xoá hẳn sau 30 ngày.",
       "daHuyXoa": "Đã huỷ yêu cầu xoá. Dữ liệu của em đã hiện lại như cũ.",
-      "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã học sinh cũ đã được cấp cho em khác, nên hãy đặt lại mã cho em này."
+      "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã học sinh cũ đã được cấp cho em khác, nên hãy đặt lại mã cho em này.",
+      "daMoKhoa": "Đã mở khoá khẩn cho trường này trong 1 giờ. Admin trường thấy lần mở này.",
+      "daDongMoKhoa": "Đã đóng khoá."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -950,14 +953,6 @@
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
       "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
-      "ly_do_mo_khoa": "Hãy ghi lý do mở khoá từ 10 đến 500 ký tự.",
-      "dang_mo_khoa": "Trường này đang mở khoá. Đóng khoá đang mở rồi mới mở lần mới.",
-      "thieu_email_va_ma": "Dòng này thiếu cả email lẫn mã học sinh, nên không biết là ai.",
-      "vai_tro_sai": "Vai trò chỉ được là student (học sinh) hoặc teacher (giáo viên).",
-      "thu_lai": "Có người khác vừa phát mã cùng lúc. Hãy tải lại trang rồi thử lại.",
-      "khong_co_ai_can_ma": "Mọi người trong danh sách đều đã có mã. Muốn in lại thì dùng Cấp lại.",
-      "gan_chua_san_sang": "Chưa gắn được Google trên máy chủ này. Em vẫn vào bằng mã như thường.",
-      "gan_that_bai": "Chưa gắn được Google lúc này. Em vẫn vào bằng mã như thường, thử lại sau nhé.",
       "ly_do_ngan": "Lý do cần từ {min} đến {max} ký tự.",
       "clb_khac_buoi": "Câu lạc bộ này không thuộc buổi đã chọn.",
       "don_khong_khop": "Đơn báo sai này không phải của em này.",
@@ -967,10 +962,18 @@
       "hs_khong_hop_le": "Người này không còn là học sinh đang học của trường.",
       "thong_bao_sai_do_dai": "Tiêu đề cần 1 đến {td} ký tự, nội dung 1 đến {nd} ký tự.",
       "qua_nhieu_thong_bao": "Câu lạc bộ đã gửi {toi_da} thông báo trong 24 giờ qua. Thử lại sau.",
+      "thieu_email_va_ma": "Dòng này thiếu cả email lẫn mã học sinh, nên không biết là ai.",
+      "vai_tro_sai": "Vai trò chỉ được là student (học sinh) hoặc teacher (giáo viên).",
       "da_co_yeu_cau": "Học sinh này đã có một yêu cầu xoá đang chờ.",
       "khong_huy_duoc": "Yêu cầu này không còn huỷ được (đã quá 30 ngày hoặc đã xử lý xong).",
       "khong_tim_thay_hs": "Không tìm thấy học sinh nào có mã này trong trường.",
-      "xac_nhan_sai": "Mã nhập lại để xác nhận không khớp. Hãy gõ lại đúng mã học sinh."
+      "xac_nhan_sai": "Mã nhập lại để xác nhận không khớp. Hãy gõ lại đúng mã học sinh.",
+      "ly_do_mo_khoa": "Hãy ghi lý do mở khoá từ 10 đến 500 ký tự.",
+      "dang_mo_khoa": "Trường này đang mở khoá. Đóng khoá đang mở rồi mới mở lần mới.",
+      "thu_lai": "Có người khác vừa phát mã cùng lúc. Hãy tải lại trang rồi thử lại.",
+      "khong_co_ai_can_ma": "Mọi người trong danh sách đều đã có mã. Muốn in lại thì dùng Cấp lại.",
+      "gan_chua_san_sang": "Chưa gắn được Google trên máy chủ này. Em vẫn vào bằng mã như thường.",
+      "gan_that_bai": "Chưa gắn được Google lúc này. Em vẫn vào bằng mã như thường, thử lại sau nhé."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1946,14 +1949,14 @@
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
       "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của em đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút.",
-      "dang_nhap_thiet_bi_moi": "Tài khoản của em vừa được đăng nhập bằng mã từ một thiết bị mới. Không phải em thì báo ngay thầy cô quản trị để cấp mã mới.",
       "doi_cho_tay": "Nhà trường đã đổi chỗ câu lạc bộ của em ({hocKy}). Xem kết quả của em.",
       "thong_bao_clb": "Câu lạc bộ của em có thông báo mới ({hocKy}). Xem trên trang kết quả.",
       "co_hoi_2_mo": "Trường mở \"Cơ hội thứ hai\" ({hocKy}): nếu muốn, bạn có thể xin đổi sang CLB còn chỗ.",
       "co_hoi_2_ket_qua": "Kết quả \"Cơ hội thứ hai\" đã có ({hocKy}). Xem bạn được đổi CLB hay giữ CLB cũ.",
       "co_hoi_2_roi_clb": "Có học sinh rời CLB của bạn qua \"Cơ hội thứ hai\" ({hocKy}). Danh sách lớp đã cập nhật.",
       "co_hoi_2_vao_clb": "Có học sinh mới vào CLB của bạn qua \"Cơ hội thứ hai\" ({hocKy}). Danh sách lớp đã cập nhật.",
-      "co_hoi_2_con": "Con bạn đã đổi sang CLB mới qua \"Cơ hội thứ hai\" ({hocKy})."
+      "co_hoi_2_con": "Con bạn đã đổi sang CLB mới qua \"Cơ hội thứ hai\" ({hocKy}).",
+      "dang_nhap_thiet_bi_moi": "Tài khoản của em vừa được đăng nhập bằng mã từ một thiết bị mới. Không phải em thì báo ngay thầy cô quản trị để cấp mã mới."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn CLB vòng 2",
@@ -2600,20 +2603,40 @@
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
   },
-  "moKhoa": {
-    "tieuDe": "Mở khoá khẩn",
-    "moTa": "Mặc định quản trị nền tảng không xem được dữ liệu học sinh của trường nào. Khi cần xử lý sự cố cho một trường, mở khoá cho đúng trường đó, ghi lý do; khoá tự đóng sau 1 giờ và admin trường thấy mọi lần mở.",
-    "truong": "Trường",
-    "chonTruong": "Chọn trường",
-    "lyDo": "Lý do",
-    "lyDoGoiY": "Từ 10 đến 500 ký tự, ví dụ: trường báo xếp sai ở lớp 10A1.",
-    "mo": "Mở khoá 1 giờ",
-    "dong": "Đóng ngay",
-    "denLuc": "mở đến {luc}",
-    "admin": {
-      "tieuDe": "Lần mở khoá khẩn của quản trị nền tảng",
-      "rong": "Chưa có lần nào.",
-      "dong": "{luc}: {ly_do}"
+  "thongBaoClb": {
+    "tieuDe": "Thông báo của câu lạc bộ",
+    "lede": "Gửi một thông báo ngắn cho mọi em đang ở câu lạc bộ bạn phụ trách. Các em đọc được, không trả lời được.",
+    "veCong": "Về trang giáo viên",
+    "veDs": "Về danh sách câu lạc bộ",
+    "chuaMo": "Chỉ gửi được sau khi công bố kết quả và trước khi lưu trữ.",
+    "khongCoClb": "Bạn chưa phụ trách câu lạc bộ nào trong học kỳ này.",
+    "soEm": "{n} em",
+    "ledeClb": "Thông báo đến {n} em đang ở câu lạc bộ, trong chuông thông báo và trên trang kết quả của các em.",
+    "tieuDeNhan": "Tiêu đề",
+    "noiDungNhan": "Nội dung",
+    "goiY": "Tối đa {n} thông báo mỗi 24 giờ. Không có trả lời, không đính kèm tệp.",
+    "gui": "Gửi cho {n} em",
+    "daGui": "Đã gửi",
+    "chuaGui": "Chưa có thông báo nào.",
+    "daXem": "{xem}/{nhan} em đã xem",
+    "xoa": "Xoá",
+    "cuaEm": "Thông báo của câu lạc bộ",
+    "moi": "Mới",
+    "ledeAdmin": "Xem, gửi và xoá thông báo của từng câu lạc bộ trong học kỳ.",
+    "lienKetMoTa": "Xem và gửi thông báo cho các em của từng câu lạc bộ; xoá thông báo không phù hợp.",
+    "moTrang": "Mở thông báo câu lạc bộ"
+  },
+  "thongBaoDay": {
+    "tieuDe": "Thông báo trên máy này",
+    "bat": "Bật thông báo",
+    "tat": "Tắt trên máy này",
+    "loi": "Chưa bật được. Thử lại sau, hoặc mở trang bằng trình duyệt khác.",
+    "trangThai": {
+      "khong_ho_tro": "Trình duyệt này không nhận được thông báo đẩy. Thông báo vẫn có trong chuông.",
+      "can_cai_ios": "Trên iPhone và iPad, hãy thêm ClubMatch vào Màn hình chính (nút Chia sẻ, chọn Thêm vào MH chính), mở từ đó rồi bật thông báo ở trang này.",
+      "bi_chan": "Bạn đã chặn thông báo của ClubMatch trong cài đặt trình duyệt. Mở lại quyền thông báo ở đó nếu muốn nhận.",
+      "chua_bat": "Nhận lời mời vào câu lạc bộ, kết quả và thông báo của câu lạc bộ ngay trên máy, kể cả khi không mở ClubMatch.",
+      "da_bat": "Máy này đang nhận thông báo đẩy. Thông báo thường đến trong vòng một giờ."
     }
   },
   "bs3": {
@@ -2718,6 +2741,58 @@
       "phieu": "Phiếu giải trình"
     }
   },
+  "xoaDuLieu": {
+    "quayLai": "Về trang quản trị",
+    "tieuDe": "Xoá dữ liệu học sinh",
+    "lede": "Khi học sinh hoặc gia đình yêu cầu, dữ liệu của em được ẩn ngay và xoá hẳn sau 30 ngày. Trong 30 ngày đó có thể huỷ.",
+    "taoTieuDe": "Gửi yêu cầu xoá",
+    "buoc1": "Ngay khi gửi: em biến khỏi mọi danh sách; tên, mã học sinh, lớp được cất riêng.",
+    "buoc2": "Sau 30 ngày: phiếu đăng ký, bài làm, điểm, điểm danh, liên kết phụ huynh và tệp bài làm bị xoá hẳn.",
+    "buoc3": "Kết quả xếp vẫn được giữ làm bằng chứng công bằng, nhưng tên em được thay bằng một mã băm không đọc ngược được.",
+    "maHs": "Mã học sinh",
+    "xacNhan": "Gõ lại mã học sinh để xác nhận",
+    "lyDo": "Lý do (không bắt buộc, tối đa 300 ký tự)",
+    "gui": "Gửi yêu cầu xoá",
+    "choTieuDe": "Đang chờ xoá ({n})",
+    "choRong": "Không có yêu cầu nào đang chờ.",
+    "khongTen": "Học sinh",
+    "conNgay": "còn {n} ngày, xoá hẳn ngày {ngay}",
+    "huy": "Huỷ yêu cầu",
+    "xongTieuDe": "Đã xử lý",
+    "vai": {
+      "school_admin": "quản trị trường yêu cầu",
+      "parent": "phụ huynh yêu cầu",
+      "platform_admin": "quản trị nền tảng yêu cầu"
+    },
+    "trangThai": {
+      "cho": "Đang chờ",
+      "da_huy": "Đã huỷ",
+      "da_xoa": "Đã xoá hẳn"
+    },
+    "moTaNgan": "Xử lý yêu cầu xoá dữ liệu của học sinh: ẩn ngay, xoá hẳn sau 30 ngày.",
+    "mo": "Mở trang xoá dữ liệu",
+    "phTieuDe": "Xoá dữ liệu của con",
+    "phMoTa": "Anh chị có thể yêu cầu xoá dữ liệu của con ở trường. Dữ liệu được ẩn ngay và xoá hẳn sau 30 ngày; trong 30 ngày đó anh chị có thể huỷ.",
+    "phHieu": "Tôi hiểu con sẽ không còn trong danh sách của trường",
+    "phGui": "Yêu cầu xoá",
+    "phDaYeuCau": "Đã yêu cầu xoá, còn {n} ngày nữa xoá hẳn."
+  },
+  "moKhoa": {
+    "tieuDe": "Mở khoá khẩn",
+    "moTa": "Mặc định quản trị nền tảng không xem được dữ liệu học sinh của trường nào. Khi cần xử lý sự cố cho một trường, mở khoá cho đúng trường đó, ghi lý do; khoá tự đóng sau 1 giờ và admin trường thấy mọi lần mở.",
+    "truong": "Trường",
+    "chonTruong": "Chọn trường",
+    "lyDo": "Lý do",
+    "lyDoGoiY": "Từ 10 đến 500 ký tự, ví dụ: trường báo xếp sai ở lớp 10A1.",
+    "mo": "Mở khoá 1 giờ",
+    "dong": "Đóng ngay",
+    "denLuc": "mở đến {luc}",
+    "admin": {
+      "tieuDe": "Lần mở khoá khẩn của quản trị nền tảng",
+      "rong": "Chưa có lần nào.",
+      "dong": "{luc}: {ly_do}"
+    }
+  },
   "maDangNhap": {
     "title": "Mã đăng nhập cá nhân",
     "moTa": "Mỗi học sinh và giáo viên trong danh sách nhận một mã riêng để vào ClubMatch mà không cần email. Mã chỉ hiện một lần, trong tệp PDF phiếu tải về ngay khi phát; hệ thống chỉ giữ bản băm.",
@@ -2797,29 +2872,6 @@
       "dangXuat": "Đăng xuất",
       "doiGiaoDien": "Đổi giao diện (sáng, đêm, theo thiết bị)"
     }
-  },
-  "thongBaoClb": {
-    "tieuDe": "Thông báo của câu lạc bộ",
-    "lede": "Gửi một thông báo ngắn cho mọi em đang ở câu lạc bộ bạn phụ trách. Các em đọc được, không trả lời được.",
-    "veCong": "Về trang giáo viên",
-    "veDs": "Về danh sách câu lạc bộ",
-    "chuaMo": "Chỉ gửi được sau khi công bố kết quả và trước khi lưu trữ.",
-    "khongCoClb": "Bạn chưa phụ trách câu lạc bộ nào trong học kỳ này.",
-    "soEm": "{n} em",
-    "ledeClb": "Thông báo đến {n} em đang ở câu lạc bộ, trong chuông thông báo và trên trang kết quả của các em.",
-    "tieuDeNhan": "Tiêu đề",
-    "noiDungNhan": "Nội dung",
-    "goiY": "Tối đa {n} thông báo mỗi 24 giờ. Không có trả lời, không đính kèm tệp.",
-    "gui": "Gửi cho {n} em",
-    "daGui": "Đã gửi",
-    "chuaGui": "Chưa có thông báo nào.",
-    "daXem": "{xem}/{nhan} em đã xem",
-    "xoa": "Xoá",
-    "cuaEm": "Thông báo của câu lạc bộ",
-    "moi": "Mới",
-    "ledeAdmin": "Xem, gửi và xoá thông báo của từng câu lạc bộ trong học kỳ.",
-    "lienKetMoTa": "Xem và gửi thông báo cho các em của từng câu lạc bộ; xoá thông báo không phù hợp.",
-    "moTrang": "Mở thông báo câu lạc bộ"
   },
   "tuKiem": {
     "tieuDe": "Tự kiểm kết quả bốc thăm",
@@ -2905,41 +2957,5 @@
     },
     "cho": "Bạn đứng thứ {vt} trong danh sách chờ.",
     "ghiChu": "Phần này tóm tắt từ kết quả nhà trường đã công bố riêng cho bạn. Không có thông tin của các bạn khác."
-  },
-  "xoaDuLieu": {
-    "quayLai": "Về trang quản trị",
-    "tieuDe": "Xoá dữ liệu học sinh",
-    "lede": "Khi học sinh hoặc gia đình yêu cầu, dữ liệu của em được ẩn ngay và xoá hẳn sau 30 ngày. Trong 30 ngày đó có thể huỷ.",
-    "taoTieuDe": "Gửi yêu cầu xoá",
-    "buoc1": "Ngay khi gửi: em biến khỏi mọi danh sách; tên, mã học sinh, lớp được cất riêng.",
-    "buoc2": "Sau 30 ngày: phiếu đăng ký, bài làm, điểm, điểm danh, liên kết phụ huynh và tệp bài làm bị xoá hẳn.",
-    "buoc3": "Kết quả xếp vẫn được giữ làm bằng chứng công bằng, nhưng tên em được thay bằng một mã băm không đọc ngược được.",
-    "maHs": "Mã học sinh",
-    "xacNhan": "Gõ lại mã học sinh để xác nhận",
-    "lyDo": "Lý do (không bắt buộc, tối đa 300 ký tự)",
-    "gui": "Gửi yêu cầu xoá",
-    "choTieuDe": "Đang chờ xoá ({n})",
-    "choRong": "Không có yêu cầu nào đang chờ.",
-    "khongTen": "Học sinh",
-    "conNgay": "còn {n} ngày, xoá hẳn ngày {ngay}",
-    "huy": "Huỷ yêu cầu",
-    "xongTieuDe": "Đã xử lý",
-    "vai": {
-      "school_admin": "quản trị trường yêu cầu",
-      "parent": "phụ huynh yêu cầu",
-      "platform_admin": "quản trị nền tảng yêu cầu"
-    },
-    "trangThai": {
-      "cho": "Đang chờ",
-      "da_huy": "Đã huỷ",
-      "da_xoa": "Đã xoá hẳn"
-    },
-    "moTaNgan": "Xử lý yêu cầu xoá dữ liệu của học sinh: ẩn ngay, xoá hẳn sau 30 ngày.",
-    "mo": "Mở trang xoá dữ liệu",
-    "phTieuDe": "Xoá dữ liệu của con",
-    "phMoTa": "Anh chị có thể yêu cầu xoá dữ liệu của con ở trường. Dữ liệu được ẩn ngay và xoá hẳn sau 30 ngày; trong 30 ngày đó anh chị có thể huỷ.",
-    "phHieu": "Tôi hiểu con sẽ không còn trong danh sách của trường",
-    "phGui": "Yêu cầu xoá",
-    "phDaYeuCau": "Đã yêu cầu xoá, còn {n} ngày nữa xoá hẳn."
   }
 }

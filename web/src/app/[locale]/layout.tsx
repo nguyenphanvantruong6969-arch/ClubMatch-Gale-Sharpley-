@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
+import DangKyOffline from "@/components/DangKyOffline";
 import { connection } from "next/server";
 import PhanTich from "@/components/PhanTich";
 import SuKienVao from "@/components/vao/SuKienVao";
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <SiteFooter />
           <PhanTich />
+          <DangKyOffline />
           <SuKienVao />
         </NextIntlClientProvider>
       </body>

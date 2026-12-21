@@ -735,15 +735,18 @@
       "xoaBuoiHoi": "Delete the session {ten}? This cannot be undone.",
       "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
       "xoaHan": "Delete for good",
-      "daMoKhoa": "Emergency access opened for this school for 1 hour. The school's admins can see it.",
-      "daDongMoKhoa": "Access closed.",
       "daDoiChoTay": "Moved. The student has been notified.",
       "daBoChoTay": "Seat removed. The student has been notified.",
       "daDangThongBao": "Notice sent to {n} students.",
       "daXoaThongBao": "Notice deleted.",
+      "nghienCuuTieuDe": "Research export",
+      "nghienCuuMoTa": "A de-identified JSON file: no names, student codes, classes or written comments; each student is a hash used only for this download; groups under 5 are merged.",
+      "nghienCuuNut": "Download research export",
       "daYeuCauXoa": "Deletion request saved. The student's data is hidden now and will be deleted for good in 30 days.",
       "daHuyXoa": "Deletion request cancelled. The student's data is back as it was.",
-      "daHuyXoaMaTrung": "Deletion request cancelled. The old student code now belongs to another student, so please set a new code for this one."
+      "daHuyXoaMaTrung": "Deletion request cancelled. The old student code now belongs to another student, so please set a new code for this one.",
+      "daMoKhoa": "Emergency access opened for this school for 1 hour. The school's admins can see it.",
+      "daDongMoKhoa": "Access closed."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -950,14 +953,6 @@
       "ten_mien_da_co": "This domain already belongs to another school.",
       "ten_mien_chi_pa": "Only a platform admin can change the school's email domain. Ask a platform admin.",
       "thu_lai_sau": "The system is busy. Try again in a few seconds.",
-      "ly_do_mo_khoa": "Please give a reason of 10 to 500 characters.",
-      "dang_mo_khoa": "Access to this school is already open. Close it before opening a new one.",
-      "thieu_email_va_ma": "This row has neither an email nor a student code, so it cannot be matched to a person.",
-      "vai_tro_sai": "Role must be student or teacher.",
-      "thu_lai": "Someone else issued codes at the same moment. Reload the page and try again.",
-      "khong_co_ai_can_ma": "Everyone on the list already has a code. To print again, use Reissue.",
-      "gan_chua_san_sang": "Linking Google is not available on this server yet. You can keep signing in with your code.",
-      "gan_that_bai": "Could not link Google right now. You can keep signing in with your code and try again later.",
       "ly_do_ngan": "The reason needs {min} to {max} characters.",
       "clb_khac_buoi": "This club is not in the chosen session.",
       "don_khong_khop": "This report belongs to another student.",
@@ -967,10 +962,18 @@
       "hs_khong_hop_le": "This person is no longer an active student of the school.",
       "thong_bao_sai_do_dai": "The title needs 1 to {td} characters and the message 1 to {nd}.",
       "qua_nhieu_thong_bao": "This club has sent {toi_da} notices in the last 24 hours. Try again later.",
+      "thieu_email_va_ma": "This row has neither an email nor a student code, so it cannot be matched to a person.",
+      "vai_tro_sai": "Role must be student or teacher.",
       "da_co_yeu_cau": "This student already has a pending deletion request.",
       "khong_huy_duoc": "This request can no longer be cancelled (more than 30 days have passed, or it is already done).",
       "khong_tim_thay_hs": "No student with this code was found in this school.",
-      "xac_nhan_sai": "The code you typed again does not match. Please type the student code exactly."
+      "xac_nhan_sai": "The code you typed again does not match. Please type the student code exactly.",
+      "ly_do_mo_khoa": "Please give a reason of 10 to 500 characters.",
+      "dang_mo_khoa": "Access to this school is already open. Close it before opening a new one.",
+      "thu_lai": "Someone else issued codes at the same moment. Reload the page and try again.",
+      "khong_co_ai_can_ma": "Everyone on the list already has a code. To print again, use Reissue.",
+      "gan_chua_san_sang": "Linking Google is not available on this server yet. You can keep signing in with your code.",
+      "gan_that_bai": "Could not link Google right now. You can keep signing in with your code and try again later."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1946,14 +1949,14 @@
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
       "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
       "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn.",
-      "dang_nhap_thiet_bi_moi": "Your account was just signed in with your code from a new device. If this was not you, tell your school admin right away so they can issue a new code.",
       "doi_cho_tay": "The school changed your club seat ({hocKy}). See your result.",
       "thong_bao_clb": "Your club has a new notice ({hocKy}). See it on your result page.",
       "co_hoi_2_mo": "Your school opened \"Second chance\" ({hocKy}): if you want, you can ask to move to a club with free seats.",
       "co_hoi_2_ket_qua": "\"Second chance\" results are ready ({hocKy}). See whether you moved or kept your club.",
       "co_hoi_2_roi_clb": "Some students left your club through \"Second chance\" ({hocKy}). The class list is updated.",
       "co_hoi_2_vao_clb": "New students joined your club through \"Second chance\" ({hocKy}). The class list is updated.",
-      "co_hoi_2_con": "Your child moved to a new club through \"Second chance\" ({hocKy})."
+      "co_hoi_2_con": "Your child moved to a new club through \"Second chance\" ({hocKy}).",
+      "dang_nhap_thiet_bi_moi": "Your account was just signed in with your code from a new device. If this was not you, tell your school admin right away so they can issue a new code."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -2600,20 +2603,40 @@
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
     }
   },
-  "moKhoa": {
-    "tieuDe": "Emergency access",
-    "moTa": "By default, platform admins cannot see any school's student data. To fix a problem for one school, open access for that school only and give a reason; it closes by itself after 1 hour and the school's admins see every opening.",
-    "truong": "School",
-    "chonTruong": "Choose a school",
-    "lyDo": "Reason",
-    "lyDoGoiY": "10 to 500 characters, for example: the school reports a wrong allocation in class 10A1.",
-    "mo": "Open for 1 hour",
-    "dong": "Close now",
-    "denLuc": "open until {luc}",
-    "admin": {
-      "tieuDe": "Emergency access by platform admins",
-      "rong": "None yet.",
-      "dong": "{luc}: {ly_do}"
+  "thongBaoClb": {
+    "tieuDe": "Club notices",
+    "lede": "Send a short notice to every student in a club you lead. Students can read it but not reply.",
+    "veCong": "Back to teacher home",
+    "veDs": "Back to clubs",
+    "chuaMo": "Notices can be sent only after results are published and before the term is archived.",
+    "khongCoClb": "You do not lead a club this term.",
+    "soEm": "{n} students",
+    "ledeClb": "The notice reaches the {n} students in this club, in their notification bell and on their result page.",
+    "tieuDeNhan": "Title",
+    "noiDungNhan": "Message",
+    "goiY": "At most {n} notices every 24 hours. No replies, no attachments.",
+    "gui": "Send to {n} students",
+    "daGui": "Sent",
+    "chuaGui": "No notices yet.",
+    "daXem": "{xem}/{nhan} students have seen it",
+    "xoa": "Delete",
+    "cuaEm": "Club notices",
+    "moi": "New",
+    "ledeAdmin": "View, send and delete notices for each club this term.",
+    "lienKetMoTa": "View and send notices to each club's students, and delete unsuitable ones.",
+    "moTrang": "Open club notices"
+  },
+  "thongBaoDay": {
+    "tieuDe": "Notifications on this device",
+    "bat": "Turn on notifications",
+    "tat": "Turn off on this device",
+    "loi": "Could not turn them on. Try again later, or use another browser.",
+    "trangThai": {
+      "khong_ho_tro": "This browser cannot receive push notifications. They are still in the bell.",
+      "can_cai_ios": "On iPhone and iPad, add ClubMatch to the Home Screen (Share button, then Add to Home Screen), open it from there and turn notifications on here.",
+      "bi_chan": "You have blocked ClubMatch notifications in your browser settings. Allow them there if you want to receive them.",
+      "chua_bat": "Get club offers, results and club notices on this device, even when ClubMatch is closed.",
+      "da_bat": "This device receives push notifications. They usually arrive within an hour."
     }
   },
   "bs3": {
@@ -2718,6 +2741,58 @@
       "phieu": "Explanation slips"
     }
   },
+  "xoaDuLieu": {
+    "quayLai": "Back to admin",
+    "tieuDe": "Delete student data",
+    "lede": "When a student or their family asks, the student's data is hidden at once and deleted for good after 30 days. It can be cancelled within those 30 days.",
+    "taoTieuDe": "Send a deletion request",
+    "buoc1": "Right away: the student disappears from every list; name, student code and class are set aside.",
+    "buoc2": "After 30 days: registration, work, scores, attendance, parent links and uploaded files are deleted for good.",
+    "buoc3": "Allocation results stay as evidence of fairness, but the student's name is replaced by a hash that cannot be read back.",
+    "maHs": "Student code",
+    "xacNhan": "Type the student code again to confirm",
+    "lyDo": "Reason (optional, up to 300 characters)",
+    "gui": "Send deletion request",
+    "choTieuDe": "Waiting to be deleted ({n})",
+    "choRong": "No pending requests.",
+    "khongTen": "Student",
+    "conNgay": "{n} days left, deleted for good on {ngay}",
+    "huy": "Cancel request",
+    "xongTieuDe": "Handled",
+    "vai": {
+      "school_admin": "requested by school admin",
+      "parent": "requested by parent",
+      "platform_admin": "requested by platform admin"
+    },
+    "trangThai": {
+      "cho": "Pending",
+      "da_huy": "Cancelled",
+      "da_xoa": "Deleted"
+    },
+    "moTaNgan": "Handle requests to delete a student's data: hidden at once, deleted after 30 days.",
+    "mo": "Open data deletion",
+    "phTieuDe": "Delete your child's data",
+    "phMoTa": "You can ask the school to delete your child's data. It is hidden at once and deleted for good after 30 days; you can cancel within those 30 days.",
+    "phHieu": "I understand my child will no longer be on the school's lists",
+    "phGui": "Request deletion",
+    "phDaYeuCau": "Deletion requested; {n} days until it is deleted for good."
+  },
+  "moKhoa": {
+    "tieuDe": "Emergency access",
+    "moTa": "By default, platform admins cannot see any school's student data. To fix a problem for one school, open access for that school only and give a reason; it closes by itself after 1 hour and the school's admins see every opening.",
+    "truong": "School",
+    "chonTruong": "Choose a school",
+    "lyDo": "Reason",
+    "lyDoGoiY": "10 to 500 characters, for example: the school reports a wrong allocation in class 10A1.",
+    "mo": "Open for 1 hour",
+    "dong": "Close now",
+    "denLuc": "open until {luc}",
+    "admin": {
+      "tieuDe": "Emergency access by platform admins",
+      "rong": "None yet.",
+      "dong": "{luc}: {ly_do}"
+    }
+  },
   "maDangNhap": {
     "title": "Personal sign-in codes",
     "moTa": "Every student and teacher on the list gets their own code to sign in to ClubMatch without an email address. A code is shown only once, in the PDF of slips that downloads when you issue it; the system keeps only a hash.",
@@ -2797,29 +2872,6 @@
       "dangXuat": "Sign out",
       "doiGiaoDien": "Change appearance (light, dark, match device)"
     }
-  },
-  "thongBaoClb": {
-    "tieuDe": "Club notices",
-    "lede": "Send a short notice to every student in a club you lead. Students can read it but not reply.",
-    "veCong": "Back to teacher home",
-    "veDs": "Back to clubs",
-    "chuaMo": "Notices can be sent only after results are published and before the term is archived.",
-    "khongCoClb": "You do not lead a club this term.",
-    "soEm": "{n} students",
-    "ledeClb": "The notice reaches the {n} students in this club, in their notification bell and on their result page.",
-    "tieuDeNhan": "Title",
-    "noiDungNhan": "Message",
-    "goiY": "At most {n} notices every 24 hours. No replies, no attachments.",
-    "gui": "Send to {n} students",
-    "daGui": "Sent",
-    "chuaGui": "No notices yet.",
-    "daXem": "{xem}/{nhan} students have seen it",
-    "xoa": "Delete",
-    "cuaEm": "Club notices",
-    "moi": "New",
-    "ledeAdmin": "View, send and delete notices for each club this term.",
-    "lienKetMoTa": "View and send notices to each club's students, and delete unsuitable ones.",
-    "moTrang": "Open club notices"
   },
   "tuKiem": {
     "tieuDe": "Check the lottery yourself",
@@ -2905,41 +2957,5 @@
     },
     "cho": "You are number {vt} on the waiting list.",
     "ghiChu": "This summarises the results the school published for you alone. It contains no information about other students."
-  },
-  "xoaDuLieu": {
-    "quayLai": "Back to admin",
-    "tieuDe": "Delete student data",
-    "lede": "When a student or their family asks, the student's data is hidden at once and deleted for good after 30 days. It can be cancelled within those 30 days.",
-    "taoTieuDe": "Send a deletion request",
-    "buoc1": "Right away: the student disappears from every list; name, student code and class are set aside.",
-    "buoc2": "After 30 days: registration, work, scores, attendance, parent links and uploaded files are deleted for good.",
-    "buoc3": "Allocation results stay as evidence of fairness, but the student's name is replaced by a hash that cannot be read back.",
-    "maHs": "Student code",
-    "xacNhan": "Type the student code again to confirm",
-    "lyDo": "Reason (optional, up to 300 characters)",
-    "gui": "Send deletion request",
-    "choTieuDe": "Waiting to be deleted ({n})",
-    "choRong": "No pending requests.",
-    "khongTen": "Student",
-    "conNgay": "{n} days left, deleted for good on {ngay}",
-    "huy": "Cancel request",
-    "xongTieuDe": "Handled",
-    "vai": {
-      "school_admin": "requested by school admin",
-      "parent": "requested by parent",
-      "platform_admin": "requested by platform admin"
-    },
-    "trangThai": {
-      "cho": "Pending",
-      "da_huy": "Cancelled",
-      "da_xoa": "Deleted"
-    },
-    "moTaNgan": "Handle requests to delete a student's data: hidden at once, deleted after 30 days.",
-    "mo": "Open data deletion",
-    "phTieuDe": "Delete your child's data",
-    "phMoTa": "You can ask the school to delete your child's data. It is hidden at once and deleted for good after 30 days; you can cancel within those 30 days.",
-    "phHieu": "I understand my child will no longer be on the school's lists",
-    "phGui": "Request deletion",
-    "phDaYeuCau": "Deletion requested; {n} days until it is deleted for good."
   }
 }
