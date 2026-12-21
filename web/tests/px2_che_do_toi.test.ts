@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { CHE_DO, docCheDo, DONG_CHE_DO } from "../src/lib/giao_dien/che_do";
+import { CHE_DO, cheDoTuCookie, docCheDo, DONG_CHE_DO } from "../src/lib/giao_dien/che_do";
 
 const doc = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
 const tokens = doc("../src/app/tokens.css");
@@ -161,8 +161,15 @@ describe("PX2 lựa chọn giao diện (cookie)", () => {
     expect(docCheDo("")).toBe("system");
     expect(docCheDo(undefined)).toBe("system");
   });
-  it("tên cookie khớp tập lệnh chống nháy trong layout", () => {
+  it("máy chủ đọc cookie và đặt data-theme ở <html>, không còn script nội tuyến (CSP có nonce)", () => {
+    expect(cheDoTuCookie("dark")).toBe("dark");
+    expect(cheDoTuCookie("light")).toBe("light");
+    expect(cheDoTuCookie("x")).toBe("system");
+    expect(cheDoTuCookie(undefined)).toBe("system");
+    const layout = doc("../src/app/[locale]/layout.tsx");
+    expect(layout).toContain("cheDoTuCookie");
+    expect(layout).toContain("data-theme=");
+    expect(layout).not.toContain("dangerouslySetInnerHTML");
     expect(DONG_CHE_DO).toContain("cm_theme");
-    expect(doc("../src/app/[locale]/layout.tsx")).toContain("TAP_LENH_CHE_DO");
   });
 });

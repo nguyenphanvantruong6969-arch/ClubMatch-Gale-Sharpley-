@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-21 — PX2-FIX1 (web): chế độ sáng / đêm đọc cookie ở máy chủ
+
+- Sau #112 (CSP có nonce) script nội tuyến trong `<head>` của PX2 bị chặn, nên lựa chọn giao diện bằng cookie không có tác dụng. `web/src/app/[locale]/layout.tsx` nay đọc cookie `cm_theme` ở máy chủ (`cheDoTuCookie`) và đặt `data-theme` trên `<html>`; bỏ `TAP_LENH_CHE_DO`. Layout đã vẽ động từ BM6 nên không mất bản tĩnh. Đã kiểm trên bản build: có cookie thì HTML có `data-theme="dark"`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thay ca script bằng ca đọc cookie ở máy chủ, cấm `dangerouslySetInnerHTML` trong layout).
+
 ## 2026-12-21 — T1-5 + SUA-BS2 (web): gộp lại hai sửa vòng 2 mà migration T1-5 ghi đè
 
 - Migration mới `web/neon/migrations/20261221140000_t15_sua_bs2_hop_nhat.sql` (chỉ thân hàm; chạy sau `20261221090000_t15_doi_clb.sql`). T1-5 viết lại `app.dau_van_tay_vong2`, `public.vong2_dau_vao`, `public.cong_bo_vong_2` từ bản BS2 gốc nên mất sửa của SUA-BS2 (main đỏ: 4 test `tests/test_sua_bs2_vong2.py`). Nay giữ hành vi T1-5 (lọc `pham_vi`, rẽ nhánh `doi_clb`) và thêm lại: V1 danh sách của (em, buổi) không còn đủ điều kiện không vào động cơ / dấu vân tay (cả `doi_clb`: `app.dau_van_tay_doi`, `app.vong2_dau_vao_doi` lọc theo `vong2_du_dieu_kien_doi`); V2 khoá tư vấn `het_han_loi_moi` trước term, rồi membership, rồi CLB khi công bố (cả `app.cong_bo_doi_clb`).
