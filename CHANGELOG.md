@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — PX5 (web): mô phỏng Gale–Shapley chạy từng vòng trên trang chủ
+
+- Khối SVG trên `/vi` và `/en` (sau «Bốn bước», trước lời mời cuối): học sinh đề nghị → câu lạc bộ giữ chỗ → từ chối, chạy/tạm dừng/bước tới/bước lui/làm lại, phím ← → và cách. Mỗi khung hình là `viewAt(events, step)` trên sự kiện của `runDemo` (`web/src/lib/demo/engine.ts`), không có logic xếp riêng; dùng kịch bản «Cơ bản» (khớp kết quả phần mềm thật). Nhãn «Dữ liệu minh hoạ» luôn hiện.
+- Tải lười: `GsMoPhongLazy` chỉ `import()` phần nặng (engine, fixture, SVG) khi khối sắp cuộn tới (IntersectionObserver, lề 300 px); chỗ giữ `min-block-size` để không xê dịch bố cục. Reduced motion: thay bằng danh sách bước tĩnh theo từng vòng (`groupByRound`).
+- Không đổi kết quả xếp chỗ, độ ưu tiên, RLS, migration hay tiêu đề CSV. Chưa đo Lighthouse (không có trong môi trường phiên này): xem "Needs Truong" ở PR.
+- Files: `web/src/components/trang/{GsMoPhong.tsx,GsMoPhongLazy.tsx,GsMoPhong.css}`, `web/src/lib/demo/vong.ts`, `web/src/app/[locale]/page.tsx`, `web/src/i18n/tin_nhan_khach.ts` (nhóm `moPhong`), nhóm `px5` trong `web/messages/*.json`.
+- Tests: `web/tests/px5_mo_phong.test.ts` (10), cùng `tin_nhan_khach.test.ts`, `i18n.test.ts`, `demo-engine.test.ts`.
 ## 2026-12-21 — SUA-MAIN (web): sửa lỗi typecheck sau khi gộp T1-5 và SUA-BS2
 
 - `web/tests/t15_doi_clb.test.ts`: dữ liệu thử thêm `du_dieu_kien` (SUA-BS2 đã bắt buộc trường này). Chỉ đổi test, không đổi mã sản phẩm. `typecheck`, 824 test web và `next build` đều qua ở máy.
