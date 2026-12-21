@@ -182,7 +182,7 @@
     const o = mot("input");
     o.type = "checkbox"; o.id = "cb-nap-diem-le"; o.checked = S.diemLe;
     o.addEventListener("change", () => {
-      callApi("dat_fa_diem_le", o.checked).then((res) => {
+      chayTai(callApi("dat_fa_diem_le", o.checked), (res) => {
         if (!res.ok) { o.checked = S.diemLe; showErrorToast(res.errors); return; }
         S.diemLe = res.data.diem_le;
       });
