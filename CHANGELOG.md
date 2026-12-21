@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-21 — SUA-MD2-LT4 (web): nhập danh sách lớp chạy lại sau khi gộp MD2 và LT4
+
+- MD2 đổi `nhap_danh_sach` sang 4 tham số (`p_khong_email` mặc định false), còn LT4 (viết song song trên bản A7) tạo lại bản 3 tham số, nên trên main mọi lời gọi `nhap_danh_sach(org, rows, bool)` báo "is not unique" (14 test A7, 7 test MD2, 4 test BM2 đỏ).
+- Migration mới `web/neon/migrations/20261221125500_sua_md2_lt4_nhap_danh_sach.sql`: bỏ bản 3 tham số, dựng lại bản 4 tham số của MD2 với quyền của LT4 (PA chỉ được khi đang mở khoá khẩn cho đúng trường). Không đổi bảng.
+- Kiểm ở máy (Postgres 16): A7, MD2, MD3, MD4, BM2, LT4: 170 test xanh.
+
 ## 2026-12-21 — NF3 (web): thông báo đẩy (Web Push) cho mọi thông báo trong ứng dụng
 
 - Gộp nhánh BS5 (#104, service worker + trang offline) vào đây vì tin đẩy cần service worker; gộp #104 trước PR này.
