@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — PX3 (web): rà lời văn tiếng Việt, thống nhất từ vựng
+
+- `web/messages/vi.json` (không đổi khoá, EN giữ nguyên): trang kết quả, phản hồi và thông báo gửi học sinh gọi học sinh là "em" thay cho "bạn" (17 chuỗi; "các bạn", "bạn khác" giữ nguyên); "Các lựa chọn khác" thành "Các nguyện vọng khác"; lỗi lưu đồng ý không còn nói "lựa chọn".
+- Bảng từ vựng: `docs/ke_hoach/ux/PX3_TU_VUNG.md` (có mục "chưa làm": giọng "bạn" ở trang giới thiệu cần Truong chọn).
+- Tests: `web/tests/tu_vung.test.ts`.
+
 ## 2026-12-20 — PX6 (web): thẻ «Vì sao bạn vào câu lạc bộ này?» trên trang kết quả
 
 - Mỗi buổi, dưới câu lý do chính, học sinh thấy đường đi qua các nguyện vọng: nguyện vọng nào đủ chỗ vì điểm (điểm chuẩn so với điểm của em), nguyện vọng nào quyết bằng bốc thăm (số bạn ngang nhau, số chỗ cuối, số bốc thăm của em, vị trí chờ), nơi em được xếp, và các nguyện vọng sau đó «không cần xét».
