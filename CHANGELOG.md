@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-20 — MD4a (web): thử người dùng Neon Auth "bóng" đăng nhập bằng mã (chỉ thử nghiệm)
+
+- `docs/ke_hoach/MD4A_KET_QUA.md`: trên nhánh thử Neon, người dùng email `<uuid>@ma.clubmatch.invalid` + mật khẩu = mã đăng nhập được không cần xác minh email, nhận cookie phiên và JWT mà RLS (`app.uid()`) chấp nhận; người dùng tạo thẳng bằng SQL (scrypt kiểu Better Auth) cũng đăng nhập được. Đăng ký qua API bị giới hạn tần suất (429) nên MD4 tạo người dùng bóng bằng SQL.
+- `web/scripts/md4a_thu_tai_khoan_bong.mjs`: script thử (chỉ đọc biến môi trường, không in mã); không phải tính năng, không chạy trong CI thường.
 ## 2026-12-20 — BM6 + BM7 (web): Content-Security-Policy có nonce, HSTS, npm audit trong CI
 
 - BM6: `web/src/lib/bao_mat/csp.ts` (mới) dựng CSP theo từng yêu cầu: script chỉ chạy khi mang nonce của trang (+ `'strict-dynamic'` cho script do chúng nạp: Turnstile, PostHog), không `'unsafe-inline'`/`'unsafe-eval'` ở bản build; khung chỉ Turnstile; kết nối chỉ chính trang, Turnstile, máy chủ PostHog (`NEXT_PUBLIC_POSTHOG_HOST` + máy tài sản), Vercel Blob (tải bài MEDIA); `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. `web/src/proxy.ts` đặt nonce vào header CSP của yêu cầu (Next tự gắn nonce cho mọi script) và của phản hồi, giữ các header next-intl đã đè. `web/src/app/[locale]/layout.tsx` gọi `connection()`: mọi trang vẽ theo yêu cầu (trang dựng sẵn không có nonce). `web/next.config.ts`: `Strict-Transport-Security: max-age=63072000; includeSubDomains`.
@@ -46,6 +50,7 @@
   - `public.w4_cham_xong`: trả true cho id không tồn tại hoặc của trường khác (cho biết đã chấm xong).
   - `public.w4_danh_tinh_mo`: trả true cho thử thách QUIZ của trường khác.
 - `.github/workflows/web.yml`: thêm file test vào job `rls`. Toàn bộ ma trận RLS chạy lại ở máy (Postgres 16): 1 651 test xanh.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.

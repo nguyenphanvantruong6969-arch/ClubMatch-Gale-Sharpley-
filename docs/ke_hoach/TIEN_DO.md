@@ -4,6 +4,7 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 
 | Mã | Trạng thái (chưa / đang / xong / chặn) | Ngày | Tệp đã sửa | Test mới | Ghi chú |
 |---|---|---|---|---|---|
+| MD4a (web: thử người dùng Neon Auth bóng đăng nhập bằng mã, trên nhánh thử Neon) | xong: ĐƯỢC | 2026-12-20 | docs/ke_hoach/MD4A_KET_QUA.md, web/scripts/md4a_thu_tai_khoan_bong.mjs | thử thật 8/8 đạt trên nhánh md4a-thu | MD4 tạo người dùng bóng bằng SQL (đăng ký qua API bị 429) |
 | W2-L1 (web) (lược đồ định danh + RLS + ma trận test) | xong (chờ checker L1) | 2026-12-10 | web/supabase/migrations/20261210120000_w2_dinh_danh.sql, web/supabase/tests/stub_supabase.sql, .github/workflows/web.yml, CHANGELOG.md | tests/test_w2_rls.py (258 ca) | RLS bật 10/10 bảng; chạy lại migration an toàn; kiem_nhanh 7/7; đăng nhập/đổi mã/tạo trường qua hàm ở L3 |
 | C2-FIX1 (web) (hộp Turnstile vẽ bằng tay, hiện cả khi tới trang đăng nhập bằng điều hướng phía khách) | xong | 2026-12-12 | web/src/components/TurnstileWidget.tsx, web/src/lib/auth/turnstile_widget.ts, web/src/components/SignInForm.tsx, CHANGELOG.md | web/tests/auth/turnstile_widget.test.ts (6 ca) | Kiểm trên trang thật sau khi gộp |
 | C1-FIX1 (web) (cấp service_role cho vai chạy migration mọi lần; policy bọc (select app.uid())) | xong (chờ Truong duyệt PR) | 2026-12-12 | web/neon/migrations/20261212140000_c1_fix1_quyen_va_policy.sql, tests/test_c1_neon.py, CHANGELOG.md | tests/test_c1_fix1.py (4 ca) | Chạy migration lên nhánh chính Neon sau khi gộp |
