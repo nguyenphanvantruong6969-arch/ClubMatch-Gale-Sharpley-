@@ -352,7 +352,7 @@
       },
       {
         "title": "Cookie và bộ nhớ trên máy của em",
-        "body": "ClubMatch chỉ đặt cookie của chính mình. Không có cookie quảng cáo và không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ em ở trạng thái đăng nhập; mất khi đăng xuất hoặc hết phiên.\n\n• cm_tb: nhận ra thiết bị đã dùng để báo khi có thiết bị lạ vào bằng mã của em; giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ mã mời hoặc bước vào bằng mã trong vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm em chọn; giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của em về cookie ở bảng này; giữ 180 ngày rồi hỏi lại.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chống phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn (chỉ khi em bật): đo lường truy cập bằng PostHog, mô tả ở mục «Công cụ đo lường». Mặc định tắt. Em bật, tắt hoặc xem lại bất cứ lúc nào bằng nút «Cài đặt cookie» ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu «không theo dõi» (GPC hoặc DNT) thì chúng tôi coi như em đã từ chối.\n\nEm dưới 16 tuổi: hãy hỏi phụ huynh hoặc thầy cô trước khi bật tuỳ chọn nào."
+        "body": "ClubMatch chỉ dùng cookie của chính mình. Không có cookie quảng cáo, và chúng tôi không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ em đăng nhập, mất khi em đăng xuất hoặc hết phiên.\n\n• cm_tb: nhớ thiết bị em đã dùng, để báo cho em khi có thiết bị lạ vào bằng mã của em. Giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ tạm mã mời hoặc bước đang làm khi vào bằng mã, từ vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm em chọn. Giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của em ở bảng cookie. Giữ 180 ngày, sau đó hỏi lại.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chặn phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn: nếu em đồng ý, chúng tôi đo lượt truy cập bằng PostHog (xem mục «Công cụ đo lường (PostHog)»). Công cụ này không đặt cookie. Mặc định tắt. Em bật, tắt hoặc xem lại bất cứ lúc nào qua nút «Cài đặt cookie» ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu «không theo dõi» (GPC hoặc DNT), chúng tôi coi như em đã từ chối.\n\nEm dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật."
       },
       {
         "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
@@ -2969,18 +2969,18 @@
   "ck": {
     "nhan": "Cookie và đo lường",
     "tieuDe": "Cookie và đo lường",
-    "moTa": "ClubMatch dùng vài cookie thiết yếu để đăng nhập và nhớ chế độ sáng / đêm; những cookie này không cần hỏi. Ngoài ra có một công cụ đo lường truy cập (PostHog) giúp biết trang nào chậm hoặc lỗi. Công cụ này chỉ chạy khi em đồng ý, và em đổi ý lúc nào cũng được.",
-    "treEm": "Em dưới 16 tuổi: hãy hỏi phụ huynh hoặc thầy cô trước khi bật đo lường.",
+    "moTa": "ClubMatch cần vài cookie để đăng nhập và nhớ chế độ sáng / đêm; phần này không cần em đồng ý. Ngoài ra, chúng tôi muốn đo xem trang nào tải chậm hoặc bị lỗi (bằng PostHog). Việc này chỉ bắt đầu khi em đồng ý, và em đổi ý lúc nào cũng được.",
+    "treEm": "Em dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật.",
     "tuChoi": "Từ chối tất cả",
     "chapNhan": "Chấp nhận tất cả",
     "tuyChon": "Chọn từng loại",
     "luu": "Lưu lựa chọn",
     "dong": "Đóng",
     "thietYeu": "Thiết yếu",
-    "thietYeuMoTa": "Đăng nhập, bảo mật, nhớ thiết bị đã dùng và chế độ sáng / đêm. Luôn bật vì thiếu thì trang không chạy.",
+    "thietYeuMoTa": "Để đăng nhập, bảo mật, nhận ra thiết bị và nhớ chế độ sáng / đêm. Luôn bật vì thiếu thì trang không chạy được.",
     "doLuong": "Đo lường truy cập (PostHog)",
-    "doLuongMoTa": "Đường dẫn trang đã xem (bỏ phần sau dấu ? và #), loại trình duyệt, loại thiết bị và lỗi của trang. Không cookie, không hồ sơ cá nhân, không ghi lại thao tác hay nội dung em nhập. Mặc định: tắt.",
-    "gpc": "Trình duyệt của em đang gửi tín hiệu «không theo dõi», nên đo lường luôn tắt.",
+    "doLuongMoTa": "Ghi lại trang em xem (không kèm phần sau dấu ? và #), loại trình duyệt, loại thiết bị và lỗi của trang. Không dùng cookie, không lập hồ sơ, không ghi lại thao tác hay nội dung em nhập. Mặc định: tắt.",
+    "gpc": "Trình duyệt của em đang gửi tín hiệu «không theo dõi» nên đo lường luôn tắt.",
     "chinhSach": "Xem <privacy>Chính sách quyền riêng tư</privacy>.",
     "moLai": "Cài đặt cookie",
     "daLuu": "Đã lưu lựa chọn của em."

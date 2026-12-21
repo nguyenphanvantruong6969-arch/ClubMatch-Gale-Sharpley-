@@ -352,7 +352,7 @@
       },
       {
         "title": "Cookies and storage on your device",
-        "body": "ClubMatch sets only its own cookies. There are no advertising cookies and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; ends on sign-out or when the session expires.\n\n• cm_tb: recognises devices you have used so we can warn you if an unfamiliar device signs in with your code; kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: remember an invitation code or a code sign-in step for minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose; kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel; kept 180 days, then we ask again.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software, operated by Cloudflare.\n\nOptional (only if you turn it on): traffic measurement with PostHog, described in the “Analytics” section. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT) we treat it as a refusal.\n\nIf you are under 16, please ask a parent or teacher before turning anything on."
+        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
       },
       {
         "title": "With an account: what we collect and why",
@@ -2969,17 +2969,17 @@
   "ck": {
     "nhan": "Cookies and analytics",
     "tieuDe": "Cookies and analytics",
-    "moTa": "ClubMatch uses a few essential cookies to sign you in and remember light / dark mode; these need no consent. We also have one traffic-measurement tool (PostHog) that shows which pages are slow or failing. It runs only if you agree, and you can change your mind at any time.",
-    "treEm": "If you are under 16, please ask a parent or teacher before turning analytics on.",
+    "moTa": "ClubMatch needs a few cookies to sign you in and remember light / dark mode; those need no consent. We would also like to measure which pages are slow or failing (with PostHog). That starts only if you agree, and you can change your mind at any time.",
+    "treEm": "If you are under 16, ask a parent or teacher to look at this with you before turning it on.",
     "tuChoi": "Reject all",
     "chapNhan": "Accept all",
     "tuyChon": "Choose by type",
     "luu": "Save choices",
     "dong": "Close",
     "thietYeu": "Essential",
-    "thietYeuMoTa": "Sign-in, security, remembering the device you used, and light / dark mode. Always on because the site cannot work without them.",
+    "thietYeuMoTa": "For signing in, security, recognising your device and light / dark mode. Always on, because the site cannot work without them.",
     "doLuong": "Traffic measurement (PostHog)",
-    "doLuongMoTa": "The path of pages viewed (everything after ? and # removed), browser type, device type and page errors. No cookies, no personal profile, no recording of what you do or type. Default: off.",
+    "doLuongMoTa": "Records which pages you view (without anything after ? or #), your browser type, device type and page errors. No cookies, no profile, no recording of what you do or type. Default: off.",
     "gpc": "Your browser is sending a “do not track” signal, so measurement stays off.",
     "chinhSach": "See the <privacy>Privacy Policy</privacy>.",
     "moLai": "Cookie settings",
