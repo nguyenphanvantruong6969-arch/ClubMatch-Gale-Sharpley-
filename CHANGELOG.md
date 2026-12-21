@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-21 — PX3-FIX1 (web): xưng hô trung tính về tuổi, «em» → «bạn» / «học sinh»
+
+- Truong: «Change em into a more age neutral term». `web/messages/vi.json`: mọi chỗ xưng «em» với người dùng (≈250 chuỗi: trang kết quả, đăng ký, thử thách, thông báo, lỗi, cookie, chính sách quyền riêng tư) đổi thành «bạn»; chỗ «em» là danh từ chỉ học sinh (giao diện thầy cô và quản trị: «{n} em», «từng em», «mỗi em», «em này», «số em»…) đổi thành «học sinh». Giữ nguyên «trẻ em» (thuật ngữ pháp lý của Nghị định 13/2023) và tên tham số `{em}` của chuỗi.
+- Sửa tay các câu đổi máy móc dễ nhập nhằng (vd. «kết quả của bạn hay của người khác»). `DESIGN.md`: ví dụ tiêu đề «Kết quả của bạn».
+- Tests: `web/tests/tu_vung.test.ts` (PX3 từng khoá giọng «em»; nay khoá ngược lại: không chuỗi nào còn xưng «em», trừ «trẻ em»), cập nhật câu mong đợi ở `lam_bai_thanh_phan`, `thu_thach_thanh_phan`, `vao_loi_vao`. Không đổi tiếng Anh và kiosk Python.
+
 ## 2026-12-21 — PX2-FIX2 (web): chỉ còn hai giao diện, Sáng (mặc định) và Đêm; đổi mượt
 
 - Bỏ chế độ «theo thiết bị»: `web/src/lib/giao_dien/che_do.ts` chỉ có `light` / `dark`; cookie `cm_theme` thiếu, rỗng hoặc giá trị lạ (kể cả cookie cũ `system`) là SÁNG. `web/src/app/tokens.css` bỏ khối `@media (prefers-color-scheme: dark)`: máy đang để tối vẫn hiện sáng cho tới khi người dùng bấm. Layout luôn đặt `data-theme` và `<meta name="theme-color">` theo cookie (`MAU_THANH`), nên không nháy khi tải trang. Nút ở đầu trang đổi qua lại Sáng ⇄ Đêm (`ChuyenCheDo.tsx`, bỏ khoá dịch `px2.system`).

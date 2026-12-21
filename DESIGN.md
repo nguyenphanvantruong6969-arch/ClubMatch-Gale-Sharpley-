@@ -181,7 +181,7 @@ figures instead.
 ### Hierarchy
 - **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
   only. Max ratio 1.8× min, so 200 % zoom still works.
-- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả của em").
+- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả của bạn").
 - **Title** (600, 1.25rem, 1.3): section and club names.
 - **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
 - **Label** (500, 0.875rem, 0.01em): form labels, table headers, chips. Sentence case, never all caps.
