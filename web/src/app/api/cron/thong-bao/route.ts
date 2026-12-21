@@ -1,5 +1,7 @@
 import { sqlDichVu } from "@/lib/db/admin";
 import { donNeuBat } from "@/lib/luu_giu/don";
+import { xoaTepCho } from "@/lib/luu_giu/xoa_tep";
+import { xoaBlobMedia } from "@/lib/media/kho";
 import { cauHinhThu, dungBiMat, guiHangLoat, tranNgay, type ThuCanGui } from "@/lib/thong_bao/email";
 
 export const dynamic = "force-dynamic";
@@ -31,12 +33,14 @@ export async function GET(req: Request) {
     const hetHan = q?.data?.clb_het_han ?? 0;
     // LT1: dọn dữ liệu tạm hết hạn, chỉ khi DON_DU_LIEU=1 (mặc định không xoá gì). Hỏng ở đây không chặn việc gửi nhắc.
     const don = await donNeuBat(sql as never, process.env);
+    // LT2: tệp Blob của học sinh đã bị xoá hẳn (cũng chỉ khi DON_DU_LIEU=1).
+    const tep = await xoaTepCho(sql as never, xoaBlobMedia(), process.env);
     const cfg = cauHinhThu(process.env);
-    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, ...don } });
+    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, ...don, ...tep } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
     const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
     if (hong.length) await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
-    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, ...don } });
+    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, ...don, ...tep } });
   } catch {
     return tra(500, { ok: false, data: null, errors: [{ code: "loi_chung", params: {} }] });
   }
