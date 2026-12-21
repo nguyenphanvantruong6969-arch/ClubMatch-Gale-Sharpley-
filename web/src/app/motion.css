@@ -36,7 +36,7 @@ html[data-giu-yen] :is(main > *, .text-effect .w, .pl, .pl-club, .pl-student, .s
 .skel { display: grid; gap: var(--s-sm); }
 .skel-line {
   block-size: 1rem; border-radius: var(--r-sm); background: var(--surface-2);
-  background-image: linear-gradient(90deg, transparent 0, oklch(0.992 0.004 75 / 0.7) 50%, transparent 100%);
+  background-image: linear-gradient(90deg, transparent 0, var(--sheen) 50%, transparent 100%);
   background-size: 200% 100%; background-repeat: no-repeat; background-position: 150% 0;
 }
 .skel-line.is-title { block-size: 2rem; inline-size: min(28rem, 70%); }
@@ -157,7 +157,7 @@ html[data-giu-yen] :is(main > *, .text-effect .w, .pl, .pl-club, .pl-student, .s
 
     /* Đầu trang nổi bóng khi đã cuộn. */
     .site-header { animation: cm-header-lift linear both; animation-timeline: scroll(root block); animation-range: 0 6rem; }
-    @keyframes cm-header-lift { to { box-shadow: 0 1px 0 var(--border), 0 6px 20px oklch(0.235 0.014 55 / 0.08); } }
+    @keyframes cm-header-lift { to { box-shadow: 0 1px 0 var(--border), 0 6px 20px var(--ink-tint); } }
 
     .reveal, .reveal-group > * {
       animation: cm-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;
@@ -183,7 +183,7 @@ html[data-giu-yen] :is(main > *, .text-effect .w, .pl, .pl-club, .pl-student, .s
 /* Spotlight trong dải đầu trang: chấm sáng theo con trỏ (vị trí do Spotlight đặt bằng biến CSS). */
 .spotlight {
   position: absolute; inset: 0; pointer-events: none; opacity: var(--sl-o, 0); transition: opacity 300ms var(--ease-out);
-  background: radial-gradient(28rem circle at var(--sl-x, 50%) var(--sl-y, 50%), oklch(0.992 0.004 75 / 0.28), transparent 60%);
+  background: radial-gradient(28rem circle at var(--sl-x, 50%) var(--sl-y, 50%), var(--spot), transparent 60%);
 }
 .band { position: relative; }
 .band > .wrap { position: relative; }

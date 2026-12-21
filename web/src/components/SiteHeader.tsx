@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import ChuyenCheDo from "./ChuyenCheDo";
 import Logo from "./Logo";
 import LocaleSwitch from "./LocaleSwitch";
 import MenuPopover from "./MenuPopover";
@@ -22,6 +23,7 @@ export default function SiteHeader() {
           <NavLinks />
         </nav>
         <div className="header-tools">
+          <ChuyenCheDo />
           <LocaleSwitch />
           <TaiKhoanNav kieu="dau" />
           <MenuPopover />

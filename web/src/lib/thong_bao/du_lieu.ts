@@ -6,11 +6,15 @@ import type { Kq, Rest } from "@/lib/db/rest";
  */
 export type LoaiThongBao = "bien_nhan_nop" | "nhac_han_48h" | "nhac_han_6h" | "nhac_dang_ky" | "ket_qua_cong_bo"
   | "khieu_nai_moi" | "khieu_nai_tra_loi" | "danh_sach_san_sang" | "moi_vao_clb" | "loi_moi_huy"
-  | "vang_canh_bao" | "tra_cho_vang" | "phu_huynh_lien_ket" | "phu_huynh_bo_lien_ket" | "truong_dang_ky_moi" | "truong_duoc_duyet" | "truong_bi_tu_choi" | "vong_2_mo" | "vong_2_ket_qua" | "khao_sat_tuan3";
+  | "vang_canh_bao" | "tra_cho_vang" | "phu_huynh_lien_ket" | "phu_huynh_bo_lien_ket" | "truong_dang_ky_moi" | "truong_duoc_duyet" | "truong_bi_tu_choi" | "vong_2_mo" | "vong_2_ket_qua" | "khao_sat_tuan3"
+  | "co_hoi_2_mo" | "co_hoi_2_ket_qua" | "co_hoi_2_roi_clb" | "co_hoi_2_vao_clb" | "co_hoi_2_con" | "doi_cho_tay" | "thong_bao_clb"
+  | "dang_nhap_thiet_bi_moi";
 export const LOAI_BIET: readonly LoaiThongBao[] = [
   "bien_nhan_nop", "nhac_han_48h", "nhac_han_6h", "nhac_dang_ky", "ket_qua_cong_bo", "khieu_nai_moi", "khieu_nai_tra_loi",
   "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket",
   "truong_dang_ky_moi", "truong_duoc_duyet", "truong_bi_tu_choi", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3",
+  "co_hoi_2_mo", "co_hoi_2_ket_qua", "co_hoi_2_roi_clb", "co_hoi_2_vao_clb", "co_hoi_2_con", "doi_cho_tay", "thong_bao_clb",
+  "dang_nhap_thiet_bi_moi",
 ];
 
 export type MucThongBao = {
