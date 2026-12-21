@@ -1,5 +1,5 @@
 import "server-only";
-import { BlobNotFoundError, get, head } from "@vercel/blob";
+import { BlobNotFoundError, del, get, head, list } from "@vercel/blob";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import { sqlDichVu } from "@/lib/db/admin";
 
@@ -69,5 +69,27 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
         throw e;
       }
     },
+  };
+}
+
+/**
+ * LT2: xoá hẳn trên kho các mục trong hàng đợi (tương đối với TIEN_TO). Mục kết thúc bằng "/" là THƯ MỤC của một lượt làm:
+ * liệt kê mọi tệp trong đó (kể cả tệp đã tải lên mà chưa xác nhận) rồi xoá. null nếu chưa cấu hình kho.
+ */
+export function xoaBlobMedia(env: Record<string, string | undefined> = process.env): ((muc: string[]) => Promise<void>) | null {
+  const token = env.BLOB_READ_WRITE_TOKEN ?? "";
+  if (!/^vercel_blob_rw_[A-Za-z0-9_]+$/.test(token)) return null;
+  return async (muc) => {
+    const duong: string[] = [];
+    for (const m of muc) {
+      if (!m.endsWith("/")) { duong.push(TIEN_TO + m); continue; }
+      let cursor: string | undefined;
+      do {
+        const r = await list({ prefix: TIEN_TO + m, cursor, limit: 1000, token });
+        duong.push(...r.blobs.map((b) => b.pathname));
+        cursor = r.hasMore ? r.cursor : undefined;
+      } while (cursor);
+    }
+    if (duong.length) await del(duong, { token });
   };
 }
