@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-15 — BS3 (web): biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / Lưu PDF)
+
+- `web/neon/migrations/20261215120000_bs3_bien_ban.sql`: `public.bien_ban_boc_tham(term, run)` (admin: hạt giống, giờ khoá, dấu vết dữ liệu, người chạy, số kết quả do bốc thăm / do dữ liệu; ghép `cong_bang`) và `public.phieu_giai_trinh(term, ms)` (admin: mọi em; học sinh: chỉ phiếu mình; giáo viên CLB: chỉ hàng và dòng của CLB mình; chủ nhiệm: lớp được gán; ngoài admin từ PUBLISHED). Chỉ đọc, không bảng mới, không số bốc thăm của từng em.
+- `web/src/lib/phan_bo/bien_ban.ts` (hàm đọc, `nguonQuyetDinh`, `baoCaoTongHop` ghép D1 + C3 + C4 + C6, không đường ghi), `web/src/components/bien_ban/{BienBanView,PhieuView,BaoCaoView}.tsx`, trang `/a/[org]/hoc-ky/[term]/{bien-ban,phieu,bao-cao}`, `/t/[org]/phieu`, `/s/[org]/phieu`; liên kết từ trang xếp (admin), kết quả (học sinh), lớp (giáo viên). Khối `bs3` trong `web/messages/{vi,en}.json`. Lần xếp thử ghi «mô phỏng».
+- Tests: `tests/test_bs3_bien_ban.py` (28, đã thêm vào dòng pytest của job `rls`), `web/tests/bien_ban.test.ts` (7).
+
 ## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
 
 - `tests/test_bm2_quet_definer.py` (mới, 10 test) đọc `pg_proc` nên tự quét cả hàm thêm sau này (hiện 154 hàm ở schema `public` và `app`): (1) mọi hàm có `set search_path = ''`; (2) `anonymous`/PUBLIC không có EXECUTE, trừ `app.uid()` và `app.chi_doc_dang_bat()` (danh sách cho phép ghi rõ lý do); (3) admin, học sinh, phụ trách CLB của trường A gọi mỗi hàm trên id của trường B (2 727 lần mỗi vai; đối số sinh theo kiểu và tên đối số, mỗi giá trị thử ít nhất một lần; mỗi lần gọi bị huỷ ngay): kết quả không chứa chuỗi đánh dấu, hạt giống, mã mời / mã phụ huynh hay id nào khác của trường B (id đọc thẳng từ mọi dòng của B trong CSDL), hàm vị từ chỉ được trả false/null, và không dòng nào của trường B đổi (dấu vân tay mọi bảng; bảng mới không nối được về trường thì test báo lỗi). Gieo đủ 40 bảng cho cả hai trường. Ba test tự kiểm: bắt được hàm cố ý rò, hàm cố ý sửa dữ liệu B, và lời gọi chạy đúng vai + uid.
