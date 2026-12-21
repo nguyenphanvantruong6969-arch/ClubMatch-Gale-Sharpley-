@@ -84,7 +84,8 @@ export default async function Page({ params, searchParams }: {
           {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/bao-cao`)}>{lk("baoCao")}</a></p>
       )}
       {daCongBo && runs.some((r) => r.chosen_at) && (
-        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}>{b2("admin.moTrang")}</a></p>
+        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}>{b2("admin.moTrang")}</a>
+          <a className="btn btn-secondary" href={`${hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}?pv=doi_clb`}>{b2("admin.doiClb.moTrang")}</a></p>
       )}
       {xepDuoc && (
         <form action={xepThuAction} className="row-actions">

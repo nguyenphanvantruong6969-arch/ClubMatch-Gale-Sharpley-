@@ -79,7 +79,9 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                 <p className="notice-text">
                   {d.ly_do === "tra_cho"
                     ? t("cho.daTra", { buoi: tenBuoi.get(d.day_id) ?? "" })
-                    : t("cho.daVao", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })}
+                    : d.ly_do === "co_hoi_2"
+                      ? t("cho.daDoiCoHoi2", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })
+                      : t("cho.daVao", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })}
                   <span className="muted"> · {fmt.format(new Date(d.at))}</span>
                 </p>
               </li>
