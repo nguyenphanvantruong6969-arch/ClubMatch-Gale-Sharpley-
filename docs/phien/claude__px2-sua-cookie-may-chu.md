@@ -8,14 +8,15 @@ PX2-FIX1. After PR #129 (PX2 night mode + PX7 palette) merged, the theme choice 
 ## Plan
 - [x] PX0 scan file, PX1 primitives, PX2 night mode, PX7 palette (PRs #126, #129 merged into main)
 - [x] PX2-FIX1: server-side cookie read (PR #139, base main)
+- [x] Resolve conflicts with main (merge, no rebase)
 - [ ] CI green on #139; fix red myself (max 3 rounds per failure)
 - [ ] Optional follow-up only if Truong asks: merge #139
 
 ## Current state (overwrite each handoff)
-- Done so far: PX0, PX1, PX2, PX7 merged by Truong. #139 open with the layout fix: `layout.tsx` (cookies() + `cheDoTuCookie`), `che_do.ts` (removed `TAP_LENH_CHE_DO`), `px2_che_do_toi.test.ts`, CHANGELOG entry.
-- In progress: waiting for GitHub Actions on #139 (head after commit "PX2-FIX1").
-- Tests: web vitest 1047 pass, typecheck, lint, `next build` clean, `kiem_nhanh.py` 7/7 (local). Build output checked: cookie `cm_theme=dark` renders `data-theme="dark"`.
-- Open problems: Vercel previews fail with "api-deployments-free-per-day" rate limit (plan limit, not code). Landing LCP simulated median 3.3 s (real throttled 768 ms) is a note, not a blocker.
+- Done so far: PX0, PX1, PX2, PX7 merged by Truong (#126, #129). #139 holds the server-side cookie fix. `main` was merged into the branch at 21/12 (conflicts in CHANGELOG.md and layout.tsx resolved: keep `cheDoTuCookie` read and `DangKyOffline`).
+- In progress: waiting for GitHub Actions on #139 (head `273a9f4` after the merge). PR is mergeable; earlier runs were cancelled only because the PR was conflicting.
+- Tests: web vitest 1079 pass, typecheck, lint clean, `kiem_nhanh.py` 7/7 (local, after the merge).
+- Open problems: Vercel previews fail with `api-deployments-free-per-day` (plan limit; already commented once on #139). Landing LCP is a note only.
 
 ## Decisions and gotchas (keep short)
 - Do not merge; Truong merges. Do not push to other people's PR branches.
@@ -40,3 +41,4 @@ PX2-FIX1. After PR #129 (PX2 night mode + PX7 palette) merged, the theme choice 
 |---|---|---|---|
 | 2026-12-20 | Sonnet | PX0, PX1, PX2, PX7 coded, PRs #126/#129/#130 | planner batch applied |
 | 2026-12-21 | Sonnet | #126 and #129 merged by Truong; found inline script blocked by CSP nonce; opened #139 | context ~400k handoff |
+| 2026-12-21 | Sonnet | Merged main into #139 (layout and CHANGELOG conflicts), tests green, pushed | second ~400k handoff; waiting on CI |
