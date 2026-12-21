@@ -1216,6 +1216,9 @@
     "signOut": "Sign out",
     "nhapMaMoi": "Enter an invite code",
     "laPhuHuynh": "I am a parent",
+    "coPhieuMa": "Got a code sheet from your teacher?",
+    "vaoBangMa": "Sign in with a personal code",
+    "laQuanTri": "Want to use it for your school?",
     "dangKyTruong": "Register a new school"
   },
   "errors": {
