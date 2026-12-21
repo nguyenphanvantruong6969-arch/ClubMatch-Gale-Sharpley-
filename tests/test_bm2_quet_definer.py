@@ -339,6 +339,8 @@ begin
     if 'user_id' = any (r.cot) then dk := dk || format('user_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
     if r.relname = 'organization' then dk := dk || format('id = %L', p_org); end if;
     if r.relname = 'school_application' then dk := dk || format('applicant_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
+    -- MD4: bộ đếm lượt vào bằng mã; dòng 'truong' có khoa = id trường, dòng 'ip'/'toan_cuc' là của cả nền tảng.
+    if r.relname = 'lan_thu_ma_dang_nhap' then dk := dk || format('loai = %L and khoa = %L', 'truong', p_org::text); end if;
     if r.relname = 'guardian_link' then dk := dk || format('student_user_id in (select user_id from public.membership where org_id = %L)', p_org); end if;
     if cardinality(dk) = 0 then
       -- Bảng mới không nối được về trường nào: phải khai báo ở đây, không được bị bỏ qua lặng lẽ.
