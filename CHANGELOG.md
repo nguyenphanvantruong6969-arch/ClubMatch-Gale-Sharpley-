@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-21 — SUA-BS2 (web): danh sách vòng 2 cũ không còn giành chỗ; thứ tự khoá khi công bố vòng 2
+
+- Lỗi: em nộp danh sách vòng 2 rồi nhận lời mời danh sách chờ (C6) thì không còn đủ điều kiện, nhưng danh sách cũ vẫn vào động cơ, chiếm chỗ trống rồi bị bỏ khi ghi (em không đủ điều kiện), nên chỗ bị phí và em xếp sau (vẫn đủ điều kiện) không có chỗ.
+- Migration mới `web/neon/migrations/20261221070000_sua_bs2_vong2_ds_du_dieu_kien.sql` (chỉ CREATE OR REPLACE; không đổi bảng, chữ ký, quyền; chạy sau `20261220103000_bm2_vi_tu_cung_truong.sql`):
+  - V1 `public.vong2_dau_vao` (`nguyen_vong`) và `app.dau_van_tay_vong2` (phần danh sách) nối `round2_preference` với `app.vong2_du_dieu_kien(term)` theo (membership, buổi). Bảng `round2_preference` không bị xoá.
+  - V2 `public.cong_bo_vong_2` lấy khoá tư vấn dọn lời mời của học kỳ (cùng khoá `app.het_han_loi_moi`) trước, rồi term, cửa vòng 2, membership các em được xếp (FOR NO KEY UPDATE, theo id), CLB (theo id), rồi mới kiểm lại dấu vân tay. Trước: công bố giữ term và đợi CLB, `tra_loi_loi_moi` giữ CLB và cần khoá KEY SHARE trên term -> bế tắc 40P01.
+- `web/src/lib/phan_bo/vong2_dau_vao.ts`: `dungNguonVong2` cũng bỏ danh sách của (em, buổi) không nằm trong `du_dieu_kien` (lớp thứ hai).
+- Tests: `tests/test_sua_bs2_vong2.py` (5, thêm vào job `rls`: đầu vào không có danh sách cũ, dấu vân tay, đầu cuối với động cơ kiosk thật — đổi hạt giống để em có LD đứng trước, chỗ về em xếp sau —, công bố và nhận lời mời trên hai kết nối thật cả hai thứ tự: không 40P01, mỗi em một chỗ, không vượt sức chứa). Trên mã cũ 4/5 test đỏ (thứ tự "nhận trước" ra `deadlock detected`). `web/tests/vong2_dau_vao.test.ts` (+2). Dữ liệu MÔ PHỎNG.
+
 ## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
 
 - `tests/test_bm2_quet_definer.py` (mới, 10 test) đọc `pg_proc` nên tự quét cả hàm thêm sau này (hiện 154 hàm ở schema `public` và `app`): (1) mọi hàm có `set search_path = ''`; (2) `anonymous`/PUBLIC không có EXECUTE, trừ `app.uid()` và `app.chi_doc_dang_bat()` (danh sách cho phép ghi rõ lý do); (3) admin, học sinh, phụ trách CLB của trường A gọi mỗi hàm trên id của trường B (2 727 lần mỗi vai; đối số sinh theo kiểu và tên đối số, mỗi giá trị thử ít nhất một lần; mỗi lần gọi bị huỷ ngay): kết quả không chứa chuỗi đánh dấu, hạt giống, mã mời / mã phụ huynh hay id nào khác của trường B (id đọc thẳng từ mọi dòng của B trong CSDL), hàm vị từ chỉ được trả false/null, và không dòng nào của trường B đổi (dấu vân tay mọi bảng; bảng mới không nối được về trường thì test báo lỗi). Gieo đủ 40 bảng cho cả hai trường. Ba test tự kiểm: bắt được hàm cố ý rò, hàm cố ý sửa dữ liệu B, và lời gọi chạy đúng vai + uid.
