@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-21 — VAO-LINK (web): trang đăng nhập có lối vào «Vào bằng mã cá nhân» và «Đăng ký trường mới»
+
+- `web/src/app/[locale]/sign-in/page.tsx`: khi chưa đăng nhập, thêm hai liên kết dưới biểu mẫu: `/vao` (học sinh có phiếu mã) và `/register-school` (thầy cô). Trước đó `/vao` không được liên kết từ đâu, học sinh chỉ vào được bằng QR hoặc gõ địa chỉ.
+- `web/messages/{vi,en}.json`: `auth.coPhieuMa`, `auth.vaoBangMa`, `auth.laQuanTri`.
+- Tests: `web/tests/vao_loi_vao.test.ts`.
+
 ## 2026-12-21 — PX2-FIX1 (web): chế độ sáng / đêm đọc cookie ở máy chủ
 
 - Sau #112 (CSP có nonce) script nội tuyến trong `<head>` của PX2 bị chặn, nên lựa chọn giao diện bằng cookie không có tác dụng. `web/src/app/[locale]/layout.tsx` nay đọc cookie `cm_theme` ở máy chủ (`cheDoTuCookie`) và đặt `data-theme` trên `<html>`; bỏ `TAP_LENH_CHE_DO`. Layout đã vẽ động từ BM6 nên không mất bản tĩnh. Đã kiểm trên bản build: có cookie thì HTML có `data-theme="dark"`.

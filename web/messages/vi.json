@@ -1216,6 +1216,9 @@
     "signOut": "Đăng xuất",
     "nhapMaMoi": "Nhập mã mời",
     "laPhuHuynh": "Tôi là phụ huynh",
+    "coPhieuMa": "Em có phiếu mã của thầy cô?",
+    "vaoBangMa": "Vào bằng mã cá nhân",
+    "laQuanTri": "Thầy cô muốn dùng cho trường mình?",
     "dangKyTruong": "Đăng ký trường mới"
   },
   "errors": {
