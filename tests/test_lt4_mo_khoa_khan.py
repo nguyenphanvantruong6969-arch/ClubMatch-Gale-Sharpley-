@@ -103,3 +103,22 @@ def test_K2_khong_noi_dai_khi_dang_mo(pg):  # noqa: F811
     rc, out, err = _as(pg, "z1", DONG + _mo(ORG1), "select public.mo_khoa_khan('%s', 'Mo them lan nua cho chac')::text;" % ORG1)
     assert rc == 0, err
     assert json.loads(out.strip().splitlines()[-1])["errors"][0]["code"] == "dang_mo_khoa"
+
+
+def test_K1_ham_md2_lt2_cung_can_mo_khoa(pg):  # noqa: F811
+    """nhap_danh_sach (bản 4 tham số của MD2) và các hàm / bảng xoá theo yêu cầu (LT2): PA chỉ dùng được khi đã mở khoá."""
+    goi = ("select (public.nhap_danh_sach('%s', '[{\"email\": \"a@x.vn\"}]'::jsonb, true, false))::text;" % ORG1,
+           "select public.ds_yeu_cau_xoa('%s')::text;" % ORG1)
+    for sql in goi:
+        rc, out, err = _as(pg, "z1", DONG, sql)
+        assert rc == 0, err
+        assert json.loads(out.strip().splitlines()[-1])["errors"][0]["code"] == "khong_du_quyen", sql
+        rc, out, err = _as(pg, "z1", DONG + _mo(ORG1), sql)
+        assert rc == 0, err
+        assert json.loads(out.strip().splitlines()[-1])["ok"], (sql, out)
+    # Không còn bản 3 tham số (anonymous gọi được) do khôi phục nhầm.
+    rc, out, err = _as(pg, "z1", "", "select count(*) from pg_proc where proname = 'nhap_danh_sach';")
+    assert rc == 0 and out.strip().splitlines()[-1] == "1", (out, err)
+    for bang in ("yeu_cau_xoa", "ket_qua_an_danh"):
+        rc, out, err = _as(pg, "z1", "", "select pg_get_expr(polqual, polrelid) from pg_policy where polname = '%s_select';" % bang)
+        assert rc == 0 and "pa_mo_khoa" in out and "is_platform_admin" not in out, (bang, out)
