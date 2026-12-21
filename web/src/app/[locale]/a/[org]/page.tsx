@@ -6,6 +6,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docDanhSachHocKy, docOrg, docTienDo, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
 import { chonHocKyHienTai, congTienDo, coTienDo, type TongTienDo, viecTiepTheo, type Viec } from "@/lib/trang_chu_admin/viec_tiep";
 import { hrefCong } from "@/lib/portal/dieu_huong";
+import type { MoKhoa } from "@/lib/che_do/mo_khoa";
 import { privateMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,6 +22,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale, namespace: "portal" });
   const tGd = await getTranslations({ locale, namespace: "hocKy.giaiDoan" });
   const tV = await getTranslations({ locale, namespace: "trangChuAdmin" });
+  const tK = await getTranslations({ locale, namespace: "moKhoa.admin" });
+  const luc = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
   const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
@@ -28,13 +31,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   let dsHocKy: { id: string; name: string; phase: GiaiDoan }[] | null = null;
   let viec: Viec[] = [];
   let tienDo: TongTienDo | null = null;
+  let moKhoa: MoKhoa[] = [];
   const p = await layPhien();
   if (!("loi" in p)) {
     const o = await docOrg(p.rest, org);
     if (o.ok && o.data) {
       tenTruong = o.data.name;
-      const ds = await docDanhSachHocKy(p.rest, o.data.id);
+      const [ds, mk] = await Promise.all([
+        docDanhSachHocKy(p.rest, o.data.id),
+        // LT4: các lần quản trị nền tảng mở khoá khẩn trường này (minh bạch với admin trường).
+        p.rest.select<MoKhoa>("mo_khoa_khan", `org_id=eq.${o.data.id}&select=id,org_id,ly_do,mo_luc,het_luc,dong_luc&order=mo_luc.desc&limit=5`),
+      ]);
       if (ds.ok) dsHocKy = ds.data ?? [];
+      if (mk.ok) moKhoa = mk.data ?? [];
     }
     // Việc tiếp theo: chạy thử điều kiện của bước kế bằng ĐÚNG hàm SQL nút chuyển sẽ gọi (như trang học kỳ); không ghi gì.
     const hk = chonHocKyHienTai(dsHocKy ?? []);
@@ -106,6 +115,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p className="muted">{tV("nhatKy.moTa")}</p>
         <p className="row-actions"><a className="btn btn-line" href={hrefCong(locale, `/a/${org}/nhat-ky`)}>{tV("nhatKy.mo")}</a></p>
       </section>
+      {moKhoa.length > 0 && (
+        <section className="section" aria-labelledby="mk">
+          <h2 id="mk">{tK("tieuDe")}</h2>
+          <ul>
+            {moKhoa.map((k) => (<li key={k.id} className="muted">{tK("dong", { luc: luc(k.mo_luc), ly_do: k.ly_do })}</li>))}
+          </ul>
+        </section>
+      )}
       <section className="section" aria-labelledby="xdl">
         <h2 id="xdl">{tX("tieuDe")}</h2>
         <p className="muted">{tX("moTaNgan")}</p>
