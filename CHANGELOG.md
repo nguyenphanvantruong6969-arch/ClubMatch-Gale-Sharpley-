@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-15 — BS5 (web): dùng khi mất mạng (service worker, trang offline VI/EN)
+
+- `web/public/sw.js` + `web/public/sw-quy-tac.js` (mới, không thêm thư viện): tải trước `/offline.html` và biểu tượng; cache-first chỉ cho `/_next/static/*` và biểu tượng; mở trang thì mạng trước, đứt mạng mới trả trang offline. KHÔNG lưu HTML đã đăng nhập hay phản hồi API (máy trường dùng chung); phản hồi `no-store`/`private` không bao giờ được lưu. Cache có phiên bản (`clubmatch-*-v1`), kích hoạt xoá cache cũ.
+- `web/public/offline.html` (VI + EN: cái gì dùng được khi mất mạng, nút thử lại); `web/src/components/DangKyOffline.tsx` (chỉ đăng ký ở production) gắn vào `web/src/app/[locale]/layout.tsx`; `web/next.config.ts` header `no-cache` cho `sw.js`; cập nhật chú thích `web/src/app/manifest.ts`.
+- `web/scripts/kiem_offline.mjs`: kiểm bằng Chromium thật (tải lại khi mất mạng hiện trang offline, cache không chứa trang động). Không chạy trong CI.
+- Tests: `web/tests/mat_mang.test.ts` (23: định tuyến, 5xx, giới hạn cache, riêng tư, cache có phiên bản, mô phỏng sw.js bằng vm, tệp tĩnh).
+- Truong đã duyệt (2026-12-15) thay 2 test bảo vệ «không có chế độ ngoại tuyến» (`web/tests/ung_dung_cai_dat.test.ts`) bằng bản siết: chỉ sw.js + sw-quy-tac.js, chỉ DangKyOffline.tsx đăng ký.
 ## 2026-12-20 — UX1 + UX2 (web): trang chủ quản trị thành thuật sĩ 5 bước; thẻ kết quả lớn cho học sinh, đọc một truy vấn
 
 - UX1: `/a/[org]` có thuật sĩ 5 bước (Tạo trường → Nhập danh sách → Phát mã → Mở/đóng cổng → Xếp và công bố) với thanh tiến độ; bước đang làm nền Clay Wash, có một nút chính và "việc tiếp theo" của học kỳ (dùng lại `viecTiepTheo`); khi cổng đang mở có bảng % đã nộp theo lớp, lớp chậm nhất ở trên. Hàm thuần `buocThuatSi`, `phanTramBuoc`, `phanTramTheoLop` trong `web/src/lib/trang_chu_admin/viec_tiep.ts`. Nút "Tất cả học kỳ" chuyển sang nút phụ (One Clay Action).
