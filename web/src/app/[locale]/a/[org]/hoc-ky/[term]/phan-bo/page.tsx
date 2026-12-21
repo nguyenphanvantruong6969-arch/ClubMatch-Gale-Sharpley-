@@ -206,6 +206,13 @@ export default async function Page({ params, searchParams }: {
         </section>
       )}
       {daCongBo && (
+        <section className="section" aria-labelledby="doi-tay">
+          <h2 id="doi-tay">{t("doiTay.tieuDe")}</h2>
+          <p className="muted">{t("doiTay.lienKetMoTa")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho`)}>{t("doiTay.moTrang")}</a></p>
+        </section>
+      )}
+      {daCongBo && (
         <section className="section" aria-labelledby="dd">
           <h2 id="dd">{t("diemDanh.tieuDe")}</h2>
           <p className="muted">{t("diemDanh.lienKetMoTa")}</p>
