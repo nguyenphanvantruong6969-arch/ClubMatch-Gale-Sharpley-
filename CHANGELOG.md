@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-21 — LT4 sau khi gộp (web): nhập danh sách và xoá theo yêu cầu cũng cần mở khoá khẩn
+
+- Migration mới `web/neon/migrations/20261221130000_lt4_sau_md2_lt2.sql`. Migration LT4 tạo lại `nhap_danh_sach` bản 3 tham số mà MD2 đã bỏ: thành một hàm SECURITY DEFINER mới anonymous gọi được (quét BM2 trên main báo lỗi), gọi 3 tham số bị nhập nhằng giữa hai bản, còn bản 4 tham số của MD2 vẫn cho PA không cần mở khoá. Nay bỏ bản 3 tham số; bản 4 tham số và `yeu_cau_xoa_hoc_sinh`, `huy_yeu_cau_xoa`, `ds_yeu_cau_xoa`, policy đọc `yeu_cau_xoa`, `ket_qua_an_danh` (LT2) chỉ cho PA khi đang mở khoá. Thân hàm giữ nguyên.
+- Tests: `test_K1_ham_md2_lt2_cung_can_mo_khoa` trong `tests/test_lt4_mo_khoa_khan.py`.
+
 ## 2026-12-21 — NF3 (web): thông báo đẩy (Web Push) cho mọi thông báo trong ứng dụng
 
 - Gộp nhánh BS5 (#104, service worker + trang offline) vào đây vì tin đẩy cần service worker; gộp #104 trước PR này.
