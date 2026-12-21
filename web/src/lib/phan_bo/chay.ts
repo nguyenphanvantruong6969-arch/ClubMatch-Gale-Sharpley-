@@ -16,7 +16,7 @@ import { bamDauVao, banDoTuNguon, coTheXep, ghepKetQua, type KetQuaDongCo, type 
 const loi = (code: string, params: Loi["params"] = {}): Kq<never> => ({ ok: false, data: null, errors: [{ code, params }] });
 
 /** Gọi một hàm Python cùng triển khai. `goc` = https://host của chính trang (không lấy từ dữ liệu người dùng). */
-async function goiPython<T>(goc: string, duong: string, token: string, body: unknown): Promise<Kq<T>> {
+export async function goiPython<T>(goc: string, duong: string, token: string, body: unknown): Promise<Kq<T>> {
   const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
   const vuot = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   if (vuot) headers["x-vercel-protection-bypass"] = vuot;
