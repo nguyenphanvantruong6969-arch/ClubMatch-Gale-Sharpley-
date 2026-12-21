@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-20 — LT5 (vận hành): diễn tập khôi phục hằng tháng từ bản sao lưu A6
+
+- `.github/workflows/dien-tap-khoi-phuc.yml` (mới): 03:00 ngày 2 hằng tháng (giờ Sài Gòn) hoặc chạy tay; tải artifact `sao-luu-*` mới nhất, kiểm sha256, giải mã bằng `BACKUP_PASSPHRASE`, `pg_restore` vào Postgres 18 tạm (không đụng Neon), đo thời gian khôi phục, chấm điểm, `shred` bản giải mã.
+- `.github/dien_tap_khoi_phuc.py` (mới): chọn bản còn hạn mới nhất; chấm số bảng, tổng dòng, mọi bảng `public` bật RLS, `audit_log` còn trigger chỉ-thêm, mọi hàm SECURITY DEFINER có `search_path` rỗng, tuổi bản ≤ 8 ngày; in một dòng kết quả Markdown.
+- `docs/huong_dan/DIEN_TAP_KHOI_PHUC.md` (mới): quy trình và bảng ghi kết quả từng tháng.
+- Tests: `tests/test_lt5_dien_tap.py` (5), thêm vào job `rls` của `web.yml`.
 ## 2026-12-20 — PX4 (web): viết lại Điều khoản và Chính sách quyền riêng tư (bản nháp)
 
 - Nội dung dựa trên Basecamp open-source policies (github.com/basecamp/policies, `LICENSE.md` = CC BY 4.0, đã kiểm; repo đã lưu trữ ngày 06/10/2026), có dòng ghi nguồn ở cuối mỗi trang (`terms.credit`, `privacy.credit`). Basecamp là CC BY (không SA) nên không cần chuyển trang sang SA.
