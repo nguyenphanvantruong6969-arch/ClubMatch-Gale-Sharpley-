@@ -18,3 +18,12 @@ describe("SP1: khoảng cách không đổi khi chuyển chế độ, tab, trang
     expect(khoi).not.toMatch(/--(s|fs|lh|r|tap)-[\w-]+\s*:/);
   });
 });
+
+describe("SP1: DESIGN.md ghi luật ổn định bố cục", () => {
+  it("có mục Stability Rules với đủ 10 luật", () => {
+    const md = readFileSync(join(__dirname, "../../DESIGN.md"), "utf8");
+    const mucLuat = md.slice(md.indexOf("## 7. Stability Rules"));
+    expect(mucLuat.length).toBeGreaterThan(100);
+    for (let i = 1; i <= 10; i++) expect(mucLuat).toContain(`\n${i}. **`);
+  });
+});
