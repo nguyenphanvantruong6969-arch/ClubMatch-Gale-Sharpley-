@@ -2530,6 +2530,36 @@
     "pending": "Đang xử lý…",
     "close": "Đóng"
   },
+  "px2": {
+    "nhan": "Giao diện",
+    "system": "Theo thiết bị",
+    "light": "Sáng",
+    "dark": "Đêm"
+  },
+  "px7": {
+    "tieuDe": "Bảng lệnh",
+    "go": "Gõ để tìm trang hoặc việc cần làm",
+    "khongThay": "Không tìm thấy mục nào.",
+    "chon": "chọn",
+    "mo": "mở",
+    "dong": "đóng",
+    "trang": "Trang",
+    "hanhDong": "Việc",
+    "muc": {
+      "a_tongQuan": "Tổng quan quản trị",
+      "a_thanhVien": "Thành viên",
+      "a_nhatKy": "Nhật ký",
+      "a_thoaThuan": "Thỏa thuận dữ liệu",
+      "t_tongQuan": "Câu lạc bộ của thầy cô",
+      "t_danhSach": "Danh sách",
+      "t_lop": "Lớp",
+      "t_diemDanh": "Điểm danh",
+      "t_thuThach": "Thử thách",
+      "thongBao": "Thông báo",
+      "dangXuat": "Đăng xuất",
+      "doiGiaoDien": "Đổi giao diện (sáng, đêm, theo thiết bị)"
+    }
+  },
   "thongBaoClb": {
     "tieuDe": "Thông báo của câu lạc bộ",
     "lede": "Gửi một thông báo ngắn cho mọi em đang ở câu lạc bộ bạn phụ trách. Các em đọc được, không trả lời được.",

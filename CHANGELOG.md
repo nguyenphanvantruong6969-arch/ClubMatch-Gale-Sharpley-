@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026-12-20 — PX1 (đo LCP vòng 2) và sửa theo planner
+
+- LCP của `/vi`: phần tử LCP là đoạn mô tả trong băng giới thiệu (`section.band > .band-copy > p`), không phải tiêu đề; đoạn này đã hiện ngay (không opacity 0), tải 0 ms, 82% thời gian là "render delay". Đo thật (Chromium, mạng 1.6 Mb/s, độ trễ 150 ms, CPU chậm 4 lần): FCP = LCP = 768 ms. Lighthouse mô phỏng cho 2.4–3.5 s giữa các lần đo (trung vị 3.3 s) vì tính cả 172 KB JS và 107 KB phông (12 tệp) trên CPU chậm. Đã thử: bỏ hiệu ứng vào trang của băng (trung vị 3.33 s) và `font-display: optional` (3.24 s): không cải thiện, đã hoàn lại. Ghi chú, không chặn: muốn giảm tiếp thì phải bớt JS hoặc số tệp phông (4 độ đậm × 3 bộ chữ).
+- PX2: chữ phụ `--text-3` (ink-quiet) không bao giờ nằm trên nền `--surface-2` (paper-shade): mọi mặt phẳng `--surface-2` đổi `--text-3` sang `--text-2` (`ui.css`); test quét CSS và báo nếu thêm mặt phẳng mới mà quên.
+- PX7: thêm test bàn phím trong jsdom (`web/tests/px7_ban_phim.test.ts`: Ctrl+K, ⌘K, mũi tên, Enter, Esc, trả focus) kèm `jsdom@31.3.0` (devDependency, ghim, có lockfile). Người kiểm sửa thêm: đường dẫn Thông báo dùng bản đã dịch (`/thong-bao`), Ctrl+K lần hai đóng bằng chính hộp thoại để trả focus, hàng rào lỗi khi chunk không tải được, cuộn mục đang chọn vào tầm nhìn, `aria-expanded` đúng, test đối chiếu mọi đường dẫn với thư mục thật. Test bắt được lỗi thật: `autoFocus` làm "nơi để trả focus" bị ghi nhầm là chính ô nhập; nay `BangLenhGoi` ghi nhớ phần tử có focus trước khi mở.
+
+## 2026-12-20 — PX7 (web): bảng lệnh Ctrl/⌘K cho quản trị và giáo viên
+
+- `web/src/components/bang_lenh/` (`BangLenhGoi` chỉ nghe phím và nạp trễ `BangLenh` ở lần bấm đầu; `BangLenhCong` dựng mục theo vai trò), `web/src/lib/bang_lenh/muc.ts` (mục theo vai trò, lọc bỏ dấu, phím mũi tên). `<dialog>` gốc + `role="combobox"` / `listbox`; mũi tên, Home/End, Enter, Esc. Không thêm gói nào.
+- Chỉ gắn vào layout cổng `a` (quản trị) và `t` (giáo viên); học sinh và trang công khai không có. Mục: các trang không cần mã học kỳ của mỗi cổng, Thông báo, Đăng xuất, Đổi giao diện (dùng chung logic với nút ở đầu trang: `datCheDo` trong `che_do.ts`).
+- Lời nhắn: nhóm `px7` (vi/en), nạp qua `TinNhanKhach` chỉ ở hai cổng này.
+- Tests: `web/tests/px7_bang_lenh.test.ts` (lọc, vai trò, tiền tố ngôn ngữ, org sai định dạng, phím, tải trễ, nơi gắn). Chưa chạy trong trình duyệt thật vì cổng cần đăng nhập.
+
+## 2026-12-20 — PX2 (web): chế độ đêm
+
+- `web/src/app/tokens.css`: bộ token ĐÊM cùng sắc độ với bộ sáng (`:root[data-theme="dark"]` và `@media (prefers-color-scheme: dark)` cho `:root:not([data-theme="light"])`, hai khối giống hệt nhau). Bộ sáng giữ nguyên từng giá trị DESIGN.md (có test đối chiếu). Thêm token tầng 2 `--scrim`, `--ink-tint`, `--sheen`, `--spot` để `globals.css` / `motion.css` / `ui.css` không còn màu thô. Băng giới thiệu `.band` giữ mực tối trên nền sét ở cả hai giao diện.
+- Chọn giao diện: nút `ChuyenCheDo` ở đầu trang (Theo thiết bị → Sáng → Đêm), lưu cookie `cm_theme` (1 năm, `SameSite=Lax`); `web/src/lib/giao_dien/che_do.ts`. Tập lệnh nhỏ trong `<head>` đặt `data-theme` từ cookie trước khi vẽ (đã thử: không nháy, `prefers-color-scheme` hoạt động khi chưa có cookie). `<meta name="theme-color">` có bản đêm.
+- Sửa theo người kiểm: `.band` khai báo lại thêm `--text-3`, `--surface-2`, `--border`, `--selected`, `--ok`, `--draw`, `--danger`; thêm các cặp chữ/nền còn thiếu và test hai khối đêm giống nhau từng dòng.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (nhiều ca: bộ sáng = DESIGN.md; mọi cặp chữ/nền ≥ 4.5:1 và vòng focus ≥ 3:1 ở cả hai giao diện, tính từ chính tokens.css; băng giới thiệu; cookie; không còn màu thô). Ghi nhận: ink-quiet trên paper-shade ở bộ sáng là 4.36:1 (có từ DESIGN.md, màu không đổi).
+
 ## 2026-12-20 — PX0 / PX1 (web): quét PR, bộ thành phần giao diện dùng chung, chuyển trang mượt
 
 - PX0: `docs/ke_hoach/ux/PX_QUET_PR.md` (PR #104–#121: màn mới, thành phần nên dùng sau khi gộp, câu chữ cần sửa cho PX3). Chỉ đọc, không đẩy gì lên nhánh PR khác.
