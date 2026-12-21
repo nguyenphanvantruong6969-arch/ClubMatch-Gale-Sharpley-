@@ -54,6 +54,24 @@
     });
   }
 
+  /**
+   * NF3: dữ liệu của một tin đẩy -> nội dung hiện lên. Chỉ nhận chuỗi; đường dẫn phải là đường dẫn trong cùng trang ("/..." nhưng
+   * không phải "//..."), nếu không thì mở trang thông báo. Dữ liệu hỏng vẫn hiện một câu chung, không bao giờ ném lỗi.
+   */
+  function docTinDay(chu) {
+    var mac = { title: "ClubMatch", body: "", url: "/thong-bao", tag: "clubmatch" };
+    var d;
+    try {
+      d = JSON.parse(chu || "{}");
+    } catch {
+      return mac;
+    }
+    if (!d || typeof d !== "object") return mac;
+    var chuoi = function (v, toiDa, macDinh) { return typeof v === "string" && v.length > 0 ? v.slice(0, toiDa) : macDinh; };
+    var url = typeof d.url === "string" && d.url.charAt(0) === "/" && d.url.charAt(1) !== "/" && d.url.indexOf("\\") === -1 ? d.url : mac.url;
+    return { title: chuoi(d.title, 80, mac.title), body: chuoi(d.body, 240, mac.body), url: url, tag: chuoi(d.tag, 64, mac.tag) };
+  }
+
   var xuat = {
     PHIEN_BAN: PHIEN_BAN,
     TIEN_TO: TIEN_TO,
@@ -66,6 +84,7 @@
     cacheCanXoa: cacheCanXoa,
     GIOI_HAN_TINH: GIOI_HAN_TINH,
     nenDungTrangOffline: nenDungTrangOffline,
+    docTinDay: docTinDay,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = xuat;
   else goc.ClubMatchSW = xuat;

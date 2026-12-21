@@ -2400,5 +2400,18 @@
     "ledeAdmin": "Xem, gửi và xoá thông báo của từng câu lạc bộ trong học kỳ.",
     "lienKetMoTa": "Xem và gửi thông báo cho các em của từng câu lạc bộ; xoá thông báo không phù hợp.",
     "moTrang": "Mở thông báo câu lạc bộ"
+  },
+  "thongBaoDay": {
+    "tieuDe": "Thông báo trên máy này",
+    "bat": "Bật thông báo",
+    "tat": "Tắt trên máy này",
+    "loi": "Chưa bật được. Thử lại sau, hoặc mở trang bằng trình duyệt khác.",
+    "trangThai": {
+      "khong_ho_tro": "Trình duyệt này không nhận được thông báo đẩy. Thông báo vẫn có trong chuông.",
+      "can_cai_ios": "Trên iPhone và iPad, hãy thêm ClubMatch vào Màn hình chính (nút Chia sẻ, chọn Thêm vào MH chính), mở từ đó rồi bật thông báo ở trang này.",
+      "bi_chan": "Bạn đã chặn thông báo của ClubMatch trong cài đặt trình duyệt. Mở lại quyền thông báo ở đó nếu muốn nhận.",
+      "chua_bat": "Nhận lời mời vào câu lạc bộ, kết quả và thông báo của câu lạc bộ ngay trên máy, kể cả khi không mở ClubMatch.",
+      "da_bat": "Máy này đang nhận thông báo đẩy. Thông báo đến trong vòng một giờ."
+    }
   }
 }

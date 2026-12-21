@@ -72,3 +72,32 @@ self.addEventListener("fetch", function (event) {
     ),
   );
 });
+
+// NF3: tin đẩy của ClubMatch (Web Push). Nội dung là câu chung của loại thông báo; bấm thì mở trang thông báo.
+self.addEventListener("push", function (event) {
+  var tin = Q.docTinDay(event.data ? event.data.text() : "");
+  event.waitUntil(
+    self.registration.showNotification(tin.title, {
+      body: tin.body,
+      tag: tin.tag,
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      data: { url: tin.url },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var url = Q.docTinDay(JSON.stringify({ url: event.notification.data && event.notification.data.url })).url;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cuaSo) {
+      for (var i = 0; i < cuaSo.length; i++) {
+        if (new URL(cuaSo[i].url).origin === self.location.origin && "focus" in cuaSo[i]) {
+          return cuaSo[i].navigate(url).then(function (c) { return c && c.focus(); }).catch(function () { return self.clients.openWindow(url); });
+        }
+      }
+      return self.clients.openWindow(url);
+    }),
+  );
+});

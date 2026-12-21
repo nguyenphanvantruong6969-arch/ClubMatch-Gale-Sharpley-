@@ -2400,5 +2400,18 @@
     "ledeAdmin": "View, send and delete notices for each club this term.",
     "lienKetMoTa": "View and send notices to each club's students, and delete unsuitable ones.",
     "moTrang": "Open club notices"
+  },
+  "thongBaoDay": {
+    "tieuDe": "Notifications on this device",
+    "bat": "Turn on notifications",
+    "tat": "Turn off on this device",
+    "loi": "Could not turn them on. Try again later, or use another browser.",
+    "trangThai": {
+      "khong_ho_tro": "This browser cannot receive push notifications. They are still in the bell.",
+      "can_cai_ios": "On iPhone and iPad, add ClubMatch to the Home Screen (Share button, then Add to Home Screen), open it from there and turn notifications on here.",
+      "bi_chan": "You have blocked ClubMatch notifications in your browser settings. Allow them there if you want to receive them.",
+      "chua_bat": "Get club offers, results and club notices on this device, even when ClubMatch is closed.",
+      "da_bat": "This device receives push notifications. They arrive within an hour."
+    }
   }
 }
