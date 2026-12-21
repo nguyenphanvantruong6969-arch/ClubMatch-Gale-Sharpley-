@@ -23,6 +23,14 @@
   - `public.w4_cham_xong`: trả true cho id không tồn tại hoặc của trường khác (cho biết đã chấm xong).
   - `public.w4_danh_tinh_mo`: trả true cho thử thách QUIZ của trường khác.
 - `.github/workflows/web.yml`: thêm file test vào job `rls`. Toàn bộ ma trận RLS chạy lại ở máy (Postgres 16): 1 651 test xanh.
+## 2026-12-15 — BS5 (web): dùng khi mất mạng (service worker, trang offline VI/EN)
+
+- `web/public/sw.js` + `web/public/sw-quy-tac.js` (mới, không thêm thư viện): tải trước `/offline.html` và biểu tượng; cache-first chỉ cho `/_next/static/*` và biểu tượng; mở trang thì mạng trước, đứt mạng mới trả trang offline. KHÔNG lưu HTML đã đăng nhập hay phản hồi API (máy trường dùng chung); phản hồi `no-store`/`private` không bao giờ được lưu. Cache có phiên bản (`clubmatch-*-v1`), kích hoạt xoá cache cũ.
+- `web/public/offline.html` (VI + EN: cái gì dùng được khi mất mạng, nút thử lại); `web/src/components/DangKyOffline.tsx` (chỉ đăng ký ở production) gắn vào `web/src/app/[locale]/layout.tsx`; `web/next.config.ts` header `no-cache` cho `sw.js`; cập nhật chú thích `web/src/app/manifest.ts`.
+- `web/scripts/kiem_offline.mjs`: kiểm bằng Chromium thật (tải lại khi mất mạng hiện trang offline, cache không chứa trang động). Không chạy trong CI.
+- Tests: `web/tests/mat_mang.test.ts` (23: định tuyến, 5xx, giới hạn cache, riêng tư, cache có phiên bản, mô phỏng sw.js bằng vm, tệp tĩnh).
+- Truong đã duyệt (2026-12-15) thay 2 test bảo vệ «không có chế độ ngoại tuyến» (`web/tests/ung_dung_cai_dat.test.ts`) bằng bản siết: chỉ sw.js + sw-quy-tac.js, chỉ DangKyOffline.tsx đăng ký.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
