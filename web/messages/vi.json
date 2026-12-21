@@ -684,7 +684,10 @@
       },
       "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
-      "xoaHan": "Xóa hẳn"
+      "xoaHan": "Xóa hẳn",
+      "daYeuCauXoa": "Đã ghi yêu cầu xoá. Dữ liệu của em đã được ẩn và sẽ bị xoá hẳn sau 30 ngày.",
+      "daHuyXoa": "Đã huỷ yêu cầu xoá. Dữ liệu của em đã hiện lại như cũ.",
+      "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã học sinh cũ đã được cấp cho em khác, nên hãy đặt lại mã cho em này."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -890,7 +893,11 @@
       "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
-      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
+      "da_co_yeu_cau": "Học sinh này đã có một yêu cầu xoá đang chờ.",
+      "khong_huy_duoc": "Yêu cầu này không còn huỷ được (đã quá 30 ngày hoặc đã xử lý xong).",
+      "khong_tim_thay_hs": "Không tìm thấy học sinh nào có mã này trong trường.",
+      "xac_nhan_sai": "Mã nhập lại để xác nhận không khớp. Hãy gõ lại đúng mã học sinh."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -2423,5 +2430,41 @@
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
+  },
+  "xoaDuLieu": {
+    "quayLai": "Về trang quản trị",
+    "tieuDe": "Xoá dữ liệu học sinh",
+    "lede": "Khi học sinh hoặc gia đình yêu cầu, dữ liệu của em được ẩn ngay và xoá hẳn sau 30 ngày. Trong 30 ngày đó có thể huỷ.",
+    "taoTieuDe": "Gửi yêu cầu xoá",
+    "buoc1": "Ngay khi gửi: em biến khỏi mọi danh sách; tên, mã học sinh, lớp được cất riêng.",
+    "buoc2": "Sau 30 ngày: phiếu đăng ký, bài làm, điểm, điểm danh, liên kết phụ huynh và tệp bài làm bị xoá hẳn.",
+    "buoc3": "Kết quả xếp vẫn được giữ làm bằng chứng công bằng, nhưng tên em được thay bằng một mã băm không đọc ngược được.",
+    "maHs": "Mã học sinh",
+    "xacNhan": "Gõ lại mã học sinh để xác nhận",
+    "lyDo": "Lý do (không bắt buộc, tối đa 300 ký tự)",
+    "gui": "Gửi yêu cầu xoá",
+    "choTieuDe": "Đang chờ xoá ({n})",
+    "choRong": "Không có yêu cầu nào đang chờ.",
+    "khongTen": "Học sinh",
+    "conNgay": "còn {n} ngày, xoá hẳn ngày {ngay}",
+    "huy": "Huỷ yêu cầu",
+    "xongTieuDe": "Đã xử lý",
+    "vai": {
+      "school_admin": "quản trị trường yêu cầu",
+      "parent": "phụ huynh yêu cầu",
+      "platform_admin": "quản trị nền tảng yêu cầu"
+    },
+    "trangThai": {
+      "cho": "Đang chờ",
+      "da_huy": "Đã huỷ",
+      "da_xoa": "Đã xoá hẳn"
+    },
+    "moTaNgan": "Xử lý yêu cầu xoá dữ liệu của học sinh: ẩn ngay, xoá hẳn sau 30 ngày.",
+    "mo": "Mở trang xoá dữ liệu",
+    "phTieuDe": "Xoá dữ liệu của con",
+    "phMoTa": "Anh chị có thể yêu cầu xoá dữ liệu của con ở trường. Dữ liệu được ẩn ngay và xoá hẳn sau 30 ngày; trong 30 ngày đó anh chị có thể huỷ.",
+    "phHieu": "Tôi hiểu con sẽ không còn trong danh sách của trường",
+    "phGui": "Yêu cầu xoá",
+    "phDaYeuCau": "Đã yêu cầu xoá, còn {n} ngày nữa xoá hẳn."
   }
 }
