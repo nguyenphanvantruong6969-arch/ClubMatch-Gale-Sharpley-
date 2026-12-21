@@ -20,7 +20,7 @@ export type LoiMoi = {
   created_at: string;
 };
 
-export type DoiCho = { id: number; day_id: string; club_id: string | null; ly_do: "nhan_loi_moi" | "tra_cho"; at: string };
+export type DoiCho = { id: number; day_id: string; club_id: string | null; ly_do: "nhan_loi_moi" | "tra_cho" | "vang" | "vong_2" | "co_hoi_2" | "admin_doi"; at: string };
 
 export type TongQuanClb = {
   club_id: string; name: string; day_id: string; capacity: number;

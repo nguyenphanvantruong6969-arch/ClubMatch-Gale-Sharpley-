@@ -33,6 +33,43 @@ def _loi(code, **params):
     return {"ok": False, "data": None, "errors": [{"code": code, "params": params}]}
 
 
+def bam_ket_qua(ket_qua):
+    """BM4: băm kết quả ẩn danh (danh sách [hs, buổi, CLB, tầng, hạng, vòng] đã sắp)."""
+    return hashlib.sha256(json.dumps(ket_qua, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def an_danh_dau_vao(du_lieu):
+    """BM4: đầu vào động cơ đã ẩn danh + bảng đổi mã. Mã học sinh -> HS00001.. theo ĐÚNG thứ tự sắp của mã gốc (số bốc thăm chỉ phụ
+    thuộc tập mã đã sắp và hạt giống, xem generate_stb_lottery), họ tên = mã mới, lớp bỏ (động cơ không dùng lớp để xếp).
+    Danh sách học sinh sắp theo mã mới; CLB, buổi, nguyện vọng, điểm, huy chương giữ nguyên."""
+    # Chuẩn hoá mã như động cơ đọc (dk2_so_nhap._doc_hs: str(...).strip()) để thứ tự sắp và bảng đổi mã khớp mã động cơ dùng.
+    ma = sorted({str(h.get("ma") or "").strip() for h in du_lieu.get("hocSinh") or []})
+    rong = max(5, len(str(len(ma))))  # độ rộng cố định để mã mới sắp đúng thứ tự cả khi trên 99 999 em
+    doi = {m: "HS%0*d" % (rong, i + 1) for i, m in enumerate(ma)}
+    hs = [{"ma": doi[str(h.get("ma") or "").strip()], "hoTen": doi[str(h.get("ma") or "").strip()], "lop": "-",
+           "nv": h.get("nv") or []} for h in du_lieu.get("hocSinh") or []]
+    hs.sort(key=lambda h: h["ma"])
+    return {"dinhDang": du_lieu.get("dinhDang"), "buoi": du_lieu.get("buoi") or [], "clb": du_lieu.get("clb") or [],
+            "hocSinh": hs}, doi
+
+
+def ket_qua_an_danh(rows, doi):
+    """Dòng kết quả của động cơ [student_id, buổi, CLB, tầng, hạng, vòng] -> cùng dòng với mã ẩn danh, đã sắp.
+    Mã không có trong bảng đổi mã: KeyError (không bao giờ để lọt mã gốc vào gói)."""
+    return sorted([[doi[str(r[0]).strip()]] + list(r[1:]) for r in rows], key=lambda r: [str(x) for x in r])
+
+
+def goi_tu_kiem(du_lieu, rows):
+    """Gói ẩn danh để ai cũng chạy lại được động cơ (BM4); trang tự kiểm và scripts/tu_kiem_ket_qua.py đọc nó.
+    Không đổi được mã của một dòng thì trả None (lần xếp vẫn lưu, chỉ không có gói) thay vì để lộ mã gốc."""
+    an, doi = an_danh_dau_vao(du_lieu)
+    try:
+        kq = ket_qua_an_danh(rows, doi)
+    except KeyError:
+        return None
+    return {"du_lieu": an, "ket_qua": kq, "bam_ket_qua": bam_ket_qua(kq)}
+
+
 def xep(du_lieu, seed, thu_muc_tam=None):
     """JSON `dinhDang` 1 + hạt giống -> kết quả xếp của động cơ kiosk. Không đụng mạng, không đụng Neon."""
     if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= SEED_TOI_DA:
@@ -83,7 +120,7 @@ def xep(du_lieu, seed, thu_muc_tam=None):
         kieu = json.dumps({"rows": rows, "stb": stb}, sort_keys=True, separators=(",", ":"))
         return {"ok": True, "errors": [], "data": {
             "seed": seed, "run_id": run_id, "rows": rows, "stb": stb, "ly_do": ly_do,
-            "sha256": hashlib.sha256(kieu.encode("utf-8")).hexdigest()}}
+            "sha256": hashlib.sha256(kieu.encode("utf-8")).hexdigest(), "goi_tu_kiem": goi_tu_kiem(du_lieu, rows)}}
     finally:
         shutil.rmtree(tam, ignore_errors=True)
 

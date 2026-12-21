@@ -8,6 +8,7 @@ import {
   datHuyChuongVaoO, dichChuyen, dua, giuHuyChuong, kiemTraNop, mucCho, themVaoDanhSach, thanhPayload, type ClbDangKy, type NgayDangKy, type Phieu,
 } from "@/lib/hoc_ky/phieu_dang_ky";
 import type { Loi } from "@/lib/db/rest";
+import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
@@ -29,6 +30,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 }) {
   const t = useTranslations("dangKy");
   const tl = useTranslations("hocKy");
+  const tp = useTranslations("px1");
   const [phieu, setPhieu] = useState<Phieu>(ban);
   const [buoc, setBuoc] = useState<Buoc>(ngay.length ? { kieu: "chon", ngay: 0 } : { kieu: "xem" });
   const [trangThai, setTrangThai] = useState(trangThaiDau);
@@ -218,11 +220,11 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       )}
 
       <div className="action-bar">
-        <button type="button" className="btn btn-secondary" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
+        <Button kieu="secondary" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</Button>
         {sau ? (
-          <button type="button" className="btn btn-primary" onClick={() => setBuoc(sau)}>{t("tiep")}</button>
+          <Button onClick={() => setBuoc(sau)}>{t("tiep")}</Button>
         ) : (
-          <button type="button" className="btn btn-primary" disabled={dangNop} onClick={() => void nop()}>{trangThai === "submitted" ? t("nopLai") : t("nop")}</button>
+          <Button pending={dangNop} nhanDangXuLy={tp("pending")} onClick={() => void nop()}>{trangThai === "submitted" ? t("nopLai") : t("nop")}</Button>
         )}
       </div>
     </div>

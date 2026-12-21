@@ -76,3 +76,13 @@ export function cauHinhPostHog(khoa?: string, mayChu?: string, moiTruong?: strin
     },
   };
 }
+
+/**
+ * PX1: tín hiệu "không theo dõi" của trình duyệt (Global Privacy Control, Do Not Track) được coi là TỪ CHỐI:
+ * khi đó không tải PostHog. Mặc định (không có tín hiệu) vẫn là chế độ riêng tư tối đa ở `cauHinhPostHog`.
+ */
+export function duocPhepPhanTich(nav: { globalPrivacyControl?: boolean; doNotTrack?: string | null } | undefined | null): boolean {
+  if (!nav) return true;
+  if (nav.globalPrivacyControl === true) return false;
+  return nav.doNotTrack !== "1" && nav.doNotTrack !== "yes";
+}
