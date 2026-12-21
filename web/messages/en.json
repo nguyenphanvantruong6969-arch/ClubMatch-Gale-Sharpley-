@@ -686,7 +686,9 @@
       "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
       "xoaHan": "Delete for good",
       "daDoiChoTay": "Moved. The student has been notified.",
-      "daBoChoTay": "Seat removed. The student has been notified."
+      "daBoChoTay": "Seat removed. The student has been notified.",
+      "daDangThongBao": "Notice sent to {n} students.",
+      "daXoaThongBao": "Notice deleted."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -899,7 +901,9 @@
       "het_cho": "The club is full ({dang_giu}/{suc_chua}). Tick the over-capacity box to place the student anyway.",
       "khong_co_ket_qua": "This student has no result in the chosen run.",
       "da_o_clb_nay": "The student is already in this club.",
-      "hs_khong_hop_le": "This person is no longer an active student of the school."
+      "hs_khong_hop_le": "This person is no longer an active student of the school.",
+      "thong_bao_sai_do_dai": "The title needs 1 to {td} characters and the message 1 to {nd}.",
+      "qua_nhieu_thong_bao": "This club has sent {toi_da} notices in the last 24 hours. Try again later."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1810,7 +1814,8 @@
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
       "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
       "phu_huynh_bo_lien_ket": "A parent link on your account was removed. The parent's consent is recorded as withdrawn.",
-      "doi_cho_tay": "The school changed your club seat ({hocKy}). See your result."
+      "doi_cho_tay": "The school changed your club seat ({hocKy}). See your result.",
+      "thong_bao_clb": "Your club has a new notice ({hocKy}). See it on your result page."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -2048,6 +2053,11 @@
       "tieuDe": "Club calendar",
       "moTa": "Download the clubs you run to your phone calendar.",
       "tai": "Download calendar (.ics)"
+    },
+    "thongBaoClb": {
+      "tieuDe": "Notices for students",
+      "moTa": "Tell the whole club about a room change, a cancelled session or what to bring.",
+      "nut": "Open club notices"
     }
   },
   "lich": {
@@ -2367,5 +2377,25 @@
       "clbAn": "{n} club(s) hidden because they have too few answers.",
       "clbDong": "{ten}: {tra} answers, average {diem}, would choose again {co} yes and {khong} no"
     }
+  },
+  "thongBaoClb": {
+    "tieuDe": "Club notices",
+    "lede": "Send a short notice to every student in a club you lead. Students can read it but not reply.",
+    "veCong": "Back to teacher home",
+    "veDs": "Back to clubs",
+    "chuaMo": "Notices can be sent only after results are published and before the term is archived.",
+    "khongCoClb": "You do not lead a club this term.",
+    "soEm": "{n} students",
+    "ledeClb": "The notice reaches the {n} students in this club, in their notification bell and on their result page.",
+    "tieuDeNhan": "Title",
+    "noiDungNhan": "Message",
+    "goiY": "At most {n} notices every 24 hours. No replies, no attachments.",
+    "gui": "Send to {n} students",
+    "daGui": "Sent",
+    "chuaGui": "No notices yet.",
+    "daXem": "{xem}/{nhan} students have seen it",
+    "xoa": "Delete",
+    "cuaEm": "Club notices",
+    "moi": "New"
   }
 }

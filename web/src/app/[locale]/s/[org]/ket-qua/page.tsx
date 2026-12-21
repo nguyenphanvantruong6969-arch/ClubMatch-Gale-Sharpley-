@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import DanhSachCho from "@/components/ket_qua/DanhSachCho";
+import ThongBaoClbCuaEm from "@/components/thong_bao_clb/ThongBaoClbCuaEm";
 import DiemDanhCuaEm from "@/components/ket_qua/DiemDanhCuaEm";
 import KhieuNai from "@/components/ket_qua/KhieuNai";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
@@ -13,6 +14,7 @@ import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
 import { choHienTai, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
+import { chuaXem, danhDauDaXem, docCuaToi as docThongBaoClb } from "@/lib/thong_bao_clb/du_lieu";
 import { docDiemDanhCuaToi } from "@/lib/phan_bo/diem_danh";
 import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
 import { cauLyDo, sapDong, trangThaiDong } from "@/lib/phan_bo/ly_do";
@@ -72,14 +74,18 @@ export default async function Page({ params, searchParams }: {
   }
   const d = r.data;
   const moPhanHoi = GIAI_DOAN_PHAN_HOI.includes(d.hocKy.phase);
-  const [traLoi, kn, cho, dd, v2, kq2] = await Promise.all([
+  const [traLoi, kn, cho, dd, v2, kq2, tbc] = await Promise.all([
     moPhanHoi ? docTraLoi(p.rest, d.hocKy.id) : Promise.resolve(null),
     docKhieuNaiCuaToi(p.rest, d.hocKy.id),
     docChoCuaToi(p.rest, d.hocKy.id),
     docDiemDanhCuaToi(p.rest, d.hocKy.id),
     docVong2CuaToi(p.rest, d.hocKy.id),
     docKetQuaVong2CuaToi(p.rest, d.hocKy.id),
+    docThongBaoClb(p.rest, d.hocKy.id),
   ]);
+  const thongBaoClb = tbc.ok ? tbc.data ?? [] : [];
+  // NF2: em đã mở trang thì các thông báo hiện ở đây được tính là đã xem (lỗi đánh dấu không chặn trang).
+  if (chuaXem(thongBaoClb).length > 0) await danhDauDaXem(p.rest, chuaXem(thongBaoClb));
   const ketQua2 = kq2.ok ? kq2.data ?? [] : [];
   const b2 = await getTranslations({ locale, namespace: "bs2" });
   const coVong2 = v2.ok && !!v2.data && v2.data.dang_mo && v2.data.ngay.length > 0;
@@ -167,6 +173,7 @@ export default async function Page({ params, searchParams }: {
         <p className="muted">{t("lich.moTa")}</p>
         <p><a className="btn btn-secondary" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
       </section>
+      <ThongBaoClbCuaEm locale={locale} ds={thongBaoClb} />
       {dd.ok && dd.data && <DiemDanhCuaEm locale={locale} dong={dd.data} tenClb={ten} />}
       {cho.ok && cho.data && (
         <DanhSachCho locale={locale} org={org} termId={d.hocKy.id} phase={d.hocKy.phase} ngay={d.ngay} tenClb={ten}

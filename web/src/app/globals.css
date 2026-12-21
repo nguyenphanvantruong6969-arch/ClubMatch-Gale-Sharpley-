@@ -531,3 +531,6 @@
   .page { padding: 0; }
   table { font-size: 11pt; }
 }
+
+/* NF2: nội dung thông báo CLB giữ xuống dòng của người viết */
+.giu-dong { white-space: pre-line; overflow-wrap: anywhere; }

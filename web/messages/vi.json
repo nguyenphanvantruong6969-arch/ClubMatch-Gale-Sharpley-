@@ -686,7 +686,9 @@
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
       "xoaHan": "Xóa hẳn",
       "daDoiChoTay": "Đã đổi chỗ. Em đã nhận thông báo.",
-      "daBoChoTay": "Đã bỏ chỗ. Em đã nhận thông báo."
+      "daBoChoTay": "Đã bỏ chỗ. Em đã nhận thông báo.",
+      "daDangThongBao": "Đã gửi thông báo cho {n} em.",
+      "daXoaThongBao": "Đã xoá thông báo."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -899,7 +901,9 @@
       "het_cho": "Câu lạc bộ đã đủ chỗ ({dang_giu}/{suc_chua}). Đánh dấu ô vượt sức chứa nếu vẫn muốn cho vào.",
       "khong_co_ket_qua": "Em này không có kết quả trong lần xếp đã chọn.",
       "da_o_clb_nay": "Em đã ở câu lạc bộ này.",
-      "hs_khong_hop_le": "Người này không còn là học sinh đang học của trường."
+      "hs_khong_hop_le": "Người này không còn là học sinh đang học của trường.",
+      "thong_bao_sai_do_dai": "Tiêu đề cần 1 đến {td} ký tự, nội dung 1 đến {nd} ký tự.",
+      "qua_nhieu_thong_bao": "Câu lạc bộ đã gửi {toi_da} thông báo trong 24 giờ qua. Thử lại sau."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1810,7 +1814,8 @@
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
       "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút.",
-      "doi_cho_tay": "Nhà trường đã đổi chỗ câu lạc bộ của em ({hocKy}). Xem kết quả của em."
+      "doi_cho_tay": "Nhà trường đã đổi chỗ câu lạc bộ của em ({hocKy}). Xem kết quả của em.",
+      "thong_bao_clb": "Câu lạc bộ của em có thông báo mới ({hocKy}). Xem trên trang kết quả."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn CLB vòng 2",
@@ -2048,6 +2053,11 @@
       "tieuDe": "Lịch sinh hoạt",
       "moTa": "Tải lịch các câu lạc bộ thầy cô phụ trách về điện thoại.",
       "tai": "Tải lịch (.ics)"
+    },
+    "thongBaoClb": {
+      "tieuDe": "Thông báo cho các em",
+      "moTa": "Báo đổi phòng, nghỉ buổi hay việc cần chuẩn bị cho cả câu lạc bộ.",
+      "nut": "Mở trang thông báo"
     }
   },
   "lich": {
@@ -2367,5 +2377,25 @@
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
+  },
+  "thongBaoClb": {
+    "tieuDe": "Thông báo của câu lạc bộ",
+    "lede": "Gửi một thông báo ngắn cho mọi em đang ở câu lạc bộ bạn phụ trách. Các em đọc được, không trả lời được.",
+    "veCong": "Về trang giáo viên",
+    "veDs": "Về danh sách câu lạc bộ",
+    "chuaMo": "Chỉ gửi được sau khi công bố kết quả và trước khi lưu trữ.",
+    "khongCoClb": "Bạn chưa phụ trách câu lạc bộ nào trong học kỳ này.",
+    "soEm": "{n} em",
+    "ledeClb": "Thông báo đến {n} em đang ở câu lạc bộ, trong chuông thông báo và trên trang kết quả của các em.",
+    "tieuDeNhan": "Tiêu đề",
+    "noiDungNhan": "Nội dung",
+    "goiY": "Tối đa {n} thông báo mỗi 24 giờ. Không có trả lời, không đính kèm tệp.",
+    "gui": "Gửi cho {n} em",
+    "daGui": "Đã gửi",
+    "chuaGui": "Chưa có thông báo nào.",
+    "daXem": "{xem}/{nhan} em đã xem",
+    "xoa": "Xoá",
+    "cuaEm": "Thông báo của câu lạc bộ",
+    "moi": "Mới"
   }
 }
