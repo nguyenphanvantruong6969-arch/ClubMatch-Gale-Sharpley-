@@ -18,7 +18,7 @@ let root: Root;
 async function dung(nav: Record<string, unknown> = {}) {
   for (const [k, v] of Object.entries(nav)) Object.defineProperty(navigator, k, { value: v, configurable: true });
   await act(async () => {
-    root.render(createElement(NextIntlClientProvider, { locale: "vi", messages: vi_ as never, children: [createElement(BangDongYCookie, { key: "b" }), createElement(NutCaiDatCookie, { key: "n" })] }));
+    root.render(createElement(NextIntlClientProvider, { locale: "vi", messages: vi_ } as never, createElement(BangDongYCookie), createElement(NutCaiDatCookie)));
   });
   await act(async () => { await new Promise((r) => setTimeout(r, 5)); });
 }
