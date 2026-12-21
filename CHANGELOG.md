@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-20 — PX4 (web): viết lại Điều khoản và Chính sách quyền riêng tư (bản nháp)
+
+- Nội dung dựa trên Basecamp open-source policies (github.com/basecamp/policies, `LICENSE.md` = CC BY 4.0, đã kiểm; repo đã lưu trữ ngày 06/10/2026), có dòng ghi nguồn ở cuối mỗi trang (`terms.credit`, `privacy.credit`). Basecamp là CC BY (không SA) nên không cần chuyển trang sang SA.
+- Chính sách riêng tư đối chiếu Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026); chỉ trích các điều đã đọc nguyên văn: Điều 2 khoản 7, Điều 3 khoản 3, Điều 4 khoản 1, Điều 9, Điều 10 khoản 2, Điều 11 khoản 1, Điều 14, Điều 20, Điều 23, Điều 24. Chưa đọc được Điều 38, 39 và nghị định hướng dẫn nên không trích.
+- Sửa câu sai "không có công cụ theo dõi bên thứ ba": nay nêu PostHog ghi gì, không ghi gì (theo `web/src/lib/phan_tich/cau_hinh.ts`) và chỉ chạy sau khi đồng ý. Thêm mục bên kiểm soát, quyền, đồng ý, trẻ vị thành niên, chuyển dữ liệu ra nước ngoài, bên xử lý (Neon, Vercel, Brevo, PostHog, Cloudflare Turnstile), báo lộ dữ liệu, liên hệ. Chỗ giữ: `[TÊN ĐƠN VỊ VẬN HÀNH]`, `[EMAIL LIÊN HỆ]`, `[ĐỊA CHỈ]`. Dải "bản nháp" giữ nguyên; không nói luật sư đã duyệt.
+- `web/src/components/ProsePage.tsx`: thân mục tách đoạn bằng dòng trống, in dòng ghi nguồn. Không đổi khoá, phiên bản đồng ý, CSDL, động cơ.
+- Tests: `web/tests/dieu_khoan.test.ts` (nguồn CC BY, chỗ giữ, không tự nhận luật sư duyệt, không còn câu sai, chỉ trích điều đã kiểm, vi/en cùng số mục).
+
 ## 2026-12-20 — PX8 (kiosk): token dùng chung với web, một kiểu vòng focus, chuyển động theo nhịp chung
 
 - `style.css` (chỉ CSS; không đổi `index.html`, `js/`, `i18n.js`, kết quả xếp): thêm token `--sp-xs…lg`, `--dur-fast/base/slow` (120/160/240 ms), `--focus-w`, `--focus-off` cùng thang với DESIGN.md của web. **Bảng màu giữ nguyên từng mã** (có test khoá).
