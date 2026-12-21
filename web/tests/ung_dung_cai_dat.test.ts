@@ -59,16 +59,17 @@ describe("biểu tượng", () => {
   });
 });
 
-describe("không có chế độ ngoại tuyến", () => {
-  it("không có tệp service worker trong public hoặc src/app", () => {
-    for (const thuMuc of ["public", "src/app"]) {
-      const ten = readdirSync(join(WEB, thuMuc));
-      expect(ten.filter((t) => /^(sw|service-?worker|workbox)/i.test(t)), thuMuc).toEqual([]);
-    }
+// BS5 (2026-12-15, Truong duyệt) thay bảo vệ cũ "không có service worker" (chỉ đúng cho nửa đầu F6/D3): giờ cho phép ĐÚNG MỘT service worker
+// tự viết (public/sw.js + sw-quy-tac.js) và ĐÚNG MỘT chỗ đăng ký (DangKyOffline.tsx); không thư viện cache dựng sẵn.
+describe("chế độ ngoại tuyến: phạm vi hẹp (BS5)", () => {
+  it("chỉ có sw.js và sw-quy-tac.js trong public; không có trong src/app", () => {
+    expect(readdirSync(join(WEB, "public")).filter((t) => /^(sw|service-?worker|workbox)/i.test(t)).sort()).toEqual(["sw-quy-tac.js", "sw.js"]);
+    expect(readdirSync(join(WEB, "src/app")).filter((t) => /^(sw|service-?worker|workbox)/i.test(t))).toEqual([]);
   });
-  it("mã nguồn không đăng ký service worker", () => {
+  it("chỉ DangKyOffline.tsx được đăng ký service worker", () => {
     const quet = (d: string): string[] =>
       readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? quet(join(d, e.name)) : /\.(tsx?|jsx?)$/.test(e.name) ? [join(d, e.name)] : []));
-    for (const f of quet(join(WEB, "src"))) expect(readFileSync(f, "utf8"), f).not.toMatch(/serviceWorker\s*\.\s*register/);
+    const dangKy = quet(join(WEB, "src")).filter((f) => /serviceWorker\s*\.\s*register/.test(readFileSync(f, "utf8")));
+    expect(dangKy.map((f) => f.split("/").pop())).toEqual(["DangKyOffline.tsx"]);
   });
 });

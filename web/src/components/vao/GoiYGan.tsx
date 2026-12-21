@@ -1,0 +1,33 @@
+import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
+import { boQuaGan, ganGoogle } from "@/app/[locale]/vao/gan_actions";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN, LOI_GAN } from "@/lib/ma_ca_nhan/cookie";
+
+/**
+ * MD5: ngay sau lần đầu vào bằng một mã (cookie 1 giờ do /vao đặt), gợi ý KHÔNG bắt buộc: gắn Google để lần sau khỏi gõ
+ * mã. Passkey chưa có vì Neon Auth của dự án chưa bật plugin passkey.
+ */
+export default async function GoiYGan({ locale, ve }: { locale: string; ve: string }) {
+  const store = await cookies();
+  if (store.get(COOKIE_GOI_Y_GAN)?.value !== "1") return null;
+  const t = await getTranslations({ locale, namespace: "ganTaiKhoan" });
+  const tl = await getTranslations({ locale, namespace: "hocKy.loi" });
+  const loi = (LOI_GAN as readonly string[]).find((x) => x === store.get(COOKIE_GAN_LOI)?.value);
+  return (
+    <aside className="wrap notice notice-info goi-y-gan" aria-labelledby="goi-y-gan-tieu-de">
+      <p id="goi-y-gan-tieu-de"><strong>{t("tieuDe")}</strong> {t("moTa")}</p>
+      {loi ? <ThongBao loai="err" tieuDe={tl(loi as never)} /> : null}
+      <div className="row-actions">
+        <form action={ganGoogle}>
+          <input type="hidden" name="ve" value={ve} />
+          <button type="submit" className="btn btn-primary">{t("ganGoogle")}</button>
+        </form>
+        <form action={boQuaGan}>
+          <input type="hidden" name="ve" value={ve} />
+          <button type="submit" className="btn btn-secondary">{t("deSau")}</button>
+        </form>
+      </div>
+    </aside>
+  );
+}

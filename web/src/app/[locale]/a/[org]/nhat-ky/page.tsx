@@ -7,7 +7,7 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
-import { docBoLoc, docNhatKy, hrefTrang } from "@/lib/nhat_ky/nhat_ky";
+import { docBoLoc, docNhatKy, hrefTrang, kiemChuoi } from "@/lib/nhat_ky/nhat_ky";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 
@@ -33,8 +33,11 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
-  const loc = docBoLoc(await searchParams);
-  const r = await docNhatKy(p.rest, o.data.id, loc);
+  const sp = await searchParams;
+  const loc = docBoLoc(sp);
+  // BM5: kiểm chuỗi băm tính lại băm của MỌI dòng của trường, nên chỉ chạy khi admin bấm (?kiem=chuoi), không chạy mỗi lần mở trang.
+  const coKiem = sp.kiem === "chuoi";
+  const [r, chuoi] = await Promise.all([docNhatKy(p.rest, o.data.id, loc), coKiem ? kiemChuoi(p.rest, o.data.id) : Promise.resolve(null)]);
   const goc = hrefCong(locale, `/a/${org}/nhat-ky`);
   return (
     <div className="wrap page portal">
@@ -43,6 +46,30 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
+      <section className="section" aria-labelledby="chuoi-bam">
+        <h2 id="chuoi-bam">{t("chuoiTieuDe")}</h2>
+        {!chuoi ? (
+          <>
+            <p className="muted">{t("kiemChuoiMoTa")}</p>
+            <p><a className="btn btn-secondary" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
+          </>
+        ) : !chuoi.ok || !chuoi.data ? (
+          <p className="muted">{t("chuoiLoi")}</p>
+        ) : (
+          <>
+            {chuoi.data.hop_le ? (
+              <p><span className="chip chip-ok">{t("chuoiHopLe", { n: chuoi.data.so_dong })}</span></p>
+            ) : (
+              <ThongBao loai="err" tieuDe={t("chuoiDut", { so: chuoi.data.dut?.chuoi_so ?? 0,
+                lyDo: t.has(`chuoiLyDo.${chuoi.data.dut?.ly_do}` as never) ? t(`chuoiLyDo.${chuoi.data.dut?.ly_do}` as never) : String(chuoi.data.dut?.ly_do ?? "") })} />
+            )}
+            {chuoi.data.dong_cu_chua_noi > 0 && <p className="muted">{t("chuoiCu", { n: chuoi.data.dong_cu_chua_noi })}</p>}
+            {chuoi.data.dong_cuoi && (
+              <p className="muted">{t("chuoiDau")} <code className="ma-dai">{chuoi.data.dong_cuoi.bam}</code></p>
+            )}
+          </>
+        )}
+      </section>
       {!r.ok || !r.data ? (
         <ThongBao loai="err" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
       ) : (
