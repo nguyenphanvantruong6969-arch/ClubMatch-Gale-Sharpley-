@@ -78,7 +78,7 @@ def xep(du_lieu, seed, thu_muc_tam=None):
         return _loi("tep_khong_hop_le", path="du_lieu")
     dk2, dk_sx = xuat._nap_dong_co()
     try:
-        b64 = dk_sx.so_nhap_b64_tu_dk(du_lieu)
+        b64 = dk_sx.so_nhap_b64_tu_dk(du_lieu, trang_tri=False)   # P1: không tô hàng trống, nhanh ~5×
     except dk2.LoiBanMau as e:
         return _loi("dk_khong_xuat_duoc", detail="; ".join(e.loi[:3]))
     import api as api_mod

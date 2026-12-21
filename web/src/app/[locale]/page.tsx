@@ -5,7 +5,10 @@ import ChuHienTungTu from "@/components/chuyen_dong/ChuHienTungTu";
 import HieuUngTroChuot from "@/components/chuyen_dong/HieuUngTroChuot";
 import Spotlight from "@/components/chuyen_dong/Spotlight";
 import ProposalLines from "@/components/ProposalLines";
+import TinNhanKhach from "@/components/TinNhanKhach";
 import ResultBlock from "@/components/ResultBlock";
+import GsMoPhongLazy from "@/components/trang/GsMoPhongLazy";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -27,6 +30,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("home");
+  const tp = useTranslations("px5");
   return (
     <>
       <section className="band" aria-labelledby="hero-h">
@@ -113,6 +117,20 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="aud aud-sim" aria-labelledby="sim-h">
+        <div className="wrap reveal">
+          <p className="eyebrow">{tp("eyebrow")}</p>
+          <h2 id="sim-h">{tp("title")}</h2>
+          <p>{tp("lede")}</p>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <GsMoPhongLazy />
+          </TinNhanKhach>
+          <p>
+            <Link href="/demo">{tp("more")}</Link>
+          </p>
         </div>
       </section>
 

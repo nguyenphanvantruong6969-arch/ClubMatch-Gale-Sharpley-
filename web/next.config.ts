@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { HSTS } from "./src/lib/bao_mat/csp";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -9,6 +10,8 @@ const BAO_MAT = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  // BM6: chỉ đi qua https trong 2 năm. Content-Security-Policy có nonce nên do proxy đặt theo từng trang (src/proxy.ts).
+  { key: "Strict-Transport-Security", value: HSTS },
 ];
 
 const nextConfig: NextConfig = {

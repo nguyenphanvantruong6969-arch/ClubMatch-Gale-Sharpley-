@@ -10,6 +10,119 @@
 - Sau kiểm tra độc lập: chính sách HẠN CHẾ `term_lottery_sau_dong_cong` (không ai, kể cả quản trị trường, đọc hạt giống khi học kỳ còn SETUP/PRECHECK/OPEN, vì hạt giống giờ có từ lúc mở cổng); trigger `term_lottery_khoa` chặn sửa hạt giống/muối/cam kết (kể cả service_role); trang đăng ký của học sinh khi cổng mở có liên kết tới mã cam kết; mã học sinh chuẩn hoá như động cơ (bỏ khoảng trắng), không bao giờ để lọt mã gốc (không đổi được mã thì không có gói); chỉ giữ gói của 5 lần xếp mới nhất; trang nhật ký chỉ kiểm chuỗi khi admin bấm; script tự kiểm nhận `--cam-ket` (mã tự chép lúc mở cổng) và không đạt khi không có cam kết để so.
 - Quét BM2 (`tests/test_bm2_quet_definer.py`): `public.tu_kiem_ket_qua` vào `CHO_ANON` (gọi được khi chưa đăng nhập) và danh sách mới `CONG_KHAI` (trường A thấy phần công khai của trường B là đúng thiết kế), chỉ miễn khi kết quả có ĐÚNG các khoá đã duyệt. Đây là thay đổi bài kiểm canh gác: chờ Truong duyệt.
 - Tests: `tests/test_bm4_cam_ket.py` (39), `tests/test_bm4_tu_kiem_dong_co.py` (7), `tests/test_bm5_chuoi_bam.py` (16), `web/tests/bm4_tu_kiem.test.ts` (4); hai tệp SQL thêm vào job `rls` của `web.yml`.
+## 2026-12-20 — PX3 (web): rà lời văn tiếng Việt, thống nhất từ vựng
+
+- `web/messages/vi.json` (không đổi khoá, EN giữ nguyên): trang kết quả, phản hồi và thông báo gửi học sinh gọi học sinh là "em" thay cho "bạn" (17 chuỗi; "các bạn", "bạn khác" giữ nguyên); "Các lựa chọn khác" thành "Các nguyện vọng khác"; lỗi lưu đồng ý không còn nói "lựa chọn".
+- Bảng từ vựng: `docs/ke_hoach/ux/PX3_TU_VUNG.md` (có mục "chưa làm": giọng "bạn" ở trang giới thiệu cần Truong chọn).
+- Tests: `web/tests/tu_vung.test.ts`.
+
+## 2026-12-20 — PX6 (web): thẻ «Vì sao bạn vào câu lạc bộ này?» trên trang kết quả
+
+- Mỗi buổi, dưới câu lý do chính, học sinh thấy đường đi qua các nguyện vọng: nguyện vọng nào đủ chỗ vì điểm (điểm chuẩn so với điểm của em), nguyện vọng nào quyết bằng bốc thăm (số bạn ngang nhau, số chỗ cuối, số bốc thăm của em, vị trí chờ), nơi em được xếp, và các nguyện vọng sau đó «không cần xét».
+- CHỈ dùng dữ liệu trang kết quả đã đọc dưới RLS (`allocation_result.lines`, `lottery_no`). Không bảng mới, không migration, không đổi độ ưu tiên hay kết quả xếp. Thứ tự nguyện vọng chỉ để trình bày. Không có thông tin của học sinh khác.
+- Files: `web/src/lib/phan_bo/duong_di.ts`, `web/src/components/ket_qua/ViSaoClb.{tsx,css}`, `web/src/app/[locale]/s/[org]/ket-qua/page.tsx`, nhóm `px6` trong `web/messages/*.json`.
+- Tests: `web/tests/px6_vi_sao_clb.test.ts` (7), cùng `ly_do.test.ts`, `i18n.test.ts`, `tin_nhan_khach.test.ts`.
+
+## 2026-12-20 — PX5 (web): mô phỏng Gale–Shapley chạy từng vòng trên trang chủ
+
+- Khối SVG trên `/vi` và `/en` (sau «Bốn bước», trước lời mời cuối): học sinh đề nghị → câu lạc bộ giữ chỗ → từ chối, chạy/tạm dừng/bước tới/bước lui/làm lại, phím ← → và cách. Mỗi khung hình là `viewAt(events, step)` trên sự kiện của `runDemo` (`web/src/lib/demo/engine.ts`), không có logic xếp riêng; dùng kịch bản «Cơ bản» (khớp kết quả phần mềm thật). Nhãn «Dữ liệu minh hoạ» luôn hiện.
+- Tải lười: `GsMoPhongLazy` chỉ `import()` phần nặng (engine, fixture, SVG) khi khối sắp cuộn tới (IntersectionObserver, lề 300 px); chỗ giữ `min-block-size` để không xê dịch bố cục. Reduced motion: thay bằng danh sách bước tĩnh theo từng vòng (`groupByRound`).
+- Không đổi kết quả xếp chỗ, độ ưu tiên, RLS, migration hay tiêu đề CSV. Chưa đo Lighthouse (không có trong môi trường phiên này): xem "Needs Truong" ở PR.
+- Files: `web/src/components/trang/{GsMoPhong.tsx,GsMoPhongLazy.tsx,GsMoPhong.css}`, `web/src/lib/demo/vong.ts`, `web/src/app/[locale]/page.tsx`, `web/src/i18n/tin_nhan_khach.ts` (nhóm `moPhong`), nhóm `px5` trong `web/messages/*.json`.
+- Tests: `web/tests/px5_mo_phong.test.ts` (10), cùng `tin_nhan_khach.test.ts`, `i18n.test.ts`, `demo-engine.test.ts`.
+## 2026-12-21 — SUA-MAIN (web): sửa lỗi typecheck sau khi gộp T1-5 và SUA-BS2
+
+- `web/tests/t15_doi_clb.test.ts`: dữ liệu thử thêm `du_dieu_kien` (SUA-BS2 đã bắt buộc trường này). Chỉ đổi test, không đổi mã sản phẩm. `typecheck`, 824 test web và `next build` đều qua ở máy.
+
+## 2026-12-20 — MD2 (web): lược đồ mã đăng nhập cá nhân
+
+- `web/neon/migrations/20261220110000_md2_ma_dang_nhap.sql`: bảng `ma_dang_nhap` (org, roster, người dùng bóng, `ma_bam` bytea 32 byte duy nhất = HMAC-SHA256, `goi_y` 4 ký tự cuối, `phien_ban_pepper`, `trang_thai` hieu_luc/da_thu_hoi, `tao_luc`, `thu_hoi_luc`, `dung_lan_cuoi`). Một mã hiệu lực mỗi dòng roster (unique một phần); FK ghép (roster_id, org_id) nên mã không trỏ sang roster trường khác; trigger giữ bất biến (mã băm, gợi ý, trường, roster không đổi; đã thu hồi không sống lại). RLS: chỉ school_admin đang hoạt động của trường đọc, quyền theo cột KHÔNG có `ma_bam`; không vai người dùng nào ghi thẳng, chỉ `service_role`. Nhật ký riêng `app.audit_ma_dang_nhap` bỏ `ma_bam` và không ghi lần cập nhật chỉ đổi `dung_lan_cuoi`. Chặn chỉ đọc A6 gắn vào bảng mới.
+- `roster_entry`: `email` thành tùy chọn (vẫn unique khi có), thêm `vai_tro` ('student' mặc định | 'teacher'), mỗi dòng phải có email hoặc mã học sinh.
+- `nhap_danh_sach(p_org, p_rows, p_chi_xem_truoc, p_khong_email default false)`: mặc định giữ y hành vi cũ (thiếu email vẫn `email_sai`). Bật `p_khong_email`: dòng không email lấy `student_code` làm khóa (trùng mã thì cập nhật, giữ email cũ), lỗi mới `thieu_email_va_ma`, `vai_tro_sai`; dòng giáo viên không đụng membership học sinh. Câu chữ hai lỗi mới trong `web/messages/*.json`, trang nhập biết hai mã lỗi. Thiếu khóa `vai_tro` khi nhập lại thì giữ vai đã lưu (giáo viên không bị đổi thành học sinh).
+- `tham_gia` (bản F2): dòng danh sách vai `teacher` không bao giờ thành membership học sinh.
+- Tests: `tests/test_md2_ma_dang_nhap.py` (58: ma trận đọc HS/GV/admin trường khác/admin chờ duyệt/PA/ẩn danh, không đọc được `ma_bam`, không ai ghi thẳng, ràng buộc, nhật ký, nhập không email); thêm vào job `rls` của `.github/workflows/web.yml`.
+
+## 2026-12-21 — SUA-BS2 (web): danh sách vòng 2 cũ không còn giành chỗ; thứ tự khoá khi công bố vòng 2
+
+- Lỗi: em nộp danh sách vòng 2 rồi nhận lời mời danh sách chờ (C6) thì không còn đủ điều kiện, nhưng danh sách cũ vẫn vào động cơ, chiếm chỗ trống rồi bị bỏ khi ghi (em không đủ điều kiện), nên chỗ bị phí và em xếp sau (vẫn đủ điều kiện) không có chỗ.
+- Migration mới `web/neon/migrations/20261221070000_sua_bs2_vong2_ds_du_dieu_kien.sql` (chỉ CREATE OR REPLACE; không đổi bảng, chữ ký, quyền; chạy sau `20261220103000_bm2_vi_tu_cung_truong.sql`):
+  - V1 `public.vong2_dau_vao` (`nguyen_vong`) và `app.dau_van_tay_vong2` (phần danh sách) nối `round2_preference` với `app.vong2_du_dieu_kien(term)` theo (membership, buổi). Bảng `round2_preference` không bị xoá.
+  - V2 `public.cong_bo_vong_2` lấy khoá tư vấn dọn lời mời của học kỳ (cùng khoá `app.het_han_loi_moi`) trước, rồi term, cửa vòng 2, membership các em được xếp (FOR NO KEY UPDATE, theo id), CLB (theo id), rồi mới kiểm lại dấu vân tay. Trước: công bố giữ term và đợi CLB, `tra_loi_loi_moi` giữ CLB và cần khoá KEY SHARE trên term -> bế tắc 40P01.
+- `web/src/lib/phan_bo/vong2_dau_vao.ts`: `dungNguonVong2` cũng bỏ danh sách của (em, buổi) không nằm trong `du_dieu_kien` (lớp thứ hai).
+- Tests: `tests/test_sua_bs2_vong2.py` (5, thêm vào job `rls`: đầu vào không có danh sách cũ, dấu vân tay, đầu cuối với động cơ kiosk thật — đổi hạt giống để em có LD đứng trước, chỗ về em xếp sau —, công bố và nhận lời mời trên hai kết nối thật cả hai thứ tự: không 40P01, mỗi em một chỗ, không vượt sức chứa). Trên mã cũ 4/5 test đỏ (thứ tự "nhận trước" ra `deadlock detected`). `web/tests/vong2_dau_vao.test.ts` (+2). Dữ liệu MÔ PHỎNG.
+## 2026-12-20 — T1-5 (web): "Cơ hội thứ hai" — vòng 2 của BS2 thêm phạm vi `doi_clb` (đổi CLB trên chỗ dư)
+
+- Migration `web/neon/migrations/20261221090000_t15_doi_clb.sql` (chỉ chạy trên Postgres thường qua tests; CHƯA áp lên nhánh Neon chính): `placement_change.ly_do` thêm `co_hoi_2`; `round2_window` khoá chính `(term_id, pham_vi)`, `pham_vi in ('chua_co_cho','doi_clb')`, một cửa đang mở mỗi học kỳ, cột `cho_vang`, `tran_roi_clb`; `round2_preference.pham_vi` (doi_clb không giới hạn 5); `allocation_run.pham_vi`. Hàm mới `app.c6_ung_vien` (vị từ người chờ C6, `moi_cho_trong` dùng chung), `app.da_doi_co_hoi_2`, `app.vong2_chi_tieu_doi`, `app.vong2_du_dieu_kien_doi`, `app.co_hoi_2_moc`, `app.mo_doi_clb`, `app.gui_doi_clb`, `app.vong2_cua_toi_doi`, `app.dau_van_tay_doi`, `app.vong2_dau_vao_doi`, `app.ghi_doi_clb`, `app.cong_bo_doi_clb`, `app.vong2_ket_qua_doi`, `app.vong2_tong_quan_doi`; các hàm BS2 `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_dau_vao`, `ghi_vong_2`, `vong2_tong_quan`, `vong2_ket_qua_cua_toi` thêm `p_pham_vi` mặc định `chua_co_cho` (hành vi cũ), `cong_bo_vong_2` tự chuyển lần xếp doi_clb.
+- Luật: chỉ pha MONITORING, ngày 14 đến trước ngày 18 sau công bố (mốc như BS1), công bố trước khi khảo sát BS1 mở (ngày 21). Chỗ dư = sức chứa − đang giữ − lời mời mở, bằng 0 khi CLB còn người chờ đủ điều kiện C6 (gồm chỗ B6 đang giữ). Ai xin: học sinh đang có chỗ; em bị nhả do vắng chỉ khi admin bật; một lần mỗi học kỳ. Ưu tiên: khoá đóng băng của BS2; CLB tuyển chọn chỉ em đã thi và đạt (như vòng chính FA-DAA). Trần số em rời mỗi CLB và `min_members` chặn theo thứ tự bốc thăm. Công bố một giao dịch: `co_hoi_2`, huỷ lời mời mở của người đổi, người đổi không còn là ứng viên C6, `moi_cho_trong` cho chỗ vừa trống, báo học sinh / giáo viên cũ / giáo viên mới / phụ huynh. Không đọc `khao_sat_tuan3`.
+- Web: `web/src/lib/phan_bo/{vong2,vong2_dau_vao,chay_vong2}.ts` (`chanDoiClb`, phạm vi), `web/src/components/vong2/{FormVong2,AdminDoiClb}.tsx`, trang `/s/[org]/vong-2`, `/a/[org]/hoc-ky/[term]/vong-2?pv=doi_clb`, liên kết ở trang phân bổ và trang kết quả, `DanhSachCho` (ly do `co_hoi_2`), chuông 5 loại `co_hoi_2_*`, khoá `bs2.doiClb`, `bs2.admin.doiClb`, lỗi `vong_2_ngoai_cua_so`, `vong_2_pham_vi_khac_dang_mo`, `vong_2_vuot_tran_roi` (thêm câu cho `vong_2_vuot_cho`, `vong_2_stb_lech` của BS2) trong `web/messages/*.json`. CI: `tests/test_t15_doi_clb.py`, `tests/test_t15_dong_thoi.py` vào job `rls`.
+- Tests: `tests/test_t15_doi_clb.py` (83), `tests/test_t15_dong_thoi.py` (2, hai kết nối thật), `tests/test_t15_dong_co.py` (403: 200 thị trường chỗ dư — sức chứa, luật tuyển chọn, ổn định; 200 thị trường hoán vị/cắt danh sách; một lần qua động cơ kiosk), `web/tests/t15_doi_clb.test.ts` (12). Dữ liệu MÔ PHỎNG.
+- `tests/test_bm2_quet_definer.py`: bộ quét SECURITY DEFINER thử `p_pham_vi` bằng hai phạm vi thật (`chua_co_cho`, `doi_clb`), để mọi hàm vòng 2 đi tới bước kiểm quyền và cả nhánh doi_clb được quét.
+## 2026-12-20 — LT5 (vận hành): diễn tập khôi phục hằng tháng từ bản sao lưu A6
+
+- `.github/workflows/dien-tap-khoi-phuc.yml` (mới): 03:00 ngày 2 hằng tháng (giờ Sài Gòn) hoặc chạy tay; tải artifact `sao-luu-*` mới nhất, kiểm sha256, giải mã bằng `BACKUP_PASSPHRASE`, `pg_restore` vào Postgres 18 tạm (không đụng Neon), đo thời gian khôi phục, chấm điểm, `shred` bản giải mã.
+- `.github/dien_tap_khoi_phuc.py` (mới): chọn bản còn hạn mới nhất; chấm số bảng, tổng dòng, mọi bảng `public` bật RLS, `audit_log` còn trigger chỉ-thêm, mọi hàm SECURITY DEFINER có `search_path` rỗng, tuổi bản ≤ 8 ngày; in một dòng kết quả Markdown.
+- `docs/huong_dan/DIEN_TAP_KHOI_PHUC.md` (mới): quy trình và bảng ghi kết quả từng tháng.
+- Tests: `tests/test_lt5_dien_tap.py` (5), thêm vào job `rls` của `web.yml`.
+## 2026-12-20 — PX4 (web): viết lại Điều khoản và Chính sách quyền riêng tư (bản nháp)
+
+- Nội dung dựa trên Basecamp open-source policies (github.com/basecamp/policies, `LICENSE.md` = CC BY 4.0, đã kiểm; repo đã lưu trữ ngày 06/10/2026), có dòng ghi nguồn ở cuối mỗi trang (`terms.credit`, `privacy.credit`). Basecamp là CC BY (không SA) nên không cần chuyển trang sang SA.
+- Chính sách riêng tư đối chiếu Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026); chỉ trích các điều đã đọc nguyên văn: Điều 2 khoản 7, Điều 3 khoản 3, Điều 4 khoản 1, Điều 9, Điều 10 khoản 2, Điều 11 khoản 1, Điều 14, Điều 20, Điều 23, Điều 24. Chưa đọc được Điều 38, 39 và nghị định hướng dẫn nên không trích.
+- Sửa câu sai "không có công cụ theo dõi bên thứ ba": nay nêu PostHog ghi gì, không ghi gì (theo `web/src/lib/phan_tich/cau_hinh.ts`) và chỉ chạy sau khi đồng ý. Thêm mục bên kiểm soát, quyền, đồng ý, trẻ vị thành niên, chuyển dữ liệu ra nước ngoài, bên xử lý (Neon, Vercel, Brevo, PostHog, Cloudflare Turnstile), báo lộ dữ liệu, liên hệ. Chỗ giữ: `[TÊN ĐƠN VỊ VẬN HÀNH]`, `[EMAIL LIÊN HỆ]`, `[ĐỊA CHỈ]`. Dải "bản nháp" giữ nguyên; không nói luật sư đã duyệt.
+- `web/src/components/ProsePage.tsx`: thân mục tách đoạn bằng dòng trống, in dòng ghi nguồn. Không đổi khoá, phiên bản đồng ý, CSDL, động cơ.
+- Tests: `web/tests/dieu_khoan.test.ts` (nguồn CC BY, chỗ giữ, không tự nhận luật sư duyệt, không còn câu sai, chỉ trích điều đã kiểm, vi/en cùng số mục).
+
+## 2026-12-20 — PX8 (kiosk): token dùng chung với web, một kiểu vòng focus, chuyển động theo nhịp chung
+
+- `style.css` (chỉ CSS; không đổi `index.html`, `js/`, `i18n.js`, kết quả xếp): thêm token `--sp-xs…lg`, `--dur-fast/base/slow` (120/160/240 ms), `--focus-w`, `--focus-off` cùng thang với DESIGN.md của web. **Bảng màu giữ nguyên từng mã** (có test khoá).
+- 24 `border-radius: 10px/6px` chữ trần → `var(--radius-md)` / `var(--radius-sm)` (cùng giá trị, nên không đổi hình); mọi `transition` dùng `--dur-*` và `--ease-out` (trước: 120/150/160/200/220/240 ms và `ease` lẫn lộn).
+- Sửa lỗi tiếp cận: `.hs-card:focus-visible` chỉ có bóng `--gold-soft` (~1,3:1 trên giấy) → vòng `--focus-ring`; `.kpi-o`, `.ux1a-the` dùng màu dữ liệu (`--chart-general`) làm vòng focus → `--focus-ring`. Phương án giảm chuyển động đã có (`prefers-reduced-motion`, `html.tat-hieu-ung`) được khoá bằng test.
+- Lô 2 (cùng nhánh): `style.css` cuối tệp, khối «PX8 — LÔ 2»: khung một lề `--sp-lg` và một khoảng cách giữa khung; nút cùng chiều cao tối thiểu 36 px (`.btn-nho` vẫn gọn), `aria-busy="true"` có con trỏ chờ; bảng có tiêu đề dính, số `tabular-nums`, kẻ sọc nhẹ tô ở hàng (hover/trạng thái vẫn thắng; nền tiêu đề riêng như `.gt2-bang-cuon th` vẫn thắng); trạng thái rỗng một kiểu. Ảnh trước/sau: `docs/ke_hoach/ux/anh/px8_*_{truoc,sau}.png`. Checker (subagent) tìm 3 điểm MEDIUM, đã sửa cả ba.
+- Lô 3 (cùng nhánh; `index.html`, `i18n.js`, `js/09_the_xem.js`, `style.css`): màn Kết quả — ô lọc bảng vào CÙNG hàng với cách xem (id giữ nguyên), khối «việc làm» căn phải một hàng (≥ ~1400 px; hẹp hơn thì cả khối xuống hàng dưới, vẫn căn phải); banner «Việc tiếp theo» tô theo mức độ (vàng nhạt = cần chú ý, rêu nhạt = xong) có biểu tượng, «Xử lý» là nút chính; cột «Lớp» rỗng ẩn bằng CSS (`kqAnCotLopRong`, DOM/thứ tự cột giữ nguyên); ô lọc đổi chữ «Lọc mã hoặc tên» + `aria-label` (khoá `kq_tim_ph` sửa, `kq_tim_aria` mới, đủ VI/EN); thẻ «Tra cứu một học sinh» gọn hơn. Quản lý — biểu mẫu CLB một hàng với «Lưu CLB», công tắc «Chia CLB theo loại» cùng hàng với «?». Viền đậm 2 px của «Gợi ý thay đổi chỉ tiêu» GIỮ (test CT1 khoá; xem «Needs Truong» ở PR).
+- Tests: `tests/test_giao_dien_px8.py` (26; lô 1 gồm 14: màu gốc, token, bo góc, vòng focus, transition, reduced-motion, không `blob:`/URL ngoài; 5 phép đo Chromium). Liên quan đã chạy: `test_giao_dien_ux2_nut/chuyen_canh/tro_nang/t3_l3/phong_chu/dk2_ban_mau`, `test_browser_host`, `test_bat_bien_may` (119 đạt); `kiem_nhanh.py` 7/7 (60 ca trùng khít).
+## 2026-12-20 — LT2 (web): xoá dữ liệu một học sinh theo yêu cầu (CHỜ TRUONG DUYỆT CHÍNH SÁCH)
+
+- Migration mới `web/neon/migrations/20261220140000_lt2_xoa_theo_yeu_cau.sql` (cần LT1 #109): admin trường, phụ huynh đã xác minh hoặc PA gửi yêu cầu (`yeu_cau_xoa_hoc_sinh`) → ẩn NGAY: cờ `membership.an_luc` + `status = 'left'` (em không còn quyền ở trường, không được xếp, không nhận nhắc) + policy RESTRICTIVE (không ai đọc dòng đó trừ PA), mã HS / lớp / tên / dòng danh sách được cất vào `yeu_cau_xoa.sao_luu` (không cột nào ra API) rồi xoá khỏi chỗ cũ; chỉ hàm hệ thống đổi được cờ. Huỷ trong 30 ngày (`huy_yeu_cau_xoa`) khôi phục y như cũ. Đến hạn, `don_du_lieu_het_han(false)` (thêm loại `yeu_cau_xoa`) gọi `app.xoa_hoc_sinh_den_han`: cả thư mục tệp Blob của mỗi lượt làm vào hàng đợi `tep_cho_xoa` (kể cả tệp tải lên chưa xác nhận), kết quả xếp chép sang `ket_qua_an_danh` với định danh = sha256(muối riêng mỗi trường ‖ id), rồi xoá membership (kéo theo dữ liệu học tập), liên kết / mã phụ huynh, thông báo, đồng ý, hồ sơ nếu em không còn ở trường nào; yêu cầu đã xử lý bỏ id thành viên, id người dùng và lý do. Phụ huynh huỷ được chỉ khi vẫn là phụ huynh đã xác minh. Mỗi bước ghi `audit_log` không chứa mã HS / lớp (`audit_row_change` bỏ hai cột này khi đang xoá theo yêu cầu). `ds_yeu_cau_xoa`, `con_co_the_xoa` cho admin / phụ huynh; `lay_tep_cho_xoa`, `da_xoa_tep` chỉ vai máy chủ.
+- Web: trang `/a/[org]/xoa-du-lieu` (gõ lại mã HS để xác nhận, danh sách đang chờ, nút huỷ), lối vào ở trang chủ admin; mục "Xoá dữ liệu của con" ở `/parent`; cron `/api/cron/thong-bao` xoá tệp trên Vercel Blob TRƯỚC rồi mới gỡ khỏi hàng đợi (`web/src/lib/luu_giu/xoa_tep.ts`, `xoaBlobMedia` trong `web/src/lib/media/kho.ts`), chỉ khi `DON_DU_LIEU=1`. Lib `web/src/lib/luu_giu/yeu_cau_xoa.ts`; khối `xoaDuLieu` + mã lỗi mới trong `web/messages/*.json`.
+- Tests: `tests/test_lt2_xoa_theo_yeu_cau.py` (13, thêm vào job `rls`), `web/tests/lt2_xoa_theo_yeu_cau.test.ts` (7).
+
+## 2026-12-20 — MD4a (web): thử người dùng Neon Auth "bóng" đăng nhập bằng mã (chỉ thử nghiệm)
+
+- `docs/ke_hoach/MD4A_KET_QUA.md`: trên nhánh thử Neon, người dùng email `<uuid>@ma.clubmatch.invalid` + mật khẩu = mã đăng nhập được không cần xác minh email, nhận cookie phiên và JWT mà RLS (`app.uid()`) chấp nhận; người dùng tạo thẳng bằng SQL (scrypt kiểu Better Auth) cũng đăng nhập được. Đăng ký qua API bị giới hạn tần suất (429) nên MD4 tạo người dùng bóng bằng SQL.
+- `web/scripts/md4a_thu_tai_khoan_bong.mjs`: script thử (chỉ đọc biến môi trường, không in mã); không phải tính năng, không chạy trong CI thường.
+## 2026-12-20 — BM6 + BM7 (web): Content-Security-Policy có nonce, HSTS, npm audit trong CI
+
+- BM6: `web/src/lib/bao_mat/csp.ts` (mới) dựng CSP theo từng yêu cầu: script chỉ chạy khi mang nonce của trang (+ `'strict-dynamic'` cho script do chúng nạp: Turnstile, PostHog), không `'unsafe-inline'`/`'unsafe-eval'` ở bản build; khung chỉ Turnstile; kết nối chỉ chính trang, Turnstile, máy chủ PostHog (`NEXT_PUBLIC_POSTHOG_HOST` + máy tài sản), Vercel Blob (tải bài MEDIA); `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. `web/src/proxy.ts` đặt nonce vào header CSP của yêu cầu (Next tự gắn nonce cho mọi script) và của phản hồi, giữ các header next-intl đã đè. `web/src/app/[locale]/layout.tsx` gọi `connection()`: mọi trang vẽ theo yêu cầu (trang dựng sẵn không có nonce). `web/next.config.ts`: `Strict-Transport-Security: max-age=63072000; includeSubDomains`.
+- BM7: `npm audit` báo 4 lỗ hổng high (zod 4.1.11 lồng trong `@vercel/blob` → `@vercel/oidc` → `@vercel/cli-config`); `web/package.json` thêm `overrides` để gói đó dùng zod ^4.6.6 (bản sửa), không đổi phiên bản `@vercel/blob`. CI `web.yml` thêm bước `npm audit --audit-level=high`.
+- Kiểm bằng Playwright: `web/scripts/kiem-csp.mjs` mở 36 trang công khai (vi + en) trên `next start` bằng Chromium, trượt nếu có vi phạm CSP trong console hoặc thiếu CSP/HSTS; chạy trong job `web` (thêm `playwright` 1.66.1 vào devDependencies). Bản build CI có khoá PostHog giả để trang thật sự nạp PostHog.
+- Tests: `web/tests/bao_mat_csp.test.ts` (9).
+## 2026-12-20 — UX16 (web): ô nhập mã mời mượt hơn
+
+- `web/src/components/thanh_vien/OMaMoi.tsx` (mới, client): viết hoa và bỏ cách/gạch ngay khi gõ; dán nguyên đường dẫn `…/join?ma=…` (kể cả kèm chữ khác trong tin nhắn) vẫn lấy đúng mã; đếm `n/10 ký tự`; báo ký tự lạ / thừa ký tự ngay (`aria-live`); nút gửi chỉ bật khi đủ 10 ký tự. Bỏ `maxLength` để dán đường dẫn không bị cắt.
+- `web/src/lib/thanh_vien/ma_moi.ts` (mới, thuần): `boMaMoi`, `chuanHoaMaMoi` (nhận thêm gạch và đường dẫn; luật 10 chữ/số giữ nguyên), `trangThaiGo`, `hienMaMoi`; `du_lieu.ts` xuất lại `chuanHoaMaMoi` nên máy chủ và trình duyệt dùng một luật.
+- `web/src/app/[locale]/join/page.tsx` dùng `OMaMoi`; `web/messages/{vi,en}.json` (`thamGia.dem/du/kyTuLa/thua`, `maHint`); `globals.css` (`.hint-loi`, viền đỏ khi `aria-invalid`).
+- Tests: `web/tests/ux16_o_nhap_ma.test.ts` (4). Kiểm tay bằng Chromium 390 px: gõ "abc d" → "ABCD", nút tắt, "4/10 ký tự"; dán câu có đường dẫn → "ABCDE12345", nút bật.
+## 2026-12-20 — MD1 (web): thư viện mã đăng nhập cá nhân
+
+- `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).
+- Tests: `web/tests/md1_ma_ca_nhan.test.ts` (9: 200 000 mã không trùng, bắt mọi lỗi sai một ký tự, lọt < 1 % lỗi đổi chỗ kề nhau, chuẩn hoá, băm).
+## 2026-12-20 — LT1 (web): dữ liệu tạm có thời hạn, tự dọn khi hết hạn
+
+- Học nguyên tắc công bố của các công ty lớn (mỗi loại dữ liệu có thời hạn giữ, hết hạn thì xoá). Bảng thời hạn và lý do: `docs/ke_hoach/LT_LUU_TRU_DU_LIEU.md`.
+- SQL: `web/neon/migrations/20261220100000_lt1_luu_giu.sql`: `public.don_du_lieu_het_han(p_chi_dem default true)` (chỉ service_role; mặc định chỉ đếm; xoá dòng quá hạn của `lan_thu_that_bai`, `invite`, `parent_link_code`, `notification`, `email_quota`, `school_application` trong một giao dịch; từ chối khi chế độ chỉ đọc bật), bảng `lan_don_du_lieu` (chỉ thêm, chỉ quản trị nền tảng đọc, có chặn chỉ đọc A6).
+- Web: `web/src/lib/luu_giu/don.ts`; cron `web/src/app/api/cron/thong-bao/route.ts` chỉ gọi chế độ xoá khi `DON_DU_LIEU=1` (mặc định giữ hành vi cũ); lỗi dọn không chặn việc gửi nhắc.
+- Tests: `tests/test_lt1_luu_giu.py` (5, Postgres; thêm vào job `rls`), `web/tests/lt1_luu_giu.test.ts` (3).
+## 2026-12-20 — P1: xếp trên web và nút "Chốt và xếp" nhanh ~13× (bỏ tô hàng trống của Sổ nhập trung gian)
+
+- Đo (docs/kien_truc_10x/01_DO_DAC_HIEN_TRANG.md): ~80 % thời gian một lần xếp là tô nền/kẻ viền hàng trống của tệp Sổ nhập .xlsx chỉ để máy đọc lại ngay. Thuật toán chỉ ~4 %.
+- `so_nhap.ghi_so_nhap(..., trang_tri=True)`: tham số mới; `False` chỉ tô hàng có dữ liệu. Giá trị ô, sheet, tiêu đề, kiểm dữ liệu không đổi. Mặc định giữ sổ y như cũ (sổ tải về cho người vẫn đầy đủ).
+- `dk2_so_nhap.ghi_tu_ban_mau`, `dang_ky_sang_xep.so_nhap_b64_tu_dk` truyền tiếp tham số; hai đường chỉ-máy dùng `False`: `web/api/phan_bo/chay.py::xep` và `DangKySangXepMixin.dk_chot_va_xep` của kiosk. `web/api/so_nhap/xuat.py` (tải sổ cho người) giữ nguyên.
+- Đo trên dữ liệu mẫu 16 em × 8 CLB: `xep` 1,19 s → 0,088 s. Kết quả xếp trùng khít (kiem_nhanh 60 ca, test trùng khít kiosk ↔ web).
+- Tests: `tests/test_p1_so_may_nhanh.py` (4: đọc lại cùng dữ liệu, cùng giá trị ô, mặc định y như cũ, nhanh hơn ≥ 3×).
+## 2026-12-15 — BS3 (web): biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / Lưu PDF)
+
+- `web/neon/migrations/20261215120000_bs3_bien_ban.sql`: `public.bien_ban_boc_tham(term, run)` (admin: hạt giống, giờ khoá, dấu vết dữ liệu, người chạy, số kết quả do bốc thăm / do dữ liệu; ghép `cong_bang`) và `public.phieu_giai_trinh(term, ms)` (admin: mọi em; học sinh: chỉ phiếu mình; giáo viên CLB: chỉ hàng và dòng của CLB mình; chủ nhiệm: lớp được gán; ngoài admin từ PUBLISHED). Chỉ đọc, không bảng mới, không số bốc thăm của từng em.
+- `web/src/lib/phan_bo/bien_ban.ts` (hàm đọc, `nguonQuyetDinh`, `baoCaoTongHop` ghép D1 + C3 + C4 + C6, không đường ghi), `web/src/components/bien_ban/{BienBanView,PhieuView,BaoCaoView}.tsx`, trang `/a/[org]/hoc-ky/[term]/{bien-ban,phieu,bao-cao}`, `/t/[org]/phieu`, `/s/[org]/phieu`; liên kết từ trang xếp (admin), kết quả (học sinh), lớp (giáo viên). Khối `bs3` trong `web/messages/{vi,en}.json`. Lần xếp thử ghi «mô phỏng».
+- Tests: `tests/test_bs3_bien_ban.py` (28, đã thêm vào dòng pytest của job `rls`), `web/tests/bien_ban.test.ts` (7).
 
 ## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
 
@@ -22,6 +135,7 @@
   - `public.w4_cham_xong`: trả true cho id không tồn tại hoặc của trường khác (cho biết đã chấm xong).
   - `public.w4_danh_tinh_mo`: trả true cho thử thách QUIZ của trường khác.
 - `.github/workflows/web.yml`: thêm file test vào job `rls`. Toàn bộ ma trận RLS chạy lại ở máy (Postgres 16): 1 651 test xanh.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
