@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import { chuanHoaLyDo } from "@/lib/che_do/chi_doc";
+import { chuanHoaLyDoMoKhoa, dongMoKhoa, moKhoa } from "@/lib/che_do/mo_khoa";
 import { hrefCong, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { duyetDon, SLUG_DON, tuChoiDon } from "@/lib/truong/dang_ky";
 
@@ -49,4 +50,32 @@ export async function tuChoiDonAction(f: FormData) {
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await tuChoiDon(p.rest, id, lyDo);
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daTuChoiTruong" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** LT4: PA mở khoá khẩn một trường (lý do bắt buộc, tự đóng sau 1 giờ, ghi audit_log; admin trường thấy). */
+export async function moKhoaAction(f: FormData) {
+  const locale = chuoi(f, "locale").trim();
+  if (!/^[a-z]{2}$/.test(locale)) redirect("/");
+  const goc = hrefCong(locale, "/super");
+  const org = chuoi(f, "org").trim();
+  const lyDo = chuanHoaLyDoMoKhoa(chuoi(f, "ly_do"));
+  if (!UUID_DON.test(org)) redirect(urlVoiFlash(goc, { loi: { code: "khong_tim_thay", params: {} } }));
+  if (lyDo === null) redirect(urlVoiFlash(goc, { loi: { code: "ly_do_mo_khoa", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await moKhoa(p.rest, org, lyDo);
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daMoKhoa" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+}
+
+/** LT4: PA đóng sớm một lần mở khoá của mình. */
+export async function dongMoKhoaAction(f: FormData) {
+  const locale = chuoi(f, "locale").trim();
+  if (!/^[a-z]{2}$/.test(locale)) redirect("/");
+  const goc = hrefCong(locale, "/super");
+  const id = chuoi(f, "id").trim();
+  if (!UUID_DON.test(id)) redirect(urlVoiFlash(goc, { loi: { code: "khong_tim_thay", params: {} } }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await dongMoKhoa(p.rest, id);
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daDongMoKhoa" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

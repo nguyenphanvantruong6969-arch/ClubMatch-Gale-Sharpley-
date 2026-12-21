@@ -119,3 +119,16 @@ export function gioVnDayDu(iso: string): string {
 
 /** Tám ký tự đầu của mã người làm (đủ để phân biệt; không có tên vì trang này chỉ đọc bảng nhật ký). */
 export const rutMa = (id: string | null) => (id ? id.slice(0, 8) : "");
+
+/** BM5: kết quả kiểm chuỗi băm của nhật ký một trường (`kiem_chuoi_audit`, chỉ quản trị trường). */
+export interface KiemChuoi {
+  hop_le: boolean;
+  so_dong: number;
+  dong_cu_chua_noi: number;
+  dong_cuoi: { chuoi_so: number; bam: string } | null;
+  dut: { chuoi_so: number; id?: number; ly_do: "thieu_dong" | "sai_bam_truoc" | "sai_noi_dung" } | null;
+}
+
+export function kiemChuoi(rest: Rest, orgId: string): Promise<Kq<KiemChuoi>> {
+  return rest.rpc<KiemChuoi>("kiem_chuoi_audit", { p_org: orgId });
+}

@@ -9,6 +9,7 @@ import {
   type PhanTramLop, type TongTienDo, viecTiepTheo, type Viec,
 } from "@/lib/trang_chu_admin/viec_tiep";
 import { hrefCong } from "@/lib/portal/dieu_huong";
+import type { MoKhoa } from "@/lib/che_do/mo_khoa";
 import { privateMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,6 +30,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const tGd = await getTranslations({ locale, namespace: "hocKy.giaiDoan" });
   const tV = await getTranslations({ locale, namespace: "trangChuAdmin" });
   const tW = await getTranslations({ locale, namespace: "trangChuAdmin.thuatSi" });
+  const tK = await getTranslations({ locale, namespace: "moKhoa.admin" });
+  const luc = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
   let tenTruong: string | null = null;
@@ -38,6 +42,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   let theoLop: PhanTramLop[] = [];
   let coDanhSach: boolean | null = null;
   let coMa: boolean | null = null;
+  let moKhoa: MoKhoa[] = [];
   const p = await layPhien();
   if (!("loi" in p)) {
     const o = await docOrg(p.rest, org);
@@ -45,12 +50,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       tenTruong = o.data.name;
       const id = o.data.id;
       // Ba lần đọc song song; hai lần sau chỉ hỏi "có ít nhất một dòng không" (limit=1).
-      const [ds, ros, moi] = await Promise.all([
+      const [ds, ros, moi, mk] = await Promise.all([
         docDanhSachHocKy(p.rest, id),
         p.rest.select<{ id: string }>("roster_entry", `org_id=eq.${id}&select=id&limit=1`),
         p.rest.select<{ id: string }>("invite", `org_id=eq.${id}&role=eq.student&select=id&limit=1`),
+        // LT4: các lần quản trị nền tảng mở khoá khẩn trường này (minh bạch với admin trường).
+        p.rest.select<MoKhoa>("mo_khoa_khan", `org_id=eq.${id}&select=id,org_id,ly_do,mo_luc,het_luc,dong_luc&order=mo_luc.desc&limit=5`),
       ]);
       if (ds.ok) dsHocKy = ds.data ?? [];
+      if (mk.ok) moKhoa = mk.data ?? [];
       coDanhSach = ros.ok ? (ros.data?.length ?? 0) > 0 : null;
       coMa = moi.ok ? (moi.data?.length ?? 0) > 0 : null;
       if (!coMa && coDanhSach) {
@@ -197,6 +205,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <h2 id="nk">{tV("nhatKy.tieuDe")}</h2>
         <p className="muted">{tV("nhatKy.moTa")}</p>
         <p className="row-actions"><a className="btn btn-line" href={hrefCong(locale, `/a/${org}/nhat-ky`)}>{tV("nhatKy.mo")}</a></p>
+      </section>
+      {moKhoa.length > 0 && (
+        <section className="section" aria-labelledby="mk">
+          <h2 id="mk">{tK("tieuDe")}</h2>
+          <ul>
+            {moKhoa.map((k) => (<li key={k.id} className="muted">{tK("dong", { luc: luc(k.mo_luc), ly_do: k.ly_do })}</li>))}
+          </ul>
+        </section>
+      )}
+      <section className="section" aria-labelledby="xdl">
+        <h2 id="xdl">{tX("tieuDe")}</h2>
+        <p className="muted">{tX("moTaNgan")}</p>
+        <p className="row-actions"><a className="btn btn-line" href={hrefCong(locale, `/a/${org}/xoa-du-lieu`)}>{tX("mo")}</a></p>
       </section>
       <section className="section" aria-labelledby="tk">
         <h2 id="tk">{t("account")}</h2>

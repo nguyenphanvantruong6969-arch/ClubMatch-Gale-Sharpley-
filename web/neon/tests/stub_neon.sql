@@ -37,6 +37,30 @@ create table if not exists neon_auth."user" (
   "emailVerified" boolean not null default false,
   "createdAt" timestamptz not null default now()
 );
+-- MD4: cot va bang Better Auth ma Neon that co (kiem tren nhanh thu 20/12/2026): nguoi dung bong duoc tao bang SQL.
+alter table neon_auth."user" add column if not exists "updatedAt" timestamptz not null default now();
+create table if not exists neon_auth.account (
+  id uuid primary key default gen_random_uuid(),
+  "accountId" text not null,
+  "providerId" text not null,
+  "userId" uuid not null references neon_auth."user" (id) on delete cascade,
+  "accessToken" text, "refreshToken" text, "idToken" text,
+  "accessTokenExpiresAt" timestamptz, "refreshTokenExpiresAt" timestamptz,
+  scope text,
+  password text,
+  "createdAt" timestamptz not null default now(),
+  "updatedAt" timestamptz not null default now()
+);
+create table if not exists neon_auth.session (
+  id uuid primary key default gen_random_uuid(),
+  "expiresAt" timestamptz not null default now() + interval '7 days',
+  token text not null default md5(random()::text),
+  "createdAt" timestamptz not null default now(),
+  "updatedAt" timestamptz not null default now(),
+  "ipAddress" text, "userAgent" text,
+  "userId" uuid not null references neon_auth."user" (id) on delete cascade,
+  "impersonatedBy" text, "activeOrganizationId" text
+);
 
 grant usage on schema public to anonymous, authenticated;
 -- Nhu Neon that: co quyen EXECUTE tren ham auth.* nhung KHONG co USAGE tren schema auth.

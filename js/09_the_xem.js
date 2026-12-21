@@ -221,9 +221,20 @@ function kqVeBang(cot, hang, dem, soCotCoDinh, cotLop) {
     manh.appendChild(tr);
   });
   than.appendChild(manh);
+  kqAnCotLopRong(cotLop);
   el("kqDem").textContent = dem;
   el("kqRong").hidden = true;
   el("kqBang").hidden = false;
+}
+
+/* PX8: cột «Lớp» mà MỌI ô đều trống thì ẩn (chỉ ẩn bằng CSS, DOM và thứ tự cột giữ nguyên nên sắp xếp, xuất tệp không đổi). */
+function kqAnCotLopRong(cotLop) {
+  if (typeof cotLop !== "number" || cotLop < 0) return;
+  const hang = Array.from(el("kqThan").rows);
+  const rong = hang.length > 0 && hang.every((tr) => tr.cells[cotLop] && tr.cells[cotLop].textContent.trim() === "");
+  const dau = el("kqDau").cells[cotLop];
+  if (dau) dau.classList.toggle("kq-cot-rong", rong);
+  hang.forEach((tr) => { if (tr.cells[cotLop]) tr.cells[cotLop].classList.toggle("kq-cot-rong", rong); });
 }
 
 /* Mã theo đúng thứ tự đang hiện trên màn hình (cùng cột/chiều sắp với kqVeBang): gửi cho tệp xuất (T3-L4). */

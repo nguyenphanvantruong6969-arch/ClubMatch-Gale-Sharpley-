@@ -8,6 +8,9 @@ import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 import { docThongBao, khoaNoiDung, thamSoNoiDung } from "@/lib/thong_bao/du_lieu";
 import { daDocAction } from "./actions";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import { lopNut } from "@/components/ui/Button";
 
 export const dynamic = "force-dynamic";
 
@@ -46,11 +49,11 @@ export default async function Page({ params, searchParams }: {
       {chua_doc > 0 && (
         <form action={daDocAction} className="section-head">
           <input type="hidden" name="locale" value={locale} />
-          <button type="submit" className="btn btn-secondary">{t("docHet")}</button>
+          <Button type="submit" kieu="secondary">{t("docHet")}</Button>
         </form>
       )}
       {muc.length === 0 ? (
-        <p className="muted">{t("rong")}</p>
+        <EmptyState tieuDe={t("rong")} />
       ) : (
         <ul className="notice-list">
           {muc.map((m) => {
@@ -68,25 +71,25 @@ export default async function Page({ params, searchParams }: {
                   {m.org_name ? <> · {m.org_name}</> : null}
                 </p>
                 <div className="notice-actions">
-                  {toi && ["ket_qua_cong_bo", "khieu_nai_tra_loi", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "vong_2_ket_qua"].includes(k) && <a href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className="btn btn-secondary btn-small">{t("xemKetQua")}</a>}
-                  {toi && k === "vong_2_mo" && <a href={hrefCong(locale, `/s/${m.org_slug}/vong-2`)} className="btn btn-secondary btn-small">{t("xemVong2")}</a>}
-                  {toi && k === "khao_sat_tuan3" && <a href={hrefCong(locale, `/s/${m.org_slug}/khao-sat`)} className="btn btn-secondary btn-small">{tk("chuong.nut")}</a>}
+                  {toi && ["ket_qua_cong_bo", "khieu_nai_tra_loi", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "vong_2_ket_qua", "co_hoi_2_ket_qua", "doi_cho_tay", "thong_bao_clb"].includes(k) && <a href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className={lopNut("secondary", { nho: true })}>{t("xemKetQua")}</a>}
+                  {toi && (k === "vong_2_mo" || k === "co_hoi_2_mo") && <a href={hrefCong(locale, `/s/${m.org_slug}/vong-2`)} className={lopNut("secondary", { nho: true })}>{t("xemVong2")}</a>}
+                  {toi && k === "khao_sat_tuan3" && <a href={hrefCong(locale, `/s/${m.org_slug}/khao-sat`)} className={lopNut("secondary", { nho: true })}>{tk("chuong.nut")}</a>}
                   {toi && k === "khieu_nai_moi" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
-                    <a href={hrefCong(locale, `/a/${m.org_slug}/hoc-ky/${m.payload.term_id}/khieu-nai`)} className="btn btn-secondary btn-small">{t("xemKhieuNai")}</a>
+                    <a href={hrefCong(locale, `/a/${m.org_slug}/hoc-ky/${m.payload.term_id}/khieu-nai`)} className={lopNut("secondary", { nho: true })}>{t("xemKhieuNai")}</a>
                   )}
                   {toi && k === "danh_sach_san_sang" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (
-                    <a href={`${hrefCong(locale, `/t/${m.org_slug}/danh-sach`)}?hk=${m.payload.term_id}`} className="btn btn-secondary btn-small">{t("xemDanhSach")}</a>
+                    <a href={`${hrefCong(locale, `/t/${m.org_slug}/danh-sach`)}?hk=${m.payload.term_id}`} className={lopNut("secondary", { nho: true })}>{t("xemDanhSach")}</a>
                   )}
-                  {k === "truong_dang_ky_moi" && <a href={hrefCong(locale, "/super")} className="btn btn-secondary btn-small">{t("xemDonTruong")}</a>}
-                  {k === "truong_bi_tu_choi" && <Link href="/register-school" className="btn btn-secondary btn-small">{t("xemDonCuaToi")}</Link>}
-                  {toi && k === "truong_duoc_duyet" && <a href={hrefCong(locale, `/a/${m.org_slug}`)} className="btn btn-secondary btn-small">{t("vaoTruong")}</a>}
-                  {toi && k === "phu_huynh_lien_ket" && <a href={hrefCong(locale, `/s/${m.org_slug}/phu-huynh`)} className="btn btn-secondary btn-small">{t("xemPhuHuynh")}</a>}
-                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket", "truong_duoc_duyet", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="btn btn-secondary btn-small">{t("moDangKy")}</Link>}
+                  {k === "truong_dang_ky_moi" && <a href={hrefCong(locale, "/super")} className={lopNut("secondary", { nho: true })}>{t("xemDonTruong")}</a>}
+                  {k === "truong_bi_tu_choi" && <Link href="/register-school" className={lopNut("secondary", { nho: true })}>{t("xemDonCuaToi")}</Link>}
+                  {toi && k === "truong_duoc_duyet" && <a href={hrefCong(locale, `/a/${m.org_slug}`)} className={lopNut("secondary", { nho: true })}>{t("vaoTruong")}</a>}
+                  {toi && k === "phu_huynh_lien_ket" && <a href={hrefCong(locale, `/s/${m.org_slug}/phu-huynh`)} className={lopNut("secondary", { nho: true })}>{t("xemPhuHuynh")}</a>}
+                  {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket", "truong_duoc_duyet", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3", "co_hoi_2_mo", "co_hoi_2_ket_qua", "co_hoi_2_roi_clb", "co_hoi_2_vao_clb", "co_hoi_2_con", "doi_cho_tay", "thong_bao_clb", "dang_nhap_thiet_bi_moi"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className={lopNut("secondary", { nho: true })}>{t("moDangKy")}</Link>}
                   {!m.read_at && (
                     <form action={daDocAction}>
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={m.id} />
-                      <button type="submit" className="btn btn-secondary btn-small">{t("danhDau")}</button>
+                      <button type="submit" className={lopNut("secondary", { nho: true })}>{t("danhDau")}</button>
                     </form>
                   )}
                 </div>

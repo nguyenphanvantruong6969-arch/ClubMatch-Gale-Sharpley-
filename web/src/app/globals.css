@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./motion.css";
+@import "./ui.css";
 
 /* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
 @theme inline {
@@ -92,7 +93,7 @@
   .btn-ink { background: var(--text); color: var(--surface-raised); }
   .btn-ink:hover { background: var(--text-2); color: var(--surface-raised); }
   .btn-line { background: transparent; color: var(--text); border-color: var(--text); }
-  .btn-line:hover { background: oklch(0.235 0.014 55 / 0.08); color: var(--text); }
+  .btn-line:hover { background: var(--ink-tint); color: var(--text); }
 
   /* ---------- Header ---------- */
   .site-header { position: sticky; inset-block-start: 0; z-index: 20; background: var(--surface); border-block-end: 1px solid var(--border); }
@@ -339,7 +340,7 @@
     position: sticky; inset-block-end: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs);
     grid-template-areas: "mid mid" "back next";
     margin-inline: calc(-1 * var(--s-xs)); padding: var(--s-xs); padding-block-end: max(var(--s-xs), env(safe-area-inset-bottom));
-    background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px oklch(0.235 0.014 55 / 0.08);
+    background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px var(--ink-tint);
   }
   .demo-dock > .btn-secondary { grid-area: back; }
   .demo-dock > .btn-primary { grid-area: next; }
@@ -439,6 +440,8 @@
   .invite-card { display: flex; flex-wrap: wrap; gap: var(--s-md); align-items: center; padding: var(--s-sm) var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); }
   .invite-qr svg { display: block; inline-size: 132px; block-size: 132px; background: #fff; border-radius: var(--r-sm, 4px); }
   .invite-body { display: grid; gap: var(--s-2xs); justify-items: start; min-inline-size: 0; }
+  /* BM4: mã băm dài (cam kết, muối) xuống dòng ở bất kỳ ký tự nào, không tràn khung trên điện thoại; chữ số dạng bảng, không monospace (DESIGN.md). */
+  .ma-dai { font-family: inherit; font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; overflow-wrap: anywhere; }
   .invite-code { font-family: ui-monospace, monospace; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.08em; }
   .invite-link { overflow-wrap: anywhere; }
   .table-wrap { overflow-x: auto; max-block-size: 28rem; border: 1px solid var(--border); border-radius: var(--r-md); }
@@ -473,7 +476,7 @@
   .tile-item { display: grid; gap: var(--s-2xs); }
   .tile-more { justify-self: end; }
   .sheet { inline-size: min(32rem, calc(100vw - 2 * var(--gutter))); max-block-size: calc(100dvh - 2 * var(--gutter)); padding: 0; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-lift); }
-  .sheet::backdrop { background: oklch(0.2 0.01 55 / 0.45); }
+  .sheet::backdrop { background: var(--scrim); }
   .sheet-body { display: grid; gap: var(--s-sm); padding: var(--s-md); overflow-wrap: anywhere; }
   .sheet-title { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 600; }
   .sheet-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2xs) var(--s-sm); margin: 0; }
@@ -533,6 +536,8 @@
   .field input:user-invalid { border-color: var(--danger); }
   .field input[autocomplete="one-time-code"] { letter-spacing: 0.3em; font-variant-numeric: tabular-nums lining-nums; }
   .hint { color: var(--text-3); font-size: var(--fs-label); }
+  .hint-loi { color: var(--danger); }
+  .field input[aria-invalid="true"] { border-color: var(--danger); }
   .field-error { color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
   .field-error::before { content: "! "; font-weight: 700; }
 }
@@ -544,3 +549,6 @@
   .page { padding: 0; }
   table { font-size: 11pt; }
 }
+
+/* NF2: nội dung thông báo CLB giữ xuống dòng của người viết */
+.giu-dong { white-space: pre-line; overflow-wrap: anywhere; }
