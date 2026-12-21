@@ -32,7 +32,7 @@ export default async function Page({ params, searchParams }: {
   const lanChon = lanTuUrl((await searchParams).lan, UUID);
   const [kq, lan] = await Promise.all([
     docCongBang(p.rest, term, lanChon),
-    p.rest.select<Lan>("allocation_run", `term_id=eq.${term}&select=id,created_at,chosen_at&order=created_at.desc&limit=10`),
+    p.rest.select<Lan>("allocation_run", `term_id=eq.${term}&vong=eq.1&select=id,created_at,chosen_at&order=created_at.desc&limit=10`),
   ]);
   const runs = lan.ok ? lan.data ?? [] : [];
   const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
