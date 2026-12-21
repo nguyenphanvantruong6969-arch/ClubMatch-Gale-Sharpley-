@@ -16,6 +16,8 @@ const BAO_MAT = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // MD3: phông chữ tiếng Việt cho PDF phiếu mã (đọc bằng fs lúc chạy, nên phải kèm vào hàm).
+  outputFileTracingIncludes: { "/api/ma-dang-nhap/phat": ["./src/lib/ma_ca_nhan/phong/*.ttf"] },
   async headers() {
     return [
       { source: "/:path*", headers: BAO_MAT },

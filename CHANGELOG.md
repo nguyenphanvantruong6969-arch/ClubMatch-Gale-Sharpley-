@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-20 — MD3 (web): phát mã đăng nhập cá nhân + phiếu PDF theo lớp
+
+- SQL `web/neon/migrations/20261220120000_md3_phat_ma.sql` (chỉ `service_role` gọi): `app.md3_ds_phat` (ai cần mã: chưa có mã / cả một lớp / một người theo mã HS), `app.md3_ghi_ma` (MỘT lệnh: chỉ thu hồi đúng các mã cũ đã thấy lúc đọc, thêm mã mới, một dòng `audit_log` tổng không có mã; bấm hai lần / hai admin cùng lúc -> `thu_lai`, không ghi gì, nên không bao giờ thu hồi mã vừa in trong một PDF khác). Mỗi lần phát tối đa 2000 người (PDF < 4,5 MB). `app.audit_ma_dang_nhap` ghi người làm cho từng dòng khi gọi từ máy chủ. Cả hai kiểm người gọi là school_admin đang hoạt động và từ chối khi chế độ chỉ đọc bật.
+- `web/src/lib/ma_ca_nhan/phat.ts`: `docPepper` (thiếu `MA_DANG_NHAP_PEPPER` ≥ 32 ký tự -> `chua_cau_hinh`), `taoLo` (taoMa + bamMa, không trùng trong lô), `phatMa`, `xepPhieu` (giáo viên trước, lớp theo số tự nhiên, tên tiếng Việt). Mã gốc chỉ nằm trong bộ nhớ của yêu cầu.
+- `web/src/lib/ma_ca_nhan/phieu_pdf.ts` (pdf-lib 1.17.1 + @pdf-lib/fontkit 1.1.1, ghim phiên bản; phông Be Vietnam Pro OFL chép vào `web/src/lib/ma_ca_nhan/phong/`): A4, 8 phiếu/trang, mỗi lớp trang mới, QR vẽ vector tới `/vao#ma=…` (mã nằm sau `#`, không tới máy chủ qua URL). 800 phiếu ~1–2 s (đích < 10 s).
+- `POST /api/ma-dang-nhap/phat` (`xu_ly_phat.ts`: đọc + sinh mã trong bộ nhớ -> dựng PDF -> rồi mới ghi, nên PDF lỗi thì không mã nào đổi; kiểm cùng gốc chống CSRF, `Cache-Control: no-store`, không Blob, không log) và mục "Mã đăng nhập cá nhân" ở `/a/[org]/thanh-vien` (`MaDangNhap.tsx`, `docTinhTrangMa`): phát cho người chưa có mã, cấp lại cả lớp, cấp lại một người. `next.config.ts` kèm phông vào hàm. Câu chữ `maDangNhap` vi/en, lỗi `thu_lai`, `khong_co_ai_can_ma`.
+- Tests: `tests/test_md3_phat_ma.py` (26, thêm vào job `rls`), `web/tests/md3_phat_ma.test.ts` (20: băm đúng, mã không vào CSDL/console, 800 phiếu < 10 s, QR phủ đúng ô tối).
 ## 2026-12-20 — BM4 + BM5 (web): cam kết hạt giống bốc thăm, trang tự kiểm kết quả, chuỗi băm cho audit_log
 
 - BM4: `web/neon/migrations/20261220170000_bm4_cam_ket_hat_giong.sql`. Lúc học kỳ sang OPEN, trigger `term_cam_ket_hat_giong` sinh hạt giống bằng ĐÚNG biểu thức của `lay_hat_giong` (không đổi cách chọn) cùng muối 256 bit và ghi `term_lottery.cam_ket = SHA-256(hạt_giống ‖ term_id ‖ muối)`, `cam_ket_luc`, một dòng audit_log. Muối thêm vào công thức của đặc tả vì hạt giống 31 bit dò ngược được từ SHA-256(hạt_giống ‖ term_id) trong vài phút. Học kỳ mở cổng trước migration không được cam kết muộn.
@@ -101,6 +108,7 @@
 - `web/src/lib/thanh_vien/ma_moi.ts` (mới, thuần): `boMaMoi`, `chuanHoaMaMoi` (nhận thêm gạch và đường dẫn; luật 10 chữ/số giữ nguyên), `trangThaiGo`, `hienMaMoi`; `du_lieu.ts` xuất lại `chuanHoaMaMoi` nên máy chủ và trình duyệt dùng một luật.
 - `web/src/app/[locale]/join/page.tsx` dùng `OMaMoi`; `web/messages/{vi,en}.json` (`thamGia.dem/du/kyTuLa/thua`, `maHint`); `globals.css` (`.hint-loi`, viền đỏ khi `aria-invalid`).
 - Tests: `web/tests/ux16_o_nhap_ma.test.ts` (4). Kiểm tay bằng Chromium 390 px: gõ "abc d" → "ABCD", nút tắt, "4/10 ký tự"; dán câu có đường dẫn → "ABCDE12345", nút bật.
+
 ## 2026-12-20 — MD1 (web): thư viện mã đăng nhập cá nhân
 
 - `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).
