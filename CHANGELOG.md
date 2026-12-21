@@ -6,12 +6,45 @@
 - Web: trang `/a/[org]/xoa-du-lieu` (gõ lại mã HS để xác nhận, danh sách đang chờ, nút huỷ), lối vào ở trang chủ admin; mục "Xoá dữ liệu của con" ở `/parent`; cron `/api/cron/thong-bao` xoá tệp trên Vercel Blob TRƯỚC rồi mới gỡ khỏi hàng đợi (`web/src/lib/luu_giu/xoa_tep.ts`, `xoaBlobMedia` trong `web/src/lib/media/kho.ts`), chỉ khi `DON_DU_LIEU=1`. Lib `web/src/lib/luu_giu/yeu_cau_xoa.ts`; khối `xoaDuLieu` + mã lỗi mới trong `web/messages/*.json`.
 - Tests: `tests/test_lt2_xoa_theo_yeu_cau.py` (13, thêm vào job `rls`), `web/tests/lt2_xoa_theo_yeu_cau.test.ts` (7).
 
+## 2026-12-20 — MD4a (web): thử người dùng Neon Auth "bóng" đăng nhập bằng mã (chỉ thử nghiệm)
+
+- `docs/ke_hoach/MD4A_KET_QUA.md`: trên nhánh thử Neon, người dùng email `<uuid>@ma.clubmatch.invalid` + mật khẩu = mã đăng nhập được không cần xác minh email, nhận cookie phiên và JWT mà RLS (`app.uid()`) chấp nhận; người dùng tạo thẳng bằng SQL (scrypt kiểu Better Auth) cũng đăng nhập được. Đăng ký qua API bị giới hạn tần suất (429) nên MD4 tạo người dùng bóng bằng SQL.
+- `web/scripts/md4a_thu_tai_khoan_bong.mjs`: script thử (chỉ đọc biến môi trường, không in mã); không phải tính năng, không chạy trong CI thường.
+## 2026-12-20 — BM6 + BM7 (web): Content-Security-Policy có nonce, HSTS, npm audit trong CI
+
+- BM6: `web/src/lib/bao_mat/csp.ts` (mới) dựng CSP theo từng yêu cầu: script chỉ chạy khi mang nonce của trang (+ `'strict-dynamic'` cho script do chúng nạp: Turnstile, PostHog), không `'unsafe-inline'`/`'unsafe-eval'` ở bản build; khung chỉ Turnstile; kết nối chỉ chính trang, Turnstile, máy chủ PostHog (`NEXT_PUBLIC_POSTHOG_HOST` + máy tài sản), Vercel Blob (tải bài MEDIA); `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. `web/src/proxy.ts` đặt nonce vào header CSP của yêu cầu (Next tự gắn nonce cho mọi script) và của phản hồi, giữ các header next-intl đã đè. `web/src/app/[locale]/layout.tsx` gọi `connection()`: mọi trang vẽ theo yêu cầu (trang dựng sẵn không có nonce). `web/next.config.ts`: `Strict-Transport-Security: max-age=63072000; includeSubDomains`.
+- BM7: `npm audit` báo 4 lỗ hổng high (zod 4.1.11 lồng trong `@vercel/blob` → `@vercel/oidc` → `@vercel/cli-config`); `web/package.json` thêm `overrides` để gói đó dùng zod ^4.6.6 (bản sửa), không đổi phiên bản `@vercel/blob`. CI `web.yml` thêm bước `npm audit --audit-level=high`.
+- Kiểm bằng Playwright: `web/scripts/kiem-csp.mjs` mở 36 trang công khai (vi + en) trên `next start` bằng Chromium, trượt nếu có vi phạm CSP trong console hoặc thiếu CSP/HSTS; chạy trong job `web` (thêm `playwright` 1.66.1 vào devDependencies). Bản build CI có khoá PostHog giả để trang thật sự nạp PostHog.
+- Tests: `web/tests/bao_mat_csp.test.ts` (9).
+## 2026-12-20 — UX16 (web): ô nhập mã mời mượt hơn
+
+- `web/src/components/thanh_vien/OMaMoi.tsx` (mới, client): viết hoa và bỏ cách/gạch ngay khi gõ; dán nguyên đường dẫn `…/join?ma=…` (kể cả kèm chữ khác trong tin nhắn) vẫn lấy đúng mã; đếm `n/10 ký tự`; báo ký tự lạ / thừa ký tự ngay (`aria-live`); nút gửi chỉ bật khi đủ 10 ký tự. Bỏ `maxLength` để dán đường dẫn không bị cắt.
+- `web/src/lib/thanh_vien/ma_moi.ts` (mới, thuần): `boMaMoi`, `chuanHoaMaMoi` (nhận thêm gạch và đường dẫn; luật 10 chữ/số giữ nguyên), `trangThaiGo`, `hienMaMoi`; `du_lieu.ts` xuất lại `chuanHoaMaMoi` nên máy chủ và trình duyệt dùng một luật.
+- `web/src/app/[locale]/join/page.tsx` dùng `OMaMoi`; `web/messages/{vi,en}.json` (`thamGia.dem/du/kyTuLa/thua`, `maHint`); `globals.css` (`.hint-loi`, viền đỏ khi `aria-invalid`).
+- Tests: `web/tests/ux16_o_nhap_ma.test.ts` (4). Kiểm tay bằng Chromium 390 px: gõ "abc d" → "ABCD", nút tắt, "4/10 ký tự"; dán câu có đường dẫn → "ABCDE12345", nút bật.
+## 2026-12-20 — MD1 (web): thư viện mã đăng nhập cá nhân
+
+- `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).
+- Tests: `web/tests/md1_ma_ca_nhan.test.ts` (9: 200 000 mã không trùng, bắt mọi lỗi sai một ký tự, lọt < 1 % lỗi đổi chỗ kề nhau, chuẩn hoá, băm).
 ## 2026-12-20 — LT1 (web): dữ liệu tạm có thời hạn, tự dọn khi hết hạn
 
 - Học nguyên tắc công bố của các công ty lớn (mỗi loại dữ liệu có thời hạn giữ, hết hạn thì xoá). Bảng thời hạn và lý do: `docs/ke_hoach/LT_LUU_TRU_DU_LIEU.md`.
 - SQL: `web/neon/migrations/20261220100000_lt1_luu_giu.sql`: `public.don_du_lieu_het_han(p_chi_dem default true)` (chỉ service_role; mặc định chỉ đếm; xoá dòng quá hạn của `lan_thu_that_bai`, `invite`, `parent_link_code`, `notification`, `email_quota`, `school_application` trong một giao dịch; từ chối khi chế độ chỉ đọc bật), bảng `lan_don_du_lieu` (chỉ thêm, chỉ quản trị nền tảng đọc, có chặn chỉ đọc A6).
 - Web: `web/src/lib/luu_giu/don.ts`; cron `web/src/app/api/cron/thong-bao/route.ts` chỉ gọi chế độ xoá khi `DON_DU_LIEU=1` (mặc định giữ hành vi cũ); lỗi dọn không chặn việc gửi nhắc.
 - Tests: `tests/test_lt1_luu_giu.py` (5, Postgres; thêm vào job `rls`), `web/tests/lt1_luu_giu.test.ts` (3).
+## 2026-12-20 — P1: xếp trên web và nút "Chốt và xếp" nhanh ~13× (bỏ tô hàng trống của Sổ nhập trung gian)
+
+- Đo (docs/kien_truc_10x/01_DO_DAC_HIEN_TRANG.md): ~80 % thời gian một lần xếp là tô nền/kẻ viền hàng trống của tệp Sổ nhập .xlsx chỉ để máy đọc lại ngay. Thuật toán chỉ ~4 %.
+- `so_nhap.ghi_so_nhap(..., trang_tri=True)`: tham số mới; `False` chỉ tô hàng có dữ liệu. Giá trị ô, sheet, tiêu đề, kiểm dữ liệu không đổi. Mặc định giữ sổ y như cũ (sổ tải về cho người vẫn đầy đủ).
+- `dk2_so_nhap.ghi_tu_ban_mau`, `dang_ky_sang_xep.so_nhap_b64_tu_dk` truyền tiếp tham số; hai đường chỉ-máy dùng `False`: `web/api/phan_bo/chay.py::xep` và `DangKySangXepMixin.dk_chot_va_xep` của kiosk. `web/api/so_nhap/xuat.py` (tải sổ cho người) giữ nguyên.
+- Đo trên dữ liệu mẫu 16 em × 8 CLB: `xep` 1,19 s → 0,088 s. Kết quả xếp trùng khít (kiem_nhanh 60 ca, test trùng khít kiosk ↔ web).
+- Tests: `tests/test_p1_so_may_nhanh.py` (4: đọc lại cùng dữ liệu, cùng giá trị ô, mặc định y như cũ, nhanh hơn ≥ 3×).
+## 2026-12-15 — BS3 (web): biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / Lưu PDF)
+
+- `web/neon/migrations/20261215120000_bs3_bien_ban.sql`: `public.bien_ban_boc_tham(term, run)` (admin: hạt giống, giờ khoá, dấu vết dữ liệu, người chạy, số kết quả do bốc thăm / do dữ liệu; ghép `cong_bang`) và `public.phieu_giai_trinh(term, ms)` (admin: mọi em; học sinh: chỉ phiếu mình; giáo viên CLB: chỉ hàng và dòng của CLB mình; chủ nhiệm: lớp được gán; ngoài admin từ PUBLISHED). Chỉ đọc, không bảng mới, không số bốc thăm của từng em.
+- `web/src/lib/phan_bo/bien_ban.ts` (hàm đọc, `nguonQuyetDinh`, `baoCaoTongHop` ghép D1 + C3 + C4 + C6, không đường ghi), `web/src/components/bien_ban/{BienBanView,PhieuView,BaoCaoView}.tsx`, trang `/a/[org]/hoc-ky/[term]/{bien-ban,phieu,bao-cao}`, `/t/[org]/phieu`, `/s/[org]/phieu`; liên kết từ trang xếp (admin), kết quả (học sinh), lớp (giáo viên). Khối `bs3` trong `web/messages/{vi,en}.json`. Lần xếp thử ghi «mô phỏng».
+- Tests: `tests/test_bs3_bien_ban.py` (28, đã thêm vào dòng pytest của job `rls`), `web/tests/bien_ban.test.ts` (7).
+
 ## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
 
 - `tests/test_bm2_quet_definer.py` (mới, 10 test) đọc `pg_proc` nên tự quét cả hàm thêm sau này (hiện 154 hàm ở schema `public` và `app`): (1) mọi hàm có `set search_path = ''`; (2) `anonymous`/PUBLIC không có EXECUTE, trừ `app.uid()` và `app.chi_doc_dang_bat()` (danh sách cho phép ghi rõ lý do); (3) admin, học sinh, phụ trách CLB của trường A gọi mỗi hàm trên id của trường B (2 727 lần mỗi vai; đối số sinh theo kiểu và tên đối số, mỗi giá trị thử ít nhất một lần; mỗi lần gọi bị huỷ ngay): kết quả không chứa chuỗi đánh dấu, hạt giống, mã mời / mã phụ huynh hay id nào khác của trường B (id đọc thẳng từ mọi dòng của B trong CSDL), hàm vị từ chỉ được trả false/null, và không dòng nào của trường B đổi (dấu vân tay mọi bảng; bảng mới không nối được về trường thì test báo lỗi). Gieo đủ 40 bảng cho cả hai trường. Ba test tự kiểm: bắt được hàm cố ý rò, hàm cố ý sửa dữ liệu B, và lời gọi chạy đúng vai + uid.
@@ -23,6 +56,7 @@
   - `public.w4_cham_xong`: trả true cho id không tồn tại hoặc của trường khác (cho biết đã chấm xong).
   - `public.w4_danh_tinh_mo`: trả true cho thử thách QUIZ của trường khác.
 - `.github/workflows/web.yml`: thêm file test vào job `rls`. Toàn bộ ma trận RLS chạy lại ở máy (Postgres 16): 1 651 test xanh.
+
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.

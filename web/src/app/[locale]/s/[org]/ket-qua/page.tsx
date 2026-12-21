@@ -43,6 +43,7 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "ketQua" });
+  const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
   if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
@@ -181,6 +182,7 @@ export default async function Page({ params, searchParams }: {
         <p className="muted">{t("phuHuynh.moTa")}</p>
         <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
       </section>
+      <p className="no-print"><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phieu`)}>{lk("phieu")}</a></p>
       <p>{ve}</p>
     </div>
   );
