@@ -2116,9 +2116,9 @@
       "moTa": "Tạo mã để phụ huynh xem câu lạc bộ và số buổi có mặt của em. Phụ huynh chỉ xem, không sửa được gì.",
       "nut": "Mở mục phụ huynh"
     },
-    "banVao": "Bạn vào {clb}",
+    "banVao": "Em vào {clb}",
     "viSaoCaoHon": "Vì sao chưa vào các nguyện vọng cao hơn:",
-    "viSaoChuaVao": "Vì sao chưa vào các nguyện vọng của bạn:",
+    "viSaoChuaVao": "Vì sao chưa vào các nguyện vọng của em:",
     "lucCongBo": "Kết quả lúc công bố (chỗ hiện tại ở bên dưới)"
   },
   "danhSach": {
