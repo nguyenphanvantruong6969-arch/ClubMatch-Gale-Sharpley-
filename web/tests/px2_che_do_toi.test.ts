@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { CHE_DO, cheDoTuCookie, docCheDo, DONG_CHE_DO } from "../src/lib/giao_dien/che_do";
+import { CHE_DO, cheDoTiep, cheDoTuCookie, docCheDo, DONG_CHE_DO, ghiCheDo, MAC_DINH, MAU_THANH, THOI_GIAN_CHUYEN } from "../src/lib/giao_dien/che_do";
 
 const doc = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
 const tokens = doc("../src/app/tokens.css");
@@ -22,7 +22,6 @@ function khoi(css: string, mo: string): Record<string, string> {
 
 const sang = khoi(tokens, ":root {");
 const toi = khoi(tokens, ':root[data-theme="dark"] {');
-const toiHeThong = khoi(tokens, ':root:not([data-theme="light"]) {');
 
 function giai(bang: Record<string, string>, ten: string, sau = 0): string {
   const v = bang[ten];
@@ -129,18 +128,12 @@ describe("PX2 ink-quiet không bao giờ nằm trên paper-shade", () => {
 });
 
 describe("PX2 bộ token đêm", () => {
-  it("theo hệ thống và đặt tay là cùng một bộ giá trị", () => {
-    expect(toiHeThong).toEqual(toi);
-  });
-  it("hai khối đêm giống nhau từng dòng (không trôi)", () => {
-    const dong = (mo: string) => {
-      const i = tokens.indexOf(mo), a = tokens.indexOf("{", i), b = tokens.indexOf("\n  }\n}", a) > 0 && mo.startsWith(":root:not") ? tokens.indexOf("\n  }\n}", a) : tokens.indexOf("\n}\n", a);
-      return tokens.slice(a + 1, b).split("\n").map((l) => l.trim()).filter(Boolean).join("\n");
-    };
-    expect(dong(':root:not([data-theme="light"]) {')).toBe(dong(':root[data-theme="dark"] {'));
+  it("chỉ còn MỘT khối đêm (đặt bằng data-theme), không còn theo hệ thống", () => {
+    expect(tokens).not.toContain("prefers-color-scheme");
+    expect(tokens).not.toContain(':root:not([data-theme="light"])');
+    expect(tokens.match(/^\s*color-scheme:\s*dark;/gm)?.length).toBe(1);
   });
   it("đổi cả bóng, lớp phủ và color-scheme", () => {
-    expect(tokens.match(/^\s*color-scheme:\s*dark;/gm)?.length).toBe(2);
     for (const k of ["--shadow-lift", "--scrim", "--c-paper", "--c-ink", "--c-clay-deep"]) expect(toi[k], k).toBeTruthy();
   });
   it("globals / motion / ui không còn màu thô ngoài token", () => {
@@ -152,24 +145,51 @@ describe("PX2 bộ token đêm", () => {
   });
 });
 
-describe("PX2 lựa chọn giao diện (cookie)", () => {
-  it("chỉ nhận light / dark, còn lại là theo hệ thống", () => {
-    expect(CHE_DO).toEqual(["system", "light", "dark"]);
+describe("PX2-FIX2 hai giao diện: sáng (mặc định) và đêm, chuyển mượt", () => {
+  it("chỉ có light / dark; thiếu, rỗng hoặc lạ (kể cả cookie cũ) đều là SÁNG", () => {
+    expect(CHE_DO).toEqual(["light", "dark"]);
+    expect(MAC_DINH).toBe("light");
     expect(docCheDo("cm_theme=dark; a=b")).toBe("dark");
     expect(docCheDo("a=b; cm_theme=light")).toBe("light");
-    expect(docCheDo("cm_theme=neon")).toBe("system");
-    expect(docCheDo("")).toBe("system");
-    expect(docCheDo(undefined)).toBe("system");
+    for (const v of ["cm_theme=neon", "cm_theme=system", "cm_theme=", "", "x_cm_theme=dark"]) expect(docCheDo(v), v).toBe("light");
+    expect(docCheDo(undefined)).toBe("light");
+    expect(docCheDo(null)).toBe("light");
   });
-  it("máy chủ đọc cookie và đặt data-theme ở <html>, không còn script nội tuyến (CSP có nonce)", () => {
+  it("nút chỉ đổi qua lại hai chế độ", () => {
+    expect(cheDoTiep("light")).toBe("dark");
+    expect(cheDoTiep("dark")).toBe("light");
+    expect(ghiCheDo("light")).toContain("cm_theme=light");
+    expect(ghiCheDo("dark")).toContain("Max-Age=31536000");
+  });
+  it("máy chủ đọc cookie và LUÔN đặt data-theme ở <html>, không còn script nội tuyến (CSP có nonce)", () => {
     expect(cheDoTuCookie("dark")).toBe("dark");
     expect(cheDoTuCookie("light")).toBe("light");
-    expect(cheDoTuCookie("x")).toBe("system");
-    expect(cheDoTuCookie(undefined)).toBe("system");
+    expect(cheDoTuCookie("system")).toBe("light");
+    expect(cheDoTuCookie("x")).toBe("light");
+    expect(cheDoTuCookie(undefined)).toBe("light");
     const layout = doc("../src/app/[locale]/layout.tsx");
     expect(layout).toContain("cheDoTuCookie");
-    expect(layout).toContain("data-theme=");
+    expect(layout).toContain("data-theme={cheDo}");
+    expect(layout).not.toContain("prefers-color-scheme");
     expect(layout).not.toContain("dangerouslySetInnerHTML");
     expect(DONG_CHE_DO).toContain("cm_theme");
+  });
+  it("nút ở đầu trang và bản dịch không còn chế độ theo thiết bị", () => {
+    const nut = doc("../src/components/ChuyenCheDo.tsx");
+    expect(nut).not.toContain("system");
+    for (const l of ["vi", "en"]) expect(JSON.parse(doc(`../messages/${l}.json`)).px2).not.toHaveProperty("system");
+  });
+  it("chuyển mượt: CSS có lớp doi-giao-dien đổi màu nền, chữ, viền; JS bật lớp rồi gỡ, bỏ qua khi giảm chuyển động", () => {
+    const css = doc("../src/app/globals.css");
+    expect(css).toMatch(/\.doi-giao-dien[^{]*\{[^}]*background-color 350ms[^}]*color 350ms[^}]*border-color 350ms/);
+    const js = doc("../src/lib/giao_dien/che_do.ts");
+    expect(js).toContain("prefers-reduced-motion: reduce");
+    expect(js).toContain('classList.add("doi-giao-dien")');
+    expect(js).toContain('classList.remove("doi-giao-dien")');
+    expect(THOI_GIAN_CHUYEN).toBe(350);
+  });
+  it("màu thanh địa chỉ theo chế độ khớp --c-paper", () => {
+    expect(MAU_THANH.light).toBe("#f9f5f0");
+    expect(MAU_THANH.dark).toBe("#1b1613");
   });
 });
