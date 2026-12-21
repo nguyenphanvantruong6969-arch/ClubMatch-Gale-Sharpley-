@@ -145,6 +145,20 @@
   .footer-note { color: var(--text-2); font-size: var(--fs-label); max-width: 48ch; }
   @media (min-width: 48rem) { .site-footer .wrap { grid-template-columns: 1fr auto; align-items: start; } }
 
+  .link-btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+  /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
+  .cookie-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); max-block-size: 85vh; overflow-y: auto; padding-block: var(--s-md); }
+  .cookie-in { display: grid; gap: var(--s-sm); max-width: 60rem; }
+  .cookie-in h2 { font-size: var(--fs-title); font-weight: 600; }
+  .cookie-loai { display: grid; gap: var(--s-sm); }
+  .cookie-hang { display: grid; grid-template-columns: auto 1fr; gap: var(--s-sm); align-items: start; }
+  .cookie-hang > span { display: grid; gap: 0.15rem; }
+  .cookie-hang input { inline-size: 1.25rem; block-size: 1.25rem; margin-block-start: 0.2rem; }
+  .cookie-nut { display: flex; flex-wrap: wrap; gap: var(--s-xs); }
+  .cookie-nut .btn { flex: 1 1 10rem; justify-content: center; }
+  .cookie-ok { padding-inline: var(--gutter); text-align: center; }
+  @media (min-width: 48rem) { .cookie-bar { inset-inline: var(--s-md); inset-block-end: var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); } }
+
   /* ---------- Page scaffolding ---------- */
   .page { padding-block: var(--s-xl) var(--s-2xl); }
   .page-head { display: grid; gap: var(--s-sm); padding-block-end: var(--s-lg); }

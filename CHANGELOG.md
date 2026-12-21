@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-21 — CK1 (web): hộp đồng ý cookie và đo lường; PostHog chỉ chạy khi đã đồng ý
+
+- Lỗ hổng tìm thấy: chính sách quyền riêng tư viết «PostHog chỉ bắt đầu sau khi bạn đồng ý» nhưng `PhanTich.tsx` tải PostHog ngay cho mọi người không gửi tín hiệu «không theo dõi» (không hỏi). Nay khớp lời văn: mặc định TẮT, chỉ chạy khi có đồng ý còn hạn.
+- Mới `web/src/lib/dong_y_cookie/dong_y.ts` (hàm thuần): cookie `cm_dong_y` dạng `v1.pt0.t<giây>`; sai khuôn / sai phiên bản / quá 180 ngày / thời điểm ở tương lai = hỏi lại (không bao giờ coi là đồng ý); GPC và DNT luôn thắng.
+- Mới `web/src/components/BangDongYCookie.tsx` (hộp: «Từ chối tất cả» và «Chấp nhận tất cả» cùng cỡ, cùng kiểu, cạnh nhau; «Chọn từng loại» với ô đo lường không tick sẵn; lời nhắc em dưới 16 tuổi hỏi phụ huynh; không chặn trang) và `NutCaiDatCookie.tsx` (nút «Cài đặt cookie» ở chân trang, rút lại dễ như đồng ý).
+- `web/src/components/PhanTich.tsx`: qua cổng `duocDoLuong`; đổi lựa chọn có hiệu lực ngay (đồng ý thì tải, rút lại thì `opt_out_capturing`, không cần tải lại trang).
+- `web/messages/{vi,en}.json`: nhóm `ck`, `footer.cookie`, mục chính sách «Cookie và bộ nhớ trên máy của em» liệt kê MỌI cookie mã đặt (cm_tb, cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao, cm_theme, cm_dong_y, phiên Neon Auth, Cloudflare Turnstile). `NS_CHUNG` thêm `ck`, `footer`. Không đổi `PHIEN_BAN_QUYEN_RIENG_TU` (không bắt người đã đồng ý làm lại).
+- Tests: `web/tests/ck1_dong_y_cookie.test.ts` (22: 16 tình huống cookie hỏng / hết hạn / sửa tay), `ck1_hop_dong_y.test.ts` (10, jsdom: hộp, ngang hàng, GPC, rút lại), `ck1_phan_tich_dong_y.test.ts` (6: chưa trả lời / từ chối / GPC / đồng ý / rút lại / đồng ý lại), `ck1_chinh_sach_cookie.test.ts` (9: chính sách phải liệt kê mọi cookie `cm_*` trong mã; không có bên theo dõi thứ ba). Kiểm tra bằng Chromium thật: 0 yêu cầu tới PostHog trước khi đồng ý và sau khi từ chối; sau khi đồng ý PostHog khởi động; CSP 0 vi phạm / 36 trang.
+- Văn bản vẫn là BẢN NHÁP chờ luật sư (xem PR: «Needs Truong»).
+
 ## 2026-12-21 — VAO-LINK (web): trang đăng nhập có lối vào «Vào bằng mã cá nhân» và «Đăng ký trường mới»
 
 - `web/src/app/[locale]/sign-in/page.tsx`: khi chưa đăng nhập, thêm hai liên kết dưới biểu mẫu: `/vao` (học sinh có phiếu mã) và `/register-school` (thầy cô). Trước đó `/vao` không được liên kết từ đâu, học sinh chỉ vào được bằng QR hoặc gõ địa chỉ.
