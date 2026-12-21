@@ -22,7 +22,9 @@ Code complete; PR open for review (base = NF1 branch).
 - Recipients = students holding a seat now (`app.cho_hien_tai`); parents are not notified.
 - Limit 10 notices per club per 24 hours; delete removes the notice and its bell items.
 - Opening the result page marks shown notices as seen.
-- Admin can post via SQL, but the UI lives in the teacher portal only.
+- Admin page under the term (view, post, delete any notice); teacher portal for club staff.
+- Recipients are fixed at posting time (`club_notice_recipient`); late joiners do not see older notices.
 
 ## Session log
 - 2026-12-21: branch created from claude/nf1-doi-cho-tay, item built and tested locally.
+- 2026-12-21: checker FAIL (admin could not delete in the UI) -> admin pages + xoa_duoc; recipients table; limit counted in audit_log; lock after auth check; CRLF; org check; notification index.

@@ -2396,6 +2396,9 @@
     "daXem": "{xem}/{nhan} students have seen it",
     "xoa": "Delete",
     "cuaEm": "Club notices",
-    "moi": "New"
+    "moi": "New",
+    "ledeAdmin": "View, send and delete notices for each club this term.",
+    "lienKetMoTa": "View and send notices to each club's students, and delete unsuitable ones.",
+    "moTrang": "Open club notices"
   }
 }

@@ -79,6 +79,22 @@ def test_toi_da_10_thong_bao_24_gio(pg):  # noqa: F811
     assert _ma(_j(out[10])) == "qua_nhieu_thong_bao"
 
 
+def test_xoa_roi_dang_lai_van_tinh_vao_gioi_han(pg):  # noqa: F811
+    xoa = "select public.xoa_thong_bao_clb((select id from public.club_notice limit 1))::text; "
+    out = _chay(pg, "c1", _san(pg), (_dang() + xoa) * 10 + _dang())
+    assert _ma(_j(out[-1])) == "qua_nhieu_thong_bao"
+
+
+def test_em_vao_clb_sau_khong_thay_thong_bao_cu(pg):  # noqa: F811
+    # s2 được admin chuyển vào LD SAU khi thông báo đã gửi: không thấy thông báo cũ; số đã xem vẫn tính trên 1 em nhận.
+    pre = _san(pg, them=_ngam("c1", DANG) + _ngam(
+        "a1", "public.doi_cho_tay('%s', (select id from public.membership where user_id = '%s' and role = 'student'), "
+              "'%s', '%s', 'Chuyển để thử thông báo cũ.', null, false)" % (TD, U["s2"], G["dD"], LD)))
+    out = _chay(pg, "s2", pre, "select public.thong_bao_clb_cua_toi('%s')::text; " % TD +
+                "select public.da_xem_thong_bao_clb(array(select id from public.club_notice))::text; ")
+    assert _j(out[0])["data"] == [] and _j(out[1])["data"]["da_xem"] == 0
+
+
 def test_hoc_sinh_doc_va_danh_dau_da_xem(pg):  # noqa: F811
     pre = _san(pg, them=_ngam("c1", DANG))
     out = _chay(pg, "s1", pre, "select public.thong_bao_clb_cua_toi('%s')::text; " % TD)
@@ -89,7 +105,7 @@ def test_hoc_sinh_doc_va_danh_dau_da_xem(pg):  # noqa: F811
                 "select public.thong_bao_clb_cua_toi('%s')::text; " % TD +
                 "select count(*) from public.notification where kind = 'thong_bao_clb' and read_at is null; ")
     assert _j(out[0])["data"]["da_xem"] == 1 and _j(out[1])["data"][0]["da_xem"] is True and out[2] == "0"
-    # s2 không giữ chỗ LD: không thấy và không đánh dấu được
+    # s2 không được gửi: không thấy và không đánh dấu được
     out = _chay(pg, "s2", pre, "select public.thong_bao_clb_cua_toi('%s')::text; " % TD +
                 "select public.da_xem_thong_bao_clb(array[(select id from public.club_notice limit 1)])::text; ")
     assert _j(out[0])["data"] == [] and _j(out[1])["data"]["da_xem"] == 0
@@ -100,7 +116,9 @@ def test_quan_ly_thay_so_da_xem(pg):  # noqa: F811
     out = _chay(pg, "c1", pre, "select public.thong_bao_clb_quan_ly('%s')::text; " % LD)
     d = _j(out[0])["data"]
     assert d["clb"]["so_em"] == 1 and d["thong_bao"][0]["so_nhan"] == 1 and d["thong_bao"][0]["da_xem"] == 1
-    assert d["thong_bao"][0]["cua_toi"] is True
+    assert d["thong_bao"][0]["cua_toi"] is True and d["thong_bao"][0]["xoa_duoc"] is True
+    d = _j(_chay(pg, "a1", pre, "select public.thong_bao_clb_quan_ly('%s')::text; " % LD)[0])["data"]
+    assert d["thong_bao"][0]["cua_toi"] is False and d["thong_bao"][0]["xoa_duoc"] is True
     for actor in ("s1", "a2"):
         assert _ma(_j(_chay(pg, actor, pre, "select public.thong_bao_clb_quan_ly('%s')::text; " % LD)[0])) == "khong_du_quyen"
 

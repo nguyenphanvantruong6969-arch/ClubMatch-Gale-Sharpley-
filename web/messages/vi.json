@@ -2396,6 +2396,9 @@
     "daXem": "{xem}/{nhan} em đã xem",
     "xoa": "Xoá",
     "cuaEm": "Thông báo của câu lạc bộ",
-    "moi": "Mới"
+    "moi": "Mới",
+    "ledeAdmin": "Xem, gửi và xoá thông báo của từng câu lạc bộ trong học kỳ.",
+    "lienKetMoTa": "Xem và gửi thông báo cho các em của từng câu lạc bộ; xoá thông báo không phù hợp.",
+    "moTrang": "Mở thông báo câu lạc bộ"
   }
 }

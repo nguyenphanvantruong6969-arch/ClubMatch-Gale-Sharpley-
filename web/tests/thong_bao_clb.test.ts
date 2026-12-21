@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { docFlash, urlVoiFlash } from "@/lib/portal/dieu_huong";
-import { chuaXem, hopLe } from "@/lib/thong_bao_clb/du_lieu";
+import { chuanXuongDong, chuaXem, hopLe } from "@/lib/thong_bao_clb/du_lieu";
 import { khoaNoiDung } from "@/lib/thong_bao/du_lieu";
 
 describe("NF2 thông báo câu lạc bộ", () => {
@@ -10,6 +10,9 @@ describe("NF2 thông báo câu lạc bộ", () => {
     expect(hopLe("x".repeat(121), "a")).toBe(false);
     expect(hopLe("a", "x".repeat(2001))).toBe(false);
     expect(hopLe("a", ` ${"x".repeat(2000)} `)).toBe(true);
+    const crlf = `${"x".repeat(999)}\r\n${"y".repeat(1000)}`;
+    expect(hopLe("a", crlf)).toBe(false);
+    expect(hopLe("a", chuanXuongDong(crlf))).toBe(true);
   });
 
   it("chỉ đánh dấu thông báo chưa xem; loại thông báo mới có câu riêng; flash hợp lệ", () => {

@@ -9,10 +9,11 @@ export const NOI_DUNG_MAX = 2000;
 export const TOI_DA_24_GIO = 10;
 
 export type ThongBaoQuanLy = {
-  id: string; tieu_de: string; noi_dung: string; created_at: string; so_nhan: number; da_xem: number; cua_toi: boolean;
+  id: string; tieu_de: string; noi_dung: string; created_at: string; so_nhan: number; da_xem: number; cua_toi: boolean; xoa_duoc: boolean;
 };
 export type QuanLyClb = {
   term: { id: string; name: string; phase: string };
+  org_id: string;
   clb: { id: string; name: string; so_em: number };
   thong_bao: ThongBaoQuanLy[];
 };
@@ -30,6 +31,11 @@ export function docCuaToi(rest: Rest, termId: string): Promise<Kq<ThongBaoCuaEm[
 
 export function danhDauDaXem(rest: Rest, ids: string[]): Promise<Kq<{ da_xem: number }>> {
   return rest.rpc<{ da_xem: number }>("da_xem_thong_bao_clb", { p_ids: ids.slice(0, 100) });
+}
+
+/** Trình duyệt gửi xuống dòng là CRLF; đổi về LF để đếm ký tự giống ô nhập và giống SQL. */
+export function chuanXuongDong(s: string): string {
+  return s.replace(/\r\n?/g, "\n");
 }
 
 /** Độ dài hợp lệ sau khi bỏ khoảng trắng hai đầu (khớp CHECK trong SQL). */
