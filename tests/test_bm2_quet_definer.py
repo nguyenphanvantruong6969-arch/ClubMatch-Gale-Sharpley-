@@ -188,6 +188,9 @@ def _gia_tri(kieu, ten, b):
             # Mã mời / mã phụ huynh là GIẤY PHÉP: ai cầm mã thật thì được vào trường đó (đúng thiết kế), nên chỉ thử
             # mã đúng dạng nhưng không tồn tại; phải không đổi dòng nào của trường B.
             return ["'%s'" % ("C" * 9 + "2"), "'CCCCCCC3'"]
+        if "pham_vi" in t:
+            # T1-5: phạm vi vòng 2; giá trị khác bị từ chối (du_lieu_sai) trước bước kiểm quyền, nên thử cả hai phạm vi thật
+            return ["'chua_co_cho'", "'doi_clb'"]
         if "slug" in t:
             return ["'o2'", "'tr%s'" % DAU.lower()]
         if re.search(r"_to$|phase", t):
