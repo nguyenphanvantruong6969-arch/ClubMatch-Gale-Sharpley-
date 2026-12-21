@@ -29,9 +29,10 @@ def _o(path):
 
 def test_nut_chia_cho_mac_dinh(mo):  # noqa: F811 (fixture nhập từ test_giao_dien_fa_ket_qua)
     page, _, loi = mo(_fa)
-    page.wait_for_selector("#btnXuatChiaCho:not([hidden])")
+    page.wait_for_selector("#btnXuatChiaCho:not([hidden])", state="attached")  # nút nằm trong menu "Xuất tệp khác"
     assert page.locator("#chiaChoHint").is_visible()
     assert "thầy cô tự quyết" in page.locator("#chiaChoHint").inner_text()
+    page.locator("#xuatMenu > summary").click()
     page.locator("#btnXuatChiaCho").click()
     p, _ = _duong(page, "chia_cho_theo_nhu_cau")
     o = _o(p)
@@ -41,12 +42,13 @@ def test_nut_chia_cho_mac_dinh(mo):  # noqa: F811 (fixture nhập từ test_giao
 
 def test_nut_chia_cho_them_va_tep(mo, tmp_path):  # noqa: F811 (fixture nhập từ test_giao_dien_fa_ket_qua)
     page, _, loi = mo(_fa)
-    page.wait_for_selector("#btnXuatChiaCho:not([hidden])")
+    page.wait_for_selector("#btnXuatChiaCho:not([hidden])", state="attached")  # nút nằm trong menu "Xuất tệp khác"
     page.fill("#chiaChoThem", "3")
     tep = tmp_path / "nhu_cau.csv"
     tep.write_text("club_id,nhu_cau\nG,4\nQQ,1\n", encoding="utf-8")
     page.set_input_files("#chiaChoTep", str(tep))
     page.wait_for_function("() => document.getElementById('chiaChoTenTep').textContent.includes('nhu_cau.csv')")
+    page.locator("#xuatMenu > summary").click()
     page.locator("#btnXuatChiaCho").click()
     p, txt = _duong(page, "chia_cho_theo_nhu_cau")
     o = _o(p)
