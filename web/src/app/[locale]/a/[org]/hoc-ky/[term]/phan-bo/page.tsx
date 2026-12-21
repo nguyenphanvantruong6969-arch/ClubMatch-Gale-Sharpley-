@@ -10,6 +10,7 @@ import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { coTheXep, soDoiCho, type LanXep } from "@/lib/phan_bo/ket_qua";
+import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { chonLanXepAction, xepThuAction } from "./actions";
 
@@ -27,6 +28,7 @@ export default async function Page({ params, searchParams }: {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "hocKy" });
+  const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const b2 = await getTranslations({ locale, namespace: "bs2" });
   const coMa = (k: string) => t.has(k as never);
@@ -76,11 +78,16 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
       {daCongBo ? <ThongBao loai="info" tieuDe={t("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t("phanBo.chuaDenLuc")} />}
       <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
+      <p><a href={hrefTuKiem(locale, term)}>{t("phanBo.tuKiem")}</a></p>
       {runs.some((r) => r.chosen_at) && (
-        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`)}>{t("phanBo.moDanhSach")}</a></p>
+        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`)}>{t("phanBo.moDanhSach")}</a>
+          {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/bien-ban`)}>{lk("bienBan")}</a>
+          {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phieu`)}>{lk("phieu")}</a>
+          {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/bao-cao`)}>{lk("baoCao")}</a></p>
       )}
       {daCongBo && runs.some((r) => r.chosen_at) && (
-        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}>{b2("admin.moTrang")}</a></p>
+        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}>{b2("admin.moTrang")}</a>
+          <a className="btn btn-secondary" href={`${hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}?pv=doi_clb`}>{b2("admin.doiClb.moTrang")}</a></p>
       )}
       {xepDuoc && (
         <form action={xepThuAction} className="row-actions">

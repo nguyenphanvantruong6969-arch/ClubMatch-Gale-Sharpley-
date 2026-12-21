@@ -24,6 +24,8 @@ export interface KetQuaDongCo {
   rows: [string, string, string | null, string | null, number | null, number | null][];
   stb: [string, number | null][];
   ly_do: LyDoDongCo[];
+  /** BM4: gói ẩn danh để ai cũng chạy lại được động cơ (đầu vào ẩn danh, kết quả ẩn danh, băm kết quả). */
+  goi_tu_kiem?: { du_lieu: Record<string, unknown>; ket_qua: unknown[]; bam_ket_qua: string };
 }
 
 export interface DongLyDo {
