@@ -5,6 +5,17 @@
 - `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).
 - Tests: `web/tests/md1_ma_ca_nhan.test.ts` (9: 200 000 mã không trùng, bắt mọi lỗi sai một ký tự, lọt < 1 % lỗi đổi chỗ kề nhau, chuẩn hoá, băm).
 
+## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
+
+- `tests/test_bm2_quet_definer.py` (mới, 10 test) đọc `pg_proc` nên tự quét cả hàm thêm sau này (hiện 154 hàm ở schema `public` và `app`): (1) mọi hàm có `set search_path = ''`; (2) `anonymous`/PUBLIC không có EXECUTE, trừ `app.uid()` và `app.chi_doc_dang_bat()` (danh sách cho phép ghi rõ lý do); (3) admin, học sinh, phụ trách CLB của trường A gọi mỗi hàm trên id của trường B (2 727 lần mỗi vai; đối số sinh theo kiểu và tên đối số, mỗi giá trị thử ít nhất một lần; mỗi lần gọi bị huỷ ngay): kết quả không chứa chuỗi đánh dấu, hạt giống, mã mời / mã phụ huynh hay id nào khác của trường B (id đọc thẳng từ mọi dòng của B trong CSDL), hàm vị từ chỉ được trả false/null, và không dòng nào của trường B đổi (dấu vân tay mọi bảng; bảng mới không nối được về trường thì test báo lỗi). Gieo đủ 40 bảng cho cả hai trường. Ba test tự kiểm: bắt được hàm cố ý rò, hàm cố ý sửa dữ liệu B, và lời gọi chạy đúng vai + uid.
+- Migration mới `web/neon/migrations/20261220103000_bm2_vi_tu_cung_truong.sql` (chỉ CREATE OR REPLACE; không đổi bảng, chữ ký, quyền): hàm mới `app.cung_truong(org)` (người gọi thuộc trường, là phụ huynh có liên kết ở trường, là platform admin, hoặc không có uid = việc của máy chủ). Một dòng mỗi lỗi:
+  - `app.ket_qua_da_cong_bo`: trả true cho lần xếp đã công bố của trường khác.
+  - `public.can_be_staff` (và `public.attempt_can_grade` gọi nó): trả true khi hỏi người phụ trách CLB của trường khác.
+  - `public.reserve_member_ok`: trả true cho nhóm ưu tiên + học sinh của trường khác.
+  - `public.challenge_has_attempt`: cho biết thử thách của trường khác đã có bài làm.
+  - `public.w4_cham_xong`: trả true cho id không tồn tại hoặc của trường khác (cho biết đã chấm xong).
+  - `public.w4_danh_tinh_mo`: trả true cho thử thách QUIZ của trường khác.
+- `.github/workflows/web.yml`: thêm file test vào job `rls`. Toàn bộ ma trận RLS chạy lại ở máy (Postgres 16): 1 651 test xanh.
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 
 - Migration `web/neon/migrations/20261215110000_bs2_vong_2.sql` (chưa áp lên nhánh Neon thử: chỉ chạy trên Postgres thường qua `tests/test_bs2_*.py`): `allocation_run.vong` + `base_run_id` (lần vòng 2 = dòng MỚI, không bao giờ có `chosen_at`), `round2_window`, `round2_preference`, `placement_change.ly_do` thêm `vong_2` (giữ `vang`), hàm `mo_vong_2`, `dong_vong_2`, `vong2_cua_toi`, `gui_nguyen_vong_vong2`, `vong2_tong_quan`, `vong2_dau_vao`, `ghi_vong_2`, `cong_bo_vong_2`, `vong2_ket_qua_cua_toi`.
