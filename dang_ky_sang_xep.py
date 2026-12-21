@@ -23,11 +23,12 @@ LUAT_BAT = ("fa_daa", "wharton")
 NHAT_KY_CHI_THEM = ("run_history", "wharton_nhat_ky", "fa_dieu_chinh")
 
 
-def so_nhap_b64_tu_dk(du_lieu_ban_mau: dict) -> str:
-    """JSON `dinhDang` 1 -> nội dung Sổ nhập .xlsx dạng base64. Dữ liệu sai: ném `dk2_so_nhap.LoiBanMau`."""
+def so_nhap_b64_tu_dk(du_lieu_ban_mau: dict, trang_tri: bool = True) -> str:
+    """JSON `dinhDang` 1 -> nội dung Sổ nhập .xlsx dạng base64. Dữ liệu sai: ném `dk2_so_nhap.LoiBanMau`.
+    `trang_tri=False` (P1): sổ chỉ để nạp lại ngay bằng máy, nhanh hơn nhiều; dữ liệu đọc ra không đổi."""
     with tempfile.TemporaryDirectory() as thu_muc:
         duong = os.path.join(thu_muc, "SO_NHAP_CLB.xlsx")
-        dk2_so_nhap.ghi_tu_ban_mau(du_lieu_ban_mau, duong)
+        dk2_so_nhap.ghi_tu_ban_mau(du_lieu_ban_mau, duong, trang_tri=trang_tri)
         with open(duong, "rb") as f:
             return base64.b64encode(f.read()).decode("ascii")
 
@@ -134,7 +135,7 @@ class DangKySangXepMixin:
             return r
         ban_mau, giai_doan_cu, seed = r["data"]
         try:
-            b64 = so_nhap_b64_tu_dk(ban_mau)
+            b64 = so_nhap_b64_tu_dk(ban_mau, trang_tri=False)   # P1: sổ chỉ để máy nạp lại ngay
         except dk2_so_nhap.LoiBanMau as e:
             return _fail(err("dk_khong_xuat_duoc", detail="; ".join(e.loi[:3])))
 

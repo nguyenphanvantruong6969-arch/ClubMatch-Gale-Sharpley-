@@ -20,6 +20,7 @@ export default async function Page({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "chuNhiem" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
+  const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = (k: string, v?: Record<string, string | number>) => th(k as never, v as never);
   const coMa = (k: string) => th.has(k as never);
   const khong = <TrangCan tieuDe={th("khongTimThay.title")} noiDung={th("khongTimThay.body")} />;
@@ -46,7 +47,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("title")}</h1>
         <p className="lede no-print">{t("lede")}</p>
       </div>
-      <p className="no-print"><a href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</a></p>
+      <p className="no-print"><a href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</a>{" · "}<a href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
       {!hk ? (
         <p className="muted">{t("chuaCoHocKy")}</p>
       ) : (
