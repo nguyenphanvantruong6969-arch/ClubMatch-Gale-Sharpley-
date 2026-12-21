@@ -6,6 +6,11 @@
 - Sửa tay các câu đổi máy móc dễ nhập nhằng (vd. «kết quả của bạn hay của người khác»). `DESIGN.md`: ví dụ tiêu đề «Kết quả của bạn».
 - Tests: `web/tests/tu_vung.test.ts` (PX3 từng khoá giọng «em»; nay khoá ngược lại: không chuỗi nào còn xưng «em», trừ «trẻ em»), cập nhật câu mong đợi ở `lam_bai_thanh_phan`, `thu_thach_thanh_phan`, `vao_loi_vao`. Không đổi tiếng Anh và kiosk Python.
 
+## 2026-12-21 — PX2-FIX2 (web): chỉ còn hai giao diện, Sáng (mặc định) và Đêm; đổi mượt
+
+- Bỏ chế độ «theo thiết bị»: `web/src/lib/giao_dien/che_do.ts` chỉ có `light` / `dark`; cookie `cm_theme` thiếu, rỗng hoặc giá trị lạ (kể cả cookie cũ `system`) là SÁNG. `web/src/app/tokens.css` bỏ khối `@media (prefers-color-scheme: dark)`: máy đang để tối vẫn hiện sáng cho tới khi người dùng bấm. Layout luôn đặt `data-theme` và `<meta name="theme-color">` theo cookie (`MAU_THANH`), nên không nháy khi tải trang. Nút ở đầu trang đổi qua lại Sáng ⇄ Đêm (`ChuyenCheDo.tsx`, bỏ khoá dịch `px2.system`).
+- Chuyển mượt: `datCheDo` bật lớp `doi-giao-dien` trên `<html>` ~0,4 giây (CSS `globals.css` chạy chuyển nền, chữ, viền, bóng 350 ms) rồi gỡ; đồng thời cập nhật màu thanh địa chỉ. Người dùng chọn «giảm chuyển động» thì đổi ngay, không gắn lớp.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (cập nhật theo yêu cầu mới: hai chế độ, mặc định sáng, một khối đêm, lớp chuyển mượt; các ca tương phản WCAG giữ nguyên), `web/tests/ung_dung_cai_dat.test.ts` (màu thanh địa chỉ sáng vẫn phải khớp manifest). Chromium thật: hệ thống tối + chưa có cookie = sáng; bấm đổi chạy qua 24 sắc trung gian rồi gỡ lớp; tải lại giữ Đêm ngay từ máy chủ; giảm chuyển động đổi ngay.
 ## 2026-12-21 — CK1 (web): hộp đồng ý cookie và đo lường; PostHog chỉ chạy khi đã đồng ý
 
 - Lỗ hổng tìm thấy: chính sách quyền riêng tư viết «PostHog chỉ bắt đầu sau khi bạn đồng ý» nhưng `PhanTich.tsx` tải PostHog ngay cho mọi người không gửi tín hiệu «không theo dõi» (không hỏi). Nay khớp lời văn: mặc định TẮT, chỉ chạy khi có đồng ý còn hạn.
