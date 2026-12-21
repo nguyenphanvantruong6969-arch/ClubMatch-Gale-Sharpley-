@@ -4,6 +4,11 @@
 
 - `web/src/lib/ma_ca_nhan/ma.ts` (chỉ máy chủ, chưa có trang nào dùng): `taoMa` (15 ký tự Crockford Base32 = 75 bit từ CSPRNG + 1 ký tự kiểm tra Luhn mod 32), `kiemMa` (lý do: rong / ky_tu_la / thieu / thua / go_sai), `chuanHoa` (chữ thường, gạch, cách, O→0, I/L→1, dán cả đường dẫn `#ma=`), `dinhDang` (XXXX-XXXX-XXXX-XXXX), `bamMa` (HMAC-SHA256 với pepper ≥ 32 ký tự), `bamBang` (so thời gian hằng), `goiY` (4 ký tự cuối).
 - Tests: `web/tests/md1_ma_ca_nhan.test.ts` (9: 200 000 mã không trùng, bắt mọi lỗi sai một ký tự, lọt < 1 % lỗi đổi chỗ kề nhau, chuẩn hoá, băm).
+## 2026-12-15 — BS3 (web): biên bản bốc thăm, phiếu giải trình, báo cáo tổng hợp (in / Lưu PDF)
+
+- `web/neon/migrations/20261215120000_bs3_bien_ban.sql`: `public.bien_ban_boc_tham(term, run)` (admin: hạt giống, giờ khoá, dấu vết dữ liệu, người chạy, số kết quả do bốc thăm / do dữ liệu; ghép `cong_bang`) và `public.phieu_giai_trinh(term, ms)` (admin: mọi em; học sinh: chỉ phiếu mình; giáo viên CLB: chỉ hàng và dòng của CLB mình; chủ nhiệm: lớp được gán; ngoài admin từ PUBLISHED). Chỉ đọc, không bảng mới, không số bốc thăm của từng em.
+- `web/src/lib/phan_bo/bien_ban.ts` (hàm đọc, `nguonQuyetDinh`, `baoCaoTongHop` ghép D1 + C3 + C4 + C6, không đường ghi), `web/src/components/bien_ban/{BienBanView,PhieuView,BaoCaoView}.tsx`, trang `/a/[org]/hoc-ky/[term]/{bien-ban,phieu,bao-cao}`, `/t/[org]/phieu`, `/s/[org]/phieu`; liên kết từ trang xếp (admin), kết quả (học sinh), lớp (giáo viên). Khối `bs3` trong `web/messages/{vi,en}.json`. Lần xếp thử ghi «mô phỏng».
+- Tests: `tests/test_bs3_bien_ban.py` (28, đã thêm vào dòng pytest của job `rls`), `web/tests/bien_ban.test.ts` (7).
 
 ## 2026-12-20 — BM2 (web): test quét mọi hàm SECURITY DEFINER + sửa 7 hàm vị từ lộ một bit sang trường khác
 
