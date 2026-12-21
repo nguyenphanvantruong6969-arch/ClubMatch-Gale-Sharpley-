@@ -21,3 +21,4 @@ Stacked on claude/nf2-thong-bao-clb (PR #136) and merges claude/bs5-mat-mang (PR
 
 ## Session log
 - 2026-12-21: branch from NF2, merged origin/claude/bs5-mat-mang (CHANGELOG/TIEN_DO conflicts resolved by keeping both), item built.
+- 2026-12-21: checker FAIL (push could block email in cron; shared-device privacy) -> push after email in own try + 5 s timeout + endpoint host allow-list; sign-out removes device; rebind on page open; key-bound rebinding; SW URL check via URL; click focuses/open new tab; 403 = dead; {lan} from payload. Push text stays Vietnamese (no stored locale).

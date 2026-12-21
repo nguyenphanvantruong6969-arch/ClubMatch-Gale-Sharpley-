@@ -8,7 +8,7 @@ import json
 from test_c1_phan_bo import BAT_CHI_DOC, _ma  # noqa: F401
 from test_w2_rls import ORG1, U, _as, pg  # noqa: F401
 
-EP = "https://push.example.test/v1/%s"
+EP = "https://fcm.googleapis.com/fcm/send/%s"
 K = "B" + "a" * 86
 A = "c" * 22
 
@@ -50,7 +50,8 @@ def test_bat_va_tat_tren_may_cua_minh(pg):  # noqa: F811
 
 
 def test_du_lieu_sai_va_chua_dang_nhap_va_chi_doc(pg):  # noqa: F811
-    for body in (_luu(ep="http://khong-an-toan.test/xxxxxxxxxxxxxxxx"), _luu(k="khong hop le!" * 3), _luu(a="ngan")):
+    for body in (_luu(ep="http://fcm.googleapis.com/fcm/send/xxxxxxxx"), _luu(ep="https://dich-vu-la.example.test/xxxxxxxx"),
+                 _luu(ep="https://fcm.googleapis.com.evil.test/xxxxxxxx"), _luu(k="khong hop le!" * 3), _luu(a="ngan")):
         assert _ma(_j(_chay(pg, "s1", "", body)[0])) == "du_lieu_sai"
     assert _ma(_j(_chay(pg, "s1", BAT_CHI_DOC, _luu())[0])) == "che_do_chi_doc"
     rc, out, _ = pg.as_actor("anon", _luu())
@@ -64,6 +65,12 @@ def test_may_chuyen_nguoi_va_khong_thay_may_nguoi_khac(pg):  # noqa: F811
                 "reset role; select user_id from public.push_subscription; ")
     assert out[0] == "0" and _j(out[1])["data"]["da_xoa"] == 0
     assert out[-1] == U["s2"]
+
+
+def test_biet_endpoint_khong_chiem_duoc_may_nguoi_khac(pg):  # noqa: F811
+    pre = _ngam("s1", "public.luu_push('%s', '%s', '%s')" % (EP % "cua-s1", K, A))
+    out = _chay(pg, "s2", pre, _luu(ep=EP % "cua-s1", k="B" + "z" * 86) + "reset role; select user_id || ':' || p256dh from public.push_subscription; ")
+    assert _ma(_j(out[0])) == "du_lieu_sai" and out[-1] == U["s1"] + ":" + K
 
 
 def test_toi_da_10_may_moi_nguoi(pg):  # noqa: F811
@@ -83,13 +90,13 @@ def test_lay_push_chi_service_role_va_danh_dau(pg):  # noqa: F811
               "or created_at < now() - interval '1 day'); " % U["s2"])
     ds = [x for x in _j(out[0]) if x["kind"] == "moi_vao_clb"]
     assert sorted(x["endpoint"] for x in ds) == [EP % "a", EP % "b"]
-    assert all(x["kind"] == "moi_vao_clb" and x["term_name"] == "HK1" and x["p256dh"] == K for x in ds)
+    assert all(x["kind"] == "moi_vao_clb" and x["term_name"] == "HK1" and x["p256dh"] == K and x["lan"] is None for x in ds)
     assert _j(out[1]) == [] and out[2] == "0"   # s2 chưa bật máy, thông báo cũ quá 24 giờ: không đánh dấu
 
 
 def test_xoa_may_hong(pg):  # noqa: F811
     pre = _ngam("s1", "public.luu_push('%s', '%s', '%s')" % (EP % "a", K, A))
-    out = _sr(pg, pre, "select public.xoa_push_hong(array['%s', 'https://khac.test/x']); "
+    out = _sr(pg, pre, "select public.xoa_push_hong(array['%s', 'https://fcm.googleapis.com/fcm/send/khac']); "
               "select count(*) from public.push_subscription; " % (EP % "a"))
     assert out == ["1", "0"]
 

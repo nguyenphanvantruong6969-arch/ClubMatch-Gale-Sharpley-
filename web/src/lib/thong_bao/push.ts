@@ -9,6 +9,7 @@ export type PushCanGui = {
   notification_id: string;
   kind: string;
   term_name: string | null;
+  lan: number | null;
   org_slug: string | null;
   endpoint: string;
   p256dh: string;
@@ -36,18 +37,19 @@ export function cauHinhPush(env: Record<string, string | undefined>): { ok: true
 const LOAI = vi.thongBao.loai as Record<string, string>;
 
 /** Câu của thông báo như trong chuông (tiếng Việt, ngôn ngữ mặc định), mở trang thông báo khi bấm. */
-export function noiDung(m: Pick<PushCanGui, "kind" | "term_name" | "notification_id">): NoiDungPush {
+export function noiDung(m: Pick<PushCanGui, "kind" | "term_name" | "notification_id"> & { lan?: number | null }): NoiDungPush {
   const mau = Object.prototype.hasOwnProperty.call(LOAI, m.kind) ? LOAI[m.kind] : LOAI.khac;
   const hocKy = (m.term_name ?? "").slice(0, 120) || vi.thongBao.hocKyNay;
   return {
     title: "ClubMatch",
-    body: mau.replace(/\{hocKy\}/g, hocKy).replace(/\{lan\}/g, "1").slice(0, 240),
+    body: mau.replace(/\{hocKy\}/g, hocKy).replace(/\{lan\}/g, String(m.lan && m.lan > 0 ? Math.trunc(m.lan) : 1)).slice(0, 240),
     url: "/thong-bao",
     tag: m.notification_id,
   };
 }
 
-/** Gửi lần lượt theo nhóm nhỏ. Máy trả 404 / 410 là đăng ký đã hết: trả về để xoá. Lỗi khác bỏ qua (không gửi lại). */
+/** Gửi lần lượt theo nhóm nhỏ. Máy trả 404 / 410 là đăng ký đã hết, 403 là đăng ký theo khoá VAPID cũ: trả về để xoá.
+ *  Lỗi khác bỏ qua (không gửi lại). */
 export async function guiHangLoat(gui: GuiMot, ds: PushCanGui[], nhom = 20): Promise<{ daGui: number; hong: string[] }> {
   let daGui = 0;
   const hong = new Set<string>();
@@ -57,8 +59,9 @@ export async function guiHangLoat(gui: GuiMot, ds: PushCanGui[], nhom = 20): Pro
     kq.forEach((r, j) => {
       const code = r.status === "fulfilled" ? r.value.statusCode : Number((r.reason as { statusCode?: number })?.statusCode);
       if (code >= 200 && code < 300) daGui += 1;
-      else if (code === 404 || code === 410) hong.add(ds[i + j].endpoint);
+      else if (code === 403 || code === 404 || code === 410) hong.add(ds[i + j].endpoint);
     });
   }
   return { daGui, hong: [...hong] };
 }
+

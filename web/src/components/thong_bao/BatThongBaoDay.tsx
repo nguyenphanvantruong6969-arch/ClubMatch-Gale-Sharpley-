@@ -4,16 +4,22 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { luuPushAction, xoaPushAction } from "@/app/[locale]/notifications/push_actions";
-import { khoaSangByte, trangThaiDau, type TrangThaiDay } from "@/lib/thong_bao/push_khach";
+import { cungKhoa, khoaSangByte, trangThaiDau, type TrangThaiDay } from "@/lib/thong_bao/push_khach";
 
 const KHOA = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
-/** Service worker do DangKyOffline đăng ký (chỉ bản chạy thật); chưa có thì không bật được trên máy này. */
+/** Service worker do DangKyOffline đăng ký (chỉ bản chạy thật); chờ nó chạy tối đa 10 giây, quá thì không bật được. */
 async function laySw(): Promise<ServiceWorkerRegistration> {
-  const co = await navigator.serviceWorker.getRegistration("/");
-  if (!co) throw new Error("chua_co_service_worker");
-  return co;
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise<never>((_, loi) => setTimeout(() => loi(new Error("chua_co_service_worker")), 10000)),
+  ]);
 }
+
+const daBan = (sub: PushSubscription) => {
+  const j = sub.toJSON();
+  return { endpoint: sub.endpoint, p256dh: j.keys?.p256dh ?? "", auth: j.keys?.auth ?? "" };
+};
 
 export default function BatThongBaoDay() {
   const t = useTranslations("thongBaoDay");
@@ -32,7 +38,8 @@ export default function BatThongBaoDay() {
     });
     const dauTien = dau !== "chua_bat" ? Promise.resolve(dau) : navigator.serviceWorker.getRegistration("/")
       .then((r) => r?.pushManager.getSubscription())
-      .then((s): TrangThaiDay => (s ? "da_bat" : "chua_bat"))
+      // Máy đã có đăng ký: gắn lại cho người đang đăng nhập (máy dùng chung), máy bị gỡ phía máy chủ thì hiện là chưa bật.
+      .then(async (s): Promise<TrangThaiDay> => (s && (await luuPushAction(daBan(s))).ok ? "da_bat" : "chua_bat"))
       .catch((): TrangThaiDay => "chua_bat");
     void dauTien.then(setTt);
   }, []);
@@ -43,11 +50,13 @@ export default function BatThongBaoDay() {
       const quyen = await Notification.requestPermission();
       if (quyen !== "granted") { setTt(quyen === "denied" ? "bi_chan" : "chua_bat"); return; }
       const reg = await laySw();
-      const sub = (await reg.pushManager.getSubscription())
-        ?? await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: khoaSangByte(KHOA) as BufferSource });
-      const j = sub.toJSON();
-      const r = await luuPushAction({ endpoint: sub.endpoint, p256dh: j.keys?.p256dh ?? "", auth: j.keys?.auth ?? "" });
-      if (r.ok) setTt("da_bat"); else setLoi(true);
+      const khoa = khoaSangByte(KHOA);
+      let sub = await reg.pushManager.getSubscription();
+      if (sub && !cungKhoa(sub.options.applicationServerKey, khoa)) { await sub.unsubscribe(); sub = null; }
+      sub = sub ?? await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: khoa as BufferSource });
+      const r = await luuPushAction(daBan(sub));
+      if (r.ok) setTt("da_bat");
+      else { await sub.unsubscribe().catch(() => false); setLoi(true); }
     } catch {
       setLoi(true);
     } finally {

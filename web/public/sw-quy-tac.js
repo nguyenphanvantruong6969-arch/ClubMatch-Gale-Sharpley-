@@ -68,7 +68,16 @@
     }
     if (!d || typeof d !== "object") return mac;
     var chuoi = function (v, toiDa, macDinh) { return typeof v === "string" && v.length > 0 ? v.slice(0, toiDa) : macDinh; };
-    var url = typeof d.url === "string" && d.url.charAt(0) === "/" && d.url.charAt(1) !== "/" && d.url.indexOf("\\") === -1 ? d.url : mac.url;
+    var url = mac.url;
+    if (typeof d.url === "string" && d.url.charAt(0) === "/" && !/[\s\\]/.test(d.url)) {
+      try {
+        var goc_ = "https://clubmatch.invalid";
+        var u = new URL(d.url, goc_);
+        if (u.origin === goc_) url = u.pathname + u.search + u.hash;
+      } catch {
+        url = mac.url;
+      }
+    }
     return { title: chuoi(d.title, 80, mac.title), body: chuoi(d.body, 240, mac.body), url: url, tag: chuoi(d.tag, 64, mac.tag) };
   }
 

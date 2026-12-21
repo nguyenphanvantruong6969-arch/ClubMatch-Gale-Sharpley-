@@ -90,12 +90,12 @@ self.addEventListener("push", function (event) {
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
   var url = Q.docTinDay(JSON.stringify({ url: event.notification.data && event.notification.data.url })).url;
+  // Có sẵn một tab ClubMatch đang ở đúng trang thì đưa lên; còn lại mở tab mới (không tải lại tab đang có bài làm dở).
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cuaSo) {
       for (var i = 0; i < cuaSo.length; i++) {
-        if (new URL(cuaSo[i].url).origin === self.location.origin && "focus" in cuaSo[i]) {
-          return cuaSo[i].navigate(url).then(function (c) { return c && c.focus(); }).catch(function () { return self.clients.openWindow(url); });
-        }
+        var u = new URL(cuaSo[i].url);
+        if (u.origin === self.location.origin && (u.pathname === url || u.pathname === "/en" + url) && "focus" in cuaSo[i]) return cuaSo[i].focus();
       }
       return self.clients.openWindow(url);
     }),
