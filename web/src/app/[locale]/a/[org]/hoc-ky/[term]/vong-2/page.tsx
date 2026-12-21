@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import AdminDoiClb from "@/components/vong2/AdminDoiClb";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
-import { docTongQuanVong2, GIAI_DOAN_VONG2 } from "@/lib/phan_bo/vong2";
+import { docTongQuanVong2, GIAI_DOAN_VONG2, type PhamViVong2 } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { congBoVong2Action, dongVong2Action, moVong2Action, xepVong2Action } from "./actions";
 
@@ -15,7 +16,10 @@ export const maxDuration = 60;
 type DongKq = { membership_id: string; day_id: string; club_id: string | null; rank: number | null };
 type Lan = { id: string; created_at: string; stats: { so_dong: number; da_xep: number; chua_xep: number } };
 
-/** BS2: mở/đóng vòng 2, xếp thử trên chỗ còn lại, xem trước, công bố. Chỗ vòng 1 không bao giờ đổi. */
+/**
+ * BS2: mở/đóng vòng 2, xếp thử trên chỗ còn lại, xem trước, công bố. Chỗ vòng 1 không bao giờ đổi.
+ * T1-5: bộ chọn phạm vi (`?pv=doi_clb`) mở phần "Cơ hội thứ hai" (đổi CLB trên chỗ dư, pha MONITORING) trên cùng trang.
+ */
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
@@ -31,14 +35,16 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
   const [o, hk] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
-  const tq = await docTongQuanVong2(p.rest, term);
+  const sp = await searchParams;
+  const phamVi: PhamViVong2 = sp.pv === "doi_clb" ? "doi_clb" : "chua_co_cho";
+  const tq = await docTongQuanVong2(p.rest, term, phamVi);
   if (!tq.ok || !tq.data) return <TrangCan tieuDe={b("admin.tieuDe")} noiDung={moTaLoi((k, v) => dich(k, v), tq.errors[0], coMa)} />;
   const d = tq.data;
   const phase = hk.data.phase;
   const duocPhep = (GIAI_DOAN_VONG2 as readonly string[]).includes(phase);
   const trangThai = d.cua?.trang_thai ?? null;
   const [lan, buoi, hs] = await Promise.all([
-    p.rest.select<Lan>("allocation_run", `term_id=eq.${term}&vong=eq.2&select=id,created_at,stats&order=created_at.desc&limit=5`),
+    p.rest.select<Lan>("allocation_run", `term_id=eq.${term}&vong=eq.2&or=(pham_vi.is.null,pham_vi.eq.chua_co_cho)&select=id,created_at,stats&order=created_at.desc&limit=5`),
     p.rest.select<{ id: string; label: string }>("session_day", `term_id=eq.${term}&select=id,label`),
     p.rest.select<{ id: string; student_code: string | null; class_name: string | null }>("membership", `org_id=eq.${o.data.id}&role=eq.student&select=id,student_code,class_name&limit=5000`),
   ]);
@@ -56,6 +62,29 @@ export default async function Page({ params, searchParams }: {
     </>
   );
   const dongXem = xem && xem.ok ? xem.data ?? [] : [];
+  const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`);
+  const chonPhamVi = (
+    <nav aria-label={b("admin.phamVi")} className="row-actions">
+      <a className={phamVi === "chua_co_cho" ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"} href={goc}
+        aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b("admin.pvChuaCoCho")}</a>
+      <a className={phamVi === "doi_clb" ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"} href={`${goc}?pv=doi_clb`}
+        aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b("admin.pvDoiClb")}</a>
+    </nav>
+  );
+  if (phamVi === "doi_clb") {
+    return (
+      <div className="wrap page portal">
+        <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
+        <div className="page-head">
+          <p className="eyebrow">{o.data.name}</p>
+          <h1>{b("admin.doiClb.tieuDe")}</h1>
+        </div>
+        {chonPhamVi}
+        <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
+        <AdminDoiClb locale={locale} org={org} term={term} phase={phase} rest={p.rest} d={d} maHs={maHs} nhanBuoi={nhanBuoi} />
+      </div>
+    );
+  }
   return (
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
@@ -64,7 +93,8 @@ export default async function Page({ params, searchParams }: {
         <h1>{b("admin.tieuDe")}</h1>
         <p className="lede">{b("admin.moTa")}</p>
       </div>
-      <FlashView flash={docFlash(await searchParams)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
+      {chonPhamVi}
+      <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
       {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.sauCongBo")} />}
       <p>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
         {d.cua?.het_han ? <span className="muted"> · {b("hanNop", { han: fmt.format(new Date(d.cua.het_han)) })}</span> : null}</p>

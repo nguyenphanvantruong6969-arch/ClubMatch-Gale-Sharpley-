@@ -327,44 +327,77 @@
     "updated": "Cập nhật lần cuối: 10/12/2026"
   },
   "privacy": {
-    "lede": "Dữ liệu nào được lưu, ở đâu, ai xem được và giữ bao lâu.",
+    "lede": "Chúng tôi lưu dữ liệu nào, để làm gì, ở đâu, ai xem được và giữ bao lâu. Em có quyền gì với dữ liệu của mình.",
     "sections": [
       {
+        "title": "Ai chịu trách nhiệm",
+        "body": "[TÊN ĐƠN VỊ VẬN HÀNH] ([ĐỊA CHỈ]) quyết định mục đích và cách xử lý dữ liệu trên ClubMatch, nên là bên kiểm soát dữ liệu theo Điều 2 khoản 7 Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (có hiệu lực từ 01/01/2026). Mỗi trường là chủ của dữ liệu học sinh của trường mình; ClubMatch xử lý theo thoả thuận xử lý dữ liệu ký với trường. Liên hệ: [EMAIL LIÊN HỆ]."
+      },
+      {
         "title": "Trang giới thiệu này",
-        "body": "Trang này không có tài khoản và không lưu thông tin học sinh. Không có quảng cáo và không có công cụ theo dõi bên thứ ba."
+        "body": "Trang giới thiệu không có tài khoản và không lưu thông tin học sinh. Không có quảng cáo. Có một công cụ đo lường truy cập (PostHog), mô tả ở mục \"Công cụ đo lường\" bên dưới, và chỉ chạy sau khi bạn đồng ý."
       },
       {
-        "title": "Khi có tài khoản, dự kiến thu những gì",
-        "body": "Họ tên, lớp, địa chỉ email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ và số bốc thăm. Không thu số điện thoại và không thu ngày sinh đầy đủ."
+        "title": "Công cụ đo lường (PostHog)",
+        "body": "Chúng tôi dùng PostHog để biết trang nào tải chậm hoặc bị lỗi. PostHog là bên thứ ba, đóng vai trò bên xử lý dữ liệu cho chúng tôi.\n\nPostHog ghi: lượt xem trang (chỉ phần đường dẫn, đã bỏ mọi tham số sau dấu ? và #), loại trình duyệt, loại thiết bị và lỗi của trang (không kèm nội dung thông báo lỗi).\n\nPostHog không ghi: cookie, bộ nhớ cục bộ, hồ sơ cá nhân, video phiên, chữ trên trang, từng cú nhấp chuột hay nội dung em nhập. Công cụ này chỉ bắt đầu sau khi bạn đồng ý, và bạn có thể rút lại bất cứ lúc nào (Điều 4 khoản 1 điểm b). Im lặng hoặc không trả lời không được tính là đồng ý (Điều 9 khoản 4 điểm d)."
       },
       {
-        "title": "Dữ liệu nằm ở đâu",
-        "body": "Dự kiến ở máy chủ tại Singapore, vì đó là vùng gần Việt Nam nhất. Việc lưu ngoài Việt Nam cần nhà trường đồng ý theo quy định về bảo vệ dữ liệu cá nhân. Mục này chưa được chốt."
+        "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
+        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ, số bốc thăm và việc điểm danh. Chúng tôi không thu số điện thoại hay ngày sinh đầy đủ.\n\nMục đích duy nhất: xếp học sinh vào câu lạc bộ, báo kết quả, điểm danh và kiểm tra lại kết quả xếp. Không dùng để quảng cáo, không bán, không chia cho bên khác ngoài danh sách bên xử lý bên dưới."
+      },
+      {
+        "title": "Cơ sở xử lý và sự đồng ý",
+        "body": "Trước khi xử lý dữ liệu cá nhân, chúng tôi cần sự đồng ý của chủ thể dữ liệu (Điều 11 khoản 1). Sự đồng ý phải tự nguyện, rõ ràng, cho từng mục đích riêng và không gộp với mục đích khác (Điều 9 khoản 2 đến 4). Bạn có thể rút lại sự đồng ý; khi đó chúng tôi dừng xử lý phần dữ liệu đó."
+      },
+      {
+        "title": "Học sinh chưa thành niên",
+        "body": "Với trẻ em, người đại diện hợp pháp thực hiện quyền của chủ thể dữ liệu thay cho con (Điều 24 khoản 2). Với dữ liệu về đời sống riêng tư hoặc bí mật cá nhân của trẻ từ đủ 7 tuổi, cần cả sự đồng ý của trẻ và của người đại diện (Điều 24). Vì vậy ClubMatch yêu cầu sự đồng ý của nhà trường và của phụ huynh trước khi xử lý dữ liệu của học sinh, và chỉ thu mức tối thiểu cần để xếp câu lạc bộ."
+      },
+      {
+        "title": "Quyền của em",
+        "body": "Em có quyền được biết về việc xử lý; đồng ý, từ chối hoặc rút lại sự đồng ý; xem và sửa dữ liệu; yêu cầu cung cấp, xoá, hạn chế xử lý hoặc phản đối xử lý; khiếu nại, tố cáo, khởi kiện và đòi bồi thường; và yêu cầu cơ quan có thẩm quyền bảo vệ (Điều 4 khoản 1). Yêu cầu rút lại hoặc hạn chế cần làm bằng văn bản (Điều 10 khoản 2); email gửi đến địa chỉ liên hệ là hợp lệ. Thời hạn trả lời theo quy định của Chính phủ."
+      },
+      {
+        "title": "Dữ liệu nằm ở đâu và chuyển ra nước ngoài",
+        "body": "Máy chủ cơ sở dữ liệu đặt ở Singapore. Việc đưa dữ liệu ra nước ngoài thuộc các trường hợp của Điều 20 khoản 1: bên chuyển phải lập hồ sơ đánh giá tác động chuyển dữ liệu xuyên biên giới và nộp cho cơ quan chuyên trách trong 60 ngày kể từ lần chuyển đầu tiên (Điều 20 khoản 2). Hồ sơ này phải được lập trước khi nhận dữ liệu học sinh thật (việc cần làm của đơn vị vận hành)."
+      },
+      {
+        "title": "Bên xử lý dữ liệu",
+        "body": "Neon (cơ sở dữ liệu và đăng nhập, Singapore); Vercel (chạy trang web và lưu tệp); Brevo (gửi email thông báo); PostHog (đo lường truy cập, chỉ sau khi đồng ý); Cloudflare Turnstile (chống tự động ở trang đăng nhập). Các bên này chỉ xử lý theo yêu cầu của chúng tôi."
       },
       {
         "title": "Ai xem được",
-        "body": "Học sinh xem phần của mình. Phụ huynh xem, không sửa, phần của con đã liên kết. Giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách. Quản trị nhà trường xem dữ liệu của trường mình."
+        "body": "Học sinh xem phần của mình. Phụ huynh xem, không sửa, phần của con đã liên kết. Giáo viên câu lạc bộ xem câu lạc bộ mình phụ trách. Quản trị nhà trường xem dữ liệu của trường mình. Bảng khảo sát chỉ hiện tổng hợp từ 5 câu trả lời trở lên."
       },
       {
-        "title": "Học sinh là người chưa thành niên",
-        "body": "Cần có sự đồng ý của nhà trường và của phụ huynh trước khi xử lý dữ liệu của học sinh. Chỉ thu mức tối thiểu cần để xếp câu lạc bộ."
+        "title": "Giữ bao lâu và xoá",
+        "body": "Dữ liệu được giữ trong khoảng thời gian phù hợp với mục đích xếp câu lạc bộ (Điều 3 khoản 3) và được xoá khi em yêu cầu hoặc khi đã hoàn thành mục đích (Điều 14 khoản 1). Nhật ký các lần xếp chỗ được giữ ở dạng không nêu danh để kết quả vẫn kiểm tra lại được. Nếu không xoá được vì lý do chính đáng, chúng tôi sẽ báo cho em (Điều 14 khoản 5). Bản sao lưu được mã hoá và giữ tối đa 90 ngày."
       },
       {
-        "title": "Xoá dữ liệu",
-        "body": "Học sinh, phụ huynh hoặc nhà trường có thể yêu cầu xoá dữ liệu. Nhật ký các lần chạy xếp chỗ được giữ ở dạng không nêu danh để kết quả vẫn kiểm tra lại được."
+        "title": "Khi dữ liệu bị lộ",
+        "body": "Nếu việc vi phạm có thể gây hại đến danh dự, nhân phẩm, tài sản hoặc an toàn của chủ thể dữ liệu, chúng tôi báo cho cơ quan chuyên trách chậm nhất 72 giờ kể từ khi phát hiện (Điều 23 khoản 1) và lập biên bản xác nhận (Điều 23 khoản 2). Chúng tôi cũng báo cho nhà trường và người bị ảnh hưởng."
       },
       {
-        "title": "Sao lưu",
-        "body": "Bản sao lưu được mã hoá và giữ tối đa 90 ngày."
+        "title": "Liên hệ",
+        "body": "[TÊN ĐƠN VỊ VẬN HÀNH], [ĐỊA CHỈ]. Email: [EMAIL LIÊN HỆ]. Vui lòng không gửi thông tin cá nhân của học sinh qua email."
+      },
+      {
+        "title": "Về văn bản này",
+        "body": "Đây là bản nháp, chưa được luật sư rà soát và không phải là tư vấn pháp lý. Chúng tôi đối chiếu các điều khoản với văn bản Luật 91/2025/QH15; các nghị định hướng dẫn cần được kiểm tra lại trước khi dùng thật."
       }
-    ]
+    ],
+    "credit": "Dựa trên Basecamp open-source policies (github.com/basecamp/policies), giấy phép CC BY 4.0. Chúng tôi đã sửa nội dung cho phù hợp với ClubMatch và pháp luật Việt Nam."
   },
   "terms": {
-    "lede": "Điều kiện khi dùng trang và, sau này, dịch vụ xếp câu lạc bộ.",
+    "lede": "Điều kiện khi dùng trang này và dịch vụ xếp câu lạc bộ ClubMatch.",
     "sections": [
       {
+        "title": "Ai cung cấp dịch vụ",
+        "body": "ClubMatch do [TÊN ĐƠN VỊ VẬN HÀNH] ([ĐỊA CHỈ]) vận hành. Liên hệ: [EMAIL LIÊN HỆ]. Khi dùng trang hoặc dịch vụ, em đồng ý với các điều khoản này và với Chính sách quyền riêng tư."
+      },
+      {
         "title": "Mục đích",
-        "body": "Đây là dự án nghiên cứu khoa học của học sinh. Trang này giới thiệu cách xếp câu lạc bộ và cho chạy thử một bản minh hoạ."
+        "body": "ClubMatch là dự án nghiên cứu khoa học của học sinh, giúp trường xếp học sinh vào câu lạc bộ theo một quy tắc công khai. Trang giới thiệu cho chạy thử một bản minh hoạ."
       },
       {
         "title": "Bản chạy thử chỉ để minh hoạ",
@@ -375,18 +408,27 @@
         "body": "Mọi số liệu kiểm thử được nêu là dữ liệu mô phỏng. Chúng không phải khảo sát hay kết quả của trường thật."
       },
       {
-        "title": "Khi có tài khoản",
-        "body": "Mỗi trường là chủ của dữ liệu của mình. Kết quả xếp chỗ theo quy tắc mà nhà trường công bố trước khi mở đăng ký."
+        "title": "Tài khoản và dữ liệu của trường",
+        "body": "Mỗi trường là chủ của dữ liệu của mình. Kết quả xếp chỗ theo quy tắc mà nhà trường công bố trước khi mở đăng ký. Em cần dùng thông tin thật, giữ kín tài khoản và báo cho chúng tôi khi nghi ngờ bị lộ. Học sinh chưa thành niên chỉ dùng dịch vụ khi nhà trường và phụ huynh đã đồng ý."
+      },
+      {
+        "title": "Việc không được làm",
+        "body": "Không dùng tài khoản của người khác, không thử vượt qua giới hạn đăng nhập hoặc quyền truy cập, không tạo nhiều tài khoản để tăng cơ hội, không gửi tự động hàng loạt và không làm gián đoạn dịch vụ. Chúng tôi có thể khoá tài khoản vi phạm."
       },
       {
         "title": "Không bảo đảm",
-        "body": "Trang và phần mềm được cung cấp như hiện có, trong giai đoạn thử nghiệm. Nội dung có thể thay đổi."
+        "body": "Trang và phần mềm được cung cấp như hiện có, trong giai đoạn thử nghiệm. Dịch vụ có thể gián đoạn và nội dung có thể thay đổi. Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm cho thiệt hại gián tiếp phát sinh từ việc dùng dịch vụ."
       },
       {
         "title": "Thay đổi điều khoản",
-        "body": "Bản nháp này sẽ được thay bằng bản chính thức sau khi có tư vấn pháp lý."
+        "body": "Khi điều khoản đổi theo cách ảnh hưởng đến em, chúng tôi sẽ báo trước và hỏi lại sự đồng ý nếu cần. Bản nháp này sẽ được thay bằng bản chính thức sau khi có tư vấn pháp lý."
+      },
+      {
+        "title": "Về văn bản này",
+        "body": "Đây là bản nháp, chưa được luật sư rà soát và không phải là tư vấn pháp lý."
       }
-    ]
+    ],
+    "credit": "Dựa trên Basecamp open-source policies (github.com/basecamp/policies), giấy phép CC BY 4.0. Chúng tôi đã sửa nội dung cho phù hợp với ClubMatch và pháp luật Việt Nam."
   },
   "contact": {
     "lede": "Nhóm dự án trả lời qua email.",
@@ -684,7 +726,10 @@
       },
       "xoaBuoiHoi": "Xóa buổi {ten}? Thao tác này không hoàn tác được.",
       "xoaBuoiHoiCoClb": "Xóa buổi {ten}? {soClb} câu lạc bộ của buổi này cũng bị xóa, kèm phân công giáo viên. Thao tác này không hoàn tác được.",
-      "xoaHan": "Xóa hẳn"
+      "xoaHan": "Xóa hẳn",
+      "daYeuCauXoa": "Đã ghi yêu cầu xoá. Dữ liệu của em đã được ẩn và sẽ bị xoá hẳn sau 30 ngày.",
+      "daHuyXoa": "Đã huỷ yêu cầu xoá. Dữ liệu của em đã hiện lại như cũ.",
+      "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã học sinh cũ đã được cấp cho em khác, nên hãy đặt lại mã cho em này."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -892,7 +937,11 @@
       "email_chua_xac_minh": "Cần xác minh email trước khi gửi đơn đăng ký trường. Mở thư xác minh rồi thử lại.",
       "ten_mien_da_co": "Tên miền này đã thuộc một trường khác.",
       "ten_mien_chi_pa": "Chỉ quản trị nền tảng đổi được tên miền email của trường. Hãy nhờ quản trị nền tảng.",
-      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây."
+      "thu_lai_sau": "Hệ thống đang bận. Thử lại sau vài giây.",
+      "da_co_yeu_cau": "Học sinh này đã có một yêu cầu xoá đang chờ.",
+      "khong_huy_duoc": "Yêu cầu này không còn huỷ được (đã quá 30 ngày hoặc đã xử lý xong).",
+      "khong_tim_thay_hs": "Không tìm thấy học sinh nào có mã này trong trường.",
+      "xac_nhan_sai": "Mã nhập lại để xác nhận không khớp. Hãy gõ lại đúng mã học sinh."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1619,10 +1668,14 @@
     "title": "Tham gia trường",
     "lede": "Nhập mã mời mà trường gửi, hoặc quét mã QR. Trường duyệt xong là em vào được.",
     "ma": "Mã mời",
-    "maHint": "10 chữ và số, không phân biệt hoa thường.",
+    "maHint": "10 chữ và số, không phân biệt hoa thường. Dán cả đường dẫn trong tin nhắn cũng được.",
     "nut": "Tham gia",
     "nutDangNhap": "Đăng nhập để tham gia",
-    "choDuyet": "Đã gửi yêu cầu. Trường sẽ duyệt, sau đó đăng nhập lại là vào được."
+    "choDuyet": "Đã gửi yêu cầu. Trường sẽ duyệt, sau đó đăng nhập lại là vào được.",
+    "dem": "{n}/{tong} ký tự",
+    "du": "Đủ 10 ký tự.",
+    "kyTuLa": "Mã chỉ gồm chữ và số. Kiểm tra lại ký tự vừa gõ.",
+    "thua": "Mã dài hơn 10 ký tự. Kiểm tra lại."
   },
   "thanhVien": {
     "title": "Thành viên",
@@ -1764,7 +1817,12 @@
       "truong_dang_ky_moi": "Có một trường mới gửi đơn đăng ký.",
       "truong_duoc_duyet": "Đơn đăng ký trường của bạn đã được duyệt. Bạn là quản trị của trường.",
       "truong_bi_tu_choi": "Đơn đăng ký trường của bạn chưa được duyệt. Xem lý do trong đơn.",
-      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút."
+      "phu_huynh_bo_lien_ket": "Một liên kết phụ huynh với tài khoản của bạn đã được gỡ. Sự đồng ý của phụ huynh được ghi là đã rút.",
+      "co_hoi_2_mo": "Trường mở \"Cơ hội thứ hai\" ({hocKy}): nếu muốn, bạn có thể xin đổi sang CLB còn chỗ.",
+      "co_hoi_2_ket_qua": "Kết quả \"Cơ hội thứ hai\" đã có ({hocKy}). Xem bạn được đổi CLB hay giữ CLB cũ.",
+      "co_hoi_2_roi_clb": "Có học sinh rời CLB của bạn qua \"Cơ hội thứ hai\" ({hocKy}). Danh sách lớp đã cập nhật.",
+      "co_hoi_2_vao_clb": "Có học sinh mới vào CLB của bạn qua \"Cơ hội thứ hai\" ({hocKy}). Danh sách lớp đã cập nhật.",
+      "co_hoi_2_con": "Con bạn đã đổi sang CLB mới qua \"Cơ hội thứ hai\" ({hocKy})."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn CLB vòng 2",
@@ -1905,7 +1963,8 @@
         "tu_choi": "Đã từ chối",
         "het_han": "Đã hết hạn",
         "huy": "Đã huỷ"
-      }
+      },
+      "daDoiCoHoi2": "Em đã đổi sang {clb} qua Cơ hội thứ hai ({buoi})"
     },
     "diemDanh": {
       "tieuDe": "Điểm danh của em",
@@ -2179,6 +2238,108 @@
       "so": "Trang {so}"
     }
   },
+  "bs3": {
+    "bienBan": {
+      "tieuDe": "Biên bản bốc thăm",
+      "lede": "Ghi lại hạt giống bốc thăm, dấu vết dữ liệu và bao nhiêu kết quả do bốc thăm, bao nhiêu do dữ liệu. In hoặc lưu PDF để lưu hồ sơ.",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "inPdf": "In hoặc lưu PDF",
+      "goiYIn": "Để lưu PDF, chọn \"Lưu dưới dạng PDF\" trong hộp in.",
+      "chinhThuc": "Lần xếp đã chọn làm kết quả chính thức lúc {luc}.",
+      "moPhong": "Mô phỏng: lần xếp thử lúc {luc}, chưa là kết quả chính thức.",
+      "chonLan": "Chọn lần xếp",
+      "lanThu": "Lần xếp thử",
+      "daChon": "Đã chọn",
+      "truong": "Trường",
+      "hocKy": "Học kỳ",
+      "giaiDoan": "Giai đoạn",
+      "soLan": "Số lần xếp của học kỳ",
+      "hatGiong": "Hạt giống bốc thăm",
+      "khoaLuc": "Khoá hạt giống lúc",
+      "chayLuc": "Chạy lúc",
+      "nguoiChay": "Người chạy",
+      "khongRoNguoi": "Không rõ (tài khoản đã xoá)",
+      "hashVao": "Dấu vết dữ liệu vào (SHA-256)",
+      "hashRa": "Dấu vết kết quả (SHA-256)",
+      "dauVanTay": "Dấu vân tay dữ liệu đăng ký",
+      "khongDauVanTay": "Không có",
+      "giaiThichHat": "Hạt giống do máy chủ sinh một lần cho học kỳ và khoá lại; mọi lần xếp dùng cùng hạt giống, nên kết quả chỉ đổi khi dữ liệu đổi.",
+      "dem": "Số lượt xếp (một em ở một buổi)",
+      "tongLuot": "Tổng số lượt",
+      "soEm": "Số học sinh",
+      "daXep": "Đã có chỗ",
+      "chuaCo": "Chưa có chỗ",
+      "nhoDuLieu": "Quyết định bằng dữ liệu (điểm, huy chương, chỗ giữ)",
+      "nhoBocTham": "Vào được nhờ bốc thăm",
+      "chamBocTham": "Có bốc thăm chạm tới (kể cả em không vào)",
+      "ghiChuDem": "Mỗi lượt đã có chỗ được tính vào đúng một nhóm: nhờ bốc thăm hoặc nhờ dữ liệu. Số bốc thăm của từng em không in ở đây.",
+      "kyTen": "Chữ ký",
+      "nguoiLap": "Người lập biên bản",
+      "nguoiChungKien": "Người chứng kiến",
+      "ngayKy": "Ngày ký",
+      "pt": "{n} ({pt} phần trăm)"
+    },
+    "phieu": {
+      "tieuDe": "Phiếu giải trình kết quả",
+      "ledeAdmin": "Mỗi học sinh một phiếu, mỗi phiếu một trang khi in: câu lạc bộ được xếp ở từng buổi và lý do bằng lời.",
+      "ledeHocSinh": "Phiếu giải thích vì sao em được xếp như vậy. In hoặc lưu PDF nếu cần.",
+      "ledeGiaoVien": "Phiếu của học sinh trong phạm vi bạn phụ trách. Giáo viên câu lạc bộ chỉ thấy các dòng của câu lạc bộ mình.",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "veCong": "Về cổng",
+      "inPdf": "In hoặc lưu PDF",
+      "goiYIn": "Để lưu PDF, chọn \"Lưu dưới dạng PDF\" trong hộp in. Mỗi phiếu in sang trang mới.",
+      "soPhieu": "{n} phiếu",
+      "trong": "Không có phiếu nào trong phạm vi của bạn.",
+      "chuaCongBo": "Chưa có học kỳ nào công bố kết quả.",
+      "hocKy": "Học kỳ",
+      "xem": "Xem",
+      "khongTen": "(chưa có tên)",
+      "khongLop": "Chưa xếp lớp",
+      "ma": "Mã",
+      "lop": "Lớp",
+      "chuaCoCho": "Chưa có chỗ ở buổi này.",
+      "dacChon": "Kết quả: {clb}",
+      "chonNv": "{clb} · nguyện vọng {nv}",
+      "chonTuDo": "{clb} (CLB Tự do)",
+      "chuThich": "Phiếu dựa trên kết quả xếp đã công bố. Nếu thấy dữ liệu sai, gửi báo sai trong thời hạn khiếu nại; phiếu không thay đổi kết quả."
+    },
+    "baoCao": {
+      "tieuDe": "Báo cáo tổng hợp học kỳ",
+      "lede": "Một trang tổng hợp: tỉ lệ nguyện vọng 1 và 2, số em chưa có chỗ, danh sách chờ, khiếu nại và phản hồi.",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "inPdf": "In hoặc lưu PDF",
+      "goiYIn": "Để lưu PDF, chọn \"Lưu dưới dạng PDF\" trong hộp in.",
+      "soThat": "Số thật của lần xếp đã chọn.",
+      "moPhong": "Mô phỏng: lần xếp thử, chưa là kết quả chính thức.",
+      "xepHang": "Kết quả xếp",
+      "luot": "Số lượt xếp (một em ở một buổi): {n}; học sinh: {em}.",
+      "nv1": "Vào nguyện vọng 1",
+      "top2": "Vào nguyện vọng 1 hoặc 2",
+      "nvSau": "Vào nguyện vọng 3 trở xuống",
+      "tuDo": "Vào CLB Tự do",
+      "chuaCo": "Chưa có chỗ",
+      "pt": "{n} ({pt} phần trăm)",
+      "cho": "Danh sách chờ",
+      "choXep": "Em đang đứng chờ",
+      "choGiu": "Chỗ đang giữ cho lời mời",
+      "choNhan": "Lời mời đã nhận",
+      "khieuNai": "Báo sai dữ liệu",
+      "khieuNaiTong": "Tổng số đơn",
+      "khieuNaiCho": "Chờ xử lý",
+      "khieuNaiDangXem": "Đang xem",
+      "khieuNaiChap": "Chấp nhận",
+      "khieuNaiTu": "Từ chối",
+      "phanHoi": "Phản hồi của học sinh",
+      "phanHoiSo": "{n} trả lời trên {tong} em có kết quả.",
+      "phanHoiAn": "Chưa đủ {min} câu trả lời nên chưa hiển thị phân bố.",
+      "ghiChu": "Tỉ lệ tính trên số lượt xếp. Số liệu từ lần xếp thật; không có thông tin cá nhân của từng em."
+    },
+    "lienKet": {
+      "bienBan": "Biên bản bốc thăm",
+      "baoCao": "Báo cáo tổng hợp",
+      "phieu": "Phiếu giải trình"
+    }
+  },
   "bs2": {
     "tieuDe": "Vòng 2: chọn CLB còn chỗ",
     "lede": "Bạn chưa có CLB ở vòng 1. Chọn tối đa 5 CLB còn chỗ, theo thứ tự bạn muốn. Chỗ của các bạn đã có CLB không bị thay đổi.",
@@ -2197,7 +2358,13 @@
       "daMoVong2": "Đã mở vòng 2.",
       "daDongVong2": "Đã đóng cửa nhận danh sách vòng 2.",
       "daXepVong2": "Đã xếp thử vòng 2.",
-      "daCongBoVong2": "Đã công bố vòng 2."
+      "daCongBoVong2": "Đã công bố vòng 2.",
+      "daGuiDoiClb": "Đã lưu danh sách xin đổi CLB. Bạn sửa được cho tới khi cửa đóng.",
+      "daRutDoiClb": "Đã rút danh sách xin đổi CLB. Bạn giữ CLB hiện tại.",
+      "daMoDoiClb": "Đã mở \"Cơ hội thứ hai\".",
+      "daDongDoiClb": "Đã đóng cửa nhận danh sách đổi CLB.",
+      "daXepDoiClb": "Đã xếp thử \"Cơ hội thứ hai\".",
+      "daCongBoDoiClb": "Đã công bố \"Cơ hội thứ hai\". Học sinh, giáo viên và phụ huynh đã được báo."
     },
     "loi": {
       "vong_2_chua_mo": "Trường chưa mở vòng 2.",
@@ -2208,7 +2375,12 @@
       "vong_2_khong_con_cho": "Không còn CLB nào còn chỗ.",
       "vong_2_clb_khong_hop_le": "Có CLB không hợp lệ hoặc đã hết chỗ. Hãy tải lại trang và chọn lại.",
       "sai_giai_doan_vong_2": "Vòng 2 chỉ chạy sau khi công bố kết quả vòng 1.",
-      "chua_chon_lan_xep": "Chưa có lần xếp vòng 1 được chọn."
+      "chua_chon_lan_xep": "Chưa có lần xếp vòng 1 được chọn.",
+      "vong_2_ngoai_cua_so": "\"Cơ hội thứ hai\" chỉ mở được từ ngày 14 đến trước ngày 18 sau khi công bố kết quả, và phải công bố xong trước khi khảo sát tuần 3 mở (ngày 21).",
+      "vong_2_pham_vi_khac_dang_mo": "Đang có một vòng 2 khác mở nhận danh sách. Hãy đóng vòng đó trước.",
+      "vong_2_vuot_tran_roi": "Kết quả làm một CLB mất quá số học sinh cho phép hoặc dưới số thành viên tối thiểu. Hãy xếp lại.",
+      "vong_2_vuot_cho": "Kết quả xếp nhiều học sinh hơn số chỗ còn lại của một CLB. Hãy xếp lại.",
+      "vong_2_stb_lech": "Số bốc thăm của lần xếp không khớp với vòng 1. Hãy xếp lại."
     },
     "admin": {
       "tieuDe": "Vòng 2 cho học sinh chưa có CLB",
@@ -2246,13 +2418,66 @@
       "nguyenVong": "nguyện vọng {so}",
       "chuaCoCho": "Chưa có chỗ",
       "congBo": "Công bố vòng 2",
-      "congBoGhiChu": "Sau khi công bố không đổi được nữa. Em được xếp sẽ nhận thông báo."
+      "congBoGhiChu": "Sau khi công bố không đổi được nữa. Em được xếp sẽ nhận thông báo.",
+      "phamVi": "Chọn loại vòng 2",
+      "pvChuaCoCho": "Học sinh chưa có CLB",
+      "pvDoiClb": "Cơ hội thứ hai (đổi CLB)",
+      "doiClb": {
+        "tieuDe": "Cơ hội thứ hai: đổi CLB trên chỗ dư",
+        "moTa": "Học sinh đang có CLB xin đổi sang CLB còn chỗ. Chỉ chia phần chỗ dư: không ai đang giữ chỗ bị đẩy ra. CLB còn người trong danh sách chờ thì chưa mở (danh sách chờ đi trước). Ưu tiên là khoá sẵn có của vòng 1.",
+        "moTrang": "Cơ hội thứ hai (đổi CLB)",
+        "chiTheoDoi": "Chỉ chạy ở giai đoạn theo dõi (MONITORING), từ ngày 14 đến trước ngày 18 sau công bố.",
+        "moc": "Cửa sổ: mở từ {mo}, đóng trước {dong}. Công bố xong trước {ks} (khảo sát tuần 3 mở).",
+        "chuaCongBo": "Học kỳ chưa công bố kết quả, chưa có mốc.",
+        "thamSo": "Cho em bị nhả do vắng xin: {vang}. Trần số em rời mỗi CLB: {tran}.",
+        "co": "có",
+        "khong": "không",
+        "khongTran": "không giới hạn",
+        "demHocSinh": "{n} học sinh có thể xin đổi, {nop} em đã nộp danh sách.",
+        "choDu": "Chỗ dư từng CLB",
+        "cotChoDu": "Chỗ dư",
+        "cotToiThieu": "Tối thiểu",
+        "khongGioiHan": "Không giới hạn",
+        "dongVinhCho": "0 (còn người chờ)",
+        "hanTuChon": "Hạn nộp (giờ Việt Nam, tuỳ chọn; muộn nhất là mốc đóng)",
+        "choVang": "Cho học sinh bị nhả chỗ do vắng được xin",
+        "tranRoi": "Trần số học sinh rời mỗi CLB",
+        "tranGhiChu": "Để trống nếu không giới hạn. CLB cũ cũng không được xuống dưới số thành viên tối thiểu.",
+        "mo": "Mở Cơ hội thứ hai",
+        "lanMoi": "Lần xếp mới nhất ({luc}): {xin} lượt xin, {doi} học sinh được đổi.",
+        "nhanOnDinh": "Ổn định trên phần chỗ dư, với điều kiện không ai đang giữ chỗ bị đẩy ra.",
+        "daChan": "{n} học sinh được xếp nhưng bị chặn bởi trần rời CLB hoặc số thành viên tối thiểu; các em ở lại CLB cũ. Với các chỗ này, kết quả không còn bảo đảm ổn định.",
+        "khongAiDoi": "Lần xếp này không có học sinh nào được đổi.",
+        "cotClbMoi": "CLB mới",
+        "congBo": "Công bố Cơ hội thứ hai",
+        "congBoGhiChu": "Sau khi công bố, học sinh được xếp chuyển CLB ngay, rời mọi danh sách chờ; giáo viên cũ, mới và phụ huynh được báo."
+      }
     },
     "ketQua": {
       "nhan": "Vòng 2",
       "chuaCoCho": "Chưa có chỗ ở vòng 2",
       "chuaCoChoGiaiThich": "Các CLB bạn chọn ở vòng 2 đã hết chỗ.",
       "daXep": "Bạn được xếp vào CLB này ở vòng 2 (nguyện vọng {nv})."
+    },
+    "doiClb": {
+      "tieuDe": "Cơ hội thứ hai: đổi CLB",
+      "lede": "Nếu muốn đổi CLB, hãy chọn các CLB còn chỗ theo thứ tự bạn muốn. Không ai đang có chỗ bị đẩy ra; nếu không có chỗ phù hợp, bạn giữ CLB hiện tại.",
+      "luat": "Danh sách chờ được trước, sau đó theo ưu tiên sẵn có của CLB.",
+      "dangHoc": "CLB bạn đang học: {clb}.",
+      "daNha": "Bạn hiện chưa có CLB ở buổi này (chỗ đã được trả do vắng).",
+      "khongMo": "Buổi này hiện không có CLB nào nhận thêm học sinh.",
+      "nop": "Lưu danh sách xin đổi",
+      "rangBuoc": "Nộp là cam kết: khi kết quả công bố, nếu được xếp, bạn chuyển sang CLB mới ngay và không quay lại CLB cũ. Muốn rút, để trống mọi ô rồi lưu.",
+      "daCongBo": "Kết quả \"Cơ hội thứ hai\" đã công bố.",
+      "daDoi": "Bạn đã được chuyển sang {clb}.",
+      "clbMoi": "CLB mới",
+      "oLai": "Không có chỗ phù hợp trong danh sách của bạn. Bạn giữ CLB hiện tại.",
+      "daDong": "Cửa nhận danh sách đổi CLB đã đóng.",
+      "daDoiTrongKy": "Bạn đã dùng \"Cơ hội thứ hai\" trong học kỳ này.",
+      "khongThuocDien": "Hiện bạn không cần làm gì ở \"Cơ hội thứ hai\".",
+      "luuY": "Thứ tự ưu tiên dùng cùng số bốc thăm, điểm và huy chương như vòng 1. Câu trả lời khảo sát không ảnh hưởng. Mỗi học kỳ đổi được một lần.",
+      "dangMo": "\"Cơ hội thứ hai\" đang mở: bạn có thể xin đổi sang CLB còn chỗ.",
+      "xem": "Xem Cơ hội thứ hai"
     }
   },
   "bs1": {
@@ -2319,5 +2544,41 @@
       "clbAn": "{n} câu lạc bộ chưa đủ câu trả lời nên bị ẩn.",
       "clbDong": "{ten}: {tra} trả lời, điểm trung bình {diem}, chọn lại {co} có và {khong} không"
     }
+  },
+  "xoaDuLieu": {
+    "quayLai": "Về trang quản trị",
+    "tieuDe": "Xoá dữ liệu học sinh",
+    "lede": "Khi học sinh hoặc gia đình yêu cầu, dữ liệu của em được ẩn ngay và xoá hẳn sau 30 ngày. Trong 30 ngày đó có thể huỷ.",
+    "taoTieuDe": "Gửi yêu cầu xoá",
+    "buoc1": "Ngay khi gửi: em biến khỏi mọi danh sách; tên, mã học sinh, lớp được cất riêng.",
+    "buoc2": "Sau 30 ngày: phiếu đăng ký, bài làm, điểm, điểm danh, liên kết phụ huynh và tệp bài làm bị xoá hẳn.",
+    "buoc3": "Kết quả xếp vẫn được giữ làm bằng chứng công bằng, nhưng tên em được thay bằng một mã băm không đọc ngược được.",
+    "maHs": "Mã học sinh",
+    "xacNhan": "Gõ lại mã học sinh để xác nhận",
+    "lyDo": "Lý do (không bắt buộc, tối đa 300 ký tự)",
+    "gui": "Gửi yêu cầu xoá",
+    "choTieuDe": "Đang chờ xoá ({n})",
+    "choRong": "Không có yêu cầu nào đang chờ.",
+    "khongTen": "Học sinh",
+    "conNgay": "còn {n} ngày, xoá hẳn ngày {ngay}",
+    "huy": "Huỷ yêu cầu",
+    "xongTieuDe": "Đã xử lý",
+    "vai": {
+      "school_admin": "quản trị trường yêu cầu",
+      "parent": "phụ huynh yêu cầu",
+      "platform_admin": "quản trị nền tảng yêu cầu"
+    },
+    "trangThai": {
+      "cho": "Đang chờ",
+      "da_huy": "Đã huỷ",
+      "da_xoa": "Đã xoá hẳn"
+    },
+    "moTaNgan": "Xử lý yêu cầu xoá dữ liệu của học sinh: ẩn ngay, xoá hẳn sau 30 ngày.",
+    "mo": "Mở trang xoá dữ liệu",
+    "phTieuDe": "Xoá dữ liệu của con",
+    "phMoTa": "Anh chị có thể yêu cầu xoá dữ liệu của con ở trường. Dữ liệu được ẩn ngay và xoá hẳn sau 30 ngày; trong 30 ngày đó anh chị có thể huỷ.",
+    "phHieu": "Tôi hiểu con sẽ không còn trong danh sách của trường",
+    "phGui": "Yêu cầu xoá",
+    "phDaYeuCau": "Đã yêu cầu xoá, còn {n} ngày nữa xoá hẳn."
   }
 }

@@ -8,7 +8,7 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
-import { docVong2CuaToi } from "@/lib/phan_bo/vong2";
+import { docKetQuaVong2CuaToi, docVong2CuaToi } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 
@@ -19,7 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return privateMetadata(locale, "/s/[org]");
 }
 
-/** BS2: học sinh chưa có CLB nộp danh sách vòng 2 (chỉ CLB còn chỗ). Chỉ hiện khi trường đã mở vòng 2 và em thuộc diện. */
+/**
+ * BS2: học sinh chưa có CLB nộp danh sách vòng 2 (chỉ CLB còn chỗ). T1-5 "Cơ hội thứ hai" (doi_clb): học sinh đang có chỗ xin đổi CLB trên
+ * phần chỗ dư; trang hiện CLB đang mở (không hiện số chỗ), một câu luật, danh sách có thứ tự, và nộp là ràng buộc.
+ */
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
@@ -48,26 +51,64 @@ export default async function Page({ params, searchParams }: {
   );
   if (!kq.ok || !kq.data) return khong;
   const termId = kq.data.hocKy.id;
-  const v = await docVong2CuaToi(p.rest, termId);
-  if (!v.ok || !v.data) return khong;
-  const d = v.data;
+  const [v, vd, kqd] = await Promise.all([
+    docVong2CuaToi(p.rest, termId),
+    docVong2CuaToi(p.rest, termId, "doi_clb"),
+    docKetQuaVong2CuaToi(p.rest, termId, "doi_clb"),
+  ]);
+  const d = v.ok ? v.data : null;
+  const dd = vd.ok ? vd.data : null;
+  // T1-5: kết quả "Cơ hội thứ hai" của em (sau công bố) — đổi sang CLB nào, hay ở lại chỗ cũ.
+  const ketQuaDoi = dd?.trang_thai === "cong_bo" && kqd.ok ? kqd.data ?? [] : [];
+  if (!d && !dd) return khong;
+  const fmt = (x: string) => x.slice(0, 16).replace("T", " ");
   return (
     <div className="wrap page portal">
       <div className="page-head">
         <p className="eyebrow">{o.data.name} · {kq.data.hocKy.name}</p>
-        <h1>{b("tieuDe")}</h1>
-        <p className="lede">{b("lede")}</p>
+        <h1>{d ? b("tieuDe") : b("doiClb.tieuDe")}</h1>
+        <p className="lede">{d ? b("lede") : b("doiClb.lede")}</p>
       </div>
       <FlashView flash={flash} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
-      {d.trang_thai === "cong_bo" ? <ThongBao loai="info" tieuDe={b("daCongBo")} />
-        : !d.dang_mo ? <ThongBao loai="info" tieuDe={b("daDong")} />
-        : d.het_han ? <p className="muted">{b("hanNop", { han: d.het_han.slice(0, 16).replace("T", " ") })}</p> : null}
-      {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b("khongCo")} /> : (
-        d.ngay.map((n) => (
-          <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} />
-        ))
+      {d && (
+        <>
+          {d.trang_thai === "cong_bo" ? <ThongBao loai="info" tieuDe={b("daCongBo")} />
+            : !d.dang_mo ? <ThongBao loai="info" tieuDe={b("daDong")} />
+            : d.het_han ? <p className="muted">{b("hanNop", { han: fmt(d.het_han) })}</p> : null}
+          {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b("khongCo")} /> : (
+            d.ngay.map((n) => (
+              <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} />
+            ))
+          )}
+          <p className="muted">{b("luuY")}</p>
+        </>
       )}
-      <p className="muted">{b("luuY")}</p>
+      {dd && (
+        <section className="section" aria-labelledby="doi-clb">
+          {d && <h2 id="doi-clb">{b("doiClb.tieuDe")}</h2>}
+          {!d && <h2 id="doi-clb" className="visually-hidden">{b("doiClb.tieuDe")}</h2>}
+          <p><strong>{b("doiClb.luat")}</strong></p>
+          {dd.trang_thai === "cong_bo" ? (
+            ketQuaDoi.length === 0 ? <ThongBao loai="info" tieuDe={b("doiClb.daCongBo")} /> : (
+              <ul className="notice-list">
+                {ketQuaDoi.map((x) => (
+                  <li key={x.day_id} className="notice-item">
+                    <p className="notice-text">{x.club_id ? b("doiClb.daDoi", { clb: x.club_name ?? b("doiClb.clbMoi") }) : b("doiClb.oLai")}</p>
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : !dd.dang_mo ? <ThongBao loai="info" tieuDe={b("doiClb.daDong")} />
+            : dd.het_han ? <p className="muted">{b("hanNop", { han: fmt(dd.het_han) })}</p> : null}
+          {dd.trang_thai !== "cong_bo" && (dd.ngay.length === 0
+            ? <ThongBao loai="info" tieuDe={dd.da_doi ? b("doiClb.daDoiTrongKy") : b("doiClb.khongThuocDien")} />
+            : dd.ngay.map((n) => (
+              <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={null} phamVi="doi_clb"
+                dangMo={dd.dang_mo && dd.trang_thai === "mo"} />
+            )))}
+          <p className="muted">{b("doiClb.luuY")}</p>
+        </section>
+      )}
       <p>{ve}</p>
     </div>
   );
