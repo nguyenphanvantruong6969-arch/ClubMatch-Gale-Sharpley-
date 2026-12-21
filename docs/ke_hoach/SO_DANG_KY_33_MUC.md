@@ -863,4 +863,4 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX5** — Mô phỏng Gale–Shapley chạy trực tiếp trên trang chủ (dữ liệu minh hoạ) · M · xong, chờ CI.
 - **PX6** — Thẻ «Vì sao em vào CLB này?» trên trang kết quả (chỉ dữ liệu đã có) · M · chưa làm.
 - **PX7** — Bảng lệnh Ctrl/⌘K cho quản trị và giáo viên · S · chưa làm.
-- **PX8** — Trau chuốt giao diện kiosk (không thêm phụ thuộc, kết quả giữ nguyên từng byte) · M · chưa làm.
+- **PX8** — Trau chuốt giao diện kiosk (không thêm phụ thuộc, kết quả giữ nguyên từng byte) · M · xong, chờ CI (nhánh `claude/px8-kiosk-dep`).
