@@ -137,16 +137,12 @@
     },
     "truong": {
       "title": "Cả trường, xếp trong một lần",
-      "body": "Mỗi chấm là một học sinh, mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu."
-    },
-    "sim": {
+      "body": "Mỗi chấm là một học sinh, mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu.",
       "how": "Đọc cách hoạt động",
-      "more": "Tự đổi điểm và thứ tự nguyện vọng",
-      "title": "Đổi giờ nộp, kết quả vẫn vậy",
-      "body": "Khi xếp theo ai đăng ký trước, giờ nộp quyết định ai có chỗ. ClubMatch chờ hết hạn rồi mới xếp, nên nộp sớm hay muộn trong hạn cũng như nhau."
+      "more": "Tự đổi điểm và thứ tự nguyện vọng"
     },
     "phone": {
-      "title": "Được xếp vào đâu, biết rõ vì sao",
+      "title": "Được xếp vào đâu, biết rõ vì sao",
       "body": "Phụ huynh hỏi, thầy cô mở phiếu giải trình của học sinh là có câu trả lời. Học sinh xem lý do của riêng mình trên điện thoại."
     },
     "preview": {
@@ -160,7 +156,7 @@
       "points": {
         "p1": {
           "term": "Có ai chỉnh số bốc thăm không?",
-          "text": "Hạt giống bốc thăm bị khoá trước khi học sinh chọn, và mã cam kết của nó được công khai. Sau khi công bố kết quả, ai có đường dẫn cũng tự đối chiếu được."
+          "text": "Dãy số bốc thăm bị khoá trước khi học sinh chọn, kèm một mã công khai. Sau khi có kết quả, ai có đường dẫn cũng dùng mã đó kiểm tra được dãy số có bị đổi hay không."
         },
         "p2": {
           "term": "Lớp nào còn thiếu phiếu?",
@@ -236,7 +232,7 @@
             "body": "có số chỗ và một bài thi ngắn."
           }
         ],
-        "medals": "Mỗi buổi, học sinh có ba huy chương vàng, bạc, đồng để cho biết mình cần câu lạc bộ nào nhất. Mỗi câu lạc bộ nhận tối đa một huy chương."
+        "medals": "Mỗi buổi, học sinh có ba huy chương vàng, bạc, đồng để cho biết mình cần câu lạc bộ nào nhất. Mỗi câu lạc bộ nhận tối đa một huy chương. Huy chương được xét khi các bạn khác ngang điều kiện với bạn."
       },
       "s2": {
         "name": "Thử thách",
@@ -244,7 +240,7 @@
       },
       "s3": {
         "name": "Xếp chỗ",
-        "body": "Mỗi học sinh đề nghị vào câu lạc bộ đứng đầu danh sách của mình. Câu lạc bộ giữ tạm những bạn có ưu tiên cao nhất cho đến khi đủ chỗ và từ chối phần còn lại. Bạn bị từ chối đề nghị tiếp vào câu lạc bộ kế. Khi không còn ai bị từ chối thì kết quả là cuối cùng. Nếu nhiều bạn ngang điều kiện, số bốc thăm quyết định ai trước; dãy số này được khoá từ trước và không đổi nữa."
+        "body": "Phần mềm xét từng bạn theo nguyện vọng đầu tiên. Câu lạc bộ đông quá số chỗ thì giữ những bạn được ưu tiên hơn, bạn còn lại được xét ở nguyện vọng kế tiếp. Lặp lại đến khi không còn ai phải chuyển. Nếu ngang điều kiện thì xét số bốc thăm đã khoá từ trước."
       },
       "s4": {
         "name": "Kết quả và lý do",
@@ -253,7 +249,9 @@
     },
     "exampleTitle": "Kết quả trông như thế này",
     "exampleBody": "Đây là dữ liệu mẫu. Số bốc thăm chỉ hiện khi chính nó quyết định kết quả.",
-    "ctaDemo": "Xem từng bước ở trang Chạy thử"
+    "ctaDemo": "Xem từng bước ở trang Chạy thử",
+    "gioTitle": "Đổi giờ nộp, kết quả vẫn vậy",
+    "gioBody": "Khi xếp theo ai đăng ký trước, giờ nộp quyết định ai có chỗ. ClubMatch chờ hết hạn rồi mới xếp, nên nộp sớm hay muộn trong hạn cũng như nhau."
   },
   "faq": {
     "lede": "Những điều học sinh, phụ huynh và nhà trường hay hỏi.",
@@ -2970,7 +2968,7 @@
       "ban": "Bạn",
       "title": "Bạn muốn vào đâu?",
       "huongDan": "Bấm các câu lạc bộ theo thứ tự bạn thích.",
-      "cuaBan": "Số bốc thăm của bạn là {so}. Bạn nộp sau cùng, bảy bạn kia đã nộp trước.",
+      "cuaBan": "Số bốc thăm của bạn là {so}, số nhỏ được xét trước. Bạn nộp sau cùng, bảy bạn kia đã nộp trước.",
       "nop": "Nộp phiếu",
       "vao": "Bạn vào {club}",
       "nv": "Đây là nguyện vọng thứ {n} của bạn.",
@@ -3017,7 +3015,7 @@
       "nhan": "Mô phỏng xếp chỗ cho cả trường",
       "dau": "{n} bạn, {c} câu lạc bộ. Mỗi chấm là một bạn.",
       "vong": "Vòng {n}. Ai chưa có chỗ thì xin câu lạc bộ kế tiếp.",
-      "xong": "Xong sau {n} vòng. {chua} chấm còn ở trên đã chọn năm câu lạc bộ đều hết chỗ, nên sẽ được xếp vào câu lạc bộ tự do.",
+      "xong": "Đổi giờ nộp thì {doi, plural, other {# bạn}} đổi câu lạc bộ nếu ai nhanh thì được. Với ClubMatch: {khong, plural, =0 {không bạn nào} other {# bạn}}.",
       "nut": "Xếp cả trường",
       "dung": "Dừng",
       "lai": "Xếp lại từ đầu",
@@ -3029,7 +3027,6 @@
         "lottery": "số bốc thăm lớn hơn"
       },
       "moPhong": "Dữ liệu mô phỏng, không phải trường thật.",
-      "mau": "Ai nhanh thì được cho nhiều bạn vào nguyện vọng đầu hơn, đổi lại điểm số không còn được tính.",
       "clb": [
         "Robot",
         "Lập trình",
@@ -3058,7 +3055,9 @@
         "oan": "Mất chỗ cho người điểm thấp hơn",
         "doi": "Đổi câu lạc bộ khi giờ nộp thay đổi",
         "dau": "Vào nguyện vọng đầu tiên"
-      }
+      },
+      "chuaCho": "{chua} chấm còn ở trên là những bạn có cả năm câu lạc bộ đã chọn đều hết chỗ. Phần mềm xếp các bạn này vào câu lạc bộ tự do, nơi ai cũng vào được (không vẽ ở đây).",
+      "doiLai": "Ai nhanh thì được có nhiều bạn vào nguyện vọng đầu tiên hơn; đổi lại, điểm bài thi không được tính."
     }
   },
   "px6": {

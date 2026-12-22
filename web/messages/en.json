@@ -137,16 +137,12 @@
     },
     "truong": {
       "title": "A whole school, placed in one go",
-      "body": "Each dot is a student, each column a club. Press the button and watch where everyone goes."
-    },
-    "sim": {
+      "body": "Each dot is a student, each column a club. Press the button and watch where everyone goes.",
       "how": "Read how it works",
-      "more": "Change the scores and choices yourself",
-      "title": "Change the timing, same result",
-      "body": "When clubs fill by who signs up first, timing decides who gets a seat. ClubMatch places everyone after the deadline, so applying early or late before it makes no difference."
+      "more": "Change the scores and choices yourself"
     },
     "phone": {
-      "title": "See where you got in, and why",
+      "title": "See where you got in, and why",
       "body": "A parent asks, you open the student's result sheet and read the answer. Students see their own reason on their phone."
     },
     "preview": {
@@ -160,7 +156,7 @@
       "points": {
         "p1": {
           "term": "Did anyone change the lottery?",
-          "text": "The lottery seed is locked before students choose, and its commitment code is public. Once results are out, anyone with the link can check it."
+          "text": "The lottery order is locked before students choose, along with a public code. Once results are out, anyone with the link can use that code to check the order was not changed."
         },
         "p2": {
           "term": "Which classes still have forms missing?",
@@ -236,7 +232,7 @@
             "body": "a fixed number of seats and a short entry test."
           }
         ],
-        "medals": "For each session a student has three medals, gold, silver and bronze, to show which clubs matter most. A club gets at most one medal."
+        "medals": "For each session a student has three medals, gold, silver and bronze, to show which clubs matter most. A club gets at most one medal. Medals count when other students stand equal with you."
       },
       "s2": {
         "name": "Challenge",
@@ -244,7 +240,7 @@
       },
       "s3": {
         "name": "Allocate",
-        "body": "Each student proposes to the first club on their list. The club tentatively holds its highest-priority students up to its seats and rejects the rest. A rejected student proposes to the next club. When nobody is rejected any more, the result is final. If several students stand equal, the lottery number decides; the lottery order is locked beforehand and does not change."
+        "body": "The software looks at everyone's first choice. A club with too many students keeps those with higher priority, and the others are considered at their next choice. This repeats until nobody has to move. If students stand equal, the lottery number, locked beforehand, decides."
       },
       "s4": {
         "name": "Result and reason",
@@ -253,7 +249,9 @@
     },
     "exampleTitle": "What a result looks like",
     "exampleBody": "This is sample data. The lottery number appears only when it decided the result.",
-    "ctaDemo": "Watch each step in the demo"
+    "ctaDemo": "Watch each step in the demo",
+    "gioTitle": "Change the timing, same result",
+    "gioBody": "When clubs fill by who signs up first, timing decides who gets a seat. ClubMatch places everyone after the deadline, so applying early or late before it makes no difference."
   },
   "faq": {
     "lede": "What students, parents and schools often ask.",
@@ -2970,7 +2968,7 @@
       "ban": "You",
       "title": "Where do you want to go?",
       "huongDan": "Tap the clubs in the order you like them.",
-      "cuaBan": "Your lottery number is {so}. You submit last; the other seven already have.",
+      "cuaBan": "Your lottery number is {so}; lower numbers go first. You submit last; the other seven already have.",
       "nop": "Submit",
       "vao": "You got into {club}",
       "nv": "This was choice {n} on your list.",
@@ -3017,7 +3015,7 @@
       "nhan": "Simulation of a whole school",
       "dau": "{n} students, {c} clubs. Each dot is one student.",
       "vong": "Round {n}. Students without a seat ask their next club.",
-      "xong": "Done after {n} rounds. The {chua} dots still on top picked five clubs that all filled up, so they go to a free club.",
+      "xong": "Change the timing and {doi, plural, one {# student changes} other {# students change}} club under first come, first served. With ClubMatch: {khong, plural, =0 {nobody} other {#}}.",
       "nut": "Place the whole school",
       "dung": "Stop",
       "lai": "Start over",
@@ -3029,7 +3027,6 @@
         "lottery": "higher lottery number"
       },
       "moPhong": "Simulated data, not a real school.",
-      "mau": "First come, first served gives more students their first choice, but scores stop counting.",
       "clb": [
         "Robotics",
         "Coding",
@@ -3058,7 +3055,9 @@
         "oan": "Lost out to a lower score",
         "doi": "Change club when timing changes",
         "dau": "Got their first choice"
-      }
+      },
+      "chuaCho": "The {chua} dots still on top picked five clubs that all filled up. The software places them in a free club, which takes anyone (not drawn here).",
+      "doiLai": "First come, first served gives more students their first choice; in return, test scores do not count."
     }
   },
   "px6": {

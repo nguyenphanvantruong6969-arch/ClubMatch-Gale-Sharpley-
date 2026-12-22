@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
-import { CaTruongLazy, HocSinhLazy, SoSanhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
+import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/");
 }
 
-/** PX12: cạnh tiêu đề là phiếu để người xem tự nộp; rồi so với cách ai nhanh thì được; rồi bàn của thầy cô; câu hỏi thường gặp; lối vào. */
+/** PX12: cạnh tiêu đề là phiếu để người xem tự nộp; rồi hình cả trường và bảng so với cách ai nhanh thì được; rồi bàn của thầy cô; câu hỏi thường gặp; lối vào. */
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -37,15 +37,15 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               <TaiKhoanNav kieu="hero" />
               <Link href="/demo" className="btn btn-secondary">{t("hero.ctaDemo")}</Link>
             </div>
-            <div className="hero-ways">
-              <p>{t("hero.haveCode")} <Link href="/vao">{t("hero.useCode")}</Link></p>
-              <p>{t("hero.newSchool")} <Link href="/register-school">{t("hero.register")}</Link></p>
-              <p>{t("hero.research")} <Link href="/research">{t("hero.researchLink")}</Link></p>
-            </div>
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <HocSinhLazy />
           </TinNhanKhach>
+          <div className="hero-ways">
+            <p>{t("hero.haveCode")} <Link href="/vao">{t("hero.useCode")}</Link></p>
+            <p>{t("hero.newSchool")} <Link href="/register-school">{t("hero.register")}</Link></p>
+            <p>{t("hero.research")} <Link href="/research">{t("hero.researchLink")}</Link></p>
+          </div>
         </div>
       </section>
 
@@ -56,22 +56,10 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <CaTruongLazy />
           </TinNhanKhach>
-        </div>
-      </section>
-
-      <section className="aud" aria-labelledby="sim-h">
-        <div className="wrap aud-grid is-demo">
-          <div>
-            <h2 id="sim-h">{t("sim.title")}</h2>
-            <p>{t("sim.body")}</p>
-            <p className="row-actions">
-              <Link href="/how-it-works">{t("sim.how")}</Link>
-              <Link href="/demo">{t("sim.more")}</Link>
-            </p>
-          </div>
-          <TinNhanKhach ns={NS_TRANG.moPhong}>
-            <SoSanhLazy />
-          </TinNhanKhach>
+          <p className="row-actions">
+            <Link href="/how-it-works">{t("truong.how")}</Link>
+            <Link href="/demo">{t("truong.more")}</Link>
+          </p>
         </div>
       </section>
 

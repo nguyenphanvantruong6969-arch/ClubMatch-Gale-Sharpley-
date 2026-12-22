@@ -86,11 +86,12 @@
 .mp-truong circle[data-co] { fill: var(--ok); }
 .mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
 .mp-truong .mp-loi { min-block-size: 6.2em; }
-.mp-truong .mp-tra-loi { min-block-size: 28.5rem; }
+.mp-truong .mp-tra-loi { min-block-size: 26.5rem; }
 .mp-truong text { fill: var(--text-2); font-size: 16px; }
 .mp-truong text[data-chon] { fill: var(--action); font-weight: 600; }
 .mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
-.mp-doi-chieu { align-self: start; }
+.mp-hai-cach { display: grid; gap: var(--s-sm); align-content: start; }
+.mp-truong .mp-chua { min-block-size: 6.7em; }
 .mp-doi-chieu[data-cho] td { color: var(--text-3); }
 .mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
 .mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
@@ -99,7 +100,7 @@
 .mp-doi-chieu td.num { font-size: var(--fs-figure); font-weight: 700; }
 .mp-hang { display: flex; flex-wrap: wrap; align-content: start; gap: var(--s-sm); }
 .mp-hang .btn { min-inline-size: 11rem; }
-.mp-cho { min-block-size: 90rem; }
+.mp-cho { min-block-size: 101rem; }
 
 @media (max-width: 22.49rem) {
   .mp-gio ol { min-block-size: 5.5rem; }
@@ -117,10 +118,12 @@
   .mp-gio { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .mp-truong text { font-size: 12.5px; }
   .mp-truong .mp-loi { min-block-size: 3.2em; }
+  .mp-truong .mp-chua { min-block-size: 3.2em; max-inline-size: none; }
   .mp-truong .mp-tra-loi { min-block-size: 24rem; }
 }
 @media (min-width: 56rem) {
   .mp-tc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .mp-truong .mp-loi { min-block-size: 1.6em; max-inline-size: none; }
   .mp-truong { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s-xl); }
   .mp-truong > .mp-loi, .mp-truong > svg, .mp-truong > .mp-hang, .mp-truong > .mp-mau { grid-column: 1 / -1; }
   .mp-cho { min-block-size: 61rem; }

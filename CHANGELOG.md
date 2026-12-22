@@ -6,6 +6,7 @@
 - Trang đầu: hình cả trường chuyển lên ngay sau phần đầu, cột có tên, giải thích tại chỗ các bạn chưa có chỗ, bảng đối chiếu với cách ai nhanh thì được (ghi cả chỗ cách kia hơn). `HocSinhDemo`: chọn điểm Robot, nộp sau cùng, so ngay với ai nhanh thì được.
 - `BangDongYCookie.tsx`: bản tóm tắt còn một dải thấp; từ chối và chấp nhận vẫn cùng kiểu, cùng cỡ; bản đầy đủ ở «Chọn từng loại».
 - Vòng 2: bảng đối chiếu nằm ngay dưới các chấm, có khung sẵn trước khi chạy; tên cột có cả trên điện thoại; hình cả trường bỏ khung xám; khi hai cách ra như nhau thì nói thẳng; phần đầu trang ghi đây là dự án nghiên cứu của học sinh.
+- Vòng 3: câu kết của hình cả trường nêu luôn số bạn đổi câu lạc bộ; giải thích câu lạc bộ tự do; nói số bốc thăm nhỏ được xét trước; bỏ từ «hạt giống», «mã cam kết» ở trang đầu; bước 3 ngắn lại. `SoSanhDemo` chuyển sang «Cách hoạt động» vì trang đầu đã có bảng đối chiếu; trên điện thoại demo đầu đứng trước các liên kết phụ.
 - Lý do trong hình cả trường không đổi giữa chừng; thẻ kết quả mẫu khớp với lời về số bốc thăm.
 - Tests: `web/tests/px5_mo_phong.test.ts` thêm PX13 (bảng đối chiếu, vai nộp sau cùng, bằng điểm thì xét bốc thăm).
 

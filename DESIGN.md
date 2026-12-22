@@ -267,10 +267,10 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for school benefits and mechanism parts.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
-  Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Ai nhanh thì được, so với ClubMatch* (change
-  the submission order: the left board changes, the right one never does), *Bàn của thầy cô* (tap a name, read the reason).
+  Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Bàn của thầy cô* (tap a name, read the reason).
   Right after the hero: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
-  also shows where that way does better). How it works: *Bạn là câu lạc bộ* (who gives up a held seat). Nothing plays by
+  also shows where that way does better). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
+  được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
   itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, and not under
   reduced motion. Lottery numbers carry the gold dot, scores do not.
 - **Author placeholder:** a dashed Ink Quiet box with Paper Shade fill marks a section the project author writes (research question, results, commentary); it never holds drafted conclusions.

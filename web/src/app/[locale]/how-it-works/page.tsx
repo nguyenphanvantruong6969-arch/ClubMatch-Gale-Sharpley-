@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import TinNhanKhach from "@/components/TinNhanKhach";
-import { ClbLazy } from "@/components/trang/MoPhongLazy";
+import { ClbLazy, SoSanhLazy } from "@/components/trang/MoPhongLazy";
 import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
@@ -64,6 +64,13 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
           </li>
         ))}
       </ol>
+      <section className="section" aria-labelledby="gio-h">
+        <h2 id="gio-h">{t("gioTitle")}</h2>
+        <p>{t("gioBody")}</p>
+        <TinNhanKhach ns={NS_TRANG.moPhong}>
+          <SoSanhLazy />
+        </TinNhanKhach>
+      </section>
       <section className="section example">
         <div>
           <h2>{t("exampleTitle")}</h2>

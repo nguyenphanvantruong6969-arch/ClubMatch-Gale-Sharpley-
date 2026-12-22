@@ -71,10 +71,11 @@ export default function CaTruongDemo() {
   return (
     <div className="mp mp-truong" role="group" aria-label={t("truong.nhan")}>
       <p className="mp-loi" aria-live={dangChay ? "off" : "polite"}>
-        {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t("truong.xong", { n: cuoi, chua }) : t("truong.vong", { n: vong })}
+        {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t("truong.xong", { doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi }) : t("truong.vong", { n: vong })}
       </p>
+      <p className="mp-phu mp-chua">{t(xong ? "truong.chuaCho" : "truong.cho", { chua })}</p>
       <div className="mp-hang">
-        <button type="button" className="btn btn-secondary" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
+        <button type="button" className="btn btn-line" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
           {t(dangChay ? "truong.dung" : xong ? "truong.lai" : "truong.nut")}
         </button>
       </div>
@@ -84,6 +85,7 @@ export default function CaTruongDemo() {
         {truong.students.map((x, i) => { const [a, b] = xy(i); return <circle key={x.id} r="3.4" data-co={khung[vong][x.id] ? "" : undefined} style={{ transform: `translate(${a}px, ${b}px)` } as CSSProperties} />; })}
         <circle className="mp-vong" r="7" style={{ transform: `translate(${cx}px, ${cy}px)` } as CSSProperties} />
       </svg>
+      <div className="mp-hai-cach">
       <table className="mp-doi-chieu" data-cho={!xong || undefined}>
         <caption>{t("truong.bang")}</caption>
         <thead><tr><td /><th scope="col">{t("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
@@ -93,9 +95,10 @@ export default function CaTruongDemo() {
           ))}
         </tbody>
       </table>
+      <p className="mp-phu">{t("truong.doiLai")}</p>
+      </div>
       <div className="mp-tra-loi" aria-live="polite">
         <h3>{dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
-        <p className="mp-phu">{t("truong.cho")}</p>
         <ol className="mp-lo-trinh">
             {s.prefs.map((p) => {
               const r = loai.find((x) => x.club === p.club);
@@ -109,7 +112,7 @@ export default function CaTruongDemo() {
           </ol>
         <button type="button" className="btn btn-secondary mp-nut" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
       </div>
-      <p className="mp-mau"><strong>{t("truong.moPhong")}</strong> {t("truong.mau")}</p>
+      <p className="mp-mau"><strong>{t("truong.moPhong")}</strong></p>
     </div>
   );
 }
