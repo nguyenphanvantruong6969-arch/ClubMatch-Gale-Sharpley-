@@ -121,7 +121,7 @@ Two registers share the tokens:
 - **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
   neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
   (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
-  one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero, benefit boxes, ways in, school sign-up,
+  one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
   then the three **Small Demos** (PX12); all data labelled illustrative.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a

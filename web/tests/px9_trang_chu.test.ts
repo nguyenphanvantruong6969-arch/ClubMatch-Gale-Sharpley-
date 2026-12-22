@@ -56,6 +56,9 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
     expect(vt).toEqual([...vt].sort((a, b) => a - b));
     expect(trang.slice(vt[6])).not.toContain("<section");
   });
+  it("phần mở đầu là mục riêng: cao trọn màn hình đầu, có đường kẻ ngăn với ô lợi ích", () => {
+    expect(css).toMatch(/\.hero \{[^}]*min-block-size: calc\(100svh - var\(--header-h\)[^}]*border-block-end: 1px solid/);
+  });
   it("ô xếp cả trường đứng đầu và rộng nhất; con số lấy từ mô phỏng, có ghi là dữ liệu mô phỏng", () => {
     const o = doc("src/components/trang/LoiIch.tsx");
     expect(o.indexOf("o-chinh")).toBeLessThan(o.indexOf("o-ly-do"));
