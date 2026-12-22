@@ -229,10 +229,10 @@
   .stub-note { color: var(--text-2); font-size: var(--fs-label); }
 
   /* ---------- Hero (PX9): lợi ích bên trái, màn hình sản phẩm bên phải ---------- */
-  .hero { padding-block: var(--s-xl); }
-  .hero-grid { display: grid; gap: var(--s-lg) var(--s-2xl); grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: clamp(3.5rem, 1.5rem + 7vw, 7rem); }
+  .hero-grid { display: grid; gap: var(--s-xl) var(--s-2xl); grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: var(--fs-hero); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; max-width: 20ch; }
-  .hero-copy { display: grid; gap: var(--s-md); align-content: start; }
+  .hero-copy { display: grid; gap: var(--s-lg); align-content: start; }
   .hero-copy .lede { font-size: var(--fs-figure); color: var(--text-2); max-width: 46ch; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); }
   .hero-ways { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-lg); color: var(--text-2); font-size: var(--fs-label); }
@@ -241,7 +241,7 @@
 
   /* ---------- PX14: ô lợi ích. Diện tích ô theo mức quan trọng của tính năng ---------- */
   .hero .lede { text-wrap: balance; }
-  .loi-ich { padding-block: var(--s-lg) 0; }
+  .loi-ich { padding-block: 0; }
   .loi-ich h2 { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 700; margin-block: 0 var(--s-lg); }
   .o-luoi { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-md); grid-template-columns: minmax(0, 1fr); }
   .o { display: grid; gap: var(--s-xs); align-content: start; padding: var(--s-lg); border: 1px solid var(--border); border-radius: var(--r-md); }

@@ -6,7 +6,7 @@
 - `web/src/components/trang/LoiIch.tsx` (mới): bảy ô lợi ích; ô lớn nhất là xếp cả trường trong một lần, kèm hình tĩnh 20 câu lạc bộ dựng từ `ca_truong.ts` (dữ liệu mô phỏng, có ghi rõ); ô nhì là lý do cho từng học sinh.
 - `web/src/app/[locale]/page.tsx`: mở đầu, lợi ích, lối vào, đăng ký trường, rồi ba demo ở cuối. Mục năm câu hỏi của trường gộp vào các ô. `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `DESIGN.md`.
 - Rút chữ theo Truong («hơi nhiều chữ, bạn rút gọn lại được không»): mỗi ô một câu ngắn, ba lối vào ở đầu trang chỉ còn liên kết, `ResultBlock` có `gon` (mặc định như cũ).
-- Chỉnh khoảng cách theo ảnh Truong gửi: hình chấm thẳng lề với tiêu đề, ba ô bên phải cao bằng ô lớn, phần đầu trang tách khỏi mục lợi ích.
+- Chỉnh khoảng cách theo ảnh Truong gửi: hình chấm thẳng lề với tiêu đề, ba ô bên phải cao bằng ô lớn, phần đầu trang tách khỏi mục lợi ích. Sau đó nới rộng phần đầu trang theo ý Truong.
 - Tests: `web/tests/px9_trang_chu.test.ts` thêm PX14 (thứ tự trang, ô lớn nhất, nhãn dữ liệu mô phỏng).
 
 ## 2026-12-22 — PX13 (web): sửa theo người dùng thử đóng vai (vòng 1)
