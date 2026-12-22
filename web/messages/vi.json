@@ -131,7 +131,9 @@
       "haveCode": "Bạn có phiếu mã của thầy cô?",
       "useCode": "Vào bằng mã cá nhân",
       "newSchool": "Trường chưa dùng ClubMatch?",
-      "register": "Đăng ký trường mới"
+      "register": "Đăng ký trường mới",
+      "research": "Dự án nghiên cứu khoa học của học sinh.",
+      "researchLink": "Xem phần nghiên cứu"
     },
     "truong": {
       "title": "Cả trường, xếp trong một lần",
@@ -202,11 +204,6 @@
       "title": "Xếp câu lạc bộ học kỳ tới bằng ClubMatch",
       "body": "Đăng nhập rồi gửi tên trường, tỉnh thành, chức vụ và số học sinh. Khi được duyệt, thầy cô ký thoả thuận dữ liệu rồi mở học kỳ đầu tiên.",
       "button": "Đăng ký trường mới"
-    },
-    "ai": {
-      "title": "Ai làm ClubMatch?",
-      "body": "Đây là dự án nghiên cứu khoa học của học sinh. Bên trong là thuật toán Gale–Shapley, thuộc lý thuyết ghép cặp ổn định được trao giải Nobel Kinh tế.",
-      "link": "Xem phần nghiên cứu"
     }
   },
   "sample": {
@@ -2984,7 +2981,8 @@
       "trong": "Hãy chọn ít nhất một câu lạc bộ.",
       "diem": "Điểm bài thi Robot của bạn",
       "nhanhVao": "Nếu ai nhanh thì được, bạn nộp sau cùng nên chỉ còn chỗ ở {club}.",
-      "nhanhHet": "Nếu ai nhanh thì được, bạn nộp sau cùng nên những chỗ bạn chọn đã hết."
+      "nhanhHet": "Nếu ai nhanh thì được, bạn nộp sau cùng nên những chỗ bạn chọn đã hết.",
+      "nhanhGiong": "Lần này ai nhanh thì được cũng ra {club}, vì ở đó vẫn còn chỗ khi bạn nộp."
     },
     "ss": {
       "nhan": "So sánh hai cách xếp chỗ",
@@ -3019,7 +3017,7 @@
       "nhan": "Mô phỏng xếp chỗ cho cả trường",
       "dau": "{n} bạn, {c} câu lạc bộ. Mỗi chấm là một bạn.",
       "vong": "Vòng {n}. Ai chưa có chỗ thì xin câu lạc bộ kế tiếp.",
-      "xong": "Xong sau {n} vòng. {chua} chấm còn ở trên là những bạn có đủ năm câu lạc bộ đã chọn đều hết chỗ; phần mềm sẽ xếp các bạn này vào câu lạc bộ tự do.",
+      "xong": "Xong sau {n} vòng. {chua} chấm còn ở trên đã chọn năm câu lạc bộ đều hết chỗ, nên sẽ được xếp vào câu lạc bộ tự do.",
       "nut": "Xếp cả trường",
       "dung": "Dừng",
       "lai": "Xếp lại từ đầu",
@@ -3055,11 +3053,11 @@
         "Đọc sách"
       ],
       "banO": "Bạn số {n}, {club}",
-      "bang": "Cùng trường này, hai cách xếp",
+      "bang": "Số bạn, cùng trường này, theo hai cách xếp",
       "dong": {
-        "oan": "Số bạn mất chỗ cho người điểm thấp hơn",
-        "doi": "Số bạn đổi câu lạc bộ khi giờ nộp thay đổi",
-        "dau": "Số bạn vào nguyện vọng đầu tiên"
+        "oan": "Mất chỗ cho người điểm thấp hơn",
+        "doi": "Đổi câu lạc bộ khi giờ nộp thay đổi",
+        "dau": "Vào nguyện vọng đầu tiên"
       }
     }
   },

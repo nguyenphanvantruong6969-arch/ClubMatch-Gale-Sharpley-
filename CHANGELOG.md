@@ -3,8 +3,9 @@
 ## 2026-12-22 — PX13 (web): sửa theo người dùng thử đóng vai (vòng 1)
 
 - Truong nhờ một phiên khác đóng vai người dùng; đây là AI đóng vai, không phải khảo sát.
-- Trang đầu: hình cả trường chuyển lên ngay sau phần đầu, cột có tên, giải thích tại chỗ các bạn chưa có chỗ, bảng đối chiếu với cách ai nhanh thì được (ghi cả chỗ cách kia hơn). `HocSinhDemo`: chọn điểm Robot, nộp sau cùng, so ngay với ai nhanh thì được. Thêm mục «Ai làm ClubMatch?».
+- Trang đầu: hình cả trường chuyển lên ngay sau phần đầu, cột có tên, giải thích tại chỗ các bạn chưa có chỗ, bảng đối chiếu với cách ai nhanh thì được (ghi cả chỗ cách kia hơn). `HocSinhDemo`: chọn điểm Robot, nộp sau cùng, so ngay với ai nhanh thì được.
 - `BangDongYCookie.tsx`: bản tóm tắt còn một dải thấp; từ chối và chấp nhận vẫn cùng kiểu, cùng cỡ; bản đầy đủ ở «Chọn từng loại».
+- Vòng 2: bảng đối chiếu nằm ngay dưới các chấm, có khung sẵn trước khi chạy; tên cột có cả trên điện thoại; hình cả trường bỏ khung xám; khi hai cách ra như nhau thì nói thẳng; phần đầu trang ghi đây là dự án nghiên cứu của học sinh.
 - Lý do trong hình cả trường không đổi giữa chừng; thẻ kết quả mẫu khớp với lời về số bốc thăm.
 - Tests: `web/tests/px5_mo_phong.test.ts` thêm PX13 (bảng đối chiếu, vai nộp sau cùng, bằng điểm thì xét bốc thăm).
 

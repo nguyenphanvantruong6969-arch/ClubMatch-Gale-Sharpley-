@@ -131,7 +131,9 @@
       "haveCode": "Got a code sheet from your teacher?",
       "useCode": "Sign in with a personal code",
       "newSchool": "School not on ClubMatch yet?",
-      "register": "Register a new school"
+      "register": "Register a new school",
+      "research": "A student research project.",
+      "researchLink": "See the research"
     },
     "truong": {
       "title": "A whole school, placed in one go",
@@ -202,11 +204,6 @@
       "title": "Use ClubMatch for next term's clubs",
       "body": "Sign in, then send your school's name, province, your role and the number of students. Once approved, you sign the data agreement and open your first term.",
       "button": "Register a new school"
-    },
-    "ai": {
-      "title": "Who makes ClubMatch?",
-      "body": "This is a student research project. Inside is the Gale–Shapley algorithm, part of the stable matching theory honoured with the Nobel prize in economics.",
-      "link": "See the research"
     }
   },
   "sample": {
@@ -2984,7 +2981,8 @@
       "trong": "Pick at least one club.",
       "diem": "Your Robotics test score",
       "nhanhVao": "First come, first served would leave you, the last to submit, only {club}.",
-      "nhanhHet": "First come, first served would leave you, the last to submit, with none of your picks."
+      "nhanhHet": "First come, first served would leave you, the last to submit, with none of your picks.",
+      "nhanhGiong": "This time first come, first served also gives {club}, because it still had a seat when you submitted."
     },
     "ss": {
       "nhan": "Compare two ways to fill clubs",
@@ -3019,7 +3017,7 @@
       "nhan": "Simulation of a whole school",
       "dau": "{n} students, {c} clubs. Each dot is one student.",
       "vong": "Round {n}. Students without a seat ask their next club.",
-      "xong": "Done after {n} rounds. The {chua} dots still on top picked five clubs that all filled up; the software places them in a free club.",
+      "xong": "Done after {n} rounds. The {chua} dots still on top picked five clubs that all filled up, so they go to a free club.",
       "nut": "Place the whole school",
       "dung": "Stop",
       "lai": "Start over",
@@ -3055,11 +3053,11 @@
         "Reading"
       ],
       "banO": "Student {n}, {club}",
-      "bang": "Same school, two ways to fill clubs",
+      "bang": "Students in this school, under two methods",
       "dong": {
-        "oan": "Students who lost out to someone with a lower score",
-        "doi": "Students who change club when the timing changes",
-        "dau": "Students who got their first choice"
+        "oan": "Lost out to a lower score",
+        "doi": "Change club when timing changes",
+        "dau": "Got their first choice"
       }
     }
   },

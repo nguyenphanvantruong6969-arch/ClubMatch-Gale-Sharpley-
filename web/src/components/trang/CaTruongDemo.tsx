@@ -39,8 +39,8 @@ export default function CaTruongDemo() {
   const cao = Math.ceil(SO_HS / ngang) * 10;
   const day = Math.ceil(SO_CHO / moiHang) * 10;
   const H = cao + 24 + day;
-  // Màn rộng có tên câu lạc bộ dưới mỗi cột; màn hẹp không đủ chỗ nên tên hiện khi chạm vào một chấm.
-  const nhan = rong ? 78 : 0;
+  // Tên câu lạc bộ dưới mỗi cột: màn rộng viết nghiêng, màn hẹp viết dọc.
+  const nhan = rong ? 78 : 112;
   const xy = (i: number): [number, number] => {
     const v = khung[vong][truong.students[i].id];
     if (!v) return [(i % ngang) * (W / ngang) + W / ngang / 2, Math.floor(i / ngang) * 10 + 5];
@@ -73,18 +73,26 @@ export default function CaTruongDemo() {
       <p className="mp-loi" aria-live={dangChay ? "off" : "polite"}>
         {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t("truong.xong", { n: cuoi, chua }) : t("truong.vong", { n: vong })}
       </p>
-      <svg viewBox={`0 0 ${W} ${H + nhan}`} style={{ aspectRatio: `${W} / ${H + nhan}` }} onClick={cham} aria-hidden="true">
-        {truong.clubs.map((c, i) => <rect key={c.id} x={i * moiHang * 10 + khe(i)} y={H - day} width={moiHang * 10} height={day} data-chon={dangGiu === c.id || undefined} />)}
-        {rong && truong.clubs.map((c, i) => <text key={c.id} transform={`translate(${i * moiHang * 10 + khe(i) + 26} ${H + 14}) rotate(-40)`} textAnchor="end" data-chon={dangGiu === c.id || undefined}>{tenClb(c.id)}</text>)}
-        {truong.students.map((x, i) => { const [a, b] = xy(i); return <circle key={x.id} r="3.4" data-co={khung[vong][x.id] ? "" : undefined} style={{ transform: `translate(${a}px, ${b}px)` } as CSSProperties} />; })}
-        <circle className="mp-vong" r="7" style={{ transform: `translate(${cx}px, ${cy}px)` } as CSSProperties} />
-      </svg>
       <div className="mp-hang">
         <button type="button" className="btn btn-secondary" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
           {t(dangChay ? "truong.dung" : xong ? "truong.lai" : "truong.nut")}
         </button>
-        <button type="button" className="btn btn-secondary" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
       </div>
+      <svg viewBox={`0 0 ${W} ${H + nhan}`} style={{ aspectRatio: `${W} / ${H + nhan}` }} onClick={cham} aria-hidden="true">
+        {truong.clubs.map((c, i) => <rect key={c.id} x={i * moiHang * 10 + khe(i)} y={H - day} width={moiHang * 10} height={day} data-chon={dangGiu === c.id || undefined} />)}
+        {truong.clubs.map((c, i) => <text key={c.id} transform={`translate(${i * moiHang * 10 + khe(i) + (rong ? 26 : 15.5)} ${H + (rong ? 14 : 8)}) rotate(${rong ? -40 : -90})`} textAnchor="end" data-chon={dangGiu === c.id || undefined}>{tenClb(c.id)}</text>)}
+        {truong.students.map((x, i) => { const [a, b] = xy(i); return <circle key={x.id} r="3.4" data-co={khung[vong][x.id] ? "" : undefined} style={{ transform: `translate(${a}px, ${b}px)` } as CSSProperties} />; })}
+        <circle className="mp-vong" r="7" style={{ transform: `translate(${cx}px, ${cy}px)` } as CSSProperties} />
+      </svg>
+      <table className="mp-doi-chieu" data-cho={!xong || undefined}>
+        <caption>{t("truong.bang")}</caption>
+        <thead><tr><td /><th scope="col">{t("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
+        <tbody>
+          {(["doi", "oan", "dau"] as const).map((k) => (
+            <tr key={k}><th scope="row">{t(`truong.dong.${k}`)}</th><td className="num">{xong ? soSanh.nhanh[k] : "?"}</td><td className="num">{xong ? soSanh.clubmatch[k] : "?"}</td></tr>
+          ))}
+        </tbody>
+      </table>
       <div className="mp-tra-loi" aria-live="polite">
         <h3>{dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
         <p className="mp-phu">{t("truong.cho")}</p>
@@ -99,16 +107,8 @@ export default function CaTruongDemo() {
               );
             })}
           </ol>
+        <button type="button" className="btn btn-secondary mp-nut" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
       </div>
-      <table className="mp-doi-chieu" data-an={!xong || undefined}>
-        <caption>{t("truong.bang")}</caption>
-        <thead><tr><td /><th scope="col">{t("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
-        <tbody>
-          {(["oan", "doi", "dau"] as const).map((k) => (
-            <tr key={k}><th scope="row">{t(`truong.dong.${k}`)}</th><td className="num">{soSanh.nhanh[k]}</td><td className="num">{soSanh.clubmatch[k]}</td></tr>
-          ))}
-        </tbody>
-      </table>
       <p className="mp-mau"><strong>{t("truong.moPhong")}</strong> {t("truong.mau")}</p>
     </div>
   );

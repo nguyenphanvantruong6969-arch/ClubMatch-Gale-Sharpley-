@@ -77,18 +77,21 @@
 .mp-loi { font-weight: 600; min-block-size: 7.8em; }
 
 /* Cả trường trong một lần */
+/* Hình cả trường đứng thẳng trên nền trang, không nằm trong khung như các demo khác. */
+.mp.mp-truong { padding: 0; background: none; }
 .mp-truong svg { overflow: visible; inline-size: 100%; block-size: auto; display: block; cursor: pointer; }
-.mp-truong rect { fill: var(--surface-raised); }
+.mp-truong rect { fill: var(--surface-2); }
 .mp-truong rect[data-chon] { stroke: var(--action); stroke-width: 2; }
 .mp-truong circle { fill: var(--text-3); }
 .mp-truong circle[data-co] { fill: var(--ok); }
 .mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
-.mp-truong .mp-loi { min-block-size: 9.4em; }
-.mp-truong .mp-tra-loi { min-block-size: 27rem; }
-.mp-truong text { fill: var(--text-2); font-size: 12.5px; }
+.mp-truong .mp-loi { min-block-size: 6.2em; }
+.mp-truong .mp-tra-loi { min-block-size: 28.5rem; }
+.mp-truong text { fill: var(--text-2); font-size: 16px; }
 .mp-truong text[data-chon] { fill: var(--action); font-weight: 600; }
 .mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
-.mp-doi-chieu[data-an] { visibility: hidden; }
+.mp-doi-chieu { align-self: start; }
+.mp-doi-chieu[data-cho] td { color: var(--text-3); }
 .mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
 .mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
 .mp-doi-chieu thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
@@ -96,7 +99,7 @@
 .mp-doi-chieu td.num { font-size: var(--fs-figure); font-weight: 700; }
 .mp-hang { display: flex; flex-wrap: wrap; align-content: start; gap: var(--s-sm); }
 .mp-hang .btn { min-inline-size: 11rem; }
-.mp-cho { min-block-size: 80rem; }
+.mp-cho { min-block-size: 90rem; }
 
 @media (max-width: 22.49rem) {
   .mp-gio ol { min-block-size: 5.5rem; }
@@ -112,15 +115,15 @@
   .mp-ss { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .mp-gio, .mp-ss .mp-mau { grid-column: 1 / -1; }
   .mp-gio { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .mp-truong text { font-size: 12.5px; }
   .mp-truong .mp-loi { min-block-size: 3.2em; }
   .mp-truong .mp-tra-loi { min-block-size: 24rem; }
 }
 @media (min-width: 56rem) {
   .mp-tc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-  .mp-truong { grid-template-columns: auto minmax(0, 1fr); }
-  .mp-truong > .mp-loi, .mp-truong > svg, .mp-truong > .mp-doi-chieu, .mp-truong > .mp-mau { grid-column: 1 / -1; }
-  .mp-truong .mp-hang { flex-direction: column; }
-  .mp-cho { min-block-size: 66rem; }
+  .mp-truong { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s-xl); }
+  .mp-truong > .mp-loi, .mp-truong > svg, .mp-truong > .mp-hang, .mp-truong > .mp-mau { grid-column: 1 / -1; }
+  .mp-cho { min-block-size: 61rem; }
   .mp-tc .mp-mau { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) {

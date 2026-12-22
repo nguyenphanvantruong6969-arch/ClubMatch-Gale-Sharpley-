@@ -177,9 +177,9 @@
   .cookie-gon { padding-block: var(--s-sm); }
   .cookie-gon .cookie-in h2 { display: none; }
   .cookie-gon .cookie-in p { max-width: none; font-size: 0.875rem; line-height: 1.4; }
-  .cookie-gon .cookie-nut { flex-wrap: nowrap; }
-  .cookie-gon .cookie-nut .btn { flex: 1 1 0; min-inline-size: 0; }
-  @media (min-width: 48rem) { .cookie-gon .cookie-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-lg); } .cookie-gon .cookie-nut .btn { flex: none; padding-inline: var(--s-md); } }
+  .cookie-gon .cookie-nut { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cookie-gon .cookie-nut .btn { min-inline-size: 0; padding-inline: 0.375rem; font-size: 0.8125rem; }
+  @media (min-width: 48rem) { .cookie-gon .cookie-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-lg); } .cookie-gon .cookie-nut .btn { font-size: var(--fs-label); padding-inline: var(--s-md); } }
   @media (min-width: 48rem) { .cookie-bar:not(.cookie-gon) { inset-inline: auto var(--s-md); inline-size: 28rem; inset-block-end: var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); } }
 
   /* ---------- Page scaffolding ---------- */

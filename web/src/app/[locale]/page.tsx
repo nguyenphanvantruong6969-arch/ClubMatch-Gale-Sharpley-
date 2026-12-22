@@ -40,6 +40,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             <div className="hero-ways">
               <p>{t("hero.haveCode")} <Link href="/vao">{t("hero.useCode")}</Link></p>
               <p>{t("hero.newSchool")} <Link href="/register-school">{t("hero.register")}</Link></p>
+              <p>{t("hero.research")} <Link href="/research">{t("hero.researchLink")}</Link></p>
             </div>
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
@@ -112,16 +113,6 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="aud" aria-labelledby="ai-h">
-        <div className="wrap cta-grid">
-          <div>
-            <h2 id="ai-h">{t("ai.title")}</h2>
-            <p>{t("ai.body")}</p>
-          </div>
-          <Link href="/research">{t("ai.link")}</Link>
         </div>
       </section>
 
