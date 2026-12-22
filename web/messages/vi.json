@@ -125,8 +125,8 @@
   },
   "home": {
     "hero": {
-      "title": "Ai vào câu lạc bộ nào, và vì sao.",
-      "lede": "ClubMatch nhận nguyện vọng của cả trường, xếp chỗ trong một lần và ghi lý do cho từng học sinh.",
+      "title": "Đăng ký câu lạc bộ, không cần nhanh tay.",
+      "lede": "Nộp lúc nào trong hạn cũng được xét như nhau. ClubMatch xếp chỗ cho cả trường trong một lần và ghi lý do cho từng học sinh.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
       "haveCode": "Bạn có phiếu mã của thầy cô?",
       "useCode": "Vào bằng mã cá nhân",
@@ -137,7 +137,7 @@
       "how": "Đọc cách hoạt động"
     },
     "phone": {
-      "title": "Học sinh mở điện thoại là thấy lý do",
+      "title": "Được xếp vào đâu, biết rõ vì sao",
       "body": "Lúc đăng ký, học sinh xếp các câu lạc bộ theo thứ tự mình thích. Khi có kết quả, các bạn thấy mình vào đâu, vì sao, và số bốc thăm của mình."
     },
     "preview": {

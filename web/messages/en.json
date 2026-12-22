@@ -125,8 +125,8 @@
   },
   "home": {
     "hero": {
-      "title": "Who gets into which club, and why.",
-      "lede": "ClubMatch takes every student's choices, fills the clubs in one run, and writes down the reason for each student.",
+      "title": "Club sign-up without the rush.",
+      "lede": "Apply any time before the deadline and you are treated the same. ClubMatch places the whole school in one go and records a reason for each student.",
       "ctaDemo": "Try it, no account needed",
       "haveCode": "Got a code sheet from your teacher?",
       "useCode": "Sign in with a personal code",
@@ -137,7 +137,7 @@
       "how": "Read how it works"
     },
     "phone": {
-      "title": "Students open their phone and see why",
+      "title": "See where you got in, and why",
       "body": "When signing up, students put the clubs in the order they like. When results are out, they see where they got in, why, and their lottery number."
     },
     "preview": {

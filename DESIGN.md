@@ -120,7 +120,7 @@ Two registers share the tokens:
   state only.
 - **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
   neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
-  (PX11): the headline says in one short line what the school gets (who gets into which club, and why), **Đăng nhập** is the primary button, the demo the secondary
+  (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
   one, and the **Seat Board** right below shows it; real product screens follow, labelled as sample data.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
