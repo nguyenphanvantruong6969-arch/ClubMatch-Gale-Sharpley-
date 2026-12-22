@@ -8,6 +8,7 @@
 import json
 import os
 import time
+import types
 import urllib.error
 import urllib.request
 
@@ -51,6 +52,24 @@ def test_tai_lai_trang_khong_tat_may_chu(host):
     try:
         time.sleep(5)                                           # quá ngưỡng chờ (2 s) + vài nhịp
         assert _con_song(base, token), "F5 làm máy chủ tắt"
+    finally:
+        song.close()
+
+
+def test_tai_lai_trang_trong_cung_mot_nhip_dong_ho(host, monkeypatch):
+    """Đồng hồ Windows chỉ nhảy ~16 ms một lần: báo đóng, ping và kết nối của trang mới có thể mang CÙNG một giờ."""
+    base, token = host
+    dung = {"gio": time.time()}
+    that = time.time
+    gia = types.SimpleNamespace(**{**vars(time), "time": lambda: dung["gio"] if dung["gio"] else that()})
+    monkeypatch.setattr(browser_host, "time", gia)
+    _post(f"{base}/__closed__?t={token}")
+    _post(f"{base}/__ping__")
+    song = urllib.request.urlopen(f"{base}/__alive__?t={token}", timeout=5)
+    try:
+        dung["gio"] = None                                      # đồng hồ chạy tiếp
+        time.sleep(4)
+        assert _con_song(base, token), "F5 trong cùng một nhịp đồng hồ làm máy chủ tắt"
     finally:
         song.close()
 

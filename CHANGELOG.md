@@ -8,7 +8,7 @@
 - Trang `goi-y-chi-tieu` của quản trị (sau công bố), chỉ đọc, không có nút áp dụng. Truong: «copy từ phần mềm kiosk offline và tinh chỉnh lại»: dựng lại theo màn CT1 của kiosk, đủ năm khung (khuyến nghị và bốn ô số, từng bước kèm hình và lý do, tự thử, thiếu / thừa chỗ, bảng đề xuất) trong `web/src/components/phan_bo/`. Khác kiosk cho hợp web: khung trang hiện trước, kết quả gửi sau; tự thử tại chỗ; CSV tải bằng trình duyệt; bảng đổi chỗ gộp theo câu lạc bộ, không có tên học sinh; màu bớt chỗ là cam đất vì vàng dành cho số bốc thăm; có giao diện Đêm và điện thoại.
 - Giai đoạn «Xem nhu cầu»: quản trị và người phụ trách thấy số học sinh chọn đầu tiên / có chọn và tăng được số chỗ (`web/src/lib/hoc_ky/nhu_cau.ts`, `TangCho.tsx`). Quyền và luật chỉ tăng vẫn do RLS và `guard_club`.
 - Migration `web/neon/migrations/20261222100000_ct2_nhu_cau_clb.sql`: chỉ thêm hàm đọc `nhu_cau_clb`. Chưa chạy thì ô tăng chỗ vẫn dùng được, chỉ thiếu số đếm.
-- Kiosk không đổi.
+- Kiosk: màn «Gợi ý chỉ tiêu» không đổi. Sửa một lỗi có sẵn do CI Windows bắt được: tải lại trang (F5) ở chế độ trình duyệt có thể làm máy chủ tự tắt khi báo đóng và ping rơi vào cùng một nhịp đồng hồ; `browser_host.py` nay huỷ báo đóng theo thứ tự sự kiện, không so giờ (`tests/test_a13_12_browser_host.py`).
 - Tests: `tests/test_ct2_goi_y_web.py`, `tests/test_ct2_nhu_cau.py`, `web/tests/ct2_goi_y_chi_tieu.test.ts`, `web/tests/ct2_trang.test.ts`.
 
 ## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối
