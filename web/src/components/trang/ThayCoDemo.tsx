@@ -28,8 +28,10 @@ export default function ThayCoDemo() {
         ))}
       </ul>
       <div className="mp-tra-loi" aria-live="polite">
-        <h3>{t("tc.hoi", { ten: sv(chon).name, club: clb(KQ[chon]!) })}</h3>
-        <LoTrinh students={SC.students} id={chon} chang={duongDi(SC.clubs, SC.students, chon)} />
+        <div key={chon} className="mp-doi">
+          <h3>{t("tc.hoi", { ten: sv(chon).name, club: clb(KQ[chon]!) })}</h3>
+          <LoTrinh students={SC.students} id={chon} chang={duongDi(SC.clubs, SC.students, chon)} />
+        </div>
       </div>
       <p className="mp-mau"><strong>{t("label")}</strong> {t("labelNote")}</p>
     </div>

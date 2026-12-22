@@ -67,7 +67,7 @@ export default async function LocaleLayout({
     await Promise.all(LOCALES.map(async (l) => [l, (await getMessages({ locale: l })).nav] as const)),
   );
   return (
-    <html lang={locale} className={bvp.variable} data-theme={cheDo} suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang={locale} className={bvp.variable} data-theme={cheDo} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content={MAU_THANH[cheDo]} />
       </head>

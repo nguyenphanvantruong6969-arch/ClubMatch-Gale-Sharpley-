@@ -79,10 +79,12 @@ export default function HocSinhDemo() {
         <ul className="mp-ghe">
           {vao && students.filter((s) => ketQua[s.id] === vao).map((s) => <li key={s.id} data-ban={s.id === VAI || undefined}>{s.name}</li>)}
         </ul>
+        <LoTrinh students={students} id={VAI} chang={chang} khong={nop ? SC.clubs.map((c) => c.id).filter((id) => !chon.includes(id)) : []} />
         <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t("hs.nhanhGiong", { club: clb(nhanh) }) : nhanh ? t("hs.nhanhVao", { club: clb(nhanh) }) : t("hs.nhanhHet")}</p>
-        <LoTrinh students={students} id={VAI} chang={chang} />
-        <a href="#truong-h" className="btn btn-line">{t("hs.xemTruong")}</a>
-        <button type="button" className="btn btn-secondary mp-nut" onClick={() => doi(false)}>{t("hs.lai")}</button>
+        <div className="mp-hai-nut">
+          <a href="#truong-h" className="btn btn-line">{t("hs.xemTruong")}</a>
+          <button type="button" className="btn btn-secondary" onClick={() => doi(false)}>{t("hs.lai")}</button>
+        </div>
       </div>
       <p className="mp-mau"><strong>{t("label")}</strong> {t("hs.mau")}</p>
     </div>
