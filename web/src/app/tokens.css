@@ -12,7 +12,7 @@
   --c-paper-raised: oklch(0.998 0 0);   /* #fefefe */
   --c-hairline:     oklch(0.885 0 0);   /* #d9d9d9 */
   --c-ink:          oklch(0.215 0 0);   /* #191919  16.9:1 */
-  --c-ink-soft:     oklch(0.400 0 0);   /* #484848   8.8:1 */
+  --c-ink-soft:     oklch(0.330 0 0);   /* #363636  11.7:1 */
   --c-ink-quiet:    oklch(0.545 0 0);   /* #707070   4.7:1 */
   --c-clay:         oklch(0.640 0.115 42);   /* #c67352  logo; large graphics only */
   --c-clay-deep:    oklch(0.520 0.120 40);   /* #a14d2f   5.4:1 */
@@ -103,7 +103,7 @@
   --c-paper-raised: oklch(0.275 0 0);
   --c-hairline:     oklch(0.380 0 0);
   --c-ink:          oklch(0.945 0 0);
-  --c-ink-soft:     oklch(0.820 0 0);
+  --c-ink-soft:     oklch(0.880 0 0);
   --c-ink-quiet:    oklch(0.720 0 0);
   --c-clay:         oklch(0.700 0.115 42);
   --c-clay-deep:    oklch(0.780 0.105 45);

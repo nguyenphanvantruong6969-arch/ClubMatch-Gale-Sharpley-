@@ -208,8 +208,8 @@
       "more": "Tự đổi điểm và nguyện vọng"
     },
     "phone": {
-      "title": "Thử làm thầy cô",
-      "body": "Bấm tên một học sinh để đọc lý do."
+      "title": "Thử làm giáo viên",
+      "body": "Bấm tên học sinh để đọc lý do."
     }
   },
   "sample": {
@@ -3086,6 +3086,7 @@
       "loai": "không vào được",
       "duoc": "được xếp",
       "thua": "không cần tới",
+      "khong": "bạn không chọn",
       "chua": "chưa xét tới",
       "giu": "đang giữ chỗ tạm"
     },
@@ -3130,7 +3131,7 @@
       "doc": "Thứ tự nộp mới: {ds}. Ai nhanh thì được: {n} bạn đổi câu lạc bộ. ClubMatch: {m} bạn đổi."
     },
     "tc": {
-      "nhan": "Thử tra lý do như thầy cô",
+      "nhan": "Thử đọc lý do như giáo viên",
       "hoi": "Vì sao {ten} vào {club}?"
     },
     "clb": {

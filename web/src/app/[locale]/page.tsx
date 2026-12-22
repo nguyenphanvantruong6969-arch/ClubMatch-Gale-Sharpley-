@@ -48,7 +48,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
       <section className="loi-ich" aria-labelledby="loi-h">
         <div className="wrap">
-          <h2 id="loi-h">{t("loiIch.title")}</h2>
+          <h2 id="loi-h" className="visually-hidden">{t("loiIch.title")}</h2>
           <LoiIch />
         </div>
       </section>

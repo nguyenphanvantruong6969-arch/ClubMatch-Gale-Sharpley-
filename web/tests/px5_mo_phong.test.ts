@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
 import { chayTruong, haiCach, matChoOan, SO_CLB, SO_HS, taoTruong, themBan, viTriTheoVong } from "../src/lib/demo/ca_truong";
+import { BUOC, keHoachVong, type Hinh } from "../src/lib/demo/cat_roi";
 import { duongDi, lyDoCuoi } from "../src/lib/demo/duong_di";
 import { order, runDemo } from "../src/lib/demo/engine";
 import { aiNhanhThiDuoc, THU_TU } from "../src/lib/demo/nhanh_tay";
@@ -167,6 +168,59 @@ describe("PX12 cả trường (mô phỏng)", () => {
     expect(h.nhanh.dau).toBeGreaterThan(h.clubmatch.dau);
     expect(matChoOan(CO_BAN.students, CO_BAN.expected.assignment)).toBe(0);
     for (const m of [vi, en]) expect(new Set(m.px5.truong.clb).size).toBe(SO_CLB);
+  });
+});
+
+describe("PX16 cát rơi", () => {
+  const t = taoTruong();
+  const kq = chayTruong(t);
+  const khung = viTriTheoVong(t.clubs, t.students, kq);
+  const DAY = 234, MIENG = 124;
+  const hinh: Hinh = {
+    nha: (i) => [(i % 80) * 11.4 + 5.7, Math.floor(i / 80) * 10 + 5],
+    cho: (club, o) => [Number(club.slice(1)) * 46 + (o % 4) * 10 + 5, DAY - Math.floor(o / 4) * 10 - 5],
+    mieng: MIENG,
+  };
+  const theo = t.students.find((s) => kq.choiceRank[s.id] === 3)!.id;
+  const vong = Array.from({ length: kq.rounds }, (_, k) => keHoachVong(k + 1, t.students, khung, kq.events, hinh, theo));
+  const cho = (v: number, i: number) => { const o = khung[v][t.students[i].id]; return o ? hinh.cho(o.club, o.o) : hinh.nha(i); };
+
+  it("mỗi hạt đi từ đúng chỗ cũ tới đúng chỗ mới; hạt không có trong kế hoạch thì chỗ không đổi", () => {
+    vong.forEach((k, v) => t.students.forEach((s, i) => {
+      const h = k.hat.get(s.id);
+      if (!h) return expect(cho(v + 1, i)).toEqual(cho(v, i));
+      const [a, b] = [h.diem[0], h.diem.at(-1)!];
+      [a.x, a.y].forEach((g, j) => expect(g).toBeCloseTo(cho(v, i)[j], 6));
+      [b.x, b.y].forEach((g, j) => expect(g).toBeCloseTo(cho(v + 1, i)[j], 6));
+      expect(h.tre).toBeGreaterThanOrEqual(0);
+      expect(h.tre + h.keo).toBeLessThanOrEqual(k.tong + 1e-6);
+      h.diem.forEach((d, j) => { if (j) expect(d.t).toBeGreaterThan(h.diem[j - 1].t); });
+    }));
+  });
+  it("rơi nhanh dần, và ở trong cột thì không cắt sang cột bên cạnh", () => {
+    for (const s of t.students) {
+      const h = vong[0].hat.get(s.id)!;
+      if (!h.vao) continue;
+      const d = h.diem.slice(0, BUOC + 1);
+      for (let j = 2; j < d.length; j++) expect(d[j].y - d[j - 1].y).toBeGreaterThan(d[j - 1].y - d[j - 2].y);
+      for (const p of h.diem) if (p.y > MIENG) expect(p.x).toBeCloseTo(h.diem.at(-1)!.x, 6);
+    }
+  });
+  it("cột đầy rồi hạt bị từ chối mới tới miệng cột, và không chui vào cột", () => {
+    const xong = (id: string) => { const h = vong[0].hat.get(id)!; return h.tre + h.diem[BUOC].t; };
+    for (const e of kq.events) if (e.round === 1 && e.kind === "reject") {
+      const giu = Object.keys(khung[1]).filter((id) => khung[1][id]?.club === e.club);
+      expect(giu).toHaveLength(42);
+      expect(xong(e.student)).toBeGreaterThan(Math.max(...giu.map(xong)));
+      for (const p of vong[0].hat.get(e.student)!.diem) expect(p.y).toBeLessThan(MIENG);
+    }
+  });
+  it("hạt đang theo dõi vào chỗ sau cùng; cả lượt xếp dưới 14 giây", () => {
+    const v = khung.findIndex((k) => k[theo]?.club === kq.assignment[theo]);
+    const h = vong[v - 1].hat;
+    const luc = (id: string) => h.get(id)!.tre + h.get(id)!.diem[BUOC].t;
+    for (const [id, x] of h) if (x.vao && id !== theo) expect(luc(theo)).toBeGreaterThan(luc(id));
+    expect(vong.reduce((s, k) => s + k.tong / k.tocDo, 0)).toBeLessThan(14000);
   });
 });
 

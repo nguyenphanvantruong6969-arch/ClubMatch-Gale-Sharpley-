@@ -306,9 +306,10 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
             if not self._token_trong_url():
                 self._loi_http("http_bi_tu_choi", 403)
                 return
-            self._send_json({"ok": True})
+            # Danh dau TRUOC khi tra loi: tra loi xong thi trang moi co the ping ngay, som hon dau nay.
             if callable(self.on_closed):
                 self.on_closed()
+            self._send_json({"ok": True})
             return
 
         if not self.path.startswith("/__api__/"):
@@ -582,22 +583,18 @@ def serve(api, resource_dir: str, start_page: str = "index.html",
     """
     token = secrets.token_urlsafe(24)
     state = {"last_ping": None, "n_song": 0, "tung_song": False,
-             "het_song_luc": None, "bao_dong": None}
+             "het_song_luc": None, "bao_dong": None, "mo_song_luc": None}
     khoa = threading.Lock()
 
-    # Ping / kết nối sống đến SAU báo đóng (trang tải lại, hoặc còn cửa sổ khác) huỷ báo đóng ngay tại đây, theo THỨ TỰ sự kiện.
-    # Không so giờ: đồng hồ Windows nhảy ~16 ms một lần nên hai sự kiện liền nhau có thể mang cùng một giờ.
     def on_ping():
-        with khoa:
-            state["last_ping"] = time.time()
-            state["bao_dong"] = None
+        state["last_ping"] = time.time()
 
     def on_alive_open():
         with khoa:
             state["n_song"] += 1
             state["tung_song"] = True
             state["het_song_luc"] = None
-            state["bao_dong"] = None
+            state["mo_song_luc"] = time.time()
 
     def on_alive_close():
         with khoa:
@@ -641,8 +638,13 @@ def serve(api, resource_dir: str, start_page: str = "index.html",
           ping. Dài, vì lúc này chỉ còn cách đoán.
         """
         bao = state["bao_dong"]
-        if bao is not None and gio - bao >= _CHO_SAU_BAO_DONG_SECONDS:
-            return True
+        if bao is not None:
+            # ">=": dong ho Windows nhay ~16 ms, trang moi co the trung dung thoi diem bao dong. Neu that
+            # ra la dong that thi ket noi song dut van tat may chu sau _GRACE_SECONDS.
+            if (state["last_ping"] or 0) >= bao or (state["mo_song_luc"] or 0) >= bao:
+                state["bao_dong"] = None      # tải lại / còn cửa sổ khác: huỷ báo đóng
+            elif gio - bao >= _CHO_SAU_BAO_DONG_SECONDS:
+                return True
         last = state["last_ping"]
         if last is None:
             return False            # trang chưa kịp mở

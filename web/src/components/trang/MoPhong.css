@@ -5,7 +5,7 @@
 .mp ul, .mp ol { list-style: none; margin: 0; padding: 0; }
 .mp button:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
 .mp [aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-.mp-phu, .mp-mau { color: var(--text-2); font-size: var(--fs-label); max-width: none; }
+.mp-phu, .mp-mau { font-weight: 500; color: var(--text-2); font-size: var(--fs-label); max-width: none; }
 .mp-ten { font-weight: 600; }
 
 /* Thẻ bấm được: hàng câu lạc bộ, tên học sinh */
@@ -27,17 +27,18 @@
 .mp-lo-trinh li { counter-increment: nv; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: var(--s-2xs) var(--s-xs); align-items: baseline; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
 .mp-lo-trinh li::before { content: counter(nv); font-weight: 600; color: var(--text-2); }
 .mp-clb { font-weight: 600; }
-.mp-kq { font-size: var(--fs-label); color: var(--text-2); }
+.mp-kq { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
 .mp-lo-trinh li:is([data-tt="duoc"], [data-tt="giu"]) .mp-kq { color: var(--ok); font-weight: 600; }
 .mp-lo-trinh li p { grid-column: 2 / -1; font-size: var(--fs-label); line-height: 1.5; }
 
 /* Bạn là học sinh: phiếu và kết quả nằm chung một ô nên không đổi chiều cao */
-.mp-mat { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto auto 1fr auto auto; gap: var(--s-sm); padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 31rem; }
+.mp-mat { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: var(--s-sm); padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 41rem; }
 .mp-mat:first-child { grid-template-rows: auto auto auto auto 1fr auto; }
 .mp-mat[data-an] { visibility: hidden; }
 .mp-mat h2 { font-size: var(--fs-headline); }
 .mp-chon button { min-block-size: 4rem; background: var(--surface-2); }
 .mp-nut { inline-size: 100%; align-self: end; }
+.mp-hai-nut { display: grid; gap: var(--s-xs); }
 
 .mp-diem { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs); margin: 0; padding: 0; border: 0; }
 .mp-diem legend { padding: 0 0 var(--s-xs); font-size: var(--fs-label); }
@@ -50,7 +51,10 @@
 .mp-ghe { display: flex; flex-wrap: wrap; gap: var(--s-xs); min-block-size: 2.25rem; }
 .mp-ghe li { padding: var(--s-2xs) var(--s-sm); border: 1px solid var(--border); border-radius: var(--r-sm); }
 .mp-ghe li[data-ban] { background: var(--ok-wash); border-color: var(--ok); font-weight: 600; }
-.mp-nhanh { font-weight: 600; }
+.mp-nhanh { font-weight: 600; padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); }
+.mp-lo-trinh li[data-tt="khong"] { counter-increment: none; }
+.mp-lo-trinh li[data-tt="khong"]::before { content: ""; }
+.mp-lo-trinh li[data-tt="khong"] .mp-clb { font-weight: 400; color: var(--text-2); }
 
 /* Ai nhanh thì được, so với ClubMatch */
 .mp-gio { display: grid; gap: var(--s-sm); }
@@ -68,9 +72,10 @@
 .mp-bang dd span[data-doi] { background: var(--surface-2); border-color: var(--text); }
 
 /* Bàn của thầy cô */
-.mp-tc .mp-ds { align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mp-tc .mp-ds button { flex-wrap: wrap; }
-.mp-tra-loi { display: grid; gap: var(--s-sm); align-content: start; padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 26rem; }
+.mp-tc .mp-ds { grid-auto-rows: 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mp-tc .mp-ds button { flex-wrap: wrap; block-size: 100%; }
+.mp-doi { display: grid; gap: var(--s-sm); }
+.mp-tra-loi { display: grid; gap: var(--s-sm); align-content: start; padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 23.5rem; }
 
 /* Bạn là câu lạc bộ */
 .mp-hai { display: grid; gap: var(--s-md); }
@@ -90,6 +95,8 @@
 .mp-truong .mp-loi { font-size: var(--fs-title); line-height: 1.4; }
 .mp-truong .mp-loi b { font-size: 1.25em; line-height: 1.1; color: var(--action); }
 .mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
+.mp-truong .mp-vet { fill: none; stroke: var(--action); stroke-width: 1.5; stroke-linecap: round; opacity: 0.4; pointer-events: none; }
+.mp-truong .mp-vet[data-dang] { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .mp-truong .mp-loi { min-block-size: 6em; }
 .mp-truong svg { margin-block-start: var(--s-sm); }
 .mp-truong .mp-tra-loi { min-block-size: 26.5rem; }
@@ -108,6 +115,10 @@
 .mp-hang .btn { min-inline-size: 11rem; }
 .mp-cho { min-block-size: 99rem; }
 
+@media (max-width: 24rem) {
+  .mp-mat { min-block-size: 44rem; }
+  .mp-tra-loi { min-block-size: 24rem; }
+}
 @media (max-width: 22.49rem) {
   .mp-gio ol { min-block-size: 5.5rem; }
   .mp-loi { min-block-size: 9.4em; }
@@ -118,7 +129,7 @@
   .mp-bang .mp-phu { min-block-size: 3.2em; }
   .mp-tra-loi { min-block-size: 21.5rem; }
   .mp-mat { min-block-size: 29rem; }
-  .mp-hai { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mp-hai, .mp-hai-nut { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .mp-loi { min-block-size: 3.2em; }
   .mp-ss { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .mp-gio, .mp-ss .mp-mau { grid-column: 1 / -1; }
@@ -140,6 +151,15 @@
   .mp-cho { min-block-size: 61rem; }
   .mp-tc .mp-mau { grid-column: 1 / -1; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .mp-chon button:hover, .mp-ds button:hover, .mp-diem label:hover span { border-color: var(--text-2); }
+  .mp-chon button[aria-pressed="true"]:hover, .mp-ds button[aria-pressed="true"]:hover, .mp-diem label:hover input:checked + span { border-color: var(--action); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .mp-truong circle, .mp-truong .mp-ban { transition: transform 400ms var(--ease-out); }
+  /* Hạt rơi do CaTruongDemo điều khiển (chỉ khi không giảm chuyển động). Ở đây chỉ còn cột đổi màu viền êm khi chọn bạn khác. */
+  .mp-truong rect { transition: stroke var(--t-base) var(--ease-out); }
+  .mp-chon button, .mp-ds button, .mp-diem span, .mp-so { transition: border-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast), scale var(--t-fast) var(--ease-out); }
+  .mp-chon button:active, .mp-ds button:active { scale: 0.98; }
+  .mp-doi, .mp-mat:not([data-an]) { animation: mp-hien var(--t-base) var(--ease-out); }
+  @keyframes mp-hien { from { opacity: 0.3; } }
 }

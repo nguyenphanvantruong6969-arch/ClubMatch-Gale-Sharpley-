@@ -41,7 +41,7 @@
   .bl-list { list-style: none; margin: 0; padding: 0; display: grid; max-block-size: 50vh; overflow-y: auto; }
   .bl-opt { display: flex; justify-content: space-between; gap: var(--s-sm); align-items: center; min-block-size: var(--tap); padding-inline: var(--s-sm); border-radius: var(--r-sm); cursor: pointer; }
   .bl-opt[aria-selected="true"] { background: var(--selected); }
-  .bl-nhom { color: var(--text-3); font-size: var(--fs-label); }
+  .bl-nhom { color: var(--text-2); font-size: var(--fs-label); }
   .bl-rong, .bl-goiy { font-size: var(--fs-label); padding-inline: var(--s-sm); }
 
   .field-count { text-align: end; }

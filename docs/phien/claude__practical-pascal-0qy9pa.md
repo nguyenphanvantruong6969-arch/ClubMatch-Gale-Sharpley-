@@ -9,7 +9,7 @@ PR 152, subscribed for events. Do not merge unless Truong says so.
 - [x] Python function: suggestions, re-run per step, custom step
 - [x] SQL function `nhu_cau_clb` and the raise-seats form (admin and club staff)
 - [x] Page rebuilt after the kiosk CT1 screen; light, dark and phone checked by screenshot
-- [x] Two older kiosk bugs found by CI fixed (see Decisions)
+- [x] Older kiosk bug found by CI fixed ("Thêm" menu)
 - [ ] CI green on the current head
 - [ ] Truong runs the migration on the main Neon branch
 
@@ -30,7 +30,7 @@ PR 152, subscribed for events. Do not merge unless Truong says so.
 - `nhu_cau_clb` refuses while registration is open: live first-choice counts would help gaming.
 - The page is a port of `js/20_xem_xet_chi_tieu.js`. Seat cuts use clay, not gold (DESIGN.md: gold is the lottery). `--brand` may not be a background (guard test), so bars use `--action`.
 - Moves are grouped by club, without student names. Only the suggestions table has a CSV.
-- `browser_host.py`: a ping or live connection now cancels a pending close by event order. Comparing `time.time()` failed on Windows (16 ms clock).
+- `browser_host.py`: the F5 bug was fixed on main too (A13.12, PR 151); this branch keeps main's version.
 - `js/05_quan_ly.js`: late data no longer closes the open "Thêm" menu; only a user's choice does.
 - `next dev` writes `web/AGENTS.md`; delete it, do not commit it.
 
@@ -45,7 +45,7 @@ PR 152, subscribed for events. Do not merge unless Truong says so.
 - web/src/components/phan_bo/*, web/src/components/hoc_ky/TangCho.tsx: UI
 - web/src/app/[locale]/a/[org]/hoc-ky/[term]/goi-y-chi-tieu/: page and server action
 - web/src/app/{globals,ui}.css, web/messages/{vi,en}.json: styles and copy
-- browser_host.py, js/05_quan_ly.js: the two kiosk fixes
+- js/05_quan_ly.js: the menu fix
 
 ## Session log
 | Date | What was done |
@@ -53,3 +53,4 @@ PR 152, subscribed for events. Do not merge unless Truong says so.
 | 2026-12-22 | CT2 built, tested, PR 152 opened |
 | 2026-12-22 | Page rebuilt after the kiosk screen (Truong: the first version looked poor) |
 | 2026-12-22 | Two older kiosk bugs found by CI fixed: F5 on Windows, "Thêm" menu |
+| 2026-12-22 | CI green on 35c3c97; merged main (conflicts in docs and browser_host.py) |

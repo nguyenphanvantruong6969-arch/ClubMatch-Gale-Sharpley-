@@ -8,7 +8,6 @@
 import json
 import os
 import time
-import types
 import urllib.error
 import urllib.request
 
@@ -56,24 +55,6 @@ def test_tai_lai_trang_khong_tat_may_chu(host):
         song.close()
 
 
-def test_tai_lai_trang_trong_cung_mot_nhip_dong_ho(host, monkeypatch):
-    """Đồng hồ Windows chỉ nhảy ~16 ms một lần: báo đóng, ping và kết nối của trang mới có thể mang CÙNG một giờ."""
-    base, token = host
-    dung = {"gio": time.time()}
-    that = time.time
-    gia = types.SimpleNamespace(**{**vars(time), "time": lambda: dung["gio"] if dung["gio"] else that()})
-    monkeypatch.setattr(browser_host, "time", gia)
-    _post(f"{base}/__closed__?t={token}")
-    _post(f"{base}/__ping__")
-    song = urllib.request.urlopen(f"{base}/__alive__?t={token}", timeout=5)
-    try:
-        dung["gio"] = None                                      # đồng hồ chạy tiếp
-        time.sleep(4)
-        assert _con_song(base, token), "F5 trong cùng một nhịp đồng hồ làm máy chủ tắt"
-    finally:
-        song.close()
-
-
 def test_dong_that_van_tat_may_chu(host):
     base, token = host
     _post(f"{base}/__closed__?t={token}")
@@ -95,6 +76,44 @@ def test_bao_dong_roi_trang_moi_chi_ping_van_giu_may_chu(host):
 
 
 # ------------------------------------------------------------------ 1.2: lỗi HTTP có mã
+
+def _f5(base, token):
+    _post(f"{base}/__closed__?t={token}").read()
+    _post(f"{base}/__ping__").read()
+    song = urllib.request.urlopen(f"{base}/__alive__?t={token}", timeout=5)
+    try:
+        time.sleep(4)
+        return _con_song(base, token)
+    finally:
+        song.close()
+
+
+def test_f5_khi_luong_bao_dong_bi_cham(host, monkeypatch):
+    """Máy bận: luồng xử lý `/__closed__` dừng ngay sau khi trả lời. Trang mới vẫn phải được tính là tới SAU."""
+    goc = browser_host._Handler._send_json
+
+    def gui_roi_nghi(self, *a, **k):
+        goc(self, *a, **k)
+        if self.path.startswith("/__closed__"):
+            time.sleep(0.5)
+
+    monkeypatch.setattr(browser_host._Handler, "_send_json", gui_roi_nghi)
+    assert _f5(*host), "F5 làm máy chủ tắt"
+
+
+def test_f5_khi_dong_ho_chay_tung_nhip(host, monkeypatch):
+    """Đồng hồ Windows nhảy ~16 ms: báo đóng và trang mới có thể cùng một thời điểm. Ở đây cho nhịp 1 giây."""
+    class DongHoTho:
+        sleep = staticmethod(time.sleep)
+
+        @staticmethod
+        def time():
+            return float(int(time.time()))
+
+    time.sleep(1.05 - time.time() % 1)          # bắt đầu ngay đầu một nhịp
+    monkeypatch.setattr(browser_host, "time", DongHoTho)
+    assert _f5(*host), "F5 làm máy chủ tắt"
+
 
 def _loi(base, duong, token="", data=b"{}", dau=None):
     h = {"Content-Type": "application/json", **({"X-Kiosk-Token": token} if token else {}),
