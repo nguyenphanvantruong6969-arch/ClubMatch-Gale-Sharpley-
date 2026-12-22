@@ -125,7 +125,7 @@
   },
   "home": {
     "hero": {
-      "title": "A parent asks why their child missed Robotics. You have the answer.",
+      "title": "Who gets into which club, and why.",
       "lede": "ClubMatch takes every student's choices, fills the clubs in one run, and writes down the reason for each student.",
       "ctaDemo": "Try it, no account needed",
       "haveCode": "Got a code sheet from your teacher?",
@@ -147,7 +147,7 @@
       "c": "Drama"
     },
     "school": {
-      "title": "The questions you will be asked",
+      "title": "When someone asks",
       "points": {
         "p1": {
           "term": "Did anyone change the lottery?",
@@ -172,7 +172,7 @@
       }
     },
     "people": {
-      "title": "Who are you at school?",
+      "title": "Your way in",
       "rows": {
         "teacher": {
           "name": "Club teachers",
@@ -193,7 +193,7 @@
     },
     "cta": {
       "title": "Use ClubMatch for next term's clubs",
-      "body": "Send your school's name and contact details. Once ClubMatch approves it, you open your first term.",
+      "body": "Sign in, then send your school's name, province, your role and the number of students. Once approved, you sign the data agreement and open your first term.",
       "button": "Register a new school"
     }
   },
@@ -2973,11 +2973,12 @@
       "thua": "not needed"
     },
     "vi": {
-      "diem": "The {n} seats went to {ds}. {ten} has {so}.",
-      "so": "The {n} seats went to {ds}. {ten} has {so}; lower numbers go first."
+      "diem": "The {n} seats are held by {ds}. {ten}: {so}.",
+      "so": "The {n} seats are held by {ds}. {ten}: {so}. Lower numbers go first."
     },
     "more": "Change the scores and choices yourself",
-    "goiY": "Tap any student on the board to see their reason."
+    "goiY": "Tap any student on the board to see their reason.",
+    "theo": "{ten}'s choices"
   },
   "px6": {
     "tieuDe": "Why did you get this club?",

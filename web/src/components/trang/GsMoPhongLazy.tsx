@@ -13,7 +13,7 @@ export default function GsMoPhongLazy() {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setThay(true); io.disconnect(); } }, { threshold: 0.4 });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setThay(true); io.disconnect(); } }, { rootMargin: "-30% 0px -30% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);

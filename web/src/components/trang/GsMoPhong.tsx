@@ -13,7 +13,7 @@ import { SCENARIOS } from "@/lib/demo/scenarios";
  */
 const SC = SCENARIOS.find((s) => s.id === "co-ban") ?? SCENARIOS[0];
 const KHUNG_MS = 2400;
-/** Bạn được chọn sẵn: xin Robot trước mà không vào được, đúng câu hỏi ở tiêu đề trang. */
+/** Bạn được chọn sẵn: xin Robot trước mà không vào được, nên có lý do để đọc. */
 const MAC_DINH = (SC.students.find((s) => s.name === "Giang") ?? SC.students[0]).id;
 
 const QUERY = "(prefers-reduced-motion: reduce)";
@@ -91,6 +91,7 @@ export default function GsMoPhong({ thay }: { thay: boolean }) {
 
   return (
     <div className="gs" role="group" aria-label={t("stageLabel")}>
+      <h2 className="visually-hidden">{t("stageLabel")}</h2>
       <div className="gs-dau">
         <p className="gs-vong num">{t("round", { n: k.round })}</p>
         <p className="gs-ke" aria-live={dangChay ? "off" : "polite"} aria-atomic="true">{keChuyen(i)}</p>
@@ -99,12 +100,12 @@ export default function GsMoPhong({ thay }: { thay: boolean }) {
       <div className="gs-san" style={{ "--cot": clubs.length, "--hang": soHang } as CSSProperties}>
         {clubs.map((c, cot) => (
           <div key={c.id} className="gs-clb" style={{ "--c": cot, "--cho": c.capacity } as CSSProperties}>
-            <h2>{clb(c.id)}</h2>
+            <h3>{clb(c.id)}</h3>
             <p>{t(c.selective ? "xetDiem" : "xetSo", { n: c.capacity })}</p>
             <div className="gs-ghe" aria-hidden="true">
               {Array.from({ length: c.capacity }, (_, j) => <span key={j} />)}
             </div>
-            <p className="gs-het" data-hien={k.cot[c.id].loai.length > 0 || undefined} aria-hidden="true">{t("hetCho")}</p>
+            <p className="gs-het" data-hien={k.cot[c.id].giu.length >= c.capacity || undefined} aria-hidden="true">{t("hetCho")}</p>
           </div>
         ))}
         <ul className="gs-hs">
@@ -128,18 +129,18 @@ export default function GsMoPhong({ thay }: { thay: boolean }) {
         <button type="button" className="btn btn-secondary gs-chay" onClick={() => { if (xong) setI(0); setChay(!dangChay); }}>
           {dangChay ? t("dung") : xong ? t("xemLai") : t("chay")}
         </button>
-        <button type="button" className="btn btn-secondary gs-mui" onClick={() => den(i - 1)} disabled={i === 0} aria-label={td("controls.back")}>
+        <button type="button" className="btn btn-secondary gs-mui" onClick={() => den(i - 1)} aria-disabled={i === 0} aria-label={td("controls.back")}>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
         </button>
-        <input type="range" min={0} max={cuoi} value={i} onChange={(e) => den(Number(e.target.value))} aria-label={t("thanh")} aria-valuetext={`${t("round", { n: k.round })}. ${keChuyen(i)}`} />
-        <button type="button" className="btn btn-secondary gs-mui" onClick={() => den(i + 1)} disabled={xong} aria-label={td("controls.step")}>
+        <input type="range" min={0} max={cuoi} value={i} onChange={(e) => den(Number(e.target.value))} aria-label={t("thanh")} aria-valuetext={t("round", { n: k.round })} />
+        <button type="button" className="btn btn-secondary gs-mui" onClick={() => den(i + 1)} aria-disabled={xong} aria-label={td("controls.step")}>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
         </button>
       </div>
 
-      <div className="gs-hoi" aria-live={dangChay ? "off" : "polite"}>
-        <h2>{t("hoi", { ten: s.name })}</h2>
-        <ol>
+      <div className="gs-hoi">
+        <h3>{t(xong ? "hoi" : "theo", { ten: s.name })}</h3>
+        <ol aria-live={dangChay ? "off" : "polite"}>
           {s.prefs.map((p) => {
             const r = bo.find((x) => x.club === p.club);
             const v = viTri[chon];

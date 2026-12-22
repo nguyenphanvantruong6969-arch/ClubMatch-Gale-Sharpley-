@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/");
 }
 
-/** PX11: mở bằng câu phụ huynh hỏi, bảng ghế Gale–Shapley trả lời ngay bên dưới; rồi màn hình học sinh, câu hỏi thường gặp của trường, lối vào. */
+/** PX11: mở bằng một câu ngắn, bảng ghế Gale–Shapley cho thấy ngay bên dưới; rồi màn hình học sinh, câu hỏi thường gặp của trường, lối vào. */
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);

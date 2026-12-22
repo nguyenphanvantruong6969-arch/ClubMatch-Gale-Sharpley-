@@ -125,7 +125,7 @@
   },
   "home": {
     "hero": {
-      "title": "Phụ huynh hỏi vì sao con trượt Robot. Thầy cô có câu trả lời.",
+      "title": "Ai vào câu lạc bộ nào, và vì sao.",
       "lede": "ClubMatch nhận nguyện vọng của cả trường, xếp chỗ trong một lần và ghi lý do cho từng học sinh.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
       "haveCode": "Bạn có phiếu mã của thầy cô?",
@@ -147,7 +147,7 @@
       "c": "Sân khấu"
     },
     "school": {
-      "title": "Những câu thầy cô sẽ bị hỏi",
+      "title": "Khi có người hỏi",
       "points": {
         "p1": {
           "term": "Có ai chỉnh số bốc thăm không?",
@@ -172,7 +172,7 @@
       }
     },
     "people": {
-      "title": "Bạn là ai trong trường?",
+      "title": "Lối vào cho từng người",
       "rows": {
         "teacher": {
           "name": "Giáo viên phụ trách",
@@ -193,7 +193,7 @@
     },
     "cta": {
       "title": "Xếp câu lạc bộ học kỳ tới bằng ClubMatch",
-      "body": "Gửi tên trường và cách liên hệ. ClubMatch duyệt xong thì thầy cô mở học kỳ đầu tiên.",
+      "body": "Đăng nhập rồi gửi tên trường, tỉnh thành, chức vụ và số học sinh. Khi được duyệt, thầy cô ký thoả thuận dữ liệu rồi mở học kỳ đầu tiên.",
       "button": "Đăng ký trường mới"
     }
   },
@@ -2973,11 +2973,12 @@
       "thua": "không cần tới"
     },
     "vi": {
-      "diem": "{n} chỗ đã thuộc về {ds}. {ten} có {so}.",
-      "so": "{n} chỗ đã thuộc về {ds}. {ten} có {so}, số nhỏ hơn được xét trước."
+      "diem": "{n} chỗ đang do {ds} giữ. {ten} có {so}.",
+      "so": "{n} chỗ đang do {ds} giữ. {ten} có {so}, số nhỏ hơn được xét trước."
     },
     "more": "Tự đổi điểm và thứ tự nguyện vọng",
-    "goiY": "Bấm vào một bạn trên bảng để xem lý do của bạn đó."
+    "goiY": "Bấm vào một bạn trên bảng để xem lý do của bạn đó.",
+    "theo": "Nguyện vọng của {ten}"
   },
   "px6": {
     "tieuDe": "Vì sao bạn vào câu lạc bộ này?",
