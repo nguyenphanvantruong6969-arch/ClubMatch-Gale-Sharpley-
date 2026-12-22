@@ -306,9 +306,10 @@ class _Handler(http.server.SimpleHTTPRequestHandler):
             if not self._token_trong_url():
                 self._loi_http("http_bi_tu_choi", 403)
                 return
-            self._send_json({"ok": True})
+            # Danh dau TRUOC khi tra loi: tra loi xong thi trang moi co the ping ngay, som hon dau nay.
             if callable(self.on_closed):
                 self.on_closed()
+            self._send_json({"ok": True})
             return
 
         if not self.path.startswith("/__api__/"):
@@ -638,7 +639,9 @@ def serve(api, resource_dir: str, start_page: str = "index.html",
         """
         bao = state["bao_dong"]
         if bao is not None:
-            if (state["last_ping"] or 0) > bao or (state["mo_song_luc"] or 0) > bao:
+            # ">=": dong ho Windows nhay ~16 ms, trang moi co the trung dung thoi diem bao dong. Neu that
+            # ra la dong that thi ket noi song dut van tat may chu sau _GRACE_SECONDS.
+            if (state["last_ping"] or 0) >= bao or (state["mo_song_luc"] or 0) >= bao:
                 state["bao_dong"] = None      # tải lại / còn cửa sổ khác: huỷ báo đóng
             elif gio - bao >= _CHO_SAU_BAO_DONG_SECONDS:
                 return True

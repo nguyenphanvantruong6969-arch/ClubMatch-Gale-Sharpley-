@@ -6,6 +6,7 @@
 - Rơi có trọng lực: hạt nhanh dần, hàng dưới đầy trước, nảy nhẹ khi chạm đáy, đổi màu đúng lúc có chỗ. Tràn miệng cột: cột đầy thì hạt bị từ chối bật lên khỏi miệng; hạt bị thế chỗ bật ra khi bạn thế chỗ tới nơi. Theo dõi một hạt: bạn đang chọn (hoặc chấm «Bạn») vào chỗ sau cùng và để lại vệt mờ qua từng câu lạc bộ đã thử.
 - `web/src/lib/demo/cat_roi.ts` (mới): hàm thuần tính đường đi và thời điểm; ai vào đâu vẫn do `runDemo`, engine không đổi. `web/src/components/trang/CaTruongDemo.tsx`: dùng Web Animations có sẵn của trình duyệt, không thêm thư viện; «Dừng» thì cát đứng yên giữa chừng, bấm tiếp thì rơi tiếp; bấm trúng được cả hạt đang rơi. `MoPhong.css`, `DESIGN.md`.
 - Không tự chạy; ai bật giảm chuyển động thì thấy ngay kết quả. Cả lượt khoảng 15 giây (trước đây khoảng 8 giây).
+- CI của PR này lộ một lỗi có sẵn ở kiosk (A13.12): bấm F5 đôi khi làm máy chủ dự phòng tắt. `browser_host.py`: ghi giờ báo đóng trước khi trả lời, và trang mới trùng đúng thời điểm báo đóng cũng tính là tải lại (đồng hồ Windows nhảy khoảng 16 ms). `tests/test_a13_12_browser_host.py` thêm hai ca tái hiện.
 - Tests: `web/tests/px5_mo_phong.test.ts` thêm PX15 (đi đúng chỗ cũ tới chỗ mới ở mọi vòng, rơi nhanh dần, không cắt qua cột bên cạnh, cột đầy rồi mới tràn, hạt theo dõi vào sau cùng).
 
 ## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối
