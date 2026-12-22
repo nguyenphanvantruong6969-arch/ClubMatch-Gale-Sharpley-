@@ -9,6 +9,7 @@
 - Giai đoạn «Xem nhu cầu»: quản trị và người phụ trách thấy số học sinh chọn đầu tiên / có chọn và tăng được số chỗ (`web/src/lib/hoc_ky/nhu_cau.ts`, `TangCho.tsx`). Quyền và luật chỉ tăng vẫn do RLS và `guard_club`.
 - Migration `web/neon/migrations/20261222100000_ct2_nhu_cau_clb.sql`: chỉ thêm hàm đọc `nhu_cau_clb`. Chưa chạy thì ô tăng chỗ vẫn dùng được, chỉ thiếu số đếm.
 - Kiosk: màn «Gợi ý chỉ tiêu» không đổi. Sửa một lỗi có sẵn do CI Windows bắt được: tải lại trang (F5) ở chế độ trình duyệt có thể làm máy chủ tự tắt khi báo đóng và ping rơi vào cùng một nhịp đồng hồ; `browser_host.py` nay huỷ báo đóng theo thứ tự sự kiện, không so giờ (`tests/test_a13_12_browser_host.py`).
+- Kiosk, lỗi có sẵn thứ hai do CI bắt được: ở thẻ Quản lý, menu «Thêm ▾» vừa mở thì tự đóng khi dữ liệu về muộn; `js/05_quan_ly.js` nay chỉ đóng menu khi người dùng chọn xong (`tests/test_giao_dien_diem_chuan.py`).
 - Tests: `tests/test_ct2_goi_y_web.py`, `tests/test_ct2_nhu_cau.py`, `web/tests/ct2_goi_y_chi_tieu.test.ts`, `web/tests/ct2_trang.test.ts`.
 
 ## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối

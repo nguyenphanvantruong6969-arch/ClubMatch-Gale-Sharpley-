@@ -139,6 +139,19 @@ def test_bieu_do_co_tieu_de_chu_giai_va_bang_chu_va_bang_tong_quan(mo):
     assert not loi, loi
 
 
+def test_du_lieu_ve_muon_khong_dong_menu_them_dang_mo(mo):
+    """Người dùng mở "Thêm ▾" khi thẻ Quản lý còn đang tải: khối điểm chuẩn hiện / ẩn muộn không được đóng menu ấy."""
+    page, _api, loi, _ = mo()
+    page.wait_for_selector("#adminDiemChuanBlock:not([hidden])", state="attached")
+    page.click("#qlNutThem")
+    page.evaluate("""async () => { const k = document.getElementById('adminDiemChuanBlock');
+        for (const an of [true, false]) { k.hidden = an; await new Promise((r) => setTimeout(r, 50)); } }""")
+    assert page.locator("#qlThemMenu").is_visible()
+    page.locator('#qlTabs [data-ql-tab="dc"]').click()
+    assert page.locator("#qlThemMenu").is_hidden()         # chọn xong thì menu vẫn đóng
+    assert not loi, loi
+
+
 def test_ve_duoc_khi_chan_moi_yeu_cau_ra_ngoai_may(mo):
     page, api, loi, yeu_cau = mo(chan_ngoai=True)
     _cho_quan_ly(page)
