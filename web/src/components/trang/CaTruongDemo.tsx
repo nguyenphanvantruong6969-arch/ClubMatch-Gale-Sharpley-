@@ -112,7 +112,7 @@ export default function CaTruongDemo() {
       <p className="mp-phu">{t("truong.doiLai")}</p>
       </div>
       <div className="mp-tra-loi" aria-live="polite">
-        <h3>{phieu && chon === ban ? t(dangGiu ? "truong.laBanO" : "truong.laBan", { club: dangGiu ? tenClb(dangGiu) : "" }) : dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
+        <h3>{phieu && chon === ban ? t(!dangGiu ? "truong.laBan" : xong ? "truong.laBanO" : "truong.laBanGiu", { club: dangGiu ? tenClb(dangGiu) : "" }) : dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
         <ol className="mp-lo-trinh">
             {s.prefs.map((p) => {
               const r = loai.find((x) => x.club === p.club);
@@ -126,7 +126,7 @@ export default function CaTruongDemo() {
           </ol>
         <button type="button" className="btn btn-secondary mp-nut" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
       </div>
-      <p className="mp-mau"><strong>{t("truong.moPhong")}</strong></p>
+      <p className="mp-mau"><strong>{t("truong.moPhong")}</strong> {t("truong.phieuBan")}</p>
     </div>
   );
 }

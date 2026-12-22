@@ -8,6 +8,7 @@
 - Vòng 2: bảng đối chiếu nằm ngay dưới các chấm, có khung sẵn trước khi chạy; tên cột có cả trên điện thoại; hình cả trường bỏ khung xám; khi hai cách ra như nhau thì nói thẳng; phần đầu trang ghi đây là dự án nghiên cứu của học sinh.
 - Vòng 3: câu kết của hình cả trường nêu luôn số bạn đổi câu lạc bộ; giải thích câu lạc bộ tự do; nói số bốc thăm nhỏ được xét trước; bỏ từ «hạt giống», «mã cam kết» ở trang đầu; bước 3 ngắn lại. `SoSanhDemo` chuyển sang «Cách hoạt động» vì trang đầu đã có bảng đối chiếu; trên điện thoại demo đầu đứng trước các liên kết phụ.
 - Vòng 4: phiếu nộp ở demo đầu thành chấm «Bạn» trong hình cả trường (`web/src/lib/demo/phieu_ban.ts`, chỉ trong bộ nhớ trang; `themBan`); con số ở câu kết to hơn; lời giải thích các chấm còn lại chuyển xuống dưới hình; ghi rõ demo chưa kể huy chương.
+- Vòng 5 (cuối): đổi câu dẫn sang hình cả trường, nói rõ đó là ví dụ khác và vì sao con số lệch theo phiếu. Điểm phiên thử qua năm vòng: phó hiệu trưởng 7 lên 8, học sinh 5 lên 7, giám khảo 6 lên 7.
 - Bên soát: câu về bốc thăm chỉ hứa điều kiểm tra được (con số tạo dãy bốc thăm, không phải cả dãy); hộp cookie nói đúng thứ được ghi (bỏ «trang tải chậm», thêm ba mốc vào mã, mở phiếu, nộp phiếu) và nhắc cookie thiết yếu luôn bật; thẻ mẫu và bước 3 nhắc huy chương trước số bốc thăm.
 - Lý do trong hình cả trường không đổi giữa chừng; thẻ kết quả mẫu khớp với lời về số bốc thăm.
 - Tests: `web/tests/px5_mo_phong.test.ts` thêm PX13 (bảng đối chiếu, vai nộp sau cùng, bằng điểm thì xét bốc thăm).

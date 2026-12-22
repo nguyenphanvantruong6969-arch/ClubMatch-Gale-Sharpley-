@@ -137,7 +137,7 @@
     },
     "truong": {
       "title": "A whole school, placed in one go",
-      "body": "Each column is a club. Press the button and watch where everyone goes.",
+      "body": "A separate, larger example: each column is a club. Press the button and watch where everyone goes.",
       "how": "Read how it works",
       "more": "Change the scores and choices yourself"
     },
@@ -2981,7 +2981,7 @@
       "nhanhVao": "First come, first served would leave you, the last to submit, only {club}.",
       "nhanhHet": "First come, first served would leave you, the last to submit, with none of your picks.",
       "nhanhGiong": "This time first come, first served also gives {club}, because it still had a seat when you submitted.",
-      "xemTruong": "Find yourself in the whole school"
+      "xemTruong": "See your dot in the whole school"
     },
     "ss": {
       "nhan": "Compare two ways to fill clubs",
@@ -3060,7 +3060,9 @@
       "chuaCho": "The {chua} dots still on top: every club they picked is full. The software places them in a free club, which takes anyone.",
       "doiLai": "First come, first served gives more students their first choice; in return, test scores do not count.",
       "laBan": "You",
-      "laBanO": "You, {club}"
+      "laBanO": "You got into {club}",
+      "laBanGiu": "You hold a seat in {club} for now",
+      "phieuBan": "The form you submit above counts here too, so the numbers can shift slightly."
     }
   },
   "px6": {

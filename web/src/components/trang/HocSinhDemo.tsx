@@ -81,7 +81,7 @@ export default function HocSinhDemo() {
         </ul>
         <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t("hs.nhanhGiong", { club: clb(nhanh) }) : nhanh ? t("hs.nhanhVao", { club: clb(nhanh) }) : t("hs.nhanhHet")}</p>
         <LoTrinh students={students} id={VAI} chang={chang} />
-        <a href="#truong-h">{t("hs.xemTruong")}</a>
+        <a href="#truong-h" className="btn btn-line">{t("hs.xemTruong")}</a>
         <button type="button" className="btn btn-secondary mp-nut" onClick={() => doi(false)}>{t("hs.lai")}</button>
       </div>
       <p className="mp-mau"><strong>{t("label")}</strong> {t("hs.mau")}</p>

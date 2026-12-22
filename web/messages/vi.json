@@ -137,7 +137,7 @@
     },
     "truong": {
       "title": "Cả trường, xếp trong một lần",
-      "body": "Mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu.",
+      "body": "Một ví dụ khác, lớn hơn: mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu.",
       "how": "Đọc cách hoạt động",
       "more": "Tự đổi điểm và thứ tự nguyện vọng"
     },
@@ -2981,7 +2981,7 @@
       "nhanhVao": "Nếu ai nhanh thì được, bạn nộp sau cùng nên chỉ còn chỗ ở {club}.",
       "nhanhHet": "Nếu ai nhanh thì được, bạn nộp sau cùng nên những chỗ bạn chọn đã hết.",
       "nhanhGiong": "Lần này ai nhanh thì được cũng ra {club}, vì ở đó vẫn còn chỗ khi bạn nộp.",
-      "xemTruong": "Tìm bạn giữa cả trường"
+      "xemTruong": "Xem chấm của bạn"
     },
     "ss": {
       "nhan": "So sánh hai cách xếp chỗ",
@@ -3060,7 +3060,9 @@
       "chuaCho": "{chua} chấm còn ở trên: mọi câu lạc bộ đã chọn đều hết chỗ. Phần mềm xếp các bạn này vào câu lạc bộ tự do, nơi ai cũng vào được.",
       "doiLai": "Ai nhanh thì được có nhiều bạn vào nguyện vọng đầu tiên hơn; đổi lại, điểm bài thi không được tính.",
       "laBan": "Bạn",
-      "laBanO": "Bạn, {club}"
+      "laBanO": "Bạn vào {club}",
+      "laBanGiu": "Bạn tạm có chỗ ở {club}",
+      "phieuBan": "Phiếu bạn nộp ở trên cũng được tính vào đây, nên các con số có thể lệch đi một chút."
     }
   },
   "px6": {
