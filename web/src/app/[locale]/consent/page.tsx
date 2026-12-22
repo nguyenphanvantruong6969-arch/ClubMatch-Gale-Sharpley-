@@ -29,7 +29,7 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "dongY" });
   const diem = t.raw("diem") as string[];
   return (
-    <div className="wrap page auth-page">
+    <div className="wrap page auth-page is-wide">
       <DraftBanner />
       <div className="page-head">
         <h1>{t("title")}</h1>

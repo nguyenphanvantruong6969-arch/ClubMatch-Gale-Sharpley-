@@ -2,13 +2,13 @@
 name: ClubMatch web (RB-DA)
 description: Fair, explainable club allocation for schools; the web sibling of the rbda-kiosk.
 colors:
-  warm-paper: "oklch(0.972 0.008 75)"        # #f9f5f0 page background
-  paper-shade: "oklch(0.948 0.010 75)"       # #f2ede7 second neutral layer (side panels, table header)
-  paper-raised: "oklch(0.992 0.004 75)"      # #fefcf9 inputs, the one raised sheet per screen
-  hairline: "oklch(0.885 0.012 70)"          # #ded8d1 dividers, input strokes
-  lamp-ink: "oklch(0.235 0.014 55)"          # #231c18 body text 15.4:1
-  ink-soft: "oklch(0.420 0.014 55)"          # #534b46 secondary text 7.8:1
-  ink-quiet: "oklch(0.540 0.012 60)"         # #746d68 hints, meta 4.7:1 (never below this)
+  warm-paper: "oklch(0.985 0 0)"        # #fafafa page background
+  paper-shade: "oklch(0.955 0 0)"       # #f0f0f0 second neutral layer (side panels, table header)
+  paper-raised: "oklch(0.998 0 0)"      # #fefefe inputs, the one raised sheet per screen
+  hairline: "oklch(0.885 0 0)"          # #d9d9d9 dividers, input strokes
+  lamp-ink: "oklch(0.215 0 0)"          # #191919 body text 16.9:1
+  ink-soft: "oklch(0.400 0 0)"          # #484848 secondary text 8.8:1
+  ink-quiet: "oklch(0.545 0 0)"         # #707070 hints, meta 4.7:1 (never below this)
   kiln-clay: "oklch(0.640 0.115 42)"         # #c67352 logo, brand fills, large graphics only
   kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f primary action, links, text-on-paper clay 5.4:1
   clay-wash: "oklch(0.930 0.030 50)"         # #f9e3d7 selected row, current step
@@ -105,25 +105,28 @@ components:
 ## 1. Overview: The Open Ledger
 
 **Creative North Star: "The Open Ledger".** A school club allocation done the way a fair public draw should be:
-on warm paper, in clear ink, with every entry and every reason written where anyone can read it. The system
+on plain paper, in clear ink, with every entry and every reason written where anyone can read it. The system
 continues the kiosk's identity (terracotta circle logo with radiating proposal lines, Be Vietnam Pro, paper and
 ink) and refines it for phones and the open web.
 
 Physical scene that sets the theme: *a grade-10 student on a mid-range Android phone in a bright corridor during
 the five-minute break, ranking clubs before the bell; a vice-principal on a laptop in a sunlit office reading why
-each student got their club.* Both are bright rooms and short attention: **light theme, warm paper, high contrast.**
+each student got their club.* Both are bright rooms and short attention: **light theme, neutral paper, high contrast.**
 No dark mode at launch (the kiosk has none either); tokens are named semantically so one can be added later.
 
 Two registers share the tokens:
-- **Portals (default, product register):** Restrained color. Tinted neutrals carry 90 % of the surface; kiln clay
+- **Portals (default, product register):** Restrained color. Neutrals carry 90 % of the surface; kiln clay
   only for the primary action and current selection. Fixed rem type scale (ratio ~1.25). Motion 150–250 ms,
   state only.
-- **Public site (brand register, W1):** Committed color. Kiln clay may carry 30–50 % of a fold (hero band, demo
-  stage). Fluid display type. Motion register (UI10, Truong 2026-12-15, replaces "nothing else moves on load"):
-  CSS-first patterns adapted from motion-primitives (`web/src/app/motion.css`): scroll reveal, per-word hero
-  title, shimmer eyebrow, border trail / glow on the sample result and CTA, sliding lottery digits, smooth FAQ,
-  scroll progress, pointer spotlight / tilt / magnetic on fine pointers only. Portals keep state-only motion
-  (button press, tab underline, skeleton while loading). Never delay the LCP text (no opacity 0 start).
+- **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
+  neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
+  (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
+  one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
+  then the three **Small Demos** (PX12); all data labelled illustrative.
+  Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
+  not say it. No invented numbers, quotes or customers. No label above a
+  heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow, scroll reveal). The one moving
+  thing is the algorithm simulation, because it shows the product. Never delay the LCP text (no opacity 0 start).
 
 Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
 (max 72rem) with an optional side panel in `paper-shade` from 1024 px. Spacing varies for rhythm: tight inside a
@@ -135,12 +138,12 @@ Anti-references (from PRODUCT.md): SaaS template, old government / school portal
 
 ## 2. Colors: The Kiln and Ledger Palette
 
-OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. Every neutral is tinted toward the
-clay hue (h 55–75, chroma 0.004–0.014). No `#000`, no `#fff`.
+OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. Neutrals are pure grey (chroma 0) since
+PX9: the earlier cream ground with a clay accent read as machine-made. No `#000`, no `#fff`.
 
 ### Primary
-- **Kiln Clay** (oklch 0.640 0.115 42, #c67352): the logo color. Brand fills, illustration, the demo's club
-  circles, hero bands on the public site. Never body text (3.2:1 on paper); large display text only (≥ 24 px bold).
+- **Kiln Clay** (oklch 0.640 0.115 42, #c67352): the logo color. Logo, illustration and the demo's club
+  circles; never a page or section background. Never body text (3.2:1 on paper); large display text only (≥ 24 px bold).
 - **Kiln Clay Deep** (oklch 0.520 0.120 40, #a14d2f): primary buttons, links, active tab underline, selected
   rank number. 5.4:1 on paper, so it is also the clay used for text.
 - **Clay Wash** (oklch 0.930 0.030 50, #f9e3d7): background of the selected club tile, the current step in a
@@ -155,10 +158,10 @@ clay hue (h 55–75, chroma 0.004–0.014). No `#000`, no `#fff`.
   nothing else. Gold means "decided by the draw", so the student can tell data from chance at a glance.
 
 ### Neutral
-- **Warm Paper** (#f9f5f0) page; **Paper Shade** (#f2ede7) side panel, table header, the second neutral layer;
-  **Paper Raised** (#fefcf9) inputs and the one raised sheet per screen; **Hairline** (#ded8d1) dividers and input
+- **Warm Paper** (#fafafa) page; **Paper Shade** (#f0f0f0) side panel, table header, the second neutral layer;
+  **Paper Raised** (#fefefe) inputs and the one raised sheet per screen; **Hairline** (#d9d9d9) dividers and input
   strokes.
-- **Lamp Ink** (#231c18) body text; **Ink Soft** (#534b46) secondary; **Ink Quiet** (#746d68) hints and meta, the
+- **Lamp Ink** (#191919) body text; **Ink Soft** (#484848) secondary; **Ink Quiet** (#707070) hints and meta, the
   lightest allowed text (4.7:1).
 - **Brick Rust** (#a04037) + **Rust Wash**: errors and destructive actions only.
 - **Focus Indigo** (#1d438c): focus ring, the only cool color, so focus is never confused with brand or state.
@@ -168,7 +171,8 @@ clay hue (h 55–75, chroma 0.004–0.014). No `#000`, no `#fff`.
   priority is ink; a reason that came from the lottery shows the gold stub.
 - **Red Means Wrong.** Rust appears only for an actual error or a destructive action. Deadlines, closing soon and
   "chưa nộp" are ink with a clock icon, not red.
-- **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button.
+- **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button. The header's account button (Đăng nhập /
+  Trang của tôi) is the one exception, visible at every width.
 
 ## 3. Typography
 
@@ -191,7 +195,6 @@ figures instead.
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
   Unitless line-height. `<meta name="text-scale" content="scale">` in the root layout.
 - **Balance the Headline.** `text-wrap: balance` on h1–h3 without a visible box; never on `*`.
-- **Light on Clay Breathes.** Text on a Kiln Clay band gets +0.05 line-height.
 
 ## 4. Elevation
 
@@ -232,10 +235,15 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - OTP / PIN: one input with `autocomplete="one-time-code"` and `inputmode="numeric"`, not six boxes.
 
 ### Navigation
-- **Phone:** top bar (logo mark + school name + avatar menu); primary sections in a native `popover` menu.
+- **Phone:** top bar (logo, account button, menu; theme and language live in the menu); primary sections in a native `popover` menu.
   Sticky bottom **action bar** (Sheet shadow) for the screen's one primary action ("Lưu và tiếp tục").
 - **Desktop:** top bar with inline section links; current page = Kiln Clay Deep 2px underline + `aria-current`.
   Admin adds a Paper Shade side panel for term phases.
+
+### Single-form pages (PX9)
+- Sign-in, personal code, join, sign-out: `.auth-page`, one 26rem column centred on every width, heading centred, form
+  labels left. Consent uses `.is-wide` (40rem) because it is read, not filled in.
+- Google button: outlined, with the four-colour G. The email code button is the clay action.
 
 ### Ranking List (signature)
 - Vertical list of chosen clubs. Each row: large rank Figure in Kiln Clay Deep, club name (Title), club type chip,
@@ -257,12 +265,20 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
   buttons below.
 
 ### Public-site components (W1)
-- **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for school benefits and mechanism parts.
+- **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
+- **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain bordered boxes. No icons, no equal-size grid.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
+- **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
+  Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Bàn của thầy cô* (tap a name, read the reason).
+  Between them: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
+  also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Bạn* dot). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
+  được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
+  itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, and not under
+  reduced motion. Lottery numbers carry the gold dot, scores do not.
 - **Author placeholder:** a dashed Ink Quiet box with Paper Shade fill marks a section the project author writes (research question, results, commentary); it never holds drafted conclusions.
 
 ### Proposal Lines (brand motif)
-- From the logo: thin radiating lines from a student dot to club circles. Used on the public site hero and in the
+- From the logo: thin radiating lines from a student dot to club circles. Used in the logo and the
   interactive demo (student proposes → club holds → rejects → next). 1.5px Lamp Ink lines, Kiln Clay circles.
   Not used as decoration inside portals.
 

@@ -46,7 +46,7 @@ export interface DemoResult {
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Sort key at one club: [tier, -score, lottery, id] compared lexicographically. */
-function order(students: DemoStudent[], club: string): string[] {
+export function order(students: DemoStudent[], club: string): string[] {
   const scoreAt = (s: DemoStudent) => s.prefs.find((p) => p.club === club)?.score ?? null;
   return students
     .filter((s) => s.prefs.some((p) => p.club === club))

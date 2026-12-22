@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
+import ChuyenCheDo from "./ChuyenCheDo";
+import LocaleSwitch from "./LocaleSwitch";
 import NavLinks from "./NavLinks";
 import TaiKhoanNav from "./TaiKhoanNav";
 
@@ -28,6 +30,10 @@ export default function MenuPopover() {
       <nav id="site-menu" ref={pop} popover="auto" className="menu-pop" aria-label={t("label")}>
         <NavLinks />
         <TaiKhoanNav kieu="menu" />
+        <div className="menu-caidat">
+          <ChuyenCheDo />
+          <LocaleSwitch />
+        </div>
       </nav>
     </>
   );

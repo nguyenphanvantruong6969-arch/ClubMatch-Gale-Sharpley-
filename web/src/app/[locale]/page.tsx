@@ -1,24 +1,19 @@
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import ChuHienTungTu from "@/components/chuyen_dong/ChuHienTungTu";
-import HieuUngTroChuot from "@/components/chuyen_dong/HieuUngTroChuot";
-import Spotlight from "@/components/chuyen_dong/Spotlight";
-import ProposalLines from "@/components/ProposalLines";
+import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
-import ResultBlock from "@/components/ResultBlock";
-import GsMoPhongLazy from "@/components/trang/GsMoPhongLazy";
+import LoiIch from "@/components/trang/LoiIch";
+import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
 import { pageMetadata } from "@/lib/seo";
 
-const POINTS = ["p1", "p2", "p3"] as const;
-const STEPS = ["s1", "s2", "s3", "s4"] as const;
-const JUDGE: ReadonlyArray<readonly ["r1" | "r2" | "r3", StaticPathname]> = [
-  ["r1", "/research"],
-  ["r2", "/demo"],
-  ["r3", "/faq"],
+const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPathname]> = [
+  ["teacher", "/sign-in"],
+  ["student", "/vao"],
+  ["parent", "/parent"],
 ];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,123 +21,98 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/");
 }
 
+/** PX14: mở đầu; lợi ích (ô lớn nhất là tính năng mạnh nhất); lối vào; đăng ký trường; phần tự thử nằm cuối cùng. */
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("home");
-  const tp = useTranslations("px5");
   return (
     <>
-      <section className="band" aria-labelledby="hero-h">
-        <Spotlight />
-        <div className="wrap band-grid">
-          <div className="band-copy">
-            <p className="band-eyebrow text-shimmer">{t("hero.eyebrow")}</p>
-            <ChuHienTungTu as="h1" id="hero-h" chu={t("hero.title")} />
-            <p>{t("hero.lede")}</p>
-            <p className="band-actions">
-              <HieuUngTroChuot kieu="nam-cham">
-                <Link href="/demo" className="btn btn-ink">
-                  {t("hero.ctaDemo")}
-                </Link>
-              </HieuUngTroChuot>
-              <Link href="/how-it-works" className="btn btn-line">
-                {t("hero.ctaHow")}
-              </Link>
-            </p>
+      <section className="hero" aria-labelledby="hero-h">
+        <div className="wrap hero-grid">
+          <h1 id="hero-h">{t("hero.title")}</h1>
+          <div className="hero-copy">
+            <p className="lede">{t("hero.lede")}</p>
+            <div className="hero-actions">
+              <TaiKhoanNav kieu="hero" />
+              <Link href="/demo" className="btn btn-secondary">{t("hero.ctaDemo")}</Link>
+            </div>
           </div>
-          <ProposalLines />
+          <div className="hero-ways">
+            <Link href="/vao">{t("hero.useCode")}</Link>
+            <Link href="/register-school">{t("hero.register")}</Link>
+            <Link href="/research">{t("hero.researchLink")}</Link>
+          </div>
         </div>
       </section>
 
-      <section className="aud aud-school" aria-labelledby="school-h">
-        <div className="wrap aud-grid">
-          <div className="reveal">
-            <p className="eyebrow">{t("school.eyebrow")}</p>
-            <h2 id="school-h">{t("school.title")}</h2>
-            <p>{t("school.body")}</p>
-          </div>
-          <dl className="ledger reveal-group">
-            {POINTS.map((p) => (
-              <div key={p} className="ledger-row">
-                <dt>{t(`school.points.${p}.term`)}</dt>
-                <dd>{t(`school.points.${p}.text`)}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="loi-ich" aria-labelledby="loi-h">
+        <div className="wrap">
+          <h2 id="loi-h">{t("loiIch.title")}</h2>
+          <LoiIch />
         </div>
       </section>
 
-      <section className="aud aud-family" aria-labelledby="family-h">
-        <div className="wrap aud-grid">
-          <div className="reveal">
-            <p className="eyebrow">{t("family.eyebrow")}</p>
-            <h2 id="family-h">{t("family.title")}</h2>
-            <p>{t("family.body")}</p>
-          </div>
-          <HieuUngTroChuot kieu="nghieng">
-            <ResultBlock hieuUng />
-          </HieuUngTroChuot>
-        </div>
-      </section>
-
-      <section className="aud aud-judge" aria-labelledby="judge-h">
-        <div className="wrap reveal">
-          <p className="eyebrow">{t("judge.eyebrow")}</p>
-          <h2 id="judge-h">{t("judge.title")}</h2>
-          <ul className="checks reveal-group">
-            {JUDGE.map(([r, href]) => (
+      <section className="aud" aria-labelledby="people-h">
+        <div className="wrap">
+          <h2 id="people-h">{t("people.title")}</h2>
+          <ul className="checks">
+            {PEOPLE.map(([r, href]) => (
               <li key={r} className="check-row">
-                <span className="check-name">{t(`judge.rows.${r}.name`)}</span>
-                <span>{t(`judge.rows.${r}.text`)}</span>
-                <Link href={href}>{t(`judge.rows.${r}.link`)}</Link>
+                <span className="check-name">{t(`people.rows.${r}.name`)}</span>
+                <span>{t(`people.rows.${r}.text`)}</span>
+                <Link href={href}>{t(`people.rows.${r}.link`)}</Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="aud aud-steps" aria-labelledby="steps-h">
-        <div className="wrap reveal">
-          <p className="eyebrow">{t("steps.eyebrow")}</p>
-          <h2 id="steps-h">{t("steps.title")}</h2>
-          <ol className="steps reveal-group">
-            {STEPS.map((s, i) => (
-              <li key={s}>
-                <span className="step-num num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3>{t(`steps.items.${s}.name`)}</h3>
-                <p>{t(`steps.items.${s}.text`)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="aud aud-sim" aria-labelledby="sim-h">
-        <div className="wrap reveal">
-          <p className="eyebrow">{tp("eyebrow")}</p>
-          <h2 id="sim-h">{tp("title")}</h2>
-          <p>{tp("lede")}</p>
-          <TinNhanKhach ns={NS_TRANG.moPhong}>
-            <GsMoPhongLazy />
-          </TinNhanKhach>
-          <p>
-            <Link href="/demo">{tp("more")}</Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="aud aud-cta" aria-labelledby="cta-h">
-        <div className="wrap cta-grid reveal">
+      <section className="aud" aria-labelledby="cta-h">
+        <div className="wrap cta-grid">
           <div>
             <h2 id="cta-h">{t("cta.title")}</h2>
             <p>{t("cta.body")}</p>
           </div>
-          <Link href="/demo" className="btn btn-primary glow">
-            {t("cta.button")}
-          </Link>
+          <Link href="/register-school" className="btn btn-secondary">{t("cta.button")}</Link>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="thu-h">
+        <div className="wrap aud-grid is-demo">
+          <div>
+            <h2 id="thu-h">{t("thu.title")}</h2>
+            <p>{t("thu.body")}</p>
+          </div>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <HocSinhLazy />
+          </TinNhanKhach>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="truong-h">
+        <div className="wrap truong-grid">
+          <h2 id="truong-h">{t("truong.title")}</h2>
+          <p>{t("truong.body")}</p>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <CaTruongLazy />
+          </TinNhanKhach>
+          <p className="row-actions">
+            <Link href="/how-it-works">{t("truong.how")}</Link>
+            <Link href="/demo">{t("truong.more")}</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="phone-h">
+        <div className="wrap aud-grid is-demo">
+          <div>
+            <h2 id="phone-h">{t("phone.title")}</h2>
+            <p>{t("phone.body")}</p>
+          </div>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <ThayCoLazy />
+          </TinNhanKhach>
         </div>
       </section>
     </>

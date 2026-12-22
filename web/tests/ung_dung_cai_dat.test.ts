@@ -28,9 +28,9 @@ describe("manifest", () => {
   });
   it("màu trùng tokens.css (--c-paper) và viewport.themeColor ở layout", () => {
     const tokens = readFileSync(join(WEB, "src/app/tokens.css"), "utf8");
-    expect(tokens).toMatch(/--c-paper:[^\n]*#f9f5f0/);
-    expect(m.theme_color).toBe("#f9f5f0");
-    expect(m.background_color).toBe("#f9f5f0");
+    expect(tokens).toMatch(/--c-paper:[^\n]*#fafafa/);
+    expect(m.theme_color).toBe("#fafafa");
+    expect(m.background_color).toBe("#fafafa");
     // PX2-FIX2: màu thanh địa chỉ nay theo chế độ sáng / đêm (cookie), đặt bằng <meta name="theme-color"> ở layout; bản sáng vẫn phải là màu của manifest.
     expect(MAU_THANH.light).toBe(m.theme_color);
     const layout = readFileSync(join(WEB, "src/app/[locale]/layout.tsx"), "utf8");

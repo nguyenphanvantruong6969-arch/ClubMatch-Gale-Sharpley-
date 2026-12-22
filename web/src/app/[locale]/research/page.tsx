@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 
 const MECH = ["i1", "i2", "i3", "i4"] as const;
+const JUDGE = [["r1", "/how-it-works"], ["r2", "/demo"], ["r3", "/faq"]] as const;
 const PROPS = ["p1", "p2", "p3", "p4", "p5"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,7 +39,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
 
       <Placeholder title={t("question.title")} />
 
-      <section className="section reveal" aria-labelledby="mech-h">
+      <section className="section" aria-labelledby="mech-h">
         <h2 id="mech-h">{t("mechanism.title")}</h2>
         <p>{t("mechanism.intro")}</p>
         <dl className="ledger">
@@ -54,7 +55,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         </p>
       </section>
 
-      <section className="section reveal" aria-labelledby="prop-h">
+      <section className="section" aria-labelledby="prop-h">
         <h2 id="prop-h">{t("properties.title")}</h2>
         <p>{t("properties.intro")}</p>
         <ul className="plain-list">
@@ -64,10 +65,23 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         </ul>
       </section>
 
+      <section className="section" aria-labelledby="judge-h">
+        <h2 id="judge-h">{t("judge.title")}</h2>
+        <ul className="checks">
+          {JUDGE.map(([r, href]) => (
+            <li key={r} className="check-row">
+              <span className="check-name">{t(`judge.rows.${r}.name`)}</span>
+              <span>{t(`judge.rows.${r}.text`)}</span>
+              <Link href={href}>{t(`judge.rows.${r}.link`)}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <Placeholder title={t("results.title")} />
       <Placeholder title={t("commentary.title")} />
 
-      <section className="section reveal" aria-labelledby="refs-h">
+      <section className="section" aria-labelledby="refs-h">
         <h2 id="refs-h">{t("refs.title")}</h2>
         <ol className="refs">
           {refs.map((r) => (

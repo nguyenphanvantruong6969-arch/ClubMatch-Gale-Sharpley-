@@ -25,7 +25,7 @@ function hoiPhien(locale: string, pathname: string): Promise<unknown> {
  * Lối vào tài khoản ở đầu trang: "Đăng nhập" khi chưa đăng nhập; "Trang của tôi" và "Đăng xuất" khi đã đăng nhập.
  * Mặc định hiện "Đăng nhập" (đa số người xem trang công khai), rồi hỏi `/api/auth/toi` sau khi trang đã hiện.
  */
-export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" }) {
+export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" }) {
   const locale = useLocale();
   const pathname = usePathname();
   const [tt, setTt] = useState<TrangThai>({ dangNhap: false });
@@ -40,9 +40,18 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" }) {
     };
   }, [locale, pathname]);
 
+  // PX9: nút chính ở phần mở đầu trang chủ dùng cùng trạng thái phiên với đầu trang.
+  if (kieu === "hero") {
+    return tt.dangNhap ? (
+      <a href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></a>
+    ) : (
+      <Link href="/sign-in" className="btn btn-primary"><ChuCoDinh khoa="signIn" /></Link>
+    );
+  }
   const lop = kieu === "dau" ? "account-nav" : "account-nav account-nav-menu";
   if (!tt.dangNhap) {
-    if (pathname === "/sign-in") return null;
+    // PX9: đầu trang luôn hiện nút Đăng nhập ở mọi bề rộng, nên menu không lặp lại.
+    if (kieu === "menu" || pathname === "/sign-in") return null;
     return (
       <div className={lop}>
         <Link href="/sign-in" className="btn btn-primary"><ChuCoDinh khoa="signIn" /></Link>
@@ -52,7 +61,7 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" }) {
   return (
     <div className={lop}>
       <a href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></a>
-      <Link href="/sign-out" className="btn btn-secondary"><ChuCoDinh khoa="signOut" /></Link>
+      <Link href="/sign-out" className={kieu === "dau" ? "btn btn-secondary cd-rong" : "btn btn-secondary"}><ChuCoDinh khoa="signOut" /></Link>
     </div>
   );
 }

@@ -1,0 +1,69 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import vi from "../messages/vi.json";
+import en from "../messages/en.json";
+
+// PX9 (Truong, 2026-12-22): trang đầu có nút đăng nhập và lợi ích rõ; trang đăng nhập nằm giữa; bớt "vẻ AI".
+const doc = (p: string) => readFileSync(join(__dirname, "..", p), "utf8");
+const css = doc("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
+const trang = doc("src/app/[locale]/page.tsx");
+
+describe("PX9: lối đăng nhập rõ ràng", () => {
+  it("phần mở đầu có nút đăng nhập, bản chạy thử, vào bằng mã và đăng ký trường", () => {
+    const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf("<XemTruocSanPham"));
+    expect(hero).toContain('<TaiKhoanNav kieu="hero" />');
+    for (const h of ["/demo", "/vao", "/register-school"]) expect(hero).toContain(`href="${h}"`);
+  });
+  it("nút tài khoản ở đầu trang hiện ở mọi bề rộng; sáng / đêm và ngôn ngữ vẫn có trong menu màn hẹp", () => {
+    expect(css).toMatch(/\.account-nav \{ display: flex;/);
+    const menu = doc("src/components/MenuPopover.tsx");
+    expect(menu).toContain("<ChuyenCheDo />");
+    expect(menu).toContain("<LocaleSwitch />");
+  });
+});
+
+describe("PX9: trang có một biểu mẫu ngắn nằm giữa màn hình", () => {
+  it("auth-page là cột hẹp, và .wrap căn giữa cột đó", () => {
+    expect(css).toMatch(/\.auth-page \{[^}]*max-width: calc\(26rem/);
+    expect(css).toMatch(/\.wrap \{[^}]*margin-inline: auto/);
+  });
+  it.each(["sign-in", "vao", "join", "sign-out", "consent"])("/%s dùng auth-page", (p) => {
+    expect(doc(`src/app/[locale]/${p}/page.tsx`)).toMatch(/className="wrap page auth-page/);
+  });
+});
+
+describe("PX9: bớt vẻ AI", () => {
+  it("trang chủ không có nhãn nhỏ phía trên tiêu đề, không có mảng nền màu thương hiệu", () => {
+    expect(trang).not.toMatch(/eyebrow|className="band/);
+    expect(css).not.toMatch(/background: var\(--brand\)/);
+  });
+  it("hình minh hoạ là màn hình sản phẩm và luôn ghi là dữ liệu mẫu", () => {
+    const xem = doc("src/components/trang/XemTruocSanPham.tsx");
+    expect(xem).toContain("<ResultBlock />");
+    expect(vi.sample.label).toMatch(/Dữ liệu mẫu/);
+    expect(en.sample.label).toMatch(/Sample data/);
+  });
+  it("lời trang chủ không dùng gạch dài và không nêu số liệu", () => {
+    for (const h of [vi.home, en.home]) expect(JSON.stringify(h).replace(/"p\d"/g, "")).not.toMatch(/—|\d/);
+  });
+});
+
+describe("PX14: lợi ích trước, tự thử cuối trang", () => {
+  it("thứ tự: mở đầu, lợi ích, lối vào, đăng ký, rồi ba demo; không demo nào đứng trước", () => {
+    const vt = ['className="hero"', "<LoiIch />", 'id="people-h"', 'id="cta-h"', "<HocSinhLazy />", "<CaTruongLazy />", "<ThayCoLazy />"].map((x) => trang.indexOf(x));
+    expect(vt.every((v) => v > 0)).toBe(true);
+    expect(vt).toEqual([...vt].sort((a, b) => a - b));
+    expect(trang.slice(vt[6])).not.toContain("<section");
+  });
+  it("phần mở đầu là mục riêng: cao trọn màn hình đầu, có đường kẻ ngăn với ô lợi ích", () => {
+    expect(css).toMatch(/\.hero \{[^}]*min-block-size: calc\(100svh - var\(--header-h\)[^}]*border-block-end: 1px solid/);
+  });
+  it("ô xếp cả trường đứng đầu và rộng nhất; con số lấy từ mô phỏng, có ghi là dữ liệu mô phỏng", () => {
+    const o = doc("src/components/trang/LoiIch.tsx");
+    expect(o.indexOf("o-chinh")).toBeLessThan(o.indexOf("o-ly-do"));
+    expect(css).toMatch(/\.o-chinh \{ grid-column: span 4;/);
+    expect(o).toContain("soSanh.nhanh.doi");
+    expect(o).toContain('p("moPhong")');
+  });
+});

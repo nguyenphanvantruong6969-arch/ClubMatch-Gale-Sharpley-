@@ -28,7 +28,7 @@ in an hour, most students get a top-2 choice, and nobody has to ask "why did I g
 loud: nothing hidden, nothing rushed. Voice is plain Vietnamese (English second), short sentences, no jargon on
 student and parent surfaces; precise terms only on the research page. Emotional goal: a student closes the result
 page thinking "that makes sense", not "I was unlucky and nobody will tell me why".
-Visual identity continues the kiosk's: terracotta circle logo with radiating lines, Be Vietnam Pro, warm paper and
+Visual identity continues the kiosk's: terracotta circle logo with radiating lines, Be Vietnam Pro, neutral paper and
 ink, moss and gold accents.
 
 ## Anti-references

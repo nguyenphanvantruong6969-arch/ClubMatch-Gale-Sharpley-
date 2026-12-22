@@ -1,5 +1,61 @@
 # CHANGELOG
 
+## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối
+
+- Truong: «Hãy để phần thử nghiệm ở cuối cùng, phần đầu thì hãy cho ng dùng bt lợi ích và pitch về tính năng… Tính năng nổi bật nhất ô to nhất».
+- `web/src/components/trang/LoiIch.tsx` (mới): bảy ô lợi ích; ô lớn nhất là xếp cả trường trong một lần, kèm hình tĩnh 20 câu lạc bộ dựng từ `ca_truong.ts` (dữ liệu mô phỏng, có ghi rõ); ô nhì là lý do cho từng học sinh.
+- `web/src/app/[locale]/page.tsx`: mở đầu, lợi ích, lối vào, đăng ký trường, rồi ba demo ở cuối. Mục năm câu hỏi của trường gộp vào các ô. `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Rút chữ theo Truong («hơi nhiều chữ, bạn rút gọn lại được không»): mỗi ô một câu ngắn, ba lối vào ở đầu trang chỉ còn liên kết, `ResultBlock` có `gon` (mặc định như cũ).
+- Chỉnh khoảng cách theo ảnh Truong gửi: hình chấm thẳng lề với tiêu đề, ba ô bên phải cao bằng ô lớn, phần đầu trang tách khỏi mục lợi ích. Phần đầu trang thành mục riêng, cao trọn màn hình đầu tiên, tiêu đề to hơn, có đường kẻ ngăn với mục lợi ích.
+- Tests: `web/tests/px9_trang_chu.test.ts` thêm PX14 (thứ tự trang, ô lớn nhất, nhãn dữ liệu mô phỏng).
+
+## 2026-12-22 — PX13 (web): sửa theo người dùng thử đóng vai (vòng 1)
+
+- Truong nhờ một phiên khác đóng vai người dùng; đây là AI đóng vai, không phải khảo sát.
+- Trang đầu: hình cả trường chuyển lên ngay sau phần đầu, cột có tên, giải thích tại chỗ các bạn chưa có chỗ, bảng đối chiếu với cách ai nhanh thì được (ghi cả chỗ cách kia hơn). `HocSinhDemo`: chọn điểm Robot, nộp sau cùng, so ngay với ai nhanh thì được.
+- `BangDongYCookie.tsx`: bản tóm tắt còn một dải thấp; từ chối và chấp nhận vẫn cùng kiểu, cùng cỡ; bản đầy đủ ở «Chọn từng loại».
+- Vòng 2: bảng đối chiếu nằm ngay dưới các chấm, có khung sẵn trước khi chạy; tên cột có cả trên điện thoại; hình cả trường bỏ khung xám; khi hai cách ra như nhau thì nói thẳng; phần đầu trang ghi đây là dự án nghiên cứu của học sinh.
+- Vòng 3: câu kết của hình cả trường nêu luôn số bạn đổi câu lạc bộ; giải thích câu lạc bộ tự do; nói số bốc thăm nhỏ được xét trước; bỏ từ «hạt giống», «mã cam kết» ở trang đầu; bước 3 ngắn lại. `SoSanhDemo` chuyển sang «Cách hoạt động» vì trang đầu đã có bảng đối chiếu; trên điện thoại demo đầu đứng trước các liên kết phụ.
+- Vòng 4: phiếu nộp ở demo đầu thành chấm «Bạn» trong hình cả trường (`web/src/lib/demo/phieu_ban.ts`, chỉ trong bộ nhớ trang; `themBan`); con số ở câu kết to hơn; lời giải thích các chấm còn lại chuyển xuống dưới hình; ghi rõ demo chưa kể huy chương.
+- Vòng 5 (cuối): đổi câu dẫn sang hình cả trường, nói rõ đó là ví dụ khác và vì sao con số lệch theo phiếu. Điểm phiên thử qua năm vòng: phó hiệu trưởng 7 lên 8, học sinh 5 lên 7, giám khảo 6 lên 7.
+- Bên soát: câu về bốc thăm chỉ hứa điều kiểm tra được (con số tạo dãy bốc thăm, không phải cả dãy); hộp cookie nói đúng thứ được ghi (bỏ «trang tải chậm», thêm ba mốc vào mã, mở phiếu, nộp phiếu) và nhắc cookie thiết yếu luôn bật; thẻ mẫu và bước 3 nhắc huy chương trước số bốc thăm.
+- Lý do trong hình cả trường không đổi giữa chừng; thẻ kết quả mẫu khớp với lời về số bốc thăm.
+- Tests: `web/tests/px5_mo_phong.test.ts` thêm PX13 (bảng đối chiếu, vai nộp sau cùng, bằng điểm thì xét bốc thăm).
+
+## 2026-12-22 — PX12 (web): năm demo nhỏ thay bảng ghế
+
+- Truong: «Cái demo còn đang hơi ngượng ngạo», rồi chọn bảy trong mười ý tưởng; gom thành năm demo, mỗi demo một việc.
+- Trang đầu (`web/src/app/[locale]/page.tsx`): `HocSinhDemo` (tự xếp nguyện vọng, nộp, xem vào đâu và vì sao), `SoSanhDemo` (ai nhanh thì được so với ClubMatch, đổi giờ nộp), `ThayCoDemo` (bấm tên học sinh để xem lý do).
+- Trang Cách hoạt động (`how-it-works/page.tsx`): `ClbDemo` (câu lạc bộ đủ chỗ, ai phải nhường) và `CaTruongDemo` (800 học sinh, 20 câu lạc bộ, dữ liệu mô phỏng ghi rõ); phần kết quả mẫu dùng `XemTruocSanPham`.
+- `web/src/lib/demo/`: thêm `duong_di.ts`, `nhanh_tay.ts`, `ca_truong.ts`; kết quả đều từ `runDemo`, engine không đổi. Xoá `GsMoPhong*` của PX11. `web/src/components/trang/MoPhong.css`: chiều cao cố định theo SP1.
+- Tests: `web/tests/px5_mo_phong.test.ts` thay các ca về cách tải bảng ghế bằng ca PX12 (đường đi khớp kết quả kiosk ở 3 tình huống; mọi thứ tự nộp cho cùng kết quả; cả trường không vượt chỗ).
+
+## 2026-12-22 — PX11 (web): làm lại trang đầu và mô phỏng Gale–Shapley
+
+- Truong: «mấy cái slogan quảng cáo còn hơi dở… hãy redesign landing page», «mô phỏng gale shapley có thể được thiết kế tốt hơn». Lời văn viết lại theo ba câu hỏi của Harry Dry (hình dung được không, kiểm chứng được không, nơi khác nói y vậy được không); không thêm số liệu, lời khen hay khách hàng bịa.
+- `web/src/app/[locale]/page.tsx`: tiêu đề «Đăng ký câu lạc bộ, không cần nhanh tay.» (Truong chọn từ mười câu); bảng ghế ngay dưới; rồi màn hình học sinh, năm câu trường hay bị hỏi, lối vào theo vai, đăng ký trường.
+- `web/src/components/trang/GsMoPhong.tsx`, `.css`, `GsMoPhongLazy.tsx`: thay sơ đồ chấm và đường bằng bảng ghế (mỗi cột một câu lạc bộ, đúng số chỗ, học sinh trượt vào hoặc bị đẩy ra); 6 khung thay cho từng sự kiện; bấm một bạn để xem lý do. Có sẵn trong HTML, tự chạy một lần khi hiện ra; người chọn giảm chuyển động thì không tự chạy.
+- `web/src/lib/demo/khung.ts` (mới): gộp sự kiện của `runDemo` thành khung; `engine.ts` chỉ thêm `export` cho `order`, không đổi thuật toán.
+- Tests: `web/tests/px5_mo_phong.test.ts` thêm PX11 (khung cuối khớp engine và kết quả kiosk ở cả 3 tình huống, không vượt số chỗ, khớp `viewAt`); ca «chỉ tải khi gần màn hình» và «danh sách tĩnh khi giảm chuyển động» đổi theo thiết kế mới.
+
+## 2026-12-22 — PX10 (web): rà toàn bộ câu chữ, bỏ câu thừa và câu ngượng
+
+- Truong: «quét toàn bộ các phrasing và các câu trên website, bao gồm cả ở các tab tính năng… sửa các câu thừa thãi và các câu có phrasing có vẻ ngượng». Đã đọc cả 2.282 chuỗi mỗi ngôn ngữ; sửa khoảng 720 câu tiếng Việt và 490 câu tiếng Anh ở mọi trang (công khai, học sinh, giáo viên, quản trị, phụ huynh).
+- Sửa lỗi gọi nhầm người: sau PX3-FIX1, hơn 20 câu của giáo viên và quản trị gọi học sinh là «bạn»; nay là «học sinh». Giáo viên được gọi thống nhất là «thầy cô».
+- Thống nhất từ: giai đoạn «Khiếu nại» (không còn «phúc khảo»), chính tả «khoá, xoá, huỷ, uỷ»; tiếng Anh dùng «session», «registration», «waiting list», «Free club», «seat». Bớt từ kỹ thuật ở trang quản trị.
+- `web/src/lib/thong_bao/email.ts`: thư nhắc 48 giờ ghi «Còn dưới 2 ngày» (trước ghi «Còn 2 ngày»). `web/public/offline.html` ngắn lại.
+- Giữ nguyên: văn bản pháp lý (quyền riêng tư, điều khoản, thoả thuận dữ liệu), hộp cookie, và `ketQua.lyDo` tiếng Việt (khớp từng chữ với phần mềm trên máy trường). Không đổi khoá, tham số hay logic.
+- Tệp: `web/messages/{vi,en}.json`, `web/src/lib/thong_bao/email.ts`, `web/public/offline.html`. Tests: `web/tests/tu_vung.test.ts` (thêm nhóm PX10).
+
+## 2026-12-22 — PX9 (web): trang đầu có nút đăng nhập và lợi ích, trang đăng nhập nằm giữa, bớt «vẻ AI»
+
+- Truong: «trang đăng nhập trên desktop cũng phải được căn ở giữa», «trang đầu tiên phải có nút đăng nhập và trải nghiệm rõ ràng», «phải có lợi ích», «deslop trang web». Bốn lựa chọn Truong duyệt: giữ cam ở logo và đổi nền; nói với nhà trường trước; nút Đăng nhập + Chạy thử; bớt hiệu ứng, dùng hình sản phẩm, viết lại chữ, rút gọn trang.
+- Trang chủ `web/src/app/[locale]/page.tsx`: tiêu đề nêu lợi ích, nút «Đăng nhập» (đã đăng nhập thì «Trang của tôi»), «Chạy thử», lối vào bằng mã cá nhân và đăng ký trường; bốn lợi ích cho nhà trường; mỗi nhóm giáo viên / học sinh / phụ huynh một dòng. Hình đầu trang là phiếu nguyện vọng và kết quả với dữ liệu mẫu (`web/src/components/trang/XemTruocSanPham.tsx`). Phần dành cho giám khảo chuyển sang trang Nghiên cứu; bốn bước đã có ở «Cách hoạt động» nên bỏ khỏi trang chủ.
+- `web/src/app/globals.css`: `.auth-page` là một cột hẹp giữa màn hình (đăng nhập, vào bằng mã, tham gia, đăng xuất, đồng ý). Màn hẹp: nút tài khoản luôn ở đầu trang, sáng / đêm và ngôn ngữ vào menu, logo không còn bị ép mất. Hộp cookie nhỏ lại (góc phải trên màn rộng), hai nút từ chối / chấp nhận vẫn ngang hàng.
+- `web/src/app/tokens.css`, `DESIGN.md`: màu trung tính là xám thuần ở cả hai giao diện; `che_do.ts`, `manifest.ts`, `global-error.tsx`, `offline.html` theo cùng màu.
+- `web/src/app/motion.css`: bỏ chữ lấp lánh, đốm sáng, thẻ nghiêng, nút hút chuột, vệt viền, quầng sáng, hiện dần khi cuộn, thanh tiến độ cuộn; xoá các thành phần tương ứng và `web/src/lib/chuyen_dong/tro_chuot.ts`.
+- Tests: mới `web/tests/px9_trang_chu.test.ts`; `chuyen_dong.test.ts`, `px2_che_do_toi.test.ts` bỏ ca của phần đã xoá (hiệu ứng theo con trỏ, băng màu sét), `ung_dung_cai_dat.test.ts` theo màu mới. Mọi ca tương phản WCAG giữ nguyên.
+
 ## 2026-12-21 — SP1 (web): khoảng cách cố định khi chuyển chế độ, tab, trang
 
 - Truong: «make the spacing constant… 10x more constant, especially when switching between modes or tabs». `web/src/app/globals.css`: `html { scrollbar-gutter: stable }` (thanh cuộn không làm nội dung nhảy ngang giữa trang dài và ngắn); `body` là cột cao tối thiểu `100dvh`, `main` co giãn, chân trang luôn nằm đáy (trang ngắn như /vao không bị chân trang trôi lên).

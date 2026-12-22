@@ -12,7 +12,6 @@ export default function SiteHeader() {
   const t = useTranslations();
   return (
     <header className="site-header">
-      <div className="scroll-progress" aria-hidden="true" />
       <div className="wrap">
         <Link href="/" className="brand">
           <Logo />
@@ -23,8 +22,8 @@ export default function SiteHeader() {
           <NavLinks />
         </nav>
         <div className="header-tools">
-          <ChuyenCheDo />
-          <LocaleSwitch />
+          <span className="cd-rong"><ChuyenCheDo /></span>
+          <span className="cd-rong"><LocaleSwitch /></span>
           <TaiKhoanNav kieu="dau" />
           <MenuPopover />
         </div>

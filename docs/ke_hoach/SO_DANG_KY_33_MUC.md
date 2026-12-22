@@ -864,3 +864,9 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX6** — Thẻ «Vì sao em vào CLB này?» trên trang kết quả (chỉ dữ liệu đã có) · M · xong, chờ CI.
 - **PX7** — Bảng lệnh Ctrl/⌘K cho quản trị và giáo viên · S · xong; chờ CI (20/12/2026).
 - **PX8** — Trau chuốt giao diện kiosk (không thêm phụ thuộc, kết quả giữ nguyên từng byte) · M · xong, chờ CI (nhánh `claude/px8-kiosk-dep`).
+- **PX9** — Trang đầu có đăng nhập và lợi ích, trang đăng nhập nằm giữa, bớt vẻ AI (nền trung tính, bỏ hiệu ứng trang trí) · M · xong, chờ CI (22/12/2026).
+- **PX10** — Rà toàn bộ câu chữ web (vi/en): bỏ câu thừa, câu ngượng, câu gọi nhầm người · M · xong, chờ CI (22/12/2026).
+- **PX11** — Làm lại trang đầu và mô phỏng Gale–Shapley dạng bảng ghế, bấm một bạn để xem lý do · M · xong, chờ CI (22/12/2026).
+- **PX12** — Năm demo nhỏ thay bảng ghế: bạn là học sinh, so với ai nhanh thì được, bàn thầy cô, bạn là câu lạc bộ, cả trường · M · xong, chờ CI (22/12/2026).
+- **PX13** — Sửa trang đầu theo phiên người dùng thử đóng vai, năm vòng · M · chờ duyệt (22/12/2026).
+- **PX14** — Trang đầu: ô lợi ích và tính năng lên trước, phần tự thử xuống cuối · S · chờ duyệt (22/12/2026).

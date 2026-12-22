@@ -68,13 +68,21 @@ export default function BangDongYCookie() {
     );
   }
   return (
-    <section className="cookie-bar" aria-labelledby="ck-tieu-de">
+    <section className={che === "tomTat" ? "cookie-bar cookie-gon" : "cookie-bar"} aria-labelledby="ck-tieu-de">
       <div className="wrap cookie-in">
         <h2 id="ck-tieu-de" ref={tieuDe} tabIndex={-1}>
           {t("tieuDe")}
         </h2>
-        <p>{t("moTa")}</p>
-        <p className="muted small">{t("treEm")}</p>
+        {che === "tomTat" ? (
+          <p>
+            {t("tomTat")} {t("treEm")} {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
+          </p>
+        ) : (
+          <>
+            <p>{t("moTa")}</p>
+            <p className="muted small">{t("treEm")}</p>
+          </>
+        )}
         {che === "tuyChon" && (
           <div className="cookie-loai">
             <label className="cookie-hang">
@@ -98,9 +106,9 @@ export default function BangDongYCookie() {
             </label>
           </div>
         )}
-        <p className="muted small">
-          {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
-        </p>
+        {che === "tuyChon" && (
+          <p className="muted small">{t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}</p>
+        )}
         <div className="cookie-nut">
           <button type="button" className="btn btn-line" onClick={() => luu(false)}>
             {t("tuChoi")}

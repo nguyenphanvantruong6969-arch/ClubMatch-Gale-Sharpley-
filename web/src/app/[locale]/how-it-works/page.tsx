@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import ResultBlock from "@/components/ResultBlock";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import { ClbLazy, SoSanhLazy } from "@/components/trang/MoPhongLazy";
+import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,7 +45,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         <h1>{m("/how-it-works.title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <ol className="flow reveal-group">
+      <ol className="flow">
         {STEPS.map((s, i) => (
           <li key={s} className="flow-step">
             <span className="flow-num num" aria-hidden="true">
@@ -52,11 +55,23 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
               <h2>{t(`steps.${s}.name`)}</h2>
               <p>{t(`steps.${s}.body`)}</p>
               {s === "s1" && <StepOneDetail />}
+              {s === "s3" && (
+                <TinNhanKhach ns={NS_TRANG.moPhong}>
+                  <ClbLazy />
+                </TinNhanKhach>
+              )}
             </div>
           </li>
         ))}
       </ol>
-      <section className="section example reveal">
+      <section className="section" aria-labelledby="gio-h">
+        <h2 id="gio-h">{t("gioTitle")}</h2>
+        <p>{t("gioBody")}</p>
+        <TinNhanKhach ns={NS_TRANG.moPhong}>
+          <SoSanhLazy />
+        </TinNhanKhach>
+      </section>
+      <section className="section example">
         <div>
           <h2>{t("exampleTitle")}</h2>
           <p>{t("exampleBody")}</p>
@@ -66,7 +81,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
             </Link>
           </p>
         </div>
-        <ResultBlock />
+        <XemTruocSanPham />
       </section>
     </div>
   );
