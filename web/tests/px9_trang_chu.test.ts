@@ -67,3 +67,25 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
     expect(o).toContain('p("moPhong")');
   });
 });
+
+describe("PX15: theo ảnh Truong gửi", () => {
+  const demo = (f: string) => doc(`src/components/trang/${f}`);
+  it("mục lợi ích không còn tiêu đề nhìn thấy, trình đọc màn hình vẫn có tên mục", () => {
+    expect(trang).toContain('<h2 id="loi-h" className="visually-hidden">');
+  });
+  it("tên và điểm trong ngoặc luôn cùng một dòng, ở cả hai ngôn ngữ", () => {
+    const c = demo("demo_chung.tsx");
+    expect(c).toContain('x.replace(/ /g, "\\u00a0")');
+    expect(c).toContain("dinh(`${sv(x).name} (${so(x, c.club)})`)");
+  });
+  it("demo giáo viên: lời Việt và Anh cùng ý, bấm tên để đọc lý do", () => {
+    expect(vi.home.phone).toEqual({ title: "Thử làm giáo viên", body: "Bấm tên học sinh để đọc lý do." });
+    expect(en.home.phone).toEqual({ title: "Try it as a teacher", body: "Tap a student's name to read the reason." });
+  });
+  it("chữ phụ đậm hơn trước; chuyển động của demo chỉ chạy khi không chọn giảm chuyển động", () => {
+    const m = doc("src/app/tokens.css").match(/--c-ink-soft:\s*oklch\(([\d.]+)/);
+    expect(Number(m![1])).toBeLessThanOrEqual(0.33);
+    const mp = demo("MoPhong.css");
+    expect(mp.indexOf("animation: mp-hien")).toBeGreaterThan(mp.indexOf("prefers-reduced-motion: no-preference"));
+  });
+});

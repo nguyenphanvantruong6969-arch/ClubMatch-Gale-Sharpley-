@@ -209,7 +209,7 @@
     },
     "phone": {
       "title": "Try it as a teacher",
-      "body": "Tap a student to read the reason."
+      "body": "Tap a student's name to read the reason."
     }
   },
   "sample": {
@@ -2964,6 +2964,7 @@
       "loai": "did not get in",
       "duoc": "placed",
       "thua": "not needed",
+      "khong": "you did not pick this",
       "chua": "not reached yet",
       "giu": "holding a seat for now"
     },

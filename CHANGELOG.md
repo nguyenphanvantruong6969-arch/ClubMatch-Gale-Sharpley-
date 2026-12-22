@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-22 — PX15 (web): khoảng cách, chữ xám và demo giáo viên theo ảnh Truong gửi
+
+- Truong: bỏ dòng «Trường được lợi gì»; khoảng cách chưa ổn, giao diện chưa mượt; «Thử làm giáo viên, bấm tên học sinh để ĐỌC lý do», không để ngoặc rớt dòng, Việt và Anh đồng bộ; chữ xám nổi bật hơn.
+- `web/src/app/[locale]/page.tsx`: tiêu đề mục lợi ích chỉ còn cho trình đọc màn hình.
+- `web/src/components/trang/demo_chung.tsx`: tên kèm điểm hoặc số bốc thăm trong ngoặc luôn cùng một dòng. `LoTrinh` có `khong` (mặc định không có) để liệt kê câu lạc bộ không chọn.
+- `HocSinhDemo.tsx`, `ThayCoDemo.tsx`, `MoPhong.css`: bớt khoảng trống trong thẻ kết quả, hai nút cạnh nhau, danh sách tên cao bằng thẻ lý do, câu trả lời mới hiện dần 200 ms, chiều cao không đổi ở máy tính lẫn điện thoại.
+- `web/src/app/globals.css`, `ui.css`, `layout.tsx`: tiêu đề demo đứng yên khi cuộn, màn vừa xếp một cột, cuộn mượt tới mục (tắt khi giảm chuyển động).
+- `web/src/app/tokens.css`, `DESIGN.md`, `web/public/offline.html`: chữ phụ đậm hơn (8,8:1 lên khoảng 11,7:1), áp dụng cả gợi ý và nhãn nhỏ trên toàn trang web.
+- Tests: `web/tests/px9_trang_chu.test.ts` thêm PX15.
+
 ## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối
 
 - Truong: «Hãy để phần thử nghiệm ở cuối cùng, phần đầu thì hãy cho ng dùng bt lợi ích và pitch về tính năng… Tính năng nổi bật nhất ô to nhất».
