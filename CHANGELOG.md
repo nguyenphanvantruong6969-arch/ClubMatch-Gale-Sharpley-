@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-22 — PX12 (web): năm demo nhỏ thay bảng ghế
+
+- Truong: «Cái demo còn đang hơi ngượng ngạo», rồi chọn bảy trong mười ý tưởng; gom thành năm demo, mỗi demo một việc.
+- Trang đầu (`web/src/app/[locale]/page.tsx`): `HocSinhDemo` (tự xếp nguyện vọng, nộp, xem vào đâu và vì sao), `SoSanhDemo` (ai nhanh thì được so với ClubMatch, đổi giờ nộp), `ThayCoDemo` (bấm tên học sinh để xem lý do).
+- Trang Cách hoạt động (`how-it-works/page.tsx`): `ClbDemo` (câu lạc bộ đủ chỗ, ai phải nhường) và `CaTruongDemo` (800 học sinh, 20 câu lạc bộ, dữ liệu mô phỏng ghi rõ); phần kết quả mẫu dùng `XemTruocSanPham`.
+- `web/src/lib/demo/`: thêm `duong_di.ts`, `nhanh_tay.ts`, `ca_truong.ts`; kết quả đều từ `runDemo`, engine không đổi. Xoá `GsMoPhong*` của PX11. `web/src/components/trang/MoPhong.css`: chiều cao cố định theo SP1.
+- Tests: `web/tests/px5_mo_phong.test.ts` thay các ca về cách tải bảng ghế bằng ca PX12 (đường đi khớp kết quả kiosk ở 3 tình huống; mọi thứ tự nộp cho cùng kết quả; cả trường không vượt chỗ).
+
 ## 2026-12-22 — PX11 (web): làm lại trang đầu và mô phỏng Gale–Shapley
 
 - Truong: «mấy cái slogan quảng cáo còn hơi dở… hãy redesign landing page», «mô phỏng gale shapley có thể được thiết kế tốt hơn». Lời văn viết lại theo ba câu hỏi của Harry Dry (hình dung được không, kiểm chứng được không, nơi khác nói y vậy được không); không thêm số liệu, lời khen hay khách hàng bịa.

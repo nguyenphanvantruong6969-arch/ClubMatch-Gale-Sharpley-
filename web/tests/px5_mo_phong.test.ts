@@ -3,7 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
-import { runDemo } from "../src/lib/demo/engine";
+import { chayTruong, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "../src/lib/demo/ca_truong";
+import { duongDi, lyDoCuoi } from "../src/lib/demo/duong_di";
+import { order, runDemo } from "../src/lib/demo/engine";
+import { aiNhanhThiDuoc, THU_TU } from "../src/lib/demo/nhanh_tay";
 import { SCENARIOS } from "../src/lib/demo/scenarios";
 import { dungKhung } from "../src/lib/demo/khung";
 import { viewAt } from "../src/lib/demo/view";
@@ -27,35 +30,101 @@ describe("PX5 groupByRound", () => {
   it("empty input gives no groups", () => expect(groupByRound([])).toEqual([]));
 });
 
-describe("PX5 landing wiring", () => {
-  it("the landing page does not import the engine or fixtures directly (lazy)", () => {
-    const page = read("src/app/[locale]/page.tsx");
-    expect(page).toContain("GsMoPhongLazy");
-    expect(page).not.toMatch(/lib\/demo\//);
-    expect(page).not.toMatch(/GsMoPhong["']/);
+// PX12 (Truong, 2026-12-22, chọn bảy ý tưởng demo): bảng ghế PX11 được thay bằng năm demo nhỏ, mỗi demo một việc.
+const DEMO = ["HocSinhDemo", "SoSanhDemo", "ThayCoDemo", "ClbDemo", "CaTruongDemo"];
+describe("PX12 landing wiring", () => {
+  it("pages do not import the engine or fixtures directly, each demo is its own chunk", () => {
+    for (const f of ["page.tsx", "how-it-works/page.tsx"]) {
+      const page = read(`src/app/[locale]/${f}`);
+      expect(page).toContain("MoPhongLazy");
+      expect(page).not.toMatch(/lib\/demo\//);
+    }
+    const w = read("src/components/trang/MoPhongLazy.tsx");
+    for (const d of DEMO) expect(w).toContain(`import("./${d}")`);
   });
-  // PX11 (Truong, 2026-12-22, làm lại trang đầu): bảng ghế nằm ở đầu trang nên có sẵn trong HTML; mã vẫn ở gói riêng, chỉ tự chạy khi đã hiện.
-  it("the wrapper keeps the heavy part in its own chunk and only lets it play once it is on screen", () => {
-    const w = read("src/components/trang/GsMoPhongLazy.tsx");
-    expect(w).toMatch(/import\(["']\.\/GsMoPhong["']\)/);
-    expect(w).toContain("IntersectionObserver");
-  });
-  it("reduced motion never autoplays or slides, and the data is labelled as illustrative", () => {
-    const c = read("src/components/trang/GsMoPhong.tsx");
-    expect(c).toContain("prefers-reduced-motion");
-    expect(c).toMatch(/thay && !reduced/);
-    expect(c).toContain(`useTranslations("px5")`);
-    expect(c).toContain(`t("label")`);
-    const css = read("src/components/trang/GsMoPhong.css");
+  it("nothing autoplays; motion only without reduced motion; every demo is labelled as illustrative or simulated", () => {
+    for (const d of DEMO) {
+      const c = read(`src/components/trang/${d}.tsx`);
+      expect(c).toContain(`useTranslations("px5")`);
+      expect(c).toMatch(/t\("(label|truong\.moPhong)"\)/);
+      expect(c).not.toContain("IntersectionObserver");
+    }
+    expect(read("src/components/trang/CaTruongDemo.tsx")).toMatch(/if \(giam\) return setVong/);
+    const css = read("src/components/trang/MoPhong.css").replace(/\/\*[\s\S]*?\*\//g, "");
     const giam = css.indexOf("prefers-reduced-motion: no-preference");
     expect(giam).toBeGreaterThan(0);
     expect(css.slice(0, giam)).not.toMatch(/transition|animation/);
   });
   it("uses only the engine events (no own matching logic)", () => {
-    const c = read("src/components/trang/GsMoPhong.tsx");
-    expect(c).toContain("runDemo");
-    expect(c).toContain("dungKhung");
-    expect(c).not.toMatch(/\.sort\(/);
+    for (const d of DEMO) expect(read(`src/components/trang/${d}.tsx`)).not.toMatch(/\.sort\(/);
+    expect(read("src/lib/demo/duong_di.ts")).toContain("runDemo");
+  });
+});
+
+const CO_BAN = SCENARIOS.find((s) => s.id === "co-ban")!;
+describe("PX12 duongDi", () => {
+  for (const sc of SCENARIOS) {
+    it(`${sc.id}: khớp kết quả kiosk, và ai giữ chỗ đều được xét trước bạn bị từ chối`, () => {
+      for (const s of sc.students) {
+        const d = duongDi(sc.clubs, sc.students, s.id);
+        expect(d.find((c) => c.tt === "duoc")?.club ?? null).toBe(sc.expected.assignment[s.id]);
+        for (const c of d) if (c.tt === "loai") {
+          const hang = order(sc.students, c.club);
+          expect(c.giu).toHaveLength(sc.clubs.find((x) => x.id === c.club)!.capacity);
+          for (const g of c.giu!) expect(hang.indexOf(g)).toBeLessThan(hang.indexOf(s.id));
+        }
+      }
+    });
+  }
+  it("vai người xem (Chi): đổi thứ tự thích thì kết quả đổi theo", () => {
+    const vao = (prefs: string[]) => runDemo(CO_BAN.clubs, CO_BAN.students.map((s) => (s.name !== "Chi" ? s : { ...s, prefs: prefs.map((club) => ({ club, score: club === "robot" ? 7 : null })) }))).assignment[CO_BAN.students.find((s) => s.name === "Chi")!.id];
+    expect(vao(["robot", "drama", "chess"])).toBe("drama");
+    expect(vao(["robot", "chess", "drama"])).toBe("chess");
+    expect(vao(["robot"])).toBeNull();
+  });
+});
+
+describe("PX12 so sánh giờ nộp", () => {
+  const { clubs, students } = CO_BAN;
+  it("ClubMatch cho cùng kết quả với mọi thứ tự nộp; ai nhanh thì được thì mỗi lần một khác", () => {
+    const nhanh = THU_TU.map((o) => {
+      expect([...o].sort()).toEqual(students.map((s) => s.id));
+      expect(runDemo(clubs, o.map((id) => students.find((s) => s.id === id)!)).assignment).toEqual(CO_BAN.expected.assignment);
+      const a = aiNhanhThiDuoc(clubs, students, o);
+      for (const c of clubs) expect(Object.values(a).filter((x) => x === c.id).length).toBeLessThanOrEqual(c.capacity);
+      return JSON.stringify(students.map((s) => a[s.id]));
+    });
+    expect(new Set(nhanh).size).toBe(THU_TU.length);
+  });
+  it("câu mở đầu đúng: An được 9 điểm, nộp chậm nên trượt, ClubMatch thì nhận", () => {
+    const an = students.find((s) => s.name === "An")!;
+    expect(an.prefs[0]).toEqual({ club: "robot", score: 9 });
+    expect(aiNhanhThiDuoc(clubs, students, THU_TU[0])[an.id]).not.toBe("robot");
+    expect(CO_BAN.expected.assignment[an.id]).toBe("robot");
+  });
+});
+
+describe("PX12 cả trường (mô phỏng)", () => {
+  it("cùng hạt giống cùng trường; không vượt chỗ; khung cuối đúng kết quả; ai còn giữ chỗ thì đứng yên", () => {
+    const t = taoTruong();
+    expect(taoTruong()).toEqual(t);
+    expect([t.students.length, t.clubs.length]).toEqual([SO_HS, SO_CLB]);
+    const kq = chayTruong(t);
+    const khung = viTriTheoVong(t.clubs, t.students, kq);
+    for (const s of t.students) expect(khung.at(-1)![s.id]?.club ?? null).toBe(kq.assignment[s.id]);
+    khung.forEach((k, i) => {
+      const o = Object.values(k).flatMap((v) => (v ? [`${v.club}:${v.o}`] : []));
+      expect(new Set(o).size).toBe(o.length);
+      if (i > 0) for (const s of t.students) { const a = khung[i - 1][s.id]; const b = k[s.id]; if (a && b && a.club === b.club) expect(b.o).toBe(a.o); }
+    });
+    // Lý do hiện khi xếp xong phải đúng với những bạn cuối cùng giữ chỗ, không phải với lúc bị từ chối.
+    const diem = (id: string, club: string) => t.students.find((s) => s.id === id)!.prefs.find((p) => p.club === club)?.score ?? null;
+    for (const e of kq.events) if (e.kind === "reject") {
+      const giu = Object.keys(kq.assignment).filter((id) => kq.assignment[id] === e.club);
+      const cao = giu.every((g) => (diem(g, e.club) ?? -1) > (diem(e.student, e.club) ?? -1));
+      expect(lyDoCuoi(t.students, giu, e.student, e.club)).toBe(cao ? "score" : "lottery");
+    }
+    for (const m of [vi, en]) expect(new Set(m.px5.truong.clb).size).toBe(SO_CLB);
   });
 });
 

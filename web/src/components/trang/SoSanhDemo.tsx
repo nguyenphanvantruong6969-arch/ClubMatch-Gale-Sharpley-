@@ -1,0 +1,61 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { runDemo } from "@/lib/demo/engine";
+import { aiNhanhThiDuoc, THU_TU } from "@/lib/demo/nhanh_tay";
+import { SC, useLoi } from "./demo_chung";
+
+const cachNhanh = (n: number) => aiNhanhThiDuoc(SC.clubs, SC.students, THU_TU[n % THU_TU.length]);
+/** Chạy thuật toán thật với học sinh xếp theo đúng thứ tự nộp đó, để thấy giờ nộp không làm đổi gì. */
+const cachClubMatch = (n: number) => runDemo(SC.clubs, THU_TU[n % THU_TU.length].map((id) => SC.students.find((s) => s.id === id)!)).assignment;
+
+/** PX12: cùng tám bạn, cùng nguyện vọng; bên trái ai nộp trước lấy chỗ trước, bên phải ClubMatch xếp. Bấm để đổi giờ nộp. */
+export default function SoSanhDemo() {
+  const t = useTranslations("px5");
+  const { sv, clb, ds } = useLoi(SC.students);
+  const [lan, setLan] = useState(0);
+
+  const soDoi = (f: (n: number) => Record<string, string | null>) => { const a = f(lan); const b = f(lan - 1); return SC.students.filter((s) => a[s.id] !== b[s.id]).length; };
+  const bang = (kieu: "nhanh" | "clubmatch", f: (n: number) => Record<string, string | null>) => {
+    const nay = f(lan);
+    const truoc = lan === 0 ? nay : f(lan - 1);
+    const doi = SC.students.filter((s) => nay[s.id] !== truoc[s.id]).length;
+    return (
+      <div className="mp-bang" data-kieu={kieu}>
+        <h3>{t(`ss.${kieu}`)}</h3>
+        <p className="mp-phu">{lan === 0 ? t(`ss.dau.${kieu}`) : t("ss.doi", { n: doi })}</p>
+        <dl>
+          {SC.clubs.map((c) => (
+            <div key={c.id}>
+              <dt>{clb(c.id)}</dt>
+              <dd>
+                {SC.students.filter((s) => nay[s.id] === c.id).map((s) => (
+                  <span key={s.id} data-doi={nay[s.id] !== truoc[s.id] || undefined}>{s.name}</span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    );
+  };
+
+  return (
+    <div className="mp mp-ss" role="group" aria-label={t("ss.nhan")}>
+      <div className="mp-gio">
+        <div>
+          <h3>{t("ss.thuTu")}</h3>
+          <ol>{THU_TU[lan % THU_TU.length].map((id) => <li key={id}>{sv(id).name}</li>)}</ol>
+        </div>
+        <button type="button" className="btn btn-secondary" onClick={() => setLan(lan + 1)}>{t("ss.nut")}</button>
+      </div>
+      {bang("nhanh", cachNhanh)}
+      {bang("clubmatch", cachClubMatch)}
+      <p className="visually-hidden" role="status">
+        {lan > 0 && t("ss.doc", { ds: ds(THU_TU[lan % THU_TU.length].map((id) => sv(id).name)), n: soDoi(cachNhanh), m: soDoi(cachClubMatch) })}
+      </p>
+      <p className="mp-mau"><strong>{t("label")}</strong> {t("ss.mau")}</p>
+    </div>
+  );
+}

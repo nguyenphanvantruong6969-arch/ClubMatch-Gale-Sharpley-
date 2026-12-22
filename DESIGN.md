@@ -121,7 +121,7 @@ Two registers share the tokens:
 - **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
   neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
   (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
-  one, and the **Seat Board** right below shows it; real product screens follow, labelled as sample data.
+  one, and the visitor fills in a sample form right beside it (PX12 **Small Demos**); all data labelled illustrative.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
   heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow, scroll reveal). The one moving
@@ -266,11 +266,12 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for school benefits and mechanism parts.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
-- **Seat Board (PX11, home page):** one column per club with exactly its number of seats (dashed slots), one tile per student.
-  Two frames per round: students ask, the club decides; whoever has no seat drops below "Hết chỗ" and moves on next round.
-  Tile states: asking (raised), held (moss), out (dashed); the selected tile has a clay ring. Lottery numbers carry the gold
-  dot, scores do not. Tapping a tile answers "Vì sao … được xếp như vậy?" beside the board. Plays once when seen; the board
-  keeps one height in every frame; reduced motion: no autoplay, no sliding, all controls still work.
+- **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
+  Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Ai nhanh thì được, so với ClubMatch* (change
+  the submission order: the left board changes, the right one never does), *Bàn của thầy cô* (tap a name, read the reason).
+  How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Cả trường* (800 simulated dots, 20 clubs). Nothing plays by
+  itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, and not under
+  reduced motion. Lottery numbers carry the gold dot, scores do not.
 - **Author placeholder:** a dashed Ink Quiet box with Paper Shade fill marks a section the project author writes (research question, results, commentary); it never holds drafted conclusions.
 
 ### Proposal Lines (brand motif)

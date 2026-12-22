@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import ResultBlock from "@/components/ResultBlock";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import { CaTruongLazy, ClbLazy } from "@/components/trang/MoPhongLazy";
+import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,10 +55,21 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
               <h2>{t(`steps.${s}.name`)}</h2>
               <p>{t(`steps.${s}.body`)}</p>
               {s === "s1" && <StepOneDetail />}
+              {s === "s3" && (
+                <TinNhanKhach ns={NS_TRANG.moPhong}>
+                  <ClbLazy />
+                </TinNhanKhach>
+              )}
             </div>
           </li>
         ))}
       </ol>
+      <section className="section" aria-labelledby="truong-h">
+        <h2 id="truong-h">{t("truongTitle")}</h2>
+        <TinNhanKhach ns={NS_TRANG.moPhong}>
+          <CaTruongLazy />
+        </TinNhanKhach>
+      </section>
       <section className="section example">
         <div>
           <h2>{t("exampleTitle")}</h2>
@@ -66,7 +80,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
             </Link>
           </p>
         </div>
-        <ResultBlock />
+        <XemTruocSanPham />
       </section>
     </div>
   );

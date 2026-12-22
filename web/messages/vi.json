@@ -134,11 +134,14 @@
       "register": "Đăng ký trường mới"
     },
     "sim": {
-      "how": "Đọc cách hoạt động"
+      "how": "Đọc cách hoạt động",
+      "more": "Tự đổi điểm và thứ tự nguyện vọng",
+      "title": "Đổi giờ nộp, kết quả vẫn vậy",
+      "body": "Khi xếp theo ai đăng ký trước, giờ nộp quyết định ai có chỗ. ClubMatch chờ hết hạn rồi mới xếp, nên nộp sớm hay muộn trong hạn cũng như nhau."
     },
     "phone": {
       "title": "Được xếp vào đâu, biết rõ vì sao",
-      "body": "Lúc đăng ký, học sinh xếp các câu lạc bộ theo thứ tự mình thích. Khi có kết quả, các bạn thấy mình vào đâu, vì sao, và số bốc thăm của mình."
+      "body": "Phụ huynh hỏi, thầy cô mở phiếu giải trình của học sinh là có câu trả lời. Học sinh xem lý do của riêng mình trên điện thoại."
     },
     "preview": {
       "title": "Nguyện vọng của bạn",
@@ -244,7 +247,8 @@
     },
     "exampleTitle": "Kết quả trông như thế này",
     "exampleBody": "Đây là dữ liệu mẫu. Số bốc thăm chỉ hiện khi chính nó quyết định kết quả.",
-    "ctaDemo": "Xem từng bước ở trang Chạy thử"
+    "ctaDemo": "Xem từng bước ở trang Chạy thử",
+    "truongTitle": "Xem cả trường được xếp"
   },
   "faq": {
     "lede": "Những điều học sinh, phụ huynh và nhà trường hay hỏi.",
@@ -2938,47 +2942,108 @@
   },
   "px5": {
     "label": "Dữ liệu minh hoạ.",
-    "labelNote": "Tám bạn, ba câu lạc bộ, xếp bằng thuật toán Gale–Shapley. Kết quả giống phần mềm đầy đủ.",
-    "stageLabel": "Mô phỏng Gale–Shapley",
-    "round": "Vòng {n}",
-    "ke": {
-      "dau": "Ai cũng xin vào câu lạc bộ mình thích nhất.",
-      "xin": "{ds} xin vào câu lạc bộ kế tiếp trong danh sách của mình.",
-      "het": "{club} chỉ có {n} chỗ. {ds} chưa vào được.",
-      "mat": "{ds} mất chỗ giữ tạm ở {club}, vì có bạn được xét trước.",
-      "xong": "Không còn ai bị từ chối. Xếp xong."
-    },
+    "labelNote": "Tám bạn, ba câu lạc bộ. Kết quả giống phần mềm đầy đủ. Trong ứng dụng, học sinh không thấy điểm hay số của bạn khác.",
     "xetDiem": "{n} chỗ, xét điểm",
     "xetSo": "{n} chỗ, xét số bốc thăm",
-    "hetCho": "Hết chỗ",
     "so": "số {n}",
     "diem": "{n} điểm",
-    "nut": "{ten}, {club}, {tt}, {so}",
-    "tt": {
-      "xin": "đang xin vào",
-      "giu": "đang được giữ chỗ",
-      "loai": "không còn chỗ"
-    },
-    "chay": "Chạy",
-    "dung": "Dừng",
-    "xemLai": "Xem lại",
-    "thanh": "Bước của mô phỏng",
-    "hoi": "Vì sao {ten} được xếp như vậy?",
     "kq": {
-      "xin": "đang xin",
-      "giu": "giữ chỗ tạm",
       "loai": "không vào được",
       "duoc": "được xếp",
+      "thua": "không cần tới",
       "chua": "chưa xét tới",
-      "thua": "không cần tới"
+      "giu": "đang giữ chỗ tạm"
     },
     "vi": {
-      "diem": "{n} chỗ đang do {ds} giữ. {ten} có {so}.",
-      "so": "{n} chỗ đang do {ds} giữ. {ten} có {so}, số nhỏ hơn được xét trước."
+      "diem": "{n} chỗ thuộc về {ds}. {ten} có {so}.",
+      "so": "{n} chỗ thuộc về {ds}. {ten} có {so}, số nhỏ hơn được xét trước.",
+      "duoc": "{ten} có {so}, đủ để giữ một trong {n} chỗ."
     },
-    "more": "Tự đổi điểm và thứ tự nguyện vọng",
-    "goiY": "Bấm vào một bạn trên bảng để xem lý do của bạn đó.",
-    "theo": "Nguyện vọng của {ten}"
+    "hs": {
+      "nhan": "Thử làm học sinh đăng ký câu lạc bộ",
+      "ban": "Bạn",
+      "title": "Bạn muốn vào đâu?",
+      "huongDan": "Bấm các câu lạc bộ theo thứ tự bạn thích.",
+      "cuaBan": "Bạn được {diem} điểm bài thi Robot và có số bốc thăm {so}.",
+      "nop": "Nộp phiếu",
+      "vao": "Bạn vào {club}",
+      "nv": "Đây là nguyện vọng thứ {n} của bạn.",
+      "chua": "Bạn chưa có chỗ",
+      "them": "Hãy chọn thêm câu lạc bộ rồi nộp lại.",
+      "lai": "Chọn lại",
+      "mau": "Bảy bạn khác đã nộp phiếu. Kết quả tính bằng thuật toán Gale–Shapley.",
+      "trong": "Hãy chọn ít nhất một câu lạc bộ."
+    },
+    "ss": {
+      "nhan": "So sánh hai cách xếp chỗ",
+      "thuTu": "Thứ tự nộp phiếu",
+      "nut": "Đổi giờ nộp",
+      "nhanh": "Ai nhanh thì được",
+      "clubmatch": "ClubMatch xếp",
+      "dau": {
+        "nhanh": "An được 9 điểm bài thi nhưng nộp chậm, nên hết chỗ Robot.",
+        "clubmatch": "An vào Robot nhờ điểm, không phải nhờ giờ nộp."
+      },
+      "doi": "{n, plural, =0 {Không ai đổi câu lạc bộ.} other {# bạn đổi câu lạc bộ, chỉ vì giờ nộp khác đi.}}",
+      "mau": "Cùng tám bạn, cùng nguyện vọng, chỉ khác giờ nộp.",
+      "doc": "Thứ tự nộp mới: {ds}. Ai nhanh thì được: {n} bạn đổi câu lạc bộ. ClubMatch: {m} bạn đổi."
+    },
+    "tc": {
+      "nhan": "Thử tra lý do như thầy cô",
+      "hoi": "Vì sao {ten} vào {club}?"
+    },
+    "clb": {
+      "nhan": "Thử làm câu lạc bộ",
+      "title": "Bạn là câu lạc bộ {club}",
+      "hoi": "Bạn có {n} chỗ và đã giữ đủ. Giờ {ten} tới xin. Ai phải nhường chỗ?",
+      "giu": "Đang giữ chỗ tạm",
+      "moi": "Vừa tới xin",
+      "goiY": "Bấm vào một bạn. Số bốc thăm nhỏ hơn được xét trước.",
+      "dung": "Đúng. {ten} có {so}, lớn nhất trong bốn bạn, nên nhường chỗ và xin câu lạc bộ kế tiếp.",
+      "sai": "Chưa đúng. {chon} có số nhỏ hơn {ten}. Người nhường là {ten}, vì {so} lớn nhất.",
+      "mau": "Chỗ chỉ được giữ tạm cho đến khi không còn ai bị từ chối."
+    },
+    "truong": {
+      "nhan": "Mô phỏng xếp chỗ cho cả trường",
+      "dau": "{n} bạn, {c} câu lạc bộ. Mỗi chấm là một bạn.",
+      "vong": "Vòng {n}. Ai chưa có chỗ thì xin câu lạc bộ kế tiếp.",
+      "xong": "Xong sau {n} vòng. {dau} bạn vào nguyện vọng đầu tiên, {chua} bạn chưa có chỗ.",
+      "nut": "Xếp cả trường",
+      "dung": "Dừng",
+      "lai": "Xếp lại từ đầu",
+      "khac": "Xem bạn khác",
+      "ban": "Bạn số {n}",
+      "cho": "Bấm vào một chấm để xem bạn khác.",
+      "vi": {
+        "score": "điểm thấp hơn",
+        "lottery": "số bốc thăm lớn hơn"
+      },
+      "moPhong": "Dữ liệu mô phỏng, không phải trường thật.",
+      "mau": "Trong phần mềm, bạn chưa có chỗ được xếp vào câu lạc bộ tự do còn chỗ.",
+      "clb": [
+        "Robot",
+        "Lập trình",
+        "Tranh biện",
+        "Khoa học",
+        "Toán",
+        "Tiếng Anh",
+        "Bóng rổ",
+        "Bóng đá",
+        "Cầu lông",
+        "Nhảy",
+        "Âm nhạc",
+        "Sân khấu",
+        "Mỹ thuật",
+        "Nhiếp ảnh",
+        "Báo chí",
+        "Cờ vua",
+        "Nấu ăn",
+        "Tình nguyện",
+        "Làm vườn",
+        "Đọc sách"
+      ],
+      "banO": "Bạn số {n}, {club}"
+    }
   },
   "px6": {
     "tieuDe": "Vì sao bạn vào câu lạc bộ này?",

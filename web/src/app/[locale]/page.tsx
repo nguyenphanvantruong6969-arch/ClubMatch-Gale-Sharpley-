@@ -3,8 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
-import GsMoPhongLazy from "@/components/trang/GsMoPhongLazy";
-import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
+import { HocSinhLazy, SoSanhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
@@ -22,12 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/");
 }
 
-/** PX11: mở bằng một câu ngắn, bảng ghế Gale–Shapley cho thấy ngay bên dưới; rồi màn hình học sinh, câu hỏi thường gặp của trường, lối vào. */
+/** PX12: cạnh tiêu đề là phiếu để người xem tự nộp; rồi so với cách ai nhanh thì được; rồi bàn của thầy cô; câu hỏi thường gặp; lối vào. */
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("home");
-  const tp = useTranslations("px5");
   return (
     <>
       <section className="hero" aria-labelledby="hero-h">
@@ -44,25 +42,37 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               <p>{t("hero.newSchool")} <Link href="/register-school">{t("hero.register")}</Link></p>
             </div>
           </div>
-          <div className="hero-san">
-            <TinNhanKhach ns={NS_TRANG.moPhong}>
-              <GsMoPhongLazy />
-            </TinNhanKhach>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <HocSinhLazy />
+          </TinNhanKhach>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="sim-h">
+        <div className="wrap aud-grid is-demo">
+          <div>
+            <h2 id="sim-h">{t("sim.title")}</h2>
+            <p>{t("sim.body")}</p>
             <p className="row-actions">
               <Link href="/how-it-works">{t("sim.how")}</Link>
-              <Link href="/demo">{tp("more")}</Link>
+              <Link href="/demo">{t("sim.more")}</Link>
             </p>
           </div>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <SoSanhLazy />
+          </TinNhanKhach>
         </div>
       </section>
 
       <section className="aud" aria-labelledby="phone-h">
-        <div className="wrap aud-grid is-phone">
+        <div className="wrap aud-grid is-demo">
           <div>
             <h2 id="phone-h">{t("phone.title")}</h2>
             <p>{t("phone.body")}</p>
           </div>
-          <XemTruocSanPham />
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <ThayCoLazy />
+          </TinNhanKhach>
         </div>
       </section>
 

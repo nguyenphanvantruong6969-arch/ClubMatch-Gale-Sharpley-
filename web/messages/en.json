@@ -134,11 +134,14 @@
       "register": "Register a new school"
     },
     "sim": {
-      "how": "Read how it works"
+      "how": "Read how it works",
+      "more": "Change the scores and choices yourself",
+      "title": "Change the timing, same result",
+      "body": "When clubs fill by who signs up first, timing decides who gets a seat. ClubMatch places everyone after the deadline, so applying early or late before it makes no difference."
     },
     "phone": {
       "title": "See where you got in, and why",
-      "body": "When signing up, students put the clubs in the order they like. When results are out, they see where they got in, why, and their lottery number."
+      "body": "A parent asks, you open the student's result sheet and read the answer. Students see their own reason on their phone."
     },
     "preview": {
       "title": "Your choices",
@@ -244,7 +247,8 @@
     },
     "exampleTitle": "What a result looks like",
     "exampleBody": "This is sample data. The lottery number appears only when it decided the result.",
-    "ctaDemo": "Watch each step in the demo"
+    "ctaDemo": "Watch each step in the demo",
+    "truongTitle": "Watch a whole school get placed"
   },
   "faq": {
     "lede": "What students, parents and schools often ask.",
@@ -2938,47 +2942,108 @@
   },
   "px5": {
     "label": "Illustrative data.",
-    "labelNote": "Eight students, three clubs, matched with the Gale–Shapley algorithm. Same result as the full software.",
-    "stageLabel": "Gale–Shapley simulation",
-    "round": "Round {n}",
-    "ke": {
-      "dau": "Everyone asks for the club they like most.",
-      "xin": "{ds} {so, plural, one {asks for the next club on their list} other {ask for the next club on their lists}}.",
-      "het": "{club} has only {n} seats. No seat for {ds}.",
-      "mat": "{ds} {so, plural, one {loses the held seat} other {lose their held seats}} at {club}, because someone goes first.",
-      "xong": "Nobody is turned away any more. Done."
-    },
+    "labelNote": "Eight students, three clubs. Same result as the full software. In the app, students never see anyone else's score or number.",
     "xetDiem": "{n} seats, by score",
     "xetSo": "{n} seats, by lottery",
-    "hetCho": "Full",
     "so": "number {n}",
     "diem": "score {n}",
-    "nut": "{ten}, {club}, {tt}, {so}",
-    "tt": {
-      "xin": "asking",
-      "giu": "seat held",
-      "loai": "no seat left"
-    },
-    "chay": "Play",
-    "dung": "Pause",
-    "xemLai": "Replay",
-    "thanh": "Simulation step",
-    "hoi": "Why did {ten} end up there?",
     "kq": {
-      "xin": "asking",
-      "giu": "held for now",
       "loai": "did not get in",
       "duoc": "placed",
-      "chua": "not reached",
-      "thua": "not needed"
+      "thua": "not needed",
+      "chua": "not reached yet",
+      "giu": "holding a seat for now"
     },
     "vi": {
-      "diem": "The {n} seats are held by {ds}. {ten}: {so}.",
-      "so": "The {n} seats are held by {ds}. {ten}: {so}. Lower numbers go first."
+      "diem": "The {n} seats went to {ds}. {ten}: {so}.",
+      "so": "The {n} seats went to {ds}. {ten}: {so}. Lower numbers go first.",
+      "duoc": "{ten}: {so}, enough for one of the {n} seats."
     },
-    "more": "Change the scores and choices yourself",
-    "goiY": "Tap any student on the board to see their reason.",
-    "theo": "{ten}'s choices"
+    "hs": {
+      "nhan": "Try signing up as a student",
+      "ban": "You",
+      "title": "Where do you want to go?",
+      "huongDan": "Tap the clubs in the order you like them.",
+      "cuaBan": "You scored {diem} on the Robotics test and hold lottery number {so}.",
+      "nop": "Submit",
+      "vao": "You got into {club}",
+      "nv": "This was choice {n} on your list.",
+      "chua": "You have no seat yet",
+      "them": "Pick more clubs and submit again.",
+      "lai": "Choose again",
+      "mau": "Seven other students have already applied. Placed with the Gale–Shapley algorithm.",
+      "trong": "Pick at least one club."
+    },
+    "ss": {
+      "nhan": "Compare two ways to fill clubs",
+      "thuTu": "Order of submission",
+      "nut": "Change who submits first",
+      "nhanh": "First come, first served",
+      "clubmatch": "ClubMatch",
+      "dau": {
+        "nhanh": "An scored 9 on the test but applied late, so Robotics is full.",
+        "clubmatch": "An gets into Robotics on score, not on timing."
+      },
+      "doi": "{n, plural, =0 {Nobody changes club.} one {# student changes club, only because the timing changed.} other {# students change club, only because the timing changed.}}",
+      "mau": "Same eight students, same choices. Only the timing differs.",
+      "doc": "New order: {ds}. First come, first served: {n} students change club. ClubMatch: {m} change."
+    },
+    "tc": {
+      "nhan": "Look up a reason as a teacher",
+      "hoi": "Why is {ten} in {club}?"
+    },
+    "clb": {
+      "nhan": "Try being the club",
+      "title": "You are the {club} club",
+      "hoi": "You have {n} seats and all are held. Now {ten} asks to join. Who gives up a seat?",
+      "giu": "Holding a seat for now",
+      "moi": "Just asked",
+      "goiY": "Tap a student. Lower lottery numbers go first.",
+      "dung": "Correct. {ten} has {so}, the highest of the four, so {ten} gives up the seat and asks the next club.",
+      "sai": "Not quite. {chon} has a lower number than {ten}. {ten} gives up the seat, because {so} is the highest.",
+      "mau": "Seats are only held until nobody is turned away any more."
+    },
+    "truong": {
+      "nhan": "Simulation of a whole school",
+      "dau": "{n} students, {c} clubs. Each dot is one student.",
+      "vong": "Round {n}. Students without a seat ask their next club.",
+      "xong": "Done after {n} rounds. {dau} students got their first choice, {chua} have no seat yet.",
+      "nut": "Place the whole school",
+      "dung": "Stop",
+      "lai": "Start over",
+      "khac": "Another student",
+      "ban": "Student {n}",
+      "cho": "Tap a dot to see another student.",
+      "vi": {
+        "score": "lower score",
+        "lottery": "higher lottery number"
+      },
+      "moPhong": "Simulated data, not a real school.",
+      "mau": "In the software, students without a seat go to a free club that still has room.",
+      "clb": [
+        "Robotics",
+        "Coding",
+        "Debate",
+        "Science",
+        "Maths",
+        "English",
+        "Basketball",
+        "Football",
+        "Badminton",
+        "Dance",
+        "Music",
+        "Drama",
+        "Art",
+        "Photography",
+        "Newspaper",
+        "Chess",
+        "Cooking",
+        "Volunteering",
+        "Gardening",
+        "Reading"
+      ],
+      "banO": "Student {n}, {club}"
+    }
   },
   "px6": {
     "tieuDe": "Why did you get this club?",
