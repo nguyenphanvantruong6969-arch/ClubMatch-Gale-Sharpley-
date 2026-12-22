@@ -871,3 +871,4 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX13** — Sửa trang đầu theo phiên người dùng thử đóng vai, năm vòng · M · chờ duyệt (22/12/2026).
 - **PX14** — Trang đầu: ô lợi ích và tính năng lên trước, phần tự thử xuống cuối · S · chờ duyệt (22/12/2026).
 - **PX15** — Trang đầu theo ảnh Truong gửi: bỏ tiêu đề lợi ích, khoảng cách, chữ xám đậm hơn, demo giáo viên · S · chờ CI (22/12/2026).
+- **PX16** — Hình cả trường: chấm rơi như cát, tràn khi cột đầy, theo dõi một hạt · S · chờ duyệt (22/12/2026).
