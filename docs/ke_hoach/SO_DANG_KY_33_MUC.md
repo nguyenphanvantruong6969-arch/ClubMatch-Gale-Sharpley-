@@ -864,3 +864,4 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX6** — Thẻ «Vì sao em vào CLB này?» trên trang kết quả (chỉ dữ liệu đã có) · M · xong, chờ CI.
 - **PX7** — Bảng lệnh Ctrl/⌘K cho quản trị và giáo viên · S · xong; chờ CI (20/12/2026).
 - **PX8** — Trau chuốt giao diện kiosk (không thêm phụ thuộc, kết quả giữ nguyên từng byte) · M · xong, chờ CI (nhánh `claude/px8-kiosk-dep`).
+- **PX9** — Trang đầu có đăng nhập và lợi ích, trang đăng nhập nằm giữa, bớt vẻ AI (nền trung tính, bỏ hiệu ứng trang trí) · M · xong, chờ CI (22/12/2026).

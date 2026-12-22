@@ -34,8 +34,8 @@
   },
   "meta": {
     "/": {
-      "title": "ClubMatch: every result has a reason",
-      "description": "Fair school club allocation with a public lottery, so everyone can read why they got their club."
+      "title": "ClubMatch: club allocation for schools",
+      "description": "Students register on their phones, the school allocates once, and every result comes with a clear reason."
     },
     "/how-it-works": {
       "title": "How it works",
@@ -125,89 +125,69 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Club allocation for schools",
-      "title": "Every result has a reason.",
-      "lede": "Students rank clubs honestly. The school allocates places fairly with a public lottery, and everyone can read why they landed in their club.",
-      "ctaDemo": "Try the algorithm",
-      "ctaHow": "See how it works",
-      "figure": "Illustration: one student proposes to three clubs. One club holds the place, two clubs reject.",
-      "student": "Student",
-      "clubA": "Robotics",
-      "clubB": "Drama",
-      "clubC": "Chess"
+      "title": "Place the whole school into clubs, with a clear reason for every student.",
+      "lede": "Students register on their phones and the school allocates everyone in one run. When a parent asks why their child got this club, the answer is already in the result.",
+      "ctaDemo": "Try it without an account",
+      "haveCode": "Got a code sheet from your teacher?",
+      "useCode": "Sign in with a personal code",
+      "newSchool": "School not on ClubMatch yet?",
+      "register": "Register a new school"
+    },
+    "preview": {
+      "title": "Your choices",
+      "a": "Robotics",
+      "b": "Chess",
+      "c": "Drama"
     },
     "school": {
-      "eyebrow": "For schools",
-      "title": "One place for the whole term, instead of paper lists and loose spreadsheets.",
-      "body": "Teachers describe their clubs and seats, students register, the school runs the allocation once and publishes it. The offline Windows edition still works when there is no network.",
+      "title": "What the school no longer has to do",
+      "body": "From opening registration to publishing results, everything sits in one place instead of paper forms and separate spreadsheets.",
       "points": {
         "p1": {
-          "term": "Clear capacities",
-          "text": "Every club has seats, a type (free, limited, selective) and a person in charge."
+          "term": "No collecting and retyping forms",
+          "text": "Students pick and rank clubs themselves. Teachers can see who has not submitted before the deadline."
         },
         "p2": {
-          "term": "Results you can explain",
-          "text": "Each student gets one sentence of reason. The school answers parents with that same sentence."
+          "term": "Answer parents with a sentence that is already there",
+          "text": "Every result comes with its reason: the club was full, the challenge score, or the lottery number."
         },
         "p3": {
-          "term": "Re-runs give the same result",
-          "text": "The same data and the same lottery numbers always give the same allocation."
+          "term": "Checkable when someone questions it",
+          "text": "Each student has one lottery number. The same data and the same lottery numbers always give the same allocation."
+        },
+        "p4": {
+          "term": "Works without a network",
+          "text": "The Windows edition runs offline and allocates the same way."
         }
       }
     },
-    "family": {
-      "eyebrow": "For students and parents",
-      "title": "Rank in the order you really like. The algorithm does the rest.",
-      "body": "With this method, reporting your true order is the best strategy for every student. You do not need to guess which club will be less popular. When the result arrives you see the reason and, if the lottery decided, your lottery number.",
-      "sampleNote": "Example with sample data"
-    },
-    "judge": {
-      "eyebrow": "For judges",
-      "title": "Three things a judge can check independently.",
+    "people": {
+      "title": "What teachers, students and parents use it for",
       "rows": {
-        "r1": {
-          "name": "Mechanism",
-          "text": "Student-proposing deferred acceptance by Gale and Shapley, with soft reserves and one public lottery.",
-          "link": "Read the research page"
+        "teacher": {
+          "name": "Club teachers",
+          "text": "Write and grade the entry challenge, see the club list, take attendance for each session.",
+          "link": "Sign in"
         },
-        "r2": {
-          "name": "Step by step",
-          "text": "Watch students propose, clubs hold or reject, then compare the final allocation.",
-          "link": "Try the demo"
+        "student": {
+          "name": "Students",
+          "text": "Rank clubs in the order you really like, with no need to guess which one is less popular. The result tells you why.",
+          "link": "Sign in with a personal code"
         },
-        "r3": {
-          "name": "Matches the real software",
-          "text": "The web demo gives results identical to the full software on three sample scenarios.",
-          "link": "See the FAQ"
+        "parent": {
+          "name": "Parents",
+          "text": "See which club your child joined and how many sessions they attended.",
+          "link": "Parent page"
         }
       }
     },
-    "steps": {
-      "eyebrow": "Four steps",
-      "title": "From registration to result",
-      "items": {
-        "s1": {
-          "name": "Register",
-          "text": "Students pick clubs and rank them in the order they like."
-        },
-        "s2": {
-          "name": "Challenge",
-          "text": "Selective clubs have a short test. Scores decide who gets priority."
-        },
-        "s3": {
-          "name": "Allocate",
-          "text": "The algorithm runs once, using a lottery order that was published first."
-        },
-        "s4": {
-          "name": "Result",
-          "text": "Each student sees their club and the reason."
-        }
-      }
+    "sim": {
+      "how": "Read how it works"
     },
     "cta": {
-      "title": "Want to see the algorithm at work?",
-      "body": "Step through three small scenarios. No sign-in needed.",
-      "button": "Try the algorithm"
+      "title": "Use ClubMatch at your school",
+      "body": "Send a school registration. Once it is approved, you can set up your first term.",
+      "button": "Register a new school"
     }
   },
   "sample": {
@@ -587,7 +567,27 @@
     "commentary": {
       "title": "Commentary"
     },
-    "demoLink": "Watch the algorithm step by step"
+    "demoLink": "Watch the algorithm step by step",
+    "judge": {
+      "title": "Three things a judge can check independently.",
+      "rows": {
+        "r1": {
+          "name": "Mechanism",
+          "text": "Student-proposing deferred acceptance by Gale and Shapley, with soft reserves and one public lottery.",
+          "link": "Read how it works"
+        },
+        "r2": {
+          "name": "Step by step",
+          "text": "Watch students propose, clubs hold or reject, then compare the final allocation.",
+          "link": "Try the demo"
+        },
+        "r3": {
+          "name": "Matches the real software",
+          "text": "The web demo gives results identical to the full software on three sample scenarios.",
+          "link": "See the FAQ"
+        }
+      }
+    }
   },
   "hocKy": {
     "canDangNhap": {
@@ -2930,7 +2930,6 @@
     }
   },
   "px5": {
-    "eyebrow": "See it happen",
     "title": "Gale–Shapley, round by round",
     "lede": "Each student proposes to their favourite club. A club holds seats for now and rejects once enough better-placed students are in. Anyone rejected tries the next choice.",
     "label": "Illustrative data",

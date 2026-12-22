@@ -74,7 +74,7 @@ function Body({ locale, signedInEmail, failed }: { locale: Locale; signedInEmail
       ) : (
         <>
           <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
-          <p className="muted small">
+          <p className="muted small auth-khac">
             {t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link>
           </p>
           <p className="muted small">

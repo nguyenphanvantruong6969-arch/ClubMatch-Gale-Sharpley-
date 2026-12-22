@@ -93,23 +93,6 @@ describe("PX2 độ tương phản (WCAG): chữ ≥ 4.5:1, vòng focus ≥ 3:1"
   }
 });
 
-describe("PX2 băng giới thiệu giữ mực tối trên sét ở cả hai giao diện", () => {
-  const band = khoi(tokens, ".band {");
-  it("--text trên --brand của băng ≥ 4.5", () => {
-    expect(band["--brand"]).toBe(sang["--c-clay"]);
-    expect(tuongPhan(band["--text"], band["--brand"])).toBeGreaterThanOrEqual(4.5);
-  });
-  it("nút chính trong băng đọc được và mọi token chức năng được khai báo lại", () => {
-    expect(tuongPhan(band["--on-action"], band["--action"])).toBeGreaterThanOrEqual(4.5);
-    for (const k of ["--text-3", "--selected", "--border", "--surface-2", "--ok", "--draw", "--danger"]) expect(band[k], k).toBeTruthy();
-  });
-  it("giá trị khớp bộ sáng", () => {
-    expect(band["--text"]).toBe(sang["--c-ink"]);
-    expect(band["--action"]).toBe(sang["--c-clay-deep"]);
-    expect(band["--surface-raised"]).toBe(sang["--c-paper-raised"]);
-  });
-});
-
 describe("PX2 ink-quiet không bao giờ nằm trên paper-shade", () => {
   const css = ["globals", "motion", "ui"].map((f) => doc(`../src/app/${f}.css`).replace(/\/\*[\s\S]*?\*\//g, "")).join("\n");
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].split(",").map((x) => x.trim()).filter(Boolean), body: m[2] }));
@@ -189,7 +172,7 @@ describe("PX2-FIX2 hai giao diện: sáng (mặc định) và đêm, chuyển m�
     expect(THOI_GIAN_CHUYEN).toBe(350);
   });
   it("màu thanh địa chỉ theo chế độ khớp --c-paper", () => {
-    expect(MAU_THANH.light).toBe("#f9f5f0");
-    expect(MAU_THANH.dark).toBe("#1b1613");
+    expect(MAU_THANH.light).toBe("#fafafa");
+    expect(MAU_THANH.dark).toBe("#171717");
   });
 });

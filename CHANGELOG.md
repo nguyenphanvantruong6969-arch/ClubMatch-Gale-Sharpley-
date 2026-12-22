@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-22 — PX9 (web): trang đầu có nút đăng nhập và lợi ích, trang đăng nhập nằm giữa, bớt «vẻ AI»
+
+- Truong: «trang đăng nhập trên desktop cũng phải được căn ở giữa», «trang đầu tiên phải có nút đăng nhập và trải nghiệm rõ ràng», «phải có lợi ích», «deslop trang web». Bốn lựa chọn Truong duyệt: giữ cam ở logo và đổi nền; nói với nhà trường trước; nút Đăng nhập + Chạy thử; bớt hiệu ứng, dùng hình sản phẩm, viết lại chữ, rút gọn trang.
+- Trang chủ `web/src/app/[locale]/page.tsx`: tiêu đề nêu lợi ích, nút «Đăng nhập» (đã đăng nhập thì «Trang của tôi»), «Chạy thử», lối vào bằng mã cá nhân và đăng ký trường; bốn lợi ích cho nhà trường; mỗi nhóm giáo viên / học sinh / phụ huynh một dòng. Hình đầu trang là phiếu nguyện vọng và kết quả với dữ liệu mẫu (`web/src/components/trang/XemTruocSanPham.tsx`). Phần dành cho giám khảo chuyển sang trang Nghiên cứu; bốn bước đã có ở «Cách hoạt động» nên bỏ khỏi trang chủ.
+- `web/src/app/globals.css`: `.auth-page` là một cột hẹp giữa màn hình (đăng nhập, vào bằng mã, tham gia, đăng xuất, đồng ý). Màn hẹp: nút tài khoản luôn ở đầu trang, sáng / đêm và ngôn ngữ vào menu, logo không còn bị ép mất. Hộp cookie nhỏ lại (góc phải trên màn rộng), hai nút từ chối / chấp nhận vẫn ngang hàng.
+- `web/src/app/tokens.css`, `DESIGN.md`: màu trung tính là xám thuần ở cả hai giao diện; `che_do.ts`, `manifest.ts`, `global-error.tsx`, `offline.html` theo cùng màu.
+- `web/src/app/motion.css`: bỏ chữ lấp lánh, đốm sáng, thẻ nghiêng, nút hút chuột, vệt viền, quầng sáng, hiện dần khi cuộn, thanh tiến độ cuộn; xoá các thành phần tương ứng và `web/src/lib/chuyen_dong/tro_chuot.ts`.
+- Tests: mới `web/tests/px9_trang_chu.test.ts`; `chuyen_dong.test.ts`, `px2_che_do_toi.test.ts` bỏ ca của phần đã xoá (hiệu ứng theo con trỏ, băng màu sét), `ung_dung_cai_dat.test.ts` theo màu mới. Mọi ca tương phản WCAG giữ nguyên.
+
 ## 2026-12-21 — SP1 (web): khoảng cách cố định khi chuyển chế độ, tab, trang
 
 - Truong: «make the spacing constant… 10x more constant, especially when switching between modes or tabs». `web/src/app/globals.css`: `html { scrollbar-gutter: stable }` (thanh cuộn không làm nội dung nhảy ngang giữa trang dài và ngắn); `body` là cột cao tối thiểu `100dvh`, `main` co giãn, chân trang luôn nằm đáy (trang ngắn như /vao không bị chân trang trôi lên).

@@ -34,8 +34,8 @@
   },
   "meta": {
     "/": {
-      "title": "ClubMatch: mỗi kết quả đều có lý do",
-      "description": "Xếp học sinh vào câu lạc bộ công bằng, bốc thăm công khai, ai cũng đọc được lý do."
+      "title": "ClubMatch: xếp câu lạc bộ cho trường học",
+      "description": "Học sinh đăng ký trên điện thoại, nhà trường xếp chỗ một lần, mỗi kết quả kèm một lý do rõ ràng."
     },
     "/how-it-works": {
       "title": "Cách hoạt động",
@@ -125,89 +125,69 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Xếp câu lạc bộ cho trường học",
-      "title": "Mỗi kết quả đều có lý do.",
-      "lede": "Học sinh xếp nguyện vọng thật lòng. Nhà trường xếp chỗ công bằng, bốc thăm công khai, và ai cũng đọc được vì sao mình vào câu lạc bộ đó.",
-      "ctaDemo": "Chạy thử thuật toán",
-      "ctaHow": "Xem cách hoạt động",
-      "figure": "Minh hoạ: một học sinh đề nghị vào ba câu lạc bộ. Một câu lạc bộ giữ chỗ, hai câu lạc bộ từ chối.",
-      "student": "Học sinh",
-      "clubA": "Robot",
-      "clubB": "Sân khấu",
-      "clubC": "Cờ vua"
+      "title": "Xếp câu lạc bộ cho cả trường, mỗi học sinh một lý do rõ ràng.",
+      "lede": "Học sinh đăng ký trên điện thoại, nhà trường xếp chỗ một lần cho tất cả. Phụ huynh hỏi vì sao con vào câu lạc bộ này, thầy cô mở kết quả ra là có câu trả lời.",
+      "ctaDemo": "Chạy thử, không cần tài khoản",
+      "haveCode": "Bạn có phiếu mã của thầy cô?",
+      "useCode": "Vào bằng mã cá nhân",
+      "newSchool": "Trường chưa dùng ClubMatch?",
+      "register": "Đăng ký trường mới"
+    },
+    "preview": {
+      "title": "Nguyện vọng của bạn",
+      "a": "Robot",
+      "b": "Cờ vua",
+      "c": "Sân khấu"
     },
     "school": {
-      "eyebrow": "Dành cho nhà trường",
-      "title": "Một nơi cho cả học kỳ, thay cho danh sách giấy và bảng tính rời.",
-      "body": "Giáo viên mô tả câu lạc bộ và chỗ ngồi, học sinh đăng ký, nhà trường chạy xếp chỗ một lần và công bố. Bản ngoại tuyến cho Windows vẫn dùng được khi không có mạng.",
+      "title": "Nhà trường bớt được những việc gì",
+      "body": "Từ lúc mở đăng ký đến lúc công bố, mọi thứ nằm ở một nơi, thay cho phiếu giấy và nhiều bảng tính rời.",
       "points": {
         "p1": {
-          "term": "Chỉ tiêu rõ ràng",
-          "text": "Mỗi câu lạc bộ có số chỗ, loại (tự do, giới hạn, tuyển chọn) và người phụ trách."
+          "term": "Không phải gom và nhập lại phiếu",
+          "text": "Học sinh tự chọn và xếp thứ tự câu lạc bộ. Thầy cô xem được ai chưa nộp trước khi hết hạn."
         },
         "p2": {
-          "term": "Kết quả giải thích được",
-          "text": "Mỗi học sinh nhận một câu lý do. Ban giám hiệu trả lời phụ huynh bằng chính câu đó."
+          "term": "Trả lời phụ huynh bằng một câu có sẵn",
+          "text": "Mỗi kết quả đi kèm lý do: câu lạc bộ đã đủ chỗ, điểm thử thách, hay số bốc thăm."
         },
         "p3": {
-          "term": "Chạy lại ra đúng kết quả",
-          "text": "Cùng dữ liệu và cùng số bốc thăm luôn cho cùng một bảng xếp."
+          "term": "Kiểm lại được khi có người thắc mắc",
+          "text": "Mỗi học sinh có một số bốc thăm. Cùng dữ liệu và cùng số bốc thăm thì chạy lại luôn ra cùng một bảng xếp."
+        },
+        "p4": {
+          "term": "Mất mạng vẫn xếp được",
+          "text": "Bản cho máy Windows chạy ngoại tuyến, dùng cùng một cách xếp."
         }
       }
     },
-    "family": {
-      "eyebrow": "Dành cho học sinh và phụ huynh",
-      "title": "Xếp đúng thứ tự mình thích. Phần còn lại là việc của thuật toán.",
-      "body": "Với cách xếp này, khai thật thứ tự mong muốn là cách tốt nhất cho mỗi bạn. Không cần đoán câu lạc bộ nào ít người đăng ký. Khi có kết quả, bạn thấy lý do và, nếu máy bốc thăm quyết định, thấy cả số bốc thăm của mình.",
-      "sampleNote": "Ví dụ với dữ liệu mẫu"
-    },
-    "judge": {
-      "eyebrow": "Dành cho giám khảo",
-      "title": "Ba điều giám khảo có thể tự kiểm tra.",
+    "people": {
+      "title": "Thầy cô, học sinh và phụ huynh dùng vào việc gì",
       "rows": {
-        "r1": {
-          "name": "Cơ chế",
-          "text": "Thuật toán chấp nhận trì hoãn của Gale và Shapley, với học sinh là bên đề nghị, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
-          "link": "Đọc trang nghiên cứu"
+        "teacher": {
+          "name": "Giáo viên phụ trách",
+          "text": "Soạn và chấm thử thách đầu vào, xem danh sách câu lạc bộ, điểm danh từng buổi.",
+          "link": "Đăng nhập"
         },
-        "r2": {
-          "name": "Từng bước",
-          "text": "Xem học sinh đề nghị, câu lạc bộ giữ hoặc từ chối, rồi đối chiếu bảng xếp cuối cùng.",
-          "link": "Chạy thử"
+        "student": {
+          "name": "Học sinh",
+          "text": "Cứ xếp đúng thứ tự mình thích, không cần đoán câu lạc bộ nào ít người đăng ký. Có kết quả là đọc được lý do.",
+          "link": "Vào bằng mã cá nhân"
         },
-        "r3": {
-          "name": "Khớp với phần mềm thật",
-          "text": "Bản chạy thử trên web cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu.",
-          "link": "Xem hỏi đáp"
+        "parent": {
+          "name": "Phụ huynh",
+          "text": "Xem con vào câu lạc bộ nào và đã có mặt bao nhiêu buổi.",
+          "link": "Trang phụ huynh"
         }
       }
     },
-    "steps": {
-      "eyebrow": "Bốn bước",
-      "title": "Từ đăng ký đến kết quả",
-      "items": {
-        "s1": {
-          "name": "Đăng ký",
-          "text": "Học sinh chọn câu lạc bộ và xếp theo thứ tự thích."
-        },
-        "s2": {
-          "name": "Thử thách",
-          "text": "Câu lạc bộ tuyển chọn có bài thi ngắn. Điểm quyết định ai được ưu tiên."
-        },
-        "s3": {
-          "name": "Xếp chỗ",
-          "text": "Thuật toán chạy một lần, dùng một dãy số bốc thăm đã công bố."
-        },
-        "s4": {
-          "name": "Kết quả",
-          "text": "Mỗi học sinh xem câu lạc bộ của mình và lý do."
-        }
-      }
+    "sim": {
+      "how": "Đọc cách hoạt động"
     },
     "cta": {
-      "title": "Muốn thấy thuật toán làm việc?",
-      "body": "Chạy thử từng bước với ba tình huống nhỏ. Không cần đăng nhập.",
-      "button": "Chạy thử thuật toán"
+      "title": "Dùng ClubMatch cho trường mình",
+      "body": "Gửi đơn đăng ký trường. Đơn được duyệt thì thầy cô vào thiết lập học kỳ đầu tiên.",
+      "button": "Đăng ký trường mới"
     }
   },
   "sample": {
@@ -587,7 +567,27 @@
     "commentary": {
       "title": "Nhận định"
     },
-    "demoLink": "Xem thuật toán chạy từng bước"
+    "demoLink": "Xem thuật toán chạy từng bước",
+    "judge": {
+      "title": "Ba điều giám khảo có thể tự kiểm tra.",
+      "rows": {
+        "r1": {
+          "name": "Cơ chế",
+          "text": "Thuật toán chấp nhận trì hoãn của Gale và Shapley, với học sinh là bên đề nghị, thêm chỗ dành riêng mềm và một lần bốc thăm công khai.",
+          "link": "Đọc cách hoạt động"
+        },
+        "r2": {
+          "name": "Từng bước",
+          "text": "Xem học sinh đề nghị, câu lạc bộ giữ hoặc từ chối, rồi đối chiếu bảng xếp cuối cùng.",
+          "link": "Chạy thử"
+        },
+        "r3": {
+          "name": "Khớp với phần mềm thật",
+          "text": "Bản chạy thử trên web cho kết quả giống hệt phần mềm đầy đủ trên ba tình huống mẫu.",
+          "link": "Xem hỏi đáp"
+        }
+      }
+    }
   },
   "hocKy": {
     "canDangNhap": {
@@ -2930,7 +2930,6 @@
     }
   },
   "px5": {
-    "eyebrow": "Xem tận mắt",
     "title": "Gale–Shapley chạy từng vòng",
     "lede": "Học sinh đề nghị câu lạc bộ yêu thích nhất. Câu lạc bộ giữ chỗ tạm, từ chối khi đã đủ người xếp trên. Ai bị từ chối thì thử nguyện vọng kế tiếp.",
     "label": "Dữ liệu minh hoạ",

@@ -23,7 +23,7 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
       {groups.map((g, i) => (
         <section key={g.title} className="faq-group" aria-labelledby={`faq-g${i}`}>
           <h2 id={`faq-g${i}`}>{g.title}</h2>
-          <div className="faq-list reveal-group">
+          <div className="faq-list">
             {g.items.map((it) => (
               <details key={it.q} className="faq-item">
                 <summary>{it.q}</summary>
