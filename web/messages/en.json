@@ -745,7 +745,7 @@
       "daDangThongBao": "Notice sent to {n} students.",
       "daXoaThongBao": "Notice deleted.",
       "nghienCuuTieuDe": "Research export",
-      "nghienCuuMoTa": "A JSON file with no names, student codes, classes or written comments. Each student is a hash used only for this download. Groups under 5 are merged.",
+      "nghienCuuMoTa": "A de-identified JSON file with no names, student codes, classes or written comments. Each student is a hash used only for this download. Groups under 5 are merged.",
       "nghienCuuNut": "Download research export",
       "daYeuCauXoa": "Deletion request saved. The student's data is hidden now and will be deleted for good in 30 days.",
       "daHuyXoa": "Deletion request cancelled. The student's data is back as it was.",
@@ -1285,7 +1285,7 @@
     },
     "super": {
       "title": "System admin",
-      "lede": "Approve new schools, open emergency access and turn on view-only mode for maintenance."
+      "lede": "Approve new schools, open emergency access and turn on read-only mode for maintenance."
     }
   },
   "trangChuAdmin": {
@@ -1447,7 +1447,7 @@
     "tiep": "Continue",
     "nop": "Submit form",
     "nopLai": "Submit again",
-    "camKetBocTham": "The lottery was locked and its commitment published before you chose, so nobody can change it after seeing the choices.",
+    "camKetBocTham": "This term's lottery seed was locked and its commitment published before you chose, so nobody can change it after seeing the choices.",
     "camKetXem": "See the commitment"
   },
   "thuThach": {
@@ -1612,7 +1612,7 @@
       "huyHint": "Voiding a question regrades every student and is written to the activity log. School admins only.",
       "chamMedia": "Grade video/photo submissions",
       "lechTb": "The two graders differ by {lech} points on average ({cap} submissions have both scores, {cho} are still missing one).",
-      "canhBaoLech": "The graders differ by more than 1.5 points. Consider agreeing on the criteria again.",
+      "canhBaoLech": "The graders differ by more than 1.5 points on average. Consider agreeing on the criteria again.",
       "phanCong": "Assign graders to ungraded submissions",
       "anDanh": "Videos and photos are graded blind. Teachers see names and codes only after every submission has a score; school admins see them at once."
     },
@@ -1837,7 +1837,7 @@
     "dsMoTa": "Students on the list just sign in with that exact email and join their class straight away, with no invite code or approval.",
     "dsNhapNut": "Import from a CSV file",
     "maTitle": "Invite codes",
-    "maMoTa": "Send the code or its QR code to people who need to join. Anyone not on the list and not using a school email waits for approval.",
+    "maMoTa": "Send the code or its QR code to people who need to join. Students on the list or using a school email join straight away; anyone else not on the list waits for approval.",
     "maVai": "For",
     "maLuot": "Number of uses",
     "maNgay": "Valid for (days)",
@@ -1851,7 +1851,7 @@
     "tmTitle": "School email domain",
     "tmChiPa": "To set or change the email domain, ask a ClubMatch admin.",
     "tmChuaDat": "Not set",
-    "tmMoTa": "Anyone who uses an invite code with a verified email at this domain joins without approval, except parents. Leave empty to turn this off.",
+    "tmMoTa": "Students who use an invite code with a verified email at this domain join without approval. Teachers and parents still wait for approval. Leave empty to turn this off.",
     "tmNhan": "Domain",
     "nhap": {
       "title": "Import the student list",
@@ -2115,7 +2115,7 @@
     "diemDanh": {
       "tieuDe": "Your attendance",
       "dem": "Present {co_mat}, absent without leave {vang}, excused {vang_phep}.",
-      "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong}, the school can give your seat to someone else."
+      "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong} of {so}, the school can give your seat to someone else."
     },
     "lich": {
       "tieuDe": "Club calendar",
@@ -2124,7 +2124,7 @@
     },
     "phuHuynh": {
       "tieuDe": "Parents",
-      "moTa": "Make a code so a parent can see your clubs and attendance. Parents can view but not change anything.",
+      "moTa": "Make a code so a parent can see your clubs and attendance. Parents cannot change your choices or results.",
       "nut": "Open the parents section"
     },
     "banVao": "You're in {clb}",
@@ -2226,7 +2226,7 @@
   },
   "phuHuynhEm": {
     "tieuDe": "Your parents",
-    "lede": "A linked parent can see your clubs and how many sessions you attended or missed, but cannot change anything.",
+    "lede": "A linked parent can see your clubs and how many sessions you attended or missed, but cannot change your choices or answers. A parent can ask for your data to be deleted.",
     "ma": {
       "tieuDe": "Link codes",
       "buoc1": "Press Make a new code.",
@@ -2249,7 +2249,7 @@
   },
   "phuHuynh": {
     "tieuDe": "Your child's results",
-    "lede": "Your child's club for each session and how many sessions they attended. View only.",
+    "lede": "Your child's club for each session and how many sessions they attended. You cannot change their choices or results.",
     "lop": "Class {lop}",
     "conKhongTen": "Your child",
     "chuaCongBo": "The school has not published club results for this term yet.",
@@ -2393,7 +2393,7 @@
       "so": "Page {so}"
     },
     "chuoiTieuDe": "Check whether the log was altered",
-    "chuoiHopLe": "The log is intact: {n} rows checked, none edited or removed.",
+    "chuoiHopLe": "{n} rows checked: none edited, and none removed from the middle. To see whether the last rows were removed, compare the hash below with the one you noted last time.",
     "chuoiDut": "The log looks altered at row {so}: {lyDo}. Please tell a ClubMatch admin.",
     "chuoiCu": "{n} older rows were written before this feature existed and cannot be checked.",
     "chuoiDau": "Latest hash (note it down to compare next time):",
@@ -2581,7 +2581,7 @@
     "loi": {
       "khao_sat_chua_mo": "The survey is not open yet.",
       "khao_sat_da_dong": "The survey is closed and can no longer be changed.",
-      "du_lieu_sai": "The answer is not complete. Pick a satisfaction level, choose Yes or No, and keep the comment under 300 characters.",
+      "du_lieu_sai": "The answer is not valid. Pick a satisfaction level, choose Yes or No, and keep the comment to 300 characters or fewer.",
       "khong_du_quyen": "This survey is only for students who have a club this term.",
       "khong_dang_nhap": "Please sign in.",
       "che_do_chi_doc": "The system is under maintenance and is view only for now. Try again later.",
@@ -2803,7 +2803,7 @@
   },
   "maDangNhap": {
     "title": "Personal sign-in codes",
-    "moTa": "Every student and teacher on the list gets a code to sign in without email. Codes appear only once, in the PDF that downloads when you issue them, so keep that file safe.",
+    "moTa": "Every student and teacher on the list gets a code to sign in without email. Codes appear only once, in the PDF that downloads when you issue them. ClubMatch stores only a hash and cannot show a code again, so keep that file safe.",
     "dem": "{co} of {tong} people have a code.",
     "nutPhat": "Issue codes for {n} people without one (download PDF)",
     "daDuHet": "Everyone on the list already has a code.",
