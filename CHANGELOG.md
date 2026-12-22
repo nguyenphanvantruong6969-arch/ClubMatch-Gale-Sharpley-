@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-22 — PX10 (web): rà toàn bộ câu chữ, bỏ câu thừa và câu ngượng
+
+- Truong: «quét toàn bộ các phrasing và các câu trên website, bao gồm cả ở các tab tính năng… sửa các câu thừa thãi và các câu có phrasing có vẻ ngượng». Đã đọc cả 2.282 chuỗi mỗi ngôn ngữ; sửa khoảng 720 câu tiếng Việt và 490 câu tiếng Anh ở mọi trang (công khai, học sinh, giáo viên, quản trị, phụ huynh).
+- Sửa lỗi gọi nhầm người: sau PX3-FIX1, hơn 20 câu của giáo viên và quản trị gọi học sinh là «bạn»; nay là «học sinh». Giáo viên được gọi thống nhất là «thầy cô».
+- Thống nhất từ: giai đoạn «Khiếu nại» (không còn «phúc khảo»), chính tả «khoá, xoá, huỷ, uỷ»; tiếng Anh dùng «session», «registration», «waiting list», «Free club», «seat». Bớt từ kỹ thuật ở trang quản trị.
+- `web/src/lib/thong_bao/email.ts`: thư nhắc 48 giờ ghi «Còn dưới 2 ngày» (trước ghi «Còn 2 ngày»). `web/public/offline.html` ngắn lại.
+- Giữ nguyên: văn bản pháp lý (quyền riêng tư, điều khoản, thoả thuận dữ liệu), hộp cookie, và `ketQua.lyDo` tiếng Việt (khớp từng chữ với phần mềm trên máy trường). Không đổi khoá, tham số hay logic.
+- Tệp: `web/messages/{vi,en}.json`, `web/src/lib/thong_bao/email.ts`, `web/public/offline.html`. Tests: `web/tests/tu_vung.test.ts` (thêm nhóm PX10).
+
 ## 2026-12-22 — PX9 (web): trang đầu có nút đăng nhập và lợi ích, trang đăng nhập nằm giữa, bớt «vẻ AI»
 
 - Truong: «trang đăng nhập trên desktop cũng phải được căn ở giữa», «trang đầu tiên phải có nút đăng nhập và trải nghiệm rõ ràng», «phải có lợi ích», «deslop trang web». Bốn lựa chọn Truong duyệt: giữ cam ở logo và đổi nền; nói với nhà trường trước; nút Đăng nhập + Chạy thử; bớt hiệu ứng, dùng hình sản phẩm, viết lại chữ, rút gọn trang.
