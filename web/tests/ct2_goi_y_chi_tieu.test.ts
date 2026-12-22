@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Rest } from "@/lib/db/rest";
 import { docNhuCau, tangCho } from "@/lib/hoc_ky/nhu_cau";
 import { tinhGoiY } from "@/lib/phan_bo/chay_goi_y";
-import { clbTheoBuoi, coDau, yeuCauTuUrl, type ClbGoiY } from "@/lib/phan_bo/goi_y_chi_tieu";
+import { clbTheoBuoi, coDau, csv, docBuocThu, type ClbGoiY } from "@/lib/phan_bo/goi_y_chi_tieu";
 import { docFlash, urlVoiFlash } from "@/lib/portal/dieu_huong";
 
 vi.mock("server-only", () => ({}));
@@ -14,17 +14,15 @@ const rest = (goi: (url: string, init: RequestInit) => Response) => {
   return { r: new Rest({ url: "https://x.test/neondb" }, "tok", f as never), f };
 };
 
-describe("CT2 gợi ý chỉ tiêu: yêu cầu từ URL", () => {
-  it("mở trang không tự chạy động cơ; chỉ tính khi bấm", () => {
-    expect(yeuCauTuUrl({})).toEqual({ loai: "chua" });
-    expect(yeuCauTuUrl({ tinh: "1" })).toEqual({ loai: "de_xuat" });
-  });
-  it("thử một thay đổi; đầu vào sai không đi tới động cơ", () => {
-    expect(yeuCauTuUrl({ tu: "CLB002", den: "CLB003", k: "4" })).toEqual({ loai: "thu", buoc: { tu: "CLB002", den: "CLB003", k: 4 } });
-    for (const sai of [{ tu: "CLB002", den: "CLB002", k: "1" }, { tu: "CLB002", den: "CLB003", k: "0" }, { tu: "x", den: "CLB003", k: "1" }, { tu: "CLB002" },
-      { tu: ["CLB002", "CLB003"], den: "CLB003", k: "1" }]) {
-      expect(yeuCauTuUrl(sai)).toEqual({ loai: "sai" });
+describe("CT2 gợi ý chỉ tiêu: hàm thuần", () => {
+  it("thử một thay đổi: đầu vào sai không đi tới động cơ", () => {
+    expect(docBuocThu("CLB002", "CLB003", "4")).toEqual({ tu: "CLB002", den: "CLB003", k: 4 });
+    for (const [a, b, k] of [["CLB002", "CLB002", "1"], ["CLB002", "CLB003", "0"], ["x", "CLB003", "1"], ["CLB002", null, "1"], ["CLB002", "CLB003", "1.5"]]) {
+      expect(docBuocThu(a, b, k)).toBeNull();
     }
+  });
+  it("CSV: BOM, dấu phẩy và nháy được bọc, ô bắt đầu bằng ký tự công thức bị vô hiệu, số âm giữ nguyên", () => {
+    expect(csv([["Cờ, vua", 'A"B', "=1+1", -2]])).toBe("\ufeff\"Cờ, vua\",\"A\"\"B\",'=1+1,-2\r\n");
   });
   it("số có dấu; bỏ CLB tự do, nhóm theo buổi", () => {
     expect([coDau(3), coDau(-2), coDau(0)]).toEqual(["+3", "−2", "0"]);

@@ -15,8 +15,10 @@ CT2 (web): seat suggestions for next term, plus demand counts and a raise-seats 
 - The engine normalises session labels, so sessions are read from the club, never from result rows.
 - Steps left after 35 s get no result of their own; the overall before/after is always computed.
 - `nhu_cau_clb` refuses while registration is open: live first-choice counts would help gaming.
+- The page is a port of the kiosk CT1 screen (`js/20_xem_xet_chi_tieu.js`), at Truong's request. Seat cuts use clay, not gold (DESIGN.md: gold is the lottery).
 
 ## Session log
 | Date | What was done |
 |---|---|
 | 2026-12-22 | CT2 built, tested, PR opened |
+| 2026-12-22 | Page rebuilt after the kiosk screen (Truong: the first version looked poor) |

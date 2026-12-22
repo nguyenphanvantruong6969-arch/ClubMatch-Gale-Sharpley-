@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import HaiThanh from "@/components/phan_bo/HaiThanh";
 import { CHO_TOI_DA, type NhuCau } from "@/lib/hoc_ky/nhu_cau";
 
 /** CT2: số học sinh muốn vào một CLB và ô tăng chỗ (chỉ hiện ở giai đoạn Xem nhu cầu, CLB có giới hạn chỗ). */
@@ -7,8 +8,9 @@ export default async function TangCho({ locale, action, an, id, ten, cho, nhuCau
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.nhuCau" });
   return (
-    <div>
+    <div className="gy-nhu-cau">
       <p>{nhuCau ? t("dem", { nv1: nhuCau.nv1, chon: nhuCau.chon, cho }) : t("chuaCoSo", { cho })}</p>
+      {nhuCau && <HaiThanh cho={cho} nv1={nhuCau.nv1} lon={Math.max(cho, nhuCau.nv1)} kieu={nhuCau.nv1 > cho ? "tang" : "giu"} />}
       {cho < CHO_TOI_DA && (
         <form action={action} className="form-row">
           {Object.entries({ ...an, id }).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}

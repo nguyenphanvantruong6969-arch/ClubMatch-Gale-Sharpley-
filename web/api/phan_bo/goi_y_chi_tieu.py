@@ -74,6 +74,24 @@ def thong_ke(prefs, gan):
             "ngoai": sum(1 for k, v in h.items() if v == len(prefs[k]) + 1)}, h
 
 
+def doi_cho(prefs, truoc, sau, h_truoc, h_sau):
+    """Các lượt đổi hạng giữa hai lần xếp, GỘP theo (CLB trước, CLB sau, hạng): không có mã học sinh nào.
+    CLB `None` = không vào CLB nào trong danh sách nguyện vọng (chưa có CLB, hoặc được đưa vào CLB Tự do ngoài danh sách)."""
+    dem = {}
+    for x, a in h_truoc.items():
+        b = h_sau[x]
+        if a == b:
+            continue
+        ngoai = len(prefs[x]) + 1
+        khoa = (None if a == ngoai else truoc.get(x), None if b == ngoai else sau.get(x),
+                None if a == ngoai else a, None if b == ngoai else b,
+                "vao" if a == ngoai else "ra" if b == ngoai else "len" if b < a else "xuong")
+        dem[khoa] = dem.get(khoa, 0) + 1
+    thu_tu = {"vao": 0, "len": 1, "xuong": 2, "ra": 3}
+    return [dict(zip(("tu", "den", "nv_truoc", "nv_sau", "huong", "n"), k + (n,)))
+            for k, n in sorted(dem.items(), key=lambda d: (thu_tu[d[0][4]], -d[1], str(d[0])))]
+
+
 def goi_y(du_lieu, seed, ket_qua=None, buoc_tu_chon=None, thu_muc_tam=None, dong_ho=time.monotonic):
     """Đề xuất + kết quả xếp lại. `buoc_tu_chon` [{tu, den, k}] thay đề xuất bằng thay đổi người dùng muốn thử."""
     if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= chay.SEED_TOI_DA:
@@ -124,21 +142,32 @@ def goi_y(du_lieu, seed, ket_qua=None, buoc_tu_chon=None, thu_muc_tam=None, dong
             truoc, h0 = thong_ke(prefs, gan0)
             gan_cuoi = xep(cap_moi)[0] if buoc else gan0
             sau, h1 = thong_ke(prefs, gan_cuoi)
-            ds, cap, tk, h = [], dict(cap0), truoc, h0
+            ds, cap, tk, h, gan = [], dict(cap0), truoc, h0, gan0
+            # Lượt đang ở ngoài danh sách nguyện vọng -> bước đầu tiên từ đó lượt ấy vào được đến hết (0: không rõ bước nào).
+            vao_o, thieu_buoc = {}, False
             for stt, (a, b, k) in enumerate(buoc, 1):
                 cap[a] -= k
                 cap[b] += k
-                dong = {"stt": stt, "tu": a, "den": b, "k": k, "tu_con": cap[a], "den_con": cap[b], "ket_qua": None}
+                dong = {"stt": stt, "tu": a, "den": b, "k": k, "tu_con": cap[a], "den_con": cap[b], "ket_qua": None,
+                        "ly_do": {"tu_trong": chi_so[a]["trong"], "tu_nv1": chi_so[a]["nv1"], "den_chua_dap": chi_so[b]["chua_dap"]}}
                 cuoi = stt == len(buoc)
                 if cuoi or dong_ho() - bat_dau < HAN_BUOC_GIAY:
-                    tk2, h2 = thong_ke(prefs, gan_cuoi if cuoi else xep(cap)[0])
+                    gan2 = gan_cuoi if cuoi else xep(cap)[0]
+                    tk2, h2 = thong_ke(prefs, gan2)
                     if tk is not None:            # bước liền trước đã xếp riêng: so được với nó
                         dong["ket_qua"] = {"nv1_doi": tk2["nv1"] - tk["nv1"], "ngoai_doi": tk2["ngoai"] - tk["ngoai"],
                                            "so_len": sum(1 for x in h2 if h2[x] < h[x]),
-                                           "so_xuong": sum(1 for x in h2 if h2[x] > h[x])}
-                    tk, h = tk2, h2
+                                           "so_xuong": sum(1 for x in h2 if h2[x] > h[x]),
+                                           "nv1": tk2["nv1"], "ngoai": tk2["ngoai"], "doi": doi_cho(prefs, gan, gan2, h, h2)}
+                    for x, v in h0.items():
+                        if v == len(prefs[x]) + 1:
+                            if h2[x] == v:
+                                vao_o.pop(x, None)
+                            else:
+                                vao_o.setdefault(x, 0 if thieu_buoc else stt)
+                    tk, h, gan = tk2, h2, gan2
                 else:
-                    tk = None
+                    tk, thieu_buoc = None, True
                 ds.append(dong)
         except _LoiXep as e:
             return {"ok": False, "data": None, "errors": e.loi}
@@ -151,7 +180,8 @@ def goi_y(du_lieu, seed, ket_qua=None, buoc_tu_chon=None, thu_muc_tam=None, dong
                      "cho_moi": cap_moi[m], "nv1": chi_so[m]["nv1"], "chua_dap": chi_so[m]["chua_dap"],
                      "khong_dat": khong_dat.get(m, 0), "da_nhan": chi_so[m]["da_nhan"], "trong": chi_so[m]["trong"]}
                     for m, v in clubs.items()],
-            "buoc": ds, "truoc": truoc, "sau": sau,
+            "so_buoi": len({b for _s, b in prefs}) or 1, "buoc": ds, "truoc": truoc, "sau": sau,
+            "o_ngoai": sorted(vao_o.values()) + [None] * (truoc["ngoai"] - len(vao_o)),
             "so_tot_hon": sum(1 for x in h1 if h1[x] < h0[x]), "so_kem_hon": sum(1 for x in h1 if h1[x] > h0[x])}}
     finally:
         shutil.rmtree(tam, ignore_errors=True)

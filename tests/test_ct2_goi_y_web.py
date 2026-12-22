@@ -121,6 +121,20 @@ def test_cong_cac_buoc_ra_tong(kq):
     assert sum(b["ket_qua"]["ngoai_doi"] for b in kq["buoc"]) == kq["sau"]["ngoai"] - kq["truoc"]["ngoai"]
 
 
+def test_chi_tiet_tung_buoc_khop_so_dem(kq):
+    """Bảng đổi chỗ gộp của mỗi bước cộng lại đúng số lượt lên / xuống; ô «ngoài nguyện vọng» khớp trước và sau."""
+    nv1, ngoai = kq["truoc"]["nv1"], kq["truoc"]["ngoai"]
+    for b in kq["buoc"]:
+        k = b["ket_qua"]
+        dem = {h: sum(d["n"] for d in k["doi"] if d["huong"] == h) for h in ("vao", "len", "xuong", "ra")}
+        assert (dem["vao"] + dem["len"], dem["xuong"] + dem["ra"]) == (k["so_len"], k["so_xuong"])
+        assert k["ngoai_doi"] == dem["ra"] - dem["vao"]
+        nv1, ngoai = nv1 + k["nv1_doi"], ngoai + k["ngoai_doi"]
+        assert (k["nv1"], k["ngoai"]) == (nv1, ngoai)
+        assert all((d["tu"] is None) == (d["huong"] == "vao") and (d["den"] is None) == (d["huong"] == "ra") for d in k["doi"])
+    assert len(kq["o_ngoai"]) == kq["truoc"]["ngoai"] and kq["so_buoi"] == 2
+
+
 def test_em_duoi_diem_san_khong_tinh_la_nhu_cau(ct2, du_lieu):
     """Mọi em thi Robot đều dưới sàn: thêm chỗ vô ích nên không được đề xuất thêm chỗ cho Robot."""
     d = copy.deepcopy(du_lieu)
@@ -139,6 +153,7 @@ def test_het_gio_van_co_ket_qua_cuoi(ct2, du_lieu, kq):
     dong_ho = iter([0.0] + [1e6] * 100)
     r = ct2.goi_y(copy.deepcopy(du_lieu), SEED, dong_ho=lambda: next(dong_ho))["data"]
     assert len(r["buoc"]) >= 2 and all(b["ket_qua"] is None for b in r["buoc"])
+    assert set(r["o_ngoai"]) <= {0, None}
     assert (r["truoc"], r["sau"], r["so_tot_hon"], r["so_kem_hon"]) == (kq["truoc"], kq["sau"], kq["so_tot_hon"], kq["so_kem_hon"])
 
 
