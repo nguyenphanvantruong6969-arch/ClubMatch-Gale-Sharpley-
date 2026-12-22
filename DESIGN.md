@@ -274,7 +274,9 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
   also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Bạn* dot). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
   được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
   itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, and not under
-  reduced motion. Lottery numbers carry the gold dot, scores do not.
+  reduced motion. In *Cả trường* the dots fall like sand (PX15, chosen by Truong): they speed up as they fall, fill a column from the
+  bottom, spill off the rim when it is full, and the followed dot lands last and leaves a faint clay trail. This is the one place that
+  eases in instead of out, and the one long animation; a dot turns green only when it has a seat. Lottery numbers carry the gold dot, scores do not.
 - **Author placeholder:** a dashed Ink Quiet box with Paper Shade fill marks a section the project author writes (research question, results, commentary); it never holds drafted conclusions.
 
 ### Proposal Lines (brand motif)

@@ -870,3 +870,4 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX12** — Năm demo nhỏ thay bảng ghế: bạn là học sinh, so với ai nhanh thì được, bàn thầy cô, bạn là câu lạc bộ, cả trường · M · xong, chờ CI (22/12/2026).
 - **PX13** — Sửa trang đầu theo phiên người dùng thử đóng vai, năm vòng · M · chờ duyệt (22/12/2026).
 - **PX14** — Trang đầu: ô lợi ích và tính năng lên trước, phần tự thử xuống cuối · S · chờ duyệt (22/12/2026).
+- **PX15** — Hình cả trường: chấm rơi như cát, tràn khi cột đầy, theo dõi một hạt · S · chờ duyệt (22/12/2026).

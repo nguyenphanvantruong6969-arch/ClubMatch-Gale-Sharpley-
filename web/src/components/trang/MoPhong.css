@@ -90,6 +90,8 @@
 .mp-truong .mp-loi { font-size: var(--fs-title); line-height: 1.4; }
 .mp-truong .mp-loi b { font-size: 1.25em; line-height: 1.1; color: var(--action); }
 .mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
+.mp-truong .mp-vet { fill: none; stroke: var(--action); stroke-width: 1.5; stroke-linecap: round; opacity: 0.4; pointer-events: none; }
+.mp-truong .mp-vet[data-dang] { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .mp-truong .mp-loi { min-block-size: 6em; }
 .mp-truong svg { margin-block-start: var(--s-sm); }
 .mp-truong .mp-tra-loi { min-block-size: 26.5rem; }
@@ -141,5 +143,6 @@
   .mp-tc .mp-mau { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mp-truong circle, .mp-truong .mp-ban { transition: transform 400ms var(--ease-out); }
+  /* Hạt rơi do CaTruongDemo điều khiển (chỉ khi không giảm chuyển động). Ở đây chỉ còn cột đổi màu viền êm khi chọn bạn khác. */
+  .mp-truong rect { transition: stroke var(--t-base) var(--ease-out); }
 }
