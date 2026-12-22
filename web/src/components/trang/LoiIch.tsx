@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import ResultBlock from "@/components/ResultBlock";
 import { chayTruong, haiCach, SO_CHO, taoTruong } from "@/lib/demo/ca_truong";
 
-const NHO = ["p2", "p1", "p3", "p5", "p4"] as const;
+const NHO = ["p2", "p3", "p1", "p5", "p4"] as const;
 const HANG = 2;
 const COT = 24;
 
