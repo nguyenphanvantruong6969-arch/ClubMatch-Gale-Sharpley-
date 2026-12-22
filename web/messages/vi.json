@@ -156,7 +156,7 @@
       "points": {
         "p1": {
           "term": "Có ai chỉnh số bốc thăm không?",
-          "text": "Dãy số bốc thăm bị khoá trước khi học sinh chọn, kèm một mã công khai. Sau khi có kết quả, ai có đường dẫn cũng dùng mã đó kiểm tra được dãy số có bị đổi hay không."
+          "text": "Con số tạo ra dãy bốc thăm bị khoá trước khi học sinh chọn, kèm một mã công khai. Sau khi có kết quả, ai có đường dẫn cũng kiểm tra được con số đó có bị đổi hay không."
         },
         "p2": {
           "term": "Lớp nào còn thiếu phiếu?",
@@ -209,7 +209,7 @@
     "reason": "Robot đã đủ chỗ cho các bạn có điểm thử thách cao hơn. Cờ vua là câu lạc bộ tiếp theo trong danh sách, và số bốc thăm của bạn đủ nhỏ để có chỗ.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
-    "stubNote": "Cờ vua không xét điểm, nên số này quyết định ai được xét trước."
+    "stubNote": "Cờ vua không xét điểm. Khi huy chương cũng ngang nhau, số này quyết định ai được xét trước."
   },
   "how": {
     "lede": "Bốn bước, bước nào cũng có dữ liệu để kiểm tra lại.",
@@ -240,7 +240,7 @@
       },
       "s3": {
         "name": "Xếp chỗ",
-        "body": "Phần mềm xét từng bạn theo nguyện vọng đầu tiên. Câu lạc bộ đông quá số chỗ thì giữ những bạn được ưu tiên hơn, bạn còn lại được xét ở nguyện vọng kế tiếp. Lặp lại đến khi không còn ai phải chuyển. Nếu ngang điều kiện thì xét số bốc thăm đã khoá từ trước."
+        "body": "Phần mềm xét từng bạn theo nguyện vọng đầu tiên. Câu lạc bộ đông quá số chỗ thì giữ những bạn được ưu tiên hơn, bạn còn lại được xét ở nguyện vọng kế tiếp. Lặp lại đến khi không còn ai phải chuyển. Nếu ngang điều kiện thì xét huy chương, rồi đến số bốc thăm."
       },
       "s4": {
         "name": "Kết quả và lý do",
@@ -3015,7 +3015,7 @@
       "nhan": "Mô phỏng xếp chỗ cho cả trường",
       "dau": "{n} bạn, {c} câu lạc bộ. Mỗi chấm là một bạn.",
       "vong": "Vòng {n}. Ai chưa có chỗ thì xin câu lạc bộ kế tiếp.",
-      "xong": "Đổi giờ nộp thì {doi, plural, other {# bạn}} đổi câu lạc bộ nếu ai nhanh thì được. Với ClubMatch: {khong, plural, =0 {không bạn nào} other {# bạn}}.",
+      "xong": "Đổi giờ nộp thì {doi, plural, other {# bạn}} có kết quả khác nếu ai nhanh thì được. Với ClubMatch: {khong, plural, =0 {không bạn nào} other {# bạn}}.",
       "nut": "Xếp cả trường",
       "dung": "Dừng",
       "lai": "Xếp lại từ đầu",
@@ -3053,7 +3053,7 @@
       "bang": "Số bạn, cùng trường này, theo hai cách xếp",
       "dong": {
         "oan": "Mất chỗ cho người điểm thấp hơn",
-        "doi": "Đổi câu lạc bộ khi giờ nộp thay đổi",
+        "doi": "Kết quả khác đi khi giờ nộp thay đổi",
         "dau": "Vào nguyện vọng đầu tiên"
       },
       "chuaCho": "{chua} chấm còn ở trên là những bạn có cả năm câu lạc bộ đã chọn đều hết chỗ. Phần mềm xếp các bạn này vào câu lạc bộ tự do, nơi ai cũng vào được (không vẽ ở đây).",
@@ -3086,7 +3086,7 @@
   "ck": {
     "nhan": "Cookie và đo lường",
     "tieuDe": "Cookie và đo lường",
-    "moTa": "ClubMatch cần vài cookie để đăng nhập và nhớ chế độ sáng / đêm; phần này không cần bạn đồng ý. Ngoài ra, chúng tôi muốn đo xem trang nào tải chậm hoặc bị lỗi (bằng PostHog). Việc này chỉ bắt đầu khi bạn đồng ý, và bạn đổi ý lúc nào cũng được.",
+    "moTa": "ClubMatch cần vài cookie để đăng nhập và nhớ chế độ sáng / đêm; phần này không cần bạn đồng ý. Ngoài ra, chúng tôi muốn biết trang nào được xem và trang nào bị lỗi (bằng PostHog). Việc này chỉ bắt đầu khi bạn đồng ý, và bạn đổi ý lúc nào cũng được.",
     "treEm": "Bạn dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật.",
     "tuChoi": "Từ chối tất cả",
     "chapNhan": "Chấp nhận tất cả",
@@ -3096,11 +3096,11 @@
     "thietYeu": "Thiết yếu",
     "thietYeuMoTa": "Để đăng nhập, bảo mật, nhận ra thiết bị và nhớ chế độ sáng / đêm. Luôn bật vì thiếu thì trang không chạy được.",
     "doLuong": "Đo lường truy cập (PostHog)",
-    "doLuongMoTa": "Ghi lại trang bạn xem (không kèm phần sau dấu ? và #), loại trình duyệt, loại thiết bị và lỗi của trang. Không dùng cookie, không lập hồ sơ, không ghi lại thao tác hay nội dung bạn nhập. Mặc định: tắt.",
+    "doLuongMoTa": "Ghi lại trang bạn xem (không kèm phần sau dấu ? và #), loại trình duyệt, loại thiết bị lỗi của trang, và ba mốc: vào bằng mã, mở phiếu, nộp phiếu. Không dùng cookie, không lập hồ sơ, không ghi từng cú nhấp hay nội dung bạn nhập. Mặc định: tắt.",
     "gpc": "Trình duyệt của bạn đang gửi tín hiệu «không theo dõi» nên đo lường luôn tắt.",
     "chinhSach": "Xem <privacy>Chính sách quyền riêng tư</privacy>.",
     "moLai": "Cài đặt cookie",
     "daLuu": "Đã lưu lựa chọn của bạn.",
-    "tomTat": "Chúng tôi muốn đo trang nào chậm hoặc bị lỗi (bằng PostHog), chỉ khi bạn đồng ý."
+    "tomTat": "Chúng tôi muốn ghi lại trang nào được xem và trang nào bị lỗi (bằng PostHog), chỉ khi bạn đồng ý. Cookie thiết yếu luôn bật."
   }
 }

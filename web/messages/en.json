@@ -156,7 +156,7 @@
       "points": {
         "p1": {
           "term": "Did anyone change the lottery?",
-          "text": "The lottery order is locked before students choose, along with a public code. Once results are out, anyone with the link can use that code to check the order was not changed."
+          "text": "The number that generates the lottery is locked before students choose, along with a public code. Once results are out, anyone with the link can check that number was not changed."
         },
         "p2": {
           "term": "Which classes still have forms missing?",
@@ -209,7 +209,7 @@
     "reason": "Robotics filled up with students who scored higher on the challenge. At Chess, next on your list, your lottery number came up in time for a seat.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",
-    "stubNote": "Chess does not use scores, so this number decides who goes first."
+    "stubNote": "Chess does not use scores. When medals are equal too, this number decides who goes first."
   },
   "how": {
     "lede": "Four steps, and each one leaves data you can check afterwards.",
@@ -240,7 +240,7 @@
       },
       "s3": {
         "name": "Allocate",
-        "body": "The software looks at everyone's first choice. A club with too many students keeps those with higher priority, and the others are considered at their next choice. This repeats until nobody has to move. If students stand equal, the lottery number, locked beforehand, decides."
+        "body": "The software looks at everyone's first choice. A club with too many students keeps those with higher priority, and the others are considered at their next choice. This repeats until nobody has to move. If students stand equal, medals decide, then the lottery number."
       },
       "s4": {
         "name": "Result and reason",
@@ -3015,7 +3015,7 @@
       "nhan": "Simulation of a whole school",
       "dau": "{n} students, {c} clubs. Each dot is one student.",
       "vong": "Round {n}. Students without a seat ask their next club.",
-      "xong": "Change the timing and {doi, plural, one {# student changes} other {# students change}} club under first come, first served. With ClubMatch: {khong, plural, =0 {nobody} other {#}}.",
+      "xong": "Change the timing and {doi, plural, one {# student gets} other {# students get}} a different result under first come, first served. With ClubMatch: {khong, plural, =0 {nobody} other {#}}.",
       "nut": "Place the whole school",
       "dung": "Stop",
       "lai": "Start over",
@@ -3053,7 +3053,7 @@
       "bang": "Students in this school, under two methods",
       "dong": {
         "oan": "Lost out to a lower score",
-        "doi": "Change club when timing changes",
+        "doi": "Different result when timing changes",
         "dau": "Got their first choice"
       },
       "chuaCho": "The {chua} dots still on top picked five clubs that all filled up. The software places them in a free club, which takes anyone (not drawn here).",
@@ -3086,7 +3086,7 @@
   "ck": {
     "nhan": "Cookies and analytics",
     "tieuDe": "Cookies and analytics",
-    "moTa": "ClubMatch needs a few cookies to sign you in and remember light / dark mode; those need no consent. We would also like to measure which pages are slow or failing (with PostHog). That starts only if you agree, and you can change your mind at any time.",
+    "moTa": "ClubMatch needs a few cookies to sign you in and remember light / dark mode; those need no consent. We would also like to know which pages are viewed and which fail (with PostHog). That starts only if you agree, and you can change your mind at any time.",
     "treEm": "If you are under 16, ask a parent or teacher to look at this with you before turning it on.",
     "tuChoi": "Reject all",
     "chapNhan": "Accept all",
@@ -3096,11 +3096,11 @@
     "thietYeu": "Essential",
     "thietYeuMoTa": "For signing in, security, recognising your device and light / dark mode. Always on, because the site cannot work without them.",
     "doLuong": "Traffic measurement (PostHog)",
-    "doLuongMoTa": "Records which pages you view (without anything after ? or #), your browser type, device type and page errors. No cookies, no profile, no recording of what you do or type. Default: off.",
+    "doLuongMoTa": "Records which pages you view (without anything after ? or #), your browser type, device type, page errors and three milestones: signing in with a code, opening the form, submitting it. No cookies, no profile, no recording of individual clicks or what you type. Default: off.",
     "gpc": "Your browser is sending a “do not track” signal, so measurement stays off.",
     "chinhSach": "See the <privacy>Privacy Policy</privacy>.",
     "moLai": "Cookie settings",
     "daLuu": "Your choice is saved.",
-    "tomTat": "We would like to measure which pages are slow or failing (with PostHog), only if you agree."
+    "tomTat": "We would like to record which pages are viewed and which fail (with PostHog), only if you agree. Essential cookies are always on."
   }
 }
