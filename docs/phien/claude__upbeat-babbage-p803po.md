@@ -1,7 +1,7 @@
 # Branch handoff: claude/upbeat-babbage-p803po
 
 ## Feature / goal
-PX15 (web): the "Cả trường" demo on the home page moves like falling sand. Truong chose ideas 1 + 2 + 3 of ten:
+PX16 (web): the "Cả trường" demo on the home page moves like falling sand. Truong chose ideas 1 + 2 + 3 of ten:
 gravity, spill off a full column, one followed grain with a trail.
 
 ## Current state
@@ -21,4 +21,4 @@ gravity, spill off a full column, one followed grain with a trail.
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
-| 2026-12-22 | lead | PX15 built and checked in Chromium at 1280 and 360 px | |
+| 2026-12-22 | lead | PX16 built and checked in Chromium at 1280 and 360 px | |

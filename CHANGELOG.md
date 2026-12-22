@@ -1,13 +1,23 @@
 # CHANGELOG
 
-## 2026-12-22 — PX15 (web): chấm rơi như cát trong hình cả trường
+## 2026-12-22 — PX16 (web): chấm rơi như cát trong hình cả trường
 
 - Truong: «I want this one to have an UI like sand falling», rồi chọn «Làm gộp ý 1, 2, 3» trong mười ý tưởng.
 - Rơi có trọng lực: hạt nhanh dần, hàng dưới đầy trước, nảy nhẹ khi chạm đáy, đổi màu đúng lúc có chỗ. Tràn miệng cột: cột đầy thì hạt bị từ chối bật lên khỏi miệng; hạt bị thế chỗ bật ra khi bạn thế chỗ tới nơi. Theo dõi một hạt: bạn đang chọn (hoặc chấm «Bạn») vào chỗ sau cùng và để lại vệt mờ qua từng câu lạc bộ đã thử.
 - `web/src/lib/demo/cat_roi.ts` (mới): hàm thuần tính đường đi và thời điểm; ai vào đâu vẫn do `runDemo`, engine không đổi. `web/src/components/trang/CaTruongDemo.tsx`: dùng Web Animations có sẵn của trình duyệt, không thêm thư viện; «Dừng» thì cát đứng yên giữa chừng, bấm tiếp thì rơi tiếp; bấm trúng được cả hạt đang rơi. `MoPhong.css`, `DESIGN.md`.
 - Không tự chạy; ai bật giảm chuyển động thì thấy ngay kết quả. Cả lượt khoảng 15 giây (trước đây khoảng 8 giây).
 - CI của PR này lộ một lỗi có sẵn ở kiosk (A13.12): bấm F5 đôi khi làm máy chủ dự phòng tắt. `browser_host.py`: ghi giờ báo đóng trước khi trả lời, và trang mới trùng đúng thời điểm báo đóng cũng tính là tải lại (đồng hồ Windows nhảy khoảng 16 ms). `tests/test_a13_12_browser_host.py` thêm hai ca tái hiện.
-- Tests: `web/tests/px5_mo_phong.test.ts` thêm PX15 (đi đúng chỗ cũ tới chỗ mới ở mọi vòng, rơi nhanh dần, không cắt qua cột bên cạnh, cột đầy rồi mới tràn, hạt theo dõi vào sau cùng).
+- Tests: `web/tests/px5_mo_phong.test.ts` thêm PX16 (đi đúng chỗ cũ tới chỗ mới ở mọi vòng, rơi nhanh dần, không cắt qua cột bên cạnh, cột đầy rồi mới tràn, hạt theo dõi vào sau cùng).
+
+## 2026-12-22 — PX15 (web): khoảng cách, chữ xám và demo giáo viên theo ảnh Truong gửi
+
+- Truong: bỏ dòng «Trường được lợi gì»; khoảng cách chưa ổn, giao diện chưa mượt; «Thử làm giáo viên, bấm tên học sinh để ĐỌC lý do», không để ngoặc rớt dòng, Việt và Anh đồng bộ; chữ xám nổi bật hơn.
+- `web/src/app/[locale]/page.tsx`: tiêu đề mục lợi ích chỉ còn cho trình đọc màn hình.
+- `web/src/components/trang/demo_chung.tsx`: tên kèm điểm hoặc số bốc thăm trong ngoặc luôn cùng một dòng. `LoTrinh` có `khong` (mặc định không có) để liệt kê câu lạc bộ không chọn.
+- `HocSinhDemo.tsx`, `ThayCoDemo.tsx`, `MoPhong.css`: bớt khoảng trống trong thẻ kết quả, hai nút cạnh nhau, danh sách tên cao bằng thẻ lý do, câu trả lời mới hiện dần 200 ms, chiều cao không đổi ở máy tính lẫn điện thoại.
+- `web/src/app/globals.css`, `ui.css`, `layout.tsx`: tiêu đề demo đứng yên khi cuộn, màn vừa xếp một cột, cuộn mượt tới mục (tắt khi giảm chuyển động).
+- `web/src/app/tokens.css`, `DESIGN.md`, `web/public/offline.html`: chữ phụ đậm hơn (8,8:1 lên khoảng 11,7:1), áp dụng cả gợi ý và nhãn nhỏ trên toàn trang web.
+- Tests: `web/tests/px9_trang_chu.test.ts` thêm PX15.
 
 ## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối
 

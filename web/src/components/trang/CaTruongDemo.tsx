@@ -41,7 +41,7 @@ const chuyen = (h: Hat, them?: (k: number) => Keyframe): Keyframe[] => h.diem.ma
 const veDuong = (diem: { x: number; y: number }[]) => "M" + diem.map((d) => `${d.x.toFixed(1)} ${d.y.toFixed(1)}`).join("L");
 const useMedia = (q: string) => useSyncExternalStore(useMemo(() => theo(q), [q]), () => window.matchMedia(q).matches, () => false);
 
-/** PX12, PX15: cả trường trong một lần. Tám trăm chấm, hai mươi câu lạc bộ; dữ liệu mô phỏng, kết quả do `runDemo` tính ngay trên máy người xem. */
+/** PX12, PX16: cả trường trong một lần. Tám trăm chấm, hai mươi câu lạc bộ; dữ liệu mô phỏng, kết quả do `runDemo` tính ngay trên máy người xem. */
 export default function CaTruongDemo() {
   const t = useTranslations("px5");
   const rong = useMedia(RONG);
@@ -76,7 +76,7 @@ export default function CaTruongDemo() {
   const vetRef = useRef<SVGPathElement>(null);
   const roiRef = useRef<DangRoi | null>(null);
 
-  // PX15: một vòng cát rơi. React giữ vị trí đầu vòng cho tới khi hạt cuối cùng nằm yên, rồi mới sang vòng sau.
+  // PX16: một vòng cát rơi. React giữ vị trí đầu vòng cho tới khi hạt cuối cùng nằm yên, rồi mới sang vòng sau.
   useLayoutEffect(() => {
     if (!roiRef.current) {
       if (!dangChay || !svg.current) return;

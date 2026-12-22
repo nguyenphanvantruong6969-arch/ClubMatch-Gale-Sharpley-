@@ -171,7 +171,7 @@ describe("PX12 cả trường (mô phỏng)", () => {
   });
 });
 
-describe("PX15 cát rơi", () => {
+describe("PX16 cát rơi", () => {
   const t = taoTruong();
   const kq = chayTruong(t);
   const khung = viTriTheoVong(t.clubs, t.students, kq);

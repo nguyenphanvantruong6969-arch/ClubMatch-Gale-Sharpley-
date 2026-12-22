@@ -2,7 +2,7 @@ import type { ViTri } from "./ca_truong";
 import type { DemoEvent, DemoStudent } from "./engine";
 
 /**
- * PX15: chấm rơi như cát trong hình "cả trường". Chỉ tính ĐƯỜNG ĐI và THỜI ĐIỂM của từng hạt giữa hai khung;
+ * PX16: chấm rơi như cát trong hình "cả trường". Chỉ tính ĐƯỜNG ĐI và THỜI ĐIỂM của từng hạt giữa hai khung;
  * ai vào đâu vẫn do `runDemo` quyết định. Hàm thuần: không DOM, không ngẫu nhiên.
  */
 export type Diem = { t: number; x: number; y: number };
