@@ -126,24 +126,45 @@
   "home": {
     "hero": {
       "title": "Club sign-up without the rush.",
-      "lede": "Apply any time before the deadline and you are treated the same. ClubMatch places the whole school in one go and records a reason for each student.",
+      "lede": "Apply any time before the deadline and you are treated the same. Everyone can see why they were placed where they were.",
       "ctaDemo": "Try it, no account needed",
-      "haveCode": "Got a code sheet from your teacher?",
       "useCode": "Sign in with a personal code",
-      "newSchool": "School not on ClubMatch yet?",
       "register": "Register a new school",
-      "research": "A student research project.",
-      "researchLink": "See the research"
+      "researchLink": "A student research project"
     },
-    "truong": {
-      "title": "A whole school, placed in one go",
-      "body": "A separate, larger example: each column is a club. Press the button and watch where everyone goes.",
-      "how": "Read how it works",
-      "more": "Change the scores and choices yourself"
-    },
-    "phone": {
-      "title": "See where you got in, and why",
-      "body": "A parent asks, you open the student's result sheet and read the answer. Students see their own reason on their phone."
+    "loiIch": {
+      "title": "What your school gets",
+      "chinh": {
+        "term": "The whole school, placed in one go",
+        "text": "Placement happens after the deadline, so nobody waits for sign-up to open."
+      },
+      "lyDo": {
+        "term": "See where you got in, and why",
+        "text": "When a parent asks, you have the answer ready."
+      },
+      "points": {
+        "p1": {
+          "term": "A lottery you can check",
+          "text": "The number behind the lottery is locked before students choose. Anyone with the link can check it."
+        },
+        "p2": {
+          "term": "See which classes have forms missing",
+          "text": "See forms by class and remind the rest with one button."
+        },
+        "p3": {
+          "term": "A seat given up goes to the next student",
+          "text": "Offers follow the waiting list, with two days to reply."
+        },
+        "p4": {
+          "term": "Students can report a wrong score",
+          "text": "They have three days. You reply in the app."
+        },
+        "p5": {
+          "term": "Works without internet",
+          "text": "There is a version for Windows computers."
+        }
+      },
+      "tuThu": "Try it"
     },
     "preview": {
       "title": "Your choices",
@@ -151,62 +172,51 @@
       "b": "Chess",
       "c": "Drama"
     },
-    "school": {
-      "title": "When someone asks",
-      "points": {
-        "p1": {
-          "term": "Did anyone change the lottery?",
-          "text": "The number that generates the lottery is locked before students choose, along with a public code. Once results are out, anyone with the link can check that number was not changed."
-        },
-        "p2": {
-          "term": "Which classes still have forms missing?",
-          "text": "The progress page counts who has submitted, who is still working and who has not started in each class. One button reminds the rest."
-        },
-        "p3": {
-          "term": "Someone gave up a seat. Who gets it?",
-          "text": "The next student on the waiting list gets an offer and has two days to reply."
-        },
-        "p4": {
-          "term": "What if a score was entered wrongly?",
-          "text": "The school opens three days for students to report errors. You answer each report in the app."
-        },
-        "p5": {
-          "term": "What if the internet is down that day?",
-          "text": "The version installed on a Windows computer still allocates without a connection, in the same way."
-        }
-      }
-    },
     "people": {
       "title": "Your way in",
       "rows": {
         "teacher": {
           "name": "Club teachers",
-          "text": "Write and grade the entry challenge, view the club list, take attendance each session.",
+          "text": "Grade challenges, see your list, take attendance.",
           "link": "Sign in"
         },
         "student": {
           "name": "Students",
-          "text": "Put the clubs in the order you like, take the challenge if a club has one, then wait for the result.",
+          "text": "Rank clubs, take the challenge, see your result.",
           "link": "Sign in with a personal code"
         },
         "parent": {
           "name": "Parents",
-          "text": "See which club your child joined and how many sessions they attended.",
+          "text": "See your child's club and attendance.",
           "link": "Parent page"
         }
       }
     },
     "cta": {
       "title": "Use ClubMatch for next term's clubs",
-      "body": "Sign in, then send your school's name, province, your role and the number of students. Once approved, you sign the data agreement and open your first term.",
+      "body": "Send your school's details. Once approved, sign the data agreement and open your first term.",
       "button": "Register a new school"
+    },
+    "thu": {
+      "title": "Try it as a student",
+      "body": "Submit a form, then see where you got in and why."
+    },
+    "truong": {
+      "title": "Place a whole school yourself",
+      "body": "Each column is a club, each dot a student.",
+      "how": "Read how it works",
+      "more": "Change scores and choices"
+    },
+    "phone": {
+      "title": "Try it as a teacher",
+      "body": "Tap a student to read the reason."
     }
   },
   "sample": {
     "label": "Sample data, not a real student",
     "club": "Chess Club",
     "chip": "Placed · choice 2",
-    "reason": "Robotics filled up with students who scored higher on the challenge. At Chess, next on your list, your lottery number came up in time for a seat.",
+    "reason": "Robotics filled up with students who scored higher. At Chess, your lottery number was low enough for a seat.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",
     "stubNote": "Chess does not use scores. When medals are equal too, this number decides who goes first."
@@ -2968,7 +2978,7 @@
       "ban": "You",
       "title": "Where do you want to go?",
       "huongDan": "Tap the clubs in the order you like them.",
-      "cuaBan": "Your lottery number is {so}; lower numbers go first. You submit last; the other seven already have.",
+      "cuaBan": "Your lottery number: {so}, lower goes first. You are the last to submit.",
       "nop": "Submit",
       "vao": "You got into {club}",
       "nv": "This was choice {n} on your list.",
@@ -3057,12 +3067,12 @@
         "doi": "Different result when timing changes",
         "dau": "Got their first choice"
       },
-      "chuaCho": "The {chua} dots still on top: every club they picked is full. The software places them in a free club, which takes anyone.",
-      "doiLai": "First come, first served gives more students their first choice; in return, test scores do not count.",
+      "chuaCho": "{chua} dots still on top: every club they picked is full, so they go to a free club.",
+      "doiLai": "First come, first served gives more first choices, but ignores scores.",
       "laBan": "You",
       "laBanO": "You got into {club}",
       "laBanGiu": "You hold a seat in {club} for now",
-      "phieuBan": "The form you submit above counts here too, so the numbers can shift slightly."
+      "phieuBan": "This includes the form you submit above, so the numbers can shift slightly."
     }
   },
   "px6": {

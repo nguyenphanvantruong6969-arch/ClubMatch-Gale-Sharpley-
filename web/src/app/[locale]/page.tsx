@@ -3,13 +3,13 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
+import LoiIch from "@/components/trang/LoiIch";
 import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
 import { pageMetadata } from "@/lib/seo";
 
-const POINTS = ["p1", "p2", "p3", "p4", "p5"] as const;
 const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPathname]> = [
   ["teacher", "/sign-in"],
   ["student", "/vao"],
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/");
 }
 
-/** PX12: cạnh tiêu đề là phiếu để người xem tự nộp; rồi hình cả trường và bảng so với cách ai nhanh thì được; rồi bàn của thầy cô; câu hỏi thường gặp; lối vào. */
+/** PX14: mở đầu; lợi ích (ô lớn nhất là tính năng mạnh nhất); lối vào; đăng ký trường; phần tự thử nằm cuối cùng. */
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -38,14 +38,55 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               <Link href="/demo" className="btn btn-secondary">{t("hero.ctaDemo")}</Link>
             </div>
           </div>
+          <div className="hero-ways">
+            <Link href="/vao">{t("hero.useCode")}</Link>
+            <Link href="/register-school">{t("hero.register")}</Link>
+            <Link href="/research">{t("hero.researchLink")}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="loi-ich" aria-labelledby="loi-h">
+        <div className="wrap">
+          <h2 id="loi-h">{t("loiIch.title")}</h2>
+          <LoiIch />
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="people-h">
+        <div className="wrap">
+          <h2 id="people-h">{t("people.title")}</h2>
+          <ul className="checks">
+            {PEOPLE.map(([r, href]) => (
+              <li key={r} className="check-row">
+                <span className="check-name">{t(`people.rows.${r}.name`)}</span>
+                <span>{t(`people.rows.${r}.text`)}</span>
+                <Link href={href}>{t(`people.rows.${r}.link`)}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="cta-h">
+        <div className="wrap cta-grid">
+          <div>
+            <h2 id="cta-h">{t("cta.title")}</h2>
+            <p>{t("cta.body")}</p>
+          </div>
+          <Link href="/register-school" className="btn btn-secondary">{t("cta.button")}</Link>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="thu-h">
+        <div className="wrap aud-grid is-demo">
+          <div>
+            <h2 id="thu-h">{t("thu.title")}</h2>
+            <p>{t("thu.body")}</p>
+          </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <HocSinhLazy />
           </TinNhanKhach>
-          <div className="hero-ways">
-            <p>{t("hero.haveCode")} <Link href="/vao">{t("hero.useCode")}</Link></p>
-            <p>{t("hero.newSchool")} <Link href="/register-school">{t("hero.register")}</Link></p>
-            <p>{t("hero.research")} <Link href="/research">{t("hero.researchLink")}</Link></p>
-          </div>
         </div>
       </section>
 
@@ -72,45 +113,6 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <ThayCoLazy />
           </TinNhanKhach>
-        </div>
-      </section>
-
-      <section className="aud" aria-labelledby="school-h">
-        <div className="wrap hoi-grid">
-          <h2 id="school-h">{t("school.title")}</h2>
-          <dl className="ledger">
-            {POINTS.map((p) => (
-              <div key={p} className="ledger-row">
-                <dt>{t(`school.points.${p}.term`)}</dt>
-                <dd>{t(`school.points.${p}.text`)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="aud" aria-labelledby="people-h">
-        <div className="wrap">
-          <h2 id="people-h">{t("people.title")}</h2>
-          <ul className="checks">
-            {PEOPLE.map(([r, href]) => (
-              <li key={r} className="check-row">
-                <span className="check-name">{t(`people.rows.${r}.name`)}</span>
-                <span>{t(`people.rows.${r}.text`)}</span>
-                <Link href={href}>{t(`people.rows.${r}.link`)}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="aud" aria-labelledby="cta-h">
-        <div className="wrap cta-grid">
-          <div>
-            <h2 id="cta-h">{t("cta.title")}</h2>
-            <p>{t("cta.body")}</p>
-          </div>
-          <Link href="/register-school" className="btn btn-secondary">{t("cta.button")}</Link>
         </div>
       </section>
     </>

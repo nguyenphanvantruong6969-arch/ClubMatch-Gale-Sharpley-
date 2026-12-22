@@ -48,3 +48,19 @@ describe("PX9: bớt vẻ AI", () => {
     for (const h of [vi.home, en.home]) expect(JSON.stringify(h).replace(/"p\d"/g, "")).not.toMatch(/—|\d/);
   });
 });
+
+describe("PX14: lợi ích trước, tự thử cuối trang", () => {
+  it("thứ tự: mở đầu, lợi ích, lối vào, đăng ký, rồi ba demo; không demo nào đứng trước", () => {
+    const vt = ['className="hero"', "<LoiIch />", 'id="people-h"', 'id="cta-h"', "<HocSinhLazy />", "<CaTruongLazy />", "<ThayCoLazy />"].map((x) => trang.indexOf(x));
+    expect(vt.every((v) => v > 0)).toBe(true);
+    expect(vt).toEqual([...vt].sort((a, b) => a - b));
+    expect(trang.slice(vt[6])).not.toContain("<section");
+  });
+  it("ô xếp cả trường đứng đầu và rộng nhất; con số lấy từ mô phỏng, có ghi là dữ liệu mô phỏng", () => {
+    const o = doc("src/components/trang/LoiIch.tsx");
+    expect(o.indexOf("o-chinh")).toBeLessThan(o.indexOf("o-ly-do"));
+    expect(css).toMatch(/\.o-chinh \{ grid-column: span 4;/);
+    expect(o).toContain("soSanh.nhanh.doi");
+    expect(o).toContain('p("moPhong")');
+  });
+});

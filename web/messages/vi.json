@@ -126,24 +126,45 @@
   "home": {
     "hero": {
       "title": "Đăng ký câu lạc bộ, không cần nhanh tay.",
-      "lede": "Nộp lúc nào trong hạn cũng được xét như nhau. ClubMatch xếp chỗ cho cả trường trong một lần và ghi lý do cho từng học sinh.",
+      "lede": "Nộp lúc nào trong hạn cũng được xét như nhau. Ai cũng biết vì sao mình được xếp vào đó.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
-      "haveCode": "Bạn có phiếu mã của thầy cô?",
       "useCode": "Vào bằng mã cá nhân",
-      "newSchool": "Trường chưa dùng ClubMatch?",
       "register": "Đăng ký trường mới",
-      "research": "Dự án nghiên cứu khoa học của học sinh.",
-      "researchLink": "Xem phần nghiên cứu"
+      "researchLink": "Dự án nghiên cứu của học sinh"
     },
-    "truong": {
-      "title": "Cả trường, xếp trong một lần",
-      "body": "Một ví dụ khác, lớn hơn: mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu.",
-      "how": "Đọc cách hoạt động",
-      "more": "Tự đổi điểm và thứ tự nguyện vọng"
-    },
-    "phone": {
-      "title": "Được xếp vào đâu, biết rõ vì sao",
-      "body": "Phụ huynh hỏi, thầy cô mở phiếu giải trình của học sinh là có câu trả lời. Học sinh xem lý do của riêng mình trên điện thoại."
+    "loiIch": {
+      "title": "Trường được lợi gì",
+      "chinh": {
+        "term": "Xếp cả trường trong một lần",
+        "text": "Hết hạn nộp mới xếp, nên không ai phải canh giờ mở đơn."
+      },
+      "lyDo": {
+        "term": "Được xếp vào đâu, biết rõ vì sao",
+        "text": "Phụ huynh hỏi, thầy cô có ngay câu trả lời."
+      },
+      "points": {
+        "p1": {
+          "term": "Bốc thăm kiểm tra lại được",
+          "text": "Con số tạo dãy bốc thăm được khoá trước khi học sinh chọn. Ai có đường dẫn cũng kiểm tra được."
+        },
+        "p2": {
+          "term": "Biết lớp nào còn thiếu phiếu",
+          "text": "Xem số phiếu theo từng lớp, nhắc các bạn còn lại bằng một nút."
+        },
+        "p3": {
+          "term": "Bạn trả chỗ, bạn kế tiếp được mời",
+          "text": "Lời mời gửi theo danh sách chờ, có hai ngày để trả lời."
+        },
+        "p4": {
+          "term": "Điểm nhập sai, học sinh báo được",
+          "text": "Có ba ngày để báo. Thầy cô trả lời ngay trong ứng dụng."
+        },
+        "p5": {
+          "term": "Mất mạng vẫn xếp được",
+          "text": "Có bản cài trên máy Windows."
+        }
+      },
+      "tuThu": "Tự thử"
     },
     "preview": {
       "title": "Nguyện vọng của bạn",
@@ -151,62 +172,51 @@
       "b": "Cờ vua",
       "c": "Sân khấu"
     },
-    "school": {
-      "title": "Khi có người hỏi",
-      "points": {
-        "p1": {
-          "term": "Có ai chỉnh số bốc thăm không?",
-          "text": "Con số tạo ra dãy bốc thăm bị khoá trước khi học sinh chọn, kèm một mã công khai. Sau khi có kết quả, ai có đường dẫn cũng kiểm tra được con số đó có bị đổi hay không."
-        },
-        "p2": {
-          "term": "Lớp nào còn thiếu phiếu?",
-          "text": "Trang tiến độ đếm số học sinh đã nộp, đang làm dở và chưa bắt đầu của từng lớp. Nhắc các bạn còn lại bằng một nút."
-        },
-        "p3": {
-          "term": "Có bạn trả chỗ thì ai được vào?",
-          "text": "Bạn kế tiếp trong danh sách chờ nhận được lời mời và có hai ngày để trả lời."
-        },
-        "p4": {
-          "term": "Điểm bị nhập sai thì sao?",
-          "text": "Trường mở ba ngày để học sinh báo sai. Thầy cô trả lời từng đơn ngay trong ứng dụng."
-        },
-        "p5": {
-          "term": "Hôm xếp chỗ mà mất mạng?",
-          "text": "Bản cài trên máy Windows vẫn xếp được khi không có mạng, theo cùng một cách."
-        }
-      }
-    },
     "people": {
       "title": "Lối vào cho từng người",
       "rows": {
         "teacher": {
           "name": "Giáo viên phụ trách",
-          "text": "Soạn và chấm bài thử đầu vào, xem danh sách câu lạc bộ, điểm danh từng buổi.",
+          "text": "Chấm bài thử, xem danh sách, điểm danh.",
           "link": "Đăng nhập"
         },
         "student": {
           "name": "Học sinh",
-          "text": "Xếp các câu lạc bộ theo thứ tự mình thích, làm bài thử nếu câu lạc bộ có, rồi chờ kết quả.",
+          "text": "Xếp nguyện vọng, làm bài thử, xem kết quả.",
           "link": "Vào bằng mã cá nhân"
         },
         "parent": {
           "name": "Phụ huynh",
-          "text": "Xem con vào câu lạc bộ nào và đã có mặt bao nhiêu buổi.",
+          "text": "Xem con vào câu lạc bộ nào và đi mấy buổi.",
           "link": "Trang phụ huynh"
         }
       }
     },
     "cta": {
       "title": "Xếp câu lạc bộ học kỳ tới bằng ClubMatch",
-      "body": "Đăng nhập rồi gửi tên trường, tỉnh thành, chức vụ và số học sinh. Khi được duyệt, thầy cô ký thoả thuận dữ liệu rồi mở học kỳ đầu tiên.",
+      "body": "Gửi thông tin trường, chờ duyệt, ký thoả thuận dữ liệu rồi mở học kỳ đầu tiên.",
       "button": "Đăng ký trường mới"
+    },
+    "thu": {
+      "title": "Thử làm học sinh",
+      "body": "Nộp phiếu, xem mình vào đâu và vì sao."
+    },
+    "truong": {
+      "title": "Thử xếp cả trường",
+      "body": "Mỗi cột là một câu lạc bộ, mỗi chấm là một bạn.",
+      "how": "Đọc cách hoạt động",
+      "more": "Tự đổi điểm và nguyện vọng"
+    },
+    "phone": {
+      "title": "Thử làm thầy cô",
+      "body": "Bấm tên một học sinh để đọc lý do."
     }
   },
   "sample": {
     "label": "Dữ liệu mẫu, không phải học sinh thật",
     "club": "Câu lạc bộ Cờ vua",
     "chip": "Đã xếp · nguyện vọng 2",
-    "reason": "Robot đã đủ chỗ cho các bạn có điểm thử thách cao hơn. Cờ vua là câu lạc bộ tiếp theo trong danh sách, và số bốc thăm của bạn đủ nhỏ để có chỗ.",
+    "reason": "Robot đã hết chỗ cho các bạn điểm cao hơn. Ở Cờ vua, số bốc thăm của bạn đủ nhỏ để có chỗ.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
     "stubNote": "Cờ vua không xét điểm. Khi huy chương cũng ngang nhau, số này quyết định ai được xét trước."
@@ -2968,7 +2978,7 @@
       "ban": "Bạn",
       "title": "Bạn muốn vào đâu?",
       "huongDan": "Bấm các câu lạc bộ theo thứ tự bạn thích.",
-      "cuaBan": "Số bốc thăm của bạn là {so}, số nhỏ được xét trước. Bạn nộp sau cùng, bảy bạn kia đã nộp trước.",
+      "cuaBan": "Số bốc thăm của bạn: {so}, số nhỏ được xét trước. Bạn nộp sau cùng.",
       "nop": "Nộp phiếu",
       "vao": "Bạn vào {club}",
       "nv": "Đây là nguyện vọng thứ {n} của bạn.",
@@ -3057,12 +3067,12 @@
         "doi": "Kết quả khác đi khi giờ nộp thay đổi",
         "dau": "Vào nguyện vọng đầu tiên"
       },
-      "chuaCho": "{chua} chấm còn ở trên: mọi câu lạc bộ đã chọn đều hết chỗ. Phần mềm xếp các bạn này vào câu lạc bộ tự do, nơi ai cũng vào được.",
-      "doiLai": "Ai nhanh thì được có nhiều bạn vào nguyện vọng đầu tiên hơn; đổi lại, điểm bài thi không được tính.",
+      "chuaCho": "{chua} chấm còn ở trên: các câu lạc bộ đã chọn đều hết chỗ, nên được xếp vào câu lạc bộ tự do.",
+      "doiLai": "Ai nhanh thì được có nhiều nguyện vọng đầu tiên hơn, nhưng không xét điểm.",
       "laBan": "Bạn",
       "laBanO": "Bạn vào {club}",
       "laBanGiu": "Bạn tạm có chỗ ở {club}",
-      "phieuBan": "Phiếu bạn nộp ở trên cũng được tính vào đây, nên các con số có thể lệch đi một chút."
+      "phieuBan": "Có tính cả phiếu bạn nộp ở trên, nên con số có thể lệch một chút."
     }
   },
   "px6": {

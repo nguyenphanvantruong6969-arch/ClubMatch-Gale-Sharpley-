@@ -121,7 +121,8 @@ Two registers share the tokens:
 - **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
   neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
   (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
-  one, and the visitor fills in a sample form right beside it (PX12 **Small Demos**); all data labelled illustrative.
+  one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero, benefit boxes, ways in, school sign-up,
+  then the three **Small Demos** (PX12); all data labelled illustrative.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
   heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow, scroll reveal). The one moving
@@ -264,11 +265,12 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
   buttons below.
 
 ### Public-site components (W1)
-- **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for school benefits and mechanism parts.
+- **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
+- **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain bordered boxes. No icons, no equal-size grid.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
   Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Bàn của thầy cô* (tap a name, read the reason).
-  Right after the hero: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
+  Between them: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
   also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Bạn* dot). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
   được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
   itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, and not under

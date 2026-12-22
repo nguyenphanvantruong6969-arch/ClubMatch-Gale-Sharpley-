@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 
 /** DESIGN.md "Result Block": club, Placed chip, one-sentence reason, gold Lottery Stub. Always sample data on this site. */
-export default function ResultBlock() {
+export default function ResultBlock({ gon = false }: { gon?: boolean }) {
   const t = useTranslations("sample");
   return (
     <figure className="result-block">
@@ -18,7 +18,7 @@ export default function ResultBlock() {
         <span className="stub">
           <span>{t("stubLabel")}</span> <span className="stub-num num">{t("stubNumber")}</span>
         </span>
-        <span className="stub-note">{t("stubNote")}</span>
+        {!gon && <span className="stub-note">{t("stubNote")}</span>}
       </p>
     </figure>
   );
