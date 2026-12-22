@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
-import { chayTruong, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "../src/lib/demo/ca_truong";
+import { chayTruong, haiCach, matChoOan, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "../src/lib/demo/ca_truong";
 import { duongDi, lyDoCuoi } from "../src/lib/demo/duong_di";
 import { order, runDemo } from "../src/lib/demo/engine";
 import { aiNhanhThiDuoc, THU_TU } from "../src/lib/demo/nhanh_tay";
@@ -84,6 +84,22 @@ describe("PX12 duongDi", () => {
   });
 });
 
+describe("PX13 vai người xem nộp sau cùng", () => {
+  const chi = CO_BAN.students.find((s) => s.name === "Chi")!.id;
+  const cuoi = THU_TU.find((o) => o.at(-1) === chi)!;
+  const vai = (diem: number, prefs: string[]) => CO_BAN.students.map((s) => (s.id !== chi ? s : { ...s, prefs: prefs.map((club) => ({ club, score: club === "robot" ? diem : null })) }));
+  it("chín điểm thì vào Robot dù nộp sau cùng; tám điểm bằng Bình nên thua vì số bốc thăm; bảy điểm thua vì điểm", () => {
+    const mot = (d: number) => duongDi(CO_BAN.clubs, vai(d, ["robot", "drama", "chess"]), chi)[0];
+    expect(mot(9).tt).toBe("duoc");
+    expect(mot(8)).toMatchObject({ tt: "loai", reason: "lottery" });
+    expect(mot(7)).toMatchObject({ tt: "loai", reason: "score" });
+  });
+  it("ai nhanh thì được: người nộp sau cùng chỉ còn chỗ ở Cờ vua", () => {
+    for (const p of [["robot"], ["drama", "robot"], ["robot", "drama", "chess"], ["chess"]])
+      expect(aiNhanhThiDuoc(CO_BAN.clubs, vai(9, p), cuoi)[chi]).toBe(p.includes("chess") ? "chess" : null);
+  });
+});
+
 describe("PX12 so sánh giờ nộp", () => {
   const { clubs, students } = CO_BAN;
   it("ClubMatch cho cùng kết quả với mọi thứ tự nộp; ai nhanh thì được thì mỗi lần một khác", () => {
@@ -124,6 +140,14 @@ describe("PX12 cả trường (mô phỏng)", () => {
       const cao = giu.every((g) => (diem(g, e.club) ?? -1) > (diem(e.student, e.club) ?? -1));
       expect(lyDoCuoi(t.students, giu, e.student, e.club)).toBe(cao ? "score" : "lottery");
     }
+    // PX13: bảng đối chiếu. ClubMatch không để ai mất chỗ cho người điểm thấp hơn và không phụ thuộc giờ nộp.
+    const h = haiCach(t, kq);
+    expect(h.clubmatch).toMatchObject({ oan: 0, doi: 0 });
+    expect(h.nhanh.oan).toBeGreaterThan(0);
+    expect(h.nhanh.doi).toBeGreaterThan(0);
+    // Câu chú thích nói cách ai nhanh cho nhiều bạn vào nguyện vọng đầu hơn: phải đúng với chính dữ liệu này.
+    expect(h.nhanh.dau).toBeGreaterThan(h.clubmatch.dau);
+    expect(matChoOan(CO_BAN.students, CO_BAN.expected.assignment)).toBe(0);
     for (const m of [vi, en]) expect(new Set(m.px5.truong.clb).size).toBe(SO_CLB);
   });
 });

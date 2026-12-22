@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
-import { HocSinhLazy, SoSanhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
+import { CaTruongLazy, HocSinhLazy, SoSanhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
@@ -44,6 +44,16 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <HocSinhLazy />
+          </TinNhanKhach>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="truong-h">
+        <div className="wrap truong-grid">
+          <h2 id="truong-h">{t("truong.title")}</h2>
+          <p>{t("truong.body")}</p>
+          <TinNhanKhach ns={NS_TRANG.moPhong}>
+            <CaTruongLazy />
           </TinNhanKhach>
         </div>
       </section>
@@ -102,6 +112,16 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="ai-h">
+        <div className="wrap cta-grid">
+          <div>
+            <h2 id="ai-h">{t("ai.title")}</h2>
+            <p>{t("ai.body")}</p>
+          </div>
+          <Link href="/research">{t("ai.link")}</Link>
         </div>
       </section>
 

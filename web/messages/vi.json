@@ -133,6 +133,10 @@
       "newSchool": "Trường chưa dùng ClubMatch?",
       "register": "Đăng ký trường mới"
     },
+    "truong": {
+      "title": "Cả trường, xếp trong một lần",
+      "body": "Mỗi chấm là một học sinh, mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu."
+    },
     "sim": {
       "how": "Đọc cách hoạt động",
       "more": "Tự đổi điểm và thứ tự nguyện vọng",
@@ -198,16 +202,21 @@
       "title": "Xếp câu lạc bộ học kỳ tới bằng ClubMatch",
       "body": "Đăng nhập rồi gửi tên trường, tỉnh thành, chức vụ và số học sinh. Khi được duyệt, thầy cô ký thoả thuận dữ liệu rồi mở học kỳ đầu tiên.",
       "button": "Đăng ký trường mới"
+    },
+    "ai": {
+      "title": "Ai làm ClubMatch?",
+      "body": "Đây là dự án nghiên cứu khoa học của học sinh. Bên trong là thuật toán Gale–Shapley, thuộc lý thuyết ghép cặp ổn định được trao giải Nobel Kinh tế.",
+      "link": "Xem phần nghiên cứu"
     }
   },
   "sample": {
     "label": "Dữ liệu mẫu, không phải học sinh thật",
     "club": "Câu lạc bộ Cờ vua",
     "chip": "Đã xếp · nguyện vọng 2",
-    "reason": "Robot đã đủ chỗ cho các bạn có điểm thử thách cao hơn. Cờ vua là câu lạc bộ tiếp theo trong danh sách của bạn và còn chỗ.",
+    "reason": "Robot đã đủ chỗ cho các bạn có điểm thử thách cao hơn. Cờ vua là câu lạc bộ tiếp theo trong danh sách, và số bốc thăm của bạn đủ nhỏ để có chỗ.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
-    "stubNote": "Số này quyết định ai được xét trước khi các bạn ngang điều kiện."
+    "stubNote": "Cờ vua không xét điểm, nên số này quyết định ai được xét trước."
   },
   "how": {
     "lede": "Bốn bước, bước nào cũng có dữ liệu để kiểm tra lại.",
@@ -247,8 +256,7 @@
     },
     "exampleTitle": "Kết quả trông như thế này",
     "exampleBody": "Đây là dữ liệu mẫu. Số bốc thăm chỉ hiện khi chính nó quyết định kết quả.",
-    "ctaDemo": "Xem từng bước ở trang Chạy thử",
-    "truongTitle": "Xem cả trường được xếp"
+    "ctaDemo": "Xem từng bước ở trang Chạy thử"
   },
   "faq": {
     "lede": "Những điều học sinh, phụ huynh và nhà trường hay hỏi.",
@@ -2957,22 +2965,26 @@
     "vi": {
       "diem": "{n} chỗ thuộc về {ds}. {ten} có {so}.",
       "so": "{n} chỗ thuộc về {ds}. {ten} có {so}, số nhỏ hơn được xét trước.",
-      "duoc": "{ten} có {so}, đủ để giữ một trong {n} chỗ."
+      "duoc": "{ten} có {so}, đủ để giữ một trong {n} chỗ.",
+      "bang": "{n} chỗ thuộc về {ds}. {ten} bằng điểm {bang}, nhưng số bốc thăm lớn hơn."
     },
     "hs": {
       "nhan": "Thử làm học sinh đăng ký câu lạc bộ",
       "ban": "Bạn",
       "title": "Bạn muốn vào đâu?",
       "huongDan": "Bấm các câu lạc bộ theo thứ tự bạn thích.",
-      "cuaBan": "Bạn được {diem} điểm bài thi Robot và có số bốc thăm {so}.",
+      "cuaBan": "Số bốc thăm của bạn là {so}. Bạn nộp sau cùng, bảy bạn kia đã nộp trước.",
       "nop": "Nộp phiếu",
       "vao": "Bạn vào {club}",
       "nv": "Đây là nguyện vọng thứ {n} của bạn.",
       "chua": "Bạn chưa có chỗ",
       "them": "Hãy chọn thêm câu lạc bộ rồi nộp lại.",
       "lai": "Chọn lại",
-      "mau": "Bảy bạn khác đã nộp phiếu. Kết quả tính bằng thuật toán Gale–Shapley.",
-      "trong": "Hãy chọn ít nhất một câu lạc bộ."
+      "mau": "Kết quả tính bằng thuật toán Gale–Shapley.",
+      "trong": "Hãy chọn ít nhất một câu lạc bộ.",
+      "diem": "Điểm bài thi Robot của bạn",
+      "nhanhVao": "Nếu ai nhanh thì được, bạn nộp sau cùng nên chỉ còn chỗ ở {club}.",
+      "nhanhHet": "Nếu ai nhanh thì được, bạn nộp sau cùng nên những chỗ bạn chọn đã hết."
     },
     "ss": {
       "nhan": "So sánh hai cách xếp chỗ",
@@ -2998,7 +3010,7 @@
       "hoi": "Bạn có {n} chỗ và đã giữ đủ. Giờ {ten} tới xin. Ai phải nhường chỗ?",
       "giu": "Đang giữ chỗ tạm",
       "moi": "Vừa tới xin",
-      "goiY": "Bấm vào một bạn. Số bốc thăm nhỏ hơn được xét trước.",
+      "goiY": "Bấm vào bạn mà bạn nghĩ phải nhường.",
       "dung": "Đúng. {ten} có {so}, lớn nhất trong bốn bạn, nên nhường chỗ và xin câu lạc bộ kế tiếp.",
       "sai": "Chưa đúng. {chon} có số nhỏ hơn {ten}. Người nhường là {ten}, vì {so} lớn nhất.",
       "mau": "Chỗ chỉ được giữ tạm cho đến khi không còn ai bị từ chối."
@@ -3007,7 +3019,7 @@
       "nhan": "Mô phỏng xếp chỗ cho cả trường",
       "dau": "{n} bạn, {c} câu lạc bộ. Mỗi chấm là một bạn.",
       "vong": "Vòng {n}. Ai chưa có chỗ thì xin câu lạc bộ kế tiếp.",
-      "xong": "Xong sau {n} vòng. {dau} bạn vào nguyện vọng đầu tiên, {chua} bạn chưa có chỗ.",
+      "xong": "Xong sau {n} vòng. {chua} chấm còn ở trên là những bạn có đủ năm câu lạc bộ đã chọn đều hết chỗ; phần mềm sẽ xếp các bạn này vào câu lạc bộ tự do.",
       "nut": "Xếp cả trường",
       "dung": "Dừng",
       "lai": "Xếp lại từ đầu",
@@ -3019,7 +3031,7 @@
         "lottery": "số bốc thăm lớn hơn"
       },
       "moPhong": "Dữ liệu mô phỏng, không phải trường thật.",
-      "mau": "Trong phần mềm, bạn chưa có chỗ được xếp vào câu lạc bộ tự do còn chỗ.",
+      "mau": "Ai nhanh thì được cho nhiều bạn vào nguyện vọng đầu hơn, đổi lại điểm số không còn được tính.",
       "clb": [
         "Robot",
         "Lập trình",
@@ -3042,7 +3054,13 @@
         "Làm vườn",
         "Đọc sách"
       ],
-      "banO": "Bạn số {n}, {club}"
+      "banO": "Bạn số {n}, {club}",
+      "bang": "Cùng trường này, hai cách xếp",
+      "dong": {
+        "oan": "Số bạn mất chỗ cho người điểm thấp hơn",
+        "doi": "Số bạn đổi câu lạc bộ khi giờ nộp thay đổi",
+        "dau": "Số bạn vào nguyện vọng đầu tiên"
+      }
     }
   },
   "px6": {
@@ -3085,6 +3103,7 @@
     "gpc": "Trình duyệt của bạn đang gửi tín hiệu «không theo dõi» nên đo lường luôn tắt.",
     "chinhSach": "Xem <privacy>Chính sách quyền riêng tư</privacy>.",
     "moLai": "Cài đặt cookie",
-    "daLuu": "Đã lưu lựa chọn của bạn."
+    "daLuu": "Đã lưu lựa chọn của bạn.",
+    "tomTat": "Chúng tôi muốn đo trang nào chậm hoặc bị lỗi (bằng PostHog), chỉ khi bạn đồng ý."
   }
 }

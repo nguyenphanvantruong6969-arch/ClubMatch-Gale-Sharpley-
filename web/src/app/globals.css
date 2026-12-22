@@ -173,7 +173,14 @@
   .cookie-nut { display: flex; flex-wrap: wrap; gap: var(--s-xs); }
   .cookie-nut .btn { flex: 1 1 9rem; justify-content: center; padding-inline: var(--s-xs); font-size: var(--fs-label); }
   .cookie-ok { padding-inline: var(--gutter); text-align: center; }
-  @media (min-width: 48rem) { .cookie-bar { inset-inline: auto var(--s-md); inline-size: 28rem; inset-block-end: var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); } }
+  /* PX13: bản tóm tắt là một dải thấp, không che demo; "Chọn từng loại" mở bản đầy đủ. */
+  .cookie-gon { padding-block: var(--s-sm); }
+  .cookie-gon .cookie-in h2 { display: none; }
+  .cookie-gon .cookie-in p { max-width: none; font-size: 0.875rem; line-height: 1.4; }
+  .cookie-gon .cookie-nut { flex-wrap: nowrap; }
+  .cookie-gon .cookie-nut .btn { flex: 1 1 0; min-inline-size: 0; }
+  @media (min-width: 48rem) { .cookie-gon .cookie-in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-lg); } .cookie-gon .cookie-nut .btn { flex: none; padding-inline: var(--s-md); } }
+  @media (min-width: 48rem) { .cookie-bar:not(.cookie-gon) { inset-inline: auto var(--s-md); inline-size: 28rem; inset-block-end: var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); } }
 
   /* ---------- Page scaffolding ---------- */
   .page { padding-block: var(--s-xl) var(--s-2xl); }
@@ -245,6 +252,9 @@
   .aud-grid h2 { margin-block-end: 0; }
   @media (min-width: 52rem) { .aud-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--s-2xl); } }
   @media (min-width: 64rem) { .is-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); } }
+  .truong-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); }
+  .truong-grid h2 { font-size: var(--fs-hero); line-height: 1.12; margin: 0; }
+  .truong-grid .mp { margin-block-start: var(--s-sm); }
   .hoi-grid { display: grid; gap: var(--s-md) var(--s-2xl); }
   .hoi-grid h2 { text-wrap: balance; }
   .hoi-grid .ledger-row { align-content: start; }

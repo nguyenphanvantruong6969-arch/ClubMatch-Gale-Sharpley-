@@ -32,12 +32,24 @@
 .mp-lo-trinh li p { grid-column: 2 / -1; font-size: var(--fs-label); line-height: 1.5; }
 
 /* Bạn là học sinh: phiếu và kết quả nằm chung một ô nên không đổi chiều cao */
-.mp-mat { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s-sm); padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 31rem; }
-.mp-mat:first-child { grid-template-rows: auto auto auto 1fr auto; }
+.mp-mat { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: var(--s-sm); padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 31rem; }
+.mp-mat:first-child { grid-template-rows: auto auto auto auto 1fr auto; }
 .mp-mat[data-an] { visibility: hidden; }
 .mp-mat h2 { font-size: var(--fs-headline); }
 .mp-chon button { min-block-size: 4rem; background: var(--surface-2); }
 .mp-nut { inline-size: 100%; align-self: end; }
+
+.mp-diem { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs); margin: 0; padding: 0; border: 0; }
+.mp-diem legend { padding: 0 0 var(--s-xs); font-size: var(--fs-label); }
+.mp-diem label { position: relative; flex: 1; min-inline-size: var(--tap); block-size: var(--tap); cursor: pointer; }
+.mp-diem input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mp-diem span { display: grid; place-items: center; block-size: 100%; border: 1px solid var(--border); border-radius: var(--r-sm); font-weight: 600; }
+.mp-diem input:checked + span { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.mp-diem input:focus-visible + span { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.mp-ghe { display: flex; flex-wrap: wrap; gap: var(--s-xs); min-block-size: 2.25rem; }
+.mp-ghe li { padding: var(--s-2xs) var(--s-sm); border: 1px solid var(--border); border-radius: var(--r-sm); }
+.mp-ghe li[data-ban] { background: var(--ok-wash); border-color: var(--ok); font-weight: 600; }
+.mp-nhanh { font-weight: 600; }
 
 /* Ai nhanh thì được, so với ClubMatch */
 .mp-gio { display: grid; gap: var(--s-sm); }
@@ -71,11 +83,20 @@
 .mp-truong circle { fill: var(--text-3); }
 .mp-truong circle[data-co] { fill: var(--ok); }
 .mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
-.mp-truong .mp-loi { min-block-size: 6.2em; }
+.mp-truong .mp-loi { min-block-size: 9.4em; }
 .mp-truong .mp-tra-loi { min-block-size: 27rem; }
+.mp-truong text { fill: var(--text-2); font-size: 12.5px; }
+.mp-truong text[data-chon] { fill: var(--action); font-weight: 600; }
+.mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
+.mp-doi-chieu[data-an] { visibility: hidden; }
+.mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
+.mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
+.mp-doi-chieu thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
+.mp-doi-chieu tbody th { text-align: start; font-weight: 400; padding-inline-start: 0; }
+.mp-doi-chieu td.num { font-size: var(--fs-figure); font-weight: 700; }
 .mp-hang { display: flex; flex-wrap: wrap; align-content: start; gap: var(--s-sm); }
 .mp-hang .btn { min-inline-size: 11rem; }
-.mp-cho { min-block-size: 62rem; }
+.mp-cho { min-block-size: 80rem; }
 
 @media (max-width: 22.49rem) {
   .mp-gio ol { min-block-size: 5.5rem; }
@@ -97,9 +118,9 @@
 @media (min-width: 56rem) {
   .mp-tc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
   .mp-truong { grid-template-columns: auto minmax(0, 1fr); }
-  .mp-truong > .mp-loi, .mp-truong > svg, .mp-truong > .mp-mau { grid-column: 1 / -1; }
+  .mp-truong > .mp-loi, .mp-truong > svg, .mp-truong > .mp-doi-chieu, .mp-truong > .mp-mau { grid-column: 1 / -1; }
   .mp-truong .mp-hang { flex-direction: column; }
-  .mp-cho { min-block-size: 50rem; }
+  .mp-cho { min-block-size: 66rem; }
   .mp-tc .mp-mau { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) {

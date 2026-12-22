@@ -133,6 +133,10 @@
       "newSchool": "School not on ClubMatch yet?",
       "register": "Register a new school"
     },
+    "truong": {
+      "title": "A whole school, placed in one go",
+      "body": "Each dot is a student, each column a club. Press the button and watch where everyone goes."
+    },
     "sim": {
       "how": "Read how it works",
       "more": "Change the scores and choices yourself",
@@ -198,16 +202,21 @@
       "title": "Use ClubMatch for next term's clubs",
       "body": "Sign in, then send your school's name, province, your role and the number of students. Once approved, you sign the data agreement and open your first term.",
       "button": "Register a new school"
+    },
+    "ai": {
+      "title": "Who makes ClubMatch?",
+      "body": "This is a student research project. Inside is the Gale–Shapley algorithm, part of the stable matching theory honoured with the Nobel prize in economics.",
+      "link": "See the research"
     }
   },
   "sample": {
     "label": "Sample data, not a real student",
     "club": "Chess Club",
     "chip": "Placed · choice 2",
-    "reason": "Robotics filled up with students who scored higher on the challenge. Chess was next on your list and had a free seat.",
+    "reason": "Robotics filled up with students who scored higher on the challenge. At Chess, next on your list, your lottery number came up in time for a seat.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",
-    "stubNote": "This number decides who goes first when students stand equal."
+    "stubNote": "Chess does not use scores, so this number decides who goes first."
   },
   "how": {
     "lede": "Four steps, and each one leaves data you can check afterwards.",
@@ -247,8 +256,7 @@
     },
     "exampleTitle": "What a result looks like",
     "exampleBody": "This is sample data. The lottery number appears only when it decided the result.",
-    "ctaDemo": "Watch each step in the demo",
-    "truongTitle": "Watch a whole school get placed"
+    "ctaDemo": "Watch each step in the demo"
   },
   "faq": {
     "lede": "What students, parents and schools often ask.",
@@ -2957,22 +2965,26 @@
     "vi": {
       "diem": "The {n} seats went to {ds}. {ten}: {so}.",
       "so": "The {n} seats went to {ds}. {ten}: {so}. Lower numbers go first.",
-      "duoc": "{ten}: {so}, enough for one of the {n} seats."
+      "duoc": "{ten}: {so}, enough for one of the {n} seats.",
+      "bang": "The {n} seats went to {ds}. {ten} tied with {bang} on score, but with a higher lottery number."
     },
     "hs": {
       "nhan": "Try signing up as a student",
       "ban": "You",
       "title": "Where do you want to go?",
       "huongDan": "Tap the clubs in the order you like them.",
-      "cuaBan": "You scored {diem} on the Robotics test and hold lottery number {so}.",
+      "cuaBan": "Your lottery number is {so}. You submit last; the other seven already have.",
       "nop": "Submit",
       "vao": "You got into {club}",
       "nv": "This was choice {n} on your list.",
       "chua": "You have no seat yet",
       "them": "Pick more clubs and submit again.",
       "lai": "Choose again",
-      "mau": "Seven other students have already applied. Placed with the Gale–Shapley algorithm.",
-      "trong": "Pick at least one club."
+      "mau": "Placed with the Gale–Shapley algorithm.",
+      "trong": "Pick at least one club.",
+      "diem": "Your Robotics test score",
+      "nhanhVao": "First come, first served would leave you, the last to submit, only {club}.",
+      "nhanhHet": "First come, first served would leave you, the last to submit, with none of your picks."
     },
     "ss": {
       "nhan": "Compare two ways to fill clubs",
@@ -2998,7 +3010,7 @@
       "hoi": "You have {n} seats and all are held. Now {ten} asks to join. Who gives up a seat?",
       "giu": "Holding a seat for now",
       "moi": "Just asked",
-      "goiY": "Tap a student. Lower lottery numbers go first.",
+      "goiY": "Tap the student you think should give up a seat.",
       "dung": "Correct. {ten} has {so}, the highest of the four, so {ten} gives up the seat and asks the next club.",
       "sai": "Not quite. {chon} has a lower number than {ten}. {ten} gives up the seat, because {so} is the highest.",
       "mau": "Seats are only held until nobody is turned away any more."
@@ -3007,7 +3019,7 @@
       "nhan": "Simulation of a whole school",
       "dau": "{n} students, {c} clubs. Each dot is one student.",
       "vong": "Round {n}. Students without a seat ask their next club.",
-      "xong": "Done after {n} rounds. {dau} students got their first choice, {chua} have no seat yet.",
+      "xong": "Done after {n} rounds. The {chua} dots still on top picked five clubs that all filled up; the software places them in a free club.",
       "nut": "Place the whole school",
       "dung": "Stop",
       "lai": "Start over",
@@ -3019,7 +3031,7 @@
         "lottery": "higher lottery number"
       },
       "moPhong": "Simulated data, not a real school.",
-      "mau": "In the software, students without a seat go to a free club that still has room.",
+      "mau": "First come, first served gives more students their first choice, but scores stop counting.",
       "clb": [
         "Robotics",
         "Coding",
@@ -3042,7 +3054,13 @@
         "Gardening",
         "Reading"
       ],
-      "banO": "Student {n}, {club}"
+      "banO": "Student {n}, {club}",
+      "bang": "Same school, two ways to fill clubs",
+      "dong": {
+        "oan": "Students who lost out to someone with a lower score",
+        "doi": "Students who change club when the timing changes",
+        "dau": "Students who got their first choice"
+      }
     }
   },
   "px6": {
@@ -3085,6 +3103,7 @@
     "gpc": "Your browser is sending a “do not track” signal, so measurement stays off.",
     "chinhSach": "See the <privacy>Privacy Policy</privacy>.",
     "moLai": "Cookie settings",
-    "daLuu": "Your choice is saved."
+    "daLuu": "Your choice is saved.",
+    "tomTat": "We would like to measure which pages are slow or failing (with PostHog), only if you agree."
   }
 }

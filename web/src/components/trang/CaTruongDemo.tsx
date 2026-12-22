@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
-import { chayTruong, SO_CHO, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "@/lib/demo/ca_truong";
+import { chayTruong, haiCach, SO_CHO, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "@/lib/demo/ca_truong";
 import { lyDoCuoi } from "@/lib/demo/duong_di";
 import "./MoPhong.css";
 
@@ -17,7 +17,7 @@ export default function CaTruongDemo() {
   const t = useTranslations("px5");
   const rong = useMedia(RONG);
   const giam = useMedia(GIAM);
-  const { truong, kq, khung } = useMemo(() => { const x = taoTruong(); const r = chayTruong(x); return { truong: x, kq: r, khung: viTriTheoVong(x.clubs, x.students, r) }; }, []);
+  const { truong, kq, soSanh, khung } = useMemo(() => { const x = taoTruong(); const r = chayTruong(x); return { truong: x, kq: r, soSanh: haiCach(x, r), khung: viTriTheoVong(x.clubs, x.students, r) }; }, []);
   const cuoi = khung.length - 1;
   const [vong, setVong] = useState(0);
   const [chay, setChay] = useState(false);
@@ -39,6 +39,8 @@ export default function CaTruongDemo() {
   const cao = Math.ceil(SO_HS / ngang) * 10;
   const day = Math.ceil(SO_CHO / moiHang) * 10;
   const H = cao + 24 + day;
+  // Màn rộng có tên câu lạc bộ dưới mỗi cột; màn hẹp không đủ chỗ nên tên hiện khi chạm vào một chấm.
+  const nhan = rong ? 78 : 0;
   const xy = (i: number): [number, number] => {
     const v = khung[vong][truong.students[i].id];
     if (!v) return [(i % ngang) * (W / ngang) + W / ngang / 2, Math.floor(i / ngang) * 10 + 5];
@@ -48,19 +50,18 @@ export default function CaTruongDemo() {
 
   const xong = vong === cuoi;
   const s = truong.students[chon];
-  const dau = Object.values(kq.choiceRank).filter((x) => x === 1).length;
   const chua = Object.values(kq.choiceRank).filter((x) => x === null).length;
   const ten = t.raw("truong.clb") as string[];
   const tenClb = (id: string) => ten[truong.clubs.findIndex((c) => c.id === id)];
   const dangGiu = khung[vong][s.id]?.club ?? null;
   const loai = kq.events.flatMap((e) => (e.kind === "reject" && e.student === s.id && e.round <= vong ? [e] : []));
-  // Đang chạy: lý do của vòng đó. Xếp xong: so với những bạn cuối cùng giữ chỗ.
-  const lyDo = (club: string, luc: "score" | "lottery") => (xong ? lyDoCuoi(truong.students, truong.students.filter((x) => kq.assignment[x.id] === club).map((x) => x.id), s.id, club) : luc);
+  // Lý do chỉ nói một lần, theo những bạn cuối cùng giữ chỗ, để không đổi giữa chừng.
+  const lyDo = (club: string) => lyDoCuoi(truong.students, truong.students.filter((x) => kq.assignment[x.id] === club).map((x) => x.id), s.id, club);
 
   const cham = (e: React.MouseEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const px = ((e.clientX - r.left) / r.width) * W;
-    const py = ((e.clientY - r.top) / r.height) * H;
+    const py = ((e.clientY - r.top) / r.height) * (H + nhan);
     let gan = 0, d = Infinity;
     for (let i = 0; i < SO_HS; i++) { const [x, y] = xy(i); const k = (x - px) ** 2 + (y - py) ** 2; if (k < d) { d = k; gan = i; } }
     setChon(gan);
@@ -70,10 +71,11 @@ export default function CaTruongDemo() {
   return (
     <div className="mp mp-truong" role="group" aria-label={t("truong.nhan")}>
       <p className="mp-loi" aria-live={dangChay ? "off" : "polite"}>
-        {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t("truong.xong", { n: cuoi, dau, chua }) : t("truong.vong", { n: vong })}
+        {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t("truong.xong", { n: cuoi, chua }) : t("truong.vong", { n: vong })}
       </p>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ aspectRatio: `${W} / ${H}` }} onClick={cham} aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H + nhan}`} style={{ aspectRatio: `${W} / ${H + nhan}` }} onClick={cham} aria-hidden="true">
         {truong.clubs.map((c, i) => <rect key={c.id} x={i * moiHang * 10 + khe(i)} y={H - day} width={moiHang * 10} height={day} data-chon={dangGiu === c.id || undefined} />)}
+        {rong && truong.clubs.map((c, i) => <text key={c.id} transform={`translate(${i * moiHang * 10 + khe(i) + 26} ${H + 14}) rotate(-40)`} textAnchor="end" data-chon={dangGiu === c.id || undefined}>{tenClb(c.id)}</text>)}
         {truong.students.map((x, i) => { const [a, b] = xy(i); return <circle key={x.id} r="3.4" data-co={khung[vong][x.id] ? "" : undefined} style={{ transform: `translate(${a}px, ${b}px)` } as CSSProperties} />; })}
         <circle className="mp-vong" r="7" style={{ transform: `translate(${cx}px, ${cy}px)` } as CSSProperties} />
       </svg>
@@ -92,12 +94,21 @@ export default function CaTruongDemo() {
               const tt = r ? "loai" : dangGiu === p.club ? (xong ? "duoc" : "giu") : xong ? "thua" : "chua";
               return (
                 <li key={p.club} data-tt={tt}>
-                  <span className="mp-clb">{tenClb(p.club)}</span> <span className="mp-kq">{r ? t(`truong.vi.${lyDo(p.club, r.reason)}`) : t(`kq.${tt}`)}</span>
+                  <span className="mp-clb">{tenClb(p.club)}</span> <span className="mp-kq">{r && xong ? t(`truong.vi.${lyDo(p.club)}`) : t(`kq.${tt}`)}</span>
                 </li>
               );
             })}
           </ol>
       </div>
+      <table className="mp-doi-chieu" data-an={!xong || undefined}>
+        <caption>{t("truong.bang")}</caption>
+        <thead><tr><td /><th scope="col">{t("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
+        <tbody>
+          {(["oan", "doi", "dau"] as const).map((k) => (
+            <tr key={k}><th scope="row">{t(`truong.dong.${k}`)}</th><td className="num">{soSanh.nhanh[k]}</td><td className="num">{soSanh.clubmatch[k]}</td></tr>
+          ))}
+        </tbody>
+      </table>
       <p className="mp-mau"><strong>{t("truong.moPhong")}</strong> {t("truong.mau")}</p>
     </div>
   );

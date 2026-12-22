@@ -1,3 +1,4 @@
+import { aiNhanhThiDuoc } from "./nhanh_tay";
 import { runDemo, type DemoClub, type DemoResult, type DemoStudent } from "./engine";
 
 /** PX12: một trường MÔ PHỎNG (không phải dữ liệu thật) cho hình "cả trường". Cùng hạt giống cho cùng một trường. */
@@ -59,3 +60,35 @@ export function viTriTheoVong(clubs: DemoClub[], students: DemoStudent[], kq: De
 }
 
 export const chayTruong = (t: ReturnType<typeof taoTruong>) => runDemo(t.clubs, t.students);
+
+type Xep = Record<string, string | null>;
+/** Số bạn không vào được một câu lạc bộ mình thích hơn, trong khi ở đó có người điểm thấp hơn. */
+export function matChoOan(students: DemoStudent[], a: Xep): number {
+  const thap = new Map<string, number>();
+  for (const s of students) {
+    const p = s.prefs.find((x) => x.club === a[s.id]);
+    if (p && p.score !== null) thap.set(p.club, Math.min(thap.get(p.club) ?? Infinity, p.score));
+  }
+  return students.filter((s) => {
+    const i = s.prefs.findIndex((p) => p.club === a[s.id]);
+    return s.prefs.slice(0, i < 0 ? undefined : i).some((p) => p.score !== null && (thap.get(p.club) ?? Infinity) < p.score);
+  }).length;
+}
+
+/** PX13: cùng một trường, hai cách xếp. Ghi cả chỗ "ai nhanh thì được" hơn (nhiều bạn vào nguyện vọng đầu hơn). */
+export function haiCach(t: ReturnType<typeof taoTruong>, kq: DemoResult) {
+  const { clubs, students } = t;
+  const gio1 = students.map((s) => s.id);
+  // Giờ nộp khác: cùng các bạn đó, đảo theo bước nhảy cố định (123 nguyên tố cùng nhau với 800), không ngẫu nhiên.
+  const gio2 = gio1.map((_, i) => gio1[(i * 123) % gio1.length]);
+  const lai = new Map(students.map((s) => [s.id, s]));
+  const nhanh1 = aiNhanhThiDuoc(clubs, students, gio1);
+  const nhanh2 = aiNhanhThiDuoc(clubs, students, gio2);
+  const cm2 = runDemo(clubs, gio2.map((id) => lai.get(id)!)).assignment;
+  const dau = (a: Xep) => students.filter((s) => a[s.id] === s.prefs[0].club).length;
+  const doi = (a: Xep, b: Xep) => students.filter((s) => a[s.id] !== b[s.id]).length;
+  return {
+    nhanh: { oan: matChoOan(students, nhanh1), doi: doi(nhanh1, nhanh2), dau: dau(nhanh1) },
+    clubmatch: { oan: matChoOan(students, kq.assignment), doi: doi(kq.assignment, cm2), dau: dau(kq.assignment) },
+  };
+}

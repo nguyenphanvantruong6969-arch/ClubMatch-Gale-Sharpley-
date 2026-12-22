@@ -31,6 +31,9 @@ export function useLoi(students: DemoStudent[]) {
 export function LoTrinh({ students, id, chang }: { students: DemoStudent[]; id: string; chang: Chang[] }) {
   const t = useTranslations("px5");
   const { sv, clb, ds, so } = useLoi(students);
+  const diem = (x: string, club: string) => sv(x).prefs.find((p) => p.club === club)?.score ?? null;
+  /** Những bạn giữ chỗ có cùng điểm với bạn này: khi đó số bốc thăm quyết định. */
+  const bang = (c: Chang) => (diem(id, c.club) === null ? [] : (c.giu ?? []).filter((x) => diem(x, c.club) === diem(id, c.club)));
   return (
     <ol className="mp-lo-trinh">
       {chang.map((c) => (
@@ -38,7 +41,8 @@ export function LoTrinh({ students, id, chang }: { students: DemoStudent[]; id: 
           <span className="mp-clb">{clb(c.club)}</span> <span className="mp-kq">{t(`kq.${c.tt}`)}</span>
           {c.tt === "duoc" && <p>{t("vi.duoc", { ten: sv(id).name, so: so(id, c.club), n: SC.clubs.find((x) => x.id === c.club)!.capacity })}</p>}
           {c.giu && (
-            <p>{t(c.reason === "score" ? "vi.diem" : "vi.so", {
+            <p>{t(c.reason === "score" ? "vi.diem" : bang(c).length > 0 ? "vi.bang" : "vi.so", {
+              bang: ds(bang(c).map((x) => sv(x).name)),
               n: c.giu.length,
               ds: ds(c.giu.map((x) => `${sv(x).name} (${so(x, c.club)})`)),
               ten: sv(id).name,
