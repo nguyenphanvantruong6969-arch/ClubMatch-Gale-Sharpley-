@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
-import { chayTruong, haiCach, matChoOan, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "../src/lib/demo/ca_truong";
+import { chayTruong, haiCach, matChoOan, SO_CLB, SO_HS, taoTruong, themBan, viTriTheoVong } from "../src/lib/demo/ca_truong";
 import { duongDi, lyDoCuoi } from "../src/lib/demo/duong_di";
 import { order, runDemo } from "../src/lib/demo/engine";
 import { aiNhanhThiDuoc, THU_TU } from "../src/lib/demo/nhanh_tay";
@@ -81,6 +81,24 @@ describe("PX12 duongDi", () => {
     expect(vao(["robot", "drama", "chess"])).toBe("drama");
     expect(vao(["robot", "chess", "drama"])).toBe("chess");
     expect(vao(["robot"])).toBeNull();
+  });
+});
+
+describe("PX13 chấm Bạn trong hình cả trường", () => {
+  it("chỉ thay đúng một học sinh; các câu trên trang vẫn đúng với mọi phiếu", () => {
+    const t = taoTruong();
+    for (const [clubs, score] of [[["robot"], 7], [["robot", "drama", "chess"], 9], [["chess"], 8], [["drama", "robot"], 8]] as const) {
+      const m = themBan(t, 13, clubs.map((club) => ({ club, score: club === "robot" ? score : null })));
+      expect(m.students.filter((s, i) => s !== t.students[i])).toHaveLength(1);
+      expect(m.students[13].lottery).toBe(t.students[13].lottery);
+      const kq = chayTruong(m);
+      const h = haiCach(m, kq);
+      expect(h.clubmatch).toMatchObject({ oan: 0, doi: 0 });
+      expect(h.nhanh.dau).toBeGreaterThan(h.clubmatch.dau);
+      expect(h.nhanh.doi).toBeGreaterThan(0);
+    }
+    // Ba câu lạc bộ của demo đầu trỏ đúng cột cùng tên.
+    for (const m of [vi, en]) for (const [a, c] of [["robot", 0], ["drama", 11], ["chess", 15]] as const) expect(m.px5.truong.clb[c]).toBe(m.demo.clubs[a]);
   });
 });
 

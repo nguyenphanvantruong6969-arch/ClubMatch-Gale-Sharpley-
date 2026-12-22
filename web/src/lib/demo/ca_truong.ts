@@ -1,4 +1,5 @@
 import { aiNhanhThiDuoc } from "./nhanh_tay";
+import type { PhieuBan } from "./phieu_ban";
 import { runDemo, type DemoClub, type DemoResult, type DemoStudent } from "./engine";
 
 /** PX12: một trường MÔ PHỎNG (không phải dữ liệu thật) cho hình "cả trường". Cùng hạt giống cho cùng một trường. */
@@ -37,6 +38,14 @@ export function taoTruong(hat = 7): { clubs: DemoClub[]; students: DemoStudent[]
     return { id: `h${i}`, name: String(i + 1), lottery, prefs };
   });
   return { clubs, students };
+}
+
+/** Ba câu lạc bộ của demo đầu ứng với cột nào trong trường mô phỏng. */
+export const CLB_BAN: Record<string, string> = { robot: "c0", drama: "c11", chess: "c15" };
+/** Người xem thế chỗ học sinh thứ `i`: giữ số bốc thăm của bạn đó, dùng đúng phiếu người xem đã nộp. */
+export function themBan(t: ReturnType<typeof taoTruong>, i: number, phieu: PhieuBan): ReturnType<typeof taoTruong> {
+  const prefs = phieu.map((p) => ({ club: CLB_BAN[p.club], score: p.score }));
+  return { clubs: t.clubs, students: t.students.map((s, k) => (k === i ? { ...s, prefs } : s)) };
 }
 
 export type ViTri = { club: string; o: number } | null;

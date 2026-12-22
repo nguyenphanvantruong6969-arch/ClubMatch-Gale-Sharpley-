@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { duongDi } from "@/lib/demo/duong_di";
 import { runDemo, type DemoStudent } from "@/lib/demo/engine";
+import { nopPhieuBan } from "@/lib/demo/phieu_ban";
 import { aiNhanhThiDuoc, THU_TU } from "@/lib/demo/nhanh_tay";
 import { LoTrinh, SC, useLoi } from "./demo_chung";
 
@@ -40,6 +41,7 @@ export default function HocSinhDemo() {
     if (x && chon.length === 0) return setNhac(true);
     setNhac(false);
     setNop(x);
+    if (x) nopPhieuBan(chon.map((club) => ({ club, score: diem(club) })));
     requestAnimationFrame(() => (x ? kqRef : dauRef).current?.focus({ preventScroll: true }));
   };
 
@@ -79,6 +81,7 @@ export default function HocSinhDemo() {
         </ul>
         <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t("hs.nhanhGiong", { club: clb(nhanh) }) : nhanh ? t("hs.nhanhVao", { club: clb(nhanh) }) : t("hs.nhanhHet")}</p>
         <LoTrinh students={students} id={VAI} chang={chang} />
+        <a href="#truong-h">{t("hs.xemTruong")}</a>
         <button type="button" className="btn btn-secondary mp-nut" onClick={() => doi(false)}>{t("hs.lai")}</button>
       </div>
       <p className="mp-mau"><strong>{t("label")}</strong> {t("hs.mau")}</p>

@@ -269,7 +269,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
   Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Bàn của thầy cô* (tap a name, read the reason).
   Right after the hero: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
-  also shows where that way does better). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
+  also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Bạn* dot). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
   được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
   itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, and not under
   reduced motion. Lottery numbers carry the gold dot, scores do not.

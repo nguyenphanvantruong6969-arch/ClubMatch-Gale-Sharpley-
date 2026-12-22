@@ -137,7 +137,7 @@
     },
     "truong": {
       "title": "A whole school, placed in one go",
-      "body": "Each dot is a student, each column a club. Press the button and watch where everyone goes.",
+      "body": "Each column is a club. Press the button and watch where everyone goes.",
       "how": "Read how it works",
       "more": "Change the scores and choices yourself"
     },
@@ -232,7 +232,7 @@
             "body": "a fixed number of seats and a short entry test."
           }
         ],
-        "medals": "For each session a student has three medals, gold, silver and bronze, to show which clubs matter most. A club gets at most one medal. Medals count when other students stand equal with you."
+        "medals": "For each session a student has three medals, gold, silver and bronze, to show which clubs matter most. A club gets at most one medal. When students stand equal, whoever gave that club the higher medal goes first."
       },
       "s2": {
         "name": "Challenge",
@@ -2975,12 +2975,13 @@
       "chua": "You have no seat yet",
       "them": "Pick more clubs and submit again.",
       "lai": "Choose again",
-      "mau": "Placed with the Gale–Shapley algorithm.",
+      "mau": "Placed with the Gale–Shapley algorithm, leaving out medals.",
       "trong": "Pick at least one club.",
       "diem": "Your Robotics test score",
       "nhanhVao": "First come, first served would leave you, the last to submit, only {club}.",
       "nhanhHet": "First come, first served would leave you, the last to submit, with none of your picks.",
-      "nhanhGiong": "This time first come, first served also gives {club}, because it still had a seat when you submitted."
+      "nhanhGiong": "This time first come, first served also gives {club}, because it still had a seat when you submitted.",
+      "xemTruong": "Find yourself in the whole school"
     },
     "ss": {
       "nhan": "Compare two ways to fill clubs",
@@ -3009,13 +3010,13 @@
       "goiY": "Tap the student you think should give up a seat.",
       "dung": "Correct. {ten} has {so}, the highest of the four, so {ten} gives up the seat and asks the next club.",
       "sai": "Not quite. {chon} has a lower number than {ten}. {ten} gives up the seat, because {so} is the highest.",
-      "mau": "Seats are only held until nobody is turned away any more."
+      "mau": "Seats are only held until nobody is turned away any more. Medals are left out here."
     },
     "truong": {
       "nhan": "Simulation of a whole school",
       "dau": "{n} students, {c} clubs. Each dot is one student.",
       "vong": "Round {n}. Students without a seat ask their next club.",
-      "xong": "Change the timing and {doi, plural, one {# student gets} other {# students get}} a different result under first come, first served. With ClubMatch: {khong, plural, =0 {nobody} other {#}}.",
+      "xong": "First come, first served: change the timing and <b>{doi, plural, one {# student} other {# students}}</b> get a different result. ClubMatch: <b>{khong, plural, =0 {nobody} other {#}}</b>.",
       "nut": "Place the whole school",
       "dung": "Stop",
       "lai": "Start over",
@@ -3026,7 +3027,7 @@
         "score": "lower score",
         "lottery": "higher lottery number"
       },
-      "moPhong": "Simulated data, not a real school.",
+      "moPhong": "Simulated data, not a real school, no medals.",
       "clb": [
         "Robotics",
         "Coding",
@@ -3056,8 +3057,10 @@
         "doi": "Different result when timing changes",
         "dau": "Got their first choice"
       },
-      "chuaCho": "The {chua} dots still on top picked five clubs that all filled up. The software places them in a free club, which takes anyone (not drawn here).",
-      "doiLai": "First come, first served gives more students their first choice; in return, test scores do not count."
+      "chuaCho": "The {chua} dots still on top: every club they picked is full. The software places them in a free club, which takes anyone.",
+      "doiLai": "First come, first served gives more students their first choice; in return, test scores do not count.",
+      "laBan": "You",
+      "laBanO": "You, {club}"
     }
   },
   "px6": {
@@ -3101,6 +3104,6 @@
     "chinhSach": "See the <privacy>Privacy Policy</privacy>.",
     "moLai": "Cookie settings",
     "daLuu": "Your choice is saved.",
-    "tomTat": "We would like to record which pages are viewed and which fail (with PostHog), only if you agree. Essential cookies are always on."
+    "tomTat": "We would like to record which pages are viewed or fail (PostHog), only if you agree. Essential cookies are always on."
   }
 }

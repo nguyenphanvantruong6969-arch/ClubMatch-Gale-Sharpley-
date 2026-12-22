@@ -137,7 +137,7 @@
     },
     "truong": {
       "title": "Cả trường, xếp trong một lần",
-      "body": "Mỗi chấm là một học sinh, mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu.",
+      "body": "Mỗi cột là một câu lạc bộ. Bấm nút rồi xem ai vào đâu.",
       "how": "Đọc cách hoạt động",
       "more": "Tự đổi điểm và thứ tự nguyện vọng"
     },
@@ -232,7 +232,7 @@
             "body": "có số chỗ và một bài thi ngắn."
           }
         ],
-        "medals": "Mỗi buổi, học sinh có ba huy chương vàng, bạc, đồng để cho biết mình cần câu lạc bộ nào nhất. Mỗi câu lạc bộ nhận tối đa một huy chương. Huy chương được xét khi các bạn khác ngang điều kiện với bạn."
+        "medals": "Mỗi buổi, học sinh có ba huy chương vàng, bạc, đồng để cho biết mình cần câu lạc bộ nào nhất. Mỗi câu lạc bộ nhận tối đa một huy chương. Khi nhiều bạn ngang điều kiện, ai đặt huy chương cao hơn ở câu lạc bộ đó được xét trước."
       },
       "s2": {
         "name": "Thử thách",
@@ -2975,12 +2975,13 @@
       "chua": "Bạn chưa có chỗ",
       "them": "Hãy chọn thêm câu lạc bộ rồi nộp lại.",
       "lai": "Chọn lại",
-      "mau": "Kết quả tính bằng thuật toán Gale–Shapley.",
+      "mau": "Kết quả tính bằng thuật toán Gale–Shapley, chưa kể huy chương.",
       "trong": "Hãy chọn ít nhất một câu lạc bộ.",
       "diem": "Điểm bài thi Robot của bạn",
       "nhanhVao": "Nếu ai nhanh thì được, bạn nộp sau cùng nên chỉ còn chỗ ở {club}.",
       "nhanhHet": "Nếu ai nhanh thì được, bạn nộp sau cùng nên những chỗ bạn chọn đã hết.",
-      "nhanhGiong": "Lần này ai nhanh thì được cũng ra {club}, vì ở đó vẫn còn chỗ khi bạn nộp."
+      "nhanhGiong": "Lần này ai nhanh thì được cũng ra {club}, vì ở đó vẫn còn chỗ khi bạn nộp.",
+      "xemTruong": "Tìm bạn giữa cả trường"
     },
     "ss": {
       "nhan": "So sánh hai cách xếp chỗ",
@@ -3009,13 +3010,13 @@
       "goiY": "Bấm vào bạn mà bạn nghĩ phải nhường.",
       "dung": "Đúng. {ten} có {so}, lớn nhất trong bốn bạn, nên nhường chỗ và xin câu lạc bộ kế tiếp.",
       "sai": "Chưa đúng. {chon} có số nhỏ hơn {ten}. Người nhường là {ten}, vì {so} lớn nhất.",
-      "mau": "Chỗ chỉ được giữ tạm cho đến khi không còn ai bị từ chối."
+      "mau": "Chỗ chỉ được giữ tạm cho đến khi không còn ai bị từ chối. Bản này chưa kể huy chương."
     },
     "truong": {
       "nhan": "Mô phỏng xếp chỗ cho cả trường",
       "dau": "{n} bạn, {c} câu lạc bộ. Mỗi chấm là một bạn.",
       "vong": "Vòng {n}. Ai chưa có chỗ thì xin câu lạc bộ kế tiếp.",
-      "xong": "Đổi giờ nộp thì {doi, plural, other {# bạn}} có kết quả khác nếu ai nhanh thì được. Với ClubMatch: {khong, plural, =0 {không bạn nào} other {# bạn}}.",
+      "xong": "Ai nhanh thì được: đổi giờ nộp là <b>{doi, plural, other {# bạn}}</b> có kết quả khác. ClubMatch: <b>{khong, plural, =0 {không bạn nào} other {# bạn}}</b>.",
       "nut": "Xếp cả trường",
       "dung": "Dừng",
       "lai": "Xếp lại từ đầu",
@@ -3026,7 +3027,7 @@
         "score": "điểm thấp hơn",
         "lottery": "số bốc thăm lớn hơn"
       },
-      "moPhong": "Dữ liệu mô phỏng, không phải trường thật.",
+      "moPhong": "Dữ liệu mô phỏng, không phải trường thật, không có huy chương.",
       "clb": [
         "Robot",
         "Lập trình",
@@ -3056,8 +3057,10 @@
         "doi": "Kết quả khác đi khi giờ nộp thay đổi",
         "dau": "Vào nguyện vọng đầu tiên"
       },
-      "chuaCho": "{chua} chấm còn ở trên là những bạn có cả năm câu lạc bộ đã chọn đều hết chỗ. Phần mềm xếp các bạn này vào câu lạc bộ tự do, nơi ai cũng vào được (không vẽ ở đây).",
-      "doiLai": "Ai nhanh thì được có nhiều bạn vào nguyện vọng đầu tiên hơn; đổi lại, điểm bài thi không được tính."
+      "chuaCho": "{chua} chấm còn ở trên: mọi câu lạc bộ đã chọn đều hết chỗ. Phần mềm xếp các bạn này vào câu lạc bộ tự do, nơi ai cũng vào được.",
+      "doiLai": "Ai nhanh thì được có nhiều bạn vào nguyện vọng đầu tiên hơn; đổi lại, điểm bài thi không được tính.",
+      "laBan": "Bạn",
+      "laBanO": "Bạn, {club}"
     }
   },
   "px6": {
@@ -3101,6 +3104,6 @@
     "chinhSach": "Xem <privacy>Chính sách quyền riêng tư</privacy>.",
     "moLai": "Cài đặt cookie",
     "daLuu": "Đã lưu lựa chọn của bạn.",
-    "tomTat": "Chúng tôi muốn ghi lại trang nào được xem và trang nào bị lỗi (bằng PostHog), chỉ khi bạn đồng ý. Cookie thiết yếu luôn bật."
+    "tomTat": "Chúng tôi muốn ghi trang nào được xem hoặc bị lỗi (PostHog), chỉ khi bạn đồng ý. Cookie thiết yếu luôn bật."
   }
 }

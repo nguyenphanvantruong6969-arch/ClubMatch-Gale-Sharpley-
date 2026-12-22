@@ -32,7 +32,7 @@
 .mp-lo-trinh li p { grid-column: 2 / -1; font-size: var(--fs-label); line-height: 1.5; }
 
 /* Bạn là học sinh: phiếu và kết quả nằm chung một ô nên không đổi chiều cao */
-.mp-mat { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto auto 1fr auto; gap: var(--s-sm); padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 31rem; }
+.mp-mat { grid-area: 1 / 1; display: grid; grid-template-rows: auto auto auto auto 1fr auto auto; gap: var(--s-sm); padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-block-size: 31rem; }
 .mp-mat:first-child { grid-template-rows: auto auto auto auto 1fr auto; }
 .mp-mat[data-an] { visibility: hidden; }
 .mp-mat h2 { font-size: var(--fs-headline); }
@@ -85,14 +85,19 @@
 .mp-truong rect[data-chon] { stroke: var(--action); stroke-width: 2; }
 .mp-truong circle { fill: var(--text-3); }
 .mp-truong circle[data-co] { fill: var(--ok); }
+.mp-truong .mp-ban circle { fill: var(--action); }
+.mp-truong .mp-ban text { fill: var(--action); font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.mp-truong .mp-loi { font-size: var(--fs-title); line-height: 1.4; }
+.mp-truong .mp-loi b { font-size: 1.25em; line-height: 1.1; color: var(--action); }
 .mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
-.mp-truong .mp-loi { min-block-size: 6.2em; }
+.mp-truong .mp-loi { min-block-size: 6em; }
+.mp-truong svg { margin-block-start: var(--s-sm); }
 .mp-truong .mp-tra-loi { min-block-size: 26.5rem; }
 .mp-truong text { fill: var(--text-2); font-size: 16px; }
 .mp-truong text[data-chon] { fill: var(--action); font-weight: 600; }
 .mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
 .mp-hai-cach { display: grid; gap: var(--s-sm); align-content: start; }
-.mp-truong .mp-chua { min-block-size: 6.7em; }
+.mp-truong .mp-chua { min-block-size: 6.4em; }
 .mp-doi-chieu[data-cho] td { color: var(--text-3); }
 .mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
 .mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
@@ -106,6 +111,7 @@
 @media (max-width: 22.49rem) {
   .mp-gio ol { min-block-size: 5.5rem; }
   .mp-loi { min-block-size: 9.4em; }
+  .mp-truong .mp-loi { min-block-size: 7.4em; }
 }
 @media (min-width: 40rem) {
   .mp { padding: var(--s-lg); }
@@ -118,7 +124,8 @@
   .mp-gio, .mp-ss .mp-mau { grid-column: 1 / -1; }
   .mp-gio { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .mp-truong text { font-size: 12.5px; }
-  .mp-truong .mp-loi { min-block-size: 3.2em; }
+  .mp-truong .mp-loi b { font-size: 1.6em; }
+  .mp-truong .mp-loi { min-block-size: 3.6em; }
   .mp-truong .mp-chua { min-block-size: 3.2em; max-inline-size: none; }
   .mp-truong .mp-tra-loi { min-block-size: 24rem; }
 }
@@ -127,12 +134,12 @@
 }
 @media (min-width: 56rem) {
   .mp-tc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-  .mp-truong .mp-loi { min-block-size: 1.6em; max-inline-size: none; }
+  .mp-truong .mp-loi { max-inline-size: none; }
   .mp-truong { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--s-xl); }
   .mp-truong > .mp-loi, .mp-truong > .mp-chua, .mp-truong > svg, .mp-truong > .mp-hang, .mp-truong > .mp-mau { grid-column: 1 / -1; }
   .mp-cho { min-block-size: 61rem; }
   .mp-tc .mp-mau { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mp-truong circle { transition: transform 400ms var(--ease-out); }
+  .mp-truong circle, .mp-truong .mp-ban { transition: transform 400ms var(--ease-out); }
 }

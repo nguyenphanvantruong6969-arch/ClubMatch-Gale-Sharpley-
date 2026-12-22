@@ -2,11 +2,21 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
-import { chayTruong, haiCach, SO_CHO, SO_CLB, SO_HS, taoTruong, viTriTheoVong } from "@/lib/demo/ca_truong";
+import { chayTruong, haiCach, SO_CHO, SO_CLB, SO_HS, taoTruong, themBan, viTriTheoVong } from "@/lib/demo/ca_truong";
 import { lyDoCuoi } from "@/lib/demo/duong_di";
+import { docPhieu, theoPhieu, type PhieuBan } from "@/lib/demo/phieu_ban";
 import "./MoPhong.css";
 
 const NHIP_MS = 420;
+const dung = (phieu: PhieuBan | null) => {
+  const goc = taoTruong();
+  const r0 = chayTruong(goc);
+  // Mở sẵn một bạn vào nguyện vọng thứ ba, để có lý do mà đọc. Người xem đã nộp phiếu thì thế vào đúng chấm đó.
+  const ban = Math.max(0, goc.students.findIndex((x) => r0.choiceRank[x.id] === 3));
+  const truong = phieu ? themBan(goc, ban, phieu) : goc;
+  const kq = phieu ? chayTruong(truong) : r0;
+  return { truong, kq, ban, soSanh: haiCach(truong, kq), khung: viTriTheoVong(truong.clubs, truong.students, kq) };
+};
 const theo = (q: string) => (cb: () => void) => { const m = window.matchMedia(q); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 const RONG = "(min-width: 48rem)";
 const GIAM = "(prefers-reduced-motion: reduce)";
@@ -17,12 +27,15 @@ export default function CaTruongDemo() {
   const t = useTranslations("px5");
   const rong = useMedia(RONG);
   const giam = useMedia(GIAM);
-  const { truong, kq, soSanh, khung } = useMemo(() => { const x = taoTruong(); const r = chayTruong(x); return { truong: x, kq: r, soSanh: haiCach(x, r), khung: viTriTheoVong(x.clubs, x.students, r) }; }, []);
+  const phieu = useSyncExternalStore(theoPhieu, docPhieu, () => null);
+  const { truong, kq, ban, soSanh, khung } = useMemo(() => dung(phieu), [phieu]);
   const cuoi = khung.length - 1;
   const [vong, setVong] = useState(0);
   const [chay, setChay] = useState(false);
-  // Mở sẵn một bạn vào nguyện vọng thứ ba, để có lý do mà đọc.
-  const [chon, setChon] = useState(() => Math.max(0, truong.students.findIndex((x) => kq.choiceRank[x.id] === 3)));
+  const [chon, setChon] = useState(ban);
+  // Phiếu mới: xếp lại từ đầu và chọn sẵn chấm của người xem.
+  const [phieuCu, setPhieuCu] = useState(phieu);
+  if (phieu !== phieuCu) { setPhieuCu(phieu); setVong(0); setChay(false); setChon(ban); }
   const dangChay = chay && vong < cuoi;
 
   useEffect(() => {
@@ -71,9 +84,8 @@ export default function CaTruongDemo() {
   return (
     <div className="mp mp-truong" role="group" aria-label={t("truong.nhan")}>
       <p className="mp-loi" aria-live={dangChay ? "off" : "polite"}>
-        {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t("truong.xong", { doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi }) : t("truong.vong", { n: vong })}
+        {vong === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t.rich("truong.xong", { b: (c) => <b>{c}</b>, doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi }) : t("truong.vong", { n: vong })}
       </p>
-      <p className="mp-phu mp-chua">{t(xong ? "truong.chuaCho" : "truong.cho", { chua })}</p>
       <div className="mp-hang">
         <button type="button" className="btn btn-line" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
           {t(dangChay ? "truong.dung" : xong ? "truong.lai" : "truong.nut")}
@@ -84,7 +96,9 @@ export default function CaTruongDemo() {
         {truong.clubs.map((c, i) => <text key={c.id} transform={`translate(${i * moiHang * 10 + khe(i) + (rong ? 26 : 15.5)} ${H + (rong ? 14 : 8)}) rotate(${rong ? -40 : -90})`} textAnchor="end" data-chon={dangGiu === c.id || undefined}>{tenClb(c.id)}</text>)}
         {truong.students.map((x, i) => { const [a, b] = xy(i); return <circle key={x.id} r="3.4" data-co={khung[vong][x.id] ? "" : undefined} style={{ transform: `translate(${a}px, ${b}px)` } as CSSProperties} />; })}
         <circle className="mp-vong" r="7" style={{ transform: `translate(${cx}px, ${cy}px)` } as CSSProperties} />
+        {phieu && <g className="mp-ban" style={{ transform: `translate(${xy(ban)[0]}px, ${xy(ban)[1]}px)` } as CSSProperties}><circle r="5" /><text y="-12" textAnchor="middle">{t("hs.ban")}</text></g>}
       </svg>
+      <p className="mp-phu mp-chua">{t(xong ? "truong.chuaCho" : "truong.cho", { chua })}</p>
       <div className="mp-hai-cach">
       <table className="mp-doi-chieu" data-cho={!xong || undefined}>
         <caption>{t("truong.bang")}</caption>
@@ -98,7 +112,7 @@ export default function CaTruongDemo() {
       <p className="mp-phu">{t("truong.doiLai")}</p>
       </div>
       <div className="mp-tra-loi" aria-live="polite">
-        <h3>{dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
+        <h3>{phieu && chon === ban ? t(dangGiu ? "truong.laBanO" : "truong.laBan", { club: dangGiu ? tenClb(dangGiu) : "" }) : dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
         <ol className="mp-lo-trinh">
             {s.prefs.map((p) => {
               const r = loai.find((x) => x.club === p.club);
