@@ -125,13 +125,20 @@
   },
   "home": {
     "hero": {
-      "title": "Place the whole school into clubs, with a clear reason for every student.",
-      "lede": "Students register on their phones and the school allocates everyone in one run. When a parent asks why their child got this club, the answer is already in the result.",
-      "ctaDemo": "Try it without an account",
+      "title": "A parent asks why their child missed Robotics. You have the answer.",
+      "lede": "ClubMatch takes every student's choices, fills the clubs in one run, and writes down the reason for each student.",
+      "ctaDemo": "Try it, no account needed",
       "haveCode": "Got a code sheet from your teacher?",
       "useCode": "Sign in with a personal code",
       "newSchool": "School not on ClubMatch yet?",
       "register": "Register a new school"
+    },
+    "sim": {
+      "how": "Read how it works"
+    },
+    "phone": {
+      "title": "Students open their phone and see why",
+      "body": "When signing up, students put the clubs in the order they like. When results are out, they see where they got in, why, and their lottery number."
     },
     "preview": {
       "title": "Your choices",
@@ -140,38 +147,41 @@
       "c": "Drama"
     },
     "school": {
-      "title": "What your school no longer has to do",
-      "body": "From opening registration to publishing results, the work happens in one place, with no paper forms or separate spreadsheets.",
+      "title": "The questions you will be asked",
       "points": {
         "p1": {
-          "term": "No collecting and retyping forms",
-          "text": "Students pick and rank clubs themselves. Teachers can see who has not submitted before the deadline."
+          "term": "Did anyone change the lottery?",
+          "text": "The lottery seed is locked before students choose, and its commitment code is public. Once results are out, anyone with the link can check it."
         },
         "p2": {
-          "term": "Have the answer ready for parents",
-          "text": "Every result comes with its reason: the club was full, the challenge score, or the lottery number."
+          "term": "Which classes still have forms missing?",
+          "text": "The progress page counts who has submitted, who is still working and who has not started in each class. One button reminds the rest."
         },
         "p3": {
-          "term": "Check it again when someone asks",
-          "text": "Each student has one lottery number. Run it again with the same data and the same numbers and you get the same allocation."
+          "term": "Someone gave up a seat. Who gets it?",
+          "text": "The next student on the waiting list gets an offer and has two days to reply."
         },
         "p4": {
-          "term": "Works without a network",
-          "text": "The Windows edition runs offline and allocates the same way."
+          "term": "What if a score was entered wrongly?",
+          "text": "The school opens three days for students to report errors. You answer each report in the app."
+        },
+        "p5": {
+          "term": "What if the internet is down that day?",
+          "text": "The version installed on a Windows computer still allocates without a connection, in the same way."
         }
       }
     },
     "people": {
-      "title": "What each person uses ClubMatch for",
+      "title": "Who are you at school?",
       "rows": {
         "teacher": {
           "name": "Club teachers",
-          "text": "Write and grade the entry challenge, see the club list, take attendance for each session.",
+          "text": "Write and grade the entry challenge, view the club list, take attendance each session.",
           "link": "Sign in"
         },
         "student": {
           "name": "Students",
-          "text": "Rank clubs in the order you really like, with no need to guess which one is less popular. The result tells you why.",
+          "text": "Put the clubs in the order you like, take the challenge if a club has one, then wait for the result.",
           "link": "Sign in with a personal code"
         },
         "parent": {
@@ -181,12 +191,9 @@
         }
       }
     },
-    "sim": {
-      "how": "Read how it works"
-    },
     "cta": {
-      "title": "Use ClubMatch at your school",
-      "body": "Send a school registration. Once it is approved, you can set up your first term.",
+      "title": "Use ClubMatch for next term's clubs",
+      "body": "Send your school's name and contact details. Once ClubMatch approves it, you open your first term.",
       "button": "Register a new school"
     }
   },
@@ -2930,16 +2937,47 @@
     }
   },
   "px5": {
-    "title": "Gale–Shapley, round by round",
-    "lede": "Each student proposes to their favourite club. The club holds seats for now and rejects once it is full of students with higher priority. Anyone rejected tries their next choice.",
-    "label": "Illustrative data",
-    "labelNote": "Eight sample students and three sample clubs. Results match the full software.",
+    "label": "Illustrative data.",
+    "labelNote": "Eight students, three clubs, matched with the Gale–Shapley algorithm. Same result as the full software.",
     "stageLabel": "Gale–Shapley simulation",
-    "keys": "Left and right arrow keys change the step. Space plays or pauses.",
-    "start": "Not started. Press Play or Next step.",
     "round": "Round {n}",
-    "loading": "Loading the illustration…",
-    "more": "Edit scores and choice order yourself"
+    "ke": {
+      "dau": "Everyone asks for the club they like most.",
+      "xin": "{ds} {so, plural, one {asks for the next club on their list} other {ask for the next club on their lists}}.",
+      "het": "{club} has only {n} seats. No seat for {ds}.",
+      "mat": "{ds} {so, plural, one {loses the held seat} other {lose their held seats}} at {club}, because someone goes first.",
+      "xong": "Nobody is turned away any more. Done."
+    },
+    "xetDiem": "{n} seats, by score",
+    "xetSo": "{n} seats, by lottery",
+    "hetCho": "Full",
+    "so": "number {n}",
+    "diem": "score {n}",
+    "nut": "{ten}, {club}, {tt}, {so}",
+    "tt": {
+      "xin": "asking",
+      "giu": "seat held",
+      "loai": "no seat left"
+    },
+    "chay": "Play",
+    "dung": "Pause",
+    "xemLai": "Replay",
+    "thanh": "Simulation step",
+    "hoi": "Why did {ten} end up there?",
+    "kq": {
+      "xin": "asking",
+      "giu": "held for now",
+      "loai": "did not get in",
+      "duoc": "placed",
+      "chua": "not reached",
+      "thua": "not needed"
+    },
+    "vi": {
+      "diem": "The {n} seats went to {ds}. {ten} has {so}.",
+      "so": "The {n} seats went to {ds}. {ten} has {so}; lower numbers go first."
+    },
+    "more": "Change the scores and choices yourself",
+    "goiY": "Tap any student on the board to see their reason."
   },
   "px6": {
     "tieuDe": "Why did you get this club?",

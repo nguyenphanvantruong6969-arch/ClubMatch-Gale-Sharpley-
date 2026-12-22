@@ -866,3 +866,4 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX8** — Trau chuốt giao diện kiosk (không thêm phụ thuộc, kết quả giữ nguyên từng byte) · M · xong, chờ CI (nhánh `claude/px8-kiosk-dep`).
 - **PX9** — Trang đầu có đăng nhập và lợi ích, trang đăng nhập nằm giữa, bớt vẻ AI (nền trung tính, bỏ hiệu ứng trang trí) · M · xong, chờ CI (22/12/2026).
 - **PX10** — Rà toàn bộ câu chữ web (vi/en): bỏ câu thừa, câu ngượng, câu gọi nhầm người · M · xong, chờ CI (22/12/2026).
+- **PX11** — Làm lại trang đầu và mô phỏng Gale–Shapley dạng bảng ghế, bấm một bạn để xem lý do · M · xong, chờ CI (22/12/2026).

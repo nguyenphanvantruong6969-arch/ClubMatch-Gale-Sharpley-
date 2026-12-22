@@ -1,23 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import { useTranslations } from "next-intl";
-import { runDemo, type DemoEvent } from "@/lib/demo/engine";
+import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { runDemo, type DemoStudent } from "@/lib/demo/engine";
+import { dungKhung } from "@/lib/demo/khung";
 import { SCENARIOS } from "@/lib/demo/scenarios";
-import { groupByRound } from "@/lib/demo/vong";
-import { viewAt } from "@/lib/demo/view";
 
 /**
- * PX5: Gale–Shapley rounds as an SVG animation. Every frame is `viewAt(events, step)` over the events of `runDemo`
- * (src/lib/demo/engine.ts); nothing here matches students itself. Illustrative data, labelled as such.
- * With `prefers-reduced-motion: reduce` the animation is replaced by a static, round-by-round list.
+ * PX11: Gale–Shapley như một bảng ghế. Mỗi cột là một câu lạc bộ có đúng số chỗ; mỗi vòng có hai khung: xin chỗ, rồi xét.
+ * Bấm một bạn để xem vì sao bạn đó được hay không được nhận. Mọi khung dựng từ sự kiện của `runDemo`, ở đây không ghép gì.
+ * Tự chạy một lần khi hiện ra; `prefers-reduced-motion: reduce` thì không tự chạy và không trượt, nút bấm vẫn dùng được.
  */
 const SC = SCENARIOS.find((s) => s.id === "co-ban") ?? SCENARIOS[0];
-const STEP_MS = 900;
-const PITCH = 30;
-const DOT_X = 62;
-const CLUB_X = 250;
-const CLUB_R = 26;
+const KHUNG_MS = 2400;
+/** Bạn được chọn sẵn: xin Robot trước mà không vào được, đúng câu hỏi ở tiêu đề trang. */
+const MAC_DINH = (SC.students.find((s) => s.name === "Giang") ?? SC.students[0]).id;
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 function useReducedMotion(): boolean {
@@ -32,126 +29,141 @@ function useReducedMotion(): boolean {
   );
 }
 
-export default function GsMoPhong() {
+type TrangThai = "xin" | "giu" | "loai";
+
+export default function GsMoPhong({ thay }: { thay: boolean }) {
   const t = useTranslations("px5");
   const td = useTranslations("demo");
+  const locale = useLocale();
   const reduced = useReducedMotion();
   const { clubs, students } = SC;
-  const result = useMemo(() => runDemo(clubs, students), [clubs, students]);
-  const total = result.events.length;
-  const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const done = step >= total;
-  const running = playing && !done && !reduced;
-  const view = useMemo(() => viewAt(result.events, step, clubs, students), [result, step, clubs, students]);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const khung = useMemo(() => dungKhung(runDemo(clubs, students).events, clubs, students), [clubs, students]);
+  const cuoi = khung.length - 1;
+  const [i, setI] = useState(0);
+  const [chon, setChon] = useState(MAC_DINH);
+  // null = chưa ai chạm: tự chạy một lần. Sau đó theo người dùng.
+  const [chay, setChay] = useState<boolean | null>(null);
+  const xong = i >= cuoi;
+  const dangChay = !xong && (chay ?? (thay && !reduced));
 
   useEffect(() => {
-    if (!running) return;
-    const id = window.setTimeout(() => setStep((s) => s + 1), STEP_MS);
+    if (!dangChay) return;
+    const id = window.setTimeout(() => setI((x) => Math.min(cuoi, x + 1)), KHUNG_MS);
     return () => window.clearTimeout(id);
-  }, [running, step]);
+  }, [dangChay, i, cuoi]);
 
-  const name = (sid: string) => students.find((s) => s.id === sid)!.name;
-  const text = (e: DemoEvent): string => {
-    const club = "club" in e ? td(`clubs.${e.club}`) : "";
-    switch (e.kind) {
-      case "propose": return td("events.propose", { round: e.round, student: name(e.student), club });
-      case "hold": return td("events.hold", { round: e.round, student: name(e.student), club });
-      case "reject": return td(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student), club, reason: td(`reason.${e.reason}`) });
-      case "out": return td("events.out", { round: e.round, student: name(e.student) });
-    }
+  const den = (x: number) => { setChay(false); setI(Math.max(0, Math.min(cuoi, x))); };
+
+  const sv = (id: string) => students.find((s) => s.id === id)!;
+  const ten = (id: string) => sv(id).name;
+  const clb = (id: string) => td(`clubs.${id}`);
+  const ds = (x: string[]) => new Intl.ListFormat(locale, { type: "conjunction" }).format(x);
+  const diem = (s: DemoStudent, club: string) => s.prefs.find((p) => p.club === club)?.score ?? null;
+  const so = (s: DemoStudent, club: string) => {
+    const d = diem(s, club);
+    return d === null ? t("so", { n: s.lottery }) : t("diem", { n: d });
   };
 
-  const label = (
-    <p className="px5-label">
-      <strong>{t("label")}</strong> <span>{t("labelNote")}</span>
-    </p>
-  );
+  const k = khung[i];
+  const viTri: Record<string, { cot: number; hang: number; ngoai: boolean; tt: TrangThai; club: string }> = {};
+  clubs.forEach((c, cot) => {
+    const o = k.cot[c.id];
+    ([["giu", o.giu], ["xin", o.xin], ["loai", o.loai]] as const).reduce((hang, [tt, ids]) => {
+      ids.forEach((id, j) => { viTri[id] = { cot, hang: hang + j, ngoai: hang + j >= c.capacity, tt, club: c.id }; });
+      return hang + ids.length;
+    }, 0);
+  });
+  const soHang = Math.max(...khung.flatMap((x) => clubs.map((c) => { const o = x.cot[c.id]; return o.giu.length + o.xin.length + o.loai.length; })));
 
-  if (reduced) {
-    return (
-      <div className="px5">
-        {label}
-        <ol className="px5-rounds">
-          {groupByRound(result.events).map((g) => (
-            <li key={g.round}>
-              <h3>{t("round", { n: g.round })}</h3>
-              <ul>
-                {g.events.map((e, i) => (
-                  <li key={i}>{text(e)}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <p className="px5-final">
-          {students.map((s) => `${s.name}: ${result.assignment[s.id] ? td(`clubs.${result.assignment[s.id]}`) : td("result.none")}`).join(" · ")}
-        </p>
-      </div>
-    );
-  }
+  const keChuyen = (n: number): string => {
+    const x = khung[n];
+    if (x.pha === "xin") return x.round === 1 ? t("ke.dau") : t("ke.xin", { so: clubs.flatMap((c) => x.cot[c.id].xin).length, ds: ds(clubs.flatMap((c) => x.cot[c.id].xin).map(ten)) });
+    if (x.tuChoi.length === 0) return t("ke.xong");
+    return clubs.flatMap((c) => {
+      const y = x.tuChoi.filter((r) => r.club === c.id);
+      if (y.length === 0) return [];
+      return [t(y.some((r) => r.bumped) ? "ke.mat" : "ke.het", { club: clb(c.id), n: c.capacity, so: y.length, ds: ds(y.map((r) => ten(r.student))) })];
+    }).join(" ");
+  };
 
-  const H = Math.max(students.length * PITCH + 16, clubs.length * 96);
-  const yStudent = (i: number) => 16 + i * PITCH + PITCH / 2 - 6;
-  const yClub = (i: number) => (H * (i + 0.5)) / clubs.length;
-  const clubIdx = (id: string) => clubs.findIndex((c) => c.id === id);
-  const now = step === 0 ? t("start") : text(result.events[step - 1]);
-
-  function onKey(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key === "ArrowRight") { e.preventDefault(); setStep((s) => Math.min(total, s + 1)); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); setStep((s) => Math.max(0, s - 1)); }
-    else if (e.key === " " || e.key === "Enter") { e.preventDefault(); setPlaying((p) => !p); }
-  }
+  const bo = khung.slice(0, i + 1).flatMap((x) => x.tuChoi).filter((r) => r.student === chon);
+  const s = sv(chon);
 
   return (
-    <div className="px5">
-      {label}
-      <div
-        ref={stageRef}
-        className="demo-stage px5-stage"
-        tabIndex={0}
-        role="group"
-        aria-label={t("stageLabel")}
-        aria-describedby="px5-keys"
-        onKeyDown={onKey}
-      >
-        <svg viewBox={`0 0 360 ${H}`} role="img" aria-label={td("stageLabel")} aria-describedby="px5-desc">
-          {students.map((s, i) => {
-            const v = view.students[s.id];
-            const y = yStudent(i);
-            const line = v.state === "idle" || v.state === "out" ? null : v;
+    <div className="gs" role="group" aria-label={t("stageLabel")}>
+      <div className="gs-dau">
+        <p className="gs-vong num">{t("round", { n: k.round })}</p>
+        <p className="gs-ke" aria-live={dangChay ? "off" : "polite"} aria-atomic="true">{keChuyen(i)}</p>
+      </div>
+
+      <div className="gs-san" style={{ "--cot": clubs.length, "--hang": soHang } as CSSProperties}>
+        {clubs.map((c, cot) => (
+          <div key={c.id} className="gs-clb" style={{ "--c": cot, "--cho": c.capacity } as CSSProperties}>
+            <h2>{clb(c.id)}</h2>
+            <p>{t(c.selective ? "xetDiem" : "xetSo", { n: c.capacity })}</p>
+            <div className="gs-ghe" aria-hidden="true">
+              {Array.from({ length: c.capacity }, (_, j) => <span key={j} />)}
+            </div>
+            <p className="gs-het" data-hien={k.cot[c.id].loai.length > 0 || undefined} aria-hidden="true">{t("hetCho")}</p>
+          </div>
+        ))}
+        <ul className="gs-hs">
+          {students.map((x) => {
+            const v = viTri[x.id];
+            if (!v) return null;
             return (
-              <g key={s.id}>
-                {line && (
-                  <line key={`${v.state}-${line.club}`} className={`dl dl-${v.state}`} x1={DOT_X} y1={y} x2={CLUB_X - CLUB_R} y2={yClub(clubIdx(line.club))} pathLength={1} />
-                )}
-                <circle className={`dd dd-${v.state}`} cx={DOT_X} cy={y} r={6} />
-                <text className="dn" x={DOT_X - 12} y={y + 5} textAnchor="end">{s.name}</text>
-              </g>
+              <li key={x.id} style={{ "--c": v.cot, "--h": v.hang, "--n": v.ngoai ? 1 : 0 } as CSSProperties}>
+                <button type="button" data-tt={v.tt} aria-pressed={x.id === chon} onClick={() => { setChay(false); setChon(x.id); }}
+                  aria-label={t("nut", { ten: x.name, club: clb(v.club), tt: t(`tt.${v.tt}`), so: so(x, v.club) })}>
+                  <span>{x.name}</span>
+                  <span className={diem(x, v.club) === null ? "gs-so num is-boc" : "gs-so num"}>{diem(x, v.club) ?? x.lottery}</span>
+                </button>
+              </li>
             );
           })}
-          {clubs.map((c, i) => (
-            <g key={c.id}>
-              <circle className="dc" cx={CLUB_X} cy={yClub(i)} r={CLUB_R} />
-              <text className="dcn" x={CLUB_X + CLUB_R + 8} y={yClub(i) - 2}>{td(`clubs.${c.id}`)}</text>
-              <text className="dcs num" x={CLUB_X + CLUB_R + 8} y={yClub(i) + 17}>{td("seats", { held: view.heldCount[c.id], capacity: c.capacity })}</text>
-            </g>
-          ))}
-        </svg>
-        <p id="px5-desc" className="demo-hint">{td("stageSummary")}</p>
-        <p id="px5-keys" className="demo-hint">{t("keys")}</p>
+        </ul>
       </div>
-      <p className="px5-now" aria-live="polite" aria-atomic="true">{now}</p>
-      <div role="group" aria-label={td("controls.label")} className="px5-controls">
-        <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>{td("controls.back")}</button>
-        <button type="button" className="btn btn-primary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
-          {running ? td("controls.pause") : td("controls.play")}
+
+      <div className="gs-dk" role="group" aria-label={td("controls.label")}>
+        <button type="button" className="btn btn-secondary gs-chay" onClick={() => { if (xong) setI(0); setChay(!dangChay); }}>
+          {dangChay ? t("dung") : xong ? t("xemLai") : t("chay")}
         </button>
-        <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>{td("controls.step")}</button>
-        <button type="button" className="btn btn-secondary" onClick={() => { setStep(0); setPlaying(false); }} disabled={step === 0}>{td("controls.reset")}</button>
-        <span className="px5-progress num">{td("progress", { n: step, total })}</span>
+        <button type="button" className="btn btn-secondary gs-mui" onClick={() => den(i - 1)} disabled={i === 0} aria-label={td("controls.back")}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+        </button>
+        <input type="range" min={0} max={cuoi} value={i} onChange={(e) => den(Number(e.target.value))} aria-label={t("thanh")} aria-valuetext={`${t("round", { n: k.round })}. ${keChuyen(i)}`} />
+        <button type="button" className="btn btn-secondary gs-mui" onClick={() => den(i + 1)} disabled={xong} aria-label={td("controls.step")}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+        </button>
       </div>
+
+      <div className="gs-hoi" aria-live={dangChay ? "off" : "polite"}>
+        <h2>{t("hoi", { ten: s.name })}</h2>
+        <ol>
+          {s.prefs.map((p) => {
+            const r = bo.find((x) => x.club === p.club);
+            const v = viTri[chon];
+            const day = !r && v?.club === p.club;
+            const tt = r ? "loai" : day ? (xong ? "duoc" : v.tt) : xong ? "thua" : "chua";
+            return (
+              <li key={p.club} data-tt={tt}>
+                <span className="gs-clb-ten">{clb(p.club)}</span> <span className="gs-kq">{t(`kq.${tt}`)}</span>
+                {r && (
+                  <p>{t(r.reason === "score" ? "vi.diem" : "vi.so", {
+                    n: r.giu.length,
+                    ds: ds(r.giu.map((id) => `${ten(id)} (${so(sv(id), p.club)})`)),
+                    ten: s.name,
+                    so: so(s, p.club),
+                  })}</p>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        <p className="gs-goi-y">{t("goiY")}</p>
+      </div>
+
+      <p className="gs-mau"><strong>{t("label")}</strong> {t("labelNote")}</p>
     </div>
   );
 }

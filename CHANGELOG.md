@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-22 — PX11 (web): làm lại trang đầu và mô phỏng Gale–Shapley
+
+- Truong: «mấy cái slogan quảng cáo còn hơi dở… hãy redesign landing page», «mô phỏng gale shapley có thể được thiết kế tốt hơn». Lời văn viết lại theo ba câu hỏi của Harry Dry (hình dung được không, kiểm chứng được không, nơi khác nói y vậy được không); không thêm số liệu, lời khen hay khách hàng bịa.
+- `web/src/app/[locale]/page.tsx`: tiêu đề là câu phụ huynh hay hỏi; bảng ghế ngay dưới; rồi màn hình học sinh, năm câu trường hay bị hỏi, lối vào theo vai, đăng ký trường.
+- `web/src/components/trang/GsMoPhong.tsx`, `.css`, `GsMoPhongLazy.tsx`: thay sơ đồ chấm và đường bằng bảng ghế (mỗi cột một câu lạc bộ, đúng số chỗ, học sinh trượt vào hoặc bị đẩy ra); 6 khung thay cho từng sự kiện; bấm một bạn để xem lý do. Có sẵn trong HTML, tự chạy một lần khi hiện ra; người chọn giảm chuyển động thì không tự chạy.
+- `web/src/lib/demo/khung.ts` (mới): gộp sự kiện của `runDemo` thành khung; `engine.ts` chỉ thêm `export` cho `order`, không đổi thuật toán.
+- Tests: `web/tests/px5_mo_phong.test.ts` thêm PX11 (khung cuối khớp engine và kết quả kiosk ở cả 3 tình huống, không vượt số chỗ, khớp `viewAt`); ca «chỉ tải khi gần màn hình» và «danh sách tĩnh khi giảm chuyển động» đổi theo thiết kế mới.
+
 ## 2026-12-22 — PX10 (web): rà toàn bộ câu chữ, bỏ câu thừa và câu ngượng
 
 - Truong: «quét toàn bộ các phrasing và các câu trên website, bao gồm cả ở các tab tính năng… sửa các câu thừa thãi và các câu có phrasing có vẻ ngượng». Đã đọc cả 2.282 chuỗi mỗi ngôn ngữ; sửa khoảng 720 câu tiếng Việt và 490 câu tiếng Anh ở mọi trang (công khai, học sinh, giáo viên, quản trị, phụ huynh).

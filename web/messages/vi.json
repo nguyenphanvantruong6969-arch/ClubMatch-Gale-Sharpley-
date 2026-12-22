@@ -125,13 +125,20 @@
   },
   "home": {
     "hero": {
-      "title": "Xếp câu lạc bộ cho cả trường, mỗi học sinh một lý do rõ ràng.",
-      "lede": "Học sinh đăng ký trên điện thoại, nhà trường xếp chỗ một lần cho tất cả. Phụ huynh hỏi vì sao con vào câu lạc bộ này, thầy cô mở kết quả là có câu trả lời.",
+      "title": "Phụ huynh hỏi vì sao con trượt Robot. Thầy cô có câu trả lời.",
+      "lede": "ClubMatch nhận nguyện vọng của cả trường, xếp chỗ trong một lần và ghi lý do cho từng học sinh.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
       "haveCode": "Bạn có phiếu mã của thầy cô?",
       "useCode": "Vào bằng mã cá nhân",
       "newSchool": "Trường chưa dùng ClubMatch?",
       "register": "Đăng ký trường mới"
+    },
+    "sim": {
+      "how": "Đọc cách hoạt động"
+    },
+    "phone": {
+      "title": "Học sinh mở điện thoại là thấy lý do",
+      "body": "Lúc đăng ký, học sinh xếp các câu lạc bộ theo thứ tự mình thích. Khi có kết quả, các bạn thấy mình vào đâu, vì sao, và số bốc thăm của mình."
     },
     "preview": {
       "title": "Nguyện vọng của bạn",
@@ -140,38 +147,41 @@
       "c": "Sân khấu"
     },
     "school": {
-      "title": "Nhà trường bớt được việc gì",
-      "body": "Từ lúc mở đăng ký đến lúc công bố, mọi việc làm ở một nơi, không còn phiếu giấy và bảng tính rời.",
+      "title": "Những câu thầy cô sẽ bị hỏi",
       "points": {
         "p1": {
-          "term": "Không phải gom và nhập lại phiếu",
-          "text": "Học sinh tự chọn và xếp thứ tự câu lạc bộ. Thầy cô xem được ai chưa nộp trước khi hết hạn."
+          "term": "Có ai chỉnh số bốc thăm không?",
+          "text": "Hạt giống bốc thăm bị khoá trước khi học sinh chọn, và mã cam kết của nó được công khai. Sau khi công bố kết quả, ai có đường dẫn cũng tự đối chiếu được."
         },
         "p2": {
-          "term": "Có sẵn câu trả lời cho phụ huynh",
-          "text": "Mỗi kết quả đi kèm lý do: câu lạc bộ đã đủ chỗ, điểm thử thách, hay số bốc thăm."
+          "term": "Lớp nào còn thiếu phiếu?",
+          "text": "Trang tiến độ đếm số học sinh đã nộp, đang làm dở và chưa bắt đầu của từng lớp. Nhắc các bạn còn lại bằng một nút."
         },
         "p3": {
-          "term": "Kiểm tra lại được khi có người thắc mắc",
-          "text": "Mỗi học sinh có một số bốc thăm. Chạy lại với cùng dữ liệu và cùng số bốc thăm thì luôn ra cùng một kết quả."
+          "term": "Có bạn trả chỗ thì ai được vào?",
+          "text": "Bạn kế tiếp trong danh sách chờ nhận được lời mời và có hai ngày để trả lời."
         },
         "p4": {
-          "term": "Mất mạng vẫn xếp được",
-          "text": "Bản cho máy Windows chạy không cần mạng và xếp theo cùng một cách."
+          "term": "Điểm bị nhập sai thì sao?",
+          "text": "Trường mở ba ngày để học sinh báo sai. Thầy cô trả lời từng đơn ngay trong ứng dụng."
+        },
+        "p5": {
+          "term": "Hôm xếp chỗ mà mất mạng?",
+          "text": "Bản cài trên máy Windows vẫn xếp được khi không có mạng, theo cùng một cách."
         }
       }
     },
     "people": {
-      "title": "Mỗi người dùng ClubMatch để làm gì",
+      "title": "Bạn là ai trong trường?",
       "rows": {
         "teacher": {
           "name": "Giáo viên phụ trách",
-          "text": "Soạn và chấm thử thách đầu vào, xem danh sách câu lạc bộ, điểm danh từng buổi.",
+          "text": "Soạn và chấm bài thử đầu vào, xem danh sách câu lạc bộ, điểm danh từng buổi.",
           "link": "Đăng nhập"
         },
         "student": {
           "name": "Học sinh",
-          "text": "Cứ xếp đúng thứ tự mình thích, không cần đoán câu lạc bộ nào ít người đăng ký. Có kết quả là biết luôn lý do.",
+          "text": "Xếp các câu lạc bộ theo thứ tự mình thích, làm bài thử nếu câu lạc bộ có, rồi chờ kết quả.",
           "link": "Vào bằng mã cá nhân"
         },
         "parent": {
@@ -181,12 +191,9 @@
         }
       }
     },
-    "sim": {
-      "how": "Đọc cách hoạt động"
-    },
     "cta": {
-      "title": "Dùng ClubMatch cho trường mình",
-      "body": "Gửi đơn đăng ký trường. Khi đơn được duyệt, thầy cô thiết lập học kỳ đầu tiên.",
+      "title": "Xếp câu lạc bộ học kỳ tới bằng ClubMatch",
+      "body": "Gửi tên trường và cách liên hệ. ClubMatch duyệt xong thì thầy cô mở học kỳ đầu tiên.",
       "button": "Đăng ký trường mới"
     }
   },
@@ -2930,16 +2937,47 @@
     }
   },
   "px5": {
-    "title": "Gale–Shapley chạy từng vòng",
-    "lede": "Học sinh đề nghị vào câu lạc bộ mình thích nhất. Câu lạc bộ giữ chỗ tạm và từ chối khi đã đủ người có ưu tiên cao hơn. Ai bị từ chối thì thử nguyện vọng kế tiếp.",
-    "label": "Dữ liệu minh hoạ",
-    "labelNote": "Tám bạn và ba câu lạc bộ mẫu. Kết quả giống phần mềm đầy đủ.",
+    "label": "Dữ liệu minh hoạ.",
+    "labelNote": "Tám bạn, ba câu lạc bộ, xếp bằng thuật toán Gale–Shapley. Kết quả giống phần mềm đầy đủ.",
     "stageLabel": "Mô phỏng Gale–Shapley",
-    "keys": "Phím mũi tên trái, phải: đổi bước. Phím cách: chạy hoặc dừng.",
-    "start": "Chưa bắt đầu. Bấm Chạy tự động hoặc Bước tiếp theo.",
     "round": "Vòng {n}",
-    "loading": "Đang tải phần minh hoạ…",
-    "more": "Tự đổi điểm và thứ tự nguyện vọng"
+    "ke": {
+      "dau": "Ai cũng xin vào câu lạc bộ mình thích nhất.",
+      "xin": "{ds} xin vào câu lạc bộ kế tiếp trong danh sách của mình.",
+      "het": "{club} chỉ có {n} chỗ. {ds} chưa vào được.",
+      "mat": "{ds} mất chỗ giữ tạm ở {club}, vì có bạn được xét trước.",
+      "xong": "Không còn ai bị từ chối. Xếp xong."
+    },
+    "xetDiem": "{n} chỗ, xét điểm",
+    "xetSo": "{n} chỗ, xét số bốc thăm",
+    "hetCho": "Hết chỗ",
+    "so": "số {n}",
+    "diem": "{n} điểm",
+    "nut": "{ten}, {club}, {tt}, {so}",
+    "tt": {
+      "xin": "đang xin vào",
+      "giu": "đang được giữ chỗ",
+      "loai": "không còn chỗ"
+    },
+    "chay": "Chạy",
+    "dung": "Dừng",
+    "xemLai": "Xem lại",
+    "thanh": "Bước của mô phỏng",
+    "hoi": "Vì sao {ten} được xếp như vậy?",
+    "kq": {
+      "xin": "đang xin",
+      "giu": "giữ chỗ tạm",
+      "loai": "không vào được",
+      "duoc": "được xếp",
+      "chua": "chưa xét tới",
+      "thua": "không cần tới"
+    },
+    "vi": {
+      "diem": "{n} chỗ đã thuộc về {ds}. {ten} có {so}.",
+      "so": "{n} chỗ đã thuộc về {ds}. {ten} có {so}, số nhỏ hơn được xét trước."
+    },
+    "more": "Tự đổi điểm và thứ tự nguyện vọng",
+    "goiY": "Bấm vào một bạn trên bảng để xem lý do của bạn đó."
   },
   "px6": {
     "tieuDe": "Vì sao bạn vào câu lạc bộ này?",

@@ -10,7 +10,7 @@ export default function XemTruocSanPham() {
   return (
     <div className="xem-truoc">
       <div className="xem-truoc-phieu">
-        <h2>{t("title")}</h2>
+        <h3>{t("title")}</h3>
         <ol className="rank-list">
           {CLB.map(([k, loai], i) => (
             <li key={k} className="rank-row">

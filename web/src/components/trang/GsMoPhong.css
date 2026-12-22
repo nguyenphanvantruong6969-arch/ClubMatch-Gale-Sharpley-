@@ -1,14 +1,71 @@
-/* PX5: kiểu riêng của khối mô phỏng; chỉ dùng token trong DESIGN.md, không thêm màu. */
-.px5-slot { min-block-size: 30rem; margin-block: var(--s-md); }
-.px5 { display: grid; gap: var(--s-md); }
-.px5-wait { color: var(--text-2); }
-.px5-label { padding: var(--s-sm) var(--s-md); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md); max-width: none; }
-.px5-label span { color: var(--text-2); }
-.px5-stage:focus-visible { outline: 3px solid var(--focus, var(--action)); outline-offset: 2px; }
-.px5-now { min-block-size: 3.2em; color: var(--text); }
-.px5-controls { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
-.px5-progress { color: var(--text-2); font-size: var(--fs-label); margin-inline-start: auto; }
-.px5-rounds { display: grid; gap: var(--s-md); padding-inline-start: 0; list-style: none; }
-.px5-rounds h3 { font-size: var(--fs-label); font-weight: 700; margin-block-end: var(--s-2xs); }
-.px5-rounds ul { padding-inline-start: 1.1rem; display: grid; gap: var(--s-2xs); }
-.px5-final { color: var(--text-2); }
+/* PX11: bảng ghế Gale–Shapley. Chỉ dùng token trong DESIGN.md. Vị trí thẻ tính bằng biến CSS (--c cột, --h hàng) nên co giãn theo màn hình. */
+.gs {
+  --o: 2.75rem;
+  --khe: var(--s-xs);
+  --het: 1.75rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-md) var(--s-xl); padding: var(--s-md); background: var(--surface-2); border-radius: var(--r-md); --text-3: var(--text-2);
+}
+.gs-dau { display: grid; gap: var(--s-2xs); min-block-size: 6.9rem; align-content: start; }
+.gs-vong { color: var(--text-2); font-size: var(--fs-label); font-weight: 500; }
+.gs-ke { font-size: var(--fs-title); font-weight: 600; line-height: 1.35; text-wrap: pretty; max-width: 48ch; }
+
+.gs-san {
+  --dau: 4.75rem;
+  --rong: calc((100% - var(--khe) * (var(--cot) - 1)) / var(--cot));
+  position: relative; block-size: calc(var(--dau) + var(--hang) * (var(--o) + var(--khe)) + var(--het));
+}
+.gs-clb { position: absolute; inset-block: 0; inline-size: var(--rong); inset-inline-start: calc(var(--c) * (var(--rong) + var(--khe))); }
+.gs-clb h2 { font-size: var(--fs-figure); font-weight: 700; line-height: 1.3; }
+.gs-clb p { color: var(--text-2); font-size: var(--fs-label); line-height: 1.35; }
+.gs-ghe { position: absolute; inset-block-start: var(--dau); inset-inline: 0; display: grid; gap: var(--khe); }
+.gs-ghe span { block-size: var(--o); border: 1px dashed var(--text-3); border-radius: var(--r-sm); margin-inline: 1px; }
+.gs-clb .gs-het { position: absolute; inset-inline: 0; inset-block-start: calc(var(--dau) + var(--cho) * (var(--o) + var(--khe))); opacity: 0; }
+.gs-clb .gs-het[data-hien] { opacity: 1; }
+
+.gs-hs { list-style: none; margin: 0; padding: 0; }
+.gs-hs li {
+  position: absolute; inset-block-start: var(--dau); inset-inline-start: 0; inline-size: var(--rong); block-size: var(--o);
+  translate: calc(var(--c) * (100% + var(--khe))) calc(var(--h) * (var(--o) + var(--khe)) + var(--n) * var(--het));
+}
+.gs-hs button {
+  inline-size: 100%; block-size: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2xs); padding-inline: var(--s-xs);
+  font: inherit; font-weight: 600; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); cursor: pointer;
+}
+.gs-hs button[data-tt="giu"] { background: var(--ok-wash); border-color: var(--ok); }
+.gs-hs button[data-tt="loai"] { background: var(--surface-2); border-style: dashed; border-color: var(--text-3); color: var(--text-2); }
+.gs-hs button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--action); border-color: var(--action); border-style: solid; }
+.gs-hs button:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.gs-so { font-weight: 500; font-size: var(--fs-label); }
+.gs-so.is-boc { display: inline-flex; align-items: center; gap: var(--s-2xs); }
+.gs-so.is-boc::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--r-pill); background: var(--draw); }
+
+.gs-dk { display: flex; align-items: center; gap: var(--s-xs); }
+.gs-chay { min-inline-size: 6.25rem; padding-inline: var(--s-sm); }
+.gs-mui { padding-inline: 0; inline-size: var(--tap); flex: none; }
+.gs-dk input { flex: 1; min-inline-size: 0; block-size: var(--tap); accent-color: var(--text); }
+
+.gs-hoi { display: grid; gap: var(--s-sm); align-content: start; min-block-size: 23rem; padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
+.gs-hoi h2 { font-size: var(--fs-title); font-weight: 700; line-height: 1.3; }
+.gs-hoi ol { display: grid; gap: var(--s-sm); padding: 0; list-style: none; counter-reset: nv; }
+.gs-hoi li { counter-increment: nv; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: var(--s-2xs) var(--s-xs); align-items: baseline; padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); }
+.gs-hoi li::before { content: counter(nv); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; color: var(--text-2); }
+.gs-clb-ten { font-weight: 600; }
+.gs-kq { font-size: var(--fs-label); color: var(--text-2); }
+.gs-hoi li[data-tt="duoc"] .gs-kq, .gs-hoi li[data-tt="giu"] .gs-kq { color: var(--ok); font-weight: 600; }
+.gs-hoi li p { grid-column: 2 / -1; font-size: var(--fs-label); line-height: 1.5; color: var(--text); }
+.gs-goi-y { font-size: var(--fs-label); color: var(--text-2); }
+.gs-mau { font-size: var(--fs-label); color: var(--text-2); max-width: none; }
+
+@media (min-width: 40rem) { .gs { padding: var(--s-lg); } .gs-hs button { padding-inline: var(--s-sm); } .gs-dau { min-block-size: 4.6rem; } }
+@media (min-width: 60rem) {
+  .gs-hoi { min-block-size: 0; }
+  .gs { grid-template-columns: minmax(0, 1fr) 21rem; }
+  .gs-dau, .gs-san, .gs-dk { grid-column: 1; }
+  .gs-hoi { grid-column: 2; grid-row: 1 / span 3; padding: var(--s-lg); }
+  .gs-mau { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gs-hs li { transition: translate 600ms var(--ease-out); }
+  .gs-hs button { transition: background-color var(--t-slow) var(--ease-out), border-color var(--t-slow) var(--ease-out), color var(--t-slow) var(--ease-out); }
+  .gs-clb .gs-het { transition: opacity var(--t-slow) var(--ease-out); }
+}

@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
 import { pageMetadata } from "@/lib/seo";
 
-const POINTS = ["p1", "p2", "p3", "p4"] as const;
+const POINTS = ["p1", "p2", "p3", "p4", "p5"] as const;
 const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPathname]> = [
   ["teacher", "/sign-in"],
   ["student", "/vao"],
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale, "/");
 }
 
-/** PX9: trang chủ nói với nhà trường trước: lợi ích và nút đăng nhập, rồi từng nhóm người dùng, rồi thuật toán chạy thật. */
+/** PX11: mở bằng câu phụ huynh hỏi, bảng ghế Gale–Shapley trả lời ngay bên dưới; rồi màn hình học sinh, câu hỏi thường gặp của trường, lối vào. */
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
   setRequestLocale(locale);
@@ -32,8 +32,8 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
     <>
       <section className="hero" aria-labelledby="hero-h">
         <div className="wrap hero-grid">
+          <h1 id="hero-h">{t("hero.title")}</h1>
           <div className="hero-copy">
-            <h1 id="hero-h">{t("hero.title")}</h1>
             <p className="lede">{t("hero.lede")}</p>
             <div className="hero-actions">
               <TaiKhoanNav kieu="hero" />
@@ -44,16 +44,31 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               <p>{t("hero.newSchool")} <Link href="/register-school">{t("hero.register")}</Link></p>
             </div>
           </div>
+          <div className="hero-san">
+            <TinNhanKhach ns={NS_TRANG.moPhong}>
+              <GsMoPhongLazy />
+            </TinNhanKhach>
+            <p className="row-actions">
+              <Link href="/how-it-works">{t("sim.how")}</Link>
+              <Link href="/demo">{tp("more")}</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="aud" aria-labelledby="phone-h">
+        <div className="wrap aud-grid is-phone">
+          <div>
+            <h2 id="phone-h">{t("phone.title")}</h2>
+            <p>{t("phone.body")}</p>
+          </div>
           <XemTruocSanPham />
         </div>
       </section>
 
       <section className="aud" aria-labelledby="school-h">
-        <div className="wrap aud-grid">
-          <div>
-            <h2 id="school-h">{t("school.title")}</h2>
-            <p>{t("school.body")}</p>
-          </div>
+        <div className="wrap hoi-grid">
+          <h2 id="school-h">{t("school.title")}</h2>
           <dl className="ledger">
             {POINTS.map((p) => (
               <div key={p} className="ledger-row">
@@ -77,20 +92,6 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="aud" aria-labelledby="sim-h">
-        <div className="wrap">
-          <h2 id="sim-h">{tp("title")}</h2>
-          <p>{tp("lede")}</p>
-          <TinNhanKhach ns={NS_TRANG.moPhong}>
-            <GsMoPhongLazy />
-          </TinNhanKhach>
-          <p className="row-actions">
-            <Link href="/how-it-works">{t("sim.how")}</Link>
-            <Link href="/demo">{tp("more")}</Link>
-          </p>
         </div>
       </section>
 
