@@ -775,7 +775,8 @@
       "daHuyXoa": "Deletion request cancelled. The student's data is back as it was.",
       "daHuyXoaMaTrung": "Deletion request cancelled. The old code now belongs to another student, so please set a new one for this student.",
       "daMoKhoa": "Emergency access opened for this school for 1 hour. The school's admins can see it.",
-      "daDongMoKhoa": "Access closed."
+      "daDongMoKhoa": "Access closed.",
+      "daTangCho": "{clb} now has {so} seats."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1002,7 +1003,13 @@
       "thu_lai": "Someone else issued codes at the same moment. Reload the page and try again.",
       "khong_co_ai_can_ma": "Everyone on the list already has a code. To print again, use Reissue.",
       "gan_chua_san_sang": "Linking Google is not available on this server yet. You can keep signing in with your code.",
-      "gan_that_bai": "Could not link Google right now. You can keep signing in with your code and try again later."
+      "gan_that_bai": "Could not link Google right now. You can keep signing in with your code and try again later.",
+      "chua_dong_cong": "Registration is still open, so demand is not available yet.",
+      "cho_chi_tang": "The club has {cho} seats. Seats can only go up in this phase, so enter a larger number.",
+      "ct1_buoc_khong_hop_le": "Choose two different clubs and enter at least 1 seat.",
+      "ct1_clb_la": "Seats cannot be moved for this club. Choose a club with a seat limit.",
+      "ct1_khac_buoi": "Seats can only move between clubs in the same session.",
+      "ct1_cap_qua_thap": "The club giving seats must keep at least {toi_thieu}. Move fewer seats."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1223,6 +1230,59 @@
         "clbMoi": "New club",
         "lyDo": "Reason"
       }
+    },
+    "nhuCau": {
+      "moTa": "Seats can go up in this phase, not down. Student counts include submitted forms only.",
+      "dem": "{nv1} students chose it first, {chon} chose it at all, {cho} seats now.",
+      "chuaCoSo": "{cho} seats now. The number of students who chose it is not available.",
+      "nhan": "Raise to",
+      "nut": "Save seats"
+    },
+    "goiYChiTieu": {
+      "tieuDe": "Seat suggestions",
+      "lede": "Which clubs could give seats to which clubs next term, and how this term's results would have changed.",
+      "lienKetMoTa": "Suggested seat moves between clubs for next term, based on this term's choices.",
+      "moTrang": "Open seat suggestions",
+      "chuaCongBo": "Suggestions are available once results are published.",
+      "khongCoGoi": "The data for this run is no longer available, so suggestions cannot be worked out.",
+      "tinhNut": "Work out suggestions",
+      "choMotLat": "This can take up to a minute. Published results do not change.",
+      "khongKhop": "Running the allocation again did not fully match the published run. Treat the numbers below as approximate.",
+      "tongDeXuat": "If you follow every suggestion",
+      "tongThu": "If you make the change you are trying",
+      "khongCanDoi": "The current seats already fit the choices. There are no suggestions.",
+      "nv1": "Got their first choice: from {truoc} ({ptTruoc} percent) to {sau} ({ptSau} percent).",
+      "ngoai": "Got none of the clubs they chose: from {truoc} to {sau}.",
+      "totKem": "{tot} placements get a more preferred club, {kem} get a less preferred one.",
+      "cachDem": "Each student in each session is one placement, {n} in total. This is a trial with this term's choices, scores and lottery numbers. Next term's choices may differ.",
+      "cacBuoc": "Seat moves step by step",
+      "chuyen": "{k} seats from {tu} (leaves {tuCon}) to {den} (makes {denCon})",
+      "khongTinhRieng": "Not worked out for this step alone",
+      "theoClb": "Club by club",
+      "theoClbMoTa": "Total seats per session stay the same. A suggestion changes a club's seats by at most one fifth. Students below a club's minimum score are not counted as wanting to join.",
+      "cot": {
+        "buoc": "Step",
+        "chuyen": "Seat move",
+        "nv1": "First choice",
+        "tot": "Better off",
+        "kem": "Worse off",
+        "clb": "Club",
+        "cho": "Seats",
+        "muonNhat": "Chose it first",
+        "chuaDap": "Wanted it, missed out",
+        "khongDat": "Below minimum score",
+        "trong": "Empty",
+        "choMoi": "Seats after the change"
+      },
+      "thuTieuDe": "Try a change",
+      "thuMoTa": "See the result of moving seats between two clubs in the same session. Real seats do not change.",
+      "tu": "Take seats from",
+      "den": "Give seats to",
+      "soCho": "Seats to move",
+      "chonClb": "Choose a club",
+      "thuNut": "Try it",
+      "veDeXuat": "Back to suggestions",
+      "in": "Print or save as PDF"
     }
   },
   "auth": {

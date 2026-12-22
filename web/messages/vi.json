@@ -775,7 +775,8 @@
       "daHuyXoa": "Đã huỷ yêu cầu xoá. Dữ liệu của học sinh đã hiện lại như cũ.",
       "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã cũ đã cấp cho học sinh khác, nên hãy đặt mã mới cho học sinh này.",
       "daMoKhoa": "Đã mở khoá khẩn cho trường này trong 1 giờ. Quản trị trường thấy lần mở này.",
-      "daDongMoKhoa": "Đã đóng khoá."
+      "daDongMoKhoa": "Đã đóng khoá.",
+      "daTangCho": "Đã tăng số chỗ của {clb} lên {so}."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1002,7 +1003,13 @@
       "thu_lai": "Có người khác vừa phát mã cùng lúc. Hãy tải lại trang rồi thử lại.",
       "khong_co_ai_can_ma": "Mọi người trong danh sách đều đã có mã. Muốn in lại thì dùng mục Cấp lại.",
       "gan_chua_san_sang": "Máy chủ này chưa gắn được Google. Bạn vẫn vào bằng mã như thường.",
-      "gan_that_bai": "Chưa gắn được Google. Bạn vẫn vào bằng mã như thường; hãy thử gắn lại sau."
+      "gan_that_bai": "Chưa gắn được Google. Bạn vẫn vào bằng mã như thường; hãy thử gắn lại sau.",
+      "chua_dong_cong": "Cổng đăng ký còn mở nên chưa xem được nhu cầu.",
+      "cho_chi_tang": "Câu lạc bộ đang có {cho} chỗ. Ở giai đoạn này chỉ được tăng, hãy nhập số lớn hơn.",
+      "ct1_buoc_khong_hop_le": "Hãy chọn hai câu lạc bộ khác nhau và nhập số chỗ từ 1 trở lên.",
+      "ct1_clb_la": "Không chuyển chỗ được với câu lạc bộ này. Hãy chọn câu lạc bộ có giới hạn chỗ.",
+      "ct1_khac_buoi": "Hai câu lạc bộ phải cùng buổi thì mới chuyển chỗ được.",
+      "ct1_cap_qua_thap": "Câu lạc bộ cho chỗ phải còn ít nhất {toi_thieu} chỗ. Hãy chuyển ít hơn."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1223,6 +1230,59 @@
         "clbMoi": "Câu lạc bộ mới",
         "lyDo": "Lý do"
       }
+    },
+    "nhuCau": {
+      "moTa": "Ở giai đoạn này có thể tăng số chỗ, không giảm được. Số học sinh chỉ tính phiếu đã nộp.",
+      "dem": "{nv1} học sinh chọn đầu tiên, {chon} học sinh có chọn, đang có {cho} chỗ.",
+      "chuaCoSo": "Đang có {cho} chỗ. Chưa lấy được số học sinh đã chọn.",
+      "nhan": "Tăng lên",
+      "nut": "Lưu số chỗ"
+    },
+    "goiYChiTieu": {
+      "tieuDe": "Gợi ý chỉ tiêu",
+      "lede": "Kỳ sau nên chuyển chỗ từ câu lạc bộ nào sang câu lạc bộ nào, và nếu chuyển thì kết quả kỳ này đã khác ra sao.",
+      "lienKetMoTa": "Gợi ý chuyển chỗ giữa các câu lạc bộ cho kỳ sau, dựa trên nguyện vọng của kỳ này.",
+      "moTrang": "Mở gợi ý chỉ tiêu",
+      "chuaCongBo": "Gợi ý có sau khi công bố kết quả.",
+      "khongCoGoi": "Không còn dữ liệu của lần xếp này nên chưa tính được gợi ý.",
+      "tinhNut": "Tính gợi ý",
+      "choMotLat": "Có thể mất tới một phút. Kết quả đã công bố không thay đổi.",
+      "khongKhop": "Khi xếp lại, kết quả không trùng hẳn với lần đã công bố. Hãy xem các con số dưới đây là gần đúng.",
+      "tongDeXuat": "Nếu theo mọi gợi ý",
+      "tongThu": "Nếu theo thay đổi đang thử",
+      "khongCanDoi": "Số chỗ hiện tại đã hợp với nguyện vọng. Không có gợi ý nào.",
+      "nv1": "Vào nguyện vọng 1: từ {truoc} ({ptTruoc} phần trăm) thành {sau} ({ptSau} phần trăm).",
+      "ngoai": "Không vào câu lạc bộ nào đã chọn: từ {truoc} thành {sau}.",
+      "totKem": "{tot} lượt được câu lạc bộ mong muốn hơn, {kem} lượt nhận câu lạc bộ kém mong muốn hơn.",
+      "cachDem": "Mỗi học sinh ở mỗi buổi là một lượt, tổng cộng {n} lượt. Đây là kết quả xếp thử với cùng nguyện vọng, điểm và số bốc thăm của kỳ này. Kỳ sau nguyện vọng có thể khác.",
+      "cacBuoc": "Từng bước chuyển chỗ",
+      "chuyen": "{k} chỗ từ {tu} (còn {tuCon}) sang {den} (thành {denCon})",
+      "khongTinhRieng": "Không tính riêng bước này",
+      "theoClb": "Từng câu lạc bộ",
+      "theoClbMoTa": "Tổng số chỗ mỗi buổi giữ nguyên. Gợi ý đổi tối đa một phần năm số chỗ của một câu lạc bộ. Học sinh chưa đạt điểm của câu lạc bộ không được tính là muốn vào.",
+      "cot": {
+        "buoc": "Bước",
+        "chuyen": "Chuyển chỗ",
+        "nv1": "Vào nguyện vọng 1",
+        "tot": "Lượt tốt hơn",
+        "kem": "Lượt kém hơn",
+        "clb": "Câu lạc bộ",
+        "cho": "Số chỗ",
+        "muonNhat": "Chọn đầu tiên",
+        "chuaDap": "Muốn vào, chưa được",
+        "khongDat": "Chưa đạt điểm",
+        "trong": "Còn trống",
+        "choMoi": "Số chỗ sau khi đổi"
+      },
+      "thuTieuDe": "Thử một thay đổi",
+      "thuMoTa": "Xem kết quả nếu chuyển chỗ giữa hai câu lạc bộ cùng buổi. Số chỗ thật không đổi.",
+      "tu": "Bớt chỗ của",
+      "den": "Thêm chỗ cho",
+      "soCho": "Số chỗ chuyển",
+      "chonClb": "Chọn câu lạc bộ",
+      "thuNut": "Thử",
+      "veDeXuat": "Xem lại gợi ý",
+      "in": "In hoặc lưu PDF"
     }
   },
   "auth": {

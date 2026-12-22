@@ -17,6 +17,10 @@
     "api/phan_bo/chay.py": {
       "maxDuration": 60,
       "includeFiles": "api/**"
+    },
+    "api/phan_bo/goi_y_chi_tieu.py": {
+      "maxDuration": 60,
+      "includeFiles": "api/**"
     }
   },
   "crons": [

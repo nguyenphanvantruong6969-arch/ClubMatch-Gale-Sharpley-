@@ -200,6 +200,13 @@ export default async function Page({ params, searchParams }: {
         </section>
       )}
       {daCongBo && (
+        <section className="section" aria-labelledby="goi-y">
+          <h2 id="goi-y">{t("goiYChiTieu.tieuDe")}</h2>
+          <p className="muted">{t("goiYChiTieu.lienKetMoTa")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/goi-y-chi-tieu`)}>{t("goiYChiTieu.moTrang")}</a></p>
+        </section>
+      )}
+      {daCongBo && (
         <section className="section" aria-labelledby="cho">
           <h2 id="cho">{t("cho.tieuDe")}</h2>
           <p className="muted">{t("cho.lienKetMoTa")}</p>

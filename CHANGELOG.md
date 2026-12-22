@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-22 — CT2 (web): gợi ý chỉ tiêu, bảng nhu cầu và ô tăng chỗ
+
+- Truong: «Làm gợi ý chỉ tiêu». Trước đây web không có chức năng này, và giai đoạn «Xem nhu cầu» không có chỗ nào để xem nhu cầu hay tăng chỗ.
+- `web/api/phan_bo/goi_y_chi_tieu.py` (mới): đề xuất chuyển chỗ theo luật CT1 (`chi_tieu_ct1.py`, không đổi), giữ nguyên tổng chỗ từng buổi, rồi xếp lại cả trường sau từng bước bằng chính `run_pipeline` ở chế độ huy chương, cùng hạt giống. Học sinh chưa đạt điểm sàn không tính là nhu cầu. Đầu vào là gói ẩn danh của lần đã công bố (BM4).
+- `web/api/phan_bo/chay.py`: tách `mo_va_nap` ra khỏi `xep` để dùng chung; kết quả `xep` không đổi. `web/vercel.json` khai báo hàm mới.
+- Trang `goi-y-chi-tieu` của quản trị (sau công bố): kết quả trước và sau, từng bước, từng câu lạc bộ, thử một thay đổi, in. Chỉ đọc, không có nút áp dụng.
+- Giai đoạn «Xem nhu cầu»: quản trị và người phụ trách thấy số học sinh chọn đầu tiên / có chọn và tăng được số chỗ (`web/src/lib/hoc_ky/nhu_cau.ts`, `TangCho.tsx`). Quyền và luật chỉ tăng vẫn do RLS và `guard_club`.
+- Migration `web/neon/migrations/20261222100000_ct2_nhu_cau_clb.sql`: chỉ thêm hàm đọc `nhu_cau_clb`. Chưa chạy thì ô tăng chỗ vẫn dùng được, chỉ thiếu số đếm.
+- Kiosk không đổi.
+- Tests: `tests/test_ct2_goi_y_web.py`, `tests/test_ct2_nhu_cau.py`, `web/tests/ct2_goi_y_chi_tieu.test.ts`, `web/tests/ct2_trang.test.ts`.
+
 ## 2026-12-22 — PX14 (web): lợi ích và tính năng lên đầu, phần tự thử xuống cuối
 
 - Truong: «Hãy để phần thử nghiệm ở cuối cùng, phần đầu thì hãy cho ng dùng bt lợi ích và pitch về tính năng… Tính năng nổi bật nhất ô to nhất».

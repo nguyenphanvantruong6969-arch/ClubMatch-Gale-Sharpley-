@@ -1,15 +1,17 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import PhieuThietLapForm, { type NhanPhieu } from "@/components/hoc_ky/PhieuThietLapForm";
+import TangCho from "@/components/hoc_ky/TangCho";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
+import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { loaiBiKhoa } from "@/lib/hoc_ky/loai_clb";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { tabGiaoVien } from "@/lib/portal/tab_cong";
-import { luuPhieu } from "./actions";
+import { luuPhieu, tangChoAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -35,6 +37,7 @@ export default async function Page({ params, searchParams }: {
   const termIds = [...new Set((clbs.data ?? []).map((c) => c.term_id))];
   const hk = termIds.length ? await p.rest.select<HocKy>("term", `id=in.(${termIds.join(",")})&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from`) : { ok: true, data: [] as HocKy[], errors: [] };
   const hocKy = new Map((hk.data ?? []).map((h) => [h.id, h]));
+  const nhuCau = new Map((await Promise.all((hk.data ?? []).filter((h) => h.phase === "DEMAND_REVIEW").map((h) => docNhuCau(p.rest, h.id)))).flatMap((m) => [...m]));
   const flash = docFlash(await searchParams);
   const nhan: NhanPhieu = {
     lich: t("giaoVien.lichLabel"), moNhom: t("giaoVien.moNhomLabel"), co: t("chung.co"), khong: t("chung.khong"), choToiDa: t("giaoVien.choToiDaLabel"),
@@ -55,7 +58,7 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t("giaoVien.lede")}</p>
         {(chuNhiem.data ?? []).length > 0 && <a className="btn btn-primary" href={hrefCong(locale, `/t/${org}/lop`)}>{t("giaoVien.lopChuNhiemLink")}</a>}
       </div>
-      {flash && "ok" in flash
+      {flash && "ok" in flash && flash.ok !== "daTangCho"
         ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
         : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />}
       {(clbs.data ?? []).length === 0 && <p className="muted">{t("giaoVien.chuaCo")}</p>}
@@ -66,6 +69,12 @@ export default async function Page({ params, searchParams }: {
           <section key={c.id} className="section" aria-labelledby={`c-${c.id}`}>
             <h2 id={`c-${c.id}`}>{c.name}</h2>
             <p className="muted">{h.name} · {t(`giaiDoan.${h.phase}` as never)} · {t(`loai.${c.type}` as never)}</p>
+            {h.phase === "DEMAND_REVIEW" && c.capacity !== null && (
+              <>
+                <p className="muted">{t("nhuCau.moTa")}</p>
+                <TangCho locale={locale} action={tangChoAction} an={{ locale, org }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={nhuCau.get(c.id)} />
+              </>
+            )}
             {khoi && <ThongBao loai="info" tieuDe={t(loaiBiKhoa(h.phase) ? "giaoVien.khoa" : "giaoVien.chuaCoQuyen")} />}
             <PhieuThietLapForm
               action={luuPhieu} clubId={c.id} locale={locale} org={org} khoi={khoi} nhan={nhan}
