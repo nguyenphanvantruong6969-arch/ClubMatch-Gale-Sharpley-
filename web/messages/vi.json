@@ -1360,6 +1360,37 @@
         "c": "Chỉ thêm chỗ ở nơi có học sinh muốn vào mà chưa được, chỉ bớt ở nơi ít người chọn hoặc còn trống.",
         "d": "Mỗi câu lạc bộ đổi tối đa một phần năm số chỗ, không dưới 8 chỗ. Tổng số chỗ mỗi buổi giữ nguyên."
       }
+    },
+    "tinhHinh": {
+      "tieuDe": "Tình hình CLB",
+      "lede": "Tỉ lệ có mặt của từng câu lạc bộ. CLB cần xem nằm ở trên cùng.",
+      "luuY": "Chưa điểm danh chỉ có nghĩa là chưa ai ghi lại. Điều đó không cho biết CLB có hoạt động hay không.",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "lienKetMoTa": "Tỉ lệ có mặt của từng CLB và những CLB lâu chưa điểm danh.",
+      "moTrang": "Mở tình hình CLB",
+      "chuaCongBo": "Trang này mở sau khi công bố kết quả.",
+      "khongCoClb": "Học kỳ chưa có câu lạc bộ nào.",
+      "cot": {
+        "clb": "Câu lạc bộ",
+        "buoi": "Buổi",
+        "hocSinh": "Học sinh",
+        "soBuoi": "Số buổi",
+        "buoiCuoi": "Buổi gần nhất",
+        "tiLe": "Tỉ lệ có mặt",
+        "xuHuong": "Xu hướng",
+        "canXem": "Cần xem"
+      },
+      "chuaDiemDanh": "Chưa điểm danh",
+      "luot": "Có mặt {co}. Vắng {vang}. Vắng có phép {phep}.",
+      "xuHuong": "3 buổi gần nhất {cuoi}. 3 buổi trước {truoc}.",
+      "chuaDuBuoi": "Cần đủ 6 buổi",
+      "khongCo": "Chưa thấy gì",
+      "co": {
+        "lau_chua_diem_danh": "Lâu chưa điểm danh",
+        "giam": "Tỉ lệ có mặt giảm",
+        "nhieu_hoc_sinh_vang": "Nhiều học sinh vắng"
+      },
+      "giaiThich": "Lâu chưa điểm danh nghĩa là từ 14 ngày trở lên. Tỉ lệ giảm nghĩa là 3 buổi gần nhất thấp hơn 3 buổi trước từ 15 điểm phần trăm. Nhiều học sinh vắng nghĩa là từ 3 học sinh và từ 20 phần trăm sĩ số CLB vắng không phép 2 trong 3 buổi gần nhất."
     }
   },
   "auth": {

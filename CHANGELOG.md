@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-23 — QL1 (web): «Tình hình CLB»
+
+- Trang chỉ đọc cho admin trường (từ khi công bố kết quả): mỗi CLB có tỉ lệ có mặt, xu hướng 3 buổi gần nhất so với 3 buổi trước, buổi điểm danh cuối và cờ «cần xem» (lâu chưa điểm danh từ 14 ngày, tỉ lệ giảm từ 15 điểm, từ 3 học sinh và 20 % sĩ số hay vắng). CLB cần xem nằm trên, không xếp hạng.
+- Thiếu điểm danh hiện là «Chưa điểm danh», không coi là CLB ngừng hoạt động. Không số nào ở đây đi vào phân bổ.
+- `web/neon/migrations/20261223100000_ql1_tinh_hinh_clb.sql`, `web/src/lib/phan_bo/tinh_hinh.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/tinh-hinh-clb/page.tsx`, liên kết ở trang phân bổ, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`.
+- Tests: `tests/test_ql1_tinh_hinh_clb.py`, `web/tests/ql1_tinh_hinh.test.ts`.
+
 ## 2026-12-23 — PX23 (web): đổi Sáng / Đêm và VN / EN mượt
 
 - Truong: «transition of VN / EN and dark and light mode is not smooth yet».
