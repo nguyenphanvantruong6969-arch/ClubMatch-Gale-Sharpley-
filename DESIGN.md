@@ -353,6 +353,9 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
    component to another font stack for a state.
+   **Mode and language switches (PX23):** both use one View Transition of the whole page, never per-element color transitions: the new theme
+   opens as a circle from the button (480 ms), the new language fades in over the old (260 ms). `html[data-giu-yen]` keeps entrance animations
+   off until the next real page change.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.
 10. **Verify, don't assume.** For a new component, measure in real Chromium in light and dark: document height,
     header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare

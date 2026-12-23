@@ -171,6 +171,13 @@ describe("PX2-FIX2 hai giao diện: sáng (mặc định) và đêm, chuyển m�
     expect(js).toContain('classList.remove("doi-giao-dien")');
     expect(THOI_GIAN_CHUYEN).toBe(350);
   });
+  it("PX23: có View Transition thì giao diện mới lan ra từ nút; không chạy khi giảm chuyển động", () => {
+    const js = doc("../src/lib/giao_dien/che_do.ts");
+    expect(js.indexOf("prefers-reduced-motion: reduce")).toBeLessThan(js.indexOf("document.startViewTransition(dat)"));
+    const ui = doc("../src/app/ui.css");
+    expect(ui).toMatch(/\.doi-che::view-transition-new\(root\)[^}]*px-lan/);
+    expect(ui.indexOf("px-lan")).toBeGreaterThan(ui.indexOf("prefers-reduced-motion: no-preference"));
+  });
   it("màu thanh địa chỉ theo chế độ khớp --c-paper", () => {
     expect(MAU_THANH.light).toBe("#fafafa");
     expect(MAU_THANH.dark).toBe("#171717");

@@ -110,4 +110,15 @@
   ::view-transition-new(root) { animation: 180ms var(--ease-out) both px-hien; }
   @keyframes px-lui { to { opacity: 0; } }
   @keyframes px-hien { from { opacity: 0; } }
+
+  /* PX23: Sáng / Đêm lan ra thành hình tròn từ nút vừa bấm. Cả trang là một hình, đầu trang không tách riêng. */
+  .doi-che .site-header { view-transition-name: none; }
+  .doi-che *, .doi-che *::before, .doi-che *::after { transition: none !important; }
+  .doi-che::view-transition-old(root) { animation: none; }
+  .doi-che::view-transition-new(root) { animation: px-lan 480ms cubic-bezier(0.65, 0, 0.35, 1) both; mix-blend-mode: normal; }
+  @keyframes px-lan { from { clip-path: circle(0 at var(--lan-x) var(--lan-y)); } to { clip-path: circle(150vmax at var(--lan-x) var(--lan-y)); } }
+  /* PX23: đổi ngôn ngữ thì chữ mới hiện dần trên chữ cũ, nền không chớp. */
+  [data-giu-yen]::view-transition-old(root) { animation: none; }
+  [data-giu-yen]::view-transition-new(root) { animation: 260ms ease both px-hien; mix-blend-mode: normal; }
+  ::view-transition { pointer-events: none; }
 }
