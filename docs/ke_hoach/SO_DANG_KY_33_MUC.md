@@ -892,3 +892,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## XT1 (web) — Xem trước câu lạc bộ (thêm 23/12/2026; Truong chọn từ danh sách tính năng đề xuất)
 - **XT1** — Học sinh đọc giới thiệu CLB trước khi cổng đăng ký mở và đánh dấu riêng CLB quan tâm, nhà trường bật cho từng học kỳ (M), đang làm. Giao thức: `docs/phien/XT1_GIAO_THUC.md`. Đánh dấu không bao giờ vào ưu tiên xếp (quy tắc 2).
+
+## GV1 (web) — Trang đầu của giáo viên theo giai đoạn (thêm 23/12/2026; Truong: «Làm trang giáo viên»)
+- **GV1** — Sau khi công bố thì trang đầu dẫn thẳng tới điểm danh, danh sách, thông báo và sự kiện, phiếu thiết lập gấp lại (M), đang làm. Giao thức: `docs/phien/GV1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
