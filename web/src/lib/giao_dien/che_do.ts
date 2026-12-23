@@ -39,22 +39,35 @@ export function cheDoTiep(che: CheDo): CheDo {
 }
 
 let hen: ReturnType<typeof setTimeout> | undefined;
+let luot = 0;
 
 /**
  * Chỉ gọi trong trình duyệt: ghi cookie, đặt `data-theme` và màu thanh địa chỉ, báo cho các nút đang hiện.
- * Chuyển MƯỢT: bật lớp `doi-giao-dien` trên <html> trong lúc đổi để mọi màu nền, chữ, viền chạy chuyển (CSS);
- * người chọn "giảm chuyển động" thì đổi ngay. Lớp chỉ tồn tại trong lúc đổi, nên không làm chậm hiệu ứng rê chuột thường ngày.
+ * PX23: trình duyệt chụp trang cũ và trang mới, rồi giao diện mới lan ra thành hình tròn từ `tam` (nút vừa bấm; không có thì góc trên
+ * bên phải). Chỉ một hình chạy nên mượt dù trang có hàng nghìn phần tử. Trình duyệt chưa hỗ trợ: đổi màu dần bằng lớp `doi-giao-dien`.
+ * Người chọn "giảm chuyển động" thì đổi ngay.
  */
-export function datCheDo(che: CheDo) {
+export function datCheDo(che: CheDo, tam?: { x: number; y: number }) {
   const goc = document.documentElement;
-  const giam = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!giam) {
-    goc.classList.add("doi-giao-dien");
-    clearTimeout(hen);
-    hen = setTimeout(() => goc.classList.remove("doi-giao-dien"), THOI_GIAN_CHUYEN + 50);
+  const dat = () => {
+    document.cookie = ghiCheDo(che);
+    goc.dataset.theme = che;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", MAU_THANH[che]);
+    nguoiNghe.forEach((f) => f());
+  };
+  if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return dat();
+  if (typeof document.startViewTransition === "function") {
+    const n = ++luot;
+    goc.style.setProperty("--lan-x", `${tam?.x ?? window.innerWidth}px`);
+    goc.style.setProperty("--lan-y", `${tam?.y ?? 0}px`);
+    goc.classList.add("doi-che");
+    // Bấm liên tiếp: lượt cũ bị bỏ qua, chỉ lượt cuối gỡ lớp.
+    const xong = () => { if (n === luot) goc.classList.remove("doi-che"); };
+    document.startViewTransition(dat).finished.then(xong, xong);
+    return;
   }
-  document.cookie = ghiCheDo(che);
-  goc.dataset.theme = che;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", MAU_THANH[che]);
-  nguoiNghe.forEach((f) => f());
+  goc.classList.add("doi-giao-dien");
+  clearTimeout(hen);
+  hen = setTimeout(() => goc.classList.remove("doi-giao-dien"), THOI_GIAN_CHUYEN + 50);
+  dat();
 }

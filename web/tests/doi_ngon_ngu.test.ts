@@ -39,6 +39,23 @@ describe("UI13: thanh điều hướng giữ nguyên bề rộng khi đổi ngô
   });
 });
 
+describe("PX23: đổi ngôn ngữ mượt", () => {
+  const src = doc("src/components/LocaleSwitch.tsx");
+  it("cờ giữ yên chỉ gỡ khi sang trang khác, không gỡ theo giờ (gỡ theo giờ làm mọi hiệu ứng chạy lại)", () => {
+    expect(src).not.toMatch(/setTimeout\([^\n]*giuYen/);
+    expect(src).toMatch(/delete document\.documentElement\.dataset\.giuYen; \}, \[pathname\]/);
+  });
+  it("hai ngôn ngữ chuyển mờ dần; có hạn chờ, có đường lui, mở thẻ mới vẫn như liên kết thường", () => {
+    expect(src).toContain("document.startViewTransition(");
+    expect(src).toContain("setTimeout(xong, CHO_TRANG_MOI)");
+    expect(src).toContain("prefers-reduced-motion: reduce");
+    expect(src).toContain("e.ctrlKey");
+  });
+  it("trả lại vị trí cuộn ngay, không cuộn mượt (cuộn mượt bị ngắt giữa chừng làm trang nhảy)", () => {
+    expect(src).toContain('behavior: "instant"');
+  });
+});
+
 describe("UI14: phiếu bốc thăm", () => {
   const css = boChuThich(doc("src/app/globals.css"));
   it("thân phiếu không tô vàng; vàng chỉ còn ở một chấm nhỏ", () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
 import { cheDoTiep, dangKyCheDo, datCheDo, docCheDo, type CheDo } from "@/lib/giao_dien/che_do";
 
@@ -20,7 +20,10 @@ export default function ChuyenCheDo() {
   // Máy chủ và lần vẽ đầu của trình duyệt luôn là "light" (khớp HTML dựng sẵn); ngay sau đó đọc cookie, không cần effect.
   const che = useSyncExternalStore(dangKyCheDo, () => docCheDo(document.cookie), () => "light" as CheDo);
 
-  const doi = () => datCheDo(cheDoTiep(che));
+  const doi = (e: MouseEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    datCheDo(cheDoTiep(che), { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  };
 
   return (
     <button type="button" className="theme-btn" onClick={doi} aria-label={`${t("nhan")}: ${t(che)}`} title={`${t("nhan")}: ${t(che)}`}>
