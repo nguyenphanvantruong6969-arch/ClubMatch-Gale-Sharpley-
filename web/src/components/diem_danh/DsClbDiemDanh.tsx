@@ -2,7 +2,11 @@ import { getTranslations } from "next-intl/server";
 import type { ClbDiemDanh } from "@/lib/phan_bo/diem_danh";
 
 /** D6: các CLB người dùng được điểm danh, mỗi dòng mở trang điểm danh của CLB đó. */
-export default async function DsClbDiemDanh({ locale, clb, href }: { locale: string; clb: ClbDiemDanh[]; href: (id: string) => string }) {
+export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
+  locale: string; clb: ClbDiemDanh[]; href: (id: string) => string;
+  /** QL2: liên kết hồ sơ CLB (trang giáo viên). */
+  hoSo?: { href: (id: string) => string; nhan: string; nhanDayDu: (ten: string) => string };
+}) {
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   if (clb.length === 0) return <p>{t("khongCoClb")}</p>;
   return (
@@ -14,15 +18,17 @@ export default async function DsClbDiemDanh({ locale, clb, href }: { locale: str
             <th scope="col">{t("cot.soEm")}</th>
             <th scope="col">{t("cot.soBuoi")}</th>
             <th scope="col">{t("cot.canXem")}</th>
+            {hoSo && <th scope="col">{t("cot.hoSo")}</th>}
           </tr>
         </thead>
         <tbody>
           {clb.map((c) => (
             <tr key={c.id}>
-              <th scope="row"><a href={href(c.id)}>{c.name}</a></th>
+              <th scope="row"><a className="cham" href={href(c.id)}>{c.name}</a></th>
               <td>{c.so_em}</td>
               <td>{c.so_buoi}</td>
               <td>{c.can_xem > 0 ? <span className="chip chip-selective">{c.can_xem}</span> : 0}</td>
+              {hoSo && <td><a className="cham" href={hoSo.href(c.id)} aria-label={hoSo.nhanDayDu(c.name)}>{hoSo.nhan}</a></td>}
             </tr>
           ))}
         </tbody>

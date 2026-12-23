@@ -231,7 +231,10 @@ export default async function Page({ params, searchParams }: {
         <section className="section" aria-labelledby="dd">
           <h2 id="dd">{t("diemDanh.tieuDe")}</h2>
           <p className="muted">{t("diemDanh.lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>{t("diemDanh.moTrang")}</a></p>
+          <p className="row-actions">
+            <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>{t("diemDanh.moTrang")}</a>
+            <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>{t("tinhHinh.moTrang")}</a>
+          </p>
         </section>
       )}
       {daCongBo && <TongHopPhanHoi locale={locale} termId={term} />}

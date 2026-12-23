@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 2026-12-23 — QL1 và QL2 (web): rà lại thiết kế
+
+- Truong: «audit lại design của QL1 + QL2», «deslop».
+- Tình hình CLB: tách «Cần xem» và «Các câu lạc bộ khác». Mỗi lý do là một câu có số thật (đã bao nhiêu ngày, giảm từ mấy xuống mấy, mấy học sinh) thay cho nhãn vàng; vàng chỉ dành cho bốc thăm. Hàng ngăn bằng đường kẻ thay cho hộp, bỏ dòng «Cần đủ 6 buổi» và số lượt lặp lại; cách tính thu vào mục mở ra.
+- Hồ sơ CLB: ghi chú bàn giao lên đầu, từng ô có nhãn riêng; biểu mẫu chỉ mở sẵn khi chưa có ghi chú; câu về khảo sát chỉ hiện một lần; nối / tách hồ sơ thu vào mục mở ra. Thêm liên kết sang điểm danh.
+- Điểm danh của giáo viên: hồ sơ thành một cột riêng. Trang phân bổ: nút tình hình CLB nằm chung mục Điểm danh. Vùng bấm cao ít nhất 44 px.
+- `tinh_hinh_clb` trả thêm `so_ngay` (migration `20261223100000` chưa chạy trên Neon chính nên sửa tại chỗ). Ngưỡng và quyền giữ nguyên.
+- `web/src/components/ho_so/{HangClb,HoSoClbView}.tsx`, `web/src/components/diem_danh/DsClbDiemDanh.tsx`, `web/src/app/ui.css`, `web/src/lib/phan_bo/tinh_hinh.ts`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/ql1_tinh_hinh.test.ts`, `tests/test_ql1_tinh_hinh_clb.py`.
+
+## 2026-12-23 — QL2 (web): «Hồ sơ CLB» qua các học kỳ
+
+- Mỗi CLB có một hồ sơ (`club_goc`). Sao chép học kỳ giữ liên kết; dữ liệu cũ chỉ được nối khi tên CLB xuất hiện đúng một lần ở cả kỳ nguồn và bản sao. Admin trường nối / tách được (có nhật ký).
+- Trang hồ sơ: số liệu từng học kỳ (chỉ từ khi công bố), khảo sát tuần 3 theo ngưỡng 5 câu của BS1, ghi chú bàn giao (việc làm tốt, khó khăn, gợi ý; tối đa 1000 ký tự mỗi ô). Không có tên hay mã học sinh; học sinh và phụ huynh không xem được.
+- Ghi chú giữ tới khi admin trường hoặc người viết xoá; nhật ký không chép nội dung; không vào xuất nghiên cứu (LT3). Xoá dữ liệu một học sinh (LT2) không tự sửa chữ trong ghi chú, nên form dặn đừng ghi tên. Không gì ở đây đi vào phân bổ.
+- `web/neon/migrations/20261223110000_ql2_ho_so_clb.sql`, `web/src/lib/phan_bo/ho_so.ts`, `web/src/components/ho_so/`, `web/src/app/[locale]/{a/[org]/hoc-ky/[term],t/[org]}/ho-so-clb/`, liên kết ở trang tình hình CLB và danh sách điểm danh của giáo viên.
+- Tests: `tests/test_ql2_ho_so_clb.py`, `web/tests/ql2_ho_so.test.ts`, `tests/test_bm2_quet_definer.py` (thêm dữ liệu gieo cho hai bảng mới).
+
+## 2026-12-23 — QL1 (web): «Tình hình CLB»
+
+- Trang chỉ đọc cho admin trường (từ khi công bố kết quả): mỗi CLB có tỉ lệ có mặt, xu hướng 3 buổi gần nhất so với 3 buổi trước, buổi điểm danh cuối và cờ «cần xem» (lâu chưa điểm danh từ 14 ngày, tỉ lệ giảm từ 15 điểm, từ 3 học sinh và 20 % sĩ số hay vắng). CLB cần xem nằm trên, không xếp hạng.
+- Thiếu điểm danh hiện là «Chưa điểm danh», không coi là CLB ngừng hoạt động. Không số nào ở đây đi vào phân bổ.
+- `web/neon/migrations/20261223100000_ql1_tinh_hinh_clb.sql`, `web/src/lib/phan_bo/tinh_hinh.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/tinh-hinh-clb/page.tsx`, liên kết ở trang phân bổ, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`.
+- Tests: `tests/test_ql1_tinh_hinh_clb.py`, `web/tests/ql1_tinh_hinh.test.ts`.
+
 ## 2026-12-23 — PX23 (web): đổi Sáng / Đêm và VN / EN mượt
 
 - Truong: «transition of VN / EN and dark and light mode is not smooth yet».

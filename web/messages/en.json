@@ -791,7 +791,12 @@
       "daHuyXoaMaTrung": "Deletion request cancelled. The old code now belongs to another student, so please set a new one for this student.",
       "daMoKhoa": "Emergency access opened for this school for 1 hour. The school's admins can see it.",
       "daDongMoKhoa": "Access closed.",
-      "daTangCho": "{clb} now has {so} seats."
+      "daTangCho": "{clb} now has {so} seats.",
+      "daThemBanGiao": "Note saved.",
+      "daSuaBanGiao": "Changes saved.",
+      "daXoaBanGiao": "Note deleted.",
+      "daNoiHoSo": "Records linked.",
+      "daTachHoSo": "Record separated."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1024,7 +1029,8 @@
       "ct1_buoc_khong_hop_le": "Choose two different clubs and enter at least 1 seat.",
       "ct1_clb_la": "Seats cannot be moved for this club. Choose a club with a seat limit.",
       "ct1_khac_buoi": "Seats can only move between clubs in the same session.",
-      "ct1_cap_qua_thap": "The club giving seats must keep at least {toi_thieu}. Move fewer seats."
+      "ct1_cap_qua_thap": "The club giving seats must keep at least {toi_thieu}. Move fewer seats.",
+      "ho_so_trung_hoc_ky": "This term already has another club on that record."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1360,6 +1366,76 @@
         "c": "Seats are only added where students missed out, and only removed where few choose the club or seats are empty.",
         "d": "Each club changes by at most one fifth and keeps at least 8 seats. Total seats per session stay the same."
       }
+    },
+    "tinhHinh": {
+      "tieuDe": "Club status",
+      "lede": "Attendance rate of each club this term.",
+      "veXep": "Back to club allocation",
+      "moTrang": "Open club status",
+      "chuaCongBo": "This page opens after results are published.",
+      "khongCoClb": "This term has no clubs yet.",
+      "canXem": "Needs a look ({n})",
+      "khongCanXem": "No club needs a look.",
+      "conLai": "Other clubs ({n})",
+      "coMat": "present",
+      "chuaDiemDanh": "Not recorded",
+      "xemDiemDanh": "View attendance",
+      "hocSinh": "{n, plural, one {# student} other {# students}}",
+      "soBuoi": "{n, plural, one {# session} other {# sessions}} recorded",
+      "buoiCuoi": "Last on {ngay}",
+      "lyDo": {
+        "lau_chua_diem_danh": "No attendance recorded for {ngay} days.",
+        "giam": "Attendance fell from {truoc} to {cuoi} over the last 3 sessions.",
+        "nhieu_hoc_sinh_vang": "{vang} of {em} students missed at least 2 of the last 3 sessions without leave."
+      },
+      "cachTinh": "When does a club need a look?",
+      "cach": {
+        "lau": "Nobody has recorded attendance for 14 days or more. A club with no session yet is counted from the publication date or the start of the club calendar.",
+        "giam": "The attendance rate of the last 3 sessions is at least 15 points below the 3 before.",
+        "vang": "At least 3 students and one fifth of the club missed 2 or more of the last 3 sessions without leave.",
+        "luuY": "Missing attendance does not mean the club has stopped meeting."
+      }
+    },
+    "hoSo": {
+      "tieuDe": "Club record",
+      "lede": "Handover notes and figures for this club across terms.",
+      "moHoSo": "View",
+      "hoSoCua": "View the record of {ten}",
+      "veTinhHinh": "Back to club status",
+      "veDiemDanh": "Back to attendance",
+      "xemDiemDanh": "View attendance",
+      "lichSu": "Terms",
+      "tenKhiDo": "Name at the time: {ten}",
+      "chuaXep": "Not published",
+      "chuaDiemDanh": "Not recorded",
+      "coMat": "present",
+      "sucChua": "{n, plural, one {# seat} other {# seats}}",
+      "hocSinh": "{n, plural, one {# student} other {# students}}",
+      "soBuoi": "{n, plural, one {# session} other {# sessions}} recorded",
+      "khaoSat": "Week 3 survey: {diem, number} out of 5 for satisfaction. {lai} of {n} who answered would choose it again.",
+      "khaoSatAn": "Survey results appear only when there are enough answers and nobody can be identified.",
+      "ghiChu": "Handover notes",
+      "chuaCoGhiChu": "No notes yet.",
+      "viecTot": "What worked well",
+      "khoKhan": "Difficulties",
+      "goiY": "Advice for the next person",
+      "themTieuDe": "Write a note",
+      "nhac": "Do not write students' names or private matters. Notes are kept until the author or a school admin deletes them.",
+      "them": "Save note",
+      "sua": "Edit",
+      "luuSua": "Save changes",
+      "xoa": "Delete",
+      "xacNhanXoa": "Delete note",
+      "cauHoiXoa": "Delete this note?",
+      "huy": "Cancel",
+      "noiTieuDe": "Link or separate records",
+      "noiMoTa": "Link only when you are sure it is the same club. Notes about this club move with it.",
+      "chonHoSo": "Record from another term",
+      "noi": "Link to this record",
+      "khongCoUngVien": "No records left to link.",
+      "tach": "Separate from this record",
+      "xacNhanTach": "Separate",
+      "cauHoiTach": "Give this term's club a record of its own?"
     }
   },
   "auth": {
@@ -2364,7 +2440,8 @@
       "canXem": "Often absent",
       "ten": "Student",
       "lop": "Class",
-      "vangGanDay": "Absent in last {so} sessions"
+      "vangGanDay": "Absent in last {so} sessions",
+      "hoSo": "Record"
     },
     "lich": {
       "tieuDe": "Club calendar",

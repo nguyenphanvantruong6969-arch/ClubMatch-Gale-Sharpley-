@@ -791,7 +791,12 @@
       "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã cũ đã cấp cho học sinh khác, nên hãy đặt mã mới cho học sinh này.",
       "daMoKhoa": "Đã mở khoá khẩn cho trường này trong 1 giờ. Quản trị trường thấy lần mở này.",
       "daDongMoKhoa": "Đã đóng khoá.",
-      "daTangCho": "Đã tăng số chỗ của {clb} lên {so}."
+      "daTangCho": "Đã tăng số chỗ của {clb} lên {so}.",
+      "daThemBanGiao": "Đã lưu ghi chú.",
+      "daSuaBanGiao": "Đã lưu thay đổi.",
+      "daXoaBanGiao": "Đã xoá ghi chú.",
+      "daNoiHoSo": "Đã nối hồ sơ.",
+      "daTachHoSo": "Đã tách hồ sơ."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1024,7 +1029,8 @@
       "ct1_buoc_khong_hop_le": "Hãy chọn hai câu lạc bộ khác nhau và nhập số chỗ từ 1 trở lên.",
       "ct1_clb_la": "Không chuyển chỗ được với câu lạc bộ này. Hãy chọn câu lạc bộ có giới hạn chỗ.",
       "ct1_khac_buoi": "Hai câu lạc bộ phải cùng buổi thì mới chuyển chỗ được.",
-      "ct1_cap_qua_thap": "Câu lạc bộ cho chỗ phải còn ít nhất {toi_thieu} chỗ. Hãy chuyển ít hơn."
+      "ct1_cap_qua_thap": "Câu lạc bộ cho chỗ phải còn ít nhất {toi_thieu} chỗ. Hãy chuyển ít hơn.",
+      "ho_so_trung_hoc_ky": "Học kỳ này đã có một câu lạc bộ khác trong hồ sơ đó."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1360,6 +1366,76 @@
         "c": "Chỉ thêm chỗ ở nơi có học sinh muốn vào mà chưa được, chỉ bớt ở nơi ít người chọn hoặc còn trống.",
         "d": "Mỗi câu lạc bộ đổi tối đa một phần năm số chỗ, không dưới 8 chỗ. Tổng số chỗ mỗi buổi giữ nguyên."
       }
+    },
+    "tinhHinh": {
+      "tieuDe": "Tình hình CLB",
+      "lede": "Tỉ lệ có mặt của từng câu lạc bộ trong học kỳ này.",
+      "veXep": "Về trang xếp câu lạc bộ",
+      "moTrang": "Mở tình hình CLB",
+      "chuaCongBo": "Trang này mở sau khi công bố kết quả.",
+      "khongCoClb": "Học kỳ chưa có câu lạc bộ nào.",
+      "canXem": "Cần xem ({n})",
+      "khongCanXem": "Không có câu lạc bộ nào cần xem.",
+      "conLai": "Các câu lạc bộ khác ({n})",
+      "coMat": "có mặt",
+      "chuaDiemDanh": "Chưa điểm danh",
+      "xemDiemDanh": "Xem điểm danh",
+      "hocSinh": "{n} học sinh",
+      "soBuoi": "{n} buổi đã ghi",
+      "buoiCuoi": "Gần nhất {ngay}",
+      "lyDo": {
+        "lau_chua_diem_danh": "Đã {ngay} ngày chưa ai ghi điểm danh.",
+        "giam": "Có mặt giảm từ {truoc} xuống {cuoi} trong 3 buổi gần nhất.",
+        "nhieu_hoc_sinh_vang": "{vang} trên {em} học sinh vắng không phép ít nhất 2 trong 3 buổi gần nhất."
+      },
+      "cachTinh": "Khi nào một câu lạc bộ cần xem?",
+      "cach": {
+        "lau": "Từ 14 ngày trở lên chưa ai ghi điểm danh. Câu lạc bộ chưa có buổi nào thì đếm từ ngày công bố kết quả hoặc ngày bắt đầu lịch sinh hoạt.",
+        "giam": "Tỉ lệ có mặt của 3 buổi gần nhất thấp hơn 3 buổi trước đó từ 15 điểm phần trăm.",
+        "vang": "Ít nhất 3 học sinh và một phần năm câu lạc bộ vắng không phép từ 2 trong 3 buổi gần nhất.",
+        "luuY": "Chưa ghi điểm danh không có nghĩa là câu lạc bộ ngừng sinh hoạt."
+      }
+    },
+    "hoSo": {
+      "tieuDe": "Hồ sơ CLB",
+      "lede": "Ghi chú bàn giao và số liệu của câu lạc bộ qua các học kỳ.",
+      "moHoSo": "Xem",
+      "hoSoCua": "Xem hồ sơ {ten}",
+      "veTinhHinh": "Về tình hình CLB",
+      "veDiemDanh": "Về điểm danh",
+      "xemDiemDanh": "Xem điểm danh",
+      "lichSu": "Các học kỳ",
+      "tenKhiDo": "Tên khi đó: {ten}",
+      "chuaXep": "Chưa công bố",
+      "chuaDiemDanh": "Chưa điểm danh",
+      "coMat": "có mặt",
+      "sucChua": "{n} chỗ",
+      "hocSinh": "{n} học sinh",
+      "soBuoi": "{n} buổi đã ghi",
+      "khaoSat": "Khảo sát tuần 3 đạt {diem, number} trên 5 điểm hài lòng. {lai} trên {n} người trả lời muốn chọn lại.",
+      "khaoSatAn": "Kết quả khảo sát chỉ hiện khi đủ câu trả lời và không làm lộ ai đã trả lời.",
+      "ghiChu": "Ghi chú bàn giao",
+      "chuaCoGhiChu": "Chưa có ghi chú nào.",
+      "viecTot": "Việc làm tốt",
+      "khoKhan": "Khó khăn",
+      "goiY": "Gợi ý cho người sau",
+      "themTieuDe": "Viết ghi chú",
+      "nhac": "Đừng ghi tên học sinh hay chuyện riêng tư. Ghi chú được giữ tới khi người viết hoặc quản trị trường xoá.",
+      "them": "Lưu ghi chú",
+      "sua": "Sửa",
+      "luuSua": "Lưu thay đổi",
+      "xoa": "Xoá",
+      "xacNhanXoa": "Xoá ghi chú",
+      "cauHoiXoa": "Xoá ghi chú này?",
+      "huy": "Thôi",
+      "noiTieuDe": "Nối hoặc tách hồ sơ",
+      "noiMoTa": "Chỉ nối khi chắc chắn đây là cùng một câu lạc bộ. Ghi chú về câu lạc bộ này đi theo nó.",
+      "chonHoSo": "Hồ sơ của học kỳ khác",
+      "noi": "Nối vào hồ sơ này",
+      "khongCoUngVien": "Không còn hồ sơ nào để nối.",
+      "tach": "Tách khỏi hồ sơ này",
+      "xacNhanTach": "Tách",
+      "cauHoiTach": "Tách câu lạc bộ của học kỳ này thành hồ sơ riêng?"
     }
   },
   "auth": {
@@ -2364,7 +2440,8 @@
       "canXem": "Học sinh vắng nhiều",
       "ten": "Học sinh",
       "lop": "Lớp",
-      "vangGanDay": "Vắng trong {so} buổi gần nhất"
+      "vangGanDay": "Vắng trong {so} buổi gần nhất",
+      "hoSo": "Hồ sơ"
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt",
