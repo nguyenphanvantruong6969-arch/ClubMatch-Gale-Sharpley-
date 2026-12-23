@@ -1,5 +1,39 @@
 # CHANGELOG
 
+## 2026-12-23 — QL3 đến QL6 (web): sửa giao diện
+
+- Truong: «Sửa giao diện QL3-QL6».
+- Điểm danh: bảng hiện đủ học sinh trên điện thoại, cả ô là vùng bấm, ô chọn dùng màu mực thay cho xanh của trình duyệt, nút lưu cách bảng. Ô ngày và nút cùng một hàng.
+- Ban cán sự, xác nhận hồ sơ và danh sách sự kiện: mỗi người hoặc sự kiện một hàng, việc cần làm hoặc trạng thái nằm ở cuối hàng (điện thoại: trạng thái sự kiện xuống dòng dưới). «Xác nhận tất cả» ẩn khi không còn hồ sơ chờ.
+- Đề xuất sự kiện: biểu mẫu gấp lại khi đã có sự kiện, ba ô ngắn đứng cạnh nhau. Không còn hai đường kẻ liền nhau giữa các mục.
+- `web/src/app/{globals,ui}.css`, `web/src/components/cong_cu_clb/`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, `web/src/app/[locale]/s/[org]/ban-can-su/page.tsx`, `web/messages/{vi,en}.json`. Không đổi SQL hay quyền.
+- Tests: `web/tests/px24_luat_thiet_ke.test.ts`.
+
+## 2026-12-23 — QL3, QL4, QL5, QL6 (web): công cụ hằng tuần của CLB
+
+- Truong: «làm các task này» (QL3, QL4, QL5, QL6). Đây là phê duyệt cho bốn mục trước đó ghi «chưa duyệt».
+- QL3: kế hoạch và nhật ký buổi (nội dung, địa điểm, thời lượng) ngay trên trang điểm danh. Ngày sắp tới chỉ ghi kế hoạch.
+- QL4: ban cán sự (một trưởng, tối đa hai phó) điểm danh hộ hôm nay và 7 ngày trước, không ghi đè bản giáo viên; soạn nháp thông báo (tối đa 5 nháp chờ) để giáo viên sửa rồi gửi. Giáo viên xoá được buổi chỉ do ban cán sự ghi.
+- QL5: hồ sơ tham gia (số buổi, số giờ, vai trò), giáo viên xác nhận và huỷ xác nhận được, học sinh in được. Số giờ lấy từ thời lượng ở QL3. Hồ sơ là bản chụp tại lúc xác nhận.
+- QL6: sự kiện CLB đi qua đề xuất, duyệt (quản trị trường), đăng ký, điểm danh, tổng kết.
+- Không mục nào đi vào phân bổ. Phụ huynh không xem được. Không đụng kiosk.
+- Sửa kèm: ô chọn có tên dài không còn đẩy trang điểm danh rộng hơn màn hình 360 px.
+- `web/neon/migrations/20261224{10,11,12,13}0000_ql*.sql`, `web/src/lib/phan_bo/cong_cu_clb.ts`, `web/src/app/[locale]/cong-cu-clb/actions.ts`, `web/src/components/cong_cu_clb/`, trang `{s,t,a}/…/{ban-can-su,su-kien,ho-so}`, `web/messages/{vi,en}.json`, `web/src/app/globals.css`, `.github/workflows/web.yml`.
+- Tests: `tests/test_ql3_6_cong_cu_clb.py`, `web/tests/ql3_6_cong_cu_clb.test.ts`.
+
+## 2026-12-23 — PX24 (web): luật thiết kế
+
+- Truong: «Hạn chế các vuông bo tròn», «chỉ làm nổi bật ở những chỗ nổi bật», «thêm design law để sau khi thiết kế không bao giờ quên», «cookies nếu mà chọn xong thì phải ẩn».
+- `DESIGN.md` mục 8: sáu quy tắc của Truong, bảng định luật UX (Hick, Von Restorff, Proximity, Fitts, Miller, Tesler, Peak-End) và danh sách kiểm trước khi xong. `CLAUDE.md` nhắc đọc mục này trước mọi việc giao diện. Test `px24_luat_thiet_ke` giữ phần máy kiểm được.
+- Góc 2 px và 4 px thay cho 6 px và 10 px, bỏ nhãn dạng viên thuốc. Danh sách ở các cổng là hàng kẻ mảnh thay cho hộp.
+- Màu: vàng chỉ còn ở bốc thăm và danh sách chờ; nút tài khoản ở đầu trang không tô màu khi đã đăng nhập; bỏ vạch màu bên cạnh ở thông báo.
+- Hàng CLB có cột rộng cố định, mép trái thẳng nhau; khoảng cách giữa các mục ở cổng gọn hơn.
+- Cookie: chọn xong là ẩn hẳn (trước đây thanh «Đã lưu» nằm lại mãi khi mở từ chân trang); «Chọn từng loại» thành liên kết, Từ chối và Chấp nhận vẫn ngang hàng.
+- Đăng ký của học sinh: chọn hay bỏ chọn không làm thẻ xê dịch, thanh nút thẳng mép trang, «Chi tiết» thành liên kết, nhãn «Tuyển chọn» hết màu vàng. Kết quả: câu hỏi khảo sát không còn bị đường kẻ gạch ngang.
+- Lời báo lỗi nói cách làm tiếp thay cho «không hợp lệ».
+- `web/src/app/{tokens,globals,ui}.css`, `web/src/components/{BangDongYCookie,TaiKhoanNav}.tsx`, `web/src/components/ho_so/`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/px24_luat_thiet_ke.test.ts`, `web/tests/ck1_hop_dong_y.test.ts`.
+
 ## 2026-12-23 — QL1 và QL2 (web): rà lại thiết kế
 
 - Truong: «audit lại design của QL1 + QL2», «deslop».

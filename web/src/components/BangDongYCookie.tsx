@@ -59,14 +59,8 @@ export default function BangDongYCookie() {
     moTuNut.current = false;
   }, []);
 
-  if (che === "an" && !daLuu) return null;
-  if (che === "an") {
-    return (
-      <p className="cookie-bar cookie-ok" role="status">
-        {t("daLuu")}
-      </p>
-    );
-  }
+  // PX24: chọn xong là ẩn hẳn. Lời «đã lưu» chỉ dành cho trình đọc màn hình (mở từ chân trang), không chiếm chỗ trên trang.
+  if (che === "an") return daLuu ? <p className="visually-hidden" role="status">{t("daLuu")}</p> : null;
   return (
     <section className={che === "tomTat" ? "cookie-bar cookie-gon" : "cookie-bar"} aria-labelledby="ck-tieu-de">
       <div className="wrap cookie-in">
@@ -117,7 +111,7 @@ export default function BangDongYCookie() {
             {t("chapNhan")}
           </button>
           {che === "tomTat" ? (
-            <button type="button" className="btn btn-secondary" onClick={() => datChe("tuyChon")}>
+            <button type="button" className="link-btn" onClick={() => datChe("tuyChon")}>
               {t("tuyChon")}
             </button>
           ) : (

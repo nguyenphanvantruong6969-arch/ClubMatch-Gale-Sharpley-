@@ -77,10 +77,14 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
         <ul className="hang-ds">
           {d.ky.map((k) => (
             <HangClb key={k.club_id} ten={k.term_name} tiLe={phanTram(k.ti_le)} nhanTiLe={tt("coMat")} trong={tt(k.so_em === null ? "chuaXep" : "chuaDiemDanh")}
-              phu={[k.name !== d.clb.name && tt("tenKhiDo", { ten: k.name }), k.buoi, k.type !== "LIMITED" && t(`loai.${k.type}`),
-                k.capacity !== null && tt("sucChua", { n: k.capacity }), k.so_em !== null && tt("hocSinh", { n: k.so_em }),
-                k.so_buoi !== null && k.so_buoi > 0 && tt("soBuoi", { n: k.so_buoi })]}>
-              {k.khao_sat && <p className="small">{tt("khaoSat", { n: k.khao_sat.tra_loi, diem: k.khao_sat.diem_tb, lai: k.khao_sat.chon_lai[0] })}</p>}
+              phu={[k.buoi, k.capacity !== null ? tt("sucChua", { n: k.capacity }) : t(`loai.${k.type}`),
+                k.so_em !== null ? tt("hocSinh", { n: k.so_em }) : null, k.so_buoi ? tt("soBuoi", { n: k.so_buoi }) : null]}>
+              {(k.name !== d.clb.name || k.khao_sat) && (
+                <>
+                  {k.name !== d.clb.name && <p className="small">{tt("tenKhiDo", { ten: k.name })}</p>}
+                  {k.khao_sat && <p className="small">{tt("khaoSat", { n: k.khao_sat.tra_loi, diem: k.khao_sat.diem_tb, lai: k.khao_sat.chon_lai[0] })}</p>}
+                </>
+              )}
             </HangClb>
           ))}
         </ul>

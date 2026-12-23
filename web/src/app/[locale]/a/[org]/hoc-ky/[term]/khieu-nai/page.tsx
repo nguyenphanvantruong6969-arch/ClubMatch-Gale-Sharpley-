@@ -11,7 +11,7 @@ import { xuLyKhieuNaiAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const CHIP: Record<string, string> = { cho: "chip chip-selective", dang_xem: "chip", chap_nhan: "chip chip-ok", tu_choi: "chip" };
+const CHIP: Record<string, string> = { cho: "chip chip-can", dang_xem: "chip", chap_nhan: "chip chip-ok", tu_choi: "chip" };
 
 /** C4: mọi khiếu nại về dữ liệu của học kỳ ở một chỗ; đơn chưa xong lên trước. Trả lời để báo cho học sinh. */
 export default async function Page({ params, searchParams }: {

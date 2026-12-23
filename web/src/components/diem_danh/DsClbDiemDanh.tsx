@@ -27,7 +27,7 @@ export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
               <th scope="row"><a className="cham" href={href(c.id)}>{c.name}</a></th>
               <td>{c.so_em}</td>
               <td>{c.so_buoi}</td>
-              <td>{c.can_xem > 0 ? <span className="chip chip-selective">{c.can_xem}</span> : 0}</td>
+              <td>{c.can_xem > 0 ? <span className="chip chip-can">{c.can_xem}</span> : 0}</td>
               {hoSo && <td><a className="cham" href={hoSo.href(c.id)} aria-label={hoSo.nhanDayDu(c.name)}>{hoSo.nhan}</a></td>}
             </tr>
           ))}

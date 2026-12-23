@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { guiKhieuNaiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
 import { LOAI_KHIEU_NAI, ND_MAX, ND_MIN, TOI_DA, type CuaSo, type KhieuNai as Don } from "@/lib/phan_bo/khieu_nai";
 
-const CHIP: Record<string, string> = { cho: "chip chip-selective", dang_xem: "chip", chap_nhan: "chip chip-ok", tu_choi: "chip" };
+const CHIP: Record<string, string> = { cho: "chip chip-can", dang_xem: "chip", chap_nhan: "chip chip-ok", tu_choi: "chip" };
 
 /**
  * C4: học sinh báo một lỗi dữ liệu (điểm, huy chương, phiếu) trong 3 ngày sau khi mở khiếu nại. Một chỗ duy nhất thay cho

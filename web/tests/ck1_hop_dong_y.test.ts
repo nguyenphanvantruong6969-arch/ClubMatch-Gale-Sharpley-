@@ -51,7 +51,7 @@ describe("CK1: hộp đồng ý, các tình huống người dùng", () => {
     await bam(nut("Từ chối tất cả"));
     expect(docDongY(document.cookie, Date.now())?.phanTich).toBe(false);
     expect(sk).toHaveBeenCalledTimes(1);
-    expect(goc.querySelector(".cookie-bar:not(.cookie-ok)")).toBeNull();
+    expect(goc.querySelector(".cookie-bar")).toBeNull();
     window.removeEventListener(SU_KIEN_DONG_Y_DOI, sk);
   });
 
@@ -100,7 +100,9 @@ describe("CK1: hộp đồng ý, các tình huống người dùng", () => {
     expect(o.checked).toBe(true);
     await bam(nut("Từ chối tất cả"));
     expect(docDongY(document.cookie, Date.now())?.phanTich).toBe(false);
-    expect(goc.textContent).toContain("Đã lưu lựa chọn");
+    // PX24: không còn thanh nào trên trang; lời xác nhận chỉ cho trình đọc màn hình
+    expect(goc.querySelector(".cookie-bar")).toBeNull();
+    expect(goc.querySelector("[role=status].visually-hidden")?.textContent).toContain("Đã lưu lựa chọn");
   });
 
   it("trình duyệt gửi GPC: ô đo lường bị khoá và tắt; «Chấp nhận tất cả» vẫn không bật đo lường", async () => {

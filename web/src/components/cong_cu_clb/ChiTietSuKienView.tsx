@@ -1,0 +1,91 @@
+import { getTranslations } from "next-intl/server";
+import { duyetSuKienAction, huySuKienAction, tongKetSuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
+import { ngayHien, SU_KIEN_MAX, type ChiTietSuKien } from "@/lib/phan_bo/cong_cu_clb";
+
+/** QL6: một sự kiện: admin duyệt, ai đã đăng ký, điểm danh và tổng kết khi tới ngày, huỷ khi cần. */
+export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale: string; org: string; ve: "a" | "t"; d: ChiTietSuKien }) {
+  const t = await getTranslations({ locale, namespace: "hocKy.suKien" });
+  const s = d.su_kien;
+  const toiNgay = s.ngay <= d.hom_nay;
+  const tongKet = (s.trang_thai === "da_duyet" && toiNgay) || s.trang_thai === "tong_ket";
+  const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
+  const chung = <>{an("locale", locale)}{an("org", org)}{an("term", d.term_id)}{an("id", s.id)}{an("ve", ve)}{an("trang", "chiTiet")}</>;
+  return (
+    <>
+      <div className="page-head">
+        <p className="eyebrow">{s.club_name}</p>
+        <h1>{s.ten}</h1>
+        <p className="lede">{[ngayHien(s.ngay, locale), s.dia_diem].filter(Boolean).join(", ")}</p>
+        <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.ly_do ? `: ${s.ly_do}` : ""}</p>
+      </div>
+      {s.mo_ta && <p className="giu-dong">{s.mo_ta}</p>}
+      <p className="muted">
+        {s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}
+        {s.chi_thanh_vien ? `. ${t("chiThanhVien")}` : ""}
+      </p>
+      {s.trang_thai === "de_xuat" && d.la_admin && (
+        <section className="section" aria-labelledby="duyet">
+          <h2 id="duyet">{t("duyetTieuDe")}</h2>
+          {/* Hai form riêng: bấm Enter trong ô lý do chỉ gửi được «từ chối», không bao giờ duyệt. */}
+          <form action={duyetSuKienAction} className="row-actions">
+            {chung}<input type="hidden" name="dong_y" value="1" />
+            <button className="btn btn-primary" type="submit">{t("duyet")}</button>
+          </form>
+          <form action={duyetSuKienAction} className="form-grid">
+            {chung}<input type="hidden" name="dong_y" value="0" />
+            <div className="field">
+              <label htmlFor="lydo">{t("lyDoTuChoi")}</label>
+              <input id="lydo" name="ly_do" type="text" required maxLength={SU_KIEN_MAX.lyDo} />
+            </div>
+            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("tuChoi")}</button></div>
+          </form>
+        </section>
+      )}
+      {tongKet ? (
+        <section className="section" aria-labelledby="tk">
+          <h2 id="tk">{t("tongKetTieuDe")}</h2>
+          <form action={tongKetSuKienAction} className="form-grid">
+            {chung}
+            {d.dang_ky.length === 0 ? <p className="muted">{t("chuaAiDangKy")}</p> : (
+              <fieldset className="field">
+                <legend>{t("aiCoMat")}</legend>
+                {d.dang_ky.map((x) => (
+                  <label key={x.membership_id} className="cham">
+                    <input type="checkbox" name="co_mat" value={x.membership_id} defaultChecked={x.co_mat} />
+                    <span>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></span>
+                  </label>
+                ))}
+              </fieldset>
+            )}
+            <div className="field">
+              <label htmlFor="tong_ket">{t("tongKetNhan")}</label>
+              <textarea id="tong_ket" name="tong_ket" rows={4} maxLength={SU_KIEN_MAX.tongKet} defaultValue={s.tong_ket} />
+            </div>
+            <div className="row-actions"><button className="btn btn-primary" type="submit">{t("luuTongKet")}</button></div>
+          </form>
+        </section>
+      ) : d.dang_ky.length > 0 && (
+        <section className="section" aria-labelledby="dk">
+          <h2 id="dk">{t("daDangKyTieuDe")}</h2>
+          <ul className="notice-list">
+            {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></p></li>)}
+          </ul>
+        </section>
+      )}
+      {(s.trang_thai === "de_xuat" || s.trang_thai === "da_duyet") && (
+        <details className="gy-mo">
+          <summary>{t("huyTieuDe")}</summary>
+          <form action={huySuKienAction} className="form-grid">
+            {chung}
+            <div className="field">
+              <label htmlFor="ly-huy">{t("lyDoHuy")}</label>
+              <input id="ly-huy" name="ly_do" type="text" required maxLength={SU_KIEN_MAX.lyDo} />
+              <span className="hint">{t("huyGoiY")}</span>
+            </div>
+            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("huyNut")}</button></div>
+          </form>
+        </details>
+      )}
+    </>
+  );
+}

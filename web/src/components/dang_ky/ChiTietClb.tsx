@@ -24,7 +24,7 @@ export default function ChiTietClb({ clb }: { clb: ClbDangKy }) {
 
   return (
     <>
-      <button ref={nut} type="button" className="btn btn-line btn-sm tile-more" aria-haspopup="dialog" aria-label={t("moNhan", { ten: ct.ten })} onClick={mo}>
+      <button ref={nut} type="button" className="link-btn tile-more" aria-haspopup="dialog" aria-label={t("moNhan", { ten: ct.ten })} onClick={mo}>
         {t("mo")}
       </button>
       <dialog

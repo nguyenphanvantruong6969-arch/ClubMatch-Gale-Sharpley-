@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import DanhSachCho from "@/components/ket_qua/DanhSachCho";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return privateMetadata(locale, "/s/[org]");
 }
 
-const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-selective", chuaVao: "chip", khongMo: "chip" };
+const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-draw", chuaVao: "chip", khongMo: "chip" };
 
 /**
  * C2/UX2: kết quả câu lạc bộ của chính học sinh, mỗi buổi MỘT thẻ lớn: "Bạn vào CLB X", nguyện vọng mấy, lý do bằng lời, rồi một
@@ -107,6 +108,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
+      <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
       {coVong2 && (
         <div>

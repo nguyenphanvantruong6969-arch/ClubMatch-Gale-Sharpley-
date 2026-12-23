@@ -13,7 +13,7 @@ export default async function ThongBaoClbCuaEm({ locale, ds }: { locale: string;
         {ds.map((x) => (
           <li key={x.id} className={x.da_xem ? "notice-item" : "notice-item is-unread"}>
             <p className="notice-text">
-              <strong>{x.tieu_de}</strong>{!x.da_xem && <> <span className="chip chip-selective">{t("moi")}</span></>}
+              <strong>{x.tieu_de}</strong>{!x.da_xem && <> <span className="chip chip-can">{t("moi")}</span></>}
             </p>
             <p className="giu-dong">{x.noi_dung}</p>
             <p className="notice-meta muted">{x.club_name} · <time dateTime={x.created_at}>{fmt.format(new Date(x.created_at))}</time></p>

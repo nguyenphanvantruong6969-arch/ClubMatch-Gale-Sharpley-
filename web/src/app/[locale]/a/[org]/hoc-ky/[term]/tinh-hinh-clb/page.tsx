@@ -50,8 +50,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const conLai = clb.filter((c) => c.co.length === 0);
   const hang = (c: ClbTinhHinh) => (
     <HangClb key={c.id} ten={c.name} href={`${goc}/ho-so-clb/${c.id}`} tiLe={phanTram(c.ti_le)} nhanTiLe={t("tinhHinh.coMat")} trong={t("tinhHinh.chuaDiemDanh")}
-      phu={[c.buoi, t("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 && t("tinhHinh.soBuoi", { n: c.so_buoi }),
-        c.buoi_cuoi && t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi, locale) })]}>
+      phu={[c.buoi, t("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 ? t("tinhHinh.soBuoi", { n: c.so_buoi }) : null,
+        c.buoi_cuoi ? t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi, locale) }) : null]}>
       {c.co.length > 0 && (
         <>
           <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>

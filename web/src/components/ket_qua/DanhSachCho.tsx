@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { traChoAction, traLoiLoiMoiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
 import { conHieuLuc, moChoGiaiDoan, trangThaiHien, type DoiCho, type LoiMoi } from "@/lib/phan_bo/danh_sach_cho";
 
-const CHIP: Record<string, string> = { cho: "chip chip-selective", nhan: "chip chip-ok", tu_choi: "chip", het_han: "chip", huy: "chip" };
+const CHIP: Record<string, string> = { cho: "chip chip-draw", nhan: "chip chip-ok", tu_choi: "chip", het_han: "chip", huy: "chip" };
 
 /**
  * C6: lời mời từ danh sách chờ (nhận / từ chối trong 48 giờ), trả chỗ của mình ở một buổi, và lịch sử đổi chỗ.
@@ -34,7 +34,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
               <li key={o.id} className="notice-item">
                 <p className="notice-text">
                   <strong>{t("cho.coCho", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}</strong>{" "}
-                  {o.rank ? <span className="chip chip-selective">{t("nguyenVong", { nv: o.rank })}</span> : null}
+                  {o.rank ? <span className="chip">{t("nguyenVong", { nv: o.rank })}</span> : null}
                 </p>
                 <p>{t("cho.han", { het: fmt.format(new Date(o.het_luc)) })}</p>
                 <p className="muted">{cu ? t("cho.roiChoCu", { clb: tenClb(cu) }) : t("cho.chuaCoChoCu")}</p>

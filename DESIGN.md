@@ -55,8 +55,8 @@ typography:
     lineHeight: 1.2
     fontFeature: "'tnum' 1, 'lnum' 1"
 rounded:
-  sm: "6px"
-  md: "10px"
+  sm: "2px"
+  md: "4px"
   pill: "999px"
 spacing:
   2xs: "0.25rem"
@@ -186,8 +186,8 @@ PX9: the earlier cream ground with a clay accent read as machine-made. No `#000`
   priority is ink; a reason that came from the lottery shows the gold stub.
 - **Red Means Wrong.** Rust appears only for an actual error or a destructive action. Deadlines, closing soon and
   "chưa nộp" are ink with a clock icon, not red.
-- **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button. The header's account button (Đăng nhập /
-  Trang của tôi) is the one exception, visible at every width.
+- **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button. The header's **Đăng nhập** button is the one exception; once signed in,
+  the header buttons are outlined so they never compete with the page (PX24).
 
 ## 3. Typography
 
@@ -227,24 +227,24 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ## 5. Components
 
 ### Buttons
-- **Shape:** 10px radius; min height 48px (52px under `pointer: coarse`); label 1rem 600.
+- **Shape:** 4px radius (PX24); min height 48px (52px under `pointer: coarse`); label 1rem 600.
 - **Primary:** Kiln Clay Deep fill, Paper Raised text (5.7:1). Hover darkens to oklch 0.47; active +translate 1px.
 - **Secondary:** Paper Raised fill, 1px Hairline stroke, Lamp Ink text. **Quiet:** text only, Kiln Clay Deep.
 - **Focus:** 3px Focus Indigo outline, 2px offset (ring sits on paper, 8.7:1). Never remove outline.
 - **Loading:** label stays, spinner replaces the icon; button disabled only after a valid submit.
 
 ### Chips
-- **Status chips** (pill, label type, icon + word): Placed (moss), Waitlist (gold), Not submitted (paper-shade +
+- **Status chips** (2px corners, never a pill, label type, icon + word): Placed (moss), Waitlist (gold), Not submitted (paper-shade +
   ink-soft), Error (rust). Club type chips: Tự do / Giới hạn / Tuyển chọn in paper-shade with ink text, differing
   by word and icon, not color.
 
 ### Cards / Containers
 - Prefer plain sections with a Hairline divider and spacing over boxes. A container earns a box only when it is a
-  thing the user acts on as a unit: a **club tile** or a **result block**. Radius 10px, Paper Raised, 1px
+  thing the user acts on as a unit: a **club tile** or a **result block**. Radius 4px, Paper Raised, 1px
   Hairline, padding `md`–`lg`. Never nest boxes.
 
 ### Inputs / Fields
-- Paper Raised, 1px Hairline, 6px radius, 48px min height, label above (never placeholder-as-label), hint below in
+- Paper Raised, 1px Hairline, 2px radius, 48px min height, label above (never placeholder-as-label), hint below in
   Ink Quiet. Focus: Focus Indigo ring. Error: Brick Rust stroke + message below with an icon, shown via
   `:user-invalid` after blur or submit, cleared on input; on submit, focus moves to the first invalid field.
 - OTP / PIN: one input with `autocomplete="one-time-code"` and `inputmode="numeric"`, not six boxes.
@@ -261,8 +261,8 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - Google button: outlined, with the four-colour G. The email code button is the clay action.
 
 ### Ledger Rows in portals (QL1, QL2)
-- `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. Name (Figure) and quiet facts at the inline start, one tabular
-  figure at the inline end. Max 48rem so the eye does not travel. Missing data is a word, never 0 %.
+- `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. From 60rem a row is one line: name, four fact columns of fixed
+  width, one tabular figure at the inline end. A missing fact keeps its column empty; a missing rate is a word, never 0 %.
 - What needs attention gets its own section and says why in one sentence with the real numbers; no status chip. Healthy rows stay two lines.
 - Rules, rare admin actions and long forms sit in a native `<details>` (`.gy-mo`).
 
@@ -321,7 +321,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
   icon-card grids, no giant vanity metrics with tiny labels.
 - **Don't** look like an **old government / school portal**: no dense default tables, no text below 0.875rem, no
   boxes inside boxes, no default blue links.
-- **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 10px on containers.
+- **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 4px on containers.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
   club tiles show photo or initial, one-line description and type.
 - **Don't** use `border-left`/`border-right` > 1px as a colored accent stripe on any row, card or callout.
@@ -367,3 +367,45 @@ Rule of thumb: **only color may change when state changes; size, space and posit
     header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare
     `getBoundingClientRect()` before/after). Add the check to a test when it can be written as a CSS/token rule.
 
+## 8. Design Laws (PX24): read before every UI change
+
+Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins.
+`web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
+
+### Truong's rules
+1. **Stable alignment.** One left edge for title, headings, rows and first table column; facts in fixed columns; figures end-aligned and tabular.
+   A missing value keeps its slot. Markers (unread dot) hang outside the edge. Nothing shifts on load, hover, tab, theme or language (section 7;
+   layout shift [CLS](https://web.dev/articles/cls) at most 0.1).
+2. **Few colors.** Ink and greys, plus clay for the one main action and links. Green only for done, gold only for the draw, rust only for errors.
+   "Needs attention" is weight and a sentence, not a new color.
+3. **Comfortable spacing, none wasted.** `xs` to `sm` inside a group, `lg` between groups in portals. Space between groups is larger than space
+   inside them. If a gap explains no grouping, shrink it.
+4. **Positive UX.** Say what happened and the next step, without blame: no "không hợp lệ", "bạn đã nhập sai", "invalid"
+   ([NN/g](https://www.nngroup.com/articles/error-message-guidelines/)). Success names the result. An empty or healthy state is good news.
+   Never soften or hide a real problem or a lost seat.
+5. **Answered means gone.** A banner, cookie notice or prompt disappears at once after the answer and does not leave a second bar behind.
+6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
+   Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
+
+### Laws and what they mean here
+| Law | Rule here |
+|---|---|
+| Hick's Law, Choice Overload | One main action per screen, at most two next to it. Rare options go in `<details>` or a text link. |
+| Von Restorff Effect, Selective Attention | One thing per view may stand out. If two things shout, quiet one. |
+| Proximity, Common Region | Group with space first, a Hairline second, a box last. |
+| Similarity, Jakob's Law | Same meaning, same look and place on every page. Links look like links. |
+| Fitts's Law | Targets at least `--tap` high ([WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) minimum is 24 px). Main action near what it acts on. |
+| Miller's Law, Chunking | Split long lists and forms into named groups. Do not ask people to remember a number from another page. |
+| Prägnanz, Occam's Razor | Remove an element; if nobody misses it, leave it out. |
+| Tesler's Law | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. |
+| Doherty Threshold | Feedback within 400 ms: result, skeleton or pressed state. |
+| Serial Position, Peak-End Rule | What matters most goes first. End a task with a clear, kind confirmation. |
+| Aesthetic-Usability Effect | A nice page can hide a usability problem: test the task, not the look. |
+
+### Before you say a page is done
+- [ ] Squint test: exactly one thing stands out, and it is the right one.
+- [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
+- [ ] Count colors, boxes and buttons. Remove one of each if you can.
+- [ ] Read every message aloud: does it say the next step, without blame?
+- [ ] Every prompt that was answered is gone, also after reload.

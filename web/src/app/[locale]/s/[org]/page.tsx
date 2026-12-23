@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import DangKyForm from "@/components/dang_ky/DangKyForm";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -60,6 +61,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
         <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
         {d.trangThai === "submitted" && <p className="muted">{td("daNop")}</p>}
+        <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
         <ViecKhaoSat muc={mucKhaoSat(ks?.ok ? ks.data : null)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
       </div>
     );
