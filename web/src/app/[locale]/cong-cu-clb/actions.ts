@@ -1,0 +1,160 @@
+"use server";
+import { redirect } from "next/navigation";
+import { layPhien } from "@/lib/auth/phien";
+import type { Rest } from "@/lib/db/rest";
+import { docBuoi, docSuKien, SU_KIEN_MAX, VAI_TRO_BAN } from "@/lib/phan_bo/cong_cu_clb";
+import { docForm, NGAY_ISO } from "@/lib/phan_bo/diem_danh";
+import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { chuanXuongDong } from "@/lib/thong_bao_clb/du_lieu";
+
+/** QL3..QL6: mọi form không cần JavaScript. Trang quay về được dựng lại từ các phần đã kiểm, không nhận đường dẫn tự do. */
+const chu = (f: FormData, k: string) => (typeof f.get(k) === "string" ? chuanXuongDong(f.get(k) as string).trim() : "");
+
+function duongVe(f: FormData): string {
+  const locale = chu(f, "locale");
+  const org = chu(f, "org");
+  const trang = chu(f, "trang");
+  const term = chu(f, "term");
+  const club = chu(f, "club");
+  const id = chu(f, "id");
+  const ngay = chu(f, "ngay");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const admin = UUID.test(term) && chu(f, "ve") === "a";
+  const hoc = admin ? `/a/${org}/hoc-ky/${term}` : `/t/${org}`;
+  const c = UUID.test(club) ? club : "";
+  const theo: Record<string, string> = {
+    buoi: `${hoc}/diem-danh/${c}`,
+    thongBao: `${hoc}/thong-bao-clb/${c}`,
+    ban: `/s/${org}/ban-can-su`,
+    suKien: `${hoc}/su-kien`,
+    chiTiet: `${hoc}/su-kien/${UUID.test(id) ? id : ""}`,
+    suKienHs: `/s/${org}/su-kien`,
+  };
+  const duong = hrefCong(locale, theo[trang] ?? `/t/${org}`);
+  // Trang điểm danh và trang ban cán sự giữ đúng ngày đang xem.
+  if (trang === "buoi" && NGAY_ISO.test(ngay)) return `${duong}?ngay=${ngay}`;
+  if (trang === "ban" && c) return `${duong}?clb=${c}${NGAY_ISO.test(ngay) ? `&ngay=${ngay}` : ""}`;
+  return duong;
+}
+
+const noiFlash = (ve: string, url: string) => (ve.includes("?") ? `${ve}&${url.slice(url.indexOf("?") + 1)}` : url);
+const loi = (ve: string, code: string, params: Record<string, string | number> = {}) => noiFlash(ve, urlVoiFlash("", { loi: { code, params } }));
+
+async function goi(ve: string, ham: (rest: Rest) => ReturnType<Rest["rpc"]>, ok: string, thamSo?: (d: unknown) => Record<string, unknown>): Promise<never> {
+  const p = await layPhien();
+  if ("loi" in p) redirect(loi(ve, p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh"));
+  const r = await ham(p.rest);
+  if (!r.ok) redirect(loi(ve, r.errors[0]?.code ?? "loi_chung", r.errors[0]?.params as Record<string, string | number> ?? {}));
+  redirect(noiFlash(ve, urlVoiFlash("", { ok, params: thamSo?.(r.data) })));
+}
+
+const soEm = (d: unknown) => ({ n: (d as { so_em?: number; so_nhan?: number } | null)?.so_em ?? (d as { so_nhan?: number } | null)?.so_nhan ?? 0 });
+
+export async function ghiBuoiAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  const b = docBuoi(f);
+  if (!UUID.test(club) || !b) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("ghi_buoi", { p_club: club, ...b }), "daGhiBuoi");
+}
+
+export async function datBanCanSuAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  const ms = chu(f, "ms");
+  const vai = chu(f, "vai_tro");
+  const bo = chu(f, "bo") === "1";
+  if (!UUID.test(club) || !UUID.test(ms) || (!bo && !(VAI_TRO_BAN as readonly string[]).includes(vai))) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("dat_ban_can_su", { p_club: club, p_ms: ms, p_vai_tro: bo ? null : vai }), bo ? "daBoBanCanSu" : "daDatBanCanSu");
+}
+
+export async function diemDanhHoAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  const ngay = chu(f, "ngay");
+  const marks = docForm(f.entries());
+  if (!UUID.test(club) || !NGAY_ISO.test(ngay) || !marks) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("diem_danh_ho", { p_club: club, p_ngay: ngay, p_marks: marks }), "daLuuDiemDanh", soEm);
+}
+
+/** Giáo viên xoá một buổi chỉ do ban cán sự ghi. */
+export async function xoaBuoiHoAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  const ngay = chu(f, "ngay");
+  if (!UUID.test(club) || !NGAY_ISO.test(ngay)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("xoa_buoi_ho", { p_club: club, p_ngay: ngay }), "daXoaBuoi");
+}
+
+export async function guiNhapAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  if (!UUID.test(club)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("gui_nhap_thong_bao", { p_club: club, p_tieu_de: chu(f, "tieu_de"), p_noi_dung: chu(f, "noi_dung") }), "daGuiNhap");
+}
+
+/** Giáo viên gửi hoặc bỏ nháp (`gui=1` là gửi); tác giả rút nháp của mình. */
+export async function duyetNhapAction(f: FormData) {
+  const ve = duongVe(f);
+  const id = chu(f, "nhap");
+  const gui = chu(f, "gui") === "1";
+  if (!UUID.test(id)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("duyet_nhap_thong_bao", { p_id: id, p_gui: gui, p_tieu_de: chu(f, "tieu_de"), p_noi_dung: chu(f, "noi_dung") }),
+    gui ? "daDangThongBao" : "daBoNhap", gui ? soEm : undefined);
+}
+
+export async function xacNhanThamGiaAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  const ms = chu(f, "ms");
+  if (!UUID.test(club) || (ms !== "" && !UUID.test(ms))) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("xac_nhan_tham_gia", { p_club: club, p_ms: ms ? [ms] : null }), "daXacNhanThamGia", soEm);
+}
+
+export async function huyXacNhanAction(f: FormData) {
+  const ve = duongVe(f);
+  const rec = chu(f, "record");
+  if (!UUID.test(rec)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("huy_xac_nhan_tham_gia", { p_id: rec }), "daHuyXacNhan");
+}
+
+export async function deXuatSuKienAction(f: FormData) {
+  const ve = duongVe(f);
+  const club = chu(f, "club_moi");
+  const s = docSuKien(f);
+  if (!UUID.test(club) || !s) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("de_xuat_su_kien", { p_club: club, ...s }), "daDeXuatSuKien");
+}
+
+export async function duyetSuKienAction(f: FormData) {
+  const ve = duongVe(f);
+  const id = chu(f, "id");
+  const dongY = chu(f, "dong_y") === "1";
+  if (!UUID.test(id)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("duyet_su_kien", { p_id: id, p_dong_y: dongY, p_ly_do: chu(f, "ly_do").slice(0, SU_KIEN_MAX.lyDo) }),
+    dongY ? "daDuyetSuKien" : "daTuChoiSuKien");
+}
+
+export async function huySuKienAction(f: FormData) {
+  const ve = duongVe(f);
+  const id = chu(f, "id");
+  if (!UUID.test(id)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("huy_su_kien", { p_id: id, p_ly_do: chu(f, "ly_do").slice(0, SU_KIEN_MAX.lyDo) }), "daHuySuKien");
+}
+
+export async function tongKetSuKienAction(f: FormData) {
+  const ve = duongVe(f);
+  const id = chu(f, "id");
+  const coMat = f.getAll("co_mat").filter((x): x is string => typeof x === "string" && UUID.test(x));
+  const tongKet = chu(f, "tong_ket");
+  if (!UUID.test(id) || tongKet.length > SU_KIEN_MAX.tongKet) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("tong_ket_su_kien", { p_id: id, p_co_mat: coMat, p_tong_ket: tongKet }), "daTongKet", soEm);
+}
+
+export async function dangKySuKienAction(f: FormData) {
+  const ve = duongVe(f);
+  const id = chu(f, "id");
+  const dangKy = chu(f, "dang_ky") === "1";
+  if (!UUID.test(id)) redirect(loi(ve, "du_lieu_sai"));
+  await goi(ve, (r) => r.rpc("dang_ky_su_kien", { p_id: id, p_dang_ky: dangKy }), dangKy ? "daDangKySuKien" : "daHuyDangKy");
+}

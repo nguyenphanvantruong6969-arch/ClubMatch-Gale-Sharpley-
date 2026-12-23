@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-23 — QL3, QL4, QL5, QL6 (web): công cụ hằng tuần của CLB
+
+- Truong: «làm các task này» (QL3, QL4, QL5, QL6). Đây là phê duyệt cho bốn mục trước đó ghi «chưa duyệt».
+- QL3: kế hoạch và nhật ký buổi (nội dung, địa điểm, thời lượng) ngay trên trang điểm danh. Ngày sắp tới chỉ ghi kế hoạch.
+- QL4: ban cán sự (một trưởng, tối đa hai phó) điểm danh hộ hôm nay và 7 ngày trước, không ghi đè bản giáo viên; soạn nháp thông báo (tối đa 5 nháp chờ) để giáo viên sửa rồi gửi. Giáo viên xoá được buổi chỉ do ban cán sự ghi.
+- QL5: hồ sơ tham gia (số buổi, số giờ, vai trò), giáo viên xác nhận và huỷ xác nhận được, học sinh in được. Số giờ lấy từ thời lượng ở QL3. Hồ sơ là bản chụp tại lúc xác nhận.
+- QL6: sự kiện CLB đi qua đề xuất, duyệt (quản trị trường), đăng ký, điểm danh, tổng kết.
+- Không mục nào đi vào phân bổ. Phụ huynh không xem được. Không đụng kiosk.
+- Sửa kèm: ô chọn có tên dài không còn đẩy trang điểm danh rộng hơn màn hình 360 px.
+- `web/neon/migrations/20261224{10,11,12,13}0000_ql*.sql`, `web/src/lib/phan_bo/cong_cu_clb.ts`, `web/src/app/[locale]/cong-cu-clb/actions.ts`, `web/src/components/cong_cu_clb/`, trang `{s,t,a}/…/{ban-can-su,su-kien,ho-so}`, `web/messages/{vi,en}.json`, `web/src/app/globals.css`, `.github/workflows/web.yml`.
+- Tests: `tests/test_ql3_6_cong_cu_clb.py`, `web/tests/ql3_6_cong_cu_clb.test.ts`.
+
 ## 2026-12-23 — PX24 (web): luật thiết kế
 
 - Truong: «Hạn chế các vuông bo tròn», «chỉ làm nổi bật ở những chỗ nổi bật», «thêm design law để sau khi thiết kế không bao giờ quên», «cookies nếu mà chọn xong thì phải ẩn».

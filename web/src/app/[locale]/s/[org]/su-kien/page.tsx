@@ -1,0 +1,85 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { dangKySuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
+import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import type { Locale } from "@/i18n/config";
+import { requirePortal } from "@/lib/auth/guard";
+import { layPhien } from "@/lib/auth/phien";
+import { docOrg } from "@/lib/hoc_ky/du_lieu";
+import { docSuKienCuaToi, ngayHien } from "@/lib/phan_bo/cong_cu_clb";
+import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { privateMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return privateMetadata(locale, "/s/[org]");
+}
+
+/** QL6: học sinh xem sự kiện đã duyệt, đăng ký hoặc huỷ; dưới là các sự kiện đã tham gia. */
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { locale, org } = await params;
+  setRequestLocale(locale);
+  await requirePortal(locale as Locale, "/s/[org]", org);
+  const t = await getTranslations({ locale, namespace: "hocKy.suKien" });
+  const h = await getTranslations({ locale, namespace: "hocKy" });
+  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!SLUG.test(org)) return khong;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  const o = await docOrg(p.rest, org);
+  if (!o.ok || !o.data) return khong;
+  const r = await docSuKienCuaToi(p.rest, o.data.id);
+  const d = r.ok && r.data ? r.data : { sap_toi: [], da_tham_gia: [] };
+  const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
+  return (
+    <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name}</p>
+        <h1>{t("tieuDe")}</h1>
+      </div>
+      <ThongBaoForm locale={locale} flash={docFlash(await searchParams)} />
+      {d.sap_toi.length === 0 ? <p>{t("chuaCoSapToi")}</p> : (
+        <ul className="notice-list">
+          {d.sap_toi.map((s) => {
+            const het = !s.da_dang_ky && s.so_cho !== null && s.so_dang_ky >= s.so_cho;
+            return (
+              <li key={s.id} className="notice-item">
+                <p className="notice-text"><strong>{s.ten}</strong></p>
+                <p>{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
+                {s.mo_ta && <p className="giu-dong">{s.mo_ta}</p>}
+                <p className="muted">
+                  {s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}
+                  {s.da_dang_ky ? `. ${t("banDaDangKy")}` : ""}
+                </p>
+                {het ? <p className="muted">{t("hetCho")}</p> : (
+                  <form action={dangKySuKienAction} className="notice-actions">
+                    {an("locale", locale)}{an("org", org)}{an("trang", "suKienHs")}{an("id", s.id)}{an("dang_ky", s.da_dang_ky ? "0" : "1")}
+                    <button className="btn btn-secondary btn-small" type="submit">{s.da_dang_ky ? t("huyDangKy") : t("dangKy")}</button>
+                  </form>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {d.da_tham_gia.length > 0 && (
+        <section className="section" aria-labelledby="da">
+          <h2 id="da">{t("daThamGia")}</h2>
+          <ul className="notice-list">
+            {d.da_tham_gia.map((s) => (
+              <li key={s.id} className="notice-item">
+                <p className="notice-text"><strong>{s.ten}</strong></p>
+                <p className="muted">{[ngayHien(s.ngay, locale), s.club_name].join(", ")}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

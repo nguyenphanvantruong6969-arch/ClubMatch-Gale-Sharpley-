@@ -1,14 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import { dangThongBaoAction, xoaThongBaoAction } from "@/app/[locale]/t/[org]/thong-bao-clb/actions";
+import { duyetNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import type { Flash } from "@/lib/portal/dieu_huong";
+import type { NhapThongBao } from "@/lib/phan_bo/cong_cu_clb";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { NOI_DUNG_MAX, TIEU_DE_MAX, TOI_DA_24_GIO, type QuanLyClb } from "@/lib/thong_bao_clb/du_lieu";
 
 /** NF2: gửi thông báo, xem "x/y đã xem", xoá; dùng chung cho cổng giáo viên và trang học kỳ của admin (`term` có thì là admin). */
-export default async function QuanLyThongBaoClb({ locale, org, tenTruong, d, flash, ve, term }: {
+export default async function QuanLyThongBaoClb({ locale, org, tenTruong, d, flash, ve, term, nhap = [] }: {
   locale: string; org: string; tenTruong: string; d: QuanLyClb; flash: Flash; ve: { href: string; nhan: string }; term?: string;
+  /** QL4: nháp của ban cán sự đang chờ duyệt. */
+  nhap?: NhapThongBao[];
 }) {
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
@@ -45,6 +49,35 @@ export default async function QuanLyThongBaoClb({ locale, org, tenTruong, d, fla
             <button className="btn btn-primary btn-small" type="submit" disabled={d.clb.so_em === 0}>{t("gui", { n: d.clb.so_em })}</button>
           </div>
         </form>
+      )}
+      {nhap.length > 0 && (
+        <>
+          <h2>{t("nhapCho", { n: nhap.length })}</h2>
+          <ul className="notice-list">
+            {nhap.map((x) => (
+              <li key={x.id} className="notice-item">
+                <p className="muted">{t("nhapCua", { ten: x.tac_gia ?? "" })}</p>
+                <form action={duyetNhapAction} className="form-grid">
+                  {chung}{an("nhap", x.id)}{an("trang", "thongBao")}{term ? an("ve", "a") : null}
+                  {/* Nút mặc định bị tắt: bấm Enter trong ô tiêu đề không gửi nháp đang sửa dở cho cả câu lạc bộ. */}
+                  <button type="submit" disabled hidden aria-hidden="true" />
+                  <div className="field">
+                    <label htmlFor={`td-${x.id}`}>{t("tieuDeNhan")}</label>
+                    <input id={`td-${x.id}`} name="tieu_de" type="text" required maxLength={TIEU_DE_MAX} defaultValue={x.tieu_de} />
+                  </div>
+                  <div className="field">
+                    <label htmlFor={`nd-${x.id}`}>{t("noiDungNhan")}</label>
+                    <textarea id={`nd-${x.id}`} name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={4} defaultValue={x.noi_dung} />
+                  </div>
+                  <div className="row-actions">
+                    {mo && <button className="btn btn-secondary btn-small" type="submit" name="gui" value="1">{t("gui", { n: d.clb.so_em })}</button>}
+                    <button className="btn btn-secondary btn-small" type="submit" name="gui" value="0" formNoValidate>{t("boNhap")}</button>
+                  </div>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       <h2>{t("daGui")}</h2>
       {d.thong_bao.length === 0 ? <p className="muted">{t("chuaGui")}</p> : (

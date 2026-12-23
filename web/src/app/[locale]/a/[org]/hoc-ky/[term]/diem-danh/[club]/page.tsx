@@ -1,10 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import CongCuBuoi from "@/components/cong_cu_clb/CongCuBuoi";
 import DiemDanhClbView from "@/components/diem_danh/DiemDanhClbView";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docBanCanSu, docNhatKy, docThamGiaClb } from "@/lib/phan_bo/cong_cu_clb";
 import { docDiemDanhClb } from "@/lib/phan_bo/diem_danh";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 
@@ -29,6 +31,7 @@ export default async function Page({ params, searchParams }: {
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], coMa)} />;
   if (r.data.term.id !== term) return khong;
   const sp = await searchParams;
+  const [nk, ban, tg] = await Promise.all([docNhatKy(p.rest, club), docBanCanSu(p.rest, club), docThamGiaClb(p.rest, club)]);
   return (
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>← {t("veDs")}</a>
@@ -37,7 +40,8 @@ export default async function Page({ params, searchParams }: {
         <h1>{r.data.clb.name}</h1>
       </div>
       <FlashView flash={docFlash(sp)} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
-      <DiemDanhClbView locale={locale} org={org} ve="a" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} />
+      <DiemDanhClbView locale={locale} org={org} ve="a" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} />
+      <CongCuBuoi locale={locale} org={org} ve="a" d={r.data} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} thamGia={tg.ok ? tg.data : null} />
     </div>
   );
 }

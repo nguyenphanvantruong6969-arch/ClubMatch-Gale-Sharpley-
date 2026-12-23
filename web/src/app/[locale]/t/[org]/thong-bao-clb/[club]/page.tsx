@@ -6,6 +6,7 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docNhapThongBao } from "@/lib/phan_bo/cong_cu_clb";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { docQuanLy } from "@/lib/thong_bao_clb/du_lieu";
 
@@ -29,8 +30,9 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data) return khong;
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   if (r.data.org_id !== o.data.id) return khong;
+  const nhap = await docNhapThongBao(p.rest, club);
   return (
-    <QuanLyThongBaoClb locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)}
+    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)}
       ve={{ href: hrefCong(locale, `/t/${org}/thong-bao-clb`), nhan: t("veDs") }} />
   );
 }

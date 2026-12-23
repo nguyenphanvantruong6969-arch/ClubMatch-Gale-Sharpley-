@@ -4,6 +4,7 @@ import QuanLyThongBaoClb from "@/components/thong_bao_clb/QuanLyThongBaoClb";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docNhapThongBao } from "@/lib/phan_bo/cong_cu_clb";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { docQuanLy } from "@/lib/thong_bao_clb/du_lieu";
 
@@ -26,8 +27,9 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   if (r.data.org_id !== o.data.id || r.data.term.id !== term) return khong;
+  const nhap = await docNhapThongBao(p.rest, club);
   return (
-    <QuanLyThongBaoClb locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)} term={term}
+    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)} term={term}
       ve={{ href: hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb`), nhan: t("veDs") }} />
   );
 }

@@ -48,6 +48,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </section>
       )}
       {hk && r?.ok && (
+        <section className="section" aria-labelledby="su-kien">
+          <h2 id="su-kien">{h("suKien.tieuDe")}</h2>
+          <p className="muted">{h("suKien.moTaMuc")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/su-kien`)}>{h("suKien.mo")}</a></p>
+        </section>
+      )}
+      {hk && r?.ok && (
         <section className="section" aria-labelledby="lich">
           <h2 id="lich">{t("lich.tieuDe")}</h2>
           <p className="muted">{t("lich.moTa")}</p>

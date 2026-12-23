@@ -511,6 +511,9 @@
   .list-rows { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
   .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-sm); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .form-row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: flex-end; margin-block: var(--s-md); }
+  /* QL4: ô chọn có tên dài không được đẩy trang rộng hơn màn hình (cột lưới co được). */
+  .portal, .portal > .section { grid-template-columns: minmax(0, 1fr); }
+  .form-row select { max-inline-size: 100%; min-inline-size: 0; }
   .invite-list { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
   .invite-card { display: flex; flex-wrap: wrap; gap: var(--s-md); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .invite-qr svg { display: block; inline-size: 132px; block-size: 132px; background: #fff; border-radius: var(--r-sm, 4px); }
