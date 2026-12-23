@@ -1408,7 +1408,7 @@
       "soBuoi": "Sessions: {n}",
       "tiLe": "Attendance rate: {n}",
       "khaoSat": "Week 3 survey: {n} answers. Average satisfaction {diem} out of 5. {lai} would choose it again.",
-      "khaoSatAn": "The survey has fewer than 5 answers so it is not shown.",
+      "khaoSatAn": "Survey figures are not shown. They appear only when there are enough answers and nobody can be identified.",
       "ghiChu": "Handover notes",
       "chuaCoGhiChu": "No notes yet.",
       "viecTot": "What worked well",

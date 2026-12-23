@@ -4,7 +4,7 @@
 
 - Mỗi CLB có một hồ sơ (`club_goc`). Sao chép học kỳ giữ liên kết; dữ liệu cũ chỉ được nối khi tên CLB xuất hiện đúng một lần ở cả kỳ nguồn và bản sao. Admin trường nối / tách được (có nhật ký).
 - Trang hồ sơ: số liệu từng học kỳ (chỉ từ khi công bố), khảo sát tuần 3 theo ngưỡng 5 câu của BS1, ghi chú bàn giao (việc làm tốt, khó khăn, gợi ý; tối đa 1000 ký tự mỗi ô). Không có tên hay mã học sinh; học sinh và phụ huynh không xem được.
-- Ghi chú giữ tới khi admin trường hoặc người viết xoá; nhật ký không chép nội dung; không vào xuất nghiên cứu (LT3). Không gì ở đây đi vào phân bổ.
+- Ghi chú giữ tới khi admin trường hoặc người viết xoá; nhật ký không chép nội dung; không vào xuất nghiên cứu (LT3). Xoá dữ liệu một học sinh (LT2) không tự sửa chữ trong ghi chú, nên form dặn đừng ghi tên. Không gì ở đây đi vào phân bổ.
 - `web/neon/migrations/20261223110000_ql2_ho_so_clb.sql`, `web/src/lib/phan_bo/ho_so.ts`, `web/src/components/ho_so/`, `web/src/app/[locale]/{a/[org]/hoc-ky/[term],t/[org]}/ho-so-clb/`, liên kết ở trang tình hình CLB và danh sách điểm danh của giáo viên.
 - Tests: `tests/test_ql2_ho_so_clb.py`, `web/tests/ql2_ho_so.test.ts`, `tests/test_bm2_quet_definer.py` (thêm dữ liệu gieo cho hai bảng mới).
 

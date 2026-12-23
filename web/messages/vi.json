@@ -1408,7 +1408,7 @@
       "soBuoi": "Số buổi: {n}",
       "tiLe": "Tỉ lệ có mặt: {n}",
       "khaoSat": "Khảo sát tuần 3: {n} câu trả lời. Điểm hài lòng trung bình {diem} trên 5. {lai} người muốn chọn lại.",
-      "khaoSatAn": "Khảo sát chưa đủ 5 câu trả lời nên không hiện.",
+      "khaoSatAn": "Không hiện số liệu khảo sát. Số liệu chỉ hiện khi đủ câu trả lời và không làm lộ người trả lời.",
       "ghiChu": "Ghi chú bàn giao",
       "chuaCoGhiChu": "Chưa có ghi chú nào.",
       "viecTot": "Việc làm tốt",

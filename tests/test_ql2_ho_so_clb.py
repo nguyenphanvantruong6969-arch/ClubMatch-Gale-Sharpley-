@@ -299,6 +299,30 @@ def test_ghi_chu_con_lai_khi_xoa_clb(pg):  # noqa: F811
     assert out == ["t|t"]
 
 
+def test_ghi_chu_mo_coi_van_noi_lai_duoc(pg):  # noqa: F811
+    """Xoá CLB có ghi chú: admin vẫn thấy hồ sơ đó trong danh sách nối, nối vào thì đọc lại được ghi chú."""
+    pre = _them("c1") + "create temporary table g as select goc_id from public.club where id = '%s'; grant select on g to authenticated; " % LD
+    pre += "delete from public.club where id = '%s'; " % LD
+    out = _goi(pg, pre, "select count(*) from jsonb_array_elements(public.ho_so_clb('%s') -> 'data' -> 'ung_vien') x "
+               "where x ->> 'goc_id' = (select goc_id::text from g); " % FD
+               + "select public.noi_ho_so_clb('%s', (select goc_id from g))::text; select public.ho_so_clb('%s')::text;" % (FD, FD))
+    assert out[0] == "1" and json.loads(out[1])["ok"]
+    assert [x["viec_tot"] for x in json.loads(out[2])["data"]["ghi_chu"]] == ["Đông vui"]
+
+
+def test_xoa_clb_khong_ghi_chu_thi_bo_ho_so(pg):  # noqa: F811
+    pre = "create temporary table g as select goc_id from public.club where id = '%s'; delete from public.club where id = '%s'; " % (LD, LD)
+    out = _goi(pg, pre, "reset role; select count(*) from public.club_goc where id = (select goc_id from g);")
+    assert out == ["0"]
+
+
+def test_xoa_ghi_chu_cuoi_cua_ho_so_mo_coi_thi_bo_ho_so(pg):  # noqa: F811
+    pre = _them("c1") + _goc_ghi_chu() + "create temporary table g as select goc_id from public.club_ban_giao; delete from public.club where id = '%s'; " % LD
+    out = _goi(pg, pre, "select public.xoa_ban_giao((select id from n))::text; reset role; "
+               "select count(*) from public.club_goc where id = (select goc_id from g);")
+    assert json.loads(out[0])["ok"] and out[1] == "0"
+
+
 # ------------------------------------------------------------------ đọc hồ sơ
 def test_ho_so_nhieu_ky(pg):  # noqa: F811
     pre = _san(pg) + _buoi(2, co_mat=1) + _chep()

@@ -87,6 +87,27 @@ create trigger club_goc_1_chan before insert or update on public.club for each r
 drop trigger if exists club_goc_2_tao on public.club;
 create trigger club_goc_2_tao before insert or update of goc_id on public.club for each row execute function app.tao_goc();
 
+-- hồ sơ không còn CLB và không còn ghi chú thì bỏ
+create or replace function app.don_goc(p_goc uuid) returns void
+language sql security definer set search_path = ''
+as $$
+  delete from public.club_goc g where g.id = p_goc
+     and not exists (select 1 from public.club c where c.goc_id = g.id)
+     and not exists (select 1 from public.club_ban_giao b where b.goc_id = g.id)
+$$;
+revoke all on function app.don_goc(uuid) from public;
+
+create or replace function app.don_goc_sau_xoa() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  perform app.don_goc(old.goc_id);
+  return null;
+end $$;
+revoke all on function app.don_goc_sau_xoa() from public;
+drop trigger if exists club_goc_3_don on public.club;
+create trigger club_goc_3_don after delete on public.club for each row execute function app.don_goc_sau_xoa();
+
 -- ------------------------------------------------------------------ lấp dữ liệu cũ (chạy lại không đổi gì)
 create or replace function app.ql2_lap_ho_so() returns void
 language plpgsql security definer set search_path = ''
@@ -206,9 +227,7 @@ begin
   select c.goc_id into v_cu from public.club c where c.id = p_club for update;
   update public.club set goc_id = p_goc where id = p_club;
   update public.club_ban_giao set goc_id = p_goc where club_id = p_club;
-  delete from public.club_goc g where g.id = v_cu
-     and not exists (select 1 from public.club c where c.goc_id = g.id)
-     and not exists (select 1 from public.club_ban_giao b where b.goc_id = g.id);
+  perform app.don_goc(v_cu);
 end $$;
 revoke all on function app.chuyen_goc(uuid, uuid) from public;
 
@@ -322,11 +341,13 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   v_org uuid;
+  v_goc uuid;
 begin
   if app.uid() is null then return app.loi_ql2('khong_dang_nhap'); end if;
   if app.chi_doc_dang_bat() then return app.loi_ql2('che_do_chi_doc'); end if;
   if not app.duoc_sua_ban_giao(p_id) then return app.loi_ql2('khong_du_quyen'); end if;
-  delete from public.club_ban_giao where id = p_id returning org_id into v_org;
+  delete from public.club_ban_giao where id = p_id returning org_id, goc_id into v_org, v_goc;
+  perform app.don_goc(v_goc);
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id)
   values (v_org, app.uid(), 'xoa_ban_giao', 'club_ban_giao', p_id);
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('id', p_id));
@@ -383,12 +404,14 @@ begin
   if v_admin then
     select coalesce(jsonb_agg(jsonb_build_object('goc_id', y.id, 'name', y.name, 'ky', y.ky) order by y.name, y.ky, y.id), '[]'::jsonb)
       into v_ung
+      -- kể cả hồ sơ chỉ còn ghi chú (CLB đã bị xoá), để admin nối lại được
       from (select g.id,
-                   (array_agg(k.name order by t.created_at desc))[1] as name,
-                   string_agg(t.name, ', ' order by t.created_at desc) as ky
+                   coalesce((array_agg(k.name order by t.created_at desc) filter (where k.id is not null))[1], g.name) as name,
+                   coalesce(string_agg(t.name, ', ' order by t.created_at desc),
+                            (select string_agg(distinct b.term_name, ', ') from public.club_ban_giao b where b.goc_id = g.id), '') as ky
               from public.club_goc g
-              join public.club k on k.goc_id = g.id
-              join public.term t on t.id = k.term_id
+              left join public.club k on k.goc_id = g.id
+              left join public.term t on t.id = k.term_id
              where g.org_id = v_org and g.id <> c.goc_id
                and not exists (select 1 from public.club z where z.goc_id = g.id and z.term_id = c.term_id)
              group by g.id) y;
