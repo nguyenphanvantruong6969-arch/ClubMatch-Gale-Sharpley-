@@ -5,8 +5,7 @@ PX18 (web): homepage benefit cards reworded from Truong's marked-up screenshot (
 
 ## Current state
 - Done: three struck lines removed; chip, forms line, comparison sentence (no number), lottery line, offline title (vi + en).
-- Open (2026-12-23, second screenshot): new wording for the titles of lyDo, p2, p3, p4 and the texts of p3, p4; no comma in the middle of a sentence. Options sent, waiting for picks.
-- Earlier: title of card p4 ("Điểm nhập sai, học sinh báo được", `home.loiIch.points.p4.term`). Truong asked for new suggestions; waiting for a pick.
+- Second and third screenshots applied: no comma inside a sentence, "học sinh" instead of "bạn", one-line card titles. Wording of lyDo, p2, p3, p4 is the proposed default; Truong may still swap it.
 - Tests: `cd web && npm test` (px9_trang_chu.test.ts).
 
 ## Decisions and gotchas
@@ -16,4 +15,4 @@ PX18 (web): homepage benefit cards reworded from Truong's marked-up screenshot (
 ## Session log (append only, newest last)
 | Date | What was done | Notes |
 |---|---|---|
-| 2026-12-23 | PX18 wording and layout | p4 title pending |
+| 2026-12-23 | PX18 wording and layout | wording defaults awaiting Truong's review |

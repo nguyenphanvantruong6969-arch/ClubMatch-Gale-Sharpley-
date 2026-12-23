@@ -152,10 +152,10 @@
       "title": "What your school gets",
       "chinh": {
         "term": "The whole school, placed in one go",
-        "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>nobody is affected</b>."
+        "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>no student is affected</b>."
       },
       "lyDo": {
-        "term": "See where you got in, and why"
+        "term": "Every result has a reason"
       },
       "points": {
         "p1": {
@@ -163,16 +163,16 @@
           "text": "Transparent checks with public information."
         },
         "p2": {
-          "term": "See which classes have forms missing",
+          "term": "Track forms class by class",
           "text": "Teachers see how many forms each class has and remind students who have not applied before the deadline."
         },
         "p3": {
-          "term": "A seat given up goes to the next student",
-          "text": "Offers follow the waiting list, with two days to reply."
+          "term": "The next student is invited",
+          "text": "The first student on the waiting list has two days to take the seat."
         },
         "p4": {
-          "term": "Students can report a wrong score",
-          "text": "They have three days. You reply in the app."
+          "term": "Report a wrong score online",
+          "text": "Students have three days to report it and get the reply in the app."
         },
         "p5": {
           "term": "Secure offline software",
@@ -231,7 +231,7 @@
     "label": "Sample data, not a real student",
     "club": "Chess Club",
     "chip": "Got choice 2",
-    "reason": "Robotics filled up with students who scored higher. At Chess, your lottery number was low enough for a seat.",
+    "reason": "Robotics filled up with students who scored higher. This student's lottery number was low enough for a seat at Chess.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",
     "stubNote": "Chess does not use scores. When medals are equal too, this number decides who goes first."

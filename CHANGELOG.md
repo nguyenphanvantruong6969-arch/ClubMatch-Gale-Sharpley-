@@ -4,7 +4,8 @@
 
 - Bỏ hẳn ba dòng bị gạch: «Hết hạn nộp mới xếp…», «Phụ huynh hỏi…», «Dữ liệu mô phỏng…» (dòng cuối chỉ bỏ ở ô lợi ích; mô phỏng cuối trang vẫn ghi).
 - Viết lại theo lựa chọn của Truong: nhãn «Trúng nguyện vọng 2», dòng phiếu theo lớp, dòng bốc thăm, tiêu đề «Phần mềm chạy offline bảo mật». Câu so sánh ở ô lớn không còn nêu con số và xuống dòng trước «ClubMatch».
-- `web/messages/{vi,en}.json`, `web/src/components/trang/LoiIch.tsx`, `web/src/app/globals.css` (ô lớn bớt một hàng, không để khoảng trống).
+- Truong: câu liền, không phẩy giữa câu; «thay bạn bằng học sinh và optimize spacing». Tiêu đề các ô nhỏ viết lại cho vừa một dòng trên máy tính.
+- `web/messages/{vi,en}.json`, `web/src/components/trang/LoiIch.tsx`, `web/src/app/globals.css` (ô lớn bớt một hàng; tiêu đề ô nhỏ dùng hết bề ngang, không chia đều hai dòng).
 - Tests: `web/tests/px9_trang_chu.test.ts` (ca PX14 đổi theo yêu cầu: ô này không nêu con số; nơi còn nêu con số vẫn phải ghi mô phỏng).
 
 ## 2026-12-23 — PX17 (web): logo mở ra ở phần mở đầu trang chủ

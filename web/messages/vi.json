@@ -152,10 +152,10 @@
       "title": "Trường được lợi gì",
       "chinh": {
         "term": "Xếp cả trường trong một lần",
-        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo.<br></br>ClubMatch: <b>không bạn nào bị ảnh hưởng</b>."
+        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo.<br></br>ClubMatch: <b>không học sinh nào bị ảnh hưởng</b>."
       },
       "lyDo": {
-        "term": "Được xếp vào đâu, biết rõ vì sao"
+        "term": "Kết quả nào cũng có lý do"
       },
       "points": {
         "p1": {
@@ -163,16 +163,16 @@
           "text": "Kiểm tra minh bạch công khai thông tin."
         },
         "p2": {
-          "term": "Biết lớp nào còn thiếu phiếu",
-          "text": "Thầy cô thấy số phiếu của từng lớp và nhắc các bạn chưa nộp trước khi hết hạn."
+          "term": "Theo dõi phiếu của từng lớp",
+          "text": "Thầy cô thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn."
         },
         "p3": {
-          "term": "Bạn trả chỗ, bạn kế tiếp được mời",
-          "text": "Lời mời gửi theo danh sách chờ, có hai ngày để trả lời."
+          "term": "Mời học sinh kế tiếp nhận chỗ",
+          "text": "Học sinh đứng đầu danh sách chờ có hai ngày để nhận chỗ."
         },
         "p4": {
-          "term": "Điểm nhập sai, học sinh báo được",
-          "text": "Có ba ngày để báo. Thầy cô trả lời ngay trong ứng dụng."
+          "term": "Báo sai điểm trực tuyến",
+          "text": "Học sinh có ba ngày để báo và nhận trả lời trong ứng dụng."
         },
         "p5": {
           "term": "Phần mềm chạy offline bảo mật",
@@ -231,7 +231,7 @@
     "label": "Dữ liệu mẫu, không phải học sinh thật",
     "club": "Câu lạc bộ Cờ vua",
     "chip": "Trúng nguyện vọng 2",
-    "reason": "Robot đã hết chỗ cho các bạn điểm cao hơn. Ở Cờ vua, số bốc thăm của bạn đủ nhỏ để có chỗ.",
+    "reason": "Robot đã hết chỗ cho học sinh điểm cao hơn. Số bốc thăm của học sinh này đủ nhỏ để có chỗ ở Cờ vua.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
     "stubNote": "Cờ vua không xét điểm. Khi huy chương cũng ngang nhau, số này quyết định ai được xét trước."
