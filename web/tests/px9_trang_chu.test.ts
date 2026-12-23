@@ -59,11 +59,11 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
   it("phần mở đầu là mục riêng: cao trọn màn hình đầu, có đường kẻ ngăn với ô lợi ích", () => {
     expect(css).toMatch(/\.hero \{[^}]*min-block-size: calc\(100svh - var\(--header-h\)[^}]*border-block-end: 1px solid/);
   });
-  it("ô xếp cả trường đứng đầu và rộng nhất; không nêu con số mô phỏng nào (PX17)", () => {
+  it("ô xếp cả trường đứng đầu và rộng nhất; không nêu con số mô phỏng nào (PX18)", () => {
     const o = doc("src/components/trang/LoiIch.tsx");
     expect(o.indexOf("o-chinh")).toBeLessThan(o.indexOf("o-ly-do"));
     expect(css).toMatch(/\.o-chinh \{ grid-column: span 4;/);
-    // PX17 (Truong, 2026-12-23): bỏ con số và dòng «dữ liệu mô phỏng» ở ô này; nơi còn nêu con số thì vẫn phải ghi mô phỏng.
+    // PX18 (Truong, 2026-12-23): bỏ con số và dòng «dữ liệu mô phỏng» ở ô này; nơi còn nêu con số thì vẫn phải ghi mô phỏng.
     expect(o).not.toMatch(/haiCach|soSanh/);
     const ca = doc("src/components/trang/CaTruongDemo.tsx");
     expect(ca).toContain("soSanh.nhanh.doi");
@@ -71,13 +71,14 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
   });
 });
 
-describe("PX17: lời các ô lợi ích theo ảnh Truong đánh dấu", () => {
+describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => {
   it("dùng đúng câu Truong chọn, bỏ hẳn các dòng bị gạch", () => {
     const l = vi.home.loiIch;
     expect(vi.sample.chip).toBe("Trúng nguyện vọng 2");
-    expect(l.points.p1.text).toBe("Kiểm tra minh bạch, công khai thông tin.");
+    expect(l.points.p1.text).toBe("Kiểm tra minh bạch công khai thông tin.");
     expect(l.points.p2.text).toBe("Thầy cô thấy số phiếu của từng lớp và nhắc các bạn chưa nộp trước khi hết hạn.");
-    expect(l.points.p5.term).toBe("Phần mềm chạy offline, bảo mật");
+    expect(l.points.p5.term).toBe("Phần mềm chạy offline bảo mật");
+    for (const x of [vi, en]) expect(x.home.loiIch.chinh.text).toContain(".<br></br>ClubMatch:");
     expect(JSON.stringify(l)).not.toMatch(/canh giờ mở đơn|Phụ huynh hỏi/);
     for (const x of [vi, en]) expect(x.home.loiIch.lyDo).not.toHaveProperty("text");
   });

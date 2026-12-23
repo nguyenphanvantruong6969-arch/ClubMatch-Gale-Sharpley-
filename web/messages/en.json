@@ -136,7 +136,7 @@
       "title": "What your school gets",
       "chinh": {
         "term": "The whole school, placed in one go",
-        "text": "First come, first served: change the sign-up times and the results change. ClubMatch: <b>nobody is affected</b>."
+        "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>nobody is affected</b>."
       },
       "lyDo": {
         "term": "See where you got in, and why"
@@ -144,7 +144,7 @@
       "points": {
         "p1": {
           "term": "A lottery you can check",
-          "text": "Transparent checks, with the information made public."
+          "text": "Transparent checks with public information."
         },
         "p2": {
           "term": "See which classes have forms missing",
@@ -159,7 +159,7 @@
           "text": "They have three days. You reply in the app."
         },
         "p5": {
-          "term": "Offline software, kept secure",
+          "term": "Secure offline software",
           "text": "There is a version for Windows computers."
         }
       },

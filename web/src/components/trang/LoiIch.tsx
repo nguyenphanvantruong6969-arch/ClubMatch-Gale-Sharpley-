@@ -42,7 +42,7 @@ export default function LoiIch() {
       <li className="o o-chinh">
         <h3>{t("chinh.term")}</h3>
         <HinhTruong />
-        <p className="o-so">{t.rich("chinh.text", { b: (c) => <b>{c}</b> })}</p>
+        <p className="o-so">{t.rich("chinh.text", { b: (c) => <b>{c}</b>, br: () => <br /> })}</p>
         <p className="o-nho"><a href="#thu-h">{t("tuThu")}</a></p>
       </li>
       <li className="o o-ly-do">

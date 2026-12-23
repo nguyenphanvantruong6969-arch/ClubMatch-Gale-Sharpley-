@@ -1,11 +1,12 @@
 # Branch handoff: claude/magical-hamilton-xt25ao
 
 ## Feature / goal
-PX17 (web): homepage benefit cards reworded from Truong's marked-up screenshot (2026-12-23).
+PX18 (web): homepage benefit cards reworded from Truong's marked-up screenshot (2026-12-23).
 
 ## Current state
 - Done: three struck lines removed; chip, forms line, comparison sentence (no number), lottery line, offline title (vi + en).
-- Open: title of card p4 ("Điểm nhập sai, học sinh báo được", `home.loiIch.points.p4.term`). Truong asked for new suggestions; waiting for a pick.
+- Open (2026-12-23, second screenshot): new wording for the titles of lyDo, p2, p3, p4 and the texts of p3, p4; no comma in the middle of a sentence. Options sent, waiting for picks.
+- Earlier: title of card p4 ("Điểm nhập sai, học sinh báo được", `home.loiIch.points.p4.term`). Truong asked for new suggestions; waiting for a pick.
 - Tests: `cd web && npm test` (px9_trang_chu.test.ts).
 
 ## Decisions and gotchas
@@ -15,4 +16,4 @@ PX17 (web): homepage benefit cards reworded from Truong's marked-up screenshot (
 ## Session log (append only, newest last)
 | Date | What was done | Notes |
 |---|---|---|
-| 2026-12-23 | PX17 wording and layout | p4 title pending |
+| 2026-12-23 | PX18 wording and layout | p4 title pending |

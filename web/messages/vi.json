@@ -136,7 +136,7 @@
       "title": "Trường được lợi gì",
       "chinh": {
         "term": "Xếp cả trường trong một lần",
-        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo. ClubMatch: <b>không bạn nào bị ảnh hưởng</b>."
+        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo.<br></br>ClubMatch: <b>không bạn nào bị ảnh hưởng</b>."
       },
       "lyDo": {
         "term": "Được xếp vào đâu, biết rõ vì sao"
@@ -144,7 +144,7 @@
       "points": {
         "p1": {
           "term": "Bốc thăm kiểm tra lại được",
-          "text": "Kiểm tra minh bạch, công khai thông tin."
+          "text": "Kiểm tra minh bạch công khai thông tin."
         },
         "p2": {
           "term": "Biết lớp nào còn thiếu phiếu",
@@ -159,7 +159,7 @@
           "text": "Có ba ngày để báo. Thầy cô trả lời ngay trong ứng dụng."
         },
         "p5": {
-          "term": "Phần mềm chạy offline, bảo mật",
+          "term": "Phần mềm chạy offline bảo mật",
           "text": "Có bản cài trên máy Windows."
         }
       },
