@@ -55,7 +55,7 @@ export default function SoSanhDemo() {
       <p className="visually-hidden" role="status">
         {lan > 0 && t("ss.doc", { ds: ds(THU_TU[lan % THU_TU.length].map((id) => sv(id).name)), n: soDoi(cachNhanh), m: soDoi(cachClubMatch) })}
       </p>
-      <p className="mp-mau"><strong>{t("label")}</strong> {t("ss.mau")}</p>
+      <p className="mp-mau">{t("ss.mau")}</p>
     </div>
   );
 }

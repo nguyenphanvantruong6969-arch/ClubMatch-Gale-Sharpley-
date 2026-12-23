@@ -1,11 +1,11 @@
 import { useTranslations } from "next-intl";
 
-/** DESIGN.md "Result Block": club, Placed chip, one-sentence reason, gold Lottery Stub. Always sample data on this site. */
+/** DESIGN.md "Result Block": club, Placed chip, one-sentence reason, gold Lottery Stub. Always sample data on this site; the note is for screen readers only (Truong, 2026-12-23). */
 export default function ResultBlock({ gon = false }: { gon?: boolean }) {
   const t = useTranslations("sample");
   return (
     <figure className="result-block">
-      <figcaption className="eyebrow">{t("label")}</figcaption>
+      <figcaption className="visually-hidden">{t("label")}</figcaption>
       <h3 className="result-club">{t("club")}</h3>
       <p className="chip chip-ok">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">

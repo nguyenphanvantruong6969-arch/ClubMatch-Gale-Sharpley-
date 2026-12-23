@@ -218,7 +218,7 @@
     },
     "truong": {
       "title": "Thử xếp cả trường",
-      "body": "Mỗi cột là một câu lạc bộ, mỗi chấm là một bạn.",
+      "body": "Đây là một trường mô phỏng. Mỗi cột là một câu lạc bộ và mỗi chấm là một học sinh.",
       "how": "Đọc cách hoạt động",
       "more": "Tự đổi điểm và nguyện vọng"
     },
@@ -3091,8 +3091,6 @@
     }
   },
   "px5": {
-    "label": "Dữ liệu minh hoạ.",
-    "labelNote": "Tám bạn, ba câu lạc bộ. Kết quả giống phần mềm đầy đủ. Trong ứng dụng, học sinh không thấy điểm hay số của bạn khác.",
     "xetDiem": "{n} chỗ, xét điểm",
     "xetSo": "{n} chỗ, xét số bốc thăm",
     "so": "số {n}",
@@ -3123,7 +3121,6 @@
       "chua": "Bạn chưa có chỗ",
       "them": "Hãy chọn thêm câu lạc bộ rồi nộp lại.",
       "lai": "Chọn lại",
-      "mau": "Kết quả tính bằng thuật toán Gale–Shapley, chưa kể huy chương.",
       "trong": "Hãy chọn ít nhất một câu lạc bộ.",
       "diem": "Điểm bài thi Robot của bạn",
       "nhanhVao": "Nếu ai nhanh thì được, bạn nộp sau cùng nên chỉ còn chỗ ở {club}.",
@@ -3175,7 +3172,6 @@
         "score": "điểm thấp hơn",
         "lottery": "số bốc thăm lớn hơn"
       },
-      "moPhong": "Dữ liệu mô phỏng, không phải trường thật, không có huy chương.",
       "clb": [
         "Robot",
         "Lập trình",
@@ -3209,8 +3205,7 @@
       "doiLai": "Ai nhanh thì được có nhiều nguyện vọng đầu tiên hơn, nhưng không xét điểm.",
       "laBan": "Bạn",
       "laBanO": "Bạn vào {club}",
-      "laBanGiu": "Bạn tạm có chỗ ở {club}",
-      "phieuBan": "Có tính cả phiếu bạn nộp ở trên, nên con số có thể lệch một chút."
+      "laBanGiu": "Bạn tạm có chỗ ở {club}"
     }
   },
   "px6": {

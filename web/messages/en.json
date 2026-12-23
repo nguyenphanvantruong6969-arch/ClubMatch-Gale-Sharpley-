@@ -218,7 +218,7 @@
     },
     "truong": {
       "title": "Place a whole school yourself",
-      "body": "Each column is a club, each dot a student.",
+      "body": "This is a simulated school. Each column is a club and each dot is a student.",
       "how": "Read how it works",
       "more": "Change scores and choices"
     },
@@ -3091,8 +3091,6 @@
     }
   },
   "px5": {
-    "label": "Illustrative data.",
-    "labelNote": "Eight students, three clubs. Same result as the full software. In the app, students never see anyone else's score or number.",
     "xetDiem": "{n} seats, by score",
     "xetSo": "{n} seats, by lottery",
     "so": "number {n}",
@@ -3123,7 +3121,6 @@
       "chua": "You have no seat yet",
       "them": "Pick more clubs and submit again.",
       "lai": "Choose again",
-      "mau": "Placed with the Gale–Shapley algorithm, leaving out medals.",
       "trong": "Pick at least one club.",
       "diem": "Your Robotics test score",
       "nhanhVao": "First come, first served would leave you, the last to submit, only {club}.",
@@ -3175,7 +3172,6 @@
         "score": "lower score",
         "lottery": "higher lottery number"
       },
-      "moPhong": "Simulated data, not a real school, no medals.",
       "clb": [
         "Robotics",
         "Coding",
@@ -3209,8 +3205,7 @@
       "doiLai": "First come, first served gives more first choices, but ignores scores.",
       "laBan": "You",
       "laBanO": "You got into {club}",
-      "laBanGiu": "You hold a seat in {club} for now",
-      "phieuBan": "This includes the form you submit above, so the numbers can shift slightly."
+      "laBanGiu": "You hold a seat in {club} for now"
     }
   },
   "px6": {

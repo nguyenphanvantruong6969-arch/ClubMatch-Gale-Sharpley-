@@ -38,7 +38,7 @@ describe("PX9: bớt vẻ AI", () => {
     expect(trang).not.toMatch(/eyebrow|className="band/);
     expect(css).not.toMatch(/background: var\(--brand\)/);
   });
-  it("hình minh hoạ là màn hình sản phẩm và luôn ghi là dữ liệu mẫu", () => {
+  it("hình minh hoạ là màn hình sản phẩm; ghi chú dữ liệu mẫu chỉ còn cho trình đọc màn hình (PX22)", () => {
     const xem = doc("src/components/trang/XemTruocSanPham.tsx");
     expect(xem).toContain("<ResultBlock />");
     expect(vi.sample.label).toMatch(/Dữ liệu mẫu/);
@@ -67,7 +67,7 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
     expect(o).not.toMatch(/haiCach|soSanh/);
     const ca = doc("src/components/trang/CaTruongDemo.tsx");
     expect(ca).toContain("soSanh.nhanh.doi");
-    expect(ca).toContain('t("truong.moPhong")');
+    expect(vi.home.truong.body).toContain("trường mô phỏng");
   });
 });
 
@@ -84,6 +84,15 @@ describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => 
     for (const o of [l.lyDo, ...Object.values(l.points)]) expect(JSON.stringify(Object.values(o))).not.toMatch(/[^"],|\bbạn\b/i);
     expect(l.chinh.text + vi.sample.reason).not.toMatch(/bạn/i);
     for (const x of [vi, en]) expect(x.home.loiIch.lyDo).not.toHaveProperty("text");
+  });
+});
+
+describe("PX22: chữ to hơn trên màn hình lớn", () => {
+  it("cỡ chữ gốc tính bằng phần trăm, tăng theo bề rộng, để tôn trọng cỡ chữ người dùng đặt", () => {
+    const co = [...css.matchAll(/@media \(min-width: ([\d.]+)rem\) \{ html \{ font-size: ([\d.]+)%; \} \}/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    expect(co).toHaveLength(3);
+    for (let i = 1; i < 3; i++) { expect(co[i][0]).toBeGreaterThan(co[i - 1][0]); expect(co[i][1]).toBeGreaterThan(co[i - 1][1]); }
+    expect(co[0][1]).toBeGreaterThan(100);
   });
 });
 

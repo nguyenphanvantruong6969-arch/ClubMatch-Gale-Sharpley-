@@ -39,7 +39,7 @@ export default function ClbDemo() {
       <p className="mp-loi" aria-live="polite">
         {chon === null ? t("clb.goiY") : t(dung ? "clb.dung" : "clb.sai", { ten: sv(NHUONG.student).name, so: so(NHUONG.student, CLB.id), chon: sv(chon).name })}
       </p>
-      <p className="mp-mau"><strong>{t("label")}</strong> {t("clb.mau")}</p>
+      <p className="mp-mau">{t("clb.mau")}</p>
     </div>
   );
 }

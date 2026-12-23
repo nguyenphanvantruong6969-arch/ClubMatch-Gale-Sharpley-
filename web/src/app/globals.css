@@ -50,6 +50,10 @@
   /* SP1: khoảng cách không đổi khi chuyển chế độ/tab/trang: chừa sẵn chỗ thanh cuộn (khỏi nhảy ngang
      khi trang dài/ngắn khác nhau), chân trang luôn nằm đáy khung nhìn, không đổi cỡ/đậm/viền theo trạng thái. */
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--s-md)); scrollbar-gutter: stable; }
+  /* PX22 (Truong, 2026-12-23): chữ to hơn trên màn hình lớn. Mọi cỡ và khoảng cách tính bằng rem nên bố cục giữ nguyên tỉ lệ. */
+  @media (min-width: 85rem) { html { font-size: 112.5%; } }
+  @media (min-width: 115rem) { html { font-size: 125%; } }
+  @media (min-width: 150rem) { html { font-size: 150%; } }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0;

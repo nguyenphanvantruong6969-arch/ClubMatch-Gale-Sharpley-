@@ -9,6 +9,7 @@ PX18 (web): homepage benefit cards reworded from Truong's marked-up screenshot (
 - PX19: touch feedback on the benefit cards (`LuoiCham.tsx`, `ChamNay.css`); awaiting Truong's review on the preview.
 - PX20: logo opening on load and light scroll motion (`MoDau.css`, CSS only).
 - PX21: more primitives, tile band, mouse parallax (`DaiHinh.tsx`, `TheoChuot.tsx`, `KhoiHinh.css`).
+- PX22: sample-data lines removed, larger root font on wide screens (`globals.css`).
 - Tests: `cd web && npm test` (px9_trang_chu.test.ts).
 
 ## Decisions and gotchas

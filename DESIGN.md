@@ -122,7 +122,7 @@ Two registers share the tokens:
   neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
   (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
   one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
-  then the three **Small Demos** (PX12); all data labelled illustrative.
+  then the three **Small Demos** (PX12). No "sample data" lines on the page (PX22, Truong 2026-12-23); the whole-school demo, the only one with figures, introduces itself as a simulated school.
   **Opened logo (PX17, chosen by Truong 2026-12-23):** the hero's right side holds the logo enlarged: a clay disc, the choice list in the middle, lines to ten named clubs, one chosen in ink; behind it one small Clay Wash circle and one ink square. Flat primitives only: no shadow, no gradient. Its text stays at Label / Body size and never scales with the picture.
   **Touch feedback (PX19, asked for by Truong 2026-12-23):** each small benefit box holds one flat primitive (circle, square,
   half circle, triangle, diamond) in its corner, behind the text, in Clay Wash. A mouse over the box zooms it slightly
@@ -137,6 +137,7 @@ Two registers share the tokens:
   small square, three dots); they pop in, sway for under 5 s and rest, follow the mouse at different depths and spread on scroll. Between the benefit boxes and
   the ways in runs one **tile band**: twelve square tiles (six per row on phones), eight shapes, clay / ink / wash only; tiles turn into place on scroll and
   turn 90° when hovered or touched. The 20 columns grow from the bottom on scroll. One band per page; decorative, hidden from screen readers. No endless loop.
+  **Large screens (PX22):** the root font size is 112.5 % from 1360 px, 125 % from 1840 px and 150 % from 2400 px; everything is in rem, so proportions stay.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
   heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow). What moves: the algorithm simulation, because it

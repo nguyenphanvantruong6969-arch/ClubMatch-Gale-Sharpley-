@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23 — PX22 (web): bỏ các dòng «dữ liệu minh hoạ», chữ to hơn trên màn hình lớn
+
+- Truong: «bỏ mấy dòng dữ liệu minh họa nữa là oke. Với làm chữ to hơn xíu, hơi khó đọc trên màn hình to của tôi».
+- Bỏ dòng ghi chú ở thẻ kết quả mẫu và ba phần thử trên trang chủ; hai phần thử ở trang Cách hoạt động chỉ còn câu giải thích. Lời giới thiệu «Thử xếp cả trường» nay nói đây là trường mô phỏng, vì phần đó nêu con số.
+- Cỡ chữ toàn web: 18 px từ màn 1360 px, 20 px từ 1840 px, 24 px từ 2400 px (trước đây luôn 16 px). Điện thoại và màn nhỏ không đổi.
+- `web/src/app/globals.css`, `web/src/components/ResultBlock.tsx`, `web/src/components/trang/*Demo.tsx`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px5_mo_phong.test.ts`, `web/tests/px9_trang_chu.test.ts` (đổi theo yêu cầu).
+
 ## 2026-12-23 — PX21 (web): thêm khối cơ bản và chuyển động ở trang chủ
 
 - Truong: «Thêm animation nữa, nhìn hơi đơn giản, thêm modern primitive».

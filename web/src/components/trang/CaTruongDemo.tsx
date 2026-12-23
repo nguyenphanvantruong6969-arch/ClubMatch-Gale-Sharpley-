@@ -191,7 +191,6 @@ export default function CaTruongDemo() {
           </ol>
         <button type="button" className="btn btn-secondary mp-nut" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
       </div>
-      <p className="mp-mau"><strong>{t("truong.moPhong")}</strong> {t("truong.phieuBan")}</p>
     </div>
   );
 }
