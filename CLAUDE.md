@@ -29,6 +29,9 @@ Truong is usually away. A turn that ends on a question stalls the work for hours
 - One push per batch of fixes: a push cancels the branch's running CI (Python suite ~40 min wall).
 - Red: read only failing jobs (log tail ≤ 100 lines), group by root cause, reproduce with related tests, fix the cause. Max 3 rounds per failure, then "Needs Truong" and continue other work. Never skip/xfail/loosen a test, push empty commits or close/reopen to retrigger.
 
+## Design laws (Truong, 2026-12-23: never forget them)
+Before any change to web UI, CSS or copy: read `DESIGN.md` section 8 and finish its checklist, including looking at the real page in Chromium at 360 and 1280 px. In short: stable alignment, few colors, one highlight per view, comfortable spacing, positive wording, few rounded boxes, answered prompts disappear. Never weaken `web/tests/px24_luat_thiet_ke.test.ts`.
+
 ## Judgment rules (no check can catch these)
 1. Every new parameter defaults to the old behaviour.
 2. Priority must never depend on preference rank or a previous run's outcome (anti-endogeneity, strategy-proofness) — not in `compute_club_priority`, not upstream via scores or flags. Only exception: default medals may come from rank order at the registration layer when every student can override them (FA-DAA D2).

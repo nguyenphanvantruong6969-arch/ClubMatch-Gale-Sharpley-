@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return privateMetadata(locale, "/register-school");
 }
 
-const CHIP: Record<string, string> = { cho: "chip chip-selective", duyet: "chip chip-ok", tu_choi: "chip", huy: "chip" };
+const CHIP: Record<string, string> = { cho: "chip chip-can", duyet: "chip chip-ok", tu_choi: "chip", huy: "chip" };
 
 /** D7: một thầy cô đăng ký trường của mình; quản trị nền tảng duyệt rồi người nộp thành quản trị của trường. */
 export default async function Page({ params, searchParams }: {

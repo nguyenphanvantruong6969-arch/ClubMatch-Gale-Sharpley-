@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-23 — PX24 (web): luật thiết kế
+
+- Truong: «Hạn chế các vuông bo tròn», «chỉ làm nổi bật ở những chỗ nổi bật», «thêm design law để sau khi thiết kế không bao giờ quên», «cookies nếu mà chọn xong thì phải ẩn».
+- `DESIGN.md` mục 8: sáu quy tắc của Truong, bảng định luật UX (Hick, Von Restorff, Proximity, Fitts, Miller, Tesler, Peak-End) và danh sách kiểm trước khi xong. `CLAUDE.md` nhắc đọc mục này trước mọi việc giao diện. Test `px24_luat_thiet_ke` giữ phần máy kiểm được.
+- Góc 2 px và 4 px thay cho 6 px và 10 px, bỏ nhãn dạng viên thuốc. Danh sách ở các cổng là hàng kẻ mảnh thay cho hộp.
+- Màu: vàng chỉ còn ở bốc thăm và danh sách chờ; nút tài khoản ở đầu trang không tô màu khi đã đăng nhập; bỏ vạch màu bên cạnh ở thông báo.
+- Hàng CLB có cột rộng cố định, mép trái thẳng nhau; khoảng cách giữa các mục ở cổng gọn hơn.
+- Cookie: chọn xong là ẩn hẳn (trước đây thanh «Đã lưu» nằm lại mãi khi mở từ chân trang); «Chọn từng loại» thành liên kết, Từ chối và Chấp nhận vẫn ngang hàng.
+- Lời báo lỗi nói cách làm tiếp thay cho «không hợp lệ».
+- `web/src/app/{tokens,globals,ui}.css`, `web/src/components/{BangDongYCookie,TaiKhoanNav}.tsx`, `web/src/components/ho_so/`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/px24_luat_thiet_ke.test.ts`, `web/tests/ck1_hop_dong_y.test.ts`.
+
 ## 2026-12-23 — QL1 và QL2 (web): rà lại thiết kế
 
 - Truong: «audit lại design của QL1 + QL2», «deslop».

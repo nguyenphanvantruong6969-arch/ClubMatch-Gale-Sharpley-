@@ -16,6 +16,7 @@
   .gy-thanh,
   .gy-vuong,
   .nav-hover,
+  .medal-tag,
   .notice,
   .notice-info,
   .placeholder-box,
@@ -56,16 +57,30 @@
 
   /* QL1 / QL2: hàng sổ (tên, dữ kiện, tỉ lệ có mặt) và ghi chú bàn giao. Đường kẻ mảnh thay cho hộp. */
   .cham { display: inline-flex; align-items: center; min-block-size: var(--tap); }
-  .hang-ds { list-style: none; margin: 0; padding: 0; max-inline-size: 48rem; border-block-end: 1px solid var(--border); }
-  .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-md); align-items: baseline; }
+  .hang-ds { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--border); }
+  .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: baseline; }
   .hang, .ghi { padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
-  .hang:has(> .hang-chinh > .hang-ten > a) { padding-block-start: 0; }
-  .hang-chinh, .ghi { display: grid; gap: var(--s-2xs); justify-items: start; }
+  .hang:has(> .hang-ten > a) { padding-block: 0 var(--s-sm); }
+  .hang > .hang-phu, .hang-them { grid-column: 1 / -1; }
+  .hang-so { grid-area: 1 / 2; }
+  .hang-ten > a { padding-block: var(--s-xs); }
+  .hang > .hang-cot { display: grid; grid-template-columns: 1fr 1fr; }
+  .hang-them { margin-block-start: var(--s-xs); }
+  .hang-them, .ghi { display: grid; gap: var(--s-2xs); justify-items: start; }
+  /* Màn rộng: tên, bốn cột dữ kiện và tỉ lệ nằm trên một dòng, cột rộng cố định nên mọi hàng thẳng nhau. */
+  @media (min-width: 60rem) {
+    .hang { grid-template-columns: minmax(0, 1fr) 36rem 8rem; }
+    .hang > .hang-cot { grid-area: 1 / 2; grid-template-columns: 7rem 8rem 9rem 1fr; }
+    .hang-so { grid-area: 1 / 3; }
+    .hang-them { margin-block-start: 0; }
+    .hang:has(> .hang-ten > a) { padding-block: 0; }
+    .hang:has(> .hang-ten > a):has(> .hang-them) { padding-block-end: var(--s-xs); }
+  }
   .hang-ten { font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .hang-phu { display: flex; flex-wrap: wrap; gap: 0 var(--s-md); color: var(--text-2); font-size: var(--fs-label); }
   .hang-ly-do { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
-  .hang-so { display: grid; justify-items: end; color: var(--text-2); font-size: var(--fs-label); }
-  .hang-so strong { color: var(--text); font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
+  .hang-so { justify-self: end; white-space: nowrap; color: var(--text-2); font-size: var(--fs-label); }
+  .hang-so strong { color: var(--text); font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; }
   .ghi-o { display: grid; gap: var(--s-sm); margin-block: var(--s-xs); max-inline-size: var(--measure); }
   .ghi-o dt { color: var(--text-2); font-size: var(--fs-label); font-weight: 500; }
   .ghi-o dd { margin: 0; }
@@ -102,9 +117,9 @@
     padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); border: 1px solid var(--border);
     background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-lift); font-size: var(--fs-label);
   }
-  .toast-ok { border-inline-start: 4px solid var(--ok); }
-  .toast-info { border-inline-start: 4px solid var(--focus); }
-  .toast-loi { border-inline-start: 4px solid var(--danger); background: var(--danger-wash); }
+  .toast-ok { border-color: var(--ok); }
+  .toast-info { border-color: var(--text-2); }
+  .toast-loi { border-color: var(--danger); background: var(--danger-wash); }
   .toast-x { min-inline-size: 2rem; min-block-size: 2rem; background: none; border: 0; border-radius: var(--r-sm); color: var(--text-2); font-size: 1.25rem; line-height: 1; cursor: pointer; }
   .toast-x:hover { background: var(--surface-2); color: var(--text); }
 }

@@ -34,7 +34,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
               <li key={o.id} className="notice-item">
                 <p className="notice-text">
                   <strong>{t("cho.coCho", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}</strong>{" "}
-                  {o.rank ? <span className="chip chip-selective">{t("nguyenVong", { nv: o.rank })}</span> : null}
+                  {o.rank ? <span className="chip">{t("nguyenVong", { nv: o.rank })}</span> : null}
                 </p>
                 <p>{t("cho.han", { het: fmt.format(new Date(o.het_luc)) })}</p>
                 <p className="muted">{cu ? t("cho.roiChoCu", { clb: tenClb(cu) }) : t("cho.chuaCoChoCu")}</p>

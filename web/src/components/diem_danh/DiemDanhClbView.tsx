@@ -89,7 +89,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay }: {
                       const s = b.diem[h.membership_id];
                       return <td key={b.id}>{s ? <abbr title={tt(`trangThai.${s}`)}>{KY[s]}</abbr> : <span className="muted">-</span>}</td>;
                     })}
-                    <td>{canTraCho(h.vang_gan_day) ? <span className="chip chip-selective">{h.vang_gan_day}</span> : h.vang_gan_day}</td>
+                    <td>{canTraCho(h.vang_gan_day) ? <span className="chip chip-can">{h.vang_gan_day}</span> : h.vang_gan_day}</td>
                   </tr>
                 ))}
               </tbody>

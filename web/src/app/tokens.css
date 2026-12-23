@@ -74,9 +74,9 @@
   --s-2xl: 4rem;
 
   /* Shape, depth, motion */
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-pill: 999px;
+  --r-sm: 2px;      /* PX24: góc gần vuông */
+  --r-md: 4px;
+  --r-pill: 999px;  /* chỉ cho hình tròn thật và thanh tiến độ, không cho nhãn hay nút */
   --tap: 48px;
   --shadow-lift: 0 1px 2px oklch(0.215 0 0 / 0.08), 0 8px 24px oklch(0.215 0 0 / 0.10);
   --shadow-sheet: 0 -1px 0 var(--c-hairline), 0 -8px 24px oklch(0.215 0 0 / 0.06);

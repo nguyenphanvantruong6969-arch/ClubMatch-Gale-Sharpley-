@@ -60,7 +60,7 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
   }
   return (
     <div className={lop}>
-      <a href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></a>
+      <a href={tt.trang} className="btn btn-secondary"><ChuCoDinh khoa="myPage" /></a>
       <Link href="/sign-out" className={kieu === "dau" ? "btn btn-secondary cd-rong" : "btn btn-secondary"}><ChuCoDinh khoa="signOut" /></Link>
     </div>
   );
