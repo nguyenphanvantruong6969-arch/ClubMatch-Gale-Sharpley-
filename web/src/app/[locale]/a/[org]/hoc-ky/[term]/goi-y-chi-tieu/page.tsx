@@ -1,0 +1,59 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import ThongBao from "@/components/hoc_ky/ThongBao";
+import TrangCan from "@/components/hoc_ky/TrangCan";
+import GoiYChiTieu from "@/components/phan_bo/GoiYChiTieu";
+import Skeleton from "@/components/ui/Skeleton";
+import { layPhien } from "@/lib/auth/phien";
+import type { Rest } from "@/lib/db/rest";
+import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
+import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
+import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { tinhGoiY } from "@/lib/phan_bo/chay_goi_y";
+import { gocHamPython } from "@/lib/phan_bo/goc";
+import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { thuThayDoi } from "./actions";
+
+export const dynamic = "force-dynamic";
+/** Động cơ xếp lại cả trường sau từng bước, có thể tới gần một phút với trường lớn. */
+export const maxDuration = 60;
+
+/** CT2: gợi ý chuyển chỗ giữa các CLB cùng buổi cho kỳ sau. Khung trang hiện ngay, phần tính được gửi sau (Suspense). */
+export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
+  const { locale, org, term } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "hocKy" });
+  const g = await getTranslations({ locale, namespace: "hocKy.goiYChiTieu" });
+  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  if (!SLUG.test(org) || !UUID.test(term)) return khong;
+  const p = await layPhien();
+  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  const [o, h, quyen] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term), p.rest.rpc<boolean>("term_admin", { t: term })]);
+  if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id || quyen.data !== true) return khong;
+  const daCongBo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("PUBLISHED");
+  return (
+    <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("congBang.veXep")}</a>
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
+        <h1>{g("tieuDe")}</h1>
+        <p className="lede">{g("lede")}</p>
+      </div>
+      {!daCongBo ? <ThongBao loai="info" tieuDe={g("chuaCongBo")} /> : (
+        <Suspense fallback={<div className="gy"><p role="status">{g("dangTinh")}</p><Skeleton kieu="tieude" /><Skeleton kieu="the" dong={3} /></div>}>
+          <KhoiGoiY rest={p.rest} token={p.token} locale={locale} term={term} />
+        </Suspense>
+      )}
+    </div>
+  );
+}
+
+async function KhoiGoiY({ rest, token, locale, term }: { rest: Rest; token: string; locale: string; term: string }) {
+  const t = await getTranslations({ locale, namespace: "hocKy" });
+  const g = (k: string, v?: Record<string, string | number>) => t(`goiYChiTieu.${k}` as never, v as never);
+  const goc = gocHamPython();
+  const kq = goc ? await tinhGoiY({ rest, token }, term, goc, null) : null;
+  if (kq?.ok && kq.data) return <GoiYChiTieu d={kq.data} g={g} thu={thuThayDoi} an={{ locale, term }} />;
+  const l = kq ? kq.errors[0] ?? { code: "loi_chung", params: {} } : { code: "chua_cau_hinh", params: {} };
+  return <ThongBao loai="err" tieuDe={l.code === "khong_tim_thay" ? g("khongCoGoi") : moTaLoi((k, v) => t(k as never, v as never), l, (k) => t.has(k as never))} />;
+}

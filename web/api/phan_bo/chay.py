@@ -70,32 +70,41 @@ def goi_tu_kiem(du_lieu, rows):
     return {"du_lieu": an, "ket_qua": kq, "bam_ket_qua": bam_ket_qua(kq)}
 
 
+def mo_va_nap(du_lieu, tam):
+    """Mở CSDL tạm trong thư mục `tam`, bật luật như "Chốt và xếp" rồi nạp Sổ nhập. `(api, None)` hoặc `(None, phản hồi lỗi)`."""
+    dk2, dk_sx = xuat._nap_dong_co()
+    try:
+        b64 = dk_sx.so_nhap_b64_tu_dk(du_lieu, trang_tri=False)   # P1: không tô hàng trống, nhanh ~5×
+    except dk2.LoiBanMau as e:
+        return None, _loi("dk_khong_xuat_duoc", detail="; ".join(e.loi[:3]))
+    import api as api_mod
+    import cau_hinh_ws as ch
+    api = api_mod.PipelineAPI(os.path.join(tam, "app.db"))
+    cfg = ch.doc_cau_hinh(api.db_path)
+    luat = dict(cfg.get("rules") or {})
+    if not all(luat.get(k) for k in LUAT_BAT):
+        luat.update({k: True for k in LUAT_BAT})
+        ch.ghi_cau_hinh(api.db_path, {**cfg, "rules": luat})
+    nap = api.import_so_nhap(b64)
+    if not nap["ok"]:
+        return None, {"ok": False, "data": None, "errors": nap["errors"]}
+    return api, None
+
+
 def xep(du_lieu, seed, thu_muc_tam=None):
     """JSON `dinhDang` 1 + hạt giống -> kết quả xếp của động cơ kiosk. Không đụng mạng, không đụng Neon."""
     if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= SEED_TOI_DA:
         return _loi("dk_chot_seed_sai")
     if not isinstance(du_lieu, dict):
         return _loi("tep_khong_hop_le", path="du_lieu")
-    dk2, dk_sx = xuat._nap_dong_co()
-    try:
-        b64 = dk_sx.so_nhap_b64_tu_dk(du_lieu, trang_tri=False)   # P1: không tô hàng trống, nhanh ~5×
-    except dk2.LoiBanMau as e:
-        return _loi("dk_khong_xuat_duoc", detail="; ".join(e.loi[:3]))
-    import api as api_mod
-    import cau_hinh_ws as ch
+    xuat._nap_dong_co()
     import fa_ly_do
     ten_clb = {c.get("ma"): c.get("ten") or "" for c in du_lieu.get("clb") or []}
     tam = tempfile.mkdtemp(prefix="c1_", dir=thu_muc_tam)
     try:
-        api = api_mod.PipelineAPI(os.path.join(tam, "app.db"))
-        cfg = ch.doc_cau_hinh(api.db_path)
-        luat = dict(cfg.get("rules") or {})
-        if not all(luat.get(k) for k in LUAT_BAT):
-            luat.update({k: True for k in LUAT_BAT})
-            ch.ghi_cau_hinh(api.db_path, {**cfg, "rules": luat})
-        nap = api.import_so_nhap(b64)
-        if not nap["ok"]:
-            return {"ok": False, "data": None, "errors": nap["errors"]}
+        api, loi = mo_va_nap(du_lieu, tam)
+        if loi:
+            return loi
         kq = api.run_pipeline(seed=seed)
         if not kq["ok"]:
             return {"ok": False, "data": None, "errors": kq["errors"]}

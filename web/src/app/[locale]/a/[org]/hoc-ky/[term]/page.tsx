@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
+import TangCho from "@/components/hoc_ky/TangCho";
 import PhaseBar from "@/components/hoc_ky/PhaseBar";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import XoaCoXacNhan from "@/components/hoc_ky/XoaCoXacNhan";
@@ -8,12 +9,13 @@ import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
+import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { cauHoiXoaBuoi } from "@/lib/hoc_ky/xoa_buoi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
-  chuyenGiaiDoanAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, taoNhomDuTru, xoaBuoi,
+  chuyenGiaiDoanAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, xoaBuoi,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +50,7 @@ export default async function Page({ params, searchParams }: {
   const loiThu = thu && !thu.ok ? thu.errors.map((e) => moTaLoi(tt, e, coMa)) : [];
   const sanSangSoanBuoi = hocKy.phase === "SETUP" || hocKy.phase === "PRECHECK";
   const nhomGhiDuoc = GIAI_DOAN.indexOf(hocKy.phase) <= GIAI_DOAN.indexOf("DEMAND_REVIEW");
+  const nhuCau = hocKy.phase === "DEMAND_REVIEW" ? await docNhuCau(p.rest, term) : null;
   const nhan = Object.fromEntries(GIAI_DOAN.map((g) => [g, gd(g)])) as Record<GiaiDoan, string>;
   const buoiTen = new Map(d.buoi.map((b) => [b.id, b.label]));
   const gvTen = new Map(d.giaoVien.map((g) => [g.user_id, g.name]));
@@ -155,6 +158,7 @@ export default async function Page({ params, searchParams }: {
 
       <section className="section" aria-labelledby="clb">
         <h2 id="clb">{t("chiTiet.clbTieuDe")}</h2>
+        {nhuCau && <p className="muted">{t("nhuCau.moTa")}</p>}
         {d.clb.length === 0 ? <p className="muted">{t("chiTiet.clbChuaCo")}</p> : (
           <ul className="club-rows">
             {d.clb.map((c) => {
@@ -169,6 +173,9 @@ export default async function Page({ params, searchParams }: {
                     <span className="muted">{buoiTen.get(c.day_id)} · {t("chung.chiTieu")}: {c.capacity ?? t("chung.chiTieuTuDo")}</span>
                     {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet")}</span>}
                   </div>
+                  {nhuCau && c.capacity !== null && (
+                    <TangCho locale={locale} action={tangChoAction} an={{ locale, org, term }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={nhuCau.get(c.id)} />
+                  )}
                   {canDuyet && sanSangSoanBuoi && (
                     <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
                       <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.duyetNut")}</button><span className="muted">{t("chiTiet.duyetHint")}</span></form>

@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { tangCho } from "@/lib/hoc_ky/nhu_cau";
 import { layPhien } from "@/lib/auth/phien";
 import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
@@ -46,4 +47,16 @@ export async function luuPhieu(f: FormData) {
     },
   });
   redirect(urlVoiFlash(goc, r.ok ? { ok: "ketQuaLuu", params: { loai: kq.loai } } : { loi: r.errors[0] }));
+}
+
+/** CT2: người phụ trách tăng chỗ CLB của mình ở giai đoạn Xem nhu cầu (RLS chỉ cho CLB được gán). */
+export async function tangChoAction(f: FormData) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/t/${org}`);
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  const r = await tangCho(p.rest, chuoi(f, "id"), chuoi(f, "cho"));
+  redirect(urlVoiFlash(goc, r.ok && r.data ? { ok: "daTangCho", params: r.data } : { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

@@ -872,3 +872,6 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX14** — Trang đầu: ô lợi ích và tính năng lên trước, phần tự thử xuống cuối · S · chờ duyệt (22/12/2026).
 - **PX15** — Trang đầu theo ảnh Truong gửi: bỏ tiêu đề lợi ích, khoảng cách, chữ xám đậm hơn, demo giáo viên · S · chờ CI (22/12/2026).
 - **PX16** — Hình cả trường: chấm rơi như cát, tràn khi cột đầy, theo dõi một hạt · S · chờ duyệt (22/12/2026).
+
+## CT2 (web) — Gợi ý chỉ tiêu (thêm 22/12/2026; Truong: «Làm gợi ý chỉ tiêu»)
+- **CT2** — Bảng nhu cầu và ô tăng chỗ ở giai đoạn Xem nhu cầu; trang Gợi ý chỉ tiêu cho kỳ sau, xếp thử từng bước ở chế độ huy chương (luật CT1) · M · chờ CI (22/12/2026).

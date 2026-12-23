@@ -1485,11 +1485,12 @@ function datTabConQl(ten, tuyChon) {
     luuTabConQl(muon);
   }
   if (ten === "cach_xep" && typeof paTai === "function") paTai();   /* CB1-L3: làm mới khung văn bản phương án */
-  /* UX4-L2: tab nằm trong "Thêm ▾" thì nút Thêm hiện trạng thái đang chọn; chọn xong thì đóng menu. */
+  /* UX4-L2: tab nằm trong "Thêm ▾" thì nút Thêm hiện trạng thái đang chọn; NGƯỜI DÙNG chọn xong (`luu`) thì đóng menu.
+     Dữ liệu về muộn cũng gọi hàm này (capNhatTabConQl): khi đó để yên menu người dùng vừa mở. */
   const nutThem = el("qlNutThem");
   if (nutThem) {
     nutThem.classList.toggle("is-chon", !!document.querySelector('#qlThemMenu [role=tab][aria-selected="true"]'));
-    dongMenuThemQl();
+    if (opt.luu) dongMenuThemQl();
   }
 }
 
