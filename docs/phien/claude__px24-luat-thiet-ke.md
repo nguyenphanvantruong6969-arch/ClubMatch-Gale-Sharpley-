@@ -16,13 +16,13 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
   `kiem_nhanh.py` 7/7 locally.
 - In progress / half-finished: nothing.
 - Tests: `cd web && npx vitest run`. `md3_phat_ma` has a 10 s time limit and can fail when the machine is busy; it passes alone.
-- Open problems: only six pages were viewed in Chromium (home, FAQ, terms list, club status, club record, teacher attendance), with
-  mock data. Student registration form, student result page and the other portal pages were not viewed after the change.
+- Open problems: eight pages were viewed in Chromium with mock data (home, FAQ, terms list, club status, club record, teacher
+  attendance, student registration step 1, student result). Other portal pages were not viewed after the change.
 
 ## Decisions and gotchas (keep short)
 - "higgs law" was read as Hick's Law.
 - Radius 2 px / 4 px. `--r-pill` only for true circles and thin bars.
-- Gold (`chip-selective`) only for the draw and the waitlist; "needs attention" is `chip-can` (ink, bold).
+- Gold (`chip-draw`) only for the draw and the waitlist; "needs attention" is `chip-can` (ink, bold).
 - Cookie: hides at once; the saved message is for screen readers only. Reject and Accept stay equal; the footer link stays (withdrawal).
 - Uneven gaps in the top nav are reserved width so VN / EN does not shift; left as is.
 - Web copy may not contain a literal `%` (test `i18n`); pass it as a parameter. No middle dot in new text (Truong, 2026-12-23).
@@ -31,7 +31,7 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
 
 ## Next steps (ordered)
 1. Read CI results on #157 when they arrive; fix red (max 3 rounds per failure).
-2. View the student registration form and result page in Chromium at 360 and 1280 px; fix what breaks section 8.
+2. View the remaining portal pages (challenges, members, allocation, registration steps 2 and 3) when touching them.
 3. After #156 merges, point #157 at main and check the diff.
 
 ## Files touched

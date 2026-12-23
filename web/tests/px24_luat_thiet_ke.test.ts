@@ -51,7 +51,9 @@ describe("PX24: luật thiết kế (DESIGN.md mục 8)", () => {
 
   it("vàng chỉ dành cho bốc thăm và danh sách chờ", () => {
     const duoc = /components\/ui\/Badge\.tsx$|ket_qua\/DanhSachCho\.tsx$|ket-qua\/page\.tsx$/;
-    expect(tsx.filter((f) => f.chu.includes("chip-selective") && !duoc.test(f.ten)).map((f) => f.ten)).toEqual([]);
+    expect(tsx.filter((f) => f.chu.includes("chip-draw") && !duoc.test(f.ten)).map((f) => f.ten)).toEqual([]);
+    // màu vàng không gắn với loại câu lạc bộ: lớp chip-<loại> sinh từ dữ liệu không được có kiểu riêng
+    for (const { ten, chu } of css) expect(chu, ten).not.toMatch(/\.chip-(selective|limited|free)\b/);
   });
 
   it("báo lỗi không trách người dùng", () => {

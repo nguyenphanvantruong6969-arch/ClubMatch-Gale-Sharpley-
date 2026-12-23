@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return privateMetadata(locale, "/s/[org]");
 }
 
-const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-selective", chuaVao: "chip", khongMo: "chip" };
+const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-draw", chuaVao: "chip", khongMo: "chip" };
 
 /**
  * C2/UX2: kết quả câu lạc bộ của chính học sinh, mỗi buổi MỘT thẻ lớn: "Bạn vào CLB X", nguyện vọng mấy, lý do bằng lời, rồi một

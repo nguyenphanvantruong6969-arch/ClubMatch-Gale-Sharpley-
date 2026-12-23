@@ -41,7 +41,7 @@ describe("QL1 tình hình CLB", () => {
 
   it("vàng chỉ dành cho bốc thăm, hàng không đóng hộp (DESIGN.md)", () => {
     for (const p of ["src/app/[locale]/a/[org]/hoc-ky/[term]/tinh-hinh-clb/page.tsx", "src/components/ho_so/HangClb.tsx", "src/components/ho_so/HoSoClbView.tsx"]) {
-      expect(readFileSync(join(process.cwd(), p), "utf-8")).not.toMatch(/chip-selective|notice-item/);
+      expect(readFileSync(join(process.cwd(), p), "utf-8")).not.toMatch(/chip-draw|notice-item/);
     }
   });
 
