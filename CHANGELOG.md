@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23 — QL2 (web): «Hồ sơ CLB» qua các học kỳ
+
+- Mỗi CLB có một hồ sơ (`club_goc`). Sao chép học kỳ giữ liên kết; dữ liệu cũ chỉ được nối khi tên CLB xuất hiện đúng một lần ở cả kỳ nguồn và bản sao. Admin trường nối / tách được (có nhật ký).
+- Trang hồ sơ: số liệu từng học kỳ (chỉ từ khi công bố), khảo sát tuần 3 theo ngưỡng 5 câu của BS1, ghi chú bàn giao (việc làm tốt, khó khăn, gợi ý; tối đa 1000 ký tự mỗi ô). Không có tên hay mã học sinh; học sinh và phụ huynh không xem được.
+- Ghi chú giữ tới khi admin trường hoặc người viết xoá; nhật ký không chép nội dung; không vào xuất nghiên cứu (LT3). Không gì ở đây đi vào phân bổ.
+- `web/neon/migrations/20261223110000_ql2_ho_so_clb.sql`, `web/src/lib/phan_bo/ho_so.ts`, `web/src/components/ho_so/`, `web/src/app/[locale]/{a/[org]/hoc-ky/[term],t/[org]}/ho-so-clb/`, liên kết ở trang tình hình CLB và danh sách điểm danh của giáo viên.
+- Tests: `tests/test_ql2_ho_so_clb.py`, `web/tests/ql2_ho_so.test.ts`, `tests/test_bm2_quet_definer.py` (thêm dữ liệu gieo cho hai bảng mới).
+
 ## 2026-12-23 — QL1 (web): «Tình hình CLB»
 
 - Trang chỉ đọc cho admin trường (từ khi công bố kết quả): mỗi CLB có tỉ lệ có mặt, xu hướng 3 buổi gần nhất so với 3 buổi trước, buổi điểm danh cuối và cờ «cần xem» (lâu chưa điểm danh từ 14 ngày, tỉ lệ giảm từ 15 điểm, từ 3 học sinh và 20 % sĩ số hay vắng). CLB cần xem nằm trên, không xếp hạng.

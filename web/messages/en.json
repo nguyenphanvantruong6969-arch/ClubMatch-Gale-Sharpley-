@@ -791,7 +791,12 @@
       "daHuyXoaMaTrung": "Deletion request cancelled. The old code now belongs to another student, so please set a new one for this student.",
       "daMoKhoa": "Emergency access opened for this school for 1 hour. The school's admins can see it.",
       "daDongMoKhoa": "Access closed.",
-      "daTangCho": "{clb} now has {so} seats."
+      "daTangCho": "{clb} now has {so} seats.",
+      "daThemBanGiao": "Note saved.",
+      "daSuaBanGiao": "Changes saved.",
+      "daXoaBanGiao": "Note deleted.",
+      "daNoiHoSo": "Records linked.",
+      "daTachHoSo": "Record separated."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1024,7 +1029,8 @@
       "ct1_buoc_khong_hop_le": "Choose two different clubs and enter at least 1 seat.",
       "ct1_clb_la": "Seats cannot be moved for this club. Choose a club with a seat limit.",
       "ct1_khac_buoi": "Seats can only move between clubs in the same session.",
-      "ct1_cap_qua_thap": "The club giving seats must keep at least {toi_thieu}. Move fewer seats."
+      "ct1_cap_qua_thap": "The club giving seats must keep at least {toi_thieu}. Move fewer seats.",
+      "ho_so_trung_hoc_ky": "This term already has another club on that record."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1386,6 +1392,47 @@
         "nhieu_hoc_sinh_vang": "Many students absent"
       },
       "giaiThich": "No recent record means 14 days or more. Falling means the last 3 sessions are at least 15 points below the previous 3. Many absent means at least 3 students and at least 20 per cent of the club missed at least 2 of the last 3 sessions without leave. A club with no session yet is counted from the publication date, or from the calendar start if that is later."
+    },
+    "hoSo": {
+      "tieuDe": "Club record",
+      "lede": "The same club across terms. Handover notes help the next teacher start faster.",
+      "moHoSo": "Record",
+      "veTinhHinh": "Back to club status",
+      "veDiemDanh": "Back to attendance",
+      "lichSu": "Terms",
+      "chuaXep": "Not published",
+      "chuaDiemDanh": "Not recorded",
+      "loai": "Type",
+      "sucChua": "Capacity {n}",
+      "hocSinh": "Students: {n}",
+      "soBuoi": "Sessions: {n}",
+      "tiLe": "Attendance rate: {n}",
+      "khaoSat": "Week 3 survey: {n} answers. Average satisfaction {diem} out of 5. {lai} would choose it again.",
+      "khaoSatAn": "The survey has fewer than 5 answers so it is not shown.",
+      "ghiChu": "Handover notes",
+      "chuaCoGhiChu": "No notes yet.",
+      "viecTot": "What worked well",
+      "khoKhan": "Difficulties",
+      "goiY": "Advice for the next person",
+      "themTieuDe": "Add a note",
+      "nhac": "Do not write students' names or private matters.",
+      "giuLau": "Notes are kept until a school admin or the author deletes them.",
+      "them": "Save note",
+      "sua": "Edit",
+      "luuSua": "Save changes",
+      "xoa": "Delete",
+      "xacNhanXoa": "Delete note",
+      "cauHoiXoa": "Delete this note?",
+      "huy": "Cancel",
+      "nguoiViet": "Written by {ten}",
+      "noiTieuDe": "Link records between terms",
+      "noiMoTa": "Link only when you are sure it is the same club. Notes about this club move with it.",
+      "chonHoSo": "Record from another term",
+      "noi": "Link to this record",
+      "khongCoUngVien": "No records left to link.",
+      "tach": "Separate from this record",
+      "xacNhanTach": "Separate",
+      "cauHoiTach": "Give this term's club a record of its own?"
     }
   },
   "auth": {

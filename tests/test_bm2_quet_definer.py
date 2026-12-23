@@ -132,6 +132,10 @@ insert into public.club (id, term_id, day_id, name, description, type, capacity,
   ('%(club)s', '%(term)s', '%(day)s', '%(tag)s CLB robot', '%(tag)s mo ta', 'SELECTIVE', 10, true, '{"x": "%(tag)s"}', '%(user_admin)s'),
   ('%(club2)s', '%(term)s', '%(day)s', '%(tag)s CLB co vua', '%(tag)s mo ta', 'LIMITED', 5, true, '{}', '%(user_admin)s');
 insert into public.club_staff (club_id, user_id) values ('%(club)s', '%(user_staff)s');
+insert into public.club_goc (id, org_id, name) values ('%(club)s', '%(org)s', '%(tag)s CLB goc');
+update public.club set goc_id = '%(club)s' where id = '%(club)s';
+insert into public.club_ban_giao (org_id, goc_id, club_id, term_name, author_id, viec_tot)
+  values ('%(org)s', '%(club)s', '%(club)s', '%(tag)s hoc ky', '%(user_staff)s', '%(tag)s ghi chu');
 insert into public.registration (id, term_id, membership_id, status, submitted_at) values
   ('%(reg)s', '%(term)s', '%(ms)s', 'submitted', now() - interval '40 days');
 insert into public.preference (registration_id, term_id, day_id, club_id, rank) values
