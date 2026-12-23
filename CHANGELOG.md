@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23 — PX19 (web): khối hình, phóng to nhỏ và phản hồi khi chạm ở trang chủ
+
+- Truong: «thêm một tí animation… modern primitive, zoom to nhỏ và positive feedback khi chạm vào».
+- Mỗi ô nhỏ có một khối phẳng ở góc (tròn, vuông, bán nguyệt, tam giác, thoi). Rê chuột: ô và khối phóng nhẹ. Chạm: ô lún rồi nảy lên, khối nở ra và chuyển xanh, nhãn «Trúng nguyện vọng 2» nảy, hai mươi cột chấm nhún thành sóng. Nút ở phần mở đầu và phần đăng ký trường cũng phóng nhẹ và nảy.
+- `web/src/components/trang/LuoiCham.tsx`, `ChamNay.css` (mới), `LoiIch.tsx`, `DESIGN.md`. Không thêm thư viện. Vuốt để cuộn không tính là chạm; giảm chuyển động thì chỉ đổi màu.
+- Tham khảo cách làm (tự viết lại, không chép mã): Tommyapi/tommy-motion, MaggieAppleton/maggieappleton.com-V3 PR 261, Manjil100/tactile-ui.
+- Tests: `web/tests/px19_cham_nay.test.ts`.
+
 ## 2026-12-23 — PX18 (web): lời các ô lợi ích ở trang chủ theo ảnh Truong đánh dấu
 
 - Bỏ hẳn ba dòng bị gạch: «Hết hạn nộp mới xếp…», «Phụ huynh hỏi…», «Dữ liệu mô phỏng…» (dòng cuối chỉ bỏ ở ô lợi ích; mô phỏng cuối trang vẫn ghi).

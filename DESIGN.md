@@ -124,10 +124,15 @@ Two registers share the tokens:
   one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
   then the three **Small Demos** (PX12); all data labelled illustrative.
   **Opened logo (PX17, chosen by Truong 2026-12-23):** the hero's right side holds the logo enlarged: a clay disc, the choice list in the middle, lines to ten named clubs, one chosen in ink; behind it one small Clay Wash circle and one ink square. Flat primitives only: still, no shadow, no gradient. Its text stays at Label / Body size and never scales with the picture.
+  **Touch feedback (PX19, asked for by Truong 2026-12-23):** each small benefit box holds one flat primitive (circle, square,
+  half circle, triangle, diamond) in its corner, behind the text, in Clay Wash. A mouse over the box zooms it slightly
+  (1.015) and the primitive more; a press sinks the box (0.98) and it springs back (420 ms, about 8 % overshoot) while the primitive
+  grows and turns OK Wash, the Placed chip pops and the 20 columns bounce in a wave. `scale` only, so nothing beside it moves.
+  Nothing plays by itself. Reduced motion keeps the colour change only.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
-  heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow, scroll reveal). The one moving
-  thing is the algorithm simulation, because it shows the product. Never delay the LCP text (no opacity 0 start).
+  heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow, scroll reveal). Only two things
+  move: the algorithm simulation, because it shows the product, and the touch feedback below. Never delay the LCP text (no opacity 0 start).
 
 Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
 (max 72rem) with an optional side panel in `paper-shade` from 1024 px. Spacing varies for rhythm: tight inside a

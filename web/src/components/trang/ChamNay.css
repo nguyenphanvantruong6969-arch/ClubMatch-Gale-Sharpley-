@@ -1,0 +1,51 @@
+/* PX19 (Truong, 2026-12-23): khối cơ bản, phóng to / thu nhỏ và phản hồi khi chạm ở trang chủ.
+   Ô không phải liên kết nên chỉ nhúc nhích nhẹ; `scale` không đẩy phần tử bên cạnh (SP1).
+   Giảm chuyển động: chỉ còn đổi màu. Chuột: rê là phóng nhẹ. Cảm ứng: chỉ phản hồi khi chạm (`data-cham` từ LuoiCham). */
+
+.o { position: relative; isolation: isolate; transition: border-color var(--t-base) ease; }
+.o[data-cham] { border-color: var(--text-2); }
+.o-chinh[data-cham] { border-color: transparent; }
+
+/* Khối hình ở góc ô, nằm sau chữ; lúc nghỉ gọn trong lề ô (--s-lg) nên không chạm chữ. Màu phẳng, cùng họ với logo mở ra (PX17). */
+.o[data-hinh] { overflow: clip; }
+.o[data-hinh]::after {
+  content: ""; position: absolute; z-index: -1; inset: auto calc(-1 * var(--s-xs)) calc(-1 * var(--s-xs)) auto;
+  inline-size: 2rem; block-size: 2rem; background: var(--selected); transition: background-color var(--t-base) ease;
+}
+.o[data-hinh="tron"]::after { border-radius: 50%; }
+.o[data-hinh="ban-nguyet"]::after { border-radius: var(--r-pill) var(--r-pill) 0 0; }
+.o[data-hinh="tam-giac"]::after { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.o[data-hinh="thoi"]::after { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.o[data-hinh][data-cham]::after { background: var(--ok-wash); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .o, .o[data-hinh]::after, .o .chip, .o-hinh .o-nay, .hero .btn, .cta-grid .btn { --nay: 420ms; }
+
+  /* Thả ra thì nảy (lò xo, quá đà khoảng 8 %); nhấn xuống thì nhanh và gọn. */
+  .o { transition: scale var(--nay) var(--ease-out), border-color var(--t-base) ease; }
+  .o[data-hinh]::after { transition: scale var(--nay) var(--ease-out), background-color var(--t-base) ease; }
+  .o .chip { transition: scale var(--nay) var(--ease-out); }
+  .o-hinh .o-nay { transform-box: fill-box; transform-origin: 50% 100%; transition: scale var(--nay) var(--ease-out); transition-delay: calc(var(--i) * 14ms); }
+  .hero .btn, .cta-grid .btn { transition: scale var(--nay) var(--ease-out), background-color var(--t-fast), color var(--t-fast), box-shadow var(--t-base) var(--ease-out); }
+  @supports (transition-timing-function: linear(0, 1)) {
+    .o, .o[data-hinh]::after, .o .chip, .o-hinh .o-nay, .hero .btn, .cta-grid .btn {
+      transition-timing-function: linear(0, 0.061 4%, 0.206 8%, 0.387 12%, 0.613 17%, 0.803 22%, 0.963 28%, 1.050 34%, 1.082 40%, 1.079 46%, 1.056 53%, 1.029 60%, 1.003 70%, 0.993 82%, 1), ease, ease, ease;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .o:hover { scale: 1.015; }
+    .o-chinh:hover { scale: 1.006; }
+    .o[data-hinh]:hover::after { scale: 1.6; }
+    .hero .btn:hover, .cta-grid .btn:hover { scale: 1.03; }
+  }
+
+  .o[data-cham] { scale: 0.98; transition-duration: 120ms; transition-timing-function: var(--ease-out); }
+  .o-chinh[data-cham] { scale: 0.992; }
+  .o[data-hinh][data-cham]::after { scale: 2.6; }
+  .o[data-cham] .chip { scale: 1.08; }
+  .o-chinh[data-cham] .o-nay { scale: 1 0.94; transition-delay: 0ms; transition-duration: 120ms; transition-timing-function: var(--ease-out); }
+  .hero .btn:active, .cta-grid .btn:active { scale: 0.96; transform: none; transition-duration: 120ms; transition-timing-function: var(--ease-out); }
+}
+
+@media print { .o[data-hinh]::after { display: none; } }
