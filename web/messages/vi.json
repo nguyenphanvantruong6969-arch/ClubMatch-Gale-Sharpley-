@@ -132,6 +132,22 @@
       "register": "Đăng ký trường mới",
       "researchLink": "Dự án nghiên cứu của học sinh"
     },
+    "logoLon": {
+      "moTa": "Hình logo ClubMatch phóng lớn: phiếu nguyện vọng ở giữa, nối tới các câu lạc bộ xung quanh.",
+      "phieu": "Nguyện vọng",
+      "clb": [
+        "Cờ vua",
+        "Robot",
+        "Sân khấu",
+        "Tranh biện",
+        "Thiên văn",
+        "Làm vườn",
+        "Bóng rổ",
+        "Nhiếp ảnh",
+        "Guitar",
+        "Báo chí"
+      ]
+    },
     "loiIch": {
       "title": "Trường được lợi gì",
       "chinh": {

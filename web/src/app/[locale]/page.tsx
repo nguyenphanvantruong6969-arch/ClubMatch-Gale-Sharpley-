@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
+import LogoLon from "@/components/trang/LogoLon";
 import LoiIch from "@/components/trang/LoiIch";
 import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -43,6 +44,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             <Link href="/register-school">{t("hero.register")}</Link>
             <Link href="/research">{t("hero.researchLink")}</Link>
           </div>
+          <LogoLon />
         </div>
       </section>
 

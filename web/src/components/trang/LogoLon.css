@@ -1,0 +1,29 @@
+/* PX17: logo mở ra ở phần mở đầu. Chỉ khối cơ bản, màu phẳng, không bóng, không chuyển động.
+   Chữ giữ cỡ rem (không co theo hình), vị trí tính theo phần trăm nên điện thoại vẫn đọc được. */
+@layer components {
+  .logo-lon { position: relative; inline-size: 100%; max-inline-size: 30rem; aspect-ratio: 1; container-type: inline-size; }
+  .logo-lon svg { display: block; inline-size: 100%; block-size: 100%; }
+  .ll-nen { fill: var(--brand); }
+  .ll-vuong { fill: var(--text); }
+  .ll-tron { fill: var(--selected); }
+  .logo-lon g { fill: var(--surface-raised); stroke: var(--surface-raised); stroke-width: 2.5; }
+  .logo-lon g.la-chon { fill: var(--text); stroke: var(--text); stroke-width: 8; }
+  .ll-clb {
+    position: absolute; translate: -50% -50%; padding: 0.25rem 0.75rem; border-radius: var(--r-pill);
+    background: var(--surface-raised); color: var(--text); font-size: var(--fs-label); font-weight: 600; line-height: 1.4; white-space: nowrap;
+  }
+  .ll-clb.la-chon { background: var(--text); color: var(--surface-raised); }
+  .ll-phieu {
+    position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; gap: 0.125rem;
+    padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); background: var(--surface-raised); white-space: nowrap;
+  }
+  .ll-phieu > span { color: var(--text-2); font-size: var(--fs-label); }
+  .ll-phieu b { display: flex; gap: var(--s-xs); font-size: var(--fs-body); font-weight: 600; }
+  .ll-phieu i { color: var(--action); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+  @container (max-width: 21rem) {
+    .ll-clb { padding-inline: 0.5rem; }
+    .ll-phieu { padding: var(--s-xs) var(--s-sm); }
+  }
+  /* Màn rất hẹp: chỉ ghi tên ba nguyện vọng, các câu lạc bộ khác còn chấm như trên logo. */
+  @container (max-width: 19rem) { .ll-clb:nth-of-type(n + 4) { display: none; } .ll-phieu b { line-height: 1.4; } }
+}

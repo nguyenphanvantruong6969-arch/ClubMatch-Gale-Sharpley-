@@ -132,6 +132,22 @@
       "register": "Register a new school",
       "researchLink": "A student research project"
     },
+    "logoLon": {
+      "moTa": "The ClubMatch logo, enlarged: a list of choices in the middle, linked to the clubs around it.",
+      "phieu": "Your choices",
+      "clb": [
+        "Chess",
+        "Robotics",
+        "Drama",
+        "Debate",
+        "Astronomy",
+        "Gardening",
+        "Basketball",
+        "Photography",
+        "Guitar",
+        "Journalism"
+      ]
+    },
     "loiIch": {
       "title": "What your school gets",
       "chinh": {
