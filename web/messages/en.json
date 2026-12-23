@@ -1371,26 +1371,21 @@
       "chuaCongBo": "This page opens after results are published.",
       "khongCoClb": "This term has no clubs yet.",
       "cot": {
-        "clb": "Club",
-        "buoi": "Session day",
         "hocSinh": "Students",
         "soBuoi": "Sessions",
         "buoiCuoi": "Last session",
-        "tiLe": "Attendance rate",
-        "xuHuong": "Trend",
-        "canXem": "Needs a look"
+        "tiLe": "Attendance rate"
       },
       "chuaDiemDanh": "Not recorded",
       "luot": "Present {co}. Absent {vang}. Excused {phep}.",
       "xuHuong": "Last 3 sessions {cuoi}. Previous 3 {truoc}.",
       "chuaDuBuoi": "Needs 6 sessions",
-      "khongCo": "Nothing found",
       "co": {
         "lau_chua_diem_danh": "No recent record",
         "giam": "Attendance falling",
         "nhieu_hoc_sinh_vang": "Many students absent"
       },
-      "giaiThich": "No recent record means 14 days or more. Falling means the last 3 sessions are at least 15 points below the previous 3. Many absent means at least 3 students and at least 20 per cent of the club missed 2 of the last 3 sessions without leave."
+      "giaiThich": "No recent record means 14 days or more. Falling means the last 3 sessions are at least 15 points below the previous 3. Many absent means at least 3 students and at least 20 per cent of the club missed at least 2 of the last 3 sessions without leave. A club with no session yet is counted from the publication date, or from the calendar start if that is later."
     }
   },
   "auth": {

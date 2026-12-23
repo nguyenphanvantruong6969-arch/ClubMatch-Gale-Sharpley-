@@ -49,48 +49,30 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {dau}
       <p className="muted">{t("tinhHinh.luuY")}</p>
       {clb.length === 0 ? <p>{t("tinhHinh.khongCoClb")}</p> : (
-        <div className="table-wrap">
-          <table className="progress-table">
-            <caption className="visually-hidden">{t("tinhHinh.tieuDe")}</caption>
-            <thead>
-              <tr>
-                {(["clb", "canXem", "tiLe", "xuHuong", "buoiCuoi", "soBuoi", "hocSinh", "buoi"] as const).map((k) => (
-                  <th scope="col" key={k}>{t(`tinhHinh.cot.${k}`)}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {clb.map((c) => {
-                const pt = phanTram(c.ti_le);
-                const cuoi = phanTram(c.ti_le_3_cuoi);
-                const truoc = phanTram(c.ti_le_3_truoc);
-                return (
-                  <tr key={c.id}>
-                    <th scope="row"><a href={`${goc}/diem-danh/${c.id}`}>{c.name}</a></th>
-                    <td>
-                      {c.co.length === 0 ? <span className="muted">{t("tinhHinh.khongCo")}</span>
-                        : c.co.map((x) => <span key={x} className="chip chip-selective">{t(`tinhHinh.co.${x}`)}</span>)}
-                    </td>
-                    <td>
-                      {pt === null ? t("tinhHinh.chuaDiemDanh") : (
-                        <>
-                          <strong>{pt}%</strong>
-                          <br />
-                          <span className="hint">{t("tinhHinh.luot", { co: c.co_mat, vang: c.vang, phep: c.vang_phep })}</span>
-                        </>
-                      )}
-                    </td>
-                    <td>{cuoi === null || truoc === null ? <span className="muted">{t("tinhHinh.chuaDuBuoi")}</span> : t("tinhHinh.xuHuong", { cuoi: `${cuoi}%`, truoc: `${truoc}%` })}</td>
-                    <td>{c.buoi_cuoi ? ngayHien(c.buoi_cuoi, locale) : t("tinhHinh.chuaDiemDanh")}</td>
-                    <td>{c.so_buoi}</td>
-                    <td>{c.so_em}</td>
-                    <td>{c.buoi ?? ""}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <ul className="notice-list">
+          {clb.map((c) => {
+            const pt = phanTram(c.ti_le);
+            const cuoi = phanTram(c.ti_le_3_cuoi);
+            const truoc = phanTram(c.ti_le_3_truoc);
+            return (
+              <li key={c.id} className="notice-item">
+                <p className="notice-text"><a href={`${goc}/diem-danh/${c.id}`}><strong>{c.name}</strong></a></p>
+                {c.co.length > 0 && (
+                  <p className="row">{c.co.map((x) => <span key={x} className="chip chip-selective">{t(`tinhHinh.co.${x}`)}</span>)}</p>
+                )}
+                <p className="notice-text">
+                  {pt === null ? t("tinhHinh.chuaDiemDanh")
+                    : <>{t("tinhHinh.cot.tiLe")}: <strong>{pt}%</strong>. {t("tinhHinh.luot", { co: c.co_mat, vang: c.vang, phep: c.vang_phep })}</>}
+                </p>
+                <p className="notice-text">{cuoi === null || truoc === null ? t("tinhHinh.chuaDuBuoi") : t("tinhHinh.xuHuong", { cuoi: `${cuoi}%`, truoc: `${truoc}%` })}</p>
+                <p className="notice-meta muted">
+                  {[c.buoi, `${t("tinhHinh.cot.hocSinh")}: ${c.so_em}`, `${t("tinhHinh.cot.soBuoi")}: ${c.so_buoi}`,
+                    c.buoi_cuoi ? `${t("tinhHinh.cot.buoiCuoi")}: ${ngayHien(c.buoi_cuoi, locale)}` : null].filter(Boolean).join(" · ")}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
       )}
       <p className="hint">{t("tinhHinh.giaiThich")}</p>
     </div>

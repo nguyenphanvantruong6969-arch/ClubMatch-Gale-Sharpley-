@@ -162,6 +162,14 @@ def test_lau_chua_diem_danh_theo_lich(pg, tu_lui, den_toi, co):  # noqa: F811
     assert ("lau_chua_diem_danh" in _clb(pg, pre)["co"]) is co
 
 
+def test_co_lich_nhung_khong_co_ngay_cong_bo_thi_khong_doan(pg):  # noqa: F811
+    assert _clb(pg, _san(pg) + _lich(40, 10))["co"] == []
+
+
+def test_hoc_ky_khong_co_clb(pg):  # noqa: F811
+    assert _goi(pg, _san(pg) + "delete from public.club where term_id = '%s'; " % TD)["data"]["clb"] == []
+
+
 def _xu_huong(cuoi_co_mat, truoc_co_mat):
     """20 em, 6 buổi: 3 buổi trước mỗi buổi `truoc_co_mat`/20, 3 buổi cuối `cuoi_co_mat`/20."""
     pre = _them_hs(19)

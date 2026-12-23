@@ -70,7 +70,7 @@ begin
            case when bt.so_buoi >= 2 * c_buoi_xet then m.cuoi_co_mat::numeric / nullif(m.cuoi_tat_ca, 0) end as cuoi,
            case when bt.so_buoi >= 2 * c_buoi_xet then m.truoc_co_mat::numeric / nullif(m.truoc_tat_ca, 0) end as truoc,
            -- mốc đếm: buổi cuối, chưa có thì ngày công bố; lịch sinh hoạt bắt đầu muộn hơn thì đếm từ đó
-           case when coalesce(bt.buoi_cuoi, v_cong_bo) is null and v_tu is null then null
+           case when coalesce(bt.buoi_cuoi, v_cong_bo) is null then null
                 else greatest(coalesce(bt.buoi_cuoi, v_cong_bo), v_tu) end as moc
       from public.club c
       join public.session_day d on d.id = c.day_id

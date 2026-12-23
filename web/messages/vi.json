@@ -1371,26 +1371,21 @@
       "chuaCongBo": "Trang này mở sau khi công bố kết quả.",
       "khongCoClb": "Học kỳ chưa có câu lạc bộ nào.",
       "cot": {
-        "clb": "Câu lạc bộ",
-        "buoi": "Buổi",
         "hocSinh": "Học sinh",
         "soBuoi": "Số buổi",
         "buoiCuoi": "Buổi gần nhất",
-        "tiLe": "Tỉ lệ có mặt",
-        "xuHuong": "Xu hướng",
-        "canXem": "Cần xem"
+        "tiLe": "Tỉ lệ có mặt"
       },
       "chuaDiemDanh": "Chưa điểm danh",
       "luot": "Có mặt {co}. Vắng {vang}. Vắng có phép {phep}.",
       "xuHuong": "3 buổi gần nhất {cuoi}. 3 buổi trước {truoc}.",
       "chuaDuBuoi": "Cần đủ 6 buổi",
-      "khongCo": "Chưa thấy gì",
       "co": {
         "lau_chua_diem_danh": "Lâu chưa điểm danh",
         "giam": "Tỉ lệ có mặt giảm",
         "nhieu_hoc_sinh_vang": "Nhiều học sinh vắng"
       },
-      "giaiThich": "Lâu chưa điểm danh nghĩa là từ 14 ngày trở lên. Tỉ lệ giảm nghĩa là 3 buổi gần nhất thấp hơn 3 buổi trước từ 15 điểm phần trăm. Nhiều học sinh vắng nghĩa là từ 3 học sinh và từ 20 phần trăm sĩ số CLB vắng không phép 2 trong 3 buổi gần nhất."
+      "giaiThich": "Lâu chưa điểm danh nghĩa là từ 14 ngày trở lên. Tỉ lệ giảm nghĩa là 3 buổi gần nhất thấp hơn 3 buổi trước từ 15 điểm phần trăm. Nhiều học sinh vắng nghĩa là từ 3 học sinh và từ 20 phần trăm sĩ số CLB vắng không phép ít nhất 2 trong 3 buổi gần nhất. CLB chưa có buổi nào thì đếm từ ngày công bố kết quả. Lịch sinh hoạt bắt đầu muộn hơn thì đếm từ ngày đó."
     }
   },
   "auth": {
