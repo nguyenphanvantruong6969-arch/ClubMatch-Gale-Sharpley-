@@ -1,7 +1,7 @@
 # QL1 + QL2 protocol (web) — club management after allocation
 
 Follow `_GIAO_THUC_GON.md` size M: one Sonnet coder on `claude/ql1-ql2-quan-ly-clb`, one PR, checker (Sonnet subagent, read-only)
-at the end of each item. Order: QL1, commit, QL2, commit. No kiosk change. QL3–QL6 are NOT approved: do not build them.
+at the end of each item. Order: QL1, commit, QL2, commit. No kiosk change. QL3–QL6 were approved by Truong later (2026-12-23), see section 5.
 
 ## 0. Rules that apply to both
 - Read-only on allocation. Nothing here may reach `compute_club_priority`, scores, flags, reserves, So nhap export or seat offers
@@ -60,3 +60,10 @@ Today `club` belongs to one term and `sao_chep_hoc_ky` makes unrelated copies.
 
 ## 4. Done
 CLAUDE.md "Done = all five". Do NOT merge: Truong reviews first. Both items in CHANGELOG, TIEN_DO, registry status.
+
+## 5. QL3–QL6 (approved 2026-12-23, built on `claude/px24-luat-thiet-ke`)
+Same rules as section 0, except that students see their own officer work, participation record and events. Parents see none of it.
+- QL3: only staff write the session log; a future date stores a plan only.
+- QL4: one leader, two deputies; officers record today and 7 days back and never override a teacher; drafts need a teacher to send.
+- QL5: confirmation stores a snapshot; only confirmed records are printable.
+- QL6: staff or school admin propose; only a school admin approves; registration needs an active phase; capacity is enforced.

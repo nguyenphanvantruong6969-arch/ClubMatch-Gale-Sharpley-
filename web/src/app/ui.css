@@ -57,6 +57,7 @@
 
   /* QL1 / QL2: hàng sổ (tên, dữ kiện, tỉ lệ có mặt) và ghi chú bàn giao. Đường kẻ mảnh thay cho hộp. */
   .cham { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+  label.cham { gap: var(--s-xs); }
   .hang-ds { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--border); }
   .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: baseline; }
   .hang, .ghi { padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }

@@ -12,12 +12,12 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
 - [ ] CI green; Truong reviews; no merge without Truong
 
 ## Current state (overwrite each handoff)
-- Done so far: everything in the plan above except CI and review. Last code commit passed 1254 web tests, lint, typecheck, build and
-  `kiem_nhanh.py` 7/7 locally.
-- In progress / half-finished: nothing.
-- Tests: `cd web && npx vitest run`. `md3_phat_ma` has a 10 s time limit and can fail when the machine is busy; it passes alone.
-- Open problems: eight pages were viewed in Chromium with mock data (home, FAQ, terms list, club status, club record, teacher
-  attendance, student registration step 1, student result). Other portal pages were not viewed after the change.
+- PX24 done. Truong then asked for QL3, QL4, QL5, QL6 (2026-12-23); built on this branch, so PR #157 carries them too.
+- Protocol: `QL_GIAO_THUC.md` section 5. One read-only checker ran; its findings are fixed.
+- New pages viewed in Chromium at 360 and 1280 px (dark and empty at 360) with mock data only.
+- Tests: `tests/test_ql3_6_cong_cu_clb.py`, `web/tests/ql3_6_cong_cu_clb.test.ts`.
+- Migrations 20261224100000 to 130000 have NOT been run on the main Neon branch.
+- PX24 follow-up (registration cards, action bar) merged; eight PX24 pages were viewed, the other portal pages were not.
 
 ## Decisions and gotchas (keep short)
 - "higgs law" was read as Hick's Law.
@@ -45,3 +45,5 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-23 | Opus | Laws, guard test, restyle, PR #157 | CI pending, Truong reviews |
+| 2026-12-23 | Sonnet | QL3 to QL6, checker fixes, PR #157 updated | CI pending, Truong reviews |
+| 2026-12-23 | Opus | UI fixes for QL3 to QL6 (Truong: «Sửa giao diện QL3-QL6») | no SQL; viewed with mock data at 360 / 1280, light / dark |

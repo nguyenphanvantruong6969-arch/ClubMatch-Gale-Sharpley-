@@ -234,6 +234,7 @@ export default async function Page({ params, searchParams }: {
           <p className="row-actions">
             <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>{t("diemDanh.moTrang")}</a>
             <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>{t("tinhHinh.moTrang")}</a>
+            <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/su-kien`)}>{t("suKien.mo")}</a>
           </p>
         </section>
       )}

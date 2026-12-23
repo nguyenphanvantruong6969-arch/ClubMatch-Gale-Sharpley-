@@ -67,3 +67,18 @@ describe("PX24: luật thiết kế (DESIGN.md mục 8)", () => {
     expect(c).toMatch(/if \(che === "an"\) return daLuu \? <p className="visually-hidden" role="status">/);
   });
 });
+
+describe("PX24: các trang QL3 đến QL6", () => {
+  it("bảng phải điền hết thì không bị cắt ngang", () => {
+    for (const p of ["src/components/diem_danh/DiemDanhClbView.tsx", "src/app/[locale]/s/[org]/ban-can-su/page.tsx"]) expect(doc(p), p).toContain("table-wrap bang-du");
+    expect(doc("src/app/globals.css")).toMatch(/\.table-wrap\.bang-du \{ max-block-size: none; \}/);
+  });
+
+  it("biểu mẫu đề xuất dài nằm trong mục gấp, chỉ mở sẵn khi chưa có sự kiện", () => {
+    expect(doc("src/components/cong_cu_clb/DsSuKien.tsx")).toContain("<details className=\"gy-mo\" open={d.su_kien.length === 0}>");
+  });
+
+  it("ô tròn và ô vuông dùng màu của hệ thống thiết kế", () => {
+    expect(doc("src/app/globals.css")).toMatch(/input\[type="radio"\], input\[type="checkbox"\] \{ accent-color: var\(--text\); \}/);
+  });
+});

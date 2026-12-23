@@ -32,7 +32,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? ` · ${hk.name}` : ""}</p>
+        <p className="eyebrow">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
@@ -45,6 +45,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <h2 id="thong-bao-clb">{t("thongBaoClb.tieuDe")}</h2>
           <p className="muted">{t("thongBaoClb.moTa")}</p>
           <p><a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thong-bao-clb`)}>{t("thongBaoClb.nut")}</a></p>
+        </section>
+      )}
+      {hk && r?.ok && (
+        <section className="section" aria-labelledby="su-kien">
+          <h2 id="su-kien">{h("suKien.tieuDe")}</h2>
+          <p className="muted">{h("suKien.moTaMuc")}</p>
+          <p><a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/su-kien`)}>{h("suKien.mo")}</a></p>
         </section>
       )}
       {hk && r?.ok && (

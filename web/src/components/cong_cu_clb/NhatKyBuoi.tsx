@@ -1,0 +1,53 @@
+import { getTranslations } from "next-intl/server";
+import { ghiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
+import { BUOI_MAX, ngayHien, type NhatKy } from "@/lib/phan_bo/cong_cu_clb";
+
+/** QL3: nội dung, địa điểm, thời lượng của buổi đang chọn (kế hoạch nếu là ngày tới), ngay trên màn hình điểm danh. */
+export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: string; d: NhatKy; ngay: string; an: React.ReactNode }) {
+  const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
+  const b = d.buoi.find((x) => x.ngay === ngay);
+  const toi = ngay > d.hom_nay;
+  return (
+    <details className="gy-mo" open={toi}>
+      <summary>{toi ? t("keHoach") : t("nhatKy")}</summary>
+      <form action={ghiBuoiAction} className="form-grid" key={ngay}>
+        {an}
+        <div className="field">
+          <label htmlFor="b-nd">{t("noiDung")}</label>
+          <textarea id="b-nd" name="noi_dung" rows={3} maxLength={BUOI_MAX.noiDung} defaultValue={b?.noi_dung} />
+        </div>
+        <div className="field">
+          <label htmlFor="b-dd">{t("diaDiem")}</label>
+          <input id="b-dd" name="dia_diem" type="text" maxLength={BUOI_MAX.diaDiem} defaultValue={b?.dia_diem} />
+        </div>
+        <div className="field">
+          <label htmlFor="b-phut">{t("soPhut")}</label>
+          <input id="b-phut" name="so_phut" type="number" min={1} max={BUOI_MAX.soPhut} defaultValue={b?.so_phut ?? ""} />
+          <span className="hint">{t("soPhutGoiY")}</span>
+        </div>
+        <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("luu")}</button></div>
+      </form>
+    </details>
+  );
+}
+
+export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
+  if (d.buoi.length === 0) return null;
+  const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
+  return (
+    <details className="gy-mo">
+      <summary>{t("cacBuoi", { n: d.buoi.length })}</summary>
+      <ul className="notice-list">
+        {d.buoi.map((b) => (
+          <li key={b.ngay} className="notice-item">
+            <p className="notice-text"><strong>{ngayHien(b.ngay, locale)}</strong>{b.ngay > d.hom_nay ? ` (${t("sapToi")})` : ""}</p>
+            {b.noi_dung && <p className="giu-dong">{b.noi_dung}</p>}
+            {(b.dia_diem || b.so_phut) && (
+              <p className="muted">{[b.dia_diem, b.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", ")}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
