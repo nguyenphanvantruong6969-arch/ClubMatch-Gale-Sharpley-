@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, type ComponentProps, type MouseEvent } from "react";
+import { useLayoutEffect, useState, type MouseEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useParams } from "next/navigation";
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { LOCALES } from "@/i18n/config";
 
 /**
@@ -13,10 +14,11 @@ import { LOCALES } from "@/i18n/config";
  * position; the NEW tree's layout effect (before its first paint) sets `html[data-giu-yen]` and scrolls back.
  * PX23: the two languages cross-fade (View Transition). The flag stays until the next real page change: clearing it on
  * a timer made every entrance animation replay about a second after the switch.
+ * Uses next/link with the final path: the next-intl Link never prefetches a language change and sends vi through `/vi` plus a redirect.
  */
 type DoiNgonNgu = { y: number; t: number; xong?: () => void };
 /** Trang mới tới muộn hơn mức này thì thôi giữ hình cũ, để trang không bị đứng. */
-const CHO_TRANG_MOI = 900;
+const CHO_TRANG_MOI = 400;
 const KHOA = "__cmDoiNgonNgu";
 
 /** Ghi vị trí cuộn; nếu trình duyệt có View Transition thì giữ hình cũ tới khi trang mới sẵn sàng rồi mờ dần sang. */
@@ -39,6 +41,9 @@ export default function LocaleSwitch() {
   const current = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  // Chuột tới gần, chạm hoặc focus: tải sẵn cả trang của ngôn ngữ kia, để lúc bấm không phải chờ máy chủ. Không tải khi chưa ai cần.
+  const [san, setSan] = useState(false);
+  const taiSan = () => setSan(true);
   // `[org]` etc. on portal pages; the locale itself comes from the Link's `locale` prop.
   const params = Object.fromEntries(Object.entries(useParams<Record<string, string>>()).filter(([k]) => k !== "locale"));
   // Sang trang khác (không phải đổi ngôn ngữ): hiệu ứng vào trang chạy lại bình thường.
@@ -71,17 +76,17 @@ export default function LocaleSwitch() {
       window.removeEventListener("keydown", thoi);
     };
   }, [current]);
-  const href = { pathname, params } as ComponentProps<typeof Link>["href"];
+  const duong = (l: (typeof LOCALES)[number]) => getPathname({ href: { pathname, params } as Parameters<typeof getPathname>[0]["href"], locale: l });
   return (
-    <div role="group" aria-label={t("label")} className="lang-switch">
+    <div role="group" aria-label={t("label")} className="lang-switch" onPointerEnter={taiSan} onTouchStart={taiSan} onFocus={taiSan}>
       {LOCALES.map((l) => (
         <Link
           key={l}
-          href={href}
-          locale={l}
+          href={duong(l)}
           scroll={false}
+          prefetch={san && l !== current}
           onClick={(e) => {
-            if (l !== current) chuyen(e, () => router.push(href as Parameters<typeof router.push>[0], { locale: l, scroll: false }));
+            if (l !== current) chuyen(e, () => router.push(duong(l), { scroll: false }));
           }}
           lang={l}
           hrefLang={l}

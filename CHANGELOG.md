@@ -5,8 +5,9 @@
 - Truong: «transition of VN / EN and dark and light mode is not smooth yet».
 - Sáng / Đêm: trước đây trình duyệt đổi màu riêng cho từng phần tử, nửa giây chỉ vẽ được khoảng 4 khung. Nay giao diện mới lan ra thành hình tròn từ nút vừa bấm (View Transition, 480 ms).
 - VN / EN: trước đây khoảng 1,2 giây sau khi đổi, cả trang mờ rồi hiện lại và logo chạy lại, vì cờ giữ yên bị gỡ theo giờ. Nay cờ chỉ gỡ khi sang trang khác; chữ mới mờ dần đè lên chữ cũ (260 ms), vị trí cuộn trả lại ngay.
-- Trình duyệt chưa hỗ trợ: Sáng / Đêm đổi màu dần như cũ, VN / EN đổi ngay. Giảm chuyển động: đổi ngay. Mạng chậm: chờ tối đa 0,9 giây rồi thả trang.
-- `web/src/lib/giao_dien/che_do.ts`, `web/src/components/{ChuyenCheDo,LocaleSwitch}.tsx`, `web/src/i18n/navigation.ts`, `web/src/app/{ui,globals}.css`, `web/src/components/trang/MoDau.css`, `DESIGN.md`.
+- EN sang VN trước đây đi vòng qua `/vi` rồi mới về `/`; nay đi thẳng.
+- Trình duyệt chưa hỗ trợ: Sáng / Đêm đổi màu dần như cũ, VN / EN đổi ngay. Giảm chuyển động: đổi ngay. Trang của ngôn ngữ kia được tải sẵn khi chuột tới gần nút hoặc khi chạm; mạng chậm thì chờ tối đa 0,4 giây rồi thả trang.
+- `web/src/lib/giao_dien/che_do.ts`, `web/src/components/{ChuyenCheDo,LocaleSwitch}.tsx`, `web/src/app/{ui,globals}.css`, `web/src/components/trang/MoDau.css`, `DESIGN.md`.
 - Tests: `web/tests/px2_che_do_toi.test.ts`, `web/tests/doi_ngon_ngu.test.ts`.
 
 ## 2026-12-23 — PX22 (web): bỏ các dòng «dữ liệu minh hoạ», chữ to hơn trên màn hình lớn

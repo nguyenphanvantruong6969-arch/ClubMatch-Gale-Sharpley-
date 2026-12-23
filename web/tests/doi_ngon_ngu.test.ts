@@ -51,6 +51,11 @@ describe("PX23: đổi ngôn ngữ mượt", () => {
     expect(src).toContain("prefers-reduced-motion: reduce");
     expect(src).toContain("e.ctrlKey");
   });
+  it("tải sẵn trang ngôn ngữ kia khi chuột tới gần hoặc chạm, chờ tối đa 0,4 giây", () => {
+    expect(src).toContain("prefetch={san && l !== current}");
+    expect(src).toContain("onPointerEnter={taiSan} onTouchStart={taiSan} onFocus={taiSan}");
+    expect(Number(src.match(/CHO_TRANG_MOI = (\d+)/)![1])).toBeLessThanOrEqual(400);
+  });
   it("trả lại vị trí cuộn ngay, không cuộn mượt (cuộn mượt bị ngắt giữa chừng làm trang nhảy)", () => {
     expect(src).toContain('behavior: "instant"');
   });
