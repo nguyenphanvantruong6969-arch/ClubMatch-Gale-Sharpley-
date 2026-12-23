@@ -31,14 +31,14 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
             const pt = phanTram(k.ti_le);
             return (
               <li key={k.club_id} className="notice-item">
-                <p className="notice-text"><strong>{k.term_name}</strong> · {k.name}</p>
+                <p className="notice-text"><strong>{k.term_name}</strong>, {k.name}</p>
                 <p className="notice-meta muted">
-                  {[k.buoi, t(`loai.${k.type}`), k.capacity === null ? null : tt("sucChua", { n: k.capacity })].filter(Boolean).join(" · ")}
+                  {[k.buoi, t(`loai.${k.type}`), k.capacity === null ? null : tt("sucChua", { n: k.capacity })].filter(Boolean).join(", ")}
                 </p>
                 {k.so_em === null ? <p className="notice-text muted">{tt("chuaXep")}</p> : (
                   <p className="notice-text">
                     {[tt("hocSinh", { n: k.so_em }), tt("soBuoi", { n: k.so_buoi ?? 0 }),
-                      pt === null ? tt("chuaDiemDanh") : tt("tiLe", { n: `${pt}%` })].join(" · ")}
+                      pt === null ? tt("chuaDiemDanh") : tt("tiLe", { n: `${pt}%` })].join(", ")}
                   </p>
                 )}
                 {k.so_em !== null && (
@@ -60,7 +60,7 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
             {d.ghi_chu.map((g) => (
               <li key={g.id} className="notice-item">
                 <p className="notice-meta muted">
-                  {[g.ky, g.tac_gia ? tt("nguoiViet", { ten: g.tac_gia }) : null, fmt.format(new Date(g.created_at))].filter(Boolean).join(" · ")}
+                  {[g.ky, g.tac_gia ? tt("nguoiViet", { ten: g.tac_gia }) : null, fmt.format(new Date(g.created_at))].filter(Boolean).join(", ")}
                 </p>
                 {O_GHI_CHU.filter((k) => g[k]).map((k) => (
                   <p key={k} className="giu-dong"><strong>{tt(NHAN_O[k])}:</strong> {g[k]}</p>

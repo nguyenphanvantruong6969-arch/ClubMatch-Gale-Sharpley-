@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <a className="crumb" href={`${goc}/phan-bo`}>← {t("tinhHinh.veXep")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
+        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("tinhHinh.tieuDe")}</h1>
         <p className="lede">{t("tinhHinh.lede")}</p>
       </div>
@@ -58,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <li key={c.id} className="notice-item">
                 <p className="notice-text">
                   <a href={`${goc}/diem-danh/${c.id}`}><strong>{c.name}</strong></a>
-                  {" · "}<a href={`${goc}/ho-so-clb/${c.id}`}>{t("hoSo.moHoSo")}</a>
+                  {" - "}<a href={`${goc}/ho-so-clb/${c.id}`}>{t("hoSo.moHoSo")}</a>
                 </p>
                 {c.co.length > 0 && (
                   <p className="row-actions">{c.co.map((x) => <span key={x} className="chip chip-selective">{t(`tinhHinh.co.${x}`)}</span>)}</p>
@@ -70,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 <p className="notice-text">{cuoi === null || truoc === null ? t("tinhHinh.chuaDuBuoi") : t("tinhHinh.xuHuong", { cuoi: `${cuoi}%`, truoc: `${truoc}%` })}</p>
                 <p className="notice-meta muted">
                   {[c.buoi, `${t("tinhHinh.cot.hocSinh")}: ${c.so_em}`, `${t("tinhHinh.cot.soBuoi")}: ${c.so_buoi}`,
-                    c.buoi_cuoi ? `${t("tinhHinh.cot.buoiCuoi")}: ${ngayHien(c.buoi_cuoi, locale)}` : null].filter(Boolean).join(" · ")}
+                    c.buoi_cuoi ? `${t("tinhHinh.cot.buoiCuoi")}: ${ngayHien(c.buoi_cuoi, locale)}` : null].filter(Boolean).join(", ")}
                 </p>
               </li>
             );

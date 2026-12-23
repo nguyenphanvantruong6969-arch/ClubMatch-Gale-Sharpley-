@@ -25,7 +25,7 @@ export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
             <tr key={c.id}>
               <th scope="row">
                 <a href={href(c.id)}>{c.name}</a>
-                {hoSo && <> · <a href={hoSo.href(c.id)}>{hoSo.nhan}</a></>}
+                {hoSo && <> - <a href={hoSo.href(c.id)}>{hoSo.nhan}</a></>}
               </th>
               <td>{c.so_em}</td>
               <td>{c.so_buoi}</td>

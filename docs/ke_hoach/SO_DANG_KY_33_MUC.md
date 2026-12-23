@@ -879,10 +879,10 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 
 ## QL1–QL6 (web) — Công cụ quản lý CLB sau khi xếp (thêm 23/12/2026; Truong: phát triển thành công cụ hỗ trợ quản lý CLB)
 Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trước; QL3–QL6 chờ phỏng vấn giáo viên, trưởng CLB và ban giám hiệu.
-- **QL1** — Tình hình CLB: tỉ lệ có mặt, xu hướng, CLB lâu chưa điểm danh (chỉ đọc, dữ liệu đã có) · M · chờ CI, Truong duyệt (23/12/2026).
-- **QL2** — Hồ sơ CLB xuyên học kỳ: nối các kỳ, lịch sử, ghi chú bàn giao · M · chờ CI, Truong duyệt (23/12/2026).
-- **QL3** — Kế hoạch và nhật ký buổi, gộp vào màn hình điểm danh · M · chưa duyệt.
-- **QL4** — Ban cán sự CLB: trưởng / phó điểm danh hộ, soạn nháp thông báo để giáo viên duyệt · M · chưa duyệt.
-- **QL5** — Hồ sơ tham gia của học sinh, giáo viên xác nhận, in được · M · chưa duyệt.
-- **QL6** — Sự kiện CLB: đề xuất, duyệt, đăng ký, điểm danh, tổng kết · L · chưa duyệt.
+- **QL1** — Tình hình CLB: tỉ lệ có mặt, xu hướng, CLB lâu chưa điểm danh (chỉ đọc, dữ liệu đã có) (M), chờ CI, Truong duyệt (23/12/2026).
+- **QL2** — Hồ sơ CLB xuyên học kỳ: nối các kỳ, lịch sử, ghi chú bàn giao (M), chờ CI, Truong duyệt (23/12/2026).
+- **QL3** — Kế hoạch và nhật ký buổi, gộp vào màn hình điểm danh (M), chưa duyệt.
+- **QL4** — Ban cán sự CLB: trưởng / phó điểm danh hộ, soạn nháp thông báo để giáo viên duyệt (M), chưa duyệt.
+- **QL5** — Hồ sơ tham gia của học sinh, giáo viên xác nhận, in được (M), chưa duyệt.
+- **QL6** — Sự kiện CLB: đề xuất, duyệt, đăng ký, điểm danh, tổng kết (L), chưa duyệt.
 - Bỏ: thu chi / quỹ, phòng chat, điểm danh khuôn mặt / GPS, bảng xếp hạng. Dữ liệu QL không bao giờ vào ưu tiên xếp (quy tắc 2).
