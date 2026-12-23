@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23 — PX21 (web): thêm khối cơ bản và chuyển động ở trang chủ
+
+- Truong: «Thêm animation nữa, nhìn hơi đơn giản, thêm modern primitive».
+- Quanh logo có sáu khối phẳng: bật lên khi vào trang, đung đưa dưới 5 giây rồi nghỉ, trôi theo chuột xa gần khác nhau, tản ra khi cuộn.
+- Dải gạch hình học mới dưới các ô lợi ích: mười hai ô, xoay vào chỗ khi cuộn tới, xoay một góc vuông khi rê hoặc chạm. Hai mươi cột chấm mọc từ dưới lên; khối ở góc ô trượt vào.
+- `web/src/components/trang/DaiHinh.tsx`, `TheoChuot.tsx`, `KhoiHinh.css` (mới), `LogoLon.tsx`, `LogoLon.css`, `MoDau.css`, `web/src/app/[locale]/page.tsx`, `DESIGN.md`. Không thêm thư viện; giảm chuyển động thì mọi hình đứng yên.
+- Tests: `web/tests/px21_khoi_hinh.test.ts`; `web/tests/px9_trang_chu.test.ts` (mô tả logo nay nằm ở `TheoChuot.tsx`).
+
 ## 2026-12-23 — PX20 (web): logo mở ra khi vào trang, các mục hiện nhẹ khi cuộn
 
 - Truong: «thêm một tí animation UX UI, cho trang đầu giới thiệu luôn. Còn lúc scroll nên có một tí UX nhẹ thôi».

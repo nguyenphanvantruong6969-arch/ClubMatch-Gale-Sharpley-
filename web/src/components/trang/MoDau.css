@@ -2,14 +2,14 @@
    Tiêu đề, lời dẫn và nút không chờ hiệu ứng. Chỉ dùng scale / translate / opacity nên không gì bị đẩy đi (SP1).
    Trình duyệt chưa có hiệu ứng theo cuộn, hoặc máy bật giảm chuyển động: mọi thứ hiện đủ ngay. */
 
-.logo-lon svg circle, .logo-lon svg rect { transform-box: fill-box; transform-origin: 50% 50%; }
+.ll-nen, .ll-tia circle { transform-box: fill-box; transform-origin: 50% 50%; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Mở ra: nền nở, tia vẽ từ phiếu tới từng câu lạc bộ, chấm và tên bật lên, câu lạc bộ được chọn nhấn một nhịp. */
   .ll-nen { animation: md-no 600ms var(--ease-out) backwards; }
   .ll-phieu { animation: md-no 500ms var(--ease-out) 80ms backwards; }
-  .logo-lon line { stroke-dasharray: 1; animation: md-ve 380ms var(--ease-out) calc(260ms + var(--i) * 45ms) backwards; }
-  .logo-lon g circle { animation: md-bat 320ms var(--ease-out) calc(420ms + var(--i) * 45ms) backwards; }
+  .ll-tia line { stroke-dasharray: 1; animation: md-ve 380ms var(--ease-out) calc(260ms + var(--i) * 45ms) backwards; }
+  .ll-tia circle { animation: md-bat 320ms var(--ease-out) calc(420ms + var(--i) * 45ms) backwards; }
   .ll-clb { animation: md-bat 320ms var(--ease-out) calc(460ms + var(--i) * 45ms) backwards; }
   .ll-clb.la-chon { animation: md-bat 320ms var(--ease-out) 460ms backwards, md-nhip 460ms var(--ease-out) 1250ms; }
   @keyframes md-no { from { scale: 0.9; opacity: 0.4; } }
@@ -30,12 +30,6 @@
       animation-range: cover 0px cover 30vh;
     }
     @keyframes md-len { from { opacity: 0.35; translate: 0 1.5rem; } }
-
-    /* Hai khối phía sau logo trôi nhẹ khi rời phần mở đầu. */
-    .ll-vuong, .ll-tron { animation: md-troi auto linear both; animation-timeline: scroll(root); animation-range: 0px 80vh; }
-    .ll-tron { animation-name: md-troi-tron; }
-    @keyframes md-troi { to { translate: -14px -18px; rotate: -8deg; } }
-    @keyframes md-troi-tron { to { translate: 16px 26px; } }
   }
 }
 

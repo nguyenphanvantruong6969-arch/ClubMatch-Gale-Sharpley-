@@ -4,6 +4,7 @@ import { use } from "react";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import LogoLon from "@/components/trang/LogoLon";
+import DaiHinh from "@/components/trang/DaiHinh";
 import LoiIch from "@/components/trang/LoiIch";
 import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -52,6 +53,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         <div className="wrap">
           <h2 id="loi-h" className="visually-hidden">{t("loiIch.title")}</h2>
           <LoiIch />
+          <DaiHinh />
         </div>
       </section>
 
