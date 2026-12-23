@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-23 — DT1, DT2 (web): hai lỗi tìm thấy khi diễn tập học kỳ
+
+- DT1: quản trị trường không tạo được học kỳ (báo «không đủ quyền»). Web xin trả lại dòng vừa chèn, mà quyền đọc `term` lại tra chính bảng `term` nên luôn bị từ chối. Nay chèn mà không xin trả dòng; RLS vẫn chặn người không có quyền.
+- DT2: người vào trường bằng Google hay mã email không có hồ sơ tên, nên ô chọn giáo viên hiện mã. Migration tạo hồ sơ từ tên tài khoản khi vào trường và lấp người cũ. Học sinh có trong danh sách trường vẫn dùng tên trong danh sách.
+- `web/src/lib/db/rest.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/neon/migrations/20261225100000_dt2_ho_so_ten.sql`.
+- Tests: `web/tests/rest.test.ts`, `tests/test_dt2_ho_so_ten.py`.
+
 ## 2026-12-23 — PX26 (web): giữ giao diện Sáng / Đêm khi đổi ngôn ngữ
 
 - Truong báo: đang ở giao diện Đêm, đổi từ tiếng Việt sang tiếng Anh thì trang tự về giao diện Sáng.
