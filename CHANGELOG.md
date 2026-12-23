@@ -20,6 +20,7 @@
 - Màu: vàng chỉ còn ở bốc thăm và danh sách chờ; nút tài khoản ở đầu trang không tô màu khi đã đăng nhập; bỏ vạch màu bên cạnh ở thông báo.
 - Hàng CLB có cột rộng cố định, mép trái thẳng nhau; khoảng cách giữa các mục ở cổng gọn hơn.
 - Cookie: chọn xong là ẩn hẳn (trước đây thanh «Đã lưu» nằm lại mãi khi mở từ chân trang); «Chọn từng loại» thành liên kết, Từ chối và Chấp nhận vẫn ngang hàng.
+- Đăng ký của học sinh: chọn hay bỏ chọn không làm thẻ xê dịch, thanh nút thẳng mép trang, «Chi tiết» thành liên kết, nhãn «Tuyển chọn» hết màu vàng. Kết quả: câu hỏi khảo sát không còn bị đường kẻ gạch ngang.
 - Lời báo lỗi nói cách làm tiếp thay cho «không hợp lệ».
 - `web/src/app/{tokens,globals,ui}.css`, `web/src/components/{BangDongYCookie,TaiKhoanNav}.tsx`, `web/src/components/ho_so/`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/px24_luat_thiet_ke.test.ts`, `web/tests/ck1_hop_dong_y.test.ts`.

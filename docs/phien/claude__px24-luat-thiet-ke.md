@@ -17,11 +17,12 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
 - New pages viewed in Chromium at 360 and 1280 px (dark and empty at 360) with mock data only.
 - Tests: `tests/test_ql3_6_cong_cu_clb.py`, `web/tests/ql3_6_cong_cu_clb.test.ts`.
 - Migrations 20261224100000 to 130000 have NOT been run on the main Neon branch.
+- PX24 follow-up (registration cards, action bar) merged; eight PX24 pages were viewed, the other portal pages were not.
 
 ## Decisions and gotchas (keep short)
 - "higgs law" was read as Hick's Law.
 - Radius 2 px / 4 px. `--r-pill` only for true circles and thin bars.
-- Gold (`chip-selective`) only for the draw and the waitlist; "needs attention" is `chip-can` (ink, bold).
+- Gold (`chip-draw`) only for the draw and the waitlist; "needs attention" is `chip-can` (ink, bold).
 - Cookie: hides at once; the saved message is for screen readers only. Reject and Accept stay equal; the footer link stays (withdrawal).
 - Uneven gaps in the top nav are reserved width so VN / EN does not shift; left as is.
 - Web copy may not contain a literal `%` (test `i18n`); pass it as a parameter. No middle dot in new text (Truong, 2026-12-23).
@@ -30,7 +31,7 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
 
 ## Next steps (ordered)
 1. Read CI results on #157 when they arrive; fix red (max 3 rounds per failure).
-2. View the student registration form and result page in Chromium at 360 and 1280 px; fix what breaks section 8.
+2. View the remaining portal pages (challenges, members, allocation, registration steps 2 and 3) when touching them.
 3. After #156 merges, point #157 at main and check the diff.
 
 ## Files touched

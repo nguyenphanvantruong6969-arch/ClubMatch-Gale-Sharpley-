@@ -4,3 +4,4 @@
 .px6-vao, .px6-tuDo { font-weight: 600; }
 .px6-khongXet { color: var(--text-2); }
 .px6-note { font-size: var(--fs-label); }
+.px6 > h3 { font-weight: 600; }

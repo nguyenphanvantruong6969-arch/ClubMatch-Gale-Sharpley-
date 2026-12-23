@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { traChoAction, traLoiLoiMoiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
 import { conHieuLuc, moChoGiaiDoan, trangThaiHien, type DoiCho, type LoiMoi } from "@/lib/phan_bo/danh_sach_cho";
 
-const CHIP: Record<string, string> = { cho: "chip chip-selective", nhan: "chip chip-ok", tu_choi: "chip", het_han: "chip", huy: "chip" };
+const CHIP: Record<string, string> = { cho: "chip chip-draw", nhan: "chip chip-ok", tu_choi: "chip", het_han: "chip", huy: "chip" };
 
 /**
  * C6: lời mời từ danh sách chờ (nhận / từ chối trong 48 giờ), trả chỗ của mình ở một buổi, và lịch sử đổi chỗ.
