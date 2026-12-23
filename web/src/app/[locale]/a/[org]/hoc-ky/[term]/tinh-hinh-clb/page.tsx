@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                   {" · "}<a href={`${goc}/ho-so-clb/${c.id}`}>{t("hoSo.moHoSo")}</a>
                 </p>
                 {c.co.length > 0 && (
-                  <p className="row">{c.co.map((x) => <span key={x} className="chip chip-selective">{t(`tinhHinh.co.${x}`)}</span>)}</p>
+                  <p className="row-actions">{c.co.map((x) => <span key={x} className="chip chip-selective">{t(`tinhHinh.co.${x}`)}</span>)}</p>
                 )}
                 <p className="notice-text">
                   {pt === null ? t("tinhHinh.chuaDiemDanh")

@@ -112,8 +112,10 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
             </form>
           )}
           {d.ky.length > 1 && (
-            <XoaCoXacNhan action={tachHoSoAction} an={an}
-              nhan={{ xoa: tt("tach"), xacNhan: tt("xacNhanTach"), huy: tt("huy"), cauHoi: tt("cauHoiTach") }} />
+            <div className="row-actions">
+              <XoaCoXacNhan action={tachHoSoAction} an={an}
+                nhan={{ xoa: tt("tach"), xacNhan: tt("xacNhanTach"), huy: tt("huy"), cauHoi: tt("cauHoiTach") }} />
+            </div>
           )}
         </section>
       )}
