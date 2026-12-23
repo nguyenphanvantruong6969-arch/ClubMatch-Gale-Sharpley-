@@ -9,8 +9,8 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - [x] Scene 1: accounts, school application, approval
 - [x] Scene 2: data agreement, 48 students by CSV, personal codes (PDF), staff by invite code
 - [x] Scene 3a: term, 2 days, 6 clubs created
-- [ ] Scene 3b: assign teachers, approve Robotics, teacher setup form, quiz for Robotics
-- [ ] Scene 4: open the portal, 48 students log in with codes on /vao and submit
+- [x] Scene 3b: assign teachers, approve Robotics, teacher setup form, quiz for Robotics
+- [x] Scene 4: open the portal, 48 students log in with codes on /vao and submit
 - [ ] Scene 5: close, demand review (CT2), trial runs, publish
 - [ ] Scene 6: results, appeals, waitlist, round 2, attendance, QL1 to QL6 pages, archive, copy the term
 - [ ] Report to Truong
@@ -19,7 +19,12 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - Done: DT1 (school admin could not create a term) and DT2 (staff had no name) fixed with tests.
 - Checks run: vitest 1280 passed, lint, typecheck; RLS files listed in web.yml before this branch: 2307 passed with the DT2
   migration present; DT2's own file: 8 passed. `next build` not run locally.
-- Rehearsal stopped before assigning teachers; term phase is SETUP.
+- Rehearsal: phase OPEN, 48 of 48 students logged in by code (8 at a time) and 48 of 48 submitted. Next is scene 5.
+- DT5 fixed: after submitting, the "Việc cần làm" block still said "not submitted" (router.refresh added).
+- Full local RLS matrix with DT2 and DT3: 2320 passed.
+- DT4 NOT fixed: PRECHECK to OPEN passes although the Robotics quiz is short of questions (needs 3 easy, has 0; the 3 saved ones are
+  "Vừa"). `kiem_tra_chuyen` only checks setup_answers. Check what a student sees, then gate it in SQL.
+- Medals are only for LIMITED and SELECTIVE clubs; giving one to a FREE club returns `khong_du_quyen` (correct behaviour).
 - DT3 found and fixed: on Neon, `auth.uid()` returns null on the first call of every new database connection, and a statement that
   merely mentions it reads empty claims too. `app.uid()` now reads `request.jwt.claims` only. Never put `auth.*` back in its body.
   Measured on the test branch right after a compute restart: all first calls failed before, 25 of 25 correct after.
@@ -43,7 +48,7 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 ## Next steps
 1. Drive the PR for DT1 to DT3.
 2. Continue at scene 3b.
-3. Look into: middle dots (U+00B7) still in UI text (/super, member list, code sheets), which Truong banned; the CSV import page
+3. Look into: the cookie bar covers the sticky "Tiếp tục" button on a 360 px phone until a choice is made; middle dots (U+00B7) still in UI text (/super, member list, code sheets), which Truong banned; the CSV import page
    says the email column is required although personal codes are meant for students without email.
 4. Ask Truong before applying DT2 and DT3 on the main Neon branch.
 
