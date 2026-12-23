@@ -38,6 +38,12 @@ export function cheDoTiep(che: CheDo): CheDo {
   return che === "light" ? "dark" : "light";
 }
 
+/** Chỉ gọi trong trình duyệt: đặt `data-theme` và màu thanh địa chỉ, không ghi cookie, không hiệu ứng. */
+export function apCheDo(che: CheDo) {
+  document.documentElement.dataset.theme = che;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", MAU_THANH[che]);
+}
+
 let hen: ReturnType<typeof setTimeout> | undefined;
 let luot = 0;
 
@@ -51,8 +57,7 @@ export function datCheDo(che: CheDo, tam?: { x: number; y: number }) {
   const goc = document.documentElement;
   const dat = () => {
     document.cookie = ghiCheDo(che);
-    goc.dataset.theme = che;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", MAU_THANH[che]);
+    apCheDo(che);
     nguoiNghe.forEach((f) => f());
   };
   if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return dat();

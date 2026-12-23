@@ -875,6 +875,7 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX17** — Phần mở đầu trang chủ: logo mở ra (mẫu 1) với khối hình cơ bản, lấp chỗ trống bên phải · S · chờ CI (23/12/2026).
 - **PX24** — Luật thiết kế ghi vào DESIGN.md mục 8 và áp dụng cho cả web, M, chờ CI (23/12/2026).
 - **PX25** — Bảng dữ liệu: tên cột đứng yên, cột số căn phải, in đủ dòng, tìm và lọc danh sách câu lạc bộ, S, chờ CI (23/12/2026).
+- **PX26** — Giữ giao diện Sáng / Đêm khi đổi ngôn ngữ, S, chờ CI (23/12/2026).
 
 ## CT2 (web) — Gợi ý chỉ tiêu (thêm 22/12/2026; Truong: «Làm gợi ý chỉ tiêu»)
 - **CT2** — Bảng nhu cầu và ô tăng chỗ ở giai đoạn Xem nhu cầu; trang Gợi ý chỉ tiêu cho kỳ sau, xếp thử từng bước ở chế độ huy chương (luật CT1) · M · chờ CI (22/12/2026).
