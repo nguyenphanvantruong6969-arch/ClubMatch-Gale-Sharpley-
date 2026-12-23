@@ -3,22 +3,22 @@
 ## Feature / goal
 CT2 (web): seat suggestions for next term, plus demand counts and a raise-seats form in DEMAND_REVIEW.
 Truong: «Làm gợi ý chỉ tiêu», then «copy từ phần mềm kiosk offline và tinh chỉnh lại» (the first page looked poor).
-PR 152, subscribed for events. Do not merge unless Truong says so.
+PR 152, merged into main on 2026-12-23 at Truong's request (merge commit a8d6adf).
 
 ## Plan
 - [x] Python function: suggestions, re-run per step, custom step
 - [x] SQL function `nhu_cau_clb` and the raise-seats form (admin and club staff)
 - [x] Page rebuilt after the kiosk CT1 screen; light, dark and phone checked by screenshot
 - [x] Older kiosk bug found by CI fixed ("Thêm" menu)
-- [ ] CI green on the current head
+- [x] CI green (45 checks) and merged
 - [ ] Truong runs the migration on the main Neon branch
 
 ## Current state
-- Done: everything above that is ticked, pushed. The Vercel preview builds.
-- In progress: waiting for CI on the head that has the "Thêm" menu fix.
-- Tests: `tests/test_ct2_goi_y_web.py` (21), `tests/test_ct2_nhu_cau.py` (17), `web/tests/ct2_*.test.ts`, `tests/test_a13_12_browser_host.py` (9) pass locally.
-- `test_du_lieu_ve_muon_khong_dong_menu_them_dang_mo` (in `tests/test_giao_dien_diem_chuan.py`) has only run on CI: no Python playwright here. The same steps were checked with node playwright.
+- Done: CT2 is on main; Vercel finished the deployment of a8d6adf. No code is half-finished.
+- Tests: `tests/test_ct2_goi_y_web.py` (21), `tests/test_ct2_nhu_cau.py` (17), `web/tests/ct2_*.test.ts`; all passed on CI.
 - Not verified: the page with real data on Vercel and Neon.
+- The migration has not been run on the main Neon branch. Without it the raise-seats form works but shows no counts.
+- This branch now equals main plus this handoff commit. New work needs a new PR.
 - `web/tests/md1_*` and `md3_*` are timing tests; they can fail when the full vitest suite runs on a busy machine and pass alone.
 
 ## Decisions and gotchas
@@ -35,8 +35,8 @@ PR 152, subscribed for events. Do not merge unless Truong says so.
 - `next dev` writes `web/AGENTS.md`; delete it, do not commit it.
 
 ## Next steps
-1. CI red: read the failing job, fix the cause, one push. CI green: report to Truong, leave the PR open.
-2. Remind Truong once about the migration.
+1. Truong runs `web/neon/migrations/20261222100000_ct2_nhu_cau_clb.sql` on the main Neon branch.
+2. Truong looks at the page on a published term; fix what they report in a new PR.
 
 ## Files touched
 - web/api/phan_bo/goi_y_chi_tieu.py, chay.py, web/vercel.json: engine function, shared loader, Vercel entry
@@ -54,3 +54,4 @@ PR 152, subscribed for events. Do not merge unless Truong says so.
 | 2026-12-22 | Page rebuilt after the kiosk screen (Truong: the first version looked poor) |
 | 2026-12-22 | Two older kiosk bugs found by CI fixed: F5 on Windows, "Thêm" menu |
 | 2026-12-22 | CI green on 35c3c97; merged main (conflicts in docs and browser_host.py) |
+| 2026-12-23 | PR 152 merged; handoff rewritten |
