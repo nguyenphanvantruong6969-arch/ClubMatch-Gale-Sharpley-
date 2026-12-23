@@ -46,3 +46,4 @@ PR #156 (`claude/ql1-ql2-quan-ly-clb`, items QL1 and QL2). Truong's words are in
 |---|---|---|---|
 | 2026-12-23 | Opus | Laws, guard test, restyle, PR #157 | CI pending, Truong reviews |
 | 2026-12-23 | Sonnet | QL3 to QL6, checker fixes, PR #157 updated | CI pending, Truong reviews |
+| 2026-12-23 | Opus | UI fixes for QL3 to QL6 (Truong: «Sửa giao diện QL3-QL6») | no SQL; viewed with mock data at 360 / 1280, light / dark |

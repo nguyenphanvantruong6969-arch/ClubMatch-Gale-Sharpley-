@@ -28,7 +28,7 @@ export default async function QuanLyThongBaoClb({ locale, org, tenTruong, d, fla
     <div className="wrap page portal">
       <a className="crumb" href={ve.href}>← {ve.nhan}</a>
       <div className="page-head">
-        <p className="eyebrow">{tenTruong} · {d.term.name}</p>
+        <p className="eyebrow">{tenTruong}, {d.term.name}</p>
         <h1>{d.clb.name}</h1>
         <p className="lede">{t("ledeClb", { n: d.clb.so_em })}</p>
       </div>

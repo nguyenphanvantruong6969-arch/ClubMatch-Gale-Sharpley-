@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-23 — QL3 đến QL6 (web): sửa giao diện
+
+- Truong: «Sửa giao diện QL3-QL6».
+- Điểm danh: bảng hiện đủ học sinh trên điện thoại, cả ô là vùng bấm, ô chọn dùng màu mực thay cho xanh của trình duyệt, nút lưu cách bảng. Ô ngày và nút cùng một hàng.
+- Ban cán sự, xác nhận hồ sơ và danh sách sự kiện: mỗi người hoặc sự kiện một hàng, việc cần làm hoặc trạng thái nằm ở cuối hàng (điện thoại: trạng thái sự kiện xuống dòng dưới). «Xác nhận tất cả» ẩn khi không còn hồ sơ chờ.
+- Đề xuất sự kiện: biểu mẫu gấp lại khi đã có sự kiện, ba ô ngắn đứng cạnh nhau. Không còn hai đường kẻ liền nhau giữa các mục.
+- `web/src/app/{globals,ui}.css`, `web/src/components/cong_cu_clb/`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, `web/src/app/[locale]/s/[org]/ban-can-su/page.tsx`, `web/messages/{vi,en}.json`. Không đổi SQL hay quyền.
+- Tests: `web/tests/px24_luat_thiet_ke.test.ts`.
+
 ## 2026-12-23 — QL3, QL4, QL5, QL6 (web): công cụ hằng tuần của CLB
 
 - Truong: «làm các task này» (QL3, QL4, QL5, QL6). Đây là phê duyệt cho bốn mục trước đó ghi «chưa duyệt».

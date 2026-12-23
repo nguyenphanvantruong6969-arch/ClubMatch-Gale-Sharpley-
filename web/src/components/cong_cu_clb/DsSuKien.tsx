@@ -14,17 +14,20 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
       {d.su_kien.length === 0 ? <p>{t("chuaCo")}</p> : (
         <ul className="notice-list">
           {d.su_kien.map((s) => (
-            <li key={s.id} className="notice-item">
-              <p className="notice-text"><a className="cham" href={href(s.id)}><strong>{s.ten}</strong></a></p>
-              <p>{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
+            <li key={s.id} className="notice-item hang-viec hang-su-kien">
+              <div>
+                <p className="notice-text"><a className="cham" href={href(s.id)}><strong>{s.ten}</strong></a></p>
+                <p className="muted">{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
+              </div>
               <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.trang_thai === "da_duyet" ? `, ${t("daDangKySo", { n: s.so_dang_ky })}` : ""}</p>
             </li>
           ))}
         </ul>
       )}
       {moChoGiaiDoan(d.term.phase) && d.clb.length > 0 && (
-        <section className="section" aria-labelledby="de-xuat">
-          <h2 id="de-xuat">{t("deXuat")}</h2>
+        <section className="section" aria-label={t("deXuat")}>
+          <details className="gy-mo" open={d.su_kien.length === 0}>
+          <summary>{t("deXuat")}</summary>
           <p className="muted">{t("deXuatMoTa")}</p>
           <form action={deXuatSuKienAction} className="form-grid">
             {an("locale", locale)}{an("org", org)}{an("term", d.term.id)}{an("ve", ve)}{an("trang", "suKien")}
@@ -36,9 +39,20 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
               <label htmlFor="sk-ten">{t("ten")}</label>
               <input id="sk-ten" name="ten" type="text" required maxLength={SU_KIEN_MAX.ten} />
             </div>
-            <div className="field">
-              <label htmlFor="sk-ngay">{t("ngay")}</label>
-              <input id="sk-ngay" name="ngay" type="date" required min={d.hom_nay} />
+            <div className="o-ngan">
+              <div className="field">
+                <label htmlFor="sk-ngay">{t("ngay")}</label>
+                <input id="sk-ngay" name="ngay" type="date" required min={d.hom_nay} />
+              </div>
+              <div className="field">
+                <label htmlFor="sk-phut">{t("soPhut")}</label>
+                <input id="sk-phut" name="so_phut" type="number" min={1} max={SU_KIEN_MAX.soPhut} />
+              </div>
+              <div className="field">
+                <label htmlFor="sk-cho">{t("soCho")}</label>
+                <input id="sk-cho" name="so_cho" type="number" min={1} max={SU_KIEN_MAX.soCho} />
+                <span className="hint">{t("soChoGoiY")}</span>
+              </div>
             </div>
             <div className="field">
               <label htmlFor="sk-dd">{t("diaDiem")}</label>
@@ -48,18 +62,10 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
               <label htmlFor="sk-mt">{t("moTa")}</label>
               <textarea id="sk-mt" name="mo_ta" rows={3} maxLength={SU_KIEN_MAX.moTa} />
             </div>
-            <div className="field">
-              <label htmlFor="sk-phut">{t("soPhut")}</label>
-              <input id="sk-phut" name="so_phut" type="number" min={1} max={SU_KIEN_MAX.soPhut} />
-            </div>
-            <div className="field">
-              <label htmlFor="sk-cho">{t("soCho")}</label>
-              <input id="sk-cho" name="so_cho" type="number" min={1} max={SU_KIEN_MAX.soCho} />
-              <span className="hint">{t("soChoGoiY")}</span>
-            </div>
-            <label><input type="checkbox" name="chi_thanh_vien" value="1" /> {t("chiThanhVien")}</label>
+            <label className="cham"><input type="checkbox" name="chi_thanh_vien" value="1" /> {t("chiThanhVien")}</label>
             <div className="row-actions"><button className="btn btn-primary" type="submit">{t("guiDeXuat")}</button></div>
           </form>
+          </details>
         </section>
       )}
     </>

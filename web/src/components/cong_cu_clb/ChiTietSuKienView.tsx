@@ -50,8 +50,9 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
               <fieldset className="field">
                 <legend>{t("aiCoMat")}</legend>
                 {d.dang_ky.map((x) => (
-                  <label key={x.membership_id}>
-                    <input type="checkbox" name="co_mat" value={x.membership_id} defaultChecked={x.co_mat} /> {x.ten || t("khongTen")} {x.lop}
+                  <label key={x.membership_id} className="cham">
+                    <input type="checkbox" name="co_mat" value={x.membership_id} defaultChecked={x.co_mat} />
+                    <span>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></span>
                   </label>
                 ))}
               </fieldset>
@@ -67,7 +68,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
         <section className="section" aria-labelledby="dk">
           <h2 id="dk">{t("daDangKyTieuDe")}</h2>
           <ul className="notice-list">
-            {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{x.ten || t("khongTen")} {x.lop}</p></li>)}
+            {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></p></li>)}
           </ul>
         </section>
       )}

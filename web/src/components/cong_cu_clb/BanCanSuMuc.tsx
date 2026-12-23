@@ -15,15 +15,17 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
       {d.ban.length > 0 && (
         <ul className="notice-list">
           {d.ban.map((b) => (
-            <li key={b.membership_id} className="notice-item">
-              <p className="notice-text"><strong>{b.ten || t("khongTen")}</strong> {b.lop}</p>
-              <p className="muted">{t(`vaiTro.${b.vai_tro}`)}{b.con_trong_clb ? "" : `, ${t("daRoi")}`}</p>
+            <li key={b.membership_id} className="notice-item hang-viec">
+              <div>
+                <p className="notice-text"><strong>{b.ten || t("khongTen")}</strong> {b.lop}</p>
+                <p className="muted">{t(`vaiTro.${b.vai_tro}`)}{b.con_trong_clb ? "" : `, ${t("daRoi")}`}</p>
+              </div>
               {mo && (
-                <form action={datBanCanSuAction} className="notice-actions">
+                <form action={datBanCanSuAction}>
                   {an}
                   <input type="hidden" name="ms" value={b.membership_id} />
                   <input type="hidden" name="bo" value="1" />
-                  <button className="btn btn-secondary btn-small" type="submit">{t("bo")}</button>
+                  <button className="link-btn" type="submit" aria-label={`${t("bo")}: ${b.ten || t("khongTen")}`}>{t("bo")}</button>
                 </form>
               )}
             </li>
@@ -33,17 +35,21 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
       {mo && hocSinh.length > 0 && (
         <form action={datBanCanSuAction} className="form-row">
           {an}
-          <label htmlFor="ban-ms">{t("chonHocSinh")}</label>
-          <select id="ban-ms" name="ms" required defaultValue="">
-            <option value="" disabled>{t("chon")}</option>
-            {hocSinh.map((h) => <option key={h.membership_id} value={h.membership_id}>{`${h.ten || t("khongTen")} ${h.lop}`}</option>)}
-          </select>
-          <label htmlFor="ban-vai">{t("vaiTroNhan")}</label>
-          <select id="ban-vai" name="vai_tro" defaultValue="truong">
-            <option value="truong">{t("vaiTro.truong")}</option>
-            <option value="pho">{t("vaiTro.pho")}</option>
-          </select>
-          <button className="btn btn-secondary btn-small" type="submit">{t("boNhiem")}</button>
+          <div className="field">
+            <label htmlFor="ban-ms">{t("chonHocSinh")}</label>
+            <select id="ban-ms" name="ms" required defaultValue="">
+              <option value="" disabled>{t("chon")}</option>
+              {hocSinh.map((h) => <option key={h.membership_id} value={h.membership_id}>{`${h.ten || t("khongTen")} ${h.lop}`}</option>)}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="ban-vai">{t("vaiTroNhan")}</label>
+            <select id="ban-vai" name="vai_tro" defaultValue="truong">
+              <option value="truong">{t("vaiTro.truong")}</option>
+              <option value="pho">{t("vaiTro.pho")}</option>
+            </select>
+          </div>
+          <button className="btn btn-secondary" type="submit">{t("boNhiem")}</button>
         </form>
       )}
     </details>

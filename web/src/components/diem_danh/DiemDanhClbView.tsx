@@ -54,7 +54,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           )}
           <form action={luuDiemDanhAction}>
             {chung}{an("ngay", ngayChon)}
-            <div className="table-wrap">
+            <div className="table-wrap bang-du">
               <table className="progress-table">
                 <caption className="visually-hidden">{t("ghiTieuDe")}</caption>
                 <thead>
@@ -69,12 +69,14 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                     const md = macDinh(d, ngayChon, h.membership_id);
                     return (
                       <tr key={h.membership_id}>
-                        <th scope="row">{h.ten || t("khongTen")}{h.ma ? <span className="muted"> · {h.ma}</span> : null}</th>
+                        <th scope="row">{h.ten || t("khongTen")}{h.ma ? <span className="muted"> {h.ma}</span> : null}</th>
                         <td>{h.lop}</td>
                         {TRANG_THAI_DD.map((s) => (
                           <td key={s}>
-                            <input type="radio" name={`tt_${h.membership_id}`} value={s} defaultChecked={md === s}
-                              aria-label={`${h.ten || t("khongTen")}: ${tt(`trangThai.${s}`)}`} />
+                            <label className="o-chon">
+                              <input type="radio" name={`tt_${h.membership_id}`} value={s} defaultChecked={md === s}
+                                aria-label={`${h.ten || t("khongTen")}: ${tt(`trangThai.${s}`)}`} />
+                            </label>
                           </td>
                         ))}
                       </tr>
@@ -93,7 +95,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
         <section className="section" aria-labelledby="lich-su">
           <h2 id="lich-su">{t("lichSu")}</h2>
           <p className="muted">{t("chuThich", { so: SO_BUOI_XET, nguong: NGUONG_VANG })}</p>
-          <div className="table-wrap">
+          <div className="table-wrap bang-du">
             <table className="progress-table">
               <thead>
                 <tr>

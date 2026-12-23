@@ -73,7 +73,7 @@ export default async function Page({ params, searchParams }: {
             {x.gv_da_ghi ? <p>{t("gvDaGhi", { ngay: ngayHien(x.ngay, locale) })}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>
                 {chung}
-                <div className="table-wrap">
+                <div className="table-wrap bang-du">
                   <table className="progress-table">
                     <caption className="visually-hidden">{t("diemDanhHo")}</caption>
                     <thead>
@@ -88,8 +88,10 @@ export default async function Page({ params, searchParams }: {
                           <th scope="row">{hs.ten || t("khongTen")} <span className="muted">{hs.lop}</span></th>
                           {TRANG_THAI_DD.map((s) => (
                             <td key={s}>
-                              <input type="radio" name={`tt_${hs.membership_id}`} value={s} defaultChecked={(hs.trang_thai ?? "co_mat") === s}
-                                aria-label={`${hs.ten || t("khongTen")}: ${d(`trangThai.${s}`)}`} />
+                              <label className="o-chon">
+                                <input type="radio" name={`tt_${hs.membership_id}`} value={s} defaultChecked={(hs.trang_thai ?? "co_mat") === s}
+                                  aria-label={`${hs.ten || t("khongTen")}: ${d(`trangThai.${s}`)}`} />
+                              </label>
                             </td>
                           ))}
                         </tr>

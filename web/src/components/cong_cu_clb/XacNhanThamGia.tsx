@@ -12,32 +12,41 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
     <details className="gy-mo">
       <summary>{t("tieuDe")}</summary>
       <p className="muted">{canXacNhan === 0 ? t("daDu") : t("conLai", { n: canXacNhan })}</p>
-      <form action={xacNhanThamGiaAction} className="row-actions">
-        {an}
-        <button className="btn btn-secondary" type="submit">{t("xacNhanCaLop", { n: d.hoc_sinh.length })}</button>
-      </form>
+      {canXacNhan > 0 && (
+        <form action={xacNhanThamGiaAction} className="row-actions">
+          {an}
+          <button className="btn btn-secondary" type="submit">{t("xacNhanCaLop")}</button>
+        </form>
+      )}
       <ul className="notice-list">
-        {d.hoc_sinh.map((h) => (
-          <li key={h.membership_id} className="notice-item">
-            <p className="notice-text"><strong>{h.ten || b("khongTen")}</strong> {h.lop}</p>
-            <p>{t("dong", { co: h.so_buoi_co_mat, tong: h.so_buoi_tong, gio: soGio(h.so_phut, locale), vai: t(`vaiTro.${h.vai_tro}`) })}</p>
-            <p className="muted">{!h.da_xac_nhan ? t("chuaXacNhan") : h.co_thay_doi ? t("coThayDoi") : t("daXacNhan")}</p>
-            <div className="notice-actions">
-              {(!h.da_xac_nhan || h.co_thay_doi) && (
-                <form action={xacNhanThamGiaAction}>
-                  {an}<input type="hidden" name="ms" value={h.membership_id} />
-                  <button className="btn btn-secondary btn-small" type="submit">{t("xacNhan")}</button>
-                </form>
-              )}
-              {h.record_id && (
-                <form action={huyXacNhanAction}>
-                  {an}<input type="hidden" name="record" value={h.record_id} />
-                  <button className="btn btn-secondary btn-small" type="submit">{t("huy")}</button>
-                </form>
-              )}
-            </div>
-          </li>
-        ))}
+        {d.hoc_sinh.map((h) => {
+          const ten = h.ten || b("khongTen");
+          return (
+            <li key={h.membership_id} className="notice-item hang-viec">
+              <div>
+                <p className="notice-text"><strong>{ten}</strong> {h.lop}</p>
+                <p className="muted">
+                  {t("dong", { co: h.so_buoi_co_mat, tong: h.so_buoi_tong, gio: soGio(h.so_phut, locale), vai: t(`vaiTro.${h.vai_tro}`) })}
+                  {" "}{h.da_xac_nhan && (h.co_thay_doi ? `${t("coThayDoi")}.` : `${t("daXacNhan")}.`)}
+                </p>
+              </div>
+              <div>
+                {(!h.da_xac_nhan || h.co_thay_doi) && (
+                  <form action={xacNhanThamGiaAction}>
+                    {an}<input type="hidden" name="ms" value={h.membership_id} />
+                    <button className="link-btn" type="submit" aria-label={`${t("xacNhan")}: ${ten}`}>{t("xacNhan")}</button>
+                  </form>
+                )}
+                {h.record_id && (
+                  <form action={huyXacNhanAction}>
+                    {an}<input type="hidden" name="record" value={h.record_id} />
+                    <button className="link-btn" type="submit" aria-label={`${t("huy")}: ${ten}`}>{t("huy")}</button>
+                  </form>
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </details>
   );

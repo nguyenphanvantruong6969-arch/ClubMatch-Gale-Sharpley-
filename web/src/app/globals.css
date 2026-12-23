@@ -75,6 +75,7 @@
   a:hover { color: var(--action-hover); }
   :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
   button, input, select, textarea { font: inherit; }
+  input[type="radio"], input[type="checkbox"] { accent-color: var(--text); }
   img, svg { max-width: 100%; }
   .num { font-variant-numeric: tabular-nums lining-nums; }
 }
@@ -516,6 +517,19 @@
   /* QL4: ô chọn có tên dài không được đẩy trang rộng hơn màn hình (cột lưới co được). */
   .portal, .portal > .section { grid-template-columns: minmax(0, 1fr); }
   .form-row select { max-inline-size: 100%; min-inline-size: 0; }
+  /* Nhãn, ô và nút trên một hàng: cùng chiều cao, cùng tâm. */
+  .form-row:has(> label) { align-items: center; }
+  .form-row > input[type="date"] { flex: 1 1 8rem; inline-size: 8rem; min-inline-size: 0; max-inline-size: 11rem; }
+  .form-row > input[type="date"], .form-row > select { min-height: var(--tap); padding-inline: var(--s-sm); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); }
+  /* Hàng có việc ở cuối: chữ bên trái, việc bên phải, cùng một mép ở mọi hàng. */
+  .hang-viec { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: center; }
+  .hang-viec > :last-child { display: flex; flex-wrap: wrap; gap: 0 var(--s-md); justify-content: flex-end; text-align: end; }
+  .hang-viec .link-btn { font-size: var(--fs-label); }
+  .gy-mo > .notice-list, .gy-mo > * + .form-grid, .gy-mo > p + .row-actions { margin-block-start: var(--s-sm); }
+  .o-ngan input { block-size: 3.25rem; }
+  @media (max-width: 40rem) { .hang-su-kien { grid-template-columns: minmax(0, 1fr); } .hang-su-kien > :last-child { justify-content: flex-start; text-align: start; } }
+  /* Ô ngắn đứng cạnh nhau khi đủ chỗ. */
+  .o-ngan { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--s-sm); align-items: start; }
   .invite-list { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
   .invite-card { display: flex; flex-wrap: wrap; gap: var(--s-md); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .invite-qr svg { display: block; inline-size: 132px; block-size: 132px; background: #fff; border-radius: var(--r-sm, 4px); }
@@ -525,6 +539,15 @@
   .invite-code { font-family: ui-monospace, monospace; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.08em; }
   .invite-link { overflow-wrap: anywhere; }
   .table-wrap { overflow-x: auto; max-block-size: 28rem; border-block: 1px solid var(--border); }
+  /* Bảng phải điền hết (điểm danh): không cắt ngang, cuộn theo trang. */
+  .table-wrap.bang-du { max-block-size: none; }
+  .bang-du td:has(> .o-chon) { padding-block: 0; }
+  .bang-du thead th:last-child { min-inline-size: 5rem; }
+  .bang-du .o-chon { display: flex; align-items: center; min-block-size: var(--tap); }
+  .bang-du .o-chon input { inline-size: 1.25rem; block-size: 1.25rem; margin: 0; }
+  .table-wrap + .row-actions { margin-block-start: var(--s-md); }
+  /* Danh sách hoặc bảng nằm cuối mục: bỏ đường kẻ cuối, mục sau đã có đường kẻ của nó. */
+  .section > .notice-list:last-child, .section > .table-wrap:last-child, .section > .hang-ds:last-child, .portal > .notice-list:has(+ .section) { border-block-end: 0; }
   .table-wrap table { border-collapse: collapse; inline-size: 100%; font-size: var(--fs-label); }
   .table-wrap th, .table-wrap td { padding: var(--s-2xs) var(--s-sm); border-block-end: 1px solid var(--border); text-align: start; }
   .table-wrap th:first-child, .table-wrap td:first-child { padding-inline-start: 0; }
