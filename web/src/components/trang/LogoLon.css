@@ -1,4 +1,4 @@
-/* PX17: logo mở ra ở phần mở đầu. Chỉ khối cơ bản, màu phẳng, không bóng, không chuyển động.
+/* PX17: logo mở ra ở phần mở đầu. Chỉ khối cơ bản, màu phẳng, không bóng. Chuyển động nằm riêng ở MoDau.css (PX20).
    Chữ giữ cỡ rem (không co theo hình), vị trí tính theo phần trăm nên điện thoại vẫn đọc được. */
 @layer components {
   .logo-lon { position: relative; inline-size: 100%; max-inline-size: 30rem; aspect-ratio: 1; container-type: inline-size; }

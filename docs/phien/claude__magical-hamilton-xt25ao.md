@@ -7,6 +7,7 @@ PX18 (web): homepage benefit cards reworded from Truong's marked-up screenshot (
 - Done: three struck lines removed; chip, forms line, comparison sentence (no number), lottery line, offline title (vi + en).
 - Second and third screenshots applied: no comma inside a sentence, "học sinh" instead of "bạn", one-line card titles. Wording of lyDo, p2, p3, p4 is the proposed default; Truong may still swap it.
 - PX19: touch feedback on the benefit cards (`LuoiCham.tsx`, `ChamNay.css`); awaiting Truong's review on the preview.
+- PX20: logo opening on load and light scroll motion (`MoDau.css`, CSS only).
 - Tests: `cd web && npm test` (px9_trang_chu.test.ts).
 
 ## Decisions and gotchas

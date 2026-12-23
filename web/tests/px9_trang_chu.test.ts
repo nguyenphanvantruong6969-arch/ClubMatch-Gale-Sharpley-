@@ -121,7 +121,7 @@ describe("PX17: logo mở ra ở phần mở đầu", () => {
     const viTri = hinh.slice(hinh.indexOf("VI_TRI"), hinh.indexOf("];"));
     expect(viTri.match(/\[\d+, \d+\]/g)).toHaveLength(10);
   });
-  it("là một hình có mô tả; hình tĩnh, phẳng, chỉ dùng màu trong bộ token", () => {
+  it("là một hình có mô tả; phẳng, chỉ dùng màu trong bộ token; chuyển động nằm riêng ở MoDau.css (PX20)", () => {
     expect(hinh).toContain('role="img" aria-label={t("moTa")}');
     expect(kieu).not.toMatch(/animation|transition|shadow|gradient|#[0-9a-f]{3,8}\b|oklch/i);
   });

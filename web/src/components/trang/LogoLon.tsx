@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import "./LogoLon.css";
+import "./MoDau.css";
 
 // Vị trí tính trên khung 480 x 480, tâm (240, 240): logo đầu trang (Logo.tsx) phóng lớn.
 const VI_TRI: ReadonlyArray<readonly [number, number]> = [
@@ -8,7 +10,7 @@ const VI_TRI: ReadonlyArray<readonly [number, number]> = [
 ];
 const NGUYEN_VONG = 3;
 
-/** PX17: logo mở ra. Phiếu nguyện vọng ở giữa, mười câu lạc bộ quanh vòng tròn, một hình tròn nhỏ và một hình vuông phía sau. Hình tĩnh. */
+/** PX17: logo mở ra. Phiếu nguyện vọng ở giữa, mười câu lạc bộ quanh vòng tròn, một hình tròn nhỏ và một hình vuông phía sau. PX20: mở ra một lần khi vào trang (MoDau.css). */
 export default function LogoLon() {
   const t = useTranslations("home.logoLon");
   const ten = t.raw("clb") as string[];
@@ -19,14 +21,14 @@ export default function LogoLon() {
         <circle className="ll-tron" cx="50" cy="50" r="46" />
         <circle className="ll-nen" cx="240" cy="240" r="228" />
         {VI_TRI.map(([x, y], i) => (
-          <g key={ten[i]} className={i === 0 ? "la-chon" : undefined}>
-            <line x1="240" y1="240" x2={x} y2={y} />
+          <g key={ten[i]} className={i === 0 ? "la-chon" : undefined} style={{ "--i": i } as CSSProperties}>
+            <line pathLength="1" x1="240" y1="240" x2={x} y2={y} />
             <circle cx={x} cy={y} r="10" />
           </g>
         ))}
       </svg>
       {VI_TRI.map(([x, y], i) => (
-        <span key={ten[i]} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%` }}>{ten[i]}</span>
+        <span key={ten[i]} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{ten[i]}</span>
       ))}
       <div className="ll-phieu">
         <span>{t("phieu")}</span>

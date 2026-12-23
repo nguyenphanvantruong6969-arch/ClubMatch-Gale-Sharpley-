@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23 — PX20 (web): logo mở ra khi vào trang, các mục hiện nhẹ khi cuộn
+
+- Truong: «thêm một tí animation UX UI, cho trang đầu giới thiệu luôn. Còn lúc scroll nên có một tí UX nhẹ thôi».
+- Vào trang: nền logo nở, tia vẽ từ phiếu tới từng câu lạc bộ, tên bật lên lần lượt, câu lạc bộ được chọn nhấn một nhịp (chạy một lần, dưới 2 giây). Rê hoặc nhấn tên câu lạc bộ thì phóng nhẹ hoặc lún. Tiêu đề và nút không chờ hiệu ứng.
+- Cuộn: mỗi mục trượt lên một chút và rõ dần; hai khối sau logo trôi nhẹ. Thay quy tắc «hình tĩnh» (PX17) và «không hiện dần khi cuộn» (PX9) theo yêu cầu mới; `motion.css` không đổi.
+- `web/src/components/trang/MoDau.css` (mới), `LogoLon.tsx`, `LogoLon.css`, `DESIGN.md`. Không thêm thư viện hay JavaScript.
+- Tests: `web/tests/px20_mo_dau.test.ts`; `web/tests/px9_trang_chu.test.ts` đổi tên một ca.
+
 ## 2026-12-23 — PX19 (web): khối hình, phóng to nhỏ và phản hồi khi chạm ở trang chủ
 
 - Truong: «thêm một tí animation… modern primitive, zoom to nhỏ và positive feedback khi chạm vào».
