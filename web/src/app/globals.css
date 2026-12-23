@@ -553,6 +553,8 @@
   .table-wrap th:first-child, .table-wrap td:first-child { padding-inline-start: 0; }
   .table-wrap tbody tr:last-child > * { border-block-end: 0; }
   .table-wrap tr.co-loi td { background: var(--surface-2); }
+  /* PX25: tên cột đứng yên khi bảng cuộn. Đường kẻ vẽ bằng bóng vì border-collapse không giữ viền của ô đứng yên. */
+  .table-wrap thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--border); }
   .club-rows { display: grid; border-block-end: 1px solid var(--border); padding: 0; list-style: none; }
   .club-row { display: grid; gap: var(--s-xs); padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .club-row-head { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-sm); align-items: center; }
@@ -620,6 +622,9 @@
   .progress-table { width: 100%; border-collapse: collapse; font-feature-settings: "tnum" 1, "lnum" 1; }
   .progress-table th, .progress-table td { padding: var(--s-xs) var(--s-sm); text-align: start; border-block-end: 1px solid var(--border); vertical-align: middle; }
   .progress-table .seat-bar { width: 6rem; display: inline-block; margin-inline-end: var(--s-xs); vertical-align: middle; }
+  /* PX25: cột số căn phải, cả tên cột lẫn ô. Số cạnh thanh có bề rộng cố định để các thanh thẳng nhau. */
+  .table-wrap .cot-so { text-align: end; font-variant-numeric: tabular-nums lining-nums; }
+  .progress-table .cot-so .seat-bar + span { display: inline-block; min-inline-size: 4ch; }
   @media (prefers-reduced-motion: no-preference) { .seat-fill { transition: width 200ms cubic-bezier(0.23, 1, 0.32, 1); } }
   /* ---------- CT2: Gợi ý chỉ tiêu (chép từ màn CT1 của kiosk) ----------
      Xanh rêu = thêm chỗ / tốt hơn, cam đất = bớt chỗ / kém hơn, luôn kèm chữ. Vàng dành riêng cho số bốc thăm nên không dùng ở đây. */
@@ -742,6 +747,10 @@
   body { background: #fff; color: #000; }
   .page { padding: 0; }
   table { font-size: 11pt; }
+  /* PX25: khung bảng cuộn trên màn hình nhưng phải in đủ mọi dòng. */
+  .table-wrap { max-block-size: none; overflow: visible; }
+  .table-wrap thead th { position: static; box-shadow: none; }
+  tr { break-inside: avoid; }
 }
 
 /* NF2: nội dung thông báo CLB giữ xuống dòng của người viết */

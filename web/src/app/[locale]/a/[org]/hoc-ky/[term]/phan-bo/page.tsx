@@ -106,8 +106,8 @@ export default async function Page({ params, searchParams }: {
               <caption className="visually-hidden">{t("phanBo.lanXep")}</caption>
               <thead>
                 <tr>
-                  <th scope="col">{t("phanBo.cotLuc")}</th><th scope="col">{t("phanBo.cotNv1")}</th><th scope="col">{t("phanBo.cotNv23")}</th>
-                  <th scope="col">{t("phanBo.cotTuDo")}</th><th scope="col">{t("phanBo.cotChuaXep")}</th><th scope="col">{t("phanBo.cotTrangThai")}</th>
+                  <th scope="col">{t("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t("phanBo.cotNv1")}</th><th scope="col" className="cot-so">{t("phanBo.cotNv23")}</th>
+                  <th scope="col" className="cot-so">{t("phanBo.cotTuDo")}</th><th scope="col" className="cot-so">{t("phanBo.cotChuaXep")}</th><th scope="col">{t("phanBo.cotTrangThai")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -122,10 +122,10 @@ export default async function Page({ params, searchParams }: {
                         {i === 0 && doi !== null && <span className="muted"> · {t("phanBo.cotDoi")}: {doi}</span>}
                         {truoc && truoc.input_hash !== r.input_hash && <span className="muted"> · {t("phanBo.duLieuDoi")}</span>}
                       </th>
-                      <td>{pt(s.nv1, s.so_dong)}</td>
-                      <td>{pt(s.nv2_3, s.so_dong)}</td>
-                      <td>{s.tu_do_thay}</td>
-                      <td>{s.chua_xep}</td>
+                      <td className="cot-so">{pt(s.nv1, s.so_dong)}</td>
+                      <td className="cot-so">{pt(s.nv2_3, s.so_dong)}</td>
+                      <td className="cot-so">{s.tu_do_thay}</td>
+                      <td className="cot-so">{s.chua_xep}</td>
                       <td>
                         {r.chosen_at && <span className="chip">{t("phanBo.daChon")}</span>}
                         {i === 0 && !r.chosen_at && <span className="chip">{t("phanBo.moiNhat")}</span>}
@@ -167,7 +167,7 @@ export default async function Page({ params, searchParams }: {
             <table className="progress-table">
               <caption className="visually-hidden">{t("phanBo.theoClb")}</caption>
               <thead>
-                <tr><th scope="col">{t("phanBo.cotBuoi")}</th><th scope="col">{t("phanBo.cotClb")}</th><th scope="col">{t("phanBo.cotCho")}</th><th scope="col">{t("phanBo.cotDaXep")}</th></tr>
+                <tr><th scope="col">{t("phanBo.cotBuoi")}</th><th scope="col">{t("phanBo.cotClb")}</th><th scope="col" className="cot-so">{t("phanBo.cotCho")}</th><th scope="col" className="cot-so">{t("phanBo.cotDaXep")}</th></tr>
               </thead>
               <tbody>
                 {[...(clb.data ?? [])]
@@ -179,8 +179,8 @@ export default async function Page({ params, searchParams }: {
                       <tr key={c.id}>
                         <td>{tenBuoi.get(c.day_id) ?? ""}</td>
                         <th scope="row">{c.name}</th>
-                        <td>{cho ?? t("phanBo.khongGioiHan")}</td>
-                        <td>
+                        <td className="cot-so">{cho ?? t("phanBo.khongGioiHan")}</td>
+                        <td className="cot-so">
                           {cho ? <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.min(100, Math.round((n / cho) * 100))}%` }} /></span> : null}
                           <span>{n}</span>
                         </td>

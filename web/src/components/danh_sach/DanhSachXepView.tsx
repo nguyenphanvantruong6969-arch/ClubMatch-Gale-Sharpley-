@@ -1,26 +1,39 @@
 import { getTranslations } from "next-intl/server";
 import NutIn from "@/components/chu_nhiem/NutIn";
-import { theoClb, theoLop, type DanhSachXep, type KieuDanhSach } from "@/lib/phan_bo/danh_sach";
+import EmptyState from "@/components/ui/EmptyState";
+import {
+  cacLop, dangLoc, demHocSinh, locDanhSach, LOP_TRONG, thamSoLoc, theoClb, theoLop, type DanhSachXep, type KieuDanhSach, type LocDanhSach,
+} from "@/lib/phan_bo/danh_sach";
 
 /**
  * C5: danh sách CLB (mỗi CLB một bảng, mỗi bảng sang trang mới khi in) hoặc danh sách lớp (mỗi lớp một bảng, cột là
  * CLB của từng buổi). In / Lưu PDF bằng hộp in của trình duyệt; Excel tải từ `/api/danh-sach/<term>`.
+ * PX25: tìm và lọc lớp bằng URL (không cần JavaScript). Bản in theo bộ lọc và ghi rõ điều đó; Excel luôn đủ.
  */
-export default async function DanhSachXepView({ locale, d, kieu, lienKet }: {
-  locale: string; d: DanhSachXep; kieu: KieuDanhSach; lienKet: (k: KieuDanhSach) => string;
+export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, loc }: {
+  locale: string; d: DanhSachXep; kieu: KieuDanhSach;
+  /** Đường dẫn trang và các tham số phải giữ khi lọc hay đổi kiểu (ví dụ học kỳ đang xem). */
+  goc: string; giu?: Record<string, string>; loc: LocDanhSach;
 }) {
   const t = await getTranslations({ locale, namespace: "danhSach" });
-  const clb = theoClb(d);
-  const lop = theoLop(d);
-  const co = { clb: clb.length > 0, lop: lop.length > 0 };
+  const co = { clb: theoClb(d).length > 0, lop: theoLop(d).length > 0 };
   const k: KieuDanhSach = co[kieu] ? kieu : co.clb ? "clb" : "lop";
   if (!co.clb && !co.lop) return <p>{t("trong")}</p>;
+  const lienKet = (x: KieuDanhSach, l?: LocDanhSach) => `${goc}?${new URLSearchParams({ ...giu, kieu: x, ...(l ? thamSoLoc(l) : {}) })}`;
+  const coLoc = dangLoc(loc);
+  const xem = locDanhSach(d, loc);
+  const clb = theoClb(xem).filter((c) => !coLoc || c.hocSinh.length > 0);
+  const lop = theoLop(xem);
+  const n = demHocSinh(xem, k);
+  const kia: KieuDanhSach = k === "clb" ? "lop" : "clb";
+  const soKia = coLoc && n === 0 && co[kia] ? demHocSinh(xem, kia) : 0;
+  const dsLop = cacLop(d);
   const ngat = (i: number) => (i > 0 ? { breakBefore: "page" as const } : undefined);
   return (
     <>
       <nav className="row-actions no-print" aria-label={t("chonKieu")}>
         {(["clb", "lop"] as const).filter((x) => co[x]).map((x) => (
-          <a key={x} href={lienKet(x)} aria-current={x === k ? "page" : undefined}
+          <a key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}
             className={x === k ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"}>{t(`kieu.${x}`)}</a>
         ))}
       </nav>
@@ -29,6 +42,36 @@ export default async function DanhSachXepView({ locale, d, kieu, lienKet }: {
         <a className="btn btn-secondary" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t("taiExcel")}</a>
       </div>
       <p className="muted no-print">{t("goiYIn")}</p>
+      <form method="get" action={goc} className="form-row no-print" role="search">
+        {Object.entries({ ...giu, kieu: k }).map(([ten, v]) => <input key={ten} type="hidden" name={ten} value={v} />)}
+        <div className="field">
+          <label htmlFor="tim">{t("loc.tim")}</label>
+          <input id="tim" name="tim" type="search" defaultValue={loc.tim} maxLength={80} placeholder={t("loc.timGoiY")} />
+        </div>
+        {dsLop.length > 1 && (
+          <div className="field">
+            <label htmlFor="lop">{t("loc.lop")}</label>
+            <select id="lop" name="lop" defaultValue={thamSoLoc(loc).lop ?? ""}>
+              <option value="">{t("loc.moiLop")}</option>
+              {dsLop.map((x) => <option key={x || LOP_TRONG} value={x || LOP_TRONG}>{x || t("khongLop")}</option>)}
+            </select>
+          </div>
+        )}
+        <button className="btn btn-secondary" type="submit">{t("loc.nut")}</button>
+      </form>
+      {coLoc && n > 0 && (
+        <p role="status">
+          {t("loc.ketQua", { n, tong: demHocSinh(d, k) })}{" "}
+          <span className="no-print"><a href={lienKet(k)}>{t("loc.xoa")}</a> <span className="muted">{t("loc.ghiChu")}</span></span>
+        </p>
+      )}
+      {coLoc && n === 0 && (
+        <EmptyState tieuDe={t("loc.khongThay")} moTa={soKia > 0 ? t(`loc.oKieuKia.${kia}`, { n: soKia }) : t("loc.khongThayMoTa")}
+          hanhDong={<span className="row-actions">
+            {soKia > 0 && <a className="btn btn-secondary" href={lienKet(kia, loc)}>{t(`loc.sangKieu.${kia}`)}</a>}
+            <a href={lienKet(k)}>{t("loc.xoa")}</a>
+          </span>} />
+      )}
       {k === "clb" ? clb.map((c, i) => (
         <section key={c.id} className="section" style={ngat(i)} aria-labelledby={`c-${c.id}`}>
           <h2 id={`c-${c.id}`}>{c.name}</h2>

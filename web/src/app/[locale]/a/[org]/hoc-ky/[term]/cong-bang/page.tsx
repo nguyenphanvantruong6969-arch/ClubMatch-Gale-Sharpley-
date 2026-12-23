@@ -78,19 +78,19 @@ export default async function Page({ params, searchParams }: {
   const tong = d.tong;
   const cot = (x: DemNhom) => (
     <>
-      <td>{pt(x.nv1, x.n)}</td>
-      <td>{pt(nvSau(x), x.n)}</td>
-      <td>{pt(x.tu_do, x.n)}</td>
-      <td>{x.chua_co}</td>
-      <td>{pt(x.cham_boc_tham, x.n)}</td>
+      <td className="cot-so">{pt(x.nv1, x.n)}</td>
+      <td className="cot-so">{pt(nvSau(x), x.n)}</td>
+      <td className="cot-so">{pt(x.tu_do, x.n)}</td>
+      <td className="cot-so">{x.chua_co}</td>
+      <td className="cot-so">{pt(x.cham_boc_tham, x.n)}</td>
     </>
   );
   const dauCot = (dau: string) => (
     <thead>
       <tr>
-        <th scope="col">{dau}</th><th scope="col">{t("congBang.cot.n")}</th><th scope="col">{t("congBang.cot.nv1")}</th>
-        <th scope="col">{t("congBang.cot.nvSau")}</th><th scope="col">{t("congBang.cot.tuDo")}</th>
-        <th scope="col">{t("congBang.cot.chuaCo")}</th><th scope="col">{t("congBang.cot.bocTham")}</th>
+        <th scope="col">{dau}</th><th scope="col" className="cot-so">{t("congBang.cot.n")}</th><th scope="col" className="cot-so">{t("congBang.cot.nv1")}</th>
+        <th scope="col" className="cot-so">{t("congBang.cot.nvSau")}</th><th scope="col" className="cot-so">{t("congBang.cot.tuDo")}</th>
+        <th scope="col" className="cot-so">{t("congBang.cot.chuaCo")}</th><th scope="col" className="cot-so">{t("congBang.cot.bocTham")}</th>
       </tr>
     </thead>
   );
@@ -126,13 +126,13 @@ export default async function Page({ params, searchParams }: {
           <div className="table-wrap">
             <table className="progress-table">
               <caption className="visually-hidden">{t("congBang.theoHang")}</caption>
-              <thead><tr><th scope="col">{t("congBang.cot.hang")}</th><th scope="col">{t("congBang.cot.n")}</th></tr></thead>
+              <thead><tr><th scope="col">{t("congBang.cot.hang")}</th><th scope="col" className="cot-so">{t("congBang.cot.n")}</th></tr></thead>
               <tbody>
                 {d.theo_hang.map((r) => (
-                  <tr key={r.rank}><th scope="row">{t("congBang.nguyenVong", { n: r.rank })}</th><td>{pt(r.n, tong.n)}</td></tr>
+                  <tr key={r.rank}><th scope="row">{t("congBang.nguyenVong", { n: r.rank })}</th><td className="cot-so">{pt(r.n, tong.n)}</td></tr>
                 ))}
-                {tong.tu_do > 0 && <tr><th scope="row">{t("congBang.cot.tuDo")}</th><td>{pt(tong.tu_do, tong.n)}</td></tr>}
-                {tong.chua_co > 0 && <tr><th scope="row">{t("congBang.cot.chuaCo")}</th><td>{pt(tong.chua_co, tong.n)}</td></tr>}
+                {tong.tu_do > 0 && <tr><th scope="row">{t("congBang.cot.tuDo")}</th><td className="cot-so">{pt(tong.tu_do, tong.n)}</td></tr>}
+                {tong.chua_co > 0 && <tr><th scope="row">{t("congBang.cot.chuaCo")}</th><td className="cot-so">{pt(tong.chua_co, tong.n)}</td></tr>}
               </tbody>
             </table>
           </div>
@@ -147,7 +147,7 @@ export default async function Page({ params, searchParams }: {
               <caption className="visually-hidden">{t("congBang.theoBuoi")}</caption>
               {dauCot(t("congBang.cot.buoi"))}
               <tbody>
-                {d.theo_buoi.map((b) => <tr key={b.label}><th scope="row">{b.label}</th><td>{b.n}</td>{cot(b)}</tr>)}
+                {d.theo_buoi.map((b) => <tr key={b.label}><th scope="row">{b.label}</th><td className="cot-so">{b.n}</td>{cot(b)}</tr>)}
               </tbody>
             </table>
           </div>
@@ -166,7 +166,7 @@ export default async function Page({ params, searchParams }: {
                 {d.theo_lop.map((l) => (
                   <tr key={l.lop || "-"}>
                     <th scope="row">{l.lop || t("congBang.khongLop")}</th>
-                    <td>{l.n}</td>
+                    <td className="cot-so">{l.n}</td>
                     {l.an ? <td colSpan={5} className="muted">{t("congBang.an")}</td> : cot(l)}
                   </tr>
                 ))}

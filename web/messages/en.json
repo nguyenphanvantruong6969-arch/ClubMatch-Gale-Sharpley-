@@ -1251,7 +1251,8 @@
       "timNhan": "Find a student",
       "timGoiY": "Name, student code or class",
       "tim": "Search",
-      "khongThay": "No student found.",
+      "khongThay": "No student found. Try part of the name or the student code.",
+      "xoaTim": "Clear search",
       "choHienTai": "Current seat: {clb}",
       "chuaCoCho": "no club yet",
       "clbMoi": "New club",
@@ -2553,6 +2554,26 @@
     "clbTrong": "No students in this club yet.",
     "trong": "You have no lists to view yet.",
     "chuaCongBo": "No term has published results yet.",
+    "loc": {
+      "tim": "Find a student",
+      "timGoiY": "Name or student code",
+      "lop": "Class",
+      "moiLop": "All classes",
+      "nut": "Filter",
+      "ketQua": "Showing {n} of {tong} students.",
+      "xoa": "Clear filters",
+      "ghiChu": "Printing follows this filter. The Excel file always has every student.",
+      "khongThay": "No student matches these filters",
+      "khongThayMoTa": "Try part of the name or choose another class.",
+      "oKieuKia": {
+        "clb": "{n} matching students are in the list by club.",
+        "lop": "{n} matching students are in the list by class."
+      },
+      "sangKieu": {
+        "clb": "View by club",
+        "lop": "View by class"
+      }
+    },
     "chuaCoCho": "No place yet",
     "khongTen": "(no name yet)",
     "khongLop": "No class",

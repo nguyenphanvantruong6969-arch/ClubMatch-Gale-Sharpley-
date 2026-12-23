@@ -107,12 +107,12 @@ export default async function Page({ params, searchParams }: {
             <table className="progress-table">
               <caption className="visually-hidden">{b("admin.choConLai")}</caption>
               <thead><tr>
-                <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col">{b("admin.cotSucChua")}</th>
-                <th scope="col">{b("admin.cotDangGiu")}</th><th scope="col">{b("admin.cotLoiMoi")}</th><th scope="col">{b("admin.cotConLai")}</th>
+                <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col" className="cot-so">{b("admin.cotSucChua")}</th>
+                <th scope="col" className="cot-so">{b("admin.cotDangGiu")}</th><th scope="col" className="cot-so">{b("admin.cotLoiMoi")}</th><th scope="col" className="cot-so">{b("admin.cotConLai")}</th>
               </tr></thead>
               <tbody>
                 {d.clb.map((c) => (
-                  <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td>{c.suc_chua}</td><td>{c.dang_giu}</td><td>{c.loi_moi_mo}</td><td>{c.con_lai}</td></tr>
+                  <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td className="cot-so">{c.suc_chua}</td><td className="cot-so">{c.dang_giu}</td><td className="cot-so">{c.loi_moi_mo}</td><td className="cot-so">{c.con_lai}</td></tr>
                 ))}
               </tbody>
             </table>

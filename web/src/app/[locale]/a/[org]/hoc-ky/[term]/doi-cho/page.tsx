@@ -64,7 +64,7 @@ export default async function Page({ params, searchParams }: {
         <input id="q" name="q" type="search" defaultValue={q} maxLength={80} placeholder={t("doiTay.timGoiY")} />
         <button className="btn btn-secondary btn-small" type="submit">{t("doiTay.tim")}</button>
       </form>
-      {q !== "" && (ketQua.length === 0 ? <p className="muted">{t("doiTay.khongThay")}</p> : (
+      {q !== "" && (ketQua.length === 0 ? <p role="status">{t("doiTay.khongThay")} <a href={goc}>{t("doiTay.xoaTim")}</a></p> : (
         <ul className="notice-list">
           {ketQua.map((x) => (
             <li key={x.membership_id} className="notice-item">

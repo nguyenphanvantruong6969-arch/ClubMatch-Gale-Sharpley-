@@ -1,5 +1,6 @@
 import type { Kq, Rest } from "@/lib/db/rest";
 import type { O, Trang } from "@/lib/xuat/xlsx";
+import { boDau } from "@/lib/bang_lenh/muc";
 
 /** C5: dữ liệu của `danh_sach_xep(term)` (lần xếp đã chọn, theo phạm vi người gọi) và cách dựng danh sách CLB / lớp. */
 export type HsXep = { k: number; day_id: string; club_id: string | null; ten: string; ma: string; lop: string };
@@ -56,6 +57,49 @@ export function theoLop(d: DanhSachXep): NhomLop[] {
   return [...lop.entries()]
     .sort(([a], [b]) => so.compare(a, b))
     .map(([l, dong]) => ({ lop: l, dong: dong.sort((a, b) => so.compare(a.ten, b.ten) || so.compare(a.ma, b.ma)) }));
+}
+
+/** PX25: ô tìm (tên, mã hoặc lớp; không cần gõ dấu) và ô lọc lớp. `lop: null` là mọi lớp, chuỗi rỗng là học sinh chưa xếp lớp. */
+export type LocDanhSach = { tim: string; lop: string | null };
+/** Giá trị trên URL cho "chưa xếp lớp" (`lop=` rỗng là mọi lớp). */
+export const LOP_TRONG = "__chua_xep";
+
+export function docLoc(sp: Record<string, string | string[] | undefined>): LocDanhSach {
+  const tim = typeof sp.tim === "string" ? sp.tim.trim().slice(0, 80) : "";
+  const lop = typeof sp.lop === "string" && sp.lop !== "" ? sp.lop.slice(0, 80) : null;
+  return { tim, lop: lop === LOP_TRONG ? "" : lop };
+}
+
+export const dangLoc = (l: LocDanhSach) => l.tim !== "" || l.lop !== null;
+
+/** Tham số URL của bộ lọc (chỉ những ô đang dùng). */
+export function thamSoLoc(l: LocDanhSach): Record<string, string> {
+  return { ...(l.tim ? { tim: l.tim } : {}), ...(l.lop === null ? {} : { lop: l.lop || LOP_TRONG }) };
+}
+
+/** Giữ học sinh khớp MỌI từ trong ô tìm và đúng lớp. Không đổi phạm vi người xem: chỉ bớt dòng của dữ liệu đã đọc. */
+export function locDanhSach(d: DanhSachXep, l: LocDanhSach): DanhSachXep {
+  if (!dangLoc(l)) return d;
+  const tu = boDau(l.tim).split(" ").filter(Boolean);
+  return {
+    ...d,
+    hoc_sinh: d.hoc_sinh.filter((h) => {
+      if (l.lop !== null && h.lop !== l.lop) return false;
+      const chu = boDau(`${h.ten} ${h.ma} ${h.lop}`);
+      return tu.every((x) => chu.includes(x));
+    }),
+  };
+}
+
+/** Các lớp có trong danh sách, sắp theo số (10A2 trước 10A10); lớp trống đứng cuối. */
+export function cacLop(d: DanhSachXep): string[] {
+  return [...new Set(d.hoc_sinh.map((h) => h.lop))].sort((a, b) => Number(a === "") - Number(b === "") || so.compare(a, b));
+}
+
+/** Số học sinh khác nhau đang hiện ở một kiểu danh sách (một em có nhiều buổi chỉ đếm một lần). */
+export function demHocSinh(d: DanhSachXep, kieu: KieuDanhSach): number {
+  if (kieu === "clb") return new Set(theoClb(d).flatMap((c) => c.hocSinh.map((h) => h.k))).size;
+  return theoLop(d).reduce((n, l) => n + l.dong.length, 0);
 }
 
 export type NhanCot = { stt: string; ten: string; ma: string; lop: string; buoi: string; clb: string; chuaCo: string; khongTen: string; khongLop: string };

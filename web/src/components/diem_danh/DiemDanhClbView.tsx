@@ -101,7 +101,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                 <tr>
                   <th scope="col">{t("cot.ten")}</th>
                   {[...d.buoi_gan_day].reverse().map((b) => <th key={b.id} scope="col">{ngayHien(b.ngay)}</th>)}
-                  <th scope="col">{t("cot.vangGanDay", { so: SO_BUOI_XET })}</th>
+                  <th scope="col" className="cot-so">{t("cot.vangGanDay", { so: SO_BUOI_XET })}</th>
                 </tr>
               </thead>
               <tbody>
@@ -112,7 +112,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                       const s = b.diem[h.membership_id];
                       return <td key={b.id}>{s ? <abbr title={tt(`trangThai.${s}`)}>{KY[s]}</abbr> : <span className="muted">-</span>}</td>;
                     })}
-                    <td>{canTraCho(h.vang_gan_day) ? <span className="chip chip-can">{h.vang_gan_day}</span> : h.vang_gan_day}</td>
+                    <td className="cot-so">{canTraCho(h.vang_gan_day) ? <span className="chip chip-can">{h.vang_gan_day}</span> : h.vang_gan_day}</td>
                   </tr>
                 ))}
               </tbody>
