@@ -19,15 +19,14 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - Done: DT1 (school admin could not create a term) and DT2 (staff had no name) fixed with tests.
 - Checks run: vitest 1280 passed, lint, typecheck; RLS files listed in web.yml before this branch: 2307 passed with the DT2
   migration present; DT2's own file: 8 passed. `next build` not run locally.
-- DT2 migration is on the Neon test branch only. NOT on main: ask Truong first.
 - Rehearsal stopped before assigning teachers; term phase is SETUP.
-- Open problem, cause unknown: twice, the first page load after an idle period went wrong. Once /register-school said
-  "phiên đã hết" for a fresh session; once the term page lacked its forms (its text was not captured). Fine on reload.
-  Hypothesis only: the Data API gives a null `app.uid()` on a cold compute (see the note in `claude__c1-neon-xac-thuc.md`).
+- DT3 found and fixed: on Neon, `auth.uid()` returns null on the first call of every new database connection, and a statement that
+  merely mentions it reads empty claims too. `app.uid()` now reads `request.jwt.claims` only. Never put `auth.*` back in its body.
+  Measured on the test branch right after a compute restart: all first calls failed before, 25 of 25 correct after.
+- DT2 and DT3 migrations are on the test branch only.
 
 ## Decisions and gotchas
-- Truong rejected the tool call that suspends the test branch's compute ("why suspend?"). It was explained and asked again;
-  no answer yet.
+- Truong first asked why, then allowed suspending the TEST branch compute (ep-soft-mouse-bi7l79ly). That covers nothing on main.
 - Neon: project ClubMatch; test branch `thu-migration-ct2-ql1-ql6` (br-gentle-hall-bi9rvg81), with its own Neon Auth and Data API.
   Backup of main before the 7 migrations: `backup-before-2026-12-23-migrations`.
 - `*.neon.tech` was reachable over HTTPS from this container (it was blocked in earlier sessions); port 5432 was closed.
@@ -42,11 +41,11 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - `next dev` writes `web/AGENTS.md`: delete it, do not commit it.
 
 ## Next steps
-1. Drive the PR for DT1 and DT2.
+1. Drive the PR for DT1 to DT3.
 2. Continue at scene 3b.
 3. Look into: middle dots (U+00B7) still in UI text (/super, member list, code sheets), which Truong banned; the CSV import page
    says the email column is required although personal codes are meant for students without email.
-4. Ask Truong before applying DT2 on the main Neon branch.
+4. Ask Truong before applying DT2 and DT3 on the main Neon branch.
 
 ## Files touched
 - web/src/lib/db/rest.ts: `insertKhongDoc` (no row returned)
@@ -58,4 +57,5 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
+| 2026-12-23 | Opus | DT3 reproduced and fixed | see Current state |
 | 2026-12-23 | Opus | 7 migrations on main Neon; rehearsal scenes 1 to 3a; DT1, DT2 | rehearsal unfinished |
