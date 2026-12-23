@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-23 — QL1 và QL2 (web): rà lại thiết kế
+
+- Truong: «audit lại design của QL1 + QL2», «deslop».
+- Tình hình CLB: tách «Cần xem» và «Các câu lạc bộ khác». Mỗi lý do là một câu có số thật (đã bao nhiêu ngày, giảm từ mấy xuống mấy, mấy học sinh) thay cho nhãn vàng; vàng chỉ dành cho bốc thăm. Hàng ngăn bằng đường kẻ thay cho hộp, bỏ dòng «Cần đủ 6 buổi» và số lượt lặp lại; cách tính thu vào mục mở ra.
+- Hồ sơ CLB: ghi chú bàn giao lên đầu, từng ô có nhãn riêng; biểu mẫu chỉ mở sẵn khi chưa có ghi chú; câu về khảo sát chỉ hiện một lần; nối / tách hồ sơ thu vào mục mở ra. Thêm liên kết sang điểm danh.
+- Điểm danh của giáo viên: hồ sơ thành một cột riêng. Trang phân bổ: nút tình hình CLB nằm chung mục Điểm danh. Vùng bấm cao ít nhất 44 px.
+- `tinh_hinh_clb` trả thêm `so_ngay` (migration `20261223100000` chưa chạy trên Neon chính nên sửa tại chỗ). Ngưỡng và quyền giữ nguyên.
+- `web/src/components/ho_so/{HangClb,HoSoClbView}.tsx`, `web/src/components/diem_danh/DsClbDiemDanh.tsx`, `web/src/app/ui.css`, `web/src/lib/phan_bo/tinh_hinh.ts`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/ql1_tinh_hinh.test.ts`, `tests/test_ql1_tinh_hinh_clb.py`.
+
 ## 2026-12-23 — QL2 (web): «Hồ sơ CLB» qua các học kỳ
 
 - Mỗi CLB có một hồ sơ (`club_goc`). Sao chép học kỳ giữ liên kết; dữ liệu cũ chỉ được nối khi tên CLB xuất hiện đúng một lần ở cả kỳ nguồn và bản sao. Admin trường nối / tách được (có nhật ký).

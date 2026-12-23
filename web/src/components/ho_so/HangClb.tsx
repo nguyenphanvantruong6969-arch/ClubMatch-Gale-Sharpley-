@@ -1,0 +1,19 @@
+import type { ReactNode } from "react";
+
+/** Một hàng sổ của QL1 / QL2: tên và dữ kiện ở đầu hàng, tỉ lệ có mặt ở cuối hàng. Ngăn bằng đường kẻ mảnh, không đóng hộp. */
+export default function HangClb({ ten, href, phu, tiLe, nhanTiLe, trong, children }: {
+  ten: string; href?: string; phu: (string | false | null)[];
+  /** null: chưa có số liệu, hiện `trong` thay vì 0 %. */
+  tiLe: number | null; nhanTiLe: string; trong: string; children?: ReactNode;
+}) {
+  return (
+    <li className="hang">
+      <div className="hang-chinh">
+        <h3 className="hang-ten">{href ? <a className="cham" href={href}>{ten}</a> : ten}</h3>
+        <p className="hang-phu num">{phu.filter(Boolean).map((x) => <span key={String(x)}>{x} </span>)}</p>
+        {children}
+      </div>
+      <p className="hang-so num">{tiLe === null ? <span>{trong}</span> : <><strong>{tiLe}%</strong> <span>{nhanTiLe}</span></>}</p>
+    </li>
+  );
+}

@@ -260,6 +260,12 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
   labels left. Consent uses `.is-wide` (40rem) because it is read, not filled in.
 - Google button: outlined, with the four-colour G. The email code button is the clay action.
 
+### Ledger Rows in portals (QL1, QL2)
+- `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. Name (Figure) and quiet facts at the inline start, one tabular
+  figure at the inline end. Max 48rem so the eye does not travel. Missing data is a word, never 0 %.
+- What needs attention gets its own section and says why in one sentence with the real numbers; no status chip. Healthy rows stay two lines.
+- Rules, rare admin actions and long forms sit in a native `<details>` (`.gy-mo`).
+
 ### Ranking List (signature)
 - Vertical list of chosen clubs. Each row: large rank Figure in Kiln Clay Deep, club name (Title), club type chip,
   medal control, and a drag handle at the inline end. Drag via pointer on the handle only (`touch-action: none`

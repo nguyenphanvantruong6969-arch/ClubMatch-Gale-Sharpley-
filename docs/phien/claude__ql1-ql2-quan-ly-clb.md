@@ -26,3 +26,4 @@ Truong approved the direction and asked for a Sonnet session to build it on 2026
 |---|---|---|---|
 | 2026-12-23 | Opus | Plan and protocol | |
 | 2026-12-23 | Sonnet | QL1 and QL2 built, checked by read-only subagent | see PR body for defaults |
+| 2026-12-23 | Opus | Design audit and rewrite of both pages (Truong asked) | viewed in Chromium with mock data, light / dark, 1280 / 360 |

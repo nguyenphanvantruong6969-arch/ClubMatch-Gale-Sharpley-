@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {!hk || !r ? <ThongBao loai="info" tieuDe={t("chuaMo")} />
         : !r.ok || !r.data ? <p>{t("khongCoClb")}</p>
           : <DsClbDiemDanh locale={locale} clb={r.data.clb} href={(id) => hrefCong(locale, `/t/${org}/diem-danh/${id}`)}
-            hoSo={{ href: (id) => hrefCong(locale, `/t/${org}/ho-so-clb/${id}`), nhan: h("hoSo.moHoSo") }} />}
+            hoSo={{ href: (id) => hrefCong(locale, `/t/${org}/ho-so-clb/${id}`), nhan: h("hoSo.moHoSo"), nhanDayDu: (ten) => h("hoSo.hoSoCua", { ten }) }} />}
       {hk && r?.ok && (
         <section className="section" aria-labelledby="thong-bao-clb">
           <h2 id="thong-bao-clb">{t("thongBaoClb.tieuDe")}</h2>

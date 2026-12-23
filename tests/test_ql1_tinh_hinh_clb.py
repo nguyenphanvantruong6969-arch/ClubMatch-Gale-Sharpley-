@@ -111,7 +111,7 @@ def test_chua_co_buoi_nao(pg):  # noqa: F811
     c = _clb(pg, _san(pg))
     assert (c["so_em"], c["so_buoi"], c["buoi_cuoi"], c["ti_le"], c["ti_le_3_cuoi"], c["ti_le_3_truoc"]) == (1, 0, None, None, None, None)
     assert (c["co_mat"], c["vang"], c["vang_phep"], c["so_em_hay_vang"]) == (0, 0, 0, 0)
-    assert c["co"] == []  # không có ngày công bố trong nhật ký: không đoán
+    assert c["co"] == [] and c["so_ngay"] is None  # không có ngày công bố trong nhật ký: không đoán
     assert c["buoi"]  # nhãn buổi
 
 
@@ -126,7 +126,9 @@ def test_so_lieu_va_ti_le(pg):  # noqa: F811
 
 @pytest.mark.parametrize("lui,co", [(13, False), (14, True)])
 def test_lau_chua_diem_danh_theo_buoi_cuoi(pg, lui, co):  # noqa: F811
-    assert ("lau_chua_diem_danh" in _clb(pg, _san(pg) + _buoi(lui))["co"]) is co
+    c = _clb(pg, _san(pg) + _buoi(lui))
+    assert ("lau_chua_diem_danh" in c["co"]) is co
+    assert c["so_ngay"] == lui  # số hiện trong câu lý do
 
 
 @pytest.mark.parametrize("lui,co", [(13, False), (14, True)])

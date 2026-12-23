@@ -1,10 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import HangClb from "@/components/ho_so/HangClb";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import EmptyState from "@/components/ui/EmptyState";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
-import { docTinhHinh, ngayHien, phanTram } from "@/lib/phan_bo/tinh_hinh";
+import { docTinhHinh, ngayHien, phanTram, soLieuLyDo, type ClbTinhHinh } from "@/lib/phan_bo/tinh_hinh";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
@@ -44,40 +46,41 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     );
   }
   const clb = r.data.clb;
+  const canXem = clb.filter((c) => c.co.length > 0);
+  const conLai = clb.filter((c) => c.co.length === 0);
+  const hang = (c: ClbTinhHinh) => (
+    <HangClb key={c.id} ten={c.name} href={`${goc}/ho-so-clb/${c.id}`} tiLe={phanTram(c.ti_le)} nhanTiLe={t("tinhHinh.coMat")} trong={t("tinhHinh.chuaDiemDanh")}
+      phu={[c.buoi, t("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 && t("tinhHinh.soBuoi", { n: c.so_buoi }),
+        c.buoi_cuoi && t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi, locale) })]}>
+      {c.co.length > 0 && (
+        <>
+          <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>
+          <a className="cham" href={`${goc}/diem-danh/${c.id}`} aria-label={`${t("tinhHinh.xemDiemDanh")} ${c.name}`}>{t("tinhHinh.xemDiemDanh")}</a>
+        </>
+      )}
+    </HangClb>
+  );
   return (
     <div className="wrap page portal">
       {dau}
-      <p className="muted">{t("tinhHinh.luuY")}</p>
-      {clb.length === 0 ? <p>{t("tinhHinh.khongCoClb")}</p> : (
-        <ul className="notice-list">
-          {clb.map((c) => {
-            const pt = phanTram(c.ti_le);
-            const cuoi = phanTram(c.ti_le_3_cuoi);
-            const truoc = phanTram(c.ti_le_3_truoc);
-            return (
-              <li key={c.id} className="notice-item">
-                <p className="notice-text">
-                  <a href={`${goc}/diem-danh/${c.id}`}><strong>{c.name}</strong></a>
-                  {" - "}<a href={`${goc}/ho-so-clb/${c.id}`}>{t("hoSo.moHoSo")}</a>
-                </p>
-                {c.co.length > 0 && (
-                  <p className="row-actions">{c.co.map((x) => <span key={x} className="chip chip-selective">{t(`tinhHinh.co.${x}`)}</span>)}</p>
-                )}
-                <p className="notice-text">
-                  {pt === null ? t("tinhHinh.chuaDiemDanh")
-                    : <>{t("tinhHinh.cot.tiLe")}: <strong>{pt}%</strong>. {t("tinhHinh.luot", { co: c.co_mat, vang: c.vang, phep: c.vang_phep })}</>}
-                </p>
-                <p className="notice-text">{cuoi === null || truoc === null ? t("tinhHinh.chuaDuBuoi") : t("tinhHinh.xuHuong", { cuoi: `${cuoi}%`, truoc: `${truoc}%` })}</p>
-                <p className="notice-meta muted">
-                  {[c.buoi, `${t("tinhHinh.cot.hocSinh")}: ${c.so_em}`, `${t("tinhHinh.cot.soBuoi")}: ${c.so_buoi}`,
-                    c.buoi_cuoi ? `${t("tinhHinh.cot.buoiCuoi")}: ${ngayHien(c.buoi_cuoi, locale)}` : null].filter(Boolean).join(", ")}
-                </p>
-              </li>
-            );
-          })}
-        </ul>
+      {clb.length === 0 ? <EmptyState tieuDe={t("tinhHinh.khongCoClb")} /> : (
+        <>
+          <section className="section" aria-labelledby="th-can-xem">
+            <h2 id="th-can-xem">{canXem.length > 0 ? t("tinhHinh.canXem", { n: canXem.length }) : t("tinhHinh.khongCanXem")}</h2>
+            {canXem.length > 0 && <ul className="hang-ds">{canXem.map(hang)}</ul>}
+            <details className="gy-mo">
+              <summary>{t("tinhHinh.cachTinh")}</summary>
+              <ul className="gy-cach">{(["lau", "giam", "vang", "luuY"] as const).map((k) => <li key={k}>{t(`tinhHinh.cach.${k}`)}</li>)}</ul>
+            </details>
+          </section>
+          {conLai.length > 0 && (
+            <section className="section" aria-labelledby="th-con-lai">
+              <h2 id="th-con-lai">{t("tinhHinh.conLai", { n: conLai.length })}</h2>
+              <ul className="hang-ds">{conLai.map(hang)}</ul>
+            </section>
+          )}
+        </>
       )}
-      <p className="hint">{t("tinhHinh.giaiThich")}</p>
     </div>
   );
 }

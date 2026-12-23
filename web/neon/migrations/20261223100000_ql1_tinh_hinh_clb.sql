@@ -91,7 +91,7 @@ begin
            'id', y.id, 'name', y.name, 'buoi', y.buoi, 'so_em', y.so_em, 'so_buoi', y.so_buoi, 'buoi_cuoi', y.buoi_cuoi,
            'co_mat', y.co_mat, 'vang', y.vang, 'vang_phep', y.vang_phep,
            'ti_le', round(y.ti_le, 4), 'ti_le_3_cuoi', round(y.cuoi, 4), 'ti_le_3_truoc', round(y.truoc, 4),
-           'so_em_hay_vang', y.so_em_hay_vang, 'co', to_jsonb(y.co))
+           'so_em_hay_vang', y.so_em_hay_vang, 'so_ngay', v_hom_nay - y.moc, 'co', to_jsonb(y.co))
          -- CLB cần xem lên trước, sau đó theo tên: không xếp hạng
          order by (cardinality(y.co) = 0), y.name, y.id), '[]'::jsonb)
     into v_clb from co_dong y;

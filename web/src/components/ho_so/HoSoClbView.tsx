@@ -4,6 +4,7 @@ import {
 } from "@/app/[locale]/t/[org]/ho-so-clb/actions";
 import XoaCoXacNhan from "@/components/hoc_ky/XoaCoXacNhan";
 import { GHI_CHU_MAX, NHAN_O, O_GHI_CHU, type GhiChu, type HoSo } from "@/lib/phan_bo/ho_so";
+import HangClb from "./HangClb";
 import { phanTram } from "@/lib/phan_bo/tinh_hinh";
 
 /** QL2: lịch sử theo học kỳ và ghi chú bàn giao của một CLB; dùng chung cho admin (`ve="a"`) và giáo viên (`ve="t"`). */
@@ -22,58 +23,32 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
     </div>
   ));
 
+  const coKhaoSatAn = d.ky.some((k) => k.so_em !== null && !k.khao_sat);
+
   return (
     <>
-      <section className="section" aria-labelledby="hs-ky">
-        <h2 id="hs-ky">{tt("lichSu")}</h2>
-        <ul className="notice-list">
-          {d.ky.map((k) => {
-            const pt = phanTram(k.ti_le);
-            return (
-              <li key={k.club_id} className="notice-item">
-                <p className="notice-text"><strong>{k.term_name}</strong>, {k.name}</p>
-                <p className="notice-meta muted">
-                  {[k.buoi, t(`loai.${k.type}`), k.capacity === null ? null : tt("sucChua", { n: k.capacity })].filter(Boolean).join(", ")}
-                </p>
-                {k.so_em === null ? <p className="notice-text muted">{tt("chuaXep")}</p> : (
-                  <p className="notice-text">
-                    {[tt("hocSinh", { n: k.so_em }), tt("soBuoi", { n: k.so_buoi ?? 0 }),
-                      pt === null ? tt("chuaDiemDanh") : tt("tiLe", { n: `${pt}%` })].join(", ")}
-                  </p>
-                )}
-                {k.so_em !== null && (
-                  <p className="notice-text muted">
-                    {k.khao_sat ? tt("khaoSat", { n: k.khao_sat.tra_loi, diem: k.khao_sat.diem_tb, lai: k.khao_sat.chon_lai[0] }) : tt("khaoSatAn")}
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
       <section className="section" aria-labelledby="hs-ghi">
         <h2 id="hs-ghi">{tt("ghiChu")}</h2>
-        <p className="muted">{tt("giuLau")}</p>
         {d.ghi_chu.length === 0 ? <p>{tt("chuaCoGhiChu")}</p> : (
-          <ul className="notice-list">
+          <ul className="hang-ds">
             {d.ghi_chu.map((g) => (
-              <li key={g.id} className="notice-item">
-                <p className="notice-meta muted">
-                  {[g.ky, g.tac_gia ? tt("nguoiViet", { ten: g.tac_gia }) : null, fmt.format(new Date(g.created_at))].filter(Boolean).join(", ")}
-                </p>
-                {O_GHI_CHU.filter((k) => g[k]).map((k) => (
-                  <p key={k} className="giu-dong"><strong>{tt(NHAN_O[k])}:</strong> {g[k]}</p>
-                ))}
+              <li key={g.id} className="ghi">
+                <h3 className="hang-ten">{g.ky}</h3>
+                <p className="hang-phu num">{g.tac_gia && <span>{g.tac_gia} </span>}<span>{fmt.format(new Date(g.created_at))}</span></p>
+                <dl className="ghi-o">
+                  {O_GHI_CHU.filter((k) => g[k]).map((k) => (
+                    <div key={k}><dt>{tt(NHAN_O[k])}</dt><dd className="giu-dong">{g[k]}</dd></div>
+                  ))}
+                </dl>
                 {g.duoc_sua && (
-                  <div className="notice-actions">
-                    <details>
+                  <div className="row-actions">
+                    <details className="gy-mo ghi-sua">
                       <summary>{tt("sua")}</summary>
                       <form action={suaBanGiaoAction} className="form-grid">
                         {truong}<input type="hidden" name="id" value={g.id} />
                         {o(g.id, g)}
                         <p className="hint">{tt("nhac")}</p>
-                        <div className="row-actions"><button className="btn btn-secondary btn-small" type="submit">{tt("luuSua")}</button></div>
+                        <div className="row-actions"><button className="btn btn-secondary" type="submit">{tt("luuSua")}</button></div>
                       </form>
                     </details>
                     <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
@@ -85,38 +60,59 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
           </ul>
         )}
         {d.them_duoc && (
-          <form action={themBanGiaoAction} className="form-grid">
-            <h3>{tt("themTieuDe")}</h3>
-            {truong}
-            <p className="hint">{tt("nhac")}</p>
-            {o("moi")}
-            <div className="row-actions"><button className="btn btn-primary btn-small" type="submit">{tt("them")}</button></div>
-          </form>
+          <details className="gy-mo" open={d.ghi_chu.length === 0}>
+            <summary>{tt("themTieuDe")}</summary>
+            <form action={themBanGiaoAction} className="form-grid">
+              {truong}
+              <p className="hint">{tt("nhac")}</p>
+              {o("moi")}
+              <div className="row-actions"><button className="btn btn-primary" type="submit">{tt("them")}</button></div>
+            </form>
+          </details>
         )}
       </section>
 
+      <section className="section" aria-labelledby="hs-ky">
+        <h2 id="hs-ky">{tt("lichSu")}</h2>
+        <ul className="hang-ds">
+          {d.ky.map((k) => (
+            <HangClb key={k.club_id} ten={k.term_name} tiLe={phanTram(k.ti_le)} nhanTiLe={tt("coMat")} trong={tt(k.so_em === null ? "chuaXep" : "chuaDiemDanh")}
+              phu={[k.name !== d.clb.name && tt("tenKhiDo", { ten: k.name }), k.buoi, k.type !== "LIMITED" && t(`loai.${k.type}`),
+                k.capacity !== null && tt("sucChua", { n: k.capacity }), k.so_em !== null && tt("hocSinh", { n: k.so_em }),
+                k.so_buoi !== null && k.so_buoi > 0 && tt("soBuoi", { n: k.so_buoi })]}>
+              {k.khao_sat && <p className="small">{tt("khaoSat", { n: k.khao_sat.tra_loi, diem: k.khao_sat.diem_tb, lai: k.khao_sat.chon_lai[0] })}</p>}
+            </HangClb>
+          ))}
+        </ul>
+        {coKhaoSatAn && <p className="hint">{tt("khaoSatAn")}</p>}
+      </section>
+
       {d.la_admin && (
-        <section className="section" aria-labelledby="hs-noi">
-          <h2 id="hs-noi">{tt("noiTieuDe")}</h2>
-          <p className="muted">{tt("noiMoTa")}</p>
-          {d.ung_vien.length === 0 ? <p>{tt("khongCoUngVien")}</p> : (
-            <form action={noiHoSoAction} className="form-grid">
-              {truong}
-              <div className="field">
-                <label htmlFor="goc_id">{tt("chonHoSo")}</label>
-                <select id="goc_id" name="goc_id" required>
-                  {d.ung_vien.map((u) => <option key={u.goc_id} value={u.goc_id}>{u.name} ({u.ky})</option>)}
-                </select>
-              </div>
-              <div className="row-actions"><button className="btn btn-secondary btn-small" type="submit">{tt("noi")}</button></div>
-            </form>
-          )}
-          {d.ky.length > 1 && (
-            <div className="row-actions">
-              <XoaCoXacNhan action={tachHoSoAction} an={an}
-                nhan={{ xoa: tt("tach"), xacNhan: tt("xacNhanTach"), huy: tt("huy"), cauHoi: tt("cauHoiTach") }} />
+        <section className="section" aria-label={tt("noiTieuDe")}>
+          <details className="gy-mo">
+            <summary>{tt("noiTieuDe")}</summary>
+            <div className="ghi-noi">
+              <p>{tt("noiMoTa")}</p>
+              {d.ung_vien.length === 0 ? <p>{tt("khongCoUngVien")}</p> : (
+                <form action={noiHoSoAction} className="form-grid">
+                  {truong}
+                  <div className="field">
+                    <label htmlFor="goc_id">{tt("chonHoSo")}</label>
+                    <select id="goc_id" name="goc_id" required>
+                      {d.ung_vien.map((u) => <option key={u.goc_id} value={u.goc_id}>{u.name} ({u.ky})</option>)}
+                    </select>
+                  </div>
+                  <div className="row-actions"><button className="btn btn-secondary" type="submit">{tt("noi")}</button></div>
+                </form>
+              )}
+              {d.ky.length > 1 && (
+                <div className="row-actions">
+                  <XoaCoXacNhan action={tachHoSoAction} an={an}
+                    nhan={{ xoa: tt("tach"), xacNhan: tt("xacNhanTach"), huy: tt("huy"), cauHoi: tt("cauHoiTach") }} />
+                </div>
+              )}
             </div>
-          )}
+          </details>
         </section>
       )}
     </>
