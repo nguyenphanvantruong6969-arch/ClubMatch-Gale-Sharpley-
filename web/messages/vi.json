@@ -172,7 +172,7 @@
         },
         "p4": {
           "term": "Báo sai điểm trực tuyến",
-          "text": "Học sinh có ba ngày để báo và nhận trả lời trong ứng dụng."
+          "text": "Học sinh có ba ngày để gửi báo sai."
         },
         "p5": {
           "term": "Phần mềm chạy offline bảo mật",
@@ -231,7 +231,7 @@
     "label": "Dữ liệu mẫu, không phải học sinh thật",
     "club": "Câu lạc bộ Cờ vua",
     "chip": "Trúng nguyện vọng 2",
-    "reason": "Robot đã hết chỗ cho học sinh điểm cao hơn. Số bốc thăm của học sinh này đủ nhỏ để có chỗ ở Cờ vua.",
+    "reason": "Robot đã hết chỗ cho học sinh điểm cao hơn. Số bốc thăm đủ nhỏ nên có chỗ ở Cờ vua.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
     "stubNote": "Cờ vua không xét điểm. Khi huy chương cũng ngang nhau, số này quyết định ai được xét trước."

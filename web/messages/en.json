@@ -160,7 +160,7 @@
       "points": {
         "p1": {
           "term": "A lottery you can check",
-          "text": "Transparent checks with public information."
+          "text": "Open checks with public information."
         },
         "p2": {
           "term": "Track forms class by class",
@@ -172,11 +172,11 @@
         },
         "p4": {
           "term": "Report a wrong score online",
-          "text": "Students have three days to report it and get the reply in the app."
+          "text": "Students have three days to report it."
         },
         "p5": {
           "term": "Secure offline software",
-          "text": "There is a version for Windows computers."
+          "text": "Installs on Windows computers."
         }
       },
       "tuThu": "Try it"
