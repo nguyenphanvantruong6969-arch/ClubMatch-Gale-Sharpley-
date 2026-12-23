@@ -838,7 +838,7 @@
     "giaoVien": {
       "title": "Câu lạc bộ của thầy cô",
       "lede": "Điền phiếu thiết lập cho từng câu lạc bộ. Hệ thống dựa vào câu trả lời để xác định loại câu lạc bộ và nêu lý do.",
-      "chuaCo": "Ban quản lý trường là người gán câu lạc bộ. Khi được gán thì phiếu thiết lập và phần điểm danh sẽ hiện ở đây.",
+      "chuaCo": "Thầy cô chưa có câu lạc bộ nào. Ban quản lý trường là người gán câu lạc bộ. Khi được gán thì phiếu thiết lập và phần điểm danh sẽ hiện ở đây.",
       "lichLabel": "1. Ngày, giờ và địa điểm sinh hoạt",
       "moNhomLabel": "2. Nếu đông, câu lạc bộ có mở thêm nhóm được không?",
       "choToiDaLabel": "Số chỗ tối đa",
@@ -865,7 +865,12 @@
         "OPEN": "Đang nhận đăng ký. Sau khi đóng cổng ban quản lý sẽ xếp học sinh vào câu lạc bộ.",
         "CLOSED": "Đã đóng cổng đăng ký. Tiếp theo ban quản lý xếp học sinh vào câu lạc bộ.",
         "DEMAND_REVIEW": "Đang xem nhu cầu trước khi xếp học sinh vào câu lạc bộ.",
-        "ALLOCATED": "Đã xếp xong. Điểm danh mở sau khi ban quản lý công bố kết quả."
+        "ALLOCATED": "Đã xếp xong. Điểm danh mở sau khi ban quản lý công bố kết quả.",
+        "SETUP": "Học kỳ đang chuẩn bị. Hãy điền phiếu thiết lập trước khi mở đăng ký.",
+        "PRECHECK": "Đang kiểm tra trước khi mở đăng ký. Phiếu thiết lập vẫn sửa được.",
+        "PUBLISHED": "Kết quả đã công bố và các câu lạc bộ đang sinh hoạt.",
+        "APPEAL": "Đang trong thời gian khiếu nại và các câu lạc bộ vẫn sinh hoạt.",
+        "MONITORING": "Các câu lạc bộ đang sinh hoạt trong học kỳ."
       },
       "phieu": {
         "tieuDe": "Phiếu thiết lập",
@@ -881,12 +886,11 @@
         "trong": "Chưa điền"
       },
       "diemDanh": "Điểm danh",
-      "buoi": "Buổi sinh hoạt",
       "soHs": "Học sinh",
-      "soBuoi": "Buổi đã điểm danh",
-      "theoDoi": "Chuyên cần",
-      "canXem": "{n} học sinh vắng nhiều",
-      "khongAiVang": "Không ai vắng nhiều",
+      "soBuoi": "Buổi đã ghi",
+      "theoDoi": "Vắng nhiều",
+      "canXem": "{n} học sinh",
+      "khongAiVang": "Không ai",
       "chuaTaiSo": "Chưa tải được số liệu. Hãy tải lại trang.",
       "lienKet": {
         "danhSach": "Danh sách",

@@ -838,7 +838,7 @@
     "giaoVien": {
       "title": "Your clubs",
       "lede": "Fill in the setup form for each club. The system uses your answers to set the club type and shows why.",
-      "chuaCo": "The school administrators assign clubs. Once a club is assigned its setup form and attendance will appear here.",
+      "chuaCo": "You have no club yet. The school administrators assign clubs. Once a club is assigned its setup form and attendance will appear here.",
       "lichLabel": "1. Day, time and place of meetings",
       "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
       "choToiDaLabel": "Maximum seats",
@@ -865,7 +865,12 @@
         "OPEN": "Registration is open. After it closes the administrators place students in clubs.",
         "CLOSED": "Registration has closed. Next the administrators place students in clubs.",
         "DEMAND_REVIEW": "Demand is being reviewed before students are placed in clubs.",
-        "ALLOCATED": "Placement is done. Attendance opens once the administrators publish the results."
+        "ALLOCATED": "Placement is done. Attendance opens once the administrators publish the results.",
+        "SETUP": "The term is being set up. Fill in the setup form before registration opens.",
+        "PRECHECK": "Checks are running before registration opens. The setup form can still change.",
+        "PUBLISHED": "Results are published and clubs are meeting.",
+        "APPEAL": "Appeals are open and clubs keep meeting.",
+        "MONITORING": "Clubs are meeting this term."
       },
       "phieu": {
         "tieuDe": "Setup form",
@@ -881,12 +886,11 @@
         "trong": "Not filled in"
       },
       "diemDanh": "Take attendance",
-      "buoi": "Meets",
       "soHs": "Students",
-      "soBuoi": "Sessions recorded",
-      "theoDoi": "Attendance",
-      "canXem": "{n} students often absent",
-      "khongAiVang": "No one often absent",
+      "soBuoi": "Sessions",
+      "theoDoi": "Absent often",
+      "canXem": "{n} students",
+      "khongAiVang": "No one",
       "chuaTaiSo": "The numbers did not load. Reload the page.",
       "lienKet": {
         "danhSach": "Class list",
@@ -2657,7 +2661,7 @@
     "cot": {
       "clb": "Club",
       "soEm": "Students",
-      "soBuoi": "Sessions recorded",
+      "soBuoi": "Sessions",
       "canXem": "Often absent",
       "ten": "Student",
       "lop": "Class",

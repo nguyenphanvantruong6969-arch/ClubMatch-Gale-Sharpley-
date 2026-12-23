@@ -6,6 +6,7 @@
 - Chuẩn bị và Kiểm tra: phiếu sửa được như cũ. Nhận đăng ký, Đã đóng cổng, Đã xếp: một câu nói đang ở đâu và tiếp theo là gì, phiếu đọc bằng chữ trong mục gấp. Xem nhu cầu: nhu cầu và tăng chỗ như cũ.
 - Đã công bố trở đi: mỗi câu lạc bộ một hàng (buổi sinh hoạt, số học sinh, số buổi đã điểm danh, học sinh vắng nhiều), nút «Điểm danh», liên kết Danh sách, Thông báo, Sự kiện, Hồ sơ. Không đọc được số liệu thì nói rõ, không hiện số 0. Học kỳ lưu trữ nằm trong «Học kỳ trước».
 - Thêm tab «Điểm danh» khi giáo viên có câu lạc bộ đã công bố. Ba tab nằm một hàng ở điện thoại 360px (áp dụng cho mọi cổng).
+- Sau audit giao diện vòng 1: danh sách điểm danh (cả cổng quản trị) không còn bị cắt ngang trên điện thoại; hàng câu lạc bộ thấp hơn; lỗi tải số liệu và lời dặn tăng chỗ chỉ nói một lần dưới tên học kỳ; mỗi học kỳ có một câu nói đang ở đâu.
 - Không đổi SQL, quyền hay bản kiosk.
 - `web/src/app/[locale]/t/[org]/{page,thu-thach,diem-danh}`, `web/src/components/giao_vien/`, `web/src/lib/portal/{trang_giao_vien,tab_cong}.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `web/scripts/gv1/` (dựng trang bằng dữ liệu giả để soi giao diện).
 - Tests: `web/tests/gv1_trang_giao_vien.test.ts`.

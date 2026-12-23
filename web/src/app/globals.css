@@ -530,20 +530,22 @@
   .gy-mo > .notice-list, .gy-mo > * + .form-grid, .gy-mo > p + .row-actions { margin-block-start: var(--s-sm); }
   /* GV1: trang đầu của giáo viên. Mỗi câu lạc bộ một hàng; số liệu nằm cột cố định, nút ở cuối hàng tên. */
   .gv-ds { list-style: none; margin: 0; padding: 0; }
-  .gv-hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); row-gap: var(--s-2xs); align-items: center; padding-block: var(--s-md); border-block-start: 1px solid var(--border); }
+  .gv-hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); row-gap: var(--s-2xs); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .gv-hang > * { grid-column: 1 / -1; min-inline-size: 0; }
-  .gv-hang > h3 { grid-column: 1; font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .gv-hang > h3, .gv-dau { grid-column: 1; }
+  .gv-hang h3 { font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .gv-hang > .gv-chinh { grid-column: 2; }
-  .gv-so { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2xs) var(--s-md); margin: 0; font-variant-numeric: tabular-nums; }
-  @media (min-width: 40rem) { .gv-so { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .gv-so { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2xs) var(--s-md); margin: 0; font-variant-numeric: tabular-nums; }
   .gv-so dt, .gv-phieu dt { color: var(--text-2); font-size: var(--fs-label); }
   .gv-so dd, .gv-phieu dd { margin: 0; overflow-wrap: anywhere; }
   .gv-can { font-weight: 700; }
-  .gv-thieu { grid-column: 1 / -1; align-self: end; }
-  @media (min-width: 40rem) { .gv-thieu { grid-column: 2 / -1; } }
   .gv-lk { display: flex; flex-wrap: wrap; gap: 0 var(--s-sm); }
   @media (min-width: 40rem) { .gv-lk { column-gap: var(--s-md); } }
   .gv-lk a:not(.btn) { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+  /* Liên kết và phiếu đang gấp chung một hàng; phiếu mở thì xuống hàng riêng. Phiếu ít dùng nên chữ nhẹ. */
+  .gv-cuoi { display: flex; flex-wrap: wrap; column-gap: var(--s-md); align-items: center; }
+  .gv-cuoi > details[open] { flex-basis: 100%; }
+  .gv-cuoi .gv-yen > summary { color: var(--text-2); font-weight: 400; }
   .gv-phieu { display: grid; gap: var(--s-xs); margin: var(--s-xs) 0 0; max-inline-size: 40rem; }
   @media (min-width: 40rem) { .gv-phieu > div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: var(--s-md); align-items: baseline; } }
   .o-ngan input { block-size: 3.25rem; }

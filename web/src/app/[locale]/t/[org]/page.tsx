@@ -79,12 +79,7 @@ export default async function Page({ params, searchParams }: {
             chuNhiem: (chuNhiem.data ?? []).length > 0,
             buoi: new Map((buoi?.data ?? []).map((b) => [b.id, b.label])),
             hkSuKien: terms.find((x) => moChoGiaiDoan(x.phase))?.id,
-            tangCho: (c) => c.capacity !== null && (
-              <>
-                <p className="muted">{t("nhuCau.moTa")}</p>
-                <TangCho locale={locale} action={tangChoAction} an={{ locale, org }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={cau.get(c.id)} />
-              </>
-            ),
+            tangCho: (c) => c.capacity !== null && <TangCho locale={locale} action={tangChoAction} an={{ locale, org }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={cau.get(c.id)} />,
             phieu: (c) => (
               <PhieuThietLapForm
                 action={luuPhieu} clubId={c.id} locale={locale} org={org} khoi={false} nhan={nhan}

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -101,6 +103,19 @@ describe("GV1: nội dung trang", () => {
     expect(h).toContain("/t/x/diem-danh/1");
     expect(h).not.toContain(">0<");
     expect(h).not.toContain(vi.hocKy.giaoVien.khongAiVang);
+  });
+  it("không đọc được số liệu: nói một lần dưới tên học kỳ, không có <p> trong <dl>", () => {
+    const h = dung([hk("t", "PUBLISHED")], [clb("1", "t"), clb("2", "t")]);
+    expect(soLan(h, vi.hocKy.giaoVien.chuaTaiSo)).toBe(1);
+    expect(h.indexOf(vi.hocKy.giaoVien.chuaTaiSo)).toBeLessThan(h.indexOf("gv-hang"));
+    expect(h).not.toContain("<dl class=\"gv-so\"");
+  });
+  it("danh sách điểm danh không bị cắt ngang trên điện thoại", () => {
+    expect(readFileSync(join(__dirname, "../src/components/diem_danh/DsClbDiemDanh.tsx"), "utf8")).toContain("table-wrap bang-du");
+  });
+  it("mỗi học kỳ một câu nói đang ở đâu; lời dặn tăng chỗ chỉ một lần", () => {
+    for (const p of GIAI_DOAN.filter((g) => g !== "ARCHIVED")) expect(dung([hk("t", p)], [clb("1", "t")])).toContain((vi.hocKy.giaoVien.cho as Record<string, string>)[p]);
+    expect(soLan(dung([hk("t", "DEMAND_REVIEW")], [clb("1", "t"), clb("2", "t")]), vi.hocKy.nhuCau.moTa)).toBe(1);
   });
   it("hai học kỳ đang chạy: link đi thẳng vào CLB; sự kiện chỉ ở học kỳ mà trang sự kiện mở", () => {
     const h = dung([hk("moi", "PUBLISHED"), hk("cu", "MONITORING")], [clb("1", "moi"), clb("2", "cu")]);

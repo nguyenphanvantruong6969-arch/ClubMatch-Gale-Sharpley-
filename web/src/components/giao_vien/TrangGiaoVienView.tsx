@@ -37,7 +37,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
   // Một nút chính mỗi màn hình: nhiều câu lạc bộ thì các hàng ngang nhau.
   const mot = xep.hienTai.filter((g) => g.nhom === "dangChay").reduce((n, g) => n + g.clb.length, 0) === 1;
 
-  const phieuDoc = (c: Clb) => {
+  const phieuDoc = (c: Clb, yen = false) => {
     const sa = c.setup_answers as Record<string, unknown>;
     const moNhom = c.type === "FREE";
     const dong: [string, unknown][] = [
@@ -51,7 +51,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         : []),
     ];
     return (
-      <details className="gy-mo">
+      <details className={yen ? "gy-mo gv-yen" : "gy-mo"}>
         <summary>{nhan("giaoVien.phieu.tieuDe")}<span className="visually-hidden"> {c.name}</span></summary>
         <dl className="gv-phieu">
           {dong.map(([k, v]) => (
@@ -69,27 +69,29 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
     const so = d.soLieu.get(c.id);
     return (
       <li key={c.id} className="gv-hang">
-        <h3>{c.name}</h3>
+        <div className="gv-dau">
+          <h3>{c.name}</h3>
+          <p className="muted">{d.buoi.get(c.day_id) ?? nhan("giaoVien.phieu.trong")}</p>
+        </div>
         <a className={`btn btn-small gv-chinh ${mot ? "btn-primary" : "btn-secondary"}`} href={cong(`/diem-danh/${c.id}`)}>
           {nhan("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
         </a>
-        <dl className="gv-so">
-          <div><dt>{nhan("giaoVien.buoi")}</dt><dd>{d.buoi.get(c.day_id) ?? nhan("giaoVien.phieu.trong")}</dd></div>
-          {so ? (
-            <>
-              <div><dt>{nhan("giaoVien.soHs")}</dt><dd>{so.so_em}</dd></div>
-              <div><dt>{nhan("giaoVien.soBuoi")}</dt><dd>{so.so_buoi}</dd></div>
-              <div><dt>{nhan("giaoVien.theoDoi")}</dt><dd className={so.can_xem > 0 ? "gv-can" : undefined}>{so.can_xem > 0 ? nhan("giaoVien.canXem", { n: so.can_xem }) : nhan("giaoVien.khongAiVang")}</dd></div>
-            </>
-          ) : <p className="gv-thieu">{nhan("giaoVien.chuaTaiSo")}</p>}
-        </dl>
-        <p className="gv-lk">
-          <a className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}>{nhan("giaoVien.lienKet.danhSach")}</a>
-          <a className="cham" href={cong(`/thong-bao-clb/${c.id}`)}>{nhan("giaoVien.lienKet.thongBao")}</a>
-          {g.hk.id === d.hkSuKien && <a className="cham" href={cong("/su-kien")}>{nhan("giaoVien.lienKet.suKien")}</a>}
-          <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.lienKet.hoSo")}</a>
-        </p>
-        {phieuDoc(c)}
+        {so && (
+          <dl className="gv-so">
+            <div><dt>{nhan("giaoVien.soHs")}</dt><dd>{so.so_em}</dd></div>
+            <div><dt>{nhan("giaoVien.soBuoi")}</dt><dd>{so.so_buoi}</dd></div>
+            <div><dt>{nhan("giaoVien.theoDoi")}</dt><dd className={so.can_xem > 0 ? "gv-can" : undefined}>{so.can_xem > 0 ? nhan("giaoVien.canXem", { n: so.can_xem }) : nhan("giaoVien.khongAiVang")}</dd></div>
+          </dl>
+        )}
+        <div className="gv-cuoi">
+          <p className="gv-lk">
+            <a className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}>{nhan("giaoVien.lienKet.danhSach")}</a>
+            <a className="cham" href={cong(`/thong-bao-clb/${c.id}`)}>{nhan("giaoVien.lienKet.thongBao")}</a>
+            {g.hk.id === d.hkSuKien && <a className="cham" href={cong("/su-kien")}>{nhan("giaoVien.lienKet.suKien")}</a>}
+            <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.lienKet.hoSo")}</a>
+          </p>
+          {phieuDoc(c, true)}
+        </div>
       </li>
     );
   };
@@ -121,9 +123,9 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
       {xep.hienTai.map((g) => (
         <section key={g.hk.id} className="section" aria-labelledby={`hk-${g.hk.id}`}>
           <h2 id={`hk-${g.hk.id}`}>{g.hk.name}</h2>
-          <p className="muted">
-            {g.nhom === "cho" || g.nhom === "nhuCau" ? nhan(`giaoVien.cho.${g.hk.phase}`) : nhan(`giaiDoan.${g.hk.phase}`)}
-          </p>
+          <p className="muted">{nhan(`giaoVien.cho.${g.hk.phase}`)}</p>
+          {g.nhom === "nhuCau" && g.clb.some((c) => c.capacity !== null) && <p className="muted">{nhan("nhuCau.moTa")}</p>}
+          {g.nhom === "dangChay" && g.clb.some((c) => !d.soLieu.get(c.id)) && <p>{nhan("giaoVien.chuaTaiSo")}</p>}
           <ul className="gv-ds">{g.clb.map((c) => (g.nhom === "dangChay" ? hangDangChay(g, c) : hang(g, c)))}</ul>
         </section>
       ))}
