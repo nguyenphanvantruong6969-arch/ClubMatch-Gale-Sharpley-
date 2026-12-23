@@ -142,3 +142,9 @@ export async function nhacDangKyAction(f: F) {
 export async function tangChoAction(f: F) {
   await chay(f, true, async (p) => tangCho(p.rest, chuoi(f, "id"), chuoi(f, "cho")), (d) => ({ ok: "daTangCho", params: d as object }));
 }
+
+/** XT1: bật hoặc tắt xem trước câu lạc bộ của học kỳ (hàm SQL chỉ cho admin trường). */
+export async function datXemTruocAction(f: F) {
+  await chay(f, true, async (p, term) => p.rest.rpc("dat_xem_truoc", { p_term: term, p_bat: chuoi(f, "bat") === "co" }),
+    (d) => ({ ok: (d as { bat: boolean }).bat ? "daBatXemTruoc" : "daTatXemTruoc" }));
+}

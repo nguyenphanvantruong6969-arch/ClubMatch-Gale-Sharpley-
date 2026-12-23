@@ -11,11 +11,12 @@ import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { soChuaGioiThieu, type GioiThieu } from "@/lib/xem_truoc/du_lieu";
 import { cauHoiXoaBuoi } from "@/lib/hoc_ky/xoa_buoi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
-  chuyenGiaiDoanAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, xoaBuoi,
+  chuyenGiaiDoanAction, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, xoaBuoi,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -51,6 +52,18 @@ export default async function Page({ params, searchParams }: {
   const sanSangSoanBuoi = hocKy.phase === "SETUP" || hocKy.phase === "PRECHECK";
   const nhomGhiDuoc = GIAI_DOAN.indexOf(hocKy.phase) <= GIAI_DOAN.indexOf("DEMAND_REVIEW");
   const nhuCau = hocKy.phase === "DEMAND_REVIEW" ? await docNhuCau(p.rest, term) : null;
+  // XT1: đọc lỗi (chưa chạy migration) thì không hiện mục này
+  const coXemTruoc = sanSangSoanBuoi || hocKy.phase === "OPEN";
+  const [xtBat, xtGt] = coXemTruoc
+    ? await Promise.all([
+        p.rest.select<{ bat: boolean }>("term_xem_truoc", `term_id=eq.${term}&select=bat`),
+        d.clb.length
+          ? p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${d.clb.map((c) => c.id).join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`)
+          : Promise.resolve({ ok: true as const, data: [] as (GioiThieu & { club_id: string })[], errors: [] }),
+      ])
+    : [null, null];
+  const dangBat = !!xtBat?.data?.[0]?.bat;
+  const thieuGt = soChuaGioiThieu(d.clb, xtGt?.data ?? []);
   const nhan = Object.fromEntries(GIAI_DOAN.map((g) => [g, gd(g)])) as Record<GiaiDoan, string>;
   const buoiTen = new Map(d.buoi.map((b) => [b.id, b.label]));
   const gvTen = new Map(d.giaoVien.map((g) => [g.user_id, g.name]));
@@ -114,6 +127,18 @@ export default async function Page({ params, searchParams }: {
           )}
         </div>
       </section>
+
+      {xtBat?.ok && xtGt?.ok && (
+        <section className="section" aria-labelledby="xem-truoc">
+          <h2 id="xem-truoc">{t("chiTiet.xtTieuDe")}</h2>
+          <p className="muted">{t("chiTiet.xtMoTa")}</p>
+          <p>{t(dangBat ? "chiTiet.xtDangBat" : "chiTiet.xtDangTat")} {d.clb.length > 0 && (thieuGt ? t("chiTiet.xtThieu", { n: thieuGt }) : t("chiTiet.xtDu"))}</p>
+          <form action={datXemTruocAction} className="row-actions">
+            {hidden({ bat: dangBat ? "khong" : "co" })}
+            <button className="btn btn-secondary" type="submit">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</button>
+          </form>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="buoi">
         <h2 id="buoi">{t("chiTiet.buoiTieuDe")}</h2>

@@ -4,11 +4,11 @@
  * Escape đóng, focus trả về nút đã mở. Chỉ hiển thị; không đổi lựa chọn, nguyện vọng hay dữ liệu gửi đi.
  */
 import { useTranslations } from "next-intl";
-import { useId, useRef } from "react";
+import { Fragment, useId, useRef } from "react";
 import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
 import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
 
-export default function ChiTietClb({ clb }: { clb: ClbDangKy }) {
+export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc?: boolean }) {
   const t = useTranslations("dangKy.chiTiet");
   const tl = useTranslations("hocKy");
   const hop = useRef<HTMLDialogElement>(null);
@@ -39,9 +39,15 @@ export default function ChiTietClb({ clb }: { clb: ClbDangKy }) {
           <p><span className={`chip chip-${ct.loai.toLowerCase()}`}>{tl(`loai.${ct.loai}` as never)}</span></p>
           <p className={ct.moTa ? undefined : "muted"}>{ct.moTa || t("khongMoTa")}</p>
           <dl className="sheet-facts">
+            {ct.gioiThieu?.map((g) => (
+              <Fragment key={g.khoa}>
+                <dt>{t(g.khoa)}</dt>
+                <dd>{g.chu}</dd>
+              </Fragment>
+            ))}
             <dt>{t("sucChua")}</dt>
             <dd>{ct.sucChuaPhong === null ? t("khongRo") : t("soCho", { n: ct.sucChuaPhong })}</dd>
-            {ct.tuyenChon && (
+            {ct.tuyenChon && !xemTruoc && (
               <>
                 <dt>{t("thuThach")}</dt>
                 <dd>{ct.thuThach && ct.thuThach !== "sauKhiChon" ? t("khungGio", { mo: ct.thuThach.mo, dong: ct.thuThach.dong }) : t("sauKhiChon")}</dd>

@@ -163,6 +163,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                           </span>
                         )}
                         {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
+                        {c.quanTam && <span className="tile-desc">{t("chon.daDanhDau")}</span>}
                       </span>
                       <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t("chon.chon")}</span>
                     </button>

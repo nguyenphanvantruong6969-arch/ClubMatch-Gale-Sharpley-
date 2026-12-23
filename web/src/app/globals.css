@@ -559,6 +559,10 @@
   .club-row { display: grid; gap: var(--s-xs); padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .club-row-head { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-sm); align-items: center; }
   .club-row-name { font-weight: 600; font-size: var(--fs-title); }
+  /* XT1: chữ bên trái, nút đánh dấu giữ một cột ở mép phải */
+  .xt-row { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--s-md); }
+  .xt-chu { display: grid; justify-items: start; gap: var(--s-2xs); overflow-wrap: anywhere; }
+  .xt-nut { min-inline-size: 9.5rem; }
   .inline-form { display: inline-flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
   .inline-form select { min-height: var(--tap); padding-inline: var(--s-xs); font: inherit; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); }
   .btn-sm { min-height: var(--tap); }

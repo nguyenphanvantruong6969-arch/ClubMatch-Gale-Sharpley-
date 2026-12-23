@@ -11,6 +11,7 @@ export const NS_CHUNG = ["nav", "lang", "auth", "errors", "a11y", "px1", "px2", 
 
 export const NS_TRANG = {
   dangKy: ["dangKy", "hocKy", "px1"],
+  xemTruoc: ["xemTruoc", "dangKy", "hocKy"],
   lamBai: ["lamBai"],
   demo: ["demo"],
   thongBaoDay: ["thongBaoDay"],
