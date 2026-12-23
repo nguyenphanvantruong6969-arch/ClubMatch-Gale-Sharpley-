@@ -59,14 +59,14 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
             <table className="progress-table">
               <caption className="visually-hidden">{b("admin.doiClb.choDu")}</caption>
               <thead><tr>
-                <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col">{b("admin.cotSucChua")}</th>
-                <th scope="col">{b("admin.cotDangGiu")}</th><th scope="col">{b("admin.cotLoiMoi")}</th><th scope="col">{b("admin.doiClb.cotChoDu")}</th>
-                <th scope="col">{b("admin.doiClb.cotToiThieu")}</th>
+                <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col" className="cot-so">{b("admin.cotSucChua")}</th>
+                <th scope="col" className="cot-so">{b("admin.cotDangGiu")}</th><th scope="col" className="cot-so">{b("admin.cotLoiMoi")}</th><th scope="col" className="cot-so">{b("admin.doiClb.cotChoDu")}</th>
+                <th scope="col" className="cot-so">{b("admin.doiClb.cotToiThieu")}</th>
               </tr></thead>
               <tbody>
                 {d.clb.map((c) => (
-                  <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td>{c.suc_chua ?? "—"}</td>
-                    <td>{c.dang_giu}</td><td>{c.loi_moi_mo}</td><td>{choDu(c)}</td><td>{c.min_members ?? "—"}</td></tr>
+                  <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td className="cot-so">{c.suc_chua ?? "—"}</td>
+                    <td className="cot-so">{c.dang_giu}</td><td className="cot-so">{c.loi_moi_mo}</td><td className="cot-so">{choDu(c)}</td><td className="cot-so">{c.min_members ?? "—"}</td></tr>
                 ))}
               </tbody>
             </table>

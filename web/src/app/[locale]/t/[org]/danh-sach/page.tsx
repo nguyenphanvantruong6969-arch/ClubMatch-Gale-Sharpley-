@@ -8,7 +8,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { docDanhSachHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
-import { docDanhSach, type KieuDanhSach } from "@/lib/phan_bo/danh_sach";
+import { docDanhSach, docLoc, type KieuDanhSach } from "@/lib/phan_bo/danh_sach";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
@@ -58,7 +58,7 @@ export default async function Page({ params, searchParams }: {
       {!hk || !r ? <ThongBao loai="info" tieuDe={t("chuaCongBo")} />
         : !r.ok || !r.data ? <ThongBao loai="info" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
           : <DanhSachXepView locale={locale} d={r.data} kieu={kieu}
-              lienKet={(k) => `${goc}?${new URLSearchParams({ hk: hk.id, kieu: k }).toString()}`} />}
+              goc={goc} giu={{ hk: hk.id }} loc={docLoc(sp)} />}
     </div>
   );
 }

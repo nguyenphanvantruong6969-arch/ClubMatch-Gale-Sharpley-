@@ -15,9 +15,9 @@ export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
         <thead>
           <tr>
             <th scope="col">{t("cot.clb")}</th>
-            <th scope="col">{t("cot.soEm")}</th>
-            <th scope="col">{t("cot.soBuoi")}</th>
-            <th scope="col">{t("cot.canXem")}</th>
+            <th scope="col" className="cot-so">{t("cot.soEm")}</th>
+            <th scope="col" className="cot-so">{t("cot.soBuoi")}</th>
+            <th scope="col" className="cot-so">{t("cot.canXem")}</th>
             {hoSo && <th scope="col">{t("cot.hoSo")}</th>}
           </tr>
         </thead>
@@ -25,9 +25,9 @@ export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
           {clb.map((c) => (
             <tr key={c.id}>
               <th scope="row"><a className="cham" href={href(c.id)}>{c.name}</a></th>
-              <td>{c.so_em}</td>
-              <td>{c.so_buoi}</td>
-              <td>{c.can_xem > 0 ? <span className="chip chip-can">{c.can_xem}</span> : 0}</td>
+              <td className="cot-so">{c.so_em}</td>
+              <td className="cot-so">{c.so_buoi}</td>
+              <td className="cot-so">{c.can_xem > 0 ? <span className="chip chip-can">{c.can_xem}</span> : 0}</td>
               {hoSo && <td><a className="cham" href={hoSo.href(c.id)} aria-label={hoSo.nhanDayDu(c.name)}>{hoSo.nhan}</a></td>}
             </tr>
           ))}

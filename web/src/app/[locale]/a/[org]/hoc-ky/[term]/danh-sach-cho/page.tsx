@@ -51,11 +51,11 @@ export default async function Page({ params, searchParams }: {
             <thead>
               <tr>
                 <th scope="col">{t("cho.cot.clb")}</th>
-                <th scope="col">{t("cho.cot.sucChua")}</th>
-                <th scope="col">{t("cho.cot.dangGiu")}</th>
-                <th scope="col">{t("cho.cot.moiMo")}</th>
-                <th scope="col">{t("cho.cot.daNhan")}</th>
-                <th scope="col">{t("cho.cot.conCho")}</th>
+                <th scope="col" className="cot-so">{t("cho.cot.sucChua")}</th>
+                <th scope="col" className="cot-so">{t("cho.cot.dangGiu")}</th>
+                <th scope="col" className="cot-so">{t("cho.cot.moiMo")}</th>
+                <th scope="col" className="cot-so">{t("cho.cot.daNhan")}</th>
+                <th scope="col" className="cot-so">{t("cho.cot.conCho")}</th>
                 <th scope="col"><span className="visually-hidden">{t("cho.cot.thaoTac")}</span></th>
               </tr>
             </thead>
@@ -65,11 +65,11 @@ export default async function Page({ params, searchParams }: {
                 return (
                   <tr key={c.club_id}>
                     <th scope="row">{c.name}</th>
-                    <td>{c.capacity}</td>
-                    <td>{c.dang_giu}</td>
-                    <td>{c.moi_mo}</td>
-                    <td>{c.da_nhan}</td>
-                    <td>{c.cho_xep}</td>
+                    <td className="cot-so">{c.capacity}</td>
+                    <td className="cot-so">{c.dang_giu}</td>
+                    <td className="cot-so">{c.moi_mo}</td>
+                    <td className="cot-so">{c.da_nhan}</td>
+                    <td className="cot-so">{c.cho_xep}</td>
                     <td>
                       {mo && trong > 0 && c.cho_xep > 0 ? (
                         <form action={moiTiepTheoAction}>

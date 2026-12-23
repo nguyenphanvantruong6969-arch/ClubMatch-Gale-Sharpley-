@@ -83,12 +83,12 @@ export default async function Page({ params, searchParams }: {
         <h2 id="s-bang">{t("kq.bang")}</h2>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>{t("kq.ma")}</th><th>{t("kq.ten")}</th><th>{t("kq.lop")}</th><th>{t("kq.diem")}</th><th>{t("kq.trangThai")}</th></tr></thead>
+            <thead><tr><th>{t("kq.ma")}</th><th>{t("kq.ten")}</th><th>{t("kq.lop")}</th><th className="cot-so">{t("kq.diem")}</th><th>{t("kq.trangThai")}</th></tr></thead>
             <tbody>
               {dong.map((x, i) => (
                 <tr key={x.membership_id ?? i}>
                   <td>{x.student_code ?? ""}</td><td>{x.full_name}</td><td>{x.class_name ?? ""}</td>
-                  <td>{x.final_score ?? "–"}{x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}</td>
+                  <td className="cot-so">{x.final_score ?? "–"}{x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}</td>
                   <td>{t(`trangThai.${x.status}`)}</td>
                 </tr>
               ))}
@@ -103,14 +103,14 @@ export default async function Page({ params, searchParams }: {
           <p className="muted">{t("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>{t("kq.cau")}</th><th>{t("kq.soLuot")}</th><th>{t("kq.phanTramDung")}</th><th>{t("kq.doPhanBiet")}</th><th>{t("kq.co")}</th>{admin && <th />}</tr></thead>
+              <thead><tr><th>{t("kq.cau")}</th><th className="cot-so">{t("kq.soLuot")}</th><th className="cot-so">{t("kq.phanTramDung")}</th><th className="cot-so">{t("kq.doPhanBiet")}</th><th>{t("kq.co")}</th>{admin && <th />}</tr></thead>
               <tbody>
                 {phanTich.items.map((m) => (
                   <tr key={m.question_id}>
                     <td>{(m.stem ?? "").slice(0, 80)}{m.voided ? ` (${t("kq.daHuy")})` : ""}</td>
-                    <td>{m.n_seen}</td>
-                    <td>{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
-                    <td>{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
+                    <td className="cot-so">{m.n_seen}</td>
+                    <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
+                    <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
                     <td>{m.flags.map((f) => t(`co.${f}`)).join("; ")}</td>
                     {admin && (
                       <td>

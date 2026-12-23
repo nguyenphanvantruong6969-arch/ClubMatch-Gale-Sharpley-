@@ -71,8 +71,8 @@ export default async function Page({ params, searchParams }: {
                       <tr>
                         <th scope="col">{t("cot.buoi")}</th>
                         <th scope="col">{t("cot.clb")}</th>
-                        <th scope="col">{t("cot.coMat")}</th>
-                        <th scope="col">{t("cot.vang")}</th>
+                        <th scope="col" className="cot-so">{t("cot.coMat")}</th>
+                        <th scope="col" className="cot-so">{t("cot.vang")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -86,8 +86,8 @@ export default async function Page({ params, searchParams }: {
                               {tt.loai === "nv" && <span className="muted"> · {t("nguyenVong", { nv: tt.nv })}</span>}
                               {tt.loai === "tuDo" && <span className="muted"> · {t("tuDo")}</span>}
                             </td>
-                            <td>{b.co_mat}</td>
-                            <td>{b.vang_phep > 0 ? t("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
+                            <td className="cot-so">{b.co_mat}</td>
+                            <td className="cot-so">{b.vang_phep > 0 ? t("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
                           </tr>
                         );
                       })}

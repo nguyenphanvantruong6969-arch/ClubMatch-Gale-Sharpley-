@@ -1223,7 +1223,8 @@
       "timNhan": "Tìm học sinh",
       "timGoiY": "Tên, mã học sinh hoặc lớp",
       "tim": "Tìm",
-      "khongThay": "Không tìm thấy học sinh nào.",
+      "khongThay": "Không tìm thấy học sinh nào. Hãy thử một phần của tên hoặc mã học sinh.",
+      "xoaTim": "Xoá tìm kiếm",
       "choHienTai": "Chỗ hiện tại: {clb}",
       "chuaCoCho": "chưa có câu lạc bộ",
       "clbMoi": "Câu lạc bộ mới",
@@ -2389,6 +2390,26 @@
     "clbTrong": "Câu lạc bộ này chưa có học sinh.",
     "trong": "Thầy cô chưa có danh sách nào để xem.",
     "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",
+    "loc": {
+      "tim": "Tìm học sinh",
+      "timGoiY": "Tên hoặc mã học sinh",
+      "lop": "Lớp",
+      "moiLop": "Mọi lớp",
+      "nut": "Lọc",
+      "ketQua": "Đang hiện {n} trên {tong} học sinh.",
+      "xoa": "Xoá bộ lọc",
+      "ghiChu": "Bản in theo bộ lọc này còn tệp Excel luôn có đủ học sinh.",
+      "khongThay": "Không có học sinh nào khớp bộ lọc",
+      "khongThayMoTa": "Hãy thử một phần của tên hoặc chọn lớp khác.",
+      "oKieuKia": {
+        "clb": "Có {n} học sinh khớp ở danh sách theo câu lạc bộ.",
+        "lop": "Có {n} học sinh khớp ở danh sách theo lớp."
+      },
+      "sangKieu": {
+        "clb": "Xem theo câu lạc bộ",
+        "lop": "Xem theo lớp"
+      }
+    },
     "chuaCoCho": "Chưa có chỗ",
     "khongTen": "(chưa có tên)",
     "khongLop": "Chưa xếp lớp",

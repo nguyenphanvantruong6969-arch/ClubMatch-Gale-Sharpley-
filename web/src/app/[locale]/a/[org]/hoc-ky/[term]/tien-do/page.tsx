@@ -57,14 +57,14 @@ export default async function Page({ params, searchParams }: {
         <table className="progress-table">
           <caption className="visually-hidden">{t("tienDo.tieuDe")}</caption>
           <thead>
-            <tr><th scope="col">{t("tienDo.lop")}</th><th scope="col">{t("tienDo.daNop")}</th><th scope="col">{t("tienDo.nhap")}</th><th scope="col">{t("tienDo.chua")}</th><th scope="col">{t("tienDo.tiLe")}</th></tr>
+            <tr><th scope="col">{t("tienDo.lop")}</th><th scope="col" className="cot-so">{t("tienDo.daNop")}</th><th scope="col" className="cot-so">{t("tienDo.nhap")}</th><th scope="col" className="cot-so">{t("tienDo.chua")}</th><th scope="col" className="cot-so">{t("tienDo.tiLe")}</th></tr>
           </thead>
           <tbody>
             {lop.map((l) => (
               <tr key={l.lop}>
                 <th scope="row">{l.lop || t("tienDo.khongLop")}</th>
-                <td>{l.da_nop}</td><td>{l.nhap}</td><td>{l.chua_bat_dau}</td>
-                <td>
+                <td className="cot-so">{l.da_nop}</td><td className="cot-so">{l.nhap}</td><td className="cot-so">{l.chua_bat_dau}</td>
+                <td className="cot-so">
                   <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%` }} /></span>
                   <span>{l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%</span>
                 </td>

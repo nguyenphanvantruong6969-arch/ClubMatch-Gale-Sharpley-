@@ -140,15 +140,15 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                       <div className="table-wrap">
                         <table className="progress-table">
                           <caption className="muted">{tW("lop.tieuDe")}</caption>
-                          <thead><tr><th scope="col">{tW("lop.cotLop")}</th><th scope="col">{tW("lop.cotNop")}</th><th scope="col">{tW("lop.cotPhanTram")}</th></tr></thead>
+                          <thead><tr><th scope="col">{tW("lop.cotLop")}</th><th scope="col" className="cot-so">{tW("lop.cotNop")}</th><th scope="col" className="cot-so">{tW("lop.cotPhanTram")}</th></tr></thead>
                           <tbody>
                             {theoLop.map((l) => (
                               <tr key={l.lop}>
                                 <th scope="row">{l.lop || tW("lop.chuaXepLop")}</th>
-                                <td>{tW("lop.nopTren", { nop: l.nop, tong: l.tong })}</td>
-                                <td>
+                                <td className="cot-so">{tW("lop.nopTren", { nop: l.nop, tong: l.tong })}</td>
+                                <td className="cot-so">
                                   <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.pt}%` }} /></span>
-                                  {l.pt}%
+                                  <span>{l.pt}%</span>
                                 </td>
                               </tr>
                             ))}

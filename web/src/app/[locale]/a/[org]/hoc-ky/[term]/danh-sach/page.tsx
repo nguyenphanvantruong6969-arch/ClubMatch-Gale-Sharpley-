@@ -4,7 +4,7 @@ import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
-import { docDanhSach, type KieuDanhSach } from "@/lib/phan_bo/danh_sach";
+import { docDanhSach, docLoc, type KieuDanhSach } from "@/lib/phan_bo/danh_sach";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,8 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
   const r = await docDanhSach(p.rest, term);
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
-  const kieu: KieuDanhSach = (await searchParams).kieu === "lop" ? "lop" : "clb";
+  const sp = await searchParams;
+  const kieu: KieuDanhSach = sp.kieu === "lop" ? "lop" : "clb";
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`);
   return (
     <div className="wrap page portal">
@@ -36,7 +37,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeAdmin")}</p>
       </div>
-      <DanhSachXepView locale={locale} d={r.data} kieu={kieu} lienKet={(k) => `${goc}?kieu=${k}`} />
+      <DanhSachXepView locale={locale} d={r.data} kieu={kieu} goc={goc} loc={docLoc(sp)} />
     </div>
   );
 }

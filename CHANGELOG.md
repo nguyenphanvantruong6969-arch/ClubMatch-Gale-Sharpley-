@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-23 — PX25 (web): bảng dữ liệu
+
+- Truong: «Sửa bảng dữ liệu» (sau khi xem cách Grist, Odoo, React-admin, OpenProject làm bảng).
+- Sửa lỗi in: khung bảng cao tối đa 28rem cả khi in nên danh sách dài bị cắt. Thử với 299 học sinh giả: trước in được 60 em, nay đủ 299.
+- Tên cột đứng yên khi bảng cuộn. Cột số căn phải cùng tên cột ở mọi bảng của cổng quản trị, giáo viên và phụ huynh; cột STT vẫn thẳng mép trái.
+- Danh sách câu lạc bộ (quản trị và giáo viên): ô tìm theo tên hoặc mã, không cần gõ dấu; lọc theo lớp; số học sinh đang hiện; nút xoá bộ lọc. Không thấy ở kiểu này mà có ở kiểu kia thì chỉ sang. Bản in theo bộ lọc và ghi rõ số học sinh đang hiện, Excel luôn đủ. Chỉ bớt dòng của dữ liệu đã đọc nên phạm vi xem của giáo viên giữ nguyên.
+- Đổi chỗ: không tìm thấy thì gợi ý cách tìm khác và có liên kết xoá tìm kiếm.
+- `web/src/app/globals.css`, `web/src/lib/phan_bo/danh_sach.ts`, `web/src/components/danh_sach/DanhSachXepView.tsx`, các trang có bảng, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/px25_bang_du_lieu.test.ts`.
+
 ## 2026-12-23 — PX24 (web): luật thiết kế
 
 - Truong: «Hạn chế các vuông bo tròn», «chỉ làm nổi bật ở những chỗ nổi bật», «thêm design law để sau khi thiết kế không bao giờ quên», «cookies nếu mà chọn xong thì phải ẩn».
