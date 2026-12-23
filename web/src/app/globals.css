@@ -260,7 +260,7 @@
   @media (max-width: 47.99rem) { .o-hinh text { display: none; } .o-hinh { aspect-ratio: 476 / 200; overflow: hidden; } }
   @media (min-width: 40rem) { .o-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .o-chinh, .o-ly-do, .o:last-child { grid-column: 1 / -1; } }
   .o > .result-block { margin-block-start: var(--s-xs); }
-  @media (min-width: 74rem) { .o-luoi { grid-template-columns: repeat(6, minmax(0, 1fr)); } .o, .o-ly-do, .o:last-child { grid-column: span 2; } .o-chinh { grid-column: span 4; grid-row: span 3; grid-template-rows: auto auto 1fr auto auto; align-content: stretch; } .o-hinh { align-self: center; } }
+  @media (min-width: 74rem) { .o-luoi { grid-template-columns: repeat(6, minmax(0, 1fr)); } .o, .o-ly-do, .o:last-child { grid-column: span 2; } .o-chinh { grid-column: span 4; grid-row: span 3; grid-template-rows: auto 1fr auto auto; align-content: stretch; } .o-hinh { align-self: center; } }
   .xem-truoc { display: grid; gap: var(--s-lg); padding: var(--s-lg); background: var(--surface-2); --text-3: var(--text-2); border-radius: var(--r-md); }
   .xem-truoc-phieu { display: grid; gap: var(--s-sm); align-content: start; }
   .xem-truoc-phieu h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }

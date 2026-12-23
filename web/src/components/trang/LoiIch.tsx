@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import ResultBlock from "@/components/ResultBlock";
-import { chayTruong, haiCach, SO_CHO, taoTruong } from "@/lib/demo/ca_truong";
+import { chayTruong, SO_CHO, taoTruong } from "@/lib/demo/ca_truong";
 
 const NHO = ["p2", "p3", "p1", "p5", "p4"] as const;
 const HANG = 2;
@@ -9,7 +9,6 @@ const COT = 24;
 // Tính một lần khi dựng trang (trang tĩnh), cùng dữ liệu mô phỏng với hình cả trường ở cuối trang.
 const truong = taoTruong();
 const kq = chayTruong(truong);
-const soSanh = haiCach(truong, kq);
 const dem = truong.clubs.map((c) => Object.values(kq.assignment).filter((x) => x === c.id).length);
 
 /** Hình tĩnh: hai mươi câu lạc bộ sau khi xếp xong, mỗi chấm một học sinh. */
@@ -38,19 +37,16 @@ function HinhTruong() {
 /** PX14: lợi ích cho nhà trường, tính năng mạnh nhất ở ô lớn nhất. */
 export default function LoiIch() {
   const t = useTranslations("home.loiIch");
-  const p = useTranslations("px5.truong");
   return (
     <ul className="o-luoi">
       <li className="o o-chinh">
         <h3>{t("chinh.term")}</h3>
-        <p>{t("chinh.text")}</p>
         <HinhTruong />
-        <p className="o-so">{p.rich("xong", { b: (c) => <b>{c}</b>, doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi })}</p>
-        <p className="o-nho">{p("moPhong")} <a href="#thu-h">{t("tuThu")}</a></p>
+        <p className="o-so">{t.rich("chinh.text", { b: (c) => <b>{c}</b> })}</p>
+        <p className="o-nho"><a href="#thu-h">{t("tuThu")}</a></p>
       </li>
       <li className="o o-ly-do">
         <h3>{t("lyDo.term")}</h3>
-        <p>{t("lyDo.text")}</p>
         <ResultBlock gon />
       </li>
       {NHO.map((k) => (

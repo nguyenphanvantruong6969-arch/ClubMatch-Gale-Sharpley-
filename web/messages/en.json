@@ -136,20 +136,19 @@
       "title": "What your school gets",
       "chinh": {
         "term": "The whole school, placed in one go",
-        "text": "Placement happens after the deadline, so nobody waits for sign-up to open."
+        "text": "First come, first served: change the sign-up times and the results change. ClubMatch: <b>nobody is affected</b>."
       },
       "lyDo": {
-        "term": "See where you got in, and why",
-        "text": "When a parent asks, you have the answer ready."
+        "term": "See where you got in, and why"
       },
       "points": {
         "p1": {
           "term": "A lottery you can check",
-          "text": "The number behind the lottery is locked before students choose. Anyone with the link can check it."
+          "text": "Transparent checks, with the information made public."
         },
         "p2": {
           "term": "See which classes have forms missing",
-          "text": "See forms by class and remind the rest with one button."
+          "text": "Teachers see how many forms each class has and remind students who have not applied before the deadline."
         },
         "p3": {
           "term": "A seat given up goes to the next student",
@@ -160,7 +159,7 @@
           "text": "They have three days. You reply in the app."
         },
         "p5": {
-          "term": "Works without internet",
+          "term": "Offline software, kept secure",
           "text": "There is a version for Windows computers."
         }
       },
@@ -215,7 +214,7 @@
   "sample": {
     "label": "Sample data, not a real student",
     "club": "Chess Club",
-    "chip": "Placed · choice 2",
+    "chip": "Got choice 2",
     "reason": "Robotics filled up with students who scored higher. At Chess, your lottery number was low enough for a seat.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",

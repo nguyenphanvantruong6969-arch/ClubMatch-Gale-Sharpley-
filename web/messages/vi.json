@@ -136,20 +136,19 @@
       "title": "Trường được lợi gì",
       "chinh": {
         "term": "Xếp cả trường trong một lần",
-        "text": "Hết hạn nộp mới xếp, nên không ai phải canh giờ mở đơn."
+        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo. ClubMatch: <b>không bạn nào bị ảnh hưởng</b>."
       },
       "lyDo": {
-        "term": "Được xếp vào đâu, biết rõ vì sao",
-        "text": "Phụ huynh hỏi, thầy cô có ngay câu trả lời."
+        "term": "Được xếp vào đâu, biết rõ vì sao"
       },
       "points": {
         "p1": {
           "term": "Bốc thăm kiểm tra lại được",
-          "text": "Con số tạo dãy bốc thăm được khoá trước khi học sinh chọn. Ai có đường dẫn cũng kiểm tra được."
+          "text": "Kiểm tra minh bạch, công khai thông tin."
         },
         "p2": {
           "term": "Biết lớp nào còn thiếu phiếu",
-          "text": "Xem số phiếu theo từng lớp, nhắc các bạn còn lại bằng một nút."
+          "text": "Thầy cô thấy số phiếu của từng lớp và nhắc các bạn chưa nộp trước khi hết hạn."
         },
         "p3": {
           "term": "Bạn trả chỗ, bạn kế tiếp được mời",
@@ -160,7 +159,7 @@
           "text": "Có ba ngày để báo. Thầy cô trả lời ngay trong ứng dụng."
         },
         "p5": {
-          "term": "Mất mạng vẫn xếp được",
+          "term": "Phần mềm chạy offline, bảo mật",
           "text": "Có bản cài trên máy Windows."
         }
       },
@@ -215,7 +214,7 @@
   "sample": {
     "label": "Dữ liệu mẫu, không phải học sinh thật",
     "club": "Câu lạc bộ Cờ vua",
-    "chip": "Đã xếp · nguyện vọng 2",
+    "chip": "Trúng nguyện vọng 2",
     "reason": "Robot đã hết chỗ cho các bạn điểm cao hơn. Ở Cờ vua, số bốc thăm của bạn đủ nhỏ để có chỗ.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
