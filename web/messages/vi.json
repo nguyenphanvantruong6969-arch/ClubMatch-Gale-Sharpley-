@@ -816,7 +816,7 @@
       "daBatXemTruoc": "Đã bật xem trước câu lạc bộ.",
       "daTatXemTruoc": "Đã tắt xem trước câu lạc bộ.",
       "xtTieuDe": "Xem trước câu lạc bộ",
-      "xtMoTa": "Bật lên thì học sinh đọc được về câu lạc bộ đã duyệt từ giai đoạn kiểm tra trước. Học sinh đánh dấu riêng và không ai khác thấy.",
+      "xtMoTa": "Khi bật thì học sinh đọc được về các câu lạc bộ đã duyệt trước ngày mở đăng ký. Học sinh đánh dấu riêng và không ai khác thấy.",
       "xtDangBat": "Đang bật.",
       "xtDangTat": "Đang tắt.",
       "xtBat": "Bật xem trước",
@@ -1812,6 +1812,7 @@
       "moNhan": "Xem chi tiết câu lạc bộ {ten}",
       "khongMoTa": "Câu lạc bộ chưa có mô tả.",
       "sucChua": "Sức chứa phòng",
+      "soChoNhan": "Số chỗ",
       "soCho": "{n} chỗ",
       "khongRo": "Chưa có thông tin",
       "thuThach": "Thử thách",
@@ -3558,7 +3559,7 @@
     "chuaMo": "Nhà trường sẽ mở phần xem trước ở đây trước ngày đăng ký.",
     "veDangKy": "Về trang đăng ký",
     "denPhieu": "Đến phiếu đăng ký",
-    "xem": "Xem trước câu lạc bộ",
+    "xem": "Đọc về các câu lạc bộ",
     "xemGoiY": "Chưa đến lúc đăng ký. Bạn có thể đọc trước về các câu lạc bộ."
   }
 }

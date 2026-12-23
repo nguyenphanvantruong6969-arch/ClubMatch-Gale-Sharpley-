@@ -8,17 +8,23 @@ import { Fragment, useId, useRef } from "react";
 import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
 import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
 
-export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc?: boolean }) {
+/** `xemTruoc`: trang đọc trước, không có lựa chọn để nói tới giờ thử thách; dòng số chỗ do nơi gọi đưa vào (null thì ẩn). */
+export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc?: { soCho: { khoa: "soChoNhan" | "sucChua"; n: number } | null } }) {
   const t = useTranslations("dangKy.chiTiet");
   const tl = useTranslations("hocKy");
   const hop = useRef<HTMLDialogElement>(null);
   const nut = useRef<HTMLButtonElement>(null);
+  const tieuDe = useRef<HTMLHeadingElement>(null);
   const id = useId();
   const ct = chiTietClb(clb);
 
   const mo = () => {
     const d = hop.current;
-    if (d && !d.open) d.showModal();
+    if (!d || d.open) return;
+    d.showModal();
+    // Mở ở đầu nội dung: showModal tự đưa tiêu điểm tới nút Đóng ở cuối và cuộn xuống đó.
+    tieuDe.current?.focus({ preventScroll: true });
+    d.scrollTop = 0;
   };
   const dong = () => hop.current?.close();
 
@@ -35,7 +41,7 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
         onClick={(e) => { if (e.target === e.currentTarget) dong(); }}
       >
         <div className="sheet-body">
-          <h2 id={`${id}-ten`} className="sheet-title">{ct.ten}</h2>
+          <h2 ref={tieuDe} tabIndex={-1} id={`${id}-ten`} className="sheet-title">{ct.ten}</h2>
           <p><span className={`chip chip-${ct.loai.toLowerCase()}`}>{tl(`loai.${ct.loai}` as never)}</span></p>
           <p className={ct.moTa ? undefined : "muted"}>{ct.moTa || t("khongMoTa")}</p>
           <dl className="sheet-facts">
@@ -45,8 +51,18 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
                 <dd>{g.chu}</dd>
               </Fragment>
             ))}
-            <dt>{t("sucChua")}</dt>
-            <dd>{ct.sucChuaPhong === null ? t("khongRo") : t("soCho", { n: ct.sucChuaPhong })}</dd>
+            {!xemTruoc && (
+              <>
+                <dt>{t("sucChua")}</dt>
+                <dd>{ct.sucChuaPhong === null ? t("khongRo") : t("soCho", { n: ct.sucChuaPhong })}</dd>
+              </>
+            )}
+            {xemTruoc?.soCho && (
+              <>
+                <dt>{t(xemTruoc.soCho.khoa)}</dt>
+                <dd>{t("soCho", { n: xemTruoc.soCho.n })}</dd>
+              </>
+            )}
             {ct.tuyenChon && !xemTruoc && (
               <>
                 <dt>{t("thuThach")}</dt>
@@ -54,7 +70,7 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
               </>
             )}
           </dl>
-          <button type="button" className="btn" onClick={dong} autoFocus>{t("dong")}</button>
+          <button type="button" className="btn" onClick={dong}>{t("dong")}</button>
         </div>
       </dialog>
     </>

@@ -109,7 +109,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       ) : (
         <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />
       )}
-      {xt?.bat && <p><a href={hrefXem}>{tx("xem")}</a></p>}
+      {xt?.bat && <p><a className="crumb" href={hrefXem}>{tx("xem")}</a></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />

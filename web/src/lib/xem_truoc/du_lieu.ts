@@ -25,6 +25,12 @@ export async function docXemTruoc(rest: Rest, orgId: string): Promise<XemTruoc |
   return r.ok ? r.data : null;
 }
 
+/** Dòng số chỗ trong hộp chi tiết khi xem trước: chỉ tiêu nếu CLB có giới hạn, không thì sức chứa phòng; trống thì ẩn. */
+export function dongSoCho(c: Pick<ClbXemTruoc, "capacity" | "room_capacity">): { khoa: "soChoNhan" | "sucChua"; n: number } | null {
+  if (c.capacity) return { khoa: "soChoNhan", n: c.capacity };
+  return c.room_capacity ? { khoa: "sucChua", n: c.room_capacity } : null;
+}
+
 /** Nhóm theo buổi, giữ thứ tự buổi và thứ tự CLB từ máy chủ; bỏ buổi không còn CLB nào sau khi lọc. */
 export function nhomTheoBuoi(d: Pick<XemTruoc, "buoi" | "clb">, chi: ReadonlySet<string> | null) {
   return d.buoi

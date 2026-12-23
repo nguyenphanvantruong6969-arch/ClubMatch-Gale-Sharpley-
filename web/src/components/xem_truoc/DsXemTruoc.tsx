@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { danhDauClb } from "@/app/[locale]/s/[org]/actions";
 import ChiTietClb from "@/components/dang_ky/ChiTietClb";
-import { nhomTheoBuoi, type XemTruoc } from "@/lib/xem_truoc/du_lieu";
+import { dongSoCho, nhomTheoBuoi, type XemTruoc } from "@/lib/xem_truoc/du_lieu";
 
 export default function DsXemTruoc({ d }: { d: XemTruoc }) {
   const t = useTranslations("xemTruoc");
@@ -41,7 +41,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
   return (
     <>
       <p className="muted">{t("rieng")}</p>
-      <label className="check">
+      <label className="check xt-loc">
         <input type="checkbox" checked={chi} onChange={(e) => setChi(e.target.checked)} />
         <span>{t("chiDanhDau")}</span>
       </label>
@@ -56,19 +56,21 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
                   <span className="club-row-name">{c.name}</span>
                   <span className="muted">{tl(`loai.${c.type}` as never)}</span>
                   {c.description && <span className="xt-mo">{c.description}</span>}
-                  <ChiTietClb
-                    clb={{ ...c, gioiThieu: { buoi_thuong_lam: c.buoi_thuong_lam, can_chuan_bi: c.can_chuan_bi, nguoi_phu_trach: c.nguoi_phu_trach } }}
-                    xemTruoc
-                  />
                   {loi === c.id && <span className="notice notice-err" role="alert">{t("chuaLuu")}</span>}
                 </div>
-                <button
-                  type="button" className="btn btn-secondary btn-sm xt-nut" aria-pressed={dau.has(c.id)}
-                  aria-disabled={dang.has(c.id)} onClick={() => void bam(c.id)}
-                >
-                  {dau.has(c.id) ? t("daDanhDau") : t("danhDau")}
-                  <span className="visually-hidden"> {c.name}</span>
-                </button>
+                <div className="xt-viec">
+                  <ChiTietClb
+                    clb={{ ...c, gioiThieu: { buoi_thuong_lam: c.buoi_thuong_lam, can_chuan_bi: c.can_chuan_bi, nguoi_phu_trach: c.nguoi_phu_trach } }}
+                    xemTruoc={{ soCho: dongSoCho(c) }}
+                  />
+                  <button
+                    type="button" className="btn btn-secondary btn-sm xt-nut" aria-pressed={dau.has(c.id)}
+                    aria-disabled={dang.has(c.id)} onClick={() => void bam(c.id)}
+                  >
+                    {dau.has(c.id) ? t("daDanhDau") : t("danhDau")}
+                    <span className="visually-hidden"> {c.name}</span>
+                  </button>
+                </div>
               </li>
             ))}
           </ul>

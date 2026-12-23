@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
@@ -5,7 +7,7 @@ import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
 import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
 import { docFlash } from "@/lib/portal/dieu_huong";
 import type { Rest } from "@/lib/db/rest";
-import { docGioiThieu, docXemTruoc, gopXemTruoc, nhomTheoBuoi, soChuaGioiThieu, type ClbXemTruoc, type XemTruoc } from "@/lib/xem_truoc/du_lieu";
+import { docGioiThieu, docXemTruoc, dongSoCho, gopXemTruoc, nhomTheoBuoi, soChuaGioiThieu, type ClbXemTruoc, type XemTruoc } from "@/lib/xem_truoc/du_lieu";
 
 const clb = (id: string, day_id: string, o: Partial<ClbXemTruoc> = {}): ClbXemTruoc => ({
   id, day_id, name: id, type: "LIMITED", description: "", capacity: 5, room_capacity: null,
@@ -80,5 +82,25 @@ describe("XT1 xem trước câu lạc bộ", () => {
     const moi = JSON.stringify([vi.xemTruoc, vi.hocKy.giaoVien.gioiThieu, vi.dangKy.chiTiet, vi.dangKy.chon.daDanhDau]);
     expect(moi).not.toMatch(/(^|[\s"])em([\s".,]|$)/i);
     expect(moi).not.toContain("\u00b7");
+  });
+
+  it("số chỗ: chỉ tiêu trước, rồi sức chứa phòng, trống thì ẩn", () => {
+    expect(dongSoCho({ capacity: 20, room_capacity: null })).toEqual({ khoa: "soChoNhan", n: 20 });
+    expect(dongSoCho({ capacity: null, room_capacity: 30 })).toEqual({ khoa: "sucChua", n: 30 });
+    expect(dongSoCho({ capacity: null, room_capacity: null })).toBeNull();
+  });
+
+  const doc = (p: string) => readFileSync(join(__dirname, "..", "src", p), "utf8");
+
+  it("nút đánh dấu không bị disabled khi đang lưu (giữ tiêu điểm bàn phím)", () => {
+    const s = doc("components/xem_truoc/DsXemTruoc.tsx");
+    expect(s).toContain("aria-disabled={dang.has(c.id)}");
+    expect(s).not.toMatch(/\sdisabled=/);
+  });
+
+  it("tệp mới của XT1 không có dấu chấm giữa", () => {
+    for (const p of ["app/[locale]/s/[org]/cau-lac-bo/page.tsx", "components/xem_truoc/DsXemTruoc.tsx", "components/xem_truoc/GioiThieuForm.tsx", "lib/xem_truoc/du_lieu.ts"]) {
+      expect(doc(p), p).not.toContain("\u00b7");
+    }
   });
 });
