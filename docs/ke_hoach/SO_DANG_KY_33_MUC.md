@@ -891,4 +891,4 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 - Bỏ: thu chi / quỹ, phòng chat, điểm danh khuôn mặt / GPS, bảng xếp hạng. Dữ liệu QL không bao giờ vào ưu tiên xếp (quy tắc 2).
 
 ## XT1 (web) — Xem trước câu lạc bộ (thêm 23/12/2026; Truong chọn từ danh sách tính năng đề xuất)
-- **XT1** — Học sinh đọc giới thiệu CLB trước khi cổng đăng ký mở và đánh dấu riêng CLB quan tâm, nhà trường bật cho từng học kỳ (M), đang làm. Giao thức: `docs/phien/XT1_GIAO_THUC.md`. Đánh dấu không bao giờ vào ưu tiên xếp (quy tắc 2).
+- **XT1** — Học sinh đọc giới thiệu CLB trước khi cổng đăng ký mở và đánh dấu riêng CLB quan tâm, nhà trường bật cho từng học kỳ (M), chờ CI. Giao thức: `docs/phien/XT1_GIAO_THUC.md`. Đánh dấu không bao giờ vào ưu tiên xếp (quy tắc 2).
