@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { cauHinhTuMoiTruong, maLoiTuHttp, Rest } from "../src/lib/db/rest";
 
@@ -63,6 +65,23 @@ describe("Rest", () => {
     expect((await r.insert("club", { name: "x" })).errors[0].code).toBe("khong_du_quyen");
     const ok = new Rest(cfg, "t", gia(200, [{ id: 1 }]));
     expect((await ok.patch("club", "id=eq.1", {})).ok).toBe(true);
+  });
+
+  it("insertKhongDoc gửi return=minimal và coi 201 rỗng là thành công (DT1: bảng term)", async () => {
+    const ghi: RequestInit[] = [];
+    const goi = (async (_u: string, init: RequestInit) => {
+      ghi.push(init);
+      return new Response(null, { status: 201 });
+    }) as unknown as typeof fetch;
+    const r = await new Rest({ url: "https://x.neon.tech/neondb" }, "t", goi).insertKhongDoc("term", { name: "HK1" });
+    expect(r).toEqual({ ok: true, data: null, errors: [] });
+    expect((ghi[0].headers as Record<string, string>).Prefer).toBe("return=minimal");
+  });
+
+  it("DT1: tạo học kỳ KHÔNG xin trả dòng (policy term_select tra chính bảng term nên RETURNING luôn bị 42501)", () => {
+    const ma = readFileSync(join(__dirname, "../src/app/[locale]/a/[org]/hoc-ky/actions.ts"), "utf-8");
+    expect(ma).toContain('insertKhongDoc("term"');
+    expect(ma).not.toMatch(/\.insert(<[^>]*>)?\("term"/);
   });
 
   it("insert gửi Prefer: return=representation và thân JSON", async () => {
