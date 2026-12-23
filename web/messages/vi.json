@@ -152,31 +152,30 @@
       "title": "Trường được lợi gì",
       "chinh": {
         "term": "Xếp cả trường trong một lần",
-        "text": "Hết hạn nộp mới xếp, nên không ai phải canh giờ mở đơn."
+        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo.<br></br>ClubMatch: <b>không học sinh nào bị ảnh hưởng</b>."
       },
       "lyDo": {
-        "term": "Được xếp vào đâu, biết rõ vì sao",
-        "text": "Phụ huynh hỏi, thầy cô có ngay câu trả lời."
+        "term": "Kết quả nào cũng có lý do"
       },
       "points": {
         "p1": {
           "term": "Bốc thăm kiểm tra lại được",
-          "text": "Con số tạo dãy bốc thăm được khoá trước khi học sinh chọn. Ai có đường dẫn cũng kiểm tra được."
+          "text": "Kiểm tra minh bạch công khai thông tin."
         },
         "p2": {
-          "term": "Biết lớp nào còn thiếu phiếu",
-          "text": "Xem số phiếu theo từng lớp, nhắc các bạn còn lại bằng một nút."
+          "term": "Theo dõi phiếu của từng lớp",
+          "text": "Thầy cô thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn."
         },
         "p3": {
-          "term": "Bạn trả chỗ, bạn kế tiếp được mời",
-          "text": "Lời mời gửi theo danh sách chờ, có hai ngày để trả lời."
+          "term": "Mời học sinh kế tiếp nhận chỗ",
+          "text": "Học sinh đứng đầu danh sách chờ có hai ngày để nhận chỗ."
         },
         "p4": {
-          "term": "Điểm nhập sai, học sinh báo được",
-          "text": "Có ba ngày để báo. Thầy cô trả lời ngay trong ứng dụng."
+          "term": "Báo sai điểm trực tuyến",
+          "text": "Học sinh có ba ngày để gửi báo sai."
         },
         "p5": {
-          "term": "Mất mạng vẫn xếp được",
+          "term": "Phần mềm chạy offline bảo mật",
           "text": "Có bản cài trên máy Windows."
         }
       },
@@ -219,7 +218,7 @@
     },
     "truong": {
       "title": "Thử xếp cả trường",
-      "body": "Mỗi cột là một câu lạc bộ, mỗi chấm là một bạn.",
+      "body": "Đây là một trường mô phỏng. Mỗi cột là một câu lạc bộ và mỗi chấm là một học sinh.",
       "how": "Đọc cách hoạt động",
       "more": "Tự đổi điểm và nguyện vọng"
     },
@@ -231,8 +230,8 @@
   "sample": {
     "label": "Dữ liệu mẫu, không phải học sinh thật",
     "club": "Câu lạc bộ Cờ vua",
-    "chip": "Đã xếp · nguyện vọng 2",
-    "reason": "Robot đã hết chỗ cho các bạn điểm cao hơn. Ở Cờ vua, số bốc thăm của bạn đủ nhỏ để có chỗ.",
+    "chip": "Trúng nguyện vọng 2",
+    "reason": "Robot đã hết chỗ cho học sinh điểm cao hơn. Số bốc thăm đủ nhỏ nên có chỗ ở Cờ vua.",
     "stubLabel": "Số bốc thăm",
     "stubNumber": "0427",
     "stubNote": "Cờ vua không xét điểm. Khi huy chương cũng ngang nhau, số này quyết định ai được xét trước."
@@ -3092,8 +3091,6 @@
     }
   },
   "px5": {
-    "label": "Dữ liệu minh hoạ.",
-    "labelNote": "Tám bạn, ba câu lạc bộ. Kết quả giống phần mềm đầy đủ. Trong ứng dụng, học sinh không thấy điểm hay số của bạn khác.",
     "xetDiem": "{n} chỗ, xét điểm",
     "xetSo": "{n} chỗ, xét số bốc thăm",
     "so": "số {n}",
@@ -3124,7 +3121,6 @@
       "chua": "Bạn chưa có chỗ",
       "them": "Hãy chọn thêm câu lạc bộ rồi nộp lại.",
       "lai": "Chọn lại",
-      "mau": "Kết quả tính bằng thuật toán Gale–Shapley, chưa kể huy chương.",
       "trong": "Hãy chọn ít nhất một câu lạc bộ.",
       "diem": "Điểm bài thi Robot của bạn",
       "nhanhVao": "Nếu ai nhanh thì được, bạn nộp sau cùng nên chỉ còn chỗ ở {club}.",
@@ -3176,7 +3172,6 @@
         "score": "điểm thấp hơn",
         "lottery": "số bốc thăm lớn hơn"
       },
-      "moPhong": "Dữ liệu mô phỏng, không phải trường thật, không có huy chương.",
       "clb": [
         "Robot",
         "Lập trình",
@@ -3210,8 +3205,7 @@
       "doiLai": "Ai nhanh thì được có nhiều nguyện vọng đầu tiên hơn, nhưng không xét điểm.",
       "laBan": "Bạn",
       "laBanO": "Bạn vào {club}",
-      "laBanGiu": "Bạn tạm có chỗ ở {club}",
-      "phieuBan": "Có tính cả phiếu bạn nộp ở trên, nên con số có thể lệch một chút."
+      "laBanGiu": "Bạn tạm có chỗ ở {club}"
     }
   },
   "px6": {

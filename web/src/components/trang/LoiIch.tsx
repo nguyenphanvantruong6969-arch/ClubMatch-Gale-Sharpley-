@@ -1,15 +1,19 @@
+import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import ResultBlock from "@/components/ResultBlock";
-import { chayTruong, haiCach, SO_CHO, taoTruong } from "@/lib/demo/ca_truong";
+import LuoiCham from "@/components/trang/LuoiCham";
+import { chayTruong, SO_CHO, taoTruong } from "@/lib/demo/ca_truong";
+import "./ChamNay.css";
 
 const NHO = ["p2", "p3", "p1", "p5", "p4"] as const;
+/** Khối hình ở góc mỗi ô nhỏ (PX19), cùng họ khối phẳng với logo mở ra. */
+const HINH = { p2: "tron", p3: "vuong", p1: "ban-nguyet", p5: "tam-giac", p4: "thoi" } as const;
 const HANG = 2;
 const COT = 24;
 
 // Tính một lần khi dựng trang (trang tĩnh), cùng dữ liệu mô phỏng với hình cả trường ở cuối trang.
 const truong = taoTruong();
 const kq = chayTruong(truong);
-const soSanh = haiCach(truong, kq);
 const dem = truong.clubs.map((c) => Object.values(kq.assignment).filter((x) => x === c.id).length);
 
 /** Hình tĩnh: hai mươi câu lạc bộ sau khi xếp xong, mỗi chấm một học sinh. */
@@ -25,8 +29,10 @@ function HinhTruong() {
         return (
           <g key={ten[i]} transform={`translate(${i * COT} 0)`}>
             <rect className="o-cot" width={HANG * 10} height={H} />
-            <rect fill="url(#cham-hs)" y={H - day} width={HANG * 10} height={day} />
-            <rect fill="url(#cham-hs)" y={H - day - 10} width={(n % HANG) * 10} height="10" />
+            <g className="o-nay" style={{ "--i": i } as CSSProperties}>
+              <rect fill="url(#cham-hs)" y={H - day} width={HANG * 10} height={day} />
+              <rect fill="url(#cham-hs)" y={H - day - 10} width={(n % HANG) * 10} height="10" />
+            </g>
             <text transform={`translate(14 ${H + 12}) rotate(-45)`} textAnchor="end">{ten[i]}</text>
           </g>
         );
@@ -38,27 +44,24 @@ function HinhTruong() {
 /** PX14: lợi ích cho nhà trường, tính năng mạnh nhất ở ô lớn nhất. */
 export default function LoiIch() {
   const t = useTranslations("home.loiIch");
-  const p = useTranslations("px5.truong");
   return (
-    <ul className="o-luoi">
+    <LuoiCham className="o-luoi">
       <li className="o o-chinh">
         <h3>{t("chinh.term")}</h3>
-        <p>{t("chinh.text")}</p>
         <HinhTruong />
-        <p className="o-so">{p.rich("xong", { b: (c) => <b>{c}</b>, doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi })}</p>
-        <p className="o-nho">{p("moPhong")} <a href="#thu-h">{t("tuThu")}</a></p>
+        <p className="o-so">{t.rich("chinh.text", { b: (c) => <b>{c}</b>, br: () => <br /> })}</p>
+        <p className="o-nho"><a href="#thu-h">{t("tuThu")}</a></p>
       </li>
       <li className="o o-ly-do">
         <h3>{t("lyDo.term")}</h3>
-        <p>{t("lyDo.text")}</p>
         <ResultBlock gon />
       </li>
       {NHO.map((k) => (
-        <li key={k} className="o">
+        <li key={k} className="o" data-hinh={HINH[k]}>
           <h3>{t(`points.${k}.term`)}</h3>
           <p>{t(`points.${k}.text`)}</p>
         </li>
       ))}
-    </ul>
+    </LuoiCham>
   );
 }

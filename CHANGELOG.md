@@ -1,5 +1,45 @@
 # CHANGELOG
 
+## 2026-12-23 — PX22 (web): bỏ các dòng «dữ liệu minh hoạ», chữ to hơn trên màn hình lớn
+
+- Truong: «bỏ mấy dòng dữ liệu minh họa nữa là oke. Với làm chữ to hơn xíu, hơi khó đọc trên màn hình to của tôi».
+- Bỏ dòng ghi chú ở thẻ kết quả mẫu và ba phần thử trên trang chủ; hai phần thử ở trang Cách hoạt động chỉ còn câu giải thích. Lời giới thiệu «Thử xếp cả trường» nay nói đây là trường mô phỏng, vì phần đó nêu con số.
+- Cỡ chữ toàn web: 18 px từ màn 1360 px, 20 px từ 1840 px, 24 px từ 2400 px (trước đây luôn 16 px). Điện thoại và màn nhỏ không đổi.
+- `web/src/app/globals.css`, `web/src/components/ResultBlock.tsx`, `web/src/components/trang/*Demo.tsx`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px5_mo_phong.test.ts`, `web/tests/px9_trang_chu.test.ts` (đổi theo yêu cầu).
+
+## 2026-12-23 — PX21 (web): thêm khối cơ bản và chuyển động ở trang chủ
+
+- Truong: «Thêm animation nữa, nhìn hơi đơn giản, thêm modern primitive».
+- Quanh logo có sáu khối phẳng: bật lên khi vào trang, đung đưa dưới 5 giây rồi nghỉ, trôi theo chuột xa gần khác nhau, tản ra khi cuộn.
+- Dải gạch hình học mới dưới các ô lợi ích: mười hai ô, xoay vào chỗ khi cuộn tới, xoay một góc vuông khi rê hoặc chạm. Hai mươi cột chấm mọc từ dưới lên; khối ở góc ô trượt vào.
+- `web/src/components/trang/DaiHinh.tsx`, `TheoChuot.tsx`, `KhoiHinh.css` (mới), `LogoLon.tsx`, `LogoLon.css`, `MoDau.css`, `web/src/app/[locale]/page.tsx`, `DESIGN.md`. Không thêm thư viện; giảm chuyển động thì mọi hình đứng yên.
+- Tests: `web/tests/px21_khoi_hinh.test.ts`; `web/tests/px9_trang_chu.test.ts` (mô tả logo nay nằm ở `TheoChuot.tsx`).
+
+## 2026-12-23 — PX20 (web): logo mở ra khi vào trang, các mục hiện nhẹ khi cuộn
+
+- Truong: «thêm một tí animation UX UI, cho trang đầu giới thiệu luôn. Còn lúc scroll nên có một tí UX nhẹ thôi».
+- Vào trang: nền logo nở, tia vẽ từ phiếu tới từng câu lạc bộ, tên bật lên lần lượt, câu lạc bộ được chọn nhấn một nhịp (chạy một lần, dưới 2 giây). Rê hoặc nhấn tên câu lạc bộ thì phóng nhẹ hoặc lún. Tiêu đề và nút không chờ hiệu ứng.
+- Cuộn: mỗi mục trượt lên một chút và rõ dần; hai khối sau logo trôi nhẹ. Thay quy tắc «hình tĩnh» (PX17) và «không hiện dần khi cuộn» (PX9) theo yêu cầu mới; `motion.css` không đổi.
+- `web/src/components/trang/MoDau.css` (mới), `LogoLon.tsx`, `LogoLon.css`, `DESIGN.md`. Không thêm thư viện hay JavaScript.
+- Tests: `web/tests/px20_mo_dau.test.ts`; `web/tests/px9_trang_chu.test.ts` đổi tên một ca.
+
+## 2026-12-23 — PX19 (web): khối hình, phóng to nhỏ và phản hồi khi chạm ở trang chủ
+
+- Truong: «thêm một tí animation… modern primitive, zoom to nhỏ và positive feedback khi chạm vào».
+- Mỗi ô nhỏ có một khối phẳng ở góc (tròn, vuông, bán nguyệt, tam giác, thoi). Rê chuột: ô và khối phóng nhẹ. Chạm: ô lún rồi nảy lên, khối nở ra và chuyển xanh, nhãn «Trúng nguyện vọng 2» nảy, hai mươi cột chấm nhún thành sóng. Nút ở phần mở đầu và phần đăng ký trường cũng phóng nhẹ và nảy.
+- `web/src/components/trang/LuoiCham.tsx`, `ChamNay.css` (mới), `LoiIch.tsx`, `DESIGN.md`. Không thêm thư viện. Vuốt để cuộn không tính là chạm; giảm chuyển động thì chỉ đổi màu.
+- Tham khảo cách làm (tự viết lại, không chép mã): Tommyapi/tommy-motion, MaggieAppleton/maggieappleton.com-V3 PR 261, Manjil100/tactile-ui.
+- Tests: `web/tests/px19_cham_nay.test.ts`.
+
+## 2026-12-23 — PX18 (web): lời các ô lợi ích ở trang chủ theo ảnh Truong đánh dấu
+
+- Bỏ hẳn ba dòng bị gạch: «Hết hạn nộp mới xếp…», «Phụ huynh hỏi…», «Dữ liệu mô phỏng…» (dòng cuối chỉ bỏ ở ô lợi ích; mô phỏng cuối trang vẫn ghi).
+- Viết lại theo lựa chọn của Truong: nhãn «Trúng nguyện vọng 2», dòng phiếu theo lớp, dòng bốc thăm, tiêu đề «Phần mềm chạy offline bảo mật». Câu so sánh ở ô lớn không còn nêu con số và xuống dòng trước «ClubMatch».
+- Truong: câu liền, không phẩy giữa câu; «thay bạn bằng học sinh và optimize spacing». Tiêu đề các ô nhỏ viết lại cho vừa một dòng trên máy tính.
+- `web/messages/{vi,en}.json`, `web/src/components/trang/LoiIch.tsx`, `web/src/app/globals.css` (ô lớn bớt một hàng; tiêu đề ô nhỏ dùng hết bề ngang, không chia đều hai dòng).
+- Tests: `web/tests/px9_trang_chu.test.ts` (ca PX14 đổi theo yêu cầu: ô này không nêu con số; nơi còn nêu con số vẫn phải ghi mô phỏng).
+
 ## 2026-12-23 — PX17 (web): logo mở ra ở phần mở đầu trang chủ
 
 - Truong khoanh chỗ trống bên phải phần mở đầu («bên này trống quá»), xem mười mẫu rồi chọn: «Sử dụng thiết kế 1 gốc đi… Thêm một chút modern primitive nữa là oke».

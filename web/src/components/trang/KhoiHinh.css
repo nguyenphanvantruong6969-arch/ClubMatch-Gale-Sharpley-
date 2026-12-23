@@ -1,0 +1,59 @@
+/* PX21 (Truong, 2026-12-23): thêm khối cơ bản và chuyển động ở trang chủ. Màu phẳng trong bộ token, không bóng, không chuyển sắc.
+   Không có chuyển động lặp mãi: khối quanh logo đung đưa dưới 5 giây rồi nghỉ (WCAG 2.2.2). Giảm chuyển động: hình đứng yên. */
+
+/* ---------- Dải gạch hình học ---------- */
+.dai-hinh { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-block-start: var(--s-2xl); border-radius: var(--r-md); overflow: clip; }
+@media (min-width: 48rem) { .dai-hinh { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.dai-hinh > span { display: block; aspect-ratio: 1; overflow: clip; touch-action: manipulation; }
+.dai-hinh svg { display: block; inline-size: 100%; block-size: 100%; }
+.dai-hinh g { transform-origin: 50px 50px; }
+.dai-hinh [data-mau="a"] { background: var(--selected); fill: var(--brand); }
+.dai-hinh [data-mau="b"] { background: var(--surface-2); fill: var(--text); }
+.dai-hinh [data-mau="c"] { background: var(--brand); fill: var(--selected); }
+.dai-hinh [data-mau="d"] { background: var(--text); fill: var(--brand); }
+
+/* ---------- Khối quanh logo mở ra ---------- */
+.kh-vong { fill: none; stroke: var(--text); stroke-width: 12; }
+.kh-vuong-nho, .kh-cham { fill: var(--brand); }
+.kh-nua { fill: var(--text); }
+.kh-chuot > * { transform-box: fill-box; transform-origin: 50% 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Chạm hoặc rê: ô gạch xoay một góc vuông, nảy nhẹ. */
+  .dai-hinh svg { rotate: var(--quay, 0deg); transition: rotate 500ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+
+  /* Khối trôi theo chuột: khối gần đi xa hơn khối sau. */
+  .kh-chuot { translate: calc(var(--mx, 0) * var(--sau) * 1px) calc(var(--my, 0) * var(--sau) * 1px); transition: translate 500ms var(--ease-out); }
+
+  /* Vào trang: khối bật lên sau khi logo mở, đung đưa bốn nhịp rồi nghỉ. */
+  .kh-chuot > * {
+    animation: kh-bat 420ms var(--ease-out) calc(700ms + var(--thu) * 90ms) backwards,
+      kh-lac 1150ms ease-in-out calc(1400ms + var(--thu) * 90ms) 4 alternate;
+  }
+  @keyframes kh-bat { from { scale: 0.6; opacity: 0; } }
+  @keyframes kh-lac { to { translate: 0 -7px; rotate: 10deg; } }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Dải gạch: từng ô xoay vào chỗ khi cuộn tới. */
+    .dai-hinh { view-timeline-name: --dai; }
+    .dai-hinh g { animation: kh-xoay auto linear backwards; animation-timeline: --dai; animation-range: cover calc(var(--i) * 1vh) cover calc(26vh + var(--i) * 2vh); }
+    @keyframes kh-xoay { from { rotate: -180deg; } }
+
+    /* Hai mươi cột chấm mọc từ dưới lên. */
+    .o-hinh { view-timeline-name: --cot; }
+    .o-hinh .o-nay { animation: kh-moc auto linear backwards; animation-timeline: --cot; animation-range: cover calc(4vh + var(--i) * 0.8vh) cover calc(28vh + var(--i) * 0.8vh); }
+    @keyframes kh-moc { from { scale: 1 0; } }
+
+    /* Khối ở góc ô trượt vào. */
+    .o[data-hinh] { view-timeline-name: --o; }
+    .o[data-hinh]::after { animation: kh-truot auto linear backwards; animation-timeline: --o; animation-range: cover 12vh cover 34vh; }
+    @keyframes kh-truot { from { translate: 100% 100%; } }
+
+    /* Khối quanh logo tản ra khi rời phần mở đầu. */
+    .kh { animation: kh-tan auto linear both; animation-timeline: scroll(root); animation-range: 0px 90vh; }
+    @keyframes kh-tan { to { translate: var(--tx) var(--ty); } }
+  }
+}
+
+html[data-giu-yen] .kh-chuot > * { animation: none !important; }
+@media print { .dai-hinh { display: none; } }

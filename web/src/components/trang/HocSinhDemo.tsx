@@ -86,7 +86,6 @@ export default function HocSinhDemo() {
           <button type="button" className="btn btn-secondary" onClick={() => doi(false)}>{t("hs.lai")}</button>
         </div>
       </div>
-      <p className="mp-mau"><strong>{t("label")}</strong> {t("hs.mau")}</p>
     </div>
   );
 }

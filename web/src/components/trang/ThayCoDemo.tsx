@@ -33,7 +33,6 @@ export default function ThayCoDemo() {
           <LoTrinh students={SC.students} id={chon} chang={duongDi(SC.clubs, SC.students, chon)} />
         </div>
       </div>
-      <p className="mp-mau"><strong>{t("label")}</strong> {t("labelNote")}</p>
     </div>
   );
 }

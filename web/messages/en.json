@@ -152,32 +152,31 @@
       "title": "What your school gets",
       "chinh": {
         "term": "The whole school, placed in one go",
-        "text": "Placement happens after the deadline, so nobody waits for sign-up to open."
+        "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>no student is affected</b>."
       },
       "lyDo": {
-        "term": "See where you got in, and why",
-        "text": "When a parent asks, you have the answer ready."
+        "term": "Every result has a reason"
       },
       "points": {
         "p1": {
           "term": "A lottery you can check",
-          "text": "The number behind the lottery is locked before students choose. Anyone with the link can check it."
+          "text": "Open checks with public information."
         },
         "p2": {
-          "term": "See which classes have forms missing",
-          "text": "See forms by class and remind the rest with one button."
+          "term": "Track forms class by class",
+          "text": "Teachers see how many forms each class has and remind students who have not applied before the deadline."
         },
         "p3": {
-          "term": "A seat given up goes to the next student",
-          "text": "Offers follow the waiting list, with two days to reply."
+          "term": "The next student is invited",
+          "text": "The first student on the waiting list has two days to take the seat."
         },
         "p4": {
-          "term": "Students can report a wrong score",
-          "text": "They have three days. You reply in the app."
+          "term": "Report a wrong score online",
+          "text": "Students have three days to report it."
         },
         "p5": {
-          "term": "Works without internet",
-          "text": "There is a version for Windows computers."
+          "term": "Secure offline software",
+          "text": "Installs on Windows computers."
         }
       },
       "tuThu": "Try it"
@@ -219,7 +218,7 @@
     },
     "truong": {
       "title": "Place a whole school yourself",
-      "body": "Each column is a club, each dot a student.",
+      "body": "This is a simulated school. Each column is a club and each dot is a student.",
       "how": "Read how it works",
       "more": "Change scores and choices"
     },
@@ -231,8 +230,8 @@
   "sample": {
     "label": "Sample data, not a real student",
     "club": "Chess Club",
-    "chip": "Placed · choice 2",
-    "reason": "Robotics filled up with students who scored higher. At Chess, your lottery number was low enough for a seat.",
+    "chip": "Got choice 2",
+    "reason": "Robotics filled up with students who scored higher. This student's lottery number was low enough for a seat at Chess.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",
     "stubNote": "Chess does not use scores. When medals are equal too, this number decides who goes first."
@@ -3092,8 +3091,6 @@
     }
   },
   "px5": {
-    "label": "Illustrative data.",
-    "labelNote": "Eight students, three clubs. Same result as the full software. In the app, students never see anyone else's score or number.",
     "xetDiem": "{n} seats, by score",
     "xetSo": "{n} seats, by lottery",
     "so": "number {n}",
@@ -3124,7 +3121,6 @@
       "chua": "You have no seat yet",
       "them": "Pick more clubs and submit again.",
       "lai": "Choose again",
-      "mau": "Placed with the Gale–Shapley algorithm, leaving out medals.",
       "trong": "Pick at least one club.",
       "diem": "Your Robotics test score",
       "nhanhVao": "First come, first served would leave you, the last to submit, only {club}.",
@@ -3176,7 +3172,6 @@
         "score": "lower score",
         "lottery": "higher lottery number"
       },
-      "moPhong": "Simulated data, not a real school, no medals.",
       "clb": [
         "Robotics",
         "Coding",
@@ -3210,8 +3205,7 @@
       "doiLai": "First come, first served gives more first choices, but ignores scores.",
       "laBan": "You",
       "laBanO": "You got into {club}",
-      "laBanGiu": "You hold a seat in {club} for now",
-      "phieuBan": "This includes the form you submit above, so the numbers can shift slightly."
+      "laBanGiu": "You hold a seat in {club} for now"
     }
   },
   "px6": {

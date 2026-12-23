@@ -1,0 +1,37 @@
+/* PX20 (Truong, 2026-12-23): logo lớn tự mở ra một lần khi vào trang, và các mục hiện lên nhẹ khi cuộn.
+   Tiêu đề, lời dẫn và nút không chờ hiệu ứng. Chỉ dùng scale / translate / opacity nên không gì bị đẩy đi (SP1).
+   Trình duyệt chưa có hiệu ứng theo cuộn, hoặc máy bật giảm chuyển động: mọi thứ hiện đủ ngay. */
+
+.ll-nen, .ll-tia circle { transform-box: fill-box; transform-origin: 50% 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Mở ra: nền nở, tia vẽ từ phiếu tới từng câu lạc bộ, chấm và tên bật lên, câu lạc bộ được chọn nhấn một nhịp. */
+  .ll-nen { animation: md-no 600ms var(--ease-out) backwards; }
+  .ll-phieu { animation: md-no 500ms var(--ease-out) 80ms backwards; }
+  .ll-tia line { stroke-dasharray: 1; animation: md-ve 380ms var(--ease-out) calc(260ms + var(--i) * 45ms) backwards; }
+  .ll-tia circle { animation: md-bat 320ms var(--ease-out) calc(420ms + var(--i) * 45ms) backwards; }
+  .ll-clb { animation: md-bat 320ms var(--ease-out) calc(460ms + var(--i) * 45ms) backwards; }
+  .ll-clb.la-chon { animation: md-bat 320ms var(--ease-out) 460ms backwards, md-nhip 460ms var(--ease-out) 1250ms; }
+  @keyframes md-no { from { scale: 0.9; opacity: 0.4; } }
+  @keyframes md-bat { from { scale: 0.8; opacity: 0; } }
+  @keyframes md-ve { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes md-nhip { 40% { scale: 1.12; } }
+
+  /* Chạm vào tên câu lạc bộ: phóng nhẹ, nhấn thì lún. */
+  .ll-clb { transition: scale 250ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .ll-clb:hover { scale: 1.1; } }
+  .ll-clb:active { scale: 0.95; transition-duration: 120ms; }
+
+  /* Cuộn: mỗi mục trượt lên một chút trong khoảng 30 % màn hình đầu tiên nó xuất hiện. `translate`, không `scale`, để không đè lên phản hồi khi chạm (PX19). */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .o-luoi > .o, .aud > .wrap {
+      animation: md-len auto linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0px cover 30vh;
+    }
+    @keyframes md-len { from { opacity: 0.35; translate: 0 1.5rem; } }
+  }
+}
+
+/* Vừa đổi ngôn ngữ thì chỉ chữ đổi, logo không mở lại (UI13). */
+html[data-giu-yen] .logo-lon * { animation: none !important; }

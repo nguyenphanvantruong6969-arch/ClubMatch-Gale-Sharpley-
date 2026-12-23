@@ -1,4 +1,4 @@
-/* PX17: logo mở ra ở phần mở đầu. Chỉ khối cơ bản, màu phẳng, không bóng, không chuyển động.
+/* PX17: logo mở ra ở phần mở đầu. Chỉ khối cơ bản, màu phẳng, không bóng. Chuyển động nằm riêng ở MoDau.css (PX20).
    Chữ giữ cỡ rem (không co theo hình), vị trí tính theo phần trăm nên điện thoại vẫn đọc được. */
 @layer components {
   .logo-lon { position: relative; inline-size: 100%; max-inline-size: 30rem; aspect-ratio: 1; container-type: inline-size; }
@@ -6,8 +6,8 @@
   .ll-nen { fill: var(--brand); }
   .ll-vuong { fill: var(--text); }
   .ll-tron { fill: var(--selected); }
-  .logo-lon g { fill: var(--surface-raised); stroke: var(--surface-raised); stroke-width: 2.5; }
-  .logo-lon g.la-chon { fill: var(--text); stroke: var(--text); stroke-width: 8; }
+  .logo-lon .ll-tia { fill: var(--surface-raised); stroke: var(--surface-raised); stroke-width: 2.5; }
+  .logo-lon .ll-tia.la-chon { fill: var(--text); stroke: var(--text); stroke-width: 8; }
   .ll-clb {
     position: absolute; translate: -50% -50%; padding: 0.25rem 0.75rem; border-radius: var(--r-pill);
     background: var(--surface-raised); color: var(--text); font-size: var(--fs-label); font-weight: 600; line-height: 1.4; white-space: nowrap;

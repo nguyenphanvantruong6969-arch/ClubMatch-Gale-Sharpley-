@@ -43,13 +43,15 @@ describe("PX12 landing wiring", () => {
     const w = read("src/components/trang/MoPhongLazy.tsx");
     for (const d of DEMO) expect(w).toContain(`import("./${d}")`);
   });
-  it("nothing autoplays; motion only without reduced motion; every demo is labelled as illustrative or simulated", () => {
+  it("nothing autoplays; motion only without reduced motion; the demo that shows numbers says it is a simulated school", () => {
     for (const d of DEMO) {
       const c = read(`src/components/trang/${d}.tsx`);
       expect(c).toContain(`useTranslations("px5")`);
-      expect(c).toMatch(/t\("(label|truong\.moPhong)"\)/);
       expect(c).not.toContain("IntersectionObserver");
     }
+    // PX22 (Truong, 2026-12-23): bỏ các dòng «dữ liệu minh hoạ»; lời giới thiệu của phần nêu con số vẫn nói rõ là mô phỏng.
+    expect(JSON.parse(read("messages/vi.json")).home.truong.body).toContain("trường mô phỏng");
+    expect(JSON.parse(read("messages/en.json")).home.truong.body).toContain("simulated school");
     expect(read("src/components/trang/CaTruongDemo.tsx")).toMatch(/if \(giam\) return setVong/);
     const css = read("src/components/trang/MoPhong.css").replace(/\/\*[\s\S]*?\*\//g, "");
     const giam = css.indexOf("prefers-reduced-motion: no-preference");
