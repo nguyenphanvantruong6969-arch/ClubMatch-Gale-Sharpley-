@@ -1,0 +1,147 @@
+import type { ReactNode } from "react";
+import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
+import { hrefCong } from "@/lib/portal/dieu_huong";
+import type { NhomHocKy, XepTrang } from "@/lib/portal/trang_giao_vien";
+
+export type SoLieuClb = { so_em: number; so_buoi: number; can_xem: number };
+export type DuLieuTrang = {
+  locale: string;
+  org: string;
+  xep: XepTrang;
+  terms: HocKy[];
+  chuNhiem: boolean;
+  /** day_id → tên buổi sinh hoạt. */
+  buoi: Map<string, string>;
+  /** `null` hoặc thiếu = không đọc được số liệu; không bao giờ hiện 0 thay cho nó. */
+  soLieu: Map<string, SoLieuClb | null>;
+  /** Học kỳ mà trang Sự kiện mở; chỉ hàng của học kỳ đó có liên kết sự kiện. */
+  hkSuKien?: string;
+  /** Chữ trong namespace `hocKy`. */
+  nhan: (khoa: string, v?: Record<string, string | number>) => string;
+  /** Phiếu thiết lập sửa được (SETUP, PRECHECK). */
+  phieu?: (c: Clb) => ReactNode;
+  /** Nhu cầu và ô tăng chỗ (DEMAND_REVIEW). */
+  tangCho?: (c: Clb) => ReactNode;
+};
+
+/** GV1: phần thân trang đầu của giáo viên, theo giai đoạn của từng học kỳ. */
+export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
+  const { locale, org, xep, nhan } = d;
+  const cong = (duong: string) => hrefCong(locale, `/t/${org}${duong}`);
+  const coClb = xep.hienTai.length + xep.luuTru.length > 0;
+  const lop = d.chuNhiem && (
+    <p className="gv-lk">
+      <a className={coClb ? "cham" : "btn btn-primary"} href={cong("/lop")}>{nhan("giaoVien.lopChuNhiemLink")}</a>
+    </p>
+  );
+  // Một nút chính mỗi màn hình: nhiều câu lạc bộ thì các hàng ngang nhau.
+  const mot = xep.hienTai.filter((g) => g.nhom === "dangChay").reduce((n, g) => n + g.clb.length, 0) === 1;
+
+  const phieuDoc = (c: Clb) => {
+    const sa = c.setup_answers as Record<string, unknown>;
+    const moNhom = c.type === "FREE";
+    const dong: [string, unknown][] = [
+      ["lich", sa.lich_sinh_hoat],
+      ["loai", nhan(`loai.${c.type}`)],
+      ["moNhom", nhan(moNhom ? "chung.co" : "chung.khong")],
+      ...(moNhom ? [["phong", c.room_capacity] as [string, unknown]] : [["cho", c.capacity], ["lyDo", sa.ly_do_gioi_han]] as [string, unknown][]),
+      ["thanhVien", c.min_members],
+      ...(c.type === "SELECTIVE"
+        ? [["thuThach", sa.loai_thu_thach ? nhan(`giaoVien.thuThach.${sa.loai_thu_thach}`) : ""], ["diemSan", sa.diem_san]] as [string, unknown][]
+        : []),
+    ];
+    return (
+      <details className="gy-mo">
+        <summary>{nhan("giaoVien.phieu.tieuDe")}<span className="visually-hidden"> {c.name}</span></summary>
+        <dl className="gv-phieu">
+          {dong.map(([k, v]) => (
+            <div key={k}>
+              <dt>{nhan(`giaoVien.phieu.${k}`)}</dt>
+              <dd>{v === null || v === undefined || v === "" ? nhan("giaoVien.phieu.trong") : String(v)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    );
+  };
+
+  const hangDangChay = (g: NhomHocKy, c: Clb) => {
+    const so = d.soLieu.get(c.id);
+    return (
+      <li key={c.id} className="gv-hang">
+        <h3>{c.name}</h3>
+        <a className={`btn btn-small gv-chinh ${mot ? "btn-primary" : "btn-secondary"}`} href={cong(`/diem-danh/${c.id}`)}>
+          {nhan("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
+        </a>
+        <dl className="gv-so">
+          <div><dt>{nhan("giaoVien.buoi")}</dt><dd>{d.buoi.get(c.day_id) ?? nhan("giaoVien.phieu.trong")}</dd></div>
+          {so ? (
+            <>
+              <div><dt>{nhan("giaoVien.soHs")}</dt><dd>{so.so_em}</dd></div>
+              <div><dt>{nhan("giaoVien.soBuoi")}</dt><dd>{so.so_buoi}</dd></div>
+              <div><dt>{nhan("giaoVien.theoDoi")}</dt><dd className={so.can_xem > 0 ? "gv-can" : undefined}>{so.can_xem > 0 ? nhan("giaoVien.canXem", { n: so.can_xem }) : nhan("giaoVien.khongAiVang")}</dd></div>
+            </>
+          ) : <p className="gv-thieu">{nhan("giaoVien.chuaTaiSo")}</p>}
+        </dl>
+        <p className="gv-lk">
+          <a className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}>{nhan("giaoVien.lienKet.danhSach")}</a>
+          <a className="cham" href={cong(`/thong-bao-clb/${c.id}`)}>{nhan("giaoVien.lienKet.thongBao")}</a>
+          {g.hk.id === d.hkSuKien && <a className="cham" href={cong("/su-kien")}>{nhan("giaoVien.lienKet.suKien")}</a>}
+          <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.lienKet.hoSo")}</a>
+        </p>
+        {phieuDoc(c)}
+      </li>
+    );
+  };
+
+  const hang = (g: NhomHocKy, c: Clb) => (
+    <li key={c.id} className="gv-hang">
+      <h3>{c.name}</h3>
+      {g.nhom === "nhuCau" && d.tangCho?.(c)}
+      {g.nhom === "thietLap" ? (
+        <>
+          <p className="muted">{nhan(`loai.${c.type}`)}</p>
+          {d.phieu?.(c)}
+        </>
+      ) : (
+        <>
+          {g.nhom === "cho" && c.type === "SELECTIVE" && (
+            <p className="gv-lk"><a className="cham" href={cong(`/thu-thach/${c.id}`)}>{nhan("giaoVien.lienKet.thuThach")}</a></p>
+          )}
+          {phieuDoc(c)}
+        </>
+      )}
+    </li>
+  );
+
+  return (
+    <>
+      {!coClb && <p>{nhan("giaoVien.chuaCo")}</p>}
+      {!coClb && lop}
+      {xep.hienTai.map((g) => (
+        <section key={g.hk.id} className="section" aria-labelledby={`hk-${g.hk.id}`}>
+          <h2 id={`hk-${g.hk.id}`}>{g.hk.name}</h2>
+          <p className="muted">
+            {g.nhom === "cho" || g.nhom === "nhuCau" ? nhan(`giaoVien.cho.${g.hk.phase}`) : nhan(`giaiDoan.${g.hk.phase}`)}
+          </p>
+          <ul className="gv-ds">{g.clb.map((c) => (g.nhom === "dangChay" ? hangDangChay(g, c) : hang(g, c)))}</ul>
+        </section>
+      ))}
+      {xep.luuTru.length > 0 && (
+        <details className="gy-mo gv-truoc">
+          <summary>{nhan("giaoVien.hocKyTruoc")}</summary>
+          <ul className="gv-ds">
+            {xep.luuTru.flatMap((g) => g.clb.map((c) => (
+              <li key={c.id} className="gv-hang">
+                <p className="gv-lk">
+                  <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.hoSoCu", { clb: c.name, hk: g.hk.name })}</a>
+                </p>
+              </li>
+            )))}
+          </ul>
+        </details>
+      )}
+      {coClb && lop}
+    </>
+  );
+}

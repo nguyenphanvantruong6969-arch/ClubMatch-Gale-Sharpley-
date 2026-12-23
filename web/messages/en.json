@@ -838,7 +838,7 @@
     "giaoVien": {
       "title": "Your clubs",
       "lede": "Fill in the setup form for each club. The system uses your answers to set the club type and shows why.",
-      "chuaCo": "You have no clubs assigned yet. Ask your school admin.",
+      "chuaCo": "The school administrators assign clubs. Once a club is assigned its setup form and attendance will appear here.",
       "lichLabel": "1. Day, time and place of meetings",
       "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
       "choToiDaLabel": "Maximum seats",
@@ -857,11 +857,46 @@
       "diemSanHint": "A whole number from 0 to 10. Students below it are not considered.",
       "loaiTuDong": "Club type (automatic)",
       "luuNut": "Save form",
-      "khoa": "Registration has opened, so the club type is locked. Only the description can change.",
       "daLuu": "Form saved. Club type: {loai}.",
       "canDuyet": "The school admin must approve this club before registration opens.",
-      "chuaCoQuyen": "You cannot change the form in this phase.",
-      "lopChuNhiemLink": "My homeroom class"
+      "lopChuNhiemLink": "My homeroom class",
+      "chuaTaiDuoc": "Your clubs did not load. Reload the page.",
+      "cho": {
+        "OPEN": "Registration is open. After it closes the administrators place students in clubs.",
+        "CLOSED": "Registration has closed. Next the administrators place students in clubs.",
+        "DEMAND_REVIEW": "Demand is being reviewed before students are placed in clubs.",
+        "ALLOCATED": "Placement is done. Attendance opens once the administrators publish the results."
+      },
+      "phieu": {
+        "tieuDe": "Setup form",
+        "lich": "Schedule",
+        "loai": "Club type",
+        "moNhom": "Opens more groups when full",
+        "phong": "Room capacity per group",
+        "cho": "Maximum seats",
+        "lyDo": "Why no extra group",
+        "thanhVien": "Minimum members",
+        "thuThach": "Challenge type",
+        "diemSan": "Minimum score",
+        "trong": "Not filled in"
+      },
+      "diemDanh": "Take attendance",
+      "buoi": "Meets",
+      "soHs": "Students",
+      "soBuoi": "Sessions recorded",
+      "theoDoi": "Attendance",
+      "canXem": "{n} students often absent",
+      "khongAiVang": "No one often absent",
+      "chuaTaiSo": "The numbers did not load. Reload the page.",
+      "lienKet": {
+        "danhSach": "Class list",
+        "thongBao": "Messages",
+        "suKien": "Events",
+        "hoSo": "Record",
+        "thuThach": "Edit the challenge"
+      },
+      "hocKyTruoc": "Earlier terms",
+      "hoSoCu": "{clb} record ({hk})"
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -1752,7 +1787,8 @@
     },
     "gv": {
       "clb": "Clubs",
-      "thuThach": "Challenges"
+      "thuThach": "Challenges",
+      "diemDanh": "Attendance"
     },
     "qt": {
       "hocKy": "Term",
