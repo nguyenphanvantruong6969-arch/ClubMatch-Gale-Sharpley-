@@ -19,9 +19,14 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - Done: DT1 (school admin could not create a term) and DT2 (staff had no name) fixed with tests.
 - Checks run: vitest 1280 passed, lint, typecheck; RLS files listed in web.yml before this branch: 2307 passed with the DT2
   migration present; DT2's own file: 8 passed. `next build` not run locally.
-- Rehearsal: phase OPEN, 48 of 48 students logged in by code (8 at a time) and 48 of 48 submitted. Next is scene 5.
+- Rehearsal: phase OPEN, 48 of 48 students logged in by code (8 at a time) and 48 of 48 submitted. 35 quizzes taken. Trial run OK (phase
+  DEMAND_REVIEW). Next: choose the run, publish, scene 6.
 - DT5 fixed: after submitting, the "Việc cần làm" block still said "not submitted" (router.refresh added).
 - Full local RLS matrix with DT2 and DT3: 2320 passed.
+- DT7 fixed: the engine normalises day labels, the web looked them up by the original label, so every natural label failed.
+- DT6 NOT fixed: the student quiz list shows only the closing hour (`s/[org]/thu-thach/page.tsx`, gioVn), not the date.
+- Seen, not fixed: quiz option ids sent to the browser are the teacher's original order.
+- Local engine needs `python3 web/scripts/dong_goi_dong_co.py` first (git-ignored output).
 - DT4 NOT fixed: PRECHECK to OPEN passes although the Robotics quiz is short of questions (needs 3 easy, has 0; the 3 saved ones are
   "Vừa"). `kiem_tra_chuyen` only checks setup_answers. Check what a student sees, then gate it in SQL.
 - Medals are only for LIMITED and SELECTIVE clubs; giving one to a FREE club returns `khong_du_quyen` (correct behaviour).

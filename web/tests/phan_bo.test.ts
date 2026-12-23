@@ -30,6 +30,12 @@ const kq: KetQuaDongCo = {
 };
 
 describe("C1 ghepKetQua", () => {
+  it("DT7: động cơ trả mã buổi chuẩn thì đổi về nhãn gốc; không có bảng đổi thì từ chối như cũ", () => {
+    const doi = <T extends { buoi: string }>(x: T) => ({ ...x, buoi: x.buoi.replace("T", "thu_") });
+    const chuan: KetQuaDongCo = { ...kq, rows: kq.rows.map((r) => [r[0], r[1].replace("T", "thu_"), r[2], r[3], r[4], r[5]]), ly_do: kq.ly_do.map(doi) };
+    expect(ghepKetQua({ ...chuan, nhan_buoi: { thu_2: "T2", thu_3: "T3" } }, bd)).toEqual(ghepKetQua(kq, bd));
+    expect(ghepKetQua(chuan, bd)).toEqual({ ok: false, code: "du_lieu_sai" });
+  });
   it("mỗi học sinh x mỗi buổi đúng một dòng, em thiếu dòng = chưa xếp", () => {
     const g = ghepKetQua(kq, bd);
     expect(g.ok).toBe(true);

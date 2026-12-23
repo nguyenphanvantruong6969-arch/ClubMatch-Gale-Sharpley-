@@ -5,6 +5,7 @@
 Đường WEB: chính JSON đó (bộ dựng TypeScript tạo ra) -> `xep(JSON, seed)`.
 So từng dòng `match_results`, bộ số bốc thăm, và bảng lý do `fa_ly_do` của lần chạy. Dữ liệu MÔ PHỎNG.
 """
+import copy
 import importlib.util
 import os
 import shutil
@@ -95,3 +96,29 @@ def test_du_lieu_sai(mau, chay_web):  # noqa: F811
     r = chay_web.xep(xau, 1)
     assert not r["ok"] and r["errors"][0]["code"] == "dk_khong_xuat_duoc"
     assert chay_web.xep("x", 1)["errors"][0]["code"] == "tep_khong_hop_le"
+
+
+def _doi_nhan(mau, doi):  # noqa: F811
+    d = copy.deepcopy(mau)
+    d["buoi"] = [doi[b] for b in d["buoi"]]
+    for c in d["clb"]:
+        c["buoi"] = doi[c["buoi"]]
+    return d
+
+
+def test_dt7_bang_doi_ve_nhan_buoi_goc(mau, chay_web, tmp_path):  # noqa: F811
+    """DT7: trường đặt tên buổi có dấu cách / chữ hoa. Động cơ đổi thành mã chuẩn, web tra theo tên gốc nên cần bảng đổi."""
+    ten = ["Chiều thứ Ba", "Thứ Tư", "Buổi Sáng Thứ Bảy", "Tối thứ Sáu", "Chủ nhật tuần 1", "Giờ Trưa"]
+    doi = dict(zip(mau["buoi"], ten))
+    assert len(doi) == len(mau["buoi"])
+    kq = chay_web.xep(_doi_nhan(mau, doi), 7, thu_muc_tam=str(tmp_path))
+    assert kq["ok"], kq
+    b = kq["data"]["nhan_buoi"]
+    assert {b[r[1]] for r in kq["data"]["rows"]} == {b[x["buoi"]] for x in kq["data"]["ly_do"]} == set(doi.values())
+
+
+def test_dt7_hai_buoi_trung_ma_chuan_thi_bao_loi(mau, chay_web, tmp_path):  # noqa: F811
+    d = copy.deepcopy(mau)
+    d["buoi"] = [*d["buoi"], "Thứ Ba", "T3"]
+    kq = chay_web.xep(d, 7, thu_muc_tam=str(tmp_path))
+    assert not kq["ok"] and kq["errors"][0]["code"] == "tep_khong_hop_le"
