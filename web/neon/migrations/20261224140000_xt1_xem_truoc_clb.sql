@@ -83,7 +83,7 @@ as $$
 declare
   c public.club;
   t public.term;
-  v_mo text := btrim(coalesce(p_mo_ta, ''));
+  v_mo text := btrim(p_mo_ta);   -- null = giữ mô tả đang có
   v_a  text := btrim(coalesce(p_buoi_thuong_lam, ''));
   v_b  text := btrim(coalesce(p_can_chuan_bi, ''));
   v_c  text := btrim(coalesce(p_nguoi_phu_trach, ''));
@@ -97,7 +97,7 @@ begin
   if char_length(v_mo) > 500 or char_length(v_a) > 500 or char_length(v_b) > 300 or char_length(v_c) > 100 then
     return app.loi_xt1('du_lieu_sai');
   end if;
-  update public.club set description = v_mo where id = p_club and description is distinct from v_mo;
+  update public.club set description = v_mo where id = p_club and v_mo is not null and description is distinct from v_mo;
   insert into public.club_gioi_thieu (club_id, buoi_thuong_lam, can_chuan_bi, nguoi_phu_trach, updated_by)
   values (p_club, v_a, v_b, v_c, app.uid())
   on conflict (club_id) do update set buoi_thuong_lam = excluded.buoi_thuong_lam, can_chuan_bi = excluded.can_chuan_bi,

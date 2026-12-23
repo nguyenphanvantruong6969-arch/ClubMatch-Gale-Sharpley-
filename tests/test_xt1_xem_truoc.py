@@ -66,8 +66,8 @@ def _ten(kq):
 
 
 def _bi_tu_choi(pg, pre, body, actor):  # noqa: F811
-    rc, out, _ = _as(pg, actor, pre, body)
-    return rc != 0
+    rc, _, err = _as(pg, actor, pre, body)
+    return rc != 0 and "permission denied" in err
 
 
 # ------------------------------------------------------------------ xem trước
@@ -235,6 +235,11 @@ def test_nguoi_phu_trach_va_admin_ghi_duoc(pg, actor):  # noqa: F811
     assert (c["description"], c["buoi_thuong_lam"], c["can_chuan_bi"], c["nguoi_phu_trach"]) == ("Mo ta moi", "Choi co", "Mang vo", "Co Lan")
     out = _chay(pg, pre, "reset role; select count(*) from public.audit_log where action = 'luu_gioi_thieu_clb' and entity_id = '%s';" % P1)
     assert out[-1] == "1"
+
+
+def test_mo_ta_null_giu_nguyen(pg):  # noqa: F811
+    pre = SAN + _jwt("c1", "perform public.luu_gioi_thieu_clb('%s', null, 'x', '', '');" % P1)
+    assert next(x for x in _xem(pg, pre)["data"]["clb"] if x["name"] == "P1")["description"] == "Mo ta P1"
 
 
 @pytest.mark.parametrize("pha", ["SETUP", "OPEN", "CLOSED", "PUBLISHED", "MONITORING"])

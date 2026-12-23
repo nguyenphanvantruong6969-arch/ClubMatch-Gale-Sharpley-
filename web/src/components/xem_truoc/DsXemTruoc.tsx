@@ -14,7 +14,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
   const tl = useTranslations("hocKy");
   const [dau, setDau] = useState(() => new Set(d.clb.filter((c) => c.quan_tam).map((c) => c.id)));
   const [chi, setChi] = useState(false);
-  const [dang, setDang] = useState<string | null>(null);
+  const [dang, setDang] = useState<ReadonlySet<string>>(new Set());
   const [loi, setLoi] = useState<string | null>(null);
 
   const dat = (id: string, bat: boolean) => setDau((s) => {
@@ -24,12 +24,13 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
     return m;
   });
   const bam = async (id: string) => {
+    if (dang.has(id)) return;
     const moi = !dau.has(id);
-    setDang(id);
-    setLoi(null);
+    setDang((s) => new Set(s).add(id));
+    setLoi((l) => (l === id ? null : l));
     dat(id, moi);
     const kq = await danhDauClb(id, moi).catch(() => null);
-    setDang(null);
+    setDang((s) => new Set([...s].filter((x) => x !== id)));
     if (!kq?.ok) {
       dat(id, !moi);
       setLoi(id);
@@ -62,10 +63,11 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
                   {loi === c.id && <span className="notice notice-err" role="alert">{t("chuaLuu")}</span>}
                 </div>
                 <button
-                  type="button" className="btn btn-secondary btn-sm xt-nut" aria-pressed={dau.has(c.id)} aria-label={t("danhDauNhan", { ten: c.name })}
-                  disabled={dang === c.id} onClick={() => void bam(c.id)}
+                  type="button" className="btn btn-secondary btn-sm xt-nut" aria-pressed={dau.has(c.id)}
+                  aria-disabled={dang.has(c.id)} onClick={() => void bam(c.id)}
                 >
                   {dau.has(c.id) ? t("daDanhDau") : t("danhDau")}
+                  <span className="visually-hidden"> {c.name}</span>
                 </button>
               </li>
             ))}

@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {tabs}
       {ve}
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {d.term.name}</p>
+        <p className="eyebrow">{o.data.name}: {d.term.name}</p>
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
         {mo ? <a className="btn btn-primary" href={`${hrefCong(locale, `/s/${org}`)}#dang-ky`}>{t("denPhieu")}</a> : <p>{t("conDoi")}</p>}

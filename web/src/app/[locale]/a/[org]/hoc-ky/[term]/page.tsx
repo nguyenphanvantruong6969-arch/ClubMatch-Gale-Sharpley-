@@ -53,8 +53,8 @@ export default async function Page({ params, searchParams }: {
   const nhomGhiDuoc = GIAI_DOAN.indexOf(hocKy.phase) <= GIAI_DOAN.indexOf("DEMAND_REVIEW");
   const nhuCau = hocKy.phase === "DEMAND_REVIEW" ? await docNhuCau(p.rest, term) : null;
   // XT1: đọc lỗi (chưa chạy migration) thì không hiện mục này
-  const coXemTruoc = sanSangSoanBuoi || hocKy.phase === "OPEN";
-  const [xtBat, xtGt] = coXemTruoc
+  // Từ OPEN học sinh đọc được dù công tắc ra sao, nên chỉ hiện mục này trước đó.
+  const [xtBat, xtGt] = sanSangSoanBuoi
     ? await Promise.all([
         p.rest.select<{ bat: boolean }>("term_xem_truoc", `term_id=eq.${term}&select=bat`),
         d.clb.length

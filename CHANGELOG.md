@@ -3,7 +3,7 @@
 ## 2026-12-23 — XT1 (web): xem trước câu lạc bộ trước khi mở đăng ký
 
 - Truong chọn từ danh sách tính năng đề xuất. Học sinh đọc về câu lạc bộ đã duyệt từ giai đoạn kiểm tra trước và đánh dấu riêng câu lạc bộ quan tâm. Mặc định tắt; admin trường bật cho từng học kỳ.
-- Dấu chỉ học sinh đó thấy: không ai đọc thẳng được bảng, không nhật ký, không số đếm, không xuất. Dấu không đi vào ưu tiên, điểm, nguyện vọng hay huy chương.
+- Dấu chỉ học sinh đó thấy: không ai đọc thẳng được bảng, không nhật ký, không số đếm (báo cáo kiểm bản sao lưu cũng không in, `.github/sao_luu_kiem.py`), không xuất. Dấu không đi vào ưu tiên, điểm, nguyện vọng hay huy chương.
 - Người phụ trách viết mô tả và ba dòng giới thiệu (buổi thường làm, cần chuẩn bị, người phụ trách). Sao chép học kỳ chép phần giới thiệu, không chép dấu và công tắc.
 - Cần chạy migration `web/neon/migrations/20261224140000_xt1_xem_truoc_clb.sql`; chưa chạy thì các trang cũ chạy như trước.
 - `web/src/app/[locale]/s/[org]/cau-lac-bo/`, `web/src/components/xem_truoc/`, `web/src/lib/xem_truoc/`, trang học sinh, giáo viên, admin, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`.
