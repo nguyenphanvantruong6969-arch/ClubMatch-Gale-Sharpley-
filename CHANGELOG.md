@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23 — PX26 (web): giữ giao diện Sáng / Đêm khi đổi ngôn ngữ
+
+- Truong báo: đang ở giao diện Đêm, đổi từ tiếng Việt sang tiếng Anh thì trang tự về giao diện Sáng.
+- Nguyên nhân: trang của ngôn ngữ kia được tải sẵn khi chuột tới gần nút VI / EN. Nếu đổi giao diện sau đó thì bản tải sẵn vẫn mang giao diện cũ. Chiều ngược lại (Sáng thành Đêm) cũng bị.
+- Sửa: mỗi lần layout được dựng lại, trình duyệt đặt giao diện theo cookie `cm_theme` hiện tại trước khi vẽ trang.
+- `web/src/components/GiuCheDo.tsx`, `web/src/lib/giao_dien/che_do.ts`, `web/src/app/[locale]/layout.tsx`.
+- Tests: `web/tests/px26_giu_giao_dien.test.ts`.
+
 ## 2026-12-23 — PX25 (web): bảng dữ liệu
 
 - Truong: «Sửa bảng dữ liệu» (sau khi xem cách Grist, Odoo, React-admin, OpenProject làm bảng).

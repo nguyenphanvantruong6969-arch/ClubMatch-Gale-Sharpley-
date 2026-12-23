@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 import DangKyOffline from "@/components/DangKyOffline";
 import { connection } from "next/server";
 import BangDongYCookie from "@/components/BangDongYCookie";
+import GiuCheDo from "@/components/GiuCheDo";
 import PhanTich from "@/components/PhanTich";
 import SuKienVao from "@/components/vao/SuKienVao";
 import SiteFooter from "@/components/SiteFooter";
@@ -72,6 +73,7 @@ export default async function LocaleLayout({
         <meta name="theme-color" content={MAU_THANH[cheDo]} />
       </head>
       <body>
+        <GiuCheDo />
         <NextIntlClientProvider messages={messages}>
           <a href="#main" className="skip-link">
             {t("skip")}
