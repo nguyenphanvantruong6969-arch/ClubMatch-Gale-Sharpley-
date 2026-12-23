@@ -123,6 +123,7 @@ Two registers share the tokens:
   (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
   one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
   then the three **Small Demos** (PX12); all data labelled illustrative.
+  **Opened logo (PX17, chosen by Truong 2026-12-23):** the hero's right side holds the logo enlarged: a clay disc, the choice list in the middle, lines to ten named clubs, one chosen in ink; behind it one small Clay Wash circle and one ink square. Flat primitives only: still, no shadow, no gradient. Its text stays at Label / Body size and never scales with the picture.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
   heading, no decorative motion (shimmer, spotlight, tilt, magnetic, trail, glow, scroll reveal). The one moving

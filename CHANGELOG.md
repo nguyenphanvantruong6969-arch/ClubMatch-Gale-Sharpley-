@@ -7,6 +7,14 @@
 - `web/messages/{vi,en}.json`, `web/src/components/trang/LoiIch.tsx`, `web/src/app/globals.css` (ô lớn bớt một hàng, không để khoảng trống).
 - Tests: `web/tests/px9_trang_chu.test.ts` (ca PX14 đổi theo yêu cầu: ô này không nêu con số; nơi còn nêu con số vẫn phải ghi mô phỏng).
 
+## 2026-12-23 — PX17 (web): logo mở ra ở phần mở đầu trang chủ
+
+- Truong khoanh chỗ trống bên phải phần mở đầu («bên này trống quá»), xem mười mẫu rồi chọn: «Sử dụng thiết kế 1 gốc đi… Thêm một chút modern primitive nữa là oke».
+- `web/src/components/trang/LogoLon.tsx`, `LogoLon.css` (mới): logo phóng lớn, phiếu nguyện vọng ở giữa nối tới mười câu lạc bộ; thêm một hình tròn nhỏ và một hình vuông phẳng phía sau. Hình tĩnh, không bóng, không chuyển động, chỉ dùng màu trong bộ token nên có sẵn giao diện Đêm.
+- Chữ trong hình giữ cỡ, không co theo hình; màn hẹp nhất (320 px) chỉ ghi tên ba nguyện vọng, còn lại là chấm.
+- `web/src/app/globals.css`: từ 1152 px hình đứng cạnh tiêu đề, từ 768 px đứng cạnh lời dẫn, điện thoại thì nằm dưới các nút. `web/src/app/[locale]/page.tsx`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px9_trang_chu.test.ts` thêm PX17.
+
 ## 2026-12-22 — CT2 (web): gợi ý chỉ tiêu, bảng nhu cầu và ô tăng chỗ
 
 - Truong: «Làm gợi ý chỉ tiêu». Trước đây web không có chức năng này, và giai đoạn «Xem nhu cầu» không có chỗ nào để xem nhu cầu hay tăng chỗ.

@@ -105,3 +105,26 @@ describe("PX15: theo ảnh Truong gửi", () => {
     expect(mp.indexOf("animation: mp-hien")).toBeGreaterThan(mp.indexOf("prefers-reduced-motion: no-preference"));
   });
 });
+
+describe("PX17: logo mở ra ở phần mở đầu", () => {
+  const hinh = doc("src/components/trang/LogoLon.tsx");
+  const kieu = doc("src/components/trang/LogoLon.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  it("đứng cuối phần mở đầu, sau tiêu đề, nút và ba lối vào", () => {
+    const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf('className="loi-ich"'));
+    expect(hero.indexOf("<LogoLon />")).toBeGreaterThan(hero.indexOf('className="hero-ways"'));
+  });
+  it("mười câu lạc bộ khác nhau ở mỗi ngôn ngữ, mỗi câu lạc bộ một vị trí", () => {
+    for (const h of [vi.home, en.home]) expect(new Set(h.logoLon.clb).size).toBe(10);
+    const viTri = hinh.slice(hinh.indexOf("VI_TRI"), hinh.indexOf("];"));
+    expect(viTri.match(/\[\d+, \d+\]/g)).toHaveLength(10);
+  });
+  it("là một hình có mô tả; hình tĩnh, phẳng, chỉ dùng màu trong bộ token", () => {
+    expect(hinh).toContain('role="img" aria-label={t("moTa")}');
+    expect(kieu).not.toMatch(/animation|transition|shadow|gradient|#[0-9a-f]{3,8}\b|oklch/i);
+  });
+  it("chữ không co theo hình: cỡ chữ lấy từ token, nhỏ nhất là nhãn", () => {
+    const co = [...kieu.matchAll(/font-size: ([^;]+);/g)].map((m) => m[1]);
+    expect(co.length).toBeGreaterThan(0);
+    for (const c of co) expect(["var(--fs-label)", "var(--fs-body)"]).toContain(c);
+  });
+});
