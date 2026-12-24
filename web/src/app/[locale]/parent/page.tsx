@@ -68,7 +68,7 @@ export default async function Page({ params, searchParams }: {
               {c.hoc_ky.buoi.length === 0 ? (
                 <p className="muted">{t("khongCoBuoi")}</p>
               ) : (
-                <div className="table-wrap">
+                <div className="table-wrap bang-ph">
                   <table className="progress-table">
                     <thead>
                       <tr>

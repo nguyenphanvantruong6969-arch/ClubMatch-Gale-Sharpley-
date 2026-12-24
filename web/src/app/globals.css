@@ -791,7 +791,8 @@
   .bang-gon td.cot-so { white-space: nowrap; }
   .table-wrap .nowrap { white-space: nowrap; }
   /* Tên dài không bị bóp thành từng chữ: bảng hẹp thì cuộn ngang. */
-  .table-wrap td.cot-ten { min-inline-size: 10rem; }
+  .bang-ph td.cot-ten { min-inline-size: 7.5rem; }
+  @media (max-width: 30rem) { .table-wrap.bang-ph :is(th, td) { padding-inline: var(--s-2xs); } .table-wrap.bang-ph :is(th, td):first-child { padding-inline-start: 0; } .bang-ph thead .nowrap { white-space: normal; } }
   /* Việc phụ của một lần xếp đứng dưới cả hàng, để cột đầu không bị bóp. */
   .table-wrap tr.co-phu > * { border-block-end: 0; }
   .table-wrap tr.dong-phu > td { padding-inline-start: 0; color: var(--text-2); }
@@ -813,7 +814,9 @@
   .bang-dd th:not(:first-child), .bang-dd td { inline-size: 4.5rem; padding-inline: var(--s-2xs); text-align: center; }
   .bang-dd .o-chon { justify-content: center; }
   .bang-du.bang-dd thead th:last-child { min-inline-size: 0; }
-  .ten-phu { display: block; color: var(--text-2); font-weight: 400; }
+  .ten-phu { display: block; color: var(--text-2); font-weight: 400; font-size: var(--fs-label); }
+  .table-wrap thead th { font-size: var(--fs-label); }
+  @media (max-width: 30rem) { .bang-dd th:not(:first-child), .bang-dd td { inline-size: 3.5rem; padding-inline: 0; } }
   /* Bảng theo ngày ở khung hẹp: mở ra thấy buổi mới nhất (mép phải), cột tên đứng yên, kéo sang trái xem buổi cũ. */
   .table-wrap.cuon-cuoi { direction: rtl; }
   .cuon-cuoi > table { direction: ltr; }
