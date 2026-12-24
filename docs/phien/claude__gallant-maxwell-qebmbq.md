@@ -4,13 +4,17 @@
 DR1 (web): link reserve groups to a club and send them to the engine as FA-DAA reserved places. Protocol: `DR1_GIAO_THUC.md`.
 
 ## Plan (written by Opus; ticked by Sonnet)
-- [ ] Lot 1: migration, fingerprint, engine input, self-check package, tests -> MILESTONE 1
+- [x] Lot 1: migration, fingerprint, engine input, self-check package, tests -> MILESTONE 1
 - [ ] Lot 2: admin screen, copy vi + en, browser check -> MILESTONE 2
 - [ ] CHANGELOG, TIEN_DO, PR, CI green. No merge (protocol section 4)
 
 ## Current state (overwrite each handoff)
-- Done so far: plan only, no product code.
-- Tests: none run yet.
+- Lot 1 pushed (49eaedf). Python related tests 731 pass, web 1358 pass, lint, typecheck, build green.
+- Lot 2 in progress: admin page + actions written, copy vi/en committed with Lot 1; browser check still to do.
+- Finding for the supervisor: the engine does NOT cap held seats at capacity. If members who chose the club exceed its seats,
+  `fa_daa.kiem_truoc_fa` blocks the run (`fa_giu_cho_vuot_suc_chua`). Protocol section 0 said "capped". Kept engine behaviour
+  (no core change, no silent choice of who is dropped); web shows the club name and next step.
+- CT2 quota suggestion now passes held seats as `reserve_capacity` (existing floor of `chi_tieu_ct1`).
 
 ## Decisions and gotchas (keep short)
 - One club per group (nullable `club_id`): existing groups keep working and hold nothing until linked.
