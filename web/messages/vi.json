@@ -1537,23 +1537,26 @@
       "cauHoiTach": "Tách câu lạc bộ của học kỳ này thành hồ sơ riêng?"
     },
     "buoi": {
-      "nhatKy": "Nhật ký buổi này",
-      "keHoach": "Kế hoạch buổi này",
+      "nhatKy": "Nhật ký",
+      "keHoach": "Kế hoạch",
       "noiDung": "Nội dung",
       "diaDiem": "Địa điểm",
       "soPhut": "Thời lượng (phút)",
-      "soPhutGoiY": "Số giờ trong hồ sơ học sinh được tính từ ô này.",
+      "soPhutGoiY": "Tính vào số giờ của học sinh.",
       "luu": "Lưu nhật ký",
-      "cacBuoi": "Các buổi đã ghi ({n})",
+      "cacBuoi": "Nhật ký các buổi",
       "sapToi": "sắp tới",
       "phut": "{n} phút",
-      "diaDiemGoiY": "Học sinh của câu lạc bộ thấy phòng này trên trang của mình.",
       "daNghi": "nghỉ",
-      "cacBuoiNghi": "Các buổi đã ghi hoặc nghỉ ({n})"
+      "cacBuoiNghi": "Nhật ký và buổi nghỉ",
+      "luuKeHoach": "Lưu kế hoạch",
+      "chuaGhi": "Chưa ghi",
+      "daGhi": "Đã ghi",
+      "soBuoi": "{n} buổi",
+      "diaDiemGoiY": "Học sinh thấy phòng này."
     },
     "ban": {
-      "tieuDe": "Ban cán sự ({n})",
-      "moTa": "Trưởng và phó điểm danh hộ được trong 7 ngày và soạn nháp thông báo để thầy cô duyệt. Một trưởng và tối đa hai phó.",
+      "moTa": "Được điểm danh hộ trong 7 ngày và soạn nháp thông báo. Tối đa một trưởng, hai phó.",
       "khongTen": "(chưa có tên)",
       "vaiTro": {
         "truong": "Trưởng câu lạc bộ",
@@ -1578,7 +1581,9 @@
       "noiDungNhan": "Nội dung",
       "guiNhap": "Gửi thầy cô duyệt",
       "choDuyet": "Đang chờ thầy cô duyệt",
-      "rut": "Rút lại"
+      "rut": "Rút lại",
+      "soNguoi": "{n} người",
+      "chuaCo": "Chưa có"
     },
     "thamGia": {
       "tieuDe": "Xác nhận hồ sơ tham gia",
@@ -1605,7 +1610,9 @@
       "in": "In hồ sơ",
       "suKien": "Sự kiện đã tham gia",
       "tamTinh": "Chờ thầy cô xác nhận",
-      "tamTinhMoTa": "Số tạm tính theo điểm danh. Phần này không in."
+      "tamTinhMoTa": "Số tạm tính theo điểm danh. Phần này không in.",
+      "du": "Đã đủ",
+      "cho": "{n} chờ xác nhận"
     },
     "suKien": {
       "tieuDe": "Sự kiện",
@@ -2710,14 +2717,13 @@
     "ghiTieuDe": "Ghi điểm danh",
     "ngay": "Ngày",
     "chonNgay": "Chọn ngày",
-    "daCoBuoi": "Buổi {ngay} đã điểm danh. Lưu lại sẽ thay bản cũ.",
-    "moiBuoi": "Buổi mới, ngày {ngay}. Mọi học sinh đang được đặt là có mặt; chỉ cần đánh dấu ai vắng.",
+    "daCoBuoi": "Đã điểm danh.",
     "luu": "Lưu điểm danh",
     "khongTen": "(chưa có tên)",
-    "lichSu": "Các buổi gần đây",
-    "chuThich": "✓ có mặt, V vắng không phép, P vắng có phép. Học sinh vắng không phép {nguong} trong {so} buổi gần nhất có thể bị trả chỗ.",
+    "lichSu": "Điểm danh gần đây",
+    "chuThich": "V vắng không phép, P vắng có phép.",
     "traChoTieuDe": "Học sinh có thể bị trả chỗ",
-    "traChoMoTa": "Các học sinh này vắng không phép ít nhất {nguong} trong {so} buổi gần nhất. Khi trả chỗ, học sinh rời câu lạc bộ và nhận thông báo; chỗ được mời cho người kế tiếp trong danh sách chờ.",
+    "traChoMoTa": "Học sinh được trả chỗ sẽ rời câu lạc bộ và nhận thông báo. Chỗ đó được mời cho người kế tiếp trong danh sách chờ.",
     "traChoXacNhan": "Trả chỗ của {ten} (vắng {vang} trong {so} buổi gần nhất)",
     "traCho": "Trả chỗ",
     "moDiemDanh": "Điểm danh",
@@ -2732,7 +2738,6 @@
       "soBuoi": "Số buổi đã điểm danh",
       "canXem": "Học sinh vắng nhiều",
       "ten": "Học sinh",
-      "lop": "Lớp",
       "vangGanDay": "Vắng trong {so} buổi gần nhất",
       "hoSo": "Hồ sơ"
     },
@@ -2746,12 +2751,22 @@
       "moTa": "Báo cả câu lạc bộ khi đổi phòng, nghỉ buổi hoặc cần chuẩn bị gì.",
       "nut": "Mở trang thông báo"
     },
-    "ngayToi": "Ngày {ngay} chưa tới nên chỉ soạn kế hoạch.",
+    "ngayToi": "Điểm danh mở vào ngày này.",
     "banGhi": "Buổi này do ban cán sự ghi. Lưu lại để xác nhận hoặc xoá nếu ghi nhầm.",
     "xoaBuoi": "Xoá buổi này",
-    "buoiKe": "Buổi tới theo lịch: {ngay}",
-    "buoiKeNghi": "Buổi tới theo lịch: {ngay} (đã báo nghỉ)",
-    "khongCoBuoi": "Câu lạc bộ không có buổi vào {ngay} nên không có gì để báo nghỉ hay đổi phòng."
+    "buoiKe": "Buổi tới: {ngay}",
+    "buoiKeNghi": "Buổi tới: {ngay} (đã báo nghỉ)",
+    "khongCoBuoi": "Không có buổi theo lịch.",
+    "doiNgay": "Đổi ngày",
+    "caKy": "Cả học kỳ",
+    "soBuoi": "{n} buổi",
+    "toiNghi": "Báo nghỉ, đổi phòng",
+    "toiDoiPhong": "Đổi phòng",
+    "cotTrangThai": {
+      "co_mat": "Có mặt",
+      "vang": "Không phép",
+      "vang_phep": "Có phép"
+    }
   },
   "lich": {
     "ics": {
@@ -3648,15 +3663,14 @@
     "xemGoiY": "Chưa đến lúc đăng ký. Bạn có thể đọc trước về các câu lạc bộ."
   },
   "buoiNghi": {
-    "soNhan": "Tin gửi tới {n} học sinh của câu lạc bộ.",
     "lyDo": "Lý do (không bắt buộc)",
-    "lyDoGoiY": "Học sinh đọc được lý do này. Đừng nêu tên học sinh.",
+    "lyDoGoiY": "Đừng nêu tên học sinh.",
     "phong": "Phòng mới",
-    "xemTruoc": "Tin học sinh sẽ nhận",
+    "xemTruoc": "Tin sẽ gửi tới {n} học sinh",
     "nutNghi": "Gửi tin báo nghỉ",
     "nutPhong": "Đổi phòng và báo",
     "nutMo": "Sinh hoạt lại",
-    "daNghi": "Buổi {ngay} đã báo nghỉ.",
+    "daNghi": "Đã báo nghỉ.",
     "lyDoHien": "Lý do: {ly_do}",
     "quaRoi": "Buổi này đã qua nên không gửi tin cho học sinh.",
     "daDiemDanh": "Buổi hôm nay đã điểm danh nên chỉ đổi phòng được.",
@@ -3670,7 +3684,7 @@
       "phongNoiDung": "Buổi {thu} ngày {ngay} của {ten} đổi sang địa điểm mới: {phong}.",
       "tienTo": "Câu lạc bộ"
     },
-    "khoiNghi": "Báo nghỉ buổi này",
+    "khoiNghi": "Báo nghỉ",
     "khoiPhong": "Đổi phòng",
     "dangGhi": "Đang ghi: {phong}"
   }

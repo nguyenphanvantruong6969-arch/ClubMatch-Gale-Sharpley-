@@ -23,7 +23,6 @@ export default function XemTruocTin({ mau, loai, clb, ngay, o, nhanXem }: {
       )}
       {hien && <div className="bn-tin">
         <p className="muted">{nhanXem}</p>
-        <p lang="vi"><strong>{tin.tieuDe}</strong></p>
         <p lang="vi" className="giu-dong">{tin.noiDung}</p>
       </div>}
     </>

@@ -1537,23 +1537,26 @@
       "cauHoiTach": "Give this term's club a record of its own?"
     },
     "buoi": {
-      "nhatKy": "Log for this session",
-      "keHoach": "Plan for this session",
+      "nhatKy": "Log",
+      "keHoach": "Plan",
       "noiDung": "Content",
       "diaDiem": "Place",
       "soPhut": "Length (minutes)",
-      "soPhutGoiY": "Hours on student records come from this field.",
+      "soPhutGoiY": "Counts towards student hours.",
       "luu": "Save log",
-      "cacBuoi": "Logged sessions ({n})",
+      "cacBuoi": "Session logs",
       "sapToi": "upcoming",
       "phut": "{n} minutes",
-      "diaDiemGoiY": "Students of this club see the room on their page.",
       "daNghi": "cancelled",
-      "cacBuoiNghi": "Logged or cancelled sessions ({n})"
+      "cacBuoiNghi": "Logs and cancelled sessions",
+      "luuKeHoach": "Save plan",
+      "chuaGhi": "Not written",
+      "daGhi": "Written",
+      "soBuoi": "{n, plural, one {# session} other {# sessions}}",
+      "diaDiemGoiY": "Students see this room."
     },
     "ban": {
-      "tieuDe": "Club officers ({n})",
-      "moTa": "The leader and deputies can take attendance for the last 7 days and draft announcements for you to approve. One leader and up to two deputies.",
+      "moTa": "Can take attendance for 7 days and draft notices. At most one president and two deputies.",
       "khongTen": "(no name yet)",
       "vaiTro": {
         "truong": "Club leader",
@@ -1578,7 +1581,9 @@
       "noiDungNhan": "Message",
       "guiNhap": "Send for approval",
       "choDuyet": "Waiting for your teacher",
-      "rut": "Withdraw"
+      "rut": "Withdraw",
+      "soNguoi": "{n, plural, one {# person} other {# people}}",
+      "chuaCo": "None yet"
     },
     "thamGia": {
       "tieuDe": "Confirm participation records",
@@ -1605,7 +1610,9 @@
       "in": "Print record",
       "suKien": "Events attended",
       "tamTinh": "Waiting for a teacher",
-      "tamTinhMoTa": "Provisional numbers from attendance. This part is not printed."
+      "tamTinhMoTa": "Provisional numbers from attendance. This part is not printed.",
+      "du": "All confirmed",
+      "cho": "{n} to confirm"
     },
     "suKien": {
       "tieuDe": "Events",
@@ -2710,14 +2717,13 @@
     "ghiTieuDe": "Take attendance",
     "ngay": "Date",
     "chonNgay": "Pick date",
-    "daCoBuoi": "Attendance for {ngay} is already saved. Saving again replaces it.",
-    "moiBuoi": "New session on {ngay}. Everyone is set as present; just mark who is absent.",
+    "daCoBuoi": "Attendance saved.",
     "luu": "Save attendance",
     "khongTen": "(no name yet)",
-    "lichSu": "Recent sessions",
-    "chuThich": "✓ present, V absent without leave, P excused. A student absent without leave in {nguong} of the last {so} sessions can have the seat released.",
+    "lichSu": "Recent attendance",
+    "chuThich": "V absent without leave, P excused.",
     "traChoTieuDe": "Seats that can be released",
-    "traChoMoTa": "These students were absent without leave in at least {nguong} of the last {so} sessions. If you release the seat, the student leaves the club and is told; the seat is offered to the next person on the waiting list.",
+    "traChoMoTa": "A student whose seat is released leaves the club and is told. The seat is offered to the next person on the waiting list.",
     "traChoXacNhan": "Release the seat of {ten} (absent {vang} of the last {so} sessions)",
     "traCho": "Release seat",
     "moDiemDanh": "Attendance",
@@ -2732,7 +2738,6 @@
       "soBuoi": "Sessions",
       "canXem": "Often absent",
       "ten": "Student",
-      "lop": "Class",
       "vangGanDay": "Absent in last {so} sessions",
       "hoSo": "Record"
     },
@@ -2746,12 +2751,22 @@
       "moTa": "Tell the whole club about a room change, a cancelled session or what to bring.",
       "nut": "Open club notices"
     },
-    "ngayToi": "{ngay} is still ahead, so only the plan can be written.",
+    "ngayToi": "Attendance opens on this date.",
     "banGhi": "A club officer recorded this session. Save to confirm it, or delete it if it was a mistake.",
     "xoaBuoi": "Delete this session",
-    "buoiKe": "Next scheduled session: {ngay}",
-    "buoiKeNghi": "Next scheduled session: {ngay} (cancelled)",
-    "khongCoBuoi": "The club has no session on {ngay} so there is nothing to cancel or move."
+    "buoiKe": "Next session: {ngay}",
+    "buoiKeNghi": "Next session: {ngay} (cancelled)",
+    "khongCoBuoi": "No scheduled session.",
+    "doiNgay": "Change date",
+    "caKy": "Whole term",
+    "soBuoi": "{n, plural, one {# session} other {# sessions}}",
+    "toiNghi": "Cancel or change room",
+    "toiDoiPhong": "Change room",
+    "cotTrangThai": {
+      "co_mat": "Present",
+      "vang": "No leave",
+      "vang_phep": "Excused"
+    }
   },
   "lich": {
     "ics": {
@@ -3648,15 +3663,14 @@
     "xemGoiY": "Registration is not open yet. You can read about the clubs now."
   },
   "buoiNghi": {
-    "soNhan": "The message goes to {n} students in this club.",
     "lyDo": "Reason (optional)",
-    "lyDoGoiY": "Students read this reason. Do not name any student.",
+    "lyDoGoiY": "Do not name any student.",
     "phong": "New room",
-    "xemTruoc": "Message students will get (in Vietnamese)",
+    "xemTruoc": "Message to {n, plural, one {# student} other {# students}} (in Vietnamese)",
     "nutNghi": "Send the cancellation",
     "nutPhong": "Change room and tell",
     "nutMo": "Resume this session",
-    "daNghi": "The session on {ngay} is cancelled.",
+    "daNghi": "Cancelled.",
     "lyDoHien": "Reason: {ly_do}",
     "quaRoi": "This date has passed so students get no message.",
     "daDiemDanh": "Attendance is recorded today so only the room can change.",
@@ -3670,7 +3684,7 @@
       "phongNoiDung": "The {ten} session on {thu} {ngay} moves to a new room: {phong}.",
       "tienTo": "Club"
     },
-    "khoiNghi": "Cancel this session",
+    "khoiNghi": "Cancel session",
     "khoiPhong": "Change room",
     "dangGhi": "Current room: {phong}"
   }

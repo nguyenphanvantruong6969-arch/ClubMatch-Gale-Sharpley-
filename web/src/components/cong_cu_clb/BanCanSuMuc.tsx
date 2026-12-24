@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { datBanCanSuAction } from "@/app/[locale]/cong-cu-clb/actions";
+import HangGap from "./HangGap";
 import type { BanCanSu } from "@/lib/phan_bo/cong_cu_clb";
 import type { HsDiemDanh } from "@/lib/phan_bo/diem_danh";
 
@@ -9,8 +10,7 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.ban" });
   return (
-    <details className="gy-mo">
-      <summary>{t("tieuDe", { n: d.ban.length })}</summary>
+    <HangGap nhom="ca-ky" ten={t("trangTieuDe")} tinhTrang={d.ban.length > 0 ? t("soNguoi", { n: d.ban.length }) : t("chuaCo")}>
       <p className="muted">{t("moTa")}</p>
       {d.ban.length > 0 && (
         <ul className="notice-list">
@@ -52,6 +52,6 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
           <button className="btn btn-secondary" type="submit">{t("boNhiem")}</button>
         </form>
       )}
-    </details>
+    </HangGap>
   );
 }

@@ -710,6 +710,24 @@
   .gy-mo > summary { display: inline-flex; align-items: center; min-block-size: var(--tap); cursor: pointer; color: var(--action); font-size: var(--fs-label); font-weight: 600; }
   .gy-mo > summary::after { content: ""; inline-size: 0.45rem; block-size: 0.45rem; margin-inline-start: var(--s-xs); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
   .gy-mo[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  /* BN2: việc ít dùng là hàng kẻ mảnh: tên bên trái, tình trạng và mũi tên ở mép phải, thẳng cột ở mọi hàng. */
+  .hang-gap-ds { max-inline-size: 40rem; border-block-start: 1px solid var(--border); scroll-margin-block-start: var(--s-lg); }
+  .hang-gap:not(:last-child) { border-block-end: 1px solid var(--border); }
+  form + .hang-gap-ds { margin-block-start: var(--s-md); }
+  .hang-gap > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) 0.75rem; column-gap: var(--s-sm); align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); cursor: pointer; font-weight: 600; list-style: none; }
+  .hang-gap > summary::-webkit-details-marker { display: none; }
+  .hang-gap > summary::after { content: ""; grid-column: 3; justify-self: center; inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .hang-gap[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .hang-gap-tt { color: var(--text-2); font-size: var(--fs-label); font-weight: 400; text-align: end; overflow-wrap: anywhere; }
+  .hang-gap-than { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); padding-block: var(--s-xs) var(--s-lg); }
+  .dau-gon { padding-block-end: 0; }
+  .dau-gon h1 { font-size: var(--fs-title); line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
+  .portal .dau-buoi > h2 { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 700; }
+  .bang-dd th:not(:first-child), .bang-dd td { inline-size: 4.5rem; padding-inline: var(--s-2xs); text-align: center; }
+  .table-wrap.bang-dd { max-inline-size: 40rem; }
+  .bang-dd .o-chon { justify-content: center; }
+  .bang-du.bang-dd thead th:last-child { min-inline-size: 0; }
+  .ten-phu { display: block; color: var(--text-2); font-weight: 400; }
   .gy-cach { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--s-2xs); max-inline-size: var(--measure); }
   .gy-ket { padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); font-weight: 600; }
   .gy-thu-kq { gap: var(--s-sm); }

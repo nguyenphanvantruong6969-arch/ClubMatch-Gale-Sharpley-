@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-24 — BN2 (web): trang điểm danh một câu lạc bộ gọn lại
+
+- Truong: «data hiện quá nhiều và cảm giác nó bị cluster lại», «Không có overexplain mấy cái quá hiển nhiên».
+- Tiêu đề phần chính là ngày của buổi; ô chọn ngày nằm trong «Đổi ngày». Tên câu lạc bộ cỡ nhỏ hơn, bỏ tên trường.
+- Kế hoạch, đổi phòng, báo nghỉ là các hàng gấp, mỗi lúc mở một hàng, không hàng nào mở sẵn; hàng kế hoạch cho thấy phòng và thời lượng. Điểm danh gần đây, nhật ký, ban cán sự, xác nhận hồ sơ gom vào «Cả học kỳ».
+- Bảng điểm danh còn bốn cột (lớp và mã nằm dưới tên). Học sinh vắng nhiều vẫn hiện riêng, không bị gấp.
+- Bỏ các câu hiển nhiên; tin báo nghỉ xem trước chỉ hiện nội dung vì tiêu đề lặp lại cùng ý. Tin gửi đi không đổi.
+- `web/src/components/{cong_cu_clb,diem_danh}/`, `web/src/app/globals.css`, `web/src/app/[locale]/{t,a}/[org]/…/diem-danh/[club]/page.tsx`, `web/messages/{vi,en}.json`, `web/scripts/bn1/trang.render.ts`.
+- Tests: `web/tests/bn2_diem_danh_gon.test.ts`.
+
 ## 2026-12-24 — BN1 (web): báo nghỉ một buổi hoặc đổi phòng
 
 - Truong: «Làm báo nghỉ buổi». Trước đây giáo viên phải tự viết thông báo; trang học sinh, tệp lịch và trang điểm danh vẫn coi là có buổi.
