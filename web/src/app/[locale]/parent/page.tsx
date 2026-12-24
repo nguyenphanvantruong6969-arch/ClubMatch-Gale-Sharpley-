@@ -68,7 +68,7 @@ export default async function Page({ params, searchParams }: {
               {c.hoc_ky.buoi.length === 0 ? (
                 <p className="muted">{t("khongCoBuoi")}</p>
               ) : (
-                <div className="table-wrap bang-gon">
+                <div className="table-wrap">
                   <table className="progress-table">
                     <thead>
                       <tr>
@@ -84,7 +84,7 @@ export default async function Page({ params, searchParams }: {
                         return (
                           <tr key={i}>
                             <th scope="row" className="nowrap">{b.label}</th>
-                            <td>
+                            <td className="cot-ten">
                               {b.club_name ?? t("chuaCoCho")}
                               {tt.loai === "nv" && <span className="muted">, {t("nguyenVong", { nv: tt.nv })}</span>}
                               {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}

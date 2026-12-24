@@ -789,11 +789,14 @@
   }
   /* GG1-a: số và thanh đi cùng một dòng; bảng hẹp thì cuộn ngang chứ không bẻ tên thành từng chữ. */
   .bang-gon td.cot-so { white-space: nowrap; }
-  .bang-gon .nowrap { white-space: nowrap; }
+  .table-wrap .nowrap { white-space: nowrap; }
+  /* Tên dài không bị bóp thành từng chữ: bảng hẹp thì cuộn ngang. */
+  .table-wrap td.cot-ten { min-inline-size: 10rem; }
   /* Việc phụ của một lần xếp đứng dưới cả hàng, để cột đầu không bị bóp. */
   .table-wrap tr.co-phu > * { border-block-end: 0; }
   .table-wrap tr.dong-phu > td { padding-inline-start: 0; color: var(--text-2); }
   .dong-phu > td > * { display: inline-block; margin-inline-end: var(--s-md); }
+  @media (max-width: 40rem) { .dong-phu > td > * { display: block; max-inline-size: 18rem; } }
   .bang-gon .cot-so .seat-bar { inline-size: 3rem; }
   /* Bảng theo lớp ở điện thoại: bỏ thanh, giữ con số, để vừa bề ngang. */
   @media (max-width: 26rem) { .bang-gon:not(.bang-ten) .seat-bar { display: none; } }
