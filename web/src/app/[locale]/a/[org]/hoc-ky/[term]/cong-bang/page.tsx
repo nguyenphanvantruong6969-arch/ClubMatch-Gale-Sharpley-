@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
@@ -40,9 +41,9 @@ export default async function Page({ params, searchParams }: {
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/cong-bang`);
   const pt = (n: number, tong: number) => t("congBang.phanTram", { n, pt: tiLe(n, tong) });
 
-  const chonLan = runs.length > 0 && (
-    <nav aria-label={t("congBang.chonLan")} className="section">
-      <h2>{t("congBang.chonLan")}</h2>
+  const dangXemLan = kq.ok ? runs.find((r) => r.id === kq.data?.run.id) : undefined;
+  const dsLan = (
+    <nav aria-label={t("congBang.chonLan")}>
       <ul className="notice-list">
         {runs.map((r) => {
           const dangXem = kq.ok && kq.data?.run.id === r.id;
@@ -59,6 +60,13 @@ export default async function Page({ params, searchParams }: {
       </ul>
     </nav>
   );
+  const chonLan = runs.length > 0 && (
+    <div className="hang-gap-ds">
+      <HangGap nhom="cb" ten={t("congBang.chonLan")} tinhTrang={dangXemLan ? `${fmt.format(new Date(dangXemLan.created_at))}, ${dangXemLan.chosen_at ? t("congBang.daChon") : t("congBang.lanThu")}` : undefined}>
+        {dsLan}
+      </HangGap>
+    </div>
+  );
 
   if (!kq.ok || !kq.data) {
     const loi = kq.errors[0];
@@ -66,11 +74,16 @@ export default async function Page({ params, searchParams }: {
       <div className="wrap page portal">
         <a className="crumb" href={veXep}>← {t("congBang.veXep")}</a>
         <div className="page-head">
-          <p className="eyebrow">{o.data.name} · {h.data.name}</p>
+          <p className="eyebrow">{o.data.name}, {h.data.name}</p>
           <h1>{t("congBang.tieuDe")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={loi?.code === "chua_chon_lan_xep" ? t("congBang.chuaChon") : moTaLoi(tt, loi, coMa)} />
-        {chonLan}
+        {runs.length > 0 && (
+          <section className="section" aria-labelledby="cb-chon">
+            <h2 id="cb-chon">{t("congBang.chonLan")}</h2>
+            {dsLan}
+          </section>
+        )}
       </div>
     );
   }
@@ -98,14 +111,14 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb" href={veXep}>← {t("congBang.veXep")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
+        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("congBang.tieuDe")}</h1>
-        <p className="lede">{t("congBang.lede")}</p>
       </div>
       {d.run.chosen
         ? <ThongBao loai="info" tieuDe={t("congBang.soThat", { luc: fmt.format(new Date(d.run.created_at)) })} />
         : <ThongBao loai="info" tieuDe={t("congBang.moPhong", { luc: fmt.format(new Date(d.run.created_at)) })} />}
 
+      <div className="gy-hai-cot">
       <section className="section" aria-labelledby="cb-tong">
         <h2 id="cb-tong">{t("congBang.tongQuan")}</h2>
         <p className="muted">{t("congBang.donVi", { n: tong.n, em: tong.so_em })}</p>
@@ -138,6 +151,7 @@ export default async function Page({ params, searchParams }: {
           </div>
         </section>
       )}
+      </div>
 
       {d.theo_buoi.length > 0 && (
         <section className="section" aria-labelledby="cb-buoi">

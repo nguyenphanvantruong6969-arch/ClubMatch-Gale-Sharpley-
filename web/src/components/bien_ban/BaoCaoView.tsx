@@ -12,8 +12,8 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
   return (
     <>
       <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /></div>
-      <p className="muted no-print">{t("goiYIn")}</p>
       <p><span className={chinhThuc ? "chip chip-ok" : "chip"}>{chinhThuc ? t("soThat") : t("moPhong")}</span> <span className="muted">{tenHocKy}</span></p>
+      <div className="gy-hai-cot">
       <section className="section" aria-labelledby="bc-xep">
         <h2 id="bc-xep">{t("xepHang")}</h2>
         <p className="muted">{t("luot", { n: b.luot, em: b.soEm })}</p>
@@ -35,6 +35,7 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
           {hang(t("khieuNaiChap"), b.khieuNai.chapNhan)}{hang(t("khieuNaiTu"), b.khieuNai.tuChoi)}
         </tbody></table>
       </section>
+      </div>
       {b.phanHoi && (
         <section className="section" aria-labelledby="bc-ph">
           <h2 id="bc-ph">{t("phanHoi")}</h2>

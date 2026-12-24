@@ -57,127 +57,147 @@ export default async function Page({ params, searchParams }: {
     </>
   );
   const danhSachCho = cho.ok ? cho.data ?? [] : [];
+  const coCho = danhSachCho.length > 0;
+  const dsMa = ma.data ?? [];
+  const maDung = dsMa.filter((m) => !maHetHieuLuc(m)).length;
+  const dsGv = gvcn.ok ? gvcn.data ?? [] : [];
+  const thieuLop = dsGv.filter((g) => g.lop.length === 0).length;
+  // Vừa làm việc ở hàng nào thì hàng đó mở sẵn để thấy kết quả.
+  const vua = flash && "ok" in flash ? flash.ok : "";
+  const hang = (ten: string, tinhTrang: string, mo: boolean, con: React.ReactNode) => (
+    <details className="hang-gap" name="thanh-vien" open={mo || undefined}>
+      <summary><span>{ten}</span><span className="hang-gap-tt">{tinhTrang}</span></summary>
+      <div className="hang-gap-than">{con}</div>
+    </details>
+  );
   return (
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
       <div className="page-head">
         <p className="eyebrow">{truong.name}</p>
         <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
       </div>
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
 
-      <section className="section" aria-labelledby="cho">
-        <h2 id="cho">{t("choTitle", { n: danhSachCho.length })}</h2>
-        {!cho.ok ? (
-          <ThongBao loai="err" tieuDe={moTaLoi(tt, cho.errors[0], coMa)} />
-        ) : danhSachCho.length === 0 ? (
-          <p className="muted">{t("choRong")}</p>
-        ) : (
-          <ul className="list-rows">
-            {danhSachCho.map((c) => (
-              <li key={c.id} className="list-row">
-                <span><strong>{c.name || c.email}</strong> <span className="muted">{c.email} · {vai(c.role)} · {ngay(c.created_at)}</span></span>
-                <span className="row-actions">
-                  <form action={duyetAction}>{an({ id: c.id })}<button type="submit" className="btn btn-primary">{t("duyet")}</button></form>
-                  <form action={tuChoiAction}>{an({ id: c.id })}<button type="submit" className="btn btn-secondary">{t("tuChoi")}</button></form>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <div className="hai-cot">
+        <div className="cot-chinh">
+          {!cho.ok ? (
+            <ThongBao loai="err" tieuDe={moTaLoi(tt, cho.errors[0], coMa)} />
+          ) : !coCho ? (
+            <p className="muted">{t("choRong")}</p>
+          ) : (
+            <section className="section" aria-labelledby="cho">
+              <h2 id="cho">{t("choTitle", { n: danhSachCho.length })}</h2>
+              <ul className="list-rows">
+                {danhSachCho.map((c, i) => (
+                  <li key={c.id} className="list-row">
+                    <span><strong>{c.name || c.email}</strong><br /><span className="muted">{c.name ? `${c.email}, ` : ""}{vai(c.role)}, {ngay(c.created_at)}</span></span>
+                    <span className="row-actions">
+                      <form action={duyetAction}>{an({ id: c.id })}<button type="submit" className={`btn btn-small ${i === 0 ? "btn-primary" : "btn-secondary"}`}>{t("duyet")}</button></form>
+                      <form action={tuChoiAction}>{an({ id: c.id })}<button type="submit" className="btn btn-secondary btn-small">{t("tuChoi")}</button></form>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-      <section className="section" aria-labelledby="ds">
-        <h2 id="ds">{t("dsTitle")}</h2>
-        <p>{ds.ok && ds.data ? t("dsDem", { tong: ds.data.tong, vao: ds.data.daVao }) : t("dsChuaCo")}</p>
-        <p className="muted">{t("dsMoTa")}</p>
-        <a className="btn btn-primary" href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</a>
-      </section>
+          <section className="section" aria-labelledby="ds">
+            <h2 id="ds">{t("dsTitle")}</h2>
+            <p>{ds.ok && ds.data ? t("dsDem", { tong: ds.data.tong, vao: ds.data.daVao }) : t("dsChuaCo")}</p>
+            <p className="muted">{t("dsMoTa")}</p>
+            <p><a className={`btn ${coCho ? "btn-secondary" : "btn-primary"}`} href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</a></p>
+          </section>
+        </div>
 
-      {tinhTrangMa.ok && tinhTrangMa.data && (
-        <MaDangNhap t={(k, v) => tm(k as never, v as never)} an={an} tinhTrang={tinhTrangMa.data} daCauHinh={docPepper() !== null} />
-      )}
+        <div className="cot-phu">
+          {tinhTrangMa.ok && tinhTrangMa.data && docPepper() === null && <ThongBao loai="info" tieuDe={tm("chuaCauHinh")} />}
+          <div className="hang-gap-ds">
+            {tinhTrangMa.ok && tinhTrangMa.data && hang(tm("title"), tm("tinhTrang", { co: tinhTrangMa.data.coMa, tong: tinhTrangMa.data.tong }), false,
+              <MaDangNhap t={(k, v) => tm(k as never, v as never)} an={an} tinhTrang={tinhTrangMa.data} daCauHinh={docPepper() !== null} />)}
 
-      <section className="section" aria-labelledby="ma">
-        <h2 id="ma">{t("maTitle")}</h2>
-        <p className="muted">{t("maMoTa")}</p>
-        <form action={taoMaAction} className="form-row">
-          {an()}
-          <div className="field">
-            <label htmlFor="vai">{t("maVai")}</label>
-            <select id="vai" name="vai" defaultValue="student">
-              {VAI_MOI.map((r) => (<option key={r} value={r}>{vai(r)}</option>))}
-            </select>
-          </div>
-          <div className="field"><label htmlFor="luot">{t("maLuot")}</label><input id="luot" name="luot" type="number" min={1} max={100000} defaultValue={500} required /></div>
-          <div className="field"><label htmlFor="ngay">{t("maNgay")}</label><input id="ngay" name="ngay" type="number" min={0} max={365} defaultValue={30} /><span className="hint">{t("maNgayHint")}</span></div>
-          <button type="submit" className="btn btn-primary">{t("maTao")}</button>
-        </form>
-        {(ma.data ?? []).length === 0 ? (
-          <p className="muted">{t("maRong")}</p>
-        ) : (
-          <ul className="invite-list">
-            {(ma.data ?? []).map((m, i) => {
-              const het = maHetHieuLuc(m);
-              return (
-                <li key={m.id} className="invite-card">
-                  <span className="invite-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr[i] }} />
-                  <span className="invite-body">
-                    <span className="invite-code">{m.code}</span>
-                    <span>{vai(m.role)} · {t("maDaDung", { dung: m.used, toiDa: m.max_uses })}{m.expires_at ? ` · ${t("maHetHan", { ngay: ngay(m.expires_at) })}` : ""}{het ? ` · ${t("maHetHieuLuc")}` : ""}</span>
-                    <span className="muted small invite-link">{linkThamGia(m.code)}</span>
-                    <form action={xoaMaAction}>{an({ id: m.id })}<button type="submit" className="btn btn-secondary">{t("maXoa")}</button></form>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-
-      <section className="section" aria-labelledby="gvcn">
-        <h2 id="gvcn">{t("cnTitle")}</h2>
-        <p className="muted">{t("cnMoTa")}</p>
-        {!gvcn.ok ? (
-          <ThongBao loai="err" tieuDe={moTaLoi(tt, gvcn.errors[0], coMa)} />
-        ) : (gvcn.data ?? []).length === 0 ? (
-          <p className="muted">{t("cnRong")}</p>
-        ) : (
-          <ul className="list-rows">
-            {(gvcn.data ?? []).map((g) => (
-              <li key={g.user_id} className="list-row">
-                <span><strong>{g.ten || g.email}</strong> <span className="muted">{g.email}</span></span>
-                <form action={luuLopChuNhiemAction} className="form-row">
-                  {an({ userId: g.user_id })}
+            {hang(t("maTitle"), maDung > 0 ? t("maDangDung", { n: maDung }) : t("maChuaCo"), vua === "tvDaTaoMa" || vua === "tvDaXoaMa", (
+              <>
+                <p className="muted">{t("maMoTa")}</p>
+                <form action={taoMaAction} className="form-row">
+                  {an()}
                   <div className="field">
-                    <label htmlFor={`lop-${g.user_id}`}>{t("cnLop")}</label>
-                    <input id={`lop-${g.user_id}`} name="lop" type="text" maxLength={1400} defaultValue={g.lop.join(", ")} placeholder="10A1, 10A2" />
+                    <label htmlFor="vai">{t("maVai")}</label>
+                    <select id="vai" name="vai" defaultValue="student">
+                      {VAI_MOI.map((r) => (<option key={r} value={r}>{vai(r)}</option>))}
+                    </select>
                   </div>
-                  <button type="submit" className="btn btn-secondary">{th("chung.luu")}</button>
+                  <div className="field"><label htmlFor="luot">{t("maLuot")}</label><input id="luot" name="luot" type="number" min={1} max={100000} defaultValue={500} required /></div>
+                  <div className="field"><label htmlFor="ngay">{t("maNgay")}</label><input id="ngay" name="ngay" type="number" min={0} max={365} defaultValue={30} /><span className="hint">{t("maNgayHint")}</span></div>
+                  <button type="submit" className="btn btn-secondary">{t("maTao")}</button>
                 </form>
-              </li>
+                {dsMa.length > 0 && (
+                  <ul className="invite-list">
+                    {dsMa.map((m, i) => (
+                      <li key={m.id} className="invite-card">
+                        <span className="invite-body">
+                          <span className="invite-code">{m.code}</span>
+                          <span>{vai(m.role)}, {t("maDaDung", { dung: m.used, toiDa: m.max_uses })}{m.expires_at ? `, ${t("maHetHan", { ngay: ngay(m.expires_at) })}` : ""}{maHetHieuLuc(m) ? <strong>, {t("maHetHieuLuc")}</strong> : ""}</span>
+                          <details className="gy-mo">
+                            <summary>{t("maQr")}</summary>
+                            <span className="invite-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr[i] }} />
+                            <p className="muted small invite-link">{linkThamGia(m.code)}</p>
+                            <form action={xoaMaAction}>{an({ id: m.id })}<button type="submit" className="btn btn-secondary btn-small">{t("maXoa")}</button></form>
+                          </details>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
             ))}
-          </ul>
-        )}
-      </section>
 
-      <section className="section" aria-labelledby="tm">
-        <h2 id="tm">{t("tmTitle")}</h2>
-        <p className="muted">{t("tmMoTa")}</p>
-        {laPa ? (
-          <form action={luuTenMienAction} className="form-row">
-            {an()}
-            <div className="field"><label htmlFor="ten_mien">{t("tmNhan")}</label><input id="ten_mien" name="ten_mien" type="text" maxLength={253} defaultValue={truong.email_domain ?? ""} placeholder="thpt-vidu.edu.vn" /></div>
-            <button type="submit" className="btn btn-primary">{th("chung.luu")}</button>
-          </form>
-        ) : (
-          <>
-            <p><strong>{t("tmNhan")}:</strong> {truong.email_domain ?? t("tmChuaDat")}</p>
-            <p className="muted">{t("tmChiPa")}</p>
-          </>
-        )}
-      </section>
+            {!gvcn.ok ? (
+              <ThongBao loai="err" tieuDe={moTaLoi(tt, gvcn.errors[0], coMa)} />
+            ) : hang(t("cnTitle"), dsGv.length === 0 ? t("cnChuaCo") : `${t("cnSo", { n: dsGv.length })}${thieuLop > 0 ? `, ${t("cnThieuLop", { n: thieuLop })}` : ""}`, vua === "tvDaLuuLop", (
+              dsGv.length === 0 ? <p className="muted">{t("cnRong")}</p> : (
+                <>
+                  <p className="muted">{t("cnMoTa")}</p>
+                  <ul className="notice-list">
+                    {dsGv.map((g) => (
+                      <li key={g.user_id} className="notice-item">
+                        <p className="notice-text"><strong>{g.ten || g.email}</strong><br /><span className="muted">{g.lop.length > 0 ? g.lop.join(", ") : t("cnChuaGan")}</span></p>
+                        <details className="gy-mo">
+                          <summary aria-label={`${t("cnDoi")}: ${g.ten || g.email}`}>{t("cnDoi")}</summary>
+                          <p className="muted">{g.email}</p>
+                          <form action={luuLopChuNhiemAction} className="form-row">
+                            {an({ userId: g.user_id })}
+                            <div className="field">
+                              <label htmlFor={`lop-${g.user_id}`}>{t("cnLop")}</label>
+                              <input id={`lop-${g.user_id}`} name="lop" type="text" maxLength={1400} defaultValue={g.lop.join(", ")} placeholder="10A1, 10A2" />
+                            </div>
+                            <button type="submit" className="btn btn-secondary">{th("chung.luu")}</button>
+                          </form>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )
+            ))}
+
+            {hang(t("tmTitle"), truong.email_domain ?? t("tmChuaDat"), vua === "tvDaLuuTenMien", (
+              <>
+                <p className="muted">{t("tmMoTa")}</p>
+                {laPa ? (
+                  <form action={luuTenMienAction} className="form-row">
+                    {an()}
+                    <div className="field"><label htmlFor="ten_mien">{t("tmNhan")}</label><input id="ten_mien" name="ten_mien" type="text" maxLength={253} defaultValue={truong.email_domain ?? ""} placeholder="thpt-vidu.edu.vn" /></div>
+                    <button type="submit" className="btn btn-secondary">{th("chung.luu")}</button>
+                  </form>
+                ) : (
+                  <p className="muted">{t("tmChiPa")}</p>
+                )}
+              </>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

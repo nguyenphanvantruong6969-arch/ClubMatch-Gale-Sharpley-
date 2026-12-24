@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import AdminDoiClb from "@/components/vong2/AdminDoiClb";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
@@ -52,7 +53,7 @@ export default async function Page({ params, searchParams }: {
   const xem = moi ? await p.rest.select<DongKq>("allocation_result", `run_id=eq.${moi.id}&select=membership_id,day_id,club_id,rank&limit=5000`) : null;
   const ten = new Map(d.clb.map((c) => [c.club_id, c.name]));
   const nhanBuoi = new Map((buoi.data ?? []).map((x) => [x.id, x.label]));
-  const maHs = new Map((hs.data ?? []).map((x) => [x.id, `${x.student_code ?? x.id.slice(0, 8)}${x.class_name ? ` · ${x.class_name}` : ""}`]));
+  const maHs = new Map((hs.data ?? []).map((x) => [x.id, `${x.student_code ?? x.id.slice(0, 8)}${x.class_name ? `, ${x.class_name}` : ""}`]));
   const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const hidden = (
     <>
@@ -64,11 +65,9 @@ export default async function Page({ params, searchParams }: {
   const dongXem = xem && xem.ok ? xem.data ?? [] : [];
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`);
   const chonPhamVi = (
-    <nav aria-label={b("admin.phamVi")} className="row-actions">
-      <a className={phamVi === "chua_co_cho" ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"} href={goc}
-        aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b("admin.pvChuaCoCho")}</a>
-      <a className={phamVi === "doi_clb" ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"} href={`${goc}?pv=doi_clb`}
-        aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b("admin.pvDoiClb")}</a>
+    <nav aria-label={b("admin.phamVi")} className="portal-tabs">
+      <a href={goc} aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b("admin.pvChuaCoCho")}</a>
+      <a href={`${goc}?pv=doi_clb`} aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b("admin.pvDoiClb")}</a>
     </nav>
   );
   if (phamVi === "doi_clb") {
@@ -85,6 +84,7 @@ export default async function Page({ params, searchParams }: {
       </div>
     );
   }
+  const congBoDuoc = duocPhep && trangThai === "dong" && !!moi && d.cua?.run_id === moi.id;
   return (
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
@@ -97,47 +97,28 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
       {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.sauCongBo")} />}
       <p>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
-        {d.cua?.het_han ? <span className="muted"> · {b("hanNop", { han: fmt.format(new Date(d.cua.het_han)) })}</span> : null}</p>
-      <p>{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
-
-      <section className="section" aria-labelledby="v2-clb">
-        <h2 id="v2-clb">{b("admin.choConLai")}</h2>
-        {d.clb.length === 0 ? <p className="muted">{b("admin.khongClb")}</p> : (
-          <div className="table-wrap">
-            <table className="progress-table">
-              <caption className="visually-hidden">{b("admin.choConLai")}</caption>
-              <thead><tr>
-                <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col" className="cot-so">{b("admin.cotSucChua")}</th>
-                <th scope="col" className="cot-so">{b("admin.cotDangGiu")}</th><th scope="col" className="cot-so">{b("admin.cotLoiMoi")}</th><th scope="col" className="cot-so">{b("admin.cotConLai")}</th>
-              </tr></thead>
-              <tbody>
-                {d.clb.map((c) => (
-                  <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td className="cot-so">{c.suc_chua}</td><td className="cot-so">{c.dang_giu}</td><td className="cot-so">{c.loi_moi_mo}</td><td className="cot-so">{c.con_lai}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+        {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt.format(new Date(d.cua.het_han)) })}</span> : null}
+        <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
 
       {duocPhep && trangThai !== "cong_bo" && (
-        <section className="section" aria-labelledby="v2-hanh-dong">
-          <h2 id="v2-hanh-dong">{b("admin.hanhDong")}</h2>
+        <div>
           {(trangThai === null || trangThai === "dong") && (
-            <form action={moVong2Action} className="row-actions">
+            <form action={moVong2Action}>
               {hidden}
-              <label htmlFor="het_han">{b("admin.hanTuChon")} </label>
-              <input id="het_han" name="het_han" type="datetime-local" />
-              <button type="submit" className="btn btn-primary">{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</button>
+              <button type="submit" className={`btn ${trangThai === "dong" ? "btn-secondary" : "btn-primary"}`}>{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</button>
+              <details className="gy-mo">
+                <summary>{b("admin.datHan")}</summary>
+                <p className="field"><label htmlFor="het_han">{b("admin.hanTuChon")}</label><input id="het_han" name="het_han" type="datetime-local" /></p>
+              </details>
             </form>
           )}
           {trangThai === "mo" && (
             <form action={dongVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.dong")}</button><span className="muted">{b("admin.dongGhiChu")}</span></form>
           )}
           {trangThai === "dong" && (
-            <form action={xepVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.xep")}</button><span className="muted">{b("admin.xepGhiChu")}</span></form>
+            <form action={xepVong2Action} className="row-actions">{hidden}<button type="submit" className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</button><span className="muted">{b("admin.xepGhiChu")}</span></form>
           )}
-        </section>
+        </div>
       )}
 
       <section className="section" aria-labelledby="v2-xem">
@@ -160,10 +141,10 @@ export default async function Page({ params, searchParams }: {
                 </tbody>
               </table>
             </div>
-            {duocPhep && trangThai === "dong" && d.cua?.run_id === moi.id && (
+            {congBoDuoc && (
               <form action={congBoVong2Action} className="row-actions">
                 {hidden}
-                <input type="hidden" name="run" value={moi.id} />
+                <input type="hidden" name="run" value={moi!.id} />
                 <button type="submit" className="btn btn-primary">{b("admin.congBo")}</button>
                 <span className="muted">{b("admin.congBoGhiChu")}</span>
               </form>
@@ -171,6 +152,27 @@ export default async function Page({ params, searchParams }: {
           </>
         )}
       </section>
+
+      <div className="hang-gap-ds">
+        <HangGap nhom="v2" ten={b("admin.choConLai")} tinhTrang={d.clb.length === 0 ? b("admin.khongClb") : b("admin.tomTatCho", { clb: d.clb.length, n: d.clb.reduce((s, c) => s + (c.con_lai ?? 0), 0) })}>
+          {d.clb.length === 0 ? <p className="muted">{b("admin.khongClb")}</p> : (
+            <div className="table-wrap">
+              <table className="progress-table">
+                <caption className="visually-hidden">{b("admin.choConLai")}</caption>
+                <thead><tr>
+                  <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col" className="cot-so">{b("admin.cotSucChua")}</th>
+                  <th scope="col" className="cot-so">{b("admin.cotDangGiu")}</th><th scope="col" className="cot-so">{b("admin.cotLoiMoi")}</th><th scope="col" className="cot-so">{b("admin.cotConLai")}</th>
+                </tr></thead>
+                <tbody>
+                  {d.clb.map((c) => (
+                    <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td className="cot-so">{c.suc_chua}</td><td className="cot-so">{c.dang_giu}</td><td className="cot-so">{c.loi_moi_mo}</td><td className="cot-so">{c.con_lai}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </HangGap>
+      </div>
     </div>
   );
 }

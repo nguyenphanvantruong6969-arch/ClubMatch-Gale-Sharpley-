@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import NhatKyBang from "@/components/nhat_ky/NhatKyBang";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -46,15 +47,16 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <section className="section" aria-labelledby="chuoi-bam">
-        <h2 id="chuoi-bam">{t("chuoiTieuDe")}</h2>
+      <div id="chuoi-bam">
         {!chuoi ? (
-          <>
-            <p className="muted">{t("kiemChuoiMoTa")}</p>
-            <p><a className="btn btn-secondary" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
-          </>
+          <div className="hang-gap-ds">
+            <HangGap nhom="chuoi" ten={t("kiemChuoi")} tinhTrang={t("chuaKiem")}>
+              <p className="muted">{t("kiemChuoiMoTa")}</p>
+              <p><a className="btn btn-secondary" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
+            </HangGap>
+          </div>
         ) : !chuoi.ok || !chuoi.data ? (
-          <p className="muted">{t("chuoiLoi")}</p>
+          <ThongBao loai="err" tieuDe={t("chuoiLoi")} />
         ) : (
           <>
             {chuoi.data.hop_le ? (
@@ -69,7 +71,7 @@ export default async function Page({ params, searchParams }: {
             )}
           </>
         )}
-      </section>
+      </div>
       {!r.ok || !r.data ? (
         <ThongBao loai="err" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
       ) : (

@@ -16,7 +16,6 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
   return (
     <>
       <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /></div>
-      <p className="muted no-print">{t("goiYIn")}</p>
       <p><span className={d.run.chosen_at ? "chip chip-ok" : "chip"}>{d.run.chosen_at ? t("chinhThuc", { luc: luc(d.run.chosen_at) }) : t("moPhong", { luc: luc(d.run.created_at) })}</span></p>
       <section className="section" aria-labelledby="bb-chung">
         <table className="progress-table"><tbody>
