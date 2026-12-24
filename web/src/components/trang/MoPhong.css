@@ -105,7 +105,7 @@
 .mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
 .mp-hai-cach { display: grid; gap: var(--s-sm); align-content: start; }
 .mp-truong .mp-chua { min-block-size: 6.4em; }
-.mp-doi-chieu[data-cho] td { color: var(--text-3); }
+.mp-doi-chieu[data-cho] td { color: var(--text-2); }
 .mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
 .mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
 .mp-doi-chieu thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }

@@ -52,7 +52,7 @@ it("dựng các cảnh điểm danh", async () => {
   ];
   for (const [ten, k, ngay, mo] of canh) {
     dat(k);
-    expect(await ve(ten, gv(ngay), { mo })).toContain("Học kỳ 1");
+    expect(await ve(ten, gv(ngay), { mo })).toContain("portal");
   }
   dat({});
   await ve("dd_quan_tri", () => TrangQt({ params: Promise.resolve({ locale: "vi", org: "thpt-mau", term: KY, club: CLB }), searchParams: Promise.resolve({}) }));

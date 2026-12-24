@@ -49,7 +49,19 @@ function doDem() {
       dung = Math.round((100 * (giua - trai)) / (phai - trai)) / 100;
     }
   }
+  // Cỡ chữ nhỏ nhất đang thấy, tính theo px thật (chữ trong SVG nhân theo tỉ lệ viewBox).
+  let chuNho = null;
+  const di2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = di2.nextNode(); n; n = di2.nextNode()) {
+    const e = n.parentElement;
+    if (!n.textContent.trim() || !thay(e) || e.closest("script, style, option")) continue;
+    const m = e instanceof SVGElement && e.getScreenCTM ? e.getScreenCTM() : null;
+    const co = Math.round(parseFloat(getComputedStyle(e).fontSize) * (m ? Math.hypot(m.a, m.b) : 1) * 10) / 10;
+    if (!chuNho || co < chuNho[0]) chuNho = [co, `${e.tagName.toLowerCase()}.${e.getAttribute("class") ?? ""}: ${n.textContent.trim().slice(0, 30)}`];
+  }
   return {
+    chu_nho: chuNho?.[0] ?? null,
+    chu_nho_o: chuNho && chuNho[0] < 15 ? JSON.stringify(chuNho[1]) : null,
     tran: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     cao: document.documentElement.scrollHeight,
     h2: loc("h2").length,

@@ -44,7 +44,7 @@ typography:
     lineHeight: 1.6
   label:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0.01em"
@@ -203,7 +203,7 @@ figures instead.
 - **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả của bạn").
 - **Title** (600, 1.25rem, 1.3): section and club names.
 - **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
-- **Label** (500, 0.875rem, 0.01em): form labels, table headers, chips. Sentence case, never all caps.
+- **Label** (500, 0.9375rem, 0.01em): form labels, table headers, chips, hints. Table cells and names in lists use Body (1rem). Sentence case, never all caps.
 - **Figure** (600, 1.125rem, `tnum` + `lnum`): counters ("37 / 40 chỗ"), lottery numbers, ranks, scores.
 
 ### Named Rules
@@ -319,7 +319,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ### Don't:
 - **Don't** look like a **SaaS template**: no dark hero, no gradient text (`background-clip: text`), no identical
   icon-card grids, no giant vanity metrics with tiny labels.
-- **Don't** look like an **old government / school portal**: no dense default tables, no text below 0.875rem, no
+- **Don't** look like an **old government / school portal**: no dense default tables, no text below 0.9375rem (15px, print excluded), no
   boxes inside boxes, no default blue links.
 - **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 4px on containers.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;

@@ -11,7 +11,7 @@ type Speed = keyof typeof SPEEDS;
 
 const PITCH = 28;
 const DOT_X = 62;
-const CLUB_X = 250;
+const CLUB_X = 236;
 const CLUB_R = 26;
 
 const clone = (s: DemoStudent[]): DemoStudent[] => s.map((x) => ({ ...x, prefs: x.prefs.map((p) => ({ ...p })) }));
