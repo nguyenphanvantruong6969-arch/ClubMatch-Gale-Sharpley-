@@ -546,7 +546,7 @@ One limit is honest to state: a button can react only once it has been drawn. Th
 6. **Words too.** From 1 s† «Đang tải» is visible in a reserved line; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
    ([Roselli](https://adrianroselli.com/2020/11/more-accessible-skeletons.html)).
 7. **Screen readers.** Bars are `aria-hidden`, the region is `aria-busy`, and one `role="status"` says the words.
-8. **Dark.** The bar is a surface role, 3 to 8 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
+8. **Dark.** The bar is a surface role (`--surface-3`), 6 to 11 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
 9. **Not for everything.** Sending a form uses the working state (L2). Refreshing data that is already on screen keeps the old data. A failed load becomes a message with «Tải lại».
 
 Left out on purpose: the Laws of UX advice that an added delay can raise trust (against L3).
