@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-24 — PX27 (web): 20 định luật thiết kế có cách kiểm và nguồn trong DESIGN.md
+
+- Truong: «Hãy research sâu hơn và lần lượt cập nhật design md», «Tôi muốn ít nhất 10 định luật cụ thể để follow», và «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa».
+- Hai mục hướng dẫn mới trong `DESIGN.md`: cách giữ phản ứng dưới 0,1 giây kể cả khi script chưa tải xong, và bảy hình skeleton theo loại trang với chín quy tắc.
+- `DESIGN.md` mục 8: bảng định luật cũ thành 20 luật đánh số L1 đến L20 (phản hồi và chờ, lựa chọn, kết thúc và phòng lỗi, cảm giác riêng và tích cực, màu và giao diện tối, chuyển động). Mỗi luật có quy tắc, cách kiểm, nơi áp dụng, nguồn và độ tin của bằng chứng. Quy tắc cũ được giữ và gộp vào luật tương ứng.
+- Thêm danh sách chỗ giao diện hiện chưa đạt và lựa chọn còn chờ Truong (dấu chờ trên nút). Màu tối mới ghi là chưa làm, theo ý Truong. Mục 1 không còn ghi là chưa có giao diện tối.
+- Chỉ đổi tài liệu, không đổi mã giao diện.
+- `DESIGN.md`, `docs/ke_hoach/{TIEN_DO,SO_DANG_KY_33_MUC}.md`.
+
 ## 2026-12-24 — GG3: câu lý do kết quả viết liền mạch, web và động cơ cùng đổi
 
 - Câu giải thích kết quả FA-DAA viết thành câu đầy đủ, nối nguyên nhân với kết quả. Mã lý do, con số, kết quả xếp, CSV header và `app.db` không đổi.
