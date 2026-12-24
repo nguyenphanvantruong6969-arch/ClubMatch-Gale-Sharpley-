@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { traChoAction, traLoiLoiMoiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
 import { conHieuLuc, moChoGiaiDoan, trangThaiHien, type DoiCho, type LoiMoi } from "@/lib/phan_bo/danh_sach_cho";
 
@@ -8,9 +9,11 @@ const CHIP: Record<string, string> = { cho: "chip chip-draw", nhan: "chip chip-o
  * C6: lời mời từ danh sách chờ (nhận / từ chối trong 48 giờ), trả chỗ của mình ở một buổi, và lịch sử đổi chỗ.
  * Lời mời đang mở lên đầu vì có hạn; trả chỗ cần đánh dấu xác nhận vì không lấy lại được.
  */
-export default async function DanhSachCho({ locale, org, termId, phase, ngay, tenClb, hienTai, loiMoi, doi }: {
+export default async function DanhSachCho({ locale, org, termId, phase, ngay, tenClb, hienTai, loiMoi, doi, phan }: {
   locale: string; org: string; termId: string; phase: string; ngay: { id: string; label: string }[];
   tenClb: (id: string | null) => string; hienTai: Map<string, string | null>; loiMoi: LoiMoi[]; doi: DoiCho[];
+  /** `loiMoi`: lời mời đang chờ trả lời, luôn hiện ở cột chính. `conLai`: trả chỗ và lịch sử, một hàng gấp. */
+  phan: "loiMoi" | "conLai";
 }) {
   const t = await getTranslations({ locale, namespace: "ketQua" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
@@ -22,11 +25,11 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
   const coCho = ngay.filter((n) => hienTai.get(n.id));
   if (!mo && loiMoi.length === 0 && doi.length === 0) return null;
   const an = (name: string, value: string) => <input type="hidden" name={name} value={value} />;
-  return (
-    <section className="section" aria-labelledby="danh-sach-cho">
-      <h2 id="danh-sach-cho">{t("cho.tieuDe")}</h2>
-      <p className="muted">{t("cho.moTa")}</p>
-      {dangMo.length > 0 && (
+  if (phan === "loiMoi") {
+    if (dangMo.length === 0) return null;
+    return (
+      <section className="section" aria-labelledby="danh-sach-cho">
+        <h2 id="danh-sach-cho">{t("cho.tieuDe")}</h2>
         <ul className="notice-list">
           {dangMo.map((o) => {
             const cu = hienTai.get(o.day_id) ?? null;
@@ -52,8 +55,15 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
             );
           })}
         </ul>
-      )}
-      {mo && dangMo.length === 0 && <p>{t("cho.khongCoLoiMoi")}</p>}
+      </section>
+    );
+  }
+  const coHang = (mo && coCho.length > 0) || daQua.length > 0 || doi.length > 0 || (mo && dangMo.length === 0);
+  if (!coHang) return null;
+  return (
+    <div id={dangMo.length === 0 ? "danh-sach-cho" : undefined}>
+      <HangGap nhom="kq" ten={t("cho.tieuDe")} tinhTrang={mo && dangMo.length === 0 ? t("cho.chuaCoLoiMoi") : undefined}>
+      <p className="muted">{t("cho.moTa")}</p>
       {mo && coCho.length > 0 && (
         <details>
           <summary>{t("cho.traChoTieuDe")}</summary>
@@ -104,6 +114,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
           </ul>
         </>
       )}
-    </section>
+      </HangGap>
+    </div>
   );
 }
