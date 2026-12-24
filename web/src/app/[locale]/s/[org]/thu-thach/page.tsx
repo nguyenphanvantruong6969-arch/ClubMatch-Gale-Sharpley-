@@ -45,13 +45,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </div>
       {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(hh, ds.errors[0], (k) => h.has(k as never))} />}
       {ds.ok && (ds.data ?? []).length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}
-      <ul className="portal-list">
+      <ul className="list-rows">
         {(ds.data ?? []).map(({ thuThach, clb, luot }) => (
-          <li key={thuThach.id} className="section">
-            <h2>{clb}</h2>
-            <p className="muted">
-              {luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")} · {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}
-            </p>
+          <li key={thuThach.id} className="list-row">
+            <span>
+              <strong>{clb}</strong>
+              <span className="ten-phu">{luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}</span>
+            </span>
             <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
           </li>
         ))}
