@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -7,6 +8,8 @@ import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docCongBang, lanTuUrl, NGUONG_LOP, nvSau, phanTramChu, tiLe, type DemNhom } from "@/lib/phan_bo/cong_bang";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +24,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -51,7 +55,7 @@ export default async function Page({ params, searchParams }: {
           return (
             <li key={r.id} className="notice-item">
               <span className="notice-text">
-                {dangXem ? <strong aria-current="page">{fmt.format(new Date(r.created_at))}</strong> : <a href={href}>{fmt.format(new Date(r.created_at))}</a>}
+                {dangXem ? <strong aria-current="page">{fmt.format(new Date(r.created_at))}</strong> : <LienKet href={href}>{fmt.format(new Date(r.created_at))}</LienKet>}
                 {" "}<span className={r.chosen_at ? "chip chip-ok" : "chip"}>{r.chosen_at ? t("congBang.daChon") : t("congBang.lanThu")}</span>
               </span>
             </li>
@@ -72,7 +76,7 @@ export default async function Page({ params, searchParams }: {
     const loi = kq.errors[0];
     return (
       <div className="wrap page portal">
-        <a className="crumb" href={veXep}>← {h.data.name}</a>
+        <LienKet className="crumb" href={veXep}>← {h.data.name}</LienKet>
         <div className="page-head">
           <h1>{t("congBang.tieuDe")}</h1>
         </div>
@@ -108,7 +112,7 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={veXep}>← {h.data.name}</a>
+      <LienKet className="crumb" href={veXep}>← {h.data.name}</LienKet>
       <div className="page-head">
         <h1>{t("congBang.tieuDe")}</h1>
       </div>

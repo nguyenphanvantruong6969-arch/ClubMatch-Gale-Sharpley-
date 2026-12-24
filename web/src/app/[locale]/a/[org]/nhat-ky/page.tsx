@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import NhatKyBang from "@/components/nhat_ky/NhatKyBang";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -45,7 +46,7 @@ export default async function Page({ params, searchParams }: {
     <div className="hang-gap-ds" id="chuoi-bam" style={{ flex: "1 1 16rem", marginBlockStart: "1.5rem" }}>
       <HangGap nhom="chuoi" ten={t("kiemChuoi")} tinhTrang={t("chuaKiem")}>
         <p className="muted">{t("kiemChuoiMoTa")}</p>
-        <p><a className="link-btn" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
+        <p><LienKet className="link-btn" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</LienKet></p>
       </HangGap>
     </div>
   );

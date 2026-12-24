@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -7,6 +8,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docLichHocKy, THU } from "@/lib/lich/ics";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { datLichAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +22,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -34,7 +38,7 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</LienKet>
       <div className="page-head">
         <h1>{t("lich.tieuDe")}</h1>
         <p className="lede">{t("lich.lede")}</p>

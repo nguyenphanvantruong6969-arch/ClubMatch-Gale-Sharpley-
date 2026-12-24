@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
@@ -106,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {!coDemNop && tienDo && tienDo.tong > 0 && <p>{tV("daNop", { nop: tienDo.nop, tong: tienDo.tong })}</p>}
       <ul className="viec-ds">
         {viec.map((v) => (
-          <li key={v.ma}><a href={denViec(v)}>{nhanViec(v)}</a></li>
+          <li key={v.ma}><LienKet href={denViec(v)}>{nhanViec(v)}</LienKet></li>
         ))}
       </ul>
     </>
@@ -177,7 +178,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                       <>
                         <p className="muted">{tW(`buoc.${b.ma}.moTa` as never)}</p>
                         {dsViec}
-                        <p className="row-actions"><a className="btn btn-primary" href={denBuoc[b.ma]}>{nutBuoc(b.ma)}</a></p>
+                        <p className="row-actions"><LienKet className="btn btn-primary" href={denBuoc[b.ma]}>{nutBuoc(b.ma)}</LienKet></p>
                         {b.ma === "moDongCong" && theoLop.length > 0 && (
                           <>
                             {bangLop(theoLop.slice(0, LOP_HIEN), tW("lop.tieuDe"))}

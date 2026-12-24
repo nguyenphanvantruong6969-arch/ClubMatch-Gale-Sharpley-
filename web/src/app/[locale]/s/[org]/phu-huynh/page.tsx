@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -44,7 +45,7 @@ export default async function Page({ params, searchParams }: {
   const an = (ten: string, v: string) => <input type="hidden" name={ten} value={v} />;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veKetQua")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veKetQua")}</LienKet>
       <div className="page-head">
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>

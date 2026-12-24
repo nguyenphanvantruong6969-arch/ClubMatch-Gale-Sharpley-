@@ -1,5 +1,6 @@
 "use client";
 
+import LienKet from "@/components/LienKet";
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -43,7 +44,7 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
   // PX9: nút chính ở phần mở đầu trang chủ dùng cùng trạng thái phiên với đầu trang.
   if (kieu === "hero") {
     return tt.dangNhap ? (
-      <a href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></a>
+      <LienKet href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></LienKet>
     ) : (
       <Link href="/sign-in" className="btn btn-primary"><ChuCoDinh khoa="signIn" /></Link>
     );
@@ -60,7 +61,7 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
   }
   return (
     <div className={lop}>
-      <a href={tt.trang} className="btn btn-secondary"><ChuCoDinh khoa="myPage" /></a>
+      <LienKet href={tt.trang} className="btn btn-secondary"><ChuCoDinh khoa="myPage" /></LienKet>
       <Link href="/sign-out" className={kieu === "dau" ? "btn btn-secondary cd-rong" : "btn btn-secondary"}><ChuCoDinh khoa="signOut" /></Link>
     </div>
   );

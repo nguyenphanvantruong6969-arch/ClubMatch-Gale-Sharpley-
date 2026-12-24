@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import { dangThongBaoAction, xoaThongBaoAction } from "@/app/[locale]/t/[org]/thong-bao-clb/actions";
 import { duyetNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
@@ -45,7 +46,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
 
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={ve.href}>← {ve.nhan}{term ? `, ${d.term.name}` : ""}</a>
+      <LienKet className="crumb" href={ve.href}>← {ve.nhan}{term ? `, ${d.term.name}` : ""}</LienKet>
       <div className="page-head">
         <h1>{d.clb.name}</h1>
         <p className="lede">{t("ledeClb", { n: d.clb.so_em })}</p>

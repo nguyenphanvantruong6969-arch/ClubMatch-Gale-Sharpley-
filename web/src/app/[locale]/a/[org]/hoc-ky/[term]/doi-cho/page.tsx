@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -8,6 +9,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { choConLai, clbCuaBuoi, docDuLieuDoiTay, LY_DO_MAX, LY_DO_MIN, moDoiTay, timHocSinh } from "@/lib/phan_bo/doi_cho_tay";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { doiChoTayAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +25,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -51,7 +55,7 @@ export default async function Page({ params, searchParams }: {
   const donCuaEm = em ? d.don.filter((x) => x.membership_id === em.membership_id) : [];
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {d.term.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {d.term.name}</LienKet>
       <div className="page-head">
         <h1>{t("doiTay.tieuDe")}</h1>
         <p className="lede">{t("doiTay.lede")}</p>
@@ -66,11 +70,11 @@ export default async function Page({ params, searchParams }: {
         </div>
         <button className="btn btn-secondary" type="submit">{t("doiTay.tim")}</button>
       </form>
-      {q !== "" && (ketQua.length === 0 ? <p role="status">{t("doiTay.khongThay")} <a href={goc}>{t("doiTay.xoaTim")}</a></p> : (
+      {q !== "" && (ketQua.length === 0 ? <p role="status">{t("doiTay.khongThay")} <LienKet href={goc}>{t("doiTay.xoaTim")}</LienKet></p> : (
         <ul className="notice-list">
           {ketQua.map((x) => (
             <li key={x.membership_id} className="notice-item">
-              <a href={`${goc}?hs=${x.membership_id}`}><strong>{x.ten || x.ma}</strong></a>
+              <LienKet href={`${goc}?hs=${x.membership_id}`}><strong>{x.ten || x.ma}</strong></LienKet>
               <span className="muted">, {x.ma}{x.lop ? `, ${x.lop}` : ""}</span>
             </li>
           ))}

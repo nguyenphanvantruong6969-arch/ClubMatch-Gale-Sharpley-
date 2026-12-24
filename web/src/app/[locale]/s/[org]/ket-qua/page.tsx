@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
@@ -61,7 +62,7 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const r = await docKetQuaCuaToi(p.rest, o.data.id);
   if (!r.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
-  const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>;
   const hangPhuHuynh = <HangLienKet href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t("phuHuynh.tieuDe")} />;
   if (!r.data) {
     return (
@@ -120,13 +121,13 @@ export default async function Page({ params, searchParams }: {
               {coVong2 && (
                 <li className="list-row">
                   <span>{b2("tieuDe")}</span>
-                  <a className={coLoiMoi ? "btn btn-secondary" : "btn btn-primary"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</a>
+                  <LienKet className={coLoiMoi ? "btn btn-secondary" : "btn btn-primary"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</LienKet>
                 </li>
               )}
               {coDoiClb && (
                 <li className="list-row">
                   <span>{b2("doiClb.dangMo")}</span>
-                  <a className="link-btn" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a>
+                  <LienKet className="link-btn" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</LienKet>
                 </li>
               )}
             </ul>
@@ -219,7 +220,7 @@ export default async function Page({ params, searchParams }: {
             <HangGap nhom="kq" ten={t("bocTham.tieuDe")} tinhTrang={boc !== null ? String(boc) : t("bocTham.khongDung")}>
               {boc === null && <p>{t("bocTham.khong")}</p>}
               <p className="muted">{t("bocTham.giaiThich")}</p>
-              <p><a href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</a></p>
+              <p><LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</LienKet></p>
             </HangGap>
             {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
               <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />

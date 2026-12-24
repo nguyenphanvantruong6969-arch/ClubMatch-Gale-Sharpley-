@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -69,7 +70,7 @@ export default async function Page({ params, searchParams }: {
                   <p className="notice-text"><strong>{c.name}</strong></p>
                   <p className="muted">{hocKy.get(c.term_id)!.name}, {x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}</p>
                 </div>
-                <p><a className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t("ds.soan") : t("ds.tao")}<span className="visually-hidden"> {c.name}</span></a></p>
+                <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t("ds.soan") : t("ds.tao")}<span className="visually-hidden"> {c.name}</span></LienKet></p>
               </li>
             );
           })}

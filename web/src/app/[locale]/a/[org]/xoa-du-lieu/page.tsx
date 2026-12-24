@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -85,7 +86,7 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</LienKet>
       <div className="page-head">
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>

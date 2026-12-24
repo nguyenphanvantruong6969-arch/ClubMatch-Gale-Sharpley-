@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -108,18 +109,18 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
           {loiMoi.map((o) => (
             <ThongBao key={o.id} loai="info" tieuDe={t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio.format(new Date(o.het_luc)) })} />
           ))}
-          <p><a className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</a></p>
+          <p><LienKet className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</LienKet></p>
         </div>
       )}
       {vong2 && phamVi === "chua_co_cho" && (
         <div className="clb-cho">
           <ThongBao loai="info" tieuDe={t(chuaNop ? "vong2Mo" : "vong2DaNop")} />
           <p>
-            <a className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</a>
+            <LienKet className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</LienKet>
           </p>
         </div>
       )}
-      {vong2 && phamVi === "doi_clb" && <p><a className="cham" href={hrefVong2}>{t("doiClb")}</a></p>}
+      {vong2 && phamVi === "doi_clb" && <p><LienKet className="cham" href={hrefVong2}>{t("doiClb")}</LienKet></p>}
       <ViecKhaoSat muc={mucKhaoSat(khaoSat)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
       {!kq.ok ? (
         <ThongBao loai="err" tieuDe={t("loiDoc")} />
@@ -147,9 +148,9 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
                 {!x.club && !loiMoi.some((o) => o.day_id === x.day_id) && (
                   <p className="hang-them">
                     {vong2?.ngay.some((n) => n.day_id === x.day_id) ? (
-                      <a className="cham" href={hrefVong2}>{t("chonBoSung")}</a>
+                      <LienKet className="cham" href={hrefVong2}>{t("chonBoSung")}</LienKet>
                     ) : (
-                      <a className="cham" href={hrefKq}>{t("xemLyDo")}</a>
+                      <LienKet className="cham" href={hrefKq}>{t("xemLyDo")}</LienKet>
                     )}
                   </p>
                 )}
@@ -158,7 +159,7 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
           </ul>
         </div>
       )}
-      {soMoi > 0 && <p><a className="cham" href={`${hrefKq}#thong-bao-clb`}>{t("thongBaoMoi", { n: soMoi })}</a></p>}
+      {soMoi > 0 && <p><LienKet className="cham" href={`${hrefKq}#thong-bao-clb`}>{t("thongBaoMoi", { n: soMoi })}</LienKet></p>}
       {lienKet}
     </>
   );

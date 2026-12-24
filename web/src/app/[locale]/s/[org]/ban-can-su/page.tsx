@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { diemDanhHoAction, duyetNhapAction, guiNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
@@ -47,7 +48,7 @@ export default async function Page({ params, searchParams }: {
   const chung = x ? <>{an("locale", locale)}{an("org", org)}{an("club", x.clb.id)}{an("ngay", x.ngay)}{an("trang", "ban")}</> : null;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>
       <div className="page-head">
         <h1>{x ? x.clb.name : t("trangTieuDe")}</h1>
       </div>
@@ -55,8 +56,8 @@ export default async function Page({ params, searchParams }: {
       {ds.length > 1 && (
         <nav className="row-actions" aria-label={t("chonClb")}>
           {ds.map((v) => (
-            <a key={v.club_id} className="cham" aria-current={v.club_id === chon?.club_id ? "page" : undefined}
-              href={`${hrefCong(locale, `/s/${org}/ban-can-su`)}?clb=${v.club_id}`}>{v.club_name}</a>
+            <LienKet key={v.club_id} className="cham" aria-current={v.club_id === chon?.club_id ? "page" : undefined}
+              href={`${hrefCong(locale, `/s/${org}/ban-can-su`)}?clb=${v.club_id}`}>{v.club_name}</LienKet>
           ))}
         </nav>
       )}

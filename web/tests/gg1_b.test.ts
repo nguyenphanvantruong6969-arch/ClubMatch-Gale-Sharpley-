@@ -32,6 +32,7 @@ vi.mock("@/lib/auth/phien", () => ({
     },
   }),
 }));
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ id: "u", email: "pa@example.vn" }) }));
 vi.mock("@/lib/auth/session", () => ({ currentUser: async () => ({ isPlatformAdmin: true }) }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: object) => createElement("a", p), getPathname: () => "/join" }));

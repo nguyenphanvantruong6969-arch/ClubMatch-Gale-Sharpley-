@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import { luuDiemDanhAction, traChoDoVangAction } from "@/app/[locale]/t/[org]/diem-danh/actions";
 import { canTraCho, macDinh, NGAY_ISO, SO_BUOI_XET, TRANG_THAI_DD, type DiemDanhClb } from "@/lib/phan_bo/diem_danh";
@@ -69,7 +70,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           {((khongCoBuoi && !nghi) || buoiKe) && (
             <p>
               {khongCoBuoi && !nghi && <>{t("khongCoBuoi")}{" "}</>}
-              {buoiKe && <a className="cham" href={`?ngay=${buoiKe}`}>{t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, locale) })}</a>}
+              {buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, locale) })}</LienKet>}
             </p>
           )}
           {nghi ? (

@@ -4,6 +4,7 @@ import { datRest, loi, ve, type BangGia } from "./khung";
 
 process.env.MA_DANG_NHAP_PEPPER ??= "x".repeat(64);
 vi.mock("@/lib/auth/session", () => ({ currentUser: async () => ({ id: "u", email: "quantri@thpt-mau.edu.vn", isPlatformAdmin: false }) }));
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ id: "u", email: "quantri.nentang@clubmatch.example" }) }));
 vi.mock("@/lib/phan_bo/goc", () => ({ gocHamPython: () => "https://web.test" }));
 vi.mock("@/lib/phan_bo/chay_goi_y", () => ({ tinhGoiY: async () => ({ ok: true, data: GOI_Y, errors: [] }) }));

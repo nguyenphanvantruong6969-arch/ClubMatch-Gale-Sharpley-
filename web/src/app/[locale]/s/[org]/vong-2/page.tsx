@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -41,7 +42,7 @@ export default async function Page({ params, searchParams }: {
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const kq = await docKetQuaCuaToi(p.rest, o.data.id);
-  const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {b("veKetQua")}</a>;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {b("veKetQua")}</LienKet>;
   const khong = (
     <div className="wrap page portal">
       <div className="page-head"><h1>{b("tieuDe")}</h1></div>

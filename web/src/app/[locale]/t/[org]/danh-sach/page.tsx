@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DanhSachXepView from "@/components/danh_sach/DanhSachXepView";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -40,7 +41,7 @@ export default async function Page({ params, searchParams }: {
   const r = hk ? await docDanhSach(p.rest, hk.id) : null;
   const dau = (
     <>
-      <p className="gv-lk"><a className="cham" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</a><a className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
+      <p className="gv-lk"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</LienKet><LienKet className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</LienKet></p>
       {congBo.length > 1 && (
         <form method="get" className="form-row">
           <div className="field">
@@ -55,7 +56,7 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
+      <LienKet className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</LienKet>
       <div className="page-head">
         <p className="chi-in">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>

@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -67,7 +68,7 @@ export default async function Page({ params, searchParams }: {
                 )}
                 {d.trang_thai === "tu_choi" && d.ly_do_tu_choi && <p>{t("don.lyDo", { ly_do: d.ly_do_tu_choi })}</p>}
                 {d.trang_thai === "duyet" && d.org_slug && SLUG.test(d.org_slug) && (
-                  <p><a className="btn btn-primary" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t("don.vaoTruong")}</a></p>
+                  <p><LienKet className="btn btn-primary" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t("don.vaoTruong")}</LienKet></p>
                 )}
               </li>
             ))}

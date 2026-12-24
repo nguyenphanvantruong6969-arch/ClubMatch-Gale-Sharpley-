@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PhieuView from "@/components/bien_ban/PhieuView";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -35,7 +36,7 @@ export default async function Page({ params, searchParams }: {
   const r = hk ? await docPhieu(p.rest, hk.id, null) : null;
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
+      <LienKet className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</LienKet>
       <div className="page-head">
         <p className="chi-in">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>

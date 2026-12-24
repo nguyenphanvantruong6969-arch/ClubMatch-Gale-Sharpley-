@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -13,6 +14,8 @@ import { tinhGoiY } from "@/lib/phan_bo/chay_goi_y";
 import { gocHamPython } from "@/lib/phan_bo/goc";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { thuThayDoi } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 /** Động cơ xếp lại cả trường sau từng bước, có thể tới gần một phút với trường lớn. */
@@ -22,6 +25,7 @@ export const maxDuration = 60;
 export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const g = await getTranslations({ locale, namespace: "hocKy.goiYChiTieu" });
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
@@ -33,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const daCongBo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("PUBLISHED");
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</LienKet>
       <div className="page-head">
         <p className="chi-in">{o.data.name}, {h.data.name}</p>
         <h1>{g("tieuDe")}</h1>

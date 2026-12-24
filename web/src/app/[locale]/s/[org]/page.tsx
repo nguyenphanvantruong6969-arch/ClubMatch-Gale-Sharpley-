@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import DangKyForm from "@/components/dang_ky/DangKyForm";
@@ -53,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const xemSom = xt?.bat && xt.term.phase === "PRECHECK" ? (
     <>
       <p>{tx("xemGoiY")}</p>
-      <p><a className="btn btn-primary" href={hrefXem}>{tx("xem")}</a></p>
+      <p><LienKet className="btn btn-primary" href={hrefXem}>{tx("xem")}</LienKet></p>
     </>
   ) : null;
   if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
@@ -116,13 +117,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         />
       )}
       {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />}
-      {xt?.bat && <p><a className="crumb" href={hrefXem}>{tx("xem")}</a></p>}
+      {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx("xem")}</LienKet></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
       </TinNhanKhach>
       </div>
-      <p className="muted">{td("camKetBocTham")} <a href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</a></p>
+      <p className="muted">{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></p>
     </div>
   );
 }

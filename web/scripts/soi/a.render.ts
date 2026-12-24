@@ -9,6 +9,7 @@ import TienDo from "../../src/app/[locale]/a/[org]/hoc-ky/[term]/tien-do/page";
 import Lich from "../../src/app/[locale]/a/[org]/hoc-ky/[term]/lich/page";
 import { datRest, ve } from "./khung";
 
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ email: "quantri.truong@thpt-mau.example.edu.vn" }) }));
 
 const p = { params: Promise.resolve({ locale: "vi", org: "thpt-mau", term: KY }), searchParams: Promise.resolve({}) };

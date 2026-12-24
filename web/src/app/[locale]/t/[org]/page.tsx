@@ -19,6 +19,8 @@ import { coClbDangChay, xepTrang } from "@/lib/portal/trang_giao_vien";
 import { luuGioiThieu, luuPhieu, tangChoAction } from "./actions";
 import GioiThieuForm, { type NhanGioiThieu } from "@/components/xem_truoc/GioiThieuForm";
 import type { GioiThieu } from "@/lib/xem_truoc/du_lieu";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +29,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const tc = await getTranslations({ locale, namespace: "congTab" });

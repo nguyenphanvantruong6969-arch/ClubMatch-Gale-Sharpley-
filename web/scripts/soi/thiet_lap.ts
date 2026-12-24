@@ -19,6 +19,7 @@ vi.mock("next-intl/server", () => ({
   },
 }));
 vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: kho().rest, uid: "u", token: "t" }) }));
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => {} }));
 
 const dinhTuyen = () => ({ push() {}, replace() {}, refresh() {}, back() {}, prefetch() {} });
@@ -28,7 +29,7 @@ const dung = (cai: string) => (den?: unknown) => {
 };
 vi.mock("next/navigation", () => ({
   redirect: dung("redirect"), permanentRedirect: dung("permanentRedirect"), notFound: dung("notFound"),
-  usePathname: () => kho().duong, useRouter: dinhTuyen, useSearchParams: () => new URLSearchParams(), useParams: () => ({ locale: kho().lang }),
+  usePathname: () => kho().duong, useRouter: dinhTuyen, useSearchParams: () => new URLSearchParams(), useParams: () => ({ locale: kho().lang, org: kho().duong.split("/")[2] ?? "", term: /hoc-ky\/([^/]+)/.exec(kho().duong)?.[1] ?? "" }),
 }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined, getAll: () => [], has: () => false }),

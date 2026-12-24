@@ -4,7 +4,10 @@
   },
   "a11y": {
     "skip": "Skip to main content",
-    "loading": "Loading the page"
+    "loading": "Loading the page",
+    "dangTai": "Loading",
+    "vanDangTai": "Still loading the page.",
+    "taiLai": "Reload"
   },
   "nav": {
     "label": "Main sections",
