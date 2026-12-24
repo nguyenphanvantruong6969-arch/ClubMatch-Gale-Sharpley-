@@ -9,12 +9,12 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] GV1 teacher home by phase: PR 161 merged (c51d2f28)
 - [x] TH1 student home after publication: protocol, coder session, UI audit round 1
 - [x] TH1: UI audit round 2 on head 83005a04 (passed)
-- [ ] TH1 merged
+- [x] TH1 merged: PR 163 (c55b768a)
 
-## Current state (2026-12-24, about 06:20 UTC)
-- TH1: PR 163 open on `claude/th1-trang-hoc-sinh`, head 83005a04, UI PASS given. CI was still running. The coder merges when it is green.
-- Migrations not run on any Neon branch: `20261224140000_xt1_xem_truoc_clb.sql` (on main) and `20261225120000_th1_buoi_toi.sql` (in PR 163).
-- This branch has no PR; its planning commits reach main through the item PRs. Later edits to this file stay here until the next item.
+## Current state (2026-12-24, about 07:45 UTC)
+- XT1 (PR 162), GV1 (PR 161) and TH1 (PR 163) are all merged into main. No item is in progress.
+- Migrations not run on any Neon branch: `20261224140000_xt1_xem_truoc_clb.sql`, then `20261225120000_th1_buoi_toi.sql`.
+- Status lines in TIEN_DO and the registry are updated on this branch only; they reach main with the next item's PR.
 
 ## Sessions
 - TH1 coder: session_01YVAyu4BDadkJipZVPXrvdf
@@ -31,14 +31,13 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. Wait for the TH1 coder's merge report. If the head changed on screen, look at it again first.
-2. After the merge: report to Truong, with the two migrations in one list.
+1. Wait for Truong to choose the next item.
+2. Suggested: cancel a session / change room. TH1 computes the next session from the weekly calendar, so it cannot know holidays or cancelled days.
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
 ## Needs Truong
-- Run the XT1 migration (and TH1's after its merge) on a Neon test branch, then on main; then switch the preview on in the term page (before OPEN).
-- Possibly approve the merge of PR 163 in the TH1 session.
+- Run the XT1 and TH1 migrations on a Neon test branch, then on main; then switch the preview on in the term page (before OPEN).
 
 ## Files touched
 - docs/phien/{XT1,GV1,TH1}_GIAO_THUC.md: protocols
@@ -54,3 +53,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | Planned TH1, coder session started | Truong: «Làm trang học sinh» |
 | 2026-12-24 | Opus | TH1 UI audit round 1: 3 blocks, 4 notes | Waiting for the new head |
 | 2026-12-24 | Opus | TH1 UI audit round 2: pass for 83005a04 | Waiting for CI and the merge |
+| 2026-12-24 | Opus | TH1 merged; status lines updated | Waiting for the next item |
