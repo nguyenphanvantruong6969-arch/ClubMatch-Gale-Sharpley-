@@ -4,7 +4,11 @@ import { docViecBan } from "@/lib/phan_bo/cong_cu_clb";
 import { hrefCong } from "@/lib/portal/dieu_huong";
 
 /** QL4..QL6: lối vào của học sinh. Ban cán sự chỉ hiện với học sinh đang giữ vai trò đó. */
-export default async function LienKetHocSinh({ locale, org, orgId, rest }: { locale: string; org: string; orgId: string; rest: Rest }) {
+export default async function LienKetHocSinh({ locale, org, orgId, rest, truoc = [] }: {
+  locale: string; org: string; orgId: string; rest: Rest;
+  /** TH1: đường dẫn đứng trước; `loiKetQua` đánh dấu trang đã có lối vào kết quả để dải báo phía trên không lặp lại. */
+  truoc?: { href: string; nhan: string; loiKetQua?: boolean }[];
+}) {
   const t = await getTranslations({ locale, namespace: "hocKy.hoatDong" });
   const v = await docViecBan(rest, orgId);
   const muc = [
@@ -13,7 +17,8 @@ export default async function LienKetHocSinh({ locale, org, orgId, rest }: { loc
     ...(v.ok && v.data && v.data.length > 0 ? [["ban-can-su", t("banCanSu")]] : []),
   ];
   return (
-    <nav className="row-actions no-print" aria-label={t("tieuDe")}>
+    <nav className={truoc.length ? "row-actions no-print lien-ket-clb" : "row-actions no-print"} aria-label={t("tieuDe")}>
+      {truoc.map((x) => <a key={x.href} className="cham" href={x.href} data-loi-ket-qua={x.loiKetQua ? "" : undefined}>{x.nhan}</a>)}
       {muc.map(([d, n]) => <a key={d} className="cham" href={hrefCong(locale, `/s/${org}/${d}`)}>{n}</a>)}
     </nav>
   );

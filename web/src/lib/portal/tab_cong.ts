@@ -3,7 +3,7 @@ import { hrefCong } from "./dieu_huong";
 
 type Dich = (k: string) => string;
 
-/** Mục của cổng học sinh: Đăng ký | Thử thách. */
+/** Mục của cổng học sinh: Câu lạc bộ | Thử thách. */
 export function tabHocSinh(locale: string, org: string, hienTai: "dangKy" | "thuThach", t: Dich): TabCong[] {
   return [
     { href: hrefCong(locale, `/s/${org}`), nhan: t("hs.dangKy"), hienTai: hienTai === "dangKy" },

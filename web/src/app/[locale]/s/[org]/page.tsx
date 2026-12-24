@@ -15,8 +15,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { bayGio, docDanhSachHs } from "@/lib/lam_bai/du_lieu";
 import { gomViecCanLam } from "@/lib/viec_can_lam/tong_hop";
 import { docKhaoSatCuaToi, GIAI_DOAN_KHAO_SAT } from "@/lib/phan_bo/khao_sat";
-import { mucKhaoSat } from "@/lib/viec_can_lam/khao_sat";
-import ViecKhaoSat from "@/components/viec_can_lam/ViecKhaoSat";
+import ClbCuaBan from "@/components/hoc_sinh/ClbCuaBan";
+import { laSauCongBo } from "@/lib/hoc_sinh/trang_chu";
 import ViecCanLam from "@/components/viec_can_lam/ViecCanLam";
 import { privateMetadata } from "@/lib/seo";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return privateMetadata(locale, "/s/[org]");
 }
 
-/** Trang học sinh: đăng ký câu lạc bộ khi học kỳ đang mở (OPEN); các giai đoạn khác chỉ nói rõ đang ở đâu. */
+/** Trang học sinh: đăng ký khi học kỳ đang mở (OPEN); sau công bố là "Câu lạc bộ của bạn" (TH1); giai đoạn khác nói rõ đang ở đâu. */
 export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
-  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id), docXemTruoc(p.rest, o.data.id)]);
+  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id, laSauCongBo), docXemTruoc(p.rest, o.data.id)]);
   const tx = await getTranslations({ locale, namespace: "xemTruoc" });
   const hrefXem = hrefCong(locale, `/s/${org}/cau-lac-bo`);
   /** XT1: nhà trường đã bật xem trước cho một học kỳ chưa mở. Học sinh chưa đọc được học kỳ đó nên trang này có thể đang nói về kỳ cũ. */
@@ -71,9 +71,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     );
   }
   const d = r.data;
-  if (d.hocKy.phase !== "OPEN") {
-    const tk = await getTranslations({ locale, namespace: "bs1" });
+  if (laSauCongBo(d.hocKy.phase)) {
     const ks = GIAI_DOAN_KHAO_SAT.includes(d.hocKy.phase) ? await docKhaoSatCuaToi(p.rest, d.hocKy.id) : null;
+    return (
+      <div className="wrap page portal">
+        {tabs}
+        <div className="page-head">
+          <p className="eyebrow">{o.data.name}, {d.hocKy.name}</p>
+          <h1>{tt("clbCuaBan.tieuDe")}</h1>
+        </div>
+        <ClbCuaBan locale={locale} org={org} orgId={o.data.id} rest={p.rest} termId={d.hocKy.id} phase={d.hocKy.phase} khaoSat={ks?.ok ? ks.data : null} />
+      </div>
+    );
+  }
+  if (d.hocKy.phase !== "OPEN") {
     return (
       <div className="wrap page portal">
         {tabs}
@@ -85,7 +96,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         {d.trangThai === "submitted" && <p className="muted">{td("daNop")}</p>}
         {xemSom}
         <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
-        <ViecKhaoSat muc={mucKhaoSat(ks?.ok ? ks.data : null)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
       </div>
     );
   }

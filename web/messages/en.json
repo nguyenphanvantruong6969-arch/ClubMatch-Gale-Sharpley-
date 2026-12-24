@@ -1537,7 +1537,8 @@
       "luu": "Save log",
       "cacBuoi": "Logged sessions ({n})",
       "sapToi": "upcoming",
-      "phut": "{n} minutes"
+      "phut": "{n} minutes",
+      "diaDiemGoiY": "Students of this club see the room on their page."
     },
     "ban": {
       "tieuDe": "Club officers ({n})",
@@ -1653,6 +1654,31 @@
       "suKien": "Events",
       "hoSo": "Participation record",
       "banCanSu": "Club officers"
+    },
+    "clbCuaBan": {
+      "tieuDe": "Your clubs",
+      "ketQua": "Result and reasons",
+      "luuTru": "This term has closed.",
+      "loiMoi": "{clb} has a seat for you on {buoi}. Answer before {het}.",
+      "clbKhac": "A club",
+      "traLoiLoiMoi": "Answer the offer",
+      "vong2Mo": "The extra sign-up round is open for you.",
+      "vong2Nop": "Choose a club in the extra round",
+      "vong2DaNop": "You have sent your extra round choices.",
+      "vong2Xem": "Review your extra round choices",
+      "doiClb": "The second chance round is open if you want to change clubs",
+      "loiDoc": "Your result has not loaded yet. Reload the page in a few minutes.",
+      "chuaCoKetQua": "There is no result for you in this term yet. If you sent your choices then please ask the teacher in charge.",
+      "chuaCapNhat": "Showing the result as published. Open the result page for the latest changes.",
+      "daHet": "The sessions of this term have ended.",
+      "clbKhongRo": "Your club",
+      "chuaCoClb": "You do not have a club yet",
+      "buoiToi": "Next session {ngay}",
+      "buoiHomNay": "Today {ngay}",
+      "buoiNgayMai": "Tomorrow {ngay}",
+      "chonBoSung": "Choose in the extra round",
+      "xemLyDo": "See why",
+      "thongBaoMoi": "{n, plural, one {You have # new club message} other {You have # new club messages}}"
     }
   },
   "auth": {
@@ -1808,7 +1834,7 @@
   "congTab": {
     "label": "Sections",
     "hs": {
-      "dangKy": "Registration",
+      "dangKy": "Clubs",
       "thuThach": "Challenges"
     },
     "gv": {
