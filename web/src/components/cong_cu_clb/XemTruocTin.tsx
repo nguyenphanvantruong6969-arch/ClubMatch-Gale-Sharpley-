@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
+import { hienTin, soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
 
 /** BN1: một ô nhập và tin sẽ gửi, đổi theo lúc gõ. */
 export default function XemTruocTin({ mau, loai, clb, ngay, o, nhanXem }: {
@@ -10,7 +10,7 @@ export default function XemTruocTin({ mau, loai, clb, ngay, o, nhanXem }: {
 }) {
   const [giaTri, dat] = useState("");
   const tin = soanTin(mau, loai, { clb, ngay, giaTri });
-  const hien = loai !== "phong" || (giaTri.trim() !== "" && giaTri.trim() !== o?.dangGhi);
+  const hien = hienTin(loai, giaTri, o?.dangGhi);
   return (
     <>
       {o && (

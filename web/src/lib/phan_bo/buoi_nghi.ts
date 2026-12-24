@@ -12,6 +12,11 @@ export type LoaiTin = "nghi" | "mo" | "phong";
 
 const dien = (mau: string, v: Record<string, string>) => mau.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
+/** Ô đổi phòng chỉ hiện tin khi đã gõ một phòng khác phòng đang ghi; nghỉ và sinh hoạt lại luôn hiện. */
+export function hienTin(loai: LoaiTin, giaTri: string, dangGhi = ""): boolean {
+  return loai !== "phong" || (giaTri.trim() !== "" && giaTri.trim() !== dangGhi);
+}
+
 /** Cắt ở ranh giới từ và thêm «…». SQL đếm ký tự (không phải đơn vị UTF-16) nên đếm theo ký tự. */
 function catTu(s: string, toiDa: number): string {
   const ky = [...s];

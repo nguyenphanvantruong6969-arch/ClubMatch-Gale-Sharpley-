@@ -4,7 +4,7 @@ import en from "../messages/en.json";
 import vi from "../messages/vi.json";
 import { gomBuoi, ngayToiBoNghi } from "../src/lib/hoc_sinh/trang_chu";
 import { taoIcs, type LichCuaToi, type MucLich, type Nghi } from "../src/lib/lich/ics";
-import { coBuoi, KHOA_TIN, soanTin, type MauTin } from "../src/lib/phan_bo/buoi_nghi";
+import { coBuoi, hienTin, KHOA_TIN, soanTin, type MauTin } from "../src/lib/phan_bo/buoi_nghi";
 
 // 2026-12-24 là thứ Năm; buổi vào thứ Sáu (thu = 5).
 const BAY = new Date("2026-12-24T08:00:00+07:00");
@@ -91,4 +91,11 @@ describe("BN1 ngày có buổi", () => {
   it("sai thứ hoặc ngoài học kỳ", () => expect(["2026-12-23", "2027-01-15"].map((x) => coBuoi(d, x))).toEqual([false, false]));
   it("sai thứ nhưng đã ghi kế hoạch", () => expect(coBuoi(d, "2026-12-24")).toBe(true));
   it("không có lịch thì như cũ", () => expect(coBuoi({ lich: null, buoi: [] }, "2026-12-23")).toBe(true));
+});
+
+describe("BN1 xem trước khi đang gõ", () => {
+  it("lý do đang gõ có ngay trong tin", () => expect(soanTin(mau, "nghi", { clb: "Guitar", ngay: "2026-12-25", giaTri: "Th" }).noiDung.endsWith("Lý do: Th")).toBe(true));
+  it("phòng trống hoặc trùng phòng đang ghi thì chưa hiện tin", () => expect(["", "  ", " A204 "].map((x) => hienTin("phong", x, "A204"))).toEqual([false, false, false]));
+  it("phòng khác thì hiện", () => expect([hienTin("phong", "B1", "A204"), hienTin("phong", "B1")]).toEqual([true, true]));
+  it("nghỉ và sinh hoạt lại luôn hiện", () => expect([hienTin("nghi", ""), hienTin("mo", "")]).toEqual([true, true]));
 });
