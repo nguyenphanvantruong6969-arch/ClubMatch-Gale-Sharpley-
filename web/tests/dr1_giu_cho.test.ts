@@ -117,7 +117,7 @@ describe("DR1 bớt một thành viên khỏi nhóm", () => {
   };
   it("xoá đúng một dòng của đúng nhóm, đúng học kỳ", async () => {
     kich.xoa = [];
-    await expect(boKhoiNhom(form({ nhom: NHOM, ms: MS }))).rejects.toThrow(/ok=ketQuaLuu/);
+    await expect(boKhoiNhom(form({ nhom: NHOM, ms: MS }))).rejects.toThrow(/ok=daBotKhoiNhom/);
     expect(kich.xoa).toEqual([["reserve_member", `group_id=eq.${NHOM}&membership_id=eq.${MS}&term_id=eq.${TERM}`]]);
   });
   it("mã sai thì không gửi lệnh xoá", async () => {
