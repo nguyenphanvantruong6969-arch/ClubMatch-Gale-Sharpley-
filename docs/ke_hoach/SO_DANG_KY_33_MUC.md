@@ -877,6 +877,8 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX25** — Bảng dữ liệu: tên cột đứng yên, cột số căn phải, in đủ dòng, tìm và lọc danh sách câu lạc bộ, S, chờ CI (23/12/2026).
 - **PX26** — Giữ giao diện Sáng / Đêm khi đổi ngôn ngữ, S, chờ CI (23/12/2026).
 - **PX27** — 20 định luật thiết kế có cách kiểm và nguồn trong DESIGN.md mục 8, S, chờ CI (24/12/2026).
+- **PX28** — Mọi thứ bấm được phản ứng dưới 0,1 giây, kể cả khi trang chưa tải xong (luật L1), S, chờ CI (24/12/2026).
+- **PX29** — Skeleton đúng hình từng nhóm trang (luật L18), M. **PX30** — Nút gửi báo đang xử lý, vòng quay cạnh chữ (luật L2), M. **PX31** — Câu xác nhận gọi tên kết quả (luật L19, L20), S. **PX32** — Việc chờ lâu và kéo thả (luật L3), S. Truong 24/12/2026: «oke merge và bắt đầu làm và cải thiện ở mọi nơi theo các hướng đó nhé».
 
 ## CT2 (web) — Gợi ý chỉ tiêu (thêm 22/12/2026; Truong: «Làm gợi ý chỉ tiêu»)
 - **CT2** — Bảng nhu cầu và ô tăng chỗ ở giai đoạn Xem nhu cầu; trang Gợi ý chỉ tiêu cho kỳ sau, xếp thử từng bước ở chế độ huy chương (luật CT1) · M · chờ CI (22/12/2026).

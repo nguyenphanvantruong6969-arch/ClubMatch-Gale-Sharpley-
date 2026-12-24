@@ -106,8 +106,8 @@
   .toast-ok { border-color: var(--ok); }
   .toast-info { border-color: var(--text-2); }
   .toast-loi { border-color: var(--danger); background: var(--danger-wash); }
-  .toast-x { min-inline-size: 2rem; min-block-size: 2rem; background: none; border: 0; border-radius: var(--r-sm); color: var(--text-2); font-size: 1.25rem; line-height: 1; cursor: pointer; }
-  .toast-x:hover { background: var(--surface-2); color: var(--text); }
+  .toast-x { min-inline-size: var(--tap); min-block-size: var(--tap); background-color: transparent; border: 0; border-radius: var(--r-sm); color: var(--text-2); font-size: 1.25rem; line-height: 1; cursor: pointer; }
+  .toast-x:hover { background-color: var(--surface-2); color: var(--text); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
