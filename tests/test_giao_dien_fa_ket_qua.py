@@ -83,7 +83,7 @@ def test_fa_bat_co_cau_ly_do_moi_hoc_sinh(mo):
     assert page.locator("#view-others thead th.cot-ly-do").text_content().strip() == "Lý do"
     hang = page.locator("#resultsTableBody tr", has=page.locator('input[data-student-id="s2"]'))
     cau = hang.locator("td.cot-ly-do").text_content()
-    assert "điểm chuẩn" in cau                                       # s2 thua điểm ở S
+    assert "Điểm chuẩn là " in cau                                     # s2 thua điểm ở S
     for sid in ("s1", "s3", "s4"):                                   # không lộ mã em khác
         assert sid not in cau
     assert not loi, loi
