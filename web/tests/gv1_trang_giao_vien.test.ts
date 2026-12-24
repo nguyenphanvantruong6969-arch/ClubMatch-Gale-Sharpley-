@@ -117,6 +117,16 @@ describe("GV1: nội dung trang", () => {
     for (const p of GIAI_DOAN.filter((g) => g !== "ARCHIVED")) expect(dung([hk("t", p)], [clb("1", "t")])).toContain((vi.hocKy.giaoVien.cho as Record<string, string>)[p]);
     expect(soLan(dung([hk("t", "DEMAND_REVIEW")], [clb("1", "t"), clb("2", "t")]), vi.hocKy.nhuCau.moTa)).toBe(1);
   });
+  it("XT1: giới thiệu sau phiếu khi thiết lập, gấp cạnh phiếu ở giai đoạn sau, không có ở lưu trữ", () => {
+    const gioiThieu = (c: Clb, gon: boolean) => createElement("div", { id: `gt-${c.id}`, "data-gon": String(gon) });
+    const phieu = () => createElement("form", { id: "phieu" });
+    for (const p of GIAI_DOAN) {
+      const h = dung([hk("t", p)], [clb("1", "t")], { gioiThieu, phieu });
+      if (p === "ARCHIVED") expect(h).not.toContain('id="gt-1"');
+      else if (p === "SETUP" || p === "PRECHECK") expect(h).toMatch(/id="phieu".*id="gt-1" data-gon="false"/);
+      else expect(h).toMatch(/gv-cuoi.*<\/details><div id="gt-1" data-gon="true"/);
+    }
+  });
   it("hai học kỳ đang chạy: link đi thẳng vào CLB; sự kiện chỉ ở học kỳ mà trang sự kiện mở", () => {
     const h = dung([hk("moi", "PUBLISHED"), hk("cu", "MONITORING")], [clb("1", "moi"), clb("2", "cu")]);
     expect(h).toContain("/t/x/diem-danh/1");

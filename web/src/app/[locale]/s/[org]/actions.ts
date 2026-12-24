@@ -23,3 +23,11 @@ export async function luuDangKy(termId: string, ngay: NgayGui[], nop: boolean): 
   if ("loi" in p) return sai(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh");
   return p.rest.rpc<KetQuaLuu>("luu_dang_ky", { p_term: termId, p_ngay: ngay, p_nop: nop === true });
 }
+
+/** XT1: thêm hoặc bỏ dấu quan tâm của CHÍNH học sinh (hàm SQL kiểm quyền). Không ghi phân tích: dấu là riêng tư. */
+export async function danhDauClb(clubId: string, danhDau: boolean): Promise<Kq<unknown>> {
+  if (!UUID.test(clubId)) return { ok: false, data: null, errors: [{ code: "du_lieu_sai", params: {} }] };
+  const p = await layPhien();
+  if ("loi" in p) return { ok: false, data: null, errors: [{ code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} }] };
+  return p.rest.rpc("danh_dau_clb", { p_club: clubId, p_danh_dau: danhDau === true });
+}

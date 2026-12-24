@@ -20,6 +20,8 @@ export type DuLieuTrang = {
   nhan: (khoa: string, v?: Record<string, string | number>) => string;
   /** Phiếu thiết lập sửa được (SETUP, PRECHECK). */
   phieu?: (c: Clb) => ReactNode;
+  /** XT1: giới thiệu với học sinh; thiếu khi không đọc được. `gon` = sau kiểm tra trước (gấp, chữ nhẹ). */
+  gioiThieu?: (c: Clb, gon: boolean) => ReactNode;
   /** Nhu cầu và ô tăng chỗ (DEMAND_REVIEW). */
   tangCho?: (c: Clb) => ReactNode;
 };
@@ -37,7 +39,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
   // Một nút chính mỗi màn hình: nhiều câu lạc bộ thì các hàng ngang nhau.
   const mot = xep.hienTai.filter((g) => g.nhom === "dangChay").reduce((n, g) => n + g.clb.length, 0) === 1;
 
-  const phieuDoc = (c: Clb, yen = false) => {
+  const phieuDoc = (c: Clb) => {
     const sa = c.setup_answers as Record<string, unknown>;
     const moNhom = c.type === "FREE";
     const dong: [string, unknown][] = [
@@ -51,7 +53,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         : []),
     ];
     return (
-      <details className={yen ? "gy-mo gv-yen" : "gy-mo"}>
+      <details className="gy-mo gv-yen">
         <summary>{nhan("giaoVien.phieu.tieuDe")}<span className="visually-hidden"> {c.name}</span></summary>
         <dl className="gv-phieu">
           {dong.map(([k, v]) => (
@@ -90,7 +92,8 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
             {g.hk.id === d.hkSuKien && <a className="cham" href={cong("/su-kien")}>{nhan("giaoVien.lienKet.suKien")}</a>}
             <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.lienKet.hoSo")}</a>
           </p>
-          {phieuDoc(c, true)}
+          {phieuDoc(c)}
+          {d.gioiThieu?.(c, true)}
         </div>
       </li>
     );
@@ -104,13 +107,17 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         <>
           <p className="muted">{nhan(`loai.${c.type}`)}</p>
           {d.phieu?.(c)}
+          {d.gioiThieu?.(c, false)}
         </>
       ) : (
         <>
           {g.nhom === "cho" && c.type === "SELECTIVE" && (
             <p className="gv-lk"><a className="cham" href={cong(`/thu-thach/${c.id}`)}>{nhan("giaoVien.lienKet.thuThach")}</a></p>
           )}
-          {phieuDoc(c)}
+          <div className="gv-cuoi">
+            {phieuDoc(c)}
+            {d.gioiThieu?.(c, true)}
+          </div>
         </>
       )}
     </li>

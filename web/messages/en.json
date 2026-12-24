@@ -811,7 +811,18 @@
       "daTongKet": "Summary saved with {n} students present.",
       "daDangKySuKien": "You are signed up.",
       "daHuyDangKy": "Sign-up cancelled.",
-      "daXoaBuoi": "The mistaken session was deleted."
+      "daXoaBuoi": "The mistaken session was deleted.",
+      "daLuuGioiThieu": "Saved. Students can read it in the club preview.",
+      "daBatXemTruoc": "Club preview is on.",
+      "daTatXemTruoc": "Club preview is off.",
+      "xtTieuDe": "Club preview",
+      "xtMoTa": "Turning this on lets students read about approved clubs before registration opens. Each student marks clubs privately.",
+      "xtDangBat": "On.",
+      "xtDangTat": "Off.",
+      "xtBat": "Turn preview on",
+      "xtTat": "Turn preview off",
+      "xtThieu": "Clubs still without an introduction: {n}.",
+      "xtDu": "Every club has an introduction."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -900,7 +911,17 @@
         "thuThach": "Edit the challenge"
       },
       "hocKyTruoc": "Earlier terms",
-      "hoSoCu": "{clb} record ({hk})"
+      "hoSoCu": "{clb} record ({hk})",
+      "gioiThieu": {
+        "tieuDe": "Introduction for students",
+        "luuY": "Students at your school will read this. Please leave out student names.",
+        "moTa": "Description",
+        "buoi_thuong_lam": "A usual session",
+        "can_chuan_bi": "What to bring",
+        "nguoi_phu_trach": "Led by",
+        "luu": "Save introduction",
+        "ngan": "Introduction"
+      }
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -1097,7 +1118,8 @@
       "chua_toi_ngay": "You can sum up from the event day.",
       "su_kien_dong_dang_ky": "Sign-up for this event is closed.",
       "su_kien_het_cho": "All places are taken.",
-      "su_kien_chi_thanh_vien": "This event is for club members."
+      "su_kien_chi_thanh_vien": "This event is for club members.",
+      "hoc_ky_da_luu_tru": "This term is archived, so this part stays as it is."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1817,7 +1839,8 @@
       "goiY": "Tap a club to choose or remove it, up to {toiDa}. You put them in order in the next step.",
       "khongCo": "There are no clubs in this session yet.",
       "daChon": "Chosen",
-      "chon": "Choose"
+      "chon": "Choose",
+      "daDanhDau": "You marked this"
     },
     "cho": {
       "dem": "{n} chosen / {cho} seats",
@@ -1835,7 +1858,11 @@
       "thuThach": "Challenge",
       "khungGio": "From {mo} to {dong}",
       "sauKhiChon": "Choose this club to see the challenge time.",
-      "dong": "Close"
+      "dong": "Close",
+      "buoi_thuong_lam": "A usual session",
+      "can_chuan_bi": "What to bring",
+      "nguoi_phu_trach": "Led by",
+      "soChoNhan": "Places"
     },
     "goiY": {
       "thatLong": "Rank clubs in the order you really like them. The order only affects how a club ranks you through medals: if you keep the default medals, your top club gets your highest medal. To be ranked higher by a club, change your medals, not the order, or you may lose a club you like more.",
@@ -3558,5 +3585,22 @@
     "moLai": "Cookie settings",
     "daLuu": "Your choice is saved.",
     "tomTat": "We would like to record which pages are viewed or fail (PostHog), only if you agree. Essential cookies are always on."
+  },
+  "xemTruoc": {
+    "title": "Clubs",
+    "lede": "Read ahead to see what each club does.",
+    "conDoi": "Details may still change until registration opens.",
+    "rieng": "Only you can see your marks. Marking does not change your choices or your chance of a place.",
+    "chiDanhDau": "Only clubs I marked",
+    "chuaDanhDau": "You have not marked a club yet. Clear the filter to see them all.",
+    "danhDau": "Mark",
+    "daDanhDau": "✓ Marked",
+    "chuaLuu": "The mark was not saved. Please try again.",
+    "chuaCo": "The club list will appear here soon.",
+    "chuaMo": "Your school will open the preview here before registration.",
+    "veDangKy": "Back to registration",
+    "denPhieu": "Go to the registration form",
+    "xem": "Read about the clubs",
+    "xemGoiY": "Registration is not open yet. You can read about the clubs now."
   }
 }

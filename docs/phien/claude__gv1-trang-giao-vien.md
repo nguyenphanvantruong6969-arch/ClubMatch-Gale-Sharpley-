@@ -26,3 +26,4 @@ GV1 (web): the teacher home shows what matters in the current phase and leads to
 | 2026-12-23 | Opus | Protocol and handoff | Coder session started from this plan |
 | 2026-12-23 | Sonnet | Lots 1 and 2, render script | Events link only on the term `/su-kien` opens |
 | 2026-12-23 | Sonnet | UI audit round 1 fixes (3 BLOCK, notes a b c) | Note d unchanged; waiting for round 2 |
+| 2026-12-24 | Sonnet | Merged main (XT1); intro form placed by phase | Planner to look at new head before merge |

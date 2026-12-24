@@ -17,6 +17,10 @@ export interface ClbDangKy {
   room_capacity?: number | null;
   /** F3/A3: khung giờ thử thách của CLB Tuyển chọn, nếu RLS cho học sinh thấy (chỉ sau khi em đã liệt kê CLB). */
   thuThach?: { opens_at: string; closes_at: string } | null;
+  /** XT1 (chỉ để hiển thị): ba dòng giới thiệu của CLB. */
+  gioiThieu?: { buoi_thuong_lam: string; can_chuan_bi: string; nguoi_phu_trach: string };
+  /** XT1: học sinh tự đánh dấu quan tâm. Không đổi nguyện vọng, huy chương hay thứ tự. */
+  quanTam?: boolean;
 }
 export interface NgayDangKy { id: string; label: string }
 /** dayId → trạng thái của ngày đó. */

@@ -53,6 +53,7 @@ function restGia(k: Kich) {
     homeroom_class: k.chuNhiem ? [{ class_name: "10A1" }] : [],
     term: k.terms.map(([id, phase, name]) => ({ id, phase, name, org_id: "o", opens_at: null, closes_at: null, copied_from: null })),
     club: k.clbs,
+    club_gioi_thieu: k.clbs.slice(0, 1).map((c) => ({ club_id: c.id, buoi_thuong_lam: "Tập theo nhóm", can_chuan_bi: "Đàn", nguoi_phu_trach: "Cô Lan" })),
     session_day: [{ id: "d1", label: "Thứ Sáu" }, { id: "d2", label: "Thứ Hai" }],
   };
   const ok = (data: unknown) => Promise.resolve({ ok: true, data, errors: [] });
