@@ -32,6 +32,7 @@ export function dungNguonVong2(n: NguonXuat, dv: Pick<DauVaoVong2, "chi_tieu" | 
   const nv = dv.nguyen_vong.filter((v) => giu.has(v.club_id) && duDk.has(`${v.membership_id}:${v.day_id}`));
   return {
     ...n,
+    ...(n.giuCho ? { giuCho: [] } : {}), // DR1: vòng 2 và đổi CLB không giữ chỗ (như trước).
     clb,
     phieu: n.hocSinh.map((h) => ({ id: idMoi(h.id), membership_id: h.id })),
     nguyenVong: nv.map((v) => ({ registration_id: idMoi(v.membership_id), day_id: v.day_id, club_id: v.club_id, rank: v.rank })),
