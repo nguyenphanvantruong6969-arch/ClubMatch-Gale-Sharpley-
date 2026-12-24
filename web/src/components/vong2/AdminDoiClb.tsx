@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { congBoVong2Action, dongVong2Action, moVong2Action, xepVong2Action } from "@/app/[locale]/a/[org]/hoc-ky/[term]/vong-2/actions";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import type { Rest } from "@/lib/db/rest";
 import { GIAI_DOAN_DOI_CLB, TRAN_ROI_MAC_DINH, type TongQuanVong2 } from "@/lib/phan_bo/vong2";
@@ -37,111 +38,111 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
   );
   const choDu = (c: TongQuanVong2["clb"][number]) =>
     c.loai === "FREE" ? b("admin.doiClb.khongGioiHan") : c.co_nguoi_cho ? b("admin.doiClb.dongVinhCho") : String(c.con_lai ?? 0);
+  const congBoDuoc = duocPhep && trangThai === "dong" && !!moi && d.cua?.run_id === moi.id;
+  const tranMacDinh = d.cua ? d.cua.tran_roi_clb ?? "" : TRAN_ROI_MAC_DINH;
   return (
     <>
       <p className="lede">{b("admin.doiClb.moTa")}</p>
-      {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.doiClb.chiTheoDoi")} />}
-      <p>{d.moc?.cong_bo ? b("admin.doiClb.moc", { mo: ngay(d.moc.mo), dong: ngay(d.moc.dong), ks: ngay(d.moc.khao_sat_mo) }) : b("admin.doiClb.chuaCongBo")}</p>
-      <p>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
-        {d.cua?.het_han ? <span className="muted"> · {b("hanNop", { han: ngay(d.cua.het_han) })}</span> : null}</p>
-      {d.cua && (
-        <p className="muted">{b("admin.doiClb.thamSo", {
-          vang: d.cua.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"),
-          tran: d.cua.tran_roi_clb ?? b("admin.doiClb.khongTran"),
-        })}</p>
-      )}
-      <p>{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
+      <div className="hai-cot">
+        <div className="cot-chinh">
+          {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.doiClb.chiTheoDoi")} />}
+          <p>{d.moc?.cong_bo ? b("admin.doiClb.moc", { mo: ngay(d.moc.mo), dong: ngay(d.moc.dong), ks: ngay(d.moc.khao_sat_mo) }) : b("admin.doiClb.chuaCongBo")}</p>
+          <p>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
+            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: ngay(d.cua.het_han) })}</span> : null}
+            <br />{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
+          {d.cua && (
+            <p className="muted">{b("admin.doiClb.thamSo", {
+              vang: d.cua.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"),
+              tran: d.cua.tran_roi_clb ?? b("admin.doiClb.khongTran"),
+            })}</p>
+          )}
 
-      <section className="section" aria-labelledby="dc-clb">
-        <h2 id="dc-clb">{b("admin.doiClb.choDu")}</h2>
-        {d.clb.length === 0 ? <p className="muted">{b("admin.khongClb")}</p> : (
-          <div className="table-wrap">
-            <table className="progress-table">
-              <caption className="visually-hidden">{b("admin.doiClb.choDu")}</caption>
-              <thead><tr>
-                <th scope="col">CLB</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col" className="cot-so">{b("admin.cotSucChua")}</th>
-                <th scope="col" className="cot-so">{b("admin.cotDangGiu")}</th><th scope="col" className="cot-so">{b("admin.cotLoiMoi")}</th><th scope="col" className="cot-so">{b("admin.doiClb.cotChoDu")}</th>
-                <th scope="col" className="cot-so">{b("admin.doiClb.cotToiThieu")}</th>
-              </tr></thead>
-              <tbody>
-                {d.clb.map((c) => (
-                  <tr key={c.club_id}><th scope="row">{c.name}</th><td>{nhanBuoi.get(c.day_id) ?? ""}</td><td className="cot-so">{c.suc_chua ?? "—"}</td>
-                    <td className="cot-so">{c.dang_giu}</td><td className="cot-so">{c.loi_moi_mo}</td><td className="cot-so">{choDu(c)}</td><td className="cot-so">{c.min_members ?? "—"}</td></tr>
-                ))}
-              </tbody>
-            </table>
+          {duocPhep && trangThai !== "cong_bo" && (
+            <div className="form-grid">
+              {(trangThai === null || trangThai === "dong") && (
+                <form id="dc-mo" action={moVong2Action}>
+                  {hidden}
+                  <button type="submit" className={`btn ${trangThai === "dong" ? "btn-secondary" : "btn-primary"}`}>{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</button>
+                </form>
+              )}
+              {trangThai === "mo" && (
+                <form action={dongVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.dong")}</button><span className="muted">{b("admin.dongGhiChu")}</span></form>
+              )}
+              {trangThai === "dong" && (
+                <form action={xepVong2Action} className="row-actions">{hidden}<button type="submit" className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</button><span className="muted">{b("admin.xepGhiChu")}</span></form>
+              )}
+            </div>
+          )}
+
+          <section className="section" aria-labelledby="dc-xem">
+            <h2 id="dc-xem">{b("admin.xemTruoc")}</h2>
+            {!moi ? <p className="muted">{b("admin.chuaXep")}</p> : (
+              <>
+                <p>{b("admin.doiClb.lanMoi", { luc: ngay(moi.created_at), xin: moi.stats.so_xin ?? 0, doi: moi.stats.da_xep })}</p>
+                {biChan === 0
+                  ? <ThongBao loai="info" tieuDe={b("admin.doiClb.nhanOnDinh")} />
+                  : <ThongBao loai="info" tieuDe={b("admin.doiClb.daChan", { n: biChan })} />}
+                {dongXem.length === 0 ? <p className="muted">{b("admin.doiClb.khongAiDoi")}</p> : (
+                  <div className="table-wrap">
+                    <table className="progress-table">
+                      <caption className="visually-hidden">{b("admin.xemTruoc")}</caption>
+                      <thead><tr><th scope="col">{b("admin.cotHocSinh")}</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col">{b("admin.doiClb.cotClbMoi")}</th></tr></thead>
+                      <tbody>
+                        {dongXem.map((r) => (
+                          <tr key={`${r.membership_id}:${r.day_id}`}>
+                            <th scope="row">{maHs.get(r.membership_id) ?? r.membership_id.slice(0, 8)}</th>
+                            <td style={{ whiteSpace: "nowrap" }}>{nhanBuoi.get(r.day_id) ?? ""}</td>
+                            <td>{`${ten.get(r.club_id ?? "") ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})`}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {congBoDuoc && (
+                  <form action={congBoVong2Action} className="row-actions">
+                    {hidden}
+                    <input type="hidden" name="run" value={moi!.id} />
+                    <button type="submit" className="btn btn-primary">{b("admin.doiClb.congBo")}</button>
+                    <span className="muted">{b("admin.doiClb.congBoGhiChu")}</span>
+                  </form>
+                )}
+              </>
+            )}
+          </section>
+        </div>
+        <div className="cot-phu">
+          <div className="hang-gap-ds">
+            {duocPhep && (trangThai === null || trangThai === "dong") && (
+              <HangGap nhom="dc-chon" ten={b("admin.doiClb.tuyChon")} tinhTrang={b("admin.doiClb.tuyChonTt", { vang: d.cua?.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"), tran: tranMacDinh === "" ? b("admin.doiClb.khongTran") : tranMacDinh })}>
+                <p className="field"><label htmlFor="dc-het-han">{b("admin.doiClb.hanTuChon")}</label><input id="dc-het-han" name="het_han" type="datetime-local" form="dc-mo" /></p>
+                <p className="check">
+                  <input id="dc-cho-vang" name="cho_vang" type="checkbox" value="1" defaultChecked={!!d.cua?.cho_vang} form="dc-mo" />
+                  <label htmlFor="dc-cho-vang">{b("admin.doiClb.choVang")}</label>
+                </p>
+                <p className="field">
+                  <label htmlFor="dc-tran">{b("admin.doiClb.tranRoi")}</label>
+                  <input id="dc-tran" name="tran_roi" type="number" min={1} max={999} inputMode="numeric" defaultValue={tranMacDinh} form="dc-mo" />
+                  <span className="hint">{b("admin.doiClb.tranGhiChu")}</span>
+                </p>
+              </HangGap>
+            )}
+            <HangGap nhom="dc" ten={b("admin.doiClb.choDu")} tinhTrang={d.clb.length === 0 ? b("admin.khongClb") : b("admin.doiClb.tomTatCho", { n: d.clb.length })}>
+              {d.clb.length === 0 ? <p className="muted">{b("admin.khongClb")}</p> : (
+                <ul className="list-rows">
+                  {d.clb.map((c) => (
+                    <li key={c.club_id} className="list-row">
+                      <span><strong>{c.name}</strong> <span className="muted">{nhanBuoi.get(c.day_id) ?? ""}</span><br />
+                        <span className="muted">{b("admin.cotSucChua")} {c.suc_chua ?? "—"}, {b("admin.cotDangGiu")} {c.dang_giu}, {b("admin.cotLoiMoi")} {c.loi_moi_mo}, {b("admin.doiClb.cotToiThieu")} {c.min_members ?? "—"}</span></span>
+                      <span>{b("admin.doiClb.cotChoDu")} <strong>{choDu(c)}</strong></span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </HangGap>
           </div>
-        )}
-      </section>
-
-      {duocPhep && trangThai !== "cong_bo" && (
-        <section className="section" aria-labelledby="dc-hanh-dong">
-          <h2 id="dc-hanh-dong">{b("admin.hanhDong")}</h2>
-          {(trangThai === null || trangThai === "dong") && (
-            <form action={moVong2Action}>
-              {hidden}
-              <p>
-                <label htmlFor="dc-het-han">{b("admin.doiClb.hanTuChon")} </label>
-                <input id="dc-het-han" name="het_han" type="datetime-local" />
-              </p>
-              <p>
-                <input id="dc-cho-vang" name="cho_vang" type="checkbox" value="1" defaultChecked={!!d.cua?.cho_vang} />
-                <label htmlFor="dc-cho-vang"> {b("admin.doiClb.choVang")}</label>
-              </p>
-              <p>
-                <label htmlFor="dc-tran">{b("admin.doiClb.tranRoi")} </label>
-                <input id="dc-tran" name="tran_roi" type="number" min={1} max={999} inputMode="numeric"
-                  defaultValue={d.cua ? d.cua.tran_roi_clb ?? "" : TRAN_ROI_MAC_DINH} />
-                <span className="muted"> {b("admin.doiClb.tranGhiChu")}</span>
-              </p>
-              <button type="submit" className="btn btn-primary">{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</button>
-            </form>
-          )}
-          {trangThai === "mo" && (
-            <form action={dongVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.dong")}</button><span className="muted">{b("admin.dongGhiChu")}</span></form>
-          )}
-          {trangThai === "dong" && (
-            <form action={xepVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.xep")}</button><span className="muted">{b("admin.xepGhiChu")}</span></form>
-          )}
-        </section>
-      )}
-
-      <section className="section" aria-labelledby="dc-xem">
-        <h2 id="dc-xem">{b("admin.xemTruoc")}</h2>
-        {!moi ? <p className="muted">{b("admin.chuaXep")}</p> : (
-          <>
-            <p>{b("admin.doiClb.lanMoi", { luc: ngay(moi.created_at), xin: moi.stats.so_xin ?? 0, doi: moi.stats.da_xep })}</p>
-            {biChan === 0
-              ? <ThongBao loai="info" tieuDe={b("admin.doiClb.nhanOnDinh")} />
-              : <ThongBao loai="info" tieuDe={b("admin.doiClb.daChan", { n: biChan })} />}
-            {dongXem.length === 0 ? <p className="muted">{b("admin.doiClb.khongAiDoi")}</p> : (
-              <div className="table-wrap">
-                <table className="progress-table">
-                  <caption className="visually-hidden">{b("admin.xemTruoc")}</caption>
-                  <thead><tr><th scope="col">{b("admin.cotHocSinh")}</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col">{b("admin.doiClb.cotClbMoi")}</th></tr></thead>
-                  <tbody>
-                    {dongXem.map((r) => (
-                      <tr key={`${r.membership_id}:${r.day_id}`}>
-                        <th scope="row">{maHs.get(r.membership_id) ?? r.membership_id.slice(0, 8)}</th>
-                        <td>{nhanBuoi.get(r.day_id) ?? ""}</td>
-                        <td>{`${ten.get(r.club_id ?? "") ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})`}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            {duocPhep && trangThai === "dong" && d.cua?.run_id === moi.id && (
-              <form action={congBoVong2Action} className="row-actions">
-                {hidden}
-                <input type="hidden" name="run" value={moi.id} />
-                <button type="submit" className="btn btn-primary">{b("admin.doiClb.congBo")}</button>
-                <span className="muted">{b("admin.doiClb.congBoGhiChu")}</span>
-              </form>
-            )}
-          </>
-        )}
-      </section>
+        </div>
+      </div>
     </>
   );
 }

@@ -1183,7 +1183,6 @@
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
-      "lede": "Tất cả đơn báo sai dữ liệu của học sinh, đơn chưa xử lý ở trên cùng.",
       "dangMo": "Học sinh gửi được đến {het}.",
       "chuaMo": "Học sinh gửi được trong 3 ngày đầu của giai đoạn Khiếu nại.",
       "daDong": "Đã hết thời gian gửi đơn. Bạn vẫn trả lời được các đơn chưa xử lý.",
@@ -1213,7 +1212,9 @@
       "ghiChu": "Chấp nhận đơn không tự đổi kết quả xếp. Hãy sửa điểm, huy chương hoặc phiếu, rồi báo học sinh nếu chỗ thay đổi.",
       "veTrang": "Về trang xếp câu lạc bộ",
       "lienKetMoTa": "Học sinh báo sai điểm, huy chương hoặc phiếu trong 3 ngày đầu của giai đoạn Khiếu nại.",
-      "moTrang": "Mở danh sách đơn"
+      "moTrang": "Mở danh sách đơn",
+      "traLoi": "Trả lời",
+      "daXuLy": "Đã xử lý"
     },
     "cho": {
       "tieuDe": "Danh sách chờ",
@@ -1243,7 +1244,6 @@
     },
     "congBang": {
       "tieuDe": "Bảng công bằng",
-      "lede": "Bao nhiêu học sinh vào nguyện vọng 1, bao nhiêu kết quả phải dùng đến bốc thăm, chia theo nguyện vọng, buổi và lớp.",
       "veXep": "Về trang xếp câu lạc bộ",
       "lienKetMoTa": "Tỉ lệ vào nguyện vọng 1 và số kết quả do bốc thăm quyết định của lần xếp đã chọn, chia theo lớp.",
       "moTrang": "Mở bảng công bằng",
@@ -1252,7 +1252,7 @@
       "moPhong": "Số liệu xếp thử lúc {luc}, không phải kết quả chính thức.",
       "tongQuan": "Tổng quan",
       "donVi": "Tính theo lượt xếp, mỗi học sinh ở mỗi buổi là một lượt: {n} lượt của {em} học sinh.",
-      "phanTram": "{n} ({pt} phần trăm)",
+      "phanTram": "{n} ({pt})",
       "tong": {
         "nv1": "Vào nguyện vọng 1: {v}",
         "nvSau": "Vào nguyện vọng 2 trở xuống: {v}",
@@ -1315,7 +1315,7 @@
     },
     "doiTay": {
       "tieuDe": "Đổi chỗ bằng tay",
-      "lede": "Dùng cho trường hợp đặc biệt hoặc khi đã chấp nhận đơn báo sai. Lần đổi nào cũng phải ghi lý do. Lý do chỉ nhà trường xem được; học sinh nhận thông báo không kèm lý do.",
+      "lede": "Dùng cho trường hợp đặc biệt hoặc đơn báo sai đã chấp nhận. Lần đổi nào cũng phải ghi lý do; chỉ nhà trường xem được, học sinh nhận thông báo không kèm lý do.",
       "lienKetMoTa": "Chuyển một học sinh sang câu lạc bộ khác hoặc bỏ chỗ của học sinh đó, có ghi lý do.",
       "moTrang": "Mở trang đổi chỗ",
       "ngoaiGiaiDoan": "Chỉ đổi chỗ được sau khi công bố và trước khi lưu trữ.",
@@ -1333,7 +1333,7 @@
       "hetCho": "hết chỗ",
       "boCho": "Bỏ chỗ ở buổi này",
       "lyDoNhan": "Lý do",
-      "lyDoGoiY": "Từ 10 đến 500 ký tự. Chỉ nhà trường đọc được.",
+      "lyDoGoiY": "Từ 10 đến 500 ký tự.",
       "ganDon": "Gắn với đơn báo sai",
       "khongGanDon": "Không gắn đơn",
       "vuotSucChua": "Cho vào dù câu lạc bộ đã hết chỗ (có ghi vào nhật ký)",
@@ -1469,7 +1469,6 @@
     },
     "tinhHinh": {
       "tieuDe": "Tình hình CLB",
-      "lede": "Tỉ lệ có mặt của từng câu lạc bộ trong học kỳ này.",
       "veXep": "Về trang xếp câu lạc bộ",
       "moTrang": "Mở tình hình CLB",
       "chuaCongBo": "Trang này mở sau khi công bố kết quả.",
@@ -2332,7 +2331,6 @@
   },
   "thanhVien": {
     "title": "Thành viên",
-    "lede": "Nhập danh sách, phát mã mời và duyệt người đang chờ.",
     "quayLai": "Về trang quản trị",
     "vai": {
       "student": "Học sinh",
@@ -2342,27 +2340,26 @@
       "school_admin": "Quản trị trường"
     },
     "choTitle": "Đang chờ duyệt ({n})",
-    "choRong": "Không có ai đang chờ.",
+    "choRong": "Không có ai đang chờ duyệt.",
     "duyet": "Duyệt",
     "tuChoi": "Từ chối",
     "dsTitle": "Danh sách học sinh",
     "dsDem": "Đã nhập {tong} học sinh, {vao} học sinh đã đăng nhập.",
     "dsChuaCo": "Chưa nhập danh sách.",
-    "dsMoTa": "Học sinh có trong danh sách chỉ cần đăng nhập bằng đúng email đó là vào thẳng lớp mình, không cần mã mời hay chờ duyệt.",
+    "dsMoTa": "Có trong danh sách thì đăng nhập bằng đúng email đó là vào, không cần mã mời hay chờ duyệt.",
     "dsNhapNut": "Nhập từ tệp CSV",
     "maTitle": "Mã mời",
-    "maMoTa": "Gửi mã hoặc mã QR cho người cần vào trường. Học sinh có trong danh sách hoặc dùng email của trường thì vào thẳng; những người khác không có trong danh sách phải chờ duyệt.",
+    "maMoTa": "Người có trong danh sách hoặc dùng email của trường vào thẳng; người khác phải chờ duyệt.",
     "maVai": "Dành cho",
     "maLuot": "Số lượt dùng",
     "maNgay": "Hiệu lực (ngày)",
     "maNgayHint": "0 = không hết hạn.",
     "maTao": "Tạo mã",
-    "maRong": "Chưa có mã mời nào.",
     "maDaDung": "đã dùng {dung}/{toiDa}",
     "maHetHan": "hết hạn {ngay}",
     "maHetHieuLuc": "hết hiệu lực",
     "maXoa": "Xoá mã",
-    "tmTitle": "Tên miền email của trường",
+    "tmTitle": "Tên miền email",
     "tmMoTa": "Học sinh dùng mã mời với email đã xác minh thuộc tên miền này thì vào thẳng. Giáo viên và phụ huynh vẫn phải chờ duyệt. Để trống nếu không dùng.",
     "tmNhan": "Tên miền",
     "tmChiPa": "Muốn đặt hoặc đổi tên miền email, hãy nhờ quản trị ClubMatch.",
@@ -2390,14 +2387,22 @@
       "conLoi": "{n} dòng có lỗi nên chưa có dòng nào được ghi.",
       "chiHien": "Bảng chỉ hiện {n}/{tong} dòng. Lỗi ở các dòng sau được liệt kê bên dưới."
     },
-    "cnTitle": "Giáo viên chủ nhiệm",
-    "cnMoTa": "Gán lớp để thầy cô chủ nhiệm xem lớp mình đã đăng ký đến đâu và in danh sách học sinh chưa nộp. Tên lớp phải trùng với cột lớp trong danh sách học sinh.",
-    "cnRong": "Chưa có giáo viên chủ nhiệm. Hãy tạo mã mời cho vai Giáo viên chủ nhiệm ở trên.",
-    "cnLop": "Lớp (cách nhau bằng dấu phẩy)"
+    "cnTitle": "Chủ nhiệm",
+    "cnMoTa": "Chủ nhiệm xem được lớp mình đăng ký đến đâu và in danh sách chưa nộp. Tên lớp phải trùng cột lớp trong danh sách học sinh.",
+    "cnRong": "Chưa có giáo viên chủ nhiệm. Hãy tạo mã mời cho vai Giáo viên chủ nhiệm.",
+    "cnLop": "Lớp (cách nhau bằng dấu phẩy)",
+    "maDangDung": "{n} mã đang dùng",
+    "maChuaCo": "Chưa có mã đang dùng",
+    "maQr": "Mã QR, liên kết, xoá",
+    "cnSo": "{n} người",
+    "cnThieuLop": "{n} chưa gán lớp",
+    "cnChuaCo": "Chưa có",
+    "cnChuaGan": "Chưa gán lớp",
+    "cnDoi": "Đổi lớp"
   },
   "chiDoc": {
     "title": "Chế độ chỉ đọc",
-    "moTa": "Dùng khi bảo trì hoặc khôi phục dữ liệu. Mọi người vẫn xem được nhưng không lưu, nộp hay sửa được cho tới khi tắt. Máy chủ vẫn sao lưu và cập nhật như thường.",
+    "moTa": "Dùng khi bảo trì hoặc khôi phục dữ liệu: mọi người vẫn xem được nhưng không lưu, nộp hay sửa được. Máy chủ vẫn sao lưu và cập nhật.",
     "dangBat": "Đang bật.",
     "dangBatTu": "Đang bật từ {luc}.",
     "bat": "Bật chế độ chỉ đọc",
@@ -2406,7 +2411,8 @@
     "lyDoGoiY": "Ví dụ: Bảo trì đến 22:00",
     "bangTitle": "Hệ thống đang bảo trì.",
     "bangMoTa": "Bạn vẫn xem được, nhưng tạm thời không lưu hay nộp được.",
-    "lyDo": "Ghi chú: {lyDo}"
+    "lyDo": "Ghi chú: {lyDo}",
+    "dangTat": "Đang tắt"
   },
   "chuNhiem": {
     "title": "Lớp chủ nhiệm",
@@ -2877,11 +2883,12 @@
       "nguoiNop": "Người gửi: {ten} ({email}), {chuc_vu}",
       "emailDaXacMinh": "Email đã xác minh",
       "emailChuaXacMinh": "Email CHƯA xác minh",
-      "chiTiet": "Khoảng {so} học sinh · gửi {ngay}",
+      "chiTiet": "Khoảng {so} học sinh, gửi {ngay}",
       "slug": "Đường dẫn của trường",
       "duyet": "Duyệt",
       "lyDo": "Lý do từ chối",
-      "tuChoi": "Từ chối"
+      "tuChoi": "Từ chối",
+      "xuLy": "Duyệt hoặc từ chối"
     }
   },
   "viecCanLam": {
@@ -2917,7 +2924,7 @@
   },
   "nhatKy": {
     "title": "Nhật ký thao tác",
-    "lede": "Các thay đổi quan trọng trong dữ liệu của trường, mới nhất ở trên. Chỉ xem, không sửa được.",
+    "lede": "Chỉ xem, không sửa được.",
     "loc": {
       "tieuDe": "Lọc nhật ký",
       "hanhDong": "Hành động",
@@ -2942,7 +2949,23 @@
       "membership": "Thành viên",
       "invite": "Mã mời",
       "term": "Học kỳ",
-      "question": "Câu hỏi"
+      "question": "Câu hỏi",
+      "session_day": "Buổi",
+      "club": "Câu lạc bộ",
+      "club_staff": "Giáo viên câu lạc bộ",
+      "reserve_group": "Nhóm dự trữ",
+      "reserve_member": "Thành viên nhóm dự trữ",
+      "challenge": "Bài thử thách",
+      "ma_dang_nhap": "Mã đăng nhập",
+      "guardian_link": "Liên kết phụ huynh",
+      "app_setting": "Cài đặt hệ thống",
+      "club_event": "Sự kiện câu lạc bộ",
+      "appeal": "Đơn báo sai",
+      "seat_offer": "Lời mời nhận chỗ",
+      "parent_link_code": "Mã liên kết phụ huynh",
+      "consent": "Đồng ý dữ liệu",
+      "club_ban_giao": "Sổ bàn giao",
+      "school_application": "Đơn đăng ký trường"
     },
     "nguoiLam": "Người làm: {ma}",
     "heThong": "Hệ thống",
@@ -2956,7 +2979,6 @@
       "sau": "Trang sau",
       "so": "Trang {so}"
     },
-    "chuoiTieuDe": "Kiểm tra nhật ký có bị sửa không",
     "chuoiHopLe": "Đã kiểm {n} dòng: không dòng nào bị sửa hay bị xoá ở giữa. Để biết các dòng cuối có bị xoá không, hãy so mã băm bên dưới với lần trước.",
     "chuoiDut": "Nhật ký có dấu hiệu bị sửa ở dòng số {so}: {lyDo}. Hãy báo quản trị ClubMatch.",
     "chuoiCu": "{n} dòng cũ được ghi trước khi có tính năng này nên không kiểm được.",
@@ -2968,7 +2990,8 @@
     },
     "chuoiLoi": "Chưa kiểm tra được nhật ký. Hãy thử lại sau.",
     "kiemChuoi": "Kiểm tra nhật ký",
-    "kiemChuoiMoTa": "Tính lại mã băm của mọi dòng để biết có dòng nào bị sửa hay xoá không."
+    "kiemChuoiMoTa": "Tính lại mã băm của mọi dòng để biết có dòng nào bị sửa hay xoá không.",
+    "chuaKiem": "Chưa kiểm"
   },
   "bs2": {
     "tieuDe": "Vòng 2: chọn CLB còn chỗ",
@@ -3014,7 +3037,7 @@
     },
     "admin": {
       "tieuDe": "Vòng 2 cho học sinh chưa có CLB",
-      "moTa": "Vòng 2 xếp học sinh chưa có CLB vào các chỗ còn trống, dùng cùng số bốc thăm và điểm. Chỗ đã xếp ở vòng 1 giữ nguyên.",
+      "moTa": "Dùng cùng số bốc thăm và điểm như vòng 1. Chỗ đã xếp ở vòng 1 giữ nguyên.",
       "moTrang": "Vòng 2 (học sinh chưa có CLB)",
       "sauCongBo": "Chỉ mở được vòng 2 sau khi công bố kết quả vòng 1.",
       "trangThai": "Trạng thái",
@@ -3032,7 +3055,6 @@
       "cotDangGiu": "Đang giữ",
       "cotLoiMoi": "Lời mời chưa trả lời",
       "cotConLai": "Còn lại",
-      "hanhDong": "Thao tác",
       "hanTuChon": "Hạn nộp (giờ Việt Nam, tuỳ chọn)",
       "mo": "Mở vòng 2",
       "moLai": "Mở lại",
@@ -3080,8 +3102,13 @@
         "khongAiDoi": "Lần xếp này không có học sinh nào được đổi.",
         "cotClbMoi": "CLB mới",
         "congBo": "Công bố Cơ hội thứ hai",
-        "congBoGhiChu": "Công bố xong, học sinh được xếp chuyển CLB ngay và rời mọi danh sách chờ. Giáo viên của hai CLB và phụ huynh được báo."
-      }
+        "congBoGhiChu": "Công bố xong, học sinh được xếp chuyển CLB ngay và rời mọi danh sách chờ. Giáo viên của hai CLB và phụ huynh được báo.",
+        "tomTatCho": "{n} CLB",
+        "tuyChon": "Tuỳ chọn",
+        "tuyChonTt": "Rời mỗi CLB: {tran}, vắng: {vang}"
+      },
+      "datHan": "Đặt hạn nộp",
+      "tomTatCho": "{n} chỗ ở {clb} CLB"
     },
     "ketQua": {
       "nhan": "Vòng 2",
@@ -3221,10 +3248,8 @@
   "bs3": {
     "bienBan": {
       "tieuDe": "Biên bản bốc thăm",
-      "lede": "Hạt giống bốc thăm, mã băm của dữ liệu, và số kết quả do bốc thăm hay do dữ liệu quyết định. In hoặc lưu PDF để lưu hồ sơ.",
       "veXep": "Về trang xếp câu lạc bộ",
       "inPdf": "In hoặc lưu PDF",
-      "goiYIn": "Để lưu PDF, chọn «Lưu dưới dạng PDF» khi in.",
       "chinhThuc": "Kết quả chính thức, chọn lúc {luc}.",
       "moPhong": "Lần xếp thử lúc {luc}, không phải kết quả chính thức.",
       "chonLan": "Chọn lần xếp",
@@ -3257,7 +3282,7 @@
       "nguoiLap": "Người lập biên bản",
       "nguoiChungKien": "Người chứng kiến",
       "ngayKy": "Ngày ký",
-      "pt": "{n} ({pt} phần trăm)"
+      "pt": "{n} ({pt})"
     },
     "phieu": {
       "tieuDe": "Phiếu giải trình kết quả",
@@ -3285,10 +3310,8 @@
     },
     "baoCao": {
       "tieuDe": "Báo cáo tổng hợp học kỳ",
-      "lede": "Tỉ lệ vào nguyện vọng 1 và 2, số học sinh chưa có chỗ, danh sách chờ, đơn báo sai và phản hồi, trên một trang.",
       "veXep": "Về trang xếp câu lạc bộ",
       "inPdf": "In hoặc lưu PDF",
-      "goiYIn": "Để lưu PDF, chọn «Lưu dưới dạng PDF» khi in.",
       "soThat": "Số liệu của kết quả chính thức.",
       "moPhong": "Số liệu của lần xếp thử, không phải kết quả chính thức.",
       "xepHang": "Kết quả xếp",
@@ -3298,7 +3321,7 @@
       "nvSau": "Vào nguyện vọng 3 trở xuống",
       "tuDo": "Vào CLB Tự do",
       "chuaCo": "Chưa có chỗ",
-      "pt": "{n} ({pt} phần trăm)",
+      "pt": "{n} ({pt})",
       "cho": "Danh sách chờ",
       "choXep": "Học sinh đang chờ",
       "choGiu": "Chỗ đang giữ cho lời mời",
@@ -3323,7 +3346,7 @@
   "xoaDuLieu": {
     "quayLai": "Về trang quản trị",
     "tieuDe": "Xoá dữ liệu học sinh",
-    "lede": "Khi học sinh hoặc gia đình yêu cầu, dữ liệu của học sinh được ẩn ngay và xoá hẳn sau 30 ngày. Trong 30 ngày đó vẫn huỷ được.",
+    "lede": "Dùng khi học sinh hoặc gia đình yêu cầu. Trong 30 ngày vẫn huỷ được.",
     "taoTieuDe": "Gửi yêu cầu xoá",
     "buoc1": "Ngay khi gửi: học sinh không còn trong danh sách nào; tên, mã học sinh và lớp được cất riêng.",
     "buoc2": "Sau 30 ngày: phiếu đăng ký, bài làm, điểm, điểm danh, liên kết phụ huynh và tệp bài làm bị xoá hẳn.",
@@ -3370,12 +3393,12 @@
       "tieuDe": "Các lần quản trị ClubMatch mở khoá khẩn",
       "rong": "Chưa có lần nào.",
       "dong": "{luc}: {ly_do}"
-    }
+    },
+    "dangMo": "Đang mở khoá"
   },
   "maDangNhap": {
     "title": "Mã đăng nhập cá nhân",
-    "moTa": "Mỗi học sinh và giáo viên trong danh sách có một mã riêng để vào ClubMatch mà không cần email. Mã chỉ xuất hiện một lần, trong tệp PDF tải về khi phát. ClubMatch chỉ lưu bản băm nên không xem lại mã được; hãy giữ tệp cẩn thận.",
-    "dem": "{co}/{tong} người đã có mã.",
+    "moTa": "Đăng nhập không cần email. Mã chỉ hiện một lần, trong tệp PDF tải về khi phát; ClubMatch không xem lại được, hãy giữ tệp cẩn thận.",
     "nutPhat": "Phát mã cho {n} người chưa có (tải PDF)",
     "daDuHet": "Mọi người trong danh sách đều đã có mã.",
     "capLaiTitle": "Cấp lại",
@@ -3395,7 +3418,8 @@
       "giuKin": "Giữ kín mã này. Mất mã thì báo thầy cô quản trị để cấp lại.",
       "trang": "Trang {n}",
       "tenTep": "ma-dang-nhap"
-    }
+    },
+    "tinhTrang": "{co}/{tong} có mã"
   },
   "vao": {
     "title": "Vào bằng mã cá nhân",

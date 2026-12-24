@@ -1183,7 +1183,6 @@
     },
     "khieuNai": {
       "tieuDe": "Data error reports",
-      "lede": "All data error reports from students, open ones first.",
       "dangMo": "Students can send reports until {het}.",
       "chuaMo": "Students can send reports in the first 3 days of the Appeals phase.",
       "daDong": "The time to send reports has ended. You can still reply to open reports.",
@@ -1213,7 +1212,9 @@
       "ghiChu": "Accepting a report does not change the allocation. Fix the score, medal or choices, then tell the student if their place changes.",
       "veTrang": "Back to club allocation",
       "lienKetMoTa": "Students report score, medal or choice errors in the first 3 days of the Appeals phase.",
-      "moTrang": "Open the reports"
+      "moTrang": "Open the reports",
+      "traLoi": "Reply",
+      "daXuLy": "Handled"
     },
     "cho": {
       "tieuDe": "Waiting lists",
@@ -1243,7 +1244,6 @@
     },
     "congBang": {
       "tieuDe": "Fairness report",
-      "lede": "How many students got their first choice and how many results needed the lottery, by choice, session and class.",
       "veXep": "Back to club allocation",
       "lienKetMoTa": "First-choice share and results decided by lottery in the chosen run, by class.",
       "moTrang": "Open the fairness report",
@@ -1252,7 +1252,7 @@
       "moPhong": "Numbers from a trial run at {luc}, not the official result.",
       "tongQuan": "Overview",
       "donVi": "Counted by placement, one per student per session: {n} placements for {em} students.",
-      "phanTram": "{n} ({pt} percent)",
+      "phanTram": "{n} ({pt})",
       "tong": {
         "nv1": "Got first choice: {v}",
         "nvSau": "Got second choice or lower: {v}",
@@ -1315,7 +1315,7 @@
     },
     "doiTay": {
       "tieuDe": "Move a student by hand",
-      "lede": "For special cases or an accepted data error report. Every move needs a reason. Only the school sees it; the student is notified without it.",
+      "lede": "For special cases or an accepted data error report. Every move needs a reason; only the school sees it, and the student is notified without it.",
       "lienKetMoTa": "Move one student to another club, or remove their seat, with a reason.",
       "moTrang": "Open manual moves",
       "ngoaiGiaiDoan": "Moves are possible only after publication and before the term is archived.",
@@ -1333,7 +1333,7 @@
       "hetCho": "full",
       "boCho": "Remove seat for this session",
       "lyDoNhan": "Reason",
-      "lyDoGoiY": "10 to 500 characters. Only the school can read it.",
+      "lyDoGoiY": "10 to 500 characters.",
       "ganDon": "Link a data report",
       "khongGanDon": "No report",
       "vuotSucChua": "Place even though the club is full (logged)",
@@ -1469,7 +1469,6 @@
     },
     "tinhHinh": {
       "tieuDe": "Club status",
-      "lede": "Attendance rate of each club this term.",
       "veXep": "Back to club allocation",
       "moTrang": "Open club status",
       "chuaCongBo": "This page opens after results are published.",
@@ -2332,7 +2331,6 @@
   },
   "thanhVien": {
     "title": "Members",
-    "lede": "Import a list, hand out invite codes and approve people who are waiting.",
     "quayLai": "Back to the admin page",
     "vai": {
       "student": "Student",
@@ -2342,27 +2340,26 @@
       "school_admin": "School admin"
     },
     "choTitle": "Waiting for approval ({n})",
-    "choRong": "Nobody is waiting.",
+    "choRong": "Nobody is waiting for approval.",
     "duyet": "Approve",
     "tuChoi": "Decline",
     "dsTitle": "Student list",
     "dsDem": "{tong} students imported, {vao} have signed in.",
     "dsChuaCo": "No list imported yet.",
-    "dsMoTa": "Students on the list just sign in with that exact email and join their class straight away, with no invite code or approval.",
+    "dsMoTa": "Anyone on the list joins by signing in with that exact email, with no invite code or approval.",
     "dsNhapNut": "Import from a CSV file",
     "maTitle": "Invite codes",
-    "maMoTa": "Send the code or its QR code to people who need to join. Students on the list or using a school email join straight away; anyone else not on the list waits for approval.",
+    "maMoTa": "People on the list or using a school email join straight away; anyone else waits for approval.",
     "maVai": "For",
     "maLuot": "Number of uses",
     "maNgay": "Valid for (days)",
     "maNgayHint": "0 = never expires.",
     "maTao": "Create code",
-    "maRong": "No invite codes yet.",
     "maDaDung": "used {dung}/{toiDa}",
     "maHetHan": "expires {ngay}",
     "maHetHieuLuc": "no longer valid",
     "maXoa": "Delete code",
-    "tmTitle": "School email domain",
+    "tmTitle": "Email domain",
     "tmChiPa": "To set or change the email domain, ask a ClubMatch admin.",
     "tmChuaDat": "Not set",
     "tmMoTa": "Students who use an invite code with a verified email at this domain join without approval. Teachers and parents still wait for approval. Leave empty to turn this off.",
@@ -2390,14 +2387,22 @@
       "conLoi": "{n} rows have errors, so nothing was saved.",
       "chiHien": "The table shows {n} of {tong} rows; errors in later rows are listed below."
     },
-    "cnTitle": "Homeroom teachers",
-    "cnMoTa": "Assign classes so homeroom teachers can follow their class's registration and print who has not submitted. Class names must match the class column of the student list.",
-    "cnRong": "No homeroom teachers yet. Create an invite code for the Homeroom teacher role above.",
-    "cnLop": "Classes (separated by commas)"
+    "cnTitle": "Homeroom",
+    "cnMoTa": "Homeroom teachers can follow their class and print who has not submitted. Class names must match the class column of the student list.",
+    "cnRong": "No homeroom teachers yet. Create an invite code for the Homeroom teacher role.",
+    "cnLop": "Classes (separated by commas)",
+    "maDangDung": "{n, plural, one {# active code} other {# active codes}}",
+    "maChuaCo": "No active code",
+    "maQr": "QR code, link, delete",
+    "cnSo": "{n, plural, one {# teacher} other {# teachers}}",
+    "cnThieuLop": "{n} without class",
+    "cnChuaCo": "None yet",
+    "cnChuaGan": "No class",
+    "cnDoi": "Change classes"
   },
   "chiDoc": {
     "title": "Read-only mode",
-    "moTa": "Use this during maintenance or a data restore. Everyone can still view, but nobody can save, submit or edit until you turn it off. Backups and updates keep running.",
+    "moTa": "For maintenance or a data restore: everyone can view, but nobody can save, submit or edit. Backups and updates keep running.",
     "dangBat": "On.",
     "dangBatTu": "On since {luc}.",
     "bat": "Turn on read-only mode",
@@ -2406,7 +2411,8 @@
     "lyDoGoiY": "For example: Maintenance until 22:00",
     "bangTitle": "Maintenance in progress.",
     "bangMoTa": "You can still view pages, but saving and submitting are paused for now.",
-    "lyDo": "Note: {lyDo}"
+    "lyDo": "Note: {lyDo}",
+    "dangTat": "Off"
   },
   "chuNhiem": {
     "title": "My homeroom class",
@@ -2877,11 +2883,12 @@
       "nguoiNop": "Sent by {ten} ({email}), {chuc_vu}",
       "emailDaXacMinh": "Email verified",
       "emailChuaXacMinh": "Email NOT verified",
-      "chiTiet": "About {so} students · sent {ngay}",
+      "chiTiet": "About {so} students, sent {ngay}",
       "slug": "School address",
       "duyet": "Approve",
       "lyDo": "Reason for declining",
-      "tuChoi": "Decline"
+      "tuChoi": "Decline",
+      "xuLy": "Approve or decline"
     }
   },
   "viecCanLam": {
@@ -2917,7 +2924,7 @@
   },
   "nhatKy": {
     "title": "Activity log",
-    "lede": "Important changes to the school's data, newest first. View only.",
+    "lede": "View only.",
     "loc": {
       "tieuDe": "Filter the log",
       "hanhDong": "Action",
@@ -2942,7 +2949,23 @@
       "membership": "Member",
       "invite": "Invite code",
       "term": "Term",
-      "question": "Question"
+      "question": "Question",
+      "session_day": "Session",
+      "club": "Club",
+      "club_staff": "Club teacher",
+      "reserve_group": "Reserve group",
+      "reserve_member": "Reserve group member",
+      "challenge": "Challenge",
+      "ma_dang_nhap": "Sign-in code",
+      "guardian_link": "Parent link",
+      "app_setting": "System setting",
+      "club_event": "Club event",
+      "appeal": "Data error report",
+      "seat_offer": "Seat offer",
+      "parent_link_code": "Parent link code",
+      "consent": "Data consent",
+      "club_ban_giao": "Handover note",
+      "school_application": "School application"
     },
     "nguoiLam": "By: {ma}",
     "heThong": "System",
@@ -2956,7 +2979,6 @@
       "sau": "Next page",
       "so": "Page {so}"
     },
-    "chuoiTieuDe": "Check whether the log was altered",
     "chuoiHopLe": "{n} rows checked: none edited, and none removed from the middle. To see whether the last rows were removed, compare the hash below with the one you noted last time.",
     "chuoiDut": "The log looks altered at row {so}: {lyDo}. Please tell a ClubMatch admin.",
     "chuoiCu": "{n} older rows were written before this feature existed and cannot be checked.",
@@ -2968,7 +2990,8 @@
     },
     "chuoiLoi": "The log could not be checked. Try again later.",
     "kiemChuoi": "Check the log",
-    "kiemChuoiMoTa": "Recompute the hash of every row to see whether any was edited or removed."
+    "kiemChuoiMoTa": "Recompute the hash of every row to see whether any was edited or removed.",
+    "chuaKiem": "Not checked"
   },
   "bs2": {
     "tieuDe": "Round 2: pick clubs with free seats",
@@ -3014,7 +3037,7 @@
     },
     "admin": {
       "tieuDe": "Round 2 for students without a club",
-      "moTa": "Round 2 places students without a club into free seats, using the same lottery numbers and scores. Round 1 seats stay as they are.",
+      "moTa": "Uses the same lottery numbers and scores as round 1. Round 1 seats stay as they are.",
       "moTrang": "Round 2 (students without a club)",
       "sauCongBo": "Round 2 can only open after round 1 results are published.",
       "trangThai": "Status",
@@ -3032,7 +3055,6 @@
       "cotDangGiu": "Held",
       "cotLoiMoi": "Unanswered offers",
       "cotConLai": "Left",
-      "hanhDong": "Actions",
       "hanTuChon": "Deadline (Vietnam time, optional)",
       "mo": "Open round 2",
       "moLai": "Reopen",
@@ -3080,8 +3102,13 @@
         "khongAiDoi": "Nobody moves in this run.",
         "cotClbMoi": "New club",
         "congBo": "Publish Second chance",
-        "congBoGhiChu": "After publishing, placed students move at once and leave every waiting list. The teachers of both clubs and the parents are told."
-      }
+        "congBoGhiChu": "After publishing, placed students move at once and leave every waiting list. The teachers of both clubs and the parents are told.",
+        "tomTatCho": "{n} clubs",
+        "tuyChon": "Options",
+        "tuyChonTt": "Leaving cap: {tran}, absent: {vang}"
+      },
+      "datHan": "Set a deadline",
+      "tomTatCho": "{n} seats in {clb} clubs"
     },
     "ketQua": {
       "nhan": "Round 2",
@@ -3221,10 +3248,8 @@
   "bs3": {
     "bienBan": {
       "tieuDe": "Lottery record",
-      "lede": "The lottery seed, the data hashes, and how many results were decided by lottery or by data. Print or save as PDF for your records.",
       "veXep": "Back to club allocation",
       "inPdf": "Print or save as PDF",
-      "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog.",
       "chinhThuc": "Official result, chosen at {luc}.",
       "moPhong": "Trial run at {luc}, not the official result.",
       "chonLan": "Choose a run",
@@ -3257,7 +3282,7 @@
       "nguoiLap": "Prepared by",
       "nguoiChungKien": "Witness",
       "ngayKy": "Date",
-      "pt": "{n} ({pt} percent)"
+      "pt": "{n} ({pt})"
     },
     "phieu": {
       "tieuDe": "Result explanation slip",
@@ -3285,10 +3310,8 @@
     },
     "baoCao": {
       "tieuDe": "Term summary report",
-      "lede": "First and second choice rates, students without a seat, the waiting list, data error reports and feedback, on one page.",
       "veXep": "Back to club allocation",
       "inPdf": "Print or save as PDF",
-      "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog.",
       "soThat": "Numbers from the official result.",
       "moPhong": "Numbers from a trial run, not the official result.",
       "xepHang": "Allocation result",
@@ -3298,7 +3321,7 @@
       "nvSau": "Got third choice or lower",
       "tuDo": "Placed in a Free club",
       "chuaCo": "Not placed",
-      "pt": "{n} ({pt} percent)",
+      "pt": "{n} ({pt})",
       "cho": "Waiting list",
       "choXep": "Students waiting",
       "choGiu": "Seats held for offers",
@@ -3323,7 +3346,7 @@
   "xoaDuLieu": {
     "quayLai": "Back to admin",
     "tieuDe": "Delete student data",
-    "lede": "When a student or their family asks, the student's data is hidden at once and deleted for good after 30 days. It can be cancelled within those 30 days.",
+    "lede": "For when a student or their family asks. It can be cancelled within 30 days.",
     "taoTieuDe": "Send a deletion request",
     "buoc1": "Right away: the student disappears from every list; name, student code and class are set aside.",
     "buoc2": "After 30 days: registration, work, scores, attendance, parent links and uploaded files are deleted for good.",
@@ -3370,12 +3393,12 @@
       "tieuDe": "Emergency access by ClubMatch admins",
       "rong": "None yet.",
       "dong": "{luc}: {ly_do}"
-    }
+    },
+    "dangMo": "Open now"
   },
   "maDangNhap": {
     "title": "Personal sign-in codes",
-    "moTa": "Every student and teacher on the list gets a code to sign in without email. Codes appear only once, in the PDF that downloads when you issue them. ClubMatch stores only a hash and cannot show a code again, so keep that file safe.",
-    "dem": "{co} of {tong} people have a code.",
+    "moTa": "Sign in without email. A code appears only once, in the PDF downloaded on issue; ClubMatch cannot show it again, so keep that file safe.",
     "nutPhat": "Issue codes for {n} people without one (download PDF)",
     "daDuHet": "Everyone on the list already has a code.",
     "capLaiTitle": "Reissue",
@@ -3395,7 +3418,8 @@
       "giuKin": "Keep this code private. If you lose it, ask your school admin for a new one.",
       "trang": "Page {n}",
       "tenTep": "sign-in-codes"
-    }
+    },
+    "tinhTrang": "{co} of {tong} have a code"
   },
   "vao": {
     "title": "Sign in with your personal code",

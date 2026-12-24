@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangClb from "@/components/ho_so/HangClb";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import EmptyState from "@/components/ui/EmptyState";
@@ -32,7 +33,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="page-head">
         <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("tinhHinh.tieuDe")}</h1>
-        <p className="lede">{t("tinhHinh.lede")}</p>
       </div>
     </>
   );
@@ -74,10 +74,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </details>
           </section>
           {conLai.length > 0 && (
-            <section className="section" aria-labelledby="th-con-lai">
-              <h2 id="th-con-lai">{t("tinhHinh.conLai", { n: conLai.length })}</h2>
-              <ul className="hang-ds">{conLai.map(hang)}</ul>
-            </section>
+            <div className="hang-gap-ds" style={{ maxInlineSize: "none" }}>
+              <HangGap nhom="th" ten={t("tinhHinh.conLai", { n: conLai.length })}>
+                <ul className="hang-ds">{conLai.map(hang)}</ul>
+              </HangGap>
+            </div>
           )}
         </>
       )}

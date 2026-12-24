@@ -37,8 +37,9 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("cho.veXep")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.name}</p>
+        <p className="eyebrow">{o.data.name}, {hk.name}</p>
         <h1>{t("cho.tieuDe")}</h1>
         <p className="lede">{t("cho.lede", { gio: HAN_LOI_MOI_GIO })}</p>
       </div>
@@ -88,7 +89,6 @@ export default async function Page({ params, searchParams }: {
           </table>
         </div>
       )}
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("cho.veXep")}</a></p>
     </div>
   );
 }
