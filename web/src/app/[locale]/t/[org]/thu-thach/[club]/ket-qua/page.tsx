@@ -1,3 +1,4 @@
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import NhapCsv from "@/components/thu_thach/NhapCsv";
@@ -110,7 +111,7 @@ export default async function Page({ params, searchParams }: {
                       <td className="cot-so">{m.n_seen}</td>
                       <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
                       <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
-                      <td>{m.flags.map((f) => t(`co.${f}`)).join("; ")}</td>
+                      <td>{m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(locale, f === "too_easy" ? 90 : 20) })).join("; ")}</td>
                       {admin && (
                         <td>
                           <details className="gy-mo">

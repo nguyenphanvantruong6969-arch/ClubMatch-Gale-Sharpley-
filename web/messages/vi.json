@@ -749,7 +749,7 @@
       "daBatChiDoc": "Đã bật chế độ chỉ đọc.",
       "daTatChiDoc": "Đã tắt chế độ chỉ đọc.",
       "tvDaLuuLop": "Đã lưu lớp chủ nhiệm.",
-      "daXepThu": "Đã xếp thử: {pt} phần trăm vào nguyện vọng 1, còn {chua} lượt chưa có chỗ.",
+      "daXepThu": "Đã xếp thử: {pt} vào nguyện vọng 1, còn {chua} lượt chưa có chỗ.",
       "daChonLanXep": "Đã chọn lần xếp này để công bố.",
       "daGuiPhanHoi": "Đã lưu câu trả lời.",
       "daGuiKhieuNai": "Đã gửi đơn. Nhà trường sẽ trả lời trong ứng dụng.",
@@ -1173,7 +1173,6 @@
       "cotNv23": "NV 2–3",
       "cotTuDo": "Tự do",
       "cotChuaXep": "Chưa xếp",
-      "cotTrangThai": "Trạng thái",
       "daChon": "Đã chọn",
       "moiNhat": "Mới nhất",
       "chonNut": "Chọn công bố",
@@ -1507,7 +1506,7 @@
       "cachTinh": "Khi nào một câu lạc bộ cần xem?",
       "cach": {
         "lau": "Từ 14 ngày trở lên chưa ai ghi điểm danh. Câu lạc bộ chưa có buổi nào thì đếm từ ngày công bố kết quả hoặc ngày bắt đầu lịch sinh hoạt.",
-        "giam": "Tỉ lệ có mặt của 3 buổi gần nhất thấp hơn 3 buổi trước đó từ 15 điểm phần trăm.",
+        "giam": "Tỉ lệ có mặt của 3 buổi gần nhất thấp hơn 3 buổi trước đó từ 15 điểm trở lên (thang 100).",
         "vang": "Ít nhất 3 học sinh và một phần năm câu lạc bộ vắng không phép từ 2 trong 3 buổi gần nhất.",
         "luuY": "Chưa ghi điểm danh không có nghĩa là câu lạc bộ ngừng sinh hoạt."
       }
@@ -2124,8 +2123,8 @@
     },
     "co": {
       "negative_discrimination": "Học sinh điểm thấp làm đúng nhiều hơn: câu có thể sai",
-      "too_easy": "Quá dễ (hơn 90 phần trăm đúng)",
-      "too_hard": "Quá khó (dưới 20 phần trăm đúng)"
+      "too_easy": "Quá dễ (đúng hơn {pt})",
+      "too_hard": "Quá khó (đúng dưới {pt})"
     },
     "kq": {
       "title": "Kết quả thử thách: {clb}",

@@ -749,7 +749,7 @@
       "daBatChiDoc": "Read-only mode is on.",
       "daTatChiDoc": "Read-only mode is off.",
       "tvDaLuuLop": "Homeroom classes saved.",
-      "daXepThu": "Trial run done: {pt} percent got their first choice, {chua} placements have no seat.",
+      "daXepThu": "Trial run done: {pt} got their first choice, {chua} placements have no seat.",
       "daChonLanXep": "This run is chosen for publishing.",
       "daGuiPhanHoi": "Answer saved.",
       "daGuiKhieuNai": "Report sent. The school will reply in the app.",
@@ -1173,7 +1173,6 @@
       "cotNv23": "2nd–3rd",
       "cotTuDo": "Free club",
       "cotChuaXep": "No seat",
-      "cotTrangThai": "Status",
       "daChon": "Chosen",
       "moiNhat": "Latest",
       "chonNut": "Choose to publish",
@@ -1507,7 +1506,7 @@
       "cachTinh": "When does a club need a look?",
       "cach": {
         "lau": "Nobody has recorded attendance for 14 days or more. A club with no session yet is counted from the publication date or the start of the club calendar.",
-        "giam": "The attendance rate of the last 3 sessions is at least 15 points below the 3 before.",
+        "giam": "The attendance rate of the last 3 sessions is at least 15 points (out of 100) below the 3 before.",
         "vang": "At least 3 students and one fifth of the club missed 2 or more of the last 3 sessions without leave.",
         "luuY": "Missing attendance does not mean the club has stopped meeting."
       }
@@ -2124,8 +2123,8 @@
     },
     "co": {
       "negative_discrimination": "Low scorers did better on it: the question may be faulty",
-      "too_easy": "Too easy (over 90 percent correct)",
-      "too_hard": "Too hard (under 20 percent correct)"
+      "too_easy": "Too easy (over {pt} correct)",
+      "too_hard": "Too hard (under {pt} correct)"
     },
     "kq": {
       "title": "Challenge results: {clb}",
