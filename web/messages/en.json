@@ -2871,7 +2871,7 @@
       "nguoiNop": "Sent by {ten} ({email}), {chuc_vu}",
       "emailDaXacMinh": "Email verified",
       "emailChuaXacMinh": "Email NOT verified",
-      "chiTiet": "About {so} students · sent {ngay}",
+      "chiTiet": "About {so} students, sent {ngay}",
       "slug": "School address",
       "duyet": "Approve",
       "lyDo": "Reason for declining",

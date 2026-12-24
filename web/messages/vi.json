@@ -2871,7 +2871,7 @@
       "nguoiNop": "Người gửi: {ten} ({email}), {chuc_vu}",
       "emailDaXacMinh": "Email đã xác minh",
       "emailChuaXacMinh": "Email CHƯA xác minh",
-      "chiTiet": "Khoảng {so} học sinh · gửi {ngay}",
+      "chiTiet": "Khoảng {so} học sinh, gửi {ngay}",
       "slug": "Đường dẫn của trường",
       "duyet": "Duyệt",
       "lyDo": "Lý do từ chối",

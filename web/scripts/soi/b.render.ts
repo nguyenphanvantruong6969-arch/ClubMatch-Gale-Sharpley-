@@ -88,7 +88,7 @@ it("thoả thuận, nhật ký, xoá dữ liệu", async () => {
 });
 
 /* ---- vòng 2 ---- */
-function vong2(phase: string, tt: string | null, doi = false, so = 40) {
+function vong2(phase: string, tt: string | null, so = 40) {
   datRest(chung(phase, {
     allocation_run: so ? [{ id: id(900), created_at: "2026-12-20T02:00:00Z", stats: { so_dong: so, so_xin: so, da_xep: so - 4, chua_xep: 4, bi_chan: 2 } }] : [],
     session_day: BUOI,
@@ -106,11 +106,11 @@ function vong2(phase: string, tt: string | null, doi = false, so = 40) {
 
 it("vòng 2", async () => {
   const m = await import("../../src/app/[locale]/a/[org]/hoc-ky/[term]/vong-2/page");
-  vong2("PUBLISHED", null, false, 0); await ve("b_v2_chua_mo", trang(m));
-  vong2("PUBLISHED", "mo", false, 0); await ve("b_v2_mo", trang(m));
+  vong2("PUBLISHED", null, 0); await ve("b_v2_chua_mo", trang(m));
+  vong2("PUBLISHED", "mo", 0); await ve("b_v2_mo", trang(m));
   vong2("PUBLISHED", "dong"); await ve("b_v2_xem_truoc", trang(m));
-  vong2("MONITORING", null, true, 0); await ve("b_dc_chua_mo", trang(m, { pv: "doi_clb" }));
-  vong2("MONITORING", "dong", true); await ve("b_dc_xem_truoc", trang(m, { pv: "doi_clb" }));
+  vong2("MONITORING", null, 0); await ve("b_dc_chua_mo", trang(m, { pv: "doi_clb" }));
+  vong2("MONITORING", "dong"); await ve("b_dc_xem_truoc", trang(m, { pv: "doi_clb" }));
 });
 
 it("khiếu nại, đổi chỗ, danh sách chờ", async () => {
