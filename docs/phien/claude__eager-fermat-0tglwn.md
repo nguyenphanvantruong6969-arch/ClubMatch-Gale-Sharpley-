@@ -11,29 +11,21 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - [x] Scene 3a: term, 2 days, 6 clubs created
 - [x] Scene 3b: assign teachers, approve Robotics, teacher setup form, quiz for Robotics
 - [x] Scene 4: open the portal, 48 students log in with codes on /vao and submit
-- [ ] Scene 5: close, demand review (CT2), trial runs, publish
-- [ ] Scene 6: results, appeals, waitlist, round 2, attendance, QL1 to QL6 pages, archive, copy the term
-- [ ] Report to Truong
+- [x] Scene 5: close, demand review (CT2), trial runs, publish
+- [x] Scene 6: results, appeals, waitlist, round 2, attendance, QL1 to QL6 pages, archive, copy the term
+- [x] Report to Truong (2026-12-24)
 
-## Current state (2026-12-23, about 15:40 UTC)
-- Done: DT1 (school admin could not create a term) and DT2 (staff had no name) fixed with tests.
-- Checks run: vitest 1280 passed, lint, typecheck; RLS files listed in web.yml before this branch: 2307 passed with the DT2
-  migration present; DT2's own file: 8 passed. `next build` not run locally.
-- Rehearsal: phase OPEN, 48 of 48 students logged in by code (8 at a time) and 48 of 48 submitted. 35 quizzes taken. Trial run OK (phase
-  DEMAND_REVIEW). Next: choose the run, publish, scene 6.
-- DT5 fixed: after submitting, the "Việc cần làm" block still said "not submitted" (router.refresh added).
-- Full local RLS matrix with DT2 and DT3: 2320 passed.
-- DT7 fixed: the engine normalises day labels, the web looked them up by the original label, so every natural label failed.
-- DT6 NOT fixed: the student quiz list shows only the closing hour (`s/[org]/thu-thach/page.tsx`, gioVn), not the date.
-- Seen, not fixed: quiz option ids sent to the browser are the teacher's original order.
-- Local engine needs `python3 web/scripts/dong_goi_dong_co.py` first (git-ignored output).
-- DT4 NOT fixed: PRECHECK to OPEN passes although the Robotics quiz is short of questions (needs 3 easy, has 0; the 3 saved ones are
-  "Vừa"). `kiem_tra_chuyen` only checks setup_answers. Check what a student sees, then gate it in SQL.
-- Medals are only for LIMITED and SELECTIVE clubs; giving one to a FREE club returns `khong_du_quyen` (correct behaviour).
-- DT3 found and fixed: on Neon, `auth.uid()` returns null on the first call of every new database connection, and a statement that
-  merely mentions it reads empty claims too. `app.uid()` now reads `request.jwt.claims` only. Never put `auth.*` back in its body.
-  Measured on the test branch right after a compute restart: all first calls failed before, 25 of 25 correct after.
-- DT2 and DT3 migrations are on the test branch only.
+## Current state (2026-12-24, about 00:15 UTC)
+- One full term rehearsed on the test branch: 48/48 logins and submissions, 35/35 quizzes, 96/96 placed, 40/40 pages opened after
+  publishing; appeal, seat return, next offer, attendance, QL1 to QL6, archive and term copy OK (mostly through the API). Round 2,
+  parents and the week 3 survey were not exercised beyond opening their pages.
+- PR 160 holds DT1, DT2, DT3, DT5, DT7. CI was fully green on d647b5eb; this handoff commit restarts it. The PR title and body do not
+  mention DT7 yet.
+- The merge call was blocked twice by the auto mode check. PR 160 is NOT merged. Do not work around the block.
+- DT2 and DT3 migrations are on the Neon test branch only. Truong has not answered about the main branch.
+- Tests: full RLS matrix 2320 passed with DT2 and DT3; full vitest ran locally before DT5 and in CI after DT7.
+- Open bugs: DT4 (portal opens although a SELECTIVE quiz is short of questions; `kiem_tra_chuyen` checks only setup_answers; students get
+  `ngan_hang_thieu`); DT6 (`s/[org]/thu-thach/page.tsx` shows the closing hour without the date).
 
 ## Decisions and gotchas
 - Truong first asked why, then allowed suspending the TEST branch compute (ep-soft-mouse-bi7l79ly). That covers nothing on main.
@@ -47,21 +39,29 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - The fake accounts `dientap.{pa,ad,gv1,gv2,cn}@clubmatch.invalid` have random passwords kept in the same place.
 - School application needs a verified email: set `emailVerified` on the fake accounts by SQL.
 - Phase gates need 5 days (OPEN), 48 h (DEMAND_REVIEW), 3 days (APPEAL): move `term.phase_changed_at` back on the test branch.
+- Never put `auth.*` in the body of `app.uid()`: on Neon a statement that mentions it breaks the first call of a new connection.
+- Medals are only for LIMITED and SELECTIVE clubs. The local engine needs `python3 web/scripts/dong_goi_dong_co.py` first.
 - After a server action, wait for `?ok=` / `?loi=` in the URL before reading the page.
 - `next dev` writes `web/AGENTS.md`: delete it, do not commit it.
 
 ## Next steps
-1. Drive the PR for DT1 to DT3.
-2. Continue at scene 3b.
-3. Look into: the cookie bar covers the sticky "Tiếp tục" button on a 360 px phone until a choice is made; middle dots (U+00B7) still in UI text (/super, member list, code sheets), which Truong banned; the CSV import page
-   says the email column is required although personal codes are meant for students without email.
-4. Ask Truong before applying DT2 and DT3 on the main Neon branch.
+1. PR 160: CI on the new head, then the merge (needs Truong to allow it).
+2. If Truong says yes: apply `20261225100000_dt2_ho_so_ten.sql`, then `20261225110000_dt3_uid_ket_noi_moi.sql` on the main Neon
+   branch, back up first, then refresh the Data API and compare functions with the repo.
+3. DT4 and DT6.
+4. Small: teacher quiz result page logs FORMATTING_ERROR (`csv_co_loi` used without `so_loi`, probably needs `t.raw`); /lich overflows
+   12 px at 360 px (visually-hidden labels inside the scrolling table); cookie bar covers "Tiếp tục" on phones.
+5. Check: middle dots (U+00B7) in UI text; the CSV import page says email is required; quiz option ids sent to the browser are the
+   teacher's original order.
 
 ## Files touched
 - web/src/lib/db/rest.ts: `insertKhongDoc` (no row returned)
 - web/src/app/[locale]/a/[org]/hoc-ky/actions.ts: term creation uses it
 - web/neon/migrations/20261225100000_dt2_ho_so_ten.sql: profile on joining, plus backfill
 - web/tests/rest.test.ts, tests/test_dt2_ho_so_ten.py, .github/workflows/web.yml: tests
+- web/neon/migrations/20261225110000_dt3_uid_ket_noi_moi.sql, tests/test_dt3_uid_ket_noi_moi.py: DT3
+- web/src/components/dang_ky/DangKyForm.tsx, web/tests/dang_ky.test.ts: DT5
+- web/api/phan_bo/chay.py, web/src/lib/phan_bo/ket_qua.ts, tests/test_c1_phan_bo_dong_co.py, web/tests/phan_bo.test.ts: DT7
 - CHANGELOG.md, docs/ke_hoach/TIEN_DO.md
 
 ## Session log (append only, newest last)
@@ -69,3 +69,4 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 |---|---|---|---|
 | 2026-12-23 | Opus | DT3 reproduced and fixed | see Current state |
 | 2026-12-23 | Opus | 7 migrations on main Neon; rehearsal scenes 1 to 3a; DT1, DT2 | rehearsal unfinished |
+| 2026-12-24 | Opus | scenes 3b to 6, DT3, DT5, DT7 | rehearsal finished, PR 160 not merged |
