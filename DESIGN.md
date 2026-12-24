@@ -250,6 +250,7 @@ actions and only the row that needs attention gets a button; destructive actions
 keep the words that state a consequence («Xoá cả thử thách này», «Gửi cho 32 học sinh»). Every function, confirmation, no-JS path and keyboard path stays;
 no auto-submit on change.
 - **Focus:** 3px Focus Indigo outline, 2px offset. Never remove outline.
+- **Pressed:** color step at once, in the stylesheet, so it works before scripts load (law L1 in section 8).
 - **Loading:** label stays; button disabled only after a valid submit. States change color only, never size.
 
 ### Chips
@@ -391,7 +392,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L17 are below.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -454,9 +455,10 @@ standard or platform guideline, not an experiment). Rules and numbers marked †
 
 | Law | Rule here | Check | Applies to | Source and evidence |
 |---|---|---|---|---|
-| **L1. Response-time limits, Doherty Threshold** | A press is visible within 100 ms. Within 400 ms there is a result, a skeleton or a waiting state. From 1 s the wait shows on the thing that was pressed; from 10 s L3 applies. A waiting marker may start late, up to 400 ms, so that a fast answer does not flash. | On a throttled network: something changes within 100 ms, and no control looks idle after 400 ms while its work runs. | Every button, link, tile and form | [NN/g](https://www.nngroup.com/articles/website-response-times/) for 0.1, 1 and 10 s; [Doherty](https://lawsofux.com/doherty-threshold/) for 400 ms (IBM, 1982). Strong; 400 ms is a target, not a cliff. |
+| **L1. Under 0.1 s, always** (response-time limits, Doherty Threshold) | Every press shows a reaction on the pressed control in under 100 ms, whether or not content or scripts have loaded (Truong, 2026-12-24). Within 400 ms there is a result, a skeleton or a waiting state. From 1 s the wait shows on the thing that was pressed; from 10 s L3 applies. A waiting marker may start late, up to 400 ms, so that a fast answer does not flash; the press reaction never waits. | With scripts blocked, and again with the processor slowed 4 times†: the first changed frame comes under 100 ms after the press. No control looks idle after 400 ms while its work runs. | Every button, link, tile, tab and form. How: «Under 0.1 s» below | [Kaaresoja 2014](https://consensus.app/papers/details/w:a7d85a09-5207-4b03-9995-d5f6dc969c47/?utm_source=claude_desktop): visual feedback on touch buttons best at 30 to 85 ms, rated worse from 100 to 150 ms; [NN/g](https://www.nngroup.com/articles/website-response-times/) for 0.1, 1 and 10 s; [Doherty](https://lawsofux.com/doherty-threshold/) for 400 ms (IBM, 1982). Strong. |
 | **L2. Visibility of system status** | Every submit has three visible states: ready, working, then done or failed. Working blocks a second press; label and size stay. Done or failed appears where the reader is looking, with `role="status"` or `role="alert"`. | Submit buttons without a working state: 0 (search forms excepted). At 360 × 640 the message is in view without scrolling. | Every form; first the registration form, attendance, members, trial run | [Nielsen, heuristic 1](https://www.nngroup.com/articles/ten-usability-heuristics/); [WCAG 4.1.3](https://www.w3.org/WAI/WCAG21/Understanding/status-messages). Standard. |
 | **L3. Honest waiting** (percent-done, labor illusion) | A wait that can pass 10 s says what is running and how long it has run. A step or a percentage appears only when the server reports it. Never fake progress and never add a delay to look thorough. | Every step name or percentage on screen maps to a server event; no progress is driven by a timer. | Trial run, PDF export, list import | [Myers 1985](https://consensus.app/papers/details/w:7264a063-41a4-4359-9634-890a44e35cc3/?utm_source=claude_desktop), [Buell and Norton](https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.1110.1376). Strong that people like to see progress; the second was tested on travel and dating sites. |
+| **L18. Skeleton for every content load** | When content is not there yet, the page shows a skeleton in the shape of that page (Truong, 2026-12-24: «khi load thì phải có kiểu skeleton»). What is already known (tabs, back link, title) is real and works at once. | Every route has a skeleton of its own shape group. Layout shift while loading is at most 0.1, and the title and first row move at most 8px†. | Every page; shapes and rules in «Skeletons» below | Mixed on speed: static placeholders do not always feel faster ([a 2026 comparison](https://consensus.app/papers/details/w:fa5617c5-2525-4aee-af18-9caf2ec353ed/?utm_source=claude_desktop), 20 people, preferred content that arrives part by part). A page that looks real and accepts presses early [beat both skeleton and spinner](https://consensus.app/papers/details/w:f41db219-b8e5-4b94-a5d8-a8ee89698113/?utm_source=claude_desktop), hence the real tabs and title. |
 
 **Choosing and reading**
 
@@ -477,6 +479,16 @@ standard or platform guideline, not an experiment). Rules and numbers marked †
 | **L11. Tesler's Law, Postel's Law** | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. Accept what people really type or paste, then store one clean form. | A code pasted with spaces, dashes or lower case works. A field the system already knows is prefilled. | Personal code, invite code, list import, term setup | [Laws of UX](https://lawsofux.com/). Standard. |
 | **L12. Error prevention, user control** | A step that changes or deletes someone's data can be undone, is checked first, or asks once and names what will be lost. Cancel is always visible. | Each delete, publish and submit meets at least one of the three. | Deleting, publishing, submitting, withdrawing | [WCAG 3.3.4](https://www.w3.org/WAI/WCAG21/Understanding/error-prevention-legal-financial-data); [Nielsen, heuristics 3 and 5](https://www.nngroup.com/articles/ten-usability-heuristics/). Standard. |
 
+**Personal and positive**
+
+Truong, 2026-12-24: «khi tương tác, ng dùng nên cảm thấy personal, positive và responsive». Responsive is L1, L2 and L18. The other two come from content, not from
+familiar address: rule 8 (no «bạn», no exclamation marks) stays.
+
+| Law | Rule here | Check | Applies to | Source and evidence |
+|---|---|---|---|---|
+| **L19. Personal: use what is already known** | A portal home opens with the reader's own situation: form state, club, day, deadline («Phiếu đã nộp lúc 20:14, còn sửa được đến 17:00 ngày 28/12»). A name appears where it identifies someone (account, the child on a parent page, a roster), never as a greeting. Drafts, theme and language are still there next time. No new student data, no guess about a student, no comparison with other students. | Each home shows at least one fact about that reader without scrolling at 360 × 640. Every such fact comes from a field that the reader or the school entered. A reload or an error loses no typed text. | Portal homes, registration, parent page, notifications | [NN/g](https://www.nngroup.com/articles/customization-personalization/): useful without effort, unsettling when a system seems to know too much. [Kim 2025](https://consensus.app/papers/details/w:872e632c-c843-4bd9-9dd6-805a0a85477e/?utm_source=claude_desktop): where people worry about privacy, using context did better than using identity. Mixed; tested on adults and marketing messages. |
+| **L20. Positive: name the result and the way forward** | A confirmation names the thing that is done, and the next step if there is one («Đã lưu điểm danh Thứ tư», not «Đã lưu.»). An error starts from what can be done now and keeps what was typed (rule 4). An empty page says it is fine, or gives the first step. A result page has the same layout, motion and loading shape for every outcome: reason, then next option. No confetti, no congratulations (L10). | Confirmations that do not name their object: 0. Words of blame in `messages/`: 0. Screens for «có chỗ» and «chưa có chỗ» use the same component and the same motion. | Every message, first the save and submit confirmations | [NN/g](https://www.nngroup.com/articles/error-message-guidelines/): positive, nonjudgmental, constructive, no jokes in errors; [NN/g on tone](https://www.nngroup.com/articles/tone-voice-users/): trust mattered more than friendliness. Standard. |
+
 **Color and dark theme**
 
 | Law | Rule here | Check | Applies to | Source and evidence |
@@ -489,11 +501,53 @@ standard or platform guideline, not an experiment). Rules and numbers marked †
 
 | Law | Rule here | Check | Applies to | Source and evidence |
 |---|---|---|---|---|
-| **L16. Safe motion** | With reduced motion nothing slides, spins, zooms or springs, and every state still shows through color, opacity and words. Nothing moves for more than 5 s beside other content, except a waiting marker while the reader waits. | Emulate reduced motion: no `transform` or `translate` animation runs and each state can still be told apart (`chuyen_dong.test.ts`). | Every animation | [WCAG 2.3.3](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions), [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide). Standard. |
-| **L17. Short, cheap motion** | In portals motion only answers an action: 150 to 250 ms, 300 ms at most when a panel opens, ease-out. A press sinks 1 to 3 % and moves nothing beside it. Animate `transform` and `opacity`; a loop never animates anything else. | No portal transition above 300 ms, except the theme switch (PX23); no `@keyframes` loop touches size, position or background. | Portals; the public site keeps PX19 to PX21 | [web.dev](https://web.dev/articles/animations-guide) for cost; in [Ge 2024](https://consensus.app/papers/details/w:ce6621cb-107f-42fb-81ab-eb9eb1af4a81/?utm_source=claude_desktop) the delay after a press mattered to perceived smoothness, so shorten the wait before polishing the animation. Mixed. |
+| **L16. Safe motion** | With reduced motion nothing slides, spins, zooms or springs, and every state still shows through color, opacity and words. Nothing moves for more than 5 s beside other content, except a waiting marker while the reader waits. A skeleton pulses three times, then holds still. | Emulate reduced motion: no `transform` or `translate` animation runs and each state can still be told apart (`chuyen_dong.test.ts`). | Every animation | [WCAG 2.3.3](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions), [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide). Standard. |
+| **L17. Short, cheap motion** | In portals motion only answers an action: 150 to 250 ms, 300 ms at most when a panel opens, ease-out. A press shows at once (0 ms in, 150 ms out), sinks 1 to 3 % and moves nothing beside it. Animate `transform` and `opacity`; a loop never animates anything else. | No portal transition above 300 ms, except the theme switch (PX23); no `@keyframes` loop touches size, position or background. | Portals; the public site keeps PX19 to PX21 | [web.dev](https://web.dev/articles/animations-guide) for cost; in [Ge 2024](https://consensus.app/papers/details/w:ce6621cb-107f-42fb-81ab-eb9eb1af4a81/?utm_source=claude_desktop) the delay after a press mattered to perceived smoothness, so shorten the wait before polishing the animation. Mixed. |
 
 Also keep in mind: **Prägnanz, Occam's Razor** (remove an element; if nobody misses it, leave it out) and the **Aesthetic-Usability Effect** (a nice page can hide a
 usability problem: test the task, not the look).
+
+#### Under 0.1 s, loaded or not (L1)
+Measured on 2026-12-24 in headless Chromium on a test page whose script never finished loading, eight presses each. Today's button style starts after 13 to 32 ms and, because of its
+150 ms transition, is 90 % done after 63 to 81 ms. With no transition on the way in, it is done after 1 to 15 ms, also with the processor slowed 4 times. When a script kept the browser
+busy for 400 ms, both styles showed nothing for 384 to 402 ms. So a stylesheet is enough before scripts load, and long scripts are the real risk. Not measured on a real phone.
+
+1. **Reaction in the stylesheet.** Every pressable thing (`.btn`, `.link-btn`, tile, tab, link row, icon button, `summary`) has an `:active` style: the fill or text steps one shade
+   and, when motion is allowed, sinks. No transition on the way in. No script is needed, so it works before the page has finished loading.
+2. **Reduced motion keeps the color step.** The reaction must be visible without movement. A new color pair goes into `px2_che_do_toi.test.ts` first (L13).
+3. **iPhone.** Safari applies `:active` only when the page listens for touch ([web.dev](https://web.dev/articles/add-touch-to-your-site)), and the base stylesheet turns the browser's own
+   tap highlight off. Keep a tap highlight (`--ink-tint`) so that a press shows before scripts arrive. Confirm on a real iPhone.
+4. **The browser is free to answer.** No script task longer than 50 ms† while a page starts, with the processor slowed 4 times†. A press handler changes the screen first and works after
+   ([web.dev](https://web.dev/articles/optimize-inp)).
+5. **No gap after the press.** The pressed control stays marked until the new page, its skeleton or the working state (L2) is on screen.
+6. **No press is lost.** Links and forms work before scripts load ([React](https://react.dev/reference/react-dom/components/form)). A control that needs a script appears only when it works.
+7. **`touch-action: manipulation`** on controls, so that the browser does not wait for a double tap.
+8. **Measure it.** A Playwright test presses one control of each kind with scripts blocked, then with the processor slowed 4 times, and fails at 100 ms. Google calls 200 ms good for real
+   visits ([INP](https://web.dev/articles/inp)); measuring real visits of students would be new data collection, so it needs its own decision.
+
+One limit is honest to state: a button can react only once it has been drawn. The time before that belongs to the skeleton.
+
+#### Skeletons (L18)
+| Shape | Pages | What it draws |
+|---|---|---|
+| **Form of choices** | `s/[org]` | Real tabs and title, day line, four tile rows, room for the bottom bar |
+| **Result** | `s/[org]/ket-qua`, `vong-2` | Real title, one neutral block per day. The same for every outcome: it never hints at a result |
+| **Rows** | notifications, clubs, events, challenges, members | Real title, five rows: a name bar and a short state bar at the end |
+| **Attendance** | `diem-danh/[club]` | Title and date bars, eight rows: a name and the place of the attendance control |
+| **Table** | `tien-do`, `phan-bo`, `cong-bang`, `danh-sach`, `bao-cao`, `nhat-ky` | Real title and column heads, six rows |
+| **Two columns** | `a/[org]`, `t/[org]`, `hoc-ky/[term]` | Real title, main column with steps, side column with link rows |
+| **Text or short form** | parent, profile, survey, public pages | Real title, one paragraph, three fields or lines |
+
+1. **Real first.** Tabs, back link and any title known from the address are real text. Only data is a bar. Nothing in a skeleton looks pressable unless it works.
+2. **Same grid.** It uses the page's own rows, column widths and `--tap` heights, and fills only the first screen.
+3. **Fast loads do not flash.** The real parts show at once; the bars fade in after 150 ms†. No minimum time on screen (L3).
+4. **Part by part.** Each section replaces its own bars when its data arrives; the slowest one does not hold back the rest.
+5. **Quiet pulse.** Opacity only, 1.6 s, three times, then still. No pulse with reduced motion ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)).
+6. **Words too.** From 1 s† «Đang tải» is visible in a reserved line; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
+   ([Roselli](https://adrianroselli.com/2020/11/more-accessible-skeletons.html)).
+7. **Screen readers.** Bars are `aria-hidden`, the region is `aria-busy`, and one `role="status"` says the words.
+8. **Dark.** The bar is a surface role, 3 to 8 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
+9. **Not for everything.** Sending a form uses the working state (L2). Refreshing data that is already on screen keeps the old data. A failed load becomes a message with «Tải lại».
 
 Left out on purpose: the Laws of UX advice that an added delay can raise trust (against L3).
 
@@ -502,6 +556,9 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 | Law | Today | To meet the law |
 |---|---|---|
+| L1 | `.btn` sinks 3 % over 150 ms with no color step; with reduced motion it moves 1px. Text actions, tiles, tabs and link rows have no press style. The tap highlight is off everywhere. | One `:active` rule for every pressable thing. |
+| L1, L18 | About 130 links between pages reload the whole page (`<a>`), so nothing is fetched ahead and the old page stands still until the server answers. | Use the app's `Link`; mark the pressed link until the page changes. |
+| L18 | Six `loading.tsx` files share one shape. Public pages have none. The portal frame waits for its consent check before any skeleton can show. | One shape per group; show the frame's skeleton while the check runs, and show no content before it passes. |
 | L2 | About 112 submit buttons in the portals have no working state (120 of 127, less 8 search forms). | One shared submit button built on `components/ui/Button.tsx`. |
 | L2, L10 | «Đã nộp phiếu» appears at the top of the form while the submit button is fixed at the bottom of the screen. | Confirm at the button. |
 | L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
@@ -509,16 +566,18 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L13 | Buttons that are off fade with `opacity` (0.45 and 0.55 in different files). | One grey pair for the off state. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
-| L17 | The skeleton loop animates its background. The seat bar animates its width, which section 5 allows because it is short and not a loop. | Move the skeleton to opacity. |
+| L17, L18 | The skeleton loop animates its background and never stops. The seat bar animates its width, which section 5 allows because it is short and not a loop. | Opacity pulse, three times. |
+| L20 | Some confirmations are bare («Đã lưu.»), and one message still says «không hợp lệ». | Name what was saved; reword the message. |
 | Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
-**Open:** the look of the waiting marker on a button waits for Truong. New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2 and L14 fix what must be true, not how it looks.
+**Open:** the look of the waiting marker on a button waits for Truong. New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Squint test: exactly one thing stands out, and it is the right one.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
+- [ ] Block scripts and press each kind of control: it reacts under 100 ms (L1). Load the page slowly: its own skeleton shows and nothing jumps (L18).
 - [ ] Press every submit on a slow network: it shows it is working, a second press does nothing, and the answer is in view (L1, L2).
 - [ ] Dark: nearer surfaces are lighter, and no decoration is brighter than the main button (L8, L14). Reduced motion: every state is still clear (L16).
 - [ ] Read every message aloud: does it say the next step, without blame?
