@@ -135,9 +135,9 @@ def test_dat_diem_san():
 
 def test_ly_do_hien_mot_chu_so_le():
     dong = {"outcome": "REJECTED", "reason": "SCORE", "cut_score": 7.3, "diem_em": 7.1}
-    assert "điểm chuẩn 7.3, điểm của học sinh 7.1" in fa_ly_do.cau_ly_do(dong, "CLB X")
+    assert "Điểm chuẩn là 7.3 và học sinh đạt 7.1" in fa_ly_do.cau_ly_do(dong, "CLB X")
     dong = {"outcome": "REJECTED", "reason": "SCORE", "cut_score": 8.0, "diem_em": 6}
-    assert "điểm chuẩn 8, điểm của học sinh 6" in fa_ly_do.cau_ly_do(dong, "CLB X")
+    assert "Điểm chuẩn là 8 và học sinh đạt 6" in fa_ly_do.cau_ly_do(dong, "CLB X")
     assert "mốc 5 điểm" in fa_ly_do.cau_ly_do({"outcome": "REMOVED", "reason": "BELOW_PASS", "cut_score": 5}, "X")
 
 

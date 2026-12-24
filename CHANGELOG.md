@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-24 — GG3: câu lý do kết quả viết liền mạch, web và động cơ cùng đổi
+
+- Câu giải thích kết quả FA-DAA viết thành câu đầy đủ, nối nguyên nhân với kết quả. Mã lý do, con số, kết quả xếp, CSV header và `app.db` không đổi.
+- Không nơi nào đọc ngược câu chữ. Lần xếp đã lưu trên web giữ câu cũ ở cột `reason` và được hiện nguyên văn.
+- `fa_ly_do.py`, `web/messages/{vi,en}.json`, `web/tests/fixtures/ly_do_mau.json`.
+- Tests: `tests/test_fa_ly_do.py`, `tests/test_fa_d7l_diem_le.py`, `tests/test_c2_ly_do.py`, `web/tests/ly_do.test.ts`.
+
 ## 2026-12-24 — GG2 (web): ít nút hơn, nút chính nổi bật, nền trắng ấm
 
 - Truong: «cố gắng ít nút nhất có thể», «mấy cái nút đó nên nổi bật», «thêm tí viền», «màu trắng hiện tại hơi sterile, áp dụng cách google sử dụng màu trắng».
