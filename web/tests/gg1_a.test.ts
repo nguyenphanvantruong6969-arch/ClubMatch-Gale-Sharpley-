@@ -23,7 +23,7 @@ vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ email: "qt@ex
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ refresh() {} }), notFound: () => {}, redirect: () => {} }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: object) => createElement("a", p), usePathname: () => "/", useRouter: () => ({}) }));
 vi.mock("@/app/[locale]/a/[org]/hoc-ky/actions", hoa.ten("chuyenGiaiDoanAction", "datXemTruocAction", "duyetClb", "ganGiaoVien", "goGiaoVien",
-  "themBuoi", "themClb", "themVaoNhom", "tangChoAction", "taoNhomDuTru", "xoaBuoi", "saoChepHocKyAction", "taoHocKy", "nhacDangKyAction"));
+  "themBuoi", "themClb", "themVaoNhom", "tangChoAction", "datClbNhom", "boKhoiNhom", "taoNhomDuTru", "xoaBuoi", "saoChepHocKyAction", "taoHocKy", "nhacDangKyAction"));
 vi.mock("@/app/[locale]/a/[org]/hoc-ky/[term]/phan-bo/actions", hoa.ten("chonLanXepAction", "xepThuAction"));
 
 import TrangChu from "../src/app/[locale]/a/[org]/page";
@@ -91,13 +91,16 @@ describe("GG1 trang học kỳ", () => {
   it("PRECHECK: đủ biểu mẫu; chỉ chuyển giai đoạn và duyệt nằm ngoài phần gấp", async () => {
     const h = await dung(HocKy, { phase: "PRECHECK", thieu: 2 });
     // xoaBuoi nằm sau bước xác nhận (XoaCoXacNhan) nên chưa có trong HTML.
-    expect(viec(h)).toEqual([...CHUNG, "datXemTruocAction", "duyetClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
+    expect(viec(h)).toEqual([...CHUNG, "boKhoiNhom", "datClbNhom", "datXemTruocAction", "duyetClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
     const thay = ngoaiGap(h);
     expect(viec(thay)).toEqual(["chuyenGiaiDoanAction", "duyetClb"]);
     expect(dem(thay, "btn-primary")).toBe(1);
     expect(thay).toContain("3 câu lạc bộ chờ duyệt.");
     expect(thay).toContain("2 câu lạc bộ chưa gán giáo viên.");
     expect(thay).toContain(viMsg.hocKy.chiTiet.chuaGan);
+    // DR1: nhóm đông hơn số chỗ thì cảnh báo hiện ngoài phần gấp; nhóm chưa giữ chỗ hiện ở tình trạng của hàng.
+    expect(thay).toMatch(/Học sinh khối 12: Nhóm có nhiều thành viên hơn 21 chỗ của /);
+    expect(h).toContain("1 nhóm chưa giữ chỗ");
     expect(dem(h, viMsg.hocKy.chiTiet.duyetHint)).toBe(1);
     expect(h).not.toMatch(/<details[^>]* open/);
   });

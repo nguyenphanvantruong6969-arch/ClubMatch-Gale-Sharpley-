@@ -9,7 +9,7 @@ import HangLienKet from "@/components/hoc_ky/HangLienKet";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
-import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
+import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen, tinhTrangNhom } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
@@ -18,7 +18,7 @@ import { cauHoiXoaBuoi } from "@/lib/hoc_ky/xoa_buoi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
-  chuyenGiaiDoanAction, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, xoaBuoi,
+  chuyenGiaiDoanAction, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, datClbNhom, boKhoiNhom, xoaBuoi,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -86,6 +86,17 @@ export default async function Page({ params, searchParams }: {
   ) : null;
   const coXemTruoc = !!(xtBat?.ok && xtGt?.ok);
   const lienKet = hocKy.phase === "OPEN" ? [lkTienDo, lkXuat] : [lkPhanBo, lkTienDo, lkXuat];
+  // DR1: chỉ CLB có chỉ tiêu mới giữ được chỗ.
+  const clbGiuCho = d.clb.filter((c) => c.type !== "FREE");
+  const chonClb = (id: string, macDinh: string, trong: string) => (
+    <div className="field"><label htmlFor={id}>{t("chiTiet.nhomClb")}</label>
+      <select id={id} name="clb" defaultValue={macDinh}>
+        <option value="">{trong}</option>
+        {clbGiuCho.map((c) => (<option key={c.id} value={c.id}>{c.name} ({buoiTen.get(c.day_id)})</option>))}
+      </select></div>
+  );
+  const nhomTt = d.nhom.map((g) => tinhTrangNhom(g, d.soThanhVienNhom[g.id] ?? 0, d.clb));
+  const soNhomChuaGan = nhomTt.filter((x) => x.loai === "chua_gan").length;
   const hidden = (extra?: Record<string, string>) => (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -225,15 +236,49 @@ export default async function Page({ params, searchParams }: {
             </div>
           )}
 
+          {nhomTt.map((x, i) => x.loai !== "giu" && x.loai !== "chua_gan" && (
+            <ThongBao key={d.nhom[i].id} loai="info" tieuDe={`${d.nhom[i].name}: ${t("chiTiet.nhomNhieuHonCho", { clb: x.clb, cho: x.cho })}`} />
+          ))}
           <div className="hang-gap-ds" id="nhom">
-            <HangGap nhom="hk" ten={t("chiTiet.nhomTieuDe")} tinhTrang={d.nhom.length === 0 ? t("chiTiet.nhomChuaCo") : t("chiTiet.nhomTt", { n: d.nhom.length, m: thanhVien })}>
+            <HangGap nhom="hk" ten={t("chiTiet.nhomTieuDe")} tinhTrang={d.nhom.length === 0 ? t("chiTiet.nhomChuaCo") : soNhomChuaGan > 0 && nhomGhiDuoc ? t("chiTiet.nhomTtChuaGan", { n: soNhomChuaGan }) : t("chiTiet.nhomTt", { n: d.nhom.length, m: thanhVien })}>
               <p className="muted">{t("chiTiet.nhomMoTa")}</p>
               {d.nhom.length > 0 && (
                 <ul className="clb-ds">
-                  {d.nhom.map((g) => (
-                    <li key={g.id} className="club-row"><div className="club-row-head">
-                      <span className="club-row-name">{g.name}</span><span className="chip">{t("chiTiet.nhomThanhVien", { n: d.soThanhVienNhom[g.id] ?? 0 })}</span></div></li>
-                  ))}
+                  {d.nhom.map((g) => {
+                    const so = d.soThanhVienNhom[g.id] ?? 0;
+                    const tt2 = tinhTrangNhom(g, so, d.clb);
+                    return (
+                      <li key={g.id} className="club-row">
+                        <div className="club-row-head">
+                          <span className="club-row-name">{g.name}</span><span className="muted">{t("chiTiet.nhomThanhVien", { n: so })}</span></div>
+                        <p className={tt2.loai === "giu" ? "muted" : undefined}>
+                          {tt2.loai === "chua_gan" ? t(nhomGhiDuoc ? "chiTiet.nhomChuaGanHayChon" : "chiTiet.nhomChuaGan")
+                            : tt2.loai === "giu" ? t("chiTiet.nhomGiuO", { clb: tt2.clb, cho: tt2.cho })
+                              : t("chiTiet.nhomNhieuHonCho", { clb: tt2.clb, cho: tt2.cho })}</p>
+                        {nhomGhiDuoc && clbGiuCho.length > 0 && (
+                          <details className="gy-mo">
+                            <summary>{t(tt2.loai === "chua_gan" ? "chiTiet.nhomChonClb" : "chiTiet.nhomDoiClb")}<span className="visually-hidden"> {g.name}</span></summary>
+                            <form action={datClbNhom} className="form-grid">
+                              {hidden({ nhom: g.id })}
+                              {chonClb(`clb-${g.id}`, g.club_id ?? "", t("chiTiet.nhomKhongGan"))}
+                              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomLuuClb")}</button></div>
+                            </form>
+                          </details>
+                        )}
+                        {nhomGhiDuoc && so > 0 && (
+                          <details className="gy-mo">
+                            <summary>{t("chiTiet.nhomBot")}<span className="visually-hidden"> {g.name}</span></summary>
+                            <form action={boKhoiNhom} className="form-grid">
+                              {hidden({ nhom: g.id })}
+                              <div className="field"><label htmlFor={`bot-${g.id}`}>{t("chiTiet.nhomMa")}</label>
+                                <select id={`bot-${g.id}`} name="ms" required>{(d.thanhVienNhom[g.id] ?? []).map((m) => (<option key={m.id} value={m.id}>{m.ma}</option>))}</select></div>
+                              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomBotNut")}</button></div>
+                            </form>
+                          </details>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
               {nhomGhiDuoc ? (
@@ -243,6 +288,8 @@ export default async function Page({ params, searchParams }: {
                     <form action={taoNhomDuTru} className="form-grid">
                       {hidden()}
                       <div className="field"><label htmlFor="nt">{t("chiTiet.nhomTen")}</label><input id="nt" name="ten" type="text" required maxLength={200} /></div>
+                      {clbGiuCho.length > 0 && chonClb("nc", "", t("chiTiet.nhomClbChonSau"))}
+                      {clbGiuCho.length > 0 && <p className="hint">{t("chiTiet.nhomLuat")}</p>}
                       <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomTaoNut")}</button></div>
                     </form>
                   </details>
@@ -253,7 +300,7 @@ export default async function Page({ params, searchParams }: {
                         {hidden()}
                         <div className="field"><label htmlFor="ng">{t("chiTiet.nhomChon")}</label>
                           <select id="ng" name="nhom" required>{d.nhom.map((g) => (<option key={g.id} value={g.id}>{g.name}</option>))}</select></div>
-                        <div className="field"><label htmlFor="nm">{t("chiTiet.nhomMa")}</label><textarea id="nm" name="ma" required spellCheck={false} /></div>
+                        <div className="field"><label htmlFor="nm">{t("chiTiet.nhomMa")}</label><textarea id="nm" name="ma" required spellCheck={false} /><span className="hint">{t("chiTiet.nhomDanHint")}</span></div>
                         <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomThemNut")}</button></div>
                       </form>
                     </details>

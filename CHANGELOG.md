@@ -48,6 +48,17 @@
 - `web/neon/migrations/20261226120000_bn1_nghi_buoi.sql`, `web/src/components/{cong_cu_clb,diem_danh,giao_vien,hoc_sinh}/`, `web/src/lib/{lich,hoc_sinh,phan_bo,portal}/`, `web/src/app/[locale]/{cong-cu-clb/actions.ts,t/[org]/page.tsx}`, `web/messages/{vi,en}.json`, `web/scripts/bn1/`, `.github/workflows/web.yml`.
 - Tests: `tests/test_bn1_nghi_buoi.py`, `web/tests/bn1_nghi_buoi.test.ts`.
 
+## 2026-12-24 — DR1 (web): nhóm dự trữ giữ chỗ thật khi xếp
+
+- Trước: tạo nhóm và dán mã học sinh được, nhưng không gì tới bộ xếp chỗ nên không chỗ nào được giữ.
+- Nay: gắn mỗi nhóm với một câu lạc bộ có chỉ tiêu. Thành viên đã chọn câu lạc bộ đó được xét trước; điểm đạt vẫn áp dụng; chỗ không dùng về người khác.
+- Không gắn nhóm nào thì đầu vào, băm đầu vào, dấu vân tay và kết quả y hệt trước. Vòng 2 và đổi câu lạc bộ không giữ chỗ.
+- Số người được giữ chỗ đã chọn vượt chỉ tiêu: động cơ dừng (không tự bỏ ai), nên không cho sang giai đoạn Đã xếp.
+- Quản trị bớt được từng thành viên khỏi nhóm. Gợi ý chỉ tiêu không bớt xuống dưới số chỗ đang giữ.
+- Cần chạy migration trên Neon trước khi gộp.
+- `web/neon/migrations/20261225130000_dr1_nhom_du_tru_clb.sql`, `dk2_so_nhap.py`, `web/api/phan_bo/{chay,goi_y_chi_tieu}.py`, `web/src/lib/{hoc_ky,phan_bo}/`, trang học kỳ, `web/messages/{vi,en}.json`.
+- Tests: `tests/test_dr1_giu_cho.py`, `tests/test_dr1_dong_co.py`, `web/tests/dr1_giu_cho.test.ts`.
+
 ## 2026-12-24 — UX1 (web): lối vào của người mới
 
 - Đóng vai người dùng mới và bấm thử phần công khai. Bấm «Đăng ký trường mới» hay «Trang phụ huynh» thì sang màn đăng nhập mà không nói vì sao; bấm lại ở đó thì đứng yên.
