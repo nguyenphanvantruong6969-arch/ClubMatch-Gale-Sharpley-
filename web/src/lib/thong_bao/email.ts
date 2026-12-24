@@ -71,21 +71,21 @@ export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; va
   const han = gioHan(t.closes_at);
   const lienKet = t.org_slug && SLUG.test(t.org_slug) ? `${trangChu}/s/${t.org_slug}` : trangChu;
   const gap = t.kind === "nhac_han_6h";
-  const tieuDe = gap ? `Còn dưới 6 giờ để nộp phiếu đăng ký câu lạc bộ: ${hocKy}` : `Còn dưới 2 ngày để nộp phiếu đăng ký câu lạc bộ: ${hocKy}`;
+  const tieuDe = gap ? `Còn dưới 6 giờ để nộp phiếu đăng ký câu lạc bộ cho ${hocKy}` : `Còn dưới 2 ngày để nộp phiếu đăng ký câu lạc bộ cho ${hocKy}`;
   const chao = t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Xin chào,";
   const dong = [
     chao,
     "",
-    `Chưa nộp phiếu đăng ký câu lạc bộ cho ${hocKy}${truong ? ` (${truong})` : ""}.${han ? ` Cổng đóng lúc ${han}.` : ""}`,
-    `Nộp tại: ${lienKet}`,
+    `Phiếu đăng ký câu lạc bộ cho ${hocKy}${truong ? ` tại ${truong}` : ""} chưa được nộp. ${han ? `Cổng đóng lúc ${han}, nên hãy nộp trước thời điểm đó.` : "Hãy nộp trước khi cổng đóng."}`,
+    `Nộp phiếu tại: ${lienKet}`,
     "",
     "You have not submitted your club choices yet. Submit them at the link above before registration closes.",
     "",
-    "Thư này được gửi vì địa chỉ email này có tài khoản học sinh trên ClubMatch. Nếu đã đọc thông báo trong ứng dụng, ClubMatch sẽ không gửi thư nhắc nữa.",
+    "Thư này được gửi vì địa chỉ email này có tài khoản học sinh trên ClubMatch. Khi thông báo trong ứng dụng đã được đọc, ClubMatch sẽ không gửi thư nhắc nữa.",
   ];
   const van = dong.join("\n");
   const html = dong
-    .map((d) => (d === "" ? "<br>" : `<p>${d.startsWith("Nộp tại: ") ? `Nộp tại: <a href="${thoatHtml(lienKet)}">${thoatHtml(lienKet)}</a>` : thoatHtml(d)}</p>`))
+    .map((d) => (d === "" ? "<br>" : `<p>${d.startsWith("Nộp phiếu tại: ") ? `Nộp phiếu tại: <a href="${thoatHtml(lienKet)}">${thoatHtml(lienKet)}</a>` : thoatHtml(d)}</p>`))
     .join("");
   return { tieuDe, van, html };
 }

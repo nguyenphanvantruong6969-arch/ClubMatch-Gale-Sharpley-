@@ -39,7 +39,7 @@ describe("GG1 kết quả của học sinh", () => {
     const h = await ve(import(`${S}/s/[org]/ket-qua/page`));
     const t = thay(h);
     for (const s of ["Cầu lông", "Kết quả khi công bố", "Chọn câu lạc bộ vòng 2", "Chưa có chỗ ở buổi này", "Vì sao chưa vào nguyện vọng cao hơn", "Nhận chỗ", "trả lời trước", "412", "gửi đến", "Đang xem", "vắng không phép 2 trong 3 buổi", "Buổi đầu tiên ở phòng A204"]) expect(t, s).toContain(s);
-    for (const s of ["Sai ở chỗ nào?", "Tự kiểm tra xem", "Tải lịch (.ics)", "Trả chỗ", "Cảm nhận về kết quả này thế nào?"]) {
+    for (const s of ["Sai ở chỗ nào?", "Tự kiểm tra xem", "Tải lịch về máy", "Trả chỗ", "Cảm nhận về kết quả này thế nào?"]) {
       expect(h, s).toContain(s);
       expect(t, s).not.toContain(s);
     }
