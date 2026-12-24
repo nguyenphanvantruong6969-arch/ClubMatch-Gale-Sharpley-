@@ -37,11 +37,10 @@ export default async function Page({ params, searchParams }: {
   const b = baoCaoTongHop(cb.data, cho.ok ? cho.data ?? [] : [], kn.ok ? kn.data ?? [] : [], ph.ok ? ph.data : null);
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("veXep")}</a>
+      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
+        <p className="chi-in">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
-        <p className="lede no-print">{t("lede")}</p>
       </div>
       <BaoCaoView locale={locale} tenHocKy={hk.data.name} b={b} chinhThuc={cb.data.run.chosen} />
     </div>

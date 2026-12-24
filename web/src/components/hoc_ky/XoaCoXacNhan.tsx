@@ -13,7 +13,7 @@ export default function XoaCoXacNhan({ action, an, nhan }: Props) {
   const [mo, setMo] = useState(false);
   if (!mo) {
     return (
-      <button type="button" className="btn btn-secondary btn-sm" aria-expanded="false" onClick={() => setMo(true)}>
+      <button type="button" className="link-btn" aria-expanded="false" onClick={() => setMo(true)}>
         {nhan.xoa}
       </button>
     );
@@ -25,10 +25,10 @@ export default function XoaCoXacNhan({ action, an, nhan }: Props) {
       ))}
       <p className="confirm-inline-q">{nhan.cauHoi}</p>
       <div className="row">
-        <button type="submit" className="btn btn-primary btn-sm" autoFocus>
+        <button type="submit" className="btn btn-primary btn-hang" autoFocus>
           {nhan.xacNhan}
         </button>
-        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setMo(false)}>
+        <button type="button" className="link-btn" onClick={() => setMo(false)}>
           {nhan.huy}
         </button>
       </div>

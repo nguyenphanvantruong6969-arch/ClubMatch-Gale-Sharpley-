@@ -32,7 +32,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? ` · ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
@@ -42,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             {clb.map((c) => (
               <li key={c.id} className="notice-item">
                 <a href={hrefCong(locale, `/t/${org}/thong-bao-clb/${c.id}`)}><strong>{c.name}</strong></a>
-                <span className="muted"> · {t("soEm", { n: c.so_em })}</span>
+                <span className="muted">, {t("soEm", { n: c.so_em })}</span>
               </li>
             ))}
           </ul>

@@ -22,33 +22,33 @@ def cau_ly_do(dong: dict, ten_clb: str) -> str:
     """Câu tiếng Việt giải thích `dong` (một dòng `fa_ly_do`) cho chính học sinh đó."""
     ma = dong.get("reason")
     if dong.get("outcome") == "ACCEPTED":
-        return "Học sinh được xếp vào %s – nguyện vọng %s." % (ten_clb, dong.get("rank_in_list"))
+        return "Học sinh được xếp vào %s, là nguyện vọng %s." % (ten_clb, dong.get("rank_in_list"))
     if ma == "SCORE":
-        return ("%s đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn %s, điểm của học sinh %s)."
+        return ("%s đã đủ chỗ với các học sinh có điểm thử thách cao hơn. Điểm chuẩn là %s và học sinh đạt %s."
                 % (ten_clb, _so(dong.get("cut_score")), _so(dong.get("diem_em"))))
     if ma == "MEDAL":
         if dong.get("diem_em") is None:        # CLB không có điểm thi (xét huy chương ngay): không nói "bằng điểm"
-            return "Học sinh đặt huy chương cao hơn ở %s được xét trước." % ten_clb
-        return ("Học sinh bằng điểm với học sinh khác; học sinh có huy chương cao hơn ở %s được xét trước."
+            return "Học sinh đặt huy chương cao hơn ở %s đã được xét trước." % ten_clb
+        return ("Học sinh bằng điểm với học sinh khác, nhưng người đặt huy chương cao hơn ở %s đã được xét trước."
                 % ten_clb)
     if ma == "RESERVED":
-        return "%s dành chỗ cho học sinh đã được giữ chỗ nên học sinh chưa vào được." % ten_clb
+        return "%s đã đủ chỗ sau khi dành chỗ cho các học sinh được giữ chỗ từ trước." % ten_clb
     if ma == "LOTTERY":
-        cau = ("Học sinh bằng %s học sinh khác ở mọi tiêu chí, tranh %s chỗ cuối; số bốc thăm chưa trúng."
+        cau = ("Học sinh ngang với %s học sinh khác ở mọi tiêu chí khi tranh %s chỗ cuối, và số bốc thăm chưa trúng."
                % (dong.get("n_hoa"), dong.get("k_cho")))
         if dong.get("waitlist_pos"):
-            cau += " Đứng thứ %s danh sách chờ." % dong["waitlist_pos"]
+            cau += " Học sinh đang đứng thứ %s trong danh sách chờ." % dong["waitlist_pos"]
         return cau
     if ma == "BELOW_PASS":
         return "Học sinh chưa đạt mốc %s điểm của %s." % (_so(dong.get("cut_score")), ten_clb)
     if ma == "NOT_ATTEMPTED":
-        return "Học sinh chưa làm bài thử thách của %s nên chưa được xét ở CLB này." % ten_clb
+        return "Học sinh chưa làm bài thử thách nên chưa được xét vào %s." % ten_clb
     if ma == "CLUB_CLOSED":
-        return "%s không đủ thành viên tối thiểu nên tạm không mở kỳ này." % ten_clb
+        return "%s không mở kỳ này vì chưa đủ số thành viên tối thiểu." % ten_clb
     if ma == "KHONG_DANG_KY":
-        return "Chưa đăng ký CLB nào ở buổi này nên được xếp vào %s (CLB Tự do)." % ten_clb
+        return "Học sinh được xếp vào %s, một câu lạc bộ tự do, vì chưa đăng ký câu lạc bộ nào ở buổi này." % ten_clb
     if ma == "HET_NGUYEN_VONG":
-        return ("Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào %s (CLB Tự do)."
+        return ("Học sinh được xếp vào %s, một câu lạc bộ tự do, vì các câu lạc bộ đã chọn ở buổi này đều đủ chỗ."
                 % ten_clb)
     return ""
 

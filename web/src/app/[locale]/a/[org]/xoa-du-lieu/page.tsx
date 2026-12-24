@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -43,17 +44,8 @@ export default async function Page({ params, searchParams }: {
   );
   const cho = ds.ok ? (ds.data ?? []).filter((y) => y.trang_thai === "cho") : [];
   const xong = ds.ok ? (ds.data ?? []).filter((y) => y.trang_thai !== "cho") : [];
-  return (
-    <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
-      <div className="page-head">
-        <p className="eyebrow">{truong.name}</p>
-        <h1>{t("tieuDe")}</h1>
-        <p className="lede">{t("lede")}</p>
-      </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
-
-      <section className="section" aria-labelledby="moi">
+  const taoMoi = (
+    <section className="section" aria-labelledby="moi">
         <h2 id="moi">{t("taoTieuDe")}</h2>
         <ul className="muted">
           <li>{t("buoc1")}</li>
@@ -76,45 +68,62 @@ export default async function Page({ params, searchParams }: {
           </div>
           <p><button type="submit" className="btn btn-primary">{t("gui")}</button></p>
         </form>
-      </section>
+    </section>
+  );
+  const daXuLy = xong.length > 0 && (
+    <div className="hang-gap-ds">
+      <HangGap nhom="xoa" ten={t("xongTieuDe")} tinhTrang={String(Math.min(xong.length, 50))}>
+        <ul className="list-rows">
+          {xong.slice(0, 50).map((y) => (
+            <li key={y.id} className="list-row">
+              <span className="muted">{t(`trangThai.${y.trang_thai}`)}, {ngay(y.tao_luc)}</span>
+            </li>
+          ))}
+        </ul>
+      </HangGap>
+    </div>
+  );
+  return (
+    <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
+      <div className="page-head">
+        <h1>{t("tieuDe")}</h1>
+        <p className="lede">{t("lede")}</p>
+      </div>
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoanTrongCau.${g}` as never)} />
 
-      <section className="section" aria-labelledby="cho">
-        <h2 id="cho">{t("choTieuDe", { n: cho.length })}</h2>
-        {!ds.ok ? (
-          <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], coMa)} />
-        ) : cho.length === 0 ? (
-          <p className="muted">{t("choRong")}</p>
-        ) : (
-          <ul className="list-rows">
-            {cho.map((y) => (
-              <li key={y.id} className="list-row">
-                <span>
-                  <strong>{y.ten || y.ma_hs || t("khongTen")}</strong>{" "}
-                  <span className="muted">
-                    {[y.ma_hs, y.lop].filter(Boolean).join(" · ")} · {t(`vai.${y.vai}`)} · {t("conNgay", { n: soNgayCon(y.xoa_luc), ngay: ngay(y.xoa_luc) })}
-                  </span>
-                  {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}
-                </span>
-                <span className="row-actions">
-                  <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<button type="submit" className="btn btn-secondary">{t("huy")}</button></form>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {xong.length > 0 && (
-        <section className="section" aria-labelledby="xong">
-          <h2 id="xong">{t("xongTieuDe")}</h2>
-          <ul className="list-rows">
-            {xong.slice(0, 50).map((y) => (
-              <li key={y.id} className="list-row">
-                <span className="muted">{t(`trangThai.${y.trang_thai}`)} · {ngay(y.tao_luc)}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], coMa)} />}
+      {cho.length > 0 ? (
+        <div className="hai-cot">
+          <div className="cot-chinh">
+            <section className="section" aria-labelledby="cho">
+              <h2 id="cho">{t("choTieuDe", { n: cho.length })}</h2>
+              <ul className="list-rows">
+                {cho.map((y) => (
+                  <li key={y.id} className="list-row">
+                    <span>
+                      <strong>{y.ten || y.ma_hs || t("khongTen")}</strong>{" "}
+                      <span className="muted">{[y.ma_hs, y.lop, t(`vai.${y.vai}`)].filter(Boolean).join(", ")}</span>
+                      <br />{t("conNgay", { n: soNgayCon(y.xoa_luc), ngay: ngay(y.xoa_luc) })}
+                      {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}
+                    </span>
+                    <span className="row-actions">
+                      <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<button type="submit" className="link-btn">{t("huy")}</button></form>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {daXuLy}
+          </div>
+          <div className="cot-phu">{taoMoi}</div>
+        </div>
+      ) : (
+        <>
+          {taoMoi}
+          {ds.ok && <p className="muted">{t("choRong")}</p>}
+          {daXuLy}
+        </>
       )}
     </div>
   );

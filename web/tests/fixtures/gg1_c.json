@@ -1,0 +1,509 @@
+{
+ "c_home_chay": {
+  "form": [
+   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,clubId,locale,mo_ta,nguoi_phu_trach,org"
+  ],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/danh-sach?hk=00000000-0000-4000-8000-000000000002",
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000101",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000102",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000101",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000102",
+   "/t/thpt-mau/lop",
+   "/t/thpt-mau/su-kien",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000101",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000102",
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_home_thietlap": {
+  "form": [
+   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,clubId,locale,mo_ta,nguoi_phu_trach,org",
+   "luuPhieu cho,clubId,diemSan,kyNang,lich,locale,lyDo,moNhom,org,thanhVien,thuThach",
+   "luuPhieu cho,clubId,kyNang,lich,locale,lyDo,moNhom,org,thanhVien"
+  ],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/lop",
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_home_nhucau": {
+  "form": [
+   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,clubId,locale,mo_ta,nguoi_phu_trach,org",
+   "tangChoAction cho,id,locale,org"
+  ],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/lop",
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_home_trong": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_dd_ds": {
+  "form": [],
+  "lienKet": [
+   "/api/lich/00000000-0000-4000-8000-000000000002?lang=vi",
+   "/t/thpt-mau",
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000101",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000102",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000103",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000104",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000105",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000106",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000107",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000108",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000109",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000110",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000111",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000101",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000102",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000103",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000104",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000105",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000106",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000107",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000108",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000109",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000110",
+   "/t/thpt-mau/ho-so-clb/00000000-0000-4000-8000-000000000111",
+   "/t/thpt-mau/su-kien",
+   "/t/thpt-mau/thong-bao-clb",
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_dd_ds_trong": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_tt_ds": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/thu-thach",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000103",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000106",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000109"
+  ]
+ },
+ "c_tt_soan": {
+  "form": [
+   "luuCaiDat buoiDau,challengeId,clubId,diemDat,dong,kind,locale,mixDe,mixKho,mixVua,mo,moiCau,nguongNhanh,org,phut,title",
+   "luuCauHoi challengeId,clubId,dapAn0,dapAn1,dapAn2,dapAn3,dapAn4,dapAn5,diem,doKho,dung,giaTri,id,kind,locale,nhom,org,saiSo,sort,stem",
+   "luuCauHoi challengeId,clubId,dapAn0,dapAn1,dapAn2,dapAn3,dapAn4,dapAn5,diem,doKho,dung,giaTri,kind,locale,nhom,org,saiSo,sort,stem",
+   "nhapNganHang clubId,locale,org,tep",
+   "xoaCauHoi challengeId,clubId,id,locale,org",
+   "xoaThuThachAction clubId,locale,org"
+  ],
+  "lienKet": [
+   "/api/thu-thach/00000000-0000-4000-8000-000000000001/ngan-hang",
+   "/t/thpt-mau/thu-thach",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/xem-thu"
+  ]
+ },
+ "c_tt_soan_thieu": {
+  "form": [
+   "luuCaiDat buoiDau,challengeId,clubId,diemDat,dong,kind,locale,mixDe,mixKho,mixVua,mo,moiCau,nguongNhanh,org,phut,title",
+   "luuCauHoi challengeId,clubId,dapAn0,dapAn1,dapAn2,dapAn3,dapAn4,dapAn5,diem,doKho,dung,giaTri,id,kind,locale,nhom,org,saiSo,sort,stem",
+   "luuCauHoi challengeId,clubId,dapAn0,dapAn1,dapAn2,dapAn3,dapAn4,dapAn5,diem,doKho,dung,giaTri,kind,locale,nhom,org,saiSo,sort,stem",
+   "nhapNganHang clubId,locale,org,tep",
+   "xoaCauHoi challengeId,clubId,id,locale,org",
+   "xoaThuThachAction clubId,locale,org"
+  ],
+  "lienKet": [
+   "/api/thu-thach/00000000-0000-4000-8000-000000000001/ngan-hang",
+   "/t/thpt-mau/thu-thach",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/xem-thu"
+  ]
+ },
+ "c_tt_soan_trong": {
+  "form": [
+   "luuCaiDat buoiDau,challengeId,clubId,diemDat,dong,kind,locale,mixDe,mixKho,mixVua,mo,moiCau,nguongNhanh,org,phut,title",
+   "luuCauHoi challengeId,clubId,dapAn0,dapAn1,dapAn2,dapAn3,dapAn4,dapAn5,diem,doKho,dung,giaTri,kind,locale,nhom,org,saiSo,sort,stem",
+   "nhapNganHang clubId,locale,org,tep",
+   "xoaThuThachAction clubId,locale,org"
+  ],
+  "lienKet": [
+   "/api/thu-thach/00000000-0000-4000-8000-000000000001/ngan-hang",
+   "/t/thpt-mau/thu-thach",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/xem-thu"
+  ]
+ },
+ "c_tt_soan_khoa": {
+  "form": [
+   "luuCaiDat buoiDau,challengeId,clubId,diemDat,dong,kind,locale,mixDe,mixKho,mixVua,mo,moiCau,nguongNhanh,org,phut,title",
+   "luuCauHoi challengeId,clubId,dapAn0,dapAn1,dapAn2,dapAn3,dapAn4,dapAn5,diem,doKho,dung,giaTri,id,kind,locale,nhom,org,saiSo,sort,stem"
+  ],
+  "lienKet": [
+   "/api/thu-thach/00000000-0000-4000-8000-000000000001/ngan-hang",
+   "/t/thpt-mau/thu-thach",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/xem-thu"
+  ]
+ },
+ "c_tt_media": {
+  "form": [
+   "luuCaiDat buoiDau,challengeId,clubId,diemDat,dong,kind,locale,mo,moiCau,org,phut,title",
+   "luuCauHoi challengeId,clubId,diem,doKho,id,kind,locale,nhom,org,sort,stem",
+   "luuCauHoi challengeId,clubId,diem,doKho,kind,locale,nhom,org,sort,stem",
+   "nhapNganHang clubId,locale,org,tep",
+   "xoaCauHoi challengeId,clubId,id,locale,org",
+   "xoaThuThachAction clubId,locale,org"
+  ],
+  "lienKet": [
+   "/api/thu-thach/00000000-0000-4000-8000-000000000001/ngan-hang",
+   "/t/thpt-mau/thu-thach",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/xem-thu"
+  ]
+ },
+ "c_tt_tao": {
+  "form": [
+   "luuCaiDat buoiDau,clubId,diemDat,dong,kind,locale,mixDe,mixKho,mixVua,mo,moiCau,nguongNhanh,org,phut,title"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/thu-thach"
+  ]
+ },
+ "c_tt_cham": {
+  "form": [
+   "chamBaiAction attemptId,clubId,diem,locale,org,trang"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua"
+  ]
+ },
+ "c_tt_cham_trong": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/ket-qua"
+  ]
+ },
+ "c_tt_kq": {
+  "form": [
+   "huyCauAction clubId,huy,locale,lyDo,org,questionId"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001"
+  ]
+ },
+ "c_tt_kq_media": {
+  "form": [
+   "phanCongChamAction challengeId,clubId,locale,org"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/cham"
+  ]
+ },
+ "c_tt_xem": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/thu-thach/00000000-0000-4000-8000-000000000001/xem-thu?mau=2"
+  ]
+ },
+ "c_ds_clb": {
+  "form": [
+   " hk,kieu",
+   "GET /t/thpt-mau/danh-sach hk,kieu,lop,tim"
+  ],
+  "lienKet": [
+   "/api/danh-sach/00000000-0000-4000-8000-000000000002?kieu=clb&lang=vi",
+   "/t/thpt-mau",
+   "/t/thpt-mau/danh-sach?hk=00000000-0000-4000-8000-000000000002&kieu=clb",
+   "/t/thpt-mau/danh-sach?hk=00000000-0000-4000-8000-000000000002&kieu=lop",
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/phieu"
+  ]
+ },
+ "c_ds_lop": {
+  "form": [
+   " hk,kieu",
+   "GET /t/thpt-mau/danh-sach hk,kieu,lop,tim"
+  ],
+  "lienKet": [
+   "/api/danh-sach/00000000-0000-4000-8000-000000000002?kieu=lop&lang=vi",
+   "/t/thpt-mau",
+   "/t/thpt-mau/danh-sach?hk=00000000-0000-4000-8000-000000000002&kieu=clb",
+   "/t/thpt-mau/danh-sach?hk=00000000-0000-4000-8000-000000000002&kieu=lop",
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/phieu"
+  ]
+ },
+ "c_ds_trong": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/phieu"
+  ]
+ },
+ "c_a_ds": {
+  "form": [
+   "GET /a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/danh-sach kieu,lop,tim"
+  ],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/danh-sach?kieu=clb",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/danh-sach?kieu=lop",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/phan-bo",
+   "/api/danh-sach/00000000-0000-4000-8000-000000000002?kieu=clb&lang=vi"
+  ]
+ },
+ "c_phieu": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau"
+  ]
+ },
+ "c_a_phieu": {
+  "form": [],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/phan-bo"
+  ]
+ },
+ "c_lop": {
+  "form": [
+   " hk"
+  ],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/danh-sach?kieu=lop",
+   "/t/thpt-mau/lop?hk=00000000-0000-4000-8000-000000000002&tat_ca=1",
+   "/t/thpt-mau/phieu"
+  ]
+ },
+ "c_lop_trong": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/danh-sach?kieu=lop",
+   "/t/thpt-mau/phieu"
+  ]
+ },
+ "c_a_dd": {
+  "form": [],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000001",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000101",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000102",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000103",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000104",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000105",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000106",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000107",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000108",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000109",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000110",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000111",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/phan-bo"
+  ]
+ },
+ "c_tb_ds": {
+  "form": [],
+  "lienKet": [
+   "/t/thpt-mau",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000001",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000101",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000102",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000103",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000104",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000105",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000106",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000107",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000108",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000109",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000110",
+   "/t/thpt-mau/thong-bao-clb/00000000-0000-4000-8000-000000000111"
+  ]
+ },
+ "c_a_tb_ds": {
+  "form": [],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/phan-bo",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000001",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000101",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000102",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000103",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000104",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000105",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000106",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000107",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000108",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000109",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000110",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb/00000000-0000-4000-8000-000000000111"
+  ]
+ },
+ "c_tb_clb": {
+  "form": [
+   "dangThongBaoAction club,locale,noi_dung,org,tieu_de",
+   "duyetNhapAction club,gui,locale,nhap,noi_dung,org,tieu_de,trang",
+   "xoaThongBaoAction club,id,locale,org"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/thong-bao-clb"
+  ]
+ },
+ "c_tb_clb_trong": {
+  "form": [
+   "dangThongBaoAction club,locale,noi_dung,org,tieu_de"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/thong-bao-clb"
+  ]
+ },
+ "c_a_tb_clb": {
+  "form": [
+   "dangThongBaoAction club,locale,noi_dung,org,term,tieu_de",
+   "duyetNhapAction club,gui,locale,nhap,noi_dung,org,term,tieu_de,trang,ve",
+   "xoaThongBaoAction club,id,locale,org,term"
+  ],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/thong-bao-clb"
+  ]
+ },
+ "c_hoso": {
+  "form": [
+   "suaBanGiaoAction club,goi_y,id,kho_khan,locale,org,term,ve,viec_tot",
+   "themBanGiaoAction club,goi_y,kho_khan,locale,org,term,ve,viec_tot"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000001"
+  ]
+ },
+ "c_hoso_trong": {
+  "form": [
+   "themBanGiaoAction club,goi_y,kho_khan,locale,org,term,ve,viec_tot"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/diem-danh/00000000-0000-4000-8000-000000000001"
+  ]
+ },
+ "c_a_hoso": {
+  "form": [
+   "noiHoSoAction club,goc_id,locale,org,term,ve",
+   "suaBanGiaoAction club,goi_y,id,kho_khan,locale,org,term,ve,viec_tot",
+   "themBanGiaoAction club,goi_y,kho_khan,locale,org,term,ve,viec_tot"
+  ],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/diem-danh/00000000-0000-4000-8000-000000000001",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/tinh-hinh-clb"
+  ]
+ },
+ "c_sk_ds": {
+  "form": [
+   "deXuatSuKienAction chi_thanh_vien,club_moi,dia_diem,locale,mo_ta,ngay,org,so_cho,so_phut,ten,term,trang,ve"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/diem-danh",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000000003",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001001",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001002",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001003",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001004",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001005",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001006",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001007",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001008",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001009",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001010",
+   "/t/thpt-mau/su-kien/00000000-0000-4000-8000-000000001011"
+  ]
+ },
+ "c_sk_trong": {
+  "form": [
+   "deXuatSuKienAction chi_thanh_vien,club_moi,dia_diem,locale,mo_ta,ngay,org,so_cho,so_phut,ten,term,trang,ve"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/diem-danh"
+  ]
+ },
+ "c_a_sk_ds": {
+  "form": [
+   "deXuatSuKienAction chi_thanh_vien,club_moi,dia_diem,locale,mo_ta,ngay,org,so_cho,so_phut,ten,term,trang,ve"
+  ],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/phan-bo",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000000003",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001001",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001002",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001003",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001004",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001005",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001006",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001007",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001008",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001009",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001010",
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien/00000000-0000-4000-8000-000000001011"
+  ]
+ },
+ "c_sk_dexuat": {
+  "form": [
+   "huySuKienAction id,locale,ly_do,org,term,trang,ve"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/su-kien"
+  ]
+ },
+ "c_a_sk_dexuat": {
+  "form": [
+   "duyetSuKienAction dong_y,id,locale,ly_do,org,term,trang,ve",
+   "duyetSuKienAction dong_y,id,locale,org,term,trang,ve",
+   "huySuKienAction id,locale,ly_do,org,term,trang,ve"
+  ],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien"
+  ]
+ },
+ "c_sk_duyet": {
+  "form": [
+   "huySuKienAction id,locale,ly_do,org,term,trang,ve"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/su-kien"
+  ]
+ },
+ "c_sk_homnay": {
+  "form": [
+   "huySuKienAction id,locale,ly_do,org,term,trang,ve",
+   "tongKetSuKienAction co_mat,id,locale,org,term,tong_ket,trang,ve"
+  ],
+  "lienKet": [
+   "/t/thpt-mau/su-kien"
+  ]
+ },
+ "c_a_sk_tongket": {
+  "form": [
+   "tongKetSuKienAction co_mat,id,locale,org,term,tong_ket,trang,ve"
+  ],
+  "lienKet": [
+   "/a/thpt-mau/hoc-ky/00000000-0000-4000-8000-000000000002/su-kien"
+  ]
+ }
+}

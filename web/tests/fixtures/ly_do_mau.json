@@ -11,7 +11,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Học sinh được xếp vào CLB Robot – nguyện vọng 1."
+  "cau": "Học sinh được xếp vào CLB Robot, là nguyện vọng 1."
  },
  {
   "ten_clb": "CLB Cờ vua",
@@ -25,7 +25,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Học sinh được xếp vào CLB Cờ vua – nguyện vọng 3."
+  "cau": "Học sinh được xếp vào CLB Cờ vua, là nguyện vọng 3."
  },
  {
   "ten_clb": "CLB Tự do",
@@ -39,7 +39,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "CLB Tự do đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 12, điểm của học sinh 9.5)."
+  "cau": "CLB Tự do đã đủ chỗ với các học sinh có điểm thử thách cao hơn. Điểm chuẩn là 12 và học sinh đạt 9.5."
  },
  {
   "ten_clb": "CLB Robot",
@@ -53,7 +53,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "CLB Robot đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 7.25, điểm của học sinh 7)."
+  "cau": "CLB Robot đã đủ chỗ với các học sinh có điểm thử thách cao hơn. Điểm chuẩn là 7.25 và học sinh đạt 7."
  },
  {
   "ten_clb": "CLB Cờ vua",
@@ -67,7 +67,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Học sinh bằng điểm với học sinh khác; học sinh có huy chương cao hơn ở CLB Cờ vua được xét trước."
+  "cau": "Học sinh bằng điểm với học sinh khác, nhưng người đặt huy chương cao hơn ở CLB Cờ vua đã được xét trước."
  },
  {
   "ten_clb": "CLB Tự do",
@@ -81,7 +81,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Học sinh đặt huy chương cao hơn ở CLB Tự do được xét trước."
+  "cau": "Học sinh đặt huy chương cao hơn ở CLB Tự do đã được xét trước."
  },
  {
   "ten_clb": "CLB Robot",
@@ -95,7 +95,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "CLB Robot dành chỗ cho học sinh đã được giữ chỗ nên học sinh chưa vào được."
+  "cau": "CLB Robot đã đủ chỗ sau khi dành chỗ cho các học sinh được giữ chỗ từ trước."
  },
  {
   "ten_clb": "CLB Cờ vua",
@@ -109,7 +109,7 @@
    "n_hoa": 4,
    "k_cho": 2
   },
-  "cau": "Học sinh bằng 4 học sinh khác ở mọi tiêu chí, tranh 2 chỗ cuối; số bốc thăm chưa trúng."
+  "cau": "Học sinh ngang với 4 học sinh khác ở mọi tiêu chí khi tranh 2 chỗ cuối, và số bốc thăm chưa trúng."
  },
  {
   "ten_clb": "CLB Tự do",
@@ -123,7 +123,7 @@
    "n_hoa": 3,
    "k_cho": 1
   },
-  "cau": "Học sinh bằng 3 học sinh khác ở mọi tiêu chí, tranh 1 chỗ cuối; số bốc thăm chưa trúng. Đứng thứ 2 danh sách chờ."
+  "cau": "Học sinh ngang với 3 học sinh khác ở mọi tiêu chí khi tranh 1 chỗ cuối, và số bốc thăm chưa trúng. Học sinh đang đứng thứ 2 trong danh sách chờ."
  },
  {
   "ten_clb": "CLB Robot",
@@ -151,7 +151,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Học sinh chưa làm bài thử thách của CLB Cờ vua nên chưa được xét ở CLB này."
+  "cau": "Học sinh chưa làm bài thử thách nên chưa được xét vào CLB Cờ vua."
  },
  {
   "ten_clb": "CLB Tự do",
@@ -165,7 +165,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "CLB Tự do không đủ thành viên tối thiểu nên tạm không mở kỳ này."
+  "cau": "CLB Tự do không mở kỳ này vì chưa đủ số thành viên tối thiểu."
  },
  {
   "ten_clb": "CLB Tự do",
@@ -179,7 +179,7 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Chưa đăng ký CLB nào ở buổi này nên được xếp vào CLB Tự do (CLB Tự do)."
+  "cau": "Học sinh được xếp vào CLB Tự do, một câu lạc bộ tự do, vì chưa đăng ký câu lạc bộ nào ở buổi này."
  },
  {
   "ten_clb": "CLB Tự do",
@@ -193,6 +193,6 @@
    "n_hoa": null,
    "k_cho": null
   },
-  "cau": "Các CLB đã chọn ở buổi này đều đủ chỗ nên học sinh được xếp vào CLB Tự do (CLB Tự do)."
+  "cau": "Học sinh được xếp vào CLB Tự do, một câu lạc bộ tự do, vì các câu lạc bộ đã chọn ở buổi này đều đủ chỗ."
  }
 ]

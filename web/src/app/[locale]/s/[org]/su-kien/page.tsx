@@ -39,12 +39,13 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("tieuDe")}</h1>
       </div>
       <ThongBaoForm locale={locale} flash={docFlash(await searchParams)} />
+      <div className={d.da_tham_gia.length > 0 ? "hai-cot" : undefined}>
+      <div className="cot-chinh">
       {d.sap_toi.length === 0 ? <p>{t("chuaCoSapToi")}</p> : (
-        <ul className="notice-list">
+        <ul className="notice-list d-hang">
           {d.sap_toi.map((s) => {
             const het = !s.da_dang_ky && s.so_cho !== null && s.so_dang_ky >= s.so_cho;
             return (
@@ -59,7 +60,7 @@ export default async function Page({ params, searchParams }: {
                 {het ? <p className="muted">{t("hetCho")}</p> : (
                   <form action={dangKySuKienAction} className="notice-actions">
                     {an("locale", locale)}{an("org", org)}{an("trang", "suKienHs")}{an("id", s.id)}{an("dang_ky", s.da_dang_ky ? "0" : "1")}
-                    <button className="btn btn-secondary btn-small" type="submit">{s.da_dang_ky ? t("huyDangKy") : t("dangKy")}</button>
+                    <button className="link-btn" type="submit">{s.da_dang_ky ? t("huyDangKy") : t("dangKy")}</button>
                   </form>
                 )}
               </li>
@@ -67,6 +68,9 @@ export default async function Page({ params, searchParams }: {
           })}
         </ul>
       )}
+      </div>
+      {d.da_tham_gia.length > 0 && (
+      <div className="cot-phu">
       {d.da_tham_gia.length > 0 && (
         <section className="section" aria-labelledby="da">
           <h2 id="da">{t("daThamGia")}</h2>
@@ -80,6 +84,9 @@ export default async function Page({ params, searchParams }: {
           </ul>
         </section>
       )}
+      </div>
+      )}
+      </div>
     </div>
   );
 }

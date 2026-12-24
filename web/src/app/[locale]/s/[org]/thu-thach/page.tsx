@@ -35,24 +35,25 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const ds = await docDanhSachHs(p.rest);
+  // GG2: chỉ bài chưa nộp đầu tiên có nút; các hàng còn lại là chữ.
+  const canLam = ds.ok ? (ds.data ?? []).find((x) => !x.luot?.submitted_at)?.thuThach.id : undefined;
   return (
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "thuThach", (k) => tc(k as never))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("ds.title")}</h1>
         <p className="lede">{t("ds.lede")}</p>
       </div>
       {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(hh, ds.errors[0], (k) => h.has(k as never))} />}
       {ds.ok && (ds.data ?? []).length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}
-      <ul className="portal-list">
+      <ul className="list-rows">
         {(ds.data ?? []).map(({ thuThach, clb, luot }) => (
-          <li key={thuThach.id} className="section">
-            <h2>{clb}</h2>
-            <p className="muted">
-              {luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")} · {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}
-            </p>
-            <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
+          <li key={thuThach.id} className="list-row">
+            <span>
+              <strong>{clb}</strong>
+              <span className="ten-phu">{luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}</span>
+            </span>
+            <a className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
           </li>
         ))}
       </ul>

@@ -190,21 +190,21 @@ def test_cau_giai_thich_khong_chua_ma_hoc_sinh_khac():
 
 def test_cau_theo_mau_v9_1():
     r = {"outcome": "ACCEPTED", "reason": "ACCEPTED", "rank_in_list": 1}
-    assert fa_ly_do.cau_ly_do(r, "CLB X") == "Học sinh được xếp vào CLB X – nguyện vọng 1."
+    assert fa_ly_do.cau_ly_do(r, "CLB X") == "Học sinh được xếp vào CLB X, là nguyện vọng 1."
     r = {"outcome": "REJECTED", "reason": "SCORE", "cut_score": 8.0, "diem_em": 6.0}
     assert fa_ly_do.cau_ly_do(r, "CLB X") == (
-        "CLB X đủ chỗ với học sinh có điểm thử thách cao hơn (điểm chuẩn 8, điểm của học sinh 6).")
+        "CLB X đã đủ chỗ với các học sinh có điểm thử thách cao hơn. Điểm chuẩn là 8 và học sinh đạt 6.")
     r = {"outcome": "REJECTED", "reason": "MEDAL"}
-    assert "huy chương cao hơn ở CLB X được xét trước" in fa_ly_do.cau_ly_do(r, "CLB X")
+    assert "huy chương cao hơn ở CLB X đã được xét trước" in fa_ly_do.cau_ly_do(r, "CLB X")
     r = {"outcome": "REJECTED", "reason": "LOTTERY", "n_hoa": 3, "k_cho": 2, "waitlist_pos": 1}
     cau = fa_ly_do.cau_ly_do(r, "CLB X")
-    assert "bằng 3 học sinh khác ở mọi tiêu chí, tranh 2 chỗ cuối" in cau and "thứ 1 danh sách chờ" in cau
+    assert "ngang với 3 học sinh khác ở mọi tiêu chí khi tranh 2 chỗ cuối" in cau and "thứ 1 trong danh sách chờ" in cau
     assert "ưu tiên bù" not in cau                      # D1 hoãn: không hứa điều chưa có
     r = {"outcome": "REMOVED", "reason": "BELOW_PASS", "cut_score": 5}
     assert fa_ly_do.cau_ly_do(r, "CLB X") == "Học sinh chưa đạt mốc 5 điểm của CLB X."
     r = {"outcome": "REMOVED", "reason": "CLUB_CLOSED"}
     assert fa_ly_do.cau_ly_do(r, "CLB X") == (
-        "CLB X không đủ thành viên tối thiểu nên tạm không mở kỳ này.")
+        "CLB X không mở kỳ này vì chưa đủ số thành viên tối thiểu.")
 
 
 # ------------------------------------------------------------------- pipeline và xuất tệp
@@ -243,7 +243,7 @@ def test_pipeline_ghi_fa_ly_do_va_xuat_csv(api, tmp_path):
     assert {"student_id", "buoi", "club", "group", "reason", "sentence", "stb",
             "waitlist_pos"} <= set(dong[0])
     s2 = [d for d in dong if d["student_id"] == "s2"]
-    assert any("điểm chuẩn" in d["sentence"] for d in s2)
+    assert any("Điểm chuẩn" in d["sentence"] for d in s2)
     for d in dong:                                       # không lẫn mã học sinh khác
         for sid in ("s1", "s2", "s3", "s4"):
             if sid != d["student_id"]:

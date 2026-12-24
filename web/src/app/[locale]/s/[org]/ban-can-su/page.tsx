@@ -1,12 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { diemDanhHoAction, duyetNhapAction, guiNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
-import { docTrangBan, docViecBan, ngayHien } from "@/lib/phan_bo/cong_cu_clb";
+import { docTrangBan, docViecBan, ngayHien, ngayThu } from "@/lib/phan_bo/cong_cu_clb";
 import { NGAY_ISO, TRANG_THAI_DD } from "@/lib/phan_bo/diem_danh";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
@@ -48,7 +49,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{x ? `${o.data.name}, ${x.term_name}` : o.data.name}</p>
         <h1>{x ? x.clb.name : t("trangTieuDe")}</h1>
       </div>
       <ThongBaoForm locale={locale} flash={docFlash(sp)} />
@@ -62,30 +62,37 @@ export default async function Page({ params, searchParams }: {
       )}
       {!x ? <p>{t("khongConVaiTro")}</p> : (
         <>
+          <div className="hai-cot">
+          <div className="cot-chinh">
           <section className="section" aria-labelledby="ghi">
-            <h2 id="ghi">{t("diemDanhHo")}</h2>
-            <form method="get" className="form-row">
-              <input type="hidden" name="clb" value={x.clb.id} />
-              <label htmlFor="ban-ngay">{d("ngay")}</label>
-              <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
-              <button className="btn btn-secondary btn-small" type="submit">{d("chonNgay")}</button>
-            </form>
+            <div className="dau-buoi">
+              <h2 id="ghi">{ngayThu(x.ngay, locale)}</h2>
+              <details className="gy-mo">
+                <summary>{d("doiNgay")}</summary>
+                <form method="get" className="form-row">
+                  <input type="hidden" name="clb" value={x.clb.id} />
+                  <label htmlFor="ban-ngay">{d("ngay")}</label>
+                  <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
+                  <button className="link-btn" type="submit">{d("chonNgay")}</button>
+                </form>
+              </details>
+            </div>
             {x.gv_da_ghi ? <p>{t("gvDaGhi", { ngay: ngayHien(x.ngay, locale) })}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>
                 {chung}
-                <div className="table-wrap bang-du">
+                <div className="table-wrap bang-du bang-dd">
                   <table className="progress-table">
                     <caption className="visually-hidden">{t("diemDanhHo")}</caption>
                     <thead>
                       <tr>
                         <th scope="col">{d("cot.ten")}</th>
-                        {TRANG_THAI_DD.map((s) => <th key={s} scope="col">{d(`trangThai.${s}`)}</th>)}
+                        {TRANG_THAI_DD.map((s) => <th key={s} scope="col">{d(`cotTrangThai.${s}`)}</th>)}
                       </tr>
                     </thead>
                     <tbody>
                       {x.hoc_sinh.map((hs) => (
                         <tr key={hs.membership_id}>
-                          <th scope="row">{hs.ten || t("khongTen")} <span className="muted">{hs.lop}</span></th>
+                          <th scope="row">{hs.ten || t("khongTen")}<span className="ten-phu">{hs.lop}</span></th>
                           {TRANG_THAI_DD.map((s) => (
                             <td key={s}>
                               <label className="o-chon">
@@ -103,8 +110,10 @@ export default async function Page({ params, searchParams }: {
               </form>
             )}
           </section>
-          <section className="section" aria-labelledby="nhap">
-            <h2 id="nhap">{t("nhapTieuDe")}</h2>
+          </div>
+          <div className="cot-phu">
+          <div className="hang-gap-ds">
+          <HangGap nhom="ban" ten={t("nhapTieuDe")} tinhTrang={x.nhap.length > 0 ? t("soChoDuyet", { n: x.nhap.length }) : undefined}>
             <p className="muted">{t("nhapMoTa")}</p>
             <form action={guiNhapAction} className="form-grid">
               {chung}
@@ -127,13 +136,16 @@ export default async function Page({ params, searchParams }: {
                     <p className="muted">{t("choDuyet")}</p>
                     <form action={duyetNhapAction} className="notice-actions">
                       {chung}{an("nhap", n.id)}{an("gui", "0")}
-                      <button className="btn btn-secondary btn-small" type="submit">{t("rut")}</button>
+                      <button className="link-btn" type="submit">{t("rut")}</button>
                     </form>
                   </li>
                 ))}
               </ul>
             )}
-          </section>
+          </HangGap>
+          </div>
+          </div>
+          </div>
         </>
       )}
     </div>

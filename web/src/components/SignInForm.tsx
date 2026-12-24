@@ -55,7 +55,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
         </p>
       ) : null}
 
-      <form action={startGoogle} className="auth-block">
+      <form action={startGoogle} className="auth-block nut-google">
         <input type="hidden" name="next" value={next} />
         <Button type="submit" kieu="secondary" block pending={googling} nhanDangXuLy={tp("pending")}>
           <GoogleG />

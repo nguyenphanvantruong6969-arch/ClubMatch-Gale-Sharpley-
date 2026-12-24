@@ -2,43 +2,20 @@
    Mọi chuyển động nằm trong `prefers-reduced-motion: no-preference`; ngoài ra chỉ đổi màu / bóng. */
 
 @layer components {
-  /* PX2: chữ phụ (--text-3, ink-quiet) không bao giờ nằm trên nền --surface-2 (paper-shade): chỉ đạt 4.36:1 ở bộ sáng.
-     Mọi mặt phẳng nền --surface-2 dùng --text-2 thay vào. Test `px2_che_do_toi` quét CSS và báo nếu thiếu một mặt phẳng mới. */
-  .aud-family,
-  .chip,
-  .confirm-inline,
-  .demo-label,
-  .demo-match,
-  .demo-stage,
-  .draft-banner,
-  .empty-state,
-  .gy-chip.la-giu,
-  .gy-thanh,
-  .gy-vuong,
-  .nav-hover,
-  .medal-tag,
-  .notice,
-  .notice-info,
-  .placeholder-box,
-  .site-footer,
-  .skel-line,
-  .table-wrap tr.co-loi td,
-  .tile-mark,
-  .type-reason { --text-3: var(--text-2); }
   /* Nút đang xử lý: giữ chiều rộng, không nhấp được, con trỏ báo chờ. */
   .btn[aria-busy="true"], .btn[aria-disabled="true"] { cursor: progress; opacity: 0.75; }
   .btn[disabled]:not([aria-busy]) { cursor: not-allowed; opacity: 0.55; }
 
   .theme-btn {
     display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--tap); min-block-size: var(--tap);
-    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); cursor: pointer;
+    background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-md); color: var(--text); cursor: pointer;
   }
   .theme-btn:hover { background: var(--surface-2); }
 
   /* PX7: bảng lệnh Ctrl/⌘K */
   .bl { inline-size: min(36rem, calc(100vw - 2 * var(--gutter))); margin-block-start: 12vh; }
   .bl-body { display: grid; gap: var(--s-xs); padding: var(--s-sm); }
-  .bl-input { min-block-size: var(--tap); padding-inline: var(--s-sm); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-size: max(1rem, 1em); }
+  .bl-input { min-block-size: var(--tap); padding-inline: var(--s-sm); background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--r-sm); color: var(--text); font-size: max(1rem, 1em); }
   .bl-list { list-style: none; margin: 0; padding: 0; display: grid; max-block-size: 50vh; overflow-y: auto; }
   .bl-opt { display: flex; justify-content: space-between; gap: var(--s-sm); align-items: center; min-block-size: var(--tap); padding-inline: var(--s-sm); border-radius: var(--r-sm); cursor: pointer; }
   .bl-opt[aria-selected="true"] { background: var(--selected); }
@@ -47,7 +24,7 @@
 
   .field-count { text-align: end; }
   .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
-  .field textarea { padding: var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); }
+  .field textarea { padding: var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); color: var(--text); }
 
   .kbd {
     display: inline-block; min-inline-size: 1.5rem; padding: 0.05rem 0.4rem; text-align: center;
@@ -108,7 +85,7 @@
   .dlg {
     inline-size: min(32rem, calc(100vw - 2 * var(--gutter))); max-block-size: calc(100dvh - 2 * var(--s-lg));
     padding: 0; border: 1px solid var(--border); border-radius: var(--r-md);
-    background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-lift);
+    background: var(--surface-3); color: var(--text); box-shadow: var(--shadow-lift);
   }
   .dlg::backdrop { background: var(--scrim); }
   .dlg-body { display: grid; gap: var(--s-md); padding: var(--s-lg); }

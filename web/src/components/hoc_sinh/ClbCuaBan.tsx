@@ -108,14 +108,14 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
           {loiMoi.map((o) => (
             <ThongBao key={o.id} loai="info" tieuDe={t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio.format(new Date(o.het_luc)) })} />
           ))}
-          <p><a className="btn btn-primary btn-small" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</a></p>
+          <p><a className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</a></p>
         </div>
       )}
       {vong2 && phamVi === "chua_co_cho" && (
         <div className="clb-cho">
           <ThongBao loai="info" tieuDe={t(chuaNop ? "vong2Mo" : "vong2DaNop")} />
           <p>
-            <a className={chuaNop && loiMoi.length === 0 ? "btn btn-primary btn-small" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</a>
+            <a className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</a>
           </p>
         </div>
       )}

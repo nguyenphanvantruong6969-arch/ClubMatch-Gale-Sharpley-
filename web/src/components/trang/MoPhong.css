@@ -1,5 +1,5 @@
 /* PX12: các demo ở trang đầu và trang Cách hoạt động. Chỉ dùng token trong DESIGN.md; đổi trạng thái không đổi kích thước (SP1). */
-.mp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-md); align-content: start; padding: var(--s-md); background: var(--surface-2); border-radius: var(--r-md); --text-3: var(--text-2); }
+.mp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-md); align-content: start; padding: var(--s-md); background: var(--surface-2); border-radius: var(--r-md); }
 .mp h2, .mp h3 { margin: 0; font-size: var(--fs-title); font-weight: 700; line-height: 1.3; letter-spacing: normal; }
 .mp h2:focus { outline: none; }
 .mp ul, .mp ol { list-style: none; margin: 0; padding: 0; }
@@ -12,7 +12,7 @@
 .mp-chon, .mp-ds { display: grid; gap: var(--s-xs); }
 .mp-chon button, .mp-ds button {
   inline-size: 100%; min-block-size: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2xs) var(--s-sm); padding: var(--s-xs) var(--s-sm);
-  font: inherit; text-align: start; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); cursor: pointer;
+  font: inherit; text-align: start; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); cursor: pointer;
 }
 .mp-chon button[aria-pressed="true"], .mp-ds button[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
 .mp-chon button { display: grid; grid-template-columns: 2rem minmax(0, 1fr); }
@@ -105,7 +105,7 @@
 .mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
 .mp-hai-cach { display: grid; gap: var(--s-sm); align-content: start; }
 .mp-truong .mp-chua { min-block-size: 6.4em; }
-.mp-doi-chieu[data-cho] td { color: var(--text-3); }
+.mp-doi-chieu[data-cho] td { color: var(--text-2); }
 .mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
 .mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
 .mp-doi-chieu thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }

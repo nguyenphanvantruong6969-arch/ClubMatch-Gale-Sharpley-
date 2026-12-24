@@ -1,4 +1,6 @@
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { layPhien } from "@/lib/auth/phien";
 import { CAU_PHAN_HOI, docThongKe, phanTram } from "@/lib/phan_bo/phan_hoi";
 
@@ -11,8 +13,7 @@ export default async function TongHopPhanHoi({ locale, termId }: { locale: strin
   const t = await getTranslations({ locale, namespace: "ketQua" });
   const d = r.data;
   return (
-    <section className="section" aria-labelledby="phan-hoi-hs">
-      <h2 id="phan-hoi-hs">{t("phanHoi.admin.tieuDe")}</h2>
+    <HangGap nhom="pb" ten={t("phanHoi.admin.tieuDe")} tinhTrang={`${d.tra_loi}/${d.co_ket_qua}`}>
       <p>{t("phanHoi.admin.moTa", { tra: d.tra_loi, co: d.co_ket_qua })}</p>
       {!d.phan_bo ? (
         <p className="muted">{t("phanHoi.admin.itNguoi", { toi: d.toi_thieu })}</p>
@@ -24,13 +25,13 @@ export default async function TongHopPhanHoi({ locale, termId }: { locale: strin
               <h3>{t(`phanHoi.cau.${c}.hoi` as never)}</h3>
               <ul>
                 {[0, 1, 2].map((i) => (
-                  <li key={i}>{t("phanHoi.admin.dong", { nhan: t(`phanHoi.cau.${c}.${i + 1}` as never), n: dem[i], pt: phanTram(dem, i) })}</li>
+                  <li key={i}>{t("phanHoi.admin.dong", { nhan: t(`phanHoi.cau.${c}.${i + 1}` as never), n: dem[i], pt: phanTramChu(locale, phanTram(dem, i)) })}</li>
                 ))}
               </ul>
             </div>
           );
         })
       )}
-    </section>
+    </HangGap>
   );
 }

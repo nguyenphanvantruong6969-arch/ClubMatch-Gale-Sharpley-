@@ -1,4 +1,6 @@
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { layPhien } from "@/lib/auth/phien";
 import { DIEM, docThongKeKhaoSat, phanTramKhaoSat } from "@/lib/phan_bo/khao_sat";
 
@@ -16,8 +18,7 @@ export default async function TongHopKhaoSat({ locale, termId }: { locale: strin
   const t = await getTranslations({ locale, namespace: "bs1" });
   const tx = (k: string, v?: Record<string, string | number>) => t(`admin.${k}` as never, v as never);
   return (
-    <section className="section" aria-labelledby="khao-sat-ad">
-      <h2 id="khao-sat-ad">{tx("tieuDe")}</h2>
+    <HangGap nhom="pb" ten={tx("tieuDe")} tinhTrang={`${d.tra_loi}/${d.co_cho}`}>
       <p>{tx("moTa", { tra: d.tra_loi, co: d.co_cho })}</p>
       {!d.tong ? (
         <p className="muted">{tx("itNguoi", { toi: d.toi_thieu })}</p>
@@ -26,7 +27,7 @@ export default async function TongHopKhaoSat({ locale, termId }: { locale: strin
           <p>{tx("diemTb", { diem: d.tong.diem_tb })}</p>
           <ul>
             {DIEM.map((v, i) => (
-              <li key={v}>{tx("dong", { nhan: t(`diem.${v}` as never), n: d.tong!.phan_bo[i], pt: phanTramKhaoSat(d.tong!.phan_bo, i) })}</li>
+              <li key={v}>{tx("dong", { nhan: t(`diem.${v}` as never), n: d.tong!.phan_bo[i], pt: phanTramChu(locale, phanTramKhaoSat(d.tong!.phan_bo, i)) })}</li>
             ))}
           </ul>
           <p>{tx("chonLai", { co: d.tong.chon_lai[0], khong: d.tong.chon_lai[1] })}</p>
@@ -44,6 +45,6 @@ export default async function TongHopKhaoSat({ locale, termId }: { locale: strin
           {d.clb_an > 0 && <p className="muted">{tx("clbAn", { n: d.clb_an })}</p>}
         </>
       )}
-    </section>
+    </HangGap>
   );
 }

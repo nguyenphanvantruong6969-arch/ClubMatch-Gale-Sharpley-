@@ -3,13 +3,12 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 export type NutKieu = "primary" | "secondary" | "ink" | "line";
 
 /** Lớp CSS của nút, dùng được cho cả `<a>` / `<Link>` để liên kết trông như nút. */
-export function lopNut(kieu: NutKieu = "primary", { nho = false, block = false }: { nho?: boolean; block?: boolean } = {}) {
-  return ["btn", `btn-${kieu}`, nho ? "btn-small" : "", block ? "btn-block" : ""].filter(Boolean).join(" ");
+export function lopNut(kieu: NutKieu = "primary", { block = false }: { block?: boolean } = {}) {
+  return ["btn", `btn-${kieu}`, block ? "btn-block" : ""].filter(Boolean).join(" ");
 }
 
 type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   kieu?: NutKieu;
-  nho?: boolean;
   block?: boolean;
   /** Đang xử lý: nút bị khoá, giữ nguyên chiều rộng, trình đọc màn hình nghe `nhanDangXuLy`. */
   pending?: boolean;
@@ -17,13 +16,13 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   children: ReactNode;
 };
 
-export default function Button({ kieu = "primary", nho, block, pending = false, nhanDangXuLy, type = "button", disabled, onClick, children, ...rest }: Props) {
+export default function Button({ kieu = "primary", block, pending = false, nhanDangXuLy, type = "button", disabled, onClick, children, ...rest }: Props) {
   // Đang xử lý: dùng aria-disabled (không `disabled`) để nút không mất focus bàn phím; chặn nhấp và gửi lặp.
   return (
     <button
       {...rest}
       type={type}
-      className={lopNut(kieu, { nho, block })}
+      className={lopNut(kieu, { block })}
       disabled={disabled}
       aria-disabled={pending || undefined}
       aria-busy={pending || undefined}

@@ -51,25 +51,27 @@ export default async function Page({ params, searchParams }: {
   const donCuaEm = em ? d.don.filter((x) => x.membership_id === em.membership_id) : [];
   return (
     <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {d.term.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {d.term.name}</p>
         <h1>{t("doiTay.tieuDe")}</h1>
         <p className="lede">{t("doiTay.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {!mo && <ThongBao loai="info" tieuDe={t("doiTay.ngoaiGiaiDoan")} />}
 
       <form method="get" action={goc} className="form-row" role="search">
-        <label htmlFor="q" className="visually-hidden">{t("doiTay.timNhan")}</label>
-        <input id="q" name="q" type="search" defaultValue={q} maxLength={80} placeholder={t("doiTay.timGoiY")} />
-        <button className="btn btn-secondary btn-small" type="submit">{t("doiTay.tim")}</button>
+        <div className="field" style={{ flex: "1 1 14rem", maxInlineSize: "28rem" }}>
+          <label htmlFor="q" className="visually-hidden">{t("doiTay.timNhan")}</label>
+          <input id="q" name="q" type="search" style={{ inlineSize: "100%" }} defaultValue={q} maxLength={80} placeholder={t("doiTay.timGoiY")} />
+        </div>
+        <button className="btn btn-secondary" type="submit">{t("doiTay.tim")}</button>
       </form>
       {q !== "" && (ketQua.length === 0 ? <p role="status">{t("doiTay.khongThay")} <a href={goc}>{t("doiTay.xoaTim")}</a></p> : (
         <ul className="notice-list">
           {ketQua.map((x) => (
             <li key={x.membership_id} className="notice-item">
               <a href={`${goc}?hs=${x.membership_id}`}><strong>{x.ten || x.ma}</strong></a>
-              <span className="muted"> · {x.ma}{x.lop ? ` · ${x.lop}` : ""}</span>
+              <span className="muted">, {x.ma}{x.lop ? `, ${x.lop}` : ""}</span>
             </li>
           ))}
         </ul>
@@ -77,14 +79,15 @@ export default async function Page({ params, searchParams }: {
 
       {em && (
         <section aria-labelledby="em-dang-chon">
-          <h2 id="em-dang-chon">{em.ten || em.ma} <span className="muted">· {em.ma}{em.lop ? ` · ${em.lop}` : ""}</span></h2>
+          <h2 id="em-dang-chon">{em.ten || em.ma} <span className="muted">{em.ma}{em.lop ? `, ${em.lop}` : ""}</span></h2>
+          <div className="hang-gap-ds">
           {d.buoi.filter((b) => b.id in em.cho).map((b) => {
             const hienTai = em.cho[b.id] ?? null;
             return (
-              <form key={b.id} action={doiChoTayAction} className="form-grid">
+              <details key={b.id} className="hang-gap" name="doi-cho" open={donChon?.day_id === b.id || undefined}>
+              <summary><span>{b.label}</span><span className="hang-gap-tt">{t("doiTay.choHienTai", { clb: hienTai ? (tenClb.get(hienTai) ?? "") : t("doiTay.chuaCoCho") })}</span></summary>
+              <form action={doiChoTayAction} className="form-grid hang-gap-than">
                 {an("locale", locale)}{an("org", org)}{an("term", term)}{an("hs", em.membership_id)}{an("buoi", b.id)}
-                <h3>{b.label}</h3>
-                <p>{t("doiTay.choHienTai", { clb: hienTai ? (tenClb.get(hienTai) ?? "") : t("doiTay.chuaCoCho") })}</p>
                 <div className="field">
                   <label htmlFor={`clb-${b.id}`}>{t("doiTay.clbMoi")}</label>
                   <select id={`clb-${b.id}`} name="clb" required defaultValue="">
@@ -93,7 +96,7 @@ export default async function Page({ params, searchParams }: {
                       const con = choConLai(c);
                       return (
                         <option key={c.id} value={c.id}>
-                          {c.name} · {con === null ? t("doiTay.khongGioiHan") : con > 0 ? t("doiTay.conCho", { n: con }) : t("doiTay.hetCho")}
+                          {c.name}, {con === null ? t("doiTay.khongGioiHan") : con > 0 ? t("doiTay.conCho", { n: con }) : t("doiTay.hetCho")}
                         </option>
                       );
                     })}
@@ -111,18 +114,20 @@ export default async function Page({ params, searchParams }: {
                     <select id={`don-${b.id}`} name="don" defaultValue={donChon && (donChon.day_id === null || donChon.day_id === b.id) ? donChon.id : ""}>
                       <option value="">{t("doiTay.khongGanDon")}</option>
                       {donCuaEm.filter((x) => x.day_id === null || x.day_id === b.id).map((x) => (
-                        <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)} · {fmt.format(new Date(x.created_at))}</option>
+                        <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)}, {fmt.format(new Date(x.created_at))}</option>
                       ))}
                     </select>
                   </div>
                 )}
                 <label><input type="checkbox" name="vuot" value="1" /> {t("doiTay.vuotSucChua")}</label>
                 <div className="row-actions">
-                  <button className="btn btn-primary btn-small" type="submit" disabled={!mo}>{t("doiTay.luu")}</button>
+                  <button className="btn btn-primary" type="submit" disabled={!mo}>{t("doiTay.luu")}</button>
                 </div>
               </form>
+              </details>
             );
           })}
+          </div>
         </section>
       )}
 
@@ -146,15 +151,14 @@ export default async function Page({ params, searchParams }: {
                   <td>{fmt.format(new Date(x.at))}</td>
                   <td>{tenHs.get(x.membership_id) ?? "—"}</td>
                   <td>{tenBuoi.get(x.day_id) ?? ""}</td>
-                  <td>{x.club_id ? (tenClb.get(x.club_id) ?? "") : t("doiTay.daBo")}{x.vuot_suc_chua ? ` · ${t("doiTay.daVuot")}` : ""}</td>
-                  <td>{x.ly_do}{x.appeal_id ? <span className="muted"> · {t("doiTay.coDon")}</span> : null}</td>
+                  <td>{x.club_id ? (tenClb.get(x.club_id) ?? "") : t("doiTay.daBo")}{x.vuot_suc_chua ? `, ${t("doiTay.daVuot")}` : ""}</td>
+                  <td>{x.ly_do}{x.appeal_id ? <span className="muted">, {t("doiTay.coDon")}</span> : null}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("cho.veXep")}</a></p>
     </div>
   );
 }

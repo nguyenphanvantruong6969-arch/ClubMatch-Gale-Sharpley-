@@ -1,5 +1,53 @@
 # CHANGELOG
 
+## 2026-12-24 — GG3: câu lý do kết quả viết liền mạch, web và động cơ cùng đổi
+
+- Câu giải thích kết quả FA-DAA viết thành câu đầy đủ, nối nguyên nhân với kết quả. Mã lý do, con số, kết quả xếp, CSV header và `app.db` không đổi.
+- Không nơi nào đọc ngược câu chữ. Lần xếp đã lưu trên web giữ câu cũ ở cột `reason` và được hiện nguyên văn.
+- `fa_ly_do.py`, `web/messages/{vi,en}.json`, `web/tests/fixtures/ly_do_mau.json`.
+- Tests: `tests/test_fa_ly_do.py`, `tests/test_fa_d7l_diem_le.py`, `tests/test_c2_ly_do.py`, `web/tests/ly_do.test.ts`.
+
+## 2026-12-24 — GG2 (web): ít nút hơn, nút chính nổi bật, nền trắng ấm
+
+- Truong: «cố gắng ít nút nhất có thể», «mấy cái nút đó nên nổi bật», «thêm tí viền», «màu trắng hiện tại hơi sterile, áp dụng cách google sử dụng màu trắng».
+- Mỗi màn hình một nút chính; nút chỉ mở trang khác thành hàng liên kết; quay lại, huỷ, lọc và việc trong hàng thành chữ bấm được. Không bỏ chức năng hay bước xác nhận nào.
+- Tiếng Anh, trang công khai, email nhắc nộp phiếu và trang mất mạng theo cùng cách viết. Câu khuyên xếp thứ tự đã được Truong duyệt.
+- Viết lại khoảng 700 câu tiếng Việt: câu đầy đủ, có lý do và việc cần làm, tên giai đoạn viết thường giữa câu, viết đủ «câu lạc bộ», bỏ phần trong ngoặc ở liên kết. Khung thông báo có tiêu đề đậm và không thụt lề.
+- Mọi liên kết và chữ bấm được có gạch chân («Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Trang học kỳ bỏ dòng «Trên trang này» vì lặp lại các mục bên dưới.
+- Nút chính cao 52 px, có viền và cạnh dưới dày hơn; nút phụ nền nhạt có viền. «Đăng nhập» ở đầu trang là nút phụ để không tranh với nút chính của trang.
+- Màu nền tính theo Material 3 (SchemeNeutral, màu gốc là màu đất của logo): nền trang tone 98, khung nội dung chính trắng, vùng phụ đậm dần theo tone. Thay cho xám thuần của PX9.
+- `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/`, `web/src/app/[locale]/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/gg2_nut_mau.test.ts`, `web/tests/px2_che_do_toi.test.ts`.
+
+## 2026-12-24 — GG1 (web): toàn bộ giao diện gọn, dễ đọc, giọng chuyên nghiệp
+
+- Truong: «Audit cả website và tất cả các features để prevent lỗi UI này, dữ liệu quá tải / quá cluster», «bỏ bớt mấy cái eyebrow», «tránh chữ nhỏ quá khó đọc», «Bỏ hoàn toàn cách xưng hô thân mật».
+- Mọi cổng: việc chính trước, việc ít dùng là hàng gấp có ghi tình trạng, đường dẫn gom một nhóm, hai cột ở màn hình rộng. Cảnh báo, hạn chót và lời mời đang chờ không bị gấp.
+- Bỏ dòng tên trường và học kỳ trên tiêu đề (chỉ còn khi in). Chữ trên màn hình từ 15 px, bảng 16 px. «Vừa» (độ khó, tốc độ) thành «Trung bình».
+- Giao diện không còn «bạn», «thầy cô», «anh chị», «con». Giữ nguyên văn bản pháp lý, câu đồng ý có phiên bản và bản nháp chờ duyệt.
+- Trang kết quả học sinh ghi câu lạc bộ hiện tại trước kết quả lúc công bố. Hạn nộp vòng 2 hiện theo giờ Việt Nam (trước hiện chuỗi thô của cơ sở dữ liệu). Trang kết quả thử thách không còn truyền hàm từ máy chủ sang trình duyệt.
+- `web/src/`, `web/messages/{vi,en}.json`, `web/scripts/soi/` (công cụ chụp và đo mọi trang), `DESIGN.md` mục 8 (luật 7 đến 15 và danh sách kiểm).
+- Tests: `web/tests/gg1_{a,b,c,d,chung}.test.ts`.
+
+## 2026-12-24 — BN2 (web): trang điểm danh hai cột ở màn hình rộng, công cụ soi giao diện
+
+- Truong: «trong ảnh bên trái thì có quá nhiều blank space thừa thãi».
+- Từ 64rem: bảng điểm danh bên trái; việc của buổi, trả chỗ, cả học kỳ ở cột phải (`.hai-cot`). Ngày tới: việc của buổi nằm cột chính. Điện thoại giữ thứ tự cũ.
+- Đầu trang cổng sát hơn; «Đổi ngày» cùng hàng với ngày; hết khoảng trống dưới hàng «Trả chỗ». Bảng «Điểm danh gần đây» mở ra ở buổi mới nhất, cột tên đứng yên.
+- `web/scripts/soi/`: dựng trang thật bằng dữ liệu giả, chụp 360 và 1280 px, ghi số đo mỗi trang.
+- `web/src/app/globals.css`, `web/src/components/diem_danh/{DiemDanhClbView,LichSuDiemDanh}.tsx`, hai `page.tsx` điểm danh.
+- Tests: `web/tests/bn2_diem_danh_gon.test.ts`.
+
+## 2026-12-24 — BN2 (web): trang điểm danh một câu lạc bộ gọn lại
+
+- Truong: «data hiện quá nhiều và cảm giác nó bị cluster lại», «Không có overexplain mấy cái quá hiển nhiên».
+- Tiêu đề phần chính là ngày của buổi; ô chọn ngày nằm trong «Đổi ngày». Tên câu lạc bộ cỡ nhỏ hơn, bỏ tên trường.
+- Kế hoạch, đổi phòng, báo nghỉ là các hàng gấp, mỗi lúc mở một hàng, không hàng nào mở sẵn; hàng kế hoạch cho thấy phòng và thời lượng. Điểm danh gần đây, nhật ký, ban cán sự, xác nhận hồ sơ gom vào «Cả học kỳ».
+- Bảng điểm danh còn bốn cột (lớp và mã nằm dưới tên). Học sinh vắng nhiều vẫn hiện riêng, không bị gấp.
+- Bỏ các câu hiển nhiên; tin báo nghỉ xem trước chỉ hiện nội dung vì tiêu đề lặp lại cùng ý. Tin gửi đi không đổi.
+- `web/src/components/{cong_cu_clb,diem_danh}/`, `web/src/app/globals.css`, `web/src/app/[locale]/{t,a}/[org]/…/diem-danh/[club]/page.tsx`, `web/messages/{vi,en}.json`, `web/scripts/bn1/trang.render.ts`.
+- Tests: `web/tests/bn2_diem_danh_gon.test.ts`.
+
 ## 2026-12-24 — BN1 (web): báo nghỉ một buổi hoặc đổi phòng
 
 - Truong: «Làm báo nghỉ buổi». Trước đây giáo viên phải tự viết thông báo; trang học sinh, tệp lịch và trang điểm danh vẫn coi là có buổi.

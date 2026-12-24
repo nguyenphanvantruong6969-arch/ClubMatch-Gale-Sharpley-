@@ -9,7 +9,7 @@ export default function NotFound() {
         <h1>{t("title")}</h1>
         <p className="lede">{t("body")}</p>
         <p>
-          <Link href="/" className="btn btn-secondary">
+          <Link href="/" className="link-btn">
             {t("home")}
           </Link>
         </p>

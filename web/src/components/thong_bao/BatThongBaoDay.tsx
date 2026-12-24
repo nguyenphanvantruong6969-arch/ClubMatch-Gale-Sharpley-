@@ -3,6 +3,7 @@
 // NF3: bật / tắt thông báo đẩy trên máy này (Web Push). Chỉ hỏi quyền khi người dùng bấm nút.
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { luuPushAction, xoaPushAction } from "@/app/[locale]/notifications/push_actions";
 import { cungKhoa, khoaSangByte, trangThaiDau, type TrangThaiDay } from "@/lib/thong_bao/push_khach";
 
@@ -80,12 +81,13 @@ export default function BatThongBaoDay() {
 
   if (tt === "dang_kiem" || tt === "chua_cau_hinh") return null;
   return (
-    <section className="section" aria-labelledby="day-tieu-de">
-      <h2 id="day-tieu-de">{t("tieuDe")}</h2>
-      <p className="muted" aria-live="polite">{t(`trangThai.${tt}`)}</p>
-      {tt === "chua_bat" && <button type="button" className="btn btn-primary btn-small" onClick={bat} disabled={ban}>{t("bat")}</button>}
-      {tt === "da_bat" && <button type="button" className="btn btn-secondary btn-small" onClick={tat} disabled={ban}>{t("tat")}</button>}
-      {loi && <p role="alert">{t("loi")}</p>}
-    </section>
+    <div className="hang-gap-ds">
+      <HangGap nhom="tb" ten={t("tieuDe")} tinhTrang={tt === "da_bat" ? t("dangBat") : tt === "chua_bat" ? t("chuaBat") : undefined}>
+        <p className="muted" aria-live="polite">{t(`trangThai.${tt}`)}</p>
+        {tt === "chua_bat" && <button type="button" className="btn btn-secondary d-gon" onClick={bat} disabled={ban}>{t("bat")}</button>}
+        {tt === "da_bat" && <button type="button" className="link-btn d-gon" onClick={tat} disabled={ban}>{t("tat")}</button>}
+        {loi && <p role="alert">{t("loi")}</p>}
+      </HangGap>
+    </div>
   );
 }

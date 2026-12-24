@@ -95,7 +95,7 @@ describe("page", () => {
   });
   it("a day without a club leads to the open round with one filled button", async () => {
     const h = await dung({ phase: "PUBLISHED", cho: [{ day: "d1", club: "c1" }, { day: "d2", club: null }], vong2: { day: "d2" } });
-    expect(h).toContain("Bạn chưa có câu lạc bộ");
+    expect(h).toContain("Chưa có câu lạc bộ");
     expect(h).toContain("/s/thpt-mau/vong-2");
     expect(dem(h, "btn-primary")).toBe(1);
   });
@@ -113,9 +113,9 @@ describe("page", () => {
       phase: "PUBLISHED", cho: [{ day: "d1", club: null }, { day: "d2", club: null }],
       loiMoi: [{ id: "a", club: "c3", day: "d2", het: "2026-09-20T08:30:00Z" }, { id: "b", club: "c2", day: "d1", het: "2026-09-19T08:30:00Z" }],
     });
-    expect(h).toContain("Bóng rổ có chỗ cho bạn ở buổi Thứ Sáu. Trả lời trước 15:30 19/9/26.");
-    expect(h).toContain("Tiếng Anh giao tiếp có chỗ cho bạn ở buổi Thứ Hai.");
-    expect(h.indexOf("Bóng rổ có chỗ")).toBeLessThan(h.indexOf("Tiếng Anh giao tiếp có chỗ"));
+    expect(h).toContain("Bóng rổ vừa có chỗ vào buổi Thứ Sáu. Hãy trả lời trước 15:30 19/9/26 để giữ chỗ.");
+    expect(h).toContain("Tiếng Anh giao tiếp vừa có chỗ vào buổi Thứ Hai.");
+    expect(h.indexOf("Bóng rổ vừa có chỗ")).toBeLessThan(h.indexOf("Tiếng Anh giao tiếp vừa có chỗ"));
     expect(dem(h, "#danh-sach-cho")).toBe(1);
     expect(dem(h, "btn-primary")).toBe(1);
   });
@@ -158,7 +158,7 @@ describe("page", () => {
   it("counts unread messages and does not mark them read", async () => {
     const goi: string[] = [];
     const h = await dung({ phase: "PUBLISHED", thongBao: 2 }, "en", goi);
-    expect(h).toContain("You have 2 new club messages");
+    expect(h).toContain("2 new club messages");
     expect(goi).not.toContain("da_xem_thong_bao_clb");
   });
   it("ARCHIVED is a quiet line with a link and no next session", async () => {

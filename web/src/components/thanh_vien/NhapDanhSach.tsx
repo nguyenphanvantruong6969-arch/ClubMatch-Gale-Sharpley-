@@ -14,6 +14,9 @@ export interface ChuNhap {
 
 type Phan = { kq: KetQuaDoc; may: Kq<KetQuaNhap> | null; daGhi: boolean };
 
+/** Ô tệp và ô dán không rộng hơn khung (điện thoại) và không kéo quá một cột đọc (máy tính). */
+const O_RONG = { inlineSize: "100%", maxInlineSize: "40rem", minInlineSize: 0, gridTemplateColumns: "minmax(0, 1fr)" } as const;
+
 const thay = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
 export default function NhapDanhSach({ orgId, chu, hanhDong }: {
@@ -46,14 +49,14 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
 
   return (
     <div className="consent-form" style={{ maxWidth: "none" }}>
-      <div className="field">
+      <div className="field" style={O_RONG}>
         <label htmlFor="tep">{chu.chonTep}</label>
         <input id="tep" type="file" accept=".csv,text/csv,text/plain" onChange={async (ev) => {
           const f = ev.target.files?.[0];
           if (f) { const s = await f.text(); setVan(s); xemTruoc(s); }
         }} />
       </div>
-      <div className="field">
+      <div className="field" style={O_RONG}>
         <label htmlFor="dan">{chu.dan}</label>
         <textarea id="dan" rows={6} value={van} onChange={(ev) => setVan(ev.target.value)} placeholder={"email,ho_ten,lop,ma_hoc_sinh\nan.nguyen@truong.edu.vn,Nguyễn An,10A1,HS001"} />
         <span className="hint">{chu.danHint}</span>
@@ -66,7 +69,7 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
             <div className="notice notice-err" role="alert"><p>{loiChu(phan.kq.loiTep, { toi_da: 5000 })}</p></div>
           ) : (
             <>
-              <p className="muted">{chu.cot}: {Object.entries(phan.kq.cot).map(([k, v]) => `${v} → ${chu[k === "full_name" ? "ten" : k === "class_name" ? "lop" : k === "student_code" ? "ma" : "email"]}`).join(" · ")}</p>
+              <p className="muted">{chu.cot}: {Object.entries(phan.kq.cot).map(([k, v]) => `${v} → ${chu[k === "full_name" ? "ten" : k === "class_name" ? "lop" : k === "student_code" ? "ma" : "email"]}`).join(", ")}</p>
               {dang && <p className="muted">{chu.dangXuLy}</p>}
               {phan.may && !phan.may.ok && loiDong.size === 0 && (
                 <div className="notice notice-err" role="alert"><p>{loiChu(phan.may.errors[0]?.code ?? "loi_chung", phan.may.errors[0]?.params ?? {})}</p></div>

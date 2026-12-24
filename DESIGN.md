@@ -2,16 +2,20 @@
 name: ClubMatch web (RB-DA)
 description: Fair, explainable club allocation for schools; the web sibling of the rbda-kiosk.
 colors:
-  warm-paper: "oklch(0.985 0 0)"        # #fafafa page background
-  paper-shade: "oklch(0.955 0 0)"       # #f0f0f0 second neutral layer (side panels, table header)
-  paper-raised: "oklch(0.998 0 0)"      # #fefefe inputs, the one raised sheet per screen
-  hairline: "oklch(0.885 0 0)"          # #d9d9d9 dividers, input strokes
-  lamp-ink: "oklch(0.215 0 0)"          # #191919 body text 16.9:1
-  ink-soft: "oklch(0.330 0 0)"          # #363636 secondary text 11.7:1
-  ink-quiet: "oklch(0.545 0 0)"         # #707070 hints, meta 4.7:1 (never below this)
+  canvas: "oklch(0.9840 0.0080 36.6)"               # #fff8f6 page background
+  sheet: "oklch(1.0000 0.0000 0.0)"                 # #ffffff the one sheet per page, inputs
+  container-low: "oklch(0.9665 0.0095 41.9)"        # #faf2ef hover, quiet layer
+  container: "oklch(0.9488 0.0091 34.3)"            # #f4ecea side panels, table heads, quiet notices
+  container-high: "oklch(0.9315 0.0102 32.5)"       # #efe6e4 dialogs
+  container-highest: "oklch(0.9152 0.0097 41.9)"    # #e9e1de strongest neutral
+  on-surface: "oklch(0.2252 0.0051 39.4)"           # #1e1b1a body text
+  on-surface-variant: "oklch(0.3974 0.0064 48.6)"   # #4a4644 muted text
+  outline: "oklch(0.5706 0.0080 39.4)"              # #7c7674 control borders 3:1
+  outline-variant: "oklch(0.8285 0.0083 36.5)"      # #ccc5c3 dividers
+  tonal: "oklch(0.9171 0.0277 40.2)"                # #f5ded6 secondary-container: selected, second button
+  on-tonal: "oklch(0.3981 0.0237 38.1)"             # #53433e text on tonal
   kiln-clay: "oklch(0.640 0.115 42)"         # #c67352 logo, brand fills, large graphics only
   kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f primary action, links, text-on-paper clay 5.4:1
-  clay-wash: "oklch(0.930 0.030 50)"         # #f9e3d7 selected row, current step
   ledger-moss: "oklch(0.500 0.070 155)"      # #416f52 placed / success 5.3:1
   moss-wash: "oklch(0.940 0.025 155)"        # #dff0e4
   lottery-gold: "oklch(0.500 0.090 75)"      # #815b1f lottery numbers, waitlist 5.6:1
@@ -44,7 +48,7 @@ typography:
     lineHeight: 1.6
   label:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0.01em"
@@ -69,28 +73,28 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.kiln-clay-deep}"
-    textColor: "{colors.paper-raised}"
+    textColor: "{colors.sheet}"
     rounded: "{rounded.md}"
-    padding: "0.75rem 1.25rem"
-    height: "48px"
+    padding: "0.75rem 1.75rem"
+    height: "52px"
   button-primary-hover:
     backgroundColor: "oklch(0.470 0.115 40)"
   button-secondary:
-    backgroundColor: "{colors.paper-raised}"
-    textColor: "{colors.lamp-ink}"
+    backgroundColor: "{colors.tonal}"
+    textColor: "{colors.on-tonal}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1.25rem"
     height: "48px"
   input:
-    backgroundColor: "{colors.paper-raised}"
-    textColor: "{colors.lamp-ink}"
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.on-surface}"
     rounded: "{rounded.sm}"
     padding: "0.75rem"
     height: "48px"
   chip-placed:
     backgroundColor: "{colors.moss-wash}"
     textColor: "{colors.ledger-moss}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.sm}"
     padding: "0.25rem 0.625rem"
   lottery-stub:
     backgroundColor: "{colors.gold-wash}"
@@ -111,7 +115,7 @@ ink) and refines it for phones and the open web.
 
 Physical scene that sets the theme: *a grade-10 student on a mid-range Android phone in a bright corridor during
 the five-minute break, ranking clubs before the bell; a vice-principal on a laptop in a sunlit office reading why
-each student got their club.* Both are bright rooms and short attention: **light theme, neutral paper, high contrast.**
+each student got their club.* Both are bright rooms and short attention: **light theme, warm-neutral layered white, high contrast.**
 No dark mode at launch (the kiosk has none either); tokens are named semantically so one can be added later.
 
 Two registers share the tokens:
@@ -144,42 +148,46 @@ Two registers share the tokens:
   shows the product, the touch feedback (PX19) and the opening and scroll motion (PX20) below. Never delay the LCP text (no opacity 0 start).
 
 Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
-(max 72rem) with an optional side panel in `paper-shade` from 1024 px. Spacing varies for rhythm: tight inside a
+(max 72rem) with a side column on the canvas from 1024 px. Spacing varies for rhythm: tight inside a
 group (`xs`–`sm`), generous between groups (`xl`–`2xl`). Breakpoints are structural (column count, side panel),
 never fluid body type. Use container queries for components that live in both a phone column and a desktop panel
 (club tile, result block).
 
 Anti-references (from PRODUCT.md): SaaS template, old government / school portal, kids' app, Google Forms.
 
-## 2. Colors: The Kiln and Ledger Palette
+## 2. Colors: Google's layered white
 
-OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. Neutrals are pure grey (chroma 0) since
-PX9: the earlier cream ground with a clay accent read as machine-made. No `#000`, no `#fff`.
+OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **GG2, Truong 2026-12-24:** «màu trắng hiện tại nhìn hơi sterile,
+research cách google sử dụng màu trắng và áp dụng y đúc». This replaces the pure grey of PX9. Source: Material 3 color roles (m3.material.io/styles/color/roles,
+tokens of @material/web 2.5.0); values computed with material-color-utilities 0.4.0, SchemeNeutral, seed = logo clay #c67352.
 
-### Primary
-- **Kiln Clay** (oklch 0.640 0.115 42, #c67352): the logo color. Logo, illustration and the demo's club
-  circles; never a page or section background. Never body text (3.2:1 on paper); large display text only (≥ 24 px bold).
-- **Kiln Clay Deep** (oklch 0.520 0.120 40, #a14d2f): primary buttons, links, active tab underline, selected
-  rank number. 5.4:1 on paper, so it is also the clay used for text.
-- **Clay Wash** (oklch 0.930 0.030 50, #f9e3d7): background of the selected club tile, the current step in a
-  progress list, the row being dragged.
+| Role (tier 2) | Light | Dark | Use |
+|---|---|---|---|
+| `--surface` | #fff8f6 | #161312 | page background (canvas): never pure white |
+| `--surface-raised` | #ffffff | #100e0d | the one main sheet, inputs |
+| `--surface-1` | #faf2ef | #1e1b1a | hover, faint layer |
+| `--surface-2` | #f4ecea | #221f1e | side panels, table heads, quiet notices |
+| `--surface-3` | #efe6e4 | #2d2928 | dialogs |
+| `--surface-4` | #e9e1de | #383433 | strongest neutral |
+| `--text` | #1e1b1a | #e9e1de | body |
+| `--text-2`, `--text-3` | #4a4644 | #ccc5c3 | muted text (nothing lighter is used for text) |
+| `--border` | #ccc5c3 | #4a4644 | dividers |
+| `--border-control` | #7c7674 | #968f8d | borders that identify a control (3:1) |
+| `--tonal` / `--on-tonal` | #f5ded6 / #53433e | #53433e / #f5ded6 | second button, selected row |
 
-### Secondary
-- **Ledger Moss** (oklch 0.500 0.070 155, #416f52) + **Moss Wash**: placed, saved, submitted, success. Always
-  paired with a word ("Đã xếp", "Đã lưu") and a check icon.
+**Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
+when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards. Print stays white paper.
 
-### Tertiary
-- **Lottery Gold** (oklch 0.500 0.090 75, #815b1f) + **Gold Wash**: the lottery number and waitlist position, and
-  nothing else. Gold means "decided by the draw", so the student can tell data from chance at a glance.
+Older names used further down: Paper Shade = `--surface-2`, Paper Raised = `--surface-raised`, Ink Soft and Ink Quiet = `--text-2`, Clay Wash = `--tonal`,
+Hairline = `--border` (`--border-control` on controls).
 
-### Neutral
-- **Warm Paper** (#fafafa) page; **Paper Shade** (#f0f0f0) side panel, table header, the second neutral layer;
-  **Paper Raised** (#fefefe) inputs and the one raised sheet per screen; **Hairline** (#d9d9d9) dividers and input
-  strokes.
-- **Lamp Ink** (#191919) body text; **Ink Soft** (#363636, PX15) secondary, including hints and small labels; **Ink Quiet** (#707070) dots and dashed strokes, the
-  lightest allowed text (4.7:1).
+### Accents (unchanged)
+- **Kiln Clay** (#c67352): logo and large graphics only, never body text.
+- **Kiln Clay Deep** (#a14d2f): the one filled button, links, text actions, active tab underline.
+- **Ledger Moss** (#416f52) + **Moss Wash**: placed, saved, success; always with a word.
+- **Lottery Gold** (#815b1f) + **Gold Wash**: the lottery number and waitlist position, nothing else.
 - **Brick Rust** (#a04037) + **Rust Wash**: errors and destructive actions only.
-- **Focus Indigo** (#1d438c): focus ring, the only cool color, so focus is never confused with brand or state.
+- **Focus Indigo** (#1d438c): focus ring.
 
 ### Named Rules
 - **Gold Is the Draw.** Lottery numbers, and only lottery numbers, are gold. A reason that came from scores or
@@ -200,10 +208,10 @@ figures instead.
 ### Hierarchy
 - **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
   only. Max ratio 1.8× min, so 200 % zoom still works.
-- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả của bạn").
+- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả câu lạc bộ").
 - **Title** (600, 1.25rem, 1.3): section and club names.
 - **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
-- **Label** (500, 0.875rem, 0.01em): form labels, table headers, chips. Sentence case, never all caps.
+- **Label** (500, 0.9375rem, 0.01em): form labels, table headers, chips, hints. Table cells and names in lists use Body (1rem). Sentence case, never all caps.
 - **Figure** (600, 1.125rem, `tnum` + `lnum`): counters ("37 / 40 chỗ"), lottery numbers, ranks, scores.
 
 ### Named Rules
@@ -213,7 +221,7 @@ figures instead.
 
 ## 4. Elevation
 
-Flat by default; depth comes from tonal layers (paper → paper-shade → paper-raised), not shadows.
+Flat by default; depth comes from tonal layers (canvas, containers, sheet), not shadows.
 
 ### Shadow Vocabulary
 - **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
@@ -227,11 +235,22 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ## 5. Components
 
 ### Buttons
-- **Shape:** 4px radius (PX24); min height 48px (52px under `pointer: coarse`); label 1rem 600.
-- **Primary:** Kiln Clay Deep fill, Paper Raised text (5.7:1). Hover darkens to oklch 0.47; active +translate 1px.
-- **Secondary:** Paper Raised fill, 1px Hairline stroke, Lamp Ink text. **Quiet:** text only, Kiln Clay Deep.
-- **Focus:** 3px Focus Indigo outline, 2px offset (ring sits on paper, 8.7:1). Never remove outline.
-- **Loading:** label stays, spinner replaces the icon; button disabled only after a valid submit.
+GG2, Truong 2026-12-24: «cố gắng ít nút nhất có thể để reduce friction», «mấy cái nút đó nên nổi bật», «thêm tí viền».
+Research: Hick's Law and Von Restorff (lawsofux.com), Fitts's Law and NN/g target size (1 cm), Material 3 buttons (filled sparingly, label 1-3 words).
+
+Three levels, 4px corners, never a pill:
+- **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px bold, at least 10rem wide, clay fill, 1.5px darker clay border with a 3px bottom edge.
+  Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
+- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Secondary-container fill, 1px `outline` border.
+  A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill (Google's brand rule).
+- **Text action (`.link-btn`)**: everything else. Clay, weight 600, underlined, at least `--tap` high.
+
+When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
+actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words, verb first;
+keep the words that state a consequence («Xoá cả thử thách này», «Gửi cho 32 học sinh»). Every function, confirmation, no-JS path and keyboard path stays;
+no auto-submit on change.
+- **Focus:** 3px Focus Indigo outline, 2px offset. Never remove outline.
+- **Loading:** label stays; button disabled only after a valid submit. States change color only, never size.
 
 ### Chips
 - **Status chips** (2px corners, never a pill, label type, icon + word): Placed (moss), Waitlist (gold), Not submitted (paper-shade +
@@ -258,7 +277,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ### Single-form pages (PX9)
 - Sign-in, personal code, join, sign-out: `.auth-page`, one 26rem column centred on every width, heading centred, form
   labels left. Consent uses `.is-wide` (40rem) because it is read, not filled in.
-- Google button: outlined, with the four-colour G. The email code button is the clay action.
+- Google button: white with an outline and the four-colour G. The email code button is the clay action.
 
 ### Ledger Rows in portals (QL1, QL2)
 - `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. From 60rem a row is one line: name, four fact columns of fixed
@@ -290,9 +309,9 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain bordered boxes. No icons, no equal-size grid.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
-  Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Bàn của thầy cô* (tap a name, read the reason).
+  Home: *Chọn câu lạc bộ* (rank clubs, submit, see where you got in and why), the teacher demo (tap a name, read the reason).
   Between them: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
-  also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Bạn* dot). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
+  also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Phiếu này* dot). How it works: the club demo (who gives up a held seat), *Ai nhanh thì
   được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
   itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, a new answer
   fades in (200 ms, PX15), and neither happens under reduced motion. A name and its score never break across lines.
@@ -310,7 +329,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 
 ### Do:
 - **Do** show the reason next to every result, and the Lottery Stub (gold dot) whenever the draw decided it.
-- **Do** keep each phone screen to one task with one Kiln Clay Deep primary button in the sticky action bar.
+- **Do** keep each phone screen to one task with one filled button.
 - **Do** use Be Vietnam Pro tabular figures for every number a student compares (seats, ranks, lottery numbers).
 - **Do** give every status a word and an icon as well as a color; test at 360 px and 200 % zoom.
 - **Do** wrap entrance and spatial motion in `@media (prefers-reduced-motion: no-preference)`; keep color/background
@@ -319,7 +338,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 ### Don't:
 - **Don't** look like a **SaaS template**: no dark hero, no gradient text (`background-clip: text`), no identical
   icon-card grids, no giant vanity metrics with tiny labels.
-- **Don't** look like an **old government / school portal**: no dense default tables, no text below 0.875rem, no
+- **Don't** look like an **old government / school portal**: no dense default tables, no text below 0.9375rem (15px, print excluded), no
   boxes inside boxes, no default blue links.
 - **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 4px on containers.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
@@ -328,7 +347,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000`, `#fff`, monospace, all-caps labels, glassmorphism or countdown animations.
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glassmorphism or countdown animations.
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 
@@ -370,6 +389,8 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 ## 8. Design Laws (PX24): read before every UI change
 
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
+Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
+strong buttons, warm layered white.
 Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
@@ -377,7 +398,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 1. **Stable alignment.** One left edge for title, headings, rows and first table column; facts in fixed columns; figures end-aligned and tabular.
    A missing value keeps its slot. Markers (unread dot) hang outside the edge. Nothing shifts on load, hover, tab, theme or language (section 7;
    layout shift [CLS](https://web.dev/articles/cls) at most 0.1).
-2. **Few colors.** Ink and greys, plus clay for the one main action and links. Green only for done, gold only for the draw, rust only for errors.
+2. **Few colors.** Warm neutrals (layered white), plus clay for the one main action and text actions. Green only for done, gold only for the draw, rust only for errors.
    "Needs attention" is weight and a sentence, not a new color.
 3. **Comfortable spacing, none wasted.** `xs` to `sm` inside a group, `lg` between groups in portals. Space between groups is larger than space
    inside them. If a gap explains no grouping, shrink it.
@@ -387,25 +408,64 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 5. **Answered means gone.** A banner, cookie notice or prompt disappears at once after the answer and does not leave a second bar behind.
 6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
+7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
+   pages the back link names the term. Context that matters (club, class) goes under the title.
+8. **Professional voice** (Truong: «bỏ hoàn toàn cách xưng hô thân mật»). Vietnamese text never uses «bạn», «mình», «thầy cô», «anh chị»,
+   «con», «em», «nhé», «cảm ơn» or exclamation marks. Drop the subject; if it would be ambiguous, name the role («học sinh», «giáo viên»,
+   «phụ huynh», «nhà trường»). Offers and warnings stay unambiguous. Short plain sentences, no «kính mời» or «quý». No « » marks on screen:
+   names are written plainly (Cơ hội thứ hai); this file uses them only to quote. English: no "please"
+   where not needed, no "thanks", no "your" in titles and labels. Legal, consent and draft texts change only with their own approval.
+9. **Readable text.** Nothing on screen below 15 px (0.9375rem, `--fs-label`); table cells and names in lists 1rem. Levels read
+   «Dễ, Trung bình, Khó».
+10. **Page shape.** Main work left, secondary work right (`.hai-cot`, one column on phones, DOM order is reading order). Rare or finished
+    work is a `HangGap` or `HangLienKet` row: name left, state right, the state wraps under a long name. Never fold errors, warnings,
+    deadlines, pending decisions, a lost seat or an unanswered offer.
+11. **One white sheet.** Page background is the warm canvas; each portal page has one white sheet from 64rem (see section 2). No shadow, no nested cards.
+12. **Few buttons.** See Buttons in section 5. `web/tests/gg2_nut_mau.test.ts` checks tokens, contrast and one filled button per scene page.
+13. **No overload, no clusters** («data hiện quá nhiều và cảm giác nó bị cluster lại»). A page opens on what the user must do or know now, in this phase.
+    Forms for adding or editing are closed unless the list is empty. Sections that hold only a link become one group of link rows. Rows show facts; their
+    controls are folded or text actions. One fact is shown once per page.
+14. **Do not explain the obvious** («không overexplain mấy cái quá hiển nhiên»). Delete a sentence that repeats the heading, the button or what is visible.
+    Keep consequences, deadlines, privacy and rules a user cannot guess. A title is the thing itself: «Tiếng Anh giao tiếp», not «Bạn vào Tiếng Anh giao tiếp».
+    No «Trên trang này» row that repeats the headings below it (Truong, 2026-12-24).
+15. **No wasted space.** At 1280 px no half-empty page: use `.hai-cot` or the full table width. Do not stretch text past the measure or add filler; a page with
+    little content may stay short. Larger text is paid for with empty space, never by hiding facts.
+16. **Underline every link** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
+    underline, 2px on hover. Color alone is not enough: clay against body text is 2.95:1, below the 3:1 of WCAG 1.4.1 (technique G183).
+    Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
+    Rows that open in place keep their arrow and no underline.
+
+17. **Full, connected sentences** (Truong, 2026-12-24: the text was too clipped). Sources: Apple HIG [Writing](https://developer.apple.com/design/human-interface-guidelines/writing)
+    and [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), Material [Notifications](https://m3.material.io/foundations/content-design/notifications).
+    - **Order:** what happened, why, then what to do («Học kỳ chưa có câu lạc bộ nào. Hãy thêm ít nhất một câu lạc bộ để học sinh có thể đăng ký.»).
+    - Join a cause to its effect with «vì», «nên», «để», «khi» instead of two fragments or a comma. One or two sentences, three at most.
+    - An action starts with «Hãy». Urgency comes from the deadline and the consequence, stated first, never from exclamation marks.
+    - Sentence case. A phase name inside a sentence uses `hocKy.giaiDoanTrongCau` (lower case). Spell out «câu lạc bộ»; «CLB» only in a table column.
+    - No aside in brackets on a link, button or heading. If the detail matters, it is a sentence; if not, delete it.
+    - `ThongBao` with `muc`: bold title for the point, then one flowing paragraph for a single item, or a bulleted list from two items.
+    - `ketQua.lyDo.*` must match the allocation engine word for word; change both together or neither.
 
 ### Laws and what they mean here
 | Law | Rule here |
 |---|---|
-| Hick's Law, Choice Overload | One main action per screen, at most two next to it. Rare options go in `<details>` or a text link. |
-| Von Restorff Effect, Selective Attention | One thing per view may stand out. If two things shout, quiet one. |
+| Hick's Law, Choice Overload | At most one filled and one tonal button per view; rows use text actions. Rare options go in `<details>` or a text link. |
+| Von Restorff Effect, Selective Attention | One thing per view may stand out: the filled button. If two things shout, quiet one. |
 | Proximity, Common Region | Group with space first, a Hairline second, a box last. |
 | Similarity, Jakob's Law | Same meaning, same look and place on every page. Links look like links. |
-| Fitts's Law | Targets at least `--tap` high ([WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) minimum is 24 px). Main action near what it acts on. |
+| Fitts's Law | The main button is large (52px, 10rem); targets at least `--tap` high ([WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) minimum is 24 px). Main action near what it acts on. |
 | Miller's Law, Chunking | Split long lists and forms into named groups. Do not ask people to remember a number from another page. |
 | Prägnanz, Occam's Razor | Remove an element; if nobody misses it, leave it out. |
 | Tesler's Law | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. |
 | Doherty Threshold | Feedback within 400 ms: result, skeleton or pressed state. |
-| Serial Position, Peak-End Rule | What matters most goes first. End a task with a clear, kind confirmation. |
+| Serial Position, Peak-End Rule | What matters most goes first. End a task with a clear, polite confirmation. |
 | Aesthetic-Usability Effect | A nice page can hide a usability problem: test the task, not the look. |
 
 ### Before you say a page is done
+- [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Squint test: exactly one thing stands out, and it is the right one.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
 - [ ] Read every message aloud: does it say the next step, without blame?
+- [ ] Delete every sentence nobody would miss. No eyebrow, no familiar address, nothing under 15 px.
+- [ ] No form, link, warning or deadline was lost compared with the old page.
 - [ ] Every prompt that was answered is gone, also after reload.

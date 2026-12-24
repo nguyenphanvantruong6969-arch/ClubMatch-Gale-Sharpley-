@@ -24,22 +24,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   return (
     <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
-        <p className="lede">{t("ledeAdmin")}</p>
       </div>
       {r.data.clb.length === 0 ? <p>{t("khongCoClb")}</p> : (
         <ul className="notice-list">
           {r.data.clb.map((c) => (
             <li key={c.id} className="notice-item">
               <a href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb/${c.id}`)}><strong>{c.name}</strong></a>
-              <span className="muted"> · {t("soEm", { n: c.so_em })}</span>
+              <span className="muted">, {t("soEm", { n: c.so_em })}</span>
             </li>
           ))}
         </ul>
       )}
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{h("cho.veXep")}</a></p>
     </div>
   );
 }

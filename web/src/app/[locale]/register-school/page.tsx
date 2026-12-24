@@ -46,7 +46,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
       {don.length > 0 && (
         <section className="section" aria-labelledby="don">
           <h2 id="don">{t("don.tieuDe")}</h2>
@@ -61,13 +61,13 @@ export default async function Page({ params, searchParams }: {
                     <form action={rutDonAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={d.id} />
-                      <button type="submit" className="btn btn-secondary btn-small">{t("don.rut")}</button>
+                      <button type="submit" className="link-btn">{t("don.rut")}</button>
                     </form>
                   </>
                 )}
                 {d.trang_thai === "tu_choi" && d.ly_do_tu_choi && <p>{t("don.lyDo", { ly_do: d.ly_do_tu_choi })}</p>}
                 {d.trang_thai === "duyet" && d.org_slug && SLUG.test(d.org_slug) && (
-                  <p><a className="btn btn-primary btn-small" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t("don.vaoTruong")}</a></p>
+                  <p><a className="btn btn-primary" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t("don.vaoTruong")}</a></p>
                 )}
               </li>
             ))}

@@ -9,7 +9,7 @@
  * Đổi PHIEN_BAN khi đổi danh sách tải trước hoặc trang offline; lần kích hoạt sau sẽ xoá cache cũ.
  */
 (function (goc) {
-  var PHIEN_BAN = "v1";
+  var PHIEN_BAN = "v3";
   var TIEN_TO = "clubmatch-";
   var CACHE_VO = TIEN_TO + "vo-" + PHIEN_BAN; // tải trước lúc cài: trang offline + biểu tượng
   var CACHE_TINH = TIEN_TO + "tinh-" + PHIEN_BAN; // lưu dần: /_next/static/*

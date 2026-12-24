@@ -81,13 +81,12 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc(k as never), coClbDangChay(xep))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("giaoVien.title")}</h1>
         {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t("giaoVien.lede")}</p>}
       </div>
       {flash && "ok" in flash && flash.ok === "ketQuaLuu"
         ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
-        : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />}
+        : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />}
       {!gan.ok || !clbs.ok || !hk.ok ? <ThongBao loai="err" tieuDe={t("giaoVien.chuaTaiDuoc")} /> : (
         <TrangGiaoVienView
           d={{

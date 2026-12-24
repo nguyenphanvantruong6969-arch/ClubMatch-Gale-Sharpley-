@@ -70,7 +70,7 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
               </>
             )}
           </dl>
-          <button type="button" className="btn" onClick={dong}>{t("dong")}</button>
+          <button type="button" className="link-btn" onClick={dong}>{t("dong")}</button>
         </div>
       </dialog>
     </>

@@ -37,10 +37,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       <a className="crumb no-print" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
+        <p className="chi-in">{o.data.name}</p>
         <h1>{t("trangTieuDe")}</h1>
         {d.ho_ten && <p className="lede">{d.ho_ten}</p>}
       </div>
+      <div className={suKien.length > 0 || d.chua_xac_nhan.length > 0 ? "hai-cot" : undefined}>
+      <div className="cot-chinh">
       {d.xac_nhan.length === 0 ? <p>{t("chuaCoXacNhan")}</p> : (
         <>
           <ul className="notice-list">
@@ -57,6 +59,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <div className="row-actions"><NutIn nhan={t("in")} /></div>
         </>
       )}
+      </div>
+      {(suKien.length > 0 || d.chua_xac_nhan.length > 0) && (
+      <div className="cot-phu">
       {suKien.length > 0 && (
         <section className="section" aria-labelledby="su-kien">
           <h2 id="su-kien">{t("suKien")}</h2>
@@ -84,6 +89,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </ul>
         </section>
       )}
+      </div>
+      )}
+      </div>
     </div>
   );
 }

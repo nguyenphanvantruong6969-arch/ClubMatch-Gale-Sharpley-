@@ -31,11 +31,10 @@ export default async function Page({ params, searchParams }: {
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`);
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("veXep")}</a>
+      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
+        <p className="chi-in">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
-        <p className="lede no-print">{t("ledeAdmin")}</p>
       </div>
       <DanhSachXepView locale={locale} d={r.data} kieu={kieu} goc={goc} loc={docLoc(sp)} />
     </div>

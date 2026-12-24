@@ -37,7 +37,7 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? ` · ${hk.name}` : ""}</p>
+        <p className="chi-in">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeGiaoVien")}</p>
       </div>
@@ -45,7 +45,7 @@ export default async function Page({ params, searchParams }: {
         <form method="get" className="form-row no-print">
           <label htmlFor="hk">{t("hocKy")}</label>
           <select id="hk" name="hk" defaultValue={hk?.id}>{congBo.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
-          <button className="btn btn-secondary btn-small" type="submit">{t("xem")}</button>
+          <button className="link-btn" type="submit">{t("xem")}</button>
         </form>
       )}
       {!hk || !r ? <ThongBao loai="info" tieuDe={t("chuaCongBo")} />

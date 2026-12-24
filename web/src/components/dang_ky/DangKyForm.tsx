@@ -127,7 +127,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     <div className="reg">
       <div className="reg-top">
         {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {t("daNop")}</p>}
-        {hanChu && <p className="muted">{hanChu}</p>}
+        {hanChu && <p className="muted">{hanChu}{trangThai !== "submitted" && ` ${t("chuaNop")}`}</p>}
         <p className="muted" role="status" aria-live="polite">
           {luu.s === "dang" ? t("dangLuu") : luu.s === "xong" ? t("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
         </p>
@@ -139,8 +139,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         const t0 = phieu[d.id];
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
-            <p className="eyebrow">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <h2 id="buoc-tieu-de">{t("chon.tieuDe")}</h2>
+            <p className="muted">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <p className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
             {dsClb.length === 0 && <p className="muted">{t("chon.khongCo")}</p>}
             <ul className="tiles">
@@ -156,15 +156,17 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                       <span className="tile-mark" aria-hidden="true">{c.name.trim().charAt(0).toUpperCase()}</span>
                       <span className="tile-body">
                         <span className="tile-name">{c.name}</span>
-                        <span className={`chip chip-${c.type.toLowerCase()}`}>{tl(`loai.${c.type}` as never)}</span>
-                        {c.description && <span className="tile-desc">{c.description}</span>}
+                        <span className="tile-meta">
+                          <span className={`chip chip-${c.type.toLowerCase()}`}>{tl(`loai.${c.type}` as never)}</span>
+                          {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
+                        </span>
+                        {c.description && <span className="tile-desc gon">{c.description}</span>}
                         {m.coChiTieu && (
                           <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
                             <span className="seat-text">{t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}{m.dong ? ` · ${t("cho.dong")}` : ""}</span>
                             <span className="seat-bar" aria-hidden="true"><span className={`seat-fill${m.dong ? " seat-over" : ""}`} style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
                           </span>
                         )}
-                        {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
                         {c.quanTam && <span className="tile-desc">{t("chon.daDanhDau")}</span>}
                       </span>
                       <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t("chon.chon")}</span>
@@ -188,7 +190,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t("xem.tieuDe")}</h2>
-          <p className="muted">{t("xem.goiY")}</p>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (
@@ -197,6 +198,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
               </div>
             );
           })()}
+          <div className="reg-xem">
           {ngay.map((d, i) => (
             <div key={d.id} className="reg-review">
               <h3>{d.label}</h3>
@@ -210,9 +212,10 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                   ))}
                 </ol>
               )}
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
+              <button type="button" className="link-btn" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
             </div>
           ))}
+          </div>
           {loiNop.length > 0 && (
             <div className="notice notice-err" role="alert">
               {loiNop.map((l, i) => <p key={i}>{moTaLoi(l)}</p>)}
@@ -223,7 +226,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       )}
 
       <div className="action-bar">
-        <Button kieu="secondary" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</Button>
+        <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
         {sau ? (
           <Button onClick={() => setBuoc(sau)}>{t("tiep")}</Button>
         ) : (
@@ -291,10 +294,12 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
   const oHuyChuong = THU_TU_HUY_CHUONG.slice(0, Math.min(3, nhan.length));
   return (
     <section aria-labelledby="xep-tieu-de" className="reg-step">
-      <p className="eyebrow">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
       <h2 id="xep-tieu-de">{t("xep.tieuDe")}</h2>
+      <p className="muted">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
       <p className="muted">{t("xep.goiY")}</p>
-      {/* F4/A4: câu `dangKy.goiY.thatLong` là BẢN NHÁP chờ Truong duyệt lời (xem PR). Chỉ là lời khuyên, không đổi gì. */}
+      <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>
+      <div>
+      {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
       {t0.thuTu.length > 1 && (
         <p className="notice notice-info">
           {t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link>
@@ -324,6 +329,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
         ))}
       </ol>
       <p className="visually-hidden" role="status" aria-live="polite">{nhac}</p>
+      </div>
 
       {oHuyChuong.length > 0 && (
         <fieldset className="medals">
@@ -345,6 +351,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
           {!t0.laMacDinh && <p className="muted">{t("huyChuong.daChinhTay")}</p>}
         </fieldset>
       )}
+      </div>
     </section>
   );
 }

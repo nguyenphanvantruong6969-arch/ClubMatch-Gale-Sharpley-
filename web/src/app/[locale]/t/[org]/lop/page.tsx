@@ -43,11 +43,10 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("quayLai")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
+        <p className="chi-in">{o.data.name}</p>
         <h1>{t("title")}</h1>
-        <p className="lede no-print">{t("lede")}</p>
       </div>
-      <p className="no-print"><a href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</a>{" · "}<a href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
+      <p className="gv-lk no-print"><a className="cham" href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</a><a className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
       {!hk ? (
         <p className="muted">{t("chuaCoHocKy")}</p>
       ) : (
@@ -60,7 +59,7 @@ export default async function Page({ params, searchParams }: {
                   {(ds.data ?? []).map((h) => (<option key={h.id} value={h.id}>{h.name}</option>))}
                 </select>
               </div>
-              <button type="submit" className="btn btn-secondary">{t("xem")}</button>
+              <button type="submit" className="link-btn">{t("xem")}</button>
             </form>
           )}
           {td && !td.ok ? (
@@ -68,8 +67,8 @@ export default async function Page({ params, searchParams }: {
           ) : d ? (
             <>
               <p>
-                <strong>{d.term.name}</strong> · {th(`giaiDoan.${d.term.phase}` as never)}
-                {d.term.closes_at ? ` · ${t("dongLuc", { luc: ngay(d.term.closes_at) })}` : ""}
+                <strong>{d.term.name}</strong>, {th(`giaiDoan.${d.term.phase}` as never)}
+                {d.term.closes_at ? `, ${t("dongLuc", { luc: ngay(d.term.closes_at) })}` : ""}
               </p>
               {d.lop.length === 0 ? (
                 <p className="muted">{t("lopTrong")}</p>
@@ -79,7 +78,7 @@ export default async function Page({ params, searchParams }: {
                     <li key={l.lop}>
                       <span className="class-name">{l.lop || t("chuaXepLop")}</span>
                       <meter min={0} max={l.tong} value={l.da_nop} aria-label={t("daNopTren", { a: l.da_nop, b: l.tong })} />
-                      <span>{t("daNopTren", { a: l.da_nop, b: l.tong })} ({phanTram(l.da_nop, l.tong)}%){l.nhap ? ` · ${t("dangLam", { n: l.nhap })}` : ""}</span>
+                      <span>{t("daNopTren", { a: l.da_nop, b: l.tong })} ({phanTram(l.da_nop, l.tong)}%){l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}</span>
                     </li>
                   ))}
                 </ul>
@@ -88,7 +87,7 @@ export default async function Page({ params, searchParams }: {
                 <div className="section-head">
                   <h2 id="ds-hs">{tatCa ? t("tatCaTitle") : t("chuaNopTitle", { n: hienThi.length })}</h2>
                   <span className="row-actions no-print">
-                    <a className="btn btn-secondary" href={lien({ hk: hk.id, ...(tatCa ? {} : { tat_ca: "1" }) })}>{tatCa ? t("chiChuaNop") : t("hienTatCa")}</a>
+                    <a className="link-btn" href={lien({ hk: hk.id, ...(tatCa ? {} : { tat_ca: "1" }) })}>{tatCa ? t("chiChuaNop") : t("hienTatCa")}</a>
                     <NutIn nhan={t("in")} />
                   </span>
                 </div>
@@ -104,7 +103,7 @@ export default async function Page({ params, searchParams }: {
                             <td>{h.lop || t("chuaXepLop")}</td>
                             <td>{h.ten || "?"}</td>
                             <td>{h.ma}</td>
-                            <td>{t(`trangThai.${h.trang_thai}`)}{h.luc ? ` · ${ngay(h.luc)}` : ""}</td>
+                            <td>{t(`trangThai.${h.trang_thai}`)}{h.luc ? `, ${ngay(h.luc)}` : ""}</td>
                           </tr>
                         ))}
                       </tbody>

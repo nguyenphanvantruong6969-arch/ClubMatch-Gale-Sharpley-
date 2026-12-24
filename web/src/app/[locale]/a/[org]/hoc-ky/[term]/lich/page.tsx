@@ -34,13 +34,12 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("lich.veXep")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
         <h1>{t("lich.tieuDe")}</h1>
         <p className="lede">{t("lich.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {d.buoi.length === 0 ? <p className="muted">{t("lich.chuaCoBuoi")}</p> : (
         <form action={datLichAction} className="section">
           <input type="hidden" name="locale" value={locale} />
@@ -70,18 +69,18 @@ export default async function Page({ params, searchParams }: {
                   <tr key={b.day_id}>
                     <th scope="row">{b.label}<input type="hidden" name="day" value={b.day_id} /></th>
                     <td>
-                      <label className="visually-hidden" htmlFor={`thu_${b.day_id}`}>{t("lich.cot.thu")} · {b.label}</label>
+                      <label className="visually-hidden" htmlFor={`thu_${b.day_id}`}>{t("lich.cot.thu")}, {b.label}</label>
                       <select id={`thu_${b.day_id}`} name={`thu_${b.day_id}`} defaultValue={b.thu ? String(b.thu) : ""}>
                         <option value="">{t("lich.khongLich")}</option>
                         {THU.map((n) => <option key={n} value={n}>{t(`lich.thu.${n}` as never)}</option>)}
                       </select>
                     </td>
                     <td>
-                      <label className="visually-hidden" htmlFor={`bd_${b.day_id}`}>{t("lich.cot.batDau")} · {b.label}</label>
+                      <label className="visually-hidden" htmlFor={`bd_${b.day_id}`}>{t("lich.cot.batDau")}, {b.label}</label>
                       <input id={`bd_${b.day_id}`} name={`bd_${b.day_id}`} type="time" defaultValue={b.bat_dau ?? ""} />
                     </td>
                     <td>
-                      <label className="visually-hidden" htmlFor={`kt_${b.day_id}`}>{t("lich.cot.ketThuc")} · {b.label}</label>
+                      <label className="visually-hidden" htmlFor={`kt_${b.day_id}`}>{t("lich.cot.ketThuc")}, {b.label}</label>
                       <input id={`kt_${b.day_id}`} name={`kt_${b.day_id}`} type="time" defaultValue={b.ket_thuc ?? ""} />
                     </td>
                   </tr>

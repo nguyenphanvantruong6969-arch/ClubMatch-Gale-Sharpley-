@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { huyXacNhanAction, xacNhanThamGiaAction } from "@/app/[locale]/cong-cu-clb/actions";
+import HangGap from "./HangGap";
 import { soGio, type ThamGiaClb } from "@/lib/phan_bo/cong_cu_clb";
 
 /** QL5: số buổi, số giờ, vai trò của từng học sinh; giáo viên xác nhận để học sinh in được. */
@@ -9,8 +10,7 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
   const b = await getTranslations({ locale, namespace: "hocKy.ban" });
   const canXacNhan = d.hoc_sinh.filter((h) => !h.da_xac_nhan || h.co_thay_doi).length;
   return (
-    <details className="gy-mo">
-      <summary>{t("tieuDe")}</summary>
+    <HangGap nhom="ca-ky" ten={t("tieuDe")} tinhTrang={canXacNhan === 0 ? t("du") : t("cho", { n: canXacNhan })}>
       <p className="muted">{canXacNhan === 0 ? t("daDu") : t("conLai", { n: canXacNhan })}</p>
       {canXacNhan > 0 && (
         <form action={xacNhanThamGiaAction} className="row-actions">
@@ -48,6 +48,6 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
           );
         })}
       </ul>
-    </details>
+    </HangGap>
   );
 }

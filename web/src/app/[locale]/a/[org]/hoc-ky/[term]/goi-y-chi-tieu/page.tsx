@@ -33,9 +33,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const daCongBo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("PUBLISHED");
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("congBang.veXep")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
+        <p className="chi-in">{o.data.name}, {h.data.name}</p>
         <h1>{g("tieuDe")}</h1>
         <p className="lede">{g("lede")}</p>
       </div>

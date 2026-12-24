@@ -251,8 +251,8 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     return (
       <div className="lam-bai">
         <div className="page-head">
-          <p className="eyebrow">{clbTen}</p>
           <h1>{thuThach.title || t("gioiThieu.title")}</h1>
+          <p className="muted">{clbTen}</p>
           <p className="lede">{t("gioiThieu.quyetDinh")}</p>
         </div>
         <ul className="plain-list">
@@ -275,7 +275,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
   if (man === "daNop") {
     return (
       <div className="lam-bai">
-        <div className="page-head"><p className="eyebrow">{clbTen}</p><h1>{quaHan ? t("daNop.hetGio") : t("daNop.title")}</h1></div>
+        <div className="page-head"><h1>{quaHan ? t("daNop.hetGio") : t("daNop.title")}</h1><p className="muted">{clbTen}</p></div>
         <div className="notice notice-ok" role="status"><p>{t("daNop.body")}</p></div>
         {lamLai && (
           <div className="notice notice-info">

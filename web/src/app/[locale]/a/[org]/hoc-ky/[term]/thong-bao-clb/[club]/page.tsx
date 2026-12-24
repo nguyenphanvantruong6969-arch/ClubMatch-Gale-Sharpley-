@@ -29,7 +29,7 @@ export default async function Page({ params, searchParams }: {
   if (r.data.org_id !== o.data.id || r.data.term.id !== term) return khong;
   const nhap = await docNhapThongBao(p.rest, club);
   return (
-    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)} term={term}
+    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} d={r.data} flash={docFlash(await searchParams)} term={term}
       ve={{ href: hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb`), nhan: t("veDs") }} />
   );
 }

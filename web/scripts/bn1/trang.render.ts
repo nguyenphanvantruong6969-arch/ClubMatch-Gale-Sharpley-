@@ -106,12 +106,12 @@ function html(lang: string, than: string): string {
 it("dựng các cảnh BN1", async () => {
   mkdirSync(RA, { recursive: true });
   const ghi = (ten: string, lang: string, than: string) => {
-    expect(than).toContain("Trường THPT Mẫu");
+    expect(than).toContain("Học kỳ 1");
     writeFileSync(join(RA, `${ten}_${lang}.html`), html(lang, than));
     // Bản mở sẵn từng khối gấp của BN1 để soi phần bên trong.
     if (!ten.startsWith("dd_")) return;
-    for (const [duoi, ten2] of [["nghi", "Báo nghỉ buổi này"], ["phong", "Đổi phòng"]]) {
-      const mo = than.replace(`<details class="gy-mo"><summary>${ten2}</summary>`, `<details open class="gy-mo"><summary>${ten2}</summary>`);
+    for (const [duoi, ten2] of [["nghi", "Báo nghỉ"], ["phong", "Đổi phòng"], ["ke_hoach", "Kế hoạch"], ["lich_su", "Điểm danh gần đây"]]) {
+      const mo = than.replace(new RegExp(`<details (class="hang-gap" name="[a-z-]+"><summary><span>${ten2}</span>)`), "<details open $1");
       if (mo !== than) writeFileSync(join(RA, `${ten}_mo_${duoi}_${lang}.html`), html(lang, mo));
     }
   };

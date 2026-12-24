@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { duyetSuKienAction, huySuKienAction, tongKetSuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { ngayHien, SU_KIEN_MAX, type ChiTietSuKien } from "@/lib/phan_bo/cong_cu_clb";
 
 /** QL6: một sự kiện: admin duyệt, ai đã đăng ký, điểm danh và tổng kết khi tới ngày, huỷ khi cần. */
@@ -10,11 +11,37 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
   const tongKet = (s.trang_thai === "da_duyet" && toiNgay) || s.trang_thai === "tong_ket";
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
   const chung = <>{an("locale", locale)}{an("org", org)}{an("term", d.term_id)}{an("id", s.id)}{an("ve", ve)}{an("trang", "chiTiet")}</>;
+  const bieuMauTongKet = (
+    <form action={tongKetSuKienAction} className="form-grid sk-tk">
+      {chung}
+      {d.dang_ky.length === 0 ? <p className="muted">{t("chuaAiDangKy")}</p> : (
+        <fieldset className="field ds-chon">
+          <legend>{t("aiCoMat")}</legend>
+          {d.dang_ky.map((x) => (
+            <label key={x.membership_id} className="cham">
+              <input type="checkbox" name="co_mat" value={x.membership_id} defaultChecked={x.co_mat} />
+              <span>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <div className="field">
+        <label htmlFor="tong_ket">{t("tongKetNhan")}</label>
+        <textarea id="tong_ket" name="tong_ket" rows={4} maxLength={SU_KIEN_MAX.tongKet} defaultValue={s.tong_ket} />
+      </div>
+      <div className="row-actions"><button className="btn btn-primary" type="submit">{t("luuTongKet")}</button></div>
+    </form>
+  );
+  const dsDangKy = (
+    <ul className="notice-list ds-chon">
+      {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></p></li>)}
+    </ul>
+  );
   return (
     <>
       <div className="page-head">
-        <p className="eyebrow">{s.club_name}</p>
         <h1>{s.ten}</h1>
+        <p className="muted">{s.club_name}</p>
         <p className="lede">{[ngayHien(s.ngay, locale), s.dia_diem].filter(Boolean).join(", ")}</p>
         <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.ly_do ? `: ${s.ly_do}` : ""}</p>
       </div>
@@ -31,46 +58,44 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
             {chung}<input type="hidden" name="dong_y" value="1" />
             <button className="btn btn-primary" type="submit">{t("duyet")}</button>
           </form>
-          <form action={duyetSuKienAction} className="form-grid">
-            {chung}<input type="hidden" name="dong_y" value="0" />
-            <div className="field">
-              <label htmlFor="lydo">{t("lyDoTuChoi")}</label>
-              <input id="lydo" name="ly_do" type="text" required maxLength={SU_KIEN_MAX.lyDo} />
-            </div>
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("tuChoi")}</button></div>
-          </form>
+          <div className="hang-gap-ds">
+            <HangGap nhom="duyet" ten={t("tuChoi")}>
+              <form action={duyetSuKienAction} className="form-grid">
+                {chung}<input type="hidden" name="dong_y" value="0" />
+                <div className="field">
+                  <label htmlFor="lydo">{t("lyDoTuChoi")}</label>
+                  <input id="lydo" name="ly_do" type="text" required maxLength={SU_KIEN_MAX.lyDo} />
+                </div>
+                <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("tuChoi")}</button></div>
+              </form>
+            </HangGap>
+          </div>
         </section>
       )}
       {tongKet ? (
         <section className="section" aria-labelledby="tk">
           <h2 id="tk">{t("tongKetTieuDe")}</h2>
-          <form action={tongKetSuKienAction} className="form-grid">
-            {chung}
-            {d.dang_ky.length === 0 ? <p className="muted">{t("chuaAiDangKy")}</p> : (
-              <fieldset className="field">
-                <legend>{t("aiCoMat")}</legend>
-                {d.dang_ky.map((x) => (
-                  <label key={x.membership_id} className="cham">
-                    <input type="checkbox" name="co_mat" value={x.membership_id} defaultChecked={x.co_mat} />
-                    <span>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></span>
-                  </label>
-                ))}
-              </fieldset>
-            )}
-            <div className="field">
-              <label htmlFor="tong_ket">{t("tongKetNhan")}</label>
-              <textarea id="tong_ket" name="tong_ket" rows={4} maxLength={SU_KIEN_MAX.tongKet} defaultValue={s.tong_ket} />
-            </div>
-            <div className="row-actions"><button className="btn btn-primary" type="submit">{t("luuTongKet")}</button></div>
-          </form>
+          {s.trang_thai === "tong_ket" ? (
+            <>
+              <p>{t("coMat", { n: d.dang_ky.filter((x) => x.co_mat).length, m: d.dang_ky.length })}</p>
+              {s.tong_ket && <p className="giu-dong">{s.tong_ket}</p>}
+              <div className="hang-gap-ds">
+                <HangGap nhom="tk" ten={t("suaTongKet")}>{bieuMauTongKet}</HangGap>
+              </div>
+            </>
+          ) : bieuMauTongKet}
         </section>
       ) : d.dang_ky.length > 0 && (
-        <section className="section" aria-labelledby="dk">
-          <h2 id="dk">{t("daDangKyTieuDe")}</h2>
-          <ul className="notice-list">
-            {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></p></li>)}
-          </ul>
-        </section>
+        <div className="hang-gap-ds">
+          {d.dang_ky.length > 8 ? (
+            <HangGap nhom="dk" ten={t("daDangKyTieuDe")} tinhTrang={String(d.dang_ky.length)}>{dsDangKy}</HangGap>
+          ) : (
+            <section aria-labelledby="dk">
+              <h2 id="dk">{t("daDangKyTieuDe")}</h2>
+              {dsDangKy}
+            </section>
+          )}
+        </div>
       )}
       {(s.trang_thai === "de_xuat" || s.trang_thai === "da_duyet") && (
         <details className="gy-mo">

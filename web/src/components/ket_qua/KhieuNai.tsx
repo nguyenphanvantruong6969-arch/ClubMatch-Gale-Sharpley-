@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { guiKhieuNaiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
 import { LOAI_KHIEU_NAI, ND_MAX, ND_MIN, TOI_DA, type CuaSo, type KhieuNai as Don } from "@/lib/phan_bo/khieu_nai";
 
@@ -16,9 +17,15 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
   const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tenBuoi = new Map(ngay.map((n) => [n.id, n.label]));
   const conLuot = TOI_DA - don.length;
+  const moDon = cuaSo.trangThai === "mo" && !!cuaSo.hetLuc && conLuot > 0;
+  const moiNhat = don[don.length - 1];
+  // Trạng thái đơn mới nhất và hạn gửi đọc được ngay trên hàng, không cần mở.
+  const tinhTrang = [
+    moiNhat ? tt(`khieuNai.trangThai.${moiNhat.trang_thai}`) : "",
+    moDon ? t("khieuNai.den", { het: fmt.format(cuaSo.hetLuc!) }) : moiNhat ? "" : t(cuaSo.trangThai === "chua" ? "khieuNai.chuaMoNgan" : "khieuNai.daDongNgan"),
+  ].filter(Boolean).join(", ");
   return (
-    <section className="section" aria-labelledby="khieu-nai">
-      <h2 id="khieu-nai">{t("khieuNai.tieuDe")}</h2>
+    <HangGap nhom="kq" ten={t("khieuNai.tieuDe")} tinhTrang={tinhTrang}>
       <p className="muted">{t("khieuNai.moTa")}</p>
       {cuaSo.trangThai === "mo" && cuaSo.hetLuc ? (
         conLuot > 0 ? (
@@ -47,7 +54,7 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
               <textarea id="kn-nd" name="noi_dung" required minLength={ND_MIN} maxLength={ND_MAX} />
               <span className="hint">{t("khieuNai.noiDungGoiY")}</span>
             </div>
-            <div className="row-actions"><button className="btn btn-primary" type="submit">{t("khieuNai.gui")}</button></div>
+            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("khieuNai.gui")}</button></div>
           </form>
         ) : <p>{t("khieuNai.hetLuot", { toi_da: TOI_DA })}</p>
       ) : (
@@ -72,6 +79,6 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
         </>
       )}
       <p className="muted">{t("khieuNai.ghiChu")}</p>
-    </section>
+    </HangGap>
   );
 }

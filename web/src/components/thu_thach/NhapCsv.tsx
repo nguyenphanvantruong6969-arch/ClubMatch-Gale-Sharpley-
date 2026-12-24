@@ -5,13 +5,12 @@ import { docCsvDiem, type DongCsv } from "@/lib/thu_thach/diem";
 import type { KqCsv } from "@/lib/thu_thach/cham_diem";
 import type { Loi } from "@/lib/db/rest";
 
-type T = (k: string, v?: Record<string, string | number>) => string;
-
 /**
  * Nhập điểm từ CSV (`student_code, club, score`): đọc tệp ở trình duyệt, XEM TRƯỚC qua `nhap_diem_csv` (chưa ghi gì),
- * rồi mới ghi cả lô trong MỘT giao dịch. Có dòng lỗi thì không ghi dòng nào. Câu chữ truyền vào qua `t` (đã dịch).
+ * rồi mới ghi cả lô trong MỘT giao dịch. Có dòng lỗi thì không ghi dòng nào. Câu chữ truyền vào qua `chu` (mẫu đã dịch, chỗ trống `{ten}`).
  */
-export default function NhapCsv({ t, termId, moTaLoi }: { t: T; termId: string; moTaLoi: Record<string, string> }) {
+export default function NhapCsv({ chu, termId, moTaLoi }: { chu: Record<string, string>; termId: string; moTaLoi: Record<string, string> }) {
+  const t = (k: string, v?: Record<string, string | number>) => dienThamSo(chu[k], v);
   const [rows, setRows] = useState<DongCsv[] | null>(null);
   const [kq, setKq] = useState<KqCsv | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
@@ -48,24 +47,24 @@ export default function NhapCsv({ t, termId, moTaLoi }: { t: T; termId: string; 
   return (
     <div className="form-grid">
       <div className="field">
-        <label htmlFor="csv-diem">{t("csv.tep")}</label>
+        <label htmlFor="csv-diem">{t("tep")}</label>
         <input id="csv-diem" type="file" accept=".csv,text/csv,text/plain" onChange={(e) => void chonTep(e.target.files?.[0])} disabled={dang} />
-        <p className="muted">{t("csv.dinhDang")}</p>
+        <p className="muted">{t("dinhDang")}</p>
       </div>
       {loi && <div className="notice notice-err" role="alert"><p>{loi}</p></div>}
       {kq && (
         <div className="notice notice-info" role="status">
-          <p>{xong ? t("csv.daGhi", { n: kq.n_ok }) : t("csv.xemTruoc", { ok: kq.n_ok, loi: kq.n_error, ghide: kq.rows.filter((x) => x.replaces).length })}</p>
+          <p>{xong ? t("daGhi", { n: kq.n_ok }) : t("xemTruoc", { ok: kq.n_ok, loi: kq.n_error, ghide: kq.rows.filter((x) => x.replaces).length })}</p>
           {loiDong.length > 0 && (
             <ul>
-              {loiDong.slice(0, 20).map((x) => <li key={x.line}>{t("csv.dong", { dong: x.line, loi: moTaLoi[x.code ?? ""] ?? moTaLoi.loi_chung })}</li>)}
+              {loiDong.slice(0, 20).map((x) => <li key={x.line}>{t("dong", { dong: x.line, loi: moTaLoi[x.code ?? ""] ?? moTaLoi.loi_chung })}</li>)}
             </ul>
           )}
         </div>
       )}
       {rows && kq && !xong && kq.n_error === 0 && kq.n_ok > 0 && (
         <div className="row-actions">
-          <button type="button" className="btn btn-primary" disabled={dang} onClick={() => void goi(rows, true)}>{t("csv.ghi", { n: kq.n_ok })}</button>
+          <button type="button" className="btn btn-primary" disabled={dang} onClick={() => void goi(rows, true)}>{t("ghi", { n: kq.n_ok })}</button>
         </div>
       )}
     </div>
