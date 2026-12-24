@@ -1,4 +1,5 @@
 /** GG1 nhóm A: trang quản trị gọn lại mà không mất biểu mẫu hay liên kết nào. Dữ liệu MÔ PHỎNG (fixtures/gg1_a.ts). */
+import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { prerender } from "react-dom/static";
 import { createTranslator, NextIntlClientProvider } from "next-intl";
@@ -7,6 +8,8 @@ import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 import { datRest, kho } from "../scripts/soi/gia";
 import { bangGiaA, KY, type Kieu } from "./fixtures/gg1_a";
+import { goiYMau } from "./fixtures/gg1_a_goi_y";
+import GoiYChiTieu from "../src/components/phan_bo/GoiYChiTieu";
 
 const hoa = vi.hoisted(() => ({ ten: (...t: string[]) => () => Object.fromEntries(t.map((x) => [x, `/act/${x}`])) }));
 vi.mock("server-only", () => ({}));
@@ -149,5 +152,27 @@ describe("GG1 trang tiến độ", () => {
     expect(h.indexOf("/act/nhacDangKyAction")).toBeLessThan(h.indexOf("<table"));
     expect(dem(h, "btn-primary")).toBe(1);
     expect(h).not.toContain(" · ");
+  });
+});
+
+describe("GG1 gợi ý chỉ tiêu", () => {
+  it("đề xuất, bốn con số, lượt xếp kém hơn và nút tải vẫn thấy; chi tiết và bảng dài được gấp, đủ khi in", async () => {
+    const t = createTranslator({ locale: "vi", messages: viMsg as never, namespace: "hocKy.goiYChiTieu" as never });
+    const g = (k: string, v?: Record<string, string | number>) => t(k as never, v as never) as string;
+    const d = goiYMau();
+    const { prelude } = await prerender(createElement(GoiYChiTieu, { d, g, thu: async () => ({}), an: { locale: "vi", term: KY } }));
+    const h = (await new Response(prelude).text()).replaceAll("<!-- -->", "");
+    const thay = ngoaiGap(h);
+    expect(dem(thay, 'class="gy-o"')).toBe(4);
+    expect(thay).toContain("download=");
+    expect(thay).toContain(g("in"));
+    expect(dem(thay, g("luuY", { d: 1, dv: g("luot") }))).toBe(d.buoc.slice(0, 5).filter((b) => b.ket_qua!.so_xuong).length);
+    expect(thay).not.toContain("<table");
+    expect(thay).not.toContain("<select");
+    expect(h).toContain("<table");
+    expect(h).toContain("<select");
+    expect(thay).toContain("5/14 câu lạc bộ");
+    expect(dem(h, "btn-primary")).toBe(1);
+    expect(readFileSync("src/app/globals.css", "utf8")).toContain(".gy details::details-content { content-visibility: visible;");
   });
 });

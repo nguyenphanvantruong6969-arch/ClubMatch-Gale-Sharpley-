@@ -43,3 +43,16 @@ it("dựng các cảnh nhóm A", async () => {
     expect(await ve(ten, () => (Trang as (x: unknown) => never)(p))).toContain("portal");
   }
 }, 60_000);
+
+it("dựng cảnh gợi ý chỉ tiêu", async () => {
+  const { default: GoiYChiTieu } = await import("../../src/components/phan_bo/GoiYChiTieu");
+  const { createElement } = await import("react");
+  const { createTranslator } = await import("next-intl");
+  const { default: vi } = await import("../../messages/vi.json");
+  const { goiYMau } = await import("../../tests/fixtures/gg1_a_goi_y");
+  const t = createTranslator({ locale: "vi", messages: vi as never, namespace: "hocKy.goiYChiTieu" as never });
+  const g = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const h = await ve("a_goiy", () => createElement("div", { className: "wrap page portal" },
+    createElement(GoiYChiTieu, { d: goiYMau(), g, thu: async () => ({}), an: { locale: "vi", term: KY } })));
+  expect(h).toContain("gy-kn");
+});

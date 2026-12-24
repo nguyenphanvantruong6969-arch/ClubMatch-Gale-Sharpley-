@@ -1481,7 +1481,12 @@
         "b": "Students below a club's minimum score are not counted, because more seats would not let them in.",
         "c": "Seats are only added where students missed out, and only removed where few choose the club or seats are empty.",
         "d": "Each club changes by at most one fifth and keeps at least 8 seats. Total seats per session stay the same."
-      }
+      },
+      "chiTietBuoc": "Why and who moves",
+      "hinhXem": "Show the charts",
+      "thuMo": "Open the try-out",
+      "thieuTt": "{n} of {m} clubs have more first choices than seats",
+      "bangTt": "Show the table of {m} clubs"
     },
     "tinhHinh": {
       "tieuDe": "Club status",

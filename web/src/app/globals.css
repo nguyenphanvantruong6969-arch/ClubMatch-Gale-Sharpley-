@@ -817,6 +817,8 @@
     .gy-buoc-than { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
     .gy-ca-hang { grid-column: 1 / -1; }
   }
+  /* GG1-a: in ra giấy thì phần gấp vẫn đủ (MoKhiIn mở trong trình duyệt; dòng này đỡ khi không có JavaScript). */
+  @media print { .gy details::details-content { content-visibility: visible; display: block; } }
   @media print { .gy-the { break-inside: auto; border: 0; padding-inline: 0; } .gy-buoc, .gy-ds-thanh li { break-inside: avoid; } .gy-doan, .gy-vuong, .gy-thanh-mong, .gy-mau, .gy-chip { print-color-adjust: exact; } }
   /* ---------- Student challenge (W4-L3) ---------- */
   .lam-bai { display: grid; gap: var(--s-md); max-width: 40rem; padding-block-end: var(--s-xl); }

@@ -1481,7 +1481,12 @@
         "b": "Học sinh chưa đạt điểm của câu lạc bộ không được tính, vì thêm chỗ cũng không vào được.",
         "c": "Chỉ thêm chỗ ở nơi có học sinh muốn vào mà chưa được, chỉ bớt ở nơi ít người chọn hoặc còn trống.",
         "d": "Mỗi câu lạc bộ đổi tối đa một phần năm số chỗ, không dưới 8 chỗ. Tổng số chỗ mỗi buổi giữ nguyên."
-      }
+      },
+      "chiTietBuoc": "Vì sao và ai đổi",
+      "hinhXem": "Xem hình minh hoạ",
+      "thuMo": "Mở ô thử",
+      "thieuTt": "{n}/{m} câu lạc bộ có nhiều người chọn đầu tiên hơn số chỗ",
+      "bangTt": "Xem bảng {m} câu lạc bộ"
     },
     "tinhHinh": {
       "tieuDe": "Tình hình CLB",
