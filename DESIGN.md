@@ -514,15 +514,17 @@ busy for 400 ms, both styles showed nothing for 384 to 402 ms. So a stylesheet i
 
 1. **Reaction in the stylesheet.** Every pressable thing (`.btn`, `.link-btn`, tile, tab, link row, icon button, `summary`) has an `:active` style: the fill or text steps one shade
    and, when motion is allowed, sinks. No transition on the way in. No script is needed, so it works before the page has finished loading.
+   Built in `web/src/app/bam.css` (PX28): one overlay (`--press`, `--press-dam` on filled buttons) on top of whatever fill the control has. A pressable thing sets
+   `background-color`, never `background`, outside `@layer`, or it wipes the overlay out.
 2. **Reduced motion keeps the color step.** The reaction must be visible without movement. A new color pair goes into `px2_che_do_toi.test.ts` first (L13).
 3. **iPhone.** Safari applies `:active` only when the page listens for touch ([web.dev](https://web.dev/articles/add-touch-to-your-site)), and the base stylesheet turns the browser's own
-   tap highlight off. Keep a tap highlight (`--ink-tint`) so that a press shows before scripts arrive. Confirm on a real iPhone.
+   tap highlight off. Keep a tap highlight (`--press`) so that a press shows before scripts arrive. Confirm on a real iPhone.
 4. **The browser is free to answer.** No script task longer than 50 ms† while a page starts, with the processor slowed 4 times†. A press handler changes the screen first and works after
    ([web.dev](https://web.dev/articles/optimize-inp)).
 5. **No gap after the press.** The pressed control stays marked until the new page, its skeleton or the working state (L2) is on screen.
 6. **No press is lost.** Links and forms work before scripts load ([React](https://react.dev/reference/react-dom/components/form)). A control that needs a script appears only when it works.
 7. **`touch-action: manipulation`** on controls, so that the browser does not wait for a double tap.
-8. **Measure it.** A Playwright test presses one control of each kind with scripts blocked, then with the processor slowed 4 times, and fails at 100 ms. Google calls 200 ms good for real
+8. **Measure it.** A Playwright test presses one control of each kind with scripts blocked, then with the processor slowed 4 times, and fails at 100 ms (`web/scripts/kiem-phan-ung.mjs`, run by `web.yml`). Google calls 200 ms good for real
    visits ([INP](https://web.dev/articles/inp)); measuring real visits of students would be new data collection, so it needs its own decision.
 
 One limit is honest to state: a button can react only once it has been drawn. The time before that belongs to the skeleton.
@@ -556,13 +558,11 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 | Law | Today | To meet the law |
 |---|---|---|
-| L1 | `.btn` sinks 3 % over 150 ms with no color step; with reduced motion it moves 1px. Text actions, tiles, tabs and link rows have no press style. The tap highlight is off everywhere. | One `:active` rule for every pressable thing. |
-| L1, L18 | About 130 links between pages reload the whole page (`<a>`), so nothing is fetched ahead and the old page stands still until the server answers. | Use the app's `Link`; mark the pressed link until the page changes. |
+| L1, L18 | About 130 links between pages reload the whole page (`<a>`), so nothing is fetched ahead and the old page stands still until the server answers. | Use the app's `Link`. (The pressed link now stays marked until the page changes: `DangMo.tsx`.) |
 | L18 | Six `loading.tsx` files share one shape. Public pages have none. The portal frame waits for its consent check before any skeleton can show. | One shape per group; show the frame's skeleton while the check runs, and show no content before it passes. |
 | L2 | About 112 submit buttons in the portals have no working state (120 of 127, less 8 search forms). | One shared submit button built on `components/ui/Button.tsx`. |
 | L2, L10 | «Đã nộp phiếu» appears at the top of the form while the submit button is fixed at the bottom of the screen. | Confirm at the button. |
 | L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
-| L4 | The close button of a toast (not used on any page yet) is 32 px and the header account buttons are 44 px, under `--tap`. | Raise both to `--tap`. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L13 | Buttons that are off fade with `opacity` (0.45 and 0.55 in different files). | One grey pair for the off state. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
@@ -570,7 +570,7 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 | L20 | Some confirmations are bare («Đã lưu.»), and one message still says «không hợp lệ». | Name what was saved; reword the message. |
 | Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
-**Open:** the look of the waiting marker on a button waits for Truong. New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
+**Open:** the waiting marker on a button is a spinner beside the label (chosen for Truong on 2026-12-24 after «you decide everything»). New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).

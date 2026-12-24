@@ -12,7 +12,7 @@
 .mp-chon, .mp-ds { display: grid; gap: var(--s-xs); }
 .mp-chon button, .mp-ds button {
   inline-size: 100%; min-block-size: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2xs) var(--s-sm); padding: var(--s-xs) var(--s-sm);
-  font: inherit; text-align: start; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); cursor: pointer;
+  font: inherit; text-align: start; color: var(--text); background-color: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); cursor: pointer;
 }
 .mp-chon button[aria-pressed="true"], .mp-ds button[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
 .mp-chon button { display: grid; grid-template-columns: 2rem minmax(0, 1fr); }
@@ -36,7 +36,7 @@
 .mp-mat:first-child { grid-template-rows: auto auto auto auto 1fr auto; }
 .mp-mat[data-an] { visibility: hidden; }
 .mp-mat h2 { font-size: var(--fs-headline); }
-.mp-chon button { min-block-size: 4rem; background: var(--surface-2); }
+.mp-chon button { min-block-size: 4rem; background-color: var(--surface-2); }
 .mp-nut { inline-size: 100%; align-self: end; }
 .mp-hai-nut { display: grid; gap: var(--s-xs); }
 
@@ -158,7 +158,8 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Hạt rơi do CaTruongDemo điều khiển (chỉ khi không giảm chuyển động). Ở đây chỉ còn cột đổi màu viền êm khi chọn bạn khác. */
   .mp-truong rect { transition: stroke var(--t-base) var(--ease-out); }
-  .mp-chon button, .mp-ds button, .mp-diem span, .mp-so { transition: border-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast), scale var(--t-fast) var(--ease-out); }
+  .mp-diem span, .mp-so { transition: border-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast), scale var(--t-fast) var(--ease-out); }
+  .mp-chon button, .mp-ds button { transition: --bam var(--t-fast) linear, border-color var(--t-fast), box-shadow var(--t-fast), color var(--t-fast), scale var(--t-fast) var(--ease-out); }
   .mp-chon button:active, .mp-ds button:active { scale: 0.98; }
   .mp-doi, .mp-mat:not([data-an]) { animation: mp-hien var(--t-base) var(--ease-out); }
   @keyframes mp-hien { from { opacity: 0.3; } }

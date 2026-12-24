@@ -1,0 +1,33 @@
+/* PX28 (Truong, 2026-12-24: «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa»). Luật L1 trong DESIGN.md mục 8.
+   Mọi thứ bấm được có một lớp phủ màu ngay khi tay chạm xuống, do trình duyệt tự vẽ từ tệp này: không cần script,
+   nên chạy cả khi trang chưa tải xong. Vào 0 ms, ra 150 ms. Lớp phủ nằm trên nền có sẵn nên dùng chung cho mọi loại nút.
+   Tệp này nằm ngoài @layer để không kiểu nào vô tình tắt mất lớp phủ. `scripts/kiem-phan-ung.mjs` bấm thử từng loại. */
+
+@property --bam { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+:where(a[href], button, summary, [role="option"], label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))) {
+  --bam-mau: var(--press);
+  --bam-lop: linear-gradient(color-mix(in srgb, var(--bam-mau) calc(var(--bam) * 100%), transparent) 0 0);
+  background-image: var(--bam-lop);
+  transition: --bam var(--t-fast) linear;
+}
+.btn { transition: --bam var(--t-fast) linear, background-color var(--t-fast), color var(--t-fast); }
+.btn-primary, .skip-link { --bam-mau: var(--press-dam); }
+
+/* Đang bấm. Nút bị khoá thì không; hàng hoặc nhãn chứa một nút khác đang được bấm cũng không. */
+:root :where(a[href], button, summary, [role="option"], label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))):active:where(
+  :not(:disabled, [aria-disabled="true"], [aria-busy="true"], :has(:is(a[href], button, summary):active))) {
+  --bam: 1;
+  transition-duration: 0s;
+}
+/* Liên kết vừa bấm giữ lớp phủ tới khi trang sau hiện (DangMo.tsx). */
+:root a[data-dang-mo] { --bam: 1; transition-duration: 0s; cursor: progress; }
+/* Chữ bấm được đổi sang màu chữ chính để vẫn rõ trên lớp phủ. */
+:root :where(a[href]:not(.btn, .skip-link, .brand), .link-btn):active, :root a[data-dang-mo]:not(.btn, .skip-link, .brand) { color: var(--text); }
+
+/* Không chờ cú chạm thứ hai để phóng to. Lớp components vẫn đổi được (tay kéo xếp hạng). */
+@layer base { a, button, summary, label, select { touch-action: manipulation; } }
+
+/* iPhone: Safari chỉ áp dụng :active khi trang đã nghe sự kiện chạm (tức là sau khi script chạy). Trước lúc đó dùng vệt sáng của
+   trình duyệt, vốn bị kiểu nền của Tailwind tắt đi. */
+@supports (-webkit-touch-callout: none) { html { -webkit-tap-highlight-color: var(--press); } }

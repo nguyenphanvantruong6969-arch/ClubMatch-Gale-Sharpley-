@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-24 — PX28 (web): mọi thứ bấm được phản ứng ngay khi chạm
+
+- Truong: «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa».
+- Nút, chữ bấm được, thẻ, tab, hàng liên kết, nút hình, hàng gấp và nhãn ô chọn đậm lên một bậc ngay khi chạm (vào 0 ms, ra 150 ms). Trước đây chỉ nút lớn có phản ứng.
+- Phản ứng nằm trọn trong CSS nên có cả khi script chưa tải xong. Người bật giảm chuyển động vẫn thấy bậc màu; người khác thấy thêm nút lún nhẹ.
+- Liên kết vừa bấm giữ dấu cho tới khi trang sau hiện. Nút ở đầu trang và nút đóng thông báo cao đủ 48 px.
+- Đo bằng Chromium, bấm từng loại nút trên trang công khai và mọi trang trong cổng, sáng và tối: chậm nhất khoảng 22 ms, trần là 100 ms. CI chạy lại phép đo này. Chưa đo trên điện thoại thật.
+- `web/src/app/{bam,globals,motion,tokens,ui}.css`, `web/src/components/DangMo.tsx`, `web/src/lib/giao_dien/dang_mo.ts`, `web/src/app/[locale]/layout.tsx`, `web/src/app/global-error.tsx`, `web/src/components/trang/MoPhong.css`, `.github/workflows/web.yml`, `DESIGN.md`.
+- Tests: `web/tests/px28_phan_ung_khi_bam.test.ts`, `web/scripts/kiem-phan-ung.mjs`.
+
 ## 2026-12-24 — PX27 (web): 20 định luật thiết kế có cách kiểm và nguồn trong DESIGN.md
 
 - Truong: «Hãy research sâu hơn và lần lượt cập nhật design md», «Tôi muốn ít nhất 10 định luật cụ thể để follow», và «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa».

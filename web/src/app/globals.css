@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./bam.css";
 @import "./motion.css";
 @import "./ui.css";
 
@@ -99,7 +100,6 @@
     border: 1px solid transparent; font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none;
     cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
   }
-  .btn:active { transform: translateY(1px); }
   /* GG2 (Truong, 2026-12-24): ba bậc. Đầy (mỗi màn hình một nút) > tông (nút thứ hai) > chữ (`.link-btn`, mọi việc còn lại).
      Nút đầy cao 52px, chữ 17px đậm, viền đất nung đậm hơn, mép dưới dày hơn nên nhìn là bấm được. Trạng thái chỉ đổi màu. */
   .btn-primary {
@@ -144,7 +144,7 @@
   .menu-pop .nav-link[aria-current="page"] { background: var(--selected); }
   /* Lối vào tài khoản: màn hẹp nằm trong menu, màn rộng nằm cạnh nút ngôn ngữ. */
   .account-nav { display: flex; gap: var(--s-xs); align-items: center; }
-  .account-nav .btn { min-height: 2.75rem; min-inline-size: 0; padding-inline: var(--s-md); font-size: 1rem; white-space: nowrap; }
+  .account-nav .btn { min-height: var(--tap); min-inline-size: 0; padding-inline: var(--s-md); font-size: 1rem; white-space: nowrap; }
   .menu-pop .account-nav-menu { display: flex; flex-direction: column; align-items: stretch; margin-block-start: var(--s-xs); padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); }
   .menu-pop .account-nav-menu .btn { min-height: var(--tap); }
   /* PX9: màn hẹp chỉ còn logo, lối vào tài khoản và menu; sáng / đêm, ngôn ngữ và đăng xuất nằm trong menu. */

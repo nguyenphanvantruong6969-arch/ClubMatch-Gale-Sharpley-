@@ -60,6 +60,10 @@ jobs:
           npx next start -p 3000 > /tmp/next-start.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
           node scripts/kiem-csp.mjs http://localhost:3000 || { tail -50 /tmp/next-start.log; exit 1; }
+      - name: Mọi nút phản ứng dưới 100 ms khi chưa có script (PX28, Playwright)
+        run: |
+          npx vitest run --config scripts/soi/vitest.config.ts
+          node scripts/kiem-phan-ung.mjs http://localhost:3000 --soi scripts/soi/out
 
   rls:
     name: RLS matrix (Postgres 16)

@@ -8,6 +8,7 @@ export default function LoiToanTrang({ reset }: { error: Error & { digest?: stri
   return (
     <html lang="vi">
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#fff8f6", color: "#1e1b1a" }}>
+        <style>{"button:active{filter:brightness(.82)}"}</style>
         <main style={{ maxWidth: "36rem", margin: "4rem auto", padding: "0 1rem", lineHeight: 1.6 }} role="alert">
           <h1 style={{ fontSize: "1.75rem" }}>Trang đang gặp lỗi · Something went wrong</h1>
           <p>Hãy thử lại sau ít phút. · Please try again in a few minutes.</p>
