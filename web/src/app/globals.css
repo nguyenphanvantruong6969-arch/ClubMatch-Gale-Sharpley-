@@ -245,6 +245,8 @@
   .hero-copy .lede { font-size: clamp(var(--fs-figure), 1rem + 0.4vw, var(--fs-title)); color: var(--text-2); max-width: 46ch; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); }
   .hero-ways { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-lg); color: var(--text-2); font-size: var(--fs-label); font-weight: 500; }
+  /* UX1: liên kết đứng riêng ở lối vào cao bằng nút, dễ chạm bằng ngón tay. */
+  .hero-ways a, .auth-page p > a { display: inline-flex; align-items: center; min-block-size: var(--tap); }
   @media (max-width: 29.99rem) { .hero-actions .btn { flex: 1 1 100%; } }
   .hero .logo-lon { margin-inline: auto; }
   @media (min-width: 48rem) {
@@ -418,6 +420,7 @@
     margin-inline: calc(-1 * var(--s-xs)); padding: var(--s-xs); padding-block-end: max(var(--s-xs), env(safe-area-inset-bottom));
     background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px var(--ink-tint);
   }
+  .demo-dock[data-an] { visibility: hidden; }
   .demo-dock > .btn-secondary { grid-area: back; }
   .demo-dock > .btn-primary { grid-area: next; }
   .demo-dock-mid { grid-area: mid; display: grid; gap: 0; min-width: 0; text-align: start; font-size: var(--fs-label); line-height: 1.4; }
