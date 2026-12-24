@@ -4,7 +4,7 @@
  */
 import type { Kq, Rest } from "@/lib/db/rest";
 import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
-import { MUI_GIO, ngayDauTien, type MucLich } from "@/lib/lich/ics";
+import { MUI_GIO, ngayDauTien, type MucLich, type Nghi } from "@/lib/lich/ics";
 import { choHienTai, type DoiCho } from "@/lib/phan_bo/danh_sach_cho";
 
 export const GIAI_DOAN_CLB_CUA_BAN: readonly GiaiDoan[] = ["PUBLISHED", "APPEAL", "MONITORING"];
@@ -47,6 +47,24 @@ export function ngayToi(l: { tu: string; den: string; thu: number; ket_thuc: str
   return ngay > l.den ? { loai: "het" } : { loai: "ngay", ngay };
 }
 
+/**
+ * BN1: như `ngayToi` nhưng bỏ qua các ngày đã báo nghỉ. `nghi` trả về là những buổi bị bỏ qua (theo thứ tự ngày);
+ * `toi` là "het" khi mọi ngày còn lại tới `den` đều nghỉ.
+ */
+export function ngayToiBoNghi(l: { tu: string; den: string; thu: number; ket_thuc: string | null }, ds: Nghi[], bay: Date): { toi: NgayToi; nghi: Nghi[] } {
+  let toi = ngayToi(l, bay);
+  const nghi: Nghi[] = [];
+  while (toi.loai === "ngay") {
+    const ngay: string = toi.ngay;
+    const x = ds.find((n) => n.ngay === ngay);
+    if (!x) break;
+    nghi.push(x);
+    const sau = sauNgay(ngay, 7);
+    toi = sau > l.den ? { loai: "het" } : { loai: "ngay", ngay: sau };
+  }
+  return { toi, nghi };
+}
+
 export type LichChoTrang = { tu: string; den: string; muc: MucLich[] };
 export type DongBuoi = {
   day_id: string;
@@ -57,6 +75,8 @@ export type DongBuoi = {
   ket_thuc: string | null;
   toi: NgayToi;
   phong: string | null;
+  /** BN1: các buổi sắp tới đã báo nghỉ, đứng trước `toi`. */
+  nghi: Nghi[];
 };
 
 export type DauVaoDong = {
@@ -89,7 +109,9 @@ export function gomBuoi(d: DauVaoDong): DongBuoi[] {
     const id = cho.get(day) ?? null;
     const m = lich.get(day);
     const gio = m && m.club_id === id ? m : null;
-    const toi: NgayToi = gio && d.lich ? ngayToi({ tu: d.lich.tu, den: d.lich.den, thu: gio.thu, ket_thuc: gio.ket_thuc }, d.bay) : { loai: "khong" };
+    const { toi, nghi } = gio && d.lich
+      ? ngayToiBoNghi({ tu: d.lich.tu, den: d.lich.den, thu: gio.thu, ket_thuc: gio.ket_thuc }, gio.nghi ?? [], d.bay)
+      : { toi: { loai: "khong" } as NgayToi, nghi: [] };
     const phong = toi.loai === "ngay" ? d.phong.find((p) => p.club_id === id && p.ngay === toi.ngay)?.dia_diem ?? null : null;
     return {
       day_id: day,
@@ -100,6 +122,7 @@ export function gomBuoi(d: DauVaoDong): DongBuoi[] {
       ket_thuc: gio?.ket_thuc ?? null,
       toi,
       phong,
+      nghi,
     };
   });
 }

@@ -1,5 +1,6 @@
 import type { Kq, Rest } from "@/lib/db/rest";
 import { NGAY_ISO, TRANG_THAI_DD, type TrangThaiDd } from "@/lib/phan_bo/diem_danh";
+import type { Nghi } from "@/lib/lich/ics";
 import { chuanXuongDong } from "@/lib/thong_bao_clb/du_lieu";
 
 /**
@@ -11,7 +12,14 @@ export const SU_KIEN_MAX = { ten: 120, moTa: 2000, diaDiem: 120, soPhut: 1440, s
 export const VAI_TRO_BAN = ["truong", "pho"] as const;
 export type VaiTroBan = (typeof VAI_TRO_BAN)[number];
 
-export type NhatKy = { hom_nay: string; buoi: { ngay: string; noi_dung: string; dia_diem: string; so_phut: number | null }[] };
+export type NhatKy = {
+  hom_nay: string;
+  buoi: { ngay: string; noi_dung: string; dia_diem: string; so_phut: number | null }[];
+  /** BN1: thiếu cả ba khi cơ sở dữ liệu chưa chạy migration (khối báo nghỉ ẩn). */
+  nghi?: Nghi[];
+  so_nhan?: number;
+  lich?: { tu: string; den: string; thu: number; ket_thuc: string | null } | null;
+};
 export type BanCanSu = {
   ban: { membership_id: string; ten: string; lop: string; vai_tro: VaiTroBan; con_trong_clb: boolean }[];
   buoi_ho: string[];
@@ -104,6 +112,13 @@ export const laTrangThai = (v: unknown): v is TrangThaiDd => (TRANG_THAI_DD as r
 /** Số giờ từ số phút, một chữ số lẻ, theo ngôn ngữ. */
 export function soGio(phut: number, locale: string): string {
   return new Intl.NumberFormat(locale === "en" ? "en-GB" : "vi-VN", { maximumFractionDigits: 1 }).format(phut / 60);
+}
+
+/** BN1: «Thứ Sáu 25/12», cùng cách viết với tin gửi học sinh. */
+export function ngayThu(ngay: string, locale: string): string {
+  const d = new Date(`${ngay.slice(0, 10)}T00:00:00Z`);
+  const l = locale === "en" ? "en-GB" : "vi-VN";
+  return `${new Intl.DateTimeFormat(l, { weekday: "long", timeZone: "UTC" }).format(d)} ${new Intl.DateTimeFormat(l, { day: "numeric", month: "numeric", timeZone: "UTC" }).format(d)}`;
 }
 
 export function ngayHien(ngay: string, locale: string): string {

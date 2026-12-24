@@ -891,17 +891,17 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 - Bỏ: thu chi / quỹ, phòng chat, điểm danh khuôn mặt / GPS, bảng xếp hạng. Dữ liệu QL không bao giờ vào ưu tiên xếp (quy tắc 2).
 
 ## XT1 (web) — Xem trước câu lạc bộ (thêm 23/12/2026; Truong chọn từ danh sách tính năng đề xuất)
-- **XT1** — Học sinh đọc giới thiệu CLB trước khi cổng đăng ký mở và đánh dấu riêng CLB quan tâm, nhà trường bật cho từng học kỳ (M), chờ CI. Giao thức: `docs/phien/XT1_GIAO_THUC.md`. Đánh dấu không bao giờ vào ưu tiên xếp (quy tắc 2).
+- **XT1** — Học sinh đọc giới thiệu CLB trước khi cổng đăng ký mở và đánh dấu riêng CLB quan tâm, nhà trường bật cho từng học kỳ (M), đã gộp PR #162 (23/12/2026), chờ chạy migration. Giao thức: `docs/phien/XT1_GIAO_THUC.md`. Đánh dấu không bao giờ vào ưu tiên xếp (quy tắc 2).
 
 
 ## GV1 (web) — Trang đầu của giáo viên theo giai đoạn (thêm 23/12/2026; Truong: «Làm trang giáo viên»)
-- **GV1** — Sau khi công bố thì trang đầu dẫn thẳng tới điểm danh, danh sách, thông báo và sự kiện, phiếu thiết lập gấp lại (M), chờ audit giao diện và CI. Giao thức: `docs/phien/GV1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+- **GV1** — Sau khi công bố thì trang đầu dẫn thẳng tới điểm danh, danh sách, thông báo và sự kiện, phiếu thiết lập gấp lại (M), đã gộp PR #161 (24/12/2026). Giao thức: `docs/phien/GV1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
 
 ## TH1 (web) — Trang đầu của học sinh sau khi công bố (thêm 24/12/2026; Truong: «Làm trang học sinh»)
-- **TH1** — Sau khi công bố thì trang đầu hiện câu lạc bộ đang giữ chỗ, buổi sinh hoạt tới và phòng, việc đang chờ đứng trước (M), đang làm. Giao thức: `docs/phien/TH1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+- **TH1** — Sau khi công bố thì trang đầu hiện câu lạc bộ đang giữ chỗ, buổi sinh hoạt tới và phòng, việc đang chờ đứng trước (M), đã gộp PR #163 (24/12/2026), chờ chạy migration. Giao thức: `docs/phien/TH1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
 
-## TH1 (web) — Trang học sinh sau công bố (thêm 24/12/2026; Truong: «Làm trang học sinh»)
-- **TH1** — Sau công bố, trang chủ học sinh hiện câu lạc bộ, buổi tới và phòng (M), chờ audit giao diện và CI. Giao thức: `docs/phien/TH1_GIAO_THUC.md`.
+## BN1 (web) — Báo nghỉ buổi hoặc đổi phòng (thêm 24/12/2026; Truong: «Làm báo nghỉ buổi»)
+- **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đã code, chờ audit giao diện và CI. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
 
 ## DR1 (web) — Nhóm dự trữ giữ chỗ thật khi xếp (thêm 24/12/2026; Truong: «nối dự trữ trên web vào bộ xếp chỗ»)
 - **DR1** — Gắn nhóm dự trữ với một CLB và đưa thành viên vào danh sách «Giữ chỗ» của FA-DAA (L), đang làm. Giao thức: `docs/phien/DR1_GIAO_THUC.md`.

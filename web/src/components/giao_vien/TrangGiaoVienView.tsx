@@ -14,6 +14,8 @@ export type DuLieuTrang = {
   buoi: Map<string, string>;
   /** `null` hoặc thiếu = không đọc được số liệu; không bao giờ hiện 0 thay cho nó. */
   soLieu: Map<string, SoLieuClb | null>;
+  /** BN1: club_id → ngày (đã định dạng) của buổi nghỉ sắp tới. */
+  nghi?: Map<string, string>;
   /** Học kỳ mà trang Sự kiện mở; chỉ hàng của học kỳ đó có liên kết sự kiện. */
   hkSuKien?: string;
   /** Chữ trong namespace `hocKy`. */
@@ -74,6 +76,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         <div className="gv-dau">
           <h3>{c.name}</h3>
           <p className="muted">{d.buoi.get(c.day_id) ?? nhan("giaoVien.phieu.trong")}</p>
+          {d.nghi?.has(c.id) && <p className="muted">{nhan("giaoVien.nghiBuoi", { ngay: d.nghi.get(c.id)! })}</p>}
         </div>
         <a className={`btn btn-small gv-chinh ${mot ? "btn-primary" : "btn-secondary"}`} href={cong(`/diem-danh/${c.id}`)}>
           {nhan("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>

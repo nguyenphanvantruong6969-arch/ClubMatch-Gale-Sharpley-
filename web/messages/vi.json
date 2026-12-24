@@ -837,7 +837,12 @@
       "xtBat": "Bật xem trước",
       "xtTat": "Tắt xem trước",
       "xtThieu": "Còn {n} câu lạc bộ chưa có giới thiệu.",
-      "xtDu": "Câu lạc bộ nào cũng đã có giới thiệu."
+      "xtDu": "Câu lạc bộ nào cũng đã có giới thiệu.",
+      "daBaoNghi": "Đã báo nghỉ buổi và gửi tin cho {n} học sinh.",
+      "daMoLaiBuoi": "Đã báo sinh hoạt lại cho {n} học sinh.",
+      "daGoNghi": "Đã bỏ đánh dấu nghỉ. Buổi này điểm danh được.",
+      "daDoiPhong": "Đã đổi phòng và gửi tin cho {n} học sinh.",
+      "buoiKhongDoi": "Không có gì đổi nên không gửi tin. Muốn nhắc lại học sinh thì dùng trang Thông báo."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -936,7 +941,8 @@
         "nguoi_phu_trach": "Người phụ trách",
         "luu": "Lưu giới thiệu",
         "ngan": "Giới thiệu"
-      }
+      },
+      "nghiBuoi": "Nghỉ buổi {ngay}"
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền thực hiện việc đó.",
@@ -1136,7 +1142,10 @@
       "su_kien_dong_dang_ky": "Sự kiện này đã đóng đăng ký.",
       "su_kien_het_cho": "Sự kiện đã đủ chỗ.",
       "su_kien_chi_thanh_vien": "Sự kiện này dành cho thành viên câu lạc bộ.",
-      "hoc_ky_da_luu_tru": "Học kỳ đã lưu trữ nên phần này giữ nguyên."
+      "hoc_ky_da_luu_tru": "Học kỳ đã lưu trữ nên phần này giữ nguyên.",
+      "buoi_da_nghi": "Buổi này đã báo nghỉ. Chọn «Sinh hoạt lại» trước.",
+      "buoi_da_diem_danh": "Buổi hôm nay đã điểm danh nên không báo nghỉ được.",
+      "ngay_khong_co_buoi": "Câu lạc bộ không có buổi vào ngày này. Hãy chọn ngày sinh hoạt."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1555,7 +1564,9 @@
       "cacBuoi": "Các buổi đã ghi ({n})",
       "sapToi": "sắp tới",
       "phut": "{n} phút",
-      "diaDiemGoiY": "Học sinh của câu lạc bộ thấy phòng này trên trang của mình."
+      "diaDiemGoiY": "Học sinh của câu lạc bộ thấy phòng này trên trang của mình.",
+      "daNghi": "nghỉ",
+      "cacBuoiNghi": "Các buổi đã ghi hoặc nghỉ ({n})"
     },
     "ban": {
       "tieuDe": "Ban cán sự ({n})",
@@ -1695,7 +1706,11 @@
       "buoiNgayMai": "Ngày mai {ngay}",
       "chonBoSung": "Chọn trong đợt bổ sung",
       "xemLyDo": "Xem lý do",
-      "thongBaoMoi": "Bạn có {n} thông báo mới từ câu lạc bộ"
+      "thongBaoMoi": "Bạn có {n} thông báo mới từ câu lạc bộ",
+      "nghi": "Nghỉ {ngay}",
+      "nghiNhieu": "Nghỉ {n} buổi từ {ngay}",
+      "lyDoNghi": "Lý do: {ly_do}",
+      "hetBuoi": "Không còn buổi nào trong học kỳ này"
     }
   },
   "auth": {
@@ -2635,7 +2650,7 @@
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt",
-      "moTa": "Thêm các buổi câu lạc bộ vào Google Calendar, Apple Calendar hoặc Outlook. Nếu bạn đổi câu lạc bộ thì tải lại.",
+      "moTa": "Thêm các buổi câu lạc bộ vào Google Calendar, Apple Calendar hoặc Outlook. Lịch đã lưu không tự cập nhật. Hãy tải lại khi bạn đổi câu lạc bộ hoặc có buổi nghỉ.",
       "tai": "Tải lịch (.ics)"
     },
     "phuHuynh": {
@@ -2744,7 +2759,7 @@
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt",
-      "moTa": "Tải lịch các câu lạc bộ thầy cô phụ trách về điện thoại.",
+      "moTa": "Tải lịch các câu lạc bộ thầy cô phụ trách về điện thoại. Lịch đã lưu không tự cập nhật nên hãy tải lại sau khi báo nghỉ.",
       "tai": "Tải lịch (.ics)"
     },
     "thongBaoClb": {
@@ -2754,7 +2769,10 @@
     },
     "ngayToi": "Ngày {ngay} chưa tới nên chỉ soạn kế hoạch.",
     "banGhi": "Buổi này do ban cán sự ghi. Lưu lại để xác nhận hoặc xoá nếu ghi nhầm.",
-    "xoaBuoi": "Xoá buổi này"
+    "xoaBuoi": "Xoá buổi này",
+    "buoiKe": "Buổi tới theo lịch: {ngay}",
+    "buoiKeNghi": "Buổi tới theo lịch: {ngay} (đã báo nghỉ)",
+    "khongCoBuoi": "Câu lạc bộ không có buổi vào {ngay} nên không có gì để báo nghỉ hay đổi phòng."
   },
   "lich": {
     "ics": {
@@ -3649,5 +3667,32 @@
     "denPhieu": "Đến phiếu đăng ký",
     "xem": "Đọc về các câu lạc bộ",
     "xemGoiY": "Chưa đến lúc đăng ký. Bạn có thể đọc trước về các câu lạc bộ."
+  },
+  "buoiNghi": {
+    "soNhan": "Tin gửi tới {n} học sinh của câu lạc bộ.",
+    "lyDo": "Lý do (không bắt buộc)",
+    "lyDoGoiY": "Học sinh đọc được lý do này. Đừng nêu tên học sinh.",
+    "phong": "Phòng mới",
+    "xemTruoc": "Tin học sinh sẽ nhận",
+    "nutNghi": "Gửi tin báo nghỉ",
+    "nutPhong": "Đổi phòng và báo",
+    "nutMo": "Sinh hoạt lại",
+    "daNghi": "Buổi {ngay} đã báo nghỉ.",
+    "lyDoHien": "Lý do: {ly_do}",
+    "quaRoi": "Buổi này đã qua nên không gửi tin cho học sinh.",
+    "daDiemDanh": "Buổi hôm nay đã điểm danh nên chỉ đổi phòng được.",
+    "tin": {
+      "nghiTieuDe": "Nghỉ buổi {thu} {ngay}: {clb}",
+      "nghiNoiDung": "{ten} nghỉ buổi {thu} ngày {ngay}.",
+      "lyDo": "Lý do: {ly_do}",
+      "moTieuDe": "Sinh hoạt lại {thu} {ngay}: {clb}",
+      "moNoiDung": "{ten} vẫn sinh hoạt vào {thu} ngày {ngay}. Thông báo nghỉ trước đó không còn hiệu lực.",
+      "phongTieuDe": "Đổi phòng {thu} {ngay}: {clb}",
+      "phongNoiDung": "Buổi {thu} ngày {ngay} của {ten} đổi sang địa điểm mới: {phong}.",
+      "tienTo": "Câu lạc bộ"
+    },
+    "khoiNghi": "Báo nghỉ buổi này",
+    "khoiPhong": "Đổi phòng",
+    "dangGhi": "Đang ghi: {phong}"
   }
 }

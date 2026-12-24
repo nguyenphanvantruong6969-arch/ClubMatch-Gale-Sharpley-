@@ -11,6 +11,8 @@ import { docDanhSachHocKy, docOrg, type Clb } from "@/lib/hoc_ky/du_lieu";
 import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { docClbDiemDanh } from "@/lib/phan_bo/diem_danh";
+import { ngayToiBoNghi } from "@/lib/hoc_sinh/trang_chu";
+import { docLichCuaToi } from "@/lib/lich/ics";
 import { docFlash, SLUG } from "@/lib/portal/dieu_huong";
 import { tabGiaoVien } from "@/lib/portal/tab_cong";
 import { coClbDangChay, xepTrang } from "@/lib/portal/trang_giao_vien";
@@ -44,11 +46,19 @@ export default async function Page({ params, searchParams }: {
   const xep = xepTrang(clbs.data ?? [], terms);
   const dangChay = xep.hienTai.filter((g) => g.nhom === "dangChay");
   // Đọc song song, mỗi học kỳ một lần (không theo từng câu lạc bộ).
-  const [dem, buoi, nhuCau] = await Promise.all([
+  const [dem, buoi, nhuCau, lich] = await Promise.all([
     Promise.all(dangChay.map((g) => docClbDiemDanh(p.rest, g.hk.id))),
     dangChay.length ? p.rest.select<{ id: string; label: string }>("session_day", `term_id=in.(${dangChay.map((g) => g.hk.id).join(",")})&select=id,label`) : null,
     Promise.all(xep.hienTai.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
+    Promise.all(dangChay.map((g) => docLichCuaToi(p.rest, g.hk.id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
   ]);
+  const ngayNghi = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: locale === "en" ? "short" : "numeric", timeZone: "UTC" });
+  const bay = new Date();
+  const nghi = new Map(lich.flatMap((r) => (r.ok && r.data ? r.data.muc.flatMap((m) => {
+    if (m.vai !== "giao_vien" || !m.nghi?.length) return [];
+    const x = ngayToiBoNghi({ tu: r.data!.tu, den: r.data!.den, thu: m.thu, ket_thuc: m.ket_thuc }, m.nghi, bay).nghi[0];
+    return x ? [[m.club_id, ngayNghi.format(new Date(`${x.ngay}T00:00:00Z`))] as const] : [];
+  }) : [])));
   const soTheoClb = new Map(dem.flatMap((r) => (r.ok && r.data ? r.data.clb.map((c) => [c.id, c] as const) : [])));
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));
   const cau = new Map(nhuCau.flatMap((m) => [...m]));
@@ -81,7 +91,7 @@ export default async function Page({ params, searchParams }: {
       {!gan.ok || !clbs.ok || !hk.ok ? <ThongBao loai="err" tieuDe={t("giaoVien.chuaTaiDuoc")} /> : (
         <TrangGiaoVienView
           d={{
-            locale, org, xep, terms, nhan: tt, soLieu,
+            locale, org, xep, terms, nhan: tt, soLieu, nghi,
             chuNhiem: (chuNhiem.data ?? []).length > 0,
             buoi: new Map((buoi?.data ?? []).map((b) => [b.id, b.label])),
             hkSuKien: terms.find((x) => moChoGiaiDoan(x.phase))?.id,
