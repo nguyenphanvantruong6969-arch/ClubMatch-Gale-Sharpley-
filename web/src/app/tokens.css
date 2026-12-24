@@ -60,6 +60,8 @@
   --focus:            var(--c-indigo);
   --scrim:            oklch(0.2252 0.0051 39.4 / 0.45);
   --ink-tint:         oklch(0.2252 0.0051 39.4 / 0.08);   /* nền rê chuột của nút viền, bóng nhẹ */
+  --press:            oklch(0.2252 0.0051 39.4 / 0.10);   /* PX28: lớp phủ khi đang bấm (bam.css) */
+  --press-dam:        oklch(0.2252 0.0051 39.4 / 0.20);   /* PX28: như trên, cho nút đầy */
   --sheen:            oklch(1 0 0 / 0.7);    /* dải sáng của khung chờ */
 
   /* Type */
@@ -136,6 +138,8 @@
   --action-edge:    oklch(0.600 0.110 42);
   --scrim:          oklch(0 0 0 / 0.6);
   --ink-tint:       oklch(0.9152 0.0097 41.9 / 0.10);
+  --press:          oklch(0.9152 0.0097 41.9 / 0.08);
+  --press-dam:      oklch(0 0 0 / 0.20);   /* nút đầy ban đêm nền sáng nên tối đi khi bấm */
   --sheen:          oklch(0.9152 0.0097 41.9 / 0.10);
   --shadow-lift: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
   --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0 0 0 / 0.4);

@@ -29,8 +29,12 @@ html[data-giu-yen] main > * { animation: none !important; }
 /* ---------- Chỉ khi cho phép chuyển động ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* Nút: nhấn co nhẹ, nút chính nhô lên khi rê chuột (Emil: 150 ms, ease-out, scale không dưới 0.96). */
-  .btn { transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
+  .btn { transition: --bam var(--t-fast) linear, background-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
   .btn:active { transform: scale(0.97); }
+  /* PX28: nút hình và thẻ cũng lún nhẹ. Tay kéo xếp hạng thì không, vì nó được giữ suốt lúc kéo. */
+  .tile, .icon-btn:not(.rank-handle), .theme-btn, .menu-btn, .toast-x { transition: --bam var(--t-fast) linear, transform var(--t-fast) var(--ease-out); }
+  .icon-btn:not(.rank-handle):active, .theme-btn:active, .menu-btn:active, .toast-x:active { transform: scale(0.97); }
+  .tile:active { transform: scale(0.985); }
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover { box-shadow: var(--shadow-lift); }
     .result-block, .notice-item { transition: box-shadow var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }
@@ -72,8 +76,8 @@ html[data-giu-yen] main > * { animation: none !important; }
   @keyframes cm-skel { to { background-position: -50% 0; } }
 
   /* Thanh cổng: gạch chân trượt vào mục đang xem. */
-  .portal-tabs a { background: linear-gradient(currentColor 0 0) 50% 100% / 0 2px no-repeat; transition: background-size 250ms var(--ease-out), color var(--t-fast); }
-  .portal-tabs a:hover { background-size: 100% 2px; }
+  .portal-tabs a { background: linear-gradient(currentColor 0 0) 50% 100% / 0 2px no-repeat, var(--bam-lop); transition: --bam var(--t-fast) linear, background-size 250ms var(--ease-out), color var(--t-fast); }
+  .portal-tabs a:hover { background-size: 100% 2px, auto; }
 
 
 }
