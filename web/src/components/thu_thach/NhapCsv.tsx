@@ -1,4 +1,5 @@
 "use client";
+import { dienThamSo } from "@/lib/thu_thach/cau_loi";
 import { useState } from "react";
 import { docCsvDiem, type DongCsv } from "@/lib/thu_thach/diem";
 import type { KqCsv } from "@/lib/thu_thach/cham_diem";
@@ -16,7 +17,7 @@ export default function NhapCsv({ t, termId, moTaLoi }: { t: T; termId: string; 
   const [loi, setLoi] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
   const [xong, setXong] = useState(false);
-  const mo = (l: Loi | undefined) => (l && moTaLoi[l.code]) || moTaLoi.loi_chung;
+  const mo = (l: Loi | undefined) => dienThamSo((l && moTaLoi[l.code]) || moTaLoi.loi_chung, l?.params);
 
   async function goi(r: DongCsv[], commit: boolean) {
     setDang(true);

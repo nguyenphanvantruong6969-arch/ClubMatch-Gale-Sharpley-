@@ -88,6 +88,14 @@ export class Rest {
       (b) => Array.isArray(b) && b.length > 0);
   }
 
+  /**
+   * Chèn mà KHÔNG xin trả dòng (DT1). Bắt buộc cho `term`: policy đọc `term_readable(id)` tra lại chính bảng `term`, mà dòng vừa chèn
+   * chưa hiện trong cùng câu lệnh, nên `RETURNING` luôn bị 42501 dù người gọi có quyền. RLS vẫn chặn chèn trái quyền bằng 403.
+   */
+  insertKhongDoc(bang: string, dong: object | object[]): Promise<Kq<null>> {
+    return this.chay<null>(bang, { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(dong) });
+  }
+
   /** RLS lọc im lặng: không dòng nào bị sửa nghĩa là không có quyền (hoặc không có dòng), nên coi là `khong_du_quyen`. */
   patch<T>(bang: string, query: string, thayDoi: object): Promise<Kq<T[]>> {
     return this.chay<T[]>(`${bang}?${query}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(thayDoi) },

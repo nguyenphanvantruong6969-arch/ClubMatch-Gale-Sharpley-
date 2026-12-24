@@ -70,6 +70,16 @@ def goi_tu_kiem(du_lieu, rows):
     return {"du_lieu": an, "ket_qua": kq, "bam_ket_qua": bam_ket_qua(kq)}
 
 
+def bang_nhan_buoi(ds_buoi, ma_buoi):
+    """DT7: {mã chuẩn của động cơ: nhãn GỐC của trường}, vì động cơ đổi «Chiều thứ Ba» -> `chiều_thứ_ba`, «Thứ Ba» / «T3» -> `thu_3` còn web
+    tra theo nhãn gốc. None khi hai buổi trùng mã chuẩn (động cơ sẽ gộp thành một buổi)."""
+    goc = {}
+    for nhan in ds_buoi or []:
+        if goc.setdefault(ma_buoi(nhan), nhan) != nhan:
+            return None
+    return goc
+
+
 def mo_va_nap(du_lieu, tam):
     """Mở CSDL tạm trong thư mục `tam`, bật luật như "Chốt và xếp" rồi nạp Sổ nhập. `(api, None)` hoặc `(None, phản hồi lỗi)`."""
     dk2, dk_sx = xuat._nap_dong_co()
@@ -99,6 +109,10 @@ def xep(du_lieu, seed, thu_muc_tam=None):
         return _loi("tep_khong_hop_le", path="du_lieu")
     xuat._nap_dong_co()
     import fa_ly_do
+    import so_nhap
+    nhan_buoi = bang_nhan_buoi(du_lieu.get("buoi"), so_nhap.ma_buoi)
+    if nhan_buoi is None:
+        return _loi("tep_khong_hop_le", path="buoi")
     ten_clb = {c.get("ma"): c.get("ten") or "" for c in du_lieu.get("clb") or []}
     tam = tempfile.mkdtemp(prefix="c1_", dir=thu_muc_tam)
     try:
@@ -128,7 +142,7 @@ def xep(du_lieu, seed, thu_muc_tam=None):
                               "cau": fa_ly_do.cau_ly_do(d, ten_clb.get(d["club_id"], ""))})
         kieu = json.dumps({"rows": rows, "stb": stb}, sort_keys=True, separators=(",", ":"))
         return {"ok": True, "errors": [], "data": {
-            "seed": seed, "run_id": run_id, "rows": rows, "stb": stb, "ly_do": ly_do,
+            "seed": seed, "run_id": run_id, "rows": rows, "nhan_buoi": nhan_buoi, "stb": stb, "ly_do": ly_do,
             "sha256": hashlib.sha256(kieu.encode("utf-8")).hexdigest(), "goi_tu_kiem": goi_tu_kiem(du_lieu, rows)}}
     finally:
         shutil.rmtree(tam, ignore_errors=True)

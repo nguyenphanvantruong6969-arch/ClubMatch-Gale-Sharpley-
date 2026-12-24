@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { luuDangKy } from "@/app/[locale]/s/[org]/actions";
@@ -103,6 +104,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     return () => { dung = true; clearTimeout(hen); };
   }, [buoc.kieu, termId]);
 
+  const router = useRouter();
   const nop = async () => {
     const loi = kiemTraNop(phieu, ngay);
     setLoiNop(loi);
@@ -110,7 +112,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     setDangNop(true);
     const kq = await luuDangKy(termId, thanhPayload(phieu, ngay), true);
     setDangNop(false);
-    if (kq.ok) { setTrangThai("submitted"); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); }
+    if (kq.ok) { setTrangThai("submitted"); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
     else setLoiNop(kq.errors);
   };
 
@@ -163,6 +165,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                           </span>
                         )}
                         {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
+                        {c.quanTam && <span className="tile-desc">{t("chon.daDanhDau")}</span>}
                       </span>
                       <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t("chon.chon")}</span>
                     </button>

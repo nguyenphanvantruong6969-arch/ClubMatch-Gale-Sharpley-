@@ -6,10 +6,11 @@ import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { privateMetadata } from "@/lib/seo";
-import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
+import { docDanhSachHocKy, docOrg, type Clb } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { tabGiaoVien } from "@/lib/portal/tab_cong";
+import { coClbDangChay, xepTrang } from "@/lib/portal/trang_giao_vien";
 import { docThuThachNhieuClb } from "@/lib/thu_thach/du_lieu";
 
 export const dynamic = "force-dynamic";
@@ -38,18 +39,19 @@ export default async function Page({ params, searchParams }: {
   const gan = await p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`);
   const ids = (gan.data ?? []).map((g) => g.club_id);
   const clbs = ids.length
-    ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&type=eq.SELECTIVE&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`)
+    ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`)
     : { ok: true as const, data: [] as Clb[], errors: [] };
-  const termIds = [...new Set((clbs.data ?? []).map((c) => c.term_id))];
-  const hk = termIds.length ? await p.rest.select<HocKy>("term", `id=in.(${termIds.join(",")})&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from`) : { ok: true as const, data: [] as HocKy[], errors: [] };
+  const hk = await docDanhSachHocKy(p.rest, o.data.id);
   const hocKy = new Map((hk.data ?? []).map((x) => [x.id, x]));
-  const dsClb = (clbs.data ?? []).filter((c) => hocKy.has(c.term_id));
+  // GV1: đọc mọi câu lạc bộ để biết có hiện tab Điểm danh; danh sách chỉ lấy loại tuyển chọn.
+  const coDiemDanh = coClbDangChay(xepTrang(clbs.data ?? [], hk.data ?? []));
+  const dsClb = (clbs.data ?? []).filter((c) => c.type === "SELECTIVE" && hocKy.has(c.term_id));
   const tc = await docThuThachNhieuClb(p.rest, dsClb.map((c) => c.id));
   const coThuThach = new Map((tc.data ?? []).map((x) => [x.club_id, x]));
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
-      <PortalTabs nhanVung={tTab("label")} muc={tabGiaoVien(locale, org, "thuThach", (k) => tTab(k as never))} />
+      <PortalTabs nhanVung={tTab("label")} muc={tabGiaoVien(locale, org, "thuThach", (k) => tTab(k as never), coDiemDanh)} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("ds.title")}</h1>

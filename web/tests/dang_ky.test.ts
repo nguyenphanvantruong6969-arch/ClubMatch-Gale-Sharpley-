@@ -1,3 +1,5 @@
+import { readFileSync as docTep } from "node:fs";
+import { join as noi } from "node:path";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -66,5 +68,12 @@ describe("câu chữ dangKy / tienDo đủ ở vi và en", () => {
     const co = new Set(phang((vi as { dangKy: unknown }).dangKy));
     const thieu = dung.filter((k) => !co.has(k) && !k.startsWith("loi.") && !k.startsWith("khongTimThay") && !k.startsWith("loai.") && !k.startsWith("chung."));
     expect(thieu.filter((k) => !["title", "lede"].includes(k) || !co.has(k))).toEqual([]);
+  });
+});
+
+describe("DT5: nộp xong thì «Việc cần làm» phía trên phải đổi theo", () => {
+  it("DangKyForm làm mới trang sau khi nộp thành công", () => {
+    const ma = docTep(noi(__dirname, "../src/components/dang_ky/DangKyForm.tsx"), "utf-8");
+    expect(ma).toMatch(/if \(kq\.ok\) \{ setTrangThai\("submitted"\);.*router\.refresh\(\)/);
   });
 });

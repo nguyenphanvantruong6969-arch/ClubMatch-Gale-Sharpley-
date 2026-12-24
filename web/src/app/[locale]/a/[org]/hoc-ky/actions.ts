@@ -31,7 +31,7 @@ export async function taoHocKy(f: F) {
   await chay(f, false, async (p, _t, orgId) => {
     const ten = chuoi(f, "ten");
     if (!UUID.test(orgId) || !tenHopLe(ten, 200)) return e("ten_hoc_ky_sai");
-    return p.rest.insert("term", { org_id: orgId, name: ten });
+    return p.rest.insertKhongDoc("term", { org_id: orgId, name: ten });
   }, () => ({ ok: "ketQuaTao" }));
 }
 
@@ -141,4 +141,10 @@ export async function nhacDangKyAction(f: F) {
 /** CT2: tăng chỗ một CLB ở giai đoạn Xem nhu cầu. */
 export async function tangChoAction(f: F) {
   await chay(f, true, async (p) => tangCho(p.rest, chuoi(f, "id"), chuoi(f, "cho")), (d) => ({ ok: "daTangCho", params: d as object }));
+}
+
+/** XT1: bật hoặc tắt xem trước câu lạc bộ của học kỳ (hàm SQL chỉ cho admin trường). */
+export async function datXemTruocAction(f: F) {
+  await chay(f, true, async (p, term) => p.rest.rpc("dat_xem_truoc", { p_term: term, p_bat: chuoi(f, "bat") === "co" }),
+    (d) => ({ ok: (d as { bat: boolean }).bat ? "daBatXemTruoc" : "daTatXemTruoc" }));
 }

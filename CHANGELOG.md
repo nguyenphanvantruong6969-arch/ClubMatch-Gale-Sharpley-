@@ -1,5 +1,44 @@
 # CHANGELOG
 
+## 2026-12-24 — DT6, DT8, DT9 (web): lỗi hiển thị tìm thấy khi diễn tập
+
+- DT6: danh sách thử thách của học sinh ghi cả ngày đóng («25/12 23:32»), trước chỉ có giờ.
+- DT8: nhập tệp điểm có dòng sai thì báo đúng số dòng lỗi, trước hiện mã kỹ thuật.
+- DT9: trang Lịch sinh hoạt không còn tràn ngang ở 360 px (nhãn ẩn nằm trong khung bảng).
+- `web/src/app/[locale]/s/[org]/thu-thach/page.tsx`, `web/src/app/[locale]/t/[org]/thu-thach/[club]/ket-qua/page.tsx`, `web/src/components/thu_thach/NhapCsv.tsx`, `web/src/lib/thu_thach/cau_loi.ts`, `web/src/app/globals.css`.
+- Tests: `web/tests/dt6_sau_dien_tap.test.ts`.
+
+## 2026-12-23 — DT1, DT2, DT3, DT5, DT7 (web): năm lỗi tìm thấy khi diễn tập học kỳ
+
+- DT1: quản trị trường không tạo được học kỳ (báo «không đủ quyền»). Web xin trả lại dòng vừa chèn, mà quyền đọc `term` lại tra chính bảng `term` nên luôn bị từ chối. Nay chèn mà không xin trả dòng; RLS vẫn chặn người không có quyền.
+- DT2: người vào trường bằng Google hay mã email không có hồ sơ tên, nên ô chọn giáo viên hiện mã. Migration tạo hồ sơ từ tên tài khoản khi vào trường và lấp người cũ. Học sinh có trong danh sách trường vẫn dùng tên trong danh sách.
+- DT3: lượt gọi đầu của mỗi kết nối mới tới database coi người vừa đăng nhập như chưa đăng nhập (`auth.uid()` của Neon trả null). `app.uid()` nay đọc thẳng danh tính mà Data API đã xác minh. Đo trên nhánh Neon thử nghiệm ngay sau khi máy khởi động lại: trước, cả loạt lượt gọi đầu đều hỏng; sau, 25/25 lượt đúng.
+- DT5: học sinh nộp phiếu xong mà «Việc cần làm» phía trên vẫn ghi chưa nộp. Trang nay tự làm mới sau khi nộp.
+- DT7: không xếp được CLB trên web khi tên buổi có dấu cách hoặc chữ hoa («Chiều thứ Ba», «Thứ Ba», «T3»). Động cơ trả mã buổi chuẩn còn web tra theo tên gốc nên từ chối cả lần xếp. Hàm Python nay gửi kèm bảng đổi về tên gốc; hai buổi trùng mã chuẩn thì báo lỗi. Dòng kết quả, mã băm và gói tự kiểm giữ nguyên.
+- `web/api/phan_bo/chay.py`, `web/src/lib/phan_bo/ket_qua.ts`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/db/rest.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/neon/migrations/20261225{10,11}0000_dt{2_ho_so_ten,3_uid_ket_noi_moi}.sql`.
+- Tests: `tests/test_c1_phan_bo_dong_co.py`, `web/tests/phan_bo.test.ts`, `web/tests/rest.test.ts`, `web/tests/dang_ky.test.ts`, `tests/test_dt2_ho_so_ten.py`, `tests/test_dt3_uid_ket_noi_moi.py`.
+
+## 2026-12-23 — XT1 (web): xem trước câu lạc bộ trước khi mở đăng ký
+
+- Truong chọn từ danh sách tính năng đề xuất. Học sinh đọc về câu lạc bộ đã duyệt từ giai đoạn kiểm tra trước và đánh dấu riêng câu lạc bộ quan tâm. Mặc định tắt; admin trường bật cho từng học kỳ.
+- Dấu chỉ học sinh đó thấy: không ai đọc thẳng được bảng, không nhật ký, không số đếm (báo cáo kiểm bản sao lưu cũng không in, `.github/sao_luu_kiem.py`), không xuất. Dấu không đi vào ưu tiên, điểm, nguyện vọng hay huy chương.
+- Người phụ trách viết mô tả và ba dòng giới thiệu (buổi thường làm, cần chuẩn bị, người phụ trách). Sao chép học kỳ chép phần giới thiệu, không chép dấu và công tắc.
+- Cần chạy migration `web/neon/migrations/20261224140000_xt1_xem_truoc_clb.sql`; chưa chạy thì các trang cũ chạy như trước.
+- Hộp thoại Chi tiết (cả ở phiếu đăng ký) mở giữa màn hình, từ đầu nội dung.
+- `web/src/app/[locale]/s/[org]/cau-lac-bo/`, `web/src/components/xem_truoc/`, `web/src/lib/xem_truoc/`, trang học sinh, giáo viên, admin, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`.
+- Tests: `tests/test_xt1_xem_truoc.py`, `web/tests/xt1_xem_truoc.test.ts`.
+
+## 2026-12-23 — GV1 (web): trang đầu của giáo viên theo giai đoạn
+
+- Truong: «Làm trang giáo viên». Trước đây mọi giai đoạn đều hiện một phiếu thiết lập dài cho mỗi câu lạc bộ, sau khi khoá thì toàn ô xám, và không có đường tới điểm danh.
+- Chuẩn bị và Kiểm tra: phiếu sửa được như cũ. Nhận đăng ký, Đã đóng cổng, Đã xếp: một câu nói đang ở đâu và tiếp theo là gì, phiếu đọc bằng chữ trong mục gấp. Xem nhu cầu: nhu cầu và tăng chỗ như cũ.
+- Đã công bố trở đi: mỗi câu lạc bộ một hàng (buổi sinh hoạt, số học sinh, số buổi đã điểm danh, học sinh vắng nhiều), nút «Điểm danh», liên kết Danh sách, Thông báo, Sự kiện, Hồ sơ. Không đọc được số liệu thì nói rõ, không hiện số 0. Học kỳ lưu trữ nằm trong «Học kỳ trước».
+- Thêm tab «Điểm danh» khi giáo viên có câu lạc bộ đã công bố. Ba tab nằm một hàng ở điện thoại 360px (áp dụng cho mọi cổng).
+- Sau audit giao diện vòng 1: danh sách điểm danh (cả cổng quản trị) không còn bị cắt ngang trên điện thoại; hàng câu lạc bộ thấp hơn; lỗi tải số liệu và lời dặn tăng chỗ chỉ nói một lần dưới tên học kỳ; mỗi học kỳ có một câu nói đang ở đâu.
+- Không đổi SQL, quyền hay bản kiosk.
+- `web/src/app/[locale]/t/[org]/{page,thu-thach,diem-danh}`, `web/src/components/giao_vien/`, `web/src/lib/portal/{trang_giao_vien,tab_cong}.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `web/scripts/gv1/` (dựng trang bằng dữ liệu giả để soi giao diện).
+- Tests: `web/tests/gv1_trang_giao_vien.test.ts`.
+
 ## 2026-12-23 — PX26 (web): giữ giao diện Sáng / Đêm khi đổi ngôn ngữ
 
 - Truong báo: đang ở giao diện Đêm, đổi từ tiếng Việt sang tiếng Anh thì trang tự về giao diện Sáng.

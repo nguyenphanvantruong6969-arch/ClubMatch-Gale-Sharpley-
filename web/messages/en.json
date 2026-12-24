@@ -811,7 +811,18 @@
       "daTongKet": "Summary saved with {n} students present.",
       "daDangKySuKien": "You are signed up.",
       "daHuyDangKy": "Sign-up cancelled.",
-      "daXoaBuoi": "The mistaken session was deleted."
+      "daXoaBuoi": "The mistaken session was deleted.",
+      "daLuuGioiThieu": "Saved. Students can read it in the club preview.",
+      "daBatXemTruoc": "Club preview is on.",
+      "daTatXemTruoc": "Club preview is off.",
+      "xtTieuDe": "Club preview",
+      "xtMoTa": "Turning this on lets students read about approved clubs before registration opens. Each student marks clubs privately.",
+      "xtDangBat": "On.",
+      "xtDangTat": "Off.",
+      "xtBat": "Turn preview on",
+      "xtTat": "Turn preview off",
+      "xtThieu": "Clubs still without an introduction: {n}.",
+      "xtDu": "Every club has an introduction."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -838,7 +849,7 @@
     "giaoVien": {
       "title": "Your clubs",
       "lede": "Fill in the setup form for each club. The system uses your answers to set the club type and shows why.",
-      "chuaCo": "You have no clubs assigned yet. Ask your school admin.",
+      "chuaCo": "You have no club yet. The school administrators assign clubs. Once a club is assigned its setup form and attendance will appear here.",
       "lichLabel": "1. Day, time and place of meetings",
       "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
       "choToiDaLabel": "Maximum seats",
@@ -857,11 +868,60 @@
       "diemSanHint": "A whole number from 0 to 10. Students below it are not considered.",
       "loaiTuDong": "Club type (automatic)",
       "luuNut": "Save form",
-      "khoa": "Registration has opened, so the club type is locked. Only the description can change.",
       "daLuu": "Form saved. Club type: {loai}.",
       "canDuyet": "The school admin must approve this club before registration opens.",
-      "chuaCoQuyen": "You cannot change the form in this phase.",
-      "lopChuNhiemLink": "My homeroom class"
+      "lopChuNhiemLink": "My homeroom class",
+      "chuaTaiDuoc": "Your clubs did not load. Reload the page.",
+      "cho": {
+        "OPEN": "Registration is open. After it closes the administrators place students in clubs.",
+        "CLOSED": "Registration has closed. Next the administrators place students in clubs.",
+        "DEMAND_REVIEW": "Demand is being reviewed before students are placed in clubs.",
+        "ALLOCATED": "Placement is done. Attendance opens once the administrators publish the results.",
+        "SETUP": "The term is being set up. Fill in the setup form before registration opens.",
+        "PRECHECK": "Checks are running before registration opens. The setup form can still change.",
+        "PUBLISHED": "Results are published and clubs are meeting.",
+        "APPEAL": "Appeals are open and clubs keep meeting.",
+        "MONITORING": "Clubs are meeting this term."
+      },
+      "phieu": {
+        "tieuDe": "Setup form",
+        "lich": "Schedule",
+        "loai": "Club type",
+        "moNhom": "Opens more groups when full",
+        "phong": "Room capacity per group",
+        "cho": "Maximum seats",
+        "lyDo": "Why no extra group",
+        "thanhVien": "Minimum members",
+        "thuThach": "Challenge type",
+        "diemSan": "Minimum score",
+        "trong": "Not filled in"
+      },
+      "diemDanh": "Take attendance",
+      "soHs": "Students",
+      "soBuoi": "Sessions",
+      "theoDoi": "Absent often",
+      "canXem": "{n} students",
+      "khongAiVang": "No one",
+      "chuaTaiSo": "The numbers did not load. Reload the page.",
+      "lienKet": {
+        "danhSach": "Class list",
+        "thongBao": "Messages",
+        "suKien": "Events",
+        "hoSo": "Record",
+        "thuThach": "Edit the challenge"
+      },
+      "hocKyTruoc": "Earlier terms",
+      "hoSoCu": "{clb} record ({hk})",
+      "gioiThieu": {
+        "tieuDe": "Introduction for students",
+        "luuY": "Students at your school will read this. Please leave out student names.",
+        "moTa": "Description",
+        "buoi_thuong_lam": "A usual session",
+        "can_chuan_bi": "What to bring",
+        "nguoi_phu_trach": "Led by",
+        "luu": "Save introduction",
+        "ngan": "Introduction"
+      }
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -1058,7 +1118,8 @@
       "chua_toi_ngay": "You can sum up from the event day.",
       "su_kien_dong_dang_ky": "Sign-up for this event is closed.",
       "su_kien_het_cho": "All places are taken.",
-      "su_kien_chi_thanh_vien": "This event is for club members."
+      "su_kien_chi_thanh_vien": "This event is for club members.",
+      "hoc_ky_da_luu_tru": "This term is archived, so this part stays as it is."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1752,7 +1813,8 @@
     },
     "gv": {
       "clb": "Clubs",
-      "thuThach": "Challenges"
+      "thuThach": "Challenges",
+      "diemDanh": "Attendance"
     },
     "qt": {
       "hocKy": "Term",
@@ -1777,7 +1839,8 @@
       "goiY": "Tap a club to choose or remove it, up to {toiDa}. You put them in order in the next step.",
       "khongCo": "There are no clubs in this session yet.",
       "daChon": "Chosen",
-      "chon": "Choose"
+      "chon": "Choose",
+      "daDanhDau": "You marked this"
     },
     "cho": {
       "dem": "{n} chosen / {cho} seats",
@@ -1795,7 +1858,11 @@
       "thuThach": "Challenge",
       "khungGio": "From {mo} to {dong}",
       "sauKhiChon": "Choose this club to see the challenge time.",
-      "dong": "Close"
+      "dong": "Close",
+      "buoi_thuong_lam": "A usual session",
+      "can_chuan_bi": "What to bring",
+      "nguoi_phu_trach": "Led by",
+      "soChoNhan": "Places"
     },
     "goiY": {
       "thatLong": "Rank clubs in the order you really like them. The order only affects how a club ranks you through medals: if you keep the default medals, your top club gets your highest medal. To be ranked higher by a club, change your medals, not the order, or you may lose a club you like more.",
@@ -2621,7 +2688,7 @@
     "cot": {
       "clb": "Club",
       "soEm": "Students",
-      "soBuoi": "Sessions recorded",
+      "soBuoi": "Sessions",
       "canXem": "Often absent",
       "ten": "Student",
       "lop": "Class",
@@ -3518,5 +3585,22 @@
     "moLai": "Cookie settings",
     "daLuu": "Your choice is saved.",
     "tomTat": "We would like to record which pages are viewed or fail (PostHog), only if you agree. Essential cookies are always on."
+  },
+  "xemTruoc": {
+    "title": "Clubs",
+    "lede": "Read ahead to see what each club does.",
+    "conDoi": "Details may still change until registration opens.",
+    "rieng": "Only you can see your marks. Marking does not change your choices or your chance of a place.",
+    "chiDanhDau": "Only clubs I marked",
+    "chuaDanhDau": "You have not marked a club yet. Clear the filter to see them all.",
+    "danhDau": "Mark",
+    "daDanhDau": "✓ Marked",
+    "chuaLuu": "The mark was not saved. Please try again.",
+    "chuaCo": "The club list will appear here soon.",
+    "chuaMo": "Your school will open the preview here before registration.",
+    "veDangKy": "Back to registration",
+    "denPhieu": "Go to the registration form",
+    "xem": "Read about the clubs",
+    "xemGoiY": "Registration is not open yet. You can read about the clubs now."
   }
 }
