@@ -56,23 +56,25 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
       {con.map((c) => (
         <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
-          <h2 id={`con-${c.student_user_id}`}>{c.ten || t("conKhongTen")}</h2>
-          {(c.lop || nhieuTruong) && <p className="muted">{[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}</p>}
+          <h2 id={`con-${c.student_user_id}`}>
+            {c.ten || t("conKhongTen")}
+            {(c.lop || nhieuTruong) && <span className="muted">, {[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}</span>}
+          </h2>
           {!c.hoc_ky ? (
             <p className="muted">{t("chuaCongBo")}</p>
           ) : (
             <>
-              <p>{t("hocKy", { ten: c.hoc_ky.name })}</p>
+              <p>{c.hoc_ky.name}</p>
               {c.hoc_ky.buoi.length === 0 ? (
                 <p className="muted">{t("khongCoBuoi")}</p>
               ) : (
-                <div className="table-wrap">
+                <div className="table-wrap bang-gon">
                   <table className="progress-table">
                     <thead>
                       <tr>
                         <th scope="col">{t("cot.buoi")}</th>
                         <th scope="col">{t("cot.clb")}</th>
-                        <th scope="col" className="cot-so">{t("cot.coMat")}</th>
+                        <th scope="col" className="cot-so nowrap">{t("cot.coMat")}</th>
                         <th scope="col" className="cot-so">{t("cot.vang")}</th>
                       </tr>
                     </thead>
@@ -81,11 +83,11 @@ export default async function Page({ params, searchParams }: {
                         const tt = trangThaiBuoi(b);
                         return (
                           <tr key={i}>
-                            <th scope="row">{b.label}</th>
+                            <th scope="row" className="nowrap">{b.label}</th>
                             <td>
                               {b.club_name ?? t("chuaCoCho")}
-                              {tt.loai === "nv" && <span className="muted"> · {t("nguyenVong", { nv: tt.nv })}</span>}
-                              {tt.loai === "tuDo" && <span className="muted"> · {t("tuDo")}</span>}
+                              {tt.loai === "nv" && <span className="muted">, {t("nguyenVong", { nv: tt.nv })}</span>}
+                              {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}
                             </td>
                             <td className="cot-so">{b.co_mat}</td>
                             <td className="cot-so">{b.vang_phep > 0 ? t("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
