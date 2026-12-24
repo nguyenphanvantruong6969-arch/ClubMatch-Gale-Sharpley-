@@ -78,7 +78,7 @@ export default async function Page({ params, searchParams }: {
           <h1>{b("admin.doiClb.tieuDe")}</h1>
         </div>
         {chonPhamVi}
-        <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
+        <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoanTrongCau.${g}` as never)} />
         <AdminDoiClb locale={locale} org={org} term={term} phase={phase} rest={p.rest} d={d} maHs={maHs} nhanBuoi={nhanBuoi} />
       </div>
     );
@@ -93,7 +93,7 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{b("admin.moTa")}</p>
       </div>
       {chonPhamVi}
-      <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
+      <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoanTrongCau.${g}` as never)} />
       <div className="hai-cot">
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.sauCongBo")} />}

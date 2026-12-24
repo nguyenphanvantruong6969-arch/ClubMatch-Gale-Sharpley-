@@ -521,7 +521,9 @@
   .notice { display: grid; gap: var(--s-xs); padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border); }
   .notice-ok { background: var(--ok-wash); border-color: transparent; color: var(--ok); font-weight: 500; }
   .notice-err { background: var(--danger-wash); border-color: transparent; color: var(--danger); }
-  .notice ul { padding-inline-start: 1.25rem; display: grid; gap: var(--s-xs); }
+  .notice-td { font-weight: 600; }
+  .notice ul { list-style: disc; padding-inline-start: 1.125rem; display: grid; gap: var(--s-xs); }
+  .notice li { text-wrap: pretty; }
   .form-grid { display: grid; gap: var(--s-sm); max-width: 40rem; }
   .field { display: grid; gap: var(--s-2xs); }
   .field label, .field legend { font-size: var(--fs-label); font-weight: 500; }

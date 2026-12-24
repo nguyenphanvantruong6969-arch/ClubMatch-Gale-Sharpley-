@@ -76,7 +76,7 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{t("title")}</h1>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoanTrongCau.${g}` as never)} />
 
       <div className="hai-cot">
         <div className="cot-chinh">

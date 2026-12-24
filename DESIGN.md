@@ -435,6 +435,16 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
     Rows that open in place keep their arrow and no underline.
 
+17. **Full, connected sentences** (Truong, 2026-12-24: the text was too clipped). Sources: Apple HIG [Writing](https://developer.apple.com/design/human-interface-guidelines/writing)
+    and [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), Material [Notifications](https://m3.material.io/foundations/content-design/notifications).
+    - **Order:** what happened, why, then what to do («Học kỳ chưa có câu lạc bộ nào. Hãy thêm ít nhất một câu lạc bộ để học sinh có thể đăng ký.»).
+    - Join a cause to its effect with «vì», «nên», «để», «khi» instead of two fragments or a comma. One or two sentences, three at most.
+    - An action starts with «Hãy». Urgency comes from the deadline and the consequence, stated first, never from exclamation marks.
+    - Sentence case. A phase name inside a sentence uses `hocKy.giaiDoanTrongCau` (lower case). Spell out «câu lạc bộ»; «CLB» only in a table column.
+    - No aside in brackets on a link, button or heading. If the detail matters, it is a sentence; if not, delete it.
+    - `ThongBao` with `muc`: bold title for the point, then one flowing paragraph for a single item, or a bulleted list from two items.
+    - `ketQua.lyDo.*` must match the allocation engine word for word; change both together or neither.
+
 ### Laws and what they mean here
 | Law | Rule here |
 |---|---|

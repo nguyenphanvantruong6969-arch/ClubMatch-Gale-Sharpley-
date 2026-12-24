@@ -47,7 +47,7 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t("tienDo.moTa")}</p>
       </div>
       {dangMo && <TienDoLive termId={term} />}
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
       {!daQuaMo && <ThongBao loai="info" tieuDe={t("tienDo.chuaMo")} />}
       <div role="status">
         <p className="figure-line">{t("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>

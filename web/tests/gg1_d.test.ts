@@ -38,7 +38,7 @@ describe("GG1 kết quả của học sinh", () => {
     datRest(b);
     const h = await ve(import(`${S}/s/[org]/ket-qua/page`));
     const t = thay(h);
-    for (const s of ["Cầu lông", "Kết quả khi công bố", "Chọn câu lạc bộ vòng 2", "Chưa có chỗ ở buổi này", "Vì sao chưa vào nguyện vọng cao hơn", "Nhận chỗ", "Trả lời trước", "412", "gửi đến", "Đang xem", "vắng không phép 2 trong 3 buổi", "Buổi đầu tiên ở phòng A204"]) expect(t, s).toContain(s);
+    for (const s of ["Cầu lông", "Kết quả khi công bố", "Chọn câu lạc bộ vòng 2", "Chưa có chỗ ở buổi này", "Vì sao chưa vào nguyện vọng cao hơn", "Nhận chỗ", "trả lời trước", "412", "gửi đến", "Đang xem", "vắng không phép 2 trong 3 buổi", "Buổi đầu tiên ở phòng A204"]) expect(t, s).toContain(s);
     for (const s of ["Sai ở chỗ nào?", "Tự kiểm tra xem", "Tải lịch (.ics)", "Trả chỗ", "Cảm nhận về kết quả này thế nào?"]) {
       expect(h, s).toContain(s);
       expect(t, s).not.toContain(s);
@@ -59,7 +59,7 @@ describe("GG1 đăng ký", () => {
     });
     const h = await ve(import(`${S}/s/[org]/page`));
     expect(h).not.toContain("viec-can-lam-tieu-de");
-    expect(h).toContain("Phiếu chưa nộp.");
+    expect(h).toContain("Phiếu chưa được nộp.");
     expect(h).toContain("tile-desc gon");
     expect(dem(h, "Chi tiết</button>")).toBe(10);
     expect(dem(h, "btn-primary")).toBeLessThanOrEqual(1);
@@ -109,7 +109,7 @@ describe("GG1 các trang phụ của học sinh", () => {
     expect(dem(sk, 'name="dang_ky"')).toBe(5);
     const hs = await ve(import(`${S}/s/[org]/ho-so/page`));
     expect(hs).toContain("cot-phu");
-    expect(hs).toContain("Phần này không in");
+    expect(hs).toContain("không có trong bản in");
     const ph = await ve(import(`${S}/s/[org]/phu-huynh/page`));
     expect(ph).toContain("cot-phu");
     expect(dem(ph, 'name="phu_huynh"')).toBe(2);

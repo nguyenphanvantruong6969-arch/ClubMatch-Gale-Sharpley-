@@ -39,7 +39,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("lich.tieuDe")}</h1>
         <p className="lede">{t("lich.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {d.buoi.length === 0 ? <p className="muted">{t("lich.chuaCoBuoi")}</p> : (
         <form action={datLichAction} className="section">
           <input type="hidden" name="locale" value={locale} />

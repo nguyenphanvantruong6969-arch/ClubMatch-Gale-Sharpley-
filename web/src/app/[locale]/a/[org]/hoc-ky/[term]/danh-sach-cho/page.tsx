@@ -42,7 +42,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("cho.tieuDe")}</h1>
         <p className="lede">{t("cho.lede", { gio: HAN_LOI_MOI_GIO })}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {!mo && <ThongBao loai="info" tieuDe={t("cho.ngoaiGiaiDoan")} />}
       {clb.length === 0 ? <p>{t("cho.trong")}</p> : (
         <div className="table-wrap">

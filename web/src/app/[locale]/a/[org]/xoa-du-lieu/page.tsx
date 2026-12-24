@@ -90,7 +90,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoanTrongCau.${g}` as never)} />
 
       {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], coMa)} />}
       {cho.length > 0 ? (

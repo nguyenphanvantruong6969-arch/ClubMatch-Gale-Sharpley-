@@ -61,7 +61,7 @@ describe("GG1 C: cái gì thấy, cái gì gấp", () => {
     expect(v).not.toContain('name="tep"');
     expect(v).toContain("10 phút, mỗi câu 60 giây");
     expect(v).toContain("1. Câu 1:");
-    expect(thay(trang("c_tt_soan_thieu"))).toContain("Chưa đủ câu hỏi");
+    expect(thay(trang("c_tt_soan_thieu"))).toContain("Cần bổ sung trước khi mở thử thách");
   });
   it("ngân hàng trống thì form thêm câu mở sẵn", () => {
     expect(thay(trang("c_tt_soan_trong"))).toContain('name="stem"');

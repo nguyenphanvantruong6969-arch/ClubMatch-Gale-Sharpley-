@@ -49,7 +49,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
       <div className="hai-cot">
       <div className="cot-chinh">
       <section className="section" aria-labelledby="ma">

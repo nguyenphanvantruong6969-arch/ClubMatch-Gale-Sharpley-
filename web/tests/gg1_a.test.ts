@@ -99,7 +99,7 @@ describe("GG1 trang học kỳ", () => {
     expect(thay).toContain("2 câu lạc bộ chưa gán giáo viên.");
     expect(thay).toContain(viMsg.hocKy.chiTiet.chuaGan);
     // DR1: nhóm đông hơn số chỗ thì cảnh báo hiện ngoài phần gấp; nhóm chưa giữ chỗ hiện ở tình trạng của hàng.
-    expect(thay).toMatch(/Học sinh khối 12: Nhóm có nhiều thành viên hơn 21 chỗ của /);
+    expect(thay).toMatch(/Học sinh khối 12 đông hơn số chỗ của [\s\S]{0,80}chỉ có 21 chỗ, ít hơn số thành viên của nhóm/);
     expect(h).toContain("1 nhóm chưa giữ chỗ");
     expect(dem(h, viMsg.hocKy.chiTiet.duyetHint)).toBe(1);
     expect(h).not.toMatch(/<details[^>]* open/);
@@ -134,7 +134,7 @@ describe("GG1 trang xếp câu lạc bộ", () => {
     for (const d of DU) expect(lienKet(h).some((x) => x.endsWith(d)), d).toBe(true);
     expect(dem(h, "btn-primary")).toBe(0);
     const thay = ngoaiGap(h);
-    expect(thay).toContain("Hạt giống bốc thăm: 41");
+    expect(thay).toContain("Hạt giống bốc thăm là 41");
     expect(lienKet(thay).some((x) => x.includes("tu-kiem"))).toBe(true);
     for (const s of [viMsg.hocKy.phanBo.theoClb, viMsg.ketQua.phanHoi.admin.tieuDe, viMsg.bs1.admin.tieuDe]) expect(thay).toContain(s);
     expect(thay).toContain("410/824");

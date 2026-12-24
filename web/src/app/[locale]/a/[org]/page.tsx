@@ -30,6 +30,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const user = await requirePortal(locale as Locale, "/a/[org]", org);
   const t = await getTranslations({ locale, namespace: "portal" });
   const tGd = await getTranslations({ locale, namespace: "hocKy.giaiDoan" });
+  const tGdCau = await getTranslations({ locale, namespace: "hocKy.giaiDoanTrongCau" });
   const tV = await getTranslations({ locale, namespace: "trangChuAdmin" });
   const tW = await getTranslations({ locale, namespace: "trangChuAdmin.thuatSi" });
   const tK = await getTranslations({ locale, namespace: "moKhoa.admin" });
@@ -81,7 +82,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     }
   }
   const hienTai = chonHocKyHienTai(dsHocKy ?? []);
-  const nhanViec = (v: Viec) => tV(`viec.${v.ma}` as never, { ...v.tham, ...(v.tham.giaiDoan ? { giaiDoan: tGd(String(v.tham.giaiDoan) as never) } : {}) } as never);
+  const nhanViec = (v: Viec) => tV(`viec.${v.ma}` as never, { ...v.tham, ...(v.tham.giaiDoan ? { giaiDoan: tGdCau(String(v.tham.giaiDoan) as never) } : {}) } as never);
   const denViec = (v: Viec) => hienTai ? hrefCong(locale, v.den === "tienDo" ? `/a/${org}/hoc-ky/${hienTai.id}/tien-do` : `/a/${org}/hoc-ky/${hienTai.id}`) : hrefCong(locale, `/a/${org}/hoc-ky`);
   const hocKy = hrefCong(locale, `/a/${org}/hoc-ky`);
   const ganDay = (dsHocKy ?? []).slice(0, 3);

@@ -70,7 +70,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{d ? b("tieuDe") : b("doiClb.tieuDe")}</h1>
         <p className="lede">{d ? b("lede") : b("doiClb.lede")}</p>
       </div>
-      <FlashView flash={flash} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoanTrongCau.${g}` as never)} />
       {d && (
         <>
           {d.trang_thai === "cong_bo" ? <ThongBao loai="info" tieuDe={b("daCongBo")} />

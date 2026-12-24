@@ -132,7 +132,7 @@ describe("GG1 vòng 2", () => {
   it("đổi CLB: giới hạn đang áp dụng đọc được khi phần tuỳ chọn còn gấp", async () => {
     du(null, "MONITORING");
     const h = await dung(Vong2, { pv: "doi_clb" });
-    expect(thay(h)).toContain("Rời mỗi CLB: 3, vắng: không");
+    expect(thay(h)).toContain("Rời mỗi câu lạc bộ: 3, vắng: không");
     for (const n of ['name="cho_vang"', 'name="tran_roi"', 'name="het_han"', 'name="pham_vi"']) expect(h).toContain(n);
   });
 });

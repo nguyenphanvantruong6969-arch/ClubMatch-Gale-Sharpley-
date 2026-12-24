@@ -36,6 +36,8 @@ export default async function Page({ params, searchParams }: {
   const coMa = (k: string) => t.has(k as never);
   const tc = await getTranslations({ locale, namespace: "congTab" });
   const gd = (g: string) => t(`giaiDoan.${g}` as never);
+  /** Tên giai đoạn khi nằm giữa câu: chữ thường, dạng việc làm. */
+  const gdCau = (g: string) => t(`giaiDoanTrongCau.${g}` as never);
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
@@ -122,7 +124,7 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{hocKy.name}</h1>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gd} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gdCau} />
 
       <div className="hai-cot">
         <div className="cot-chinh">
@@ -131,7 +133,7 @@ export default async function Page({ params, searchParams }: {
             {hocKy.phase === "PRECHECK" && <p className="muted">{t("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
             {tien && loiThu.length > 0 && (
               <>
-                <ThongBao loai="info" tieuDe={t("chiTiet.thieuDieuKien", { giaiDoan: gd(tien), n: loiThu.length })} muc={loiThu} />
+                <ThongBao loai="info" tieuDe={t("chiTiet.thieuDieuKien", { giaiDoan: gdCau(tien), n: loiThu.length })} muc={loiThu} />
                 {thu?.errors.some((e) => e.code === "chua_ky_thoa_thuan_du_lieu") && (
                   <p><a href={hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`)}>{t("chiTiet.moThoaThuan")} →</a></p>
                 )}
@@ -141,13 +143,13 @@ export default async function Page({ params, searchParams }: {
               {tien && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: tien })}
-                  <button className="btn btn-primary" type="submit" disabled={loiThu.length > 0}>{t("chiTiet.chuyenNut", { giaiDoan: gd(tien) })}</button>
+                  <button className="btn btn-primary" type="submit" disabled={loiThu.length > 0}>{t("chiTiet.chuyenNut", { giaiDoan: gdCau(tien) })}</button>
                 </form>
               )}
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <button className="link-btn" type="submit">{t("chiTiet.quayVe", { giaiDoan: gd(lui) })}</button>
+                  <button className="link-btn" type="submit">{t("chiTiet.quayVe", { giaiDoan: gdCau(lui) })}</button>
                 </form>
               )}
             </div>
@@ -230,7 +232,7 @@ export default async function Page({ params, searchParams }: {
           )}
 
           {nhomTt.map((x, i) => x.loai !== "giu" && x.loai !== "chua_gan" && (
-            <ThongBao key={d.nhom[i].id} loai="info" tieuDe={`${d.nhom[i].name}: ${t("chiTiet.nhomNhieuHonCho", { clb: x.clb, cho: x.cho })}`} />
+            <ThongBao key={d.nhom[i].id} loai="info" tieuDe={t("chiTiet.nhomDongTd", { ten: d.nhom[i].name, clb: x.clb })} muc={[t("chiTiet.nhomNhieuHonCho", { clb: x.clb, cho: x.cho })]} />
           ))}
           <div className="hang-gap-ds" id="nhom">
             <HangGap nhom="hk" ten={t("chiTiet.nhomTieuDe")} tinhTrang={d.nhom.length === 0 ? t("chiTiet.nhomChuaCo") : soNhomChuaGan > 0 && nhomGhiDuoc ? t("chiTiet.nhomTtChuaGan", { n: soNhomChuaGan }) : t("chiTiet.nhomTt", { n: d.nhom.length, m: thanhVien })}>

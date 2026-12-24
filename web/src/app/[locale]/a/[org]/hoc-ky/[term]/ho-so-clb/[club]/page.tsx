@@ -35,7 +35,7 @@ export default async function Page({ params, searchParams }: {
         <p className="muted">{t("hoSo.tieuDe")}</p>
         <p><a className="cham" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh/${club}`)}>{t("hoSo.xemDiemDanh")}</a></p>
       </div>
-      <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       <HoSoClbView locale={locale} org={org} term={term} ve="a" d={r.data} />
     </div>
   );

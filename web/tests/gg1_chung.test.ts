@@ -76,3 +76,26 @@ describe("GG1: không dùng dấu « » trên giao diện (Truong, 2026-12-24)",
   });
 });
 
+describe("GG3: câu đầy đủ, không cụt (Truong, 2026-12-24)", () => {
+  const phang = (o: unknown, p = ""): [string, string][] =>
+    typeof o === "string" ? [[p, o]] : Object.entries(o as object).flatMap(([k, v]) => phang(v, p ? `${p}.${k}` : k));
+  const cau = phang(vi).filter(([k]) => !/^(privacy|terms|draft|ck|thoaThuan)\.|dongY|thatLong$/.test(k));
+
+  it("tên giai đoạn nằm giữa câu thì viết thường", () => {
+    const giua = vi.hocKy.giaiDoanTrongCau;
+    expect(Object.keys(giua)).toEqual(Object.keys(vi.hocKy.giaiDoan));
+    for (const x of Object.values(giua)) expect(x[0]).toBe(x[0].toLowerCase());
+    for (const [k, v] of cau) expect(v, k).not.toMatch(/giai đoạn (Chuẩn bị|Kiểm tra|Nhận đăng ký|Xem nhu cầu|Khiếu nại|Theo dõi)/);
+  });
+  it("viết đủ «câu lạc bộ» thay cho CLB, trừ tiêu đề cột bảng; loại câu lạc bộ viết thường", () => {
+    // Lý do kết quả phải trùng từng chữ với phần mềm xếp.
+    for (const [k, v] of cau) if (k !== "danhSach.cot.clb" && !k.startsWith("ketQua.lyDo.")) {
+      expect(v, k).not.toMatch(/\bCLB\b(?!\.)/);
+      expect(v, k).not.toMatch(/câu lạc bộ (Tự do|Tuyển chọn|Giới hạn)(?![\p{L}])/u);
+    }
+  });
+  it("lỗi chặn chuyển giai đoạn luôn chỉ ra việc cần làm", () => {
+    const l = vi.hocKy.loi;
+    for (const s of [l.chua_co_ngay, l.chua_co_clb, l.ngay_thieu_clb_tu_do, l.ngay_thieu_suc_chua, l.tuyen_chon_chua_duyet, l.tuyen_chon_thieu_thu_thach, l.chua_co_lan_xep]) expect(s).toMatch(/\. Hãy /);
+  });
+});

@@ -50,7 +50,7 @@ export default async function Page({ params, searchParams }: {
           <Link href="/sign-out" className="link-btn">{tc("signOut")}</Link>
         </p>
       </div>
-      <FlashView flash={flash} t={(k, v) => th(k as never, v as never)} coMa={(k) => th.has(k as never)} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={(k, v) => th(k as never, v as never)} coMa={(k) => th.has(k as never)} nhanGiaiDoan={(g) => th(`giaiDoanTrongCau.${g}` as never)} />
       {chiDocBat && (
         <div>
           <ThongBao loai="info" tieuDe={cheDo?.read_only_since ? t("dangBatTu", { luc: ngay(cheDo.read_only_since) }) : t("dangBat")} />

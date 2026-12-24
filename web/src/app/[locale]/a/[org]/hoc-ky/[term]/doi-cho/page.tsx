@@ -56,7 +56,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("doiTay.tieuDe")}</h1>
         <p className="lede">{t("doiTay.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {!mo && <ThongBao loai="info" tieuDe={t("doiTay.ngoaiGiaiDoan")} />}
 
       <form method="get" action={goc} className="form-row" role="search">

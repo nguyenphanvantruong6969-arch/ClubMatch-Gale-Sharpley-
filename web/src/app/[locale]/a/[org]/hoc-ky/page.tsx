@@ -30,7 +30,7 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{t("admin.title")}</h1>
       </div>
-      <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
       {dsHocKy.length === 0 ? (
         <section className="section" aria-labelledby="tao">
           <h2 id="tao">{t("admin.taoTieuDe")}</h2>

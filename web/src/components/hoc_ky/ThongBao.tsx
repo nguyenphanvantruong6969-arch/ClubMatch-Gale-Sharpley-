@@ -1,15 +1,10 @@
-/** Thông báo: thành công (`ok`), lỗi (`err`, chữ gỉ đỏ + dấu chữ), hoặc danh sách điều cần làm. Chỉ nhận CHỮ đã dịch. */
-export default function ThongBao({ loai, tieuDe, muc }: { loai: "ok" | "err" | "info"; tieuDe: string; muc?: string[] }) {
+/** Thông báo: `ok`, `err` (chữ gỉ đỏ) hoặc `info`. Có `muc` thì tiêu đề đậm nêu việc chính; một mục là câu liền mạch, từ hai mục mới thành danh sách. Chỉ nhận CHỮ đã dịch. */
+export default function ThongBao({ loai, tieuDe, muc = [] }: { loai: "ok" | "err" | "info"; tieuDe: string; muc?: string[] }) {
   return (
     <div className={`notice notice-${loai}`} role={loai === "err" ? "alert" : "status"}>
-      <p>{loai === "ok" ? "✓ " : ""}{tieuDe}</p>
-      {muc && muc.length > 0 && (
-        <ul>
-          {muc.map((m, i) => (
-            <li key={i}>{m}</li>
-          ))}
-        </ul>
-      )}
+      <p className={muc.length > 0 ? "notice-td" : undefined}>{loai === "ok" ? "✓ " : ""}{tieuDe}</p>
+      {muc.length === 1 && <p>{muc[0]}</p>}
+      {muc.length > 1 && <ul>{muc.map((m, i) => (<li key={i}>{m}</li>))}</ul>}
     </div>
   );
 }

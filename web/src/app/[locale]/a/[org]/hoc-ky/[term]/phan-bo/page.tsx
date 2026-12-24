@@ -110,7 +110,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("phanBo.tieuDe")}</h1>
         <p className="lede">{t("phanBo.moTa")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
       {daCongBo ? <ThongBao loai="info" tieuDe={t("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t("phanBo.chuaDenLuc")} />}
 
       <div className="hai-cot">

@@ -50,7 +50,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
         <h1>{d.clb.name}</h1>
         <p className="lede">{t("ledeClb", { n: d.clb.so_em })}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
       {!mo && <ThongBao loai="info" tieuDe={t("chuaMo")} />}
       <div className="hai-cot">
         <div className="cot-chinh">

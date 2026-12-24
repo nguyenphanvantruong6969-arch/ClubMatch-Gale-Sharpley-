@@ -47,7 +47,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoanTrongCau.${g}` as never)} />
       {truong.data_consent_signed_at ? (
         <ThongBao loai="ok" tieuDe={t("daKy", { ngay: ngay(truong.data_consent_signed_at), v: banKy?.version ?? "?" })} />
       ) : (

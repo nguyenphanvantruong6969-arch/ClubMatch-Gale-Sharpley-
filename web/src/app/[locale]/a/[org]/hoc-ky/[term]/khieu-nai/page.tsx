@@ -89,7 +89,7 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{t("khieuNai.tieuDe")}</h1>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {don.length === 0 ? (
         <>
           <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc

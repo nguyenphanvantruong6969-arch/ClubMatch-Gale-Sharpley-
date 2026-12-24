@@ -693,7 +693,7 @@
       "chuyenNut": "Move to: {giaiDoan}",
       "quayVe": "Go back to: {giaiDoan}",
       "duDieuKien": "Ready to move to {giaiDoan}.",
-      "thieuDieuKien": "Cannot move to {giaiDoan} yet. {n} things to do:",
+      "thieuDieuKien": "{n, plural, one {# thing} other {# things}} to do before moving to {giaiDoan}",
       "khongCoBuocTiep": "The term is archived. This is the last phase.",
       "canhBao": "Note",
       "hocSinhActive": "{n} active students; every day needs a seat for all of them.",
@@ -844,7 +844,8 @@
       "nhomTt": "{n, plural, one {# group} other {# groups}}, {m, plural, one {# student} other {# students}}",
       "xuatTt": "for the school PC, submitted forms only",
       "nghienCuuTt": "de-identified",
-      "nhomTtChuaGan": "{n, plural, one {# group holds} other {# groups hold}} no seats yet"
+      "nhomTtChuaGan": "{n, plural, one {# group holds} other {# groups hold}} no seats yet",
+      "nhomDongTd": "{ten} is larger than {clb}"
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1196,7 +1197,7 @@
       "phanTram": "{n} ({pt})",
       "soDong": "{n} placements",
       "moDanhSach": "Club and class lists (print, PDF, Excel)",
-      "tuKiem": "Public self-check page (share with students and parents)",
+      "tuKiem": "Public self-check page",
       "doiLan": "Seats changed since last run: {n}",
       "sauCongBo": "After publishing",
       "chuanBi": "Before publishing",
@@ -1729,6 +1730,18 @@
       "nghiNhieu": "{n} sessions cancelled from {ngay}",
       "lyDoNghi": "Reason: {ly_do}",
       "hetBuoi": "No more sessions this term"
+    },
+    "giaiDoanTrongCau": {
+      "SETUP": "Setup",
+      "PRECHECK": "Precheck",
+      "OPEN": "Open for registration",
+      "CLOSED": "Closed",
+      "DEMAND_REVIEW": "Demand review",
+      "ALLOCATED": "Allocated",
+      "PUBLISHED": "Published",
+      "APPEAL": "Appeals",
+      "MONITORING": "Monitoring",
+      "ARCHIVED": "Archived"
     }
   },
   "auth": {
