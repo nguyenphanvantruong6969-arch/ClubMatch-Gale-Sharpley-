@@ -75,7 +75,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                 <input type="checkbox" name="xac_nhan" value="1" required />{" "}
                 {t("cho.traChoXacNhan", { clb: tenClb(hienTai.get(n.id) ?? null), buoi: n.label })}
               </label>
-              <button className="btn btn-secondary btn-small" type="submit">{t("cho.traCho")}</button>
+              <button className="btn btn-secondary" type="submit">{t("cho.traCho")}</button>
             </form>
           ))}
         </details>

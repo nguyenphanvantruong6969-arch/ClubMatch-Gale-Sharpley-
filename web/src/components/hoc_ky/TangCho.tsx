@@ -17,7 +17,7 @@ export default async function TangCho({ locale, action, an, id, ten, cho, nhuCau
         <label htmlFor={`tc-${id}`}>{t("nhan")}<span className="visually-hidden"> {ten}</span></label>
         <input id={`tc-${id}`} name="cho" type="number" inputMode="numeric" required step={1} min={cho + 1} max={CHO_TOI_DA} defaultValue={cho + 1} />
       </div>
-      <button className="btn btn-secondary" type="submit">{t("nut")}</button>
+      <button className="link-btn" type="submit">{t("nut")}</button>
     </form>
   );
   const cau = nhuCau ? t("dem", { nv1: nhuCau.nv1, chon: nhuCau.chon, cho }) : t("chuaCoSo", { cho });

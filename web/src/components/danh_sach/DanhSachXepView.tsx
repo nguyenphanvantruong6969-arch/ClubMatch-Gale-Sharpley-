@@ -45,7 +45,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           <span className="muted">{t("goiYIn")}</span>
           <div className="row-actions">
             <NutIn nhan={t("inPdf")} />
-            <a className="btn btn-secondary" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t("taiExcel")}</a>
+            <a className="link-btn" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t("taiExcel")}</a>
           </div>
         </div>
         <form method="get" action={goc} className="form-row" role="search">
@@ -63,7 +63,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
               </select>
             </div>
           )}
-          <button className="btn btn-secondary" type="submit">{t("loc.nut")}</button>
+          <button className="link-btn" type="submit">{t("loc.nut")}</button>
         </form>
       </div>
       {coLoc && n > 0 && (
@@ -75,7 +75,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
       {coLoc && n === 0 && (
         <EmptyState tieuDe={t("loc.khongThay")} moTa={soKia > 0 ? t(`loc.oKieuKia.${kia}`, { n: soKia }) : t("loc.khongThayMoTa")}
           hanhDong={<span className="row-actions">
-            {soKia > 0 && <a className="btn btn-secondary" href={lienKet(kia, loc)}>{t(`loc.sangKieu.${kia}`)}</a>}
+            {soKia > 0 && <a className="link-btn" href={lienKet(kia, loc)}>{t(`loc.sangKieu.${kia}`)}</a>}
             <a href={lienKet(k)}>{t("loc.xoa")}</a>
           </span>} />
       )}

@@ -59,7 +59,7 @@ export default async function Page({ params, searchParams }: {
                   {(ds.data ?? []).map((h) => (<option key={h.id} value={h.id}>{h.name}</option>))}
                 </select>
               </div>
-              <button type="submit" className="btn btn-secondary">{t("xem")}</button>
+              <button type="submit" className="link-btn">{t("xem")}</button>
             </form>
           )}
           {td && !td.ok ? (
@@ -87,7 +87,7 @@ export default async function Page({ params, searchParams }: {
                 <div className="section-head">
                   <h2 id="ds-hs">{tatCa ? t("tatCaTitle") : t("chuaNopTitle", { n: hienThi.length })}</h2>
                   <span className="row-actions no-print">
-                    <a className="btn btn-secondary" href={lien({ hk: hk.id, ...(tatCa ? {} : { tat_ca: "1" }) })}>{tatCa ? t("chiChuaNop") : t("hienTatCa")}</a>
+                    <a className="link-btn" href={lien({ hk: hk.id, ...(tatCa ? {} : { tat_ca: "1" }) })}>{tatCa ? t("chiChuaNop") : t("hienTatCa")}</a>
                     <NutIn nhan={t("in")} />
                   </span>
                 </div>

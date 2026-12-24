@@ -35,6 +35,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const ds = await docDanhSachHs(p.rest);
+  // GG2: chỉ bài chưa nộp đầu tiên có nút; các hàng còn lại là chữ.
+  const canLam = ds.ok ? (ds.data ?? []).find((x) => !x.luot?.submitted_at)?.thuThach.id : undefined;
   return (
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "thuThach", (k) => tc(k as never))} />
@@ -51,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <strong>{clb}</strong>
               <span className="ten-phu">{luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}</span>
             </span>
-            <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
+            <a className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
           </li>
         ))}
       </ul>

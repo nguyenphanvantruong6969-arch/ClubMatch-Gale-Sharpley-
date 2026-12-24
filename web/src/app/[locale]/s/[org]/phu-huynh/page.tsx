@@ -67,7 +67,7 @@ export default async function Page({ params, searchParams }: {
                 <p className="muted">{t("ma.hetHan", { ngay: ngay(m.het_han) })}</p>
                 <form action={huyMaAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("id", m.id)}
-                  <button type="submit" className="btn btn-secondary btn-small">{t("ma.huy")}</button>
+                  <button type="submit" className="link-btn">{t("ma.huy")}</button>
                 </form>
               </li>
             ))}
@@ -93,7 +93,7 @@ export default async function Page({ params, searchParams }: {
                 {x.tu && <p className="muted">{t("ds.tu", { ngay: ngay(x.tu) })}</p>}
                 <form action={goPhuHuynhAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("phu_huynh", x.user_id)}{an("hoc_sinh", p.uid)}
-                  <button type="submit" className="btn btn-secondary btn-small">{t("ds.go")}</button>
+                  <button type="submit" className="link-btn">{t("ds.go")}</button>
                 </form>
               </li>
             ))}

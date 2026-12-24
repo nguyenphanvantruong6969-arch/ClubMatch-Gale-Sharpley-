@@ -79,7 +79,7 @@ export default async function Page({ params, searchParams }: {
           <label htmlFor={`d-${b.ma}`}>{t("cham.diem")}</label>
           <input id={`d-${b.ma}`} name="diem" type="number" inputMode="numeric" min={0} max={10} step={1} required defaultValue={b.my_score ?? undefined} />
         </div>
-        <div className="row-actions"><button className={chinh ? "btn btn-primary" : "btn btn-secondary"} type="submit">{b.my_score === null ? t("cham.luu") : t("cham.sua")}</button></div>
+        <div className="row-actions"><button className={chinh ? "btn btn-primary btn-hang" : "link-btn"} type="submit">{b.my_score === null ? t("cham.luu") : t("cham.sua")}</button></div>
       </form>
     </>
   );

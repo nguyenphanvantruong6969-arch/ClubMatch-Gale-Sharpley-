@@ -72,10 +72,10 @@ export default async function Page({ params, searchParams }: {
               <span className="hint">{t("khieuNai.traLoiGoiY")}</span>
             </div>
             <div className="row-actions">
-              <button className="btn btn-primary btn-small" type="submit" name="trang_thai" value="chap_nhan">{t("khieuNai.nut.chap_nhan")}</button>
-              <button className="btn btn-secondary btn-small" type="submit" name="trang_thai" value="tu_choi">{t("khieuNai.nut.tu_choi")}</button>
+              <button className="btn btn-primary" type="submit" name="trang_thai" value="chap_nhan">{t("khieuNai.nut.chap_nhan")}</button>
+              <button className="btn btn-secondary" type="submit" name="trang_thai" value="tu_choi">{t("khieuNai.nut.tu_choi")}</button>
               {d.trang_thai === "cho" && (
-                <button className="btn btn-secondary btn-small" type="submit" name="trang_thai" value="dang_xem" formNoValidate>{t("khieuNai.nut.dang_xem")}</button>
+                <button className="link-btn" type="submit" name="trang_thai" value="dang_xem" formNoValidate>{t("khieuNai.nut.dang_xem")}</button>
               )}
             </div>
           </form>

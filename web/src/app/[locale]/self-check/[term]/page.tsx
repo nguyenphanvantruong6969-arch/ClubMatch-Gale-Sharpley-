@@ -74,7 +74,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <>
             <p>{t("chayLai.moTa")}</p>
             {daDangNhap ? (
-              <p><a className="btn btn-secondary" href={`/api/tu-kiem/${term}`} download>{t("chayLai.tai")}</a></p>
+              <p><a className="link-btn" href={`/api/tu-kiem/${term}`} download>{t("chayLai.tai")}</a></p>
             ) : (
               <p className="muted">{t("chayLai.canDangNhap")}</p>
             )}

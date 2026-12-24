@@ -55,7 +55,7 @@ export async function BuoiDaNghi({ locale, nghi, clb, soNhan, homNay, an }: { lo
         {an}
         {toi ? <XemTruocTin mau={await mauTin()} loai="mo" clb={clb} ngay={nghi.ngay} nhanXem={t("xemTruoc", { n: soNhan })} />
           : <p className="muted">{t("quaRoi")}</p>}
-        <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("nutMo")}</button></div>
+        <div className="row-actions"><button className="link-btn" type="submit">{t("nutMo")}</button></div>
       </form>
     </>
   );

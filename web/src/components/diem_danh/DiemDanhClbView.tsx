@@ -62,7 +62,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
               <form method="get" className="form-row">
                 <label htmlFor="dd-ngay-xem">{t("ngay")}</label>
                 <input id="dd-ngay-xem" type="date" name="ngay" defaultValue={ngayChon} max={toiDa} />
-                <button className="btn btn-secondary btn-small" type="submit">{t("chonNgay")}</button>
+                <button className="link-btn" type="submit">{t("chonNgay")}</button>
               </form>
             </details>
           </div>
@@ -84,7 +84,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             <form action={xoaBuoiHoAction} className="row-actions">
               {chung}{an("ngay", ngayChon)}{an("trang", "buoi")}
               <span className="muted">{t("banGhi")}</span>
-              <button className="btn btn-secondary btn-small" type="submit">{t("xoaBuoi")}</button>
+              <button className="btn btn-secondary" type="submit">{t("xoaBuoi")}</button>
             </form>
           )}
           <form action={luuDiemDanhAction}>
@@ -142,7 +142,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                     <input type="checkbox" name="xac_nhan" value="1" required />{" "}
                     {t("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET })}
                   </label>
-                  <button className="btn btn-secondary btn-small" type="submit">{t("traCho")}</button>
+                  <button className="btn btn-secondary" type="submit">{t("traCho")}</button>
                 </form>
               </li>
             ))}

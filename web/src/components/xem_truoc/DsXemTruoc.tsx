@@ -64,7 +64,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
                     xemTruoc={{ soCho: dongSoCho(c) }}
                   />
                   <button
-                    type="button" className="btn btn-secondary btn-sm xt-nut" aria-pressed={dau.has(c.id)}
+                    type="button" className="link-btn xt-nut" aria-pressed={dau.has(c.id)}
                     aria-disabled={dang.has(c.id)} onClick={() => void bam(c.id)}
                   >
                     {dau.has(c.id) ? t("daDanhDau") : t("danhDau")}

@@ -72,8 +72,8 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
         </div>
       )}
       <nav aria-label={tx("trang.nhan")} className="row-actions">
-        {hrefTruoc && <a className="btn btn-secondary" href={hrefTruoc}>{tx("trang.truoc")}</a>}
-        {coTrangSau && hrefSau && <a className="btn btn-secondary" href={hrefSau}>{tx("trang.sau")}</a>}
+        {hrefTruoc && <a className="link-btn" href={hrefTruoc}>{tx("trang.truoc")}</a>}
+        {coTrangSau && hrefSau && <a className="link-btn" href={hrefSau}>{tx("trang.sau")}</a>}
         <span className="muted">{tx("trang.so", { so: loc.trang })}</span>
       </nav>
     </>

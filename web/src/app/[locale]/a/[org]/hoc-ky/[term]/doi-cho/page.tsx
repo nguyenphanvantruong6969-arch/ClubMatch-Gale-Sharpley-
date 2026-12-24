@@ -64,7 +64,7 @@ export default async function Page({ params, searchParams }: {
           <label htmlFor="q" className="visually-hidden">{t("doiTay.timNhan")}</label>
           <input id="q" name="q" type="search" style={{ inlineSize: "100%" }} defaultValue={q} maxLength={80} placeholder={t("doiTay.timGoiY")} />
         </div>
-        <button className="btn btn-secondary btn-small" type="submit">{t("doiTay.tim")}</button>
+        <button className="btn btn-secondary" type="submit">{t("doiTay.tim")}</button>
       </form>
       {q !== "" && (ketQua.length === 0 ? <p role="status">{t("doiTay.khongThay")} <a href={goc}>{t("doiTay.xoaTim")}</a></p> : (
         <ul className="notice-list">
@@ -121,7 +121,7 @@ export default async function Page({ params, searchParams }: {
                 )}
                 <label><input type="checkbox" name="vuot" value="1" /> {t("doiTay.vuotSucChua")}</label>
                 <div className="row-actions">
-                  <button className="btn btn-primary btn-small" type="submit" disabled={!mo}>{t("doiTay.luu")}</button>
+                  <button className="btn btn-primary" type="submit" disabled={!mo}>{t("doiTay.luu")}</button>
                 </div>
               </form>
               </details>

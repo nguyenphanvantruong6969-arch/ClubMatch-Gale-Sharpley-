@@ -32,7 +32,7 @@ html[data-giu-yen] main > * { animation: none !important; }
   .btn { transition: background-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease-out), box-shadow var(--t-base) var(--ease-out); }
   .btn:active { transform: scale(0.97); }
   @media (hover: hover) and (pointer: fine) {
-    .btn-primary:hover, .btn-ink:hover { box-shadow: var(--shadow-lift); }
+    .btn-primary:hover { box-shadow: var(--shadow-lift); }
     .result-block, .notice-item { transition: box-shadow var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }
     .notice-item:hover { box-shadow: var(--shadow-lift); }
   }

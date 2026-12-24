@@ -786,7 +786,7 @@
       "daXoaThongBao": "Notice deleted.",
       "nghienCuuTieuDe": "Research export",
       "nghienCuuMoTa": "A de-identified JSON file with no names, student codes, classes or written comments. Each student is a hash used only for this download. Groups under 5 are merged.",
-      "nghienCuuNut": "Download research export",
+      "nghienCuuNut": "Download research copy",
       "daYeuCauXoa": "Deletion request saved. The student's data is hidden now and will be deleted for good in 30 days.",
       "daHuyXoa": "Deletion request cancelled. The student's data is back as it was.",
       "daHuyXoaMaTrung": "Deletion request cancelled. The old code now belongs to another student, so set a new one for this student.",
@@ -1176,7 +1176,7 @@
       "cotTrangThai": "Status",
       "daChon": "Chosen",
       "moiNhat": "Latest",
-      "chonNut": "Choose this run to publish",
+      "chonNut": "Choose to publish",
       "chonGhiChu": "Only the latest run can be chosen. After that, move the term to \"Published\" so students can see it.",
       "duLieuDoi": "Registration data changed since the previous run.",
       "theoClb": "Latest run, by club",
@@ -1400,7 +1400,7 @@
       "khongDoi": "no change",
       "tu": "from",
       "thanh": "to",
-      "taiCsv": "Download suggestions (CSV)",
+      "taiCsv": "Download CSV",
       "tenTep": "seat-suggestions",
       "in": "Print or save as PDF",
       "buocTieuDe": "Results after each change",
@@ -1864,7 +1864,7 @@
         "xepCongBo": {
           "ten": "Allocate and publish",
           "moTa": "Run a few trials, compare them, then choose one to publish.",
-          "nut": "Open the allocation page"
+          "nut": "Place students"
         }
       },
       "lop": {
@@ -2896,7 +2896,7 @@
       "choGiaiThich": "ClubMatch will check the school and reply in Notifications.",
       "rut": "Withdraw",
       "lyDo": "Reason: {ly_do}",
-      "vaoTruong": "Open school admin"
+      "vaoTruong": "Open admin"
     },
     "form": {
       "tieuDe": "School details",
@@ -3495,14 +3495,14 @@
   "maDangNhap": {
     "title": "Personal sign-in codes",
     "moTa": "Sign in without email. A code appears only once, in the PDF downloaded on issue; ClubMatch cannot show it again, so keep that file safe.",
-    "nutPhat": "Issue codes for {n} people without one (download PDF)",
+    "nutPhat": "Issue {n} codes (PDF)",
     "daDuHet": "Everyone on the list already has a code.",
     "capLaiTitle": "Reissue",
     "capLaiMoTa": "Use this when a student loses their slip or a code leaks. The old code stops working immediately.",
     "chonLop": "Class",
-    "nutCapLaiLop": "Reissue for the whole class (download PDF)",
+    "nutCapLaiLop": "Reissue class (PDF)",
     "maHs": "Student or teacher code",
-    "nutCapLaiNguoi": "Reissue for one person (download PDF)",
+    "nutCapLaiNguoi": "Reissue code (PDF)",
     "chuaCauHinh": "Codes cannot be issued: the server is missing the secret MA_DANG_NHAP_PEPPER.",
     "pdf": {
       "tieuDe": "ClubMatch sign-in code",

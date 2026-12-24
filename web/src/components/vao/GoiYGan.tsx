@@ -25,7 +25,7 @@ export default async function GoiYGan({ locale, ve }: { locale: string; ve: stri
         </form>
         <form action={boQuaGan}>
           <input type="hidden" name="ve" value={ve} />
-          <button type="submit" className="btn btn-secondary">{t("deSau")}</button>
+          <button type="submit" className="link-btn">{t("deSau")}</button>
         </form>
       </div>
     </aside>

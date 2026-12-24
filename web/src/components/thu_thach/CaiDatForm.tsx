@@ -95,7 +95,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
         )}
       </MoKhiSai>
       <div className="row-actions">
-        <button className="btn btn-primary" type="submit">{gia ? t("cd.luu") : t("cd.tao")}</button>
+        <button className={gia ? "btn btn-secondary" : "btn btn-primary"} type="submit">{gia ? t("cd.luu") : t("cd.tao")}</button>
       </div>
     </form>
   );

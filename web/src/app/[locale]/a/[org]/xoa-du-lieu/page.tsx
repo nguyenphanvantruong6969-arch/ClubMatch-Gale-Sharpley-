@@ -108,7 +108,7 @@ export default async function Page({ params, searchParams }: {
                       {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}
                     </span>
                     <span className="row-actions">
-                      <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<button type="submit" className="btn btn-secondary btn-small">{t("huy")}</button></form>
+                      <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<button type="submit" className="link-btn">{t("huy")}</button></form>
                     </span>
                   </li>
                 ))}

@@ -102,7 +102,7 @@ export default async function Page({ params, searchParams }: {
           )}
           <form action={boLienKetAction} className="row-actions">
             {an("locale", locale)}{an("hoc_sinh", c.student_user_id)}
-            <button type="submit" className="btn btn-secondary btn-small">{t("thoiTheoDoi")}</button>
+            <button type="submit" className="link-btn">{t("thoiTheoDoi")}</button>
           </form>
         </section>
       ))}
@@ -146,13 +146,13 @@ export default async function Page({ params, searchParams }: {
                 {c.yeu_cau ? (
                   <form action={huyXoaConAction} className="row-actions">
                     {an("locale", locale)}{an("id", c.yeu_cau.id)}
-                    <button type="submit" className="btn btn-secondary btn-small">{tx("huy")}</button>
+                    <button type="submit" className="link-btn">{tx("huy")}</button>
                   </form>
                 ) : (
                   <form action={xoaConAction} className="row-actions">
                     {an("locale", locale)}{an("membership", c.membership_id)}
                     <label><input type="checkbox" name="hieu" value="1" required /> {tx("phHieu")}</label>
-                    <button type="submit" className="btn btn-secondary btn-small">{tx("phGui")}</button>
+                    <button type="submit" className="btn btn-secondary">{tx("phGui")}</button>
                   </form>
                 )}
               </li>

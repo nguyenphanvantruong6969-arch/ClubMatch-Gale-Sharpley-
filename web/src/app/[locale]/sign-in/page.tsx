@@ -73,8 +73,8 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
           </p>
           <p className="row-actions">
             <Link href="/join" className="btn btn-primary">{t("nhapMaMoi")}</Link>
-            <Link href="/parent" className="btn btn-secondary">{t("laPhuHuynh")}</Link>
-            <Link href="/register-school" className="btn btn-secondary">{t("dangKyTruong")}</Link>
+            <Link href="/parent" className="link-btn">{t("laPhuHuynh")}</Link>
+            <Link href="/register-school" className="link-btn">{t("dangKyTruong")}</Link>
           </p>
         </>
       ) : (

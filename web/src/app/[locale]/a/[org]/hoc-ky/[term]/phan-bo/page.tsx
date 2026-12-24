@@ -157,7 +157,7 @@ export default async function Page({ params, searchParams }: {
                               <form action={chonLanXepAction} className="row-actions">
                                 {hidden}
                                 <input type="hidden" name="run" value={r.id} />
-                                <button type="submit" className="btn btn-secondary btn-small">{t("phanBo.chonNut")}</button>
+                                <button type="submit" className="btn btn-secondary">{t("phanBo.chonNut")}</button>
                               </form>
                             )}
                           </td>

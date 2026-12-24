@@ -212,7 +212,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                   ))}
                 </ol>
               )}
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
+              <button type="button" className="link-btn" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
             </div>
           ))}
           </div>
@@ -226,7 +226,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       )}
 
       <div className="action-bar">
-        <Button kieu="secondary" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</Button>
+        <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
         {sau ? (
           <Button onClick={() => setBuoc(sau)}>{t("tiep")}</Button>
         ) : (

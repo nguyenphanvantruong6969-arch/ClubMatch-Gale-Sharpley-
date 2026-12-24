@@ -47,7 +47,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{tc("super.title")}</h1>
         <p className="row-actions">
           <span className="muted">{user.email}</span>
-          <Link href="/sign-out" className="btn btn-secondary btn-small">{tc("signOut")}</Link>
+          <Link href="/sign-out" className="link-btn">{tc("signOut")}</Link>
         </p>
       </div>
       <FlashView flash={flash} t={(k, v) => th(k as never, v as never)} coMa={(k) => th.has(k as never)} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
@@ -74,7 +74,7 @@ export default async function Page({ params, searchParams }: {
                     <form action={dongMoKhoaAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={k.id} />
-                      <button type="submit" className="btn btn-secondary btn-small">{tk("dong")}</button>
+                      <button type="submit" className="link-btn">{tk("dong")}</button>
                     </form>
                   </li>
                 ))}

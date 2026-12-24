@@ -38,7 +38,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
             <span className="hint">{t("goiY", { n: TOI_DA_24_GIO })}</span>
           </div>
           <div className="row-actions">
-            <button className={nhap.length > 0 ? "btn btn-secondary btn-small" : "btn btn-primary btn-small"} type="submit" disabled={d.clb.so_em === 0}>{t("gui", { n: d.clb.so_em })}</button>
+            <button className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} type="submit" disabled={d.clb.so_em === 0}>{t("gui", { n: d.clb.so_em })}</button>
           </div>
         </form>
   );
@@ -74,8 +74,8 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                     <textarea id={`nd-${x.id}`} name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={4} defaultValue={x.noi_dung} />
                   </div>
                   <div className="row-actions">
-                    {mo && <button className={i === 0 ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"} type="submit" name="gui" value="1">{t("gui", { n: d.clb.so_em })}</button>}
-                    <button className="btn btn-secondary btn-small" type="submit" name="gui" value="0" formNoValidate>{t("boNhap")}</button>
+                    {mo && <button className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"} type="submit" name="gui" value="1">{t("gui", { n: d.clb.so_em })}</button>}
+                    <button className="link-btn" type="submit" name="gui" value="0" formNoValidate>{t("boNhap")}</button>
                   </div>
                 </form>
               </li>
@@ -111,7 +111,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                       {x.xoa_duoc && (
                         <form action={xoaThongBaoAction}>
                           {chung}{an("id", x.id)}
-                          <button className="btn btn-secondary btn-small" type="submit">{t("xoa")}</button>
+                          <button className="link-btn" type="submit">{t("xoa")}</button>
                         </form>
                       )}
                     </div>

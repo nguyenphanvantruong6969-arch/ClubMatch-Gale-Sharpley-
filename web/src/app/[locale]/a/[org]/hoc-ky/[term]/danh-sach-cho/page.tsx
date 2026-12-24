@@ -77,7 +77,7 @@ export default async function Page({ params, searchParams }: {
                           <input type="hidden" name="org" value={org} />
                           <input type="hidden" name="term" value={term} />
                           <input type="hidden" name="club" value={c.club_id} />
-                          <button className="btn btn-secondary btn-small" type="submit">{t("cho.moiTiep", { n: trong })}</button>
+                          <button className="link-btn" type="submit">{t("cho.moiTiep", { n: trong })}</button>
                         </form>
                       ) : <span className="muted">{trong > 0 ? t("cho.hetNguoiCho") : t("cho.du")}</span>}
                     </td>

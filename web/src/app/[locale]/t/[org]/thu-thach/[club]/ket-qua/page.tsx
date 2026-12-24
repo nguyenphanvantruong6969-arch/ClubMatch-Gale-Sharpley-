@@ -120,7 +120,7 @@ export default async function Page({ params, searchParams }: {
                               <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
                               <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t("kq.lyDo")}</label>
                               <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
-                              <button className="btn btn-line btn-sm" type="submit" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</button>
+                              <button className="link-btn" type="submit" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</button>
                             </form>
                           </details>
                         </td>

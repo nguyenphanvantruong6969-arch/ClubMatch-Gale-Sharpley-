@@ -78,7 +78,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
           <p className="muted">{d.buoi.get(c.day_id) ?? nhan("giaoVien.phieu.trong")}</p>
           {d.nghi?.has(c.id) && <p className="muted">{nhan("giaoVien.nghiBuoi", { ngay: d.nghi.get(c.id)! })}</p>}
         </div>
-        <a className={`btn btn-small gv-chinh ${mot ? "btn-primary" : "btn-secondary"}`} href={cong(`/diem-danh/${c.id}`)}>
+        <a className={mot ? "btn btn-primary btn-hang gv-chinh" : "link-btn gv-chinh"} href={cong(`/diem-danh/${c.id}`)}>
           {nhan("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
         </a>
         {so && (

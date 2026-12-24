@@ -62,7 +62,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
               {(trangThai === null || trangThai === "dong") && (
                 <form id="dc-mo" action={moVong2Action}>
                   {hidden}
-                  <button type="submit" className={`btn ${trangThai === "dong" ? "btn-secondary" : "btn-primary"}`}>{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</button>
+                  <button type="submit" className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</button>
                 </form>
               )}
               {trangThai === "mo" && (

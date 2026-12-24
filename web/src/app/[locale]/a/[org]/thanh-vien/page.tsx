@@ -92,8 +92,8 @@ export default async function Page({ params, searchParams }: {
                   <li key={c.id} className="list-row">
                     <span><strong>{c.name || c.email}</strong><br /><span className="muted">{c.name ? `${c.email}, ` : ""}{vai(c.role)}, {ngay(c.created_at)}</span></span>
                     <span className="row-actions">
-                      <form action={duyetAction}>{an({ id: c.id })}<button type="submit" className={`btn btn-small ${i === 0 ? "btn-primary" : "btn-secondary"}`}>{t("duyet")}</button></form>
-                      <form action={tuChoiAction}>{an({ id: c.id })}<button type="submit" className="btn btn-secondary btn-small">{t("tuChoi")}</button></form>
+                      <form action={duyetAction}>{an({ id: c.id })}<button type="submit" className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"}>{t("duyet")}</button></form>
+                      <form action={tuChoiAction}>{an({ id: c.id })}<button type="submit" className="link-btn">{t("tuChoi")}</button></form>
                     </span>
                   </li>
                 ))}
@@ -105,7 +105,7 @@ export default async function Page({ params, searchParams }: {
             <h2 id="ds">{t("dsTitle")}</h2>
             <p>{ds.ok && ds.data ? t("dsDem", { tong: ds.data.tong, vao: ds.data.daVao }) : t("dsChuaCo")}</p>
             <p className="muted">{t("dsMoTa")}</p>
-            <p><a className={`btn ${coCho ? "btn-secondary" : "btn-primary"}`} href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</a></p>
+            <p><a className={coCho ? "link-btn" : "btn btn-primary"} href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</a></p>
           </section>
         </div>
 
@@ -141,7 +141,7 @@ export default async function Page({ params, searchParams }: {
                             <summary>{t("maQr")}</summary>
                             <span className="invite-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr[i] }} />
                             <p className="muted small invite-link">{linkThamGia(m.code)}</p>
-                            <form action={xoaMaAction}>{an({ id: m.id })}<button type="submit" className="btn btn-secondary btn-small">{t("maXoa")}</button></form>
+                            <form action={xoaMaAction}>{an({ id: m.id })}<button type="submit" className="link-btn">{t("maXoa")}</button></form>
                           </details>
                         </span>
                       </li>

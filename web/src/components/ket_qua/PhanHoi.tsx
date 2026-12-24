@@ -22,7 +22,7 @@ export default async function PhanHoi({ locale, org, termId, traLoi }: { locale:
                 <input type="hidden" name="cau" value={c} />
                 <input type="hidden" name="gia_tri" value={v} />
                 <button type="submit" aria-pressed={traLoi[c] === v}
-                  className={traLoi[c] === v ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"}>
+                  className="btn btn-secondary">
                   {t(`phanHoi.cau.${c}.${v}` as never)}
                 </button>
               </form>

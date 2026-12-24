@@ -183,13 +183,13 @@ export default function DemoClient() {
             <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
               {t("controls.step")}
             </button>
-            <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+            <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
               {t("controls.back")}
             </button>
             <button type="button" className="btn btn-secondary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
               {running ? t("controls.pause") : t("controls.play")}
             </button>
-            <button type="button" className="btn btn-secondary" onClick={restart} disabled={step === 0}>
+            <button type="button" className="link-btn" onClick={restart} disabled={step === 0}>
               {t("controls.reset")}
             </button>
             <label className="demo-speed">
@@ -218,7 +218,7 @@ export default function DemoClient() {
         </div>
         {/* Màn hẹp (UI6): thanh dính đáy giữ "Bước tiếp theo" trong tầm tay khi cuộn qua sân khấu. Màn rộng ẩn. */}
         <div role="group" aria-label={t("controls.dockLabel")} className="demo-dock" data-an={step === 0 || controlsSeen || undefined}>
-          <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+          <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
             {t("controls.back")}
           </button>
           <span className="demo-dock-mid">
@@ -319,7 +319,7 @@ export default function DemoClient() {
             </li>
           ))}
         </ul>
-        <button type="button" className="btn btn-secondary" onClick={() => pick(idx)} disabled={!edited}>
+        <button type="button" className="link-btn" onClick={() => pick(idx)} disabled={!edited}>
           {t("edit.restore")}
         </button>
       </details>

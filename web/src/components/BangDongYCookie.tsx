@@ -104,10 +104,10 @@ export default function BangDongYCookie() {
           <p className="muted small">{t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}</p>
         )}
         <div className="cookie-nut">
-          <button type="button" className="btn btn-line" onClick={() => luu(false)}>
+          <button type="button" className="btn btn-secondary" onClick={() => luu(false)}>
             {t("tuChoi")}
           </button>
-          <button type="button" className="btn btn-line" onClick={() => luu(!gpc)}>
+          <button type="button" className="btn btn-secondary" onClick={() => luu(!gpc)}>
             {t("chapNhan")}
           </button>
           {che === "tomTat" ? (

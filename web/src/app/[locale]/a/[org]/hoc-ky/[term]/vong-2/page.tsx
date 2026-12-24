@@ -106,7 +106,7 @@ export default async function Page({ params, searchParams }: {
               {(trangThai === null || trangThai === "dong") && (
                 <form id="v2-mo" action={moVong2Action}>
                   {hidden}
-                  <button type="submit" className={`btn ${trangThai === "dong" ? "btn-secondary" : "btn-primary"}`}>{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</button>
+                  <button type="submit" className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</button>
                 </form>
               )}
               {trangThai === "mo" && (

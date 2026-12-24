@@ -786,7 +786,7 @@
       "daXoaThongBao": "Đã xoá thông báo.",
       "nghienCuuTieuDe": "Bản xuất cho nghiên cứu",
       "nghienCuuMoTa": "Tệp JSON đã khử định danh: không có tên, mã học sinh, lớp hay nhận xét tự viết. Mỗi học sinh là một mã băm chỉ dùng cho lần tải này. Nhóm dưới 5 người được gộp lại.",
-      "nghienCuuNut": "Tải bản xuất nghiên cứu",
+      "nghienCuuNut": "Tải bản nghiên cứu",
       "daYeuCauXoa": "Đã ghi yêu cầu xoá. Dữ liệu của học sinh đã được ẩn và sẽ bị xoá hẳn sau 30 ngày.",
       "daHuyXoa": "Đã huỷ yêu cầu xoá. Dữ liệu của học sinh đã hiện lại như cũ.",
       "daHuyXoaMaTrung": "Đã huỷ yêu cầu xoá. Mã cũ đã cấp cho học sinh khác, nên hãy đặt mã mới cho học sinh này.",
@@ -1176,7 +1176,7 @@
       "cotTrangThai": "Trạng thái",
       "daChon": "Đã chọn",
       "moiNhat": "Mới nhất",
-      "chonNut": "Chọn lần này để công bố",
+      "chonNut": "Chọn công bố",
       "chonGhiChu": "Chỉ chọn được lần xếp mới nhất. Chọn xong, chuyển học kỳ sang «Đã công bố» để học sinh xem được.",
       "duLieuDoi": "Dữ liệu đăng ký đã thay đổi so với lần trước.",
       "theoClb": "Lần xếp mới nhất, theo câu lạc bộ",
@@ -1400,7 +1400,7 @@
       "khongDoi": "không đổi",
       "tu": "từ",
       "thanh": "thành",
-      "taiCsv": "Tải bảng đề xuất (CSV)",
+      "taiCsv": "Tải CSV",
       "tenTep": "goi-y-chi-tieu",
       "in": "In hoặc lưu PDF",
       "buocTieuDe": "Kết quả sau từng bước thay đổi",
@@ -1864,7 +1864,7 @@
         "xepCongBo": {
           "ten": "Xếp và công bố",
           "moTa": "Xếp thử vài lần, so sánh, chọn một lần rồi công bố cho học sinh.",
-          "nut": "Mở trang xếp câu lạc bộ"
+          "nut": "Xếp câu lạc bộ"
         }
       },
       "lop": {
@@ -2896,7 +2896,7 @@
       "choGiaiThich": "ClubMatch sẽ xác minh trường rồi trả lời trong mục Thông báo.",
       "rut": "Rút đơn",
       "lyDo": "Lý do: {ly_do}",
-      "vaoTruong": "Vào trang quản trị trường"
+      "vaoTruong": "Vào quản trị"
     },
     "form": {
       "tieuDe": "Thông tin trường",
@@ -3495,14 +3495,14 @@
   "maDangNhap": {
     "title": "Mã đăng nhập cá nhân",
     "moTa": "Đăng nhập không cần email. Mã chỉ hiện một lần, trong tệp PDF tải về khi phát; ClubMatch không xem lại được, hãy giữ tệp cẩn thận.",
-    "nutPhat": "Phát mã cho {n} người chưa có (tải PDF)",
+    "nutPhat": "Phát {n} mã (PDF)",
     "daDuHet": "Mọi người trong danh sách đều đã có mã.",
     "capLaiTitle": "Cấp lại",
     "capLaiMoTa": "Dùng khi học sinh mất phiếu hoặc mã bị lộ. Cấp mã mới thì mã cũ hết hiệu lực ngay.",
     "chonLop": "Lớp",
-    "nutCapLaiLop": "Cấp lại cả lớp (tải PDF)",
+    "nutCapLaiLop": "Cấp lại cả lớp (PDF)",
     "maHs": "Mã học sinh hoặc mã giáo viên",
-    "nutCapLaiNguoi": "Cấp lại một người (tải PDF)",
+    "nutCapLaiNguoi": "Cấp lại mã (PDF)",
     "chuaCauHinh": "Chưa phát mã được vì máy chủ thiếu khoá bí mật MA_DANG_NHAP_PEPPER.",
     "pdf": {
       "tieuDe": "Mã đăng nhập ClubMatch",

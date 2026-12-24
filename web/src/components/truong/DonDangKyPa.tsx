@@ -32,14 +32,14 @@ export default async function DonDangKyPa({ locale, don }: { locale: string; don
                 <label className="visually-hidden" htmlFor={`slug-${d.id}`}>{t("pa.slug")}</label>
                 <input id={`slug-${d.id}`} name="slug" type="text" defaultValue={d.slug} maxLength={63} pattern="[a-z0-9][a-z0-9\-]{1,62}"
                   autoCapitalize="none" spellCheck={false} />
-                <button type="submit" className="btn btn-primary btn-small">{t("pa.duyet")}</button>
+                <button type="submit" className="btn btn-primary">{t("pa.duyet")}</button>
               </form>
               <form action={tuChoiDonAction} className="row-actions">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="id" value={d.id} />
                 <label className="visually-hidden" htmlFor={`ly-do-${d.id}`}>{t("pa.lyDo")}</label>
                 <input id={`ly-do-${d.id}`} name="ly_do" type="text" required maxLength={500} placeholder={t("pa.lyDo")} />
-                <button type="submit" className="btn btn-secondary btn-small">{t("pa.tuChoi")}</button>
+                <button type="submit" className="btn btn-secondary">{t("pa.tuChoi")}</button>
               </form>
               </details>
             </li>

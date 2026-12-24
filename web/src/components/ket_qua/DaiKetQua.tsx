@@ -22,7 +22,7 @@ export default async function DaiKetQua({ locale, org }: { locale: string; org: 
         <div className="notice notice-info" role="status">
           <p>
             {t("dai.coKetQua")}{" "}
-            <a className="btn btn-primary btn-small" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("dai.xem")}</a>
+            <a className="btn btn-primary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("dai.xem")}</a>
           </p>
         </div>
       </div>

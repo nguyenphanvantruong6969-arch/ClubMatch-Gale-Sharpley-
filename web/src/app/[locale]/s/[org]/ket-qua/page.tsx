@@ -120,13 +120,13 @@ export default async function Page({ params, searchParams }: {
               {coVong2 && (
                 <li className="list-row">
                   <span>{b2("tieuDe")}</span>
-                  <a className={coLoiMoi ? "btn btn-secondary btn-small" : "btn btn-primary btn-small"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</a>
+                  <a className={coLoiMoi ? "btn btn-secondary" : "btn btn-primary"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</a>
                 </li>
               )}
               {coDoiClb && (
                 <li className="list-row">
                   <span>{b2("doiClb.dangMo")}</span>
-                  <a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a>
+                  <a className="link-btn" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a>
                 </li>
               )}
             </ul>
@@ -229,7 +229,7 @@ export default async function Page({ params, searchParams }: {
             {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
             <HangGap nhom="kq" ten={t("lich.tieuDe")}>
               <p className="muted">{t("lich.moTa")}</p>
-              <p><a className="btn btn-secondary" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
+              <p><a className="link-btn" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
             </HangGap>
           </div>
           <div className="hang-gap-ds no-print">

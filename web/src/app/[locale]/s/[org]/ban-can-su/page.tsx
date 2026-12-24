@@ -73,7 +73,7 @@ export default async function Page({ params, searchParams }: {
                   <input type="hidden" name="clb" value={x.clb.id} />
                   <label htmlFor="ban-ngay">{d("ngay")}</label>
                   <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
-                  <button className="btn btn-secondary btn-small" type="submit">{d("chonNgay")}</button>
+                  <button className="link-btn" type="submit">{d("chonNgay")}</button>
                 </form>
               </details>
             </div>
@@ -136,7 +136,7 @@ export default async function Page({ params, searchParams }: {
                     <p className="muted">{t("choDuyet")}</p>
                     <form action={duyetNhapAction} className="notice-actions">
                       {chung}{an("nhap", n.id)}{an("gui", "0")}
-                      <button className="btn btn-secondary btn-small" type="submit">{t("rut")}</button>
+                      <button className="link-btn" type="submit">{t("rut")}</button>
                     </form>
                   </li>
                 ))}

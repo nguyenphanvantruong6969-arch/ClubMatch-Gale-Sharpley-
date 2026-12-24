@@ -160,7 +160,7 @@ export default async function Page({ params, searchParams }: {
                             {anChung}
                             <input type="hidden" name="challengeId" value={thuThach.id} />
                             <input type="hidden" name="id" value={x.id} />
-                            <button className="btn btn-line btn-sm" type="submit">{t("soan.xoaCau")}</button>
+                            <button className="link-btn" type="submit">{t("soan.xoaCau")}</button>
                           </form>
                         )}
                       </div>
@@ -204,7 +204,7 @@ export default async function Page({ params, searchParams }: {
                 <HangGap nhom="cai-dat" ten={t("soan.xoaThuThach")}>
                   <form action={xoaThuThachAction}>
                     {anChung}
-                    <button className="btn btn-line btn-sm" type="submit">{t("soan.xoaThuThach")}</button>
+                    <button className="btn btn-secondary" type="submit">{t("soan.xoaThuThach")}</button>
                   </form>
                 </HangGap>
               )}

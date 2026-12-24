@@ -143,7 +143,7 @@ export default async function Page({ params, searchParams }: {
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <button className="btn btn-secondary" type="submit">{t("chiTiet.quayVe", { giaiDoan: gd(lui) })}</button>
+                  <button className="link-btn" type="submit">{t("chiTiet.quayVe", { giaiDoan: gd(lui) })}</button>
                 </form>
               )}
             </div>
@@ -162,7 +162,7 @@ export default async function Page({ params, searchParams }: {
               {tu("ALLOCATED") && (
                 <HangGap nhom="hk" ten={t("chiTiet.nghienCuuTieuDe")} tinhTrang={t("chiTiet.nghienCuuTt")}>
                   <p className="muted">{t("chiTiet.nghienCuuMoTa")}</p>
-                  <div className="row-actions"><a className="btn btn-secondary" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t("chiTiet.nghienCuuNut")}</a></div>
+                  <div className="row-actions"><a className="link-btn" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t("chiTiet.nghienCuuNut")}</a></div>
                 </HangGap>
               )}
               {coXemTruoc && (
@@ -171,7 +171,7 @@ export default async function Page({ params, searchParams }: {
                   <p className="muted">{t("chiTiet.xtMoTa")}</p>
                   <form action={datXemTruocAction} className="row-actions">
                     {hidden({ bat: dangBat ? "khong" : "co" })}
-                    <button className="btn btn-secondary" type="submit">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</button>
+                    <button className="link-btn" type="submit">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</button>
                   </form>
                 </HangGap>
               )}
@@ -288,7 +288,7 @@ export default async function Page({ params, searchParams }: {
                     {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet")}</span>}
                     {canDuyet && sanSangSoanBuoi && (
                       <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
-                        <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></button></form>
+                        <button className="link-btn" type="submit">{t("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></button></form>
                     )}
                   </div>
                   {(gan.length > 0 || chuaGan.length > 0) && (
@@ -296,13 +296,13 @@ export default async function Page({ params, searchParams }: {
                       <summary>{t("chiTiet.suaGv")}<span className="visually-hidden"> {c.name}</span></summary>
                       {gan.map((s) => (
                         <form key={s.user_id} action={goGiaoVien} className="form-row">{hidden({ clb: c.id, gv: s.user_id })}
-                          <span>{tenGv(s.user_id)}</span><button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.goNut")}</button></form>
+                          <span>{tenGv(s.user_id)}</span><button className="link-btn" type="submit">{t("chiTiet.goNut")}</button></form>
                       ))}
                       {chuaGan.length > 0 && (
                         <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
                           <select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
                             {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select>
-                          <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.ganNut")}</button></form>
+                          <button className="btn btn-secondary" type="submit">{t("chiTiet.ganNut")}</button></form>
                       )}
                     </details>
                   )}

@@ -84,7 +84,7 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
       </MoKhiSai>
       {!khoa && (
         <div className="row-actions">
-          <button className="btn btn-primary" type="submit">{cau?.id ? t("cau.luu") : t("cau.them")}</button>
+          <button className={cau?.id ? "btn btn-secondary" : "btn btn-primary"} type="submit">{cau?.id ? t("cau.luu") : t("cau.them")}</button>
         </div>
       )}
     </form>

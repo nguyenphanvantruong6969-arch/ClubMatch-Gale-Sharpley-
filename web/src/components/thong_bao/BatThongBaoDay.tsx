@@ -84,8 +84,8 @@ export default function BatThongBaoDay() {
     <div className="hang-gap-ds">
       <HangGap nhom="tb" ten={t("tieuDe")} tinhTrang={tt === "da_bat" ? t("dangBat") : tt === "chua_bat" ? t("chuaBat") : undefined}>
         <p className="muted" aria-live="polite">{t(`trangThai.${tt}`)}</p>
-        {tt === "chua_bat" && <button type="button" className="btn btn-secondary btn-small d-gon" onClick={bat} disabled={ban}>{t("bat")}</button>}
-        {tt === "da_bat" && <button type="button" className="btn btn-secondary btn-small d-gon" onClick={tat} disabled={ban}>{t("tat")}</button>}
+        {tt === "chua_bat" && <button type="button" className="btn btn-secondary d-gon" onClick={bat} disabled={ban}>{t("bat")}</button>}
+        {tt === "da_bat" && <button type="button" className="link-btn d-gon" onClick={tat} disabled={ban}>{t("tat")}</button>}
         {loi && <p role="alert">{t("loi")}</p>}
       </HangGap>
     </div>

@@ -49,6 +49,7 @@
   --action:           var(--c-clay-deep);
   --action-hover:     var(--c-clay-deeper);
   --on-action:        var(--c-lowest);
+  --action-edge:      var(--c-clay-deeper);   /* viền nút đầy: đậm hơn nền nút */
   --selected:         var(--c-tonal);
   --ok:               var(--c-moss);
   --ok-wash:          var(--c-moss-wash);
@@ -132,6 +133,7 @@
   --c-rust-wash:    oklch(0.300 0.050 28);
   --c-indigo:       oklch(0.790 0.115 262);
   --on-action:      var(--c-surface);
+  --action-edge:    oklch(0.600 0.110 42);
   --scrim:          oklch(0 0 0 / 0.6);
   --ink-tint:       oklch(0.9152 0.0097 41.9 / 0.10);
   --sheen:          oklch(0.9152 0.0097 41.9 / 0.10);

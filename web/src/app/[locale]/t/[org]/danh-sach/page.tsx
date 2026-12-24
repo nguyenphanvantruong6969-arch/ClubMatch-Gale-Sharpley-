@@ -48,7 +48,7 @@ export default async function Page({ params, searchParams }: {
             <select id="hk" name="hk" defaultValue={hk?.id}>{congBo.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
           </div>
           <input type="hidden" name="kieu" value={kieu} />
-          <button className="btn btn-secondary" type="submit">{t("xem")}</button>
+          <button className="link-btn" type="submit">{t("xem")}</button>
         </form>
       )}
     </>
