@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -104,7 +105,7 @@ export default async function Page({ params, searchParams }: {
                     <form action={daDocAction}>
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={m.id} />
-                      <button type="submit" className="link-btn">{t("danhDau")}</button>
+                      <NutGui className="link-btn">{t("danhDau")}</NutGui>
                     </form>
                   )}
                 </div>

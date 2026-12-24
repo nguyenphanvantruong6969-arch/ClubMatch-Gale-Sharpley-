@@ -1,5 +1,6 @@
 "use client";
 
+import NutGui from "@/components/ui/NutGui";
 import { useState } from "react";
 
 type Props = {
@@ -25,9 +26,9 @@ export default function XoaCoXacNhan({ action, an, nhan }: Props) {
       ))}
       <p className="confirm-inline-q">{nhan.cauHoi}</p>
       <div className="row">
-        <button type="submit" className="btn btn-primary btn-hang" autoFocus>
+        <NutGui className="btn btn-primary btn-hang" autoFocus>
           {nhan.xacNhan}
-        </button>
+        </NutGui>
         <button type="button" className="link-btn" onClick={() => setMo(false)}>
           {nhan.huy}
         </button>

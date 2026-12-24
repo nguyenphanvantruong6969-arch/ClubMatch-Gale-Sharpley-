@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { baoNghiAction, doiPhongAction, moLaiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
@@ -27,7 +28,7 @@ export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDa
         <form action={doiPhongAction} className="form-grid">
           {an}
           <XemTruocTin {...chung} loai="phong" o={{ id: "bn-phong", name: "phong", nhan: t("phong"), toiDa: BUOI_MAX.diaDiem, batBuoc: true, dangGhi: phong }} />
-          <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("nutPhong")}</button></div>
+          <div className="row-actions"><NutGui className="btn btn-secondary">{t("nutPhong")}</NutGui></div>
         </form>
       </HangGap>
       {!daDiemDanh && (
@@ -35,7 +36,7 @@ export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDa
           <form action={baoNghiAction} className="form-grid">
             {an}
             <XemTruocTin {...chung} loai="nghi" o={{ id: "bn-ly-do", name: "ly_do", nhan: t("lyDo"), goiY: t("lyDoGoiY"), toiDa: LY_DO_MAX }} />
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("nutNghi")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t("nutNghi")}</NutGui></div>
           </form>
         </HangGap>
       )}
@@ -55,7 +56,7 @@ export async function BuoiDaNghi({ locale, nghi, clb, soNhan, homNay, an }: { lo
         {an}
         {toi ? <XemTruocTin mau={await mauTin()} loai="mo" clb={clb} ngay={nghi.ngay} nhanXem={t("xemTruoc", { n: soNhan })} />
           : <p className="muted">{t("quaRoi")}</p>}
-        <div className="row-actions"><button className="link-btn" type="submit">{t("nutMo")}</button></div>
+        <div className="row-actions"><NutGui className="link-btn">{t("nutMo")}</NutGui></div>
       </form>
     </>
   );

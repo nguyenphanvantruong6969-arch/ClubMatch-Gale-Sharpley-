@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -76,10 +77,10 @@ export default async function Page({ params, searchParams }: {
               <span className="hint">{t("khieuNai.traLoiGoiY")}</span>
             </div>
             <div className="row-actions">
-              <button className="btn btn-primary" type="submit" name="trang_thai" value="chap_nhan">{t("khieuNai.nut.chap_nhan")}</button>
-              <button className="btn btn-secondary" type="submit" name="trang_thai" value="tu_choi">{t("khieuNai.nut.tu_choi")}</button>
+              <NutGui className="btn btn-primary" name="trang_thai" value="chap_nhan">{t("khieuNai.nut.chap_nhan")}</NutGui>
+              <NutGui className="btn btn-secondary" name="trang_thai" value="tu_choi">{t("khieuNai.nut.tu_choi")}</NutGui>
               {d.trang_thai === "cho" && (
-                <button className="link-btn" type="submit" name="trang_thai" value="dang_xem" formNoValidate>{t("khieuNai.nut.dang_xem")}</button>
+                <NutGui className="link-btn" name="trang_thai" value="dang_xem" formNoValidate>{t("khieuNai.nut.dang_xem")}</NutGui>
               )}
             </div>
           </form>

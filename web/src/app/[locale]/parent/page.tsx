@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -102,7 +103,7 @@ export default async function Page({ params, searchParams }: {
           )}
           <form action={boLienKetAction} className="row-actions">
             {an("locale", locale)}{an("hoc_sinh", c.student_user_id)}
-            <button type="submit" className="link-btn">{t("thoiTheoDoi")}</button>
+            <NutGui className="link-btn">{t("thoiTheoDoi")}</NutGui>
           </form>
         </section>
       ))}
@@ -126,7 +127,7 @@ export default async function Page({ params, searchParams }: {
             </label>
             <span className="hint">{t("nhap.dongYChiTiet")} {nhap("banner")}</span>
           </div>
-          <button type="submit" className="btn btn-primary">{t("nhap.nut")}</button>
+          <NutGui className="btn btn-primary">{t("nhap.nut")}</NutGui>
         </form>
         </div>
       </details>
@@ -146,13 +147,13 @@ export default async function Page({ params, searchParams }: {
                 {c.yeu_cau ? (
                   <form action={huyXoaConAction} className="row-actions">
                     {an("locale", locale)}{an("id", c.yeu_cau.id)}
-                    <button type="submit" className="link-btn">{tx("huy")}</button>
+                    <NutGui className="link-btn">{tx("huy")}</NutGui>
                   </form>
                 ) : (
                   <form action={xoaConAction} className="row-actions">
                     {an("locale", locale)}{an("membership", c.membership_id)}
                     <label><input type="checkbox" name="hieu" value="1" required /> {tx("phHieu")}</label>
-                    <button type="submit" className="btn btn-secondary">{tx("phGui")}</button>
+                    <NutGui className="btn btn-secondary">{tx("phGui")}</NutGui>
                   </form>
                 )}
               </li>

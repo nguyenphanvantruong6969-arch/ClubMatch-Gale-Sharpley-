@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { dangKySuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
@@ -61,7 +62,7 @@ export default async function Page({ params, searchParams }: {
                 {het ? <p className="muted">{t("hetCho")}</p> : (
                   <form action={dangKySuKienAction} className="notice-actions">
                     {an("locale", locale)}{an("org", org)}{an("trang", "suKienHs")}{an("id", s.id)}{an("dang_ky", s.da_dang_ky ? "0" : "1")}
-                    <button className="link-btn" type="submit">{s.da_dang_ky ? t("huyDangKy") : t("dangKy")}</button>
+                    <NutGui className="link-btn">{s.da_dang_ky ? t("huyDangKy") : t("dangKy")}</NutGui>
                   </form>
                 )}
               </li>

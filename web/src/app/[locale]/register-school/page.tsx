@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -62,7 +63,7 @@ export default async function Page({ params, searchParams }: {
                     <form action={rutDonAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={d.id} />
-                      <button type="submit" className="link-btn">{t("don.rut")}</button>
+                      <NutGui className="link-btn">{t("don.rut")}</NutGui>
                     </form>
                   </>
                 )}
@@ -108,7 +109,7 @@ export default async function Page({ params, searchParams }: {
               <textarea id="ghi_chu" name="ghi_chu" maxLength={1000} rows={3} />
               <span className="hint">{t("form.ghiChuHint")}</span>
             </div>
-            <button type="submit" className="btn btn-primary">{t("form.nut")}</button>
+            <NutGui className="btn btn-primary">{t("form.nut")}</NutGui>
           </form>
         </section>
       )}

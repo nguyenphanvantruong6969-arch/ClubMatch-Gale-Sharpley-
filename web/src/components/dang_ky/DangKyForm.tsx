@@ -40,6 +40,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const [loiNop, setLoiNop] = useState<Loi[]>([]);
   const [nhac, setNhac] = useState("");
   const [dangNop, setDangNop] = useState(false);
+  const [vuaNop, setVuaNop] = useState(false);
   const [daSua, setDaSua] = useState(false);
 
   // MD4: phễu "vào bằng mã -> mở phiếu -> nộp phiếu" (không thuộc tính nào).
@@ -55,6 +56,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   const capNhat = (idNgay: string, f: (x: TrangThaiNgay) => TrangThaiNgay) => {
     setDaSua(true);
+    setVuaNop(false);
+    setLoiNop([]);
     setPhieu((p) => ({ ...p, [idNgay]: f(p[idNgay]) }));
   };
 
@@ -110,9 +113,10 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     setLoiNop(loi);
     if (loi.length) return;
     setDangNop(true);
+    setVuaNop(false);
     const kq = await luuDangKy(termId, thanhPayload(phieu, ngay), true);
     setDangNop(false);
-    if (kq.ok) { setTrangThai("submitted"); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
+    if (kq.ok) { setTrangThai("submitted"); setVuaNop(true); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
     else setLoiNop(kq.errors);
   };
 
@@ -216,16 +220,16 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
             </div>
           ))}
           </div>
-          {loiNop.length > 0 && (
-            <div className="notice notice-err" role="alert">
-              {loiNop.map((l, i) => <p key={i}>{moTaLoi(l)}</p>)}
-            </div>
-          )}
           {trangThai === "submitted" && <p className="muted">{t("xem.suaSauNop")}</p>}
         </section>
       )}
 
       <div className="action-bar">
+        {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
+        <div className="bar-bao">
+          <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {t("daNop")}</p>}</div>
+          <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
+        </div>
         <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
         {sau ? (
           <Button onClick={() => setBuoc(sau)}>{t("tiep")}</Button>

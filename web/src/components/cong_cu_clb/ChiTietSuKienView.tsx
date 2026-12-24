@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { duyetSuKienAction, huySuKienAction, tongKetSuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -29,7 +30,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
         <label htmlFor="tong_ket">{t("tongKetNhan")}</label>
         <textarea id="tong_ket" name="tong_ket" rows={4} maxLength={SU_KIEN_MAX.tongKet} defaultValue={s.tong_ket} />
       </div>
-      <div className="row-actions"><button className="btn btn-primary" type="submit">{t("luuTongKet")}</button></div>
+      <div className="row-actions"><NutGui className="btn btn-primary">{t("luuTongKet")}</NutGui></div>
     </form>
   );
   const dsDangKy = (
@@ -56,7 +57,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
           {/* Hai form riêng: bấm Enter trong ô lý do chỉ gửi được «từ chối», không bao giờ duyệt. */}
           <form action={duyetSuKienAction} className="row-actions">
             {chung}<input type="hidden" name="dong_y" value="1" />
-            <button className="btn btn-primary" type="submit">{t("duyet")}</button>
+            <NutGui className="btn btn-primary">{t("duyet")}</NutGui>
           </form>
           <div className="hang-gap-ds">
             <HangGap nhom="duyet" ten={t("tuChoi")}>
@@ -66,7 +67,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
                   <label htmlFor="lydo">{t("lyDoTuChoi")}</label>
                   <input id="lydo" name="ly_do" type="text" required maxLength={SU_KIEN_MAX.lyDo} />
                 </div>
-                <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("tuChoi")}</button></div>
+                <div className="row-actions"><NutGui className="btn btn-secondary">{t("tuChoi")}</NutGui></div>
               </form>
             </HangGap>
           </div>
@@ -107,7 +108,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
               <input id="ly-huy" name="ly_do" type="text" required maxLength={SU_KIEN_MAX.lyDo} />
               <span className="hint">{t("huyGoiY")}</span>
             </div>
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("huyNut")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t("huyNut")}</NutGui></div>
           </form>
         </details>
       )}

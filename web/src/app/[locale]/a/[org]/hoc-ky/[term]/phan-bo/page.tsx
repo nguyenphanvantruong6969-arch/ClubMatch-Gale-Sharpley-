@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { Fragment } from "react";
 import { phanTramChu, tiLe } from "@/lib/phan_bo/cong_bang";
@@ -126,7 +127,7 @@ export default async function Page({ params, searchParams }: {
           {xepDuoc && (
             <form action={xepThuAction} className="row-actions">
               {hidden}
-              <button type="submit" className="btn btn-primary">{t("phanBo.xepNut")}</button>
+              <NutGui className="btn btn-primary">{t("phanBo.xepNut")}</NutGui>
               <span className="muted">{t("phanBo.xepGhiChu")}</span>
             </form>
           )}
@@ -167,7 +168,7 @@ export default async function Page({ params, searchParams }: {
                               <form action={chonLanXepAction} className="row-actions">
                                 {hidden}
                                 <input type="hidden" name="run" value={r.id} />
-                                <button type="submit" className="btn btn-secondary">{t("phanBo.chonNut")}</button>
+                                <NutGui className="btn btn-secondary">{t("phanBo.chonNut")}</NutGui>
                               </form>
                             )}
                           </td>

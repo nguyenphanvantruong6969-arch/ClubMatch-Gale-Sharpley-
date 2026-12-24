@@ -178,7 +178,6 @@
   }
   .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
   .link-btn:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
-  .link-btn:disabled, .link-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; text-decoration: none; }
   .site-footer .link-btn { color: inherit; font-weight: 400; text-decoration: underline; }
   /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
   .cookie-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); max-block-size: 85vh; overflow-y: auto; padding-block: var(--s-md); }
@@ -471,7 +470,6 @@
   .demo-score input { width: 6rem; }
   .demo-score input::placeholder { color: var(--text-2); opacity: 1; font-size: var(--fs-label); }
   .icon-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-md); color: var(--text); cursor: pointer; }
-  .icon-btn:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
   /* ---------- Research ---------- */
   .placeholder-box { padding: var(--s-md); border: 1px dashed var(--text-3); border-radius: var(--r-md); color: var(--text-2); background: var(--surface-2); }
@@ -705,6 +703,12 @@
   .reg-review h3 { font-size: var(--fs-title); font-weight: 600; }
   .review-list li { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
   .action-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; display: flex; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter)); background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); }
+  .action-bar { flex-wrap: wrap; }
+  .bar-bao { flex: 1 0 100%; }
+  .bar-bao:not(:has(p)) { margin-block-end: calc(-1 * var(--s-sm)); }
+  .bar-bao p { max-width: none; font-weight: 600; }
+  .bar-bao .is-ok { color: var(--ok); }
+  .bar-bao .is-loi { color: var(--danger); }
   .action-bar .btn { flex: 1 1 0; min-width: 0; max-width: 20rem; padding-inline: var(--s-xs); }
   .figure-line { font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
   .table-wrap { overflow-x: auto; }

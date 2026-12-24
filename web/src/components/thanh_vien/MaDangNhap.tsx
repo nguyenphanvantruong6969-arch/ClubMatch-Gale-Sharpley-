@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import type { TinhTrangMa } from "@/lib/ma_ca_nhan/du_lieu";
 
 /** MD3: phát mã đăng nhập cá nhân và cấp lại (nội dung của một hàng gấp ở trang Thành viên; cảnh báo thiếu khoá nằm ngoài hàng). Mỗi nút gửi form tới route PDF; phiếu tải về ngay, trang giữ nguyên. */
@@ -15,7 +16,7 @@ export default function MaDangNhap({ t, an, tinhTrang, daCauHinh }: {
       {chua > 0 ? (
         <form method="post" action={URL_PHAT}>
           {an({ che_do: "moi" })}
-          <button type="submit" className="btn btn-secondary" disabled={!daCauHinh}>{t("nutPhat", { n: chua })}</button>
+          <NutGui className="btn btn-secondary" disabled={!daCauHinh}>{t("nutPhat", { n: chua })}</NutGui>
         </form>
       ) : (
         tinhTrang.tong > 0 && <p className="muted">{t("daDuHet")}</p>
@@ -34,7 +35,7 @@ export default function MaDangNhap({ t, an, tinhTrang, daCauHinh }: {
                   {tinhTrang.lop.map((l) => (<option key={l} value={l}>{l}</option>))}
                 </select>
               </div>
-              <button type="submit" className="btn btn-secondary" disabled={!daCauHinh}>{t("nutCapLaiLop")}</button>
+              <NutGui className="btn btn-secondary" disabled={!daCauHinh}>{t("nutCapLaiLop")}</NutGui>
             </form>
           )}
           <form method="post" action={URL_PHAT} className="form-row">
@@ -43,7 +44,7 @@ export default function MaDangNhap({ t, an, tinhTrang, daCauHinh }: {
               <label htmlFor="md-ma-hs">{t("maHs")}</label>
               <input id="md-ma-hs" name="ma_hs" type="text" required maxLength={64} pattern="[A-Za-z0-9._\-]{1,64}" autoComplete="off" />
             </div>
-            <button type="submit" className="btn btn-secondary" disabled={!daCauHinh}>{t("nutCapLaiNguoi")}</button>
+            <NutGui className="btn btn-secondary" disabled={!daCauHinh}>{t("nutCapLaiNguoi")}</NutGui>
           </form>
         </>
       )}

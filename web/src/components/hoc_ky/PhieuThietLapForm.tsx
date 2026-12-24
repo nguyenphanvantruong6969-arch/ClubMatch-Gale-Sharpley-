@@ -1,4 +1,5 @@
 "use client";
+import NutGui from "@/components/ui/NutGui";
 import { useState } from "react";
 import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
 
@@ -96,7 +97,7 @@ export default function PhieuThietLapForm({ action, clubId, locale, org, khoi, n
         {kq.canDuyet && <span>{nhan.canDuyet}</span>}
         {daSua && kq.loi.length > 0 && <ul>{kq.loi.map((l) => (<li key={l.code}>{nhan.loi[l.code] ?? nhan.loi.loi_chung}</li>))}</ul>}
       </div>
-      {!dis && <div className="row-actions"><button className="btn btn-primary" type="submit">{nhan.luu}</button></div>}
+      {!dis && <div className="row-actions"><NutGui className="btn btn-primary">{nhan.luu}</NutGui></div>}
     </form>
   );
 }

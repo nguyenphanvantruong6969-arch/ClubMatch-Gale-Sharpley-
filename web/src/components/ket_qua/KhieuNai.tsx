@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { guiKhieuNaiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
@@ -54,7 +55,7 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
               <textarea id="kn-nd" name="noi_dung" required minLength={ND_MIN} maxLength={ND_MAX} />
               <span className="hint">{t("khieuNai.noiDungGoiY")}</span>
             </div>
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("khieuNai.gui")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t("khieuNai.gui")}</NutGui></div>
           </form>
         ) : <p>{t("khieuNai.hetLuot", { toi_da: TOI_DA })}</p>
       ) : (

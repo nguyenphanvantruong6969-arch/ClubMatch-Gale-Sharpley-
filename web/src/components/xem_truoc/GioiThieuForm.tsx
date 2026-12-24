@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { DAI_TOI_DA, O_GIOI_THIEU, type GioiThieu } from "@/lib/xem_truoc/du_lieu";
 
 export type NhanGioiThieu = Record<"tieuDe" | "luuY" | "moTa" | "buoi_thuong_lam" | "can_chuan_bi" | "nguoi_phu_trach" | "luu", string>;
@@ -27,7 +28,7 @@ export default function GioiThieuForm({ action, clubId, locale, org, moTa, gt, n
         <p className="muted">{nhan.luuY}</p>
         {o("mo_ta", nhan.moTa, moTa)}
         {O_GIOI_THIEU.map((k) => <div key={k}>{o(k, nhan[k], gt?.[k] ?? "")}</div>)}
-        <div className="row-actions"><button className="btn btn-secondary" type="submit">{nhan.luu}</button></div>
+        <div className="row-actions"><NutGui className="btn btn-secondary">{nhan.luu}</NutGui></div>
       </form>
     </details>
   );

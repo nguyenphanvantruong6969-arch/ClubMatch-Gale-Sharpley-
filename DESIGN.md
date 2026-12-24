@@ -561,16 +561,17 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 | Law | Today | To meet the law |
 |---|---|---|
-| L2 | About 112 submit buttons in the portals have no working state (120 of 127, less 8 search forms). | One shared submit button built on `components/ui/Button.tsx`. |
-| L2, L10 | «Đã nộp phiếu» appears at the top of the form while the submit button is fixed at the bottom of the screen. | Confirm at the button. |
 | L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
-| L13 | Buttons that are off fade with `opacity` (0.45 and 0.55 in different files). | One grey pair for the off state. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
 | L20 | Some confirmations are bare («Đã lưu.»), and one message still says «không hợp lệ». | Name what was saved; reword the message. |
 | Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
-**Open:** the waiting marker on a button is a spinner beside the label (chosen for Truong on 2026-12-24 after «you decide everything»). New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
+**Open:** new dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
+
+**Submit buttons** use `components/ui/NutGui.tsx` in every form that calls the server: a spinner beside the label from 200 ms, the same label and size, no second send, and only the pressed
+button spins. The look lives in one place, `.nut-cho` in `ui.css`. Search and filter forms (GET) keep a plain button; `DangMo` marks it until the page changes. A button that is off uses one
+grey pair (`--surface-3`, `--text-2`), never opacity.
 
 **Links in the app** use `components/LienKet.tsx`, which keeps the page frame and shows the next skeleton at once. Plain `<a>` is for files, `/api` and anchors. A link that only changes
 the query of the same page still reloads it, so that no input from the old day or filter stays behind.

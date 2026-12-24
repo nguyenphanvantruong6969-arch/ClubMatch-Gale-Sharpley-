@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -47,7 +48,7 @@ export default async function Page({ params, searchParams }: {
               <input id="ten" name="ten" type="text" required maxLength={200} />
               <span className="hint">{t("admin.tenHint")}</span>
             </div>
-            <div className="row-actions"><button className="btn btn-primary" type="submit">{t("admin.taoNut")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-primary">{t("admin.taoNut")}</NutGui></div>
           </form>
         </section>
       ) : (
@@ -74,7 +75,7 @@ export default async function Page({ params, searchParams }: {
                     <input id="ten" name="ten" type="text" required maxLength={200} />
                     <span className="hint">{t("admin.tenHint")}</span>
                   </div>
-                  <div className="row-actions"><button className="btn btn-primary" type="submit">{t("admin.taoNut")}</button></div>
+                  <div className="row-actions"><NutGui className="btn btn-primary">{t("admin.taoNut")}</NutGui></div>
                 </form>
               </HangGap>
               <HangGap nhom="hk" ten={t("admin.saoChepTieuDe")}>
@@ -92,7 +93,7 @@ export default async function Page({ params, searchParams }: {
                     <label htmlFor="ten2">{t("admin.tenLabel")}</label>
                     <input id="ten2" name="ten" type="text" required maxLength={200} />
                   </div>
-                  <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("admin.saoChepNut")}</button></div>
+                  <div className="row-actions"><NutGui className="btn btn-secondary">{t("admin.saoChepNut")}</NutGui></div>
                 </form>
               </HangGap>
             </div>

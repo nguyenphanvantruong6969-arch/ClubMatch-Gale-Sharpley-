@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { guiVong2Action } from "@/app/[locale]/s/[org]/vong-2/actions";
 import type { NgayVong2, PhamViVong2 } from "@/lib/phan_bo/vong2";
@@ -35,7 +36,7 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
               </select>
             </p>
           ))}
-          {dangMo && <button type="submit" className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{doi ? t("doiClb.nop") : t("nop")}</button>}
+          {dangMo && <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{doi ? t("doiClb.nop") : t("nop")}</NutGui>}
           {dangMo && doi && <p className="muted">{t("doiClb.rangBuoc")}</p>}
         </form>
       )}

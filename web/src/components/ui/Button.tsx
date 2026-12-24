@@ -10,7 +10,7 @@ export function lopNut(kieu: NutKieu = "primary", { block = false }: { block?: b
 type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> & {
   kieu?: NutKieu;
   block?: boolean;
-  /** Đang xử lý: nút bị khoá, giữ nguyên chiều rộng, trình đọc màn hình nghe `nhanDangXuLy`. */
+  /** Đang xử lý: nút bị khoá, vòng quay cạnh chữ (`.nut-cho`, chung với NutGui), giữ nguyên chiều rộng, trình đọc màn hình nghe `nhanDangXuLy`. */
   pending?: boolean;
   nhanDangXuLy?: string;
   children: ReactNode;
@@ -28,7 +28,7 @@ export default function Button({ kieu = "primary", block, pending = false, nhanD
       aria-busy={pending || undefined}
       onClick={(e) => { if (pending) e.preventDefault(); else onClick?.(e); }}
     >
-      {children}
+      {pending ? <span className="nut-chu"><span className="nut-cho" aria-hidden="true" />{children}</span> : children}
       <span className="visually-hidden" aria-live="polite">{pending ? nhanDangXuLy : ""}</span>
     </button>
   );

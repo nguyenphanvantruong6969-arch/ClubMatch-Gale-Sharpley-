@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -81,7 +82,7 @@ export default async function Page({ params, searchParams }: {
                           <input type="hidden" name="org" value={org} />
                           <input type="hidden" name="term" value={term} />
                           <input type="hidden" name="club" value={c.club_id} />
-                          <button className="link-btn" type="submit">{t("cho.moiTiep", { n: trong })}</button>
+                          <NutGui className="link-btn">{t("cho.moiTiep", { n: trong })}</NutGui>
                         </form>
                       ) : <span className="muted">{trong > 0 ? t("cho.hetNguoiCho") : t("cho.du")}</span>}
                     </td>

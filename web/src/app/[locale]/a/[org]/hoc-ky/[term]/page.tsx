@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -118,7 +119,7 @@ export default async function Page({ params, searchParams }: {
             <div className="field"><label htmlFor="bt">{t("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} /></div>
             <div className="field"><label htmlFor="bw">{t("chiTiet.buoiThu")}</label>
               <select id="bw" name="thu"><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</select></div>
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chung.them")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t("chung.them")}</NutGui></div>
           </form>
   );
   return (
@@ -147,13 +148,13 @@ export default async function Page({ params, searchParams }: {
               {tien && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: tien })}
-                  <button className="btn btn-primary" type="submit" disabled={loiThu.length > 0}>{t("chiTiet.chuyenNut", { giaiDoan: gdCau(tien) })}</button>
+                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t("chiTiet.chuyenNut", { giaiDoan: gdCau(tien) })}</NutGui>
                 </form>
               )}
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <button className="link-btn" type="submit">{t("chiTiet.quayVe", { giaiDoan: gdCau(lui) })}</button>
+                  <NutGui className="link-btn">{t("chiTiet.quayVe", { giaiDoan: gdCau(lui) })}</NutGui>
                 </form>
               )}
             </div>
@@ -181,7 +182,7 @@ export default async function Page({ params, searchParams }: {
                   <p className="muted">{t("chiTiet.xtMoTa")}</p>
                   <form action={datXemTruocAction} className="row-actions">
                     {hidden({ bat: dangBat ? "khong" : "co" })}
-                    <button className="link-btn" type="submit">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</button>
+                    <NutGui className="link-btn">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</NutGui>
                   </form>
                 </HangGap>
               )}
@@ -260,7 +261,7 @@ export default async function Page({ params, searchParams }: {
                             <form action={datClbNhom} className="form-grid">
                               {hidden({ nhom: g.id })}
                               {chonClb(`clb-${g.id}`, g.club_id ?? "", t("chiTiet.nhomKhongGan"))}
-                              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomLuuClb")}</button></div>
+                              <div className="row-actions"><NutGui className="btn btn-secondary">{t("chiTiet.nhomLuuClb")}</NutGui></div>
                             </form>
                           </details>
                         )}
@@ -271,7 +272,7 @@ export default async function Page({ params, searchParams }: {
                               {hidden({ nhom: g.id })}
                               <div className="field"><label htmlFor={`bot-${g.id}`}>{t("chiTiet.nhomMa")}</label>
                                 <select id={`bot-${g.id}`} name="ms" required>{(d.thanhVienNhom[g.id] ?? []).map((m) => (<option key={m.id} value={m.id}>{m.ma}</option>))}</select></div>
-                              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomBotNut")}</button></div>
+                              <div className="row-actions"><NutGui className="btn btn-secondary">{t("chiTiet.nhomBotNut")}</NutGui></div>
                             </form>
                           </details>
                         )}
@@ -289,7 +290,7 @@ export default async function Page({ params, searchParams }: {
                       <div className="field"><label htmlFor="nt">{t("chiTiet.nhomTen")}</label><input id="nt" name="ten" type="text" required maxLength={200} /></div>
                       {clbGiuCho.length > 0 && chonClb("nc", "", t("chiTiet.nhomClbChonSau"))}
                       {clbGiuCho.length > 0 && <p className="hint">{t("chiTiet.nhomLuat")}</p>}
-                      <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomTaoNut")}</button></div>
+                      <div className="row-actions"><NutGui className="btn btn-secondary">{t("chiTiet.nhomTaoNut")}</NutGui></div>
                     </form>
                   </details>
                   {d.nhom.length > 0 && (
@@ -300,7 +301,7 @@ export default async function Page({ params, searchParams }: {
                         <div className="field"><label htmlFor="ng">{t("chiTiet.nhomChon")}</label>
                           <select id="ng" name="nhom" required>{d.nhom.map((g) => (<option key={g.id} value={g.id}>{g.name}</option>))}</select></div>
                         <div className="field"><label htmlFor="nm">{t("chiTiet.nhomMa")}</label><textarea id="nm" name="ma" required spellCheck={false} /><span className="hint">{t("chiTiet.nhomDanHint")}</span></div>
-                        <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomThemNut")}</button></div>
+                        <div className="row-actions"><NutGui className="btn btn-secondary">{t("chiTiet.nhomThemNut")}</NutGui></div>
                       </form>
                     </details>
                   )}
@@ -334,7 +335,7 @@ export default async function Page({ params, searchParams }: {
                     {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet")}</span>}
                     {canDuyet && sanSangSoanBuoi && (
                       <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
-                        <button className="link-btn" type="submit">{t("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></button></form>
+                        <NutGui className="link-btn">{t("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></NutGui></form>
                     )}
                   </div>
                   {(gan.length > 0 || chuaGan.length > 0) && (
@@ -342,13 +343,13 @@ export default async function Page({ params, searchParams }: {
                       <summary>{t("chiTiet.suaGv")}<span className="visually-hidden"> {c.name}</span></summary>
                       {gan.map((s) => (
                         <form key={s.user_id} action={goGiaoVien} className="form-row">{hidden({ clb: c.id, gv: s.user_id })}
-                          <span>{tenGv(s.user_id)}</span><button className="link-btn" type="submit">{t("chiTiet.goNut")}</button></form>
+                          <span>{tenGv(s.user_id)}</span><NutGui className="link-btn">{t("chiTiet.goNut")}</NutGui></form>
                       ))}
                       {chuaGan.length > 0 && (
                         <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
                           <select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
                             {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select>
-                          <button className="btn btn-secondary" type="submit">{t("chiTiet.ganNut")}</button></form>
+                          <NutGui className="btn btn-secondary">{t("chiTiet.ganNut")}</NutGui></form>
                       )}
                     </details>
                   )}
@@ -373,7 +374,7 @@ export default async function Page({ params, searchParams }: {
                 <span className="hint">{t("chiTiet.clbLoaiHint")}</span></div>
               <div className="field"><label htmlFor="cc">{t("chiTiet.clbChoToiDa")}</label><input id="cc" name="cho" type="number" min={1} step={1} inputMode="numeric" />
                 <span className="hint">{t("chiTiet.clbChoHint")}</span></div>
-              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chung.them")}</button></div>
+              <div className="row-actions"><NutGui className="btn btn-secondary">{t("chung.them")}</NutGui></div>
             </form>
           </details>
         )}

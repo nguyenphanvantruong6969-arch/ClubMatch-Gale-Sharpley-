@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -125,7 +126,7 @@ export default async function Page({ params, searchParams }: {
                 )}
                 <label><input type="checkbox" name="vuot" value="1" /> {t("doiTay.vuotSucChua")}</label>
                 <div className="row-actions">
-                  <button className="btn btn-primary" type="submit" disabled={!mo}>{t("doiTay.luu")}</button>
+                  <NutGui className="btn btn-primary" disabled={!mo}>{t("doiTay.luu")}</NutGui>
                 </div>
               </form>
               </details>

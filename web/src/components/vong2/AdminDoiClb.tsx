@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { congBoVong2Action, dongVong2Action, moVong2Action, xepVong2Action } from "@/app/[locale]/a/[org]/hoc-ky/[term]/vong-2/actions";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -62,14 +63,14 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
               {(trangThai === null || trangThai === "dong") && (
                 <form id="dc-mo" action={moVong2Action}>
                   {hidden}
-                  <button type="submit" className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</button>
+                  <NutGui className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</NutGui>
                 </form>
               )}
               {trangThai === "mo" && (
-                <form action={dongVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.dong")}</button><span className="muted">{b("admin.dongGhiChu")}</span></form>
+                <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b("admin.dong")}</NutGui><span className="muted">{b("admin.dongGhiChu")}</span></form>
               )}
               {trangThai === "dong" && (
-                <form action={xepVong2Action} className="row-actions">{hidden}<button type="submit" className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</button><span className="muted">{b("admin.xepGhiChu")}</span></form>
+                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</NutGui><span className="muted">{b("admin.xepGhiChu")}</span></form>
               )}
             </div>
           )}
@@ -103,7 +104,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                   <form action={congBoVong2Action} className="row-actions">
                     {hidden}
                     <input type="hidden" name="run" value={moi!.id} />
-                    <button type="submit" className="btn btn-primary">{b("admin.doiClb.congBo")}</button>
+                    <NutGui className="btn btn-primary">{b("admin.doiClb.congBo")}</NutGui>
                     <span className="muted">{b("admin.doiClb.congBoGhiChu")}</span>
                   </form>
                 )}

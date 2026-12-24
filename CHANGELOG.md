@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-24 — PX30 (web): nút gửi báo đang xử lý, xong thì báo ngay chỗ vừa bấm
+
+- Hơn 110 nút gửi trong app dùng chung một nút: vòng quay hiện cạnh chữ sau 0,2 giây, chữ và cỡ nút giữ nguyên, bấm lần nữa không gửi thêm. Trong một biểu mẫu nhiều nút, chỉ nút vừa bấm quay.
+- Phiếu đăng ký: «Đã nộp phiếu» và lỗi hiện ngay trên nút nộp ở đáy màn hình, không chỉ ở đầu trang.
+- Nút đang tắt dùng một cặp màu xám chung, chữ đọc rõ; không còn làm mờ cả nút.
+- Người bật giảm chuyển động thấy vòng đứng yên; trình đọc màn hình đọc «Đang xử lý». Script chưa tải xong thì biểu mẫu vẫn gửi được như cũ.
+- Kiểu dấu chờ (vòng quay cạnh chữ) do Claude chọn sau khi Truong giao quyền quyết định; muốn đổi thì sửa một chỗ, `.nut-cho` trong `ui.css`.
+- `web/src/components/ui/{NutGui,Button}.tsx`, `web/src/components/{BaoDangXuLy,DangMo}.tsx`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/app/{ui,globals,bam}.css`, các biểu mẫu trong `web/src/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px30_nut_gui.test.ts`.
+
 ## 2026-12-24 — PX29 (web): skeleton đúng hình từng trang, hiện ngay khi bấm
 
 - Truong: «khi load thì phải có kiểu skeleton».

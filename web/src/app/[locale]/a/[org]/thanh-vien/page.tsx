@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import QRCode from "qrcode";
@@ -93,8 +94,8 @@ export default async function Page({ params, searchParams }: {
                   <li key={c.id} className="list-row">
                     <span><strong>{c.name || c.email}</strong><br /><span className="muted">{c.name ? `${c.email}, ` : ""}{vai(c.role)}, {ngay(c.created_at)}</span></span>
                     <span className="row-actions">
-                      <form action={duyetAction}>{an({ id: c.id })}<button type="submit" className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"}>{t("duyet")}</button></form>
-                      <form action={tuChoiAction}>{an({ id: c.id })}<button type="submit" className="link-btn">{t("tuChoi")}</button></form>
+                      <form action={duyetAction}>{an({ id: c.id })}<NutGui className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"}>{t("duyet")}</NutGui></form>
+                      <form action={tuChoiAction}>{an({ id: c.id })}<NutGui className="link-btn">{t("tuChoi")}</NutGui></form>
                     </span>
                   </li>
                 ))}
@@ -129,7 +130,7 @@ export default async function Page({ params, searchParams }: {
                   </div>
                   <div className="field"><label htmlFor="luot">{t("maLuot")}</label><input id="luot" name="luot" type="number" min={1} max={100000} defaultValue={500} required /></div>
                   <div className="field"><label htmlFor="ngay">{t("maNgay")}</label><input id="ngay" name="ngay" type="number" min={0} max={365} defaultValue={30} /><span className="hint">{t("maNgayHint")}</span></div>
-                  <button type="submit" className="btn btn-secondary">{t("maTao")}</button>
+                  <NutGui className="btn btn-secondary">{t("maTao")}</NutGui>
                 </form>
                 {dsMa.length > 0 && (
                   <ul className="invite-list">
@@ -142,7 +143,7 @@ export default async function Page({ params, searchParams }: {
                             <summary>{t("maQr")}</summary>
                             <span className="invite-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr[i] }} />
                             <p className="muted small invite-link">{linkThamGia(m.code)}</p>
-                            <form action={xoaMaAction}>{an({ id: m.id })}<button type="submit" className="link-btn">{t("maXoa")}</button></form>
+                            <form action={xoaMaAction}>{an({ id: m.id })}<NutGui className="link-btn">{t("maXoa")}</NutGui></form>
                           </details>
                         </span>
                       </li>
@@ -171,7 +172,7 @@ export default async function Page({ params, searchParams }: {
                               <label htmlFor={`lop-${g.user_id}`}>{t("cnLop")}</label>
                               <input id={`lop-${g.user_id}`} name="lop" type="text" maxLength={1400} defaultValue={g.lop.join(", ")} placeholder="10A1, 10A2" />
                             </div>
-                            <button type="submit" className="btn btn-secondary">{th("chung.luu")}</button>
+                            <NutGui className="btn btn-secondary">{th("chung.luu")}</NutGui>
                           </form>
                         </details>
                       </li>
@@ -188,7 +189,7 @@ export default async function Page({ params, searchParams }: {
                   <form action={luuTenMienAction} className="form-row">
                     {an()}
                     <div className="field"><label htmlFor="ten_mien">{t("tmNhan")}</label><input id="ten_mien" name="ten_mien" type="text" maxLength={253} defaultValue={truong.email_domain ?? ""} placeholder="thpt-vidu.edu.vn" /></div>
-                    <button type="submit" className="btn btn-secondary">{th("chung.luu")}</button>
+                    <NutGui className="btn btn-secondary">{th("chung.luu")}</NutGui>
                   </form>
                 ) : (
                   <p className="muted">{t("tmChiPa")}</p>

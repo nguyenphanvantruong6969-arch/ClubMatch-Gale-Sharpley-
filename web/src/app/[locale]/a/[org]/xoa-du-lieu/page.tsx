@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -67,7 +68,7 @@ export default async function Page({ params, searchParams }: {
             <label htmlFor="ly_do">{t("lyDo")}</label>
             <textarea id="ly_do" name="ly_do" maxLength={TOI_DA_LY_DO} rows={2} />
           </div>
-          <p><button type="submit" className="btn btn-primary">{t("gui")}</button></p>
+          <p><NutGui className="btn btn-primary">{t("gui")}</NutGui></p>
         </form>
     </section>
   );
@@ -109,7 +110,7 @@ export default async function Page({ params, searchParams }: {
                       {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}
                     </span>
                     <span className="row-actions">
-                      <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<button type="submit" className="link-btn">{t("huy")}</button></form>
+                      <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<NutGui className="link-btn">{t("huy")}</NutGui></form>
                     </span>
                   </li>
                 ))}

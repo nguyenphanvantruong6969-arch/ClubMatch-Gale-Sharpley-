@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { ghiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
@@ -27,7 +28,7 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
           <input id="b-phut" name="so_phut" type="number" min={1} max={BUOI_MAX.soPhut} defaultValue={b?.so_phut ?? ""} />
           <span className="hint">{t("soPhutGoiY")}</span>
         </div>
-        <div className="row-actions"><button className="btn btn-secondary" type="submit">{toi ? t("luuKeHoach") : t("luu")}</button></div>
+        <div className="row-actions"><NutGui className="btn btn-secondary">{toi ? t("luuKeHoach") : t("luu")}</NutGui></div>
       </form>
     </HangGap>
   );

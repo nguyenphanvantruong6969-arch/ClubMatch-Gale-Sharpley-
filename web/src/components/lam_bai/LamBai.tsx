@@ -1,4 +1,5 @@
 "use client";
+import NutGui from "@/components/ui/NutGui";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -242,7 +243,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
   const thongLoi = (mat || loi) && (
     <div className="notice notice-err" role="alert">
       <p>{mat ? t("lam.matMang") : moTa(loi as Loi)}</p>
-      {mat && <button type="button" className="btn btn-secondary" disabled={dang} onClick={thuLai}>{t("lam.thuLai")}</button>}
+      {mat && <NutGui type="button" className="btn btn-secondary" dang={dang} onClick={thuLai}>{t("lam.thuLai")}</NutGui>}
     </div>
   );
 
@@ -264,7 +265,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
         {thuThach.firstSessionCheck && <div className="notice notice-info" role="status"><p>{t("gioiThieu.buoiDau")}</p></div>}
         {thongLoi}
         {choBatDau
-          ? <div className="row-actions"><button type="button" className="btn btn-primary" disabled={dang} onClick={() => void taiDe("bat-dau")}>{dang ? t("lam.dangTai") : t("gioiThieu.batDau")}</button></div>
+          ? <div className="row-actions"><NutGui type="button" className="btn btn-primary" dang={dang} onClick={() => void taiDe("bat-dau")}>{t("gioiThieu.batDau")}</NutGui></div>
           : <div className="notice notice-info"><p>{t("gioiThieu.chuaMo")}</p></div>}
       </div>
     );
@@ -281,7 +282,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
           <div className="notice notice-info">
             <p><strong>{t("daNop.lamLaiTitle")}</strong></p>
             <p>{t("daNop.lamLaiBody")}</p>
-            <div className="row-actions"><button type="button" className="btn btn-secondary" disabled={dang} onClick={() => { setLamLai(false); setNhacNhanh(false); setHetGioCau(false); void taiDe("bat-dau"); }}>{t("daNop.lamLai")}</button></div>
+            <div className="row-actions"><NutGui type="button" className="btn btn-secondary" dang={dang} onClick={() => { setLamLai(false); setNhacNhanh(false); setHetGioCau(false); void taiDe("bat-dau"); }}>{t("daNop.lamLai")}</NutGui></div>
           </div>
         )}
         {thongLoi}
@@ -298,7 +299,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
         {nhacNhanh && <div className="notice notice-info" role="status"><p>{t("lam.nhacNhanh")}</p></div>}
         {hetGioCau && <div className="notice notice-info" role="status"><p>{t("lam.hetGioCau", { giay: de.per_question_sec ?? 0 })}</p></div>}
         {thongLoi}
-        <div className="row-actions"><button type="button" className="btn btn-primary" disabled={dang} onClick={() => void nop()}>{dang ? t("lam.dangNop") : t("xacNhan.nop")}</button></div>
+        <div className="row-actions"><NutGui type="button" className="btn btn-primary" dang={dang} onClick={() => void nop()}>{t("xacNhan.nop")}</NutGui></div>
       </div>
     );
   }
@@ -347,7 +348,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
         {cau.kind !== "upload" && de.per_question_sec && <p className="hint">{t("lam.moiCau", { giay: de.per_question_sec })}</p>}
         {thongLoi}
         <div className="row-actions">
-          <button type="submit" className="btn btn-primary" disabled={dang || traLoi === null || tep.s === "tai"}>{dang ? t("lam.dangLuu") : cuoi ? t("lam.luuCuoi") : t("lam.luuTiep")}</button>
+          <NutGui className="btn btn-primary" dang={dang} disabled={traLoi === null || tep.s === "tai"}>{cuoi ? t("lam.luuCuoi") : t("lam.luuTiep")}</NutGui>
         </div>
       </form>
     </div>

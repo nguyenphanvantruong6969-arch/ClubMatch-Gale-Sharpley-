@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import CaiDatForm from "@/components/thu_thach/CaiDatForm";
@@ -161,7 +162,7 @@ export default async function Page({ params, searchParams }: {
                             {anChung}
                             <input type="hidden" name="challengeId" value={thuThach.id} />
                             <input type="hidden" name="id" value={x.id} />
-                            <button className="link-btn" type="submit">{t("soan.xoaCau")}</button>
+                            <NutGui className="link-btn">{t("soan.xoaCau")}</NutGui>
                           </form>
                         )}
                       </div>
@@ -197,7 +198,7 @@ export default async function Page({ params, searchParams }: {
                       <label htmlFor="tep">{t("soan.tep")}</label>
                       <input id="tep" name="tep" type="file" accept="application/json,.json" required />
                     </div>
-                    <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("soan.nhapNut")}</button></div>
+                    <div className="row-actions"><NutGui className="btn btn-secondary">{t("soan.nhapNut")}</NutGui></div>
                   </form>
                 </HangGap>
               )}
@@ -205,7 +206,7 @@ export default async function Page({ params, searchParams }: {
                 <HangGap nhom="cai-dat" ten={t("soan.xoaThuThach")}>
                   <form action={xoaThuThachAction}>
                     {anChung}
-                    <button className="btn btn-secondary" type="submit">{t("soan.xoaThuThach")}</button>
+                    <NutGui className="btn btn-secondary">{t("soan.xoaThuThach")}</NutGui>
                   </form>
                 </HangGap>
               )}

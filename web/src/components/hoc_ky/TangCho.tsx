@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import HaiThanh from "@/components/phan_bo/HaiThanh";
 import { CHO_TOI_DA, type NhuCau } from "@/lib/hoc_ky/nhu_cau";
@@ -17,7 +18,7 @@ export default async function TangCho({ locale, action, an, id, ten, cho, nhuCau
         <label htmlFor={`tc-${id}`}>{t("nhan")}<span className="visually-hidden"> {ten}</span></label>
         <input id={`tc-${id}`} name="cho" type="number" inputMode="numeric" required step={1} min={cho + 1} max={CHO_TOI_DA} defaultValue={cho + 1} />
       </div>
-      <button className="link-btn" type="submit">{t("nut")}</button>
+      <NutGui className="link-btn">{t("nut")}</NutGui>
     </form>
   );
   const cau = nhuCau ? t("dem", { nv1: nhuCau.nv1, chon: nhuCau.chon, cho }) : t("chuaCoSo", { cho });

@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { guiKhaoSatAction } from "@/app/[locale]/s/[org]/khao-sat/actions";
 import { NHAN_XET_TOI_DA, type ClbKhaoSat } from "@/lib/phan_bo/khao_sat";
 
@@ -49,7 +50,7 @@ export default function KhaoSatForm({ locale, org, termId, clb, tx, chinh = true
       <textarea id={`${id}-nx`} name="nhan_xet" rows={3} maxLength={NHAN_XET_TOI_DA} defaultValue={clb.nhan_xet ?? ""} aria-describedby={`${id}-nx-g`} />
       <p id={`${id}-nx-g`} className="muted">{tx.goiY}</p>
       </div>
-      <button type="submit" className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{tx.luu}</button>
+      <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{tx.luu}</NutGui>
     </form>
   );
 }
