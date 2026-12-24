@@ -2013,7 +2013,7 @@
       "buoiDau": "Will the first session have a similar quick check?",
       "buoiDauHint": "Choose Yes only if the club will really do it. Students see this before they start.",
       "nguongNhanh": "Too-fast threshold (seconds)",
-      "nguongNhanhHint": "Faster answers get a reminder to read carefully. Leave empty to have it calculated (3 seconds by default).",
+      "nguongNhanhHint": "Students answering faster get a reminder to read carefully. Leave empty to calculate it from past attempts (3 seconds with fewer than 5).",
       "luu": "Save settings",
       "tao": "Create challenge",
       "nangCao": "Advanced settings"

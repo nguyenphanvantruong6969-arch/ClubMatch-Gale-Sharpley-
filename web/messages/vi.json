@@ -2013,7 +2013,7 @@
       "buoiDau": "Buổi sinh hoạt đầu có bài thử nhanh tương tự không?",
       "buoiDauHint": "Chỉ chọn Có nếu câu lạc bộ thật sự làm. Học sinh thấy thông báo này trước khi vào bài.",
       "nguongNhanh": "Ngưỡng trả lời quá nhanh (giây)",
-      "nguongNhanhHint": "Trả lời nhanh hơn thì được nhắc đọc kỹ. Để trống để hệ thống tự tính (mặc định 3 giây).",
+      "nguongNhanhHint": "Học sinh trả lời nhanh hơn thì được nhắc đọc kỹ. Để trống thì tự tính từ các bài đã làm (dưới 5 bài dùng 3 giây).",
       "luu": "Lưu cài đặt",
       "tao": "Tạo thử thách",
       "nangCao": "Cài đặt nâng cao"
@@ -2108,7 +2108,7 @@
       "denHangDoi": "Hàng đợi chấm ẩn danh",
       "khoaGiaiDoan": "Học kỳ đã qua giai đoạn cho phép chấm bài, bỏ câu hay nhập điểm.",
       "tomTat": "Tóm tắt",
-      "ghiChuSoNhap": "Điểm dưới mốc vẫn ghi vào Sổ nhập. Chưa làm thì ô điểm để trống.",
+      "ghiChuSoNhap": "Điểm của học sinh dưới mốc vẫn ghi vào Sổ nhập. Chưa làm thì ô điểm để trống.",
       "bang": "Bảng điểm",
       "ma": "Mã",
       "ten": "Họ tên",
