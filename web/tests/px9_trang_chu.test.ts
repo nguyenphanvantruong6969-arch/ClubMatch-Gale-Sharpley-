@@ -111,8 +111,8 @@ describe("PX15: theo ảnh Truong gửi", () => {
     expect(en.home.phone).toEqual({ title: "Try it as a teacher", body: "Tap a student's name to read the reason." });
   });
   it("chữ phụ đậm hơn trước; chuyển động của demo chỉ chạy khi không chọn giảm chuyển động", () => {
-    const m = doc("src/app/tokens.css").match(/--c-ink-soft:\s*oklch\(([\d.]+)/);
-    expect(Number(m![1])).toBeLessThanOrEqual(0.33);
+    const m = doc("src/app/tokens.css").match(/--c-on-variant:\s*oklch\(([\d.]+)/);
+    expect(Number(m![1])).toBeLessThanOrEqual(0.4); // GG2: on-surface-variant của Google (#4a4644)
     const mp = demo("MoPhong.css");
     expect(mp.indexOf("animation: mp-hien")).toBeGreaterThan(mp.indexOf("prefers-reduced-motion: no-preference"));
   });

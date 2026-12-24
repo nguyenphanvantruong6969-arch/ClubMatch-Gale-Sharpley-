@@ -53,10 +53,11 @@ export function tuongPhan(a: string, b: string) {
 
 // [chữ, nền, mức tối thiểu]: chữ thường 4.5, thành phần giao diện (vòng focus) 3.
 const CAP: Array<[string, string, number]> = [];
-for (const nen of ["--surface", "--surface-raised", "--surface-2"]) {
+for (const nen of ["--surface", "--surface-raised", "--surface-1", "--surface-2", "--surface-3"]) {
   for (const chu of ["--text", "--text-2", "--text-3", "--action"]) CAP.push([chu, nen, 4.5]);
-  CAP.push(["--focus", nen, 3]);
+  CAP.push(["--focus", nen, 3], ["--border-control", nen, 3]);
 }
+CAP.push(["--on-tonal", "--tonal", 4.5], ["--border-control", "--surface-4", 3]);
 CAP.push(["--on-action", "--action", 4.5], ["--on-action", "--action-hover", 4.5]);
 CAP.push(["--text", "--selected", 4.5], ["--action", "--selected", 4.5]);
 CAP.push(["--ok", "--ok-wash", 4.5], ["--ok", "--surface", 4.5]);
@@ -70,9 +71,10 @@ describe("PX2 bảng màu sáng giữ đúng DESIGN.md", () => {
   const yaml: Record<string, string> = {};
   for (const m of designMd.matchAll(/^\s{2}([\w-]+):\s*"(oklch\([^)]*\))"/gm)) yaml[m[1]] = m[2];
   const anh: Record<string, string> = {
-    "warm-paper": "--c-paper", "paper-shade": "--c-paper-shade", "paper-raised": "--c-paper-raised", hairline: "--c-hairline",
-    "lamp-ink": "--c-ink", "ink-soft": "--c-ink-soft", "ink-quiet": "--c-ink-quiet", "kiln-clay": "--c-clay",
-    "kiln-clay-deep": "--c-clay-deep", "clay-wash": "--c-clay-wash", "ledger-moss": "--c-moss", "moss-wash": "--c-moss-wash",
+    canvas: "--c-surface", sheet: "--c-lowest", "container-low": "--c-low", container: "--c-container", "container-high": "--c-high",
+    "container-highest": "--c-highest", "on-surface": "--c-on-surface", "on-surface-variant": "--c-on-variant", outline: "--c-outline",
+    "outline-variant": "--c-outline-variant", tonal: "--c-tonal", "on-tonal": "--c-on-tonal", "kiln-clay": "--c-clay",
+    "kiln-clay-deep": "--c-clay-deep", "ledger-moss": "--c-moss", "moss-wash": "--c-moss-wash",
     "lottery-gold": "--c-gold", "gold-wash": "--c-gold-wash", "brick-rust": "--c-rust", "rust-wash": "--c-rust-wash", "focus-indigo": "--c-indigo",
   };
   it.each(Object.entries(anh))("%s", (ten, bien) => {
@@ -84,32 +86,13 @@ describe("PX2 bảng màu sáng giữ đúng DESIGN.md", () => {
 describe("PX2 độ tương phản (WCAG): chữ ≥ 4.5:1, vòng focus ≥ 3:1", () => {
   for (const [ten, bang] of [["sáng", sang], ["đêm", { ...sang, ...toi }]] as const) {
     it.each(CAP)(`${ten}: %s trên %s ≥ %s`, (chu, nen, min) => {
-      // ink-quiet trên paper-shade = 4.36:1 (màu DESIGN.md giữ nguyên) nên cặp này bị CẤM dùng, không phải được miễn:
-      // xem test "mọi mặt phẳng --surface-2 đổi --text-3 sang --text-2" bên dưới.
-      if (chu === "--text-3" && nen === "--surface-2") return;
       const r = tuongPhan(giai(bang, chu), giai(bang, nen));
       expect(r, `${chu} / ${nen} = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(min);
     });
   }
 });
 
-describe("PX2 ink-quiet không bao giờ nằm trên paper-shade", () => {
-  const css = ["globals", "motion", "ui"].map((f) => doc(`../src/app/${f}.css`).replace(/\/\*[\s\S]*?\*\//g, "")).join("\n");
-  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].split(",").map((x) => x.trim()).filter(Boolean), body: m[2] }));
-  it("pairing --text-3 / --surface-2 ở bộ sáng thật sự dưới 4.5 (nên cần luật này)", () => {
-    expect(tuongPhan(giai(sang, "--text-3"), giai(sang, "--surface-2"))).toBeLessThan(4.5);
-  });
-  it("mọi mặt phẳng --surface-2 đổi --text-3 sang --text-2", () => {
-    const phang = rules.filter((r) => /background(-color)?\s*:\s*var\(--surface-2\)/.test(r.body)).flatMap((r) => r.sel).filter((x) => !/:hover|:focus|::|@/.test(x));
-    const daDoi = new Set(rules.filter((r) => /--text-3\s*:\s*var\(--text-2\)/.test(r.body)).flatMap((r) => r.sel));
-    expect(phang.length).toBeGreaterThan(5);
-    expect(phang.filter((x) => !daDoi.has(x))).toEqual([]);
-  });
-  it("--text-2 trên --surface-2 đạt 4.5 ở cả hai giao diện", () => {
-    for (const bang of [sang, { ...sang, ...toi }]) expect(tuongPhan(giai(bang, "--text-2"), giai(bang, "--surface-2"))).toBeGreaterThanOrEqual(4.5);
-  });
-});
-
+// GG2: chữ mờ (--text-3) nay là on-surface-variant, đạt 4.5 trên mọi mặt phẳng (các cặp ở trên), nên bỏ luật đổi --text-3 cũ.
 describe("PX2 bộ token đêm", () => {
   it("chỉ còn MỘT khối đêm (đặt bằng data-theme), không còn theo hệ thống", () => {
     expect(tokens).not.toContain("prefers-color-scheme");
@@ -117,7 +100,7 @@ describe("PX2 bộ token đêm", () => {
     expect(tokens.match(/^\s*color-scheme:\s*dark;/gm)?.length).toBe(1);
   });
   it("đổi cả bóng, lớp phủ và color-scheme", () => {
-    for (const k of ["--shadow-lift", "--scrim", "--c-paper", "--c-ink", "--c-clay-deep"]) expect(toi[k], k).toBeTruthy();
+    for (const k of ["--shadow-lift", "--scrim", "--c-surface", "--c-on-surface", "--c-clay-deep"]) expect(toi[k], k).toBeTruthy();
   });
   it("globals / motion / ui không còn màu thô ngoài token", () => {
     for (const f of ["../src/app/globals.css", "../src/app/motion.css", "../src/app/ui.css"]) {
@@ -178,8 +161,8 @@ describe("PX2-FIX2 hai giao diện: sáng (mặc định) và đêm, chuyển m�
     expect(ui).toMatch(/\.doi-che::view-transition-new\(root\)[^}]*px-lan/);
     expect(ui.indexOf("px-lan")).toBeGreaterThan(ui.indexOf("prefers-reduced-motion: no-preference"));
   });
-  it("màu thanh địa chỉ theo chế độ khớp --c-paper", () => {
-    expect(MAU_THANH.light).toBe("#fafafa");
-    expect(MAU_THANH.dark).toBe("#171717");
+  it("màu thanh địa chỉ theo chế độ khớp --c-surface", () => {
+    expect(MAU_THANH.light).toBe("#fff8f6");
+    expect(MAU_THANH.dark).toBe("#161312");
   });
 });

@@ -2,16 +2,20 @@
 name: ClubMatch web (RB-DA)
 description: Fair, explainable club allocation for schools; the web sibling of the rbda-kiosk.
 colors:
-  warm-paper: "oklch(0.985 0 0)"        # #fafafa page background
-  paper-shade: "oklch(0.955 0 0)"       # #f0f0f0 second neutral layer (side panels, table header)
-  paper-raised: "oklch(0.998 0 0)"      # #fefefe inputs, the one raised sheet per screen
-  hairline: "oklch(0.885 0 0)"          # #d9d9d9 dividers, input strokes
-  lamp-ink: "oklch(0.215 0 0)"          # #191919 body text 16.9:1
-  ink-soft: "oklch(0.330 0 0)"          # #363636 secondary text 11.7:1
-  ink-quiet: "oklch(0.545 0 0)"         # #707070 hints, meta 4.7:1 (never below this)
+  canvas: "oklch(0.9840 0.0080 36.6)"               # #fff8f6 page background
+  sheet: "oklch(1.0000 0.0000 0.0)"                 # #ffffff the one sheet per page, inputs
+  container-low: "oklch(0.9665 0.0095 41.9)"        # #faf2ef hover, quiet layer
+  container: "oklch(0.9488 0.0091 34.3)"            # #f4ecea side panels, table heads, quiet notices
+  container-high: "oklch(0.9315 0.0102 32.5)"       # #efe6e4 dialogs
+  container-highest: "oklch(0.9152 0.0097 41.9)"    # #e9e1de strongest neutral
+  on-surface: "oklch(0.2252 0.0051 39.4)"           # #1e1b1a body text
+  on-surface-variant: "oklch(0.3974 0.0064 48.6)"   # #4a4644 muted text
+  outline: "oklch(0.5706 0.0080 39.4)"              # #7c7674 control borders 3:1
+  outline-variant: "oklch(0.8285 0.0083 36.5)"      # #ccc5c3 dividers
+  tonal: "oklch(0.9171 0.0277 40.2)"                # #f5ded6 secondary-container: selected, second button
+  on-tonal: "oklch(0.3981 0.0237 38.1)"             # #53433e text on tonal
   kiln-clay: "oklch(0.640 0.115 42)"         # #c67352 logo, brand fills, large graphics only
   kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f primary action, links, text-on-paper clay 5.4:1
-  clay-wash: "oklch(0.930 0.030 50)"         # #f9e3d7 selected row, current step
   ledger-moss: "oklch(0.500 0.070 155)"      # #416f52 placed / success 5.3:1
   moss-wash: "oklch(0.940 0.025 155)"        # #dff0e4
   lottery-gold: "oklch(0.500 0.090 75)"      # #815b1f lottery numbers, waitlist 5.6:1
@@ -69,21 +73,21 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.kiln-clay-deep}"
-    textColor: "{colors.paper-raised}"
+    textColor: "{colors.sheet}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1.25rem"
     height: "48px"
   button-primary-hover:
     backgroundColor: "oklch(0.470 0.115 40)"
   button-secondary:
-    backgroundColor: "{colors.paper-raised}"
-    textColor: "{colors.lamp-ink}"
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1.25rem"
     height: "48px"
   input:
-    backgroundColor: "{colors.paper-raised}"
-    textColor: "{colors.lamp-ink}"
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.on-surface}"
     rounded: "{rounded.sm}"
     padding: "0.75rem"
     height: "48px"
@@ -111,7 +115,7 @@ ink) and refines it for phones and the open web.
 
 Physical scene that sets the theme: *a grade-10 student on a mid-range Android phone in a bright corridor during
 the five-minute break, ranking clubs before the bell; a vice-principal on a laptop in a sunlit office reading why
-each student got their club.* Both are bright rooms and short attention: **light theme, neutral paper, high contrast.**
+each student got their club.* Both are bright rooms and short attention: **light theme, warm-neutral layered white, high contrast.**
 No dark mode at launch (the kiosk has none either); tokens are named semantically so one can be added later.
 
 Two registers share the tokens:
@@ -151,35 +155,36 @@ never fluid body type. Use container queries for components that live in both a 
 
 Anti-references (from PRODUCT.md): SaaS template, old government / school portal, kids' app, Google Forms.
 
-## 2. Colors: The Kiln and Ledger Palette
+## 2. Colors: Google's layered white
 
-OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. Neutrals are pure grey (chroma 0) since
-PX9: the earlier cream ground with a clay accent read as machine-made. No `#000`, no `#fff`.
+OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **GG2, Truong 2026-12-24:** «màu trắng hiện tại nhìn hơi sterile,
+research cách google sử dụng màu trắng và áp dụng y đúc». This replaces the pure grey of PX9. Source: Material 3 color roles (m3.material.io/styles/color/roles,
+tokens of @material/web 2.5.0); values computed with material-color-utilities 0.4.0, SchemeNeutral, seed = logo clay #c67352.
 
-### Primary
-- **Kiln Clay** (oklch 0.640 0.115 42, #c67352): the logo color. Logo, illustration and the demo's club
-  circles; never a page or section background. Never body text (3.2:1 on paper); large display text only (≥ 24 px bold).
-- **Kiln Clay Deep** (oklch 0.520 0.120 40, #a14d2f): primary buttons, links, active tab underline, selected
-  rank number. 5.4:1 on paper, so it is also the clay used for text.
-- **Clay Wash** (oklch 0.930 0.030 50, #f9e3d7): background of the selected club tile, the current step in a
-  progress list, the row being dragged.
+| Role (tier 2) | Light | Dark | Use |
+|---|---|---|---|
+| `--surface` | #fff8f6 | #161312 | page background (canvas): never pure white |
+| `--surface-raised` | #ffffff | #100e0d | the one main sheet, inputs |
+| `--surface-1` | #faf2ef | #1e1b1a | hover, faint layer |
+| `--surface-2` | #f4ecea | #221f1e | side panels, table heads, quiet notices |
+| `--surface-3` | #efe6e4 | #2d2928 | dialogs |
+| `--surface-4` | #e9e1de | #383433 | strongest neutral |
+| `--text` | #1e1b1a | #e9e1de | body |
+| `--text-2`, `--text-3` | #4a4644 | #ccc5c3 | muted text (nothing lighter is used for text) |
+| `--border` | #ccc5c3 | #4a4644 | dividers |
+| `--border-control` | #7c7674 | #968f8d | borders that identify a control (3:1) |
+| `--tonal` / `--on-tonal` | #f5ded6 / #53433e | #53433e / #f5ded6 | second button, selected row |
 
-### Secondary
-- **Ledger Moss** (oklch 0.500 0.070 155, #416f52) + **Moss Wash**: placed, saved, submitted, success. Always
-  paired with a word ("Đã xếp", "Đã lưu") and a check icon.
+**Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
+when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards. Print stays white paper.
 
-### Tertiary
-- **Lottery Gold** (oklch 0.500 0.090 75, #815b1f) + **Gold Wash**: the lottery number and waitlist position, and
-  nothing else. Gold means "decided by the draw", so the student can tell data from chance at a glance.
-
-### Neutral
-- **Warm Paper** (#fafafa) page; **Paper Shade** (#f0f0f0) side panel, table header, the second neutral layer;
-  **Paper Raised** (#fefefe) inputs and the one raised sheet per screen; **Hairline** (#d9d9d9) dividers and input
-  strokes.
-- **Lamp Ink** (#191919) body text; **Ink Soft** (#363636, PX15) secondary, including hints and small labels; **Ink Quiet** (#707070) dots and dashed strokes, the
-  lightest allowed text (4.7:1).
+### Accents (unchanged)
+- **Kiln Clay** (#c67352): logo and large graphics only, never body text.
+- **Kiln Clay Deep** (#a14d2f): the one filled button, links, text actions, active tab underline.
+- **Ledger Moss** (#416f52) + **Moss Wash**: placed, saved, success; always with a word.
+- **Lottery Gold** (#815b1f) + **Gold Wash**: the lottery number and waitlist position, nothing else.
 - **Brick Rust** (#a04037) + **Rust Wash**: errors and destructive actions only.
-- **Focus Indigo** (#1d438c): focus ring, the only cool color, so focus is never confused with brand or state.
+- **Focus Indigo** (#1d438c): focus ring.
 
 ### Named Rules
 - **Gold Is the Draw.** Lottery numbers, and only lottery numbers, are gold. A reason that came from scores or
@@ -213,7 +218,7 @@ figures instead.
 
 ## 4. Elevation
 
-Flat by default; depth comes from tonal layers (paper → paper-shade → paper-raised), not shadows.
+Flat by default; depth comes from tonal layers (canvas, containers, sheet), not shadows.
 
 ### Shadow Vocabulary
 - **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
@@ -328,7 +333,7 @@ Flat by default; depth comes from tonal layers (paper → paper-shade → paper-
 - **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000`, `#fff`, monospace, all-caps labels, glassmorphism or countdown animations.
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glassmorphism or countdown animations.
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 
