@@ -8,7 +8,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docDanhSachHs } from "@/lib/lam_bai/du_lieu";
-import { gioVn } from "@/lib/lam_bai/trang_thai";
+import { ngayGioVn } from "@/lib/viec_can_lam/tong_hop";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { tabHocSinh } from "@/lib/portal/tab_cong";
 import { privateMetadata } from "@/lib/seo";
@@ -50,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <li key={thuThach.id} className="section">
             <h2>{clb}</h2>
             <p className="muted">
-              {luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")} · {t("ds.dongLuc", { gio: gioVn(thuThach.closes_at) })}
+              {luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")} · {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}
             </p>
             <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
           </li>

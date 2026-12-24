@@ -31,7 +31,7 @@ export async function taoHocKy(f: F) {
   await chay(f, false, async (p, _t, orgId) => {
     const ten = chuoi(f, "ten");
     if (!UUID.test(orgId) || !tenHopLe(ten, 200)) return e("ten_hoc_ky_sai");
-    return p.rest.insert("term", { org_id: orgId, name: ten });
+    return p.rest.insertKhongDoc("term", { org_id: orgId, name: ten });
   }, () => ({ ok: "ketQuaTao" }));
 }
 

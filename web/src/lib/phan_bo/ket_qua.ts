@@ -24,6 +24,8 @@ export interface KetQuaDongCo {
   rows: [string, string, string | null, string | null, number | null, number | null][];
   stb: [string, number | null][];
   ly_do: LyDoDongCo[];
+  /** DT7: mã buổi chuẩn của động cơ -> nhãn buổi gốc của trường. */
+  nhan_buoi?: Record<string, string>;
   /** BM4: gói ẩn danh để ai cũng chạy lại được động cơ (đầu vào ẩn danh, kết quả ẩn danh, băm kết quả). */
   goi_tu_kiem?: { du_lieu: Record<string, unknown>; ket_qua: unknown[]; bam_ket_qua: string };
 }
@@ -64,17 +66,19 @@ const cat = (s: string) => (s.length > CAU_TOI_DA ? s.slice(0, CAU_TOI_DA - 1) +
  * Câu lý do chính: câu của dòng ACCEPTED/FALLBACK đúng CLB được xếp, không có thì câu đầu tiên. Mã lạ -> lỗi (không ghi nửa vời).
  */
 export function ghepKetQua(kq: KetQuaDongCo, bd: BanDo): { ok: true; rows: DongGhi[] } | { ok: false; code: string } {
+  // DT7: động cơ trả mã buổi chuẩn (`thu_3`), bản đồ tra theo nhãn gốc («Thứ Ba»)
+  const nhan = (b: string) => kq.nhan_buoi?.[b] ?? b;
   const stb = new Map(kq.stb.map(([ma, so]) => [ma, so]));
   const xep = new Map<string, KetQuaDongCo["rows"][number]>();
   for (const r of kq.rows) {
-    if (!bd.hs.has(r[0]) || !bd.ngay.has(r[1]) || (r[2] !== null && !bd.clb.has(r[2]))) return { ok: false, code: "du_lieu_sai" };
-    xep.set(`${r[0]}\u0000${r[1]}`, r);
+    if (!bd.hs.has(r[0]) || !bd.ngay.has(nhan(r[1])) || (r[2] !== null && !bd.clb.has(r[2]))) return { ok: false, code: "du_lieu_sai" };
+    xep.set(`${r[0]}\u0000${nhan(r[1])}`, r);
   }
   const lyDo = new Map<string, DongLyDo[]>();
   for (const l of kq.ly_do) {
     const clb = bd.clb.get(l.club_id);
     if (!clb) continue;
-    const k = `${l.student_id}\u0000${l.buoi}`;
+    const k = `${l.student_id}\u0000${nhan(l.buoi)}`;
     lyDo.set(k, [...(lyDo.get(k) ?? []), {
       club_id: clb, rank: so(l.rank), outcome: l.outcome, reason: l.reason, waitlist_pos: so(l.waitlist_pos), cau: cat(l.cau ?? ""),
       cut_score: so(l.cut_score), diem_em: so(l.diem_em), n_hoa: so(l.n_hoa), k_cho: so(l.k_cho),
