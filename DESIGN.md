@@ -412,7 +412,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    pages the back link names the term. Context that matters (club, class) goes under the title.
 8. **Professional voice** (Truong: «bỏ hoàn toàn cách xưng hô thân mật»). Vietnamese text never uses «bạn», «mình», «thầy cô», «anh chị»,
    «con», «em», «nhé», «cảm ơn» or exclamation marks. Drop the subject; if it would be ambiguous, name the role («học sinh», «giáo viên»,
-   «phụ huynh», «nhà trường»). Offers and warnings stay unambiguous. Short plain sentences, no «kính mời» or «quý». English: no "please"
+   «phụ huynh», «nhà trường»). Offers and warnings stay unambiguous. Short plain sentences, no «kính mời» or «quý». No « » marks on screen:
+   names are written plainly (Cơ hội thứ hai); this file uses them only to quote. English: no "please"
    where not needed, no "thanks", no "your" in titles and labels. Legal, consent and draft texts change only with their own approval.
 9. **Readable text.** Nothing on screen below 15 px (0.9375rem, `--fs-label`); table cells and names in lists 1rem. Levels read
    «Dễ, Trung bình, Khó».

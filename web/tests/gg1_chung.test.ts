@@ -69,3 +69,10 @@ describe("GG1: mức độ giữa là «Trung bình»", () => {
     expect(vi.hocKy.loi.cau_do_kho_sai).toContain("Dễ, Trung bình hoặc Khó");
   });
 });
+
+describe("GG1: không dùng dấu « » trên giao diện (Truong, 2026-12-24)", () => {
+  it.each([["vi", vi], ["en", en]] as const)("%s", (_l, m) => {
+    expect(JSON.stringify(m)).not.toMatch(/[«»]|<<|>>/);
+  });
+});
+
