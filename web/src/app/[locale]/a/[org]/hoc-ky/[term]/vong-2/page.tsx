@@ -1,3 +1,4 @@
+import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -118,7 +119,7 @@ export default async function Page({ params, searchParams }: {
                 <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b("admin.dong")}</NutGui><span className="muted">{b("admin.dongGhiChu")}</span></form>
               )}
               {trangThai === "dong" && (
-                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</NutGui><span className="muted">{b("admin.xepGhiChu")}</span></form>
+                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</NutGui><DongCho viec={b("admin.dangXep")}>{b("admin.xepGhiChu")}</DongCho></form>
               )}
             </div>
           )}

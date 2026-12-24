@@ -153,7 +153,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         <details className="gy-mo">
         <summary>{g("thuMo")}</summary>
         <ThuThayDoi action={thu} an={an} nhom={nhom.map((n) => ({ buoi: n.buoi, clb: n.clb.map((c) => ({ ma: c.ma, ten: c.ten })) }))}
-          nhan={{ tu: g("layTu"), den: g("chuyenCho"), k: g("soCho"), chon: g("chonClb"), nut: g("thuNut"), dang: g("dangXep") }} />
+          nhan={{ tu: g("layTu"), den: g("chuyenCho"), k: g("soCho"), chon: g("chonClb"), nut: g("thuNut"), dang: g("dangXep"), ghiChu: g("thuGhiChu") }} />
         </details>
       </section>
 

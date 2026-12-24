@@ -289,8 +289,9 @@ no auto-submit on change.
 ### Ranking List (signature)
 - Vertical list of chosen clubs. Each row: large rank Figure in Kiln Clay Deep, club name (Title), club type chip,
   medal control, and a drag handle at the inline end. Drag via pointer on the handle only (`touch-action: none`
-  scoped to the handle), a drop marker line between rows, the real row lifted (Lift shadow, scale 1.02), FLIP
-  animation on release. Visible **Lên / Xuống** buttons on every row for keyboard and screen-reader users; moves
+  scoped to the handle): the real row is lifted (Lift shadow, scale 1.02) and follows the finger inside the list, the
+  other rows make room so the gap shows where it lands, and the rank figures already show the new order. The page
+  scrolls when the finger reaches the edge. FLIP on release. With reduced motion rows jump to place, no scale. Visible **Lên / Xuống** buttons on every row for keyboard and screen-reader users; moves
   announced in a polite live region ("Câu lạc bộ Robot, vị trí 2 trên 5").
 
 ### Seat Counter
@@ -561,10 +562,8 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 | Law | Today | To meet the law |
 |---|---|---|
-| L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
-| Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
 **Open:** new dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
 
@@ -574,6 +573,9 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 **Submit buttons** use `components/ui/NutGui.tsx` in every form that calls the server: a spinner beside the label from 200 ms, the same label and size, no second send, and only the pressed
 button spins. The look lives in one place, `.nut-cho` in `ui.css`. Search and filter forms (GET) keep a plain button; `DangMo` marks it until the page changes. A button that is off uses one
 grey pair (`--surface-3`, `--text-2`), never opacity.
+
+**Long waits** (L3) use `components/ui/DongCho.tsx` beside the submit button: the name of the work at once, the real time passed from second 3, no percentage and no step name, because the
+server reports none. The note under the button and the running line share one cell, so nothing moves. Every page with `maxDuration` must have one (`px32_cho_lau.test.ts` checks).
 
 **Links in the app** use `components/LienKet.tsx`, which keeps the page frame and shows the next skeleton at once. Plain `<a>` is for files, `/api` and anchors. A link that only changes
 the query of the same page still reloads it, so that no input from the old day or filter stays behind.

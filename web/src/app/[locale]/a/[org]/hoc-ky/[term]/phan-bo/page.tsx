@@ -1,3 +1,4 @@
+import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { Fragment } from "react";
@@ -128,7 +129,7 @@ export default async function Page({ params, searchParams }: {
             <form action={xepThuAction} className="row-actions">
               {hidden}
               <NutGui className="btn btn-primary">{t("phanBo.xepNut")}</NutGui>
-              <span className="muted">{t("phanBo.xepGhiChu")}</span>
+              <DongCho viec={t("phanBo.dangXep")}>{t("phanBo.xepGhiChu")}</DongCho>
             </form>
           )}
           <section className="section" aria-labelledby="lan-xep">

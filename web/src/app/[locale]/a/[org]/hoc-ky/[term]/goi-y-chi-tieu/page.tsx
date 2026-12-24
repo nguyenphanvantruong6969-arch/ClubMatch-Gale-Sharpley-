@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import GoiYChiTieu from "@/components/phan_bo/GoiYChiTieu";
+import DongCho from "@/components/ui/DongCho";
 import Skeleton from "@/components/ui/Skeleton";
 import { layPhien } from "@/lib/auth/phien";
 import type { Rest } from "@/lib/db/rest";
@@ -44,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p className="lede">{g("lede")}</p>
       </div>
       {!daCongBo ? <ThongBao loai="info" tieuDe={g("chuaCongBo")} /> : (
-        <Suspense fallback={<div className="gy"><p role="status">{g("dangTinh")}</p><Skeleton kieu="tieude" /><Skeleton kieu="the" dong={3} /></div>}>
+        <Suspense fallback={<div className="gy"><p><DongCho dang viec={g("dangTinh")} /></p><Skeleton kieu="tieude" /><Skeleton kieu="the" dong={3} /></div>}>
           <KhoiGoiY rest={p.rest} token={p.token} locale={locale} term={term} />
         </Suspense>
       )}

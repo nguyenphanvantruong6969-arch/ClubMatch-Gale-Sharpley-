@@ -48,11 +48,31 @@ export function dua(ds: string[], tu: number, den: number): string[] {
   return ra;
 }
 
-/** Vị trí thả khi con trỏ ở độ cao `y`, biết tâm dọc của từng dòng (theo thứ tự). */
-export function chiSoTha(tam: number[], y: number): number {
-  let i = 0;
-  while (i < tam.length - 1 && y > tam[i]) i++;
-  return i;
+/** Khung của một dòng trong danh sách, đo lúc bắt đầu kéo: mép trên so với danh sách, và chiều cao. */
+export interface KhungDong { tren: number; cao: number }
+
+/**
+ * Kéo-thả: dòng `tu` đang lệch `dy` so với chỗ ban đầu thì sẽ nằm ở vị trí nào.
+ * Đổi chỗ khi mép của dòng đang kéo qua giữa dòng bên cạnh. Bấm giữ mà chưa kéo (`dy` = 0) thì không đổi gì.
+ */
+export function viTriKeo(khung: KhungDong[], tu: number, dy: number): number {
+  const minh = khung[tu];
+  if (!minh) return tu;
+  const giua = (k: KhungDong) => k.tren + k.cao / 2;
+  let den = tu;
+  while (dy > 0 && den < khung.length - 1 && minh.tren + minh.cao + dy > giua(khung[den + 1])) den++;
+  while (dy < 0 && den > 0 && minh.tren + dy < giua(khung[den - 1])) den--;
+  return den;
+}
+
+/** Dòng `i` phải nhường chỗ bao nhiêu khi dòng `tu` đang được kéo tới vị trí `den`. */
+export function nhuongCho(khung: KhungDong[], tu: number, den: number, i: number): number {
+  if (i === tu) return 0;
+  // Chỗ mà dòng đang kéo chiếm: chiều cao của nó cộng khoảng hở giữa hai dòng.
+  const ho = khung.length > 1 ? khung[1].tren - khung[0].tren - khung[0].cao : 0;
+  if (i > tu && i <= den) return -(khung[tu].cao + ho);
+  if (i < tu && i >= den) return khung[tu].cao + ho;
+  return 0;
 }
 
 /** Thêm CLB vào cuối danh sách (đã có hoặc đã đủ 10: không đổi). */

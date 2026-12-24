@@ -630,6 +630,8 @@
   /* ---------- Student registration (W3-L4) ---------- */
   .reg { display: grid; gap: var(--s-md); padding-block-end: 6rem; }
   .reg-top { display: grid; gap: var(--s-2xs); }
+  /* Giữ sẵn một dòng cho «Đã lưu nháp», để danh sách không nhảy xuống khi máy tự lưu. */
+  .reg-luu { min-block-size: 1lh; }
   .reg-step { display: grid; gap: var(--s-sm); }
   .reg-step h2 { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 600; }
   .notice-info { background: var(--surface-2); }
@@ -691,10 +693,14 @@
   .rank-row .chip, .medal-tag { white-space: nowrap; }
   @media (min-width: 30rem) { .rank-row { grid-template-columns: 2rem minmax(0, 1fr) auto; } .rank-ctl { grid-column: auto; } }
   .rank-handle { touch-action: none; cursor: grab; }
-  .rank-row[data-dragging] { box-shadow: var(--shadow-lift); }
-  .rank-row[data-over="truoc"]::before, .rank-row[data-over="sau"]::after { content: ""; position: absolute; inset-inline: 0; height: 3px; background: var(--action); }
-  .rank-row[data-over="truoc"]::before { inset-block-start: -0.4rem; }
-  .rank-row[data-over="sau"]::after { inset-block-end: -0.4rem; }
+  /* PX32: dòng đang kéo nhấc lên và đi theo ngón tay; các dòng khác nhường chỗ, khoảng trống là nơi dòng sẽ rơi vào. */
+  .rank-list[data-keo], .rank-list[data-keo] .rank-handle { cursor: grabbing; }
+  .rank-row[data-dragging] { box-shadow: var(--shadow-lift); z-index: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rank-row { transition: scale var(--t-fast) var(--ease-out); }
+    .rank-row[data-dragging] { scale: 1.02; }
+    .rank-list[data-keo] .rank-row:not([data-dragging]) { transition: translate var(--t-base) var(--ease-out); }
+  }
   .medal-tag { display: inline-flex; padding: 0 var(--s-xs); border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font-size: var(--fs-label); font-weight: 600; }
   .medals { display: grid; gap: var(--s-sm); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--s-md); }
   .medals legend { font-weight: 600; padding-inline: var(--s-xs); }

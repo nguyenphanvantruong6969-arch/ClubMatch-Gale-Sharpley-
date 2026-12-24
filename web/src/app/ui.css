@@ -159,3 +159,9 @@
   .nut-cho { animation: nut-hien 1ms 200ms both, nut-quay 800ms 200ms linear infinite; }
   @keyframes nut-quay { to { rotate: 1turn; } }
 }
+
+/* PX32: dòng báo của việc chờ lâu. Ghi chú và dòng báo chung một ô, nên trang không nhảy khi đổi qua lại. */
+.dong-cho { display: inline-grid; min-inline-size: 0; font-size: var(--fs-label); }
+.dong-cho > * { grid-area: 1 / 1; }
+.dong-cho > [data-an] { visibility: hidden; }
+.dong-cho-gio { color: var(--text-2); font-variant-numeric: tabular-nums; }

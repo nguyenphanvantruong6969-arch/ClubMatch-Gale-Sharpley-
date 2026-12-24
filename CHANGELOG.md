@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-25 — PX32 (web): việc chờ lâu nói đã chạy bao lâu, dòng nguyện vọng đi theo ngón tay
+
+- Xếp thử, xếp vòng 2, gợi ý chuyển chỗ, thử một thay đổi và nhập danh sách: nói đang làm gì và đã chạy bao nhiêu giây. Không có phần trăm hay tên bước, vì máy chủ không báo tiến độ.
+- Kéo thả nguyện vọng: dòng nhấc lên và đi theo ngón tay, các dòng khác nhường chỗ, số thứ tự đổi ngay trong lúc kéo; tới mép màn hình thì trang cuộn theo. Nút Lên và Xuống giữ nguyên. Người chọn giảm chuyển động không thấy hiệu ứng.
+- Sửa lỗi: chạm vào nửa dưới tay cầm rồi nhích nhẹ không còn đẩy dòng xuống một bậc; đổi thứ tự sau khi cuộn trang không còn làm cả danh sách trượt; dòng «Đã lưu nháp» có chỗ sẵn nên danh sách không nhảy khi máy tự lưu.
+- `web/src/components/ui/DongCho.tsx`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `DESIGN.md`.
+- Tests: `web/tests/px32_cho_lau.test.ts`, `web/tests/phieu_dang_ky.test.ts`.
+
 ## 2026-12-25 — PX31 (web): lời báo gọi tên kết quả, lỗi chỉ cách đi tiếp
 
 - Phiếu đã nộp nói rõ giờ nộp và hạn sửa của chính phiếu đó, dùng dữ liệu đã có; không thu thập thêm gì.
