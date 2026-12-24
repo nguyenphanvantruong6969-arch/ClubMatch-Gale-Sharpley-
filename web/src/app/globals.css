@@ -748,9 +748,10 @@
     .clb-hang > .gy-nhu-cau { grid-column: 1 / -1; }
   }
   /* GG1-a: số và thanh đi cùng một dòng; bảng hẹp thì cuộn ngang chứ không bẻ tên thành từng chữ. */
-  .bang-gon .cot-so { white-space: nowrap; }
+  .bang-gon td.cot-so { white-space: nowrap; }
   .bang-gon .cot-so .seat-bar { inline-size: 3rem; }
-  .bang-gon tbody th { min-inline-size: 7rem; }
+  /* Bảng theo lớp ở điện thoại: bỏ thanh, giữ con số, để vừa bề ngang. */
+  @media (max-width: 26rem) { .bang-gon:not(.bang-ten) .seat-bar { display: none; } }
   .bang-gon.bang-ten tbody th { min-inline-size: 11rem; }
   .bang-gon td .btn { min-inline-size: 9rem; }
   .bang-gon .cot-so .btn { white-space: normal; }
