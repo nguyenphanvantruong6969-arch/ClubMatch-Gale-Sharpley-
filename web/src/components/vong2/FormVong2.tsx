@@ -20,7 +20,7 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
         <p>{ngay.clb_hien_tai ? t("doiClb.dangHoc", { clb: ngay.clb_hien_tai.name }) : t("doiClb.daNha")}</p>
       )}
       {ngay.clb.length === 0 ? <p className="muted">{doi ? t("doiClb.khongMo") : t("khongConCho")}</p> : (
-        <form action={guiVong2Action} className="form-grid">
+        <form action={guiVong2Action} className="form-grid d-chon">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="org" value={org} />
           <input type="hidden" name="term" value={termId} />

@@ -2621,7 +2621,6 @@
       "daTra": "Bạn đã trả chỗ ở {buoi}",
       "daVao": "Bạn đã nhận chỗ ở {clb} ({buoi})",
       "loiMoiVao": "Lời mời vào {clb} ({buoi})",
-      "hienTai": "Câu lạc bộ hiện tại của bạn ở buổi này: {clb}",
       "hienTaiKhong": "Bạn đã trả chỗ ở buổi này.",
       "trangThai": {
         "cho": "Đang chờ trả lời",
@@ -2654,7 +2653,8 @@
     "banVao": "Bạn vào {clb}",
     "viSaoCaoHon": "Vì sao bạn chưa vào nguyện vọng cao hơn:",
     "viSaoChuaVao": "Vì sao bạn chưa vào nguyện vọng nào:",
-    "lucCongBo": "Kết quả lúc công bố (câu lạc bộ hiện tại ở bên dưới)"
+    "lucCongBo": "Kết quả lúc công bố",
+    "banDangO": "Bạn đang ở {clb}"
   },
   "danhSach": {
     "tieuDe": "Danh sách câu lạc bộ",
@@ -3103,7 +3103,8 @@
       "luuY": "Mỗi học kỳ đổi được một lần. Số bốc thăm, điểm và huy chương dùng như vòng 1; câu trả lời khảo sát không ảnh hưởng.",
       "dangMo": "«Cơ hội thứ hai» đang mở: bạn có thể xin đổi sang CLB còn chỗ.",
       "xem": "Xem Cơ hội thứ hai"
-    }
+    },
+    "moTrang": "Chọn câu lạc bộ vòng 2"
   },
   "bs1": {
     "tieuDe": "Khảo sát tuần 3",

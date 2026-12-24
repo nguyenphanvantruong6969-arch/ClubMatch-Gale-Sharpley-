@@ -596,6 +596,7 @@
   .xt-nut { inline-size: 11rem; }
   .xt-mo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   /* GG1 (D): mô tả tối đa 2 dòng ở mọi khổ (đủ chữ trong «Chi tiết»); màn rộng 2 cột. */
+  .xt-ds .xt-viec .xt-nut { inline-size: auto; }
   .xt-ds .xt-mo { display: -webkit-box; -webkit-line-clamp: 2; }
   @media (min-width: 64rem) { .xt-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-xl); border-block-end: 0; } .xt-ds .xt-row { grid-template-columns: minmax(0, 1fr); align-content: space-between; } }
   .xt-loc { align-items: center; min-block-size: var(--tap); }
@@ -641,6 +642,10 @@
   @media (min-width: 48rem) { .d-hang .notice-item, .d-hang > .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-lg); align-items: center; } .d-hang .notice-item > * { grid-column: 1; } .d-hang .notice-item > .notice-actions { grid-column: 2; grid-row: 1 / span 4; margin: 0; } }
   .d-hang .notice-actions { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-md); align-items: center; }
   .d-hang .notice-actions .link-btn { color: var(--text-2); }
+  .d-chon.form-grid { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-content: start; }
+  .d-chon > :is(.btn, .muted) { grid-column: 1 / -1; justify-self: start; }
+  /* Danh sách đứng đầu cột: kẻ trên của `.hai-cot` là đủ, không kẻ đôi. */
+  .hai-cot > .cot-chinh > .notice-list:first-child > .notice-item:first-child { border-block-start: 0; }
   .reg-xep, .reg-xem { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-md); align-items: start; }
   .reg-xep > div, .reg-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); align-content: start; }
   .reg-review > .btn { justify-self: start; }

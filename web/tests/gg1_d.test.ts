@@ -38,7 +38,7 @@ describe("GG1 kết quả của học sinh", () => {
     datRest(b);
     const h = await ve(import(`${S}/s/[org]/ket-qua/page`));
     const t = thay(h);
-    for (const s of ["Chưa có chỗ ở buổi này", "Vì sao bạn chưa vào nguyện vọng cao hơn", "Nhận chỗ", "Trả lời trước", "412", "gửi đến", "Đang xem", "vắng không phép 2 trong 3 buổi", "Buổi đầu tiên ở phòng A204"]) expect(t, s).toContain(s);
+    for (const s of ["Bạn đang ở Cầu lông", "Kết quả lúc công bố", "Chọn câu lạc bộ vòng 2", "Chưa có chỗ ở buổi này", "Vì sao bạn chưa vào nguyện vọng cao hơn", "Nhận chỗ", "Trả lời trước", "412", "gửi đến", "Đang xem", "vắng không phép 2 trong 3 buổi", "Buổi đầu tiên ở phòng A204"]) expect(t, s).toContain(s);
     for (const s of ["Sai ở chỗ nào?", "Tự kiểm tra xem", "Tải lịch (.ics)", "Trả chỗ của bạn", "Bạn thấy kết quả của mình thế nào?"]) {
       expect(h, s).toContain(s);
       expect(t, s).not.toContain(s);
@@ -47,6 +47,7 @@ describe("GG1 kết quả của học sinh", () => {
     for (const n of ['name="nhan"', 'name="xac_nhan"', 'name="noi_dung"', 'name="gia_tri"']) expect(h, n).toContain(n);
     expect(dem(t, "btn-primary")).toBe(1);
     expect(t).toContain('id="danh-sach-cho"');
+    expect(t.indexOf("Bạn đang ở Cầu lông")).toBeLessThan(t.indexOf("Kết quả lúc công bố"));
   });
 });
 
@@ -86,6 +87,10 @@ describe("GG1 các trang phụ của học sinh", () => {
     const t = thay(h);
     expect(t).toContain("table-wrap bang-du");
     expect(t).toContain("1 chờ duyệt");
+    expect(t).toContain("Đổi ngày");
+    expect(t).not.toContain('type="date"');
+    expect(h).toContain("bang-dd");
+    expect(h).toContain("ten-phu");
     expect(t).not.toContain('name="tieu_de"');
     expect(h).toContain('name="tieu_de"');
     expect(h).toContain('name="nhap"');

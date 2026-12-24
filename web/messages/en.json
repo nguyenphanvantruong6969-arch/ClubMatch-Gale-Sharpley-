@@ -2621,7 +2621,6 @@
       "daTra": "You gave up your seat on {buoi}",
       "daVao": "You accepted a seat in {clb} ({buoi})",
       "loiMoiVao": "Offer for {clb} ({buoi})",
-      "hienTai": "Your current club in this session: {clb}",
       "hienTaiKhong": "You gave up your seat in this session.",
       "trangThai": {
         "cho": "Waiting for your reply",
@@ -2654,7 +2653,8 @@
     "banVao": "You're in {clb}",
     "viSaoCaoHon": "Why your higher choices did not work out:",
     "viSaoChuaVao": "Why none of your choices worked out:",
-    "lucCongBo": "Result when published (your current club is below)"
+    "lucCongBo": "Result when published",
+    "banDangO": "You are now in {clb}"
   },
   "danhSach": {
     "tieuDe": "Club lists",
@@ -3103,7 +3103,8 @@
       "luuY": "You can change once per term. Lottery numbers, scores and medals are the same as round 1; survey answers have no effect.",
       "dangMo": "\"Second chance\" is open: you can ask to move to a club with free seats.",
       "xem": "Open Second chance"
-    }
+    },
+    "moTrang": "Choose round 2 clubs"
   },
   "bs1": {
     "tieuDe": "Week 3 survey",

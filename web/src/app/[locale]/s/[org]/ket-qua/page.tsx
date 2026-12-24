@@ -116,17 +116,21 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           {danhSachCho && coLoiMoi && <DanhSachCho {...danhSachCho} phan="loiMoi" />}
-          {coVong2 && (
-            <div>
-              <ThongBao loai="info" tieuDe={b2("tieuDe")} />
-              <p><a className={coLoiMoi ? "btn btn-secondary btn-small" : "btn btn-primary btn-small"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("nop")}</a></p>
-            </div>
-          )}
-          {coDoiClb && (
-            <div>
-              <ThongBao loai="info" tieuDe={b2("doiClb.dangMo")} />
-              <p><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a></p>
-            </div>
+          {(coVong2 || coDoiClb) && (
+            <ul className="list-rows">
+              {coVong2 && (
+                <li className="list-row">
+                  <span>{b2("tieuDe")}</span>
+                  <a className={coLoiMoi ? "btn btn-secondary btn-small" : "btn btn-primary btn-small"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</a>
+                </li>
+              )}
+              {coDoiClb && (
+                <li className="list-row">
+                  <span>{b2("doiClb.dangMo")}</span>
+                  <a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a>
+                </li>
+              )}
+            </ul>
           )}
           <NhacVang locale={locale} dong={diemDanh} tenClb={ten} />
         {d.ngay.map((n) => {
@@ -134,13 +138,25 @@ export default async function Page({ params, searchParams }: {
           if (!x) return null;
           const chinh = x.lines.find((l) => l.club_id === x.club_id && (l.outcome === "ACCEPTED" || l.outcome === "FALLBACK"));
           const cao = lyDoCaoHon(x);
-          const coBocTham = boc !== null && (chinh?.reason === "LOTTERY" || cao.some((l) => l.reason === "LOTTERY"));
+          const daDoi = doi.some((c) => c.day_id === n.id);
+        const nay = hienTai.get(n.id) ?? null;
+        const coBocTham = boc !== null && (chinh?.reason === "LOTTERY" || cao.some((l) => l.reason === "LOTTERY"));
           return (
             <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
               <h2 id={`buoi-${n.id}`}>{n.label}</h2>
               <figure className="result-block ket-qua-the">
-                {doi.some((c) => c.day_id === n.id) && <figcaption className="eyebrow">{t("lucCongBo")}</figcaption>}
-                {x.club_id ? (
+                {daDoi ? (
+                  <>
+                    <h3 className="result-club">{nay ? t("banDangO", { clb: ten(nay) }) : t("cho.hienTaiKhong")}</h3>
+                    <p className="eyebrow">{t("lucCongBo")}</p>
+                    <p>
+                      {x.club_id ? t("banVao", { clb: ten(x.club_id) }) : t("chuaCoCho")}
+                      {x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}
+                    </p>
+                    {chinh && <p className="muted">{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                    {!x.club_id && !nay && <p>{t("chuaCoChoGiaiThich")}</p>}
+                  </>
+                ) : x.club_id ? (
                   <>
                     <h3 className="result-club">{t("banVao", { clb: ten(x.club_id) })}</h3>
                     <p className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
@@ -195,9 +211,6 @@ export default async function Page({ params, searchParams }: {
                   <p>{k.club_id ? k.reason || b2("ketQua.daXep", { nv: k.rank ?? 0 }) : b2("ketQua.chuaCoChoGiaiThich")}</p>
                 </div>
               ))}
-              {doi.some((c) => c.day_id === n.id) && (
-                <ThongBao loai="info" tieuDe={hienTai.get(n.id) ? t("cho.hienTai", { clb: ten(hienTai.get(n.id) ?? null) }) : t("cho.hienTaiKhong")} />
-              )}
             </section>
           );
         })}
