@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { ghiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
+import HangGap from "./HangGap";
 import { BUOI_MAX, ngayHien, type NhatKy } from "@/lib/phan_bo/cong_cu_clb";
 
 /** QL3: nội dung, địa điểm, thời lượng của buổi đang chọn (kế hoạch nếu là ngày tới), ngay trên màn hình điểm danh. */
@@ -7,9 +8,9 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   const b = d.buoi.find((x) => x.ngay === ngay);
   const toi = ngay > d.hom_nay;
+  const tomTat = [b?.dia_diem, b?.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", ");
   return (
-    <details className="gy-mo" open={toi}>
-      <summary>{toi ? t("keHoach") : t("nhatKy")}</summary>
+    <HangGap nhom="buoi" ten={toi ? t("keHoach") : t("nhatKy")} tinhTrang={tomTat || (b?.noi_dung ? t("daGhi") : t("chuaGhi"))}>
       <form action={ghiBuoiAction} className="form-grid" key={ngay}>
         {an}
         <div className="field">
@@ -26,9 +27,9 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
           <input id="b-phut" name="so_phut" type="number" min={1} max={BUOI_MAX.soPhut} defaultValue={b?.so_phut ?? ""} />
           <span className="hint">{t("soPhutGoiY")}</span>
         </div>
-        <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("luu")}</button></div>
+        <div className="row-actions"><button className="btn btn-secondary" type="submit">{toi ? t("luuKeHoach") : t("luu")}</button></div>
       </form>
-    </details>
+    </HangGap>
   );
 }
 
@@ -40,8 +41,7 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
   if (ds.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   return (
-    <details className="gy-mo">
-      <summary>{t(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi", { n: ds.length })}</summary>
+    <HangGap nhom="ca-ky" ten={t(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi")} tinhTrang={t("soBuoi", { n: ds.length })}>
       <ul className="notice-list">
         {ds.map((ngay) => {
           const b = ngayGhi.get(ngay) ?? { ngay, noi_dung: "", dia_diem: "", so_phut: null };
@@ -65,6 +65,6 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
           );
         })}
       </ul>
-    </details>
+    </HangGap>
   );
 }

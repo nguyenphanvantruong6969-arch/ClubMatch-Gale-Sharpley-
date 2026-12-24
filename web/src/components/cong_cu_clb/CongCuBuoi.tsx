@@ -1,14 +1,19 @@
+import { getTranslations } from "next-intl/server";
 import BanCanSuMuc from "./BanCanSuMuc";
 import { DsNhatKy } from "./NhatKyBuoi";
 import XacNhanThamGia from "./XacNhanThamGia";
+import LichSuDiemDanh from "@/components/diem_danh/LichSuDiemDanh";
 import type { BanCanSu, NhatKy, ThamGiaClb } from "@/lib/phan_bo/cong_cu_clb";
 import type { DiemDanhClb } from "@/lib/phan_bo/diem_danh";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 
-/** QL3..QL5: phần ít dùng của một CLB, gấp lại dưới phần điểm danh (một việc chính mỗi màn hình). */
+/** D6, QL3..QL5: phần của cả học kỳ, mỗi mục một hàng gấp dưới phần điểm danh (một việc chính mỗi màn hình). */
 export default async function CongCuBuoi({ locale, org, ve, d, nhatKy, ban, thamGia }: {
   locale: string; org: string; ve: "a" | "t"; d: DiemDanhClb; nhatKy: NhatKy | null; ban: BanCanSu | null; thamGia: ThamGiaClb | null;
 }) {
+  const coHang = d.buoi_gan_day.length > 0 || (nhatKy && (nhatKy.buoi.length > 0 || (nhatKy.nghi ?? []).length > 0)) || ban || (thamGia && thamGia.hoc_sinh.length > 0);
+  if (!coHang) return null;
+  const t = await getTranslations({ locale, namespace: "diemDanh" });
   const an = (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -20,10 +25,14 @@ export default async function CongCuBuoi({ locale, org, ve, d, nhatKy, ban, tham
     </>
   );
   return (
-    <section className="section">
+    <section className="section" aria-labelledby="ca-ky">
+      <h2 id="ca-ky">{t("caKy")}</h2>
+      <div className="hang-gap-ds">
+      <LichSuDiemDanh locale={locale} d={d} />
       {nhatKy && <DsNhatKy locale={locale} d={nhatKy} />}
       {ban && <BanCanSuMuc locale={locale} d={ban} hocSinh={d.hoc_sinh} mo={moChoGiaiDoan(d.term.phase)} an={an} />}
       {thamGia && <XacNhanThamGia locale={locale} d={thamGia} an={an} />}
+      </div>
     </section>
   );
 }
