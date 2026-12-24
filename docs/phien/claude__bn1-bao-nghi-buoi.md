@@ -11,9 +11,9 @@ BN1 (web): a teacher cancels a session or changes its room in one step; the club
 - [ ] CI green on the current head, then merge
 
 ## Current state (overwrite each handoff)
-- PR #164 open. Last code head 2e157fa (main with UX1 merged in, CHANGELOG conflict resolved), mergeable.
-- Checks: web 1375 tests, BN1 SQL 80, lint, typecheck, build, kiem_nhanh 7/7 pass locally; full local RLS passed (2510) before the merge.
-- CI on 2e157fa: all finished jobs green; RLS matrix, web and CodeQL jobs were still queued. A docs-only commit (this file) restarts CI.
+- PR #164 open, not merged. 5767e1b was green (43/43), no conflict, UI PASS; the merge call was denied by the auto mode permission check.
+- At 11:49 UTC another Claude session pushed b438b75 to this branch (merge of main with PR #167, DR1). This session did not write it.
+- CI was running again on b438b75; this handoff commit restarts it.
 
 ## Decisions and gotchas (keep short)
 - Change and club message are one transaction; pressing twice sends once.
@@ -27,9 +27,10 @@ BN1 (web): a teacher cancels a session or changes its room in one step; the club
 `tests/test_bn1_nghi_buoi.py`, `web/tests/bn1_nghi_buoi.test.ts`, `.github/workflows/web.yml`, CHANGELOG, TIEN_DO, registry.
 
 ## Next steps (ordered)
-1. On CI green with no conflict: merge PR #164. If the permission check blocks the merge, leave it for Truong.
-2. Unsubscribe; send the planner `session_01YVAyu1AmD89Q9Yvudj5vYp` one line with the result.
-3. Needs Truong: run the migration on the main Neon branch, after the XT1 and TH1 ones.
+1. Do not try the merge by another way. When CI is green with no conflict, leave PR #164 for Truong to merge.
+2. After the merge: unsubscribe; send the planner `session_01YVAyu1AmD89Q9Yvudj5vYp` one line.
+3. Needs Truong: merge PR #164; run the BN1 migration on the main Neon branch, after the XT1, TH1 and DR1 ones.
+4. Open offer to Truong: shorten BN1 copy (would change screens, so a new UI audit).
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
@@ -37,3 +38,4 @@ BN1 (web): a teacher cancels a session or changes its room in one step; the club
 | 2026-12-24 | Opus | Protocol and handoff | Coder session started from this plan |
 | 2026-12-24 | Sonnet | Lots 1 and 2 | diem_danh and diem_danh_ho redefined only to return buoi_da_nghi; reopening a past date sends no message |
 | 2026-12-24 | Sonnet | PR #164, UI audit round 1 fixed and passed, main merged | waiting on CI |
+| 2026-12-24 | Sonnet | Merge denied by permission check; branch head moved by another session | left for Truong |
