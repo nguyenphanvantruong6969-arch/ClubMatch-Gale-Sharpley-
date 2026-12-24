@@ -630,6 +630,12 @@
   .reg .tile-desc.gon { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .reg .tile-state { min-inline-size: 0; }
   @media (max-width: 29.99rem) { .reg .tile { grid-template-columns: minmax(0, 1fr) auto; padding-inline: var(--s-sm); } .reg .tile-mark { display: none; } }
+  /* GG1 (D): các khối ngang hàng (buổi, câu lạc bộ) đứng cạnh nhau khi đủ rộng; hàng có nút: chữ trái, nút phải. */
+  .d-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-lg) var(--s-xl); align-items: start; }
+  .d-luoi > * { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); align-content: start; min-inline-size: 0; }
+  .d-luoi .btn, .d-gon { justify-self: start; }
+  .d-luoi select { inline-size: 100%; }
+  @media (min-width: 48rem) { .d-hang .notice-item, .d-hang > .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-lg); align-items: center; } .d-hang .notice-item > * { grid-column: 1; } .d-hang .notice-item > .notice-actions { grid-column: 2; grid-row: 1 / span 4; margin: 0; } }
   .reg-xep, .reg-xem { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-md); align-items: start; }
   .reg-xep > div, .reg-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); align-content: start; }
   .reg-review > .btn { justify-self: start; }

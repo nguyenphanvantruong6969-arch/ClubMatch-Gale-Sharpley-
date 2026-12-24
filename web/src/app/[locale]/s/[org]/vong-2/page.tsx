@@ -41,12 +41,12 @@ export default async function Page({ params, searchParams }: {
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const kq = await docKetQuaCuaToi(p.rest, o.data.id);
-  const ve = <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{b("veKetQua")}</a>;
+  const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {b("veKetQua")}</a>;
   const khong = (
     <div className="wrap page portal">
       <div className="page-head"><p className="eyebrow">{o.data.name}</p><h1>{b("tieuDe")}</h1></div>
       <ThongBao loai="info" tieuDe={b("khongCo")} />
-      <p>{ve}</p>
+      {ve}
     </div>
   );
   if (!kq.ok || !kq.data) return khong;
@@ -64,6 +64,7 @@ export default async function Page({ params, searchParams }: {
   const fmt = (x: string) => x.slice(0, 16).replace("T", " ");
   return (
     <div className="wrap page portal">
+      {ve}
       <div className="page-head">
         <p className="eyebrow">{o.data.name} · {kq.data.hocKy.name}</p>
         <h1>{d ? b("tieuDe") : b("doiClb.tieuDe")}</h1>
@@ -76,9 +77,11 @@ export default async function Page({ params, searchParams }: {
             : !d.dang_mo ? <ThongBao loai="info" tieuDe={b("daDong")} />
             : d.het_han ? <p className="muted">{b("hanNop", { han: fmt(d.het_han) })}</p> : null}
           {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b("khongCo")} /> : (
-            d.ngay.map((n) => (
-              <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} />
-            ))
+            <div className="d-luoi">
+              {d.ngay.map((n, i) => (
+                <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} chinh={i === 0} />
+              ))}
+            </div>
           )}
           <p className="muted">{b("luuY")}</p>
         </>
@@ -102,14 +105,13 @@ export default async function Page({ params, searchParams }: {
             : dd.het_han ? <p className="muted">{b("hanNop", { han: fmt(dd.het_han) })}</p> : null}
           {dd.trang_thai !== "cong_bo" && (dd.ngay.length === 0
             ? <ThongBao loai="info" tieuDe={dd.da_doi ? b("doiClb.daDoiTrongKy") : b("doiClb.khongThuocDien")} />
-            : dd.ngay.map((n) => (
+            : <div className="d-luoi">{dd.ngay.map((n, i) => (
               <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={null} phamVi="doi_clb"
-                dangMo={dd.dang_mo && dd.trang_thai === "mo"} />
-            )))}
+                dangMo={dd.dang_mo && dd.trang_thai === "mo"} chinh={!d && i === 0} />
+            ))}</div>)}
           <p className="muted">{b("doiClb.luuY")}</p>
         </section>
       )}
-      <p>{ve}</p>
     </div>
   );
 }
