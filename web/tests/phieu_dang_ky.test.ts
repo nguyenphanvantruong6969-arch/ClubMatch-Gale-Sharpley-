@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { danhSachCachDat, macDinh, type Loai, type TrangThaiNgay } from "../src/lib/hoc_ky/huy_chuong";
 import {
-  CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, boKhoiDanhSach, chiSoTha, clbNhanHuyChuong, conLai, datHuyChuongVaoO, dichChuyen, dua,
-  dungLaiPhieu, kiemTraNop, mucCho, phieuRong, themVaoDanhSach, thanhPayload,
+  CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, boKhoiDanhSach, clbNhanHuyChuong, conLai, datHuyChuongVaoO, dichChuyen, dua,
+  dungLaiPhieu, kiemTraNop, mucCho, nhuongCho, phieuRong, themVaoDanhSach, thanhPayload, viTriKeo,
 } from "../src/lib/hoc_ky/phieu_dang_ky";
 
 const loai = (m: Record<string, Loai>) => (id: string) => m[id] ?? "LIMITED";
@@ -56,13 +56,28 @@ describe("danh sách xếp hạng", () => {
     expect(dichChuyen(ds, 0, -1)).toBe(ds);
     expect(dichChuyen(ds, 1, 1)).toBe(ds);
   });
-  it("kéo-thả: dua() và chiSoTha()", () => {
+  it("kéo-thả: dua()", () => {
     expect(dua(["a", "b", "c", "d"], 0, 2)).toEqual(["b", "c", "a", "d"]);
     expect(dua(["a", "b", "c"], 2, 0)).toEqual(["c", "a", "b"]);
     expect(dua(["a", "b"], 0, 9)).toEqual(["b", "a"]);
-    expect(chiSoTha([10, 30, 50], 5)).toBe(0);
-    expect(chiSoTha([10, 30, 50], 35)).toBe(2);
-    expect(chiSoTha([10, 30, 50], 999)).toBe(2);
+  });
+  // PX32: mỗi dòng cao 40, hở 8; dòng giữa cao 80 (tên dài xuống hàng).
+  const khung = [{ tren: 0, cao: 40 }, { tren: 48, cao: 80 }, { tren: 136, cao: 40 }];
+  it("kéo-thả: viTriKeo() đổi chỗ khi mép dòng qua giữa dòng bên cạnh", () => {
+    expect(viTriKeo(khung, 1, 0)).toBe(1); // bấm giữ, chưa kéo
+    expect(viTriKeo(khung, 0, 47)).toBe(0);
+    expect(viTriKeo(khung, 0, 49)).toBe(1);
+    expect(viTriKeo(khung, 0, 999)).toBe(2);
+    expect(viTriKeo(khung, 2, -47)).toBe(2);
+    expect(viTriKeo(khung, 2, -49)).toBe(1);
+    expect(viTriKeo(khung, 2, -999)).toBe(0);
+    expect(viTriKeo([], 0, 10)).toBe(0);
+  });
+  it("kéo-thả: nhuongCho() dời đúng bằng chỗ của dòng đang kéo, và chỉ các dòng nằm giữa", () => {
+    expect([0, 1, 2].map((i) => nhuongCho(khung, 0, 1, i))).toEqual([0, -48, 0]);
+    expect([0, 1, 2].map((i) => nhuongCho(khung, 1, 0, i))).toEqual([88, 0, 0]);
+    expect([0, 1, 2].map((i) => nhuongCho(khung, 2, 0, i))).toEqual([48, 48, 0]);
+    expect([0, 1, 2].map((i) => nhuongCho(khung, 1, 1, i))).toEqual([0, 0, 0]);
   });
   it("còn mặc định: đổi thứ tự suy lại huy chương; đã chỉnh tay: giữ, không dồn", () => {
     const l = loai({});

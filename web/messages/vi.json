@@ -8,7 +8,9 @@
     "dangTai": "Đang tải",
     "vanDangTai": "Vẫn đang tải trang.",
     "taiLai": "Tải lại",
-    "dangXuLy": "Đang xử lý"
+    "dangXuLy": "Đang xử lý",
+    "daChay": "Đã chạy {s} giây.",
+    "daChayPhut": "Đã chạy {p} phút {s} giây."
   },
   "nav": {
     "label": "Mục chính",
@@ -1188,6 +1190,7 @@
       "hatGiong": "Hạt giống bốc thăm là {seed} và đã khoá cho cả học kỳ, nên cùng một dữ liệu luôn cho cùng một kết quả.",
       "hatGiongChua": "Hạt giống bốc thăm đã được khoá từ lúc mở cổng và sẽ hiện ở đây sau khi cổng đóng. Trước lúc đó không ai xem được, kể cả quản trị.",
       "xepNut": "Xếp thử",
+      "dangXep": "Đang xếp thử cả trường, tối đa khoảng một phút.",
       "xepGhiChu": "Mỗi lần xếp thử mất tối đa khoảng một phút, và học sinh không thấy kết quả xếp thử.",
       "lanXep": "Các lần xếp",
       "chuaCo": "Chưa có lần xếp nào. Kết quả xếp thử đầu tiên sẽ hiện ở đây.",
@@ -1470,7 +1473,8 @@
       "soCho": "Số chỗ",
       "chonClb": "Chọn câu lạc bộ",
       "thuNut": "Xếp lại với thay đổi này",
-      "dangXep": "Đang xếp lại",
+      "thuGhiChu": "Mỗi lần thử mất tối đa khoảng một phút.",
+      "dangXep": "Đang xếp lại cả trường với thay đổi này.",
       "thuKq": "Khi chuyển {k} chỗ từ {tu} sang {den}, số vào nguyện vọng 1 đổi từ {a} thành {b}, còn số không vào câu lạc bộ đã chọn đổi từ {c} thành {d}. Có {u} {dv} tốt hơn và {v} kém hơn.",
       "thieuTieuDe": "Câu lạc bộ nào thiếu chỗ, câu lạc bộ nào thừa chỗ?",
       "cg": {
@@ -2444,7 +2448,7 @@
       "doc": "Đọc",
       "xemTruoc": "Xem trước",
       "nhap": "Ghi {n} học sinh",
-      "dangXuLy": "Đang kiểm tra…",
+      "dangXuLy": "Đang xử lý danh sách {n} học sinh.",
       "cot": "Cột nhận được",
       "dong": "Dòng",
       "email": "Email",
@@ -3193,6 +3197,7 @@
       "dongGhiChu": "Cần đóng trước khi xếp để danh sách không đổi giữa chừng.",
       "xep": "Xếp thử vòng 2",
       "xepGhiChu": "Có thể xếp thử nhiều lần. Học sinh chỉ thấy kết quả sau khi công bố.",
+      "dangXep": "Đang xếp vòng 2, tối đa khoảng một phút.",
       "xemTruoc": "Xem trước kết quả",
       "chuaXep": "Chưa có lần xếp vòng 2.",
       "lanMoi": "Lần xếp mới nhất lúc {luc} có {xep} học sinh được xếp và {chua} học sinh chưa có chỗ.",

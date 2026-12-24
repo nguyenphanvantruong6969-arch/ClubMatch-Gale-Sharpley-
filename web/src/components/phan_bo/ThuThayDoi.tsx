@@ -3,6 +3,7 @@
 import { startTransition, useActionState } from "react";
 import BangDoi, { type CotDoi, type DongDoi } from "@/components/phan_bo/BangDoi";
 import Button from "@/components/ui/Button";
+import DongCho from "@/components/ui/DongCho";
 
 /** Kết quả đã dịch ở máy chủ: `loi` hoặc `cau` + bảng. */
 export interface KqThu { loi?: string; cau?: string; dong?: DongDoi[]; cot?: CotDoi }
@@ -11,7 +12,7 @@ export interface KqThu { loi?: string; cau?: string; dong?: DongDoi[]; cot?: Cot
 export default function ThuThayDoi({ action, an, nhom, nhan }: {
   action: (truoc: KqThu | null, f: FormData) => Promise<KqThu>; an: Record<string, string>;
   nhom: { buoi: string; clb: { ma: string; ten: string }[] }[];
-  nhan: { tu: string; den: string; k: string; chon: string; nut: string; dang: string };
+  nhan: { tu: string; den: string; k: string; chon: string; nut: string; dang: string; ghiChu: string };
 }) {
   const [kq, gui, dang] = useActionState(action, null);
   return (
@@ -37,8 +38,9 @@ export default function ThuThayDoi({ action, an, nhom, nhan }: {
           <label htmlFor="gy-k">{nhan.k}</label>
           <input id="gy-k" name="k" type="number" inputMode="numeric" required min={1} max={999} step={1} defaultValue={1} />
         </div>
-        <Button type="submit" kieu="secondary" pending={dang} nhanDangXuLy={nhan.dang}>{nhan.nut}</Button>
+        <Button type="submit" kieu="secondary" pending={dang}>{nhan.nut}</Button>
       </form>
+      <p><DongCho viec={nhan.dang} dang={dang}>{nhan.ghiChu}</DongCho></p>
       <div aria-live="polite" className="gy-thu-kq" aria-busy={dang || undefined}>
         {kq?.loi && <p className="field-error">{kq.loi}</p>}
         {kq?.cau && <p className="gy-ket-thu">{kq.cau}</p>}

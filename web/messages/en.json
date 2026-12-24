@@ -8,7 +8,9 @@
     "dangTai": "Loading",
     "vanDangTai": "Still loading the page.",
     "taiLai": "Reload",
-    "dangXuLy": "Working"
+    "dangXuLy": "Working",
+    "daChay": "{s} seconds so far.",
+    "daChayPhut": "{p} min {s} s so far."
   },
   "nav": {
     "label": "Main sections",
@@ -1188,6 +1190,7 @@
       "hatGiong": "The lottery seed is {seed} and is locked for the whole term, so the same data always gives the same result.",
       "hatGiongChua": "The lottery seed was locked when registration opened and will appear here after registration closes. Until then nobody can see it, not even admins.",
       "xepNut": "Run a trial allocation",
+      "dangXep": "Allocating the whole school, up to about a minute.",
       "xepGhiChu": "A trial run takes from a few seconds to a minute, and students do not see the results.",
       "lanXep": "Allocation runs",
       "chuaCo": "No runs yet. The first trial run will appear here.",
@@ -1470,7 +1473,8 @@
       "soCho": "Seats",
       "chonClb": "Choose a club",
       "thuNut": "Run with this change",
-      "dangXep": "Running again",
+      "thuGhiChu": "Each try takes up to about a minute.",
+      "dangXep": "Allocating the whole school again with this change.",
       "thuKq": "Moving {k} seats from {tu} to {den}: first choice from {a} to {b}, none of their chosen clubs from {c} to {d}. {u} {dv} up, {v} down.",
       "thieuTieuDe": "Which clubs are short of seats, and which have too many?",
       "cg": {
@@ -2444,7 +2448,7 @@
       "doc": "Read",
       "xemTruoc": "Preview",
       "nhap": "Save {n} students",
-      "dangXuLy": "Checking…",
+      "dangXuLy": "Processing the list of {n} students.",
       "cot": "Columns found",
       "dong": "Row",
       "email": "Email",
@@ -3193,6 +3197,7 @@
       "dongGhiChu": "Close before running so lists cannot change midway.",
       "xep": "Run round 2 trial",
       "xepGhiChu": "Run as many trials as you like. Students see nothing until you publish.",
+      "dangXep": "Allocating round 2, up to about a minute.",
       "xemTruoc": "Preview",
       "chuaXep": "No round 2 run yet.",
       "lanMoi": "The latest run at {luc} placed {xep} students and left {chua} without a seat.",

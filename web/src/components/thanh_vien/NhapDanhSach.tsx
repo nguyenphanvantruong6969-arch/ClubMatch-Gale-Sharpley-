@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import { docDanhSach, type DongNhap, type KetQuaDoc } from "@/lib/thanh_vien/csv";
 import type { Kq } from "@/lib/db/rest";
@@ -71,7 +72,7 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
           ) : (
             <>
               <p className="muted">{chu.cot}: {Object.entries(phan.kq.cot).map(([k, v]) => `${v} → ${chu[k === "full_name" ? "ten" : k === "class_name" ? "lop" : k === "student_code" ? "ma" : "email"]}`).join(", ")}</p>
-              {dang && <p className="muted">{chu.dangXuLy}</p>}
+              {dang && <p><DongCho dang viec={thay(chu.dangXuLy, { n: phan.kq.rows.length })} /></p>}
               {phan.may && !phan.may.ok && loiDong.size === 0 && (
                 <div className="notice notice-err" role="alert"><p>{loiChu(phan.may.errors[0]?.code ?? "loi_chung", phan.may.errors[0]?.params ?? {})}</p></div>
               )}
