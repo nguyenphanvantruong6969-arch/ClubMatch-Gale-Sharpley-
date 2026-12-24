@@ -3113,7 +3113,7 @@
     "daDong": "The survey closed on {ngay}.",
     "hanDong": "The survey closes on {ngay}. You can change your answers until then.",
     "khongCoClb": "You have no club this term, so there is no survey for you.",
-    "clb": "Club {ten}",
+    "clb": "{ten}",
     "cauHaiLong": "How satisfied are you with this club?",
     "diem": {
       "1": "Very dissatisfied",

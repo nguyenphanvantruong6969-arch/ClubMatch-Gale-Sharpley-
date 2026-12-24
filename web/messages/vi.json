@@ -3113,7 +3113,7 @@
     "daDong": "Khảo sát đã đóng từ ngày {ngay}.",
     "hanDong": "Khảo sát đóng ngày {ngay}. Trước đó bạn vẫn sửa được câu trả lời.",
     "khongCoClb": "Bạn chưa có câu lạc bộ trong học kỳ này nên không có khảo sát.",
-    "clb": "Câu lạc bộ {ten}",
+    "clb": "{ten}",
     "cauHaiLong": "Bạn hài lòng với câu lạc bộ này ở mức nào?",
     "diem": {
       "1": "Rất không hài lòng",
