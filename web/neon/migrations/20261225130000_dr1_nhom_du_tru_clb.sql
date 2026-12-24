@@ -82,11 +82,14 @@ as $$
 $$;
 revoke all on function app.dau_van_tay_xep(uuid) from public;
 
--- ------------------------------------------------------------------ kiem_tra_chuyen (than ham A5, them dieu kien DR1)
+-- ------------------------------------------------------------------ kiem_tra_chuyen (than ham LT4, ban moi nhat; them khoi DR1)
 -- chuyen_giai_doan goi ham nay nen khong phai dinh nghia lai.
-create or replace function public.kiem_tra_chuyen(p_term uuid, p_to text) returns jsonb
-language plpgsql stable security definer set search_path = ''
-as $$
+CREATE OR REPLACE FUNCTION public.kiem_tra_chuyen(p_term uuid, p_to text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
 declare
   t        public.term%rowtype;
   v_status text;
@@ -101,12 +104,12 @@ declare
   v_chua_ky boolean := false;
 begin
   select * into t from public.term where id = p_term;
-  if not found or not (public.is_platform_admin() or public.has_role(t.org_id, array['school_admin'])) then
+  if not found or not (app.pa_mo_khoa(t.org_id) or public.has_role(t.org_id, array['school_admin'])) then
     return jsonb_build_object('ok', false, 'data', null,
       'errors', jsonb_build_array(jsonb_build_object('code', 'khong_du_quyen', 'params', '{}'::jsonb)));
   end if;
   select status into v_status from public.organization where id = t.org_id;
-  if v_status <> 'active' and not public.is_platform_admin() then
+  if v_status <> 'active' and not app.pa_mo_khoa(t.org_id) then
     return jsonb_build_object('ok', false, 'data', null,
       'errors', jsonb_build_array(jsonb_build_object('code', 'truong_chua_hoat_dong', 'params', '{}'::jsonb)));
   end if;
@@ -181,6 +184,7 @@ begin
       errs := errs || jsonb_build_object('code', 'giu_cho_vuot_cho',
         'params', jsonb_build_object('clb', r.name, 'n', r.n, 'suc_chua', r.capacity));
     end loop;
+    -- het DR1
   elsif k = 'ALLOCATED>PUBLISHED' then
     if t.allocation_done_at is null then errs := errs || jsonb_build_object('code', 'chua_co_lan_xep', 'params', '{}'::jsonb); end if;
   elsif k = 'APPEAL>MONITORING' then
@@ -195,4 +199,4 @@ begin
     return jsonb_build_object('ok', false, 'data', null, 'errors', errs);
   end if;
   return jsonb_build_object('ok', true, 'data', jsonb_build_object('phase', p_to, 'warnings', '[]'::jsonb), 'errors', '[]'::jsonb);
-end $$;
+end $function$;

@@ -11,7 +11,8 @@ import os
 
 import pytest
 
-from test_w2_rls import ROOT, U, _as, pg  # noqa: F401
+from test_lt4_mo_khoa_khan import DONG, _mo
+from test_w2_rls import ORG1, ROOT, U, _as, pg  # noqa: F401
 from test_w3_rls import G, _sub, du_lieu_w3  # noqa: F401
 
 MIG = sorted(glob.glob(os.path.join(ROOT, "web", "neon", "migrations", "*_dr1_nhom_du_tru_clb.sql")))
@@ -182,3 +183,39 @@ def test_hoc_sinh_khong_con_hoc_khong_tinh(pg):  # noqa: F811
     nghi = " update public.membership set status = 'left' where id = %s;" % _ms("s2")
     thu, chuyen = _thu_va_chuyen(pg, _nen(cho=1) + nghi)
     assert thu["ok"] is True and chuyen["ok"] is True, (thu, chuyen)
+
+
+# ------------------------------------------------------------------ LT4: quản trị nền tảng chỉ vào khi mở khoá khẩn
+def _z1(pg, pre):  # noqa: F811
+    body = ("select 'thu=' || (public.kiem_tra_chuyen('%(t)s', 'ALLOCATED'))::text; "
+            "select 'chuyen=' || (public.chuyen_giai_doan('%(t)s', 'ALLOCATED'))::text;") % {"t": G["TD"]}
+    rc, out, err = _as(pg, "z1", pre, body)
+    assert rc == 0, err
+    return json.loads(_gia_tri(out, "thu")[0]), json.loads(_gia_tri(out, "chuyen")[0])
+
+
+def test_quan_tri_nen_tang_khong_mo_khoa_thi_khong_du_quyen(pg):  # noqa: F811
+    for kq in _z1(pg, DONG):
+        assert kq["ok"] is False and [e["code"] for e in kq["errors"]] == ["khong_du_quyen"], kq
+
+
+def test_quan_tri_nen_tang_da_mo_khoa_thi_duoc(pg):  # noqa: F811
+    thu, chuyen = _z1(pg, DONG + _mo(ORG1))
+    assert thu["ok"] is True and chuyen["ok"] is True, (thu, chuyen)
+
+
+def _than(duong, ten="public.kiem_tra_chuyen"):
+    with open(duong, encoding="utf-8") as f:
+        s = f.read()
+    i = s.lower().rindex("create or replace function %s(" % ten)
+    dau = s.index("$function$", i) + len("$function$")
+    return s[dau:s.index("$function$", dau)]
+
+
+def test_kiem_tra_chuyen_cua_dr1_chi_them_khoi_dr1_vao_ban_moi_nhat():
+    """Định nghĩa lại hàm phải lấy bản MỚI NHẤT trước đó (tìm không phân biệt hoa thường), chỉ thêm khối DR1."""
+    truoc = [p for p in sorted(glob.glob(os.path.join(ROOT, "web", "neon", "migrations", "*.sql"))) if p < MIG[0]
+             and "create or replace function public.kiem_tra_chuyen(" in open(p, encoding="utf-8").read().lower()]
+    moi = _than(MIG[0])
+    a, b = moi.index("    -- DR1:"), moi.index("    -- het DR1\n") + len("    -- het DR1\n")
+    assert moi[:a] + moi[b:] == _than(truoc[-1])
