@@ -32,7 +32,7 @@ Sonnet coder session for each, and audits their screens. Truong, 2026-12-23: «m
 
 ## Next steps (ordered)
 1. Remind Truong of the XT1 migration; the preview stays hidden until it runs.
-2. Ask which idea to build next. Suggested: student home after publication (S).
+2. TH1 (student home after publication, protocol `TH1_GIAO_THUC.md`): coder session started 2026-12-24 on `claude/th1-trang-hoc-sinh`; audit its screens when it writes.
 3. Ideas not approved yet: student home after publication, cancel session / change room, absence request, session reminder, parent calendar,
    club Q&A. Also seen: the attendance table squeezes long club names at 360 px.
 
@@ -50,3 +50,4 @@ Sonnet coder session for each, and audits their screens. Truong, 2026-12-23: «m
 | 2026-12-24 | Opus | Planned XT1 and GV1, audited both, XT1 merged | GV1 waits for the merge with main |
 | 2026-12-24 | Opus | Audited GV1 head 3d37c0cb (pass), asked Truong about the merge | 45/45 green, waiting for the answer |
 | 2026-12-24 | Opus | GV1 merged; handoff closed | Only the migration and the next item are left |
+| 2026-12-24 | Opus | Planned TH1, coder session started | Truong: «Làm trang học sinh» |

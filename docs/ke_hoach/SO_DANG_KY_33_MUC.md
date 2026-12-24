@@ -896,3 +896,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## GV1 (web) — Trang đầu của giáo viên theo giai đoạn (thêm 23/12/2026; Truong: «Làm trang giáo viên»)
 - **GV1** — Sau khi công bố thì trang đầu dẫn thẳng tới điểm danh, danh sách, thông báo và sự kiện, phiếu thiết lập gấp lại (M), chờ audit giao diện và CI. Giao thức: `docs/phien/GV1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+
+## TH1 (web) — Trang đầu của học sinh sau khi công bố (thêm 24/12/2026; Truong: «Làm trang học sinh»)
+- **TH1** — Sau khi công bố thì trang đầu hiện câu lạc bộ đang giữ chỗ, buổi sinh hoạt tới và phòng, việc đang chờ đứng trước (M), đang làm. Giao thức: `docs/phien/TH1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
