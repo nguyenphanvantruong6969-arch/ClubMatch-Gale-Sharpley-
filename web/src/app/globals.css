@@ -210,7 +210,7 @@
   /* ---------- Chips, Result Block, Lottery Stub ---------- */
   .chip { display: inline-flex; align-items: center; gap: var(--s-2xs); padding: var(--s-2xs) 0.625rem; border-radius: var(--r-sm); font-size: var(--fs-label); font-weight: 500; background: var(--surface-2); color: var(--text-2); justify-self: start; }
   .chip-ok { background: var(--ok-wash); color: var(--ok); }
-  .result-block { display: grid; gap: var(--s-sm); align-content: start; padding: var(--s-lg); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .result-block { display: grid; gap: var(--s-sm); align-content: start; padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
   .result-club { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 700; letter-spacing: -0.015em; }
   /* UX1: thuật sĩ 5 bước của trang chủ quản trị. Bước đang làm nền Clay Wash (DESIGN.md: "the current step in a progress list"). */
   .thuat-si { list-style: none; padding: 0; margin: var(--s-md) 0 0; display: grid; gap: var(--s-xs); }
@@ -467,8 +467,9 @@
   .refs { padding-inline-start: 1.5rem; display: grid; gap: var(--s-sm); max-width: var(--measure); color: var(--text-2); }
 
   /* ---------- Portal (admin / teacher): terms, clubs, setup form ---------- */
-  .portal { display: grid; gap: var(--s-lg); }
-  .portal > .section { padding-block: var(--s-lg) var(--s-sm); }
+  .portal { --khe: 1.25rem; display: grid; gap: var(--khe); }
+  .portal > .section { padding-block: var(--khe) var(--s-xs); }
+  .portal > .section:last-child { padding-block-end: 0; }
   .portal h2 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
   .portal .muted { color: var(--text-2); font-size: var(--fs-label); }
   /* Mục trong cổng (UI3): mục đang xem có gạch chân dày và chữ đậm, không chỉ dựa vào màu. */
@@ -488,13 +489,14 @@
   .jump-nav a:hover { background: var(--surface-2); }
   .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
-  .page.portal { padding-block-start: var(--s-lg); }
+  .page.portal { padding-block: var(--s-md) var(--s-xl); }
+  .portal > .page-head { gap: var(--s-2xs); }
   /* GG1 (B): sau đầu trang chỉ còn khoảng giữa hai nhóm (gap của .portal), không cộng thêm đệm của đầu trang. */
   .portal > .page-head { padding-block-end: 0; }
   .portal > .portal-tabs ~ .hai-cot { border-block-start: 0; padding-block-start: 0; }
   .portal > .portal-tabs { margin-block-end: 0; }
-  .portal > .crumb { justify-self: start; margin-block-end: calc(var(--s-xs) - var(--s-lg)); }
-  .portal > .portal-tabs + .crumb { margin-block-start: calc(var(--s-xs) - var(--s-lg)); }
+  .portal > .crumb { justify-self: start; margin-block-end: calc(var(--s-xs) - var(--khe)); }
+  .portal > .portal-tabs + .crumb { margin-block-start: calc(var(--s-xs) - var(--khe)); }
   /* Biểu mẫu là một hàng của danh sách: khoảng đệm của hàng là đủ. */
   .notice-item > .form-row { margin-block: 0; }
   .term-list { display: grid; border-block-end: 1px solid var(--border); padding: 0; list-style: none; }
@@ -531,7 +533,7 @@
   /* A7: thành viên, mã mời, nhập danh sách */
   .small { font-size: var(--fs-label); }
   .list-rows { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
-  .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-sm); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
+  .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-sm); align-items: center; padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
   .form-row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: flex-end; margin-block: var(--s-md); }
   /* QL4: ô chọn có tên dài không được đẩy trang rộng hơn màn hình (cột lưới co được). */
   .portal, .portal > .section { grid-template-columns: minmax(0, 1fr); }
@@ -547,7 +549,7 @@
   .gy-mo > .notice-list, .gy-mo > * + .form-grid, .gy-mo > p + .row-actions { margin-block-start: var(--s-sm); }
   /* GV1: trang đầu của giáo viên. Mỗi câu lạc bộ một hàng; số liệu nằm cột cố định, nút ở cuối hàng tên. */
   .gv-ds { list-style: none; margin: 0; padding: 0; }
-  .gv-hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); row-gap: var(--s-2xs); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
+  .gv-hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); row-gap: var(--s-2xs); align-items: center; padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
   .gv-hang > * { grid-column: 1 / -1; min-inline-size: 0; }
   .gv-hang > h3, .gv-dau { grid-column: 1; }
   .gv-hang h3 { font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
@@ -595,7 +597,7 @@
   /* PX25: tên cột đứng yên khi bảng cuộn. Đường kẻ vẽ bằng bóng vì border-collapse không giữ viền của ô đứng yên. */
   .table-wrap thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--border); }
   .club-rows { display: grid; border-block-end: 1px solid var(--border); padding: 0; list-style: none; }
-  .club-row { display: grid; gap: var(--s-xs); padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
+  .club-row { display: grid; gap: var(--s-xs); padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
   .club-row-head { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-sm); align-items: center; }
   .club-row-name { font-weight: 600; font-size: var(--fs-title); }
   /* XT1: chữ rồi một hàng việc, cùng mép trái; màn rộng thì hàng việc đứng ở mép phải */
@@ -791,7 +793,7 @@
   .bang-gon.bang-ten tbody th { min-inline-size: 11rem; }
   .bang-gon td .btn { min-inline-size: 9rem; }
   .bang-gon .cot-so .btn { white-space: normal; }
-  .hang-gap-than { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); padding-block: var(--s-xs) var(--s-lg); }
+  .hang-gap-than { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); padding-block: var(--s-xs) var(--s-md); }
   .dau-gon { padding-block-end: 0; gap: var(--s-2xs); }
   .dau-gon h1 { font-size: var(--fs-title); line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
   /* Ngày của buổi và «Đổi ngày» cùng một hàng; mở ra thì ô chọn xuống hàng riêng. */
@@ -814,13 +816,13 @@
      Dùng khi một trang có một việc chính (bảng, biểu mẫu) và vài việc phụ ngắn: `.hai-cot` > `.cot-chinh` + `.cot-phu`.
      Từ 64rem: việc phụ sang cột 22rem bên phải, hai cột bắt đầu cùng một hàng. Hẹp hơn: một cột, đọc theo thứ tự trong DOM.
      Không dùng cho trang chỉ có một câu ở cột chính, hay bảng rộng cần cả bề ngang. */
-  .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-lg); padding-block-start: var(--s-lg); border-block-start: 1px solid var(--border); }
-  .cot-chinh, .cot-phu { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-lg); align-content: start; min-inline-size: 0; }
-  .hai-cot .section { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-lg) 0; }
+  .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border); }
+  .cot-chinh, .cot-phu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; min-inline-size: 0; }
+  .hai-cot .section { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem 0; }
   .cot-chinh > .section:first-child, .cot-phu > .section:first-child { padding-block-start: 0; border-block-start: 0; }
   .hai-cot .hang-gap-ds { max-inline-size: none; }
   @media (min-width: 64rem) {
-    .hai-cot { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: var(--s-xl); align-items: start; }
+    .hai-cot { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: 2rem; align-items: start; }
     /* Dòng đầu của cột phụ cao bằng một hàng chạm nên ngang với tiêu đề bên trái; kẻ trên của trang là đủ. */
     .cot-phu > .hang-gap-ds:first-child { border-block-start: 0; }
     /* GG1 (B): dòng đầu hai cột cao bằng nhau (`.dau-buoi` không phải h2 con trực tiếp nên không đổi). */

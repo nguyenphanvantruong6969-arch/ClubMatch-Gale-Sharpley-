@@ -10,7 +10,7 @@ const SPEEDS = { slow: 1500, normal: 800, fast: 350 } as const;
 type Speed = keyof typeof SPEEDS;
 
 const PITCH = 28;
-const DOT_X = 62;
+const DOT_X = 68;
 const CLUB_X = 236;
 const CLUB_R = 26;
 
