@@ -116,7 +116,7 @@ ink) and refines it for phones and the open web.
 Physical scene that sets the theme: *a grade-10 student on a mid-range Android phone in a bright corridor during
 the five-minute break, ranking clubs before the bell; a vice-principal on a laptop in a sunlit office reading why
 each student got their club.* Both are bright rooms and short attention: **light theme, warm-neutral layered white, high contrast.**
-No dark mode at launch (the kiosk has none either); tokens are named semantically so one can be added later.
+Light is the default; since PX2 the reader can switch to a dark theme (laws L14 and L15 in section 8). Tokens are named semantically, so both themes share every rule.
 
 Two registers share the tokens:
 - **Portals (default, product register):** Restrained color. Neutrals carry 90 % of the surface; kiln clay
@@ -391,7 +391,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L17 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -445,26 +445,81 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     - `ThongBao` with `muc`: bold title for the point, then one flowing paragraph for a single item, or a bulleted list from two items.
     - `ketQua.lyDo.*` must match the allocation engine word for word; change both together or neither.
 
-### Laws and what they mean here
-| Law | Rule here |
-|---|---|
-| Hick's Law, Choice Overload | At most one filled and one tonal button per view; rows use text actions. Rare options go in `<details>` or a text link. |
-| Von Restorff Effect, Selective Attention | One thing per view may stand out: the filled button. If two things shout, quiet one. |
-| Proximity, Common Region | Group with space first, a Hairline second, a box last. |
-| Similarity, Jakob's Law | Same meaning, same look and place on every page. Links look like links. |
-| Fitts's Law | The main button is large (52px, 10rem); targets at least `--tap` high ([WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) minimum is 24 px). Main action near what it acts on. |
-| Miller's Law, Chunking | Split long lists and forms into named groups. Do not ask people to remember a number from another page. |
-| Prägnanz, Occam's Razor | Remove an element; if nobody misses it, leave it out. |
-| Tesler's Law | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. |
-| Doherty Threshold | Feedback within 400 ms: result, skeleton or pressed state. |
-| Serial Position, Peak-End Rule | What matters most goes first. End a task with a clear, polite confirmation. |
-| Aesthetic-Usability Effect | A nice page can hide a usability problem: test the task, not the look. |
+### The laws to follow (PX27)
+Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).
+A page passes when every check of the laws that touch it passes. **Evidence** says how far to trust the law: strong, mixed, or standard (an accessibility
+standard or platform guideline, not an experiment). Numbers marked † are project limits chosen here, not taken from a study.
+
+**Feedback and waiting**
+
+| Law | Rule here | Check | Applies to | Source and evidence |
+|---|---|---|---|---|
+| **L1. Response-time limits, Doherty Threshold** | A press is visible within 100 ms. Within 400 ms there is a result, a skeleton or a waiting state. From 1 s the wait shows on the thing that was pressed; from 10 s L3 applies. A waiting marker may start late, up to 400 ms, so that a fast answer does not flash. | On a throttled network: something changes within 100 ms, and no control looks idle after 400 ms while its work runs. | Every button, link, tile and form | [NN/g](https://www.nngroup.com/articles/website-response-times/) for 0.1, 1 and 10 s; [Doherty](https://lawsofux.com/doherty-threshold/) for 400 ms (IBM, 1982). Strong; 400 ms is a target, not a cliff. |
+| **L2. Visibility of system status** | Every submit has three visible states: ready, working, then done or failed. Working blocks a second press; label and size stay. Done or failed appears where the reader is looking, with `role="status"` or `role="alert"`. | Submit buttons without a working state: 0 (search forms excepted). At 360 × 640 the message is in view without scrolling. | Every form; first the registration form, attendance, members, trial run | [Nielsen, heuristic 1](https://www.nngroup.com/articles/ten-usability-heuristics/); [WCAG 4.1.3](https://www.w3.org/WAI/WCAG21/Understanding/status-messages). Standard. |
+| **L3. Honest waiting** (percent-done, labor illusion) | A wait that can pass 10 s says what is running and how long it has run. A step or a percentage appears only when the server reports it. Never fake progress and never add a delay to look thorough. | Every step name or percentage on screen maps to a server event; no progress is driven by a timer. | Trial run, PDF export, list import | [Myers 1985](https://consensus.app/papers/details/w:7264a063-41a4-4359-9634-890a44e35cc3/?utm_source=claude_desktop), [Buell and Norton](https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.1110.1376). Strong that people like to see progress; the second was tested on travel and dating sites. |
+
+**Choosing and reading**
+
+| Law | Rule here | Check | Applies to | Source and evidence |
+|---|---|---|---|---|
+| **L4. Fitts's Law** | The main button is large (52px, 10rem). Every target is at least `--tap` high (48px, 52px on touch). The main action sits next to what it acts on. | `getBoundingClientRect()` of each control is at least `--tap` high; links inside a sentence are excepted. Nothing is ever under 24 × 24. | Every control, first the icon buttons and close buttons | [Laws of UX](https://lawsofux.com/); [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) sets 24 px, 2.5.5 sets 44 px. Strong. |
+| **L5. Hick's Law, Choice Overload** | At most one filled and one tonal button per view; rows use text actions; rare options go in `<details>` or a text link. Never hide or shorten the list of clubs to make choosing easier: group it by day and make the clubs comparable. | `gg2_nut_mau.test.ts`; every open club of the day is on the page. | Every view; choosing clubs | Mixed: one meta-analysis finds [almost no average effect](https://consensus.app/papers/details/w:f0cd1c81-9839-4802-a917-7b8062771055/?utm_source=claude_desktop), a later one finds it [when the choice is hard or unfamiliar](https://consensus.app/papers/details/w:7dc60da1-d6aa-47bf-9195-013959390c46/?utm_source=claude_desktop). |
+| **L6. Miller's Law, Chunking** | Split long lists and forms into named groups. Do not ask people to remember a number from another page. | A visible group has at most five fields†. A value needed here is printed here. | Forms, term setup, reports | [Cowan 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034): 3 to 5 items, not 7. Strong for memory; it does not limit how long a visible list may be. |
+| **L7. Jakob's Law, Similarity** | Same meaning, same look and place on every page. Links look like links. Use the native control before a custom one, and give every gesture a visible button that does the same. | One component per meaning (`components/ui`); each drag has Lên and Xuống. | Every page | [Laws of UX](https://lawsofux.com/); [Nielsen, heuristic 4](https://www.nngroup.com/articles/ten-usability-heuristics/). Standard. |
+| **L8. Von Restorff Effect, Selective Attention** | One thing per view may stand out: the filled button. If two things shout, quiet one. Decoration never outshines it, in light or dark. | Squint test in both themes: the eye lands on the filled button or the heading. | Every view, first the home page in dark | [Laws of UX](https://lawsofux.com/). Standard; judged by eye. |
+| **L9. Proximity, Common Region** | Group with space first, a Hairline second, a box last. | The gap between groups is at least twice† the gap inside them (`--s-sm` inside, `--s-lg` between). | Every page | [Laws of UX](https://lawsofux.com/). Standard. |
+
+**Finishing and mistakes**
+
+| Law | Rule here | Check | Applies to | Source and evidence |
+|---|---|---|---|---|
+| **L10. Peak-End Rule, Serial Position** | What matters most goes first. End a task with a clear, polite confirmation: what was done, whether it can still be changed, what happens next. A page that can carry bad news gives the reason and the next option, and never celebrates. | The confirmation of each task answers all three. No confetti or cheering on a result page. | Registration, joining, results, withdrawal | Strong [on average over 174 effects](https://consensus.app/papers/details/w:9e60ed6f-6711-4eb1-81e4-b1fa2bb766df/?utm_source=claude_desktop); weaker in [long, varied experiences](https://consensus.app/papers/details/w:d03f226f-d9e2-4eaa-b34f-54b0eddb656e/?utm_source=claude_desktop). |
+| **L11. Tesler's Law, Postel's Law** | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. Accept what people really type or paste, then store one clean form. | A code pasted with spaces, dashes or lower case works. A field the system already knows is prefilled. | Personal code, invite code, list import, term setup | [Laws of UX](https://lawsofux.com/). Standard. |
+| **L12. Error prevention, user control** | A step that changes or deletes someone's data can be undone, is checked first, or asks once and names what will be lost. Cancel is always visible. | Each delete, publish and submit meets at least one of the three. | Deleting, publishing, submitting, withdrawing | [WCAG 3.3.4](https://www.w3.org/WAI/WCAG21/Understanding/error-prevention-legal-financial-data); [Nielsen, heuristics 3 and 5](https://www.nngroup.com/articles/ten-usability-heuristics/). Standard. |
+
+**Color and dark theme**
+
+| Law | Rule here | Check | Applies to | Source and evidence |
+|---|---|---|---|---|
+| **L13. Contrast** | Text at least 4.5:1; control borders, icons and focus at least 3:1, in both themes. Color is never the only sign (rule 16). | `px2_che_do_toi.test.ts` measures every pair of tokens; a new pair is added there first. | Every token pair | WCAG [1.4.3 and 1.4.11](https://w3.org/TR/WCAG/). Standard. |
+| **L14. Nearer is lighter** (dark elevation) | In dark, a surface that is closer to the reader is lighter: page, then side panel, then main sheet and inputs, then dialogs and menus. A dark theme is not the light one inverted, so each role is chosen again. | The OKLCH lightness of `--surface`, `--surface-2`, `--surface-raised`, `--surface-3` rises in that order in the dark block. | `tokens.css`, dark block | [Apple](https://developer.apple.com/design/human-interface-guidelines/dark-mode) (base recedes, elevated is brighter), [Material 2](https://m2.material.io/design/color/dark-theme.html) (higher is lighter), [Material 3](https://m3.material.io/blog/tone-based-surface-color-m3) («surface container lowest» has the lowest emphasis). Standard. |
+| **L15. Light by default, no pure black** (positive polarity) | Light is the default and dark is a choice the reader makes. The dark page is a warm charcoal, never `#000`; text is never `#fff`; dark text is never smaller or thinner than light. | `--surface` in dark is not `#000`; body text reaches 7:1 on every dark surface; no font size or weight changes with the theme (section 7). | `tokens.css`, theme switch | Mixed: dark on light read better in [several](https://consensus.app/papers/details/w:882ab7e7-e2e7-403a-b1ec-ba387e2da412/?utm_source=claude_desktop) [studies](https://consensus.app/papers/details/w:48fdf521-5105-4b9e-b1e1-790f73678555/?utm_source=claude_desktop), above all for small text, but a [small 2024 study](https://consensus.app/papers/details/w:9d3c3775-a8f2-43fb-8dba-844a2e88cf11/?utm_source=claude_desktop) found the opposite for speed. |
+
+**Motion**
+
+| Law | Rule here | Check | Applies to | Source and evidence |
+|---|---|---|---|---|
+| **L16. Safe motion** | With reduced motion nothing slides, spins, zooms or springs, and every state still shows through color, opacity and words. Nothing moves for more than 5 s beside other content, except a waiting marker while the reader waits. | Emulate reduced motion: no `transform` or `translate` animation runs and each state can still be told apart (`chuyen_dong.test.ts`). | Every animation | [WCAG 2.3.3](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions), [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide). Standard. |
+| **L17. Short, cheap motion** | In portals motion only answers an action: 150 to 250 ms, 300 ms at most when a panel opens, ease-out. A press sinks 1 to 3 % and moves nothing beside it. Animate `transform` and `opacity`; a loop never animates anything else. | No portal transition above 300 ms, except the theme switch (PX23); no `@keyframes` loop touches size, position or background. | Portals; the public site keeps PX19 to PX21 | [web.dev](https://web.dev/articles/animations-guide) for cost; in [Ge 2024](https://consensus.app/papers/details/w:ce6621cb-107f-42fb-81ab-eb9eb1af4a81/?utm_source=claude_desktop) the delay after a press mattered to perceived smoothness, so shorten the wait before polishing the animation. Mixed. |
+
+Also keep in mind: **Prägnanz, Occam's Razor** (remove an element; if nobody misses it, leave it out) and the **Aesthetic-Usability Effect** (a nice page can hide a
+usability problem: test the task, not the look).
+
+Left out on purpose: the Laws of UX advice that an added delay can raise trust (against L3).
+
+### Known gaps, measured on 2026-12-24
+Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delete a line when it is fixed.
+
+| Law | Today | To meet the law |
+|---|---|---|
+| L2 | About 112 submit buttons in the portals have no working state (120 of 127, less 8 search forms). | One shared submit button built on `components/ui/Button.tsx`. |
+| L2, L10 | «Đã nộp phiếu» appears at the top of the form while the submit button is fixed at the bottom of the screen. | Confirm at the button. |
+| L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
+| L4 | The close button of a toast (not used on any page yet) is 32 px and the header account buttons are 44 px, under `--tap`. | Raise both to `--tap`. |
+| L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
+| L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles; the new values wait for Truong. |
+| L17 | The skeleton loop animates its background. The seat bar animates its width, which section 5 allows because it is short and not a loop. | Move the skeleton to opacity. |
+| Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
+
+**Open, waiting for Truong:** the look of the waiting marker on a button, and the dark palette with its main button color. Until he chooses, L1, L2 and L14 fix what must be true, not how it looks.
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Squint test: exactly one thing stands out, and it is the right one.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
+- [ ] Press every submit on a slow network: it shows it is working, a second press does nothing, and the answer is in view (L1, L2).
+- [ ] Dark: nearer surfaces are lighter, and no decoration is brighter than the main button (L8, L14). Reduced motion: every state is still clear (L16).
 - [ ] Read every message aloud: does it say the next step, without blame?
 - [ ] Delete every sentence nobody would miss. No eyebrow, no familiar address, nothing under 15 px.
 - [ ] No form, link, warning or deadline was lost compared with the old page.
