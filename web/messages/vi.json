@@ -1962,7 +1962,7 @@
       "nguoi_phu_trach": "Người phụ trách"
     },
     "goiY": {
-      "thatLong": "Hãy xếp đúng thứ tự bạn thích thật. Thứ tự chỉ ảnh hưởng tới cách câu lạc bộ xét bạn qua huy chương: nếu giữ huy chương mặc định, câu lạc bộ đứng đầu nhận huy chương cao nhất. Muốn một câu lạc bộ xét mình cao hơn thì đổi huy chương, đừng đổi thứ tự, kẻo mất câu lạc bộ bạn thích hơn.",
+      "thatLong": "Hãy xếp đúng thứ tự yêu thích thật. Để được một câu lạc bộ xét cao hơn, hãy đổi huy chương thay vì đổi thứ tự, vì đổi thứ tự có thể làm mất câu lạc bộ yêu thích hơn.",
       "xemCach": "Xem cách xếp câu lạc bộ",
       "duPhong": "{n, plural, other {Các câu lạc bộ đã chọn ở buổi {buoi} đều có nhiều người chọn hơn số chỗ. Thêm một câu lạc bộ tự do vào cuối danh sách sẽ chắc chắn có chỗ.}}"
     },

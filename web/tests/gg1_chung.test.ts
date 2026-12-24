@@ -16,9 +16,9 @@ const chuoi = (o: unknown, k = ""): [string, string][] =>
 
 /**
  * Được giữ lời cũ: văn bản pháp lý và đồng ý (điều khoản, quyền riêng tư, thoả thuận dữ liệu, đồng ý có ghi phiên bản,
- * bảng cookie có PHIEN_BAN_DONG_Y) và câu `goiY.thatLong` còn là bản nháp chờ Truong duyệt.
+ * bảng cookie có PHIEN_BAN_DONG_Y).
  */
-const MIEN = /^(privacy|terms|dongY|thoaThuan)\.|^ck\.(moTa|treEm|doLuongMoTa|tomTat)$|^phuHuynh\.nhap\.dongY|^dangKy\.goiY\.thatLong$/;
+const MIEN = /^(privacy|terms|dongY|thoaThuan)\.|^ck\.(moTa|treEm|doLuongMoTa|tomTat)$|^phuHuynh\.nhap\.dongY/;
 const THAN_MAT = /(?<![\wÀ-ỹ{])(bạn|mình|thầy|anh chị|con(?! số)|em|nhé|ạ|nha|cảm ơn|quý|vui lòng|kính mời)(?![\wÀ-ỹ}])|!/i;
 const boThuatNgu = (s: string) => s.replace(/trẻ em/gi, "").replaceAll("{em}", "").replaceAll("{con}", "");
 
@@ -79,7 +79,7 @@ describe("GG1: không dùng dấu « » trên giao diện (Truong, 2026-12-24)",
 describe("GG3: câu đầy đủ, không cụt (Truong, 2026-12-24)", () => {
   const phang = (o: unknown, p = ""): [string, string][] =>
     typeof o === "string" ? [[p, o]] : Object.entries(o as object).flatMap(([k, v]) => phang(v, p ? `${p}.${k}` : k));
-  const cau = phang(vi).filter(([k]) => !/^(privacy|terms|draft|ck|thoaThuan)\.|dongY|thatLong$/.test(k));
+  const cau = phang(vi).filter(([k]) => !/^(privacy|terms|draft|ck|thoaThuan)\.|dongY/.test(k));
 
   it("tên giai đoạn nằm giữa câu thì viết thường", () => {
     const giua = vi.hocKy.giaiDoanTrongCau;

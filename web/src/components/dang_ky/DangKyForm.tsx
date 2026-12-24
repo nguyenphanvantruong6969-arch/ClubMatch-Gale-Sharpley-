@@ -299,7 +299,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
       <p className="muted">{t("xep.goiY")}</p>
       <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>
       <div>
-      {/* F4/A4: câu `dangKy.goiY.thatLong` là BẢN NHÁP chờ Truong duyệt lời (xem PR). Chỉ là lời khuyên, không đổi gì. */}
+      {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
       {t0.thuTu.length > 1 && (
         <p className="notice notice-info">
           {t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link>

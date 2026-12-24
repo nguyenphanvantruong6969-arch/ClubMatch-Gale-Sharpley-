@@ -64,8 +64,8 @@ describe("chỉ là lời khuyên", () => {
     expect(s).toContain('href="/how-it-works"');
     expect(doc("src/lib/dang_ky/goi_y.ts")).not.toMatch(/luuDangKy|fetch\(|Rest/);
   });
-  it("lời đủ vi/en, câu thật lòng được đánh dấu là bản nháp trong mã", () => {
+  it("lời đủ vi/en, câu thật lòng là lời Truong đã duyệt (2026-12-24)", () => {
     expect(Object.keys(en.dangKy.goiY).sort()).toEqual(Object.keys(vi.dangKy.goiY).sort());
-    expect(doc("src/components/dang_ky/DangKyForm.tsx")).toMatch(/goiY\.thatLong` là BẢN NHÁP/);
+    expect(vi.dangKy.goiY.thatLong).toBe("Hãy xếp đúng thứ tự yêu thích thật. Để được một câu lạc bộ xét cao hơn, hãy đổi huy chương thay vì đổi thứ tự, vì đổi thứ tự có thể làm mất câu lạc bộ yêu thích hơn.");
   });
 });
