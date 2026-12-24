@@ -22,6 +22,7 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
           {hang(t("tuDo"), pt(b.tuDo, b.tuDoTi))}{hang(t("chuaCo"), pt(b.chuaCo, b.chuaCoTi))}
         </tbody></table>
       </section>
+      <div>
       <section className="section" aria-labelledby="bc-cho">
         <h2 id="bc-cho">{t("cho")}</h2>
         <table className="progress-table"><tbody>
@@ -35,6 +36,7 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
           {hang(t("khieuNaiChap"), b.khieuNai.chapNhan)}{hang(t("khieuNaiTu"), b.khieuNai.tuChoi)}
         </tbody></table>
       </section>
+      </div>
       </div>
       {b.phanHoi && (
         <section className="section" aria-labelledby="bc-ph">
