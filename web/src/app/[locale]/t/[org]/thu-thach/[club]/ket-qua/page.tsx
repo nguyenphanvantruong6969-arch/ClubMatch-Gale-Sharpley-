@@ -55,7 +55,7 @@ export default async function Page({ params, searchParams }: {
   const dem = (s: string) => dong.filter((x) => x.status === s).length;
   const choCham = hocKy.phase === "OPEN" || hocKy.phase === "CLOSED" || hocKy.phase === "DEMAND_REVIEW";
   const phanTich = pt.ok ? pt.data : null;
-  const bangMa = Object.fromEntries(MA_CSV.map((k) => [k, h.has(`loi.${k}` as never) ? hh(`loi.${k}`) : hh("loi.loi_chung")]));
+  const bangMa = Object.fromEntries(MA_CSV.map((k) => [k, h.has(`loi.${k}` as never) ? (h.raw(`loi.${k}` as never) as string) : hh("loi.loi_chung")]));
 
   return (
     <div className="wrap page portal">

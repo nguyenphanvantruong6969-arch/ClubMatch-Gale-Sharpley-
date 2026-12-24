@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-24 — DT6, DT8, DT9 (web): lỗi hiển thị tìm thấy khi diễn tập
+
+- DT6: danh sách thử thách của học sinh ghi cả ngày đóng («25/12 23:32»), trước chỉ có giờ.
+- DT8: nhập tệp điểm có dòng sai thì báo đúng số dòng lỗi, trước hiện mã kỹ thuật.
+- DT9: trang Lịch sinh hoạt không còn tràn ngang ở 360 px (nhãn ẩn nằm trong khung bảng).
+- `web/src/app/[locale]/s/[org]/thu-thach/page.tsx`, `web/src/app/[locale]/t/[org]/thu-thach/[club]/ket-qua/page.tsx`, `web/src/components/thu_thach/NhapCsv.tsx`, `web/src/lib/thu_thach/cau_loi.ts`, `web/src/app/globals.css`.
+- Tests: `web/tests/dt6_sau_dien_tap.test.ts`.
+
 ## 2026-12-23 — DT1, DT2, DT3, DT5, DT7 (web): năm lỗi tìm thấy khi diễn tập học kỳ
 
 - DT1: quản trị trường không tạo được học kỳ (báo «không đủ quyền»). Web xin trả lại dòng vừa chèn, mà quyền đọc `term` lại tra chính bảng `term` nên luôn bị từ chối. Nay chèn mà không xin trả dòng; RLS vẫn chặn người không có quyền.
