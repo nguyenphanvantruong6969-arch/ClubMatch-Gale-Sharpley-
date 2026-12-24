@@ -546,6 +546,7 @@
       "moved": "{club} for {student}: position {pos} of {total}",
       "restore": "Restore the sample scenario",
       "choiceN": "Choice {n}",
+      "scoreRange": "Scores go from 0 to 10.",
       "scoreEmpty": "no test"
     }
   },
@@ -1726,7 +1727,11 @@
     "coPhieuMa": "Got a code sheet from your teacher?",
     "vaoBangMa": "Sign in with a personal code",
     "laQuanTri": "Want to use it for your school?",
-    "dangKyTruong": "Register a new school"
+    "dangKyTruong": "Register a new school",
+    "tu": {
+      "truong": "Sign in to register your school. You will go straight to the form.",
+      "phu-huynh": "Sign in to open the parent page, then enter the code your child created."
+    }
   },
   "errors": {
     "auth": {

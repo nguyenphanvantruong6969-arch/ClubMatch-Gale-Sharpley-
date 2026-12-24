@@ -26,6 +26,18 @@ export default function DemoClient() {
   const [speed, setSpeed] = useState<Speed>("normal");
   const [moved, setMoved] = useState("");
   const logRef = useRef<HTMLOListElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const [controlsSeen, setControlsSeen] = useState(true);
+  const [outOfRange, setOutOfRange] = useState<string | null>(null);
+
+  // UX1: thanh dính chỉ hiện sau bước đầu và khi hàng nút chính đã khuất, để không lặp nút và không che phần đang đọc.
+  useEffect(() => {
+    const el = controlsRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setControlsSeen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const clubs = preset.clubs;
   const result = useMemo(() => runDemo(clubs, students), [clubs, students]);
@@ -63,7 +75,11 @@ export default function DemoClient() {
   }
   function setScore(sid: string, club: string, raw: string) {
     const n = raw.trim() === "" ? null : Number(raw);
-    if (n !== null && (!Number.isFinite(n) || n < 0 || n > 10)) return;
+    if (n !== null && (!Number.isFinite(n) || n < 0 || n > 10)) {
+      setOutOfRange(sid);
+      return;
+    }
+    setOutOfRange(null);
     change(students.map((s) => (s.id === sid ? { ...s, prefs: s.prefs.map((p) => (p.club === club ? { ...p, score: n } : p)) } : s)));
   }
   function move(sid: string, from: number, by: -1 | 1) {
@@ -163,7 +179,7 @@ export default function DemoClient() {
         </div>
 
         <div className="demo-side">
-          <div role="group" aria-label={t("controls.label")} className="demo-controls">
+          <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
             <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
               {t("controls.step")}
             </button>
@@ -201,7 +217,7 @@ export default function DemoClient() {
           </ol>
         </div>
         {/* Màn hẹp (UI6): thanh dính đáy giữ "Bước tiếp theo" trong tầm tay khi cuộn qua sân khấu. Màn rộng ẩn. */}
-        <div role="group" aria-label={t("controls.dockLabel")} className="demo-dock">
+        <div role="group" aria-label={t("controls.dockLabel")} className="demo-dock" data-an={step === 0 || controlsSeen || undefined}>
           <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
             {t("controls.back")}
           </button>
@@ -295,6 +311,11 @@ export default function DemoClient() {
                   );
                 })}
               </ol>
+              {outOfRange === s.id && (
+                <p className="demo-hint" role="status">
+                  {t("edit.scoreRange")}
+                </p>
+              )}
             </li>
           ))}
         </ul>
