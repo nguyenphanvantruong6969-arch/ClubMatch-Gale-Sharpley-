@@ -822,7 +822,12 @@
       "xtBat": "Turn preview on",
       "xtTat": "Turn preview off",
       "xtThieu": "Clubs still without an introduction: {n}.",
-      "xtDu": "Every club has an introduction."
+      "xtDu": "Every club has an introduction.",
+      "daBaoNghi": "Session cancelled and {n} students told.",
+      "daMoLaiBuoi": "Session is back on and {n} students told.",
+      "daGoNghi": "Cancellation removed. You can take attendance.",
+      "daDoiPhong": "Room changed and {n} students told.",
+      "buoiKhongDoi": "Nothing changed so no new message was sent."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -921,7 +926,8 @@
         "nguoi_phu_trach": "Led by",
         "luu": "Save introduction",
         "ngan": "Introduction"
-      }
+      },
+      "nghiBuoi": "No session on {ngay}"
     },
     "loi": {
       "khong_du_quyen": "This account is not allowed to do that.",
@@ -1119,7 +1125,9 @@
       "su_kien_dong_dang_ky": "Sign-up for this event is closed.",
       "su_kien_het_cho": "All places are taken.",
       "su_kien_chi_thanh_vien": "This event is for club members.",
-      "hoc_ky_da_luu_tru": "This term is archived, so this part stays as it is."
+      "hoc_ky_da_luu_tru": "This term is archived, so this part stays as it is.",
+      "buoi_da_nghi": "This session is cancelled. Choose “Back on” first.",
+      "buoi_da_diem_danh": "Attendance is already recorded today so it cannot be cancelled."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1538,7 +1546,8 @@
       "cacBuoi": "Logged sessions ({n})",
       "sapToi": "upcoming",
       "phut": "{n} minutes",
-      "diaDiemGoiY": "Students of this club see the room on their page."
+      "diaDiemGoiY": "Students of this club see the room on their page.",
+      "daNghi": "cancelled"
     },
     "ban": {
       "tieuDe": "Club officers ({n})",
@@ -1678,7 +1687,11 @@
       "buoiNgayMai": "Tomorrow {ngay}",
       "chonBoSung": "Choose in the extra round",
       "xemLyDo": "See why",
-      "thongBaoMoi": "{n, plural, one {You have # new club message} other {You have # new club messages}}"
+      "thongBaoMoi": "{n, plural, one {You have # new club message} other {You have # new club messages}}",
+      "nghi": "No session {ngay}",
+      "nghiNhieu": "{n} sessions cancelled from {ngay}",
+      "lyDoNghi": "Reason: {ly_do}",
+      "hetBuoi": "No more sessions this term"
     }
   },
   "auth": {
@@ -2614,7 +2627,7 @@
     },
     "lich": {
       "tieuDe": "Club calendar",
-      "moTa": "Add your club sessions to Google Calendar, Apple Calendar or Outlook. If you change clubs, download it again.",
+      "moTa": "Add your club sessions to Google Calendar, Apple Calendar or Outlook. A saved calendar does not update by itself. Download it again if you change clubs or a session is cancelled.",
       "tai": "Download calendar (.ics)"
     },
     "phuHuynh": {
@@ -2723,7 +2736,7 @@
     },
     "lich": {
       "tieuDe": "Club calendar",
-      "moTa": "Download the calendar of the clubs you run to your phone.",
+      "moTa": "Download the schedule of your clubs to your phone. A saved calendar does not update by itself so download it again after cancelling a session.",
       "tai": "Download calendar (.ics)"
     },
     "thongBaoClb": {
@@ -2733,7 +2746,9 @@
     },
     "ngayToi": "{ngay} is still ahead, so only the plan can be written.",
     "banGhi": "A club officer recorded this session. Save to confirm it, or delete it if it was a mistake.",
-    "xoaBuoi": "Delete this session"
+    "xoaBuoi": "Delete this session",
+    "buoiKe": "Next scheduled session: {ngay}",
+    "buoiKeNghi": "Next scheduled session: {ngay} (cancelled)"
   },
   "lich": {
     "ics": {
@@ -3628,5 +3643,30 @@
     "denPhieu": "Go to the registration form",
     "xem": "Read about the clubs",
     "xemGoiY": "Registration is not open yet. You can read about the clubs now."
+  },
+  "buoiNghi": {
+    "khoi": "Cancel or change room",
+    "soNhan": "The message goes to {n} students in this club.",
+    "lyDo": "Reason (optional)",
+    "lyDoGoiY": "Students read this reason. Do not name any student.",
+    "phong": "New room",
+    "xemTruoc": "Message students will get (in Vietnamese)",
+    "nutNghi": "Cancel this session",
+    "nutPhong": "Change room and tell",
+    "nutMo": "Back on",
+    "daNghi": "The session on {ngay} is cancelled.",
+    "lyDoHien": "Reason: {ly_do}",
+    "quaRoi": "This date has passed so students get no message.",
+    "daDiemDanh": "Attendance is recorded today so only the room can change.",
+    "tin": {
+      "nghiTieuDe": "No session {thu} {ngay}: {clb}",
+      "nghiNoiDung": "{clb} has no session on {thu} {ngay}.",
+      "lyDo": "Reason: {ly_do}",
+      "moTieuDe": "Back on {thu} {ngay}: {clb}",
+      "moNoiDung": "{clb} will meet on {thu} {ngay} after all. The earlier cancellation no longer applies.",
+      "phongTieuDe": "Room change {thu} {ngay}: {clb}",
+      "phongNoiDung": "The {clb} session on {thu} {ngay} moves to a new room: {phong}.",
+      "phongTrong": "(new room)"
+    }
   }
 }

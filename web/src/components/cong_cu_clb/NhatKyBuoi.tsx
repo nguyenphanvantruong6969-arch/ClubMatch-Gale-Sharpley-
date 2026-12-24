@@ -33,13 +33,28 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
 }
 
 export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
-  if (d.buoi.length === 0) return null;
+  // BN1: buổi nghỉ nằm cùng danh sách, kể cả khi chưa ghi nhật ký.
+  const nghi = new Map((d.nghi ?? []).map((n) => [n.ngay, n.ly_do]));
+  const ngayGhi = new Map(d.buoi.map((b) => [b.ngay, b]));
+  const ds = [...new Set([...ngayGhi.keys(), ...nghi.keys()])].sort().reverse();
+  if (ds.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   return (
     <details className="gy-mo">
-      <summary>{t("cacBuoi", { n: d.buoi.length })}</summary>
+      <summary>{t("cacBuoi", { n: ds.length })}</summary>
       <ul className="notice-list">
-        {d.buoi.map((b) => (
+        {ds.map((ngay) => {
+          const b = ngayGhi.get(ngay) ?? { ngay, noi_dung: "", dia_diem: "", so_phut: null };
+          const ly = nghi.get(ngay);
+          if (ly !== undefined) {
+            return (
+              <li key={ngay} className="notice-item">
+                <p className="notice-text"><strong>{ngayHien(ngay, locale)}</strong> ({t("daNghi")})</p>
+                {ly && <p className="muted giu-dong">{ly}</p>}
+              </li>
+            );
+          }
+          return (
           <li key={b.ngay} className="notice-item">
             <p className="notice-text"><strong>{ngayHien(b.ngay, locale)}</strong>{b.ngay > d.hom_nay ? ` (${t("sapToi")})` : ""}</p>
             {b.noi_dung && <p className="giu-dong">{b.noi_dung}</p>}
@@ -47,7 +62,8 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
               <p className="muted">{[b.dia_diem, b.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", ")}</p>
             )}
           </li>
-        ))}
+          );
+        })}
       </ul>
     </details>
   );

@@ -97,7 +97,10 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
   const hanGio = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const homNay = bayGioVN(bay).ngay;
   const khoaBuoiToi = (ngay: string) => (ngay === homNay ? "buoiHomNay" : ngay === sauNgay(homNay, 1) ? "buoiNgayMai" : "buoiToi");
-  const daHet = dong.some((x) => x.toi.loai === "het");
+  const daHet = dong.some((x) => x.toi.loai === "het" && x.nghi.length === 0);
+  const ngayNgan = (iso: string) => ngayDai.format(new Date(`${iso}T00:00:00Z`));
+  // BN1: nhiều hơn 3 buổi thì gộp để dòng không dài.
+  const chuNghi = (x: DongBuoi) => (x.nghi.length > 3 ? t("nghiNhieu", { n: x.nghi.length, ngay: ngayNgan(x.nghi[0].ngay) }) : t("nghi", { ngay: x.nghi.map((n) => ngayNgan(n.ngay)).join(", ") }));
   return (
     <>
       {loiMoi.length > 0 && (
@@ -132,9 +135,15 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
                 <h2 className="hang-ten">{x.club ? x.club.ten ?? t("clbKhongRo") : t("chuaCoClb")}</h2>
                 <p className="hang-phu hang-cot hang-buoi num">
                   <span>{khiNao(x)}</span>
-                  <span>{x.toi.loai === "ngay" ? t(khoaBuoiToi(x.toi.ngay), { ngay: ngayDai.format(new Date(`${x.toi.ngay}T00:00:00Z`)) }) : ""}</span>
+                  <span>{x.toi.loai === "ngay" ? t(khoaBuoiToi(x.toi.ngay), { ngay: ngayNgan(x.toi.ngay) }) : x.nghi.length > 0 ? t("hetBuoi") : ""}</span>
                   <span>{x.phong ?? ""}</span>
                 </p>
+                {x.nghi.length > 0 && (
+                  <p className="hang-them">
+                    <span>{chuNghi(x)}</span>
+                    {[...new Set(x.nghi.map((n) => n.ly_do).filter(Boolean))].map((l) => <span key={l} className="muted giu-dong">{t("lyDoNghi", { ly_do: l })}</span>)}
+                  </p>
+                )}
                 {!x.club && !loiMoi.some((o) => o.day_id === x.day_id) && (
                   <p className="hang-them">
                     {vong2?.ngay.some((n) => n.day_id === x.day_id) ? (

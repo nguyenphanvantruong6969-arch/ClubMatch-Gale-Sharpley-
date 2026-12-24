@@ -1,5 +1,6 @@
 import type { Kq, Rest } from "@/lib/db/rest";
 import { NGAY_ISO, TRANG_THAI_DD, type TrangThaiDd } from "@/lib/phan_bo/diem_danh";
+import type { Nghi } from "@/lib/lich/ics";
 import { chuanXuongDong } from "@/lib/thong_bao_clb/du_lieu";
 
 /**
@@ -11,7 +12,14 @@ export const SU_KIEN_MAX = { ten: 120, moTa: 2000, diaDiem: 120, soPhut: 1440, s
 export const VAI_TRO_BAN = ["truong", "pho"] as const;
 export type VaiTroBan = (typeof VAI_TRO_BAN)[number];
 
-export type NhatKy = { hom_nay: string; buoi: { ngay: string; noi_dung: string; dia_diem: string; so_phut: number | null }[] };
+export type NhatKy = {
+  hom_nay: string;
+  buoi: { ngay: string; noi_dung: string; dia_diem: string; so_phut: number | null }[];
+  /** BN1: thiếu cả ba khi cơ sở dữ liệu chưa chạy migration (khối báo nghỉ ẩn). */
+  nghi?: Nghi[];
+  so_nhan?: number;
+  lich?: { tu: string; den: string; thu: number; ket_thuc: string | null } | null;
+};
 export type BanCanSu = {
   ban: { membership_id: string; ten: string; lop: string; vai_tro: VaiTroBan; con_trong_clb: boolean }[];
   buoi_ho: string[];

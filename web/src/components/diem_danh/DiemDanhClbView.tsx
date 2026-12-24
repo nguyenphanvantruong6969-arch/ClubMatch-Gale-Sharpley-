@@ -3,6 +3,8 @@ import { luuDiemDanhAction, traChoDoVangAction } from "@/app/[locale]/t/[org]/di
 import { canTraCho, macDinh, NGAY_ISO, NGUONG_VANG, SO_BUOI_XET, TRANG_THAI_DD, type DiemDanhClb } from "@/lib/phan_bo/diem_danh";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { xoaBuoiHoAction } from "@/app/[locale]/cong-cu-clb/actions";
+import KhoiBuoiNghi, { BuoiDaNghi } from "@/components/cong_cu_clb/KhoiBuoiNghi";
+import { ngayToi as ngayKe } from "@/lib/hoc_sinh/trang_chu";
 import NhatKyBuoi from "@/components/cong_cu_clb/NhatKyBuoi";
 import { BUOI_MAX, type BanCanSu, type NhatKy } from "@/lib/phan_bo/cong_cu_clb";
 
@@ -26,10 +28,17 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   const ngayToi = ngayChon > d.hom_nay;
   const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeZone: "UTC" });
   const ngayHien = (s: string) => fmt.format(new Date(`${s}T00:00:00Z`));
+  const thuFmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { weekday: "long", day: "numeric", month: "numeric", timeZone: "UTC" });
+  const ngayThu = (s: string) => thuFmt.format(new Date(`${s}T00:00:00Z`));
   const an = (name: string, value: string) => <input type="hidden" name={name} value={value} />;
   const chung = <>{an("locale", locale)}{an("org", org)}{an("term", d.term.id)}{an("club", d.clb.id)}{an("ve", ve)}</>;
   const daCo = d.buoi_gan_day.some((b) => b.ngay === ngayChon);
   const canXem = d.hoc_sinh.filter((h) => canTraCho(h.vang_gan_day));
+  // BN1: chỉ khi cơ sở dữ liệu đã có `nghi` (chưa chạy migration thì trang như cũ).
+  const dsNghi = nhatKy?.nghi;
+  const nghi = dsNghi?.find((x) => x.ngay === ngayChon);
+  const ke = nhatKy?.lich ? ngayKe(nhatKy.lich, new Date()) : null;
+  const buoiKe = dsNghi && ke?.loai === "ngay" && ke.ngay !== ngayChon && ke.ngay <= toiDa ? ke.ngay : null;
   return (
     <>
       {d.hoc_sinh.length === 0 ? <p>{t("khongCoEm")}</p> : mo ? (
@@ -40,6 +49,19 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             <input id="dd-ngay-xem" type="date" name="ngay" defaultValue={ngayChon} max={toiDa} />
             <button className="btn btn-secondary btn-small" type="submit">{t("chonNgay")}</button>
           </form>
+          {buoiKe && (
+            <p><a className="cham" href={`?ngay=${buoiKe}`}>{t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe) })}</a></p>
+          )}
+          {nghi ? (
+            <BuoiDaNghi locale={locale} nghi={nghi} clb={d.clb.name} homNay={d.hom_nay}
+              an={<>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>} />
+          ) : (
+          <>
+          {dsNghi && ngayChon >= d.hom_nay && (
+            <KhoiBuoiNghi locale={locale} key={ngayChon} ngay={ngayChon} clb={d.clb.name} soNhan={nhatKy?.so_nhan ?? d.hoc_sinh.length}
+              daDiemDanh={daCo} phong={nhatKy?.buoi.find((x) => x.ngay === ngayChon)?.dia_diem ?? ""}
+              an={<>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>} />
+          )}
           {nhatKy && <NhatKyBuoi locale={locale} d={nhatKy} ngay={ngayChon}
             an={<>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>} />}
           {ngayToi ? <p className="muted">{t("ngayToi", { ngay: ngayHien(ngayChon) })}</p> : (
@@ -87,6 +109,8 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             </div>
             <div className="row-actions"><button className="btn btn-primary" type="submit">{t("luu")}</button></div>
           </form>
+          </>
+          )}
           </>
           )}
         </section>

@@ -13,6 +13,8 @@ export type Canh = {
   lich?: { tu: string; den: string } | null;
   phong?: { club_id: string; ngay: string; dia_diem: string }[];
   thongBao?: number;
+  /** BN1: buổi đã báo nghỉ theo câu lạc bộ. */
+  nghi?: Record<string, { ngay: string; ly_do: string }[]>;
   tenClb?: Record<string, string>;
   /** Tên các lời gọi (bảng hoặc hàm) trả lỗi. */
   loi?: string[];
@@ -54,7 +56,7 @@ export function restGia(k: Canh, goi: string[] = []): Rest {
       term: { id: "t1", name: "" }, org: { name: "", slug: "" }, ...(k.lich ?? { tu: "2026-09-01", den: "2027-05-31" }),
       muc: [...hienTai].flatMap(([day, club]) => {
         const b = BUOI.find((x) => x.id === day)!;
-        return club ? [{ ...b, day_id: day, club_id: club, club_name: ten[club], vai: "hoc_sinh" }] : [];
+        return club ? [{ ...b, day_id: day, club_id: club, club_name: ten[club], vai: "hoc_sinh", nghi: k.nghi?.[club] ?? [] }] : [];
       }),
     })),
     buoi_toi_cua_toi: () => ok(k.phong ?? []),

@@ -901,4 +901,4 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 - **TH1** — Sau khi công bố thì trang đầu hiện câu lạc bộ đang giữ chỗ, buổi sinh hoạt tới và phòng, việc đang chờ đứng trước (M), đã gộp PR #163 (24/12/2026), chờ chạy migration. Giao thức: `docs/phien/TH1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
 
 ## BN1 (web) — Báo nghỉ buổi hoặc đổi phòng (thêm 24/12/2026; Truong: «Làm báo nghỉ buổi»)
-- **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đang làm. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+- **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đã code, chờ audit giao diện và CI. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.

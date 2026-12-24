@@ -9,9 +9,13 @@ export const MUI_GIO = "Asia/Ho_Chi_Minh";
 export const THU = [1, 2, 3, 4, 5, 6, 7] as const;
 const BYDAY = ["", "MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 
+/** BN1: một buổi giáo viên đã báo nghỉ. */
+export type Nghi = { ngay: string; ly_do: string };
 export type MucLich = {
   day_id: string; label: string; thu: number; bat_dau: string | null; ket_thuc: string | null;
   club_id: string; club_name: string; vai: "hoc_sinh" | "giao_vien";
+  /** BN1: từ hôm nay trở đi; thiếu khi cơ sở dữ liệu chưa chạy migration. */
+  nghi?: Nghi[];
 };
 export type LichCuaToi = {
   term: { id: string; name: string }; org: { name: string; slug: string }; tu: string; den: string; muc: MucLich[];
@@ -93,7 +97,15 @@ export function taoIcs(l: LichCuaToi, nhan: NhanIcs, bay: Date = new Date()): st
     } else {
       d.push(`DTSTART;VALUE=DATE:${ngayGon(dau)}`, `DTEND;VALUE=DATE:${ngayGon(congNgay(dau, 1))}`);
     }
-    d.push(`RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[m.thu]};UNTIL=${until}`,
+    d.push(`RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[m.thu]};UNTIL=${until}`);
+    // BN1: chỉ những ngày thật sự là một lần lặp của sự kiện này.
+    const nghi = (m.nghi ?? []).map((n) => n.ngay).filter((n) => NGAY.test(n) && n >= dau && n <= l.den && ngayDauTien(n, m.thu) === n);
+    if (nghi.length > 0) {
+      d.push(coGio
+        ? `EXDATE;TZID=${MUI_GIO}:${nghi.map((n) => `${ngayGon(n)}T${gioGon(m.bat_dau as string)}`).join(",")}`
+        : `EXDATE;VALUE=DATE:${nghi.map(ngayGon).join(",")}`);
+    }
+    d.push(
       `SUMMARY:${thoat(`${m.club_name} (${nhan.vai[m.vai]})`)}`,
       `DESCRIPTION:${thoat(nhan.moTa(m))}`, "TRANSP:OPAQUE", "END:VEVENT");
   }
