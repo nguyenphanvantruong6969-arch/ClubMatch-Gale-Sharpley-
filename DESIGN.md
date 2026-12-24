@@ -75,13 +75,13 @@ components:
     backgroundColor: "{colors.kiln-clay-deep}"
     textColor: "{colors.sheet}"
     rounded: "{rounded.md}"
-    padding: "0.75rem 1.25rem"
-    height: "48px"
+    padding: "0.75rem 1.75rem"
+    height: "52px"
   button-primary-hover:
     backgroundColor: "oklch(0.470 0.115 40)"
   button-secondary:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.tonal}"
+    textColor: "{colors.on-tonal}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1.25rem"
     height: "48px"
@@ -148,7 +148,7 @@ Two registers share the tokens:
   shows the product, the touch feedback (PX19) and the opening and scroll motion (PX20) below. Never delay the LCP text (no opacity 0 start).
 
 Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
-(max 72rem) with an optional side panel in `paper-shade` from 1024 px. Spacing varies for rhythm: tight inside a
+(max 72rem) with an side column on the canvas from 1024 px. Spacing varies for rhythm: tight inside a
 group (`xs`–`sm`), generous between groups (`xl`–`2xl`). Breakpoints are structural (column count, side panel),
 never fluid body type. Use container queries for components that live in both a phone column and a desktop panel
 (club tile, result block).
@@ -177,6 +177,9 @@ tokens of @material/web 2.5.0); values computed with material-color-utilities 0.
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards. Print stays white paper.
+
+Older names used further down: Paper Shade = `--surface-2`, Paper Raised = `--surface-raised`, Ink Soft and Ink Quiet = `--text-2`, Clay Wash = `--tonal`,
+Hairline = `--border` (`--border-control` on controls).
 
 ### Accents (unchanged)
 - **Kiln Clay** (#c67352): logo and large graphics only, never body text.
@@ -232,11 +235,22 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 ## 5. Components
 
 ### Buttons
-- **Shape:** 4px radius (PX24); min height 48px (52px under `pointer: coarse`); label 1rem 600.
-- **Primary:** Kiln Clay Deep fill, Paper Raised text (5.7:1). Hover darkens to oklch 0.47; active +translate 1px.
-- **Secondary:** Paper Raised fill, 1px Hairline stroke, Lamp Ink text. **Quiet:** text only, Kiln Clay Deep.
-- **Focus:** 3px Focus Indigo outline, 2px offset (ring sits on paper, 8.7:1). Never remove outline.
-- **Loading:** label stays, spinner replaces the icon; button disabled only after a valid submit.
+GG2, Truong 2026-12-24: «cố gắng ít nút nhất có thể để reduce friction», «mấy cái nút đó nên nổi bật», «thêm tí viền».
+Research: Hick's Law and Von Restorff (lawsofux.com), Fitts's Law and NN/g target size (1 cm), Material 3 buttons (filled sparingly, label 1-3 words).
+
+Three levels, 4px corners, never a pill:
+- **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px bold, at least 10rem wide, clay fill, 1.5px darker clay border with a 3px bottom edge.
+  Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
+- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Secondary-container fill, 1px `outline` border.
+  A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill (Google's brand rule).
+- **Text action (`.link-btn`)**: everything else. Clay, weight 600, underline on hover, at least `--tap` high.
+
+When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
+actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words, verb first;
+keep the words that state a consequence («Xoá cả thử thách này», «Gửi cho 32 học sinh»). Every function, confirmation, no-JS path and keyboard path stays;
+no auto-submit on change.
+- **Focus:** 3px Focus Indigo outline, 2px offset. Never remove outline.
+- **Loading:** label stays; button disabled only after a valid submit. States change color only, never size.
 
 ### Chips
 - **Status chips** (2px corners, never a pill, label type, icon + word): Placed (moss), Waitlist (gold), Not submitted (paper-shade +
@@ -263,7 +277,7 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 ### Single-form pages (PX9)
 - Sign-in, personal code, join, sign-out: `.auth-page`, one 26rem column centred on every width, heading centred, form
   labels left. Consent uses `.is-wide` (40rem) because it is read, not filled in.
-- Google button: outlined, with the four-colour G. The email code button is the clay action.
+- Google button: white with an outline and the four-colour G. The email code button is the clay action.
 
 ### Ledger Rows in portals (QL1, QL2)
 - `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. From 60rem a row is one line: name, four fact columns of fixed
@@ -315,7 +329,7 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 
 ### Do:
 - **Do** show the reason next to every result, and the Lottery Stub (gold dot) whenever the draw decided it.
-- **Do** keep each phone screen to one task with one Kiln Clay Deep primary button in the sticky action bar.
+- **Do** keep each phone screen to one task with one filled button.
 - **Do** use Be Vietnam Pro tabular figures for every number a student compares (seats, ranks, lottery numbers).
 - **Do** give every status a word and an icon as well as a color; test at 360 px and 200 % zoom.
 - **Do** wrap entrance and spatial motion in `@media (prefers-reduced-motion: no-preference)`; keep color/background
@@ -382,7 +396,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 1. **Stable alignment.** One left edge for title, headings, rows and first table column; facts in fixed columns; figures end-aligned and tabular.
    A missing value keeps its slot. Markers (unread dot) hang outside the edge. Nothing shifts on load, hover, tab, theme or language (section 7;
    layout shift [CLS](https://web.dev/articles/cls) at most 0.1).
-2. **Few colors.** Ink and greys, plus clay for the one main action and links. Green only for done, gold only for the draw, rust only for errors.
+2. **Few colors.** Warm neutrals (layered white), plus clay for the one main action and text actions. Green only for done, gold only for the draw, rust only for errors.
    "Needs attention" is weight and a sentence, not a new color.
 3. **Comfortable spacing, none wasted.** `xs` to `sm` inside a group, `lg` between groups in portals. Space between groups is larger than space
    inside them. If a gap explains no grouping, shrink it.
@@ -404,15 +418,17 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 10. **Page shape.** Main work left, secondary work right (`.hai-cot`, one column on phones, DOM order is reading order). Rare or finished
     work is a `HangGap` or `HangLienKet` row: name left, state right, the state wraps under a long name. Never fold errors, warnings,
     deadlines, pending decisions, a lost seat or an unanswered offer.
+11. **One white sheet.** Page background is the warm canvas; each portal page has one white sheet from 64rem (see section 2). No shadow, no nested cards.
+12. **Few buttons.** See Buttons in section 5. `web/tests/gg2_nut_mau.test.ts` checks tokens, contrast and one filled button per scene page.
 
 ### Laws and what they mean here
 | Law | Rule here |
 |---|---|
-| Hick's Law, Choice Overload | One main action per screen, at most two next to it. Rare options go in `<details>` or a text link. |
-| Von Restorff Effect, Selective Attention | One thing per view may stand out. If two things shout, quiet one. |
+| Hick's Law, Choice Overload | At most one filled and one tonal button per view; rows use text actions. Rare options go in `<details>` or a text link. |
+| Von Restorff Effect, Selective Attention | One thing per view may stand out: the filled button. If two things shout, quiet one. |
 | Proximity, Common Region | Group with space first, a Hairline second, a box last. |
 | Similarity, Jakob's Law | Same meaning, same look and place on every page. Links look like links. |
-| Fitts's Law | Targets at least `--tap` high ([WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) minimum is 24 px). Main action near what it acts on. |
+| Fitts's Law | The main button is large (52px, 10rem); targets at least `--tap` high ([WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) minimum is 24 px). Main action near what it acts on. |
 | Miller's Law, Chunking | Split long lists and forms into named groups. Do not ask people to remember a number from another page. |
 | Prägnanz, Occam's Razor | Remove an element; if nobody misses it, leave it out. |
 | Tesler's Law | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. |
