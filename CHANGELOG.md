@@ -16,7 +16,7 @@
 - Bỏ dòng tên trường và học kỳ trên tiêu đề (chỉ còn khi in). Chữ trên màn hình từ 15 px, bảng 16 px. «Vừa» (độ khó, tốc độ) thành «Trung bình».
 - Giao diện không còn «bạn», «thầy cô», «anh chị», «con». Giữ nguyên văn bản pháp lý, câu đồng ý có phiên bản và bản nháp chờ duyệt.
 - Trang kết quả học sinh ghi câu lạc bộ hiện tại trước kết quả lúc công bố. Hạn nộp vòng 2 hiện theo giờ Việt Nam (trước hiện chuỗi thô của cơ sở dữ liệu). Trang kết quả thử thách không còn truyền hàm từ máy chủ sang trình duyệt.
-- `web/src/`, `web/messages/{vi,en}.json`, `web/scripts/soi/` (công cụ chụp và đo mọi trang), `DESIGN.md` mục 8.
+- `web/src/`, `web/messages/{vi,en}.json`, `web/scripts/soi/` (công cụ chụp và đo mọi trang), `DESIGN.md` mục 8 (luật 7 đến 15 và danh sách kiểm).
 - Tests: `web/tests/gg1_{a,b,c,d,chung}.test.ts`.
 
 ## 2026-12-24 — BN2 (web): trang điểm danh hai cột ở màn hình rộng, công cụ soi giao diện

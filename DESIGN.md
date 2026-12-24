@@ -94,7 +94,7 @@ components:
   chip-placed:
     backgroundColor: "{colors.moss-wash}"
     textColor: "{colors.ledger-moss}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.sm}"
     padding: "0.25rem 0.625rem"
   lottery-stub:
     backgroundColor: "{colors.gold-wash}"
@@ -148,7 +148,7 @@ Two registers share the tokens:
   shows the product, the touch feedback (PX19) and the opening and scroll motion (PX20) below. Never delay the LCP text (no opacity 0 start).
 
 Layout: phone first at 360 px. Portals use a single column up to 640 px, then a top bar plus content column
-(max 72rem) with an side column on the canvas from 1024 px. Spacing varies for rhythm: tight inside a
+(max 72rem) with a side column on the canvas from 1024 px. Spacing varies for rhythm: tight inside a
 group (`xs`–`sm`), generous between groups (`xl`–`2xl`). Breakpoints are structural (column count, side panel),
 never fluid body type. Use container queries for components that live in both a phone column and a desktop panel
 (club tile, result block).
@@ -309,9 +309,9 @@ no auto-submit on change.
 - **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain bordered boxes. No icons, no equal-size grid.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
-  Home: *Bạn là học sinh* (rank clubs, submit, see where you got in and why), *Bàn của thầy cô* (tap a name, read the reason).
+  Home: *Chọn câu lạc bộ* (rank clubs, submit, see where you got in and why), the teacher demo (tap a name, read the reason).
   Between them: *Cả trường* (800 simulated dots, 20 named clubs, and a table against first come, first served that
-  also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Bạn* dot). How it works: *Bạn là câu lạc bộ* (who gives up a held seat), *Ai nhanh thì
+  also shows where that way does better; once the viewer submits the first demo, their own form becomes the clay *Phiếu này* dot). How it works: the club demo (who gives up a held seat), *Ai nhanh thì
   được, so với ClubMatch* (change the submission order: the left board changes, the right one never does). Nothing plays by
   itself; every result comes from `runDemo`; each demo keeps one height in every state; only the dots move, a new answer
   fades in (200 ms, PX15), and neither happens under reduced motion. A name and its score never break across lines.
@@ -389,6 +389,8 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 ## 8. Design Laws (PX24): read before every UI change
 
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
+Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
+strong buttons, warm layered white.
 Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
@@ -406,7 +408,6 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 5. **Answered means gone.** A banner, cookie notice or prompt disappears at once after the answer and does not leave a second bar behind.
 6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
-
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.
 8. **Professional voice** (Truong: «bỏ hoàn toàn cách xưng hô thân mật»). Vietnamese text never uses «bạn», «mình», «thầy cô», «anh chị»,
@@ -420,6 +421,13 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     deadlines, pending decisions, a lost seat or an unanswered offer.
 11. **One white sheet.** Page background is the warm canvas; each portal page has one white sheet from 64rem (see section 2). No shadow, no nested cards.
 12. **Few buttons.** See Buttons in section 5. `web/tests/gg2_nut_mau.test.ts` checks tokens, contrast and one filled button per scene page.
+13. **No overload, no clusters** («data hiện quá nhiều và cảm giác nó bị cluster lại»). A page opens on what the user must do or know now, in this phase.
+    Forms for adding or editing are closed unless the list is empty. Sections that hold only a link become one group of link rows. Rows show facts; their
+    controls are folded or text actions. One fact is shown once per page.
+14. **Do not explain the obvious** («không overexplain mấy cái quá hiển nhiên»). Delete a sentence that repeats the heading, the button or what is visible.
+    Keep consequences, deadlines, privacy and rules a user cannot guess. A title is the thing itself: «Tiếng Anh giao tiếp», not «Bạn vào Tiếng Anh giao tiếp».
+15. **No wasted space.** At 1280 px no half-empty page: use `.hai-cot` or the full table width. Do not stretch text past the measure or add filler; a page with
+    little content may stay short. Larger text is paid for with empty space, never by hiding facts.
 
 ### Laws and what they mean here
 | Law | Rule here |
@@ -437,8 +445,11 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 | Aesthetic-Usability Effect | A nice page can hide a usability problem: test the task, not the look. |
 
 ### Before you say a page is done
+- [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Squint test: exactly one thing stands out, and it is the right one.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
 - [ ] Read every message aloud: does it say the next step, without blame?
+- [ ] Delete every sentence nobody would miss. No eyebrow, no familiar address, nothing under 15 px.
+- [ ] No form, link, warning or deadline was lost compared with the old page.
 - [ ] Every prompt that was answered is gone, also after reload.
