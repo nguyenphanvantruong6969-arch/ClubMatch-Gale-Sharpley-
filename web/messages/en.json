@@ -1583,7 +1583,8 @@
       "choDuyet": "Waiting for your teacher",
       "rut": "Withdraw",
       "soNguoi": "{n, plural, one {# person} other {# people}}",
-      "chuaCo": "None yet"
+      "chuaCo": "None yet",
+      "soChoDuyet": "{n} awaiting approval"
     },
     "thamGia": {
       "tieuDe": "Confirm participation records",

@@ -1583,7 +1583,8 @@
       "choDuyet": "Đang chờ thầy cô duyệt",
       "rut": "Rút lại",
       "soNguoi": "{n} người",
-      "chuaCo": "Chưa có"
+      "chuaCo": "Chưa có",
+      "soChoDuyet": "{n} chờ duyệt"
     },
     "thamGia": {
       "tieuDe": "Xác nhận hồ sơ tham gia",

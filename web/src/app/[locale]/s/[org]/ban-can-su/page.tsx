@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { diemDanhHoAction, duyetNhapAction, guiNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
@@ -62,6 +63,8 @@ export default async function Page({ params, searchParams }: {
       )}
       {!x ? <p>{t("khongConVaiTro")}</p> : (
         <>
+          <div className="hai-cot">
+          <div className="cot-chinh">
           <section className="section" aria-labelledby="ghi">
             <h2 id="ghi">{t("diemDanhHo")}</h2>
             <form method="get" className="form-row">
@@ -103,8 +106,10 @@ export default async function Page({ params, searchParams }: {
               </form>
             )}
           </section>
-          <section className="section" aria-labelledby="nhap">
-            <h2 id="nhap">{t("nhapTieuDe")}</h2>
+          </div>
+          <div className="cot-phu">
+          <div className="hang-gap-ds">
+          <HangGap nhom="ban" ten={t("nhapTieuDe")} tinhTrang={x.nhap.length > 0 ? t("soChoDuyet", { n: x.nhap.length }) : undefined}>
             <p className="muted">{t("nhapMoTa")}</p>
             <form action={guiNhapAction} className="form-grid">
               {chung}
@@ -133,7 +138,10 @@ export default async function Page({ params, searchParams }: {
                 ))}
               </ul>
             )}
-          </section>
+          </HangGap>
+          </div>
+          </div>
+          </div>
         </>
       )}
     </div>
