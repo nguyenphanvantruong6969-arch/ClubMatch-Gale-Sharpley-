@@ -902,3 +902,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## TH1 (web) — Trang học sinh sau công bố (thêm 24/12/2026; Truong: «Làm trang học sinh»)
 - **TH1** — Sau công bố, trang chủ học sinh hiện câu lạc bộ, buổi tới và phòng (M), chờ audit giao diện và CI. Giao thức: `docs/phien/TH1_GIAO_THUC.md`.
+
+## DR1 (web) — Nhóm dự trữ giữ chỗ thật khi xếp (thêm 24/12/2026; Truong: «nối dự trữ trên web vào bộ xếp chỗ»)
+- **DR1** — Gắn nhóm dự trữ với một CLB và đưa thành viên vào danh sách «Giữ chỗ» của FA-DAA (L), đang làm. Giao thức: `docs/phien/DR1_GIAO_THUC.md`.
