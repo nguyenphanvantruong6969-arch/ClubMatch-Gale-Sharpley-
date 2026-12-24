@@ -19,8 +19,8 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - One full term rehearsed on the test branch: 48/48 logins and submissions, 35/35 quizzes, 96/96 placed, 40/40 pages opened after
   publishing; appeal, seat return, next offer, attendance, QL1 to QL6, archive and term copy OK (mostly through the API). Round 2,
   parents and the week 3 survey were not exercised beyond opening their pages.
-- PR 160 holds DT1, DT2, DT3, DT5, DT6, DT7, DT8, DT9. CI was fully green on d647b5eb; later pushes restarted it.
-- The merge call was blocked twice by the auto mode check. PR 160 is NOT merged. Do not work around the block.
+- PR 160 (DT1 to DT3, DT5 to DT9) merged on 2026-12-24 as 39fb40ea, with CI green on 8be5a235. Truong allowed that one merge command
+  after the auto mode check had blocked it.
 - DT2 and DT3 migrations are on the Neon test branch only. Truong has not answered about the main branch.
 - Tests: full RLS matrix 2320 passed with DT2 and DT3; full vitest ran locally before DT5 and in CI after DT7.
 - Open bugs: DT4 (portal opens although a SELECTIVE quiz is short of questions; `kiem_tra_chuyen` checks only setup_answers; students get
@@ -44,7 +44,7 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 - `next dev` writes `web/AGENTS.md`: delete it, do not commit it.
 
 ## Next steps
-1. PR 160: CI on the new head, then the merge (needs Truong to allow it).
+1. Check that the production deployment of 39fb40ea is ready.
 2. The XT1 migration (`20261224140000`, PR 162, another session) sorts before these; check whether it is on main first.
    If Truong says yes: apply `20261225100000_dt2_ho_so_ten.sql`, then `20261225110000_dt3_uid_ket_noi_moi.sql` on the main Neon
    branch, back up first, then refresh the Data API and compare functions with the repo.
@@ -70,3 +70,4 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 | 2026-12-23 | Opus | DT3 reproduced and fixed | see Current state |
 | 2026-12-23 | Opus | 7 migrations on main Neon; rehearsal scenes 1 to 3a; DT1, DT2 | rehearsal unfinished |
 | 2026-12-24 | Opus | scenes 3b to 6, DT3, DT5, DT7 | rehearsal finished, PR 160 not merged |
+| 2026-12-24 | Opus | DT6, DT8, DT9, merged main (XT1), PR 160 merged | DT2, DT3 not on main Neon |
