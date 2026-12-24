@@ -507,11 +507,11 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 | L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
 | L4 | The close button of a toast (not used on any page yet) is 32 px and the header account buttons are 44 px, under `--tap`. | Raise both to `--tap`. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
-| L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles; the new values wait for Truong. |
+| L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
 | L17 | The skeleton loop animates its background. The seat bar animates its width, which section 5 allows because it is short and not a loop. | Move the skeleton to opacity. |
 | Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
-**Open, waiting for Truong:** the look of the waiting marker on a button, and the dark palette with its main button color. Until he chooses, L1, L2 and L14 fix what must be true, not how it looks.
+**Open:** the look of the waiting marker on a button waits for Truong. New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2 and L14 fix what must be true, not how it looks.
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
