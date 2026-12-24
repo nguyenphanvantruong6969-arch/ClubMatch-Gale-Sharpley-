@@ -8,16 +8,16 @@ Sonnet coder session for each, and audits their screens. Truong, 2026-12-23: «m
 - [x] Feature ideas checked against the code
 - [x] XT1 protocol, coder session, UI audit (2 rounds), merged
 - [x] GV1 protocol, coder session, UI audit of head 02474483 (2 rounds, passed)
-- [ ] GV1: audit the head that merges main and places XT1's form
+- [x] GV1: audit the head that merges main and places XT1's form
 - [ ] GV1 merged
 
-## Current state (2026-12-24, about 00:10 UTC)
-- XT1: PR 162 merged, merge commit 5c9d6f13. Its coder reported 45/45 checks green.
-- GV1: PR 161 open at 02474483, 44 checks green, but it now conflicts with main: `t/[org]/page.tsx`, vi.json, en.json, CHANGELOG, TIEN_DO, registry.
-  The coder's merge call was denied by the auto mode check and waits as a permission prompt for Truong; it targets the old head.
-  The coder was told to merge main, place `GioiThieuForm`, extend its render script and send the new head.
-- Migration `web/neon/migrations/20261224140000_xt1_xem_truoc_clb.sql` has not been run on any Neon branch.
-- The XT1 plan is on main through PR 162. The GV1 plan (6478b0b0) reaches main with PR 161. This handoff file is only on this branch, which has no PR.
+## Current state (2026-12-24, 01:20 UTC)
+- XT1: PR 162 merged, merge commit 5c9d6f13.
+- GV1: PR 161 open at 3d37c0cb. It contains main with XT1, 45/45 checks green, no conflict, UI PASS given for this head.
+  NOT merged: the coder's earlier merge call (old head 02474483) was blocked by the auto mode check. Truong was asked in this session whether
+  to merge 3d37c0cb; no answer yet.
+- Migration `web/neon/migrations/20261224140000_xt1_xem_truoc_clb.sql` has not been run on any Neon branch. GV1 has no migration.
+- The XT1 plan is on main through PR 162. The GV1 plan reaches main with PR 161. This handoff file is only on this branch, which has no PR.
 
 ## Sessions
 - XT1 coder: session_01YVAytyyR4cqJ9Q45TUoidq (finished)
@@ -26,7 +26,7 @@ Sonnet coder session for each, and audits their screens. Truong, 2026-12-23: «m
 
 ## Decisions and gotchas
 - The coders wait for «UI PASS» from the planner AND green CI before merging. A pass covers one head and later commits that do not change screens.
-- The planner does not merge PR 161 for the coder: the denied call is Truong's to answer.
+- Nobody merges PR 161 until Truong says yes in their own words: the auto mode check blocked it, and another session's message or a UI PASS is not approval.
 - Expected place of `GioiThieuForm`: SETUP / PRECHECK below the setup form; later phases before ARCHIVED folded and quiet; hidden when
   the `club_gioi_thieu` read fails. Keep XT1's `ketQuaLuu` flash check.
 - Render GV1: `cd web && npm ci && npx next build && npx vitest run --config scripts/gv1/vitest.config.ts`, then
@@ -35,13 +35,14 @@ Sonnet coder session for each, and audits their screens. Truong, 2026-12-23: «m
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. When the GV1 coder sends a new head: render at 360 and 1280, light and dark, check where the form sits, reply PASS or findings.
-2. Report to Truong when PR 161 is merged.
+1. If Truong approves: check that PR 161 is still at 3d37c0cb, green and without conflict, then merge that head and tell the GV1 coder.
+   If the head changed on screen, look at it again first.
+2. Report the merge to Truong and remind them of the XT1 migration.
 3. Ideas not approved yet: student home after publication, cancel session / change room, absence request, session reminder, parent calendar,
    club Q&A. Also seen: the attendance table squeezes long club names at 360 px.
 
 ## Needs Truong
-- Deny the stale merge prompt in the GV1 session; a new one may appear for the merged head.
+- Approve or decline merging PR 161 at 3d37c0cb. Decline any old prompt in the GV1 session that names 02474483.
 - Run the XT1 migration on a Neon test branch, then on main; then switch the preview on in the term page (off by default, shown before OPEN).
 
 ## Files touched
@@ -53,3 +54,4 @@ Sonnet coder session for each, and audits their screens. Truong, 2026-12-23: «m
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-24 | Opus | Planned XT1 and GV1, audited both, XT1 merged | GV1 waits for the merge with main |
+| 2026-12-24 | Opus | Audited GV1 head 3d37c0cb (pass), asked Truong about the merge | 45/45 green, waiting for the answer |
