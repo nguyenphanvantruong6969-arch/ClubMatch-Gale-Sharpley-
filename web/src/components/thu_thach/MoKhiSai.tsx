@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 export default function MoKhiSai({ ten, children }: { ten: string; children: ReactNode }) {
   return (
-    <details className="hang-gap" onInvalidCapture={(e) => { e.currentTarget.open = true; }}>
+    <details className="hang-gap" data-mo-khi-sai="" onInvalidCapture={(e) => { e.currentTarget.open = true; }}>
       <summary><span>{ten}</span></summary>
       <div className="hang-gap-than">{children}</div>
     </details>
