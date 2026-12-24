@@ -2069,7 +2069,9 @@
       "thoiGian": "Thời gian",
       "thoiGianGt": "{phut} phút, mỗi câu {giay} giây",
       "soCauDe": "Số câu mỗi đề",
-      "suaCaiDat": "Sửa cài đặt"
+      "suaCaiDat": "Sửa cài đặt",
+      "canThem": "Cần thêm trước khi mở:",
+      "cauSai": "Có câu chưa hợp lệ:"
     },
     "meo": {
       "title": "Cách ra câu hỏi tốt",
@@ -2681,7 +2683,7 @@
     },
     "inPdf": "In hoặc lưu PDF",
     "taiExcel": "Tải Excel",
-    "goiYIn": "Khi in, mỗi câu lạc bộ hoặc lớp ở một trang riêng.",
+    "goiYIn": "Khi in, mỗi lớp hoặc CLB một trang.",
     "soEm": "{n} học sinh",
     "clbTrong": "Câu lạc bộ này chưa có học sinh.",
     "trong": "Thầy cô chưa có danh sách nào để xem.",
@@ -2760,7 +2762,7 @@
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt",
-      "moTa": "Sau khi báo nghỉ thì tải lại.",
+      "moTa": "Lịch đã tải không tự cập nhật.",
       "tai": "Tải lịch (.ics)"
     },
     "thongBaoClb": {

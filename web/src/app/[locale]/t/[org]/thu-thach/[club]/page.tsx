@@ -92,7 +92,10 @@ export default async function Page({ params, searchParams }: {
   const tinhTrang = kiemTraNganHang(thuThach.kind, choDem, thuThach.mix);
   const theoDoKho = (d: (typeof DO_KHO)[number]) => cau.filter((x) => x.difficulty === d && x.kind !== "upload");
   const nhomCau = thuThach.kind === "QUIZ" ? DO_KHO.map((d) => ({ d, ds: theoDoKho(d) })) : [{ d: null, ds: cau }];
-  const loiMuc = tinhTrang.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)));
+  // Ngân hàng chưa đủ câu là việc còn phải làm; chỉ câu hay cơ cấu sai mới là lỗi.
+  const moTa = (l: (typeof tinhTrang.loi)[number]) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never));
+  const canThem = tinhTrang.loi.filter((l) => l.code === "ngan_hang_thieu").map(moTa);
+  const cauSai = tinhTrang.loi.filter((l) => l.code !== "ngan_hang_thieu").map(moTa);
 
   const gio = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tomTat: [string, string][] = [
@@ -122,18 +125,9 @@ export default async function Page({ params, searchParams }: {
         <div className="cot-chinh">
           <section className="section" aria-labelledby="s-tinh-trang">
             <h2 id="s-tinh-trang">{t("soan.tinhTrang")}</h2>
-            {loiMuc.length === 0 ? <ThongBao loai="ok" tieuDe={t("soan.nganHangDu")} /> : (
-              <>
-                <ThongBao loai="err" tieuDe={t("soan.nganHangChuaDu")} muc={loiMuc} />
-                {thuThach.kind === "QUIZ" && (
-                  <ul>
-                    {DO_KHO.map((d) => (
-                      <li key={d}>{t("soan.dem", { do_kho: t(`doKho.${d}`), co: tinhTrang.moiDoKho[d].co, can: tinhTrang.moiDoKho[d].can })}</li>
-                    ))}
-                  </ul>
-                )}
-              </>
-            )}
+            {tinhTrang.loi.length === 0 && <ThongBao loai="ok" tieuDe={t("soan.nganHangDu")} />}
+            {cauSai.length > 0 && <ThongBao loai="err" tieuDe={t("soan.cauSai")} muc={cauSai} />}
+            {canThem.length > 0 && <ThongBao loai="info" tieuDe={t("soan.canThem")} muc={canThem} />}
             <p className="gv-lk">
               <a className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t("soan.xemThu")}</a>
               <a className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>{t("soan.ketQua")}</a>

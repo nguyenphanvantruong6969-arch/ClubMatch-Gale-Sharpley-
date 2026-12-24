@@ -8,6 +8,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import truoc from "./fixtures/gg1_c.json";
 import { dungCanh, trich } from "./gg1_c_trich";
 import MoKhiSai from "../src/components/thu_thach/MoKhiSai";
+import NhapCsv from "../src/components/thu_thach/NhapCsv";
 
 let h: Map<string, string>;
 beforeAll(async () => { h = await dungCanh(); }, 60_000);
@@ -137,5 +138,30 @@ describe("GG1 C: không form nào kẹt vì ô nằm trong phần gấp", () => 
     const el = { open: false };
     (MoKhiSai({ ten: "x", children: null }).props as { onInvalidCapture: (e: unknown) => void }).onInvalidCapture({ currentTarget: el });
     expect(el.open).toBe(true);
+  });
+});
+
+describe("GG1 C: trang kết quả dựng được trên máy chủ", () => {
+  type The = { type?: unknown; props?: Record<string, unknown> };
+  /** Mọi phần tử trong cây trang trả về, chưa chạy thành phần nào (như lúc máy chủ chuyển sang trình duyệt). */
+  function tim(x: unknown, loai: unknown, ra: The[] = []): The[] {
+    if (Array.isArray(x)) for (const y of x) tim(y, loai, ra);
+    else if (x && typeof x === "object" && "props" in x) {
+      if ((x as The).type === loai) ra.push(x as The);
+      for (const y of Object.values((x as The).props ?? {})) tim(y, loai, ra);
+    }
+    return ra;
+  }
+  it("không truyền hàm cho NhapCsv (thành phần phía trình duyệt)", async () => {
+    const { canhC } = await import("../scripts/soi/c.du_lieu");
+    for (const ten of ["c_tt_kq", "c_tt_kq_media"]) {
+      const c = canhC.find((x) => x.ten === ten)!;
+      c.dat();
+      const [el] = tim(await c.trang(), NhapCsv);
+      expect(el, ten).toBeDefined();
+      const props = el.props!;
+      expect(JSON.parse(JSON.stringify(props)), ten).toEqual(props);
+      expect(Object.values(props).some((v) => typeof v === "function")).toBe(false);
+    }
   });
 });

@@ -2069,7 +2069,9 @@
       "thoiGian": "Time",
       "thoiGianGt": "{phut} minutes, {giay} seconds per question",
       "soCauDe": "Questions per paper",
-      "suaCaiDat": "Edit settings"
+      "suaCaiDat": "Edit settings",
+      "canThem": "To add before opening:",
+      "cauSai": "Some questions need fixing:"
     },
     "meo": {
       "title": "Writing good questions",
@@ -2681,7 +2683,7 @@
     },
     "inPdf": "Print or save PDF",
     "taiExcel": "Download Excel",
-    "goiYIn": "Each club or class prints on its own page.",
+    "goiYIn": "Printing puts each class or club on its own page.",
     "soEm": "{n} students",
     "clbTrong": "No students in this club yet.",
     "trong": "You have no lists to view yet.",
@@ -2760,7 +2762,7 @@
     },
     "lich": {
       "tieuDe": "Club calendar",
-      "moTa": "Download again after cancelling a session.",
+      "moTa": "A downloaded calendar does not update itself.",
       "tai": "Download calendar (.ics)"
     },
     "thongBaoClb": {

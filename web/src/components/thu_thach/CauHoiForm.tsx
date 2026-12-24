@@ -48,7 +48,7 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
           <fieldset className="field">
             <legend>{t("cau.dapAnMcq")}</legend>
             {opts.map((o, i) => (
-              <div key={i} className="radio-row">
+              <div key={i} className="dap-an">
                 <label><input type="radio" name="dung" value={i} defaultChecked={i === dung} disabled={khoa} aria-label={t("cau.dapAnDungSo", { so: i + 1 })} /></label>
                 <input name={`dapAn${i}`} type="text" defaultValue={o} maxLength={200} disabled={khoa} aria-label={t("cau.luaChon", { so: i + 1 })} />
               </div>
@@ -57,9 +57,15 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
           </fieldset>
           <fieldset className="field">
             <legend>{t("cau.dapAnSo")}</legend>
-            <div className="radio-row">
-              <label>{t("cau.giaTri")} <input name="giaTri" type="number" step="any" inputMode="decimal" defaultValue={so?.value ?? ""} disabled={khoa} /></label>
-              <label>{t("cau.saiSo")} <input name="saiSo" type="number" min={0} step="any" inputMode="decimal" defaultValue={so?.tolerance ?? 0} disabled={khoa} /></label>
+            <div className="o-ngan">
+              <div className="field">
+                <label htmlFor={id("giatri")}>{t("cau.giaTri")}</label>
+                <input id={id("giatri")} name="giaTri" type="number" step="any" inputMode="decimal" defaultValue={so?.value ?? ""} disabled={khoa} />
+              </div>
+              <div className="field">
+                <label htmlFor={id("saiso")}>{t("cau.saiSo")}</label>
+                <input id={id("saiso")} name="saiSo" type="number" min={0} step="any" inputMode="decimal" defaultValue={so?.tolerance ?? 0} disabled={khoa} />
+              </div>
             </div>
             <span className="hint">{t("cau.dapAnSoHint")}</span>
           </fieldset>

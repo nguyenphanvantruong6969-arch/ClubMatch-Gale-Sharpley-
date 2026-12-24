@@ -13,8 +13,7 @@ export default async function PhieuView({ locale, d }: { locale: string; d: Phie
   const nhanBuoi = new Map(d.buoi.map((b, i) => [b.id, { label: b.label, i }]));
   return (
     <>
-      <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /><span className="muted">{t("soPhieu", { n: phieu.length })}</span></div>
-      <p className="muted no-print">{t("goiYIn")}</p>
+      <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /><span className="muted">{t("soPhieu", { n: phieu.length })}. {t("goiYIn")}</span></div>
       {phieu.length > 1 && <p className="muted no-print">{t("chuThich")}</p>}
       <div className={phieu.length > 1 ? "luoi-the" : undefined}>
       {phieu.map((p, i) => (

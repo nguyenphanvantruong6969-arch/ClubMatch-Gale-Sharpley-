@@ -12,7 +12,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
   const chung = <>{an("locale", locale)}{an("org", org)}{an("term", d.term_id)}{an("id", s.id)}{an("ve", ve)}{an("trang", "chiTiet")}</>;
   const bieuMauTongKet = (
-    <form action={tongKetSuKienAction} className="form-grid">
+    <form action={tongKetSuKienAction} className="form-grid sk-tk">
       {chung}
       {d.dang_ky.length === 0 ? <p className="muted">{t("chuaAiDangKy")}</p> : (
         <fieldset className="field ds-chon">

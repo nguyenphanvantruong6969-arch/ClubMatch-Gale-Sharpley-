@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 import NutIn from "@/components/chu_nhiem/NutIn";
 import EmptyState from "@/components/ui/EmptyState";
 import {
@@ -10,15 +11,17 @@ import {
  * CLB của từng buổi). In / Lưu PDF bằng hộp in của trình duyệt; Excel tải từ `/api/danh-sach/<term>`.
  * PX25: tìm và lọc lớp bằng URL (không cần JavaScript). Bản in theo bộ lọc và ghi rõ điều đó; Excel luôn đủ.
  */
-export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, loc }: {
+export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, loc, dau }: {
   locale: string; d: DanhSachXep; kieu: KieuDanhSach;
   /** Đường dẫn trang và các tham số phải giữ khi lọc hay đổi kiểu (ví dụ học kỳ đang xem). */
   goc: string; giu?: Record<string, string>; loc: LocDanhSach;
+  /** Việc của trang gọi (liên kết, chọn học kỳ), đứng đầu cùng thanh công cụ. */
+  dau?: ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "danhSach" });
   const co = { clb: theoClb(d).length > 0, lop: theoLop(d).length > 0 };
   const k: KieuDanhSach = co[kieu] ? kieu : co.clb ? "clb" : "lop";
-  if (!co.clb && !co.lop) return <p>{t("trong")}</p>;
+  if (!co.clb && !co.lop) return <>{dau}<p>{t("trong")}</p></>;
   const lienKet = (x: KieuDanhSach, l?: LocDanhSach) => `${goc}?${new URLSearchParams({ ...giu, kieu: x, ...(l ? thamSoLoc(l) : {}) })}`;
   const coLoc = dangLoc(loc);
   const xem = locDanhSach(d, loc);
@@ -31,34 +34,38 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
   const ngat = (i: number) => (i > 0 ? { breakBefore: "page" as const } : undefined);
   return (
     <>
-      <div className="row-actions no-print">
-      <nav className="row-actions" aria-label={t("chonKieu")}>
-        {(["clb", "lop"] as const).filter((x) => co[x]).map((x) => (
-          <a key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}
-            className={x === k ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"}>{t(`kieu.${x}`)}</a>
-        ))}
-      </nav>
-        <NutIn nhan={t("inPdf")} />
-        <a className="btn btn-secondary" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t("taiExcel")}</a>
-      </div>
-      <p className="muted no-print">{t("goiYIn")}</p>
-      <form method="get" action={goc} className="form-row no-print" role="search">
-        {Object.entries({ ...giu, kieu: k }).map(([ten, v]) => <input key={ten} type="hidden" name={ten} value={v} />)}
+      <div className="ds-thanh no-print">
+        {dau}
+        <nav className="portal-tabs" aria-label={t("chonKieu")}>
+          {(["clb", "lop"] as const).filter((x) => co[x]).map((x) => (
+            <a key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}>{t(`kieu.${x}`)}</a>
+          ))}
+        </nav>
         <div className="field">
-          <label htmlFor="tim">{t("loc.tim")}</label>
-          <input id="tim" name="tim" type="search" defaultValue={loc.tim} maxLength={80} placeholder={t("loc.timGoiY")} />
-        </div>
-        {dsLop.length > 1 && (
-          <div className="field">
-            <label htmlFor="lop">{t("loc.lop")}</label>
-            <select id="lop" name="lop" defaultValue={thamSoLoc(loc).lop ?? ""}>
-              <option value="">{t("loc.moiLop")}</option>
-              {dsLop.map((x) => <option key={x || LOP_TRONG} value={x || LOP_TRONG}>{x || t("khongLop")}</option>)}
-            </select>
+          <span className="muted">{t("goiYIn")}</span>
+          <div className="row-actions">
+            <NutIn nhan={t("inPdf")} />
+            <a className="btn btn-secondary" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t("taiExcel")}</a>
           </div>
-        )}
-        <button className="btn btn-secondary" type="submit">{t("loc.nut")}</button>
-      </form>
+        </div>
+        <form method="get" action={goc} className="form-row" role="search">
+          {Object.entries({ ...giu, kieu: k }).map(([ten, v]) => <input key={ten} type="hidden" name={ten} value={v} />)}
+          <div className="field">
+            <label htmlFor="tim">{t("loc.tim")}</label>
+            <input id="tim" name="tim" type="search" defaultValue={loc.tim} maxLength={80} placeholder={t("loc.timGoiY")} />
+          </div>
+          {dsLop.length > 1 && (
+            <div className="field">
+              <label htmlFor="lop">{t("loc.lop")}</label>
+              <select id="lop" name="lop" defaultValue={thamSoLoc(loc).lop ?? ""}>
+                <option value="">{t("loc.moiLop")}</option>
+                {dsLop.map((x) => <option key={x || LOP_TRONG} value={x || LOP_TRONG}>{x || t("khongLop")}</option>)}
+              </select>
+            </div>
+          )}
+          <button className="btn btn-secondary" type="submit">{t("loc.nut")}</button>
+        </form>
+      </div>
       {coLoc && n > 0 && (
         <p role="status">
           {t("loc.ketQua", { n, tong: demHocSinh(d, k) })}{" "}
