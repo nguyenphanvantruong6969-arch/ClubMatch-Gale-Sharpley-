@@ -49,7 +49,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
       {nhom.map((b) => (
         <section key={b.id} className="section" aria-labelledby={`b-${b.id}`}>
           <h2 id={`b-${b.id}`}>{b.label}</h2>
-          <ul className="club-rows">
+          <ul className="club-rows xt-ds">
             {b.clb.map((c) => (
               <li key={c.id} className="club-row xt-row">
                 <div className="xt-chu">

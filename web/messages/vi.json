@@ -1584,7 +1584,8 @@
       "choDuyet": "Đang chờ thầy cô duyệt",
       "rut": "Rút lại",
       "soNguoi": "{n} người",
-      "chuaCo": "Chưa có"
+      "chuaCo": "Chưa có",
+      "soChoDuyet": "{n} chờ duyệt"
     },
     "thamGia": {
       "tieuDe": "Xác nhận hồ sơ tham gia",
@@ -1876,7 +1877,7 @@
   },
   "dangKy": {
     "title": "Đăng ký câu lạc bộ",
-    "lede": "Chọn câu lạc bộ cho từng buổi, xếp theo thứ tự bạn thích, rồi nộp. Bạn sửa được đến khi cổng đóng.",
+    "lede": "Bạn sửa được phiếu đến khi cổng đóng.",
     "chuaCoHocKy": "Trường chưa mở học kỳ nào nên chưa đăng ký được.",
     "giaiDoan": {
       "chuaMo": "Chưa đến lúc đăng ký. Câu lạc bộ sẽ hiện ở đây khi cổng mở.",
@@ -1889,7 +1890,7 @@
     "buoiThu": "Buổi {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Chọn câu lạc bộ",
-      "goiY": "Chạm vào câu lạc bộ để chọn hoặc bỏ chọn, tối đa {toiDa}. Bước sau bạn sẽ xếp thứ tự.",
+      "goiY": "Chọn tối đa {toiDa}.",
       "khongCo": "Buổi này chưa có câu lạc bộ nào.",
       "daChon": "Đã chọn",
       "chon": "Chọn",
@@ -1899,7 +1900,7 @@
       "dem": "{n} người chọn / {cho} chỗ",
       "nhan": "{n} người đã chọn, câu lạc bộ có {cho} chỗ",
       "dong": "Đông",
-      "tuDo": "Câu lạc bộ Tự do: bạn luôn có chỗ."
+      "tuDo": "Luôn có chỗ."
     },
     "chiTiet": {
       "mo": "Chi tiết",
@@ -1924,7 +1925,7 @@
     },
     "xep": {
       "tieuDe": "Xếp thứ tự",
-      "goiY": "Để câu lạc bộ bạn thích nhất trên cùng. Kéo tay nắm ⠿ hoặc bấm nút Lên / Xuống.",
+      "goiY": "Thích nhất để trên cùng.",
       "rong": "Bạn chưa chọn câu lạc bộ nào ở buổi này. Quay lại để chọn.",
       "len": "Đưa {ten} lên một bậc",
       "lenChu": "Lên",
@@ -1951,7 +1952,6 @@
     },
     "xem": {
       "tieuDe": "Xem lại và nộp",
-      "goiY": "Kiểm tra lại từng buổi. Nộp xong bạn vẫn sửa được đến khi cổng đóng.",
       "chuaChon": "Chưa chọn câu lạc bộ nào.",
       "sua": "Sửa buổi này",
       "suaSauNop": "Bạn đã nộp. Nếu sửa, nhớ bấm Nộp lại ở cuối trang."
@@ -1961,7 +1961,8 @@
     "nop": "Nộp phiếu",
     "nopLai": "Nộp lại",
     "camKetBocTham": "Hạt giống bốc thăm của học kỳ đã được khoá và mã cam kết đã công bố trước khi bạn chọn, nên không ai đổi được sau khi thấy nguyện vọng.",
-    "camKetXem": "Xem mã cam kết"
+    "camKetXem": "Xem mã cam kết",
+    "chuaNop": "Phiếu chưa nộp."
   },
   "thuThach": {
     "ds": {
@@ -2520,7 +2521,8 @@
       "khong": "Kỳ này không phải dùng đến số bốc thăm của bạn.",
       "giaiThich": "Máy chủ tạo số bốc thăm một lần cho cả học kỳ, trước khi xếp, và không ai chọn hay đổi được. Số này chỉ được xét khi bạn ngang các bạn khác ở mọi tiêu chí.",
       "nhan": "Số bốc thăm",
-      "tuKiem": "Tự kiểm tra xem số bốc thăm có bị đổi không"
+      "tuKiem": "Tự kiểm tra xem số bốc thăm có bị đổi không",
+      "khongDung": "Không dùng đến"
     },
     "dai": {
       "coKetQua": "Kết quả câu lạc bộ đã được công bố.",
@@ -2572,7 +2574,8 @@
         "moTa": "{tra}/{co} học sinh có kết quả đã trả lời. Đây là câu trả lời thật, chỉ hiện số tổng.",
         "itNguoi": "Có ít nhất {toi} người trả lời mới hiện chi tiết, để không đoán ra được từng học sinh.",
         "dong": "{nhan}: {n} ({pt} phần trăm)"
-      }
+      },
+      "daTraLoi": "Đã trả lời {n}/{tong}"
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
@@ -2601,7 +2604,10 @@
         "chap_nhan": "Đã chấp nhận",
         "tu_choi": "Không chấp nhận"
       },
-      "ghiChu": "Đơn này chỉ dành cho lỗi dữ liệu, không dùng để xin đổi câu lạc bộ. Nếu đơn được chấp nhận, nhà trường sửa dữ liệu và báo bạn khi chỗ của bạn thay đổi."
+      "ghiChu": "Đơn này chỉ dành cho lỗi dữ liệu, không dùng để xin đổi câu lạc bộ. Nếu đơn được chấp nhận, nhà trường sửa dữ liệu và báo bạn khi chỗ của bạn thay đổi.",
+      "den": "gửi đến {het}",
+      "chuaMoNgan": "Chưa mở",
+      "daDongNgan": "Đã đóng"
     },
     "cho": {
       "tieuDe": "Danh sách chờ và đổi chỗ",
@@ -2612,7 +2618,6 @@
       "chuaCoChoCu": "Bạn chưa có câu lạc bộ ở buổi này.",
       "nhan": "Nhận chỗ",
       "tuChoi": "Từ chối",
-      "khongCoLoiMoi": "Bạn chưa có lời mời nào. Khi có chỗ trống, bạn sẽ nhận thông báo.",
       "traChoTieuDe": "Trả chỗ của bạn",
       "traChoMoTa": "Trả chỗ là rời câu lạc bộ ở buổi đó. Chỗ được mời cho bạn kế tiếp và bạn không lấy lại được.",
       "traChoXacNhan": "Tôi chắc chắn muốn trả chỗ ở {clb} ({buoi})",
@@ -2621,7 +2626,6 @@
       "daTra": "Bạn đã trả chỗ ở {buoi}",
       "daVao": "Bạn đã nhận chỗ ở {clb} ({buoi})",
       "loiMoiVao": "Lời mời vào {clb} ({buoi})",
-      "hienTai": "Câu lạc bộ hiện tại của bạn ở buổi này: {clb}",
       "hienTaiKhong": "Bạn đã trả chỗ ở buổi này.",
       "trangThai": {
         "cho": "Đang chờ trả lời",
@@ -2632,12 +2636,14 @@
       },
       "nhaTruongChuyen": "Nhà trường đã chuyển bạn sang {clb} ({buoi}).",
       "nhaTruongBo": "Nhà trường đã bỏ chỗ của bạn ở buổi {buoi}.",
-      "daDoiCoHoi2": "Bạn đã đổi sang {clb} qua Cơ hội thứ hai ({buoi})"
+      "daDoiCoHoi2": "Bạn đã đổi sang {clb} qua Cơ hội thứ hai ({buoi})",
+      "chuaCoLoiMoi": "Chưa có lời mời"
     },
     "diemDanh": {
       "tieuDe": "Điểm danh của bạn",
       "dem": "Có mặt {co_mat}, vắng không phép {vang}, vắng có phép {vang_phep}.",
-      "nhac": "Bạn đã vắng không phép {vang} trong {so} buổi gần nhất. Nếu vắng không phép {nguong} trong {so} buổi gần nhất, nhà trường có thể chuyển chỗ của bạn cho bạn khác."
+      "nhac": "Bạn đã vắng không phép {vang} trong {so} buổi gần nhất. Nếu vắng không phép {nguong} trong {so} buổi gần nhất, nhà trường có thể chuyển chỗ của bạn cho bạn khác.",
+      "tong": "Có mặt {co_mat}, vắng {vang}"
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt",
@@ -2652,7 +2658,8 @@
     "banVao": "Bạn vào {clb}",
     "viSaoCaoHon": "Vì sao bạn chưa vào nguyện vọng cao hơn:",
     "viSaoChuaVao": "Vì sao bạn chưa vào nguyện vọng nào:",
-    "lucCongBo": "Kết quả lúc công bố (câu lạc bộ hiện tại ở bên dưới)"
+    "lucCongBo": "Kết quả lúc công bố",
+    "banDangO": "Bạn đang ở {clb}"
   },
   "danhSach": {
     "tieuDe": "Danh sách câu lạc bộ",
@@ -3101,7 +3108,8 @@
       "luuY": "Mỗi học kỳ đổi được một lần. Số bốc thăm, điểm và huy chương dùng như vòng 1; câu trả lời khảo sát không ảnh hưởng.",
       "dangMo": "«Cơ hội thứ hai» đang mở: bạn có thể xin đổi sang CLB còn chỗ.",
       "xem": "Xem Cơ hội thứ hai"
-    }
+    },
+    "moTrang": "Chọn câu lạc bộ vòng 2"
   },
   "bs1": {
     "tieuDe": "Khảo sát tuần 3",
@@ -3112,7 +3120,7 @@
     "daDong": "Khảo sát đã đóng từ ngày {ngay}.",
     "hanDong": "Khảo sát đóng ngày {ngay}. Trước đó bạn vẫn sửa được câu trả lời.",
     "khongCoClb": "Bạn chưa có câu lạc bộ trong học kỳ này nên không có khảo sát.",
-    "clb": "Câu lạc bộ {ten}",
+    "clb": "{ten}",
     "cauHaiLong": "Bạn hài lòng với câu lạc bộ này ở mức nào?",
     "diem": {
       "1": "Rất không hài lòng",
@@ -3192,7 +3200,8 @@
     "moTrang": "Mở thông báo câu lạc bộ",
     "nhapCho": "Nháp của ban cán sự ({n})",
     "nhapCua": "Người soạn: {ten}",
-    "boNhap": "Bỏ nháp"
+    "boNhap": "Bỏ nháp",
+    "cuHon": "{n} thông báo cũ hơn"
   },
   "thongBaoDay": {
     "tieuDe": "Thông báo trên máy này",
@@ -3205,7 +3214,9 @@
       "bi_chan": "Bạn đã chặn thông báo của ClubMatch. Muốn nhận, hãy cho phép lại trong cài đặt trình duyệt.",
       "chua_bat": "Nhận kết quả, lời mời và thông báo của câu lạc bộ trên máy này, kể cả khi không mở ClubMatch.",
       "da_bat": "Máy này đang nhận thông báo. Thông báo thường đến trong vòng một giờ."
-    }
+    },
+    "dangBat": "Đang bật",
+    "chuaBat": "Đang tắt"
   },
   "bs3": {
     "bienBan": {
@@ -3628,7 +3639,8 @@
       "chuaDatKhongSo": "Nguyện vọng {nv}, {clb}: bạn chưa đạt mốc điểm của câu lạc bộ."
     },
     "cho": "Bạn đứng thứ {vt} trong danh sách chờ.",
-    "ghiChu": "Tóm tắt từ kết quả nhà trường đã công bố cho riêng bạn, không có thông tin của bạn khác."
+    "ghiChu": "Tóm tắt từ kết quả nhà trường đã công bố cho riêng bạn, không có thông tin của bạn khác.",
+    "tieuDeChuaCho": "Từng nguyện vọng được xét thế nào"
   },
   "ck": {
     "nhan": "Cookie và đo lường",

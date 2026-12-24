@@ -1584,7 +1584,8 @@
       "choDuyet": "Waiting for your teacher",
       "rut": "Withdraw",
       "soNguoi": "{n, plural, one {# person} other {# people}}",
-      "chuaCo": "None yet"
+      "chuaCo": "None yet",
+      "soChoDuyet": "{n} awaiting approval"
     },
     "thamGia": {
       "tieuDe": "Confirm participation records",
@@ -1876,7 +1877,7 @@
   },
   "dangKy": {
     "title": "Club registration",
-    "lede": "Choose clubs for each session, rank them from your favourite, then submit. You can change them until registration closes.",
+    "lede": "You can edit until the gate closes.",
     "chuaCoHocKy": "Your school has not opened a term yet, so there is nothing to register for.",
     "giaiDoan": {
       "chuaMo": "Registration is not open yet. Clubs will appear here when it opens.",
@@ -1889,7 +1890,7 @@
     "buoiThu": "Session {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Choose clubs",
-      "goiY": "Tap a club to choose or remove it, up to {toiDa}. You put them in order in the next step.",
+      "goiY": "Choose up to {toiDa}.",
       "khongCo": "There are no clubs in this session yet.",
       "daChon": "Chosen",
       "chon": "Choose",
@@ -1899,7 +1900,7 @@
       "dem": "{n} chosen / {cho} seats",
       "nhan": "{n} students chose this club for {cho} seats",
       "dong": "Popular",
-      "tuDo": "Free club: there is always room for you."
+      "tuDo": "Always has room."
     },
     "chiTiet": {
       "mo": "Details",
@@ -1924,7 +1925,7 @@
     },
     "xep": {
       "tieuDe": "Rank your choices",
-      "goiY": "Put your favourite club first. Drag with the ⠿ handle, or use the Up / Down buttons.",
+      "goiY": "Put your favourite on top.",
       "rong": "You have not chosen any club in this session. Go back to choose.",
       "len": "Move {ten} up one place",
       "lenChu": "Up",
@@ -1951,7 +1952,6 @@
     },
     "xem": {
       "tieuDe": "Review and submit",
-      "goiY": "Check each session. You can still edit after submitting, until registration closes.",
       "chuaChon": "No club chosen.",
       "sua": "Edit this session",
       "suaSauNop": "You have submitted. If you change anything, press Submit again at the bottom."
@@ -1961,7 +1961,8 @@
     "nop": "Submit form",
     "nopLai": "Submit again",
     "camKetBocTham": "This term's lottery seed was locked and its commitment published before you chose, so nobody can change it after seeing the choices.",
-    "camKetXem": "See the commitment"
+    "camKetXem": "See the commitment",
+    "chuaNop": "Not submitted yet."
   },
   "thuThach": {
     "ds": {
@@ -2520,7 +2521,8 @@
       "khong": "Your lottery number was not needed this term.",
       "giaiThich": "The server draws lottery numbers once for the whole term, before placing anyone, and nobody can pick or change them. Your number only matters when you tie with other students on everything else.",
       "nhan": "Lottery number",
-      "tuKiem": "Check whether the lottery was changed"
+      "tuKiem": "Check whether the lottery was changed",
+      "khongDung": "Not used"
     },
     "dai": {
       "coKetQua": "Club results have been published.",
@@ -2572,7 +2574,8 @@
         "moTa": "{tra} of {co} students with a result have answered. These are real answers, shown only as totals.",
         "itNguoi": "Details appear once at least {toi} students have answered, so nobody can be identified.",
         "dong": "{nhan}: {n} ({pt} percent)"
-      }
+      },
+      "daTraLoi": "{n}/{tong} answered"
     },
     "khieuNai": {
       "tieuDe": "Report a data error",
@@ -2601,7 +2604,10 @@
         "chap_nhan": "Accepted",
         "tu_choi": "Not accepted"
       },
-      "ghiChu": "Reports are for data errors only, not for changing clubs. If yours is accepted, your school fixes the data and tells you if your place changes."
+      "ghiChu": "Reports are for data errors only, not for changing clubs. If yours is accepted, your school fixes the data and tells you if your place changes.",
+      "den": "send by {het}",
+      "chuaMoNgan": "Not open yet",
+      "daDongNgan": "Closed"
     },
     "cho": {
       "tieuDe": "Waiting list and seat changes",
@@ -2612,7 +2618,6 @@
       "chuaCoChoCu": "You have no club in this session yet.",
       "nhan": "Accept seat",
       "tuChoi": "Decline",
-      "khongCoLoiMoi": "You have no offers yet. You will get a notification when a seat is free.",
       "traChoTieuDe": "Give up your seat",
       "traChoMoTa": "Giving up a seat means leaving the club in that session. The seat is offered to the next student and you cannot get it back.",
       "traChoXacNhan": "I am sure I want to give up my seat in {clb} ({buoi})",
@@ -2621,7 +2626,6 @@
       "daTra": "You gave up your seat on {buoi}",
       "daVao": "You accepted a seat in {clb} ({buoi})",
       "loiMoiVao": "Offer for {clb} ({buoi})",
-      "hienTai": "Your current club in this session: {clb}",
       "hienTaiKhong": "You gave up your seat in this session.",
       "trangThai": {
         "cho": "Waiting for your reply",
@@ -2632,12 +2636,14 @@
       },
       "nhaTruongChuyen": "The school moved you to {clb} ({buoi}).",
       "nhaTruongBo": "The school removed your seat for {buoi}.",
-      "daDoiCoHoi2": "You moved to {clb} through Second chance ({buoi})"
+      "daDoiCoHoi2": "You moved to {clb} through Second chance ({buoi})",
+      "chuaCoLoiMoi": "No offers yet"
     },
     "diemDanh": {
       "tieuDe": "Your attendance",
       "dem": "Present {co_mat}, absent without leave {vang}, excused {vang_phep}.",
-      "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong} of {so}, the school can give your seat to someone else."
+      "nhac": "You were absent without leave in {vang} of your last {so} sessions. At {nguong} of {so}, the school can give your seat to someone else.",
+      "tong": "Present {co_mat}, absent {vang}"
     },
     "lich": {
       "tieuDe": "Club calendar",
@@ -2652,7 +2658,8 @@
     "banVao": "You're in {clb}",
     "viSaoCaoHon": "Why your higher choices did not work out:",
     "viSaoChuaVao": "Why none of your choices worked out:",
-    "lucCongBo": "Result when published (your current club is below)"
+    "lucCongBo": "Result when published",
+    "banDangO": "You are now in {clb}"
   },
   "danhSach": {
     "tieuDe": "Club lists",
@@ -3101,7 +3108,8 @@
       "luuY": "You can change once per term. Lottery numbers, scores and medals are the same as round 1; survey answers have no effect.",
       "dangMo": "\"Second chance\" is open: you can ask to move to a club with free seats.",
       "xem": "Open Second chance"
-    }
+    },
+    "moTrang": "Choose round 2 clubs"
   },
   "bs1": {
     "tieuDe": "Week 3 survey",
@@ -3112,7 +3120,7 @@
     "daDong": "The survey closed on {ngay}.",
     "hanDong": "The survey closes on {ngay}. You can change your answers until then.",
     "khongCoClb": "You have no club this term, so there is no survey for you.",
-    "clb": "Club {ten}",
+    "clb": "{ten}",
     "cauHaiLong": "How satisfied are you with this club?",
     "diem": {
       "1": "Very dissatisfied",
@@ -3192,7 +3200,8 @@
     "moTrang": "Open club notices",
     "nhapCho": "Officer drafts ({n})",
     "nhapCua": "Drafted by {ten}",
-    "boNhap": "Discard draft"
+    "boNhap": "Discard draft",
+    "cuHon": "{n} older messages"
   },
   "thongBaoDay": {
     "tieuDe": "Notifications on this device",
@@ -3205,7 +3214,9 @@
       "bi_chan": "You have blocked ClubMatch notifications. To receive them, allow them in your browser settings.",
       "chua_bat": "Get results, offers and club notices on this device, even when ClubMatch is closed.",
       "da_bat": "This device receives notifications. They usually arrive within an hour."
-    }
+    },
+    "dangBat": "On",
+    "chuaBat": "Off"
   },
   "bs3": {
     "bienBan": {
@@ -3628,7 +3639,8 @@
       "chuaDatKhongSo": "Choice {nv}, {clb}: you did not reach the club's point mark."
     },
     "cho": "You are number {vt} on the waiting list.",
-    "ghiChu": "Taken from the results your school published to you alone. It has no information about other students."
+    "ghiChu": "Taken from the results your school published to you alone. It has no information about other students.",
+    "tieuDeChuaCho": "How each choice was considered"
   },
   "ck": {
     "nhan": "Cookies and analytics",

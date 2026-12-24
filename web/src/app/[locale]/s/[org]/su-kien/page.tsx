@@ -43,8 +43,10 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
       </div>
       <ThongBaoForm locale={locale} flash={docFlash(await searchParams)} />
+      <div className={d.da_tham_gia.length > 0 ? "hai-cot" : undefined}>
+      <div className="cot-chinh">
       {d.sap_toi.length === 0 ? <p>{t("chuaCoSapToi")}</p> : (
-        <ul className="notice-list">
+        <ul className="notice-list d-hang">
           {d.sap_toi.map((s) => {
             const het = !s.da_dang_ky && s.so_cho !== null && s.so_dang_ky >= s.so_cho;
             return (
@@ -67,6 +69,9 @@ export default async function Page({ params, searchParams }: {
           })}
         </ul>
       )}
+      </div>
+      {d.da_tham_gia.length > 0 && (
+      <div className="cot-phu">
       {d.da_tham_gia.length > 0 && (
         <section className="section" aria-labelledby="da">
           <h2 id="da">{t("daThamGia")}</h2>
@@ -80,6 +85,9 @@ export default async function Page({ params, searchParams }: {
           </ul>
         </section>
       )}
+      </div>
+      )}
+      </div>
     </div>
   );
 }

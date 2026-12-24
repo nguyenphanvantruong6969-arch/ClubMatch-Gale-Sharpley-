@@ -4,7 +4,8 @@ import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import DanhSachCho from "@/components/ket_qua/DanhSachCho";
 import ThongBaoClbCuaEm from "@/components/thong_bao_clb/ThongBaoClbCuaEm";
-import DiemDanhCuaEm from "@/components/ket_qua/DiemDanhCuaEm";
+import DiemDanhCuaEm, { NhacVang } from "@/components/ket_qua/DiemDanhCuaEm";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import KhieuNai from "@/components/ket_qua/KhieuNai";
 import ViSaoClb from "@/components/ket_qua/ViSaoClb";
 import PhanHoi from "@/components/ket_qua/PhanHoi";
@@ -15,7 +16,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
-import { choHienTai, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
+import { choHienTai, conHieuLuc, docChoCuaToi, moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { chuaXem, danhDauDaXem, docCuaToi as docThongBaoClb } from "@/lib/thong_bao_clb/du_lieu";
 import { docDiemDanhCuaToi } from "@/lib/phan_bo/diem_danh";
 import { docKhieuNaiCuaToi } from "@/lib/phan_bo/khieu_nai";
@@ -59,21 +60,18 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const r = await docKetQuaCuaToi(p.rest, o.data.id);
   if (!r.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
-  const ve = <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t("veCong")}</a>;
+  const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>;
+  const hangPhuHuynh = <a className="hang-lk" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.tieuDe")}</a>;
   if (!r.data) {
     return (
       <div className="wrap page portal">
+        {ve}
         <div className="page-head">
           <p className="eyebrow">{o.data.name}</p>
           <h1>{t("tieuDe")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={t("chuaCo")} />
-        <section className="section" aria-labelledby="phu-huynh">
-          <h2 id="phu-huynh">{t("phuHuynh.tieuDe")}</h2>
-          <p className="muted">{t("phuHuynh.moTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
-        </section>
-        <p>{ve}</p>
+        <div className="hang-gap-ds">{hangPhuHuynh}</div>
       </div>
     );
   }
@@ -100,124 +98,149 @@ export default async function Page({ params, searchParams }: {
   const doi = cho.ok && cho.data ? cho.data.doi : [];
   const hienTai = choHienTai(d.dong, doi);
   const ten = (id: string | null) => (id && d.clb[id]?.name) || t("clbKhongRo");
+  const tpx = await getTranslations({ locale, namespace: "px6" });
+  const coLoiMoi = cho.ok && !!cho.data && moChoGiaiDoan(d.hocKy.phase) && cho.data.loiMoi.some((o2) => conHieuLuc(o2));
+  const diemDanh = dd.ok && dd.data ? dd.data : [];
+  const danhSachCho = cho.ok && cho.data
+    ? { locale, org, termId: d.hocKy.id, phase: d.hocKy.phase, ngay: d.ngay, tenClb: ten, hienTai, loiMoi: cho.data.loiMoi, doi }
+    : null;
   const boc = d.dong.find((x) => x.lottery_no !== null)?.lottery_no ?? null;
   return (
     <div className="wrap page portal">
+      {ve}
       <div className="page-head">
         <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
         <h1>{t("tieuDe")}</h1>
-        <p className="lede">{t("lede")}</p>
       </div>
-      <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
-      {coVong2 && (
-        <div>
-          <ThongBao loai="info" tieuDe={b2("tieuDe")} />
-          <p><a className="btn btn-primary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("nop")}</a></p>
-        </div>
-      )}
-      {coDoiClb && (
-        <div>
-          <ThongBao loai="info" tieuDe={b2("doiClb.dangMo")} />
-          <p><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a></p>
-        </div>
-      )}
-      {d.ngay.map((n) => {
-        const x = d.dong.find((y) => y.day_id === n.id);
-        if (!x) return null;
-        const chinh = x.lines.find((l) => l.club_id === x.club_id && (l.outcome === "ACCEPTED" || l.outcome === "FALLBACK"));
-        const cao = lyDoCaoHon(x);
+      <div className="hai-cot">
+        <div className="cot-chinh">
+          {danhSachCho && coLoiMoi && <DanhSachCho {...danhSachCho} phan="loiMoi" />}
+          {(coVong2 || coDoiClb) && (
+            <ul className="list-rows">
+              {coVong2 && (
+                <li className="list-row">
+                  <span>{b2("tieuDe")}</span>
+                  <a className={coLoiMoi ? "btn btn-secondary btn-small" : "btn btn-primary btn-small"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</a>
+                </li>
+              )}
+              {coDoiClb && (
+                <li className="list-row">
+                  <span>{b2("doiClb.dangMo")}</span>
+                  <a className="btn btn-secondary btn-small" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</a>
+                </li>
+              )}
+            </ul>
+          )}
+          <NhacVang locale={locale} dong={diemDanh} tenClb={ten} />
+        {d.ngay.map((n) => {
+          const x = d.dong.find((y) => y.day_id === n.id);
+          if (!x) return null;
+          const chinh = x.lines.find((l) => l.club_id === x.club_id && (l.outcome === "ACCEPTED" || l.outcome === "FALLBACK"));
+          const cao = lyDoCaoHon(x);
+          const daDoi = doi.some((c) => c.day_id === n.id);
+        const nay = hienTai.get(n.id) ?? null;
         const coBocTham = boc !== null && (chinh?.reason === "LOTTERY" || cao.some((l) => l.reason === "LOTTERY"));
-        return (
-          <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
-            <h2 id={`buoi-${n.id}`}>{n.label}</h2>
-            <figure className="result-block ket-qua-the">
-              {doi.some((c) => c.day_id === n.id) && <figcaption className="eyebrow">{t("lucCongBo")}</figcaption>}
-              {x.club_id ? (
-                <>
-                  <h3 className="result-club">{t("banVao", { clb: ten(x.club_id) })}</h3>
-                  <p className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                      <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
-                    </svg>
-                    {chinh?.outcome === "FALLBACK" ? t("chip.tuDo") : x.rank ? t("nguyenVong", { nv: x.rank }) : t("chip.vao")}
+          return (
+            <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
+              <h2 id={`buoi-${n.id}`}>{n.label}</h2>
+              <figure className="result-block ket-qua-the">
+                {daDoi ? (
+                  <>
+                    <h3 className="result-club">{nay ? t("banDangO", { clb: ten(nay) }) : t("cho.hienTaiKhong")}</h3>
+                    <p className="eyebrow">{t("lucCongBo")}</p>
+                    <p>
+                      {x.club_id ? t("banVao", { clb: ten(x.club_id) }) : t("chuaCoCho")}
+                      {x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}
+                    </p>
+                    {chinh && <p className="muted">{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                    {!x.club_id && !nay && <p>{t("chuaCoChoGiaiThich")}</p>}
+                  </>
+                ) : x.club_id ? (
+                  <>
+                    <h3 className="result-club">{t("banVao", { clb: ten(x.club_id) })}</h3>
+                    <p className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                        <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
+                      </svg>
+                      {chinh?.outcome === "FALLBACK" ? t("chip.tuDo") : x.rank ? t("nguyenVong", { nv: x.rank }) : t("chip.vao")}
+                    </p>
+                    {chinh && <p>{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                  </>
+                ) : (
+                  <>
+                    <h3 className="result-club">{t("chuaCoCho")}</h3>
+                    <p>{t("chuaCoChoGiaiThich")}</p>
+                  </>
+                )}
+                {cao.length > 0 && (
+                  <>
+                    <p className="muted">{x.club_id ? t("viSaoCaoHon") : t("viSaoChuaVao")}</p>
+                    <ul className="ly-do-cao">
+                      {cao.map((l) => (
+                        <li key={`${l.club_id}-${l.rank ?? "x"}`}>
+                          <span className="rank-n">{l.rank}</span>
+                          <span>
+                            {cauLyDo(tt, l, ten(l.club_id))}
+                            {l.waitlist_pos && l.reason !== "LOTTERY" ? (
+                              <> <span className="stub"><span>{t("chip.cho", { vt: l.waitlist_pos })}</span></span></>
+                            ) : null}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {coBocTham && (
+                  <p className="stub-row">
+                    <span className="stub"><span>{t("bocTham.nhan")}</span> <span className="stub-num num">{boc}</span></span>
                   </p>
-                  {chinh && <p>{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
-                </>
-              ) : (
-                <>
-                  <h3 className="result-club">{t("chuaCoCho")}</h3>
-                  <p>{t("chuaCoChoGiaiThich")}</p>
-                </>
+                )}
+              </figure>
+              {x.lines.length > 0 && (
+                <div className="hang-gap-ds">
+                  <HangGap nhom="kq-vi-sao" ten={tpx(x.club_id ? "tieuDe" : "tieuDeChuaCho")}><ViSaoClb dong={x} tenClb={ten} khongTieuDe /></HangGap>
+                </div>
               )}
-              {cao.length > 0 && (
-                <>
-                  <p className="muted">{x.club_id ? t("viSaoCaoHon") : t("viSaoChuaVao")}</p>
-                  <ul className="ly-do-cao">
-                    {cao.map((l) => (
-                      <li key={`${l.club_id}-${l.rank ?? "x"}`}>
-                        <span className="rank-n">{l.rank}</span>
-                        <span>
-                          {cauLyDo(tt, l, ten(l.club_id))}
-                          {l.waitlist_pos && l.reason !== "LOTTERY" ? (
-                            <> <span className="stub"><span>{t("chip.cho", { vt: l.waitlist_pos })}</span></span></>
-                          ) : null}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {coBocTham && (
-                <p className="stub-row">
-                  <span className="stub"><span>{t("bocTham.nhan")}</span> <span className="stub-num num">{boc}</span></span>
-                </p>
-              )}
-            </figure>
-            <ViSaoClb dong={x} tenClb={ten} />
-            {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
-              <div key={k.day_id} className="notice-item">
-                <p className="notice-text">
-                  <span className="chip chip-ok">{b2("ketQua.nhan")}</span>{" "}
-                  {k.club_id ? <strong>{ten(k.club_id)}</strong> : <strong>{b2("ketQua.chuaCoCho")}</strong>}
-                </p>
-                <p>{k.club_id ? k.reason || b2("ketQua.daXep", { nv: k.rank ?? 0 }) : b2("ketQua.chuaCoChoGiaiThich")}</p>
-              </div>
-            ))}
-            {doi.some((c) => c.day_id === n.id) && (
-              <ThongBao loai="info" tieuDe={hienTai.get(n.id) ? t("cho.hienTai", { clb: ten(hienTai.get(n.id) ?? null) }) : t("cho.hienTaiKhong")} />
+              {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
+                <div key={k.day_id} className="notice-item">
+                  <p className="notice-text">
+                    <span className="chip chip-ok">{b2("ketQua.nhan")}</span>{" "}
+                    {k.club_id ? <strong>{ten(k.club_id)}</strong> : <strong>{b2("ketQua.chuaCoCho")}</strong>}
+                  </p>
+                  <p>{k.club_id ? k.reason || b2("ketQua.daXep", { nv: k.rank ?? 0 }) : b2("ketQua.chuaCoChoGiaiThich")}</p>
+                </div>
+              ))}
+            </section>
+          );
+        })}
+          <ThongBaoClbCuaEm locale={locale} ds={thongBaoClb} />
+        </div>
+        <div className="cot-phu">
+          <div className="hang-gap-ds">
+            <HangGap nhom="kq" ten={t("bocTham.tieuDe")} tinhTrang={boc !== null ? String(boc) : t("bocTham.khongDung")}>
+              {boc === null && <p>{t("bocTham.khong")}</p>}
+              <p className="muted">{t("bocTham.giaiThich")}</p>
+              <p><a href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</a></p>
+            </HangGap>
+            {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
+              <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
             )}
-          </section>
-        );
-      })}
-      <section className="section" aria-labelledby="boc-tham">
-        <h2 id="boc-tham">{t("bocTham.tieuDe")}</h2>
-        <p>{boc !== null ? t("bocTham.so", { so: boc }) : t("bocTham.khong")}</p>
-        <p className="muted">{t("bocTham.giaiThich")}</p>
-        <p><a href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</a></p>
-      </section>
-      <section className="section" aria-labelledby="lich">
-        <h2 id="lich">{t("lich.tieuDe")}</h2>
-        <p className="muted">{t("lich.moTa")}</p>
-        <p><a className="btn btn-secondary" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
-      </section>
-      <ThongBaoClbCuaEm locale={locale} ds={thongBaoClb} />
-      {dd.ok && dd.data && <DiemDanhCuaEm locale={locale} dong={dd.data} tenClb={ten} />}
-      {cho.ok && cho.data && (
-        <DanhSachCho locale={locale} org={org} termId={d.hocKy.id} phase={d.hocKy.phase} ngay={d.ngay} tenClb={ten}
-          hienTai={hienTai} loiMoi={cho.data.loiMoi} doi={doi} />
-      )}
-      {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
-        <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
-      )}
-      {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
-      <section className="section" aria-labelledby="phu-huynh">
-        <h2 id="phu-huynh">{t("phuHuynh.tieuDe")}</h2>
-        <p className="muted">{t("phuHuynh.moTa")}</p>
-        <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.nut")}</a></p>
-      </section>
-      <p className="no-print"><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/phieu`)}>{lk("phieu")}</a></p>
-      <p>{ve}</p>
+            {danhSachCho && <DanhSachCho {...danhSachCho} phan="conLai" />}
+            <DiemDanhCuaEm locale={locale} dong={diemDanh} tenClb={ten} />
+            {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
+            <HangGap nhom="kq" ten={t("lich.tieuDe")}>
+              <p className="muted">{t("lich.moTa")}</p>
+              <p><a className="btn btn-secondary" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
+            </HangGap>
+          </div>
+          <div className="hang-gap-ds no-print">
+            {hangPhuHuynh}
+            <a className="hang-lk" href={hrefCong(locale, `/s/${org}/phieu`)}>{lk("phieu")}</a>
+            <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} hang />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

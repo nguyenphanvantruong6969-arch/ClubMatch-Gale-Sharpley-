@@ -103,8 +103,11 @@ export default async function Page({ params, searchParams }: {
           </form>
         </section>
       ))}
-      <section className="section" aria-labelledby="nhap-ma">
-        <h2 id="nhap-ma">{con.length ? t("nhap.themCon") : t("nhap.tieuDe")}</h2>
+      <div className="hang-gap-ds">
+      {/* Đã liên kết con thì nhập thêm mã là việc hiếm; mở sẵn khi chưa có con, khi đang điền mã từ liên kết hoặc vừa gặp lỗi. */}
+      <details className="hang-gap" open={con.length === 0 || !!sp.ma || (!!flash && !("ok" in flash))}>
+        <summary><span>{con.length ? t("nhap.themCon") : t("nhap.tieuDe")}</span></summary>
+        <div className="hang-gap-than">
         <p className="muted">{t("nhap.moTa")}</p>
         <form action={lienKetAction} className="consent-form">
           {an("locale", locale)}
@@ -122,10 +125,14 @@ export default async function Page({ params, searchParams }: {
           </div>
           <button type="submit" className="btn btn-primary">{t("nhap.nut")}</button>
         </form>
-      </section>
+        </div>
+      </details>
+      </div>
       {conXoa.length > 0 && (
-        <section className="section" aria-labelledby="xoa-du-lieu">
-          <h2 id="xoa-du-lieu">{tx("phTieuDe")}</h2>
+        <div className="hang-gap-ds">
+        <details className="hang-gap" open={conXoa.some((c) => c.yeu_cau)}>
+          <summary><span>{tx("phTieuDe")}</span></summary>
+          <div className="hang-gap-than">
           <p className="muted">{tx("phMoTa")}</p>
           <ul className="list-rows">
             {conXoa.map((c) => (
@@ -148,7 +155,9 @@ export default async function Page({ params, searchParams }: {
               </li>
             ))}
           </ul>
-        </section>
+          </div>
+        </details>
+        </div>
       )}
     </div>
   );

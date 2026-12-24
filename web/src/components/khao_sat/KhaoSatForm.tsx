@@ -10,8 +10,8 @@ export type ChuKhaoSat = {
  * BS1: một biểu mẫu khảo sát cho MỘT CLB. Form HTML thường (không cần JavaScript); nút radio có nhãn chữ, không dựa vào màu.
  * Đã trả lời thì điền sẵn câu cũ và nút đổi thành "Sửa câu trả lời".
  */
-export default function KhaoSatForm({ locale, org, termId, clb, tx }: {
-  locale: string; org: string; termId: string; clb: ClbKhaoSat; tx: ChuKhaoSat;
+export default function KhaoSatForm({ locale, org, termId, clb, tx, chinh = true }: {
+  locale: string; org: string; termId: string; clb: ClbKhaoSat; tx: ChuKhaoSat; /** Chỉ một biểu mẫu mang nút chính. */ chinh?: boolean;
 }) {
   const id = `ks-${clb.club_id}`;
   return (
@@ -44,10 +44,12 @@ export default function KhaoSatForm({ locale, org, termId, clb, tx }: {
           </label>
         </div>
       </fieldset>
+      <div className="field">
       <label htmlFor={`${id}-nx`}>{tx.nhanXet}</label>
       <textarea id={`${id}-nx`} name="nhan_xet" rows={3} maxLength={NHAN_XET_TOI_DA} defaultValue={clb.nhan_xet ?? ""} aria-describedby={`${id}-nx-g`} />
       <p id={`${id}-nx-g`} className="muted">{tx.goiY}</p>
-      <button type="submit" className="btn btn-primary">{tx.luu}</button>
+      </div>
+      <button type="submit" className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{tx.luu}</button>
     </form>
   );
 }
