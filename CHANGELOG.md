@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-24 — PX29 (web): skeleton đúng hình từng trang, hiện ngay khi bấm
+
+- Truong: «khi load thì phải có kiểu skeleton».
+- Bảy hình khung chờ (phiếu chọn, kết quả, hàng, điểm danh, bảng, hai cột, chữ) cho mọi trang trong cổng. Tên trang và thanh mục là chữ thật, chỉ dữ liệu là vạch. Hai trang kết quả dùng một hình chung nên không hé lộ kết quả.
+- Mở một cổng: khung chờ hiện sau khoảng 0,1 giây; trước đây màn hình trống tới khi máy chủ trả lời (0,8 đến 1,9 giây khi mỗi lần đọc dữ liệu mất 0,4 giây, đo trên máy với dữ liệu giả).
+- Liên kết giữa các trang không nạp lại cả trang nữa. Liên kết chỉ đổi ngày hoặc bộ lọc của cùng trang vẫn nạp lại, để ô nhập của ngày cũ không còn sót.
+- Lần soát đồng ý điều khoản giữ nguyên: trước khi soát xong chỉ có khung chờ, và từng trang chờ soát xong mới đọc dữ liệu. Văn bản pháp lý và câu đồng ý không đổi.
+- Sau 1 giây hiện «Đang tải», sau 10 giây hiện «Vẫn đang tải trang» kèm «Tải lại». Vạch mờ ba nhịp rồi đứng yên; người bật giảm chuyển động không thấy nhịp.
+- `web/src/lib/giao_dien/khung_cho.ts`, `web/src/components/trang/{KhungCho,KhungCong,DangTai}.tsx`, `web/src/components/LienKet.tsx`, `web/src/lib/dong_y/chan.ts`, `web/src/lib/auth/guard.ts`, `web/src/app/[locale]/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px29_khung_cho.test.ts`, `web/scripts/soi/e_khung_cho.render.ts`.
+
 ## 2026-12-24 — PX28 (web): mọi thứ bấm được phản ứng ngay khi chạm
 
 - Truong: «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa».

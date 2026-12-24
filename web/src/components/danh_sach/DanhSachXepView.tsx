@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import NutIn from "@/components/chu_nhiem/NutIn";
@@ -38,7 +39,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
         {dau}
         <nav className="portal-tabs" aria-label={t("chonKieu")}>
           {(["clb", "lop"] as const).filter((x) => co[x]).map((x) => (
-            <a key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}>{t(`kieu.${x}`)}</a>
+            <LienKet key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}>{t(`kieu.${x}`)}</LienKet>
           ))}
         </nav>
         <div className="field">
@@ -69,14 +70,14 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
       {coLoc && n > 0 && (
         <p role="status">
           {t("loc.ketQua", { n, tong: demHocSinh(d, k) })}{" "}
-          <span className="no-print"><a href={lienKet(k)}>{t("loc.xoa")}</a> <span className="muted">{t("loc.ghiChu")}</span></span>
+          <span className="no-print"><LienKet href={lienKet(k)}>{t("loc.xoa")}</LienKet> <span className="muted">{t("loc.ghiChu")}</span></span>
         </p>
       )}
       {coLoc && n === 0 && (
         <EmptyState tieuDe={t("loc.khongThay")} moTa={soKia > 0 ? t(`loc.oKieuKia.${kia}`, { n: soKia }) : t("loc.khongThayMoTa")}
           hanhDong={<span className="row-actions">
-            {soKia > 0 && <a className="link-btn" href={lienKet(kia, loc)}>{t(`loc.sangKieu.${kia}`)}</a>}
-            <a href={lienKet(k)}>{t("loc.xoa")}</a>
+            {soKia > 0 && <LienKet className="link-btn" href={lienKet(kia, loc)}>{t(`loc.sangKieu.${kia}`)}</LienKet>}
+            <LienKet href={lienKet(k)}>{t("loc.xoa")}</LienKet>
           </span>} />
       )}
       {k === "clb" ? clb.map((c, i) => (

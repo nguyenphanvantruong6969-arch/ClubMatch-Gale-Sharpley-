@@ -19,6 +19,7 @@ vi.mock("next-intl/server", () => ({
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never, timeZone: "Asia/Ho_Chi_Minh" }),
 }));
 vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: kho().rest, uid: "u", token: "t" }) }));
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ email: "qt@example.edu.vn" }) }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ refresh() {} }), notFound: () => {}, redirect: () => {} }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: object) => createElement("a", p), usePathname: () => "/", useRouter: () => ({}) }));

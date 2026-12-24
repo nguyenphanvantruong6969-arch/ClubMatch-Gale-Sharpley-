@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -86,7 +87,7 @@ export default async function Page({ params, searchParams }: {
 
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>← {t("cham.veKetQua")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>← {t("cham.veKetQua")}</LienKet>
       <div className="page-head">
         <h1>{t("cham.title", { clb: clb.name })}</h1>
         <p className="lede">{t("cham.lede")}</p>

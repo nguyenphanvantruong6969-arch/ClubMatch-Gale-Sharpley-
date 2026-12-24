@@ -1,0 +1,34 @@
+/* PX29 (luật L18, L3): khung chờ. Vạch dùng --surface-3; hiện dần sau 150 ms để trang nhanh không bị nháy; nhịp mờ ba lần rồi đứng yên.
+   Không có dải sáng chạy, không dựng thời gian chờ tối thiểu. */
+.skel-v { display: block; block-size: 0.75rem; margin-block: 0.4rem; max-inline-size: 100%; border-radius: var(--r-sm); background: var(--surface-3); }
+.skel-v.is-to { block-size: 1.25rem; }
+.skel-v.is-nut { block-size: var(--tap); }
+.skel-nhom { animation: skel-vao 150ms 150ms linear both; }
+.la-ngay .skel-nhom { animation: none; }
+@keyframes skel-vao { from { opacity: 0; } }
+
+.kc-than { display: grid; gap: var(--s-sm); grid-template-columns: minmax(0, 1fr); }
+.kc-ve { inline-size: 12rem; block-size: var(--tap); display: grid; align-items: center; }
+.kc-ds { border-block-end: 1px solid var(--border); }
+.kc-hang { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; gap: var(--s-lg); align-items: center; min-block-size: 4rem; border-block-start: 1px solid var(--border); }
+.kc-hang.is-cham { grid-template-columns: minmax(0, 1fr) repeat(3, 1.25rem); }
+.kc-hang.is-cham i { inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: var(--surface-3); }
+.kc-hang.is-bang, .kc-hang.is-dau { grid-template-columns: 2fr 1fr 1fr; min-block-size: var(--tap); }
+.kc-hang.is-dau { padding-inline: var(--s-xs); background: var(--surface-2); }
+.kc-hang.is-dau .skel-v { background: var(--surface-4); }
+.kc-the { display: grid; gap: var(--s-sm); grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+.kc-o { min-block-size: 7rem; padding: var(--s-sm) var(--s-md); border: 1px solid var(--border); border-radius: var(--r-md); }
+.kc-khoi + .kc-khoi { margin-block-start: var(--s-md); }
+
+/* Lời báo nằm cố định ở đáy màn hình nên không đẩy nội dung: 1 giây thì nói đang tải, 10 giây thì nói vẫn đang tải và cho tải lại. */
+.kc-bao { position: fixed; z-index: 5; inset-inline: 0; inset-block-end: max(var(--s-md), env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; }
+.kc-chu, .kc-lau { grid-area: 1 / 1; margin: 0; padding: var(--s-xs) var(--s-md); border: 1px solid var(--border-control); border-radius: var(--r-sm); background: var(--surface-raised); color: var(--text); font-size: var(--fs-label); }
+.kc-lau { visibility: hidden; pointer-events: auto; animation: kc-lau 1ms 10s linear forwards; }
+@keyframes kc-lau { to { visibility: visible; } }
+.kc-chu { opacity: 0; animation: kc-hien 9s 1s linear; }
+@keyframes kc-hien { from, to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .skel-v, .kc-hang.is-cham i { animation: skel-nhip 1.6s 300ms ease-in-out 3; }
+  @keyframes skel-nhip { 50% { opacity: 0.55; } }
+}

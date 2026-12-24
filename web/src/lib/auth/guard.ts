@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
 import { currentUser } from "./session";
 
 type OrgRoute = "/s/[org]" | "/t/[org]" | "/a/[org]";
@@ -12,7 +13,8 @@ const ROLES: Record<OrgRoute, string[]> = {
 
 /** Page guard (convenience only: RLS is the real boundary). Not signed in -> sign-in; wrong portal -> the user's own. */
 export async function requirePortal(locale: Locale, route: OrgRoute | "/super", org?: string) {
-  const user = await currentUser();
+  // PX29: khung chờ hiện trước khi soát đồng ý xong, nên chính trang cũng chờ lần soát đó rồi mới đọc và gửi dữ liệu.
+  const [user] = await Promise.all([currentUser(), chanChuaDongY(locale)]);
   if (!user) return redirect({ href: "/sign-in", locale });
   const allowed =
     route === "/super"

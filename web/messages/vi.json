@@ -4,7 +4,10 @@
   },
   "a11y": {
     "skip": "Bỏ qua, đến nội dung chính",
-    "loading": "Đang tải trang"
+    "loading": "Đang tải trang",
+    "dangTai": "Đang tải",
+    "vanDangTai": "Vẫn đang tải trang.",
+    "taiLai": "Tải lại"
   },
   "nav": {
     "label": "Mục chính",

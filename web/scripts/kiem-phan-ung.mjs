@@ -57,7 +57,7 @@ const ganDo = (i) => {
 
 async function bamMotLoai(trang, i) {
   const o = trang.locator(`[data-kpu="${i}"]`);
-  await o.scrollIntoViewIfNeeded();
+  await o.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); // trang có cuộn mượt: phải nhảy thẳng tới, nếu không điểm bấm còn đang trôi
   // Điểm nằm trên chính nút đó (không phải nút con, không bị thanh cố định che).
   const diem = await o.evaluate((e) => {
     for (const r of e.getClientRects()) {

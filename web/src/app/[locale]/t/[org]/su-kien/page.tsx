@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
 import DsSuKien from "@/components/cong_cu_clb/DsSuKien";
@@ -33,7 +34,7 @@ export default async function Page({ params, searchParams }: {
   const r = hk ? await docQuanLySuKien(p.rest, hk.id) : null;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDiemDanh")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDiemDanh")}</LienKet>
       <div className="page-head">
         <h1>{t("tieuDe")}</h1>
       </div>

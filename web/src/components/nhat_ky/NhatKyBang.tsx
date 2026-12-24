@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { gioVnDayDu, rutMa, soSanh, type BoLoc, type DongNhatKy, HANH_DONG } from "@/lib/nhat_ky/nhat_ky";
 
 type Dich = (khoa: string, tham?: Record<string, string | number>) => string;
@@ -72,8 +73,8 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
         </div>
       )}
       <nav aria-label={tx("trang.nhan")} className="row-actions">
-        {hrefTruoc && <a className="link-btn" href={hrefTruoc}>{tx("trang.truoc")}</a>}
-        {coTrangSau && hrefSau && <a className="link-btn" href={hrefSau}>{tx("trang.sau")}</a>}
+        {hrefTruoc && <LienKet className="link-btn" href={hrefTruoc}>{tx("trang.truoc")}</LienKet>}
+        {coTrangSau && hrefSau && <LienKet className="link-btn" href={hrefSau}>{tx("trang.sau")}</LienKet>}
         <span className="muted">{tx("trang.so", { so: loc.trang })}</span>
       </nav>
     </>

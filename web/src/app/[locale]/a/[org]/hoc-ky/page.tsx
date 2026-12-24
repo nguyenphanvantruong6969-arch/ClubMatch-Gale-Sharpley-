@@ -7,6 +7,8 @@ import { layPhien } from "@/lib/auth/phien";
 import { docDanhSachHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { saoChepHocKyAction, taoHocKy } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;

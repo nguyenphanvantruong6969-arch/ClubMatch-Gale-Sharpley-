@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -53,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <strong>{clb}</strong>
               <span className="ten-phu">{luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}</span>
             </span>
-            <a className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</a>
+            <LienKet className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t("ds.xem") : t("ds.vao")}</LienKet>
           </li>
         ))}
       </ul>

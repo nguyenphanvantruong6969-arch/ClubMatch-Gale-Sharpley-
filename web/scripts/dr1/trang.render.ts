@@ -18,6 +18,7 @@ vi.mock("next-intl/server", () => ({
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: kich.rest, uid: "u", token: "t" }) }));
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => {} }));
 vi.mock("next/navigation", () => ({ redirect: () => {}, usePathname: () => "/a/thpt-mau", useRouter: () => ({ push() {}, prefetch() {} }) }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: object) => createElement("a", p), redirect: () => {}, usePathname: () => "/a/thpt-mau", useRouter: () => ({ push() {}, prefetch() {} }), getPathname: () => "/" }));

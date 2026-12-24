@@ -1,21 +1,17 @@
 import { getTranslations } from "next-intl/server";
+import { KHUNG } from "@/lib/giao_dien/khung_cho";
+import KhungCho from "./KhungCho";
+
+const TAB: Record<string, string[]> = { s: ["label", "hs.dangKy", "hs.thuThach"], t: ["label", "gv.clb", "gv.thuThach", "gv.diemDanh"], a: ["label", "qt.hocKy", "qt.tienDo"] };
 
 /**
- * UI12: khung chờ khi trang cổng đang lấy dữ liệu (Next hiện ngay `loading.tsx` lúc bấm liên kết, nên người dùng thấy
- * phản hồi tức thì thay vì màn hình đứng yên). Trình đọc màn hình nghe "Đang tải trang" (`role="status"`).
+ * UI12, PX29: khung chờ trong lúc trang lấy dữ liệu (`loading.tsx` và `KhungCong`). Máy chủ chỉ gửi kèm tên các trang của cổng này;
+ * `KhungCho` chọn hình theo địa chỉ. `khoa` dùng cho trang nằm ngoài ba cổng.
  */
-export default async function DangTai() {
-  const t = await getTranslations("a11y");
-  return (
-    <div className="wrap page portal" role="status" aria-live="polite">
-      <span className="visually-hidden">{t("loading")}</span>
-      <div className="skel" aria-hidden="true">
-        <div className="skel-line is-title" />
-        <div className="skel-line" />
-        <div className="skel-line is-short" />
-        <div className="skel-line skel-card" />
-        <div className="skel-line skel-card" />
-      </div>
-    </div>
-  );
+export default async function DangTai({ khoa, cong, ngoai }: { khoa?: string; cong?: "s" | "t" | "a"; ngoai?: boolean }) {
+  const t = await getTranslations();
+  const cua = Object.entries(KHUNG).filter(([k]) => (khoa ? k === khoa : cong && (k === cong || k.startsWith(`${cong}/`))));
+  const ten = Object.fromEntries(cua.flatMap(([, v]) => (v.ten ? [[v.ten, t(v.ten as never)]] : [])));
+  const nhanTab = Object.fromEntries((cong ? TAB[cong] : []).map((k) => [k, t(`congTab.${k}` as never)]));
+  return <KhungCho khoa={khoa} ten={ten} nhanTab={nhanTab} ngoai={ngoai} />;
 }

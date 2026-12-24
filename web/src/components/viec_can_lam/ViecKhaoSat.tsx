@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import type { MucKhaoSat } from "@/lib/viec_can_lam/khao_sat";
 
 type Dich = (khoa: string, tham?: Record<string, string | number>) => string;
@@ -13,7 +14,7 @@ export default function ViecKhaoSat({ muc, href, tx }: { muc: MucKhaoSat; href: 
         <li>
           <strong>{tx("viec.ten")}</strong>
           <p className="muted">{xong ? `✓ ${tx("viec.xong")}` : tx("viec.conLai", { so: muc.conLai })}</p>
-          <a className={xong ? "link-btn" : "btn btn-secondary"} href={href}>{tx(xong ? "viec.sua" : "viec.lam")}</a>
+          <LienKet className={xong ? "link-btn" : "btn btn-secondary"} href={href}>{tx(xong ? "viec.sua" : "viec.lam")}</LienKet>
         </li>
       </ul>
     </section>

@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -9,6 +10,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { cuaSo, docKhieuNaiAdmin, ND_MAX } from "@/lib/phan_bo/khieu_nai";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { xuLyKhieuNaiAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +23,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -56,7 +60,7 @@ export default async function Page({ params, searchParams }: {
       <p className="giu-dong">{d.noi_dung}</p>
       {d.tra_loi && <p><span className="muted">{t("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</p>}
       {(d.trang_thai === "dang_xem" || d.trang_thai === "chap_nhan") && !luuTru && (
-        <p><a href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho?don=${d.id}`)}>{t("doiTay.tuDon")}</a></p>
+        <p><LienKet href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho?don=${d.id}`)}>{t("doiTay.tuDon")}</LienKet></p>
       )}
       {!xongCua(d) && !luuTru && (
         <details className="gy-mo" name="tra-loi">
@@ -85,7 +89,7 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.name}</LienKet>
       <div className="page-head">
         <h1>{t("khieuNai.tieuDe")}</h1>
       </div>

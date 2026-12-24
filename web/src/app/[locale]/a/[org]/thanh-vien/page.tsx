@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import QRCode from "qrcode";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -72,7 +73,7 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</LienKet>
       <div className="page-head">
         <h1>{t("title")}</h1>
       </div>
@@ -105,7 +106,7 @@ export default async function Page({ params, searchParams }: {
             <h2 id="ds">{t("dsTitle")}</h2>
             <p>{ds.ok && ds.data ? t("dsDem", { tong: ds.data.tong, vao: ds.data.daVao }) : t("dsChuaCo")}</p>
             <p className="muted">{t("dsMoTa")}</p>
-            <p><a className={coCho ? "link-btn" : "btn btn-primary"} href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</a></p>
+            <p><LienKet className={coCho ? "link-btn" : "btn btn-primary"} href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t("dsNhapNut")}</LienKet></p>
           </section>
         </div>
 

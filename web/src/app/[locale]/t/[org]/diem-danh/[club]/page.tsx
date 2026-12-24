@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import CongCuBuoi from "@/components/cong_cu_clb/CongCuBuoi";
 import DiemDanhClbView from "@/components/diem_danh/DiemDanhClbView";
@@ -41,7 +42,7 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDs")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDs")}</LienKet>
       <div className="page-head dau-gon">
         <h1>{r.data.clb.name}</h1>
         {r.data.clb.buoi && <p className="muted">{r.data.clb.buoi}</p>}

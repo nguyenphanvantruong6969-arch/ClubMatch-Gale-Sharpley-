@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import NutIn from "@/components/chu_nhiem/NutIn";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -41,12 +42,12 @@ export default async function Page({ params, searchParams }: {
   const hienThi = d ? (tatCa ? d.hoc_sinh : conPhaiNhac(d.hoc_sinh)) : [];
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("quayLai")}</a>
+      <LienKet className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("quayLai")}</LienKet>
       <div className="page-head">
         <p className="chi-in">{o.data.name}</p>
         <h1>{t("title")}</h1>
       </div>
-      <p className="gv-lk no-print"><a className="cham" href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</a><a className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
+      <p className="gv-lk no-print"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/danh-sach?kieu=lop`)}>{t("danhSachClb")}</LienKet><LienKet className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</LienKet></p>
       {!hk ? (
         <p className="muted">{t("chuaCoHocKy")}</p>
       ) : (
@@ -87,7 +88,7 @@ export default async function Page({ params, searchParams }: {
                 <div className="section-head">
                   <h2 id="ds-hs">{tatCa ? t("tatCaTitle") : t("chuaNopTitle", { n: hienThi.length })}</h2>
                   <span className="row-actions no-print">
-                    <a className="link-btn" href={lien({ hk: hk.id, ...(tatCa ? {} : { tat_ca: "1" }) })}>{tatCa ? t("chiChuaNop") : t("hienTatCa")}</a>
+                    <LienKet className="link-btn" href={lien({ hk: hk.id, ...(tatCa ? {} : { tat_ca: "1" }) })}>{tatCa ? t("chiChuaNop") : t("hienTatCa")}</LienKet>
                     <NutIn nhan={t("in")} />
                   </span>
                 </div>

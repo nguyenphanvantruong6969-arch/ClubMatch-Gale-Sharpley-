@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import type { ViecCanLam as Viec } from "@/lib/viec_can_lam/tong_hop";
 
 type Dich = (khoa: string, tham?: Record<string, string | number>) => string;
@@ -24,7 +25,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
             <strong>{tx("phieu.ten")}</strong>
             <span className="ten-phu">{viec.phieu === "submitted" ? `✓ ${tx("phieu.submitted")}` : tx(`phieu.${viec.phieu}`)}</span>
           </span>
-          {viec.phieu !== "submitted" && <a className="link-btn" href={hrefDangKy}>{tx(viec.phieu === "draft" ? "phieu.tiepTuc" : "phieu.batDau")}</a>}
+          {viec.phieu !== "submitted" && <LienKet className="link-btn" href={hrefDangKy}>{tx(viec.phieu === "draft" ? "phieu.tiepTuc" : "phieu.batDau")}</LienKet>}
         </li>
         {viec.thuThach.map((t) => (
           <li key={t.id} className="list-row">
@@ -33,7 +34,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
               <span className="ten-phu">{t.trangThai === "nop" ? "✓ " : ""}{tx(`thuThach.${t.trangThai}`)}. {tx("thuThach.moDong", { mo: t.moLuc, dong: t.dongLuc })}</span>
             </span>
             {t.trangThai !== "chuaMo" && t.trangThai !== "quaHan" && (
-              <a className="link-btn" href={hrefThuThach(t.id)}>{tx(t.trangThai === "nop" ? "thuThach.xem" : "thuThach.vao")}</a>
+              <LienKet className="link-btn" href={hrefThuThach(t.id)}>{tx(t.trangThai === "nop" ? "thuThach.xem" : "thuThach.vao")}</LienKet>
             )}
           </li>
         ))}

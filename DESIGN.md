@@ -540,16 +540,19 @@ One limit is honest to state: a button can react only once it has been drawn. Th
 | **Two columns** | `a/[org]`, `t/[org]`, `hoc-ky/[term]` | Real title, main column with steps, side column with link rows |
 | **Text or short form** | parent, profile, survey, public pages | Real title, one paragraph, three fields or lines |
 
-1. **Real first.** Tabs, back link and any title known from the address are real text. Only data is a bar. Nothing in a skeleton looks pressable unless it works.
+0. **Where it lives.** `web/src/lib/giao_dien/khung_cho.ts` maps every portal page to a shape and to the key of its title; `trang/KhungCho.tsx` draws it. A new page needs a line there
+   and a `loading.tsx` in the folder above it (`px29_khung_cho.test.ts` checks both).
+1. **Real first.** Tabs and any title known from the address are real text; the back link is a bar when its words come from data. Only data is a bar. Nothing in a skeleton looks pressable unless it works.
 2. **Same grid.** It uses the page's own rows, column widths and `--tap` heights, and fills only the first screen.
 3. **Fast loads do not flash.** The real parts show at once; the bars fade in after 150 ms†. No minimum time on screen (L3).
 4. **Part by part.** Each section replaces its own bars when its data arrives; the slowest one does not hold back the rest.
 5. **Quiet pulse.** Opacity only, 1.6 s, three times, then still. No pulse with reduced motion ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)).
-6. **Words too.** From 1 s† «Đang tải» is visible in a reserved line; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
+6. **Words too.** From 1 s† «Đang tải» is visible at the bottom of the screen, where it moves nothing; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
    ([Roselli](https://adrianroselli.com/2020/11/more-accessible-skeletons.html)).
 7. **Screen readers.** Bars are `aria-hidden`, the region is `aria-busy`, and one `role="status"` says the words.
 8. **Dark.** The bar is a surface role (`--surface-3`), 6 to 11 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
-9. **Not for everything.** Sending a form uses the working state (L2). Refreshing data that is already on screen keeps the old data. A failed load becomes a message with «Tải lại».
+9. **Consent first.** The skeleton may show while the terms check runs; no page reads or sends data before it passes (`KhungCong.tsx`, `chanChuaDongY`).
+10. **Not for everything.** Sending a form uses the working state (L2). Refreshing data that is already on screen keeps the old data. A failed load becomes a message with «Tải lại».
 
 Left out on purpose: the Laws of UX advice that an added delay can raise trust (against L3).
 
@@ -558,19 +561,19 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 | Law | Today | To meet the law |
 |---|---|---|
-| L1, L18 | About 130 links between pages reload the whole page (`<a>`), so nothing is fetched ahead and the old page stands still until the server answers. | Use the app's `Link`. (The pressed link now stays marked until the page changes: `DangMo.tsx`.) |
-| L18 | Six `loading.tsx` files share one shape. Public pages have none. The portal frame waits for its consent check before any skeleton can show. | One shape per group; show the frame's skeleton while the check runs, and show no content before it passes. |
 | L2 | About 112 submit buttons in the portals have no working state (120 of 127, less 8 search forms). | One shared submit button built on `components/ui/Button.tsx`. |
 | L2, L10 | «Đã nộp phiếu» appears at the top of the form while the submit button is fixed at the bottom of the screen. | Confirm at the button. |
 | L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L13 | Buttons that are off fade with `opacity` (0.45 and 0.55 in different files). | One grey pair for the off state. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
-| L17, L18 | The skeleton loop animates its background and never stops. The seat bar animates its width, which section 5 allows because it is short and not a loop. | Opacity pulse, three times. |
 | L20 | Some confirmations are bare («Đã lưu.»), and one message still says «không hợp lệ». | Name what was saved; reword the message. |
 | Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
 **Open:** the waiting marker on a button is a spinner beside the label (chosen for Truong on 2026-12-24 after «you decide everything»). New dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
+
+**Links in the app** use `components/LienKet.tsx`, which keeps the page frame and shows the next skeleton at once. Plain `<a>` is for files, `/api` and anchors. A link that only changes
+the query of the same page still reloads it, so that no input from the old day or filter stays behind.
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).

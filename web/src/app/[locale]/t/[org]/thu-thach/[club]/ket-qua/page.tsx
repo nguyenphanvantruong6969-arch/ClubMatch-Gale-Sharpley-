@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -64,11 +65,11 @@ export default async function Page({ params, searchParams }: {
 
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}`)}>← {t("kq.veSoan")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}`)}>← {t("kq.veSoan")}</LienKet>
       <div className="page-head">
         <h1>{t("kq.title", { clb: clb.name })}</h1>
         <p className="lede">{t("kq.lede", { diem: thuThach.pass_mark })}</p>
-        {thuThach.kind === "MEDIA" && <p><a className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/cham`)}>{t("kq.denHangDoi")}</a></p>}
+        {thuThach.kind === "MEDIA" && <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/cham`)}>{t("kq.denHangDoi")}</LienKet></p>}
       </div>
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, coMa)} />}

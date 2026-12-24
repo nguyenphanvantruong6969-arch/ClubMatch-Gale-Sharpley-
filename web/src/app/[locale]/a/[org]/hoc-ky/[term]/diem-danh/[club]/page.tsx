@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import CongCuBuoi from "@/components/cong_cu_clb/CongCuBuoi";
 import DiemDanhClbView from "@/components/diem_danh/DiemDanhClbView";
@@ -9,6 +10,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docBanCanSu, docNhatKy, docThamGiaClb } from "@/lib/phan_bo/cong_cu_clb";
 import { docDiemDanhClb } from "@/lib/phan_bo/diem_danh";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +21,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term, club } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
@@ -34,7 +38,7 @@ export default async function Page({ params, searchParams }: {
   const [nk, ban, tg] = await Promise.all([docNhatKy(p.rest, club), docBanCanSu(p.rest, club), docThamGiaClb(p.rest, club)]);
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>← {t("veDs")}, {r.data.term.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>← {t("veDs")}, {r.data.term.name}</LienKet>
       <div className="page-head dau-gon">
         <h1>{r.data.clb.name}</h1>
         {r.data.clb.buoi && <p className="muted">{r.data.clb.buoi}</p>}

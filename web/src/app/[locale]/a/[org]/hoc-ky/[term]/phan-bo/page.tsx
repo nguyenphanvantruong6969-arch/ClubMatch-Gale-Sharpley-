@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { Fragment } from "react";
 import { phanTramChu, tiLe } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,6 +18,8 @@ import { coTheXep, soDoiCho, type LanXep } from "@/lib/phan_bo/ket_qua";
 import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { chonLanXepAction, xepThuAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 /** Động cơ có thể chạy tới một phút với trường lớn. */
@@ -31,6 +34,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
@@ -105,7 +109,7 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</LienKet>
       <div className="page-head">
         <h1>{t("phanBo.tieuDe")}</h1>
         <p className="lede">{t("phanBo.moTa")}</p>
@@ -117,7 +121,7 @@ export default async function Page({ params, searchParams }: {
         <div className="cot-chinh">
           <div>
             <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
-            <p><a href={hrefTuKiem(locale, term)}>{t("phanBo.tuKiem")}</a></p>
+            <p><LienKet href={hrefTuKiem(locale, term)}>{t("phanBo.tuKiem")}</LienKet></p>
           </div>
           {xepDuoc && (
             <form action={xepThuAction} className="row-actions">

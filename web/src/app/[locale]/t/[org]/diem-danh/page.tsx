@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DsClbDiemDanh from "@/components/diem_danh/DsClbDiemDanh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -45,8 +46,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <section className="section" aria-labelledby="viec-khac">
           <h2 id="viec-khac">{t("viecKhac")}</h2>
           <ul className="notice-list lien-ket-ds">
-            <li className="notice-item"><a className="cham" href={hrefCong(locale, `/t/${org}/thong-bao-clb`)}>{t("thongBaoClb.tieuDe")}</a></li>
-            <li className="notice-item"><a className="cham" href={hrefCong(locale, `/t/${org}/su-kien`)}>{h("suKien.tieuDe")}</a></li>
+            <li className="notice-item"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thong-bao-clb`)}>{t("thongBaoClb.tieuDe")}</LienKet></li>
+            <li className="notice-item"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/su-kien`)}>{h("suKien.tieuDe")}</LienKet></li>
             <li className="notice-item">
               <a className="cham" href={`/api/lich/${hk.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a>
               <span className="muted">{t("lich.moTa")}</span>

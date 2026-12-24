@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import { deXuatSuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -17,7 +18,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
   const hang = (s: QuanLySuKien["su_kien"][number]) => (
     <li key={s.id} className="notice-item hang-viec hang-su-kien">
       <div>
-        <p className="notice-text"><a className="cham" href={href(s.id)}><strong>{s.ten}</strong></a></p>
+        <p className="notice-text"><LienKet className="cham" href={href(s.id)}><strong>{s.ten}</strong></LienKet></p>
         <p className="muted">{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
       </div>
       <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.trang_thai === "da_duyet" ? `, ${t("daDangKySo", { n: s.so_dang_ky })}` : ""}</p>

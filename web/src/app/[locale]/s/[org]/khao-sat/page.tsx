@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -40,7 +41,7 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const loiChu = (l: { code: string; params: Record<string, string | number> }) =>
     t.has(`loi.${l.code}` as never) ? tt(`loi.${l.code}`, l.params) : moTaLoi(hh, l, (k) => h.has(k as never));
-  const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>;
   const hk = await docHocKyKhaoSat(p.rest, o.data.id);
   if (!hk.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={loiChu(hk.errors[0])} />;
   const dau = (

@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import NhapDanhSach, { type ChuNhap } from "@/components/thanh_vien/NhapDanhSach";
@@ -39,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   };
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/thanh-vien`)}>← {t("title")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/thanh-vien`)}>← {t("title")}</LienKet>
       <div className="page-head">
         <h1>{n("title")}</h1>
         <p className="lede">{n("lede")}</p>

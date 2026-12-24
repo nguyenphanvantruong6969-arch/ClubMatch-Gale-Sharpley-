@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DraftBanner from "@/components/DraftBanner";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -41,7 +42,7 @@ export default async function Page({ params, searchParams }: {
   const daKyBanHienTai = !!truong.data_consent_signed_at && banKy?.version === PHIEN_BAN_THOA_THUAN_DU_LIEU;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</LienKet>
       <DraftBanner />
       <div className="page-head">
         <h1>{t("title")}</h1>

@@ -7,6 +7,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docNhapThongBao } from "@/lib/phan_bo/cong_cu_clb";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { docQuanLy } from "@/lib/thong_bao_clb/du_lieu";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +18,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term, club } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);

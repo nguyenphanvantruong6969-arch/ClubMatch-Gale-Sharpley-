@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -10,6 +11,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docTongQuanVong2, GIAI_DOAN_VONG2, type PhamViVong2 } from "@/lib/phan_bo/vong2";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { congBoVong2Action, dongVong2Action, moVong2Action, xepVong2Action } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -26,6 +29,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const b = await getTranslations({ locale, namespace: "bs2" });
   const dich = (k: string, v?: Record<string, string | number>) => (b.has(k as never) ? b(k as never, v as never) : h(k as never, v as never));
@@ -66,14 +70,14 @@ export default async function Page({ params, searchParams }: {
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`);
   const chonPhamVi = (
     <nav aria-label={b("admin.phamVi")} className="portal-tabs">
-      <a href={goc} aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b("admin.pvChuaCoCho")}</a>
-      <a href={`${goc}?pv=doi_clb`} aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b("admin.pvDoiClb")}</a>
+      <LienKet href={goc} aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b("admin.pvChuaCoCho")}</LienKet>
+      <LienKet href={`${goc}?pv=doi_clb`} aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b("admin.pvDoiClb")}</LienKet>
     </nav>
   );
   if (phamVi === "doi_clb") {
     return (
       <div className="wrap page portal">
-        <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
+        <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
         <div className="page-head">
           <h1>{b("admin.doiClb.tieuDe")}</h1>
         </div>
@@ -87,7 +91,7 @@ export default async function Page({ params, searchParams }: {
   const coFormMo = duocPhep && (trangThai === null || trangThai === "dong");
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
       <div className="page-head">
         <h1>{b("admin.tieuDe")}</h1>
         <p className="lede">{b("admin.moTa")}</p>

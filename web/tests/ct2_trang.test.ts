@@ -6,6 +6,7 @@ import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 import type { BuocGoiY, GoiYChiTieu as Du } from "@/lib/phan_bo/goi_y_chi_tieu";
 
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("server-only", () => ({}));
 const dich = (locale: string, namespace: string) =>
   createTranslator({ locale, messages: (locale === "vi" ? viMsg : en) as never, namespace: namespace as never, onError: (e: Error) => { throw e; } });

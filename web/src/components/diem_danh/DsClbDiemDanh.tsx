@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import type { ClbDiemDanh } from "@/lib/phan_bo/diem_danh";
 
@@ -24,11 +25,11 @@ export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
         <tbody>
           {clb.map((c) => (
             <tr key={c.id}>
-              <th scope="row"><a className="cham" href={href(c.id)}>{c.name}</a></th>
+              <th scope="row"><LienKet className="cham" href={href(c.id)}>{c.name}</LienKet></th>
               <td className="cot-so">{c.so_em}</td>
               <td className="cot-so">{c.so_buoi}</td>
               <td className="cot-so">{c.can_xem > 0 ? <span className="chip chip-can">{c.can_xem}</span> : 0}</td>
-              {hoSo && <td><a className="cham" href={hoSo.href(c.id)} aria-label={hoSo.nhanDayDu(c.name)}>{hoSo.nhan}</a></td>}
+              {hoSo && <td><LienKet className="cham" href={hoSo.href(c.id)} aria-label={hoSo.nhanDayDu(c.name)}>{hoSo.nhan}</LienKet></td>}
             </tr>
           ))}
         </tbody>

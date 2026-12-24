@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
@@ -10,6 +11,8 @@ export const dynamic = "force-dynamic";
 import BienBanView from "@/components/bien_ban/BienBanView";
 import { docBienBan } from "@/lib/phan_bo/bien_ban";
 import { lanTuUrl } from "@/lib/phan_bo/cong_bang";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 /** BS3: biên bản bốc thăm (admin). Mặc định lần xếp đã chọn; `?lan=<uuid>` xem một lần xếp thử (ghi mô phỏng). */
 export default async function Page({ params, searchParams }: {
@@ -17,6 +20,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
   const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
@@ -31,7 +35,7 @@ export default async function Page({ params, searchParams }: {
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
+      <LienKet className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
       <div className="page-head">
         <p className="chi-in">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
