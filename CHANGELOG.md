@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-24 — UX1 (web): lối vào của người mới
+
+- Đóng vai người dùng mới và bấm thử phần công khai. Bấm «Đăng ký trường mới» hay «Trang phụ huynh» thì sang màn đăng nhập mà không nói vì sao; bấm lại ở đó thì đứng yên.
+- Nay màn đăng nhập nói lý do, đăng nhập xong quay lại đúng trang, và ẩn liên kết trỏ về chính nó.
+- Chạy thử: thanh dính chỉ hiện sau bước đầu và khi hàng nút chính đã khuất. Ô điểm nói khoảng 0 đến 10 khi gõ quá.
+- Liên kết đứng riêng ở trang chủ và trang đăng nhập cao bằng nút. Thêm dấu phẩy ở phần mô tả đo lường.
+- `web/src/app/[locale]/{sign-in,register-school,parent}/page.tsx`, `web/src/components/demo/DemoClient.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/ux1_loi_vao_nguoi_moi.test.ts`.
+
 ## 2026-12-24 — TH1 (web): trang chủ học sinh sau khi công bố kết quả
 
 - Truong: «Làm trang học sinh». Trước đây trang vẫn ghi «Kết quả sẽ hiện ở đây khi nhà trường công bố» dù đã công bố.

@@ -35,7 +35,7 @@ export default async function Page({ params, searchParams }: {
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
   const p = await layPhien();
   if ("loi" in p) {
-    if (p.loi === "canDangNhap") return redirect({ href: "/sign-in", locale: locale as Locale });
+    if (p.loi === "canDangNhap") return redirect({ href: { pathname: "/sign-in", query: { tu: "phu-huynh" } }, locale: locale as Locale });
     return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
   }
   const r = await docCon(p.rest);
