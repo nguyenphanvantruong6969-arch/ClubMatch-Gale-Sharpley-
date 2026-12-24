@@ -827,7 +827,7 @@
       "daMoLaiBuoi": "Session is back on and {n} students told.",
       "daGoNghi": "Cancellation removed. You can take attendance.",
       "daDoiPhong": "Room changed and {n} students told.",
-      "buoiKhongDoi": "Nothing changed so no new message was sent."
+      "buoiKhongDoi": "Nothing changed so no message was sent. Use the club messages page to remind students."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -3658,6 +3658,7 @@
     "lyDoHien": "Reason: {ly_do}",
     "quaRoi": "This date has passed so students get no message.",
     "daDiemDanh": "Attendance is recorded today so only the room can change.",
+    "ngoaiLich": "This is not a scheduled day for the club. Check the date before you send.",
     "tin": {
       "nghiTieuDe": "No session {thu} {ngay}: {clb}",
       "nghiNoiDung": "{clb} has no session on {thu} {ngay}.",

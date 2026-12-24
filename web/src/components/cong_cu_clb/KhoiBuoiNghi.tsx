@@ -12,8 +12,8 @@ async function mauTin(): Promise<MauTin> {
 }
 
 /** BN1: khối gấp dưới ô chọn ngày, cho ngày từ hôm nay trở đi. */
-export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDanh, phong, an }: {
-  locale: string; ngay: string; clb: string; soNhan: number; daDiemDanh: boolean; phong: string; an: React.ReactNode;
+export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDanh, ngoaiLich, phong, an }: {
+  locale: string; ngay: string; clb: string; soNhan: number; daDiemDanh: boolean; ngoaiLich: boolean; phong: string; an: React.ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "buoiNghi" });
   const mau = await mauTin();
@@ -22,6 +22,7 @@ export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDa
     <details className="gy-mo">
       <summary>{t("khoi")}</summary>
       <p className="muted">{t("soNhan", { n: soNhan })}</p>
+      {ngoaiLich && <p><strong>{t("ngoaiLich")}</strong></p>}
       {daDiemDanh ? <p className="muted">{t("daDiemDanh")}</p> : (
         <form action={baoNghiAction} className="form-grid">
           {an}

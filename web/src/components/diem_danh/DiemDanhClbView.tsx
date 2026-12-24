@@ -4,6 +4,7 @@ import { canTraCho, macDinh, NGAY_ISO, NGUONG_VANG, SO_BUOI_XET, TRANG_THAI_DD, 
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { xoaBuoiHoAction } from "@/app/[locale]/cong-cu-clb/actions";
 import KhoiBuoiNghi, { BuoiDaNghi } from "@/components/cong_cu_clb/KhoiBuoiNghi";
+import { ngayDauTien } from "@/lib/lich/ics";
 import { ngayToi as ngayKe } from "@/lib/hoc_sinh/trang_chu";
 import NhatKyBuoi from "@/components/cong_cu_clb/NhatKyBuoi";
 import { BUOI_MAX, type BanCanSu, type NhatKy } from "@/lib/phan_bo/cong_cu_clb";
@@ -38,6 +39,8 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   const dsNghi = nhatKy?.nghi;
   const nghi = dsNghi?.find((x) => x.ngay === ngayChon);
   const ke = nhatKy?.lich ? ngayKe(nhatKy.lich, new Date()) : null;
+  const l = nhatKy?.lich;
+  const ngoaiLich = !!l && (ngayChon < l.tu || ngayChon > l.den || ngayDauTien(ngayChon, l.thu) !== ngayChon);
   const buoiKe = dsNghi && ke?.loai === "ngay" && ke.ngay !== ngayChon && ke.ngay <= toiDa ? ke.ngay : null;
   return (
     <>
@@ -59,7 +62,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           <>
           {dsNghi && ngayChon >= d.hom_nay && (
             <KhoiBuoiNghi locale={locale} key={ngayChon} ngay={ngayChon} clb={d.clb.name} soNhan={nhatKy?.so_nhan ?? d.hoc_sinh.length}
-              daDiemDanh={daCo} phong={nhatKy?.buoi.find((x) => x.ngay === ngayChon)?.dia_diem ?? ""}
+              daDiemDanh={daCo} ngoaiLich={ngoaiLich} phong={nhatKy?.buoi.find((x) => x.ngay === ngayChon)?.dia_diem ?? ""}
               an={<>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>} />
           )}
           {nhatKy && <NhatKyBuoi locale={locale} d={nhatKy} ngay={ngayChon}

@@ -217,3 +217,9 @@ def test_bn1_nhat_ky_co_lich_va_so_em_nhan(pg):  # noqa: F811
     d = _kq(_goi(pg, "c1", doc, them=LICH)[0])["data"]
     assert d["so_nhan"] == 1 and d["lich"]["thu"] == 1 and sorted(d["lich"]) == ["den", "ket_thuc", "thu", "tu"]
     assert _kq(_goi(pg, "c1", doc)[0])["data"]["lich"] is None
+
+
+@pytest.mark.parametrize("lech,ma", [(-121, "ngay_buoi_sai"), (-120, None), (120, None), (121, "ngay_buoi_sai")])
+def test_bn1_cua_so_mo_lai(pg, lech, ma):  # noqa: F811
+    d = _kq(_goi(pg, "c1", _mo(lech=lech))[0])
+    assert (d["ok"] if ma is None else _ma(d) == ma), d

@@ -827,7 +827,7 @@
       "daMoLaiBuoi": "Đã báo sinh hoạt lại cho {n} học sinh.",
       "daGoNghi": "Đã bỏ đánh dấu nghỉ. Buổi này điểm danh được.",
       "daDoiPhong": "Đã đổi phòng và gửi tin cho {n} học sinh.",
-      "buoiKhongDoi": "Không có gì thay đổi nên không gửi thêm tin."
+      "buoiKhongDoi": "Không có gì đổi nên không gửi tin. Muốn nhắc lại học sinh thì dùng trang Thông báo."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -3658,6 +3658,7 @@
     "lyDoHien": "Lý do: {ly_do}",
     "quaRoi": "Buổi này đã qua nên không gửi tin cho học sinh.",
     "daDiemDanh": "Buổi hôm nay đã điểm danh nên chỉ đổi phòng được.",
+    "ngoaiLich": "Ngày này không phải ngày sinh hoạt theo lịch. Hãy kiểm tra lại trước khi báo.",
     "tin": {
       "nghiTieuDe": "Nghỉ buổi {thu} {ngay}: {clb}",
       "nghiNoiDung": "Câu lạc bộ {clb} nghỉ buổi {thu} ngày {ngay}.",
