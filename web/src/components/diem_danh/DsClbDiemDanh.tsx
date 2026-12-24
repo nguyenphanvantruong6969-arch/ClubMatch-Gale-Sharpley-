@@ -10,7 +10,7 @@ export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   if (clb.length === 0) return <p>{t("khongCoClb")}</p>;
   return (
-    <div className="table-wrap bang-du">
+    <div className="table-wrap bang-du bang-clb">
       <table className="progress-table">
         <thead>
           <tr>
