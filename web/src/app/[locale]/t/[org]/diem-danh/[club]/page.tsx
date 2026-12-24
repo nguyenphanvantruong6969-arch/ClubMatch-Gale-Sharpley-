@@ -3,6 +3,7 @@ import CongCuBuoi from "@/components/cong_cu_clb/CongCuBuoi";
 import DiemDanhClbView from "@/components/diem_danh/DiemDanhClbView";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
@@ -10,6 +11,7 @@ import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docBanCanSu, docNhatKy, docThamGiaClb } from "@/lib/phan_bo/cong_cu_clb";
 import { docDiemDanhClb } from "@/lib/phan_bo/diem_danh";
+import { tabGiaoVien } from "@/lib/portal/tab_cong";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +24,7 @@ export default async function Page({ params, searchParams }: {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
   const coMa = (k: string) => h.has(k as never);
   const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
@@ -37,6 +40,7 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(sp);
   return (
     <div className="wrap page portal">
+      <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
       <a className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDs")}</a>
       <div className="page-head">
         <p className="eyebrow">{o.data.name}, {r.data.term.name}{r.data.clb.buoi ? `, ${r.data.clb.buoi}` : ""}</p>

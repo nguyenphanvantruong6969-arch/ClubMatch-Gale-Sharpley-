@@ -2,12 +2,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import DsClbDiemDanh from "@/components/diem_danh/DsClbDiemDanh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import PortalTabs from "@/components/PortalTabs";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docDanhSachHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { docClbDiemDanh } from "@/lib/phan_bo/diem_danh";
+import { tabGiaoVien } from "@/lib/portal/tab_cong";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +20,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
+  const tc = await getTranslations({ locale, namespace: "congTab" });
   const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   if (!SLUG.test(org)) return khong;
   await requirePortal(locale as Locale, "/t/[org]", org);
@@ -30,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const r = hk ? await docClbDiemDanh(p.rest, hk.id) : null;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
+      <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
       <div className="page-head">
         <p className="eyebrow">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>

@@ -2,9 +2,9 @@ import { DAI_TOI_DA, O_GIOI_THIEU, type GioiThieu } from "@/lib/xem_truoc/du_lie
 
 export type NhanGioiThieu = Record<"tieuDe" | "luuY" | "moTa" | "buoi_thuong_lam" | "can_chuan_bi" | "nguoi_phu_trach" | "luu", string>;
 
-/** XT1: form ngắn của người phụ trách; gấp lại khi đã có chữ. */
-export default function GioiThieuForm({ action, clubId, locale, org, moTa, gt, nhan }: {
-  action: (f: FormData) => Promise<void>; clubId: string; locale: string; org: string; moTa: string; gt: GioiThieu | undefined; nhan: NhanGioiThieu;
+/** XT1: form ngắn của người phụ trách; gấp lại khi đã có chữ. `gon` (GV1, tên câu lạc bộ): sau kiểm tra trước thì luôn gấp và chữ nhẹ. */
+export default function GioiThieuForm({ action, clubId, locale, org, moTa, gt, nhan, gon }: {
+  action: (f: FormData) => Promise<void>; clubId: string; locale: string; org: string; moTa: string; gt: GioiThieu | undefined; nhan: NhanGioiThieu; gon?: string;
 }) {
   const daCo = !!moTa.trim() || O_GIOI_THIEU.some((k) => gt?.[k]?.trim());
   const o = (k: keyof typeof DAI_TOI_DA, chu: string, mac: string) => (
@@ -18,8 +18,8 @@ export default function GioiThieuForm({ action, clubId, locale, org, moTa, gt, n
     </div>
   );
   return (
-    <details className="gy-mo" open={!daCo}>
-      <summary>{nhan.tieuDe}</summary>
+    <details className={gon ? "gy-mo gv-yen" : "gy-mo"} open={!gon && !daCo}>
+      <summary>{nhan.tieuDe}{gon && <span className="visually-hidden"> {gon}</span>}</summary>
       <form action={action} className="form-grid">
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="org" value={org} />

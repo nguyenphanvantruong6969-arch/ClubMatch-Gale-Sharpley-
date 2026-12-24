@@ -11,11 +11,12 @@ export function tabHocSinh(locale: string, org: string, hienTai: "dangKy" | "thu
   ];
 }
 
-/** Mục của cổng giáo viên: Câu lạc bộ | Thử thách. */
-export function tabGiaoVien(locale: string, org: string, hienTai: "clb" | "thuThach", t: Dich): TabCong[] {
+/** Mục của cổng giáo viên: Câu lạc bộ | Thử thách, thêm Điểm danh (GV1) khi có câu lạc bộ đã công bố. */
+export function tabGiaoVien(locale: string, org: string, hienTai: "clb" | "thuThach" | "diemDanh", t: Dich, coDiemDanh = false): TabCong[] {
   return [
     { href: hrefCong(locale, `/t/${org}`), nhan: t("gv.clb"), hienTai: hienTai === "clb" },
     { href: hrefCong(locale, `/t/${org}/thu-thach`), nhan: t("gv.thuThach"), hienTai: hienTai === "thuThach" },
+    ...(coDiemDanh ? [{ href: hrefCong(locale, `/t/${org}/diem-danh`), nhan: t("gv.diemDanh"), hienTai: hienTai === "diemDanh" }] : []),
   ];
 }
 
