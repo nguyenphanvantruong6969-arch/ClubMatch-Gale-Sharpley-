@@ -128,3 +128,14 @@ describe("GG2: ba bậc nút", () => {
     }
   });
 });
+
+describe("GG2: liên kết gạch chân ở mọi nơi (Truong, 2026-12-24)", () => {
+  const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
+  it("liên kết, chữ bấm được và hàng liên kết có gạch chân khi chưa rê chuột", () => {
+    for (const l of [/\n  a \{[^}]*text-decoration: underline;/, /\n  \.link-btn \{[^}]*text-decoration: underline;/, /\n  \.hang-lk span:first-child \{[^}]*text-decoration: underline;/]) expect(css).toMatch(l);
+  });
+  it("chỉ nút, logo, chuông, menu và thanh mục được bỏ gạch chân", () => {
+    const bo = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{[^{}]*text-decoration: none[^{}]*\}/g)].map((m) => m[1].trim());
+    for (const s of bo) expect(s).toMatch(/btn|brand|nav|bell-link|portal-tabs|hang-lk|menu|tile|skip|lang-switch/);
+  });
+});

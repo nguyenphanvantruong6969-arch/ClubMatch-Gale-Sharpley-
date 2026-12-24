@@ -783,14 +783,6 @@
       "daRutDonTruong": "Đã rút đơn.",
       "daDuyetTruong": "Đã duyệt. Đường dẫn của trường là {slug}.",
       "daTuChoiTruong": "Đã từ chối đơn.",
-      "nhay": {
-        "label": "Trên trang này",
-        "gd": "Giai đoạn",
-        "buoi": "Buổi",
-        "clb": "Câu lạc bộ",
-        "nhom": "Nhóm dự trữ",
-        "xuat": "Tải tệp"
-      },
       "xoaBuoiHoi": "Xoá buổi {ten}? Xoá rồi không lấy lại được.",
       "xoaBuoiHoiCoClb": "Xoá buổi {ten}? {soClb} câu lạc bộ của buổi này và phân công giáo viên cũng bị xoá. Xoá rồi không lấy lại được.",
       "xoaHan": "Xoá hẳn",

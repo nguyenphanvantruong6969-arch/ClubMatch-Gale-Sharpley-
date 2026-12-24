@@ -72,8 +72,9 @@
   h1, h2, h3 { margin: 0; text-wrap: balance; }
   p, ul, ol, dl, figure { margin: 0; }
   p { text-wrap: pretty; max-width: var(--measure); }
-  a { color: var(--action); text-underline-offset: 0.2em; }
-  a:hover { color: var(--action-hover); }
+  /* Mọi liên kết và chữ bấm được đều gạch chân (Truong, 2026-12-24); trừ nút, logo, chuông và thanh mục, vốn có hình riêng. */
+  a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
   button, input, select, textarea { font: inherit; }
   input[type="radio"], input[type="checkbox"] { accent-color: var(--text); }
@@ -175,8 +176,8 @@
   .doi-giao-dien, .doi-giao-dien *, .doi-giao-dien *::before, .doi-giao-dien *::after {
     transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease, outline-color 350ms ease !important;
   }
-  .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: none; cursor: pointer; }
-  .link-btn:hover { color: var(--action-hover); text-decoration: underline; }
+  .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+  .link-btn:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   .link-btn:disabled, .link-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; text-decoration: none; }
   .site-footer .link-btn { color: inherit; font-weight: 400; text-decoration: underline; }
   /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
@@ -494,10 +495,6 @@
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
   @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); } }
   /* Menu nhảy trong trang học kỳ (UI4). */
-  .jump-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-md); margin-block: var(--s-sm) var(--s-md); }
-  .jump-nav-label { color: var(--text-2); font-size: var(--fs-label); font-weight: 600; margin-inline-end: var(--s-2xs); }
-  .jump-nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--action); font-weight: 600; text-decoration: none; }
-  .jump-nav a:hover { text-decoration: underline; }
   .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block: var(--s-md) var(--s-xl); }
@@ -780,7 +777,8 @@
   .hang-gap-tt { color: var(--text-2); font-size: var(--fs-label); font-weight: 400; text-align: end; overflow-wrap: anywhere; }
   /* GG1-a: hàng liên kết cùng cột với hàng gấp; danh sách rỗng thì không kẻ. */
   .hang-lk { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--s-sm); align-content: center; align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); padding-inline-end: calc(0.75rem + var(--s-sm)); color: var(--text); font-weight: 600; text-decoration: none; }
-  .hang-lk:hover span:first-child { text-decoration: underline; }
+  .hang-lk span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .hang-lk:hover span:first-child { text-decoration-thickness: 2px; }
   .hang-lk::after { content: ""; position: absolute; inset-inline-end: 0.15rem; inset-block-start: calc(50% - 0.25rem); inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
   .hang-gap-ds > :is(.hang-lk, div):not(:last-child) { border-block-end: 1px solid var(--border); }
   .hang-gap-ds:empty { display: none; }

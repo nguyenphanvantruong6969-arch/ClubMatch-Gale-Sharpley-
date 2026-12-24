@@ -122,13 +122,6 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{hocKy.name}</h1>
       </div>
-      {/* Chỉ cần khi một cột: màn rộng thấy các phần cạnh nhau. */}
-      <nav className="jump-nav lk-viec" aria-label={t("chiTiet.nhay.label")}>
-        <span className="jump-nav-label">{t("chiTiet.nhay.label")}</span>
-        {(["gd", "xuat", "buoi", "nhom", "clb"] as const).filter((id) => id !== "xuat" || tu("OPEN") || coXemTruoc).map((id) => (
-          <a key={id} href={`#${id}`}>{t(`chiTiet.nhay.${id}` as never)}</a>
-        ))}
-      </nav>
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gd} />
 
       <div className="hai-cot">

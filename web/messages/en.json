@@ -783,14 +783,6 @@
       "daRutDonTruong": "Application withdrawn.",
       "daDuyetTruong": "Approved. The school's address is {slug}.",
       "daTuChoiTruong": "Application declined.",
-      "nhay": {
-        "label": "On this page",
-        "gd": "Phase",
-        "buoi": "Sessions",
-        "clb": "Clubs",
-        "nhom": "Reserve groups",
-        "xuat": "Download"
-      },
       "xoaBuoiHoi": "Delete the session {ten}? This cannot be undone.",
       "xoaBuoiHoiCoClb": "Delete the session {ten}? Its {soClb} clubs and their teacher assignments are deleted too. This cannot be undone.",
       "xoaHan": "Delete for good",

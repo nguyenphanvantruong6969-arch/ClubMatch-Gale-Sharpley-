@@ -75,9 +75,6 @@ html[data-giu-yen] main > * { animation: none !important; }
   .portal-tabs a { background: linear-gradient(currentColor 0 0) 50% 100% / 0 2px no-repeat; transition: background-size 250ms var(--ease-out), color var(--t-fast); }
   .portal-tabs a:hover { background-size: 100% 2px; }
 
-  /* Liên kết trong hàng lợi ích / tự kiểm tra: gạch chân mọc từ trái. */
-  .check-row a { text-decoration: none; background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size 250ms var(--ease-out); }
-  .check-row a:hover, .check-row a:focus-visible { background-size: 100% 1px; }
 
 }
 

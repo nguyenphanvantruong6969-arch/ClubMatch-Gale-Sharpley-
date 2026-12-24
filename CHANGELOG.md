@@ -4,6 +4,7 @@
 
 - Truong: «cố gắng ít nút nhất có thể», «mấy cái nút đó nên nổi bật», «thêm tí viền», «màu trắng hiện tại hơi sterile, áp dụng cách google sử dụng màu trắng».
 - Mỗi màn hình một nút chính; nút chỉ mở trang khác thành hàng liên kết; quay lại, huỷ, lọc và việc trong hàng thành chữ bấm được. Không bỏ chức năng hay bước xác nhận nào.
+- Mọi liên kết và chữ bấm được có gạch chân («Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Trang học kỳ bỏ dòng «Trên trang này» vì lặp lại các mục bên dưới.
 - Nút chính cao 52 px, có viền và cạnh dưới dày hơn; nút phụ nền nhạt có viền. «Đăng nhập» ở đầu trang là nút phụ để không tranh với nút chính của trang.
 - Màu nền tính theo Material 3 (SchemeNeutral, màu gốc là màu đất của logo): nền trang tone 98, khung nội dung chính trắng, vùng phụ đậm dần theo tone. Thay cho xám thuần của PX9.
 - `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/`, `web/src/app/[locale]/`, `web/messages/{vi,en}.json`, `DESIGN.md`.

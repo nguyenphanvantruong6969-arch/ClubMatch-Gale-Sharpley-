@@ -243,7 +243,7 @@ Three levels, 4px corners, never a pill:
   Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
 - **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Secondary-container fill, 1px `outline` border.
   A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill (Google's brand rule).
-- **Text action (`.link-btn`)**: everything else. Clay, weight 600, underline on hover, at least `--tap` high.
+- **Text action (`.link-btn`)**: everything else. Clay, weight 600, underlined, at least `--tap` high.
 
 When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
 actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words, verb first;
@@ -426,8 +426,13 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     controls are folded or text actions. One fact is shown once per page.
 14. **Do not explain the obvious** («không overexplain mấy cái quá hiển nhiên»). Delete a sentence that repeats the heading, the button or what is visible.
     Keep consequences, deadlines, privacy and rules a user cannot guess. A title is the thing itself: «Tiếng Anh giao tiếp», not «Bạn vào Tiếng Anh giao tiếp».
+    No «Trên trang này» row that repeats the headings below it (Truong, 2026-12-24).
 15. **No wasted space.** At 1280 px no half-empty page: use `.hai-cot` or the full table width. Do not stretch text past the measure or add filler; a page with
     little content may stay short. Larger text is paid for with empty space, never by hiding facts.
+16. **Underline every link** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
+    underline, 2px on hover. Color alone is not enough: clay against body text is 2.95:1, below the 3:1 of WCAG 1.4.1 (technique G183).
+    Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
+    Rows that open in place keep their arrow and no underline.
 
 ### Laws and what they mean here
 | Law | Rule here |
