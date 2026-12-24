@@ -11,7 +11,9 @@ import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { loaiBiKhoa } from "@/lib/hoc_ky/loai_clb";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { tabGiaoVien } from "@/lib/portal/tab_cong";
-import { luuPhieu, tangChoAction } from "./actions";
+import { luuGioiThieu, luuPhieu, tangChoAction } from "./actions";
+import GioiThieuForm, { type NhanGioiThieu } from "@/components/xem_truoc/GioiThieuForm";
+import type { GioiThieu } from "@/lib/xem_truoc/du_lieu";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +40,10 @@ export default async function Page({ params, searchParams }: {
   const hk = termIds.length ? await p.rest.select<HocKy>("term", `id=in.(${termIds.join(",")})&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from`) : { ok: true, data: [] as HocKy[], errors: [] };
   const hocKy = new Map((hk.data ?? []).map((h) => [h.id, h]));
   const nhuCau = new Map((await Promise.all((hk.data ?? []).filter((h) => h.phase === "DEMAND_REVIEW").map((h) => docNhuCau(p.rest, h.id)))).flatMap((m) => [...m]));
+  // XT1: đọc lỗi (chưa chạy migration) thì không hiện form, trang như trước
+  const gtKq = ids.length ? await p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${ids.join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`) : null;
+  const gt = new Map((gtKq?.data ?? []).map((g) => [g.club_id, g]));
+  const nhanGt = Object.fromEntries((["tieuDe", "luuY", "moTa", "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "luu"] as const).map((k) => [k, t(`giaoVien.gioiThieu.${k}`)])) as NhanGioiThieu;
   const flash = docFlash(await searchParams);
   const nhan: NhanPhieu = {
     lich: t("giaoVien.lichLabel"), moNhom: t("giaoVien.moNhomLabel"), co: t("chung.co"), khong: t("chung.khong"), choToiDa: t("giaoVien.choToiDaLabel"),
@@ -58,7 +64,7 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t("giaoVien.lede")}</p>
         {(chuNhiem.data ?? []).length > 0 && <a className="btn btn-primary" href={hrefCong(locale, `/t/${org}/lop`)}>{t("giaoVien.lopChuNhiemLink")}</a>}
       </div>
-      {flash && "ok" in flash && flash.ok !== "daTangCho"
+      {flash && "ok" in flash && flash.ok === "ketQuaLuu"
         ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
         : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />}
       {(clbs.data ?? []).length === 0 && <p className="muted">{t("giaoVien.chuaCo")}</p>}
@@ -84,6 +90,9 @@ export default async function Page({ params, searchParams }: {
                 loaiThuThach: (sa(c).loai_thu_thach as never) ?? undefined, diemSan: typeof sa(c).diem_san === "number" ? (sa(c).diem_san as number) : undefined,
               }}
             />
+            {gtKq?.ok && h.phase !== "ARCHIVED" && (
+              <GioiThieuForm action={luuGioiThieu} clubId={c.id} locale={locale} org={org} moTa={c.description ?? ""} gt={gt.get(c.id)} nhan={nhanGt} />
+            )}
           </section>
         );
       })}

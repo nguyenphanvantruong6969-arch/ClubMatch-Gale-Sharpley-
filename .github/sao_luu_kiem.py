@@ -59,6 +59,10 @@ def _dem(dsn, bang):
     return {k: int(v) for k, v in (dong.split("|") for dong in _psql(dsn, sql))}
 
 
+# XT1: dấu của học sinh là riêng tư, kể cả con số tổng. Vẫn so gốc với bản khôi phục nhưng không in số.
+KHONG_IN_SO = {"public.club_quan_tam"}
+
+
 def so_sanh(nguon, dich, schemas):
     bang_nguon = _psql(nguon, SQL_BANG % schemas)
     bang_dich = set(_psql(dich, SQL_BANG % schemas))
@@ -68,9 +72,10 @@ def so_sanh(nguon, dich, schemas):
     lech = [b for b in co if dem_nguon[b] != dem_dich[b]]
     rong = [b for b in co if dem_nguon[b] > 0 and dem_dich[b] == 0]  # nguon co du lieu ma ban khoi phuc trong tron
     dong = ["| Bang | Goc | Khoi phuc |", "|---|---:|---:|"]
-    dong += ["| %s | %d | %s |" % (b, dem_nguon.get(b, 0) if b in co else -1, dem_dich.get(b, "THIEU")) for b in bang_nguon]
+    dong += ["| %s | an | %s |" % (b, "an" if b in dem_dich else "THIEU") if b in KHONG_IN_SO else
+             "| %s | %d | %s |" % (b, dem_nguon.get(b, 0) if b in co else -1, dem_dich.get(b, "THIEU")) for b in bang_nguon]
     return {"bang": bang_nguon, "thieu": thieu, "lech": lech, "rong": rong, "bao_cao": "\n".join(dong),
-            "tong_dong": sum(dem_dich.values())}
+            "tong_dong": sum(v for b, v in dem_dich.items() if b not in KHONG_IN_SO)}
 
 
 def main(argv=None):

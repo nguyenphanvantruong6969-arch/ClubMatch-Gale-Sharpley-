@@ -21,6 +21,8 @@ export interface ChiTietClb {
   tuyenChon: boolean;
   /** Tuyển chọn: khung giờ thử thách đã biết, hoặc "sauKhiChon" khi chưa thấy được (RLS). Loại khác: null. */
   thuThach: { mo: string; dong: string } | "sauKhiChon" | null;
+  /** XT1: các dòng giới thiệu có chữ; không có dòng nào thì không đặt. */
+  gioiThieu?: { khoa: "buoi_thuong_lam" | "can_chuan_bi" | "nguoi_phu_trach"; chu: string }[];
 }
 
 export function chiTietClb(c: ClbDangKy): ChiTietClb {
@@ -29,7 +31,11 @@ export function chiTietClb(c: ClbDangKy): ChiTietClb {
   const tt = c.thuThach;
   const mo = tt ? ngayGioVn(tt.opens_at) : "";
   const dong = tt ? ngayGioVn(tt.closes_at) : "";
+  const gt = (["buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach"] as const)
+    .map((khoa) => ({ khoa, chu: c.gioiThieu?.[khoa]?.trim() ?? "" }))
+    .filter((x) => x.chu);
   return {
+    ...(gt.length ? { gioiThieu: gt } : {}),
     ten: c.name,
     loai: c.type,
     moTa: c.description?.trim() ?? "",

@@ -811,7 +811,18 @@
       "daTongKet": "Đã lưu tổng kết với {n} học sinh có mặt.",
       "daDangKySuKien": "Bạn đã đăng ký.",
       "daHuyDangKy": "Đã huỷ đăng ký.",
-      "daXoaBuoi": "Đã xoá buổi ghi nhầm."
+      "daXoaBuoi": "Đã xoá buổi ghi nhầm.",
+      "daLuuGioiThieu": "Đã lưu. Học sinh đọc được khi xem trước câu lạc bộ.",
+      "daBatXemTruoc": "Đã bật xem trước câu lạc bộ.",
+      "daTatXemTruoc": "Đã tắt xem trước câu lạc bộ.",
+      "xtTieuDe": "Xem trước câu lạc bộ",
+      "xtMoTa": "Khi bật thì học sinh đọc được về các câu lạc bộ đã duyệt trước ngày mở đăng ký. Học sinh đánh dấu riêng và không ai khác thấy.",
+      "xtDangBat": "Đang bật.",
+      "xtDangTat": "Đang tắt.",
+      "xtBat": "Bật xem trước",
+      "xtTat": "Tắt xem trước",
+      "xtThieu": "Còn {n} câu lạc bộ chưa có giới thiệu.",
+      "xtDu": "Câu lạc bộ nào cũng đã có giới thiệu."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -861,7 +872,16 @@
       "daLuu": "Đã lưu phiếu. Loại câu lạc bộ: {loai}.",
       "canDuyet": "Ban quản lý cần duyệt câu lạc bộ này trước khi mở đăng ký.",
       "chuaCoQuyen": "Thầy cô không sửa được phiếu ở giai đoạn này.",
-      "lopChuNhiemLink": "Lớp chủ nhiệm"
+      "lopChuNhiemLink": "Lớp chủ nhiệm",
+      "gioiThieu": {
+        "tieuDe": "Giới thiệu với học sinh",
+        "luuY": "Học sinh của trường sẽ đọc phần này. Xin đừng ghi tên học sinh.",
+        "moTa": "Mô tả",
+        "buoi_thuong_lam": "Buổi thường làm",
+        "can_chuan_bi": "Cần chuẩn bị",
+        "nguoi_phu_trach": "Người phụ trách",
+        "luu": "Lưu giới thiệu"
+      }
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền thực hiện việc đó.",
@@ -1058,7 +1078,8 @@
       "chua_toi_ngay": "Tổng kết được từ ngày diễn ra sự kiện.",
       "su_kien_dong_dang_ky": "Sự kiện này đã đóng đăng ký.",
       "su_kien_het_cho": "Sự kiện đã đủ chỗ.",
-      "su_kien_chi_thanh_vien": "Sự kiện này dành cho thành viên câu lạc bộ."
+      "su_kien_chi_thanh_vien": "Sự kiện này dành cho thành viên câu lạc bộ.",
+      "hoc_ky_da_luu_tru": "Học kỳ đã lưu trữ nên phần này giữ nguyên."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1777,7 +1798,8 @@
       "goiY": "Chạm vào câu lạc bộ để chọn hoặc bỏ chọn, tối đa {toiDa}. Bước sau bạn sẽ xếp thứ tự.",
       "khongCo": "Buổi này chưa có câu lạc bộ nào.",
       "daChon": "Đã chọn",
-      "chon": "Chọn"
+      "chon": "Chọn",
+      "daDanhDau": "Bạn đã đánh dấu"
     },
     "cho": {
       "dem": "{n} người chọn / {cho} chỗ",
@@ -1790,12 +1812,16 @@
       "moNhan": "Xem chi tiết câu lạc bộ {ten}",
       "khongMoTa": "Câu lạc bộ chưa có mô tả.",
       "sucChua": "Sức chứa phòng",
+      "soChoNhan": "Số chỗ",
       "soCho": "{n} chỗ",
       "khongRo": "Chưa có thông tin",
       "thuThach": "Thử thách",
       "khungGio": "Từ {mo} đến {dong}",
       "sauKhiChon": "Chọn câu lạc bộ này để xem giờ làm thử thách.",
-      "dong": "Đóng"
+      "dong": "Đóng",
+      "buoi_thuong_lam": "Buổi thường làm",
+      "can_chuan_bi": "Cần chuẩn bị",
+      "nguoi_phu_trach": "Người phụ trách"
     },
     "goiY": {
       "thatLong": "Hãy xếp đúng thứ tự bạn thích thật. Thứ tự chỉ ảnh hưởng tới cách câu lạc bộ xét bạn qua huy chương: nếu giữ huy chương mặc định, câu lạc bộ đứng đầu nhận huy chương cao nhất. Muốn một câu lạc bộ xét mình cao hơn thì đổi huy chương, đừng đổi thứ tự, kẻo mất câu lạc bộ bạn thích hơn.",
@@ -3518,5 +3544,22 @@
     "moLai": "Cài đặt cookie",
     "daLuu": "Đã lưu lựa chọn của bạn.",
     "tomTat": "Chúng tôi muốn ghi trang nào được xem hoặc bị lỗi (PostHog), chỉ khi bạn đồng ý. Cookie thiết yếu luôn bật."
+  },
+  "xemTruoc": {
+    "title": "Câu lạc bộ",
+    "lede": "Đọc trước để biết mỗi câu lạc bộ làm gì.",
+    "conDoi": "Thông tin còn có thể thay đổi cho đến khi mở đăng ký.",
+    "rieng": "Dấu này chỉ mình bạn thấy. Đánh dấu không đổi nguyện vọng hay cơ hội được nhận.",
+    "chiDanhDau": "Chỉ câu lạc bộ đã đánh dấu",
+    "chuaDanhDau": "Bạn chưa đánh dấu câu lạc bộ nào. Bỏ lọc để xem tất cả.",
+    "danhDau": "Đánh dấu",
+    "daDanhDau": "✓ Đã đánh dấu",
+    "chuaLuu": "Chưa lưu được dấu. Hãy thử lại.",
+    "chuaCo": "Danh sách câu lạc bộ sẽ hiện ở đây sớm thôi.",
+    "chuaMo": "Nhà trường sẽ mở phần xem trước ở đây trước ngày đăng ký.",
+    "veDangKy": "Về trang đăng ký",
+    "denPhieu": "Đến phiếu đăng ký",
+    "xem": "Đọc về các câu lạc bộ",
+    "xemGoiY": "Chưa đến lúc đăng ký. Bạn có thể đọc trước về các câu lạc bộ."
   }
 }
