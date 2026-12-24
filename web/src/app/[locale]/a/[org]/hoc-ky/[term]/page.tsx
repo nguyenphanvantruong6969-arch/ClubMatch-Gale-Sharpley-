@@ -5,6 +5,8 @@ import PhaseBar from "@/components/hoc_ky/PhaseBar";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import XoaCoXacNhan from "@/components/hoc_ky/XoaCoXacNhan";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import HangLienKet from "@/components/hoc_ky/HangLienKet";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docChiTiet, docHocKy, docOrg, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
@@ -67,6 +69,23 @@ export default async function Page({ params, searchParams }: {
   const nhan = Object.fromEntries(GIAI_DOAN.map((g) => [g, gd(g)])) as Record<GiaiDoan, string>;
   const buoiTen = new Map(d.buoi.map((b) => [b.id, b.label]));
   const gvTen = new Map(d.giaoVien.map((g) => [g.user_id, g.name]));
+  const tu = (g: GiaiDoan) => GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf(g);
+  const ganCua = (id: string) => d.nhanSu.filter((s) => s.club_id === id);
+  const soChoDuyet = d.clb.filter((c) => c.type === "SELECTIVE" && !c.approved).length;
+  const soChuaGan = hocKy.phase === "ARCHIVED" ? 0 : d.clb.filter((c) => ganCua(c.id).length === 0).length;
+  const thanhVien = Object.values(d.soThanhVienNhom).reduce((a, n) => a + n, 0);
+  const trang = (duong: string) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/${duong}`);
+  // Chỉ trang dùng được ở giai đoạn này; trang của giai đoạn đang chạy đứng đầu.
+  const lkTienDo = tu("OPEN") ? <HangLienKet key="td" href={trang("tien-do")} ten={t("tienDo.tieuDe")} /> : null;
+  const lkPhanBo = tu("CLOSED") ? <HangLienKet key="pb" href={trang("phan-bo")} ten={t("phanBo.tieuDe")} /> : null;
+  const lkXuat = tu("OPEN") ? (
+    <div key="xuat">
+      <HangLienKet href={`/api/hoc-ky/${term}/so-nhap`} ten={t("chiTiet.xuatNut")} tinhTrang={t("chiTiet.xuatTt")} />
+      {hocKy.phase === "OPEN" && <ThongBao loai="info" tieuDe={t("chiTiet.xuatCanhBao")} />}
+    </div>
+  ) : null;
+  const coXemTruoc = !!(xtBat?.ok && xtGt?.ok);
+  const lienKet = hocKy.phase === "OPEN" ? [lkTienDo, lkXuat] : [lkPhanBo, lkTienDo, lkXuat];
   const hidden = (extra?: Record<string, string>) => (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -76,101 +95,7 @@ export default async function Page({ params, searchParams }: {
       {Object.entries(extra ?? {}).map(([k, v]) => (<input key={k} type="hidden" name={k} value={v} />))}
     </>
   );
-  return (
-    <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
-      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc(k as never))} />
-      <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
-        <h1>{hocKy.name}</h1>
-        <p className="lede">{t("chiTiet.hienTai", { giaiDoan: gd(hocKy.phase) })}</p>
-      </div>
-      <nav className="jump-nav" aria-label={t("chiTiet.nhay.label")}>
-        <span className="jump-nav-label">{t("chiTiet.nhay.label")}</span>
-        {(["gd", "buoi", "clb", "nhom", "xuat"] as const).map((id) => (
-          <a key={id} href={`#${id}`}>{t(`chiTiet.nhay.${id}` as never)}</a>
-        ))}
-      </nav>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gd} />
-
-      <section className="section" aria-labelledby="gd">
-        <h2 id="gd">{t("chiTiet.giaiDoan")}</h2>
-        <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t("chiTiet.nhanHienTai")} nhanDaQua={t("chiTiet.nhanDaQua")} />
-        <h3 className="section-sub">{t("chiTiet.tiepTheo")}</h3>
-        {hocKy.phase === "PRECHECK" && <p className="muted">{t("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
-        {tien ? (
-          loiThu.length === 0 ? (
-            <ThongBao loai="ok" tieuDe={t("chiTiet.duDieuKien", { giaiDoan: gd(tien) })} />
-          ) : (
-            <>
-              <ThongBao loai="info" tieuDe={t("chiTiet.thieuDieuKien", { giaiDoan: gd(tien), n: loiThu.length })} muc={loiThu} />
-              {thu?.errors.some((e) => e.code === "chua_ky_thoa_thuan_du_lieu") && (
-                <p><a href={hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`)}>{t("chiTiet.moThoaThuan")} →</a></p>
-              )}
-            </>
-          )
-        ) : (
-          <p className="muted">{t("chiTiet.khongCoBuocTiep")}</p>
-        )}
-        <div className="row-actions">
-          {tien && (
-            <form action={chuyenGiaiDoanAction}>
-              {hidden({ den: tien })}
-              <button className="btn btn-primary" type="submit" disabled={loiThu.length > 0}>{t("chiTiet.chuyenNut", { giaiDoan: gd(tien) })}</button>
-            </form>
-          )}
-          {lui && (
-            <form action={chuyenGiaiDoanAction}>
-              {hidden({ den: lui })}
-              <button className="btn btn-secondary" type="submit">{t("chiTiet.quayVe", { giaiDoan: gd(lui) })}</button>
-            </form>
-          )}
-        </div>
-      </section>
-
-      {xtBat?.ok && xtGt?.ok && (
-        <section className="section" aria-labelledby="xem-truoc">
-          <h2 id="xem-truoc">{t("chiTiet.xtTieuDe")}</h2>
-          <p className="muted">{t("chiTiet.xtMoTa")}</p>
-          <p>{t(dangBat ? "chiTiet.xtDangBat" : "chiTiet.xtDangTat")} {d.clb.length > 0 && (thieuGt ? t("chiTiet.xtThieu", { n: thieuGt }) : t("chiTiet.xtDu"))}</p>
-          <form action={datXemTruocAction} className="row-actions">
-            {hidden({ bat: dangBat ? "khong" : "co" })}
-            <button className="btn btn-secondary" type="submit">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</button>
-          </form>
-        </section>
-      )}
-
-      <section className="section" aria-labelledby="buoi">
-        <h2 id="buoi">{t("chiTiet.buoiTieuDe")}</h2>
-        {d.buoi.length === 0 ? <p className="muted">{t("chiTiet.buoiChuaCo")}</p> : (
-          <ul className="club-rows">
-            {d.buoi.map((b) => (
-              <li key={b.id} className="club-row">
-                <div className="club-row-head">
-                  <span className="club-row-name">{b.label}</span>
-                  {b.weekday && THU.includes(b.weekday) ? <span className="chip">{t(`chung.thu.t${b.weekday}` as never)}</span> : null}
-                  {sanSangSoanBuoi && (
-                    <XoaCoXacNhan
-                      action={xoaBuoi}
-                      an={{ locale, org, term, orgId: hocKy.org_id, id: b.id }}
-                      nhan={{
-                        xoa: t("chung.xoa"),
-                        xacNhan: t("chiTiet.xoaHan"),
-                        huy: t("chung.huy"),
-                        cauHoi: cauHoiXoaBuoi(
-                          { xoaBuoiHoi: t.raw("chiTiet.xoaBuoiHoi") as string, xoaBuoiHoiCoClb: t.raw("chiTiet.xoaBuoiHoiCoClb") as string },
-                          b.label,
-                          d.clb.filter((c) => c.day_id === b.id).length,
-                        ),
-                      }}
-                    />
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-        {sanSangSoanBuoi ? (
+  const formBuoi = (
           <form action={themBuoi} className="form-grid">
             {hidden()}
             <div className="field"><label htmlFor="bt">{t("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} /></div>
@@ -178,55 +103,221 @@ export default async function Page({ params, searchParams }: {
               <select id="bw" name="thu"><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</select></div>
             <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chung.them")}</button></div>
           </form>
-        ) : <p className="muted">{t("chiTiet.buoiKhoa")}</p>}
-      </section>
+  );
+  return (
+    <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
+      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc(k as never))} />
+      <div className="page-head">
+        <p className="eyebrow">{o.data.name}</p>
+        <h1>{hocKy.name}</h1>
+      </div>
+      {/* Chỉ cần khi một cột: màn rộng thấy các phần cạnh nhau. */}
+      <nav className="jump-nav lk-viec" aria-label={t("chiTiet.nhay.label")}>
+        <span className="jump-nav-label">{t("chiTiet.nhay.label")}</span>
+        {(["gd", "xuat", "buoi", "nhom", "clb"] as const).filter((id) => id !== "xuat" || tu("OPEN") || coXemTruoc).map((id) => (
+          <a key={id} href={`#${id}`}>{t(`chiTiet.nhay.${id}` as never)}</a>
+        ))}
+      </nav>
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={gd} />
+
+      <div className="hai-cot">
+        <div className="cot-chinh">
+          <section className="section" aria-labelledby="gd">
+            <h2 id="gd">{t("chiTiet.hienTai", { giaiDoan: gd(hocKy.phase) })}</h2>
+            {hocKy.phase === "PRECHECK" && <p className="muted">{t("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
+            {tien && loiThu.length > 0 && (
+              <>
+                <ThongBao loai="info" tieuDe={t("chiTiet.thieuDieuKien", { giaiDoan: gd(tien), n: loiThu.length })} muc={loiThu} />
+                {thu?.errors.some((e) => e.code === "chua_ky_thoa_thuan_du_lieu") && (
+                  <p><a href={hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`)}>{t("chiTiet.moThoaThuan")} →</a></p>
+                )}
+              </>
+            )}
+            <div className="row-actions">
+              {tien && (
+                <form action={chuyenGiaiDoanAction}>
+                  {hidden({ den: tien })}
+                  <button className="btn btn-primary" type="submit" disabled={loiThu.length > 0}>{t("chiTiet.chuyenNut", { giaiDoan: gd(tien) })}</button>
+                </form>
+              )}
+              {lui && (
+                <form action={chuyenGiaiDoanAction}>
+                  {hidden({ den: lui })}
+                  <button className="btn btn-secondary" type="submit">{t("chiTiet.quayVe", { giaiDoan: gd(lui) })}</button>
+                </form>
+              )}
+            </div>
+            <div className="hang-gap-ds">
+              <HangGap nhom="hk-gd" ten={t("chiTiet.loTrinh")} tinhTrang={`${GIAI_DOAN.indexOf(hocKy.phase) + 1}/${GIAI_DOAN.length}`}>
+                <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t("chiTiet.nhanHienTai")} nhanDaQua={t("chiTiet.nhanDaQua")} />
+              </HangGap>
+            </div>
+          </section>
+        </div>
+
+        <div className="cot-phu">
+          {(tu("OPEN") || coXemTruoc) && (
+            <div className="hang-gap-ds" id="xuat">
+              {lienKet}
+              {tu("ALLOCATED") && (
+                <HangGap nhom="hk" ten={t("chiTiet.nghienCuuTieuDe")} tinhTrang={t("chiTiet.nghienCuuTt")}>
+                  <p className="muted">{t("chiTiet.nghienCuuMoTa")}</p>
+                  <div className="row-actions"><a className="btn btn-secondary" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t("chiTiet.nghienCuuNut")}</a></div>
+                </HangGap>
+              )}
+              {coXemTruoc && (
+                <HangGap nhom="hk" ten={t("chiTiet.xtTieuDe")}
+                  tinhTrang={`${t(dangBat ? "chiTiet.xtDangBat" : "chiTiet.xtDangTat")}${d.clb.length > 0 && thieuGt ? ` ${t("chiTiet.xtThieu", { n: thieuGt })}` : ""}`}>
+                  <p className="muted">{t("chiTiet.xtMoTa")}</p>
+                  <form action={datXemTruocAction} className="row-actions">
+                    {hidden({ bat: dangBat ? "khong" : "co" })}
+                    <button className="btn btn-secondary" type="submit">{t(dangBat ? "chiTiet.xtTat" : "chiTiet.xtBat")}</button>
+                  </form>
+                </HangGap>
+              )}
+            </div>
+          )}
+
+          {d.buoi.length === 0 && sanSangSoanBuoi ? (
+            // Chưa có buổi nào: thêm buổi là việc đang làm, không gấp.
+            <section className="section" id="buoi" aria-labelledby="buoi-td">
+              <h2 id="buoi-td">{t("chiTiet.buoiThem")}</h2>
+              {formBuoi}
+            </section>
+          ) : (
+            <div className="hang-gap-ds" id="buoi">
+              <HangGap nhom="hk" ten={t("chiTiet.buoiTieuDe")} tinhTrang={d.buoi.length === 0 ? t("chiTiet.buoiChuaCo") : d.buoi.map((b) => b.label).join(", ")}>
+                {d.buoi.length > 0 && (
+                  <ul className="clb-ds">
+                    {d.buoi.map((b) => (
+                      <li key={b.id} className="club-row">
+                        <div className="club-row-head">
+                          <span className="club-row-name">{b.label}</span>
+                          {b.weekday && THU.includes(b.weekday) && t(`chung.thu.t${b.weekday}` as never) !== b.label ? <span className="chip">{t(`chung.thu.t${b.weekday}` as never)}</span> : null}
+                          {sanSangSoanBuoi && (
+                            <XoaCoXacNhan
+                              action={xoaBuoi}
+                              an={{ locale, org, term, orgId: hocKy.org_id, id: b.id }}
+                              nhan={{
+                                xoa: t("chung.xoa"),
+                                xacNhan: t("chiTiet.xoaHan"),
+                                huy: t("chung.huy"),
+                                cauHoi: cauHoiXoaBuoi(
+                                  { xoaBuoiHoi: t.raw("chiTiet.xoaBuoiHoi") as string, xoaBuoiHoiCoClb: t.raw("chiTiet.xoaBuoiHoiCoClb") as string },
+                                  b.label,
+                                  d.clb.filter((c) => c.day_id === b.id).length,
+                                ),
+                              }}
+                            />
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {sanSangSoanBuoi ? (
+                  <details className="gy-mo">
+                    <summary>{t("chiTiet.buoiThem")}</summary>
+                    {formBuoi}
+                  </details>
+                ) : <p className="muted">{t("chiTiet.buoiKhoa")}</p>}
+              </HangGap>
+            </div>
+          )}
+
+          <div className="hang-gap-ds" id="nhom">
+            <HangGap nhom="hk" ten={t("chiTiet.nhomTieuDe")} tinhTrang={d.nhom.length === 0 ? t("chiTiet.nhomChuaCo") : t("chiTiet.nhomTt", { n: d.nhom.length, m: thanhVien })}>
+              <p className="muted">{t("chiTiet.nhomMoTa")}</p>
+              {d.nhom.length > 0 && (
+                <ul className="clb-ds">
+                  {d.nhom.map((g) => (
+                    <li key={g.id} className="club-row"><div className="club-row-head">
+                      <span className="club-row-name">{g.name}</span><span className="chip">{t("chiTiet.nhomThanhVien", { n: d.soThanhVienNhom[g.id] ?? 0 })}</span></div></li>
+                  ))}
+                </ul>
+              )}
+              {nhomGhiDuoc ? (
+                <>
+                  <details className="gy-mo">
+                    <summary>{t("chiTiet.nhomTaoNut")}</summary>
+                    <form action={taoNhomDuTru} className="form-grid">
+                      {hidden()}
+                      <div className="field"><label htmlFor="nt">{t("chiTiet.nhomTen")}</label><input id="nt" name="ten" type="text" required maxLength={200} /></div>
+                      <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomTaoNut")}</button></div>
+                    </form>
+                  </details>
+                  {d.nhom.length > 0 && (
+                    <details className="gy-mo">
+                      <summary>{t("chiTiet.nhomThemNut")}</summary>
+                      <form action={themVaoNhom} className="form-grid">
+                        {hidden()}
+                        <div className="field"><label htmlFor="ng">{t("chiTiet.nhomChon")}</label>
+                          <select id="ng" name="nhom" required>{d.nhom.map((g) => (<option key={g.id} value={g.id}>{g.name}</option>))}</select></div>
+                        <div className="field"><label htmlFor="nm">{t("chiTiet.nhomMa")}</label><textarea id="nm" name="ma" required spellCheck={false} /></div>
+                        <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomThemNut")}</button></div>
+                      </form>
+                    </details>
+                  )}
+                </>
+              ) : <p className="muted">{t("chiTiet.nhomKhoa")}</p>}
+            </HangGap>
+          </div>
+        </div>
+      </div>
 
       <section className="section" aria-labelledby="clb">
         <h2 id="clb">{t("chiTiet.clbTieuDe")}</h2>
+        {soChoDuyet > 0 && (
+          <p><strong>{t("chiTiet.clbCanDuyet", { n: soChoDuyet })}</strong> {sanSangSoanBuoi && <span className="muted">{t("chiTiet.duyetHint")}</span>}</p>
+        )}
+        {soChuaGan > 0 && d.clb.length > 0 && <p><strong>{t("chiTiet.clbChuaGan", { n: soChuaGan })}</strong></p>}
         {nhuCau && <p className="muted">{t("nhuCau.moTa")}</p>}
         {d.clb.length === 0 ? <p className="muted">{t("chiTiet.clbChuaCo")}</p> : (
-          <ul className="club-rows">
+          <ul className="clb-ds">
             {d.clb.map((c) => {
-              const gan = d.nhanSu.filter((s) => s.club_id === c.id);
+              const gan = ganCua(c.id);
               const chuaGan = d.giaoVien.filter((g) => !gan.some((s) => s.user_id === g.user_id));
               const canDuyet = c.type === "SELECTIVE" && !c.approved;
+              const tenGv = (u: string) => gvTen.get(u) ?? u.slice(0, 8);
               return (
-                <li key={c.id} className="club-row">
-                  <div className="club-row-head">
-                    <span className="club-row-name">{c.name}</span>
-                    <span className="chip">{t(`loai.${c.type}` as never)}</span>
-                    <span className="muted">{buoiTen.get(c.day_id)} · {t("chung.chiTieu")}: {c.capacity ?? t("chung.chiTieuTuDo")}</span>
+                <li key={c.id} className="clb-hang">
+                  <div><span className="club-row-name">{c.name}</span><span className="chip">{t(`loai.${c.type}` as never)}</span></div>
+                  <div className="muted">{buoiTen.get(c.day_id)}, {c.capacity === null ? t("chung.chiTieuTuDo") : t("chiTiet.soCho", { n: c.capacity })}</div>
+                  <div>{gan.length === 0 ? <strong>{t("chiTiet.chuaGan")}</strong> : <span>{gan.map((s) => tenGv(s.user_id)).join(", ")}</span>}</div>
+                  <div>
                     {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet")}</span>}
-                  </div>
-                  {nhuCau && c.capacity !== null && (
-                    <TangCho locale={locale} action={tangChoAction} an={{ locale, org, term }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={nhuCau.get(c.id)} />
-                  )}
-                  {canDuyet && sanSangSoanBuoi && (
-                    <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
-                      <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.duyetNut")}</button><span className="muted">{t("chiTiet.duyetHint")}</span></form>
-                  )}
-                  <div className="club-row-head">
-                    <span className="muted">{t("chiTiet.phuTrach")}:</span>
-                    {gan.length === 0 && <span className="muted">{t("chiTiet.chuaGan")}</span>}
-                    {gan.map((s) => (
-                      <form key={s.user_id} action={goGiaoVien} className="inline-form">{hidden({ clb: c.id, gv: s.user_id })}
-                        <span>{gvTen.get(s.user_id) ?? s.user_id.slice(0, 8)}</span><button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.goNut")}</button></form>
-                    ))}
-                    {chuaGan.length > 0 && (
-                      <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
-                        <select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
-                          {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select>
-                        <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.ganNut")}</button></form>
+                    {canDuyet && sanSangSoanBuoi && (
+                      <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
+                        <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></button></form>
                     )}
                   </div>
+                  {(gan.length > 0 || chuaGan.length > 0) && (
+                    <details className="gy-mo">
+                      <summary>{t("chiTiet.suaGv")}<span className="visually-hidden"> {c.name}</span></summary>
+                      {gan.map((s) => (
+                        <form key={s.user_id} action={goGiaoVien} className="form-row">{hidden({ clb: c.id, gv: s.user_id })}
+                          <span>{tenGv(s.user_id)}</span><button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.goNut")}</button></form>
+                      ))}
+                      {chuaGan.length > 0 && (
+                        <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
+                          <select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
+                            {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select>
+                          <button className="btn btn-secondary btn-sm" type="submit">{t("chiTiet.ganNut")}</button></form>
+                      )}
+                    </details>
+                  )}
+                  {nhuCau && c.capacity !== null && (
+                    <TangCho gap locale={locale} action={tangChoAction} an={{ locale, org, term }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={nhuCau.get(c.id)} />
+                  )}
                 </li>
               );
             })}
           </ul>
         )}
         {sanSangSoanBuoi && d.buoi.length > 0 && (
-          <>
-            <h2>{t("chiTiet.clbThemTieuDe")}</h2>
+          <details className="gy-mo" open={d.clb.length === 0}>
+            <summary>{t("chiTiet.clbThemTieuDe")}</summary>
             <form action={themClb} className="form-grid">
               {hidden()}
               <div className="field"><label htmlFor="ct">{t("chiTiet.clbTen")}</label><input id="ct" name="ten" type="text" required maxLength={200} /></div>
@@ -239,72 +330,9 @@ export default async function Page({ params, searchParams }: {
                 <span className="hint">{t("chiTiet.clbChoHint")}</span></div>
               <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chung.them")}</button></div>
             </form>
-          </>
+          </details>
         )}
       </section>
-
-      <section className="section" aria-labelledby="nhom">
-        <h2 id="nhom">{t("chiTiet.nhomTieuDe")}</h2>
-        <p className="muted">{t("chiTiet.nhomMoTa")}</p>
-        {d.nhom.length === 0 ? <p className="muted">{t("chiTiet.nhomChuaCo")}</p> : (
-          <ul className="club-rows">
-            {d.nhom.map((g) => (
-              <li key={g.id} className="club-row"><div className="club-row-head">
-                <span className="club-row-name">{g.name}</span><span className="chip">{t("chiTiet.nhomThanhVien", { n: d.soThanhVienNhom[g.id] ?? 0 })}</span></div></li>
-            ))}
-          </ul>
-        )}
-        {nhomGhiDuoc ? (
-          <>
-            <form action={taoNhomDuTru} className="form-grid">
-              {hidden()}
-              <div className="field"><label htmlFor="nt">{t("chiTiet.nhomTen")}</label><input id="nt" name="ten" type="text" required maxLength={200} /></div>
-              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomTaoNut")}</button></div>
-            </form>
-            {d.nhom.length > 0 && (
-              <form action={themVaoNhom} className="form-grid">
-                {hidden()}
-                <div className="field"><label htmlFor="ng">{t("chiTiet.nhomChon")}</label>
-                  <select id="ng" name="nhom" required>{d.nhom.map((g) => (<option key={g.id} value={g.id}>{g.name}</option>))}</select></div>
-                <div className="field"><label htmlFor="nm">{t("chiTiet.nhomMa")}</label><textarea id="nm" name="ma" required spellCheck={false} /></div>
-                <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("chiTiet.nhomThemNut")}</button></div>
-              </form>
-            )}
-          </>
-        ) : <p className="muted">{t("chiTiet.nhomKhoa")}</p>}
-      </section>
-
-      {GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf("OPEN") && (
-        <section className="section" aria-labelledby="tien-do">
-          <h2 id="tien-do">{t("tienDo.tieuDe")}</h2>
-          <p className="muted">{t("tienDo.moTa")}</p>
-          <div className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tien-do`)}>{t("tienDo.moNut")}</a></div>
-        </section>
-      )}
-      {GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf("CLOSED") && (
-        <section className="section" aria-labelledby="phan-bo">
-          <h2 id="phan-bo">{t("phanBo.tieuDe")}</h2>
-          <p className="muted">{t("phanBo.moTa")}</p>
-          <div className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("phanBo.moNut")}</a></div>
-        </section>
-      )}
-      <section className="section" aria-labelledby="xuat">
-        <h2 id="xuat">{t("chiTiet.xuatTieuDe")}</h2>
-        <p className="muted">{t("chiTiet.xuatMoTa")}</p>
-        {GIAI_DOAN.indexOf(hocKy.phase) < GIAI_DOAN.indexOf("OPEN") ? <p className="muted">{t("chiTiet.xuatChuaMo")}</p> : (
-          <>
-            {hocKy.phase === "OPEN" && <ThongBao loai="info" tieuDe={t("chiTiet.xuatCanhBao")} />}
-            <div className="row-actions"><a className="btn btn-secondary" href={`/api/hoc-ky/${term}/so-nhap`}>{t("chiTiet.xuatNut")}</a></div>
-          </>
-        )}
-      </section>
-      {GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf("ALLOCATED") && (
-        <section className="section" aria-labelledby="nghien-cuu">
-          <h2 id="nghien-cuu">{t("chiTiet.nghienCuuTieuDe")}</h2>
-          <p className="muted">{t("chiTiet.nghienCuuMoTa")}</p>
-          <div className="row-actions"><a className="btn btn-secondary" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t("chiTiet.nghienCuuNut")}</a></div>
-        </section>
-      )}
     </div>
   );
 }
