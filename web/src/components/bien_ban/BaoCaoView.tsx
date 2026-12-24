@@ -45,7 +45,7 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
           <p>{t("phanHoiSo", { n: b.phanHoi.traLoi, tong: b.phanHoi.coKetQua })}</p>
           {b.phanHoi.phanBo ? (
             <ul>{CAU_PHAN_HOI.map((c) => <li key={c}>{k(`phanHoi.cau.${c}.hoi` as never) || c}
-              <ul>{b.phanHoi!.phanBo![c].map((n, i) => <li key={i}>{k("phanHoi.admin.dong" as never, { nhan: k(`phanHoi.cau.${c}.${i + 1}` as never), n, pt: phanTram(b.phanHoi!.phanBo![c], i) } as never)}</li>)}</ul></li>)}</ul>
+              <ul>{b.phanHoi!.phanBo![c].map((n, i) => <li key={i}>{k("phanHoi.admin.dong" as never, { nhan: k(`phanHoi.cau.${c}.${i + 1}` as never), n, pt: phanTramChu(locale, phanTram(b.phanHoi!.phanBo![c], i)) } as never)}</li>)}</ul></li>)}</ul>
           ) : <p className="muted">{t("phanHoiAn", { min: b.phanHoi.toiThieu })}</p>}
         </section>
       )}

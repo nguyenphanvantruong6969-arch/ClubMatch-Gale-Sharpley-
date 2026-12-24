@@ -1,3 +1,4 @@
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { layPhien } from "@/lib/auth/phien";
@@ -24,7 +25,7 @@ export default async function TongHopPhanHoi({ locale, termId }: { locale: strin
               <h3>{t(`phanHoi.cau.${c}.hoi` as never)}</h3>
               <ul>
                 {[0, 1, 2].map((i) => (
-                  <li key={i}>{t("phanHoi.admin.dong", { nhan: t(`phanHoi.cau.${c}.${i + 1}` as never), n: dem[i], pt: phanTram(dem, i) })}</li>
+                  <li key={i}>{t("phanHoi.admin.dong", { nhan: t(`phanHoi.cau.${c}.${i + 1}` as never), n: dem[i], pt: phanTramChu(locale, phanTram(dem, i)) })}</li>
                 ))}
               </ul>
             </div>

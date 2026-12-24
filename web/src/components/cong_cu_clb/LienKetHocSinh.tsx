@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import HangLienKet from "@/components/hoc_ky/HangLienKet";
 import type { Rest } from "@/lib/db/rest";
 import { docViecBan } from "@/lib/phan_bo/cong_cu_clb";
 import { hrefCong } from "@/lib/portal/dieu_huong";
@@ -18,7 +19,7 @@ export default async function LienKetHocSinh({ locale, org, orgId, rest, truoc =
     ["ho-so", t("hoSo")],
     ...(v.ok && v.data && v.data.length > 0 ? [["ban-can-su", t("banCanSu")]] : []),
   ];
-  if (hang) return <>{muc.map(([d, n]) => <a key={d} className="hang-lk" href={hrefCong(locale, `/s/${org}/${d}`)}>{n}</a>)}</>;
+  if (hang) return <>{muc.map(([d, n]) => <HangLienKet key={d} href={hrefCong(locale, `/s/${org}/${d}`)} ten={n} />)}</>;
   return (
     <nav className={truoc.length ? "row-actions no-print lien-ket-clb" : "row-actions no-print"} aria-label={t("tieuDe")}>
       {truoc.map((x) => <a key={x.href} className="cham" href={x.href} data-loi-ket-qua={x.loiKetQua ? "" : undefined}>{x.nhan}</a>)}

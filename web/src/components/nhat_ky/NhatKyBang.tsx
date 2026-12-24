@@ -16,7 +16,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
   tx: Dich;
   coMa: (khoa: string) => boolean;
 }) {
-  const nhan = (loai: "hanhDong" | "doiTuong", ma: string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : ma);
+  const nhan = (loai: "hanhDong" | "doiTuong", ma: string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : tx("maKhac", { ma }));
   return (
     <>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s-md)", alignItems: "flex-start" }}>

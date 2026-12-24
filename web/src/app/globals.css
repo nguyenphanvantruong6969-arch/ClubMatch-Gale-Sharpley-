@@ -761,15 +761,17 @@
   .hang-gap-ds { max-inline-size: 40rem; border-block-start: 1px solid var(--border); scroll-margin-block-start: var(--s-lg); }
   .hang-gap:not(:last-child) { border-block-end: 1px solid var(--border); }
   form + .hang-gap-ds { margin-block-start: var(--s-md); }
-  .hang-gap > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) 0.75rem; column-gap: var(--s-sm); align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); cursor: pointer; font-weight: 600; list-style: none; }
+  .hang-gap > summary { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--s-sm); align-content: center; align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); padding-inline-end: calc(0.75rem + var(--s-sm)); cursor: pointer; font-weight: 600; list-style: none; }
   .hang-gap > summary::-webkit-details-marker { display: none; }
-  .hang-gap > summary::after { content: ""; grid-column: 3; justify-self: center; inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .hang-gap > summary::after { content: ""; position: absolute; inset-inline-end: 0.15rem; inset-block-start: calc(50% - 0.3rem); inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
   .hang-gap[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  /* Nhãn dài thì tình trạng xuống dòng dưới, không bóp thành cột chữ. */
+  .hang-gap > summary > .hang-gap-tt, .hang-lk > .hang-gap-tt { flex: 1 0 auto; max-inline-size: 100%; }
   .hang-gap-tt { color: var(--text-2); font-size: var(--fs-label); font-weight: 400; text-align: end; overflow-wrap: anywhere; }
   /* GG1-a: hàng liên kết cùng cột với hàng gấp; danh sách rỗng thì không kẻ. */
-  .hang-lk { display: grid; grid-template-columns: auto minmax(0, 1fr) 0.75rem; column-gap: var(--s-sm); align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); color: var(--text); font-weight: 600; text-decoration: none; }
+  .hang-lk { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--s-sm); align-content: center; align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); padding-inline-end: calc(0.75rem + var(--s-sm)); color: var(--text); font-weight: 600; text-decoration: none; }
   .hang-lk:hover span:first-child { text-decoration: underline; }
-  .hang-lk::after { content: ""; grid-column: 3; justify-self: center; inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+  .hang-lk::after { content: ""; position: absolute; inset-inline-end: 0.15rem; inset-block-start: calc(50% - 0.25rem); inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
   .hang-gap-ds > :is(.hang-lk, div):not(:last-child) { border-block-end: 1px solid var(--border); }
   .hang-gap-ds:empty { display: none; }
   /* GG1-a: một câu lạc bộ một hàng số liệu; việc sửa gấp ở cuối hàng, mở ra thì chiếm cả hàng. */
@@ -787,6 +789,11 @@
   }
   /* GG1-a: số và thanh đi cùng một dòng; bảng hẹp thì cuộn ngang chứ không bẻ tên thành từng chữ. */
   .bang-gon td.cot-so { white-space: nowrap; }
+  .bang-gon .nowrap { white-space: nowrap; }
+  /* Việc phụ của một lần xếp đứng dưới cả hàng, để cột đầu không bị bóp. */
+  .table-wrap tr.co-phu > * { border-block-end: 0; }
+  .table-wrap tr.dong-phu > td { padding-inline-start: 0; color: var(--text-2); }
+  .dong-phu > td > * { display: inline-block; margin-inline-end: var(--s-md); }
   .bang-gon .cot-so .seat-bar { inline-size: 3rem; }
   /* Bảng theo lớp ở điện thoại: bỏ thanh, giữ con số, để vừa bề ngang. */
   @media (max-width: 26rem) { .bang-gon:not(.bang-ten) .seat-bar { display: none; } }
@@ -834,10 +841,9 @@
     .lk-viec { display: none; }
   }
   /* GG1 (C): hàng gấp của một danh sách (câu hỏi, thông báo): chữ thường, tên chiếm chỗ trống, tình trạng ở mép phải. */
-  .hang-gap.hang-muc > summary { grid-template-columns: minmax(0, 1fr) 0.75rem; font-weight: 400; overflow-wrap: anywhere; }
+  .hang-gap.hang-muc > summary { display: grid; grid-template-columns: minmax(0, 1fr); font-weight: 400; overflow-wrap: anywhere; }
   .hang-muc > summary > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .hang-muc > summary > .hang-gap-tt { grid-column: 1; text-align: start; }
-  .hang-muc > summary::after { grid-column: 2; grid-row: 1; }
   .hang-gap-ds.ds-rong { max-inline-size: none; }
   .tom-tat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2xs) var(--s-md); margin: 0; }
   .tom-tat > div { display: contents; }

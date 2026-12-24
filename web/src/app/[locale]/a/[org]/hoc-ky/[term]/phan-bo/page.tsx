@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { phanTramChu, tiLe } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -71,7 +73,7 @@ export default async function Page({ params, searchParams }: {
   );
   const daChon = runs.some((r) => r.chosen_at);
   const trang = (duong: string) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/${duong}`);
-  const pt = (n: number, tong: number) => t("phanBo.phanTram", { n, pt: tong ? Math.round((n / tong) * 1000) / 10 : 0 });
+  const pt = (n: number, tong: number) => t("phanBo.phanTram", { n, pt: phanTramChu(locale, tiLe(n, tong)) });
   const bangClb = (
           <div className="table-wrap bang-gon bang-ten">
               <table className="progress-table">
@@ -87,7 +89,7 @@ export default async function Page({ params, searchParams }: {
                       const cho = c.type === "FREE" ? null : c.capacity;
                       return (
                         <tr key={c.id}>
-                          <td>{tenBuoi.get(c.day_id) ?? ""}</td>
+                          <td className="nowrap">{tenBuoi.get(c.day_id) ?? ""}</td>
                           <th scope="row">{c.name}</th>
                           <td className="cot-so">{cho ?? t("phanBo.khongGioiHan")}</td>
                           <td className="cot-so">
@@ -141,13 +143,9 @@ export default async function Page({ params, searchParams }: {
                       const s = r.stats;
                       const truoc = runs[i + 1];
                       return (
-                        <tr key={r.id}>
-                          <th scope="row">
-                            {fmt.format(new Date(r.created_at))}
-                            <span className="ten-phu">{t("phanBo.soDong", { n: s.so_dong })}</span>
-                            {i === 0 && doi !== null && <span className="ten-phu">{t("phanBo.doiLan", { n: doi })}</span>}
-                            {truoc && truoc.input_hash !== r.input_hash && <strong className="ten-phu">{t("phanBo.duLieuDoi")}</strong>}
-                          </th>
+                        <Fragment key={r.id}>
+                        <tr className="co-phu">
+                          <th scope="row" className="nowrap">{fmt.format(new Date(r.created_at))}</th>
                           <td className="cot-so">{pt(s.nv1, s.so_dong)}</td>
                           <td className="cot-so">{pt(s.nv2_3, s.so_dong)}</td>
                           <td className="cot-so">{s.tu_do_thay}</td>
@@ -164,6 +162,14 @@ export default async function Page({ params, searchParams }: {
                             )}
                           </td>
                         </tr>
+                        <tr className="dong-phu">
+                          <td colSpan={6}>
+                            <span>{t("phanBo.soDong", { n: s.so_dong })}</span>
+                            {i === 0 && doi !== null && <span>{t("phanBo.doiLan", { n: doi })}</span>}
+                            {truoc && truoc.input_hash !== r.input_hash && <strong>{t("phanBo.duLieuDoi")}</strong>}
+                          </td>
+                        </tr>
+                        </Fragment>
                       );
                     })}
                   </tbody>

@@ -1,3 +1,4 @@
+import HangLienKet from "@/components/hoc_ky/HangLienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -61,7 +62,7 @@ export default async function Page({ params, searchParams }: {
   const r = await docKetQuaCuaToi(p.rest, o.data.id);
   if (!r.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
   const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>;
-  const hangPhuHuynh = <a className="hang-lk" href={hrefCong(locale, `/s/${org}/phu-huynh`)}>{t("phuHuynh.tieuDe")}</a>;
+  const hangPhuHuynh = <HangLienKet href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t("phuHuynh.tieuDe")} />;
   if (!r.data) {
     return (
       <div className="wrap page portal">
@@ -233,7 +234,7 @@ export default async function Page({ params, searchParams }: {
           </div>
           <div className="hang-gap-ds no-print">
             {hangPhuHuynh}
-            <a className="hang-lk" href={hrefCong(locale, `/s/${org}/phieu`)}>{lk("phieu")}</a>
+            <HangLienKet href={hrefCong(locale, `/s/${org}/phieu`)} ten={lk("phieu")} />
             <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} hang />
           </div>
         </div>

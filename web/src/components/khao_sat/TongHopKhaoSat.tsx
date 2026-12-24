@@ -1,3 +1,4 @@
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { layPhien } from "@/lib/auth/phien";
@@ -26,7 +27,7 @@ export default async function TongHopKhaoSat({ locale, termId }: { locale: strin
           <p>{tx("diemTb", { diem: d.tong.diem_tb })}</p>
           <ul>
             {DIEM.map((v, i) => (
-              <li key={v}>{tx("dong", { nhan: t(`diem.${v}` as never), n: d.tong!.phan_bo[i], pt: phanTramKhaoSat(d.tong!.phan_bo, i) })}</li>
+              <li key={v}>{tx("dong", { nhan: t(`diem.${v}` as never), n: d.tong!.phan_bo[i], pt: phanTramChu(locale, phanTramKhaoSat(d.tong!.phan_bo, i)) })}</li>
             ))}
           </ul>
           <p>{tx("chonLai", { co: d.tong.chon_lai[0], khong: d.tong.chon_lai[1] })}</p>

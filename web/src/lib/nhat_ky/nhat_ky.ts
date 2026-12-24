@@ -7,7 +7,8 @@ import type { Kq, Rest } from "../db/rest";
 export const CO_TRANG = 50;
 export const TRANG_TOI_DA = 1000;
 /** Các `action` do hệ thống ghi hiện nay (trigger tổng quát ghi insert/update/delete; hàm SQL ghi các mã còn lại). */
-export const HANH_DONG = ["insert", "update", "delete", "chuyen_giai_doan", "sao_chep_hoc_ky", "nhac_dang_ky", "import_scores", "void_question", "unvoid_question"] as const;
+export const HANH_DONG = ["insert", "update", "delete", "chuyen_giai_doan", "sao_chep_hoc_ky", "nhac_dang_ky", "import_scores", "void_question", "unvoid_question",
+  "bao_doi_phong", "bao_nghi_buoi", "bo_lien_ket_phu_huynh", "cam_ket_hat_giong", "cap_lai_ma_dang_nhap", "chon_lan_xep", "cong_bo_vong_2", "dang_thong_bao_clb", "dat_ban_can_su", "dat_che_do_chi_doc", "dat_lop_chu_nhiem", "dat_xem_truoc", "de_xuat_su_kien", "diem_danh", "diem_danh_ho", "doi_cho_tay", "dong_mo_khoa", "dong_vong_2", "duyet_nhap_thong_bao", "duyet_su_kien", "ghi_buoi", "gui_nhap_thong_bao", "huy_chon_lan_xep", "huy_su_kien", "huy_xac_nhan_tham_gia", "huy_yeu_cau_xoa_du_lieu", "khieu_nai_gui", "khieu_nai_xu_ly", "ky_thoa_thuan_du_lieu", "lich_clb", "lien_ket_phu_huynh", "loi_moi_huy", "loi_moi_nhan", "loi_moi_tao", "loi_moi_tu_choi", "luu_gioi_thieu_clb", "ma_phu_huynh_tao", "mo_khoa_khan", "mo_lai_buoi", "mo_vong_2", "nhap_danh_sach", "noi_ho_so_clb", "phat_ma_dang_nhap", "rut_dong_y_phu_huynh", "sua_ban_giao", "tach_ho_so_clb", "them_ban_giao", "tong_ket_su_kien", "tra_cho", "tra_cho_do_vang", "truong_dang_ky", "truong_duyet", "truong_huy_dang_ky", "truong_tu_choi", "xac_nhan_tham_gia", "xep_thu", "xep_vong_2", "xoa_ban_giao", "xoa_buoi_ho", "xoa_du_lieu_hoc_sinh", "xoa_thong_bao_clb", "xuat_nghien_cuu", "yeu_cau_xoa_du_lieu"] as const;
 
 export interface DongNhatKy {
   id: number;
