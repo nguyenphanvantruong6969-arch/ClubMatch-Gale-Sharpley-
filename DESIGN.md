@@ -388,6 +388,18 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
 
+7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
+   pages the back link names the term. Context that matters (club, class) goes under the title.
+8. **Professional voice** (Truong: «bỏ hoàn toàn cách xưng hô thân mật»). Vietnamese text never uses «bạn», «mình», «thầy cô», «anh chị»,
+   «con», «em», «nhé», «cảm ơn» or exclamation marks. Drop the subject; if it would be ambiguous, name the role («học sinh», «giáo viên»,
+   «phụ huynh», «nhà trường»). Offers and warnings stay unambiguous. Short plain sentences, no «kính mời» or «quý». English: no "please"
+   where not needed, no "thanks", no "your" in titles and labels. Legal, consent and draft texts change only with their own approval.
+9. **Readable text.** Nothing on screen below 15 px (0.9375rem, `--fs-label`); table cells and names in lists 1rem. Levels read
+   «Dễ, Trung bình, Khó».
+10. **Page shape.** Main work left, secondary work right (`.hai-cot`, one column on phones, DOM order is reading order). Rare or finished
+    work is a `HangGap` or `HangLienKet` row: name left, state right, the state wraps under a long name. Never fold errors, warnings,
+    deadlines, pending decisions, a lost seat or an unanswered offer.
+
 ### Laws and what they mean here
 | Law | Rule here |
 |---|---|
@@ -400,7 +412,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 | Prägnanz, Occam's Razor | Remove an element; if nobody misses it, leave it out. |
 | Tesler's Law | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. |
 | Doherty Threshold | Feedback within 400 ms: result, skeleton or pressed state. |
-| Serial Position, Peak-End Rule | What matters most goes first. End a task with a clear, kind confirmation. |
+| Serial Position, Peak-End Rule | What matters most goes first. End a task with a clear, polite confirmation. |
 | Aesthetic-Usability Effect | A nice page can hide a usability problem: test the task, not the look. |
 
 ### Before you say a page is done

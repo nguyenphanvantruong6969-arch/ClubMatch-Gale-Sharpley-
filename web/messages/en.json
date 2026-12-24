@@ -1272,7 +1272,7 @@
         "tuDo": "Placed in a Free club: {v}",
         "chuaCo": "No seat: {n}",
         "bocTham": "Needed the lottery: {v}",
-        "nhoBocTham": "Got in thanks to the lottery: {v}"
+        "nhoBocTham": "Got in through the lottery: {v}"
       },
       "giaiThichBocTham": "The lottery is only used when students tie on score and priority. Lottery numbers are locked before allocation, so a rerun gives the same result.",
       "theoHang": "By choice",
