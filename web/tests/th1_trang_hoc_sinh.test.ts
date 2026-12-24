@@ -74,8 +74,8 @@ describe("gomBuoi", () => {
   });
 });
 
-async function dung(k: Canh, lang: "vi" | "en" = "vi", goi: string[] = []): Promise<string> {
-  const noi = await ClbCuaBan({ locale: lang, org: "thpt-mau", orgId: "o", rest: restGia(k, goi), termId: "t1", phase: k.phase as never, khaoSat: null, bay: BAY });
+async function dung(k: Canh, lang: "vi" | "en" = "vi", goi: string[] = [], bay = BAY): Promise<string> {
+  const noi = await ClbCuaBan({ locale: lang, org: "thpt-mau", orgId: "o", rest: restGia(k, goi), termId: "t1", phase: k.phase as never, khaoSat: null, bay });
   const { prelude } = await prerender(noi as ReactNode);
   return new Response(prelude).text();
 }
@@ -84,7 +84,7 @@ const dem = (s: string, mau: string) => s.split(mau).length - 1;
 describe("page", () => {
   it("shows club, weekday and time, next date and room", async () => {
     const h = await dung({ phase: "PUBLISHED", phong: [{ club_id: "c1", ngay: "2026-09-18", dia_diem: "Phòng A204" }] });
-    for (const s of ["Guitar", "Thứ Sáu 15:30–17:00", "Buổi tới 18/9", "Phòng A204", "/s/thpt-mau/ket-qua"]) expect(h).toContain(s);
+    for (const s of ["Guitar", "Thứ Sáu 15:30–17:00", "Hôm nay 18/9", "Phòng A204", "/s/thpt-mau/ket-qua"]) expect(h).toContain(s);
     expect(h).not.toContain("btn-primary");
     expect(h).not.toContain("Chưa có thông tin");
   });
@@ -107,6 +107,27 @@ describe("page", () => {
     const h = await dung({ phase: "APPEAL", loiMoi: true, vong2: { day: "d2" }, cho: [{ day: "d1", club: null }, { day: "d2", club: null }] });
     expect(dem(h, "btn-primary")).toBe(1);
     expect(h.indexOf("ket-qua#danh-sach-cho")).toBeLessThan(h.indexOf("hang-ds"));
+  });
+  it("an offer names club, day and deadline, earliest first, without a second link in the row", async () => {
+    const h = await dung({
+      phase: "PUBLISHED", cho: [{ day: "d1", club: null }, { day: "d2", club: null }],
+      loiMoi: [{ id: "a", club: "c3", day: "d2", het: "2026-09-20T08:30:00Z" }, { id: "b", club: "c2", day: "d1", het: "2026-09-19T08:30:00Z" }],
+    });
+    expect(h).toContain("Bóng rổ có chỗ cho bạn ở buổi Thứ Sáu. Trả lời trước 15:30 19/9/26.");
+    expect(h).toContain("Tiếng Anh giao tiếp có chỗ cho bạn ở buổi Thứ Hai.");
+    expect(h.indexOf("Bóng rổ có chỗ")).toBeLessThan(h.indexOf("Tiếng Anh giao tiếp có chỗ"));
+    expect(dem(h, "#danh-sach-cho")).toBe(1);
+    expect(dem(h, "btn-primary")).toBe(1);
+  });
+  it("without a calendar the days follow the week, not the label", async () => {
+    const h = await dung({ phase: "PUBLISHED", lich: null, cho: [{ day: "d1", club: "c1" }, { day: "d2", club: "c2" }, { day: "d3", club: "c3" }] });
+    expect(h.indexOf("Thứ Hai")).toBeLessThan(h.indexOf("Thứ Tư"));
+    expect(h.indexOf("Thứ Tư")).toBeLessThan(h.indexOf("Thứ Sáu"));
+  });
+  it("says today and tomorrow", async () => {
+    expect(await dung({ phase: "PUBLISHED" })).toContain("Hôm nay 18/9");
+    expect(await dung({ phase: "PUBLISHED" }, "vi", [], new Date("2026-09-17T09:00:00Z"))).toContain("Ngày mai 18/9");
+    expect(await dung({ phase: "PUBLISHED", cho: [{ day: "d2", club: "c2" }] })).toContain("Buổi tới 21/9");
   });
   it("no calendar leaves date and time out without an error", async () => {
     const h = await dung({ phase: "PUBLISHED", lich: null });

@@ -69,6 +69,8 @@
   .hang-them { margin-block-start: var(--s-xs); }
   /* TH1: câu lạc bộ của học sinh (giờ, buổi tới, phòng) và ẩn dải báo khi trang đã có lối vào kết quả. */
   h2.hang-ten { margin: 0; }
+  .clb-cho { display: grid; gap: var(--s-sm); }
+  .row-actions.lien-ket-clb { row-gap: 0; }
   .hang > .hang-buoi > :last-child { grid-column: 1 / -1; }
   body:has([data-loi-ket-qua]) .dai-ket-qua { display: none; }
   .hang-them, .ghi { display: grid; gap: var(--s-2xs); justify-items: start; }

@@ -17,7 +17,7 @@ export default async function LienKetHocSinh({ locale, org, orgId, rest, truoc =
     ...(v.ok && v.data && v.data.length > 0 ? [["ban-can-su", t("banCanSu")]] : []),
   ];
   return (
-    <nav className="row-actions no-print" aria-label={t("tieuDe")}>
+    <nav className={truoc.length ? "row-actions no-print lien-ket-clb" : "row-actions no-print"} aria-label={t("tieuDe")}>
       {truoc.map((x) => <a key={x.href} className="cham" href={x.href} data-loi-ket-qua={x.loiKetQua ? "" : undefined}>{x.nhan}</a>)}
       {muc.map(([d, n]) => <a key={d} className="cham" href={hrefCong(locale, `/s/${org}/${d}`)}>{n}</a>)}
     </nav>

@@ -1659,7 +1659,8 @@
       "tieuDe": "Câu lạc bộ của bạn",
       "ketQua": "Kết quả và lý do",
       "luuTru": "Học kỳ này đã khép lại.",
-      "loiMoi": "Có một chỗ đang chờ bạn trả lời.",
+      "loiMoi": "{clb} có chỗ cho bạn ở buổi {buoi}. Trả lời trước {het}.",
+      "clbKhac": "Một câu lạc bộ",
       "traLoiLoiMoi": "Trả lời lời mời",
       "vong2Mo": "Đợt đăng ký bổ sung đang mở cho bạn.",
       "vong2Nop": "Chọn câu lạc bộ bổ sung",
@@ -1673,6 +1674,8 @@
       "clbKhongRo": "Câu lạc bộ của bạn",
       "chuaCoClb": "Bạn chưa có câu lạc bộ",
       "buoiToi": "Buổi tới {ngay}",
+      "buoiHomNay": "Hôm nay {ngay}",
+      "buoiNgayMai": "Ngày mai {ngay}",
       "chonBoSung": "Chọn trong đợt bổ sung",
       "xemLyDo": "Xem lý do",
       "thongBaoMoi": "Bạn có {n} thông báo mới từ câu lạc bộ"

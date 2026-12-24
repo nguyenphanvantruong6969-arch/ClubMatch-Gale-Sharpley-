@@ -45,6 +45,8 @@ const CANH: Record<string, Canh> = {
   ba_buoi: { ...P, cho: BA, phong: [...phong("c1", "Phòng A204"), ...phong("c3", "Phòng máy tính tầng 3")], thongBao: 2 },
   thieu_clb_vong2: { ...P, cho: [{ day: "d1", club: "c1" }, { day: "d2", club: null }], vong2: { day: "d2" } },
   loi_moi: { ...P, cho: [{ day: "d1", club: null }, { day: "d2", club: "c2" }], loiMoi: true },
+  hai_loi_moi: { ...P, cho: [{ day: "d1", club: null }, { day: "d2", club: null }], loiMoi: [
+    { id: "o1", club: "c3", day: "d2", het: `${congNgay(2)}T08:30:00Z` }, { id: "o2", club: "c2", day: "d1", het: `${congNgay(1)}T08:30:00Z` }] },
   doi_cho: { ...P, phase: "MONITORING", doi: [{ day: "d1", club: "c9" }] },
   khong_lich: { phase: "PUBLISHED", lich: null, cho: BA },
   khong_phong: { phase: "APPEAL", lich, cho: BA },

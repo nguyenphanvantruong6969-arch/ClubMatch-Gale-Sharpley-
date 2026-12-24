@@ -8,7 +8,7 @@ export type Canh = {
   kyMoi?: boolean;
   cho?: Cho[];
   doi?: Cho[];
-  loiMoi?: boolean;
+  loiMoi?: boolean | { id: string; club: string; day: string; het: string }[];
   vong2?: { day: string; daChon?: string[] } | null;
   lich?: { tu: string; den: string } | null;
   phong?: { club_id: string; ngay: string; dia_diem: string }[];
@@ -35,13 +35,15 @@ export function restGia(k: Canh, goi: string[] = []): Rest {
   const bang: Record<string, unknown[]> = {
     organization: [{ id: "o", name: "Trường THPT Mẫu (dữ liệu giả)", slug: "thpt-mau", status: "active" }],
     term: terms,
-    session_day: BUOI.map(({ id, label }) => ({ id, label })),
+    session_day: BUOI.map(({ id, label, thu }) => ({ id, label, weekday: thu })),
     allocation_result: [{ term_id: "t1" }],
     ket_qua_cong_bo: cho.map((x) => ({
       term_id: "t1", term_name: terms.at(-1)!.name, term_created_at: "2026-09-01", day_id: x.day, day_label: BUOI.find((b) => b.id === x.day)!.label,
       club_id: x.club, rank: 1, lottery_no: null, reason: "", lines: [], clb: clbKq, published_at: "2026-09-10", term: { phase: k.phase },
     })),
-    seat_offer: k.loiMoi ? [{ id: "o1", club_id: "c2", day_id: "d1", rank: 1, trang_thai: "cho", het_luc: "2999-01-01T00:00:00Z", created_at: "2026-09-11" }] : [],
+    seat_offer: (k.loiMoi === true ? [{ id: "o1", club: "c2", day: "d1", het: "2999-01-01T00:00:00Z" }] : k.loiMoi || []).map((o) => ({
+      id: o.id, club_id: o.club, day_id: o.day, rank: 1, trang_thai: "cho", het_luc: o.het, created_at: "2026-09-11",
+    })),
     placement_change: (k.doi ?? []).map((d, i) => ({ id: i + 1, day_id: d.day, club_id: d.club, ly_do: "admin_doi", at: "2026-09-12" })),
     club: Object.entries(ten).map(([id, name]) => ({ id, name, day_id: "d1", type: "LIMITED", description: "", room_capacity: null })),
   };

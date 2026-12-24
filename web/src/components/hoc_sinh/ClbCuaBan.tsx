@@ -4,7 +4,7 @@ import ThongBao from "@/components/hoc_ky/ThongBao";
 import ViecKhaoSat from "@/components/viec_can_lam/ViecKhaoSat";
 import type { Rest } from "@/lib/db/rest";
 import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
-import { docBuoiToi, gomBuoi, type DongBuoi } from "@/lib/hoc_sinh/trang_chu";
+import { bayGioVN, docBuoiToi, gomBuoi, sauNgay, xepBuoi, type DongBuoi } from "@/lib/hoc_sinh/trang_chu";
 import { docLichCuaToi } from "@/lib/lich/ics";
 import { docKetQuaCuaToi } from "@/lib/phan_bo/cua_toi";
 import { conHieuLuc, docChoCuaToi } from "@/lib/phan_bo/danh_sach_cho";
@@ -53,7 +53,7 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
     docThongBaoClb(rest, termId),
   ]);
   const ketQua = kq.ok && kq.data?.hocKy.id === termId ? kq.data : null;
-  const loiMoi = cho.ok && cho.data ? cho.data.loiMoi.filter((o) => conHieuLuc(o, bay)) : [];
+  const loiMoi = cho.ok && cho.data ? cho.data.loiMoi.filter((o) => conHieuLuc(o, bay)).sort((a, b) => Date.parse(a.het_luc) - Date.parse(b.het_luc)) : [];
   const vong2 = v2.ok && v2.data && v2.data.dang_mo && v2.data.ngay.length > 0 ? v2.data : null;
   const chuaNop = phamVi === "chua_co_cho" && vong2 !== null && vong2.ngay.some((n) => n.da_chon.length === 0);
   const dong: DongBuoi[] = kq.ok
@@ -67,12 +67,23 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
       bay,
     })
     : [];
-  // Câu lạc bộ được chuyển tới sau công bố không có tên trong bảng kết quả dựng sẵn.
-  const thieu = dong.flatMap((x) => (x.club && !x.club.ten ? [x.club.id] : []));
+  // Câu lạc bộ được chuyển tới hay đang mời không có tên trong bảng kết quả dựng sẵn.
+  const tenBiet = new Map<string, string>(Object.entries(ketQua?.clb ?? {}).map(([id, c]) => [id, c.name]));
+  for (const x of dong) if (x.club?.ten) tenBiet.set(x.club.id, x.club.ten);
+  const thieu = [...new Set([...dong.flatMap((x) => (x.club ? [x.club.id] : [])), ...loiMoi.map((o) => o.club_id)])].filter((id) => !tenBiet.has(id));
   if (thieu.length > 0) {
     const r = await rest.select<{ id: string; name: string }>("club", `id=in.(${thieu.join(",")})&select=id,name`);
-    const ten = new Map((r.ok ? r.data ?? [] : []).map((c) => [c.id, c.name]));
-    for (const x of dong) if (x.club && !x.club.ten) x.club.ten = ten.get(x.club.id) ?? null;
+    for (const c of r.ok ? r.data ?? [] : []) tenBiet.set(c.id, c.name);
+    for (const x of dong) if (x.club && !x.club.ten) x.club.ten = tenBiet.get(x.club.id) ?? null;
+  }
+  // Chỉ đọc buổi khi lịch không có (hoặc thiếu) một buổi: để xếp theo thứ trong tuần và gọi tên buổi của lời mời.
+  const nhanBuoi = new Map(dong.map((x) => [x.day_id, x.nhan]));
+  let thuTu = dong;
+  if (dong.some((x) => x.thu === null) || loiMoi.some((o) => !nhanBuoi.get(o.day_id))) {
+    const r = await rest.select<{ id: string; label: string; weekday: number | null }>("session_day", `term_id=eq.${termId}&select=id,label,weekday`);
+    const buoi = r.ok ? r.data ?? [] : [];
+    for (const b of buoi) if (!nhanBuoi.get(b.id)) nhanBuoi.set(b.id, b.label);
+    thuTu = xepBuoi(dong, new Map(buoi.map((b) => [b.id, b.weekday])));
   }
   const soMoi = tbc.ok ? chuaXem(tbc.data ?? []).length : 0;
   const en = locale === "en";
@@ -83,17 +94,22 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
     if (x.thu === null) return x.nhan;
     return x.bat_dau && x.ket_thuc ? `${tenThu(x.thu)} ${x.bat_dau}–${x.ket_thuc}` : tenThu(x.thu);
   };
+  const hanGio = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const homNay = bayGioVN(bay).ngay;
+  const khoaBuoiToi = (ngay: string) => (ngay === homNay ? "buoiHomNay" : ngay === sauNgay(homNay, 1) ? "buoiNgayMai" : "buoiToi");
   const daHet = dong.some((x) => x.toi.loai === "het");
   return (
     <>
       {loiMoi.length > 0 && (
-        <div>
-          <ThongBao loai="info" tieuDe={t("loiMoi")} />
+        <div className="clb-cho">
+          {loiMoi.map((o) => (
+            <ThongBao key={o.id} loai="info" tieuDe={t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio.format(new Date(o.het_luc)) })} />
+          ))}
           <p><a className="btn btn-primary btn-small" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</a></p>
         </div>
       )}
       {vong2 && phamVi === "chua_co_cho" && (
-        <div>
+        <div className="clb-cho">
           <ThongBao loai="info" tieuDe={t(chuaNop ? "vong2Mo" : "vong2DaNop")} />
           <p>
             <a className={chuaNop && loiMoi.length === 0 ? "btn btn-primary btn-small" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</a>
@@ -111,19 +127,17 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
           {!cho.ok && !lich.ok && <p className="muted">{t("chuaCapNhat")}</p>}
           {daHet && <p className="muted">{t("daHet")}</p>}
           <ul className="hang-ds">
-            {dong.map((x) => (
+            {thuTu.map((x) => (
               <li key={x.day_id} className="hang">
                 <h2 className="hang-ten">{x.club ? x.club.ten ?? t("clbKhongRo") : t("chuaCoClb")}</h2>
                 <p className="hang-phu hang-cot hang-buoi num">
                   <span>{khiNao(x)}</span>
-                  <span>{x.toi.loai === "ngay" ? t("buoiToi", { ngay: ngayDai.format(new Date(`${x.toi.ngay}T00:00:00Z`)) }) : ""}</span>
+                  <span>{x.toi.loai === "ngay" ? t(khoaBuoiToi(x.toi.ngay), { ngay: ngayDai.format(new Date(`${x.toi.ngay}T00:00:00Z`)) }) : ""}</span>
                   <span>{x.phong ?? ""}</span>
                 </p>
-                {!x.club && (
+                {!x.club && !loiMoi.some((o) => o.day_id === x.day_id) && (
                   <p className="hang-them">
-                    {loiMoi.some((o) => o.day_id === x.day_id) ? (
-                      <a className="cham" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</a>
-                    ) : vong2?.ngay.some((n) => n.day_id === x.day_id) ? (
+                    {vong2?.ngay.some((n) => n.day_id === x.day_id) ? (
                       <a className="cham" href={hrefVong2}>{t("chonBoSung")}</a>
                     ) : (
                       <a className="cham" href={hrefKq}>{t("xemLyDo")}</a>

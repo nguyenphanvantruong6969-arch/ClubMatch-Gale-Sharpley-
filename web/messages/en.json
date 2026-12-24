@@ -1659,7 +1659,8 @@
       "tieuDe": "Your clubs",
       "ketQua": "Result and reasons",
       "luuTru": "This term has closed.",
-      "loiMoi": "A seat is waiting for your answer.",
+      "loiMoi": "{clb} has a seat for you on {buoi}. Answer before {het}.",
+      "clbKhac": "A club",
       "traLoiLoiMoi": "Answer the offer",
       "vong2Mo": "The extra sign-up round is open for you.",
       "vong2Nop": "Choose a club in the extra round",
@@ -1673,6 +1674,8 @@
       "clbKhongRo": "Your club",
       "chuaCoClb": "You do not have a club yet",
       "buoiToi": "Next session {ngay}",
+      "buoiHomNay": "Today {ngay}",
+      "buoiNgayMai": "Tomorrow {ngay}",
       "chonBoSung": "Choose in the extra round",
       "xemLyDo": "See why",
       "thongBaoMoi": "{n, plural, one {You have # new club message} other {You have # new club messages}}"

@@ -4,6 +4,7 @@
 
 - Truong: «Làm trang học sinh». Trước đây trang vẫn ghi «Kết quả sẽ hiện ở đây khi nhà trường công bố» dù đã công bố.
 - Đã công bố trở đi: «Câu lạc bộ của bạn», mỗi buổi một hàng (câu lạc bộ đang giữ chỗ bây giờ, thứ và giờ, buổi tới, phòng nếu giáo viên đã ghi). Việc đang chờ trả lời đứng trước; thông báo chưa đọc và đường dẫn phụ đứng sau. Lưu trữ: một dòng và đường tới kết quả.
+- Sau audit giao diện vòng 1: lời mời ghi rõ câu lạc bộ, buổi và hạn trả lời (hạn sớm nhất trước); không có lịch thì buổi xếp theo thứ trong tuần; buổi tới là hôm nay hoặc ngày mai thì nói vậy.
 - Hàm mới `buoi_toi_cua_toi`: chỉ phòng, từ hôm nay đến 14 ngày tới, chỉ câu lạc bộ của chính học sinh; không trả ghi chú. Chưa chạy migration thì trang chỉ thiếu phòng.
 - Tab đầu của học sinh đổi tên «Đăng ký» thành «Câu lạc bộ». Ô địa điểm của giáo viên ghi rõ học sinh thấy phòng.
 - `web/neon/migrations/20261225120000_th1_buoi_toi.sql`, `web/src/components/hoc_sinh/`, `web/src/lib/hoc_sinh/`, `web/src/app/[locale]/s/[org]/page.tsx`, `web/src/components/{cong_cu_clb,ket_qua}/`, `web/src/lib/{dang_ky/du_lieu,portal/tab_cong}.ts`, `web/src/app/ui.css`, `web/messages/{vi,en}.json`, `web/scripts/th1/`, `.github/workflows/web.yml`.

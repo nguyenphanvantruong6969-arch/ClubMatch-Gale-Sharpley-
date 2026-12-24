@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <p className="eyebrow">{o.data.name} – {d.hocKy.name}</p>
+          <p className="eyebrow">{o.data.name}, {d.hocKy.name}</p>
           <h1>{tt("clbCuaBan.tieuDe")}</h1>
         </div>
         <ClbCuaBan locale={locale} org={org} orgId={o.data.id} rest={p.rest} termId={d.hocKy.id} phase={d.hocKy.phase} khaoSat={ks?.ok ? ks.data : null} />

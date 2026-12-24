@@ -32,7 +32,7 @@ export function bayGioVN(bay: Date): { ngay: string; gio: string } {
 
 export type NgayToi = { loai: "ngay"; ngay: string } | { loai: "het" } | { loai: "khong" };
 
-const sauNgay = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+export const sauNgay = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 /**
  * Ngày sinh hoạt kế tiếp của một buổi hằng tuần trong [tu, den]. Hôm nay vẫn tính đến hết giờ kết thúc (không có giờ thì cả ngày).
@@ -102,4 +102,10 @@ export function gomBuoi(d: DauVaoDong): DongBuoi[] {
       phong,
     };
   });
+}
+
+/** Xếp theo thứ trong tuần: thứ của lịch, không có thì `session_day.weekday`; cả hai trống thì theo tên buổi. */
+export function xepBuoi(dong: DongBuoi[], thuTrongTuan: Map<string, number | null>): DongBuoi[] {
+  const khoa = (x: DongBuoi) => x.thu ?? thuTrongTuan.get(x.day_id) ?? 8;
+  return [...dong].sort((a, b) => khoa(a) - khoa(b) || a.nhan.localeCompare(b.nhan, "vi"));
 }
