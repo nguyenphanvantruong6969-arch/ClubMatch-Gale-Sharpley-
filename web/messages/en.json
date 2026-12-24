@@ -3208,7 +3208,9 @@
       "bi_chan": "You have blocked ClubMatch notifications. To receive them, allow them in your browser settings.",
       "chua_bat": "Get results, offers and club notices on this device, even when ClubMatch is closed.",
       "da_bat": "This device receives notifications. They usually arrive within an hour."
-    }
+    },
+    "dangBat": "On",
+    "chuaBat": "Off"
   },
   "bs3": {
     "bienBan": {

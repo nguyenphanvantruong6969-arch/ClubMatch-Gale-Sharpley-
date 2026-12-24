@@ -639,6 +639,8 @@
   .d-luoi .btn, .d-gon { justify-self: start; }
   .d-luoi select { inline-size: 100%; }
   @media (min-width: 48rem) { .d-hang .notice-item, .d-hang > .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-lg); align-items: center; } .d-hang .notice-item > * { grid-column: 1; } .d-hang .notice-item > .notice-actions { grid-column: 2; grid-row: 1 / span 4; margin: 0; } }
+  .d-hang .notice-actions { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-md); align-items: center; }
+  .d-hang .notice-actions .link-btn { color: var(--text-2); }
   .reg-xep, .reg-xem { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-md); align-items: start; }
   .reg-xep > div, .reg-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); align-content: start; }
   .reg-review > .btn { justify-self: start; }

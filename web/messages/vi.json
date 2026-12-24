@@ -3208,7 +3208,9 @@
       "bi_chan": "Bạn đã chặn thông báo của ClubMatch. Muốn nhận, hãy cho phép lại trong cài đặt trình duyệt.",
       "chua_bat": "Nhận kết quả, lời mời và thông báo của câu lạc bộ trên máy này, kể cả khi không mở ClubMatch.",
       "da_bat": "Máy này đang nhận thông báo. Thông báo thường đến trong vòng một giờ."
-    }
+    },
+    "dangBat": "Đang bật",
+    "chuaBat": "Đang tắt"
   },
   "bs3": {
     "bienBan": {
