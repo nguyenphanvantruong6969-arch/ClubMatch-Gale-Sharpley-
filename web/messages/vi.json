@@ -696,7 +696,7 @@
       "thieuDieuKien": "Chưa chuyển sang {giaiDoan} được. Còn {n} việc cần làm:",
       "khongCoBuocTiep": "Học kỳ đã lưu trữ, đây là giai đoạn cuối.",
       "canhBao": "Lưu ý",
-      "hocSinhActive": "Trường có {n} học sinh đang học. Buổi nào cũng phải đủ chỗ cho tất cả.",
+      "hocSinhActive": "{n} học sinh đang học; mỗi buổi phải đủ chỗ cho tất cả.",
       "buoiTieuDe": "Các buổi",
       "buoiChuaCo": "Chưa có buổi nào.",
       "buoiTen": "Tên buổi",
@@ -822,13 +822,22 @@
       "xtDangTat": "Đang tắt.",
       "xtBat": "Bật xem trước",
       "xtTat": "Tắt xem trước",
-      "xtThieu": "Còn {n} câu lạc bộ chưa có giới thiệu.",
+      "xtThieu": "{n} câu lạc bộ chưa giới thiệu.",
       "xtDu": "Câu lạc bộ nào cũng đã có giới thiệu.",
       "daBaoNghi": "Đã báo nghỉ buổi và gửi tin cho {n} học sinh.",
       "daMoLaiBuoi": "Đã báo sinh hoạt lại cho {n} học sinh.",
       "daGoNghi": "Đã bỏ đánh dấu nghỉ. Buổi này điểm danh được.",
       "daDoiPhong": "Đã đổi phòng và gửi tin cho {n} học sinh.",
-      "buoiKhongDoi": "Không có gì đổi nên không gửi tin. Muốn nhắc lại học sinh thì dùng trang Thông báo."
+      "buoiKhongDoi": "Không có gì đổi nên không gửi tin. Muốn nhắc lại học sinh thì dùng trang Thông báo.",
+      "loTrinh": "Cả 10 giai đoạn",
+      "clbCanDuyet": "{n} câu lạc bộ chờ duyệt.",
+      "clbChuaGan": "{n} câu lạc bộ chưa gán giáo viên.",
+      "suaGv": "Đổi giáo viên",
+      "soCho": "{n} chỗ",
+      "buoiThem": "Thêm buổi",
+      "nhomTt": "{n} nhóm, {m} học sinh",
+      "xuatTt": "cho máy trường, chỉ phiếu đã nộp",
+      "nghienCuuTt": "đã khử định danh"
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1134,7 +1143,7 @@
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
       "moNut": "Xem tiến độ",
-      "moTa": "Mỗi lớp có bao nhiêu học sinh đã nộp, đang làm dở và chưa bắt đầu. Trang này không hiện nguyện vọng của ai.",
+      "moTa": "Trang này không hiện nguyện vọng của ai.",
       "chuaMo": "Cổng đăng ký chưa mở nên chưa có số liệu.",
       "tong": "Đã nộp: {nop}/{tong} học sinh",
       "lop": "Lớp",
@@ -1149,10 +1158,10 @@
     "phanBo": {
       "tieuDe": "Xếp câu lạc bộ",
       "moNut": "Mở trang xếp",
-      "moTa": "Xếp thử bao nhiêu lần cũng được, so sánh rồi chọn một lần để công bố. Cách xếp giống hệt nút «Chốt và xếp» của phần mềm trên máy trường (Gale–Shapley có ưu tiên).",
+      "moTa": "Xếp thử, so sánh rồi chọn một lần để công bố (Gale–Shapley có ưu tiên, như phần mềm máy trường).",
       "chuaDenLuc": "Chỉ xếp được sau khi đóng cổng đăng ký và trước khi công bố kết quả.",
       "daCongBo": "Kết quả đã công bố nên không đổi lần xếp được nữa.",
-      "hatGiong": "Hạt giống bốc thăm của học kỳ: {seed}. Máy chủ tạo một lần rồi khoá, nên cùng dữ liệu thì xếp lại luôn ra cùng kết quả.",
+      "hatGiong": "Hạt giống bốc thăm: {seed}, khoá một lần cho cả học kỳ nên cùng dữ liệu cho cùng kết quả.",
       "hatGiongChua": "Hạt giống bốc thăm đã được tạo và khoá lúc mở cổng, và sẽ hiện ở đây sau khi đóng cổng. Trước lúc đó không ai xem được, kể cả quản trị.",
       "xepNut": "Xếp thử",
       "xepGhiChu": "Mất từ vài giây đến một phút. Học sinh không thấy kết quả xếp thử.",
@@ -1179,7 +1188,12 @@
       "phanTram": "{n} ({pt} phần trăm)",
       "soDong": "{n} lượt xếp",
       "moDanhSach": "Danh sách CLB và lớp (in, PDF, Excel)",
-      "tuKiem": "Trang tự kiểm công khai (gửi được cho học sinh và phụ huynh)"
+      "tuKiem": "Trang tự kiểm công khai (gửi được cho học sinh và phụ huynh)",
+      "doiLan": "Đổi chỗ so với lần trước: {n}",
+      "sauCongBo": "Sau công bố",
+      "chuanBi": "Chuẩn bị công bố",
+      "taiLieu": "Tài liệu",
+      "theoClbTt": "{n} câu lạc bộ"
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
@@ -1214,7 +1228,8 @@
       "lienKetMoTa": "Học sinh báo sai điểm, huy chương hoặc phiếu trong 3 ngày đầu của giai đoạn Khiếu nại.",
       "moTrang": "Mở danh sách đơn",
       "traLoi": "Trả lời",
-      "daXuLy": "Đã xử lý"
+      "daXuLy": "Đã xử lý",
+      "tt": "3 ngày đầu giai đoạn Khiếu nại"
     },
     "cho": {
       "tieuDe": "Danh sách chờ",
@@ -1240,7 +1255,8 @@
     "diemDanh": {
       "tieuDe": "Điểm danh",
       "lienKetMoTa": "Giáo viên điểm danh từng buổi. Học sinh vắng không phép 2 trong 3 buổi gần nhất có thể mất chỗ cho người trong danh sách chờ.",
-      "moTrang": "Mở điểm danh"
+      "moTrang": "Mở điểm danh",
+      "tt": "vắng 2/3 buổi có thể mất chỗ"
     },
     "congBang": {
       "tieuDe": "Bảng công bằng",
@@ -1286,7 +1302,7 @@
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt câu lạc bộ",
-      "lede": "Đặt ngày bắt đầu, ngày kết thúc, và thứ, giờ của từng buổi. Sau khi công bố, học sinh và giáo viên tải được lịch về điện thoại.",
+      "lede": "Sau khi công bố, học sinh và giáo viên tải được lịch này về điện thoại.",
       "lienKetMoTa": "Đặt ngày, thứ và giờ để học sinh và giáo viên thêm lịch vào Google Calendar, Apple Calendar hoặc Outlook.",
       "moTrang": "Đặt lịch sinh hoạt",
       "veXep": "Về trang xếp câu lạc bộ",
@@ -1357,7 +1373,8 @@
       "dem": "{nv1} học sinh chọn đầu tiên, {chon} học sinh có chọn, đang có {cho} chỗ.",
       "chuaCoSo": "Đang có {cho} chỗ. Chưa lấy được số học sinh đã chọn.",
       "nhan": "Tăng lên",
-      "nut": "Lưu số chỗ"
+      "nut": "Lưu số chỗ",
+      "tang": "Tăng số chỗ"
     },
     "goiYChiTieu": {
       "tieuDe": "Gợi ý chỉ tiêu",
@@ -1465,7 +1482,12 @@
         "b": "Học sinh chưa đạt điểm của câu lạc bộ không được tính, vì thêm chỗ cũng không vào được.",
         "c": "Chỉ thêm chỗ ở nơi có học sinh muốn vào mà chưa được, chỉ bớt ở nơi ít người chọn hoặc còn trống.",
         "d": "Mỗi câu lạc bộ đổi tối đa một phần năm số chỗ, không dưới 8 chỗ. Tổng số chỗ mỗi buổi giữ nguyên."
-      }
+      },
+      "chiTietBuoc": "Vì sao và ai đổi",
+      "hinhXem": "Xem hình minh hoạ",
+      "thuMo": "Mở ô thử",
+      "thieuTt": "{n}/{m} câu lạc bộ có nhiều người chọn đầu tiên hơn số chỗ",
+      "bangTt": "Xem bảng {m} câu lạc bộ"
     },
     "tinhHinh": {
       "tieuDe": "Tình hình CLB",
@@ -1854,9 +1876,13 @@
         "cotNop": "Đã nộp",
         "cotPhanTram": "Tỉ lệ",
         "nopTren": "{nop} / {tong}",
-        "chuaXepLop": "Chưa xếp lớp"
+        "chuaXepLop": "Chưa xếp lớp",
+        "them": "Thêm {n} lớp"
       }
-    }
+    },
+    "xoaTt": "xoá hẳn sau 30 ngày",
+    "moKhoaTt": "{n} lần",
+    "moKhoaTen": "Mở khoá khẩn"
   },
   "congTab": {
     "label": "Các mục",

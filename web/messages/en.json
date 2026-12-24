@@ -696,7 +696,7 @@
       "thieuDieuKien": "Cannot move to {giaiDoan} yet. {n} things to do:",
       "khongCoBuocTiep": "The term is archived. This is the last phase.",
       "canhBao": "Note",
-      "hocSinhActive": "The school has {n} active students. Every session needs enough seats for all of them.",
+      "hocSinhActive": "{n} active students; every day needs a seat for all of them.",
       "buoiTieuDe": "Sessions",
       "buoiChuaCo": "No sessions yet.",
       "buoiTen": "Session name",
@@ -822,13 +822,22 @@
       "xtDangTat": "Off.",
       "xtBat": "Turn preview on",
       "xtTat": "Turn preview off",
-      "xtThieu": "Clubs still without an introduction: {n}.",
+      "xtThieu": "{n, plural, one {# club has} other {# clubs have}} no introduction.",
       "xtDu": "Every club has an introduction.",
       "daBaoNghi": "Session cancelled and {n} students told.",
       "daMoLaiBuoi": "Session is back on and {n} students told.",
       "daGoNghi": "Cancellation removed. You can take attendance.",
       "daDoiPhong": "Room changed and {n} students told.",
-      "buoiKhongDoi": "Nothing changed so no message was sent. Use the club messages page to remind students."
+      "buoiKhongDoi": "Nothing changed so no message was sent. Use the club messages page to remind students.",
+      "loTrinh": "All 10 stages",
+      "clbCanDuyet": "{n, plural, one {# club} other {# clubs}} waiting for approval.",
+      "clbChuaGan": "{n, plural, one {# club has} other {# clubs have}} no teacher.",
+      "suaGv": "Edit teachers",
+      "soCho": "{n} seats",
+      "buoiThem": "Add a day",
+      "nhomTt": "{n, plural, one {# group} other {# groups}}, {m, plural, one {# student} other {# students}}",
+      "xuatTt": "for the school PC, submitted forms only",
+      "nghienCuuTt": "de-identified"
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1134,7 +1143,7 @@
     "tienDo": {
       "tieuDe": "Registration progress",
       "moNut": "View progress",
-      "moTa": "How many students in each class have submitted, are still working, or have not started. Nobody's choices are shown.",
+      "moTa": "This page shows no one's choices.",
       "chuaMo": "Registration has not opened, so there is no data yet.",
       "tong": "{nop} of {tong} students submitted",
       "lop": "Class",
@@ -1149,10 +1158,10 @@
     "phanBo": {
       "tieuDe": "Club allocation",
       "moNut": "Open allocation",
-      "moTa": "Run as many trials as you like, compare them, then choose one to publish. It allocates exactly like \"Lock and allocate\" in the school computer software (Gale–Shapley with priorities).",
+      "moTa": "Try runs, compare them and choose one to publish (Gale–Shapley with priorities, same as the school PC software).",
       "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
       "daCongBo": "Results are published, so the chosen run can no longer change.",
-      "hatGiong": "Lottery seed for this term: {seed}. The server created it once and locked it, so the same data always gives the same result.",
+      "hatGiong": "Lottery seed: {seed}, locked once for the term, so the same data gives the same result.",
       "hatGiongChua": "The lottery seed was created and locked when registration opened, and will appear here once it closes. Until then nobody can see it, admins included.",
       "xepNut": "Run a trial allocation",
       "xepGhiChu": "Takes a few seconds to a minute. Students do not see trial runs.",
@@ -1179,7 +1188,12 @@
       "phanTram": "{n} ({pt} percent)",
       "soDong": "{n} placements",
       "moDanhSach": "Club and class lists (print, PDF, Excel)",
-      "tuKiem": "Public self-check page (share with students and parents)"
+      "tuKiem": "Public self-check page (share with students and parents)",
+      "doiLan": "Seats changed since last run: {n}",
+      "sauCongBo": "After publishing",
+      "chuanBi": "Before publishing",
+      "taiLieu": "Documents",
+      "theoClbTt": "{n, plural, one {# club} other {# clubs}}"
     },
     "khieuNai": {
       "tieuDe": "Data error reports",
@@ -1214,7 +1228,8 @@
       "lienKetMoTa": "Students report score, medal or choice errors in the first 3 days of the Appeals phase.",
       "moTrang": "Open the reports",
       "traLoi": "Reply",
-      "daXuLy": "Handled"
+      "daXuLy": "Handled",
+      "tt": "first 3 days of Appeals"
     },
     "cho": {
       "tieuDe": "Waiting lists",
@@ -1240,7 +1255,8 @@
     "diemDanh": {
       "tieuDe": "Attendance",
       "lienKetMoTa": "Teachers take attendance each session. A student absent without leave in 2 of the last 3 sessions can lose the seat to someone on the waiting list.",
-      "moTrang": "Open attendance"
+      "moTrang": "Open attendance",
+      "tt": "absent 2 of 3 can lose the seat"
     },
     "congBang": {
       "tieuDe": "Fairness report",
@@ -1286,7 +1302,7 @@
     },
     "lich": {
       "tieuDe": "Club calendar",
-      "lede": "Set the first and last dates, and the weekday and time of each session. After results are published, students and teachers can download the calendar.",
+      "lede": "After publishing, students and teachers can add this schedule to their phones.",
       "lienKetMoTa": "Set dates, weekdays and times so students and teachers can add them to Google Calendar, Apple Calendar or Outlook.",
       "moTrang": "Set the club calendar",
       "veXep": "Back to club allocation",
@@ -1357,7 +1373,8 @@
       "dem": "{nv1} students chose it first, {chon} chose it at all, {cho} seats now.",
       "chuaCoSo": "{cho} seats now. The number of students who chose it is not available.",
       "nhan": "Raise to",
-      "nut": "Save seats"
+      "nut": "Save seats",
+      "tang": "Add seats"
     },
     "goiYChiTieu": {
       "tieuDe": "Seat suggestions",
@@ -1465,7 +1482,12 @@
         "b": "Students below a club's minimum score are not counted, because more seats would not let them in.",
         "c": "Seats are only added where students missed out, and only removed where few choose the club or seats are empty.",
         "d": "Each club changes by at most one fifth and keeps at least 8 seats. Total seats per session stay the same."
-      }
+      },
+      "chiTietBuoc": "Why and who moves",
+      "hinhXem": "Show the charts",
+      "thuMo": "Open the try-out",
+      "thieuTt": "{n} of {m} clubs have more first choices than seats",
+      "bangTt": "Show the table of {m} clubs"
     },
     "tinhHinh": {
       "tieuDe": "Club status",
@@ -1854,9 +1876,13 @@
         "cotNop": "Submitted",
         "cotPhanTram": "Rate",
         "nopTren": "{nop} / {tong}",
-        "chuaXepLop": "No class yet"
+        "chuaXepLop": "No class yet",
+        "them": "{n, plural, one {# more class} other {# more classes}}"
       }
-    }
+    },
+    "xoaTt": "erased after 30 days",
+    "moKhoaTt": "{n, plural, one {# time} other {# times}}",
+    "moKhoaTen": "Emergency unlocks"
   },
   "congTab": {
     "label": "Sections",
