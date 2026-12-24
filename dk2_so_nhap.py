@@ -164,6 +164,28 @@ def _doc_hs(ds, clubs, buoi_cua, thu_tu_buoi, loi, bo):
     return students
 
 
+def _doc_giu_cho(du_lieu, buoi_cua, loi):
+    """DR1: khoá tuỳ chọn `giuCho` [{clb, hs}] -> [(mã CLB, mã HS)] cho sheet "Giữ chỗ". Mã lạ là lỗi, không bỏ im lặng."""
+    ds = du_lieu.get("giuCho")
+    if ds is None:
+        return []
+    if not isinstance(ds, list):
+        loi.append("Danh sách giữ chỗ không hợp lệ.")
+        return []
+    co_hs = {str(h.get("ma") or "").strip() for h in du_lieu.get("hocSinh") or [] if isinstance(h, dict)}
+    cap = []
+    for i, x in enumerate(ds, start=1):
+        x = x if isinstance(x, dict) else {}
+        clb, hs = str(x.get("clb") or "").strip(), str(x.get("hs") or "").strip()
+        if clb not in buoi_cua:
+            loi.append(f"Giữ chỗ dòng {i}: CLB {clb or '(trống)'} không có trong danh sách CLB.")
+        elif not hs or hs not in co_hs:
+            loi.append(f"Giữ chỗ dòng {i}: học sinh {hs or '(trống)'} không có trong danh sách học sinh.")
+        else:
+            cap.append((clb, hs))
+    return cap
+
+
 def tu_ban_mau(du_lieu, bo=None):
     """JSON của bản mẫu -> (clubs, students) đúng dạng `so_nhap.ghi_so_nhap`. Sai -> LoiBanMau.
 
@@ -178,6 +200,7 @@ def tu_ban_mau(du_lieu, bo=None):
     for b in [so_nhap.ma_buoi(x) for x in du_lieu.get("buoi") or []] + [c["buoi"] for c in clubs]:
         thu_tu_buoi.setdefault(b, len(thu_tu_buoi))
     students = _doc_hs(du_lieu.get("hocSinh") or [], clubs, buoi_cua, thu_tu_buoi, loi, [] if bo is None else bo)
+    _doc_giu_cho(du_lieu, buoi_cua, loi)
     if loi:
         raise LoiBanMau(loi)
     return clubs, students
@@ -188,7 +211,8 @@ def ghi_tu_ban_mau(du_lieu, duong_dan, trang_tri: bool = True) -> dict:
     `trang_tri=False` (P1): sổ chỉ để máy đọc lại, bỏ tô hàng trống (xem `so_nhap.ghi_so_nhap`)."""
     bo = []
     clubs, students = tu_ban_mau(du_lieu, bo)
-    so_nhap.ghi_so_nhap(duong_dan, clubs, students, co_nhom=False, co_lop=True,
+    giu_cho = _doc_giu_cho(du_lieu, {c["club_id"] for c in clubs}, [])     # đã soát trong tu_ban_mau
+    so_nhap.ghi_so_nhap(duong_dan, clubs, students, co_nhom=False, co_lop=True, giu_cho=giu_cho or None,
                         che_do_fa=True, luon_co_cot_w=True, trang_tri=trang_tri)
     return {"so_clb": len(clubs), "so_hs": len(students), "so_nv_bo": len(bo)}
 

@@ -39,6 +39,8 @@ export interface DauVaoXuat {
   days: string[];
   clubs: ClbXuat[];
   students: HocSinhXuat[];
+  /** DR1: chỗ giữ trước, theo mã Sổ nhập (CLB, học sinh). */
+  giuCho?: { clb: string; hs: string }[];
 }
 
 const TEN_LOAI: Record<LoaiClbWeb, string> = { FREE: "Tự do", LIMITED: "Giới hạn", SELECTIVE: "Tuyển chọn" };
@@ -83,5 +85,8 @@ export function dungBanMau(d: DauVaoXuat) {
           huyChuong: p.medal ? TEN_HUY_CHUONG[p.medal] : null,
         })),
     }));
-  return { dinhDang: 1 as const, buoi: [...d.days], clb, hocSinh };
+  // DR1: không có chỗ giữ thì KHÔNG có khoá `giuCho` (cùng từng byte, cùng băm đầu vào như trước).
+  const giuCho = [...new Map((d.giuCho ?? []).map((g) => [`${g.clb}\n${g.hs}`, g])).values()]
+    .sort((a, b) => so(a.clb, b.clb) || so(a.hs, b.hs));
+  return { dinhDang: 1 as const, buoi: [...d.days], clb, hocSinh, ...(giuCho.length ? { giuCho } : {}) };
 }
