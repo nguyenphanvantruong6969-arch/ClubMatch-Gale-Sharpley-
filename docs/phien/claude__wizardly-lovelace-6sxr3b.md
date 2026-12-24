@@ -15,7 +15,9 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 
 ## Current state (2026-12-24, about 07:45 UTC)
 - XT1 (PR 162), GV1 (PR 161) and TH1 (PR 163) are all merged into main.
-- BN1 (cancel a session / change room, `BN1_GIAO_THUC.md`): coder session started on `claude/bn1-bao-nghi-buoi`; no screens yet.
+- BN1 (cancel a session / change room, `BN1_GIAO_THUC.md`): PR 164 on `claude/bn1-bao-nghi-buoi`, coder session_01YVAyu1AGC8wkvxDkawq9PB. UI audit round 1 on 629a3c56: NOT passed.
+  BLOCK: (1) offers to cancel a date that is not a club day; (2) room form announces the room already planned; (3) two forms run together;
+  (4) doubled «Câu lạc bộ» and a title cut mid-word with long names. Render: `scripts/bn1/vitest.config.ts`, then `node scripts/gv1/chup.mjs scripts/bn1/out`.
 - Migrations not run on any Neon branch: `20261224140000_xt1_xem_truoc_clb.sql`, then `20261225120000_th1_buoi_toi.sql`.
 - Status lines in TIEN_DO and the registry are updated on this branch only; they reach main with the next item's PR.
 
@@ -34,7 +36,7 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. When the BN1 coder writes: render and audit its screens (protocol section 6).
+1. When the BN1 coder sends a new head: audit round 2 (the last fix round), reply PASS or findings.
 2. After BN1: school-wide days off set by the admin is the natural follow-up (left out of BN1).
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
@@ -58,3 +60,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | TH1 UI audit round 2: pass for 83005a04 | Waiting for CI and the merge |
 | 2026-12-24 | Opus | TH1 merged; status lines updated | Waiting for the next item |
 | 2026-12-24 | Opus | Planned BN1, coder session started | Truong: «Làm báo nghỉ buổi» |
+| 2026-12-24 | Opus | BN1 UI audit round 1: 4 blocks, 4 notes | Waiting for the new head |
