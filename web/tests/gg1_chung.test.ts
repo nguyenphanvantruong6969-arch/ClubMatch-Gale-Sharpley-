@@ -88,8 +88,7 @@ describe("GG3: câu đầy đủ, không cụt (Truong, 2026-12-24)", () => {
     for (const [k, v] of cau) expect(v, k).not.toMatch(/giai đoạn (Chuẩn bị|Kiểm tra|Nhận đăng ký|Xem nhu cầu|Khiếu nại|Theo dõi)/);
   });
   it("viết đủ «câu lạc bộ» thay cho CLB, trừ tiêu đề cột bảng; loại câu lạc bộ viết thường", () => {
-    // Lý do kết quả phải trùng từng chữ với phần mềm xếp.
-    for (const [k, v] of cau) if (k !== "danhSach.cot.clb" && !k.startsWith("ketQua.lyDo.")) {
+    for (const [k, v] of cau) if (k !== "danhSach.cot.clb") {
       expect(v, k).not.toMatch(/\bCLB\b(?!\.)/);
       expect(v, k).not.toMatch(/câu lạc bộ (Tự do|Tuyển chọn|Giới hạn)(?![\p{L}])/u);
     }

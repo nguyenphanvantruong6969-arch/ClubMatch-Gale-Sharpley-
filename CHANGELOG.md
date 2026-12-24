@@ -11,6 +11,7 @@
 
 - Truong: «cố gắng ít nút nhất có thể», «mấy cái nút đó nên nổi bật», «thêm tí viền», «màu trắng hiện tại hơi sterile, áp dụng cách google sử dụng màu trắng».
 - Mỗi màn hình một nút chính; nút chỉ mở trang khác thành hàng liên kết; quay lại, huỷ, lọc và việc trong hàng thành chữ bấm được. Không bỏ chức năng hay bước xác nhận nào.
+- Tiếng Anh, trang công khai, email nhắc nộp phiếu và trang mất mạng theo cùng cách viết. Câu khuyên xếp thứ tự đã được Truong duyệt.
 - Viết lại khoảng 700 câu tiếng Việt: câu đầy đủ, có lý do và việc cần làm, tên giai đoạn viết thường giữa câu, viết đủ «câu lạc bộ», bỏ phần trong ngoặc ở liên kết. Khung thông báo có tiêu đề đậm và không thụt lề.
 - Mọi liên kết và chữ bấm được có gạch chân («Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Trang học kỳ bỏ dòng «Trên trang này» vì lặp lại các mục bên dưới.
 - Nút chính cao 52 px, có viền và cạnh dưới dày hơn; nút phụ nền nhạt có viền. «Đăng nhập» ở đầu trang là nút phụ để không tranh với nút chính của trang.
