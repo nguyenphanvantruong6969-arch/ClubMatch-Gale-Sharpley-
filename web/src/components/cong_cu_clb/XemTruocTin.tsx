@@ -2,13 +2,15 @@
 import { useState } from "react";
 import { soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
 
-/** BN1: một ô nhập và tin sẽ gửi, đổi theo lúc gõ. Không có JavaScript thì tin hiện theo giá trị ban đầu. */
+/** BN1: một ô nhập và tin sẽ gửi, đổi theo lúc gõ. */
 export default function XemTruocTin({ mau, loai, clb, ngay, o, nhanXem }: {
   mau: MauTin; loai: LoaiTin; clb: string; ngay: string; nhanXem: string;
-  o?: { id: string; name: string; nhan: string; goiY?: string; toiDa: number; macDinh?: string; batBuoc?: boolean };
+  /** `dangGhi`: phòng đang ghi; chỉ hiện tin khi ô có một phòng khác. */
+  o?: { id: string; name: string; nhan: string; goiY?: string; toiDa: number; batBuoc?: boolean; dangGhi?: string };
 }) {
-  const [giaTri, dat] = useState(o?.macDinh ?? "");
-  const tin = soanTin(mau, loai, { clb, ngay, giaTri: giaTri || (loai === "phong" ? mau.phongTrong : "") });
+  const [giaTri, dat] = useState("");
+  const tin = soanTin(mau, loai, { clb, ngay, giaTri });
+  const hien = loai !== "phong" || (giaTri.trim() !== "" && giaTri.trim() !== o?.dangGhi);
   return (
     <>
       {o && (
@@ -19,11 +21,11 @@ export default function XemTruocTin({ mau, loai, clb, ngay, o, nhanXem }: {
           {o.goiY && <span id={`${o.id}-goi-y`} className="hint">{o.goiY}</span>}
         </div>
       )}
-      <div className="bn-tin">
+      {hien && <div className="bn-tin">
         <p className="muted">{nhanXem}</p>
         <p lang="vi"><strong>{tin.tieuDe}</strong></p>
         <p lang="vi" className="giu-dong">{tin.noiDung}</p>
-      </div>
+      </div>}
     </>
   );
 }

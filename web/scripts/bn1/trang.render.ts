@@ -41,7 +41,7 @@ const SAU = Array.from({ length: 14 }, (_, i) => congNgay(i + 1)).filter((x) => 
 const [S1, S2] = SAU;
 const CLB = "00000000-0000-4000-8000-000000000001";
 
-type Dd = { ten?: string; so?: number; nghi?: { ngay: string; ly_do: string }[]; diemDanhHomNay?: boolean };
+type Dd = { ten?: string; so?: number; nghi?: { ngay: string; ly_do: string }[]; diemDanhHomNay?: boolean; keHoach?: string };
 function restDd(k: Dd) {
   const hs = Array.from({ length: k.so ?? 4 }, (_, i) => ({ membership_id: `m${i}`, ten: ["Nguyễn An", "Trần Bình", "Lê Chi", "Phạm Dũng"][i % 4] + (i > 3 ? ` ${i}` : ""), ma: `HS${100 + i}`, lop: "10A1", vang_gan_day: i === 1 ? 2 : 0 }));
   const ok = (data: unknown) => Promise.resolve({ ok: true, data, errors: [] });
@@ -52,7 +52,7 @@ function restDd(k: Dd) {
       buoi_gan_day: [...(k.diemDanhHomNay ? [HOM_NAY] : []), congNgay(-6)].map((ngay) => ({ id: ngay, ngay, diem: Object.fromEntries(hs.map((h, i) => [h.membership_id, i === 1 ? "vang" : "co_mat"])) })),
     },
     nhat_ky_buoi: {
-      hom_nay: HOM_NAY, buoi: [{ ngay: S2, noi_dung: "Tập bài mới", dia_diem: "Phòng A204", so_phut: 90 }], nghi: k.nghi ?? [],
+      hom_nay: HOM_NAY, buoi: [...(k.keHoach ? [{ ngay: k.keHoach, noi_dung: "Buổi thêm", dia_diem: "Phòng nhạc", so_phut: 60 }] : []), { ngay: S2, noi_dung: "Tập bài mới", dia_diem: "Phòng A204", so_phut: 90 }], nghi: k.nghi ?? [],
       so_nhan: hs.length, lich: { ...LICH, thu: 5, ket_thuc: "17:00" },
     },
     ban_can_su: { ban: [], buoi_ho: [] },
@@ -78,7 +78,7 @@ function restGv(nghi: { ngay: string; ly_do: string }[]) {
 
 const NGHI = [{ ngay: S1, ly_do: "Nhà trường tổ chức thi giữa học kỳ" }];
 const DD: Record<string, [Dd, string]> = {
-  dd_hom_nay: [{}, HOM_NAY], dd_ngay_toi: [{}, S2], dd_da_nghi: [{ nghi: NGHI }, S1], dd_da_diem_danh: [{ diemDanhHomNay: true }, HOM_NAY],
+  dd_hom_nay: [{}, HOM_NAY], dd_sai_thu: [{}, congNgay(2 + (thuCua(congNgay(2)) === 5 ? 1 : 0))], dd_sai_thu_co_ke_hoach: [{ keHoach: congNgay(3) }, congNgay(3)], dd_ngay_toi: [{}, S2], dd_da_nghi: [{ nghi: NGHI }, S1], dd_da_diem_danh: [{ diemDanhHomNay: true }, HOM_NAY],
   dd_mot_em_ten_dai: [{ so: 1, ten: DAI }, S1], dd_30_em: [{ so: 30 }, S1],
 };
 const HS_P: Canh = { phase: "MONITORING", lich: LICH };
@@ -108,8 +108,12 @@ it("dựng các cảnh BN1", async () => {
   const ghi = (ten: string, lang: string, than: string) => {
     expect(than).toContain("Trường THPT Mẫu");
     writeFileSync(join(RA, `${ten}_${lang}.html`), html(lang, than));
-    // Bản mở sẵn các khối gấp để soi phần bên trong.
-    if (ten.startsWith("dd_") && than.includes('<details class="gy-mo"')) writeFileSync(join(RA, `${ten}_mo_${lang}.html`), html(lang, than.replace('<details class="gy-mo"', '<details open class="gy-mo"')));
+    // Bản mở sẵn từng khối gấp của BN1 để soi phần bên trong.
+    if (!ten.startsWith("dd_")) return;
+    for (const [duoi, ten2] of [["nghi", "Báo nghỉ buổi này"], ["phong", "Đổi phòng"]]) {
+      const mo = than.replace(`<details class="gy-mo"><summary>${ten2}</summary>`, `<details open class="gy-mo"><summary>${ten2}</summary>`);
+      if (mo !== than) writeFileSync(join(RA, `${ten}_mo_${duoi}_${lang}.html`), html(lang, mo));
+    }
   };
   for (const [ten, [k, ngay]] of Object.entries(DD)) {
     for (const lang of ten === "dd_ngay_toi" || ten === "dd_da_nghi" ? ["vi", "en"] : ["vi"]) {

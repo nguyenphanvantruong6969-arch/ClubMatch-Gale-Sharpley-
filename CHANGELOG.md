@@ -3,7 +3,7 @@
 ## 2026-12-24 — BN1 (web): báo nghỉ một buổi hoặc đổi phòng
 
 - Truong: «Làm báo nghỉ buổi». Trước đây giáo viên phải tự viết thông báo; trang học sinh, tệp lịch và trang điểm danh vẫn coi là có buổi.
-- Trang điểm danh của câu lạc bộ: khối gấp «Báo nghỉ hoặc đổi phòng» dưới ô ngày, cho thấy số học sinh nhận tin và đúng nội dung tin trước khi bấm; đường tắt tới buổi tới theo lịch.
+- Trang điểm danh của câu lạc bộ: hai mục gấp «Báo nghỉ buổi này» và «Đổi phòng» dưới ô ngày, cho thấy số học sinh nhận tin và đúng nội dung tin trước khi bấm; đường tắt tới buổi tới theo lịch. Ngày không có buổi thì không gửi được.
 - Buổi đã nghỉ: hiện lý do và nút «Sinh hoạt lại»; không điểm danh được (kể cả ban cán sự) nên không tính là vắng. Buổi đã qua mở lại được và không gửi tin.
 - Trang chủ học sinh bỏ qua buổi nghỉ và ghi «Nghỉ 25/12» kèm lý do; trang đầu của giáo viên ghi buổi nghỉ sắp tới; tệp .ics có EXDATE.
 - Thay đổi và thông báo là một giao dịch: tin bị từ chối (hạn mức 10 tin trong 24 giờ) thì không đổi gì; bấm hai lần chỉ gửi một lần.

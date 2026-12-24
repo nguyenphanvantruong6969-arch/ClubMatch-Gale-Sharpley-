@@ -114,6 +114,13 @@ export function soGio(phut: number, locale: string): string {
   return new Intl.NumberFormat(locale === "en" ? "en-GB" : "vi-VN", { maximumFractionDigits: 1 }).format(phut / 60);
 }
 
+/** BN1: «Thứ Sáu 25/12», cùng cách viết với tin gửi học sinh. */
+export function ngayThu(ngay: string, locale: string): string {
+  const d = new Date(`${ngay.slice(0, 10)}T00:00:00Z`);
+  const l = locale === "en" ? "en-GB" : "vi-VN";
+  return `${new Intl.DateTimeFormat(l, { weekday: "long", timeZone: "UTC" }).format(d)} ${new Intl.DateTimeFormat(l, { day: "numeric", month: "numeric", timeZone: "UTC" }).format(d)}`;
+}
+
 export function ngayHien(ngay: string, locale: string): string {
   return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${ngay.slice(0, 10)}T00:00:00Z`));
 }

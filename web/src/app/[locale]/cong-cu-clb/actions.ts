@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { layPhien } from "@/lib/auth/phien";
 import type { Rest } from "@/lib/db/rest";
-import { KHOA_TIN, LY_DO_MAX, soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
-import { BUOI_MAX, docBuoi, docSuKien, SU_KIEN_MAX, VAI_TRO_BAN } from "@/lib/phan_bo/cong_cu_clb";
+import { coBuoi, KHOA_TIN, LY_DO_MAX, soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
+import { BUOI_MAX, docBuoi, docNhatKy, docSuKien, SU_KIEN_MAX, VAI_TRO_BAN } from "@/lib/phan_bo/cong_cu_clb";
 import { docForm, NGAY_ISO } from "@/lib/phan_bo/diem_danh";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { chuanXuongDong } from "@/lib/thong_bao_clb/du_lieu";
@@ -96,6 +96,12 @@ async function buoiDoi(f: FormData, loai: LoaiTin) {
   const c = await p.rest.select<{ name: string }>("club", `id=eq.${club}&select=name`);
   const ten = c.ok ? c.data?.[0]?.name : undefined;
   if (!ten) redirect(loi(ve, "khong_du_quyen"));
+  if (loai !== "mo") {
+    // Một lần bấm nhắn cả câu lạc bộ, nên từ chối ngày không có buổi cả ở đây chứ không chỉ ẩn nút.
+    const nk = await docNhatKy(p.rest, club);
+    if (!nk.ok || !nk.data) redirect(loi(ve, nk.errors[0]?.code ?? "loi_chung"));
+    if (!coBuoi(nk.data, ngay)) redirect(loi(ve, "ngay_khong_co_buoi"));
+  }
   const t = await getTranslations({ locale: "vi", namespace: "buoiNghi" });
   const mau = Object.fromEntries(KHOA_TIN.map((k) => [k, t.raw(`tin.${k}`) as string])) as MauTin;
   const tin = soanTin(mau, loai, { clb: ten, ngay, giaTri });

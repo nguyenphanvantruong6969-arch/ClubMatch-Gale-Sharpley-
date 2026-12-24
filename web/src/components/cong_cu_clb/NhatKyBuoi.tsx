@@ -41,7 +41,7 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   return (
     <details className="gy-mo">
-      <summary>{t("cacBuoi", { n: ds.length })}</summary>
+      <summary>{t(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi", { n: ds.length })}</summary>
       <ul className="notice-list">
         {ds.map((ngay) => {
           const b = ngayGhi.get(ngay) ?? { ngay, noi_dung: "", dia_diem: "", so_phut: null };
