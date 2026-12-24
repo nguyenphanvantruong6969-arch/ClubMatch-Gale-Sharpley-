@@ -10,9 +10,12 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] TH1 student home after publication: protocol, coder session, UI audit round 1
 - [x] TH1: UI audit round 2 on head 83005a04 (passed)
 - [x] TH1 merged: PR 163 (c55b768a)
+- [x] BN1 protocol and coder session
+- [ ] BN1 UI audit and merge
 
 ## Current state (2026-12-24, about 07:45 UTC)
-- XT1 (PR 162), GV1 (PR 161) and TH1 (PR 163) are all merged into main. No item is in progress.
+- XT1 (PR 162), GV1 (PR 161) and TH1 (PR 163) are all merged into main.
+- BN1 (cancel a session / change room, `BN1_GIAO_THUC.md`): coder session started on `claude/bn1-bao-nghi-buoi`; no screens yet.
 - Migrations not run on any Neon branch: `20261224140000_xt1_xem_truoc_clb.sql`, then `20261225120000_th1_buoi_toi.sql`.
 - Status lines in TIEN_DO and the registry are updated on this branch only; they reach main with the next item's PR.
 
@@ -31,8 +34,8 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. Wait for Truong to choose the next item.
-2. Suggested: cancel a session / change room. TH1 computes the next session from the weekly calendar, so it cannot know holidays or cancelled days.
+1. When the BN1 coder writes: render and audit its screens (protocol section 6).
+2. After BN1: school-wide days off set by the admin is the natural follow-up (left out of BN1).
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
@@ -54,3 +57,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | TH1 UI audit round 1: 3 blocks, 4 notes | Waiting for the new head |
 | 2026-12-24 | Opus | TH1 UI audit round 2: pass for 83005a04 | Waiting for CI and the merge |
 | 2026-12-24 | Opus | TH1 merged; status lines updated | Waiting for the next item |
+| 2026-12-24 | Opus | Planned BN1, coder session started | Truong: «Làm báo nghỉ buổi» |
