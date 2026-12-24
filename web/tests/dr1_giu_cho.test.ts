@@ -1,13 +1,19 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { docNguonXuat, ghepDauVaoXuat, tinhTrangNhom, type HocKy, type NguonXuat } from "../src/lib/hoc_ky/du_lieu";
+import { docChiTiet, docNguonXuat, ghepDauVaoXuat, tinhTrangNhom, type HocKy, type NguonXuat } from "../src/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "../src/lib/hoc_ky/xuat_so_nhap";
 import { Rest } from "../src/lib/db/rest";
 import { bamDauVao } from "../src/lib/phan_bo/ket_qua";
 import { dungNguonVong2 } from "../src/lib/phan_bo/vong2_dau_vao";
 import { tenClbTrongLoi } from "../src/lib/phan_bo/chay";
+import { boKhoiNhom } from "../src/app/[locale]/a/[org]/hoc-ky/actions";
 
+const kich = vi.hoisted(() => ({ xoa: [] as string[][] }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/navigation", () => ({ redirect: (u: string) => { throw new Error(u); } }));
+vi.mock("../src/lib/auth/phien", () => ({ layPhien: async () => ({ uid: "u", token: "t", rest: {
+  delete: async (b: string, q: string) => { kich.xoa.push([b, q]); return { ok: true, data: [], errors: [] }; },
+} }) }));
 
 const DUONG = (t: string) => new URL(`./fixtures/${t}`, import.meta.url);
 const tho = JSON.parse(readFileSync(DUONG("dr1_giu_cho.nguon.json"), "utf-8"));
@@ -97,5 +103,40 @@ describe("DR1 màn quản trị: trạng thái của một nhóm", () => {
   });
   it("CLB đã đổi sang Tự do thì nhóm không giữ chỗ", () => {
     expect(tinhTrangNhom({ club_id: "f" }, 1, clb)).toEqual({ loai: "chua_gan" });
+  });
+});
+
+describe("DR1 bớt một thành viên khỏi nhóm", () => {
+  const NHOM = "11111111-1111-4111-8111-111111111111";
+  const MS = "22222222-2222-4222-8222-222222222222";
+  const TERM = "33333333-3333-4333-8333-333333333333";
+  const form = (o: Record<string, string>) => {
+    const f = new FormData();
+    for (const [k, v] of Object.entries({ locale: "vi", org: "thpt-mau", term: TERM, ...o })) f.set(k, v);
+    return f;
+  };
+  it("xoá đúng một dòng của đúng nhóm, đúng học kỳ", async () => {
+    kich.xoa = [];
+    await expect(boKhoiNhom(form({ nhom: NHOM, ms: MS }))).rejects.toThrow(/ok=ketQuaLuu/);
+    expect(kich.xoa).toEqual([["reserve_member", `group_id=eq.${NHOM}&membership_id=eq.${MS}&term_id=eq.${TERM}`]]);
+  });
+  it("mã sai thì không gửi lệnh xoá", async () => {
+    kich.xoa = [];
+    await expect(boKhoiNhom(form({ nhom: NHOM, ms: "x" }))).rejects.toThrow(/loi=khong_tim_thay/);
+    expect(kich.xoa).toEqual([]);
+  });
+  it("docChiTiet kèm mã học sinh của từng thành viên", async () => {
+    const rest = new Rest({ url: "https://x.test/neondb" }, "a.b.c", (async (u: unknown) => {
+      const url = String(u);
+      const body = url.includes("/reserve_group?") ? [{ id: "g1", term_id: "t", name: "N", club_id: null }]
+        : url.includes("/reserve_member?") ? [{ group_id: "g1", membership_id: "m2" }, { group_id: "g1", membership_id: "m1" }]
+          : url.includes("/membership?") && url.includes("role=eq.student") ? [{ id: "m1", student_code: "HS01", status: "active" }, { id: "m2", student_code: "HS02", status: "left" }]
+            : [];
+      return new Response(JSON.stringify(body));
+    }) as never);
+    const r = await docChiTiet(rest, { id: "t", org_id: "o" } as HocKy);
+    expect(r.data?.thanhVienNhom).toEqual({ g1: [{ id: "m1", ma: "HS01" }, { id: "m2", ma: "HS02" }] });
+    expect(r.data?.soThanhVienNhom).toEqual({ g1: 2 });
+    expect(r.data?.soHocSinhActive).toBe(1);
   });
 });

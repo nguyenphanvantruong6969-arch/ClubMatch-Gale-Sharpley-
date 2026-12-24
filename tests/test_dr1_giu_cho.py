@@ -6,6 +6,7 @@ xoá CLB chỉ gỡ liên kết. `app.dau_van_tay_xep` không đổi khi chưa c
 Dùng fixture W2/W3 (Postgres tạm); mọi lần ghi nằm trong BEGIN ... ROLLBACK. Dữ liệu MÔ PHỎNG.
 """
 import glob
+import json
 import os
 
 import pytest
@@ -128,3 +129,56 @@ def test_ham_moi_khong_cho_anon_goi(pg):  # noqa: F811
     assert rc != 0
     rc, _, _ = pg.as_actor("a1", _sub("select app.dau_van_tay_xep('%(TO)s');"))
     assert rc != 0
+
+
+# ------------------------------------------------------------------ chặn sang ALLOCATED khi giữ quá số chỗ
+# ALLOCATED khoá nhóm dự trữ và chỉ tiêu, không quay lại được: nếu vượt ở đó thì mọi lần xếp đều dừng.
+def _ms(u):
+    return "(select id from public.membership where user_id = '%s' and role = 'student')" % U[u]
+
+
+def _nen(cho=1, lien_ket=True, hs=("s1", "s2"), trang_thai="submitted"):
+    """Học kỳ TD (Xem nhu cầu): CLB LD `cho` chỗ, nhóm gắn LD gồm `hs`, mỗi em có phiếu chọn LD."""
+    g = "00000000-0000-0000-0000-0000000d0002"
+    sql = ["update public.club set capacity = %d where id = '%s';" % (cho, G["LD"]),
+           "insert into public.reserve_group (id, term_id, name, club_id) values ('%s', '%s', 'giu', %s);"
+           % (g, G["TD"], "'%s'" % G["LD"] if lien_ket else "null")]
+    for i, u in enumerate(hs):
+        r = "00000000-0000-0000-0000-0000000d01%02d" % i
+        sql += ["insert into public.reserve_member (group_id, term_id, membership_id) values ('%s', '%s', %s);" % (g, G["TD"], _ms(u)),
+                "insert into public.registration (id, term_id, membership_id, status) values ('%s', '%s', %s, '%s');"
+                % (r, G["TD"], _ms(u), trang_thai),
+                "insert into public.preference (registration_id, term_id, day_id, club_id, rank) values ('%s', '%s', '%s', '%s', 1);"
+                % (r, G["TD"], G["dD"], G["LD"])]
+    return " ".join(sql)
+
+
+def _thu_va_chuyen(pg, pre):  # noqa: F811
+    body = ("select 'thu=' || (public.kiem_tra_chuyen('%(t)s', 'ALLOCATED'))::text; "
+            "select 'chuyen=' || (public.chuyen_giai_doan('%(t)s', 'ALLOCATED'))::text;") % {"t": G["TD"]}
+    rc, out, err = _as(pg, "a1", pre, body)
+    assert rc == 0, err
+    return json.loads(_gia_tri(out, "thu")[0]), json.loads(_gia_tri(out, "chuyen")[0])
+
+
+def test_giu_qua_so_cho_thi_khong_sang_allocated(pg):  # noqa: F811
+    thu, chuyen = _thu_va_chuyen(pg, _nen(cho=1))
+    for kq in (thu, chuyen):
+        assert kq["ok"] is False
+        assert [(e["code"], e["params"]) for e in kq["errors"]] == [("giu_cho_vuot_cho", {"clb": "LD", "n": 2, "suc_chua": 1})]
+
+
+@pytest.mark.parametrize("pre", [
+    _nen(cho=2),                                   # vừa đủ
+    _nen(lien_ket=False),                          # nhóm chưa gắn CLB
+    _nen(trang_thai="draft"),                      # phiếu nháp không tính
+], ids=["vua_du", "chua_lien_ket", "phieu_nhap"])
+def test_khong_vuot_thi_van_chuyen_duoc(pg, pre):  # noqa: F811
+    thu, chuyen = _thu_va_chuyen(pg, pre)
+    assert thu["ok"] is True and chuyen["ok"] is True, (thu, chuyen)
+
+
+def test_hoc_sinh_khong_con_hoc_khong_tinh(pg):  # noqa: F811
+    nghi = " update public.membership set status = 'left' where id = %s;" % _ms("s2")
+    thu, chuyen = _thu_va_chuyen(pg, _nen(cho=1) + nghi)
+    assert thu["ok"] is True and chuyen["ok"] is True, (thu, chuyen)

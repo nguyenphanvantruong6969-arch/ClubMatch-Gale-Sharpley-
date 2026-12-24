@@ -81,3 +81,118 @@ as $$
   ), 'UTF8')), 'hex')
 $$;
 revoke all on function app.dau_van_tay_xep(uuid) from public;
+
+-- ------------------------------------------------------------------ kiem_tra_chuyen (than ham A5, them dieu kien DR1)
+-- chuyen_giai_doan goi ham nay nen khong phai dinh nghia lai.
+create or replace function public.kiem_tra_chuyen(p_term uuid, p_to text) returns jsonb
+language plpgsql stable security definer set search_path = ''
+as $$
+declare
+  t        public.term%rowtype;
+  v_status text;
+  errs     jsonb := '[]'::jsonb;
+  k        text;
+  n_hs     integer;
+  n_days   integer;
+  n_clubs  integer;
+  gio      integer;
+  r        record;
+  suc      numeric;
+  v_chua_ky boolean := false;
+begin
+  select * into t from public.term where id = p_term;
+  if not found or not (public.is_platform_admin() or public.has_role(t.org_id, array['school_admin'])) then
+    return jsonb_build_object('ok', false, 'data', null,
+      'errors', jsonb_build_array(jsonb_build_object('code', 'khong_du_quyen', 'params', '{}'::jsonb)));
+  end if;
+  select status into v_status from public.organization where id = t.org_id;
+  if v_status <> 'active' and not public.is_platform_admin() then
+    return jsonb_build_object('ok', false, 'data', null,
+      'errors', jsonb_build_array(jsonb_build_object('code', 'truong_chua_hoat_dong', 'params', '{}'::jsonb)));
+  end if;
+
+  if p_to is null or not exists (
+      select 1 from (values ('SETUP', 'PRECHECK'), ('PRECHECK', 'OPEN'), ('PRECHECK', 'SETUP'), ('OPEN', 'CLOSED'),
+                            ('CLOSED', 'DEMAND_REVIEW'), ('DEMAND_REVIEW', 'ALLOCATED'), ('ALLOCATED', 'PUBLISHED'),
+                            ('PUBLISHED', 'APPEAL'), ('APPEAL', 'MONITORING'), ('MONITORING', 'ARCHIVED')) v (a, b)
+      where v.a = t.phase and v.b = p_to) then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(
+      jsonb_build_object('code', 'chuyen_khong_hop_le', 'params', jsonb_build_object('tu', t.phase, 'den', coalesce(p_to, '')))));
+  end if;
+
+  k := t.phase || '>' || p_to;
+  gio := floor(extract(epoch from now() - t.phase_changed_at) / 3600)::integer;
+
+  if k = 'SETUP>PRECHECK' then
+    select count(*) into n_days from public.session_day where term_id = t.id;
+    select count(*) into n_clubs from public.club where term_id = t.id;
+    if n_days < 1 then errs := errs || jsonb_build_object('code', 'chua_co_ngay', 'params', '{}'::jsonb); end if;
+    if n_clubs < 1 then errs := errs || jsonb_build_object('code', 'chua_co_clb', 'params', '{}'::jsonb); end if;
+
+  elsif k = 'PRECHECK>OPEN' then
+    -- A5: truong phai ghi nhan da ky thoa thuan du lieu truoc khi mo cong cho hoc sinh (loi dat CUOI danh sach).
+    select o.data_consent_signed_at is null into v_chua_ky from public.organization o where o.id = t.org_id;
+    select count(*) into n_hs from public.membership m
+      where m.org_id = t.org_id and m.role = 'student' and m.status = 'active';
+    for r in select d.id, d.label from public.session_day d where d.term_id = t.id order by d.label loop
+      if not exists (select 1 from public.club c where c.day_id = r.id and c.type = 'FREE') then
+        errs := errs || jsonb_build_object('code', 'ngay_thieu_clb_tu_do', 'params', jsonb_build_object('ngay', r.label));
+      end if;
+      if exists (select 1 from public.club c where c.day_id = r.id and c.type = 'FREE' and c.max_groups is null) then
+        suc := null;                                         -- vo han
+      else
+        select coalesce(sum(case when c.type = 'FREE' then coalesce(c.room_capacity, 0) * c.max_groups
+                                 else c.capacity end), 0) into suc
+          from public.club c where c.day_id = r.id;
+      end if;
+      if suc is not null and suc < n_hs then
+        errs := errs || jsonb_build_object('code', 'ngay_thieu_suc_chua',
+          'params', jsonb_build_object('ngay', r.label, 'suc_chua', suc, 'can', n_hs));
+      end if;
+      for k in select case when not c.approved then 'tuyen_chon_chua_duyet'
+                           when not (coalesce(c.setup_answers ->> 'diem_san', '') ~ '^(10|[0-9])$'
+                                     and coalesce(c.setup_answers ->> 'loai_thu_thach', '') in ('TRAC_NGHIEM', 'VIDEO', 'ANH'))
+                                then 'tuyen_chon_thieu_thu_thach' end
+               from public.club c where c.day_id = r.id and c.type = 'SELECTIVE' loop
+        if k is not null then
+          errs := errs || jsonb_build_object('code', k, 'params', jsonb_build_object('ngay', r.label));
+        end if;
+      end loop;
+    end loop;
+
+  elsif k = 'OPEN>CLOSED' then
+    if gio < 120 then errs := errs || jsonb_build_object('code', 'cong_mo_chua_du_5_ngay', 'params', jsonb_build_object('gio', gio)); end if;
+  elsif k = 'DEMAND_REVIEW>ALLOCATED' then
+    if gio < 48 then errs := errs || jsonb_build_object('code', 'demand_review_chua_du_48_gio', 'params', jsonb_build_object('gio', gio)); end if;
+    -- DR1: ALLOCATED khoa nhom du tru va chi tieu, khong quay lai duoc. So em duoc giu cho VA da nop phieu chon CLB do
+    -- khong duoc vuot chi tieu, neu khong dong co dung o moi lan xep. CLB Tuyen chon dem ca em chua co diem.
+    for r in select c.name, c.capacity, count(distinct m.id) as n
+               from public.reserve_group g
+               join public.club c on c.id = g.club_id and c.type <> 'FREE'
+               join public.reserve_member rm on rm.group_id = g.id
+               join public.membership m on m.id = rm.membership_id and m.role = 'student' and m.status = 'active'
+              where g.term_id = t.id
+                and exists (select 1 from public.preference p
+                              join public.registration rg on rg.id = p.registration_id and rg.status = 'submitted'
+                             where p.club_id = c.id and rg.membership_id = m.id)
+              group by c.id, c.name, c.capacity
+             having count(distinct m.id) > c.capacity
+              order by c.name loop
+      errs := errs || jsonb_build_object('code', 'giu_cho_vuot_cho',
+        'params', jsonb_build_object('clb', r.name, 'n', r.n, 'suc_chua', r.capacity));
+    end loop;
+  elsif k = 'ALLOCATED>PUBLISHED' then
+    if t.allocation_done_at is null then errs := errs || jsonb_build_object('code', 'chua_co_lan_xep', 'params', '{}'::jsonb); end if;
+  elsif k = 'APPEAL>MONITORING' then
+    if gio < 72 then errs := errs || jsonb_build_object('code', 'khieu_nai_chua_du_3_ngay', 'params', jsonb_build_object('gio', gio)); end if;
+  end if;
+
+  if coalesce(v_chua_ky, false) then
+    errs := errs || jsonb_build_object('code', 'chua_ky_thoa_thuan_du_lieu', 'params', '{}'::jsonb);
+  end if;
+
+  if jsonb_array_length(errs) > 0 then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', errs);
+  end if;
+  return jsonb_build_object('ok', true, 'data', jsonb_build_object('phase', p_to, 'warnings', '[]'::jsonb), 'errors', '[]'::jsonb);
+end $$;

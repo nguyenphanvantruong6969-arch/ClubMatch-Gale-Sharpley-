@@ -11,7 +11,8 @@ but nothing reaches the engine, so no seat is held. DR1 links a group to one clu
   UPDATE is granted on `name` only, and there is a `reserve_group_immutable` trigger.
 - The web runs the engine with `fa_daa` + `wharton`. There `clubs.reserve_capacity` / `reserve_group` are IGNORED (`fa_daa.py`, D6).
   The input that works is the pair list `giu_cho` [(club, student)], read from the So nhap sheet "Giữ chỗ" (`so_nhap.ghi_so_nhap(giu_cho=)`).
-  Seats held = members who ranked that club, capped at capacity; unused seats go to everyone. Do NOT touch `fa_daa.py` or the core.
+  Seats held = members who ranked that club; unused seats go to everyone. More of them than the capacity is NOT capped: `kiem_truoc_fa`
+  blocks the run (`fa_giu_cho_vuot_suc_chua`), so DEMAND_REVIEW > ALLOCATED refuses that state (review of milestone 1). Do NOT touch `fa_daa.py` or the core.
 - Path: `docNguonXuat` -> `ghepDauVaoXuat` -> `dungBanMau` -> `web/api/phan_bo/chay.py` -> `dk2_so_nhap.py` -> import -> run.
 - `app.dau_van_tay_xep` (only in `20261213140000_c1_phan_bo.sql`) does not cover groups: a change after a trial run would go unnoticed.
 - `an_danh_dau_vao` rebuilds the input from a fixed key list: a new key is dropped and the public self-check would give another result.

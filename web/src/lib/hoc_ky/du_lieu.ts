@@ -49,6 +49,8 @@ export async function docHocKy(rest: Rest, termId: string): Promise<Kq<HocKy | n
 
 export interface ChiTiet {
   buoi: Buoi[]; clb: Clb[]; nhanSu: NhanSu[]; nhom: NhomDuTru[]; soThanhVienNhom: Record<string, number>;
+  /** DR1: thành viên từng nhóm (mã học sinh), để quản trị bớt được. */
+  thanhVienNhom: Record<string, { id: string; ma: string }[]>;
   giaoVien: ThanhVienGv[]; soHocSinhActive: number;
 }
 
@@ -59,8 +61,8 @@ export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> 
     rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday&order=label`),
     rest.select<Clb>("club", `${q}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`),
     rest.select<NhomDuTru>("reserve_group", `${q}&select=id,term_id,name,club_id&order=name`),
-    rest.select<{ group_id: string }>("reserve_member", `${q}&select=group_id`),
-    rest.select<{ id: string }>("membership", `org_id=eq.${term.org_id}&role=eq.student&status=eq.active&select=id`),
+    rest.select<{ group_id: string; membership_id: string }>("reserve_member", `${q}&select=group_id,membership_id`),
+    rest.select<{ id: string; student_code: string | null; status: string }>("membership", `org_id=eq.${term.org_id}&role=eq.student&select=id,student_code,status`),
     rest.select<{ user_id: string }>("membership", `org_id=eq.${term.org_id}&role=eq.club_staff&status=eq.active&select=user_id`),
   ]);
   for (const r of [buoi, clb, nhom, thanhVienNhom, hs, gv]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
@@ -72,11 +74,15 @@ export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> 
   const tenCua = new Map((ten.ok ? ten.data ?? [] : []).map((p) => [p.user_id, p.full_name]));
   const dem: Record<string, number> = {};
   for (const m of thanhVienNhom.data ?? []) dem[m.group_id] = (dem[m.group_id] ?? 0) + 1;
+  const maHs = new Map((hs.data ?? []).map((h) => [h.id, h.student_code ?? h.id.slice(0, 8)]));
+  const thanhVien: Record<string, { id: string; ma: string }[]> = {};
+  for (const m of thanhVienNhom.data ?? []) (thanhVien[m.group_id] ??= []).push({ id: m.membership_id, ma: maHs.get(m.membership_id) ?? m.membership_id.slice(0, 8) });
+  for (const ds of Object.values(thanhVien)) ds.sort((a, b) => a.ma.localeCompare(b.ma));
   return {
     ok: true, errors: [],
     data: {
-      buoi: buoi.data ?? [], clb: clb.data ?? [], nhanSu: staff.data ?? [], nhom: nhom.data ?? [], soThanhVienNhom: dem,
-      giaoVien: userIds.map((u) => ({ user_id: u, name: tenCua.get(u) || u.slice(0, 8) })), soHocSinhActive: (hs.data ?? []).length,
+      buoi: buoi.data ?? [], clb: clb.data ?? [], nhanSu: staff.data ?? [], nhom: nhom.data ?? [], soThanhVienNhom: dem, thanhVienNhom: thanhVien,
+      giaoVien: userIds.map((u) => ({ user_id: u, name: tenCua.get(u) || u.slice(0, 8) })), soHocSinhActive: (hs.data ?? []).filter((h) => h.status === "active").length,
     },
   };
 }
