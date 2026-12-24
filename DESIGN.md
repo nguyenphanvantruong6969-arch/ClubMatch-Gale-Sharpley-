@@ -564,10 +564,12 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 | L3 | A trial run can take about a minute with no sign of work. | Say it is running and show the time passed. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
-| L20 | Some confirmations are bare («Đã lưu.»), and one message still says «không hợp lệ». | Name what was saved; reword the message. |
 | Section 5 | The ranking list promises that a dragged row is lifted and scaled; today it only gets a shadow and a drop line. | Build it or change the text. |
 
 **Open:** new dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
+
+**Confirmations** travel as `?ok=<code>`: the code must be in `OK_HOP_LE` (`lib/portal/dieu_huong.ts`) and have its own sentence in both languages, or the page stays silent
+(`px31_cau_chu.test.ts` checks every action).
 
 **Submit buttons** use `components/ui/NutGui.tsx` in every form that calls the server: a spinner beside the label from 200 ms, the same label and size, no second send, and only the pressed
 button spins. The look lives in one place, `.nut-cho` in `ui.css`. Search and filter forms (GET) keep a plain button; `DangMo` marks it until the page changes. A button that is off uses one

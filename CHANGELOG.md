@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-25 — PX31 (web): lời báo gọi tên kết quả, lỗi chỉ cách đi tiếp
+
+- Phiếu đã nộp nói rõ giờ nộp và hạn sửa của chính phiếu đó, dùng dữ liệu đã có; không thu thập thêm gì.
+- Trang học kỳ: mười việc trước đây cùng báo «Đã lưu.» nay có câu riêng, có việc tiếp theo khi cần.
+- Sửa lỗi: bảy lời xác nhận không hiện ra vì trang không nhận mã của chúng (nhắc nộp phiếu, yêu cầu và huỷ xoá dữ liệu, mở và đóng khoá khẩn, phân công và chấm bài). Nay đều hiện.
+- Hơn mười lỗi thêm cách đi tiếp; không còn «không hợp lệ» hay câu trách người dùng. Năm trang trống nói bước đầu tiên hoặc nơi dữ liệu sẽ hiện.
+- Văn bản pháp lý, câu đồng ý có phiên bản và câu lý do kết quả không đổi.
+- `web/messages/{vi,en}.json`, `web/src/lib/portal/dieu_huong.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/src/components/dang_ky/DangKyForm.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px31_cau_chu.test.ts`.
+
 ## 2026-12-24 — PX30 (web): nút gửi báo đang xử lý, xong thì báo ngay chỗ vừa bấm
 
 - Hơn 110 nút gửi trong app dùng chung một nút: vòng quay hiện cạnh chữ sau 0,2 giây, chữ và cỡ nút giữ nguyên, bấm lần nữa không gửi thêm. Trong một biểu mẫu nhiều nút, chỉ nút vừa bấm quay.

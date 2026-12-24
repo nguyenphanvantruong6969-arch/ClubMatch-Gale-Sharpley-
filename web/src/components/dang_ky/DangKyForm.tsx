@@ -13,6 +13,7 @@ import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
+import { ngayGioVn } from "@/lib/dang_ky/chi_tiet";
 import { buoiCanDuPhong } from "@/lib/dang_ky/goi_y";
 import { khoangHoiTiep, phanLoaiTraLoi } from "@/lib/dang_ky/hoi_cho";
 
@@ -26,8 +27,8 @@ const DEBOUNCE_MS = 1500;
  * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 15 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
  * - Quyền ghi do RLS quyết (hàm SQL `luu_dang_ky` chạy bằng quyền của chính học sinh).
  */
-export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong }: {
-  termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null;
+export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, nopLuc = null }: {
+  termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null; nopLuc?: string | null;
 }) {
   const t = useTranslations("dangKy");
   const tl = useTranslations("hocKy");
@@ -41,6 +42,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const [nhac, setNhac] = useState("");
   const [dangNop, setDangNop] = useState(false);
   const [vuaNop, setVuaNop] = useState(false);
+  const [luc, setLuc] = useState(nopLuc);
   const [daSua, setDaSua] = useState(false);
 
   // MD4: phễu "vào bằng mã -> mở phiếu -> nộp phiếu" (không thuộc tính nào).
@@ -116,11 +118,13 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     setVuaNop(false);
     const kq = await luuDangKy(termId, thanhPayload(phieu, ngay), true);
     setDangNop(false);
-    if (kq.ok) { setTrangThai("submitted"); setVuaNop(true); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
+    if (kq.ok) { setTrangThai("submitted"); setVuaNop(true); setLuc(new Date().toISOString()); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
     else setLoiNop(kq.errors);
   };
 
   const han = conLai(hanDong, new Date());
+  // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
+  const daNop = luc && hanDong ? t("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t("daNopGon");
   const hanChu = han ? t("han", { ngay: han.ngay, gio: han.gio }) : null;
   const thuTuBuoc: Buoc[] = [...ngay.flatMap((_, i) => [{ kieu: "chon", ngay: i } as Buoc, { kieu: "xep", ngay: i } as Buoc]), { kieu: "xem" }];
   const viTriBuoc = thuTuBuoc.findIndex((b) => JSON.stringify(b) === JSON.stringify(buoc));
@@ -130,7 +134,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   return (
     <div className="reg">
       <div className="reg-top">
-        {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {t("daNop")}</p>}
+        {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
         {hanChu && <p className="muted">{hanChu}{trangThai !== "submitted" && ` ${t("chuaNop")}`}</p>}
         <p className="muted" role="status" aria-live="polite">
           {luu.s === "dang" ? t("dangLuu") : luu.s === "xong" ? t("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
@@ -227,7 +231,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       <div className="action-bar">
         {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
         <div className="bar-bao">
-          <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {t("daNop")}</p>}</div>
+          <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {daNop}</p>}</div>
           <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
         </div>
         <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>

@@ -95,7 +95,7 @@ describe("PX30: phiếu đăng ký báo ngay trên nút", () => {
   it("lời báo đã nộp và lỗi nằm trong thanh nút", () => {
     const f = doc("src/components/dang_ky/DangKyForm.tsx");
     const thanh = f.slice(f.indexOf('<div className="action-bar">'));
-    expect(thanh).toMatch(/role="status">\{vuaNop[^}]*t\("daNop"\)/);
+    expect(thanh).toMatch(/role="status">\{vuaNop[^}]*\{daNop\}/);
     expect(thanh).toMatch(/role="alert">\{buoc\.kieu === "xem" && loiNop\.map/);
   });
 });

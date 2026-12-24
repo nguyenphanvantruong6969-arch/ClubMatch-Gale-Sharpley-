@@ -91,7 +91,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <h1>{td("title")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
-        {d.trangThai === "submitted" && <p className="muted">{td("daNop")}</p>}
+        {d.trangThai === "submitted" && <p className="muted">{td("daNopGon")}</p>}
         {xemSom}
         <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
       </div>
@@ -120,7 +120,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx("xem")}</LienKet></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
-      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
+      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} nopLuc={d.nopLuc} />
       </TinNhanKhach>
       </div>
       <p className="muted">{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></p>

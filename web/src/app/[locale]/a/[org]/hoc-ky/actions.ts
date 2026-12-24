@@ -59,14 +59,14 @@ export async function themBuoi(f: F) {
     const thu = Number(chuoi(f, "thu"));
     if (!tenHopLe(ten, 64)) return e("ten_buoi_sai");
     return p.rest.insert("session_day", { term_id: term, label: ten, ...(Number.isInteger(thu) && thu >= 1 && thu <= 7 ? { weekday: thu } : {}) });
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daThemBuoiHk", params: { ten: chuoi(f, "ten") } }));
 }
 
 export async function xoaBuoi(f: F) {
   await chay(f, true, async (p, term) => {
     const id = chuoi(f, "id");
     return UUID.test(id) ? p.rest.delete("session_day", `id=eq.${id}&term_id=eq.${term}`) : e("khong_tim_thay");
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daXoaBuoiHk" }));
 }
 
 export async function themClb(f: F) {
@@ -79,7 +79,7 @@ export async function themClb(f: F) {
     if (!UUID.test(buoi) || !["FREE", "LIMITED", "SELECTIVE"].includes(loai)) return e("du_lieu_sai");
     if (loai !== "FREE" && !(Number.isInteger(cho) && cho > 0)) return e("thieu_so_cho");
     return p.rest.insert("club", { term_id: term, day_id: buoi, name: ten, type: loai, capacity: loai === "FREE" ? null : cho, created_by: p.uid });
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daThemClb", params: { clb: chuoi(f, "ten") } }));
 }
 
 /** Duyệt CLB Tuyển chọn: chỉ admin (trigger SQL kiểm lại) và chỉ trước khi mở đăng ký. */
@@ -87,7 +87,7 @@ export async function duyetClb(f: F) {
   await chay(f, true, async (p, term) => {
     const id = chuoi(f, "id");
     return UUID.test(id) ? p.rest.patch("club", `id=eq.${id}&term_id=eq.${term}`, { approved: true }) : e("khong_tim_thay");
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daDuyetClb" }));
 }
 
 export async function ganGiaoVien(f: F) {
@@ -95,7 +95,7 @@ export async function ganGiaoVien(f: F) {
     const clb = chuoi(f, "clb");
     const gv = chuoi(f, "gv");
     return UUID.test(clb) && UUID.test(gv) ? p.rest.insert("club_staff", { club_id: clb, user_id: gv }) : e("khong_tim_thay");
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daGanGv" }));
 }
 
 export async function goGiaoVien(f: F) {
@@ -103,7 +103,7 @@ export async function goGiaoVien(f: F) {
     const clb = chuoi(f, "clb");
     const gv = chuoi(f, "gv");
     return UUID.test(clb) && UUID.test(gv) ? p.rest.delete("club_staff", `club_id=eq.${clb}&user_id=eq.${gv}`) : e("khong_tim_thay");
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daGoGv" }));
 }
 
 export async function taoNhomDuTru(f: F) {
@@ -113,7 +113,7 @@ export async function taoNhomDuTru(f: F) {
     if (!tenHopLe(ten, 200)) return e("ten_nhom_sai");
     if (clb && !UUID.test(clb)) return e("khong_tim_thay");
     return p.rest.insert("reserve_group", { term_id: term, name: ten, ...(clb ? { club_id: clb } : {}) });
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daTaoNhom", params: { ten: chuoi(f, "ten") } }));
 }
 
 /** DR1: chọn hoặc đổi CLB giữ chỗ của một nhóm ("" = bỏ gắn). RLS kiểm quyền và giai đoạn; trigger SQL chỉ nhận CLB cùng kỳ, không Tự do. */
@@ -123,7 +123,7 @@ export async function datClbNhom(f: F) {
     const clb = chuoi(f, "clb");
     if (!UUID.test(nhom) || (clb && !UUID.test(clb))) return e("khong_tim_thay");
     return p.rest.patch("reserve_group", `id=eq.${nhom}&term_id=eq.${term}`, { club_id: clb || null });
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daDatClbNhom" }));
 }
 
 /** Dán mã học sinh vào một nhóm dự trữ: mọi mã phải là học sinh đang học của trường, nếu không thì KHÔNG thêm mã nào. */
@@ -143,7 +143,7 @@ export async function themVaoNhom(f: F) {
     const gr = await docHocKy(p.rest, term);
     if (!gr.ok || !gr.data) return e("khong_tim_thay");
     return p.rest.insert("reserve_member", (hs.data ?? []).map((h) => ({ group_id: nhom, term_id: term, membership_id: h.id })));
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daThemVaoNhom", params: { n: tachMaHocSinh(chuoi(f, "ma")).ma.length } }));
 }
 
 /** DR1: bớt một thành viên khỏi nhóm. RLS kiểm quyền quản trị và giai đoạn như khi thêm. */
@@ -153,7 +153,7 @@ export async function boKhoiNhom(f: F) {
     const ms = chuoi(f, "ms");
     if (!UUID.test(nhom) || !UUID.test(ms)) return e("khong_tim_thay");
     return p.rest.delete("reserve_member", `group_id=eq.${nhom}&membership_id=eq.${ms}&term_id=eq.${term}`);
-  }, () => ({ ok: "ketQuaLuu" }));
+  }, () => ({ ok: "daBotKhoiNhom" }));
 }
 
 /** Nhắc các em chưa nộp (thông báo trong ứng dụng; hàm SQL kiểm quyền admin, giai đoạn OPEN và giới hạn 1 lần / 24 giờ / em). */
