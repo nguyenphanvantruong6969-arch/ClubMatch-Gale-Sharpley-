@@ -595,6 +595,9 @@
   .xt-viec .tile-more { min-block-size: var(--tap); }
   .xt-nut { inline-size: 11rem; }
   .xt-mo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  /* GG1 (D): mô tả tối đa 2 dòng ở mọi khổ (đủ chữ trong «Chi tiết»); màn rộng 2 cột. */
+  .xt-ds .xt-mo { display: -webkit-box; -webkit-line-clamp: 2; }
+  @media (min-width: 64rem) { .xt-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-xl); border-block-end: 0; } .xt-ds .xt-row { grid-template-columns: minmax(0, 1fr); align-content: space-between; } }
   .xt-loc { align-items: center; min-block-size: var(--tap); }
   .xt-loc input { margin-block-start: 0; }
   @media (min-width: 40rem) { .xt-row { grid-template-columns: minmax(0, 1fr) auto; } .xt-mo { display: block; } }
