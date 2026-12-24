@@ -81,7 +81,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc(k as never), coClbDangChay(xep))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("giaoVien.title")}</h1>
         {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t("giaoVien.lede")}</p>}
       </div>

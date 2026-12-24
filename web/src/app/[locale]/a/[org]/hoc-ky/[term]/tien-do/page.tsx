@@ -42,8 +42,8 @@ export default async function Page({ params, searchParams }: {
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
       <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc(k as never))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("tienDo.tieuDe")}</h1>
+        <p className="muted">{h.data.name}</p>
         <p className="lede">{t("tienDo.moTa")}</p>
       </div>
       {dangMo && <TienDoLive termId={term} />}

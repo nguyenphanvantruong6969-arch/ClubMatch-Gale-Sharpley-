@@ -41,6 +41,7 @@ export default async function Page({ params, searchParams }: {
   const r = await docCon(p.rest);
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   const con = r.data;
+  const nhieuTruong = new Set((con ?? []).map((c) => c.org.slug)).size > 1;
   // LT2: con đã liên kết (đã xác minh) mà phụ huynh có thể yêu cầu xoá dữ liệu.
   const cx = await conCoTheXoa(p.rest);
   const conXoa = cx.ok ? cx.data ?? [] : [];
@@ -55,8 +56,8 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
       {con.map((c) => (
         <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
-          <p className="eyebrow">{c.org.name}{c.lop ? ` · ${t("lop", { lop: c.lop })}` : ""}</p>
           <h2 id={`con-${c.student_user_id}`}>{c.ten || t("conKhongTen")}</h2>
+          {(c.lop || nhieuTruong) && <p className="muted">{[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}</p>}
           {!c.hoc_ky ? (
             <p className="muted">{t("chuaCongBo")}</p>
           ) : (

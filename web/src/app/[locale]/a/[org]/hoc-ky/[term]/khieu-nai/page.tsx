@@ -85,9 +85,8 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("khieuNai.veTrang")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {hk.name}</p>
         <h1>{t("khieuNai.tieuDe")}</h1>
       </div>
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />

@@ -10,8 +10,8 @@ import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { NOI_DUNG_MAX, TIEU_DE_MAX, TOI_DA_24_GIO, type QuanLyClb } from "@/lib/thong_bao_clb/du_lieu";
 
 /** NF2: gửi thông báo, xem "x/y đã xem", xoá; dùng chung cho cổng giáo viên và trang học kỳ của admin (`term` có thì là admin). */
-export default async function QuanLyThongBaoClb({ locale, org, tenTruong, d, flash, ve, term, nhap = [] }: {
-  locale: string; org: string; tenTruong: string; d: QuanLyClb; flash: Flash; ve: { href: string; nhan: string }; term?: string;
+export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, term, nhap = [] }: {
+  locale: string; org: string; d: QuanLyClb; flash: Flash; ve: { href: string; nhan: string }; term?: string;
   /** QL4: nháp của ban cán sự đang chờ duyệt. */
   nhap?: NhapThongBao[];
 }) {
@@ -45,9 +45,8 @@ export default async function QuanLyThongBaoClb({ locale, org, tenTruong, d, fla
 
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={ve.href}>← {ve.nhan}</a>
+      <a className="crumb" href={ve.href}>← {ve.nhan}{term ? `, ${d.term.name}` : ""}</a>
       <div className="page-head">
-        <p className="eyebrow">{tenTruong}, {d.term.name}</p>
         <h1>{d.clb.name}</h1>
         <p className="lede">{t("ledeClb", { n: d.clb.so_em })}</p>
       </div>

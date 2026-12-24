@@ -88,7 +88,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>← {t("cham.veKetQua")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("cham.title", { clb: clb.name })}</h1>
         <p className="lede">{t("cham.lede")}</p>
       </div>

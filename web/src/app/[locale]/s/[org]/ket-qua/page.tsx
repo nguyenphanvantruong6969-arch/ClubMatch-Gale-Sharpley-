@@ -67,7 +67,6 @@ export default async function Page({ params, searchParams }: {
       <div className="wrap page portal">
         {ve}
         <div className="page-head">
-          <p className="eyebrow">{o.data.name}</p>
           <h1>{t("tieuDe")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={t("chuaCo")} />
@@ -109,7 +108,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       {ve}
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
         <h1>{t("tieuDe")}</h1>
       </div>
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />

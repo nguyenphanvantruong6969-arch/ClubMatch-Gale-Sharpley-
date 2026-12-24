@@ -75,7 +75,6 @@ export default async function Page({ params, searchParams }: {
       <div className="wrap page portal">
         <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
         <div className="page-head">
-          <p className="eyebrow">{o.data.name}</p>
           <h1>{b("admin.doiClb.tieuDe")}</h1>
         </div>
         {chonPhamVi}
@@ -90,7 +89,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{b("admin.tieuDe")}</h1>
         <p className="lede">{b("admin.moTa")}</p>
       </div>

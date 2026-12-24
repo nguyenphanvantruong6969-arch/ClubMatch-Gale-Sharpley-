@@ -119,7 +119,7 @@ describe("GG1 C: trang in", () => {
     const css = doc("src/app/globals.css");
     expect(css).toMatch(/@media screen and \(min-width: 48rem\) \{\s*\.luoi-the \{ display: grid/);
     expect(css).toContain("@media print { .chi-in { display: block; } }");
-    expect(dem(trang("c_phieu"), "chi-in")).toBe(30);
+    expect(dem(trang("c_phieu"), 'class="muted chi-in"')).toBe(30);
     expect(dem(trang("c_phieu"), "break-before:page")).toBe(29);
   });
 });

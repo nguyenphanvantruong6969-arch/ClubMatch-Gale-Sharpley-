@@ -29,10 +29,10 @@ export default async function Page({ params, searchParams }: {
   if (r.data.clb.term_id !== term) return khong;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>← {t("hoSo.veTinhHinh")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>← {[t("hoSo.veTinhHinh"), r.data.ky.find((k) => k.term_id === term)?.term_name].filter(Boolean).join(", ")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {t("hoSo.tieuDe")}</p>
         <h1>{r.data.clb.name}</h1>
+        <p className="muted">{t("hoSo.tieuDe")}</p>
         <p><a className="cham" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh/${club}`)}>{t("hoSo.xemDiemDanh")}</a></p>
       </div>
       <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />

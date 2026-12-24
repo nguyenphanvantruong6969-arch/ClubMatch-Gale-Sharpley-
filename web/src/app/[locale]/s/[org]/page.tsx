@@ -63,7 +63,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <p className="eyebrow">{o.data.name}</p>
           <h1>{td("title")}</h1>
         </div>
         {xemSom}
@@ -77,7 +76,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <p className="eyebrow">{o.data.name}, {d.hocKy.name}</p>
           <h1>{tt("clbCuaBan.tieuDe")}</h1>
         </div>
         <ClbCuaBan locale={locale} org={org} orgId={o.data.id} rest={p.rest} termId={d.hocKy.id} phase={d.hocKy.phase} khaoSat={ks?.ok ? ks.data : null} />
@@ -89,7 +87,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
           <h1>{td("title")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
@@ -107,7 +104,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       {tabs}
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {d.hocKy.name}</p>
         <h1>{td("title")}</h1>
         <p className="lede">{td("lede")}</p>
       </div>

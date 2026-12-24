@@ -32,8 +32,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <div className="wrap page">
       <div className="page-head">
-        <p className="eyebrow">{d.truong ? `${d.truong} · ${d.hoc_ky}` : d.hoc_ky}</p>
         <h1>{t("tieuDe")}</h1>
+        <p className="muted">{d.truong ? `${d.truong} · ${d.hoc_ky}` : d.hoc_ky}</p>
         <p className="lede">{t("lede")}</p>
         <p className="muted">{t("giaiDoanNay", { gd: giaiDoan })}</p>
       </div>

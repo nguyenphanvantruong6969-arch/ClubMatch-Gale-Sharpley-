@@ -59,7 +59,6 @@ export default async function Page({ params, searchParams }: {
     <>
       <a className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach`)}>← {t("soan.veDanhSach")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {hocKy.name}</p>
         <h1>{t("soan.title", { clb: clb.name })}</h1>
       </div>
     </>

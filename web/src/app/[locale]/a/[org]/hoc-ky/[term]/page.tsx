@@ -109,7 +109,6 @@ export default async function Page({ params, searchParams }: {
       <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
       <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc(k as never))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{hocKy.name}</h1>
       </div>
       {/* Chỉ cần khi một cột: màn rộng thấy các phần cạnh nhau. */}

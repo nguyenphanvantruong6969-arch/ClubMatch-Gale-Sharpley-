@@ -52,7 +52,6 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>

@@ -31,9 +31,9 @@ export default async function Page({ params, searchParams }: {
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("veXep")}</a>
+      <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {hk.data.name}</p>
+        <p className="chi-in">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
       </div>
       <BienBanView locale={locale} d={r.data} />

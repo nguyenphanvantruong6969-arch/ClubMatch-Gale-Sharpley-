@@ -37,7 +37,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
-  let tenTruong: string | null = null;
   let dsHocKy: { id: string; name: string; phase: GiaiDoan }[] | null = null;
   let viec: Viec[] = [];
   let tienDo: TongTienDo | null = null;
@@ -49,7 +48,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!("loi" in p)) {
     const o = await docOrg(p.rest, org);
     if (o.ok && o.data) {
-      tenTruong = o.data.name;
       const id = o.data.id;
       // Ba lần đọc song song; hai lần sau chỉ hỏi "có ít nhất một dòng không" (limit=1).
       const [ds, ros, moi, mk] = await Promise.all([
@@ -137,7 +135,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <div className="wrap page portal">
       <div className="page-head">
-        <p className="eyebrow">{tenTruong ?? org}</p>
         <h1>{t("admin.title")}</h1>
       </div>
       <div className="hai-cot">

@@ -45,7 +45,6 @@ export default async function Page({ params, searchParams }: {
   if (!hk.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={loiChu(hk.errors[0])} />;
   const dau = (
     <div className="page-head">
-      <p className="eyebrow">{o.data.name}{hk.data ? ` · ${hk.data.name}` : ""}</p>
       <h1>{t("tieuDe")}</h1>
     </div>
   );

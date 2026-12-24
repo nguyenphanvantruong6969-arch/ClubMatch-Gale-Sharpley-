@@ -44,7 +44,7 @@ export default async function Page({ params, searchParams }: {
   const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {b("veKetQua")}</a>;
   const khong = (
     <div className="wrap page portal">
-      <div className="page-head"><p className="eyebrow">{o.data.name}</p><h1>{b("tieuDe")}</h1></div>
+      <div className="page-head"><h1>{b("tieuDe")}</h1></div>
       <ThongBao loai="info" tieuDe={b("khongCo")} />
       {ve}
     </div>
@@ -67,7 +67,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       {ve}
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {kq.data.hocKy.name}</p>
         <h1>{d ? b("tieuDe") : b("doiClb.tieuDe")}</h1>
         <p className="lede">{d ? b("lede") : b("doiClb.lede")}</p>
       </div>

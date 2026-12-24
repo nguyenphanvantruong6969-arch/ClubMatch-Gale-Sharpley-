@@ -29,9 +29,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}`);
   const dau = (
     <>
-      <a className="crumb" href={`${goc}/phan-bo`}>← {t("tinhHinh.veXep")}</a>
+      <a className="crumb" href={`${goc}/phan-bo`}>← {h.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("tinhHinh.tieuDe")}</h1>
       </div>
     </>

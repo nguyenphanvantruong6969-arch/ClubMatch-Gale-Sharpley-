@@ -35,7 +35,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
       </div>
       {!hk || !r ? <ThongBao loai="info" tieuDe={t("chuaMo")} />

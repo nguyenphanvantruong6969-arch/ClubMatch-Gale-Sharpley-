@@ -72,9 +72,8 @@ export default async function Page({ params, searchParams }: {
     const loi = kq.errors[0];
     return (
       <div className="wrap page portal">
-        <a className="crumb" href={veXep}>← {t("congBang.veXep")}</a>
+        <a className="crumb" href={veXep}>← {h.data.name}</a>
         <div className="page-head">
-          <p className="eyebrow">{o.data.name}, {h.data.name}</p>
           <h1>{t("congBang.tieuDe")}</h1>
         </div>
         <ThongBao loai="info" tieuDe={loi?.code === "chua_chon_lan_xep" ? t("congBang.chuaChon") : moTaLoi(tt, loi, coMa)} />
@@ -109,9 +108,8 @@ export default async function Page({ params, searchParams }: {
   );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={veXep}>← {t("congBang.veXep")}</a>
+      <a className="crumb" href={veXep}>← {h.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("congBang.tieuDe")}</h1>
       </div>
       {d.run.chosen

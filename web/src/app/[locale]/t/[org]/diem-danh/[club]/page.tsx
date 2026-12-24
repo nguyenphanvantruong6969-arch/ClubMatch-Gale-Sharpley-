@@ -43,8 +43,8 @@ export default async function Page({ params, searchParams }: {
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
       <a className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDs")}</a>
       <div className="page-head dau-gon">
-        <p className="eyebrow">{r.data.term.name}{r.data.clb.buoi ? `, ${r.data.clb.buoi}` : ""}</p>
         <h1>{r.data.clb.name}</h1>
+        {r.data.clb.buoi && <p className="muted">{r.data.clb.buoi}</p>}
       </div>
       <FlashView flash={flash} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
       <DiemDanhClbView locale={locale} org={org} ve="t" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null}>

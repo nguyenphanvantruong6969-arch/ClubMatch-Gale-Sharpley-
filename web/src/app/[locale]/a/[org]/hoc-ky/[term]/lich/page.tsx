@@ -34,9 +34,8 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("lich.veXep")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("lich.tieuDe")}</h1>
         <p className="lede">{t("lich.lede")}</p>
       </div>

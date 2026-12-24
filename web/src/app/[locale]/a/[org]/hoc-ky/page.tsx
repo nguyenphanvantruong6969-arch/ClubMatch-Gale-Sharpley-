@@ -28,7 +28,6 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("admin.title")}</h1>
       </div>
       <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />

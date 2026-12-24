@@ -24,8 +24,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   return (
     <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
       </div>
       {r.data.clb.length === 0 ? <p>{t("khongCoClb")}</p> : (
@@ -38,7 +38,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           ))}
         </ul>
       )}
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{h("cho.veXep")}</a></p>
     </div>
   );
 }

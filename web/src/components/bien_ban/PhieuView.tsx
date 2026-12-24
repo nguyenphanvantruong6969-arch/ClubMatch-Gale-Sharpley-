@@ -18,7 +18,7 @@ export default async function PhieuView({ locale, d }: { locale: string; d: Phie
       <div className={phieu.length > 1 ? "luoi-the" : undefined}>
       {phieu.map((p, i) => (
         <section key={p.ms} className="section" style={i > 0 ? { breakBefore: "page" } : undefined} aria-labelledby={`p-${i}`}>
-          <p className="eyebrow">{d.term.name}</p>
+          <p className="chi-in">{d.term.name}</p>
           <h2 id={`p-${i}`}>{p.ten || t("khongTen")}</h2>
           <p className="muted">{t("ma")}: {p.ma || "—"}, {t("lop")}: {p.lop || t("khongLop")}</p>
           {[...p.dong].sort((a, b) => (nhanBuoi.get(a.day_id)?.i ?? 99) - (nhanBuoi.get(b.day_id)?.i ?? 99)).map((x) => (

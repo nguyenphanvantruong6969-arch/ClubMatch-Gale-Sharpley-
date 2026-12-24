@@ -139,7 +139,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         const t0 = phieu[d.id];
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
-            <p className="eyebrow">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
+            <p className="muted">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <h2 id="buoc-tieu-de">{t("chon.tieuDe")}</h2>
             <p className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
             {dsClb.length === 0 && <p className="muted">{t("chon.khongCo")}</p>}
@@ -294,7 +294,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
   const oHuyChuong = THU_TU_HUY_CHUONG.slice(0, Math.min(3, nhan.length));
   return (
     <section aria-labelledby="xep-tieu-de" className="reg-step">
-      <p className="eyebrow">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
+      <p className="muted">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
       <h2 id="xep-tieu-de">{t("xep.tieuDe")}</h2>
       <p className="muted">{t("xep.goiY")}</p>
       <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>

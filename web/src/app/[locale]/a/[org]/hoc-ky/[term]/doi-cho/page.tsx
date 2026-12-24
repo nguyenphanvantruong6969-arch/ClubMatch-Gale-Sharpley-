@@ -51,9 +51,8 @@ export default async function Page({ params, searchParams }: {
   const donCuaEm = em ? d.don.filter((x) => x.membership_id === em.membership_id) : [];
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("cho.veXep")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {d.term.name}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {d.term.name}</p>
         <h1>{t("doiTay.tieuDe")}</h1>
         <p className="lede">{t("doiTay.lede")}</p>
       </div>

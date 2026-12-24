@@ -53,7 +53,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <PortalTabs nhanVung={tTab("label")} muc={tabGiaoVien(locale, org, "thuThach", (k) => tTab(k as never), coDiemDanh)} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("ds.title")}</h1>
       </div>
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}

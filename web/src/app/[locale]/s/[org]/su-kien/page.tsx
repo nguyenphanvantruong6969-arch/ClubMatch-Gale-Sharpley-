@@ -39,7 +39,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("tieuDe")}</h1>
       </div>
       <ThongBaoForm locale={locale} flash={docFlash(await searchParams)} />

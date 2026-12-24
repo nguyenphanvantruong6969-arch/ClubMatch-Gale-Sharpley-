@@ -40,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       <a className="crumb no-print" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.name}</p>
+        <p className="chi-in">{o.data.name} · {hk.name}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeHocSinh")}</p>
       </div>

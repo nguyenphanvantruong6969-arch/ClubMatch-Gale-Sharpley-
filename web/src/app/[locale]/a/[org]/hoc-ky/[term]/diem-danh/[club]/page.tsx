@@ -34,10 +34,10 @@ export default async function Page({ params, searchParams }: {
   const [nk, ban, tg] = await Promise.all([docNhatKy(p.rest, club), docBanCanSu(p.rest, club), docThamGiaClb(p.rest, club)]);
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>← {t("veDs")}</a>
+      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>← {t("veDs")}, {r.data.term.name}</a>
       <div className="page-head dau-gon">
-        <p className="eyebrow">{r.data.term.name}{r.data.clb.buoi ? `, ${r.data.clb.buoi}` : ""}</p>
         <h1>{r.data.clb.name}</h1>
+        {r.data.clb.buoi && <p className="muted">{r.data.clb.buoi}</p>}
       </div>
       <FlashView flash={docFlash(sp)} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
       <DiemDanhClbView locale={locale} org={org} ve="a" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null}>
