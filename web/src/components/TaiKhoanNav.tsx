@@ -54,7 +54,7 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
     if (kieu === "menu" || pathname === "/sign-in") return null;
     return (
       <div className={lop}>
-        <Link href="/sign-in" className="btn btn-primary"><ChuCoDinh khoa="signIn" /></Link>
+        <Link href="/sign-in" className="btn btn-secondary"><ChuCoDinh khoa="signIn" /></Link>
       </div>
     );
   }

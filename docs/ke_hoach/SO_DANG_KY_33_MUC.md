@@ -903,3 +903,4 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 ## BN1 (web) — Báo nghỉ buổi hoặc đổi phòng (thêm 24/12/2026; Truong: «Làm báo nghỉ buổi»)
 - **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đã code, chờ audit giao diện và CI. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
 - **BN2** — Trang điểm danh một câu lạc bộ gọn lại: ngày là tiêu đề, việc ít dùng gấp thành hàng (S). Truong yêu cầu 24/12/2026.
+- **GG1** — Rà soát toàn bộ giao diện web: hết dồn cục, chữ dễ đọc, giọng chuyên nghiệp (L). **GG2** — Ít nút, nút chính nổi bật, nền trắng ấm (M). Truong yêu cầu 24/12/2026.

@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 2026-12-24 — GG2 (web): ít nút hơn, nút chính nổi bật, nền trắng ấm
+
+- Truong: «cố gắng ít nút nhất có thể», «mấy cái nút đó nên nổi bật», «thêm tí viền», «màu trắng hiện tại hơi sterile, áp dụng cách google sử dụng màu trắng».
+- Mỗi màn hình một nút chính; nút chỉ mở trang khác thành hàng liên kết; quay lại, huỷ, lọc và việc trong hàng thành chữ bấm được. Không bỏ chức năng hay bước xác nhận nào.
+- Nút chính cao 52 px, có viền và cạnh dưới dày hơn; nút phụ nền nhạt có viền. «Đăng nhập» ở đầu trang là nút phụ để không tranh với nút chính của trang.
+- Màu nền tính theo Material 3 (SchemeNeutral, màu gốc là màu đất của logo): nền trang tone 98, khung nội dung chính trắng, vùng phụ đậm dần theo tone. Thay cho xám thuần của PX9.
+- `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/`, `web/src/app/[locale]/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/gg2_nut_mau.test.ts`, `web/tests/px2_che_do_toi.test.ts`.
+
+## 2026-12-24 — GG1 (web): toàn bộ giao diện gọn, dễ đọc, giọng chuyên nghiệp
+
+- Truong: «Audit cả website và tất cả các features để prevent lỗi UI này, dữ liệu quá tải / quá cluster», «bỏ bớt mấy cái eyebrow», «tránh chữ nhỏ quá khó đọc», «Bỏ hoàn toàn cách xưng hô thân mật».
+- Mọi cổng: việc chính trước, việc ít dùng là hàng gấp có ghi tình trạng, đường dẫn gom một nhóm, hai cột ở màn hình rộng. Cảnh báo, hạn chót và lời mời đang chờ không bị gấp.
+- Bỏ dòng tên trường và học kỳ trên tiêu đề (chỉ còn khi in). Chữ trên màn hình từ 15 px, bảng 16 px. «Vừa» (độ khó, tốc độ) thành «Trung bình».
+- Giao diện không còn «bạn», «thầy cô», «anh chị», «con». Giữ nguyên văn bản pháp lý, câu đồng ý có phiên bản và bản nháp chờ duyệt.
+- Trang kết quả học sinh ghi câu lạc bộ hiện tại trước kết quả lúc công bố. Hạn nộp vòng 2 hiện theo giờ Việt Nam (trước hiện chuỗi thô của cơ sở dữ liệu). Trang kết quả thử thách không còn truyền hàm từ máy chủ sang trình duyệt.
+- `web/src/`, `web/messages/{vi,en}.json`, `web/scripts/soi/` (công cụ chụp và đo mọi trang), `DESIGN.md` mục 8.
+- Tests: `web/tests/gg1_{a,b,c,d,chung}.test.ts`.
+
 ## 2026-12-24 — BN2 (web): trang điểm danh hai cột ở màn hình rộng, công cụ soi giao diện
 
 - Truong: «trong ảnh bên trái thì có quá nhiều blank space thừa thãi».
