@@ -19,6 +19,7 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
         <div className="field">
           <label htmlFor="b-dd">{t("diaDiem")}</label>
           <input id="b-dd" name="dia_diem" type="text" maxLength={BUOI_MAX.diaDiem} defaultValue={b?.dia_diem} />
+          <span className="hint">{t("diaDiemGoiY")}</span>
         </div>
         <div className="field">
           <label htmlFor="b-phut">{t("soPhut")}</label>
