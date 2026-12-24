@@ -651,6 +651,7 @@ Ký hiệu áp dụng: **R** cần làm · **O** tuỳ chọn · **–** không 
 - **Thay đổi:** Bảng đồng ý và thời hạn lưu; tác vụ xoá / ẩn danh theo hạn, kể cả bản sao lưu; xuất dữ liệu tối thiểu. Pháp lý: Luật 91/2025/QH15 hiệu lực 01/01/2026 (nên nhờ chuyên gia pháp lý kiểm tra điều khoản cụ thể).
 - **Rủi ro:** Rủi ro pháp lý nếu bán cho tổ chức xử lý dữ liệu nhạy cảm.
 - **Kiểm nhận:** Test: xoá theo hạn xoá cả bản sao lưu.
+- **LD1 (web, tài liệu, S; Truong yêu cầu 24/12/2026):** 20 điều luật dữ liệu phải theo, `docs/ke_hoach/web/LUAT_DU_LIEU.md`.
 - **Phụ thuộc:** B2
 - **Ngành cần (R):** KTX, NT, YT, VL, TS, NS, LG, TC · **tuỳ chọn (O):** DT, SK, KT, HP
 - **Khác nhau theo ngành:**
