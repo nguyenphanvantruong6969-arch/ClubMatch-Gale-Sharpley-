@@ -9,9 +9,9 @@ import en from "../messages/en.json";
 const dich = (m: Record<string, unknown>) => (k: string) => k.split(".").reduce<unknown>((o, p) => (o as Record<string, unknown>)[p], m) as string;
 
 describe("mục trong cổng (UI3)", () => {
-  it("học sinh: Đăng ký | Thử thách, đúng một mục hiện tại, tiếng Anh có /en", () => {
+  it("học sinh: Câu lạc bộ | Thử thách, đúng một mục hiện tại, tiếng Anh có /en", () => {
     const m = tabHocSinh("vi", "thpt-a", "thuThach", dich(vi.congTab));
-    expect(m.map((x) => [x.href, x.nhan, x.hienTai])).toEqual([["/s/thpt-a", "Đăng ký", false], ["/s/thpt-a/thu-thach", "Thử thách", true]]);
+    expect(m.map((x) => [x.href, x.nhan, x.hienTai])).toEqual([["/s/thpt-a", "Câu lạc bộ", false], ["/s/thpt-a/thu-thach", "Thử thách", true]]);
     expect(tabHocSinh("en", "thpt-a", "dangKy", dich(en.congTab))[0].href).toBe("/en/s/thpt-a");
   });
   it("giáo viên và quản trị trỏ đúng trang", () => {

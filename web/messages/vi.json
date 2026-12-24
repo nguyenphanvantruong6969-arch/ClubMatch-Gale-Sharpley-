@@ -1537,7 +1537,8 @@
       "luu": "Lưu nhật ký",
       "cacBuoi": "Các buổi đã ghi ({n})",
       "sapToi": "sắp tới",
-      "phut": "{n} phút"
+      "phut": "{n} phút",
+      "diaDiemGoiY": "Học sinh của câu lạc bộ thấy phòng này trên trang của mình."
     },
     "ban": {
       "tieuDe": "Ban cán sự ({n})",
@@ -1653,6 +1654,28 @@
       "suKien": "Sự kiện",
       "hoSo": "Hồ sơ tham gia",
       "banCanSu": "Ban cán sự"
+    },
+    "clbCuaBan": {
+      "tieuDe": "Câu lạc bộ của bạn",
+      "ketQua": "Kết quả và lý do",
+      "luuTru": "Học kỳ này đã khép lại.",
+      "loiMoi": "Có một chỗ đang chờ bạn trả lời.",
+      "traLoiLoiMoi": "Trả lời lời mời",
+      "vong2Mo": "Đợt đăng ký bổ sung đang mở cho bạn.",
+      "vong2Nop": "Chọn câu lạc bộ bổ sung",
+      "vong2DaNop": "Bạn đã nộp nguyện vọng bổ sung.",
+      "vong2Xem": "Xem lại nguyện vọng bổ sung",
+      "doiClb": "Cơ hội thứ hai đang mở nếu bạn muốn đổi câu lạc bộ",
+      "loiDoc": "Chưa tải được kết quả của bạn. Hãy tải lại trang sau ít phút.",
+      "chuaCoKetQua": "Chưa có kết quả của bạn cho học kỳ này. Nếu bạn đã nộp phiếu thì hãy hỏi giáo viên phụ trách.",
+      "chuaCapNhat": "Đang hiện kết quả lúc công bố. Mở trang kết quả để xem thay đổi mới nhất.",
+      "daHet": "Các buổi của học kỳ này đã kết thúc.",
+      "clbKhongRo": "Câu lạc bộ của bạn",
+      "chuaCoClb": "Bạn chưa có câu lạc bộ",
+      "buoiToi": "Buổi tới {ngay}",
+      "chonBoSung": "Chọn trong đợt bổ sung",
+      "xemLyDo": "Xem lý do",
+      "thongBaoMoi": "Bạn có {n} thông báo mới từ câu lạc bộ"
     }
   },
   "auth": {
@@ -1808,7 +1831,7 @@
   "congTab": {
     "label": "Các mục",
     "hs": {
-      "dangKy": "Đăng ký",
+      "dangKy": "Câu lạc bộ",
       "thuThach": "Thử thách"
     },
     "gv": {

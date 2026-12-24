@@ -28,12 +28,14 @@ export async function docDemand(rest: Rest, termId: string): Promise<Kq<DongDema
 }
 
 /** Học kỳ đang mở của trường (mới nhất); chưa có thì học kỳ mới nhất để nói rõ giai đoạn. */
-export async function docTrangDangKy(rest: Rest, orgId: string): Promise<Kq<TrangDangKy | null>> {
+export async function docTrangDangKy(rest: Rest, orgId: string, chiHocKy?: (phase: HocKy["phase"]) => boolean): Promise<Kq<TrangDangKy | null>> {
   const hk = await rest.select<HocKy>("term", `org_id=eq.${orgId}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&order=created_at.desc&limit=20`);
   if (!hk.ok) return { ok: false, data: null, errors: hk.errors };
   const danh = hk.data ?? [];
   const h = danh.find((x) => x.phase === "OPEN") ?? danh[0];
   if (!h) return { ok: true, data: null, errors: [] };
+  // TH1: trang chủ sau công bố không cần buổi, câu lạc bộ hay phiếu đăng ký; bỏ các lần đọc đó.
+  if (chiHocKy?.(h.phase)) return { ok: true, errors: [], data: { hocKy: h, ngay: [], clb: [], phieu: dungLaiPhieu([], [], []), trangThai: "none", nopLuc: null, cho: {} } };
   const [ngay, clb, reg] = await Promise.all([
     rest.select<NgayDangKy>("session_day", `term_id=eq.${h.id}&select=id,label&order=label`),
     rest.select<ClbDangKy>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type,room_capacity&order=name`),

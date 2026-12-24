@@ -67,12 +67,18 @@
   .hang-ten > a { padding-block: var(--s-xs); }
   .hang > .hang-cot { display: grid; grid-template-columns: 1fr 1fr; }
   .hang-them { margin-block-start: var(--s-xs); }
+  /* TH1: câu lạc bộ của học sinh (giờ, buổi tới, phòng) và ẩn dải báo khi trang đã có lối vào kết quả. */
+  h2.hang-ten { margin: 0; }
+  .hang > .hang-buoi > :last-child { grid-column: 1 / -1; }
+  body:has([data-loi-ket-qua]) .dai-ket-qua { display: none; }
   .hang-them, .ghi { display: grid; gap: var(--s-2xs); justify-items: start; }
   /* Màn rộng: tên, bốn cột dữ kiện và tỉ lệ nằm trên một dòng, cột rộng cố định nên mọi hàng thẳng nhau. */
   @media (min-width: 60rem) {
     .hang { grid-template-columns: minmax(0, 1fr) 36rem 8rem; }
     .hang > .hang-cot { grid-area: 1 / 2; grid-template-columns: 7rem 8rem 9rem 1fr; }
     .hang-so { grid-area: 1 / 3; }
+    .hang > .hang-buoi { grid-template-columns: 13rem 10rem 1fr; }
+    .hang > .hang-buoi > :last-child { grid-column: auto; }
     .hang-them { margin-block-start: 0; }
     .hang:has(> .hang-ten > a) { padding-block: 0; }
     .hang:has(> .hang-ten > a):has(> .hang-them) { padding-block-end: var(--s-xs); }
