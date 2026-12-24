@@ -11,12 +11,14 @@ import { BUOI_MAX, ngayThu, type BanCanSu, type NhatKy } from "@/lib/phan_bo/con
 
 /**
  * D6, BN2: một buổi của một CLB. Tiêu đề là ngày của buổi; đánh dấu từng em (mặc định có mặt, nên chỉ cần chạm em vắng), lưu;
- * việc ít dùng của buổi là các hàng gấp bên dưới. Em nào vắng không phép từ 2 trong 3 buổi gần nhất thì có nút trả chỗ (cần đánh dấu xác nhận).
+ * việc ít dùng của buổi là các hàng gấp. Em nào vắng không phép từ 2 trong 3 buổi gần nhất thì có nút trả chỗ (cần đánh dấu xác nhận).
+ * Màn hình rộng chia hai cột (`.hai-cot`): bảng điểm danh bên trái; việc của buổi, trả chỗ và `children` (phần cả học kỳ) bên phải.
+ * Ngày tới chưa có bảng nên việc của buổi nằm cột chính.
  */
-export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy = null, ban = null }: {
+export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy = null, ban = null, children }: {
   locale: string; org: string; ve: "a" | "t"; d: DiemDanhClb; ngay: string;
   /** QL3 / QL4: nhật ký buổi và ban cán sự; không có thì màn hình như cũ. */
-  nhatKy?: NhatKy | null; ban?: BanCanSu | null;
+  nhatKy?: NhatKy | null; ban?: BanCanSu | null; children?: React.ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
@@ -38,9 +40,20 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   const coNghi = !!dsNghi && !khongCoBuoi && ngayChon >= d.hom_nay;
   const soNhan = nhatKy?.so_nhan ?? d.hoc_sinh.length;
   const anBuoi = <>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>;
+  // Không có em nào hoặc ngoài giai đoạn điểm danh: chỉ một câu, không chia cột.
+  if (d.hoc_sinh.length === 0 || !mo) return <><p>{d.hoc_sinh.length === 0 ? t("khongCoEm") : t("ngoaiGiaiDoan")}</p>{children}</>;
+  const viecBuoi = !nghi && (nhatKy || coNghi) && (
+    <div className="hang-gap-ds" id="viec-buoi" key={ngayChon}>
+      {nhatKy && <NhatKyBuoi locale={locale} d={nhatKy} ngay={ngayChon} an={anBuoi} />}
+      {coNghi && (
+        <KhoiBuoiNghi locale={locale} ngay={ngayChon} clb={d.clb.name} soNhan={soNhan}
+          daDiemDanh={daCo} phong={nhatKy?.buoi.find((x) => x.ngay === ngayChon)?.dia_diem ?? ""} an={anBuoi} />
+      )}
+    </div>
+  );
   return (
-    <>
-      {d.hoc_sinh.length === 0 ? <p>{t("khongCoEm")}</p> : mo ? (
+    <div className="hai-cot">
+      <div className="cot-chinh">
         <section className="section" aria-labelledby="ghi">
           <div className="dau-buoi">
             <h2 id="ghi">{ngayThu(ngayChon, locale)}</h2>
@@ -66,7 +79,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           {ngayToi ? <p className="muted">{t("ngayToi")}</p> : (
           <>
           {daCo && <p className="muted">{t("daCoBuoi")}</p>}
-          {coNghi && <p><a className="cham" href="#viec-buoi">{t(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
+          {coNghi && <p className="lk-viec"><a className="cham" href="#viec-buoi">{t(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
           {ban?.buoi_ho.includes(ngayChon) && (
             <form action={xoaBuoiHoAction} className="row-actions">
               {chung}{an("ngay", ngayChon)}{an("trang", "buoi")}
@@ -109,20 +122,14 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           </form>
           </>
           )}
-          {(nhatKy || coNghi) && (
-            <div className="hang-gap-ds" id="viec-buoi" key={ngayChon}>
-              {nhatKy && <NhatKyBuoi locale={locale} d={nhatKy} ngay={ngayChon} an={anBuoi} />}
-              {coNghi && (
-                <KhoiBuoiNghi locale={locale} ngay={ngayChon} clb={d.clb.name} soNhan={soNhan}
-                  daDiemDanh={daCo} phong={nhatKy?.buoi.find((x) => x.ngay === ngayChon)?.dia_diem ?? ""} an={anBuoi} />
-              )}
-            </div>
-          )}
+          {ngayToi && viecBuoi}
           </>
           )}
         </section>
-      ) : <p>{t("ngoaiGiaiDoan")}</p>}
-      {mo && canXem.length > 0 && (
+      </div>
+      <div className="cot-phu">
+      {!ngayToi && viecBuoi}
+      {canXem.length > 0 && (
         <section className="section" aria-labelledby="tra-cho">
           <h2 id="tra-cho">{t("traChoTieuDe")}</h2>
           <p className="muted">{t("traChoMoTa")}</p>
@@ -142,6 +149,8 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           </ul>
         </section>
       )}
-    </>
+      {children}
+      </div>
+    </div>
   );
 }

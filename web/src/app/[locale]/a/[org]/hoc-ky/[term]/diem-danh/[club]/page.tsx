@@ -40,8 +40,9 @@ export default async function Page({ params, searchParams }: {
         <h1>{r.data.clb.name}</h1>
       </div>
       <FlashView flash={docFlash(sp)} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
-      <DiemDanhClbView locale={locale} org={org} ve="a" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} />
-      <CongCuBuoi locale={locale} org={org} ve="a" d={r.data} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} thamGia={tg.ok ? tg.data : null} />
+      <DiemDanhClbView locale={locale} org={org} ve="a" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null}>
+        <CongCuBuoi locale={locale} org={org} ve="a" d={r.data} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} thamGia={tg.ok ? tg.data : null} />
+      </DiemDanhClbView>
     </div>
   );
 }

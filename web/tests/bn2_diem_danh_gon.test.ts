@@ -1,4 +1,5 @@
 /** BN2: trang điểm danh một câu lạc bộ gọn lại: một việc nổi bật, việc ít dùng gấp thành hàng. Dữ liệu MÔ PHỎNG. */
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { prerender } from "react-dom/static";
 import { createTranslator } from "next-intl";
@@ -29,8 +30,8 @@ const nk = (them: Partial<NhatKy> = {}): NhatKy => ({ hom_nay: NAY, buoi: [], ng
 const ban = { ban: [], buoi_ho: [] };
 async function dung(ngay: string, dd = d(), n = nk(), locale = "vi"): Promise<string> {
   const chung = { locale, org: "x", ve: "t" as const, d: dd, nhatKy: n, ban };
-  const [a, b] = await Promise.all([DiemDanhClbView({ ...chung, ngay }), CongCuBuoi({ ...chung, thamGia: null })]);
-  const { prelude } = await prerender(createElement("div", null, a, b));
+  const caKy = await CongCuBuoi({ ...chung, thamGia: null });
+  const { prelude } = await prerender(createElement("div", null, await DiemDanhClbView({ ...chung, ngay, children: caKy })));
   return new Response(prelude).text();
 }
 const dem = (h: string, s: string | RegExp) => h.split(s).length - 1;
@@ -72,5 +73,48 @@ describe("BN2: trang điểm danh gọn", () => {
     const khoa = (o: object, p = ""): string[] => Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? khoa(v, `${p}${k}.`) : [p + k]));
     expect(khoa(en.diemDanh).sort()).toEqual(khoa(viMsg.diemDanh).sort());
     expect(khoa(en.hocKy.buoi).sort()).toEqual(khoa(viMsg.hocKy.buoi).sort());
+  });
+});
+
+describe("BN2: hai cột ở màn hình rộng", () => {
+  const vang = d({ hoc_sinh: [{ membership_id: "m", ten: "Nguyễn An", ma: "", lop: "10A1", vang_gan_day: 2 }] });
+  const cot = (h: string) => {
+    const [chinh, phu] = h.split('class="cot-phu"');
+    expect(chinh).toContain('class="cot-chinh"');
+    return { chinh, phu };
+  };
+  const thuTu = (h: string, ds: string[]) => {
+    const o = ds.map((x) => h.indexOf(x));
+    expect(o.every((v) => v >= 0), ds.join()).toBe(true);
+    expect(o).toEqual([...o].sort((a, b) => a - b));
+  };
+  it("ngày có điểm danh: bảng và nút lưu ở cột chính; việc của buổi, trả chỗ, cả học kỳ ở cột phụ, đúng thứ tự đọc", async () => {
+    const h = await dung(NAY, vang);
+    const { chinh, phu } = cot(h);
+    expect(chinh).toContain("btn-primary");
+    expect(chinh).not.toContain("hang-gap");
+    thuTu(phu, ['id="viec-buoi"', 'id="tra-cho"', 'id="ca-ky"']);
+    thuTu(h, ['id="ghi"', 'type="radio"', "btn-primary", 'id="viec-buoi"']);
+  });
+  it("ngày tới: việc của buổi ở cột chính, không để cột chính chỉ có một câu", async () => {
+    const { chinh, phu } = cot(await dung(TOI, vang));
+    expect(chinh).toContain('id="viec-buoi"');
+    expect(phu).not.toContain('id="viec-buoi"');
+    thuTu(phu, ['id="tra-cho"', 'id="ca-ky"']);
+  });
+  it("lối tắt xuống việc của buổi có đích và mang lớp ẩn khi hai cột", async () => {
+    expect(await dung(NAY)).toContain('<p class="lk-viec"><a class="cham" href="#viec-buoi">');
+    expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/\.lk-viec \{ display: none; \}/);
+  });
+  it("không biểu mẫu nào mất, trường ẩn đủ", async () => {
+    const h = await dung(NAY, vang);
+    // điểm danh, chọn ngày, nhật ký, đổi phòng, báo nghỉ, trả chỗ, ban cán sự
+    expect(dem(h, "<form")).toBeGreaterThanOrEqual(7);
+    for (const k of ['name="tt_m"', 'name="ms"', 'name="xac_nhan"', 'name="ngay"', 'name="phong"', 'name="ly_do"', 'name="noi_dung"']) expect(h, k).toContain(k);
+  });
+  it("không có em nào thì không chia cột, phần cả học kỳ vẫn còn", async () => {
+    const h = await dung(NAY, d({ hoc_sinh: [] }));
+    expect(h).not.toContain("hai-cot");
+    expect(h).toContain('id="ca-ky"');
   });
 });

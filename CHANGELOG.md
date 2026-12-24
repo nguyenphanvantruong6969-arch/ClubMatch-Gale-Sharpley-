@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-24 — BN2 (web): trang điểm danh hai cột ở màn hình rộng, công cụ soi giao diện
+
+- Truong: «trong ảnh bên trái thì có quá nhiều blank space thừa thãi».
+- Từ 64rem: bảng điểm danh bên trái; việc của buổi, trả chỗ, cả học kỳ ở cột phải (`.hai-cot`). Ngày tới: việc của buổi nằm cột chính. Điện thoại giữ thứ tự cũ.
+- Đầu trang cổng sát hơn; «Đổi ngày» cùng hàng với ngày; hết khoảng trống dưới hàng «Trả chỗ». Bảng «Điểm danh gần đây» mở ra ở buổi mới nhất, cột tên đứng yên.
+- `web/scripts/soi/`: dựng trang thật bằng dữ liệu giả, chụp 360 và 1280 px, ghi số đo mỗi trang.
+- `web/src/app/globals.css`, `web/src/components/diem_danh/{DiemDanhClbView,LichSuDiemDanh}.tsx`, hai `page.tsx` điểm danh.
+- Tests: `web/tests/bn2_diem_danh_gon.test.ts`.
+
 ## 2026-12-24 — BN2 (web): trang điểm danh một câu lạc bộ gọn lại
 
 - Truong: «data hiện quá nhiều và cảm giác nó bị cluster lại», «Không có overexplain mấy cái quá hiển nhiên».
