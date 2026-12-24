@@ -72,7 +72,7 @@ describe("messages lamBai", () => {
     expect(ma.filter((k) => !(m.lamBai.loi as Record<string, string>)[k])).toEqual([]);
   });
   it("câu nhắc trả lời nhanh đúng chữ của FA §7.2", () => {
-    expect(vi.lamBai.lam.nhacNhanh).toBe("Bạn trả lời rất nhanh – hãy đọc kỹ câu hỏi.");
+    expect(vi.lamBai.lam.nhacNhanh).toBe("Trả lời rất nhanh – hãy đọc kỹ câu hỏi.");
   });
   it("không có số liệu mô phỏng trình bày như sự thật (không có dấu phần trăm)", () => {
     for (const m of [vi, en]) expect(JSON.stringify(m.lamBai)).not.toContain("%");

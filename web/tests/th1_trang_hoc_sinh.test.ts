@@ -113,9 +113,9 @@ describe("page", () => {
       phase: "PUBLISHED", cho: [{ day: "d1", club: null }, { day: "d2", club: null }],
       loiMoi: [{ id: "a", club: "c3", day: "d2", het: "2026-09-20T08:30:00Z" }, { id: "b", club: "c2", day: "d1", het: "2026-09-19T08:30:00Z" }],
     });
-    expect(h).toContain("Bóng rổ có chỗ cho bạn ở buổi Thứ Sáu. Trả lời trước 15:30 19/9/26.");
-    expect(h).toContain("Tiếng Anh giao tiếp có chỗ cho bạn ở buổi Thứ Hai.");
-    expect(h.indexOf("Bóng rổ có chỗ")).toBeLessThan(h.indexOf("Tiếng Anh giao tiếp có chỗ"));
+    expect(h).toContain("Có chỗ ở Bóng rổ (buổi Thứ Sáu). Trả lời trước 15:30 19/9/26.");
+    expect(h).toContain("Có chỗ ở Tiếng Anh giao tiếp (buổi Thứ Hai).");
+    expect(h.indexOf("Có chỗ ở Bóng rổ")).toBeLessThan(h.indexOf("Có chỗ ở Tiếng Anh giao tiếp"));
     expect(dem(h, "#danh-sach-cho")).toBe(1);
     expect(dem(h, "btn-primary")).toBe(1);
   });

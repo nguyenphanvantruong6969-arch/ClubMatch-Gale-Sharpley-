@@ -76,7 +76,7 @@ describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => 
     const l = vi.home.loiIch;
     expect(vi.sample.chip).toBe("Trúng nguyện vọng 2");
     expect(l.points.p1.text).toBe("Kiểm tra minh bạch công khai thông tin.");
-    expect(l.points.p2.text).toBe("Thầy cô thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn.");
+    expect(l.points.p2.text).toBe("Giáo viên thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn.");
     expect(l.points.p5.term).toBe("Phần mềm chạy offline bảo mật");
     for (const x of [vi, en]) expect(x.home.loiIch.chinh.text).toContain(".<br></br>ClubMatch:");
     expect(JSON.stringify(l)).not.toMatch(/canh giờ mở đơn|Phụ huynh hỏi/);

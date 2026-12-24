@@ -9,11 +9,11 @@ describe("trang đăng nhập có lối vào /vao và đăng ký trường", () 
     expect(nguon).toContain('<Link href="/vao">');
     expect(nguon).toMatch(/<Link href="\/register-school">\{t\("dangKyTruong"\)\}<\/Link>\s*<\/p>\s*<\/>/);
   });
-  it("đủ chuỗi hai ngôn ngữ, học sinh được gọi là bạn", () => {
+  it("đủ chuỗi hai ngôn ngữ, không xưng hô thân mật", () => {
     for (const k of ["coPhieuMa", "vaoBangMa", "laQuanTri"] as const) {
       expect(vi.auth[k]).toBeTruthy();
       expect(en.auth[k]).toBeTruthy();
     }
-    expect(vi.auth.coPhieuMa).toMatch(/\bbạn\b/i);
+    expect(vi.auth.coPhieuMa).not.toMatch(/bạn|thầy cô/i);
   });
 });

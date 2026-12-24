@@ -133,6 +133,6 @@ describe("messages thuThach", () => {
     for (const m of [vi, en]) for (const k of khoaTrang) expect(tra(m.thuThach as Msg, k), k).toBeTruthy();
   });
   it("nhắc đúng câu của FA §7.1 cho học sinh", () => {
-    expect(vi.thuThach.xem.dauBai).toBe("Điểm bài này quyết định thứ tự xét của bạn vào câu lạc bộ.");
+    expect(vi.thuThach.xem.dauBai).toBe("Điểm bài này quyết định thứ tự xét vào câu lạc bộ.");
   });
 });

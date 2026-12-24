@@ -72,16 +72,16 @@ export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; va
   const lienKet = t.org_slug && SLUG.test(t.org_slug) ? `${trangChu}/s/${t.org_slug}` : trangChu;
   const gap = t.kind === "nhac_han_6h";
   const tieuDe = gap ? `Còn dưới 6 giờ để nộp phiếu đăng ký câu lạc bộ: ${hocKy}` : `Còn dưới 2 ngày để nộp phiếu đăng ký câu lạc bộ: ${hocKy}`;
-  const chao = t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Chào bạn,";
+  const chao = t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Xin chào,";
   const dong = [
     chao,
     "",
-    `Bạn chưa nộp phiếu đăng ký câu lạc bộ cho ${hocKy}${truong ? ` (${truong})` : ""}.${han ? ` Cổng đóng lúc ${han}.` : ""}`,
+    `Chưa nộp phiếu đăng ký câu lạc bộ cho ${hocKy}${truong ? ` (${truong})` : ""}.${han ? ` Cổng đóng lúc ${han}.` : ""}`,
     `Nộp tại: ${lienKet}`,
     "",
-    "You have not submitted your club choices yet. Please submit them at the link above before registration closes.",
+    "You have not submitted your club choices yet. Submit them at the link above before registration closes.",
     "",
-    "Bạn nhận thư này vì có tài khoản học sinh trên ClubMatch. Nếu bạn đọc thông báo trong ứng dụng, ClubMatch sẽ không gửi thư nhắc nữa.",
+    "Thư này được gửi vì địa chỉ email này có tài khoản học sinh trên ClubMatch. Nếu đã đọc thông báo trong ứng dụng, ClubMatch sẽ không gửi thư nhắc nữa.",
   ];
   const van = dong.join("\n");
   const html = dong
