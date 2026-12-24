@@ -45,7 +45,8 @@ fixing what breaks. Item codes: DT1, DT2, ... (one per bug found).
 
 ## Next steps
 1. PR 160: CI on the new head, then the merge (needs Truong to allow it).
-2. If Truong says yes: apply `20261225100000_dt2_ho_so_ten.sql`, then `20261225110000_dt3_uid_ket_noi_moi.sql` on the main Neon
+2. The XT1 migration (`20261224140000`, PR 162, another session) sorts before these; check whether it is on main first.
+   If Truong says yes: apply `20261225100000_dt2_ho_so_ten.sql`, then `20261225110000_dt3_uid_ket_noi_moi.sql` on the main Neon
    branch, back up first, then refresh the Data API and compare functions with the repo.
 3. DT4.
 4. Small: the cookie bar covers "Tiếp tục" on phones.

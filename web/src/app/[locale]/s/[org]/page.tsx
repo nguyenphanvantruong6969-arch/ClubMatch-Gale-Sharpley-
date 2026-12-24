@@ -22,6 +22,7 @@ import { privateMetadata } from "@/lib/seo";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { tabHocSinh } from "@/lib/portal/tab_cong";
 import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
+import { docXemTruoc, gopXemTruoc } from "@/lib/xem_truoc/du_lieu";
 
 export const dynamic = "force-dynamic";
 
@@ -45,9 +46,30 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
-  const r = await docTrangDangKy(p.rest, o.data.id);
+  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id), docXemTruoc(p.rest, o.data.id)]);
+  const tx = await getTranslations({ locale, namespace: "xemTruoc" });
+  const hrefXem = hrefCong(locale, `/s/${org}/cau-lac-bo`);
+  /** XT1: nhà trường đã bật xem trước cho một học kỳ chưa mở. Học sinh chưa đọc được học kỳ đó nên trang này có thể đang nói về kỳ cũ. */
+  const xemSom = xt?.bat && xt.term.phase === "PRECHECK" ? (
+    <>
+      <p>{tx("xemGoiY")}</p>
+      <p><a className="btn btn-primary" href={hrefXem}>{tx("xem")}</a></p>
+    </>
+  ) : null;
   if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
-  if (!r.data) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
+  if (!r.data) {
+    if (!xemSom) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
+    return (
+      <div className="wrap page portal">
+        {tabs}
+        <div className="page-head">
+          <p className="eyebrow">{o.data.name}</p>
+          <h1>{td("title")}</h1>
+        </div>
+        {xemSom}
+      </div>
+    );
+  }
   const d = r.data;
   if (d.hocKy.phase !== "OPEN") {
     const tk = await getTranslations({ locale, namespace: "bs1" });
@@ -61,6 +83,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
         <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
         {d.trangThai === "submitted" && <p className="muted">{td("daNop")}</p>}
+        {xemSom}
         <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
         <ViecKhaoSat muc={mucKhaoSat(ks?.ok ? ks.data : null)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
       </div>
@@ -86,9 +109,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       ) : (
         <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />
       )}
+      {xt?.bat && <p><a className="crumb" href={hrefXem}>{tx("xem")}</a></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
-      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={d.clb} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
+      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} />
       </TinNhanKhach>
       </div>
       <p className="muted">{td("camKetBocTham")} <a href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</a></p>
