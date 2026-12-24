@@ -8,14 +8,11 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] XT1 club preview: PR 162 merged (5c9d6f13)
 - [x] GV1 teacher home by phase: PR 161 merged (c51d2f28)
 - [x] TH1 student home after publication: protocol, coder session, UI audit round 1
-- [ ] TH1: UI audit round 2 on the next head
+- [x] TH1: UI audit round 2 on head 83005a04 (passed)
 - [ ] TH1 merged
 
-## Current state (2026-12-24, about 05:45 UTC)
-- TH1: PR 163 open on `claude/th1-trang-hoc-sinh`. Round 1 on head ab85c67d: NOT passed, findings sent to the coder. CI was still running.
-  BLOCK: (1) a seat offer must name the club, the day and the deadline (`LoiMoi.het_luc`); (2) 0 px gap between notice box and button;
-  (3) without a calendar the days sort by label, must sort by `session_day.weekday`.
-  NOTE: duplicate action in notice and row; «Hôm nay» / «Ngày mai»; comma in the eyebrow; row gap of the quiet links at 360.
+## Current state (2026-12-24, about 06:20 UTC)
+- TH1: PR 163 open on `claude/th1-trang-hoc-sinh`, head 83005a04, UI PASS given. CI was still running. The coder merges when it is green.
 - Migrations not run on any Neon branch: `20261224140000_xt1_xem_truoc_clb.sql` (on main) and `20261225120000_th1_buoi_toi.sql` (in PR 163).
 - This branch has no PR; its planning commits reach main through the item PRs. Later edits to this file stay here until the next item.
 
@@ -34,7 +31,7 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. When the TH1 coder sends a new head: render at 360 and 1280, light and dark, check the 3 blocks and the two-offer scene, reply PASS or findings.
+1. Wait for the TH1 coder's merge report. If the head changed on screen, look at it again first.
 2. After the merge: report to Truong, with the two migrations in one list.
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
@@ -56,3 +53,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | GV1 merged; handoff closed | Only the migration and the next item are left |
 | 2026-12-24 | Opus | Planned TH1, coder session started | Truong: «Làm trang học sinh» |
 | 2026-12-24 | Opus | TH1 UI audit round 1: 3 blocks, 4 notes | Waiting for the new head |
+| 2026-12-24 | Opus | TH1 UI audit round 2: pass for 83005a04 | Waiting for CI and the merge |
