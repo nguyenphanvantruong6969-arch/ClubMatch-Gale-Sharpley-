@@ -109,7 +109,20 @@ export async function goGiaoVien(f: F) {
 export async function taoNhomDuTru(f: F) {
   await chay(f, true, async (p, term) => {
     const ten = chuoi(f, "ten");
-    return tenHopLe(ten, 200) ? p.rest.insert("reserve_group", { term_id: term, name: ten }) : e("ten_nhom_sai");
+    const clb = chuoi(f, "clb");
+    if (!tenHopLe(ten, 200)) return e("ten_nhom_sai");
+    if (clb && !UUID.test(clb)) return e("khong_tim_thay");
+    return p.rest.insert("reserve_group", { term_id: term, name: ten, ...(clb ? { club_id: clb } : {}) });
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+/** DR1: chọn hoặc đổi CLB giữ chỗ của một nhóm ("" = bỏ gắn). RLS kiểm quyền và giai đoạn; trigger SQL chỉ nhận CLB cùng kỳ, không Tự do. */
+export async function datClbNhom(f: F) {
+  await chay(f, true, async (p, term) => {
+    const nhom = chuoi(f, "nhom");
+    const clb = chuoi(f, "clb");
+    if (!UUID.test(nhom) || (clb && !UUID.test(clb))) return e("khong_tim_thay");
+    return p.rest.patch("reserve_group", `id=eq.${nhom}&term_id=eq.${term}`, { club_id: clb || null });
   }, () => ({ ok: "ketQuaLuu" }));
 }
 
@@ -130,6 +143,16 @@ export async function themVaoNhom(f: F) {
     const gr = await docHocKy(p.rest, term);
     if (!gr.ok || !gr.data) return e("khong_tim_thay");
     return p.rest.insert("reserve_member", (hs.data ?? []).map((h) => ({ group_id: nhom, term_id: term, membership_id: h.id })));
+  }, () => ({ ok: "ketQuaLuu" }));
+}
+
+/** DR1: bớt một thành viên khỏi nhóm. RLS kiểm quyền quản trị và giai đoạn như khi thêm. */
+export async function boKhoiNhom(f: F) {
+  await chay(f, true, async (p, term) => {
+    const nhom = chuoi(f, "nhom");
+    const ms = chuoi(f, "ms");
+    if (!UUID.test(nhom) || !UUID.test(ms)) return e("khong_tim_thay");
+    return p.rest.delete("reserve_member", `group_id=eq.${nhom}&membership_id=eq.${ms}&term_id=eq.${term}`);
   }, () => ({ ok: "ketQuaLuu" }));
 }
 

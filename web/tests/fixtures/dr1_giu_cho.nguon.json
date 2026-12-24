@@ -1,0 +1,283 @@
+{
+ "buoi": [
+  {
+   "id": "d1",
+   "term_id": "t",
+   "label": "T2",
+   "weekday": 1
+  }
+ ],
+ "clb": [
+  {
+   "id": "r",
+   "term_id": "t",
+   "day_id": "d1",
+   "name": "Robot",
+   "description": "",
+   "type": "LIMITED",
+   "capacity": 2,
+   "room_capacity": null,
+   "min_members": null,
+   "max_groups": null,
+   "approved": true,
+   "setup_answers": {}
+  },
+  {
+   "id": "t",
+   "term_id": "t",
+   "day_id": "d1",
+   "name": "Toán",
+   "description": "",
+   "type": "SELECTIVE",
+   "capacity": 1,
+   "room_capacity": null,
+   "min_members": null,
+   "max_groups": null,
+   "approved": true,
+   "setup_answers": {
+    "diem_san": "5"
+   }
+  },
+  {
+   "id": "f",
+   "term_id": "t",
+   "day_id": "d1",
+   "name": "Cờ vua",
+   "description": "",
+   "type": "FREE",
+   "capacity": null,
+   "room_capacity": 30,
+   "min_members": null,
+   "max_groups": null,
+   "approved": true,
+   "setup_answers": {}
+  }
+ ],
+ "hocSinh": [
+  {
+   "id": "m1",
+   "user_id": "u1",
+   "student_code": "HS01",
+   "class_name": "11A1"
+  },
+  {
+   "id": "m2",
+   "user_id": "u2",
+   "student_code": "HS02",
+   "class_name": "11A1"
+  },
+  {
+   "id": "m3",
+   "user_id": "u3",
+   "student_code": "HS03",
+   "class_name": "11A1"
+  },
+  {
+   "id": "m4",
+   "user_id": "u4",
+   "student_code": "HS04",
+   "class_name": "11A1"
+  },
+  {
+   "id": "m5",
+   "user_id": "u5",
+   "student_code": "HS05",
+   "class_name": "11A1"
+  },
+  {
+   "id": "m6",
+   "user_id": "u6",
+   "student_code": "HS06",
+   "class_name": "11A1"
+  },
+  {
+   "id": "m7",
+   "user_id": "u7",
+   "student_code": "HS07",
+   "class_name": "11A1"
+  }
+ ],
+ "ten": [
+  [
+   "u1",
+   "Học sinh 1"
+  ],
+  [
+   "u2",
+   "Học sinh 2"
+  ],
+  [
+   "u3",
+   "Học sinh 3"
+  ],
+  [
+   "u4",
+   "Học sinh 4"
+  ],
+  [
+   "u5",
+   "Học sinh 5"
+  ],
+  [
+   "u6",
+   "Học sinh 6"
+  ],
+  [
+   "u7",
+   "Học sinh 7"
+  ]
+ ],
+ "phieu": [
+  {
+   "id": "p1",
+   "membership_id": "m1"
+  },
+  {
+   "id": "p2",
+   "membership_id": "m2"
+  },
+  {
+   "id": "p3",
+   "membership_id": "m3"
+  },
+  {
+   "id": "p4",
+   "membership_id": "m4"
+  },
+  {
+   "id": "p5",
+   "membership_id": "m5"
+  },
+  {
+   "id": "p6",
+   "membership_id": "m6"
+  },
+  {
+   "id": "p7",
+   "membership_id": "m7"
+  }
+ ],
+ "nguyenVong": [
+  {
+   "registration_id": "p1",
+   "day_id": "d1",
+   "club_id": "r",
+   "rank": 1
+  },
+  {
+   "registration_id": "p1",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 2
+  },
+  {
+   "registration_id": "p2",
+   "day_id": "d1",
+   "club_id": "r",
+   "rank": 1
+  },
+  {
+   "registration_id": "p2",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 2
+  },
+  {
+   "registration_id": "p3",
+   "day_id": "d1",
+   "club_id": "r",
+   "rank": 1
+  },
+  {
+   "registration_id": "p3",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 2
+  },
+  {
+   "registration_id": "p4",
+   "day_id": "d1",
+   "club_id": "r",
+   "rank": 1
+  },
+  {
+   "registration_id": "p4",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 2
+  },
+  {
+   "registration_id": "p5",
+   "day_id": "d1",
+   "club_id": "t",
+   "rank": 1
+  },
+  {
+   "registration_id": "p5",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 2
+  },
+  {
+   "registration_id": "p6",
+   "day_id": "d1",
+   "club_id": "t",
+   "rank": 1
+  },
+  {
+   "registration_id": "p6",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 2
+  },
+  {
+   "registration_id": "p7",
+   "day_id": "d1",
+   "club_id": "f",
+   "rank": 1
+  }
+ ],
+ "huyChuong": [],
+ "diem": [
+  [
+   "m5:t",
+   3
+  ],
+  [
+   "m6:t",
+   8
+  ]
+ ],
+ "diemDat": [
+  [
+   "t",
+   5
+  ]
+ ],
+ "giuCho": [
+  {
+   "club_id": "r",
+   "membership_id": "m7"
+  },
+  {
+   "club_id": "t",
+   "membership_id": "m5"
+  },
+  {
+   "club_id": "r",
+   "membership_id": "m2"
+  },
+  {
+   "club_id": "f",
+   "membership_id": "m1"
+  },
+  {
+   "club_id": "r",
+   "membership_id": "m99"
+  },
+  {
+   "club_id": "r",
+   "membership_id": "m2"
+  }
+ ]
+}

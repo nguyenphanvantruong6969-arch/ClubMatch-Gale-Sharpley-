@@ -49,8 +49,11 @@ def an_danh_dau_vao(du_lieu):
     hs = [{"ma": doi[str(h.get("ma") or "").strip()], "hoTen": doi[str(h.get("ma") or "").strip()], "lop": "-",
            "nv": h.get("nv") or []} for h in du_lieu.get("hocSinh") or []]
     hs.sort(key=lambda h: h["ma"])
-    return {"dinhDang": du_lieu.get("dinhDang"), "buoi": du_lieu.get("buoi") or [], "clb": du_lieu.get("clb") or [],
-            "hocSinh": hs}, doi
+    an = {"dinhDang": du_lieu.get("dinhDang"), "buoi": du_lieu.get("buoi") or [], "clb": du_lieu.get("clb") or [],
+          "hocSinh": hs}
+    if du_lieu.get("giuCho"):          # DR1: chỗ giữ đi theo mã ẩn danh; không có thì gói y hệt trước
+        an["giuCho"] = [{"clb": g.get("clb"), "hs": doi[str(g.get("hs") or "").strip()]} for g in du_lieu["giuCho"]]
+    return an, doi
 
 
 def ket_qua_an_danh(rows, doi):
@@ -62,8 +65,8 @@ def ket_qua_an_danh(rows, doi):
 def goi_tu_kiem(du_lieu, rows):
     """Gói ẩn danh để ai cũng chạy lại được động cơ (BM4); trang tự kiểm và scripts/tu_kiem_ket_qua.py đọc nó.
     Không đổi được mã của một dòng thì trả None (lần xếp vẫn lưu, chỉ không có gói) thay vì để lộ mã gốc."""
-    an, doi = an_danh_dau_vao(du_lieu)
     try:
+        an, doi = an_danh_dau_vao(du_lieu)
         kq = ket_qua_an_danh(rows, doi)
     except KeyError:
         return None

@@ -546,6 +546,7 @@
       "moved": "{club} của {student}: vị trí {pos}/{total}",
       "restore": "Khôi phục tình huống mẫu",
       "choiceN": "Nguyện vọng {n}",
+      "scoreRange": "Điểm nằm trong khoảng 0 đến 10.",
       "scoreEmpty": "chưa thi"
     }
   },
@@ -717,7 +718,21 @@
       "goNut": "Gỡ",
       "ganChon": "Chọn giáo viên",
       "nhomTieuDe": "Nhóm dự trữ",
-      "nhomMoTa": "Chỗ giữ cho ban điều hành hoặc thành viên cũ. Nhập mỗi dòng một mã học sinh, hoặc cách nhau bằng dấu phẩy.",
+      "nhomMoTa": "Chỗ giữ cho ban điều hành hoặc thành viên cũ.",
+      "nhomClb": "Câu lạc bộ giữ chỗ",
+      "nhomChuaGan": "Nhóm này chưa giữ chỗ nào.",
+      "nhomGiuO": "Giữ chỗ ở {clb} ({cho} chỗ)",
+      "nhomNhieuHonCho": "Nhóm có nhiều thành viên hơn {cho} chỗ của {clb}. Xếp thử sẽ dừng nếu số thành viên chọn câu lạc bộ này vượt số chỗ.",
+      "nhomDoiClb": "Đổi câu lạc bộ",
+      "nhomLuuClb": "Lưu câu lạc bộ",
+      "nhomClbChonSau": "Chọn sau",
+      "nhomKhongGan": "Không giữ chỗ",
+      "nhomChuaGanHayChon": "Nhóm này chưa giữ chỗ nào. Hãy chọn câu lạc bộ cho nhóm.",
+      "nhomChonClb": "Chọn câu lạc bộ",
+      "nhomLuat": "Nhóm được xét trước ở câu lạc bộ đã chọn. Chỉ thành viên chọn câu lạc bộ đó mới được giữ chỗ. Điểm đạt vẫn áp dụng. Chỗ không dùng đến sẽ dành cho học sinh khác.",
+      "nhomDanHint": "Nhập mỗi dòng một mã học sinh hoặc cách nhau bằng dấu phẩy.",
+      "nhomBot": "Bớt thành viên",
+      "nhomBotNut": "Bớt khỏi nhóm",
       "nhomTen": "Tên nhóm",
       "nhomMa": "Mã học sinh",
       "nhomTaoNut": "Tạo nhóm",
@@ -932,6 +947,7 @@
     "loi": {
       "khong_du_quyen": "Tài khoản này không có quyền thực hiện việc đó.",
       "truong_chua_hoat_dong": "Trường chưa được ClubMatch duyệt.",
+      "giu_cho_vuot_cho": "{clb} có {suc_chua} chỗ nhưng có tới {n} học sinh được giữ chỗ đã chọn câu lạc bộ này. Hãy bớt thành viên trong nhóm dự trữ hoặc tăng số chỗ trước khi sang giai đoạn sau.",
       "chuyen_khong_hop_le": "Không chuyển thẳng từ giai đoạn {tu} sang {den} được.",
       "chua_co_ngay": "Chưa có buổi nào. Thêm ít nhất một buổi.",
       "chua_co_clb": "Chưa có câu lạc bộ nào. Thêm ít nhất một câu lạc bộ.",
@@ -1049,6 +1065,7 @@
       "qua_nhieu_lan_xep": "Đã xếp {toi_da} lần trong một giờ qua. Đợi một lúc rồi thử lại.",
       "khong_phai_lan_moi_nhat": "Chỉ chọn được lần xếp mới nhất. Muốn dùng kết quả cũ thì xếp lại: dữ liệu giống nhau sẽ ra kết quả giống nhau.",
       "du_lieu_da_doi": "Câu lạc bộ, chỉ tiêu, học sinh, nguyện vọng hoặc điểm đã thay đổi sau lần xếp này. Hãy xếp lại rồi chọn lần mới.",
+      "fa_giu_cho_vuot_suc_chua": "Câu lạc bộ {clb} có {suc_chua} chỗ nhưng có tới {n} học sinh được giữ chỗ đã chọn câu lạc bộ này. Hãy bớt thành viên trong nhóm dự trữ hoặc tăng số chỗ.",
       "khong_co_hoc_sinh": "Trường chưa có học sinh nào đang học để xếp.",
       "dk_chot_seed_sai": "Hạt giống bốc thăm không hợp lệ.",
       "phan_hoi_da_dong": "Đã hết thời gian gửi phản hồi cho học kỳ này.",
@@ -1726,7 +1743,11 @@
     "coPhieuMa": "Bạn có phiếu mã của thầy cô?",
     "vaoBangMa": "Vào bằng mã cá nhân",
     "laQuanTri": "Thầy cô muốn dùng cho trường mình?",
-    "dangKyTruong": "Đăng ký trường mới"
+    "dangKyTruong": "Đăng ký trường mới",
+    "tu": {
+      "truong": "Đăng nhập để đăng ký trường. Đăng nhập xong, bạn tới thẳng mẫu đăng ký.",
+      "phu-huynh": "Đăng nhập để vào trang phụ huynh, rồi nhập mã con bạn đã tạo."
+    }
   },
   "errors": {
     "auth": {
@@ -3638,7 +3659,7 @@
     "thietYeu": "Thiết yếu",
     "thietYeuMoTa": "Để đăng nhập, bảo mật, nhận ra thiết bị và nhớ chế độ sáng / đêm. Luôn bật vì thiếu thì trang không chạy được.",
     "doLuong": "Đo lường truy cập (PostHog)",
-    "doLuongMoTa": "Ghi lại trang bạn xem (không kèm phần sau dấu ? và #), loại trình duyệt, loại thiết bị lỗi của trang, và ba mốc: vào bằng mã, mở phiếu, nộp phiếu. Không dùng cookie, không lập hồ sơ, không ghi từng cú nhấp hay nội dung bạn nhập. Mặc định: tắt.",
+    "doLuongMoTa": "Ghi lại trang bạn xem (không kèm phần sau dấu ? và #), loại trình duyệt, loại thiết bị, lỗi của trang, và ba mốc: vào bằng mã, mở phiếu, nộp phiếu. Không dùng cookie, không lập hồ sơ, không ghi từng cú nhấp hay nội dung bạn nhập. Mặc định: tắt.",
     "gpc": "Trình duyệt của bạn đang gửi tín hiệu «không theo dõi» nên đo lường luôn tắt.",
     "chinhSach": "Xem <privacy>Chính sách quyền riêng tư</privacy>.",
     "moLai": "Cài đặt cookie",
