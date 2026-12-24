@@ -506,7 +506,7 @@
       "reset": "Làm lại",
       "speed": "Tốc độ",
       "slow": "Chậm",
-      "normal": "Vừa",
+      "normal": "Trung bình",
       "fast": "Nhanh",
       "dockLabel": "Điều khiển nhanh"
     },
@@ -998,7 +998,7 @@
       "cau_hoi_khong_hop_le": "Câu hỏi chưa hợp lệ. Kiểm tra nội dung, các lựa chọn và đáp án.",
       "co_cau_sai": "Số câu mỗi độ khó phải là số nguyên từ 0 trở lên, tổng ít nhất là 1.",
       "cau_thieu_noi_dung": "Câu hỏi cần có nội dung (tối đa 1000 ký tự).",
-      "cau_do_kho_sai": "Độ khó phải là Dễ, Vừa hoặc Khó.",
+      "cau_do_kho_sai": "Độ khó phải là Dễ, Trung bình hoặc Khó.",
       "cau_nhom_sai": "Tên nhóm chỉ gồm chữ, số, dấu chấm, gạch ngang, gạch dưới (tối đa 64 ký tự).",
       "cau_diem_sai": "Điểm của câu là số nguyên từ 1 đến 10.",
       "cau_so_dap_an_sai": "Câu trắc nghiệm cần từ 2 đến 6 lựa chọn, không để trống lựa chọn nào.",
@@ -2019,7 +2019,7 @@
     },
     "doKho": {
       "easy": "Dễ",
-      "medium": "Vừa",
+      "medium": "Trung bình",
       "hard": "Khó"
     },
     "chung": {
@@ -2040,7 +2040,7 @@
       "dong": "Đóng lúc",
       "gioVn": "Giờ Việt Nam. Học sinh phải bắt đầu làm trước giờ đóng.",
       "coCau": "Số câu theo độ khó",
-      "coCauHint": "Ví dụ: 4 dễ, 4 vừa, 2 khó. Mỗi học sinh nhận bộ khác nhau, cùng cơ cấu.",
+      "coCauHint": "Ví dụ: 4 dễ, 4 trung bình, 2 khó. Mỗi học sinh nhận bộ khác nhau, cùng cơ cấu.",
       "buoiDau": "Buổi sinh hoạt đầu có bài thử nhanh tương tự không?",
       "buoiDauHint": "Chỉ chọn Có nếu câu lạc bộ thật sự làm. Học sinh thấy thông báo này trước khi vào bài.",
       "nguongNhanh": "Ngưỡng trả lời quá nhanh (giây)",
