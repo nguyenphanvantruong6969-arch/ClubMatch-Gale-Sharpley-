@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { huyXacNhanAction, xacNhanThamGiaAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
@@ -15,7 +16,7 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
       {canXacNhan > 0 && (
         <form action={xacNhanThamGiaAction} className="row-actions">
           {an}
-          <button className="btn btn-secondary" type="submit">{t("xacNhanCaLop")}</button>
+          <NutGui className="btn btn-secondary">{t("xacNhanCaLop")}</NutGui>
         </form>
       )}
       <ul className="notice-list">
@@ -34,13 +35,13 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
                 {(!h.da_xac_nhan || h.co_thay_doi) && (
                   <form action={xacNhanThamGiaAction}>
                     {an}<input type="hidden" name="ms" value={h.membership_id} />
-                    <button className="link-btn" type="submit" aria-label={`${t("xacNhan")}: ${ten}`}>{t("xacNhan")}</button>
+                    <NutGui className="link-btn" aria-label={`${t("xacNhan")}: ${ten}`}>{t("xacNhan")}</NutGui>
                   </form>
                 )}
                 {h.record_id && (
                   <form action={huyXacNhanAction}>
                     {an}<input type="hidden" name="record" value={h.record_id} />
-                    <button className="link-btn" type="submit" aria-label={`${t("huy")}: ${ten}`}>{t("huy")}</button>
+                    <NutGui className="link-btn" aria-label={`${t("huy")}: ${ten}`}>{t("huy")}</NutGui>
                   </form>
                 )}
               </div>

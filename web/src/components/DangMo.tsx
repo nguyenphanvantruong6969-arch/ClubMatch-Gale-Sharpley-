@@ -20,9 +20,19 @@ export default function DangMo() {
       const [tu, luc] = [location.href, Date.now()];
       nhip = window.setInterval(() => { if (location.href !== tu || Date.now() - luc > CHO_TOI_DA) bo(); }, 100);
     };
+    // Biểu mẫu lọc / tìm (GET) cũng đưa sang trang mới: giữ dấu trên nút vừa bấm.
+    const gui = (e: SubmitEvent) => {
+      const f = e.target as HTMLFormElement;
+      if (e.defaultPrevented || f.method !== "get" || !(e.submitter instanceof HTMLElement)) return;
+      bo();
+      dangMo = e.submitter;
+      dangMo.setAttribute("data-dang-mo", "");
+      nhip = window.setTimeout(bo, CHO_TOI_DA);
+    };
     document.addEventListener("click", bam);
+    document.addEventListener("submit", gui);
     window.addEventListener("pageshow", bo); // quay lại bằng nút Back: trang cũ được giữ nguyên, phải bỏ dấu
-    return () => { bo(); document.removeEventListener("click", bam); window.removeEventListener("pageshow", bo); };
+    return () => { bo(); document.removeEventListener("click", bam); document.removeEventListener("submit", gui); window.removeEventListener("pageshow", bo); };
   }, []);
   return null;
 }

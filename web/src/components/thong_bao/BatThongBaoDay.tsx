@@ -1,6 +1,7 @@
 "use client";
 
 // NF3: bật / tắt thông báo đẩy trên máy này (Web Push). Chỉ hỏi quyền khi người dùng bấm nút.
+import NutGui from "@/components/ui/NutGui";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -84,8 +85,8 @@ export default function BatThongBaoDay() {
     <div className="hang-gap-ds">
       <HangGap nhom="tb" ten={t("tieuDe")} tinhTrang={tt === "da_bat" ? t("dangBat") : tt === "chua_bat" ? t("chuaBat") : undefined}>
         <p className="muted" aria-live="polite">{t(`trangThai.${tt}`)}</p>
-        {tt === "chua_bat" && <button type="button" className="btn btn-secondary d-gon" onClick={bat} disabled={ban}>{t("bat")}</button>}
-        {tt === "da_bat" && <button type="button" className="link-btn d-gon" onClick={tat} disabled={ban}>{t("tat")}</button>}
+        {tt === "chua_bat" && <NutGui type="button" className="btn btn-secondary d-gon" onClick={bat} dang={ban}>{t("bat")}</NutGui>}
+        {tt === "da_bat" && <NutGui type="button" className="link-btn d-gon" onClick={tat} dang={ban}>{t("tat")}</NutGui>}
         {loi && <p role="alert">{t("loi")}</p>}
       </HangGap>
     </div>

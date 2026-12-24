@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { DO_KHO, type CoCau, type LoaiThuThach } from "@/lib/thu_thach/ngan_hang";
 import { oTuNgayGio } from "@/lib/thu_thach/form";
 import type { ThuThach } from "@/lib/thu_thach/du_lieu";
@@ -95,7 +96,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
         )}
       </MoKhiSai>
       <div className="row-actions">
-        <button className={gia ? "btn btn-secondary" : "btn btn-primary"} type="submit">{gia ? t("cd.luu") : t("cd.tao")}</button>
+        <NutGui className={gia ? "btn btn-secondary" : "btn btn-primary"}>{gia ? t("cd.luu") : t("cd.tao")}</NutGui>
       </div>
     </form>
   );

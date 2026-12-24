@@ -21,7 +21,7 @@
   transition-duration: 0s;
 }
 /* Liên kết vừa bấm giữ lớp phủ tới khi trang sau hiện (DangMo.tsx). */
-:root a[data-dang-mo] { --bam: 1; transition-duration: 0s; cursor: progress; }
+:root [data-dang-mo] { --bam: 1; transition-duration: 0s; cursor: progress; }
 /* Chữ bấm được đổi sang màu chữ chính để vẫn rõ trên lớp phủ. */
 :root :where(a[href]:not(.btn, .skip-link, .brand), .link-btn):active, :root a[data-dang-mo]:not(.btn, .skip-link, .brand) { color: var(--text); }
 

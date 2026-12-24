@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import {
   noiHoSoAction, suaBanGiaoAction, tachHoSoAction, themBanGiaoAction, xoaBanGiaoAction,
@@ -41,7 +42,7 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
             {truong}<input type="hidden" name="id" value={g.id} />
             {o(g.id, g)}
             <p className="hint">{tt("nhac")}</p>
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{tt("luuSua")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{tt("luuSua")}</NutGui></div>
           </form>
           <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
             nhan={{ xoa: tt("xoa"), xacNhan: tt("xacNhanXoa"), huy: tt("huy"), cauHoi: tt("cauHoiXoa") }} />
@@ -85,7 +86,7 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
               {truong}
               <p className="hint">{tt("nhac")}</p>
               {o("moi")}
-              <div className="row-actions"><button className="btn btn-primary" type="submit">{tt("them")}</button></div>
+              <div className="row-actions"><NutGui className="btn btn-primary">{tt("them")}</NutGui></div>
             </form>
           </details>
         )}
@@ -125,7 +126,7 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
                       {d.ung_vien.map((u) => <option key={u.goc_id} value={u.goc_id}>{u.name} ({u.ky})</option>)}
                     </select>
                   </div>
-                  <div className="row-actions"><button className="btn btn-secondary" type="submit">{tt("noi")}</button></div>
+                  <div className="row-actions"><NutGui className="btn btn-secondary">{tt("noi")}</NutGui></div>
                 </form>
               )}
               {d.ky.length > 1 && (

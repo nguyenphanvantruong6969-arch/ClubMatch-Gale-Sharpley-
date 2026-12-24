@@ -2,9 +2,6 @@
    Mọi chuyển động nằm trong `prefers-reduced-motion: no-preference`; ngoài ra chỉ đổi màu / bóng. */
 
 @layer components {
-  /* Nút đang xử lý: giữ chiều rộng, không nhấp được, con trỏ báo chờ. */
-  .btn[aria-busy="true"], .btn[aria-disabled="true"] { cursor: progress; opacity: 0.75; }
-  .btn[disabled]:not([aria-busy]) { cursor: not-allowed; opacity: 0.55; }
 
   .theme-btn {
     display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--tap); min-block-size: var(--tap);
@@ -141,4 +138,24 @@
   [data-giu-yen]::view-transition-old(root) { animation: none; }
   [data-giu-yen]::view-transition-new(root) { animation: 260ms ease both px-hien; mix-blend-mode: normal; }
   ::view-transition { pointer-events: none; }
+}
+
+/* PX30: ba trạng thái của nút, ngoài @layer để áp cho mọi loại nút.
+   Tắt: một cặp xám chung, không dùng opacity (chữ vẫn đủ tương phản: --text-2 trên --surface-3). */
+:is(.btn, .icon-btn, .link-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { cursor: not-allowed; }
+:is(.btn, .icon-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: var(--surface-3); color: var(--text-2); border-color: var(--border); }
+.link-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { color: var(--text-2); text-decoration: none; }
+/* Đang xử lý: giữ bậc màu của cú bấm, chữ và kích thước không đổi; vòng quay nằm trong phần đệm, cạnh chữ. */
+:is(.btn, .link-btn)[aria-busy="true"] { --bam: 1; cursor: progress; }
+.nut-chu { position: relative; display: inline-flex; align-items: center; gap: inherit; }
+.nut-cho {
+  position: absolute; inset-inline-end: calc(100% + 0.3rem); inline-size: 0.75em; block-size: 0.75em; border-radius: 50%;
+  border: 2px solid currentColor; border-inline-end-color: transparent; animation: nut-hien 1ms 200ms both;
+}
+/* Chữ bấm được không có phần đệm: vòng quay đứng sau chữ. */
+.link-btn .nut-cho { inset-inline: calc(100% + 0.3rem) auto; }
+@keyframes nut-hien { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nut-cho { animation: nut-hien 1ms 200ms both, nut-quay 800ms 200ms linear infinite; }
+  @keyframes nut-quay { to { rotate: 1turn; } }
 }

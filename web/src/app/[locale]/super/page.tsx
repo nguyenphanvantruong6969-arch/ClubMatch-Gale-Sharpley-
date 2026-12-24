@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -57,7 +58,7 @@ export default async function Page({ params, searchParams }: {
           <form action={datCheDoAction} className="consent-form">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="bat" value="0" />
-            <button type="submit" className="btn btn-secondary">{t("tat")}</button>
+            <NutGui className="btn btn-secondary">{t("tat")}</NutGui>
           </form>
         </div>
       )}
@@ -74,7 +75,7 @@ export default async function Page({ params, searchParams }: {
                     <form action={dongMoKhoaAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={k.id} />
-                      <button type="submit" className="link-btn">{tk("dong")}</button>
+                      <NutGui className="link-btn">{tk("dong")}</NutGui>
                     </form>
                   </li>
                 ))}
@@ -99,7 +100,7 @@ export default async function Page({ params, searchParams }: {
                     <input id="mk-ly-do" name="ly_do" type="text" required minLength={LY_DO_MO_KHOA.min} maxLength={LY_DO_MO_KHOA.max} />
                     <span className="hint">{tk("lyDoGoiY")}</span>
                   </div>
-                  <button type="submit" className="btn btn-secondary">{tk("mo")}</button>
+                  <NutGui className="btn btn-secondary">{tk("mo")}</NutGui>
                 </form>
               </HangGap>
             )}
@@ -113,7 +114,7 @@ export default async function Page({ params, searchParams }: {
                     <label htmlFor="ly-do">{t("lyDoNhan")}</label>
                     <input id="ly-do" name="ly_do" type="text" maxLength={LY_DO_TOI_DA} placeholder={t("lyDoGoiY")} />
                   </div>
-                  <button type="submit" className="btn btn-secondary">{t("bat")}</button>
+                  <NutGui className="btn btn-secondary">{t("bat")}</NutGui>
                 </form>
               </HangGap>
             )}

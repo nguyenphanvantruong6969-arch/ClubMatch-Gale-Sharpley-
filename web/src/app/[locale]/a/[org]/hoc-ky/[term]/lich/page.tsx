@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -93,7 +94,7 @@ export default async function Page({ params, searchParams }: {
             </table>
           </div>
           <p className="hint">{t("lich.goiY")}</p>
-          <div className="row-actions"><button className="btn btn-primary" type="submit">{t("lich.luu")}</button></div>
+          <div className="row-actions"><NutGui className="btn btn-primary">{t("lich.luu")}</NutGui></div>
         </form>
       )}
     </div>

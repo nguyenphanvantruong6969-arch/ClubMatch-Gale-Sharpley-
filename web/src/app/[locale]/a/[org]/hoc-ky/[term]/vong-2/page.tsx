@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -110,14 +111,14 @@ export default async function Page({ params, searchParams }: {
               {(trangThai === null || trangThai === "dong") && (
                 <form id="v2-mo" action={moVong2Action}>
                   {hidden}
-                  <button type="submit" className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</button>
+                  <NutGui className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</NutGui>
                 </form>
               )}
               {trangThai === "mo" && (
-                <form action={dongVong2Action} className="row-actions">{hidden}<button type="submit" className="btn btn-primary">{b("admin.dong")}</button><span className="muted">{b("admin.dongGhiChu")}</span></form>
+                <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b("admin.dong")}</NutGui><span className="muted">{b("admin.dongGhiChu")}</span></form>
               )}
               {trangThai === "dong" && (
-                <form action={xepVong2Action} className="row-actions">{hidden}<button type="submit" className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</button><span className="muted">{b("admin.xepGhiChu")}</span></form>
+                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</NutGui><span className="muted">{b("admin.xepGhiChu")}</span></form>
               )}
             </div>
           )}
@@ -146,7 +147,7 @@ export default async function Page({ params, searchParams }: {
                   <form action={congBoVong2Action} className="row-actions">
                     {hidden}
                     <input type="hidden" name="run" value={moi!.id} />
-                    <button type="submit" className="btn btn-primary">{b("admin.congBo")}</button>
+                    <NutGui className="btn btn-primary">{b("admin.congBo")}</NutGui>
                     <span className="muted">{b("admin.congBoGhiChu")}</span>
                   </form>
                 )}

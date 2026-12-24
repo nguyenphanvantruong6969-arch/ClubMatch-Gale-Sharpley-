@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { diemDanhHoAction, duyetNhapAction, guiNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
@@ -107,7 +108,7 @@ export default async function Page({ params, searchParams }: {
                     </tbody>
                   </table>
                 </div>
-                <div className="row-actions"><button className="btn btn-primary" type="submit">{d("luu")}</button></div>
+                <div className="row-actions"><NutGui className="btn btn-primary">{d("luu")}</NutGui></div>
               </form>
             )}
           </section>
@@ -126,7 +127,7 @@ export default async function Page({ params, searchParams }: {
                 <label htmlFor="noi_dung">{t("noiDungNhan")}</label>
                 <textarea id="noi_dung" name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={4} />
               </div>
-              <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("guiNhap")}</button></div>
+              <div className="row-actions"><NutGui className="btn btn-secondary">{t("guiNhap")}</NutGui></div>
             </form>
             {x.nhap.length > 0 && (
               <ul className="notice-list">
@@ -137,7 +138,7 @@ export default async function Page({ params, searchParams }: {
                     <p className="muted">{t("choDuyet")}</p>
                     <form action={duyetNhapAction} className="notice-actions">
                       {chung}{an("nhap", n.id)}{an("gui", "0")}
-                      <button className="link-btn" type="submit">{t("rut")}</button>
+                      <NutGui className="link-btn">{t("rut")}</NutGui>
                     </form>
                   </li>
                 ))}

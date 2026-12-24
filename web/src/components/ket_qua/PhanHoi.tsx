@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { guiPhanHoiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
@@ -21,10 +22,10 @@ export default async function PhanHoi({ locale, org, termId, traLoi }: { locale:
                 <input type="hidden" name="term" value={termId} />
                 <input type="hidden" name="cau" value={c} />
                 <input type="hidden" name="gia_tri" value={v} />
-                <button type="submit" aria-pressed={traLoi[c] === v}
+                <NutGui aria-pressed={traLoi[c] === v}
                   className="btn btn-secondary">
                   {t(`phanHoi.cau.${c}.${v}` as never)}
-                </button>
+                </NutGui>
               </form>
             ))}
           </div>

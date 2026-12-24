@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import NutGui from "@/components/ui/NutGui";
 import { docDanhSach, type DongNhap, type KetQuaDoc } from "@/lib/thanh_vien/csv";
 import type { Kq } from "@/lib/db/rest";
 import type { KetQuaNhap } from "@/lib/thanh_vien/du_lieu";
@@ -61,7 +62,7 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
         <textarea id="dan" rows={6} value={van} onChange={(ev) => setVan(ev.target.value)} placeholder={"email,ho_ten,lop,ma_hoc_sinh\nan.nguyen@truong.edu.vn,Nguyễn An,10A1,HS001"} />
         <span className="hint">{chu.danHint}</span>
       </div>
-      <button type="button" className="btn btn-secondary" disabled={dang || van.trim() === ""} onClick={() => xemTruoc(van)}>{chu.xemTruoc}</button>
+      <NutGui type="button" className="btn btn-secondary" dang={dang} disabled={van.trim() === ""} onClick={() => xemTruoc(van)}>{chu.xemTruoc}</NutGui>
 
       {phan && (
         <div aria-live="polite" style={{ display: "grid", gap: "var(--s-sm)", width: "100%" }}>
@@ -100,7 +101,7 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
               {[...loiDong.keys()].filter((d) => d > HIEN).length > 0 && (
                 <ul>{[...loiDong.entries()].filter(([d]) => d > HIEN).slice(0, 50).map(([d, l]) => (<li key={d}>{chu.dong} {d}: {l.join("; ")}</li>))}</ul>
               )}
-              <button type="button" className="btn btn-primary" disabled={!sanSang || dang} onClick={ghi}>{thay(chu.nhap, { n: phan.kq.rows.length })}</button>
+              <NutGui type="button" className="btn btn-primary" dang={dang} disabled={!sanSang} onClick={ghi}>{thay(chu.nhap, { n: phan.kq.rows.length })}</NutGui>
             </>
           )}
         </div>

@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -62,7 +63,7 @@ export default async function Page({ params, searchParams }: {
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="org" value={org} />
           <input type="hidden" name="term" value={term} />
-          <button type="submit" className="btn btn-primary">{t("tienDo.nhacNut")}</button>
+          <NutGui className="btn btn-primary">{t("tienDo.nhacNut")}</NutGui>
           <span className="muted">{t("tienDo.nhacGhiChu")}</span>
         </form>
       )}

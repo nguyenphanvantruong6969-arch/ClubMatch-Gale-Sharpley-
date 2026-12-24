@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import { dangThongBaoAction, xoaThongBaoAction } from "@/app/[locale]/t/[org]/thong-bao-clb/actions";
@@ -39,7 +40,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
             <span className="hint">{t("goiY", { n: TOI_DA_24_GIO })}</span>
           </div>
           <div className="row-actions">
-            <button className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} type="submit" disabled={d.clb.so_em === 0}>{t("gui", { n: d.clb.so_em })}</button>
+            <NutGui className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} disabled={d.clb.so_em === 0}>{t("gui", { n: d.clb.so_em })}</NutGui>
           </div>
         </form>
   );
@@ -75,8 +76,8 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                     <textarea id={`nd-${x.id}`} name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={4} defaultValue={x.noi_dung} />
                   </div>
                   <div className="row-actions">
-                    {mo && <button className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"} type="submit" name="gui" value="1">{t("gui", { n: d.clb.so_em })}</button>}
-                    <button className="link-btn" type="submit" name="gui" value="0" formNoValidate>{t("boNhap")}</button>
+                    {mo && <NutGui className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"} name="gui" value="1">{t("gui", { n: d.clb.so_em })}</NutGui>}
+                    <NutGui className="link-btn" name="gui" value="0" formNoValidate>{t("boNhap")}</NutGui>
                   </div>
                 </form>
               </li>
@@ -112,7 +113,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                       {x.xoa_duoc && (
                         <form action={xoaThongBaoAction}>
                           {chung}{an("id", x.id)}
-                          <button className="link-btn" type="submit">{t("xoa")}</button>
+                          <NutGui className="link-btn">{t("xoa")}</NutGui>
                         </form>
                       )}
                     </div>

@@ -1,5 +1,6 @@
 "use client";
 import { useId, useState } from "react";
+import NutGui from "@/components/ui/NutGui";
 import { boMaMoi, DO_DAI_MA_MOI, trangThaiGo } from "@/lib/thanh_vien/ma_moi";
 
 /**
@@ -34,7 +35,7 @@ export default function OMaMoi(p: {
           {tt === "rong" ? "" : bao}
         </span>
       </div>
-      <button type="submit" className="btn btn-primary" disabled={tt !== "du"}>{p.nut}</button>
+      <NutGui className="btn btn-primary" disabled={tt !== "du"}>{p.nut}</NutGui>
     </>
   );
 }

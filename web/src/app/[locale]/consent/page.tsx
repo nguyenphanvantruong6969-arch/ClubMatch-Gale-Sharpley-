@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DraftBanner from "@/components/DraftBanner";
 import { Link, redirect } from "@/i18n/navigation";
@@ -53,7 +54,7 @@ export default async function Page({ params, searchParams }: {
           <input type="checkbox" name="dong_y" value="1" required />
           <span>{t("tick")}</span>
         </label>
-        <button type="submit" className="btn btn-primary">{t("nut")}</button>
+        <NutGui className="btn btn-primary">{t("nut")}</NutGui>
         <p className="muted small">{t("phienBan", { v: PHIEN_BAN_DIEU_KHOAN })}</p>
       </form>
     </div>

@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -122,7 +123,7 @@ export default async function Page({ params, searchParams }: {
                               <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
                               <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t("kq.lyDo")}</label>
                               <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
-                              <button className="link-btn" type="submit" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</button>
+                              <NutGui className="link-btn" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</NutGui>
                             </form>
                           </details>
                         </td>
@@ -142,7 +143,7 @@ export default async function Page({ params, searchParams }: {
             <form action={phanCongChamAction}>
               <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
               <input type="hidden" name="challengeId" value={thuThach.id} />
-              <button className="btn btn-secondary" type="submit" disabled={!choCham}>{t("kq.phanCong")}</button>
+              <NutGui className="btn btn-secondary" disabled={!choCham}>{t("kq.phanCong")}</NutGui>
             </form>
           </HangGap>
         )}

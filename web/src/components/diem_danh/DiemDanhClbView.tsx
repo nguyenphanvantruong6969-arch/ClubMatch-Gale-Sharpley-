@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import { luuDiemDanhAction, traChoDoVangAction } from "@/app/[locale]/t/[org]/diem-danh/actions";
@@ -85,7 +86,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             <form action={xoaBuoiHoAction} className="row-actions">
               {chung}{an("ngay", ngayChon)}{an("trang", "buoi")}
               <span className="muted">{t("banGhi")}</span>
-              <button className="btn btn-secondary" type="submit">{t("xoaBuoi")}</button>
+              <NutGui className="btn btn-secondary">{t("xoaBuoi")}</NutGui>
             </form>
           )}
           <form action={luuDiemDanhAction}>
@@ -119,7 +120,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                 </tbody>
               </table>
             </div>
-            <div className="row-actions"><button className="btn btn-primary" type="submit">{t("luu")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-primary">{t("luu")}</NutGui></div>
           </form>
           </>
           )}
@@ -143,7 +144,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                     <input type="checkbox" name="xac_nhan" value="1" required />{" "}
                     {t("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET })}
                   </label>
-                  <button className="btn btn-secondary" type="submit">{t("traCho")}</button>
+                  <NutGui className="btn btn-secondary">{t("traCho")}</NutGui>
                 </form>
               </li>
             ))}

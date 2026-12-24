@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DraftBanner from "@/components/DraftBanner";
@@ -90,7 +91,7 @@ export default async function Page({ params, searchParams }: {
                   <input type="checkbox" name="uy_quyen" value="1" required />
                   <span>{t("uyQuyen")}</span>
                 </label>
-                <button type="submit" className="btn btn-primary">{t("nut")}</button>
+                <NutGui className="btn btn-primary">{t("nut")}</NutGui>
               </form>
             </section>
           </div>

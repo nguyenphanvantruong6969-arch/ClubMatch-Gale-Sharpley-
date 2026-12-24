@@ -7,7 +7,8 @@
     "loading": "Đang tải trang",
     "dangTai": "Đang tải",
     "vanDangTai": "Vẫn đang tải trang.",
-    "taiLai": "Tải lại"
+    "taiLai": "Tải lại",
+    "dangXuLy": "Đang xử lý"
   },
   "nav": {
     "label": "Mục chính",
@@ -2261,10 +2262,8 @@
       "conCau": "Còn {giay} giây cho câu này",
       "sapHetGioCau": "Câu này sắp hết giờ",
       "moiCau": "Mỗi câu tối đa {giay} giây.",
-      "dangLuu": "Đang lưu",
       "luuTiep": "Lưu và sang câu tiếp",
-      "luuCuoi": "Lưu câu cuối",
-      "dangNop": "Đang nộp"
+      "luuCuoi": "Lưu câu cuối"
     },
     "xacNhan": {
       "title": "Đã trả lời hết các câu",
@@ -3552,7 +3551,6 @@
     "thua": "Mã dài hơn 16 ký tự. Hãy kiểm tra lại.",
     "kyTuLa": "Mã chỉ gồm chữ và số.",
     "nut": "Vào",
-    "dangVao": "Đang vào…",
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
     "dangNhapEmail": "Đăng nhập bằng email hoặc Google"
   },

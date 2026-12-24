@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 import DangKyOffline from "@/components/DangKyOffline";
 import { connection } from "next/server";
 import BangDongYCookie from "@/components/BangDongYCookie";
+import BaoDangXuLy from "@/components/BaoDangXuLy";
 import DangMo from "@/components/DangMo";
 import GiuCheDo from "@/components/GiuCheDo";
 import PhanTich from "@/components/PhanTich";
@@ -87,6 +88,7 @@ export default async function LocaleLayout({
           <BangDongYCookie />
           <DangKyOffline />
           <SuKienVao />
+          <BaoDangXuLy />
         </NextIntlClientProvider>
       </body>
     </html>

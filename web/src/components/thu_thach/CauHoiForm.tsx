@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { DO_KHO, TOI_DA_DAP_AN, type CauHoi, type LoaiThuThach } from "@/lib/thu_thach/ngan_hang";
 import type { Dich } from "@/lib/hoc_ky/loi";
 import type { CoSo } from "./CaiDatForm";
@@ -84,7 +85,7 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
       </MoKhiSai>
       {!khoa && (
         <div className="row-actions">
-          <button className={cau?.id ? "btn btn-secondary" : "btn btn-primary"} type="submit">{cau?.id ? t("cau.luu") : t("cau.them")}</button>
+          <NutGui className={cau?.id ? "btn btn-secondary" : "btn btn-primary"}>{cau?.id ? t("cau.luu") : t("cau.them")}</NutGui>
         </div>
       )}
     </form>

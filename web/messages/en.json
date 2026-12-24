@@ -7,7 +7,8 @@
     "loading": "Loading the page",
     "dangTai": "Loading",
     "vanDangTai": "Still loading the page.",
-    "taiLai": "Reload"
+    "taiLai": "Reload",
+    "dangXuLy": "Working"
   },
   "nav": {
     "label": "Main sections",
@@ -2261,10 +2262,8 @@
       "conCau": "{giay} seconds left on this question",
       "sapHetGioCau": "This question is about to time out",
       "moiCau": "Each question has at most {giay} seconds.",
-      "dangLuu": "Saving",
       "luuTiep": "Save and go to the next question",
-      "luuCuoi": "Save the last question",
-      "dangNop": "Submitting"
+      "luuCuoi": "Save the last question"
     },
     "xacNhan": {
       "title": "All questions answered",
@@ -3552,7 +3551,6 @@
     "thua": "The code is longer than 16 characters.",
     "kyTuLa": "The code has only letters and digits.",
     "nut": "Sign in",
-    "dangVao": "Signing in…",
     "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
     "dangNhapEmail": "Sign in with email or Google"
   },

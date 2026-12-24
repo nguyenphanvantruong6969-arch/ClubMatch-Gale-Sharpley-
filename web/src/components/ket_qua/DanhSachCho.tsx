@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { traChoAction, traLoiLoiMoiAction } from "@/app/[locale]/s/[org]/ket-qua/actions";
@@ -44,11 +45,11 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                 <div className="row-actions">
                   <form action={traLoiLoiMoiAction}>
                     {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "1")}
-                    <button className="btn btn-primary" type="submit">{t("cho.nhan")}</button>
+                    <NutGui className="btn btn-primary">{t("cho.nhan")}</NutGui>
                   </form>
                   <form action={traLoiLoiMoiAction}>
                     {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "0")}
-                    <button className="btn btn-secondary" type="submit">{t("cho.tuChoi")}</button>
+                    <NutGui className="btn btn-secondary">{t("cho.tuChoi")}</NutGui>
                   </form>
                 </div>
               </li>
@@ -75,7 +76,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                 <input type="checkbox" name="xac_nhan" value="1" required />{" "}
                 {t("cho.traChoXacNhan", { clb: tenClb(hienTai.get(n.id) ?? null), buoi: n.label })}
               </label>
-              <button className="btn btn-secondary" type="submit">{t("cho.traCho")}</button>
+              <NutGui className="btn btn-secondary">{t("cho.traCho")}</NutGui>
             </form>
           ))}
         </details>
