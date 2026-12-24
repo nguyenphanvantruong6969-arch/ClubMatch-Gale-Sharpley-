@@ -2852,7 +2852,7 @@
   },
   "phuHuynhEm": {
     "tieuDe": "Phụ huynh",
-    "lede": "Phụ huynh đã liên kết xem được câu lạc bộ và số buổi có mặt, nhưng không sửa được nguyện vọng hay bài làm. Phụ huynh có thể yêu cầu xoá dữ liệu của học sinh.",
+    "lede": "Phụ huynh đã liên kết xem được câu lạc bộ, số buổi có mặt và số buổi vắng, nhưng không sửa được nguyện vọng hay bài làm. Phụ huynh có thể yêu cầu xoá dữ liệu của học sinh.",
     "ma": {
       "tieuDe": "Mã liên kết",
       "buoc1": "Bấm Tạo mã mới.",
@@ -3780,7 +3780,7 @@
       "chuaDatKhongSo": "Nguyện vọng {nv}, {clb}: học sinh chưa đạt mốc điểm của câu lạc bộ."
     },
     "cho": "Học sinh đang đứng thứ {vt} trong danh sách chờ.",
-    "ghiChu": "Tóm tắt này chỉ dành cho học sinh có kết quả và không chứa thông tin của học sinh khác.",
+    "ghiChu": "Tóm tắt này lấy từ kết quả nhà trường đã công bố riêng cho học sinh, và không chứa thông tin của học sinh khác.",
     "tieuDeChuaCho": "Từng nguyện vọng được xét thế nào"
   },
   "ck": {
