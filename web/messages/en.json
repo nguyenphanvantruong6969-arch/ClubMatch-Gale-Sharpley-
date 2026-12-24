@@ -909,7 +909,8 @@
         "thanhVien": "Minimum members",
         "thuThach": "Challenge type",
         "diemSan": "Minimum score",
-        "trong": "Not filled in"
+        "trong": "Not filled in",
+        "daDien": "Filled in"
       },
       "diemDanh": "Take attendance",
       "soHs": "Students",
@@ -1688,7 +1689,10 @@
       "huyTieuDe": "Cancel this event",
       "lyDoHuy": "Reason",
       "huyGoiY": "Signed-up students are notified.",
-      "huyNut": "Cancel event"
+      "huyNut": "Cancel event",
+      "daXong": "Finished",
+      "coMat": "{n} of {m} present",
+      "suaTongKet": "Edit attendance and summary"
     },
     "hoatDong": {
       "tieuDe": "Your activities",
@@ -2036,19 +2040,20 @@
       "dong": "Closes at",
       "gioVn": "Vietnam time. Students must start before the closing time.",
       "coCau": "Questions per difficulty",
-      "coCauHint": "Each student gets a different set with the same number of easy, medium and hard questions. For example: 4 easy, 4 medium, 2 hard.",
+      "coCauHint": "For example 4 easy, 4 medium, 2 hard. Each student gets a different set with the same split.",
       "buoiDau": "Will the first session have a similar quick check?",
       "buoiDauHint": "Choose Yes only if the club will really do it. Students see this before they start.",
       "nguongNhanh": "Too-fast threshold (seconds)",
-      "nguongNhanhHint": "Students who answer faster than this are reminded to read carefully. Leave empty and the system works it out from finished attempts (at least 5; until then it uses 3 seconds).",
+      "nguongNhanhHint": "Students answering faster get a reminder to read carefully. Leave empty to calculate it from past attempts (3 seconds with fewer than 5).",
       "luu": "Save settings",
-      "tao": "Create challenge"
+      "tao": "Create challenge",
+      "nangCao": "Advanced settings"
     },
     "cau": {
       "loai": "Question type",
       "loaiMcq": "Multiple choice",
       "loaiSo": "Numeric answer",
-      "loaiHint": "Pick the type, then fill in the matching part below; the other part is ignored.",
+      "loaiHint": "The answer fields of the other type are ignored.",
       "noiDung": "Question text",
       "deMedia": "Submission instructions (for example: film a video under 30 seconds introducing an experiment)",
       "doKho": "Difficulty",
@@ -2064,7 +2069,8 @@
       "nhomHint": "Questions in a group ask one idea in different ways. Each set takes only one per group, so students sitting together do not get the same question.",
       "diem": "Points for this question",
       "luu": "Save question",
-      "them": "Add question"
+      "them": "Add question",
+      "tuyChon": "Variant group and points"
     },
     "soan": {
       "title": "Challenge: {clb}",
@@ -2090,7 +2096,13 @@
       "tep": "JSON file",
       "nhapNut": "Import",
       "xoaThuThach": "Delete this whole challenge",
-      "ketQua": "Results and grading"
+      "ketQua": "Results and grading",
+      "thoiGian": "Time",
+      "thoiGianGt": "{phut} minutes, {giay} seconds per question",
+      "soCauDe": "Questions per paper",
+      "suaCaiDat": "Edit settings",
+      "canThem": "To add before opening:",
+      "cauSai": "Some questions need fixing:"
     },
     "meo": {
       "title": "Writing good questions",
@@ -2129,7 +2141,7 @@
       "denHangDoi": "Blind grading queue",
       "khoaGiaiDoan": "The term is past the phase for grading, voiding questions or importing scores.",
       "tomTat": "Summary",
-      "ghiChuSoNhap": "Students below the mark keep their real score in the workbook; the allocation software applies the mark. Students who did not take the challenge have an empty score.",
+      "ghiChuSoNhap": "Scores below the pass mark are still written to the intake book. Not attempted stays blank.",
       "bang": "Score table",
       "ma": "Code",
       "ten": "Name",
@@ -2153,7 +2165,11 @@
       "lechTb": "The two graders differ by {lech} points on average ({cap} submissions have both scores, {cho} are still missing one).",
       "canhBaoLech": "The graders differ by more than 1.5 points on average. Consider agreeing on the criteria again.",
       "phanCong": "Assign graders to ungraded submissions",
-      "anDanh": "Videos and photos are graded blind. Teachers see names and codes only after every submission has a score; school admins see them at once."
+      "anDanh": "Videos and photos are graded blind. Teachers see names and codes only after every submission has a score; school admins see them at once.",
+      "boCau": "Remove question",
+      "canXemCau": "{n} to check",
+      "soCauPt": "{n} questions",
+      "conThieu": "{n} still need scores"
     },
     "csv": {
       "title": "Import scores from a CSV file",
@@ -2176,7 +2192,10 @@
       "quaDai": "The clip is {giay} seconds, over the 30-second limit, so by convention it scores 0.",
       "diem": "Score (0 to 10)",
       "luu": "Save score",
-      "sua": "Change score"
+      "sua": "Change score",
+      "tienDo": "Scored {n} of {m}",
+      "chuaCham": "Not scored",
+      "diemDaCham": "Score {diem}"
     }
   },
   "lamBai": {
@@ -2708,7 +2727,7 @@
     },
     "inPdf": "Print or save PDF",
     "taiExcel": "Download Excel",
-    "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog. Each club or class starts on a new page.",
+    "goiYIn": "Printing puts each class or club on its own page.",
     "soEm": "{n} students",
     "clbTrong": "No students in this club yet.",
     "trong": "You have no lists to view yet.",
@@ -2750,7 +2769,7 @@
   "diemDanh": {
     "tieuDe": "Attendance",
     "lede": "Choose a club to take attendance for each session.",
-    "ledeAdmin": "Attendance for every club this term. The last column counts students absent without leave in at least 2 of their last 3 sessions.",
+    "ledeAdmin": "Often absent: at least 2 unexcused absences in the last 3 sessions.",
     "veCong": "Back to the teacher page",
     "veDs": "Back to clubs",
     "veXep": "Back to allocation",
@@ -2787,7 +2806,7 @@
     },
     "lich": {
       "tieuDe": "Club calendar",
-      "moTa": "Download the schedule of your clubs to your phone. A saved calendar does not update by itself so download it again after cancelling a session.",
+      "moTa": "A downloaded calendar does not update itself.",
       "tai": "Download calendar (.ics)"
     },
     "thongBaoClb": {
@@ -2810,7 +2829,8 @@
       "co_mat": "Present",
       "vang": "No leave",
       "vang_phep": "Excused"
-    }
+    },
+    "viecKhac": "Also"
   },
   "lich": {
     "ics": {
@@ -3231,13 +3251,13 @@
   },
   "thongBaoClb": {
     "tieuDe": "Club notices",
-    "lede": "Send a short notice to every student in a club you run. Students cannot reply.",
+    "lede": "Students cannot reply.",
     "veCong": "Back to teacher home",
     "veDs": "Back to clubs",
     "chuaMo": "Notices can be sent only after results are published and before the term is archived.",
     "khongCoClb": "You do not run any club this term.",
     "soEm": "{n} students",
-    "ledeClb": "The {n} students in this club will see the notice in their bell and on their results page.",
+    "ledeClb": "{n} students see notices in the bell and on their results page.",
     "tieuDeNhan": "Title",
     "noiDungNhan": "Message",
     "goiY": "At most {n} notices every 24 hours. No attachments.",
@@ -3254,7 +3274,8 @@
     "nhapCho": "Officer drafts ({n})",
     "nhapCua": "Drafted by {ten}",
     "boNhap": "Discard draft",
-    "cuHon": "{n} older messages"
+    "cuHon": "{n} older messages",
+    "viet": "Write a notice"
   },
   "thongBaoDay": {
     "tieuDe": "Notifications on this device",
@@ -3318,7 +3339,7 @@
       "veXep": "Back to club allocation",
       "veCong": "Back",
       "inPdf": "Print or save as PDF",
-      "goiYIn": "To save a PDF, choose \"Save as PDF\" in the print dialog. Each slip prints on a new page.",
+      "goiYIn": "Each sheet prints on its own page.",
       "soPhieu": "{n} slips",
       "trong": "There are no slips to view yet.",
       "chuaCongBo": "No term has published results yet.",
@@ -3330,7 +3351,7 @@
       "lop": "Class",
       "chuaCoCho": "No place in this session.",
       "dacChon": "Result: {clb}",
-      "chonNv": "{clb} · choice {nv}",
+      "chonNv": "{clb}, choice {nv}",
       "chonTuDo": "{clb} (Free club)",
       "chuThich": "This slip records the published result and does not change it. If the data is wrong, send a data error report before the deadline."
     },

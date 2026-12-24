@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <div className="wrap page portal">
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
+        <p className="eyebrow">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("ledeAdmin")}</p>
       </div>

@@ -7,6 +7,9 @@ import { GHI_CHU_MAX, NHAN_O, O_GHI_CHU, type GhiChu, type HoSo } from "@/lib/ph
 import HangClb from "./HangClb";
 import { phanTram } from "@/lib/phan_bo/tinh_hinh";
 
+/** Số ghi chú hiện đủ; cũ hơn thì gấp thành hàng. */
+const SO_GHI_MO = 2;
+
 /** QL2: lịch sử theo học kỳ và ghi chú bàn giao của một CLB; dùng chung cho admin (`ve="a"`) và giáo viên (`ve="t"`). */
 export default async function HoSoClbView({ locale, org, term, ve, d }: {
   locale: string; org: string; term: string; ve: "a" | "t"; d: HoSo;
@@ -23,6 +26,30 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
     </div>
   ));
 
+  const noiDung = (g: GhiChu) => (
+    <>
+      <p className="hang-phu num">{g.tac_gia && <span>{g.tac_gia} </span>}<span>{fmt.format(new Date(g.created_at))}</span></p>
+      <dl className="ghi-o">
+        {O_GHI_CHU.filter((k) => g[k]).map((k) => (
+          <div key={k}><dt>{tt(NHAN_O[k])}</dt><dd className="giu-dong">{g[k]}</dd></div>
+        ))}
+      </dl>
+      {g.duoc_sua && (
+        <details className="gy-mo ghi-sua">
+          <summary>{tt("sua")}</summary>
+          <form action={suaBanGiaoAction} className="form-grid">
+            {truong}<input type="hidden" name="id" value={g.id} />
+            {o(g.id, g)}
+            <p className="hint">{tt("nhac")}</p>
+            <div className="row-actions"><button className="btn btn-secondary" type="submit">{tt("luuSua")}</button></div>
+          </form>
+          <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
+            nhan={{ xoa: tt("xoa"), xacNhan: tt("xacNhanXoa"), huy: tt("huy"), cauHoi: tt("cauHoiXoa") }} />
+        </details>
+      )}
+    </>
+  );
+
   const coKhaoSatAn = d.ky.some((k) => k.so_em !== null && !k.khao_sat);
 
   return (
@@ -30,37 +57,29 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
       <section className="section" aria-labelledby="hs-ghi">
         <h2 id="hs-ghi">{tt("ghiChu")}</h2>
         {d.ghi_chu.length === 0 ? <p>{tt("chuaCoGhiChu")}</p> : (
-          <ul className="hang-ds">
-            {d.ghi_chu.map((g) => (
-              <li key={g.id} className="ghi">
-                <h3 className="hang-ten">{g.ky}</h3>
-                <p className="hang-phu num">{g.tac_gia && <span>{g.tac_gia} </span>}<span>{fmt.format(new Date(g.created_at))}</span></p>
-                <dl className="ghi-o">
-                  {O_GHI_CHU.filter((k) => g[k]).map((k) => (
-                    <div key={k}><dt>{tt(NHAN_O[k])}</dt><dd className="giu-dong">{g[k]}</dd></div>
-                  ))}
-                </dl>
-                {g.duoc_sua && (
-                  <div className="row-actions">
-                    <details className="gy-mo ghi-sua">
-                      <summary>{tt("sua")}</summary>
-                      <form action={suaBanGiaoAction} className="form-grid">
-                        {truong}<input type="hidden" name="id" value={g.id} />
-                        {o(g.id, g)}
-                        <p className="hint">{tt("nhac")}</p>
-                        <div className="row-actions"><button className="btn btn-secondary" type="submit">{tt("luuSua")}</button></div>
-                      </form>
-                    </details>
-                    <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
-                      nhan={{ xoa: tt("xoa"), xacNhan: tt("xacNhanXoa"), huy: tt("huy"), cauHoi: tt("cauHoiXoa") }} />
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="hang-ds luoi-the">
+              {d.ghi_chu.slice(0, SO_GHI_MO).map((g) => (
+                <li key={g.id} className="ghi">
+                  <h3 className="hang-ten">{g.ky}</h3>
+                  {noiDung(g)}
+                </li>
+              ))}
+            </ul>
+            {d.ghi_chu.length > SO_GHI_MO && (
+              <div className="hang-gap-ds ds-rong">
+                {d.ghi_chu.slice(SO_GHI_MO).map((g) => (
+                  <details key={g.id} className="hang-gap hang-muc">
+                    <summary><span>{g.ky}</span><span className="hang-gap-tt">{g.tac_gia}</span></summary>
+                    <div className="hang-gap-than ghi">{noiDung(g)}</div>
+                  </details>
+                ))}
+              </div>
+            )}
+          </>
         )}
         {d.them_duoc && (
-          <details className="gy-mo" open={d.ghi_chu.length === 0}>
+          <details className="gy-mo">
             <summary>{tt("themTieuDe")}</summary>
             <form action={themBanGiaoAction} className="form-grid">
               {truong}

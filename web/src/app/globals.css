@@ -829,6 +829,36 @@
     /* Liên kết nhảy xuống việc của buổi chỉ cần khi chúng nằm dưới bảng. */
     .lk-viec { display: none; }
   }
+  /* GG1 (C): hàng gấp của một danh sách (câu hỏi, thông báo): chữ thường, tên chiếm chỗ trống, tình trạng ở mép phải. */
+  .hang-gap.hang-muc > summary { grid-template-columns: minmax(0, 1fr) 0.75rem; font-weight: 400; overflow-wrap: anywhere; }
+  .hang-muc > summary > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .hang-muc > summary > .hang-gap-tt { grid-column: 1; text-align: start; }
+  .hang-muc > summary::after { grid-column: 2; grid-row: 1; }
+  .hang-gap-ds.ds-rong { max-inline-size: none; }
+  .tom-tat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2xs) var(--s-md); margin: 0; }
+  .tom-tat > div { display: contents; }
+  .tom-tat dt { color: var(--text-2); font-size: var(--fs-label); }
+  .tom-tat dd { margin: 0; overflow-wrap: anywhere; }
+  .lien-ket-ds { max-inline-size: 40rem; }
+  .lien-ket-ds .notice-item { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-md); padding-block: 0; }
+  .lien-ket-ds a { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+  /* GG1 (C): nhiều phiếu hay ghi chú ngắn thì xếp thành lưới trên màn hình; bản in giữ một cột để mỗi phiếu sang trang. */
+  @media screen and (min-width: 48rem) {
+    .luoi-the { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); column-gap: var(--s-xl); align-content: start; }
+    fieldset.ds-chon, ul.ds-chon { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); column-gap: var(--s-lg); }
+  }
+  .dap-an { display: grid; grid-template-columns: var(--tap) minmax(0, 1fr); gap: var(--s-xs); align-items: center; }
+  .dap-an label { display: flex; align-items: center; justify-content: center; min-block-size: var(--tap); }
+  .dap-an input[type="radio"] { inline-size: 1.25rem; block-size: 1.25rem; margin: 0; }
+  .ds-thanh { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-sm) var(--s-lg); }
+  .ds-thanh .form-row, .ds-thanh .portal-tabs, .ds-thanh p { margin: 0; }
+  @media (min-width: 64rem) {
+    section > .form-grid.sk-tk { max-width: none; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto 1fr; column-gap: var(--s-xl); align-items: start; }
+    section > .sk-tk > * { grid-column: 2; }
+    section > .sk-tk > .ds-chon, section > .sk-tk > p { grid-column: 1; grid-row: 1 / span 3; }
+  }
+  .chi-in { display: none; }
+  @media print { .chi-in { display: block; } }
   .gy-cach { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--s-2xs); max-inline-size: var(--measure); }
   .gy-ket { padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); font-weight: 600; }
   .gy-thu-kq { gap: var(--s-sm); }

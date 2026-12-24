@@ -55,24 +55,27 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("ds.title")}</h1>
-        <p className="lede">{t("ds.lede")}</p>
       </div>
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never))} />}
       {!clbs.ok && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, clbs.errors[0], (k) => h.has(k as never))} />}
       {dsClb.length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}
-      <ul className="portal-list">
-        {dsClb.map((c) => {
-          const x = coThuThach.get(c.id);
-          return (
-            <li key={c.id} className="section">
-              <h2>{c.name}</h2>
-              <p className="muted">{hocKy.get(c.term_id)!.name} · {x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}</p>
-              <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t("ds.soan") : t("ds.tao")}</a>
-            </li>
-          );
-        })}
-      </ul>
+      {dsClb.length > 0 && (
+        <ul className="notice-list">
+          {dsClb.map((c) => {
+            const x = coThuThach.get(c.id);
+            return (
+              <li key={c.id} className="notice-item hang-viec hang-su-kien">
+                <div>
+                  <p className="notice-text"><strong>{c.name}</strong></p>
+                  <p className="muted">{hocKy.get(c.term_id)!.name}, {x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}</p>
+                </div>
+                <p><a className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t("ds.soan") : t("ds.tao")}<span className="visually-hidden"> {c.name}</span></a></p>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
