@@ -3282,7 +3282,7 @@
       "lop": "Class",
       "chuaCoCho": "No place in this session.",
       "dacChon": "Result: {clb}",
-      "chonNv": "{clb} · choice {nv}",
+      "chonNv": "{clb}, choice {nv}",
       "chonTuDo": "{clb} (Free club)",
       "chuThich": "This slip records the published result and does not change it. If the data is wrong, send a data error report before the deadline."
     },
