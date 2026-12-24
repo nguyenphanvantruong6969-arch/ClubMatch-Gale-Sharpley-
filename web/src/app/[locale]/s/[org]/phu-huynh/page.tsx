@@ -44,12 +44,15 @@ export default async function Page({ params, searchParams }: {
   const an = (ten: string, v: string) => <input type="hidden" name={ten} value={v} />;
   return (
     <div className="wrap page portal">
+      <a className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veKetQua")}</a>
       <div className="page-head">
         <p className="eyebrow">{o.data.name}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <div className="hai-cot">
+      <div className="cot-chinh">
       <section className="section" aria-labelledby="ma">
         <h2 id="ma">{t("ma.tieuDe")}</h2>
         <ol>
@@ -77,6 +80,8 @@ export default async function Page({ params, searchParams }: {
         </form>
         {ma.length >= 5 && <p className="hint">{t("ma.toiDa")}</p>}
       </section>
+      </div>
+      <div className="cot-phu">
       <section className="section" aria-labelledby="ds">
         <h2 id="ds">{t("ds.tieuDe")}</h2>
         {phu_huynh.length === 0 ? (
@@ -97,7 +102,8 @@ export default async function Page({ params, searchParams }: {
         )}
         <ThongBao loai="info" tieuDe={t("ds.thay")} />
       </section>
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("veKetQua")}</a></p>
+      </div>
+      </div>
     </div>
   );
 }
