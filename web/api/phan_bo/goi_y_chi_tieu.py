@@ -61,6 +61,18 @@ def doc_nguyen_vong(du_lieu, clubs):
     return tat_ca, du, khong_dat
 
 
+def so_giu_cho(du_lieu, clubs):
+    """DR1: {mã CLB: số em được giữ chỗ VÀ đang xin CLB đó} (CLB Tuyển chọn: chỉ em có điểm, như Sổ nhập). Xếp lại với số chỗ
+    thấp hơn số này thì động cơ dừng (`fa_giu_cho_vuot_suc_chua`)."""
+    xin = {(h["ma"], v.get("clb")) for h in du_lieu.get("hocSinh") or [] for v in h.get("nv") or []
+           if (clubs.get(v.get("clb")) or {}).get("loai") != "Tuyển chọn" or (v.get("thi") and _la_so(v.get("diem")))}
+    dem = {}
+    for clb, hs in {(g.get("clb"), g.get("hs")) for g in du_lieu.get("giuCho") or []}:
+        if (hs, clb) in xin:
+            dem[clb] = dem.get(clb, 0) + 1
+    return dem
+
+
 def _gan(rows, clubs):
     """Dòng kết quả -> {(em, buổi): mã CLB}. Buổi lấy theo CLB (động cơ chuẩn hoá nhãn buổi); em chưa có CLB thì không có khoá."""
     return {(r[0], clubs[r[2]]["buoi"]): r[2] for r in rows if r[2] is not None}
@@ -109,6 +121,8 @@ def goi_y(du_lieu, seed, ket_qua=None, buoc_tu_chon=None, thu_muc_tam=None, dong
         clubs = doc_clb(du_lieu)
         prefs, prefs_du, khong_dat = doc_nguyen_vong(du_lieu, clubs)
         cap0 = {c: v["cap"] for c, v in clubs.items()}
+        for c, n in so_giu_cho(du_lieu, clubs).items():     # DR1: sàn chỗ giữ của `chi_tieu_ct1`
+            clubs[c]["reserve_capacity"] = min(n, cap0[c])
 
         def xep(cap):
             """Xếp lại cả trường với số chỗ `cap`: ({(em, buổi): CLB}, dòng) hoặc ném _LoiXep."""

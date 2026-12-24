@@ -1,0 +1,181 @@
+{
+ "dinhDang": 1,
+ "buoi": [
+  "T2"
+ ],
+ "clb": [
+  {
+   "ma": "CLB001",
+   "ten": "Cờ vua",
+   "buoi": "T2",
+   "loai": "Tự do",
+   "chiTieu": null,
+   "diemSan": null,
+   "phong": null,
+   "sucChuaPhong": 30
+  },
+  {
+   "ma": "CLB002",
+   "ten": "Robot",
+   "buoi": "T2",
+   "loai": "Giới hạn",
+   "chiTieu": 2,
+   "diemSan": null,
+   "phong": null,
+   "sucChuaPhong": null
+  },
+  {
+   "ma": "CLB003",
+   "ten": "Toán",
+   "buoi": "T2",
+   "loai": "Tuyển chọn",
+   "chiTieu": 1,
+   "diemSan": 5,
+   "phong": null,
+   "sucChuaPhong": null
+  }
+ ],
+ "hocSinh": [
+  {
+   "ma": "HS01",
+   "hoTen": "Học sinh 1",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "HS02",
+   "hoTen": "Học sinh 2",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "HS03",
+   "hoTen": "Học sinh 3",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "HS04",
+   "hoTen": "Học sinh 4",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB002",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "HS05",
+   "hoTen": "Học sinh 5",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 3,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "HS06",
+   "hoTen": "Học sinh 6",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB003",
+     "thi": true,
+     "diem": 8,
+     "huyChuong": null
+    },
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  },
+  {
+   "ma": "HS07",
+   "hoTen": "Học sinh 7",
+   "lop": "11A1",
+   "nv": [
+    {
+     "clb": "CLB001",
+     "thi": false,
+     "diem": null,
+     "huyChuong": null
+    }
+   ]
+  }
+ ],
+ "giuCho": [
+  {
+   "clb": "CLB002",
+   "hs": "HS02"
+  },
+  {
+   "clb": "CLB002",
+   "hs": "HS07"
+  },
+  {
+   "clb": "CLB003",
+   "hs": "HS05"
+  }
+ ]
+}

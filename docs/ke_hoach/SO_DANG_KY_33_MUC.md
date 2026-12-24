@@ -902,3 +902,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## BN1 (web) — Báo nghỉ buổi hoặc đổi phòng (thêm 24/12/2026; Truong: «Làm báo nghỉ buổi»)
 - **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đã code, chờ audit giao diện và CI. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+
+## DR1 (web) — Nhóm dự trữ giữ chỗ thật khi xếp (thêm 24/12/2026; Truong: «nối dự trữ trên web vào bộ xếp chỗ»)
+- **DR1** — Gắn nhóm dự trữ với một CLB và đưa thành viên vào danh sách «Giữ chỗ» của FA-DAA (L), đang làm. Giao thức: `docs/phien/DR1_GIAO_THUC.md`.
