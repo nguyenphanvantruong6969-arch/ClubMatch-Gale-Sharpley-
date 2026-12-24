@@ -15,11 +15,13 @@ export default async function PhieuView({ locale, d }: { locale: string; d: Phie
     <>
       <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /><span className="muted">{t("soPhieu", { n: phieu.length })}</span></div>
       <p className="muted no-print">{t("goiYIn")}</p>
+      {phieu.length > 1 && <p className="muted no-print">{t("chuThich")}</p>}
+      <div className={phieu.length > 1 ? "luoi-the" : undefined}>
       {phieu.map((p, i) => (
         <section key={p.ms} className="section" style={i > 0 ? { breakBefore: "page" } : undefined} aria-labelledby={`p-${i}`}>
           <p className="eyebrow">{d.term.name}</p>
           <h2 id={`p-${i}`}>{p.ten || t("khongTen")}</h2>
-          <p className="muted">{t("ma")}: {p.ma || "—"} · {t("lop")}: {p.lop || t("khongLop")}</p>
+          <p className="muted">{t("ma")}: {p.ma || "—"}, {t("lop")}: {p.lop || t("khongLop")}</p>
           {[...p.dong].sort((a, b) => (nhanBuoi.get(a.day_id)?.i ?? 99) - (nhanBuoi.get(b.day_id)?.i ?? 99)).map((x) => (
             <div key={x.day_id} className="notice-item">
               <h3>{nhanBuoi.get(x.day_id)?.label}</h3>
@@ -32,9 +34,10 @@ export default async function PhieuView({ locale, d }: { locale: string; d: Phie
               </ul>
             </div>
           ))}
-          <p className="muted">{t("chuThich")}</p>
+          <p className={phieu.length > 1 ? "muted chi-in" : "muted"}>{t("chuThich")}</p>
         </section>
       ))}
+      </div>
     </>
   );
 }

@@ -42,11 +42,11 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? ` · ${hk.name}` : ""}</p>
+        <p className="eyebrow">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeGiaoVien")}</p>
       </div>
-      <p className="no-print"><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</a>{" "}<a className="btn btn-secondary btn-small" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
+      <p className="gv-lk no-print"><a className="cham" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</a><a className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
       {congBo.length > 1 && (
         <form method="get" className="form-row no-print">
           <label htmlFor="hk">{t("hocKy")}</label>

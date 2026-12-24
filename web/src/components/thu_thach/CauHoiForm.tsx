@@ -1,6 +1,7 @@
 import { DO_KHO, TOI_DA_DAP_AN, type CauHoi, type LoaiThuThach } from "@/lib/thu_thach/ngan_hang";
 import type { Dich } from "@/lib/hoc_ky/loi";
 import type { CoSo } from "./CaiDatForm";
+import MoKhiSai from "./MoKhiSai";
 
 /**
  * Thêm hoặc sửa MỘT câu hỏi. Trắc nghiệm: 2 đến 6 lựa chọn, đúng MỘT đáp án đúng (nút chọn). Điền số: đáp số và sai số.
@@ -64,15 +65,17 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
           </fieldset>
         </>
       )}
-      <div className="field">
-        <label htmlFor={id("nhom")}>{t("cau.nhom")}</label>
-        <input id={id("nhom")} name="nhom" type="text" defaultValue={cau?.bankGroup ?? ""} maxLength={64} disabled={khoa} />
-        <span className="hint">{t("cau.nhomHint")}</span>
-      </div>
-      <div className="field">
-        <label htmlFor={id("diem")}>{t("cau.diem")}</label>
-        <input id={id("diem")} name="diem" type="number" min={1} max={10} step={1} inputMode="numeric" defaultValue={cau?.points ?? 1} disabled={khoa} required />
-      </div>
+      <MoKhiSai ten={t("cau.tuyChon")}>
+        <div className="field">
+          <label htmlFor={id("nhom")}>{t("cau.nhom")}</label>
+          <input id={id("nhom")} name="nhom" type="text" defaultValue={cau?.bankGroup ?? ""} maxLength={64} disabled={khoa} />
+          <span className="hint">{t("cau.nhomHint")}</span>
+        </div>
+        <div className="field">
+          <label htmlFor={id("diem")}>{t("cau.diem")}</label>
+          <input id={id("diem")} name="diem" type="number" min={1} max={10} step={1} inputMode="numeric" defaultValue={cau?.points ?? 1} disabled={khoa} required />
+        </div>
+      </MoKhiSai>
       {!khoa && (
         <div className="row-actions">
           <button className="btn btn-primary" type="submit">{cau?.id ? t("cau.luu") : t("cau.them")}</button>

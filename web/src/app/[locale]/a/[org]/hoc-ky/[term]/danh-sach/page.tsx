@@ -33,9 +33,8 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <a className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("veXep")}</a>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
+        <p className="eyebrow">{o.data.name}, {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
-        <p className="lede no-print">{t("ledeAdmin")}</p>
       </div>
       <DanhSachXepView locale={locale} d={r.data} kieu={kieu} goc={goc} loc={docLoc(sp)} />
     </div>

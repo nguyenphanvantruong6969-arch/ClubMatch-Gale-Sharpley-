@@ -899,7 +899,8 @@
         "thanhVien": "Số thành viên tối thiểu",
         "thuThach": "Loại thử thách",
         "diemSan": "Mốc tối thiểu",
-        "trong": "Chưa điền"
+        "trong": "Chưa điền",
+        "daDien": "Đã điền"
       },
       "diemDanh": "Điểm danh",
       "soHs": "Học sinh",
@@ -1665,7 +1666,10 @@
       "huyTieuDe": "Huỷ sự kiện",
       "lyDoHuy": "Lý do huỷ",
       "huyGoiY": "Học sinh đã đăng ký sẽ nhận thông báo.",
-      "huyNut": "Huỷ sự kiện"
+      "huyNut": "Huỷ sự kiện",
+      "daXong": "Đã xong",
+      "coMat": "{n}/{m} có mặt",
+      "suaTongKet": "Sửa điểm danh và tổng kết"
     },
     "hoatDong": {
       "tieuDe": "Hoạt động của bạn",
@@ -2005,19 +2009,20 @@
       "dong": "Đóng lúc",
       "gioVn": "Giờ Việt Nam. Học sinh phải bắt đầu làm trước giờ đóng.",
       "coCau": "Số câu theo độ khó",
-      "coCauHint": "Mỗi học sinh nhận một bộ câu khác nhau, nhưng số câu dễ, vừa, khó như nhau. Ví dụ: 4 dễ, 4 vừa, 2 khó.",
+      "coCauHint": "Ví dụ: 4 dễ, 4 vừa, 2 khó. Mỗi học sinh nhận bộ khác nhau, cùng cơ cấu.",
       "buoiDau": "Buổi sinh hoạt đầu có bài thử nhanh tương tự không?",
       "buoiDauHint": "Chỉ chọn Có nếu câu lạc bộ thật sự làm. Học sinh thấy thông báo này trước khi vào bài.",
       "nguongNhanh": "Ngưỡng trả lời quá nhanh (giây)",
-      "nguongNhanhHint": "Học sinh trả lời nhanh hơn ngưỡng này sẽ được nhắc đọc kỹ câu hỏi. Để trống thì hệ thống tự tính từ các bài đã làm (cần ít nhất 5 bài, chưa đủ thì dùng 3 giây).",
+      "nguongNhanhHint": "Trả lời nhanh hơn thì được nhắc đọc kỹ. Để trống để hệ thống tự tính (mặc định 3 giây).",
       "luu": "Lưu cài đặt",
-      "tao": "Tạo thử thách"
+      "tao": "Tạo thử thách",
+      "nangCao": "Cài đặt nâng cao"
     },
     "cau": {
       "loai": "Loại câu",
       "loaiMcq": "Trắc nghiệm",
       "loaiSo": "Điền số",
-      "loaiHint": "Chọn loại rồi điền phần tương ứng bên dưới. Phần của loại kia sẽ bị bỏ qua.",
+      "loaiHint": "Phần đáp án của loại kia được bỏ qua.",
       "noiDung": "Nội dung câu hỏi",
       "deMedia": "Yêu cầu nộp bài (ví dụ: quay video dưới 30 giây giới thiệu một thí nghiệm)",
       "doKho": "Độ khó",
@@ -2033,7 +2038,8 @@
       "nhomHint": "Các câu cùng nhóm hỏi một ý theo nhiều cách. Mỗi bộ đề chỉ lấy một câu trong nhóm, để hai học sinh ngồi cạnh nhau không gặp cùng câu.",
       "diem": "Điểm của câu",
       "luu": "Lưu câu hỏi",
-      "them": "Thêm câu hỏi"
+      "them": "Thêm câu hỏi",
+      "tuyChon": "Nhóm biến thể và điểm"
     },
     "soan": {
       "title": "Thử thách: {clb}",
@@ -2059,7 +2065,11 @@
       "tep": "Tệp JSON",
       "nhapNut": "Nhập",
       "xoaThuThach": "Xoá cả thử thách này",
-      "ketQua": "Kết quả và chấm điểm"
+      "ketQua": "Kết quả và chấm điểm",
+      "thoiGian": "Thời gian",
+      "thoiGianGt": "{phut} phút, mỗi câu {giay} giây",
+      "soCauDe": "Số câu mỗi đề",
+      "suaCaiDat": "Sửa cài đặt"
     },
     "meo": {
       "title": "Cách ra câu hỏi tốt",
@@ -2098,7 +2108,7 @@
       "denHangDoi": "Hàng đợi chấm ẩn danh",
       "khoaGiaiDoan": "Học kỳ đã qua giai đoạn cho phép chấm bài, bỏ câu hay nhập điểm.",
       "tomTat": "Tóm tắt",
-      "ghiChuSoNhap": "Học sinh dưới mốc vẫn được ghi điểm thật vào Sổ nhập; phần mềm xếp tự loại theo mốc. Học sinh chưa làm bài thì ô điểm để trống.",
+      "ghiChuSoNhap": "Điểm dưới mốc vẫn ghi vào Sổ nhập. Chưa làm thì ô điểm để trống.",
       "bang": "Bảng điểm",
       "ma": "Mã",
       "ten": "Họ tên",
@@ -2122,7 +2132,11 @@
       "lechTb": "Hai người chấm lệch nhau trung bình {lech} điểm ({cap} bài đã đủ hai điểm, {cho} bài còn thiếu).",
       "canhBaoLech": "Hai người chấm lệch nhau trung bình hơn 1,5 điểm, nên thống nhất lại tiêu chí chấm.",
       "phanCong": "Phân công chấm các bài chưa có người chấm",
-      "anDanh": "Bài video và ảnh được chấm ẩn danh. Giáo viên chỉ thấy tên và mã học sinh khi mọi bài đã có điểm; quản trị trường thấy ngay."
+      "anDanh": "Bài video và ảnh được chấm ẩn danh. Giáo viên chỉ thấy tên và mã học sinh khi mọi bài đã có điểm; quản trị trường thấy ngay.",
+      "boCau": "Bỏ câu",
+      "canXemCau": "{n} câu cần xem",
+      "soCauPt": "{n} câu",
+      "conThieu": "{n} bài còn thiếu điểm"
     },
     "csv": {
       "title": "Nhập điểm từ tệp CSV",
@@ -2145,7 +2159,10 @@
       "quaDai": "Clip dài {giay} giây, quá giới hạn 30 giây nên theo quy ước là 0 điểm.",
       "diem": "Điểm (0 đến 10)",
       "luu": "Lưu điểm",
-      "sua": "Sửa điểm"
+      "sua": "Sửa điểm",
+      "tienDo": "Đã chấm {n}/{m} bài",
+      "chuaCham": "Chưa chấm",
+      "diemDaCham": "{diem} điểm"
     }
   },
   "lamBai": {
@@ -2664,7 +2681,7 @@
     },
     "inPdf": "In hoặc lưu PDF",
     "taiExcel": "Tải Excel",
-    "goiYIn": "Để lưu PDF, chọn «Lưu dưới dạng PDF» khi in. Mỗi câu lạc bộ hoặc mỗi lớp bắt đầu ở một trang mới.",
+    "goiYIn": "Khi in, mỗi câu lạc bộ hoặc lớp ở một trang riêng.",
     "soEm": "{n} học sinh",
     "clbTrong": "Câu lạc bộ này chưa có học sinh.",
     "trong": "Thầy cô chưa có danh sách nào để xem.",
@@ -2706,7 +2723,7 @@
   "diemDanh": {
     "tieuDe": "Điểm danh",
     "lede": "Chọn câu lạc bộ để điểm danh từng buổi.",
-    "ledeAdmin": "Điểm danh của mọi câu lạc bộ trong học kỳ. Cột cuối là số học sinh vắng không phép ít nhất 2 trong 3 buổi gần nhất.",
+    "ledeAdmin": "Học sinh vắng nhiều: vắng không phép ít nhất 2 trong 3 buổi gần nhất.",
     "veCong": "Về trang giáo viên",
     "veDs": "Về danh sách câu lạc bộ",
     "veXep": "Về trang xếp câu lạc bộ",
@@ -2743,7 +2760,7 @@
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt",
-      "moTa": "Tải lịch các câu lạc bộ thầy cô phụ trách về điện thoại. Lịch đã lưu không tự cập nhật nên hãy tải lại sau khi báo nghỉ.",
+      "moTa": "Sau khi báo nghỉ thì tải lại.",
       "tai": "Tải lịch (.ics)"
     },
     "thongBaoClb": {
@@ -2766,7 +2783,8 @@
       "co_mat": "Có mặt",
       "vang": "Không phép",
       "vang_phep": "Có phép"
-    }
+    },
+    "viecKhac": "Việc khác"
   },
   "lich": {
     "ics": {
@@ -3165,13 +3183,13 @@
   },
   "thongBaoClb": {
     "tieuDe": "Thông báo của câu lạc bộ",
-    "lede": "Gửi thông báo ngắn cho mọi học sinh trong câu lạc bộ thầy cô phụ trách. Học sinh không trả lời lại được.",
+    "lede": "Học sinh không trả lời lại được.",
     "veCong": "Về trang giáo viên",
     "veDs": "Về danh sách câu lạc bộ",
     "chuaMo": "Chỉ gửi được thông báo sau khi công bố kết quả và trước khi lưu trữ học kỳ.",
     "khongCoClb": "Thầy cô chưa phụ trách câu lạc bộ nào trong học kỳ này.",
     "soEm": "{n} học sinh",
-    "ledeClb": "{n} học sinh trong câu lạc bộ sẽ thấy thông báo ở chuông và trên trang kết quả.",
+    "ledeClb": "{n} học sinh thấy thông báo ở chuông và trang kết quả.",
     "tieuDeNhan": "Tiêu đề",
     "noiDungNhan": "Nội dung",
     "goiY": "Tối đa {n} thông báo trong 24 giờ. Không đính kèm tệp được.",
@@ -3187,7 +3205,8 @@
     "moTrang": "Mở thông báo câu lạc bộ",
     "nhapCho": "Nháp của ban cán sự ({n})",
     "nhapCua": "Người soạn: {ten}",
-    "boNhap": "Bỏ nháp"
+    "boNhap": "Bỏ nháp",
+    "viet": "Viết thông báo"
   },
   "thongBaoDay": {
     "tieuDe": "Thông báo trên máy này",
@@ -3251,7 +3270,7 @@
       "veXep": "Về trang xếp câu lạc bộ",
       "veCong": "Quay lại",
       "inPdf": "In hoặc lưu PDF",
-      "goiYIn": "Để lưu PDF, chọn «Lưu dưới dạng PDF» khi in. Mỗi phiếu nằm trên một trang riêng.",
+      "goiYIn": "Khi in, mỗi phiếu ở một trang riêng.",
       "soPhieu": "{n} phiếu",
       "trong": "Chưa có phiếu nào để xem.",
       "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",

@@ -102,6 +102,24 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
     );
   };
 
+  // Nhiều câu lạc bộ cần phiếu: chỉ phiếu đầu tiên chưa điền mở sẵn, để trang có một nút «Lưu phiếu».
+  const daDien = (c: Clb) => !!(c.setup_answers as Record<string, unknown>).lich_sinh_hoat;
+  const thietLap = (g: NhomHocKy, c: Clb) => {
+    const noiDung = (
+      <>
+        {d.phieu?.(c)}
+        {d.gioiThieu?.(c, false)}
+      </>
+    );
+    if (g.clb.length < 2) return noiDung;
+    return (
+      <details className="hang-gap gv-gap" open={c.id === g.clb.find((x) => !daDien(x))?.id}>
+        <summary><span>{nhan("giaoVien.phieu.tieuDe")}<span className="visually-hidden"> {c.name}</span></span><span className="hang-gap-tt">{nhan(daDien(c) ? "giaoVien.phieu.daDien" : "giaoVien.phieu.trong")}</span></summary>
+        <div className="hang-gap-than">{noiDung}</div>
+      </details>
+    );
+  };
+
   const hang = (g: NhomHocKy, c: Clb) => (
     <li key={c.id} className="gv-hang">
       <h3>{c.name}</h3>
@@ -109,8 +127,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
       {g.nhom === "thietLap" ? (
         <>
           <p className="muted">{nhan(`loai.${c.type}`)}</p>
-          {d.phieu?.(c)}
-          {d.gioiThieu?.(c, false)}
+          {thietLap(g, c)}
         </>
       ) : (
         <>

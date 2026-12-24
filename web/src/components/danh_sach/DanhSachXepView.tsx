@@ -31,13 +31,13 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
   const ngat = (i: number) => (i > 0 ? { breakBefore: "page" as const } : undefined);
   return (
     <>
-      <nav className="row-actions no-print" aria-label={t("chonKieu")}>
+      <div className="row-actions no-print">
+      <nav className="row-actions" aria-label={t("chonKieu")}>
         {(["clb", "lop"] as const).filter((x) => co[x]).map((x) => (
           <a key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}
             className={x === k ? "btn btn-primary btn-small" : "btn btn-secondary btn-small"}>{t(`kieu.${x}`)}</a>
         ))}
       </nav>
-      <div className="row-actions no-print">
         <NutIn nhan={t("inPdf")} />
         <a className="btn btn-secondary" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t("taiExcel")}</a>
       </div>
@@ -75,7 +75,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
       {k === "clb" ? clb.map((c, i) => (
         <section key={c.id} className="section" style={ngat(i)} aria-labelledby={`c-${c.id}`}>
           <h2 id={`c-${c.id}`}>{c.name}</h2>
-          <p className="muted">{d.term.name}{c.buoi ? ` · ${c.buoi}` : ""} · {t("soEm", { n: c.hocSinh.length })}</p>
+          <p className="muted">{d.term.name}{c.buoi ? `, ${c.buoi}` : ""}, {t("soEm", { n: c.hocSinh.length })}</p>
           {c.hocSinh.length === 0 ? <p>{t("clbTrong")}</p> : (
             <div className="table-wrap">
               <table className="progress-table">
@@ -92,7 +92,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
       )) : lop.map((l, i) => (
         <section key={l.lop || "-"} className="section" style={ngat(i)} aria-labelledby={`l-${i}`}>
           <h2 id={`l-${i}`}>{l.lop || t("khongLop")}</h2>
-          <p className="muted">{d.term.name} · {t("soEm", { n: l.dong.length })}</p>
+          <p className="muted">{d.term.name}, {t("soEm", { n: l.dong.length })}</p>
           <div className="table-wrap">
             <table className="progress-table">
               <thead>
