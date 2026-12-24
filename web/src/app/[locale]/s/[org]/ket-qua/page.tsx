@@ -147,10 +147,9 @@ export default async function Page({ params, searchParams }: {
               <figure className="result-block ket-qua-the">
                 {daDoi ? (
                   <>
-                    <h3 className="result-club">{nay ? t("banDangO", { clb: ten(nay) }) : t("cho.hienTaiKhong")}</h3>
-                    <p className="eyebrow">{t("lucCongBo")}</p>
-                    <p>
-                      {x.club_id ? t("banVao", { clb: ten(x.club_id) }) : t("chuaCoCho")}
+                    <h3 className="result-club">{nay ? ten(nay) : t("cho.hienTaiKhong")}</h3>
+                    <p className="muted">
+                      {t("lucCongBo")}: {x.club_id ? ten(x.club_id) : t("chuaCoCho")}
                       {x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}
                     </p>
                     {chinh && <p className="muted">{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
@@ -158,7 +157,7 @@ export default async function Page({ params, searchParams }: {
                   </>
                 ) : x.club_id ? (
                   <>
-                    <h3 className="result-club">{t("banVao", { clb: ten(x.club_id) })}</h3>
+                    <h3 className="result-club">{ten(x.club_id)}</h3>
                     <p className={CHIP[chinh ? trangThaiDong(chinh) : "vao"]}>
                       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                         <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />

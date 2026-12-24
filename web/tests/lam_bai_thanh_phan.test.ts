@@ -18,7 +18,7 @@ describe("LamBai: màn hình ban đầu (chưa gọi mạng)", () => {
   it("giới thiệu: câu quyết định thứ tự xét, thời gian, giới hạn câu, một lần, mất mạng, nút bắt đầu; tên được thoát HTML", () => {
     const h = ve(vi);
     expect(h).toContain(vi.lamBai.gioiThieu.quyetDinh);
-    expect(h).toContain("Bạn có 10 phút để làm bài.");
+    expect(h).toContain("Thời gian làm bài: 10 phút.");
     expect(h).toContain("Mỗi câu tối đa 60 giây.");
     expect(h).toContain(vi.lamBai.gioiThieu.motLan);
     expect(h).toContain(vi.lamBai.gioiThieu.matMang);

@@ -15,7 +15,7 @@ describe("PX3: từ vựng tiếng Việt", () => {
     for (const k of ["nhac_dang_ky", "khieu_nai_tra_loi", "vong_2_ket_qua", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket"]) expect(l[k]).toMatch(/\bbạn\b/);
   });
   it("thứ tự mong muốn là nguyện vọng, không phải lựa chọn", () => {
-    expect(vi.ketQua.cacLuaChonKhac).toBe("Các nguyện vọng khác của bạn");
+    expect(vi.ketQua.cacLuaChonKhac).toBe("Các nguyện vọng khác");
     expect(flat(vi.ketQua).join(" ")).not.toContain("lựa chọn");
     expect(vi.dongY.loi.khong_luu_duoc).not.toContain("lựa chọn");
   });
