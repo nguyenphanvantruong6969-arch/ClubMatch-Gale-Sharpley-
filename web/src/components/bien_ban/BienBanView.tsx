@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import NutIn from "@/components/chu_nhiem/NutIn";
 import { nguonQuyetDinh, type BienBan } from "@/lib/phan_bo/bien_ban";
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 
 /** BS3: biên bản bốc thăm của một lần xếp (in / Lưu PDF bằng hộp in). Không có số bốc thăm của từng em. */
 export default async function BienBanView({ locale, d }: { locale: string; d: BienBan }) {
@@ -33,8 +34,8 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
           <tr><th scope="row">{t("soEm")}</th><td>{d.tong.so_em}</td></tr>
           <tr><th scope="row">{t("daXep")}</th><td>{n.daXep}</td></tr>
           <tr><th scope="row">{t("nhoDuLieu")}</th><td>{n.nhoDuLieu}</td></tr>
-          <tr><th scope="row">{t("nhoBocTham")}</th><td>{t("pt", { n: n.nhoBocTham, pt: n.nhoBocThamTi })}</td></tr>
-          <tr><th scope="row">{t("chamBocTham")}</th><td>{t("pt", { n: n.chamBocTham, pt: n.chamBocThamTi })}</td></tr>
+          <tr><th scope="row">{t("nhoBocTham")}</th><td>{t("pt", { n: n.nhoBocTham, pt: phanTramChu(locale, n.nhoBocThamTi) })}</td></tr>
+          <tr><th scope="row">{t("chamBocTham")}</th><td>{t("pt", { n: n.chamBocTham, pt: phanTramChu(locale, n.chamBocThamTi) })}</td></tr>
           <tr><th scope="row">{t("chuaCo")}</th><td>{d.tong.chua_co}</td></tr>
         </tbody></table>
         <p className="muted">{t("ghiChuDem")}</p>

@@ -1251,7 +1251,7 @@
       "moPhong": "Số liệu xếp thử lúc {luc}, không phải kết quả chính thức.",
       "tongQuan": "Tổng quan",
       "donVi": "Tính theo lượt xếp, mỗi học sinh ở mỗi buổi là một lượt: {n} lượt của {em} học sinh.",
-      "phanTram": "{n} ({pt} phần trăm)",
+      "phanTram": "{n} ({pt})",
       "tong": {
         "nv1": "Vào nguyện vọng 1: {v}",
         "nvSau": "Vào nguyện vọng 2 trở xuống: {v}",
@@ -1314,7 +1314,7 @@
     },
     "doiTay": {
       "tieuDe": "Đổi chỗ bằng tay",
-      "lede": "Lần đổi nào cũng phải ghi lý do. Lý do chỉ nhà trường xem được; học sinh nhận thông báo không kèm lý do.",
+      "lede": "Dùng cho trường hợp đặc biệt hoặc đơn báo sai đã chấp nhận. Lần đổi nào cũng phải ghi lý do; chỉ nhà trường xem được, học sinh nhận thông báo không kèm lý do.",
       "lienKetMoTa": "Chuyển một học sinh sang câu lạc bộ khác hoặc bỏ chỗ của học sinh đó, có ghi lý do.",
       "moTrang": "Mở trang đổi chỗ",
       "ngoaiGiaiDoan": "Chỉ đổi chỗ được sau khi công bố và trước khi lưu trữ.",
@@ -2353,7 +2353,7 @@
     "maHetHan": "hết hạn {ngay}",
     "maHetHieuLuc": "hết hiệu lực",
     "maXoa": "Xoá mã",
-    "tmTitle": "Tên miền email của trường",
+    "tmTitle": "Tên miền email",
     "tmMoTa": "Học sinh dùng mã mời với email đã xác minh thuộc tên miền này thì vào thẳng. Giáo viên và phụ huynh vẫn phải chờ duyệt. Để trống nếu không dùng.",
     "tmNhan": "Tên miền",
     "tmChiPa": "Muốn đặt hoặc đổi tên miền email, hãy nhờ quản trị ClubMatch.",
@@ -2381,14 +2381,14 @@
       "conLoi": "{n} dòng có lỗi nên chưa có dòng nào được ghi.",
       "chiHien": "Bảng chỉ hiện {n}/{tong} dòng. Lỗi ở các dòng sau được liệt kê bên dưới."
     },
-    "cnTitle": "Giáo viên chủ nhiệm",
+    "cnTitle": "Chủ nhiệm",
     "cnMoTa": "Chủ nhiệm xem được lớp mình đăng ký đến đâu và in danh sách chưa nộp. Tên lớp phải trùng cột lớp trong danh sách học sinh.",
     "cnRong": "Chưa có giáo viên chủ nhiệm. Hãy tạo mã mời cho vai Giáo viên chủ nhiệm.",
     "cnLop": "Lớp (cách nhau bằng dấu phẩy)",
     "maDangDung": "{n} mã đang dùng",
     "maChuaCo": "Chưa có mã đang dùng",
     "maQr": "Mã QR, liên kết, xoá",
-    "cnSo": "{n} giáo viên",
+    "cnSo": "{n} người",
     "cnThieuLop": "{n} chưa gán lớp",
     "cnChuaCo": "Chưa có",
     "cnChuaGan": "Chưa gán lớp",
@@ -2937,7 +2937,23 @@
       "membership": "Thành viên",
       "invite": "Mã mời",
       "term": "Học kỳ",
-      "question": "Câu hỏi"
+      "question": "Câu hỏi",
+      "session_day": "Buổi",
+      "club": "Câu lạc bộ",
+      "club_staff": "Giáo viên câu lạc bộ",
+      "reserve_group": "Nhóm dự trữ",
+      "reserve_member": "Thành viên nhóm dự trữ",
+      "challenge": "Bài thử thách",
+      "ma_dang_nhap": "Mã đăng nhập",
+      "guardian_link": "Liên kết phụ huynh",
+      "app_setting": "Cài đặt hệ thống",
+      "club_event": "Sự kiện câu lạc bộ",
+      "appeal": "Đơn báo sai",
+      "seat_offer": "Lời mời nhận chỗ",
+      "parent_link_code": "Mã liên kết phụ huynh",
+      "consent": "Đồng ý dữ liệu",
+      "club_ban_giao": "Sổ bàn giao",
+      "school_application": "Đơn đăng ký trường"
     },
     "nguoiLam": "Người làm: {ma}",
     "heThong": "Hệ thống",
@@ -3076,7 +3092,8 @@
         "congBo": "Công bố Cơ hội thứ hai",
         "congBoGhiChu": "Công bố xong, học sinh được xếp chuyển CLB ngay và rời mọi danh sách chờ. Giáo viên của hai CLB và phụ huynh được báo.",
         "tomTatCho": "{n} CLB",
-        "tuyChon": "Tuỳ chọn (vắng được xin: {vang}; tối đa rời mỗi CLB: {tran})"
+        "tuyChon": "Tuỳ chọn",
+        "tuyChonTt": "Rời mỗi CLB: {tran}, vắng: {vang}"
       },
       "datHan": "Đặt hạn nộp",
       "tomTatCho": "{n} chỗ ở {clb} CLB"
@@ -3249,7 +3266,7 @@
       "nguoiLap": "Người lập biên bản",
       "nguoiChungKien": "Người chứng kiến",
       "ngayKy": "Ngày ký",
-      "pt": "{n} ({pt} phần trăm)"
+      "pt": "{n} ({pt})"
     },
     "phieu": {
       "tieuDe": "Phiếu giải trình kết quả",
@@ -3288,7 +3305,7 @@
       "nvSau": "Vào nguyện vọng 3 trở xuống",
       "tuDo": "Vào CLB Tự do",
       "chuaCo": "Chưa có chỗ",
-      "pt": "{n} ({pt} phần trăm)",
+      "pt": "{n} ({pt})",
       "cho": "Danh sách chờ",
       "choXep": "Học sinh đang chờ",
       "choGiu": "Chỗ đang giữ cho lời mời",

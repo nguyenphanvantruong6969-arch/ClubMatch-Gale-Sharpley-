@@ -5,7 +5,9 @@ type Dich = (khoa: string, tham?: Record<string, string | number>) => string;
 const DAU = { them: "+", xoa: "−", doi: "~" } as const;
 
 /** Bảng nhật ký chỉ đọc + bộ lọc (biểu mẫu GET, không cần JavaScript) + trang trước/sau. Nhận CHỮ đã dịch qua `tx`. */
-export default function NhatKyBang({ dong, loc, coTrangSau, hrefTruoc, hrefSau, tx, coMa }: {
+export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, hrefSau, tx, coMa }: {
+  /** Đứng cùng dòng với bộ lọc. */
+  canhLoc?: React.ReactNode;
   dong: DongNhatKy[];
   loc: BoLoc;
   coTrangSau: boolean;
@@ -17,7 +19,8 @@ export default function NhatKyBang({ dong, loc, coTrangSau, hrefTruoc, hrefSau, 
   const nhan = (loai: "hanhDong" | "doiTuong", ma: string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : ma);
   return (
     <>
-      <form method="get" className="form-row" aria-label={tx("loc.tieuDe")}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s-md)", alignItems: "flex-start" }}>
+      <form method="get" className="form-row" style={{ marginBlock: 0 }} aria-label={tx("loc.tieuDe")}>
         <div className="field">
           <label htmlFor="nk-action">{tx("loc.hanhDong")}</label>
           <select id="nk-action" name="action" defaultValue={loc.action}>
@@ -29,6 +32,8 @@ export default function NhatKyBang({ dong, loc, coTrangSau, hrefTruoc, hrefSau, 
         <div className="field"><label htmlFor="nk-den">{tx("loc.den")}</label><input id="nk-den" name="den" type="date" defaultValue={loc.den} /></div>
         <button className="btn btn-secondary" type="submit">{tx("loc.loc")}</button>
       </form>
+      {canhLoc}
+      </div>
       {dong.length === 0 ? (
         <p className="muted" role="status">{tx("trong")}</p>
       ) : (

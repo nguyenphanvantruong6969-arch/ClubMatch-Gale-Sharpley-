@@ -1251,7 +1251,7 @@
       "moPhong": "Numbers from a trial run at {luc}, not the official result.",
       "tongQuan": "Overview",
       "donVi": "Counted by placement, one per student per session: {n} placements for {em} students.",
-      "phanTram": "{n} ({pt} percent)",
+      "phanTram": "{n} ({pt})",
       "tong": {
         "nv1": "Got first choice: {v}",
         "nvSau": "Got second choice or lower: {v}",
@@ -1314,7 +1314,7 @@
     },
     "doiTay": {
       "tieuDe": "Move a student by hand",
-      "lede": "Every move needs a reason. Only the school sees it; the student is notified without it.",
+      "lede": "For special cases or an accepted data error report. Every move needs a reason; only the school sees it, and the student is notified without it.",
       "lienKetMoTa": "Move one student to another club, or remove their seat, with a reason.",
       "moTrang": "Open manual moves",
       "ngoaiGiaiDoan": "Moves are possible only after publication and before the term is archived.",
@@ -2353,7 +2353,7 @@
     "maHetHan": "expires {ngay}",
     "maHetHieuLuc": "no longer valid",
     "maXoa": "Delete code",
-    "tmTitle": "School email domain",
+    "tmTitle": "Email domain",
     "tmChiPa": "To set or change the email domain, ask a ClubMatch admin.",
     "tmChuaDat": "Not set",
     "tmMoTa": "Students who use an invite code with a verified email at this domain join without approval. Teachers and parents still wait for approval. Leave empty to turn this off.",
@@ -2381,7 +2381,7 @@
       "conLoi": "{n} rows have errors, so nothing was saved.",
       "chiHien": "The table shows {n} of {tong} rows; errors in later rows are listed below."
     },
-    "cnTitle": "Homeroom teachers",
+    "cnTitle": "Homeroom",
     "cnMoTa": "Homeroom teachers can follow their class and print who has not submitted. Class names must match the class column of the student list.",
     "cnRong": "No homeroom teachers yet. Create an invite code for the Homeroom teacher role.",
     "cnLop": "Classes (separated by commas)",
@@ -2389,7 +2389,7 @@
     "maChuaCo": "No active code",
     "maQr": "QR code, link, delete",
     "cnSo": "{n, plural, one {# teacher} other {# teachers}}",
-    "cnThieuLop": "{n} without a class",
+    "cnThieuLop": "{n} without class",
     "cnChuaCo": "None yet",
     "cnChuaGan": "No class",
     "cnDoi": "Change classes"
@@ -2937,7 +2937,23 @@
       "membership": "Member",
       "invite": "Invite code",
       "term": "Term",
-      "question": "Question"
+      "question": "Question",
+      "session_day": "Session",
+      "club": "Club",
+      "club_staff": "Club teacher",
+      "reserve_group": "Reserve group",
+      "reserve_member": "Reserve group member",
+      "challenge": "Challenge",
+      "ma_dang_nhap": "Sign-in code",
+      "guardian_link": "Parent link",
+      "app_setting": "System setting",
+      "club_event": "Club event",
+      "appeal": "Data error report",
+      "seat_offer": "Seat offer",
+      "parent_link_code": "Parent link code",
+      "consent": "Data consent",
+      "club_ban_giao": "Handover note",
+      "school_application": "School application"
     },
     "nguoiLam": "By: {ma}",
     "heThong": "System",
@@ -3076,7 +3092,8 @@
         "congBo": "Publish Second chance",
         "congBoGhiChu": "After publishing, placed students move at once and leave every waiting list. The teachers of both clubs and the parents are told.",
         "tomTatCho": "{n} clubs",
-        "tuyChon": "Options (absence applicants: {vang}; leaving limit per club: {tran})"
+        "tuyChon": "Options",
+        "tuyChonTt": "Leaving cap: {tran}, absent: {vang}"
       },
       "datHan": "Set a deadline",
       "tomTatCho": "{n} seats in {clb} clubs"
@@ -3249,7 +3266,7 @@
       "nguoiLap": "Prepared by",
       "nguoiChungKien": "Witness",
       "ngayKy": "Date",
-      "pt": "{n} ({pt} percent)"
+      "pt": "{n} ({pt})"
     },
     "phieu": {
       "tieuDe": "Result explanation slip",
@@ -3288,7 +3305,7 @@
       "nvSau": "Got third choice or lower",
       "tuDo": "Placed in a Free club",
       "chuaCo": "Not placed",
-      "pt": "{n} ({pt} percent)",
+      "pt": "{n} ({pt})",
       "cho": "Waiting list",
       "choXep": "Students waiting",
       "choGiu": "Seats held for offers",

@@ -482,6 +482,9 @@
   .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block-start: var(--s-lg); }
+  /* GG1 (B): sau đầu trang chỉ còn khoảng giữa hai nhóm (gap của .portal), không cộng thêm đệm của đầu trang. */
+  .portal > .page-head { padding-block-end: 0; }
+  .portal > .portal-tabs ~ .hai-cot { border-block-start: 0; padding-block-start: 0; }
   .portal > .portal-tabs { margin-block-end: 0; }
   .portal > .crumb { justify-self: start; margin-block-end: calc(var(--s-xs) - var(--s-lg)); }
   .portal > .portal-tabs + .crumb { margin-block-start: calc(var(--s-xs) - var(--s-lg)); }
@@ -758,7 +761,11 @@
     .hai-cot { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: var(--s-xl); align-items: start; }
     /* Dòng đầu của cột phụ cao bằng một hàng chạm nên ngang với tiêu đề bên trái; kẻ trên của trang là đủ. */
     .cot-phu > .hang-gap-ds:first-child { border-block-start: 0; }
-    .cot-phu > .section:first-child > h2 { align-content: center; min-block-size: var(--tap); }
+    /* GG1 (B): dòng đầu hai cột cao bằng nhau (`.dau-buoi` không phải h2 con trực tiếp nên không đổi). */
+    .cot-chinh > .section:first-child > h2, .cot-phu > .section:first-child > h2, .cot-chinh > p:first-child { align-content: center; min-block-size: var(--tap); }
+    /* GG1 (B): `.phu-truoc`: cột phụ đứng trước trong DOM (điện thoại đọc trước), màn rộng vẫn nằm bên phải. */
+    .phu-truoc > .cot-phu { grid-area: 1 / 2; }
+    .phu-truoc > .cot-chinh { grid-area: 1 / 1; }
     /* Liên kết nhảy xuống việc của buổi chỉ cần khi chúng nằm dưới bảng. */
     .lk-viec { display: none; }
   }

@@ -40,6 +40,15 @@ export default async function Page({ params, searchParams }: {
   const coKiem = sp.kiem === "chuoi";
   const [r, chuoi] = await Promise.all([docNhatKy(p.rest, o.data.id, loc), coKiem ? kiemChuoi(p.rest, o.data.id) : Promise.resolve(null)]);
   const goc = hrefCong(locale, `/a/${org}/nhat-ky`);
+  // Chưa kiểm: hàng "Kiểm tra nhật ký" đứng cùng dòng với bộ lọc; đã kiểm: kết quả hiện ở trên, không gấp.
+  const nutKiem = !chuoi && (
+    <div className="hang-gap-ds" id="chuoi-bam" style={{ flex: "1 1 16rem", marginBlockStart: "1.5rem" }}>
+      <HangGap nhom="chuoi" ten={t("kiemChuoi")} tinhTrang={t("chuaKiem")}>
+        <p className="muted">{t("kiemChuoiMoTa")}</p>
+        <p><a className="btn btn-secondary" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
+      </HangGap>
+    </div>
+  );
   return (
     <div className="wrap page portal">
       <div className="page-head">
@@ -47,15 +56,9 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <div id="chuoi-bam">
-        {!chuoi ? (
-          <div className="hang-gap-ds">
-            <HangGap nhom="chuoi" ten={t("kiemChuoi")} tinhTrang={t("chuaKiem")}>
-              <p className="muted">{t("kiemChuoiMoTa")}</p>
-              <p><a className="btn btn-secondary" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t("kiemChuoi")}</a></p>
-            </HangGap>
-          </div>
-        ) : !chuoi.ok || !chuoi.data ? (
+      {chuoi && (
+        <div id="chuoi-bam">
+          {!chuoi.ok || !chuoi.data ? (
           <ThongBao loai="err" tieuDe={t("chuoiLoi")} />
         ) : (
           <>
@@ -71,11 +74,16 @@ export default async function Page({ params, searchParams }: {
             )}
           </>
         )}
-      </div>
+        </div>
+      )}
       {!r.ok || !r.data ? (
-        <ThongBao loai="err" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
+        <>
+          <ThongBao loai="err" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
+          {nutKiem}
+        </>
       ) : (
         <NhatKyBang
+          canhLoc={nutKiem}
           dong={r.data.dong}
           loc={loc}
           coTrangSau={r.data.coTrangSau}

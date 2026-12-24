@@ -61,9 +61,9 @@ export default async function Page({ params, searchParams }: {
       {!mo && <ThongBao loai="info" tieuDe={t("doiTay.ngoaiGiaiDoan")} />}
 
       <form method="get" action={goc} className="form-row" role="search">
-        <div className="field">
+        <div className="field" style={{ flex: "1 1 14rem", maxInlineSize: "28rem" }}>
           <label htmlFor="q" className="visually-hidden">{t("doiTay.timNhan")}</label>
-          <input id="q" name="q" type="search" defaultValue={q} maxLength={80} placeholder={t("doiTay.timGoiY")} />
+          <input id="q" name="q" type="search" style={{ inlineSize: "100%" }} defaultValue={q} maxLength={80} placeholder={t("doiTay.timGoiY")} />
         </div>
         <button className="btn btn-secondary btn-small" type="submit">{t("doiTay.tim")}</button>
       </form>

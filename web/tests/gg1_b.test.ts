@@ -95,7 +95,7 @@ describe("GG1 thành viên", () => {
     const v = thay(h);
     expect(v).toContain("Học sinh 29");
     expect(v.indexOf('id="cho"')).toBeLessThan(v.indexOf('id="ds"'));
-    for (const s of ["0/1 có mã", "1 mã đang dùng", "2 giáo viên, 1 chưa gán lớp", "thu.edu.vn"]) expect(v).toContain(s);
+    for (const s of ["0/1 có mã", "1 mã đang dùng", "2 người, 1 chưa gán lớp", "thu.edu.vn"]) expect(v).toContain(s);
     for (const s of ["ABC123", 'name="lop"', 'name="ten_mien"']) expect(v).not.toContain(s);
     coHanhDong(h, ["duyetAction", "tuChoiAction", "taoMaAction", "xoaMaAction", "luuLopChuNhiemAction", "luuTenMienAction"]);
     expect(h).toContain('href="/a/thu/thanh-vien/nhap"');
@@ -132,7 +132,7 @@ describe("GG1 vòng 2", () => {
   it("đổi CLB: giới hạn đang áp dụng đọc được khi phần tuỳ chọn còn gấp", async () => {
     du(null, "MONITORING");
     const h = await dung(Vong2, { pv: "doi_clb" });
-    expect(thay(h)).toContain("tối đa rời mỗi CLB: 3");
+    expect(thay(h)).toContain("Rời mỗi CLB: 3, vắng: không");
     for (const n of ['name="cho_vang"', 'name="tran_roi"', 'name="het_han"', 'name="pham_vi"']) expect(h).toContain(n);
   });
 });
@@ -175,6 +175,9 @@ describe("GG1 đổi chỗ, công bằng, tình hình", () => {
     for (const s of ['id="cb-tong"', 'id="cb-hang"', 'id="cb-buoi"', 'id="cb-lop"', viMsg.hocKy.congBang.giaiThichBocTham]) expect(v).toContain(s);
     expect(v).not.toContain(`?lan=${id(10)}`);
     expect(h).toContain(`?lan=${id(10)}`);
+    expect(v).toContain("(60%)");
+    expect(await dung(CongBang, {}, "en")).toContain("(60%)");
+    expect(h).not.toContain("phần trăm)");
   });
   it("tình hình: CLB cần xem hiện, còn lại gấp", async () => {
     const c = (i: number, co: string[]) => ({ id: id(300 + i), name: `CLB số ${i}`, buoi: null, so_em: 9, so_buoi: 0, buoi_cuoi: null, ti_le: null, ti_le_3_cuoi: null, ti_le_3_truoc: null, so_em_hay_vang: 0, so_ngay: 20, co });
@@ -250,6 +253,15 @@ describe("GG1 tài liệu in: không gấp gì, giấy đủ như màn hình", (
   it("CSS in không ẩn gì ngoài phần điều hướng", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toMatch(/@media print \{\s*header, footer, nav, \.no-print, \.read-only-bar, \.draft-banner \{ display: none !important; \}/);
+  });
+});
+
+describe("GG1 nhật ký: mọi đối tượng SQL ghi đều có tên", () => {
+  const DOI_TUONG = ["organization", "membership", "invite", "term", "session_day", "club", "club_staff", "reserve_group", "reserve_member",
+    "challenge", "question", "ma_dang_nhap", "guardian_link", "app_setting", "club_event", "appeal", "seat_offer", "parent_link_code",
+    "consent", "club_ban_giao", "school_application"];
+  it.each([["vi", viMsg], ["en", en]] as const)("%s", (_, m) => {
+    for (const k of DOI_TUONG) expect((m.nhatKy.doiTuong as Record<string, string>)[k], k).toBeTruthy();
   });
 });
 

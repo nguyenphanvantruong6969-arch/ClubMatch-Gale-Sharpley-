@@ -24,6 +24,10 @@ export function tiLe(n: number, tong: number): number {
   return Math.round((n / tong) * 1000) / 10;
 }
 
+/** 71.1 -> "71,1%" (vi) / "71.1%" (en). Chỉ để hiển thị: giá trị giữ nguyên một chữ số thập phân của `tiLe`. */
+export const phanTramChu = (locale: string, pt: number) =>
+  new Intl.NumberFormat(locale === "en" ? "en-GB" : "vi-VN", { style: "percent", maximumFractionDigits: 1 }).format(pt / 100);
+
 /** Nguyện vọng 2 trở xuống: có nguyện vọng nhưng không phải nguyện vọng 1. */
 export function nvSau(d: Pick<DemNhom, "co_nv" | "nv1">): number {
   return Math.max(0, d.co_nv - d.nv1);

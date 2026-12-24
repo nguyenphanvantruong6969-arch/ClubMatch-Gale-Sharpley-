@@ -91,22 +91,33 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("khieuNai.tieuDe")}</h1>
       </div>
       <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
-      <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
-        ? t("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
-        : cs.trangThai === "chua" ? t("khieuNai.chuaMo") : t("khieuNai.daDong")} />
-      {don.length === 0 ? <p>{t("khieuNai.trong")}</p> : (
+      {don.length === 0 ? (
         <>
-          <p><strong>{t("khieuNai.conMo", { n: chuaXong.length, tong: don.length })}</strong></p>
-          <p className="muted">{t("khieuNai.ghiChu")}</p>
-          {chuaXong.length > 0 && <ul className="notice-list">{chuaXong.map(dong)}</ul>}
-          {daXong.length > 0 && (
-            <div className="hang-gap-ds">
-              <HangGap nhom="kn" ten={t("khieuNai.daXuLy")} tinhTrang={String(daXong.length)}>
-                <ul className="notice-list">{daXong.map(dong)}</ul>
-              </HangGap>
-            </div>
-          )}
+          <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
+            ? t("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
+            : cs.trangThai === "chua" ? t("khieuNai.chuaMo") : t("khieuNai.daDong")} />
+          <p>{t("khieuNai.trong")}</p>
         </>
+      ) : (
+        <div className="hai-cot phu-truoc">
+          <div className="cot-phu">
+            <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
+              ? t("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
+              : cs.trangThai === "chua" ? t("khieuNai.chuaMo") : t("khieuNai.daDong")} />
+            <p className="muted">{t("khieuNai.ghiChu")}</p>
+          </div>
+          <div className="cot-chinh">
+            <p><strong>{t("khieuNai.conMo", { n: chuaXong.length, tong: don.length })}</strong></p>
+            {chuaXong.length > 0 && <ul className="notice-list">{chuaXong.map(dong)}</ul>}
+            {daXong.length > 0 && (
+              <div className="hang-gap-ds">
+                <HangGap nhom="kn" ten={t("khieuNai.daXuLy")} tinhTrang={String(daXong.length)}>
+                  <ul className="notice-list">{daXong.map(dong)}</ul>
+                </HangGap>
+              </div>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

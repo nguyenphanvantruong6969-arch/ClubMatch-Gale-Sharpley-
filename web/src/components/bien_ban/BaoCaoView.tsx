@@ -1,13 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import NutIn from "@/components/chu_nhiem/NutIn";
 import type { BaoCao } from "@/lib/phan_bo/bien_ban";
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { CAU_PHAN_HOI, phanTram } from "@/lib/phan_bo/phan_hoi";
 
 /** BS3: báo cáo tổng hợp một học kỳ (một trang in). `chinhThuc` false = lần xếp thử: ghi «mô phỏng». */
 export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { locale: string; tenHocKy: string; b: BaoCao; chinhThuc: boolean }) {
   const t = await getTranslations({ locale, namespace: "bs3.baoCao" });
   const k = await getTranslations({ locale, namespace: "ketQua" });
-  const pt = (n: number, ti: number) => t("pt", { n, pt: ti });
+  const pt = (n: number, ti: number) => t("pt", { n, pt: phanTramChu(locale, ti) });
   const hang = (nhan: string, v: string | number) => <tr key={nhan}><th scope="row">{nhan}</th><td>{v}</td></tr>;
   return (
     <>
