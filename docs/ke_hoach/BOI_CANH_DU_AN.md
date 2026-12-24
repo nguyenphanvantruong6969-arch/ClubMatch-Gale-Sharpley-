@@ -96,6 +96,7 @@ Chỉ nhanh hơn 1,8–3,9× vì vẫn sắp lại cả danh sách của CLB; mu
 
 ## 7. Pháp lý và bối cảnh Việt Nam (để nhắc, không phải tư vấn pháp lý)
 - Luật Bảo vệ dữ liệu cá nhân **91/2025/QH15** hiệu lực từ 01/01/2026, hướng dẫn bởi Nghị định 356/2025/NĐ-CP. Liên quan: đồng ý của cha mẹ khi người đăng ký là trẻ em, thời hạn lưu, xoá khi nghỉ việc, dữ liệu nhạy cảm (sức khoẻ, hoàn cảnh, tài chính). Cần chuyên gia pháp lý kiểm điều khoản cụ thể.
+- Web ClubMatch: 20 điều cụ thể phải theo, kèm căn cứ và cách kiểm, nằm ở [web/LUAT_DU_LIEU.md](web/LUAT_DU_LIEU.md). Đọc trước khi đụng tới dữ liệu cá nhân.
 - Tuyển sinh đại học toàn quốc đã có hệ thống lọc ảo của Bộ (không phải thị trường).
 
 ## 8. 12 ngành và điều khác biệt
