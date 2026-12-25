@@ -1,3 +1,4 @@
+import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -60,14 +61,13 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   ) : null;
   if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={t.ghep((tt) => moTaLoi(tt as never, r.errors[0], (k) => t.has(k as never)))} />;
   if (!r.data) {
-    if (!xemSom) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={td.giu("chuaCoHocKy")} />;
     return (
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
           <h1>{td.giu("title")}</h1>
         </div>
-        {xemSom}
+        {xemSom ?? <EmptyState tieuDe={td.giu("chuaCoHocKy")} moTa={td.giu("chuaCoHocKyMoTa")} />}
       </div>
     );
   }

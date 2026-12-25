@@ -887,7 +887,7 @@
     "giaoVien": {
       "title": "Assigned clubs",
       "lede": "Fill in the setup form for each club. The system uses the answers to set the club type and shows why.",
-      "chuaCo": "This account has no assigned club yet. Once the school administrators assign one, its setup form and attendance will appear here.",
+      "chuaCo": "No club assigned yet",
       "lichLabel": "1. Day, time and place of meetings",
       "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
       "choToiDaLabel": "Maximum seats",
@@ -961,7 +961,8 @@
         "luu": "Save introduction",
         "ngan": "Introduction"
       },
-      "nghiBuoi": "No session on {ngay}"
+      "nghiBuoi": "No session on {ngay}",
+      "chuaCoMoTa": "After the school assigns a club, its setup form and attendance appear here."
     },
     "loi": {
       "khong_du_quyen": "This account cannot do that yet. If you need it, ask the school admin.",
@@ -1788,7 +1789,8 @@
     "tu": {
       "truong": "Sign in to register a school. The form opens right after.",
       "phu-huynh": "Sign in to open the parent page, then enter the code the student created."
-    }
+    },
+    "doiEmail": "Change email or resend the code"
   },
   "errors": {
     "auth": {
@@ -1938,7 +1940,7 @@
   "dangKy": {
     "title": "Club registration",
     "lede": "The form can be edited until registration closes.",
-    "chuaCoHocKy": "There is nothing to register for yet because the school has not opened a term.",
+    "chuaCoHocKy": "Registration has not started",
     "giaiDoan": {
       "chuaMo": "Registration is not open yet. Clubs will appear here when it opens.",
       "daDong": "Registration is closed and the form is kept as it is. Results will show here once the school publishes them."
@@ -2024,16 +2026,18 @@
     "camKetBocTham": "This term's lottery seed was locked and its commitment published before registration, so nobody can change it after seeing the choices.",
     "camKetXem": "See the commitment",
     "chuaNop": "Not submitted yet.",
-    "daNopGon": "Form submitted."
+    "daNopGon": "Form submitted.",
+    "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here."
   },
   "thuThach": {
     "ds": {
       "title": "Entry challenges",
       "lede": "Write a short challenge for each Selective club so students can take it on their phones. Higher scores are considered first.",
-      "chuaCo": "No Selective club assigned yet.",
+      "chuaCo": "No selective club yet",
       "chuaTao": "No challenge yet",
       "soan": "Edit challenge",
-      "tao": "Create challenge"
+      "tao": "Create challenge",
+      "chuaCoMoTa": "Only selective clubs have a challenge. When the school assigns one, its challenge is written here."
     },
     "ok": {
       "thuThachDaLuu": "Challenge settings saved.",
@@ -2235,13 +2239,15 @@
     "ds": {
       "title": "Entry challenges",
       "lede": "Each chosen Selective club has its own short challenge. Higher scores are considered first.",
-      "chuaCo": "No Selective club with a challenge chosen. Choose one on the registration page, then come back here.",
+      "chuaCo": "No challenge to do",
       "vao": "Take it",
       "xem": "View",
       "daNop": "Submitted",
       "chuaLam": "Not started",
       "dangLam": "In progress",
-      "dongLuc": "Closes at {gio}"
+      "dongLuc": "Closes at {gio}",
+      "chuaCoMoTa": "Only selective clubs have a challenge. When the form includes such a club, its challenge appears here.",
+      "moDangKy": "Open registration"
     },
     "trang": {
       "chuaMoDangKy": "The challenge is only open during registration.",
@@ -2528,7 +2534,7 @@
     "docHet": "Mark all as read",
     "danhDau": "Mark as read",
     "moDangKy": "Open registration",
-    "rong": "No notifications yet. They appear here when the form is submitted, when registration is about to close, or when results are out.",
+    "rong": "No notifications yet",
     "moi": "New:",
     "hocKyNay": "this term",
     "loai": {
@@ -2578,7 +2584,13 @@
     "vaoTruong": "Open school admin",
     "xemBanCanSu": "Open officer page",
     "xemSuKien": "View event",
-    "xemNhap": "View draft"
+    "xemNhap": "View draft",
+    "rongMoTa": "They appear here when the form is submitted, when registration is about to close, or when results are out.",
+    "nhom": {
+      "quanTrong": "Important",
+      "homNay": "Today",
+      "truocDo": "Earlier"
+    }
   },
   "ketQua": {
     "tieuDe": "Club results",

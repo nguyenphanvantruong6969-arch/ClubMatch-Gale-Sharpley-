@@ -1,3 +1,4 @@
+import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -46,7 +47,10 @@ export default async function Page({ params }: { params: Promise<{ org: string }
         <p className="lede">{t.giu("ds.lede")}</p>
       </div>
       {!ds.ok && <ThongBao loai="err" tieuDe={h.ghep((hh) => moTaLoi(hh as never, ds.errors[0], (k) => h.has(k as never)))} />}
-      {ds.ok && (ds.data ?? []).length === 0 && <p className="muted">{t.giu("ds.chuaCo")}</p>}
+      {ds.ok && (ds.data ?? []).length === 0 && (
+        <EmptyState tieuDe={t.giu("ds.chuaCo")} moTa={t.giu("ds.chuaCoMoTa")}
+          hanhDong={<LienKet className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t.giu("ds.moDangKy")}</LienKet>} />
+      )}
       <ul className="list-rows">
         {(ds.data ?? []).map(({ thuThach, clb, luot }) => (
           <li key={thuThach.id} className="list-row">

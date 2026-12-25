@@ -80,11 +80,12 @@ export default function BatThongBaoDay() {
     }
   }
 
-  if (tt === "dang_kiem" || tt === "chua_cau_hinh") return null;
+  // PM3: hàng này đứng trên danh sách nên có mặt ngay từ đầu (kể cả lúc đang kiểm), để danh sách không bị đẩy xuống.
+  if (KHOA === "" || tt === "chua_cau_hinh") return null;
   return (
     <div className="hang-gap-ds">
       <HangGap nhom="tb" ten={t.giu("tieuDe")} tinhTrang={tt === "da_bat" ? t.giu("dangBat") : tt === "chua_bat" ? t.giu("chuaBat") : undefined}>
-        <p className="muted" aria-live="polite">{t.giu(`trangThai.${tt}`)}</p>
+        <p className="muted" aria-live="polite">{tt !== "dang_kiem" && t.giu(`trangThai.${tt}`)}</p>
         {tt === "chua_bat" && <NutGui type="button" className="btn btn-secondary d-gon" onClick={bat} dang={ban}>{t.giu("bat")}</NutGui>}
         {tt === "da_bat" && <NutGui type="button" className="link-btn d-gon" onClick={tat} dang={ban}>{t.giu("tat")}</NutGui>}
         {loi && <p role="alert">{t.giu("loi")}</p>}

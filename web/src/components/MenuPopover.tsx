@@ -11,6 +11,8 @@ import TaiKhoanNav from "./TaiKhoanNav";
 /** Narrow-screen menu: a native `popover` (light dismiss and Esc for free); we only close it after navigation. */
 export default function MenuPopover() {
   const t = useTranslations("nav");
+  const tc = useTranslations("px2");
+  const tl = useTranslations("lang");
   const pathname = useTrang();
   const pop = useRef<HTMLElement>(null);
 
@@ -31,8 +33,8 @@ export default function MenuPopover() {
         <NavLinks />
         <TaiKhoanNav kieu="menu" />
         <div className="menu-caidat">
-          <ChuyenCheDo />
-          <LocaleSwitch />
+          <div className="menu-hang"><span>{tc.giu("nhan")}</span><ChuyenCheDo /></div>
+          <div className="menu-hang"><span>{tl.giu("label")}</span><LocaleSwitch /></div>
         </div>
       </nav>
     </>

@@ -71,10 +71,9 @@
   .ghi-sua[open] { flex-basis: 100%; }
   .ghi-noi { display: grid; gap: var(--s-md); }
 
-  .empty-state {
-    display: grid; justify-items: start; gap: var(--s-xs); padding: var(--s-lg);
-    background: var(--surface-2); border: 1px dashed var(--border); border-radius: var(--r-md);
-  }
+  /* PM3: màn hình trống nhẹ, không hộp: tên, một câu nói gì sẽ hiện ở đây, rồi việc tiếp theo nếu có. */
+  .empty-state { display: grid; justify-items: start; gap: var(--s-xs); padding-block: var(--s-lg); }
+  .empty-state > p { max-inline-size: 44ch; text-wrap: pretty; }
   .empty-title { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
   .empty-action { margin-block-start: var(--s-xs); }
 
@@ -161,4 +160,19 @@
 .dong-cho { display: inline-grid; min-inline-size: 0; font-size: var(--fs-label); }
 .dong-cho > * { grid-area: 1 / 1; }
 .dong-cho > [data-an] { visibility: hidden; }
-.dong-cho-gio { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.dong-cho-gio { color: var(--text-2); font-variant-numeric: tabular-nums; 
+  /* PM3: hộp thông báo. Câu đầu (việc gì) đậm, câu sau (làm gì) thường; việc phụ «Đánh dấu đã đọc» lùi lại sau liên kết chính. */
+  .page-head.tb-dau { display: flex; flex-wrap: wrap; gap: var(--s-sm) var(--s-lg); align-items: end; justify-content: space-between; }
+  .tb-nhom { display: grid; gap: var(--s-xs); }
+  .tb-nhom + .tb-nhom { margin-block-start: var(--s-lg); }
+  .tb-nhom > h2 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
+  .tb-nhom .notice-item.is-unread .notice-text { font-weight: 400; }
+  .tb-nhom .tb-ten { font-weight: 500; }
+  .tb-nhom .is-unread .tb-ten { font-weight: 700; }
+  .tb-nhom .tb-sau { color: var(--text-2); }
+  .tb-nhom .notice-actions .link-btn { color: var(--text-2); font-weight: 400; }
+
+  /* PM3: cài đặt trong menu điện thoại là hàng có tên, điều khiển ở mép phải. */
+  .menu-pop .menu-caidat { display: grid; }
+  .menu-hang { display: flex; align-items: center; justify-content: space-between; gap: var(--s-md); padding-inline-start: var(--s-sm); }
+}
