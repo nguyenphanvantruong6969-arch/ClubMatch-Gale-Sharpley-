@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import QuanLyThongBaoClb from "@/components/thong_bao_clb/QuanLyThongBaoClb";
 import type { Locale } from "@/i18n/config";
@@ -14,10 +14,10 @@ export const dynamic = "force-dynamic";
 
 /** NF2: giáo viên gửi thông báo một chiều cho mọi em đang giữ chỗ ở CLB mình phụ trách. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, club } = await params;
-  setRequestLocale(locale);
+  const { org, club } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);

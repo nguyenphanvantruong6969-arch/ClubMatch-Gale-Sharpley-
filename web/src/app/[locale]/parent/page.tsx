@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { redirect } from "@/i18n/navigation";
@@ -14,8 +14,8 @@ import { boLienKetAction, huyXoaConAction, lienKetAction, xoaConAction } from ".
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/parent");
 }
 
@@ -23,13 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * D5: trang của phụ huynh. Nhập mã con tạo (kèm đồng ý), rồi xem chỉ đọc: con vào CLB nào mỗi buổi, nguyện vọng mấy,
  * số buổi có mặt và vắng. Phụ huynh không sửa được gì của con.
  */
-export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const sp = await searchParams;
   const flash = docFlash(sp);
-  setRequestLocale(locale);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "phuHuynh" });
   const nhap = await getTranslations({ locale, namespace: "draft" });

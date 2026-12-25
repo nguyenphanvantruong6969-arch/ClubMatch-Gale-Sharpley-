@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import QRCode from "qrcode";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -25,10 +25,10 @@ type Org = { id: string; name: string; email_domain: string | null };
 
 /** A7: thành viên của trường. Duyệt người chờ, phát mã mời (kèm QR), đặt tên miền email để tự duyệt, nhập danh sách học sinh. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "thanhVien" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => th(k as never, v as never);

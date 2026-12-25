@@ -27,7 +27,7 @@ function HinhTruong() {
       {dem.map((n, i) => {
         const day = Math.floor(n / HANG) * 10;
         return (
-          <g key={ten[i]} transform={`translate(${i * COT} 0)`}>
+          <g key={i} transform={`translate(${i * COT} 0)`}>
             <rect className="o-cot" width={HANG * 10} height={H} />
             <g className="o-nay" style={{ "--i": i } as CSSProperties}>
               <rect fill="url(#cham-hs)" y={H - day} width={HANG * 10} height={day} />

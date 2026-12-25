@@ -20,7 +20,7 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
       <p><span className={d.run.chosen_at ? "chip chip-ok" : "chip"}>{d.run.chosen_at ? t("chinhThuc", { luc: luc(d.run.chosen_at) }) : t("moPhong", { luc: luc(d.run.created_at) })}</span></p>
       <section className="section" aria-labelledby="bb-chung">
         <table className="progress-table"><tbody>
-          {hang.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
+          {hang.map(([k, v], i) => <tr key={i}><th scope="row">{k}</th><td>{v}</td></tr>)}
           <tr><th scope="row">{t("hashVao")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.input_hash}</code></td></tr>
           <tr><th scope="row">{t("hashRa")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.result_hash}</code></td></tr>
           <tr><th scope="row">{t("dauVanTay")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.dau_van_tay ?? t("khongDauVanTay")}</code></td></tr>

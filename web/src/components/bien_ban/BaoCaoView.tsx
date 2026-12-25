@@ -9,7 +9,7 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
   const t = await getTranslations({ locale, namespace: "bs3.baoCao" });
   const k = await getTranslations({ locale, namespace: "ketQua" });
   const pt = (n: number, ti: number) => t("pt", { n, pt: phanTramChu(locale, ti) });
-  const hang = (nhan: string, v: string | number) => <tr key={nhan}><th scope="row">{nhan}</th><td>{v}</td></tr>;
+  const hang = (nhan: string, v: string | number) => <tr><th scope="row">{nhan}</th><td>{v}</td></tr>;
   return (
     <>
       <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /></div>

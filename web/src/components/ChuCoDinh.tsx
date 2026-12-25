@@ -16,8 +16,8 @@ export default function ChuCoDinh({ khoa }: { khoa: string }) {
   return (
     <span className="chu-co-dinh">
       <span>{hien}</span>
-      {bong.map((c) => (
-        <span key={c} className="chu-bong" aria-hidden="true">
+      {bong.map((c, i) => (
+        <span key={i} className="chu-bong" aria-hidden="true">
           {c}
         </span>
       ))}

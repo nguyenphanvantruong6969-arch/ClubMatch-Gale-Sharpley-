@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { diemDanhHoAction, duyetNhapAction, guiNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -17,17 +17,17 @@ import { NOI_DUNG_MAX, TIEU_DE_MAX } from "@/lib/thong_bao_clb/du_lieu";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
 /** QL4: trưởng / phó CLB điểm danh hộ (hôm nay và 7 ngày trước) và soạn nháp thông báo cho giáo viên duyệt. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "hocKy.ban" });
   const h = await getTranslations({ locale, namespace: "hocKy" });

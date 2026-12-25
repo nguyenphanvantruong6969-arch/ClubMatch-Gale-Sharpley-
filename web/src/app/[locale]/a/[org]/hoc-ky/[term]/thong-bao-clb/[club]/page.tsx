@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import QuanLyThongBaoClb from "@/components/thong_bao_clb/QuanLyThongBaoClb";
 import { layPhien } from "@/lib/auth/phien";
@@ -14,10 +14,10 @@ export const dynamic = "force-dynamic";
 
 /** NF2: admin trường xem, gửi và xoá thông báo của một CLB (kể cả thông báo của giáo viên khác). */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; term: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; term: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, term, club } = await params;
-  setRequestLocale(locale);
+  const { org, term, club } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });

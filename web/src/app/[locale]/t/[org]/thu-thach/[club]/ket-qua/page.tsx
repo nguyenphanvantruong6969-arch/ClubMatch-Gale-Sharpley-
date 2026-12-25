@@ -1,7 +1,7 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import NhapCsv from "@/components/thu_thach/NhapCsv";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -19,8 +19,8 @@ import { huyCauAction, phanCongChamAction } from "../../cham-actions";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/t/[org]");
 }
 
@@ -28,10 +28,10 @@ const MA_CSV = ["ma_hoc_sinh_khong_ton_tai", "clb_khong_ton_tai", "clb_khong_co_
   "khong_du_quyen", "csv_khong_hop_le", "csv_co_loi", "het_giai_doan_cham", "khong_dang_nhap", "khong_ket_noi", "loi_chung"];
 
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, club } = await params;
-  setRequestLocale(locale);
+  const { org, club } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });

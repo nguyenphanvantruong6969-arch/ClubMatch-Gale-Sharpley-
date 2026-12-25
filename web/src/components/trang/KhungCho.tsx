@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, usePathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import PortalTabs, { type TabCong } from "@/components/PortalTabs";
 import { khoaTrang, khungCua, type HinhKhung, type Khung } from "@/lib/giao_dien/khung_cho";
@@ -45,8 +45,9 @@ function mucCong(khung: Khung, khoa: string, locale: string, org: string, term: 
  */
 export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }: { khoa?: string; ten: Record<string, string>; nhanTab: Record<string, string>; ngoai?: boolean }) {
   const t = useTranslations("a11y");
+  const ngonNgu = useLocale();
   const duong = usePathname();
-  const p = useParams<{ locale?: string; org?: string; term?: string }>();
+  const p = useParams<{ org?: string; term?: string }>();
   const khoa = khoaSan ?? khoaTrang(duong ?? "");
   const khung = khungCua(khoa);
   const tuMayChu = useSyncExternalStore(khongDoi, () => false, () => true);
@@ -58,7 +59,7 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
   }, []);
 
   const term = p?.term ?? "";
-  const muc = mucCong(khung, khoa, p?.locale ?? "vi", p?.org ?? "", term, nhanTab);
+  const muc = mucCong(khung, khoa, ngonNgu, p?.org ?? "", term, nhanTab);
   const tenTrang = khung.ten ? ten[khung.ten] : undefined;
   const ve = khung.ve ? <div className="crumb kc-ve skel-nhom" aria-hidden="true"><V r={100} /></div> : null;
   const tab = muc ? <PortalTabs nhanVung={nhanTab.label ?? ""} muc={muc} /> : null;

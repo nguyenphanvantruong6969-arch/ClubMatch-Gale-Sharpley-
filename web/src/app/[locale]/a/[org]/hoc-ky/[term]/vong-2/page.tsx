@@ -1,7 +1,7 @@
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -27,10 +27,10 @@ type Lan = { id: string; created_at: string; stats: { so_dong: number; da_xep: n
  * T1-5: bộ chọn phạm vi (`?pv=doi_clb`) mở phần "Cơ hội thứ hai" (đổi CLB trên chỗ dư, pha MONITORING) trên cùng trang.
  */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const b = await getTranslations({ locale, namespace: "bs2" });

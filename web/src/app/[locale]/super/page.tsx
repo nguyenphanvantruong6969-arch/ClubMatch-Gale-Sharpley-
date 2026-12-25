@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -17,16 +17,15 @@ import { datCheDoAction, dongMoKhoaAction, moKhoaAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/super");
 }
 
-export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+  const locale = await getLocale();
   const user = await requirePortal(locale as Locale, "/super");
   const t = await getTranslations({ locale, namespace: "chiDoc" });
   const tc = await getTranslations({ locale, namespace: "portal" });

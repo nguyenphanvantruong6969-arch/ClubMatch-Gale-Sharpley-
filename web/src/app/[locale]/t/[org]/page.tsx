@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import TrangGiaoVienView, { type SoLieuClb } from "@/components/giao_vien/TrangGiaoVienView";
 import FlashView from "@/components/hoc_ky/Flash";
 import PhieuThietLapForm, { type NhanPhieu } from "@/components/hoc_ky/PhieuThietLapForm";
@@ -25,10 +25,10 @@ import type { Locale } from "@/i18n/config";
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);

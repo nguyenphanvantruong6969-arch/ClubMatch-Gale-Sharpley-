@@ -3,7 +3,7 @@ import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { Fragment } from "react";
 import { phanTramChu, tiLe } from "@/lib/phan_bo/cong_bang";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -32,10 +32,10 @@ const TOI_DA_DONG = 20000;
 
 /** C1: xếp thử, so sánh các lần (% nguyện vọng 1, số chưa có chỗ, số đổi chỗ), chọn một lần để công bố. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });

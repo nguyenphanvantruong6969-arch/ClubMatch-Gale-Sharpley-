@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
 import DsSuKien from "@/components/cong_cu_clb/DsSuKien";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -16,10 +16,10 @@ export const dynamic = "force-dynamic";
 
 /** QL6: giáo viên xem và đề xuất sự kiện của CLB mình (học kỳ đã công bố, chưa lưu trữ). */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "hocKy.suKien" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;

@@ -17,11 +17,11 @@ export default function ProsePage({ ns }: { ns: "privacy" | "terms" }) {
       </div>
       <DraftBanner />
       <div className="prose">
-        {sections.map((s) => (
-          <section key={s.title}>
+        {sections.map((s, i) => (
+          <section key={i}>
             <h2>{s.title}</h2>
-            {s.body.split("\n\n").map((p) => (
-              <p key={p}>{p}</p>
+            {s.body.split("\n\n").map((p, k) => (
+              <p key={k}>{p}</p>
             ))}
           </section>
         ))}

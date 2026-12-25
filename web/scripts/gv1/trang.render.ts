@@ -9,9 +9,9 @@ import { expect, it, vi } from "vitest";
 import en from "../../messages/en.json";
 import viMsg from "../../messages/vi.json";
 
-const kich = vi.hoisted(() => ({ rest: null as unknown }));
+const kich = vi.hoisted(() => ({ rest: null as unknown, lang: "vi" }));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getLocale: async () => kich.lang,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never }),
 }));
@@ -87,15 +87,17 @@ it("dựng các cảnh GV1", async () => {
   mkdirSync(RA, { recursive: true });
   for (const [ten, k] of Object.entries(CANH)) {
     for (const lang of ten === "theo_doi_4" ? ["vi", "en"] : ["vi"]) {
+      kich.lang = lang;
       kich.rest = restGia(k);
-      const noi = await Trang({ params: Promise.resolve({ locale: lang, org: "thpt-mau" }), searchParams: Promise.resolve({}) });
+      const noi = await Trang({ params: Promise.resolve({ org: "thpt-mau" }), searchParams: Promise.resolve({}) });
       const ra = await html(lang, noi);
       expect(ra).toContain("Trường THPT Mẫu");
       writeFileSync(join(RA, `${ten}_${lang}.html`), ra);
     }
   }
   kich.rest = restGia(CANH.theo_doi_4);
-  const dd = await TrangDiemDanh({ params: Promise.resolve({ locale: "vi", org: "thpt-mau" }) });
+  kich.lang = "vi";
+  const dd = await TrangDiemDanh({ params: Promise.resolve({ org: "thpt-mau" }) });
   writeFileSync(join(RA, "diem_danh_vi.html"), await html("vi", dd));
   expect(readdirSync(RA).filter((f) => f.endsWith(".html")).length).toBe(Object.keys(CANH).length + 2);
 });

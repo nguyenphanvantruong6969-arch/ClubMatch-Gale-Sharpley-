@@ -14,7 +14,7 @@ import GoiYChiTieu from "../src/components/phan_bo/GoiYChiTieu";
 const hoa = vi.hoisted(() => ({ ten: (...t: string[]) => () => Object.fromEntries(t.map((x) => [x, `/act/${x}`])) }));
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getLocale: async () => "vi",
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never, timeZone: "Asia/Ho_Chi_Minh" }),
 }));
@@ -33,7 +33,7 @@ import HocKy from "../src/app/[locale]/a/[org]/hoc-ky/[term]/page";
 import PhanBo from "../src/app/[locale]/a/[org]/hoc-ky/[term]/phan-bo/page";
 import TienDo from "../src/app/[locale]/a/[org]/hoc-ky/[term]/tien-do/page";
 
-const p = { params: Promise.resolve({ locale: "vi", org: "thpt-mau", term: KY }), searchParams: Promise.resolve({}) };
+const p = { params: Promise.resolve({ org: "thpt-mau", term: KY }), searchParams: Promise.resolve({}) };
 async function dung(Trang: (x: never) => unknown, k: Kieu): Promise<string> {
   datRest(bangGiaA(k));
   const noi = (await (Trang as (x: unknown) => Promise<ReactNode>)(p)) as ReactNode;

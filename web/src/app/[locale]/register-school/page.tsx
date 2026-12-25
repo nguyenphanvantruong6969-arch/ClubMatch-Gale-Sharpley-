@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { redirect } from "@/i18n/navigation";
@@ -14,20 +14,19 @@ import { guiDonAction, rutDonAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/register-school");
 }
 
 const CHIP: Record<string, string> = { cho: "chip chip-can", duyet: "chip chip-ok", tu_choi: "chip", huy: "chip" };
 
 /** D7: một thầy cô đăng ký trường của mình; quản trị nền tảng duyệt rồi người nộp thành quản trị của trường. */
-export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const flash = docFlash(await searchParams);
-  setRequestLocale(locale);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "dangKyTruong" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);

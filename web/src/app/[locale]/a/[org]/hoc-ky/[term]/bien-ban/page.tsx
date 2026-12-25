@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
@@ -16,10 +16,10 @@ import type { Locale } from "@/i18n/config";
 
 /** BS3: biên bản bốc thăm (admin). Mặc định lần xếp đã chọn; `?lan=<uuid>` xem một lần xếp thử (ghi mô phỏng). */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);

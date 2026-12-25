@@ -1,12 +1,45 @@
 import createMiddleware from "next-intl/middleware";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { DOAN_CHUNG } from "./i18n/config";
 import { routing } from "./i18n/routing";
 import { refreshSession } from "./lib/auth/proxy";
 import { dungCsp, ganVaoYeuCau, taoNonce } from "./lib/bao_mat/csp";
+import { duongChung } from "./lib/ngon_ngu/duong";
+import { COOKIE_NGON_NGU, duongDaChon } from "./lib/ngon_ngu/nho";
 
 const intl = createMiddleware(routing);
+const VIET_LAI = "x-middleware-rewrite";
+
+/** NN1: next-intl đưa `/hoi-dap` về `/vi/faq` và `/en/faq` về `/en/faq`; ở đây cả hai cùng về `/web/faq`, một cây trang cho hai ngôn ngữ. */
+function motCayTrang(yeuCau: NextRequest, res: NextResponse) {
+  if (res.status >= 300 && res.status < 400) return;
+  const dich = new URL(res.headers.get(VIET_LAI) ?? yeuCau.url, yeuCau.url);
+  dich.pathname = duongChung(dich.pathname, DOAN_CHUNG);
+  res.headers.delete("x-middleware-next");
+  res.headers.set(VIET_LAI, dich.toString());
+}
+
+/** NN1: người đã chọn VI hoặc EN thì mở web ở đâu cũng thấy ngôn ngữ đó. */
+function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
+  const url = new URL(request.url);
+  const duong = duongDaChon({
+    method: request.method,
+    pathname: url.pathname,
+    chon: request.cookies.get(COOKIE_NGON_NGU)?.value,
+    accept: request.headers.get("accept"),
+    referer: request.headers.get("referer"),
+    host: request.headers.get("host"),
+  });
+  if (!duong) return null;
+  url.pathname = duong;
+  const res = NextResponse.redirect(url, 307);
+  res.headers.set("Cache-Control", "private, no-store");
+  return res;
+}
 
 export default async function proxy(request: NextRequest) {
+  const doi = theoNgonNguDaChon(request);
+  if (doi) return doi;
   // BM6: mỗi trang một nonce. Next đọc nonce từ header CSP của YÊU CẦU và gắn vào mọi script của nó.
   const nonce = taoNonce();
   const csp = dungCsp({
@@ -18,7 +51,9 @@ export default async function proxy(request: NextRequest) {
   const headers = new Headers(request.headers);
   for (const [k, v] of Object.entries(them)) headers.set(k, v);
   const yeuCau = new NextRequest(request, { headers });
-  const res = await refreshSession(yeuCau, intl(yeuCau));
+  const trang = intl(yeuCau);
+  motCayTrang(yeuCau, trang);
+  const res = await refreshSession(yeuCau, trang);
   ganVaoYeuCau(res, headers, them);
   res.headers.set("Content-Security-Policy", csp);
   return res;

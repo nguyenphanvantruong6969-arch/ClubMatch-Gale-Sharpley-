@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/config";
 import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -15,8 +15,8 @@ import { hrefCong } from "@/lib/portal/dieu_huong";
 import type { MoKhoa } from "@/lib/che_do/mo_khoa";
 import { privateMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/a/[org]");
 }
 
@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Xếp và công bố), việc tiếp theo của học kỳ đang chạy nằm trong bước đang làm, bảng % đã nộp theo lớp khi cổng đang mở; lối vào
  * Học kỳ, Tiến độ và Nhật ký. Chỉ đọc.
  */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string }> }) {
+  const { org } = await params;
+  const locale = await getLocale();
   const user = await requirePortal(locale as Locale, "/a/[org]", org);
   const t = await getTranslations({ locale, namespace: "portal" });
   const tGd = await getTranslations({ locale, namespace: "hocKy.giaiDoan" });

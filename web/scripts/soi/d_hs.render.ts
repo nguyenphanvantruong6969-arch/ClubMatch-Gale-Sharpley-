@@ -16,7 +16,7 @@ vi.mock("react", async (goc) => {
   return { ...m, useState };
 });
 
-const vaoTrang = (P: typeof KetQua, sp: Record<string, string> = {}) => () => P({ params: Promise.resolve({ locale: "vi", org: ORG.slug }), searchParams: Promise.resolve(sp) });
+const vaoTrang = (P: typeof KetQua, sp: Record<string, string> = {}) => () => P({ params: Promise.resolve({ org: ORG.slug }), searchParams: Promise.resolve(sp) });
 
 it("kết quả", async () => {
   const canh: [string, CanhKq, string[]?][] = [

@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import OMaMoi from "@/components/thanh_vien/OMaMoi";
 import { layPhien } from "@/lib/auth/phien";
@@ -8,18 +8,17 @@ import { nhoMaRoiDangNhap, thamGiaAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/join");
 }
 
 /** A7: tham gia trường bằng mã mời (gõ tay hoặc quét QR, liên kết `?ma=`). */
-export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string }>; searchParams: Promise<{ ma?: string; loi?: string; trang_thai?: string }>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ ma?: string; loi?: string; trang_thai?: string }>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const sp = await searchParams;
-  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "thamGia" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const ma = chuanHoaMaMoi(sp.ma ?? "") ?? "";

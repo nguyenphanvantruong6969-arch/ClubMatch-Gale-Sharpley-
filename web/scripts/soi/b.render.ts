@@ -34,7 +34,7 @@ const chung = (phase: string, sel: Record<string, unknown> = {}, rpc: Record<str
 });
 
 type Trang = (p: never) => Promise<unknown>;
-const P = (them: Record<string, string> = {}, sp: Record<string, string> = {}) => ({ params: Promise.resolve({ locale: "vi", org: "thpt-mau", term: TERM, ...them }), searchParams: Promise.resolve(sp) });
+const P = (them: Record<string, string> = {}, sp: Record<string, string> = {}) => ({ params: Promise.resolve({ org: "thpt-mau", term: TERM, ...them }), searchParams: Promise.resolve(sp) });
 const trang = (mod: { default: unknown }, sp: Record<string, string> = {}) => async () => (mod.default as Trang)(P({}, sp) as never) as never;
 
 /* ---- thành viên ---- */
@@ -187,6 +187,6 @@ it("quản trị nền tảng", async () => {
     select: { app_setting: [{ read_only: false, read_only_reason: null, read_only_since: null }], organization: truong, mo_khoa_khan: [{ id: id(850), org_id: id(801), ly_do: "Trường báo xếp sai ở lớp 10A1", mo_luc: new Date().toISOString(), het_luc: new Date(Date.now() + 3_600_000).toISOString(), dong_luc: null }] },
     rpc: { ds_don_dang_ky: n(32, (i) => ({ id: id(860 + i), ten_truong: `Trường THPT Đăng Ký Mới số ${i}`, slug: `thpt-moi-${i}`, tinh: "Hà Nội", chuc_vu: "Phó hiệu trưởng", so_hoc_sinh: 800, ghi_chu: i % 4 ? "" : "Muốn dùng thử từ học kỳ 2, đã trao đổi qua điện thoại", created_at: "2026-12-01T00:00:00Z", nguoi_nop: { email: `hieupho${i}@example.edu.vn`, email_xac_minh: i % 5 !== 0, ten: hoTen(i) } })) },
   });
-  await ve("b_super", async () => (m.default as Trang)({ params: Promise.resolve({ locale: "vi" }), searchParams: Promise.resolve({}) } as never) as never);
+  await ve("b_super", async () => (m.default as Trang)({ searchParams: Promise.resolve({}) } as never) as never);
   expect(1).toBe(1);
 });

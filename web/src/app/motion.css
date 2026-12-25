@@ -11,8 +11,6 @@
 .chu-co-dinh > * { grid-area: 1 / 1; white-space: nowrap; }
 .chu-bong { visibility: hidden; }
 .menu-pop .chu-co-dinh { justify-items: start; }
-/* UI13: vừa đổi ngôn ngữ thì không chạy lại hiệu ứng vào trang (chỉ chữ đổi, trang đứng yên). */
-html[data-giu-yen] main > * { animation: none !important; }
 
 /* ---------- Mọi người (kể cả giảm chuyển động): chỉ đổi màu / bóng, không dịch chuyển ---------- */
 /* Skeleton cho một mục trong trang (cả trang: trang/KhungCho). PX29: vạch đặc, nhịp mờ ba lần rồi đứng yên. */
