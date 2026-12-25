@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-25 — NN2 (web): đổi VI / EN mượt hơn
+
+- Truong: «hãy làm cho animation chuyển qua chuyển lại tiếng Anh và Việt mượt mà hơn».
+- Đo bằng Chromium thật trước khi sửa (1280 và 360 px, máy thường và máy chậm 4 lần với mạng trễ 150 ms): chữ thay đột ngột khi còn đậm 100%, khối nhảy 16 tới 44 px trong một khung hình, và chiều về tiếng Việt phải tải 2 tới 4 tệp phông sau khi bấm nên chữ đổi phông trước mắt.
+- Vệt chọn trượt ngay giữa VI và EN. Chữ đang đọc còn nguyên tới khi chữ mới về đủ, rồi tan ra và chữ mới hiện lên; khối phải dời chỗ thì trượt tới chỗ mới.
+- Chỉ chữ mờ; nền nút, khung và hình đứng yên. Người chọn giảm chuyển động thì chữ thay ngay.
+- Phông của cả hai bộ chữ tải sẵn lúc máy rảnh; người bật tiết kiệm dữ liệu thì không.
+- `web/src/lib/ngon_ngu/muot.ts`, `web/src/components/{GiuNgonNgu,LocaleSwitch}.tsx`, `web/src/app/globals.css`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/tests/nn2_doi_ngon_ngu_muot.test.ts`, `web/scripts/do-muot-ngon-ngu.mjs` (đo từng khung bằng Chromium thật, chạy trong CI).
+
 ## 2026-12-25 — NN1 (web): VI và EN là một trang, bấm đổi thì chỉ chữ đổi
 
 - Truong: «can we made the en / vi in the same website? bởi vì đổi qua đổi lại giống như 2 web khác nhau».

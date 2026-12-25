@@ -149,12 +149,22 @@
   .menu-pop .account-nav-menu .btn { min-height: var(--tap); }
   /* PX9: màn hẹp chỉ còn logo, lối vào tài khoản và menu; sáng / đêm, ngôn ngữ và đăng xuất nằm trong menu. */
   .menu-caidat { display: flex; gap: var(--s-xs); margin-block-start: var(--s-xs); padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); }
-  .lang-switch { display: inline-flex; border: 1px solid var(--border-control); border-radius: var(--r-md); overflow: clip; background: var(--surface-raised); }
+  .lang-switch { position: relative; isolation: isolate; display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-control); border-radius: var(--r-md); overflow: clip; background: var(--surface-raised); }
   .lang-switch a {
     display: inline-flex; align-items: center; justify-content: center; min-width: 3rem; min-height: var(--tap);
     padding-inline: var(--s-xs); color: var(--text-2); font-weight: 600; text-decoration: none;
   }
-  .lang-switch a[aria-current="true"] { background: var(--text); color: var(--surface-raised); }
+  .lang-switch a[aria-current="true"] { background-color: var(--text); color: var(--surface-raised); }
+  /* NN2: một vệt chọn duy nhất, trượt giữa hai ô bằng nhau. Bấm là trượt ngay, không chờ chữ mới. */
+  @supports selector(:has(a)) {
+    .lang-switch::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; inline-size: 50%; background: var(--text); }
+    .lang-switch:has(a:last-child[aria-current="true"])::before { translate: 100% 0; }
+    .lang-switch a[aria-current="true"] { background-color: transparent; }
+    @media (prefers-reduced-motion: no-preference) {
+      .lang-switch::before { transition: translate 200ms var(--ease-out); }
+      .lang-switch a { transition: --bam var(--t-fast) linear, color 150ms ease-out; }
+    }
+  }
   /* NN1: nút đổi dấu chọn ngay khi bấm. Quá 0,4 giây mà chữ mới chưa tới thì tên ngôn ngữ vừa chọn mờ nhịp, để biết máy đang lấy chữ. */
   .lang-switch[aria-busy="true"] a[aria-current="true"] { animation: nn-cho 1s 400ms ease-in-out infinite alternate; }
   @keyframes nn-cho { to { color: color-mix(in srgb, var(--surface-raised) 55%, var(--text)); } }

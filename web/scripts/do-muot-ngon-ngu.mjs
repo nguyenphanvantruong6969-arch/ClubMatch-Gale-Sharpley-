@@ -11,9 +11,10 @@ const chiDo = process.argv.includes("--chi-do");
 const quay = process.argv.includes("--quay") ? process.argv[process.argv.indexOf("--quay") + 1] : null;
 const CO = [{ ten: "1280", viewport: { width: 1280, height: 800 } }, { ten: "360", viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true }];
 const MAY = [{ ten: "thường", cpu: 1 }, { ten: "chậm", cpu: 4, mang: { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 } }];
-const TRANG = [["/", "/en"], ["/demo", "/en/demo"], ["/hoi-dap", "/en/faq"], ["/quyen-rieng-tu", "/en/privacy"]];
-/** Nút phản ứng (ms); độ đậm của chữ lúc thay (0 tới 1); bước nhảy của một khối trong một khung (px, máy thường); phông tải sau khi bấm. */
-const MUC = { nut: 100, dam: 0.5, nhay: 12, phong: 0 };
+/** Máy chậm chỉ đo trang nhiều phần tử nhất và trang nhiều chữ nhất, để cả lượt đo khoảng một phút. */
+const TRANG = [["/", "/en", true], ["/quyen-rieng-tu", "/en/privacy", true], ["/demo", "/en/demo"], ["/hoi-dap", "/en/faq"]];
+/** Nút phản ứng (ms); độ đậm của chữ lúc thay (0 tới 1); bước nhảy của một khối trong một khung (px, máy thường); phông tải sau khi bấm; chữ mờ quá nửa trong bao lâu (ms). */
+const MUC = { nut: 100, dam: 0.2, nhay: 12, phong: 0, mo: { thường: 200, chậm: 450 } };
 
 const may = await chromium.launch();
 const loi = [];
@@ -47,7 +48,7 @@ const ghi = (t) => t.evaluate(() => {
   try { new PerformanceObserver((l) => g.dai.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: "longtask" }); } catch {}
   const dauTrang = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")];
   const vong = (ts) => {
-    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, y: khoi.map((e) => (e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
+    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e) => (e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
     if (g.chay) requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
@@ -61,10 +62,11 @@ const tong = (t) => t.evaluate(() => {
     const d = k[i].ts - k[i - 1].ts; if (d > cham) cham = d; if (d > 34) giat++;
     k[i].y.forEach((y, j) => { const c = k[i - 1].y[j]; if (y !== null && c !== null) nhay = Math.max(nhay, Math.abs(y - c)); });
   }
+  const mo = k.slice(1).reduce((a, f, i) => a + (f.dam < 0.5 ? f.ts - k[i].ts : 0), 0);
   const dau = k.find((f) => f.nut !== g.nut0), chu = k.find((f) => f.lang !== k[0].lang);
   return {
     nut: dau ? Math.round(dau.ts - g.bam) : null, chu: chu ? Math.round(chu.ts - g.bam) : null, dam: g.doi[0] ? Number(g.doi[0].dam.toFixed(2)) : null, nhay: Math.round(nhay),
-    cham: Math.round(cham), giat, dai: g.dai.filter((x) => x >= 50), dauTrangDoi: new Set(k.map((f) => f.dau)).size - 1,
+    mo: Math.round(mo), cham: Math.round(cham), giat, dai: g.dai.filter((x) => x >= 50), dauTrangDoi: new Set(k.map((f) => f.dau)).size - 1,
     phong: performance.getEntriesByType("resource").filter((r) => /woff2/.test(r.name) && r.startTime > g.phong0).map((r) => Math.round(r.responseEnd - g.bam)),
   };
 });
@@ -74,7 +76,7 @@ async function motLan(co, m, duong, sang) {
   const { ctx, t, siet } = await mo(co, m);
   await t.goto(goc + duong, { waitUntil: "load" });
   await t.waitForFunction(() => Object.keys(document.querySelector(".lang-switch a")).some((k) => k.startsWith("__reactProps")));
-  await t.waitForTimeout(1200); // hiệu ứng vào trang đã xong, máy đã rảnh
+  await t.waitForTimeout(900); // hiệu ứng vào trang đã xong, máy đã rảnh
   if (/hoi-dap|faq/.test(duong)) await t.locator(".faq-item summary").nth(1).click();
   await t.evaluate(() => scrollTo({ top: Math.min(500, (document.documentElement.scrollHeight - innerHeight) / 2), behavior: "instant" }));
   const o = await nut(t, sang);
@@ -88,9 +90,9 @@ async function motLan(co, m, duong, sang) {
   const r = await tong(t);
   await ctx.close();
   const ten = `${co.ten} ${m.ten} ${duong} sang ${sang}`;
-  const hong = [r.nut === null || r.nut > MUC.nut ? "nút" : "", r.dam > MUC.dam ? "đậm" : "", m.cpu === 1 && r.nhay > MUC.nhay ? "nhảy" : "", r.phong.length > MUC.phong ? "phông" : "", r.dauTrangDoi ? "đầu trang" : ""].filter(Boolean);
+  const hong = [r.nut === null || r.nut > MUC.nut ? "nút" : "", r.dam > MUC.dam ? "đậm" : "", m.cpu === 1 && r.nhay > MUC.nhay ? "nhảy" : "", r.phong.length > MUC.phong ? "phông" : "", r.dauTrangDoi ? "đầu trang" : "", r.mo > MUC.mo[m.ten] ? "mờ lâu" : ""].filter(Boolean);
   if (hong.length) loi.push(`${ten}: ${hong.join(", ")}`);
-  console.log(`${hong.length ? "TRƯỢT" : "ổn   "} ${ten}: nút ${r.nut} ms, chữ ${r.chu} ms, đậm lúc thay ${r.dam}, nhảy ${r.nhay} px, khung chậm nhất ${r.cham} ms, khung trên 34 ms: ${r.giat}, việc dài [${r.dai}], phông tải sau khi bấm [${r.phong}], đầu trang đổi ${r.dauTrangDoi}`);
+  console.log(`${hong.length ? "TRƯỢT" : "ổn   "} ${ten}: nút ${r.nut} ms, chữ ${r.chu} ms, đậm lúc thay ${r.dam}, mờ quá nửa ${r.mo} ms, nhảy ${r.nhay} px, khung chậm nhất ${r.cham} ms, khung trên 34 ms: ${r.giat}, việc dài [${r.dai}], phông tải sau khi bấm [${r.phong}], đầu trang đổi ${r.dauTrangDoi}`);
 }
 
 /** Bấm qua lại năm lần liền: khung chậm nhất và trạng thái cuối. */
@@ -112,6 +114,22 @@ async function lienTuc(co, m) {
   await ctx.close();
 }
 
+/** Người chọn giảm chuyển động: chữ thay ngay, không hiệu ứng nào chạy. */
+async function giamChuyenDong(co) {
+  const { ctx, t } = await mo(co, MAY[0], { reducedMotion: "reduce" });
+  await t.goto(`${goc}/hoi-dap`, { waitUntil: "load" });
+  await t.waitForTimeout(500);
+  const o = await nut(t, "en");
+  await t.evaluate(() => { window.__chay = 0; const g = Element.prototype.animate; Element.prototype.animate = function (...a) { window.__chay++; return g.apply(this, a); }; });
+  await bam(t, o);
+  await t.waitForFunction(() => document.documentElement.lang === "en");
+  await t.waitForTimeout(100);
+  const n = await t.evaluate(() => window.__chay);
+  if (n) loi.push(`${co.ten} giảm chuyển động: vẫn chạy ${n} hiệu ứng`);
+  console.log(`${n ? "TRƯỢT" : "ổn   "} ${co.ten} giảm chuyển động: ${n} hiệu ứng`);
+  await ctx.close();
+}
+
 async function quayPhim(co, duong) {
   const { ctx, t } = await mo(co, MAY[0], { recordVideo: { dir: quay, size: co.viewport } });
   await t.goto(goc + duong, { waitUntil: "load" });
@@ -126,9 +144,10 @@ async function quayPhim(co, duong) {
 try {
   // Lần lượt, không chạy song song: đo thời gian khi máy đang bận việc khác thì số không còn nghĩa.
   for (const co of CO) for (const m of MAY) {
-    for (const [vi, en] of TRANG) { await motLan(co, m, vi, "en"); await motLan(co, m, en, "vi"); }
+    for (const [vi, en] of TRANG.filter((x) => m.cpu === 1 || x[2])) { await motLan(co, m, vi, "en"); await motLan(co, m, en, "vi"); }
     await lienTuc(co, m);
   }
+  await giamChuyenDong(CO[0]);
   if (quay) { mkdirSync(quay, { recursive: true }); await quayPhim(CO[0], "/demo"); await quayPhim(CO[1], "/hoi-dap"); }
 } finally {
   await may.close();
