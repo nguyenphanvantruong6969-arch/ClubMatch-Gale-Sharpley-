@@ -131,6 +131,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const viTriBuoc = thuTuBuoc.findIndex((b) => JSON.stringify(b) === JSON.stringify(buoc));
   const truoc = viTriBuoc > 0 ? thuTuBuoc[viTriBuoc - 1] : null;
   const sau = viTriBuoc < thuTuBuoc.length - 1 ? thuTuBuoc[viTriBuoc + 1] : null;
+  // SL1: buổi có câu lạc bộ mà chưa chọn câu nào thì chưa đi tiếp được, và nói rõ vì sao. Buổi trống thì vẫn đi qua.
+  const canChon = buoc.kieu !== "xem" && phieu[ngay[buoc.ngay].id].thuTu.length === 0 && clb.some((c) => c.day_id === ngay[buoc.ngay].id);
 
   return (
     <div className="reg">
@@ -233,11 +235,12 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
         <div className="bar-bao">
           <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {daNop}</p>}</div>
+          {canChon && <p id="can-chon">{t("chon.canChon")}</p>}
           <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
         </div>
         <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
         {sau ? (
-          <Button onClick={() => setBuoc(sau)}>{t("tiep")}</Button>
+          <Button aria-disabled={canChon} aria-describedby={canChon ? "can-chon" : undefined} onClick={() => { if (!canChon) setBuoc(sau); }}>{t("tiep")}</Button>
         ) : (
           <Button pending={dangNop} nhanDangXuLy={tp("pending")} onClick={() => void nop()}>{trangThai === "submitted" ? t("nopLai") : t("nop")}</Button>
         )}

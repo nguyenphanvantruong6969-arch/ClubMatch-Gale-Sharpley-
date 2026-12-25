@@ -433,7 +433,7 @@
   /* UI15: câu trạng thái nằm riêng một hàng trên hai nút, xuống dòng chứ không bị cắt "…"; giữ chỗ 2 dòng để thanh
      không cao thấp theo từng bước. */
   .demo-dock {
-    position: sticky; inset-block-end: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs);
+    position: sticky; inset-block-end: var(--cookie-cao, 0px); z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs);
     grid-template-areas: "mid mid" "back next";
     margin-inline: calc(-1 * var(--s-xs)); padding: var(--s-xs); padding-block-end: max(var(--s-xs), env(safe-area-inset-bottom));
     background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px var(--ink-tint);
@@ -711,7 +711,7 @@
   .reg-review { display: grid; gap: var(--s-xs); padding: var(--s-sm) var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
   .reg-review h3 { font-size: var(--fs-title); font-weight: 600; }
   .review-list li { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
-  .action-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; display: flex; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter)); background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); }
+  .action-bar { position: fixed; inset-inline: 0; inset-block-end: var(--cookie-cao, 0px); z-index: 20; display: flex; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter)); background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); }
   .action-bar { flex-wrap: wrap; }
   .bar-bao { flex: 1 0 100%; }
   .bar-bao:not(:has(p)) { margin-block-end: calc(-1 * var(--s-sm)); }
