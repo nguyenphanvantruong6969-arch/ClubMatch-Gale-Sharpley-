@@ -25,7 +25,7 @@ export default async function TongHopPhanHoi({ locale, termId }: { locale: strin
               <h3>{t.giu(`phanHoi.cau.${c}.hoi` as never)}</h3>
               <ul>
                 {[0, 1, 2].map((i) => (
-                  <li key={i}>{t.giu("phanHoi.admin.dong", { nhan: t(`phanHoi.cau.${c}.${i + 1}` as never), n: dem[i], pt: phanTramChu(locale, phanTram(dem, i)) })}</li>
+                  <li key={i}>{t.ghep((t) => t("phanHoi.admin.dong", { nhan: t(`phanHoi.cau.${c}.${i + 1}` as never), n: dem[i], pt: phanTramChu(locale, phanTram(dem, i)) }))}</li>
                 ))}
               </ul>
             </div>

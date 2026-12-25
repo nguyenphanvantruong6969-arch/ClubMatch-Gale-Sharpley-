@@ -82,7 +82,7 @@ export default async function Page({ params, searchParams }: {
 
       <section className="section" aria-labelledby="s-bang">
         <h2 id="s-bang">{t.giu("kq.bang")}</h2>
-        <p>{(["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => `${t(`trangThai.${s}`)} ${dem(s)}`).join(", ")}</p>
+        <p>{t.ghep((t) => (["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => `${t(`trangThai.${s}`)} ${dem(s)}`).join(", "))}</p>
         <div className="table-wrap">
           <table>
             <thead><tr><th>{t.giu("kq.ma")}</th><th>{t.giu("kq.ten")}</th><th>{t.giu("kq.lop")}</th><th className="cot-so">{t.giu("kq.diem")}</th><th>{t.giu("kq.trangThai")}</th></tr></thead>
@@ -90,7 +90,7 @@ export default async function Page({ params, searchParams }: {
               {dong.map((x, i) => (
                 <tr key={x.membership_id ?? i}>
                   <td>{x.student_code ?? ""}</td><td>{x.full_name}</td><td>{x.class_name ?? ""}</td>
-                  <td className="cot-so">{x.final_score ?? "–"}{x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}</td>
+                  <td className="cot-so">{t.ghep((t) => `${x.final_score ?? "–"}${x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}`)}</td>
                   <td>{t.giu(`trangThai.${x.status}`)}</td>
                 </tr>
               ))}
@@ -110,11 +110,11 @@ export default async function Page({ params, searchParams }: {
                 <tbody>
                   {phanTich.items.map((m) => (
                     <tr key={m.question_id}>
-                      <td>{(m.stem ?? "").slice(0, 80)}{m.voided ? ` (${t("kq.daHuy")})` : ""}</td>
+                      <td>{t.ghep((t) => `${(m.stem ?? "").slice(0, 80)}${m.voided ? ` (${t("kq.daHuy")})` : ""}`)}</td>
                       <td className="cot-so">{m.n_seen}</td>
                       <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
                       <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
-                      <td>{m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(locale, f === "too_easy" ? 90 : 20) })).join("; ")}</td>
+                      <td>{t.ghep((t) => m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(locale, f === "too_easy" ? 90 : 20) })).join("; "))}</td>
                       {admin && (
                         <td>
                           <details className="gy-mo">

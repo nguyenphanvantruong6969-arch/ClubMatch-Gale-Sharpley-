@@ -48,14 +48,14 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.chiTheoDoi")} />}
           <p>{d.moc?.cong_bo ? b.giu("admin.doiClb.moc", { mo: ngay(d.moc.mo), dong: ngay(d.moc.dong), ks: ngay(d.moc.khao_sat_mo) }) : b.giu("admin.doiClb.chuaCongBo")}</p>
-          <p>{b("admin.trangThai")}: <strong>{trangThai ? b.giu(`admin.tt.${trangThai}` as never) : b.giu("admin.tt.chuaMo")}</strong>
+          <p>{b.doan((b) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
             {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: ngay(d.cua.het_han) })}</span> : null}
-            <br />{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
+            <br />{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>
           {d.cua && (
-            <p className="muted">{b.giu("admin.doiClb.thamSo", {
-              vang: d.cua.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"),
-              tran: d.cua.tran_roi_clb ?? b("admin.doiClb.khongTran"),
-            })}</p>
+            <p className="muted">{b.ghep((b) => b("admin.doiClb.thamSo", {
+              vang: d.cua?.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"),
+              tran: d.cua?.tran_roi_clb ?? b("admin.doiClb.khongTran"),
+            }))}</p>
           )}
 
           {duocPhep && trangThai !== "cong_bo" && (
@@ -93,7 +93,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                           <tr key={`${r.membership_id}:${r.day_id}`}>
                             <th scope="row">{maHs.get(r.membership_id) ?? r.membership_id.slice(0, 8)}</th>
                             <td style={{ whiteSpace: "nowrap" }}>{nhanBuoi.get(r.day_id) ?? ""}</td>
-                            <td>{`${ten.get(r.club_id ?? "") ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})`}</td>
+                            <td>{b.ghep((b) => `${ten.get(r.club_id ?? "") ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})`)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -134,8 +134,8 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                   {d.clb.map((c) => (
                     <li key={c.club_id} className="list-row">
                       <span><strong>{c.name}</strong> <span className="muted">{nhanBuoi.get(c.day_id) ?? ""}</span><br />
-                        <span className="muted">{b("admin.cotSucChua")} {c.suc_chua ?? "—"}, {b("admin.cotDangGiu")} {c.dang_giu}, {b("admin.cotLoiMoi")} {c.loi_moi_mo}, {b("admin.doiClb.cotToiThieu")} {c.min_members ?? "—"}</span></span>
-                      <span>{b("admin.doiClb.cotChoDu")} <strong>{choDu(c)}</strong></span>
+                        <span className="muted">{b.ghep((b) => `${b("admin.cotSucChua")} ${c.suc_chua ?? "—"}, ${b("admin.cotDangGiu")} ${c.dang_giu}, ${b("admin.cotLoiMoi")} ${c.loi_moi_mo}, ${b("admin.doiClb.cotToiThieu")} ${c.min_members ?? "—"}`)}</span></span>
+                      <span>{b.doan((b) => <>{b("admin.doiClb.cotChoDu")} <strong>{choDu(c)}</strong></>)}</span>
                     </li>
                   ))}
                 </ul>

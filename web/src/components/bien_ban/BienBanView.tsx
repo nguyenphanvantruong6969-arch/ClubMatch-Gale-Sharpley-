@@ -43,7 +43,7 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
       <section className="section" aria-labelledby="bb-ky">
         <h2 id="bb-ky">{t.giu("kyTen")}</h2>
         <div className="row-actions" style={{ justifyContent: "space-between", minHeight: "7rem", alignItems: "flex-start" }}>
-          <p>{t.giu("nguoiLap")}</p><p>{t.giu("nguoiChungKien")}</p><p>{t("ngayKy")}: …… / …… / ……</p>
+          <p>{t.giu("nguoiLap")}</p><p>{t.giu("nguoiChungKien")}</p><p>{t.ghep((t) => `${t("ngayKy")}: …… / …… / ……`)}</p>
         </div>
       </section>
     </>

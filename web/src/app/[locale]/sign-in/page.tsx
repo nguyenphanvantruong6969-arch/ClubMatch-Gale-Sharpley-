@@ -77,12 +77,8 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
       ) : (
         <>
           <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
-          <p className="muted small auth-khac">
-            {t("coPhieuMa")} <Link href="/vao">{t.giu("vaoBangMa")}</Link>
-          </p>
-          <p className="muted small" hidden={tu === "truong"}>
-            {t("laQuanTri")} <Link href="/register-school">{t.giu("dangKyTruong")}</Link>
-          </p>
+          <p className="muted small auth-khac">{t.doan((t) => <>{t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link></>)}</p>
+          <p className="muted small" hidden={tu === "truong"}>{t.doan((t) => <>{t("laQuanTri")} <Link href="/register-school">{t("dangKyTruong")}</Link></>)}</p>
         </>
       )}
     </div>

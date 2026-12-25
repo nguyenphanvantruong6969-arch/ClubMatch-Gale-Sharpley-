@@ -2,7 +2,7 @@
    `t.giu(...)` (src/i18n/giu_cho.ts) đặt chữ của ngôn ngữ kia vào `data-kia` (hoặc `chu-b`); ở đây chữ đó nằm chồng cùng ô với chữ đang hiện nhưng ẩn hẳn,
    nên ô luôn rộng và cao bằng bản dài hơn. scripts/kiem-dung-yen.mjs đo: vị trí mọi nút, hàng, khối giống nhau ở VI và EN. */
 
-/* Mặc định như không có gì: chữ nằm giữa câu, trong liên kết hay chữ đậm của một đoạn văn vẫn chảy theo câu. */
+/* Mặc định như không có gì: chữ đậm hay mã ở giữa câu vẫn chảy theo câu. Đoạn văn có liên kết ở giữa thì dùng `t.doan` cho CẢ đoạn, không dùng `t.giu` bên trong. */
 chu-n, chu-t { display: contents; }
 chu-b { display: none; }
 
@@ -12,14 +12,6 @@ chu-b { display: none; }
   > chu-t, > chu-b { display: block; grid-area: 1 / 1; min-inline-size: 0; }
   > chu-b { visibility: hidden; }
   &[data-kia]::before { content: attr(data-kia); grid-area: 1 / 1; min-inline-size: 0; visibility: hidden; }
-}
-
-/* Trong một câu thì không: chữ kia mà chiếm chỗ ở đây sẽ để lại một lỗ giữa câu. */
-p :is(span, a:not(.btn, .link-btn, .crumb)) > chu-n {
-  display: contents;
-  > chu-t { display: contents; }
-  > chu-b { display: none; }
-  &[data-kia]::before { content: none; }
 }
 
 /* Nút: chữ ngắn hơn nằm giữa chỗ đã chừa. */

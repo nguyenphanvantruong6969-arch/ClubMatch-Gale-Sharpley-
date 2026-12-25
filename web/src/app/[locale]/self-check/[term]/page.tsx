@@ -57,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ term: string 
         {d.da_cong_bo && d.hat_giong !== null ? (
           <>
             <p>{t.giu("hatGiong.so", { so: d.hat_giong })}</p>
-            {d.muoi && <p>{t("hatGiong.muoi")} <code className="ma-dai">{d.muoi}</code></p>}
+            {d.muoi && <p>{t.doan((t) => <>{t("hatGiong.muoi")} <code className="ma-dai">{d.muoi}</code></>)}</p>}
             {d.cam_ket && d.muoi ? (
               <KiemCamKet hatGiong={d.hat_giong} termId={term} muoi={d.muoi} camKet={d.cam_ket}
                 nhan={{ dangTinh: t("hatGiong.dangTinh"), khop: t("hatGiong.khop"), lech: t("hatGiong.lech"),
@@ -82,9 +82,9 @@ export default async function Page({ params }: { params: Promise<{ term: string 
             <ol>
               <li>{t.giu("chayLai.b1")}</li>
               <li>{t.giu("chayLai.b2")}</li>
-              <li>{t("chayLai.b3")} <code>python scripts/tu_kiem_ket_qua.py tu-kiem-{term}.json</code></li>
+              <li>{t.doan((t) => <>{t("chayLai.b3")} <code>python scripts/tu_kiem_ket_qua.py tu-kiem-{term}.json</code></>)}</li>
             </ol>
-            {d.bam_ket_qua && <p className="muted">{t("chayLai.bam")} <code className="ma-dai">{d.bam_ket_qua}</code></p>}
+            {d.bam_ket_qua && <p className="muted">{t.doan((t) => <>{t("chayLai.bam")} <code className="ma-dai">{d.bam_ket_qua}</code></>)}</p>}
           </>
         ) : (
           <p className="muted">{d.da_cong_bo ? t.giu("chayLai.khongCoGoi") : t.giu("chayLai.chuaCongBo")}</p>

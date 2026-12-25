@@ -14,10 +14,8 @@ export default async function BangChiDoc({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "chiDoc" });
   return (
     <div className="read-only-bar" role="status">
-      <div className="wrap">
-        <strong>{t.giu("bangTitle")}</strong> {t("bangMoTa")}
-        {c.read_only_reason ? <> {t.giu("lyDo", { lyDo: c.read_only_reason })}</> : null}
-      </div>
+      <div className="wrap">{t.doan((t) => <><strong>{t("bangTitle")}</strong> {t("bangMoTa")}
+        {c.read_only_reason ? <> {t("lyDo", { lyDo: c.read_only_reason })}</> : null}</>)}</div>
     </div>
   );
 }

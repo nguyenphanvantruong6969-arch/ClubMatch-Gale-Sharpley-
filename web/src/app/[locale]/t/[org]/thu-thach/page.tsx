@@ -69,7 +69,7 @@ export default async function Page({ params, searchParams }: {
               <li key={c.id} className="notice-item hang-viec hang-su-kien">
                 <div>
                   <p className="notice-text"><strong>{c.name}</strong></p>
-                  <p className="muted">{hocKy.get(c.term_id)!.name}, {x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}</p>
+                  <p className="muted">{t.ghep((t) => `${hocKy.get(c.term_id)!.name}, ${x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}`)}</p>
                 </div>
                 <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t.giu("ds.soan") : t.giu("ds.tao")}<span className="visually-hidden"> {c.name}</span></LienKet></p>
               </li>

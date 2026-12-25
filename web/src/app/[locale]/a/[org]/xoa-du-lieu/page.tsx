@@ -79,7 +79,7 @@ export default async function Page({ params, searchParams }: {
         <ul className="list-rows">
           {xong.slice(0, 50).map((y) => (
             <li key={y.id} className="list-row">
-              <span className="muted">{t(`trangThai.${y.trang_thai}`)}, {ngay(y.tao_luc)}</span>
+              <span className="muted">{t.ghep((t) => `${t(`trangThai.${y.trang_thai}`)}, ${ngay(y.tao_luc)}`)}</span>
             </li>
           ))}
         </ul>
@@ -104,12 +104,10 @@ export default async function Page({ params, searchParams }: {
               <ul className="list-rows">
                 {cho.map((y) => (
                   <li key={y.id} className="list-row">
-                    <span>
-                      <strong>{y.ten || y.ma_hs || t.giu("khongTen")}</strong>{" "}
+                    <span>{t.doan((t) => <><strong>{y.ten || y.ma_hs || t("khongTen")}</strong>{" "}
                       <span className="muted">{[y.ma_hs, y.lop, t(`vai.${y.vai}`)].filter(Boolean).join(", ")}</span>
                       <br />{t("conNgay", { n: soNgayCon(y.xoa_luc), ngay: ngay(y.xoa_luc) })}
-                      {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}
-                    </span>
+                      {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}</>)}</span>
                     <span className="row-actions">
                       <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<NutGui className="link-btn">{t.giu("huy")}</NutGui></form>
                     </span>

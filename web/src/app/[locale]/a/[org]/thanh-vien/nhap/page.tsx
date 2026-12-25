@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const o = await p.rest.select<{ id: string; name: string }>("organization", `slug=eq.${org}&select=id,name&limit=1`);
   const truong = o.ok ? o.data?.[0] : undefined;
   if (!truong) return <TrangCan tieuDe={th.giu("khongTimThay.title")} noiDung={th.giu("khongTimThay.body")} />;
-  const n = (k: string) => t(`nhap.${k}` as never);
+  const n = (await getTranslations({ locale, namespace: "thanhVien.nhap" })).long;
   const chu: ChuNhap = {
     chonTep: n("chonTep"), dan: n("dan"), danHint: n("danHint"), doc: n("doc"), xemTruoc: n("xemTruoc"), nhap: t.raw("nhap.nhap") as string,
     dangXuLy: n("dangXuLy"), cot: n("cot"), dong: n("dong"), email: n("email"), ten: n("ten"), lop: n("lop"), ma: n("ma"), loi: n("loi"),
@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/thanh-vien`)}>← {t.giu("title")}</LienKet>
       <div className="page-head">
-        <h1>{n("title")}</h1>
+        <h1>{n.giu("title")}</h1>
         <p className="lede">{n("lede")}</p>
       </div>
       <NhapDanhSach orgId={truong.id} chu={chu} hanhDong={nhapAction} />

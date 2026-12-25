@@ -59,7 +59,7 @@ export default async function Page({ searchParams }: {
         <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
           <h2 id={`con-${c.student_user_id}`}>
             {c.ten || t.giu("conKhongTen")}
-            {(c.lop || nhieuTruong) && <span className="muted">, {[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}</span>}
+            {(c.lop || nhieuTruong) && <span className="muted">{t.ghep((t) => `, ${[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}`)}</span>}
           </h2>
           {!c.hoc_ky ? (
             <p className="muted">{t.giu("chuaCongBo")}</p>
@@ -85,11 +85,9 @@ export default async function Page({ searchParams }: {
                         return (
                           <tr key={i}>
                             <th scope="row" className="nowrap">{b.label}</th>
-                            <td className="cot-ten">
-                              {b.club_name ?? t("chuaCoCho")}
+                            <td className="cot-ten">{t.doan((t) => <>{b.club_name ?? t("chuaCoCho")}
                               {tt.loai === "nv" && <span className="muted">, {t("nguyenVong", { nv: tt.nv })}</span>}
-                              {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}
-                            </td>
+                              {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}</>)}</td>
                             <td className="cot-so">{b.co_mat}</td>
                             <td className="cot-so">{b.vang_phep > 0 ? t.giu("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
                           </tr>

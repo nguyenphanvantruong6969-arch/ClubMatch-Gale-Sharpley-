@@ -71,7 +71,7 @@ export default async function Page({ searchParams }: {
               <ul className="list-rows">
                 {dangMo.map((k) => (
                   <li key={k.id} className="list-row">
-                    <span><strong>{tenTruong(k.org_id)}</strong><br /><span className="muted">{tk("denLuc", { luc: ngay(k.het_luc) })}, {k.ly_do}</span></span>
+                    <span><strong>{tenTruong(k.org_id)}</strong><br /><span className="muted">{tk.ghep((tk) => `${tk("denLuc", { luc: ngay(k.het_luc) })}, ${k.ly_do}`)}</span></span>
                     <form action={dongMoKhoaAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={k.id} />

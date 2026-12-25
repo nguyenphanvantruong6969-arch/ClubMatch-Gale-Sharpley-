@@ -330,10 +330,10 @@ export default async function Page({ params, searchParams }: {
               return (
                 <li key={c.id} className="clb-hang">
                   <div><span className="club-row-name">{c.name}</span><span className="chip">{t.giu(`loai.${c.type}` as never)}</span></div>
-                  <div className="muted">{buoiTen.get(c.day_id)}, {c.capacity === null ? t("chung.chiTieuTuDo") : t("chiTiet.soCho", { n: c.capacity })}</div>
+                  <div className="muted">{t.ghep((t) => `${buoiTen.get(c.day_id)}, ${c.capacity === null ? t("chung.chiTieuTuDo") : t("chiTiet.soCho", { n: c.capacity })}`)}</div>
                   <div>{gan.length === 0 ? <strong>{t.giu("chiTiet.chuaGan")}</strong> : <span>{gan.map((s) => tenGv(s.user_id)).join(", ")}</span>}</div>
                   <div>
-                    {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{c.approved ? `✓ ${t("chung.daDuyet")}` : t.giu("chung.chuaDuyet")}</span>}
+                    {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{t.ghep((t) => c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet"))}</span>}
                     {canDuyet && sanSangSoanBuoi && (
                       <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
                         <NutGui className="link-btn">{t.giu("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></NutGui></form>

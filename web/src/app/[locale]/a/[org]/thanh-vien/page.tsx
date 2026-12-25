@@ -139,7 +139,7 @@ export default async function Page({ params, searchParams }: {
                       <li key={m.id} className="invite-card">
                         <span className="invite-body">
                           <span className="invite-code">{m.code}</span>
-                          <span>{vai(m.role)}, {t("maDaDung", { dung: m.used, toiDa: m.max_uses })}{m.expires_at ? `, ${t("maHetHan", { ngay: ngay(m.expires_at) })}` : ""}{maHetHieuLuc(m) ? <strong>, {t("maHetHieuLuc")}</strong> : ""}</span>
+                          <span>{t.doan((t) => <>{vai(m.role)}, {t("maDaDung", { dung: m.used, toiDa: m.max_uses })}{m.expires_at ? `, ${t("maHetHan", { ngay: ngay(m.expires_at) })}` : ""}{maHetHieuLuc(m) ? <strong>, {t("maHetHieuLuc")}</strong> : ""}</>)}</span>
                           <details className="gy-mo">
                             <summary>{t.giu("maQr")}</summary>
                             <span className="invite-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr[i] }} />

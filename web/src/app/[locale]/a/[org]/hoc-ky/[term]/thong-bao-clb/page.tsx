@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
           {r.data.clb.map((c) => (
             <li key={c.id} className="notice-item">
               <LienKet href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb/${c.id}`)}><strong>{c.name}</strong></LienKet>
-              <span className="muted">, {t("soEm", { n: c.so_em })}</span>
+              <span className="muted">{t.ghep((t) => `, ${t("soEm", { n: c.so_em })}`)}</span>
             </li>
           ))}
         </ul>

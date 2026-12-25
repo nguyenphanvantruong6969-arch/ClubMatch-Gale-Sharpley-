@@ -12,7 +12,7 @@ export async function NhacVang({ locale, dong, tenClb }: Props) {
   return (
     <div role="note" className="notice notice-info">
       {nhac.map((x) => (
-        <p key={x.club_id}><strong>{tenClb(x.club_id)}:</strong> {t("diemDanh.nhac", { vang: x.vang_gan_day, so: SO_BUOI_XET, nguong: NGUONG_VANG })}</p>
+        <p key={x.club_id}>{t.doan((t) => <><strong>{tenClb(x.club_id)}:</strong> {t("diemDanh.nhac", { vang: x.vang_gan_day, so: SO_BUOI_XET, nguong: NGUONG_VANG })}</>)}</p>
       ))}
     </div>
   );

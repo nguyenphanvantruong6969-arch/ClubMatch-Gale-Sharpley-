@@ -21,10 +21,8 @@ export default async function DaiKetQua({ locale, org }: { locale: string; org: 
     <AnTrenTrang duoi="/ket-qua">
       <div className="wrap no-print dai-ket-qua">
         <div className="notice notice-info" role="status">
-          <p>
-            {t("dai.coKetQua")}{" "}
-            <LienKet className="btn btn-primary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t.giu("dai.xem")}</LienKet>
-          </p>
+          <p>{t.doan((t) => <>{t("dai.coKetQua")}{" "}
+            <LienKet className="btn btn-primary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("dai.xem")}</LienKet></>)}</p>
         </div>
       </div>
     </AnTrenTrang>

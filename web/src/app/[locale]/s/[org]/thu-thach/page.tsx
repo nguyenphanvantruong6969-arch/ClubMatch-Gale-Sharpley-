@@ -53,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
           <li key={thuThach.id} className="list-row">
             <span>
               <strong>{clb}</strong>
-              <span className="ten-phu">{luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. {t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}</span>
+              <span className="ten-phu">{t.ghep((t) => `${luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. ${t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}`)}</span>
             </span>
             <LienKet className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t.giu("ds.xem") : t.giu("ds.vao")}</LienKet>
           </li>

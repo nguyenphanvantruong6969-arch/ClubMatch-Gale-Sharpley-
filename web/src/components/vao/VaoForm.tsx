@@ -55,7 +55,7 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
         <span className="hint" id={`${id}-goi-y`}>{t.giu("goiY")}</span>
         <span className={loiGo ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite">{bao}</span>
         {kq && !kq.ok ? (
-          <p className="field-error" id={`${id}-loi`} role="alert">{kq.errors.map((e) => te(e.code as never, e.params as never)).join(" ")}</p>
+          <p className="field-error" id={`${id}-loi`} role="alert">{te.ghep((te) => kq.errors.map((e) => te(e.code as never, e.params as never)).join(" "))}</p>
         ) : null}
       </div>
       {canXacMinh && siteKey ? <TurnstileWidget siteKey={siteKey} resetKey={kq} /> : null}

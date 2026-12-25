@@ -13,7 +13,7 @@ export default function ViecKhaoSat({ muc, href, tx }: { muc: MucKhaoSat; href: 
       <ul className="portal-list">
         <li>
           <strong>{tx.giu("viec.ten")}</strong>
-          <p className="muted">{xong ? `✓ ${tx("viec.xong")}` : tx.giu("viec.conLai", { so: muc.conLai })}</p>
+          <p className="muted">{tx.ghep((tx) => xong ? `✓ ${tx("viec.xong")}` : tx("viec.conLai", { so: muc.conLai }))}</p>
           <LienKet className={xong ? "link-btn" : "btn btn-secondary"} href={href}>{tx.giu(xong ? "viec.sua" : "viec.lam")}</LienKet>
         </li>
       </ul>

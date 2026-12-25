@@ -80,7 +80,7 @@ export default async function Page({ params, searchParams }: {
                     <li key={l.lop}>
                       <span className="class-name">{l.lop || t.giu("chuaXepLop")}</span>
                       <meter min={0} max={l.tong} value={l.da_nop} aria-label={t("daNopTren", { a: l.da_nop, b: l.tong })} />
-                      <span>{t("daNopTren", { a: l.da_nop, b: l.tong })} ({phanTram(l.da_nop, l.tong)}%){l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}</span>
+                      <span>{t.ghep((t) => `${t("daNopTren", { a: l.da_nop, b: l.tong })} (${phanTram(l.da_nop, l.tong)}%)${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
                     </li>
                   ))}
                 </ul>
@@ -105,7 +105,7 @@ export default async function Page({ params, searchParams }: {
                             <td>{h.lop || t.giu("chuaXepLop")}</td>
                             <td>{h.ten || "?"}</td>
                             <td>{h.ma}</td>
-                            <td>{t(`trangThai.${h.trang_thai}`)}{h.luc ? `, ${ngay(h.luc)}` : ""}</td>
+                            <td>{t.ghep((t) => `${t(`trangThai.${h.trang_thai}`)}${h.luc ? `, ${ngay(h.luc)}` : ""}`)}</td>
                           </tr>
                         ))}
                       </tbody>

@@ -71,7 +71,7 @@ export default async function Page({ params, searchParams }: {
             )}
             {chuoi.data.dong_cu_chua_noi > 0 && <p className="muted">{t.giu("chuoiCu", { n: chuoi.data.dong_cu_chua_noi })}</p>}
             {chuoi.data.dong_cuoi && (
-              <p className="muted">{t("chuoiDau")} <code className="ma-dai">{chuoi.data.dong_cuoi.bam}</code></p>
+              <p className="muted">{t.doan((t) => <>{t("chuoiDau")} <code className="ma-dai">{chuoi.data?.dong_cuoi?.bam}</code></>)}</p>
             )}
           </>
         )}

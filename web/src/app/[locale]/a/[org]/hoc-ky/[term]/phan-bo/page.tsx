@@ -97,7 +97,7 @@ export default async function Page({ params, searchParams }: {
                       return (
                         <tr key={c.id}>
                           <td className="nowrap an-hep">{tenBuoi.get(c.day_id) ?? ""}</td>
-                          <th scope="row">{c.name}<span className="ten-phu chi-hep">{tenBuoi.get(c.day_id) ?? ""}, {t("phanBo.cotCho")}: {cho ?? t("phanBo.khongGioiHan")}</span></th>
+                          <th scope="row">{c.name}<span className="ten-phu chi-hep">{t.ghep((t) => `${tenBuoi.get(c.day_id) ?? ""}, ${t("phanBo.cotCho")}: ${cho ?? t("phanBo.khongGioiHan")}`)}</span></th>
                           <td className="cot-so an-hep">{cho ?? t.giu("phanBo.khongGioiHan")}</td>
                           <td className="cot-so">
                             {cho ? <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.min(100, Math.round((n / cho) * 100))}%` }} /></span> : null}
@@ -162,7 +162,7 @@ export default async function Page({ params, searchParams }: {
                           <td colSpan={5}>
                             {r.chosen_at && <span className="chip">{t.giu("phanBo.daChon")}</span>}
                             {i === 0 && !r.chosen_at && <span className="chip">{t.giu("phanBo.moiNhat")}</span>}
-                            <span className="chi-hep">{t("phanBo.cotNv23")}: {pt(s.nv2_3, s.so_dong)}, {t("phanBo.cotTuDo")}: {s.tu_do_thay}</span>
+                            <span className="chi-hep">{t.ghep((t) => `${t("phanBo.cotNv23")}: ${pt(s.nv2_3, s.so_dong)}, ${t("phanBo.cotTuDo")}: ${s.tu_do_thay}`)}</span>
                             <span>{t.giu("phanBo.soDong", { n: s.so_dong })}</span>
                             {i === 0 && doi !== null && <span>{t.giu("phanBo.doiLan", { n: doi })}</span>}
                             {truoc && truoc.input_hash !== r.input_hash && <strong>{t.giu("phanBo.duLieuDoi")}</strong>}

@@ -87,8 +87,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
           <ul className="notice-list">
             {doi.map((d) => (
               <li key={`d-${d.id}`} className="notice-item">
-                <p className="notice-text">
-                  {d.ly_do === "admin_doi"
+                <p className="notice-text">{t.doan((t) => <>{d.ly_do === "admin_doi"
                     ? (d.club_id
                       ? t("cho.nhaTruongChuyen", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })
                       : t("cho.nhaTruongBo", { buoi: tenBuoi.get(d.day_id) ?? "" }))
@@ -97,8 +96,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                     : d.ly_do === "co_hoi_2"
                       ? t("cho.daDoiCoHoi2", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })
                       : t("cho.daVao", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })}
-                  <span className="muted"> · {fmt.format(new Date(d.at))}</span>
-                </p>
+                  <span className="muted"> · {fmt.format(new Date(d.at))}</span></>)}</p>
               </li>
             ))}
             {daQua.filter((o) => o.trang_thai !== "nhan").map((o) => {

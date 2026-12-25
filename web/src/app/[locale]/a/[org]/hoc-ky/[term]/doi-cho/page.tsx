@@ -72,7 +72,7 @@ export default async function Page({ params, searchParams }: {
         </div>
         <button className="btn btn-secondary" type="submit">{t.giu("doiTay.tim")}</button>
       </form>
-      {q !== "" && (ketQua.length === 0 ? <p role="status">{t("doiTay.khongThay")} <LienKet href={goc}>{t.giu("doiTay.xoaTim")}</LienKet></p> : (
+      {q !== "" && (ketQua.length === 0 ? <p role="status">{t.doan((t) => <>{t("doiTay.khongThay")} <LienKet href={goc}>{t("doiTay.xoaTim")}</LienKet></>)}</p> : (
         <ul className="notice-list">
           {ketQua.map((x) => (
             <li key={x.membership_id} className="notice-item">
@@ -91,7 +91,7 @@ export default async function Page({ params, searchParams }: {
             const hienTai = em.cho[b.id] ?? null;
             return (
               <details key={b.id} className="hang-gap" name="doi-cho" open={donChon?.day_id === b.id || undefined}>
-              <summary><span>{b.label}</span><span className="hang-gap-tt">{t.giu("doiTay.choHienTai", { clb: hienTai ? (tenClb.get(hienTai) ?? "") : t("doiTay.chuaCoCho") })}</span></summary>
+              <summary><span>{b.label}</span><span className="hang-gap-tt">{t.ghep((t) => t("doiTay.choHienTai", { clb: hienTai ? (tenClb.get(hienTai) ?? "") : t("doiTay.chuaCoCho") }))}</span></summary>
               <form action={doiChoTayAction} className="form-grid hang-gap-than">
                 {an("locale", locale)}{an("org", org)}{an("term", term)}{an("hs", em.membership_id)}{an("buoi", b.id)}
                 <div className="field">
@@ -157,8 +157,8 @@ export default async function Page({ params, searchParams }: {
                   <td>{fmt.format(new Date(x.at))}</td>
                   <td>{tenHs.get(x.membership_id) ?? "—"}</td>
                   <td>{tenBuoi.get(x.day_id) ?? ""}</td>
-                  <td>{x.club_id ? (tenClb.get(x.club_id) ?? "") : t("doiTay.daBo")}{x.vuot_suc_chua ? `, ${t("doiTay.daVuot")}` : ""}</td>
-                  <td>{x.ly_do}{x.appeal_id ? <span className="muted">, {t("doiTay.coDon")}</span> : null}</td>
+                  <td>{t.ghep((t) => `${x.club_id ? (tenClb.get(x.club_id) ?? "") : t("doiTay.daBo")}${x.vuot_suc_chua ? `, ${t("doiTay.daVuot")}` : ""}`)}</td>
+                  <td>{x.ly_do}{x.appeal_id ? <span className="muted">{t.ghep((t) => `, ${t("doiTay.coDon")}`)}</span> : null}</td>
                 </tr>
               ))}
             </tbody>

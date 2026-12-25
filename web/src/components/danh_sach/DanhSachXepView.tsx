@@ -68,10 +68,8 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
         </form>
       </div>
       {coLoc && n > 0 && (
-        <p role="status">
-          {t("loc.ketQua", { n, tong: demHocSinh(d, k) })}{" "}
-          <span className="no-print"><LienKet href={lienKet(k)}>{t.giu("loc.xoa")}</LienKet> <span className="muted">{t.giu("loc.ghiChu")}</span></span>
-        </p>
+        <p role="status">{t.doan((t) => <>{t("loc.ketQua", { n, tong: demHocSinh(d, k) })}{" "}
+          <span className="no-print"><LienKet href={lienKet(k)}>{t("loc.xoa")}</LienKet> <span className="muted">{t("loc.ghiChu")}</span></span></>)}</p>
       )}
       {coLoc && n === 0 && (
         <EmptyState tieuDe={t.giu("loc.khongThay")} moTa={soKia > 0 ? t.giu(`loc.oKieuKia.${kia}`, { n: soKia }) : t.giu("loc.khongThayMoTa")}
@@ -83,7 +81,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
       {k === "clb" ? clb.map((c, i) => (
         <section key={c.id} className="section" style={ngat(i)} aria-labelledby={`c-${c.id}`}>
           <h2 id={`c-${c.id}`}>{c.name}</h2>
-          <p className="muted">{d.term.name}{c.buoi ? `, ${c.buoi}` : ""}, {t("soEm", { n: c.hocSinh.length })}</p>
+          <p className="muted">{t.ghep((t) => `${d.term.name}${c.buoi ? `, ${c.buoi}` : ""}, ${t("soEm", { n: c.hocSinh.length })}`)}</p>
           {c.hocSinh.length === 0 ? <p>{t.giu("clbTrong")}</p> : (
             <div className="table-wrap">
               <table className="progress-table">
@@ -100,7 +98,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
       )) : lop.map((l, i) => (
         <section key={l.lop || "-"} className="section" style={ngat(i)} aria-labelledby={`l-${i}`}>
           <h2 id={`l-${i}`}>{l.lop || t.giu("khongLop")}</h2>
-          <p className="muted">{d.term.name}, {t("soEm", { n: l.dong.length })}</p>
+          <p className="muted">{t.ghep((t) => `${d.term.name}, ${t("soEm", { n: l.dong.length })}`)}</p>
           <div className="table-wrap">
             <table className="progress-table">
               <thead>

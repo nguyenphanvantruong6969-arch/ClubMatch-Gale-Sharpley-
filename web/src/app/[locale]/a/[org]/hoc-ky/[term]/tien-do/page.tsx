@@ -57,7 +57,7 @@ export default async function Page({ params, searchParams }: {
       {!daQuaMo && <ThongBao loai="info" tieuDe={t.giu("tienDo.chuaMo")} />}
       <div role="status">
         <p className="figure-line">{t.giu("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
-        <p className="muted">{t("tienDo.nhap")}: {tong.nhap}, {t("tienDo.chua").toLocaleLowerCase(locale)}: {tong.chua}</p>
+        <p className="muted">{t.ghep((t) => `${t("tienDo.nhap")}: ${tong.nhap}, ${t("tienDo.chua").toLocaleLowerCase(locale)}: ${tong.chua}`)}</p>
       </div>
       {dangMo && (
         <form action={nhacDangKyAction} className="row-actions">

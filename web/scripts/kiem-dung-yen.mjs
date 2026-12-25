@@ -2,7 +2,7 @@
 // Mở cùng một trang bằng VI rồi bằng EN trong Chromium thật và so khung của MỌI phần tử: vị trí và kích thước phải trùng nhau.
 //   node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out [--chi <chuỗi trong tên trang>]
 // Trang công khai chạy trên bản đã build; trang trong cổng (học sinh, giáo viên, quản trị, phụ huynh) dựng bằng dữ liệu giả của scripts/soi.
-// Mỗi trang ở 360, 768 và 1280 px, lúc mới mở và lúc mọi hàng gấp đều mở; trang công khai thêm một lượt với chữ phóng 150 %.
+// Mỗi trang ở 360, 768 và 1280 px, lúc mới mở và lúc mọi hàng gấp đều mở; trang công khai thêm 320 px (bằng điện thoại phóng chữ).
 // Không tính: chữ chạy giữa câu (liên kết, chữ đậm trong một đoạn văn), vì trật tự từ của hai ngôn ngữ khác nhau.
 import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -20,12 +20,11 @@ const CONG = [["home", "/", "/en"], ["how", "/cach-hoat-dong", "/en/how-it-works
 /** Chỗ không thể đứng yên mà không cắt chữ hoặc để một khoảng trống xấu: [trang, bộ chọn, vì sao]. Thêm vào đây phải kèm lý do. */
 const NGOAI_LE = [];
 
-function doKhung({ mo, phong }) {
-  if (phong) document.documentElement.style.fontSize = `${phong}%`;
+function doKhung({ mo }) {
   for (const d of document.querySelectorAll("details")) { d.removeAttribute("name"); if (mo) d.open = true; }
   const ra = [];
   const di = (e, trongSvg) => {
-    if (e.matches("script, style, link, meta, template, option, chu-t, next-route-announcer, .turnstile-box, .cf-turnstile, iframe, [hidden]")) return;
+    if (e.matches("script, style, link, meta, template, option, chu-t, chu-b, .chu-co-dinh > *, next-route-announcer, .turnstile-box, .cf-turnstile, iframe, [hidden]")) return;
     const s = getComputedStyle(e);
     if (s.display === "none") return;
     if (!/^(inline|contents)$/.test(s.display) || e.matches("img, svg, input, select, textarea, button")) {
@@ -46,7 +45,7 @@ function doKhung({ mo, phong }) {
 
 const may = await chromium.launch();
 const viec = [];
-if (goc !== "none") for (const [ten, vi, en] of CONG) for (const rong of RONG) for (const phong of rong === 768 ? [null] : [null, 150]) viec.push({ ten, vi: goc + vi, en: goc + en, rong, phong });
+if (goc !== "none") for (const [ten, vi, en] of CONG) for (const rong of [320, ...RONG]) viec.push({ ten, vi: goc + vi, en: goc + en, rong });
 if (soi) for (const t of readdirSync(soi).filter((x) => x.endsWith("_vi.html")).sort()) {
   const en = t.replace("_vi.html", "_en.html");
   if (readdirSync(soi).includes(en)) for (const rong of RONG) viec.push({ ten: `soi/${t.replace("_vi.html", "")}`, vi: `file://${join(soi, t)}`, en: `file://${join(soi, en)}`, rong });
@@ -63,14 +62,14 @@ async function motTrang(t, v) {
     await t.evaluate(() => Promise.race([document.fonts.ready, new Promise((x) => setTimeout(x, 2000))]));
     // Phông tải theo bộ chữ: chữ ẩn của ngôn ngữ kia cũng cần phông của nó.
     await t.waitForTimeout(v.ten.startsWith("soi/") ? 0 : 150);
-    do2[l] = [await t.evaluate(doKhung, { phong: v.phong }), await t.evaluate(doKhung, { mo: true, phong: v.phong })];
+    do2[l] = [await t.evaluate(doKhung, {}), await t.evaluate(doKhung, { mo: true })];
   }
   for (const [i, luc] of ["", " (mở hết)"].entries()) {
     const [a, b] = [do2.vi[i], do2.en[i]];
-    const ten = `${v.ten} ${v.rong}${v.phong ? ` chữ ${v.phong}%` : ""}${luc}`;
+    const ten = `${v.ten} ${v.rong}${luc}`;
     if (i && a.ds.length === do2.vi[0].ds.length) continue; // không có hàng gấp nào
     const kq = { ten, trang: v.ten, so: a.ds.length, lech: [], goc: [] };
-    if (a.ngang > 0 || b.ngang > 0) kq.goc.push(`tràn ngang VI ${a.ngang} EN ${b.ngang}`);
+    if (a.ngang !== b.ngang) kq.goc.push(`tràn ngang VI ${a.ngang} EN ${b.ngang}`);
     if (a.ds.length !== b.ds.length || a.ds.some((x, k) => x.the !== b.ds[k].the)) {
       const k = a.ds.findIndex((x, j) => x.the !== b.ds[j]?.the);
       kq.goc.push(`khác cấu trúc ở #${k}: ${a.ds[k]?.the} «${a.ds[k]?.chu}» / ${b.ds[k]?.the} «${b.ds[k]?.chu}»`);

@@ -26,10 +26,7 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
             <li key={h.membership_id} className="notice-item hang-viec">
               <div>
                 <p className="notice-text"><strong>{ten}</strong> {h.lop}</p>
-                <p className="muted">
-                  {t("dong", { co: h.so_buoi_co_mat, tong: h.so_buoi_tong, gio: soGio(h.so_phut, locale), vai: t(`vaiTro.${h.vai_tro}`) })}
-                  {" "}{h.da_xac_nhan && (h.co_thay_doi ? `${t("coThayDoi")}.` : `${t("daXacNhan")}.`)}
-                </p>
+                <p className="muted">{t.ghep((t) => `${t("dong", { co: h.so_buoi_co_mat, tong: h.so_buoi_tong, gio: soGio(h.so_phut, locale), vai: t(`vaiTro.${h.vai_tro}`) })} ${h.da_xac_nhan ? (h.co_thay_doi ? `${t("coThayDoi")}.` : `${t("daXacNhan")}.`) : ""}`)}</p>
               </div>
               <div>
                 {(!h.da_xac_nhan || h.co_thay_doi) && (

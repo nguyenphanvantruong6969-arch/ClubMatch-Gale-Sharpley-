@@ -24,12 +24,9 @@ export default function ViSaoClb({ dong, tenClb, khongTieuDe = false }: {
           const co = b.kieu === "diem" ? b.chuan !== null && b.diem !== null : b.kieu === "bocTham" ? b.soBocTham !== null : b.kieu === "chuaDat" ? b.chuan !== null : true;
           const khoa = !co && b.kieu === "diem" ? "diemKhongSo" : !co && b.kieu === "bocTham" ? "bocThamKhongSo" : !co && b.kieu === "chuaDat" ? "chuaDatKhongSo" : b.kieu === "vao" && b.rank === null ? "vaoKhongHang" : b.kieu;
           return (
-            <li key={`${b.club}-${b.rank ?? "x"}`} className={`px6-step px6-${b.kieu}`} aria-current={b.kieu === "vao" || b.kieu === "tuDo" ? "step" : undefined}>
-              {tt(`buoc.${khoa}`, {
+            <li key={`${b.club}-${b.rank ?? "x"}`} className={`px6-step px6-${b.kieu}`} aria-current={b.kieu === "vao" || b.kieu === "tuDo" ? "step" : undefined}>{tt.ghep((tt) => `${tt(`buoc.${khoa}`, {
                 nv: b.rank ?? 0, clb: tenClb(b.club), chuan: soGon(b.chuan), diem: soGon(b.diem), n: b.n ?? 0, k: b.k ?? 0, so: b.soBocTham ?? 0,
-              })}
-              {b.viTriCho ? <> {tt.giu("cho", { vt: b.viTriCho })}</> : null}
-            </li>
+              })}${b.viTriCho ? <> {tt("cho", { vt: b.viTriCho })}</> : null}`)}</li>
           );
         })}
       </ol>

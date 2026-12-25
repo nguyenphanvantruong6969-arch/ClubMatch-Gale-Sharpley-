@@ -66,10 +66,8 @@ export default async function Page({ searchParams }: {
             const toi = m.org_slug && SLUG.test(m.org_slug) && k !== "khac";
             return (
               <li key={m.id} className={m.read_at ? "notice-item" : "notice-item is-unread"}>
-                <p className="notice-text">
-                  {!m.read_at && <span className="visually-hidden">{t.giu("moi")} </span>}
-                  {t(`loai.${k}` as never, { hocKy: ts.hocKy || t("hocKyNay"), lan: ts.lan } as never)}
-                </p>
+                <p className="notice-text">{t.doan((t) => <>{!m.read_at && <span className="visually-hidden">{t("moi")} </span>}
+                  {t(`loai.${k}` as never, { hocKy: ts.hocKy || t("hocKyNay"), lan: ts.lan } as never)}</>)}</p>
                 <p className="notice-meta muted">
                   <time dateTime={m.created_at}>{ngay(m.created_at)}</time>
                   {m.org_name ? <> · {m.org_name}</> : null}

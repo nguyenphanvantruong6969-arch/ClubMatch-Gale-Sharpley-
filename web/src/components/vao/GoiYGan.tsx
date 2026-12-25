@@ -17,7 +17,7 @@ export default async function GoiYGan({ locale, ve }: { locale: string; ve: stri
   const loi = (LOI_GAN as readonly string[]).find((x) => x === store.get(COOKIE_GAN_LOI)?.value);
   return (
     <aside className="wrap notice notice-info goi-y-gan" aria-labelledby="goi-y-gan-tieu-de">
-      <p id="goi-y-gan-tieu-de"><strong>{t.giu("tieuDe")}</strong> {t("moTa")}</p>
+      <p id="goi-y-gan-tieu-de">{t.doan((t) => <><strong>{t("tieuDe")}</strong> {t("moTa")}</>)}</p>
       {loi ? <ThongBao loai="err" tieuDe={tl.giu(loi as never)} /> : null}
       <div className="row-actions">
         <form action={ganGoogle}>

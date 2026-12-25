@@ -56,9 +56,7 @@ export default async function Page({ params, searchParams }: {
         {d.ma_hs ? <span className="muted">, {d.ma_hs}</span> : null}{" "}
         <span className={CHIP[d.trang_thai]}>{tt.giu(`khieuNai.trangThai.${d.trang_thai}`)}</span>
       </p>
-      <p className="muted">
-        {tt(`khieuNai.loai.${d.loai}`)}{d.buoi ? `, ${d.buoi}` : ""}, {fmt.format(new Date(d.created_at))}
-      </p>
+      <p className="muted">{tt.ghep((tt) => `${tt(`khieuNai.loai.${d.loai}`)}${d.buoi ? `, ${d.buoi}` : ""}, ${fmt.format(new Date(d.created_at))}`)}</p>
       <p className="giu-dong">{d.noi_dung}</p>
       {d.tra_loi && <p><span className="muted">{t.giu("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</p>}
       {(d.trang_thai === "dang_xem" || d.trang_thai === "chap_nhan") && !luuTru && (

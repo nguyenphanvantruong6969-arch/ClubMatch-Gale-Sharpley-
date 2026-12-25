@@ -83,7 +83,7 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
         <p role="status" className="visually-hidden">{t.giu("loading")}</p>
         <p className="kc-chu" aria-hidden="true">{t.giu("dangTai")}</p>
         {/* href rỗng = nạp lại đúng địa chỉ này, bấm được cả khi script chưa chạy. */}
-        <p className="kc-lau">{t("vanDangTai")} <a href="">{t.giu("taiLai")}</a></p>
+        <p className="kc-lau">{t.doan((t) => <>{t("vanDangTai")} <a href="">{t("taiLai")}</a></>)}</p>
       </div>
     </div>
   );

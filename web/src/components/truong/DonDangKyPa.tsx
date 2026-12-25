@@ -17,12 +17,10 @@ export default async function DonDangKyPa({ locale, don }: { locale: string; don
           {don.map((d) => (
             <li key={d.id} className="notice-item">
               <p className="notice-text"><strong>{d.ten_truong}</strong> <span className="muted">{d.tinh}</span></p>
-              <p>
-                {t("pa.nguoiNop", { ten: d.nguoi_nop.ten || d.nguoi_nop.email, email: d.nguoi_nop.email, chuc_vu: d.chuc_vu })}{" "}
+              <p>{t.doan((t) => <>{t("pa.nguoiNop", { ten: d.nguoi_nop.ten || d.nguoi_nop.email, email: d.nguoi_nop.email, chuc_vu: d.chuc_vu })}{" "}
                 <strong data-xac-minh={d.nguoi_nop.email_xac_minh ? "co" : "chua"}>
                   {d.nguoi_nop.email_xac_minh ? `✓ ${t("pa.emailDaXacMinh")}` : `⚠ ${t("pa.emailChuaXacMinh")}`}
-                </strong>
-              </p>
+                </strong></>)}</p>
               <p className="muted">{t.giu("pa.chiTiet", { so: d.so_hoc_sinh, ngay: ngay(d.created_at) })}</p>
               {d.ghi_chu && <p className="muted">{d.ghi_chu}</p>}
               <details className="gy-mo" name="don">

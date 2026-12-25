@@ -227,7 +227,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
               </HangGap>
             )}
           </div>
-          <p className="muted">{t("account")}: {user.email}</p>
+          <p className="muted">{t.ghep((t) => `${t("account")}: ${user.email}`)}</p>
         </div>
       </div>
     </div>

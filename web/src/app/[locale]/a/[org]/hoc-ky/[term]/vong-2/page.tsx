@@ -105,9 +105,9 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.sauCongBo")} />}
-          <p>{b("admin.trangThai")}: <strong>{trangThai ? b.giu(`admin.tt.${trangThai}` as never) : b.giu("admin.tt.chuaMo")}</strong>
+          <p>{b.doan((b) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
             {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt.format(new Date(d.cua.het_han)) })}</span> : null}
-            <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
+            <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>
 
           {duocPhep && trangThai !== "cong_bo" && (
             <div className="form-grid">
@@ -140,7 +140,7 @@ export default async function Page({ params, searchParams }: {
                         <tr key={`${r.membership_id}:${r.day_id}`}>
                           <th scope="row">{maHs.get(r.membership_id) ?? r.membership_id.slice(0, 8)}</th>
                           <td style={{ whiteSpace: "nowrap" }}>{nhanBuoi.get(r.day_id) ?? ""}</td>
-                          <td>{r.club_id ? `${ten.get(r.club_id) ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})` : b.giu("admin.chuaCoCho")}</td>
+                          <td>{b.ghep((b) => r.club_id ? `${ten.get(r.club_id) ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})` : b("admin.chuaCoCho"))}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -171,8 +171,8 @@ export default async function Page({ params, searchParams }: {
                   {d.clb.map((c) => (
                     <li key={c.club_id} className="list-row">
                       <span><strong>{c.name}</strong> <span className="muted">{nhanBuoi.get(c.day_id) ?? ""}</span><br />
-                        <span className="muted">{b("admin.cotSucChua")} {c.suc_chua}, {b("admin.cotDangGiu")} {c.dang_giu}, {b("admin.cotLoiMoi")} {c.loi_moi_mo}</span></span>
-                      <span>{b("admin.cotConLai")} <strong>{c.con_lai}</strong></span>
+                        <span className="muted">{b.ghep((b) => `${b("admin.cotSucChua")} ${c.suc_chua}, ${b("admin.cotDangGiu")} ${c.dang_giu}, ${b("admin.cotLoiMoi")} ${c.loi_moi_mo}`)}</span></span>
+                      <span>{b.doan((b) => <>{b("admin.cotConLai")} <strong>{c.con_lai}</strong></>)}</span>
                     </li>
                   ))}
                 </ul>

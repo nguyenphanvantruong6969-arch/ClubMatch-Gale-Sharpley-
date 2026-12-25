@@ -45,9 +45,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
               <details key={d.id} className="hang-gap">
                 <summary>
                   <span>{nhan("hanhDong", d.action)}, {nhan("doiTuong", d.entity)}</span>
-                  <span className="hang-gap-tt">
-                    <time dateTime={d.at}>{gioVnDayDu(d.at)}</time>, {d.actor_id ? tx("nguoiLam", { ma: rutMa(d.actor_id) }) : tx("heThong")}
-                  </span>
+                  <span className="hang-gap-tt">{tx.doan((tx) => <><time dateTime={d.at}>{gioVnDayDu(d.at)}</time>, {d.actor_id ? tx("nguoiLam", { ma: rutMa(d.actor_id) }) : tx("heThong")}</>)}</span>
                 </summary>
                 <div className="hang-gap-than">
                   {doi.length === 0 ? (
@@ -55,14 +53,12 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
                   ) : (
                     <ul>
                       {doi.map((x) => (
-                        <li key={x.khoa}>
-                          <span aria-hidden="true">{DAU[x.kieu]} </span>
+                        <li key={x.khoa}>{tx.doan((tx) => <><span aria-hidden="true">{DAU[x.kieu]} </span>
                           <strong>{x.khoa}</strong>
                           {": "}
                           {x.kieu === "them" && <>{tx("them")} <code>{x.sau}</code></>}
                           {x.kieu === "xoa" && <>{tx("xoa")} <code>{x.truoc}</code></>}
-                          {x.kieu === "doi" && <><code>{x.truoc}</code> → <code>{x.sau}</code></>}
-                        </li>
+                          {x.kieu === "doi" && <><code>{x.truoc}</code> → <code>{x.sau}</code></>}</>)}</li>
                       ))}
                     </ul>
                   )}

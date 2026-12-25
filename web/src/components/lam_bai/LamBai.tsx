@@ -235,10 +235,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
 
   const phut = moTaConLai(conLai);
   const dongHo = man === "dangLam" || man === "xacNhan" ? (
-    <p className="lb-gio" aria-live="off">
-      {phut.loai === "phut" ? t("lam.conLai", { phut: phut.phut }) : phut.loai === "duoi1" ? t("lam.conDuoi1") : t("lam.hetGio")}
-      {" · "}{t("lam.han", { gio: gioVn(de?.deadline_at ?? thuThach.closesAt) })}
-    </p>
+    <p className="lb-gio" aria-live="off">{t.ghep((t) => `${phut.loai === "phut" ? t("lam.conLai", { phut: phut.phut }) : phut.loai === "duoi1" ? t("lam.conDuoi1") : t("lam.hetGio")} · ${t("lam.han", { gio: gioVn(de?.deadline_at ?? thuThach.closesAt) })}`)}</p>
   ) : null;
   const thongLoi = (mat || loi) && (
     <div className="notice notice-err" role="alert">
@@ -258,7 +255,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
         </div>
         <ul className="plain-list">
           <li>{thuThach.kind === "QUIZ" ? t.giu("gioiThieu.quiz") : t.giu("gioiThieu.media")}</li>
-          <li>{t("gioiThieu.thoiGian", { phut: Math.round(thuThach.durationSec / 60) })}{thuThach.perQuestionSec ? ` ${t("gioiThieu.moiCau", { giay: thuThach.perQuestionSec })}` : ""}</li>
+          <li>{t.ghep((t) => `${t("gioiThieu.thoiGian", { phut: Math.round(thuThach.durationSec / 60) })}${thuThach.perQuestionSec ? ` ${t("gioiThieu.moiCau", { giay: thuThach.perQuestionSec })}` : ""}`)}</li>
           <li>{t.giu("gioiThieu.motLan")}</li>
           <li>{t.giu("gioiThieu.matMang")}</li>
         </ul>

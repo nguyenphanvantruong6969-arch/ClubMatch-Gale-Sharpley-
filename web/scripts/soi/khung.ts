@@ -52,6 +52,7 @@ async function dung(ten: string, canh: ReactNode | (() => ReactNode | Promise<Re
     if (moi === than) throw new Error(`[soi] ${ten}: không có hàng gấp "${m}"`);
     than = moi;
   }
+  if (than.includes("[object Object]")) throw new Error(`[soi] ${ten}: có phần tử bị ghép vào chuỗi`);
   const { lop, lk } = css();
   mkdirSync(RA, { recursive: true });
   writeFileSync(join(RA, `${ten}_${lang}.html`),

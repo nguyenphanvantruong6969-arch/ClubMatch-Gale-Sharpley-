@@ -68,9 +68,7 @@ export default function BangDongYCookie() {
           {t.giu("tieuDe")}
         </h2>
         {che === "tomTat" ? (
-          <p>
-            {t("tomTat")} {t("treEm")} {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
-          </p>
+          <p>{t.doan((t) => <>{t("tomTat")} {t("treEm")} {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}</>)}</p>
         ) : (
           <>
             <p>{t.giu("moTa")}</p>

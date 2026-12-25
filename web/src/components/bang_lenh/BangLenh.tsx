@@ -75,7 +75,7 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
           ))}
         </ul>
         {ds.length === 0 ? <p className="muted bl-rong" role="status">{t.giu("khongThay")}</p> : null}
-        <p className="muted bl-goiy"><Kbd>↑</Kbd> <Kbd>↓</Kbd> {t("chon")} · <Kbd>Enter</Kbd> {t("mo")} · <Kbd>Esc</Kbd> {t("dong")}</p>
+        <p className="muted bl-goiy">{t.doan((t) => <><Kbd>↑</Kbd> <Kbd>↓</Kbd> {t("chon")} · <Kbd>Enter</Kbd> {t("mo")} · <Kbd>Esc</Kbd> {t("dong")}</>)}</p>
       </div>
     </dialog>
   );

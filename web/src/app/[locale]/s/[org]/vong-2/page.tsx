@@ -99,7 +99,7 @@ export default async function Page({ params, searchParams }: {
               <ul className="notice-list">
                 {ketQuaDoi.map((x) => (
                   <li key={x.day_id} className="notice-item">
-                    <p className="notice-text">{x.club_id ? b.giu("doiClb.daDoi", { clb: x.club_name ?? b("doiClb.clbMoi") }) : b.giu("doiClb.oLai")}</p>
+                    <p className="notice-text">{b.ghep((b) => x.club_id ? b("doiClb.daDoi", { clb: x.club_name ?? b("doiClb.clbMoi") }) : b("doiClb.oLai"))}</p>
                   </li>
                 ))}
               </ul>

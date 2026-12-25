@@ -12,9 +12,7 @@ function ErrorLine({ result, id }: { result: ActionResult<unknown> | null; id: s
   const t = useTranslations("errors");
   if (!result || result.ok) return null;
   return (
-    <p className="field-error" id={id} role="alert">
-      {result.errors.map((e) => t(e.code, e.params)).join(" ")}
-    </p>
+    <p className="field-error" id={id} role="alert">{t.ghep((t) => result.errors.map((e) => t(e.code, e.params)).join(" "))}</p>
   );
 }
 
@@ -49,10 +47,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
   return (
     <div className="auth">
       {failed ? (
-        <p className="field-error" role="alert">
-          {/* Redirected back from Google with an error */}
-          {t("googleFailed")}
-        </p>
+        <p className="field-error" role="alert">{t.ghep((t) => t("googleFailed"))}</p>
       ) : null}
 
       <form action={startGoogle} className="auth-block nut-google">

@@ -27,7 +27,7 @@ describe("PX29: bảng khung chờ", () => {
     if (!k.ten) return;
     for (const m of [vi, en]) expect(typeof lay(m, k.ten), k.ten).toBe("string");
     const tep = readFileSync(p, "utf8");
-    const h1 = [...tep.matchAll(/<h1>\{(\w+)\("([\w.]+)"\)\}<\/h1>/g)];
+    const h1 = [...tep.matchAll(/<h1>\{(\w+)\.giu\("([\w.]+)"\)\}<\/h1>/g)];
     expect(h1.length, "trang có <h1> chữ cố định").toBeGreaterThan(0);
     expect(h1.some(([, , cuoi]) => k.ten!.endsWith(cuoi)), `${k.ten} không khớp ${h1.map((x) => x[2])}`).toBe(true);
     // Trang có vài tên khác nhau tuỳ tình huống thì khung chờ không được đoán.

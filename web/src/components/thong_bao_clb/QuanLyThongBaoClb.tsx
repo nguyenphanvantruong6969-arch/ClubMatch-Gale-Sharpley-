@@ -106,7 +106,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                   <details key={x.id} className="hang-gap hang-muc">
                     <summary>
                       <span>{x.tieu_de}</span>
-                      <span className="hang-gap-tt">{fmt.format(new Date(x.created_at))}, {t("daXem", { xem: Math.min(x.da_xem, x.so_nhan), nhan: x.so_nhan })}</span>
+                      <span className="hang-gap-tt">{t.ghep((t) => `${fmt.format(new Date(x.created_at))}, ${t("daXem", { xem: Math.min(x.da_xem, x.so_nhan), nhan: x.so_nhan })}`)}</span>
                     </summary>
                     <div className="hang-gap-than">
                       <p className="giu-dong">{x.noi_dung}</p>

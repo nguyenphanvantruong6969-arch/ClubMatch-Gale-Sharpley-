@@ -56,10 +56,7 @@ export default async function Page({ params, searchParams }: {
                 <p className="notice-text"><strong>{s.ten}</strong></p>
                 <p>{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
                 {s.mo_ta && <p className="giu-dong">{s.mo_ta}</p>}
-                <p className="muted">
-                  {s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}
-                  {s.da_dang_ky ? `. ${t("banDaDangKy")}` : ""}
-                </p>
+                <p className="muted">{t.ghep((t) => `${s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}${s.da_dang_ky ? `. ${t("banDaDangKy")}` : ""}`)}</p>
                 {het ? <p className="muted">{t.giu("hetCho")}</p> : (
                   <form action={dangKySuKienAction} className="notice-actions">
                     {an("locale", locale)}{an("org", org)}{an("trang", "suKienHs")}{an("id", s.id)}{an("dang_ky", s.da_dang_ky ? "0" : "1")}

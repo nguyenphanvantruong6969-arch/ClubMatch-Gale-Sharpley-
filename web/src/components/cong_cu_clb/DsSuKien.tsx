@@ -22,7 +22,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
         <p className="notice-text"><LienKet className="cham" href={href(s.id)}><strong>{s.ten}</strong></LienKet></p>
         <p className="muted">{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
       </div>
-      <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.trang_thai === "da_duyet" ? `, ${t("daDangKySo", { n: s.so_dang_ky })}` : ""}</p>
+      <p className="muted">{t.ghep((t) => `${t(`trangThai.${s.trang_thai}`)}${s.trang_thai === "da_duyet" ? `, ${t("daDangKySo", { n: s.so_dang_ky })}` : ""}`)}</p>
     </li>
   );
   return (

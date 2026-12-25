@@ -23,7 +23,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
         <li className="list-row">
           <span>
             <strong>{tx.giu("phieu.ten")}</strong>
-            <span className="ten-phu">{viec.phieu === "submitted" ? `✓ ${tx("phieu.submitted")}` : tx.giu(`phieu.${viec.phieu}`)}</span>
+            <span className="ten-phu">{tx.ghep((tx) => viec.phieu === "submitted" ? `✓ ${tx("phieu.submitted")}` : tx(`phieu.${viec.phieu}`))}</span>
           </span>
           {viec.phieu !== "submitted" && <LienKet className="link-btn" href={hrefDangKy}>{tx.giu(viec.phieu === "draft" ? "phieu.tiepTuc" : "phieu.batDau")}</LienKet>}
         </li>
@@ -31,7 +31,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
           <li key={t.id} className="list-row">
             <span>
               <strong>{tx.giu("thuThach.ten", { clb: t.clb })}</strong>
-              <span className="ten-phu">{t.trangThai === "nop" ? "✓ " : ""}{tx(`thuThach.${t.trangThai}`)}. {tx("thuThach.moDong", { mo: t.moLuc, dong: t.dongLuc })}</span>
+              <span className="ten-phu">{tx.ghep((tx) => `${t.trangThai === "nop" ? "✓ " : ""}${tx(`thuThach.${t.trangThai}`)}. ${tx("thuThach.moDong", { mo: t.moLuc, dong: t.dongLuc })}`)}</span>
             </span>
             {t.trangThai !== "chuaMo" && t.trangThai !== "quaHan" && (
               <LienKet className="link-btn" href={hrefThuThach(t.id)}>{tx.giu(t.trangThai === "nop" ? "thuThach.xem" : "thuThach.vao")}</LienKet>

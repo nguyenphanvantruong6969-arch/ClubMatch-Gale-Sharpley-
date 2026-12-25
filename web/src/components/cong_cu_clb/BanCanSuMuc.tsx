@@ -19,7 +19,7 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
             <li key={b.membership_id} className="notice-item hang-viec">
               <div>
                 <p className="notice-text"><strong>{b.ten || t.giu("khongTen")}</strong> {b.lop}</p>
-                <p className="muted">{t(`vaiTro.${b.vai_tro}`)}{b.con_trong_clb ? "" : `, ${t("daRoi")}`}</p>
+                <p className="muted">{t.ghep((t) => `${t(`vaiTro.${b.vai_tro}`)}${b.con_trong_clb ? "" : `, ${t("daRoi")}`}`)}</p>
               </div>
               {mo && (
                 <form action={datBanCanSuAction}>

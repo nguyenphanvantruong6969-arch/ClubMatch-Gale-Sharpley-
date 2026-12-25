@@ -21,7 +21,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
           {d.dang_ky.map((x) => (
             <label key={x.membership_id} className="cham">
               <input type="checkbox" name="co_mat" value={x.membership_id} defaultChecked={x.co_mat} />
-              <span>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></span>
+              <span>{t.doan((t) => <>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></>)}</span>
             </label>
           ))}
         </fieldset>
@@ -35,7 +35,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
   );
   const dsDangKy = (
     <ul className="notice-list ds-chon">
-      {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></p></li>)}
+      {d.dang_ky.map((x) => <li key={x.membership_id} className="notice-item"><p>{t.doan((t) => <>{x.ten || t("khongTen")} <span className="muted">{x.lop}</span></>)}</p></li>)}
     </ul>
   );
   return (
@@ -44,13 +44,10 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
         <h1>{s.ten}</h1>
         <p className="muted">{s.club_name}</p>
         <p className="lede">{[ngayHien(s.ngay, locale), s.dia_diem].filter(Boolean).join(", ")}</p>
-        <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.ly_do ? `: ${s.ly_do}` : ""}</p>
+        <p className="muted">{t.ghep((t) => `${t(`trangThai.${s.trang_thai}`)}${s.ly_do ? `: ${s.ly_do}` : ""}`)}</p>
       </div>
       {s.mo_ta && <p className="giu-dong">{s.mo_ta}</p>}
-      <p className="muted">
-        {s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}
-        {s.chi_thanh_vien ? `. ${t("chiThanhVien")}` : ""}
-      </p>
+      <p className="muted">{t.ghep((t) => `${s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}${s.chi_thanh_vien ? `. ${t("chiThanhVien")}` : ""}`)}</p>
       {s.trang_thai === "de_xuat" && d.la_admin && (
         <section className="section" aria-labelledby="duyet">
           <h2 id="duyet">{t.giu("duyetTieuDe")}</h2>

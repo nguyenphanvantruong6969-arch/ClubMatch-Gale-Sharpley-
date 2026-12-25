@@ -22,9 +22,7 @@ export default function SignOutForm() {
         {t.giu("signOut")}
       </NutGui>
       {result && !result.ok ? (
-        <p className="field-error" role="alert">
-          {result.errors.map((e) => te(e.code, e.params)).join(" ")}
-        </p>
+        <p className="field-error" role="alert">{te.ghep((te) => result.errors.map((e) => te(e.code, e.params)).join(" "))}</p>
       ) : null}
     </form>
   );

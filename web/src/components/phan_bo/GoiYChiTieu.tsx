@@ -64,10 +64,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
             <summary>{g.giu("chiTietBuoc")}<span className="visually-hidden"> {b.stt}</span></summary>
             <div className="gy-buoc-than">
             <div className="gy-buoc-trai">
-            <p className="gy-vi-sao">
-              {b.ly_do.tu_trong > 0 ? g("lyTrong", { a: tu, n: b.ly_do.tu_trong }) : g("lyHet", { a: tu, n: b.ly_do.tu_nv1 })}
-              {b.ly_do.den_chua_dap > 0 && <> {g.giu("lyNhan", { m: b.ly_do.den_chua_dap, b: den })}</>}
-            </p>
+            <p className="gy-vi-sao">{g.ghep((g) => `${b.ly_do.tu_trong > 0 ? g("lyTrong", { a: tu, n: b.ly_do.tu_trong }) : g("lyHet", { a: tu, n: b.ly_do.tu_nv1 })}${b.ly_do.den_chua_dap > 0 ? ` ${g("lyNhan", { m: b.ly_do.den_chua_dap, b: den })}` : ""}`)}</p>
             </div>
           {k ? (
             <dl className="gy-cot">
@@ -97,7 +94,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
 
       <section className="gy-the" aria-labelledby="gy-kn">
         <h2 id="gy-kn" className="gy-kn">{coBuoc ? g.giu("knCo", tt) : g.giu("knKhong")}</h2>
-        <p className="gy-phu">{g("knGhiChu", { n: tongCho })}{nhieuBuoi && <> {g.giu("luotGhiChu", { b: d.so_buoi })}</>}</p>
+        <p className="gy-phu">{g.ghep((g) => `${g("knGhiChu", { n: tongCho })}${nhieuBuoi ? ` ${g("luotGhiChu", { b: d.so_buoi })}` : ""}`)}</p>
         {coBuoc && (
           <dl className="gy-o-luoi">
             <div className="gy-o"><dt>{g.giu("oNv1")}</dt><dd className="gy-o-so">{cu(d.truoc.nv1, d.sau.nv1)}</dd><dd className={mau(dNv, true)}>{g.giu("oNv1Phu", { n: d.truoc.tong, dv, doi: doi(dNv) })}</dd></div>
@@ -130,7 +127,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
                 <div className="gy-o-vuong" role="img" aria-label={g("oMoTa", { a: d.truoc.ngoai, x: d.o_ngoai.filter((x) => x !== null).length, b: d.sau.ngoai, dv })}>
                   {d.o_ngoai.slice(0, O_TOI_DA).map((x, i) => <span key={i} className={x === null ? "gy-vuong" : "gy-vuong la-xep"}>{x ? g.giu("oB", { i: x }) : ""}</span>)}
                 </div>
-                <p className="gy-phu">{d.o_ngoai.length > O_TOI_DA && <>{g.giu("oConLai", { n: d.o_ngoai.length - O_TOI_DA })} </>}{g("oChuThich", { dv })}{matMoi > 0 && <> {g.giu("oMatMoi", { n: matMoi, dv })}</>}</p>
+                <p className="gy-phu">{g.ghep((g) => `${d.o_ngoai.length > O_TOI_DA ? `${g("oConLai", { n: d.o_ngoai.length - O_TOI_DA })} ` : ""}${g("oChuThich", { dv })}${matMoi > 0 ? ` ${g("oMatMoi", { n: matMoi, dv })}` : ""}`)}</p>
               </figure>
             )}
           </div>
@@ -162,7 +159,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         <details className="gy-mo">
         <summary>{g.giu("thieuTt", { n: coGioiHan.filter((c) => c.nv1 > c.cho).length, m: coGioiHan.length })}</summary>
         <ul className="gy-chu-giai">
-          {(["cho", "tang", "giam", "giu"] as const).map((k) => <li key={k}><span className={`gy-mau la-${k}`} aria-hidden="true" />{g(`cg.${k}`)}</li>)}
+          {(["cho", "tang", "giam", "giu"] as const).map((k) => <li key={k}>{g.doan((g) => <><span className={`gy-mau la-${k}`} aria-hidden="true" />{g(`cg.${k}`)}</>)}</li>)}
         </ul>
         <div className="gy-hai-cot">
           {nhom.map((n) => (
@@ -173,7 +170,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
                   <li key={c.ma}>
                     <span className="gy-ten">{c.ten}</span>
                     <HaiThanh cho={c.cho} nv1={c.nv1} lon={lon} kieu={kieu(c)} />
-                    <span className="gy-ghi">{g("dongThanh", { a: c.nv1, b: c.cho })} · {g(kieu(c) === "tang" ? "theTang" : kieu(c) === "giam" ? "theGiam" : "theGiu", { k: Math.abs(c.cho_moi - c.cho) })}</span>
+                    <span className="gy-ghi">{g.ghep((g) => `${g("dongThanh", { a: c.nv1, b: c.cho })} · ${g(kieu(c) === "tang" ? "theTang" : kieu(c) === "giam" ? "theGiam" : "theGiu", { k: Math.abs(c.cho_moi - c.cho) })}`)}</span>
                   </li>
                 ))}
               </ul>
@@ -202,7 +199,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
                   <th scope="row">{c.ten}</th>
                   {nhieuBuoi && <td>{c.buoi}</td>}
                   <td className="gy-so">{c.cho}</td>
-                  <td><span className={`gy-chip la-${kieu(c)}`}>{c.cho_moi} ({c.cho_moi === c.cho ? g("theGiu") : coDau(c.cho_moi - c.cho)})</span></td>
+                  <td><span className={`gy-chip la-${kieu(c)}`}>{g.ghep((g) => `${c.cho_moi} (${c.cho_moi === c.cho ? g("theGiu") : coDau(c.cho_moi - c.cho)})`)}</span></td>
                   <td className="gy-so">{c.nv1}</td><td className="gy-so">{c.chua_dap}</td><td className="gy-so">{c.khong_dat}</td><td className="gy-so">{c.trong}</td>
                 </tr>
               ))}

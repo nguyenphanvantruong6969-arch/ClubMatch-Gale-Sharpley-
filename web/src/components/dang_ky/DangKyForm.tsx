@@ -136,7 +136,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     <div className="reg">
       <div className="reg-top">
         {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
-        {hanChu && <p className="muted">{hanChu}{trangThai !== "submitted" && ` ${t("chuaNop")}`}</p>}
+        {hanChu && <p className="muted">{t.ghep((t) => `${hanChu}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
         <p className="muted reg-luu" role="status" aria-live="polite">
           {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
         </p>
@@ -172,13 +172,13 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                         {c.description && <span className="tile-desc gon">{c.description}</span>}
                         {m.coChiTieu && (
                           <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
-                            <span className="seat-text">{t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}{m.dong ? ` · ${t("cho.dong")}` : ""}</span>
+                            <span className="seat-text">{t.ghep((t) => `${t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}${m.dong ? ` · ${t("cho.dong")}` : ""}`)}</span>
                             <span className="seat-bar" aria-hidden="true"><span className={`seat-fill${m.dong ? " seat-over" : ""}`} style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
                           </span>
                         )}
                         {c.quanTam && <span className="tile-desc">{t.giu("chon.daDanhDau")}</span>}
                       </span>
-                      <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t.giu("chon.chon")}</span>
+                      <span className="tile-state">{t.ghep((t) => chon ? `✓ ${t("chon.daChon")}` : t("chon.chon"))}</span>
                     </button>
                     <ChiTietClb clb={c} />
                   </li>
@@ -352,9 +352,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
       <div>
       {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
       {t0.thuTu.length > 1 && (
-        <p className="notice notice-info">
-          {t("goiY.thatLong")} <Link href="/how-it-works">{t.giu("goiY.xemCach")}</Link>
-        </p>
+        <p className="notice notice-info">{t.doan((t) => <>{t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link></>)}</p>
       )}
       {t0.thuTu.length === 0 && <p className="muted">{t.giu("xep.rong")}</p>}
       <ol className="rank-list" ref={dsRef} data-keo={keo ? "" : undefined}>

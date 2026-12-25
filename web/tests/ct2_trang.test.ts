@@ -1,6 +1,7 @@
 import { createElement, type ReactElement } from "react";
 import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { createTranslator } from "next-intl";
+import { coGiu } from "../src/i18n/giu_cho";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
@@ -53,7 +54,7 @@ const trang = async (locale: string) => {
 };
 const ve = (locale: string, d: Du) => {
   const t = dich(locale, "hocKy.goiYChiTieu");
-  return renderToStaticMarkup(createElement(GoiYChiTieu, { d, g: ((k: string, v: never) => t(k as never, v)) as never, thu: thuThayDoi, an: { locale, term: TERM } }));
+  return renderToStaticMarkup(createElement(GoiYChiTieu, { d, g: coGiu(t).long, thu: thuThayDoi, an: { locale, term: TERM } }));
 };
 const G = viMsg.hocKy.goiYChiTieu;
 
