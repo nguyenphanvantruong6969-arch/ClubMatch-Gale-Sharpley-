@@ -6,7 +6,7 @@
 - Nền và chữ đổi sang xám ấm (chế độ đêm giữ nguyên). Màu đất nung nhạt chỉ còn nghĩa «đang chọn».
 - Nút đầy phẳng, chữ đậm vừa; nút thứ hai nền trung tính, không viền. Dấu VI / EN không còn là khối đen.
 - Nhãn trung tính (loại câu lạc bộ, «Đang làm»…) là chữ, không còn hộp xám. Liên kết cuối hàng ở trang công khai chạm mép phải ở cả hai ngôn ngữ.
-- Thanh cookie ở điện thoại 360 px cao 199 px (trước 261 px); lời giữ nguyên, hai nút bằng nhau.
+- Thanh cookie ở điện thoại 360 px cao 199 px (trước 271 px đo ở 360 x 740, giả lập điện thoại); lời giữ nguyên, hai nút bằng nhau.
 - `web/src/app/{tokens,globals,ui,giu_cho}.css`, `manifest.ts`, `global-error.tsx`, `lib/giao_dien/che_do.ts`, `web/public/offline.html`, `DESIGN.md`.
 - Tests: chỉ đổi giá trị kỳ vọng nói về giao diện cũ: `web/tests/{gg2_nut_mau,px2_che_do_toi,px9_trang_chu,ung_dung_cai_dat}.test.ts`.
 
