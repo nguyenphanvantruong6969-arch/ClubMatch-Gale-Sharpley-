@@ -39,7 +39,7 @@ function dat(ds: NgayNghi[] | undefined, pha = "MONITORING", coLich = true) {
 }
 
 it("dựng các cảnh ngày nghỉ chung", async () => {
-  const lich = (moi = "") => async () => TrangLich({ params: Promise.resolve({ org: "thpt-mau", term: KY }), searchParams: Promise.resolve(moi ? { ok: "daThemNgayNghi", moi } : {}) });
+  const lich = (moi = "") => async () => TrangLich({ params: Promise.resolve({ org: "thpt-mau", term: KY }), searchParams: Promise.resolve(moi ? { ok: "daThemNgayNghi", moi, muc: "nghi" } : {}) });
   const tam = [
     TET, dot(5), dot(7, { da_bao: true, so_da_bao: 436 }), dot(9, { ten: DAI }),
     dot(0, { ten: "Thi giữa kỳ", tu: congNgay(-3), den: congNgay(2), da_bao: true, so_da_bao: 500 }),

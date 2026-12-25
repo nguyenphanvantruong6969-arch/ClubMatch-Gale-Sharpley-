@@ -2,21 +2,19 @@ import NutGui from "@/components/ui/NutGui";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { baoNgayNghiAction, goNgayNghiAction, themNgayNghiAction } from "@/app/[locale]/a/[org]/hoc-ky/[term]/lich/actions";
-import { chiaNgayNghi, coTheGui, guiDuocTheoPha, NGHI_MAX, type NgayNghi } from "@/lib/lich/ngay_nghi";
-
-/** «22/12/2026»: ngắn để khoảng ngày nằm gọn một cột. */
-const ngayGon = (iso: string, l: string) => new Intl.DateTimeFormat(l === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
-  .format(new Date(`${iso}T00:00:00Z`));
+import { chiaNgayNghi, coTheGui, guiDuocTheoPha, ngayGon, NGHI_MAX, type NgayNghi } from "@/lib/lich/ngay_nghi";
 
 /**
  * NC1: ngày nghỉ chung của cả trường. Mỗi đợt là một hàng kẻ: tên, khoảng ngày, số buổi và số người bị ảnh hưởng, đã gửi tin hay chưa.
  * Thêm không gửi gì; gửi tin và gỡ đều nói trước hệ quả. Đợt đã qua gấp lại.
  */
-export default async function NgayNghiChung({ locale, d, moi, an }: {
+export default async function NgayNghiChung({ locale, d, moi, an, bao = null }: {
   locale: string;
   d: { tu: string | null; den: string | null; hom_nay: string; giai_doan: string; ngay_nghi: NgayNghi[] };
   /** Đợt vừa thêm: hàng của nó mở sẵn phần gửi tin để không bị quên. */
   moi: string; an: React.ReactNode;
+  /** Lời đáp của thao tác vừa làm ở mục này. */
+  bao?: React.ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "ngayNghi" });
   const { toi, qua } = chiaNgayNghi(d.ngay_nghi, d.hom_nay);
@@ -44,7 +42,7 @@ export default async function NgayNghiChung({ locale, d, moi, an }: {
                 </form>
               </details>
             )}
-            <details className="gy-mo" name="nn-viec">
+            <details className="gy-mo nn-go" name="nn-viec">
               <summary>{t.giu("go")}</summary>
               <form action={goNgayNghiAction} className="form-grid">
                 {an}<input type="hidden" name="id" value={n.id} />
@@ -82,12 +80,13 @@ export default async function NgayNghiChung({ locale, d, moi, an }: {
   return (
     <section className="section" aria-labelledby="ngay-nghi">
       <h2 id="ngay-nghi">{t.giu("tieuDe")}</h2>
+      {bao}
       <p className="muted">{t.giu("moTa")}</p>
       {toi.length > 0 && !guiDuocTheoPha(d.giai_doan) && sua && <p className="muted">{t.giu("guiSau")}</p>}
-      {toi.length > 0 && <ul className="hang-ds">{toi.map((n) => dong(n, true))}</ul>}
       {sua && (d.ngay_nghi.length === 0 ? form : (
         <details className="gy-mo"><summary>{t.giu("themMo")}</summary>{form}</details>
       ))}
+      {toi.length > 0 && <ul className="hang-ds">{toi.map((n) => dong(n, true))}</ul>}
       {qua.length > 0 && (
         <div className="hang-gap-ds nn-qua">
           <HangGap nhom="nn-qua" ten={t.giu("daQua")} tinhTrang={t.giu("soDot", { n: qua.length })}>

@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
-import type { Kq, Rest } from "@/lib/db/rest";
+import type { Kq, Loi, Rest } from "@/lib/db/rest";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
@@ -28,13 +28,16 @@ async function ngayNghi(f: FormData, goi: (r: Rest, term: string) => Promise<Kq<
   const term = chuoi(f, "term");
   if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect("/");
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/lich`);
+  // `muc=nghi`: lời đáp (được hay lỗi) hiện ngay trong mục ngày nghỉ, nơi người bấm đang đứng, không phải ở đầu trang.
+  const veMuc = (url: string) => `${url}${url.includes("?") ? "&" : "?"}muc=nghi#ngay-nghi`;
+  const hong = (loi: Loi) => veMuc(urlVoiFlash(goc, { loi }));
   const p = await layPhien();
-  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  if ("loi" in p) redirect(hong({ code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} }));
   const r = await goi(p.rest, term);
-  if (!r.ok || !r.data) redirect(urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
-  if (r.data.da_gui === false) redirect(goc);                      // đã gửi từ trước: hàng đã ghi rõ
+  if (!r.ok || !r.data) redirect(hong(r.errors[0] ?? { code: "loi_chung", params: {} }));
+  if (r.data.da_gui === false) redirect(veMuc(goc));               // đã gửi từ trước: hàng đã ghi rõ
   const moi = r.data.id && UUID.test(r.data.id) ? `&moi=${r.data.id}` : "";
-  redirect(`${urlVoiFlash(goc, { ok, params: { n: r.data.so_nhan ?? 0 } })}${moi}#ngay-nghi`);
+  redirect(veMuc(`${urlVoiFlash(goc, { ok, params: { n: r.data.so_nhan ?? 0 } })}${moi}`));
 }
 const dot = (f: FormData) => (UUID.test(chuoi(f, "id")) ? chuoi(f, "id") : null);
 

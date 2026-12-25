@@ -2581,7 +2581,8 @@
       "su_kien_moi": "Câu lạc bộ vừa mở đăng ký một sự kiện mới của {hocKy}.",
       "su_kien_huy": "Một sự kiện đã đăng ký của {hocKy} vừa bị huỷ.",
       "ngay_nghi": "Nhà trường cho nghỉ {khoang} ({ten}), nên các buổi câu lạc bộ trong thời gian này không diễn ra.",
-      "ngay_nghi_huy": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường."
+      "ngay_nghi_huy": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường.",
+      "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn câu lạc bộ vòng 2",
@@ -2595,6 +2596,7 @@
     "xemSuKien": "Xem sự kiện",
     "xemNhap": "Xem nháp",
     "xemClbPhuTrach": "Xem câu lạc bộ phụ trách",
+    "xemBuoiToi": "Xem buổi sinh hoạt tới",
     "motNgay": "ngày {tu}",
     "khoang": "từ {tu} đến {den}"
   },

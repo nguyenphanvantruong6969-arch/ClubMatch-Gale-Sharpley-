@@ -12,6 +12,10 @@ export type NgayNghi = {
   so_da_bao: number;
 };
 
+/** «22/12/2026»: ngắn để khoảng ngày nằm gọn một dòng, ở trang quản trị và trong tin. */
+export const ngayGon = (iso: string, l: string) => new Intl.DateTimeFormat(l === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
+  .format(new Date(`${iso}T00:00:00Z`));
+
 const PHA_GUI = ["PUBLISHED", "APPEAL", "MONITORING"];
 
 /** Đợt còn đang hoặc sắp nghỉ đứng trước, gần nhất lên đầu; đợt đã qua mới nhất lên đầu. */

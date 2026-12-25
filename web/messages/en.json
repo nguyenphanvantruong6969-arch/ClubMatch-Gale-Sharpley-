@@ -2581,7 +2581,8 @@
       "su_kien_moi": "Your club has a new event open for sign-up ({hocKy}).",
       "su_kien_huy": "An event you signed up for was cancelled ({hocKy}).",
       "ngay_nghi": "The school is off {khoang} ({ten}), so club sessions do not take place then.",
-      "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual."
+      "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual.",
+      "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -2595,6 +2596,7 @@
     "xemSuKien": "View event",
     "xemNhap": "View draft",
     "xemClbPhuTrach": "See assigned clubs",
+    "xemBuoiToi": "See the next session",
     "motNgay": "on {tu}",
     "khoang": "from {tu} to {den}"
   },

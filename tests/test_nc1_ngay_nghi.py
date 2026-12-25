@@ -260,6 +260,14 @@ def test_nc1_go_dot_con_bi_dot_khac_che_thi_khong_bao(pg):  # noqa: F811
     assert _kq(out[1])["data"]["so_nhan"] == 0 and out[2] == "1"
 
 
+@pytest.mark.parametrize("khac,tu,den,mot_phan", [((1, 3), 4, 9, "false"), ((7, 9), 1, 6, "false"), ((4, 5), 1, 9, "true")])
+def test_nc1_go_chi_bao_nhung_ngay_sinh_hoat_lai(pg, khac, tu, den, mot_phan):  # noqa: F811
+    doc = ("reset role; select distinct (payload ->> 'tu') || ' ' || (payload ->> 'den') || ' ' || (payload ->> 'mot_phan') "
+           "from public.notification where kind = 'ngay_nghi_huy'; select (%s + %d)::text || ' ' || (%s + %d)::text;" % (HN, tu, HN, den))
+    out = _goi(pg, "a1", _bao() + _xoa() + doc, them=NEN + _cu(1, 9) + _cu(*khac, ten="khac"))
+    assert out[2] == out[3] + " " + mot_phan, out
+
+
 def test_nc1_giao_vien_het_tu_cach_thi_khong_nhan(pg):  # noqa: F811
     nghi = "update public.membership set status = 'left' where user_id = '%s' and role = 'club_staff'; " % U["c1"]
     out = _goi(pg, "a1", _bao() + TIN, them=NEN + _cu(1, 14) + nghi)

@@ -17,7 +17,7 @@ import { docThongBao, khoaNoiDung, thamSoNoiDung } from "@/lib/thong_bao/du_lieu
 import { daDocAction } from "./actions";
 import EmptyState from "@/components/ui/EmptyState";
 
-import { ngayHien } from "@/lib/phan_bo/cong_cu_clb";
+import { ngayGon } from "@/lib/lich/ngay_nghi";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +47,7 @@ export default async function Page({ searchParams }: {
   const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? th.giu(th.has(`loi.${sp.loi}` as never) ? `loi.${sp.loi}` as never : "loi.loi_chung") : null;
   // NC1: «ngày 5/1» hoặc «từ 5/1 đến 18/1», viết theo từng ngôn ngữ.
   const khoangNghi = (t: (k: never, p: never) => string, n: { tu: string; den: string }, l: string) =>
-    t((n.tu === n.den ? "motNgay" : "khoang") as never, { tu: ngayHien(n.tu, l), den: ngayHien(n.den, l) } as never);
+    t((n.tu === n.den ? "motNgay" : "khoang") as never, { tu: ngayGon(n.tu, l), den: ngayGon(n.den, l) } as never);
   return (
     <div className="wrap page portal">
       <div className="page-head">
@@ -72,7 +72,7 @@ export default async function Page({ searchParams }: {
             return (
               <li key={m.id} className={m.read_at ? "notice-item" : "notice-item is-unread"}>
                 <p className="notice-text">{t.doan((t, l) => <>{!m.read_at && <span className="visually-hidden">{t("moi")} </span>}
-                  {t(`loai.${k}` as never, { hocKy: ts.hocKy || t("hocKyNay"), lan: ts.lan, ...(ts.nghi && { ten: ts.nghi.ten, khoang: khoangNghi(t, ts.nghi, l) }) } as never)}</>)}</p>
+                  {t(`loai.${k === "ngay_nghi_huy" && m.payload?.mot_phan === true ? "ngay_nghi_huy_mot_phan" : k}` as never, { hocKy: ts.hocKy || t("hocKyNay"), lan: ts.lan, ...(ts.nghi && { ten: ts.nghi.ten, khoang: khoangNghi(t, ts.nghi, l) }) } as never)}</>)}</p>
                 <p className="notice-meta muted">
                   <time dateTime={m.created_at}>{ngay.giu(m.created_at)}</time>
                   {m.org_name ? <> · {m.org_name}</> : null}
@@ -94,7 +94,7 @@ export default async function Page({ searchParams }: {
                   {toi && !["ket_qua_cong_bo", "khieu_nai_tra_loi", "khieu_nai_moi", "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket", "truong_duoc_duyet", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3", "co_hoi_2_mo", "co_hoi_2_ket_qua", "co_hoi_2_roi_clb", "co_hoi_2_vao_clb", "co_hoi_2_con", "doi_cho_tay", "thong_bao_clb", "dang_nhap_thiet_bi_moi", "ban_can_su", "nhap_thong_bao_clb", "su_kien_de_xuat", "su_kien_duyet", "su_kien_moi", "su_kien_huy", "ngay_nghi", "ngay_nghi_huy"].includes(k) && <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="cham">{t.giu("moDangKy")}</Link>}
                   {toi && (k === "ngay_nghi" || k === "ngay_nghi_huy") && (m.payload?.vai === "giao_vien"
                     ? <LienKet href={hrefCong(locale, `/t/${m.org_slug}`)} className="cham">{t.giu("xemClbPhuTrach")}</LienKet>
-                    : <LienKet href={hrefCong(locale, `/s/${m.org_slug}/ket-qua`)} className="cham">{t.giu("xemKetQua")}</LienKet>)}
+                    : <Link href={{ pathname: "/s/[org]", params: { org: m.org_slug as string } }} className="cham">{t.giu("xemBuoiToi")}</Link>)}
                   {toi && k === "ban_can_su" && <LienKet href={hrefCong(locale, `/s/${m.org_slug}/ban-can-su`)} className="cham">{t.giu("xemBanCanSu")}</LienKet>}
                   {toi && (k === "su_kien_moi" || k === "su_kien_huy") && <LienKet href={hrefCong(locale, `/s/${m.org_slug}/su-kien`)} className="cham">{t.giu("xemSuKien")}</LienKet>}
                   {toi && k === "su_kien_de_xuat" && typeof m.payload?.term_id === "string" && UUID.test(m.payload.term_id) && (

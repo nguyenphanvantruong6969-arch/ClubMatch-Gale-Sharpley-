@@ -137,6 +137,9 @@ declare
   t public.term;
   v_hom_nay date := (now() at time zone 'Asia/Ho_Chi_Minh')::date;
   v_so integer := 0;
+  v_tu date;
+  v_den date;
+  v_ngay integer;
 begin
   select * into n from public.term_ngay_nghi where id = p_id;
   if v_uid is null or n.id is null or not public.term_admin(n.term_id) then return app.loi_d2('khong_du_quyen'); end if;
@@ -147,13 +150,17 @@ begin
   if n.id is null then return app.loi_d2('khong_du_quyen'); end if;
   if t.phase = 'ARCHIVED' then return app.loi_d2('sai_giai_doan_cho'); end if;
   if n.den < v_hom_nay then return app.loi_d2('ngay_nghi_da_qua'); end if;
-  if n.da_bao_luc is not null and exists (       -- đợt khác còn che hết các ngày còn lại thì vẫn nghỉ: không báo
-       select 1 from generate_series(greatest(n.tu, v_hom_nay)::timestamp, n.den::timestamp, interval '1 day') g
-        where not exists (select 1 from public.term_ngay_nghi o
-                           where o.term_id = n.term_id and o.id <> n.id and g.g::date between o.tu and o.den)) then
+  -- Chỉ những ngày còn lại KHÔNG thuộc đợt khác mới sinh hoạt lại; không còn ngày nào thì không báo.
+  if n.da_bao_luc is not null then
+    select min(g.g::date), max(g.g::date), count(*) into v_tu, v_den, v_ngay
+      from generate_series(greatest(n.tu, v_hom_nay)::timestamp, n.den::timestamp, interval '1 day') g
+     where not exists (select 1 from public.term_ngay_nghi o
+                        where o.term_id = n.term_id and o.id <> n.id and g.g::date between o.tu and o.den);
+  end if;
+  if v_tu is not null then
     insert into public.notification (user_id, org_id, kind, payload)
     select x.user_id, t.org_id, 'ngay_nghi_huy',
-           x.payload || jsonb_build_object('tu', greatest(n.tu, v_hom_nay), 'den', n.den)
+           x.payload || jsonb_build_object('tu', v_tu, 'den', v_den, 'mot_phan', v_den - v_tu + 1 > v_ngay)
       from (select distinct on (y.user_id) y.user_id, y.payload from public.notification y
              where y.kind = 'ngay_nghi' and y.payload ->> 'ngay_nghi_id' = n.id::text
              order by y.user_id, y.created_at desc) x;

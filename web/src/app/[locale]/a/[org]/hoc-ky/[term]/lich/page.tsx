@@ -40,6 +40,8 @@ export default async function Page({ params, searchParams }: {
   const d = l.data;
   const sp = await searchParams;
   const flash = docFlash(sp);
+  // NC1: thao tác từ mục ngày nghỉ thì lời đáp hiện trong mục đó; mục đang ẩn thì vẫn hiện ở đầu trang.
+  const trongMuc = sp.muc === "nghi" && !!d.ngay_nghi;
   const moi = typeof sp.moi === "string" && UUID.test(sp.moi) ? sp.moi : "";
   return (
     <div className="wrap page portal">
@@ -48,7 +50,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t.giu("lich.tieuDe")}</h1>
         <p className="lede">{t.giu("lich.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} />
+      <FlashView flash={trongMuc ? null : flash} t={tt} coMa={coMa} />
       {d.buoi.length === 0 ? <p className="muted">{t.giu("lich.chuaCoBuoi")}</p> : (
         <form action={datLichAction} className="section">
           <input type="hidden" name="locale" value={locale} />
@@ -106,7 +108,7 @@ export default async function Page({ params, searchParams }: {
       )}
       {d.ngay_nghi && d.hom_nay && d.giai_doan && (
         <NgayNghiChung locale={locale} d={{ tu: d.tu, den: d.den, hom_nay: d.hom_nay, giai_doan: d.giai_doan, ngay_nghi: d.ngay_nghi }}
-          moi={moi} an={<><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} /><input type="hidden" name="term" value={term} /></>} />
+          moi={moi} bao={trongMuc ? <FlashView flash={flash} t={tt} coMa={coMa} /> : null} an={<><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} /><input type="hidden" name="term" value={term} /></>} />
       )}
     </div>
   );
