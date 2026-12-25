@@ -575,6 +575,14 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 **Confirmations** travel as `?ok=<code>`: the code must be in `OK_HOP_LE` (`lib/portal/dieu_huong.ts`) and have its own sentence in both languages, or the page stays silent
 (`px31_cau_chu.test.ts` checks every action).
 
+**Bars at the bottom of the screen** (`.action-bar`, `.demo-dock`) sit at `inset-block-end: var(--cookie-cao, 0px)`. The cookie summary writes its height there while it is open, so it
+never covers a button; after the answer the bar is back at the edge. A new bottom bar uses the same value (`sl1_sau_dang_nhap.test.ts`).
+
+**A next step that is not ready** is `aria-disabled`, not `disabled`, and the reason stands right above the button («Hãy chọn ít nhất một câu lạc bộ để tiếp tục.»).
+
+**Signed-in pages** are opened in CI on the real Next server with fake data (`web/scripts/kiem-trang-cong.mjs`): no server error, no raw message key, no sideways scroll at 360 px. A page
+rendered by plain React can pass a unit test and still fail there, because a server page may not hand a function to a button.
+
 **Submit buttons** use `components/ui/NutGui.tsx` in every form that calls the server: a spinner beside the label from 200 ms, the same label and size, no second send, and only the pressed
 button spins. The look lives in one place, `.nut-cho` in `ui.css`. Search and filter forms (GET) keep a plain button; `DangMo` marks it until the page changes. A button that is off uses one
 grey pair (`--surface-3`, `--text-2`), never opacity.
