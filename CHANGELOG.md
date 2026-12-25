@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-25 — GL7 (web): giám sát việc chạy theo lịch, hướng dẫn quay lui
+
+- Route cron thông báo gửi lỗi sang PostHog; `thong-bao.yml` đỏ khi có thư hoặc thông báo đẩy gửi hỏng.
+- Workflow mới `kiem-song.yml`: mỗi giờ mở hai trang công khai của web thật.
+- `web/src/app/api/cron/thong-bao/route.ts`, `.github/workflows/{thong-bao,kiem-song}.yml`, `docs/huong_dan/QUAY_LUI_VERCEL.md`, `docs/ke_hoach/web/GL7_GIAM_SAT.md`.
+- Tests: `web/tests/gl7_giam_sat.test.ts`.
 ## 2026-12-25 — GL6 (web): đo tải, trang đăng ký nhanh hơn
 
 - Trang đăng ký của học sinh: p95 từ 558-716 ms còn 270 ms khi 50 em vào trong 1 phút (đo cục bộ, dữ liệu MÔ PHỎNG, 800 học sinh).
