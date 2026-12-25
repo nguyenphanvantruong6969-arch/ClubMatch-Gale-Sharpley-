@@ -13,9 +13,11 @@ This branch holds GL3 (permissions) stacked on GL1 (branch `claude/funny-dirac-y
 - [ ] GL4 main flow per role · GL5 allocation parity web vs kiosk · GL6 load · GL7 monitoring/rollback · GL8 UI
 
 ## Current state (overwrite each handoff)
-- PR #177 (claude/funny-dirac-yawp7u): GL1. Had 2 CodeQL high alerts (ReDoS in laKhach regex in web/tests/gl1_xu_ly_su_kien.test.ts). FIXED: rewrote as a linear scan, pushed (head cfcbfd7). CI re-running.
-- PR #180 (this branch): GL3, base = claude/funny-dirac-yawp7u. Merged the GL1 fix down (head e4d1e51). CI re-running.
-- Both PRs subscribed. Scheduled self check-in ~04:36Z (trig_0131bWbhPHDRM1k9LYp1Ry9m) to merge on green: #177 first, then #180 (Truong allows merge-on-green).
+- PR #177 (claude/funny-dirac-yawp7u, head cfcbfd7): GL1. CodeQL ReDoS fixed (linear scan). CI ~all green (44 success, no failures).
+- PR #180 (this branch, head d5353da): GL3 stacked on #177. GL1 fix merged down. CI green-trending (no failures).
+- Both PRs subscribed. AUTO-MERGE CHECK-IN CANCELLED (deleted trig_0131bWbhPHDRM1k9LYp1Ry9m): Truong grew cautious after a mid-session model fallback to Opus 4.8, so nothing merges unattended. Do NOT merge without Truong's fresh go-ahead in a typed message.
+- All 7 product/test diffs re-reviewed line by line: correct (see below). Local + CI checks green.
+- Model note: session was created on Opus 5.6, fell back to 4.8 mid-session, Truong switched it back to 5.6 (/model). Serving model can still fall back per-turn under load. 4.8 only did mechanical work (CodeQL regex rewrite, merge, handoff), all gated by CI; substantive work was on 5.6.
 - Local checks all green before each push: lint, typecheck, 1669 web tests, kiem_nhanh 7/7, GL3 python tests (test_gl3_cung_truong 9 passed, test_bm2 10 passed, test_gl3_cong_dong_co + test_w0 + test_c6 41 passed).
 - GL3 result: no RLS / definer-function / server-action hole found. Remaining GL3 items are Neon Console config (Truong-only): Allow Localhost on (turn off), shared Google OAuth (own creds), shared SMTP (own SMTP), app name, email verification. Open sign-up is low risk: RLS blocks membership-less users (W2/BM2).
 
@@ -27,7 +29,7 @@ This branch holds GL3 (permissions) stacked on GL1 (branch `claude/funny-dirac-y
 - One push per batch: a push cancels the branch's running CI (~40 min python). Already spent extra pushes on the CodeQL fix — necessary.
 
 ## Next steps (ordered)
-1. At check-in: re-read both PRs at head, if green merge #177 then #180; if red, read failing jobs, fix, push once.
+1. WAIT for Truong's typed go-ahead to merge. Then, only if CI fully green and no conflict: merge #177 first, then #180. Do not auto-merge.
 2. GL2: wait for Truong to set the two backup secrets, then let sao-luu.yml run (or fire it), confirm one green backup + one restore drill, record in DIEN_TAP_KHOI_PHUC.md.
 3. GL4 main flow per role on preview; GL5 parity; GL6 load (50 students/min on a Neon test branch); GL7; GL8.
 
@@ -45,3 +47,4 @@ This branch holds GL3 (permissions) stacked on GL1 (branch `claude/funny-dirac-y
 | 2026-12-25 | Opus | Baseline audit (read only), GL1 (PR #177), GL3 (PR #180) | backups failing: 2 missing secrets |
 | 2026-12-25 | Opus | GL3 auth review: no hole; config findings doc | Neon Console items Truong-only |
 | 2026-12-25 | Opus | Fixed CodeQL ReDoS in gl1 test on both PRs; merged GL1 fix into #180 | CI re-running; check-in armed ~04:36Z |
+| 2026-12-25 | 4.8→5.6 | Re-reviewed both PRs under scrutiny (all diffs correct); cancelled auto-merge per Truong; awaiting merge go-ahead | Truong switched model back to 5.6 |
