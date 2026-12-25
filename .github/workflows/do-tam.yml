@@ -19,5 +19,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: that
         run: |
-          node scripts/do-cho-ngon-ngu.mjs https://clubmatch-mauve.vercel.app --chi-do
+          node scripts/tam-console.mjs; exit 0
           for u in / /en /demo /hoi-dap /quyen-rieng-tu; do curl -s -o /dev/null -D /tmp/h -w "$u %{time_connect} %{time_starttransfer} %{time_total} %{size_download}\n" --compressed https://clubmatch-mauve.vercel.app$u; grep -i "x-vercel-id\|x-vercel-cache" /tmp/h; done
