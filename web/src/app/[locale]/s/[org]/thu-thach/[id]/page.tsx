@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import LamBai from "@/components/lam_bai/LamBai";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -13,8 +13,8 @@ import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Làm thử thách. Trang này CHỈ ĐỌC (không tạo lượt làm): việc bắt đầu là một lời gọi riêng khi học sinh bấm nút.
  * Lượt dở dang được tiếp tục ở trình duyệt (lấy bài từ máy chủ, hạn là giờ máy chủ).
  */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string; id: string }> }) {
-  const { locale, org, id } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string; id: string }> }) {
+  const { org, id } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "lamBai" });

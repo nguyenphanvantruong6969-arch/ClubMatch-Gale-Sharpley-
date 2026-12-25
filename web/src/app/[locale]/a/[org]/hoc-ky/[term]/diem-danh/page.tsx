@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import DsClbDiemDanh from "@/components/diem_danh/DsClbDiemDanh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -15,9 +15,9 @@ import type { Locale } from "@/i18n/config";
 export const dynamic = "force-dynamic";
 
 /** D6: admin xem điểm danh mọi CLB của học kỳ; CLB có em vắng nhiều được đánh dấu. */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string; term: string }> }) {
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   const h = await getTranslations({ locale, namespace: "hocKy" });

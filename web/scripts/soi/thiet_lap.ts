@@ -10,7 +10,6 @@ const bo = (lang: string) => (lang === "en" ? en : viMsg);
 
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
   getLocale: async () => kho().lang,
   getMessages: async (o?: { locale?: string }) => bo(o?.locale ?? kho().lang),
   getTranslations: async (o?: string | { locale?: string; namespace?: string }) => {

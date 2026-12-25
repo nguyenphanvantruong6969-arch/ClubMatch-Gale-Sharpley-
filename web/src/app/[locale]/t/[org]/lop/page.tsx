@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import NutIn from "@/components/chu_nhiem/NutIn";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -15,10 +15,10 @@ export const dynamic = "force-dynamic";
 
 /** B1: giáo viên chủ nhiệm xem lớp mình đã nộp đăng ký chưa và in danh sách các em chưa nộp để nhắc trên lớp. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "chuNhiem" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });

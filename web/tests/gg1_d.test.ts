@@ -14,7 +14,7 @@ import * as F from "./fixtures/gg1_d";
 type Trang = (p: never) => Promise<ReactNode>;
 async function ve(mod: Promise<{ default: unknown }>, them: Record<string, string> = {}): Promise<string> {
   const P = (await mod).default as Trang;
-  const noi = await P({ params: Promise.resolve({ locale: "vi", org: F.ORG.slug, ...them }), searchParams: Promise.resolve({}) } as never);
+  const noi = await P({ params: Promise.resolve({ org: F.ORG.slug, ...them }), searchParams: Promise.resolve({}) } as never);
   // eslint-disable-next-line react/no-children-prop -- tệp .ts
   const { prelude } = await prerender(createElement(NextIntlClientProvider, { locale: "vi", timeZone: "Asia/Ho_Chi_Minh", messages: vi as never, children: noi }));
   return (await new Response(prelude).text()).replace(/<!-- -->/g, "");

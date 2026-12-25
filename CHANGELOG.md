@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-25 — NN1 (web): VI và EN là một trang, bấm đổi thì chỉ chữ đổi
+
+- Truong: «can we made the en / vi in the same website? bởi vì đổi qua đổi lại giống như 2 web khác nhau».
+- Nguyên nhân: ngôn ngữ nằm trong cây trang của Next (`/vi/...`, `/en/...`), nên mỗi lần đổi React bỏ cả trang cũ và dựng trang mới: bản chạy thử về bước 0, câu hỏi đang mở đóng lại, ô đang nhập mất chữ, trang nhảy chỗ.
+- Nay hai ngôn ngữ dùng chung một cây trang (proxy đưa mọi địa chỉ về `/web/...`, ngôn ngữ đi trong header của yêu cầu). Bấm VI / EN thì địa chỉ đổi tại chỗ và chữ được thay trên chính trang đang mở. Vị trí đang đọc, menu, ô nhập, thứ tự nguyện vọng và bước đang chạy còn nguyên, cả trong các cổng.
+- Nhớ lựa chọn: cookie `cm_ngon_ngu` (1 năm), chỉ ghi khi bấm nút. Lần sau mở web, hoặc mở một liên kết của ngôn ngữ kia, thì vẫn đúng ngôn ngữ đã chọn. Người chưa chọn và máy tìm kiếm thấy đúng ngôn ngữ của địa chỉ như trước; địa chỉ, canonical, hreflang và sitemap không đổi.
+- Nút Quay lại: đổi ngôn ngữ không thêm bước vào lịch sử, và trang trước hiện bằng ngôn ngữ đã chọn.
+- Sửa kèm: đổi ngôn ngữ ở trang có tham số (ngày điểm danh, bộ lọc) không còn làm mất tham số.
+- Chính sách quyền riêng tư: thêm một dòng cho `cm_ngon_ngu` ở mục cookie (cần Truong duyệt vì là văn bản pháp lý; phiên bản chính sách không đổi).
+- `web/src/proxy.ts`, `web/src/lib/ngon_ngu/`, `web/src/components/{GiuNgonNgu,LocaleSwitch}.tsx`, `web/src/i18n/`, mọi trang trong `web/src/app/[locale]/` (đọc ngôn ngữ bằng `getLocale()`), `web/messages/{vi,en}.json`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/tests/nn1_mot_trang.test.ts`, `web/scripts/kiem-doi-ngon-ngu.mjs` (Chromium thật, chạy trong CI), `web/tests/doi_ngon_ngu.test.ts`.
+
 ## 2026-12-25 — PX32 (web): việc chờ lâu nói đã chạy bao lâu, dòng nguyện vọng đi theo ngón tay
 
 - Xếp thử, xếp vòng 2, gợi ý chuyển chỗ, thử một thay đổi và nhập danh sách: nói đang làm gì và đã chạy bao nhiêu giây. Không có phần trăm hay tên bước, vì máy chủ không báo tiến độ.

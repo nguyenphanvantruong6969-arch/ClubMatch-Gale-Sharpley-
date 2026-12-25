@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import PhieuView from "@/components/bien_ban/PhieuView";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -14,15 +14,15 @@ import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
 /** BS3: học sinh in phiếu giải trình của CHÍNH mình (máy chủ chỉ trả phiếu của người gọi). */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string }> }) {
+  const { org } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "bs3.phieu" });
   const h = await getTranslations({ locale, namespace: "hocKy" });

@@ -1,19 +1,18 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import VaoForm from "@/components/vao/VaoForm";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { privateMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/vao");
 }
 
 /** MD4: học sinh / giáo viên vào bằng mã cá nhân trên phiếu (gõ hoặc quét QR). Không email, không chờ duyệt. */
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+export default async function Page() {
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "vao" });
   return (
     <div className="wrap page auth-page">

@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import HangClb from "@/components/ho_so/HangClb";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -16,9 +16,9 @@ import type { Locale } from "@/i18n/config";
 export const dynamic = "force-dynamic";
 
 /** QL1: tỉ lệ có mặt, xu hướng và CLB lâu chưa điểm danh. Chỉ đọc; không xếp hạng CLB. */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string; term: string }> }) {
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);

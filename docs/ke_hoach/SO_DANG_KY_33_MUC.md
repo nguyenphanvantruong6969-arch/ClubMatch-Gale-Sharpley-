@@ -910,3 +910,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 - **GG1** — Rà soát toàn bộ giao diện web: hết dồn cục, chữ dễ đọc, giọng chuyên nghiệp (L). **GG2** — Ít nút, nút chính nổi bật, nền trắng ấm (M). Truong yêu cầu 24/12/2026.
 ## DR1 (web) — Nhóm dự trữ giữ chỗ thật khi xếp (thêm 24/12/2026; Truong: «nối dự trữ trên web vào bộ xếp chỗ»)
 - **DR1** — Gắn nhóm dự trữ với một CLB và đưa thành viên vào danh sách «Giữ chỗ» của FA-DAA (L), đang làm. Giao thức: `docs/phien/DR1_GIAO_THUC.md`.
+
+## NN1 (web) — Một trang, hai ngôn ngữ (thêm 25/12/2026; Truong: «can we made the en / vi in the same website?»)
+- **NN1** — VI và EN dùng chung một cây trang: bấm đổi thì chỉ chữ đổi, trạng thái còn nguyên, nhớ lựa chọn (M).

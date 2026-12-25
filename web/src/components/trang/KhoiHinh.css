@@ -55,5 +55,4 @@
   }
 }
 
-html[data-giu-yen] .kh-chuot > * { animation: none !important; }
 @media print { .dai-hinh { display: none; } }

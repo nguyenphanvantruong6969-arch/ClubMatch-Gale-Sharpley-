@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import DraftBanner from "@/components/DraftBanner";
 import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -10,18 +10,17 @@ import { dongYAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/consent");
 }
 
 /** A5: trang đồng ý điều khoản và quyền riêng tư, hiện một lần sau khi đăng nhập (và lại khi văn bản đổi phiên bản). */
-export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string }>; searchParams: Promise<{ loi?: string }>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ loi?: string }>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const { loi } = await searchParams;
-  setRequestLocale(locale);
   const loc = locale as Locale;
   const p = await layPhien();
   if ("loi" in p) return redirect({ href: "/sign-in", locale: loc });
@@ -37,7 +36,7 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t("lede")}</p>
       </div>
       <ul className="consent-points">
-        {diem.map((d) => (<li key={d}>{d}</li>))}
+        {diem.map((d, i) => (<li key={i}>{d}</li>))}
       </ul>
       <p>
         {t.rich("docDayDu", {

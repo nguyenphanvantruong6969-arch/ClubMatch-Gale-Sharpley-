@@ -12,7 +12,7 @@ import { datRest, ve } from "./khung";
 vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ email: "quantri.truong@thpt-mau.example.edu.vn" }) }));
 
-const p = { params: Promise.resolve({ locale: "vi", org: "thpt-mau", term: KY }), searchParams: Promise.resolve({}) };
+const p = { params: Promise.resolve({ org: "thpt-mau", term: KY }), searchParams: Promise.resolve({}) };
 /** Trang có thành phần async lồng bên trong (TangCho, TongHop*): dựng được vì `prerender` chờ Suspense. */
 const canh: [string, (x: never) => unknown, Kieu, string[]?][] = [
   ["a_chu_open", TrangChu, { phase: "OPEN", moKhoa: true, thieu: 1 }],

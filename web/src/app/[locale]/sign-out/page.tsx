@@ -1,18 +1,15 @@
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { getLocale } from "next-intl/server";
 import { privateMetadata } from "@/lib/seo";
 import SignOutForm from "@/components/SignOutForm";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/sign-out");
 }
 
 /** Signing out is a POST (a Server Action), never a GET link: a stray link or image cannot log anyone out. */
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale);
+export default function Page() {
   const t = useTranslations("auth");
   return (
     <div className="wrap page auth-page">

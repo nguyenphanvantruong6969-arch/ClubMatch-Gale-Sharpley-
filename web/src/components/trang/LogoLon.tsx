@@ -36,18 +36,18 @@ export default function LogoLon() {
         ))}
         <circle className="ll-nen" cx="240" cy="240" r="228" />
         {VI_TRI.map(([x, y], i) => (
-          <g key={ten[i]} className={i === 0 ? "ll-tia la-chon" : "ll-tia"} style={{ "--i": i } as CSSProperties}>
+          <g key={i} className={i === 0 ? "ll-tia la-chon" : "ll-tia"} style={{ "--i": i } as CSSProperties}>
             <line pathLength="1" x1="240" y1="240" x2={x} y2={y} />
             <circle cx={x} cy={y} r="10" />
           </g>
         ))}
       </svg>
       {VI_TRI.map(([x, y], i) => (
-        <span key={ten[i]} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{ten[i]}</span>
+        <span key={i} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{ten[i]}</span>
       ))}
       <div className="ll-phieu">
         <span>{t("phieu")}</span>
-        {ten.slice(0, NGUYEN_VONG).map((c, i) => <b key={c}><i>{i + 1}</i>{c}</b>)}
+        {ten.slice(0, NGUYEN_VONG).map((c, i) => <b key={i}><i>{i + 1}</i>{c}</b>)}
       </div>
     </TheoChuot>
   );

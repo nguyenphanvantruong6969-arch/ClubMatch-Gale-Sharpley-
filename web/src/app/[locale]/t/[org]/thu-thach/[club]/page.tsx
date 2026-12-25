@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import CaiDatForm from "@/components/thu_thach/CaiDatForm";
 import CauHoiForm from "@/components/thu_thach/CauHoiForm";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -20,16 +20,16 @@ import { luuCaiDat, luuCauHoi, nhapNganHang, xoaCauHoi, xoaThuThachAction } from
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/t/[org]");
 }
 
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, club } = await params;
-  setRequestLocale(locale);
+  const { org, club } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });

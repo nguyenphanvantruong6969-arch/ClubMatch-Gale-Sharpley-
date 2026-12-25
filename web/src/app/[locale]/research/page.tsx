@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 
@@ -8,8 +7,8 @@ const MECH = ["i1", "i2", "i3", "i4"] as const;
 const JUDGE = [["r1", "/how-it-works"], ["r2", "/demo"], ["r3", "/faq"]] as const;
 const PROPS = ["p1", "p2", "p3", "p4", "p5"] as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return pageMetadata(locale, "/research");
 }
 
@@ -23,9 +22,7 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale);
+export default function Page() {
   const t = useTranslations("research");
   const m = useTranslations("meta");
   const refs = t.raw("refs.items") as string[];

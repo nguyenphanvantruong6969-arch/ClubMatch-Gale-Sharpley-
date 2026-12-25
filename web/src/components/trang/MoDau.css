@@ -32,6 +32,3 @@
     @keyframes md-len { from { opacity: 0.35; translate: 0 1.5rem; } }
   }
 }
-
-/* Vừa đổi ngôn ngữ thì chỉ chữ đổi, logo không mở lại (UI13). */
-html[data-giu-yen] .logo-lon :not(.kh) { animation: none !important; }

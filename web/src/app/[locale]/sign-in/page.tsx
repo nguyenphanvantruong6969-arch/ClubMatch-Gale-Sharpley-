@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { cookies } from "next/headers";
-import { setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getPathname } from "@/i18n/navigation";
@@ -16,21 +16,18 @@ import { chuanHoaMaMoi, COOKIE_MA, thamGia } from "@/lib/thanh_vien/du_lieu";
 const DICH = { truong: "/register-school", "phu-huynh": "/parent" } as const;
 type Tu = keyof typeof DICH;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/sign-in");
 }
 
 export default async function Page({
-  params,
   searchParams,
 }: {
-  params: Promise<{ locale: string }>;
   searchParams: Promise<{ auth_error?: string; tu?: string }>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const { auth_error, tu } = await searchParams;
-  setRequestLocale(locale);
 
   let user = await currentUser();
   // B9: mã mời đã nhớ (cookie) được dùng ngay cả khi người dùng đã có cổng; route xoá cookie rồi quay lại trang này.

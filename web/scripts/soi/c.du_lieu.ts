@@ -147,7 +147,7 @@ const ctSk = (trang_thai: string, ngay: number, admin = false, so = 32): BangGia
 // ------------------------------------------------------------------ cảnh
 type Sp = Record<string, string>;
 type Trang = (p: { params: Promise<never>; searchParams: Promise<Sp> }) => Promise<ReactNode> | ReactNode;
-const goi = (T: unknown, them: Record<string, string> = {}, sp: Sp = {}) => () => (T as Trang)({ params: Promise.resolve({ locale: "vi", org: ORG, ...them }) as Promise<never>, searchParams: Promise.resolve(sp) });
+const goi = (T: unknown, them: Record<string, string> = {}, sp: Sp = {}) => () => (T as Trang)({ params: Promise.resolve({ org: ORG, ...them }) as Promise<never>, searchParams: Promise.resolve(sp) });
 const c = { club: CLB };
 const a = { term: KY };
 const ac = { term: KY, club: CLB };

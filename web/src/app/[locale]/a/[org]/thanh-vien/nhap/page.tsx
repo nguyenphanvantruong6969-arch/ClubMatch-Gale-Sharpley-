@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import NhapDanhSach, { type ChuNhap } from "@/components/thanh_vien/NhapDanhSach";
 import type { Locale } from "@/i18n/config";
@@ -18,9 +18,9 @@ const MA_LOI = [
 ];
 
 /** A7: nhập danh sách học sinh từ CSV, xem trước kèm lỗi từng dòng, rồi ghi một lần. */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string }> }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string }> }) {
+  const { org } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "thanhVien" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   if (!SLUG.test(org)) return <TrangCan tieuDe={th("khongTimThay.title")} noiDung={th("khongTimThay.body")} />;

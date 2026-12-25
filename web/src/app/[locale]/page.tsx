@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { getLocale } from "next-intl/server";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import LogoLon from "@/components/trang/LogoLon";
@@ -18,15 +17,13 @@ const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPa
   ["parent", "/parent"],
 ];
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return pageMetadata(locale, "/");
 }
 
 /** PX14: mở đầu; lợi ích (ô lớn nhất là tính năng mạnh nhất); lối vào; đăng ký trường; phần tự thử nằm cuối cùng. */
-export default function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale);
+export default function Home() {
   const t = useTranslations("home");
   return (
     <>

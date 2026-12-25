@@ -14,7 +14,7 @@ import { datRest, ve } from "./khung";
 
 type P = (p: never) => unknown;
 const trang = (P: P, sp: Record<string, string> = {}, them: Record<string, string> = {}) => () =>
-  (P as (p: unknown) => Promise<React.ReactNode>)({ params: Promise.resolve({ locale: "vi", org: F.ORG.slug, ...them }), searchParams: Promise.resolve(sp) });
+  (P as (p: unknown) => Promise<React.ReactNode>)({ params: Promise.resolve({ org: F.ORG.slug, ...them }), searchParams: Promise.resolve(sp) });
 void vi;
 
 it("các trang phụ", async () => {

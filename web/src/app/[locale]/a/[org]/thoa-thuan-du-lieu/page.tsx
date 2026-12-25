@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import DraftBanner from "@/components/DraftBanner";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -20,10 +20,10 @@ type BanKy = { version: string; accepted_at: string };
 
 /** A5: thỏa thuận xử lý dữ liệu giữa trường và ClubMatch. Trường phải ký trước khi mở cổng đăng ký (PRECHECK → OPEN). */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "thoaThuan" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => th(k as never, v as never);
@@ -59,7 +59,7 @@ export default async function Page({ params, searchParams }: {
         <section className="section" aria-labelledby="noi-dung">
                 <h2 id="noi-dung">{t("noiDung", { v: PHIEN_BAN_THOA_THUAN_DU_LIEU })}</h2>
                 <ol className="consent-points">
-                  {dieu.map((d) => (<li key={d.title}><strong>{d.title}.</strong> {d.body}</li>))}
+                  {dieu.map((d, i) => (<li key={i}><strong>{d.title}.</strong> {d.body}</li>))}
                 </ol>
                 <p>
                   {t.rich("xemThem", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
@@ -71,7 +71,7 @@ export default async function Page({ params, searchParams }: {
             <section className="section" aria-labelledby="noi-dung">
               <h2 id="noi-dung">{t("noiDung", { v: PHIEN_BAN_THOA_THUAN_DU_LIEU })}</h2>
               <ol className="consent-points">
-                {dieu.map((d) => (<li key={d.title}><strong>{d.title}.</strong> {d.body}</li>))}
+                {dieu.map((d, i) => (<li key={i}><strong>{d.title}.</strong> {d.body}</li>))}
               </ol>
               <p>
                 {t.rich("xemThem", { privacy: (c) => <Link href="/privacy">{c}</Link> })}

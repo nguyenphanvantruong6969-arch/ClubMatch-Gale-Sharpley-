@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { dangKySuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -14,17 +14,17 @@ import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
 /** QL6: học sinh xem sự kiện đã duyệt, đăng ký hoặc huỷ; dưới là các sự kiện đã tham gia. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "hocKy.suKien" });
   const h = await getTranslations({ locale, namespace: "hocKy" });

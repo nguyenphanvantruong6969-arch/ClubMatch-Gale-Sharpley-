@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -23,9 +23,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /** CT2: gợi ý chuyển chỗ giữa các CLB cùng buổi cho kỳ sau. Khung trang hiện ngay, phần tính được gửi sau (Suspense). */
-export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ org: string; term: string }> }) {
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const g = await getTranslations({ locale, namespace: "hocKy.goiYChiTieu" });

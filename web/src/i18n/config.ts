@@ -6,5 +6,12 @@ export function isLocale(value: string | undefined): value is Locale {
   return value !== undefined && (LOCALES as readonly string[]).includes(value);
 }
 
+/**
+ * NN1: một trang, hai ngôn ngữ. Mọi địa chỉ (`/hoi-dap`, `/en/faq`) được proxy đưa về CÙNG một cây trang `/${DOAN_CHUNG}/faq`, nên với
+ * React đó là cùng một trang: đổi VI / EN chỉ thay chữ, không dựng lại gì. Vì vậy `params.locale` luôn là giá trị này,
+ * KHÔNG phải ngôn ngữ; trang lấy ngôn ngữ bằng `getLocale()` / `useLocale()` (proxy ghi vào header của yêu cầu).
+ */
+export const DOAN_CHUNG = "web";
+
 /** Origin used for canonical links, Open Graph and the sitemap. Override with NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch.vercel.app";

@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { getLocale } from "next-intl/server";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import { ClbLazy, SoSanhLazy } from "@/components/trang/MoPhongLazy";
 import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
@@ -10,8 +9,8 @@ import { pageMetadata } from "@/lib/seo";
 
 const STEPS = ["s1", "s2", "s3", "s4"] as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return pageMetadata(locale, "/how-it-works");
 }
 
@@ -23,8 +22,8 @@ function StepOneDetail() {
     <>
       <p>{t("typesLead")}</p>
       <ul className="flow-list">
-        {types.map((ty) => (
-          <li key={ty.name}>
+        {types.map((ty, i) => (
+          <li key={i}>
             <strong>{ty.name}:</strong> {ty.body}
           </li>
         ))}
@@ -34,9 +33,7 @@ function StepOneDetail() {
   );
 }
 
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale);
+export default function Page() {
   const t = useTranslations("how");
   const m = useTranslations("meta");
   return (

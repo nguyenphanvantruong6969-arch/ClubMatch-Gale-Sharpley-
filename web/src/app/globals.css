@@ -155,6 +155,9 @@
     padding-inline: var(--s-xs); color: var(--text-2); font-weight: 600; text-decoration: none;
   }
   .lang-switch a[aria-current="true"] { background: var(--text); color: var(--surface-raised); }
+  /* NN1: nút đổi dấu chọn ngay khi bấm. Quá 0,4 giây mà chữ mới chưa tới thì tên ngôn ngữ vừa chọn mờ nhịp, để biết máy đang lấy chữ. */
+  .lang-switch[aria-busy="true"] a[aria-current="true"] { animation: nn-cho 1s 400ms ease-in-out infinite alternate; }
+  @keyframes nn-cho { to { color: color-mix(in srgb, var(--surface-raised) 55%, var(--text)); } }
   @media (max-width: 24rem) { .brand { font-size: var(--fs-label); } .header-tools > .account-nav .btn { padding-inline: var(--s-xs); } }
   .header-tools .cd-rong { display: none; }
   .header-tools .menu-label { display: none; }

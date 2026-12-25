@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { usePathname } from "@/i18n/navigation";
+import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import ChuyenCheDo from "./ChuyenCheDo";
 import LocaleSwitch from "./LocaleSwitch";
 import NavLinks from "./NavLinks";
@@ -11,7 +11,7 @@ import TaiKhoanNav from "./TaiKhoanNav";
 /** Narrow-screen menu: a native `popover` (light dismiss and Esc for free); we only close it after navigation. */
 export default function MenuPopover() {
   const t = useTranslations("nav");
-  const pathname = usePathname();
+  const pathname = useTrang();
   const pop = useRef<HTMLElement>(null);
 
   useEffect(() => {

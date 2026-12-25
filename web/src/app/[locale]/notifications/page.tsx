@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import BatThongBaoDay from "@/components/thong_bao/BatThongBaoDay";
 import TinNhanKhach from "@/components/TinNhanKhach";
@@ -18,18 +18,17 @@ import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/notifications");
 }
 
 /** B2: hộp thông báo trong ứng dụng (biên nhận, nhắc hạn, lời nhắc của trường). Đọc trong ứng dụng thì không nhận thư nhắc. */
-export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string }>; searchParams: Promise<{ loi?: string }>;
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ loi?: string }>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const sp = await searchParams;
-  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "thongBao" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const tk = await getTranslations({ locale, namespace: "bs1" });

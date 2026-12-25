@@ -11,9 +11,10 @@ vi.mock("server-only", () => ({}));
 const dich = (locale: string, namespace: string) =>
   createTranslator({ locale, messages: (locale === "vi" ? viMsg : en) as never, namespace: namespace as never, onError: (e: Error) => { throw e; } });
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getLocale: async () => ngonNgu,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) => dich(locale, namespace),
 }));
+let ngonNgu = "vi";
 const rpc = vi.fn(async () => ({ ok: true, data: true, errors: [] }));
 vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: { rpc }, token: "tok" }) }));
 const TERM = "6f1c2a7e-3b4d-4c5e-8f9a-0b1c2d3e4f5a";
@@ -46,7 +47,8 @@ const KQ: Du = {
   o_ngoai: [1, null, null, null, null, null, null, null, null],
 };
 const trang = async (locale: string) => {
-  const s = await renderToReadableStream((await Page({ params: Promise.resolve({ locale, org: "thu", term: TERM }) })) as ReactElement);
+  ngonNgu = locale;
+  const s = await renderToReadableStream((await Page({ params: Promise.resolve({ org: "thu", term: TERM }) })) as ReactElement);
   return new Response(s).text();
 };
 const ve = (locale: string, d: Du) => {

@@ -1,16 +1,13 @@
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { getLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return pageMetadata(locale, "/faq");
 }
 
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale);
+export default function Page() {
   const t = useTranslations("faq");
   const m = useTranslations("meta");
   const groups = t.raw("groups") as Array<{ title: string; items: Array<{ q: string; a: string }> }>;
@@ -21,11 +18,11 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         <p className="lede">{t("lede")}</p>
       </div>
       {groups.map((g, i) => (
-        <section key={g.title} className="faq-group" aria-labelledby={`faq-g${i}`}>
+        <section key={i} className="faq-group" aria-labelledby={`faq-g${i}`}>
           <h2 id={`faq-g${i}`}>{g.title}</h2>
           <div className="faq-list">
-            {g.items.map((it) => (
-              <details key={it.q} className="faq-item">
+            {g.items.map((it, k) => (
+              <details key={k} className="faq-item">
                 <summary>{it.q}</summary>
                 <p>{it.a}</p>
               </details>

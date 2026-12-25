@@ -11,9 +11,9 @@ import viMsg from "../../messages/vi.json";
 import { bayGioVN } from "../../src/lib/hoc_sinh/trang_chu";
 import { DAI, restGia, type Canh } from "../../tests/fixtures/th1";
 
-const kich = vi.hoisted(() => ({ rest: null as unknown }));
+const kich = vi.hoisted(() => ({ rest: null as unknown, lang: "vi" }));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getLocale: async () => kich.lang,
   getMessages: async () => viMsg,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never }),
@@ -118,14 +118,17 @@ it("dựng các cảnh BN1", async () => {
   };
   for (const [ten, [k, ngay]] of Object.entries(DD)) {
     for (const lang of ten === "dd_ngay_toi" || ten === "dd_da_nghi" ? ["vi", "en"] : ["vi"]) {
+      kich.lang = lang;
       kich.rest = restDd(k);
-      ghi(ten, lang, await chu(await TrangDd({ params: Promise.resolve({ locale: lang, org: "thpt-mau", club: CLB }), searchParams: Promise.resolve({ ngay }) })));
+      ghi(ten, lang, await chu(await TrangDd({ params: Promise.resolve({ org: "thpt-mau", club: CLB }), searchParams: Promise.resolve({ ngay }) })));
     }
   }
   for (const [ten, k] of Object.entries(HS)) {
     kich.rest = restGia(k);
-    ghi(ten, "vi", await chu(await TrangHs({ params: Promise.resolve({ locale: "vi", org: "thpt-mau" }) })));
+    kich.lang = "vi";
+    ghi(ten, "vi", await chu(await TrangHs({ params: Promise.resolve({ org: "thpt-mau" }) })));
   }
   kich.rest = restGv(NGHI);
-  ghi("gv", "vi", await chu(await TrangGv({ params: Promise.resolve({ locale: "vi", org: "thpt-mau" }), searchParams: Promise.resolve({}) })));
+  kich.lang = "vi";
+  ghi("gv", "vi", await chu(await TrangGv({ params: Promise.resolve({ org: "thpt-mau" }), searchParams: Promise.resolve({}) })));
 });

@@ -1,6 +1,6 @@
 import LienKet from "@/components/LienKet";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -31,8 +31,8 @@ import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
@@ -44,11 +44,11 @@ const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "
  * bằng một truy vấn vào bảng dựng sẵn lúc công bố. Chỉ đọc.
  */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
+  const { org } = await params;
+  const locale = await getLocale();
   const flash = docFlash(await searchParams);
-  setRequestLocale(locale);
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "ketQua" });

@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import KiemCamKet from "@/components/tu_kiem/KiemCamKet";
 import { layToken } from "@/lib/auth/phien";
@@ -8,8 +8,8 @@ import { privateMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/self-check/[term]");
 }
 
@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * BM4: "Tự kiểm kết quả" của một học kỳ. Ai có đường dẫn cũng xem được (không cần đăng nhập): cam kết hạt giống công bố lúc mở cổng;
  * sau khi công bố thêm hạt giống, muối, trình duyệt tự kiểm cam kết, và cách chạy lại động cơ trên gói ẩn danh (thành viên trường tải).
  */
-export default async function Page({ params }: { params: Promise<{ locale: string; term: string }> }) {
-  const { locale, term } = await params;
-  setRequestLocale(locale);
+export default async function Page({ params }: { params: Promise<{ term: string }> }) {
+  const { term } = await params;
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "tuKiem" });
   const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
   if (!UUID.test(term)) return khong;

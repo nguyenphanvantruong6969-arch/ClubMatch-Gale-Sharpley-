@@ -380,9 +380,14 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
    component to another font stack for a state.
-   **Mode and language switches (PX23):** both use one View Transition of the whole page, never per-element color transitions: the new theme
-   opens as a circle from the button (480 ms), the new language fades in over the old (260 ms). `html[data-giu-yen]` keeps entrance animations
-   off until the next real page change.
+   **Mode switch (PX23):** one View Transition of the whole page, never per-element color transitions: the new theme opens as a circle from
+   the button (480 ms).
+   **Language switch (NN1):** VI and EN are one page with two sets of words. Pressing VI / EN replaces the words in place: no new page, no
+   fade, no skeleton. Scroll position, open rows and menus, typed text and running steps stay. The line being read keeps its place even when
+   the text above it gets longer or shorter. The choice is remembered, and Back shows the earlier page in the chosen language.
+   To keep it that way: read the language with `getLocale()` / `useLocale()`, never `params.locale` (it is always `web`); never use
+   translated text or an address as a React `key` (the element would be rebuilt); keep codes in state, not sentences that are shown on screen.
+   `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.
 10. **Verify, don't assume.** For a new component, measure in real Chromium in light and dark: document height,
     header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare

@@ -30,35 +30,6 @@ describe("UI13: thanh điều hướng giữ nguyên bề rộng khi đổi ngô
   it("mọi nhãn nav có ở cả hai ngôn ngữ", () => {
     expect(Object.keys(vi.nav).sort()).toEqual(Object.keys(en.nav).sort());
   });
-
-  it("đổi ngôn ngữ giữ vị trí cuộn và không chạy lại hiệu ứng vào trang", () => {
-    const src = doc("src/components/LocaleSwitch.tsx");
-    expect(src).toMatch(/scroll=\{false\}/);
-    expect(src).toMatch(/giuYen/);
-    expect(boChuThich(doc("src/app/motion.css"))).toMatch(/html\[data-giu-yen\][^{]*\{\s*animation:\s*none/);
-  });
-});
-
-describe("PX23: đổi ngôn ngữ mượt", () => {
-  const src = doc("src/components/LocaleSwitch.tsx");
-  it("cờ giữ yên chỉ gỡ khi sang trang khác, không gỡ theo giờ (gỡ theo giờ làm mọi hiệu ứng chạy lại)", () => {
-    expect(src).not.toMatch(/setTimeout\([^\n]*giuYen/);
-    expect(src).toMatch(/delete document\.documentElement\.dataset\.giuYen; \}, \[pathname\]/);
-  });
-  it("hai ngôn ngữ chuyển mờ dần; có hạn chờ, có đường lui, mở thẻ mới vẫn như liên kết thường", () => {
-    expect(src).toContain("document.startViewTransition(");
-    expect(src).toContain("setTimeout(xong, CHO_TRANG_MOI)");
-    expect(src).toContain("prefers-reduced-motion: reduce");
-    expect(src).toContain("e.ctrlKey");
-  });
-  it("tải sẵn trang ngôn ngữ kia khi chuột tới gần hoặc chạm, chờ tối đa 0,4 giây", () => {
-    expect(src).toContain("prefetch={san && l !== current}");
-    expect(src).toContain("onPointerEnter={taiSan} onTouchStart={taiSan} onFocus={taiSan}");
-    expect(Number(src.match(/CHO_TRANG_MOI = (\d+)/)![1])).toBeLessThanOrEqual(400);
-  });
-  it("trả lại vị trí cuộn ngay, không cuộn mượt (cuộn mượt bị ngắt giữa chừng làm trang nhảy)", () => {
-    expect(src).toContain('behavior: "instant"');
-  });
 });
 
 describe("UI14: phiếu bốc thăm", () => {
