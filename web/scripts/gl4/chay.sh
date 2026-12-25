@@ -36,8 +36,11 @@ export NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 export TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 export CRON_SECRET=cron-gia-0123456789
 export MA_DANG_NHAP_PEPPER=pepper-gia-chi-dung-cho-may-thu-0123456789
-export NODE_EXTRA_CA_CERTS="$TAM/chung.pem" SSL_CERT_FILE="$TAM/chung.pem"
+# Chứng chỉ máy thử ghép sau chứng chỉ sẵn có của máy (Turnstile thử gọi ra Cloudflare thật).
+cat "${SSL_CERT_FILE:-/etc/ssl/certs/ca-certificates.crt}" "$TAM/chung.pem" >"$TAM/ca.pem"
+export NODE_EXTRA_CA_CERTS="$TAM/ca.pem" SSL_CERT_FILE="$TAM/ca.pem"
 export no_proxy="${no_proxy:-},.gl4.test" NO_PROXY="${NO_PROXY:-},.gl4.test"
+export NODE_OPTIONS="${NODE_OPTIONS:-} --import=$GOC/web/scripts/gl4/truoc.mjs"
 
 "$GOC/.venv/bin/python" "$GOC/web/scripts/dong_goi_dong_co.py" >/dev/null
 if [ "${2:-}" != "--khong-dung" ]; then (cd "$GOC/web" && npx next build >"$TAM/build.log" 2>&1); fi
