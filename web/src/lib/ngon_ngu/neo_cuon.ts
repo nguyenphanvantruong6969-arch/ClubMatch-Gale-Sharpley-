@@ -3,6 +3,9 @@
 
 export type Neo = { el: Element; dinh: number }[] | null;
 
+/** Phần tử mang chữ hoặc là một ô, một hình: dòng mà mắt đang nhìn. Khung bao ngoài thì không, vì chữ bên trong nó có thể dài ra ngay phía trên. */
+const laDong = (e: Element) => e.matches("input, select, textarea, button, img, svg") || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
+
 /** Phần tử đầu tiên của nội dung chính nằm dưới đầu trang, kèm các phần tử bao nó (phòng khi chính nó không còn). Đang ở đầu trang thì không cần neo. */
 export function layNeo(): Neo {
   const chinh = document.getElementById("main");
@@ -10,8 +13,7 @@ export function layNeo(): Neo {
   const dauTrang = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
   for (let y = Math.max(0, dauTrang) + 4; y < window.innerHeight; y += 16) {
     let el: Element | null = document.elementsFromPoint(window.innerWidth / 2, y).find((e) => chinh.contains(e) && e !== chinh) ?? null;
-    // Phần tử bao cả màn hình (khung trang) không nói được đang đọc tới đâu: tìm tiếp xuống dưới.
-    if (!el || el.getBoundingClientRect().top < -window.innerHeight) continue;
+    if (!el || !laDong(el)) continue; // khoảng trống giữa hai khối: tìm tiếp xuống dưới
     const ra: NonNullable<Neo> = [];
     for (; el && el !== chinh; el = el.parentElement) ra.push({ el, dinh: el.getBoundingClientRect().top });
     return ra;

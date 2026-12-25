@@ -191,7 +191,7 @@ describe("trong trình duyệt", () => {
   it("phần đang đọc đứng yên khi chữ phía trên dài ra", async () => {
     const { layNeo, traNeo } = await import("@/lib/ngon_ngu/neo_cuon");
     const main = document.body.appendChild(Object.assign(document.createElement("main"), { id: "main" }));
-    const doan = main.appendChild(document.createElement("p"));
+    const doan = main.appendChild(Object.assign(document.createElement("p"), { textContent: "Đoạn đang đọc" }));
     let dinh = 120;
     doan.getBoundingClientRect = () => ({ top: dinh, bottom: dinh + 40 }) as DOMRect;
     document.elementsFromPoint = () => [doan, main, document.body];
@@ -201,6 +201,8 @@ describe("trong trình duyệt", () => {
     dinh = 187;
     traNeo(neo);
     expect(cuon).toHaveBeenCalledWith({ top: 67, behavior: "instant" });
+    document.elementsFromPoint = () => [main.appendChild(document.createElement("section")), main];
+    expect(layNeo()).toBeNull(); // chỉ thấy khung bao, không có dòng nào để giữ
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
     expect(layNeo()).toBeNull(); // đang ở đầu trang: không cần giữ
     main.remove();

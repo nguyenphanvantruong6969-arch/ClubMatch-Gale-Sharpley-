@@ -15,6 +15,8 @@ const loi = [];
 const dung = (dk, chu) => { if (!dk) loi.push(chu); console.log(`${dk ? "ổn   " : "TRƯỢT"} ${chu}`); };
 const mo = async (co, them = {}) => {
   const ctx = await may.newContext({ viewport: co.viewport, hasTouch: co.hasTouch, isMobile: co.isMobile, ...them });
+  // Đã trả lời bảng cookie (từ chối đo lường), để bảng không che nút ở cuối trang.
+  await ctx.addCookies([{ name: "cm_dong_y", value: `v1.pt0.t${Math.floor(Date.now() / 1000)}`, url: goc }]);
   const t = await ctx.newPage();
   t.on("console", (m) => { if (/Content Security Policy|Refused to|Hydration|hydrat/i.test(m.text())) loi.push(`${co.ten} ${t.url()}: ${m.text().slice(0, 200)}`); });
   t.on("pageerror", (e) => loi.push(`${co.ten} ${t.url()}: ${String(e).slice(0, 200)}`));
@@ -22,7 +24,7 @@ const mo = async (co, them = {}) => {
 };
 const vao = async (t, duong) => { await t.goto(goc + duong, { waitUntil: "load" }); await t.waitForFunction(() => Object.keys(document.querySelector(".lang-switch a")).some((k) => k.startsWith("__reactProps"))); };
 const nut = async (t, l) => {
-  const dau = t.locator(`.header-tools .lang-switch a[lang=${l}]`);
+  const dau = t.locator(`.header-tools > .cd-rong .lang-switch a[lang=${l}]`);
   if (await dau.isVisible()) return dau;
   if (!(await t.evaluate(() => document.querySelector("#site-menu").matches(":popover-open")))) await t.locator(".menu-btn").click();
   return t.locator(`#site-menu .lang-switch a[lang=${l}]`);
@@ -44,8 +46,8 @@ async function motTrang(co, duong) {
     window.__tat = [...document.querySelectorAll("body *")].filter((e) => !e.closest("script, next-route-announcer, .turnstile-box, body > div[hidden]"));
     window.__neo = [];
     for (let y = day + 4; y < innerHeight && !window.__neo.length; y += 16) {
-      const e = document.elementsFromPoint(innerWidth / 2, y).find((x) => chinh.contains(x) && x !== chinh && x.getBoundingClientRect().height < innerHeight);
-      if (e) window.__neo = [e, e.getBoundingClientRect().top];
+      const e = document.elementsFromPoint(innerWidth / 2, y).find((x) => chinh.contains(x) && x !== chinh);
+      if (e && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) window.__neo = [e, e.getBoundingClientRect().top];
     }
     window.__dau = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")].map((e) => [e, e.getBoundingClientRect().left, e.getBoundingClientRect().width]);
   });
@@ -112,7 +114,7 @@ async function lichSuVaGhiNho(co) {
   dung((await t.locator("footer a").first().innerText()) === "Privacy", `${co.ten} Quay lại: trang trước cũng hiện tiếng Anh, từ đầu tới chân trang`);
 
   const o = await nut(t, "vi");
-  const o2 = t.locator(`${co.ten === "360" ? "#site-menu" : ".header-tools"} .lang-switch a[lang=en]`);
+  const o2 = t.locator(`${co.ten === "360" ? "#site-menu" : ".header-tools > .cd-rong"} .lang-switch a[lang=en]`);
   for (const x of [o, o2, o, o2, o]) await x.click({ noWaitAfter: true });
   await t.waitForFunction(() => document.documentElement.lang === "vi" && document.querySelector("h1").textContent === "Hỏi đáp");
   await t.waitForTimeout(800);
