@@ -1084,6 +1084,7 @@
       "qua_nhieu_lan_xep": "Hệ thống đã xếp {toi_da} lần trong một giờ qua. Hãy đợi một lúc rồi thử lại.",
       "khong_phai_lan_moi_nhat": "Chỉ lần xếp mới nhất mới chọn được. Để dùng kết quả cũ, hãy xếp lại, vì dữ liệu giống nhau luôn cho kết quả giống nhau.",
       "du_lieu_da_doi": "Dữ liệu đăng ký đã thay đổi sau lần xếp này. Hãy xếp lại rồi chọn lần xếp mới.",
+      "thieu_diem_cham": "Còn {n} bài thử thách đã nộp mà chưa chấm. Hãy chấm xong rồi xếp lại.",
       "fa_giu_cho_vuot_suc_chua": "Câu lạc bộ {clb} có {suc_chua} chỗ nhưng có tới {n} học sinh được giữ chỗ đã chọn câu lạc bộ này. Hãy bớt thành viên trong nhóm dự trữ hoặc tăng số chỗ.",
       "khong_co_hoc_sinh": "Trường chưa có học sinh nào đang học nên chưa xếp được.",
       "dk_chot_seed_sai": "Hạt giống bốc thăm cần là một số nguyên.",
