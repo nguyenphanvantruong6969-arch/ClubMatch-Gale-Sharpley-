@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-25 — GL6 (web): đo tải, trang đăng ký nhanh hơn
+
+- Trang đăng ký của học sinh: p95 từ 558-716 ms còn 270 ms khi 50 em vào trong 1 phút (đo cục bộ, dữ liệu MÔ PHỎNG, 800 học sinh).
+- Đọc phiếu lọc theo đúng em (trước: RLS soát cả 700 phiếu, 317 ms); bỏ lần đọc câu lạc bộ lặp, gộp các lần đợi nối tiếp.
+- Chỉ mục `preference(club_id)` (migration `20261227110000_gl6_chi_muc_nguyen_vong.sql`, chờ duyệt chạy trên Neon chính).
+- `web/src/lib/dang_ky/du_lieu.ts`, `web/src/app/[locale]/s/[org]/page.tsx`, `web/scripts/tai/`. Chi tiết: `docs/ke_hoach/web/GL6_TAI.md`.
+- Tests: `web/tests/gl6_doc_trang.test.ts`; bộ đo `web/scripts/tai/chay.sh`.
+
 ## 2026-12-25 — GL5 (web): kết quả xếp khớp kiosk, trường lớn, thao tác cùng lúc
 
 - Trường từ khoảng 400 học sinh không còn lỗi khi xếp và khi xuất Sổ nhập (Data API của Neon trả 431 vì địa chỉ quá dài).
