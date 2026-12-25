@@ -2173,6 +2173,7 @@
       "lede": "Scores are whole numbers from 0 to 10 and the pass mark is {diem}. They go into the score column of the workbook.",
       "veSoan": "Back to editing the challenge",
       "denHangDoi": "Blind grading queue",
+      "khoaChuaDen": "Voiding questions and entering scores open when registration opens.",
       "khoaGiaiDoan": "The term is past the phase for grading, voiding questions or importing scores.",
       "tomTat": "Summary",
       "ghiChuSoNhap": "Scores below the pass mark are still written to the intake book. Not attempted stays blank.",

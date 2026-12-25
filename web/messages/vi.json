@@ -2173,6 +2173,7 @@
       "lede": "Điểm là số nguyên từ 0 đến 10 với mốc đạt là {diem}, và được ghi vào cột Điểm của Sổ nhập.",
       "veSoan": "Về soạn thử thách",
       "denHangDoi": "Hàng đợi chấm ẩn danh",
+      "khoaChuaDen": "Bỏ câu và nhập điểm được mở khi học kỳ mở đăng ký.",
       "khoaGiaiDoan": "Học kỳ đã qua giai đoạn chấm bài nên không bỏ câu hay nhập điểm được nữa.",
       "tomTat": "Tóm tắt",
       "ghiChuSoNhap": "Sổ nhập vẫn ghi điểm của học sinh dưới mốc, và để trống ô điểm của học sinh chưa làm bài.",

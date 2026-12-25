@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-25 — GL4 (web): đi trọn một học kỳ theo từng vai
+
+- Tên học sinh trong danh sách trường không còn bỏ trống ở trang phụ huynh, Báo sai dữ liệu, bảng điểm thử thách, danh sách xoá dữ liệu và trong Sổ nhập tải từ web.
+- Ô chọn giáo viên hiện tên hoặc email thay cho 8 ký tự của mã khi giáo viên đăng nhập bằng mã email.
+- Trang Kết quả thử thách không còn nói «đã qua giai đoạn chấm bài» khi học kỳ còn đang chuẩn bị.
+- Máy thử cục bộ để đi trọn một học kỳ: `web/scripts/gl4/`. Kết quả và phần chưa kiểm: `docs/ke_hoach/web/GL4_LUONG_CHINH.md`.
+- Migration `web/neon/migrations/20261227120000_gl4_ten_nguoi.sql` (chưa chạy trên Neon chính), `web/src/lib/hoc_ky/du_lieu.ts`, `web/src/lib/thu_thach/cham_diem.ts`, `.github/workflows/web.yml`.
+- Tests: `tests/test_gl4_ten_hoc_sinh.py`, `web/tests/gl4_ten_nguoi.test.ts`, `web/tests/gl4_khoa_cham.test.ts`.
+
 ## 2026-12-25 — GL7 (web): giám sát việc chạy theo lịch, hướng dẫn quay lui
 
 - Route cron thông báo gửi lỗi sang PostHog; `thong-bao.yml` đỏ khi có thư hoặc thông báo đẩy gửi hỏng.
