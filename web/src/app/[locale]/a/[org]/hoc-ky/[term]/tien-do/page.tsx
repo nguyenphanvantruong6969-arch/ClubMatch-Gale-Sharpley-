@@ -68,7 +68,7 @@ export default async function Page({ params, searchParams }: {
           <span className="muted">{t.giu("tienDo.nhacGhiChu")}</span>
         </form>
       )}
-      <div className="table-wrap bang-gon">
+      <div className="table-wrap bang-gon" tabIndex={0}>
         <table className="progress-table">
           <caption className="visually-hidden">{t.giu("tienDo.tieuDe")}</caption>
           <thead>

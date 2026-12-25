@@ -657,7 +657,8 @@
   .xt-loc input { margin-block-start: 0; }
   @media (min-width: 40rem) { .xt-row { grid-template-columns: minmax(0, 1fr) auto; } .xt-mo { display: block; } }
   .inline-form { display: inline-flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
-  .inline-form select { min-height: var(--tap); padding-inline: var(--s-xs); font: inherit; background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
+  .inline-form select, .table-wrap select { min-height: var(--tap); padding-inline: var(--s-xs); font: inherit; background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
+  .table-wrap select { min-inline-size: 12rem; }
   .type-reason { padding: var(--s-sm) var(--s-md); background: var(--surface-2); border-radius: var(--r-md); display: grid; gap: var(--s-2xs); }
 
   /* ---------- Student registration (W3-L4) ---------- */

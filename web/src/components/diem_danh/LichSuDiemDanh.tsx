@@ -14,7 +14,7 @@ export default async function LichSuDiemDanh({ locale, d }: { locale: string; d:
   return (
     <HangGap nhom="ca-ky" ten={t.giu("lichSu")} tinhTrang={t.giu("soBuoi", { n: buoi.length })}>
       <p className="muted">{t.giu("chuThich")}</p>
-      <div className="table-wrap bang-du cuon-cuoi">
+      <div className="table-wrap bang-du cuon-cuoi" tabIndex={0}>
         <table className="progress-table">
           <caption className="visually-hidden">{t.giu("lichSu")}</caption>
           <thead>

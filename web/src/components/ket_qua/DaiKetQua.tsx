@@ -8,7 +8,7 @@ import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 
 /**
  * C2: dải báo trên cổng học sinh khi kết quả câu lạc bộ đã công bố, kèm đường tới trang kết quả. Không hiện trên chính trang
- * kết quả. Lỗi đọc thì không hiện gì để không chặn cổng.
+ * kết quả, và trên trang Phụ huynh (GL8: trang đó có nút chính riêng và đường về kết quả). Lỗi đọc thì không hiện gì để không chặn cổng.
  */
 export default async function DaiKetQua({ locale, org }: { locale: string; org: string }) {
   if (!SLUG.test(org)) return null;
@@ -19,12 +19,14 @@ export default async function DaiKetQua({ locale, org }: { locale: string; org: 
   const t = await getTranslations({ locale, namespace: "ketQua" });
   return (
     <AnTrenTrang duoi="/ket-qua">
+    <AnTrenTrang duoi="/phu-huynh">
       <div className="wrap no-print dai-ket-qua">
         <div className="notice notice-info" role="status">
           <p>{t.doan((t) => <>{t("dai.coKetQua")}{" "}
             <LienKet className="btn btn-primary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("dai.xem")}</LienKet></>)}</p>
         </div>
       </div>
+    </AnTrenTrang>
     </AnTrenTrang>
   );
 }

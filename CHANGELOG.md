@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-25 — GL8 (web): trợ năng, tốc độ tải
+
+- Nút VI / EN đọc lên có cả chữ đang hiện; bảng cuộn được bằng bàn phím; ô chọn trong bảng cao 48 px; lời gợi ý gắn Google không còn là nút tô đầy; dải «Xem kết quả» không lặp ở trang Phụ huynh; có `/favicon.ico`.
+- Khung chờ cao ít nhất một màn hình nên chân trang không bị đẩy khi nội dung về (CLS đo trên máy thử từ 0,164 xuống 0).
+- Số đo và phần chưa kiểm: `docs/ke_hoach/web/GL8_GIAO_DIEN.md`; tập lệnh đo `web/scripts/gl8/kiem.cjs`.
+- `web/src/components/{LocaleSwitch.tsx,vao/GoiYGan.tsx,ket_qua/DaiKetQua.tsx,trang/KhungCho.css}`, `web/src/app/globals.css`, `web/src/app/favicon.ico`, các khung `table-wrap`.
+- Tests: `web/tests/gl8_tro_nang.test.ts`.
+
 ## 2026-12-25 — PM2 (web): trang sau đăng nhập yên hơn, thẳng mép hơn
 
 - Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Chỉ đổi CSS và chỗ đặt khối; không đổi chữ, không đổi dữ liệu.

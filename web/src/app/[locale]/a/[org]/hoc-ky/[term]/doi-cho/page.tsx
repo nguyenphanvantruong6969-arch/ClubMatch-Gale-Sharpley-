@@ -140,7 +140,7 @@ export default async function Page({ params, searchParams }: {
 
       <h2>{t.giu("doiTay.daDoi")}</h2>
       {d.da_doi.length === 0 ? <p className="muted">{t.giu("doiTay.chuaDoi")}</p> : (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="progress-table">
             <caption className="visually-hidden">{t.giu("doiTay.daDoi")}</caption>
             <thead>
