@@ -17,7 +17,9 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [ ] NC1 UI audit and merge
 
 ## Current state (2026-12-25, about 00:55 UTC)
-- XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. NC1 (school-wide days off, `NC1_GIAO_THUC.md`) is with a coder on `claude/nc1-ngay-nghi-chung`. main is at d3ce3b4b, CI green.
+- XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. NC1 (school-wide days off, `NC1_GIAO_THUC.md`) is PR 188 on `claude/nc1-ngay-nghi-chung`, coder session_01YVAyu3GUp4F74a2ey1q9vY.
+  UI audit round 1 on d7710c9e: NOT passed. BLOCK: result message off screen after an action; rows too tall and uneven; too many bold actions.
+  Render: `SOI_OUT=scripts/soi/out/nc1 npx vitest run -c scripts/soi/vitest.config.ts nc1`, then `node scripts/soi/chup.mjs scripts/soi/out/nc1 --toi`. main is at d3ce3b4b, CI green.
 - Migrations: TIEN_DO records XT1, DT2, DT3, TH1 and BN1 as run on the main Neon branch (24/12). Check DR1 (another session) in TIEN_DO.
 - Later UI work by other sessions (BN2, GG1, GG2, PX27 to PX32) changed these screens after the audits here.
 
@@ -64,3 +66,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | Checked the BN1 head after main was merged in | Waiting for CI and Truong's approval |
 | 2026-12-25 | Opus | BN1 merged; state updated | Waiting for the next item |
 | 2026-12-25 | Opus | Planned NC1, coder session started | Truong: «Làm ngày nghỉ chung» |
+| 2026-12-25 | Opus | NC1 UI audit round 1: 3 blocks, 4 notes | Waiting for the new head |
