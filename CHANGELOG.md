@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-25 — GL5 (web): kết quả xếp khớp kiosk, trường lớn, thao tác cùng lúc
+
+- Trường từ khoảng 400 học sinh không còn lỗi khi xếp và khi xuất Sổ nhập (Data API của Neon trả 431 vì địa chỉ quá dài).
+- Còn bài thử thách đã nộp mà chưa chấm thì web từ chối xếp, như kiosk.
+- Phiếu không còn sửa được sau khi đóng cổng, kể cả bấm đúng lúc đóng (migration `20261227100000_gl5_khoa_dong_cong.sql`, chờ duyệt chạy trên Neon chính).
+- `web/src/lib/db/rest.ts`, `web/src/lib/hoc_ky/du_lieu.ts`, `web/src/lib/phan_bo/chay.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`. Chi tiết: `docs/ke_hoach/web/GL5_KHOP_KET_QUA.md`.
+- Tests: `tests/test_gl5_khop_nhieu_bo.py`, `tests/test_gl5_dong_thoi.py`, `web/tests/gl5_url_dai.test.ts`, `web/tests/gl5_bai_chua_cham.test.ts`, `web/tests/sua_f1_web.test.ts`.
+
 ## 2026-12-25 — NN3 (web): bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ
 
 - Truong: «animation transition ổn nhưng load chậm quá làm nó hơi lag. Hãy nghiên cứu để làm nội dung hiển thị nhanh hơn».

@@ -27,6 +27,9 @@ export function cauHinhTuMoiTruong(env: Record<string, string | undefined> = pro
   return /^https:\/\/[^/?#@\s]+\/[^?#\s]+\/rest\/v1$/.test(neon) ? { url: neon.replace(/\/rest\/v1$/, "") } : null;
 }
 
+/** Số ký tự tối đa của một danh sách `in.(...)` trong một lời gọi. */
+const DANH_SACH_TOI_DA = 6_000;
+
 const loi = (code: string, params: Loi["params"] = {}): Loi => ({ code, params });
 const that = <T = never>(code: string, params: Loi["params"] = {}): Kq<T> => ({ ok: false, data: null, errors: [loi(code, params)] });
 
@@ -117,4 +120,25 @@ export class Rest {
     }
     return { ok: true, data: r.data as T, errors: [] };
   }
+}
+
+/**
+ * `cot=in.(ds)` chia thành nhiều lời gọi (GL5): Data API của Neon trả 431 khi địa chỉ cùng header quá khoảng 16 KB, tức từ khoảng
+ * 400 uuid. Giá trị trong `ds` phải đã mã hoá cho URL. Một phần lỗi thì cả lần đọc lỗi, không bao giờ trả thiếu dòng.
+ */
+export async function chonTheoDanhSach<T>(rest: Pick<Rest, "select">, bang: string, cot: string, ds: readonly string[], query: string): Promise<Kq<T[]>> {
+  const phan: string[] = [];
+  let dang = "";
+  for (const x of ds) {
+    if (dang && dang.length + x.length + 1 > DANH_SACH_TOI_DA) {
+      phan.push(dang);
+      dang = "";
+    }
+    dang = dang ? `${dang},${x}` : x;
+  }
+  if (dang) phan.push(dang);
+  const kq = await Promise.all(phan.map((p) => rest.select<T>(bang, `${cot}=in.(${p})&${query}`)));
+  const hong = kq.find((r) => !r.ok);
+  if (hong) return { ok: false, data: null, errors: hong.errors };
+  return { ok: true, data: kq.flatMap((r) => r.data ?? []), errors: [] };
 }

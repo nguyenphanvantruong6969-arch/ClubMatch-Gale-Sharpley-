@@ -9,7 +9,7 @@ import "server-only";
  */
 import { sqlDichVu } from "../db/admin";
 import type { Kq, Loi, Rest } from "../db/rest";
-import { docHocKy, docNguonXuat, ghepDauVaoXuat, maClbXuat, type NguonXuat } from "../hoc_ky/du_lieu";
+import { demBaiChuaCham, docHocKy, docNguonXuat, ghepDauVaoXuat, maClbXuat, type NguonXuat } from "../hoc_ky/du_lieu";
 import { dungBanMau } from "../hoc_ky/xuat_so_nhap";
 import { bamDauVao, banDoTuNguon, coTheXep, ghepKetQua, type KetQuaDongCo, type ThongKe } from "./ket_qua";
 
@@ -70,6 +70,9 @@ export async function xepThu(p: { rest: Rest; token: string; uid: string }, term
   const nguon = await docNguonXuat(p.rest, h.data);
   if (!nguon.ok || !nguon.data) return { ok: false, data: null, errors: nguon.errors.length ? nguon.errors : [{ code: "khong_du_quyen", params: {} }] };
   if (!nguon.data.hocSinh.length) return loi("khong_co_hoc_sinh");
+  const chua = await demBaiChuaCham(p.rest, nguon.data);
+  if (!chua.ok) return { ok: false, data: null, errors: chua.errors };
+  if (chua.data) return loi("thieu_diem_cham", { n: chua.data });
   const duLieu = dungBanMau(ghepDauVaoXuat(nguon.data));
   const bd = banDoTuNguon(nguon.data);
   const kq = await goiPython<KetQuaDongCo>(goc, "/api/phan_bo/chay", p.token, { term_id: termId, seed: hat.data.seed, du_lieu: duLieu });
