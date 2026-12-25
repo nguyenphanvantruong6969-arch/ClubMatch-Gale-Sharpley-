@@ -921,5 +921,5 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 ## SL1 (web) — Lỗi sau đăng nhập (thêm 25/12/2026; Truong: «oke fix all of the bugs»)
 - **SL1** — Trang Thông báo, mã thô sau khi chuyển giai đoạn, bảng cookie che nút, tên cột trong nhật ký, nút Tiếp tục khi chưa chọn; kèm bộ kiểm mở mọi trang sau đăng nhập trong CI (S).
 
-## NN1 (web) — Ngày nghỉ chung của cả trường (thêm 25/12/2026; Truong: «Làm ngày nghỉ chung»)
-- **NN1** — Quản trị nhập ngày nghỉ một lần, mọi câu lạc bộ cùng nghỉ, trang học sinh, điểm danh và tệp lịch theo đó, gửi thông báo là một bước riêng (M), đang làm. Giao thức: `docs/phien/NN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+## NC1 (web) — Ngày nghỉ chung của cả trường (thêm 25/12/2026; Truong: «Làm ngày nghỉ chung»)
+- **NC1** — Quản trị nhập ngày nghỉ một lần, mọi câu lạc bộ cùng nghỉ, trang học sinh, điểm danh và tệp lịch theo đó, gửi thông báo là một bước riêng (M), đang làm. Giao thức: `docs/phien/NC1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.

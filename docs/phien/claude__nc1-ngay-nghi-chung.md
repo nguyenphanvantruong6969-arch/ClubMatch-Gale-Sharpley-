@@ -1,10 +1,10 @@
-# Branch handoff: claude/nn1-ngay-nghi-chung
+# Branch handoff: claude/nc1-ngay-nghi-chung
 
 ## Feature / goal
-NN1 (web): the school admin enters a day off or a holiday once; every club is off and every page follows. Protocol: `docs/phien/NN1_GIAO_THUC.md`.
+NC1 (web): the school admin enters a day off or a holiday once; every club is off and every page follows. Protocol: `docs/phien/NC1_GIAO_THUC.md`.
 
 ## Plan (written by Opus; ticked by Sonnet)
-- [ ] Lot 1: migration, `tests/test_nn1_ngay_nghi.py`, CI list; checker
+- [ ] Lot 1: migration, `tests/test_nc1_ngay_nghi.py`, CI list; checker
 - [ ] Lot 2: lich page section, attendance page, copy vi/en, web tests, scenes
 - [ ] PR, subscribe, UI audit by the planner session, CI green, merge
 

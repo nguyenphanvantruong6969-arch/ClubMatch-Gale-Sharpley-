@@ -1,6 +1,6 @@
-# NN1 protocol (web): school-wide days off
+# NC1 protocol (web): school-wide days off
 
-Follow `_GIAO_THUC_GON.md` size M: one Sonnet coder on `claude/nn1-ngay-nghi-chung`, one PR. Checker (Sonnet subagent, read-only) for the SQL only; the
+Follow `_GIAO_THUC_GON.md` size M: one Sonnet coder on `claude/nc1-ngay-nghi-chung`, one PR. Checker (Sonnet subagent, read-only) for the SQL only; the
 planner session audits the screens (section 6). No kiosk change. Truong, 2026-12-25: «Làm ngày nghỉ chung» (proposed as: the admin enters a holiday or
 exam week once and every club is off).
 
@@ -34,7 +34,7 @@ Migration, timestamp after the newest one on main when you start:
 - New notification kinds for the two notices, through the existing list, bell, push (NF3) and `/notifications`. Follow how BN1 / QL6 kinds are wired.
 - `tinh_hinh_clb`: subtract days off (school and club) from the days since the last session before raising `lau_chua_diem_danh`.
 - `lich_cua_toi` is read by every student after publication: no query per date in a loop; state the plan or timing for 20 clubs and 10 entries in the PR.
-- `tests/test_nn1_ngay_nghi.py`, added to the `rls` job: each role, other school, phases, limits, overlap, attendance wins, attendance refused for teacher and
+- `tests/test_nc1_ngay_nghi.py`, added to the `rls` job: each role, other school, phases, limits, overlap, attendance wins, attendance refused for teacher and
   officer, reopen refused, sending once, who receives, removing before / during / after, QL1 flag, copy, read-only mode, idempotent migration.
   Run every `tests/` file that greps for a function you redefine.
 
@@ -48,9 +48,9 @@ Migration, timestamp after the newest one on main when you start:
 - The PR may reach production before the migration runs: missing fields leave every page as today and hide the new section.
 
 ## 4. Tests and copy
-- `web/tests/nn1_ngay_nghi.test.ts`: helpers, missing fields, long holiday, vi/en key parity. Run the tests for ics, BN1, TH1, GV1, QL1, D2 and the design laws.
+- `web/tests/nc1_ngay_nghi.test.ts`: helpers, missing fields, long holiday, vi/en key parity. Run the tests for ics, BN1, TH1, GV1, QL1, D2 and the design laws.
 - Copy follows DESIGN.md section 8 as it is now: professional voice without «bạn» or «thầy cô», full connected sentences, underlined links, no eyebrow, few buttons, no
-  wasted space. Never U+00B7 (check with Python). Finish the section 8 checklist.
+  wasted space. The page now swaps VI and EN in place (items NN1 to NN3): new words must reserve room as `web/tests/nn2_giu_cho.test.ts` asks. Never U+00B7 (check with Python). Finish the section 8 checklist.
 
 ## 5. Out of scope
 Public-holiday import, days off for one grade, make-up sessions, parent view, times of day.
@@ -63,5 +63,5 @@ Public-holiday import, days off for one grade, make-up sessions, parent view, ti
 4. Merge only after «UI PASS» AND CI green with no conflict. If the permission check blocks the merge call, do not try another way: leave it for Truong.
 
 ## 7. Done
-CLAUDE.md "Done = all five" plus section 6. CHANGELOG, TIEN_DO, registry: update the existing NN1 entry, do not add a second one. Never run the
+CLAUDE.md "Done = all five" plus section 6. CHANGELOG, TIEN_DO, registry: update the existing NC1 entry, do not add a second one. Never run the
 migration on the main Neon branch: list it under "Needs Truong".
