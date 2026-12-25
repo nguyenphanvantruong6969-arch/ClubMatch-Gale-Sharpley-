@@ -5,7 +5,7 @@
 import type { GiaiDoan, LoaiClb } from "./giai_doan";
 import { GIAI_DOAN } from "./giai_doan";
 import type { Medal } from "./huy_chuong";
-import type { Kq, Loi, Rest } from "../db/rest";
+import { chonTheoDanhSach, type Kq, type Loi, type Rest } from "../db/rest";
 import type { DauVaoXuat, NguyenVongXuat } from "./xuat_so_nhap";
 import { banDoDiem, type HangDiem } from "../thu_thach/diem";
 
@@ -70,7 +70,7 @@ export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> 
   const staff = ids.length ? await rest.select<NhanSu>("club_staff", `club_id=in.(${ids.join(",")})&select=club_id,user_id`) : { ok: true as const, data: [] as NhanSu[], errors: [] as Loi[] };
   if (!staff.ok) return { ok: false, data: null, errors: staff.errors };
   const userIds = [...new Set([...(gv.data ?? []).map((g) => g.user_id)])];
-  const ten = userIds.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${userIds.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
+  const ten = await chonTheoDanhSach<{ user_id: string; full_name: string }>(rest, "profile", "user_id", userIds, "select=user_id,full_name");
   const tenCua = new Map((ten.ok ? ten.data ?? [] : []).map((p) => [p.user_id, p.full_name]));
   // GL4: giáo viên đăng nhập bằng mã email không có hồ sơ tên; hàm này trả tên hoặc email (chỉ quản trị). Chưa có hàm thì giữ cách cũ.
   if (userIds.some((u) => !tenCua.get(u))) {
@@ -210,7 +210,7 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
   ]);
   for (const r of [buoi, clb, hs, phieu, nv, hc]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
   const uids = [...new Set((hs.data ?? []).map((h) => h.user_id))];
-  const ten = uids.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${uids.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
+  const ten = await chonTheoDanhSach<{ user_id: string; full_name: string }>(rest, "profile", "user_id", uids, "select=user_id,full_name");
   if (!ten.ok) return { ok: false, data: null, errors: ten.errors };
   // GL4: học sinh trong danh sách trường không có hồ sơ (DT2), tên nằm ở roster_entry. Hồ sơ có tên thì ưu tiên hồ sơ.
   const ds = await rest.select<{ claimed_by: string; full_name: string }>("roster_entry", `org_id=eq.${term.org_id}&claimed_by=not.is.null&select=claimed_by,full_name`);
@@ -247,6 +247,28 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
       diemDat: new Map((tt.data ?? []).map((x) => [x.club_id, x.pass_mark])),
     },
   };
+}
+
+/**
+ * GL5: số bài thử thách ĐÃ NỘP mà CHƯA CÓ ĐIỂM của CLB Tuyển chọn em vẫn đang chọn. Kiosk từ chối "Chốt và xếp" khi còn bài chưa
+ * có điểm (`dk_thieu_diem`); nếu web xếp luôn thì động cơ coi em là "không thi" và loại em khỏi CLB đó.
+ */
+export async function demBaiChuaCham(rest: Rest, n: NguonXuat): Promise<Kq<number>> {
+  const dsChon = n.clb.filter((c) => c.type === "SELECTIVE").map((c) => c.id);
+  const tt = await chonTheoDanhSach<{ id: string; club_id: string }>(rest, "challenge", "club_id", dsChon, "select=id,club_id");
+  if (!tt.ok) return { ok: false, data: null, errors: tt.errors };
+  const clbCua = new Map((tt.data ?? []).map((x) => [x.id, x.club_id]));
+  const bai = await chonTheoDanhSach<{ challenge_id: string; membership_id: string }>(
+    rest, "attempt", "challenge_id", [...clbCua.keys()], "submitted_at=not.is.null&select=challenge_id,membership_id");
+  if (!bai.ok) return { ok: false, data: null, errors: bai.errors };
+  const phieuCua = new Map(n.phieu.map((p) => [p.id, p.membership_id]));
+  const dangChon = new Set(n.nguyenVong.map((v) => `${phieuCua.get(v.registration_id)}:${v.club_id}`));
+  const thieu = new Set<string>();
+  for (const b of bai.data ?? []) {
+    const k = `${b.membership_id}:${clbCua.get(b.challenge_id)}`;
+    if (dangChon.has(k) && !n.diem?.has(k)) thieu.add(k);
+  }
+  return { ok: true, data: thieu.size, errors: [] };
 }
 
 export interface DongTienDo { lop: string; da_nop: number; nhap: number; chua_bat_dau: number; tong: number }

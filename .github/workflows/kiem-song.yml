@@ -1,0 +1,30 @@
+# GL7: mỗi giờ mở hai trang công khai của web thật. Đỏ thì GitHub gửi thư báo (cho người sửa lịch cron gần nhất).
+# Chỉ đọc, không cần secret. Địa chỉ khác thì đặt biến kho THONG_BAO_URL như thong-bao.yml.
+# GitHub tự tắt lịch của kho công khai sau 60 ngày không có hoạt động nào.
+name: Kiem web con song (GL7)
+
+on:
+  schedule:
+    - cron: "43 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: kiem-song
+  cancel-in-progress: false
+
+jobs:
+  mo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mở trang chủ và trang đăng nhập
+        env:
+          URL_GOC: ${{ vars.THONG_BAO_URL || 'https://clubmatch-mauve.vercel.app' }}
+        run: |
+          for duong in / /dang-nhap; do
+            code=$(curl -sS -L -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 --retry-all-errors --max-time 30 "$URL_GOC$duong") || code=000
+            echo "$duong -> $code"
+            if [ "$code" != "200" ]; then echo "::error::$URL_GOC$duong trả $code"; exit 1; fi
+          done
