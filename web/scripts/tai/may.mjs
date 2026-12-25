@@ -22,6 +22,7 @@ export async function moMay({ postgrest, tre = 0 }) {
   const [khoa, chung] = [join(thu, "khoa.pem"), join(thu, "chung.pem")];
   execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost", "-keyout", khoa, "-out", chung], { stdio: "ignore" });
   const agent = new http.Agent({ keepAlive: true });
+  const dich = new URL(postgrest);
   const dem = { rest: 0 };
   const may = https.createServer({ key: readFileSync(khoa), cert: readFileSync(chung) }, async (req, res) => {
     const url = new URL(req.url, "https://localhost");
@@ -36,8 +37,10 @@ export async function moMay({ postgrest, tre = 0 }) {
     dem.rest++;
     if (process.env.GHI_GOI) { const t = performance.now(); res.on("finish", () => console.log(`goi ${(performance.now() - t).toFixed(1)}ms ${req.method} ${url.pathname.slice(15)} ${url.search.slice(0, 90)}`)); }
     if (tre) await new Promise((r) => setTimeout(r, tre));
-    const dich = new URL(url.pathname.replace(/^\/neondb\/rest\/v1/, "") + url.search, postgrest);
-    const qua = http.request(dich, { method: req.method, headers: { ...req.headers, host: dich.host }, agent }, (r) => {
+    // Máy đích CỐ ĐỊNH là PostgREST cục bộ; từ yêu cầu chỉ lấy tên bảng hoặc hàm (không để đường dẫn `//máy-khác` đổi đích).
+    const ten = /^\/neondb\/rest\/v1\/((?:rpc\/)?[a-z0-9_]+)$/.exec(url.pathname)?.[1];
+    if (!ten) return res.writeHead(404).end();
+    const qua = http.request({ hostname: dich.hostname, port: dich.port, path: `/${ten}${url.search}`, method: req.method, headers: { ...req.headers, host: dich.host }, agent }, (r) => {
       res.writeHead(r.statusCode, r.headers);
       r.pipe(res);
     });
