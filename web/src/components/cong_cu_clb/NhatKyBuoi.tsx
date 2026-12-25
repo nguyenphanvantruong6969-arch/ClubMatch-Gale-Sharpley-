@@ -1,3 +1,4 @@
+import { coBuoi } from "@/lib/phan_bo/buoi_nghi";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { ghiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
@@ -36,7 +37,10 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
 
 export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
   // BN1: buổi nghỉ nằm cùng danh sách, kể cả khi chưa ghi nhật ký.
-  const nghi = new Map((d.nghi ?? []).map((n) => [n.ngay, n.ly_do]));
+  // NC1: đợt nghỉ chung dài nhiều ngày, chỉ liệt kê những ngày câu lạc bộ có buổi.
+  const dsNghi = (d.nghi ?? []).filter((n) => !n.chung || coBuoi(d, n.ngay));
+  const truong = new Set(dsNghi.filter((n) => n.chung).map((n) => n.ngay));
+  const nghi = new Map(dsNghi.map((n) => [n.ngay, n.ly_do]));
   const ngayGhi = new Map(d.buoi.map((b) => [b.ngay, b]));
   const ds = [...new Set([...ngayGhi.keys(), ...nghi.keys()])].sort().reverse();
   if (ds.length === 0) return null;
@@ -50,7 +54,7 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
           if (ly !== undefined) {
             return (
               <li key={ngay} className="notice-item">
-                <p className="notice-text">{t.doan((t, l) => <><strong>{ngayHien(ngay, l)}</strong> ({t("daNghi")})</>)}</p>
+                <p className="notice-text">{t.doan((t, l) => <><strong>{ngayHien(ngay, l)}</strong> ({t(truong.has(ngay) ? "truongNghi" : "daNghi")})</>)}</p>
                 {ly && <p className="muted giu-dong">{ly}</p>}
               </li>
             );

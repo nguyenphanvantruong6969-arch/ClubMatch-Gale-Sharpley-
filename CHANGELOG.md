@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-25 — NC1 (web): ngày nghỉ chung của cả trường
+
+- Trang lịch sinh hoạt có mục «Ngày nghỉ chung»: quản trị nhập một đợt (tên, từ ngày, đến ngày) thì mọi câu lạc bộ cùng nghỉ; trang học sinh, giáo viên, điểm danh, nhật ký buổi và tệp lịch .ics theo đó. Buổi đã điểm danh thì không tính là nghỉ.
+- Thêm không gửi gì. Gửi thông báo là một bước riêng, một lần cho mỗi đợt, hiện số người trước khi bấm. Gỡ đợt đã gửi tin thì những người đó được báo lại.
+- Trang «Tình hình câu lạc bộ» không tính ngày nghỉ (chung và của câu lạc bộ) là lâu chưa điểm danh.
+- Migration `web/neon/migrations/20261227100000_nc1_ngay_nghi.sql` (chưa chạy trên Neon chính), `.github/workflows/web.yml`. Trước khi chạy migration, các trang như cũ.
+- Không đi vào phân bổ, điểm, cờ hay Sổ nhập; chép học kỳ không chép ngày nghỉ.
+- Tests: `tests/test_nc1_ngay_nghi.py`, `web/tests/nc1_ngay_nghi.test.ts`; cảnh soi `web/scripts/soi/nc1.render.ts`.
+
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 2
 
 - Quản trị nền tảng phải đang mở khoá khẩn thì mới xếp, mở / đóng / công bố vòng 2 và cơ hội 2, và tải bản xuất nghiên cứu của một trường (luật LT4). Trước đây bốn chỗ này chỉ hỏi «có phải quản trị nền tảng không».

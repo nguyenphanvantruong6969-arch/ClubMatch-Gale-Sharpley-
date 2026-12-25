@@ -62,7 +62,7 @@ export default async function Page({ params, searchParams }: {
   const nghi = new Map(lich.flatMap((r) => (r.ok && r.data ? r.data.muc.flatMap((m) => {
     if (m.vai !== "giao_vien" || !m.nghi?.length) return [];
     const x = ngayToiBoNghi({ tu: r.data!.tu, den: r.data!.den, thu: m.thu, ket_thuc: m.ket_thuc }, m.nghi, bay).nghi[0];
-    return x ? [[m.club_id, ngayNghi(`${x.ngay}T00:00:00Z`)] as const] : [];
+    return x ? [[m.club_id, { ngay: ngayNghi(`${x.ngay}T00:00:00Z`), chung: !!x.chung }] as const] : [];
   }) : [])));
   const soTheoClb = new Map(dem.flatMap((r) => (r.ok && r.data ? r.data.clb.map((c) => [c.id, c] as const) : [])));
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));

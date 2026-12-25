@@ -142,7 +142,9 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
                 {x.nghi.length > 0 && (
                   <p className="hang-them">
                     <span>{chuNghi(x)}</span>
-                    {[...new Set(x.nghi.map((n) => n.ly_do).filter(Boolean))].map((l) => <span key={l} className="muted giu-dong">{t.giu("lyDoNghi", { ly_do: l })}</span>)}
+                    {[...new Map(x.nghi.filter((n) => n.ly_do).map((n) => [`${n.chung ? 1 : 0} ${n.ly_do}`, n])).entries()].map(([k, n]) => (
+                      <span key={k} className="muted giu-dong">{t.giu(n.chung ? "truongNghi" : "lyDoNghi", { ly_do: n.ly_do })}</span>
+                    ))}
                   </p>
                 )}
                 {!x.club && !loiMoi.some((o) => o.day_id === x.day_id) && (

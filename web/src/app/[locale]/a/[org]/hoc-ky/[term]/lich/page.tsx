@@ -10,6 +10,7 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docLichHocKy, THU } from "@/lib/lich/ics";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { datLichAction } from "./actions";
+import NgayNghiChung from "@/components/hoc_ky/NgayNghiChung";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import type { Locale } from "@/i18n/config";
 
@@ -37,7 +38,9 @@ export default async function Page({ params, searchParams }: {
   const l = await docLichHocKy(p.rest, term);
   if (!l.ok || !l.data) return <TrangCan tieuDe={t.giu("lich.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, l.errors[0], coMa))} />;
   const d = l.data;
-  const flash = docFlash(await searchParams);
+  const sp = await searchParams;
+  const flash = docFlash(sp);
+  const moi = typeof sp.moi === "string" && UUID.test(sp.moi) ? sp.moi : "";
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</LienKet>
@@ -100,6 +103,10 @@ export default async function Page({ params, searchParams }: {
           <p className="hint">{t.giu("lich.goiY")}</p>
           <div className="row-actions"><NutGui className="btn btn-primary">{t.giu("lich.luu")}</NutGui></div>
         </form>
+      )}
+      {d.ngay_nghi && d.hom_nay && d.giai_doan && (
+        <NgayNghiChung locale={locale} d={{ tu: d.tu, den: d.den, hom_nay: d.hom_nay, giai_doan: d.giai_doan, ngay_nghi: d.ngay_nghi }}
+          moi={moi} an={<><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} /><input type="hidden" name="term" value={term} /></>} />
       )}
     </div>
   );

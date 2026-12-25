@@ -59,6 +59,12 @@
     .hang:has(> .hang-ten > a) { padding-block: 0; }
     .hang:has(> .hang-ten > a):has(> .hang-them) { padding-block-end: var(--s-xs); }
   }
+  /* NC1: hai ngày đứng cạnh nhau, điện thoại hẹp thì xuống dòng; hai việc của một đợt nghỉ thẳng theo mép trên. */
+  .nn-ngay { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s-sm); }
+  .hang-gap-ds.nn-qua { max-inline-size: none; }
+  .row-actions.nn-viec { align-items: start; row-gap: 0; }
+  .nn-viec > details[open] { flex-basis: 100%; }
+  @media (min-width: 60rem) { .hang-nghi > .hang-buoi { grid-template-columns: 15rem 10rem 1fr; } }
   .hang-ten { font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .hang-phu { display: flex; flex-wrap: wrap; gap: 0 var(--s-md); color: var(--text-2); font-size: var(--fs-label); }
   .hang-ly-do { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
