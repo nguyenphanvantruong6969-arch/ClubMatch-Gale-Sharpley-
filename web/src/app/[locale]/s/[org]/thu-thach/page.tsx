@@ -51,17 +51,19 @@ export default async function Page({ params }: { params: Promise<{ org: string }
         <EmptyState tieuDe={t.giu("ds.chuaCo")} moTa={t.giu("ds.chuaCoMoTa")}
           hanhDong={<LienKet className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t.giu("ds.moDangKy")}</LienKet>} />
       )}
-      <ul className="list-rows">
-        {(ds.data ?? []).map(({ thuThach, clb, luot }) => (
-          <li key={thuThach.id} className="list-row">
-            <span>
-              <strong>{clb}</strong>
-              <span className="ten-phu">{t.ghep((t) => `${luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. ${t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}`)}</span>
-            </span>
-            <LienKet className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t.giu("ds.xem") : t.giu("ds.vao")}</LienKet>
-          </li>
-        ))}
-      </ul>
+      {(ds.data ?? []).length > 0 && (
+        <ul className="list-rows">
+          {(ds.data ?? []).map(({ thuThach, clb, luot }) => (
+            <li key={thuThach.id} className="list-row">
+              <span>
+                <strong>{clb}</strong>
+                <span className="ten-phu">{t.ghep((t) => `${luot?.submitted_at ? t("ds.daNop") : luot ? t("ds.dangLam") : t("ds.chuaLam")}. ${t("ds.dongLuc", { gio: ngayGioVn(thuThach.closes_at) })}`)}</span>
+              </span>
+              <LienKet className={thuThach.id === canLam ? "btn btn-secondary" : "link-btn"} href={hrefCong(locale, `/s/${org}/thu-thach/${thuThach.id}`)}>{luot?.submitted_at ? t.giu("ds.xem") : t.giu("ds.vao")}</LienKet>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

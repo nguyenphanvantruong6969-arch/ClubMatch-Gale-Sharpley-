@@ -42,6 +42,9 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
   const [emailGo, datEmailGo] = useState("");
   const [boQua, datBoQua] = useState<typeof sent>(null);
   const email = sent?.ok && sent !== boQua ? sent.data.email : null;
+  // Lỗi của mã cũ không theo sang bước nhập mã mới.
+  const [maCu, datMaCu] = useState<typeof checked>(null);
+  const loiMa = checked === maCu ? null : loi(checked);
 
   // Move focus to the code field when it appears. (TurnstileWidget gets a fresh token after every attempt.)
   useEffect(() => {
@@ -86,7 +89,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
             ref={codeRef}
             label={t.giu("codeLabel")}
             hint={t.giu("codeHint")}
-            error={loi(checked)}
+            error={loiMa}
             id="code"
             name="code"
             type="text"
@@ -99,7 +102,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
           <Button type="submit" block pending={checking} nhanDangXuLy={tp("pending")}>
             {t.giu("verify")}
           </Button>
-          <button type="button" className="link-btn" onClick={() => datBoQua(sent)}>{t.giu("doiEmail")}</button>
+          <button type="button" className="link-btn" onClick={() => { datBoQua(sent); datMaCu(checked); }}>{t.giu("doiEmail")}</button>
         </form>
       ) : (
         <form action={sendCode} className="auth-block">

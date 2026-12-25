@@ -84,7 +84,8 @@ export default function BatThongBaoDay() {
   if (KHOA === "" || tt === "chua_cau_hinh") return null;
   return (
     <div className="hang-gap-ds">
-      <HangGap nhom="tb" ten={t.giu("tieuDe")} tinhTrang={tt === "da_bat" ? t.giu("dangBat") : tt === "chua_bat" ? t.giu("chuaBat") : undefined}>
+      {/* Chữ tình trạng luôn giữ chỗ (ẩn khi chưa biết hoặc không có), nên hàng không cao thêm sau khi kiểm xong. */}
+      <HangGap nhom="tb" ten={t.giu("tieuDe")} tinhTrang={<span data-an={tt === "da_bat" || tt === "chua_bat" ? undefined : ""}>{tt === "da_bat" ? t.giu("dangBat") : t.giu("chuaBat")}</span>}>
         <p className="muted" aria-live="polite">{tt !== "dang_kiem" && t.giu(`trangThai.${tt}`)}</p>
         {tt === "chua_bat" && <NutGui type="button" className="btn btn-secondary d-gon" onClick={bat} dang={ban}>{t.giu("bat")}</NutGui>}
         {tt === "da_bat" && <NutGui type="button" className="link-btn d-gon" onClick={tat} dang={ban}>{t.giu("tat")}</NutGui>}
