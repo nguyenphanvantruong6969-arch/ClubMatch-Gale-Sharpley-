@@ -123,7 +123,7 @@ export default async function Page({ searchParams }: {
             <label>
               <input type="checkbox" name="dong_y" value="1" required /> {t.giu("nhap.dongY")}
             </label>
-            <span className="hint">{t.giu("nhap.dongYChiTiet")} {nhap.giu("banner")}</span>
+            <span className="hint">{t.ghep((t, l) => `${t("nhap.dongYChiTiet")} ${nhap.o(l)("banner")}`)}</span>
           </div>
           <NutGui className="btn btn-primary">{t.giu("nhap.nut")}</NutGui>
         </form>

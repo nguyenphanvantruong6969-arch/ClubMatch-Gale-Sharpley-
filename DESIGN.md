@@ -389,14 +389,22 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    translated text or an address as a React `key` (the element would be rebuilt); keep codes in state, not sentences that are shown on screen.
    `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
    **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms). The words being read stay fully readable
-   until all the new ones have arrived; then the old words dissolve (110 ms) and the new ones rise 8 px into place (240 ms each) as a wave that spreads
-   from the VI / EN switch (at most 180 ms from the nearest word to the farthest), like the theme that opens from its own button. Truong tried a quieter version
-   on 2026-12-25 and could not tell it from an instant change, so it must stay plainly visible. Any block whose place changes
-   glides up or down to it (240 ms) instead of jumping; never sideways, which would widen the page on a phone. Only words fade: button fills, boxes and pictures hold still. Gliding blocks are already on screen, so they
-   start and end gently (ease-in-out), not ease-out as in L17. Only `opacity`, `translate` and, inside buttons, text `color` are animated. With reduced
-   motion nothing moves and there is no wave: the words only fade out (90 ms) and in (150 ms) where they are. Fonts for both scripts load while the browser is idle, so a switch never waits for a font.
-   `web/src/lib/ngon_ngu/muot.ts`; `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible
-   when they change, no block moving more than 12 px in one frame, no font loaded after the press.
+   until all the new ones have arrived; then the old words dissolve where they are (90 ms) and the new ones come up in the same place (200 ms).
+   Only words fade: button fills, boxes and pictures hold still. Only `opacity` and, inside buttons, text `color` are animated. With reduced motion the
+   words change at once. Fonts for both scripts load while the browser is idle, so a switch never waits for a font. `web/src/lib/ngon_ngu/muot.ts`;
+   `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible when they change, no block
+   moving more than 1 px, no font loaded after the press.
+   **Nothing changes place between VI and EN (NN2, Truong: «các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa»).**
+   Every button, row, card and heading has the same position and size in both languages. Each text cell reserves the room of the longer of its two
+   versions: the other version sits in an attribute and is drawn, hidden, in the same grid cell (`web/src/i18n/giu_cho.ts`, `web/src/app/giu_cho.css`), so it
+   holds at every width and text size without script, and screen readers, find-in-page and copy never meet it. When writing UI:
+   - Take `useTranslations` / `getTranslations` from `@/i18n/dich` / `@/i18n/dich_may_chu`, never from `next-intl`.
+   - Words on the page: `t.giu("key", { n })`. Joined words: `t.ghep((t) => ...)`. A paragraph with a link or bold words inside: `t.doan((t) => <>...</>)`,
+     once around the whole paragraph. Dates: `ngayGio(...).giu(d)`. A `<select>`: add `t.chon((t) => [...])` beside the label.
+     Plain `t()` is for attributes, metadata and `<option>`.
+   - Something shown in one language only still renders in the other, hidden (`data-an` on a chip).
+   - A link or bold word in the middle of a sentence may sit elsewhere in the line, because the two languages order words differently; its paragraph does not move.
+   `web/scripts/kiem-dung-yen.mjs` compares every element of every page in VI and EN in CI; `web/tests/nn2_giu_cho.test.ts` fails on words that reserve no room.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.
 10. **Verify, don't assume.** For a new component, measure in real Chromium in light and dark: document height,
     header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare

@@ -60,8 +60,8 @@ async function motTrang(t, v) {
     await t.goto(v[l], { waitUntil: "load" });
     await t.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
     await t.evaluate(() => Promise.race([document.fonts.ready, new Promise((x) => setTimeout(x, 2000))]));
-    // Phông tải theo bộ chữ: chữ ẩn của ngôn ngữ kia cũng cần phông của nó.
-    await t.waitForTimeout(v.ten.startsWith("soi/") ? 0 : 150);
+    // Phần tải sau (bản minh hoạ, <Suspense>) và phông của chữ ẩn: đợi tới khi số phần tử đứng yên.
+    await t.evaluate(async (nhip) => { for (let cu = -1, i = 0; i < 20; i++) { const n = document.querySelectorAll("*").length + (document.querySelector("template[id^='B:'], .mp-cho") ? Math.random() : 0); if (n === cu) return; cu = n; await new Promise((x) => setTimeout(x, nhip)); } }, v.ten.startsWith("soi/") ? 60 : 300);
     do2[l] = [await t.evaluate(doKhung, {}), await t.evaluate(doKhung, { mo: true })];
   }
   for (const [i, luc] of ["", " (mở hết)"].entries()) {
@@ -69,7 +69,7 @@ async function motTrang(t, v) {
     const ten = `${v.ten} ${v.rong}${luc}`;
     if (i && a.ds.length === do2.vi[0].ds.length) continue; // không có hàng gấp nào
     const kq = { ten, trang: v.ten, so: a.ds.length, lech: [], goc: [] };
-    if (a.ngang !== b.ngang) kq.goc.push(`tràn ngang VI ${a.ngang} EN ${b.ngang}`);
+    if (a.ngang > 0 || b.ngang > 0) kq.goc.push(`tràn ngang VI ${a.ngang} EN ${b.ngang}`);
     if (a.ds.length !== b.ds.length || a.ds.some((x, k) => x.the !== b.ds[k].the)) {
       const k = a.ds.findIndex((x, j) => x.the !== b.ds[j]?.the);
       kq.goc.push(`khác cấu trúc ở #${k}: ${a.ds[k]?.the} «${a.ds[k]?.chu}» / ${b.ds[k]?.the} «${b.ds[k]?.chu}»`);

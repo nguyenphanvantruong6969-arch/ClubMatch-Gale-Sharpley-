@@ -8,7 +8,7 @@ import "./KhoiHinh.css";
 // Vị trí tính trên khung 480 x 480, tâm (240, 240): logo đầu trang (Logo.tsx) phóng lớn.
 const VI_TRI: ReadonlyArray<readonly [number, number]> = [
   [304, 60], [122, 112], [174, 52], [358, 112], [404, 240],
-  [352, 368], [308, 428], [160, 428], [122, 368], [74, 240],
+  [352, 368], [320, 428], [148, 428], [122, 368], [74, 240],
 ];
 const NGUYEN_VONG = 3;
 

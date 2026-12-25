@@ -508,7 +508,7 @@
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
   @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); } }
   /* Menu nhảy trong trang học kỳ (UI4). */
-  .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .crumb { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block: var(--s-md) var(--s-xl); }
   .portal > .page-head { gap: var(--s-2xs); }
