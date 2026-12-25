@@ -101,11 +101,11 @@ describe("chữ cũ tan rồi chữ mới mới hiện", () => {
 });
 
 describe("khối bị xê dịch thì trượt", () => {
-  it("cả cụm trượt cùng nhau; khối chứa phần tử cố định thì không dịch", async () => {
+  it("cả cụm trượt cùng nhau, chỉ theo chiều dọc; khối chứa phần tử cố định thì không dịch", async () => {
     const { layChoDung, hienChu } = await import("@/lib/ngon_ngu/muot");
     hop.innerHTML = `<section id="a"><p id="a1">Một</p></section><section id="b"><p id="b1">Hai</p><div id="thanh" style="position: fixed">Ba</div></section>`;
     const y: Record<string, number> = { a: 10, a1: 10, b: 60, b1: 60, thanh: 90 };
-    for (const id of Object.keys(y)) hop.querySelector(`#${id}`)!.getBoundingClientRect = () => ({ top: y[id], bottom: y[id] + 20, left: 0, width: 50, height: 20 }) as DOMRect;
+    for (const id of Object.keys(y)) hop.querySelector(`#${id}`)!.getBoundingClientRect = () => ({ top: y[id], bottom: y[id] + 20, left: y[id], width: 50, height: 20 }) as DOMRect;
     const cu = layChoDung();
     for (const id of ["a", "a1", "b", "b1"]) y[id] += 30;
     hienChu(cu);

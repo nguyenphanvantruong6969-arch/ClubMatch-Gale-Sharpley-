@@ -11,7 +11,7 @@ export const TRUOT = 240;
 const NEN = 0.1;
 const TOI_DA = 600;
 
-type Cho = { x: number; y: number; boc: boolean };
+type Cho = { y: number; boc: boolean };
 /**
  * Chỗ đứng cũ của các khối đang thấy; `boc` = không dịch chính nó mà dịch từng phần bên trong: vì bên trong có phần tử `fixed` (sẽ bị kéo theo), hoặc vì nó cao hơn
  * màn hình (cả trang thành một tấm hình lớn, nặng cho điện thoại).
@@ -74,7 +74,7 @@ export function layChoDung(): ChoDung | null {
     if (s.position === "fixed") return true;
     const r = e.getBoundingClientRect();
     if (r.height > 0 && (r.bottom < -window.innerHeight / 2 || r.top > window.innerHeight * 1.5)) return false;
-    const cho: Cho = { x: r.left, y: r.top, boc: false };
+    const cho: Cho = { y: r.top, boc: false };
     if (s.display !== "contents" && s.display !== "inline") ra.set(e, cho);
     let coDinh = false;
     for (const c of e.children) coDinh = di(c) || coDinh;
@@ -91,23 +91,23 @@ export function hienChu(cu: ChoDung | null) {
   dungHet();
   if (!cu) return;
   const chu = chuDangThay().map((c) => ({ ...c, mau: c.nen ? getComputedStyle(c.el).color : "" }));
-  const truot: [Element, number, number][] = [];
-  // Mỗi khối chỉ trượt phần chênh so với khối bao nó, nên cả cụm đi cùng nhau.
-  const di = (e: Element, dx: number, dy: number) => {
+  const truot: [Element, number][] = [];
+  // Mỗi khối chỉ trượt phần chênh so với khối bao nó, nên cả cụm đi cùng nhau. Chỉ trượt theo chiều dọc: dịch ngang làm khối thò ra ngoài
+  // mép phải, và điện thoại sẽ nới cả trang ra theo (menu và đầu trang xê dịch).
+  const di = (e: Element, dy: number) => {
     const c = cu.get(e);
     if (c) {
-      const r = e.getBoundingClientRect();
-      const x = c.x - r.left, y = c.y - r.top;
-      if (!c.boc && Math.max(Math.abs(x - dx), Math.abs(y - dy)) >= 1 && Math.abs(y) < window.innerHeight) {
-        truot.push([e, x - dx, y - dy]);
-        [dx, dy] = [x, y];
+      const y = c.y - e.getBoundingClientRect().top;
+      if (!c.boc && Math.abs(y - dy) >= 1 && Math.abs(y) < window.innerHeight) {
+        truot.push([e, y - dy]);
+        dy = y;
       }
     }
-    for (const k of e.children) if (cu.has(k) || k.children.length) di(k, dx, dy);
+    for (const k of e.children) if (cu.has(k) || k.children.length) di(k, dy);
   };
-  for (const v of VUNG()) di(v, 0, 0);
+  for (const v of VUNG()) di(v, 0);
   // Đọc xong hết mới bắt đầu ghi: chỉ một lần dàn trang.
-  dichKhoi = truot.map(([e, x, y]) => e.animate({ translate: [`${x}px ${y}px`, "0px 0px"] }, { duration: TRUOT, easing: "cubic-bezier(0.3, 0, 0.2, 1)", composite: "add" }));
+  dichKhoi = truot.map(([e, y]) => e.animate({ translate: [`0px ${y}px`, "0px 0px"] }, { duration: TRUOT, easing: "cubic-bezier(0.3, 0, 0.2, 1)", composite: "add" }));
   mauChu = chu.map((c) => c.el.animate(c.nen ? [{ color: mo(c.mau) }, {}] : [{ opacity: NEN }, {}], { duration: HIEN, easing: "ease-out" }));
 }
 

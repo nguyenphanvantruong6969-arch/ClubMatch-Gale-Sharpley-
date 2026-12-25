@@ -390,7 +390,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
    **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms). The words being read stay fully readable
    until all the new ones have arrived; then the old words dissolve (90 ms), the new ones come up (200 ms), and any block whose place changes
-   glides there (240 ms) instead of jumping. Only words fade: button fills, boxes and pictures hold still. Gliding blocks are already on screen, so they
+   glides up or down to it (240 ms) instead of jumping; never sideways, which would widen the page on a phone. Only words fade: button fills, boxes and pictures hold still. Gliding blocks are already on screen, so they
    start and end gently (ease-in-out), not ease-out as in L17. Only `opacity`, `translate` and, inside buttons, text `color` are animated. With reduced
    motion the words change at once. Fonts for both scripts load while the browser is idle, so a switch never waits for a font.
    `web/src/lib/ngon_ngu/muot.ts`; `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible
