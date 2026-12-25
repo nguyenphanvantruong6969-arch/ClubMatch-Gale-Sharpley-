@@ -16,36 +16,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
       - run: npm ci
-      - run: npx next build
       - run: npx playwright install --with-deps chromium
-      - name: do
+      - name: that
+        run: |
+          node scripts/do-cho-ngon-ngu.mjs https://clubmatch-mauve.vercel.app --chi-do
+          for u in / /en /demo /hoi-dap /quyen-rieng-tu; do curl -s -o /dev/null -D /tmp/h -w "$u %{time_connect} %{time_starttransfer} %{time_total} %{size_download}\n" --compressed https://clubmatch-mauve.vercel.app$u; grep -i "x-vercel-id\|x-vercel-cache" /tmp/h; done
+      - run: npx next build > /tmp/b.log 2>&1 || tail -30 /tmp/b.log
+      - name: may
+        if: always()
         run: |
           npx next start -p 3000 > /tmp/next-start.log 2>&1 &
-          npx vitest run --config scripts/soi/vitest.config.ts > /tmp/soi.log 2>&1 || tail -30 /tmp/soi.log
-          node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out
-      - name: nn1
-        if: always()
-        run: node scripts/kiem-doi-ngon-ngu.mjs http://localhost:3000
-      - name: muot
-        if: always()
-        run: node scripts/do-muot-ngon-ngu.mjs http://localhost:3000
-      - name: anh
-        if: always()
-        run: |
-          cat > scripts/anh-tam.mjs <<'X'
-          import { chromium } from "playwright";
-          const b = await chromium.launch();
-          const G = "http://localhost:3000", S = `file://${process.cwd()}/scripts/soi/out/`;
-          const V = [["home-vi", G + "/", 1280], ["home-en", G + "/en", 1280], ["home360-en", G + "/en", 360], ["demo-en", G + "/en/demo", 1280], ["demo-vi", G + "/demo", 1280], ["faq360-en", G + "/en/faq", 360],
-            ["hk-en", S + "a_hk_open_en.html", 1280], ["hk-vi", S + "a_hk_open_vi.html", 1280], ["dk-en", S + "dk_chon_en.html", 360], ["gv-en", S + "c_home_chay_en.html", 768], ["goiy-en", S + "a_goiy_en.html", 1280]];
-          for (const [ten, u, w] of V) {
-            const c = await b.newContext({ viewport: { width: w, height: w < 500 ? 1500 : 1000 } });
-            if (u.startsWith("http")) await c.addCookies([{ name: "cm_dong_y", value: `v1.pt0.t${Math.floor(Date.now() / 1000)}`, url: G }]);
-            const p = await c.newPage(); await p.goto(u, { waitUntil: "load" }); await p.waitForTimeout(2500);
-            const x = (await p.screenshot({ type: "jpeg", quality: 55 })).toString("base64");
-            console.log(`ANH ${ten} ${x.length}`); for (let i = 0; i < x.length; i += 4000) console.log(`A|${ten}|${x.slice(i, i + 4000)}`);
-            await c.close();
-          }
-          await b.close();
-          X
-          node scripts/anh-tam.mjs
+          sleep 4
+          node scripts/do-cho-ngon-ngu.mjs http://localhost:3000 --chi-do
+          for u in / /en /demo /hoi-dap /quyen-rieng-tu; do curl -s -o /dev/null -w "$u %{time_starttransfer} %{time_total} %{size_download}\n" --compressed http://localhost:3000$u; done

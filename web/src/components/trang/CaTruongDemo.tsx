@@ -129,8 +129,7 @@ export default function CaTruongDemo() {
   const xong = vong === cuoi;
   const s = truong.students[chon];
   const chua = Object.values(kq.choiceRank).filter((x) => x === null).length;
-  const ten = t.raw("truong.clb") as string[];
-  const tenClb = (id: string) => ten[truong.clubs.findIndex((c) => c.id === id)];
+  const tenClb = (id: string, noi: { raw: (khoa: string) => unknown } = t) => (noi.raw("truong.clb") as string[])[truong.clubs.findIndex((c) => c.id === id)];
   const dangGiu = khung[vong][s.id]?.club ?? null;
   const loai = kq.events.flatMap((e) => (e.kind === "reject" && e.student === s.id && e.round <= vong ? [e] : []));
   // Lý do chỉ nói một lần, theo những bạn cuối cùng giữ chỗ, để không đổi giữa chừng.
@@ -177,14 +176,14 @@ export default function CaTruongDemo() {
       <p className="mp-phu">{t.giu("truong.doiLai")}</p>
       </div>
       <div className="mp-tra-loi" aria-live="polite">
-        <h3>{phieu && chon === ban ? t.giu(!dangGiu ? "truong.laBan" : xong ? "truong.laBanO" : "truong.laBanGiu", { club: dangGiu ? tenClb(dangGiu) : "" }) : dangGiu ? t.giu("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t.giu("truong.ban", { n: s.name })}</h3>
+        <h3>{phieu && chon === ban ? t.ghep((t) => t(!dangGiu ? "truong.laBan" : xong ? "truong.laBanO" : "truong.laBanGiu", { club: dangGiu ? tenClb(dangGiu, t) : "" })) : dangGiu ? t.ghep((t) => t("truong.banO", { n: s.name, club: tenClb(dangGiu, t) })) : t.giu("truong.ban", { n: s.name })}</h3>
         <ol className="mp-lo-trinh">
             {s.prefs.map((p) => {
               const r = loai.find((x) => x.club === p.club);
               const tt = r ? "loai" : dangGiu === p.club ? (xong ? "duoc" : "giu") : xong ? "thua" : "chua";
               return (
                 <li key={p.club} data-tt={tt}>
-                  <span className="mp-clb">{tenClb(p.club)}</span> <span className="mp-kq">{r && xong ? t.giu(`truong.vi.${lyDo(p.club)}`) : t.giu(`kq.${tt}`)}</span>
+                  <span className="mp-clb">{t.ghep((t) => tenClb(p.club, t))}</span> <span className="mp-kq">{r && xong ? t.giu(`truong.vi.${lyDo(p.club)}`) : t.giu(`kq.${tt}`)}</span>
                 </li>
               );
             })}

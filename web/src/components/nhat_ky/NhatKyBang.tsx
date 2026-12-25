@@ -17,7 +17,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
   tx: Dich;
   coMa: (khoa: string) => boolean;
 }) {
-  const nhan = (loai: "hanhDong" | "doiTuong", ma: string, tx: (k: string, v?: Record<string, string>) => string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : tx("maKhac", { ma }));
+  const nhan = (loai: "hanhDong" | "doiTuong" | "cot", ma: string, tx: (k: string, v?: Record<string, string>) => string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : tx("maKhac", { ma }));
   return (
     <>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s-md)", alignItems: "flex-start" }}>
@@ -54,7 +54,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
                     <ul>
                       {doi.map((x) => (
                         <li key={x.khoa}>{tx.doan((tx) => <><span aria-hidden="true">{DAU[x.kieu]} </span>
-                          <strong>{x.khoa}</strong>
+                          <strong>{nhan("cot", x.khoa, tx)}</strong>
                           {": "}
                           {x.kieu === "them" && <>{tx("them")} <code>{x.sau}</code></>}
                           {x.kieu === "xoa" && <>{tx("xoa")} <code>{x.truoc}</code></>}

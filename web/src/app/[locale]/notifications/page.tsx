@@ -15,7 +15,6 @@ import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
 import { docThongBao, khoaNoiDung, thamSoNoiDung } from "@/lib/thong_bao/du_lieu";
 import { daDocAction } from "./actions";
-import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
 
 export const dynamic = "force-dynamic";
@@ -54,7 +53,7 @@ export default async function Page({ searchParams }: {
       {chua_doc > 0 && (
         <form action={daDocAction} className="section-head">
           <input type="hidden" name="locale" value={locale} />
-          <Button type="submit" kieu="secondary">{t.giu("docHet")}</Button>
+          <NutGui className="btn btn-secondary">{t.giu("docHet")}</NutGui>
         </form>
       )}
       {muc.length === 0 ? (
