@@ -144,7 +144,7 @@ describe("giao diện", () => {
     });
     it(`${ten}: hiện sự khác biệt, không có nút ghi nào`, () => {
       const h = ve([dong(1)]);
-      expect(h).toContain("<strong>phase</strong>");
+      expect(h).toContain(`<strong>${m.cot.phase}</strong>`);
       expect(h).toContain("<code>SETUP</code>");
       expect(h).toContain("<code>OPEN</code>");
       expect(h).toContain("12/12/2026 08:00:00");

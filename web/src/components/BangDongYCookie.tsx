@@ -20,6 +20,7 @@ export default function BangDongYCookie() {
   const [daLuu, datDaLuu] = useState(false);
   const tieuDe = useRef<HTMLHeadingElement>(null);
   const moTuNut = useRef(false);
+  const bang = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // Đọc cookie và tín hiệu trình duyệt sau lần vẽ đầu (máy chủ không biết), nên dùng hẹn giờ 0 để không vẽ lệch khi hydrate.
@@ -59,10 +60,23 @@ export default function BangDongYCookie() {
     moTuNut.current = false;
   }, []);
 
+  // SL1: bảng tóm tắt nằm sát đáy, đúng chỗ thanh nút của phiếu đăng ký và của bản chạy thử. Ghi chiều cao của nó vào `--cookie-cao`
+  // để các thanh đó đứng ngay trên bảng (globals.css), không bị che. Phần cài đặt do người dùng tự mở nên không đẩy gì.
+  useEffect(() => {
+    const el = bang.current;
+    if (che !== "tomTat" || !el) return;
+    const goc = document.documentElement.style;
+    const dat = () => goc.setProperty("--cookie-cao", `${el.offsetHeight}px`);
+    dat();
+    const theo = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(dat);
+    theo?.observe(el);
+    return () => { theo?.disconnect(); goc.removeProperty("--cookie-cao"); };
+  }, [che]);
+
   // PX24: chọn xong là ẩn hẳn. Lời «đã lưu» chỉ dành cho trình đọc màn hình (mở từ chân trang), không chiếm chỗ trên trang.
   if (che === "an") return daLuu ? <p className="visually-hidden" role="status">{t("daLuu")}</p> : null;
   return (
-    <section className={che === "tomTat" ? "cookie-bar cookie-gon" : "cookie-bar"} aria-labelledby="ck-tieu-de">
+    <section ref={bang} className={che === "tomTat" ? "cookie-bar cookie-gon" : "cookie-bar"} aria-labelledby="ck-tieu-de">
       <div className="wrap cookie-in">
         <h2 id="ck-tieu-de" ref={tieuDe} tabIndex={-1}>
           {t("tieuDe")}
