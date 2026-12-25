@@ -72,6 +72,11 @@ export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> 
   const userIds = [...new Set([...(gv.data ?? []).map((g) => g.user_id)])];
   const ten = userIds.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${userIds.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
   const tenCua = new Map((ten.ok ? ten.data ?? [] : []).map((p) => [p.user_id, p.full_name]));
+  // GL4: giáo viên đăng nhập bằng mã email không có hồ sơ tên; hàm này trả tên hoặc email (chỉ quản trị). Chưa có hàm thì giữ cách cũ.
+  if (userIds.some((u) => !tenCua.get(u))) {
+    const ns = await rest.rpc<{ user_id: string; ten: string }[]>("ten_nhan_su", { p_org: term.org_id });
+    for (const x of ns.ok && Array.isArray(ns.data) ? ns.data : []) if (!tenCua.get(x.user_id)) tenCua.set(x.user_id, x.ten);
+  }
   const dem: Record<string, number> = {};
   for (const m of thanhVienNhom.data ?? []) dem[m.group_id] = (dem[m.group_id] ?? 0) + 1;
   const maHs = new Map((hs.data ?? []).map((h) => [h.id, h.student_code ?? h.id.slice(0, 8)]));
@@ -207,6 +212,11 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
   const uids = [...new Set((hs.data ?? []).map((h) => h.user_id))];
   const ten = uids.length ? await rest.select<{ user_id: string; full_name: string }>("profile", `user_id=in.(${uids.join(",")})&select=user_id,full_name`) : { ok: true as const, data: [], errors: [] as Loi[] };
   if (!ten.ok) return { ok: false, data: null, errors: ten.errors };
+  // GL4: học sinh trong danh sách trường không có hồ sơ (DT2), tên nằm ở roster_entry. Hồ sơ có tên thì ưu tiên hồ sơ.
+  const ds = await rest.select<{ claimed_by: string; full_name: string }>("roster_entry", `org_id=eq.${term.org_id}&claimed_by=not.is.null&select=claimed_by,full_name`);
+  if (!ds.ok) return { ok: false, data: null, errors: ds.errors };
+  const tenHs = new Map((ds.data ?? []).map((r) => [r.claimed_by, r.full_name]));
+  for (const p of ten.data ?? []) if (p.full_name) tenHs.set(p.user_id, p.full_name);
   const nop = new Set((phieu.data ?? []).map((p) => p.id));
   const dsChon = (clb.data ?? []).filter((c) => c.type === "SELECTIVE").map((c) => c.id);
   const tt = dsChon.length ? await rest.select<{ id: string; club_id: string; pass_mark: number }>("challenge", `club_id=in.(${dsChon.join(",")})&select=id,club_id,pass_mark`) : { ok: true as const, data: [], errors: [] as Loi[] };
@@ -230,7 +240,7 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
     ok: true, errors: [],
     data: {
       giuCho,
-      buoi: buoi.data ?? [], clb: clb.data ?? [], hocSinh: hs.data ?? [], ten: new Map((ten.data ?? []).map((p) => [p.user_id, p.full_name])),
+      buoi: buoi.data ?? [], clb: clb.data ?? [], hocSinh: hs.data ?? [], ten: tenHs,
       phieu: phieu.data ?? [], nguyenVong: (nv.data ?? []).filter((v) => nop.has(v.registration_id)),
       huyChuong: (hc.data ?? []).filter((m) => nop.has(m.registration_id)),
       diem: banDoDiem(tt.data ?? [], sc.data ?? []),

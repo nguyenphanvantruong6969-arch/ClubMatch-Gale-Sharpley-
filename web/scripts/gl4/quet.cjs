@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- tập lệnh CommonJS chạy tay */
 // GL4: mở mọi trang theo từng vai trên máy thử (chay.sh), ghi mã HTTP, lỗi trình duyệt, tràn ngang, tên bỏ trống.
 //   node web/scripts/gl4/quet.cjs <thư mục phiên> <tệp cấu hình JSON> [rộng...]
 // Cấu hình: { "vai": { "<tên tệp phiên>": ["/duong", ...] } }. Phiên là storageState của Playwright trong <thư mục phiên>.
