@@ -69,6 +69,11 @@ describe("lỗi 3: thanh nút dính đáy đứng trên bảng cookie", () => {
     const css = readFileSync(`${WEB}src/app/globals.css`, "utf8");
     for (const lop of ["action-bar", "demo-dock"]) expect(new RegExp(`\\.${lop} \\{[^}]*inset-block-end: var\\(--cookie-cao, 0px\\)`).test(css), lop).toBe(true);
   });
+  it("hiệu ứng vào trang không dịch chuyển trang có thanh dính đáy (phần tử đang dịch chuyển kéo thanh xuống cuối trang)", () => {
+    const css = readFileSync(`${WEB}src/app/motion.css`, "utf8");
+    expect(css).toMatch(/main > :has\(\.action-bar\) \{ animation-name: cm-page-fade; \}/);
+    expect(/@keyframes cm-page-fade \{([^}]*)\}/.exec(css)?.[1]).toMatch(/^ from \{ opacity: 0\.4; $/);
+  });
 });
 
 describe("lỗi 6: nhật ký gọi tên cột bằng chữ thường ngày", () => {

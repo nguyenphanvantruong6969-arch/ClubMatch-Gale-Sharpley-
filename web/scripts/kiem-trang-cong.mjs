@@ -62,9 +62,12 @@ async function bangTrinhDuyet() {
         const ctx = await td.newContext({ viewport: { width: rong, height: rong < 500 ? 640 : 800 }, locale: lang === "vi" ? "vi-VN" : "en-GB" });
         await ctx.addCookies([{ name: "__Secure-neon-auth.session_token", value: phien, domain: "localhost", path: "/", secure: true, httpOnly: true }]);
         const p = await ctx.newPage();
+        /** Khung chờ đã mang sẵn tiêu đề thật, nên phải đợi khung chờ biến mất thì mới là trang có dữ liệu. */
         const mo = async (duong) => {
           await p.goto(GOC + theo(lang, duong), { waitUntil: "load" });
           await p.locator("h1").first().waitFor();
+          await p.waitForFunction(() => !document.querySelector('main [class*="skel"]'), null, { timeout: 10000 })
+            .catch(() => can(false, `[${ten}] ${duong}: khung chờ không biến mất`));
         };
         const chup = (t) => (anh ? p.screenshot({ path: join(anh, `${t}_${rong}_${lang}.png`) }) : null);
         if (traLoi) {
@@ -81,9 +84,10 @@ async function bangTrinhDuyet() {
         const n = await vao(`${vai}.OPEN`);
         await n.mo("/thong-bao");
         const nut = n.p.getByRole("button", { name: m.thongBao.docHet });
-        can(await nut.count() === 1, `[${ten}] ${vai}: trang Thông báo mở được khi còn tin chưa đọc`);
+        const coNut = await nut.waitFor({ timeout: 8000 }).then(() => true, () => false);
+        can(coNut, `[${ten}] ${vai}: trang Thông báo mở được khi còn tin chưa đọc`);
         await n.chup(`thong-bao-${vai}`);
-        if (await nut.count()) await Promise.all([n.p.waitForResponse((r) => r.request().method() === "POST"), nut.click()]);
+        if (coNut) await Promise.all([n.p.waitForResponse((r) => r.request().method() === "POST"), nut.click()]);
         can(!maTho(await chuTrang(n.p)).length && !(await n.p.getByText(m.errors.trang.title).count()), `[${ten}] ${vai}: đánh dấu đã đọc không làm hỏng trang`);
         await n.xong();
       }
@@ -118,7 +122,9 @@ async function bangTrinhDuyet() {
       /** Nút không bị gì đè lên: điểm giữa nút phải thuộc về chính nút. */
       const thay = (l) => l.evaluate((e) => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); });
       const vi_tri = () => s.p.evaluate(() => { const h = (c) => document.querySelector(c)?.getBoundingClientRect(); return { bar: h(".action-bar"), ck: h(".cookie-bar"), cao: innerHeight }; });
-      await s.p.waitForTimeout(200);
+      // Đo sớm, khi hiệu ứng vào trang (220 ms) còn chạy: thanh nút phải đứng đúng chỗ ngay từ đầu.
+      await tiep.waitFor();
+      await s.p.waitForTimeout(60);
       const v1 = await vi_tri();
       can(v1.bar.bottom <= v1.ck.top + 1 && v1.bar.top > v1.cao * 0.3 && await thay(tiep) && await thay(s.p.locator(".action-bar .link-btn")), `[${ten}] bảng cookie không che thanh nút (thanh ${Math.round(v1.bar.top)}–${Math.round(v1.bar.bottom)}, bảng từ ${Math.round(v1.ck.top)}, màn hình ${v1.cao})`);
       // Chưa chọn câu lạc bộ nào thì chưa đi tiếp được, và trang nói vì sao.
@@ -163,7 +169,7 @@ async function bangTrinhDuyet() {
         const n = await vao(`${vai}.OPEN`);
         const ds = [];
         for (const x of TRANG.filter((y) => y.vai === vai)) {
-          await n.p.goto(GOC + theo(lang, x.duong), { waitUntil: "load" });
+          await n.mo(x.duong);
           const du = await tran(n.p);
           if (du > 0) ds.push(`${x.duong} (+${du}px)`);
         }

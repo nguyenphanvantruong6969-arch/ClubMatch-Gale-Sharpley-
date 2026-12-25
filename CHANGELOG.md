@@ -6,6 +6,7 @@
 - Trang Thông báo không còn báo «Trang này đang gặp lỗi» khi có tin chưa đọc (học sinh, giáo viên, quản trị). Nguyên nhân: trang dựng ở máy chủ dùng một nút có gắn hàm `onClick`. Nút chung `Button` nay chỉ gắn hàm khi có việc để làm, nên trang khác không thể vấp lại.
 - Chuyển giai đoạn xong, quản trị đọc được «Học kỳ đã chuyển sang nhận đăng ký.» thay vì mã `hocKy.chiTiet.ketQuaChuyen`. Nguyên nhân: tham số có chữ hoa (`giaiDoan`) bị lọc mất trên đường đi.
 - Bảng cookie không còn che thanh «Quay lại / Tiếp tục» của phiếu đăng ký: khi bảng đang hiện, thanh nút đứng ngay trên bảng; trả lời xong thì về sát đáy. Thanh nút của bản chạy thử cũng vậy.
+- Thanh nút của phiếu đăng ký đứng đúng chỗ ngay khi trang vừa mở, không còn rơi xuống cuối trang trong 0,2 giây đầu (`web/src/app/motion.css`: trang có thanh này chỉ mờ dần, không trượt).
 - Nhật ký thao tác gọi tên cột bằng chữ thường ngày ở cả hai ngôn ngữ («Lúc tạo», «Mã học sinh»), đủ mọi cột và khoá mà nhật ký có thể ghi. Giá trị bên cạnh giữ nguyên như đã ghi.
 - Chưa chọn câu lạc bộ nào thì nút «Tiếp tục» khoá và nói rõ lý do ngay trên nút. Buổi không có câu lạc bộ nào thì vẫn đi qua được.
 - `web/src/app/[locale]/notifications/page.tsx`, `web/src/components/ui/Button.tsx`, `web/src/lib/portal/dieu_huong.ts`, `web/src/components/BangDongYCookie.tsx`, `web/src/app/globals.css`, `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/messages/{vi,en}.json`, `DESIGN.md`, `.github/workflows/web.yml`.
