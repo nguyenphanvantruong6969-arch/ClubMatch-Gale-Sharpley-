@@ -3,7 +3,7 @@
 // CK1: hộp đồng ý cookie và đo lường. Hiện khi CHƯA có lựa chọn hợp lệ; nút «Cài đặt cookie» ở chân trang mở lại.
 // Từ chối và chấp nhận cùng kiểu, cùng cỡ, cạnh nhau (không đẩy người dùng bấm «đồng ý»); không có ô nào được tick sẵn.
 // Không chặn trang (không phải hộp thoại bắt buộc): người dùng vẫn đọc và dùng trang khi chưa trả lời, và khi đó đo lường tắt.
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import {
@@ -60,21 +60,19 @@ export default function BangDongYCookie() {
   }, []);
 
   // PX24: chọn xong là ẩn hẳn. Lời «đã lưu» chỉ dành cho trình đọc màn hình (mở từ chân trang), không chiếm chỗ trên trang.
-  if (che === "an") return daLuu ? <p className="visually-hidden" role="status">{t("daLuu")}</p> : null;
+  if (che === "an") return daLuu ? <p className="visually-hidden" role="status">{t.giu("daLuu")}</p> : null;
   return (
     <section className={che === "tomTat" ? "cookie-bar cookie-gon" : "cookie-bar"} aria-labelledby="ck-tieu-de">
       <div className="wrap cookie-in">
         <h2 id="ck-tieu-de" ref={tieuDe} tabIndex={-1}>
-          {t("tieuDe")}
+          {t.giu("tieuDe")}
         </h2>
         {che === "tomTat" ? (
-          <p>
-            {t("tomTat")} {t("treEm")} {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
-          </p>
+          <p>{t.doan((t) => <>{t("tomTat")} {t("treEm")} {t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}</>)}</p>
         ) : (
           <>
-            <p>{t("moTa")}</p>
-            <p className="muted small">{t("treEm")}</p>
+            <p>{t.giu("moTa")}</p>
+            <p className="muted small">{t.giu("treEm")}</p>
           </>
         )}
         {che === "tuyChon" && (
@@ -82,8 +80,8 @@ export default function BangDongYCookie() {
             <label className="cookie-hang">
               <input type="checkbox" checked disabled />
               <span>
-                <strong>{t("thietYeu")}</strong>
-                <span className="muted small">{t("thietYeuMoTa")}</span>
+                <strong>{t.giu("thietYeu")}</strong>
+                <span className="muted small">{t.giu("thietYeuMoTa")}</span>
               </span>
             </label>
             <label className="cookie-hang">
@@ -94,29 +92,29 @@ export default function BangDongYCookie() {
                 onChange={(e) => datPhanTich(e.target.checked)}
               />
               <span>
-                <strong>{t("doLuong")}</strong>
-                <span className="muted small">{gpc ? t("gpc") : t("doLuongMoTa")}</span>
+                <strong>{t.giu("doLuong")}</strong>
+                <span className="muted small">{gpc ? t.giu("gpc") : t.giu("doLuongMoTa")}</span>
               </span>
             </label>
           </div>
         )}
         {che === "tuyChon" && (
-          <p className="muted small">{t.rich("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}</p>
+          <p className="muted small">{t.giu("chinhSach", { privacy: (c) => <Link href="/privacy">{c}</Link> })}</p>
         )}
         <div className="cookie-nut">
           <button type="button" className="btn btn-secondary" onClick={() => luu(false)}>
-            {t("tuChoi")}
+            {t.giu("tuChoi")}
           </button>
           <button type="button" className="btn btn-secondary" onClick={() => luu(!gpc)}>
-            {t("chapNhan")}
+            {t.giu("chapNhan")}
           </button>
           {che === "tomTat" ? (
             <button type="button" className="link-btn" onClick={() => datChe("tuyChon")}>
-              {t("tuyChon")}
+              {t.giu("tuyChon")}
             </button>
           ) : (
             <button type="button" className="btn btn-secondary" onClick={() => luu(phanTich && !gpc)}>
-              {t("luu")}
+              {t.giu("luu")}
             </button>
           )}
         </div>

@@ -1,6 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { layPhien } from "@/lib/auth/phien";
 import type { Rest } from "@/lib/db/rest";
 import { coBuoi, KHOA_TIN, LY_DO_MAX, soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";

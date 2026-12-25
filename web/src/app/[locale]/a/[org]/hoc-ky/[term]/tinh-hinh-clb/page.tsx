@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HangClb from "@/components/ho_so/HangClb";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -21,12 +22,11 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const r = await docTinhHinh(p.rest, term);
@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
     <>
       <LienKet className="crumb" href={`${goc}/phan-bo`}>← {h.data.name}</LienKet>
       <div className="page-head">
-        <h1>{t("tinhHinh.tieuDe")}</h1>
+        <h1>{t.giu("tinhHinh.tieuDe")}</h1>
       </div>
     </>
   );
@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
     return (
       <div className="wrap page portal">
         {dau}
-        <ThongBao loai="info" tieuDe={loi?.code === "sai_giai_doan_cho" ? t("tinhHinh.chuaCongBo") : moTaLoi(tt, loi, coMa)} />
+        <ThongBao loai="info" tieuDe={loi?.code === "sai_giai_doan_cho" ? t.giu("tinhHinh.chuaCongBo") : t.ghep((tt) => moTaLoi(tt as never, loi, coMa))} />
       </div>
     );
   }
@@ -52,13 +52,13 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   const canXem = clb.filter((c) => c.co.length > 0);
   const conLai = clb.filter((c) => c.co.length === 0);
   const hang = (c: ClbTinhHinh) => (
-    <HangClb key={c.id} ten={c.name} href={`${goc}/ho-so-clb/${c.id}`} tiLe={phanTram(c.ti_le)} nhanTiLe={t("tinhHinh.coMat")} trong={t("tinhHinh.chuaDiemDanh")}
-      phu={[c.buoi, t("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 ? t("tinhHinh.soBuoi", { n: c.so_buoi }) : null,
-        c.buoi_cuoi ? t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi, locale) }) : null]}>
+    <HangClb key={c.id} ten={c.name} href={`${goc}/ho-so-clb/${c.id}`} tiLe={phanTram(c.ti_le)} nhanTiLe={t.giu("tinhHinh.coMat")} trong={t.giu("tinhHinh.chuaDiemDanh")}
+      phu={[c.buoi, t.giu("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 ? t.giu("tinhHinh.soBuoi", { n: c.so_buoi }) : null,
+        c.buoi_cuoi ? t.ghep((t, l) => t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi!, l) })) : null]}>
       {c.co.length > 0 && (
         <>
-          <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>
-          <LienKet className="cham" href={`${goc}/diem-danh/${c.id}`} aria-label={`${t("tinhHinh.xemDiemDanh")} ${c.name}`}>{t("tinhHinh.xemDiemDanh")}</LienKet>
+          <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t.giu(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>
+          <LienKet className="cham" href={`${goc}/diem-danh/${c.id}`} aria-label={`${t("tinhHinh.xemDiemDanh")} ${c.name}`}>{t.giu("tinhHinh.xemDiemDanh")}</LienKet>
         </>
       )}
     </HangClb>
@@ -66,19 +66,19 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   return (
     <div className="wrap page portal">
       {dau}
-      {clb.length === 0 ? <EmptyState tieuDe={t("tinhHinh.khongCoClb")} /> : (
+      {clb.length === 0 ? <EmptyState tieuDe={t.giu("tinhHinh.khongCoClb")} /> : (
         <>
           <section className="section" aria-labelledby="th-can-xem">
-            <h2 id="th-can-xem">{canXem.length > 0 ? t("tinhHinh.canXem", { n: canXem.length }) : t("tinhHinh.khongCanXem")}</h2>
+            <h2 id="th-can-xem">{canXem.length > 0 ? t.giu("tinhHinh.canXem", { n: canXem.length }) : t.giu("tinhHinh.khongCanXem")}</h2>
             {canXem.length > 0 && <ul className="hang-ds">{canXem.map(hang)}</ul>}
             <details className="gy-mo">
-              <summary>{t("tinhHinh.cachTinh")}</summary>
-              <ul className="gy-cach">{(["lau", "giam", "vang", "luuY"] as const).map((k) => <li key={k}>{t(`tinhHinh.cach.${k}`)}</li>)}</ul>
+              <summary>{t.giu("tinhHinh.cachTinh")}</summary>
+              <ul className="gy-cach">{(["lau", "giam", "vang", "luuY"] as const).map((k) => <li key={k}>{t.giu(`tinhHinh.cach.${k}`)}</li>)}</ul>
             </details>
           </section>
           {conLai.length > 0 && (
             <div className="hang-gap-ds" style={{ maxInlineSize: "none" }}>
-              <HangGap nhom="th" ten={t("tinhHinh.conLai", { n: conLai.length })}>
+              <HangGap nhom="th" ten={t.giu("tinhHinh.conLai", { n: conLai.length })}>
                 <ul className="hang-ds">{conLai.map(hang)}</ul>
               </HangGap>
             </div>

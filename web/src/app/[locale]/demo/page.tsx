@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
 import DemoClient from "@/components/demo/DemoClient";
 import TinNhanKhach from "@/components/TinNhanKhach";
@@ -16,8 +16,8 @@ export default function Page() {
   return (
     <div className="wrap page">
       <div className="page-head">
-        <h1>{m("/demo.title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{m.giu("/demo.title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
       <TinNhanKhach ns={NS_TRANG.demo}>
         <DemoClient />

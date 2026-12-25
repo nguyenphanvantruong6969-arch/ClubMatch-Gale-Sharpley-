@@ -1,6 +1,7 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -26,16 +27,16 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const coMa = (k: string) => t.has(k as never);
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const ds = await docTongQuanCho(p.rest, term);
-  if (!ds.ok) return <TrangCan tieuDe={t("cho.tieuDe")} noiDung={moTaLoi(tt, ds.errors[0], coMa)} />;
+  if (!ds.ok) return <TrangCan tieuDe={t.giu("cho.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], coMa))} />;
   const clb = ds.data ?? [];
   const hk = h.data;
   const mo = moChoGiaiDoan(hk.phase);
@@ -44,24 +45,24 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.name}</LienKet>
       <div className="page-head">
-        <h1>{t("cho.tieuDe")}</h1>
-        <p className="lede">{t("cho.lede", { gio: HAN_LOI_MOI_GIO })}</p>
+        <h1>{t.giu("cho.tieuDe")}</h1>
+        <p className="lede">{t.giu("cho.lede", { gio: HAN_LOI_MOI_GIO })}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
-      {!mo && <ThongBao loai="info" tieuDe={t("cho.ngoaiGiaiDoan")} />}
-      {clb.length === 0 ? <p>{t("cho.trong")}</p> : (
+      <FlashView flash={flash} t={tt} coMa={coMa} />
+      {!mo && <ThongBao loai="info" tieuDe={t.giu("cho.ngoaiGiaiDoan")} />}
+      {clb.length === 0 ? <p>{t.giu("cho.trong")}</p> : (
         <div className="table-wrap">
           <table className="progress-table">
-            <caption className="visually-hidden">{t("cho.tieuDe")}</caption>
+            <caption className="visually-hidden">{t.giu("cho.tieuDe")}</caption>
             <thead>
               <tr>
-                <th scope="col">{t("cho.cot.clb")}</th>
-                <th scope="col" className="cot-so">{t("cho.cot.sucChua")}</th>
-                <th scope="col" className="cot-so">{t("cho.cot.dangGiu")}</th>
-                <th scope="col" className="cot-so">{t("cho.cot.moiMo")}</th>
-                <th scope="col" className="cot-so">{t("cho.cot.daNhan")}</th>
-                <th scope="col" className="cot-so">{t("cho.cot.conCho")}</th>
-                <th scope="col"><span className="visually-hidden">{t("cho.cot.thaoTac")}</span></th>
+                <th scope="col">{t.giu("cho.cot.clb")}</th>
+                <th scope="col" className="cot-so">{t.giu("cho.cot.sucChua")}</th>
+                <th scope="col" className="cot-so">{t.giu("cho.cot.dangGiu")}</th>
+                <th scope="col" className="cot-so">{t.giu("cho.cot.moiMo")}</th>
+                <th scope="col" className="cot-so">{t.giu("cho.cot.daNhan")}</th>
+                <th scope="col" className="cot-so">{t.giu("cho.cot.conCho")}</th>
+                <th scope="col"><span className="visually-hidden">{t.giu("cho.cot.thaoTac")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -82,9 +83,9 @@ export default async function Page({ params, searchParams }: {
                           <input type="hidden" name="org" value={org} />
                           <input type="hidden" name="term" value={term} />
                           <input type="hidden" name="club" value={c.club_id} />
-                          <NutGui className="link-btn">{t("cho.moiTiep", { n: trong })}</NutGui>
+                          <NutGui className="link-btn">{t.giu("cho.moiTiep", { n: trong })}</NutGui>
                         </form>
-                      ) : <span className="muted">{trong > 0 ? t("cho.hetNguoiCho") : t("cho.du")}</span>}
+                      ) : <span className="muted">{trong > 0 ? t.giu("cho.hetNguoiCho") : t.giu("cho.du")}</span>}
                     </td>
                   </tr>
                 );

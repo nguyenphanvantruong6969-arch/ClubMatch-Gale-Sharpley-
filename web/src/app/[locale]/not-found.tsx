@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { Link } from "@/i18n/navigation";
 
 export default function NotFound() {
@@ -6,11 +6,11 @@ export default function NotFound() {
   return (
     <div className="wrap page">
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("body")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("body")}</p>
         <p>
           <Link href="/" className="link-btn">
-            {t("home")}
+            {t.giu("home")}
           </Link>
         </p>
       </div>

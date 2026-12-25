@@ -58,7 +58,7 @@ describe("LamBai: màn hình ban đầu (chưa gọi mạng)", () => {
 
 describe("messages lamBai", () => {
   const nguon = readFileSync(new URL("../src/components/lam_bai/LamBai.tsx", import.meta.url), "utf-8");
-  const khoa = [...new Set([...nguon.matchAll(/\bt\("([a-zA-Z.]+)"/g)].map((m) => m[1]))];
+  const khoa = [...new Set([...nguon.matchAll(/\bt(?:\.giu)?\("([a-zA-Z.]+)"/g)].map((m) => m[1]))];
   const tra = (m: unknown, k: string) => k.split(".").reduce<unknown>((o, p) => (o as Record<string, unknown> | undefined)?.[p], m);
   it("quét được đủ khóa (chống quét rỗng)", () => expect(khoa.length).toBeGreaterThan(30));
   it.each([["vi", vi], ["en", en]] as const)("%s: mọi khóa mà LamBai dùng đều có chữ", (_n, m) => {

@@ -3,6 +3,7 @@
 @import "./bam.css";
 @import "./motion.css";
 @import "./ui.css";
+@import "./giu_cho.css";
 
 /* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
 @theme inline {
@@ -161,7 +162,7 @@
     .lang-switch:has(a:last-child[aria-current="true"])::before { translate: 100% 0; }
     .lang-switch a[aria-current="true"] { background-color: transparent; }
     @media (prefers-reduced-motion: no-preference) {
-      .lang-switch::before { transition: translate 240ms var(--ease-out); }
+      .lang-switch::before { transition: translate 200ms var(--ease-out); }
       .lang-switch a { transition: --bam var(--t-fast) linear, color 150ms ease-out; }
     }
   }
@@ -230,6 +231,7 @@
   .draft-banner {
     display: flex; gap: var(--s-sm); align-items: flex-start; padding: var(--s-sm) var(--s-md); border-radius: var(--r-md);
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border); margin-block-end: var(--s-lg);
+    > svg { flex: none; }
   }
 
   /* ---------- Chips, Result Block, Lottery Stub ---------- */
@@ -506,7 +508,7 @@
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
   @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); } }
   /* Menu nhảy trong trang học kỳ (UI4). */
-  .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .crumb { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block: var(--s-md) var(--s-xl); }
   .portal > .page-head { gap: var(--s-2xs); }

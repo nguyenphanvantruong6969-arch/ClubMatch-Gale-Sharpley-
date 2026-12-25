@@ -3,7 +3,7 @@
  * F3/A3: nút "Chi tiết" cạnh mỗi thẻ CLB ở bước chọn, mở một hộp thoại (thẻ <dialog> gốc, showModal):
  * Escape đóng, focus trả về nút đã mở. Chỉ hiển thị; không đổi lựa chọn, nguyện vọng hay dữ liệu gửi đi.
  */
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { Fragment, useId, useRef } from "react";
 import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
 import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
@@ -31,7 +31,7 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
   return (
     <>
       <button ref={nut} type="button" className="link-btn tile-more" aria-haspopup="dialog" aria-label={t("moNhan", { ten: ct.ten })} onClick={mo}>
-        {t("mo")}
+        {t.giu("mo")}
       </button>
       <dialog
         ref={hop}
@@ -42,35 +42,35 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
       >
         <div className="sheet-body">
           <h2 ref={tieuDe} tabIndex={-1} id={`${id}-ten`} className="sheet-title">{ct.ten}</h2>
-          <p><span className={`chip chip-${ct.loai.toLowerCase()}`}>{tl(`loai.${ct.loai}` as never)}</span></p>
-          <p className={ct.moTa ? undefined : "muted"}>{ct.moTa || t("khongMoTa")}</p>
+          <p><span className={`chip chip-${ct.loai.toLowerCase()}`}>{tl.giu(`loai.${ct.loai}` as never)}</span></p>
+          <p className={ct.moTa ? undefined : "muted"}>{ct.moTa || t.giu("khongMoTa")}</p>
           <dl className="sheet-facts">
             {ct.gioiThieu?.map((g) => (
               <Fragment key={g.khoa}>
-                <dt>{t(g.khoa)}</dt>
+                <dt>{t.giu(g.khoa)}</dt>
                 <dd>{g.chu}</dd>
               </Fragment>
             ))}
             {!xemTruoc && (
               <>
-                <dt>{t("sucChua")}</dt>
-                <dd>{ct.sucChuaPhong === null ? t("khongRo") : t("soCho", { n: ct.sucChuaPhong })}</dd>
+                <dt>{t.giu("sucChua")}</dt>
+                <dd>{ct.sucChuaPhong === null ? t.giu("khongRo") : t.giu("soCho", { n: ct.sucChuaPhong })}</dd>
               </>
             )}
             {xemTruoc?.soCho && (
               <>
-                <dt>{t(xemTruoc.soCho.khoa)}</dt>
-                <dd>{t("soCho", { n: xemTruoc.soCho.n })}</dd>
+                <dt>{t.giu(xemTruoc.soCho.khoa)}</dt>
+                <dd>{t.giu("soCho", { n: xemTruoc.soCho.n })}</dd>
               </>
             )}
             {ct.tuyenChon && !xemTruoc && (
               <>
-                <dt>{t("thuThach")}</dt>
-                <dd>{ct.thuThach && ct.thuThach !== "sauKhiChon" ? t("khungGio", { mo: ct.thuThach.mo, dong: ct.thuThach.dong }) : t("sauKhiChon")}</dd>
+                <dt>{t.giu("thuThach")}</dt>
+                <dd>{ct.thuThach && ct.thuThach !== "sauKhiChon" ? t.giu("khungGio", { mo: ct.thuThach.mo, dong: ct.thuThach.dong }) : t.giu("sauKhiChon")}</dd>
               </>
             )}
           </dl>
-          <button type="button" className="link-btn" onClick={dong}>{t("dong")}</button>
+          <button type="button" className="link-btn" onClick={dong}>{t.giu("dong")}</button>
         </div>
       </dialog>
     </>

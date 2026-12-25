@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { coGiu } from "../src/i18n/giu_cho";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import ViecCanLam from "../src/components/viec_can_lam/ViecCanLam";
@@ -85,11 +86,11 @@ describe("gomViecCanLam: mọi tổ hợp phiếu x thử thách", () => {
 });
 
 type Msg = Record<string, unknown>;
-const dich = (m: Msg) => (khoa: string, p?: Record<string, string | number>) => {
+const dich = (m: Msg) => coGiu((khoa: string, p?: Record<string, string | number>) => {
   const s = khoa.split(".").reduce<unknown>((o, k) => (o as Msg | undefined)?.[k], m) as string | undefined;
   if (s === undefined) throw new Error(`thiếu khóa viecCanLam.${khoa}`);
   return Object.entries(p ?? {}).reduce((a, [k, v]) => a.replace(`{${k}}`, String(v)), s);
-};
+}).long;
 
 describe("giao diện", () => {
   const dong = T0 + 5 * H;

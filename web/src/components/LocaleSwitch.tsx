@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type MouseEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { usePathname } from "next/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { doiNgonNgu } from "@/lib/ngon_ngu/doi";

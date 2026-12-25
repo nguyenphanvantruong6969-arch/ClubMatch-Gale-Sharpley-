@@ -12,7 +12,7 @@ const MAY = [{ ten: "thường", cpu: 1 }, { ten: "chậm", cpu: 4, mang: { offl
 /** Máy chậm chỉ đo trang nhiều phần tử nhất và trang nhiều chữ nhất, để cả lượt đo khoảng một phút. */
 const TRANG = [["/", "/en", true], ["/quyen-rieng-tu", "/en/privacy", true], ["/demo", "/en/demo"], ["/hoi-dap", "/en/faq"]];
 /** Nút phản ứng (ms); độ đậm của chữ lúc thay (0 tới 1); bước nhảy của một khối trong một khung (px, máy thường); phông tải sau khi bấm; chữ mờ quá nửa trong bao lâu (ms). */
-const MUC = { nut: 100, dam: 0.2, nhay: 12, phong: 0, mo: { thường: 350, chậm: 650 } };
+const MUC = { nut: 100, dam: 0.2, nhay: 1, phong: 0, mo: { thường: 350, chậm: 650 } };
 
 const may = await chromium.launch();
 const loi = [];
@@ -35,35 +35,41 @@ const nut = async (t, l) => {
 const ghi = (t) => t.evaluate(() => {
   const mang = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
   const thay = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
-  const khoi = [...document.querySelectorAll("main *")].filter((e) => mang(e) && thay(e) && !e.closest("svg, option, script")).slice(0, 80);
-  const dam = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return o; };
+  // Chữ nằm trong ô giữ chỗ (chu-n, chu-t): lấy phần tử có khung gần nhất. Bỏ bản ẩn của ngôn ngữ kia.
+  const khung = (e) => { let x = e; while (x && getComputedStyle(x).display === "contents") x = x.parentElement; return x; };
+  const khoi = [...new Set([...document.querySelectorAll("main *")].filter((e) => mang(e) && !e.closest("svg, option, script, chu-b")).map(khung))].filter((e) => thay(e) && e.checkVisibility({ visibilityProperty: true })).slice(0, 80);
+  // Chỗ đứng chỉ xét khối: liên kết hay chữ đậm giữa câu có thể sang dòng khác, vì hai ngôn ngữ xếp từ khác nhau.
+  const laKhoi = khoi.map((e) => getComputedStyle(e).display !== "inline");
+  // Độ đậm: độ mờ của mọi lớp bọc nhân độ trong của màu chữ (chữ trong nút mờ bằng màu).
+  const dam = (e) => { let o = Number(/(?:\/|rgba\(.*,) ?([\d.]+)\)$/.exec(getComputedStyle(e).color)?.[1] ?? 1); for (let x = e; x; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return o; };
   const g = (window.__g = { khung: [], dai: [], phong: [], doi: [], bam: 0, chay: true });
   const nutChon = () => [...document.querySelectorAll(".lang-switch a[aria-current=true]")].map((a) => a.lang).join();
   addEventListener("pointerdown", () => { g.bam ||= performance.now(); g.nut0 ??= nutChon(); }, { capture: true });
   // Chữ thay trong một khung: đọc độ đậm ngay lúc đó, trước khi vẽ.
-  new MutationObserver((ds) => { const d = ds.find((x) => x.type === "characterData" && khoi.includes(x.target.parentElement)); if (d) g.doi.push({ t: performance.now(), dam: Math.max(...khoi.filter((e) => e.isConnected).slice(0, 25).map(dam)) }); })
+  new MutationObserver((ds) => { const d = [...new Set(ds.map((x) => x.target.parentElement).filter((e) => e && !e.closest("chu-b")).map(khung))].filter((e) => khoi.includes(e)).slice(0, 25); if (d.length) { const x = d.map((e) => [dam(e), e.textContent.slice(0, 40)]).sort((a, b) => b[0] - a[0])[0]; g.doi.push({ t: performance.now(), dam: x[0], chu: x[1] }); } })
     .observe(document.querySelector("main"), { characterData: true, subtree: true });
   try { new PerformanceObserver((l) => g.dai.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: "longtask" }); } catch {}
   const dauTrang = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")];
   const vong = (ts) => {
-    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e) => (e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
+    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
     if (g.chay) requestAnimationFrame(vong);
   };
+  g.ten = khoi.map((e) => `${e.localName}.${e.className} «${e.textContent.slice(0, 40)}»`);
   requestAnimationFrame(vong);
   g.phong0 = performance.now();
 });
 const tong = (t) => t.evaluate(() => {
   const g = window.__g; g.chay = false;
   const k = g.khung.filter((f) => f.ts >= g.bam - 20);
-  let nhay = 0, cham = 0, giat = 0;
+  let nhay = 0, nhayO = "", cham = 0, giat = 0;
   for (let i = 1; i < k.length; i++) {
     const d = k[i].ts - k[i - 1].ts; if (d > cham) cham = d; if (d > 34) giat++;
-    k[i].y.forEach((y, j) => { const c = k[i - 1].y[j]; if (y !== null && c !== null) nhay = Math.max(nhay, Math.abs(y - c)); });
+    k[i].y.forEach((y, j) => { const c = k[i - 1].y[j]; if (y !== null && c !== null) if (Math.abs(y - c) > nhay) { nhay = Math.abs(y - c); nhayO = g.ten[j]; } });
   }
   const mo = k.slice(1).reduce((a, f, i) => a + (f.dam < 0.5 ? f.ts - k[i].ts : 0), 0);
   const dau = k.find((f) => f.nut !== g.nut0), chu = k.find((f) => f.lang !== k[0].lang);
   return {
-    nut: dau ? Math.round(dau.ts - g.bam) : null, chu: chu ? Math.round(chu.ts - g.bam) : null, dam: g.doi[0] ? Number(g.doi[0].dam.toFixed(2)) : null, nhay: Math.round(nhay),
+    nut: dau ? Math.round(dau.ts - g.bam) : null, chu: chu ? Math.round(chu.ts - g.bam) : null, dam: g.doi[0] ? Number(g.doi[0].dam.toFixed(2)) : null, nhay: Math.round(nhay), nhayO, damO: g.doi[0]?.chu ?? "",
     mo: Math.round(mo), cham: Math.round(cham), giat, dai: g.dai.filter((x) => x >= 50), dauTrangDoi: new Set(k.map((f) => f.dau)).size - 1,
     phong: performance.getEntriesByType("resource").filter((r) => /woff2/.test(r.name) && r.startTime > g.phong0).map((r) => Math.round(r.responseEnd - g.bam)),
   };
@@ -89,7 +95,7 @@ async function motLan(co, m, duong, sang) {
   await ctx.close();
   const ten = `${co.ten} ${m.ten} ${duong} sang ${sang}`;
   const hong = [r.nut === null || r.nut > MUC.nut ? "nút" : "", r.dam > MUC.dam ? "đậm" : "", m.cpu === 1 && r.nhay > MUC.nhay ? "nhảy" : "", r.phong.length > MUC.phong ? "phông" : "", r.dauTrangDoi ? "đầu trang" : "", r.mo > MUC.mo[m.ten] ? "mờ lâu" : ""].filter(Boolean);
-  if (hong.length) loi.push(`${ten}: ${hong.join(", ")}`);
+  if (hong.length) loi.push(`${ten}: ${hong.map((h) => (h === "nhảy" ? `nhảy ở ${r.nhayO}` : h === "đậm" ? `đậm ở «${r.damO}»` : h)).join(", ")}`);
   console.log(`${hong.length ? "TRƯỢT" : "ổn   "} ${ten}: nút ${r.nut} ms, chữ ${r.chu} ms, đậm lúc thay ${r.dam}, mờ quá nửa ${r.mo} ms, nhảy ${r.nhay} px, khung chậm nhất ${r.cham} ms, khung trên 34 ms: ${r.giat}, việc dài [${r.dai}], phông tải sau khi bấm [${r.phong}], đầu trang đổi ${r.dauTrangDoi}`);
 }
 
@@ -112,19 +118,19 @@ async function lienTuc(co, m) {
   await ctx.close();
 }
 
-/** Người chọn giảm chuyển động: chữ chỉ mờ rồi hiện tại chỗ, không gì dịch chuyển, mỗi nửa không quá 150 ms. */
+/** Người chọn giảm chuyển động: chữ thay ngay, không hiệu ứng nào chạy. */
 async function giamChuyenDong(co) {
   const { ctx, t } = await mo(co, MAY[0], { reducedMotion: "reduce" });
   await t.goto(`${goc}/hoi-dap`, { waitUntil: "load" });
   await t.waitForTimeout(500);
   const o = await nut(t, "en");
-  await t.evaluate(() => { window.__chay = 0; const g = Element.prototype.animate; window.__sai = 0; Element.prototype.animate = function (k, o) { window.__chay++; if (/translate|transform|scale/.test(JSON.stringify(k)) || o.duration > 150 || o.delay) window.__sai++; return g.call(this, k, o); }; });
+  await t.evaluate(() => { window.__chay = 0; const g = Element.prototype.animate; Element.prototype.animate = function (...a) { window.__chay++; return g.apply(this, a); }; });
   await bam(t, o);
   await t.waitForFunction(() => document.documentElement.lang === "en");
   await t.waitForTimeout(100);
-  const [n, sai] = await t.evaluate(() => [window.__chay, window.__sai]);
-  if (sai || !n) loi.push(`${co.ten} giảm chuyển động: ${sai} hiệu ứng có dịch chuyển hoặc quá dài, tổng ${n}`);
-  console.log(`${sai || !n ? "TRƯỢT" : "ổn   "} ${co.ten} giảm chuyển động: ${n} hiệu ứng mờ, ${sai} có dịch chuyển hoặc quá dài`);
+  const n = await t.evaluate(() => window.__chay);
+  if (n) loi.push(`${co.ten} giảm chuyển động: ${n} hiệu ứng vẫn chạy`);
+  console.log(`${n ? "TRƯỢT" : "ổn   "} ${co.ten} giảm chuyển động: ${n} hiệu ứng`);
   await ctx.close();
 }
 

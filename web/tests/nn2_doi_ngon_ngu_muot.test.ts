@@ -19,7 +19,6 @@ vi.mock("next/navigation", async (goc) => ({ ...(await goc<object>()), usePathna
 type Chay = { tuy: KeyframeAnimationOptions; el: Element; khung: Keyframe[] | PropertyIndexedKeyframes; lang: string; cancel: ReturnType<typeof vi.fn> };
 let chay: Chay[], giam: boolean, bao: ((e: { name: string; startTime: number }[]) => void)[];
 let hop: HTMLElement, root: Root;
-const thuocTinh = (c: Chay) => Object.keys(Array.isArray(c.khung) ? c.khung[0] : c.khung)[0];
 
 function Trang() {
   const t = useTranslations("nav");
@@ -90,54 +89,20 @@ describe("chữ cũ tan rồi chữ mới mới hiện", () => {
     await cho(1600);
     expect(doan()).toBe(chuEn);
   });
-  it("giảm chuyển động: chữ vẫn tan và hiện tại chỗ, nhưng không gì dịch chuyển, không sóng, mỗi nửa không quá 150 ms", async () => {
+  it("giảm chuyển động: chữ thay ngay, không hiệu ứng nào chạy", async () => {
     giam = true;
     await dat("vi");
     await bamEn();
     await dat("en", true);
-    await tai("http://localhost:3000/en/faq?_rsc=1");
-    await cho(120);
     expect(doan()).toBe(chuEn);
-    expect(chay.length).toBeGreaterThan(0);
-    for (const c of chay) {
-      expect(["opacity", "color"]).toContain(thuocTinh(c));
-      expect(c.tuy.duration).toBeLessThanOrEqual(150);
-      expect(c.tuy.delay ?? 0).toBe(0);
-    }
+    expect(chay).toHaveLength(0);
   });
-});
-
-describe("khối bị xê dịch thì trượt", () => {
-  it("cả cụm trượt cùng nhau, chỉ theo chiều dọc; khối chứa phần tử cố định thì không dịch", async () => {
-    const { layChoDung, hienChu } = await import("@/lib/ngon_ngu/muot");
-    hop.innerHTML = `<section id="a"><p id="a1">Một</p></section><section id="b"><p id="b1">Hai</p><div id="thanh" style="position: fixed">Ba</div></section>`;
-    const y: Record<string, number> = { a: 10, a1: 10, b: 60, b1: 60, thanh: 90 };
-    for (const id of Object.keys(y)) hop.querySelector(`#${id}`)!.getBoundingClientRect = () => ({ top: y[id], bottom: y[id] + 20, left: y[id], width: 50, height: 20 }) as DOMRect;
-    const cu = layChoDung();
-    for (const id of ["a", "a1", "b", "b1"]) y[id] += 30;
-    hienChu(cu);
-    const truot = chay.filter((c) => thuocTinh(c) === "translate" && !(c.khung as { translate: string[] }).translate[0].endsWith(" 8px")).map((c) => [c.el.id, (c.khung as { translate: string[] }).translate[0]]);
-    expect(truot).toEqual([["a", "0px -30px"], ["b1", "0px -30px"]]);
-  });
-  it("chữ mới hiện thành làn sóng từ nút VI / EN: càng xa nút càng trễ, trễ nhất SONG ms", async () => {
-    const { hienChu, SONG } = await import("@/lib/ngon_ngu/muot");
-    hop.innerHTML = `<div class="lang-switch"></div><p id="gan">Gần</p><p id="xa">Xa</p>`;
-    const o = (top: number, left: number) => () => ({ top, bottom: top + 10, left, right: left + 10, width: 10, height: 10 }) as DOMRect;
-    hop.querySelector(".lang-switch")!.getBoundingClientRect = o(0, window.innerWidth - 10);
-    hop.querySelector("#gan")!.getBoundingClientRect = o(30, window.innerWidth - 60);
-    hop.querySelector("#xa")!.getBoundingClientRect = o(window.innerHeight - 10, 0);
-    hienChu(new Map());
-    const tre = (id: string) => chay.find((c) => c.el.id === id && thuocTinh(c) === "opacity")!.tuy.delay!;
-    expect(tre("gan")).toBeLessThan(20);
-    expect(tre("xa")).toBeGreaterThan(SONG * 0.9);
-    expect(tre("xa")).toBeLessThanOrEqual(SONG);
-  });
-  it("chỉ dùng opacity, translate và color; mọi hiệu ứng dưới 300 ms (DESIGN.md L17)", async () => {
+  it("chỉ mờ và đậm chữ, dưới 300 ms (DESIGN.md L17); không gì trượt", async () => {
     const m = await import("@/lib/ngon_ngu/muot");
-    for (const ms of [m.TAN, m.HIEN, m.TRUOT]) expect(ms).toBeLessThan(300);
+    for (const ms of [m.TAN, m.HIEN]) expect(ms).toBeLessThan(300);
     const s = readFileSync(join(__dirname, "../src/lib/ngon_ngu/muot.ts"), "utf8");
     const goi = [...s.matchAll(/\.animate\(([^;]*)/g)].map((x) => x[1]).join("\n");
-    expect(goi).not.toMatch(/\b(height|width|top|left|margin|padding|fontSize|transform)\b/);
+    expect(goi).not.toMatch(/\b(translate|height|width|top|left|margin|padding|fontSize|transform)\b/);
   });
 });
 

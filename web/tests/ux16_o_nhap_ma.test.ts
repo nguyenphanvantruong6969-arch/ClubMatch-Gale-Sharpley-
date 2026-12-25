@@ -31,7 +31,7 @@ describe("UX16 ô nhập mã mời", () => {
     expect(o).toContain('aria-live="polite"');
     const trang = readFileSync("src/app/[locale]/join/page.tsx", "utf8");
     expect(trang).toContain("<OMaMoi");
-    expect(trang).toContain('t.raw("dem")');
+    expect(trang).toContain('x.raw("dem")');
     for (const l of ["vi", "en"]) {
       const m = JSON.parse(readFileSync(`messages/${l}.json`, "utf8")).thamGia;
       for (const k of ["dem", "du", "kyTuLa", "thua"]) expect(typeof m[k]).toBe("string");

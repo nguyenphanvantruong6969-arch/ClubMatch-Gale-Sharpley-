@@ -78,7 +78,10 @@ async function motTrang(co, duong) {
   dung(sau.dau.length === 0, `${ten}: đầu trang đứng yên ${sau.dau.join(", ")}`);
   if (co.ten === "360") dung(sau.menu, `${ten}: menu còn mở`);
   // Trang chủ có bản minh hoạ tự chạy nên chữ thay đổi theo giờ: không so.
-  if (duong !== "/") dung(chuSau === (await chu(moi.t)), `${ten}: chữ giống khi mở thẳng địa chỉ tiếng Anh`);
+  if (duong !== "/") {
+    const chuMoi = await chu(moi.t), k = [...chuMoi].findIndex((c, i) => c !== chuSau[i]);
+    dung(chuSau === chuMoi, `${ten}: chữ giống khi mở thẳng địa chỉ tiếng Anh${chuSau === chuMoi ? "" : ` «${chuSau.slice(Math.max(0, k - 30), k + 60)}» / «${chuMoi.slice(Math.max(0, k - 30), k + 60)}»`}`);
+  }
   await Promise.all([ctx.close(), moi.ctx.close()]);
 }
 

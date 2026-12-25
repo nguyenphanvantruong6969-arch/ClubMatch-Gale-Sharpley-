@@ -7,7 +7,7 @@ describe("trang đăng nhập có lối vào /vao và đăng ký trường", () 
   const nguon = readFileSync("src/app/[locale]/sign-in/page.tsx", "utf8");
   it("liên kết tới /vao và /register-school khi chưa đăng nhập", () => {
     expect(nguon).toContain('<Link href="/vao">');
-    expect(nguon).toMatch(/<Link href="\/register-school">\{t\("dangKyTruong"\)\}<\/Link>\s*<\/p>\s*<\/>/);
+    expect(nguon).toMatch(/<Link href="\/register-school">\{t\("dangKyTruong"\)\}<\/Link><\/>\)\}\s*<\/p>\s*<\/>/);
   });
   it("đủ chuỗi hai ngôn ngữ, không xưng hô thân mật", () => {
     for (const k of ["coPhieuMa", "vaoBangMa", "laQuanTri"] as const) {

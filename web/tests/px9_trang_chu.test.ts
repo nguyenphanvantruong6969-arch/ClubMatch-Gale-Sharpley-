@@ -104,7 +104,7 @@ describe("PX15: theo ảnh Truong gửi", () => {
   it("tên và điểm trong ngoặc luôn cùng một dòng, ở cả hai ngôn ngữ", () => {
     const c = demo("demo_chung.tsx");
     expect(c).toContain('x.replace(/ /g, "\\u00a0")');
-    expect(c).toContain("dinh(`${sv(x).name} (${so(x, c.club)})`)");
+    expect(c).toContain("dinh(`${sv(x).name} (${so(x, c.club, l)})`)");
   });
   it("demo giáo viên: lời Việt và Anh cùng ý, bấm tên để đọc lý do", () => {
     expect(vi.home.phone).toEqual({ title: "Thử làm giáo viên", body: "Bấm tên học sinh để đọc lý do." });

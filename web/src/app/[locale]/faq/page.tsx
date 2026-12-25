@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,17 +14,17 @@ export default function Page() {
   return (
     <div className="wrap page">
       <div className="page-head">
-        <h1>{m("/faq.title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{m.giu("/faq.title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
       {groups.map((g, i) => (
         <section key={i} className="faq-group" aria-labelledby={`faq-g${i}`}>
-          <h2 id={`faq-g${i}`}>{g.title}</h2>
+          <h2 id={`faq-g${i}`}>{t.giuRaw(`groups.${i}.title`)}</h2>
           <div className="faq-list">
-            {g.items.map((it, k) => (
+            {g.items.map((_, k) => (
               <details key={k} className="faq-item">
-                <summary>{it.q}</summary>
-                <p>{it.a}</p>
+                <summary>{t.giuRaw(`groups.${i}.items.${k}.q`)}</summary>
+                <p>{t.giuRaw(`groups.${i}.items.${k}.a`)}</p>
               </details>
             ))}
           </div>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** Trạng thái rỗng: nói rõ vì sao trống và việc tiếp theo (nếu có). Không dùng cho lỗi. */
-export default function EmptyState({ tieuDe, moTa, hanhDong }: { tieuDe: string; moTa?: string; hanhDong?: ReactNode }) {
+export default function EmptyState({ tieuDe, moTa, hanhDong }: { tieuDe: ReactNode; moTa?: ReactNode; hanhDong?: ReactNode }) {
   return (
     <section className="empty-state">
       <h2 className="empty-title">{tieuDe}</h2>

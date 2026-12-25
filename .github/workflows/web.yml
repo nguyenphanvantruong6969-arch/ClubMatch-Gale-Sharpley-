@@ -64,13 +64,12 @@ jobs:
         run: node scripts/kiem-doi-ngon-ngu.mjs http://localhost:3000
       - name: Đổi VI / EN mượt (NN2, Playwright)
         run: node scripts/do-muot-ngon-ngu.mjs http://localhost:3000
-      - name: Chụp khung hình để so sánh (tạm, gỡ trước khi gộp)
-        if: always() && github.event_name == 'push'
-        run: node scripts/chup-doi-ngon-ngu.mjs
       - name: Mọi nút phản ứng dưới 100 ms khi chưa có script (PX28, Playwright)
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts
           node scripts/kiem-phan-ung.mjs http://localhost:3000 --soi scripts/soi/out
+      - name: VI và EN, mọi phần tử cùng vị trí và kích thước (NN2, Playwright)
+        run: node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out
 
   rls:
     name: RLS matrix (Postgres 16)

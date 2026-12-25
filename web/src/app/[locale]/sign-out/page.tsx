@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
 import { privateMetadata } from "@/lib/seo";
 import SignOutForm from "@/components/SignOutForm";
@@ -14,8 +14,8 @@ export default function Page() {
   return (
     <div className="wrap page auth-page">
       <div className="page-head">
-        <h1>{t("signOutTitle")}</h1>
-        <p className="lede">{t("signOutLede")}</p>
+        <h1>{t.giu("signOutTitle")}</h1>
+        <p className="lede">{t.giu("signOutLede")}</p>
       </div>
       <SignOutForm />
     </div>

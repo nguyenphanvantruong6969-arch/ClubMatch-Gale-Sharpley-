@@ -5,7 +5,7 @@ import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { diaChiMoi, doiNgonNgu } from "@/lib/ngon_ngu/doi";
 import { ngonNguCuaDuong } from "@/lib/ngon_ngu/duong";
-import { batDauLay, cuaChu, daHien, hienChu, layChoDung, ngheTai, taiPhong, type ChoDung } from "@/lib/ngon_ngu/muot";
+import { batDauLay, cuaChu, daHien, hienChu, ngheTai, taiPhong } from "@/lib/ngon_ngu/muot";
 import { layNeo, traNeo, type Neo } from "@/lib/ngon_ngu/neo_cuon";
 import { docNgonNgu } from "@/lib/ngon_ngu/nho";
 
@@ -13,15 +13,15 @@ const THU_TOI_DA = 3;
 
 /** `getSnapshotBeforeUpdate` là chỗ duy nhất React cho đọc trang NGAY TRƯỚC khi chữ đổi; hàm hook không có bước này. */
 class NeoCuon extends Component<{ ngonNgu: string }> {
-  getSnapshotBeforeUpdate(truoc: { ngonNgu: string }): { neo: Neo; cho: ChoDung | null } | null {
+  getSnapshotBeforeUpdate(truoc: { ngonNgu: string }): Neo | null {
     if (truoc.ngonNgu === this.props.ngonNgu) return null;
     document.documentElement.style.setProperty("overflow-anchor", "none");
-    return { neo: layNeo(), cho: layChoDung() };
+    return layNeo();
   }
-  componentDidUpdate(truoc: { ngonNgu: string }, _tt: unknown, cu: { neo: Neo; cho: ChoDung | null } | null) {
+  componentDidUpdate(truoc: { ngonNgu: string }, _tt: unknown, cu: Neo | null) {
     if (truoc.ngonNgu === this.props.ngonNgu) return;
-    traNeo(cu?.neo ?? null);
-    hienChu(cu?.cho ?? null);
+    traNeo(cu);
+    hienChu();
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.style.removeProperty("overflow-anchor")));
   }
   render() {
