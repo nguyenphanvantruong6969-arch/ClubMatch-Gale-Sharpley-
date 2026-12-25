@@ -61,7 +61,7 @@ describe("GG1 đăng ký", () => {
     expect(h).not.toContain("viec-can-lam-tieu-de");
     expect(h).toContain("Phiếu chưa được nộp.");
     expect(h).toContain("tile-desc gon");
-    expect(dem(h, "Chi tiết</button>")).toBe(10);
+    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</button>")).toBe(10);
     expect(dem(h, "btn-primary")).toBeLessThanOrEqual(1);
   });
 });

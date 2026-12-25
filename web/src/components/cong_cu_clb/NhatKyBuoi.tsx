@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { ghiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
 import { BUOI_MAX, ngayHien, type NhatKy } from "@/lib/phan_bo/cong_cu_clb";
@@ -9,26 +9,26 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   const b = d.buoi.find((x) => x.ngay === ngay);
   const toi = ngay > d.hom_nay;
-  const tomTat = [b?.dia_diem, b?.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", ");
+  const tomTat = t.ghep((t) => [b?.dia_diem, b?.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", "));
   return (
-    <HangGap nhom="buoi" ten={toi ? t("keHoach") : t("nhatKy")} tinhTrang={tomTat || (b?.noi_dung ? t("daGhi") : t("chuaGhi"))}>
+    <HangGap nhom="buoi" ten={toi ? t.giu("keHoach") : t.giu("nhatKy")} tinhTrang={tomTat || (b?.noi_dung ? t.giu("daGhi") : t.giu("chuaGhi"))}>
       <form action={ghiBuoiAction} className="form-grid" key={ngay}>
         {an}
         <div className="field">
-          <label htmlFor="b-nd">{t("noiDung")}</label>
+          <label htmlFor="b-nd">{t.giu("noiDung")}</label>
           <textarea id="b-nd" name="noi_dung" rows={3} maxLength={BUOI_MAX.noiDung} defaultValue={b?.noi_dung} />
         </div>
         <div className="field">
-          <label htmlFor="b-dd">{t("diaDiem")}</label>
+          <label htmlFor="b-dd">{t.giu("diaDiem")}</label>
           <input id="b-dd" name="dia_diem" type="text" maxLength={BUOI_MAX.diaDiem} defaultValue={b?.dia_diem} />
-          <span className="hint">{t("diaDiemGoiY")}</span>
+          <span className="hint">{t.giu("diaDiemGoiY")}</span>
         </div>
         <div className="field">
-          <label htmlFor="b-phut">{t("soPhut")}</label>
+          <label htmlFor="b-phut">{t.giu("soPhut")}</label>
           <input id="b-phut" name="so_phut" type="number" min={1} max={BUOI_MAX.soPhut} defaultValue={b?.so_phut ?? ""} />
-          <span className="hint">{t("soPhutGoiY")}</span>
+          <span className="hint">{t.giu("soPhutGoiY")}</span>
         </div>
-        <div className="row-actions"><NutGui className="btn btn-secondary">{toi ? t("luuKeHoach") : t("luu")}</NutGui></div>
+        <div className="row-actions"><NutGui className="btn btn-secondary">{toi ? t.giu("luuKeHoach") : t.giu("luu")}</NutGui></div>
       </form>
     </HangGap>
   );
@@ -42,7 +42,7 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
   if (ds.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   return (
-    <HangGap nhom="ca-ky" ten={t(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi")} tinhTrang={t("soBuoi", { n: ds.length })}>
+    <HangGap nhom="ca-ky" ten={t.giu(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi")} tinhTrang={t.giu("soBuoi", { n: ds.length })}>
       <ul className="notice-list">
         {ds.map((ngay) => {
           const b = ngayGhi.get(ngay) ?? { ngay, noi_dung: "", dia_diem: "", so_phut: null };
@@ -50,17 +50,17 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
           if (ly !== undefined) {
             return (
               <li key={ngay} className="notice-item">
-                <p className="notice-text"><strong>{ngayHien(ngay, locale)}</strong> ({t("daNghi")})</p>
+                <p className="notice-text">{t.doan((t, l) => <><strong>{ngayHien(ngay, l)}</strong> ({t("daNghi")})</>)}</p>
                 {ly && <p className="muted giu-dong">{ly}</p>}
               </li>
             );
           }
           return (
           <li key={b.ngay} className="notice-item">
-            <p className="notice-text"><strong>{ngayHien(b.ngay, locale)}</strong>{b.ngay > d.hom_nay ? ` (${t("sapToi")})` : ""}</p>
+            <p className="notice-text">{t.doan((t, l) => <><strong>{ngayHien(b.ngay, l)}</strong>{b.ngay > d.hom_nay ? ` (${t("sapToi")})` : ""}</>)}</p>
             {b.noi_dung && <p className="giu-dong">{b.noi_dung}</p>}
             {(b.dia_diem || b.so_phut) && (
-              <p className="muted">{[b.dia_diem, b.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", ")}</p>
+              <p className="muted">{t.ghep((t) => [b.dia_diem, b.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", "))}</p>
             )}
           </li>
           );

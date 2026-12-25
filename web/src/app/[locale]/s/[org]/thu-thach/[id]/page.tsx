@@ -1,4 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import LamBai from "@/components/lam_bai/LamBai";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -28,10 +29,10 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "lamBai" });
-  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={t("trang.khongCo")} />;
+  const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={t.giu("trang.khongCo")} />;
   if (!SLUG.test(org) || !UUID.test(id)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return khong;
   const tt = await docThuThachHs(p.rest, id);
@@ -46,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   const ky = await p.rest.select<{ phase: string; org_id: string }>("term", `id=eq.${club.term_id}&select=phase,org_id&limit=1`);
   const hocKy = ky.data?.[0];
   if (!hocKy || hocKy.org_id !== o.data.id) return khong;
-  if (!luot.ok) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={t("loi.loi_chung")} />;
+  if (!luot.ok) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={t.giu("loi.loi_chung")} />;
   const l = luot.data;
   const choBatDau = coTheBatDau(c, l, hocKy.phase === "OPEN", bayGio());
   return (

@@ -1,5 +1,6 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import ViecKhaoSat from "@/components/viec_can_lam/ViecKhaoSat";
@@ -35,11 +36,11 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
   const tk = await getTranslations({ locale, namespace: "bs1" });
   const hrefKq = hrefCong(locale, `/s/${org}/ket-qua`);
   const hrefVong2 = hrefCong(locale, `/s/${org}/vong-2`);
-  const lienKet = <LienKetHocSinh locale={locale} org={org} orgId={orgId} rest={rest} truoc={[{ href: hrefKq, nhan: t("ketQua"), loiKetQua: true }]} />;
+  const lienKet = <LienKetHocSinh locale={locale} org={org} orgId={orgId} rest={rest} truoc={[{ href: hrefKq, nhan: t.giu("ketQua"), loiKetQua: true }]} />;
   if (phase === "ARCHIVED") {
     return (
       <>
-        <p className="muted">{t("luuTru")}</p>
+        <p className="muted">{t.giu("luuTru")}</p>
         {lienKet}
       </>
     );
@@ -87,70 +88,69 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
     thuTu = xepBuoi(dong, new Map(buoi.map((b) => [b.id, b.weekday])));
   }
   const soMoi = tbc.ok ? chuaXem(tbc.data ?? []).length : 0;
-  const en = locale === "en";
-  const thu = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { weekday: "long", timeZone: "UTC" });
-  const ngayDai = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { day: "numeric", month: en ? "short" : "numeric", timeZone: "UTC" });
-  const tenThu = (n: number) => thu.format(new Date(Date.UTC(2024, 0, n))); // 2024-01-01 là thứ Hai
-  const khiNao = (x: DongBuoi) => {
+  const thu = ngayGio(locale, { weekday: "long", timeZone: "UTC" });
+  const ngayDai = ngayGio(locale, (l) => ({ day: "numeric", month: l === "en" ? "short" : "numeric", timeZone: "UTC" }));
+  const tenThu = (n: number, l?: string) => thu(new Date(Date.UTC(2024, 0, n)), l); // 2024-01-01 là thứ Hai
+  const khiNao = (x: DongBuoi, l?: string) => {
     if (x.thu === null) return x.nhan;
-    return x.bat_dau && x.ket_thuc ? `${tenThu(x.thu)} ${x.bat_dau}–${x.ket_thuc}` : tenThu(x.thu);
+    return x.bat_dau && x.ket_thuc ? `${tenThu(x.thu, l)} ${x.bat_dau}–${x.ket_thuc}` : tenThu(x.thu, l);
   };
-  const hanGio = new Intl.DateTimeFormat(en ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const hanGio = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const homNay = bayGioVN(bay).ngay;
   const khoaBuoiToi = (ngay: string) => (ngay === homNay ? "buoiHomNay" : ngay === sauNgay(homNay, 1) ? "buoiNgayMai" : "buoiToi");
   const daHet = dong.some((x) => x.toi.loai === "het" && x.nghi.length === 0);
-  const ngayNgan = (iso: string) => ngayDai.format(new Date(`${iso}T00:00:00Z`));
+  const ngayNgan = (iso: string, l?: string) => ngayDai(`${iso}T00:00:00Z`, l);
   // BN1: nhiều hơn 3 buổi thì gộp để dòng không dài.
-  const chuNghi = (x: DongBuoi) => (x.nghi.length > 3 ? t("nghiNhieu", { n: x.nghi.length, ngay: ngayNgan(x.nghi[0].ngay) }) : t("nghi", { ngay: x.nghi.map((n) => ngayNgan(n.ngay)).join(", ") }));
+  const chuNghi = (x: DongBuoi) => t.ghep((t, l) => x.nghi.length > 3 ? t("nghiNhieu", { n: x.nghi.length, ngay: ngayNgan(x.nghi[0].ngay, l) }) : t("nghi", { ngay: x.nghi.map((n) => ngayNgan(n.ngay, l)).join(", ") }));
   return (
     <>
       {loiMoi.length > 0 && (
         <div className="clb-cho">
           {loiMoi.map((o) => (
-            <ThongBao key={o.id} loai="info" tieuDe={t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio.format(new Date(o.het_luc)) })} />
+            <ThongBao key={o.id} loai="info" tieuDe={t.ghep((t, l) => t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio(o.het_luc, l) }))} />
           ))}
-          <p><LienKet className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</LienKet></p>
+          <p><LienKet className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t.giu("traLoiLoiMoi")}</LienKet></p>
         </div>
       )}
       {vong2 && phamVi === "chua_co_cho" && (
         <div className="clb-cho">
-          <ThongBao loai="info" tieuDe={t(chuaNop ? "vong2Mo" : "vong2DaNop")} />
+          <ThongBao loai="info" tieuDe={t.giu(chuaNop ? "vong2Mo" : "vong2DaNop")} />
           <p>
-            <LienKet className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</LienKet>
+            <LienKet className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t.giu(chuaNop ? "vong2Nop" : "vong2Xem")}</LienKet>
           </p>
         </div>
       )}
-      {vong2 && phamVi === "doi_clb" && <p><LienKet className="cham" href={hrefVong2}>{t("doiClb")}</LienKet></p>}
-      <ViecKhaoSat muc={mucKhaoSat(khaoSat)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
+      {vong2 && phamVi === "doi_clb" && <p><LienKet className="cham" href={hrefVong2}>{t.giu("doiClb")}</LienKet></p>}
+      <ViecKhaoSat muc={mucKhaoSat(khaoSat)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={tk.long} />
       {!kq.ok ? (
-        <ThongBao loai="err" tieuDe={t("loiDoc")} />
+        <ThongBao loai="err" tieuDe={t.giu("loiDoc")} />
       ) : dong.length === 0 ? (
-        <ThongBao loai="info" tieuDe={t("chuaCoKetQua")} />
+        <ThongBao loai="info" tieuDe={t.giu("chuaCoKetQua")} />
       ) : (
         <div>
-          {!cho.ok && !lich.ok && <p className="muted">{t("chuaCapNhat")}</p>}
-          {daHet && <p className="muted">{t("daHet")}</p>}
+          {!cho.ok && !lich.ok && <p className="muted">{t.giu("chuaCapNhat")}</p>}
+          {daHet && <p className="muted">{t.giu("daHet")}</p>}
           <ul className="hang-ds">
             {thuTu.map((x) => (
               <li key={x.day_id} className="hang">
-                <h2 className="hang-ten">{x.club ? x.club.ten ?? t("clbKhongRo") : t("chuaCoClb")}</h2>
+                <h2 className="hang-ten">{x.club ? x.club.ten ?? t.giu("clbKhongRo") : t.giu("chuaCoClb")}</h2>
                 <p className="hang-phu hang-cot hang-buoi num">
-                  <span>{khiNao(x)}</span>
-                  <span>{x.toi.loai === "ngay" ? t(khoaBuoiToi(x.toi.ngay), { ngay: ngayNgan(x.toi.ngay) }) : x.nghi.length > 0 ? t("hetBuoi") : ""}</span>
+                  <span>{t.ghep((_, l) => khiNao(x, l))}</span>
+                  <span>{t.ghep((t, l) => x.toi.loai === "ngay" ? t(khoaBuoiToi(x.toi.ngay), { ngay: ngayNgan(x.toi.ngay, l) }) : x.nghi.length > 0 ? t("hetBuoi") : "")}</span>
                   <span>{x.phong ?? ""}</span>
                 </p>
                 {x.nghi.length > 0 && (
                   <p className="hang-them">
                     <span>{chuNghi(x)}</span>
-                    {[...new Set(x.nghi.map((n) => n.ly_do).filter(Boolean))].map((l) => <span key={l} className="muted giu-dong">{t("lyDoNghi", { ly_do: l })}</span>)}
+                    {[...new Set(x.nghi.map((n) => n.ly_do).filter(Boolean))].map((l) => <span key={l} className="muted giu-dong">{t.giu("lyDoNghi", { ly_do: l })}</span>)}
                   </p>
                 )}
                 {!x.club && !loiMoi.some((o) => o.day_id === x.day_id) && (
                   <p className="hang-them">
                     {vong2?.ngay.some((n) => n.day_id === x.day_id) ? (
-                      <LienKet className="cham" href={hrefVong2}>{t("chonBoSung")}</LienKet>
+                      <LienKet className="cham" href={hrefVong2}>{t.giu("chonBoSung")}</LienKet>
                     ) : (
-                      <LienKet className="cham" href={hrefKq}>{t("xemLyDo")}</LienKet>
+                      <LienKet className="cham" href={hrefKq}>{t.giu("xemLyDo")}</LienKet>
                     )}
                   </p>
                 )}
@@ -159,7 +159,7 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
           </ul>
         </div>
       )}
-      {soMoi > 0 && <p><LienKet className="cham" href={`${hrefKq}#thong-bao-clb`}>{t("thongBaoMoi", { n: soMoi })}</LienKet></p>}
+      {soMoi > 0 && <p><LienKet className="cham" href={`${hrefKq}#thong-bao-clb`}>{t.giu("thongBaoMoi", { n: soMoi })}</LienKet></p>}
       {lienKet}
     </>
   );

@@ -2,7 +2,13 @@
  * Trạng thái giả dùng chung cho các cảnh soi giao diện (không đụng Neon): ngôn ngữ đang dựng, đường dẫn đang xem và `rest` giả.
  * Để trên `globalThis` vì tệp mock (thiet_lap.ts) và tệp cảnh có thể nạp mô-đun này hai lần.
  */
+import en from "../../messages/en.json";
+import vi from "../../messages/vi.json";
+import { KIA } from "../../src/i18n/giu_cho";
 import type { Rest } from "../../src/lib/db/rest";
+
+/** Bản dịch kèm chữ của ngôn ngữ kia, như src/i18n/request.ts. */
+export const boTinNhan = (lang: string) => (lang === "en" ? { ...en, [KIA]: vi } : { ...vi, [KIA]: en });
 
 /** Mỗi tên bảng hoặc hàm: dữ liệu trả về, hoặc một hàm nhận query/args. `loi(ma)` cho lời gọi trả lỗi. */
 export type BangGia = { select?: Record<string, unknown>; rpc?: Record<string, unknown> };

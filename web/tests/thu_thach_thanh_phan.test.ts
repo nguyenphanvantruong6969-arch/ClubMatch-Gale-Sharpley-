@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { coGiu } from "../src/i18n/giu_cho";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import CaiDatForm from "../src/components/thu_thach/CaiDatForm";
@@ -10,11 +11,11 @@ import type { CauHoi } from "../src/lib/thu_thach/ngan_hang";
 
 type Msg = Record<string, unknown>;
 const tra = (m: Msg, khoa: string): string | undefined => khoa.split(".").reduce<unknown>((o, k) => (o as Msg | undefined)?.[k], m) as string | undefined;
-const dich = (m: Msg) => (khoa: string, p?: Record<string, string | number>) => {
+const dich = (m: Msg) => coGiu((khoa: string, p?: Record<string, string | number>) => {
   const s = tra(m, khoa);
   if (s === undefined) throw new Error(`thiếu khóa thuThach.${khoa}`);
   return Object.entries(p ?? {}).reduce((a, [k, v]) => a.replace(`{${k}}`, String(v)), s);
-};
+}).long;
 const tv = dich(vi.thuThach as Msg);
 const co = { clubId: "c-1", locale: "vi", org: "truong-a" };
 const noop = () => {};

@@ -12,6 +12,7 @@ import DangKyForm from "../src/components/dang_ky/DangKyForm";
 import { GIAI_DOAN } from "../src/lib/hoc_ky/giai_doan";
 import { dungLaiPhieu } from "../src/lib/hoc_ky/phieu_dang_ky";
 import { docFlash, urlVoiFlash } from "../src/lib/portal/dieu_huong";
+import { coGiu } from "../src/i18n/giu_cho";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 
@@ -47,7 +48,7 @@ describe("lỗi 2: tham số của lời báo đi qua địa chỉ còn nguyên"
   it.each(BO)("%s: chuyển giai đoạn gọi đúng tên giai đoạn, không ra mã thô", (locale, m) => {
     const t = createTranslator({ locale, messages: m as never, namespace: "hocKy" as never }) as unknown as ((k: string, v?: object) => string) & { has: (k: string) => boolean };
     for (const g of GIAI_DOAN) {
-      const h = renderToStaticMarkup(createElement(FlashView, { flash: quaUrl({ ok: "ketQuaChuyen", params: { giaiDoan: g } }), t: (k, v) => t(k, v), coMa: (k) => t.has(k), nhanGiaiDoan: (x) => t(`giaiDoanTrongCau.${x}`) }));
+      const h = renderToStaticMarkup(createElement(FlashView, { flash: quaUrl({ ok: "ketQuaChuyen", params: { giaiDoan: g } }), t: coGiu(t).long, coMa: (k) => t.has(k) }));
       expect(h).toContain((m.hocKy.giaiDoanTrongCau as Record<string, string>)[g]);
       expect(h).not.toContain("ketQuaChuyen");
     }
@@ -81,7 +82,7 @@ describe("lỗi 6: nhật ký gọi tên cột bằng chữ thường ngày", ()
     const t = createTranslator({ locale, messages: m as never, namespace: "nhatKy" as never }) as unknown as ((k: string, v?: object) => string) & { has: (k: string) => boolean };
     const ve = (after: object) => renderToStaticMarkup(createElement(NhatKyBang, {
       dong: [{ id: 1, actor_id: null, action: "insert", entity: "membership", entity_id: null, before: null, after, at: "2026-12-20T02:00:00Z" }],
-      loc: { action: "", tu: "", den: "", trang: 1 }, coTrangSau: false, hrefTruoc: null, hrefSau: null, tx: (k, v) => t(k, v), coMa: (k) => t.has(k),
+      loc: { action: "", tu: "", den: "", trang: 1 }, coTrangSau: false, hrefTruoc: null, hrefSau: null, tx: coGiu(t).long, coMa: (k) => t.has(k),
     }));
     const h = ve({ created_at: "2026-12-20", student_code: "HS001" });
     expect(h).toContain(`<strong>${m.nhatKy.cot.created_at}</strong>`);

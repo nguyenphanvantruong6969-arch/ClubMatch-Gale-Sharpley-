@@ -123,7 +123,7 @@ async function trongCong(toi) {
   const ctx = await trinhDuyet.newContext({ viewport: { width: 390, height: 800 } });
   const daXem = new Set();
   const trang = await ctx.newPage();
-  for (const tep of readdirSync(soi).filter((x) => x.endsWith(".html")).sort()) {
+  for (const tep of readdirSync(soi).filter((x) => x.endsWith("_vi.html")).sort()) {
     await trang.goto(`file://${join(soi, tep)}`);
     if (toi) await trang.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
     await soatTrang(trang, `${tep.replace(".html", "")}${toi ? " (đêm)" : ""}`, daXem);

@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { Suspense } from "react";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -29,10 +30,10 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const g = await getTranslations({ locale, namespace: "hocKy.goiYChiTieu" });
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, h, quyen] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term), p.rest.rpc<boolean>("term_admin", { t: term })]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id || quyen.data !== true) return khong;
   const daCongBo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("PUBLISHED");
@@ -41,10 +42,10 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</LienKet>
       <div className="page-head">
         <p className="chi-in">{o.data.name}, {h.data.name}</p>
-        <h1>{g("tieuDe")}</h1>
-        <p className="lede">{g("lede")}</p>
+        <h1>{g.giu("tieuDe")}</h1>
+        <p className="lede">{g.giu("lede")}</p>
       </div>
-      {!daCongBo ? <ThongBao loai="info" tieuDe={g("chuaCongBo")} /> : (
+      {!daCongBo ? <ThongBao loai="info" tieuDe={g.giu("chuaCongBo")} /> : (
         <Suspense fallback={<div className="gy"><p><DongCho dang viec={g("dangTinh")} /></p><Skeleton kieu="tieude" /><Skeleton kieu="the" dong={3} /></div>}>
           <KhoiGoiY rest={p.rest} token={p.token} locale={locale} term={term} />
         </Suspense>
@@ -55,10 +56,10 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
 
 async function KhoiGoiY({ rest, token, locale, term }: { rest: Rest; token: string; locale: string; term: string }) {
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const g = (k: string, v?: Record<string, string | number>) => t(`goiYChiTieu.${k}` as never, v as never);
+  const g = (await getTranslations({ locale, namespace: "hocKy.goiYChiTieu" })).long;
   const goc = gocHamPython();
   const kq = goc ? await tinhGoiY({ rest, token }, term, goc, null) : null;
   if (kq?.ok && kq.data) return <GoiYChiTieu d={kq.data} g={g} thu={thuThayDoi} an={{ locale, term }} />;
   const l = kq ? kq.errors[0] ?? { code: "loi_chung", params: {} } : { code: "chua_cau_hinh", params: {} };
-  return <ThongBao loai="err" tieuDe={l.code === "khong_tim_thay" ? g("khongCoGoi") : moTaLoi((k, v) => t(k as never, v as never), l, (k) => t.has(k as never))} />;
+  return <ThongBao loai="err" tieuDe={l.code === "khong_tim_thay" ? t.giu("goiYChiTieu.khongCoGoi") : t.ghep((t) => moTaLoi(t as never, l, (k) => t.has(k as never)))} />;
 }

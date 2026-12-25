@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, type ReactNode } from "react";
 import BangDoi, { type CotDoi, type DongDoi } from "@/components/phan_bo/BangDoi";
 import Button from "@/components/ui/Button";
 import DongCho from "@/components/ui/DongCho";
@@ -12,7 +12,7 @@ export interface KqThu { loi?: string; cau?: string; dong?: DongDoi[]; cot?: Cot
 export default function ThuThayDoi({ action, an, nhom, nhan }: {
   action: (truoc: KqThu | null, f: FormData) => Promise<KqThu>; an: Record<string, string>;
   nhom: { buoi: string; clb: { ma: string; ten: string }[] }[];
-  nhan: { tu: string; den: string; k: string; chon: string; nut: string; dang: string; ghiChu: string };
+  nhan: Record<"tu" | "den" | "k" | "nut" | "ghiChu", ReactNode> & { chon: string; dang: string };
 }) {
   const [kq, gui, dang] = useActionState(action, null);
   return (

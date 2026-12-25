@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import BanCanSuMuc from "./BanCanSuMuc";
 import { DsNhatKy } from "./NhatKyBuoi";
 import XacNhanThamGia from "./XacNhanThamGia";
@@ -26,7 +26,7 @@ export default async function CongCuBuoi({ locale, org, ve, d, nhatKy, ban, tham
   );
   return (
     <section className="section" aria-labelledby="ca-ky">
-      <h2 id="ca-ky">{t("caKy")}</h2>
+      <h2 id="ca-ky">{t.giu("caKy")}</h2>
       <div className="hang-gap-ds">
       <LichSuDiemDanh locale={locale} d={d} />
       {nhatKy && <DsNhatKy locale={locale} d={nhatKy} />}

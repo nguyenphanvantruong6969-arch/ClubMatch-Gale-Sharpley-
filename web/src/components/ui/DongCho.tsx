@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { SU_KIEN_CHO } from "./NutGui";
 
 /** Việc xong trước mốc này thì không hiện đồng hồ, để một lần chạy nhanh không nháy số. */
@@ -22,7 +22,7 @@ function DaChay() {
 /** Trình đọc màn hình đã nghe tên việc; không đọc lại từng giây. */
 function ChuGio({ giay }: { giay: number }) {
   const t = useTranslations("a11y");
-  return <span className="dong-cho-gio" aria-hidden="true"> {giay < 60 ? t("daChay", { s: giay }) : t("daChayPhut", { p: Math.floor(giay / 60), s: giay % 60 })}</span>;
+  return <span className="dong-cho-gio" aria-hidden="true"> {giay < 60 ? t.giu("daChay", { s: giay }) : t.giu("daChayPhut", { p: Math.floor(giay / 60), s: giay % 60 })}</span>;
 }
 
 /**

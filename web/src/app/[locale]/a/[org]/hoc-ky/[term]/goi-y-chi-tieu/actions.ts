@@ -1,5 +1,5 @@
 "use server";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import type { KqThu } from "@/components/phan_bo/ThuThayDoi";
 import { layPhien } from "@/lib/auth/phien";
 import { moTaLoi } from "@/lib/hoc_ky/loi";

@@ -10,11 +10,31 @@
 
 ## 2026-12-25 — GL1 (web): sửa trang thông báo bị hỏng, kế hoạch audit trước khi mở web
 
-- Sửa lỗi: người có thông báo chưa đọc mở `/notifications` thì gặp trang lỗi. Nút «đọc hết» dùng `Button`, vốn gắn `onClick`, trong một trang chạy trên máy chủ; React không cho phép. Nay dùng `NutGui` như các nút gửi khác, nên nút này cũng có vòng quay khi đang gửi.
+- Lỗi: người có thông báo chưa đọc mở `/notifications` thì gặp trang lỗi. SL1 (#179) gộp trước và đã sửa lỗi này; GL1 thêm test chặn cả loại lỗi.
 - Test mới đi từ mọi trang và layout qua các tệp được nhập, và báo lỗi nếu một tệp chạy trên máy chủ có `onClick`, `onChange`… Test dựng trang và `next build` không bắt được loại lỗi này.
 - Kế hoạch audit GL1 đến GL8: `docs/ke_hoach/web/GL_KE_HOACH_GO_LIVE.md`.
-- `web/src/app/[locale]/notifications/page.tsx`.
 - Tests: `web/tests/gl1_xu_ly_su_kien.test.ts`.
+
+## 2026-12-25 — NN3 (web): bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ
+
+- Truong: «animation transition ổn nhưng load chậm quá làm nó hơi lag. Hãy nghiên cứu để làm nội dung hiển thị nhanh hơn».
+- Đo bằng Chromium thật trên trang đang chạy trước khi sửa (15 lượt bấm, 5 trang): chữ mới đợi 364 tới 750 ms, giữa là 537 ms. Khoảng một nửa là đợi máy chủ dựng lại cả trang và gửi byte đầu, phần còn lại là tải nốt, dựng trang và 90 ms chữ cũ mờ đi. Lần bấm sau không nhanh hơn lần đầu.
+- Từ NN2 mỗi ô chữ đã mang sẵn chữ của ngôn ngữ kia để giữ chỗ. Nay bấm là chữ đó hiện ra ngay sau 90 ms mờ; dữ liệu của máy chủ về sau và thay vào đúng chỗ, không thấy nháy. Hiệu ứng giữ nguyên.
+- Trong lúc máy chủ chưa trả lời, liên kết và biểu mẫu trên trang đã đi tới đúng bản của ngôn ngữ vừa chọn.
+- `web/src/lib/ngon_ngu/{muot,doi}.ts`, `web/src/components/{GiuNgonNgu,ChuCoDinh}.tsx`, `web/src/i18n/{giu_cho,ngay_gio}.ts`, `web/src/app/giu_cho.css`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/scripts/do-cho-ngon-ngu.mjs` (đo thời gian chờ, chạy trong CI), `web/scripts/kiem-dung-yen.mjs` (chữ hiện sẵn khớp từng chữ với trang thật), `web/scripts/do-muot-ngon-ngu.mjs`, `web/tests/nn2_doi_ngon_ngu_muot.test.ts`, `web/tests/nn2_giu_cho.test.ts`.
+
+## 2026-12-25 — NN2 (web): đổi VI / EN mượt hơn, mọi nút và khối đứng yên
+
+- Truong: «hãy làm cho animation chuyển qua chuyển lại tiếng Anh và Việt mượt mà hơn»; «tôi không muốn layout của mấy cái nút bị dịch chuyển, các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa».
+- Đo bằng Chromium thật trước khi sửa (1280 và 360 px, máy thường và máy chậm 4 lần với mạng trễ 150 ms): chữ thay đột ngột khi còn đậm 100%, khối nhảy 16 tới 44 px trong một khung hình, và chiều về tiếng Việt phải tải 2 tới 4 tệp phông sau khi bấm nên chữ đổi phông trước mắt.
+- Vệt chọn trượt ngay giữa VI và EN. Chữ đang đọc còn nguyên tới khi chữ mới về đủ, rồi tan ra và chữ mới hiện lên đúng chỗ đó. Nền nút, khung và hình đứng yên. Người chọn giảm chuyển động thì chữ thay ngay.
+- Mỗi ô chữ chừa sẵn chỗ cho bản dài hơn trong hai ngôn ngữ (`t.giu`, `t.ghep`, `t.doan`, `t.chon`), nên nút, hàng, thẻ, bảng có cùng vị trí và kích thước ở VI và EN, trên máy tính và điện thoại, cả trong các cổng. Trình đọc màn hình, Ctrl+F và chép chữ không gặp phần chữ giữ chỗ.
+- Trang đăng nhập chừa sẵn chỗ cho hộp xác minh «không phải máy», nên nút gửi mã không bị đẩy xuống khi hộp tới muộn.
+- Phông của cả hai bộ chữ tải sẵn lúc máy rảnh; người bật tiết kiệm dữ liệu thì không.
+- `web/src/i18n/{giu_cho,dich,dich_may_chu,ngay_gio}.ts`, `web/src/app/giu_cho.css`, `web/src/lib/ngon_ngu/muot.ts`, `web/src/components/{GiuNgonNgu,LocaleSwitch}.tsx`, mọi trang và thành phần có chữ, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/scripts/kiem-dung-yen.mjs` (so khung mọi phần tử ở VI và EN, trang công khai và các cổng), `web/scripts/do-muot-ngon-ngu.mjs` (đo từng khung hình), cả hai bằng Chromium thật trong CI; `web/tests/nn2_giu_cho.test.ts`, `web/tests/nn2_doi_ngon_ngu_muot.test.ts`.
+
 ## 2026-12-25 — SL1 (web): sửa các lỗi thấy khi đi thử trọn một học kỳ
 
 - Truong: «oke fix all of the bugs». Lỗi lấy từ buổi đi thử ngày 24/12/2026, đã kiểm lại trên main mới nhất trước khi sửa.
