@@ -13,9 +13,11 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] BN1 protocol and coder session
 - [x] BN1 UI audit (passed, head d9536250)
 - [x] BN1 merged: PR 164 (4228e36c)
+- [x] NN1 protocol and coder session
+- [ ] NN1 UI audit and merge
 
 ## Current state (2026-12-25, about 00:55 UTC)
-- XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. No item of this planner session is in progress. main is at d3ce3b4b, CI green.
+- XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. NN1 (school-wide days off, `NN1_GIAO_THUC.md`) is with a coder on `claude/nn1-ngay-nghi-chung`. main is at d3ce3b4b, CI green.
 - Migrations: TIEN_DO records XT1, DT2, DT3, TH1 and BN1 as run on the main Neon branch (24/12). Check DR1 (another session) in TIEN_DO.
 - Later UI work by other sessions (BN2, GG1, GG2, PX27 to PX32) changed these screens after the audits here.
 
@@ -34,8 +36,7 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. Wait for Truong to choose the next item.
-2. Suggested: school-wide days off set by the admin (left out of BN1).
+1. When the NN1 coder writes: render with `web/scripts/soi/` and audit against DESIGN.md section 8 as it is now (it changed on 2026-12-24).
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
@@ -62,3 +63,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | BN1 UI audit round 2: pass for d9536250 | Waiting for CI and the merge |
 | 2026-12-24 | Opus | Checked the BN1 head after main was merged in | Waiting for CI and Truong's approval |
 | 2026-12-25 | Opus | BN1 merged; state updated | Waiting for the next item |
+| 2026-12-25 | Opus | Planned NN1, coder session started | Truong: «Làm ngày nghỉ chung» |

@@ -1,0 +1,25 @@
+# Branch handoff: claude/nn1-ngay-nghi-chung
+
+## Feature / goal
+NN1 (web): the school admin enters a day off or a holiday once; every club is off and every page follows. Protocol: `docs/phien/NN1_GIAO_THUC.md`.
+
+## Plan (written by Opus; ticked by Sonnet)
+- [ ] Lot 1: migration, `tests/test_nn1_ngay_nghi.py`, CI list; checker
+- [ ] Lot 2: lich page section, attendance page, copy vi/en, web tests, scenes
+- [ ] PR, subscribe, UI audit by the planner session, CI green, merge
+
+## Current state (overwrite each handoff)
+- Done so far: plan only, no product code.
+- Tests: none run yet.
+
+## Decisions and gotchas (keep short)
+- Feed the school's days off into the BN1 fields; do not add a second source to each screen.
+- Adding never sends. Sending is its own action, once per entry.
+
+## Next steps (ordered)
+1. Lot 1, tests first.
+
+## Session log (append only, newest last)
+| Date | Model | What was done | Notes |
+|---|---|---|---|
+| 2026-12-25 | Opus | Protocol and handoff | Coder session started from this plan |
