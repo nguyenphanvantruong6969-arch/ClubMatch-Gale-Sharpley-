@@ -14,11 +14,12 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] BN1 UI audit (passed, head d9536250)
 - [x] BN1 merged: PR 164 (4228e36c)
 - [x] NC1 protocol and coder session
-- [ ] NC1 UI audit and merge
+- [x] NC1 UI audit (passed, head 2769f76e)
+- [ ] NC1 merged
 
 ## Current state (2026-12-25, about 00:55 UTC)
 - XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. NC1 (school-wide days off, `NC1_GIAO_THUC.md`) is PR 188 on `claude/nc1-ngay-nghi-chung`, coder session_01YVAyu3GUp4F74a2ey1q9vY.
-  UI audit round 1 on d7710c9e: NOT passed. BLOCK: result message off screen after an action; rows too tall and uneven; too many bold actions.
+  UI PASS given for head 2769f76e (round 2). CI was queued; the coder merges when green. Its migration `20261227100000_nc1_ngay_nghi.sql` has not been run on Neon.
   Render: `SOI_OUT=scripts/soi/out/nc1 npx vitest run -c scripts/soi/vitest.config.ts nc1`, then `node scripts/soi/chup.mjs scripts/soi/out/nc1 --toi`. main is at d3ce3b4b, CI green.
 - Migrations: TIEN_DO records XT1, DT2, DT3, TH1 and BN1 as run on the main Neon branch (24/12). Check DR1 (another session) in TIEN_DO.
 - Later UI work by other sessions (BN2, GG1, GG2, PX27 to PX32) changed these screens after the audits here.
@@ -38,7 +39,7 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. When the NC1 coder writes: render with `web/scripts/soi/` and audit against DESIGN.md section 8 as it is now (it changed on 2026-12-24).
+1. Wait for the NC1 merge report; if the merge call is blocked, Truong approves. Then remind Truong of its migration.
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
@@ -67,3 +68,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-25 | Opus | BN1 merged; state updated | Waiting for the next item |
 | 2026-12-25 | Opus | Planned NC1, coder session started | Truong: «Làm ngày nghỉ chung» |
 | 2026-12-25 | Opus | NC1 UI audit round 1: 3 blocks, 4 notes | Waiting for the new head |
+| 2026-12-25 | Opus | NC1 UI audit round 2: pass for 2769f76e | Waiting for CI and the merge |
