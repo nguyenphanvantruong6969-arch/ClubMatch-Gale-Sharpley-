@@ -22,7 +22,7 @@ const mo = async (co, them = {}) => {
   t.on("pageerror", (e) => loi.push(`${co.ten} ${t.url()}: ${String(e).slice(0, 200)}`));
   return { ctx, t };
 };
-const vao = async (t, duong) => { await t.goto(goc + duong, { waitUntil: "load" }); await t.waitForFunction(() => Object.keys(document.querySelector(".lang-switch a")).some((k) => k.startsWith("__reactProps"))); };
+const vao = async (t, duong) => { await t.goto(goc + duong, { waitUntil: "load" }); await t.waitForFunction(() => Object.keys(document.querySelector(".lang-switch a")).some((k) => k.startsWith("__reactProps")) && !document.querySelector("template[id^='B:']")); }; // hết khung chờ mới đọc trang
 const nut = async (t, l) => {
   const dau = t.locator(`.header-tools > .cd-rong .lang-switch a[lang=${l}]`);
   if (await dau.isVisible()) return dau;

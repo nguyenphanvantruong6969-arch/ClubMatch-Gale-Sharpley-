@@ -79,6 +79,7 @@ const bam = async (t, o) => { const h = await o.boundingBox(); await t.mouse.cli
 async function motLan(co, m, duong, sang) {
   const { ctx, t, siet } = await mo(co, m);
   await t.goto(goc + duong, { waitUntil: "load" });
+  await t.waitForFunction(() => !document.querySelector("template[id^='B:']")); // hết khung chờ
   await t.waitForFunction(() => Object.keys(document.querySelector(".lang-switch a")).some((k) => k.startsWith("__reactProps")));
   await t.waitForTimeout(900); // hiệu ứng vào trang đã xong, máy đã rảnh
   if (/hoi-dap|faq/.test(duong)) await t.locator(".faq-item summary").nth(1).click();
@@ -103,6 +104,7 @@ async function motLan(co, m, duong, sang) {
 async function lienTuc(co, m) {
   const { ctx, t, siet } = await mo(co, m);
   await t.goto(`${goc}/demo`, { waitUntil: "load" });
+  await t.waitForFunction(() => !document.querySelector("template[id^='B:']")); // hết khung chờ
   await t.waitForTimeout(1200);
   const a = await nut(t, "en"), b = await nut(t, "vi");
   await siet();
@@ -122,6 +124,7 @@ async function lienTuc(co, m) {
 async function giamChuyenDong(co) {
   const { ctx, t } = await mo(co, MAY[0], { reducedMotion: "reduce" });
   await t.goto(`${goc}/hoi-dap`, { waitUntil: "load" });
+  await t.waitForFunction(() => !document.querySelector("template[id^='B:']")); // hết khung chờ
   await t.waitForTimeout(500);
   const o = await nut(t, "en");
   await t.evaluate(() => { window.__chay = 0; const g = Element.prototype.animate; Element.prototype.animate = function (...a) { window.__chay++; return g.apply(this, a); }; });
