@@ -1,6 +1,6 @@
 // NN2: đổi VI / EN thì chữ tan ra rồi chữ mới hiện lên, khối nào phải dời chỗ thì trượt tới chỗ mới. Chỉ gọi trong trình duyệt.
 //   1. Bấm: vệt chọn trượt sang ngay (globals.css), chữ đang đọc còn nguyên trong lúc lấy chữ mới, dù mạng chậm.
-//   2. Chữ mới đã về nhưng chưa hiện: `choTan` cho chữ cũ mờ đi trong TAN ms rồi mới cho React thay chữ (GiuNgonNgu giữ cửa).
+//   2. Chữ mới đã về nhưng chưa hiện: `cuaChu` giữ lại TAN ms cho chữ cũ mờ đi rồi mới cho React thay chữ.
 //   3. Vừa thay xong, trước khi trình duyệt vẽ: `hienChu` cho chữ mới đậm dần và khối bị xê dịch trượt từ chỗ cũ tới chỗ mới.
 // Chỉ `opacity`, `translate` (và `color` cho chữ nằm trong nút, để nền nút không nhấp nháy). Giảm chuyển động thì không chạy gì cả.
 
@@ -12,7 +12,10 @@ const NEN = 0.1;
 const TOI_DA = 600;
 
 type Cho = { x: number; y: number; boc: boolean };
-/** Chỗ đứng cũ của các khối đang thấy; `boc` = bên trong có phần tử `fixed`, nên không được dịch nó (sẽ kéo phần tử đó theo). */
+/**
+ * Chỗ đứng cũ của các khối đang thấy; `boc` = không dịch chính nó mà dịch từng phần bên trong: vì bên trong có phần tử `fixed` (sẽ bị kéo theo), hoặc vì nó cao hơn
+ * màn hình (cả trang thành một tấm hình lớn, nặng cho điện thoại).
+ */
 export type ChoDung = Map<Element, Cho>;
 
 const giamChuyenDong = () => typeof matchMedia !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -73,8 +76,10 @@ export function layChoDung(): ChoDung | null {
     if (r.height > 0 && (r.bottom < -window.innerHeight / 2 || r.top > window.innerHeight * 1.5)) return false;
     const cho: Cho = { x: r.left, y: r.top, boc: false };
     if (s.display !== "contents" && s.display !== "inline") ra.set(e, cho);
-    for (const c of e.children) cho.boc = di(c) || cho.boc;
-    return cho.boc;
+    let coDinh = false;
+    for (const c of e.children) coDinh = di(c) || coDinh;
+    cho.boc = coDinh || r.height > window.innerHeight * 1.2;
+    return coDinh;
   };
   for (const v of VUNG()) di(v);
   return ra;
