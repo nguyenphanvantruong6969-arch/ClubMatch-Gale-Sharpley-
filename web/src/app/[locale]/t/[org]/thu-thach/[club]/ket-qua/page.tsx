@@ -88,7 +88,7 @@ export default async function Page({ params, searchParams }: {
       <section className="section" aria-labelledby="s-bang">
         <h2 id="s-bang">{t.giu("kq.bang")}</h2>
         <p>{t.ghep((t) => (["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => `${t(`trangThai.${s}`)} ${dem(s)}`).join(", "))}</p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table>
             <thead><tr><th>{t.giu("kq.ma")}</th><th>{t.giu("kq.ten")}</th><th>{t.giu("kq.lop")}</th><th className="cot-so">{t.giu("kq.diem")}</th><th>{t.giu("kq.trangThai")}</th></tr></thead>
             <tbody>
@@ -109,7 +109,7 @@ export default async function Page({ params, searchParams }: {
         {thuThach.kind === "QUIZ" && phanTich && (
           <HangGap nhom="kq" ten={t.giu("kq.phanTich")} tinhTrang={canXem > 0 ? t.giu("kq.canXemCau", { n: canXem }) : t.giu("kq.soCauPt", { n: phanTich.items.length })}>
             <p className="muted">{t.giu("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table>
                 <thead><tr><th>{t.giu("kq.cau")}</th><th className="cot-so">{t.giu("kq.soLuot")}</th><th className="cot-so">{t.giu("kq.phanTramDung")}</th><th className="cot-so">{t.giu("kq.doPhanBiet")}</th><th>{t.giu("kq.co")}</th>{admin && <th />}</tr></thead>
                 <tbody>

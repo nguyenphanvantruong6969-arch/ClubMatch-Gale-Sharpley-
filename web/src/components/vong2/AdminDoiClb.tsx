@@ -84,7 +84,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                   ? <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.nhanOnDinh")} />
                   : <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.daChan", { n: biChan })} />}
                 {dongXem.length === 0 ? <p className="muted">{b.giu("admin.doiClb.khongAiDoi")}</p> : (
-                  <div className="table-wrap">
+                  <div className="table-wrap" tabIndex={0}>
                     <table className="progress-table">
                       <caption className="visually-hidden">{b.giu("admin.xemTruoc")}</caption>
                       <thead><tr><th scope="col">{b.giu("admin.cotHocSinh")}</th><th scope="col">{b.giu("admin.cotBuoi")}</th><th scope="col">{b.giu("admin.doiClb.cotClbMoi")}</th></tr></thead>

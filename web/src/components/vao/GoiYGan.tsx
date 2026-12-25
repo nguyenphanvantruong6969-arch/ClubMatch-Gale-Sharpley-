@@ -22,7 +22,7 @@ export default async function GoiYGan({ locale, ve }: { locale: string; ve: stri
       <div className="row-actions">
         <form action={ganGoogle}>
           <input type="hidden" name="ve" value={ve} />
-          <NutGui className="btn btn-primary">{t.giu("ganGoogle")}</NutGui>
+          <NutGui className="btn btn-secondary">{t.giu("ganGoogle")}</NutGui>
         </form>
         <form action={boQuaGan}>
           <input type="hidden" name="ve" value={ve} />

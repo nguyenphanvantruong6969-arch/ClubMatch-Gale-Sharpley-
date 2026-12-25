@@ -6,7 +6,7 @@ export interface CotDoi { truoc: ReactNode; sau: ReactNode; thayDoi: ReactNode; 
 
 export default function BangDoi({ dong, cot, ten }: { dong: DongDoi[]; cot: CotDoi; ten: string }) {
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0}>
       <table>
         <caption className="visually-hidden">{ten}</caption>
         <thead><tr><th scope="col">{cot.truoc}</th><th scope="col">{cot.sau}</th><th scope="col">{cot.thayDoi}</th><th scope="col" className="gy-so">{cot.so}</th></tr></thead>

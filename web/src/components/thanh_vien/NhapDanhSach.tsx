@@ -86,7 +86,7 @@ export default function NhapDanhSach({ orgId, chu, kia, hanhDong }: {
                   <p>{g((c) => `✓ ${thay(phan.daGhi ? c.daNhap : c.tomTat, { them: phan.may!.data!.them, sua: phan.may!.data!.cap_nhat })}`)}</p>
                 </div>
               )}
-              <div className="table-wrap">
+              <div className="table-wrap" tabIndex={0}>
                 <table>
                   <thead><tr>{(["dong", "email", "ten", "lop", "ma", "loi"] as const).map((k) => <th key={k}>{g((c) => c[k])}</th>)}</tr></thead>
                   <tbody>
