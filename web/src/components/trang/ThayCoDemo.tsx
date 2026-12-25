@@ -13,7 +13,7 @@ const MAC_DINH = (SC.students.find((s) => s.name === "Giang") ?? SC.students[0])
 /** PX12: "Bàn của thầy cô". Danh sách kết quả; bấm tên một học sinh để có câu trả lời cho phụ huynh. */
 export default function ThayCoDemo() {
   const t = useTranslations("px5");
-  const { sv, clb } = useLoi(SC.students);
+  const { sv, clb, clbGiu } = useLoi(SC.students);
   const [chon, setChon] = useState(MAC_DINH);
   return (
     <div className="mp mp-tc" role="group" aria-label={t("tc.nhan")}>
@@ -22,14 +22,14 @@ export default function ThayCoDemo() {
           <li key={s.id}>
             <button type="button" aria-pressed={s.id === chon} onClick={() => setChon(s.id)}>
               <span className="mp-ten">{s.name}</span>
-              <span className="mp-phu">{clb(KQ[s.id]!)}</span>
+              <span className="mp-phu">{clbGiu(KQ[s.id]!)}</span>
             </button>
           </li>
         ))}
       </ul>
       <div className="mp-tra-loi" aria-live="polite">
         <div key={chon} className="mp-doi">
-          <h3>{t.giu("tc.hoi", { ten: sv(chon).name, club: clb(KQ[chon]!) })}</h3>
+          <h3>{t.ghep((t, l) => t("tc.hoi", { ten: sv(chon).name, club: clb(KQ[chon]!, l) }))}</h3>
           <LoTrinh students={SC.students} id={chon} chang={duongDi(SC.clubs, SC.students, chon)} />
         </div>
       </div>

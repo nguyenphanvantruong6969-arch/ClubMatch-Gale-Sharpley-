@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -40,9 +41,9 @@ export default async function Page({ params, searchParams }: {
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const r = await docPhuHuynhCuaEm(p.rest, o.data.id);
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never)))} />;
   const { ma, phu_huynh } = r.data;
-  const ngay = (s: string | null) => (s ? new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s)) : "");
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
   const trangPh = getPathname({ href: "/parent", locale: locale as Locale });
   const an = (ten: string, v: string) => <input type="hidden" name={ten} value={v} />;
   return (

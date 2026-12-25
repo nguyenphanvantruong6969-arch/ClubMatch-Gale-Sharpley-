@@ -41,10 +41,7 @@ export default async function Page({ params, searchParams }: {
   const tt = t.long;
   const coMa = (k: string) => t.has(k as never);
   const tc = await getTranslations({ locale, namespace: "congTab" });
-  const gd = (g: string) => t(`giaiDoan.${g}` as never);
-  /** Tên giai đoạn khi nằm giữa câu: chữ thường, dạng việc làm. */
-  const gdCau = (g: string) => t(`giaiDoanTrongCau.${g}` as never);
-  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
+    const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
@@ -52,7 +49,7 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const hocKy = h.data;
   const ct = await docChiTiet(p.rest, hocKy);
-  if (!ct.ok || !ct.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={moTaLoi(tt, ct.errors[0], coMa)} />;
+  if (!ct.ok || !ct.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={t.ghep((tt) => moTaLoi(tt as never, ct.errors[0], coMa))} />;
   const d = ct.data;
   const flash = docFlash(await searchParams);
   const { tien, lui } = buocTiep(hocKy.phase);
@@ -74,7 +71,7 @@ export default async function Page({ params, searchParams }: {
     : [null, null];
   const dangBat = !!xtBat?.data?.[0]?.bat;
   const thieuGt = soChuaGioiThieu(d.clb, xtGt?.data ?? []);
-  const nhan = Object.fromEntries(GIAI_DOAN.map((g) => [g, gd(g)])) as Record<GiaiDoan, string>;
+  const nhan = Object.fromEntries(GIAI_DOAN.map((g) => [g, t.giu(`giaiDoan.${g}`)])) as Record<GiaiDoan, React.ReactNode>;
   const buoiTen = new Map(d.buoi.map((b) => [b.id, b.label]));
   const gvTen = new Map(d.giaoVien.map((g) => [g.user_id, g.name]));
   const tu = (g: GiaiDoan) => GIAI_DOAN.indexOf(hocKy.phase) >= GIAI_DOAN.indexOf(g);
@@ -135,11 +132,11 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           <section className="section" aria-labelledby="gd">
-            <h2 id="gd">{t.giu("chiTiet.hienTai", { giaiDoan: gd(hocKy.phase) })}</h2>
+            <h2 id="gd">{t.ghep((t) => t("chiTiet.hienTai", { giaiDoan: t(`giaiDoan.${hocKy.phase}` as never) }))}</h2>
             {hocKy.phase === "PRECHECK" && <p className="muted">{t.giu("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
             {tien && loiThu.length > 0 && (
               <>
-                <ThongBao loai="info" tieuDe={t.giu("chiTiet.thieuDieuKien", { giaiDoan: gdCau(tien), n: loiThu.length })} muc={loiThu} />
+                <ThongBao loai="info" tieuDe={t.ghep((t) => t("chiTiet.thieuDieuKien", { giaiDoan: t(`giaiDoanTrongCau.${tien}` as never), n: loiThu.length }))} muc={loiThu} />
                 {thu?.errors.some((e) => e.code === "chua_ky_thoa_thuan_du_lieu") && (
                   <p><LienKet href={hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`)}>{t.giu("chiTiet.moThoaThuan")} →</LienKet></p>
                 )}
@@ -149,19 +146,19 @@ export default async function Page({ params, searchParams }: {
               {tien && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: tien })}
-                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t.giu("chiTiet.chuyenNut", { giaiDoan: gdCau(tien) })}</NutGui>
+                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t.ghep((t) => t("chiTiet.chuyenNut", { giaiDoan: t(`giaiDoanTrongCau.${tien}` as never) }))}</NutGui>
                 </form>
               )}
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <NutGui className="link-btn">{t.giu("chiTiet.quayVe", { giaiDoan: gdCau(lui) })}</NutGui>
+                  <NutGui className="link-btn">{t.ghep((t) => t("chiTiet.quayVe", { giaiDoan: t(`giaiDoanTrongCau.${lui}` as never) }))}</NutGui>
                 </form>
               )}
             </div>
             <div className="hang-gap-ds">
               <HangGap nhom="hk-gd" ten={t.giu("chiTiet.loTrinh")} tinhTrang={`${GIAI_DOAN.indexOf(hocKy.phase) + 1}/${GIAI_DOAN.length}`}>
-                <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t("chiTiet.nhanHienTai")} nhanDaQua={t("chiTiet.nhanDaQua")} />
+                <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t.giu("chiTiet.nhanHienTai")} nhanDaQua={t.giu("chiTiet.nhanDaQua")} />
               </HangGap>
             </div>
           </section>
@@ -179,7 +176,7 @@ export default async function Page({ params, searchParams }: {
               )}
               {coXemTruoc && (
                 <HangGap nhom="hk" ten={t.giu("chiTiet.xtTieuDe")}
-                  tinhTrang={`${t(dangBat ? "chiTiet.xtDangBat" : "chiTiet.xtDangTat")}${d.clb.length > 0 && thieuGt ? ` ${t("chiTiet.xtThieu", { n: thieuGt })}` : ""}`}>
+                  tinhTrang={t.ghep((t) => `${t(dangBat ? "chiTiet.xtDangBat" : "chiTiet.xtDangTat")}${d.clb.length > 0 && thieuGt ? ` ${t("chiTiet.xtThieu", { n: thieuGt })}` : ""}`)}>
                   <p className="muted">{t.giu("chiTiet.xtMoTa")}</p>
                   <form action={datXemTruocAction} className="row-actions">
                     {hidden({ bat: dangBat ? "khong" : "co" })}
@@ -205,7 +202,8 @@ export default async function Page({ params, searchParams }: {
                       <li key={b.id} className="club-row">
                         <div className="club-row-head">
                           <span className="club-row-name">{b.label}</span>
-                          {b.weekday && THU.includes(b.weekday) && t(`chung.thu.t${b.weekday}` as never) !== b.label ? <span className="chip">{t.giu(`chung.thu.t${b.weekday}` as never)}</span> : null}
+                          {/* Tên buổi trùng tên thứ thì không lặp lại, nhưng giữ chỗ vì ở ngôn ngữ kia hai tên khác nhau. */}
+                          {b.weekday && THU.includes(b.weekday) ? <span className="chip" data-an={t(`chung.thu.t${b.weekday}` as never) === b.label || undefined}>{t.giu(`chung.thu.t${b.weekday}`)}</span> : null}
                           {sanSangSoanBuoi && (
                             <XoaCoXacNhan
                               action={xoaBuoi}

@@ -40,7 +40,7 @@ export default async function Page({ searchParams }: {
     return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   }
   const r = await docCon(p.rest);
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never)))} />;
   const con = r.data;
   const nhieuTruong = new Set((con ?? []).map((c) => c.org.slug)).size > 1;
   // LT2: con đã liên kết (đã xác minh) mà phụ huynh có thể yêu cầu xoá dữ liệu.
@@ -121,9 +121,9 @@ export default async function Page({ searchParams }: {
           </div>
           <div className="field">
             <label>
-              <input type="checkbox" name="dong_y" value="1" required /> {t("nhap.dongY")}
+              <input type="checkbox" name="dong_y" value="1" required /> {t.giu("nhap.dongY")}
             </label>
-            <span className="hint">{t("nhap.dongYChiTiet")} {nhap("banner")}</span>
+            <span className="hint">{t.giu("nhap.dongYChiTiet")} {nhap.giu("banner")}</span>
           </div>
           <NutGui className="btn btn-primary">{t.giu("nhap.nut")}</NutGui>
         </form>
@@ -150,7 +150,7 @@ export default async function Page({ searchParams }: {
                 ) : (
                   <form action={xoaConAction} className="row-actions">
                     {an("locale", locale)}{an("membership", c.membership_id)}
-                    <label><input type="checkbox" name="hieu" value="1" required /> {tx("phHieu")}</label>
+                    <label><input type="checkbox" name="hieu" value="1" required /> {tx.giu("phHieu")}</label>
                     <NutGui className="btn btn-secondary">{tx.giu("phGui")}</NutGui>
                   </form>
                 )}

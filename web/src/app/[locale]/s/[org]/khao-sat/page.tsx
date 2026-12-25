@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -33,15 +34,13 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "bs1" });
-  const tt = t.long;
-  const hh = h.long;
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const loiChu = (l: { code: string; params: Record<string, string | number> }) =>
-    t.has(`loi.${l.code}` as never) ? tt(`loi.${l.code}`, l.params) : moTaLoi(hh, l, (k) => h.has(k as never));
+    t.ghep((t, ng) => t.has(`loi.${l.code}` as never) ? t(`loi.${l.code}` as never, l.params as never) : moTaLoi(h.o(ng) as never, l, (k) => h.has(k as never)));
   const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veCong")}</LienKet>;
   const hk = await docHocKyKhaoSat(p.rest, o.data.id);
   if (!hk.ok) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={loiChu(hk.errors[0])} />;
@@ -54,7 +53,7 @@ export default async function Page({ params, searchParams }: {
   const r = await docKhaoSatCuaToi(p.rest, hk.data.id);
   if (!r.ok || !r.data) return <div className="wrap page portal">{ve}{dau}<ThongBao loai="err" tieuDe={loiChu(r.errors[0])} /></div>;
   const d = r.data;
-  const ngay = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { timeZone: "Asia/Ho_Chi_Minh" }) : "");
+  const ngay = ngayGio(locale, { timeZone: "Asia/Ho_Chi_Minh" });
   return (
     <div className="wrap page portal">
       {ve}
@@ -74,10 +73,10 @@ export default async function Page({ params, searchParams }: {
           {d.clb.map((c) => (
             <KhaoSatForm key={c.club_id} chinh={c.club_id === (d.clb.find((x) => !x.da_tra_loi) ?? d.clb[0]).club_id} locale={locale} org={org} termId={hk.data!.id} clb={c}
               tx={{
-                hoi: t("cauHaiLong"), diem: [1, 2, 3, 4, 5].map((i) => t(`diem.${i}` as never)),
-                chonLai: t("chonLai.hoi"), co: t("chonLai.co"), khong: t("chonLai.khong"),
-                nhanXet: t("nhanXet.nhan"), goiY: t("nhanXet.goiY"), luu: t(c.da_tra_loi ? "sua" : "gui"),
-                daTraLoi: t("daTraLoi"), tieuDeClb: t("clb", { ten: c.ten }),
+                hoi: t.giu("cauHaiLong"), diem: [1, 2, 3, 4, 5].map((i) => t.giu(`diem.${i}`)),
+                chonLai: t.giu("chonLai.hoi"), co: t.giu("chonLai.co"), khong: t.giu("chonLai.khong"),
+                nhanXet: t.giu("nhanXet.nhan"), goiY: t.giu("nhanXet.goiY"), luu: t.giu(c.da_tra_loi ? "sua" : "gui"),
+                daTraLoi: t.giu("daTraLoi"), tieuDeClb: t.giu("clb", { ten: c.ten }),
               }} />
           ))}
           </div>

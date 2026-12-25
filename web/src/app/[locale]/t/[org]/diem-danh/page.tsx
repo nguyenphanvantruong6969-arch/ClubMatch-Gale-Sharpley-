@@ -42,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       {!hk || !r ? <ThongBao loai="info" tieuDe={t.giu("chuaMo")} />
         : !r.ok || !r.data ? <p>{t.giu("khongCoClb")}</p>
           : <DsClbDiemDanh locale={locale} clb={r.data.clb} href={(id) => hrefCong(locale, `/t/${org}/diem-danh/${id}`)}
-            hoSo={{ href: (id) => hrefCong(locale, `/t/${org}/ho-so-clb/${id}`), nhan: h("hoSo.moHoSo"), nhanDayDu: (ten) => h("hoSo.hoSoCua", { ten }) }} />}
+            hoSo={{ href: (id) => hrefCong(locale, `/t/${org}/ho-so-clb/${id}`), nhan: h.giu("hoSo.moHoSo"), nhanDayDu: (ten) => h("hoSo.hoSoCua", { ten }) }} />}
       {hk && r?.ok && (
         <section className="section" aria-labelledby="viec-khac">
           <h2 id="viec-khac">{t.giu("viecKhac")}</h2>

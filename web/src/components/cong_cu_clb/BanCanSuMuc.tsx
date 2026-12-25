@@ -37,14 +37,14 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
         <form action={datBanCanSuAction} className="form-row">
           {an}
           <div className="field">
-            <label htmlFor="ban-ms">{t.giu("chonHocSinh")}</label>
+            <label htmlFor="ban-ms">{t.giu("chonHocSinh")}{t.chon((t) => [t("chon")])}</label>
             <select id="ban-ms" name="ms" required defaultValue="">
               <option value="" disabled>{t("chon")}</option>
               {hocSinh.map((h) => <option key={h.membership_id} value={h.membership_id}>{`${h.ten || t("khongTen")} ${h.lop}`}</option>)}
             </select>
           </div>
           <div className="field">
-            <label htmlFor="ban-vai">{t.giu("vaiTroNhan")}</label>
+            <label htmlFor="ban-vai">{t.giu("vaiTroNhan")}{t.chon((t) => [t("vaiTro.truong"), t("vaiTro.pho")])}</label>
             <select id="ban-vai" name="vai_tro" defaultValue="truong">
               <option value="truong">{t("vaiTro.truong")}</option>
               <option value="pho">{t("vaiTro.pho")}</option>

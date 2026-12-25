@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -41,8 +42,8 @@ export default async function Page({ searchParams }: {
   const r = await docThongBao(p.rest);
   if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={th.giu("loi.loi_chung")} />;
   const { chua_doc, muc } = r.data;
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
-  const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? (th.has(`loi.${sp.loi}` as never) ? th(`loi.${sp.loi}` as never) : th("loi.loi_chung")) : null;
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? th.giu(th.has(`loi.${sp.loi}` as never) ? `loi.${sp.loi}` as never : "loi.loi_chung") : null;
   return (
     <div className="wrap page portal">
       <div className="page-head">
@@ -69,7 +70,7 @@ export default async function Page({ searchParams }: {
                 <p className="notice-text">{t.doan((t) => <>{!m.read_at && <span className="visually-hidden">{t("moi")} </span>}
                   {t(`loai.${k}` as never, { hocKy: ts.hocKy || t("hocKyNay"), lan: ts.lan } as never)}</>)}</p>
                 <p className="notice-meta muted">
-                  <time dateTime={m.created_at}>{ngay(m.created_at)}</time>
+                  <time dateTime={m.created_at}>{ngay.giu(m.created_at)}</time>
                   {m.org_name ? <> · {m.org_name}</> : null}
                 </p>
                 <div className="notice-actions">

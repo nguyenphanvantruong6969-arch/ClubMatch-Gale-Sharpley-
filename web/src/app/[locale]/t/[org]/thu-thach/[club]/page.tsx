@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -35,7 +36,6 @@ export default async function Page({ params, searchParams }: {
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = t.long;
-  const hh = h.long;
   if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
@@ -51,10 +51,10 @@ export default async function Page({ params, searchParams }: {
   const co = { clubId: clb.id, locale, org };
   const diemSan = typeof (clb.setup_answers as { diem_san?: unknown }).diem_san === "number" ? ((clb.setup_answers as { diem_san: number }).diem_san) : undefined;
   const tc = await docThuThach(p.rest, clb.id);
-  const baoLoi = (flash && "loi" in flash) ? moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never)) : !tc.ok ? moTaLoiThuThach(hh, tt, tc.errors[0], (k) => h.has(k as never)) : null;
+  const baoLoi = (flash && "loi" in flash) ? h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, (k) => h.has(k as never))) : !tc.ok ? h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, tc.errors[0], (k) => h.has(k as never))) : null;
   const thongBao = (
     <>
-      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
       {baoLoi && <ThongBao loai="err" tieuDe={baoLoi} />}
     </>
   );
@@ -95,18 +95,18 @@ export default async function Page({ params, searchParams }: {
   const theoDoKho = (d: (typeof DO_KHO)[number]) => cau.filter((x) => x.difficulty === d && x.kind !== "upload");
   const nhomCau = thuThach.kind === "QUIZ" ? DO_KHO.map((d) => ({ d, ds: theoDoKho(d) })) : [{ d: null, ds: cau }];
   // Ngân hàng chưa đủ câu là việc còn phải làm; chỉ câu hay cơ cấu sai mới là lỗi.
-  const moTa = (l: (typeof tinhTrang.loi)[number]) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never));
+  const moTa = (l: (typeof tinhTrang.loi)[number]) => h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, l, (k) => h.has(k as never)));
   const canThem = tinhTrang.loi.filter((l) => l.code === "ngan_hang_thieu").map(moTa);
   const cauSai = tinhTrang.loi.filter((l) => l.code !== "ngan_hang_thieu").map(moTa);
 
-  const gio = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
-  const tomTat: [string, string][] = [
-    [t("cd.loai"), t(`loaiThuThach.${thuThach.kind}`)],
-    [t("soan.thoiGian"), t("soan.thoiGianGt", { phut: thuThach.duration_sec / 60, giay: thuThach.per_question_sec })],
-    [t("cd.diemDat"), String(thuThach.pass_mark)],
-    ...(thuThach.kind === "QUIZ" ? [[t("soan.soCauDe"), String(DO_KHO.reduce((n, d) => n + (thuThach.mix[d] ?? 0), 0))] as [string, string]] : []),
-    [t("cd.mo"), gio.format(new Date(thuThach.opens_at))],
-    [t("cd.dong"), gio.format(new Date(thuThach.closes_at))],
+  const gio = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const tomTat: [React.ReactNode, React.ReactNode][] = [
+    [t.giu("cd.loai"), t.giu(`loaiThuThach.${thuThach.kind}`)],
+    [t.giu("soan.thoiGian"), t.giu("soan.thoiGianGt", { phut: thuThach.duration_sec / 60, giay: thuThach.per_question_sec })],
+    [t.giu("cd.diemDat"), String(thuThach.pass_mark)],
+    ...(thuThach.kind === "QUIZ" ? [[t.giu("soan.soCauDe"), String(DO_KHO.reduce((n, d) => n + (thuThach.mix[d] ?? 0), 0))] as [React.ReactNode, React.ReactNode]] : []),
+    [t.giu("cd.mo"), gio.giu(thuThach.opens_at)],
+    [t.giu("cd.dong"), gio.giu(thuThach.closes_at)],
   ];
   const anChung = (
     <>

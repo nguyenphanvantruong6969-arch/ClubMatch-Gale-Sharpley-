@@ -37,7 +37,6 @@ export default async function Page({ params, searchParams }: {
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = t.long;
-  const hh = h.long;
   if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
@@ -94,9 +93,9 @@ export default async function Page({ params, searchParams }: {
         <h1>{t.giu("cham.title", { clb: clb.name })}</h1>
         <p className="lede">{t.giu("cham.lede")}</p>
       </div>
-      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
-      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never))} />}
-      {!hang.ok && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, hang.errors[0], (k) => h.has(k as never))} />}
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, (k) => h.has(k as never)))} />}
+      {!hang.ok && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, hang.errors[0], (k) => h.has(k as never)))} />}
       {hang.ok && bai.length === 0 && <p className="muted">{t.giu("cham.trong")}</p>}
       {bai.length > 0 && (
         <div className={dangCham && conLai.length > 0 ? "hai-cot" : undefined}>

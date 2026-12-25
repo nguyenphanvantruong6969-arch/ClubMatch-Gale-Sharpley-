@@ -142,7 +142,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                   {chung}{an("ms", h.membership_id)}
                   <label>
                     <input type="checkbox" name="xac_nhan" value="1" required />{" "}
-                    {t("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET })}
+                    {t.giu("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET })}
                   </label>
                   <NutGui className="btn btn-secondary">{t.giu("traCho")}</NutGui>
                 </form>

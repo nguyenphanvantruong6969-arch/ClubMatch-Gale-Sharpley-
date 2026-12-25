@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -36,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const tV = await getTranslations({ locale, namespace: "trangChuAdmin" });
   const tW = await getTranslations({ locale, namespace: "trangChuAdmin.thuatSi" });
   const tK = await getTranslations({ locale, namespace: "moKhoa.admin" });
-  const luc = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const luc = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
@@ -84,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     }
   }
   const hienTai = chonHocKyHienTai(dsHocKy ?? []);
-  const nhanViec = (v: Viec) => tV(`viec.${v.ma}` as never, { ...v.tham, ...(v.tham.giaiDoan ? { giaiDoan: tGdCau(String(v.tham.giaiDoan) as never) } : {}) } as never);
+  const nhanViec = (v: Viec) => tV.ghep((tV, l) => tV(`viec.${v.ma}` as never, { ...v.tham, ...(v.tham.giaiDoan ? { giaiDoan: tGdCau.o(l)(String(v.tham.giaiDoan) as never) } : {}) } as never));
   const denViec = (v: Viec) => hienTai ? hrefCong(locale, v.den === "tienDo" ? `/a/${org}/hoc-ky/${hienTai.id}/tien-do` : `/a/${org}/hoc-ky/${hienTai.id}`) : hrefCong(locale, `/a/${org}/hoc-ky`);
   const hocKy = hrefCong(locale, `/a/${org}/hoc-ky`);
   const ganDay = (dsHocKy ?? []).slice(0, 3);
@@ -98,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     moDongCong: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}`) : hocKy,
     xepCongBo: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}/phan-bo`) : hocKy,
   };
-  const nutBuoc = (ma: MaBuoc) => (ma === "moDongCong" && !hienTai ? tW("taoHocKy") : tW(`buoc.${ma}.nut` as never));
+  const nutBuoc = (ma: MaBuoc) => (ma === "moDongCong" && !hienTai ? tW.giu("taoHocKy") : tW.giu(`buoc.${ma}.nut`));
 
   // Việc tiếp theo nằm trong bước đang làm; năm bước đã xong thì đứng riêng ở đầu.
   const coBuocDang = buoc.some((b) => b.trangThai === "dang");
@@ -113,7 +114,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       </ul>
     </>
   );
-  const bangLop = (ds: PhanTramLop[], chuThich: string) => (
+  const bangLop = (ds: PhanTramLop[], chuThich: React.ReactNode) => (
     <div className="table-wrap bang-du bang-gon">
       <table className="progress-table">
         <caption className={chuThich ? "muted" : "visually-hidden"}>{chuThich || tW.giu("lop.tieuDe")}</caption>
@@ -151,8 +152,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
           <section className="section" aria-labelledby="thuat-si">
             <h2 id="thuat-si">{tW.giu("tieuDe")}</h2>
             <p className="muted">
-              {tW("tienDo", { xong: soXong, tong: buoc.length })}
-              {hienTai && <>. {tV("hocKyHienTai", { ten: hienTai.name })} <span className="chip">{tGd.giu(hienTai.phase as never)}</span></>}
+              {tW.giu("tienDo", { xong: soXong, tong: buoc.length })}
+              {hienTai && <>. {tV.giu("hocKyHienTai", { ten: hienTai.name })} <span className="chip">{tGd.giu(hienTai.phase)}</span></>}
             </p>
             <span className="seat-bar thuat-si-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pt}
               aria-valuetext={tW("tienDo", { xong: soXong, tong: buoc.length })}
@@ -172,7 +173,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
                             <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
                           </svg>
                         )}
-                        {tW(`trangThai.${b.trangThai}` as never)}
+                        {tW.giu(`trangThai.${b.trangThai}`)}
                       </span>
                     </h3>
                     {b.trangThai === "dang" && (
@@ -182,7 +183,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
                         <p className="row-actions"><LienKet className="btn btn-primary" href={denBuoc[b.ma]}>{nutBuoc(b.ma)}</LienKet></p>
                         {b.ma === "moDongCong" && theoLop.length > 0 && (
                           <>
-                            {bangLop(theoLop.slice(0, LOP_HIEN), tW("lop.tieuDe"))}
+                            {bangLop(theoLop.slice(0, LOP_HIEN), tW.giu("lop.tieuDe"))}
                             {theoLop.length > LOP_HIEN && (
                               <details className="gy-mo">
                                 <summary>{tW.giu("lop.them", { n: theoLop.length - LOP_HIEN })}</summary>
@@ -222,7 +223,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             {moKhoa.length > 0 && (
               <HangGap nhom="qt" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
                 <ul>
-                  {moKhoa.map((k) => (<li key={k.id} className="muted">{tK.giu("dong", { luc: luc(k.mo_luc), ly_do: k.ly_do })}</li>))}
+                  {moKhoa.map((k) => (<li key={k.id} className="muted">{tK.ghep((tK, l) => tK("dong", { luc: luc(k.mo_luc, l), ly_do: k.ly_do }))}</li>))}
                 </ul>
               </HangGap>
             )}

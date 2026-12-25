@@ -22,7 +22,6 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = t.long;
   const coMa = (k: string) => t.has(k as never);
   const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
@@ -45,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
     return (
       <div className="wrap page portal">
         {dau}
-        <ThongBao loai="info" tieuDe={loi?.code === "sai_giai_doan_cho" ? t.giu("tinhHinh.chuaCongBo") : moTaLoi(tt, loi, coMa)} />
+        <ThongBao loai="info" tieuDe={loi?.code === "sai_giai_doan_cho" ? t.giu("tinhHinh.chuaCongBo") : t.ghep((tt) => moTaLoi(tt as never, loi, coMa))} />
       </div>
     );
   }
@@ -54,8 +53,8 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   const conLai = clb.filter((c) => c.co.length === 0);
   const hang = (c: ClbTinhHinh) => (
     <HangClb key={c.id} ten={c.name} href={`${goc}/ho-so-clb/${c.id}`} tiLe={phanTram(c.ti_le)} nhanTiLe={t.giu("tinhHinh.coMat")} trong={t.giu("tinhHinh.chuaDiemDanh")}
-      phu={[c.buoi, t("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 ? t("tinhHinh.soBuoi", { n: c.so_buoi }) : null,
-        c.buoi_cuoi ? t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi, locale) }) : null]}>
+      phu={[c.buoi, t.giu("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 ? t.giu("tinhHinh.soBuoi", { n: c.so_buoi }) : null,
+        c.buoi_cuoi ? t.ghep((t, l) => t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi!, l) })) : null]}>
       {c.co.length > 0 && (
         <>
           <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t.giu(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>

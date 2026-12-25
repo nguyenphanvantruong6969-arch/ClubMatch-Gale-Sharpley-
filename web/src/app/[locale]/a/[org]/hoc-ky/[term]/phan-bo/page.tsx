@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
@@ -56,7 +57,7 @@ export default async function Page({ params, searchParams }: {
     p.rest.select<Buoi>("session_day", `term_id=eq.${term}&select=id,term_id,label,weekday&order=label`),
     p.rest.select<Clb>("club", `term_id=eq.${term}&select=id,term_id,day_id,name,type,capacity&order=name`),
   ]);
-  if (!lan.ok) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={moTaLoi(tt, lan.errors[0], coMa)} />;
+  if (!lan.ok) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={t.ghep((tt) => moTaLoi(tt as never, lan.errors[0], coMa))} />;
   const runs = lan.data ?? [];
   // Hai lần gần nhất: đếm số đổi chỗ, và tổng theo CLB của lần mới nhất.
   const kq = await Promise.all(runs.slice(0, 2).map((r) =>
@@ -70,7 +71,7 @@ export default async function Page({ params, searchParams }: {
   const phase = h.data.phase;
   const xepDuoc = coTheXep(phase);
   const daCongBo = GIAI_DOAN.indexOf(phase) >= GIAI_DOAN.indexOf("PUBLISHED");
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const hidden = (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -80,7 +81,8 @@ export default async function Page({ params, searchParams }: {
   );
   const daChon = runs.some((r) => r.chosen_at);
   const trang = (duong: string) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/${duong}`);
-  const pt = (n: number, tong: number) => t("phanBo.phanTram", { n, pt: phanTramChu(locale, tiLe(n, tong)) });
+  const pt = (n: number, tong: number, l = locale) => t("phanBo.phanTram", { n, pt: phanTramChu(l, tiLe(n, tong)) });
+  const ptGiu = (n: number, tong: number) => t.ghep((_, l) => pt(n, tong, l));
   const bangClb = (
           <div className="table-wrap bang-gon bang-ten">
               <table className="progress-table">
@@ -152,9 +154,9 @@ export default async function Page({ params, searchParams }: {
                       return (
                         <Fragment key={r.id}>
                         <tr className="co-phu">
-                          <th scope="row" className="nowrap">{fmt.format(new Date(r.created_at))}</th>
-                          <td className="cot-so">{pt(s.nv1, s.so_dong)}</td>
-                          <td className="cot-so an-hep">{pt(s.nv2_3, s.so_dong)}</td>
+                          <th scope="row" className="nowrap">{fmt.giu(r.created_at)}</th>
+                          <td className="cot-so">{ptGiu(s.nv1, s.so_dong)}</td>
+                          <td className="cot-so an-hep">{ptGiu(s.nv2_3, s.so_dong)}</td>
                           <td className="cot-so an-hep">{s.tu_do_thay}</td>
                           <td className="cot-so">{s.chua_xep}</td>
                         </tr>
@@ -162,7 +164,7 @@ export default async function Page({ params, searchParams }: {
                           <td colSpan={5}>
                             {r.chosen_at && <span className="chip">{t.giu("phanBo.daChon")}</span>}
                             {i === 0 && !r.chosen_at && <span className="chip">{t.giu("phanBo.moiNhat")}</span>}
-                            <span className="chi-hep">{t.ghep((t) => `${t("phanBo.cotNv23")}: ${pt(s.nv2_3, s.so_dong)}, ${t("phanBo.cotTuDo")}: ${s.tu_do_thay}`)}</span>
+                            <span className="chi-hep">{t.ghep((t, l) => `${t("phanBo.cotNv23")}: ${pt(s.nv2_3, s.so_dong, l)}, ${t("phanBo.cotTuDo")}: ${s.tu_do_thay}`)}</span>
                             <span>{t.giu("phanBo.soDong", { n: s.so_dong })}</span>
                             {i === 0 && doi !== null && <span>{t.giu("phanBo.doiLan", { n: doi })}</span>}
                             {truoc && truoc.input_hash !== r.input_hash && <strong>{t.giu("phanBo.duLieuDoi")}</strong>}

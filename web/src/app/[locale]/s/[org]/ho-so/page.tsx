@@ -51,10 +51,10 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             {d.xac_nhan.map((x) => (
               <li key={x.id} className="notice-item">
                 <p className="notice-text"><strong>{x.club_name}</strong>, {x.term_name}</p>
-                <p>{t.ghep((t) => t("dong", { co: x.so_buoi_co_mat, tong: x.so_buoi_tong, gio: soGio(x.so_phut, locale), vai: t(`vaiTro.${x.vai_tro}`) }))}</p>
-                <p className="muted">{t.giu("khoang", { tu: ngayHien(x.tu, locale), den: ngayHien(x.den, locale) })}</p>
+                <p>{t.ghep((t, l) => t("dong", { co: x.so_buoi_co_mat, tong: x.so_buoi_tong, gio: soGio(x.so_phut, l), vai: t(`vaiTro.${x.vai_tro}`) }))}</p>
+                <p className="muted">{t.ghep((t, l) => t("khoang", { tu: ngayHien(x.tu, l), den: ngayHien(x.den, l) }))}</p>
                 {x.so_buoi_co_gio < x.so_buoi_co_mat && <p className="muted">{t.giu("thieuGio", { n: x.so_buoi_co_mat - x.so_buoi_co_gio })}</p>}
-                <p className="muted">{t.giu("xacNhanBoi", { ten: x.nguoi_xac_nhan || o.data!.name, ngay: ngayHien(x.xac_nhan_luc, locale) })}</p>
+                <p className="muted">{t.ghep((t, l) => t("xacNhanBoi", { ten: x.nguoi_xac_nhan || o.data!.name, ngay: ngayHien(x.xac_nhan_luc, l) }))}</p>
               </li>
             ))}
           </ul>
@@ -85,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             {d.chua_xac_nhan.map((x) => (
               <li key={`${x.club_name}-${x.term_name}`} className="notice-item">
                 <p className="notice-text"><strong>{x.club_name}</strong>, {x.term_name}</p>
-                <p>{t.ghep((t) => t("dong", { co: x.so_buoi_co_mat, tong: x.so_buoi_tong, gio: soGio(x.so_phut, locale), vai: t(`vaiTro.${x.vai_tro}`) }))}</p>
+                <p>{t.ghep((t, l) => t("dong", { co: x.so_buoi_co_mat, tong: x.so_buoi_tong, gio: soGio(x.so_phut, l), vai: t(`vaiTro.${x.vai_tro}`) }))}</p>
               </li>
             ))}
           </ul>

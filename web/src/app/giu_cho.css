@@ -7,7 +7,7 @@ chu-n, chu-t { display: contents; }
 chu-b { display: none; }
 
 /* Chữ đứng riêng một ô: giữ chỗ. */
-:is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, caption, legend, figcaption, summary, label, button, a, span, div, section) > chu-n {
+:is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, caption, legend, figcaption, summary, label, button, a, span, strong, time, div, section) > chu-n {
   display: inline-grid; max-inline-size: 100%;
   > chu-t, > chu-b { display: block; grid-area: 1 / 1; min-inline-size: 0; }
   > chu-b { visibility: hidden; }
@@ -16,3 +16,13 @@ chu-b { display: none; }
 
 /* Nút: chữ ngắn hơn nằm giữa chỗ đã chừa. */
 .btn > chu-n, .btn > .nut-chu > chu-n { justify-items: center; text-align: center; }
+
+/* Ô chọn và nút tròn đứng trước chữ: chữ xuống dòng thì thẳng hàng bên cạnh, không rơi xuống dưới. */
+label > :is(input[type="checkbox"], input[type="radio"]) ~ chu-n { max-inline-size: calc(100% - 2.25rem); vertical-align: top; }
+
+/* `.chon-giu` bọc một <select> đứng một mình; trong `.field` thì đặt `t.chon` ở nhãn. */
+.chon-giu { display: inline-grid; > select { inline-size: 100%; } }
+
+/* Ô chọn: một dải cao 0 rộng bằng lựa chọn dài nhất của cả hai ngôn ngữ, cộng chỗ cho đệm và mũi tên của <select>. */
+chu-c { display: block; block-size: 0; overflow: hidden; visibility: hidden; white-space: pre; font-size: 1rem; font-weight: 400; padding-inline-end: calc(2 * var(--s-sm) + 1.75rem); }
+chu-c::before { content: attr(data-chu); }

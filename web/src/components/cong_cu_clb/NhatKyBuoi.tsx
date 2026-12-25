@@ -9,7 +9,7 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   const b = d.buoi.find((x) => x.ngay === ngay);
   const toi = ngay > d.hom_nay;
-  const tomTat = [b?.dia_diem, b?.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", ");
+  const tomTat = t.ghep((t) => [b?.dia_diem, b?.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", "));
   return (
     <HangGap nhom="buoi" ten={toi ? t.giu("keHoach") : t.giu("nhatKy")} tinhTrang={tomTat || (b?.noi_dung ? t.giu("daGhi") : t.giu("chuaGhi"))}>
       <form action={ghiBuoiAction} className="form-grid" key={ngay}>
@@ -50,14 +50,14 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
           if (ly !== undefined) {
             return (
               <li key={ngay} className="notice-item">
-                <p className="notice-text">{t.doan((t) => <><strong>{ngayHien(ngay, locale)}</strong> ({t("daNghi")})</>)}</p>
+                <p className="notice-text">{t.doan((t, l) => <><strong>{ngayHien(ngay, l)}</strong> ({t("daNghi")})</>)}</p>
                 {ly && <p className="muted giu-dong">{ly}</p>}
               </li>
             );
           }
           return (
           <li key={b.ngay} className="notice-item">
-            <p className="notice-text">{t.doan((t) => <><strong>{ngayHien(b.ngay, locale)}</strong>{b.ngay > d.hom_nay ? ` (${t("sapToi")})` : ""}</>)}</p>
+            <p className="notice-text">{t.doan((t, l) => <><strong>{ngayHien(b.ngay, l)}</strong>{b.ngay > d.hom_nay ? ` (${t("sapToi")})` : ""}</>)}</p>
             {b.noi_dung && <p className="giu-dong">{b.noi_dung}</p>}
             {(b.dia_diem || b.so_phut) && (
               <p className="muted">{t.ghep((t) => [b.dia_diem, b.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", "))}</p>

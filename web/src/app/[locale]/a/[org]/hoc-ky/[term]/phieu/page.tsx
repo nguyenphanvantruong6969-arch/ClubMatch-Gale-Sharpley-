@@ -22,7 +22,6 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = h.long;
   const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
@@ -33,7 +32,7 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "bs3.phieu" });
   const ms = (await searchParams).ms;
   const r = await docPhieu(p.rest, term, typeof ms === "string" && UUID.test(ms) ? ms : null);
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />;
   return (
     <div className="wrap page portal">
       <LienKet className="crumb no-print" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>

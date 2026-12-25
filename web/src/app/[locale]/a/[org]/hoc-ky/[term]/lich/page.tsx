@@ -35,7 +35,7 @@ export default async function Page({ params, searchParams }: {
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const l = await docLichHocKy(p.rest, term);
-  if (!l.ok || !l.data) return <TrangCan tieuDe={t.giu("lich.tieuDe")} noiDung={moTaLoi(tt, l.errors[0], coMa)} />;
+  if (!l.ok || !l.data) return <TrangCan tieuDe={t.giu("lich.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, l.errors[0], coMa))} />;
   const d = l.data;
   const flash = docFlash(await searchParams);
   return (
@@ -76,10 +76,13 @@ export default async function Page({ params, searchParams }: {
                     <th scope="row">{b.label}<input type="hidden" name="day" value={b.day_id} /></th>
                     <td>
                       <label className="visually-hidden" htmlFor={`thu_${b.day_id}`}>{t("lich.cot.thu")}, {b.label}</label>
-                      <select id={`thu_${b.day_id}`} name={`thu_${b.day_id}`} defaultValue={b.thu ? String(b.thu) : ""}>
-                        <option value="">{t("lich.khongLich")}</option>
-                        {THU.map((n) => <option key={n} value={n}>{t(`lich.thu.${n}` as never)}</option>)}
-                      </select>
+                      <span className="chon-giu">
+                        {t.chon((t) => [t("lich.khongLich"), ...THU.map((n) => t(`lich.thu.${n}` as never))])}
+                        <select id={`thu_${b.day_id}`} name={`thu_${b.day_id}`} defaultValue={b.thu ? String(b.thu) : ""}>
+                          <option value="">{t("lich.khongLich")}</option>
+                          {THU.map((n) => <option key={n} value={n}>{t(`lich.thu.${n}` as never)}</option>)}
+                        </select>
+                      </span>
                     </td>
                     <td>
                       <label className="visually-hidden" htmlFor={`bd_${b.day_id}`}>{t("lich.cot.batDau")}, {b.label}</label>

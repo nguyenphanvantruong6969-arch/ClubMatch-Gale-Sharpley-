@@ -55,7 +55,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const loaiMap = useMemo(() => new Map(clb.map((c) => [c.id, c.type])), [clb]);
   const loaiCua = useCallback((id: string): Loai => loaiMap.get(id) ?? "LIMITED", [loaiMap]);
   const ten = useCallback((id: string) => clb.find((c) => c.id === id)?.name ?? "", [clb]);
-  const moTaLoi = (l: Loi) => (tl.has(`loi.${l.code}` as never) ? tl(`loi.${l.code}` as never, l.params as never) : tl("loi.loi_chung"));
+  const moTaLoi = (l: Loi) => tl.giu((tl.has(`loi.${l.code}` as never) ? `loi.${l.code}` : "loi.loi_chung") as never, l.params as never);
 
   const capNhat = (idNgay: string, f: (x: TrangThaiNgay) => TrangThaiNgay) => {
     setDaSua(true);
@@ -125,7 +125,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   const han = conLai(hanDong, new Date());
   // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
-  const daNop = luc && hanDong ? t("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t("daNopGon");
+  const daNop = luc && hanDong ? t.giu("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t.giu("daNopGon");
   const hanChu = han ? t("han", { ngay: han.ngay, gio: han.gio }) : null;
   const thuTuBuoc: Buoc[] = [...ngay.flatMap((_, i) => [{ kieu: "chon", ngay: i } as Buoc, { kieu: "xep", ngay: i } as Buoc]), { kieu: "xem" }];
   const viTriBuoc = thuTuBuoc.findIndex((b) => JSON.stringify(b) === JSON.stringify(buoc));

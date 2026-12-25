@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -39,12 +40,12 @@ export default async function Page({ params, searchParams }: {
     docKhieuNaiAdmin(p.rest, term),
     p.rest.select<{ phase_changed_at: string | null }>("term", `id=eq.${term}&select=phase_changed_at&limit=1`),
   ]);
-  if (!ds.ok) return <TrangCan tieuDe={t.giu("khieuNai.tieuDe")} noiDung={moTaLoi(tt, ds.errors[0], coMa)} />;
+  if (!ds.ok) return <TrangCan tieuDe={t.giu("khieuNai.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], coMa))} />;
   const don = ds.data ?? [];
   const flash = docFlash(await searchParams);
   const hk = h.data;
   const cs = cuaSo(hk.phase, moc.ok ? moc.data?.[0]?.phase_changed_at ?? null : null);
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const luuTru = hk.phase === "ARCHIVED";
   const xongCua = (d: (typeof don)[number]) => d.trang_thai === "chap_nhan" || d.trang_thai === "tu_choi";
   const chuaXong = don.filter((d) => !xongCua(d));
@@ -56,9 +57,9 @@ export default async function Page({ params, searchParams }: {
         {d.ma_hs ? <span className="muted">, {d.ma_hs}</span> : null}{" "}
         <span className={CHIP[d.trang_thai]}>{tt.giu(`khieuNai.trangThai.${d.trang_thai}`)}</span>
       </p>
-      <p className="muted">{tt.ghep((tt) => `${tt(`khieuNai.loai.${d.loai}`)}${d.buoi ? `, ${d.buoi}` : ""}, ${fmt.format(new Date(d.created_at))}`)}</p>
+      <p className="muted">{tt.ghep((tt, l) => `${tt(`khieuNai.loai.${d.loai}`)}${d.buoi ? `, ${d.buoi}` : ""}, ${fmt(d.created_at, l)}`)}</p>
       <p className="giu-dong">{d.noi_dung}</p>
-      {d.tra_loi && <p><span className="muted">{t.giu("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</p>}
+      {d.tra_loi && <p>{t.doan((t) => <><span className="muted">{t("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</>)}</p>}
       {(d.trang_thai === "dang_xem" || d.trang_thai === "chap_nhan") && !luuTru && (
         <p><LienKet href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho?don=${d.id}`)}>{t.giu("doiTay.tuDon")}</LienKet></p>
       )}
@@ -97,7 +98,7 @@ export default async function Page({ params, searchParams }: {
       {don.length === 0 ? (
         <>
           <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
-            ? t.giu("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
+            ? t.ghep((t, l) => t("khieuNai.dangMo", { het: fmt(cs.hetLuc!, l) }))
             : cs.trangThai === "chua" ? t.giu("khieuNai.chuaMo") : t.giu("khieuNai.daDong")} />
           <p>{t.giu("khieuNai.trong")}</p>
         </>
@@ -105,7 +106,7 @@ export default async function Page({ params, searchParams }: {
         <div className="hai-cot phu-truoc">
           <div className="cot-phu">
             <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
-              ? t.giu("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
+              ? t.ghep((t, l) => t("khieuNai.dangMo", { het: fmt(cs.hetLuc!, l) }))
               : cs.trangThai === "chua" ? t.giu("khieuNai.chuaMo") : t.giu("khieuNai.daDong")} />
             <p className="muted">{t.giu("khieuNai.ghiChu")}</p>
           </div>

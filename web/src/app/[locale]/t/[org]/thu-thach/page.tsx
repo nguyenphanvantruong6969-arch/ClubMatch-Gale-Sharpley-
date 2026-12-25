@@ -31,7 +31,6 @@ export default async function Page({ params, searchParams }: {
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = t.long;
-  const hh = h.long;
   const tTab = await getTranslations({ locale, namespace: "congTab" });
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
@@ -57,9 +56,9 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{t.giu("ds.title")}</h1>
       </div>
-      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
-      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never))} />}
-      {!clbs.ok && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, clbs.errors[0], (k) => h.has(k as never))} />}
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, (k) => h.has(k as never)))} />}
+      {!clbs.ok && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, clbs.errors[0], (k) => h.has(k as never)))} />}
       {dsClb.length === 0 && <p className="muted">{t.giu("ds.chuaCo")}</p>}
       {dsClb.length > 0 && (
         <ul className="notice-list">

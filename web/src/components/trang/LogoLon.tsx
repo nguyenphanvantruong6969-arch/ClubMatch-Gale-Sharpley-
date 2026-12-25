@@ -43,11 +43,11 @@ export default function LogoLon() {
         ))}
       </svg>
       {VI_TRI.map(([x, y], i) => (
-        <span key={i} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{ten[i]}</span>
+        <span key={i} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{t.giuRaw(`clb.${i}`)}</span>
       ))}
       <div className="ll-phieu">
         <span>{t.giu("phieu")}</span>
-        {ten.slice(0, NGUYEN_VONG).map((c, i) => <b key={i}><i>{i + 1}</i>{c}</b>)}
+        {ten.slice(0, NGUYEN_VONG).map((_, i) => <b key={i}><i>{i + 1}</i><span>{t.giuRaw(`clb.${i}`)}</span></b>)}
       </div>
     </TheoChuot>
   );

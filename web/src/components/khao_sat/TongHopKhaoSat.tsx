@@ -16,33 +16,32 @@ export default async function TongHopKhaoSat({ locale, termId }: { locale: strin
   const d = r.data;
   if (d.trang_thai === "chua_cong_bo") return null;
   const t = await getTranslations({ locale, namespace: "bs1" });
-  const tx = (k: string, v?: Record<string, string | number>) => t(`admin.${k}` as never, v as never);
   return (
-    <HangGap nhom="pb" ten={tx("tieuDe")} tinhTrang={`${d.tra_loi}/${d.co_cho}`}>
-      <p>{tx("moTa", { tra: d.tra_loi, co: d.co_cho })}</p>
+    <HangGap nhom="pb" ten={t.giu("admin.tieuDe")} tinhTrang={`${d.tra_loi}/${d.co_cho}`}>
+      <p>{t.giu("admin.moTa", { tra: d.tra_loi, co: d.co_cho })}</p>
       {!d.tong ? (
-        <p className="muted">{tx("itNguoi", { toi: d.toi_thieu })}</p>
+        <p className="muted">{t.giu("admin.itNguoi", { toi: d.toi_thieu })}</p>
       ) : (
         <>
-          <p>{tx("diemTb", { diem: d.tong.diem_tb })}</p>
+          <p>{t.giu("admin.diemTb", { diem: d.tong.diem_tb })}</p>
           <ul>
             {DIEM.map((v, i) => (
-              <li key={v}>{t.ghep((t) => tx("dong", { nhan: t(`diem.${v}` as never), n: d.tong!.phan_bo[i], pt: phanTramChu(locale, phanTramKhaoSat(d.tong!.phan_bo, i)) }))}</li>
+              <li key={v}>{t.ghep((t, l) => t("admin.dong", { nhan: t(`diem.${v}` as never), n: d.tong!.phan_bo[i], pt: phanTramChu(l, phanTramKhaoSat(d.tong!.phan_bo, i)) }))}</li>
             ))}
           </ul>
-          <p>{tx("chonLai", { co: d.tong.chon_lai[0], khong: d.tong.chon_lai[1] })}</p>
-          <p className="muted">{tx("coNhanXet", { n: d.tong.co_nhan_xet })}</p>
+          <p>{t.giu("admin.chonLai", { co: d.tong.chon_lai[0], khong: d.tong.chon_lai[1] })}</p>
+          <p className="muted">{t.giu("admin.coNhanXet", { n: d.tong.co_nhan_xet })}</p>
           {d.clb.length > 0 && (
             <>
-              <h3>{tx("theoClb")}</h3>
+              <h3>{t.giu("admin.theoClb")}</h3>
               <ul>
                 {d.clb.map((c) => (
-                  <li key={c.club_id}>{tx("clbDong", { ten: c.ten, tra: c.tra_loi, diem: c.diem_tb, co: c.chon_lai[0], khong: c.chon_lai[1] })}</li>
+                  <li key={c.club_id}>{t.giu("admin.clbDong", { ten: c.ten, tra: c.tra_loi, diem: c.diem_tb, co: c.chon_lai[0], khong: c.chon_lai[1] })}</li>
                 ))}
               </ul>
             </>
           )}
-          {d.clb_an > 0 && <p className="muted">{tx("clbAn", { n: d.clb_an })}</p>}
+          {d.clb_an > 0 && <p className="muted">{t.giu("admin.clbAn", { n: d.clb_an })}</p>}
         </>
       )}
     </HangGap>

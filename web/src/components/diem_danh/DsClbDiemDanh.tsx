@@ -6,7 +6,7 @@ import type { ClbDiemDanh } from "@/lib/phan_bo/diem_danh";
 export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
   locale: string; clb: ClbDiemDanh[]; href: (id: string) => string;
   /** QL2: liên kết hồ sơ CLB (trang giáo viên). */
-  hoSo?: { href: (id: string) => string; nhan: string; nhanDayDu: (ten: string) => string };
+  hoSo?: { href: (id: string) => string; nhan: React.ReactNode; nhanDayDu: (ten: string) => string };
 }) {
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   if (clb.length === 0) return <p>{t.giu("khongCoClb")}</p>;

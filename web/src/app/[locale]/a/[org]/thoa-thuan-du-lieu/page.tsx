@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -39,7 +40,7 @@ export default async function Page({ params, searchParams }: {
   const k = await p.rest.select<BanKy>("consent", `org_id=eq.${truong.id}&kind=eq.school_data&select=version,accepted_at&order=accepted_at.desc&limit=1`);
   const banKy = k.ok ? k.data?.[0] : undefined;
   const flash = docFlash(await searchParams);
-  const ngay = (s: string, l: string = locale) => new Intl.DateTimeFormat(l === "vi" ? "vi-VN" : "en-GB", { dateStyle: "long", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const ngay = ngayGio(locale, { dateStyle: "long", timeZone: "Asia/Ho_Chi_Minh" });
   const dieu = t.raw("dieu") as Array<{ title: string; body: string }>;
   const daKyBanHienTai = !!truong.data_consent_signed_at && banKy?.version === PHIEN_BAN_THOA_THUAN_DU_LIEU;
   return (

@@ -30,7 +30,7 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, r] = await Promise.all([docOrg(p.rest, org), docHoSo(p.rest, club)]);
   if (!o.ok || !o.data) return khong;
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("hoSo.tieuDe")} noiDung={moTaLoi(tt, r.errors[0], coMa)} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("hoSo.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, r.errors[0], coMa))} />;
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t.giu("hoSo.veDiemDanh")}</LienKet>

@@ -21,7 +21,6 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = h.long;
   const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(club)) return khong;
   await requirePortal(locale as Locale, "/t/[org]", org);
@@ -29,11 +28,11 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const [o, r] = await Promise.all([docOrg(p.rest, org), docQuanLy(p.rest, club)]);
   if (!o.ok || !o.data) return khong;
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never)))} />;
   if (r.data.org_id !== o.data.id) return khong;
   const nhap = await docNhapThongBao(p.rest, club);
   return (
     <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} d={r.data} flash={docFlash(await searchParams)}
-      ve={{ href: hrefCong(locale, `/t/${org}/thong-bao-clb`), nhan: t("veDs") }} />
+      ve={{ href: hrefCong(locale, `/t/${org}/thong-bao-clb`), nhan: t.giu("veDs") }} />
   );
 }

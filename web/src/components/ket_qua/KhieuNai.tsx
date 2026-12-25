@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -15,16 +16,16 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
 }) {
   const t = await getTranslations({ locale, namespace: "ketQua" });
   const tt = t.long;
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tenBuoi = new Map(ngay.map((n) => [n.id, n.label]));
   const conLuot = TOI_DA - don.length;
   const moDon = cuaSo.trangThai === "mo" && !!cuaSo.hetLuc && conLuot > 0;
   const moiNhat = don[don.length - 1];
   // Trạng thái đơn mới nhất và hạn gửi đọc được ngay trên hàng, không cần mở.
-  const tinhTrang = [
-    moiNhat ? tt(`khieuNai.trangThai.${moiNhat.trang_thai}`) : "",
-    moDon ? t("khieuNai.den", { het: fmt.format(cuaSo.hetLuc!) }) : moiNhat ? "" : t(cuaSo.trangThai === "chua" ? "khieuNai.chuaMoNgan" : "khieuNai.daDongNgan"),
-  ].filter(Boolean).join(", ");
+  const tinhTrang = t.ghep((t, l) => [
+    moiNhat ? t(`khieuNai.trangThai.${moiNhat.trang_thai}` as never) : "",
+    moDon ? t("khieuNai.den", { het: fmt(cuaSo.hetLuc!, l) }) : moiNhat ? "" : t(cuaSo.trangThai === "chua" ? "khieuNai.chuaMoNgan" : "khieuNai.daDongNgan"),
+  ].filter(Boolean).join(", "));
   return (
     <HangGap nhom="kq" ten={t.giu("khieuNai.tieuDe")} tinhTrang={tinhTrang}>
       <p className="muted">{t.giu("khieuNai.moTa")}</p>
@@ -34,7 +35,7 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="org" value={org} />
             <input type="hidden" name="term" value={termId} />
-            <p>{t.giu("khieuNai.han", { het: fmt.format(cuaSo.hetLuc), con: conLuot })}</p>
+            <p>{t.ghep((t, l) => t("khieuNai.han", { het: fmt(cuaSo.hetLuc!, l), con: conLuot }))}</p>
             <div className="field">
               <label htmlFor="kn-loai">{t.giu("khieuNai.loaiNhan")}</label>
               <select id="kn-loai" name="loai" required>
@@ -73,7 +74,7 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
                   <span className={CHIP[d.trang_thai]}>{tt.giu(`khieuNai.trangThai.${d.trang_thai}`)}</span>
                 </p>
                 <p>{d.noi_dung}</p>
-                {d.tra_loi && <p><span className="muted">{t.giu("khieuNai.traLoi")} </span>{d.tra_loi}</p>}
+                {d.tra_loi && <p>{t.doan((t) => <><span className="muted">{t("khieuNai.traLoi")} </span>{d.tra_loi}</>)}</p>}
               </li>
             ))}
           </ul>

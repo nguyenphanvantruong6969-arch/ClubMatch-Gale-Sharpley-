@@ -31,8 +31,6 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
-  const tt = t.long;
-  const hh = h.long;
   if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
@@ -53,7 +51,7 @@ export default async function Page({ params, searchParams }: {
         <p><LienKet className="cham" href={`${hrefCong(locale, `/t/${org}/thu-thach/${club}/xem-thu`)}?mau=${mau + 1}`}>{t.giu("xem.boKhac")}</LienKet></p>
       </div>
       <ThongBao loai="info" tieuDe={t.giu("xem.khongGhi")} />
-      {kq.loi.length > 0 && <ThongBao loai="err" tieuDe={t.giu("xem.nganHangChuaDu")} muc={kq.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)))} />}
+      {kq.loi.length > 0 && <ThongBao loai="err" tieuDe={t.giu("xem.nganHangChuaDu")} muc={kq.loi.map((l) => h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, l, (k) => h.has(k as never))))} />}
       {kq.bo.length > 0 && <p className="muted">{t.giu("xem.dauBai")}</p>}
       <ol className="xem-thu">
         {kq.bo.map((c) => (

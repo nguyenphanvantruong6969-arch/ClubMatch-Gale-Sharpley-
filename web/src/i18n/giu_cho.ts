@@ -11,12 +11,13 @@
 //   {t.giu("khoa", { n })}                                  một câu trong messages
 //   {t.ghep((t) => `${t("nhap")}: ${n}, ${t("chua")}`)}     chữ ghép; hàm chạy một lần cho mỗi ngôn ngữ
 //   {t.ghep((t, l) => t("han", { luc: ngay(luc, l) }))}     có ngày giờ viết theo ngôn ngữ
+//   <label>{t.giu("lop")}{t.chon((t) => [t("moiLop")])}</label><select>…   ô chọn không co giãn theo ngôn ngữ
 //   {t.doan((t) => <>{t("moTa")} <Link …>{t("xem")}</Link></>)}   đoạn văn có liên kết hoặc chữ đậm ở giữa
 import { createElement, type ReactNode } from "react";
 
 /** Nhóm chứa chữ của ngôn ngữ kia trong `messages` (request.ts và tin_nhan_khach.ts đưa vào). */
 export const KIA = "_kia";
-const ngonNguKia = (l: string) => (l === "vi" ? "en" : "vi");
+export const ngonNguKia = (l: string) => (l === "vi" ? "en" : "vi");
 
 /** Hai bản chữ của cùng một ô. Giống nhau thì trả luôn chữ, không thêm gì. */
 export function giuChu(chu: ReactNode, kia: string | null | undefined): ReactNode {
@@ -37,8 +38,12 @@ export type CoGiu<T> = T & {
   giuRaw: (khoa: string) => ReactNode;
   /** Chữ ghép từ nhiều câu: `f(t, l)` chạy một lần cho mỗi ngôn ngữ, `l` là "vi" hoặc "en". */
   ghep: (f: (t: T, l: string) => string) => ReactNode;
+  /** Đặt cạnh nhãn của một `<select>`: giữ bề rộng bằng lựa chọn dài nhất của cả hai ngôn ngữ (trình duyệt tự co `<select>` theo chữ bên trong). */
+  chon: (f: (t: T) => string[]) => ReactNode;
   /** Như `ghep` nhưng trả về đoạn có phần tử ở giữa (liên kết, chữ đậm). */
   doan: (f: (t: T, l: string) => ReactNode) => ReactNode;
+  /** Hàm dịch của ngôn ngữ `l`. */
+  o: (l: string) => T;
   /** `t.raw` của ngôn ngữ kia, dùng với `giuChu`. */
   rawKia: (khoa: string) => unknown;
   /** Chính hàm này với kiểu rộng (nhận mọi khoá), để truyền cho thành phần hoặc hàm khác. */
@@ -58,7 +63,9 @@ export function coGiu<T>(t: T, kia: unknown = null, l = "vi"): CoGiu<T> {
   const banKia = khac ? bang((k, ...a) => (co(k) ? khac(k, ...a) : goc(k, ...a)), khac) : goc;
   const moi = bang(goc as never, goc) as CoGiu<T>;
   moi.long = moi as unknown as Dich;
+  moi.o = (x) => (x === l ? moi : banKia);
   moi.ghep = (f) => giuChu(f(moi, l), khac ? f(banKia, ngonNguKia(l)) : null);
+  moi.chon = (f) => createElement("chu-c", { "aria-hidden": true, "data-chu": [...f(moi), ...f(banKia)].join("\n") });
   moi.doan = (f) => (khac ? giuDoan(f(moi, l), f(banKia, ngonNguKia(l))) : f(moi, l));
   moi.rawKia = (khoa) => (co(khoa) ? khac!.raw(khoa) : undefined);
   moi.giuRaw = (khoa) => giuChu(goc.raw(khoa) as string, co(khoa) ? String(khac!.raw(khoa)) : null);
@@ -79,7 +86,7 @@ export function hoacDich(a: Dich, b: Dich): Dich {
   const chon = (k: string) => (a.has(k) ? a : b);
   const f = ((k: string, v?: Record<string, string | number>) => chon(k)(k, v)) as Dich;
   return Object.assign(f, {
-    has: (k: string) => a.has(k) || b.has(k), rawKia: (k: string) => chon(k).rawKia(k), raw: (k: string) => chon(k).raw(k), long: f,
+    has: (k: string) => a.has(k) || b.has(k), rawKia: (k: string) => chon(k).rawKia(k), chon: () => null, raw: (k: string) => chon(k).raw(k), long: f, o: (l: string) => ((k: string, v?: Record<string, string | number>) => chon(k).o(l)(k, v)) as never,
     giu: ((k, v) => chon(k).giu(k, v)) as Dich["giu"], giuRaw: (k: string) => chon(k).giuRaw(k),
     ghep: ((g) => a.ghep((ta, l) => { let ra = ""; b.ghep((tb, lb) => { if (lb === l) ra = g(Object.assign(((k, v) => (a.has(k) ? ta : tb)(k, v)) as Dich, { has: f.has, raw: f.raw }), l); return ""; }); return ra; })) as Dich["ghep"],
     doan: ((g) => a.doan((ta, l) => { let ra: ReactNode = null; b.doan((tb, lb) => { if (lb === l) ra = g(Object.assign(((k, v) => (a.has(k) ? ta : tb)(k, v)) as Dich, { has: f.has, raw: f.raw }), l); return null; }); return ra; })) as Dich["doan"],

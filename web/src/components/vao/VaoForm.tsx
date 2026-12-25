@@ -37,8 +37,8 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const tho = chuanHoa(ma);
   const k = kiemMa(tho);
   const loiGo = !k.ok && (k.ly_do === "ky_tu_la" || k.ly_do === "thua" || k.ly_do === "go_sai");
-  const bao = k.ok ? t("du") : k.ly_do === "rong" ? "" : k.ly_do === "thieu" ? t("dem", { n: tho.length, tong: DO_DAI })
-    : k.ly_do === "go_sai" ? t("goSai") : k.ly_do === "thua" ? t("thua") : t("kyTuLa");
+  const bao = k.ok ? t.giu("du") : k.ly_do === "rong" ? "" : k.ly_do === "thieu" ? t.giu("dem", { n: tho.length, tong: DO_DAI })
+    : k.ly_do === "go_sai" ? t.giu("goSai") : k.ly_do === "thua" ? t.giu("thua") : t.giu("kyTuLa");
   const canXacMinh = kq && !kq.ok && kq.errors.some((e) => e.code === "vao.can_xac_minh");
 
   return (

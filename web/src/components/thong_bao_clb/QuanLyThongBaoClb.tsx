@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -13,7 +14,7 @@ import { NOI_DUNG_MAX, TIEU_DE_MAX, TOI_DA_24_GIO, type QuanLyClb } from "@/lib/
 
 /** NF2: gửi thông báo, xem "x/y đã xem", xoá; dùng chung cho cổng giáo viên và trang học kỳ của admin (`term` có thì là admin). */
 export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, term, nhap = [] }: {
-  locale: string; org: string; d: QuanLyClb; flash: Flash; ve: { href: string; nhan: string }; term?: string;
+  locale: string; org: string; d: QuanLyClb; flash: Flash; ve: { href: string; nhan: React.ReactNode }; term?: string;
   /** QL4: nháp của ban cán sự đang chờ duyệt. */
   nhap?: NhapThongBao[];
 }) {
@@ -23,7 +24,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
   const coMa = (k: string) => h.has(k as never);
   const club = d.clb.id;
   const mo = moChoGiaiDoan(d.term.phase);
-  const fmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
   const chung = <>{an("locale", locale)}{an("org", org)}{an("club", club)}{term ? an("term", term) : null}</>;
 
@@ -106,7 +107,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                   <details key={x.id} className="hang-gap hang-muc">
                     <summary>
                       <span>{x.tieu_de}</span>
-                      <span className="hang-gap-tt">{t.ghep((t) => `${fmt.format(new Date(x.created_at))}, ${t("daXem", { xem: Math.min(x.da_xem, x.so_nhan), nhan: x.so_nhan })}`)}</span>
+                      <span className="hang-gap-tt">{t.ghep((t, l) => `${fmt(x.created_at, l)}, ${t("daXem", { xem: Math.min(x.da_xem, x.so_nhan), nhan: x.so_nhan })}`)}</span>
                     </summary>
                     <div className="hang-gap-than">
                       <p className="giu-dong">{x.noi_dung}</p>

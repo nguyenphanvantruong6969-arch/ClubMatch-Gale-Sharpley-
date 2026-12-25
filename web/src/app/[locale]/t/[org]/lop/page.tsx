@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -23,7 +24,6 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "chuNhiem" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
-  const tt = th.long;
   const coMa = (k: string) => th.has(k as never);
   const khong = <TrangCan tieuDe={th.giu("khongTimThay.title")} noiDung={th.giu("khongTimThay.body")} />;
   if (!SLUG.test(org)) return khong;
@@ -37,7 +37,7 @@ export default async function Page({ params, searchParams }: {
   const ds = await docDanhSachHocKy(p.rest, o.data.id);
   const hk = chonHocKy(ds.data ?? [], typeof sp.hk === "string" ? sp.hk : undefined);
   const td = hk ? await tienDoLop(p.rest, hk.id) : null;
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const lien = (q: Record<string, string>) => `${hrefCong(locale, `/t/${org}/lop`)}?${new URLSearchParams(q).toString()}`;
   const d = td?.ok ? td.data : null;
   const hienThi = d ? (tatCa ? d.hoc_sinh : conPhaiNhac(d.hoc_sinh)) : [];
@@ -65,12 +65,12 @@ export default async function Page({ params, searchParams }: {
             </form>
           )}
           {td && !td.ok ? (
-            <ThongBao loai={td.errors[0]?.code === "chua_gan_lop" ? "info" : "err"} tieuDe={moTaLoi(tt, td.errors[0], coMa)} />
+            <ThongBao loai={td.errors[0]?.code === "chua_gan_lop" ? "info" : "err"} tieuDe={th.ghep((tt) => moTaLoi(tt as never, td.errors[0], coMa))} />
           ) : d ? (
             <>
               <p>
-                <strong>{d.term.name}</strong>, {th(`giaiDoan.${d.term.phase}` as never)}
-                {d.term.closes_at ? `, ${t("dongLuc", { luc: ngay(d.term.closes_at) })}` : ""}
+                <strong>{d.term.name}</strong>, {th.giu(`giaiDoan.${d.term.phase}`)}
+                {d.term.closes_at ? t.ghep((t, l) => `, ${t("dongLuc", { luc: ngay(d.term!.closes_at, l) })}`) : ""}
               </p>
               {d.lop.length === 0 ? (
                 <p className="muted">{t.giu("lopTrong")}</p>
@@ -105,7 +105,7 @@ export default async function Page({ params, searchParams }: {
                             <td>{h.lop || t.giu("chuaXepLop")}</td>
                             <td>{h.ten || "?"}</td>
                             <td>{h.ma}</td>
-                            <td>{t.ghep((t) => `${t(`trangThai.${h.trang_thai}`)}${h.luc ? `, ${ngay(h.luc)}` : ""}`)}</td>
+                            <td>{t.ghep((t, l) => `${t(`trangThai.${h.trang_thai}`)}${h.luc ? `, ${ngay(h.luc, l)}` : ""}`)}</td>
                           </tr>
                         ))}
                       </tbody>

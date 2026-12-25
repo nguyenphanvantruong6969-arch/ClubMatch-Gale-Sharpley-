@@ -26,7 +26,6 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = h.long;
   const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
@@ -38,7 +37,7 @@ export default async function Page({ params, searchParams }: {
   const [cb, cho, kn, ph] = await Promise.all([
     docCongBang(p.rest, term, lanTuUrl((await searchParams).lan, UUID)), docTongQuanCho(p.rest, term), docKhieuNaiAdmin(p.rest, term), docThongKe(p.rest, term),
   ]);
-  if (!cb.ok || !cb.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, cb.errors[0], (k) => h.has(k as never))} />;
+  if (!cb.ok || !cb.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, cb.errors[0], (k) => h.has(k as never)))} />;
   const b = baoCaoTongHop(cb.data, cho.ok ? cho.data ?? [] : [], kn.ok ? kn.data ?? [] : [], ph.ok ? ph.data : null);
   return (
     <div className="wrap page portal">

@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -37,10 +38,10 @@ export default async function Page({ searchParams }: {
     return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   }
   const r = await docDonCuaToi(p.rest);
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never)))} />;
   const don = r.data;
   const dangCho = don.some((d) => d.trang_thai === "cho");
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
   const goc = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
   return (
     <div className="wrap page portal">
@@ -56,7 +57,7 @@ export default async function Page({ searchParams }: {
             {don.map((d) => (
               <li key={d.id} className="notice-item">
                 <p className="notice-text"><strong>{d.ten_truong}</strong> <span className={CHIP[d.trang_thai] ?? "chip"}>{t.giu(`trangThai.${d.trang_thai}` as never)}</span></p>
-                <p className="muted">{t.giu("don.guiLuc", { ngay: ngay(d.created_at) })}</p>
+                <p className="muted">{t.ghep((t, l) => t("don.guiLuc", { ngay: ngay(d.created_at, l) }))}</p>
                 {d.trang_thai === "cho" && (
                   <>
                     <p>{t.giu("don.choGiaiThich")}</p>

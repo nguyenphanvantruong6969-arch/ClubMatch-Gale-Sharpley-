@@ -57,7 +57,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           </div>
           {dsLop.length > 1 && (
             <div className="field">
-              <label htmlFor="lop">{t.giu("loc.lop")}</label>
+              <label htmlFor="lop">{t.giu("loc.lop")}{t.chon((t) => [t("loc.moiLop"), dsLop.includes("") ? t("khongLop") : ""])}</label>
               <select id="lop" name="lop" defaultValue={thamSoLoc(loc).lop ?? ""}>
                 <option value="">{t("loc.moiLop")}</option>
                 {dsLop.map((x) => <option key={x || LOP_TRONG} value={x || LOP_TRONG}>{x || t("khongLop")}</option>)}

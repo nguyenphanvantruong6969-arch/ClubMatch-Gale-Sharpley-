@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import type { DonChoPa } from "@/lib/truong/dang_ky";
@@ -6,7 +7,7 @@ import { duyetDonAction, tuChoiDonAction } from "@/app/[locale]/super/actions";
 /** D7: các đơn đăng ký trường đang chờ, trên trang quản trị nền tảng. Mỗi đơn: duyệt (có thể sửa đường dẫn) hoặc từ chối kèm lý do. */
 export default async function DonDangKyPa({ locale, don }: { locale: string; don: DonChoPa[] }) {
   const t = await getTranslations({ locale, namespace: "dangKyTruong" });
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   return (
     <section className="section" aria-labelledby="don-truong">
       <h2 id="don-truong">{t.giu("pa.tieuDe")}</h2>
@@ -21,7 +22,7 @@ export default async function DonDangKyPa({ locale, don }: { locale: string; don
                 <strong data-xac-minh={d.nguoi_nop.email_xac_minh ? "co" : "chua"}>
                   {d.nguoi_nop.email_xac_minh ? `✓ ${t("pa.emailDaXacMinh")}` : `⚠ ${t("pa.emailChuaXacMinh")}`}
                 </strong></>)}</p>
-              <p className="muted">{t.giu("pa.chiTiet", { so: d.so_hoc_sinh, ngay: ngay(d.created_at) })}</p>
+              <p className="muted">{t.ghep((t, l) => t("pa.chiTiet", { so: d.so_hoc_sinh, ngay: ngay(d.created_at, l) }))}</p>
               {d.ghi_chu && <p className="muted">{d.ghi_chu}</p>}
               <details className="gy-mo" name="don">
               <summary aria-label={`${t("pa.xuLy")}: ${d.ten_truong}`}>{t.giu("pa.xuLy")}</summary>

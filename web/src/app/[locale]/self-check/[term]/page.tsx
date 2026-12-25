@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -28,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ term: string 
   if (!r.ok || !r.data) return khong;
   const d = r.data;
   const daDangNhap = !!(await layToken());
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const giaiDoan = t.has(`giaiDoan.${d.giai_doan}` as never) ? t(`giaiDoan.${d.giai_doan}` as never) : d.giai_doan;
   return (
     <div className="wrap page">
@@ -43,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ term: string 
         <h2 id="cam-ket">{t.giu("camKet.tieuDe")}</h2>
         {d.cam_ket ? (
           <>
-            <p>{t.giu("camKet.moTa", { luc: d.cam_ket_luc ? fmt.format(new Date(d.cam_ket_luc)) : "" })}</p>
+            <p>{t.ghep((t, l) => t("camKet.moTa", { luc: d.cam_ket_luc ? fmt(d.cam_ket_luc, l) : "" }))}</p>
             <p><code className="ma-dai">{d.cam_ket}</code></p>
             <p className="muted">{t.giu("camKet.congThuc")}</p>
           </>

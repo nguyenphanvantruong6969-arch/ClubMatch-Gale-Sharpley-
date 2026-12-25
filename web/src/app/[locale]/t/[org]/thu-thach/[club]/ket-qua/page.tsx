@@ -73,8 +73,8 @@ export default async function Page({ params, searchParams }: {
         <p className="lede">{t.giu("kq.lede", { diem: thuThach.pass_mark })}</p>
         {thuThach.kind === "MEDIA" && <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/cham`)}>{t.giu("kq.denHangDoi")}</LienKet></p>}
       </div>
-      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
-      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, coMa)} />}
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, coMa))} />}
       {!choCham && <ThongBao loai="info" tieuDe={t.giu("kq.khoaGiaiDoan")} />}
       {thuThach.kind === "MEDIA" && !admin && dong.some((x) => x.student_code === null) && <ThongBao loai="info" tieuDe={t.giu("kq.anDanh")} />}
 
@@ -114,7 +114,7 @@ export default async function Page({ params, searchParams }: {
                       <td className="cot-so">{m.n_seen}</td>
                       <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
                       <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
-                      <td>{t.ghep((t) => m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(locale, f === "too_easy" ? 90 : 20) })).join("; "))}</td>
+                      <td>{t.ghep((t, l) => m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(l, f === "too_easy" ? 90 : 20) })).join("; "))}</td>
                       {admin && (
                         <td>
                           <details className="gy-mo">

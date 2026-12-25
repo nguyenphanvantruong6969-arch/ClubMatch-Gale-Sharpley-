@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -49,9 +50,8 @@ export default async function Page({ params, searchParams }: {
   const goc = SITE_URL.replace(/\/+$/, ""); // gốc của CHÍNH trang (môi trường), không lấy từ header Host
   const linkThamGia = (code: string) => `${goc}${getPathname({ href: "/join", locale: locale as Locale })}?ma=${code}`;
   const qr = await Promise.all((ma.data ?? []).map((m) => QRCode.toString(linkThamGia(m.code), { type: "svg", margin: 1, width: 132 })));
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
-  const vai = (r: string) => t(`vai.${r}` as never);
-  const an = (extra?: Record<string, string>) => (
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
+    const an = (extra?: Record<string, string>) => (
     <>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="org" value={org} />
@@ -67,7 +67,7 @@ export default async function Page({ params, searchParams }: {
   const thieuLop = dsGv.filter((g) => g.lop.length === 0).length;
   // Vừa làm việc ở hàng nào thì hàng đó mở sẵn để thấy kết quả.
   const vua = flash && "ok" in flash ? flash.ok : "";
-  const hang = (ten: string, tinhTrang: string, mo: boolean, con: React.ReactNode) => (
+  const hang = (ten: React.ReactNode, tinhTrang: React.ReactNode, mo: boolean, con: React.ReactNode) => (
     <details className="hang-gap" name="thanh-vien" open={mo || undefined}>
       <summary><span>{ten}</span><span className="hang-gap-tt">{tinhTrang}</span></summary>
       <div className="hang-gap-than">{con}</div>
@@ -84,7 +84,7 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           {!cho.ok ? (
-            <ThongBao loai="err" tieuDe={moTaLoi(tt, cho.errors[0], coMa)} />
+            <ThongBao loai="err" tieuDe={th.ghep((tt) => moTaLoi(tt as never, cho.errors[0], coMa))} />
           ) : !coCho ? (
             <p className="muted">{t.giu("choRong")}</p>
           ) : (
@@ -93,7 +93,7 @@ export default async function Page({ params, searchParams }: {
               <ul className="list-rows">
                 {danhSachCho.map((c, i) => (
                   <li key={c.id} className="list-row">
-                    <span><strong>{c.name || c.email}</strong><br /><span className="muted">{c.name ? `${c.email}, ` : ""}{vai(c.role)}, {ngay(c.created_at)}</span></span>
+                    <span><strong>{c.name || c.email}</strong><br /><span className="muted">{t.ghep((t, l) => `${c.name ? `${c.email}, ` : ""}${t(`vai.${c.role}` as never)}, ${ngay(c.created_at, l)}`)}</span></span>
                     <span className="row-actions">
                       <form action={duyetAction}>{an({ id: c.id })}<NutGui className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"}>{t.giu("duyet")}</NutGui></form>
                       <form action={tuChoiAction}>{an({ id: c.id })}<NutGui className="link-btn">{t.giu("tuChoi")}</NutGui></form>
@@ -115,18 +115,18 @@ export default async function Page({ params, searchParams }: {
         <div className="cot-phu">
           {tinhTrangMa.ok && tinhTrangMa.data && docPepper() === null && <ThongBao loai="info" tieuDe={tm.giu("chuaCauHinh")} />}
           <div className="hang-gap-ds">
-            {tinhTrangMa.ok && tinhTrangMa.data && hang(tm("title"), tm("tinhTrang", { co: tinhTrangMa.data.coMa, tong: tinhTrangMa.data.tong }), false,
+            {tinhTrangMa.ok && tinhTrangMa.data && hang(tm.giu("title"), tm.giu("tinhTrang", { co: tinhTrangMa.data.coMa, tong: tinhTrangMa.data.tong }), false,
               <MaDangNhap t={tm.long} an={an} tinhTrang={tinhTrangMa.data} daCauHinh={docPepper() !== null} />)}
 
-            {hang(t("maTitle"), maDung > 0 ? t("maDangDung", { n: maDung }) : t("maChuaCo"), vua === "tvDaTaoMa" || vua === "tvDaXoaMa", (
+            {hang(t.giu("maTitle"), maDung > 0 ? t.giu("maDangDung", { n: maDung }) : t.giu("maChuaCo"), vua === "tvDaTaoMa" || vua === "tvDaXoaMa", (
               <>
                 <p className="muted">{t.giu("maMoTa")}</p>
                 <form action={taoMaAction} className="form-row">
                   {an()}
                   <div className="field">
-                    <label htmlFor="vai">{t.giu("maVai")}</label>
+                    <label htmlFor="vai">{t.giu("maVai")}{t.chon((t) => VAI_MOI.map((r) => t(`vai.${r}`)))}</label>
                     <select id="vai" name="vai" defaultValue="student">
-                      {VAI_MOI.map((r) => (<option key={r} value={r}>{vai(r)}</option>))}
+                      {VAI_MOI.map((r) => (<option key={r} value={r}>{t(`vai.${r}`)}</option>))}
                     </select>
                   </div>
                   <div className="field"><label htmlFor="luot">{t.giu("maLuot")}</label><input id="luot" name="luot" type="number" min={1} max={100000} defaultValue={500} required /></div>
@@ -139,7 +139,7 @@ export default async function Page({ params, searchParams }: {
                       <li key={m.id} className="invite-card">
                         <span className="invite-body">
                           <span className="invite-code">{m.code}</span>
-                          <span>{t.doan((t) => <>{vai(m.role)}, {t("maDaDung", { dung: m.used, toiDa: m.max_uses })}{m.expires_at ? `, ${t("maHetHan", { ngay: ngay(m.expires_at) })}` : ""}{maHetHieuLuc(m) ? <strong>, {t("maHetHieuLuc")}</strong> : ""}</>)}</span>
+                          <span>{t.doan((t, l) => <>{t(`vai.${m.role}` as never)}, {t("maDaDung", { dung: m.used, toiDa: m.max_uses })}{m.expires_at ? `, ${t("maHetHan", { ngay: ngay(m.expires_at, l) })}` : ""}{maHetHieuLuc(m) ? <strong>, {t("maHetHieuLuc")}</strong> : ""}</>)}</span>
                           <details className="gy-mo">
                             <summary>{t.giu("maQr")}</summary>
                             <span className="invite-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr[i] }} />
@@ -155,8 +155,8 @@ export default async function Page({ params, searchParams }: {
             ))}
 
             {!gvcn.ok ? (
-              <ThongBao loai="err" tieuDe={moTaLoi(tt, gvcn.errors[0], coMa)} />
-            ) : hang(t("cnTitle"), dsGv.length === 0 ? t("cnChuaCo") : `${t("cnSo", { n: dsGv.length })}${thieuLop > 0 ? `, ${t("cnThieuLop", { n: thieuLop })}` : ""}`, vua === "tvDaLuuLop", (
+              <ThongBao loai="err" tieuDe={th.ghep((tt) => moTaLoi(tt as never, gvcn.errors[0], coMa))} />
+            ) : hang(t.giu("cnTitle"), t.ghep((t) => dsGv.length === 0 ? t("cnChuaCo") : `${t("cnSo", { n: dsGv.length })}${thieuLop > 0 ? `, ${t("cnThieuLop", { n: thieuLop })}` : ""}`), vua === "tvDaLuuLop", (
               dsGv.length === 0 ? <p className="muted">{t.giu("cnRong")}</p> : (
                 <>
                   <p className="muted">{t.giu("cnMoTa")}</p>
@@ -183,7 +183,7 @@ export default async function Page({ params, searchParams }: {
               )
             ))}
 
-            {hang(t("tmTitle"), truong.email_domain ?? t("tmChuaDat"), vua === "tvDaLuuTenMien", (
+            {hang(t.giu("tmTitle"), truong.email_domain ?? t.giu("tmChuaDat"), vua === "tvDaLuuTenMien", (
               <>
                 <p className="muted">{t.giu("tmMoTa")}</p>
                 {laPa ? (

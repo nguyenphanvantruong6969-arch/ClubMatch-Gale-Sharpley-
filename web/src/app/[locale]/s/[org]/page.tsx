@@ -58,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <p><LienKet className="btn btn-primary" href={hrefXem}>{tx.giu("xem")}</LienKet></p>
     </>
   ) : null;
-  if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
+  if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={t.ghep((tt) => moTaLoi(tt as never, r.errors[0], (k) => t.has(k as never)))} />;
   if (!r.data) {
     if (!xemSom) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={td.giu("chuaCoHocKy")} />;
     return (
@@ -117,7 +117,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
           tx={tv.long}
         />
       )}
-      {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />}
+      {!ds.ok && <ThongBao loai="err" tieuDe={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], (k) => t.has(k as never)))} />}
       {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx.giu("xem")}</LienKet></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>

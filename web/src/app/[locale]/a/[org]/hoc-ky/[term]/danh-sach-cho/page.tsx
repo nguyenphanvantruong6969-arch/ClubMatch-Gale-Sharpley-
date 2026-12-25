@@ -36,7 +36,7 @@ export default async function Page({ params, searchParams }: {
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const ds = await docTongQuanCho(p.rest, term);
-  if (!ds.ok) return <TrangCan tieuDe={t.giu("cho.tieuDe")} noiDung={moTaLoi(tt, ds.errors[0], coMa)} />;
+  if (!ds.ok) return <TrangCan tieuDe={t.giu("cho.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], coMa))} />;
   const clb = ds.data ?? [];
   const hk = h.data;
   const mo = moChoGiaiDoan(hk.phase);

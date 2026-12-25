@@ -23,7 +23,6 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "bs3.phieu" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = h.long;
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   await requirePortal(locale as Locale, "/t/[org]", org);
   const p = await layPhien();
@@ -51,7 +50,7 @@ export default async function Page({ params, searchParams }: {
         </form>
       )}
       {!hk || !r ? <ThongBao loai="info" tieuDe={t.giu("chuaCongBo")} />
-        : !r.ok || !r.data ? <ThongBao loai="info" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
+        : !r.ok || !r.data ? <ThongBao loai="info" tieuDe={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />
           : <PhieuView locale={locale} d={r.data} />}
     </div>
   );

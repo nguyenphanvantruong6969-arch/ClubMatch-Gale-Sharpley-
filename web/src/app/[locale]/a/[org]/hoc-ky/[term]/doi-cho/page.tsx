@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -38,7 +39,7 @@ export default async function Page({ params, searchParams }: {
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const r = await docDuLieuDoiTay(p.rest, term);
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("doiTay.tieuDe")} noiDung={moTaLoi(tt, r.errors[0] ?? { code: "loi_chung", params: {} }, coMa)} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("doiTay.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, r.errors[0] ?? { code: "loi_chung", params: {} }, coMa))} />;
   const d = r.data;
   const sp = await searchParams;
   const flash = docFlash(sp);
@@ -51,7 +52,7 @@ export default async function Page({ params, searchParams }: {
   const tenClb = new Map(d.clb.map((c) => [c.id, c.name]));
   const tenBuoi = new Map(d.buoi.map((b) => [b.id, b.label]));
   const tenHs = new Map(d.hoc_sinh.map((x) => [x.membership_id, x.ten || x.ma]));
-  const fmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho`);
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
   const donCuaEm = em ? d.don.filter((x) => x.membership_id === em.membership_id) : [];
@@ -120,12 +121,12 @@ export default async function Page({ params, searchParams }: {
                     <select id={`don-${b.id}`} name="don" defaultValue={donChon && (donChon.day_id === null || donChon.day_id === b.id) ? donChon.id : ""}>
                       <option value="">{t("doiTay.khongGanDon")}</option>
                       {donCuaEm.filter((x) => x.day_id === null || x.day_id === b.id).map((x) => (
-                        <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)}, {fmt.format(new Date(x.created_at))}</option>
+                        <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)}, {fmt(x.created_at)}</option>
                       ))}
                     </select>
                   </div>
                 )}
-                <label><input type="checkbox" name="vuot" value="1" /> {t("doiTay.vuotSucChua")}</label>
+                <label><input type="checkbox" name="vuot" value="1" /> {t.giu("doiTay.vuotSucChua")}</label>
                 <div className="row-actions">
                   <NutGui className="btn btn-primary" disabled={!mo}>{t.giu("doiTay.luu")}</NutGui>
                 </div>
@@ -154,7 +155,7 @@ export default async function Page({ params, searchParams }: {
             <tbody>
               {d.da_doi.map((x) => (
                 <tr key={x.id}>
-                  <td>{fmt.format(new Date(x.at))}</td>
+                  <td>{fmt.giu(x.at)}</td>
                   <td>{tenHs.get(x.membership_id) ?? "—"}</td>
                   <td>{tenBuoi.get(x.day_id) ?? ""}</td>
                   <td>{t.ghep((t) => `${x.club_id ? (tenClb.get(x.club_id) ?? "") : t("doiTay.daBo")}${x.vuot_suc_chua ? `, ${t("doiTay.daVuot")}` : ""}`)}</td>

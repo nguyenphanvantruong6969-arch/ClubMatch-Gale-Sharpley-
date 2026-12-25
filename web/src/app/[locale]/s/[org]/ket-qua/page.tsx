@@ -54,7 +54,6 @@ export default async function Page({ params, searchParams }: {
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "ketQua" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
-  const tt = t.long;
   const hh = h.long;
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
@@ -62,7 +61,7 @@ export default async function Page({ params, searchParams }: {
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const r = await docKetQuaCuaToi(p.rest, o.data.id);
-  if (!r.ok) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
+  if (!r.ok) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />;
   const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veCong")}</LienKet>;
   const hangPhuHuynh = <HangLienKet href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t.giu("phuHuynh.tieuDe")} />;
   if (!r.data) {
@@ -150,7 +149,7 @@ export default async function Page({ params, searchParams }: {
                   <>
                     <h3 className="result-club">{nay ? ten(nay) : t.giu("cho.hienTaiKhong")}</h3>
                     <p className="muted">{t.ghep((t) => `${t("lucCongBo")}: ${x.club_id ? ten(x.club_id) : t("chuaCoCho")}${x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}`)}</p>
-                    {chinh && <p className="muted">{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                    {chinh && <p className="muted">{t.ghep((t) => cauLyDo(t as never, chinh, ten(chinh.club_id)))}</p>}
                     {!x.club_id && !nay && <p>{t.giu("chuaCoChoGiaiThich")}</p>}
                   </>
                 ) : x.club_id ? (
@@ -160,9 +159,9 @@ export default async function Page({ params, searchParams }: {
                       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                         <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
                       </svg>
-                      {chinh?.outcome === "FALLBACK" ? t("chip.tuDo") : x.rank ? t("nguyenVong", { nv: x.rank }) : t("chip.vao")}
+                      {chinh?.outcome === "FALLBACK" ? t.giu("chip.tuDo") : x.rank ? t.giu("nguyenVong", { nv: x.rank }) : t.giu("chip.vao")}
                     </p>
-                    {chinh && <p>{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                    {chinh && <p>{t.ghep((t) => cauLyDo(t as never, chinh, ten(chinh.club_id)))}</p>}
                   </>
                 ) : (
                   <>
@@ -178,7 +177,7 @@ export default async function Page({ params, searchParams }: {
                         <li key={`${l.club_id}-${l.rank ?? "x"}`}>
                           <span className="rank-n">{l.rank}</span>
                           <span>
-                            {cauLyDo(tt, l, ten(l.club_id))}
+                            {t.ghep((t) => cauLyDo(t as never, l, ten(l.club_id)))}
                             {l.waitlist_pos && l.reason !== "LOTTERY" ? (
                               <> <span className="stub"><span>{t.giu("chip.cho", { vt: l.waitlist_pos })}</span></span></>
                             ) : null}

@@ -30,11 +30,11 @@ export default async function Page({ params, searchParams }: {
   if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, r] = await Promise.all([docOrg(p.rest, org), docHoSo(p.rest, club)]);
   if (!o.ok || !o.data) return khong;
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("hoSo.tieuDe")} noiDung={moTaLoi(tt, r.errors[0], coMa)} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("hoSo.tieuDe")} noiDung={t.ghep((tt) => moTaLoi(tt as never, r.errors[0], coMa))} />;
   if (r.data.clb.term_id !== term) return khong;
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>← {[t("hoSo.veTinhHinh"), r.data.ky.find((k) => k.term_id === term)?.term_name].filter(Boolean).join(", ")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>← {t.ghep((t) => [t("hoSo.veTinhHinh"), r.data!.ky.find((k) => k.term_id === term)?.term_name].filter(Boolean).join(", "))}</LienKet>
       <div className="page-head">
         <h1>{r.data.clb.name}</h1>
         <p className="muted">{t.giu("hoSo.tieuDe")}</p>

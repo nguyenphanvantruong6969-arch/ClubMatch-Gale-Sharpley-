@@ -23,7 +23,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s-md)", alignItems: "flex-start" }}>
       <form method="get" className="form-row" style={{ marginBlock: 0 }} aria-label={tx("loc.tieuDe")}>
         <div className="field">
-          <label htmlFor="nk-action">{tx.giu("loc.hanhDong")}</label>
+          <label htmlFor="nk-action">{tx.giu("loc.hanhDong")}{tx.chon((tx) => [tx("loc.tatCa"), ...HANH_DONG.map((a) => tx(`hanhDong.${a}`))])}</label>
           <select id="nk-action" name="action" defaultValue={loc.action}>
             <option value="">{tx("loc.tatCa")}</option>
             {HANH_DONG.map((a) => <option key={a} value={a}>{nhan("hanhDong", a)}</option>)}

@@ -30,7 +30,6 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/a/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "nhatKy" });
-  const hh = h.long;
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
@@ -79,7 +78,7 @@ export default async function Page({ params, searchParams }: {
       )}
       {!r.ok || !r.data ? (
         <>
-          <ThongBao loai="err" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
+          <ThongBao loai="err" tieuDe={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />
           {nutKiem}
         </>
       ) : (

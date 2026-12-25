@@ -16,7 +16,7 @@ export default function XemTruocSanPham() {
             <li key={k} className="rank-row">
               <span className="rank-n" aria-hidden="true">{i + 1}</span>
               <span className="rank-name">
-                {t(k)}
+                {t.giu(k)}
                 <span className={`chip chip-${loai.toLowerCase()}`}>{tl.giu(loai)}</span>
               </span>
             </li>

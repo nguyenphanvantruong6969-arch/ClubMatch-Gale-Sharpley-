@@ -80,7 +80,7 @@ export default async function Page({ params, searchParams }: {
                 </form>
               </details>
             </div>
-            {x.gv_da_ghi ? <p>{t.giu("gvDaGhi", { ngay: ngayHien(x.ngay, locale) })}</p> : (
+            {x.gv_da_ghi ? <p>{t.ghep((t, l) => t("gvDaGhi", { ngay: ngayHien(x.ngay, l) }))}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>
                 {chung}
                 <div className="table-wrap bang-du bang-dd">

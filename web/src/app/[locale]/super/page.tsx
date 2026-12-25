@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -39,7 +40,7 @@ export default async function Page({ searchParams }: {
   const tenTruong = (id: string) => dsTruong.find((x) => x.id === id)?.name ?? id.slice(0, 8);
   const dangMo = (moKhoa?.ok ? moKhoa.data ?? [] : []).filter((k) => conHieuLuc(k));
   const flash = docFlash(await searchParams);
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const coDon = !!don?.ok && !!don.data;
   const chiDocBat = !!cheDo?.read_only;
   return (
@@ -54,7 +55,7 @@ export default async function Page({ searchParams }: {
       <FlashView flash={flash} t={th.long} coMa={(k) => th.has(k as never)} />
       {chiDocBat && (
         <div>
-          <ThongBao loai="info" tieuDe={cheDo?.read_only_since ? t.giu("dangBatTu", { luc: ngay(cheDo.read_only_since) }) : t.giu("dangBat")} />
+          <ThongBao loai="info" tieuDe={cheDo?.read_only_since ? t.ghep((t, l) => t("dangBatTu", { luc: ngay(cheDo.read_only_since!, l) })) : t.giu("dangBat")} />
           <form action={datCheDoAction} className="consent-form">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="bat" value="0" />
@@ -71,7 +72,7 @@ export default async function Page({ searchParams }: {
               <ul className="list-rows">
                 {dangMo.map((k) => (
                   <li key={k.id} className="list-row">
-                    <span><strong>{tenTruong(k.org_id)}</strong><br /><span className="muted">{tk.ghep((tk) => `${tk("denLuc", { luc: ngay(k.het_luc) })}, ${k.ly_do}`)}</span></span>
+                    <span><strong>{tenTruong(k.org_id)}</strong><br /><span className="muted">{tk.ghep((tk, l) => `${tk("denLuc", { luc: ngay(k.het_luc, l) })}, ${k.ly_do}`)}</span></span>
                     <form action={dongMoKhoaAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={k.id} />

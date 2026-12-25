@@ -1,12 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { hienTin, soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
 
 /** BN1: một ô nhập và tin sẽ gửi, đổi theo lúc gõ. */
 export default function XemTruocTin({ mau, loai, clb, ngay, o, nhanXem }: {
-  mau: MauTin; loai: LoaiTin; clb: string; ngay: string; nhanXem: string;
+  mau: MauTin; loai: LoaiTin; clb: string; ngay: string; nhanXem: ReactNode;
   /** `dangGhi`: phòng đang ghi; chỉ hiện tin khi ô có một phòng khác. */
-  o?: { id: string; name: string; nhan: string; goiY?: string; toiDa: number; batBuoc?: boolean; dangGhi?: string };
+  o?: { id: string; name: string; nhan: ReactNode; goiY?: ReactNode; toiDa: number; batBuoc?: boolean; dangGhi?: string };
 }) {
   const [giaTri, dat] = useState("");
   const tin = soanTin(mau, loai, { clb, ngay, giaTri });

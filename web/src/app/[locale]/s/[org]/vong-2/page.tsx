@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import { hoacDich } from "@/i18n/giu_cho";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -64,8 +65,7 @@ export default async function Page({ params, searchParams }: {
   // T1-5: kết quả "Cơ hội thứ hai" của em (sau công bố) — đổi sang CLB nào, hay ở lại chỗ cũ.
   const ketQuaDoi = dd?.trang_thai === "cong_bo" && kqd.ok ? kqd.data ?? [] : [];
   if (!d && !dd) return khong;
-  const gio = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
-  const fmt = (x: string) => gio.format(new Date(x));
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   return (
     <div className="wrap page portal">
       {ve}

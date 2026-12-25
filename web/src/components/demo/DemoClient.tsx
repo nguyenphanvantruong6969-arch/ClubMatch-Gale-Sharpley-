@@ -93,16 +93,16 @@ export default function DemoClient() {
   }
 
   const name = (sid: string) => students.find((s) => s.id === sid)!.name;
-  const text = (e: DemoEvent): string => {
-    const club = "club" in e ? t(`clubs.${e.club}`) : "";
+  const text = (e: DemoEvent, dich: (k: string, v?: Record<string, string | number>) => string): string => {
+    const club = "club" in e ? dich(`clubs.${e.club}`) : "";
     switch (e.kind) {
-      case "propose": return t("events.propose", { round: e.round, student: name(e.student), club });
-      case "hold": return t("events.hold", { round: e.round, student: name(e.student), club });
-      case "reject": return t(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student), club, reason: t(`reason.${e.reason}`) });
-      case "out": return t("events.out", { round: e.round, student: name(e.student) });
+      case "propose": return dich("events.propose", { round: e.round, student: name(e.student), club });
+      case "hold": return dich("events.hold", { round: e.round, student: name(e.student), club });
+      case "reject": return dich(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student), club, reason: dich(`reason.${e.reason}`) });
+      case "out": return dich("events.out", { round: e.round, student: name(e.student) });
     }
   };
-  const now = step === 0 ? t("now.start") : done ? `${text(result.events[step - 1])} ${t("now.done")}` : text(result.events[step - 1]);
+  const now = t.ghep((t) => step === 0 ? t("now.start") : done ? `${text(result.events[step - 1], t)} ${t("now.done")}` : text(result.events[step - 1], t));
 
   const H = Math.max(students.length * PITCH + 16, clubs.length * 96);
   const yStudent = (i: number) => 16 + i * PITCH + PITCH / 2 - 6;
@@ -194,13 +194,16 @@ export default function DemoClient() {
             </button>
             <label className="demo-speed">
               <span>{t.giu("controls.speed")}</span>
-              <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
-                {(Object.keys(SPEEDS) as Speed[]).map((k) => (
-                  <option key={k} value={k}>
-                    {t(`controls.${k}`)}
-                  </option>
-                ))}
-              </select>
+              <span className="chon-giu">
+                {t.chon((t) => (Object.keys(SPEEDS) as Speed[]).map((k) => t(`controls.${k}`)))}
+                <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
+                  {(Object.keys(SPEEDS) as Speed[]).map((k) => (
+                    <option key={k} value={k}>
+                      {t(`controls.${k}`)}
+                    </option>
+                  ))}
+                </select>
+              </span>
             </label>
           </div>
           <p className="demo-progress num">{t.giu("progress", { n: step, total })}</p>
@@ -211,7 +214,7 @@ export default function DemoClient() {
           <ol ref={logRef} className="demo-log" tabIndex={0} aria-label={t("logLabel")}>
             {result.events.slice(0, step).map((e, i) => (
               <li key={i} aria-current={i === step - 1 ? "step" : undefined} className={i === step - 1 ? "is-now" : undefined}>
-                {text(e)}
+                {t.ghep((t) => text(e, t))}
               </li>
             ))}
           </ol>
@@ -280,7 +283,7 @@ export default function DemoClient() {
                   return (
                     <li key={p.club}>
                       <span className="demo-pref-n num">{i + 1}</span>
-                      <span className="demo-pref-club">{club}</span>
+                      <span className="demo-pref-club">{t.giu(`clubs.${p.club}`)}</span>
                       {sel && (
                         <label className="demo-score">
                           <span className="visually-hidden">{t.giu("edit.score", { club })}</span>

@@ -37,7 +37,7 @@ export default async function Page({ params, searchParams }: {
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const tien = await docTienDo(p.rest, term);
-  if (!tien.ok || !tien.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={moTaLoi(tt, tien.errors[0], coMa)} />;
+  if (!tien.ok || !tien.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={t.ghep((tt) => moTaLoi(tt as never, tien.errors[0], coMa))} />;
   const lop = tien.data.lop;
   const tong = lop.reduce((a, l) => ({ nop: a.nop + l.da_nop, nhap: a.nhap + l.nhap, chua: a.chua + l.chua_bat_dau, tong: a.tong + l.tong }), { nop: 0, nhap: 0, chua: 0, tong: 0 });
   const flash = docFlash(await searchParams);

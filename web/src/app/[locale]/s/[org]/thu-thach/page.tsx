@@ -29,7 +29,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "lamBai" });
-  const hh = h.long;
   const tc = await getTranslations({ locale, namespace: "congTab" });
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
@@ -46,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
         <h1>{t.giu("ds.title")}</h1>
         <p className="lede">{t.giu("ds.lede")}</p>
       </div>
-      {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(hh, ds.errors[0], (k) => h.has(k as never))} />}
+      {!ds.ok && <ThongBao loai="err" tieuDe={h.ghep((hh) => moTaLoi(hh as never, ds.errors[0], (k) => h.has(k as never)))} />}
       {ds.ok && (ds.data ?? []).length === 0 && <p className="muted">{t.giu("ds.chuaCo")}</p>}
       <ul className="list-rows">
         {(ds.data ?? []).map(({ thuThach, clb, luot }) => (

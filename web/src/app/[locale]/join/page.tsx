@@ -25,7 +25,7 @@ export default async function Page({ searchParams }: {
   const ma = chuanHoaMaMoi(sp.ma ?? "") ?? "";
   const p = await layPhien();
   const daDangNhap = !("loi" in p);
-  const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? (th.has(`loi.${sp.loi}` as never) ? th(`loi.${sp.loi}` as never) : th("loi.loi_chung")) : null;
+  const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? th.giu(th.has(`loi.${sp.loi}` as never) ? `loi.${sp.loi}` as never : "loi.loi_chung") : null;
   return (
     <div className="wrap page auth-page">
       <div className="page-head">

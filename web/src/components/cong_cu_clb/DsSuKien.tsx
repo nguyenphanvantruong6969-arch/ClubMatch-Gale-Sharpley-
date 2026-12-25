@@ -74,7 +74,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
               <label htmlFor="sk-mt">{t.giu("moTa")}</label>
               <textarea id="sk-mt" name="mo_ta" rows={3} maxLength={SU_KIEN_MAX.moTa} />
             </div>
-            <label className="cham"><input type="checkbox" name="chi_thanh_vien" value="1" /> {t("chiThanhVien")}</label>
+            <label className="cham"><input type="checkbox" name="chi_thanh_vien" value="1" /> {t.giu("chiThanhVien")}</label>
             <div className="row-actions"><NutGui className="btn btn-primary">{t.giu("guiDeXuat")}</NutGui></div>
           </form>
           </details>

@@ -24,20 +24,20 @@ export default function ClbDemo() {
     <li key={id}>
       <button type="button" aria-pressed={id === chon} onClick={() => setChon(id)}>
         <span className="mp-ten">{sv(id).name}</span>
-        <span className="mp-boc num">{so(id, CLB.id)}</span>
+        <span className="mp-boc num">{t.ghep((_, l) => so(id, CLB.id, l))}</span>
       </button>
     </li>
   );
   return (
     <div className="mp mp-clb-demo" role="group" aria-label={t("clb.nhan")}>
-      <h3>{t.giu("clb.title", { club: clb(CLB.id) })}</h3>
+      <h3>{t.ghep((t, l) => t("clb.title", { club: clb(CLB.id, l) }))}</h3>
       <p>{t.giu("clb.hoi", { n: CLB.capacity, ten: MOI.map((x) => sv(x).name).join(", ") })}</p>
       <div className="mp-hai">
         <div><p className="mp-phu">{t.giu("clb.giu")}</p><ul className="mp-ds">{DANG_GIU.map(the)}</ul></div>
         <div><p className="mp-phu">{t.giu("clb.moi")}</p><ul className="mp-ds">{MOI.map(the)}</ul></div>
       </div>
       <p className="mp-loi" aria-live="polite">
-        {chon === null ? t.giu("clb.goiY") : t.giu(dung ? "clb.dung" : "clb.sai", { ten: sv(NHUONG.student).name, so: so(NHUONG.student, CLB.id), chon: sv(chon).name })}
+        {chon === null ? t.giu("clb.goiY") : t.ghep((t, l) => t(dung ? "clb.dung" : "clb.sai", { ten: sv(NHUONG.student).name, so: so(NHUONG.student, CLB.id, l), chon: sv(chon).name }))}
       </p>
       <p className="mp-mau">{t.giu("clb.mau")}</p>
     </div>

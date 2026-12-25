@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -36,7 +37,7 @@ export default async function Page({ params, searchParams }: {
   if (!truong) return khong;
   const ds = await dsYeuCauXoa(p.rest, truong.id);
   const flash = docFlash(await searchParams);
-  const ngay = (s: string) => new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(s));
+  const ngay = ngayGio(locale, { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
   const an = (extra?: Record<string, string>) => (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -79,7 +80,7 @@ export default async function Page({ params, searchParams }: {
         <ul className="list-rows">
           {xong.slice(0, 50).map((y) => (
             <li key={y.id} className="list-row">
-              <span className="muted">{t.ghep((t) => `${t(`trangThai.${y.trang_thai}`)}, ${ngay(y.tao_luc)}`)}</span>
+              <span className="muted">{t.ghep((t, l) => `${t(`trangThai.${y.trang_thai}`)}, ${ngay(y.tao_luc, l)}`)}</span>
             </li>
           ))}
         </ul>
@@ -95,7 +96,7 @@ export default async function Page({ params, searchParams }: {
       </div>
       <FlashView flash={flash} t={tt} coMa={coMa} />
 
-      {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], coMa)} />}
+      {!ds.ok && <ThongBao loai="err" tieuDe={th.ghep((tt) => moTaLoi(tt as never, ds.errors[0], coMa))} />}
       {cho.length > 0 ? (
         <div className="hai-cot">
           <div className="cot-chinh">
@@ -104,9 +105,9 @@ export default async function Page({ params, searchParams }: {
               <ul className="list-rows">
                 {cho.map((y) => (
                   <li key={y.id} className="list-row">
-                    <span>{t.doan((t) => <><strong>{y.ten || y.ma_hs || t("khongTen")}</strong>{" "}
+                    <span>{t.doan((t, l) => <><strong>{y.ten || y.ma_hs || t("khongTen")}</strong>{" "}
                       <span className="muted">{[y.ma_hs, y.lop, t(`vai.${y.vai}`)].filter(Boolean).join(", ")}</span>
-                      <br />{t("conNgay", { n: soNgayCon(y.xoa_luc), ngay: ngay(y.xoa_luc) })}
+                      <br />{t("conNgay", { n: soNgayCon(y.xoa_luc), ngay: ngay(y.xoa_luc, l) })}
                       {y.ly_do ? <><br /><span className="muted">{y.ly_do}</span></> : null}</>)}</span>
                     <span className="row-actions">
                       <form action={huyYeuCauXoaAction}>{an({ id: y.id })}<NutGui className="link-btn">{t.giu("huy")}</NutGui></form>

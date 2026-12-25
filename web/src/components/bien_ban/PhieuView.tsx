@@ -28,7 +28,7 @@ export default async function PhieuView({ locale, d }: { locale: string; d: Phie
               <ul>
                 {sapDong(x.lines).map((l, j) => (
                   <li key={j}><span className="chip">{trangThaiDong(l) === "cho" ? dich.giu("chip.cho", { vt: l.waitlist_pos ?? 0 }) : dich.giu(`chip.${trangThaiDong(l)}`)}</span>{" "}
-                    {cauLyDo(dich, l, l.club ?? "")}</li>
+                    {dich.ghep((dich) => cauLyDo(dich as never, l, l.club ?? ""))}</li>
                 ))}
               </ul>
             </div>

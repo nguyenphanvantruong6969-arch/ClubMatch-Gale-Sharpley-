@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangGiaoVienView, { type SoLieuClb } from "@/components/giao_vien/TrangGiaoVienView";
@@ -56,12 +57,12 @@ export default async function Page({ params, searchParams }: {
     Promise.all(xep.hienTai.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
     Promise.all(dangChay.map((g) => docLichCuaToi(p.rest, g.hk.id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
   ]);
-  const ngayNghi = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: locale === "en" ? "short" : "numeric", timeZone: "UTC" });
+  const ngayNghi = ngayGio(locale, (l) => ({ day: "numeric", month: l === "en" ? "short" : "numeric", timeZone: "UTC" }));
   const bay = new Date();
   const nghi = new Map(lich.flatMap((r) => (r.ok && r.data ? r.data.muc.flatMap((m) => {
     if (m.vai !== "giao_vien" || !m.nghi?.length) return [];
     const x = ngayToiBoNghi({ tu: r.data!.tu, den: r.data!.den, thu: m.thu, ket_thuc: m.ket_thuc }, m.nghi, bay).nghi[0];
-    return x ? [[m.club_id, ngayNghi.format(new Date(`${x.ngay}T00:00:00Z`))] as const] : [];
+    return x ? [[m.club_id, ngayNghi(`${x.ngay}T00:00:00Z`)] as const] : [];
   }) : [])));
   const soTheoClb = new Map(dem.flatMap((r) => (r.ok && r.data ? r.data.clb.map((c) => [c.id, c] as const) : [])));
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));
@@ -69,15 +70,15 @@ export default async function Page({ params, searchParams }: {
   // XT1: đọc lỗi (chưa chạy migration) thì không hiện form, trang như trước
   const gtKq = ids.length ? await p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${ids.join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`) : null;
   const gt = new Map((gtKq?.data ?? []).map((g) => [g.club_id, g]));
-  const nhanGt = Object.fromEntries((["tieuDe", "luuY", "moTa", "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "luu"] as const).map((k) => [k, t(`giaoVien.gioiThieu.${k}`)])) as NhanGioiThieu;
+  const nhanGt = Object.fromEntries((["tieuDe", "luuY", "moTa", "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "luu"] as const).map((k) => [k, t.giu(`giaoVien.gioiThieu.${k}`)])) as NhanGioiThieu;
   const flash = docFlash(await searchParams);
   const nhan: NhanPhieu = {
-    lich: t("giaoVien.lichLabel"), moNhom: t("giaoVien.moNhomLabel"), co: t("chung.co"), khong: t("chung.khong"), choToiDa: t("giaoVien.choToiDaLabel"),
-    lyDo: t("giaoVien.lyDoLabel"), lyDoHint: t("giaoVien.lyDoHint"), phong: t("giaoVien.phongLabel"), thanhVien: t("giaoVien.thanhVienLabel"), kyNang: t("giaoVien.kyNangLabel"),
-    thuThach: t("giaoVien.thuThachLabel"), thuThachTen: { TRAC_NGHIEM: t("giaoVien.thuThach.TRAC_NGHIEM"), VIDEO: t("giaoVien.thuThach.VIDEO"), ANH: t("giaoVien.thuThach.ANH") },
-    diemSan: t("giaoVien.diemSanLabel"), diemSanHint: t("giaoVien.diemSanHint"), loaiTuDong: t("giaoVien.loaiTuDong"), luu: t("giaoVien.luuNut"), canDuyet: t("giaoVien.canDuyet"),
-    loaiTen: { FREE: t("loai.FREE"), LIMITED: t("loai.LIMITED"), SELECTIVE: t("loai.SELECTIVE") },
-    lyDoLoai: { mo_nhom_duoc: t("lyDoLoai.mo_nhom_duoc"), co_gioi_han_khong_ky_nang: t("lyDoLoai.co_gioi_han_khong_ky_nang"), co_gioi_han_can_ky_nang: t("lyDoLoai.co_gioi_han_can_ky_nang") },
+    lich: t.giu("giaoVien.lichLabel"), moNhom: t.giu("giaoVien.moNhomLabel"), co: t.giu("chung.co"), khong: t.giu("chung.khong"), choToiDa: t.giu("giaoVien.choToiDaLabel"),
+    lyDo: t.giu("giaoVien.lyDoLabel"), lyDoHint: t.giu("giaoVien.lyDoHint"), phong: t.giu("giaoVien.phongLabel"), thanhVien: t.giu("giaoVien.thanhVienLabel"), kyNang: t.giu("giaoVien.kyNangLabel"),
+    thuThach: t.giu("giaoVien.thuThachLabel"), thuThachTen: { TRAC_NGHIEM: t.giu("giaoVien.thuThach.TRAC_NGHIEM"), VIDEO: t.giu("giaoVien.thuThach.VIDEO"), ANH: t.giu("giaoVien.thuThach.ANH") },
+    diemSan: t.giu("giaoVien.diemSanLabel"), diemSanHint: t.giu("giaoVien.diemSanHint"), loaiTuDong: t.giu("giaoVien.loaiTuDong"), luu: t.giu("giaoVien.luuNut"), canDuyet: t.giu("giaoVien.canDuyet"),
+    loaiTen: { FREE: t.giu("loai.FREE"), LIMITED: t.giu("loai.LIMITED"), SELECTIVE: t.giu("loai.SELECTIVE") },
+    lyDoLoai: { mo_nhom_duoc: t.giu("lyDoLoai.mo_nhom_duoc"), co_gioi_han_khong_ky_nang: t.giu("lyDoLoai.co_gioi_han_khong_ky_nang"), co_gioi_han_can_ky_nang: t.giu("lyDoLoai.co_gioi_han_can_ky_nang") },
     loi: Object.fromEntries(["thanh_vien_toi_thieu_sai", "thieu_suc_chua_phong", "thieu_so_cho", "thieu_ly_do_gioi_han", "thieu_loai_thu_thach", "diem_san_sai", "loi_chung"].map((k) => [k, t(`loi.${k}` as never)])),
   };
   const sa = (c: Clb) => c.setup_answers as Record<string, unknown>;
@@ -89,7 +90,7 @@ export default async function Page({ params, searchParams }: {
         {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t.giu("giaoVien.lede")}</p>}
       </div>
       {flash && "ok" in flash && flash.ok === "ketQuaLuu"
-        ? <ThongBao loai="ok" tieuDe={t.giu("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
+        ? <ThongBao loai="ok" tieuDe={t.ghep((t) => t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" }))} />
         : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} />}
       {!gan.ok || !clbs.ok || !hk.ok ? <ThongBao loai="err" tieuDe={t.giu("giaoVien.chuaTaiDuoc")} /> : (
         <TrangGiaoVienView

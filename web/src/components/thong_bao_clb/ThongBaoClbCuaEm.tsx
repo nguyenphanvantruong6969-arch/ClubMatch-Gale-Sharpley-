@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import type { ThongBaoCuaEm } from "@/lib/thong_bao_clb/du_lieu";
 
@@ -5,7 +6,7 @@ import type { ThongBaoCuaEm } from "@/lib/thong_bao_clb/du_lieu";
 export default async function ThongBaoClbCuaEm({ locale, ds }: { locale: string; ds: ThongBaoCuaEm[] }) {
   if (ds.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
-  const fmt = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   // GG1: thông báo chưa xem luôn hiện (mở trang là đã xem); đã xem thì chỉ 2 tin mới nhất, phần còn lại gấp.
   const daXem = ds.filter((x) => x.da_xem);
   const gap = new Set(daXem.slice(2).map((x) => x.id));
@@ -15,7 +16,7 @@ export default async function ThongBaoClbCuaEm({ locale, ds }: { locale: string;
         <strong>{x.tieu_de}</strong>{!x.da_xem && <> <span className="chip chip-can">{t.giu("moi")}</span></>}
       </p>
       <p className="giu-dong">{x.noi_dung}</p>
-      <p className="notice-meta muted">{x.club_name} · <time dateTime={x.created_at}>{fmt.format(new Date(x.created_at))}</time></p>
+      <p className="notice-meta muted">{x.club_name} · <time dateTime={x.created_at}>{fmt.giu(x.created_at)}</time></p>
     </li>
   );
   return (

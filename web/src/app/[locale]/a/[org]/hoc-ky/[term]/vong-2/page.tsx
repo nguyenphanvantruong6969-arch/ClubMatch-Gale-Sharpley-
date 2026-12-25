@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import { hoacDich } from "@/i18n/giu_cho";
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
@@ -62,7 +63,7 @@ export default async function Page({ params, searchParams }: {
   const ten = new Map(d.clb.map((c) => [c.club_id, c.name]));
   const nhanBuoi = new Map((buoi.data ?? []).map((x) => [x.id, x.label]));
   const maHs = new Map((hs.data ?? []).map((x) => [x.id, `${x.student_code ?? x.id.slice(0, 8)}${x.class_name ? `, ${x.class_name}` : ""}`]));
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const hidden = (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -105,8 +106,8 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.sauCongBo")} />}
-          <p>{b.doan((b) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
-            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt.format(new Date(d.cua.het_han)) })}</span> : null}
+          <p>{b.doan((b, l) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
+            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt(d.cua.het_han, l) })}</span> : null}
             <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>
 
           {duocPhep && trangThai !== "cong_bo" && (
@@ -130,7 +131,7 @@ export default async function Page({ params, searchParams }: {
             <h2 id="v2-xem">{b.giu("admin.xemTruoc")}</h2>
             {!moi ? <p className="muted">{b.giu("admin.chuaXep")}</p> : (
               <>
-                <p>{b.giu("admin.lanMoi", { luc: fmt.format(new Date(moi.created_at)), xep: moi.stats.da_xep, chua: moi.stats.chua_xep })}</p>
+                <p>{b.ghep((b, l) => b("admin.lanMoi", { luc: fmt(moi.created_at, l), xep: moi.stats.da_xep, chua: moi.stats.chua_xep }))}</p>
                 <div className="table-wrap">
                   <table className="progress-table">
                     <caption className="visually-hidden">{b.giu("admin.xemTruoc")}</caption>

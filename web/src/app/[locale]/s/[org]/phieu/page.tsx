@@ -27,7 +27,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "bs3.phieu" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = h.long;
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
@@ -35,9 +34,9 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const kq = await docKetQuaCuaToi(p.rest, o.data.id);
   const hk = kq.ok ? kq.data?.hocKy : undefined;
-  if (!hk) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={kq.ok ? t.giu("chuaCongBo") : moTaLoi(hh, kq.errors[0], (k) => h.has(k as never))} />;
+  if (!hk) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={kq.ok ? t.giu("chuaCongBo") : h.ghep((hh) => moTaLoi(hh as never, kq.errors[0], (k) => h.has(k as never)))} />;
   const r = await docPhieu(p.rest, hk.id, null);
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />;
   return (
     <div className="wrap page portal">
       <LienKet className="crumb no-print" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t.giu("veCong")}</LienKet>

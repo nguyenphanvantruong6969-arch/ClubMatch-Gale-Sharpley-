@@ -1,3 +1,4 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -18,7 +19,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
 }) {
   const t = await getTranslations({ locale, namespace: "ketQua" });
   const tt = t.long;
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tenBuoi = new Map(ngay.map((n) => [n.id, n.label]));
   const mo = moChoGiaiDoan(phase);
   const dangMo = mo ? loiMoi.filter((o) => conHieuLuc(o)) : [];
@@ -40,7 +41,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                   <strong>{t.giu("cho.coCho", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}</strong>{" "}
                   {o.rank ? <span className="chip">{t.giu("nguyenVong", { nv: o.rank })}</span> : null}
                 </p>
-                <p>{t.giu("cho.han", { het: fmt.format(new Date(o.het_luc)) })}</p>
+                <p>{t.ghep((t, l) => t("cho.han", { het: fmt(o.het_luc, l) }))}</p>
                 <p className="muted">{cu ? t.giu("cho.roiChoCu", { clb: tenClb(cu) }) : t.giu("cho.chuaCoChoCu")}</p>
                 <div className="row-actions">
                   <form action={traLoiLoiMoiAction}>
@@ -74,7 +75,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
               {an("locale", locale)}{an("org", org)}{an("term", termId)}{an("buoi", n.id)}
               <label>
                 <input type="checkbox" name="xac_nhan" value="1" required />{" "}
-                {t("cho.traChoXacNhan", { clb: tenClb(hienTai.get(n.id) ?? null), buoi: n.label })}
+                {t.giu("cho.traChoXacNhan", { clb: tenClb(hienTai.get(n.id) ?? null), buoi: n.label })}
               </label>
               <NutGui className="btn btn-secondary">{t.giu("cho.traCho")}</NutGui>
             </form>
@@ -87,7 +88,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
           <ul className="notice-list">
             {doi.map((d) => (
               <li key={`d-${d.id}`} className="notice-item">
-                <p className="notice-text">{t.doan((t) => <>{d.ly_do === "admin_doi"
+                <p className="notice-text">{t.doan((t, l) => <>{d.ly_do === "admin_doi"
                     ? (d.club_id
                       ? t("cho.nhaTruongChuyen", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })
                       : t("cho.nhaTruongBo", { buoi: tenBuoi.get(d.day_id) ?? "" }))
@@ -96,7 +97,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                     : d.ly_do === "co_hoi_2"
                       ? t("cho.daDoiCoHoi2", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })
                       : t("cho.daVao", { clb: tenClb(d.club_id), buoi: tenBuoi.get(d.day_id) ?? "" })}
-                  <span className="muted"> · {fmt.format(new Date(d.at))}</span></>)}</p>
+                  <span className="muted"> · {fmt(d.at, l)}</span></>)}</p>
               </li>
             ))}
             {daQua.filter((o) => o.trang_thai !== "nhan").map((o) => {
@@ -104,7 +105,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
               return (
                 <li key={o.id} className="notice-item">
                   <p className="notice-text">
-                    {t("cho.loiMoiVao", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}{" "}
+                    {t.giu("cho.loiMoiVao", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}{" "}
                     <span className={CHIP[tt2]}>{tt.giu(`cho.trangThai.${tt2}`)}</span>
                   </p>
                 </li>

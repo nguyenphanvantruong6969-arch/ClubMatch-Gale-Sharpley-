@@ -24,7 +24,6 @@ export default async function Page({ params, searchParams }: {
   const t = await getTranslations({ locale, namespace: "danhSach" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
-  const hh = h.long;
   const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org)) return khong;
   await requirePortal(locale as Locale, "/t/[org]", org);
@@ -65,7 +64,7 @@ export default async function Page({ params, searchParams }: {
       </div>
       {(!hk || !r || !r.ok || !r.data) && <div className="ds-thanh no-print">{dau}</div>}
       {!hk || !r ? <ThongBao loai="info" tieuDe={t.giu("chuaCongBo")} />
-        : !r.ok || !r.data ? <ThongBao loai="info" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
+        : !r.ok || !r.data ? <ThongBao loai="info" tieuDe={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />
           : <DanhSachXepView locale={locale} d={r.data} kieu={kieu}
               goc={goc} giu={{ hk: hk.id }} loc={docLoc(sp)} dau={dau} />}
     </div>
