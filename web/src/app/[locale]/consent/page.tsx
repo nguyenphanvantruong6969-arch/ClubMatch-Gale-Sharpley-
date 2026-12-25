@@ -1,5 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import DraftBanner from "@/components/DraftBanner";
 import { Link, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -32,29 +33,29 @@ export default async function Page({ searchParams }: {
     <div className="wrap page auth-page is-wide">
       <DraftBanner />
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
       <ul className="consent-points">
-        {diem.map((d, i) => (<li key={i}>{d}</li>))}
+        {diem.map((_, i) => (<li key={i}>{t.giuRaw(`diem.${i}`)}</li>))}
       </ul>
       <p>
-        {t.rich("docDayDu", {
+        {t.giu("docDayDu", {
           terms: (c) => <Link href="/terms">{c}</Link>,
           privacy: (c) => <Link href="/privacy">{c}</Link>,
         })}
       </p>
       {(loi === "chua_tick" || loi === "khong_luu_duoc") && (
-        <p className="note" role="alert">{t(`loi.${loi}`)}</p>
+        <p className="note" role="alert">{t.giu(`loi.${loi}`)}</p>
       )}
       <form action={dongYAction} className="consent-form">
         <input type="hidden" name="locale" value={locale} />
         <label className="check">
           <input type="checkbox" name="dong_y" value="1" required />
-          <span>{t("tick")}</span>
+          <span>{t.giu("tick")}</span>
         </label>
-        <NutGui className="btn btn-primary">{t("nut")}</NutGui>
-        <p className="muted small">{t("phienBan", { v: PHIEN_BAN_DIEU_KHOAN })}</p>
+        <NutGui className="btn btn-primary">{t.giu("nut")}</NutGui>
+        <p className="muted small">{t.giu("phienBan", { v: PHIEN_BAN_DIEU_KHOAN })}</p>
       </form>
     </div>
   );

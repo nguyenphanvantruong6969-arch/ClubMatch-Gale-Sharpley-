@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { luuDangKy } from "@/app/[locale]/s/[org]/actions";
 import { nhacVangTuyenChon, type Loai, type Medal, type TrangThaiNgay } from "@/lib/hoc_ky/huy_chuong";
@@ -55,7 +55,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const loaiMap = useMemo(() => new Map(clb.map((c) => [c.id, c.type])), [clb]);
   const loaiCua = useCallback((id: string): Loai => loaiMap.get(id) ?? "LIMITED", [loaiMap]);
   const ten = useCallback((id: string) => clb.find((c) => c.id === id)?.name ?? "", [clb]);
-  const moTaLoi = (l: Loi) => (tl.has(`loi.${l.code}` as never) ? tl(`loi.${l.code}` as never, l.params as never) : tl("loi.loi_chung"));
+  const moTaLoi = (l: Loi) => tl.giu((tl.has(`loi.${l.code}` as never) ? `loi.${l.code}` : "loi.loi_chung") as never, l.params as never);
 
   const capNhat = (idNgay: string, f: (x: TrangThaiNgay) => TrangThaiNgay) => {
     setDaSua(true);
@@ -125,8 +125,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   const han = conLai(hanDong, new Date());
   // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
-  const daNop = luc && hanDong ? t("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t("daNopGon");
-  const hanChu = han ? t("han", { ngay: han.ngay, gio: han.gio }) : null;
+  const daNop = luc && hanDong ? t.giu("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t.giu("daNopGon");
   const thuTuBuoc: Buoc[] = [...ngay.flatMap((_, i) => [{ kieu: "chon", ngay: i } as Buoc, { kieu: "xep", ngay: i } as Buoc]), { kieu: "xem" }];
   const viTriBuoc = thuTuBuoc.findIndex((b) => JSON.stringify(b) === JSON.stringify(buoc));
   const truoc = viTriBuoc > 0 ? thuTuBuoc[viTriBuoc - 1] : null;
@@ -138,9 +137,9 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     <div className="reg">
       <div className="reg-top">
         {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
-        {hanChu && <p className="muted">{hanChu}{trangThai !== "submitted" && ` ${t("chuaNop")}`}</p>}
+        {han && <p className="muted">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
         <p className="muted reg-luu" role="status" aria-live="polite">
-          {luu.s === "dang" ? t("dangLuu") : luu.s === "xong" ? t("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
+          {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
         </p>
       </div>
 
@@ -150,10 +149,10 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         const t0 = phieu[d.id];
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
-            <h2 id="buoc-tieu-de">{t("chon.tieuDe")}</h2>
-            <p className="muted">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
-            <p className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
-            {dsClb.length === 0 && <p className="muted">{t("chon.khongCo")}</p>}
+            <h2 id="buoc-tieu-de">{t.giu("chon.tieuDe")}</h2>
+            <p className="muted">{t.giu("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
+            <p className="muted">{t.giu("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
+            {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
             <ul className="tiles">
               {dsClb.map((c) => {
                 const chon = t0.thuTu.includes(c.id);
@@ -168,19 +167,19 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                       <span className="tile-body">
                         <span className="tile-name">{c.name}</span>
                         <span className="tile-meta">
-                          <span className={`chip chip-${c.type.toLowerCase()}`}>{tl(`loai.${c.type}` as never)}</span>
-                          {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
+                          <span className={`chip chip-${c.type.toLowerCase()}`}>{tl.giu(`loai.${c.type}` as never)}</span>
+                          {c.type === "FREE" && <span className="tile-desc">{t.giu("cho.tuDo")}</span>}
                         </span>
                         {c.description && <span className="tile-desc gon">{c.description}</span>}
                         {m.coChiTieu && (
                           <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
-                            <span className="seat-text">{t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}{m.dong ? ` · ${t("cho.dong")}` : ""}</span>
+                            <span className="seat-text">{t.ghep((t) => `${t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}${m.dong ? ` · ${t("cho.dong")}` : ""}`)}</span>
                             <span className="seat-bar" aria-hidden="true"><span className={`seat-fill${m.dong ? " seat-over" : ""}`} style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
                           </span>
                         )}
-                        {c.quanTam && <span className="tile-desc">{t("chon.daDanhDau")}</span>}
+                        {c.quanTam && <span className="tile-desc">{t.giu("chon.daDanhDau")}</span>}
                       </span>
-                      <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t("chon.chon")}</span>
+                      <span className="tile-state">{t.ghep((t) => chon ? `✓ ${t("chon.daChon")}` : t("chon.chon"))}</span>
                     </button>
                     <ChiTietClb clb={c} />
                   </li>
@@ -200,12 +199,12 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
-          <h2 id="xem-tieu-de">{t("xem.tieuDe")}</h2>
+          <h2 id="xem-tieu-de">{t.giu("xem.tieuDe")}</h2>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (
               <div className="notice notice-info" role="note">
-                <p>{t("goiY.duPhong", { buoi: can.map((d) => d.label).join(", "), n: can.length })}</p>
+                <p>{t.giu("goiY.duPhong", { buoi: can.map((d) => d.label).join(", "), n: can.length })}</p>
               </div>
             );
           })()}
@@ -213,21 +212,21 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           {ngay.map((d, i) => (
             <div key={d.id} className="reg-review">
               <h3>{d.label}</h3>
-              {phieu[d.id].thuTu.length === 0 ? <p className="muted">{t("xem.chuaChon")}</p> : (
+              {phieu[d.id].thuTu.length === 0 ? <p className="muted">{t.giu("xem.chuaChon")}</p> : (
                 <ol className="review-list">
                   {phieu[d.id].thuTu.map((id) => (
                     <li key={id}>
                       <span>{ten(id)}</span>
-                      {phieu[d.id].huyChuong[id] && <span className="medal-tag">{t(`huyChuong.${phieu[d.id].huyChuong[id]}` as never)}</span>}
+                      {phieu[d.id].huyChuong[id] && <span className="medal-tag">{t.giu(`huyChuong.${phieu[d.id].huyChuong[id]}` as never)}</span>}
                     </li>
                   ))}
                 </ol>
               )}
-              <button type="button" className="link-btn" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
+              <button type="button" className="link-btn" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t.giu("xem.sua")}</button>
             </div>
           ))}
           </div>
-          {trangThai === "submitted" && <p className="muted">{t("xem.suaSauNop")}</p>}
+          {trangThai === "submitted" && <p className="muted">{t.giu("xem.suaSauNop")}</p>}
         </section>
       )}
 
@@ -235,14 +234,14 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
         <div className="bar-bao">
           <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {daNop}</p>}</div>
-          {canChon && <p id="can-chon">{t("chon.canChon")}</p>}
+          {canChon && <p id="can-chon">{t.giu("chon.canChon")}</p>}
           <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
         </div>
-        <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
+        <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t.giu("quayLai")}</button>
         {sau ? (
-          <Button aria-disabled={canChon} aria-describedby={canChon ? "can-chon" : undefined} onClick={() => { if (!canChon) setBuoc(sau); }}>{t("tiep")}</Button>
+          <Button aria-disabled={canChon} aria-describedby={canChon ? "can-chon" : undefined} onClick={() => { if (!canChon) setBuoc(sau); }}>{t.giu("tiep")}</Button>
         ) : (
-          <Button pending={dangNop} nhanDangXuLy={tp("pending")} onClick={() => void nop()}>{trangThai === "submitted" ? t("nopLai") : t("nop")}</Button>
+          <Button pending={dangNop} nhanDangXuLy={tp("pending")} onClick={() => void nop()}>{trangThai === "submitted" ? t.giu("nopLai") : t.giu("nop")}</Button>
         )}
       </div>
     </div>
@@ -348,18 +347,16 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
   const oHuyChuong = THU_TU_HUY_CHUONG.slice(0, Math.min(3, nhan.length));
   return (
     <section aria-labelledby="xep-tieu-de" className="reg-step">
-      <h2 id="xep-tieu-de">{t("xep.tieuDe")}</h2>
-      <p className="muted">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
-      <p className="muted">{t("xep.goiY")}</p>
+      <h2 id="xep-tieu-de">{t.giu("xep.tieuDe")}</h2>
+      <p className="muted">{t.giu("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
+      <p className="muted">{t.giu("xep.goiY")}</p>
       <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>
       <div>
       {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
       {t0.thuTu.length > 1 && (
-        <p className="notice notice-info">
-          {t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link>
-        </p>
+        <p className="notice notice-info">{t.doan((t) => <>{t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link></>)}</p>
       )}
-      {t0.thuTu.length === 0 && <p className="muted">{t("xep.rong")}</p>}
+      {t0.thuTu.length === 0 && <p className="muted">{t.giu("xep.rong")}</p>}
       <ol className="rank-list" ref={dsRef} data-keo={keo ? "" : undefined}>
         {t0.thuTu.map((id, vt) => (
           <li
@@ -368,12 +365,12 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
           >
             <span className="rank-n" aria-hidden="true">{soHien(vt)}</span>
             <span className="rank-name">{ten(id)}
-              <span className={`chip chip-${loaiCua(id).toLowerCase()}`}>{t(`loai.${loaiCua(id)}` as never)}</span>
-              {t0.huyChuong[id] && <span className="medal-tag">{t(`huyChuong.${t0.huyChuong[id]}` as never)}</span>}
+              <span className={`chip chip-${loaiCua(id).toLowerCase()}`}>{t.giu(`loai.${loaiCua(id)}` as never)}</span>
+              {t0.huyChuong[id] && <span className="medal-tag">{t.giu(`huyChuong.${t0.huyChuong[id]}` as never)}</span>}
             </span>
             <span className="rank-ctl">
-              <button type="button" className="icon-btn" disabled={vt === 0} aria-label={t("xep.len", { ten: ten(id) })} onClick={() => di(vt, -1)}>↑ <span className="visually-hidden">{t("xep.lenChu")}</span></button>
-              <button type="button" className="icon-btn" disabled={vt === t0.thuTu.length - 1} aria-label={t("xep.xuong", { ten: ten(id) })} onClick={() => di(vt, 1)}>↓ <span className="visually-hidden">{t("xep.xuongChu")}</span></button>
+              <button type="button" className="icon-btn" disabled={vt === 0} aria-label={t("xep.len", { ten: ten(id) })} onClick={() => di(vt, -1)}>↑ <span className="visually-hidden">{t.giu("xep.lenChu")}</span></button>
+              <button type="button" className="icon-btn" disabled={vt === t0.thuTu.length - 1} aria-label={t("xep.xuong", { ten: ten(id) })} onClick={() => di(vt, 1)}>↓ <span className="visually-hidden">{t.giu("xep.xuongChu")}</span></button>
               <button
                 type="button" className="icon-btn rank-handle" aria-label={t("xep.keo", { ten: ten(id) })}
                 onPointerDown={(e) => batDau(e, vt)} onPointerMove={keoDen} onPointerUp={tha} onPointerCancel={(e) => tha(e, true)}
@@ -387,11 +384,11 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
 
       {oHuyChuong.length > 0 && (
         <fieldset className="medals">
-          <legend>{t("huyChuong.tieuDe")}</legend>
-          <p className="muted">{t("huyChuong.goiY")}</p>
+          <legend>{t.giu("huyChuong.tieuDe")}</legend>
+          <p className="muted">{t.giu("huyChuong.goiY")}</p>
           {oHuyChuong.map((m: Medal) => (
             <div key={m} className="field">
-              <label htmlFor={`hc-${m}`}>{t(`huyChuong.${m}` as never)}</label>
+              <label htmlFor={`hc-${m}`}>{t.giu(`huyChuong.${m}` as never)}</label>
               <select
                 id={`hc-${m}`} value={giuHuyChuong(t0, m) ?? ""}
                 onChange={(e) => { capNhat((x) => datHuyChuongVaoO(x, m, e.target.value, loaiCua)); datNhac(t("huyChuong.daDoi", { m: t(`huyChuong.${m}` as never), ten: ten(e.target.value) })); }}
@@ -401,8 +398,8 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
               </select>
             </div>
           ))}
-          {nhacVangTuyenChon(t0, loaiCua) && <p className="notice notice-info">{t("huyChuong.nhacTuyenChon")}</p>}
-          {!t0.laMacDinh && <p className="muted">{t("huyChuong.daChinhTay")}</p>}
+          {nhacVangTuyenChon(t0, loaiCua) && <p className="notice notice-info">{t.giu("huyChuong.nhacTuyenChon")}</p>}
+          {!t0.laMacDinh && <p className="muted">{t.giu("huyChuong.daChinhTay")}</p>}
         </fieldset>
       )}
       </div>

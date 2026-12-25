@@ -3,7 +3,7 @@
  * XT1: danh sách câu lạc bộ để đọc trước, nhóm theo buổi. Mỗi hàng một nút đánh dấu riêng tư.
  * Không có số đăng ký, ước lượng cơ hội hay gợi ý; thứ tự giữ như máy chủ trả.
  */
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useState } from "react";
 import { danhDauClb } from "@/app/[locale]/s/[org]/actions";
 import ChiTietClb from "@/components/dang_ky/ChiTietClb";
@@ -40,12 +40,12 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
   const nhom = nhomTheoBuoi(d, chi ? dau : null);
   return (
     <>
-      <p className="muted">{t("rieng")}</p>
+      <p className="muted">{t.giu("rieng")}</p>
       <label className="check xt-loc">
         <input type="checkbox" checked={chi} onChange={(e) => setChi(e.target.checked)} />
-        <span>{t("chiDanhDau")}</span>
+        <span>{t.giu("chiDanhDau")}</span>
       </label>
-      {chi && nhom.length === 0 && <p className="muted">{t("chuaDanhDau")}</p>}
+      {chi && nhom.length === 0 && <p className="muted">{t.giu("chuaDanhDau")}</p>}
       {nhom.map((b) => (
         <section key={b.id} className="section" aria-labelledby={`b-${b.id}`}>
           <h2 id={`b-${b.id}`}>{b.label}</h2>
@@ -54,9 +54,9 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
               <li key={c.id} className="club-row xt-row">
                 <div className="xt-chu">
                   <span className="club-row-name">{c.name}</span>
-                  <span className="muted">{tl(`loai.${c.type}` as never)}</span>
+                  <span className="muted">{tl.giu(`loai.${c.type}` as never)}</span>
                   {c.description && <span className="xt-mo">{c.description}</span>}
-                  {loi === c.id && <span className="notice notice-err" role="alert">{t("chuaLuu")}</span>}
+                  {loi === c.id && <span className="notice notice-err" role="alert">{t.giu("chuaLuu")}</span>}
                 </div>
                 <div className="xt-viec">
                   <ChiTietClb
@@ -67,7 +67,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
                     type="button" className="link-btn xt-nut" aria-pressed={dau.has(c.id)}
                     aria-disabled={dang.has(c.id)} onClick={() => void bam(c.id)}
                   >
-                    {dau.has(c.id) ? t("daDanhDau") : t("danhDau")}
+                    {dau.has(c.id) ? t.giu("daDanhDau") : t.giu("danhDau")}
                     <span className="visually-hidden"> {c.name}</span>
                   </button>
                 </div>

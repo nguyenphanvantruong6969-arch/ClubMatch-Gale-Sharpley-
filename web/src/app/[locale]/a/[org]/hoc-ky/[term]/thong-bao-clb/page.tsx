@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { layPhien } from "@/lib/auth/phien";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
@@ -18,26 +19,25 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
-  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const [o, hk, r] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term), docClbDiemDanh(p.rest, term)]);
   if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never)))} />;
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
       <div className="page-head">
-        <h1>{t("tieuDe")}</h1>
+        <h1>{t.giu("tieuDe")}</h1>
       </div>
-      {r.data.clb.length === 0 ? <p>{t("khongCoClb")}</p> : (
+      {r.data.clb.length === 0 ? <p>{t.giu("khongCoClb")}</p> : (
         <ul className="notice-list">
           {r.data.clb.map((c) => (
             <li key={c.id} className="notice-item">
               <LienKet href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb/${c.id}`)}><strong>{c.name}</strong></LienKet>
-              <span className="muted">, {t("soEm", { n: c.so_em })}</span>
+              <span className="muted">{t.ghep((t) => `, ${t("soEm", { n: c.so_em })}`)}</span>
             </li>
           ))}
         </ul>

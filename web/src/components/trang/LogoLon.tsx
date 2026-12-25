@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import TheoChuot from "@/components/trang/TheoChuot";
 import "./LogoLon.css";
 import "./MoDau.css";
@@ -8,7 +8,7 @@ import "./KhoiHinh.css";
 // Vị trí tính trên khung 480 x 480, tâm (240, 240): logo đầu trang (Logo.tsx) phóng lớn.
 const VI_TRI: ReadonlyArray<readonly [number, number]> = [
   [304, 60], [122, 112], [174, 52], [358, 112], [404, 240],
-  [352, 368], [308, 428], [160, 428], [122, 368], [74, 240],
+  [352, 368], [320, 428], [148, 428], [122, 368], [74, 240],
 ];
 const NGUYEN_VONG = 3;
 
@@ -43,11 +43,11 @@ export default function LogoLon() {
         ))}
       </svg>
       {VI_TRI.map(([x, y], i) => (
-        <span key={i} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{ten[i]}</span>
+        <span key={i} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{t.giuRaw(`clb.${i}`)}</span>
       ))}
       <div className="ll-phieu">
-        <span>{t("phieu")}</span>
-        {ten.slice(0, NGUYEN_VONG).map((c, i) => <b key={i}><i>{i + 1}</i>{c}</b>)}
+        <span>{t.giu("phieu")}</span>
+        {ten.slice(0, NGUYEN_VONG).map((_, i) => <b key={i}><i>{i + 1}</i><span>{t.giuRaw(`clb.${i}`)}</span></b>)}
       </div>
     </TheoChuot>
   );

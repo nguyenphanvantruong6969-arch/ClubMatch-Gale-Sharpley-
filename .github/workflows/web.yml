@@ -62,10 +62,16 @@ jobs:
           node scripts/kiem-csp.mjs http://localhost:3000 || { tail -50 /tmp/next-start.log; exit 1; }
       - name: Đổi VI / EN chỉ thay chữ, không dựng lại trang (NN1, Playwright)
         run: node scripts/kiem-doi-ngon-ngu.mjs http://localhost:3000
+      - name: Đổi VI / EN mượt (NN2, Playwright)
+        run: node scripts/do-muot-ngon-ngu.mjs http://localhost:3000
+      - name: Bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ (NN3, Playwright)
+        run: node scripts/do-cho-ngon-ngu.mjs http://localhost:3000
       - name: Mọi nút phản ứng dưới 100 ms khi chưa có script (PX28, Playwright)
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts
           node scripts/kiem-phan-ung.mjs http://localhost:3000 --soi scripts/soi/out
+      - name: VI và EN, mọi phần tử cùng vị trí và kích thước (NN2, Playwright)
+        run: node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out
       - name: Mọi trang sau đăng nhập mở được và bấm được (SL1, Next và Chromium thật, dữ liệu giả)
         run: node scripts/kiem-trang-cong.mjs --anh /tmp/anh-sl1
       - name: Ảnh chụp các trang vừa kiểm (dữ liệu giả)

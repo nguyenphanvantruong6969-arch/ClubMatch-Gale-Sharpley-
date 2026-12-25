@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { layToken } from "@/lib/auth/phien";
 import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { docLichCuaToi, taoIcs, tenTepIcs } from "@/lib/lich/ics";

@@ -2,11 +2,7 @@
 import { createElement, type ReactNode } from "react";
 import { createTranslator } from "next-intl";
 import { vi } from "vitest";
-import en from "../../messages/en.json";
-import viMsg from "../../messages/vi.json";
-import { kho } from "./gia";
-
-const bo = (lang: string) => (lang === "en" ? en : viMsg);
+import { boTinNhan as bo, kho } from "./gia";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({

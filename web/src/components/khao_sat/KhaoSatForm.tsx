@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import NutGui from "@/components/ui/NutGui";
 import { guiKhaoSatAction } from "@/app/[locale]/s/[org]/khao-sat/actions";
 import { NHAN_XET_TOI_DA, type ClbKhaoSat } from "@/lib/phan_bo/khao_sat";
 
 export type ChuKhaoSat = {
-  hoi: string; diem: string[]; chonLai: string; co: string; khong: string; nhanXet: string; goiY: string;
-  luu: string; daTraLoi: string; tieuDeClb: string;
+  hoi: ReactNode; diem: ReactNode[]; chonLai: ReactNode; co: ReactNode; khong: ReactNode; nhanXet: ReactNode; goiY: ReactNode;
+  luu: ReactNode; daTraLoi: ReactNode; tieuDeClb: ReactNode;
 };
 
 /**

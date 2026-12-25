@@ -1,7 +1,8 @@
 "use client";
 
 import { useParams, usePathname } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import PortalTabs, { type TabCong } from "@/components/PortalTabs";
 import { khoaTrang, khungCua, type HinhKhung, type Khung } from "@/lib/giao_dien/khung_cho";
@@ -31,7 +32,7 @@ let lanCuoi = -1e9;
 const khongDoi = () => () => {};
 
 /** Phần chữ thật: thanh mục của cổng, tính được từ địa chỉ. */
-function mucCong(khung: Khung, khoa: string, locale: string, org: string, term: string, nhan: Record<string, string>): TabCong[] | null {
+function mucCong(khung: Khung, khoa: string, locale: string, org: string, term: string, nhan: Record<string, ReactNode>): TabCong[] | null {
   const t = (k: string) => nhan[k] ?? "";
   if (!khung.tab || !org) return null;
   if (khoa.startsWith("s")) return tabHocSinh(locale, org, khung.tab as "dangKy", t);
@@ -43,7 +44,7 @@ function mucCong(khung: Khung, khoa: string, locale: string, org: string, term: 
  * PX29: khung chờ vẽ đúng hình của trang sắp hiện. Tên trang và thanh mục là chữ thật, chỉ dữ liệu là vạch.
  * `ngoai`: khung của cả cổng (trong lúc soát đồng ý điều khoản); khung bên trong tiếp ngay sau nó nên không mờ dần lại từ đầu.
  */
-export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }: { khoa?: string; ten: Record<string, string>; nhanTab: Record<string, string>; ngoai?: boolean }) {
+export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }: { khoa?: string; ten: Record<string, ReactNode>; nhanTab: Record<string, ReactNode>; ngoai?: boolean }) {
   const t = useTranslations("a11y");
   const ngonNgu = useLocale();
   const duong = usePathname();
@@ -62,7 +63,7 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
   const muc = mucCong(khung, khoa, ngonNgu, p?.org ?? "", term, nhanTab);
   const tenTrang = khung.ten ? ten[khung.ten] : undefined;
   const ve = khung.ve ? <div className="crumb kc-ve skel-nhom" aria-hidden="true"><V r={100} /></div> : null;
-  const tab = muc ? <PortalTabs nhanVung={nhanTab.label ?? ""} muc={muc} /> : null;
+  const tab = muc ? <PortalTabs nhanVung={String(nhanTab.label ?? "")} muc={muc} /> : null;
   // Trang của giáo viên và học sinh: thanh mục rồi tới lối về; trang quản trị thì ngược lại.
   const dau = khoa.startsWith("a") ? <>{ve}{tab}</> : <>{tab}{ve}</>;
   const than = <div className="skel-nhom kc-than" aria-hidden="true">{HINH[khung.hinh]()}</div>;
@@ -79,10 +80,10 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
         </div>
       ) : than}
       <div className="kc-bao no-print">
-        <p role="status" className="visually-hidden">{t("loading")}</p>
-        <p className="kc-chu" aria-hidden="true">{t("dangTai")}</p>
+        <p role="status" className="visually-hidden">{t.giu("loading")}</p>
+        <p className="kc-chu" aria-hidden="true">{t.giu("dangTai")}</p>
         {/* href rỗng = nạp lại đúng địa chỉ này, bấm được cả khi script chưa chạy. */}
-        <p className="kc-lau">{t("vanDangTai")} <a href="">{t("taiLai")}</a></p>
+        <p className="kc-lau">{t.doan((t) => <>{t("vanDangTai")} <a href="">{t("taiLai")}</a></>)}</p>
       </div>
     </div>
   );

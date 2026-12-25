@@ -1,14 +1,14 @@
 import NutGui from "@/components/ui/NutGui";
 import { DAI_TOI_DA, O_GIOI_THIEU, type GioiThieu } from "@/lib/xem_truoc/du_lieu";
 
-export type NhanGioiThieu = Record<"tieuDe" | "luuY" | "moTa" | "buoi_thuong_lam" | "can_chuan_bi" | "nguoi_phu_trach" | "luu", string>;
+export type NhanGioiThieu = Record<"tieuDe" | "luuY" | "moTa" | "buoi_thuong_lam" | "can_chuan_bi" | "nguoi_phu_trach" | "luu", React.ReactNode>;
 
 /** XT1: form ngắn của người phụ trách; gấp lại khi đã có chữ. `gon` (GV1, tên câu lạc bộ): sau kiểm tra trước thì luôn gấp và chữ nhẹ. */
 export default function GioiThieuForm({ action, clubId, locale, org, moTa, gt, nhan, gon }: {
   action: (f: FormData) => Promise<void>; clubId: string; locale: string; org: string; moTa: string; gt: GioiThieu | undefined; nhan: NhanGioiThieu; gon?: string;
 }) {
   const daCo = !!moTa.trim() || O_GIOI_THIEU.some((k) => gt?.[k]?.trim());
-  const o = (k: keyof typeof DAI_TOI_DA, chu: string, mac: string) => (
+  const o = (k: keyof typeof DAI_TOI_DA, chu: React.ReactNode, mac: string) => (
     <div className="field">
       <label htmlFor={`gt-${k}-${clubId}`}>{chu}</label>
       {k === "nguoi_phu_trach" ? (

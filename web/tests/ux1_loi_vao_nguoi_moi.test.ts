@@ -14,7 +14,7 @@ describe("UX1: người mới bị chuyển sang đăng nhập biết vì sao", 
   });
 
   it("trang đăng nhập nói lý do, quay lại đúng trang, và ẩn liên kết trỏ về chính việc đang làm", () => {
-    expect(dangNhap).toContain("t(`tu.${tu}`)");
+    expect(dangNhap).toContain("t.giu(`tu.${tu}`)");
     expect(dangNhap).toContain("tu ? DICH[tu]");
     expect(dangNhap).toContain('hidden={tu === "truong"}');
     for (const k of ["truong", "phu-huynh"] as const) {

@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { coGiu } from "@/i18n/giu_cho";
 import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -30,7 +31,7 @@ const dung = (terms: HocKy[], clbs: Clb[], them: Partial<DuLieuTrang> = {}, lang
 function nhan(lang: "vi" | "en"): DuLieuTrang["nhan"] {
   const m = (lang === "vi" ? vi : en) as unknown as { hocKy: Record<string, unknown> };
   const goc = dich(m.hocKy);
-  return (k, v) => Object.entries(v ?? {}).reduce((s, [a, b]) => s.replace(`{${a}}`, String(b)), goc(k));
+  return coGiu((k: string, v?: Record<string, string | number>) => Object.entries(v ?? {}).reduce((s, [a, b]) => s.replace(`{${a}}`, String(b)), goc(k))).long;
 }
 const soLan = (h: string, s: string) => h.split(s).length - 1;
 

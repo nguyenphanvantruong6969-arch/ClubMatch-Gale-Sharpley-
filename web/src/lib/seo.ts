@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { LOCALES, SITE_URL, type Locale } from "@/i18n/config";
 import { getPathname } from "@/i18n/navigation";
 import type { AppPathname, StaticPathname } from "@/i18n/routes";

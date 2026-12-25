@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { DongDoi } from "@/components/phan_bo/BangDoi";
 import type { DoiGoiY } from "./goi_y_chi_tieu";
 
-type Dich = (k: string, v?: Record<string, string | number>) => string;
+type Dich = (k: string, v?: Record<string, string | number>) => ReactNode;
 
 /** CT2: các lượt đổi hạng (mã CLB, hướng) -> dòng chữ của bảng. */
 export function dongDoi(doi: DoiGoiY[], ten: Map<string, string>, g: Dich): DongDoi[] {

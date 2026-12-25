@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
 import TinNhanKhach from "@/components/TinNhanKhach";
@@ -29,22 +30,22 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "xemTruoc" });
   const tc = await getTranslations({ locale, namespace: "congTab" });
-  if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
-  const tabs = <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "dangKy", (k) => tc(k as never))} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
+  const tabs = <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "dangKy", (k) => tc.giu(k))} />;
   const d = await docXemTruoc(p.rest, o.data.id);
-  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veDangKy")}</LienKet>;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veDangKy")}</LienKet>;
   if (!d || d.clb.length === 0) {
     return (
       <div className="wrap page portal">
         {tabs}
         {ve}
         <div className="page-head">
-          <h1>{t("title")}</h1>
-          <p className="lede">{t(d ? "chuaCo" : "chuaMo")}</p>
+          <h1>{t.giu("title")}</h1>
+          <p className="lede">{t.giu(d ? "chuaCo" : "chuaMo")}</p>
         </div>
       </div>
     );
@@ -55,8 +56,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       {tabs}
       {ve}
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        {mo ? <LienKet className="btn btn-primary" href={`${hrefCong(locale, `/s/${org}`)}#dang-ky`}>{t("denPhieu")}</LienKet> : <p>{t("conDoi")}</p>}
+        <h1>{t.giu("title")}</h1>
+        {mo ? <LienKet className="btn btn-primary" href={`${hrefCong(locale, `/s/${org}`)}#dang-ky`}>{t.giu("denPhieu")}</LienKet> : <p>{t.giu("conDoi")}</p>}
       </div>
       <TinNhanKhach ns={NS_TRANG.xemTruoc}>
         <DsXemTruoc d={d} />

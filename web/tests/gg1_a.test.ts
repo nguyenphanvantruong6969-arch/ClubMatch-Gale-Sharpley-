@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { prerender } from "react-dom/static";
 import { createTranslator, NextIntlClientProvider } from "next-intl";
+import { coGiu } from "../src/i18n/giu_cho";
 import { describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
@@ -14,6 +15,7 @@ import GoiYChiTieu from "../src/components/phan_bo/GoiYChiTieu";
 const hoa = vi.hoisted(() => ({ ten: (...t: string[]) => () => Object.fromEntries(t.map((x) => [x, `/act/${x}`])) }));
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({
+  getMessages: async () => ({}),
   getLocale: async () => "vi",
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never, timeZone: "Asia/Ho_Chi_Minh" }),
@@ -161,8 +163,7 @@ describe("GG1 trang tiến độ", () => {
 
 describe("GG1 gợi ý chỉ tiêu", () => {
   it("đề xuất, bốn con số, lượt xếp kém hơn và nút tải vẫn thấy; chi tiết và bảng dài được gấp, đủ khi in", async () => {
-    const t = createTranslator({ locale: "vi", messages: viMsg as never, namespace: "hocKy.goiYChiTieu" as never });
-    const g = (k: string, v?: Record<string, string | number>) => t(k as never, v as never) as string;
+    const g = coGiu(createTranslator({ locale: "vi", messages: viMsg as never, namespace: "hocKy.goiYChiTieu" as never })).long;
     const d = goiYMau();
     const { prelude } = await prerender(createElement(GoiYChiTieu, { d, g, thu: async () => ({}), an: { locale: "vi", term: KY } }));
     const h = (await new Response(prelude).text()).replaceAll("<!-- -->", "");
