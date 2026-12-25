@@ -26,8 +26,9 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
     method: request.method,
     pathname: url.pathname,
     chon: request.cookies.get(COOKIE_NGON_NGU)?.value,
-    dest: request.headers.get("sec-fetch-dest"),
-    site: request.headers.get("sec-fetch-site"),
+    accept: request.headers.get("accept"),
+    referer: request.headers.get("referer"),
+    host: request.headers.get("host"),
   });
   if (!duong) return null;
   url.pathname = duong;

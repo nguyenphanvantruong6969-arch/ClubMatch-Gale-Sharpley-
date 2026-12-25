@@ -5,7 +5,7 @@
 - Truong: «can we made the en / vi in the same website? bởi vì đổi qua đổi lại giống như 2 web khác nhau».
 - Nguyên nhân: ngôn ngữ nằm trong cây trang của Next (`/vi/...`, `/en/...`), nên mỗi lần đổi React bỏ cả trang cũ và dựng trang mới: bản chạy thử về bước 0, câu hỏi đang mở đóng lại, ô đang nhập mất chữ, trang nhảy chỗ.
 - Nay hai ngôn ngữ dùng chung một cây trang (proxy đưa mọi địa chỉ về `/web/...`, ngôn ngữ đi trong header của yêu cầu). Bấm VI / EN thì địa chỉ đổi tại chỗ và chữ được thay trên chính trang đang mở. Vị trí đang đọc, menu, ô nhập, thứ tự nguyện vọng và bước đang chạy còn nguyên, cả trong các cổng.
-- Nhớ lựa chọn: cookie `cm_ngon_ngu` (1 năm), chỉ ghi khi bấm nút. Lần sau mở web, hoặc mở một liên kết của ngôn ngữ kia, thì vẫn đúng ngôn ngữ đã chọn. Người chưa chọn và máy tìm kiếm thấy đúng ngôn ngữ của địa chỉ như trước; địa chỉ, canonical, hreflang và sitemap không đổi.
+- Nhớ lựa chọn: cookie `cm_ngon_ngu` (1 năm), chỉ ghi khi bấm nút. Lần sau mở web, hoặc mở một liên kết của ngôn ngữ kia, thì vẫn đúng ngôn ngữ đã chọn. Việc này đúng cả khi service worker đã chạy (từ lần vào thứ hai). Người chưa chọn và máy tìm kiếm thấy đúng ngôn ngữ của địa chỉ như trước; địa chỉ, canonical, hreflang và sitemap không đổi.
 - Nút Quay lại: đổi ngôn ngữ không thêm bước vào lịch sử, và trang trước hiện bằng ngôn ngữ đã chọn.
 - Sửa kèm: đổi ngôn ngữ ở trang có tham số (ngày điểm danh, bộ lọc) không còn làm mất tham số.
 - Chính sách quyền riêng tư: thêm một dòng cho `cm_ngon_ngu` ở mục cookie (cần Truong duyệt vì là văn bản pháp lý; phiên bản chính sách không đổi).

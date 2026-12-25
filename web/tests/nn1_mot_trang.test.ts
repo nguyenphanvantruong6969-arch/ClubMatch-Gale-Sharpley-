@@ -73,7 +73,8 @@ describe("một cây trang cho hai ngôn ngữ", () => {
     expect((await goi("/hoi-dap", { "x-next-intl-locale": "en" })).headers.get("x-middleware-request-x-next-intl-locale")).toBe("vi");
   });
   it("proxy: đã chọn EN thì mở bằng liên kết tiếng Việt cũng ra tiếng Anh; chưa chọn thì giữ nguyên", async () => {
-    const h = { "sec-fetch-dest": "document", "sec-fetch-site": "none" };
+    // Đúng như service worker gửi lại yêu cầu mở trang: Sec-Fetch không còn nói «document» / «none».
+    const h = { accept: "text/html", host: "clubmatch.example", "sec-fetch-dest": "empty", "sec-fetch-site": "same-origin" };
     const r = await goi("/hoi-dap?a=1", { ...h, cookie: "cm_ngon_ngu=en" });
     expect(r.status).toBe(307);
     expect(r.headers.get("location")).toBe("https://clubmatch.example/en/faq?a=1");
@@ -88,7 +89,7 @@ describe("một cây trang cho hai ngôn ngữ", () => {
     }
   });
   it("không dùng chữ đã dịch hay địa chỉ làm key: đổi ngôn ngữ thì phần tử sẽ bị dựng lại (mục đang mở đóng lại)", () => {
-    for (const [ten, s] of nguon) expect(s, ten).not.toMatch(/key=\{\w+\.(title|q|href|nhan)\}|key=\{t\w*\(/);
+    for (const [ten, s] of nguon) expect(s, ten).not.toMatch(/key=\{\w+\.(title|q|href|nhan)\}|key=\{t\w*\(|<(?!option)\w+ key=\{(\w+)\}>(?:<\w+[^>]*>)?\{\2\}</);
   });
 });
 
@@ -98,14 +99,15 @@ describe("nhớ ngôn ngữ đã chọn", () => {
     expect(docNgonNgu("a=1; cm_ngon_ngu=vi")).toBe("vi");
     for (const c of ["", "cm_ngon_ngu=", "cm_ngon_ngu=fr", "x_cm_ngon_ngu=en", null]) expect(docNgonNgu(c)).toBeNull();
   });
-  const yc = (o: Partial<Parameters<typeof duongDaChon>[0]>) => duongDaChon({ method: "GET", pathname: "/hoi-dap", chon: "en", dest: "document", site: "none", ...o });
+  const yc = (o: Partial<Parameters<typeof duongDaChon>[0]>) => duongDaChon({ method: "GET", pathname: "/hoi-dap", chon: "en", accept: "text/html,application/xhtml+xml,*/*;q=0.8", referer: null, host: "clubmatch.example", ...o });
   it("chỉ áp khi mở trang từ bên ngoài", () => {
     expect(yc({})).toBe("/en/faq");
-    expect(yc({ site: "cross-site" })).toBe("/en/faq");
+    expect(yc({ referer: "https://chat.example/" })).toBe("/en/faq");
+    expect(yc({ referer: "khong-phai-dia-chi" })).toBe("/en/faq");
     expect(yc({ pathname: "/en/faq", chon: "vi" })).toBe("/hoi-dap");
-    expect(yc({ site: "same-origin" })).toBeNull(); // mở thẻ mới từ nút VI / EN
-    expect(yc({ dest: "empty" })).toBeNull(); // dữ liệu của router
-    expect(yc({ dest: null })).toBeNull(); // máy tìm kiếm, trình duyệt cũ
+    expect(yc({ referer: "https://clubmatch.example/en/faq" })).toBeNull(); // mở thẻ mới từ nút VI / EN
+    expect(yc({ accept: "*/*" })).toBeNull(); // dữ liệu của router
+    expect(yc({ accept: null })).toBeNull();
     expect(yc({ method: "POST" })).toBeNull(); // gửi biểu mẫu
     expect(yc({ chon: undefined })).toBeNull();
     expect(yc({ chon: "fr" })).toBeNull();

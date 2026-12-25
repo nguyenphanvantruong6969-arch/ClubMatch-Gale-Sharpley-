@@ -29,7 +29,10 @@ const nut = async (t, l) => {
   if (!(await t.evaluate(() => document.querySelector("#site-menu").matches(":popover-open")))) await t.locator(".menu-btn").click();
   return t.locator(`#site-menu .lang-switch a[lang=${l}]`);
 };
-const doi = async (t, l) => { await (await nut(t, l)).click(); await t.waitForFunction((x) => document.documentElement.lang === x, l, { timeout: 10_000 }); };
+// Bấm bằng chuột ở đúng chỗ nút đang nằm, như tay người. `locator.click()` tự cuộn trước khi bấm, và nút nằm trong đầu trang dính
+// (vùng scroll-padding) nên bị coi là khuất: trang bị công cụ kéo đi nửa màn hình trước cả khi bấm.
+const bam = async (t, o) => { const h = await o.boundingBox(); await t.mouse.click(h.x + h.width / 2, h.y + h.height / 2); };
+const doi = async (t, l) => { await bam(t, await nut(t, l)); await t.waitForFunction((x) => document.documentElement.lang === x, l, { timeout: 10_000 }); };
 const chu = (t) => t.evaluate(() => document.querySelector("main").innerText.replace(/\s+/g, " "));
 
 async function motTrang(co, duong) {
@@ -51,6 +54,7 @@ async function motTrang(co, duong) {
     }
     window.__dau = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")].map((e) => [e, e.getBoundingClientRect().left, e.getBoundingClientRect().width]);
   });
+  const cuon = await t.evaluate(() => scrollY);
   const luc = Date.now();
   await doi(t, "en");
   const ms = Date.now() - luc;
@@ -58,6 +62,7 @@ async function motTrang(co, duong) {
   const sau = await t.evaluate(() => ({
     con: window.__tat.filter((e) => e.isConnected).length, tong: window.__tat.length,
     lech: window.__neo.length ? window.__neo[0].getBoundingClientRect().top - window.__neo[1] : 0,
+    y: scrollY,
     sat: scrollY < 1 || scrollY + innerHeight >= document.documentElement.scrollHeight - 1,
     dau: window.__dau.filter(([e, x, w]) => Math.abs(e.getBoundingClientRect().left - x) > 0.5 || Math.abs(e.getBoundingClientRect().width - w) > 0.5).map(([e]) => e.className || e.tagName),
     menu: document.querySelector("#site-menu").matches(":popover-open"),
@@ -69,7 +74,7 @@ async function motTrang(co, duong) {
   const ten = `${co.ten} ${duong} sang ${new URL(t.url()).pathname}`;
   // Bản minh hoạ tự chạy ở trang chủ tự thay vài phần tử theo giờ.
   dung(sau.con >= sau.tong * (duong === "/" ? 0.9 : 1), `${ten}: giữ ${sau.con}/${sau.tong} phần tử, ${ms} ms`);
-  dung(sau.sat || Math.abs(sau.lech) <= LECH, `${ten}: phần đang đọc lệch ${sau.lech.toFixed(1)} px${sau.sat ? " (sát mép trang)" : ""}`);
+  dung(sau.sat || Math.abs(sau.lech) <= LECH, `${ten}: phần đang đọc lệch ${sau.lech.toFixed(1)} px, cuộn ${Math.round(cuon)} sang ${Math.round(sau.y)}${sau.sat ? " (sát mép trang)" : ""}`);
   dung(sau.dau.length === 0, `${ten}: đầu trang đứng yên ${sau.dau.join(", ")}`);
   if (co.ten === "360") dung(sau.menu, `${ten}: menu còn mở`);
   // Trang chủ có bản minh hoạ tự chạy nên chữ thay đổi theo giờ: không so.
@@ -115,7 +120,7 @@ async function lichSuVaGhiNho(co) {
 
   const o = await nut(t, "vi");
   const o2 = t.locator(`${co.ten === "360" ? "#site-menu" : ".header-tools > .cd-rong"} .lang-switch a[lang=en]`);
-  for (const x of [o, o2, o, o2, o]) await x.click({ noWaitAfter: true });
+  for (const x of [o, o2, o, o2, o]) await bam(t, x);
   await t.waitForFunction(() => document.documentElement.lang === "vi" && document.querySelector("h1").textContent === "Hỏi đáp");
   await t.waitForTimeout(800);
   dung((await t.evaluate(() => document.documentElement.lang)) === "vi" && t.url().endsWith("/hoi-dap"), `${co.ten} bấm qua lại nhanh: dừng ở ngôn ngữ bấm cuối`);
@@ -124,6 +129,17 @@ async function lichSuVaGhiNho(co) {
   const lan2 = await ctx.newPage();
   await lan2.goto(`${goc}/cach-hoat-dong?x=1`);
   dung(lan2.url() === `${goc}/en/how-it-works?x=1`, `${co.ten} lần sau vào: đúng ngôn ngữ đã chọn (${lan2.url()})`);
+  // Lần sau vào là lúc service worker đã gửi thay yêu cầu mở trang; trình duyệt không có nó cũng phải ra cùng một kết quả.
+  dung(await lan2.evaluate(() => Boolean(navigator.serviceWorker?.controller)), `${co.ten} lần sau vào: đã có service worker như người dùng thật`);
+  const khong = await mo(co, { serviceWorkers: "block" });
+  await khong.ctx.addCookies([{ name: "cm_ngon_ngu", value: "en", url: goc }]);
+  await khong.t.goto(`${goc}/cach-hoat-dong?x=1`);
+  dung(khong.t.url() === `${goc}/en/how-it-works?x=1`, `${co.ten} lần sau vào, không có service worker: đúng ngôn ngữ đã chọn (${khong.t.url()})`);
+  await khong.ctx.close();
+  // Mở thẻ mới từ nút VI: địa chỉ là ý muốn của người dùng, không bị đưa về EN.
+  const [the] = await Promise.all([ctx.waitForEvent("page"), (await nut(t, "vi")).click({ modifiers: ["Control"] })]);
+  await the.waitForLoadState();
+  dung(the.url() === `${goc}/hoi-dap` && (await the.evaluate(() => document.documentElement.lang)) === "vi", `${co.ten} mở thẻ mới từ nút VI: giữ tiếng Việt (${the.url()})`);
   const la = await mo(co);
   await la.t.goto(`${goc}/cach-hoat-dong`);
   dung(la.t.url() === `${goc}/cach-hoat-dong`, `${co.ten} người chưa chọn: liên kết mở đúng ngôn ngữ của nó`);

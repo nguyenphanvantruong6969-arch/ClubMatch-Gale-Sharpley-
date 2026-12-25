@@ -178,7 +178,7 @@ export default async function Page({ params, searchParams }: {
           <section className="section" aria-labelledby="s-cai-dat">
             <h2 id="s-cai-dat">{t("soan.caiDat")}</h2>
             <dl className="tom-tat">
-              {tomTat.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              {tomTat.map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
             <div className="hang-gap-ds">
               <HangGap nhom="cai-dat" ten={t("soan.suaCaiDat")}>

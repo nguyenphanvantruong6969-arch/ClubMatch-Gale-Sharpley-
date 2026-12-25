@@ -14,8 +14,10 @@ NN1 (M): Truong, 2026-12-25: switching EN / VI felt like two different websites.
 ## Decisions and gotchas
 - Never prefetch the other language with `next/link`: both share one tree, so its segments would land in the current one.
 - Never use translated text or an address as a React `key`.
-- `cm_ngon_ngu` is written only on a press. The proxy redirects a page opened from outside to the chosen language; same-origin navigations,
-  POST, router data and visitors without the cookie (search engines) are left alone.
+- `cm_ngon_ngu` is written only on a press. The proxy redirects a page opened from outside to the chosen language; navigations from
+  our own pages, POST, router data and visitors without the cookie (search engines) are left alone.
+- The proxy reads `Accept` and `Referer` for that, not `Sec-Fetch-*`: from the second visit on, `public/sw.js` re-sends every navigation
+  and the browser no longer labels it `document` / `none`. Found by the real-browser check in CI; curl cannot show it.
 - `replaceState`, not `pushState`: a language switch is not a step in history. On Back, a capture listener converts the old address
   before Next reads it.
 - The URL prefix scheme, canonical, hreflang and sitemap did not change.

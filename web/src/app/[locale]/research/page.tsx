@@ -81,8 +81,8 @@ export default function Page() {
       <section className="section" aria-labelledby="refs-h">
         <h2 id="refs-h">{t("refs.title")}</h2>
         <ol className="refs">
-          {refs.map((r) => (
-            <li key={r}>{r}</li>
+          {refs.map((r, i) => (
+            <li key={i}>{r}</li>
           ))}
         </ol>
       </section>
