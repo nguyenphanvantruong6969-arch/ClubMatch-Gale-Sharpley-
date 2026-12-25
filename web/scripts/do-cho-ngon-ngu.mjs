@@ -29,12 +29,13 @@ const ghi = (t) => t.evaluate(() => {
   const doc = (e) => {
     const c = e.querySelector(":scope > chu-t"), b = e.querySelector(":scope > chu-b");
     if (!c || getComputedStyle(c).visibility !== "hidden") return c?.textContent ?? e.textContent;
-    return b ? b.textContent : e.dataset.kia;
+    return b ? b.textContent : (e.dataset.en ?? e.dataset.vi);
   };
+  const damThay = (e) => { const c = e.querySelector(":scope > chu-t"); return dam(c && getComputedStyle(c).visibility !== "hidden" ? c : e); };
   const cu = o.map(doc);
   addEventListener("pointerdown", () => { g.bam ||= performance.now(); }, { capture: true });
-  const vong = (x) => {
-    if (g.bam) g.khung.push({ x: performance.now(), o: o.map((e, i) => (e.isConnected ? [doc(e) !== cu[i], dam(e)] : [true, 1])), l: document.documentElement.lang });
+  const vong = () => {
+    if (g.bam) g.khung.push({ x: performance.now(), o: o.map((e, i) => (e.isConnected ? [doc(e) !== cu[i], damThay(e)] : [true, 1])), l: document.documentElement.lang });
     if (g.chay) requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
@@ -45,7 +46,9 @@ const doc = (t) => t.evaluate(() => {
   const dau = g.khung.find((k) => k.o.some(([m, d]) => m && d > 0.3)), cuoi = g.khung.find((k) => k.o.every(([m, d]) => m && d > 0.95)), xong = g.khung.find((k) => k.l !== g.khung[0].l);
   const y = performance.getEntriesByType("resource").filter((r) => /[?&]_rsc\b/.test(r.name) && new URL(r.name).pathname === location.pathname)[0];
   const r = (n) => (n === undefined ? null : Math.round(n - g.bam));
-  return { so: g.so, dau: r(dau?.x), cuoi: r(cuoi?.x), xong: r(xong?.x), gui: r(y?.requestStart || y?.startTime), byte: r(y?.responseStart || undefined), het: r(y?.responseEnd), kb: y ? Math.round(y.encodedBodySize / 102.4) / 10 : null, kbTho: y ? Math.round(y.decodedBodySize / 1024) : null };
+  // Chữ mới đã hiện thì không được lùi về chữ cũ lúc dữ liệu vào trang.
+  const lui = g.khung.slice(g.khung.indexOf(cuoi)).some((k) => k.o.some(([m, d]) => !m || d < 0.9));
+  return { lui: cuoi ? lui : false, so: g.so, dau: r(dau?.x), cuoi: r(cuoi?.x), xong: r(xong?.x), gui: r(y?.requestStart || y?.startTime), byte: r(y?.responseStart || undefined), het: r(y?.responseEnd), kb: y ? Math.round(y.encodedBodySize / 102.4) / 10 : null, kbTho: y ? Math.round(y.decodedBodySize / 1024) : null };
 });
 
 try {
@@ -68,9 +71,9 @@ try {
       await t.waitForTimeout(500);
       const r = await doc(t);
       ra.push({ may: m.ten, ...r });
-      const cham = r.dau === null || r.cuoi === null || r.dau > MUC[m.ten].dau || r.cuoi > MUC[m.ten].cuoi;
+      const cham = r.lui || r.dau === null || r.cuoi === null || r.dau > MUC[m.ten].dau || r.cuoi > MUC[m.ten].cuoi;
       if (cham) loi.push(`${m.ten} ${duong} ${lan}`);
-      console.log(`${cham ? "TRƯỢT" : "ổn   "} ${m.ten} ${duong} sang ${l}, ${lan}: chữ đầu ${r.dau} ms, chữ cuối ${r.cuoi} ms (${r.so} ô) | yêu cầu đi ${r.gui}, byte đầu ${r.byte}, tải hết ${r.het}, vào trang ${r.xong} ms, ${r.kb} KB nén, ${r.kbTho} KB`);
+      console.log(`${cham ? "TRƯỢT" : "ổn   "} ${m.ten} ${duong} sang ${l}, ${lan}: chữ đầu ${r.dau} ms, chữ cuối ${r.cuoi} ms (${r.so} ô)${r.lui ? ", CÓ NHÁY LẠI" : ""} | yêu cầu đi ${r.gui}, byte đầu ${r.byte}, tải hết ${r.het}, vào trang ${r.xong} ms, ${r.kb} KB nén, ${r.kbTho} KB`);
     }
     await ctx.close();
   }

@@ -3,6 +3,8 @@
 //   node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out [--chi <chuỗi trong tên trang>]
 // Trang công khai chạy trên bản đã build; trang trong cổng (học sinh, giáo viên, quản trị, phụ huynh) dựng bằng dữ liệu giả của scripts/soi.
 // Mỗi trang ở 360, 768 và 1280 px, lúc mới mở và lúc mọi hàng gấp đều mở; trang công khai thêm 320 px (bằng điện thoại phóng chữ).
+// NN3: trang tiếng Việt bật `data-xem="en"` (điều xảy ra ngay khi bấm EN) phải hiện đúng từng chữ như trang tiếng Anh thật, và ngược lại. Thiếu chỗ nào thì chỗ đó
+// còn chữ cũ cho tới khi máy chủ trả lời.
 // Không tính: chữ chạy giữa câu (liên kết, chữ đậm trong một đoạn văn), vì trật tự từ của hai ngôn ngữ khác nhau.
 import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -43,6 +45,22 @@ function doKhung({ mo }) {
   return { ds: ra, ngang: document.documentElement.scrollWidth - innerWidth };
 }
 
+/** Mọi chữ mắt thấy, theo thứ tự trên trang (chữ của trang và chữ có sẵn được bật lên). */
+function docChu(xem) {
+  if (xem) document.documentElement.dataset.xem = xem;
+  const ra = [];
+  const di = (e) => {
+    if (e.matches("script, style, template, option, chu-c, next-route-announcer, .turnstile-box, [hidden]")) return;
+    const s = getComputedStyle(e);
+    if (s.display === "none") return;
+    if (e.localName === "chu-n") { const b = getComputedStyle(e, "::before"); if (b.content.startsWith('"') && b.visibility === "visible") { ra.push(e.dataset[xem ?? "en"] ?? ""); return; } }
+    for (const n of e.childNodes) if (n.nodeType === 1) di(n); else if (n.nodeType === 3 && s.visibility === "visible" && /\p{L}/u.test(n.textContent)) ra.push(n.textContent);
+  };
+  di(document.body);
+  if (xem) delete document.documentElement.dataset.xem;
+  return ra.join(" ").replace(/\s+/g, " ").trim();
+}
+
 const may = await chromium.launch();
 const viec = [];
 if (goc !== "none") for (const [ten, vi, en] of CONG) for (const rong of [320, ...RONG]) viec.push({ ten, vi: goc + vi, en: goc + en, rong });
@@ -55,7 +73,7 @@ const ketQua = [];
 
 async function motTrang(t, v) {
   await t.setViewportSize({ width: v.rong, height: 900 });
-  const do2 = {};
+  const do2 = {}, chu = {};
   for (const l of ["vi", "en"]) {
     await t.goto(v[l], { waitUntil: "load" });
     await t.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
@@ -63,6 +81,13 @@ async function motTrang(t, v) {
     // Phần tải sau (bản minh hoạ, <Suspense>) và phông của chữ ẩn: đợi tới khi số phần tử đứng yên.
     await t.evaluate(async (nhip) => { for (let cu = -1, i = 0; i < 20; i++) { const n = document.querySelectorAll("*").length + (document.querySelector("template[id^='B:'], .mp-cho") ? Math.random() : 0); if (n === cu) return; cu = n; await new Promise((x) => setTimeout(x, nhip)); } }, v.ten.startsWith("soi/") ? 60 : 300);
     do2[l] = [await t.evaluate(doKhung, {}), await t.evaluate(doKhung, { mo: true })];
+    chu[l] = [await t.evaluate(docChu, null), await t.evaluate(docChu, l === "vi" ? "en" : "vi")];
+  }
+  for (const [l, kia] of [["vi", "en"], ["en", "vi"]]) {
+    const [san, that] = [chu[l][1], chu[kia][0]];
+    if (san === that) { khop++; continue; }
+    const k = [...san].findIndex((c, i) => c !== that[i]), cat = (s) => s.slice(Math.max(0, k - 25), k + 60);
+    ketQua.push({ ten: `${v.ten} ${v.rong} bấm ${kia}`, trang: v.ten, so: 0, lech: [], goc: [`chữ có sẵn khác chữ thật: «${cat(san)}» / «${cat(that)}»`] });
   }
   for (const [i, luc] of ["", " (mở hết)"].entries()) {
     const [a, b] = [do2.vi[i], do2.en[i]];
@@ -88,7 +113,7 @@ async function motTrang(t, v) {
     ketQua.push(kq);
   }
 }
-let n = 0;
+let n = 0, khop = 0;
 await Promise.all(Array.from({ length: 6 }, async () => {
   const ctx = await may.newContext();
   await ctx.addCookies([{ name: "cm_dong_y", value: `v1.pt0.t${Math.floor(Date.now() / 1000)}`, url: goc === "none" ? "http://localhost" : goc }]);
@@ -101,5 +126,5 @@ ketQua.sort((a, b) => a.ten.localeCompare(b.ten));
 const hong = ketQua.filter((k) => k.lech.length || k.goc.length);
 for (const k of hong) console.log(`TRƯỢT ${k.ten}: ${k.lech.length}/${k.so} phần tử lệch\n${k.goc.slice(0, 12).map((g) => `    ${g}`).join("\n")}`);
 const trang = new Set(ketQua.map((k) => k.trang));
-console.log(`TỔNG ${trang.size} trang, ${ketQua.length} lượt so, ${ketQua.reduce((s, k) => s + k.so, 0)} phần tử; ${hong.length} lượt có phần tử lệch, ở ${new Set(hong.map((k) => k.trang)).size} trang.`);
+console.log(`TỔNG ${trang.size} trang, ${ketQua.length} lượt so, ${ketQua.reduce((s, k) => s + k.so, 0)} phần tử; ${hong.length} lượt có phần tử lệch, ở ${new Set(hong.map((k) => k.trang)).size} trang; ${khop} lượt chữ có sẵn khớp chữ thật.`);
 if (hong.length) process.exit(1);
