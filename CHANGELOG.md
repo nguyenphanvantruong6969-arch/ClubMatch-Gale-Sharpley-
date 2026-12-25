@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-25 — PM3 (web): năm mẫu màn hình (đăng nhập, cài đặt, màn hình trống, thông báo)
+
+- Hộp thông báo chia ba nhóm «Quan trọng» (chưa đọc và còn hạn), «Hôm nay», «Trước đó» (ngày Việt Nam); câu đầu đậm, câu sau thường; tên trường chỉ hiện khi có nhiều trường; hàng «Thông báo trên máy này» nằm trên danh sách và giữ chỗ từ đầu.
+- Đăng nhập: chờ mã thì chỉ còn bước nhập mã; «Đổi email hoặc gửi lại mã» quay lại với email còn nguyên; lỗi từ máy chủ không xoá email đã gõ.
+- Màn hình trống (thông báo, đăng ký, hai trang thử thách, trang giáo viên): tên ngắn, một câu, việc tiếp theo nếu có; bỏ hộp viền đứt.
+- Menu điện thoại: hai hàng «Giao diện» và «Ngôn ngữ», điều khiển ở mép phải.
+- `web/src/lib/thong_bao/nhom.ts`, `web/src/app/[locale]/notifications/page.tsx`, `web/src/components/{SignInForm,MenuPopover}.tsx`, `web/src/components/thong_bao/BatThongBaoDay.tsx`, `web/src/components/giao_vien/TrangGiaoVienView.tsx`, các trang `s/[org]`, `s/[org]/thu-thach`, `t/[org]/thu-thach`, `web/src/app/ui.css`, `web/messages/{vi,en}.json`. Không đổi phần máy chủ.
+- Khung chờ của trang thông báo theo hình mới (`KhungCho.tsx`, `KhungCho.css`, `khung_cho.ts`).
+- Tests: `web/tests/pm3_nam_mau.test.ts`, `web/tests/pm3_trang.test.ts`; cảnh soi `web/scripts/soi/pm3.render.ts`.
+
 ## 2026-12-25 — GL8 (web): trợ năng, tốc độ tải
 
 - Nút VI / EN đọc lên có cả chữ đang hiện; bảng cuộn được bằng bàn phím; ô chọn trong bảng cao 48 px; lời gợi ý gắn Google không còn là nút tô đầy; dải «Xem kết quả» không lặp ở trang Phụ huynh; có `/favicon.ico`.
