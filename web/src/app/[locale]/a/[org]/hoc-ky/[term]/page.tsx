@@ -203,7 +203,7 @@ export default async function Page({ params, searchParams }: {
                         <div className="club-row-head">
                           <span className="club-row-name">{b.label}</span>
                           {/* Tên buổi trùng tên thứ thì không lặp lại, nhưng giữ chỗ vì ở ngôn ngữ kia hai tên khác nhau. */}
-                          {b.weekday && THU.includes(b.weekday) ? <span className="chip" data-an={t(`chung.thu.t${b.weekday}` as never) === b.label || undefined}>{t.giu(`chung.thu.t${b.weekday}`)}</span> : null}
+                          {b.weekday && THU.includes(b.weekday) ? <span className="chip" data-chi={(["vi", "en"] as const).find((l) => t.o(l === "vi" ? "en" : "vi")(`chung.thu.t${b.weekday}` as never) === b.label)}>{t.giu(`chung.thu.t${b.weekday}`)}</span> : null}
                           {sanSangSoanBuoi && (
                             <XoaCoXacNhan
                               action={xoaBuoi}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import ChuHinh from "@/components/ChuHinh";
 import { useTranslations } from "@/i18n/dich";
 import { runDemo, type DemoEvent, type DemoStudent } from "@/lib/demo/engine";
 import { SCENARIOS } from "@/lib/demo/scenarios";
@@ -164,12 +165,8 @@ export default function DemoClient() {
             {clubs.map((c, i) => (
               <g key={c.id}>
                 <circle className="dc" cx={CLUB_X} cy={yClub(i)} r={CLUB_R} />
-                <text className="dcn" x={CLUB_X + CLUB_R + 8} y={yClub(i) - 2}>
-                  {t(`clubs.${c.id}`)}
-                </text>
-                <text className="dcs num" x={CLUB_X + CLUB_R + 8} y={yClub(i) + 17}>
-                  {t("seats", { held: view.heldCount[c.id], capacity: c.capacity })}
-                </text>
+                <ChuHinh className="dcn" x={CLUB_X + CLUB_R + 8} y={yClub(i) - 2} f={(l) => t.o(l)(`clubs.${c.id}`)} />
+                <ChuHinh className="dcs num" x={CLUB_X + CLUB_R + 8} y={yClub(i) + 17} f={(l) => t.o(l)("seats", { held: view.heldCount[c.id], capacity: c.capacity })} />
               </g>
             ))}
           </svg>

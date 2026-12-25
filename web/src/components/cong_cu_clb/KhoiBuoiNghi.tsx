@@ -54,7 +54,7 @@ export async function BuoiDaNghi({ locale, nghi, clb, soNhan, homNay, an }: { lo
       {nghi.ly_do && <p className="giu-dong">{t.giu("lyDoHien", { ly_do: nghi.ly_do })}</p>}
       <form action={moLaiBuoiAction} className="form-grid">
         {an}
-        {toi ? <XemTruocTin mau={await mauTin()} loai="mo" clb={clb} ngay={nghi.ngay} nhanXem={t("xemTruoc", { n: soNhan })} />
+        {toi ? <XemTruocTin mau={await mauTin()} loai="mo" clb={clb} ngay={nghi.ngay} nhanXem={t.giu("xemTruoc", { n: soNhan })} />
           : <p className="muted">{t.giu("quaRoi")}</p>}
         <div className="row-actions"><NutGui className="link-btn">{t.giu("nutMo")}</NutGui></div>
       </form>

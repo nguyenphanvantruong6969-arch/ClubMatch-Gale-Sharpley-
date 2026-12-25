@@ -23,11 +23,12 @@ chu-b { display: none; }
   &[data-en]::before { content: attr(data-en); }
 }
 html[data-xem="en"] chu-n:is([data-en], [data-b="en"]), html[data-xem="vi"] chu-n:is([data-vi], [data-b="vi"]) {
-  &::before, > chu-b { visibility: visible; }
-  > chu-t, > chu-t chu-n::before, > chu-t chu-b { visibility: hidden; }
+  &::before, > chu-b { visibility: inherit; } /* không phải `visible`: ô nằm trong một khối đang ẩn thì vẫn ẩn */
+  > chu-t { visibility: hidden; }
 }
-.chu-co-dinh > :is(html[data-xem="en"] [data-l="en"], html[data-xem="vi"] [data-l="vi"]) { visibility: visible; }
-.chu-co-dinh > :is(html[data-xem="en"] [data-l="vi"], html[data-xem="vi"] [data-l="en"]) { visibility: hidden; }
+/* Hai bản là hai phần tử cạnh nhau: nhãn đầu trang (ChuCoDinh) và chữ trong hình (ChuHinh). */
+html[data-xem="en"] [data-l="en"], html[data-xem="vi"] [data-l="vi"] { visibility: inherit; }
+html[data-xem="en"] [data-l="vi"], html[data-xem="vi"] [data-l="en"] { visibility: hidden; }
 
 /* Nút, thẻ, nhãn: chữ ngắn hơn nằm giữa chỗ đã chừa. */
 .btn > chu-n, .btn > .nut-chu > chu-n, .ll-clb > chu-n, .chip > chu-n, .portal-tabs a > chu-n { justify-items: center; text-align: center; }
@@ -35,8 +36,8 @@ html[data-xem="en"] chu-n:is([data-en], [data-b="en"]), html[data-xem="vi"] chu-
 /* Ô chọn và nút tròn đứng trước chữ: chữ xuống dòng thì thẳng hàng bên cạnh, không rơi xuống dưới. */
 label > :is(input[type="checkbox"], input[type="radio"]) ~ chu-n { max-inline-size: calc(100% - 2.25rem); vertical-align: top; }
 
-/* Nhãn chỉ có ở một ngôn ngữ: vẫn dựng để giữ chỗ, nhưng ẩn. */
-.chip[data-an] { visibility: hidden; }
+/* Nhãn chỉ có ở một ngôn ngữ (`data-chi="en"`): ngôn ngữ kia vẫn dựng để giữ chỗ, nhưng ẩn. */
+:is(html[data-xem="vi"], html:not([data-xem]):lang(vi)) .chip[data-chi="en"], :is(html[data-xem="en"], html:not([data-xem]):lang(en)) .chip[data-chi="vi"] { visibility: hidden; }
 
 /* `.chon-giu` bọc một <select> đứng một mình; trong `.field` thì đặt `t.chon` ở nhãn. */
 .chon-giu { display: inline-grid; > select { inline-size: 100%; } }

@@ -29,7 +29,7 @@ const dungChu = () => { for (const a of mauChu) a.cancel(); mauChu = []; };
 export function chuDangThay(): { el: Element; nen: boolean }[] {
   const ra: { el: Element; nen: boolean }[] = [];
   const di = (e: Element) => {
-    if (ra.length >= TOI_DA || e.matches(".chu-bong, .lang-switch, .brand, script, style, option, [hidden]")) return;
+    if (ra.length >= TOI_DA || e.matches(".lang-switch, .brand, script, style, option, [hidden]")) return;
     if (e instanceof SVGElement) { if (mangChu(e)) ra.push({ el: e, nen: false }); else for (const c of e.children) di(c); return; }
     const r = e.getBoundingClientRect();
     if (r.height > 0 && !trongKhung(r)) return;

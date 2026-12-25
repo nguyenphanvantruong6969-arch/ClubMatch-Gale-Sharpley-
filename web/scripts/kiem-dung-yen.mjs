@@ -50,10 +50,10 @@ function docChu(xem) {
   if (xem) document.documentElement.dataset.xem = xem;
   const ra = [];
   const di = (e) => {
-    if (e.matches("script, style, template, option, chu-c, next-route-announcer, .turnstile-box, [hidden]")) return;
+    if (e.matches("script, style, template, option, chu-c, .visually-hidden, next-route-announcer, .turnstile-box, [hidden]")) return;
     const s = getComputedStyle(e);
     if (s.display === "none") return;
-    if (e.localName === "chu-n") { const b = getComputedStyle(e, "::before"); if (b.content.startsWith('"') && b.visibility === "visible") { ra.push(e.dataset[xem ?? "en"] ?? ""); return; } }
+    if (e.localName === "chu-n") { const b = getComputedStyle(e, "::before"); if (xem && b.content.startsWith('"') && b.visibility === "visible") { const c = e.dataset[xem] ?? ""; if (/\p{L}/u.test(c)) ra.push(c); return; } }
     for (const n of e.childNodes) if (n.nodeType === 1) di(n); else if (n.nodeType === 3 && s.visibility === "visible" && /\p{L}/u.test(n.textContent)) ra.push(n.textContent);
   };
   di(document.body);
