@@ -17,21 +17,7 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx next build > /tmp/b.log 2>&1 || (tail -30 /tmp/b.log; exit 1)
-      - name: cho
+      - name: that
         run: |
-          npx next start -p 3000 > /tmp/next-start.log 2>&1 &
-          sleep 4
-          node scripts/do-cho-ngon-ngu.mjs http://localhost:3000 --chi-do
-          for u in / /en /demo /hoi-dap /quyen-rieng-tu; do curl -s -o /dev/null -w "$u %{time_starttransfer} %{time_total} %{size_download}\n" --compressed http://localhost:3000$u; done
-      - name: yen
-        if: always()
-        run: |
-          npx vitest run --config scripts/soi/vitest.config.ts > /tmp/soi.log 2>&1 || tail -30 /tmp/soi.log
-          node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out
-      - name: nn1
-        if: always()
-        run: node scripts/kiem-doi-ngon-ngu.mjs http://localhost:3000
-      - name: muot
-        if: always()
-        run: node scripts/do-muot-ngon-ngu.mjs http://localhost:3000
+          node scripts/do-cho-ngon-ngu.mjs https://clubmatch-mauve.vercel.app --chi-do
+          for u in / /en /demo /hoi-dap /quyen-rieng-tu; do curl -s -o /dev/null -D /tmp/h -w "$u %{time_connect} %{time_starttransfer} %{time_total} %{size_download}\n" --compressed https://clubmatch-mauve.vercel.app$u; grep -i "x-vercel-id\|x-vercel-cache" /tmp/h; done
