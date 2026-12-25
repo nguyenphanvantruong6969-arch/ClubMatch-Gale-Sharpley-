@@ -388,12 +388,18 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    To keep it that way: read the language with `getLocale()` / `useLocale()`, never `params.locale` (it is always `web`); never use
    translated text or an address as a React `key` (the element would be rebuilt); keep codes in state, not sentences that are shown on screen.
    `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
-   **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms). The words being read stay fully readable
-   until all the new ones have arrived; then the old words dissolve where they are (90 ms) and the new ones come up in the same place (200 ms).
+   **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms), the old words dissolve where they are
+   (90 ms) and the new ones come up in the same place (200 ms).
    Only words fade: button fills, boxes and pictures hold still. Only `opacity` and, inside buttons, text `color` are animated. With reduced motion the
    words change at once. Fonts for both scripts load while the browser is idle, so a switch never waits for a font. `web/src/lib/ngon_ngu/muot.ts`;
    `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible when they change, no block
    moving more than 1 px, no font loaded after the press.
+   **The words never wait for the server (NN3, Truong: «load chậm quá làm nó hơi lag»).** Each text cell already carries its other version (next rule), named by
+   its language (`data-en`, `data-vi`, `chu-b`). A press sets `<html data-xem="en">` and `giu_cho.css` shows the version that is already there. The page then
+   fetches the real thing and React puts the same words in the same place, after the fade has ended; nobody sees that step. Until it lands, links and forms
+   that still point to the old language are sent to the new one (`GiuNgonNgu.tsx`). So text that skips `t.giu` / `t.ghep` / `t.doan` is also the text that lags.
+   `web/scripts/do-cho-ngon-ngu.mjs` fails in CI when the first new word takes over 250 ms (400 ms on a slow phone), and `kiem-dung-yen.mjs` checks on every
+   page that the words shown at the press are exactly the words of the other language's page.
    **Nothing changes place between VI and EN (NN2, Truong: «các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa»).**
    Every button, row, card and heading has the same position and size in both languages. Each text cell reserves the room of the longer of its two
    versions: the other version sits in an attribute and is drawn, hidden, in the same grid cell (`web/src/i18n/giu_cho.ts`, `web/src/app/giu_cho.css`), so it
@@ -402,7 +408,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    - Words on the page: `t.giu("key", { n })`. Joined words: `t.ghep((t) => ...)`. A paragraph with a link or bold words inside: `t.doan((t) => <>...</>)`,
      once around the whole paragraph. Dates: `ngayGio(...).giu(d)`. A `<select>`: add `t.chon((t) => [...])` beside the label.
      Plain `t()` is for attributes, metadata and `<option>`.
-   - Something shown in one language only still renders in the other, hidden (`data-an` on a chip).
+   - Something shown in one language only still renders in the other, hidden (`data-chi="en"` on a chip that exists in English only). Words inside an SVG: `ChuHinh`.
    - A link or bold word in the middle of a sentence may sit elsewhere in the line, because the two languages order words differently; its paragraph does not move.
    `web/scripts/kiem-dung-yen.mjs` compares every element of every page in VI and EN in CI; `web/tests/nn2_giu_cho.test.ts` fails on words that reserve no room.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.

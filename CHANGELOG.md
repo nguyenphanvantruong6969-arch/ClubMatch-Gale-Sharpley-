@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-25 — NN3 (web): bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ
+
+- Truong: «animation transition ổn nhưng load chậm quá làm nó hơi lag. Hãy nghiên cứu để làm nội dung hiển thị nhanh hơn».
+- Đo bằng Chromium thật trên trang đang chạy trước khi sửa (15 lượt bấm, 5 trang): chữ mới đợi 364 tới 750 ms, giữa là 537 ms. Khoảng một nửa là đợi máy chủ dựng lại cả trang và gửi byte đầu, phần còn lại là tải nốt, dựng trang và 90 ms chữ cũ mờ đi. Lần bấm sau không nhanh hơn lần đầu.
+- Từ NN2 mỗi ô chữ đã mang sẵn chữ của ngôn ngữ kia để giữ chỗ. Nay bấm là chữ đó hiện ra ngay sau 90 ms mờ; dữ liệu của máy chủ về sau và thay vào đúng chỗ, không thấy nháy. Hiệu ứng giữ nguyên.
+- Trong lúc máy chủ chưa trả lời, liên kết và biểu mẫu trên trang đã đi tới đúng bản của ngôn ngữ vừa chọn.
+- `web/src/lib/ngon_ngu/{muot,doi}.ts`, `web/src/components/{GiuNgonNgu,ChuCoDinh}.tsx`, `web/src/i18n/{giu_cho,ngay_gio}.ts`, `web/src/app/giu_cho.css`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/scripts/do-cho-ngon-ngu.mjs` (đo thời gian chờ, chạy trong CI), `web/scripts/kiem-dung-yen.mjs` (chữ hiện sẵn khớp từng chữ với trang thật), `web/scripts/do-muot-ngon-ngu.mjs`, `web/tests/nn2_doi_ngon_ngu_muot.test.ts`, `web/tests/nn2_giu_cho.test.ts`.
+
 ## 2026-12-25 — NN2 (web): đổi VI / EN mượt hơn, mọi nút và khối đứng yên
 
 - Truong: «hãy làm cho animation chuyển qua chuyển lại tiếng Anh và Việt mượt mà hơn»; «tôi không muốn layout của mấy cái nút bị dịch chuyển, các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa».

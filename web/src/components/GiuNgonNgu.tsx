@@ -4,8 +4,8 @@ import { Component, use, useEffect, useRef, useTransition } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { diaChiMoi, doiNgonNgu } from "@/lib/ngon_ngu/doi";
-import { ngonNguCuaDuong } from "@/lib/ngon_ngu/duong";
-import { batDauLay, cuaChu, daHien, hienChu, ngheTai, taiPhong } from "@/lib/ngon_ngu/muot";
+import { doiDuong, ngonNguCuaDuong } from "@/lib/ngon_ngu/duong";
+import { cuaChu, daHien, dangDoi, taiPhong, xemTruoc } from "@/lib/ngon_ngu/muot";
 import { layNeo, traNeo, type Neo } from "@/lib/ngon_ngu/neo_cuon";
 import { docNgonNgu } from "@/lib/ngon_ngu/nho";
 
@@ -21,7 +21,6 @@ class NeoCuon extends Component<{ ngonNgu: string }> {
   componentDidUpdate(truoc: { ngonNgu: string }, _tt: unknown, cu: Neo | null) {
     if (truoc.ngonNgu === this.props.ngonNgu) return;
     traNeo(cu);
-    hienChu();
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.style.removeProperty("overflow-anchor")));
   }
   render() {
@@ -29,7 +28,7 @@ class NeoCuon extends Component<{ ngonNgu: string }> {
   }
 }
 
-/** NN2: chữ mới đã về thì giữ lại một nhịp cho chữ cũ mờ đi. Lượt lấy chữ là một transition, nên trong lúc đợi React giữ nguyên trang cũ. */
+/** NN3: trang của ngôn ngữ mới về trong lúc chữ đang mờ hoặc đang hiện thì đợi hiệu ứng xong. Lượt lấy là một transition, nên trong lúc đợi React giữ nguyên trang cũ. */
 function CuaChu({ ngonNgu }: { ngonNgu: string }) {
   const doi = cuaChu(ngonNgu);
   if (doi) use(doi);
@@ -40,6 +39,7 @@ function CuaChu({ ngonNgu }: { ngonNgu: string }) {
 /**
  * NN1: một trang, hai ngôn ngữ. Luật duy nhất: địa chỉ nói ngôn ngữ nào thì chữ trên trang theo ngôn ngữ đó. Lệch nhau (vừa bấm VI / EN,
  * vừa quay lại một trang cũ) thì lấy chữ mới bằng `router.refresh()`: React giữ nguyên mọi phần tử và trạng thái, chỉ thay chữ.
+ * NN3: mắt không phải đợi lượt lấy đó. Chữ của ngôn ngữ kia đã nằm sẵn trong từng ô, `xemTruoc` hiện nó ra ngay.
  */
 export default function GiuNgonNgu() {
   const ngonNgu = useLocale();
@@ -54,7 +54,7 @@ export default function GiuNgonNgu() {
     if (dangLay) return;
     if (ngonNguCuaDuong(duong) === ngonNgu) { lan.current = { duong: "", n: 0 }; return; }
     if (lan.current.duong !== duong) lan.current = { duong, n: 0 };
-    if (lan.current.n++ < THU_TOI_DA) lay(() => { batDauLay(); router.refresh(); });
+    if (lan.current.n++ < THU_TOI_DA) lay(() => router.refresh());
   }, [duong, ngonNgu, dangLay, router]);
 
   useEffect(() => {
@@ -80,7 +80,31 @@ export default function GiuNgonNgu() {
     };
   }, []);
 
-  useEffect(() => ngheTai(), []);
+  // Địa chỉ đổi ngôn ngữ bằng đường khác (Quay lại, liên kết sang bản kia): chữ trên trang theo ngay.
+  useEffect(() => xemTruoc(ngonNguCuaDuong(duong)), [duong]);
+
+  // Trong lúc đợi máy chủ, liên kết và biểu mẫu trên trang còn trỏ về ngôn ngữ cũ: bấm ngay thì vẫn đi tới bản của ngôn ngữ vừa chọn.
+  // Nghe ở `window`, trước React và Next.
+  useEffect(() => {
+    const dich = () => { const l = ngonNguCuaDuong(window.location.pathname); return dangDoi(l) ? l : null; };
+    const lienKet = (e: MouseEvent) => {
+      const l = dich(), a = l && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) ? (e.target as Element).closest?.<HTMLAnchorElement>("a[href]") : null;
+      if (!l || !a || a.target || a.hasAttribute("download") || a.closest(".lang-switch")) return;
+      const u = new URL(a.href);
+      if (u.origin !== window.location.origin || /^\/(api|_)|\./.test(u.pathname) || ngonNguCuaDuong(u.pathname) === l) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      router.push(`${doiDuong(u.pathname, l)}${u.search}${u.hash}`);
+    };
+    const guiMau = (e: SubmitEvent) => {
+      const l = dich(), o = l && (e.target as HTMLFormElement).querySelector<HTMLInputElement>('input[type="hidden"][name="locale"]');
+      if (l && o) o.value = l;
+    };
+    window.addEventListener("click", lienKet, true);
+    window.addEventListener("submit", guiMau, true);
+    return () => { window.removeEventListener("click", lienKet, true); window.removeEventListener("submit", guiMau, true); };
+  }, [router]);
+
   // Máy rảnh thì tải sẵn bộ chữ của ngôn ngữ kia, để chữ mới hiện ngay bằng đúng phông.
   useEffect(() => {
     if (typeof requestIdleCallback !== "function") { const h = setTimeout(taiPhong, 1500); return () => clearTimeout(h); }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import ChuHinh from "@/components/ChuHinh";
 import { useTranslations } from "@/i18n/dich";
 import { chayTruong, haiCach, SO_CHO, SO_CLB, SO_HS, taoTruong, themBan, viTriTheoVong } from "@/lib/demo/ca_truong";
 import { BUOC, duongHat, keHoachVong, type Hat, type Hinh, type KeHoach } from "@/lib/demo/cat_roi";
@@ -155,12 +156,12 @@ export default function CaTruongDemo() {
       </div>
       <svg ref={svg} viewBox={`0 0 ${W} ${H + nhan}`} style={{ aspectRatio: `${W} / ${H + nhan}` }} onClick={cham} aria-hidden="true">
         {truong.clubs.map((c, i) => <rect key={c.id} x={i * moiHang * 10 + khe(i)} y={H - day} width={moiHang * 10} height={day} data-chon={dangGiu === c.id || undefined} />)}
-        {truong.clubs.map((c, i) => <text key={c.id} transform={`translate(${i * moiHang * 10 + khe(i) + (rong ? 26 : 15.5)} ${H + (rong ? 14 : 8)}) rotate(${rong ? -40 : -90})`} textAnchor="end" data-chon={dangGiu === c.id || undefined}>{tenClb(c.id)}</text>)}
+        {truong.clubs.map((c, i) => <ChuHinh key={c.id} transform={`translate(${i * moiHang * 10 + khe(i) + (rong ? 26 : 15.5)} ${H + (rong ? 14 : 8)}) rotate(${rong ? -40 : -90})`} textAnchor="end" data-chon={dangGiu === c.id || undefined} f={(l) => tenClb(c.id, t.o(l))} />)}
         {truong.students.map((x, i) => { return <circle key={x.id} ref={(el) => { hatRef.current[i] = el; }} r="3.4" data-co={khung[vong][x.id] ? "" : undefined} style={{ transform: dat(xy(i)) } as CSSProperties} />; })}
         {vetCu.slice(0, vong).map((d, v) => d && <path key={v} className="mp-vet" d={d} />)}
         {!xong && vetCu[vong] && <path key={`dang-${vong}`} ref={vetRef} className="mp-vet" data-dang="" pathLength={1} d={vetCu[vong]} />}
         <circle ref={vongRef} className="mp-vong" r="7" style={{ transform: dat(xy(chon)) } as CSSProperties} />
-        {phieu && <g ref={banRef} className="mp-ban" style={{ transform: dat(xy(ban)) } as CSSProperties}><circle r="6" /><text y="-12" textAnchor="middle">{t("hs.ban")}</text></g>}
+        {phieu && <g ref={banRef} className="mp-ban" style={{ transform: dat(xy(ban)) } as CSSProperties}><circle r="6" /><ChuHinh y="-12" textAnchor="middle" f={(l) => t.o(l)("hs.ban")} /></g>}
       </svg>
       <p className="mp-phu mp-chua">{t.giu(xong ? "truong.chuaCho" : "truong.cho", { chua })}</p>
       <div className="mp-hai-cach">

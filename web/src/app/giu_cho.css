@@ -1,10 +1,17 @@
 /* NN2 (Truong, 2026-12-25): «các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa».
-   `t.giu(...)` (src/i18n/giu_cho.ts) đặt chữ của ngôn ngữ kia vào `data-kia` (hoặc `chu-b`); ở đây chữ đó nằm chồng cùng ô với chữ đang hiện nhưng ẩn hẳn,
+   `t.giu(...)` (src/i18n/giu_cho.ts) đặt chữ của ngôn ngữ kia vào `data-vi` / `data-en` (hoặc `chu-b`); ở đây chữ đó nằm chồng cùng ô với chữ đang hiện nhưng ẩn hẳn,
    nên ô luôn rộng và cao bằng bản dài hơn. scripts/kiem-dung-yen.mjs đo: vị trí mọi nút, hàng, khối giống nhau ở VI và EN. */
 
 /* Mặc định như không có gì: chữ đậm hay mã ở giữa câu vẫn chảy theo câu. Đoạn văn có liên kết ở giữa thì dùng `t.doan` cho CẢ đoạn, không dùng `t.giu` bên trong. */
 chu-n, chu-t { display: contents; }
 chu-b { display: none; }
+
+/* NN3 (Truong, 2026-12-25): «làm nội dung hiển thị nhanh hơn». Vừa bấm EN thì `<html data-xem="en">` (lib/ngon_ngu/muot.ts): ô nào đang mang chữ Việt thì ẩn chữ đó và
+   hiện chữ Anh đã nằm sẵn trong ô, không đợi máy chủ. Chữ thật của trang về sau và thay vào đúng chỗ, mắt không thấy gì đổi. `:where` để luật giữ chỗ bên dưới vẫn thắng. */
+:where(html[data-xem="en"] chu-n:is([data-en], [data-b="en"]), html[data-xem="vi"] chu-n:is([data-vi], [data-b="vi"])) > chu-t { display: none; }
+:where(html[data-xem="en"] chu-n[data-b="en"], html[data-xem="vi"] chu-n[data-b="vi"]) > chu-b { display: contents; }
+:where(html[data-xem="en"] chu-n[data-en])::before { content: attr(data-en); }
+:where(html[data-xem="vi"] chu-n[data-vi])::before { content: attr(data-vi); }
 
 /* Chữ đứng riêng một ô: giữ chỗ. */
 :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, caption, legend, figcaption, summary, label, button, a, span, strong, time, div, section) > chu-n {
@@ -12,8 +19,16 @@ chu-b { display: none; }
   text-decoration: inherit; /* gạch chân của liên kết không tự đi vào một ô */
   > chu-t, > chu-b { display: block; grid-area: 1 / 1; }
   > chu-b { visibility: hidden; }
-  &[data-kia]::before { content: attr(data-kia); grid-area: 1 / 1; visibility: hidden; }
+  &:is([data-vi], [data-en])::before { content: attr(data-vi); grid-area: 1 / 1; visibility: hidden; }
+  &[data-en]::before { content: attr(data-en); }
 }
+html[data-xem="en"] chu-n:is([data-en], [data-b="en"]), html[data-xem="vi"] chu-n:is([data-vi], [data-b="vi"]) {
+  &::before, > chu-b { visibility: inherit; } /* không phải `visible`: ô nằm trong một khối đang ẩn thì vẫn ẩn */
+  > chu-t { visibility: hidden; }
+}
+/* Hai bản là hai phần tử cạnh nhau: nhãn đầu trang (ChuCoDinh) và chữ trong hình (ChuHinh). */
+html[data-xem="en"] [data-l="en"], html[data-xem="vi"] [data-l="vi"] { visibility: inherit; }
+html[data-xem="en"] [data-l="vi"], html[data-xem="vi"] [data-l="en"] { visibility: hidden; }
 
 /* Nút, thẻ, nhãn: chữ ngắn hơn nằm giữa chỗ đã chừa. */
 .btn > chu-n, .btn > .nut-chu > chu-n, .ll-clb > chu-n, .chip > chu-n, .portal-tabs a > chu-n { justify-items: center; text-align: center; }
@@ -21,8 +36,8 @@ chu-b { display: none; }
 /* Ô chọn và nút tròn đứng trước chữ: chữ xuống dòng thì thẳng hàng bên cạnh, không rơi xuống dưới. */
 label > :is(input[type="checkbox"], input[type="radio"]) ~ chu-n { max-inline-size: calc(100% - 2.25rem); vertical-align: top; }
 
-/* Nhãn chỉ có ở một ngôn ngữ: vẫn dựng để giữ chỗ, nhưng ẩn. */
-.chip[data-an] { visibility: hidden; }
+/* Nhãn chỉ có ở một ngôn ngữ (`data-chi="en"`): ngôn ngữ kia vẫn dựng để giữ chỗ, nhưng ẩn. */
+:is(html[data-xem="vi"], html:not([data-xem]):lang(vi)) .chip[data-chi="en"], :is(html[data-xem="en"], html:not([data-xem]):lang(en)) .chip[data-chi="vi"] { visibility: hidden; }
 
 /* `.chon-giu` bọc một <select> đứng một mình; trong `.field` thì đặt `t.chon` ở nhãn. */
 .chon-giu { display: inline-grid; > select { inline-size: 100%; } }

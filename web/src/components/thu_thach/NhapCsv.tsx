@@ -1,4 +1,5 @@
 "use client";
+import { useLocale } from "next-intl";
 import { giuChu } from "@/i18n/giu_cho";
 import { dienThamSo } from "@/lib/thu_thach/cau_loi";
 import { useState } from "react";
@@ -15,8 +16,9 @@ export type BoChuCsv = { nay: ChuCsv; kia: ChuCsv };
  * rồi mới ghi cả lô trong MỘT giao dịch. Có dòng lỗi thì không ghi dòng nào. Câu chữ truyền vào qua `chu` (mẫu đã dịch, chỗ trống `{ten}`).
  */
 export default function NhapCsv({ chu, termId }: { chu: BoChuCsv; termId: string }) {
+  const l = useLocale();
   /** Chữ đang hiện, chừa chỗ cho bản kia. */
-  const g = (f: (c: ChuCsv) => string) => giuChu(f(chu.nay), f(chu.kia));
+  const g = (f: (c: ChuCsv) => string) => giuChu(f(chu.nay), f(chu.kia), l);
   const t = (k: string, v?: Record<string, string | number>) => g((c) => dienThamSo(c.mau[k], v));
   const [rows, setRows] = useState<DongCsv[] | null>(null);
   const [kq, setKq] = useState<KqCsv | null>(null);
