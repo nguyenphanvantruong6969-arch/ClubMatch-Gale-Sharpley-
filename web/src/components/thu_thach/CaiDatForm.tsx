@@ -29,7 +29,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
           <legend>{t.giu("cd.loai")}</legend>
           <div className="radio-row">
             {(["QUIZ", "MEDIA"] as const).map((k) => (
-              <label key={k}><input type="radio" name="kind" value={k} defaultChecked={k === kind} required />{t(`loaiThuThach.${k}`)}</label>
+              <label key={k}><input type="radio" name="kind" value={k} defaultChecked={k === kind} required />{t.giu(`loaiThuThach.${k}`)}</label>
             ))}
           </div>
           <span className="hint">{t.giu("cd.loaiHint")}</span>
@@ -62,7 +62,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
         <input id="cd-dong" name="dong" type="datetime-local" defaultValue={oTuNgayGio(g.closes_at)} required />
         <span className="hint">{t.giu("cd.gioVn")}</span>
       </div>
-      <MoKhiSai ten={t("cd.nangCao")}>
+      <MoKhiSai ten={t.giu("cd.nangCao")}>
         {kind === "QUIZ" && (
           <fieldset className="field">
             <legend>{t.giu("cd.coCau")}</legend>
@@ -70,7 +70,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
               {DO_KHO.map((d) => {
                 const ten = { easy: "mixDe", medium: "mixVua", hard: "mixKho" }[d];
                 return (
-                  <label key={d}>{t(`doKho.${d}`)}
+                  <label key={d}>{t.giu(`doKho.${d}`)}
                     <input name={ten} type="number" min={0} max={100} step={1} inputMode="numeric" defaultValue={mix[d]} disabled={khoa} required aria-label={t(`doKho.${d}`)} />
                   </label>
                 );
@@ -82,8 +82,8 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
         <fieldset className="field">
           <legend>{t.giu("cd.buoiDau")}</legend>
           <div className="radio-row">
-            <label><input type="radio" name="buoiDau" value="co" defaultChecked={g.first_session_check} disabled={khoa} />{t("chung.co")}</label>
-            <label><input type="radio" name="buoiDau" value="khong" defaultChecked={!g.first_session_check} disabled={khoa} />{t("chung.khong")}</label>
+            <label><input type="radio" name="buoiDau" value="co" defaultChecked={g.first_session_check} disabled={khoa} />{t.giu("chung.co")}</label>
+            <label><input type="radio" name="buoiDau" value="khong" defaultChecked={!g.first_session_check} disabled={khoa} />{t.giu("chung.khong")}</label>
           </div>
           <span className="hint">{t.giu("cd.buoiDauHint")}</span>
         </fieldset>

@@ -231,6 +231,7 @@
   .draft-banner {
     display: flex; gap: var(--s-sm); align-items: flex-start; padding: var(--s-sm) var(--s-md); border-radius: var(--r-md);
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border); margin-block-end: var(--s-lg);
+    > svg { flex: none; }
   }
 
   /* ---------- Chips, Result Block, Lottery Stub ---------- */

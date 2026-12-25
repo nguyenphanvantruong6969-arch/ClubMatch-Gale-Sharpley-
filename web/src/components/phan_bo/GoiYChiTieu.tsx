@@ -12,6 +12,7 @@ import { clbTheoBuoi, coDau, csv, tomTat, xepTheoThieu, type BuocGoiY, type ClbG
 const BUOC_HIEN = 5;
 const O_TOI_DA = 64;
 
+type Goi = (khoa: string, v?: Record<string, string | number>) => string;
 const kieu = (c: ClbGoiY) => (c.cho_moi > c.cho ? "tang" : c.cho_moi < c.cho ? "giam" : "giu") as "tang" | "giam" | "giu";
 
 /**
@@ -22,7 +23,10 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
   d: Du; g: Dich; thu: (truoc: KqThu | null, f: FormData) => Promise<KqThu>; an: Record<string, string>;
 }) {
   const nhieuBuoi = d.so_buoi > 1;
-  const dv = g(nhieuBuoi ? "luot" : "hocSinh");
+  const donVi = (g: Goi) => g(nhieuBuoi ? "luot" : "hocSinh");
+  const dv = donVi(g);
+  /** Câu có đơn vị đếm («lượt», «học sinh»). */
+  const cauDv = (khoa: string, v: Record<string, string | number>) => g.ghep((g) => g(khoa, { ...v, dv: donVi(g) }));
   const ten = new Map(d.clb.map((c) => [c.ma, c.ten]));
   const buoiCua = new Map(d.clb.map((c) => [c.ma, c.buoi]));
   const nhom = clbTheoBuoi(d.clb);
@@ -31,7 +35,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
   const lon = Math.max(1, ...coGioiHan.map((c) => Math.max(c.cho, c.nv1)));
   const coBuoc = d.buoc.length > 0;
   const tt = tomTat(d);
-  const doi = (n: number) => (n > 0 ? g("them", { k: n }) : n < 0 ? g("bot", { k: -n }) : g("khongDoi"));
+  const doi = (g: Goi, n: number) => (n > 0 ? g("them", { k: n }) : n < 0 ? g("bot", { k: -n }) : g("khongDoi"));
   const dNv = d.sau.nv1 - d.truoc.nv1;
   const dNg = d.sau.ngoai - d.truoc.ngoai;
   // Lượt đang vào được nguyện vọng nhưng sau các bước thì không: phần của "sau" không nằm trong các ô còn xám.
@@ -59,7 +63,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
               <span className="gy-chip la-tang">{den} {b.den_con - b.k} → {b.den_con}</span>
               {nhieuBuoi && <span className="gy-phu">{buoiCua.get(b.tu)}</span>}
           </p>
-          {k && k.so_xuong > 0 && <p className="gy-luu-y gy-ca-hang">{g.giu("luuY", { d: k.so_xuong, dv })}</p>}
+          {k && k.so_xuong > 0 && <p className="gy-luu-y gy-ca-hang">{cauDv("luuY", { d: k.so_xuong })}</p>}
           <details className="gy-mo gy-ca-hang">
             <summary>{g.giu("chiTietBuoc")}<span className="visually-hidden"> {b.stt}</span></summary>
             <div className="gy-buoc-than">
@@ -70,14 +74,14 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
             <dl className="gy-cot">
               <div><dt>{g.giu("cotNv1")}</dt><dd>{k.nv1} <small className={mau(k.nv1_doi, true)}>{coDau(k.nv1_doi)}</small></dd></div>
               <div><dt>{g.giu("cotNgoai")}</dt><dd>{k.ngoai} <small className={mau(k.ngoai_doi, false)}>{coDau(k.ngoai_doi)}</small></dd></div>
-              <div><dt>{g.giu("cotBuoc")}</dt><dd className="gy-chu">{g.giu("lenXuong", { u: k.so_len, d: k.so_xuong, dv })}</dd></div>
+              <div><dt>{g.giu("cotBuoc")}</dt><dd className="gy-chu">{cauDv("lenXuong", { u: k.so_len, d: k.so_xuong })}</dd></div>
             </dl>
           ) : <p className="gy-phu gy-cot">{g.giu("khongTinhRieng")}</p>}
           {k && soDoi > 0 && (
             <details className="gy-mo gy-ca-hang">
-              <summary>{g.giu("xemDoi", { n: soDoi, dv })}</summary>
-              <BangDoi dong={dongDoi(k.doi, ten, g)} ten={g("xemDoi", { n: soDoi, dv })}
-                cot={{ truoc: g("doiCot.truoc"), sau: g("doiCot.sau"), thayDoi: g("doiCot.thayDoi"), so: g("doiCot.so", { dv }) }} />
+              <summary>{cauDv("xemDoi", { n: soDoi })}</summary>
+              <BangDoi dong={dongDoi(k.doi, ten, g.giu)} ten={g("xemDoi", { n: soDoi, dv })}
+                cot={{ truoc: g.giu("doiCot.truoc"), sau: g.giu("doiCot.sau"), thayDoi: g.giu("doiCot.thayDoi"), so: cauDv("doiCot.so", {}) }} />
             </details>
           )}
             </div>
@@ -90,22 +94,22 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
   return (
     <div className="gy">
       <MoKhiIn vung=".gy" />
-      {d.khop === false && <ThongBao loai="info" tieuDe={g("khongKhop")} />}
+      {d.khop === false && <ThongBao loai="info" tieuDe={g.giu("khongKhop")} />}
 
       <section className="gy-the" aria-labelledby="gy-kn">
         <h2 id="gy-kn" className="gy-kn">{coBuoc ? g.giu("knCo", tt) : g.giu("knKhong")}</h2>
         <p className="gy-phu">{g.ghep((g) => `${g("knGhiChu", { n: tongCho })}${nhieuBuoi ? ` ${g("luotGhiChu", { b: d.so_buoi })}` : ""}`)}</p>
         {coBuoc && (
           <dl className="gy-o-luoi">
-            <div className="gy-o"><dt>{g.giu("oNv1")}</dt><dd className="gy-o-so">{cu(d.truoc.nv1, d.sau.nv1)}</dd><dd className={mau(dNv, true)}>{g.giu("oNv1Phu", { n: d.truoc.tong, dv, doi: doi(dNv) })}</dd></div>
-            <div className="gy-o"><dt>{g.giu("oNgoai")}</dt><dd className="gy-o-so">{cu(d.truoc.ngoai, d.sau.ngoai)}</dd><dd className={mau(dNg, false)}>{doi(dNg)}</dd></div>
-            <div className="gy-o"><dt>{g.giu("oTot")}</dt><dd className="gy-o-so"><span className="gy-moi">{d.so_tot_hon}</span> {dv}</dd><dd>{g.giu("oTotPhu")}</dd></div>
-            <div className="gy-o"><dt>{g.giu("oKem")}</dt><dd className="gy-o-so"><span className="gy-moi">{d.so_kem_hon}</span> {dv}</dd><dd>{g.giu(d.so_kem_hon ? "oKemCo" : "oKemKhong")}</dd></div>
+            <div className="gy-o"><dt>{g.giu("oNv1")}</dt><dd className="gy-o-so">{cu(d.truoc.nv1, d.sau.nv1)}</dd><dd className={mau(dNv, true)}>{g.ghep((g) => g("oNv1Phu", { n: d.truoc.tong, dv: donVi(g), doi: doi(g, dNv) }))}</dd></div>
+            <div className="gy-o"><dt>{g.giu("oNgoai")}</dt><dd className="gy-o-so">{cu(d.truoc.ngoai, d.sau.ngoai)}</dd><dd className={mau(dNg, false)}>{g.ghep((g) => doi(g, dNg))}</dd></div>
+            <div className="gy-o"><dt>{g.giu("oTot")}</dt><dd className="gy-o-so"><span className="gy-moi">{d.so_tot_hon}</span> {g.ghep(donVi)}</dd><dd>{g.giu("oTotPhu")}</dd></div>
+            <div className="gy-o"><dt>{g.giu("oKem")}</dt><dd className="gy-o-so"><span className="gy-moi">{d.so_kem_hon}</span> {g.ghep(donVi)}</dd><dd>{g.giu(d.so_kem_hon ? "oKemCo" : "oKemKhong")}</dd></div>
           </dl>
         )}
         <div className="row-actions no-print">
           <a className="btn btn-primary" href={tep} download={`${g("tenTep")}.csv`}>{g.giu("taiCsv")}</a>
-          <NutIn nhan={g("in")} />
+          <NutIn nhan={g.giu("in")} />
         </div>
       </section>
 
@@ -127,7 +131,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
                 <div className="gy-o-vuong" role="img" aria-label={g("oMoTa", { a: d.truoc.ngoai, x: d.o_ngoai.filter((x) => x !== null).length, b: d.sau.ngoai, dv })}>
                   {d.o_ngoai.slice(0, O_TOI_DA).map((x, i) => <span key={i} className={x === null ? "gy-vuong" : "gy-vuong la-xep"}>{x ? g.giu("oB", { i: x }) : ""}</span>)}
                 </div>
-                <p className="gy-phu">{g.ghep((g) => `${d.o_ngoai.length > O_TOI_DA ? `${g("oConLai", { n: d.o_ngoai.length - O_TOI_DA })} ` : ""}${g("oChuThich", { dv })}${matMoi > 0 ? ` ${g("oMatMoi", { n: matMoi, dv })}` : ""}`)}</p>
+                <p className="gy-phu">{g.ghep((g) => `${d.o_ngoai.length > O_TOI_DA ? `${g("oConLai", { n: d.o_ngoai.length - O_TOI_DA })} ` : ""}${g("oChuThich", { dv: donVi(g) })}${matMoi > 0 ? ` ${g("oMatMoi", { n: matMoi, dv: donVi(g) })}` : ""}`)}</p>
               </figure>
             )}
           </div>
@@ -139,8 +143,8 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
               <ol className="gy-ds" start={BUOC_HIEN + 1}>{d.buoc.slice(BUOC_HIEN).map(motBuoc)}</ol>
             </details>
           )}
-          <p className="gy-ket">{g.giu("ket", { n: d.buoc.length, t: d.so_tot_hon, k: d.so_kem_hon, dv })}</p>
-          {d.so_kem_hon > d.so_tot_hon && <p className="gy-luu-y">{g.giu("kemNhieu", { k: d.so_kem_hon, t: d.so_tot_hon, dv })}</p>}
+          <p className="gy-ket">{cauDv("ket", { n: d.buoc.length, t: d.so_tot_hon, k: d.so_kem_hon })}</p>
+          {d.so_kem_hon > d.so_tot_hon && <p className="gy-luu-y">{cauDv("kemNhieu", { k: d.so_kem_hon, t: d.so_tot_hon })}</p>}
         </section>
       )}
 

@@ -47,7 +47,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
       <div className="hai-cot">
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.chiTheoDoi")} />}
-          <p>{d.moc?.cong_bo ? b.giu("admin.doiClb.moc", { mo: ngay(d.moc.mo), dong: ngay(d.moc.dong), ks: ngay(d.moc.khao_sat_mo) }) : b.giu("admin.doiClb.chuaCongBo")}</p>
+          <p>{d.moc?.cong_bo ? b.ghep((b, l) => b("admin.doiClb.moc", { mo: ngay(d.moc!.mo, l), dong: ngay(d.moc!.dong, l), ks: ngay(d.moc!.khao_sat_mo, l) })) : b.giu("admin.doiClb.chuaCongBo")}</p>
           <p>{b.doan((b, l) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
             {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: ngay(d.cua.het_han, l) })}</span> : null}
             <br />{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>

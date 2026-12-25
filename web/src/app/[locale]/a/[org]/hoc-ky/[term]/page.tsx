@@ -55,7 +55,7 @@ export default async function Page({ params, searchParams }: {
   const { tien, lui } = buocTiep(hocKy.phase);
   // Chạy thử điều kiện của bước tiếp theo bằng ĐÚNG hàm SQL mà nút bấm sẽ gọi (không có bản sao logic ở web).
   const thu = tien ? await kiemTraChuyen(p.rest, term, tien) : null;
-  const loiThu = thu && !thu.ok ? thu.errors.map((e) => moTaLoi(tt, e, coMa)) : [];
+  const loiThu = thu && !thu.ok ? thu.errors.map((e) => t.ghep((t) => moTaLoi(t as never, e, coMa))) : [];
   const sanSangSoanBuoi = hocKy.phase === "SETUP" || hocKy.phase === "PRECHECK";
   const nhomGhiDuoc = GIAI_DOAN.indexOf(hocKy.phase) <= GIAI_DOAN.indexOf("DEMAND_REVIEW");
   const nhuCau = hocKy.phase === "DEMAND_REVIEW" ? await docNhuCau(p.rest, term) : null;
@@ -346,8 +346,8 @@ export default async function Page({ params, searchParams }: {
                       ))}
                       {chuaGan.length > 0 && (
                         <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
-                          <select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
-                            {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select>
+                          <span className="chon-giu">{t.chon((t) => [t("chiTiet.ganChon")])}<select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
+                            {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select></span>
                           <NutGui className="btn btn-secondary">{t.giu("chiTiet.ganNut")}</NutGui></form>
                       )}
                     </details>

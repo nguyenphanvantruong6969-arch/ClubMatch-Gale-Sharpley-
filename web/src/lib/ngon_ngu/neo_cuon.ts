@@ -14,6 +14,9 @@ export function layNeo(): Neo {
   for (let y = Math.max(0, dauTrang) + 4; y < window.innerHeight; y += 16) {
     let el: Element | null = document.elementsFromPoint(window.innerWidth / 2, y).find((e) => chinh.contains(e) && e !== chinh) ?? null;
     if (!el || !laDong(el)) continue; // khoảng trống giữa hai khối: tìm tiếp xuống dưới
+    // Liên kết hay chữ đậm giữa câu có thể sang dòng khác ở ngôn ngữ kia, trong khi đoạn văn đứng yên: neo vào khối chứa nó.
+    while (el !== chinh && !el.matches("input, select, textarea, button, img, svg") && /^(inline|contents)$/.test(getComputedStyle(el).display)) el = el.parentElement!;
+    if (el === chinh) continue;
     const ra: NonNullable<Neo> = [];
     for (; el && el !== chinh; el = el.parentElement) ra.push({ el, dinh: el.getBoundingClientRect().top });
     return ra;

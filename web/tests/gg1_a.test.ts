@@ -15,6 +15,7 @@ import GoiYChiTieu from "../src/components/phan_bo/GoiYChiTieu";
 const hoa = vi.hoisted(() => ({ ten: (...t: string[]) => () => Object.fromEntries(t.map((x) => [x, `/act/${x}`])) }));
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({
+  getMessages: async () => ({}),
   getLocale: async () => "vi",
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never, timeZone: "Asia/Ho_Chi_Minh" }),

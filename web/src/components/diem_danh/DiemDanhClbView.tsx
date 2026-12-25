@@ -58,7 +58,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
       <div className="cot-chinh">
         <section className="section" aria-labelledby="ghi">
           <div className="dau-buoi">
-            <h2 id="ghi">{ngayThu(ngayChon, locale)}</h2>
+            <h2 id="ghi">{t.ghep((_, l) => ngayThu(ngayChon, l))}</h2>
             <details className="gy-mo">
               <summary>{t.giu("doiNgay")}</summary>
               <form method="get" className="form-row">
@@ -71,7 +71,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           {((khongCoBuoi && !nghi) || buoiKe) && (
             <p>
               {khongCoBuoi && !nghi && <>{t.giu("khongCoBuoi")}{" "}</>}
-              {buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t.giu(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, locale) })}</LienKet>}
+              {buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t.ghep((t, l) => t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, l) }))}</LienKet>}
             </p>
           )}
           {nghi ? (
@@ -142,7 +142,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                   {chung}{an("ms", h.membership_id)}
                   <label>
                     <input type="checkbox" name="xac_nhan" value="1" required />{" "}
-                    {t.giu("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET })}
+                    {t.ghep((t) => t("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET }))}
                   </label>
                   <NutGui className="btn btn-secondary">{t.giu("traCho")}</NutGui>
                 </form>

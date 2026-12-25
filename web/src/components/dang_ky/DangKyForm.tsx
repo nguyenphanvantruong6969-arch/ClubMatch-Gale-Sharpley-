@@ -126,7 +126,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const han = conLai(hanDong, new Date());
   // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
   const daNop = luc && hanDong ? t.giu("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t.giu("daNopGon");
-  const hanChu = han ? t("han", { ngay: han.ngay, gio: han.gio }) : null;
   const thuTuBuoc: Buoc[] = [...ngay.flatMap((_, i) => [{ kieu: "chon", ngay: i } as Buoc, { kieu: "xep", ngay: i } as Buoc]), { kieu: "xem" }];
   const viTriBuoc = thuTuBuoc.findIndex((b) => JSON.stringify(b) === JSON.stringify(buoc));
   const truoc = viTriBuoc > 0 ? thuTuBuoc[viTriBuoc - 1] : null;
@@ -136,7 +135,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     <div className="reg">
       <div className="reg-top">
         {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
-        {hanChu && <p className="muted">{t.ghep((t) => `${hanChu}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
+        {han && <p className="muted">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
         <p className="muted reg-luu" role="status" aria-live="polite">
           {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
         </p>

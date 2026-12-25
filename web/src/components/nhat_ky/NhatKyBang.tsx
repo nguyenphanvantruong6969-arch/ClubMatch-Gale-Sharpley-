@@ -17,7 +17,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
   tx: Dich;
   coMa: (khoa: string) => boolean;
 }) {
-  const nhan = (loai: "hanhDong" | "doiTuong", ma: string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : tx("maKhac", { ma }));
+  const nhan = (loai: "hanhDong" | "doiTuong", ma: string, tx: (k: string, v?: Record<string, string>) => string) => (coMa(`${loai}.${ma}`) ? tx(`${loai}.${ma}`) : tx("maKhac", { ma }));
   return (
     <>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s-md)", alignItems: "flex-start" }}>
@@ -26,7 +26,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
           <label htmlFor="nk-action">{tx.giu("loc.hanhDong")}{tx.chon((tx) => [tx("loc.tatCa"), ...HANH_DONG.map((a) => tx(`hanhDong.${a}`))])}</label>
           <select id="nk-action" name="action" defaultValue={loc.action}>
             <option value="">{tx("loc.tatCa")}</option>
-            {HANH_DONG.map((a) => <option key={a} value={a}>{nhan("hanhDong", a)}</option>)}
+            {HANH_DONG.map((a) => <option key={a} value={a}>{nhan("hanhDong", a, tx)}</option>)}
           </select>
         </div>
         <div className="field"><label htmlFor="nk-tu">{tx.giu("loc.tu")}</label><input id="nk-tu" name="tu" type="date" defaultValue={loc.tu} /></div>
@@ -44,7 +44,7 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
             return (
               <details key={d.id} className="hang-gap">
                 <summary>
-                  <span>{nhan("hanhDong", d.action)}, {nhan("doiTuong", d.entity)}</span>
+                  <span>{tx.ghep((tx) => `${nhan("hanhDong", d.action, tx)}, ${nhan("doiTuong", d.entity, tx)}`)}</span>
                   <span className="hang-gap-tt">{tx.doan((tx) => <><time dateTime={d.at}>{gioVnDayDu(d.at)}</time>, {d.actor_id ? tx("nguoiLam", { ma: rutMa(d.actor_id) }) : tx("heThong")}</>)}</span>
                 </summary>
                 <div className="hang-gap-than">

@@ -30,14 +30,13 @@ export default async function Page({ params }: { params: Promise<{ term: string 
   const d = r.data;
   const daDangNhap = !!(await layToken());
   const fmt = ngayGio(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
-  const giaiDoan = t.has(`giaiDoan.${d.giai_doan}` as never) ? t(`giaiDoan.${d.giai_doan}` as never) : d.giai_doan;
   return (
     <div className="wrap page">
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
         <p className="muted">{d.truong ? `${d.truong} · ${d.hoc_ky}` : d.hoc_ky}</p>
         <p className="lede">{t.giu("lede")}</p>
-        <p className="muted">{t.giu("giaiDoanNay", { gd: giaiDoan })}</p>
+        <p className="muted">{t.ghep((t) => t("giaiDoanNay", { gd: t.has(`giaiDoan.${d.giai_doan}` as never) ? t(`giaiDoan.${d.giai_doan}` as never) : d.giai_doan }))}</p>
       </div>
 
       <section className="section" aria-labelledby="cam-ket">

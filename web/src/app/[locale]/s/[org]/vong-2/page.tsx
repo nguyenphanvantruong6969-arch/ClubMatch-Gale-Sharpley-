@@ -78,7 +78,7 @@ export default async function Page({ params, searchParams }: {
         <>
           {d.trang_thai === "cong_bo" ? <ThongBao loai="info" tieuDe={b.giu("daCongBo")} />
             : !d.dang_mo ? <ThongBao loai="info" tieuDe={b.giu("daDong")} />
-            : d.het_han ? <p className="muted">{b.giu("hanNop", { han: fmt(d.het_han) })}</p> : null}
+            : d.het_han ? <p className="muted">{b.ghep((b, l) => b("hanNop", { han: fmt(d.het_han, l) }))}</p> : null}
           {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b.giu("khongCo")} /> : (
             <div className="d-luoi">
               {d.ngay.map((n, i) => (
@@ -105,7 +105,7 @@ export default async function Page({ params, searchParams }: {
               </ul>
             )
           ) : !dd.dang_mo ? <ThongBao loai="info" tieuDe={b.giu("doiClb.daDong")} />
-            : dd.het_han ? <p className="muted">{b.giu("hanNop", { han: fmt(dd.het_han) })}</p> : null}
+            : dd.het_han ? <p className="muted">{b.ghep((b, l) => b("hanNop", { han: fmt(dd.het_han, l) }))}</p> : null}
           {dd.trang_thai !== "cong_bo" && (dd.ngay.length === 0
             ? <ThongBao loai="info" tieuDe={dd.da_doi ? b.giu("doiClb.daDoiTrongKy") : b.giu("doiClb.khongThuocDien")} />
             : <div className="d-luoi">{dd.ngay.map((n, i) => (

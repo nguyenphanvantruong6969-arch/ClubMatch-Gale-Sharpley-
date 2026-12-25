@@ -48,7 +48,7 @@ export default async function Page({ params, searchParams }: {
   const sp = await searchParams;
   const phamVi: PhamViVong2 = sp.pv === "doi_clb" ? "doi_clb" : "chua_co_cho";
   const tq = await docTongQuanVong2(p.rest, term, phamVi);
-  if (!tq.ok || !tq.data) return <TrangCan tieuDe={b.giu("admin.tieuDe")} noiDung={moTaLoi((k, v) => dich(k, v), tq.errors[0], coMa)} />;
+  if (!tq.ok || !tq.data) return <TrangCan tieuDe={b.giu("admin.tieuDe")} noiDung={dich.ghep((dich) => moTaLoi(dich, tq.errors[0], coMa))} />;
   const d = tq.data;
   const phase = hk.data.phase;
   const duocPhep = (GIAI_DOAN_VONG2 as readonly string[]).includes(phase);

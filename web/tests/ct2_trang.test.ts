@@ -12,6 +12,7 @@ vi.mock("server-only", () => ({}));
 const dich = (locale: string, namespace: string) =>
   createTranslator({ locale, messages: (locale === "vi" ? viMsg : en) as never, namespace: namespace as never, onError: (e: Error) => { throw e; } });
 vi.mock("next-intl/server", () => ({
+  getMessages: async () => ({}),
   getLocale: async () => ngonNgu,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) => dich(locale, namespace),
 }));

@@ -63,12 +63,12 @@ export default async function Page({ params, searchParams }: {
         : <ThongBao loai="err" tieuDe={loiChu(flash.loi)} />)}
       <p className="lede">{t.giu("lede")}</p>
       {d.trang_thai === "chua_cong_bo" && <ThongBao loai="info" tieuDe={t.giu("chuaCongBo")} />}
-      {d.trang_thai === "chua_mo" && <ThongBao loai="info" tieuDe={t.giu("chuaMo", { ngay: ngay(d.mo) })} />}
-      {d.trang_thai === "da_dong" && <ThongBao loai="info" tieuDe={t.giu("daDong", { ngay: ngay(d.dong) })} />}
+      {d.trang_thai === "chua_mo" && <ThongBao loai="info" tieuDe={t.ghep((t, l) => t("chuaMo", { ngay: ngay(d.mo, l) }))} />}
+      {d.trang_thai === "da_dong" && <ThongBao loai="info" tieuDe={t.ghep((t, l) => t("daDong", { ngay: ngay(d.dong, l) }))} />}
       {d.clb.length === 0 && d.trang_thai !== "chua_cong_bo" && <p className="muted">{t.giu("khongCoClb")}</p>}
       {d.trang_thai === "dang_mo" && (
         <>
-          <p className="muted">{t.giu("hanDong", { ngay: ngay(d.dong) })}</p>
+          <p className="muted">{t.ghep((t, l) => t("hanDong", { ngay: ngay(d.dong, l) }))}</p>
           <div className="d-luoi">
           {d.clb.map((c) => (
             <KhaoSatForm key={c.club_id} chinh={c.club_id === (d.clb.find((x) => !x.da_tra_loi) ?? d.clb[0]).club_id} locale={locale} org={org} termId={hk.data!.id} clb={c}

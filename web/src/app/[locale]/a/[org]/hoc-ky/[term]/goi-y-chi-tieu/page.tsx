@@ -61,5 +61,5 @@ async function KhoiGoiY({ rest, token, locale, term }: { rest: Rest; token: stri
   const kq = goc ? await tinhGoiY({ rest, token }, term, goc, null) : null;
   if (kq?.ok && kq.data) return <GoiYChiTieu d={kq.data} g={g} thu={thuThayDoi} an={{ locale, term }} />;
   const l = kq ? kq.errors[0] ?? { code: "loi_chung", params: {} } : { code: "chua_cau_hinh", params: {} };
-  return <ThongBao loai="err" tieuDe={l.code === "khong_tim_thay" ? t.giu("goiYChiTieu.khongCoGoi") : moTaLoi((k, v) => t(k as never, v as never), l, (k) => t.has(k as never))} />;
+  return <ThongBao loai="err" tieuDe={l.code === "khong_tim_thay" ? t.giu("goiYChiTieu.khongCoGoi") : t.ghep((t) => moTaLoi(t as never, l, (k) => t.has(k as never)))} />;
 }

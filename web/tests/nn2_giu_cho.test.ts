@@ -5,7 +5,7 @@ import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createTranslator } from "next-intl";
 import ts from "typescript";
-import { coGiu, giuChu, type Dich } from "@/i18n/giu_cho";
+import { banDichKia, coGiu, giuChu, type Dich } from "@/i18n/giu_cho";
 import { ngayGio } from "@/i18n/ngay_gio";
 
 // NN2 (Truong, 2026-12-25): «các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa».
@@ -28,12 +28,17 @@ describe("NN2: ô chữ chừa chỗ cho ngôn ngữ kia", () => {
     expect(ve(dich("vi").giu("chiVi"))).toBe("<p>Chỉ có tiếng Việt</p>");
     expect(giuChu("a", null)).toBe("a");
   });
-  it("câu có chữ đậm giữ nguyên thẻ, bản kia chỉ là chữ", () => {
-    expect(ve(dich("vi").giu("dam", { n: 3, b: (c: ReactNode) => createElement("b", null, c) }))).toBe('<p><chu-n data-kia="3 students"><chu-t>Có <b>3</b> em</chu-t></chu-n></p>');
+  it("câu có chữ đậm vẽ đủ cả bản kia, ẩn", () => {
+    expect(ve(dich("vi").giu("dam", { n: 3, b: (c: ReactNode) => createElement("b", null, c) }))).toBe('<p><chu-n><chu-t>Có <b>3</b> em</chu-t><chu-b aria-hidden="true" inert=""><b>3</b> students</chu-b></chu-n></p>');
   });
   it("chữ ghép chạy một lần cho mỗi ngôn ngữ; đoạn có liên kết thì bản kia không đọc, không bấm được", () => {
     expect(ve(dich("vi").ghep((t, l) => `${t("luu")}, ${l}`))).toBe('<p><chu-n data-kia="Save changes, en"><chu-t>Lưu, vi</chu-t></chu-n></p>');
     expect(ve(dich("vi").doan((t) => createElement("a", { href: "/x" }, t("luu"))))).toContain('<chu-b aria-hidden="true" inert=""><a href="/x">Save changes</a></chu-b>');
+  });
+  it("số nhiều theo đúng ngôn ngữ kia", () => {
+    const tin = { _kia: { x: { buoi: "{n, plural, one {# session} other {# sessions}}" } } };
+    expect((banDichKia(tin, "vi", "x") as (k: string, v: object) => string)("buoi", { n: 1 })).toBe("1 session");
+    expect(banDichKia({}, "vi")).toBeNull();
   });
   it("ngày giờ và ô chọn cũng chừa chỗ", () => {
     const ngay = ngayGio("vi", { dateStyle: "long", timeZone: "UTC" });

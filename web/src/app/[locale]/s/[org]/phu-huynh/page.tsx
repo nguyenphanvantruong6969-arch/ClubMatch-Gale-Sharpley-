@@ -68,7 +68,7 @@ export default async function Page({ params, searchParams }: {
             {ma.map((m) => (
               <li key={m.id} className="notice-item">
                 <p className="notice-text"><strong className="invite-code">{hienMa(m.ma)}</strong></p>
-                <p className="muted">{t.giu("ma.hetHan", { ngay: ngay(m.het_han) })}</p>
+                <p className="muted">{t.ghep((t, l) => t("ma.hetHan", { ngay: ngay(m.het_han, l) }))}</p>
                 <form action={huyMaAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("id", m.id)}
                   <NutGui className="link-btn">{t.giu("ma.huy")}</NutGui>
@@ -94,7 +94,7 @@ export default async function Page({ params, searchParams }: {
             {phu_huynh.map((x) => (
               <li key={x.user_id} className="notice-item">
                 <p className="notice-text"><strong>{x.ten || x.email || t.giu("ds.khongTen")}</strong>{x.ten && x.email ? <span className="muted"> · {x.email}</span> : null}</p>
-                {x.tu && <p className="muted">{t.giu("ds.tu", { ngay: ngay(x.tu) })}</p>}
+                {x.tu && <p className="muted">{t.ghep((t, l) => t("ds.tu", { ngay: ngay(x.tu, l) }))}</p>}
                 <form action={goPhuHuynhAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("phu_huynh", x.user_id)}{an("hoc_sinh", p.uid)}
                   <NutGui className="link-btn">{t.giu("ds.go")}</NutGui>

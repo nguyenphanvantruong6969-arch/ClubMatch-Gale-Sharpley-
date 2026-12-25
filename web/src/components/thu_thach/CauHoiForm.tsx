@@ -72,7 +72,7 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
           </fieldset>
         </>
       )}
-      <MoKhiSai ten={t("cau.tuyChon")}>
+      <MoKhiSai ten={t.giu("cau.tuyChon")}>
         <div className="field">
           <label htmlFor={id("nhom")}>{t.giu("cau.nhom")}</label>
           <input id={id("nhom")} name="nhom" type="text" defaultValue={cau?.bankGroup ?? ""} maxLength={64} disabled={khoa} />

@@ -14,10 +14,22 @@
 //   <label>{t.giu("lop")}{t.chon((t) => [t("moiLop")])}</label><select>…   ô chọn không co giãn theo ngôn ngữ
 //   {t.doan((t) => <>{t("moTa")} <Link …>{t("xem")}</Link></>)}   đoạn văn có liên kết hoặc chữ đậm ở giữa
 import { createElement, type ReactNode } from "react";
+import { createTranslator } from "next-intl";
 
 /** Nhóm chứa chữ của ngôn ngữ kia trong `messages` (request.ts và tin_nhan_khach.ts đưa vào). */
 export const KIA = "_kia";
 export const ngonNguKia = (l: string) => (l === "vi" ? "en" : "vi");
+
+const sanCo = new WeakMap<object, Map<string, unknown>>();
+/** Hàm dịch của ngôn ngữ kia, với luật số nhiều của chính nó («1 session», không phải «1 sessions»). Không có chữ của ngôn ngữ kia thì null. */
+export function banDichKia(tin: unknown, l: string, namespace = ""): unknown {
+  const messages = (tin as Record<string, object> | undefined)?.[KIA];
+  if (!messages) return null;
+  const kho = sanCo.get(messages) ?? new Map<string, unknown>(), khoa = `${l} ${namespace}`;
+  sanCo.set(messages, kho);
+  if (!kho.has(khoa)) kho.set(khoa, createTranslator({ locale: ngonNguKia(l), messages, namespace: namespace || undefined, onError: () => {} } as never));
+  return kho.get(khoa);
+}
 
 /** Hai bản chữ của cùng một ô. Giống nhau thì trả luôn chữ, không thêm gì. */
 export function giuChu(chu: ReactNode, kia: string | null | undefined): ReactNode {
@@ -73,8 +85,8 @@ export function coGiu<T>(t: T, kia: unknown = null, l = "vi"): CoGiu<T> {
     const coHam = Object.values(thamSo ?? {}).some((v) => typeof v === "function");
     const chu = coHam ? goc.rich(khoa, thamSo) : goc(khoa, thamSo);
     if (!co(khoa)) return chu;
-    // Thẻ trong câu (đậm, liên kết): chỉ cần chữ của nó để đo chỗ.
-    if (coHam) return giuChu(chu, khac!.markup(khoa, Object.fromEntries(Object.entries(thamSo!).map(([k, v]) => [k, typeof v === "function" ? (c: string) => c : v]))));
+    // Có thẻ trong câu (đậm, liên kết, xuống dòng): vẽ đủ cả bản kia, vì chữ đậm rộng hơn chữ thường.
+    if (coHam) return giuDoan(chu, khac!.rich(khoa, thamSo));
     return giuChu(chu, khac!(khoa, thamSo));
   };
   return moi;
