@@ -389,10 +389,12 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    translated text or an address as a React `key` (the element would be rebuilt); keep codes in state, not sentences that are shown on screen.
    `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
    **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms). The words being read stay fully readable
-   until all the new ones have arrived; then the old words dissolve (90 ms), the new ones come up (200 ms), and any block whose place changes
+   until all the new ones have arrived; then the old words dissolve (110 ms) and the new ones rise 8 px into place (240 ms each) as a wave that spreads
+   from the VI / EN switch (at most 180 ms from the nearest word to the farthest), like the theme that opens from its own button. Truong tried a quieter version
+   on 2026-12-25 and could not tell it from an instant change, so it must stay plainly visible. Any block whose place changes
    glides up or down to it (240 ms) instead of jumping; never sideways, which would widen the page on a phone. Only words fade: button fills, boxes and pictures hold still. Gliding blocks are already on screen, so they
    start and end gently (ease-in-out), not ease-out as in L17. Only `opacity`, `translate` and, inside buttons, text `color` are animated. With reduced
-   motion the words change at once. Fonts for both scripts load while the browser is idle, so a switch never waits for a font.
+   motion nothing moves and there is no wave: the words only fade out (90 ms) and in (150 ms) where they are. Fonts for both scripts load while the browser is idle, so a switch never waits for a font.
    `web/src/lib/ngon_ngu/muot.ts`; `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible
    when they change, no block moving more than 12 px in one frame, no font loaded after the press.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.

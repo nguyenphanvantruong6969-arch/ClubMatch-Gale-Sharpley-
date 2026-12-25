@@ -1,20 +1,18 @@
 // NN2: đo độ mượt khi bấm VI / EN bằng Chromium thật trên bản đã build.
-//   node scripts/do-muot-ngon-ngu.mjs http://localhost:3000 [--quay thu-muc]
+//   node scripts/do-muot-ngon-ngu.mjs http://localhost:3000 [--chi-do]
 // Mỗi khung hình ghi lại: nút, chữ, độ đậm của chữ và chỗ đứng của các khối đang thấy. In ra: bao lâu thì nút phản ứng, bao lâu thì chữ mới
 // tới, lúc thay chữ thì chữ cũ còn đậm bao nhiêu, khối nhảy xa nhất trong MỘT khung, khung chậm nhất, tệp phông chữ phải tải sau khi bấm.
 // Thoát 1 khi vượt mức ở `MUC` (DESIGN.md mục 7). `--chi-do`: chỉ in, không xét.
-import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 
 const goc = process.argv[2] ?? "http://localhost:3000";
 const chiDo = process.argv.includes("--chi-do");
-const quay = process.argv.includes("--quay") ? process.argv[process.argv.indexOf("--quay") + 1] : null;
 const CO = [{ ten: "1280", viewport: { width: 1280, height: 800 } }, { ten: "360", viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true }];
 const MAY = [{ ten: "thường", cpu: 1 }, { ten: "chậm", cpu: 4, mang: { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 90_000 } }];
 /** Máy chậm chỉ đo trang nhiều phần tử nhất và trang nhiều chữ nhất, để cả lượt đo khoảng một phút. */
 const TRANG = [["/", "/en", true], ["/quyen-rieng-tu", "/en/privacy", true], ["/demo", "/en/demo"], ["/hoi-dap", "/en/faq"]];
 /** Nút phản ứng (ms); độ đậm của chữ lúc thay (0 tới 1); bước nhảy của một khối trong một khung (px, máy thường); phông tải sau khi bấm; chữ mờ quá nửa trong bao lâu (ms). */
-const MUC = { nut: 100, dam: 0.2, nhay: 12, phong: 0, mo: { thường: 200, chậm: 450 } };
+const MUC = { nut: 100, dam: 0.2, nhay: 12, phong: 0, mo: { thường: 350, chậm: 650 } };
 
 const may = await chromium.launch();
 const loi = [];
@@ -114,31 +112,20 @@ async function lienTuc(co, m) {
   await ctx.close();
 }
 
-/** Người chọn giảm chuyển động: chữ thay ngay, không hiệu ứng nào chạy. */
+/** Người chọn giảm chuyển động: chữ chỉ mờ rồi hiện tại chỗ, không gì dịch chuyển, mỗi nửa không quá 150 ms. */
 async function giamChuyenDong(co) {
   const { ctx, t } = await mo(co, MAY[0], { reducedMotion: "reduce" });
   await t.goto(`${goc}/hoi-dap`, { waitUntil: "load" });
   await t.waitForTimeout(500);
   const o = await nut(t, "en");
-  await t.evaluate(() => { window.__chay = 0; const g = Element.prototype.animate; Element.prototype.animate = function (...a) { window.__chay++; return g.apply(this, a); }; });
+  await t.evaluate(() => { window.__chay = 0; const g = Element.prototype.animate; window.__sai = 0; Element.prototype.animate = function (k, o) { window.__chay++; if (/translate|transform|scale/.test(JSON.stringify(k)) || o.duration > 150 || o.delay) window.__sai++; return g.call(this, k, o); }; });
   await bam(t, o);
   await t.waitForFunction(() => document.documentElement.lang === "en");
   await t.waitForTimeout(100);
-  const n = await t.evaluate(() => window.__chay);
-  if (n) loi.push(`${co.ten} giảm chuyển động: vẫn chạy ${n} hiệu ứng`);
-  console.log(`${n ? "TRƯỢT" : "ổn   "} ${co.ten} giảm chuyển động: ${n} hiệu ứng`);
+  const [n, sai] = await t.evaluate(() => [window.__chay, window.__sai]);
+  if (sai || !n) loi.push(`${co.ten} giảm chuyển động: ${sai} hiệu ứng có dịch chuyển hoặc quá dài, tổng ${n}`);
+  console.log(`${sai || !n ? "TRƯỢT" : "ổn   "} ${co.ten} giảm chuyển động: ${n} hiệu ứng mờ, ${sai} có dịch chuyển hoặc quá dài`);
   await ctx.close();
-}
-
-async function quayPhim(co, duong) {
-  const { ctx, t } = await mo(co, MAY[0], { recordVideo: { dir: quay, size: co.viewport } });
-  await t.goto(goc + duong, { waitUntil: "load" });
-  await t.waitForTimeout(1200);
-  await nut(t, "en");
-  for (const l of ["en", "vi", "en", "vi"]) { await bam(t, await nut(t, l)); await t.waitForTimeout(1200); }
-  const v = t.video();
-  await ctx.close();
-  await v.saveAs(`${quay}/${co.ten}${duong.replaceAll("/", "-")}.webm`);
 }
 
 try {
@@ -148,7 +135,6 @@ try {
     await lienTuc(co, m);
   }
   await giamChuyenDong(CO[0]);
-  if (quay) { mkdirSync(quay, { recursive: true }); await quayPhim(CO[0], "/demo"); await quayPhim(CO[1], "/hoi-dap"); }
 } finally {
   await may.close();
 }
