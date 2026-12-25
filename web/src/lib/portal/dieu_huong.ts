@@ -14,13 +14,16 @@ export type Flash = { ok: string; params: Record<string, string | number> } | { 
 
 const OK_HOP_LE = new Set(["ketQuaTao", "ketQuaSaoChep", "ketQuaChuyen", "ketQuaLuu", "daThemBuoiHk", "daXoaBuoiHk", "daThemClb", "daDuyetClb", "daGanGv", "daGoGv", "daTaoNhom", "daDatClbNhom", "daThemVaoNhom", "daBotKhoiNhom", "ketQuaNhac", "daYeuCauXoa", "daHuyXoa", "daMoKhoa", "daDongMoKhoa", "daGanNguoiCham", "daChamBai", "thuThachDaLuu", "cauDaLuu", "cauDaXoa", "daNhap", "thuThachDaXoa", "daKyThoaThuan", "tvDaDuyet", "tvDaTuChoi", "tvDaTaoMa", "tvDaXoaMa", "tvDaLuuTenMien", "daBatChiDoc", "daTatChiDoc", "tvDaLuuLop", "daXepThu", "daChonLanXep", "daGuiPhanHoi", "daGuiKhieuNai", "daXuLyKhieuNai", "daNhanLoiMoi", "daTuChoiLoiMoi", "daTraCho", "daMoiTiepTheo", "daLuuDiemDanh", "daTraChoDoVang", "daLuuLich", "daTaoMaPhuHuynh", "daHuyMaPhuHuynh", "daGoLienKet", "daLienKetCon", "daGuiDonTruong", "daRutDonTruong", "daDuyetTruong", "daTuChoiTruong", "daGuiVong2", "daMoVong2", "daDongVong2", "daXepVong2", "daCongBoVong2", "daGuiKhaoSat", "daDoiChoTay", "daBoChoTay", "daDangThongBao", "daXoaThongBao", "daTangCho", "daThemBanGiao", "daSuaBanGiao", "daXoaBanGiao", "daNoiHoSo", "daTachHoSo", "daGhiBuoi", "daBaoNghi", "daMoLaiBuoi", "daGoNghi", "daDoiPhong", "buoiKhongDoi", "daDatBanCanSu", "daBoBanCanSu", "daGuiNhap", "daBoNhap", "daXacNhanThamGia", "daHuyXacNhan", "daDeXuatSuKien", "daDuyetSuKien", "daTuChoiSuKien", "daHuySuKien", "daTongKet", "daDangKySuKien", "daHuyDangKy", "daXoaBuoi", "daLuuGioiThieu", "daBatXemTruoc", "daTatXemTruoc"]);
 
+/** Tên tham số trong câu chữ có cả chữ hoa (`giaiDoan`). Bỏ mất một tham số thì trang in ra mã thô của câu (SL1). */
+const TEN_THAM_SO = /^[a-zA-Z][a-zA-Z0-9_]{0,23}$/;
+
 function thamSo(p: unknown): Record<string, string | number> {
   const ra: Record<string, string | number> = {};
   if (typeof p !== "string" || p.length > 600) return ra;
   try {
     const o = JSON.parse(p) as Record<string, unknown>;
     for (const [k, v] of Object.entries(o)) {
-      if (/^[a-z_]{1,24}$/.test(k) && (typeof v === "string" || typeof v === "number")) ra[k] = typeof v === "string" ? v.slice(0, 120) : v;
+      if (TEN_THAM_SO.test(k) && (typeof v === "string" || typeof v === "number")) ra[k] = typeof v === "string" ? v.slice(0, 120) : v;
     }
   } catch {
     /* tham số hỏng: bỏ qua */

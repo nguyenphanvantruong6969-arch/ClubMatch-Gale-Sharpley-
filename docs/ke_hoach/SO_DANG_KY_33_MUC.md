@@ -914,3 +914,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 ## NN1 (web) — Một trang, hai ngôn ngữ (thêm 25/12/2026; Truong: «can we made the en / vi in the same website?»)
 - **NN1** — VI và EN dùng chung một cây trang: bấm đổi thì chỉ chữ đổi, trạng thái còn nguyên, nhớ lựa chọn (M).
 - **NN2** — Đổi VI / EN mượt hơn và mọi phần tử đứng yên: vệt chọn trượt, chữ tan rồi hiện tại chỗ, ô chữ chừa sẵn chỗ cho bản dài hơn, phông tải sẵn (S; Truong: «mượt mà hơn», «đồng bộ vị trí cho dù bất cứ ngôn ngữ nào»).
+
+## SL1 (web) — Lỗi sau đăng nhập (thêm 25/12/2026; Truong: «oke fix all of the bugs»)
+- **SL1** — Trang Thông báo, mã thô sau khi chuyển giai đoạn, bảng cookie che nút, tên cột trong nhật ký, nút Tiếp tục khi chưa chọn; kèm bộ kiểm mở mọi trang sau đăng nhập trong CI (S).
