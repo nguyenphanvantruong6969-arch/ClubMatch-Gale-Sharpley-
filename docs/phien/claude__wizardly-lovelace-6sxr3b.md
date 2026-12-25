@@ -12,15 +12,12 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] TH1 merged: PR 163 (c55b768a)
 - [x] BN1 protocol and coder session
 - [x] BN1 UI audit (passed, head d9536250)
-- [ ] BN1 merged
+- [x] BN1 merged: PR 164 (4228e36c)
 
-## Current state (2026-12-24, about 07:45 UTC)
-- XT1 (PR 162), GV1 (PR 161) and TH1 (PR 163) are all merged into main.
-- BN1 (cancel a session / change room, `BN1_GIAO_THUC.md`): PR 164 on `claude/bn1-bao-nghi-buoi`, coder session_01YVAyu1AGC8wkvxDkawq9PB. UI PASS given for d9536250; it still holds for head 7d003ddc (main with DR1 merged in,
-  BN1 screens unchanged). CI rerunning. The coder's merge call was blocked by the permission check; Truong was asked here, no answer yet.
-- Migrations not run on any Neon branch: `20261224140000_xt1_xem_truoc_clb.sql`, then `20261225120000_th1_buoi_toi.sql`, then `20261226120000_bn1_nghi_buoi.sql` (in PR 164).
-  DR1 (another session, PR 167) added `20261225130000_dr1_nhom_du_tru_clb.sql`, which sorts between TH1's and BN1's.
-- Status lines in TIEN_DO and the registry are updated on this branch only; they reach main with the next item's PR.
+## Current state (2026-12-25, about 00:55 UTC)
+- XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. No item of this planner session is in progress. main is at d3ce3b4b, CI green.
+- Migrations: TIEN_DO records XT1, DT2, DT3, TH1 and BN1 as run on the main Neon branch (24/12). Check DR1 (another session) in TIEN_DO.
+- Later UI work by other sessions (BN2, GG1, GG2, PX27 to PX32) changed these screens after the audits here.
 
 ## Sessions
 - TH1 coder: session_01YVAyu4BDadkJipZVPXrvdf
@@ -37,13 +34,13 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. If Truong approves: check PR 164 is green, without conflict and has no new screen changes, then merge that head and tell the coder.
-2. After BN1: school-wide days off set by the admin is the natural follow-up (left out of BN1).
+1. Wait for Truong to choose the next item.
+2. Suggested: school-wide days off set by the admin (left out of BN1).
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
 ## Needs Truong
-- Run the XT1 and TH1 migrations on a Neon test branch, then on main; then switch the preview on in the term page (before OPEN).
+- Switch the club preview on in the term page before OPEN. Try the new pages with real teachers and students.
 
 ## Files touched
 - docs/phien/{XT1,GV1,TH1}_GIAO_THUC.md: protocols
@@ -64,3 +61,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-24 | Opus | BN1 UI audit round 1: 4 blocks, 4 notes | Waiting for the new head |
 | 2026-12-24 | Opus | BN1 UI audit round 2: pass for d9536250 | Waiting for CI and the merge |
 | 2026-12-24 | Opus | Checked the BN1 head after main was merged in | Waiting for CI and Truong's approval |
+| 2026-12-25 | Opus | BN1 merged; state updated | Waiting for the next item |
