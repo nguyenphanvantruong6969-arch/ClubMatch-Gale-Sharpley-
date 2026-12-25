@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import { cookies } from "next/headers";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { boQuaGan, ganGoogle } from "@/app/[locale]/vao/gan_actions";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN, LOI_GAN } from "@/lib/ma_ca_nhan/cookie";
@@ -17,16 +17,16 @@ export default async function GoiYGan({ locale, ve }: { locale: string; ve: stri
   const loi = (LOI_GAN as readonly string[]).find((x) => x === store.get(COOKIE_GAN_LOI)?.value);
   return (
     <aside className="wrap notice notice-info goi-y-gan" aria-labelledby="goi-y-gan-tieu-de">
-      <p id="goi-y-gan-tieu-de"><strong>{t("tieuDe")}</strong> {t("moTa")}</p>
-      {loi ? <ThongBao loai="err" tieuDe={tl(loi as never)} /> : null}
+      <p id="goi-y-gan-tieu-de"><strong>{t.giu("tieuDe")}</strong> {t("moTa")}</p>
+      {loi ? <ThongBao loai="err" tieuDe={tl.giu(loi as never)} /> : null}
       <div className="row-actions">
         <form action={ganGoogle}>
           <input type="hidden" name="ve" value={ve} />
-          <NutGui className="btn btn-primary">{t("ganGoogle")}</NutGui>
+          <NutGui className="btn btn-primary">{t.giu("ganGoogle")}</NutGui>
         </form>
         <form action={boQuaGan}>
           <input type="hidden" name="ve" value={ve} />
-          <NutGui className="link-btn">{t("deSau")}</NutGui>
+          <NutGui className="link-btn">{t.giu("deSau")}</NutGui>
         </form>
       </div>
     </aside>

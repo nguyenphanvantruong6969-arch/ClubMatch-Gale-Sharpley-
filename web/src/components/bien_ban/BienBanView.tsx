@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import NutIn from "@/components/chu_nhiem/NutIn";
 import { nguonQuyetDinh, type BienBan } from "@/lib/phan_bo/bien_ban";
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
@@ -16,34 +16,34 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
   ];
   return (
     <>
-      <div className="row-actions no-print"><NutIn nhan={t("inPdf")} /></div>
-      <p><span className={d.run.chosen_at ? "chip chip-ok" : "chip"}>{d.run.chosen_at ? t("chinhThuc", { luc: luc(d.run.chosen_at) }) : t("moPhong", { luc: luc(d.run.created_at) })}</span></p>
+      <div className="row-actions no-print"><NutIn nhan={t.giu("inPdf")} /></div>
+      <p><span className={d.run.chosen_at ? "chip chip-ok" : "chip"}>{d.run.chosen_at ? t.giu("chinhThuc", { luc: luc(d.run.chosen_at) }) : t.giu("moPhong", { luc: luc(d.run.created_at) })}</span></p>
       <section className="section" aria-labelledby="bb-chung">
         <table className="progress-table"><tbody>
           {hang.map(([k, v], i) => <tr key={i}><th scope="row">{k}</th><td>{v}</td></tr>)}
-          <tr><th scope="row">{t("hashVao")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.input_hash}</code></td></tr>
-          <tr><th scope="row">{t("hashRa")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.result_hash}</code></td></tr>
-          <tr><th scope="row">{t("dauVanTay")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.dau_van_tay ?? t("khongDauVanTay")}</code></td></tr>
+          <tr><th scope="row">{t.giu("hashVao")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.input_hash}</code></td></tr>
+          <tr><th scope="row">{t.giu("hashRa")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.result_hash}</code></td></tr>
+          <tr><th scope="row">{t.giu("dauVanTay")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.dau_van_tay ?? t("khongDauVanTay")}</code></td></tr>
         </tbody></table>
-        <p className="muted">{t("giaiThichHat")}</p>
+        <p className="muted">{t.giu("giaiThichHat")}</p>
       </section>
       <section className="section" aria-labelledby="bb-dem">
-        <h2 id="bb-dem">{t("dem")}</h2>
+        <h2 id="bb-dem">{t.giu("dem")}</h2>
         <table className="progress-table"><tbody>
-          <tr><th scope="row">{t("tongLuot")}</th><td>{d.tong.n}</td></tr>
-          <tr><th scope="row">{t("soEm")}</th><td>{d.tong.so_em}</td></tr>
-          <tr><th scope="row">{t("daXep")}</th><td>{n.daXep}</td></tr>
-          <tr><th scope="row">{t("nhoDuLieu")}</th><td>{n.nhoDuLieu}</td></tr>
-          <tr><th scope="row">{t("nhoBocTham")}</th><td>{t("pt", { n: n.nhoBocTham, pt: phanTramChu(locale, n.nhoBocThamTi) })}</td></tr>
-          <tr><th scope="row">{t("chamBocTham")}</th><td>{t("pt", { n: n.chamBocTham, pt: phanTramChu(locale, n.chamBocThamTi) })}</td></tr>
-          <tr><th scope="row">{t("chuaCo")}</th><td>{d.tong.chua_co}</td></tr>
+          <tr><th scope="row">{t.giu("tongLuot")}</th><td>{d.tong.n}</td></tr>
+          <tr><th scope="row">{t.giu("soEm")}</th><td>{d.tong.so_em}</td></tr>
+          <tr><th scope="row">{t.giu("daXep")}</th><td>{n.daXep}</td></tr>
+          <tr><th scope="row">{t.giu("nhoDuLieu")}</th><td>{n.nhoDuLieu}</td></tr>
+          <tr><th scope="row">{t.giu("nhoBocTham")}</th><td>{t.giu("pt", { n: n.nhoBocTham, pt: phanTramChu(locale, n.nhoBocThamTi) })}</td></tr>
+          <tr><th scope="row">{t.giu("chamBocTham")}</th><td>{t.giu("pt", { n: n.chamBocTham, pt: phanTramChu(locale, n.chamBocThamTi) })}</td></tr>
+          <tr><th scope="row">{t.giu("chuaCo")}</th><td>{d.tong.chua_co}</td></tr>
         </tbody></table>
-        <p className="muted">{t("ghiChuDem")}</p>
+        <p className="muted">{t.giu("ghiChuDem")}</p>
       </section>
       <section className="section" aria-labelledby="bb-ky">
-        <h2 id="bb-ky">{t("kyTen")}</h2>
+        <h2 id="bb-ky">{t.giu("kyTen")}</h2>
         <div className="row-actions" style={{ justifyContent: "space-between", minHeight: "7rem", alignItems: "flex-start" }}>
-          <p>{t("nguoiLap")}</p><p>{t("nguoiChungKien")}</p><p>{t("ngayKy")}: …… / …… / ……</p>
+          <p>{t.giu("nguoiLap")}</p><p>{t.giu("nguoiChungKien")}</p><p>{t("ngayKy")}: …… / …… / ……</p>
         </div>
       </section>
     </>

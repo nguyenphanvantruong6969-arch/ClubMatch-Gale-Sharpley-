@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { dangThongBaoAction, xoaThongBaoAction } from "@/app/[locale]/t/[org]/thong-bao-clb/actions";
 import { duyetNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -19,7 +19,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
 }) {
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const hh = h.long;
   const coMa = (k: string) => h.has(k as never);
   const club = d.clb.id;
   const mo = moChoGiaiDoan(d.term.phase);
@@ -31,16 +31,16 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
         <form action={dangThongBaoAction} className="form-grid">
           {chung}
           <div className="field">
-            <label htmlFor="tieu_de">{t("tieuDeNhan")}</label>
+            <label htmlFor="tieu_de">{t.giu("tieuDeNhan")}</label>
             <input id="tieu_de" name="tieu_de" type="text" required maxLength={TIEU_DE_MAX} />
           </div>
           <div className="field">
-            <label htmlFor="noi_dung">{t("noiDungNhan")}</label>
+            <label htmlFor="noi_dung">{t.giu("noiDungNhan")}</label>
             <textarea id="noi_dung" name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={5} />
-            <span className="hint">{t("goiY", { n: TOI_DA_24_GIO })}</span>
+            <span className="hint">{t.giu("goiY", { n: TOI_DA_24_GIO })}</span>
           </div>
           <div className="row-actions">
-            <NutGui className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} disabled={d.clb.so_em === 0}>{t("gui", { n: d.clb.so_em })}</NutGui>
+            <NutGui className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} disabled={d.clb.so_em === 0}>{t.giu("gui", { n: d.clb.so_em })}</NutGui>
           </div>
         </form>
   );
@@ -50,34 +50,34 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
       <LienKet className="crumb" href={ve.href}>← {ve.nhan}{term ? `, ${d.term.name}` : ""}</LienKet>
       <div className="page-head">
         <h1>{d.clb.name}</h1>
-        <p className="lede">{t("ledeClb", { n: d.clb.so_em })}</p>
+        <p className="lede">{t.giu("ledeClb", { n: d.clb.so_em })}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
-      {!mo && <ThongBao loai="info" tieuDe={t("chuaMo")} />}
+      <FlashView flash={flash} t={hh} coMa={coMa} />
+      {!mo && <ThongBao loai="info" tieuDe={t.giu("chuaMo")} />}
       <div className="hai-cot">
         <div className="cot-chinh">
       {nhap.length > 0 && (
         <section className="section" aria-labelledby="tb-nhap">
-          <h2 id="tb-nhap">{t("nhapCho", { n: nhap.length })}</h2>
+          <h2 id="tb-nhap">{t.giu("nhapCho", { n: nhap.length })}</h2>
           <ul className="notice-list">
             {nhap.map((x, i) => (
               <li key={x.id} className="notice-item">
-                <p className="muted">{t("nhapCua", { ten: x.tac_gia ?? "" })}</p>
+                <p className="muted">{t.giu("nhapCua", { ten: x.tac_gia ?? "" })}</p>
                 <form action={duyetNhapAction} className="form-grid">
                   {chung}{an("nhap", x.id)}{an("trang", "thongBao")}{term ? an("ve", "a") : null}
                   {/* Nút mặc định bị tắt: bấm Enter trong ô tiêu đề không gửi nháp đang sửa dở cho cả câu lạc bộ. */}
                   <button type="submit" disabled hidden aria-hidden="true" />
                   <div className="field">
-                    <label htmlFor={`td-${x.id}`}>{t("tieuDeNhan")}</label>
+                    <label htmlFor={`td-${x.id}`}>{t.giu("tieuDeNhan")}</label>
                     <input id={`td-${x.id}`} name="tieu_de" type="text" required maxLength={TIEU_DE_MAX} defaultValue={x.tieu_de} />
                   </div>
                   <div className="field">
-                    <label htmlFor={`nd-${x.id}`}>{t("noiDungNhan")}</label>
+                    <label htmlFor={`nd-${x.id}`}>{t.giu("noiDungNhan")}</label>
                     <textarea id={`nd-${x.id}`} name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={4} defaultValue={x.noi_dung} />
                   </div>
                   <div className="row-actions">
-                    {mo && <NutGui className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"} name="gui" value="1">{t("gui", { n: d.clb.so_em })}</NutGui>}
-                    <NutGui className="link-btn" name="gui" value="0" formNoValidate>{t("boNhap")}</NutGui>
+                    {mo && <NutGui className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"} name="gui" value="1">{t.giu("gui", { n: d.clb.so_em })}</NutGui>}
+                    <NutGui className="link-btn" name="gui" value="0" formNoValidate>{t.giu("boNhap")}</NutGui>
                   </div>
                 </form>
               </li>
@@ -87,7 +87,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
       )}
           {mo && (nhap.length > 0 ? (
             <div className="hang-gap-ds">
-              <HangGap nhom="tb" ten={t("viet")}>
+              <HangGap nhom="tb" ten={t.giu("viet")}>
           {bieuMau}
               </HangGap>
             </div>
@@ -99,8 +99,8 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
         </div>
         <div className="cot-phu">
           <section className="section" aria-labelledby="tb-gui">
-            <h2 id="tb-gui">{t("daGui")}</h2>
-            {d.thong_bao.length === 0 ? <p className="muted">{t("chuaGui")}</p> : (
+            <h2 id="tb-gui">{t.giu("daGui")}</h2>
+            {d.thong_bao.length === 0 ? <p className="muted">{t.giu("chuaGui")}</p> : (
               <div className="hang-gap-ds">
                 {d.thong_bao.map((x) => (
                   <details key={x.id} className="hang-gap hang-muc">
@@ -113,7 +113,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
                       {x.xoa_duoc && (
                         <form action={xoaThongBaoAction}>
                           {chung}{an("id", x.id)}
-                          <NutGui className="link-btn">{t("xoa")}</NutGui>
+                          <NutGui className="link-btn">{t.giu("xoa")}</NutGui>
                         </form>
                       )}
                     </div>

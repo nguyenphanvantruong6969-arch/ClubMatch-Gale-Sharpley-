@@ -1,3 +1,5 @@
+import { KIA } from "./giu_cho";
+
 /**
  * UI11: chỉ gửi xuống trình duyệt những nhóm bản dịch mà thành phần client thật sự dùng.
  * Trước đây `<NextIntlClientProvider>` ở layout gửi CẢ tệp messages (~115 KB) vào mọi trang, kể cả trang tĩnh.
@@ -22,9 +24,10 @@ export const NS_TRANG = {
 
 type Messages = Record<string, unknown>;
 
-/** Bản sao chỉ gồm các nhóm `ns` (nhóm không có thì bỏ qua). Không đổi `messages`. */
+/** Bản sao chỉ gồm các nhóm `ns` (nhóm không có thì bỏ qua), kèm đúng các nhóm đó của ngôn ngữ kia (NN2, `t.giu`). Không đổi `messages`. */
 export function chonTinNhan(messages: Messages, ns: readonly string[]): Messages {
   const ra: Messages = {};
   for (const k of ns) if (k in messages) ra[k] = messages[k];
+  if (messages[KIA]) ra[KIA] = chonTinNhan(messages[KIA] as Messages, ns);
   return ra;
 }

@@ -1,4 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangGiaoVienView, { type SoLieuClb } from "@/components/giao_vien/TrangGiaoVienView";
 import FlashView from "@/components/hoc_ky/Flash";
 import PhieuThietLapForm, { type NhanPhieu } from "@/components/hoc_ky/PhieuThietLapForm";
@@ -31,13 +32,13 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const tc = await getTranslations({ locale, namespace: "congTab" });
-  if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  if (!SLUG.test(org)) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   const [gan, chuNhiem, hk] = await Promise.all([
     p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`),
     p.rest.select<{ class_name: string }>("homeroom_class", `org_id=eq.${o.data.id}&user_id=eq.${p.uid}&select=class_name&limit=1`),
@@ -82,15 +83,15 @@ export default async function Page({ params, searchParams }: {
   const sa = (c: Clb) => c.setup_answers as Record<string, unknown>;
   return (
     <div className="wrap page portal">
-      <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc(k as never), coClbDangChay(xep))} />
+      <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc.giu(k), coClbDangChay(xep))} />
       <div className="page-head">
-        <h1>{t("giaoVien.title")}</h1>
-        {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t("giaoVien.lede")}</p>}
+        <h1>{t.giu("giaoVien.title")}</h1>
+        {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t.giu("giaoVien.lede")}</p>}
       </div>
       {flash && "ok" in flash && flash.ok === "ketQuaLuu"
-        ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
-        : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />}
-      {!gan.ok || !clbs.ok || !hk.ok ? <ThongBao loai="err" tieuDe={t("giaoVien.chuaTaiDuoc")} /> : (
+        ? <ThongBao loai="ok" tieuDe={t.giu("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
+        : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} />}
+      {!gan.ok || !clbs.ok || !hk.ok ? <ThongBao loai="err" tieuDe={t.giu("giaoVien.chuaTaiDuoc")} /> : (
         <TrangGiaoVienView
           d={{
             locale, org, xep, terms, nhan: tt, soLieu, nghi,

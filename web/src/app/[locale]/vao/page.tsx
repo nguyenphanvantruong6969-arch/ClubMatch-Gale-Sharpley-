@@ -1,4 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { Link } from "@/i18n/navigation";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import VaoForm from "@/components/vao/VaoForm";
@@ -17,14 +18,14 @@ export default async function Page() {
   return (
     <div className="wrap page auth-page">
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
       <TinNhanKhach ns={NS_TRANG.vao}>
         <VaoForm locale={locale} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} />
       </TinNhanKhach>
-      <p className="muted small">{t("matPhieu")}</p>
-      <p className="muted small"><Link href="/sign-in">{t("dangNhapEmail")}</Link></p>
+      <p className="muted small">{t.giu("matPhieu")}</p>
+      <p className="muted small"><Link href="/sign-in">{t.giu("dangNhapEmail")}</Link></p>
     </div>
   );
 }

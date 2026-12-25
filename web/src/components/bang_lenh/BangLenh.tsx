@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import Kbd from "@/components/ui/Kbd";
 import { cheDoTiep, datCheDo, docCheDo } from "@/lib/giao_dien/che_do";
 import { diChuyen, locMuc, type Muc } from "@/lib/bang_lenh/muc";
@@ -70,11 +70,11 @@ export default function BangLenh({ muc, onDong }: { muc: Muc[]; onDong: () => vo
           {ds.map((m, i) => (
             <li key={m.id} id={`${idDs}-${i}`} role="option" aria-selected={i === viTri} className="bl-opt" onClick={() => chay(m)} onMouseMove={() => setChon(i)}>
               <span>{m.nhan}</span>
-              <span className="bl-nhom">{t(m.nhom)}</span>
+              <span className="bl-nhom">{t.giu(m.nhom)}</span>
             </li>
           ))}
         </ul>
-        {ds.length === 0 ? <p className="muted bl-rong" role="status">{t("khongThay")}</p> : null}
+        {ds.length === 0 ? <p className="muted bl-rong" role="status">{t.giu("khongThay")}</p> : null}
         <p className="muted bl-goiy"><Kbd>↑</Kbd> <Kbd>↓</Kbd> {t("chon")} · <Kbd>Enter</Kbd> {t("mo")} · <Kbd>Esc</Kbd> {t("dong")}</p>
       </div>
     </dialog>

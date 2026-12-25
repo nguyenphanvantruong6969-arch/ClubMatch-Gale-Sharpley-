@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -30,13 +31,13 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
-  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const tt = t.long;
+  const hh = h.long;
+  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const tc = await docThuThach(p.rest, club);
-  if (!tc.ok || !tc.data || !(await laNguoiQuanLy(p.rest, tc.data.id))) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!tc.ok || !tc.data || !(await laNguoiQuanLy(p.rest, tc.data.id))) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const cauTho = await docCauHoi(p.rest, tc.data.id);
   const sp = await searchParams;
   const mau = Math.max(1, Math.min(999999, Number.parseInt(typeof sp.mau === "string" ? sp.mau : "1", 10) || 1));
@@ -46,21 +47,21 @@ export default async function Page({ params, searchParams }: {
   const goc = hrefCong(locale, `/t/${org}/thu-thach/${club}`);
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={goc}>← {t("xem.quayLai")}</LienKet>
+      <LienKet className="crumb" href={goc}>← {t.giu("xem.quayLai")}</LienKet>
       <div className="page-head">
-        <h1>{t("xem.title")}</h1>
-        <p><LienKet className="cham" href={`${hrefCong(locale, `/t/${org}/thu-thach/${club}/xem-thu`)}?mau=${mau + 1}`}>{t("xem.boKhac")}</LienKet></p>
+        <h1>{t.giu("xem.title")}</h1>
+        <p><LienKet className="cham" href={`${hrefCong(locale, `/t/${org}/thu-thach/${club}/xem-thu`)}?mau=${mau + 1}`}>{t.giu("xem.boKhac")}</LienKet></p>
       </div>
-      <ThongBao loai="info" tieuDe={t("xem.khongGhi")} />
-      {kq.loi.length > 0 && <ThongBao loai="err" tieuDe={t("xem.nganHangChuaDu")} muc={kq.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)))} />}
-      {kq.bo.length > 0 && <p className="muted">{t("xem.dauBai")}</p>}
+      <ThongBao loai="info" tieuDe={t.giu("xem.khongGhi")} />
+      {kq.loi.length > 0 && <ThongBao loai="err" tieuDe={t.giu("xem.nganHangChuaDu")} muc={kq.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)))} />}
+      {kq.bo.length > 0 && <p className="muted">{t.giu("xem.dauBai")}</p>}
       <ol className="xem-thu">
         {kq.bo.map((c) => (
           <li key={c.index} className="section">
             <p><strong>{c.stem}</strong></p>
             {c.kind === "mcq" && <ul>{c.options.map((o) => <li key={o.id}>{o.text}</li>)}</ul>}
-            {c.kind === "numeric" && <p className="muted">{t("xem.dienSo")}</p>}
-            {c.kind === "upload" && <p className="muted">{t("xem.nopMedia")}</p>}
+            {c.kind === "numeric" && <p className="muted">{t.giu("xem.dienSo")}</p>}
+            {c.kind === "upload" && <p className="muted">{t.giu("xem.nopMedia")}</p>}
           </li>
         ))}
       </ol>

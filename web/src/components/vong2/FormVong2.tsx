@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { guiVong2Action } from "@/app/[locale]/s/[org]/vong-2/actions";
 import type { NgayVong2, PhamViVong2 } from "@/lib/phan_bo/vong2";
 
@@ -18,9 +18,9 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
     <section className="section" aria-labelledby={id}>
       <h2 id={id}>{ngay.label}</h2>
       {doi && (
-        <p>{ngay.clb_hien_tai ? t("doiClb.dangHoc", { clb: ngay.clb_hien_tai.name }) : t("doiClb.daNha")}</p>
+        <p>{ngay.clb_hien_tai ? t.giu("doiClb.dangHoc", { clb: ngay.clb_hien_tai.name }) : t.giu("doiClb.daNha")}</p>
       )}
-      {ngay.clb.length === 0 ? <p className="muted">{doi ? t("doiClb.khongMo") : t("khongConCho")}</p> : (
+      {ngay.clb.length === 0 ? <p className="muted">{doi ? t.giu("doiClb.khongMo") : t.giu("khongConCho")}</p> : (
         <form action={guiVong2Action} className="form-grid d-chon">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="org" value={org} />
@@ -29,15 +29,15 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
           <input type="hidden" name="pham_vi" value={phamVi} />
           {Array.from({ length: o }, (_, i) => (
             <p key={i} className="field">
-              <label htmlFor={`${id}-${i}`}>{t("thuTu", { so: i + 1 })}</label>
+              <label htmlFor={`${id}-${i}`}>{t.giu("thuTu", { so: i + 1 })}</label>
               <select id={`${id}-${i}`} name="clb" defaultValue={ngay.da_chon[i] ?? ""} disabled={!dangMo}>
                 <option value="">{t("khongChon")}</option>
                 {ngay.clb.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </p>
           ))}
-          {dangMo && <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{doi ? t("doiClb.nop") : t("nop")}</NutGui>}
-          {dangMo && doi && <p className="muted">{t("doiClb.rangBuoc")}</p>}
+          {dangMo && <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{doi ? t.giu("doiClb.nop") : t.giu("nop")}</NutGui>}
+          {dangMo && doi && <p className="muted">{t.giu("doiClb.rangBuoc")}</p>}
         </form>
       )}
     </section>

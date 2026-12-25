@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { duongDi } from "@/lib/demo/duong_di";
 import { runDemo } from "@/lib/demo/engine";
 import { LoTrinh, SC, useLoi } from "./demo_chung";
@@ -29,7 +29,7 @@ export default function ThayCoDemo() {
       </ul>
       <div className="mp-tra-loi" aria-live="polite">
         <div key={chon} className="mp-doi">
-          <h3>{t("tc.hoi", { ten: sv(chon).name, club: clb(KQ[chon]!) })}</h3>
+          <h3>{t.giu("tc.hoi", { ten: sv(chon).name, club: clb(KQ[chon]!) })}</h3>
           <LoTrinh students={SC.students} id={chon} chang={duongDi(SC.clubs, SC.students, chon)} />
         </div>
       </div>

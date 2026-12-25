@@ -1,6 +1,6 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { luuDiemDanhAction, traChoDoVangAction } from "@/app/[locale]/t/[org]/diem-danh/actions";
 import { canTraCho, macDinh, NGAY_ISO, SO_BUOI_XET, TRANG_THAI_DD, type DiemDanhClb } from "@/lib/phan_bo/diem_danh";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
@@ -23,7 +23,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   nhatKy?: NhatKy | null; ban?: BanCanSu | null; children?: React.ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "diemDanh" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const mo = moChoGiaiDoan(d.term.phase);
   // QL3: có nhật ký thì chọn được ngày tới để soạn kế hoạch (chỉ kế hoạch, chưa điểm danh).
   const toiDa = nhatKy ? new Date(Date.parse(`${d.hom_nay}T00:00:00Z`) + BUOI_MAX.ngayToi * 86400000).toISOString().slice(0, 10) : d.hom_nay;
@@ -43,7 +43,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   const soNhan = nhatKy?.so_nhan ?? d.hoc_sinh.length;
   const anBuoi = <>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>;
   // Không có em nào hoặc ngoài giai đoạn điểm danh: chỉ một câu, không chia cột.
-  if (d.hoc_sinh.length === 0 || !mo) return <><p>{d.hoc_sinh.length === 0 ? t("khongCoEm") : t("ngoaiGiaiDoan")}</p>{children}</>;
+  if (d.hoc_sinh.length === 0 || !mo) return <><p>{d.hoc_sinh.length === 0 ? t.giu("khongCoEm") : t.giu("ngoaiGiaiDoan")}</p>{children}</>;
   const viecBuoi = !nghi && (nhatKy || coNghi) && (
     <div className="hang-gap-ds" id="viec-buoi" key={ngayChon}>
       {nhatKy && <NhatKyBuoi locale={locale} d={nhatKy} ngay={ngayChon} an={anBuoi} />}
@@ -60,44 +60,44 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           <div className="dau-buoi">
             <h2 id="ghi">{ngayThu(ngayChon, locale)}</h2>
             <details className="gy-mo">
-              <summary>{t("doiNgay")}</summary>
+              <summary>{t.giu("doiNgay")}</summary>
               <form method="get" className="form-row">
-                <label htmlFor="dd-ngay-xem">{t("ngay")}</label>
+                <label htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
                 <input id="dd-ngay-xem" type="date" name="ngay" defaultValue={ngayChon} max={toiDa} />
-                <button className="link-btn" type="submit">{t("chonNgay")}</button>
+                <button className="link-btn" type="submit">{t.giu("chonNgay")}</button>
               </form>
             </details>
           </div>
           {((khongCoBuoi && !nghi) || buoiKe) && (
             <p>
-              {khongCoBuoi && !nghi && <>{t("khongCoBuoi")}{" "}</>}
-              {buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, locale) })}</LienKet>}
+              {khongCoBuoi && !nghi && <>{t.giu("khongCoBuoi")}{" "}</>}
+              {buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t.giu(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, locale) })}</LienKet>}
             </p>
           )}
           {nghi ? (
             <BuoiDaNghi locale={locale} nghi={nghi} clb={d.clb.name} soNhan={soNhan} homNay={d.hom_nay} an={anBuoi} />
           ) : (
           <>
-          {ngayToi ? <p className="muted">{t("ngayToi")}</p> : (
+          {ngayToi ? <p className="muted">{t.giu("ngayToi")}</p> : (
           <>
-          {daCo && <p className="muted">{t("daCoBuoi")}</p>}
-          {coNghi && <p className="lk-viec"><a className="cham" href="#viec-buoi">{t(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
+          {daCo && <p className="muted">{t.giu("daCoBuoi")}</p>}
+          {coNghi && <p className="lk-viec"><a className="cham" href="#viec-buoi">{t.giu(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
           {ban?.buoi_ho.includes(ngayChon) && (
             <form action={xoaBuoiHoAction} className="row-actions">
               {chung}{an("ngay", ngayChon)}{an("trang", "buoi")}
-              <span className="muted">{t("banGhi")}</span>
-              <NutGui className="btn btn-secondary">{t("xoaBuoi")}</NutGui>
+              <span className="muted">{t.giu("banGhi")}</span>
+              <NutGui className="btn btn-secondary">{t.giu("xoaBuoi")}</NutGui>
             </form>
           )}
           <form action={luuDiemDanhAction}>
             {chung}{an("ngay", ngayChon)}
             <div className="table-wrap bang-du bang-dd">
               <table className="progress-table">
-                <caption className="visually-hidden">{t("ghiTieuDe")}</caption>
+                <caption className="visually-hidden">{t.giu("ghiTieuDe")}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">{t("cot.ten")}</th>
-                    {TRANG_THAI_DD.map((s) => <th key={s} scope="col">{tt(`cotTrangThai.${s}`)}</th>)}
+                    <th scope="col">{t.giu("cot.ten")}</th>
+                    {TRANG_THAI_DD.map((s) => <th key={s} scope="col">{tt.giu(`cotTrangThai.${s}`)}</th>)}
                   </tr>
                 </thead>
                 <tbody>
@@ -105,7 +105,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                     const md = macDinh(d, ngayChon, h.membership_id);
                     return (
                       <tr key={h.membership_id}>
-                        <th scope="row">{h.ten || t("khongTen")}<span className="ten-phu">{[h.lop, h.ma].filter(Boolean).join(", ")}</span></th>
+                        <th scope="row">{h.ten || t.giu("khongTen")}<span className="ten-phu">{[h.lop, h.ma].filter(Boolean).join(", ")}</span></th>
                         {TRANG_THAI_DD.map((s) => (
                           <td key={s}>
                             <label className="o-chon">
@@ -120,7 +120,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                 </tbody>
               </table>
             </div>
-            <div className="row-actions"><NutGui className="btn btn-primary">{t("luu")}</NutGui></div>
+            <div className="row-actions"><NutGui className="btn btn-primary">{t.giu("luu")}</NutGui></div>
           </form>
           </>
           )}
@@ -133,8 +133,8 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
       {!ngayToi && viecBuoi}
       {canXem.length > 0 && (
         <section className="section" aria-labelledby="tra-cho">
-          <h2 id="tra-cho">{t("traChoTieuDe")}</h2>
-          <p className="muted">{t("traChoMoTa")}</p>
+          <h2 id="tra-cho">{t.giu("traChoTieuDe")}</h2>
+          <p className="muted">{t.giu("traChoMoTa")}</p>
           <ul className="notice-list">
             {canXem.map((h) => (
               <li key={h.membership_id} className="notice-item">
@@ -144,7 +144,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
                     <input type="checkbox" name="xac_nhan" value="1" required />{" "}
                     {t("traChoXacNhan", { ten: h.ten || t("khongTen"), vang: h.vang_gan_day, so: SO_BUOI_XET })}
                   </label>
-                  <NutGui className="btn btn-secondary">{t("traCho")}</NutGui>
+                  <NutGui className="btn btn-secondary">{t.giu("traCho")}</NutGui>
                 </form>
               </li>
             ))}

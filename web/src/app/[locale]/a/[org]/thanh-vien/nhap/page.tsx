@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import NhapDanhSach, { type ChuNhap } from "@/components/thanh_vien/NhapDanhSach";
 import type { Locale } from "@/i18n/config";
@@ -23,13 +24,13 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "thanhVien" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
-  if (!SLUG.test(org)) return <TrangCan tieuDe={th("khongTimThay.title")} noiDung={th("khongTimThay.body")} />;
+  if (!SLUG.test(org)) return <TrangCan tieuDe={th.giu("khongTimThay.title")} noiDung={th.giu("khongTimThay.body")} />;
   await requirePortal(locale as Locale, "/a/[org]", org);
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={th(`${p.loi}.title`)} noiDung={th(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={th.giu(`${p.loi}.title`)} noiDung={th.giu(`${p.loi}.body`)} />;
   const o = await p.rest.select<{ id: string; name: string }>("organization", `slug=eq.${org}&select=id,name&limit=1`);
   const truong = o.ok ? o.data?.[0] : undefined;
-  if (!truong) return <TrangCan tieuDe={th("khongTimThay.title")} noiDung={th("khongTimThay.body")} />;
+  if (!truong) return <TrangCan tieuDe={th.giu("khongTimThay.title")} noiDung={th.giu("khongTimThay.body")} />;
   const n = (k: string) => t(`nhap.${k}` as never);
   const chu: ChuNhap = {
     chonTep: n("chonTep"), dan: n("dan"), danHint: n("danHint"), doc: n("doc"), xemTruoc: n("xemTruoc"), nhap: t.raw("nhap.nhap") as string,
@@ -40,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   };
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/thanh-vien`)}>← {t("title")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/thanh-vien`)}>← {t.giu("title")}</LienKet>
       <div className="page-head">
         <h1>{n("title")}</h1>
         <p className="lede">{n("lede")}</p>

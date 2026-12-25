@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import ViecKhaoSat from "@/components/viec_can_lam/ViecKhaoSat";
@@ -39,7 +39,7 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
   if (phase === "ARCHIVED") {
     return (
       <>
-        <p className="muted">{t("luuTru")}</p>
+        <p className="muted">{t.giu("luuTru")}</p>
         {lienKet}
       </>
     );
@@ -107,50 +107,50 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
       {loiMoi.length > 0 && (
         <div className="clb-cho">
           {loiMoi.map((o) => (
-            <ThongBao key={o.id} loai="info" tieuDe={t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio.format(new Date(o.het_luc)) })} />
+            <ThongBao key={o.id} loai="info" tieuDe={t.giu("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio.format(new Date(o.het_luc)) })} />
           ))}
-          <p><LienKet className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t("traLoiLoiMoi")}</LienKet></p>
+          <p><LienKet className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t.giu("traLoiLoiMoi")}</LienKet></p>
         </div>
       )}
       {vong2 && phamVi === "chua_co_cho" && (
         <div className="clb-cho">
-          <ThongBao loai="info" tieuDe={t(chuaNop ? "vong2Mo" : "vong2DaNop")} />
+          <ThongBao loai="info" tieuDe={t.giu(chuaNop ? "vong2Mo" : "vong2DaNop")} />
           <p>
-            <LienKet className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t(chuaNop ? "vong2Nop" : "vong2Xem")}</LienKet>
+            <LienKet className={chuaNop && loiMoi.length === 0 ? "btn btn-primary" : "cham"} href={hrefVong2}>{t.giu(chuaNop ? "vong2Nop" : "vong2Xem")}</LienKet>
           </p>
         </div>
       )}
-      {vong2 && phamVi === "doi_clb" && <p><LienKet className="cham" href={hrefVong2}>{t("doiClb")}</LienKet></p>}
-      <ViecKhaoSat muc={mucKhaoSat(khaoSat)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={(k, v) => tk(k as never, v as never)} />
+      {vong2 && phamVi === "doi_clb" && <p><LienKet className="cham" href={hrefVong2}>{t.giu("doiClb")}</LienKet></p>}
+      <ViecKhaoSat muc={mucKhaoSat(khaoSat)} href={hrefCong(locale, `/s/${org}/khao-sat`)} tx={tk.long} />
       {!kq.ok ? (
-        <ThongBao loai="err" tieuDe={t("loiDoc")} />
+        <ThongBao loai="err" tieuDe={t.giu("loiDoc")} />
       ) : dong.length === 0 ? (
-        <ThongBao loai="info" tieuDe={t("chuaCoKetQua")} />
+        <ThongBao loai="info" tieuDe={t.giu("chuaCoKetQua")} />
       ) : (
         <div>
-          {!cho.ok && !lich.ok && <p className="muted">{t("chuaCapNhat")}</p>}
-          {daHet && <p className="muted">{t("daHet")}</p>}
+          {!cho.ok && !lich.ok && <p className="muted">{t.giu("chuaCapNhat")}</p>}
+          {daHet && <p className="muted">{t.giu("daHet")}</p>}
           <ul className="hang-ds">
             {thuTu.map((x) => (
               <li key={x.day_id} className="hang">
-                <h2 className="hang-ten">{x.club ? x.club.ten ?? t("clbKhongRo") : t("chuaCoClb")}</h2>
+                <h2 className="hang-ten">{x.club ? x.club.ten ?? t.giu("clbKhongRo") : t.giu("chuaCoClb")}</h2>
                 <p className="hang-phu hang-cot hang-buoi num">
                   <span>{khiNao(x)}</span>
-                  <span>{x.toi.loai === "ngay" ? t(khoaBuoiToi(x.toi.ngay), { ngay: ngayNgan(x.toi.ngay) }) : x.nghi.length > 0 ? t("hetBuoi") : ""}</span>
+                  <span>{x.toi.loai === "ngay" ? t.giu(khoaBuoiToi(x.toi.ngay), { ngay: ngayNgan(x.toi.ngay) }) : x.nghi.length > 0 ? t.giu("hetBuoi") : ""}</span>
                   <span>{x.phong ?? ""}</span>
                 </p>
                 {x.nghi.length > 0 && (
                   <p className="hang-them">
                     <span>{chuNghi(x)}</span>
-                    {[...new Set(x.nghi.map((n) => n.ly_do).filter(Boolean))].map((l) => <span key={l} className="muted giu-dong">{t("lyDoNghi", { ly_do: l })}</span>)}
+                    {[...new Set(x.nghi.map((n) => n.ly_do).filter(Boolean))].map((l) => <span key={l} className="muted giu-dong">{t.giu("lyDoNghi", { ly_do: l })}</span>)}
                   </p>
                 )}
                 {!x.club && !loiMoi.some((o) => o.day_id === x.day_id) && (
                   <p className="hang-them">
                     {vong2?.ngay.some((n) => n.day_id === x.day_id) ? (
-                      <LienKet className="cham" href={hrefVong2}>{t("chonBoSung")}</LienKet>
+                      <LienKet className="cham" href={hrefVong2}>{t.giu("chonBoSung")}</LienKet>
                     ) : (
-                      <LienKet className="cham" href={hrefKq}>{t("xemLyDo")}</LienKet>
+                      <LienKet className="cham" href={hrefKq}>{t.giu("xemLyDo")}</LienKet>
                     )}
                   </p>
                 )}
@@ -159,7 +159,7 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
           </ul>
         </div>
       )}
-      {soMoi > 0 && <p><LienKet className="cham" href={`${hrefKq}#thong-bao-clb`}>{t("thongBaoMoi", { n: soMoi })}</LienKet></p>}
+      {soMoi > 0 && <p><LienKet className="cham" href={`${hrefKq}#thong-bao-clb`}>{t.giu("thongBaoMoi", { n: soMoi })}</LienKet></p>}
       {lienKet}
     </>
   );

@@ -3,6 +3,7 @@
 @import "./bam.css";
 @import "./motion.css";
 @import "./ui.css";
+@import "./giu_cho.css";
 
 /* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
 @theme inline {
@@ -161,7 +162,7 @@
     .lang-switch:has(a:last-child[aria-current="true"])::before { translate: 100% 0; }
     .lang-switch a[aria-current="true"] { background-color: transparent; }
     @media (prefers-reduced-motion: no-preference) {
-      .lang-switch::before { transition: translate 240ms var(--ease-out); }
+      .lang-switch::before { transition: translate 200ms var(--ease-out); }
       .lang-switch a { transition: --bam var(--t-fast) linear, color 150ms ease-out; }
     }
   }

@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import {
   noiHoSoAction, suaBanGiaoAction, tachHoSoAction, themBanGiaoAction, xoaBanGiaoAction,
 } from "@/app/[locale]/t/[org]/ho-so-clb/actions";

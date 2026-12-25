@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import ResultBlock from "@/components/ResultBlock";
 import LuoiCham from "@/components/trang/LuoiCham";
 import { chayTruong, SO_CHO, taoTruong } from "@/lib/demo/ca_truong";
@@ -47,19 +47,19 @@ export default function LoiIch() {
   return (
     <LuoiCham className="o-luoi">
       <li className="o o-chinh">
-        <h3>{t("chinh.term")}</h3>
+        <h3>{t.giu("chinh.term")}</h3>
         <HinhTruong />
-        <p className="o-so">{t.rich("chinh.text", { b: (c) => <b>{c}</b>, br: () => <br /> })}</p>
-        <p className="o-nho"><a href="#thu-h">{t("tuThu")}</a></p>
+        <p className="o-so">{t.giu("chinh.text", { b: (c) => <b>{c}</b>, br: () => <br /> })}</p>
+        <p className="o-nho"><a href="#thu-h">{t.giu("tuThu")}</a></p>
       </li>
       <li className="o o-ly-do">
-        <h3>{t("lyDo.term")}</h3>
+        <h3>{t.giu("lyDo.term")}</h3>
         <ResultBlock gon />
       </li>
       {NHO.map((k) => (
         <li key={k} className="o" data-hinh={HINH[k]}>
-          <h3>{t(`points.${k}.term`)}</h3>
-          <p>{t(`points.${k}.text`)}</p>
+          <h3>{t.giu(`points.${k}.term`)}</h3>
+          <p>{t.giu(`points.${k}.text`)}</p>
         </li>
       ))}
     </LuoiCham>

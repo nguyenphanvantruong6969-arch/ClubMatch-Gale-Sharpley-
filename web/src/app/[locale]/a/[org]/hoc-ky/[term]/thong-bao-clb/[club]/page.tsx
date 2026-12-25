@@ -1,4 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import QuanLyThongBaoClb from "@/components/thong_bao_clb/QuanLyThongBaoClb";
 import { layPhien } from "@/lib/auth/phien";
@@ -21,14 +22,14 @@ export default async function Page({ params, searchParams }: {
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
-  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const hh = h.long;
+  const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term) || !UUID.test(club)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const [o, hk, r] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term), docQuanLy(p.rest, club)]);
   if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   if (r.data.org_id !== o.data.id || r.data.term.id !== term) return khong;
   const nhap = await docNhapThongBao(p.rest, club);
   return (

@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import type { ThongBaoCuaEm } from "@/lib/thong_bao_clb/du_lieu";
 
 /** NF2: thông báo của các CLB em đang giữ chỗ, mới nhất trước; thông báo em chưa xem có nhãn "Mới". */
@@ -12,7 +12,7 @@ export default async function ThongBaoClbCuaEm({ locale, ds }: { locale: string;
   const muc = (x: ThongBaoCuaEm) => (
     <li key={x.id} className={x.da_xem ? "notice-item" : "notice-item is-unread"}>
       <p className="notice-text">
-        <strong>{x.tieu_de}</strong>{!x.da_xem && <> <span className="chip chip-can">{t("moi")}</span></>}
+        <strong>{x.tieu_de}</strong>{!x.da_xem && <> <span className="chip chip-can">{t.giu("moi")}</span></>}
       </p>
       <p className="giu-dong">{x.noi_dung}</p>
       <p className="notice-meta muted">{x.club_name} · <time dateTime={x.created_at}>{fmt.format(new Date(x.created_at))}</time></p>
@@ -20,11 +20,11 @@ export default async function ThongBaoClbCuaEm({ locale, ds }: { locale: string;
   );
   return (
     <section className="section" aria-labelledby="thong-bao-clb">
-      <h2 id="thong-bao-clb">{t("cuaEm")}</h2>
+      <h2 id="thong-bao-clb">{t.giu("cuaEm")}</h2>
       <ul className="notice-list">{ds.filter((x) => !gap.has(x.id)).map(muc)}</ul>
       {gap.size > 0 && (
         <details className="gy-mo">
-          <summary>{t("cuHon", { n: gap.size })}</summary>
+          <summary>{t.giu("cuHon", { n: gap.size })}</summary>
           <ul className="notice-list">{ds.filter((x) => gap.has(x.id)).map(muc)}</ul>
         </details>
       )}

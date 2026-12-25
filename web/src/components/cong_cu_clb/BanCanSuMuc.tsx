@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { datBanCanSuAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
 import type { BanCanSu } from "@/lib/phan_bo/cong_cu_clb";
@@ -11,14 +11,14 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.ban" });
   return (
-    <HangGap nhom="ca-ky" ten={t("trangTieuDe")} tinhTrang={d.ban.length > 0 ? t("soNguoi", { n: d.ban.length }) : t("chuaCo")}>
-      <p className="muted">{t("moTa")}</p>
+    <HangGap nhom="ca-ky" ten={t.giu("trangTieuDe")} tinhTrang={d.ban.length > 0 ? t.giu("soNguoi", { n: d.ban.length }) : t.giu("chuaCo")}>
+      <p className="muted">{t.giu("moTa")}</p>
       {d.ban.length > 0 && (
         <ul className="notice-list">
           {d.ban.map((b) => (
             <li key={b.membership_id} className="notice-item hang-viec">
               <div>
-                <p className="notice-text"><strong>{b.ten || t("khongTen")}</strong> {b.lop}</p>
+                <p className="notice-text"><strong>{b.ten || t.giu("khongTen")}</strong> {b.lop}</p>
                 <p className="muted">{t(`vaiTro.${b.vai_tro}`)}{b.con_trong_clb ? "" : `, ${t("daRoi")}`}</p>
               </div>
               {mo && (
@@ -26,7 +26,7 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
                   {an}
                   <input type="hidden" name="ms" value={b.membership_id} />
                   <input type="hidden" name="bo" value="1" />
-                  <NutGui className="link-btn" aria-label={`${t("bo")}: ${b.ten || t("khongTen")}`}>{t("bo")}</NutGui>
+                  <NutGui className="link-btn" aria-label={`${t("bo")}: ${b.ten || t("khongTen")}`}>{t.giu("bo")}</NutGui>
                 </form>
               )}
             </li>
@@ -37,20 +37,20 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
         <form action={datBanCanSuAction} className="form-row">
           {an}
           <div className="field">
-            <label htmlFor="ban-ms">{t("chonHocSinh")}</label>
+            <label htmlFor="ban-ms">{t.giu("chonHocSinh")}</label>
             <select id="ban-ms" name="ms" required defaultValue="">
               <option value="" disabled>{t("chon")}</option>
               {hocSinh.map((h) => <option key={h.membership_id} value={h.membership_id}>{`${h.ten || t("khongTen")} ${h.lop}`}</option>)}
             </select>
           </div>
           <div className="field">
-            <label htmlFor="ban-vai">{t("vaiTroNhan")}</label>
+            <label htmlFor="ban-vai">{t.giu("vaiTroNhan")}</label>
             <select id="ban-vai" name="vai_tro" defaultValue="truong">
               <option value="truong">{t("vaiTro.truong")}</option>
               <option value="pho">{t("vaiTro.pho")}</option>
             </select>
           </div>
-          <NutGui className="btn btn-secondary">{t("boNhiem")}</NutGui>
+          <NutGui className="btn btn-secondary">{t.giu("boNhiem")}</NutGui>
         </form>
       )}
     </HangGap>

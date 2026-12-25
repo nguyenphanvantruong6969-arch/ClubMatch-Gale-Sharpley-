@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { runDemo } from "@/lib/demo/engine";
 import { dungKhung } from "@/lib/demo/khung";
 import { SC, useLoi } from "./demo_chung";
@@ -30,16 +30,16 @@ export default function ClbDemo() {
   );
   return (
     <div className="mp mp-clb-demo" role="group" aria-label={t("clb.nhan")}>
-      <h3>{t("clb.title", { club: clb(CLB.id) })}</h3>
-      <p>{t("clb.hoi", { n: CLB.capacity, ten: MOI.map((x) => sv(x).name).join(", ") })}</p>
+      <h3>{t.giu("clb.title", { club: clb(CLB.id) })}</h3>
+      <p>{t.giu("clb.hoi", { n: CLB.capacity, ten: MOI.map((x) => sv(x).name).join(", ") })}</p>
       <div className="mp-hai">
-        <div><p className="mp-phu">{t("clb.giu")}</p><ul className="mp-ds">{DANG_GIU.map(the)}</ul></div>
-        <div><p className="mp-phu">{t("clb.moi")}</p><ul className="mp-ds">{MOI.map(the)}</ul></div>
+        <div><p className="mp-phu">{t.giu("clb.giu")}</p><ul className="mp-ds">{DANG_GIU.map(the)}</ul></div>
+        <div><p className="mp-phu">{t.giu("clb.moi")}</p><ul className="mp-ds">{MOI.map(the)}</ul></div>
       </div>
       <p className="mp-loi" aria-live="polite">
-        {chon === null ? t("clb.goiY") : t(dung ? "clb.dung" : "clb.sai", { ten: sv(NHUONG.student).name, so: so(NHUONG.student, CLB.id), chon: sv(chon).name })}
+        {chon === null ? t.giu("clb.goiY") : t.giu(dung ? "clb.dung" : "clb.sai", { ten: sv(NHUONG.student).name, so: so(NHUONG.student, CLB.id), chon: sv(chon).name })}
       </p>
-      <p className="mp-mau">{t("clb.mau")}</p>
+      <p className="mp-mau">{t.giu("clb.mau")}</p>
     </div>
   );
 }

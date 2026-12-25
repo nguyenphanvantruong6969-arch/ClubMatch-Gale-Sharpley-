@@ -3,7 +3,8 @@ import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { Fragment } from "react";
 import { phanTramChu, tiLe } from "@/lib/phan_bo/cong_bang";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -39,14 +40,14 @@ export default async function Page({ params, searchParams }: {
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const b2 = await getTranslations({ locale, namespace: "bs2" });
   const tc = await getTranslations({ locale, namespace: "thongBaoClb" });
   const coMa = (k: string) => t.has(k as never);
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const [lan, hat, buoi, clb] = await Promise.all([
@@ -55,7 +56,7 @@ export default async function Page({ params, searchParams }: {
     p.rest.select<Buoi>("session_day", `term_id=eq.${term}&select=id,term_id,label,weekday&order=label`),
     p.rest.select<Clb>("club", `term_id=eq.${term}&select=id,term_id,day_id,name,type,capacity&order=name`),
   ]);
-  if (!lan.ok) return <TrangCan tieuDe={t("chung.loi")} noiDung={moTaLoi(tt, lan.errors[0], coMa)} />;
+  if (!lan.ok) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={moTaLoi(tt, lan.errors[0], coMa)} />;
   const runs = lan.data ?? [];
   // Hai lần gần nhất: đếm số đổi chỗ, và tổng theo CLB của lần mới nhất.
   const kq = await Promise.all(runs.slice(0, 2).map((r) =>
@@ -83,9 +84,9 @@ export default async function Page({ params, searchParams }: {
   const bangClb = (
           <div className="table-wrap bang-gon bang-ten">
               <table className="progress-table">
-                <caption className="visually-hidden">{t("phanBo.theoClb")}</caption>
+                <caption className="visually-hidden">{t.giu("phanBo.theoClb")}</caption>
                 <thead>
-                  <tr><th scope="col" className="an-hep">{t("phanBo.cotBuoi")}</th><th scope="col">{t("phanBo.cotClb")}</th><th scope="col" className="cot-so an-hep">{t("phanBo.cotCho")}</th><th scope="col" className="cot-so">{t("phanBo.cotDaXep")}</th></tr>
+                  <tr><th scope="col" className="an-hep">{t.giu("phanBo.cotBuoi")}</th><th scope="col">{t.giu("phanBo.cotClb")}</th><th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotCho")}</th><th scope="col" className="cot-so">{t.giu("phanBo.cotDaXep")}</th></tr>
                 </thead>
                 <tbody>
                   {[...(clb.data ?? [])]
@@ -97,7 +98,7 @@ export default async function Page({ params, searchParams }: {
                         <tr key={c.id}>
                           <td className="nowrap an-hep">{tenBuoi.get(c.day_id) ?? ""}</td>
                           <th scope="row">{c.name}<span className="ten-phu chi-hep">{tenBuoi.get(c.day_id) ?? ""}, {t("phanBo.cotCho")}: {cho ?? t("phanBo.khongGioiHan")}</span></th>
-                          <td className="cot-so an-hep">{cho ?? t("phanBo.khongGioiHan")}</td>
+                          <td className="cot-so an-hep">{cho ?? t.giu("phanBo.khongGioiHan")}</td>
                           <td className="cot-so">
                             {cho ? <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.min(100, Math.round((n / cho) * 100))}%` }} /></span> : null}
                             <span>{n}</span>
@@ -113,35 +114,35 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</LienKet>
       <div className="page-head">
-        <h1>{t("phanBo.tieuDe")}</h1>
-        <p className="lede">{t("phanBo.moTa")}</p>
+        <h1>{t.giu("phanBo.tieuDe")}</h1>
+        <p className="lede">{t.giu("phanBo.moTa")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
-      {daCongBo ? <ThongBao loai="info" tieuDe={t("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t("phanBo.chuaDenLuc")} />}
+      <FlashView flash={flash} t={tt} coMa={coMa} />
+      {daCongBo ? <ThongBao loai="info" tieuDe={t.giu("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t.giu("phanBo.chuaDenLuc")} />}
 
       <div className="hai-cot">
         <div className="cot-chinh">
           <div>
-            <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
-            <p><LienKet href={hrefTuKiem(locale, term)}>{t("phanBo.tuKiem")}</LienKet></p>
+            <p className="muted">{hat.ok && hat.data?.[0] ? t.giu("phanBo.hatGiong", { seed: hat.data[0].seed }) : t.giu("phanBo.hatGiongChua")}</p>
+            <p><LienKet href={hrefTuKiem(locale, term)}>{t.giu("phanBo.tuKiem")}</LienKet></p>
           </div>
           {xepDuoc && (
             <form action={xepThuAction} className="row-actions">
               {hidden}
-              <NutGui className="btn btn-primary">{t("phanBo.xepNut")}</NutGui>
-              <DongCho viec={t("phanBo.dangXep")}>{t("phanBo.xepGhiChu")}</DongCho>
+              <NutGui className="btn btn-primary">{t.giu("phanBo.xepNut")}</NutGui>
+              <DongCho viec={t("phanBo.dangXep")}>{t.giu("phanBo.xepGhiChu")}</DongCho>
             </form>
           )}
           <section className="section" aria-labelledby="lan-xep">
-            <h2 id="lan-xep">{t("phanBo.lanXep")}</h2>
-            {runs.length === 0 ? <p className="muted">{t("phanBo.chuaCo")}</p> : (
+            <h2 id="lan-xep">{t.giu("phanBo.lanXep")}</h2>
+            {runs.length === 0 ? <p className="muted">{t.giu("phanBo.chuaCo")}</p> : (
               <div className="table-wrap bang-gon">
                 <table className="progress-table">
-                  <caption className="visually-hidden">{t("phanBo.lanXep")}</caption>
+                  <caption className="visually-hidden">{t.giu("phanBo.lanXep")}</caption>
                   <thead>
                     <tr>
-                      <th scope="col">{t("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t("phanBo.cotNv1")}</th><th scope="col" className="cot-so an-hep">{t("phanBo.cotNv23")}</th>
-                      <th scope="col" className="cot-so an-hep">{t("phanBo.cotTuDo")}</th><th scope="col" className="cot-so">{t("phanBo.cotChuaXep")}</th>
+                      <th scope="col">{t.giu("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t.giu("phanBo.cotNv1")}</th><th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotNv23")}</th>
+                      <th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotTuDo")}</th><th scope="col" className="cot-so">{t.giu("phanBo.cotChuaXep")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -159,17 +160,17 @@ export default async function Page({ params, searchParams }: {
                         </tr>
                         <tr className="dong-phu">
                           <td colSpan={5}>
-                            {r.chosen_at && <span className="chip">{t("phanBo.daChon")}</span>}
-                            {i === 0 && !r.chosen_at && <span className="chip">{t("phanBo.moiNhat")}</span>}
+                            {r.chosen_at && <span className="chip">{t.giu("phanBo.daChon")}</span>}
+                            {i === 0 && !r.chosen_at && <span className="chip">{t.giu("phanBo.moiNhat")}</span>}
                             <span className="chi-hep">{t("phanBo.cotNv23")}: {pt(s.nv2_3, s.so_dong)}, {t("phanBo.cotTuDo")}: {s.tu_do_thay}</span>
-                            <span>{t("phanBo.soDong", { n: s.so_dong })}</span>
-                            {i === 0 && doi !== null && <span>{t("phanBo.doiLan", { n: doi })}</span>}
-                            {truoc && truoc.input_hash !== r.input_hash && <strong>{t("phanBo.duLieuDoi")}</strong>}
+                            <span>{t.giu("phanBo.soDong", { n: s.so_dong })}</span>
+                            {i === 0 && doi !== null && <span>{t.giu("phanBo.doiLan", { n: doi })}</span>}
+                            {truoc && truoc.input_hash !== r.input_hash && <strong>{t.giu("phanBo.duLieuDoi")}</strong>}
                             {i === 0 && xepDuoc && !r.chosen_at && (
                               <form action={chonLanXepAction} className="row-actions">
                                 {hidden}
                                 <input type="hidden" name="run" value={r.id} />
-                                <NutGui className="btn btn-secondary">{t("phanBo.chonNut")}</NutGui>
+                                <NutGui className="btn btn-secondary">{t.giu("phanBo.chonNut")}</NutGui>
                               </form>
                             )}
                           </td>
@@ -181,17 +182,17 @@ export default async function Page({ params, searchParams }: {
                 </table>
               </div>
             )}
-            {runs.length > 0 && xepDuoc && <p className="muted">{t("phanBo.chonGhiChu")}</p>}
+            {runs.length > 0 && xepDuoc && <p className="muted">{t.giu("phanBo.chonGhiChu")}</p>}
           </section>
           {moi.length > 0 && (daCongBo ? (
             <div className="hang-gap-ds">
-              <HangGap nhom="pb" ten={t("phanBo.theoClb")} tinhTrang={t("phanBo.theoClbTt", { n: clb.data?.length ?? 0 })}>
+              <HangGap nhom="pb" ten={t.giu("phanBo.theoClb")} tinhTrang={t.giu("phanBo.theoClbTt", { n: clb.data?.length ?? 0 })}>
                 {bangClb}
               </HangGap>
             </div>
           ) : (
             <section className="section" aria-labelledby="theo-clb">
-              <h2 id="theo-clb">{t("phanBo.theoClb")}</h2>
+              <h2 id="theo-clb">{t.giu("phanBo.theoClb")}</h2>
               {bangClb}
             </section>
           ))}
@@ -205,42 +206,42 @@ export default async function Page({ params, searchParams }: {
 
         <div className="cot-phu">
           <section className="section" aria-labelledby="viec-pb">
-            <h2 id="viec-pb">{t(daCongBo ? "phanBo.sauCongBo" : "phanBo.chuanBi")}</h2>
+            <h2 id="viec-pb">{t.giu(daCongBo ? "phanBo.sauCongBo" : "phanBo.chuanBi")}</h2>
             <div className="hang-gap-ds">
               {daCongBo && (
                 <>
-                  <HangLienKet href={trang("danh-sach-cho")} ten={t("cho.tieuDe")} />
-                  <HangLienKet href={trang("khieu-nai")} ten={t("khieuNai.tieuDe")} tinhTrang={t("khieuNai.tt")} />
-                  <HangLienKet href={trang("diem-danh")} ten={t("diemDanh.tieuDe")} tinhTrang={t("diemDanh.tt")} />
-                  <HangLienKet href={trang("tinh-hinh-clb")} ten={t("tinhHinh.tieuDe")} />
-                  <HangLienKet href={trang("su-kien")} ten={t("suKien.tieuDe")} />
-                  <HangLienKet href={trang("thong-bao-clb")} ten={tc("tieuDe")} />
-                  <HangLienKet href={trang("doi-cho")} ten={t("doiTay.tieuDe")} />
+                  <HangLienKet href={trang("danh-sach-cho")} ten={t.giu("cho.tieuDe")} />
+                  <HangLienKet href={trang("khieu-nai")} ten={t.giu("khieuNai.tieuDe")} tinhTrang={t.giu("khieuNai.tt")} />
+                  <HangLienKet href={trang("diem-danh")} ten={t.giu("diemDanh.tieuDe")} tinhTrang={t.giu("diemDanh.tt")} />
+                  <HangLienKet href={trang("tinh-hinh-clb")} ten={t.giu("tinhHinh.tieuDe")} />
+                  <HangLienKet href={trang("su-kien")} ten={t.giu("suKien.tieuDe")} />
+                  <HangLienKet href={trang("thong-bao-clb")} ten={tc.giu("tieuDe")} />
+                  <HangLienKet href={trang("doi-cho")} ten={t.giu("doiTay.tieuDe")} />
                   {daChon && (
                     <>
-                      <HangLienKet href={trang("vong-2")} ten={b2("admin.moTrang")} />
-                      <HangLienKet href={`${trang("vong-2")}?pv=doi_clb`} ten={b2("admin.doiClb.moTrang")} />
+                      <HangLienKet href={trang("vong-2")} ten={b2.giu("admin.moTrang")} />
+                      <HangLienKet href={`${trang("vong-2")}?pv=doi_clb`} ten={b2.giu("admin.doiClb.moTrang")} />
                     </>
                   )}
                 </>
               )}
-              <HangLienKet href={trang("lich")} ten={t("lich.tieuDe")} />
-              {daCongBo && <HangLienKet href={trang("goi-y-chi-tieu")} ten={t("goiYChiTieu.tieuDe")} />}
+              <HangLienKet href={trang("lich")} ten={t.giu("lich.tieuDe")} />
+              {daCongBo && <HangLienKet href={trang("goi-y-chi-tieu")} ten={t.giu("goiYChiTieu.tieuDe")} />}
             </div>
           </section>
           {runs.length > 0 && (
             <section className="section" aria-labelledby="tai-lieu">
-              <h2 id="tai-lieu">{t("phanBo.taiLieu")}</h2>
+              <h2 id="tai-lieu">{t.giu("phanBo.taiLieu")}</h2>
               <div className="hang-gap-ds">
                 {daChon && (
                   <>
-                    <HangLienKet href={trang("danh-sach")} ten={t("phanBo.moDanhSach")} />
-                    <HangLienKet href={trang("bien-ban")} ten={lk("bienBan")} />
-                    <HangLienKet href={trang("phieu")} ten={lk("phieu")} />
-                    <HangLienKet href={trang("bao-cao")} ten={lk("baoCao")} />
+                    <HangLienKet href={trang("danh-sach")} ten={t.giu("phanBo.moDanhSach")} />
+                    <HangLienKet href={trang("bien-ban")} ten={lk.giu("bienBan")} />
+                    <HangLienKet href={trang("phieu")} ten={lk.giu("phieu")} />
+                    <HangLienKet href={trang("bao-cao")} ten={lk.giu("baoCao")} />
                   </>
                 )}
-                <HangLienKet href={trang("cong-bang")} ten={t("congBang.tieuDe")} />
+                <HangLienKet href={trang("cong-bang")} ten={t.giu("congBang.tieuDe")} />
               </div>
             </section>
           )}

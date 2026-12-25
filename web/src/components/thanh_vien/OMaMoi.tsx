@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import NutGui from "@/components/ui/NutGui";
 import { boMaMoi, DO_DAI_MA_MOI, trangThaiGo } from "@/lib/thanh_vien/ma_moi";
@@ -8,9 +9,9 @@ import { boMaMoi, DO_DAI_MA_MOI, trangThaiGo } from "@/lib/thanh_vien/ma_moi";
  * đếm ký tự, báo ký tự lạ ngay; nút gửi chỉ bật khi đủ 10 ký tự. Máy chủ vẫn kiểm lại (`chuanHoaMaMoi`).
  */
 export default function OMaMoi(p: {
-  nhan: string;
-  goiY: string;
-  nut: string;
+  nhan: ReactNode;
+  goiY: ReactNode;
+  nut: ReactNode;
   chu: { dem: string; du: string; kyTuLa: string; thua: string };
   macDinh?: string;
 }) {

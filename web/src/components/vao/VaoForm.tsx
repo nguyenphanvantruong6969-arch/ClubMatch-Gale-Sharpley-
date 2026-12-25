@@ -1,7 +1,7 @@
 "use client";
 
 import NutGui from "@/components/ui/NutGui";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useActionState, useEffect, useId, useState } from "react";
 import { vaoBangMa } from "@/app/[locale]/vao/actions";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -45,21 +45,21 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
     <form action={gui} className="auth-block vao-form">
       <input type="hidden" name="locale" value={locale} />
       <div className="field">
-        <label htmlFor={`${id}-ma`}>{t("nhan")}</label>
+        <label htmlFor={`${id}-ma`}>{t.giu("nhan")}</label>
         <input
           id={`${id}-ma`} name="ma" type="text" required autoComplete="off" autoCapitalize="characters" spellCheck={false}
           inputMode="text" enterKeyHint="go" className="invite-code vao-ma" value={ma} placeholder="XXXX-XXXX-XXXX-XXXX"
           aria-invalid={loiGo || undefined} aria-describedby={`${id}-goi-y ${id}-bao${kq && !kq.ok ? ` ${id}-loi` : ""}`}
           onChange={(e) => datMa(nhomBon(e.target.value).slice(0, 40))}
         />
-        <span className="hint" id={`${id}-goi-y`}>{t("goiY")}</span>
+        <span className="hint" id={`${id}-goi-y`}>{t.giu("goiY")}</span>
         <span className={loiGo ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite">{bao}</span>
         {kq && !kq.ok ? (
           <p className="field-error" id={`${id}-loi`} role="alert">{kq.errors.map((e) => te(e.code as never, e.params as never)).join(" ")}</p>
         ) : null}
       </div>
       {canXacMinh && siteKey ? <TurnstileWidget siteKey={siteKey} resetKey={kq} /> : null}
-      <NutGui className="btn btn-primary btn-block" disabled={!k.ok}>{t("nut")}</NutGui>
+      <NutGui className="btn btn-primary btn-block" disabled={!k.ok}>{t.giu("nut")}</NutGui>
     </form>
   );
 }

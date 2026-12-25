@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { prerender } from "react-dom/static";
 import { createTranslator, NextIntlClientProvider } from "next-intl";
+import { coGiu } from "../src/i18n/giu_cho";
 import { describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
@@ -161,8 +162,7 @@ describe("GG1 trang tiến độ", () => {
 
 describe("GG1 gợi ý chỉ tiêu", () => {
   it("đề xuất, bốn con số, lượt xếp kém hơn và nút tải vẫn thấy; chi tiết và bảng dài được gấp, đủ khi in", async () => {
-    const t = createTranslator({ locale: "vi", messages: viMsg as never, namespace: "hocKy.goiYChiTieu" as never });
-    const g = (k: string, v?: Record<string, string | number>) => t(k as never, v as never) as string;
+    const g = coGiu(createTranslator({ locale: "vi", messages: viMsg as never, namespace: "hocKy.goiYChiTieu" as never })).long;
     const d = goiYMau();
     const { prelude } = await prerender(createElement(GoiYChiTieu, { d, g, thu: async () => ({}), an: { locale: "vi", term: KY } }));
     const h = (await new Response(prelude).text()).replaceAll("<!-- -->", "");

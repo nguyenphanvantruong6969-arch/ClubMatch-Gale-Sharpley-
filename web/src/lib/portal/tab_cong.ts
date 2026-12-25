@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import type { TabCong } from "@/components/PortalTabs";
 import { hrefCong } from "./dieu_huong";
 
-type Dich = (k: string) => string;
+type Dich = (k: string) => ReactNode;
 
 /** Mục của cổng học sinh: Câu lạc bộ | Thử thách. */
 export function tabHocSinh(locale: string, org: string, hienTai: "dangKy" | "thuThach", t: Dich): TabCong[] {

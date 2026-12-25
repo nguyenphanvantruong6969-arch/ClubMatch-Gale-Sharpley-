@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useActionState, useEffect, useRef } from "react";
 import { requestOtp, signInWithGoogle, verifyOtp } from "@/app/[locale]/sign-in/actions";
 import type { ActionResult } from "@/lib/auth/result";
@@ -59,13 +59,13 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
         <input type="hidden" name="next" value={next} />
         <Button type="submit" kieu="secondary" block pending={googling} nhanDangXuLy={tp("pending")}>
           <GoogleG />
-          {t("google")}
+          {t.giu("google")}
         </Button>
         <ErrorLine result={google} id="google-error" />
       </form>
 
       <p className="auth-or" aria-hidden="true">
-        <span>{t("or")}</span>
+        <span>{t.giu("or")}</span>
       </p>
 
       {email ? (
@@ -73,12 +73,12 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
           <input type="hidden" name="email" value={email} />
           <input type="hidden" name="next" value={next} />
           <p className="note" role="status">
-            {t("codeSent", { email })}
+            {t.giu("codeSent", { email })}
           </p>
           <Field
             ref={codeRef}
-            label={t("codeLabel")}
-            hint={t("codeHint")}
+            label={t.giu("codeLabel")}
+            hint={t.giu("codeHint")}
             error={loi(checked)}
             id="code"
             name="code"
@@ -90,14 +90,14 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
             required
           />
           <Button type="submit" block pending={checking} nhanDangXuLy={tp("pending")}>
-            {t("verify")}
+            {t.giu("verify")}
           </Button>
         </form>
       ) : (
         <form action={sendCode} className="auth-block">
           <Field
-            label={t("emailLabel")}
-            hint={t("emailHint")}
+            label={t.giu("emailLabel")}
+            hint={t.giu("emailHint")}
             error={loi(sent)}
             id="email"
             name="email"
@@ -109,10 +109,10 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
           {siteKey ? (
             <TurnstileWidget siteKey={siteKey} resetKey={sent} />
           ) : (
-            <p className="note">{t("noCaptcha")}</p>
+            <p className="note">{t.giu("noCaptcha")}</p>
           )}
           <Button type="submit" block pending={sending} nhanDangXuLy={tp("pending")}>
-            {t("sendCode")}
+            {t.giu("sendCode")}
           </Button>
         </form>
       )}

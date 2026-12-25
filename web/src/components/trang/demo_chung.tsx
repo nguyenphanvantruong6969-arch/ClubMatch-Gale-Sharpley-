@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import type { DemoClub, DemoStudent } from "@/lib/demo/engine";
 import type { Chang } from "@/lib/demo/duong_di";
 import { SCENARIOS } from "@/lib/demo/scenarios";
@@ -41,10 +42,10 @@ export function LoTrinh({ students, id, chang, khong = [] }: { students: DemoStu
     <ol className="mp-lo-trinh">
       {chang.map((c) => (
         <li key={c.club} data-tt={c.tt}>
-          <span className="mp-clb">{clb(c.club)}</span> <span className="mp-kq">{t(`kq.${c.tt}`)}</span>
-          {c.tt === "duoc" && <p>{t("vi.duoc", { ten: sv(id).name, so: so(id, c.club), n: SC.clubs.find((x) => x.id === c.club)!.capacity })}</p>}
+          <span className="mp-clb">{clb(c.club)}</span> <span className="mp-kq">{t.giu(`kq.${c.tt}`)}</span>
+          {c.tt === "duoc" && <p>{t.giu("vi.duoc", { ten: sv(id).name, so: so(id, c.club), n: SC.clubs.find((x) => x.id === c.club)!.capacity })}</p>}
           {c.giu && (
-            <p>{t(c.reason === "score" ? "vi.diem" : bang(c).length > 0 ? "vi.bang" : "vi.so", {
+            <p>{t.giu(c.reason === "score" ? "vi.diem" : bang(c).length > 0 ? "vi.bang" : "vi.so", {
               bang: ds(bang(c).map((x) => sv(x).name)),
               n: c.giu.length,
               ds: ds(c.giu.map((x) => dinh(`${sv(x).name} (${so(x, c.club)})`))),
@@ -56,7 +57,7 @@ export function LoTrinh({ students, id, chang, khong = [] }: { students: DemoStu
       ))}
       {khong.map((club) => (
         <li key={club} data-tt="khong">
-          <span className="mp-clb">{clb(club)}</span> <span className="mp-kq">{t("kq.khong")}</span>
+          <span className="mp-clb">{clb(club)}</span> <span className="mp-kq">{t.giu("kq.khong")}</span>
         </li>
       ))}
     </ol>

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import TheoChuot from "@/components/trang/TheoChuot";
 import "./LogoLon.css";
 import "./MoDau.css";
@@ -46,7 +46,7 @@ export default function LogoLon() {
         <span key={i} className={i === 0 ? "ll-clb la-chon" : "ll-clb"} style={{ left: `${x / 4.8}%`, top: `${y / 4.8}%`, "--i": i } as CSSProperties}>{ten[i]}</span>
       ))}
       <div className="ll-phieu">
-        <span>{t("phieu")}</span>
+        <span>{t.giu("phieu")}</span>
         {ten.slice(0, NGUYEN_VONG).map((c, i) => <b key={i}><i>{i + 1}</i>{c}</b>)}
       </div>
     </TheoChuot>

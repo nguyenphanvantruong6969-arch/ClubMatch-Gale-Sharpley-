@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HaiThanh from "@/components/phan_bo/HaiThanh";
 import { CHO_TOI_DA, type NhuCau } from "@/lib/hoc_ky/nhu_cau";
 
@@ -18,7 +18,7 @@ export default async function TangCho({ locale, action, an, id, ten, cho, nhuCau
         <label htmlFor={`tc-${id}`}>{t("nhan")}<span className="visually-hidden"> {ten}</span></label>
         <input id={`tc-${id}`} name="cho" type="number" inputMode="numeric" required step={1} min={cho + 1} max={CHO_TOI_DA} defaultValue={cho + 1} />
       </div>
-      <NutGui className="link-btn">{t("nut")}</NutGui>
+      <NutGui className="link-btn">{t.giu("nut")}</NutGui>
     </form>
   );
   const cau = nhuCau ? t("dem", { nv1: nhuCau.nv1, chon: nhuCau.chon, cho }) : t("chuaCoSo", { cho });
@@ -28,7 +28,7 @@ export default async function TangCho({ locale, action, an, id, ten, cho, nhuCau
       <p>{gap && nhuCau && nhuCau.nv1 > cho ? <strong>{cau}</strong> : cau}</p>
       {gap ? bieuMau && (
         <details className="gy-mo">
-          <summary>{t("tang")}<span className="visually-hidden"> {ten}</span></summary>
+          <summary>{t.giu("tang")}<span className="visually-hidden"> {ten}</span></summary>
           {thanh}
           {bieuMau}
         </details>

@@ -1,4 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import KiemCamKet from "@/components/tu_kiem/KiemCamKet";
 import { layToken } from "@/lib/auth/phien";
@@ -21,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ term: string 
   const { term } = await params;
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "tuKiem" });
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!UUID.test(term)) return khong;
   const r = await docTuKiem(term);
   if (!r.ok || !r.data) return khong;
@@ -32,30 +33,30 @@ export default async function Page({ params }: { params: Promise<{ term: string 
   return (
     <div className="wrap page">
       <div className="page-head">
-        <h1>{t("tieuDe")}</h1>
+        <h1>{t.giu("tieuDe")}</h1>
         <p className="muted">{d.truong ? `${d.truong} · ${d.hoc_ky}` : d.hoc_ky}</p>
-        <p className="lede">{t("lede")}</p>
-        <p className="muted">{t("giaiDoanNay", { gd: giaiDoan })}</p>
+        <p className="lede">{t.giu("lede")}</p>
+        <p className="muted">{t.giu("giaiDoanNay", { gd: giaiDoan })}</p>
       </div>
 
       <section className="section" aria-labelledby="cam-ket">
-        <h2 id="cam-ket">{t("camKet.tieuDe")}</h2>
+        <h2 id="cam-ket">{t.giu("camKet.tieuDe")}</h2>
         {d.cam_ket ? (
           <>
-            <p>{t("camKet.moTa", { luc: d.cam_ket_luc ? fmt.format(new Date(d.cam_ket_luc)) : "" })}</p>
+            <p>{t.giu("camKet.moTa", { luc: d.cam_ket_luc ? fmt.format(new Date(d.cam_ket_luc)) : "" })}</p>
             <p><code className="ma-dai">{d.cam_ket}</code></p>
-            <p className="muted">{t("camKet.congThuc")}</p>
+            <p className="muted">{t.giu("camKet.congThuc")}</p>
           </>
         ) : (
-          <p className="muted">{t("camKet.khongCo")}</p>
+          <p className="muted">{t.giu("camKet.khongCo")}</p>
         )}
       </section>
 
       <section className="section" aria-labelledby="hat-giong">
-        <h2 id="hat-giong">{t("hatGiong.tieuDe")}</h2>
+        <h2 id="hat-giong">{t.giu("hatGiong.tieuDe")}</h2>
         {d.da_cong_bo && d.hat_giong !== null ? (
           <>
-            <p>{t("hatGiong.so", { so: d.hat_giong })}</p>
+            <p>{t.giu("hatGiong.so", { so: d.hat_giong })}</p>
             {d.muoi && <p>{t("hatGiong.muoi")} <code className="ma-dai">{d.muoi}</code></p>}
             {d.cam_ket && d.muoi ? (
               <KiemCamKet hatGiong={d.hat_giong} termId={term} muoi={d.muoi} camKet={d.cam_ket}
@@ -64,29 +65,29 @@ export default async function Page({ params }: { params: Promise<{ term: string 
             ) : null}
           </>
         ) : (
-          <p className="muted">{t("hatGiong.chuaCongBo")}</p>
+          <p className="muted">{t.giu("hatGiong.chuaCongBo")}</p>
         )}
       </section>
 
       <section className="section" aria-labelledby="chay-lai">
-        <h2 id="chay-lai">{t("chayLai.tieuDe")}</h2>
+        <h2 id="chay-lai">{t.giu("chayLai.tieuDe")}</h2>
         {d.co_goi ? (
           <>
-            <p>{t("chayLai.moTa")}</p>
+            <p>{t.giu("chayLai.moTa")}</p>
             {daDangNhap ? (
-              <p><a className="link-btn" href={`/api/tu-kiem/${term}`} download>{t("chayLai.tai")}</a></p>
+              <p><a className="link-btn" href={`/api/tu-kiem/${term}`} download>{t.giu("chayLai.tai")}</a></p>
             ) : (
-              <p className="muted">{t("chayLai.canDangNhap")}</p>
+              <p className="muted">{t.giu("chayLai.canDangNhap")}</p>
             )}
             <ol>
-              <li>{t("chayLai.b1")}</li>
-              <li>{t("chayLai.b2")}</li>
+              <li>{t.giu("chayLai.b1")}</li>
+              <li>{t.giu("chayLai.b2")}</li>
               <li>{t("chayLai.b3")} <code>python scripts/tu_kiem_ket_qua.py tu-kiem-{term}.json</code></li>
             </ol>
             {d.bam_ket_qua && <p className="muted">{t("chayLai.bam")} <code className="ma-dai">{d.bam_ket_qua}</code></p>}
           </>
         ) : (
-          <p className="muted">{d.da_cong_bo ? t("chayLai.khongCoGoi") : t("chayLai.chuaCongBo")}</p>
+          <p className="muted">{d.da_cong_bo ? t.giu("chayLai.khongCoGoi") : t.giu("chayLai.chuaCongBo")}</p>
         )}
       </section>
     </div>

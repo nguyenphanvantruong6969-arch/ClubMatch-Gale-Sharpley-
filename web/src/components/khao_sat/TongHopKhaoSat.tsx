@@ -1,5 +1,5 @@
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { layPhien } from "@/lib/auth/phien";
 import { DIEM, docThongKeKhaoSat, phanTramKhaoSat } from "@/lib/phan_bo/khao_sat";

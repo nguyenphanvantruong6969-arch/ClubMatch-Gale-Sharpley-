@@ -4,9 +4,7 @@ import { join, resolve } from "node:path";
 import { createElement, type ReactNode } from "react";
 import { prerender } from "react-dom/static";
 import { NextIntlClientProvider } from "next-intl";
-import en from "../../messages/en.json";
-import viMsg from "../../messages/vi.json";
-import { kho } from "./gia";
+import { boTinNhan, kho } from "./gia";
 
 export { datDuong, datRest, loi, type BangGia } from "./gia";
 
@@ -23,20 +21,34 @@ function css(): { lop: string; lk: string } {
   return (dau = { lop, lk: ds.map((f) => `<link rel="stylesheet" href="file://${f}">`).join("") });
 }
 
+/** Tên hàng gấp có thể nằm trong ô giữ chỗ hai ngôn ngữ (NN2: <chu-n><chu-t>). */
+const hangGap = (m: string) => new RegExp(`<details((?:(?!<details)[^>])*)>(<summary[^>]*>(?:<(?:span|chu-n|chu-t)[^>]*>)*${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`);
+
 /**
  * `canh`: phần tử, hoặc hàm trả phần tử (vd. `() => Trang({ params, searchParams })`; hàm chạy sau khi đã đặt ngôn ngữ).
  * `mo`: tên các hàng gấp (chữ đầu trong <summary>) được mở sẵn, để soi phần bên trong. Trả về HTML của phần thân.
  */
 export async function ve(ten: string, canh: ReactNode | (() => ReactNode | Promise<ReactNode>), { lang = "vi", mo = [] }: { lang?: "vi" | "en"; mo?: string[] } = {}): Promise<string> {
+  const vi = await dung(ten, canh, lang, mo);
+  // NN2: cùng cảnh bằng tiếng Anh, để scripts/kiem-dung-yen.mjs so vị trí mọi phần tử. Cảnh là phần tử dựng sẵn thì chữ truyền vào đã cố định, bỏ qua.
+  if (lang === "vi" && typeof canh === "function") {
+    const thuTu = [...vi.matchAll(/<details[^>]*>/g)].flatMap((m, i) => (/ open/.test(m[0]) ? [i] : []));
+    try { await dung(ten, canh, "en", thuTu); } finally { kho().lang = "vi"; }
+  }
+  return vi;
+}
+
+async function dung(ten: string, canh: ReactNode | (() => ReactNode | Promise<ReactNode>), lang: "vi" | "en", mo: (string | number)[]): Promise<string> {
   kho().lang = lang;
   const noi = typeof canh === "function" ? await canh() : canh;
   const { prelude } = await prerender(
     // eslint-disable-next-line react/no-children-prop -- tệp .ts
-    createElement(NextIntlClientProvider, { locale: lang, timeZone: "Asia/Ho_Chi_Minh", messages: (lang === "en" ? en : viMsg) as never, children: noi }),
+    createElement(NextIntlClientProvider, { locale: lang, timeZone: "Asia/Ho_Chi_Minh", messages: boTinNhan(lang) as never, children: noi }),
   );
   let than = await new Response(prelude).text();
   for (const m of mo) {
-    const moi = than.replace(new RegExp(`<details((?:(?!<details)[^>])*)>(<summary[^>]*>(?:<span[^>]*>)?${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`), "<details open$1>$2");
+    if (typeof m === "number") { let i = 0; than = than.replace(/<details([^>]*)>/g, (g, x: string) => (i++ === m && !/ open/.test(x) ? `<details open${x}>` : g)); continue; }
+    const moi = than.replace(hangGap(m), "<details open$1>$2");
     if (moi === than) throw new Error(`[soi] ${ten}: không có hàng gấp "${m}"`);
     than = moi;
   }

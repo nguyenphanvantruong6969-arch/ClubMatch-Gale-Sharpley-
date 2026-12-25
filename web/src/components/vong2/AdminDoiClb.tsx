@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { congBoVong2Action, dongVong2Action, moVong2Action, xepVong2Action } from "@/app/[locale]/a/[org]/hoc-ky/[term]/vong-2/actions";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -43,16 +43,16 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
   const tranMacDinh = d.cua ? d.cua.tran_roi_clb ?? "" : TRAN_ROI_MAC_DINH;
   return (
     <>
-      <p className="lede">{b("admin.doiClb.moTa")}</p>
+      <p className="lede">{b.giu("admin.doiClb.moTa")}</p>
       <div className="hai-cot">
         <div className="cot-chinh">
-          {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.doiClb.chiTheoDoi")} />}
-          <p>{d.moc?.cong_bo ? b("admin.doiClb.moc", { mo: ngay(d.moc.mo), dong: ngay(d.moc.dong), ks: ngay(d.moc.khao_sat_mo) }) : b("admin.doiClb.chuaCongBo")}</p>
-          <p>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
+          {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.chiTheoDoi")} />}
+          <p>{d.moc?.cong_bo ? b.giu("admin.doiClb.moc", { mo: ngay(d.moc.mo), dong: ngay(d.moc.dong), ks: ngay(d.moc.khao_sat_mo) }) : b.giu("admin.doiClb.chuaCongBo")}</p>
+          <p>{b("admin.trangThai")}: <strong>{trangThai ? b.giu(`admin.tt.${trangThai}` as never) : b.giu("admin.tt.chuaMo")}</strong>
             {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: ngay(d.cua.het_han) })}</span> : null}
             <br />{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
           {d.cua && (
-            <p className="muted">{b("admin.doiClb.thamSo", {
+            <p className="muted">{b.giu("admin.doiClb.thamSo", {
               vang: d.cua.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"),
               tran: d.cua.tran_roi_clb ?? b("admin.doiClb.khongTran"),
             })}</p>
@@ -63,31 +63,31 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
               {(trangThai === null || trangThai === "dong") && (
                 <form id="dc-mo" action={moVong2Action}>
                   {hidden}
-                  <NutGui className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo")}</NutGui>
+                  <NutGui className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b.giu("admin.moLai") : b.giu("admin.doiClb.mo")}</NutGui>
                 </form>
               )}
               {trangThai === "mo" && (
-                <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b("admin.dong")}</NutGui><span className="muted">{b("admin.dongGhiChu")}</span></form>
+                <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b.giu("admin.dong")}</NutGui><span className="muted">{b.giu("admin.dongGhiChu")}</span></form>
               )}
               {trangThai === "dong" && (
-                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</NutGui><span className="muted">{b("admin.xepGhiChu")}</span></form>
+                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b.giu("admin.xep")}</NutGui><span className="muted">{b.giu("admin.xepGhiChu")}</span></form>
               )}
             </div>
           )}
 
           <section className="section" aria-labelledby="dc-xem">
-            <h2 id="dc-xem">{b("admin.xemTruoc")}</h2>
-            {!moi ? <p className="muted">{b("admin.chuaXep")}</p> : (
+            <h2 id="dc-xem">{b.giu("admin.xemTruoc")}</h2>
+            {!moi ? <p className="muted">{b.giu("admin.chuaXep")}</p> : (
               <>
-                <p>{b("admin.doiClb.lanMoi", { luc: ngay(moi.created_at), xin: moi.stats.so_xin ?? 0, doi: moi.stats.da_xep })}</p>
+                <p>{b.giu("admin.doiClb.lanMoi", { luc: ngay(moi.created_at), xin: moi.stats.so_xin ?? 0, doi: moi.stats.da_xep })}</p>
                 {biChan === 0
-                  ? <ThongBao loai="info" tieuDe={b("admin.doiClb.nhanOnDinh")} />
-                  : <ThongBao loai="info" tieuDe={b("admin.doiClb.daChan", { n: biChan })} />}
-                {dongXem.length === 0 ? <p className="muted">{b("admin.doiClb.khongAiDoi")}</p> : (
+                  ? <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.nhanOnDinh")} />
+                  : <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.daChan", { n: biChan })} />}
+                {dongXem.length === 0 ? <p className="muted">{b.giu("admin.doiClb.khongAiDoi")}</p> : (
                   <div className="table-wrap">
                     <table className="progress-table">
-                      <caption className="visually-hidden">{b("admin.xemTruoc")}</caption>
-                      <thead><tr><th scope="col">{b("admin.cotHocSinh")}</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col">{b("admin.doiClb.cotClbMoi")}</th></tr></thead>
+                      <caption className="visually-hidden">{b.giu("admin.xemTruoc")}</caption>
+                      <thead><tr><th scope="col">{b.giu("admin.cotHocSinh")}</th><th scope="col">{b.giu("admin.cotBuoi")}</th><th scope="col">{b.giu("admin.doiClb.cotClbMoi")}</th></tr></thead>
                       <tbody>
                         {dongXem.map((r) => (
                           <tr key={`${r.membership_id}:${r.day_id}`}>
@@ -104,8 +104,8 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                   <form action={congBoVong2Action} className="row-actions">
                     {hidden}
                     <input type="hidden" name="run" value={moi!.id} />
-                    <NutGui className="btn btn-primary">{b("admin.doiClb.congBo")}</NutGui>
-                    <span className="muted">{b("admin.doiClb.congBoGhiChu")}</span>
+                    <NutGui className="btn btn-primary">{b.giu("admin.doiClb.congBo")}</NutGui>
+                    <span className="muted">{b.giu("admin.doiClb.congBoGhiChu")}</span>
                   </form>
                 )}
               </>
@@ -115,21 +115,21 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
         <div className="cot-phu">
           <div className="hang-gap-ds">
             {duocPhep && (trangThai === null || trangThai === "dong") && (
-              <HangGap nhom="dc-chon" ten={b("admin.doiClb.tuyChon")} tinhTrang={b("admin.doiClb.tuyChonTt", { vang: d.cua?.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"), tran: tranMacDinh === "" ? b("admin.doiClb.khongTran") : tranMacDinh })}>
-                <p className="field"><label htmlFor="dc-het-han">{b("admin.doiClb.hanTuChon")}</label><input id="dc-het-han" name="het_han" type="datetime-local" form="dc-mo" /></p>
+              <HangGap nhom="dc-chon" ten={b.giu("admin.doiClb.tuyChon")} tinhTrang={b.giu("admin.doiClb.tuyChonTt", { vang: d.cua?.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"), tran: tranMacDinh === "" ? b("admin.doiClb.khongTran") : tranMacDinh })}>
+                <p className="field"><label htmlFor="dc-het-han">{b.giu("admin.doiClb.hanTuChon")}</label><input id="dc-het-han" name="het_han" type="datetime-local" form="dc-mo" /></p>
                 <p className="check">
                   <input id="dc-cho-vang" name="cho_vang" type="checkbox" value="1" defaultChecked={!!d.cua?.cho_vang} form="dc-mo" />
-                  <label htmlFor="dc-cho-vang">{b("admin.doiClb.choVang")}</label>
+                  <label htmlFor="dc-cho-vang">{b.giu("admin.doiClb.choVang")}</label>
                 </p>
                 <p className="field">
-                  <label htmlFor="dc-tran">{b("admin.doiClb.tranRoi")}</label>
+                  <label htmlFor="dc-tran">{b.giu("admin.doiClb.tranRoi")}</label>
                   <input id="dc-tran" name="tran_roi" type="number" min={1} max={999} inputMode="numeric" defaultValue={tranMacDinh} form="dc-mo" />
-                  <span className="hint">{b("admin.doiClb.tranGhiChu")}</span>
+                  <span className="hint">{b.giu("admin.doiClb.tranGhiChu")}</span>
                 </p>
               </HangGap>
             )}
-            <HangGap nhom="dc" ten={b("admin.doiClb.choDu")} tinhTrang={d.clb.length === 0 ? b("admin.khongClb") : b("admin.doiClb.tomTatCho", { n: d.clb.length })}>
-              {d.clb.length === 0 ? <p className="muted">{b("admin.khongClb")}</p> : (
+            <HangGap nhom="dc" ten={b.giu("admin.doiClb.choDu")} tinhTrang={d.clb.length === 0 ? b.giu("admin.khongClb") : b.giu("admin.doiClb.tomTatCho", { n: d.clb.length })}>
+              {d.clb.length === 0 ? <p className="muted">{b.giu("admin.khongClb")}</p> : (
                 <ul className="list-rows">
                   {d.clb.map((c) => (
                     <li key={c.club_id} className="list-row">

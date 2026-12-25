@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
@@ -29,14 +30,14 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
+  const tt = t.long;
+  const hh = h.long;
   const tTab = await getTranslations({ locale, namespace: "congTab" });
-  if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const gan = await p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`);
   const ids = (gan.data ?? []).map((g) => g.club_id);
   const clbs = ids.length
@@ -52,14 +53,14 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
-      <PortalTabs nhanVung={tTab("label")} muc={tabGiaoVien(locale, org, "thuThach", (k) => tTab(k as never), coDiemDanh)} />
+      <PortalTabs nhanVung={tTab("label")} muc={tabGiaoVien(locale, org, "thuThach", (k) => tTab.giu(k), coDiemDanh)} />
       <div className="page-head">
-        <h1>{t("ds.title")}</h1>
+        <h1>{t.giu("ds.title")}</h1>
       </div>
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never))} />}
       {!clbs.ok && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, clbs.errors[0], (k) => h.has(k as never))} />}
-      {dsClb.length === 0 && <p className="muted">{t("ds.chuaCo")}</p>}
+      {dsClb.length === 0 && <p className="muted">{t.giu("ds.chuaCo")}</p>}
       {dsClb.length > 0 && (
         <ul className="notice-list">
           {dsClb.map((c) => {
@@ -70,7 +71,7 @@ export default async function Page({ params, searchParams }: {
                   <p className="notice-text"><strong>{c.name}</strong></p>
                   <p className="muted">{hocKy.get(c.term_id)!.name}, {x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}</p>
                 </div>
-                <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t("ds.soan") : t("ds.tao")}<span className="visually-hidden"> {c.name}</span></LienKet></p>
+                <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t.giu("ds.soan") : t.giu("ds.tao")}<span className="visually-hidden"> {c.name}</span></LienKet></p>
               </li>
             );
           })}

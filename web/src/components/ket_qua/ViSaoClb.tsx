@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import type { DongKetQua } from "@/lib/phan_bo/cua_toi";
 import { duongDi } from "@/lib/phan_bo/duong_di";
 import { soGon } from "@/lib/phan_bo/ly_do";
@@ -14,11 +14,11 @@ export default function ViSaoClb({ dong, tenClb, khongTieuDe = false }: {
   const t = useTranslations("px6");
   const d = duongDi(dong);
   if (d.buoc.length === 0) return null;
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   return (
     <div className="notice-item px6" role="group" aria-labelledby={khongTieuDe ? undefined : `px6-${dong.day_id}`}>
-      {!khongTieuDe && <h3 id={`px6-${dong.day_id}`}>{t("tieuDe")}</h3>}
-      <p className="muted">{t("lede")}</p>
+      {!khongTieuDe && <h3 id={`px6-${dong.day_id}`}>{t.giu("tieuDe")}</h3>}
+      <p className="muted">{t.giu("lede")}</p>
       <ol className="px6-path">
         {d.buoc.map((b) => {
           const co = b.kieu === "diem" ? b.chuan !== null && b.diem !== null : b.kieu === "bocTham" ? b.soBocTham !== null : b.kieu === "chuaDat" ? b.chuan !== null : true;
@@ -28,12 +28,12 @@ export default function ViSaoClb({ dong, tenClb, khongTieuDe = false }: {
               {tt(`buoc.${khoa}`, {
                 nv: b.rank ?? 0, clb: tenClb(b.club), chuan: soGon(b.chuan), diem: soGon(b.diem), n: b.n ?? 0, k: b.k ?? 0, so: b.soBocTham ?? 0,
               })}
-              {b.viTriCho ? <> {tt("cho", { vt: b.viTriCho })}</> : null}
+              {b.viTriCho ? <> {tt.giu("cho", { vt: b.viTriCho })}</> : null}
             </li>
           );
         })}
       </ol>
-      <p className="muted px6-note">{t("ghiChu")}</p>
+      <p className="muted px6-note">{t.giu("ghiChu")}</p>
     </div>
   );
 }

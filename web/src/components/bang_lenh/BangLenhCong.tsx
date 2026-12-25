@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { mucTheoVaiTro } from "@/lib/bang_lenh/muc";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";

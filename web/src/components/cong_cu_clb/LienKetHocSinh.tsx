@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
 import type { Rest } from "@/lib/db/rest";
 import { docViecBan } from "@/lib/phan_bo/cong_cu_clb";

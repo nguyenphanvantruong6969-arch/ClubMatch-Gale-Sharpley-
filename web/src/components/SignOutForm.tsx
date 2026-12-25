@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useActionState } from "react";
 import { xoaPushAction } from "@/app/[locale]/notifications/push_actions";
 import { signOut } from "@/app/[locale]/sign-out/actions";
@@ -19,7 +19,7 @@ export default function SignOutForm() {
   return (
     <form action={action} className="auth-block">
       <NutGui className="btn btn-primary">
-        {t("signOut")}
+        {t.giu("signOut")}
       </NutGui>
       {result && !result.ok ? (
         <p className="field-error" role="alert">

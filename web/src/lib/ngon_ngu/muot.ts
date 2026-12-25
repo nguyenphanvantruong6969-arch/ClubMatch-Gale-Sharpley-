@@ -1,37 +1,26 @@
-// NN2: đổi VI / EN thì chữ tan ra rồi chữ mới hiện lên, khối nào phải dời chỗ thì trượt tới chỗ mới. Chỉ gọi trong trình duyệt.
+// NN2: đổi VI / EN thì chữ cũ tan ra rồi chữ mới hiện lên; không nút, hàng hay khối nào dời chỗ (chỗ của chữ dài hơn đã chừa sẵn: i18n/giu_cho.ts).
+// Chỉ gọi trong trình duyệt.
 //   1. Bấm: vệt chọn trượt sang ngay (globals.css), chữ đang đọc còn nguyên trong lúc lấy chữ mới, dù mạng chậm.
 //   2. Chữ mới đã về nhưng chưa hiện: `cuaChu` giữ lại TAN ms cho chữ cũ mờ đi rồi mới cho React thay chữ.
-//   3. Vừa thay xong, trước khi trình duyệt vẽ: `hienChu` cho chữ mới hiện lên thành một làn sóng lan ra từ nút VI / EN (cùng ý với giao diện
-//      sáng / đêm lan ra từ nút của nó), và khối bị xê dịch trượt từ chỗ cũ tới chỗ mới.
-// Chỉ `opacity`, `translate` (và `color` cho chữ nằm trong nút, để nền nút không nhấp nháy).
-// Người chọn giảm chuyển động: không gì dịch chuyển, không sóng; chữ chỉ tan và hiện tại chỗ, mỗi nửa không quá 150 ms (DESIGN.md L16, mục 7).
+//   3. Vừa thay xong, trước khi trình duyệt vẽ: `hienChu` cho chữ mới đậm dần.
+// Chỉ `opacity` (và `color` cho chữ nằm trong nút, để nền nút không nhấp nháy). Giảm chuyển động thì không chạy gì cả.
 
-export const TAN = 110;
-export const HIEN = 240;
-export const TRUOT = 240;
-/** Chữ ở xa nút nhất bắt đầu hiện sau chữ ở cạnh nút chừng này. */
-export const SONG = 180;
-export const GIAM = { tan: 90, hien: 150 };
-/** Chữ mới nhô lên từ dưới chừng này (px). */
-const NHO = 8;
+export const TAN = 90;
+export const HIEN = 200;
+/** Không mờ hẳn về 0: máy chậm mất vài khung để thay chữ, trang trống trơn sẽ thành một cái chớp. */
+const NEN = 0.1;
 const TOI_DA = 600;
 
-type Cho = { y: number; boc: boolean };
-/**
- * Chỗ đứng cũ của các khối đang thấy; `boc` = không dịch chính nó mà dịch từng phần bên trong: vì bên trong có phần tử `fixed` (sẽ bị kéo theo), hoặc vì nó cao hơn
- * màn hình (cả trang thành một tấm hình lớn, nặng cho điện thoại).
- */
-export type ChoDung = Map<Element, Cho>;
-
 const giamChuyenDong = () => typeof matchMedia !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches;
-const chayDuoc = () => typeof Element.prototype.animate === "function" && !document.hidden;
+const chayDuoc = () => typeof Element.prototype.animate === "function" && !document.hidden && !giamChuyenDong();
 const VUNG = () => [document.getElementById("main"), document.querySelector(".site-footer")].filter((e): e is HTMLElement => e !== null);
 const trongKhung = (r: DOMRect) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
-const mangChu = (e: Element) => [...e.childNodes].some((n) => n.nodeType === 3 && /\p{L}/u.test(n.textContent ?? ""));
+const trong = (e: Element) => getComputedStyle(e).display === "contents";
+/** Chữ nằm thẳng trong phần tử, hoặc trong một ô giữ chỗ đang tắt (chữ giữa câu: `chu-n`, `chu-t` không có khung nên không mờ được một mình). */
+const mangChu = (e: Element): boolean => [...e.childNodes].some((n) => (n.nodeType === 3 ? /\p{L}/u.test(n.textContent ?? "") : n instanceof Element && /^chu-[nt]$/.test(n.localName) && trong(n) && mangChu(n)));
 
-let mauChu: Animation[] = [], dichKhoi: Animation[] = [];
+let mauChu: Animation[] = [];
 const dungChu = () => { for (const a of mauChu) a.cancel(); mauChu = []; };
-const dungHet = () => { dungChu(); for (const a of dichKhoi) a.cancel(); dichKhoi = []; };
 
 /**
  * Những chữ đang thấy: phần tử ngoài cùng mang chữ. Nút, nhãn, thẻ có nền hoặc viền thì chỉ chữ của nó mờ (`nen: true`), phần nền đứng yên.
@@ -43,7 +32,7 @@ export function chuDangThay(): { el: Element; nen: boolean }[] {
     if (e instanceof SVGElement) { if (mangChu(e)) ra.push({ el: e, nen: false }); else for (const c of e.children) di(c); return; }
     const r = e.getBoundingClientRect();
     if (r.height > 0 && !trongKhung(r)) return;
-    if (mangChu(e)) {
+    if (mangChu(e) && !(/^chu-[nt]$/.test(e.localName) && trong(e))) {
       const s = getComputedStyle(e);
       const nen = e.matches("a.btn, button, label, summary") || !/^(rgba\(.*, 0\)|transparent)$/.test(s.backgroundColor) || parseFloat(s.borderTopWidth) + parseFloat(s.borderBottomWidth) > 0;
       ra.push({ el: e, nen });
@@ -56,85 +45,25 @@ export function chuDangThay(): { el: Element; nen: boolean }[] {
 }
 
 let hen: ReturnType<typeof setTimeout> | undefined;
-/** Chữ cũ mờ đi, từ đúng độ đậm nó đang có (bấm tiếp khi chữ còn đang hiện thì không giật). Khối đang trượt thì cứ trượt tiếp. */
+/** Chữ cũ mờ đi, từ đúng độ đậm nó đang có (bấm tiếp khi chữ còn đang hiện thì không giật). */
 function tanChu() {
   const chu = chuDangThay().map((c) => { const s = getComputedStyle(c.el); return { ...c, dam: s.opacity, mau: s.color }; });
   dungChu();
-  const o: KeyframeAnimationOptions = { duration: giamChuyenDong() ? GIAM.tan : TAN, easing: "ease-in", fill: "forwards" };
-  mauChu = chu.map((c) => c.el.animate(c.nen ? { color: [c.mau, "transparent"] } : { opacity: [c.dam, "0"] }, o));
+  const o: KeyframeAnimationOptions = { duration: TAN, easing: "ease-in", fill: "forwards" };
+  mauChu = chu.map((c) => c.el.animate(c.nen ? { color: [c.mau, mo(c.mau)] } : { opacity: [c.dam, String(NEN)] }, o));
   // Chữ mới không hiện được vì lý do nào đó: trả chữ cũ lại, không để trang mờ mãi.
   clearTimeout(hen);
   hen = setTimeout(dungChu, 1500);
 }
+const mo = (mau: string) => `color-mix(in srgb, ${mau} ${NEN * 100}%, transparent)`;
 
-/** Độ trễ của làn sóng: 0 ở nút VI / EN đang thấy, SONG ở góc màn hình xa nút nhất. */
-function lanSong(): (e: Element) => number {
-  const nut = [...document.querySelectorAll(".lang-switch")].map((e) => e.getBoundingClientRect()).find((r) => r.width > 0);
-  if (!nut || giamChuyenDong()) return () => 0;
-  const [w, h] = [window.innerWidth, window.innerHeight];
-  const [x, y] = [nut.left + nut.width / 2, nut.top + nut.height / 2];
-  const xa = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
-  return (e) => {
-    const r = e.getBoundingClientRect();
-    // Điểm gần nút nhất của dòng chữ đang thấy, để đoạn dài không phải đợi theo tâm của nó.
-    const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(Math.max(r.top, 0) - y, 0, y - r.bottom);
-    return Math.round((SONG * Math.min(Math.hypot(dx, dy), xa)) / xa);
-  };
-}
-
-/** Chỗ đứng của các khối đang thấy, đọc NGAY TRƯỚC khi chữ đổi. */
-export function layChoDung(): ChoDung | null {
-  if (!chayDuoc()) return null;
-  if (giamChuyenDong()) return new Map();
-  const ra: ChoDung = new Map();
-  const di = (e: Element): boolean => {
-    if (ra.size >= TOI_DA || e instanceof SVGElement && e.parentElement instanceof SVGElement) return false;
-    const s = getComputedStyle(e);
-    if (s.display === "none") return false;
-    if (s.position === "fixed") return true;
-    const r = e.getBoundingClientRect();
-    if (r.height > 0 && (r.bottom < -window.innerHeight / 2 || r.top > window.innerHeight * 1.5)) return false;
-    const cho: Cho = { y: r.top, boc: false };
-    if (s.display !== "contents" && s.display !== "inline") ra.set(e, cho);
-    let coDinh = false;
-    for (const c of e.children) coDinh = di(c) || coDinh;
-    cho.boc = coDinh || r.height > window.innerHeight * 1.2;
-    return coDinh;
-  };
-  for (const v of VUNG()) di(v);
-  return ra;
-}
-
-/** Ngay sau khi chữ đổi và vị trí cuộn đã bù: chữ mới đậm dần, khối trượt từ chỗ cũ tới chỗ mới. */
-export function hienChu(cu: ChoDung | null) {
+/** Ngay sau khi chữ đổi và vị trí cuộn đã bù: chữ mới đậm dần. */
+export function hienChu() {
   clearTimeout(hen);
-  dungHet();
-  if (!cu) return;
-  const giam = giamChuyenDong(), song = lanSong();
-  const chu = chuDangThay().map((c) => ({ ...c, tre: song(c.el) }));
-  const truot: [Element, number][] = [];
-  // Mỗi khối chỉ trượt phần chênh so với khối bao nó, nên cả cụm đi cùng nhau. Chỉ trượt theo chiều dọc: dịch ngang làm khối thò ra ngoài
-  // mép phải, và điện thoại sẽ nới cả trang ra theo (menu và đầu trang xê dịch).
-  const di = (e: Element, dy: number) => {
-    const c = cu.get(e);
-    if (c) {
-      const y = c.y - e.getBoundingClientRect().top;
-      if (!c.boc && Math.abs(y - dy) >= 1 && Math.abs(y) < window.innerHeight) {
-        truot.push([e, y - dy]);
-        dy = y;
-      }
-    }
-    for (const k of e.children) if (cu.has(k) || k.children.length) di(k, dy);
-  };
-  for (const v of VUNG()) di(v, 0);
-  // Đọc xong hết mới bắt đầu ghi: chỉ một lần dàn trang.
-  dichKhoi = truot.map(([e, y]) => e.animate({ translate: [`0px ${y}px`, "0px 0px"] }, { duration: TRUOT, easing: "cubic-bezier(0.3, 0, 0.2, 1)", composite: "add" }));
-  const o = { duration: giam ? GIAM.hien : HIEN, fill: "backwards" as const };
-  mauChu = chu.flatMap((c) => {
-    const hien = c.el.animate(c.nen ? [{ color: "transparent" }, {}] : [{ opacity: 0 }, {}], { ...o, delay: c.tre, easing: "ease-out" });
-    if (giam || c.nen || c.el instanceof SVGElement) return [hien];
-    return [hien, c.el.animate({ translate: [`0px ${NHO}px`, "0px 0px"] }, { ...o, delay: c.tre, easing: "cubic-bezier(0.23, 1, 0.32, 1)", composite: "add" })];
-  });
+  dungChu();
+  if (!chayDuoc()) return;
+  const chu = chuDangThay().map((c) => ({ ...c, mau: c.nen ? getComputedStyle(c.el).color : "" }));
+  mauChu = chu.map((c) => c.el.animate(c.nen ? [{ color: mo(c.mau) }, {}] : [{ opacity: NEN }, {}], { duration: HIEN, easing: "ease-out" }));
 }
 
 /* ---------- Giữ cửa: chữ mới về ĐỦ rồi mới cho chữ cũ mờ đi ---------- */
@@ -183,7 +112,7 @@ export function cuaChu(l: string): Promise<void> | null {
     cua = { l, hua: veDu().then((du) => {
       if (!du || !chayDuoc()) return;
       tanChu();
-      return new Promise<void>((xong) => setTimeout(xong, giamChuyenDong() ? GIAM.tan : TAN)); // đồng hồ, không đợi hiệu ứng: thẻ bị ẩn giữa chừng cũng không kẹt
+      return new Promise<void>((xong) => setTimeout(xong, TAN)); // đồng hồ, không đợi hiệu ứng: thẻ bị ẩn giữa chừng cũng không kẹt
     }) };
   }
   return cua.hua;

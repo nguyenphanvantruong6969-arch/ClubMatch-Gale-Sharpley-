@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
@@ -24,7 +24,7 @@ export default async function ChuongThongBao({ locale }: { locale: string }) {
             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
           </svg>
-          <span>{t("tieuDe")}</span>
+          <span>{t.giu("tieuDe")}</span>
           {so && <span className="bell-count" aria-hidden="true">{so}</span>}
         </Link>
       </div>

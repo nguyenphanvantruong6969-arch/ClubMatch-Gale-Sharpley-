@@ -1,5 +1,5 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import AnTrenTrang from "@/components/ket_qua/AnTrenTrang";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
@@ -23,7 +23,7 @@ export default async function DaiKetQua({ locale, org }: { locale: string; org: 
         <div className="notice notice-info" role="status">
           <p>
             {t("dai.coKetQua")}{" "}
-            <LienKet className="btn btn-primary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("dai.xem")}</LienKet>
+            <LienKet className="btn btn-primary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t.giu("dai.xem")}</LienKet>
           </p>
         </div>
       </div>

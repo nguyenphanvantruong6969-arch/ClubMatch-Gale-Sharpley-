@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { NGUONG_VANG, SO_BUOI_XET, tomTatCuaEm, type DongCuaEm } from "@/lib/phan_bo/diem_danh";
 
@@ -25,12 +25,12 @@ export default async function DiemDanhCuaEm({ locale, dong, tenClb }: Props) {
   const ds = tomTatCuaEm(dong);
   const tong = ds.reduce((a, x) => ({ co_mat: a.co_mat + x.co_mat, vang: a.vang + x.vang }), { co_mat: 0, vang: 0 });
   return (
-    <HangGap nhom="kq" ten={t("diemDanh.tieuDe")} tinhTrang={t("diemDanh.tong", tong)}>
+    <HangGap nhom="kq" ten={t.giu("diemDanh.tieuDe")} tinhTrang={t.giu("diemDanh.tong", tong)}>
       <ul className="notice-list">
         {ds.map((x) => (
           <li key={x.club_id} className="notice-item">
             <p className="notice-text"><strong>{tenClb(x.club_id)}</strong></p>
-            <p>{t("diemDanh.dem", { co_mat: x.co_mat, vang: x.vang, vang_phep: x.vang_phep })}</p>
+            <p>{t.giu("diemDanh.dem", { co_mat: x.co_mat, vang: x.vang, vang_phep: x.vang_phep })}</p>
           </li>
         ))}
       </ul>

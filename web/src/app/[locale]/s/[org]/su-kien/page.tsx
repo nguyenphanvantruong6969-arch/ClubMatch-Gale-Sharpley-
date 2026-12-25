@@ -1,6 +1,7 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { dangKySuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -28,10 +29,10 @@ export default async function Page({ params, searchParams }: {
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "hocKy.suKien" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
-  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return khong;
   const r = await docSuKienCuaToi(p.rest, o.data.id);
@@ -39,14 +40,14 @@ export default async function Page({ params, searchParams }: {
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veCong")}</LienKet>
       <div className="page-head">
-        <h1>{t("tieuDe")}</h1>
+        <h1>{t.giu("tieuDe")}</h1>
       </div>
       <ThongBaoForm locale={locale} flash={docFlash(await searchParams)} />
       <div className={d.da_tham_gia.length > 0 ? "hai-cot" : undefined}>
       <div className="cot-chinh">
-      {d.sap_toi.length === 0 ? <p>{t("chuaCoSapToi")}</p> : (
+      {d.sap_toi.length === 0 ? <p>{t.giu("chuaCoSapToi")}</p> : (
         <ul className="notice-list d-hang">
           {d.sap_toi.map((s) => {
             const het = !s.da_dang_ky && s.so_cho !== null && s.so_dang_ky >= s.so_cho;
@@ -59,10 +60,10 @@ export default async function Page({ params, searchParams }: {
                   {s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}
                   {s.da_dang_ky ? `. ${t("banDaDangKy")}` : ""}
                 </p>
-                {het ? <p className="muted">{t("hetCho")}</p> : (
+                {het ? <p className="muted">{t.giu("hetCho")}</p> : (
                   <form action={dangKySuKienAction} className="notice-actions">
                     {an("locale", locale)}{an("org", org)}{an("trang", "suKienHs")}{an("id", s.id)}{an("dang_ky", s.da_dang_ky ? "0" : "1")}
-                    <NutGui className="link-btn">{s.da_dang_ky ? t("huyDangKy") : t("dangKy")}</NutGui>
+                    <NutGui className="link-btn">{s.da_dang_ky ? t.giu("huyDangKy") : t.giu("dangKy")}</NutGui>
                   </form>
                 )}
               </li>
@@ -75,7 +76,7 @@ export default async function Page({ params, searchParams }: {
       <div className="cot-phu">
       {d.da_tham_gia.length > 0 && (
         <section className="section" aria-labelledby="da">
-          <h2 id="da">{t("daThamGia")}</h2>
+          <h2 id="da">{t.giu("daThamGia")}</h2>
           <ul className="notice-list">
             {d.da_tham_gia.map((s) => (
               <li key={s.id} className="notice-item">

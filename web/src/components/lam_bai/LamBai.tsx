@@ -1,6 +1,6 @@
 "use client";
 import NutGui from "@/components/ui/NutGui";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   apDungKetQuaLuu, cauHienTai, conLaiCauGiay, conLaiGiay, gioVn, idLuotHienTai, kiemTraTep, laLoiKetThuc, laLoiTamThoi, LOI_MANG, loaiMedia, manHinhTuDe, moTaConLai,
@@ -242,8 +242,8 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
   ) : null;
   const thongLoi = (mat || loi) && (
     <div className="notice notice-err" role="alert">
-      <p>{mat ? t("lam.matMang") : moTa(loi as Loi)}</p>
-      {mat && <NutGui type="button" className="btn btn-secondary" dang={dang} onClick={thuLai}>{t("lam.thuLai")}</NutGui>}
+      <p>{mat ? t.giu("lam.matMang") : moTa(loi as Loi)}</p>
+      {mat && <NutGui type="button" className="btn btn-secondary" dang={dang} onClick={thuLai}>{t.giu("lam.thuLai")}</NutGui>}
     </div>
   );
 
@@ -252,37 +252,37 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     return (
       <div className="lam-bai">
         <div className="page-head">
-          <h1>{thuThach.title || t("gioiThieu.title")}</h1>
+          <h1>{thuThach.title || t.giu("gioiThieu.title")}</h1>
           <p className="muted">{clbTen}</p>
-          <p className="lede">{t("gioiThieu.quyetDinh")}</p>
+          <p className="lede">{t.giu("gioiThieu.quyetDinh")}</p>
         </div>
         <ul className="plain-list">
-          <li>{thuThach.kind === "QUIZ" ? t("gioiThieu.quiz") : t("gioiThieu.media")}</li>
+          <li>{thuThach.kind === "QUIZ" ? t.giu("gioiThieu.quiz") : t.giu("gioiThieu.media")}</li>
           <li>{t("gioiThieu.thoiGian", { phut: Math.round(thuThach.durationSec / 60) })}{thuThach.perQuestionSec ? ` ${t("gioiThieu.moiCau", { giay: thuThach.perQuestionSec })}` : ""}</li>
-          <li>{t("gioiThieu.motLan")}</li>
-          <li>{t("gioiThieu.matMang")}</li>
+          <li>{t.giu("gioiThieu.motLan")}</li>
+          <li>{t.giu("gioiThieu.matMang")}</li>
         </ul>
-        {thuThach.firstSessionCheck && <div className="notice notice-info" role="status"><p>{t("gioiThieu.buoiDau")}</p></div>}
+        {thuThach.firstSessionCheck && <div className="notice notice-info" role="status"><p>{t.giu("gioiThieu.buoiDau")}</p></div>}
         {thongLoi}
         {choBatDau
-          ? <div className="row-actions"><NutGui type="button" className="btn btn-primary" dang={dang} onClick={() => void taiDe("bat-dau")}>{t("gioiThieu.batDau")}</NutGui></div>
-          : <div className="notice notice-info"><p>{t("gioiThieu.chuaMo")}</p></div>}
+          ? <div className="row-actions"><NutGui type="button" className="btn btn-primary" dang={dang} onClick={() => void taiDe("bat-dau")}>{t.giu("gioiThieu.batDau")}</NutGui></div>
+          : <div className="notice notice-info"><p>{t.giu("gioiThieu.chuaMo")}</p></div>}
       </div>
     );
   }
   if (man === "dangTai") {
-    return <div className="lam-bai"><p role="status">{t("lam.dangTai")}</p>{thongLoi}</div>;
+    return <div className="lam-bai"><p role="status">{t.giu("lam.dangTai")}</p>{thongLoi}</div>;
   }
   if (man === "daNop") {
     return (
       <div className="lam-bai">
-        <div className="page-head"><h1>{quaHan ? t("daNop.hetGio") : t("daNop.title")}</h1><p className="muted">{clbTen}</p></div>
-        <div className="notice notice-ok" role="status"><p>{t("daNop.body")}</p></div>
+        <div className="page-head"><h1>{quaHan ? t.giu("daNop.hetGio") : t.giu("daNop.title")}</h1><p className="muted">{clbTen}</p></div>
+        <div className="notice notice-ok" role="status"><p>{t.giu("daNop.body")}</p></div>
         {lamLai && (
           <div className="notice notice-info">
-            <p><strong>{t("daNop.lamLaiTitle")}</strong></p>
-            <p>{t("daNop.lamLaiBody")}</p>
-            <div className="row-actions"><NutGui type="button" className="btn btn-secondary" dang={dang} onClick={() => { setLamLai(false); setNhacNhanh(false); setHetGioCau(false); void taiDe("bat-dau"); }}>{t("daNop.lamLai")}</NutGui></div>
+            <p><strong>{t.giu("daNop.lamLaiTitle")}</strong></p>
+            <p>{t.giu("daNop.lamLaiBody")}</p>
+            <div className="row-actions"><NutGui type="button" className="btn btn-secondary" dang={dang} onClick={() => { setLamLai(false); setNhacNhanh(false); setHetGioCau(false); void taiDe("bat-dau"); }}>{t.giu("daNop.lamLai")}</NutGui></div>
           </div>
         )}
         {thongLoi}
@@ -295,11 +295,11 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     return (
       <div className="lam-bai">
         {dongHo}
-        <div className="page-head"><h1>{t("xacNhan.title")}</h1><p className="lede">{t("xacNhan.body")}</p></div>
-        {nhacNhanh && <div className="notice notice-info" role="status"><p>{t("lam.nhacNhanh")}</p></div>}
-        {hetGioCau && <div className="notice notice-info" role="status"><p>{t("lam.hetGioCau", { giay: de.per_question_sec ?? 0 })}</p></div>}
+        <div className="page-head"><h1>{t.giu("xacNhan.title")}</h1><p className="lede">{t.giu("xacNhan.body")}</p></div>
+        {nhacNhanh && <div className="notice notice-info" role="status"><p>{t.giu("lam.nhacNhanh")}</p></div>}
+        {hetGioCau && <div className="notice notice-info" role="status"><p>{t.giu("lam.hetGioCau", { giay: de.per_question_sec ?? 0 })}</p></div>}
         {thongLoi}
-        <div className="row-actions"><NutGui type="button" className="btn btn-primary" dang={dang} onClick={() => void nop()}>{t("xacNhan.nop")}</NutGui></div>
+        <div className="row-actions"><NutGui type="button" className="btn btn-primary" dang={dang} onClick={() => void nop()}>{t.giu("xacNhan.nop")}</NutGui></div>
       </div>
     );
   }
@@ -311,14 +311,14 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
   return (
     <div className="lam-bai">
       {dongHo}
-      <p className="lb-tien-do">{t("lam.cauSo", { so: soCau, tong: td.tong })}</p>
-      {nhacNhanh && <div className="notice notice-info" role="status"><p>{t("lam.nhacNhanh")}</p></div>}
-      {hetGioCau && <div className="notice notice-info" role="status"><p>{t("lam.hetGioCau", { giay: de.per_question_sec ?? 0 })}</p></div>}
+      <p className="lb-tien-do">{t.giu("lam.cauSo", { so: soCau, tong: td.tong })}</p>
+      {nhacNhanh && <div className="notice notice-info" role="status"><p>{t.giu("lam.nhacNhanh")}</p></div>}
+      {hetGioCau && <div className="notice notice-info" role="status"><p>{t.giu("lam.hetGioCau", { giay: de.per_question_sec ?? 0 })}</p></div>}
       <form onSubmit={gui} className="lb-cau" aria-labelledby="lb-de">
         <p id="lb-de" className="lb-stem">{cau.body.stem}</p>
         {cau.kind === "mcq" && (
           <fieldset className="lb-lua-chon">
-            <legend className="sr-only">{t("lam.chonDapAn")}</legend>
+            <legend className="sr-only">{t.giu("lam.chonDapAn")}</legend>
             {(cau.body.options ?? []).map((o) => (
               <label key={o.id} className="lua-chon">
                 <input type="radio" name="dapan" value={o.id} checked={choice === o.id} onChange={() => setChoice(o.id)} disabled={dang} />
@@ -329,26 +329,26 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
         )}
         {cau.kind === "numeric" && (
           <div className="field">
-            <label htmlFor="lb-so">{t("lam.dapSo")}</label>
+            <label htmlFor="lb-so">{t.giu("lam.dapSo")}</label>
             <input id="lb-so" type="text" inputMode="decimal" autoComplete="off" value={so} onChange={(e) => setSo(e.target.value)} disabled={dang} />
-            <span className="hint">{t("lam.dapSoHint")}</span>
+            <span className="hint">{t.giu("lam.dapSoHint")}</span>
           </div>
         )}
         {cau.kind === "upload" && (
           <div className="field">
-            <label htmlFor="lb-tep">{t("media.chon")}</label>
+            <label htmlFor="lb-tep">{t.giu("media.chon")}</label>
             <input id="lb-tep" type="file" accept="video/*,image/*" capture="environment" disabled={dang || tep.s === "tai"} onChange={(e) => void chonTep(e.target.files?.[0] ?? null)} />
-            <span className="hint">{t("media.hint")}</span>
-            {tep.s === "tai" && <p role="status">{t("media.dangTai")}</p>}
-            {tep.s === "xong" && <p role="status">{t("media.xong", { ten: tep.ten ?? "" })}</p>}
+            <span className="hint">{t.giu("media.hint")}</span>
+            {tep.s === "tai" && <p role="status">{t.giu("media.dangTai")}</p>}
+            {tep.s === "xong" && <p role="status">{t.giu("media.xong", { ten: tep.ten ?? "" })}</p>}
             {tep.s === "loi" && tep.loi && <p className="field-error" role="alert">{moTa(tep.loi)}</p>}
           </div>
         )}
-        {conCau !== null && conCau <= 15 && <p className="lb-gio-cau" role="status">{conCau > 0 ? t("lam.conCau", { giay: conCau }) : t("lam.sapHetGioCau")}</p>}
-        {cau.kind !== "upload" && de.per_question_sec && <p className="hint">{t("lam.moiCau", { giay: de.per_question_sec })}</p>}
+        {conCau !== null && conCau <= 15 && <p className="lb-gio-cau" role="status">{conCau > 0 ? t.giu("lam.conCau", { giay: conCau }) : t.giu("lam.sapHetGioCau")}</p>}
+        {cau.kind !== "upload" && de.per_question_sec && <p className="hint">{t.giu("lam.moiCau", { giay: de.per_question_sec })}</p>}
         {thongLoi}
         <div className="row-actions">
-          <NutGui className="btn btn-primary" dang={dang} disabled={traLoi === null || tep.s === "tai"}>{cuoi ? t("lam.luuCuoi") : t("lam.luuTiep")}</NutGui>
+          <NutGui className="btn btn-primary" dang={dang} disabled={traLoi === null || tep.s === "tai"}>{cuoi ? t.giu("lam.luuCuoi") : t.giu("lam.luuTiep")}</NutGui>
         </div>
       </form>
     </div>

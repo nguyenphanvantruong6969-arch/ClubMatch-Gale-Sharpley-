@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { Link } from "@/i18n/navigation";
 import ChuyenCheDo from "./ChuyenCheDo";
 import Logo from "./Logo";
@@ -15,7 +15,7 @@ export default function SiteHeader() {
       <div className="wrap">
         <Link href="/" className="brand">
           <Logo />
-          <span>{t("brand.name")}</span>
+          <span>{t.giu("brand.name")}</span>
         </Link>
         <nav className="nav-inline" aria-label={t("nav.label")}>
           <VetDieuHuong />

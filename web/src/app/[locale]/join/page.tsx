@@ -1,4 +1,5 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import OMaMoi from "@/components/thanh_vien/OMaMoi";
 import { layPhien } from "@/lib/auth/phien";
@@ -28,14 +29,14 @@ export default async function Page({ searchParams }: {
   return (
     <div className="wrap page auth-page">
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
-      {sp.trang_thai === "cho" && <ThongBao loai="ok" tieuDe={t("choDuyet")} />}
+      {sp.trang_thai === "cho" && <ThongBao loai="ok" tieuDe={t.giu("choDuyet")} />}
       {loi && <ThongBao loai="err" tieuDe={loi} />}
       <form action={daDangNhap ? thamGiaAction : nhoMaRoiDangNhap} className="consent-form">
         <input type="hidden" name="locale" value={locale} />
-        <OMaMoi nhan={t("ma")} goiY={t("maHint")} nut={daDangNhap ? t("nut") : t("nutDangNhap")} macDinh={ma}
+        <OMaMoi nhan={t.giu("ma")} goiY={t.giu("maHint")} nut={daDangNhap ? t.giu("nut") : t.giu("nutDangNhap")} macDinh={ma}
           chu={{ dem: t.raw("dem") as string, du: t("du"), kyTuLa: t("kyTuLa"), thua: t("thua") }} />
       </form>
     </div>

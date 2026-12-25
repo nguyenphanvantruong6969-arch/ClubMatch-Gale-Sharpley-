@@ -6,7 +6,7 @@ export default function HangClb({ ten, href, phu, tiLe, nhanTiLe, trong, childre
   ten: string; href?: string; /** Bốn ô theo thứ tự cố định; ô thiếu giữ chỗ để các cột luôn thẳng. */
   phu: [string | null, string | null, string | null, string | null];
   /** null: chưa có số liệu, hiện `trong` thay vì 0 %. */
-  tiLe: number | null; nhanTiLe: string; trong: string; children?: ReactNode;
+  tiLe: number | null; nhanTiLe: ReactNode; trong: ReactNode; children?: ReactNode;
 }) {
   return (
     <li className="hang">

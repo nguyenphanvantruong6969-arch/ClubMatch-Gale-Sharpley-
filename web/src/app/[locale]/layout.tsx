@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import DangKyOffline from "@/components/DangKyOffline";
@@ -75,7 +76,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <GiuNgonNgu />
           <a href="#main" className="skip-link">
-            {t("skip")}
+            {t.giu("skip")}
           </a>
           <SiteHeader />
           <main id="main">{children}</main>

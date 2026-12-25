@@ -1,0 +1,31 @@
+name: Do tam NN2
+on:
+  push:
+    branches: ["claude/nn2-do-vi-tri"]
+permissions:
+  contents: read
+concurrency:
+  group: do-tam
+  cancel-in-progress: true
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npx next build
+      - run: npx playwright install --with-deps chromium
+      - name: do
+        run: |
+          npx next start -p 3000 > /tmp/next-start.log 2>&1 &
+          npx vitest run --config scripts/soi/vitest.config.ts > /tmp/soi.log 2>&1 || tail -30 /tmp/soi.log
+          node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out
+      - name: nn1
+        if: always()
+        run: node scripts/kiem-doi-ngon-ngu.mjs http://localhost:3000
+      - name: muot
+        if: always()
+        run: node scripts/do-muot-ngon-ngu.mjs http://localhost:3000

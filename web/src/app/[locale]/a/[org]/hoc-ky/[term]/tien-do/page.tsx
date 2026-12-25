@@ -1,6 +1,7 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TienDoLive from "@/components/hoc_ky/TienDoLive";
@@ -26,17 +27,17 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const coMa = (k: string) => t.has(k as never);
   const tc = await getTranslations({ locale, namespace: "congTab" });
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const tien = await docTienDo(p.rest, term);
-  if (!tien.ok || !tien.data) return <TrangCan tieuDe={t("chung.loi")} noiDung={moTaLoi(tt, tien.errors[0], coMa)} />;
+  if (!tien.ok || !tien.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={moTaLoi(tt, tien.errors[0], coMa)} />;
   const lop = tien.data.lop;
   const tong = lop.reduce((a, l) => ({ nop: a.nop + l.da_nop, nhap: a.nhap + l.nhap, chua: a.chua + l.chua_bat_dau, tong: a.tong + l.tong }), { nop: 0, nhap: 0, chua: 0, tong: 0 });
   const flash = docFlash(await searchParams);
@@ -44,18 +45,18 @@ export default async function Page({ params, searchParams }: {
   const daQuaMo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("OPEN");
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</LienKet>
-      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc(k as never))} />
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t.giu("chung.quayLai")}</LienKet>
+      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc.giu(k))} />
       <div className="page-head">
-        <h1>{t("tienDo.tieuDe")}</h1>
+        <h1>{t.giu("tienDo.tieuDe")}</h1>
         <p className="muted">{h.data.name}</p>
-        <p className="lede">{t("tienDo.moTa")}</p>
+        <p className="lede">{t.giu("tienDo.moTa")}</p>
       </div>
       {dangMo && <TienDoLive termId={term} />}
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
-      {!daQuaMo && <ThongBao loai="info" tieuDe={t("tienDo.chuaMo")} />}
+      <FlashView flash={flash} t={tt} coMa={coMa} />
+      {!daQuaMo && <ThongBao loai="info" tieuDe={t.giu("tienDo.chuaMo")} />}
       <div role="status">
-        <p className="figure-line">{t("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
+        <p className="figure-line">{t.giu("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
         <p className="muted">{t("tienDo.nhap")}: {tong.nhap}, {t("tienDo.chua").toLocaleLowerCase(locale)}: {tong.chua}</p>
       </div>
       {dangMo && (
@@ -63,20 +64,20 @@ export default async function Page({ params, searchParams }: {
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="org" value={org} />
           <input type="hidden" name="term" value={term} />
-          <NutGui className="btn btn-primary">{t("tienDo.nhacNut")}</NutGui>
-          <span className="muted">{t("tienDo.nhacGhiChu")}</span>
+          <NutGui className="btn btn-primary">{t.giu("tienDo.nhacNut")}</NutGui>
+          <span className="muted">{t.giu("tienDo.nhacGhiChu")}</span>
         </form>
       )}
       <div className="table-wrap bang-gon">
         <table className="progress-table">
-          <caption className="visually-hidden">{t("tienDo.tieuDe")}</caption>
+          <caption className="visually-hidden">{t.giu("tienDo.tieuDe")}</caption>
           <thead>
-            <tr><th scope="col">{t("tienDo.lop")}</th><th scope="col" className="cot-so">{t("tienDo.daNop")}</th><th scope="col" className="cot-so">{t("tienDo.nhap")}</th><th scope="col" className="cot-so">{t("tienDo.chua")}</th><th scope="col" className="cot-so">{t("tienDo.tiLe")}</th></tr>
+            <tr><th scope="col">{t.giu("tienDo.lop")}</th><th scope="col" className="cot-so">{t.giu("tienDo.daNop")}</th><th scope="col" className="cot-so">{t.giu("tienDo.nhap")}</th><th scope="col" className="cot-so">{t.giu("tienDo.chua")}</th><th scope="col" className="cot-so">{t.giu("tienDo.tiLe")}</th></tr>
           </thead>
           <tbody>
             {lop.map((l) => (
               <tr key={l.lop}>
-                <th scope="row">{l.lop || t("tienDo.khongLop")}</th>
+                <th scope="row">{l.lop || t.giu("tienDo.khongLop")}</th>
                 <td className="cot-so">{l.da_nop}</td><td className="cot-so">{l.nhap}</td><td className="cot-so">{l.chua_bat_dau}</td>
                 <td className="cot-so">
                   <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%` }} /></span>

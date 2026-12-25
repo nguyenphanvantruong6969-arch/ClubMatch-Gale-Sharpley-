@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HoSoClbView from "@/components/ho_so/HoSoClbView";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -20,25 +21,25 @@ export default async function Page({ params, searchParams }: {
   const { org, club } = await params;
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const coMa = (k: string) => t.has(k as never);
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(club)) return khong;
   await requirePortal(locale as Locale, "/t/[org]", org);
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, r] = await Promise.all([docOrg(p.rest, org), docHoSo(p.rest, club)]);
   if (!o.ok || !o.data) return khong;
-  if (!r.ok || !r.data) return <TrangCan tieuDe={t("hoSo.tieuDe")} noiDung={moTaLoi(tt, r.errors[0], coMa)} />;
+  if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("hoSo.tieuDe")} noiDung={moTaLoi(tt, r.errors[0], coMa)} />;
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("hoSo.veDiemDanh")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t.giu("hoSo.veDiemDanh")}</LienKet>
       <div className="page-head">
         <h1>{r.data.clb.name}</h1>
-        <p className="muted">{t("hoSo.tieuDe")}</p>
-        <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/diem-danh/${club}`)}>{t("hoSo.xemDiemDanh")}</LienKet></p>
+        <p className="muted">{t.giu("hoSo.tieuDe")}</p>
+        <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/diem-danh/${club}`)}>{t.giu("hoSo.xemDiemDanh")}</LienKet></p>
       </div>
-      <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
+      <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} />
       <HoSoClbView locale={locale} org={org} term={r.data.clb.term_id} ve="t" d={r.data} />
     </div>
   );
