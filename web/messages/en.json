@@ -890,7 +890,7 @@
     "giaoVien": {
       "title": "Assigned clubs",
       "lede": "Fill in the setup form for each club. The system uses the answers to set the club type and shows why.",
-      "chuaCo": "This account has no assigned club yet. Once the school administrators assign one, its setup form and attendance will appear here.",
+      "chuaCo": "No club assigned yet",
       "lichLabel": "1. Day, time and place of meetings",
       "moNhomLabel": "2. If it is crowded, can the club open extra groups?",
       "choToiDaLabel": "Maximum seats",
@@ -965,7 +965,8 @@
         "ngan": "Introduction"
       },
       "nghiBuoi": "No session on {ngay}",
-      "truongNghiBuoi": "School day off on {ngay}"
+      "truongNghiBuoi": "School day off on {ngay}",
+      "chuaCoMoTa": "After the school assigns a club, its setup form and attendance appear here."
     },
     "loi": {
       "khong_du_quyen": "This account cannot do that yet. If you need it, ask the school admin.",
@@ -1088,6 +1089,7 @@
       "qua_nhieu_lan_xep": "{toi_da} runs in the last hour. Wait a while and try again.",
       "khong_phai_lan_moi_nhat": "Only the latest run can be chosen. To use an older result, run again, because the same data always gives the same result.",
       "du_lieu_da_doi": "Clubs, seats, students, choices or scores changed after this run. Run again and choose the new run.",
+      "thieu_diem_cham": "{n} submitted challenge entries are still ungraded. Grade them, then run the allocation again.",
       "fa_giu_cho_vuot_suc_chua": "{clb} has {suc_chua} seats but {n} students with a reserved place chose it. Remove some members from the reserve group or add seats.",
       "khong_co_hoc_sinh": "The school has no active students to allocate.",
       "dk_chot_seed_sai": "The lottery seed must be a whole number.",
@@ -1801,7 +1803,8 @@
     "tu": {
       "truong": "Sign in to register a school. The form opens right after.",
       "phu-huynh": "Sign in to open the parent page, then enter the code the student created."
-    }
+    },
+    "doiEmail": "Change email or resend the code"
   },
   "errors": {
     "auth": {
@@ -1951,7 +1954,7 @@
   "dangKy": {
     "title": "Club registration",
     "lede": "The form can be edited until registration closes.",
-    "chuaCoHocKy": "There is nothing to register for yet because the school has not opened a term.",
+    "chuaCoHocKy": "Registration has not started",
     "giaiDoan": {
       "chuaMo": "Registration is not open yet. Clubs will appear here when it opens.",
       "daDong": "Registration is closed and the form is kept as it is. Results will show here once the school publishes them."
@@ -2037,16 +2040,18 @@
     "camKetBocTham": "This term's lottery seed was locked and its commitment published before registration, so nobody can change it after seeing the choices.",
     "camKetXem": "See the commitment",
     "chuaNop": "Not submitted yet.",
-    "daNopGon": "Form submitted."
+    "daNopGon": "Form submitted.",
+    "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here."
   },
   "thuThach": {
     "ds": {
       "title": "Entry challenges",
       "lede": "Write a short challenge for each Selective club so students can take it on their phones. Higher scores are considered first.",
-      "chuaCo": "No Selective club assigned yet.",
+      "chuaCo": "No selective club yet",
       "chuaTao": "No challenge yet",
       "soan": "Edit challenge",
-      "tao": "Create challenge"
+      "tao": "Create challenge",
+      "chuaCoMoTa": "Only selective clubs have a challenge. When the school assigns one, its challenge is written here."
     },
     "ok": {
       "thuThachDaLuu": "Challenge settings saved.",
@@ -2185,6 +2190,7 @@
       "lede": "Scores are whole numbers from 0 to 10 and the pass mark is {diem}. They go into the score column of the workbook.",
       "veSoan": "Back to editing the challenge",
       "denHangDoi": "Blind grading queue",
+      "khoaChuaDen": "Voiding questions and entering scores open when registration opens.",
       "khoaGiaiDoan": "The term is past the phase for grading, voiding questions or importing scores.",
       "tomTat": "Summary",
       "ghiChuSoNhap": "Scores below the pass mark are still written to the intake book. Not attempted stays blank.",
@@ -2248,13 +2254,15 @@
     "ds": {
       "title": "Entry challenges",
       "lede": "Each chosen Selective club has its own short challenge. Higher scores are considered first.",
-      "chuaCo": "No Selective club with a challenge chosen. Choose one on the registration page, then come back here.",
+      "chuaCo": "No challenge to do",
       "vao": "Take it",
       "xem": "View",
       "daNop": "Submitted",
       "chuaLam": "Not started",
       "dangLam": "In progress",
-      "dongLuc": "Closes at {gio}"
+      "dongLuc": "Closes at {gio}",
+      "chuaCoMoTa": "Only selective clubs have a challenge. When the form includes such a club, its challenge appears here.",
+      "moDangKy": "Open registration"
     },
     "trang": {
       "chuaMoDangKy": "The challenge is only open during registration.",
@@ -2541,7 +2549,7 @@
     "docHet": "Mark all as read",
     "danhDau": "Mark as read",
     "moDangKy": "Open registration",
-    "rong": "No notifications yet. They appear here when the form is submitted, when registration is about to close, or when results are out.",
+    "rong": "No notifications yet",
     "moi": "New:",
     "hocKyNay": "this term",
     "loai": {
@@ -2598,7 +2606,13 @@
     "xemClbPhuTrach": "See assigned clubs",
     "xemBuoiToi": "See the next session",
     "motNgay": "on {tu}",
-    "khoang": "from {tu} to {den}"
+    "khoang": "from {tu} to {den}",
+    "rongMoTa": "They appear here when the form is submitted, when registration is about to close, or when results are out.",
+    "nhom": {
+      "quanTrong": "Important",
+      "homNay": "Today",
+      "truocDo": "Earlier"
+    }
   },
   "ketQua": {
     "tieuDe": "Club results",
@@ -3539,6 +3553,7 @@
     "tat": "Turn off on this device",
     "loi": "Could not turn them on. Try again later, or use another browser.",
     "trangThai": {
+      "dang_kiem": "Checking this device.",
       "khong_ho_tro": "This browser cannot receive push notifications. They still show in the bell.",
       "can_cai_ios": "On iPhone and iPad, press the Share button and choose Add to Home Screen. Then open ClubMatch from the Home Screen and turn notifications on here.",
       "bi_chan": "ClubMatch notifications are blocked. To receive them, allow them in the browser settings.",

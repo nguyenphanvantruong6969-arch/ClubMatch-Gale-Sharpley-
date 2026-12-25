@@ -7,6 +7,7 @@ import { taoIcs, type MucLich, type Nghi } from "../src/lib/lich/ics";
 import { chiaNgayNghi, coTheGui, type NgayNghi } from "../src/lib/lich/ngay_nghi";
 import { docFlash } from "../src/lib/portal/dieu_huong";
 import { khoaNoiDung, thamSoNoiDung } from "../src/lib/thong_bao/du_lieu";
+import { tachCau } from "../src/lib/thong_bao/nhom";
 
 const HOM_NAY = "2027-01-06";
 const dot = (them: Partial<NgayNghi> = {}): NgayNghi => ({
@@ -50,6 +51,13 @@ describe("NC1 thông báo và thông điệp", () => {
     for (const k of ["ngay_nghi", "ngay_nghi_huy"]) expect(khoaNoiDung(k)).toBe(k);
     expect(thamSoNoiDung({ term_name: "HK1", payload: { ten: "Tết", tu: "2027-01-11", den: "2027-01-24" } }).nghi).toEqual({ ten: "Tết", tu: "2027-01-11", den: "2027-01-24" });
     expect(thamSoNoiDung({ term_name: "HK1", payload: { tu: "<b>", den: 3 } }).nghi).toBeUndefined();
+  });
+  it("gộp với PM3: tên đợt nghỉ có dấu chấm không làm vỡ câu đậm trong hộp thông báo", () => {
+    const TEN = "Nghỉ lễ 30/4. 1/5 $&";
+    for (const d of [vi, en]) for (const k of ["ngay_nghi", "ngay_nghi_huy", "ngay_nghi_huy_mot_phan"] as const) {
+      const cau = (_hocKy: string, ten: string) => d.thongBao.loai[k].replaceAll("{ten}", () => ten).replaceAll("{khoang}", "x");
+      expect(tachCau(cau, "HK1", TEN), k).toEqual({ dau: cau("HK1", TEN), sau: "" });
+    }
   });
   it("lời báo sau khi bấm được nhận trên URL", () => {
     for (const ok of ["daThemNgayNghi", "daGoNgayNghi", "daBaoNgayNghi"]) expect(docFlash({ ok })).toEqual({ ok, params: {} });

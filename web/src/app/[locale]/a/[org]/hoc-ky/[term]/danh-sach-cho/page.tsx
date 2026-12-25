@@ -51,7 +51,7 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={flash} t={tt} coMa={coMa} />
       {!mo && <ThongBao loai="info" tieuDe={t.giu("cho.ngoaiGiaiDoan")} />}
       {clb.length === 0 ? <p>{t.giu("cho.trong")}</p> : (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0}>
           <table className="progress-table">
             <caption className="visually-hidden">{t.giu("cho.tieuDe")}</caption>
             <thead>

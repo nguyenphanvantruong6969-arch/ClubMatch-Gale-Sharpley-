@@ -890,7 +890,7 @@
     "giaoVien": {
       "title": "Câu lạc bộ phụ trách",
       "lede": "Hãy điền phiếu thiết lập cho từng câu lạc bộ. Hệ thống dựa vào câu trả lời để xác định loại câu lạc bộ và nêu rõ lý do.",
-      "chuaCo": "Tài khoản này chưa được gán câu lạc bộ nào. Sau khi ban quản lý trường gán câu lạc bộ, phiếu thiết lập và phần điểm danh sẽ hiện ở đây.",
+      "chuaCo": "Chưa được gán câu lạc bộ nào",
       "lichLabel": "1. Ngày, giờ và địa điểm sinh hoạt",
       "moNhomLabel": "2. Nếu đông, câu lạc bộ có mở thêm nhóm được không?",
       "choToiDaLabel": "Số chỗ tối đa",
@@ -965,7 +965,8 @@
         "ngan": "Giới thiệu"
       },
       "nghiBuoi": "Nghỉ buổi {ngay}",
-      "truongNghiBuoi": "Nhà trường cho nghỉ buổi {ngay}"
+      "truongNghiBuoi": "Nhà trường cho nghỉ buổi {ngay}",
+      "chuaCoMoTa": "Sau khi ban quản lý trường gán câu lạc bộ, phiếu thiết lập và phần điểm danh sẽ hiện ở đây."
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này chưa có quyền làm việc này. Nếu cần, hãy hỏi quản trị trường.",
@@ -1088,6 +1089,7 @@
       "qua_nhieu_lan_xep": "Hệ thống đã xếp {toi_da} lần trong một giờ qua. Hãy đợi một lúc rồi thử lại.",
       "khong_phai_lan_moi_nhat": "Chỉ lần xếp mới nhất mới chọn được. Để dùng kết quả cũ, hãy xếp lại, vì dữ liệu giống nhau luôn cho kết quả giống nhau.",
       "du_lieu_da_doi": "Dữ liệu đăng ký đã thay đổi sau lần xếp này. Hãy xếp lại rồi chọn lần xếp mới.",
+      "thieu_diem_cham": "Còn {n} bài thử thách đã nộp mà chưa chấm. Hãy chấm xong rồi xếp lại.",
       "fa_giu_cho_vuot_suc_chua": "Câu lạc bộ {clb} có {suc_chua} chỗ nhưng có tới {n} học sinh được giữ chỗ đã chọn câu lạc bộ này. Hãy bớt thành viên trong nhóm dự trữ hoặc tăng số chỗ.",
       "khong_co_hoc_sinh": "Trường chưa có học sinh nào đang học nên chưa xếp được.",
       "dk_chot_seed_sai": "Hạt giống bốc thăm cần là một số nguyên.",
@@ -1801,7 +1803,8 @@
     "tu": {
       "truong": "Đăng nhập để đăng ký trường. Mẫu đăng ký sẽ mở ngay sau đó.",
       "phu-huynh": "Đăng nhập để vào trang phụ huynh, rồi nhập mã do học sinh tạo."
-    }
+    },
+    "doiEmail": "Đổi email hoặc gửi lại mã"
   },
   "errors": {
     "auth": {
@@ -1951,7 +1954,7 @@
   "dangKy": {
     "title": "Đăng ký câu lạc bộ",
     "lede": "Phiếu có thể sửa cho đến khi cổng đăng ký đóng.",
-    "chuaCoHocKy": "Trường chưa mở học kỳ nào nên chưa đăng ký được.",
+    "chuaCoHocKy": "Chưa đến kỳ đăng ký",
     "giaiDoan": {
       "chuaMo": "Cổng đăng ký chưa mở. Danh sách câu lạc bộ sẽ hiện ở đây khi cổng mở.",
       "daDong": "Cổng đăng ký đã đóng và phiếu được giữ nguyên. Kết quả sẽ hiện ở đây khi nhà trường công bố."
@@ -2037,16 +2040,18 @@
     "camKetBocTham": "Số bốc thăm đã được khoá và mã cam kết đã công bố trước khi mở đăng ký, nên không ai đổi được sau khi thấy nguyện vọng.",
     "camKetXem": "Xem mã cam kết",
     "chuaNop": "Phiếu chưa được nộp.",
-    "daNopGon": "Phiếu đã nộp."
+    "daNopGon": "Phiếu đã nộp.",
+    "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây."
   },
   "thuThach": {
     "ds": {
       "title": "Thử thách đầu vào",
       "lede": "Giáo viên soạn bài thử cho câu lạc bộ tuyển chọn và học sinh làm bài trên điện thoại. Học sinh có điểm cao hơn được xét trước.",
-      "chuaCo": "Tài khoản này chưa được gán câu lạc bộ tuyển chọn nào.",
+      "chuaCo": "Chưa có câu lạc bộ tuyển chọn nào",
       "chuaTao": "Chưa tạo thử thách",
       "soan": "Soạn thử thách",
-      "tao": "Tạo thử thách"
+      "tao": "Tạo thử thách",
+      "chuaCoMoTa": "Chỉ câu lạc bộ tuyển chọn mới có thử thách. Khi ban quản lý trường gán một câu lạc bộ như vậy, thử thách sẽ được soạn ở đây."
     },
     "ok": {
       "thuThachDaLuu": "Đã lưu cài đặt thử thách.",
@@ -2185,6 +2190,7 @@
       "lede": "Điểm là số nguyên từ 0 đến 10 với mốc đạt là {diem}, và được ghi vào cột Điểm của Sổ nhập.",
       "veSoan": "Về soạn thử thách",
       "denHangDoi": "Hàng đợi chấm ẩn danh",
+      "khoaChuaDen": "Bỏ câu và nhập điểm được mở khi học kỳ mở đăng ký.",
       "khoaGiaiDoan": "Học kỳ đã qua giai đoạn chấm bài nên không bỏ câu hay nhập điểm được nữa.",
       "tomTat": "Tóm tắt",
       "ghiChuSoNhap": "Sổ nhập vẫn ghi điểm của học sinh dưới mốc, và để trống ô điểm của học sinh chưa làm bài.",
@@ -2248,13 +2254,15 @@
     "ds": {
       "title": "Thử thách đầu vào",
       "lede": "Mỗi câu lạc bộ tuyển chọn đã chọn có một bài thử riêng. Học sinh có điểm cao hơn được xét trước.",
-      "chuaCo": "Phiếu chưa có câu lạc bộ tuyển chọn nào cần làm thử thách. Hãy chọn câu lạc bộ ở trang đăng ký rồi quay lại đây.",
+      "chuaCo": "Chưa có thử thách nào cần làm",
       "vao": "Làm bài",
       "xem": "Xem",
       "daNop": "Đã nộp",
       "chuaLam": "Chưa làm",
       "dangLam": "Đang làm dở",
-      "dongLuc": "Đóng lúc {gio}"
+      "dongLuc": "Đóng lúc {gio}",
+      "chuaCoMoTa": "Chỉ câu lạc bộ tuyển chọn mới có thử thách. Khi phiếu có câu lạc bộ loại này, bài cần làm sẽ hiện ở đây.",
+      "moDangKy": "Mở trang đăng ký"
     },
     "trang": {
       "chuaMoDangKy": "Thử thách chỉ mở trong thời gian đăng ký.",
@@ -2541,7 +2549,7 @@
     "docHet": "Đánh dấu đã đọc hết",
     "danhDau": "Đánh dấu đã đọc",
     "moDangKy": "Mở trang đăng ký",
-    "rong": "Chưa có thông báo nào. Thông báo về phiếu, hạn nộp và kết quả sẽ hiện ở đây.",
+    "rong": "Chưa có thông báo nào",
     "moi": "Mới:",
     "hocKyNay": "học kỳ này",
     "loai": {
@@ -2598,7 +2606,13 @@
     "xemClbPhuTrach": "Xem câu lạc bộ phụ trách",
     "xemBuoiToi": "Xem buổi sinh hoạt tới",
     "motNgay": "ngày {tu}",
-    "khoang": "từ {tu} đến {den}"
+    "khoang": "từ {tu} đến {den}",
+    "rongMoTa": "Thông báo về phiếu, hạn nộp và kết quả sẽ hiện ở đây.",
+    "nhom": {
+      "quanTrong": "Quan trọng",
+      "homNay": "Hôm nay",
+      "truocDo": "Trước đó"
+    }
   },
   "ketQua": {
     "tieuDe": "Kết quả câu lạc bộ",
@@ -3539,6 +3553,7 @@
     "tat": "Tắt trên máy này",
     "loi": "Chưa bật được thông báo. Hãy thử lại sau hoặc dùng trình duyệt khác.",
     "trangThai": {
+      "dang_kiem": "Đang kiểm tra máy này.",
       "khong_ho_tro": "Trình duyệt này không hỗ trợ thông báo đẩy. Thông báo vẫn hiện ở biểu tượng chuông.",
       "can_cai_ios": "Trên iPhone và iPad, hãy bấm nút Chia sẻ và chọn Thêm vào MH chính. Sau đó mở ClubMatch từ Màn hình chính và bật thông báo ở trang này.",
       "bi_chan": "Trình duyệt đang chặn thông báo của ClubMatch. Hãy cho phép lại trong phần cài đặt của trình duyệt để nhận thông báo.",

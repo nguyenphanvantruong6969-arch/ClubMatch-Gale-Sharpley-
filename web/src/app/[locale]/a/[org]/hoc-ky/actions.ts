@@ -5,7 +5,7 @@ import { chuyenGiaiDoan, docHocKy, nhacDangKy, saoChepHocKy, tachMaHocSinh } fro
 import { tangCho } from "@/lib/hoc_ky/nhu_cau";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
-import type { Kq, Loi } from "@/lib/db/rest";
+import { chonTheoDanhSach, type Kq, type Loi } from "@/lib/db/rest";
 
 type F = FormData;
 const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
@@ -134,8 +134,8 @@ export async function themVaoNhom(f: F) {
     const { ma, sai, qua } = tachMaHocSinh(chuoi(f, "ma"));
     if (sai.length) return { code: "ma_hoc_sinh_sai", params: { ma: sai.slice(0, 5).join(", ") } };
     if (qua || ma.length === 0) return e("du_lieu_sai");
-    const hs = await p.rest.select<{ id: string; student_code: string }>(
-      "membership", `org_id=eq.${orgId}&role=eq.student&status=eq.active&student_code=in.(${ma.map((x) => encodeURIComponent(x)).join(",")})&select=id,student_code`);
+    const hs = await chonTheoDanhSach<{ id: string; student_code: string }>(
+      p.rest, "membership", "student_code", ma.map((x) => encodeURIComponent(x)), `org_id=eq.${orgId}&role=eq.student&status=eq.active&select=id,student_code`);
     if (!hs.ok) return hs;
     const co = new Set((hs.data ?? []).map((h) => h.student_code));
     const thieu = ma.filter((x) => !co.has(x));

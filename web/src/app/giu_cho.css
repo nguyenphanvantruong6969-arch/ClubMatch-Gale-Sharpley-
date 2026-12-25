@@ -32,6 +32,8 @@ html[data-xem="en"] [data-l="vi"], html[data-xem="vi"] [data-l="en"] { visibilit
 
 /* Nút, thẻ, nhãn: chữ ngắn hơn nằm giữa chỗ đã chừa. */
 .btn > chu-n, .btn > .nut-chu > chu-n, .ll-clb > chu-n, .chip > chu-n, .portal-tabs a > chu-n { justify-items: center; text-align: center; }
+/* PM1: bản ngắn hơn cũng nằm giữa theo chiều dọc khi bản kia chừa hai dòng (nút ở thanh cookie trên điện thoại). */
+.btn > chu-n { align-items: center; }
 
 /* Ô chọn và nút tròn đứng trước chữ: chữ xuống dòng thì thẳng hàng bên cạnh, không rơi xuống dưới. */
 label > :is(input[type="checkbox"], input[type="radio"]) ~ chu-n { max-inline-size: calc(100% - 2.25rem); vertical-align: top; }

@@ -85,10 +85,10 @@ const tuongPhan = (a: string, b: string) => { const [x, y] = [sangChoi(a), sangC
 
 describe("GG2: lớp trắng kiểu Google", () => {
   const BANG: [string, string, string][] = [
-    ["--surface", "#fff8f6", "#161312"], ["--surface-raised", "#ffffff", "#100e0d"], ["--surface-1", "#faf2ef", "#1e1b1a"],
-    ["--surface-2", "#f4ecea", "#221f1e"], ["--surface-3", "#efe6e4", "#2d2928"], ["--surface-4", "#e9e1de", "#383433"],
-    ["--text", "#1e1b1a", "#e9e1de"], ["--text-2", "#4a4644", "#ccc5c3"], ["--text-3", "#4a4644", "#ccc5c3"],
-    ["--border-control", "#7c7674", "#968f8d"], ["--border", "#ccc5c3", "#4a4644"], ["--tonal", "#f5ded6", "#53433e"], ["--on-tonal", "#53433e", "#f5ded6"],
+    ["--surface", "#f8f7f5", "#161312"], ["--surface-raised", "#ffffff", "#100e0d"], ["--surface-1", "#f4f2f0", "#1e1b1a"],
+    ["--surface-2", "#f1efec", "#221f1e"], ["--surface-3", "#eae7e3", "#2d2928"], ["--surface-4", "#e2dfda", "#383433"],
+    ["--text", "#1d1b19", "#e9e1de"], ["--text-2", "#57534e", "#ccc5c3"], ["--text-3", "#57534e", "#ccc5c3"],
+    ["--border-control", "#7d7873", "#968f8d"], ["--border", "#dedad5", "#4a4644"], ["--tonal", "#ebe8e4", "#53433e"], ["--on-tonal", "#2b2825", "#f5ded6"],
   ];
   it.each(BANG)("%s: sáng %s, đêm %s", (t, s, d) => {
     expect(hex(giai(sang, t))).toBe(s);
@@ -111,9 +111,9 @@ describe("GG2: lớp trắng kiểu Google", () => {
 
 describe("GG2: ba bậc nút", () => {
   const css = doc("src/app/globals.css");
-  it("nút đầy to và đậm hơn; nút thứ hai có viền; việc còn lại là chữ", () => {
-    expect(css).toMatch(/\.btn-primary \{\s*min-height: 3\.25rem;[^}]*font-weight: 700;[^}]*border: 1\.5px solid var\(--action-edge\); border-block-end-width: 3px;/);
-    expect(css).toMatch(/\.btn-secondary \{ background: var\(--tonal\);[^}]*border-color: var\(--border-control\)/);
+  it("nút đầy to và đậm hơn; nút thứ hai là nền trung tính không viền; việc còn lại là chữ", () => {
+    expect(css).toMatch(/\.btn-primary \{\s*min-height: 3\.25rem;[^}]*font-weight: 600;[^}]*border: 1\.5px solid transparent;/);
+    expect(css).toMatch(/\.btn-secondary \{ background: var\(--tonal\);[^}]*border-color: transparent/);
     expect(css).toMatch(/\.link-btn \{[^}]*color: var\(--action\);[^}]*font-weight: 600;/);
   });
   it("lớp nút cũ không còn dùng", () => {

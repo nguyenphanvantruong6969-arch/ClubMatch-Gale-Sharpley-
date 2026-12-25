@@ -84,7 +84,7 @@ export default async function Page({ params, searchParams }: {
   const pt = (n: number, tong: number, l = locale) => t("phanBo.phanTram", { n, pt: phanTramChu(l, tiLe(n, tong)) });
   const ptGiu = (n: number, tong: number) => t.ghep((_, l) => pt(n, tong, l));
   const bangClb = (
-          <div className="table-wrap bang-gon bang-ten">
+          <div className="table-wrap bang-gon bang-ten" tabIndex={0}>
               <table className="progress-table">
                 <caption className="visually-hidden">{t.giu("phanBo.theoClb")}</caption>
                 <thead>
@@ -126,7 +126,7 @@ export default async function Page({ params, searchParams }: {
         <div className="cot-chinh">
           <div>
             <p className="muted">{hat.ok && hat.data?.[0] ? t.giu("phanBo.hatGiong", { seed: hat.data[0].seed }) : t.giu("phanBo.hatGiongChua")}</p>
-            <p><LienKet href={hrefTuKiem(locale, term)}>{t.giu("phanBo.tuKiem")}</LienKet></p>
+            <p><LienKet className="link-btn" href={hrefTuKiem(locale, term)}>{t.giu("phanBo.tuKiem")}</LienKet></p>
           </div>
           {xepDuoc && (
             <form action={xepThuAction} className="row-actions">
@@ -138,7 +138,7 @@ export default async function Page({ params, searchParams }: {
           <section className="section" aria-labelledby="lan-xep">
             <h2 id="lan-xep">{t.giu("phanBo.lanXep")}</h2>
             {runs.length === 0 ? <p className="muted">{t.giu("phanBo.chuaCo")}</p> : (
-              <div className="table-wrap bang-gon">
+              <div className="table-wrap bang-gon" tabIndex={0}>
                 <table className="progress-table">
                   <caption className="visually-hidden">{t.giu("phanBo.lanXep")}</caption>
                   <thead>

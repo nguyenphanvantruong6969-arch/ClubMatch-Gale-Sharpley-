@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
 import type { ReactNode } from "react";
 import type { Dich } from "@/i18n/giu_cho";
@@ -150,7 +151,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
 
   return (
     <>
-      {!coClb && <p>{nhan.giu("giaoVien.chuaCo")}</p>}
+      {!coClb && <EmptyState tieuDe={nhan.giu("giaoVien.chuaCo")} moTa={nhan.giu("giaoVien.chuaCoMoTa")} />}
       {!coClb && lop}
       {xep.hienTai.map((g) => (
         <section key={g.hk.id} className="section" aria-labelledby={`hk-${g.hk.id}`}>

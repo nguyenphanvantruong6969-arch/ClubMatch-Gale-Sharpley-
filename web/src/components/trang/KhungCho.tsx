@@ -20,6 +20,8 @@ const HINH: Record<HinhKhung, () => ReactNode> = {
   // Mọi kết quả cùng một hình: khung chờ không được hé lộ em có chỗ hay chưa.
   ketQua: () => <>{lap(2, (i) => <div key={i} className="kc-khoi"><V r={24} /><div className="kc-o"><V r={50} cao="to" /><V r={70} /></div></div>)}</>,
   hang: () => HANG(5),
+  // PM3: số chưa đọc, nút đọc hết, hàng cài đặt, tiêu đề nhóm rồi mới tới thông báo đầu tiên.
+  thongBao: () => <div className="kc-tb"><V r={34} /><span className="kc-hep"><V r={52} cao="nut" /></span><div className="kc-ds kc-cai"><V r={48} /></div><V r={24} cao="to" />{HANG(4)}</div>,
   diemDanh: () => <><V r={34} cao="to" /><div className="kc-ds">{lap(8, (i) => <div key={i} className="kc-hang is-cham"><span><V r={R[i]} /><V r={26} /></span><i /><i /><i /></div>)}</div></>,
   bang: () => <><V r={45} /><div className="kc-ds"><div className="kc-hang is-dau"><V r={40} /><V r={70} /><V r={70} /></div>{lap(6, (i) => <div key={i} className="kc-hang is-bang"><V r={R[i]} /><V r={50} /><V r={50} /></div>)}</div></>,
   haiCot: () => <><V r={38} cao="to" /><V r={70} /><V r={44} cao="nut" />{HANG(3)}</>,

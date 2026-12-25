@@ -4,7 +4,7 @@
  * `ten` là khoá bản dịch của đúng <h1> trên trang; bỏ trống khi tên chỉ biết sau khi có dữ liệu (tên câu lạc bộ, học kỳ).
  * `tests/px29_khung_cho.test.ts` bắt mọi trang trong cổng có một dòng ở đây và tên khớp với trang.
  */
-export type HinhKhung = "chon" | "ketQua" | "hang" | "diemDanh" | "bang" | "haiCot" | "chu";
+export type HinhKhung = "chon" | "ketQua" | "hang" | "diemDanh" | "bang" | "haiCot" | "chu" | "thongBao";
 export type Khung = { hinh: HinhKhung; ten?: string; tab?: "dangKy" | "thuThach" | "clb" | "diemDanh" | "hocKy" | "tienDo"; ve?: true };
 
 export const KHUNG: Record<string, Khung> = {
@@ -70,7 +70,7 @@ export const KHUNG: Record<string, Khung> = {
 
   super: { hinh: "chu", ten: "portal.super.title" },
   parent: { hinh: "bang", ten: "phuHuynh.tieuDe" },
-  notifications: { hinh: "hang", ten: "thongBao.tieuDe" },
+  notifications: { hinh: "thongBao", ten: "thongBao.tieuDe" },
   "self-check": { hinh: "chu", ten: "tuKiem.tieuDe" },
   // Trang công khai: chữ có sẵn, khung chờ chỉ thấy khi chuyển trang trên mạng chậm.
   "cong-khai": { hinh: "chu" },

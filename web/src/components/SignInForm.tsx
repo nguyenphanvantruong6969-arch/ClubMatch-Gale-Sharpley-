@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "@/i18n/dich";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { requestOtp, signInWithGoogle, verifyOtp } from "@/app/[locale]/sign-in/actions";
 import type { ActionResult } from "@/lib/auth/result";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -37,12 +37,27 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
   const [checked, checkCode, checking] = useActionState(verifyOtp, null);
   const [google, startGoogle, googling] = useActionState(signInWithGoogle, null);
   const codeRef = useRef<HTMLInputElement>(null);
-  const email = sent?.ok ? sent.data.email : null;
+  const emailRef = useRef<HTMLInputElement>(null);
+  // PM3: giữ email đã gõ khi máy chủ báo lỗi (biểu mẫu tự xoá ô sau mỗi lần gửi) và khi quay lại để sửa.
+  const [emailGo, datEmailGo] = useState("");
+  const [boQua, datBoQua] = useState<typeof sent>(null);
+  const email = sent?.ok && sent !== boQua ? sent.data.email : null;
+  // Lỗi của mã cũ không theo sang bước nhập mã mới.
+  const [maCu, datMaCu] = useState<typeof checked>(null);
+  const loiMa = checked === maCu ? null : loi(checked);
 
   // Move focus to the code field when it appears. (TurnstileWidget gets a fresh token after every attempt.)
   useEffect(() => {
     if (email) codeRef.current?.focus();
   }, [email]);
+  // Chữ gõ hoặc trình duyệt tự điền trước khi trang chạy được: nhận lấy, để lần dựng lại sau không ghi đè bằng ô rỗng.
+  useEffect(() => {
+    const san = emailRef.current?.value;
+    if (san) datEmailGo(san);
+  }, []);
+  useEffect(() => {
+    if (boQua) emailRef.current?.focus();
+  }, [boQua]);
 
   return (
     <div className="auth">
@@ -50,18 +65,23 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
         <p className="field-error" role="alert">{t.ghep((t) => t("googleFailed"))}</p>
       ) : null}
 
-      <form action={startGoogle} className="auth-block nut-google">
-        <input type="hidden" name="next" value={next} />
-        <Button type="submit" kieu="secondary" block pending={googling} nhanDangXuLy={tp("pending")}>
-          <GoogleG />
-          {t.giu("google")}
-        </Button>
-        <ErrorLine result={google} id="google-error" />
-      </form>
+      {/* PM3: đang chờ mã thì màn hình chỉ còn một việc là nhập mã. */}
+      {!email && (
+        <>
+          <form action={startGoogle} className="auth-block nut-google">
+            <input type="hidden" name="next" value={next} />
+            <Button type="submit" kieu="secondary" block pending={googling} nhanDangXuLy={tp("pending")}>
+              <GoogleG />
+              {t.giu("google")}
+            </Button>
+            <ErrorLine result={google} id="google-error" />
+          </form>
 
-      <p className="auth-or" aria-hidden="true">
-        <span>{t.giu("or")}</span>
-      </p>
+          <p className="auth-or" aria-hidden="true">
+            <span>{t.giu("or")}</span>
+          </p>
+        </>
+      )}
 
       {email ? (
         <form action={checkCode} className="auth-block">
@@ -74,7 +94,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
             ref={codeRef}
             label={t.giu("codeLabel")}
             hint={t.giu("codeHint")}
-            error={loi(checked)}
+            error={loiMa}
             id="code"
             name="code"
             type="text"
@@ -87,6 +107,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
           <Button type="submit" block pending={checking} nhanDangXuLy={tp("pending")}>
             {t.giu("verify")}
           </Button>
+          <button type="button" className="link-btn" onClick={() => { datBoQua(sent); datMaCu(checked); }}>{t.giu("doiEmail")}</button>
         </form>
       ) : (
         <form action={sendCode} className="auth-block">
@@ -94,6 +115,9 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
             label={t.giu("emailLabel")}
             hint={t.giu("emailHint")}
             error={loi(sent)}
+            ref={emailRef}
+            value={emailGo}
+            onChange={(e) => datEmailGo(e.target.value)}
             id="email"
             name="email"
             type="email"
