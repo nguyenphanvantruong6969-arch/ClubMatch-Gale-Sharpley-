@@ -3528,6 +3528,7 @@
     "tat": "Tắt trên máy này",
     "loi": "Chưa bật được thông báo. Hãy thử lại sau hoặc dùng trình duyệt khác.",
     "trangThai": {
+      "dang_kiem": "Đang kiểm tra máy này.",
       "khong_ho_tro": "Trình duyệt này không hỗ trợ thông báo đẩy. Thông báo vẫn hiện ở biểu tượng chuông.",
       "can_cai_ios": "Trên iPhone và iPad, hãy bấm nút Chia sẻ và chọn Thêm vào MH chính. Sau đó mở ClubMatch từ Màn hình chính và bật thông báo ở trang này.",
       "bi_chan": "Trình duyệt đang chặn thông báo của ClubMatch. Hãy cho phép lại trong phần cài đặt của trình duyệt để nhận thông báo.",

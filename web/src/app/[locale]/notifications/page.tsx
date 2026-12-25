@@ -68,7 +68,7 @@ export default async function Page({ searchParams }: {
       {muc.length === 0 && <EmptyState tieuDe={t.giu("rong")} moTa={t.giu("rongMoTa")} />}
       {nhom.map((g) => (
         <section key={g.nhom} className="tb-nhom">
-          <h2 className={nhom.length > 1 ? undefined : "visually-hidden"}>{t.giu(`nhom.${g.nhom}`)}</h2>
+          <h2 className={nhom.length > 1 || g.nhom === "quanTrong" ? undefined : "visually-hidden"}>{t.giu(`nhom.${g.nhom}`)}</h2>
           <ul className="notice-list d-hang">
             {g.muc.map((m) => {
               const k = khoaNoiDung(m.kind);

@@ -50,6 +50,11 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
   useEffect(() => {
     if (email) codeRef.current?.focus();
   }, [email]);
+  // Chữ gõ hoặc trình duyệt tự điền trước khi trang chạy được: nhận lấy, để lần dựng lại sau không ghi đè bằng ô rỗng.
+  useEffect(() => {
+    const san = emailRef.current?.value;
+    if (san) datEmailGo(san);
+  }, []);
   useEffect(() => {
     if (boQua) emailRef.current?.focus();
   }, [boQua]);

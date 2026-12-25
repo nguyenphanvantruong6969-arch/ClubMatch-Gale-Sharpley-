@@ -10,6 +10,9 @@
 .kc-than { display: grid; gap: var(--s-sm); grid-template-columns: minmax(0, 1fr); }
 .kc-ve { inline-size: 12rem; block-size: var(--tap); display: grid; align-items: center; }
 .kc-ds { border-block-end: 1px solid var(--border); }
+.kc-tb { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-xs); }
+@media (min-width: 48rem) { .kc-tb > .kc-hep { display: none; } }
+.kc-cai { display: grid; align-items: center; min-block-size: var(--tap); border-block-start: 1px solid var(--border); }
 .kc-hang { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; gap: var(--s-lg); align-items: center; min-block-size: 4rem; border-block-start: 1px solid var(--border); }
 .kc-hang.is-cham { grid-template-columns: minmax(0, 1fr) repeat(3, 1.25rem); }
 .kc-hang.is-cham i { inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: var(--surface-3); }

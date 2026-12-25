@@ -3528,6 +3528,7 @@
     "tat": "Turn off on this device",
     "loi": "Could not turn them on. Try again later, or use another browser.",
     "trangThai": {
+      "dang_kiem": "Checking this device.",
       "khong_ho_tro": "This browser cannot receive push notifications. They still show in the bell.",
       "can_cai_ios": "On iPhone and iPad, press the Share button and choose Add to Home Screen. Then open ClubMatch from the Home Screen and turn notifications on here.",
       "bi_chan": "ClubMatch notifications are blocked. To receive them, allow them in the browser settings.",

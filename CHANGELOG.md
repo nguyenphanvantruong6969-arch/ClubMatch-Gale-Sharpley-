@@ -7,7 +7,8 @@
 - Màn hình trống (thông báo, đăng ký, hai trang thử thách, trang giáo viên): tên ngắn, một câu, việc tiếp theo nếu có; bỏ hộp viền đứt.
 - Menu điện thoại: hai hàng «Giao diện» và «Ngôn ngữ», điều khiển ở mép phải.
 - `web/src/lib/thong_bao/nhom.ts`, `web/src/app/[locale]/notifications/page.tsx`, `web/src/components/{SignInForm,MenuPopover}.tsx`, `web/src/components/thong_bao/BatThongBaoDay.tsx`, `web/src/components/giao_vien/TrangGiaoVienView.tsx`, các trang `s/[org]`, `s/[org]/thu-thach`, `t/[org]/thu-thach`, `web/src/app/ui.css`, `web/messages/{vi,en}.json`. Không đổi phần máy chủ.
-- Tests: `web/tests/pm3_nam_mau.test.ts`; cảnh soi `web/scripts/soi/pm3.render.ts`.
+- Khung chờ của trang thông báo theo hình mới (`KhungCho.tsx`, `KhungCho.css`, `khung_cho.ts`).
+- Tests: `web/tests/pm3_nam_mau.test.ts`, `web/tests/pm3_trang.test.ts`; cảnh soi `web/scripts/soi/pm3.render.ts`.
 
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 2
 

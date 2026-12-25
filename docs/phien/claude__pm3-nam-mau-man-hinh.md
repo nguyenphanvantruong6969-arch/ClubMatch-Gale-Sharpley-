@@ -4,8 +4,9 @@
 PM3 (web): five screen patterns. Spec: `docs/phien/PM34_GIAO_THUC.md` section 2. PM4 (depth, buttons) follows on `claude/pm4-chieu-sau` from `main` after PR #186 and #187 are merged.
 
 ## Current state
-- Done: code, `web/tests/pm3_nam_mau.test.ts`, scene `web/scripts/soi/pm3.render.ts`, Chromium pictures (`docs/phien/pm_anh/pm3_*.png`), kiem-dung-yen / kiem-phan-ung / kiem-trang-cong pass, `npm test` 1714 passed, lint, typecheck, build.
-- Remaining: checker findings, PR, CI, merge on green.
+- Done: code, `web/tests/pm3_nam_mau.test.ts`, scene `web/scripts/soi/pm3.render.ts`, Chromium pictures (`docs/phien/pm_anh/pm3_*.png`), kiem-dung-yen / kiem-phan-ung / kiem-trang-cong pass, `npm test` passed, lint, typecheck, build.
+- PR #191 open. Checker findings fixed except showing the registration link on the student challenge page when registration is closed (kept: the page opens and states the phase).
+- Remaining: CI, merge on green.
 
 ## Decisions and gotchas
 - The first version of the CSS had a missing `}` so all PM3 rules were nested inside `.dong-cho-gio`; a test now holds the brace depth.
