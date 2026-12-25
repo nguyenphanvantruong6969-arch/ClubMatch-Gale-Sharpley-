@@ -66,11 +66,11 @@
   .nn-viec > details[open] { flex-basis: 100%; }
   /* NC1: điện thoại: khoảng ngày một dòng riêng, số buổi và tình trạng ở dòng sau. Cột rộng đủ cho bản dài hơn của hai ngôn ngữ. */
   .hang.hang-nghi > .hang-buoi { display: flex; column-gap: var(--s-xs); }
-  .hang-nghi > .hang-buoi > :first-child { flex-basis: 100%; }
+  .hang-nghi > .hang-buoi > :first-child, .hang-nghi > .hang-buoi > :last-child { flex-basis: 100%; }
   .hang-nghi .nn-go > summary { color: var(--text-2); font-weight: 400; }
   @media (min-width: 60rem) {
     .hang.hang-nghi > .hang-buoi { display: grid; grid-template-columns: 14.5rem 11.5rem 1fr; }
-    .hang-nghi > .hang-buoi > :first-child { flex-basis: auto; }
+    .hang-nghi > .hang-buoi > :first-child, .hang-nghi > .hang-buoi > :last-child { flex-basis: auto; }
   }
   /* Màn đủ rộng: việc của đợt nghỉ nằm cùng dòng với dữ kiện; đang mở thì xuống dưới, rộng cả hàng. */
   @media (min-width: 72rem) {
