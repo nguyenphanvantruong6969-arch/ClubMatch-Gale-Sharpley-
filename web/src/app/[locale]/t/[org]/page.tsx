@@ -1,4 +1,3 @@
-import { ngayGio } from "@/i18n/ngay_gio";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangGiaoVienView, { type SoLieuClb } from "@/components/giao_vien/TrangGiaoVienView";
@@ -57,12 +56,11 @@ export default async function Page({ params, searchParams }: {
     Promise.all(xep.hienTai.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
     Promise.all(dangChay.map((g) => docLichCuaToi(p.rest, g.hk.id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
   ]);
-  const ngayNghi = ngayGio(locale, (l) => ({ day: "numeric", month: l === "en" ? "short" : "numeric", timeZone: "UTC" }));
   const bay = new Date();
   const nghi = new Map(lich.flatMap((r) => (r.ok && r.data ? r.data.muc.flatMap((m) => {
     if (m.vai !== "giao_vien" || !m.nghi?.length) return [];
     const x = ngayToiBoNghi({ tu: r.data!.tu, den: r.data!.den, thu: m.thu, ket_thuc: m.ket_thuc }, m.nghi, bay).nghi[0];
-    return x ? [[m.club_id, { ngay: ngayNghi(`${x.ngay}T00:00:00Z`), chung: !!x.chung }] as const] : [];
+    return x ? [[m.club_id, { ngay: x.ngay, chung: !!x.chung }] as const] : [];
   }) : [])));
   const soTheoClb = new Map(dem.flatMap((r) => (r.ok && r.data ? r.data.clb.map((c) => [c.id, c] as const) : [])));
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));

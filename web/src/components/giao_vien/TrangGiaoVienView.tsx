@@ -1,9 +1,12 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
 import type { ReactNode } from "react";
 import type { Dich } from "@/i18n/giu_cho";
 import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
 import { hrefCong } from "@/lib/portal/dieu_huong";
 import type { NhomHocKy, XepTrang } from "@/lib/portal/trang_giao_vien";
+
+const ngayNghi = ngayGio("vi", (l) => ({ day: "numeric", month: l === "en" ? "short" : "numeric", timeZone: "UTC" }));
 
 export type SoLieuClb = { so_em: number; so_buoi: number; can_xem: number };
 export type DuLieuTrang = {
@@ -16,7 +19,7 @@ export type DuLieuTrang = {
   buoi: Map<string, string>;
   /** `null` hoặc thiếu = không đọc được số liệu; không bao giờ hiện 0 thay cho nó. */
   soLieu: Map<string, SoLieuClb | null>;
-  /** BN1: club_id → ngày (đã định dạng) của buổi nghỉ sắp tới. */
+  /** BN1, NC1: buổi nghỉ sắp tới theo câu lạc bộ; `ngay` là YYYY-MM-DD, `chung` là nhà trường cho nghỉ. */
   nghi?: Map<string, { ngay: string; chung: boolean }>;
   /** Học kỳ mà trang Sự kiện mở; chỉ hàng của học kỳ đó có liên kết sự kiện. */
   hkSuKien?: string;
@@ -78,7 +81,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         <div className="gv-dau">
           <h3>{c.name}</h3>
           <p className="muted">{d.buoi.get(c.day_id) ?? nhan.giu("giaoVien.phieu.trong")}</p>
-          {d.nghi?.has(c.id) && <p className="muted">{nhan.giu(d.nghi.get(c.id)!.chung ? "giaoVien.truongNghiBuoi" : "giaoVien.nghiBuoi", { ngay: d.nghi.get(c.id)!.ngay })}</p>}
+          {d.nghi?.has(c.id) && <p className="muted">{nhan.ghep((t, l) => t(d.nghi!.get(c.id)!.chung ? "giaoVien.truongNghiBuoi" : "giaoVien.nghiBuoi", { ngay: ngayNghi(`${d.nghi!.get(c.id)!.ngay}T00:00:00Z`, l) }))}</p>}
         </div>
         <LienKet className={mot ? "btn btn-primary btn-hang gv-chinh" : "link-btn gv-chinh"} href={cong(`/diem-danh/${c.id}`)}>
           {nhan.giu("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
