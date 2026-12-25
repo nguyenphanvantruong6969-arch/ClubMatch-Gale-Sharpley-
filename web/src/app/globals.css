@@ -790,7 +790,7 @@
   .gy-chip.la-tang { background: var(--ok-wash); color: var(--ok); }
   .gy-chip.la-giam { background: var(--selected); color: var(--text); }
   .gy-chip.la-giu { background: var(--surface-2); color: var(--text-2); }
-  .gy-luu-y { padding: var(--s-xs) var(--s-sm); border-radius: var(--r-sm); background: var(--surface-2); font-size: var(--fs-label); font-weight: 600; }
+  .gy-luu-y { padding: var(--s-xs) var(--s-sm); border-radius: var(--r-sm); background: var(--surface-3); font-size: var(--fs-label); font-weight: 600; }
   .gy-cot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); font-size: var(--fs-label); }
   p.gy-cot { display: block; }
   .gy-cot dd { font-size: var(--fs-figure); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
@@ -1045,12 +1045,16 @@
   /* PX25: khung bảng cuộn trên màn hình nhưng phải in đủ mọi dòng. */
   .table-wrap { max-block-size: none; overflow: visible; }
   .table-wrap thead th { position: static; box-shadow: none; }
+  /* PM2: giấy không in mảng nền nên khối kết quả, thông báo và ô số lấy lại viền. */
+  .portal :is(.result-block, .reg-review, .gy-o), .notice, .gy-luu-y { border: 1px solid var(--border); }
   tr { break-inside: avoid; }
 }
 
 /* PM2: tình trạng đứng cuối hàng thì chữ kết thúc đúng mép cuối, kể cả trong chỗ chừa cho ngôn ngữ kia. Ngoài @layer để thắng luật canh giữa của giu_cho.css. */
-.thuat-si h3 > .chip:not(.chip-ok, .chip-draw) > chu-n,
-.clb-hang > div:nth-child(4) > .chip:not(.chip-ok, .chip-draw) > chu-n { justify-items: end; text-align: end; }
+.thuat-si h3 > .chip:not(.chip-ok, .chip-draw) > chu-n { justify-items: end; text-align: end; }
+/* Khung hẹp thì tình trạng xuống đầu hàng, chữ bắt đầu từ mép trái như mọi chữ khác. */
+@media (max-width: 39.99rem) { .thuat-si h3 > .chip:not(.chip-ok, .chip-draw) > chu-n { justify-items: start; text-align: start; } }
+@media (min-width: 64rem) { .clb-hang > div:nth-child(4) > .chip:not(.chip-ok, .chip-draw) > chu-n { justify-items: end; text-align: end; } }
 
 /* NF2: nội dung thông báo CLB giữ xuống dòng của người viết */
 .giu-dong { white-space: pre-line; overflow-wrap: anywhere; }
