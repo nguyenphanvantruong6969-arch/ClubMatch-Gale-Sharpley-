@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { chuoiCamKet } from "@/lib/phan_bo/tu_kiem";
 
 /** BM4: trình duyệt tự tính SHA-256(hạt giống ‖ term_id ‖ muối) và so với cam kết đã công bố lúc mở cổng. */
 export default function KiemCamKet({ hatGiong, termId, muoi, camKet, nhan }: {
   hatGiong: number; termId: string; muoi: string; camKet: string;
-  nhan: { dangTinh: string; khop: string; lech: string; khongTinhDuoc: string };
+  nhan: Record<"dangTinh" | "khop" | "lech" | "khongTinhDuoc", ReactNode>;
 }) {
   const [kq, setKq] = useState<"dang" | "khop" | "lech" | "loi">("dang");
   const [bam, setBam] = useState("");

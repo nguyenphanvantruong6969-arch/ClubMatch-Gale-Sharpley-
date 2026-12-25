@@ -1,7 +1,8 @@
 "use client";
 
-import type { MouseEvent } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useState, type MouseEvent } from "react";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { usePathname } from "next/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { doiNgonNgu } from "@/lib/ngon_ngu/doi";
@@ -17,13 +18,17 @@ export default function LocaleSwitch() {
   const t = useTranslations("lang");
   const dangHien = useLocale() as Locale;
   const duong = usePathname();
-  const chon = duong ? ngonNguCuaDuong(duong) : dangHien;
+  // NN2: ngôn ngữ vừa bấm, tính từ địa chỉ lúc bấm: vệt chọn trượt ngay, không đợi router báo địa chỉ mới (mạng chậm, bấm liên tục).
+  const [vua, setVua] = useState<{ l: Locale; tu: string | null } | null>(null);
+  const chon = vua && vua.tu === duong ? vua.l : duong ? ngonNguCuaDuong(duong) : dangHien;
   const bam = (e: MouseEvent, l: Locale) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     // Mất mạng thì để trình duyệt mở như liên kết thường (trang báo mất mạng có sẵn), không đổi nửa chừng.
     if (!navigator.onLine) return;
     e.preventDefault();
-    if (l !== ngonNguCuaDuong(window.location.pathname)) doiNgonNgu(l);
+    if (l === ngonNguCuaDuong(window.location.pathname)) return;
+    setVua({ l, tu: duong });
+    doiNgonNgu(l);
   };
   return (
     <div role="group" aria-label={t("label")} className="lang-switch" aria-busy={chon !== dangHien || undefined}>

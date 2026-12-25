@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { useId, type InputHTMLAttributes, type Ref, type TextareaHTMLAttributes } from "react";
 
 type Chung = {
-  label: string;
-  hint?: string;
+  label: ReactNode;
+  hint?: ReactNode;
   /** Câu lỗi đã dịch. Có lỗi thì ô đánh dấu `aria-invalid` và đọc lỗi trước gợi ý. */
   error?: string | null;
   /** Đếm ký tự, ví dụ "3/10 ký tự". Vùng `aria-live="polite"` để trình đọc màn hình đọc khi đổi. */

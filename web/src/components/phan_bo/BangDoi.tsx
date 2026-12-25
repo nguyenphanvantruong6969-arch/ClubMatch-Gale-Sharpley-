@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
+
 /** Bảng đổi câu lạc bộ, đã gộp và đã dịch: không có tên hay mã học sinh. Dùng ở máy chủ (từng bước) và trình duyệt (tự thử). */
-export interface DongDoi { truoc: string; sau: string; thayDoi: string; tot: boolean; n: number }
-export interface CotDoi { truoc: string; sau: string; thayDoi: string; so: string }
+export interface DongDoi { truoc: ReactNode; sau: ReactNode; thayDoi: ReactNode; tot: boolean; n: number }
+export interface CotDoi { truoc: ReactNode; sau: ReactNode; thayDoi: ReactNode; so: ReactNode }
 
 export default function BangDoi({ dong, cot, ten }: { dong: DongDoi[]; cot: CotDoi; ten: string }) {
   return (

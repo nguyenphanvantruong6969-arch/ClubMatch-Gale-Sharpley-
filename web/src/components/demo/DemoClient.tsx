@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { runDemo, type DemoEvent, type DemoStudent } from "@/lib/demo/engine";
 import { SCENARIOS } from "@/lib/demo/scenarios";
 import { viewAt } from "@/lib/demo/view";
@@ -93,16 +93,16 @@ export default function DemoClient() {
   }
 
   const name = (sid: string) => students.find((s) => s.id === sid)!.name;
-  const text = (e: DemoEvent): string => {
-    const club = "club" in e ? t(`clubs.${e.club}`) : "";
+  const text = (e: DemoEvent, dich: (k: string, v?: Record<string, string | number>) => string): string => {
+    const club = "club" in e ? dich(`clubs.${e.club}`) : "";
     switch (e.kind) {
-      case "propose": return t("events.propose", { round: e.round, student: name(e.student), club });
-      case "hold": return t("events.hold", { round: e.round, student: name(e.student), club });
-      case "reject": return t(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student), club, reason: t(`reason.${e.reason}`) });
-      case "out": return t("events.out", { round: e.round, student: name(e.student) });
+      case "propose": return dich("events.propose", { round: e.round, student: name(e.student), club });
+      case "hold": return dich("events.hold", { round: e.round, student: name(e.student), club });
+      case "reject": return dich(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student), club, reason: dich(`reason.${e.reason}`) });
+      case "out": return dich("events.out", { round: e.round, student: name(e.student) });
     }
   };
-  const now = step === 0 ? t("now.start") : done ? `${text(result.events[step - 1])} ${t("now.done")}` : text(result.events[step - 1]);
+  const now = t.ghep((t) => step === 0 ? t("now.start") : done ? `${text(result.events[step - 1], t)} ${t("now.done")}` : text(result.events[step - 1], t));
 
   const H = Math.max(students.length * PITCH + 16, clubs.length * 96);
   const yStudent = (i: number) => 16 + i * PITCH + PITCH / 2 - 6;
@@ -116,18 +116,18 @@ export default function DemoClient() {
           <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
           <path d="M8 7v4M8 4.8v.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
-        <strong>{t("label")}</strong>
-        <span>{t("labelNote")}</span>
+        <strong>{t.giu("label")}</strong>
+        <span>{t.giu("labelNote")}</span>
       </p>
 
       <fieldset className="demo-scenarios">
-        <legend>{t("scenarioLabel")}</legend>
+        <legend>{t.giu("scenarioLabel")}</legend>
         {SCENARIOS.map((s, i) => (
           <label key={s.id} className="demo-scenario">
             <input type="radio" name="scenario" checked={idx === i} onChange={() => pick(i)} />
             <span>
-              <strong>{t(`scenarios.${s.id}.name`)}</strong>
-              <span>{t(`scenarios.${s.id}.desc`)}</span>
+              <strong>{t.giu(`scenarios.${s.id}.name`)}</strong>
+              <span>{t.giu(`scenarios.${s.id}.desc`)}</span>
             </span>
           </label>
         ))}
@@ -174,44 +174,47 @@ export default function DemoClient() {
             ))}
           </svg>
           <p id="stage-desc" className="demo-hint">
-            {t("stageSummary")}
+            {t.giu("stageSummary")}
           </p>
         </div>
 
         <div className="demo-side">
           <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
             <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
-              {t("controls.step")}
+              {t.giu("controls.step")}
             </button>
             <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-              {t("controls.back")}
+              {t.giu("controls.back")}
             </button>
             <button type="button" className="btn btn-secondary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
-              {running ? t("controls.pause") : t("controls.play")}
+              {running ? t.giu("controls.pause") : t.giu("controls.play")}
             </button>
             <button type="button" className="link-btn" onClick={restart} disabled={step === 0}>
-              {t("controls.reset")}
+              {t.giu("controls.reset")}
             </button>
             <label className="demo-speed">
-              <span>{t("controls.speed")}</span>
-              <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
-                {(Object.keys(SPEEDS) as Speed[]).map((k) => (
-                  <option key={k} value={k}>
-                    {t(`controls.${k}`)}
-                  </option>
-                ))}
-              </select>
+              <span>{t.giu("controls.speed")}</span>
+              <span className="chon-giu">
+                {t.chon((t) => (Object.keys(SPEEDS) as Speed[]).map((k) => t(`controls.${k}`)))}
+                <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
+                  {(Object.keys(SPEEDS) as Speed[]).map((k) => (
+                    <option key={k} value={k}>
+                      {t(`controls.${k}`)}
+                    </option>
+                  ))}
+                </select>
+              </span>
             </label>
           </div>
-          <p className="demo-progress num">{t("progress", { n: step, total })}</p>
+          <p className="demo-progress num">{t.giu("progress", { n: step, total })}</p>
           <p className="demo-now" aria-live="polite" aria-atomic="true">
             {now}
           </p>
-          <h2 className="demo-h">{t("logTitle")}</h2>
+          <h2 className="demo-h">{t.giu("logTitle")}</h2>
           <ol ref={logRef} className="demo-log" tabIndex={0} aria-label={t("logLabel")}>
             {result.events.slice(0, step).map((e, i) => (
               <li key={i} aria-current={i === step - 1 ? "step" : undefined} className={i === step - 1 ? "is-now" : undefined}>
-                {text(e)}
+                {t.ghep((t) => text(e, t))}
               </li>
             ))}
           </ol>
@@ -219,14 +222,14 @@ export default function DemoClient() {
         {/* Màn hẹp (UI6): thanh dính đáy giữ "Bước tiếp theo" trong tầm tay khi cuộn qua sân khấu. Màn rộng ẩn. */}
         <div role="group" aria-label={t("controls.dockLabel")} className="demo-dock" data-an={step === 0 || controlsSeen || undefined}>
           <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-            {t("controls.back")}
+            {t.giu("controls.back")}
           </button>
           <span className="demo-dock-mid">
-            <span className="demo-progress num">{t("progress", { n: step, total })}</span>
+            <span className="demo-progress num">{t.giu("progress", { n: step, total })}</span>
             <span className="demo-dock-now" aria-hidden="true">{now}</span>
           </span>
           <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
-            {t("controls.step")}
+            {t.giu("controls.step")}
           </button>
         </div>
       </div>
@@ -234,9 +237,9 @@ export default function DemoClient() {
       {done && (
         <section className="demo-result" aria-labelledby="res-h">
           <h2 id="res-h" className="demo-h">
-            {t("result.title")}
+            {t.giu("result.title")}
           </h2>
-          <p className={edited ? "demo-match" : "demo-match demo-match-ok"}>{edited ? t("result.edited") : t("result.matchKiosk")}</p>
+          <p className={edited ? "demo-match" : "demo-match demo-match-ok"}>{edited ? t.giu("result.edited") : t.giu("result.matchKiosk")}</p>
           <ul className="demo-result-list">
             {students.map((s) => {
               const club = result.assignment[s.id];
@@ -245,11 +248,11 @@ export default function DemoClient() {
                   <span className="demo-r-name">{s.name}</span>
                   {club ? (
                     <>
-                      <span>{t(`clubs.${club}`)}</span>
-                      <span className="chip chip-ok">{t("result.choice", { n: result.choiceRank[s.id] ?? 0 })}</span>
+                      <span>{t.giu(`clubs.${club}`)}</span>
+                      <span className="chip chip-ok">{t.giu("result.choice", { n: result.choiceRank[s.id] ?? 0 })}</span>
                     </>
                   ) : (
-                    <span className="chip">{t("result.none")}</span>
+                    <span className="chip">{t.giu("result.none")}</span>
                   )}
                 </li>
               );
@@ -259,8 +262,8 @@ export default function DemoClient() {
       )}
 
       <details className="demo-edit">
-        <summary>{t("edit.title")}</summary>
-        <p className="demo-hint">{t("edit.hint")}</p>
+        <summary>{t.giu("edit.title")}</summary>
+        <p className="demo-hint">{t.giu("edit.hint")}</p>
         <p className="visually-hidden" aria-live="polite">
           {moved}
         </p>
@@ -270,7 +273,7 @@ export default function DemoClient() {
               <div className="demo-edit-head">
                 <strong>{s.name}</strong>
                 <span className="stub">
-                  <span>{t("edit.lottery")}</span> <span className="stub-num num">{s.lottery}</span>
+                  <span>{t.giu("edit.lottery")}</span> <span className="stub-num num">{s.lottery}</span>
                 </span>
               </div>
               <ol className="demo-prefs">
@@ -280,10 +283,10 @@ export default function DemoClient() {
                   return (
                     <li key={p.club}>
                       <span className="demo-pref-n num">{i + 1}</span>
-                      <span className="demo-pref-club">{club}</span>
+                      <span className="demo-pref-club">{t.giu(`clubs.${p.club}`)}</span>
                       {sel && (
                         <label className="demo-score">
-                          <span className="visually-hidden">{t("edit.score", { club })}</span>
+                          <span className="visually-hidden">{t.giu("edit.score", { club })}</span>
                           <input
                             type="number"
                             inputMode="decimal"
@@ -313,14 +316,14 @@ export default function DemoClient() {
               </ol>
               {outOfRange === s.id && (
                 <p className="demo-hint" role="status">
-                  {t("edit.scoreRange")}
+                  {t.giu("edit.scoreRange")}
                 </p>
               )}
             </li>
           ))}
         </ul>
         <button type="button" className="link-btn" onClick={() => pick(idx)} disabled={!edited}>
-          {t("edit.restore")}
+          {t.giu("edit.restore")}
         </button>
       </details>
     </div>

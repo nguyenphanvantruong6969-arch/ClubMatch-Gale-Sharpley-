@@ -382,12 +382,29 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    component to another font stack for a state.
    **Mode switch (PX23):** one View Transition of the whole page, never per-element color transitions: the new theme opens as a circle from
    the button (480 ms).
-   **Language switch (NN1):** VI and EN are one page with two sets of words. Pressing VI / EN replaces the words in place: no new page, no
-   fade, no skeleton. Scroll position, open rows and menus, typed text and running steps stay. The line being read keeps its place even when
+   **Language switch (NN1, NN2):** VI and EN are one page with two sets of words. Pressing VI / EN replaces the words in place: no new page, no
+   skeleton, no fade of the whole page. Scroll position, open rows and menus, typed text and running steps stay. The line being read keeps its place even when
    the text above it gets longer or shorter. The choice is remembered, and Back shows the earlier page in the chosen language.
    To keep it that way: read the language with `getLocale()` / `useLocale()`, never `params.locale` (it is always `web`); never use
    translated text or an address as a React `key` (the element would be rebuilt); keep codes in state, not sentences that are shown on screen.
    `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
+   **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms). The words being read stay fully readable
+   until all the new ones have arrived; then the old words dissolve where they are (90 ms) and the new ones come up in the same place (200 ms).
+   Only words fade: button fills, boxes and pictures hold still. Only `opacity` and, inside buttons, text `color` are animated. With reduced motion the
+   words change at once. Fonts for both scripts load while the browser is idle, so a switch never waits for a font. `web/src/lib/ngon_ngu/muot.ts`;
+   `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible when they change, no block
+   moving more than 1 px, no font loaded after the press.
+   **Nothing changes place between VI and EN (NN2, Truong: «các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa»).**
+   Every button, row, card and heading has the same position and size in both languages. Each text cell reserves the room of the longer of its two
+   versions: the other version sits in an attribute and is drawn, hidden, in the same grid cell (`web/src/i18n/giu_cho.ts`, `web/src/app/giu_cho.css`), so it
+   holds at every width and text size without script, and screen readers, find-in-page and copy never meet it. When writing UI:
+   - Take `useTranslations` / `getTranslations` from `@/i18n/dich` / `@/i18n/dich_may_chu`, never from `next-intl`.
+   - Words on the page: `t.giu("key", { n })`. Joined words: `t.ghep((t) => ...)`. A paragraph with a link or bold words inside: `t.doan((t) => <>...</>)`,
+     once around the whole paragraph. Dates: `ngayGio(...).giu(d)`. A `<select>`: add `t.chon((t) => [...])` beside the label.
+     Plain `t()` is for attributes, metadata and `<option>`.
+   - Something shown in one language only still renders in the other, hidden (`data-an` on a chip).
+   - A link or bold word in the middle of a sentence may sit elsewhere in the line, because the two languages order words differently; its paragraph does not move.
+   `web/scripts/kiem-dung-yen.mjs` compares every element of every page in VI and EN in CI; `web/tests/nn2_giu_cho.test.ts` fails on words that reserve no room.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.
 10. **Verify, don't assume.** For a new component, measure in real Chromium in light and dark: document height,
     header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare

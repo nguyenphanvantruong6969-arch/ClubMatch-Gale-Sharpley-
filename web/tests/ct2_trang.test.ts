@@ -1,6 +1,7 @@
 import { createElement, type ReactElement } from "react";
 import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { createTranslator } from "next-intl";
+import { coGiu } from "../src/i18n/giu_cho";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
@@ -11,6 +12,7 @@ vi.mock("server-only", () => ({}));
 const dich = (locale: string, namespace: string) =>
   createTranslator({ locale, messages: (locale === "vi" ? viMsg : en) as never, namespace: namespace as never, onError: (e: Error) => { throw e; } });
 vi.mock("next-intl/server", () => ({
+  getMessages: async () => ({}),
   getLocale: async () => ngonNgu,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) => dich(locale, namespace),
 }));
@@ -53,7 +55,7 @@ const trang = async (locale: string) => {
 };
 const ve = (locale: string, d: Du) => {
   const t = dich(locale, "hocKy.goiYChiTieu");
-  return renderToStaticMarkup(createElement(GoiYChiTieu, { d, g: ((k: string, v: never) => t(k as never, v)) as never, thu: thuThayDoi, an: { locale, term: TERM } }));
+  return renderToStaticMarkup(createElement(GoiYChiTieu, { d, g: coGiu(t).long, thu: thuThayDoi, an: { locale, term: TERM } }));
 };
 const G = viMsg.hocKy.goiYChiTieu;
 

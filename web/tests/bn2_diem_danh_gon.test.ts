@@ -8,6 +8,7 @@ import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 
 vi.mock("next-intl/server", () => ({
+  getMessages: async () => ({}),
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never }),
 }));

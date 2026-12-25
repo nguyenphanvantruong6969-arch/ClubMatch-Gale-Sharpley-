@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { SU_KIEN_CHO } from "@/components/ui/NutGui";
 
 /** PX30: một vùng báo chung cho cả app, đọc «Đang xử lý» khi một `NutGui` đang chờ máy chủ, hoặc tên việc nếu có `DongCho` (PX32). Chỉ trình đọc màn hình nghe. */
@@ -16,5 +16,5 @@ export default function BaoDangXuLy() {
     document.addEventListener(SU_KIEN_CHO, nghe);
     return () => document.removeEventListener(SU_KIEN_CHO, nghe);
   }, []);
-  return <p className="visually-hidden" role="status">{typeof cho === "string" ? cho : cho ? t("dangXuLy") : ""}</p>;
+  return <p className="visually-hidden" role="status">{typeof cho === "string" ? cho : cho ? t.giu("dangXuLy") : ""}</p>;
 }

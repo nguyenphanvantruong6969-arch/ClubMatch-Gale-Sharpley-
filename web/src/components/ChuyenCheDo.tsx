@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type MouseEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { cheDoTiep, dangKyCheDo, datCheDo, docCheDo, type CheDo } from "@/lib/giao_dien/che_do";
 
 const ICON: Record<CheDo, React.ReactNode> = {

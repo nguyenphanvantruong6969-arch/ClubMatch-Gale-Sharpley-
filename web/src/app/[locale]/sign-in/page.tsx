@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { cookies } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { redirect as nextRedirect } from "next/navigation";
@@ -59,30 +59,26 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
   return (
     <div className="wrap page auth-page">
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
-      {tu && !signedInEmail && <p role="status">{t(`tu.${tu}`)}</p>}
+      {tu && !signedInEmail && <p role="status">{t.giu(`tu.${tu}`)}</p>}
       {signedInEmail ? (
         <>
           <p className="note" role="status">
-            {t("noSchool", { email: signedInEmail })}
+            {t.giu("noSchool", { email: signedInEmail })}
           </p>
           <p className="row-actions">
-            <Link href="/join" className="btn btn-primary">{t("nhapMaMoi")}</Link>
-            <Link href="/parent" className="link-btn">{t("laPhuHuynh")}</Link>
-            <Link href="/register-school" className="link-btn">{t("dangKyTruong")}</Link>
+            <Link href="/join" className="btn btn-primary">{t.giu("nhapMaMoi")}</Link>
+            <Link href="/parent" className="link-btn">{t.giu("laPhuHuynh")}</Link>
+            <Link href="/register-school" className="link-btn">{t.giu("dangKyTruong")}</Link>
           </p>
         </>
       ) : (
         <>
           <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
-          <p className="muted small auth-khac">
-            {t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link>
-          </p>
-          <p className="muted small" hidden={tu === "truong"}>
-            {t("laQuanTri")} <Link href="/register-school">{t("dangKyTruong")}</Link>
-          </p>
+          <p className="muted small auth-khac">{t.doan((t) => <>{t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link></>)}</p>
+          <p className="muted small" hidden={tu === "truong"}>{t.doan((t) => <>{t("laQuanTri")} <Link href="/register-school">{t("dangKyTruong")}</Link></>)}</p>
         </>
       )}
     </div>

@@ -1,5 +1,6 @@
 import LienKet from "@/components/LienKet";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import DangKyForm from "@/components/dang_ky/DangKyForm";
 import TinNhanKhach from "@/components/TinNhanKhach";
@@ -39,32 +40,32 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const td = await getTranslations({ locale, namespace: "dangKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
+  const tt = t.long;
   const tc = await getTranslations({ locale, namespace: "congTab" });
-  const tabs = <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "dangKy", (k) => tc(k as never))} />;
-  if (!SLUG.test(org)) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const tabs = <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "dangKy", (k) => tc.giu(k))} />;
+  if (!SLUG.test(org)) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id, laSauCongBo), docXemTruoc(p.rest, o.data.id)]);
   const tx = await getTranslations({ locale, namespace: "xemTruoc" });
   const hrefXem = hrefCong(locale, `/s/${org}/cau-lac-bo`);
   /** XT1: nhà trường đã bật xem trước cho một học kỳ chưa mở. Học sinh chưa đọc được học kỳ đó nên trang này có thể đang nói về kỳ cũ. */
   const xemSom = xt?.bat && xt.term.phase === "PRECHECK" ? (
     <>
-      <p>{tx("xemGoiY")}</p>
-      <p><LienKet className="btn btn-primary" href={hrefXem}>{tx("xem")}</LienKet></p>
+      <p>{tx.giu("xemGoiY")}</p>
+      <p><LienKet className="btn btn-primary" href={hrefXem}>{tx.giu("xem")}</LienKet></p>
     </>
   ) : null;
-  if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={moTaLoi(tt, r.errors[0], (k) => t.has(k as never))} />;
+  if (!r.ok) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={t.ghep((tt) => moTaLoi(tt as never, r.errors[0], (k) => t.has(k as never)))} />;
   if (!r.data) {
-    if (!xemSom) return <TrangCan tabs={tabs} tieuDe={td("title")} noiDung={td("chuaCoHocKy")} />;
+    if (!xemSom) return <TrangCan tabs={tabs} tieuDe={td.giu("title")} noiDung={td.giu("chuaCoHocKy")} />;
     return (
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <h1>{td("title")}</h1>
+          <h1>{td.giu("title")}</h1>
         </div>
         {xemSom}
       </div>
@@ -77,7 +78,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <h1>{tt("clbCuaBan.tieuDe")}</h1>
+          <h1>{tt.giu("clbCuaBan.tieuDe")}</h1>
         </div>
         <ClbCuaBan locale={locale} org={org} orgId={o.data.id} rest={p.rest} termId={d.hocKy.id} phase={d.hocKy.phase} khaoSat={ks?.ok ? ks.data : null} />
       </div>
@@ -88,10 +89,10 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <div className="wrap page portal">
         {tabs}
         <div className="page-head">
-          <h1>{td("title")}</h1>
+          <h1>{td.giu("title")}</h1>
         </div>
-        <ThongBao loai="info" tieuDe={td(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
-        {d.trangThai === "submitted" && <p className="muted">{td("daNopGon")}</p>}
+        <ThongBao loai="info" tieuDe={td.giu(`giaiDoan.${["SETUP", "PRECHECK"].includes(d.hocKy.phase) ? "chuaMo" : "daDong"}` as never)} />
+        {d.trangThai === "submitted" && <p className="muted">{td.giu("daNopGon")}</p>}
         {xemSom}
         <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
       </div>
@@ -105,25 +106,25 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     <div className="wrap page portal">
       {tabs}
       <div className="page-head">
-        <h1>{td("title")}</h1>
-        <p className="lede">{td("lede")}</p>
+        <h1>{td.giu("title")}</h1>
+        <p className="lede">{td.giu("lede")}</p>
       </div>
       {viec && viec.thuThach.length > 0 && (
         <ViecCanLam
           viec={viec}
           hrefDangKy="#dang-ky"
           hrefThuThach={(id) => hrefCong(locale, `/s/${org}/thu-thach/${id}`)}
-          tx={(k, v) => tv(k as never, v as never)}
+          tx={tv.long}
         />
       )}
-      {!ds.ok && <ThongBao loai="err" tieuDe={moTaLoi(tt, ds.errors[0], (k) => t.has(k as never))} />}
-      {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx("xem")}</LienKet></p>}
+      {!ds.ok && <ThongBao loai="err" tieuDe={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], (k) => t.has(k as never)))} />}
+      {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx.giu("xem")}</LienKet></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} nopLuc={d.nopLuc} />
       </TinNhanKhach>
       </div>
-      <p className="muted">{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></p>
+      <p className="muted">{td.doan((td) => <>{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></>)}</p>
     </div>
   );
 }

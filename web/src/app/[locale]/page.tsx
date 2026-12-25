@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
@@ -29,18 +29,18 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-h">
         <div className="wrap hero-grid">
-          <h1 id="hero-h">{t("hero.title")}</h1>
+          <h1 id="hero-h">{t.giu("hero.title")}</h1>
           <div className="hero-copy">
-            <p className="lede">{t("hero.lede")}</p>
+            <p className="lede">{t.giu("hero.lede")}</p>
             <div className="hero-actions">
               <TaiKhoanNav kieu="hero" />
-              <Link href="/demo" className="btn btn-secondary">{t("hero.ctaDemo")}</Link>
+              <Link href="/demo" className="btn btn-secondary">{t.giu("hero.ctaDemo")}</Link>
             </div>
           </div>
           <div className="hero-ways">
-            <Link href="/vao">{t("hero.useCode")}</Link>
-            <Link href="/register-school">{t("hero.register")}</Link>
-            <Link href="/research">{t("hero.researchLink")}</Link>
+            <Link href="/vao">{t.giu("hero.useCode")}</Link>
+            <Link href="/register-school">{t.giu("hero.register")}</Link>
+            <Link href="/research">{t.giu("hero.researchLink")}</Link>
           </div>
           <LogoLon />
         </div>
@@ -48,7 +48,7 @@ export default function Home() {
 
       <section className="loi-ich" aria-labelledby="loi-h">
         <div className="wrap">
-          <h2 id="loi-h" className="visually-hidden">{t("loiIch.title")}</h2>
+          <h2 id="loi-h" className="visually-hidden">{t.giu("loiIch.title")}</h2>
           <LoiIch />
           <DaiHinh />
         </div>
@@ -56,13 +56,13 @@ export default function Home() {
 
       <section className="aud" aria-labelledby="people-h">
         <div className="wrap">
-          <h2 id="people-h">{t("people.title")}</h2>
+          <h2 id="people-h">{t.giu("people.title")}</h2>
           <ul className="checks">
             {PEOPLE.map(([r, href]) => (
               <li key={r} className="check-row">
-                <span className="check-name">{t(`people.rows.${r}.name`)}</span>
-                <span>{t(`people.rows.${r}.text`)}</span>
-                <Link href={href}>{t(`people.rows.${r}.link`)}</Link>
+                <span className="check-name">{t.giu(`people.rows.${r}.name`)}</span>
+                <span>{t.giu(`people.rows.${r}.text`)}</span>
+                <Link href={href}>{t.giu(`people.rows.${r}.link`)}</Link>
               </li>
             ))}
           </ul>
@@ -72,18 +72,18 @@ export default function Home() {
       <section className="aud" aria-labelledby="cta-h">
         <div className="wrap cta-grid">
           <div>
-            <h2 id="cta-h">{t("cta.title")}</h2>
-            <p>{t("cta.body")}</p>
+            <h2 id="cta-h">{t.giu("cta.title")}</h2>
+            <p>{t.giu("cta.body")}</p>
           </div>
-          <Link href="/register-school" className="btn btn-secondary">{t("cta.button")}</Link>
+          <Link href="/register-school" className="btn btn-secondary">{t.giu("cta.button")}</Link>
         </div>
       </section>
 
       <section className="aud" aria-labelledby="thu-h">
         <div className="wrap aud-grid is-demo">
           <div>
-            <h2 id="thu-h">{t("thu.title")}</h2>
-            <p>{t("thu.body")}</p>
+            <h2 id="thu-h">{t.giu("thu.title")}</h2>
+            <p>{t.giu("thu.body")}</p>
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <HocSinhLazy />
@@ -93,14 +93,14 @@ export default function Home() {
 
       <section className="aud" aria-labelledby="truong-h">
         <div className="wrap truong-grid">
-          <h2 id="truong-h">{t("truong.title")}</h2>
-          <p>{t("truong.body")}</p>
+          <h2 id="truong-h">{t.giu("truong.title")}</h2>
+          <p>{t.giu("truong.body")}</p>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <CaTruongLazy />
           </TinNhanKhach>
           <p className="row-actions">
-            <Link href="/how-it-works">{t("truong.how")}</Link>
-            <Link href="/demo">{t("truong.more")}</Link>
+            <Link href="/how-it-works">{t.giu("truong.how")}</Link>
+            <Link href="/demo">{t.giu("truong.more")}</Link>
           </p>
         </div>
       </section>
@@ -108,8 +108,8 @@ export default function Home() {
       <section className="aud" aria-labelledby="phone-h">
         <div className="wrap aud-grid is-demo">
           <div>
-            <h2 id="phone-h">{t("phone.title")}</h2>
-            <p>{t("phone.body")}</p>
+            <h2 id="phone-h">{t.giu("phone.title")}</h2>
+            <p>{t.giu("phone.body")}</p>
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <ThayCoLazy />

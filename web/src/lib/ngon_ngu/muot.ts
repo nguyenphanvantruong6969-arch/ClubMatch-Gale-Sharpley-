@@ -1,0 +1,130 @@
+// NN2: đổi VI / EN thì chữ cũ tan ra rồi chữ mới hiện lên; không nút, hàng hay khối nào dời chỗ (chỗ của chữ dài hơn đã chừa sẵn: i18n/giu_cho.ts).
+// Chỉ gọi trong trình duyệt.
+//   1. Bấm: vệt chọn trượt sang ngay (globals.css), chữ đang đọc còn nguyên trong lúc lấy chữ mới, dù mạng chậm.
+//   2. Chữ mới đã về nhưng chưa hiện: `cuaChu` giữ lại TAN ms cho chữ cũ mờ đi rồi mới cho React thay chữ.
+//   3. Vừa thay xong, trước khi trình duyệt vẽ: `hienChu` cho chữ mới đậm dần.
+// Chỉ `opacity` (và `color` cho chữ nằm trong nút, để nền nút không nhấp nháy). Giảm chuyển động thì không chạy gì cả.
+
+export const TAN = 90;
+export const HIEN = 200;
+/** Không mờ hẳn về 0: máy chậm mất vài khung để thay chữ, trang trống trơn sẽ thành một cái chớp. */
+const NEN = 0.1;
+const TOI_DA = 600;
+
+const giamChuyenDong = () => typeof matchMedia !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const chayDuoc = () => typeof Element.prototype.animate === "function" && !document.hidden && !giamChuyenDong();
+const VUNG = () => [document.getElementById("main"), document.querySelector(".site-footer")].filter((e): e is HTMLElement => e !== null);
+const trongKhung = (r: DOMRect) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+const trong = (e: Element) => getComputedStyle(e).display === "contents";
+/** Chữ nằm thẳng trong phần tử, hoặc trong một ô giữ chỗ đang tắt (chữ giữa câu: `chu-n`, `chu-t` không có khung nên không mờ được một mình). */
+const mangChu = (e: Element): boolean => [...e.childNodes].some((n) => (n.nodeType === 3 ? /\p{L}/u.test(n.textContent ?? "") : n instanceof Element && /^chu-[nt]$/.test(n.localName) && trong(n) && mangChu(n)));
+
+let mauChu: Animation[] = [];
+const dungChu = () => { for (const a of mauChu) a.cancel(); mauChu = []; };
+
+/**
+ * Những chữ đang thấy: phần tử ngoài cùng mang chữ. Nút, nhãn, thẻ có nền hoặc viền thì chỉ chữ của nó mờ (`nen: true`), phần nền đứng yên.
+ */
+export function chuDangThay(): { el: Element; nen: boolean }[] {
+  const ra: { el: Element; nen: boolean }[] = [];
+  const di = (e: Element) => {
+    if (ra.length >= TOI_DA || e.matches(".chu-bong, .lang-switch, .brand, script, style, option, [hidden]")) return;
+    if (e instanceof SVGElement) { if (mangChu(e)) ra.push({ el: e, nen: false }); else for (const c of e.children) di(c); return; }
+    const r = e.getBoundingClientRect();
+    if (r.height > 0 && !trongKhung(r)) return;
+    if (mangChu(e) && !(/^chu-[nt]$/.test(e.localName) && trong(e))) {
+      const s = getComputedStyle(e);
+      const nen = e.matches("a.btn, button, label, summary") || !/^(rgba\(.*, 0\)|transparent)$/.test(s.backgroundColor) || parseFloat(s.borderTopWidth) + parseFloat(s.borderBottomWidth) > 0;
+      ra.push({ el: e, nen });
+      if (!nen) return;
+    }
+    for (const c of e.children) di(c);
+  };
+  for (const v of [document.querySelector(".site-header"), document.querySelector(".menu-pop:popover-open"), ...VUNG(), document.querySelector(".cookie-bar")]) if (v) di(v);
+  return ra;
+}
+
+let hen: ReturnType<typeof setTimeout> | undefined;
+/** Chữ cũ mờ đi, từ đúng độ đậm nó đang có (bấm tiếp khi chữ còn đang hiện thì không giật). */
+function tanChu() {
+  const chu = chuDangThay().map((c) => { const s = getComputedStyle(c.el); return { ...c, dam: s.opacity, mau: s.color }; });
+  dungChu();
+  const o: KeyframeAnimationOptions = { duration: TAN, easing: "ease-in", fill: "forwards" };
+  mauChu = chu.map((c) => c.el.animate(c.nen ? { color: [c.mau, mo(c.mau)] } : { opacity: [c.dam, String(NEN)] }, o));
+  // Chữ mới không hiện được vì lý do nào đó: trả chữ cũ lại, không để trang mờ mãi.
+  clearTimeout(hen);
+  hen = setTimeout(dungChu, 1500);
+}
+const mo = (mau: string) => `color-mix(in srgb, ${mau} ${NEN * 100}%, transparent)`;
+
+/** Ngay sau khi chữ đổi và vị trí cuộn đã bù: chữ mới đậm dần. */
+export function hienChu() {
+  clearTimeout(hen);
+  dungChu();
+  if (!chayDuoc()) return;
+  const chu = chuDangThay().map((c) => ({ ...c, mau: c.nen ? getComputedStyle(c.el).color : "" }));
+  mauChu = chu.map((c) => c.el.animate(c.nen ? [{ color: mo(c.mau) }, {}] : [{ opacity: NEN }, {}], { duration: HIEN, easing: "ease-out" }));
+}
+
+/* ---------- Giữ cửa: chữ mới về ĐỦ rồi mới cho chữ cũ mờ đi ---------- */
+
+let hien: string | null = null;
+let layLuc = Infinity, layDuong = "", veXong = false;
+let cua: { l: string; hua: Promise<void> } | null = null;
+
+/** Gọi ngay trước `router.refresh()`. */
+export function batDauLay() { layLuc = performance.now(); layDuong = window.location.pathname; veXong = false; cua = null; }
+/** Gọi khi chữ của ngôn ngữ `l` đã nằm trên trang. */
+export function daHien(l: string) { hien = l; cua = null; layLuc = Infinity; }
+
+/**
+ * Khung trang có thể về trước nội dung. Chờ tới khi tải xong cả gói, để chữ không mờ trong lúc phần còn lại chưa tới.
+ * Nghe suốt từ lúc trang mở (`ngheTai`): danh sách có sẵn của trình duyệt chỉ giữ 250 mục nên nghe muộn có thể lỡ.
+ * Quá 1,5 giây (hoặc trình duyệt không báo) thì thôi: chữ cũ vẫn đứng đó và chữ mới thay ngay khi có, không tan.
+ */
+let bao: (() => void) | null = null, nghe = false;
+export function ngheTai(): () => void {
+  if (typeof PerformanceObserver !== "function") return () => {};
+  const o = new PerformanceObserver((l) => {
+    veXong ||= l.getEntries().some((e) => e.startTime >= layLuc - 1 && /[?&]_rsc\b/.test(e.name) && new URL(e.name).pathname === layDuong);
+    if (veXong) bao?.();
+  });
+  o.observe({ type: "resource" });
+  nghe = true;
+  return () => { nghe = false; o.disconnect(); };
+}
+function veDu(): Promise<boolean> {
+  if (veXong) return Promise.resolve(true);
+  return new Promise((xong) => {
+    const ket = (k: boolean) => { clearTimeout(h); bao = null; xong(k); };
+    const h = setTimeout(() => ket(false), 1500);
+    bao = () => ket(true);
+  });
+}
+
+/**
+ * React đang dựng trang bằng ngôn ngữ `l`: trả về lời hứa phải đợi trước khi đưa lên màn hình, hoặc null khi không cần đợi.
+ * Cùng một lượt luôn trả về cùng một lời hứa (React dựng lại nhiều lần).
+ */
+export function cuaChu(l: string): Promise<void> | null {
+  if (typeof window === "undefined" || hien === null || l === hien || layLuc === Infinity || !nghe || !chayDuoc()) return cua?.l === l ? cua.hua : null;
+  if (cua?.l !== l) {
+    cua = { l, hua: veDu().then((du) => {
+      if (!du || !chayDuoc()) return;
+      tanChu();
+      return new Promise<void>((xong) => setTimeout(xong, TAN)); // đồng hồ, không đợi hiệu ứng: thẻ bị ẩn giữa chừng cũng không kẹt
+    }) };
+  }
+  return cua.hua;
+}
+
+/**
+ * Phông tách theo bộ chữ: trang tiếng Anh chưa tải bộ chữ Việt, nên lần đầu bấm VI chữ hiện bằng phông dự phòng rồi mới đổi phông (nháy).
+ * Tải sẵn bộ La-tinh và bộ Việt của phông đang dùng khi máy rảnh. Người bật tiết kiệm dữ liệu thì đợi tới lúc bấm như trước.
+ */
+export function taiPhong() {
+  if (!document.fonts || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+  const ten = (s: string) => s.split(",")[0].replace(/["']/g, "").trim();
+  const chinh = ten(getComputedStyle(document.body).fontFamily);
+  for (const f of document.fonts) if (f.status === "unloaded" && ten(f.family) === chinh && /U\+0+-|U\+0-|1EA0/i.test(f.unicodeRange)) f.load().catch(() => {});
+}

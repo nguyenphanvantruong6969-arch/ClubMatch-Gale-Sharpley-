@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import ChuyenCheDo from "./ChuyenCheDo";
 import LocaleSwitch from "./LocaleSwitch";
@@ -25,7 +25,7 @@ export default function MenuPopover() {
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
           <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        <span className="menu-label">{t("menu")}</span>
+        <span className="menu-label">{t.giu("menu")}</span>
       </button>
       <nav id="site-menu" ref={pop} popover="auto" className="menu-pop" aria-label={t("label")}>
         <NavLinks />

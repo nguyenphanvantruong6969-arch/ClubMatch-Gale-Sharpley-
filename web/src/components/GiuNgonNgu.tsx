@@ -1,10 +1,11 @@
 "use client";
 
-import { Component, useEffect, useRef, useTransition } from "react";
+import { Component, use, useEffect, useRef, useTransition } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { diaChiMoi, doiNgonNgu } from "@/lib/ngon_ngu/doi";
 import { ngonNguCuaDuong } from "@/lib/ngon_ngu/duong";
+import { batDauLay, cuaChu, daHien, hienChu, ngheTai, taiPhong } from "@/lib/ngon_ngu/muot";
 import { layNeo, traNeo, type Neo } from "@/lib/ngon_ngu/neo_cuon";
 import { docNgonNgu } from "@/lib/ngon_ngu/nho";
 
@@ -12,19 +13,28 @@ const THU_TOI_DA = 3;
 
 /** `getSnapshotBeforeUpdate` là chỗ duy nhất React cho đọc trang NGAY TRƯỚC khi chữ đổi; hàm hook không có bước này. */
 class NeoCuon extends Component<{ ngonNgu: string }> {
-  getSnapshotBeforeUpdate(truoc: { ngonNgu: string }): Neo {
+  getSnapshotBeforeUpdate(truoc: { ngonNgu: string }): Neo | null {
     if (truoc.ngonNgu === this.props.ngonNgu) return null;
     document.documentElement.style.setProperty("overflow-anchor", "none");
     return layNeo();
   }
-  componentDidUpdate(truoc: { ngonNgu: string }, _tt: unknown, neo: Neo) {
+  componentDidUpdate(truoc: { ngonNgu: string }, _tt: unknown, cu: Neo | null) {
     if (truoc.ngonNgu === this.props.ngonNgu) return;
-    traNeo(neo);
+    traNeo(cu);
+    hienChu();
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.style.removeProperty("overflow-anchor")));
   }
   render() {
     return null;
   }
+}
+
+/** NN2: chữ mới đã về thì giữ lại một nhịp cho chữ cũ mờ đi. Lượt lấy chữ là một transition, nên trong lúc đợi React giữ nguyên trang cũ. */
+function CuaChu({ ngonNgu }: { ngonNgu: string }) {
+  const doi = cuaChu(ngonNgu);
+  if (doi) use(doi);
+  useEffect(() => daHien(ngonNgu), [ngonNgu]);
+  return null;
 }
 
 /**
@@ -44,7 +54,7 @@ export default function GiuNgonNgu() {
     if (dangLay) return;
     if (ngonNguCuaDuong(duong) === ngonNgu) { lan.current = { duong: "", n: 0 }; return; }
     if (lan.current.duong !== duong) lan.current = { duong, n: 0 };
-    if (lan.current.n++ < THU_TOI_DA) lay(() => router.refresh());
+    if (lan.current.n++ < THU_TOI_DA) lay(() => { batDauLay(); router.refresh(); });
   }, [duong, ngonNgu, dangLay, router]);
 
   useEffect(() => {
@@ -70,5 +80,18 @@ export default function GiuNgonNgu() {
     };
   }, []);
 
-  return <NeoCuon ngonNgu={ngonNgu} />;
+  useEffect(() => ngheTai(), []);
+  // Máy rảnh thì tải sẵn bộ chữ của ngôn ngữ kia, để chữ mới hiện ngay bằng đúng phông.
+  useEffect(() => {
+    if (typeof requestIdleCallback !== "function") { const h = setTimeout(taiPhong, 1500); return () => clearTimeout(h); }
+    const h = requestIdleCallback(taiPhong, { timeout: 4000 });
+    return () => cancelIdleCallback(h);
+  }, []);
+
+  return (
+    <>
+      <NeoCuon ngonNgu={ngonNgu} />
+      <CuaChu ngonNgu={ngonNgu} />
+    </>
+  );
 }

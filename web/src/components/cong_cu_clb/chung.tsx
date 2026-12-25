@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import type { Flash } from "@/lib/portal/dieu_huong";
 
@@ -6,7 +6,7 @@ import type { Flash } from "@/lib/portal/dieu_huong";
 export async function ThongBaoForm({ locale, flash }: { locale: string; flash: Flash }) {
   const h = await getTranslations({ locale, namespace: "hocKy" });
   return (
-    <FlashView flash={flash} t={(k, v) => h(k as never, v as never)} coMa={(k) => h.has(k as never)}
-      nhanGiaiDoan={(g) => h(`giaiDoanTrongCau.${g}` as never)} />
+    <FlashView flash={flash} t={h.long} coMa={(k) => h.has(k as never)}
+      />
   );
 }

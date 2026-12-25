@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { chayTruong, haiCach, SO_CHO, SO_CLB, SO_HS, taoTruong, themBan, viTriTheoVong } from "@/lib/demo/ca_truong";
 import { BUOC, duongHat, keHoachVong, type Hat, type Hinh, type KeHoach } from "@/lib/demo/cat_roi";
 import { lyDoCuoi } from "@/lib/demo/duong_di";
@@ -129,8 +129,7 @@ export default function CaTruongDemo() {
   const xong = vong === cuoi;
   const s = truong.students[chon];
   const chua = Object.values(kq.choiceRank).filter((x) => x === null).length;
-  const ten = t.raw("truong.clb") as string[];
-  const tenClb = (id: string) => ten[truong.clubs.findIndex((c) => c.id === id)];
+  const tenClb = (id: string, noi: { raw: (khoa: string) => unknown } = t) => (noi.raw("truong.clb") as string[])[truong.clubs.findIndex((c) => c.id === id)];
   const dangGiu = khung[vong][s.id]?.club ?? null;
   const loai = kq.events.flatMap((e) => (e.kind === "reject" && e.student === s.id && e.round <= vong ? [e] : []));
   // Lý do chỉ nói một lần, theo những bạn cuối cùng giữ chỗ, để không đổi giữa chừng.
@@ -147,11 +146,11 @@ export default function CaTruongDemo() {
   return (
     <div className="mp mp-truong" role="group" aria-label={t("truong.nhan")}>
       <p className="mp-loi" aria-live={dangChay ? "off" : "polite"}>
-        {vongHien === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t.rich("truong.xong", { b: (c) => <b>{c}</b>, doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi }) : t("truong.vong", { n: vongHien })}
+        {vongHien === 0 ? t.giu("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t.giu("truong.xong", { b: (c) => <b>{c}</b>, doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi }) : t.giu("truong.vong", { n: vongHien })}
       </p>
       <div className="mp-hang">
         <button type="button" className="btn btn-secondary" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
-          {t(dangChay ? "truong.dung" : xong ? "truong.lai" : "truong.nut")}
+          {t.giu(dangChay ? "truong.dung" : xong ? "truong.lai" : "truong.nut")}
         </button>
       </div>
       <svg ref={svg} viewBox={`0 0 ${W} ${H + nhan}`} style={{ aspectRatio: `${W} / ${H + nhan}` }} onClick={cham} aria-hidden="true">
@@ -163,33 +162,33 @@ export default function CaTruongDemo() {
         <circle ref={vongRef} className="mp-vong" r="7" style={{ transform: dat(xy(chon)) } as CSSProperties} />
         {phieu && <g ref={banRef} className="mp-ban" style={{ transform: dat(xy(ban)) } as CSSProperties}><circle r="6" /><text y="-12" textAnchor="middle">{t("hs.ban")}</text></g>}
       </svg>
-      <p className="mp-phu mp-chua">{t(xong ? "truong.chuaCho" : "truong.cho", { chua })}</p>
+      <p className="mp-phu mp-chua">{t.giu(xong ? "truong.chuaCho" : "truong.cho", { chua })}</p>
       <div className="mp-hai-cach">
       <table className="mp-doi-chieu" data-cho={!xong || undefined}>
-        <caption>{t("truong.bang")}</caption>
-        <thead><tr><td /><th scope="col">{t("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
+        <caption>{t.giu("truong.bang")}</caption>
+        <thead><tr><td /><th scope="col">{t.giu("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
         <tbody>
           {(["doi", "oan", "dau"] as const).map((k) => (
-            <tr key={k}><th scope="row">{t(`truong.dong.${k}`)}</th><td className="num">{xong ? soSanh.nhanh[k] : "?"}</td><td className="num">{xong ? soSanh.clubmatch[k] : "?"}</td></tr>
+            <tr key={k}><th scope="row">{t.giu(`truong.dong.${k}`)}</th><td className="num">{xong ? soSanh.nhanh[k] : "?"}</td><td className="num">{xong ? soSanh.clubmatch[k] : "?"}</td></tr>
           ))}
         </tbody>
       </table>
-      <p className="mp-phu">{t("truong.doiLai")}</p>
+      <p className="mp-phu">{t.giu("truong.doiLai")}</p>
       </div>
       <div className="mp-tra-loi" aria-live="polite">
-        <h3>{phieu && chon === ban ? t(!dangGiu ? "truong.laBan" : xong ? "truong.laBanO" : "truong.laBanGiu", { club: dangGiu ? tenClb(dangGiu) : "" }) : dangGiu ? t("truong.banO", { n: s.name, club: tenClb(dangGiu) }) : t("truong.ban", { n: s.name })}</h3>
+        <h3>{phieu && chon === ban ? t.ghep((t) => t(!dangGiu ? "truong.laBan" : xong ? "truong.laBanO" : "truong.laBanGiu", { club: dangGiu ? tenClb(dangGiu, t) : "" })) : dangGiu ? t.ghep((t) => t("truong.banO", { n: s.name, club: tenClb(dangGiu, t) })) : t.giu("truong.ban", { n: s.name })}</h3>
         <ol className="mp-lo-trinh">
             {s.prefs.map((p) => {
               const r = loai.find((x) => x.club === p.club);
               const tt = r ? "loai" : dangGiu === p.club ? (xong ? "duoc" : "giu") : xong ? "thua" : "chua";
               return (
                 <li key={p.club} data-tt={tt}>
-                  <span className="mp-clb">{tenClb(p.club)}</span> <span className="mp-kq">{r && xong ? t(`truong.vi.${lyDo(p.club)}`) : t(`kq.${tt}`)}</span>
+                  <span className="mp-clb">{t.ghep((t) => tenClb(p.club, t))}</span> <span className="mp-kq">{r && xong ? t.giu(`truong.vi.${lyDo(p.club)}`) : t.giu(`kq.${tt}`)}</span>
                 </li>
               );
             })}
           </ol>
-        <button type="button" className="link-btn" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
+        <button type="button" className="link-btn" onClick={() => setChon((chon + 137) % SO_HS)}>{t.giu("truong.khac")}</button>
       </div>
     </div>
   );
