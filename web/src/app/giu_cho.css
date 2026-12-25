@@ -9,13 +9,14 @@ chu-b { display: none; }
 /* Chữ đứng riêng một ô: giữ chỗ. */
 :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, caption, legend, figcaption, summary, label, button, a, span, strong, time, div, section) > chu-n {
   display: inline-grid; max-inline-size: 100%;
+  text-decoration: inherit; /* gạch chân của liên kết không tự đi vào một ô */
   > chu-t, > chu-b { display: block; grid-area: 1 / 1; min-inline-size: 0; }
   > chu-b { visibility: hidden; }
   &[data-kia]::before { content: attr(data-kia); grid-area: 1 / 1; min-inline-size: 0; visibility: hidden; }
 }
 
-/* Nút: chữ ngắn hơn nằm giữa chỗ đã chừa. */
-.btn > chu-n, .btn > .nut-chu > chu-n { justify-items: center; text-align: center; }
+/* Nút và thẻ tên trên hình logo: chữ ngắn hơn nằm giữa chỗ đã chừa. */
+.btn > chu-n, .btn > .nut-chu > chu-n, .ll-clb > chu-n { justify-items: center; text-align: center; }
 
 /* Ô chọn và nút tròn đứng trước chữ: chữ xuống dòng thì thẳng hàng bên cạnh, không rơi xuống dưới. */
 label > :is(input[type="checkbox"], input[type="radio"]) ~ chu-n { max-inline-size: calc(100% - 2.25rem); vertical-align: top; }

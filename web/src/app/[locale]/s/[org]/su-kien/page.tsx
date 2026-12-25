@@ -54,7 +54,7 @@ export default async function Page({ params, searchParams }: {
             return (
               <li key={s.id} className="notice-item">
                 <p className="notice-text"><strong>{s.ten}</strong></p>
-                <p>{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
+                <p>{t.ghep((_, l) => [ngayHien(s.ngay, l), s.dia_diem, s.club_name].filter(Boolean).join(", "))}</p>
                 {s.mo_ta && <p className="giu-dong">{s.mo_ta}</p>}
                 <p className="muted">{t.ghep((t) => `${s.so_cho === null ? t("daDangKySo", { n: s.so_dang_ky }) : t("cho", { n: s.so_dang_ky, cho: s.so_cho })}${s.da_dang_ky ? `. ${t("banDaDangKy")}` : ""}`)}</p>
                 {het ? <p className="muted">{t.giu("hetCho")}</p> : (
@@ -78,7 +78,7 @@ export default async function Page({ params, searchParams }: {
             {d.da_tham_gia.map((s) => (
               <li key={s.id} className="notice-item">
                 <p className="notice-text"><strong>{s.ten}</strong></p>
-                <p className="muted">{[ngayHien(s.ngay, locale), s.club_name].join(", ")}</p>
+                <p className="muted">{t.ghep((_, l) => [ngayHien(s.ngay, l), s.club_name].join(", "))}</p>
               </li>
             ))}
           </ul>

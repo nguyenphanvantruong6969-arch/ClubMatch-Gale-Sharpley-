@@ -43,7 +43,7 @@ export default async function ChiTietSuKienView({ locale, org, ve, d }: { locale
       <div className="page-head">
         <h1>{s.ten}</h1>
         <p className="muted">{s.club_name}</p>
-        <p className="lede">{[ngayHien(s.ngay, locale), s.dia_diem].filter(Boolean).join(", ")}</p>
+        <p className="lede">{t.ghep((_, l) => [ngayHien(s.ngay, l), s.dia_diem].filter(Boolean).join(", "))}</p>
         <p className="muted">{t.ghep((t) => `${t(`trangThai.${s.trang_thai}`)}${s.ly_do ? `: ${s.ly_do}` : ""}`)}</p>
       </div>
       {s.mo_ta && <p className="giu-dong">{s.mo_ta}</p>}

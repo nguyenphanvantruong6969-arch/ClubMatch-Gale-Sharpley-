@@ -69,7 +69,7 @@ export default async function Page({ params, searchParams }: {
           <div className="cot-chinh">
           <section className="section" aria-labelledby="ghi">
             <div className="dau-buoi">
-              <h2 id="ghi">{ngayThu(x.ngay, locale)}</h2>
+              <h2 id="ghi">{t.ghep((_, l) => ngayThu(x.ngay, l))}</h2>
               <details className="gy-mo">
                 <summary>{d.giu("doiNgay")}</summary>
                 <form method="get" className="form-row">

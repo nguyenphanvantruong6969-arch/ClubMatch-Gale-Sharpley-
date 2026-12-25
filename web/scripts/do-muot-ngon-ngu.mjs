@@ -37,7 +37,9 @@ const ghi = (t) => t.evaluate(() => {
   const thay = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
   // Chữ nằm trong ô giữ chỗ (chu-n, chu-t): lấy phần tử có khung gần nhất. Bỏ bản ẩn của ngôn ngữ kia.
   const khung = (e) => { let x = e; while (x && getComputedStyle(x).display === "contents") x = x.parentElement; return x; };
-  const khoi = [...new Set([...document.querySelectorAll("main *")].filter((e) => mang(e) && !e.closest("svg, option, script, chu-b")).map(khung))].filter(thay).slice(0, 80);
+  const khoi = [...new Set([...document.querySelectorAll("main *")].filter((e) => mang(e) && !e.closest("svg, option, script, chu-b")).map(khung))].filter((e) => thay(e) && e.checkVisibility({ visibilityProperty: true })).slice(0, 80);
+  // Chỗ đứng chỉ xét khối: liên kết hay chữ đậm giữa câu có thể sang dòng khác, vì hai ngôn ngữ xếp từ khác nhau.
+  const laKhoi = khoi.map((e) => getComputedStyle(e).display !== "inline");
   // Độ đậm: độ mờ của mọi lớp bọc nhân độ trong của màu chữ (chữ trong nút mờ bằng màu).
   const dam = (e) => { let o = Number(/(?:\/|rgba\(.*,) ?([\d.]+)\)$/.exec(getComputedStyle(e).color)?.[1] ?? 1); for (let x = e; x; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return o; };
   const g = (window.__g = { khung: [], dai: [], phong: [], doi: [], bam: 0, chay: true });
@@ -49,7 +51,7 @@ const ghi = (t) => t.evaluate(() => {
   try { new PerformanceObserver((l) => g.dai.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: "longtask" }); } catch {}
   const dauTrang = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")];
   const vong = (ts) => {
-    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e) => (e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
+    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
     if (g.chay) requestAnimationFrame(vong);
   };
   g.ten = khoi.map((e) => `${e.localName}.${e.className} «${e.textContent.slice(0, 40)}»`);

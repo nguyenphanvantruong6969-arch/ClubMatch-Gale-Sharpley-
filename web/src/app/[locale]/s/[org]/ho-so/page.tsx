@@ -71,7 +71,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             {suKien.map((s) => (
               <li key={s.id} className="notice-item">
                 <p className="notice-text"><strong>{s.ten}</strong></p>
-                <p className="muted">{[ngayHien(s.ngay, locale), s.club_name].join(", ")}</p>
+                <p className="muted">{t.ghep((_, l) => [ngayHien(s.ngay, l), s.club_name].join(", "))}</p>
               </li>
             ))}
           </ul>
