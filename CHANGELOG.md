@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-25 — GL7 (web): giám sát việc chạy theo lịch, hướng dẫn quay lui
+
+- Route cron thông báo gửi lỗi sang PostHog; `thong-bao.yml` đỏ khi có thư hoặc thông báo đẩy gửi hỏng.
+- Workflow mới `kiem-song.yml`: mỗi giờ mở hai trang công khai của web thật.
+- `web/src/app/api/cron/thong-bao/route.ts`, `.github/workflows/{thong-bao,kiem-song}.yml`, `docs/huong_dan/QUAY_LUI_VERCEL.md`, `docs/ke_hoach/web/GL7_GIAM_SAT.md`.
+- Tests: `web/tests/gl7_giam_sat.test.ts`.
+
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 1
 
 - Đóng cổng `POST /api/engine/run`: không cần đăng nhập mà mỗi lần gọi chạy cả động cơ, nên ai cũng tiêu được hạn mức máy chủ. Giao diện không dùng cổng này. Mặc định trả 404; chỉ mở khi đặt `W0_DO_SPIKE=1` để đo.

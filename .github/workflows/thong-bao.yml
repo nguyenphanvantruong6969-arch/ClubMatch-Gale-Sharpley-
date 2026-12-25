@@ -31,3 +31,6 @@ jobs:
             -H "Authorization: Bearer $CRON_SECRET" "$URL_GOC/api/cron/thong-bao")
           cat ket_qua.json; echo
           if [ "$code" != "200" ]; then echo "::error::Route cron trả $code"; exit 1; fi
+          # GL7: thư hay thông báo đẩy gửi hỏng vẫn trả 200; làm lần chạy đỏ để GitHub gửi thư báo. Thiếu khoá (`thieu`) không tính.
+          if ! jq -e '(.data.hong // 0) == 0 and (.data.day.loi // false) != true' ket_qua.json >/dev/null; then
+            echo "::error::Có thư hoặc thông báo đẩy gửi hỏng"; exit 1; fi

@@ -1,6 +1,7 @@
 import webpush from "web-push";
 import { sqlDichVu } from "@/lib/db/admin";
 import { cauHinhPush, guiHangLoat as guiPush, type PushCanGui } from "@/lib/thong_bao/push";
+import { baoLoiMayChu } from "@/lib/phan_tich/loi_may_chu";
 import { donNeuBat } from "@/lib/luu_giu/don";
 import { xoaTepCho } from "@/lib/luu_giu/xoa_tep";
 import { xoaBlobMedia } from "@/lib/media/kho";
@@ -18,6 +19,14 @@ const tra = (status: number, body: object) => Response.json(body, { status, head
  */
 type Sql = ReturnType<typeof sqlDichVu>;
 
+const DUONG = "/api/cron/thong-bao";
+/** GL7: lỗi của việc chạy theo lịch không ai đang nhìn, nên gửi sang PostHog (chỉ tên lỗi và ngăn xếp, không thông điệp). */
+async function baoHong(loi: unknown): Promise<void> {
+  console.error(`cron thong-bao: ${loi instanceof Error ? loi.name : "Error"}`);
+  await baoLoiMayChu(loi, { path: DUONG, method: "GET" }, { routePath: DUONG, routeType: "route" });
+}
+const hongVi = (ten: string) => Object.assign(new Error(""), { name: ten });
+
 /**
  * NF3: đẩy các thông báo mới (24 giờ) tới máy đã bật, SAU phần thư và trong khối lỗi riêng: lỗi đẩy không làm hỏng thư.
  * Mỗi tin chờ tối đa 5 giây. Thiếu khoá VAPID thì bỏ qua và báo tên biến còn thiếu.
@@ -31,7 +40,8 @@ async function dayThongBao(sql: Sql): Promise<{ da_day: number; may_hong: number
     const kq = await guiPush((dich, duLieu) => webpush.sendNotification(dich, duLieu, { TTL: 24 * 3600, urgency: "normal", timeout: 5000 }), ds ?? []);
     if (kq.hong.length) await sql("select public.xoa_push_hong($1::text[])", [kq.hong]);
     return { da_day: kq.daGui, may_hong: kq.hong.length };
-  } catch {
+  } catch (e) {
+    await baoHong(e);
     return { loi: true };
   }
 }
@@ -61,9 +71,13 @@ export async function GET(req: Request) {
     if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
     const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
-    if (hong.length) await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
+    if (hong.length) {
+      await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
+      await baoHong(hongVi("ThuGuiHong"));
+    }
     return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, day: await dayThongBao(sql), ...don, ...tep } });
-  } catch {
+  } catch (e) {
+    await baoHong(e);
     return tra(500, { ok: false, data: null, errors: [{ code: "loi_chung", params: {} }] });
   }
 }
