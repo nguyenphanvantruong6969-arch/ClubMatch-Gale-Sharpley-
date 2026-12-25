@@ -309,75 +309,76 @@ export default async function Page({ params, searchParams }: {
             </HangGap>
           </div>
         </div>
-      </div>
-
-      <section className="section" aria-labelledby="clb">
-        <h2 id="clb">{t.giu("chiTiet.clbTieuDe")}</h2>
-        {soChoDuyet > 0 && (
-          <p><strong>{t.giu("chiTiet.clbCanDuyet", { n: soChoDuyet })}</strong> {sanSangSoanBuoi && <span className="muted">{t.giu("chiTiet.duyetHint")}</span>}</p>
-        )}
-        {soChuaGan > 0 && d.clb.length > 0 && <p><strong>{t.giu("chiTiet.clbChuaGan", { n: soChuaGan })}</strong></p>}
-        {nhuCau && <p className="muted">{t.giu("nhuCau.moTa")}</p>}
-        {d.clb.length === 0 ? <p className="muted">{t.giu("chiTiet.clbChuaCo")}</p> : (
-          <ul className="clb-ds">
-            {d.clb.map((c) => {
-              const gan = ganCua(c.id);
-              const chuaGan = d.giaoVien.filter((g) => !gan.some((s) => s.user_id === g.user_id));
-              const canDuyet = c.type === "SELECTIVE" && !c.approved;
-              const tenGv = (u: string) => gvTen.get(u) ?? u.slice(0, 8);
-              return (
-                <li key={c.id} className="clb-hang">
-                  <div><span className="club-row-name">{c.name}</span><span className="chip">{t.giu(`loai.${c.type}` as never)}</span></div>
-                  <div className="muted">{t.ghep((t) => `${buoiTen.get(c.day_id)}, ${c.capacity === null ? t("chung.chiTieuTuDo") : t("chiTiet.soCho", { n: c.capacity })}`)}</div>
-                  <div>{gan.length === 0 ? <strong>{t.giu("chiTiet.chuaGan")}</strong> : <span>{gan.map((s) => tenGv(s.user_id)).join(", ")}</span>}</div>
-                  <div>
-                    {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{t.ghep((t) => c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet"))}</span>}
-                    {canDuyet && sanSangSoanBuoi && (
-                      <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
-                        <NutGui className="link-btn">{t.giu("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></NutGui></form>
-                    )}
-                  </div>
-                  {(gan.length > 0 || chuaGan.length > 0) && (
-                    <details className="gy-mo">
-                      <summary>{t.giu("chiTiet.suaGv")}<span className="visually-hidden"> {c.name}</span></summary>
-                      {gan.map((s) => (
-                        <form key={s.user_id} action={goGiaoVien} className="form-row">{hidden({ clb: c.id, gv: s.user_id })}
-                          <span>{tenGv(s.user_id)}</span><NutGui className="link-btn">{t.giu("chiTiet.goNut")}</NutGui></form>
-                      ))}
-                      {chuaGan.length > 0 && (
-                        <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
-                          <span className="chon-giu">{t.chon((t) => [t("chiTiet.ganChon")])}<select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
-                            {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select></span>
-                          <NutGui className="btn btn-secondary">{t.giu("chiTiet.ganNut")}</NutGui></form>
+        <div className="cot-duoi">
+          <section className="section" aria-labelledby="clb">
+            <h2 id="clb">{t.giu("chiTiet.clbTieuDe")}</h2>
+            {soChoDuyet > 0 && (
+              <p><strong>{t.giu("chiTiet.clbCanDuyet", { n: soChoDuyet })}</strong> {sanSangSoanBuoi && <span className="muted">{t.giu("chiTiet.duyetHint")}</span>}</p>
+            )}
+            {soChuaGan > 0 && d.clb.length > 0 && <p><strong>{t.giu("chiTiet.clbChuaGan", { n: soChuaGan })}</strong></p>}
+            {nhuCau && <p className="muted">{t.giu("nhuCau.moTa")}</p>}
+            {d.clb.length === 0 ? <p className="muted">{t.giu("chiTiet.clbChuaCo")}</p> : (
+              <ul className="clb-ds">
+                {d.clb.map((c) => {
+                  const gan = ganCua(c.id);
+                  const chuaGan = d.giaoVien.filter((g) => !gan.some((s) => s.user_id === g.user_id));
+                  const canDuyet = c.type === "SELECTIVE" && !c.approved;
+                  const tenGv = (u: string) => gvTen.get(u) ?? u.slice(0, 8);
+                  return (
+                    <li key={c.id} className="clb-hang">
+                      <div><span className="club-row-name">{c.name}</span><span className="chip">{t.giu(`loai.${c.type}` as never)}</span></div>
+                      <div className="muted">{t.ghep((t) => `${buoiTen.get(c.day_id)}, ${c.capacity === null ? t("chung.chiTieuTuDo") : t("chiTiet.soCho", { n: c.capacity })}`)}</div>
+                      <div>{gan.length === 0 ? <strong>{t.giu("chiTiet.chuaGan")}</strong> : <span>{gan.map((s) => tenGv(s.user_id)).join(", ")}</span>}</div>
+                      <div>
+                        {c.type === "SELECTIVE" && <span className={c.approved ? "chip chip-ok" : "chip"}>{t.ghep((t) => c.approved ? `✓ ${t("chung.daDuyet")}` : t("chung.chuaDuyet"))}</span>}
+                        {canDuyet && sanSangSoanBuoi && (
+                          <form action={duyetClb} className="inline-form">{hidden({ id: c.id })}
+                            <NutGui className="link-btn">{t.giu("chiTiet.duyetNut")}<span className="visually-hidden"> {c.name}</span></NutGui></form>
+                        )}
+                      </div>
+                      {(gan.length > 0 || chuaGan.length > 0) && (
+                        <details className="gy-mo">
+                          <summary>{t.giu("chiTiet.suaGv")}<span className="visually-hidden"> {c.name}</span></summary>
+                          {gan.map((s) => (
+                            <form key={s.user_id} action={goGiaoVien} className="form-row">{hidden({ clb: c.id, gv: s.user_id })}
+                              <span>{tenGv(s.user_id)}</span><NutGui className="link-btn">{t.giu("chiTiet.goNut")}</NutGui></form>
+                          ))}
+                          {chuaGan.length > 0 && (
+                            <form action={ganGiaoVien} className="inline-form">{hidden({ clb: c.id })}
+                              <span className="chon-giu">{t.chon((t) => [t("chiTiet.ganChon")])}<select name="gv" aria-label={t("chiTiet.ganChon")} required><option value="">{t("chiTiet.ganChon")}</option>
+                                {chuaGan.map((g) => (<option key={g.user_id} value={g.user_id}>{g.name}</option>))}</select></span>
+                              <NutGui className="btn btn-secondary">{t.giu("chiTiet.ganNut")}</NutGui></form>
+                          )}
+                        </details>
                       )}
-                    </details>
-                  )}
-                  {nhuCau && c.capacity !== null && (
-                    <TangCho gap locale={locale} action={tangChoAction} an={{ locale, org, term }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={nhuCau.get(c.id)} />
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {sanSangSoanBuoi && d.buoi.length > 0 && (
-          <details className="gy-mo" open={d.clb.length === 0}>
-            <summary>{t.giu("chiTiet.clbThemTieuDe")}</summary>
-            <form action={themClb} className="form-grid">
-              {hidden()}
-              <div className="field"><label htmlFor="ct">{t.giu("chiTiet.clbTen")}</label><input id="ct" name="ten" type="text" required maxLength={200} /></div>
-              <div className="field"><label htmlFor="cb">{t.giu("chung.buoi")}</label>
-                <select id="cb" name="buoi" required>{d.buoi.map((b) => (<option key={b.id} value={b.id}>{b.label}</option>))}</select></div>
-              <div className="field"><label htmlFor="cl">{t.giu("chiTiet.clbLoai")}</label>
-                <select id="cl" name="loai" required>{(["FREE", "LIMITED", "SELECTIVE"] as const).map((k) => (<option key={k} value={k}>{t(`loai.${k}` as never)}</option>))}</select>
-                <span className="hint">{t.giu("chiTiet.clbLoaiHint")}</span></div>
-              <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" name="cho" type="number" min={1} step={1} inputMode="numeric" />
-                <span className="hint">{t.giu("chiTiet.clbChoHint")}</span></div>
-              <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
-            </form>
-          </details>
-        )}
-      </section>
+                      {nhuCau && c.capacity !== null && (
+                        <TangCho gap locale={locale} action={tangChoAction} an={{ locale, org, term }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={nhuCau.get(c.id)} />
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {sanSangSoanBuoi && d.buoi.length > 0 && (
+              <details className="gy-mo" open={d.clb.length === 0}>
+                <summary>{t.giu("chiTiet.clbThemTieuDe")}</summary>
+                <form action={themClb} className="form-grid">
+                  {hidden()}
+                  <div className="field"><label htmlFor="ct">{t.giu("chiTiet.clbTen")}</label><input id="ct" name="ten" type="text" required maxLength={200} /></div>
+                  <div className="field"><label htmlFor="cb">{t.giu("chung.buoi")}</label>
+                    <select id="cb" name="buoi" required>{d.buoi.map((b) => (<option key={b.id} value={b.id}>{b.label}</option>))}</select></div>
+                  <div className="field"><label htmlFor="cl">{t.giu("chiTiet.clbLoai")}</label>
+                    <select id="cl" name="loai" required>{(["FREE", "LIMITED", "SELECTIVE"] as const).map((k) => (<option key={k} value={k}>{t(`loai.${k}` as never)}</option>))}</select>
+                    <span className="hint">{t.giu("chiTiet.clbLoaiHint")}</span></div>
+                  <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" name="cho" type="number" min={1} step={1} inputMode="numeric" />
+                    <span className="hint">{t.giu("chiTiet.clbChoHint")}</span></div>
+                  <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
+                </form>
+              </details>
+            )}
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

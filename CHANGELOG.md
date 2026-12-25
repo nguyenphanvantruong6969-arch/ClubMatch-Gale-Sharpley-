@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-25 — PM2 (web): trang sau đăng nhập yên hơn, thẳng mép hơn
+
+- Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Chỉ đổi CSS và chỗ đặt khối; không đổi chữ, không đổi dữ liệu.
+- Trang chủ quản trị: tình trạng của năm bước thẳng một mép cuối; bước đang làm nền trung tính thay mảng hồng lớn; bảng theo lớp thẳng mép với chữ của bước.
+- Trang học kỳ (màn rộng): hết khoảng trống bên trái cột phụ, danh sách câu lạc bộ đứng ngay dưới khối giai đoạn. Điện thoại giữ thứ tự cũ.
+- Trang kết quả và các trang trong cổng: bớt đường kẻ, không lồng khung viền (khối kết quả, thông báo, Gợi ý chỉ tiêu thành mảng nền hoặc khoảng trống).
+- `web/src/app/globals.css`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`.
+- Tests: `web/tests/pm2_trang_sau_dang_nhap.test.ts`.
+
 ## 2026-12-25 — PM1 (web): màu trung tính ấm, nút phẳng, header và thanh cookie gọn hơn
 
 - Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Đặc tả: `docs/phien/PM_GIAO_THUC.md` mục 2 và 3.
