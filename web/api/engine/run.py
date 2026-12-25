@@ -5,6 +5,8 @@ POST {"dataset": "<khoá trong DU_LIEU_MAU>", "seed": <số nguyên>} -> {ok, da
 Không tải tệp lên ở W0: chỉ chạy bộ mẫu đóng gói sẵn (danh sách trắng, không nhận đường dẫn).
 Mã động cơ nằm ở ../_dong_co/ (bản sao sinh ra bởi web/scripts/dong_goi_dong_co.py), không viết lại.
 Logic ở `chay()` để test gọi thẳng, không qua HTTP.
+GL3: cổng HTTP mặc định ĐÓNG (404), vì không cần đăng nhập mà mỗi lần gọi chạy cả động cơ. Chỉ mở khi đo bằng
+web/scripts/do_spike.py: đặt biến môi trường `W0_DO_SPIKE=1` trên bản xem trước, không đặt trên bản chính.
 """
 
 import base64
@@ -135,6 +137,8 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(than)
 
     def do_POST(self):
+        if os.environ.get("W0_DO_SPIKE") != "1":
+            return self._tra(404, _loi("tep_khong_hop_le", path="POST"))
         try:
             n = min(int(self.headers.get("Content-Length") or 0), 4096)
             body = json.loads(self.rfile.read(n) or b"{}")
