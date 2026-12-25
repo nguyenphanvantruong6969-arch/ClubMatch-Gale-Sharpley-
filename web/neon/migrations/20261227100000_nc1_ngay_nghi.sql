@@ -73,8 +73,10 @@ as $$
   with clb as (select a.club_id from app.ngay_nghi_anh_huong(p_term, p_tu, p_den) a)
   select distinct on (x.user_id) x.user_id, x.vai
     from (
-      select cs.user_id, 'giao_vien'::text as vai
+      select cs.user_id, 'giao_vien'::text as vai                    -- như is_club_staff: tư cách ở trường còn hiệu lực
         from public.club_staff cs join clb on clb.club_id = cs.club_id
+       where exists (select 1 from public.membership s join public.term tm on tm.org_id = s.org_id
+                      where tm.id = p_term and s.user_id = cs.user_id and s.role = 'club_staff' and s.status = 'active')
       union all
       select m.user_id, 'hoc_sinh'
         from app.cho_hien_tai(p_term) h
@@ -145,7 +147,10 @@ begin
   if n.id is null then return app.loi_d2('khong_du_quyen'); end if;
   if t.phase = 'ARCHIVED' then return app.loi_d2('sai_giai_doan_cho'); end if;
   if n.den < v_hom_nay then return app.loi_d2('ngay_nghi_da_qua'); end if;
-  if n.da_bao_luc is not null then
+  if n.da_bao_luc is not null and exists (       -- đợt khác còn che hết các ngày còn lại thì vẫn nghỉ: không báo
+       select 1 from generate_series(greatest(n.tu, v_hom_nay)::timestamp, n.den::timestamp, interval '1 day') g
+        where not exists (select 1 from public.term_ngay_nghi o
+                           where o.term_id = n.term_id and o.id <> n.id and g.g::date between o.tu and o.den)) then
     insert into public.notification (user_id, org_id, kind, payload)
     select x.user_id, t.org_id, 'ngay_nghi_huy',
            x.payload || jsonb_build_object('tu', greatest(n.tu, v_hom_nay), 'den', n.den)
@@ -188,7 +193,7 @@ begin
   insert into public.notification (user_id, org_id, kind, payload)
   select x.user_id, t.org_id, 'ngay_nghi',
          jsonb_build_object('term_id', t.id, 'term_name', t.name, 'ngay_nghi_id', n.id, 'ten', n.ten, 'tu', n.tu, 'den', n.den, 'vai', x.vai)
-    from app.ngay_nghi_nguoi(n.term_id, n.tu, n.den) x;
+    from app.ngay_nghi_nguoi(n.term_id, greatest(n.tu, (now() at time zone 'Asia/Ho_Chi_Minh')::date), n.den) x;   -- ngày đã qua không tính
   get diagnostics v_so = row_count;
   if v_so = 0 then return app.loi_d2('khong_co_nguoi_nhan'); end if;       -- chưa ai để báo: đợt nghỉ vẫn gửi được sau
   update public.term_ngay_nghi set da_bao_luc = clock_timestamp() where id = p_id;
@@ -417,7 +422,8 @@ begin
     'ngay_nghi', coalesce((select jsonb_agg(jsonb_build_object(
           'id', n.id, 'ten', n.ten, 'tu', n.tu, 'den', n.den, 'da_bao', n.da_bao_luc is not null,
           'so_buoi', (select coalesce(sum(a.so_buoi), 0) from app.ngay_nghi_anh_huong(p_term, n.tu, n.den) a),
-          'so_nguoi', (select count(*) from app.ngay_nghi_nguoi(p_term, n.tu, n.den)),
+          'so_nguoi', (select count(*) from app.ngay_nghi_nguoi(p_term, greatest(n.tu, (now() at time zone 'Asia/Ho_Chi_Minh')::date), n.den)
+                        where n.den >= (now() at time zone 'Asia/Ho_Chi_Minh')::date),
           'so_da_bao', (select count(distinct x.user_id) from public.notification x
                          where x.kind = 'ngay_nghi' and x.payload ->> 'ngay_nghi_id' = n.id::text))
         order by n.tu, n.den, n.created_at)

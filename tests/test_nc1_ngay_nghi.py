@@ -255,6 +255,25 @@ def test_nc1_go_dot_chua_gui_thi_khong_bao(pg):  # noqa: F811
     assert _kq(out[0])["data"]["so_nhan"] == 0 and out[1:] in ([], [""])
 
 
+def test_nc1_go_dot_con_bi_dot_khac_che_thi_khong_bao(pg):  # noqa: F811
+    out = _goi(pg, "a1", _bao() + _xoa() + DOT, them=NEN + _cu(1, 7) + _cu(1, 9, ten="moi"))
+    assert _kq(out[1])["data"]["so_nhan"] == 0 and out[2] == "1"
+
+
+def test_nc1_giao_vien_het_tu_cach_thi_khong_nhan(pg):  # noqa: F811
+    nghi = "update public.membership set status = 'left' where user_id = '%s' and role = 'club_staff'; " % U["c1"]
+    out = _goi(pg, "a1", _bao() + TIN, them=NEN + _cu(1, 14) + nghi)
+    assert _nhan(out[1]) == sorted([U["s1"], U["s2"]])
+
+
+def test_nc1_nguoi_nhan_chi_tinh_ngay_con_lai(pg):  # noqa: F811
+    """Đợt đã bắt đầu, buổi duy nhất trong đợt đã qua: không còn ai cần báo."""
+    hom_qua = ("set local session_replication_role = replica; update public.day_time set thu = 1 + ((extract(isodow from %s)::int + 5) %% 7); "
+               "set local session_replication_role = origin; " % HN)
+    d = _kq(_goi(pg, "a1", _bao(), them=NEN + hom_qua + _cu(-1, 1))[0])
+    assert _ma(d) == "khong_co_nguoi_nhan", d
+
+
 # ------------------------------------------------------------------ QL1, chép học kỳ, chạy lại
 def _ql1(them):
     return ("insert into public.audit_log (org_id, action, entity, entity_id, after, at) values (%s, 'chuyen_giai_doan', 'term', '%s', "
