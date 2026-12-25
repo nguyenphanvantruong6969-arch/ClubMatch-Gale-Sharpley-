@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-25 — GL1 (web): sửa trang thông báo bị hỏng, kế hoạch audit trước khi mở web
+
+- Lỗi: người có thông báo chưa đọc mở `/notifications` thì gặp trang lỗi. SL1 (#179) gộp trước và đã sửa lỗi này; GL1 thêm test chặn cả loại lỗi.
+- Test mới đi từ mọi trang và layout qua các tệp được nhập, và báo lỗi nếu một tệp chạy trên máy chủ có `onClick`, `onChange`… Test dựng trang và `next build` không bắt được loại lỗi này.
+- Kế hoạch audit GL1 đến GL8: `docs/ke_hoach/web/GL_KE_HOACH_GO_LIVE.md`.
+- Tests: `web/tests/gl1_xu_ly_su_kien.test.ts`.
+
 ## 2026-12-25 — NN3 (web): bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ
 
 - Truong: «animation transition ổn nhưng load chậm quá làm nó hơi lag. Hãy nghiên cứu để làm nội dung hiển thị nhanh hơn».
