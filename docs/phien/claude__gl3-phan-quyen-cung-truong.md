@@ -13,25 +13,19 @@ This branch holds GL3 (permissions) stacked on GL1 (branch `claude/funny-dirac-y
 - [ ] GL4 main flow per role · GL5 allocation parity web vs kiosk · GL6 load · GL7 monitoring/rollback · GL8 UI
 
 ## Current state (overwrite each handoff)
-- PR #177 (claude/funny-dirac-yawp7u, head cfcbfd7): GL1. CodeQL ReDoS fixed (linear scan). CI ~all green (44 success, no failures).
-- PR #180 (this branch, head d5353da): GL3 stacked on #177. GL1 fix merged down. CI green-trending (no failures).
-- Both PRs subscribed. AUTO-MERGE CHECK-IN CANCELLED (deleted trig_0131bWbhPHDRM1k9LYp1Ry9m): Truong grew cautious after a mid-session model fallback to Opus 4.8, so nothing merges unattended. Do NOT merge without Truong's fresh go-ahead in a typed message.
-- All 7 product/test diffs re-reviewed line by line: correct (see below). Local + CI checks green.
-- Model note: session was created on Opus 5.6, fell back to 4.8 mid-session, Truong switched it back to 5.6 (/model). Serving model can still fall back per-turn under load. 4.8 only did mechanical work (CodeQL regex rewrite, merge, handoff), all gated by CI; substantive work was on 5.6.
-- Local checks all green before each push: lint, typecheck, 1669 web tests, kiem_nhanh 7/7, GL3 python tests (test_gl3_cung_truong 9 passed, test_bm2 10 passed, test_gl3_cong_dong_co + test_w0 + test_c6 41 passed).
-- GL3 result: no RLS / definer-function / server-action hole found. Remaining GL3 items are Neon Console config (Truong-only): Allow Localhost on (turn off), shared Google OAuth (own creds), shared SMTP (own SMTP), app name, email verification. Open sign-up is low risk: RLS blocks membership-less users (W2/BM2).
+- PR #177 (claude/funny-dirac-yawp7u, head 53cb1a7): GL1. CI GREEN (45/45). mergeable_state flaps to "dirty" because main keeps advancing (PR #179 SL1, #178 NN2) and they append to the same doc files (CHANGELOG, TIEN_DO). Only doc-append conflicts; product code does not conflict. DECISION: stop chasing main; resolve the doc conflict at actual merge time, not repeatedly (each re-merge+push restarts ~40min CI).
+- PR #180 (this branch, head 80cb07e): GL3 stacked on #177. CI GREEN (41/41), mergeable=clean. One NN1 playwright case (privacy page text compare) failed once as a FLAKE; confirmed by one allowed re-run passing, and by #177/main passing identical privacy/NN1 code.
+- NOT MERGED. Auto-merge check-in deleted earlier. Do NOT merge without Truong's typed go-ahead (he grew cautious after a mid-session Opus 5.6->4.8 fallback; later switched session back to 5.6 via /model, though per-turn serving can still fall back).
+- Overlap finding: SL1 (#179, already on main) fixed the SAME /notifications crash at Button.tsx. GL1 is not redundant: its value is the broad server-handler test (catches the whole class, not just that button); the NutGui page change is optional (adds a spinner). Offered Truong the option to trim #177 to just the test.
+- All GL1/GL3 diffs re-reviewed line by line and re-verified on the merged tree: typecheck, lint, 71 related web tests green.
 
-## Decisions and gotchas
-- A server page must not render a component that attaches an event handler unless that file has "use client". `ui/Button` attaches onClick and is NOT a client component; `lopNut` in the same file must stay server-callable, so GL1 switched notifications to `NutGui` instead of adding "use client" to Button.
-- `/api/engine/run` is now closed by default (404) unless env W0_DO_SPIKE=1. `test_handler_http_tra_ok_data_errors` sets that env.
-- Fallback SITE_URL must be clubmatch-mauve.vercel.app (clubmatch.vercel.app is someone else's site).
-- Neon main branch has 0 rows; probing done read-only or on test branch md4a-thu (test user cleaned up). Never DROP/DELETE on main without Truong.
-- One push per batch: a push cancels the branch's running CI (~40 min python). Already spent extra pushes on the CodeQL fix — necessary.
 
 ## Next steps (ordered)
-1. WAIT for Truong's typed go-ahead to merge. Then, only if CI fully green and no conflict: merge #177 first, then #180. Do not auto-merge.
-2. GL2: wait for Truong to set the two backup secrets, then let sao-luu.yml run (or fire it), confirm one green backup + one restore drill, record in DIEN_TAP_KHOI_PHUC.md.
-3. GL4 main flow per role on preview; GL5 parity; GL6 load (50 students/min on a Neon test branch); GL7; GL8.
+1. WAIT for Truong's typed merge go-ahead. At merge: git merge origin/main into #177, resolve doc-append conflicts (keep both), push, then merge #177 to main, then #180. CI must be green, no non-doc conflict.
+2. GL2 backup: blocked on Truong setting GitHub secrets NEON_BACKUP_DATABASE_URL + BACKUP_PASSPHRASE (guided; he chose to do this first but then pivoted to the model question). After set, run sao-luu.yml, confirm green, record restore drill.
+3. GL3 Neon Console config items (Truong-only): Allow Localhost off, own Google OAuth, own SMTP, app name. See GL3_PHAN_QUYEN_DANG_NHAP.md.
+4. GL4 main flow per role; GL5 parity; GL6 load; GL7 monitoring/rollback; GL8 UI.
+
 
 ## Files touched (this branch, beyond the GL1 merge)
 - web/api/engine/run.py: close HTTP POST unless W0_DO_SPIKE=1
@@ -48,3 +42,4 @@ This branch holds GL3 (permissions) stacked on GL1 (branch `claude/funny-dirac-y
 | 2026-12-25 | Opus | GL3 auth review: no hole; config findings doc | Neon Console items Truong-only |
 | 2026-12-25 | Opus | Fixed CodeQL ReDoS in gl1 test on both PRs; merged GL1 fix into #180 | CI re-running; check-in armed ~04:36Z |
 | 2026-12-25 | 4.8→5.6 | Re-reviewed both PRs under scrutiny (all diffs correct); cancelled auto-merge per Truong; awaiting merge go-ahead | Truong switched model back to 5.6 |
+| 2026-12-25 | 5.6/4.8 | Merged main (SL1,NN2) into both PRs, resolved doc+web.yml conflicts; re-run cleared a flaky NN1 privacy check; both PRs green; stopped chasing main; awaiting merge go-ahead | model flapped 5.6<->4.8 |
