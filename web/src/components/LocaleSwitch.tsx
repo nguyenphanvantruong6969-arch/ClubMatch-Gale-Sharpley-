@@ -33,7 +33,7 @@ export default function LocaleSwitch() {
   return (
     <div role="group" aria-label={t("label")} className="lang-switch" aria-busy={chon !== dangHien || undefined}>
       {LOCALES.map((l) => (
-        <a key={l} href={doiDuong(duong ?? "/", l)} onClick={(e) => bam(e, l)} lang={l} hrefLang={l} aria-current={chon === l ? "true" : undefined} aria-label={t(l)}>
+        <a key={l} href={doiDuong(duong ?? "/", l)} onClick={(e) => bam(e, l)} lang={l} hrefLang={l} aria-current={chon === l ? "true" : undefined} aria-label={`${l.toUpperCase()}, ${t(l)}`}>
           {l.toUpperCase()}
         </a>
       ))}

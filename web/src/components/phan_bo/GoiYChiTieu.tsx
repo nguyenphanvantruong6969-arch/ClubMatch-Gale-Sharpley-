@@ -188,7 +188,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         <h2 id="gy-bang">{g.giu("bangTieuDe")}</h2>
         <details className="gy-mo">
         <summary>{g.giu("bangTt", { m: coGioiHan.length })}</summary>
-        <div className="table-wrap gy-bang">
+        <div className="table-wrap gy-bang" tabIndex={0}>
           <table>
             <caption className="visually-hidden">{g.giu("bangTieuDe")}</caption>
             <thead><tr>

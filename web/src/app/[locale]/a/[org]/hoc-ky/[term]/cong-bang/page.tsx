@@ -141,7 +141,7 @@ export default async function Page({ params, searchParams }: {
       {d.theo_hang.length > 0 && (
         <section className="section" aria-labelledby="cb-hang">
           <h2 id="cb-hang">{t.giu("congBang.theoHang")}</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="progress-table">
               <caption className="visually-hidden">{t.giu("congBang.theoHang")}</caption>
               <thead><tr><th scope="col">{t.giu("congBang.cot.hang")}</th><th scope="col" className="cot-so">{t.giu("congBang.cot.n")}</th></tr></thead>
@@ -161,7 +161,7 @@ export default async function Page({ params, searchParams }: {
       {d.theo_buoi.length > 0 && (
         <section className="section" aria-labelledby="cb-buoi">
           <h2 id="cb-buoi">{t.giu("congBang.theoBuoi")}</h2>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="progress-table">
               <caption className="visually-hidden">{t.giu("congBang.theoBuoi")}</caption>
               {dauCot(t.giu("congBang.cot.buoi"))}
@@ -177,7 +177,7 @@ export default async function Page({ params, searchParams }: {
         <section className="section" aria-labelledby="cb-lop">
           <h2 id="cb-lop">{t.giu("congBang.theoLop")}</h2>
           <p className="muted">{t.giu("congBang.lopNho", { n: NGUONG_LOP })}</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="progress-table">
               <caption className="visually-hidden">{t.giu("congBang.theoLop")}</caption>
               {dauCot(t.giu("congBang.cot.lop"))}

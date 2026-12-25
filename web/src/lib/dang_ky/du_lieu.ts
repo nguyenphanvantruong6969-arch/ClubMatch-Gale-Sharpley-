@@ -19,46 +19,54 @@ export interface TrangDangKy {
 
 export interface DongDemand { club_id: string; chosen: number; capacity: number | null }
 
-export async function docDemand(rest: Rest, termId: string): Promise<Kq<DongDemand[]>> {
-  const ids = await rest.select<{ id: string }>("club", `term_id=eq.${termId}&approved=eq.true&select=id`);
-  if (!ids.ok) return { ok: false, data: null, errors: ids.errors };
-  const ds = (ids.data ?? []).map((x) => x.id);
+export async function docDemand(rest: Rest, termId: string, clbDaDoc?: string[]): Promise<Kq<DongDemand[]>> {
+  let ds = clbDaDoc;
+  if (!ds) {
+    const ids = await rest.select<{ id: string }>("club", `term_id=eq.${termId}&approved=eq.true&select=id`);
+    if (!ids.ok) return { ok: false, data: null, errors: ids.errors };
+    ds = (ids.data ?? []).map((x) => x.id);
+  }
   if (!ds.length) return { ok: true, data: [], errors: [] };
   return rest.select<DongDemand>("club_demand", `club_id=in.(${ds.join(",")})&select=club_id,chosen,capacity`);
 }
 
-/** Học kỳ đang mở của trường (mới nhất); chưa có thì học kỳ mới nhất để nói rõ giai đoạn. */
-export async function docTrangDangKy(rest: Rest, orgId: string, chiHocKy?: (phase: HocKy["phase"]) => boolean): Promise<Kq<TrangDangKy | null>> {
-  const hk = await rest.select<HocKy>("term", `org_id=eq.${orgId}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&order=created_at.desc&limit=20`);
+/**
+ * Học kỳ đang mở của trường (mới nhất); chưa có thì học kỳ mới nhất để nói rõ giai đoạn.
+ * GL6: biết `uid` thì đọc phiếu theo đúng `membership_id` của em. Không lọc thì RLS gọi hàm kiểm quyền trên từng phiếu của cả trường
+ * (đo 700 phiếu: 317 ms cho một dòng). RLS vẫn là ranh giới quyền; lọc này chỉ để chỉ mục làm việc.
+ */
+export async function docTrangDangKy(rest: Rest, orgId: string, chiHocKy?: (phase: HocKy["phase"]) => boolean, uid?: string): Promise<Kq<TrangDangKy | null>> {
+  const [hk, toi] = await Promise.all([
+    rest.select<HocKy>("term", `org_id=eq.${orgId}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&order=created_at.desc&limit=20`),
+    uid ? rest.select<{ id: string }>("membership", `org_id=eq.${orgId}&user_id=eq.${uid}&role=eq.student&select=id&limit=1`) : null,
+  ]);
   if (!hk.ok) return { ok: false, data: null, errors: hk.errors };
   const danh = hk.data ?? [];
   const h = danh.find((x) => x.phase === "OPEN") ?? danh[0];
   if (!h) return { ok: true, data: null, errors: [] };
   // TH1: trang chủ sau công bố không cần buổi, câu lạc bộ hay phiếu đăng ký; bỏ các lần đọc đó.
   if (chiHocKy?.(h.phase)) return { ok: true, errors: [], data: { hocKy: h, ngay: [], clb: [], phieu: dungLaiPhieu([], [], []), trangThai: "none", nopLuc: null, cho: {} } };
+  const cuaEm = toi?.ok && toi.data?.[0] ? `&membership_id=eq.${toi.data[0].id}` : "";
   const [ngay, clb, reg] = await Promise.all([
     rest.select<NgayDangKy>("session_day", `term_id=eq.${h.id}&select=id,label&order=label`),
     rest.select<ClbDangKy>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type,room_capacity&order=name`),
-    rest.select<{ id: string; status: "draft" | "submitted"; submitted_at: string | null }>("registration", `term_id=eq.${h.id}&select=id,status,submitted_at&limit=1`),
+    rest.select<{ id: string; status: "draft" | "submitted"; submitted_at: string | null }>("registration", `term_id=eq.${h.id}${cuaEm}&select=id,status,submitted_at&limit=1`),
   ]);
   for (const r of [ngay, clb, reg]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
   const dk = reg.data?.[0];
-  let pref: { day_id: string; club_id: string; rank: number }[] = [];
-  let hc: { day_id: string; club_id: string; medal: Medal; is_default: boolean }[] = [];
-  if (dk) {
-    const [p, m] = await Promise.all([
-      rest.select<{ day_id: string; club_id: string; rank: number }>("preference", `registration_id=eq.${dk.id}&select=day_id,club_id,rank`),
-      rest.select<{ day_id: string; club_id: string; medal: Medal; is_default: boolean }>("medal", `registration_id=eq.${dk.id}&select=day_id,club_id,medal,is_default`),
-    ]);
-    if (!p.ok) return { ok: false, data: null, errors: p.errors };
-    if (!m.ok) return { ok: false, data: null, errors: m.errors };
-    pref = p.data ?? [];
-    hc = m.data ?? [];
-  }
-  const dem = h.phase === "OPEN" ? await docDemand(rest, h.id) : { ok: true as const, data: [] as DongDemand[], errors: [] };
+  const trong = { ok: true as const, data: [], errors: [] };
+  const [p, m, dem, dsClb] = await Promise.all([
+    dk ? rest.select<{ day_id: string; club_id: string; rank: number }>("preference", `registration_id=eq.${dk.id}&select=day_id,club_id,rank`) : trong,
+    dk ? rest.select<{ day_id: string; club_id: string; medal: Medal; is_default: boolean }>("medal", `registration_id=eq.${dk.id}&select=day_id,club_id,medal,is_default`) : trong,
+    h.phase === "OPEN" ? docDemand(rest, h.id, (clb.data ?? []).map((c) => c.id)) : { ok: true as const, data: [] as DongDemand[], errors: [] },
+    ganThuThach(rest, clb.data ?? []),
+  ]);
+  if (!p.ok) return { ok: false, data: null, errors: p.errors };
+  if (!m.ok) return { ok: false, data: null, errors: m.errors };
+  const pref: { day_id: string; club_id: string; rank: number }[] = p.data ?? [];
+  const hc: { day_id: string; club_id: string; medal: Medal; is_default: boolean }[] = m.data ?? [];
   const cho = Object.fromEntries(((dem.ok ? dem.data : []) ?? []).map((d) => [d.club_id, { chosen: d.chosen, capacity: d.capacity }]));
   const ds = ngay.data ?? [];
-  const dsClb = await ganThuThach(rest, clb.data ?? []);
   return {
     ok: true, errors: [],
     data: {

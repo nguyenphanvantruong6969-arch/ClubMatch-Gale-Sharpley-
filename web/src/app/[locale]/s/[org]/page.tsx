@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
-  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id, laSauCongBo), docXemTruoc(p.rest, o.data.id)]);
+  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id, laSauCongBo, p.uid), docXemTruoc(p.rest, o.data.id)]);
   const tx = await getTranslations({ locale, namespace: "xemTruoc" });
   const hrefXem = hrefCong(locale, `/s/${org}/cau-lac-bo`);
   /** XT1: nhà trường đã bật xem trước cho một học kỳ chưa mở. Học sinh chưa đọc được học kỳ đó nên trang này có thể đang nói về kỳ cũ. */

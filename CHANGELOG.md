@@ -10,6 +10,63 @@
 - Khung chờ của trang thông báo theo hình mới (`KhungCho.tsx`, `KhungCho.css`, `khung_cho.ts`).
 - Tests: `web/tests/pm3_nam_mau.test.ts`, `web/tests/pm3_trang.test.ts`; cảnh soi `web/scripts/soi/pm3.render.ts`.
 
+## 2026-12-25 — GL8 (web): trợ năng, tốc độ tải
+
+- Nút VI / EN đọc lên có cả chữ đang hiện; bảng cuộn được bằng bàn phím; ô chọn trong bảng cao 48 px; lời gợi ý gắn Google không còn là nút tô đầy; dải «Xem kết quả» không lặp ở trang Phụ huynh; có `/favicon.ico`.
+- Khung chờ cao ít nhất một màn hình nên chân trang không bị đẩy khi nội dung về (CLS đo trên máy thử từ 0,164 xuống 0).
+- Số đo và phần chưa kiểm: `docs/ke_hoach/web/GL8_GIAO_DIEN.md`; tập lệnh đo `web/scripts/gl8/kiem.cjs`.
+- `web/src/components/{LocaleSwitch.tsx,vao/GoiYGan.tsx,ket_qua/DaiKetQua.tsx,trang/KhungCho.css}`, `web/src/app/globals.css`, `web/src/app/favicon.ico`, các khung `table-wrap`.
+- Tests: `web/tests/gl8_tro_nang.test.ts`.
+
+## 2026-12-25 — PM2 (web): trang sau đăng nhập yên hơn, thẳng mép hơn
+
+- Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Chỉ đổi CSS và chỗ đặt khối; không đổi chữ, không đổi dữ liệu.
+- Trang chủ quản trị: tình trạng của năm bước thẳng một mép cuối; bước đang làm nền trung tính thay mảng hồng lớn; bảng theo lớp thẳng mép với chữ của bước.
+- Trang học kỳ (màn rộng): hết khoảng trống bên trái cột phụ, danh sách câu lạc bộ đứng ngay dưới khối giai đoạn. Điện thoại giữ thứ tự cũ.
+- Trang kết quả và các trang trong cổng: bớt đường kẻ, không lồng khung viền (khối kết quả, thông báo, Gợi ý chỉ tiêu thành mảng nền hoặc khoảng trống).
+- `web/src/app/globals.css`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`.
+- Tests: `web/tests/pm2_trang_sau_dang_nhap.test.ts`.
+
+## 2026-12-25 — PM1 (web): màu trung tính ấm, nút phẳng, header và thanh cookie gọn hơn
+
+- Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Đặc tả: `docs/phien/PM_GIAO_THUC.md` mục 2 và 3.
+- Nền và chữ đổi sang xám ấm (mã màu chế độ đêm giữ nguyên; kiểu nút và nhãn đổi ở cả hai chế độ). Màu đất nung nhạt chỉ còn nghĩa «đang chọn».
+- Nút đầy phẳng, chữ đậm vừa; nút thứ hai nền trung tính, không viền; nút tắt có viền đứt nét. Dấu VI / EN không còn là khối đen.
+- Nhãn trung tính (loại câu lạc bộ, «Đang làm»…) là chữ, không còn hộp xám. Liên kết cuối hàng ở trang công khai chạm mép phải ở cả hai ngôn ngữ.
+- Thanh cookie ở điện thoại 360 px cao 199 px (trước 271 px đo ở 360 x 740, giả lập điện thoại); lời giữ nguyên, hai nút bằng nhau.
+- `web/src/app/{tokens,globals,ui,giu_cho}.css`, `manifest.ts`, `global-error.tsx`, `lib/giao_dien/che_do.ts`, `web/public/offline.html`, `DESIGN.md`.
+- Tests: chỉ đổi giá trị kỳ vọng nói về giao diện cũ: `web/tests/{gg2_nut_mau,px2_che_do_toi,px9_trang_chu,ung_dung_cai_dat}.test.ts`.
+
+## 2026-12-25 — GL4 (web): đi trọn một học kỳ theo từng vai
+
+- Tên học sinh trong danh sách trường không còn bỏ trống ở trang phụ huynh, Báo sai dữ liệu, bảng điểm thử thách, danh sách xoá dữ liệu và trong Sổ nhập tải từ web.
+- Ô chọn giáo viên hiện tên hoặc email thay cho 8 ký tự của mã khi giáo viên đăng nhập bằng mã email.
+- Trang Kết quả thử thách không còn nói «đã qua giai đoạn chấm bài» khi học kỳ còn đang chuẩn bị.
+- Máy thử cục bộ để đi trọn một học kỳ: `web/scripts/gl4/`. Kết quả và phần chưa kiểm: `docs/ke_hoach/web/GL4_LUONG_CHINH.md`.
+- Migration `web/neon/migrations/20261227120000_gl4_ten_nguoi.sql` (chưa chạy trên Neon chính), `web/src/lib/hoc_ky/du_lieu.ts`, `web/src/lib/thu_thach/cham_diem.ts`, `.github/workflows/web.yml`.
+- Tests: `tests/test_gl4_ten_hoc_sinh.py`, `web/tests/gl4_ten_nguoi.test.ts`, `web/tests/gl4_khoa_cham.test.ts`.
+
+## 2026-12-25 — GL7 (web): giám sát việc chạy theo lịch, hướng dẫn quay lui
+
+- Route cron thông báo gửi lỗi sang PostHog; `thong-bao.yml` đỏ khi có thư hoặc thông báo đẩy gửi hỏng.
+- Workflow mới `kiem-song.yml`: mỗi giờ mở hai trang công khai của web thật.
+- `web/src/app/api/cron/thong-bao/route.ts`, `.github/workflows/{thong-bao,kiem-song}.yml`, `docs/huong_dan/QUAY_LUI_VERCEL.md`, `docs/ke_hoach/web/GL7_GIAM_SAT.md`.
+- Tests: `web/tests/gl7_giam_sat.test.ts`.
+## 2026-12-25 — GL6 (web): đo tải, trang đăng ký nhanh hơn
+
+- Trang đăng ký của học sinh: p95 từ 558-716 ms còn 270 ms khi 50 em vào trong 1 phút (đo cục bộ, dữ liệu MÔ PHỎNG, 800 học sinh).
+- Đọc phiếu lọc theo đúng em (trước: RLS soát cả 700 phiếu, 317 ms); bỏ lần đọc câu lạc bộ lặp, gộp các lần đợi nối tiếp.
+- Chỉ mục `preference(club_id)` (migration `20261227110000_gl6_chi_muc_nguyen_vong.sql`, chờ duyệt chạy trên Neon chính).
+- `web/src/lib/dang_ky/du_lieu.ts`, `web/src/app/[locale]/s/[org]/page.tsx`, `web/scripts/tai/`. Chi tiết: `docs/ke_hoach/web/GL6_TAI.md`.
+- Tests: `web/tests/gl6_doc_trang.test.ts`; bộ đo `web/scripts/tai/chay.sh`.
+
+## 2026-12-25 — GL5 (web): kết quả xếp khớp kiosk, trường lớn, thao tác cùng lúc
+
+- Trường từ khoảng 400 học sinh không còn lỗi khi xếp và khi xuất Sổ nhập (Data API của Neon trả 431 vì địa chỉ quá dài).
+- Còn bài thử thách đã nộp mà chưa chấm thì web từ chối xếp, như kiosk.
+- Phiếu không còn sửa được sau khi đóng cổng, kể cả bấm đúng lúc đóng (migration `20261227100000_gl5_khoa_dong_cong.sql`, chờ duyệt chạy trên Neon chính).
+- `web/src/lib/db/rest.ts`, `web/src/lib/hoc_ky/du_lieu.ts`, `web/src/lib/phan_bo/chay.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`. Chi tiết: `docs/ke_hoach/web/GL5_KHOP_KET_QUA.md`.
+- Tests: `tests/test_gl5_khop_nhieu_bo.py`, `tests/test_gl5_dong_thoi.py`, `web/tests/gl5_url_dai.test.ts`, `web/tests/gl5_bai_chua_cham.test.ts`, `web/tests/sua_f1_web.test.ts`.
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 2
 
 - Quản trị nền tảng phải đang mở khoá khẩn thì mới xếp, mở / đóng / công bố vòng 2 và cơ hội 2, và tải bản xuất nghiên cứu của một trường (luật LT4). Trước đây bốn chỗ này chỉ hỏi «có phải quản trị nền tảng không».

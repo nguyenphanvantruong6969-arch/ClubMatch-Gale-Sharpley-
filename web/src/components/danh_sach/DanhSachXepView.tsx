@@ -83,7 +83,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           <h2 id={`c-${c.id}`}>{c.name}</h2>
           <p className="muted">{t.ghep((t) => `${d.term.name}${c.buoi ? `, ${c.buoi}` : ""}, ${t("soEm", { n: c.hocSinh.length })}`)}</p>
           {c.hocSinh.length === 0 ? <p>{t.giu("clbTrong")}</p> : (
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0}>
               <table className="progress-table">
                 <thead><tr><th scope="col">{t.giu("cot.stt")}</th><th scope="col">{t.giu("cot.ten")}</th><th scope="col">{t.giu("cot.ma")}</th><th scope="col">{t.giu("cot.lop")}</th><th scope="col">{t.giu("cot.kyTen")}</th></tr></thead>
                 <tbody>
@@ -99,7 +99,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
         <section key={l.lop || "-"} className="section" style={ngat(i)} aria-labelledby={`l-${i}`}>
           <h2 id={`l-${i}`}>{l.lop || t.giu("khongLop")}</h2>
           <p className="muted">{t.ghep((t) => `${d.term.name}, ${t("soEm", { n: l.dong.length })}`)}</p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="progress-table">
               <thead>
                 <tr><th scope="col">{t.giu("cot.stt")}</th><th scope="col">{t.giu("cot.ten")}</th><th scope="col">{t.giu("cot.ma")}</th>

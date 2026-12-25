@@ -1,5 +1,7 @@
 /* PX29 (luật L18, L3): khung chờ. Vạch dùng --surface-3; hiện dần sau 150 ms để trang nhanh không bị nháy; nhịp mờ ba lần rồi đứng yên.
    Không có dải sáng chạy, không dựng thời gian chờ tối thiểu. */
+/* GL8: khung cao ít nhất một màn hình nên chân trang nằm ngoài màn hình lúc chờ, nội dung về không đẩy nó (CLS). */
+.khung-cho { min-block-size: 100svh; align-content: start; }
 .skel-v { display: block; block-size: 0.75rem; margin-block: 0.4rem; max-inline-size: 100%; border-radius: var(--r-sm); background: var(--surface-3); }
 .skel-v.is-to { block-size: 1.25rem; }
 .skel-v.is-nut { block-size: var(--tap); }

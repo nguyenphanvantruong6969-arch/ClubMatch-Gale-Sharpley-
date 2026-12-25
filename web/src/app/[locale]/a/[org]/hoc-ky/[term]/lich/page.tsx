@@ -61,7 +61,7 @@ export default async function Page({ params, searchParams }: {
               <input id="den" name="den" type="date" required defaultValue={d.den ?? ""} />
             </div>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table className="progress-table">
               <caption className="visually-hidden">{t.giu("lich.bang")}</caption>
               <thead>

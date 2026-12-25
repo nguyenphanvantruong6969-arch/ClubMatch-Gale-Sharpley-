@@ -91,7 +91,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           )}
           <form action={luuDiemDanhAction}>
             {chung}{an("ngay", ngayChon)}
-            <div className="table-wrap bang-du bang-dd">
+            <div className="table-wrap bang-du bang-dd" tabIndex={0}>
               <table className="progress-table">
                 <caption className="visually-hidden">{t.giu("ghiTieuDe")}</caption>
                 <thead>

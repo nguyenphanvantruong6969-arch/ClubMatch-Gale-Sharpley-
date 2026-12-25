@@ -115,7 +115,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     </>
   );
   const bangLop = (ds: PhanTramLop[], chuThich: React.ReactNode) => (
-    <div className="table-wrap bang-du bang-gon">
+    <div className="table-wrap bang-du bang-gon" tabIndex={0}>
       <table className="progress-table">
         <caption className={chuThich ? "muted" : "visually-hidden"}>{chuThich || tW.giu("lop.tieuDe")}</caption>
         <thead><tr><th scope="col">{tW.giu("lop.cotLop")}</th><th scope="col" className="cot-so">{tW.giu("lop.cotNop")}</th><th scope="col" className="cot-so">{tW.giu("lop.cotPhanTram")}</th></tr></thead>
