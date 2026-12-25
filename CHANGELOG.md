@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-25 — PM1 (web): màu trung tính ấm, nút phẳng, header và thanh cookie gọn hơn
+
+- Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Đặc tả: `docs/phien/PM_GIAO_THUC.md` mục 2 và 3.
+- Nền và chữ đổi sang xám ấm (chế độ đêm giữ nguyên). Màu đất nung nhạt chỉ còn nghĩa «đang chọn».
+- Nút đầy phẳng, chữ đậm vừa; nút thứ hai nền trung tính, không viền. Dấu VI / EN không còn là khối đen.
+- Nhãn trung tính (loại câu lạc bộ, «Đang làm»…) là chữ, không còn hộp xám. Liên kết cuối hàng ở trang công khai chạm mép phải ở cả hai ngôn ngữ.
+- Thanh cookie ở điện thoại 360 px cao 199 px (trước 261 px); lời giữ nguyên, hai nút bằng nhau.
+- `web/src/app/{tokens,globals,ui,giu_cho}.css`, `manifest.ts`, `global-error.tsx`, `lib/giao_dien/che_do.ts`, `web/public/offline.html`, `DESIGN.md`.
+- Tests: chỉ đổi giá trị kỳ vọng nói về giao diện cũ: `web/tests/{gg2_nut_mau,px2_che_do_toi,px9_trang_chu,ung_dung_cai_dat}.test.ts`.
+
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 1
 
 - Đóng cổng `POST /api/engine/run`: không cần đăng nhập mà mỗi lần gọi chạy cả động cơ, nên ai cũng tiêu được hạn mức máy chủ. Giao diện không dùng cổng này. Mặc định trả 404; chỉ mở khi đặt `W0_DO_SPIKE=1` để đo.

@@ -2,18 +2,19 @@
 name: ClubMatch web (RB-DA)
 description: Fair, explainable club allocation for schools; the web sibling of the rbda-kiosk.
 colors:
-  canvas: "oklch(0.9840 0.0080 36.6)"               # #fff8f6 page background
+  canvas: "oklch(0.9763 0.0029 84.6)"               # #f8f7f5 page background
   sheet: "oklch(1.0000 0.0000 0.0)"                 # #ffffff the one sheet per page, inputs
-  container-low: "oklch(0.9665 0.0095 41.9)"        # #faf2ef hover, quiet layer
-  container: "oklch(0.9488 0.0091 34.3)"            # #f4ecea side panels, table heads, quiet notices
-  container-high: "oklch(0.9315 0.0102 32.5)"       # #efe6e4 dialogs
-  container-highest: "oklch(0.9152 0.0097 41.9)"    # #e9e1de strongest neutral
-  on-surface: "oklch(0.2252 0.0051 39.4)"           # #1e1b1a body text
-  on-surface-variant: "oklch(0.3974 0.0064 48.6)"   # #4a4644 muted text
-  outline: "oklch(0.5706 0.0080 39.4)"              # #7c7674 control borders 3:1
-  outline-variant: "oklch(0.8285 0.0083 36.5)"      # #ccc5c3 dividers
-  tonal: "oklch(0.9171 0.0277 40.2)"                # #f5ded6 secondary-container: selected, second button
-  on-tonal: "oklch(0.3981 0.0237 38.1)"             # #53433e text on tonal
+  container-low: "oklch(0.9621 0.0034 67.8)"        # #f4f2f0 hover, quiet layer
+  container: "oklch(0.9528 0.0046 78.3)"            # #f1efec side panels, table heads, quiet notices
+  container-high: "oklch(0.9292 0.0063 75.4)"       # #eae7e3 dialogs
+  container-highest: "oklch(0.9046 0.0075 80.7)"    # #e2dfda strongest neutral
+  on-surface: "oklch(0.2236 0.0049 67.6)"           # #1d1b19 body text
+  on-surface-variant: "oklch(0.4444 0.0096 73.6)"   # #57534e muted text
+  outline: "oklch(0.5756 0.0097 67.6)"              # #7d7873 control borders 3:1
+  outline-variant: "oklch(0.8901 0.0081 73.7)"      # #dedad5 dividers
+  tonal: "oklch(0.9322 0.0063 75.4)"                # #ebe8e4 second button (neutral)
+  selected: "oklch(0.9487 0.0163 46.6)"           # #f8ebe5 clay wash: selected only
+  on-tonal: "oklch(0.2790 0.0070 67.5)"             # #2b2825 text on tonal
   kiln-clay: "oklch(0.640 0.115 42)"         # #c67352 logo, brand fills, large graphics only
   kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f primary action, links, text-on-paper clay 5.4:1
   ledger-moss: "oklch(0.500 0.070 155)"      # #416f52 placed / success 5.3:1
@@ -155,31 +156,35 @@ never fluid body type. Use container queries for components that live in both a 
 
 Anti-references (from PRODUCT.md): SaaS template, old government / school portal, kids' app, Google Forms.
 
-## 2. Colors: Google's layered white
+## 2. Colors: warm neutrals (layered white)
 
-OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **GG2, Truong 2026-12-24:** «màu trắng hiện tại nhìn hơi sterile,
-research cách google sử dụng màu trắng và áp dụng y đúc». This replaces the pure grey of PX9. Source: Material 3 color roles (m3.material.io/styles/color/roles,
-tokens of @material/web 2.5.0); values computed with material-color-utilities 0.4.0, SchemeNeutral, seed = logo clay #c67352.
+OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **PM1, Truong 2026-12-25:** «find premium upgrade to make website look more
+premium. Apply design law from apple and stuff from your suggestion». This replaces the clay-tinted white of GG2. The neutrals take the roles of
+[Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) `sand` (steps 1-2 page, 3-5 control fills, 6 separators,
+7-8 control borders, 11-12 text) with our own values; no package. Apple HIG [Color](https://developer.apple.com/design/human-interface-guidelines/color):
+color is reserved for what needs emphasis, so the page and the second button are neutral and the clay wash means "selected" only. The dark theme is unchanged.
 
 | Role (tier 2) | Light | Dark | Use |
 |---|---|---|---|
-| `--surface` | #fff8f6 | #161312 | page background (canvas): never pure white |
+| `--surface` | #f8f7f5 | #161312 | page background (canvas): never pure white |
 | `--surface-raised` | #ffffff | #100e0d | the one main sheet, inputs |
-| `--surface-1` | #faf2ef | #1e1b1a | hover, faint layer |
-| `--surface-2` | #f4ecea | #221f1e | side panels, table heads, quiet notices |
-| `--surface-3` | #efe6e4 | #2d2928 | dialogs |
-| `--surface-4` | #e9e1de | #383433 | strongest neutral |
-| `--text` | #1e1b1a | #e9e1de | body |
-| `--text-2`, `--text-3` | #4a4644 | #ccc5c3 | muted text (nothing lighter is used for text) |
-| `--border` | #ccc5c3 | #4a4644 | dividers |
-| `--border-control` | #7c7674 | #968f8d | borders that identify a control (3:1) |
-| `--tonal` / `--on-tonal` | #f5ded6 / #53433e | #53433e / #f5ded6 | second button, selected row |
+| `--surface-1` | #f4f2f0 | #1e1b1a | hover, faint layer |
+| `--surface-2` | #f1efec | #221f1e | side panels, table heads, quiet notices |
+| `--surface-3` | #eae7e3 | #2d2928 | dialogs |
+| `--surface-4` | #e2dfda | #383433 | strongest neutral, the VI/EN mark |
+| `--text` | #1d1b19 | #e9e1de | body |
+| `--text-2`, `--text-3` | #57534e | #ccc5c3 | muted text (nothing lighter is used for text) |
+| `--border` | #dedad5 | #4a4644 | dividers, header tool borders |
+| `--border-control` | #7d7873 | #968f8d | borders that identify a control (3:1) |
+| `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #53433e / #f5ded6 | second button |
+| `--selected` | #f8ebe5 | #53433e | selected row, tile or choice |
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
-when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards. Print stays white paper.
+when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
+inside the sheet is a `--surface-2` fill or plain rows. Print stays white paper.
 
-Older names used further down: Paper Shade = `--surface-2`, Paper Raised = `--surface-raised`, Ink Soft and Ink Quiet = `--text-2`, Clay Wash = `--tonal`,
-Hairline = `--border` (`--border-control` on controls).
+Older names used further down: Paper Shade = `--surface-2`, Paper Raised = `--surface-raised`, Ink Soft and Ink Quiet = `--text-2`, Clay Wash = `--selected`,
+Hairline = `--border` (`--border-control` on form controls).
 
 ### Accents (unchanged)
 - **Kiln Clay** (#c67352): logo and large graphics only, never body text.
@@ -238,11 +243,14 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 GG2, Truong 2026-12-24: «cố gắng ít nút nhất có thể để reduce friction», «mấy cái nút đó nên nổi bật», «thêm tí viền».
 Research: Hick's Law and Von Restorff (lawsofux.com), Fitts's Law and NN/g target size (1 cm), Material 3 buttons (filled sparingly, label 1-3 words).
 
+PM1, Truong 2026-12-25 (more premium), after Apple HIG [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): flat, told apart by
+style rather than size, always with a press state.
+
 Three levels, 4px corners, never a pill:
-- **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px bold, at least 10rem wide, clay fill, 1.5px darker clay border with a 3px bottom edge.
+- **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat clay fill, no visible edge (a transparent border keeps the box size).
   Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
-- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Secondary-container fill, 1px `outline` border.
-  A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill (Google's brand rule).
+- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Neutral `--tonal` fill, no visible border.
+  A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill and an `outline` border (Google's brand rule).
 - **Text action (`.link-btn`)**: everything else. Clay, weight 600, underlined, at least `--tap` high.
 
 When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
@@ -254,9 +262,9 @@ no auto-submit on change.
 - **Loading:** label stays; button disabled only after a valid submit. States change color only, never size.
 
 ### Chips
-- **Status chips** (2px corners, never a pill, label type, icon + word): Placed (moss), Waitlist (gold), Not submitted (paper-shade +
-  ink-soft), Error (rust). Club type chips: Tự do / Giới hạn / Tuyển chọn in paper-shade with ink text, differing
-  by word and icon, not color.
+- **Status chips** (2px corners, never a pill, label type, icon + word) keep a wash only when the color carries meaning: Placed or done (moss), Waitlist and
+  the draw (gold), Error (rust). **Neutral chips are words** (PM1): muted text, no fill, no side padding: club types Tự do / Giới hạn / Tuyển chọn,
+  Not submitted and other neutral states. They differ by word and icon, not color.
 
 ### Cards / Containers
 - Prefer plain sections with a Hairline divider and spacing over boxes. A container earns a box only when it is a

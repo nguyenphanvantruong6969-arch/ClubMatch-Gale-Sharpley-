@@ -5,7 +5,7 @@
 
   .theme-btn {
     display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--tap); min-block-size: var(--tap);
-    background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-md); color: var(--text); cursor: pointer;
+    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); cursor: pointer;
   }
   .theme-btn:hover { background: var(--surface-2); }
 
