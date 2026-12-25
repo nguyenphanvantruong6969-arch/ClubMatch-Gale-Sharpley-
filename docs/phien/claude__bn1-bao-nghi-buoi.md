@@ -8,12 +8,11 @@ BN1 (web): a teacher cancels a session or changes its room in one step; the club
 - [x] Lot 1: migration, `tests/test_bn1_nghi_buoi.py`, CI list; checker (no BLOCK)
 - [x] Lot 2: attendance page block, student home, teacher home, .ics, copy vi/en, web tests, render script
 - [x] PR #164, subscribed, UI audit PASS (planner, head d953625)
-- [ ] CI green on the current head, then merge
+- [x] CI green (43/43) and merged
 
 ## Current state (overwrite each handoff)
-- PR #164 open, not merged. 5767e1b was green (43/43), no conflict, UI PASS; the merge call was denied by the auto mode permission check.
-- At 11:49 UTC another Claude session pushed b438b75 to this branch (merge of main with PR #167, DR1). This session did not write it.
-- CI was running again on b438b75; this handoff commit restarts it.
+- BN1 is finished: PR #164 merged into main on 2026-12-24 14:19 UTC (merge commit 4228e36c, head 7d003dd). Planner told.
+- This branch is merged; commits after the merge (this handoff) are not in main.
 
 ## Decisions and gotchas (keep short)
 - Change and club message are one transaction; pressing twice sends once.
@@ -27,10 +26,9 @@ BN1 (web): a teacher cancels a session or changes its room in one step; the club
 `tests/test_bn1_nghi_buoi.py`, `web/tests/bn1_nghi_buoi.test.ts`, `.github/workflows/web.yml`, CHANGELOG, TIEN_DO, registry.
 
 ## Next steps (ordered)
-1. Do not try the merge by another way. When CI is green with no conflict, leave PR #164 for Truong to merge.
-2. After the merge: unsubscribe; send the planner `session_01YVAyu1AmD89Q9Yvudj5vYp` one line.
-3. Needs Truong: merge PR #164; run the BN1 migration on the main Neon branch, after the XT1, TH1 and DR1 ones.
-4. Open offer to Truong: shorten BN1 copy (would change screens, so a new UI audit).
+1. No code work left.
+2. Needs Truong: run `20261226120000_bn1_nghi_buoi.sql` on the main Neon branch, after the XT1, TH1 and DR1 ones.
+3. Open offer to Truong: shorten BN1 copy (a new branch and a new UI audit).
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
@@ -39,3 +37,4 @@ BN1 (web): a teacher cancels a session or changes its room in one step; the club
 | 2026-12-24 | Sonnet | Lots 1 and 2 | diem_danh and diem_danh_ho redefined only to return buoi_da_nghi; reopening a past date sends no message |
 | 2026-12-24 | Sonnet | PR #164, UI audit round 1 fixed and passed, main merged | waiting on CI |
 | 2026-12-24 | Sonnet | Merge denied by permission check; branch head moved by another session | left for Truong |
+| 2026-12-25 | Sonnet | Confirmed merge of PR #164 | item closed |
