@@ -3,8 +3,8 @@
 ## 2026-12-25 — PM1 (web): màu trung tính ấm, nút phẳng, header và thanh cookie gọn hơn
 
 - Truong: «find premium upgrade to make website look more premium. Apply design law from apple». Đặc tả: `docs/phien/PM_GIAO_THUC.md` mục 2 và 3.
-- Nền và chữ đổi sang xám ấm (chế độ đêm giữ nguyên). Màu đất nung nhạt chỉ còn nghĩa «đang chọn».
-- Nút đầy phẳng, chữ đậm vừa; nút thứ hai nền trung tính, không viền. Dấu VI / EN không còn là khối đen.
+- Nền và chữ đổi sang xám ấm (mã màu chế độ đêm giữ nguyên; kiểu nút và nhãn đổi ở cả hai chế độ). Màu đất nung nhạt chỉ còn nghĩa «đang chọn».
+- Nút đầy phẳng, chữ đậm vừa; nút thứ hai nền trung tính, không viền; nút tắt có viền đứt nét. Dấu VI / EN không còn là khối đen.
 - Nhãn trung tính (loại câu lạc bộ, «Đang làm»…) là chữ, không còn hộp xám. Liên kết cuối hàng ở trang công khai chạm mép phải ở cả hai ngôn ngữ.
 - Thanh cookie ở điện thoại 360 px cao 199 px (trước 271 px đo ở 360 x 740, giả lập điện thoại); lời giữ nguyên, hai nút bằng nhau.
 - `web/src/app/{tokens,globals,ui,giu_cho}.css`, `manifest.ts`, `global-error.tsx`, `lib/giao_dien/che_do.ts`, `web/public/offline.html`, `DESIGN.md`.

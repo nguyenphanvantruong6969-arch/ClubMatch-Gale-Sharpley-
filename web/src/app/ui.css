@@ -137,10 +137,10 @@
   ::view-transition { pointer-events: none; }
 }
 
-/* PX30: ba trạng thái của nút, ngoài @layer để áp cho mọi loại nút.
+/* PX30: ba trạng thái của nút, ngoài @layer để áp cho mọi loại nút. PM1: nút tắt có viền đứt nét, để khác nút thứ hai đang bật (cũng xám).
    Tắt: một cặp xám chung, không dùng opacity (chữ vẫn đủ tương phản: --text-2 trên --surface-3). */
 :is(.btn, .icon-btn, .link-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { cursor: not-allowed; }
-:is(.btn, .icon-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: var(--surface-3); color: var(--text-2); border-color: var(--border); }
+:is(.btn, .icon-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: var(--surface-3); color: var(--text-2); border-color: var(--border-control); border-style: dashed; }
 .link-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { color: var(--text-2); text-decoration: none; }
 /* Đang xử lý: giữ bậc màu của cú bấm, chữ và kích thước không đổi; vòng quay nằm trong phần đệm, cạnh chữ. */
 :is(.btn, .link-btn)[aria-busy="true"] { --bam: 1; cursor: progress; }

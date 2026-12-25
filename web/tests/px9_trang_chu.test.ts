@@ -112,7 +112,7 @@ describe("PX15: theo ảnh Truong gửi", () => {
   });
   it("chữ phụ đậm hơn trước; chuyển động của demo chỉ chạy khi không chọn giảm chuyển động", () => {
     const m = doc("src/app/tokens.css").match(/--c-on-variant:\s*oklch\(([\d.]+)/);
-    expect(Number(m![1])).toBeLessThanOrEqual(0.445); // PM1: chữ phụ #57534e (Truong, 2026-12-25); tương phản ≥ 6.1:1 trên mọi nền
+    expect(Number(m![1])).toBeLessThanOrEqual(0.445); // PM1: chữ phụ #57534e (Truong, 2026-12-25); tương phản ≥ 5.7:1 trên mọi nền
     const mp = demo("MoPhong.css");
     expect(mp.indexOf("animation: mp-hien")).toBeGreaterThan(mp.indexOf("prefers-reduced-motion: no-preference"));
   });

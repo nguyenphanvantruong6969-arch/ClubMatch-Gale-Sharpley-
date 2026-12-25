@@ -159,7 +159,7 @@
   .lang-switch a[aria-current="true"] { background-color: var(--surface-4); color: var(--text); }
   /* NN2: một vệt chọn duy nhất, trượt giữa hai ô bằng nhau. Bấm là trượt ngay, không chờ chữ mới. */
   @supports selector(:has(a)) {
-    .lang-switch::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; inline-size: 50%; background: var(--surface-4); }
+    .lang-switch::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; inline-size: 50%; background: var(--surface-4); outline: 1px solid var(--border-control); outline-offset: -1px; }
     .lang-switch:has(a:last-child[aria-current="true"])::before { translate: 100% 0; }
     .lang-switch a[aria-current="true"] { background-color: transparent; }
     @media (prefers-reduced-motion: no-preference) {
@@ -169,7 +169,7 @@
   }
   /* NN1: nút đổi dấu chọn ngay khi bấm. Quá 0,4 giây mà chữ mới chưa tới thì tên ngôn ngữ vừa chọn mờ nhịp, để biết máy đang lấy chữ. */
   .lang-switch[aria-busy="true"] a[aria-current="true"] { animation: nn-cho 1s 400ms ease-in-out infinite alternate; }
-  @keyframes nn-cho { to { color: color-mix(in srgb, var(--text) 60%, var(--surface-4)); } }
+  @keyframes nn-cho { to { color: color-mix(in srgb, var(--text) 70%, var(--surface-4)); } }
   @media (max-width: 24rem) { .brand { font-size: var(--fs-label); } .header-tools > .account-nav .btn { padding-inline: var(--s-xs); } }
   .header-tools .cd-rong { display: none; }
   .header-tools .menu-label { display: none; }
@@ -241,6 +241,7 @@
   /* PM1: nhãn trung tính chỉ là chữ (không nền, không đệm ngang); chỉ trạng thái có nghĩa mới có nền (xong, bốc thăm, lỗi). */
   .chip { display: inline-flex; align-items: center; gap: var(--s-2xs); padding: var(--s-2xs) 0; border-radius: var(--r-sm); font-size: var(--fs-label); font-weight: 500; color: var(--text-2); justify-self: start; }
   .chip-ok, .chip-draw { padding-inline: 0.625rem; }
+  li > .chip:first-child:not(.chip-ok, .chip-draw, .chip-can) { margin-inline-end: var(--s-xs); }
   .chip-ok { background: var(--ok-wash); color: var(--ok); }
   .result-block { display: grid; gap: var(--s-sm); align-content: start; padding: var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
   .result-club { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 700; letter-spacing: -0.015em; }
@@ -671,7 +672,8 @@
   .tile-state { min-inline-size: 5.5rem; text-align: end; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); white-space: nowrap; }
   .chip-draw { background: var(--draw-wash); color: var(--draw); }
   /* Cần chú ý nhưng không phải bốc thăm: đậm hơn, không thêm màu (PX24). */
-  .chip-can { color: var(--text); font-weight: 600; }
+  /* Cần chú ý không phải nhãn trung tính: giữ nền để không dính vào chữ đứng trước. */
+  .chip-can { color: var(--text); font-weight: 600; background: var(--surface-2); padding-inline: 0.625rem; }
   /* F3/A3: thẻ chi tiết CLB (hộp thoại gốc) */
   .tile-item { display: grid; gap: var(--s-2xs); }
   /* GG1 (D): thẻ đăng ký gọn: mô tả tối đa 2 dòng (đủ chữ trong «Chi tiết»), màn rộng 2 cột; khung hẹp bỏ chữ cái trang trí. */

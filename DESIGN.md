@@ -162,7 +162,7 @@ OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **P
 premium. Apply design law from apple and stuff from your suggestion». This replaces the clay-tinted white of GG2. The neutrals take the roles of
 [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) `sand` (steps 1-2 page, 3-5 control fills, 6 separators,
 7-8 control borders, 11-12 text) with our own values; no package. Apple HIG [Color](https://developer.apple.com/design/human-interface-guidelines/color):
-color is reserved for what needs emphasis, so the page and the second button are neutral and the clay wash means "selected" only. The dark theme is unchanged.
+color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the clay wash means "selected" only. The dark color values are unchanged.
 
 | Role (tier 2) | Light | Dark | Use |
 |---|---|---|---|
@@ -177,7 +177,7 @@ color is reserved for what needs emphasis, so the page and the second button are
 | `--border` | #dedad5 | #4a4644 | dividers, header tool borders |
 | `--border-control` | #7d7873 | #968f8d | borders that identify a control (3:1) |
 | `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #53433e / #f5ded6 | second button |
-| `--selected` | #f8ebe5 | #53433e | selected row, tile or choice |
+| `--selected` | #f8ebe5 | #53433e | selected row, tile or choice; also the decorative shapes on the home page |
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
@@ -264,7 +264,8 @@ no auto-submit on change.
 ### Chips
 - **Status chips** (2px corners, never a pill, label type, icon + word) keep a wash only when the color carries meaning: Placed or done (moss), Waitlist and
   the draw (gold), Error (rust). **Neutral chips are words** (PM1): muted text, no fill, no side padding: club types Tự do / Giới hạn / Tuyển chọn,
-  Not submitted and other neutral states. They differ by word and icon, not color.
+  Not submitted and other neutral states. They differ by word and icon, not color. A "needs attention" chip (`.chip-can`: new, pending, a count) keeps its wash.
+  A disabled button keeps the grey fill and takes a dashed outline.
 
 ### Cards / Containers
 - Prefer plain sections with a Hairline divider and spacing over boxes. A container earns a box only when it is a
