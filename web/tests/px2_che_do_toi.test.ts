@@ -162,7 +162,7 @@ describe("PX2-FIX2 hai giao diện: sáng (mặc định) và đêm, chuyển m�
     expect(ui.indexOf("px-lan")).toBeGreaterThan(ui.indexOf("prefers-reduced-motion: no-preference"));
   });
   it("màu thanh địa chỉ theo chế độ khớp --c-surface", () => {
-    expect(MAU_THANH.light).toBe("#fff8f6");
+    expect(MAU_THANH.light).toBe("#f8f7f5");
     expect(MAU_THANH.dark).toBe("#161312");
   });
 });

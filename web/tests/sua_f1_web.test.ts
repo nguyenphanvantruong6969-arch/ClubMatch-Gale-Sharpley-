@@ -12,6 +12,7 @@ vi.mock("@/lib/hoc_ky/du_lieu", () => ({
   docHocKy: async () => ({ ok: true, data: { id: "t1", phase: "CLOSED" }, errors: [] }),
   docNguonXuat: (...a: unknown[]) => docNguonXuat(...a),
   ghepDauVaoXuat: (n: unknown) => n,
+  demBaiChuaCham: async () => ({ ok: true, data: 0, errors: [] }),
 }));
 vi.mock("@/lib/hoc_ky/xuat_so_nhap", () => ({ dungBanMau: (d: unknown) => d }));
 vi.mock("@/lib/phan_bo/ket_qua", () => ({

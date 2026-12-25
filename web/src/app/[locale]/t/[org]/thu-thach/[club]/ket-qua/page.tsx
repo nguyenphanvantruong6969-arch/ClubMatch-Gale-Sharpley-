@@ -14,7 +14,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { privateMetadata } from "@/lib/seo";
 import { docOrg, type Clb, type HocKy } from "@/lib/hoc_ky/du_lieu";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
-import { chotQuaHan, docBangDiem, docPhanTich, laAdminHocKy, type DongBangDiem } from "@/lib/thu_thach/cham_diem";
+import { chotQuaHan, docBangDiem, docPhanTich, khoaCham, laAdminHocKy, type DongBangDiem } from "@/lib/thu_thach/cham_diem";
 import { docThuThach } from "@/lib/thu_thach/du_lieu";
 import { moTaLoiThuThach } from "@/lib/thu_thach/loi";
 import { huyCauAction, phanCongChamAction } from "../../cham-actions";
@@ -58,7 +58,8 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   const dong: DongBangDiem[] = bang.data ?? [];
   const dem = (s: string) => dong.filter((x) => x.status === s).length;
-  const choCham = hocKy.phase === "OPEN" || hocKy.phase === "CLOSED" || hocKy.phase === "DEMAND_REVIEW";
+  const khoa = khoaCham(hocKy.phase);
+  const choCham = khoa === null;
   const phanTich = pt.ok ? pt.data : null;
   const canXem = phanTich?.items.filter((m) => m.flags.length > 0 && !m.voided).length ?? 0;
   // Chữ cho thành phần phía trình duyệt: chuỗi thô (không truyền được hàm từ máy chủ sang).
@@ -80,7 +81,7 @@ export default async function Page({ params, searchParams }: {
       </div>
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, coMa))} />}
-      {!choCham && <ThongBao loai="info" tieuDe={t.giu("kq.khoaGiaiDoan")} />}
+      {khoa && <ThongBao loai="info" tieuDe={t.giu(`kq.${khoa}`)} />}
       {thuThach.kind === "MEDIA" && !admin && dong.some((x) => x.student_code === null) && <ThongBao loai="info" tieuDe={t.giu("kq.anDanh")} />}
 
       {phanTich?.grader_gap?.warning && <ThongBao loai="err" tieuDe={t.giu("kq.canhBaoLech")} />}
