@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-25 — GL1 (web): sửa trang thông báo bị hỏng, kế hoạch audit trước khi mở web
+
+- Sửa lỗi: người có thông báo chưa đọc mở `/notifications` thì gặp trang lỗi. Nút «đọc hết» dùng `Button`, vốn gắn `onClick`, trong một trang chạy trên máy chủ; React không cho phép. Nay dùng `NutGui` như các nút gửi khác, nên nút này cũng có vòng quay khi đang gửi.
+- Test mới đi từ mọi trang và layout qua các tệp được nhập, và báo lỗi nếu một tệp chạy trên máy chủ có `onClick`, `onChange`… Test dựng trang và `next build` không bắt được loại lỗi này.
+- Kế hoạch audit GL1 đến GL8: `docs/ke_hoach/web/GL_KE_HOACH_GO_LIVE.md`.
+- `web/src/app/[locale]/notifications/page.tsx`.
+- Tests: `web/tests/gl1_xu_ly_su_kien.test.ts`.
+
 ## 2026-12-25 — NN1 (web): VI và EN là một trang, bấm đổi thì chỉ chữ đổi
 
 - Truong: «can we made the en / vi in the same website? bởi vì đổi qua đổi lại giống như 2 web khác nhau».
