@@ -71,6 +71,21 @@ Giữ nguyên, cần biết:
 - Nên làm: đặt SMTP riêng có trần gửi mỗi giờ; hỏi Neon về giới hạn gửi mã; quản trị dùng đăng nhập Google.
 - Đường vào bằng mã của học sinh: trang có giới hạn riêng (`md4_gioi_han`). Gọi thẳng Neon Auth thì cần email tổng hợp ngẫu nhiên của học sinh, không đoán được.
 
+## Secret và dữ liệu người thật trong kho công khai
+Kho đang để **công khai**. Quét ngày 25/12/2026, gồm cả lịch sử; chỉ ghi đường dẫn và loại, không ghi giá trị.
+
+| Đã chạy | Kết quả |
+|---|---|
+| gitleaks 8.24.3 trên mọi nhánh (2325 commit) | 11 cảnh báo, **không cái nào là secret thật**: giá trị giả `sentinel…` trong `.github/workflows/web.yml`, khoá giả trong `web/scripts/cong/may_gia.mjs`, tên định danh hoặc token thử trong 3 tệp `docs/` và `du_lieu_test/stress/ket_qua/s8_bao_mat.json` |
+| Tệp `.env`, khoá riêng (`.pem`, `.key`, `.p12`) từng được thêm vào | chỉ có `web/.env.example` |
+| Chuỗi nối Postgres có mật khẩu trong lịch sử | chỉ địa chỉ `localhost` của CI, địa chỉ giả `example.neon.tech` và chuỗi giả trong `tests/test_a6_sao_luu.py` |
+| Email và số điện thoại trong 12967 phiên bản tệp (kể cả trong `.xlsx`, `.zip`, `.db`, `.docx`) và các bản PDF | mọi địa chỉ đều thuộc miền giả hoặc mẫu (`t.test`, `x.vn`, `truong.edu.vn`, `*.example*`…), không có hộp thư công cộng nào; chuỗi giống số điện thoại duy nhất là dữ liệu thử chèn công thức trong `tests/test_nap_xuat_ca_hiem.py`; PDF không có email hay số điện thoại |
+| Tên và mã học sinh trong `du_lieu_test/`, `mau_csv/` | do script ghép họ tên ngẫu nhiên; README ghi là dữ liệu mô phỏng |
+
+**Không kiểm được:** không thể chứng minh một họ tên ghép ngẫu nhiên không trùng người thật; 298 ảnh PNG (ảnh chụp màn hình) không được đọc; nội dung chữ trong PDF chỉ tìm email và số điện thoại, không soát tên.
+
+**Ghi nhận:** 157 lượt ghi tác giả / người commit trong lịch sử mang một địa chỉ Gmail (địa chỉ của chính người làm dự án). Kho công khai nên ai cũng xem được. Em không viết lại lịch sử.
+
 ## Chưa kiểm
 - Hạn mức gửi thư của SMTP dùng chung; giới hạn đăng ký (MD4A đã thấy 429) không đo lại.
 - Chính sách RLS của từng bảng không đọc lại trong đợt này (ma trận W2–W4 và BM2 đã kiểm).
@@ -78,4 +93,5 @@ Giữ nguyên, cần biết:
 
 ## Cần Truong
 1. Duyệt rồi chạy `web/neon/migrations/20261226130000_gl3_pa_mo_khoa.sql` trên Neon chính.
-2. Neon đã đủ 10 / 10 nhánh nên em không tạo được nhánh thử mới. Xoá bớt nhánh thử cũ nếu muốn có nhánh mới (em không xoá).
+2. Nếu không muốn lộ email trong các commit sau này: bật «Keep my email addresses private» ở GitHub. Commit cũ giữ nguyên.
+3. Neon đã đủ 10 / 10 nhánh nên em không tạo được nhánh thử mới. Xoá bớt nhánh thử cũ nếu muốn có nhánh mới (em không xoá).
