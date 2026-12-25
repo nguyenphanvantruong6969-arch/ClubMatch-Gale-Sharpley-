@@ -6,6 +6,27 @@
 - Workflow mới `kiem-song.yml`: mỗi giờ mở hai trang công khai của web thật.
 - `web/src/app/api/cron/thong-bao/route.ts`, `.github/workflows/{thong-bao,kiem-song}.yml`, `docs/huong_dan/QUAY_LUI_VERCEL.md`, `docs/ke_hoach/web/GL7_GIAM_SAT.md`.
 - Tests: `web/tests/gl7_giam_sat.test.ts`.
+## 2026-12-25 — GL6 (web): đo tải, trang đăng ký nhanh hơn
+
+- Trang đăng ký của học sinh: p95 từ 558-716 ms còn 270 ms khi 50 em vào trong 1 phút (đo cục bộ, dữ liệu MÔ PHỎNG, 800 học sinh).
+- Đọc phiếu lọc theo đúng em (trước: RLS soát cả 700 phiếu, 317 ms); bỏ lần đọc câu lạc bộ lặp, gộp các lần đợi nối tiếp.
+- Chỉ mục `preference(club_id)` (migration `20261227110000_gl6_chi_muc_nguyen_vong.sql`, chờ duyệt chạy trên Neon chính).
+- `web/src/lib/dang_ky/du_lieu.ts`, `web/src/app/[locale]/s/[org]/page.tsx`, `web/scripts/tai/`. Chi tiết: `docs/ke_hoach/web/GL6_TAI.md`.
+- Tests: `web/tests/gl6_doc_trang.test.ts`; bộ đo `web/scripts/tai/chay.sh`.
+
+## 2026-12-25 — GL5 (web): kết quả xếp khớp kiosk, trường lớn, thao tác cùng lúc
+
+- Trường từ khoảng 400 học sinh không còn lỗi khi xếp và khi xuất Sổ nhập (Data API của Neon trả 431 vì địa chỉ quá dài).
+- Còn bài thử thách đã nộp mà chưa chấm thì web từ chối xếp, như kiosk.
+- Phiếu không còn sửa được sau khi đóng cổng, kể cả bấm đúng lúc đóng (migration `20261227100000_gl5_khoa_dong_cong.sql`, chờ duyệt chạy trên Neon chính).
+- `web/src/lib/db/rest.ts`, `web/src/lib/hoc_ky/du_lieu.ts`, `web/src/lib/phan_bo/chay.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`. Chi tiết: `docs/ke_hoach/web/GL5_KHOP_KET_QUA.md`.
+- Tests: `tests/test_gl5_khop_nhieu_bo.py`, `tests/test_gl5_dong_thoi.py`, `web/tests/gl5_url_dai.test.ts`, `web/tests/gl5_bai_chua_cham.test.ts`, `web/tests/sua_f1_web.test.ts`.
+## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 2
+
+- Quản trị nền tảng phải đang mở khoá khẩn thì mới xếp, mở / đóng / công bố vòng 2 và cơ hội 2, và tải bản xuất nghiên cứu của một trường (luật LT4). Trước đây bốn chỗ này chỉ hỏi «có phải quản trị nền tảng không».
+- Đọc tay cả 177 hàm quyền cao mà người đăng nhập gọi được, 34 tệp server action và các route API; đo giới hạn thử đăng nhập trên nhánh thử. Kết quả: `docs/ke_hoach/web/GL3_DOT_2_HAM_VA_DANG_NHAP.md`.
+- Migration `web/neon/migrations/20261226130000_gl3_pa_mo_khoa.sql` (chưa chạy trên Neon chính), `.github/workflows/web.yml`.
+- Tests: `tests/test_gl3_pa_mo_khoa.py`.
 
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 1
 
