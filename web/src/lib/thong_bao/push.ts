@@ -30,7 +30,7 @@ export function cauHinhPush(env: Record<string, string | undefined>): { ok: true
   if (!BASE64URL.test(congKhai)) thieu.push("NEXT_PUBLIC_VAPID_PUBLIC_KEY");
   if (!BASE64URL.test(rieng)) thieu.push("VAPID_PRIVATE_KEY");
   if (thieu.length) return { ok: false, thieu };
-  const lienHe = (env.VAPID_SUBJECT ?? "").trim() || `${(env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch.vercel.app").replace(/\/+$/, "")}/contact`;
+  const lienHe = (env.VAPID_SUBJECT ?? "").trim() || `${(env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch-mauve.vercel.app").replace(/\/+$/, "")}/contact`;
   return { ok: true, cfg: { congKhai, rieng, lienHe } };
 }
 

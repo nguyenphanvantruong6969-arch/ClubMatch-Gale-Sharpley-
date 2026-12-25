@@ -13,5 +13,6 @@ export function isLocale(value: string | undefined): value is Locale {
  */
 export const DOAN_CHUNG = "web";
 
-/** Origin used for canonical links, Open Graph and the sitemap. Override with NEXT_PUBLIC_SITE_URL. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch.vercel.app";
+/** Origin used for canonical links, Open Graph and the sitemap. Override with NEXT_PUBLIC_SITE_URL.
+ * GL3: `clubmatch.vercel.app` (không có «-mauve») là trang của người khác, không bao giờ dùng làm giá trị dự phòng. */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch-mauve.vercel.app";
