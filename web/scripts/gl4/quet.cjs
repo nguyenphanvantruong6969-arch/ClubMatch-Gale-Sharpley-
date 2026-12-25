@@ -20,9 +20,9 @@ const BO = /SSL certificate error|unknown error occurred when fetching the scrip
       const ctx = await b.newContext({ viewport: { width: rong, height: 800 }, ignoreHTTPSErrors: true, locale: "vi-VN", ...(fs.existsSync(tep) ? { storageState: tep } : {}) });
       const p = await ctx.newPage();
       let loi = [];
-      p.on("response", (r) => { if (r.status() >= 500) loi.push(`${r.status()} ${r.url().replace(GOC, "")}`); });
+      p.on("response", (r) => { if (r.status() >= 500 || (r.status() === 404 && r.request().resourceType() !== "document")) loi.push(`${r.status()} ${r.url().replace(GOC, "")}`); });
       p.on("pageerror", (e) => loi.push(`pageerror ${e.message.slice(0, 150)}`));
-      p.on("console", (m) => { if (m.type() === "error" && !BO.test(m.text())) loi.push(`console ${m.text().slice(0, 150)}`); });
+      p.on("console", (m) => { if (m.type() === "error" && !BO.test(m.text())) loi.push(`console ${m.text().slice(0, 150)} ${(m.location().url || "").replace(GOC, "")}`); });
       for (const d of ds) {
         loi = [];
         tong++;
