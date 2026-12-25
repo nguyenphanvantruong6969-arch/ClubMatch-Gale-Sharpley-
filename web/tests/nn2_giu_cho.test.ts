@@ -20,19 +20,19 @@ const ve = (x: ReactNode) => renderToStaticMarkup(createElement("p", null, x));
 
 describe("NN2: ô chữ chừa chỗ cho ngôn ngữ kia", () => {
   it("mỗi ngôn ngữ hiện chữ của mình và mang chữ kia ở thuộc tính, không ở nội dung", () => {
-    expect(ve(dich("vi").giu("luu"))).toBe('<p><chu-n data-kia="Save changes"><chu-t>Lưu</chu-t></chu-n></p>');
-    expect(ve(dich("en").giu("chao", { ten: "An" }))).toBe('<p><chu-n data-kia="Chào An"><chu-t>Hello An</chu-t></chu-n></p>');
+    expect(ve(dich("vi").giu("luu"))).toBe('<p><chu-n data-en="Save changes"><chu-t>Lưu</chu-t></chu-n></p>');
+    expect(ve(dich("en").giu("chao", { ten: "An" }))).toBe('<p><chu-n data-vi="Chào An"><chu-t>Hello An</chu-t></chu-n></p>');
   });
   it("chữ giống nhau, hoặc chưa có bản dịch, thì không thêm gì", () => {
     expect(ve(dich("vi").giu("giong"))).toBe("<p>Email</p>");
     expect(ve(dich("vi").giu("chiVi"))).toBe("<p>Chỉ có tiếng Việt</p>");
-    expect(giuChu("a", null)).toBe("a");
+    expect(giuChu("a", null, "vi")).toBe("a");
   });
   it("câu có chữ đậm vẽ đủ cả bản kia, ẩn", () => {
-    expect(ve(dich("vi").giu("dam", { n: 3, b: (c: ReactNode) => createElement("b", null, c) }))).toBe('<p><chu-n><chu-t>Có <b>3</b> em</chu-t><chu-b aria-hidden="true" inert=""><b>3</b> students</chu-b></chu-n></p>');
+    expect(ve(dich("vi").giu("dam", { n: 3, b: (c: ReactNode) => createElement("b", null, c) }))).toBe('<p><chu-n data-b="en"><chu-t>Có <b>3</b> em</chu-t><chu-b aria-hidden="true" inert=""><b>3</b> students</chu-b></chu-n></p>');
   });
   it("chữ ghép chạy một lần cho mỗi ngôn ngữ; đoạn có liên kết thì bản kia không đọc, không bấm được", () => {
-    expect(ve(dich("vi").ghep((t, l) => `${t("luu")}, ${l}`))).toBe('<p><chu-n data-kia="Save changes, en"><chu-t>Lưu, vi</chu-t></chu-n></p>');
+    expect(ve(dich("vi").ghep((t, l) => `${t("luu")}, ${l}`))).toBe('<p><chu-n data-en="Save changes, en"><chu-t>Lưu, vi</chu-t></chu-n></p>');
     expect(ve(dich("vi").doan((t) => createElement("a", { href: "/x" }, t("luu"))))).toContain('<chu-b aria-hidden="true" inert=""><a href="/x">Save changes</a></chu-b>');
   });
   it("số nhiều theo đúng ngôn ngữ kia", () => {
@@ -42,7 +42,7 @@ describe("NN2: ô chữ chừa chỗ cho ngôn ngữ kia", () => {
   });
   it("ngày giờ và ô chọn cũng chừa chỗ", () => {
     const ngay = ngayGio("vi", { dateStyle: "long", timeZone: "UTC" });
-    expect(ve(ngay.giu("2026-12-25T00:00:00Z"))).toMatch(/<chu-n data-kia="[^"]*December[^"]*"><chu-t>25 tháng 12, 2026<\/chu-t><\/chu-n>/);
+    expect(ve(ngay.giu("2026-12-25T00:00:00Z"))).toMatch(/<chu-n data-en="[^"]*December[^"]*"><chu-t>25 tháng 12, 2026<\/chu-t><\/chu-n>/);
     expect(ve(dich("vi").chon((t) => [t("luu")]))).toContain('data-chu="Lưu\nSave changes"');
   });
 });

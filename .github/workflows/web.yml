@@ -64,6 +64,8 @@ jobs:
         run: node scripts/kiem-doi-ngon-ngu.mjs http://localhost:3000
       - name: Đổi VI / EN mượt (NN2, Playwright)
         run: node scripts/do-muot-ngon-ngu.mjs http://localhost:3000
+      - name: Bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ (NN3, Playwright)
+        run: node scripts/do-cho-ngon-ngu.mjs http://localhost:3000
       - name: Mọi nút phản ứng dưới 100 ms khi chưa có script (PX28, Playwright)
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts

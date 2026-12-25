@@ -1,9 +1,10 @@
 // NN2: đổi VI / EN thì chữ cũ tan ra rồi chữ mới hiện lên; không nút, hàng hay khối nào dời chỗ (chỗ của chữ dài hơn đã chừa sẵn: i18n/giu_cho.ts).
-// Chỉ gọi trong trình duyệt.
-//   1. Bấm: vệt chọn trượt sang ngay (globals.css), chữ đang đọc còn nguyên trong lúc lấy chữ mới, dù mạng chậm.
-//   2. Chữ mới đã về nhưng chưa hiện: `cuaChu` giữ lại TAN ms cho chữ cũ mờ đi rồi mới cho React thay chữ.
-//   3. Vừa thay xong, trước khi trình duyệt vẽ: `hienChu` cho chữ mới đậm dần.
-// Chỉ `opacity` (và `color` cho chữ nằm trong nút, để nền nút không nhấp nháy). Giảm chuyển động thì không chạy gì cả.
+// NN3: chữ mới KHÔNG đợi máy chủ. Mỗi ô đã mang sẵn chữ của ngôn ngữ kia, nên hiện nó ra ngay; phần của máy chủ về sau và thay vào bên dưới. Chỉ gọi trong trình duyệt.
+//   1. Bấm: vệt chọn trượt sang (globals.css) và chữ cũ mờ đi trong TAN ms, cùng lúc trang đi lấy dữ liệu của ngôn ngữ mới.
+//   2. `<html data-xem="en">`: giu_cho.css hiện chữ Anh có sẵn ở mọi ô còn mang chữ Việt. Chữ mới đậm dần trong HIEN ms.
+//   3. Dữ liệu về: `cuaChu` đợi chữ hiện xong rồi mới cho React thay chữ thật vào. Cùng chữ, cùng chỗ, nên không thấy gì đổi.
+// Chỉ `opacity` (và `color` cho chữ nằm trong nút, để nền nút không nhấp nháy). Giảm chuyển động thì không chạy gì cả, chữ thay ngay.
+import { layNeo, traNeo } from "./neo_cuon";
 
 export const TAN = 90;
 export const HIEN = 200;
@@ -28,10 +29,12 @@ const dungChu = () => { for (const a of mauChu) a.cancel(); mauChu = []; };
 export function chuDangThay(): { el: Element; nen: boolean }[] {
   const ra: { el: Element; nen: boolean }[] = [];
   const di = (e: Element) => {
-    if (ra.length >= TOI_DA || e.matches(".chu-bong, .lang-switch, .brand, script, style, option, [hidden]")) return;
+    if (ra.length >= TOI_DA || e.matches(".lang-switch, .brand, script, style, option, [hidden]")) return;
     if (e instanceof SVGElement) { if (mangChu(e)) ra.push({ el: e, nen: false }); else for (const c of e.children) di(c); return; }
     const r = e.getBoundingClientRect();
     if (r.height > 0 && !trongKhung(r)) return;
+    // Ô giữ chỗ mờ cả ô, vì hai bản chữ nằm chồng trong đó.
+    if ((e.localName === "chu-n" && !trong(e)) || e.classList.contains("chu-co-dinh")) { if (/\p{L}/u.test(e.textContent ?? "")) ra.push({ el: e, nen: false }); return; }
     if (mangChu(e) && !(/^chu-[nt]$/.test(e.localName) && trong(e))) {
       const s = getComputedStyle(e);
       const nen = e.matches("a.btn, button, label, summary") || !/^(rgba\(.*, 0\)|transparent)$/.test(s.backgroundColor) || parseFloat(s.borderTopWidth) + parseFloat(s.borderBottomWidth) > 0;
@@ -44,79 +47,59 @@ export function chuDangThay(): { el: Element; nen: boolean }[] {
   return ra;
 }
 
-let hen: ReturnType<typeof setTimeout> | undefined;
-/** Chữ cũ mờ đi, từ đúng độ đậm nó đang có (bấm tiếp khi chữ còn đang hiện thì không giật). */
+const mo = (mau: string) => `color-mix(in srgb, ${mau} ${NEN * 100}%, transparent)`;
+/** Chữ cũ mờ đi, từ đúng độ đậm nó đang có (bấm tiếp khi chữ còn đang hiện thì không giật). Trả về những chữ đó. */
 function tanChu() {
   const chu = chuDangThay().map((c) => { const s = getComputedStyle(c.el); return { ...c, dam: s.opacity, mau: s.color }; });
   dungChu();
   const o: KeyframeAnimationOptions = { duration: TAN, easing: "ease-in", fill: "forwards" };
   mauChu = chu.map((c) => c.el.animate(c.nen ? { color: [c.mau, mo(c.mau)] } : { opacity: [c.dam, String(NEN)] }, o));
-  // Chữ mới không hiện được vì lý do nào đó: trả chữ cũ lại, không để trang mờ mãi.
-  clearTimeout(hen);
-  hen = setTimeout(dungChu, 1500);
+  return chu;
 }
-const mo = (mau: string) => `color-mix(in srgb, ${mau} ${NEN * 100}%, transparent)`;
-
-/** Ngay sau khi chữ đổi và vị trí cuộn đã bù: chữ mới đậm dần. */
-export function hienChu() {
-  clearTimeout(hen);
+/** Chữ mới đậm dần, trên đúng những phần tử vừa mờ (không phải dò lại cả trang). */
+function hienChu(chu: { el: Element; nen: boolean }[]) {
   dungChu();
-  if (!chayDuoc()) return;
-  const chu = chuDangThay().map((c) => ({ ...c, mau: c.nen ? getComputedStyle(c.el).color : "" }));
-  mauChu = chu.map((c) => c.el.animate(c.nen ? [{ color: mo(c.mau) }, {}] : [{ opacity: NEN }, {}], { duration: HIEN, easing: "ease-out" }));
+  const con = chu.filter((c) => c.el.isConnected).map((c) => ({ ...c, mau: c.nen ? getComputedStyle(c.el).color : "" }));
+  mauChu = con.map((c) => c.el.animate(c.nen ? [{ color: mo(c.mau) }, {}] : [{ opacity: NEN }, {}], { duration: HIEN, easing: "ease-out" }));
 }
 
-/* ---------- Giữ cửa: chữ mới về ĐỦ rồi mới cho chữ cũ mờ đi ---------- */
+/* ---------- Chữ đang hiện cho mắt (`xem`) và chữ React đang giữ (`that`) ---------- */
 
-let hien: string | null = null;
-let layLuc = Infinity, layDuong = "", veXong = false;
-let cua: { l: string; hua: Promise<void> } | null = null;
+let that: string | null = null, xem: string | null = null;
+let hen: ReturnType<typeof setTimeout> | undefined;
+let yen: Promise<void> | null = null, xongYen = () => {};
 
-/** Gọi ngay trước `router.refresh()`. */
-export function batDauLay() { layLuc = performance.now(); layDuong = window.location.pathname; veXong = false; cua = null; }
+/** Đang chờ dữ liệu của ngôn ngữ mới: chữ đã đổi cho mắt nhưng liên kết, nhãn ẩn và ô chọn của trang còn là của ngôn ngữ cũ. */
+export const dangDoi = (l: string) => that !== null && that !== l;
 /** Gọi khi chữ của ngôn ngữ `l` đã nằm trên trang. */
-export function daHien(l: string) { hien = l; cua = null; layLuc = Infinity; }
+export function daHien(l: string) { that = l; }
 
-/**
- * Khung trang có thể về trước nội dung. Chờ tới khi tải xong cả gói, để chữ không mờ trong lúc phần còn lại chưa tới.
- * Nghe suốt từ lúc trang mở (`ngheTai`): danh sách có sẵn của trình duyệt chỉ giữ 250 mục nên nghe muộn có thể lỡ.
- * Quá 1,5 giây (hoặc trình duyệt không báo) thì thôi: chữ cũ vẫn đứng đó và chữ mới thay ngay khi có, không tan.
- */
-let bao: (() => void) | null = null, nghe = false;
-export function ngheTai(): () => void {
-  if (typeof PerformanceObserver !== "function") return () => {};
-  const o = new PerformanceObserver((l) => {
-    veXong ||= l.getEntries().some((e) => e.startTime >= layLuc - 1 && /[?&]_rsc\b/.test(e.name) && new URL(e.name).pathname === layDuong);
-    if (veXong) bao?.();
-  });
-  o.observe({ type: "resource" });
-  nghe = true;
-  return () => { nghe = false; o.disconnect(); };
-}
-function veDu(): Promise<boolean> {
-  if (veXong) return Promise.resolve(true);
-  return new Promise((xong) => {
-    const ket = (k: boolean) => { clearTimeout(h); bao = null; xong(k); };
-    const h = setTimeout(() => ket(false), 1500);
-    bao = () => ket(true);
-  });
+const bat = (l: string) => {
+  // Chữ nằm lẫn trong câu có thể dài ngắn khác nhau: giữ chỗ đang đọc.
+  const neo = layNeo();
+  document.documentElement.dataset.xem = l;
+  traNeo(neo);
+};
+
+/** Cho mắt thấy ngôn ngữ `l` ngay bằng chữ có sẵn trên trang. Gọi lại với cùng ngôn ngữ thì không làm gì. */
+export function xemTruoc(l: string) {
+  if ((xem ?? that ?? l) === l) return;
+  xem = l;
+  clearTimeout(hen);
+  xongYen();
+  if (!chayDuoc()) { dungChu(); bat(l); return; }
+  const chu = tanChu();
+  yen = new Promise((xong) => { xongYen = () => { yen = null; xongYen = () => {}; xong(); }; });
+  // Đồng hồ, không đợi hiệu ứng: thẻ bị ẩn giữa chừng cũng không kẹt.
+  hen = setTimeout(() => {
+    bat(l);
+    hienChu(chu);
+    hen = setTimeout(() => xongYen(), HIEN);
+  }, TAN);
 }
 
-/**
- * React đang dựng trang bằng ngôn ngữ `l`: trả về lời hứa phải đợi trước khi đưa lên màn hình, hoặc null khi không cần đợi.
- * Cùng một lượt luôn trả về cùng một lời hứa (React dựng lại nhiều lần).
- */
-export function cuaChu(l: string): Promise<void> | null {
-  if (typeof window === "undefined" || hien === null || l === hien || layLuc === Infinity || !nghe || !chayDuoc()) return cua?.l === l ? cua.hua : null;
-  if (cua?.l !== l) {
-    cua = { l, hua: veDu().then((du) => {
-      if (!du || !chayDuoc()) return;
-      tanChu();
-      return new Promise<void>((xong) => setTimeout(xong, TAN)); // đồng hồ, không đợi hiệu ứng: thẻ bị ẩn giữa chừng cũng không kẹt
-    }) };
-  }
-  return cua.hua;
-}
+/** React đã có trang bằng ngôn ngữ `l`: lời hứa phải đợi trước khi đưa lên màn hình (chữ đang mờ hoặc đang hiện), hoặc null khi không cần đợi. */
+export const cuaChu = (l: string): Promise<void> | null => (typeof window === "undefined" || that === null || that === l ? null : yen);
 
 /**
  * Phông tách theo bộ chữ: trang tiếng Anh chưa tải bộ chữ Việt, nên lần đầu bấm VI chữ hiện bằng phông dự phòng rồi mới đổi phông (nháy).

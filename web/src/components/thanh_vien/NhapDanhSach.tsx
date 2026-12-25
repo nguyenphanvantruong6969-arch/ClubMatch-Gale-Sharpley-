@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import { useLocale } from "next-intl";
 import { giuChu } from "@/i18n/giu_cho";
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
@@ -29,7 +30,8 @@ export default function NhapDanhSach({ orgId, chu, kia, hanhDong }: {
   const [phan, setPhan] = useState<Phan | null>(null);
   const [dang, batDau] = useTransition();
 
-  const g = (f: (c: ChuNhap) => string) => giuChu(f(chu), f(kia));
+  const l = useLocale();
+  const g = (f: (c: ChuNhap) => string) => giuChu(f(chu), f(kia), l);
   const loiChu = (code: string, v: Record<string, string | number> = {}) => (c: ChuNhap) => thay(c.loiMa[code] ?? c.loiMa.loi_chung ?? code, v);
 
   function xemTruoc(noiDung: string) {

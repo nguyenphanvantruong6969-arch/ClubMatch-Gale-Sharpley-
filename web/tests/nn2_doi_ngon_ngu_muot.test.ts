@@ -9,15 +9,16 @@ import enMsg from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 
 // NN2 (Truong, 2026-12-25): «hãy làm cho animation chuyển qua chuyển lại tiếng Anh và Việt mượt mà hơn».
+// NN3: «animation ổn nhưng load chậm quá»: chữ mới không đợi máy chủ nữa.
 // Khung hình thật đo bằng Chromium trong scripts/do-muot-ngon-ngu.mjs; ở đây giữ các luật không cần vẽ.
 const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
 
 const dh = vi.hoisted(() => ({ duong: "/hoi-dap" }));
-const bo = { refresh: () => {} };
+const bo: { refresh: () => void; push?: (d: string) => void } = { refresh: () => {} };
 vi.mock("next/navigation", async (goc) => ({ ...(await goc<object>()), usePathname: () => dh.duong, useRouter: () => bo }));
 
 type Chay = { tuy: KeyframeAnimationOptions; el: Element; khung: Keyframe[] | PropertyIndexedKeyframes; lang: string; cancel: ReturnType<typeof vi.fn> };
-let chay: Chay[], giam: boolean, bao: ((e: { name: string; startTime: number }[]) => void)[];
+let chay: Chay[], giam: boolean;
 let hop: HTMLElement, root: Root;
 
 function Trang() {
@@ -36,11 +37,11 @@ beforeEach(() => {
   vi.resetModules();
   vi.useFakeTimers();
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  [chay, giam, bao] = [[], false, []];
+  [chay, giam] = [[], false];
+  delete document.documentElement.dataset.xem;
   Object.assign(dh, { duong: "/hoi-dap" });
   window.history.replaceState(null, "", "/hoi-dap");
   vi.stubGlobal("matchMedia", () => ({ matches: giam }));
-  vi.stubGlobal("PerformanceObserver", class { constructor(f: (l: { getEntries: () => unknown[] }) => void) { bao.push((e) => f({ getEntries: () => e })); } observe() {} disconnect() {} });
   Element.prototype.animate = function (khung: never, tuy: never) { const c: Chay = { tuy, el: this, khung, lang: hop.querySelector("#doan")?.textContent ?? "", cancel: vi.fn() }; chay.push(c); return c as unknown as Animation; };
   hop = document.body.appendChild(Object.assign(document.createElement("main"), { id: "main" }));
   hop.getBoundingClientRect = () => ({ top: 0, bottom: 100, left: 0, width: 100, height: 100 }) as DOMRect;
@@ -48,30 +49,75 @@ beforeEach(() => {
 });
 afterEach(() => { act(() => root.unmount()); hop.remove(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-/** Người dùng đã bấm EN: địa chỉ đổi, router đi lấy chữ. */
-const bamEn = async () => { window.history.replaceState(null, "", "/en/faq"); dh.duong = "/en/faq"; await dat("vi"); };
-const tai = (name: string) => act(async () => { const e = [{ name, startTime: performance.now() }]; bao.forEach((f) => f(e)); });
+/** Người dùng bấm EN: địa chỉ đổi, chữ có sẵn hiện ra, router đi lấy phần của máy chủ. */
+const bamEn = async () => {
+  const { doiNgonNgu } = await import("@/lib/ngon_ngu/doi");
+  dh.duong = "/en/faq";
+  await act(async () => doiNgonNgu("en"));
+  await dat("vi");
+};
+const xem = () => document.documentElement.dataset.xem;
 const [chuVi, chuEn] = [viMsg.nav.signIn, enMsg.nav.signIn];
 
-describe("chữ cũ tan rồi chữ mới mới hiện", () => {
-  it("khung trang về trước nội dung: chữ cũ đứng nguyên, chưa mờ; về đủ mới tan, tan xong mới thay", async () => {
+describe("NN3: chữ mới hiện ngay từ chữ có sẵn, không đợi máy chủ", () => {
+  it("bấm là chữ cũ tan (90 ms) rồi chữ mới hiện, dù máy chủ chưa trả lời", async () => {
     await dat("vi");
     await bamEn();
-    await dat("en", true);
-    await cho(300);
-    expect(doan()).toBe(chuVi);
-    expect(chay).toHaveLength(0);
-    await tai("http://localhost:3000/en/how-it-works?_rsc=1"); // tải sẵn một trang khác: không tính
-    expect(chay).toHaveLength(0);
-    await tai("http://localhost:3000/en/faq?_rsc=1");
     expect(chay.length).toBeGreaterThan(0);
-    expect(chay.every((c) => c.lang === chuVi)).toBe(true);
+    expect(xem()).toBeUndefined();
+    await cho(95);
+    expect(xem()).toBe("en");
+    expect(doan()).toBe(chuVi); // chữ thật của trang vẫn là bản cũ: giu_cho.css hiện bản có sẵn
+    expect(chay.slice(0, chay.length / 2).every((c) => c.cancel.mock.calls.length > 0)).toBe(true); // không để lại chữ mờ
+  });
+  it("dữ liệu về giữa lúc chữ đang hiện: đợi hiện xong mới thay, và không chạy hiệu ứng lần nữa", async () => {
+    await dat("vi");
+    await bamEn();
+    await cho(95);
+    const n = chay.length;
+    await dat("en", true);
     expect(doan()).toBe(chuVi);
-    await cho(120);
+    await cho(250);
     expect(doan()).toBe(chuEn);
-    const moi = chay.filter((c) => c.lang === chuEn);
-    expect(moi.length).toBeGreaterThan(0);
-    expect(chay.filter((c) => c.lang === chuVi).every((c) => c.cancel.mock.calls.length > 0)).toBe(true); // không để lại chữ mờ
+    expect(xem()).toBe("en");
+    expect(chay).toHaveLength(n);
+  });
+  it("bấm EN rồi bấm VI ngay: chữ dừng ở VI, dù bản EN về sau", async () => {
+    const { doiNgonNgu } = await import("@/lib/ngon_ngu/doi");
+    await dat("vi");
+    await bamEn();
+    await cho(40);
+    await act(async () => { dh.duong = "/hoi-dap"; doiNgonNgu("vi"); });
+    await dat("en", true);
+    await cho(400);
+    expect(xem()).toBe("vi");
+    expect(doan()).toBe(chuEn); // lượt lấy VI tiếp theo sẽ thay; mắt đã thấy VI
+  });
+  it("địa chỉ đổi ngôn ngữ bằng đường khác (Quay lại): chữ theo ngay", async () => {
+    await dat("vi");
+    dh.duong = "/en/faq";
+    await dat("vi");
+    await cho(95);
+    expect(xem()).toBe("en");
+  });
+  it("giu_cho.css: bật ngôn ngữ nào thì ẩn chữ thật của ô và hiện chữ có sẵn của đúng ngôn ngữ đó", () => {
+    const g = readFileSync(join(__dirname, "../src/app/giu_cho.css"), "utf8");
+    for (const l of ["vi", "en"]) expect(g).toContain(`html[data-xem="${l}"] chu-n:is([data-${l}], [data-b="${l}"])`);
+  });
+  it("trong lúc đợi: liên kết cũ dẫn tới bản của ngôn ngữ mới, biểu mẫu gửi đúng ngôn ngữ mới", async () => {
+    const di = vi.fn();
+    Object.assign(bo, { push: di });
+    await dat("vi");
+    document.body.insertAdjacentHTML("beforeend", '<div id="thu"><a id="lk" href="/dieu-khoan?x=1#a">x</a><a id="api" href="/api/x">x</a><form id="bm"><input type="hidden" name="locale" value="vi"></form></div>');
+    const nhan = (id: string) => { const e = new MouseEvent("click", { bubbles: true, cancelable: true }); document.getElementById(id)!.addEventListener("click", (x) => x.preventDefault()); document.getElementById(id)!.dispatchEvent(e); };
+    nhan("lk");
+    expect(di).not.toHaveBeenCalled(); // chưa đổi ngôn ngữ: không đụng gì
+    await bamEn();
+    nhan("lk"); nhan("api");
+    expect(di.mock.calls).toEqual([["/en/terms?x=1#a"]]);
+    document.getElementById("bm")!.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    expect(document.querySelector<HTMLInputElement>("#bm input")!.value).toBe("en");
+    document.getElementById("thu")!.remove();
   });
   it("chỉ chữ mờ, nền nút đứng yên; số không có chữ thì không nhấp nháy", async () => {
     const { chuDangThay } = await import("@/lib/ngon_ngu/muot");
@@ -82,17 +128,11 @@ describe("chữ cũ tan rồi chữ mới mới hiện", () => {
     expect(c.find((x) => x.el.id === "doan")?.nen).toBe(false);
     expect(c.some((x) => x.el.textContent === "12 / 30")).toBe(false);
   });
-  it("trình duyệt không báo đã tải xong: vẫn thay chữ sau 1,5 giây, không kẹt", async () => {
-    await dat("vi");
-    await bamEn();
-    await dat("en", true);
-    await cho(1600);
-    expect(doan()).toBe(chuEn);
-  });
   it("giảm chuyển động: chữ thay ngay, không hiệu ứng nào chạy", async () => {
     giam = true;
     await dat("vi");
     await bamEn();
+    expect(xem()).toBe("en");
     await dat("en", true);
     expect(doan()).toBe(chuEn);
     expect(chay).toHaveLength(0);

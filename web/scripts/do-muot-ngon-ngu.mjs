@@ -1,7 +1,7 @@
 // NN2: đo độ mượt khi bấm VI / EN bằng Chromium thật trên bản đã build.
 //   node scripts/do-muot-ngon-ngu.mjs http://localhost:3000 [--chi-do]
 // Mỗi khung hình ghi lại: nút, chữ, độ đậm của chữ và chỗ đứng của các khối đang thấy. In ra: bao lâu thì nút phản ứng, bao lâu thì chữ mới
-// tới, lúc thay chữ thì chữ cũ còn đậm bao nhiêu, khối nhảy xa nhất trong MỘT khung, khung chậm nhất, tệp phông chữ phải tải sau khi bấm.
+// hiện (NN3: không đợi máy chủ), lúc thay chữ thì chữ cũ còn đậm bao nhiêu, khối nhảy xa nhất trong MỘT khung, khung chậm nhất, tệp phông chữ phải tải sau khi bấm.
 // Thoát 1 khi vượt mức ở `MUC` (DESIGN.md mục 7). `--chi-do`: chỉ in, không xét.
 import { chromium } from "playwright";
 
@@ -45,13 +45,13 @@ const ghi = (t) => t.evaluate(() => {
   const g = (window.__g = { khung: [], dai: [], phong: [], doi: [], bam: 0, chay: true });
   const nutChon = () => [...document.querySelectorAll(".lang-switch a[aria-current=true]")].map((a) => a.lang).join();
   addEventListener("pointerdown", () => { g.bam ||= performance.now(); g.nut0 ??= nutChon(); }, { capture: true });
-  // Chữ thay trong một khung: đọc độ đậm ngay lúc đó, trước khi vẽ.
-  new MutationObserver((ds) => { const d = [...new Set(ds.map((x) => x.target.parentElement).filter((e) => e && !e.closest("chu-b")).map(khung))].filter((e) => khoi.includes(e)).slice(0, 25); if (d.length) { const x = d.map((e) => [dam(e), e.textContent.slice(0, 40)]).sort((a, b) => b[0] - a[0])[0]; g.doi.push({ t: performance.now(), dam: x[0], chu: x[1] }); } })
-    .observe(document.querySelector("main"), { characterData: true, subtree: true });
+  // NN3: chữ thay cho mắt vào lúc `<html data-xem>` đổi: đọc độ đậm ngay lúc đó, trước khi vẽ.
+  new MutationObserver(() => { const x = khoi.filter((e) => e.isConnected && thay(e) && e.closest("chu-n")).slice(0, 25).map((e) => [dam(e), e.textContent.slice(0, 40)]).sort((a, b) => b[0] - a[0])[0]; if (x) g.doi.push({ t: performance.now(), dam: x[0], chu: x[1] }); })
+    .observe(document.documentElement, { attributeFilter: ["data-xem"] });
   try { new PerformanceObserver((l) => g.dai.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: "longtask" }); } catch {}
   const dauTrang = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")];
   const vong = (ts) => {
-    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
+    g.khung.push({ ts, nut: nutChon(), lang: document.documentElement.lang, xem: document.documentElement.dataset.xem, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
     if (g.chay) requestAnimationFrame(vong);
   };
   g.ten = khoi.map((e) => `${e.localName}.${e.className} «${e.textContent.slice(0, 40)}»`);
@@ -67,9 +67,9 @@ const tong = (t) => t.evaluate(() => {
     k[i].y.forEach((y, j) => { const c = k[i - 1].y[j]; if (y !== null && c !== null) if (Math.abs(y - c) > nhay) { nhay = Math.abs(y - c); nhayO = g.ten[j]; } });
   }
   const mo = k.slice(1).reduce((a, f, i) => a + (f.dam < 0.5 ? f.ts - k[i].ts : 0), 0);
-  const dau = k.find((f) => f.nut !== g.nut0), chu = k.find((f) => f.lang !== k[0].lang);
+  const dau = k.find((f) => f.nut !== g.nut0), chu = k.find((f) => f.xem !== k[0].xem), may = k.find((f) => f.lang !== k[0].lang);
   return {
-    nut: dau ? Math.round(dau.ts - g.bam) : null, chu: chu ? Math.round(chu.ts - g.bam) : null, dam: g.doi[0] ? Number(g.doi[0].dam.toFixed(2)) : null, nhay: Math.round(nhay), nhayO, damO: g.doi[0]?.chu ?? "",
+    nut: dau ? Math.round(dau.ts - g.bam) : null, chu: chu ? Math.round(chu.ts - g.bam) : null, may: may ? Math.round(may.ts - g.bam) : null, dam: g.doi[0] ? Number(g.doi[0].dam.toFixed(2)) : null, nhay: Math.round(nhay), nhayO, damO: g.doi[0]?.chu ?? "",
     mo: Math.round(mo), cham: Math.round(cham), giat, dai: g.dai.filter((x) => x >= 50), dauTrangDoi: new Set(k.map((f) => f.dau)).size - 1,
     phong: performance.getEntriesByType("resource").filter((r) => /woff2/.test(r.name) && r.startTime > g.phong0).map((r) => Math.round(r.responseEnd - g.bam)),
   };
@@ -97,7 +97,7 @@ async function motLan(co, m, duong, sang) {
   const ten = `${co.ten} ${m.ten} ${duong} sang ${sang}`;
   const hong = [r.nut === null || r.nut > MUC.nut ? "nút" : "", r.dam > MUC.dam ? "đậm" : "", m.cpu === 1 && r.nhay > MUC.nhay ? "nhảy" : "", r.phong.length > MUC.phong ? "phông" : "", r.dauTrangDoi ? "đầu trang" : "", r.mo > MUC.mo[m.ten] ? "mờ lâu" : ""].filter(Boolean);
   if (hong.length) loi.push(`${ten}: ${hong.map((h) => (h === "nhảy" ? `nhảy ở ${r.nhayO}` : h === "đậm" ? `đậm ở «${r.damO}»` : h)).join(", ")}`);
-  console.log(`${hong.length ? "TRƯỢT" : "ổn   "} ${ten}: nút ${r.nut} ms, chữ ${r.chu} ms, đậm lúc thay ${r.dam}, mờ quá nửa ${r.mo} ms, nhảy ${r.nhay} px, khung chậm nhất ${r.cham} ms, khung trên 34 ms: ${r.giat}, việc dài [${r.dai}], phông tải sau khi bấm [${r.phong}], đầu trang đổi ${r.dauTrangDoi}`);
+  console.log(`${hong.length ? "TRƯỢT" : "ổn   "} ${ten}: nút ${r.nut} ms, chữ ${r.chu} ms, dữ liệu máy chủ vào trang ${r.may} ms, đậm lúc thay ${r.dam}, mờ quá nửa ${r.mo} ms, nhảy ${r.nhay} px, khung chậm nhất ${r.cham} ms, khung trên 34 ms: ${r.giat}, việc dài [${r.dai}], phông tải sau khi bấm [${r.phong}], đầu trang đổi ${r.dauTrangDoi}`);
 }
 
 /** Bấm qua lại năm lần liền: khung chậm nhất và trạng thái cuối. */

@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
+import { useLocale } from "next-intl";
 import { giuChu } from "@/i18n/giu_cho";
 import NutGui from "@/components/ui/NutGui";
 import { boMaMoi, DO_DAI_MA_MOI, trangThaiGo } from "@/lib/thanh_vien/ma_moi";
@@ -17,7 +18,7 @@ export default function OMaMoi(p: {
   chu: Record<"nay" | "kia", Record<"dem" | "du" | "ky_tu_la" | "thua", string>>;
   macDinh?: string;
 }) {
-  const id = useId();
+  const id = useId(), l = useLocale();
   const [ma, datMa] = useState(() => boMaMoi(p.macDinh ?? ""));
   const tt = trangThaiGo(ma);
   const loi = tt === "ky_tu_la" || tt === "thua";
@@ -34,7 +35,7 @@ export default function OMaMoi(p: {
         />
         <span className="hint" id={`${id}-goi-y`}>{p.goiY}</span>
         <span className={loi ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite" data-trang-thai={tt}>
-          {tt === "rong" ? "" : giuChu(nay, kia)}
+          {tt === "rong" ? "" : giuChu(nay, kia, l)}
         </span>
       </div>
       <NutGui className="btn btn-primary" disabled={tt !== "du"}>{p.nut}</NutGui>

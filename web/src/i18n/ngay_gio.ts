@@ -19,5 +19,5 @@ export function ngayGio(locale: string, kieu: Kieu | ((l: string) => Kieu)): Nga
     if (!m) san.set(l, (m = new Intl.DateTimeFormat(l === "vi" ? "vi-VN" : "en-GB", typeof kieu === "function" ? kieu(l) : kieu)));
     return m.format(new Date(d));
   };
-  return Object.assign(f, { giu: (d: Ngay) => giuChu(f(d), f(d, ngonNguKia(locale))) });
+  return Object.assign(f, { giu: (d: Ngay) => giuChu(f(d), f(d, ngonNguKia(locale)), locale) });
 }
