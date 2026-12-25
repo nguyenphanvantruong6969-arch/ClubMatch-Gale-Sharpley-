@@ -1,25 +1,26 @@
 /* ClubMatch web: design tokens ("The Open Ledger"). Source of truth: DESIGN.md (repo root).
    W0-L1 copies this file to web/app/tokens.css and maps it into Tailwind's @theme.
-   GG2 (Truong, 2026-12-24; replaces the pure grey of PX9): Google's layered white. Neutral tones carry a trace of the logo clay
-   (material-color-utilities 0.4.0, SchemeNeutral, seed #c67352); depth comes from the tones, not from shadows.
+   PM1 (Truong, 2026-12-25: «find premium upgrade to make website look more premium. Apply design law from apple»; replaces GG2's clay-tinted
+   white): warm neutrals in the roles of Radix Colors `sand` (our own values, no package). Clay is for emphasis only; depth comes from the tones.
    Tier 1 = literal palette, tier 2 = semantic roles. Components read tier 2 only. */
 
 :root {
   color-scheme: light;
 
   /* Tier 1: palette (OKLCH canonical; hex in comments) */
-  --c-surface:         oklch(0.9840 0.0080 36.6);  /* #fff8f6  canvas */
+  --c-surface:         oklch(0.9763 0.0029 84.6);  /* #f8f7f5  canvas */
   --c-lowest:          oklch(1.0000 0.0000 0.0);   /* #ffffff  main sheet, inputs */
-  --c-low:             oklch(0.9665 0.0095 41.9);  /* #faf2ef */
-  --c-container:       oklch(0.9488 0.0091 34.3);  /* #f4ecea  side panels, table heads, quiet notices */
-  --c-high:            oklch(0.9315 0.0102 32.5);  /* #efe6e4  dialogs, hover on container */
-  --c-highest:         oklch(0.9152 0.0097 41.9);  /* #e9e1de */
-  --c-on-surface:      oklch(0.2252 0.0051 39.4);  /* #1e1b1a  text */
-  --c-on-variant:      oklch(0.3974 0.0064 48.6);  /* #4a4644  muted text */
-  --c-outline:         oklch(0.5706 0.0080 39.4);  /* #7c7674  control borders */
-  --c-outline-variant: oklch(0.8285 0.0083 36.5);  /* #ccc5c3  dividers */
-  --c-tonal:           oklch(0.9171 0.0277 40.2);  /* #f5ded6  secondary-container: selected, second button */
-  --c-on-tonal:        oklch(0.3981 0.0237 38.1);  /* #53433e */
+  --c-low:             oklch(0.9621 0.0034 67.8);  /* #f4f2f0 */
+  --c-container:       oklch(0.9528 0.0046 78.3);  /* #f1efec  side panels, table heads, quiet notices */
+  --c-high:            oklch(0.9292 0.0063 75.4);  /* #eae7e3  dialogs, hover on container */
+  --c-highest:         oklch(0.9046 0.0075 80.7);  /* #e2dfda */
+  --c-on-surface:      oklch(0.2236 0.0049 67.6);  /* #1d1b19  text */
+  --c-on-variant:      oklch(0.4444 0.0096 73.6);  /* #57534e  muted text */
+  --c-outline:         oklch(0.5756 0.0097 67.6);  /* #7d7873  control borders */
+  --c-outline-variant: oklch(0.8901 0.0081 73.7);  /* #dedad5  dividers */
+  --c-tonal:           oklch(0.9322 0.0063 75.4);  /* #ebe8e4  second button: neutral */
+  --c-on-tonal:        oklch(0.2790 0.0070 67.5);  /* #2b2825 */
+  --c-selected:        oklch(0.9487 0.0163 46.6);  /* #f8ebe5  the clay wash: means "selected" only */
   --c-clay:         oklch(0.640 0.115 42);   /* #c67352  logo; large graphics only */
   --c-clay-deep:    oklch(0.520 0.120 40);   /* #a14d2f   5.4:1 */
   --c-clay-deeper:  oklch(0.470 0.115 40);
@@ -49,8 +50,8 @@
   --action:           var(--c-clay-deep);
   --action-hover:     var(--c-clay-deeper);
   --on-action:        var(--c-lowest);
-  --action-edge:      var(--c-clay-deeper);   /* viền nút đầy: đậm hơn nền nút */
-  --selected:         var(--c-tonal);
+  --action-edge:      var(--c-clay-deeper);   /* PM1: nút đầy không còn viền; token giữ cho bài canh GG2 */
+  --selected:         var(--c-selected);
   --ok:               var(--c-moss);
   --ok-wash:          var(--c-moss-wash);
   --draw:             var(--c-gold);       /* Gold Is the Draw: lottery numbers only */
@@ -123,6 +124,7 @@
   --c-outline-variant: oklch(0.3974 0.0064 48.6);  /* #4a4644 */
   --c-tonal:           oklch(0.3981 0.0237 38.1);  /* #53433e */
   --c-on-tonal:        oklch(0.9171 0.0277 40.2);  /* #f5ded6 */
+  --c-selected:        oklch(0.3981 0.0237 38.1);  /* #53433e  as before PM1 */
   --c-clay:         oklch(0.700 0.115 42);
   --c-clay-deep:    oklch(0.780 0.105 45);
   --c-clay-deeper:  oklch(0.840 0.090 45);

@@ -7,7 +7,7 @@ export const MAC_DINH: CheDo = "light";
 export const TEN_COOKIE = "cm_theme";
 export const DONG_CHE_DO = `${TEN_COOKIE}=`;
 /** Màu thanh địa chỉ của trình duyệt (theme-color) theo chế độ; khớp --c-surface của từng bộ token. */
-export const MAU_THANH: Record<CheDo, string> = { light: "#fff8f6", dark: "#161312" };
+export const MAU_THANH: Record<CheDo, string> = { light: "#f8f7f5", dark: "#161312" };
 /** Thời gian chuyển mượt (ms); khớp `.doi-giao-dien` trong globals.css. */
 export const THOI_GIAN_CHUYEN = 350;
 

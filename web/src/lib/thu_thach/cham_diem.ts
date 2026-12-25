@@ -5,6 +5,12 @@
 import type { Kq, Rest } from "../db/rest";
 import type { DongCsv, TrangThaiDiem } from "./diem";
 
+/** GL4: câu báo khi không bỏ câu / nhập điểm được: chưa đến lúc hay đã qua. Đang trong giai đoạn chấm thì không báo. */
+export function khoaCham(phase: string): "khoaChuaDen" | "khoaGiaiDoan" | null {
+  if (phase === "OPEN" || phase === "CLOSED" || phase === "DEMAND_REVIEW") return null;
+  return phase === "SETUP" || phase === "PRECHECK" ? "khoaChuaDen" : "khoaGiaiDoan";
+}
+
 export interface DongBangDiem {
   membership_id: string | null; student_code: string | null; full_name: string; class_name: string | null;
   attempt_no: number | null; final_score: number | null; source: "auto" | "manual" | "import" | null; status: TrangThaiDiem;
