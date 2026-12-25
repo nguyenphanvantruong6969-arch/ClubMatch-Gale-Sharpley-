@@ -13,7 +13,18 @@ function* tep(d: string): Generator<string> {
   }
 }
 const moi = new Map([...tep(SRC)].map((p) => [p, readFileSync(p, "utf8")]));
-const laKhach = (s: string) => /^\s*(?:(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)\s*)*["']use client["']/.test(s);
+/** `s` mở đầu bằng chỉ thị "use client" (sau khoảng trắng và chú thích đầu tệp)? Quét tuyến tính, không regex quay lui (ReDoS). */
+function laKhach(s: string): boolean {
+  let i = 0;
+  for (;;) {
+    const c = s[i];
+    if (c === " " || c === "\t" || c === "\n" || c === "\r") i++;
+    else if (c === "/" && s[i + 1] === "/") { i += 2; while (i < s.length && s[i] !== "\n") i++; }
+    else if (c === "/" && s[i + 1] === "*") { i += 2; const e = s.indexOf("*/", i); i = e === -1 ? s.length : e + 2; }
+    else break;
+  }
+  return s.startsWith('"use client"', i) || s.startsWith("'use client'", i);
+}
 
 /** Tệp mà `p` nhập (chỉ trong src, bỏ `import type`). */
 function nhap(p: string, s: string): string[] {
