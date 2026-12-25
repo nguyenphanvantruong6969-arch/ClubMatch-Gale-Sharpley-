@@ -15,6 +15,13 @@
 - Phiếu không còn sửa được sau khi đóng cổng, kể cả bấm đúng lúc đóng (migration `20261227100000_gl5_khoa_dong_cong.sql`, chờ duyệt chạy trên Neon chính).
 - `web/src/lib/db/rest.ts`, `web/src/lib/hoc_ky/du_lieu.ts`, `web/src/lib/phan_bo/chay.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/messages/{vi,en}.json`, `.github/workflows/web.yml`. Chi tiết: `docs/ke_hoach/web/GL5_KHOP_KET_QUA.md`.
 - Tests: `tests/test_gl5_khop_nhieu_bo.py`, `tests/test_gl5_dong_thoi.py`, `web/tests/gl5_url_dai.test.ts`, `web/tests/gl5_bai_chua_cham.test.ts`, `web/tests/sua_f1_web.test.ts`.
+## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 2
+
+- Quản trị nền tảng phải đang mở khoá khẩn thì mới xếp, mở / đóng / công bố vòng 2 và cơ hội 2, và tải bản xuất nghiên cứu của một trường (luật LT4). Trước đây bốn chỗ này chỉ hỏi «có phải quản trị nền tảng không».
+- Đọc tay cả 177 hàm quyền cao mà người đăng nhập gọi được, 34 tệp server action và các route API; đo giới hạn thử đăng nhập trên nhánh thử. Kết quả: `docs/ke_hoach/web/GL3_DOT_2_HAM_VA_DANG_NHAP.md`.
+- Migration `web/neon/migrations/20261226130000_gl3_pa_mo_khoa.sql` (chưa chạy trên Neon chính), `.github/workflows/web.yml`.
+- Tests: `tests/test_gl3_pa_mo_khoa.py`.
+
 ## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 1
 
 - Đóng cổng `POST /api/engine/run`: không cần đăng nhập mà mỗi lần gọi chạy cả động cơ, nên ai cũng tiêu được hạn mức máy chủ. Giao diện không dùng cổng này. Mặc định trả 404; chỉ mở khi đặt `W0_DO_SPIKE=1` để đo.
