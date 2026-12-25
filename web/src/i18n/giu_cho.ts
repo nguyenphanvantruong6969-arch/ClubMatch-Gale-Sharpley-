@@ -27,7 +27,7 @@ export function giuChu(chu: ReactNode, kia: string | null | undefined): ReactNod
 
 /** Đoạn văn vẽ cả hai bản, bản kia ẩn (`chu-b`: không đọc, không focus, không bấm được). */
 function giuDoan(chu: ReactNode, kia: ReactNode): ReactNode {
-  return createElement("chu-n", null, createElement("chu-t", null, chu), createElement("chu-b", { "aria-hidden": true, inert: true }, kia));
+  return createElement("chu-n", null, createElement("chu-t", null, chu), createElement("chu-b", { "aria-hidden": "true", inert: true }, kia));
 }
 
 type ThamSo = Record<string, string | number | Date | ((c: ReactNode) => ReactNode)>;
@@ -65,7 +65,7 @@ export function coGiu<T>(t: T, kia: unknown = null, l = "vi"): CoGiu<T> {
   moi.long = moi as unknown as Dich;
   moi.o = (x) => (x === l ? moi : banKia);
   moi.ghep = (f) => giuChu(f(moi, l), khac ? f(banKia, ngonNguKia(l)) : null);
-  moi.chon = (f) => createElement("chu-c", { "aria-hidden": true, "data-chu": [...f(moi), ...f(banKia)].join("\n") });
+  moi.chon = (f) => createElement("chu-c", { "aria-hidden": "true", "data-chu": [...f(moi), ...f(banKia)].join("\n") });
   moi.doan = (f) => (khac ? giuDoan(f(moi, l), f(banKia, ngonNguKia(l))) : f(moi, l));
   moi.rawKia = (khoa) => (co(khoa) ? khac!.raw(khoa) : undefined);
   moi.giuRaw = (khoa) => giuChu(goc.raw(khoa) as string, co(khoa) ? String(khac!.raw(khoa)) : null);

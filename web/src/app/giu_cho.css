@@ -20,6 +20,9 @@ chu-b { display: none; }
 /* Ô chọn và nút tròn đứng trước chữ: chữ xuống dòng thì thẳng hàng bên cạnh, không rơi xuống dưới. */
 label > :is(input[type="checkbox"], input[type="radio"]) ~ chu-n { max-inline-size: calc(100% - 2.25rem); vertical-align: top; }
 
+/* Nhãn chỉ có ở một ngôn ngữ: vẫn dựng để giữ chỗ, nhưng ẩn. */
+.chip[data-an] { visibility: hidden; }
+
 /* `.chon-giu` bọc một <select> đứng một mình; trong `.field` thì đặt `t.chon` ở nhãn. */
 .chon-giu { display: inline-grid; > select { inline-size: 100%; } }
 

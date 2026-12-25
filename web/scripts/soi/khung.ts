@@ -52,7 +52,9 @@ async function dung(ten: string, canh: ReactNode | (() => ReactNode | Promise<Re
     if (moi === than) throw new Error(`[soi] ${ten}: không có hàng gấp "${m}"`);
     than = moi;
   }
-  if (than.includes("[object Object]")) throw new Error(`[soi] ${ten}: có phần tử bị ghép vào chuỗi`);
+  // `href="[object Object]"` là liên kết giả của thiet_lap.ts, không phải lỗi.
+  const vat = than.search(/(?<!href=")\[object Object\]/);
+  if (vat >= 0) throw new Error(`[soi] ${ten}: có phần tử bị ghép vào chuỗi: ${than.slice(Math.max(0, vat - 120), vat + 40)}`);
   const { lop, lk } = css();
   mkdirSync(RA, { recursive: true });
   writeFileSync(join(RA, `${ten}_${lang}.html`),

@@ -12,7 +12,7 @@ const MAY = [{ ten: "thường", cpu: 1 }, { ten: "chậm", cpu: 4, mang: { offl
 /** Máy chậm chỉ đo trang nhiều phần tử nhất và trang nhiều chữ nhất, để cả lượt đo khoảng một phút. */
 const TRANG = [["/", "/en", true], ["/quyen-rieng-tu", "/en/privacy", true], ["/demo", "/en/demo"], ["/hoi-dap", "/en/faq"]];
 /** Nút phản ứng (ms); độ đậm của chữ lúc thay (0 tới 1); bước nhảy của một khối trong một khung (px, máy thường); phông tải sau khi bấm; chữ mờ quá nửa trong bao lâu (ms). */
-const MUC = { nut: 100, dam: 0.2, nhay: 12, phong: 0, mo: { thường: 350, chậm: 650 } };
+const MUC = { nut: 100, dam: 0.2, nhay: 1, phong: 0, mo: { thường: 350, chậm: 650 } };
 
 const may = await chromium.launch();
 const loi = [];
@@ -35,13 +35,16 @@ const nut = async (t, l) => {
 const ghi = (t) => t.evaluate(() => {
   const mang = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
   const thay = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
-  const khoi = [...document.querySelectorAll("main *")].filter((e) => mang(e) && thay(e) && !e.closest("svg, option, script")).slice(0, 80);
-  const dam = (e) => { let o = 1; for (let x = e; x; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return o; };
+  // Chữ nằm trong ô giữ chỗ (chu-n, chu-t): lấy phần tử có khung gần nhất. Bỏ bản ẩn của ngôn ngữ kia.
+  const khung = (e) => { let x = e; while (x && getComputedStyle(x).display === "contents") x = x.parentElement; return x; };
+  const khoi = [...new Set([...document.querySelectorAll("main *")].filter((e) => mang(e) && !e.closest("svg, option, script, chu-b")).map(khung))].filter(thay).slice(0, 80);
+  // Độ đậm: độ mờ của mọi lớp bọc nhân độ trong của màu chữ (chữ trong nút mờ bằng màu).
+  const dam = (e) => { let o = Number(/\/ ([\d.]+)\)$/.exec(getComputedStyle(e).color)?.[1] ?? 1); for (let x = e; x; x = x.parentElement) o *= Number(getComputedStyle(x).opacity); return o; };
   const g = (window.__g = { khung: [], dai: [], phong: [], doi: [], bam: 0, chay: true });
   const nutChon = () => [...document.querySelectorAll(".lang-switch a[aria-current=true]")].map((a) => a.lang).join();
   addEventListener("pointerdown", () => { g.bam ||= performance.now(); g.nut0 ??= nutChon(); }, { capture: true });
   // Chữ thay trong một khung: đọc độ đậm ngay lúc đó, trước khi vẽ.
-  new MutationObserver((ds) => { const d = ds.find((x) => x.type === "characterData" && khoi.includes(x.target.parentElement)); if (d) g.doi.push({ t: performance.now(), dam: Math.max(...khoi.filter((e) => e.isConnected).slice(0, 25).map(dam)) }); })
+  new MutationObserver((ds) => { const d = [...new Set(ds.map((x) => x.target.parentElement).filter((e) => e && !e.closest("chu-b")).map(khung))].filter((e) => khoi.includes(e)).slice(0, 25); if (d.length) g.doi.push({ t: performance.now(), dam: Math.max(...d.map(dam)) }); })
     .observe(document.querySelector("main"), { characterData: true, subtree: true });
   try { new PerformanceObserver((l) => g.dai.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: "longtask" }); } catch {}
   const dauTrang = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")];

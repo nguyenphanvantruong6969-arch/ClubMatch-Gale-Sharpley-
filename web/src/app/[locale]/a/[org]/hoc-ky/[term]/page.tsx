@@ -209,14 +209,14 @@ export default async function Page({ params, searchParams }: {
                               action={xoaBuoi}
                               an={{ locale, org, term, orgId: hocKy.org_id, id: b.id }}
                               nhan={{
-                                xoa: t("chung.xoa"),
-                                xacNhan: t("chiTiet.xoaHan"),
-                                huy: t("chung.huy"),
-                                cauHoi: cauHoiXoaBuoi(
+                                xoa: t.giu("chung.xoa"),
+                                xacNhan: t.giu("chiTiet.xoaHan"),
+                                huy: t.giu("chung.huy"),
+                                cauHoi: t.ghep((t) => cauHoiXoaBuoi(
                                   { xoaBuoiHoi: t.raw("chiTiet.xoaBuoiHoi") as string, xoaBuoiHoiCoClb: t.raw("chiTiet.xoaBuoiHoiCoClb") as string },
                                   b.label,
                                   d.clb.filter((c) => c.day_id === b.id).length,
-                                ),
+                                )),
                               }}
                             />
                           )}

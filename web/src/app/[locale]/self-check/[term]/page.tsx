@@ -61,8 +61,8 @@ export default async function Page({ params }: { params: Promise<{ term: string 
             {d.muoi && <p>{t.doan((t) => <>{t("hatGiong.muoi")} <code className="ma-dai">{d.muoi}</code></>)}</p>}
             {d.cam_ket && d.muoi ? (
               <KiemCamKet hatGiong={d.hat_giong} termId={term} muoi={d.muoi} camKet={d.cam_ket}
-                nhan={{ dangTinh: t("hatGiong.dangTinh"), khop: t("hatGiong.khop"), lech: t("hatGiong.lech"),
-                  khongTinhDuoc: t("hatGiong.khongTinhDuoc") }} />
+                nhan={{ dangTinh: t.giu("hatGiong.dangTinh"), khop: t.giu("hatGiong.khop"), lech: t.giu("hatGiong.lech"),
+                  khongTinhDuoc: t.giu("hatGiong.khongTinhDuoc") }} />
             ) : null}
           </>
         ) : (

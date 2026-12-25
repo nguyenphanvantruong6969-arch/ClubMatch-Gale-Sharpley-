@@ -1,5 +1,6 @@
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
+import { ngonNguKia } from "@/i18n/giu_cho";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import OMaMoi from "@/components/thanh_vien/OMaMoi";
 import { layPhien } from "@/lib/auth/phien";
@@ -26,6 +27,7 @@ export default async function Page({ searchParams }: {
   const p = await layPhien();
   const daDangNhap = !("loi" in p);
   const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? th.giu(th.has(`loi.${sp.loi}` as never) ? `loi.${sp.loi}` as never : "loi.loi_chung") : null;
+  const chuGo = (l: string) => { const x = t.o(l); return { dem: x.raw("dem") as string, du: x("du"), ky_tu_la: x("kyTuLa"), thua: x("thua") }; };
   return (
     <div className="wrap page auth-page">
       <div className="page-head">
@@ -37,7 +39,7 @@ export default async function Page({ searchParams }: {
       <form action={daDangNhap ? thamGiaAction : nhoMaRoiDangNhap} className="consent-form">
         <input type="hidden" name="locale" value={locale} />
         <OMaMoi nhan={t.giu("ma")} goiY={t.giu("maHint")} nut={daDangNhap ? t.giu("nut") : t.giu("nutDangNhap")} macDinh={ma}
-          chu={{ dem: t.raw("dem") as string, du: t("du"), kyTuLa: t("kyTuLa"), thua: t("thua") }} />
+          chu={{ nay: chuGo(locale), kia: chuGo(ngonNguKia(locale)) }} />
       </form>
     </div>
   );

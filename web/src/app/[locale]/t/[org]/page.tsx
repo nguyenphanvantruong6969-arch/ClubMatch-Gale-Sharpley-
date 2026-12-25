@@ -102,7 +102,7 @@ export default async function Page({ params, searchParams }: {
             tangCho: (c) => c.capacity !== null && <TangCho locale={locale} action={tangChoAction} an={{ locale, org }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={cau.get(c.id)} />,
             gioiThieu: gtKq?.ok ? (c, gon) => (
               <GioiThieuForm action={luuGioiThieu} clubId={c.id} locale={locale} org={org} moTa={c.description ?? ""} gt={gt.get(c.id)}
-                nhan={gon ? { ...nhanGt, tieuDe: t("giaoVien.gioiThieu.ngan") } : nhanGt} gon={gon ? c.name : undefined} />
+                nhan={gon ? { ...nhanGt, tieuDe: t.giu("giaoVien.gioiThieu.ngan") } : nhanGt} gon={gon ? c.name : undefined} />
             ) : undefined,
             phieu: (c) => (
               <PhieuThietLapForm

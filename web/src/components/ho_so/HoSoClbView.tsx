@@ -46,7 +46,7 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
             <div className="row-actions"><NutGui className="btn btn-secondary">{tt.giu("luuSua")}</NutGui></div>
           </form>
           <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
-            nhan={{ xoa: tt("xoa"), xacNhan: tt("xacNhanXoa"), huy: tt("huy"), cauHoi: tt("cauHoiXoa") }} />
+            nhan={{ xoa: tt.giu("xoa"), xacNhan: tt.giu("xacNhanXoa"), huy: tt.giu("huy"), cauHoi: tt.giu("cauHoiXoa") }} />
         </details>
       )}
     </>
@@ -133,7 +133,7 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
               {d.ky.length > 1 && (
                 <div className="row-actions">
                   <XoaCoXacNhan action={tachHoSoAction} an={an}
-                    nhan={{ xoa: tt("tach"), xacNhan: tt("xacNhanTach"), huy: tt("huy"), cauHoi: tt("cauHoiTach") }} />
+                    nhan={{ xoa: tt.giu("tach"), xacNhan: tt.giu("xacNhanTach"), huy: tt.giu("huy"), cauHoi: tt.giu("cauHoiTach") }} />
                 </div>
               )}
             </div>

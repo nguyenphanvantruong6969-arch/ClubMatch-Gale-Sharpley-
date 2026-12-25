@@ -3,6 +3,7 @@ import LienKet from "@/components/LienKet";
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
+import { ngonNguKia } from "@/i18n/giu_cho";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import NhapCsv from "@/components/thu_thach/NhapCsv";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -37,7 +38,6 @@ export default async function Page({ params, searchParams }: {
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
   const tt = t.long;
-  const hh = h.long;
   const coMa = (k: string) => h.has(k as never);
   if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
@@ -62,8 +62,13 @@ export default async function Page({ params, searchParams }: {
   const phanTich = pt.ok ? pt.data : null;
   const canXem = phanTich?.items.filter((m) => m.flags.length > 0 && !m.voided).length ?? 0;
   // Chữ cho thành phần phía trình duyệt: chuỗi thô (không truyền được hàm từ máy chủ sang).
-  const chuCsv = Object.fromEntries(["tep", "dinhDang", "xemTruoc", "daGhi", "dong", "ghi"].map((k) => [k, t.raw(`csv.${k}` as never) as string]));
-  const bangMa = Object.fromEntries(MA_CSV.map((k) => [k, h.has(`loi.${k}` as never) ? (h.raw(`loi.${k}` as never) as string) : hh("loi.loi_chung")]));
+  const chuCsv = (l: string) => {
+    const [tl, hl] = [t.long.o(l), h.long.o(l)];
+    return {
+      mau: Object.fromEntries(["tep", "dinhDang", "xemTruoc", "daGhi", "dong", "ghi"].map((k) => [k, tl.raw(`csv.${k}`) as string])),
+      loi: Object.fromEntries(MA_CSV.map((k) => [k, (hl.has(`loi.${k}`) ? hl.raw(`loi.${k}`) : hl.raw("loi.loi_chung")) as string])),
+    };
+  };
 
   return (
     <div className="wrap page portal">
@@ -152,7 +157,7 @@ export default async function Page({ params, searchParams }: {
         {choCham && (
           <HangGap nhom="kq" ten={t.giu("csv.title")}>
             <p className="muted">{t.giu("csv.hint")}</p>
-            <NhapCsv chu={chuCsv} termId={hocKy.id} moTaLoi={bangMa} />
+            <NhapCsv chu={{ nay: chuCsv(locale), kia: chuCsv(ngonNguKia(locale)) }} termId={hocKy.id} />
           </HangGap>
         )}
       </div>

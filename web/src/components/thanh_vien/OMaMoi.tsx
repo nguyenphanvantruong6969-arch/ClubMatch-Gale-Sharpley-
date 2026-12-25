@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
+import { giuChu } from "@/i18n/giu_cho";
 import NutGui from "@/components/ui/NutGui";
 import { boMaMoi, DO_DAI_MA_MOI, trangThaiGo } from "@/lib/thanh_vien/ma_moi";
 
@@ -12,15 +13,15 @@ export default function OMaMoi(p: {
   nhan: ReactNode;
   goiY: ReactNode;
   nut: ReactNode;
-  chu: { dem: string; du: string; kyTuLa: string; thua: string };
+  /** Câu báo khi gõ, theo ngôn ngữ đang xem và ngôn ngữ kia (mẫu có {n}, {tong}). */
+  chu: Record<"nay" | "kia", Record<"dem" | "du" | "ky_tu_la" | "thua", string>>;
   macDinh?: string;
 }) {
   const id = useId();
   const [ma, datMa] = useState(() => boMaMoi(p.macDinh ?? ""));
   const tt = trangThaiGo(ma);
   const loi = tt === "ky_tu_la" || tt === "thua";
-  const bao = tt === "ky_tu_la" ? p.chu.kyTuLa : tt === "thua" ? p.chu.thua : tt === "du" ? p.chu.du
-    : p.chu.dem.replace("{n}", String(ma.length)).replace("{tong}", String(DO_DAI_MA_MOI));
+  const [nay, kia] = [p.chu.nay, p.chu.kia].map((c) => c[tt === "ky_tu_la" || tt === "thua" || tt === "du" ? tt : "dem"].replace("{n}", String(ma.length)).replace("{tong}", String(DO_DAI_MA_MOI)));
   return (
     <>
       <div className="field">
@@ -33,7 +34,7 @@ export default function OMaMoi(p: {
         />
         <span className="hint" id={`${id}-goi-y`}>{p.goiY}</span>
         <span className={loi ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite" data-trang-thai={tt}>
-          {tt === "rong" ? "" : bao}
+          {tt === "rong" ? "" : giuChu(nay, kia)}
         </span>
       </div>
       <NutGui className="btn btn-primary" disabled={tt !== "du"}>{p.nut}</NutGui>

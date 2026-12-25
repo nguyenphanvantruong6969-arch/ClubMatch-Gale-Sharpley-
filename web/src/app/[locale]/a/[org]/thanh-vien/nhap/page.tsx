@@ -1,6 +1,7 @@
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
+import { ngonNguKia, type Dich } from "@/i18n/giu_cho";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import NhapDanhSach, { type ChuNhap } from "@/components/thanh_vien/NhapDanhSach";
 import type { Locale } from "@/i18n/config";
@@ -19,6 +20,8 @@ const MA_LOI = [
 ];
 
 /** A7: nhập danh sách học sinh từ CSV, xem trước kèm lỗi từng dòng, rồi ghi một lần. */
+type Bo = Pick<Dich, "raw" | "has"> & ((khoa: string) => string);
+
 export default async function Page({ params }: { params: Promise<{ org: string }> }) {
   const { org } = await params;
   const locale = await getLocale();
@@ -31,22 +34,23 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const o = await p.rest.select<{ id: string; name: string }>("organization", `slug=eq.${org}&select=id,name&limit=1`);
   const truong = o.ok ? o.data?.[0] : undefined;
   if (!truong) return <TrangCan tieuDe={th.giu("khongTimThay.title")} noiDung={th.giu("khongTimThay.body")} />;
-  const n = (await getTranslations({ locale, namespace: "thanhVien.nhap" })).long;
-  const chu: ChuNhap = {
-    chonTep: n("chonTep"), dan: n("dan"), danHint: n("danHint"), doc: n("doc"), xemTruoc: n("xemTruoc"), nhap: t.raw("nhap.nhap") as string,
+  const nhap = (await getTranslations({ locale, namespace: "thanhVien.nhap" })).long;
+  const taoChu = (n: Bo, th: Bo): ChuNhap => ({
+    chonTep: n("chonTep"), dan: n("dan"), danHint: n("danHint"), doc: n("doc"), xemTruoc: n("xemTruoc"), nhap: n.raw("nhap") as string,
     dangXuLy: n("dangXuLy"), cot: n("cot"), dong: n("dong"), email: n("email"), ten: n("ten"), lop: n("lop"), ma: n("ma"), loi: n("loi"),
-    tomTat: t.raw("nhap.tomTat") as string, khongLoi: n("khongLoi"), daNhap: t.raw("nhap.daNhap") as string,
-    conLoi: t.raw("nhap.conLoi") as string, chiHien: t.raw("nhap.chiHien") as string,
-    loiMa: Object.fromEntries(MA_LOI.map((m) => [m, (th.has(`loi.${m}` as never) ? th.raw(`loi.${m}` as never) : th.raw("loi.loi_chung" as never)) as string])),
-  };
+    tomTat: n.raw("tomTat") as string, khongLoi: n("khongLoi"), daNhap: n.raw("daNhap") as string,
+    conLoi: n.raw("conLoi") as string, chiHien: n.raw("chiHien") as string,
+    loiMa: Object.fromEntries(MA_LOI.map((m) => [m, (th.has(`loi.${m}`) ? th.raw(`loi.${m}`) : th.raw("loi.loi_chung")) as string])),
+  });
+  const kia = ngonNguKia(locale);
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/thanh-vien`)}>← {t.giu("title")}</LienKet>
       <div className="page-head">
-        <h1>{n.giu("title")}</h1>
-        <p className="lede">{n("lede")}</p>
+        <h1>{nhap.giu("title")}</h1>
+        <p className="lede">{nhap.giu("lede")}</p>
       </div>
-      <NhapDanhSach orgId={truong.id} chu={chu} hanhDong={nhapAction} />
+      <NhapDanhSach orgId={truong.id} chu={taoChu(nhap, th.long)} kia={taoChu(nhap.o(kia), th.long.o(kia))} hanhDong={nhapAction} />
     </div>
   );
 }
