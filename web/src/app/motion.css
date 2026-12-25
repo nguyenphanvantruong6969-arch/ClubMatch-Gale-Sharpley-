@@ -11,8 +11,6 @@
 .chu-co-dinh > * { grid-area: 1 / 1; white-space: nowrap; }
 .chu-bong { visibility: hidden; }
 .menu-pop .chu-co-dinh { justify-items: start; }
-/* UI13: vừa đổi ngôn ngữ thì không chạy lại hiệu ứng vào trang (chỉ chữ đổi, trang đứng yên). */
-html[data-giu-yen] main > * { animation: none !important; }
 
 /* ---------- Mọi người (kể cả giảm chuyển động): chỉ đổi màu / bóng, không dịch chuyển ---------- */
 /* Skeleton cho một mục trong trang (cả trang: trang/KhungCho). PX29: vạch đặc, nhịp mờ ba lần rồi đứng yên. */
@@ -40,6 +38,9 @@ html[data-giu-yen] main > * { animation: none !important; }
   /* Trang mới vào (mỗi lần chuyển trang React gắn phần tử mới nên hiệu ứng chạy lại). Chỉ mờ dần, ngắn. */
   main > * { animation: cm-page-in 220ms var(--ease-out) backwards; }
   @keyframes cm-page-in { from { opacity: 0.4; translate: 0 6px; } }
+  /* SL1: phần tử đang dịch chuyển thành gốc toạ độ của mọi thứ `position: fixed` bên trong, nên thanh nút dính đáy rơi xuống cuối trang trong lúc trang vào. Trang có thanh đó chỉ mờ dần. */
+  main > :has(.action-bar) { animation-name: cm-page-fade; }
+  @keyframes cm-page-fade { from { opacity: 0.4; } }
 
   /* Accordion (FAQ): mở / đóng mượt bằng ::details-content + interpolate-size. */
   @supports selector(::details-content) {

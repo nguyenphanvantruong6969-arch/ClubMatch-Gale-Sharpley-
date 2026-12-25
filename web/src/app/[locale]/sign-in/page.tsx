@@ -1,6 +1,6 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { cookies } from "next/headers";
-import { setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getPathname } from "@/i18n/navigation";
@@ -16,21 +16,18 @@ import { chuanHoaMaMoi, COOKIE_MA, thamGia } from "@/lib/thanh_vien/du_lieu";
 const DICH = { truong: "/register-school", "phu-huynh": "/parent" } as const;
 type Tu = keyof typeof DICH;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/sign-in");
 }
 
 export default async function Page({
-  params,
   searchParams,
 }: {
-  params: Promise<{ locale: string }>;
   searchParams: Promise<{ auth_error?: string; tu?: string }>;
 }) {
-  const { locale } = await params;
+  const locale = await getLocale();
   const { auth_error, tu } = await searchParams;
-  setRequestLocale(locale);
 
   let user = await currentUser();
   // B9: mã mời đã nhớ (cookie) được dùng ngay cả khi người dùng đã có cổng; route xoá cookie rồi quay lại trang này.
@@ -62,30 +59,26 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
   return (
     <div className="wrap page auth-page">
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
-      {tu && !signedInEmail && <p role="status">{t(`tu.${tu}`)}</p>}
+      {tu && !signedInEmail && <p role="status">{t.giu(`tu.${tu}`)}</p>}
       {signedInEmail ? (
         <>
           <p className="note" role="status">
-            {t("noSchool", { email: signedInEmail })}
+            {t.giu("noSchool", { email: signedInEmail })}
           </p>
           <p className="row-actions">
-            <Link href="/join" className="btn btn-primary">{t("nhapMaMoi")}</Link>
-            <Link href="/parent" className="link-btn">{t("laPhuHuynh")}</Link>
-            <Link href="/register-school" className="link-btn">{t("dangKyTruong")}</Link>
+            <Link href="/join" className="btn btn-primary">{t.giu("nhapMaMoi")}</Link>
+            <Link href="/parent" className="link-btn">{t.giu("laPhuHuynh")}</Link>
+            <Link href="/register-school" className="link-btn">{t.giu("dangKyTruong")}</Link>
           </p>
         </>
       ) : (
         <>
           <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
-          <p className="muted small auth-khac">
-            {t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link>
-          </p>
-          <p className="muted small" hidden={tu === "truong"}>
-            {t("laQuanTri")} <Link href="/register-school">{t("dangKyTruong")}</Link>
-          </p>
+          <p className="muted small auth-khac">{t.doan((t) => <>{t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link></>)}</p>
+          <p className="muted small" hidden={tu === "truong"}>{t.doan((t) => <>{t("laQuanTri")} <Link href="/register-school">{t("dangKyTruong")}</Link></>)}</p>
         </>
       )}
     </div>

@@ -2,15 +2,10 @@
 import { createElement, type ReactNode } from "react";
 import { createTranslator } from "next-intl";
 import { vi } from "vitest";
-import en from "../../messages/en.json";
-import viMsg from "../../messages/vi.json";
-import { kho } from "./gia";
-
-const bo = (lang: string) => (lang === "en" ? en : viMsg);
+import { boTinNhan as bo, kho } from "./gia";
 
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
   getLocale: async () => kho().lang,
   getMessages: async (o?: { locale?: string }) => bo(o?.locale ?? kho().lang),
   getTranslations: async (o?: string | { locale?: string; namespace?: string }) => {

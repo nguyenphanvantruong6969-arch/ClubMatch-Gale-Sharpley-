@@ -1,6 +1,7 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { diemDanhHoAction, duyetNhapAction, guiNhapAction } from "@/app/[locale]/cong-cu-clb/actions";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -17,25 +18,25 @@ import { NOI_DUNG_MAX, TIEU_DE_MAX } from "@/lib/thong_bao_clb/du_lieu";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
 /** QL4: trưởng / phó CLB điểm danh hộ (hôm nay và 7 ngày trước) và soạn nháp thông báo cho giáo viên duyệt. */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
-  setRequestLocale(locale);
+  const { org } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/s/[org]", org);
   const t = await getTranslations({ locale, namespace: "hocKy.ban" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const d = await getTranslations({ locale, namespace: "diemDanh" });
-  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return khong;
   const sp = await searchParams;
@@ -49,9 +50,9 @@ export default async function Page({ params, searchParams }: {
   const chung = x ? <>{an("locale", locale)}{an("org", org)}{an("club", x.clb.id)}{an("ngay", x.ngay)}{an("trang", "ban")}</> : null;
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veCong")}</LienKet>
       <div className="page-head">
-        <h1>{x ? x.clb.name : t("trangTieuDe")}</h1>
+        <h1>{x ? x.clb.name : t.giu("trangTieuDe")}</h1>
       </div>
       <ThongBaoForm locale={locale} flash={docFlash(sp)} />
       {ds.length > 1 && (
@@ -62,39 +63,39 @@ export default async function Page({ params, searchParams }: {
           ))}
         </nav>
       )}
-      {!x ? <p>{t("khongConVaiTro")}</p> : (
+      {!x ? <p>{t.giu("khongConVaiTro")}</p> : (
         <>
           <div className="hai-cot">
           <div className="cot-chinh">
           <section className="section" aria-labelledby="ghi">
             <div className="dau-buoi">
-              <h2 id="ghi">{ngayThu(x.ngay, locale)}</h2>
+              <h2 id="ghi">{t.ghep((_, l) => ngayThu(x.ngay, l))}</h2>
               <details className="gy-mo">
-                <summary>{d("doiNgay")}</summary>
+                <summary>{d.giu("doiNgay")}</summary>
                 <form method="get" className="form-row">
                   <input type="hidden" name="clb" value={x.clb.id} />
-                  <label htmlFor="ban-ngay">{d("ngay")}</label>
+                  <label htmlFor="ban-ngay">{d.giu("ngay")}</label>
                   <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
-                  <button className="link-btn" type="submit">{d("chonNgay")}</button>
+                  <button className="link-btn" type="submit">{d.giu("chonNgay")}</button>
                 </form>
               </details>
             </div>
-            {x.gv_da_ghi ? <p>{t("gvDaGhi", { ngay: ngayHien(x.ngay, locale) })}</p> : (
+            {x.gv_da_ghi ? <p>{t.ghep((t, l) => t("gvDaGhi", { ngay: ngayHien(x.ngay, l) }))}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>
                 {chung}
                 <div className="table-wrap bang-du bang-dd">
                   <table className="progress-table">
-                    <caption className="visually-hidden">{t("diemDanhHo")}</caption>
+                    <caption className="visually-hidden">{t.giu("diemDanhHo")}</caption>
                     <thead>
                       <tr>
-                        <th scope="col">{d("cot.ten")}</th>
-                        {TRANG_THAI_DD.map((s) => <th key={s} scope="col">{d(`cotTrangThai.${s}`)}</th>)}
+                        <th scope="col">{d.giu("cot.ten")}</th>
+                        {TRANG_THAI_DD.map((s) => <th key={s} scope="col">{d.giu(`cotTrangThai.${s}`)}</th>)}
                       </tr>
                     </thead>
                     <tbody>
                       {x.hoc_sinh.map((hs) => (
                         <tr key={hs.membership_id}>
-                          <th scope="row">{hs.ten || t("khongTen")}<span className="ten-phu">{hs.lop}</span></th>
+                          <th scope="row">{hs.ten || t.giu("khongTen")}<span className="ten-phu">{hs.lop}</span></th>
                           {TRANG_THAI_DD.map((s) => (
                             <td key={s}>
                               <label className="o-chon">
@@ -108,26 +109,26 @@ export default async function Page({ params, searchParams }: {
                     </tbody>
                   </table>
                 </div>
-                <div className="row-actions"><NutGui className="btn btn-primary">{d("luu")}</NutGui></div>
+                <div className="row-actions"><NutGui className="btn btn-primary">{d.giu("luu")}</NutGui></div>
               </form>
             )}
           </section>
           </div>
           <div className="cot-phu">
           <div className="hang-gap-ds">
-          <HangGap nhom="ban" ten={t("nhapTieuDe")} tinhTrang={x.nhap.length > 0 ? t("soChoDuyet", { n: x.nhap.length }) : undefined}>
-            <p className="muted">{t("nhapMoTa")}</p>
+          <HangGap nhom="ban" ten={t.giu("nhapTieuDe")} tinhTrang={x.nhap.length > 0 ? t.giu("soChoDuyet", { n: x.nhap.length }) : undefined}>
+            <p className="muted">{t.giu("nhapMoTa")}</p>
             <form action={guiNhapAction} className="form-grid">
               {chung}
               <div className="field">
-                <label htmlFor="tieu_de">{t("tieuDeNhan")}</label>
+                <label htmlFor="tieu_de">{t.giu("tieuDeNhan")}</label>
                 <input id="tieu_de" name="tieu_de" type="text" required maxLength={TIEU_DE_MAX} />
               </div>
               <div className="field">
-                <label htmlFor="noi_dung">{t("noiDungNhan")}</label>
+                <label htmlFor="noi_dung">{t.giu("noiDungNhan")}</label>
                 <textarea id="noi_dung" name="noi_dung" required maxLength={NOI_DUNG_MAX} rows={4} />
               </div>
-              <div className="row-actions"><NutGui className="btn btn-secondary">{t("guiNhap")}</NutGui></div>
+              <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("guiNhap")}</NutGui></div>
             </form>
             {x.nhap.length > 0 && (
               <ul className="notice-list">
@@ -135,10 +136,10 @@ export default async function Page({ params, searchParams }: {
                   <li key={n.id} className="notice-item">
                     <p className="notice-text"><strong>{n.tieu_de}</strong></p>
                     <p className="giu-dong">{n.noi_dung}</p>
-                    <p className="muted">{t("choDuyet")}</p>
+                    <p className="muted">{t.giu("choDuyet")}</p>
                     <form action={duyetNhapAction} className="notice-actions">
                       {chung}{an("nhap", n.id)}{an("gui", "0")}
-                      <NutGui className="link-btn">{t("rut")}</NutGui>
+                      <NutGui className="link-btn">{t.giu("rut")}</NutGui>
                     </form>
                   </li>
                 ))}

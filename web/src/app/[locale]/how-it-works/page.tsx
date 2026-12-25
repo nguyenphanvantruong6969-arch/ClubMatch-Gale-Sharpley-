@@ -1,6 +1,5 @@
-import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { use } from "react";
+import { useTranslations } from "@/i18n/dich";
+import { getLocale } from "next-intl/server";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import { ClbLazy, SoSanhLazy } from "@/components/trang/MoPhongLazy";
 import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
@@ -10,8 +9,8 @@ import { pageMetadata } from "@/lib/seo";
 
 const STEPS = ["s1", "s2", "s3", "s4"] as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return pageMetadata(locale, "/how-it-works");
 }
 
@@ -21,29 +20,25 @@ function StepOneDetail() {
   const types = t.raw("types") as Array<{ name: string; body: string }>;
   return (
     <>
-      <p>{t("typesLead")}</p>
+      <p>{t.giu("typesLead")}</p>
       <ul className="flow-list">
-        {types.map((ty) => (
-          <li key={ty.name}>
-            <strong>{ty.name}:</strong> {ty.body}
-          </li>
+        {types.map((_, i) => (
+          <li key={i}>{t.doan((t) => { const ty = (t.raw("types") as typeof types)[i]; return <><strong>{ty.name}:</strong> {ty.body}</>; })}</li>
         ))}
       </ul>
-      <p>{t("medals")}</p>
+      <p>{t.giu("medals")}</p>
     </>
   );
 }
 
-export default function Page({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = use(params);
-  setRequestLocale(locale);
+export default function Page() {
   const t = useTranslations("how");
   const m = useTranslations("meta");
   return (
     <div className="wrap page">
       <div className="page-head">
-        <h1>{m("/how-it-works.title")}</h1>
-        <p className="lede">{t("lede")}</p>
+        <h1>{m.giu("/how-it-works.title")}</h1>
+        <p className="lede">{t.giu("lede")}</p>
       </div>
       <ol className="flow">
         {STEPS.map((s, i) => (
@@ -52,8 +47,8 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
               {i + 1}
             </span>
             <div>
-              <h2>{t(`steps.${s}.name`)}</h2>
-              <p>{t(`steps.${s}.body`)}</p>
+              <h2>{t.giu(`steps.${s}.name`)}</h2>
+              <p>{t.giu(`steps.${s}.body`)}</p>
               {s === "s1" && <StepOneDetail />}
               {s === "s3" && (
                 <TinNhanKhach ns={NS_TRANG.moPhong}>
@@ -65,19 +60,19 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
         ))}
       </ol>
       <section className="section" aria-labelledby="gio-h">
-        <h2 id="gio-h">{t("gioTitle")}</h2>
-        <p>{t("gioBody")}</p>
+        <h2 id="gio-h">{t.giu("gioTitle")}</h2>
+        <p>{t.giu("gioBody")}</p>
         <TinNhanKhach ns={NS_TRANG.moPhong}>
           <SoSanhLazy />
         </TinNhanKhach>
       </section>
       <section className="section example">
         <div>
-          <h2>{t("exampleTitle")}</h2>
-          <p>{t("exampleBody")}</p>
+          <h2>{t.giu("exampleTitle")}</h2>
+          <p>{t.giu("exampleBody")}</p>
           <p>
             <Link href="/demo" className="btn btn-primary">
-              {t("ctaDemo")}
+              {t.giu("ctaDemo")}
             </Link>
           </p>
         </div>

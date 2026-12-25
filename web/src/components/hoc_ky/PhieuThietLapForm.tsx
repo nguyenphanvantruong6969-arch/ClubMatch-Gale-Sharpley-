@@ -1,12 +1,12 @@
 "use client";
 import NutGui from "@/components/ui/NutGui";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
 
 export interface NhanPhieu {
-  lich: string; moNhom: string; co: string; khong: string; choToiDa: string; lyDo: string; lyDoHint: string; phong: string; thanhVien: string; kyNang: string;
-  thuThach: string; thuThachTen: Record<LoaiThuThach, string>; diemSan: string; diemSanHint: string; loaiTuDong: string; luu: string; canDuyet: string;
-  loaiTen: Record<string, string>; lyDoLoai: Record<string, string>; loi: Record<string, string>;
+  lich: ReactNode; moNhom: ReactNode; co: ReactNode; khong: ReactNode; choToiDa: ReactNode; lyDo: ReactNode; lyDoHint: ReactNode; phong: ReactNode; thanhVien: ReactNode; kyNang: ReactNode;
+  thuThach: ReactNode; thuThachTen: Record<LoaiThuThach, ReactNode>; diemSan: ReactNode; diemSanHint: ReactNode; loaiTuDong: ReactNode; luu: ReactNode; canDuyet: ReactNode;
+  loaiTen: Record<string, ReactNode>; lyDoLoai: Record<string, ReactNode>; loi: Record<string, string>;
 }
 
 /** Phiếu 5 câu hỏi. Loại CLB hiện NGAY khi điền (cùng hàm `phanLoai` với phía máy chủ) kèm lý do; máy chủ tính lại khi lưu. */

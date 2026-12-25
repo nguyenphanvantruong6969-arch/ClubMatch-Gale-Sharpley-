@@ -1,5 +1,7 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -20,18 +22,17 @@ type Lan = { id: string; created_at: string; chosen_at: string | null };
  * theo buổi, theo lớp. Mặc định là lần xếp đã chọn (số thật); chọn một lần xếp thử thì trang ghi rõ là số mô phỏng.
  */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
-  const khong = <TrangCan tieuDe={t("khongTimThay.title")} noiDung={t("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={t(`${p.loi}.title`)} noiDung={t(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const lanChon = lanTuUrl((await searchParams).lan, UUID);
@@ -40,10 +41,11 @@ export default async function Page({ params, searchParams }: {
     p.rest.select<Lan>("allocation_run", `term_id=eq.${term}&vong=eq.1&select=id,created_at,chosen_at&order=created_at.desc&limit=10`),
   ]);
   const runs = lan.ok ? lan.data ?? [] : [];
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const veXep = hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`);
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/cong-bang`);
-  const pt = (n: number, tong: number) => t("congBang.phanTram", { n, pt: phanTramChu(locale, tiLe(n, tong)) });
+  const ptChu = (n: number, tong: number, l = locale) => t("congBang.phanTram", { n, pt: phanTramChu(l, tiLe(n, tong)) });
+  const pt = (n: number, tong: number) => t.ghep((_, l) => ptChu(n, tong, l));
 
   const dangXemLan = kq.ok ? runs.find((r) => r.id === kq.data?.run.id) : undefined;
   const dsLan = (
@@ -55,8 +57,8 @@ export default async function Page({ params, searchParams }: {
           return (
             <li key={r.id} className="notice-item">
               <span className="notice-text">
-                {dangXem ? <strong aria-current="page">{fmt.format(new Date(r.created_at))}</strong> : <LienKet href={href}>{fmt.format(new Date(r.created_at))}</LienKet>}
-                {" "}<span className={r.chosen_at ? "chip chip-ok" : "chip"}>{r.chosen_at ? t("congBang.daChon") : t("congBang.lanThu")}</span>
+                {dangXem ? <strong aria-current="page">{fmt.giu(r.created_at)}</strong> : <LienKet href={href}>{fmt.giu(r.created_at)}</LienKet>}
+                {" "}<span className={r.chosen_at ? "chip chip-ok" : "chip"}>{r.chosen_at ? t.giu("congBang.daChon") : t.giu("congBang.lanThu")}</span>
               </span>
             </li>
           );
@@ -66,7 +68,7 @@ export default async function Page({ params, searchParams }: {
   );
   const chonLan = runs.length > 0 && (
     <div className="hang-gap-ds" style={{ maxInlineSize: "none" }}>
-      <HangGap nhom="cb" ten={t("congBang.chonLan")} tinhTrang={dangXemLan ? `${fmt.format(new Date(dangXemLan.created_at))}, ${dangXemLan.chosen_at ? t("congBang.daChon") : t("congBang.lanThu")}` : undefined}>
+      <HangGap nhom="cb" ten={t.giu("congBang.chonLan")} tinhTrang={dangXemLan ? t.ghep((t, l) => `${fmt(dangXemLan.created_at, l)}, ${dangXemLan.chosen_at ? t("congBang.daChon") : t("congBang.lanThu")}`) : undefined}>
         {dsLan}
       </HangGap>
     </div>
@@ -78,12 +80,12 @@ export default async function Page({ params, searchParams }: {
       <div className="wrap page portal">
         <LienKet className="crumb" href={veXep}>← {h.data.name}</LienKet>
         <div className="page-head">
-          <h1>{t("congBang.tieuDe")}</h1>
+          <h1>{t.giu("congBang.tieuDe")}</h1>
         </div>
-        <ThongBao loai="info" tieuDe={loi?.code === "chua_chon_lan_xep" ? t("congBang.chuaChon") : moTaLoi(tt, loi, coMa)} />
+        <ThongBao loai="info" tieuDe={loi?.code === "chua_chon_lan_xep" ? t.giu("congBang.chuaChon") : t.ghep((tt) => moTaLoi(tt as never, loi, coMa))} />
         {runs.length > 0 && (
           <section className="section" aria-labelledby="cb-chon">
-            <h2 id="cb-chon">{t("congBang.chonLan")}</h2>
+            <h2 id="cb-chon">{t.giu("congBang.chonLan")}</h2>
             {dsLan}
           </section>
         )}
@@ -101,12 +103,12 @@ export default async function Page({ params, searchParams }: {
       <td className="cot-so">{pt(x.cham_boc_tham, x.n)}</td>
     </>
   );
-  const dauCot = (dau: string) => (
+  const dauCot = (dau: React.ReactNode) => (
     <thead>
       <tr>
-        <th scope="col">{dau}</th><th scope="col" className="cot-so">{t("congBang.cot.n")}</th><th scope="col" className="cot-so">{t("congBang.cot.nv1")}</th>
-        <th scope="col" className="cot-so">{t("congBang.cot.nvSau")}</th><th scope="col" className="cot-so">{t("congBang.cot.tuDo")}</th>
-        <th scope="col" className="cot-so">{t("congBang.cot.chuaCo")}</th><th scope="col" className="cot-so">{t("congBang.cot.bocTham")}</th>
+        <th scope="col">{dau}</th><th scope="col" className="cot-so">{t.giu("congBang.cot.n")}</th><th scope="col" className="cot-so">{t.giu("congBang.cot.nv1")}</th>
+        <th scope="col" className="cot-so">{t.giu("congBang.cot.nvSau")}</th><th scope="col" className="cot-so">{t.giu("congBang.cot.tuDo")}</th>
+        <th scope="col" className="cot-so">{t.giu("congBang.cot.chuaCo")}</th><th scope="col" className="cot-so">{t.giu("congBang.cot.bocTham")}</th>
       </tr>
     </thead>
   );
@@ -114,41 +116,41 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <LienKet className="crumb" href={veXep}>← {h.data.name}</LienKet>
       <div className="page-head">
-        <h1>{t("congBang.tieuDe")}</h1>
+        <h1>{t.giu("congBang.tieuDe")}</h1>
       </div>
       {d.run.chosen
-        ? <ThongBao loai="info" tieuDe={t("congBang.soThat", { luc: fmt.format(new Date(d.run.created_at)) })} />
-        : <ThongBao loai="info" tieuDe={t("congBang.moPhong", { luc: fmt.format(new Date(d.run.created_at)) })} />}
+        ? <ThongBao loai="info" tieuDe={t.ghep((t, l) => t("congBang.soThat", { luc: fmt(d.run.created_at, l) }))} />
+        : <ThongBao loai="info" tieuDe={t.ghep((t, l) => t("congBang.moPhong", { luc: fmt(d.run.created_at, l) }))} />}
       {chonLan}
 
       <div className="gy-hai-cot">
       <section className="section" aria-labelledby="cb-tong">
-        <h2 id="cb-tong">{t("congBang.tongQuan")}</h2>
-        <p className="muted">{t("congBang.donVi", { n: tong.n, em: tong.so_em })}</p>
+        <h2 id="cb-tong">{t.giu("congBang.tongQuan")}</h2>
+        <p className="muted">{t.giu("congBang.donVi", { n: tong.n, em: tong.so_em })}</p>
         <ul className="notice-list">
-          <li className="notice-item"><span className="notice-text">{t("congBang.tong.nv1", { v: pt(tong.nv1, tong.n) })}</span></li>
-          <li className="notice-item"><span className="notice-text">{t("congBang.tong.nvSau", { v: pt(nvSau(tong), tong.n) })}</span></li>
-          <li className="notice-item"><span className="notice-text">{t("congBang.tong.tuDo", { v: pt(tong.tu_do, tong.n) })}</span></li>
-          <li className="notice-item"><span className="notice-text">{t("congBang.tong.chuaCo", { n: tong.chua_co })}</span></li>
-          <li className="notice-item"><span className="notice-text">{t("congBang.tong.bocTham", { v: pt(tong.cham_boc_tham, tong.n) })}</span></li>
-          <li className="notice-item"><span className="notice-text">{t("congBang.tong.nhoBocTham", { v: pt(tong.vao_nho_boc_tham, tong.n) })}</span></li>
+          <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.nv1", { v: ptChu(tong.nv1, tong.n, l) }))}</span></li>
+          <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.nvSau", { v: ptChu(nvSau(tong), tong.n, l) }))}</span></li>
+          <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.tuDo", { v: ptChu(tong.tu_do, tong.n, l) }))}</span></li>
+          <li className="notice-item"><span className="notice-text">{t.giu("congBang.tong.chuaCo", { n: tong.chua_co })}</span></li>
+          <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.bocTham", { v: ptChu(tong.cham_boc_tham, tong.n, l) }))}</span></li>
+          <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.nhoBocTham", { v: ptChu(tong.vao_nho_boc_tham, tong.n, l) }))}</span></li>
         </ul>
-        <p className="hint">{t("congBang.giaiThichBocTham")}</p>
+        <p className="hint">{t.giu("congBang.giaiThichBocTham")}</p>
       </section>
 
       {d.theo_hang.length > 0 && (
         <section className="section" aria-labelledby="cb-hang">
-          <h2 id="cb-hang">{t("congBang.theoHang")}</h2>
+          <h2 id="cb-hang">{t.giu("congBang.theoHang")}</h2>
           <div className="table-wrap">
             <table className="progress-table">
-              <caption className="visually-hidden">{t("congBang.theoHang")}</caption>
-              <thead><tr><th scope="col">{t("congBang.cot.hang")}</th><th scope="col" className="cot-so">{t("congBang.cot.n")}</th></tr></thead>
+              <caption className="visually-hidden">{t.giu("congBang.theoHang")}</caption>
+              <thead><tr><th scope="col">{t.giu("congBang.cot.hang")}</th><th scope="col" className="cot-so">{t.giu("congBang.cot.n")}</th></tr></thead>
               <tbody>
                 {d.theo_hang.map((r) => (
-                  <tr key={r.rank}><th scope="row">{t("congBang.nguyenVong", { n: r.rank })}</th><td className="cot-so">{pt(r.n, tong.n)}</td></tr>
+                  <tr key={r.rank}><th scope="row">{t.giu("congBang.nguyenVong", { n: r.rank })}</th><td className="cot-so">{pt(r.n, tong.n)}</td></tr>
                 ))}
-                {tong.tu_do > 0 && <tr><th scope="row">{t("congBang.cot.tuDo")}</th><td className="cot-so">{pt(tong.tu_do, tong.n)}</td></tr>}
-                {tong.chua_co > 0 && <tr><th scope="row">{t("congBang.cot.chuaCo")}</th><td className="cot-so">{pt(tong.chua_co, tong.n)}</td></tr>}
+                {tong.tu_do > 0 && <tr><th scope="row">{t.giu("congBang.cot.tuDo")}</th><td className="cot-so">{pt(tong.tu_do, tong.n)}</td></tr>}
+                {tong.chua_co > 0 && <tr><th scope="row">{t.giu("congBang.cot.chuaCo")}</th><td className="cot-so">{pt(tong.chua_co, tong.n)}</td></tr>}
               </tbody>
             </table>
           </div>
@@ -158,11 +160,11 @@ export default async function Page({ params, searchParams }: {
 
       {d.theo_buoi.length > 0 && (
         <section className="section" aria-labelledby="cb-buoi">
-          <h2 id="cb-buoi">{t("congBang.theoBuoi")}</h2>
+          <h2 id="cb-buoi">{t.giu("congBang.theoBuoi")}</h2>
           <div className="table-wrap">
             <table className="progress-table">
-              <caption className="visually-hidden">{t("congBang.theoBuoi")}</caption>
-              {dauCot(t("congBang.cot.buoi"))}
+              <caption className="visually-hidden">{t.giu("congBang.theoBuoi")}</caption>
+              {dauCot(t.giu("congBang.cot.buoi"))}
               <tbody>
                 {d.theo_buoi.map((b) => <tr key={b.label}><th scope="row">{b.label}</th><td className="cot-so">{b.n}</td>{cot(b)}</tr>)}
               </tbody>
@@ -173,18 +175,18 @@ export default async function Page({ params, searchParams }: {
 
       {d.theo_lop.length > 0 && (
         <section className="section" aria-labelledby="cb-lop">
-          <h2 id="cb-lop">{t("congBang.theoLop")}</h2>
-          <p className="muted">{t("congBang.lopNho", { n: NGUONG_LOP })}</p>
+          <h2 id="cb-lop">{t.giu("congBang.theoLop")}</h2>
+          <p className="muted">{t.giu("congBang.lopNho", { n: NGUONG_LOP })}</p>
           <div className="table-wrap">
             <table className="progress-table">
-              <caption className="visually-hidden">{t("congBang.theoLop")}</caption>
-              {dauCot(t("congBang.cot.lop"))}
+              <caption className="visually-hidden">{t.giu("congBang.theoLop")}</caption>
+              {dauCot(t.giu("congBang.cot.lop"))}
               <tbody>
                 {d.theo_lop.map((l) => (
                   <tr key={l.lop || "-"}>
-                    <th scope="row">{l.lop || t("congBang.khongLop")}</th>
+                    <th scope="row">{l.lop || t.giu("congBang.khongLop")}</th>
                     <td className="cot-so">{l.n}</td>
-                    {l.an ? <td colSpan={5} className="muted">{t("congBang.an")}</td> : cot(l)}
+                    {l.an ? <td colSpan={5} className="muted">{t.giu("congBang.an")}</td> : cot(l)}
                   </tr>
                 ))}
               </tbody>

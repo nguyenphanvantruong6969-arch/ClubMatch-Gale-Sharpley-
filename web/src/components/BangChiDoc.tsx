@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { layPhien } from "@/lib/auth/phien";
 import { docCheDo } from "@/lib/che_do/chi_doc";
 
@@ -14,10 +14,8 @@ export default async function BangChiDoc({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "chiDoc" });
   return (
     <div className="read-only-bar" role="status">
-      <div className="wrap">
-        <strong>{t("bangTitle")}</strong> {t("bangMoTa")}
-        {c.read_only_reason ? <> {t("lyDo", { lyDo: c.read_only_reason })}</> : null}
-      </div>
+      <div className="wrap">{t.doan((t) => <><strong>{t("bangTitle")}</strong> {t("bangMoTa")}
+        {c.read_only_reason ? <> {t("lyDo", { lyDo: c.read_only_reason })}</> : null}</>)}</div>
     </div>
   );
 }

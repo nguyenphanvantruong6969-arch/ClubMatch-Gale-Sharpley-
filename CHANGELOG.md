@@ -1,5 +1,71 @@
 # CHANGELOG
 
+## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 2
+
+- Quản trị nền tảng phải đang mở khoá khẩn thì mới xếp, mở / đóng / công bố vòng 2 và cơ hội 2, và tải bản xuất nghiên cứu của một trường (luật LT4). Trước đây bốn chỗ này chỉ hỏi «có phải quản trị nền tảng không».
+- Đọc tay cả 177 hàm quyền cao mà người đăng nhập gọi được, 34 tệp server action và các route API; đo giới hạn thử đăng nhập trên nhánh thử. Kết quả: `docs/ke_hoach/web/GL3_DOT_2_HAM_VA_DANG_NHAP.md`.
+- Migration `web/neon/migrations/20261226130000_gl3_pa_mo_khoa.sql` (chưa chạy trên Neon chính), `.github/workflows/web.yml`.
+- Tests: `tests/test_gl3_pa_mo_khoa.py`.
+
+## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 1
+
+- Đóng cổng `POST /api/engine/run`: không cần đăng nhập mà mỗi lần gọi chạy cả động cơ, nên ai cũng tiêu được hạn mức máy chủ. Giao diện không dùng cổng này. Mặc định trả 404; chỉ mở khi đặt `W0_DO_SPIKE=1` để đo.
+- Địa chỉ dự phòng khi thiếu `NEXT_PUBLIC_SITE_URL` không còn là `clubmatch.vercel.app` (trang của người khác). Trang thật đang đặt đúng biến này nên không đổi gì.
+- Test mới: bạn cùng trường, phụ huynh chưa xác minh, quản trị chờ duyệt và phụ trách không thuộc câu lạc bộ nào gọi mọi hàm quyền cao và đọc mọi bảng, không thấy và không sửa được dữ liệu riêng của một học sinh khác. Không tìm thấy lỗ hổng.
+- `web/api/engine/run.py`, `web/src/i18n/config.ts`, `web/src/lib/thong_bao/{email,push}.ts`, `.github/workflows/web.yml`.
+- Tests: `tests/test_gl3_cung_truong.py`, `tests/test_gl3_cong_dong_co.py`, `tests/test_w0_dong_co_web.py`, `web/tests/gl3_dia_chi.test.ts`.
+
+## 2026-12-25 — GL1 (web): sửa trang thông báo bị hỏng, kế hoạch audit trước khi mở web
+
+- Lỗi: người có thông báo chưa đọc mở `/notifications` thì gặp trang lỗi. SL1 (#179) gộp trước và đã sửa lỗi này; GL1 thêm test chặn cả loại lỗi.
+- Test mới đi từ mọi trang và layout qua các tệp được nhập, và báo lỗi nếu một tệp chạy trên máy chủ có `onClick`, `onChange`… Test dựng trang và `next build` không bắt được loại lỗi này.
+- Kế hoạch audit GL1 đến GL8: `docs/ke_hoach/web/GL_KE_HOACH_GO_LIVE.md`.
+- Tests: `web/tests/gl1_xu_ly_su_kien.test.ts`.
+
+## 2026-12-25 — NN3 (web): bấm VI / EN thì chữ mới hiện ngay, không đợi máy chủ
+
+- Truong: «animation transition ổn nhưng load chậm quá làm nó hơi lag. Hãy nghiên cứu để làm nội dung hiển thị nhanh hơn».
+- Đo bằng Chromium thật trên trang đang chạy trước khi sửa (15 lượt bấm, 5 trang): chữ mới đợi 364 tới 750 ms, giữa là 537 ms. Khoảng một nửa là đợi máy chủ dựng lại cả trang và gửi byte đầu, phần còn lại là tải nốt, dựng trang và 90 ms chữ cũ mờ đi. Lần bấm sau không nhanh hơn lần đầu.
+- Từ NN2 mỗi ô chữ đã mang sẵn chữ của ngôn ngữ kia để giữ chỗ. Nay bấm là chữ đó hiện ra ngay sau 90 ms mờ; dữ liệu của máy chủ về sau và thay vào đúng chỗ, không thấy nháy. Hiệu ứng giữ nguyên.
+- Trong lúc máy chủ chưa trả lời, liên kết và biểu mẫu trên trang đã đi tới đúng bản của ngôn ngữ vừa chọn.
+- `web/src/lib/ngon_ngu/{muot,doi}.ts`, `web/src/components/{GiuNgonNgu,ChuCoDinh}.tsx`, `web/src/i18n/{giu_cho,ngay_gio}.ts`, `web/src/app/giu_cho.css`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/scripts/do-cho-ngon-ngu.mjs` (đo thời gian chờ, chạy trong CI), `web/scripts/kiem-dung-yen.mjs` (chữ hiện sẵn khớp từng chữ với trang thật), `web/scripts/do-muot-ngon-ngu.mjs`, `web/tests/nn2_doi_ngon_ngu_muot.test.ts`, `web/tests/nn2_giu_cho.test.ts`.
+
+## 2026-12-25 — NN2 (web): đổi VI / EN mượt hơn, mọi nút và khối đứng yên
+
+- Truong: «hãy làm cho animation chuyển qua chuyển lại tiếng Anh và Việt mượt mà hơn»; «tôi không muốn layout của mấy cái nút bị dịch chuyển, các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa».
+- Đo bằng Chromium thật trước khi sửa (1280 và 360 px, máy thường và máy chậm 4 lần với mạng trễ 150 ms): chữ thay đột ngột khi còn đậm 100%, khối nhảy 16 tới 44 px trong một khung hình, và chiều về tiếng Việt phải tải 2 tới 4 tệp phông sau khi bấm nên chữ đổi phông trước mắt.
+- Vệt chọn trượt ngay giữa VI và EN. Chữ đang đọc còn nguyên tới khi chữ mới về đủ, rồi tan ra và chữ mới hiện lên đúng chỗ đó. Nền nút, khung và hình đứng yên. Người chọn giảm chuyển động thì chữ thay ngay.
+- Mỗi ô chữ chừa sẵn chỗ cho bản dài hơn trong hai ngôn ngữ (`t.giu`, `t.ghep`, `t.doan`, `t.chon`), nên nút, hàng, thẻ, bảng có cùng vị trí và kích thước ở VI và EN, trên máy tính và điện thoại, cả trong các cổng. Trình đọc màn hình, Ctrl+F và chép chữ không gặp phần chữ giữ chỗ.
+- Trang đăng nhập chừa sẵn chỗ cho hộp xác minh «không phải máy», nên nút gửi mã không bị đẩy xuống khi hộp tới muộn.
+- Phông của cả hai bộ chữ tải sẵn lúc máy rảnh; người bật tiết kiệm dữ liệu thì không.
+- `web/src/i18n/{giu_cho,dich,dich_may_chu,ngay_gio}.ts`, `web/src/app/giu_cho.css`, `web/src/lib/ngon_ngu/muot.ts`, `web/src/components/{GiuNgonNgu,LocaleSwitch}.tsx`, mọi trang và thành phần có chữ, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/scripts/kiem-dung-yen.mjs` (so khung mọi phần tử ở VI và EN, trang công khai và các cổng), `web/scripts/do-muot-ngon-ngu.mjs` (đo từng khung hình), cả hai bằng Chromium thật trong CI; `web/tests/nn2_giu_cho.test.ts`, `web/tests/nn2_doi_ngon_ngu_muot.test.ts`.
+
+## 2026-12-25 — SL1 (web): sửa các lỗi thấy khi đi thử trọn một học kỳ
+
+- Truong: «oke fix all of the bugs». Lỗi lấy từ buổi đi thử ngày 24/12/2026, đã kiểm lại trên main mới nhất trước khi sửa.
+- Trang Thông báo không còn báo «Trang này đang gặp lỗi» khi có tin chưa đọc (học sinh, giáo viên, quản trị). Nguyên nhân: trang dựng ở máy chủ dùng một nút có gắn hàm `onClick`. Nút chung `Button` nay chỉ gắn hàm khi có việc để làm, nên trang khác không thể vấp lại.
+- Chuyển giai đoạn xong, quản trị đọc được «Học kỳ đã chuyển sang nhận đăng ký.» thay vì mã `hocKy.chiTiet.ketQuaChuyen`. Nguyên nhân: tham số có chữ hoa (`giaiDoan`) bị lọc mất trên đường đi.
+- Bảng cookie không còn che thanh «Quay lại / Tiếp tục» của phiếu đăng ký: khi bảng đang hiện, thanh nút đứng ngay trên bảng; trả lời xong thì về sát đáy. Thanh nút của bản chạy thử cũng vậy.
+- Thanh nút của phiếu đăng ký đứng đúng chỗ ngay khi trang vừa mở, không còn rơi xuống cuối trang trong 0,2 giây đầu (`web/src/app/motion.css`: trang có thanh này chỉ mờ dần, không trượt).
+- Nhật ký thao tác gọi tên cột bằng chữ thường ngày ở cả hai ngôn ngữ («Lúc tạo», «Mã học sinh»), đủ mọi cột và khoá mà nhật ký có thể ghi. Giá trị bên cạnh giữ nguyên như đã ghi.
+- Chưa chọn câu lạc bộ nào thì nút «Tiếp tục» khoá và nói rõ lý do ngay trên nút. Buổi không có câu lạc bộ nào thì vẫn đi qua được.
+- `web/src/app/[locale]/notifications/page.tsx`, `web/src/components/ui/Button.tsx`, `web/src/lib/portal/dieu_huong.ts`, `web/src/components/BangDongYCookie.tsx`, `web/src/app/globals.css`, `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/messages/{vi,en}.json`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/scripts/kiem-trang-cong.mjs` cùng `web/scripts/cong/may_gia.mjs` (mở cả 60 trang sau đăng nhập trên Next và Chromium thật với dữ liệu giả, chạy trong CI), `web/tests/sl1_sau_dang_nhap.test.ts`, `tests/test_sl1_ten_cot_nhat_ky.py`, `web/tests/nhat_ky.test.ts`.
+
+## 2026-12-25 — NN1 (web): VI và EN là một trang, bấm đổi thì chỉ chữ đổi
+
+- Truong: «can we made the en / vi in the same website? bởi vì đổi qua đổi lại giống như 2 web khác nhau».
+- Nguyên nhân: ngôn ngữ nằm trong cây trang của Next (`/vi/...`, `/en/...`), nên mỗi lần đổi React bỏ cả trang cũ và dựng trang mới: bản chạy thử về bước 0, câu hỏi đang mở đóng lại, ô đang nhập mất chữ, trang nhảy chỗ.
+- Nay hai ngôn ngữ dùng chung một cây trang (proxy đưa mọi địa chỉ về `/web/...`, ngôn ngữ đi trong header của yêu cầu). Bấm VI / EN thì địa chỉ đổi tại chỗ và chữ được thay trên chính trang đang mở. Vị trí đang đọc, menu, ô nhập, thứ tự nguyện vọng và bước đang chạy còn nguyên, cả trong các cổng.
+- Nhớ lựa chọn: cookie `cm_ngon_ngu` (1 năm), chỉ ghi khi bấm nút. Lần sau mở web, hoặc mở một liên kết của ngôn ngữ kia, thì vẫn đúng ngôn ngữ đã chọn. Việc này đúng cả khi service worker đã chạy (từ lần vào thứ hai). Người chưa chọn và máy tìm kiếm thấy đúng ngôn ngữ của địa chỉ như trước; địa chỉ, canonical, hreflang và sitemap không đổi.
+- Nút Quay lại: đổi ngôn ngữ không thêm bước vào lịch sử, và trang trước hiện bằng ngôn ngữ đã chọn.
+- Sửa kèm: đổi ngôn ngữ ở trang có tham số (ngày điểm danh, bộ lọc) không còn làm mất tham số.
+- Chính sách quyền riêng tư: thêm một dòng cho `cm_ngon_ngu` ở mục cookie (cần Truong duyệt vì là văn bản pháp lý; phiên bản chính sách không đổi).
+- `web/src/proxy.ts`, `web/src/lib/ngon_ngu/`, `web/src/components/{GiuNgonNgu,LocaleSwitch}.tsx`, `web/src/i18n/`, mọi trang trong `web/src/app/[locale]/` (đọc ngôn ngữ bằng `getLocale()`), `web/messages/{vi,en}.json`, `DESIGN.md`, `.github/workflows/web.yml`.
+- Tests: `web/tests/nn1_mot_trang.test.ts`, `web/scripts/kiem-doi-ngon-ngu.mjs` (Chromium thật, chạy trong CI), `web/tests/doi_ngon_ngu.test.ts`.
+
 ## 2026-12-25 — PX32 (web): việc chờ lâu nói đã chạy bao lâu, dòng nguyện vọng đi theo ngón tay
 
 - Xếp thử, xếp vòng 2, gợi ý chuyển chỗ, thử một thay đổi và nhập danh sách: nói đang làm gì và đã chạy bao nhiêu giây. Không có phần trăm hay tên bước, vì máy chủ không báo tiến độ.

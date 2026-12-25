@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { Link } from "@/i18n/navigation";
 
 /**
@@ -17,15 +17,15 @@ export default function LoiTrang({ error, reset }: { error: Error & { digest?: s
   return (
     <div className="wrap page" role="alert">
       <div className="page-head">
-        <h1>{t("title")}</h1>
-        <p className="lede">{t("body")}</p>
-        {error.digest ? <p className="note">{t("ma", { ma: error.digest })}</p> : null}
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu("body")}</p>
+        {error.digest ? <p className="note">{t.giu("ma", { ma: error.digest })}</p> : null}
         <p className="band-actions">
           <button type="button" className="btn btn-primary" onClick={() => reset()}>
-            {t("retry")}
+            {t.giu("retry")}
           </button>
           <Link href="/" className="link-btn">
-            {t("home")}
+            {t.giu("home")}
           </Link>
         </p>
       </div>

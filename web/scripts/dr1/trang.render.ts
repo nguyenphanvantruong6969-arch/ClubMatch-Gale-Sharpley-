@@ -11,7 +11,7 @@ import viMsg from "../../messages/vi.json";
 
 const kich = vi.hoisted(() => ({ rest: null as unknown, lang: "vi" }));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getLocale: async () => kich.lang,
   getMessages: async () => viMsg,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never }),
@@ -77,7 +77,7 @@ it("dựng các cảnh DR1", async () => {
   for (const [ten, [phase, coNhom, lang]] of Object.entries(CANH)) {
     kich.rest = rest(phase, coNhom);
     kich.lang = lang;
-    const than = await chu(await Trang({ params: Promise.resolve({ locale: lang, org: "thpt-mau", term: TERM }), searchParams: Promise.resolve({}) }));
+    const than = await chu(await Trang({ params: Promise.resolve({ org: "thpt-mau", term: TERM }), searchParams: Promise.resolve({}) }));
     expect(than).toContain('id="nhom"');
     writeFileSync(join(RA, `${ten}.html`), html(lang, than));
   }

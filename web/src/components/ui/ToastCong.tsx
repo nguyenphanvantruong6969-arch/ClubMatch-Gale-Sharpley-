@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import type { ReactNode } from "react";
 import { ToastProvider } from "./Toast";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { duongDi } from "@/lib/demo/duong_di";
 import { runDemo, type DemoStudent } from "@/lib/demo/engine";
 import { nopPhieuBan } from "@/lib/demo/phieu_ban";
@@ -28,7 +28,7 @@ export default function HocSinhDemo() {
   const goc = SC.students.find((s) => s.id === VAI)!;
   const diem = (club: string) => (club === "robot" ? diemRobot : null);
   const students: DemoStudent[] = SC.students.map((s) => (s.id !== VAI ? s : { ...s, name: t("hs.ban"), prefs: chon.map((club) => ({ club, score: diem(club) })) }));
-  const { clb, cho } = useLoi(students);
+  const { clb, clbGiu, choGiu } = useLoi(students);
   const chang = nop ? duongDi(SC.clubs, students, VAI) : [];
   const duoc = chang.findIndex((c) => c.tt === "duoc");
 
@@ -48,8 +48,8 @@ export default function HocSinhDemo() {
   return (
     <div className="mp mp-hs" role="group" aria-label={t("hs.nhan")}>
       <div className="mp-mat" inert={nop} data-an={nop || undefined}>
-        <h2 ref={dauRef} tabIndex={-1}>{t("hs.title")}</h2>
-        <p className="mp-phu" role="status">{t(nhac && chon.length === 0 ? "hs.trong" : "hs.huongDan")}</p>
+        <h2 ref={dauRef} tabIndex={-1}>{t.giu("hs.title")}</h2>
+        <p className="mp-phu" role="status">{t.giu(nhac && chon.length === 0 ? "hs.trong" : "hs.huongDan")}</p>
         <ul className="mp-chon">
           {SC.clubs.map((c) => {
             const i = chon.indexOf(c.id);
@@ -57,33 +57,33 @@ export default function HocSinhDemo() {
               <li key={c.id}>
                 <button type="button" aria-pressed={i >= 0} onClick={() => bam(c.id)}>
                   <span className="mp-so num">{i >= 0 ? i + 1 : ""}</span>
-                  <span className="mp-ten">{clb(c.id)}</span>
-                  <span className="mp-phu">{cho(c)}</span>
+                  <span className="mp-ten">{clbGiu(c.id)}</span>
+                  <span className="mp-phu">{choGiu(c)}</span>
                 </button>
               </li>
             );
           })}
         </ul>
         <fieldset className="mp-diem">
-          <legend>{t("hs.diem")}</legend>
+          <legend>{t.giu("hs.diem")}</legend>
           {DIEM.map((d) => (
             <label key={d}><input type="radio" name="mp-diem" checked={d === diemRobot} onChange={() => setDiemRobot(d)} /><span className="num">{d}</span></label>
           ))}
         </fieldset>
-        <p className="mp-phu">{t("hs.cuaBan", { so: goc.lottery })}</p>
-        <button type="button" className="btn btn-secondary mp-nut" aria-disabled={chon.length === 0} onClick={() => doi(true)}>{t("hs.nop")}</button>
+        <p className="mp-phu">{t.giu("hs.cuaBan", { so: goc.lottery })}</p>
+        <button type="button" className="btn btn-secondary mp-nut" aria-disabled={chon.length === 0} onClick={() => doi(true)}>{t.giu("hs.nop")}</button>
       </div>
       <div className="mp-mat" inert={!nop} data-an={!nop || undefined}>
-        <h2 ref={kqRef} tabIndex={-1}>{!nop ? " " : duoc >= 0 ? t("hs.vao", { club: clb(chang[duoc].club) }) : t("hs.chua")}</h2>
-        <p className="mp-phu">{!nop ? " " : duoc >= 0 ? t("hs.nv", { n: duoc + 1 }) : t("hs.them")}</p>
+        <h2 ref={kqRef} tabIndex={-1}>{!nop ? " " : duoc >= 0 ? t.ghep((t, l) => t("hs.vao", { club: clb(chang[duoc].club, l) })) : t.giu("hs.chua")}</h2>
+        <p className="mp-phu">{!nop ? " " : duoc >= 0 ? t.giu("hs.nv", { n: duoc + 1 }) : t.giu("hs.them")}</p>
         <ul className="mp-ghe">
-          {vao && students.filter((s) => ketQua[s.id] === vao).map((s) => <li key={s.id} data-ban={s.id === VAI || undefined}>{s.name}</li>)}
+          {vao && students.filter((s) => ketQua[s.id] === vao).map((s) => <li key={s.id} data-ban={s.id === VAI || undefined}>{s.id === VAI ? t.giu("hs.ban") : s.name}</li>)}
         </ul>
         <LoTrinh students={students} id={VAI} chang={chang} khong={nop ? SC.clubs.map((c) => c.id).filter((id) => !chon.includes(id)) : []} />
-        <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t("hs.nhanhGiong", { club: clb(nhanh) }) : nhanh ? t("hs.nhanhVao", { club: clb(nhanh) }) : t("hs.nhanhHet")}</p>
+        <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t.ghep((t, l) => t("hs.nhanhGiong", { club: clb(nhanh, l) })) : nhanh ? t.ghep((t, l) => t("hs.nhanhVao", { club: clb(nhanh, l) })) : t.giu("hs.nhanhHet")}</p>
         <div className="mp-hai-nut">
-          <a href="#truong-h" className="link-btn">{t("hs.xemTruong")}</a>
-          <button type="button" className="link-btn" onClick={() => doi(false)}>{t("hs.lai")}</button>
+          <a href="#truong-h" className="link-btn">{t.giu("hs.xemTruong")}</a>
+          <button type="button" className="link-btn" onClick={() => doi(false)}>{t.giu("hs.lai")}</button>
         </div>
       </div>
     </div>

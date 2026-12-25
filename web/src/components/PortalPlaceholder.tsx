@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/dich";
 import { Link } from "@/i18n/navigation";
 
 /** Simple portal shell: title, school, account and sign-out. */
@@ -7,22 +7,22 @@ export default function PortalPlaceholder({ kind, org, email }: { kind: "student
   return (
     <div className="wrap page">
       <div className="page-head">
-        <h1>{t(`${kind}.title`)}</h1>
-        <p className="lede">{t(`${kind}.lede`)}</p>
+        <h1>{t.giu(`${kind}.title`)}</h1>
+        <p className="lede">{t.giu(`${kind}.lede`)}</p>
       </div>
       <dl className="contact-list">
         {org ? (
           <>
-            <dt>{t("school")}</dt>
+            <dt>{t.giu("school")}</dt>
             <dd>{org}</dd>
           </>
         ) : null}
-        <dt>{t("account")}</dt>
+        <dt>{t.giu("account")}</dt>
         <dd>{email}</dd>
       </dl>
       <p>
         <Link href="/sign-out" className="link-btn">
-          {t("signOut")}
+          {t.giu("signOut")}
         </Link>
       </p>
     </div>

@@ -40,7 +40,7 @@ function dat(k: Canh) {
 }
 
 it("dựng các cảnh điểm danh", async () => {
-  const gv = (ngay: string) => async () => TrangGv({ params: Promise.resolve({ locale: "vi", org: "thpt-mau", club: CLB }), searchParams: Promise.resolve({ ngay }) });
+  const gv = (ngay: string) => async () => TrangGv({ params: Promise.resolve({ org: "thpt-mau", club: CLB }), searchParams: Promise.resolve({ ngay }) });
   const canh: [string, Canh, string, string[]?][] = [
     ["dd_hom_nay", {}, HOM_NAY],
     ["dd_30_em", { so: 30, soBuoi: 6 }, HOM_NAY],
@@ -55,5 +55,5 @@ it("dựng các cảnh điểm danh", async () => {
     expect(await ve(ten, gv(ngay), { mo })).toContain("portal");
   }
   dat({});
-  await ve("dd_quan_tri", () => TrangQt({ params: Promise.resolve({ locale: "vi", org: "thpt-mau", term: KY, club: CLB }), searchParams: Promise.resolve({}) }));
+  await ve("dd_quan_tri", () => TrangQt({ params: Promise.resolve({ org: "thpt-mau", term: KY, club: CLB }), searchParams: Promise.resolve({}) }));
 });

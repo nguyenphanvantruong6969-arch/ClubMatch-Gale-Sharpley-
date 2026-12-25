@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { coGiu } from "../src/i18n/giu_cho";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import NhatKyBang from "../src/components/nhat_ky/NhatKyBang";
@@ -119,11 +120,11 @@ type Msg = Record<string, unknown>;
 const tra = (m: Msg, khoa: string) => khoa.split(".").reduce<unknown>((o, k) => (o as Msg | undefined)?.[k], m) as string | undefined;
 function dich(m: Msg) {
   return {
-    tx: (k: string, p?: Record<string, string | number>) => {
+    tx: coGiu((k: string, p?: Record<string, string | number>) => {
       const s = tra(m, k);
       if (s === undefined) throw new Error(`thiếu khóa nhatKy.${k}`);
       return Object.entries(p ?? {}).reduce((a, [kk, v]) => a.replace(`{${kk}}`, String(v)), s);
-    },
+    }).long,
     coMa: (k: string) => tra(m, k) !== undefined,
   };
 }
@@ -144,7 +145,7 @@ describe("giao diện", () => {
     });
     it(`${ten}: hiện sự khác biệt, không có nút ghi nào`, () => {
       const h = ve([dong(1)]);
-      expect(h).toContain("<strong>phase</strong>");
+      expect(h).toContain(`<strong>${m.cot.phase}</strong>`);
       expect(h).toContain("<code>SETUP</code>");
       expect(h).toContain("<code>OPEN</code>");
       expect(h).toContain("12/12/2026 08:00:00");

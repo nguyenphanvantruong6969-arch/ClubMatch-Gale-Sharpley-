@@ -1,6 +1,8 @@
+import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import CaiDatForm from "@/components/thu_thach/CaiDatForm";
 import CauHoiForm from "@/components/thu_thach/CauHoiForm";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -20,48 +22,47 @@ import { luuCaiDat, luuCauHoi, nhapNganHang, xoaCauHoi, xoaThuThachAction } from
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/t/[org]");
 }
 
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, club } = await params;
-  setRequestLocale(locale);
+  const { org, club } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
-  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const tt = t.long;
+  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const c = await p.rest.select<Clb>("club", `id=eq.${club}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&limit=1`);
   const clb = c.data?.[0];
   const hk = clb ? await p.rest.select<HocKy>("term", `id=eq.${clb.term_id}&org_id=eq.${o.data.id}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&limit=1`) : null;
   const hocKy = hk?.data?.[0];
-  if (!clb || !hocKy || clb.type !== "SELECTIVE") return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!clb || !hocKy || clb.type !== "SELECTIVE") return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
 
   const flash = docFlash(await searchParams);
   const co = { clubId: clb.id, locale, org };
   const diemSan = typeof (clb.setup_answers as { diem_san?: unknown }).diem_san === "number" ? ((clb.setup_answers as { diem_san: number }).diem_san) : undefined;
   const tc = await docThuThach(p.rest, clb.id);
-  const baoLoi = (flash && "loi" in flash) ? moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never)) : !tc.ok ? moTaLoiThuThach(hh, tt, tc.errors[0], (k) => h.has(k as never)) : null;
+  const baoLoi = (flash && "loi" in flash) ? h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, (k) => h.has(k as never))) : !tc.ok ? h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, tc.errors[0], (k) => h.has(k as never))) : null;
   const thongBao = (
     <>
-      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
       {baoLoi && <ThongBao loai="err" tieuDe={baoLoi} />}
     </>
   );
   const dau = (
     <>
-      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach`)}>← {t("soan.veDanhSach")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach`)}>← {t.giu("soan.veDanhSach")}</LienKet>
       <div className="page-head">
-        <h1>{t("soan.title", { clb: clb.name })}</h1>
+        <h1>{t.giu("soan.title", { clb: clb.name })}</h1>
       </div>
     </>
   );
@@ -73,15 +74,15 @@ export default async function Page({ params, searchParams }: {
       <div className="wrap page portal">
         {dau}
         {thongBao}
-        {!clb.approved && <ThongBao loai="info" tieuDe={t("soan.chuaDuyet")} />}
-        {khoaGd ? <ThongBao loai="info" tieuDe={t("soan.khoaGiaiDoan")} /> : <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={null} khoa={false} diemDatGoiY={diemSan} />}
+        {!clb.approved && <ThongBao loai="info" tieuDe={t.giu("soan.chuaDuyet")} />}
+        {khoaGd ? <ThongBao loai="info" tieuDe={t.giu("soan.khoaGiaiDoan")} /> : <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={null} khoa={false} diemDatGoiY={diemSan} />}
       </div>
     );
   }
 
   const thuThach = tc.data;
   const quanLy = await laNguoiQuanLy(p.rest, thuThach.id);
-  if (!quanLy) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!quanLy) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const choSua = await suaDuoc(p.rest, thuThach.id);
   const khoa = !choSua;
   const cauTho = await docCauHoi(p.rest, thuThach.id);
@@ -94,18 +95,18 @@ export default async function Page({ params, searchParams }: {
   const theoDoKho = (d: (typeof DO_KHO)[number]) => cau.filter((x) => x.difficulty === d && x.kind !== "upload");
   const nhomCau = thuThach.kind === "QUIZ" ? DO_KHO.map((d) => ({ d, ds: theoDoKho(d) })) : [{ d: null, ds: cau }];
   // Ngân hàng chưa đủ câu là việc còn phải làm; chỉ câu hay cơ cấu sai mới là lỗi.
-  const moTa = (l: (typeof tinhTrang.loi)[number]) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never));
+  const moTa = (l: (typeof tinhTrang.loi)[number]) => h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, l, (k) => h.has(k as never)));
   const canThem = tinhTrang.loi.filter((l) => l.code === "ngan_hang_thieu").map(moTa);
   const cauSai = tinhTrang.loi.filter((l) => l.code !== "ngan_hang_thieu").map(moTa);
 
-  const gio = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
-  const tomTat: [string, string][] = [
-    [t("cd.loai"), t(`loaiThuThach.${thuThach.kind}`)],
-    [t("soan.thoiGian"), t("soan.thoiGianGt", { phut: thuThach.duration_sec / 60, giay: thuThach.per_question_sec })],
-    [t("cd.diemDat"), String(thuThach.pass_mark)],
-    ...(thuThach.kind === "QUIZ" ? [[t("soan.soCauDe"), String(DO_KHO.reduce((n, d) => n + (thuThach.mix[d] ?? 0), 0))] as [string, string]] : []),
-    [t("cd.mo"), gio.format(new Date(thuThach.opens_at))],
-    [t("cd.dong"), gio.format(new Date(thuThach.closes_at))],
+  const gio = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const tomTat: [React.ReactNode, React.ReactNode][] = [
+    [t.giu("cd.loai"), t.giu(`loaiThuThach.${thuThach.kind}`)],
+    [t.giu("soan.thoiGian"), t.giu("soan.thoiGianGt", { phut: thuThach.duration_sec / 60, giay: thuThach.per_question_sec })],
+    [t.giu("cd.diemDat"), String(thuThach.pass_mark)],
+    ...(thuThach.kind === "QUIZ" ? [[t.giu("soan.soCauDe"), String(DO_KHO.reduce((n, d) => n + (thuThach.mix[d] ?? 0), 0))] as [React.ReactNode, React.ReactNode]] : []),
+    [t.giu("cd.mo"), gio.giu(thuThach.opens_at)],
+    [t.giu("cd.dong"), gio.giu(thuThach.closes_at)],
   ];
   const anChung = (
     <>
@@ -119,29 +120,29 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       {dau}
       {thongBao}
-      {khoa && <ThongBao loai="info" tieuDe={t("soan.daKhoa")} />}
-      {!svc && <ThongBao loai="info" tieuDe={t("soan.thieuKhoaDichVu")} />}
+      {khoa && <ThongBao loai="info" tieuDe={t.giu("soan.daKhoa")} />}
+      {!svc && <ThongBao loai="info" tieuDe={t.giu("soan.thieuKhoaDichVu")} />}
 
       <div className="hai-cot">
         <div className="cot-chinh">
           <section className="section" aria-labelledby="s-tinh-trang">
-            <h2 id="s-tinh-trang">{t("soan.tinhTrang")}</h2>
-            {tinhTrang.loi.length === 0 && <ThongBao loai="ok" tieuDe={t("soan.nganHangDu")} />}
-            {cauSai.length > 0 && <ThongBao loai="err" tieuDe={t("soan.cauSai")} muc={cauSai} />}
-            {canThem.length > 0 && <ThongBao loai="info" tieuDe={t("soan.canThem")} muc={canThem} />}
+            <h2 id="s-tinh-trang">{t.giu("soan.tinhTrang")}</h2>
+            {tinhTrang.loi.length === 0 && <ThongBao loai="ok" tieuDe={t.giu("soan.nganHangDu")} />}
+            {cauSai.length > 0 && <ThongBao loai="err" tieuDe={t.giu("soan.cauSai")} muc={cauSai} />}
+            {canThem.length > 0 && <ThongBao loai="info" tieuDe={t.giu("soan.canThem")} muc={canThem} />}
             <p className="gv-lk">
-              <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t("soan.xemThu")}</LienKet>
-              <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>{t("soan.ketQua")}</LienKet>
-              <a className="cham" href={`/api/thu-thach/${clb.id}/ngan-hang`} download>{t("soan.xuat")}</a>
+              <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t.giu("soan.xemThu")}</LienKet>
+              <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>{t.giu("soan.ketQua")}</LienKet>
+              <a className="cham" href={`/api/thu-thach/${clb.id}/ngan-hang`} download>{t.giu("soan.xuat")}</a>
             </p>
           </section>
 
           <section className="section" aria-labelledby="s-cau-hoi">
-            <h2 id="s-cau-hoi">{t("soan.nganHang", { n: cau.length })}</h2>
+            <h2 id="s-cau-hoi">{t.giu("soan.nganHang", { n: cau.length })}</h2>
             {!khoa && (
               <div className="hang-gap-ds">
                 <details className="hang-gap" open={cau.length === 0}>
-                  <summary><span>{t("soan.themCau")}</span></summary>
+                  <summary><span>{t.giu("soan.themCau")}</span></summary>
                   <div className="hang-gap-than">
                     <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} khoa={false} hau="moi" />
                   </div>
@@ -150,7 +151,7 @@ export default async function Page({ params, searchParams }: {
             )}
             {nhomCau.map(({ d, ds }) => ds.length > 0 && (
               <div key={d ?? "media"}>
-                {d && <h3>{t(`doKho.${d}`)} ({ds.length})</h3>}
+                {d && <h3>{t.giu(`doKho.${d}`)} ({ds.length})</h3>}
                 <div className="hang-gap-ds">
                   {ds.map((x, i) => (
                     <details key={x.id} className="hang-gap hang-muc">
@@ -162,7 +163,7 @@ export default async function Page({ params, searchParams }: {
                             {anChung}
                             <input type="hidden" name="challengeId" value={thuThach.id} />
                             <input type="hidden" name="id" value={x.id} />
-                            <NutGui className="link-btn">{t("soan.xoaCau")}</NutGui>
+                            <NutGui className="link-btn">{t.giu("soan.xoaCau")}</NutGui>
                           </form>
                         )}
                       </div>
@@ -176,37 +177,37 @@ export default async function Page({ params, searchParams }: {
 
         <div className="cot-phu">
           <section className="section" aria-labelledby="s-cai-dat">
-            <h2 id="s-cai-dat">{t("soan.caiDat")}</h2>
+            <h2 id="s-cai-dat">{t.giu("soan.caiDat")}</h2>
             <dl className="tom-tat">
-              {tomTat.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              {tomTat.map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
             <div className="hang-gap-ds">
-              <HangGap nhom="cai-dat" ten={t("soan.suaCaiDat")}>
+              <HangGap nhom="cai-dat" ten={t.giu("soan.suaCaiDat")}>
                 <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={thuThach} khoa={khoa} />
               </HangGap>
-              <HangGap nhom="cai-dat" ten={t("meo.title")}>
+              <HangGap nhom="cai-dat" ten={t.giu("meo.title")}>
                 <ul>
-                  {["hoiCachHieu", "mucDo", "bienThe", "ngan"].map((k) => <li key={k}>{t(`meo.${k}`)}</li>)}
+                  {["hoiCachHieu", "mucDo", "bienThe", "ngan"].map((k) => <li key={k}>{t.giu(`meo.${k}`)}</li>)}
                 </ul>
               </HangGap>
               {!khoa && (
-                <HangGap nhom="cai-dat" ten={t("soan.nhap")}>
-                  <p className="muted">{t("soan.nhapHint")}</p>
+                <HangGap nhom="cai-dat" ten={t.giu("soan.nhap")}>
+                  <p className="muted">{t.giu("soan.nhapHint")}</p>
                   <form action={nhapNganHang} className="form-grid" encType="multipart/form-data">
                     {anChung}
                     <div className="field">
-                      <label htmlFor="tep">{t("soan.tep")}</label>
+                      <label htmlFor="tep">{t.giu("soan.tep")}</label>
                       <input id="tep" name="tep" type="file" accept="application/json,.json" required />
                     </div>
-                    <div className="row-actions"><NutGui className="btn btn-secondary">{t("soan.nhapNut")}</NutGui></div>
+                    <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("soan.nhapNut")}</NutGui></div>
                   </form>
                 </HangGap>
               )}
               {!khoa && (
-                <HangGap nhom="cai-dat" ten={t("soan.xoaThuThach")}>
+                <HangGap nhom="cai-dat" ten={t.giu("soan.xoaThuThach")}>
                   <form action={xoaThuThachAction}>
                     {anChung}
-                    <NutGui className="btn btn-secondary">{t("soan.xoaThuThach")}</NutGui>
+                    <NutGui className="btn btn-secondary">{t.giu("soan.xoaThuThach")}</NutGui>
                   </form>
                 </HangGap>
               )}

@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { huyXacNhanAction, xacNhanThamGiaAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
 import { soGio, type ThamGiaClb } from "@/lib/phan_bo/cong_cu_clb";
@@ -11,12 +11,12 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
   const b = await getTranslations({ locale, namespace: "hocKy.ban" });
   const canXacNhan = d.hoc_sinh.filter((h) => !h.da_xac_nhan || h.co_thay_doi).length;
   return (
-    <HangGap nhom="ca-ky" ten={t("tieuDe")} tinhTrang={canXacNhan === 0 ? t("du") : t("cho", { n: canXacNhan })}>
-      <p className="muted">{canXacNhan === 0 ? t("daDu") : t("conLai", { n: canXacNhan })}</p>
+    <HangGap nhom="ca-ky" ten={t.giu("tieuDe")} tinhTrang={canXacNhan === 0 ? t.giu("du") : t.giu("cho", { n: canXacNhan })}>
+      <p className="muted">{canXacNhan === 0 ? t.giu("daDu") : t.giu("conLai", { n: canXacNhan })}</p>
       {canXacNhan > 0 && (
         <form action={xacNhanThamGiaAction} className="row-actions">
           {an}
-          <NutGui className="btn btn-secondary">{t("xacNhanCaLop")}</NutGui>
+          <NutGui className="btn btn-secondary">{t.giu("xacNhanCaLop")}</NutGui>
         </form>
       )}
       <ul className="notice-list">
@@ -26,22 +26,19 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
             <li key={h.membership_id} className="notice-item hang-viec">
               <div>
                 <p className="notice-text"><strong>{ten}</strong> {h.lop}</p>
-                <p className="muted">
-                  {t("dong", { co: h.so_buoi_co_mat, tong: h.so_buoi_tong, gio: soGio(h.so_phut, locale), vai: t(`vaiTro.${h.vai_tro}`) })}
-                  {" "}{h.da_xac_nhan && (h.co_thay_doi ? `${t("coThayDoi")}.` : `${t("daXacNhan")}.`)}
-                </p>
+                <p className="muted">{t.ghep((t, l) => `${t("dong", { co: h.so_buoi_co_mat, tong: h.so_buoi_tong, gio: soGio(h.so_phut, l), vai: t(`vaiTro.${h.vai_tro}`) })} ${h.da_xac_nhan ? (h.co_thay_doi ? `${t("coThayDoi")}.` : `${t("daXacNhan")}.`) : ""}`)}</p>
               </div>
               <div>
                 {(!h.da_xac_nhan || h.co_thay_doi) && (
                   <form action={xacNhanThamGiaAction}>
                     {an}<input type="hidden" name="ms" value={h.membership_id} />
-                    <NutGui className="link-btn" aria-label={`${t("xacNhan")}: ${ten}`}>{t("xacNhan")}</NutGui>
+                    <NutGui className="link-btn" aria-label={`${t("xacNhan")}: ${ten}`}>{t.giu("xacNhan")}</NutGui>
                   </form>
                 )}
                 {h.record_id && (
                   <form action={huyXacNhanAction}>
                     {an}<input type="hidden" name="record" value={h.record_id} />
-                    <NutGui className="link-btn" aria-label={`${t("huy")}: ${ten}`}>{t("huy")}</NutGui>
+                    <NutGui className="link-btn" aria-label={`${t("huy")}: ${ten}`}>{t.giu("huy")}</NutGui>
                   </form>
                 )}
               </div>

@@ -3,7 +3,8 @@
 import LienKet from "@/components/LienKet";
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
+import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import { docTrangThai, type TrangThai } from "@/lib/auth/trang_cua_toi";
 import ChuCoDinh from "./ChuCoDinh";
 
@@ -28,7 +29,7 @@ function hoiPhien(locale: string, pathname: string): Promise<unknown> {
  */
 export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" }) {
   const locale = useLocale();
-  const pathname = usePathname();
+  const pathname = useTrang();
   const [tt, setTt] = useState<TrangThai>({ dangNhap: false });
 
   useEffect(() => {

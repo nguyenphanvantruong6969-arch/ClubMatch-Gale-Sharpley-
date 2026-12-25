@@ -3,6 +3,7 @@
 @import "./bam.css";
 @import "./motion.css";
 @import "./ui.css";
+@import "./giu_cho.css";
 
 /* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
 @theme inline {
@@ -149,12 +150,25 @@
   .menu-pop .account-nav-menu .btn { min-height: var(--tap); }
   /* PX9: màn hẹp chỉ còn logo, lối vào tài khoản và menu; sáng / đêm, ngôn ngữ và đăng xuất nằm trong menu. */
   .menu-caidat { display: flex; gap: var(--s-xs); margin-block-start: var(--s-xs); padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); }
-  .lang-switch { display: inline-flex; border: 1px solid var(--border-control); border-radius: var(--r-md); overflow: clip; background: var(--surface-raised); }
+  .lang-switch { position: relative; isolation: isolate; display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border-control); border-radius: var(--r-md); overflow: clip; background: var(--surface-raised); }
   .lang-switch a {
     display: inline-flex; align-items: center; justify-content: center; min-width: 3rem; min-height: var(--tap);
     padding-inline: var(--s-xs); color: var(--text-2); font-weight: 600; text-decoration: none;
   }
-  .lang-switch a[aria-current="true"] { background: var(--text); color: var(--surface-raised); }
+  .lang-switch a[aria-current="true"] { background-color: var(--text); color: var(--surface-raised); }
+  /* NN2: một vệt chọn duy nhất, trượt giữa hai ô bằng nhau. Bấm là trượt ngay, không chờ chữ mới. */
+  @supports selector(:has(a)) {
+    .lang-switch::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; inline-size: 50%; background: var(--text); }
+    .lang-switch:has(a:last-child[aria-current="true"])::before { translate: 100% 0; }
+    .lang-switch a[aria-current="true"] { background-color: transparent; }
+    @media (prefers-reduced-motion: no-preference) {
+      .lang-switch::before { transition: translate 200ms var(--ease-out); }
+      .lang-switch a { transition: --bam var(--t-fast) linear, color 150ms ease-out; }
+    }
+  }
+  /* NN1: nút đổi dấu chọn ngay khi bấm. Quá 0,4 giây mà chữ mới chưa tới thì tên ngôn ngữ vừa chọn mờ nhịp, để biết máy đang lấy chữ. */
+  .lang-switch[aria-busy="true"] a[aria-current="true"] { animation: nn-cho 1s 400ms ease-in-out infinite alternate; }
+  @keyframes nn-cho { to { color: color-mix(in srgb, var(--surface-raised) 55%, var(--text)); } }
   @media (max-width: 24rem) { .brand { font-size: var(--fs-label); } .header-tools > .account-nav .btn { padding-inline: var(--s-xs); } }
   .header-tools .cd-rong { display: none; }
   .header-tools .menu-label { display: none; }
@@ -217,6 +231,7 @@
   .draft-banner {
     display: flex; gap: var(--s-sm); align-items: flex-start; padding: var(--s-sm) var(--s-md); border-radius: var(--r-md);
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border); margin-block-end: var(--s-lg);
+    > svg { flex: none; }
   }
 
   /* ---------- Chips, Result Block, Lottery Stub ---------- */
@@ -430,7 +445,7 @@
   /* UI15: câu trạng thái nằm riêng một hàng trên hai nút, xuống dòng chứ không bị cắt "…"; giữ chỗ 2 dòng để thanh
      không cao thấp theo từng bước. */
   .demo-dock {
-    position: sticky; inset-block-end: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs);
+    position: sticky; inset-block-end: var(--cookie-cao, 0px); z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-xs);
     grid-template-areas: "mid mid" "back next";
     margin-inline: calc(-1 * var(--s-xs)); padding: var(--s-xs); padding-block-end: max(var(--s-xs), env(safe-area-inset-bottom));
     background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 12px var(--ink-tint);
@@ -493,7 +508,7 @@
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
   @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); } }
   /* Menu nhảy trong trang học kỳ (UI4). */
-  .crumb { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .crumb { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block: var(--s-md) var(--s-xl); }
   .portal > .page-head { gap: var(--s-2xs); }
@@ -708,7 +723,7 @@
   .reg-review { display: grid; gap: var(--s-xs); padding: var(--s-sm) var(--s-md); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
   .reg-review h3 { font-size: var(--fs-title); font-weight: 600; }
   .review-list li { display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
-  .action-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 20; display: flex; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter)); background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); }
+  .action-bar { position: fixed; inset-inline: 0; inset-block-end: var(--cookie-cao, 0px); z-index: 20; display: flex; justify-content: space-between; gap: var(--s-sm); padding: var(--s-sm) max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter)); background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); }
   .action-bar { flex-wrap: wrap; }
   .bar-bao { flex: 1 0 100%; }
   .bar-bao:not(:has(p)) { margin-block-end: calc(-1 * var(--s-sm)); }
@@ -960,6 +975,8 @@
   @media (min-width: 48rem) { .auth-page { padding-block-start: var(--s-2xl); } }
   .auth { display: grid; gap: var(--s-lg); }
   .auth-block { display: grid; gap: var(--s-md); }
+  /* NN2: hộp xác minh của Cloudflare (cao 65px) tới sau trang; chừa sẵn chỗ để nút bên dưới không bị đẩy xuống lúc đang bấm. */
+  .turnstile-box { block-size: 65px; }
   .btn-block { width: 100%; }
   .auth-or { display: flex; align-items: center; gap: var(--s-sm); color: var(--text-2); font-size: var(--fs-label); }
   .auth-or::before, .auth-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border); }

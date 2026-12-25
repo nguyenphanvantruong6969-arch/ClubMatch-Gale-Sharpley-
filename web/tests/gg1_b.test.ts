@@ -10,7 +10,8 @@ import viMsg from "../messages/vi.json";
 const tai = vi.hoisted(() => ({ select: {} as Record<string, unknown>, rpc: {} as Record<string, unknown> }));
 vi.mock("server-only", () => ({}));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getMessages: async () => ({}),
+  getLocale: async () => "vi",
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never, timeZone: "Asia/Ho_Chi_Minh" }),
 }));

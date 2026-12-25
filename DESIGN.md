@@ -380,9 +380,37 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
    component to another font stack for a state.
-   **Mode and language switches (PX23):** both use one View Transition of the whole page, never per-element color transitions: the new theme
-   opens as a circle from the button (480 ms), the new language fades in over the old (260 ms). `html[data-giu-yen]` keeps entrance animations
-   off until the next real page change.
+   **Mode switch (PX23):** one View Transition of the whole page, never per-element color transitions: the new theme opens as a circle from
+   the button (480 ms).
+   **Language switch (NN1, NN2):** VI and EN are one page with two sets of words. Pressing VI / EN replaces the words in place: no new page, no
+   skeleton, no fade of the whole page. Scroll position, open rows and menus, typed text and running steps stay. The line being read keeps its place even when
+   the text above it gets longer or shorter. The choice is remembered, and Back shows the earlier page in the chosen language.
+   To keep it that way: read the language with `getLocale()` / `useLocale()`, never `params.locale` (it is always `web`); never use
+   translated text or an address as a React `key` (the element would be rebuilt); keep codes in state, not sentences that are shown on screen.
+   `web/tests/nn1_mot_trang.test.ts` and `web/scripts/kiem-doi-ngon-ngu.mjs` (real Chromium, in CI) check it.
+   **How it moves (NN2, Truong: «mượt mà hơn»).** The mark slides between VI and EN at once (200 ms), the old words dissolve where they are
+   (90 ms) and the new ones come up in the same place (200 ms).
+   Only words fade: button fills, boxes and pictures hold still. Only `opacity` and, inside buttons, text `color` are animated. With reduced motion the
+   words change at once. Fonts for both scripts load while the browser is idle, so a switch never waits for a font. `web/src/lib/ngon_ngu/muot.ts`;
+   `web/scripts/do-muot-ngon-ngu.mjs` measures every frame in CI: press reaction under 100 ms, words at most 20 % visible when they change, no block
+   moving more than 1 px, no font loaded after the press.
+   **The words never wait for the server (NN3, Truong: «load chậm quá làm nó hơi lag»).** Each text cell already carries its other version (next rule), named by
+   its language (`data-en`, `data-vi`, `chu-b`). A press sets `<html data-xem="en">` and `giu_cho.css` shows the version that is already there. The page then
+   fetches the real thing and React puts the same words in the same place, after the fade has ended; nobody sees that step. Until it lands, links and forms
+   that still point to the old language are sent to the new one (`GiuNgonNgu.tsx`). So text that skips `t.giu` / `t.ghep` / `t.doan` is also the text that lags.
+   `web/scripts/do-cho-ngon-ngu.mjs` fails in CI when the first new word takes over 250 ms (400 ms on a slow phone), and `kiem-dung-yen.mjs` checks on every
+   page that the words shown at the press are exactly the words of the other language's page.
+   **Nothing changes place between VI and EN (NN2, Truong: «các element hay object nên được đồng bộ vị trí cho dù bất cứ ngôn ngữ nào đi nữa»).**
+   Every button, row, card and heading has the same position and size in both languages. Each text cell reserves the room of the longer of its two
+   versions: the other version sits in an attribute and is drawn, hidden, in the same grid cell (`web/src/i18n/giu_cho.ts`, `web/src/app/giu_cho.css`), so it
+   holds at every width and text size without script, and screen readers, find-in-page and copy never meet it. When writing UI:
+   - Take `useTranslations` / `getTranslations` from `@/i18n/dich` / `@/i18n/dich_may_chu`, never from `next-intl`.
+   - Words on the page: `t.giu("key", { n })`. Joined words: `t.ghep((t) => ...)`. A paragraph with a link or bold words inside: `t.doan((t) => <>...</>)`,
+     once around the whole paragraph. Dates: `ngayGio(...).giu(d)`. A `<select>`: add `t.chon((t) => [...])` beside the label.
+     Plain `t()` is for attributes, metadata and `<option>`.
+   - Something shown in one language only still renders in the other, hidden (`data-chi="en"` on a chip that exists in English only). Words inside an SVG: `ChuHinh`.
+   - A link or bold word in the middle of a sentence may sit elsewhere in the line, because the two languages order words differently; its paragraph does not move.
+   `web/scripts/kiem-dung-yen.mjs` compares every element of every page in VI and EN in CI; `web/tests/nn2_giu_cho.test.ts` fails on words that reserve no room.
 9. **Reduced motion.** Any transition longer than 150 ms is skipped under `prefers-reduced-motion: reduce`.
 10. **Verify, don't assume.** For a new component, measure in real Chromium in light and dark: document height,
     header height and `.wrap` left edge are equal across modes; toggling a state moves no sibling (compare
@@ -569,6 +597,14 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 **Confirmations** travel as `?ok=<code>`: the code must be in `OK_HOP_LE` (`lib/portal/dieu_huong.ts`) and have its own sentence in both languages, or the page stays silent
 (`px31_cau_chu.test.ts` checks every action).
+
+**Bars at the bottom of the screen** (`.action-bar`, `.demo-dock`) sit at `inset-block-end: var(--cookie-cao, 0px)`. The cookie summary writes its height there while it is open, so it
+never covers a button; after the answer the bar is back at the edge. A new bottom bar uses the same value (`sl1_sau_dang_nhap.test.ts`).
+
+**A next step that is not ready** is `aria-disabled`, not `disabled`, and the reason stands right above the button («Hãy chọn ít nhất một câu lạc bộ để tiếp tục.»).
+
+**Signed-in pages** are opened in CI on the real Next server with fake data (`web/scripts/kiem-trang-cong.mjs`): no server error, no raw message key, no sideways scroll at 360 px. A page
+rendered by plain React can pass a unit test and still fail there, because a server page may not hand a function to a button.
 
 **Submit buttons** use `components/ui/NutGui.tsx` in every form that calls the server: a spinner beside the label from 200 ms, the same label and size, no second send, and only the pressed
 button spins. The look lives in one place, `.nut-cho` in `ui.css`. Search and filter forms (GET) keep a plain button; `DangMo` marks it until the page changes. A button that is off uses one

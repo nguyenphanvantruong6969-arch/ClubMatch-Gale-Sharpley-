@@ -1,6 +1,7 @@
 import LienKet from "@/components/LienKet";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -31,8 +32,8 @@ import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
 }
 
@@ -44,34 +45,33 @@ const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "
  * bằng một truy vấn vào bảng dựng sẵn lúc công bố. Chỉ đọc.
  */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org } = await params;
+  const { org } = await params;
+  const locale = await getLocale();
   const flash = docFlash(await searchParams);
-  setRequestLocale(locale);
   await requirePortal(locale as Locale, "/s/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "ketQua" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
-  if (!SLUG.test(org)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const hh = h.long;
+  if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const r = await docKetQuaCuaToi(p.rest, o.data.id);
-  if (!r.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
-  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>;
-  const hangPhuHuynh = <HangLienKet href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t("phuHuynh.tieuDe")} />;
+  if (!r.ok) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veCong")}</LienKet>;
+  const hangPhuHuynh = <HangLienKet href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t.giu("phuHuynh.tieuDe")} />;
   if (!r.data) {
     return (
       <div className="wrap page portal">
         {ve}
         <div className="page-head">
-          <h1>{t("tieuDe")}</h1>
+          <h1>{t.giu("tieuDe")}</h1>
         </div>
-        <ThongBao loai="info" tieuDe={t("chuaCo")} />
+        <ThongBao loai="info" tieuDe={t.giu("chuaCo")} />
         <div className="hang-gap-ds">{hangPhuHuynh}</div>
       </div>
     );
@@ -110,9 +110,9 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       {ve}
       <div className="page-head">
-        <h1>{t("tieuDe")}</h1>
+        <h1>{t.giu("tieuDe")}</h1>
       </div>
-      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} />
       <div className="hai-cot">
         <div className="cot-chinh">
           {danhSachCho && coLoiMoi && <DanhSachCho {...danhSachCho} phan="loiMoi" />}
@@ -120,14 +120,14 @@ export default async function Page({ params, searchParams }: {
             <ul className="list-rows">
               {coVong2 && (
                 <li className="list-row">
-                  <span>{b2("tieuDe")}</span>
-                  <LienKet className={coLoiMoi ? "btn btn-secondary" : "btn btn-primary"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("moTrang")}</LienKet>
+                  <span>{b2.giu("tieuDe")}</span>
+                  <LienKet className={coLoiMoi ? "btn btn-secondary" : "btn btn-primary"} href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2.giu("moTrang")}</LienKet>
                 </li>
               )}
               {coDoiClb && (
                 <li className="list-row">
-                  <span>{b2("doiClb.dangMo")}</span>
-                  <LienKet className="link-btn" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2("doiClb.xem")}</LienKet>
+                  <span>{b2.giu("doiClb.dangMo")}</span>
+                  <LienKet className="link-btn" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2.giu("doiClb.xem")}</LienKet>
                 </li>
               )}
             </ul>
@@ -147,13 +147,10 @@ export default async function Page({ params, searchParams }: {
               <figure className="result-block ket-qua-the">
                 {daDoi ? (
                   <>
-                    <h3 className="result-club">{nay ? ten(nay) : t("cho.hienTaiKhong")}</h3>
-                    <p className="muted">
-                      {t("lucCongBo")}: {x.club_id ? ten(x.club_id) : t("chuaCoCho")}
-                      {x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}
-                    </p>
-                    {chinh && <p className="muted">{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
-                    {!x.club_id && !nay && <p>{t("chuaCoChoGiaiThich")}</p>}
+                    <h3 className="result-club">{nay ? ten(nay) : t.giu("cho.hienTaiKhong")}</h3>
+                    <p className="muted">{t.ghep((t) => `${t("lucCongBo")}: ${x.club_id ? ten(x.club_id) : t("chuaCoCho")}${x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}`)}</p>
+                    {chinh && <p className="muted">{t.ghep((t) => cauLyDo(t as never, chinh, ten(chinh.club_id)))}</p>}
+                    {!x.club_id && !nay && <p>{t.giu("chuaCoChoGiaiThich")}</p>}
                   </>
                 ) : x.club_id ? (
                   <>
@@ -162,27 +159,27 @@ export default async function Page({ params, searchParams }: {
                       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                         <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
                       </svg>
-                      {chinh?.outcome === "FALLBACK" ? t("chip.tuDo") : x.rank ? t("nguyenVong", { nv: x.rank }) : t("chip.vao")}
+                      {chinh?.outcome === "FALLBACK" ? t.giu("chip.tuDo") : x.rank ? t.giu("nguyenVong", { nv: x.rank }) : t.giu("chip.vao")}
                     </p>
-                    {chinh && <p>{cauLyDo(tt, chinh, ten(chinh.club_id))}</p>}
+                    {chinh && <p>{t.ghep((t) => cauLyDo(t as never, chinh, ten(chinh.club_id)))}</p>}
                   </>
                 ) : (
                   <>
-                    <h3 className="result-club">{t("chuaCoCho")}</h3>
-                    <p>{t("chuaCoChoGiaiThich")}</p>
+                    <h3 className="result-club">{t.giu("chuaCoCho")}</h3>
+                    <p>{t.giu("chuaCoChoGiaiThich")}</p>
                   </>
                 )}
                 {cao.length > 0 && (
                   <>
-                    <p className="muted">{x.club_id ? t("viSaoCaoHon") : t("viSaoChuaVao")}</p>
+                    <p className="muted">{x.club_id ? t.giu("viSaoCaoHon") : t.giu("viSaoChuaVao")}</p>
                     <ul className="ly-do-cao">
                       {cao.map((l) => (
                         <li key={`${l.club_id}-${l.rank ?? "x"}`}>
                           <span className="rank-n">{l.rank}</span>
                           <span>
-                            {cauLyDo(tt, l, ten(l.club_id))}
+                            {t.ghep((t) => cauLyDo(t as never, l, ten(l.club_id)))}
                             {l.waitlist_pos && l.reason !== "LOTTERY" ? (
-                              <> <span className="stub"><span>{t("chip.cho", { vt: l.waitlist_pos })}</span></span></>
+                              <> <span className="stub"><span>{t.giu("chip.cho", { vt: l.waitlist_pos })}</span></span></>
                             ) : null}
                           </span>
                         </li>
@@ -192,22 +189,22 @@ export default async function Page({ params, searchParams }: {
                 )}
                 {coBocTham && (
                   <p className="stub-row">
-                    <span className="stub"><span>{t("bocTham.nhan")}</span> <span className="stub-num num">{boc}</span></span>
+                    <span className="stub"><span>{t.giu("bocTham.nhan")}</span> <span className="stub-num num">{boc}</span></span>
                   </p>
                 )}
               </figure>
               {x.lines.length > 0 && (
                 <div className="hang-gap-ds">
-                  <HangGap nhom="kq-vi-sao" ten={tpx(x.club_id ? "tieuDe" : "tieuDeChuaCho")}><ViSaoClb dong={x} tenClb={ten} khongTieuDe /></HangGap>
+                  <HangGap nhom="kq-vi-sao" ten={tpx.giu(x.club_id ? "tieuDe" : "tieuDeChuaCho")}><ViSaoClb dong={x} tenClb={ten} khongTieuDe /></HangGap>
                 </div>
               )}
               {ketQua2.filter((k) => k.day_id === n.id).map((k) => (
                 <div key={k.day_id} className="notice-item">
                   <p className="notice-text">
-                    <span className="chip chip-ok">{b2("ketQua.nhan")}</span>{" "}
-                    {k.club_id ? <strong>{ten(k.club_id)}</strong> : <strong>{b2("ketQua.chuaCoCho")}</strong>}
+                    <span className="chip chip-ok">{b2.giu("ketQua.nhan")}</span>{" "}
+                    {k.club_id ? <strong>{ten(k.club_id)}</strong> : <strong>{b2.giu("ketQua.chuaCoCho")}</strong>}
                   </p>
-                  <p>{k.club_id ? k.reason || b2("ketQua.daXep", { nv: k.rank ?? 0 }) : b2("ketQua.chuaCoChoGiaiThich")}</p>
+                  <p>{k.club_id ? k.reason || b2.giu("ketQua.daXep", { nv: k.rank ?? 0 }) : b2.giu("ketQua.chuaCoChoGiaiThich")}</p>
                 </div>
               ))}
             </section>
@@ -217,10 +214,10 @@ export default async function Page({ params, searchParams }: {
         </div>
         <div className="cot-phu">
           <div className="hang-gap-ds">
-            <HangGap nhom="kq" ten={t("bocTham.tieuDe")} tinhTrang={boc !== null ? String(boc) : t("bocTham.khongDung")}>
-              {boc === null && <p>{t("bocTham.khong")}</p>}
-              <p className="muted">{t("bocTham.giaiThich")}</p>
-              <p><LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{t("bocTham.tuKiem")}</LienKet></p>
+            <HangGap nhom="kq" ten={t.giu("bocTham.tieuDe")} tinhTrang={boc !== null ? String(boc) : t.giu("bocTham.khongDung")}>
+              {boc === null && <p>{t.giu("bocTham.khong")}</p>}
+              <p className="muted">{t.giu("bocTham.giaiThich")}</p>
+              <p><LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{t.giu("bocTham.tuKiem")}</LienKet></p>
             </HangGap>
             {kn.ok && kn.data && d.hocKy.phase !== "ARCHIVED" && (
               <KhieuNai locale={locale} org={org} termId={d.hocKy.id} ngay={d.ngay} cuaSo={kn.data.cuaSo} don={kn.data.don} />
@@ -228,14 +225,14 @@ export default async function Page({ params, searchParams }: {
             {danhSachCho && <DanhSachCho {...danhSachCho} phan="conLai" />}
             <DiemDanhCuaEm locale={locale} dong={diemDanh} tenClb={ten} />
             {traLoi && <PhanHoi locale={locale} org={org} termId={d.hocKy.id} traLoi={traLoi} />}
-            <HangGap nhom="kq" ten={t("lich.tieuDe")}>
-              <p className="muted">{t("lich.moTa")}</p>
-              <p><a className="link-btn" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
+            <HangGap nhom="kq" ten={t.giu("lich.tieuDe")}>
+              <p className="muted">{t.giu("lich.moTa")}</p>
+              <p><a className="link-btn" href={`/api/lich/${d.hocKy.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t.giu("lich.tai")}</a></p>
             </HangGap>
           </div>
           <div className="hang-gap-ds no-print">
             {hangPhuHuynh}
-            <HangLienKet href={hrefCong(locale, `/s/${org}/phieu`)} ten={lk("phieu")} />
+            <HangLienKet href={hrefCong(locale, `/s/${org}/phieu`)} ten={lk.giu("phieu")} />
             <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} hang />
           </div>
         </div>

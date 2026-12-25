@@ -1,6 +1,7 @@
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -18,8 +19,8 @@ import { chamBaiAction } from "../../cham-actions";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata() {
+  const locale = await getLocale();
   return privateMetadata(locale, "/t/[org]");
 }
 
@@ -28,25 +29,24 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Không tên, không mã học sinh, không lớp, không điểm của người chấm kia: SQL `hang_doi_cham` không trả những thứ đó.
  */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, club } = await params;
-  setRequestLocale(locale);
+  const { org, club } = await params;
+  const locale = await getLocale();
   await requirePortal(locale as Locale, "/t/[org]", org);
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const t = await getTranslations({ locale, namespace: "thuThach" });
-  const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
-  const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
-  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const tt = t.long;
+  if (!SLUG.test(org) || !UUID.test(club)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
-  if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const c = await p.rest.select<Clb>("club", `id=eq.${club}&select=id,name&limit=1`);
   const clb = c.data?.[0];
   const tc = clb ? await docThuThach(p.rest, clb.id) : null;
   const thuThach = tc?.data;
-  if (!clb || !thuThach || thuThach.kind !== "MEDIA") return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  if (!clb || !thuThach || thuThach.kind !== "MEDIA") return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const hang = await hangDoiCham(p.rest, thuThach.id);
   const flash = docFlash(await searchParams);
   const bai = hang.ok ? hang.data ?? [] : [];
@@ -69,8 +69,8 @@ export default async function Page({ params, searchParams }: {
               <img src={u} alt={t("cham.anhBai", { ma: b.ma })} style={{ maxWidth: "100%" }} />
             )}
             {u && m.media !== "photo" && <video src={u} controls preload="metadata" style={{ maxWidth: "100%" }} />}
-            {!u && <p className="muted">{t("cham.khongMoDuoc")}</p>}
-            {m.media === "video" && typeof m.duration_s === "number" && m.duration_s > 30 && <p className="muted">{t("cham.quaDai", { giay: Math.round(m.duration_s) })}</p>}
+            {!u && <p className="muted">{t.giu("cham.khongMoDuoc")}</p>}
+            {m.media === "video" && typeof m.duration_s === "number" && m.duration_s > 30 && <p className="muted">{t.giu("cham.quaDai", { giay: Math.round(m.duration_s) })}</p>}
           </div>
         );
       })}
@@ -78,41 +78,41 @@ export default async function Page({ params, searchParams }: {
         <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
         <input type="hidden" name="trang" value="cham" /><input type="hidden" name="attemptId" value={b.attempt_id} />
         <div className="field">
-          <label htmlFor={`d-${b.ma}`}>{t("cham.diem")}</label>
+          <label htmlFor={`d-${b.ma}`}>{t.giu("cham.diem")}</label>
           <input id={`d-${b.ma}`} name="diem" type="number" inputMode="numeric" min={0} max={10} step={1} required defaultValue={b.my_score ?? undefined} />
         </div>
-        <div className="row-actions"><NutGui className={chinh ? "btn btn-primary btn-hang" : "link-btn"}>{b.my_score === null ? t("cham.luu") : t("cham.sua")}</NutGui></div>
+        <div className="row-actions"><NutGui className={chinh ? "btn btn-primary btn-hang" : "link-btn"}>{b.my_score === null ? t.giu("cham.luu") : t.giu("cham.sua")}</NutGui></div>
       </form>
     </>
   );
 
   return (
     <div className="wrap page portal">
-      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>← {t("cham.veKetQua")}</LienKet>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>← {t.giu("cham.veKetQua")}</LienKet>
       <div className="page-head">
-        <h1>{t("cham.title", { clb: clb.name })}</h1>
-        <p className="lede">{t("cham.lede")}</p>
+        <h1>{t.giu("cham.title", { clb: clb.name })}</h1>
+        <p className="lede">{t.giu("cham.lede")}</p>
       </div>
-      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
-      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, (k) => h.has(k as never))} />}
-      {!hang.ok && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, hang.errors[0], (k) => h.has(k as never))} />}
-      {hang.ok && bai.length === 0 && <p className="muted">{t("cham.trong")}</p>}
+      {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
+      {flash && "loi" in flash && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, (k) => h.has(k as never)))} />}
+      {!hang.ok && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, hang.errors[0], (k) => h.has(k as never)))} />}
+      {hang.ok && bai.length === 0 && <p className="muted">{t.giu("cham.trong")}</p>}
       {bai.length > 0 && (
         <div className={dangCham && conLai.length > 0 ? "hai-cot" : undefined}>
           {dangCham && (
             <div className="cot-chinh">
               <section className="section" aria-labelledby={`b-${dangCham.ma}`}>
-                <h2 id={`b-${dangCham.ma}`}>{t("cham.bai", { ma: dangCham.ma })}</h2>
+                <h2 id={`b-${dangCham.ma}`}>{t.giu("cham.bai", { ma: dangCham.ma })}</h2>
                 {noiDung(dangCham, true)}
               </section>
             </div>
           )}
           <div className="cot-phu">
             <section className="section" aria-labelledby="b-khac">
-              <h2 id="b-khac">{t("cham.tienDo", { n: bai.filter((b) => b.my_score !== null).length, m: bai.length })}</h2>
+              <h2 id="b-khac">{t.giu("cham.tienDo", { n: bai.filter((b) => b.my_score !== null).length, m: bai.length })}</h2>
               <div className="hang-gap-ds">
                 {conLai.map((b) => (
-                  <HangGap key={b.attempt_id} nhom="bai" ten={t("cham.bai", { ma: b.ma })} tinhTrang={b.my_score === null ? t("cham.chuaCham") : t("cham.diemDaCham", { diem: b.my_score })}>
+                  <HangGap key={b.attempt_id} nhom="bai" ten={t.giu("cham.bai", { ma: b.ma })} tinhTrang={b.my_score === null ? t.giu("cham.chuaCham") : t.giu("cham.diemDaCham", { diem: b.my_score })}>
                     {noiDung(b, false)}
                   </HangGap>
                 ))}

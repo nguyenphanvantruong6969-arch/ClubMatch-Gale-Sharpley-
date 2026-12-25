@@ -37,7 +37,7 @@ export function cauHinhThu(env: Record<string, string | undefined>): { ok: true;
   if (!khoa) thieu.push("BREVO_API_KEY");
   if (!EMAIL.test(guiTu)) thieu.push("EMAIL_GUI_TU");
   if (thieu.length) return { ok: false, thieu };
-  const trangChu = (env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch.vercel.app").replace(/\/+$/, "");
+  const trangChu = (env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch-mauve.vercel.app").replace(/\/+$/, "");
   return { ok: true, cfg: { khoa, guiTu, tenGui: (env.EMAIL_TEN_GUI ?? "ClubMatch").trim().slice(0, 60) || "ClubMatch", trangChu } };
 }
 

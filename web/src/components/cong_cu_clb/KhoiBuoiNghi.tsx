@@ -1,5 +1,5 @@
 import NutGui from "@/components/ui/NutGui";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { baoNghiAction, doiPhongAction, moLaiBuoiAction } from "@/app/[locale]/cong-cu-clb/actions";
 import HangGap from "./HangGap";
 import XemTruocTin from "./XemTruocTin";
@@ -19,24 +19,24 @@ export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDa
 }) {
   const t = await getTranslations({ locale, namespace: "buoiNghi" });
   const mau = await mauTin();
-  const chung = { mau, clb, ngay, nhanXem: t("xemTruoc", { n: soNhan }) };
+  const chung = { mau, clb, ngay, nhanXem: t.giu("xemTruoc", { n: soNhan }) };
   return (
     <>
-      <HangGap nhom="buoi" ten={t("khoiPhong")}>
-        {daDiemDanh && <p className="muted">{t("daDiemDanh")}</p>}
-        {phong && <p>{t("dangGhi", { phong })}</p>}
+      <HangGap nhom="buoi" ten={t.giu("khoiPhong")}>
+        {daDiemDanh && <p className="muted">{t.giu("daDiemDanh")}</p>}
+        {phong && <p>{t.giu("dangGhi", { phong })}</p>}
         <form action={doiPhongAction} className="form-grid">
           {an}
-          <XemTruocTin {...chung} loai="phong" o={{ id: "bn-phong", name: "phong", nhan: t("phong"), toiDa: BUOI_MAX.diaDiem, batBuoc: true, dangGhi: phong }} />
-          <div className="row-actions"><NutGui className="btn btn-secondary">{t("nutPhong")}</NutGui></div>
+          <XemTruocTin {...chung} loai="phong" o={{ id: "bn-phong", name: "phong", nhan: t.giu("phong"), toiDa: BUOI_MAX.diaDiem, batBuoc: true, dangGhi: phong }} />
+          <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("nutPhong")}</NutGui></div>
         </form>
       </HangGap>
       {!daDiemDanh && (
-        <HangGap nhom="buoi" ten={t("khoiNghi")}>
+        <HangGap nhom="buoi" ten={t.giu("khoiNghi")}>
           <form action={baoNghiAction} className="form-grid">
             {an}
-            <XemTruocTin {...chung} loai="nghi" o={{ id: "bn-ly-do", name: "ly_do", nhan: t("lyDo"), goiY: t("lyDoGoiY"), toiDa: LY_DO_MAX }} />
-            <div className="row-actions"><NutGui className="btn btn-secondary">{t("nutNghi")}</NutGui></div>
+            <XemTruocTin {...chung} loai="nghi" o={{ id: "bn-ly-do", name: "ly_do", nhan: t.giu("lyDo"), goiY: t.giu("lyDoGoiY"), toiDa: LY_DO_MAX }} />
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("nutNghi")}</NutGui></div>
           </form>
         </HangGap>
       )}
@@ -50,13 +50,13 @@ export async function BuoiDaNghi({ locale, nghi, clb, soNhan, homNay, an }: { lo
   const toi = nghi.ngay >= homNay;
   return (
     <>
-      <p>{t("daNghi")}</p>
-      {nghi.ly_do && <p className="giu-dong">{t("lyDoHien", { ly_do: nghi.ly_do })}</p>}
+      <p>{t.giu("daNghi")}</p>
+      {nghi.ly_do && <p className="giu-dong">{t.giu("lyDoHien", { ly_do: nghi.ly_do })}</p>}
       <form action={moLaiBuoiAction} className="form-grid">
         {an}
-        {toi ? <XemTruocTin mau={await mauTin()} loai="mo" clb={clb} ngay={nghi.ngay} nhanXem={t("xemTruoc", { n: soNhan })} />
-          : <p className="muted">{t("quaRoi")}</p>}
-        <div className="row-actions"><NutGui className="link-btn">{t("nutMo")}</NutGui></div>
+        {toi ? <XemTruocTin mau={await mauTin()} loai="mo" clb={clb} ngay={nghi.ngay} nhanXem={t.giu("xemTruoc", { n: soNhan })} />
+          : <p className="muted">{t.giu("quaRoi")}</p>}
+        <div className="row-actions"><NutGui className="link-btn">{t.giu("nutMo")}</NutGui></div>
       </form>
     </>
   );

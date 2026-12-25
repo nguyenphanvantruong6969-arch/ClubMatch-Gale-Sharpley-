@@ -1,25 +1,25 @@
 import LienKet from "@/components/LienKet";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import type { ClbDiemDanh } from "@/lib/phan_bo/diem_danh";
 
 /** D6: các CLB người dùng được điểm danh, mỗi dòng mở trang điểm danh của CLB đó. */
 export default async function DsClbDiemDanh({ locale, clb, href, hoSo }: {
   locale: string; clb: ClbDiemDanh[]; href: (id: string) => string;
   /** QL2: liên kết hồ sơ CLB (trang giáo viên). */
-  hoSo?: { href: (id: string) => string; nhan: string; nhanDayDu: (ten: string) => string };
+  hoSo?: { href: (id: string) => string; nhan: React.ReactNode; nhanDayDu: (ten: string) => string };
 }) {
   const t = await getTranslations({ locale, namespace: "diemDanh" });
-  if (clb.length === 0) return <p>{t("khongCoClb")}</p>;
+  if (clb.length === 0) return <p>{t.giu("khongCoClb")}</p>;
   return (
     <div className="table-wrap bang-du">
       <table className="progress-table">
         <thead>
           <tr>
-            <th scope="col">{t("cot.clb")}</th>
-            <th scope="col" className="cot-so">{t("cot.soEm")}</th>
-            <th scope="col" className="cot-so">{t("cot.soBuoi")}</th>
-            <th scope="col" className="cot-so">{t("cot.canXem")}</th>
-            {hoSo && <th scope="col">{t("cot.hoSo")}</th>}
+            <th scope="col">{t.giu("cot.clb")}</th>
+            <th scope="col" className="cot-so">{t.giu("cot.soEm")}</th>
+            <th scope="col" className="cot-so">{t.giu("cot.soBuoi")}</th>
+            <th scope="col" className="cot-so">{t.giu("cot.canXem")}</th>
+            {hoSo && <th scope="col">{t.giu("cot.hoSo")}</th>}
           </tr>
         </thead>
         <tbody>

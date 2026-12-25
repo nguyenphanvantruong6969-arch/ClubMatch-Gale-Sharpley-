@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import DangKyOffline from "@/components/DangKyOffline";
@@ -10,13 +11,12 @@ import BangDongYCookie from "@/components/BangDongYCookie";
 import BaoDangXuLy from "@/components/BaoDangXuLy";
 import DangMo from "@/components/DangMo";
 import GiuCheDo from "@/components/GiuCheDo";
+import GiuNgonNgu from "@/components/GiuNgonNgu";
 import PhanTich from "@/components/PhanTich";
 import SuKienVao from "@/components/vao/SuKienVao";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { SITE_URL } from "@/i18n/config";
-import { routing } from "@/i18n/routing";
-import { LOCALES } from "@/i18n/config";
+import { DOAN_CHUNG, LOCALES, SITE_URL } from "@/i18n/config";
 import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
 import { cheDoTuCookie, MAU_THANH, TEN_COOKIE } from "@/lib/giao_dien/che_do";
 import "../globals.css";
@@ -33,12 +33,8 @@ const bvp = Be_Vietnam_Pro({
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "brand" });
   return {
     metadataBase: new URL(SITE_URL),
@@ -54,12 +50,12 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+  const locale = await getLocale();
+  // NN1: `[locale]` chỉ còn là chỗ gắn cây trang chung; địa chỉ không qua proxy (có dấu chấm) thì không phải trang của web.
+  if ((await params).locale !== DOAN_CHUNG) notFound();
   // BM6: CSP có nonce chỉ dùng được khi trang được vẽ theo từng yêu cầu (trang dựng sẵn lúc build không có nonce,
   // trình duyệt sẽ chặn hết script của nó). Nên mọi trang dưới layout này đều vẽ động.
   await connection();
-  setRequestLocale(locale);
   // PX2: chế độ sáng / đêm đọc từ cookie ngay ở máy chủ (trang đã vẽ động vì nonce), nên không nháy và không cần script nội tuyến.
   const cheDo = cheDoTuCookie((await cookies()).get(TEN_COOKIE)?.value);
   const t = await getTranslations({ locale, namespace: "a11y" });
@@ -78,8 +74,9 @@ export default async function LocaleLayout({
         <GiuCheDo />
         <DangMo />
         <NextIntlClientProvider messages={messages}>
+          <GiuNgonNgu />
           <a href="#main" className="skip-link">
-            {t("skip")}
+            {t.giu("skip")}
           </a>
           <SiteHeader />
           <main id="main">{children}</main>

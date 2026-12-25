@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import { SITE_URL } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
 import { sqlDichVu } from "@/lib/db/admin";

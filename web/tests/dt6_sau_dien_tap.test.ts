@@ -14,7 +14,7 @@ describe("DT6, DT8, DT9: lỗi hiển thị tìm thấy khi diễn tập", () =>
   it("DT8: câu lỗi nhập điểm được điền số dòng lỗi; thiếu tham số thì giữ nguyên chỗ trống", () => {
     expect(dienThamSo("Tệp có {so_loi} dòng lỗi.", { so_loi: 3 })).toBe("Tệp có 3 dòng lỗi.");
     expect(dienThamSo("Tệp có {so_loi} dòng lỗi.", {})).toBe("Tệp có {so_loi} dòng lỗi.");
-    expect(doc("src/app/[locale]/t/[org]/thu-thach/[club]/ket-qua/page.tsx")).toContain("h.raw(`loi.${k}`");
+    expect(doc("src/app/[locale]/t/[org]/thu-thach/[club]/ket-qua/page.tsx")).toContain("hl.raw(`loi.${k}`");
   });
   it("DT9: khung bảng giữ nhãn ẩn bên trong, không làm trang tràn ngang trên điện thoại", () => {
     expect(/\.table-wrap \{([^}]*)\}/.exec(doc("src/app/globals.css"))![1]).toMatch(/position: relative/);

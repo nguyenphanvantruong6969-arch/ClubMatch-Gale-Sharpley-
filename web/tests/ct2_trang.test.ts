@@ -1,6 +1,7 @@
 import { createElement, type ReactElement } from "react";
 import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { createTranslator } from "next-intl";
+import { coGiu } from "../src/i18n/giu_cho";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
@@ -11,9 +12,11 @@ vi.mock("server-only", () => ({}));
 const dich = (locale: string, namespace: string) =>
   createTranslator({ locale, messages: (locale === "vi" ? viMsg : en) as never, namespace: namespace as never, onError: (e: Error) => { throw e; } });
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getMessages: async () => ({}),
+  getLocale: async () => ngonNgu,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) => dich(locale, namespace),
 }));
+let ngonNgu = "vi";
 const rpc = vi.fn(async () => ({ ok: true, data: true, errors: [] }));
 vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: { rpc }, token: "tok" }) }));
 const TERM = "6f1c2a7e-3b4d-4c5e-8f9a-0b1c2d3e4f5a";
@@ -46,12 +49,13 @@ const KQ: Du = {
   o_ngoai: [1, null, null, null, null, null, null, null, null],
 };
 const trang = async (locale: string) => {
-  const s = await renderToReadableStream((await Page({ params: Promise.resolve({ locale, org: "thu", term: TERM }) })) as ReactElement);
+  ngonNgu = locale;
+  const s = await renderToReadableStream((await Page({ params: Promise.resolve({ org: "thu", term: TERM }) })) as ReactElement);
   return new Response(s).text();
 };
 const ve = (locale: string, d: Du) => {
   const t = dich(locale, "hocKy.goiYChiTieu");
-  return renderToStaticMarkup(createElement(GoiYChiTieu, { d, g: ((k: string, v: never) => t(k as never, v)) as never, thu: thuThayDoi, an: { locale, term: TERM } }));
+  return renderToStaticMarkup(createElement(GoiYChiTieu, { d, g: coGiu(t).long, thu: thuThayDoi, an: { locale, term: TERM } }));
 };
 const G = viMsg.hocKy.goiYChiTieu;
 

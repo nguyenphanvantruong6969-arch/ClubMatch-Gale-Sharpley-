@@ -1,7 +1,10 @@
+import { ngayGio } from "@/i18n/ngay_gio";
+import { hoacDich } from "@/i18n/giu_cho";
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -27,25 +30,25 @@ type Lan = { id: string; created_at: string; stats: { so_dong: number; da_xep: n
  * T1-5: bộ chọn phạm vi (`?pv=doi_clb`) mở phần "Cơ hội thứ hai" (đổi CLB trên chỗ dư, pha MONITORING) trên cùng trang.
  */
 export default async function Page({ params, searchParams }: {
-  params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
+  params: Promise<{ org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale, org, term } = await params;
-  setRequestLocale(locale);
+  const { org, term } = await params;
+  const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const b = await getTranslations({ locale, namespace: "bs2" });
-  const dich = (k: string, v?: Record<string, string | number>) => (b.has(k as never) ? b(k as never, v as never) : h(k as never, v as never));
+  const dich = hoacDich(b.long, h.long);
   const coMa = (k: string) => b.has(k as never) || h.has(k as never);
-  const khong = <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
+  const khong = <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
   const p = await layPhien();
-  if ("loi" in p) return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
+  if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
   const [o, hk] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !hk.ok || !hk.data || hk.data.org_id !== o.data.id) return khong;
   const sp = await searchParams;
   const phamVi: PhamViVong2 = sp.pv === "doi_clb" ? "doi_clb" : "chua_co_cho";
   const tq = await docTongQuanVong2(p.rest, term, phamVi);
-  if (!tq.ok || !tq.data) return <TrangCan tieuDe={b("admin.tieuDe")} noiDung={moTaLoi((k, v) => dich(k, v), tq.errors[0], coMa)} />;
+  if (!tq.ok || !tq.data) return <TrangCan tieuDe={b.giu("admin.tieuDe")} noiDung={dich.ghep((dich) => moTaLoi(dich, tq.errors[0], coMa))} />;
   const d = tq.data;
   const phase = hk.data.phase;
   const duocPhep = (GIAI_DOAN_VONG2 as readonly string[]).includes(phase);
@@ -60,7 +63,7 @@ export default async function Page({ params, searchParams }: {
   const ten = new Map(d.clb.map((c) => [c.club_id, c.name]));
   const nhanBuoi = new Map((buoi.data ?? []).map((x) => [x.id, x.label]));
   const maHs = new Map((hs.data ?? []).map((x) => [x.id, `${x.student_code ?? x.id.slice(0, 8)}${x.class_name ? `, ${x.class_name}` : ""}`]));
-  const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const hidden = (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -72,8 +75,8 @@ export default async function Page({ params, searchParams }: {
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`);
   const chonPhamVi = (
     <nav aria-label={b("admin.phamVi")} className="portal-tabs">
-      <LienKet href={goc} aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b("admin.pvChuaCoCho")}</LienKet>
-      <LienKet href={`${goc}?pv=doi_clb`} aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b("admin.pvDoiClb")}</LienKet>
+      <LienKet href={goc} aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b.giu("admin.pvChuaCoCho")}</LienKet>
+      <LienKet href={`${goc}?pv=doi_clb`} aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b.giu("admin.pvDoiClb")}</LienKet>
     </nav>
   );
   if (phamVi === "doi_clb") {
@@ -81,10 +84,10 @@ export default async function Page({ params, searchParams }: {
       <div className="wrap page portal">
         <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
         <div className="page-head">
-          <h1>{b("admin.doiClb.tieuDe")}</h1>
+          <h1>{b.giu("admin.doiClb.tieuDe")}</h1>
         </div>
         {chonPhamVi}
-        <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoanTrongCau.${g}` as never)} />
+        <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} />
         <AdminDoiClb locale={locale} org={org} term={term} phase={phase} rest={p.rest} d={d} maHs={maHs} nhanBuoi={nhanBuoi} />
       </div>
     );
@@ -95,50 +98,50 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
       <div className="page-head">
-        <h1>{b("admin.tieuDe")}</h1>
-        <p className="lede">{b("admin.moTa")}</p>
+        <h1>{b.giu("admin.tieuDe")}</h1>
+        <p className="lede">{b.giu("admin.moTa")}</p>
       </div>
       {chonPhamVi}
-      <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} nhanGiaiDoan={(g) => h(`giaiDoanTrongCau.${g}` as never)} />
+      <FlashView flash={docFlash(sp)} t={dich} coMa={coMa} />
       <div className="hai-cot">
         <div className="cot-chinh">
-          {!duocPhep && <ThongBao loai="info" tieuDe={b("admin.sauCongBo")} />}
-          <p>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
-            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt.format(new Date(d.cua.het_han)) })}</span> : null}
-            <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</p>
+          {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.sauCongBo")} />}
+          <p>{b.doan((b, l) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
+            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt(d.cua.het_han, l) })}</span> : null}
+            <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>
 
           {duocPhep && trangThai !== "cong_bo" && (
             <div className="form-grid">
               {(trangThai === null || trangThai === "dong") && (
                 <form id="v2-mo" action={moVong2Action}>
                   {hidden}
-                  <NutGui className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b("admin.moLai") : b("admin.mo")}</NutGui>
+                  <NutGui className={trangThai === "dong" ? "link-btn" : "btn btn-primary"}>{trangThai === "dong" ? b.giu("admin.moLai") : b.giu("admin.mo")}</NutGui>
                 </form>
               )}
               {trangThai === "mo" && (
-                <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b("admin.dong")}</NutGui><span className="muted">{b("admin.dongGhiChu")}</span></form>
+                <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b.giu("admin.dong")}</NutGui><span className="muted">{b.giu("admin.dongGhiChu")}</span></form>
               )}
               {trangThai === "dong" && (
-                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b("admin.xep")}</NutGui><DongCho viec={b("admin.dangXep")}>{b("admin.xepGhiChu")}</DongCho></form>
+                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b.giu("admin.xep")}</NutGui><DongCho viec={b("admin.dangXep")}>{b.giu("admin.xepGhiChu")}</DongCho></form>
               )}
             </div>
           )}
 
           <section className="section" aria-labelledby="v2-xem">
-            <h2 id="v2-xem">{b("admin.xemTruoc")}</h2>
-            {!moi ? <p className="muted">{b("admin.chuaXep")}</p> : (
+            <h2 id="v2-xem">{b.giu("admin.xemTruoc")}</h2>
+            {!moi ? <p className="muted">{b.giu("admin.chuaXep")}</p> : (
               <>
-                <p>{b("admin.lanMoi", { luc: fmt.format(new Date(moi.created_at)), xep: moi.stats.da_xep, chua: moi.stats.chua_xep })}</p>
+                <p>{b.ghep((b, l) => b("admin.lanMoi", { luc: fmt(moi.created_at, l), xep: moi.stats.da_xep, chua: moi.stats.chua_xep }))}</p>
                 <div className="table-wrap">
                   <table className="progress-table">
-                    <caption className="visually-hidden">{b("admin.xemTruoc")}</caption>
-                    <thead><tr><th scope="col">{b("admin.cotHocSinh")}</th><th scope="col">{b("admin.cotBuoi")}</th><th scope="col">{b("admin.cotKetQua")}</th></tr></thead>
+                    <caption className="visually-hidden">{b.giu("admin.xemTruoc")}</caption>
+                    <thead><tr><th scope="col">{b.giu("admin.cotHocSinh")}</th><th scope="col">{b.giu("admin.cotBuoi")}</th><th scope="col">{b.giu("admin.cotKetQua")}</th></tr></thead>
                     <tbody>
                       {dongXem.map((r) => (
                         <tr key={`${r.membership_id}:${r.day_id}`}>
                           <th scope="row">{maHs.get(r.membership_id) ?? r.membership_id.slice(0, 8)}</th>
                           <td style={{ whiteSpace: "nowrap" }}>{nhanBuoi.get(r.day_id) ?? ""}</td>
-                          <td>{r.club_id ? `${ten.get(r.club_id) ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})` : b("admin.chuaCoCho")}</td>
+                          <td>{b.ghep((b) => r.club_id ? `${ten.get(r.club_id) ?? ""} (${b("admin.nguyenVong", { so: r.rank ?? 0 })})` : b("admin.chuaCoCho"))}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -148,8 +151,8 @@ export default async function Page({ params, searchParams }: {
                   <form action={congBoVong2Action} className="row-actions">
                     {hidden}
                     <input type="hidden" name="run" value={moi!.id} />
-                    <NutGui className="btn btn-primary">{b("admin.congBo")}</NutGui>
-                    <span className="muted">{b("admin.congBoGhiChu")}</span>
+                    <NutGui className="btn btn-primary">{b.giu("admin.congBo")}</NutGui>
+                    <span className="muted">{b.giu("admin.congBoGhiChu")}</span>
                   </form>
                 )}
               </>
@@ -159,18 +162,18 @@ export default async function Page({ params, searchParams }: {
         <div className="cot-phu">
           <div className="hang-gap-ds">
             {coFormMo && (
-              <HangGap nhom="v2-han" ten={b("admin.datHan")}>
-                <p className="field"><label htmlFor="het_han">{b("admin.hanTuChon")}</label><input id="het_han" name="het_han" type="datetime-local" form="v2-mo" /></p>
+              <HangGap nhom="v2-han" ten={b.giu("admin.datHan")}>
+                <p className="field"><label htmlFor="het_han">{b.giu("admin.hanTuChon")}</label><input id="het_han" name="het_han" type="datetime-local" form="v2-mo" /></p>
               </HangGap>
             )}
-            <HangGap nhom="v2" ten={b("admin.choConLai")} tinhTrang={d.clb.length === 0 ? b("admin.khongClb") : b("admin.tomTatCho", { clb: d.clb.length, n: d.clb.reduce((s, c) => s + (c.con_lai ?? 0), 0) })}>
-              {d.clb.length === 0 ? <p className="muted">{b("admin.khongClb")}</p> : (
+            <HangGap nhom="v2" ten={b.giu("admin.choConLai")} tinhTrang={d.clb.length === 0 ? b.giu("admin.khongClb") : b.giu("admin.tomTatCho", { clb: d.clb.length, n: d.clb.reduce((s, c) => s + (c.con_lai ?? 0), 0) })}>
+              {d.clb.length === 0 ? <p className="muted">{b.giu("admin.khongClb")}</p> : (
                 <ul className="list-rows">
                   {d.clb.map((c) => (
                     <li key={c.club_id} className="list-row">
                       <span><strong>{c.name}</strong> <span className="muted">{nhanBuoi.get(c.day_id) ?? ""}</span><br />
-                        <span className="muted">{b("admin.cotSucChua")} {c.suc_chua}, {b("admin.cotDangGiu")} {c.dang_giu}, {b("admin.cotLoiMoi")} {c.loi_moi_mo}</span></span>
-                      <span>{b("admin.cotConLai")} <strong>{c.con_lai}</strong></span>
+                        <span className="muted">{b.ghep((b) => `${b("admin.cotSucChua")} ${c.suc_chua}, ${b("admin.cotDangGiu")} ${c.dang_giu}, ${b("admin.cotLoiMoi")} ${c.loi_moi_mo}`)}</span></span>
+                      <span>{b.doan((b) => <>{b("admin.cotConLai")} <strong>{c.con_lai}</strong></>)}</span>
                     </li>
                   ))}
                 </ul>

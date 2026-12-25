@@ -11,9 +11,9 @@ import viMsg from "../../messages/vi.json";
 import { bayGioVN } from "../../src/lib/hoc_sinh/trang_chu";
 import { DAI, restGia, type Canh } from "../../tests/fixtures/th1";
 
-const kich = vi.hoisted(() => ({ rest: null as unknown }));
+const kich = vi.hoisted(() => ({ rest: null as unknown, lang: "vi" }));
 vi.mock("next-intl/server", () => ({
-  setRequestLocale: () => {},
+  getLocale: async () => kich.lang,
   getMessages: async () => viMsg,
   getTranslations: async ({ locale, namespace }: { locale: string; namespace: string }) =>
     createTranslator({ locale, messages: (locale === "en" ? en : viMsg) as never, namespace: namespace as never }),
@@ -78,9 +78,10 @@ it("dựng các cảnh TH1", async () => {
   let so = 0;
   for (const [ten, k] of Object.entries(CANH)) {
     for (const lang of ten === "ba_buoi" ? ["vi", "en"] : ["vi"]) {
+      kich.lang = lang;
       kich.rest = restGia(k);
       const dai = await DaiKetQua({ locale: lang, org: "thpt-mau" });
-      const trang = await Trang({ params: Promise.resolve({ locale: lang, org: "thpt-mau" }) });
+      const trang = await Trang({ params: Promise.resolve({ org: "thpt-mau" }) });
       const than = await chu(createElement(Fragment, null, dai, trang));
       expect(than).toContain("Trường THPT Mẫu");
       writeFileSync(join(RA, `${ten}_${lang}.html`), html(lang, than));
