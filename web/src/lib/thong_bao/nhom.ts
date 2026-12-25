@@ -30,11 +30,13 @@ export function chiaNhom<T extends Pick<MucThongBao, "kind" | "read_at" | "creat
 
 /** Chỗ giữ cho tên học kỳ khi cắt câu: tên do trường đặt có thể có dấu chấm («HK1. 2026»). */
 const GIU = "\u0001";
+/** NC1: chỗ giữ cho tên đợt nghỉ, cũng do trường đặt. */
+const GIU_TEN = "\u0002";
 /** Tách câu đầu (việc gì đã xảy ra) khỏi phần còn lại (cần làm gì) để câu đầu đậm hơn. Không bỏ chữ nào. */
-export function tachCau(cau: (hocKy: string) => string, hocKy: string): { dau: string; sau: string } {
-  const s = cau(GIU);
+export function tachCau(cau: (hocKy: string, ten: string) => string, hocKy: string, ten = ""): { dau: string; sau: string } {
+  const s = cau(GIU, GIU_TEN);
   const m = /[.!?]\s+/.exec(s);
   const i = m ? m.index + 1 : s.length;
-  const tra = (x: string) => x.replaceAll(GIU, () => hocKy).trim();
+  const tra = (x: string) => x.replaceAll(GIU, () => hocKy).replaceAll(GIU_TEN, () => ten).trim();
   return { dau: tra(s.slice(0, i)), sau: tra(s.slice(i)) };
 }

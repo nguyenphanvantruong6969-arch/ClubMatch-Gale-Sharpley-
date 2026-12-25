@@ -860,7 +860,10 @@
       "daTaoNhom": "Đã tạo nhóm dự trữ {ten}. Việc tiếp theo là thêm học sinh vào nhóm.",
       "daDatClbNhom": "Đã lưu câu lạc bộ giữ chỗ cho nhóm dự trữ.",
       "daThemVaoNhom": "Đã thêm {n} học sinh vào nhóm dự trữ.",
-      "daBotKhoiNhom": "Đã bớt học sinh khỏi nhóm dự trữ."
+      "daBotKhoiNhom": "Đã bớt học sinh khỏi nhóm dự trữ.",
+      "daThemNgayNghi": "Đã thêm ngày nghỉ. Thông báo chưa được gửi.",
+      "daGoNgayNghi": "Đã gỡ ngày nghỉ, {n} người được báo lại.",
+      "daBaoNgayNghi": "Đã gửi thông báo ngày nghỉ tới {n} người."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -962,6 +965,7 @@
         "ngan": "Giới thiệu"
       },
       "nghiBuoi": "Nghỉ buổi {ngay}",
+      "truongNghiBuoi": "Nhà trường cho nghỉ buổi {ngay}",
       "chuaCoMoTa": "Sau khi ban quản lý trường gán câu lạc bộ, phiếu thiết lập và phần điểm danh sẽ hiện ở đây."
     },
     "loi": {
@@ -1166,7 +1170,14 @@
       "hoc_ky_da_luu_tru": "Học kỳ đã được lưu trữ nên phần này không sửa được nữa.",
       "buoi_da_nghi": "Buổi này đã được báo nghỉ. Nếu câu lạc bộ vẫn sinh hoạt, hãy chọn Sinh hoạt lại trước.",
       "buoi_da_diem_danh": "Buổi hôm nay đã điểm danh nên không báo nghỉ được.",
-      "ngay_khong_co_buoi": "Câu lạc bộ không sinh hoạt vào ngày này. Hãy chọn một ngày sinh hoạt."
+      "ngay_khong_co_buoi": "Câu lạc bộ không sinh hoạt vào ngày này. Hãy chọn một ngày sinh hoạt.",
+      "ten_ngay_nghi_sai": "Tên đợt nghỉ cần từ 1 đến 100 ký tự.",
+      "ngay_nghi_sai": "Hãy chọn ngày kết thúc từ hôm nay trở đi, sau ngày bắt đầu, và đợt nghỉ dài tối đa 60 ngày.",
+      "ngay_nghi_ngoai_lich": "Hãy chọn ngày nằm trong thời gian sinh hoạt của học kỳ.",
+      "qua_nhieu_ngay_nghi": "Mỗi học kỳ nhập được tối đa {toi_da} đợt nghỉ.",
+      "ngay_nghi_da_qua": "Đợt nghỉ này đã qua nên không cần thay đổi.",
+      "khong_co_nguoi_nhan": "Chưa có ai để nhận thông báo, nên đợt nghỉ vẫn để ở trạng thái chưa gửi.",
+      "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1598,7 +1609,8 @@
       "chuaGhi": "Chưa ghi",
       "daGhi": "Đã ghi",
       "soBuoi": "{n} buổi",
-      "diaDiemGoiY": "Học sinh sẽ thấy địa điểm này."
+      "diaDiemGoiY": "Học sinh sẽ thấy địa điểm này.",
+      "truongNghi": "nhà trường cho nghỉ"
     },
     "ban": {
       "moTa": "Ban cán sự gồm tối đa một trưởng và hai phó, được điểm danh hộ trong 7 ngày và soạn nháp thông báo.",
@@ -1748,7 +1760,8 @@
       "nghi": "Nghỉ {ngay}",
       "nghiNhieu": "Nghỉ {n} buổi từ {ngay}",
       "lyDoNghi": "Lý do: {ly_do}",
-      "hetBuoi": "Không còn buổi nào trong học kỳ này"
+      "hetBuoi": "Không còn buổi nào trong học kỳ này",
+      "truongNghi": "Nhà trường cho nghỉ: {ly_do}"
     },
     "giaiDoanTrongCau": {
       "SETUP": "chuẩn bị",
@@ -2574,7 +2587,10 @@
       "su_kien_de_xuat": "Một đề xuất sự kiện của {hocKy} đang chờ duyệt.",
       "su_kien_duyet": "Nhà trường đã trả lời đề xuất sự kiện của {hocKy}.",
       "su_kien_moi": "Câu lạc bộ vừa mở đăng ký một sự kiện mới của {hocKy}.",
-      "su_kien_huy": "Một sự kiện đã đăng ký của {hocKy} vừa bị huỷ."
+      "su_kien_huy": "Một sự kiện đã đăng ký của {hocKy} vừa bị huỷ.",
+      "ngay_nghi": "Nhà trường cho nghỉ {khoang} ({ten}), nên các buổi câu lạc bộ trong thời gian này không diễn ra.",
+      "ngay_nghi_huy": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường.",
+      "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn câu lạc bộ vòng 2",
@@ -2587,6 +2603,10 @@
     "xemBanCanSu": "Mở trang ban cán sự",
     "xemSuKien": "Xem sự kiện",
     "xemNhap": "Xem nháp",
+    "xemClbPhuTrach": "Xem câu lạc bộ phụ trách",
+    "xemBuoiToi": "Xem buổi sinh hoạt tới",
+    "motNgay": "ngày {tu}",
+    "khoang": "từ {tu} đến {den}",
     "rongMoTa": "Thông báo về phiếu, hạn nộp và kết quả sẽ hiện ở đây.",
     "nhom": {
       "quanTrong": "Quan trọng",
@@ -3091,7 +3111,10 @@
       "xoa_du_lieu_hoc_sinh": "Xoá dữ liệu học sinh",
       "xoa_thong_bao_clb": "Xoá thông báo câu lạc bộ",
       "xuat_nghien_cuu": "Xuất dữ liệu nghiên cứu",
-      "yeu_cau_xoa_du_lieu": "Yêu cầu xoá dữ liệu"
+      "yeu_cau_xoa_du_lieu": "Yêu cầu xoá dữ liệu",
+      "them_ngay_nghi": "Thêm ngày nghỉ chung",
+      "xoa_ngay_nghi": "Gỡ ngày nghỉ chung",
+      "bao_ngay_nghi": "Gửi thông báo ngày nghỉ chung"
     },
     "doiTuong": {
       "organization": "Trường",
@@ -4018,6 +4041,33 @@
     },
     "khoiNghi": "Báo nghỉ",
     "khoiPhong": "Đổi phòng",
-    "dangGhi": "Đang ghi: {phong}"
+    "dangGhi": "Đang ghi: {phong}",
+    "truongNghi": "Nhà trường cho nghỉ: {ten}."
+  },
+  "ngayNghi": {
+    "tieuDe": "Ngày nghỉ chung",
+    "moTa": "Trong những ngày này mọi câu lạc bộ đều nghỉ, và lịch, trang học sinh, điểm danh tự cập nhật theo.",
+    "guiSau": "Thông báo gửi được sau khi kết quả được công bố.",
+    "khoang": "{tu} đến {den}",
+    "anhHuong": "{buoi} buổi, {nguoi} người",
+    "chiNguoi": "{nguoi} người",
+    "daGui": "Đã gửi thông báo",
+    "chuaGui": "Chưa gửi thông báo",
+    "gui": "Gửi thông báo",
+    "guiHeQua": "Tin nhắn trong ứng dụng sẽ tới {nguoi} người, gồm học sinh và giáo viên của các câu lạc bộ có buổi trong thời gian này. Tin đã gửi thì không thu hồi được.",
+    "nutGui": "Gửi cho {nguoi} người",
+    "go": "Gỡ ngày nghỉ",
+    "goChuaNghi": "Đợt nghỉ này sẽ bị xoá nên các buổi sinh hoạt diễn ra như thường.",
+    "goDangNghi": "Những ngày đã qua vẫn tính là nghỉ, còn từ hôm nay các buổi sinh hoạt diễn ra như thường.",
+    "goBaoLai": "Vì thông báo đã gửi, {nguoi} người đã nhận tin sẽ được báo lại rằng buổi sinh hoạt diễn ra như thường.",
+    "nutGo": "Xác nhận gỡ",
+    "ten": "Tên đợt nghỉ",
+    "tenGoiY": "Học sinh đọc được tên này, ví dụ Tết Nguyên đán.",
+    "tu": "Từ ngày",
+    "den": "Đến hết ngày",
+    "them": "Thêm ngày nghỉ",
+    "themMo": "Thêm một đợt nghỉ",
+    "daQua": "Đợt nghỉ đã qua",
+    "soDot": "{n} đợt"
   }
 }

@@ -860,7 +860,10 @@
       "daTaoNhom": "Reserve group {ten} created. Next, add students to the group.",
       "daDatClbNhom": "Saved which club holds seats for the reserve group.",
       "daThemVaoNhom": "Added {n} students to the reserve group.",
-      "daBotKhoiNhom": "Student removed from the reserve group."
+      "daBotKhoiNhom": "Student removed from the reserve group.",
+      "daThemNgayNghi": "Days off added. No notice has been sent.",
+      "daGoNgayNghi": "Days off removed; people told: {n}.",
+      "daBaoNgayNghi": "Notice sent; recipients: {n}."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -962,6 +965,7 @@
         "ngan": "Introduction"
       },
       "nghiBuoi": "No session on {ngay}",
+      "truongNghiBuoi": "School day off on {ngay}",
       "chuaCoMoTa": "After the school assigns a club, its setup form and attendance appear here."
     },
     "loi": {
@@ -1166,7 +1170,14 @@
       "hoc_ky_da_luu_tru": "This term is archived, so this part can no longer be edited.",
       "buoi_da_nghi": "This session is cancelled. If the club is still meeting, choose “Back on” first.",
       "buoi_da_diem_danh": "Today's attendance is already recorded, so this session cannot be cancelled.",
-      "ngay_khong_co_buoi": "The club has no session on this date. Choose a session date."
+      "ngay_khong_co_buoi": "The club has no session on this date. Choose a session date.",
+      "ten_ngay_nghi_sai": "The name needs 1 to 100 characters.",
+      "ngay_nghi_sai": "Choose a last day from today on, not before the first day; a period lasts 60 days at most.",
+      "ngay_nghi_ngoai_lich": "Choose days within the term's club dates.",
+      "qua_nhieu_ngay_nghi": "A term holds at most {toi_da} periods of days off.",
+      "ngay_nghi_da_qua": "This period is over, so nothing needs to change.",
+      "khong_co_nguoi_nhan": "There is nobody to notify yet, so the notice is still unsent.",
+      "ngay_nghi_chung": "The school is off that day, so the club cannot change the session."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1598,7 +1609,8 @@
       "chuaGhi": "Not written",
       "daGhi": "Written",
       "soBuoi": "{n, plural, one {# session} other {# sessions}}",
-      "diaDiemGoiY": "Students see this room."
+      "diaDiemGoiY": "Students see this room.",
+      "truongNghi": "school day off"
     },
     "ban": {
       "moTa": "A club can have one president and up to two deputies, who can take attendance for 7 days and draft notices.",
@@ -1748,7 +1760,8 @@
       "nghi": "No session {ngay}",
       "nghiNhieu": "{n} sessions cancelled from {ngay}",
       "lyDoNghi": "Reason: {ly_do}",
-      "hetBuoi": "No more sessions this term"
+      "hetBuoi": "No more sessions this term",
+      "truongNghi": "School day off: {ly_do}"
     },
     "giaiDoanTrongCau": {
       "SETUP": "setup",
@@ -2574,7 +2587,10 @@
       "su_kien_de_xuat": "An event proposal is waiting for approval ({hocKy}).",
       "su_kien_duyet": "Your event proposal was reviewed ({hocKy}).",
       "su_kien_moi": "Your club has a new event open for sign-up ({hocKy}).",
-      "su_kien_huy": "An event you signed up for was cancelled ({hocKy})."
+      "su_kien_huy": "An event you signed up for was cancelled ({hocKy}).",
+      "ngay_nghi": "The school is off {khoang} ({ten}), so club sessions do not take place then.",
+      "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual.",
+      "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -2587,6 +2603,10 @@
     "xemBanCanSu": "Open officer page",
     "xemSuKien": "View event",
     "xemNhap": "View draft",
+    "xemClbPhuTrach": "See assigned clubs",
+    "xemBuoiToi": "See the next session",
+    "motNgay": "on {tu}",
+    "khoang": "from {tu} to {den}",
     "rongMoTa": "They appear here when the form is submitted, when registration is about to close, or when results are out.",
     "nhom": {
       "quanTrong": "Important",
@@ -3091,7 +3111,10 @@
       "xoa_du_lieu_hoc_sinh": "Student data deleted",
       "xoa_thong_bao_clb": "Club notice deleted",
       "xuat_nghien_cuu": "Research data exported",
-      "yeu_cau_xoa_du_lieu": "Data deletion requested"
+      "yeu_cau_xoa_du_lieu": "Data deletion requested",
+      "them_ngay_nghi": "Added school-wide days off",
+      "xoa_ngay_nghi": "Removed school-wide days off",
+      "bao_ngay_nghi": "Sent a days-off notice"
     },
     "doiTuong": {
       "organization": "School",
@@ -4018,6 +4041,33 @@
     },
     "khoiNghi": "Cancel session",
     "khoiPhong": "Change room",
-    "dangGhi": "Current room: {phong}"
+    "dangGhi": "Current room: {phong}",
+    "truongNghi": "The school is off: {ten}."
+  },
+  "ngayNghi": {
+    "tieuDe": "School-wide days off",
+    "moTa": "Every club is off on these days, and the calendar, student pages and attendance follow.",
+    "guiSau": "Notices can be sent once results are published.",
+    "khoang": "{tu} to {den}",
+    "anhHuong": "{buoi, plural, one {# session} other {# sessions}}, {nguoi, plural, one {# person} other {# people}}",
+    "chiNguoi": "{nguoi, plural, one {# person} other {# people}}",
+    "daGui": "Notice sent",
+    "chuaGui": "Notice not sent",
+    "gui": "Send notice",
+    "guiHeQua": "An in-app message goes to {nguoi, plural, one {# person} other {# people}}: students and teachers of the clubs that meet in this period. A sent message cannot be taken back.",
+    "nutGui": "Send to {nguoi, plural, one {# person} other {# people}}",
+    "go": "Remove days off",
+    "goChuaNghi": "This period is deleted, so sessions take place as usual.",
+    "goDangNghi": "Past days stay off, and from today sessions take place as usual.",
+    "goBaoLai": "Because the notice was sent, the {nguoi, plural, one {# person} other {# people}} who received it will be told that sessions take place as usual.",
+    "nutGo": "Confirm removal",
+    "ten": "Name of the period",
+    "tenGoiY": "Students read this name, for example Lunar New Year.",
+    "tu": "First day",
+    "den": "Last day",
+    "them": "Add days off",
+    "themMo": "Add another period",
+    "daQua": "Past days off",
+    "soDot": "{n, plural, one {# period} other {# periods}}"
   }
 }

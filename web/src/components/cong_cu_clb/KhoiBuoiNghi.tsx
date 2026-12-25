@@ -48,6 +48,8 @@ export default async function KhoiBuoiNghi({ locale, ngay, clb, soNhan, daDiemDa
 export async function BuoiDaNghi({ locale, nghi, clb, soNhan, homNay, an }: { locale: string; nghi: Nghi; clb: string; soNhan: number; homNay: string; an: React.ReactNode }) {
   const t = await getTranslations({ locale, namespace: "buoiNghi" });
   const toi = nghi.ngay >= homNay;
+  // NC1: ngày nghỉ chung do quản trị đặt; câu lạc bộ không mở lại được.
+  if (nghi.chung) return <p className="giu-dong">{t.giu("truongNghi", { ten: nghi.ly_do })}</p>;
   return (
     <>
       <p>{t.giu("daNghi")}</p>
