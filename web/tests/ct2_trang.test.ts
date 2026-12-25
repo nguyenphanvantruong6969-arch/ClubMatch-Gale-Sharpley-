@@ -6,6 +6,7 @@ import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 import type { BuocGoiY, GoiYChiTieu as Du } from "@/lib/phan_bo/goi_y_chi_tieu";
 
+vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("server-only", () => ({}));
 const dich = (locale: string, namespace: string) =>
   createTranslator({ locale, messages: (locale === "vi" ? viMsg : en) as never, namespace: namespace as never, onError: (e: Error) => { throw e; } });
@@ -80,7 +81,7 @@ describe("CT2 trang Gợi ý chỉ tiêu", () => {
   });
   it("số ô xanh nhiều hơn mức giảm thì nói rõ có lượt khác bị mất chỗ", () => {
     expect(ve("vi", KQ)).not.toContain("lại không còn vào được");
-    expect(ve("vi", { ...KQ, sau: { ...KQ.sau, ngoai: 9 } })).toContain("Có 1 học sinh khác đang vào được câu lạc bộ đã chọn lại không còn vào được.");
+    expect(ve("vi", { ...KQ, sau: { ...KQ.sau, ngoai: 9 } })).toContain("Có 1 học sinh khác đang ở câu lạc bộ đã chọn nhưng sẽ không còn vào được.");
   });
   it("bước không xếp riêng thì nói rõ; không có gợi ý thì bỏ khung từng bước", () => {
     expect(ve("vi", KQ)).toContain(G.khongTinhRieng);
@@ -103,7 +104,7 @@ describe("CT2 tự thử một thay đổi", () => {
   it("trả câu kết quả và bảng đổi chỗ đã gộp", async () => {
     tinh.mockResolvedValue({ ok: true, data: { ...KQ, buoc: [KQ.buoc[0]] }, errors: [] });
     const r = await goi({ tu: "CLB003", den: "CLB002", k: "4" });
-    expect(r.cau).toContain("Chuyển 4 chỗ từ Cờ vua sang Robot");
+    expect(r.cau).toContain("Khi chuyển 4 chỗ từ Cờ vua sang Robot");
     expect(r.dong).toContainEqual({ truoc: "Cờ vua", sau: "Robot", thayDoi: "Lên nguyện vọng 1", tot: true, n: 4 });
     expect(r.dong?.[0]).toMatchObject({ truoc: G.ngoaiDs, sau: "Robot" });
   });
@@ -113,7 +114,7 @@ describe("CT2 ô tăng chỗ", () => {
   it("có số đếm hoặc báo chưa có; ô nhập bắt đầu từ số chỗ hiện tại + 1", async () => {
     const p = { locale: "vi", action: async () => {}, an: { org: "thu" }, id: TERM, ten: "Robot", cho: 20 };
     const h = renderToStaticMarkup(await TangCho({ ...p, nhuCau: { club_id: TERM, nv1: 31, chon: 58 } }));
-    expect(h).toContain("31 học sinh chọn đầu tiên, 58 học sinh có chọn, đang có 20 chỗ");
+    expect(h).toContain("Có 31 học sinh chọn đầu tiên trong tổng số 58 học sinh đã chọn. Câu lạc bộ có 20 chỗ.");
     expect(h).toContain('min="21"');
     expect(renderToStaticMarkup(await TangCho(p))).toContain("Chưa lấy được số học sinh");
   });

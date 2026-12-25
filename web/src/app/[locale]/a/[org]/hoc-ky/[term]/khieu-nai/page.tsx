@@ -1,4 +1,7 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -8,17 +11,20 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { cuaSo, docKhieuNaiAdmin, ND_MAX } from "@/lib/phan_bo/khieu_nai";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { xuLyKhieuNaiAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
 const CHIP: Record<string, string> = { cho: "chip chip-can", dang_xem: "chip", chap_nhan: "chip chip-ok", tu_choi: "chip" };
 
-/** C4: mọi khiếu nại về dữ liệu của học kỳ ở một chỗ; đơn chưa xong lên trước. Trả lời để báo cho học sinh. */
+/** C4: mọi khiếu nại về dữ liệu của học kỳ ở một chỗ; đơn chưa xong lên trước, đơn đã trả lời gấp lại. Trả lời để báo cho học sinh. */
 export default async function Page({ params, searchParams }: {
   params: Promise<{ locale: string; org: string; term: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -38,66 +44,85 @@ export default async function Page({ params, searchParams }: {
   const hk = h.data;
   const cs = cuaSo(hk.phase, moc.ok ? moc.data?.[0]?.phase_changed_at ?? null : null);
   const fmt = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-GB", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
-  const conMo = don.filter((d) => d.trang_thai === "cho" || d.trang_thai === "dang_xem").length;
   const luuTru = hk.phase === "ARCHIVED";
+  const xongCua = (d: (typeof don)[number]) => d.trang_thai === "chap_nhan" || d.trang_thai === "tu_choi";
+  const chuaXong = don.filter((d) => !xongCua(d));
+  const daXong = don.filter(xongCua);
+  const dong = (d: (typeof don)[number]) => (
+    <li key={d.id} className="notice-item">
+      <p className="notice-text">
+        <strong>{d.ten || t("khieuNai.khongTen")}</strong>
+        {d.ma_hs ? <span className="muted">, {d.ma_hs}</span> : null}{" "}
+        <span className={CHIP[d.trang_thai]}>{tt(`khieuNai.trangThai.${d.trang_thai}`)}</span>
+      </p>
+      <p className="muted">
+        {tt(`khieuNai.loai.${d.loai}`)}{d.buoi ? `, ${d.buoi}` : ""}, {fmt.format(new Date(d.created_at))}
+      </p>
+      <p className="giu-dong">{d.noi_dung}</p>
+      {d.tra_loi && <p><span className="muted">{t("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</p>}
+      {(d.trang_thai === "dang_xem" || d.trang_thai === "chap_nhan") && !luuTru && (
+        <p><LienKet href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho?don=${d.id}`)}>{t("doiTay.tuDon")}</LienKet></p>
+      )}
+      {!xongCua(d) && !luuTru && (
+        <details className="gy-mo" name="tra-loi">
+          <summary aria-label={`${t("khieuNai.traLoi")}: ${d.ten || t("khieuNai.khongTen")}`}>{t("khieuNai.traLoi")}</summary>
+          <form action={xuLyKhieuNaiAction} className="form-grid">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="org" value={org} />
+            <input type="hidden" name="term" value={term} />
+            <input type="hidden" name="id" value={d.id} />
+            <div className="field">
+              <label htmlFor={`tl-${d.id}`}>{t("khieuNai.traLoiNhan")}</label>
+              <textarea id={`tl-${d.id}`} name="tra_loi" maxLength={ND_MAX} />
+              <span className="hint">{t("khieuNai.traLoiGoiY")}</span>
+            </div>
+            <div className="row-actions">
+              <NutGui className="btn btn-primary" name="trang_thai" value="chap_nhan">{t("khieuNai.nut.chap_nhan")}</NutGui>
+              <NutGui className="btn btn-secondary" name="trang_thai" value="tu_choi">{t("khieuNai.nut.tu_choi")}</NutGui>
+              {d.trang_thai === "cho" && (
+                <NutGui className="link-btn" name="trang_thai" value="dang_xem" formNoValidate>{t("khieuNai.nut.dang_xem")}</NutGui>
+              )}
+            </div>
+          </form>
+        </details>
+      )}
+    </li>
+  );
   return (
     <div className="wrap page portal">
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.name}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.name}</p>
         <h1>{t("khieuNai.tieuDe")}</h1>
-        <p className="lede">{t("khieuNai.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
-      <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
-        ? t("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
-        : cs.trangThai === "chua" ? t("khieuNai.chuaMo") : t("khieuNai.daDong")} />
-      <p className="muted">{t("khieuNai.conMo", { n: conMo, tong: don.length })}</p>
-      {don.length === 0 ? <p>{t("khieuNai.trong")}</p> : (
-        <ul className="notice-list">
-          {don.map((d) => {
-            const xong = d.trang_thai === "chap_nhan" || d.trang_thai === "tu_choi";
-            return (
-              <li key={d.id} className="notice-item">
-                <p className="notice-text">
-                  <strong>{d.ten || t("khieuNai.khongTen")}</strong>
-                  {d.ma_hs ? <span className="muted"> · {d.ma_hs}</span> : null}{" "}
-                  <span className={CHIP[d.trang_thai]}>{tt(`khieuNai.trangThai.${d.trang_thai}`)}</span>
-                </p>
-                <p className="muted">
-                  {tt(`khieuNai.loai.${d.loai}`)}{d.buoi ? ` · ${d.buoi}` : ""} · {fmt.format(new Date(d.created_at))}
-                </p>
-                <p>{d.noi_dung}</p>
-                {d.tra_loi && <p><span className="muted">{t("khieuNai.traLoiDaGui")} </span>{d.tra_loi}</p>}
-                {(d.trang_thai === "dang_xem" || d.trang_thai === "chap_nhan") && !luuTru && (
-                  <p><a href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho?don=${d.id}`)}>{t("doiTay.tuDon")}</a></p>
-                )}
-                {!xong && !luuTru && (
-                  <form action={xuLyKhieuNaiAction} className="form-grid">
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="org" value={org} />
-                    <input type="hidden" name="term" value={term} />
-                    <input type="hidden" name="id" value={d.id} />
-                    <div className="field">
-                      <label htmlFor={`tl-${d.id}`}>{t("khieuNai.traLoiNhan")}</label>
-                      <textarea id={`tl-${d.id}`} name="tra_loi" maxLength={ND_MAX} />
-                      <span className="hint">{t("khieuNai.traLoiGoiY")}</span>
-                    </div>
-                    <div className="row-actions">
-                      <button className="btn btn-primary btn-small" type="submit" name="trang_thai" value="chap_nhan">{t("khieuNai.nut.chap_nhan")}</button>
-                      <button className="btn btn-secondary btn-small" type="submit" name="trang_thai" value="tu_choi">{t("khieuNai.nut.tu_choi")}</button>
-                      {d.trang_thai === "cho" && (
-                        <button className="btn btn-secondary btn-small" type="submit" name="trang_thai" value="dang_xem" formNoValidate>{t("khieuNai.nut.dang_xem")}</button>
-                      )}
-                    </div>
-                  </form>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
+      {don.length === 0 ? (
+        <>
+          <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
+            ? t("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
+            : cs.trangThai === "chua" ? t("khieuNai.chuaMo") : t("khieuNai.daDong")} />
+          <p>{t("khieuNai.trong")}</p>
+        </>
+      ) : (
+        <div className="hai-cot phu-truoc">
+          <div className="cot-phu">
+            <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
+              ? t("khieuNai.dangMo", { het: fmt.format(cs.hetLuc) })
+              : cs.trangThai === "chua" ? t("khieuNai.chuaMo") : t("khieuNai.daDong")} />
+            <p className="muted">{t("khieuNai.ghiChu")}</p>
+          </div>
+          <div className="cot-chinh">
+            <p><strong>{t("khieuNai.conMo", { n: chuaXong.length, tong: don.length })}</strong></p>
+            {chuaXong.length > 0 && <ul className="notice-list">{chuaXong.map(dong)}</ul>}
+            {daXong.length > 0 && (
+              <div className="hang-gap-ds">
+                <HangGap nhom="kn" ten={t("khieuNai.daXuLy")} tinhTrang={String(daXong.length)}>
+                  <ul className="notice-list">{daXong.map(dong)}</ul>
+                </HangGap>
+              </div>
+            )}
+          </div>
+        </div>
       )}
-      <p className="muted">{t("khieuNai.ghiChu")}</p>
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("khieuNai.veTrang")}</a></p>
     </div>
   );
 }

@@ -49,7 +49,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
       {nhom.map((b) => (
         <section key={b.id} className="section" aria-labelledby={`b-${b.id}`}>
           <h2 id={`b-${b.id}`}>{b.label}</h2>
-          <ul className="club-rows">
+          <ul className="club-rows xt-ds">
             {b.clb.map((c) => (
               <li key={c.id} className="club-row xt-row">
                 <div className="xt-chu">
@@ -64,7 +64,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
                     xemTruoc={{ soCho: dongSoCho(c) }}
                   />
                   <button
-                    type="button" className="btn btn-secondary btn-sm xt-nut" aria-pressed={dau.has(c.id)}
+                    type="button" className="link-btn xt-nut" aria-pressed={dau.has(c.id)}
                     aria-disabled={dang.has(c.id)} onClick={() => void bam(c.id)}
                   >
                     {dau.has(c.id) ? t("daDanhDau") : t("danhDau")}

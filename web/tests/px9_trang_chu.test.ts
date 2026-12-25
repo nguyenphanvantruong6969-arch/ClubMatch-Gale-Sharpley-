@@ -76,7 +76,7 @@ describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => 
     const l = vi.home.loiIch;
     expect(vi.sample.chip).toBe("Trúng nguyện vọng 2");
     expect(l.points.p1.text).toBe("Kiểm tra minh bạch công khai thông tin.");
-    expect(l.points.p2.text).toBe("Thầy cô thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn.");
+    expect(l.points.p2.text).toBe("Giáo viên thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn.");
     expect(l.points.p5.term).toBe("Phần mềm chạy offline bảo mật");
     for (const x of [vi, en]) expect(x.home.loiIch.chinh.text).toContain(".<br></br>ClubMatch:");
     expect(JSON.stringify(l)).not.toMatch(/canh giờ mở đơn|Phụ huynh hỏi/);
@@ -111,8 +111,8 @@ describe("PX15: theo ảnh Truong gửi", () => {
     expect(en.home.phone).toEqual({ title: "Try it as a teacher", body: "Tap a student's name to read the reason." });
   });
   it("chữ phụ đậm hơn trước; chuyển động của demo chỉ chạy khi không chọn giảm chuyển động", () => {
-    const m = doc("src/app/tokens.css").match(/--c-ink-soft:\s*oklch\(([\d.]+)/);
-    expect(Number(m![1])).toBeLessThanOrEqual(0.33);
+    const m = doc("src/app/tokens.css").match(/--c-on-variant:\s*oklch\(([\d.]+)/);
+    expect(Number(m![1])).toBeLessThanOrEqual(0.4); // GG2: on-surface-variant của Google (#4a4644)
     const mp = demo("MoPhong.css");
     expect(mp.indexOf("animation: mp-hien")).toBeGreaterThan(mp.indexOf("prefers-reduced-motion: no-preference"));
   });

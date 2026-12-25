@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -45,11 +46,10 @@ export default async function Page({ params, searchParams }: {
   const goc = hrefCong(locale, `/t/${org}/thu-thach/${club}`);
   return (
     <div className="wrap page portal">
+      <LienKet className="crumb" href={goc}>← {t("xem.quayLai")}</LienKet>
       <div className="page-head">
         <h1>{t("xem.title")}</h1>
-        <p className="lede">{t("xem.lede")}</p>
-        <a className="btn btn-secondary" href={goc}>{t("xem.quayLai")}</a>
-        <a className="btn btn-secondary" href={`${hrefCong(locale, `/t/${org}/thu-thach/${club}/xem-thu`)}?mau=${mau + 1}`}>{t("xem.boKhac")}</a>
+        <p><LienKet className="cham" href={`${hrefCong(locale, `/t/${org}/thu-thach/${club}/xem-thu`)}?mau=${mau + 1}`}>{t("xem.boKhac")}</LienKet></p>
       </div>
       <ThongBao loai="info" tieuDe={t("xem.khongGhi")} />
       {kq.loi.length > 0 && <ThongBao loai="err" tieuDe={t("xem.nganHangChuaDu")} muc={kq.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)))} />}

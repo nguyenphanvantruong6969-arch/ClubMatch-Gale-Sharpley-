@@ -1,6 +1,8 @@
+import NutGui from "@/components/ui/NutGui";
 import { DO_KHO, TOI_DA_DAP_AN, type CauHoi, type LoaiThuThach } from "@/lib/thu_thach/ngan_hang";
 import type { Dich } from "@/lib/hoc_ky/loi";
 import type { CoSo } from "./CaiDatForm";
+import MoKhiSai from "./MoKhiSai";
 
 /**
  * Thêm hoặc sửa MỘT câu hỏi. Trắc nghiệm: 2 đến 6 lựa chọn, đúng MỘT đáp án đúng (nút chọn). Điền số: đáp số và sai số.
@@ -47,7 +49,7 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
           <fieldset className="field">
             <legend>{t("cau.dapAnMcq")}</legend>
             {opts.map((o, i) => (
-              <div key={i} className="radio-row">
+              <div key={i} className="dap-an">
                 <label><input type="radio" name="dung" value={i} defaultChecked={i === dung} disabled={khoa} aria-label={t("cau.dapAnDungSo", { so: i + 1 })} /></label>
                 <input name={`dapAn${i}`} type="text" defaultValue={o} maxLength={200} disabled={khoa} aria-label={t("cau.luaChon", { so: i + 1 })} />
               </div>
@@ -56,26 +58,34 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
           </fieldset>
           <fieldset className="field">
             <legend>{t("cau.dapAnSo")}</legend>
-            <div className="radio-row">
-              <label>{t("cau.giaTri")} <input name="giaTri" type="number" step="any" inputMode="decimal" defaultValue={so?.value ?? ""} disabled={khoa} /></label>
-              <label>{t("cau.saiSo")} <input name="saiSo" type="number" min={0} step="any" inputMode="decimal" defaultValue={so?.tolerance ?? 0} disabled={khoa} /></label>
+            <div className="o-ngan">
+              <div className="field">
+                <label htmlFor={id("giatri")}>{t("cau.giaTri")}</label>
+                <input id={id("giatri")} name="giaTri" type="number" step="any" inputMode="decimal" defaultValue={so?.value ?? ""} disabled={khoa} />
+              </div>
+              <div className="field">
+                <label htmlFor={id("saiso")}>{t("cau.saiSo")}</label>
+                <input id={id("saiso")} name="saiSo" type="number" min={0} step="any" inputMode="decimal" defaultValue={so?.tolerance ?? 0} disabled={khoa} />
+              </div>
             </div>
             <span className="hint">{t("cau.dapAnSoHint")}</span>
           </fieldset>
         </>
       )}
-      <div className="field">
-        <label htmlFor={id("nhom")}>{t("cau.nhom")}</label>
-        <input id={id("nhom")} name="nhom" type="text" defaultValue={cau?.bankGroup ?? ""} maxLength={64} disabled={khoa} />
-        <span className="hint">{t("cau.nhomHint")}</span>
-      </div>
-      <div className="field">
-        <label htmlFor={id("diem")}>{t("cau.diem")}</label>
-        <input id={id("diem")} name="diem" type="number" min={1} max={10} step={1} inputMode="numeric" defaultValue={cau?.points ?? 1} disabled={khoa} required />
-      </div>
+      <MoKhiSai ten={t("cau.tuyChon")}>
+        <div className="field">
+          <label htmlFor={id("nhom")}>{t("cau.nhom")}</label>
+          <input id={id("nhom")} name="nhom" type="text" defaultValue={cau?.bankGroup ?? ""} maxLength={64} disabled={khoa} />
+          <span className="hint">{t("cau.nhomHint")}</span>
+        </div>
+        <div className="field">
+          <label htmlFor={id("diem")}>{t("cau.diem")}</label>
+          <input id={id("diem")} name="diem" type="number" min={1} max={10} step={1} inputMode="numeric" defaultValue={cau?.points ?? 1} disabled={khoa} required />
+        </div>
+      </MoKhiSai>
       {!khoa && (
         <div className="row-actions">
-          <button className="btn btn-primary" type="submit">{cau?.id ? t("cau.luu") : t("cau.them")}</button>
+          <NutGui className={cau?.id ? "btn btn-secondary" : "btn btn-primary"}>{cau?.id ? t("cau.luu") : t("cau.them")}</NutGui>
         </div>
       )}
     </form>

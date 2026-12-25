@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DanhSachXepView from "@/components/danh_sach/DanhSachXepView";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -38,27 +39,34 @@ export default async function Page({ params, searchParams }: {
   const kieu: KieuDanhSach = sp.kieu === "lop" ? "lop" : "clb";
   const goc = hrefCong(locale, `/t/${org}/danh-sach`);
   const r = hk ? await docDanhSach(p.rest, hk.id) : null;
+  const dau = (
+    <>
+      <p className="gv-lk"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</LienKet><LienKet className="cham" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</LienKet></p>
+      {congBo.length > 1 && (
+        <form method="get" className="form-row">
+          <div className="field">
+            <label htmlFor="hk">{t("hocKy")}</label>
+            <select id="hk" name="hk" defaultValue={hk?.id}>{congBo.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+          </div>
+          <input type="hidden" name="kieu" value={kieu} />
+          <button className="link-btn" type="submit">{t("xem")}</button>
+        </form>
+      )}
+    </>
+  );
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
+      <LienKet className="crumb no-print" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? ` · ${hk.name}` : ""}</p>
+        <p className="chi-in">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeGiaoVien")}</p>
       </div>
-      <p className="no-print"><a className="btn btn-secondary btn-small" href={hrefCong(locale, `/t/${org}/diem-danh`)}>{t("moDiemDanh")}</a>{" "}<a className="btn btn-secondary btn-small" href={hrefCong(locale, `/t/${org}/phieu`)}>{lk("phieu")}</a></p>
-      {congBo.length > 1 && (
-        <form method="get" className="form-row no-print">
-          <label htmlFor="hk">{t("hocKy")}</label>
-          <select id="hk" name="hk" defaultValue={hk?.id}>{congBo.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
-          <input type="hidden" name="kieu" value={kieu} />
-          <button className="btn btn-secondary btn-small" type="submit">{t("xem")}</button>
-        </form>
-      )}
+      {(!hk || !r || !r.ok || !r.data) && <div className="ds-thanh no-print">{dau}</div>}
       {!hk || !r ? <ThongBao loai="info" tieuDe={t("chuaCongBo")} />
         : !r.ok || !r.data ? <ThongBao loai="info" tieuDe={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />
           : <DanhSachXepView locale={locale} d={r.data} kieu={kieu}
-              goc={goc} giu={{ hk: hk.id }} loc={docLoc(sp)} />}
+              goc={goc} giu={{ hk: hk.id }} loc={docLoc(sp)} dau={dau} />}
     </div>
   );
 }

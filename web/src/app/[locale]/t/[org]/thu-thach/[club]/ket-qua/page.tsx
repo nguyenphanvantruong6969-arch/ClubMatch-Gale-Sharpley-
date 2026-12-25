@@ -1,4 +1,8 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
+import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import NhapCsv from "@/components/thu_thach/NhapCsv";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -55,32 +59,29 @@ export default async function Page({ params, searchParams }: {
   const dem = (s: string) => dong.filter((x) => x.status === s).length;
   const choCham = hocKy.phase === "OPEN" || hocKy.phase === "CLOSED" || hocKy.phase === "DEMAND_REVIEW";
   const phanTich = pt.ok ? pt.data : null;
+  const canXem = phanTich?.items.filter((m) => m.flags.length > 0 && !m.voided).length ?? 0;
+  // Chữ cho thành phần phía trình duyệt: chuỗi thô (không truyền được hàm từ máy chủ sang).
+  const chuCsv = Object.fromEntries(["tep", "dinhDang", "xemTruoc", "daGhi", "dong", "ghi"].map((k) => [k, t.raw(`csv.${k}` as never) as string]));
   const bangMa = Object.fromEntries(MA_CSV.map((k) => [k, h.has(`loi.${k}` as never) ? (h.raw(`loi.${k}` as never) as string) : hh("loi.loi_chung")]));
 
   return (
     <div className="wrap page portal">
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}`)}>← {t("kq.veSoan")}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hocKy.name}</p>
         <h1>{t("kq.title", { clb: clb.name })}</h1>
         <p className="lede">{t("kq.lede", { diem: thuThach.pass_mark })}</p>
-        <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}`)}>{t("kq.veSoan")}</a>
-        {thuThach.kind === "MEDIA" && <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/cham`)}>{t("kq.denHangDoi")}</a>}
+        {thuThach.kind === "MEDIA" && <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/cham`)}>{t("kq.denHangDoi")}</LienKet></p>}
       </div>
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={moTaLoiThuThach(hh, tt, flash.loi, coMa)} />}
       {!choCham && <ThongBao loai="info" tieuDe={t("kq.khoaGiaiDoan")} />}
       {thuThach.kind === "MEDIA" && !admin && dong.some((x) => x.student_code === null) && <ThongBao loai="info" tieuDe={t("kq.anDanh")} />}
 
-      <section className="section" aria-labelledby="s-tom-tat">
-        <h2 id="s-tom-tat">{t("kq.tomTat")}</h2>
-        <ul>
-          {(["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => <li key={s}>{t(`trangThai.${s}`)}: {dem(s)}</li>)}
-        </ul>
-        <p className="muted">{t("kq.ghiChuSoNhap")}</p>
-      </section>
+      {phanTich?.grader_gap?.warning && <ThongBao loai="err" tieuDe={t("kq.canhBaoLech")} />}
 
       <section className="section" aria-labelledby="s-bang">
         <h2 id="s-bang">{t("kq.bang")}</h2>
+        <p>{(["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => `${t(`trangThai.${s}`)} ${dem(s)}`).join(", ")}</p>
         <div className="table-wrap">
           <table>
             <thead><tr><th>{t("kq.ma")}</th><th>{t("kq.ten")}</th><th>{t("kq.lop")}</th><th className="cot-so">{t("kq.diem")}</th><th>{t("kq.trangThai")}</th></tr></thead>
@@ -95,65 +96,65 @@ export default async function Page({ params, searchParams }: {
             </tbody>
           </table>
         </div>
+        <p className="muted">{t("kq.ghiChuSoNhap")}</p>
       </section>
 
-      {thuThach.kind === "QUIZ" && phanTich && (
-        <section className="section" aria-labelledby="s-cau">
-          <h2 id="s-cau">{t("kq.phanTich")}</h2>
-          <p className="muted">{t("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>{t("kq.cau")}</th><th className="cot-so">{t("kq.soLuot")}</th><th className="cot-so">{t("kq.phanTramDung")}</th><th className="cot-so">{t("kq.doPhanBiet")}</th><th>{t("kq.co")}</th>{admin && <th />}</tr></thead>
-              <tbody>
-                {phanTich.items.map((m) => (
-                  <tr key={m.question_id}>
-                    <td>{(m.stem ?? "").slice(0, 80)}{m.voided ? ` (${t("kq.daHuy")})` : ""}</td>
-                    <td className="cot-so">{m.n_seen}</td>
-                    <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
-                    <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
-                    <td>{m.flags.map((f) => t(`co.${f}`)).join("; ")}</td>
-                    {admin && (
-                      <td>
-                        <form action={huyCauAction}>
-                          <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
-                          <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
-                          <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t("kq.lyDo")}</label>
-                          <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
-                          <button className="btn btn-line btn-sm" type="submit" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</button>
-                        </form>
-                      </td>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {admin && <p className="muted">{t("kq.huyHint")}</p>}
-        </section>
-      )}
+      <div className="hang-gap-ds ds-rong">
+        {thuThach.kind === "QUIZ" && phanTich && (
+          <HangGap nhom="kq" ten={t("kq.phanTich")} tinhTrang={canXem > 0 ? t("kq.canXemCau", { n: canXem }) : t("kq.soCauPt", { n: phanTich.items.length })}>
+            <p className="muted">{t("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>{t("kq.cau")}</th><th className="cot-so">{t("kq.soLuot")}</th><th className="cot-so">{t("kq.phanTramDung")}</th><th className="cot-so">{t("kq.doPhanBiet")}</th><th>{t("kq.co")}</th>{admin && <th />}</tr></thead>
+                <tbody>
+                  {phanTich.items.map((m) => (
+                    <tr key={m.question_id}>
+                      <td>{(m.stem ?? "").slice(0, 80)}{m.voided ? ` (${t("kq.daHuy")})` : ""}</td>
+                      <td className="cot-so">{m.n_seen}</td>
+                      <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
+                      <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
+                      <td>{m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(locale, f === "too_easy" ? 90 : 20) })).join("; ")}</td>
+                      {admin && (
+                        <td>
+                          <details className="gy-mo">
+                            <summary>{m.voided ? t("kq.khoiPhuc") : t("kq.boCau")}</summary>
+                            <form action={huyCauAction} className="form-grid">
+                              <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
+                              <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
+                              <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t("kq.lyDo")}</label>
+                              <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
+                              <NutGui className="link-btn" disabled={!choCham}>{m.voided ? t("kq.khoiPhuc") : t("kq.huyCau")}</NutGui>
+                            </form>
+                          </details>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {admin && <p className="muted">{t("kq.huyHint")}</p>}
+          </HangGap>
+        )}
 
-      {thuThach.kind === "MEDIA" && (
-        <section className="section" aria-labelledby="s-cham">
-          <h2 id="s-cham">{t("kq.chamMedia")}</h2>
-          {phanTich?.grader_gap && (
-            <>
-              <p>{t("kq.lechTb", { lech: phanTich.grader_gap.avg_gap ?? 0, cap: phanTich.grader_gap.n_pairs, cho: phanTich.grader_gap.n_pending })}</p>
-              {phanTich.grader_gap.warning && <ThongBao loai="err" tieuDe={t("kq.canhBaoLech")} />}
-            </>
-          )}
-          <form action={phanCongChamAction}>
-            <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
-            <input type="hidden" name="challengeId" value={thuThach.id} />
-            <button className="btn btn-secondary" type="submit" disabled={!choCham}>{t("kq.phanCong")}</button>
-          </form>
-        </section>
-      )}
+        {thuThach.kind === "MEDIA" && (
+          <HangGap nhom="kq" ten={t("kq.chamMedia")} tinhTrang={phanTich?.grader_gap ? t("kq.conThieu", { n: phanTich.grader_gap.n_pending }) : undefined}>
+            {phanTich?.grader_gap && <p>{t("kq.lechTb", { lech: phanTich.grader_gap.avg_gap ?? 0, cap: phanTich.grader_gap.n_pairs, cho: phanTich.grader_gap.n_pending })}</p>}
+            <form action={phanCongChamAction}>
+              <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
+              <input type="hidden" name="challengeId" value={thuThach.id} />
+              <NutGui className="btn btn-secondary" disabled={!choCham}>{t("kq.phanCong")}</NutGui>
+            </form>
+          </HangGap>
+        )}
 
-      <section className="section" aria-labelledby="s-csv">
-        <h2 id="s-csv">{t("csv.title")}</h2>
-        <p className="muted">{t("csv.hint")}</p>
-        {choCham ? <NhapCsv t={tt} termId={hocKy.id} moTaLoi={bangMa} /> : <ThongBao loai="info" tieuDe={t("kq.khoaGiaiDoan")} />}
-      </section>
+        {choCham && (
+          <HangGap nhom="kq" ten={t("csv.title")}>
+            <p className="muted">{t("csv.hint")}</p>
+            <NhapCsv chu={chuCsv} termId={hocKy.id} moTaLoi={bangMa} />
+          </HangGap>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -31,7 +33,7 @@ export default async function Page({ params, searchParams }: {
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
   const p = await layPhien();
   if ("loi" in p) {
-    if (p.loi === "canDangNhap") return redirect({ href: "/sign-in", locale: locale as Locale });
+    if (p.loi === "canDangNhap") return redirect({ href: { pathname: "/sign-in", query: { tu: "truong" } }, locale: locale as Locale });
     return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
   }
   const r = await docDonCuaToi(p.rest);
@@ -46,7 +48,7 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
       {don.length > 0 && (
         <section className="section" aria-labelledby="don">
           <h2 id="don">{t("don.tieuDe")}</h2>
@@ -61,13 +63,13 @@ export default async function Page({ params, searchParams }: {
                     <form action={rutDonAction} className="row-actions">
                       <input type="hidden" name="locale" value={locale} />
                       <input type="hidden" name="id" value={d.id} />
-                      <button type="submit" className="btn btn-secondary btn-small">{t("don.rut")}</button>
+                      <NutGui className="link-btn">{t("don.rut")}</NutGui>
                     </form>
                   </>
                 )}
                 {d.trang_thai === "tu_choi" && d.ly_do_tu_choi && <p>{t("don.lyDo", { ly_do: d.ly_do_tu_choi })}</p>}
                 {d.trang_thai === "duyet" && d.org_slug && SLUG.test(d.org_slug) && (
-                  <p><a className="btn btn-primary btn-small" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t("don.vaoTruong")}</a></p>
+                  <p><LienKet className="btn btn-primary" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t("don.vaoTruong")}</LienKet></p>
                 )}
               </li>
             ))}
@@ -107,7 +109,7 @@ export default async function Page({ params, searchParams }: {
               <textarea id="ghi_chu" name="ghi_chu" maxLength={1000} rows={3} />
               <span className="hint">{t("form.ghiChuHint")}</span>
             </div>
-            <button type="submit" className="btn btn-primary">{t("form.nut")}</button>
+            <NutGui className="btn btn-primary">{t("form.nut")}</NutGui>
           </form>
         </section>
       )}

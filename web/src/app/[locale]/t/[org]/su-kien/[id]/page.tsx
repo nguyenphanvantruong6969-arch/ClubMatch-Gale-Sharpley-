@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ChiTietSuKienView from "@/components/cong_cu_clb/ChiTietSuKienView";
 import { ThongBaoForm } from "@/components/cong_cu_clb/chung";
@@ -28,7 +29,7 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data || !r.ok || !r.data) return khong;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/su-kien`)}>← {t("veDs")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/su-kien`)}>← {t("veDs")}</LienKet>
       <ThongBaoForm locale={locale} flash={docFlash(await searchParams)} />
       <ChiTietSuKienView locale={locale} org={org} ve="t" d={r.data} />
     </div>

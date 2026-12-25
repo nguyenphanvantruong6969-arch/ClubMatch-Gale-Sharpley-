@@ -1,3 +1,5 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -44,12 +46,14 @@ export default async function Page({ params, searchParams }: {
   const an = (ten: string, v: string) => <input type="hidden" name={ten} value={v} />;
   return (
     <div className="wrap page portal">
+      <LienKet className="crumb" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veKetQua")}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
+      <div className="hai-cot">
+      <div className="cot-chinh">
       <section className="section" aria-labelledby="ma">
         <h2 id="ma">{t("ma.tieuDe")}</h2>
         <ol>
@@ -65,7 +69,7 @@ export default async function Page({ params, searchParams }: {
                 <p className="muted">{t("ma.hetHan", { ngay: ngay(m.het_han) })}</p>
                 <form action={huyMaAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("id", m.id)}
-                  <button type="submit" className="btn btn-secondary btn-small">{t("ma.huy")}</button>
+                  <NutGui className="link-btn">{t("ma.huy")}</NutGui>
                 </form>
               </li>
             ))}
@@ -73,10 +77,12 @@ export default async function Page({ params, searchParams }: {
         )}
         <form action={taoMaAction} className="row-actions">
           {an("locale", locale)}{an("org", org)}
-          <button type="submit" className="btn btn-primary" disabled={ma.length >= 5}>{t("ma.tao")}</button>
+          <NutGui className="btn btn-primary" disabled={ma.length >= 5}>{t("ma.tao")}</NutGui>
         </form>
         {ma.length >= 5 && <p className="hint">{t("ma.toiDa")}</p>}
       </section>
+      </div>
+      <div className="cot-phu">
       <section className="section" aria-labelledby="ds">
         <h2 id="ds">{t("ds.tieuDe")}</h2>
         {phu_huynh.length === 0 ? (
@@ -89,7 +95,7 @@ export default async function Page({ params, searchParams }: {
                 {x.tu && <p className="muted">{t("ds.tu", { ngay: ngay(x.tu) })}</p>}
                 <form action={goPhuHuynhAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("phu_huynh", x.user_id)}{an("hoc_sinh", p.uid)}
-                  <button type="submit" className="btn btn-secondary btn-small">{t("ds.go")}</button>
+                  <NutGui className="link-btn">{t("ds.go")}</NutGui>
                 </form>
               </li>
             ))}
@@ -97,7 +103,8 @@ export default async function Page({ params, searchParams }: {
         )}
         <ThongBao loai="info" tieuDe={t("ds.thay")} />
       </section>
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}/ket-qua`)}>{t("veKetQua")}</a></p>
+      </div>
+      </div>
     </div>
   );
 }

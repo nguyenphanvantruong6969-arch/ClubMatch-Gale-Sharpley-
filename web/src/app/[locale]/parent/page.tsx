@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -35,12 +36,13 @@ export default async function Page({ params, searchParams }: {
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
   const p = await layPhien();
   if ("loi" in p) {
-    if (p.loi === "canDangNhap") return redirect({ href: "/sign-in", locale: locale as Locale });
+    if (p.loi === "canDangNhap") return redirect({ href: { pathname: "/sign-in", query: { tu: "phu-huynh" } }, locale: locale as Locale });
     return <TrangCan tieuDe={h(`${p.loi}.title`)} noiDung={h(`${p.loi}.body`)} />;
   }
   const r = await docCon(p.rest);
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never))} />;
   const con = r.data;
+  const nhieuTruong = new Set((con ?? []).map((c) => c.org.slug)).size > 1;
   // LT2: con đã liên kết (đã xác minh) mà phụ huynh có thể yêu cầu xoá dữ liệu.
   const cx = await conCoTheXoa(p.rest);
   const conXoa = cx.ok ? cx.data ?? [] : [];
@@ -52,26 +54,28 @@ export default async function Page({ params, searchParams }: {
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
       {con.map((c) => (
         <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
-          <p className="eyebrow">{c.org.name}{c.lop ? ` · ${t("lop", { lop: c.lop })}` : ""}</p>
-          <h2 id={`con-${c.student_user_id}`}>{c.ten || t("conKhongTen")}</h2>
+          <h2 id={`con-${c.student_user_id}`}>
+            {c.ten || t("conKhongTen")}
+            {(c.lop || nhieuTruong) && <span className="muted">, {[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}</span>}
+          </h2>
           {!c.hoc_ky ? (
             <p className="muted">{t("chuaCongBo")}</p>
           ) : (
             <>
-              <p>{t("hocKy", { ten: c.hoc_ky.name })}</p>
+              <p>{c.hoc_ky.name}</p>
               {c.hoc_ky.buoi.length === 0 ? (
                 <p className="muted">{t("khongCoBuoi")}</p>
               ) : (
-                <div className="table-wrap">
+                <div className="table-wrap bang-ph">
                   <table className="progress-table">
                     <thead>
                       <tr>
                         <th scope="col">{t("cot.buoi")}</th>
                         <th scope="col">{t("cot.clb")}</th>
-                        <th scope="col" className="cot-so">{t("cot.coMat")}</th>
+                        <th scope="col" className="cot-so nowrap">{t("cot.coMat")}</th>
                         <th scope="col" className="cot-so">{t("cot.vang")}</th>
                       </tr>
                     </thead>
@@ -80,11 +84,11 @@ export default async function Page({ params, searchParams }: {
                         const tt = trangThaiBuoi(b);
                         return (
                           <tr key={i}>
-                            <th scope="row">{b.label}</th>
-                            <td>
+                            <th scope="row" className="nowrap">{b.label}</th>
+                            <td className="cot-ten">
                               {b.club_name ?? t("chuaCoCho")}
-                              {tt.loai === "nv" && <span className="muted"> · {t("nguyenVong", { nv: tt.nv })}</span>}
-                              {tt.loai === "tuDo" && <span className="muted"> · {t("tuDo")}</span>}
+                              {tt.loai === "nv" && <span className="muted">, {t("nguyenVong", { nv: tt.nv })}</span>}
+                              {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}
                             </td>
                             <td className="cot-so">{b.co_mat}</td>
                             <td className="cot-so">{b.vang_phep > 0 ? t("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
@@ -99,12 +103,15 @@ export default async function Page({ params, searchParams }: {
           )}
           <form action={boLienKetAction} className="row-actions">
             {an("locale", locale)}{an("hoc_sinh", c.student_user_id)}
-            <button type="submit" className="btn btn-secondary btn-small">{t("thoiTheoDoi")}</button>
+            <NutGui className="link-btn">{t("thoiTheoDoi")}</NutGui>
           </form>
         </section>
       ))}
-      <section className="section" aria-labelledby="nhap-ma">
-        <h2 id="nhap-ma">{con.length ? t("nhap.themCon") : t("nhap.tieuDe")}</h2>
+      <div className="hang-gap-ds">
+      {/* Đã liên kết con thì nhập thêm mã là việc hiếm; mở sẵn khi chưa có con, khi đang điền mã từ liên kết hoặc vừa gặp lỗi. */}
+      <details className="hang-gap" open={con.length === 0 || !!sp.ma || (!!flash && !("ok" in flash))}>
+        <summary><span>{con.length ? t("nhap.themCon") : t("nhap.tieuDe")}</span></summary>
+        <div className="hang-gap-than">
         <p className="muted">{t("nhap.moTa")}</p>
         <form action={lienKetAction} className="consent-form">
           {an("locale", locale)}
@@ -120,12 +127,16 @@ export default async function Page({ params, searchParams }: {
             </label>
             <span className="hint">{t("nhap.dongYChiTiet")} {nhap("banner")}</span>
           </div>
-          <button type="submit" className="btn btn-primary">{t("nhap.nut")}</button>
+          <NutGui className="btn btn-primary">{t("nhap.nut")}</NutGui>
         </form>
-      </section>
+        </div>
+      </details>
+      </div>
       {conXoa.length > 0 && (
-        <section className="section" aria-labelledby="xoa-du-lieu">
-          <h2 id="xoa-du-lieu">{tx("phTieuDe")}</h2>
+        <div className="hang-gap-ds">
+        <details className="hang-gap" open={conXoa.some((c) => c.yeu_cau)}>
+          <summary><span>{tx("phTieuDe")}</span></summary>
+          <div className="hang-gap-than">
           <p className="muted">{tx("phMoTa")}</p>
           <ul className="list-rows">
             {conXoa.map((c) => (
@@ -136,19 +147,21 @@ export default async function Page({ params, searchParams }: {
                 {c.yeu_cau ? (
                   <form action={huyXoaConAction} className="row-actions">
                     {an("locale", locale)}{an("id", c.yeu_cau.id)}
-                    <button type="submit" className="btn btn-secondary btn-small">{tx("huy")}</button>
+                    <NutGui className="link-btn">{tx("huy")}</NutGui>
                   </form>
                 ) : (
                   <form action={xoaConAction} className="row-actions">
                     {an("locale", locale)}{an("membership", c.membership_id)}
                     <label><input type="checkbox" name="hieu" value="1" required /> {tx("phHieu")}</label>
-                    <button type="submit" className="btn btn-secondary btn-small">{tx("phGui")}</button>
+                    <NutGui className="btn btn-secondary">{tx("phGui")}</NutGui>
                   </form>
                 )}
               </li>
             ))}
           </ul>
-        </section>
+          </div>
+        </details>
+        </div>
       )}
     </div>
   );

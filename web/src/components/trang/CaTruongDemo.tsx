@@ -150,7 +150,7 @@ export default function CaTruongDemo() {
         {vongHien === 0 ? t("truong.dau", { n: SO_HS, c: SO_CLB }) : xong ? t.rich("truong.xong", { b: (c) => <b>{c}</b>, doi: soSanh.nhanh.doi, khong: soSanh.clubmatch.doi }) : t("truong.vong", { n: vongHien })}
       </p>
       <div className="mp-hang">
-        <button type="button" className="btn btn-line" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
+        <button type="button" className="btn btn-secondary" onClick={() => { if (dangChay) return setChay(false); if (giam) return setVong(xong ? 0 : cuoi); if (xong) setVong(0); setChay(true); }}>
           {t(dangChay ? "truong.dung" : xong ? "truong.lai" : "truong.nut")}
         </button>
       </div>
@@ -189,7 +189,7 @@ export default function CaTruongDemo() {
               );
             })}
           </ol>
-        <button type="button" className="btn btn-secondary mp-nut" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
+        <button type="button" className="link-btn" onClick={() => setChon((chon + 137) % SO_HS)}>{t("truong.khac")}</button>
       </div>
     </div>
   );

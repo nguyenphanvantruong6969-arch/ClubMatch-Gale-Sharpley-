@@ -1,6 +1,7 @@
 import NutIn from "@/components/chu_nhiem/NutIn";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import BangDoi from "@/components/phan_bo/BangDoi";
+import MoKhiIn from "@/components/phan_bo/MoKhiIn";
 import HaiThanh from "@/components/phan_bo/HaiThanh";
 import ThuThayDoi, { type KqThu } from "@/components/phan_bo/ThuThayDoi";
 import { dongDoi } from "@/lib/phan_bo/dong_doi";
@@ -52,19 +53,22 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
       <li key={b.stt} className="gy-buoc">
         <span className="gy-so-buoc">{b.stt}</span>
         <div className="gy-buoc-than">
-          <div className="gy-buoc-trai">
-            <p className="gy-chips">
+          <p className="gy-chips gy-ca-hang">
               <span className="gy-chip la-giam">{tu} {b.tu_con + b.k} → {b.tu_con}</span>
               <span aria-hidden="true">→</span>
               <span className="gy-chip la-tang">{den} {b.den_con - b.k} → {b.den_con}</span>
               {nhieuBuoi && <span className="gy-phu">{buoiCua.get(b.tu)}</span>}
-            </p>
+          </p>
+          {k && k.so_xuong > 0 && <p className="gy-luu-y gy-ca-hang">{g("luuY", { d: k.so_xuong, dv })}</p>}
+          <details className="gy-mo gy-ca-hang">
+            <summary>{g("chiTietBuoc")}<span className="visually-hidden"> {b.stt}</span></summary>
+            <div className="gy-buoc-than">
+            <div className="gy-buoc-trai">
             <p className="gy-vi-sao">
               {b.ly_do.tu_trong > 0 ? g("lyTrong", { a: tu, n: b.ly_do.tu_trong }) : g("lyHet", { a: tu, n: b.ly_do.tu_nv1 })}
               {b.ly_do.den_chua_dap > 0 && <> {g("lyNhan", { m: b.ly_do.den_chua_dap, b: den })}</>}
             </p>
-            {k && k.so_xuong > 0 && <p className="gy-luu-y">{g("luuY", { d: k.so_xuong, dv })}</p>}
-          </div>
+            </div>
           {k ? (
             <dl className="gy-cot">
               <div><dt>{g("cotNv1")}</dt><dd>{k.nv1} <small className={mau(k.nv1_doi, true)}>{coDau(k.nv1_doi)}</small></dd></div>
@@ -79,6 +83,8 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
                 cot={{ truoc: g("doiCot.truoc"), sau: g("doiCot.sau"), thayDoi: g("doiCot.thayDoi"), so: g("doiCot.so", { dv }) }} />
             </details>
           )}
+            </div>
+          </details>
         </div>
       </li>
     );
@@ -86,6 +92,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
 
   return (
     <div className="gy">
+      <MoKhiIn vung=".gy" />
       {d.khop === false && <ThongBao loai="info" tieuDe={g("khongKhop")} />}
 
       <section className="gy-the" aria-labelledby="gy-kn">
@@ -109,6 +116,8 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         <section className="gy-the" aria-labelledby="gy-buoc">
           <h2 id="gy-buoc">{g("buocTieuDe")}</h2>
           <p className="gy-phu">{g("buocMoTa", { n: d.buoc.length })}</p>
+          <details className="gy-mo">
+          <summary>{g("hinhXem")}</summary>
           <div className="gy-hai-cot">
             <figure className="gy-hinh">
               <figcaption>{g("thanhTieuDe", { a: d.truoc.nv1, b: d.sau.nv1 })}</figcaption>
@@ -125,6 +134,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
               </figure>
             )}
           </div>
+          </details>
           <ol className="gy-ds">{d.buoc.slice(0, BUOC_HIEN).map(motBuoc)}</ol>
           {d.buoc.length > BUOC_HIEN && (
             <details className="gy-mo gy-them">
@@ -140,12 +150,17 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
       <section className="gy-the no-print" aria-labelledby="gy-thu">
         <h2 id="gy-thu">{g("thuTieuDe")}</h2>
         <p className="gy-phu">{g("thuMoTa")}</p>
+        <details className="gy-mo">
+        <summary>{g("thuMo")}</summary>
         <ThuThayDoi action={thu} an={an} nhom={nhom.map((n) => ({ buoi: n.buoi, clb: n.clb.map((c) => ({ ma: c.ma, ten: c.ten })) }))}
-          nhan={{ tu: g("layTu"), den: g("chuyenCho"), k: g("soCho"), chon: g("chonClb"), nut: g("thuNut"), dang: g("dangXep") }} />
+          nhan={{ tu: g("layTu"), den: g("chuyenCho"), k: g("soCho"), chon: g("chonClb"), nut: g("thuNut"), dang: g("dangXep"), ghiChu: g("thuGhiChu") }} />
+        </details>
       </section>
 
       <section className="gy-the" aria-labelledby="gy-thieu">
         <h2 id="gy-thieu">{g("thieuTieuDe")}</h2>
+        <details className="gy-mo">
+        <summary>{g("thieuTt", { n: coGioiHan.filter((c) => c.nv1 > c.cho).length, m: coGioiHan.length })}</summary>
         <ul className="gy-chu-giai">
           {(["cho", "tang", "giam", "giu"] as const).map((k) => <li key={k}><span className={`gy-mau la-${k}`} aria-hidden="true" />{g(`cg.${k}`)}</li>)}
         </ul>
@@ -165,10 +180,13 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
             </div>
           ))}
         </div>
+        </details>
       </section>
 
       <section className="gy-the" aria-labelledby="gy-bang">
         <h2 id="gy-bang">{g("bangTieuDe")}</h2>
+        <details className="gy-mo">
+        <summary>{g("bangTt", { m: coGioiHan.length })}</summary>
         <div className="table-wrap gy-bang">
           <table>
             <caption className="visually-hidden">{g("bangTieuDe")}</caption>
@@ -191,6 +209,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
             </tbody>
           </table>
         </div>
+        </details>
         <details className="gy-mo">
           <summary>{g("cachTieuDe")}</summary>
           <ul className="gy-cach">{(["a", "b", "c", "d"] as const).map((k) => <li key={k}>{g(`cach.${k}`)}</li>)}</ul>

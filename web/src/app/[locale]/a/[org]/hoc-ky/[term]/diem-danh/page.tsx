@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DsClbDiemDanh from "@/components/diem_danh/DsClbDiemDanh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -8,6 +9,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { docClbDiemDanh } from "@/lib/phan_bo/diem_danh";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +18,7 @@ export const dynamic = "force-dynamic";
 export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "diemDanh" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
@@ -28,14 +32,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
   return (
     <div className="wrap page portal">
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {hk.data.name}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.data.name}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("ledeAdmin")}</p>
       </div>
       {!moChoGiaiDoan(hk.data.phase) && <ThongBao loai="info" tieuDe={t("ngoaiGiaiDoan")} />}
       <DsClbDiemDanh locale={locale} clb={r.data.clb} href={(id) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh/${id}`)} />
-      <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>{t("veXep")}</a></p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HoSoClbView from "@/components/ho_so/HoSoClbView";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -31,14 +32,13 @@ export default async function Page({ params, searchParams }: {
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("hoSo.tieuDe")} noiDung={moTaLoi(tt, r.errors[0], coMa)} />;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("hoSo.veDiemDanh")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("hoSo.veDiemDanh")}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {t("hoSo.tieuDe")}</p>
         <h1>{r.data.clb.name}</h1>
-        <p className="lede">{t("hoSo.lede")}</p>
-        <p><a className="cham" href={hrefCong(locale, `/t/${org}/diem-danh/${club}`)}>{t("hoSo.xemDiemDanh")}</a></p>
+        <p className="muted">{t("hoSo.tieuDe")}</p>
+        <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/diem-danh/${club}`)}>{t("hoSo.xemDiemDanh")}</LienKet></p>
       </div>
-      <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       <HoSoClbView locale={locale} org={org} term={r.data.clb.term_id} ve="t" d={r.data} />
     </div>
   );

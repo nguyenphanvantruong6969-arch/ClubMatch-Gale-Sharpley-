@@ -1,3 +1,4 @@
+import NutGui from "@/components/ui/NutGui";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { boQuaGan, ganGoogle } from "@/app/[locale]/vao/gan_actions";
@@ -21,11 +22,11 @@ export default async function GoiYGan({ locale, ve }: { locale: string; ve: stri
       <div className="row-actions">
         <form action={ganGoogle}>
           <input type="hidden" name="ve" value={ve} />
-          <button type="submit" className="btn btn-primary">{t("ganGoogle")}</button>
+          <NutGui className="btn btn-primary">{t("ganGoogle")}</NutGui>
         </form>
         <form action={boQuaGan}>
           <input type="hidden" name="ve" value={ve} />
-          <button type="submit" className="btn btn-secondary">{t("deSau")}</button>
+          <NutGui className="link-btn">{t("deSau")}</NutGui>
         </form>
       </div>
     </aside>

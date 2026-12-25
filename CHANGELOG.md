@@ -1,5 +1,141 @@
 # CHANGELOG
 
+## 2026-12-25 — PX32 (web): việc chờ lâu nói đã chạy bao lâu, dòng nguyện vọng đi theo ngón tay
+
+- Xếp thử, xếp vòng 2, gợi ý chuyển chỗ, thử một thay đổi và nhập danh sách: nói đang làm gì và đã chạy bao nhiêu giây. Không có phần trăm hay tên bước, vì máy chủ không báo tiến độ.
+- Kéo thả nguyện vọng: dòng nhấc lên và đi theo ngón tay, các dòng khác nhường chỗ, số thứ tự đổi ngay trong lúc kéo; tới mép màn hình thì trang cuộn theo. Nút Lên và Xuống giữ nguyên. Người chọn giảm chuyển động không thấy hiệu ứng.
+- Sửa lỗi: chạm vào nửa dưới tay cầm rồi nhích nhẹ không còn đẩy dòng xuống một bậc; đổi thứ tự sau khi cuộn trang không còn làm cả danh sách trượt; dòng «Đã lưu nháp» có chỗ sẵn nên danh sách không nhảy khi máy tự lưu.
+- `web/src/components/ui/DongCho.tsx`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `DESIGN.md`.
+- Tests: `web/tests/px32_cho_lau.test.ts`, `web/tests/phieu_dang_ky.test.ts`.
+
+## 2026-12-25 — PX31 (web): lời báo gọi tên kết quả, lỗi chỉ cách đi tiếp
+
+- Phiếu đã nộp nói rõ giờ nộp và hạn sửa của chính phiếu đó, dùng dữ liệu đã có; không thu thập thêm gì.
+- Trang học kỳ: mười việc trước đây cùng báo «Đã lưu.» nay có câu riêng, có việc tiếp theo khi cần.
+- Sửa lỗi: bảy lời xác nhận không hiện ra vì trang không nhận mã của chúng (nhắc nộp phiếu, yêu cầu và huỷ xoá dữ liệu, mở và đóng khoá khẩn, phân công và chấm bài). Nay đều hiện.
+- Hơn mười lỗi thêm cách đi tiếp; không còn «không hợp lệ» hay câu trách người dùng. Năm trang trống nói bước đầu tiên hoặc nơi dữ liệu sẽ hiện.
+- Văn bản pháp lý, câu đồng ý có phiên bản và câu lý do kết quả không đổi.
+- `web/messages/{vi,en}.json`, `web/src/lib/portal/dieu_huong.ts`, `web/src/app/[locale]/a/[org]/hoc-ky/actions.ts`, `web/src/components/dang_ky/DangKyForm.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px31_cau_chu.test.ts`.
+
+## 2026-12-24 — PX30 (web): nút gửi báo đang xử lý, xong thì báo ngay chỗ vừa bấm
+
+- Hơn 110 nút gửi trong app dùng chung một nút: vòng quay hiện cạnh chữ sau 0,2 giây, chữ và cỡ nút giữ nguyên, bấm lần nữa không gửi thêm. Trong một biểu mẫu nhiều nút, chỉ nút vừa bấm quay.
+- Phiếu đăng ký: «Đã nộp phiếu» và lỗi hiện ngay trên nút nộp ở đáy màn hình, không chỉ ở đầu trang.
+- Nút đang tắt dùng một cặp màu xám chung, chữ đọc rõ; không còn làm mờ cả nút.
+- Người bật giảm chuyển động thấy vòng đứng yên; trình đọc màn hình đọc «Đang xử lý». Script chưa tải xong thì biểu mẫu vẫn gửi được như cũ.
+- Kiểu dấu chờ (vòng quay cạnh chữ) do Claude chọn sau khi Truong giao quyền quyết định; muốn đổi thì sửa một chỗ, `.nut-cho` trong `ui.css`.
+- `web/src/components/ui/{NutGui,Button}.tsx`, `web/src/components/{BaoDangXuLy,DangMo}.tsx`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/app/{ui,globals,bam}.css`, các biểu mẫu trong `web/src/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px30_nut_gui.test.ts`.
+
+## 2026-12-24 — PX29 (web): skeleton đúng hình từng trang, hiện ngay khi bấm
+
+- Truong: «khi load thì phải có kiểu skeleton».
+- Bảy hình khung chờ (phiếu chọn, kết quả, hàng, điểm danh, bảng, hai cột, chữ) cho mọi trang trong cổng. Tên trang và thanh mục là chữ thật, chỉ dữ liệu là vạch. Hai trang kết quả dùng một hình chung nên không hé lộ kết quả.
+- Mở một cổng: khung chờ hiện sau khoảng 0,1 giây; trước đây màn hình trống tới khi máy chủ trả lời (0,8 đến 1,9 giây khi mỗi lần đọc dữ liệu mất 0,4 giây, đo trên máy với dữ liệu giả).
+- Liên kết giữa các trang không nạp lại cả trang nữa. Liên kết chỉ đổi ngày hoặc bộ lọc của cùng trang vẫn nạp lại, để ô nhập của ngày cũ không còn sót.
+- Lần soát đồng ý điều khoản giữ nguyên: trước khi soát xong chỉ có khung chờ, và từng trang chờ soát xong mới đọc dữ liệu. Văn bản pháp lý và câu đồng ý không đổi.
+- Sau 1 giây hiện «Đang tải», sau 10 giây hiện «Vẫn đang tải trang» kèm «Tải lại». Vạch mờ ba nhịp rồi đứng yên; người bật giảm chuyển động không thấy nhịp.
+- `web/src/lib/giao_dien/khung_cho.ts`, `web/src/components/trang/{KhungCho,KhungCong,DangTai}.tsx`, `web/src/components/LienKet.tsx`, `web/src/lib/dong_y/chan.ts`, `web/src/lib/auth/guard.ts`, `web/src/app/[locale]/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/px29_khung_cho.test.ts`, `web/scripts/soi/e_khung_cho.render.ts`.
+
+## 2026-12-24 — PX28 (web): mọi thứ bấm được phản ứng ngay khi chạm
+
+- Truong: «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa».
+- Nút, chữ bấm được, thẻ, tab, hàng liên kết, nút hình, hàng gấp và nhãn ô chọn đậm lên một bậc ngay khi chạm (vào 0 ms, ra 150 ms). Trước đây chỉ nút lớn có phản ứng.
+- Phản ứng nằm trọn trong CSS nên có cả khi script chưa tải xong. Người bật giảm chuyển động vẫn thấy bậc màu; người khác thấy thêm nút lún nhẹ.
+- Liên kết vừa bấm giữ dấu cho tới khi trang sau hiện. Nút ở đầu trang và nút đóng thông báo cao đủ 48 px.
+- Đo bằng Chromium, bấm từng loại nút trên trang công khai và mọi trang trong cổng, sáng và tối: chậm nhất khoảng 22 ms, trần là 100 ms. CI chạy lại phép đo này. Chưa đo trên điện thoại thật.
+- `web/src/app/{bam,globals,motion,tokens,ui}.css`, `web/src/components/DangMo.tsx`, `web/src/lib/giao_dien/dang_mo.ts`, `web/src/app/[locale]/layout.tsx`, `web/src/app/global-error.tsx`, `web/src/components/trang/MoPhong.css`, `.github/workflows/web.yml`, `DESIGN.md`.
+- Tests: `web/tests/px28_phan_ung_khi_bam.test.ts`, `web/scripts/kiem-phan-ung.mjs`.
+
+## 2026-12-24 — PX27 (web): 20 định luật thiết kế có cách kiểm và nguồn trong DESIGN.md
+
+- Truong: «Hãy research sâu hơn và lần lượt cập nhật design md», «Tôi muốn ít nhất 10 định luật cụ thể để follow», và «nút bằt buộc phải phản ứng dưới 0.1s mặc dù nd đã load hay chưa».
+- Hai mục hướng dẫn mới trong `DESIGN.md`: cách giữ phản ứng dưới 0,1 giây kể cả khi script chưa tải xong, và bảy hình skeleton theo loại trang với chín quy tắc.
+- `DESIGN.md` mục 8: bảng định luật cũ thành 20 luật đánh số L1 đến L20 (phản hồi và chờ, lựa chọn, kết thúc và phòng lỗi, cảm giác riêng và tích cực, màu và giao diện tối, chuyển động). Mỗi luật có quy tắc, cách kiểm, nơi áp dụng, nguồn và độ tin của bằng chứng. Quy tắc cũ được giữ và gộp vào luật tương ứng.
+- Thêm danh sách chỗ giao diện hiện chưa đạt và lựa chọn còn chờ Truong (dấu chờ trên nút). Màu tối mới ghi là chưa làm, theo ý Truong. Mục 1 không còn ghi là chưa có giao diện tối.
+- Chỉ đổi tài liệu, không đổi mã giao diện.
+- `DESIGN.md`, `docs/ke_hoach/{TIEN_DO,SO_DANG_KY_33_MUC}.md`.
+
+## 2026-12-24 — GG3: câu lý do kết quả viết liền mạch, web và động cơ cùng đổi
+
+- Câu giải thích kết quả FA-DAA viết thành câu đầy đủ, nối nguyên nhân với kết quả. Mã lý do, con số, kết quả xếp, CSV header và `app.db` không đổi.
+- Không nơi nào đọc ngược câu chữ. Lần xếp đã lưu trên web giữ câu cũ ở cột `reason` và được hiện nguyên văn.
+- `fa_ly_do.py`, `web/messages/{vi,en}.json`, `web/tests/fixtures/ly_do_mau.json`.
+- Tests: `tests/test_fa_ly_do.py`, `tests/test_fa_d7l_diem_le.py`, `tests/test_c2_ly_do.py`, `web/tests/ly_do.test.ts`.
+
+## 2026-12-24 — GG2 (web): ít nút hơn, nút chính nổi bật, nền trắng ấm
+
+- Truong: «cố gắng ít nút nhất có thể», «mấy cái nút đó nên nổi bật», «thêm tí viền», «màu trắng hiện tại hơi sterile, áp dụng cách google sử dụng màu trắng».
+- Mỗi màn hình một nút chính; nút chỉ mở trang khác thành hàng liên kết; quay lại, huỷ, lọc và việc trong hàng thành chữ bấm được. Không bỏ chức năng hay bước xác nhận nào.
+- Tiếng Anh, trang công khai, email nhắc nộp phiếu và trang mất mạng theo cùng cách viết. Câu khuyên xếp thứ tự đã được Truong duyệt.
+- Viết lại khoảng 700 câu tiếng Việt: câu đầy đủ, có lý do và việc cần làm, tên giai đoạn viết thường giữa câu, viết đủ «câu lạc bộ», bỏ phần trong ngoặc ở liên kết. Khung thông báo có tiêu đề đậm và không thụt lề.
+- Mọi liên kết và chữ bấm được có gạch chân («Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Trang học kỳ bỏ dòng «Trên trang này» vì lặp lại các mục bên dưới.
+- Nút chính cao 52 px, có viền và cạnh dưới dày hơn; nút phụ nền nhạt có viền. «Đăng nhập» ở đầu trang là nút phụ để không tranh với nút chính của trang.
+- Màu nền tính theo Material 3 (SchemeNeutral, màu gốc là màu đất của logo): nền trang tone 98, khung nội dung chính trắng, vùng phụ đậm dần theo tone. Thay cho xám thuần của PX9.
+- `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/`, `web/src/app/[locale]/`, `web/messages/{vi,en}.json`, `DESIGN.md`.
+- Tests: `web/tests/gg2_nut_mau.test.ts`, `web/tests/px2_che_do_toi.test.ts`.
+
+## 2026-12-24 — GG1 (web): toàn bộ giao diện gọn, dễ đọc, giọng chuyên nghiệp
+
+- Truong: «Audit cả website và tất cả các features để prevent lỗi UI này, dữ liệu quá tải / quá cluster», «bỏ bớt mấy cái eyebrow», «tránh chữ nhỏ quá khó đọc», «Bỏ hoàn toàn cách xưng hô thân mật».
+- Mọi cổng: việc chính trước, việc ít dùng là hàng gấp có ghi tình trạng, đường dẫn gom một nhóm, hai cột ở màn hình rộng. Cảnh báo, hạn chót và lời mời đang chờ không bị gấp.
+- Bỏ dòng tên trường và học kỳ trên tiêu đề (chỉ còn khi in). Chữ trên màn hình từ 15 px, bảng 16 px. «Vừa» (độ khó, tốc độ) thành «Trung bình».
+- Giao diện không còn «bạn», «thầy cô», «anh chị», «con». Giữ nguyên văn bản pháp lý, câu đồng ý có phiên bản và bản nháp chờ duyệt.
+- Trang kết quả học sinh ghi câu lạc bộ hiện tại trước kết quả lúc công bố. Hạn nộp vòng 2 hiện theo giờ Việt Nam (trước hiện chuỗi thô của cơ sở dữ liệu). Trang kết quả thử thách không còn truyền hàm từ máy chủ sang trình duyệt.
+- `web/src/`, `web/messages/{vi,en}.json`, `web/scripts/soi/` (công cụ chụp và đo mọi trang), `DESIGN.md` mục 8 (luật 7 đến 15 và danh sách kiểm).
+- Tests: `web/tests/gg1_{a,b,c,d,chung}.test.ts`.
+
+## 2026-12-24 — BN2 (web): trang điểm danh hai cột ở màn hình rộng, công cụ soi giao diện
+
+- Truong: «trong ảnh bên trái thì có quá nhiều blank space thừa thãi».
+- Từ 64rem: bảng điểm danh bên trái; việc của buổi, trả chỗ, cả học kỳ ở cột phải (`.hai-cot`). Ngày tới: việc của buổi nằm cột chính. Điện thoại giữ thứ tự cũ.
+- Đầu trang cổng sát hơn; «Đổi ngày» cùng hàng với ngày; hết khoảng trống dưới hàng «Trả chỗ». Bảng «Điểm danh gần đây» mở ra ở buổi mới nhất, cột tên đứng yên.
+- `web/scripts/soi/`: dựng trang thật bằng dữ liệu giả, chụp 360 và 1280 px, ghi số đo mỗi trang.
+- `web/src/app/globals.css`, `web/src/components/diem_danh/{DiemDanhClbView,LichSuDiemDanh}.tsx`, hai `page.tsx` điểm danh.
+- Tests: `web/tests/bn2_diem_danh_gon.test.ts`.
+
+## 2026-12-24 — BN2 (web): trang điểm danh một câu lạc bộ gọn lại
+
+- Truong: «data hiện quá nhiều và cảm giác nó bị cluster lại», «Không có overexplain mấy cái quá hiển nhiên».
+- Tiêu đề phần chính là ngày của buổi; ô chọn ngày nằm trong «Đổi ngày». Tên câu lạc bộ cỡ nhỏ hơn, bỏ tên trường.
+- Kế hoạch, đổi phòng, báo nghỉ là các hàng gấp, mỗi lúc mở một hàng, không hàng nào mở sẵn; hàng kế hoạch cho thấy phòng và thời lượng. Điểm danh gần đây, nhật ký, ban cán sự, xác nhận hồ sơ gom vào «Cả học kỳ».
+- Bảng điểm danh còn bốn cột (lớp và mã nằm dưới tên). Học sinh vắng nhiều vẫn hiện riêng, không bị gấp.
+- Bỏ các câu hiển nhiên; tin báo nghỉ xem trước chỉ hiện nội dung vì tiêu đề lặp lại cùng ý. Tin gửi đi không đổi.
+- `web/src/components/{cong_cu_clb,diem_danh}/`, `web/src/app/globals.css`, `web/src/app/[locale]/{t,a}/[org]/…/diem-danh/[club]/page.tsx`, `web/messages/{vi,en}.json`, `web/scripts/bn1/trang.render.ts`.
+- Tests: `web/tests/bn2_diem_danh_gon.test.ts`.
+
+## 2026-12-24 — BN1 (web): báo nghỉ một buổi hoặc đổi phòng
+
+- Truong: «Làm báo nghỉ buổi». Trước đây giáo viên phải tự viết thông báo; trang học sinh, tệp lịch và trang điểm danh vẫn coi là có buổi.
+- Trang điểm danh của câu lạc bộ: hai mục gấp «Báo nghỉ buổi này» và «Đổi phòng» dưới ô ngày, cho thấy số học sinh nhận tin và đúng nội dung tin trước khi bấm; đường tắt tới buổi tới theo lịch. Ngày không có buổi thì không gửi được.
+- Buổi đã nghỉ: hiện lý do và nút «Sinh hoạt lại»; không điểm danh được (kể cả ban cán sự) nên không tính là vắng. Buổi đã qua mở lại được và không gửi tin.
+- Trang chủ học sinh bỏ qua buổi nghỉ và ghi «Nghỉ 25/12» kèm lý do; trang đầu của giáo viên ghi buổi nghỉ sắp tới; tệp .ics có EXDATE.
+- Thay đổi và thông báo là một giao dịch: tin bị từ chối (hạn mức 10 tin trong 24 giờ) thì không đổi gì; bấm hai lần chỉ gửi một lần.
+- `web/neon/migrations/20261226120000_bn1_nghi_buoi.sql`, `web/src/components/{cong_cu_clb,diem_danh,giao_vien,hoc_sinh}/`, `web/src/lib/{lich,hoc_sinh,phan_bo,portal}/`, `web/src/app/[locale]/{cong-cu-clb/actions.ts,t/[org]/page.tsx}`, `web/messages/{vi,en}.json`, `web/scripts/bn1/`, `.github/workflows/web.yml`.
+- Tests: `tests/test_bn1_nghi_buoi.py`, `web/tests/bn1_nghi_buoi.test.ts`.
+
+## 2026-12-24 — DR1 (web): nhóm dự trữ giữ chỗ thật khi xếp
+
+- Trước: tạo nhóm và dán mã học sinh được, nhưng không gì tới bộ xếp chỗ nên không chỗ nào được giữ.
+- Nay: gắn mỗi nhóm với một câu lạc bộ có chỉ tiêu. Thành viên đã chọn câu lạc bộ đó được xét trước; điểm đạt vẫn áp dụng; chỗ không dùng về người khác.
+- Không gắn nhóm nào thì đầu vào, băm đầu vào, dấu vân tay và kết quả y hệt trước. Vòng 2 và đổi câu lạc bộ không giữ chỗ.
+- Số người được giữ chỗ đã chọn vượt chỉ tiêu: động cơ dừng (không tự bỏ ai), nên không cho sang giai đoạn Đã xếp.
+- Quản trị bớt được từng thành viên khỏi nhóm. Gợi ý chỉ tiêu không bớt xuống dưới số chỗ đang giữ.
+- Cần chạy migration trên Neon trước khi gộp.
+- `web/neon/migrations/20261225130000_dr1_nhom_du_tru_clb.sql`, `dk2_so_nhap.py`, `web/api/phan_bo/{chay,goi_y_chi_tieu}.py`, `web/src/lib/{hoc_ky,phan_bo}/`, trang học kỳ, `web/messages/{vi,en}.json`.
+- Tests: `tests/test_dr1_giu_cho.py`, `tests/test_dr1_dong_co.py`, `web/tests/dr1_giu_cho.test.ts`.
+
+## 2026-12-24 — UX1 (web): lối vào của người mới
+
+- Đóng vai người dùng mới và bấm thử phần công khai. Bấm «Đăng ký trường mới» hay «Trang phụ huynh» thì sang màn đăng nhập mà không nói vì sao; bấm lại ở đó thì đứng yên.
+- Nay màn đăng nhập nói lý do, đăng nhập xong quay lại đúng trang, và ẩn liên kết trỏ về chính nó.
+- Chạy thử: thanh dính chỉ hiện sau bước đầu và khi hàng nút chính đã khuất. Ô điểm nói khoảng 0 đến 10 khi gõ quá.
+- Liên kết đứng riêng ở trang chủ và trang đăng nhập cao bằng nút. Thêm dấu phẩy ở phần mô tả đo lường.
+- `web/src/app/[locale]/{sign-in,register-school,parent}/page.tsx`, `web/src/components/demo/DemoClient.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/ux1_loi_vao_nguoi_moi.test.ts`.
+
 ## 2026-12-24 — TH1 (web): trang chủ học sinh sau khi công bố kết quả
 
 - Truong: «Làm trang học sinh». Trước đây trang vẫn ghi «Kết quả sẽ hiện ở đây khi nhà trường công bố» dù đã công bố.

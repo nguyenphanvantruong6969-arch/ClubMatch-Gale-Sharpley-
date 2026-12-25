@@ -82,8 +82,8 @@ export default function HocSinhDemo() {
         <LoTrinh students={students} id={VAI} chang={chang} khong={nop ? SC.clubs.map((c) => c.id).filter((id) => !chon.includes(id)) : []} />
         <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t("hs.nhanhGiong", { club: clb(nhanh) }) : nhanh ? t("hs.nhanhVao", { club: clb(nhanh) }) : t("hs.nhanhHet")}</p>
         <div className="mp-hai-nut">
-          <a href="#truong-h" className="btn btn-line">{t("hs.xemTruong")}</a>
-          <button type="button" className="btn btn-secondary" onClick={() => doi(false)}>{t("hs.lai")}</button>
+          <a href="#truong-h" className="link-btn">{t("hs.xemTruong")}</a>
+          <button type="button" className="link-btn" onClick={() => doi(false)}>{t("hs.lai")}</button>
         </div>
       </div>
     </div>

@@ -24,7 +24,7 @@ export default function LoiTrang({ error, reset }: { error: Error & { digest?: s
           <button type="button" className="btn btn-primary" onClick={() => reset()}>
             {t("retry")}
           </button>
-          <Link href="/" className="btn btn-secondary">
+          <Link href="/" className="link-btn">
             {t("home")}
           </Link>
         </p>

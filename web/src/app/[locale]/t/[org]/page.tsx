@@ -11,12 +11,16 @@ import { docDanhSachHocKy, docOrg, type Clb } from "@/lib/hoc_ky/du_lieu";
 import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { docClbDiemDanh } from "@/lib/phan_bo/diem_danh";
+import { ngayToiBoNghi } from "@/lib/hoc_sinh/trang_chu";
+import { docLichCuaToi } from "@/lib/lich/ics";
 import { docFlash, SLUG } from "@/lib/portal/dieu_huong";
 import { tabGiaoVien } from "@/lib/portal/tab_cong";
 import { coClbDangChay, xepTrang } from "@/lib/portal/trang_giao_vien";
 import { luuGioiThieu, luuPhieu, tangChoAction } from "./actions";
 import GioiThieuForm, { type NhanGioiThieu } from "@/components/xem_truoc/GioiThieuForm";
 import type { GioiThieu } from "@/lib/xem_truoc/du_lieu";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +29,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const tc = await getTranslations({ locale, namespace: "congTab" });
@@ -44,11 +49,19 @@ export default async function Page({ params, searchParams }: {
   const xep = xepTrang(clbs.data ?? [], terms);
   const dangChay = xep.hienTai.filter((g) => g.nhom === "dangChay");
   // Đọc song song, mỗi học kỳ một lần (không theo từng câu lạc bộ).
-  const [dem, buoi, nhuCau] = await Promise.all([
+  const [dem, buoi, nhuCau, lich] = await Promise.all([
     Promise.all(dangChay.map((g) => docClbDiemDanh(p.rest, g.hk.id))),
     dangChay.length ? p.rest.select<{ id: string; label: string }>("session_day", `term_id=in.(${dangChay.map((g) => g.hk.id).join(",")})&select=id,label`) : null,
     Promise.all(xep.hienTai.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
+    Promise.all(dangChay.map((g) => docLichCuaToi(p.rest, g.hk.id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
   ]);
+  const ngayNghi = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: locale === "en" ? "short" : "numeric", timeZone: "UTC" });
+  const bay = new Date();
+  const nghi = new Map(lich.flatMap((r) => (r.ok && r.data ? r.data.muc.flatMap((m) => {
+    if (m.vai !== "giao_vien" || !m.nghi?.length) return [];
+    const x = ngayToiBoNghi({ tu: r.data!.tu, den: r.data!.den, thu: m.thu, ket_thuc: m.ket_thuc }, m.nghi, bay).nghi[0];
+    return x ? [[m.club_id, ngayNghi.format(new Date(`${x.ngay}T00:00:00Z`))] as const] : [];
+  }) : [])));
   const soTheoClb = new Map(dem.flatMap((r) => (r.ok && r.data ? r.data.clb.map((c) => [c.id, c] as const) : [])));
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));
   const cau = new Map(nhuCau.flatMap((m) => [...m]));
@@ -71,17 +84,16 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc(k as never), coClbDangChay(xep))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("giaoVien.title")}</h1>
         {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t("giaoVien.lede")}</p>}
       </div>
       {flash && "ok" in flash && flash.ok === "ketQuaLuu"
         ? <ThongBao loai="ok" tieuDe={t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" })} />
-        : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />}
+        : <FlashView flash={flash} t={tt} coMa={(k) => t.has(k as never)} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />}
       {!gan.ok || !clbs.ok || !hk.ok ? <ThongBao loai="err" tieuDe={t("giaoVien.chuaTaiDuoc")} /> : (
         <TrangGiaoVienView
           d={{
-            locale, org, xep, terms, nhan: tt, soLieu,
+            locale, org, xep, terms, nhan: tt, soLieu, nghi,
             chuNhiem: (chuNhiem.data ?? []).length > 0,
             buoi: new Map((buoi?.data ?? []).map((b) => [b.id, b.label])),
             hkSuKien: terms.find((x) => moChoGiaiDoan(x.phase))?.id,

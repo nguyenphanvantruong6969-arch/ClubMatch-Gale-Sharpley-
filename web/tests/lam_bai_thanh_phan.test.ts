@@ -18,7 +18,7 @@ describe("LamBai: màn hình ban đầu (chưa gọi mạng)", () => {
   it("giới thiệu: câu quyết định thứ tự xét, thời gian, giới hạn câu, một lần, mất mạng, nút bắt đầu; tên được thoát HTML", () => {
     const h = ve(vi);
     expect(h).toContain(vi.lamBai.gioiThieu.quyetDinh);
-    expect(h).toContain("Bạn có 10 phút để làm bài.");
+    expect(h).toContain("Thời gian làm bài: 10 phút.");
     expect(h).toContain("Mỗi câu tối đa 60 giây.");
     expect(h).toContain(vi.lamBai.gioiThieu.motLan);
     expect(h).toContain(vi.lamBai.gioiThieu.matMang);
@@ -72,7 +72,7 @@ describe("messages lamBai", () => {
     expect(ma.filter((k) => !(m.lamBai.loi as Record<string, string>)[k])).toEqual([]);
   });
   it("câu nhắc trả lời nhanh đúng chữ của FA §7.2", () => {
-    expect(vi.lamBai.lam.nhacNhanh).toBe("Bạn trả lời rất nhanh – hãy đọc kỹ câu hỏi.");
+    expect(vi.lamBai.lam.nhacNhanh).toBe("Trả lời rất nhanh – hãy đọc kỹ câu hỏi.");
   });
   it("không có số liệu mô phỏng trình bày như sự thật (không có dấu phần trăm)", () => {
     for (const m of [vi, en]) expect(JSON.stringify(m.lamBai)).not.toContain("%");

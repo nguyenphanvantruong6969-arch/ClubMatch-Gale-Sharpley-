@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -30,9 +31,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const clb = r?.ok && r.data ? r.data.clb : [];
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}`)}>← {t("veCong")}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? ` · ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
@@ -41,8 +41,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <ul className="notice-list">
             {clb.map((c) => (
               <li key={c.id} className="notice-item">
-                <a href={hrefCong(locale, `/t/${org}/thong-bao-clb/${c.id}`)}><strong>{c.name}</strong></a>
-                <span className="muted"> · {t("soEm", { n: c.so_em })}</span>
+                <LienKet href={hrefCong(locale, `/t/${org}/thong-bao-clb/${c.id}`)}><strong>{c.name}</strong></LienKet>
+                <span className="muted">, {t("soEm", { n: c.so_em })}</span>
               </li>
             ))}
           </ul>

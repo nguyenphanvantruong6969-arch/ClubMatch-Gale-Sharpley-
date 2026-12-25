@@ -1,5 +1,7 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HangClb from "@/components/ho_so/HangClb";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import EmptyState from "@/components/ui/EmptyState";
@@ -8,6 +10,8 @@ import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docTinhHinh, ngayHien, phanTram, soLieuLyDo, type ClbTinhHinh } from "@/lib/phan_bo/tinh_hinh";
 import { hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +19,7 @@ export const dynamic = "force-dynamic";
 export default async function Page({ params }: { params: Promise<{ locale: string; org: string; term: string }> }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -28,11 +33,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}`);
   const dau = (
     <>
-      <a className="crumb" href={`${goc}/phan-bo`}>← {t("tinhHinh.veXep")}</a>
+      <LienKet className="crumb" href={`${goc}/phan-bo`}>← {h.data.name}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {h.data.name}</p>
         <h1>{t("tinhHinh.tieuDe")}</h1>
-        <p className="lede">{t("tinhHinh.lede")}</p>
       </div>
     </>
   );
@@ -55,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {c.co.length > 0 && (
         <>
           <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>
-          <a className="cham" href={`${goc}/diem-danh/${c.id}`} aria-label={`${t("tinhHinh.xemDiemDanh")} ${c.name}`}>{t("tinhHinh.xemDiemDanh")}</a>
+          <LienKet className="cham" href={`${goc}/diem-danh/${c.id}`} aria-label={`${t("tinhHinh.xemDiemDanh")} ${c.name}`}>{t("tinhHinh.xemDiemDanh")}</LienKet>
         </>
       )}
     </HangClb>
@@ -74,10 +77,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </details>
           </section>
           {conLai.length > 0 && (
-            <section className="section" aria-labelledby="th-con-lai">
-              <h2 id="th-con-lai">{t("tinhHinh.conLai", { n: conLai.length })}</h2>
-              <ul className="hang-ds">{conLai.map(hang)}</ul>
-            </section>
+            <div className="hang-gap-ds" style={{ maxInlineSize: "none" }}>
+              <HangGap nhom="th" ten={t("tinhHinh.conLai", { n: conLai.length })}>
+                <ul className="hang-ds">{conLai.map(hang)}</ul>
+              </HangGap>
+            </div>
           )}
         </>
       )}

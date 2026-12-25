@@ -1,5 +1,7 @@
+import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "next-intl/server";
 import { datBanCanSuAction } from "@/app/[locale]/cong-cu-clb/actions";
+import HangGap from "./HangGap";
 import type { BanCanSu } from "@/lib/phan_bo/cong_cu_clb";
 import type { HsDiemDanh } from "@/lib/phan_bo/diem_danh";
 
@@ -9,8 +11,7 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.ban" });
   return (
-    <details className="gy-mo">
-      <summary>{t("tieuDe", { n: d.ban.length })}</summary>
+    <HangGap nhom="ca-ky" ten={t("trangTieuDe")} tinhTrang={d.ban.length > 0 ? t("soNguoi", { n: d.ban.length }) : t("chuaCo")}>
       <p className="muted">{t("moTa")}</p>
       {d.ban.length > 0 && (
         <ul className="notice-list">
@@ -25,7 +26,7 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
                   {an}
                   <input type="hidden" name="ms" value={b.membership_id} />
                   <input type="hidden" name="bo" value="1" />
-                  <button className="link-btn" type="submit" aria-label={`${t("bo")}: ${b.ten || t("khongTen")}`}>{t("bo")}</button>
+                  <NutGui className="link-btn" aria-label={`${t("bo")}: ${b.ten || t("khongTen")}`}>{t("bo")}</NutGui>
                 </form>
               )}
             </li>
@@ -49,9 +50,9 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
               <option value="pho">{t("vaiTro.pho")}</option>
             </select>
           </div>
-          <button className="btn btn-secondary" type="submit">{t("boNhiem")}</button>
+          <NutGui className="btn btn-secondary">{t("boNhiem")}</NutGui>
         </form>
       )}
-    </details>
+    </HangGap>
   );
 }

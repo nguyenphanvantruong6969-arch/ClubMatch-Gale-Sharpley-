@@ -1,6 +1,9 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import CaiDatForm from "@/components/thu_thach/CaiDatForm";
 import CauHoiForm from "@/components/thu_thach/CauHoiForm";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
@@ -55,12 +58,12 @@ export default async function Page({ params, searchParams }: {
     </>
   );
   const dau = (
-    <div className="page-head">
-      <p className="eyebrow">{o.data.name} · {hocKy.name}</p>
-      <h1>{t("soan.title", { clb: clb.name })}</h1>
-      <p className="lede">{t("soan.lede")}</p>
-      <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach`)}>{t("soan.veDanhSach")}</a>
-    </div>
+    <>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/thu-thach`)}>← {t("soan.veDanhSach")}</LienKet>
+      <div className="page-head">
+        <h1>{t("soan.title", { clb: clb.name })}</h1>
+      </div>
+    </>
   );
 
   // Chưa có thử thách: chỉ có biểu mẫu tạo.
@@ -90,7 +93,27 @@ export default async function Page({ params, searchParams }: {
   const tinhTrang = kiemTraNganHang(thuThach.kind, choDem, thuThach.mix);
   const theoDoKho = (d: (typeof DO_KHO)[number]) => cau.filter((x) => x.difficulty === d && x.kind !== "upload");
   const nhomCau = thuThach.kind === "QUIZ" ? DO_KHO.map((d) => ({ d, ds: theoDoKho(d) })) : [{ d: null, ds: cau }];
-  const loiMuc = tinhTrang.loi.map((l) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never)));
+  // Ngân hàng chưa đủ câu là việc còn phải làm; chỉ câu hay cơ cấu sai mới là lỗi.
+  const moTa = (l: (typeof tinhTrang.loi)[number]) => moTaLoiThuThach(hh, tt, l, (k) => h.has(k as never));
+  const canThem = tinhTrang.loi.filter((l) => l.code === "ngan_hang_thieu").map(moTa);
+  const cauSai = tinhTrang.loi.filter((l) => l.code !== "ngan_hang_thieu").map(moTa);
+
+  const gio = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+  const tomTat: [string, string][] = [
+    [t("cd.loai"), t(`loaiThuThach.${thuThach.kind}`)],
+    [t("soan.thoiGian"), t("soan.thoiGianGt", { phut: thuThach.duration_sec / 60, giay: thuThach.per_question_sec })],
+    [t("cd.diemDat"), String(thuThach.pass_mark)],
+    ...(thuThach.kind === "QUIZ" ? [[t("soan.soCauDe"), String(DO_KHO.reduce((n, d) => n + (thuThach.mix[d] ?? 0), 0))] as [string, string]] : []),
+    [t("cd.mo"), gio.format(new Date(thuThach.opens_at))],
+    [t("cd.dong"), gio.format(new Date(thuThach.closes_at))],
+  ];
+  const anChung = (
+    <>
+      <input type="hidden" name="clubId" value={clb.id} />
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="org" value={org} />
+    </>
+  );
 
   return (
     <div className="wrap page portal">
@@ -99,89 +122,98 @@ export default async function Page({ params, searchParams }: {
       {khoa && <ThongBao loai="info" tieuDe={t("soan.daKhoa")} />}
       {!svc && <ThongBao loai="info" tieuDe={t("soan.thieuKhoaDichVu")} />}
 
-      <section className="section" aria-labelledby="s-cai-dat">
-        <h2 id="s-cai-dat">{t("soan.caiDat")}</h2>
-        <p className="muted">{t(`loaiThuThach.${thuThach.kind}`)}</p>
-        <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={thuThach} khoa={khoa} />
-      </section>
+      <div className="hai-cot">
+        <div className="cot-chinh">
+          <section className="section" aria-labelledby="s-tinh-trang">
+            <h2 id="s-tinh-trang">{t("soan.tinhTrang")}</h2>
+            {tinhTrang.loi.length === 0 && <ThongBao loai="ok" tieuDe={t("soan.nganHangDu")} />}
+            {cauSai.length > 0 && <ThongBao loai="err" tieuDe={t("soan.cauSai")} muc={cauSai} />}
+            {canThem.length > 0 && <ThongBao loai="info" tieuDe={t("soan.canThem")} muc={canThem} />}
+            <p className="gv-lk">
+              <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t("soan.xemThu")}</LienKet>
+              <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>{t("soan.ketQua")}</LienKet>
+              <a className="cham" href={`/api/thu-thach/${clb.id}/ngan-hang`} download>{t("soan.xuat")}</a>
+            </p>
+          </section>
 
-      <section className="section" aria-labelledby="s-tinh-trang">
-        <h2 id="s-tinh-trang">{t("soan.tinhTrang")}</h2>
-        {thuThach.kind === "QUIZ" && (
-          <ul>
-            {DO_KHO.map((d) => (
-              <li key={d}>{t("soan.dem", { do_kho: t(`doKho.${d}`), co: tinhTrang.moiDoKho[d].co, can: tinhTrang.moiDoKho[d].can })}</li>
+          <section className="section" aria-labelledby="s-cau-hoi">
+            <h2 id="s-cau-hoi">{t("soan.nganHang", { n: cau.length })}</h2>
+            {!khoa && (
+              <div className="hang-gap-ds">
+                <details className="hang-gap" open={cau.length === 0}>
+                  <summary><span>{t("soan.themCau")}</span></summary>
+                  <div className="hang-gap-than">
+                    <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} khoa={false} hau="moi" />
+                  </div>
+                </details>
+              </div>
+            )}
+            {nhomCau.map(({ d, ds }) => ds.length > 0 && (
+              <div key={d ?? "media"}>
+                {d && <h3>{t(`doKho.${d}`)} ({ds.length})</h3>}
+                <div className="hang-gap-ds">
+                  {ds.map((x, i) => (
+                    <details key={x.id} className="hang-gap hang-muc">
+                      <summary><span>{`${i + 1}. ${x.stem.slice(0, 80)}`}</span></summary>
+                      <div className="hang-gap-than">
+                        <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} cau={x} khoa={khoa} hau={x.id!} />
+                        {!khoa && (
+                          <form action={xoaCauHoi}>
+                            {anChung}
+                            <input type="hidden" name="challengeId" value={thuThach.id} />
+                            <input type="hidden" name="id" value={x.id} />
+                            <NutGui className="link-btn">{t("soan.xoaCau")}</NutGui>
+                          </form>
+                        )}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
             ))}
-          </ul>
-        )}
-        {loiMuc.length === 0 ? <ThongBao loai="ok" tieuDe={t("soan.nganHangDu")} /> : <ThongBao loai="err" tieuDe={t("soan.nganHangChuaDu")} muc={loiMuc} />}
-        <div className="row-actions">
-          <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/xem-thu`)}>{t("soan.xemThu")}</a>
-          <a className="btn btn-secondary" href={`/api/thu-thach/${clb.id}/ngan-hang`} download>{t("soan.xuat")}</a>
-          <a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thu-thach/${clb.id}/ket-qua`)}>{t("soan.ketQua")}</a>
+          </section>
         </div>
-      </section>
 
-      <section className="section" aria-labelledby="s-meo">
-        <h2 id="s-meo">{t("meo.title")}</h2>
-        <ul>
-          {["hoiCachHieu", "mucDo", "bienThe", "ngan"].map((k) => <li key={k}>{t(`meo.${k}`)}</li>)}
-        </ul>
-      </section>
-
-      <section className="section" aria-labelledby="s-cau-hoi">
-        <h2 id="s-cau-hoi">{t("soan.nganHang", { n: cau.length })}</h2>
-        {nhomCau.map(({ d, ds }) => (
-          <div key={d ?? "media"}>
-            {d && <h3>{t(`doKho.${d}`)} ({ds.length})</h3>}
-            {ds.map((x, i) => (
-              <details key={x.id} className="cau">
-                <summary>{`${i + 1}. ${x.stem.slice(0, 80)}`}</summary>
-                <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} cau={x} khoa={khoa} hau={x.id!} />
-                {!khoa && (
-                  <form action={xoaCauHoi}>
-                    <input type="hidden" name="clubId" value={clb.id} />
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="org" value={org} />
-                    <input type="hidden" name="challengeId" value={thuThach.id} />
-                    <input type="hidden" name="id" value={x.id} />
-                    <button className="btn btn-line btn-sm" type="submit">{t("soan.xoaCau")}</button>
+        <div className="cot-phu">
+          <section className="section" aria-labelledby="s-cai-dat">
+            <h2 id="s-cai-dat">{t("soan.caiDat")}</h2>
+            <dl className="tom-tat">
+              {tomTat.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <div className="hang-gap-ds">
+              <HangGap nhom="cai-dat" ten={t("soan.suaCaiDat")}>
+                <CaiDatForm t={tt} action={luuCaiDat} co={co} gia={thuThach} khoa={khoa} />
+              </HangGap>
+              <HangGap nhom="cai-dat" ten={t("meo.title")}>
+                <ul>
+                  {["hoiCachHieu", "mucDo", "bienThe", "ngan"].map((k) => <li key={k}>{t(`meo.${k}`)}</li>)}
+                </ul>
+              </HangGap>
+              {!khoa && (
+                <HangGap nhom="cai-dat" ten={t("soan.nhap")}>
+                  <p className="muted">{t("soan.nhapHint")}</p>
+                  <form action={nhapNganHang} className="form-grid" encType="multipart/form-data">
+                    {anChung}
+                    <div className="field">
+                      <label htmlFor="tep">{t("soan.tep")}</label>
+                      <input id="tep" name="tep" type="file" accept="application/json,.json" required />
+                    </div>
+                    <div className="row-actions"><NutGui className="btn btn-secondary">{t("soan.nhapNut")}</NutGui></div>
                   </form>
-                )}
-              </details>
-            ))}
-          </div>
-        ))}
-        {!khoa && (
-          <details className="cau" open={cau.length === 0}>
-            <summary>{t("soan.themCau")}</summary>
-            <CauHoiForm t={tt} action={luuCauHoi} co={co} challengeId={thuThach.id} loai={thuThach.kind} khoa={false} hau="moi" />
-          </details>
-        )}
-      </section>
-
-      {!khoa && (
-        <section className="section" aria-labelledby="s-nhap">
-          <h2 id="s-nhap">{t("soan.nhap")}</h2>
-          <p className="muted">{t("soan.nhapHint")}</p>
-          <form action={nhapNganHang} className="form-grid" encType="multipart/form-data">
-            <input type="hidden" name="clubId" value={clb.id} />
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="org" value={org} />
-            <div className="field">
-              <label htmlFor="tep">{t("soan.tep")}</label>
-              <input id="tep" name="tep" type="file" accept="application/json,.json" required />
+                </HangGap>
+              )}
+              {!khoa && (
+                <HangGap nhom="cai-dat" ten={t("soan.xoaThuThach")}>
+                  <form action={xoaThuThachAction}>
+                    {anChung}
+                    <NutGui className="btn btn-secondary">{t("soan.xoaThuThach")}</NutGui>
+                  </form>
+                </HangGap>
+              )}
             </div>
-            <div className="row-actions"><button className="btn btn-secondary" type="submit">{t("soan.nhapNut")}</button></div>
-          </form>
-          <form action={xoaThuThachAction}>
-            <input type="hidden" name="clubId" value={clb.id} />
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="org" value={org} />
-            <button className="btn btn-line btn-sm" type="submit">{t("soan.xoaThuThach")}</button>
-          </form>
-        </section>
-      )}
+          </section>
+        </div>
+      </div>
     </div>
   );
 }

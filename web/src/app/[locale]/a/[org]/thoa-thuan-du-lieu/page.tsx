@@ -1,3 +1,5 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DraftBanner from "@/components/DraftBanner";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -41,44 +43,59 @@ export default async function Page({ params, searchParams }: {
   const daKyBanHienTai = !!truong.data_consent_signed_at && banKy?.version === PHIEN_BAN_THOA_THUAN_DU_LIEU;
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t("quayLai")}</LienKet>
       <DraftBanner />
       <div className="page-head">
-        <p className="eyebrow">{truong.name}</p>
         <h1>{t("title")}</h1>
         <p className="lede">{t("lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => th(`giaiDoanTrongCau.${g}` as never)} />
       {truong.data_consent_signed_at ? (
         <ThongBao loai="ok" tieuDe={t("daKy", { ngay: ngay(truong.data_consent_signed_at), v: banKy?.version ?? "?" })} />
       ) : (
         <ThongBao loai="info" tieuDe={t("chuaKy")} />
       )}
-      <section className="section" aria-labelledby="noi-dung">
-        <h2 id="noi-dung">{t("noiDung", { v: PHIEN_BAN_THOA_THUAN_DU_LIEU })}</h2>
-        <ol className="consent-points">
-          {dieu.map((d) => (<li key={d.title}><strong>{d.title}.</strong> {d.body}</li>))}
-        </ol>
-        <p>
-          {t.rich("xemThem", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
-        </p>
-      </section>
-      {!daKyBanHienTai && (
-        <section className="section" aria-labelledby="ky">
-          <h2 id="ky">{t("kyTitle")}</h2>
-          <form action={kyThoaThuanAction} className="consent-form">
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="org" value={org} />
-            <input type="hidden" name="orgId" value={truong.id} />
-            <div className="field"><label htmlFor="ten">{t("ten")}</label><input id="ten" name="ten" type="text" required maxLength={200} autoComplete="name" /></div>
-            <div className="field"><label htmlFor="cv">{t("chucVu")}</label><input id="cv" name="chuc_vu" type="text" required maxLength={200} /></div>
-            <label className="check">
-              <input type="checkbox" name="uy_quyen" value="1" required />
-              <span>{t("uyQuyen")}</span>
-            </label>
-            <button type="submit" className="btn btn-primary">{t("nut")}</button>
-          </form>
-        </section>
+      {daKyBanHienTai ? (
+        <section className="section" aria-labelledby="noi-dung">
+                <h2 id="noi-dung">{t("noiDung", { v: PHIEN_BAN_THOA_THUAN_DU_LIEU })}</h2>
+                <ol className="consent-points">
+                  {dieu.map((d) => (<li key={d.title}><strong>{d.title}.</strong> {d.body}</li>))}
+                </ol>
+                <p>
+                  {t.rich("xemThem", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
+                </p>
+              </section>
+      ) : (
+        <div className="hai-cot">
+          <div className="cot-chinh">
+            <section className="section" aria-labelledby="noi-dung">
+              <h2 id="noi-dung">{t("noiDung", { v: PHIEN_BAN_THOA_THUAN_DU_LIEU })}</h2>
+              <ol className="consent-points">
+                {dieu.map((d) => (<li key={d.title}><strong>{d.title}.</strong> {d.body}</li>))}
+              </ol>
+              <p>
+                {t.rich("xemThem", { privacy: (c) => <Link href="/privacy">{c}</Link> })}
+              </p>
+            </section>
+          </div>
+          <div className="cot-phu">
+            <section className="section" aria-labelledby="ky">
+              <h2 id="ky">{t("kyTitle")}</h2>
+              <form action={kyThoaThuanAction} className="consent-form">
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="org" value={org} />
+                <input type="hidden" name="orgId" value={truong.id} />
+                <div className="field"><label htmlFor="ten">{t("ten")}</label><input id="ten" name="ten" type="text" required maxLength={200} autoComplete="name" /></div>
+                <div className="field"><label htmlFor="cv">{t("chucVu")}</label><input id="cv" name="chuc_vu" type="text" required maxLength={200} /></div>
+                <label className="check">
+                  <input type="checkbox" name="uy_quyen" value="1" required />
+                  <span>{t("uyQuyen")}</span>
+                </label>
+                <NutGui className="btn btn-primary">{t("nut")}</NutGui>
+              </form>
+            </section>
+          </div>
+        </div>
       )}
     </div>
   );

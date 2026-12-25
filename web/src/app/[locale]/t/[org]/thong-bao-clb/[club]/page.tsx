@@ -32,7 +32,7 @@ export default async function Page({ params, searchParams }: {
   if (r.data.org_id !== o.data.id) return khong;
   const nhap = await docNhapThongBao(p.rest, club);
   return (
-    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)}
+    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} d={r.data} flash={docFlash(await searchParams)}
       ve={{ href: hrefCong(locale, `/t/${org}/thong-bao-clb`), nhan: t("veDs") }} />
   );
 }

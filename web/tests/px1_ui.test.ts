@@ -29,7 +29,7 @@ describe("PX1 Button", () => {
     expect(r(createElement(Button, null, "x"))).not.toContain("aria-busy");
   });
   it("lopNut dùng được cho liên kết", () => {
-    expect(lopNut("secondary", { nho: true, block: true })).toBe("btn btn-secondary btn-small btn-block");
+    expect(lopNut("secondary", { block: true })).toBe("btn btn-secondary btn-block");
   });
 });
 

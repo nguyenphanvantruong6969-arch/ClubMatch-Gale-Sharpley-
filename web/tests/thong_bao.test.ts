@@ -51,7 +51,7 @@ describe("B2 thư nhắc", () => {
     expect(nd.html).toContain("&lt;script&gt;");
     expect(nd.html).toContain('href="https://x.test/s/thpt-a"');
     expect(nd.van).toContain("Chào Lan <b>,");
-    expect(noiDungThu({ ...THU, org_slug: "../evil", kind: "nhac_han_48h" }, "https://x.test").van).toContain("Nộp tại: https://x.test\n");
+    expect(noiDungThu({ ...THU, org_slug: "../evil", kind: "nhac_han_48h" }, "https://x.test").van).toContain("Nộp phiếu tại: https://x.test\n");
     expect(thoatHtml(`"'&`)).toBe("&quot;&#39;&amp;");
   });
   it("gửi theo đợt, trả id hỏng để trả lại hạn mức", async () => {

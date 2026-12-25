@@ -1,5 +1,8 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations } from "next-intl/server";
 import { deXuatSuKienAction } from "@/app/[locale]/cong-cu-clb/actions";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import { ngayHien, SU_KIEN_MAX, type QuanLySuKien } from "@/lib/phan_bo/cong_cu_clb";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 
@@ -9,20 +12,29 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.suKien" });
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
+  // Đang cần việc (chờ duyệt, sắp tới, chờ tổng kết) hiện trước; việc đã xong gấp lại.
+  const xong = (s: QuanLySuKien["su_kien"][number]) => s.trang_thai === "tong_ket" || s.trang_thai === "huy" || (s.trang_thai === "tu_choi" && s.ngay < d.hom_nay);
+  const dangLo = d.su_kien.filter((s) => !xong(s));
+  const daXong = d.su_kien.filter(xong);
+  const hang = (s: QuanLySuKien["su_kien"][number]) => (
+    <li key={s.id} className="notice-item hang-viec hang-su-kien">
+      <div>
+        <p className="notice-text"><LienKet className="cham" href={href(s.id)}><strong>{s.ten}</strong></LienKet></p>
+        <p className="muted">{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
+      </div>
+      <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.trang_thai === "da_duyet" ? `, ${t("daDangKySo", { n: s.so_dang_ky })}` : ""}</p>
+    </li>
+  );
   return (
     <>
-      {d.su_kien.length === 0 ? <p>{t("chuaCo")}</p> : (
-        <ul className="notice-list">
-          {d.su_kien.map((s) => (
-            <li key={s.id} className="notice-item hang-viec hang-su-kien">
-              <div>
-                <p className="notice-text"><a className="cham" href={href(s.id)}><strong>{s.ten}</strong></a></p>
-                <p className="muted">{[ngayHien(s.ngay, locale), s.dia_diem, s.club_name].filter(Boolean).join(", ")}</p>
-              </div>
-              <p className="muted">{t(`trangThai.${s.trang_thai}`)}{s.trang_thai === "da_duyet" ? `, ${t("daDangKySo", { n: s.so_dang_ky })}` : ""}</p>
-            </li>
-          ))}
-        </ul>
+      {d.su_kien.length === 0 && <p>{t("chuaCo")}</p>}
+      {dangLo.length > 0 && <ul className="notice-list">{dangLo.map(hang)}</ul>}
+      {daXong.length > 0 && (
+        <div className="hang-gap-ds ds-rong">
+          <HangGap nhom="su-kien" ten={t("daXong")} tinhTrang={String(daXong.length)}>
+            <ul className="notice-list">{daXong.map(hang)}</ul>
+          </HangGap>
+        </div>
       )}
       {moChoGiaiDoan(d.term.phase) && d.clb.length > 0 && (
         <section className="section" aria-label={t("deXuat")}>
@@ -63,7 +75,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
               <textarea id="sk-mt" name="mo_ta" rows={3} maxLength={SU_KIEN_MAX.moTa} />
             </div>
             <label className="cham"><input type="checkbox" name="chi_thanh_vien" value="1" /> {t("chiThanhVien")}</label>
-            <div className="row-actions"><button className="btn btn-primary" type="submit">{t("guiDeXuat")}</button></div>
+            <div className="row-actions"><NutGui className="btn btn-primary">{t("guiDeXuat")}</NutGui></div>
           </form>
           </details>
         </section>

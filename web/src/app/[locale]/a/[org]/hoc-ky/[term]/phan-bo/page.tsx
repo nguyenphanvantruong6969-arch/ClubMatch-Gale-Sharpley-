@@ -1,7 +1,14 @@
+import DongCho from "@/components/ui/DongCho";
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
+import { Fragment } from "react";
+import { phanTramChu, tiLe } from "@/lib/phan_bo/cong_bang";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import HangLienKet from "@/components/hoc_ky/HangLienKet";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import TongHopPhanHoi from "@/components/ket_qua/TongHopPhanHoi";
 import TongHopKhaoSat from "@/components/khao_sat/TongHopKhaoSat";
 import { layPhien } from "@/lib/auth/phien";
@@ -13,6 +20,8 @@ import { coTheXep, soDoiCho, type LanXep } from "@/lib/phan_bo/ket_qua";
 import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { chonLanXepAction, xepThuAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 /** Động cơ có thể chạy tới một phút với trường lớn. */
@@ -27,6 +36,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
@@ -67,179 +77,175 @@ export default async function Page({ params, searchParams }: {
       <input type="hidden" name="term" value={term} />
     </>
   );
-  const pt = (n: number, tong: number) => t("phanBo.phanTram", { n, pt: tong ? Math.round((n / tong) * 1000) / 10 : 0 });
+  const daChon = runs.some((r) => r.chosen_at);
+  const trang = (duong: string) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/${duong}`);
+  const pt = (n: number, tong: number) => t("phanBo.phanTram", { n, pt: phanTramChu(locale, tiLe(n, tong)) });
+  const bangClb = (
+          <div className="table-wrap bang-gon bang-ten">
+              <table className="progress-table">
+                <caption className="visually-hidden">{t("phanBo.theoClb")}</caption>
+                <thead>
+                  <tr><th scope="col" className="an-hep">{t("phanBo.cotBuoi")}</th><th scope="col">{t("phanBo.cotClb")}</th><th scope="col" className="cot-so an-hep">{t("phanBo.cotCho")}</th><th scope="col" className="cot-so">{t("phanBo.cotDaXep")}</th></tr>
+                </thead>
+                <tbody>
+                  {[...(clb.data ?? [])]
+                    .sort((a, b) => (tenBuoi.get(a.day_id) ?? "").localeCompare(tenBuoi.get(b.day_id) ?? "") || a.name.localeCompare(b.name))
+                    .map((c) => {
+                      const n = daXep.get(c.id) ?? 0;
+                      const cho = c.type === "FREE" ? null : c.capacity;
+                      return (
+                        <tr key={c.id}>
+                          <td className="nowrap an-hep">{tenBuoi.get(c.day_id) ?? ""}</td>
+                          <th scope="row">{c.name}<span className="ten-phu chi-hep">{tenBuoi.get(c.day_id) ?? ""}, {t("phanBo.cotCho")}: {cho ?? t("phanBo.khongGioiHan")}</span></th>
+                          <td className="cot-so an-hep">{cho ?? t("phanBo.khongGioiHan")}</td>
+                          <td className="cot-so">
+                            {cho ? <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.min(100, Math.round((n / cho) * 100))}%` }} /></span> : null}
+                            <span>{n}</span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+  );
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}</p>
         <h1>{t("phanBo.tieuDe")}</h1>
         <p className="lede">{t("phanBo.moTa")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
       {daCongBo ? <ThongBao loai="info" tieuDe={t("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t("phanBo.chuaDenLuc")} />}
-      <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
-      <p><a href={hrefTuKiem(locale, term)}>{t("phanBo.tuKiem")}</a></p>
-      {runs.some((r) => r.chosen_at) && (
-        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach`)}>{t("phanBo.moDanhSach")}</a>
-          {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/bien-ban`)}>{lk("bienBan")}</a>
-          {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phieu`)}>{lk("phieu")}</a>
-          {" "}<a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/bao-cao`)}>{lk("baoCao")}</a></p>
-      )}
-      {daCongBo && runs.some((r) => r.chosen_at) && (
-        <p className="row-actions"><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}>{b2("admin.moTrang")}</a>
-          <a className="btn btn-secondary" href={`${hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`)}?pv=doi_clb`}>{b2("admin.doiClb.moTrang")}</a></p>
-      )}
-      {xepDuoc && (
-        <form action={xepThuAction} className="row-actions">
-          {hidden}
-          <button type="submit" className="btn btn-primary">{t("phanBo.xepNut")}</button>
-          <span className="muted">{t("phanBo.xepGhiChu")}</span>
-        </form>
-      )}
 
-      <section className="section" aria-labelledby="lan-xep">
-        <h2 id="lan-xep">{t("phanBo.lanXep")}</h2>
-        {runs.length === 0 ? <p className="muted">{t("phanBo.chuaCo")}</p> : (
-          <div className="table-wrap">
-            <table className="progress-table">
-              <caption className="visually-hidden">{t("phanBo.lanXep")}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t("phanBo.cotNv1")}</th><th scope="col" className="cot-so">{t("phanBo.cotNv23")}</th>
-                  <th scope="col" className="cot-so">{t("phanBo.cotTuDo")}</th><th scope="col" className="cot-so">{t("phanBo.cotChuaXep")}</th><th scope="col">{t("phanBo.cotTrangThai")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {runs.map((r, i) => {
-                  const s = r.stats;
-                  const truoc = runs[i + 1];
-                  return (
-                    <tr key={r.id}>
-                      <th scope="row">
-                        {fmt.format(new Date(r.created_at))}
-                        <span className="muted"> · {t("phanBo.soDong", { n: s.so_dong })}</span>
-                        {i === 0 && doi !== null && <span className="muted"> · {t("phanBo.cotDoi")}: {doi}</span>}
-                        {truoc && truoc.input_hash !== r.input_hash && <span className="muted"> · {t("phanBo.duLieuDoi")}</span>}
-                      </th>
-                      <td className="cot-so">{pt(s.nv1, s.so_dong)}</td>
-                      <td className="cot-so">{pt(s.nv2_3, s.so_dong)}</td>
-                      <td className="cot-so">{s.tu_do_thay}</td>
-                      <td className="cot-so">{s.chua_xep}</td>
-                      <td>
-                        {r.chosen_at && <span className="chip">{t("phanBo.daChon")}</span>}
-                        {i === 0 && !r.chosen_at && <span className="chip">{t("phanBo.moiNhat")}</span>}
-                        {i === 0 && xepDuoc && !r.chosen_at && (
-                          <form action={chonLanXepAction} className="row-actions">
-                            {hidden}
-                            <input type="hidden" name="run" value={r.id} />
-                            <button type="submit" className="btn btn-secondary btn-small">{t("phanBo.chonNut")}</button>
-                          </form>
-                        )}
-                      </td>
+      <div className="hai-cot">
+        <div className="cot-chinh">
+          <div>
+            <p className="muted">{hat.ok && hat.data?.[0] ? t("phanBo.hatGiong", { seed: hat.data[0].seed }) : t("phanBo.hatGiongChua")}</p>
+            <p><LienKet href={hrefTuKiem(locale, term)}>{t("phanBo.tuKiem")}</LienKet></p>
+          </div>
+          {xepDuoc && (
+            <form action={xepThuAction} className="row-actions">
+              {hidden}
+              <NutGui className="btn btn-primary">{t("phanBo.xepNut")}</NutGui>
+              <DongCho viec={t("phanBo.dangXep")}>{t("phanBo.xepGhiChu")}</DongCho>
+            </form>
+          )}
+          <section className="section" aria-labelledby="lan-xep">
+            <h2 id="lan-xep">{t("phanBo.lanXep")}</h2>
+            {runs.length === 0 ? <p className="muted">{t("phanBo.chuaCo")}</p> : (
+              <div className="table-wrap bang-gon">
+                <table className="progress-table">
+                  <caption className="visually-hidden">{t("phanBo.lanXep")}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{t("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t("phanBo.cotNv1")}</th><th scope="col" className="cot-so an-hep">{t("phanBo.cotNv23")}</th>
+                      <th scope="col" className="cot-so an-hep">{t("phanBo.cotTuDo")}</th><th scope="col" className="cot-so">{t("phanBo.cotChuaXep")}</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-        {runs.length > 0 && xepDuoc && <p className="muted">{t("phanBo.chonGhiChu")}</p>}
-      </section>
+                  </thead>
+                  <tbody>
+                    {runs.map((r, i) => {
+                      const s = r.stats;
+                      const truoc = runs[i + 1];
+                      return (
+                        <Fragment key={r.id}>
+                        <tr className="co-phu">
+                          <th scope="row" className="nowrap">{fmt.format(new Date(r.created_at))}</th>
+                          <td className="cot-so">{pt(s.nv1, s.so_dong)}</td>
+                          <td className="cot-so an-hep">{pt(s.nv2_3, s.so_dong)}</td>
+                          <td className="cot-so an-hep">{s.tu_do_thay}</td>
+                          <td className="cot-so">{s.chua_xep}</td>
+                        </tr>
+                        <tr className="dong-phu">
+                          <td colSpan={5}>
+                            {r.chosen_at && <span className="chip">{t("phanBo.daChon")}</span>}
+                            {i === 0 && !r.chosen_at && <span className="chip">{t("phanBo.moiNhat")}</span>}
+                            <span className="chi-hep">{t("phanBo.cotNv23")}: {pt(s.nv2_3, s.so_dong)}, {t("phanBo.cotTuDo")}: {s.tu_do_thay}</span>
+                            <span>{t("phanBo.soDong", { n: s.so_dong })}</span>
+                            {i === 0 && doi !== null && <span>{t("phanBo.doiLan", { n: doi })}</span>}
+                            {truoc && truoc.input_hash !== r.input_hash && <strong>{t("phanBo.duLieuDoi")}</strong>}
+                            {i === 0 && xepDuoc && !r.chosen_at && (
+                              <form action={chonLanXepAction} className="row-actions">
+                                {hidden}
+                                <input type="hidden" name="run" value={r.id} />
+                                <NutGui className="btn btn-secondary">{t("phanBo.chonNut")}</NutGui>
+                              </form>
+                            )}
+                          </td>
+                        </tr>
+                        </Fragment>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {runs.length > 0 && xepDuoc && <p className="muted">{t("phanBo.chonGhiChu")}</p>}
+          </section>
+          {moi.length > 0 && (daCongBo ? (
+            <div className="hang-gap-ds">
+              <HangGap nhom="pb" ten={t("phanBo.theoClb")} tinhTrang={t("phanBo.theoClbTt", { n: clb.data?.length ?? 0 })}>
+                {bangClb}
+              </HangGap>
+            </div>
+          ) : (
+            <section className="section" aria-labelledby="theo-clb">
+              <h2 id="theo-clb">{t("phanBo.theoClb")}</h2>
+              {bangClb}
+            </section>
+          ))}
+          {daCongBo && (
+            <div className="hang-gap-ds">
+              <TongHopPhanHoi locale={locale} termId={term} />
+              <TongHopKhaoSat locale={locale} termId={term} />
+            </div>
+          )}
+        </div>
 
-      <section className="section" aria-labelledby="lich">
-        <h2 id="lich">{t("lich.tieuDe")}</h2>
-        <p className="muted">{t("lich.lienKetMoTa")}</p>
-        <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/lich`)}>{t("lich.moTrang")}</a></p>
-      </section>
-      {runs.length > 0 && (
-        <section className="section" aria-labelledby="cong-bang">
-          <h2 id="cong-bang">{t("congBang.tieuDe")}</h2>
-          <p className="muted">{t("congBang.lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/cong-bang`)}>{t("congBang.moTrang")}</a></p>
-        </section>
-      )}
-
-      {moi.length > 0 && (
-        <section className="section" aria-labelledby="theo-clb">
-          <h2 id="theo-clb">{t("phanBo.theoClb")}</h2>
-          <div className="table-wrap">
-            <table className="progress-table">
-              <caption className="visually-hidden">{t("phanBo.theoClb")}</caption>
-              <thead>
-                <tr><th scope="col">{t("phanBo.cotBuoi")}</th><th scope="col">{t("phanBo.cotClb")}</th><th scope="col" className="cot-so">{t("phanBo.cotCho")}</th><th scope="col" className="cot-so">{t("phanBo.cotDaXep")}</th></tr>
-              </thead>
-              <tbody>
-                {[...(clb.data ?? [])]
-                  .sort((a, b) => (tenBuoi.get(a.day_id) ?? "").localeCompare(tenBuoi.get(b.day_id) ?? "") || a.name.localeCompare(b.name))
-                  .map((c) => {
-                    const n = daXep.get(c.id) ?? 0;
-                    const cho = c.type === "FREE" ? null : c.capacity;
-                    return (
-                      <tr key={c.id}>
-                        <td>{tenBuoi.get(c.day_id) ?? ""}</td>
-                        <th scope="row">{c.name}</th>
-                        <td className="cot-so">{cho ?? t("phanBo.khongGioiHan")}</td>
-                        <td className="cot-so">
-                          {cho ? <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.min(100, Math.round((n / cho) * 100))}%` }} /></span> : null}
-                          <span>{n}</span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-      {daCongBo && (
-        <section className="section" aria-labelledby="kn">
-          <h2 id="kn">{t("khieuNai.tieuDe")}</h2>
-          <p className="muted">{t("khieuNai.lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/khieu-nai`)}>{t("khieuNai.moTrang")}</a></p>
-        </section>
-      )}
-      {daCongBo && (
-        <section className="section" aria-labelledby="goi-y">
-          <h2 id="goi-y">{t("goiYChiTieu.tieuDe")}</h2>
-          <p className="muted">{t("goiYChiTieu.lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/goi-y-chi-tieu`)}>{t("goiYChiTieu.moTrang")}</a></p>
-        </section>
-      )}
-      {daCongBo && (
-        <section className="section" aria-labelledby="cho">
-          <h2 id="cho">{t("cho.tieuDe")}</h2>
-          <p className="muted">{t("cho.lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/danh-sach-cho`)}>{t("cho.moTrang")}</a></p>
-        </section>
-      )}
-      {daCongBo && (
-        <section className="section" aria-labelledby="doi-tay">
-          <h2 id="doi-tay">{t("doiTay.tieuDe")}</h2>
-          <p className="muted">{t("doiTay.lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho`)}>{t("doiTay.moTrang")}</a></p>
-        </section>
-      )}
-      {daCongBo && (
-        <section className="section" aria-labelledby="tb-clb">
-          <h2 id="tb-clb">{tc("tieuDe")}</h2>
-          <p className="muted">{tc("lienKetMoTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb`)}>{tc("moTrang")}</a></p>
-        </section>
-      )}
-      {daCongBo && (
-        <section className="section" aria-labelledby="dd">
-          <h2 id="dd">{t("diemDanh.tieuDe")}</h2>
-          <p className="muted">{t("diemDanh.lienKetMoTa")}</p>
-          <p className="row-actions">
-            <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/diem-danh`)}>{t("diemDanh.moTrang")}</a>
-            <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/tinh-hinh-clb`)}>{t("tinhHinh.moTrang")}</a>
-            <a className="btn btn-secondary" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/su-kien`)}>{t("suKien.mo")}</a>
-          </p>
-        </section>
-      )}
-      {daCongBo && <TongHopPhanHoi locale={locale} termId={term} />}
-      {daCongBo && <TongHopKhaoSat locale={locale} termId={term} />}
+        <div className="cot-phu">
+          <section className="section" aria-labelledby="viec-pb">
+            <h2 id="viec-pb">{t(daCongBo ? "phanBo.sauCongBo" : "phanBo.chuanBi")}</h2>
+            <div className="hang-gap-ds">
+              {daCongBo && (
+                <>
+                  <HangLienKet href={trang("danh-sach-cho")} ten={t("cho.tieuDe")} />
+                  <HangLienKet href={trang("khieu-nai")} ten={t("khieuNai.tieuDe")} tinhTrang={t("khieuNai.tt")} />
+                  <HangLienKet href={trang("diem-danh")} ten={t("diemDanh.tieuDe")} tinhTrang={t("diemDanh.tt")} />
+                  <HangLienKet href={trang("tinh-hinh-clb")} ten={t("tinhHinh.tieuDe")} />
+                  <HangLienKet href={trang("su-kien")} ten={t("suKien.tieuDe")} />
+                  <HangLienKet href={trang("thong-bao-clb")} ten={tc("tieuDe")} />
+                  <HangLienKet href={trang("doi-cho")} ten={t("doiTay.tieuDe")} />
+                  {daChon && (
+                    <>
+                      <HangLienKet href={trang("vong-2")} ten={b2("admin.moTrang")} />
+                      <HangLienKet href={`${trang("vong-2")}?pv=doi_clb`} ten={b2("admin.doiClb.moTrang")} />
+                    </>
+                  )}
+                </>
+              )}
+              <HangLienKet href={trang("lich")} ten={t("lich.tieuDe")} />
+              {daCongBo && <HangLienKet href={trang("goi-y-chi-tieu")} ten={t("goiYChiTieu.tieuDe")} />}
+            </div>
+          </section>
+          {runs.length > 0 && (
+            <section className="section" aria-labelledby="tai-lieu">
+              <h2 id="tai-lieu">{t("phanBo.taiLieu")}</h2>
+              <div className="hang-gap-ds">
+                {daChon && (
+                  <>
+                    <HangLienKet href={trang("danh-sach")} ten={t("phanBo.moDanhSach")} />
+                    <HangLienKet href={trang("bien-ban")} ten={lk("bienBan")} />
+                    <HangLienKet href={trang("phieu")} ten={lk("phieu")} />
+                    <HangLienKet href={trang("bao-cao")} ten={lk("baoCao")} />
+                  </>
+                )}
+                <HangLienKet href={trang("cong-bang")} ten={t("congBang.tieuDe")} />
+              </div>
+            </section>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

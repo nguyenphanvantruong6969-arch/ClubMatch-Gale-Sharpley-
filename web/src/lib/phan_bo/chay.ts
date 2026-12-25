@@ -9,11 +9,20 @@ import "server-only";
  */
 import { sqlDichVu } from "../db/admin";
 import type { Kq, Loi, Rest } from "../db/rest";
-import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "../hoc_ky/du_lieu";
+import { docHocKy, docNguonXuat, ghepDauVaoXuat, maClbXuat, type NguonXuat } from "../hoc_ky/du_lieu";
 import { dungBanMau } from "../hoc_ky/xuat_so_nhap";
 import { bamDauVao, banDoTuNguon, coTheXep, ghepKetQua, type KetQuaDongCo, type ThongKe } from "./ket_qua";
 
 const loi = (code: string, params: Loi["params"] = {}): Kq<never> => ({ ok: false, data: null, errors: [{ code, params }] });
+
+/** DR1: động cơ nêu CLB bằng mã Sổ nhập (CLB001...); lỗi giữ chỗ hiện cho quản trị thì phải là tên CLB. */
+export function tenClbTrongLoi(errors: Loi[], n: Pick<NguonXuat, "buoi" | "clb">): Loi[] {
+  const ten = new Map(n.clb.map((c) => [c.id, c.name]));
+  const theoMa = new Map([...maClbXuat(n)].map(([id, ma]) => [ma, ten.get(id) ?? ma]));
+  return errors.map((e) => (e.code === "fa_giu_cho_vuot_suc_chua"
+    ? { code: e.code, params: { ...e.params, clb: theoMa.get(String(e.params.club_id)) ?? String(e.params.club_id) } }
+    : e));
+}
 
 /** Gọi một hàm Python cùng triển khai. `goc` = https://host của chính trang (không lấy từ dữ liệu người dùng). */
 export async function goiPython<T>(goc: string, duong: string, token: string, body: unknown): Promise<Kq<T>> {
@@ -64,7 +73,7 @@ export async function xepThu(p: { rest: Rest; token: string; uid: string }, term
   const duLieu = dungBanMau(ghepDauVaoXuat(nguon.data));
   const bd = banDoTuNguon(nguon.data);
   const kq = await goiPython<KetQuaDongCo>(goc, "/api/phan_bo/chay", p.token, { term_id: termId, seed: hat.data.seed, du_lieu: duLieu });
-  if (!kq.ok || !kq.data) return kq as Kq<never>;
+  if (!kq.ok || !kq.data) return { ok: false, data: null, errors: tenClbTrongLoi(kq.errors, nguon.data) };
   if (kq.data.seed !== hat.data.seed) return loi("hat_giong_da_khoa");
   const g = ghepKetQua(kq.data, bd);
   if (!g.ok) return loi(g.code);

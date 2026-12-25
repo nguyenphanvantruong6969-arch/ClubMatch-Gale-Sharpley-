@@ -1,3 +1,5 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -7,6 +9,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docLichHocKy, THU } from "@/lib/lich/ics";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { datLichAction } from "./actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +23,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -34,13 +39,12 @@ export default async function Page({ params, searchParams }: {
   const flash = docFlash(await searchParams);
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {t("lich.veXep")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`)}>← {h.data.name}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
         <h1>{t("lich.tieuDe")}</h1>
         <p className="lede">{t("lich.lede")}</p>
       </div>
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoan.${g}`)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => tt(`giaiDoanTrongCau.${g}`)} />
       {d.buoi.length === 0 ? <p className="muted">{t("lich.chuaCoBuoi")}</p> : (
         <form action={datLichAction} className="section">
           <input type="hidden" name="locale" value={locale} />
@@ -70,18 +74,18 @@ export default async function Page({ params, searchParams }: {
                   <tr key={b.day_id}>
                     <th scope="row">{b.label}<input type="hidden" name="day" value={b.day_id} /></th>
                     <td>
-                      <label className="visually-hidden" htmlFor={`thu_${b.day_id}`}>{t("lich.cot.thu")} · {b.label}</label>
+                      <label className="visually-hidden" htmlFor={`thu_${b.day_id}`}>{t("lich.cot.thu")}, {b.label}</label>
                       <select id={`thu_${b.day_id}`} name={`thu_${b.day_id}`} defaultValue={b.thu ? String(b.thu) : ""}>
                         <option value="">{t("lich.khongLich")}</option>
                         {THU.map((n) => <option key={n} value={n}>{t(`lich.thu.${n}` as never)}</option>)}
                       </select>
                     </td>
                     <td>
-                      <label className="visually-hidden" htmlFor={`bd_${b.day_id}`}>{t("lich.cot.batDau")} · {b.label}</label>
+                      <label className="visually-hidden" htmlFor={`bd_${b.day_id}`}>{t("lich.cot.batDau")}, {b.label}</label>
                       <input id={`bd_${b.day_id}`} name={`bd_${b.day_id}`} type="time" defaultValue={b.bat_dau ?? ""} />
                     </td>
                     <td>
-                      <label className="visually-hidden" htmlFor={`kt_${b.day_id}`}>{t("lich.cot.ketThuc")} · {b.label}</label>
+                      <label className="visually-hidden" htmlFor={`kt_${b.day_id}`}>{t("lich.cot.ketThuc")}, {b.label}</label>
                       <input id={`kt_${b.day_id}`} name={`kt_${b.day_id}`} type="time" defaultValue={b.ket_thuc ?? ""} />
                     </td>
                   </tr>
@@ -90,7 +94,7 @@ export default async function Page({ params, searchParams }: {
             </table>
           </div>
           <p className="hint">{t("lich.goiY")}</p>
-          <div className="row-actions"><button className="btn btn-primary" type="submit">{t("lich.luu")}</button></div>
+          <div className="row-actions"><NutGui className="btn btn-primary">{t("lich.luu")}</NutGui></div>
         </form>
       )}
     </div>

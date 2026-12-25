@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
@@ -35,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const tabs = <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "dangKy", (k) => tc(k as never))} />;
   const d = await docXemTruoc(p.rest, o.data.id);
-  const ve = <a className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veDangKy")}</a>;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veDangKy")}</LienKet>;
   if (!d || d.clb.length === 0) {
     return (
       <div className="wrap page portal">
@@ -54,10 +55,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       {tabs}
       {ve}
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {d.term.name}</p>
         <h1>{t("title")}</h1>
-        <p className="lede">{t("lede")}</p>
-        {mo ? <a className="btn btn-primary" href={`${hrefCong(locale, `/s/${org}`)}#dang-ky`}>{t("denPhieu")}</a> : <p>{t("conDoi")}</p>}
+        {mo ? <LienKet className="btn btn-primary" href={`${hrefCong(locale, `/s/${org}`)}#dang-ky`}>{t("denPhieu")}</LienKet> : <p>{t("conDoi")}</p>}
       </div>
       <TinNhanKhach ns={NS_TRANG.xemTruoc}>
         <DsXemTruoc d={d} />

@@ -21,7 +21,7 @@ export default function PortalPlaceholder({ kind, org, email }: { kind: "student
         <dd>{email}</dd>
       </dl>
       <p>
-        <Link href="/sign-out" className="btn btn-secondary">
+        <Link href="/sign-out" className="link-btn">
           {t("signOut")}
         </Link>
       </p>

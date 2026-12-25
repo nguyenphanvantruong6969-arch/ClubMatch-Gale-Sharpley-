@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -40,22 +41,22 @@ export default async function Page({ params, searchParams }: {
   if (!o.ok || !o.data) return <TrangCan tieuDe={h("khongTimThay.title")} noiDung={h("khongTimThay.body")} />;
   const loiChu = (l: { code: string; params: Record<string, string | number> }) =>
     t.has(`loi.${l.code}` as never) ? tt(`loi.${l.code}`, l.params) : moTaLoi(hh, l, (k) => h.has(k as never));
-  const ve = <a className="btn btn-secondary" href={hrefCong(locale, `/s/${org}`)}>{t("veCong")}</a>;
+  const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t("veCong")}</LienKet>;
   const hk = await docHocKyKhaoSat(p.rest, o.data.id);
   if (!hk.ok) return <TrangCan tieuDe={t("tieuDe")} noiDung={loiChu(hk.errors[0])} />;
   const dau = (
     <div className="page-head">
-      <p className="eyebrow">{o.data.name}{hk.data ? ` · ${hk.data.name}` : ""}</p>
       <h1>{t("tieuDe")}</h1>
     </div>
   );
-  if (!hk.data) return <div className="wrap page portal">{dau}<ThongBao loai="info" tieuDe={t("chuaCongBo")} />{ve}</div>;
+  if (!hk.data) return <div className="wrap page portal">{ve}{dau}<ThongBao loai="info" tieuDe={t("chuaCongBo")} /></div>;
   const r = await docKhaoSatCuaToi(p.rest, hk.data.id);
-  if (!r.ok || !r.data) return <div className="wrap page portal">{dau}<ThongBao loai="err" tieuDe={loiChu(r.errors[0])} />{ve}</div>;
+  if (!r.ok || !r.data) return <div className="wrap page portal">{ve}{dau}<ThongBao loai="err" tieuDe={loiChu(r.errors[0])} /></div>;
   const d = r.data;
   const ngay = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(locale === "vi" ? "vi-VN" : "en-GB", { timeZone: "Asia/Ho_Chi_Minh" }) : "");
   return (
     <div className="wrap page portal">
+      {ve}
       {dau}
       {flash && ("ok" in flash
         ? <ThongBao loai="ok" tieuDe={t("daGui")} />
@@ -68,8 +69,9 @@ export default async function Page({ params, searchParams }: {
       {d.trang_thai === "dang_mo" && (
         <>
           <p className="muted">{t("hanDong", { ngay: ngay(d.dong) })}</p>
+          <div className="d-luoi">
           {d.clb.map((c) => (
-            <KhaoSatForm key={c.club_id} locale={locale} org={org} termId={hk.data!.id} clb={c}
+            <KhaoSatForm key={c.club_id} chinh={c.club_id === (d.clb.find((x) => !x.da_tra_loi) ?? d.clb[0]).club_id} locale={locale} org={org} termId={hk.data!.id} clb={c}
               tx={{
                 hoi: t("cauHaiLong"), diem: [1, 2, 3, 4, 5].map((i) => t(`diem.${i}` as never)),
                 chonLai: t("chonLai.hoi"), co: t("chonLai.co"), khong: t("chonLai.khong"),
@@ -77,10 +79,10 @@ export default async function Page({ params, searchParams }: {
                 daTraLoi: t("daTraLoi"), tieuDeClb: t("clb", { ten: c.ten }),
               }} />
           ))}
+          </div>
           <p className="muted">{t("riengTu")}</p>
         </>
       )}
-      {ve}
     </div>
   );
 }

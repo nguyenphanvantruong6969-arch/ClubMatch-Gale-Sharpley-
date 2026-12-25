@@ -37,7 +37,7 @@ export default function Dialog({ open, onClose, title, closeLabel, children }: P
       <div className="dlg-body">
         <div className="dlg-head">
           <h2 id={idTieuDe}>{title}</h2>
-          <button type="button" className="btn btn-secondary btn-small" onClick={() => ref.current?.close()}>{closeLabel}</button>
+          <button type="button" className="link-btn" onClick={() => ref.current?.close()}>{closeLabel}</button>
         </div>
         {children}
       </div>

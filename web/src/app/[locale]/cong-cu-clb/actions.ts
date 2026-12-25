@@ -1,8 +1,10 @@
 "use server";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { layPhien } from "@/lib/auth/phien";
 import type { Rest } from "@/lib/db/rest";
-import { docBuoi, docSuKien, SU_KIEN_MAX, VAI_TRO_BAN } from "@/lib/phan_bo/cong_cu_clb";
+import { coBuoi, KHOA_TIN, LY_DO_MAX, soanTin, type LoaiTin, type MauTin } from "@/lib/phan_bo/buoi_nghi";
+import { BUOI_MAX, docBuoi, docNhatKy, docSuKien, SU_KIEN_MAX, VAI_TRO_BAN } from "@/lib/phan_bo/cong_cu_clb";
 import { docForm, NGAY_ISO } from "@/lib/phan_bo/diem_danh";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { chuanXuongDong } from "@/lib/thong_bao_clb/du_lieu";
@@ -40,12 +42,12 @@ function duongVe(f: FormData): string {
 const noiFlash = (ve: string, url: string) => (ve.includes("?") ? `${ve}&${url.slice(url.indexOf("?") + 1)}` : url);
 const loi = (ve: string, code: string, params: Record<string, string | number> = {}) => noiFlash(ve, urlVoiFlash("", { loi: { code, params } }));
 
-async function goi(ve: string, ham: (rest: Rest) => ReturnType<Rest["rpc"]>, ok: string, thamSo?: (d: unknown) => Record<string, unknown>): Promise<never> {
+async function goi(ve: string, ham: (rest: Rest) => ReturnType<Rest["rpc"]>, ok: string | ((d: unknown) => string), thamSo?: (d: unknown) => Record<string, unknown>): Promise<never> {
   const p = await layPhien();
   if ("loi" in p) redirect(loi(ve, p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh"));
   const r = await ham(p.rest);
   if (!r.ok) redirect(loi(ve, r.errors[0]?.code ?? "loi_chung", r.errors[0]?.params as Record<string, string | number> ?? {}));
-  redirect(noiFlash(ve, urlVoiFlash("", { ok, params: thamSo?.(r.data) })));
+  redirect(noiFlash(ve, urlVoiFlash("", { ok: typeof ok === "string" ? ok : ok(r.data), params: thamSo?.(r.data) })));
 }
 
 const soEm = (d: unknown) => ({ n: (d as { so_em?: number; so_nhan?: number } | null)?.so_em ?? (d as { so_nhan?: number } | null)?.so_nhan ?? 0 });
@@ -75,6 +77,53 @@ export async function diemDanhHoAction(f: FormData) {
   const marks = docForm(f.entries());
   if (!UUID.test(club) || !NGAY_ISO.test(ngay) || !marks) redirect(loi(ve, "du_lieu_sai"));
   await goi(ve, (r) => r.rpc("diem_danh_ho", { p_club: club, p_ngay: ngay, p_marks: marks }), "daLuuDiemDanh", soEm);
+}
+
+/**
+ * BN1: báo nghỉ, sinh hoạt lại, đổi phòng. Tin gửi học sinh dựng ở đây từ `messages/vi.json` (ngôn ngữ của trường) và tên
+ * câu lạc bộ đọc từ cơ sở dữ liệu; SQL gửi tin và đổi dữ liệu trong cùng một giao dịch.
+ */
+async function buoiDoi(f: FormData, loai: LoaiTin) {
+  const ve = duongVe(f);
+  const club = chu(f, "club");
+  const ngay = chu(f, "ngay");
+  const giaTri = loai === "phong" ? chu(f, "phong") : chu(f, "ly_do");
+  if (!UUID.test(club) || !NGAY_ISO.test(ngay) || (loai === "phong" ? giaTri === "" || giaTri.length > BUOI_MAX.diaDiem : giaTri.length > LY_DO_MAX)) {
+    redirect(loi(ve, "du_lieu_sai"));
+  }
+  const p = await layPhien();
+  if ("loi" in p) redirect(loi(ve, p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh"));
+  const c = await p.rest.select<{ name: string }>("club", `id=eq.${club}&select=name`);
+  const ten = c.ok ? c.data?.[0]?.name : undefined;
+  if (!ten) redirect(loi(ve, "khong_du_quyen"));
+  if (loai !== "mo") {
+    // Một lần bấm nhắn cả câu lạc bộ, nên từ chối ngày không có buổi cả ở đây chứ không chỉ ẩn nút.
+    const nk = await docNhatKy(p.rest, club);
+    if (!nk.ok || !nk.data) redirect(loi(ve, nk.errors[0]?.code ?? "loi_chung"));
+    if (!coBuoi(nk.data, ngay)) redirect(loi(ve, "ngay_khong_co_buoi"));
+  }
+  const t = await getTranslations({ locale: "vi", namespace: "buoiNghi" });
+  const mau = Object.fromEntries(KHOA_TIN.map((k) => [k, t.raw(`tin.${k}`) as string])) as MauTin;
+  const tin = soanTin(mau, loai, { clb: ten, ngay, giaTri });
+  const chung = { p_club: club, p_ngay: ngay, p_tieu_de: tin.tieuDe, p_noi_dung: tin.noiDung };
+  type Kq = { da_gui: boolean; so_nhan: number };
+  const n = (d: unknown) => ({ n: (d as Kq).so_nhan });
+  const ok = (ma: string, khong: string) => (d: unknown) => ((d as Kq).da_gui ? ma : khong);
+  if (loai === "nghi") await goi(ve, (r) => r.rpc("bao_nghi_buoi", { ...chung, p_ly_do: giaTri }), ok("daBaoNghi", "buoiKhongDoi"), n);
+  if (loai === "mo") await goi(ve, (r) => r.rpc("mo_lai_buoi", chung), ok("daMoLaiBuoi", "daGoNghi"), n);
+  await goi(ve, (r) => r.rpc("bao_doi_phong", { ...chung, p_dia_diem: giaTri }), ok("daDoiPhong", "buoiKhongDoi"), n);
+}
+
+export async function baoNghiAction(f: FormData) {
+  await buoiDoi(f, "nghi");
+}
+
+export async function moLaiBuoiAction(f: FormData) {
+  await buoiDoi(f, "mo");
+}
+
+export async function doiPhongAction(f: FormData) {
+  await buoiDoi(f, "phong");
 }
 
 /** Giáo viên xoá một buổi chỉ do ban cán sự ghi. */

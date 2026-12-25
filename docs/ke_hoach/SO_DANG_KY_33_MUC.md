@@ -651,6 +651,7 @@ Ký hiệu áp dụng: **R** cần làm · **O** tuỳ chọn · **–** không 
 - **Thay đổi:** Bảng đồng ý và thời hạn lưu; tác vụ xoá / ẩn danh theo hạn, kể cả bản sao lưu; xuất dữ liệu tối thiểu. Pháp lý: Luật 91/2025/QH15 hiệu lực 01/01/2026 (nên nhờ chuyên gia pháp lý kiểm tra điều khoản cụ thể).
 - **Rủi ro:** Rủi ro pháp lý nếu bán cho tổ chức xử lý dữ liệu nhạy cảm.
 - **Kiểm nhận:** Test: xoá theo hạn xoá cả bản sao lưu.
+- **LD1 (web, tài liệu, S; Truong yêu cầu 24/12/2026):** 20 điều luật dữ liệu phải theo, `docs/ke_hoach/web/LUAT_DU_LIEU.md`.
 - **Phụ thuộc:** B2
 - **Ngành cần (R):** KTX, NT, YT, VL, TS, NS, LG, TC · **tuỳ chọn (O):** DT, SK, KT, HP
 - **Khác nhau theo ngành:**
@@ -876,6 +877,9 @@ Giao thức: `docs/phien/PX_GIAO_THUC.md`. Bốn phiên Sonnet song song (A: PX1
 - **PX24** — Luật thiết kế ghi vào DESIGN.md mục 8 và áp dụng cho cả web, M, chờ CI (23/12/2026).
 - **PX25** — Bảng dữ liệu: tên cột đứng yên, cột số căn phải, in đủ dòng, tìm và lọc danh sách câu lạc bộ, S, chờ CI (23/12/2026).
 - **PX26** — Giữ giao diện Sáng / Đêm khi đổi ngôn ngữ, S, chờ CI (23/12/2026).
+- **PX27** — 20 định luật thiết kế có cách kiểm và nguồn trong DESIGN.md mục 8, S, chờ CI (24/12/2026).
+- **PX28** — Mọi thứ bấm được phản ứng dưới 0,1 giây, kể cả khi trang chưa tải xong (luật L1), S, chờ CI (24/12/2026).
+- **PX29** — Skeleton đúng hình từng nhóm trang (luật L18), M. **PX30** — Nút gửi báo đang xử lý, vòng quay cạnh chữ (luật L2), M. **PX31** — Câu xác nhận gọi tên kết quả (luật L19, L20), S. **PX32** — Việc chờ lâu và kéo thả (luật L3), S. Truong 24/12/2026: «oke merge và bắt đầu làm và cải thiện ở mọi nơi theo các hướng đó nhé».
 
 ## CT2 (web) — Gợi ý chỉ tiêu (thêm 22/12/2026; Truong: «Làm gợi ý chỉ tiêu»)
 - **CT2** — Bảng nhu cầu và ô tăng chỗ ở giai đoạn Xem nhu cầu; trang Gợi ý chỉ tiêu cho kỳ sau, xếp thử từng bước ở chế độ huy chương (luật CT1) · M · chờ CI (22/12/2026).
@@ -901,4 +905,8 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 - **TH1** — Sau khi công bố thì trang đầu hiện câu lạc bộ đang giữ chỗ, buổi sinh hoạt tới và phòng, việc đang chờ đứng trước (M), đã gộp PR #163 (24/12/2026), chờ chạy migration. Giao thức: `docs/phien/TH1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
 
 ## BN1 (web) — Báo nghỉ buổi hoặc đổi phòng (thêm 24/12/2026; Truong: «Làm báo nghỉ buổi»)
-- **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đang làm. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+- **BN1** — Giáo viên báo nghỉ một buổi hoặc đổi phòng bằng một bước, cả câu lạc bộ nhận tin, trang học sinh và tệp lịch bỏ qua buổi nghỉ (M), đã code, chờ audit giao diện và CI. Giao thức: `docs/phien/BN1_GIAO_THUC.md`. Phiên lập kế hoạch audit giao diện trước khi gộp.
+- **BN2** — Trang điểm danh một câu lạc bộ gọn lại: ngày là tiêu đề, việc ít dùng gấp thành hàng (S). Truong yêu cầu 24/12/2026.
+- **GG1** — Rà soát toàn bộ giao diện web: hết dồn cục, chữ dễ đọc, giọng chuyên nghiệp (L). **GG2** — Ít nút, nút chính nổi bật, nền trắng ấm (M). Truong yêu cầu 24/12/2026.
+## DR1 (web) — Nhóm dự trữ giữ chỗ thật khi xếp (thêm 24/12/2026; Truong: «nối dự trữ trên web vào bộ xếp chỗ»)
+- **DR1** — Gắn nhóm dự trữ với một CLB và đưa thành viên vào danh sách «Giữ chỗ» của FA-DAA (L), đang làm. Giao thức: `docs/phien/DR1_GIAO_THUC.md`.

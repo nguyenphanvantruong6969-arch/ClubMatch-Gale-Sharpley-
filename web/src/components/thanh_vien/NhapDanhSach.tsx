@@ -1,5 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
+import DongCho from "@/components/ui/DongCho";
+import NutGui from "@/components/ui/NutGui";
 import { docDanhSach, type DongNhap, type KetQuaDoc } from "@/lib/thanh_vien/csv";
 import type { Kq } from "@/lib/db/rest";
 import type { KetQuaNhap } from "@/lib/thanh_vien/du_lieu";
@@ -13,6 +15,9 @@ export interface ChuNhap {
 }
 
 type Phan = { kq: KetQuaDoc; may: Kq<KetQuaNhap> | null; daGhi: boolean };
+
+/** Ô tệp và ô dán không rộng hơn khung (điện thoại) và không kéo quá một cột đọc (máy tính). */
+const O_RONG = { inlineSize: "100%", maxInlineSize: "40rem", minInlineSize: 0, gridTemplateColumns: "minmax(0, 1fr)" } as const;
 
 const thay = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
@@ -46,19 +51,19 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
 
   return (
     <div className="consent-form" style={{ maxWidth: "none" }}>
-      <div className="field">
+      <div className="field" style={O_RONG}>
         <label htmlFor="tep">{chu.chonTep}</label>
         <input id="tep" type="file" accept=".csv,text/csv,text/plain" onChange={async (ev) => {
           const f = ev.target.files?.[0];
           if (f) { const s = await f.text(); setVan(s); xemTruoc(s); }
         }} />
       </div>
-      <div className="field">
+      <div className="field" style={O_RONG}>
         <label htmlFor="dan">{chu.dan}</label>
         <textarea id="dan" rows={6} value={van} onChange={(ev) => setVan(ev.target.value)} placeholder={"email,ho_ten,lop,ma_hoc_sinh\nan.nguyen@truong.edu.vn,Nguyễn An,10A1,HS001"} />
         <span className="hint">{chu.danHint}</span>
       </div>
-      <button type="button" className="btn btn-secondary" disabled={dang || van.trim() === ""} onClick={() => xemTruoc(van)}>{chu.xemTruoc}</button>
+      <NutGui type="button" className="btn btn-secondary" dang={dang} disabled={van.trim() === ""} onClick={() => xemTruoc(van)}>{chu.xemTruoc}</NutGui>
 
       {phan && (
         <div aria-live="polite" style={{ display: "grid", gap: "var(--s-sm)", width: "100%" }}>
@@ -66,8 +71,8 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
             <div className="notice notice-err" role="alert"><p>{loiChu(phan.kq.loiTep, { toi_da: 5000 })}</p></div>
           ) : (
             <>
-              <p className="muted">{chu.cot}: {Object.entries(phan.kq.cot).map(([k, v]) => `${v} → ${chu[k === "full_name" ? "ten" : k === "class_name" ? "lop" : k === "student_code" ? "ma" : "email"]}`).join(" · ")}</p>
-              {dang && <p className="muted">{chu.dangXuLy}</p>}
+              <p className="muted">{chu.cot}: {Object.entries(phan.kq.cot).map(([k, v]) => `${v} → ${chu[k === "full_name" ? "ten" : k === "class_name" ? "lop" : k === "student_code" ? "ma" : "email"]}`).join(", ")}</p>
+              {dang && <p><DongCho dang viec={thay(chu.dangXuLy, { n: phan.kq.rows.length })} /></p>}
               {phan.may && !phan.may.ok && loiDong.size === 0 && (
                 <div className="notice notice-err" role="alert"><p>{loiChu(phan.may.errors[0]?.code ?? "loi_chung", phan.may.errors[0]?.params ?? {})}</p></div>
               )}
@@ -97,7 +102,7 @@ export default function NhapDanhSach({ orgId, chu, hanhDong }: {
               {[...loiDong.keys()].filter((d) => d > HIEN).length > 0 && (
                 <ul>{[...loiDong.entries()].filter(([d]) => d > HIEN).slice(0, 50).map(([d, l]) => (<li key={d}>{chu.dong} {d}: {l.join("; ")}</li>))}</ul>
               )}
-              <button type="button" className="btn btn-primary" disabled={!sanSang || dang} onClick={ghi}>{thay(chu.nhap, { n: phan.kq.rows.length })}</button>
+              <NutGui type="button" className="btn btn-primary" dang={dang} disabled={!sanSang} onClick={ghi}>{thay(chu.nhap, { n: phan.kq.rows.length })}</NutGui>
             </>
           )}
         </div>

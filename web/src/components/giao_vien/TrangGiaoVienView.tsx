@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import type { ReactNode } from "react";
 import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
 import { hrefCong } from "@/lib/portal/dieu_huong";
@@ -14,6 +15,8 @@ export type DuLieuTrang = {
   buoi: Map<string, string>;
   /** `null` hoặc thiếu = không đọc được số liệu; không bao giờ hiện 0 thay cho nó. */
   soLieu: Map<string, SoLieuClb | null>;
+  /** BN1: club_id → ngày (đã định dạng) của buổi nghỉ sắp tới. */
+  nghi?: Map<string, string>;
   /** Học kỳ mà trang Sự kiện mở; chỉ hàng của học kỳ đó có liên kết sự kiện. */
   hkSuKien?: string;
   /** Chữ trong namespace `hocKy`. */
@@ -33,7 +36,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
   const coClb = xep.hienTai.length + xep.luuTru.length > 0;
   const lop = d.chuNhiem && (
     <p className="gv-lk">
-      <a className={coClb ? "cham" : "btn btn-primary"} href={cong("/lop")}>{nhan("giaoVien.lopChuNhiemLink")}</a>
+      <LienKet className={coClb ? "cham" : "btn btn-primary"} href={cong("/lop")}>{nhan("giaoVien.lopChuNhiemLink")}</LienKet>
     </p>
   );
   // Một nút chính mỗi màn hình: nhiều câu lạc bộ thì các hàng ngang nhau.
@@ -74,10 +77,11 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         <div className="gv-dau">
           <h3>{c.name}</h3>
           <p className="muted">{d.buoi.get(c.day_id) ?? nhan("giaoVien.phieu.trong")}</p>
+          {d.nghi?.has(c.id) && <p className="muted">{nhan("giaoVien.nghiBuoi", { ngay: d.nghi.get(c.id)! })}</p>}
         </div>
-        <a className={`btn btn-small gv-chinh ${mot ? "btn-primary" : "btn-secondary"}`} href={cong(`/diem-danh/${c.id}`)}>
+        <LienKet className={mot ? "btn btn-primary btn-hang gv-chinh" : "link-btn gv-chinh"} href={cong(`/diem-danh/${c.id}`)}>
           {nhan("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
-        </a>
+        </LienKet>
         {so && (
           <dl className="gv-so">
             <div><dt>{nhan("giaoVien.soHs")}</dt><dd>{so.so_em}</dd></div>
@@ -87,15 +91,33 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         )}
         <div className="gv-cuoi">
           <p className="gv-lk">
-            <a className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}>{nhan("giaoVien.lienKet.danhSach")}</a>
-            <a className="cham" href={cong(`/thong-bao-clb/${c.id}`)}>{nhan("giaoVien.lienKet.thongBao")}</a>
-            {g.hk.id === d.hkSuKien && <a className="cham" href={cong("/su-kien")}>{nhan("giaoVien.lienKet.suKien")}</a>}
-            <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.lienKet.hoSo")}</a>
+            <LienKet className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}>{nhan("giaoVien.lienKet.danhSach")}</LienKet>
+            <LienKet className="cham" href={cong(`/thong-bao-clb/${c.id}`)}>{nhan("giaoVien.lienKet.thongBao")}</LienKet>
+            {g.hk.id === d.hkSuKien && <LienKet className="cham" href={cong("/su-kien")}>{nhan("giaoVien.lienKet.suKien")}</LienKet>}
+            <LienKet className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.lienKet.hoSo")}</LienKet>
           </p>
           {phieuDoc(c)}
           {d.gioiThieu?.(c, true)}
         </div>
       </li>
+    );
+  };
+
+  // Nhiều câu lạc bộ cần phiếu: chỉ phiếu đầu tiên chưa điền mở sẵn, để trang có một nút «Lưu phiếu».
+  const daDien = (c: Clb) => !!(c.setup_answers as Record<string, unknown>).lich_sinh_hoat;
+  const thietLap = (g: NhomHocKy, c: Clb) => {
+    const noiDung = (
+      <>
+        {d.phieu?.(c)}
+        {d.gioiThieu?.(c, false)}
+      </>
+    );
+    if (g.clb.length < 2) return noiDung;
+    return (
+      <details className="hang-gap gv-gap" open={c.id === g.clb.find((x) => !daDien(x))?.id}>
+        <summary><span>{nhan("giaoVien.phieu.tieuDe")}<span className="visually-hidden"> {c.name}</span></span><span className="hang-gap-tt">{nhan(daDien(c) ? "giaoVien.phieu.daDien" : "giaoVien.phieu.trong")}</span></summary>
+        <div className="hang-gap-than">{noiDung}</div>
+      </details>
     );
   };
 
@@ -106,13 +128,12 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
       {g.nhom === "thietLap" ? (
         <>
           <p className="muted">{nhan(`loai.${c.type}`)}</p>
-          {d.phieu?.(c)}
-          {d.gioiThieu?.(c, false)}
+          {thietLap(g, c)}
         </>
       ) : (
         <>
           {g.nhom === "cho" && c.type === "SELECTIVE" && (
-            <p className="gv-lk"><a className="cham" href={cong(`/thu-thach/${c.id}`)}>{nhan("giaoVien.lienKet.thuThach")}</a></p>
+            <p className="gv-lk"><LienKet className="cham" href={cong(`/thu-thach/${c.id}`)}>{nhan("giaoVien.lienKet.thuThach")}</LienKet></p>
           )}
           <div className="gv-cuoi">
             {phieuDoc(c)}
@@ -143,7 +164,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
             {xep.luuTru.flatMap((g) => g.clb.map((c) => (
               <li key={c.id} className="gv-hang">
                 <p className="gv-lk">
-                  <a className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.hoSoCu", { clb: c.name, hk: g.hk.name })}</a>
+                  <LienKet className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan("giaoVien.hoSoCu", { clb: c.name, hk: g.hk.name })}</LienKet>
                 </p>
               </li>
             )))}

@@ -15,7 +15,7 @@ describe("NF3 thông báo đẩy", () => {
     expect(n.title).toBe("ClubMatch");
     expect(n.body).toContain("HK1");
     expect(n.url).toBe("/thong-bao");
-    expect(noiDung(may("https://p/1", "__proto__")).body).toBe("Bạn có một thông báo mới.");
+    expect(noiDung(may("https://p/1", "__proto__")).body).toBe("Có một thông báo mới.");
   });
 
   it("đếm tin gửi được; 404 và 410 là máy hỏng; lỗi khác bỏ qua", async () => {

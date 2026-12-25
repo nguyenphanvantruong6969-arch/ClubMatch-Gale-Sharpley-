@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import CongCuBuoi from "@/components/cong_cu_clb/CongCuBuoi";
 import DiemDanhClbView from "@/components/diem_danh/DiemDanhClbView";
@@ -41,14 +42,15 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
-      <a className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDs")}</a>
-      <div className="page-head">
-        <p className="eyebrow">{o.data.name}, {r.data.term.name}{r.data.clb.buoi ? `, ${r.data.clb.buoi}` : ""}</p>
+      <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t("veDs")}</LienKet>
+      <div className="page-head dau-gon">
         <h1>{r.data.clb.name}</h1>
+        {r.data.clb.buoi && <p className="muted">{r.data.clb.buoi}</p>}
       </div>
-      <FlashView flash={flash} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoan.${g}`)} />
-      <DiemDanhClbView locale={locale} org={org} ve="t" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} />
-      <CongCuBuoi locale={locale} org={org} ve="t" d={r.data} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} thamGia={tg.ok ? tg.data : null} />
+      <FlashView flash={flash} t={hh} coMa={coMa} nhanGiaiDoan={(g) => hh(`giaiDoanTrongCau.${g}`)} />
+      <DiemDanhClbView locale={locale} org={org} ve="t" d={r.data} ngay={typeof sp.ngay === "string" ? sp.ngay : ""} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null}>
+        <CongCuBuoi locale={locale} org={org} ve="t" d={r.data} nhatKy={nk.ok ? nk.data : null} ban={ban.ok ? ban.data : null} thamGia={tg.ok ? tg.data : null} />
+      </DiemDanhClbView>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PhieuView from "@/components/bien_ban/PhieuView";
 import TrangCan from "@/components/hoc_ky/TrangCan";
@@ -38,9 +39,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!r.ok || !r.data) return <TrangCan tieuDe={t("tieuDe")} noiDung={moTaLoi(hh, r.errors[0], (k) => h.has(k as never))} />;
   return (
     <div className="wrap page portal">
-      <a className="crumb no-print" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veCong")}</a>
+      <LienKet className="crumb no-print" href={hrefCong(locale, `/s/${org}/ket-qua`)}>← {t("veCong")}</LienKet>
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {hk.name}</p>
+        <p className="chi-in">{o.data.name}, {hk.name}</p>
         <h1>{t("tieuDe")}</h1>
         <p className="lede no-print">{t("ledeHocSinh")}</p>
       </div>

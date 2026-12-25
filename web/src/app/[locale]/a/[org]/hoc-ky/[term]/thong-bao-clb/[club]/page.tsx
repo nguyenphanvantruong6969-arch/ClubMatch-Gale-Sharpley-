@@ -7,6 +7,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docNhapThongBao } from "@/lib/phan_bo/cong_cu_clb";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { docQuanLy } from "@/lib/thong_bao_clb/du_lieu";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +18,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term, club } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "thongBaoClb" });
   const h = await getTranslations({ locale, namespace: "hocKy" });
   const hh = (k: string, v?: Record<string, string | number>) => h(k as never, v as never);
@@ -29,7 +32,7 @@ export default async function Page({ params, searchParams }: {
   if (r.data.org_id !== o.data.id || r.data.term.id !== term) return khong;
   const nhap = await docNhapThongBao(p.rest, club);
   return (
-    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} tenTruong={o.data.name} d={r.data} flash={docFlash(await searchParams)} term={term}
+    <QuanLyThongBaoClb nhap={nhap.ok ? nhap.data ?? [] : []} locale={locale} org={org} d={r.data} flash={docFlash(await searchParams)} term={term}
       ve={{ href: hrefCong(locale, `/a/${org}/hoc-ky/${term}/thong-bao-clb`), nhan: t("veDs") }} />
   );
 }

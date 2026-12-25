@@ -15,7 +15,7 @@ const caches = await page.evaluate(async () => Object.fromEntries(await Promise.
 await ctx.setOffline(true);
 await page.goto(goc + "/vi/s", { waitUntil: "load" }).catch(() => {});
 const tieuDe = await page.title();
-const co = await page.locator("text=Bạn đang ngoại tuyến").count();
+const co = await page.locator("text=Đang ngoại tuyến").count();
 const coEn = await page.locator("text=You are offline").count();
 await ctx.setOffline(false);
 const html = (Object.values(caches).flat()).filter((p) => p !== "/offline.html" && !p.startsWith("/_next/static") && !/\.(png|svg)$/.test(p));

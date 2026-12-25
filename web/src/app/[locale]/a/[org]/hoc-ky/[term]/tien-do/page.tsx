@@ -1,3 +1,5 @@
+import NutGui from "@/components/ui/NutGui";
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -11,6 +13,8 @@ import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import { nhacDangKyAction } from "../../actions";
+import { chanChuaDongY } from "@/lib/dong_y/chan";
+import type { Locale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +24,7 @@ export default async function Page({ params, searchParams }: {
 }) {
   const { locale, org, term } = await params;
   setRequestLocale(locale);
+  await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
   const tt = (k: string, v?: Record<string, string | number>) => t(k as never, v as never);
   const coMa = (k: string) => t.has(k as never);
@@ -39,21 +44,30 @@ export default async function Page({ params, searchParams }: {
   const daQuaMo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("OPEN");
   return (
     <div className="wrap page portal">
-      <a className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</a>
+      <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t("chung.quayLai")}</LienKet>
       <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc(k as never))} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name} · {h.data.name}</p>
         <h1>{t("tienDo.tieuDe")}</h1>
+        <p className="muted">{h.data.name}</p>
         <p className="lede">{t("tienDo.moTa")}</p>
       </div>
       {dangMo && <TienDoLive termId={term} />}
-      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoan.${g}` as never)} />
+      <FlashView flash={flash} t={tt} coMa={coMa} nhanGiaiDoan={(g) => t(`giaiDoanTrongCau.${g}` as never)} />
       {!daQuaMo && <ThongBao loai="info" tieuDe={t("tienDo.chuaMo")} />}
-      <p className="figure-line" role="status">
-        {t("tienDo.tong", { nop: tong.nop, tong: tong.tong })}
-        <span className="muted"> · {t("tienDo.nhap")}: {tong.nhap} · {t("tienDo.chua")}: {tong.chua}</span>
-      </p>
-      <div className="table-wrap">
+      <div role="status">
+        <p className="figure-line">{t("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
+        <p className="muted">{t("tienDo.nhap")}: {tong.nhap}, {t("tienDo.chua").toLocaleLowerCase(locale)}: {tong.chua}</p>
+      </div>
+      {dangMo && (
+        <form action={nhacDangKyAction} className="row-actions">
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="org" value={org} />
+          <input type="hidden" name="term" value={term} />
+          <NutGui className="btn btn-primary">{t("tienDo.nhacNut")}</NutGui>
+          <span className="muted">{t("tienDo.nhacGhiChu")}</span>
+        </form>
+      )}
+      <div className="table-wrap bang-gon">
         <table className="progress-table">
           <caption className="visually-hidden">{t("tienDo.tieuDe")}</caption>
           <thead>
@@ -73,15 +87,6 @@ export default async function Page({ params, searchParams }: {
           </tbody>
         </table>
       </div>
-      {dangMo && (
-        <form action={nhacDangKyAction} className="row-actions">
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="org" value={org} />
-          <input type="hidden" name="term" value={term} />
-          <button type="submit" className="btn btn-primary">{t("tienDo.nhacNut")}</button>
-          <span className="muted">{t("tienDo.nhacGhiChu")}</span>
-        </form>
-      )}
     </div>
   );
 }

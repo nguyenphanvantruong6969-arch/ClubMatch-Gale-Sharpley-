@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import DsClbDiemDanh from "@/components/diem_danh/DsClbDiemDanh";
 import ThongBao from "@/components/hoc_ky/ThongBao";
@@ -35,33 +36,23 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="wrap page portal">
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "diemDanh", (k) => tc(k as never), true)} />
       <div className="page-head">
-        <p className="eyebrow">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t("tieuDe")}</h1>
-        <p className="lede">{t("lede")}</p>
       </div>
       {!hk || !r ? <ThongBao loai="info" tieuDe={t("chuaMo")} />
         : !r.ok || !r.data ? <p>{t("khongCoClb")}</p>
           : <DsClbDiemDanh locale={locale} clb={r.data.clb} href={(id) => hrefCong(locale, `/t/${org}/diem-danh/${id}`)}
             hoSo={{ href: (id) => hrefCong(locale, `/t/${org}/ho-so-clb/${id}`), nhan: h("hoSo.moHoSo"), nhanDayDu: (ten) => h("hoSo.hoSoCua", { ten }) }} />}
       {hk && r?.ok && (
-        <section className="section" aria-labelledby="thong-bao-clb">
-          <h2 id="thong-bao-clb">{t("thongBaoClb.tieuDe")}</h2>
-          <p className="muted">{t("thongBaoClb.moTa")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/thong-bao-clb`)}>{t("thongBaoClb.nut")}</a></p>
-        </section>
-      )}
-      {hk && r?.ok && (
-        <section className="section" aria-labelledby="su-kien">
-          <h2 id="su-kien">{h("suKien.tieuDe")}</h2>
-          <p className="muted">{h("suKien.moTaMuc")}</p>
-          <p><a className="btn btn-secondary" href={hrefCong(locale, `/t/${org}/su-kien`)}>{h("suKien.mo")}</a></p>
-        </section>
-      )}
-      {hk && r?.ok && (
-        <section className="section" aria-labelledby="lich">
-          <h2 id="lich">{t("lich.tieuDe")}</h2>
-          <p className="muted">{t("lich.moTa")}</p>
-          <p><a className="btn btn-secondary" href={`/api/lich/${hk.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a></p>
+        <section className="section" aria-labelledby="viec-khac">
+          <h2 id="viec-khac">{t("viecKhac")}</h2>
+          <ul className="notice-list lien-ket-ds">
+            <li className="notice-item"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thong-bao-clb`)}>{t("thongBaoClb.tieuDe")}</LienKet></li>
+            <li className="notice-item"><LienKet className="cham" href={hrefCong(locale, `/t/${org}/su-kien`)}>{h("suKien.tieuDe")}</LienKet></li>
+            <li className="notice-item">
+              <a className="cham" href={`/api/lich/${hk.id}?lang=${locale === "en" ? "en" : "vi"}`} download>{t("lich.tai")}</a>
+              <span className="muted">{t("lich.moTa")}</span>
+            </li>
+          </ul>
         </section>
       )}
     </div>

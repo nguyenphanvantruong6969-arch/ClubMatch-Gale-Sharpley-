@@ -1,3 +1,4 @@
+import LienKet from "@/components/LienKet";
 import type { ViecCanLam as Viec } from "@/lib/viec_can_lam/tong_hop";
 
 type Dich = (khoa: string, tham?: Record<string, string | number>) => string;
@@ -18,20 +19,22 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
       <h2 id="viec-can-lam-tieu-de">{tx("title")}</h2>
       <p role="status">{viec.conLai === 0 ? tx("xong") : tx("conLai", { so: viec.conLai })}</p>
       {han && <p className="muted">{han}</p>}
-      <ul className="portal-list">
-        <li>
-          <strong>{tx("phieu.ten")}</strong>
-          <p className="muted">{viec.phieu === "submitted" ? `✓ ${tx("phieu.submitted")}` : tx(`phieu.${viec.phieu}`)}</p>
-          {viec.phieu !== "submitted" && <a className="btn btn-secondary" href={hrefDangKy}>{tx(viec.phieu === "draft" ? "phieu.tiepTuc" : "phieu.batDau")}</a>}
+      <ul className="list-rows">
+        <li className="list-row">
+          <span>
+            <strong>{tx("phieu.ten")}</strong>
+            <span className="ten-phu">{viec.phieu === "submitted" ? `✓ ${tx("phieu.submitted")}` : tx(`phieu.${viec.phieu}`)}</span>
+          </span>
+          {viec.phieu !== "submitted" && <LienKet className="link-btn" href={hrefDangKy}>{tx(viec.phieu === "draft" ? "phieu.tiepTuc" : "phieu.batDau")}</LienKet>}
         </li>
         {viec.thuThach.map((t) => (
-          <li key={t.id}>
-            <strong>{tx("thuThach.ten", { clb: t.clb })}</strong>
-            <p className="muted">
-              {t.trangThai === "nop" ? "✓ " : ""}{tx(`thuThach.${t.trangThai}`)} · {tx("thuThach.moDong", { mo: t.moLuc, dong: t.dongLuc })}
-            </p>
+          <li key={t.id} className="list-row">
+            <span>
+              <strong>{tx("thuThach.ten", { clb: t.clb })}</strong>
+              <span className="ten-phu">{t.trangThai === "nop" ? "✓ " : ""}{tx(`thuThach.${t.trangThai}`)}. {tx("thuThach.moDong", { mo: t.moLuc, dong: t.dongLuc })}</span>
+            </span>
             {t.trangThai !== "chuaMo" && t.trangThai !== "quaHan" && (
-              <a className="btn btn-secondary" href={hrefThuThach(t.id)}>{tx(t.trangThai === "nop" ? "thuThach.xem" : "thuThach.vao")}</a>
+              <LienKet className="link-btn" href={hrefThuThach(t.id)}>{tx(t.trangThai === "nop" ? "thuThach.xem" : "thuThach.vao")}</LienKet>
             )}
           </li>
         ))}

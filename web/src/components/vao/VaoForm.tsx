@@ -1,5 +1,6 @@
 "use client";
 
+import NutGui from "@/components/ui/NutGui";
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useId, useState } from "react";
 import { vaoBangMa } from "@/app/[locale]/vao/actions";
@@ -19,7 +20,7 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const t = useTranslations("vao");
   const te = useTranslations("errors");
   const id = useId();
-  const [kq, gui, dangGui] = useActionState(vaoBangMa, null);
+  const [kq, gui] = useActionState(vaoBangMa, null);
   const [ma, datMa] = useState("");
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
         ) : null}
       </div>
       {canXacMinh && siteKey ? <TurnstileWidget siteKey={siteKey} resetKey={kq} /> : null}
-      <button type="submit" className="btn btn-primary btn-block" disabled={!k.ok || dangGui}>{dangGui ? t("dangVao") : t("nut")}</button>
+      <NutGui className="btn btn-primary btn-block" disabled={!k.ok}>{t("nut")}</NutGui>
     </form>
   );
 }

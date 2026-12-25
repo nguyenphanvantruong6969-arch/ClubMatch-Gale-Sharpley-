@@ -5,14 +5,16 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { luuDangKy } from "@/app/[locale]/s/[org]/actions";
 import { nhacVangTuyenChon, type Loai, type Medal, type TrangThaiNgay } from "@/lib/hoc_ky/huy_chuong";
 import {
-  CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, THU_TU_HUY_CHUONG, boKhoiDanhSach, capNhatThuTu, chiSoTha, clbNhanHuyChuong, conLai,
-  datHuyChuongVaoO, dichChuyen, dua, giuHuyChuong, kiemTraNop, mucCho, themVaoDanhSach, thanhPayload, type ClbDangKy, type NgayDangKy, type Phieu,
+  CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, THU_TU_HUY_CHUONG, boKhoiDanhSach, capNhatThuTu, clbNhanHuyChuong, conLai,
+  datHuyChuongVaoO, dichChuyen, dua, giuHuyChuong, kiemTraNop, mucCho, nhuongCho, themVaoDanhSach, thanhPayload,
+  viTriKeo, type ClbDangKy, type KhungDong, type NgayDangKy, type Phieu,
 } from "@/lib/hoc_ky/phieu_dang_ky";
 import type { Loi } from "@/lib/db/rest";
 import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
+import { ngayGioVn } from "@/lib/dang_ky/chi_tiet";
 import { buoiCanDuPhong } from "@/lib/dang_ky/goi_y";
 import { khoangHoiTiep, phanLoaiTraLoi } from "@/lib/dang_ky/hoi_cho";
 
@@ -26,8 +28,8 @@ const DEBOUNCE_MS = 1500;
  * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 15 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
  * - Quyền ghi do RLS quyết (hàm SQL `luu_dang_ky` chạy bằng quyền của chính học sinh).
  */
-export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong }: {
-  termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null;
+export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, nopLuc = null }: {
+  termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null; nopLuc?: string | null;
 }) {
   const t = useTranslations("dangKy");
   const tl = useTranslations("hocKy");
@@ -40,6 +42,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const [loiNop, setLoiNop] = useState<Loi[]>([]);
   const [nhac, setNhac] = useState("");
   const [dangNop, setDangNop] = useState(false);
+  const [vuaNop, setVuaNop] = useState(false);
+  const [luc, setLuc] = useState(nopLuc);
   const [daSua, setDaSua] = useState(false);
 
   // MD4: phễu "vào bằng mã -> mở phiếu -> nộp phiếu" (không thuộc tính nào).
@@ -55,6 +59,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   const capNhat = (idNgay: string, f: (x: TrangThaiNgay) => TrangThaiNgay) => {
     setDaSua(true);
+    setVuaNop(false);
+    setLoiNop([]);
     setPhieu((p) => ({ ...p, [idNgay]: f(p[idNgay]) }));
   };
 
@@ -110,13 +116,16 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     setLoiNop(loi);
     if (loi.length) return;
     setDangNop(true);
+    setVuaNop(false);
     const kq = await luuDangKy(termId, thanhPayload(phieu, ngay), true);
     setDangNop(false);
-    if (kq.ok) { setTrangThai("submitted"); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
+    if (kq.ok) { setTrangThai("submitted"); setVuaNop(true); setLuc(new Date().toISOString()); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
     else setLoiNop(kq.errors);
   };
 
   const han = conLai(hanDong, new Date());
+  // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
+  const daNop = luc && hanDong ? t("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t("daNopGon");
   const hanChu = han ? t("han", { ngay: han.ngay, gio: han.gio }) : null;
   const thuTuBuoc: Buoc[] = [...ngay.flatMap((_, i) => [{ kieu: "chon", ngay: i } as Buoc, { kieu: "xep", ngay: i } as Buoc]), { kieu: "xem" }];
   const viTriBuoc = thuTuBuoc.findIndex((b) => JSON.stringify(b) === JSON.stringify(buoc));
@@ -126,9 +135,9 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   return (
     <div className="reg">
       <div className="reg-top">
-        {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {t("daNop")}</p>}
-        {hanChu && <p className="muted">{hanChu}</p>}
-        <p className="muted" role="status" aria-live="polite">
+        {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
+        {hanChu && <p className="muted">{hanChu}{trangThai !== "submitted" && ` ${t("chuaNop")}`}</p>}
+        <p className="muted reg-luu" role="status" aria-live="polite">
           {luu.s === "dang" ? t("dangLuu") : luu.s === "xong" ? t("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
         </p>
       </div>
@@ -139,8 +148,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         const t0 = phieu[d.id];
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
-            <p className="eyebrow">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <h2 id="buoc-tieu-de">{t("chon.tieuDe")}</h2>
+            <p className="muted">{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <p className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
             {dsClb.length === 0 && <p className="muted">{t("chon.khongCo")}</p>}
             <ul className="tiles">
@@ -156,15 +165,17 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                       <span className="tile-mark" aria-hidden="true">{c.name.trim().charAt(0).toUpperCase()}</span>
                       <span className="tile-body">
                         <span className="tile-name">{c.name}</span>
-                        <span className={`chip chip-${c.type.toLowerCase()}`}>{tl(`loai.${c.type}` as never)}</span>
-                        {c.description && <span className="tile-desc">{c.description}</span>}
+                        <span className="tile-meta">
+                          <span className={`chip chip-${c.type.toLowerCase()}`}>{tl(`loai.${c.type}` as never)}</span>
+                          {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
+                        </span>
+                        {c.description && <span className="tile-desc gon">{c.description}</span>}
                         {m.coChiTieu && (
                           <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
                             <span className="seat-text">{t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}{m.dong ? ` · ${t("cho.dong")}` : ""}</span>
                             <span className="seat-bar" aria-hidden="true"><span className={`seat-fill${m.dong ? " seat-over" : ""}`} style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
                           </span>
                         )}
-                        {c.type === "FREE" && <span className="tile-desc">{t("cho.tuDo")}</span>}
                         {c.quanTam && <span className="tile-desc">{t("chon.daDanhDau")}</span>}
                       </span>
                       <span className="tile-state">{chon ? `✓ ${t("chon.daChon")}` : t("chon.chon")}</span>
@@ -188,7 +199,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t("xem.tieuDe")}</h2>
-          <p className="muted">{t("xem.goiY")}</p>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (
@@ -197,6 +207,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
               </div>
             );
           })()}
+          <div className="reg-xem">
           {ngay.map((d, i) => (
             <div key={d.id} className="reg-review">
               <h3>{d.label}</h3>
@@ -210,20 +221,21 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                   ))}
                 </ol>
               )}
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
+              <button type="button" className="link-btn" onClick={() => setBuoc({ kieu: "chon", ngay: i })}>{t("xem.sua")}</button>
             </div>
           ))}
-          {loiNop.length > 0 && (
-            <div className="notice notice-err" role="alert">
-              {loiNop.map((l, i) => <p key={i}>{moTaLoi(l)}</p>)}
-            </div>
-          )}
+          </div>
           {trangThai === "submitted" && <p className="muted">{t("xem.suaSauNop")}</p>}
         </section>
       )}
 
       <div className="action-bar">
-        <Button kieu="secondary" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</Button>
+        {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
+        <div className="bar-bao">
+          <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {daNop}</p>}</div>
+          <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
+        </div>
+        <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t("quayLai")}</button>
         {sau ? (
           <Button onClick={() => setBuoc(sau)}>{t("tiep")}</Button>
         ) : (
@@ -241,23 +253,27 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
 }) {
   const t = useTranslations("dangKy");
   const dong = useRef<(HTMLLIElement | null)[]>([]);
+  const dsRef = useRef<HTMLOListElement>(null);
   const [keo, setKeo] = useState<{ tu: number; den: number } | null>(null);
-  // FLIP: sau khi đổi thứ tự, mỗi dòng trượt từ chỗ cũ về chỗ mới (bỏ qua khi người dùng chọn giảm chuyển động).
+  // Phần đổi theo từng pixel của ngón tay nằm ngoài state: ghi thẳng vào dòng, không vẽ lại cả danh sách.
+  const tay = useRef<{ con: number; tu: number; den: number; y0: number; y: number; dy: number; khung: KhungDong[]; nhip: number } | null>(null);
+  /** Chỗ của từng dòng so với danh sách. Không dính cuộn trang và không dính hiệu ứng đang chạy. */
+  const doKhung = (): KhungDong[] => dong.current.slice(0, t0.thuTu.length).map((el) => ({ tren: (el?.offsetTop ?? 0) - (dsRef.current?.offsetTop ?? 0), cao: el?.offsetHeight ?? 0 }));
+  /** Cho dòng trượt từ chỗ lệch `tu` px về đúng chỗ (bỏ qua khi người dùng chọn giảm chuyển động). */
+  const truotVe = (el: HTMLElement, tu: number) => {
+    if (Math.abs(tu) <= 1 || typeof el.animate !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.animate([{ translate: `0 ${tu}px`, zIndex: 1 }, { translate: "0 0", zIndex: 1 }], { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  };
+  // FLIP: sau khi đổi thứ tự, mỗi dòng trượt từ chỗ cũ về chỗ mới.
   const topCu = useRef<Map<string, number>>(new Map());
   useLayoutEffect(() => {
-    const giam = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const moi = new Map<string, number>();
-    dong.current.forEach((el, i) => {
-      const id = t0.thuTu[i];
-      if (!el || !id) return;
-      const top = el.getBoundingClientRect().top;
-      moi.set(id, top);
-      const cu = topCu.current.get(id);
-      if (!giam && cu !== undefined && Math.abs(cu - top) > 1 && typeof el.animate === "function") {
-        el.animate([{ transform: `translateY(${cu - top}px)` }, { transform: "none" }], { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
-      }
+    const khung = doKhung();
+    khung.forEach((k, i) => {
+      const cu = topCu.current.get(t0.thuTu[i]);
+      if (cu !== undefined && dong.current[i]) truotVe(dong.current[i], cu - k.tren);
     });
-    topCu.current = moi;
+    topCu.current = new Map(khung.map((k, i) => [t0.thuTu[i], k.tren]));
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy khi thứ tự đổi
   }, [t0.thuTu]);
   const thongBao = (id: string, vt: number, tong: number) => datNhac(t("vaoViTri", { ten: ten(id), vt: vt + 1, tong }));
 
@@ -269,45 +285,85 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
     thongBao(id, vt + h, moi.length);
   };
   const batDau = (e: React.PointerEvent<HTMLButtonElement>, vt: number) => {
+    if (tay.current || e.button !== 0) return; // ngón thứ hai và chuột phải không chen vào lần kéo đang chạy
     e.currentTarget.setPointerCapture(e.pointerId);
+    tay.current = { con: e.pointerId, tu: vt, den: vt, y0: e.clientY + scrollY, y: e.clientY, dy: 0, khung: doKhung(), nhip: 0 };
     setKeo({ tu: vt, den: vt });
   };
-  const keoDen = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (!keo) return;
-    const tam = dong.current.filter(Boolean).map((el) => { const r = el!.getBoundingClientRect(); return r.top + r.height / 2; });
-    setKeo({ tu: keo.tu, den: chiSoTha(tam, e.clientY) });
+  const datCho = () => {
+    const k = tay.current;
+    if (!k) return;
+    // Dòng chỉ đi trong phạm vi danh sách, thừa ra một chút ở hai đầu.
+    const [dau, cuoi, minh] = [k.khung[0], k.khung[k.khung.length - 1], k.khung[k.tu]];
+    k.dy = Math.max(dau.tren - minh.tren - 12, Math.min(cuoi.tren + cuoi.cao - minh.tren - minh.cao + 12, k.y + scrollY - k.y0));
+    const den = viTriKeo(k.khung, k.tu, k.dy);
+    dong.current.forEach((el, i) => { if (el) el.style.translate = `0 ${i === k.tu ? k.dy : nhuongCho(k.khung, k.tu, den, i)}px`; });
+    if (den !== k.den) { k.den = den; setKeo({ tu: k.tu, den }); }
   };
-  const tha = () => {
-    if (keo && keo.den !== keo.tu) {
-      const id = t0.thuTu[keo.tu];
-      const moi = dua(t0.thuTu, keo.tu, keo.den);
-      capNhat((x) => capNhatThuTu(x, moi, loaiCua));
-      thongBao(id, keo.den, moi.length);
-    }
+  /** Danh sách dài hơn màn hình điện thoại: kéo tới sát mép trên hoặc thanh nút bên dưới thì trang cuộn theo. */
+  const cuonTheo = () => {
+    const k = tay.current;
+    const ds = dsRef.current?.getBoundingClientRect();
+    if (!k || !ds) return;
+    const day = document.querySelector(".action-bar")?.getBoundingClientRect().top ?? innerHeight;
+    const v = k.y > day - 56 && ds.bottom > day - 16 ? 8 : k.y < 120 && ds.top < 88 ? -8 : 0;
+    k.nhip = v ? requestAnimationFrame(cuonTheo) : 0;
+    if (v) { scrollBy({ top: v, behavior: "instant" }); datCho(); }
+  };
+  const keoDen = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const k = tay.current;
+    if (!k || e.pointerId !== k.con) return;
+    k.y = e.clientY;
+    datCho();
+    if (!k.nhip) cuonTheo();
+  };
+  /** Kết thúc kéo. `bo`: trình duyệt huỷ giữa chừng thì dòng về chỗ cũ. */
+  const tha = (e: React.PointerEvent<HTMLButtonElement>, bo = false) => {
+    const k = tay.current;
+    if (!k || e.pointerId !== k.con) return;
+    cancelAnimationFrame(k.nhip);
+    tay.current = null;
     setKeo(null);
+    dong.current.forEach((el) => { if (el) el.style.translate = ""; });
+    const { tu, den } = k;
+    if (bo || den === tu) return dong.current[tu] ? truotVe(dong.current[tu], k.dy) : undefined;
+    const id = t0.thuTu[tu];
+    const moi = dua(t0.thuTu, tu, den);
+    // Các dòng khác đã nhường chỗ xong; ghi chỗ đang thấy để chỉ phần còn lệch mới trượt nốt.
+    topCu.current = new Map(k.khung.map((d, i) => [t0.thuTu[i], d.tren + (i === tu ? k.dy : nhuongCho(k.khung, tu, den, i))]));
+    capNhat((x) => capNhatThuTu(x, moi, loaiCua));
+    thongBao(id, den, moi.length);
+  };
+  /** Số thứ tự hiện trên dòng: trong lúc kéo là số sẽ có nếu thả ngay bây giờ. */
+  const soHien = (vt: number) => {
+    if (!keo) return vt + 1;
+    if (vt === keo.tu) return keo.den + 1;
+    return vt + 1 + (vt > keo.tu && vt <= keo.den ? -1 : vt < keo.tu && vt >= keo.den ? 1 : 0);
   };
 
   const nhan = clbNhanHuyChuong(t0, loaiCua);
   const oHuyChuong = THU_TU_HUY_CHUONG.slice(0, Math.min(3, nhan.length));
   return (
     <section aria-labelledby="xep-tieu-de" className="reg-step">
-      <p className="eyebrow">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
       <h2 id="xep-tieu-de">{t("xep.tieuDe")}</h2>
+      <p className="muted">{t("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
       <p className="muted">{t("xep.goiY")}</p>
-      {/* F4/A4: câu `dangKy.goiY.thatLong` là BẢN NHÁP chờ Truong duyệt lời (xem PR). Chỉ là lời khuyên, không đổi gì. */}
+      <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>
+      <div>
+      {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
       {t0.thuTu.length > 1 && (
         <p className="notice notice-info">
           {t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link>
         </p>
       )}
       {t0.thuTu.length === 0 && <p className="muted">{t("xep.rong")}</p>}
-      <ol className="rank-list">
+      <ol className="rank-list" ref={dsRef} data-keo={keo ? "" : undefined}>
         {t0.thuTu.map((id, vt) => (
           <li
             key={id} ref={(el) => { dong.current[vt] = el; }} className="rank-row"
-            data-dragging={keo?.tu === vt || undefined} data-over={keo && keo.den === vt && keo.tu !== vt ? (keo.den > keo.tu ? "sau" : "truoc") : undefined}
+            data-dragging={keo?.tu === vt || undefined}
           >
-            <span className="rank-n" aria-hidden="true">{vt + 1}</span>
+            <span className="rank-n" aria-hidden="true">{soHien(vt)}</span>
             <span className="rank-name">{ten(id)}
               <span className={`chip chip-${loaiCua(id).toLowerCase()}`}>{t(`loai.${loaiCua(id)}` as never)}</span>
               {t0.huyChuong[id] && <span className="medal-tag">{t(`huyChuong.${t0.huyChuong[id]}` as never)}</span>}
@@ -317,13 +373,14 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
               <button type="button" className="icon-btn" disabled={vt === t0.thuTu.length - 1} aria-label={t("xep.xuong", { ten: ten(id) })} onClick={() => di(vt, 1)}>↓ <span className="visually-hidden">{t("xep.xuongChu")}</span></button>
               <button
                 type="button" className="icon-btn rank-handle" aria-label={t("xep.keo", { ten: ten(id) })}
-                onPointerDown={(e) => batDau(e, vt)} onPointerMove={keoDen} onPointerUp={tha} onPointerCancel={() => setKeo(null)}
+                onPointerDown={(e) => batDau(e, vt)} onPointerMove={keoDen} onPointerUp={tha} onPointerCancel={(e) => tha(e, true)}
               >⠿</button>
             </span>
           </li>
         ))}
       </ol>
       <p className="visually-hidden" role="status" aria-live="polite">{nhac}</p>
+      </div>
 
       {oHuyChuong.length > 0 && (
         <fieldset className="medals">
@@ -345,6 +402,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
           {!t0.laMacDinh && <p className="muted">{t("huyChuong.daChinhTay")}</p>}
         </fieldset>
       )}
+      </div>
     </section>
   );
 }
