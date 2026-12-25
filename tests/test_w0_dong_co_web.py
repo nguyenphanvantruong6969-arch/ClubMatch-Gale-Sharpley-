@@ -188,8 +188,9 @@ def test_chi_ghi_duoi_tmp_va_don_sach(tmp_path, goi):
     assert "path" not in str(inspect.signature(m.chay)).replace("thu_muc_tam", "")
 
 
-def test_handler_http_tra_ok_data_errors(goi):
+def test_handler_http_tra_ok_data_errors(goi, monkeypatch):
     import io
+    monkeypatch.setenv("W0_DO_SPIKE", "1")  # GL3: cổng HTTP mặc định đóng (tests/test_gl3_cong_dong_co.py)
     m = _nap_run()
 
     class Gia(m.handler):

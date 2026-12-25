@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-25 — GL3 (web): soát phân quyền trước khi mở, đợt 1
+
+- Đóng cổng `POST /api/engine/run`: không cần đăng nhập mà mỗi lần gọi chạy cả động cơ, nên ai cũng tiêu được hạn mức máy chủ. Giao diện không dùng cổng này. Mặc định trả 404; chỉ mở khi đặt `W0_DO_SPIKE=1` để đo.
+- Địa chỉ dự phòng khi thiếu `NEXT_PUBLIC_SITE_URL` không còn là `clubmatch.vercel.app` (trang của người khác). Trang thật đang đặt đúng biến này nên không đổi gì.
+- Test mới: bạn cùng trường, phụ huynh chưa xác minh, quản trị chờ duyệt và phụ trách không thuộc câu lạc bộ nào gọi mọi hàm quyền cao và đọc mọi bảng, không thấy và không sửa được dữ liệu riêng của một học sinh khác. Không tìm thấy lỗ hổng.
+- `web/api/engine/run.py`, `web/src/i18n/config.ts`, `web/src/lib/thong_bao/{email,push}.ts`, `.github/workflows/web.yml`.
+- Tests: `tests/test_gl3_cung_truong.py`, `tests/test_gl3_cong_dong_co.py`, `tests/test_w0_dong_co_web.py`, `web/tests/gl3_dia_chi.test.ts`.
+
 ## 2026-12-25 — GL1 (web): sửa trang thông báo bị hỏng, kế hoạch audit trước khi mở web
 
 - Sửa lỗi: người có thông báo chưa đọc mở `/notifications` thì gặp trang lỗi. Nút «đọc hết» dùng `Button`, vốn gắn `onClick`, trong một trang chạy trên máy chủ; React không cho phép. Nay dùng `NutGui` như các nút gửi khác, nên nút này cũng có vòng quay khi đang gửi.

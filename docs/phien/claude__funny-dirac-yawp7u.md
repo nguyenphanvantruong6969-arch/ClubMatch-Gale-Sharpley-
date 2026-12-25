@@ -18,3 +18,4 @@ Truong's choices (2026-12-25): that order, fix as found, one PR per part, first 
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-25 | Opus | Baseline audit (read only), GL1 | |
+| 2026-12-25 | Opus | GL3 lot 1 on `claude/gl3-phan-quyen-cung-truong`, stacked on GL1 | Left for lot 2: server actions one by one, sign-in limits |
