@@ -975,6 +975,8 @@
   @media (min-width: 48rem) { .auth-page { padding-block-start: var(--s-2xl); } }
   .auth { display: grid; gap: var(--s-lg); }
   .auth-block { display: grid; gap: var(--s-md); }
+  /* NN2: hộp xác minh của Cloudflare (cao 65px) tới sau trang; chừa sẵn chỗ để nút bên dưới không bị đẩy xuống lúc đang bấm. */
+  .turnstile-box { block-size: 65px; }
   .btn-block { width: 100%; }
   .auth-or { display: flex; align-items: center; gap: var(--s-sm); color: var(--text-2); font-size: var(--fs-label); }
   .auth-or::before, .auth-or::after { content: ""; flex: 1; border-block-start: 1px solid var(--border); }
