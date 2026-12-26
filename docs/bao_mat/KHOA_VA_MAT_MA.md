@@ -44,3 +44,31 @@ Khoá công khai (`NEXT_PUBLIC_*`, khoá PostHog chỉ ghi) không phải bí m�
 | Số ngẫu nhiên | CSPRNG của Node và Postgres | | nonce, mã, hạt giống |
 
 Không dùng khoá nào ở trên cho việc khác ngoài cột "Việc". Thứ tự câu hỏi và cách chọn biến thể trong thử thách dùng `random()` của Postgres, không phải việc mật mã.
+
+## Dò mọi chỗ dùng mật mã (ASVS 11.1.3)
+`tests/test_av1_tai_lieu.py` quét mã web, mã Python của động cơ được đóng gói và các migration; tệp hoặc hàm mật mã mới mà không có trong bảng dưới thì test đỏ.
+
+| Tệp | Dùng |
+|---|---|
+| `web/src/lib/ma_ca_nhan/ma.ts` | số ngẫu nhiên, HMAC-SHA256, so sánh thời gian hằng |
+| `web/src/lib/ma_ca_nhan/vao.ts` | HMAC-SHA256 địa chỉ IP |
+| `web/src/lib/ma_ca_nhan/mat_khau.ts` | scrypt |
+| `web/src/app/[locale]/vao/actions.ts` | số ngẫu nhiên nhận thiết bị |
+| `web/src/lib/bao_mat/csp.ts` | nonce |
+| `web/src/lib/lam_bai/api.ts` | UUID cho đường dẫn tệp |
+| `web/src/lib/phan_bo/ket_qua.ts` | SHA-256 đầu vào |
+| `web/src/components/tu_kiem/KiemCamKet.tsx` | SHA-256 kiểm cam kết ở trình duyệt |
+| `web/src/app/api/cron/thong-bao/route.ts` | khoá VAPID |
+| `web/api/engine/run.py`, `web/api/phan_bo/chay.py` | SHA-256 băm kết quả |
+
+Động cơ đóng gói từ gốc kho: `rbda_priority_pipeline`, `phuong_an_xep`, `fa_bien_ban` (SHA-256); `ma_tra_cuu` (số ngẫu nhiên); `tai_khoan`, `api_dang_ky` (PBKDF2, thuộc tài khoản của kiosk, web không gọi); `api_xuat` (so sánh thời gian hằng).
+
+Migration: `sha256` (cam kết, chuỗi nhật ký, khử định danh), `md5` (sắp thứ tự ổn định và chuỗi vô hiệu, không dùng để bảo vệ), `gen_random_uuid` (nguồn ngẫu nhiên).
+
+## Kế hoạch chuyển thuật toán (ASVS 11.1.4)
+| Thuật toán | Trước máy tính lượng tử | Việc sẽ làm |
+|---|---|---|
+| SHA-256, HMAC-SHA256, AES-256, scrypt | còn an toàn với cỡ khoá hiện tại | giữ |
+| EdDSA (token), ECDSA P-256 (VAPID), trao đổi khoá TLS | bị ảnh hưởng | chuyển khi Neon, trình duyệt và Vercel hỗ trợ thuật toán hậu lượng tử đã chuẩn hoá (ML-KEM, ML-DSA) |
+
+Mốc theo dự thảo NIST IR 8547: ngưng khuyến dùng ECC sau 2030, cấm sau 2035. Xem lại mỗi năm cùng lịch đổi khoá. Mã băm cá nhân có số phiên bản pepper; đổi thuật toán băm mã thì phải phát lại mã.

@@ -75,3 +75,18 @@ Người đăng nhập chỉ ghi trực tiếp được các cột sau; cột kh
 | `reserve_group` | đủ cột | tên, câu lạc bộ | quản trị, trước khi công bố |
 
 Đọc theo cột: `ma_dang_nhap` không trả cột băm mã; `yeu_cau_xoa` chỉ trả các cột theo dõi yêu cầu; `question.answer_key` nằm ở bảng riêng `question_key` không ai đọc qua Data API; danh tính người làm bài bị ẩn với người chấm tới khi đóng thử thách.
+
+## Yếu tố ngữ cảnh (ASVS 8.1.3, 8.1.4)
+| Yếu tố | Ngưỡng | Quyết định |
+|---|---|---|
+| Giai đoạn và giờ mở, giờ đóng của học kỳ, thử thách | theo cấu hình của trường | cho hoặc từ chối ghi |
+| Địa chỉ IP (dạng băm) khi vào bằng mã | sai từ 3 lần mỗi giờ; từ 100 lần | đòi Turnstile; chỉ tra khi đã qua Turnstile |
+| Tổng số lần sai toàn hệ thống | từ 1000 mỗi giờ | đòi Turnstile |
+| Thiết bị đã từng vào (cookie ngẫu nhiên) | thiết bị mới | cho vào, gửi thông báo |
+| Tuổi phiên | quá 15 phút từ lúc đăng nhập | không cho xem và đóng phiên, phải đăng nhập lại |
+| Phiên | quá 30 ngày hoặc 7 ngày không dùng | xoá |
+| Nguồn yêu cầu | khác trang của ứng dụng | từ chối (route ghi dùng cookie) |
+| Chế độ chỉ đọc | bật | từ chối mọi lệnh ghi |
+| Mở khoá khẩn của quản trị nền tảng | có lý do, còn hạn giờ | cho đọc dữ liệu một trường |
+
+Không dùng vị trí địa lý, giờ trong ngày hay loại thiết bị để quyết định quyền.
