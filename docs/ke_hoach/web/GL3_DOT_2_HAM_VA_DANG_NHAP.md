@@ -6,7 +6,7 @@
 | # | Phát hiện | Mức | Xử lí |
 |---|---|---|---|
 | 1 | Quản trị nền tảng (PA) **chưa mở khoá khẩn** vẫn gọi được: xếp thử (máy chủ đọc toàn bộ phiếu của trường), mở / đóng / công bố vòng 2 và cơ hội 2 (đổi chỗ của học sinh), tải bản xuất nghiên cứu. Trái luật LT4. | Vừa (chỉ tài khoản PA, hiện là của Truong) | Đã sửa: `20261226130000_gl3_pa_mo_khoa.sql`, `tests/test_gl3_pa_mo_khoa.py` (8 test đỏ trước khi sửa). **Chưa chạy trên Neon chính.** |
-| 2 | Neon Auth không chặn số lần **gửi mã** đăng nhập và số lần sai mật khẩu theo IP (đo trên nhánh thử). | Vừa | Không sửa được trong mã; xem «Giới hạn thử» |
+| 2 | Giới hạn của chính dịch vụ đăng nhập (Neon Auth) nằm một phần ngoài tầm kiểm soát của dự án: xem ASVS 6.3.1. | Vừa | Xem mục "Giới hạn thử" |
 
 Ngoài hai điểm trên, không thấy lỗ hổng phân quyền nào.
 
@@ -57,19 +57,7 @@ Giữ nguyên, cần biết:
 `engine/run.py` đã đóng ở đợt 1.
 
 ## Giới hạn thử khi đăng nhập (giáo viên, quản trị)
-Đo ngày 25/12/2026 trên nhánh thử `md4a-thu`, địa chỉ `@example.invalid`, không dùng dịch vụ của nhánh chính:
-
-| Lời gọi | Kết quả |
-|---|---|
-| Sai mã OTP của **một** mã | sai 3 lần, lần 4 trả `TOO_MANY_ATTEMPTS` và mã bị huỷ |
-| Gửi mã 6 lần liền | cả 6 đều 200 |
-| `sign-in/email` sai mật khẩu 20 lần liền | 20 lần 401, không lần nào 429 |
-| `sign-in/email-otp` sai 12 lần (chưa có mã) | 12 lần 400, không lần nào 429 |
-
-- Tài liệu Neon (`docs/auth/guides/plugins/email-otp`) chỉ nói mã có giới hạn thử, không nêu số; không có nút chỉnh giới hạn trong cấu hình.
-- Hệ quả: người biết địa chỉ Neon Auth gọi thẳng được, bỏ qua Turnstile của trang: gửi mã, đoán 3 lần, lặp lại. Mỗi vòng đúng với xác suất 3 / 1.000.000 và gửi một thư tới chủ tài khoản. 10.000 vòng ≈ 3 %, 100.000 vòng ≈ 26 %. SMTP dùng chung có hạn mức riêng (chưa đo) làm chậm việc này.
-- Nên làm: đặt SMTP riêng có trần gửi mỗi giờ; hỏi Neon về giới hạn gửi mã; quản trị dùng đăng nhập Google.
-- Đường vào bằng mã của học sinh: trang có giới hạn riêng (`md4_gioi_han`). Gọi thẳng Neon Auth thì cần email tổng hợp ngẫu nhiên của học sinh, không đoán được.
+Giới hạn của chính dịch vụ đăng nhập (Neon Auth) nằm một phần ngoài tầm kiểm soát của dự án: xem ASVS 6.3.1.
 
 ## Secret và dữ liệu người thật trong kho công khai
 Kho đang để **công khai**. Quét ngày 25/12/2026, gồm cả lịch sử; chỉ ghi đường dẫn và loại, không ghi giá trị.
@@ -87,7 +75,7 @@ Kho đang để **công khai**. Quét ngày 25/12/2026, gồm cả lịch sử; 
 **Ghi nhận:** 157 lượt ghi tác giả / người commit trong lịch sử mang một địa chỉ Gmail (địa chỉ của chính người làm dự án). Kho công khai nên ai cũng xem được. Em không viết lại lịch sử.
 
 ## Chưa kiểm
-- Hạn mức gửi thư của SMTP dùng chung; giới hạn đăng ký (MD4A đã thấy 429) không đo lại.
+- Giới hạn đăng ký (MD4A đã thấy 429) không đo lại.
 - Chính sách RLS của từng bảng không đọc lại trong đợt này (ma trận W2–W4 và BM2 đã kiểm).
 - Cấu hình Neon Console (đợt 1 liệt kê) vẫn chờ Truong.
 

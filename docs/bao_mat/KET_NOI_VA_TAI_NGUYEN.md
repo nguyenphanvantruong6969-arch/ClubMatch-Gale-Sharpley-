@@ -27,7 +27,7 @@ Thực hiện ở tầng ứng dụng: các đích ở bảng trên nằm trong 
 | Gợi ý chỉ tiêu | quản trị trường | như trên | 60 giây |
 | Xuất Sổ nhập Excel | quản trị trường | hàm chạy tối đa 30 giây | 30 giây |
 | Phát mã và phiếu PDF | quản trị trường | theo danh sách của một trường (tối đa 5000 dòng mỗi lần nhập) | một lượt tải |
-| Băm scrypt khi vào bằng mã | ai cũng được | chạy sau Turnstile và giới hạn thử; khoảng 50 ms mỗi lần | vài giây |
+| Băm scrypt khi vào bằng mã | ai cũng được | chỉ chạy sau kiểm giới hạn thử và kiểm dạng mã; Turnstile chỉ được đòi theo ngưỡng ở `XAC_THUC.md`; khoảng 50 ms mỗi lần | vài giây |
 | Gửi thư, đẩy | việc theo lịch | trần thư mỗi ngày, mỗi tin đẩy chờ tối đa 5 giây, thư 10 giây | không ai chờ |
 | Đếm chỗ trực tiếp | học sinh | hỏi theo chu kỳ có giãn ngẫu nhiên | |
 

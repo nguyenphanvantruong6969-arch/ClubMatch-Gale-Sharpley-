@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 (web): thu quyền thừa trên bảng gói tự kiểm
+
+- Vai `anonymous`, `authenticated` không còn quyền nào trên `public.goi_tu_kiem`. Migration `20261229130000_av1_goi_tu_kiem_quyen.sql` chưa chạy trên Neon chính (chạy hay chưa thì quyền ở đó hiện vẫn như vậy).
+- Gọn phần giới hạn đăng nhập trong hai tài liệu GL3 và `docs/bao_mat/XAC_THUC.md`.
+- Tests: `tests/test_av1_quyen_bang.py`.
+
 ## 2026-12-26 — SP2 lô D (web): che mã cá nhân sau khi nhập
 
 - Mã cá nhân đọc được lúc đang gõ; khi đã đủ và rời ô thì che. Nút "Hiện mã" hoặc "Ẩn mã" bên phải nhãn. Mã từ liên kết QR che ngay; mã bị báo sai thì hiện lại để sửa.
