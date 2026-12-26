@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô C (web): báo khi có cách đăng nhập mới
+
+- Tài khoản có sẵn được thêm cách đăng nhập thì chủ tài khoản nhận một thông báo và một thư. Migration `20261229110000_av1_bao_lien_ket.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_bao_lien_ket.py`, `web/tests/av1c_bao_lien_ket.test.ts`.
+
 ## 2026-12-26 — AV1 lô C (web): trang Phiên đang mở
 
 - `/phien-dang-nhap` (`/en/sessions`), vào từ trang Đăng xuất: xem các phiên, đóng một phiên hoặc mọi phiên khác; phải vừa đăng nhập trong 15 phút mới xem và đóng được (dịch vụ cũng chỉ cho liệt kê khi mới đăng nhập). Token không xuống trình duyệt. Trang đọc phiên qua `lib/auth/phien_dich_vu.ts`, không ghi cookie lúc dựng trang.

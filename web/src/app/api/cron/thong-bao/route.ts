@@ -40,6 +40,17 @@ async function donPhien(sql: Sql): Promise<{ so: number } | { loi: unknown }> {
   }
 }
 
+/** AV1: thư về tài khoản. Khối lỗi riêng như dọn phiên. */
+async function thuBaoMat(sql: Sql, toiDa: number): Promise<ThuCanGui[]> {
+  try {
+    const [{ av1_bao_lien_ket: ds }] = await sql<{ av1_bao_lien_ket: ThuCanGui[] }>("select public.av1_bao_lien_ket($1)", [toiDa]);
+    return ds ?? [];
+  } catch (loi) {
+    await baoHong(loi);
+    return [];
+  }
+}
+
 /**
  * NF3: đẩy các thông báo mới (24 giờ) tới máy đã bật, SAU phần thư và trong khối lỗi riêng: lỗi đẩy không làm hỏng thư.
  * Mỗi tin chờ tối đa 5 giây. Thiếu khoá VAPID thì bỏ qua và báo tên biến còn thiếu.
@@ -86,9 +97,11 @@ export async function GET(req: Request) {
     // LT2: tệp Blob của học sinh đã bị xoá hẳn (cũng chỉ khi DON_DU_LIEU=1).
     const tep = await xoaTepCho(sql as never, xoaBlobMedia(), process.env);
     const cfg = cauHinhThu(process.env);
+    // AV1: báo "có cách đăng nhập mới" (6.3.7). Không có cấu hình thư thì chỉ tạo thông báo trong ứng dụng (hạn mức 0).
+    const baoMat = await thuBaoMat(sql, cfg.ok ? tranNgay(process.env) : 0);
     if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep, ...phien } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
-    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
+    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...(thu ?? [])]);
     if (hong.length) {
       await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
       await baoHong(hongVi("ThuGuiHong"));

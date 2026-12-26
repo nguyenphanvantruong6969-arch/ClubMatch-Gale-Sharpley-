@@ -9,7 +9,7 @@ const GIO = 3_600_000;
 /** Loại quan trọng → còn quan trọng trong bao nhiêu giờ từ lúc gửi. */
 const HAN_GIO: Readonly<Record<string, number>> = {
   nhac_han_6h: 6, nhac_han_48h: 48, moi_vao_clb: 48,
-  vang_canh_bao: Infinity, phu_huynh_lien_ket: Infinity, dang_nhap_thiet_bi_moi: Infinity,
+  vang_canh_bao: Infinity, phu_huynh_lien_ket: Infinity, dang_nhap_thiet_bi_moi: Infinity, cach_dang_nhap_moi: Infinity,
 };
 export type NhomThongBao = "quanTrong" | "homNay" | "truocDo";
 

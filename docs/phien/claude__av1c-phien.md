@@ -11,7 +11,7 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 - [x] Item 3: session lifetime 30 days / 7 idle
 - [x] Item 1: "Open sessions" page
 - [x] Security review of items 1 and 3; findings applied
-- [ ] Item 5: email notice when sign-in details change (6.3.7)
+- [x] Item 5: notice and email when a sign-in method is added (6.3.7, partial); not yet seen by a checker
 - [ ] Items 2 and 4, after finding what Neon Auth admin rights allow
 
 ## Current state
@@ -34,7 +34,7 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 
 ## Next steps
 2. When #210 is on main: merge main, open the PR (body: Before/After, Defaults I chose, Needs Truong), subscribe.
-3. Item 5, then items 2 and 4.
+3. Items 2 and 4.
 
 ## Files touched
 - web/src/lib/ma_ca_nhan/cookie.ts, vao actions/components, web/messages: cookie names
