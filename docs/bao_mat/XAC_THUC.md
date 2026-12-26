@@ -9,7 +9,7 @@ Giao diện ClubMatch không có ô mật khẩu. Người lớn vào bằng Goo
 | Đường | Chống tự động hoá | Giới hạn | Phản ứng thêm |
 |---|---|---|---|
 | Mã cá nhân (`/vao`) | Turnstile khi một địa chỉ IP sai từ 3 lần mỗi giờ, hoặc toàn hệ thống sai từ 1000 lần mỗi giờ | IP sai từ 100 lần mỗi giờ: chỉ lượt đã qua Turnstile mới được tra. Mỗi trường tối đa 3000 lần vào thành công mỗi giờ | Báo "đăng nhập từ thiết bị mới" |
-| Mã qua email | Turnstile trước khi gửi mã | Số lần thử một mã do Neon Auth giới hạn (đo 25/12/2026: mã bị huỷ sau 3 lần sai) | Thư báo khi thêm cách đăng nhập |
+| Mã qua email | Turnstile trước khi gửi mã | Số lần thử một mã do Neon Auth giới hạn | Thư báo khi thêm cách đăng nhập |
 | Google, Microsoft | của nhà cung cấp | của nhà cung cấp | của nhà cung cấp |
 | Mã mời trường, mã phụ huynh | phải đăng nhập trước | 5 lần sai trong 60 phút cho một tài khoản | |
 
