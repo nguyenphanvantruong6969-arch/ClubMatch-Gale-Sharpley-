@@ -3,9 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const goi: [string, unknown[]][] = [];
 let hongPhien = false;
+let hongNhac = false;
 vi.mock("@/lib/db/admin", () => ({
   sqlDichVu: () => async (q: string, p: unknown[]) => {
     goi.push([q, p]);
+    if (hongNhac && q.includes("quet_nhac_han")) throw new Error("hong");
     if (q.includes("av1_don_phien")) {
       if (hongPhien) throw new Error("chua co ham");
       return [{ av1_don_phien: 2 }];
@@ -20,7 +22,7 @@ const { GET } = await import("@/app/api/cron/thong-bao/route");
 const { HAN_PHIEN } = await import("@/lib/auth/han_phien");
 const req = () => new Request("https://x.test/api/cron/thong-bao", { headers: { authorization: "Bearer " + "s".repeat(32) } });
 
-beforeEach(() => { goi.length = 0; hongPhien = false; vi.stubEnv("CRON_SECRET", "s".repeat(32)); });
+beforeEach(() => { goi.length = 0; hongPhien = false; hongNhac = false; vi.stubEnv("CRON_SECRET", "s".repeat(32)); });
 afterEach(() => vi.unstubAllEnvs());
 
 describe("dọn phiên quá hạn", () => {
@@ -29,6 +31,11 @@ describe("dọn phiên quá hạn", () => {
     const r = await (await GET(req())).json();
     expect(goi.find(([q]) => q.includes("av1_don_phien"))?.[1]).toEqual([30, 7]);
     expect(r.data.phien_het_han).toBe(2);
+  });
+  it("bước nhắc hạn hỏng thì phiên quá hạn vẫn được dọn", async () => {
+    hongNhac = true;
+    expect((await GET(req())).status).toBe(500);
+    expect(goi.some(([q]) => q.includes("av1_don_phien"))).toBe(true);
   });
   it("hàm chưa có thì lịch vẫn chạy xong", async () => {
     hongPhien = true;

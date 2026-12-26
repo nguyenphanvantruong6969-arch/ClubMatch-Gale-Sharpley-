@@ -2,12 +2,12 @@
 
 ## 2026-12-26 — AV1 lô C (web): trang Phiên đang mở
 
-- `/phien-dang-nhap` (`/en/sessions`), vào từ trang Đăng xuất: xem các phiên, đóng một phiên hoặc mọi phiên khác; phải vừa đăng nhập trong 15 phút. Token không xuống trình duyệt.
+- `/phien-dang-nhap` (`/en/sessions`), vào từ trang Đăng xuất: xem các phiên, đóng một phiên hoặc mọi phiên khác; phải vừa đăng nhập trong 15 phút mới xem và đóng được (dịch vụ cũng chỉ cho liệt kê khi mới đăng nhập). Token không xuống trình duyệt. Trang đọc phiên qua `lib/auth/phien_dich_vu.ts`, không ghi cookie lúc dựng trang.
 - Tests: `web/tests/av1c_phien_mo.test.ts`.
 
 ## 2026-12-26 — AV1 lô C (web): hạn phiên đăng nhập
 
-- Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Migration `20261229100000_av1_han_phien.sql` chưa chạy trên Neon chính.
+- Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Phiên có trước khi migration chạy tính tuổi từ lúc chạy; phiên dịch vụ còn coi là đang sống theo hạn 7 ngày không bị coi là bỏ không. Migration `20261229100000_av1_han_phien.sql` chưa chạy trên Neon chính.
 - Tests: `tests/test_av1_han_phien.py`, `web/tests/av1c_han_phien.test.ts`.
 
 ## 2026-12-26 — AV1 (web): cookie đường vào bằng mã mang `__Host-`

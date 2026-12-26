@@ -4086,13 +4086,14 @@
     "tieuDe": "Open sessions",
     "moTa": "Places where this account is signed in.",
     "phienNay": "This session",
-    "thietBiLa": "Unknown device",
+    "thietBiLa": "Sign-in session",
     "tu": "Signed in {luc}",
     "dong": "End session",
     "dongHet": "End all other sessions",
     "daDong": "Ended. That place will need to sign in again.",
     "loi": "Not ended yet. Try again.",
-    "dangNhapLai": "To end a session, sign out and sign in again.",
+    "loiDoc": "The list did not load. Reload the page.",
+    "dangNhapLai": "To see and end sessions, sign out and sign in again.",
     "toiDangXuat": "Go to sign out"
   }
 }

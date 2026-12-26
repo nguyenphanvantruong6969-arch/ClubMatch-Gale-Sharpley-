@@ -19,6 +19,9 @@ const auth = {
 const chuyen: unknown[] = [];
 const nem = (x: unknown) => { chuyen.push(x); throw new Error("chuyen"); };
 vi.mock("server-only", () => ({}));
+// Trang đọc qua lời gọi trực tiếp (bỏ qua Set-Cookie); Server Action đi qua SDK.
+const doc = { phienHienTai: vi.fn(async () => hienTai as typeof hienTai | null), dsPhien: vi.fn(async () => [KHAC, hienTai] as typeof KHAC[] | null) };
+vi.mock("@/lib/auth/phien_dich_vu", () => ({ phienHienTai: () => doc.phienHienTai(), dsPhien: () => doc.dsPhien() }));
 vi.mock("@/lib/auth/neon", () => ({ neonAuth: () => auth }));
 vi.mock("next-intl/server", () => ({ getLocale: async () => "vi" }));
 vi.mock("next/navigation", () => ({ redirect: (u: string) => nem(u) }));
@@ -66,11 +69,23 @@ describe("phiên đang mở", () => {
     expect(dong[1].querySelector('input[name="id"]')?.getAttribute("value")).toBe("s2");
     expect(h.querySelectorAll("button.btn-primary")).toHaveLength(1);
   });
-  it("đăng nhập đã lâu thì không có nút đóng mà có lời nhắc đăng nhập lại", async () => {
-    hienTai = { ...hienTai, createdAt: phut(60) };
+  it("đăng nhập đã lâu thì không hỏi danh sách (dịch vụ từ chối phiên cũ), chỉ nhắc đăng nhập lại", async () => {
+    hienTai = { ...hienTai, createdAt: phut(60 * 30) };
     const h = await ve();
-    expect(h.querySelector("button")).toBeNull();
+    expect(doc.dsPhien).not.toHaveBeenCalled();
+    expect(h.querySelector("li, button")).toBeNull();
     expect(h.textContent).toContain("dangNhapLai");
+    expect(h.querySelector('[role="alert"]')).toBeNull();
+  });
+  it("vừa đăng nhập mà dịch vụ không trả danh sách thì báo lỗi đọc", async () => {
+    doc.dsPhien.mockResolvedValueOnce(null);
+    const h = await ve();
+    expect(h.querySelector('[role="alert"]')?.textContent).toBe("loiDoc");
+  });
+  it("không còn phiên thì sang trang đăng nhập", async () => {
+    doc.phienHienTai.mockResolvedValueOnce(null);
+    await chay(ve());
+    expect(chuyen).toEqual(["/sign-in"]);
   });
   it("đóng một phiên: tra token ở máy chủ theo mã phiên", async () => {
     await chay(dongPhienAction(form("s2")));

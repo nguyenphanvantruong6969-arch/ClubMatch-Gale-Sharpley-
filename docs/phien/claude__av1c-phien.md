@@ -10,7 +10,7 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 - [x] Lot C plan + trial of the own passkey step (B is feasible; NOTHING of B is built until Truong decides)
 - [x] Item 3: session lifetime 30 days / 7 idle
 - [x] Item 1: "Open sessions" page
-- [ ] Apply findings of the security review of items 1 and 3 (running as a background agent at handoff)
+- [x] Security review of items 1 and 3; findings applied
 - [ ] Item 5: email notice when sign-in details change (6.3.7)
 - [ ] Items 2 and 4, after finding what Neon Auth admin rights allow
 
@@ -26,12 +26,13 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 - The parent session (session_01YVAyu1mUWtyXB18NTvNPXo) coordinates and merges. Never merge. Never push the av1*
   branches that went into #210.
 - Parent asked to open the PR only after #210 is on main.
+- Review notes kept as limits: the 15-minute rule exists only in our app; server-side sign-in does not forward the
+  browser user agent, so device names are usually unknown (the row then reads as a plain sign-in session).
 - Re-authentication before ending a session = the current session is under 15 minutes old (no new email code flow).
 - 30/7 days are defaults chosen in the lifetime constant `HAN_PHIEN`; Truong can change them.
 - New UI copy (sessions page, sign-out link, privacy cookie sentence) needs Truong's approval.
 
 ## Next steps
-1. Read the review result, fix real findings test-first, commit, push, report to the parent.
 2. When #210 is on main: merge main, open the PR (body: Before/After, Defaults I chose, Needs Truong), subscribe.
 3. Item 5, then items 2 and 4.
 

@@ -31,13 +31,12 @@ const hongVi = (ten: string) => Object.assign(new Error(""), { name: ten });
 /**
  * AV1: xoá phiên đăng nhập quá hạn (`HAN_PHIEN`). Khối lỗi riêng: hỏng (vd. migration chưa chạy) không chặn việc khác.
  */
-async function donPhien(sql: Sql): Promise<{ phien_het_han: number } | { loi_phien: true }> {
+async function donPhien(sql: Sql): Promise<{ so: number } | { loi: unknown }> {
   try {
-    const [{ av1_don_phien: n }] = await sql<{ av1_don_phien: number }>("select public.av1_don_phien($1, $2)", [HAN_PHIEN.toiDaNgay, HAN_PHIEN.khongDungNgay]);
-    return { phien_het_han: n };
-  } catch (e) {
-    await baoHong(e);
-    return { loi_phien: true };
+    const [{ av1_don_phien: so }] = await sql<{ av1_don_phien: number }>("select public.av1_don_phien($1, $2)", [HAN_PHIEN.toiDaNgay, HAN_PHIEN.khongDungNgay]);
+    return { so };
+  } catch (loi) {
+    return { loi };
   }
 }
 
@@ -73,15 +72,19 @@ export async function GET(req: Request) {
   }
   // SUA-F1 B14: lỗi SQL / thư không bao giờ lộ nguyên văn ra ngoài.
   try {
+    // Dọn phiên đứng đầu (có khối lỗi riêng): bước sau hỏng thì phiên quá hạn vẫn được dọn.
+    const don_phien = await donPhien(sql);
     const [{ quet_nhac_han: daTao }] = await sql<{ quet_nhac_han: number }>("select public.quet_nhac_han()", []);
     // C6: lời mời danh sách chờ quá 48 giờ -> hết hạn, rồi mời em kế tiếp (cũng chạy mỗi khi có người trả lời / trả chỗ).
     const [{ quet_loi_moi: q }] = await sql<{ quet_loi_moi: { data?: { clb_het_han?: number } } }>("select public.quet_loi_moi()", []);
     const hetHan = q?.data?.clb_het_han ?? 0;
+    // Báo lỗi dọn phiên sau hai bước chính: khi cả cơ sở dữ liệu hỏng thì chỉ một báo lỗi.
+    if ("loi" in don_phien) await baoHong(don_phien.loi);
+    const phien = "so" in don_phien ? { phien_het_han: don_phien.so } : { loi_phien: true };
     // LT1: dọn dữ liệu tạm hết hạn, chỉ khi DON_DU_LIEU=1 (mặc định không xoá gì). Hỏng ở đây không chặn việc gửi nhắc.
     const don = await donNeuBat(sql as never, process.env);
     // LT2: tệp Blob của học sinh đã bị xoá hẳn (cũng chỉ khi DON_DU_LIEU=1).
     const tep = await xoaTepCho(sql as never, xoaBlobMedia(), process.env);
-    const phien = await donPhien(sql);
     const cfg = cauHinhThu(process.env);
     if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep, ...phien } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);

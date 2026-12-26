@@ -4086,13 +4086,14 @@
     "tieuDe": "Phiên đang mở",
     "moTa": "Các nơi đang đăng nhập bằng tài khoản này.",
     "phienNay": "Phiên này",
-    "thietBiLa": "Thiết bị không rõ",
+    "thietBiLa": "Phiên đăng nhập",
     "tu": "Đăng nhập lúc {luc}",
     "dong": "Đóng phiên",
     "dongHet": "Đóng mọi phiên khác",
     "daDong": "Đã đóng. Nơi đó sẽ phải đăng nhập lại.",
     "loi": "Chưa đóng được. Hãy thử lại.",
-    "dangNhapLai": "Để đóng phiên, hãy đăng xuất rồi đăng nhập lại.",
+    "loiDoc": "Chưa đọc được danh sách. Hãy tải lại trang.",
+    "dangNhapLai": "Để xem và đóng phiên, hãy đăng xuất rồi đăng nhập lại.",
     "toiDangXuat": "Tới trang đăng xuất"
   }
 }
