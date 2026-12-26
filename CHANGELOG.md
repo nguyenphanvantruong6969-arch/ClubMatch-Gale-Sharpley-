@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — CI3 (web): nhánh `claude/` không tự tạo bản xem trước trên Vercel
+
+- `web/vercel.json`: Vercel chỉ tự triển khai `main` và nhánh tên `claude/xem-…`; các nhánh `claude/…` khác không triển khai. Gói miễn phí có 100 lượt mỗi ngày, dùng hết thì `main` cũng không lên được web.
+- Tests: `web/tests/ci3_ban_xem_truoc.test.ts`.
+
 ## 2026-12-26 — CI2: pull request không đụng phần mềm Windows thì không chạy 9 job Windows
 
 - `.github/pham_vi_ci.py`, `.github/workflows/tests.yml`: PR chỉ đổi web, tài liệu thì bỏ phần Windows; có đổi `tests/test_*.py` thì một job Windows chạy đúng các tệp đó. Đổi tệp nào khác thì chạy đủ 9 phần. Linux luôn chạy đủ; `main` luôn chạy đủ cả hai.
