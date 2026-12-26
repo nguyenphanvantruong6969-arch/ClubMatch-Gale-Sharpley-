@@ -1,0 +1,148 @@
+/**
+ * PK1: nghiệp vụ passkey, không đụng cookie hay yêu cầu (mọi thứ truyền vào). Người gọi (phien.ts) đã kiểm phiên; mọi ghi đi
+ * qua hàm app.pk_* bằng vai máy chủ. Chữ ký do `@simplewebauthn/server` kiểm.
+ */
+import {
+  generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse,
+  type AuthenticationResponseJSON, type AuthenticatorTransportFuture, type PublicKeyCredentialCreationOptionsJSON,
+  type PublicKeyCredentialRequestOptionsJSON, type RegistrationResponseJSON,
+} from "@simplewebauthn/server";
+import type { SqlDichVu } from "../db/admin";
+import type { Kq } from "../db/rest";
+import { bamMaDuPhong, chuanMa, taoMaDuPhong } from "./bi_mat";
+
+export interface NguCanh {
+  uid: string;
+  email: string;
+  /** SHA-256 hex của bằng chứng ứng với phiên đang dùng. */
+  phien: string;
+  sql: SqlDichVu;
+  rp: { rpID: string; origin: string; ten: string };
+}
+
+export interface KhoaLuu {
+  id: string; ten: string; loai: "thiet_bi" | "dong_bo"; tao_luc: string; dung_luc: string | null;
+  credential_id: string; transports: AuthenticatorTransportFuture[]; public_key: string; counter: number;
+}
+export interface TrangThai { can_bo: boolean; da_xac_nhan: boolean; so_ma_con: number; khoa: KhoaLuu[] }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const that = (code: string): Kq<never> => ({ ok: false, data: null, errors: [{ code, params: {} }] });
+const xong = <T>(data: T): Kq<T> => ({ ok: true, data, errors: [] });
+
+/** Một lời gọi hàm app.pk_*. Lỗi CSDL không lộ chi tiết. */
+async function goi<T>(c: NguCanh, ham: string, ...tham: unknown[]): Promise<Kq<T>> {
+  const giu = tham.map((_, i) => `$${i + 1}`).join(", ");
+  try {
+    const [r] = await c.sql<{ kq: Kq<T> }>(`select app.${ham}(${giu}) as kq`, tham);
+    return r?.kq ?? that("loi_chung");
+  } catch {
+    return that("khong_ket_noi");
+  }
+}
+
+export const docTrangThai = (c: NguCanh): Promise<Kq<TrangThai>> => goi<TrangThai>(c, "pk_trang_thai", c.uid, c.phien);
+
+/** Tên khoá: bỏ ký tự điều khiển, tối đa 60 ký tự. */
+export function chuanTen(ten: unknown): string | null {
+  const s = typeof ten === "string" ? ten.replace(/[\p{Cc}\p{Cf}]/gu, "").trim() : "";
+  return s && [...s].length <= 60 ? s : null;
+}
+
+export async function batDauDangKy(c: NguCanh): Promise<Kq<PublicKeyCredentialCreationOptionsJSON>> {
+  const t = await docTrangThai(c);
+  if (!t.ok || !t.data) return t as Kq<never>;
+  // Học sinh, phụ huynh không dùng bước hai: không nhận khoá của họ.
+  if (!t.data.can_bo) return that("khong_du_quyen");
+  if (t.data.khoa.length && !t.data.da_xac_nhan) return that("pk_can_xac_nhan");
+  const options = await generateRegistrationOptions({
+    rpName: c.rp.ten,
+    rpID: c.rp.rpID,
+    userName: c.email || c.uid,
+    userID: new TextEncoder().encode(c.uid),
+    attestationType: "none",
+    excludeCredentials: t.data.khoa.map((k) => ({ id: k.credential_id, transports: k.transports })),
+    authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
+  });
+  const l = await goi(c, "pk_tao_thach", c.uid, c.phien, "dang_ky", options.challenge);
+  return l.ok ? xong(options) : (l as Kq<never>);
+}
+
+export async function hoanTatDangKy(c: NguCanh, traLoi: RegistrationResponseJSON, ten: unknown): Promise<Kq<null>> {
+  const tenChuan = chuanTen(ten);
+  if (!tenChuan) return that("pk_ten_khoa");
+  const thach = await goi<string>(c, "pk_dung_thach", c.uid, c.phien, "dang_ky");
+  if (!thach.ok || !thach.data) return thach as Kq<never>;
+  let kq: Awaited<ReturnType<typeof verifyRegistrationResponse>>;
+  try {
+    kq = await verifyRegistrationResponse({
+      response: traLoi, expectedChallenge: thach.data, expectedOrigin: c.rp.origin, expectedRPID: c.rp.rpID,
+      requireUserVerification: true,
+    });
+  } catch {
+    return that("pk_khong_xac_nhan_duoc");
+  }
+  if (!kq.verified) return that("pk_khong_xac_nhan_duoc");
+  const { credential, credentialDeviceType } = kq.registrationInfo;
+  return goi<null>(c, "pk_them_khoa", c.uid, c.phien, credential.id, Buffer.from(credential.publicKey).toString("base64url"),
+    credential.counter, credentialDeviceType === "multiDevice" ? "dong_bo" : "thiet_bi", credential.transports ?? [], tenChuan);
+}
+
+export async function batDauXacNhan(c: NguCanh): Promise<Kq<PublicKeyCredentialRequestOptionsJSON>> {
+  const t = await docTrangThai(c);
+  if (!t.ok || !t.data) return t as Kq<never>;
+  if (!t.data.khoa.length) return that("pk_chua_co_khoa");
+  const options = await generateAuthenticationOptions({
+    rpID: c.rp.rpID,
+    allowCredentials: t.data.khoa.map((k) => ({ id: k.credential_id, transports: k.transports })),
+    userVerification: "required",
+  });
+  const l = await goi(c, "pk_tao_thach", c.uid, c.phien, "xac_nhan", options.challenge);
+  return l.ok ? xong(options) : (l as Kq<never>);
+}
+
+export async function hoanTatXacNhan(c: NguCanh, traLoi: AuthenticationResponseJSON): Promise<Kq<null>> {
+  const thach = await goi<string>(c, "pk_dung_thach", c.uid, c.phien, "xac_nhan");
+  if (!thach.ok || !thach.data) return thach as Kq<never>;
+  const t = await docTrangThai(c);
+  if (!t.ok || !t.data) return t as Kq<never>;
+  const k = t.data.khoa.find((x) => x.credential_id === traLoi?.id);
+  if (!k) return that("pk_khong_xac_nhan_duoc");
+  let dem: number;
+  try {
+    const kq = await verifyAuthenticationResponse({
+      response: traLoi, expectedChallenge: thach.data, expectedOrigin: c.rp.origin, expectedRPID: c.rp.rpID,
+      requireUserVerification: true,
+      credential: { id: k.credential_id, publicKey: new Uint8Array(Buffer.from(k.public_key, "base64url")), counter: k.counter, transports: k.transports },
+    });
+    if (!kq.verified) return that("pk_khong_xac_nhan_duoc");
+    dem = kq.authenticationInfo.newCounter;
+  } catch {
+    return that("pk_khong_xac_nhan_duoc");
+  }
+  return goi<null>(c, "pk_xac_nhan", c.uid, c.phien, k.credential_id, k.counter, dem);
+}
+
+export function doiTen(c: NguCanh, id: string, ten: unknown): Promise<Kq<null>> {
+  const tenChuan = chuanTen(ten);
+  if (!tenChuan) return Promise.resolve(that("pk_ten_khoa"));
+  return UUID.test(id) ? goi<null>(c, "pk_doi_ten", c.uid, c.phien, id, tenChuan) : Promise.resolve(that("du_lieu_sai"));
+}
+
+export const goKhoa = (c: NguCanh, id: string): Promise<Kq<null>> =>
+  UUID.test(id) ? goi<null>(c, "pk_go_khoa", c.uid, c.phien, id) : Promise.resolve(that("du_lieu_sai"));
+
+/** Mã mới thay mã cũ; bản rõ chỉ trả đúng một lần, CSDL giữ băm. */
+export async function taoMa(c: NguCanh): Promise<Kq<string[]>> {
+  const ma = taoMaDuPhong();
+  const r = await goi<null>(c, "pk_tao_ma", c.uid, c.phien, ma.map((m) => bamMaDuPhong(c.uid, chuanMa(m)!)));
+  return r.ok ? xong(ma) : (r as Kq<never>);
+}
+
+export function dungMa(c: NguCanh, ma: unknown): Promise<Kq<null>> {
+  const m = typeof ma === "string" ? chuanMa(ma) : null;
+  // Mã sai dạng cũng tính một lần thử ở SQL, để không dò được dạng mã miễn phí.
+  return goi<null>(c, "pk_dung_ma", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32));
+}
+
+export const xoaBangChung = (c: NguCanh): Promise<Kq<null>> => goi<null>(c, "pk_xoa_bang_chung", c.uid, c.phien);

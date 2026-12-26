@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-26 — PK1 lô 1 (web): passkey cho giáo viên và quản trị, phần nền (chưa chặn gì)
+
+- Trang mới `/passkey` (`/en/passkeys`): thêm, đổi tên, gỡ passkey; xác nhận bằng passkey; 10 mã khôi phục dùng một lần (tối đa 5 lần thử mỗi giờ). Đăng xuất thì bằng chứng của phiên hết hiệu lực.
+- Ẩn hoàn toàn khi máy chủ chưa đặt `PASSKEY_BAT=1`. Chỉ tài khoản có vai cán bộ dùng được. Quyền truy cập dữ liệu không đổi.
+- Migration `web/neon/migrations/20261230100000_pk1_passkey.sql` (năm bảng, hàm `app.pk_*` chỉ máy chủ gọi). Chưa chạy trên Neon chính.
+- Gói mới: `@simplewebauthn/server` 13.3.3, `@simplewebauthn/browser` 13.3.0 (ghim).
+- Tests: `tests/test_pk1_passkey.py`, `web/tests/pk1_passkey.test.ts`.
+
 ## 2026-12-26 — SP2 lô C (web): ví dụ trong ô, ô số hẹp, mép thông báo thẳng
 
 - Các ô tên, chức vụ, địa điểm, tiêu đề, lịch và email có chữ ví dụ. Gợi ý không lặp lại ví dụ.

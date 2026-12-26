@@ -79,6 +79,10 @@
       "title": "Sign out",
       "description": "Sign out of ClubMatch on this device."
     },
+    "/passkeys": {
+      "title": "Passkeys",
+      "description": "Passkeys and recovery codes for your account."
+    },
     "/s/[org]": {
       "title": "Student home",
       "description": "Register for clubs and see your result."
@@ -4124,5 +4128,55 @@
     "daQua": "Past days off",
     "soDot": "{n, plural, one {# period} other {# periods}}",
     "tenViDu": "Example: Lunar New Year"
+  },
+  "passkey": {
+    "tieuDe": "Passkeys",
+    "moTa": "A second step with a fingerprint, face, screen lock or security key.",
+    "lienKet": "Manage passkeys",
+    "loiDoc": "The passkey list could not be read. Reload the page in a few minutes.",
+    "canXacNhan": "Confirm with an existing passkey to make changes on this page.",
+    "xacNhan": "Confirm with a passkey",
+    "matKhoa": "Use a recovery code",
+    "maKhoiPhuc": "Recovery codes",
+    "dungMa": "Confirm with a code",
+    "dongBo": "Synced through a cloud account",
+    "trenThietBi": "Stays on one device",
+    "tu": "Added {ngay}.",
+    "dungLan": "Last used {ngay}.",
+    "doiTen": "Rename",
+    "go": "Remove",
+    "goHoi": "Remove this passkey from the account?",
+    "goCuoi": "This is the only passkey. Removing it also cancels the recovery codes.",
+    "goChac": "Remove passkey",
+    "thoi": "Keep it",
+    "luu": "Save name",
+    "tenKhoa": "Passkey name",
+    "tenGoiY": "Name it after the device, for example Phone.",
+    "them": "Add a passkey",
+    "maLuu": "Keep these 10 codes somewhere private. Each works once and they are shown only now.",
+    "maDaLuu": "Codes saved",
+    "maCon": "{n, plural, one {# code left.} other {# codes left.}}",
+    "maChua": "Recovery codes let you back in if you lose your device. None yet.",
+    "maTao": "Create recovery codes",
+    "maTaoLai": "Create new codes",
+    "loi": {
+      "loi_chung": "That did not go through. Try again in a few minutes.",
+      "khong_ket_noi": "The server could not be reached. Try again in a few minutes.",
+      "khong_dang_nhap": "Your sign-in has ended. Sign in again to continue.",
+      "khong_du_quyen": "Passkeys are for school teachers and administrators.",
+      "du_lieu_sai": "Reload the page and try again.",
+      "pk_can_xac_nhan": "Confirm with a passkey first, then try again.",
+      "pk_het_han": "That request is more than 5 minutes old. Press again to continue.",
+      "pk_khong_xac_nhan_duoc": "This passkey could not be confirmed. Try again or choose another one.",
+      "pk_khoa_da_co": "This device already has a passkey on the account.",
+      "pk_qua_nhieu_khoa": "The account has 10 passkeys. Remove one before adding another.",
+      "pk_chua_co_khoa": "Add a passkey first.",
+      "pk_khong_tim_thay": "This passkey is no longer on the account. Reload the page.",
+      "pk_ten_khoa": "Use a name of 1 to 60 characters.",
+      "pk_ma_sai": "That code does not match or was already used. Check it or try another code.",
+      "pk_thu_qua_nhieu": "5 tries used this hour. Try again later.",
+      "pk_dong_hop": "The confirmation box was closed. Press again to continue.",
+      "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device."
+    }
   }
 }

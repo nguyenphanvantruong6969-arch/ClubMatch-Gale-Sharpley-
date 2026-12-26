@@ -79,6 +79,10 @@
       "title": "Đăng xuất",
       "description": "Đăng xuất khỏi ClubMatch trên thiết bị này."
     },
+    "/passkeys": {
+      "title": "Passkey",
+      "description": "Passkey và mã khôi phục của tài khoản."
+    },
     "/s/[org]": {
       "title": "Trang học sinh",
       "description": "Đăng ký câu lạc bộ và xem kết quả."
@@ -4124,5 +4128,55 @@
     "daQua": "Đợt nghỉ đã qua",
     "soDot": "{n} đợt",
     "tenViDu": "Ví dụ: Tết Nguyên đán"
+  },
+  "passkey": {
+    "tieuDe": "Passkey",
+    "moTa": "Bước xác nhận thứ hai bằng vân tay, khuôn mặt, mã khoá máy hoặc khoá bảo mật.",
+    "lienKet": "Quản lý passkey",
+    "loiDoc": "Chưa đọc được danh sách passkey. Tải lại trang sau ít phút.",
+    "canXacNhan": "Xác nhận bằng một passkey đã có để thay đổi trên trang này.",
+    "xacNhan": "Xác nhận bằng passkey",
+    "matKhoa": "Dùng mã khôi phục",
+    "maKhoiPhuc": "Mã khôi phục",
+    "dungMa": "Xác nhận bằng mã",
+    "dongBo": "Đồng bộ qua tài khoản đám mây",
+    "trenThietBi": "Gắn với một thiết bị",
+    "tu": "Thêm ngày {ngay}.",
+    "dungLan": "Dùng gần nhất ngày {ngay}.",
+    "doiTen": "Đổi tên",
+    "go": "Gỡ",
+    "goHoi": "Gỡ passkey này khỏi tài khoản?",
+    "goCuoi": "Đây là passkey duy nhất. Gỡ xong, mã khôi phục cũng hết hiệu lực.",
+    "goChac": "Gỡ passkey",
+    "thoi": "Giữ nguyên",
+    "luu": "Lưu tên",
+    "tenKhoa": "Tên passkey",
+    "tenGoiY": "Đặt theo thiết bị, ví dụ Điện thoại.",
+    "them": "Thêm passkey",
+    "maLuu": "Lưu 10 mã này ở nơi riêng. Mỗi mã dùng một lần và chỉ hiện lúc này.",
+    "maDaLuu": "Đã lưu các mã",
+    "maCon": "Còn {n} mã chưa dùng.",
+    "maChua": "Mã khôi phục giúp vào lại khi mất thiết bị. Chưa có mã nào.",
+    "maTao": "Tạo mã khôi phục",
+    "maTaoLai": "Tạo mã mới",
+    "loi": {
+      "loi_chung": "Chưa làm được. Thử lại sau ít phút.",
+      "khong_ket_noi": "Chưa kết nối được máy chủ. Thử lại sau ít phút.",
+      "khong_dang_nhap": "Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.",
+      "khong_du_quyen": "Passkey dành cho giáo viên và quản trị của trường.",
+      "du_lieu_sai": "Tải lại trang rồi thử lại.",
+      "pk_can_xac_nhan": "Xác nhận bằng passkey trước, rồi thử lại.",
+      "pk_het_han": "Lượt xác nhận đã quá 5 phút. Bấm lại để tiếp tục.",
+      "pk_khong_xac_nhan_duoc": "Chưa xác nhận được passkey này. Thử lại hoặc chọn passkey khác.",
+      "pk_khoa_da_co": "Thiết bị này đã có passkey trong tài khoản.",
+      "pk_qua_nhieu_khoa": "Tài khoản đã đủ 10 passkey. Gỡ một passkey rồi thêm.",
+      "pk_chua_co_khoa": "Thêm một passkey trước.",
+      "pk_khong_tim_thay": "Passkey này không còn trong tài khoản. Tải lại trang.",
+      "pk_ten_khoa": "Đặt tên từ 1 đến 60 ký tự.",
+      "pk_ma_sai": "Mã này chưa khớp hoặc đã dùng. Kiểm lại rồi thử mã khác.",
+      "pk_thu_qua_nhieu": "Đã thử 5 lần trong một giờ. Thử lại sau.",
+      "pk_dong_hop": "Đã đóng hộp xác nhận. Bấm lại để tiếp tục.",
+      "pk_trinh_duyet": "Trình duyệt này chưa dùng được passkey. Thử trình duyệt hoặc thiết bị khác."
+    }
   }
 }

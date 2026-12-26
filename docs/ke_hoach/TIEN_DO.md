@@ -546,3 +546,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | SL2 (web: đầu trang tràn ngang ở 896 đến 1120px) | xong, chờ CI | 2026-12-26 | web/src/app/globals.css, DESIGN.md | web/scripts/kiem-trang-cong.mjs |
 | CI3 (web: nhánh `claude/` không tự tạo bản xem trước trên Vercel, trừ `claude/xem-…`) | xong phần mã, chờ CI | 2026-12-26 | web/vercel.json | web/tests/ci3_ban_xem_truoc.test.ts | cùng PR #211 |
 | CI4 (CI chạy theo tệp đã đổi, chia nhỏ job web, chạy đủ mỗi đêm) | xong phần mã, chờ CI | 2026-12-26 | .github/pham_vi_ci.py, .github/chia_test.py, .github/workflows/tests.yml, .github/workflows/web.yml, CLAUDE.md | tests/test_ci2_pham_vi.py | cùng PR #211 |
+| PK1 lô 1 (web: passkey, phần nền, chưa chặn) | xong phần mã, chờ CI | 2026-12-26 | web/neon/migrations/20261230100000_pk1_passkey.sql, web/src/lib/passkey, web/src/app/[locale]/passkeys | tests/test_pk1_passkey.py, web/tests/pk1_passkey.test.ts |
