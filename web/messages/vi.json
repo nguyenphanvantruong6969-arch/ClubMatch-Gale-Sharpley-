@@ -73,7 +73,7 @@
     },
     "/sign-in": {
       "title": "Đăng nhập",
-      "description": "Đăng nhập bằng Google hoặc mã 6 số gửi qua email."
+      "description": "Đăng nhập ClubMatch bằng tài khoản, mã 6 số gửi qua email hoặc mã cá nhân."
     },
     "/sign-out": {
       "title": "Đăng xuất",
@@ -377,7 +377,7 @@
       },
       {
         "title": "Cookie và bộ nhớ trên máy của bạn",
-        "body": "ClubMatch chỉ dùng cookie của chính mình. Không có cookie quảng cáo, và chúng tôi không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ bạn đăng nhập, mất khi bạn đăng xuất hoặc hết phiên.\n\n• cm_tb: nhớ thiết bị bạn đã dùng, để báo cho bạn khi có thiết bị lạ vào bằng mã của bạn. Giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ tạm mã mời hoặc bước đang làm khi vào bằng mã, từ vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm bạn chọn. Giữ 1 năm.\n\n• cm_ngon_ngu: nhớ ngôn ngữ bạn chọn (VI hoặc EN). Giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của bạn ở bảng cookie. Giữ 180 ngày, sau đó hỏi lại.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chặn phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn: nếu bạn đồng ý, chúng tôi đo lượt truy cập bằng PostHog (xem mục Công cụ đo lường (PostHog)). Công cụ này không đặt cookie. Mặc định tắt. Bạn bật, tắt hoặc xem lại bất cứ lúc nào qua nút Cài đặt cookie ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu không theo dõi (GPC hoặc DNT), chúng tôi coi như bạn đã từ chối.\n\nBạn dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật."
+        "body": "ClubMatch chỉ dùng cookie của chính mình. Không có cookie quảng cáo, và chúng tôi không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ bạn đăng nhập, mất khi bạn đăng xuất hoặc hết phiên.\n\n• cm_tb: nhớ thiết bị bạn đã dùng, để báo cho bạn khi có thiết bị lạ vào bằng mã của bạn. Giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ tạm mã mời hoặc bước đang làm khi vào bằng mã, từ vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm bạn chọn. Giữ 1 năm.\n\n• cm_ngon_ngu: nhớ ngôn ngữ bạn chọn (VI hoặc EN). Giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của bạn ở bảng cookie. Giữ 180 ngày, sau đó hỏi lại.\n\n• Trên trang chạy https, bốn cookie cm_ma_moi, cm_theme, cm_ngon_ngu và cm_dong_y có thêm __Host- ở đầu tên.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chặn phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn: nếu bạn đồng ý, chúng tôi đo lượt truy cập bằng PostHog (xem mục Công cụ đo lường (PostHog)). Công cụ này không đặt cookie. Mặc định tắt. Bạn bật, tắt hoặc xem lại bất cứ lúc nào qua nút Cài đặt cookie ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu không theo dõi (GPC hoặc DNT), chúng tôi coi như bạn đã từ chối.\n\nBạn dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật."
       },
       {
         "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
@@ -1181,7 +1181,8 @@
       "qua_nhieu_ngay_nghi": "Mỗi học kỳ nhập được tối đa {toi_da} đợt nghỉ.",
       "ngay_nghi_da_qua": "Đợt nghỉ này đã qua nên không cần thay đổi.",
       "khong_co_nguoi_nhan": "Chưa có ai để nhận thông báo, nên đợt nghỉ vẫn để ở trạng thái chưa gửi.",
-      "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi."
+      "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi.",
+      "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1786,7 +1787,9 @@
   "auth": {
     "title": "Đăng nhập",
     "lede": "Đăng nhập bằng tài khoản Google hoặc mã 6 số gửi qua email, không cần mật khẩu.",
+    "ledeMicrosoft": "Đăng nhập bằng tài khoản Google, Microsoft hoặc mã 6 số gửi qua email.",
     "google": "Tiếp tục với Google",
+    "microsoft": "Tiếp tục với Microsoft",
     "or": "hoặc",
     "emailLabel": "Email",
     "emailHint": "Mã 6 số sẽ được gửi tới địa chỉ này.",
@@ -1796,12 +1799,15 @@
     "codeHint": "Nếu chưa thấy mã, hãy kiểm tra thư mục thư rác.",
     "verify": "Đăng nhập",
     "noCaptcha": "Máy chủ này chưa bật bước xác minh chống tự động.",
-    "googleFailed": "Chưa đăng nhập được bằng Google. Hãy thử lại.",
     "noSchool": "Tài khoản {email} chưa thuộc trường nào. Hãy nhập mã mời của trường để tham gia.",
     "signOutTitle": "Đăng xuất",
     "signOutLede": "Đăng xuất khỏi thiết bị này.",
     "signOut": "Đăng xuất",
     "nhapMaMoi": "Nhập mã mời",
+    "nhanDanhSach": {
+      "dang": "Đang tìm trường theo email này.",
+      "nut": "Tìm trường theo email"
+    },
     "laPhuHuynh": "Tôi là phụ huynh",
     "coPhieuMa": "Đã có phiếu mã do trường phát?",
     "vaoBangMa": "Vào bằng mã cá nhân",
@@ -1823,7 +1829,8 @@
       "captcha_failed": "Chưa xác minh được. Hãy tải lại trang rồi thử lại.",
       "rate_limited": "Đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
       "not_configured": "Máy chủ này chưa bật đăng nhập.",
-      "failed": "Chưa đăng nhập được. Hãy thử lại."
+      "failed": "Chưa đăng nhập được. Hãy thử lại.",
+      "account_not_linked": "Chưa đăng nhập được bằng cách này. Hãy đăng nhập bằng cách đã dùng trước đây."
     },
     "trang": {
       "title": "Trang này đang gặp lỗi",
@@ -1834,7 +1841,7 @@
     },
     "vao": {
       "chua_cau_hinh": "Máy chủ này chưa bật đăng nhập bằng mã.",
-      "qua_nhieu_lan_thu": "Mạng này đã thử nhiều mã trong thời gian ngắn. Hãy đợi một giờ rồi thử lại.",
+      "qua_nhieu_lan_thu": "Mạng này đã thử nhiều mã trong thời gian ngắn. Hãy kiểm tra lại mã, hoàn tất bước xác minh bên dưới rồi bấm Vào, hoặc đợi một giờ.",
       "can_xac_minh": "Hãy hoàn tất bước xác minh bên dưới rồi bấm Vào.",
       "ma_go_sai": "Mã chưa đúng định dạng. Hãy kiểm tra lại.",
       "ma_sai": "Mã không đúng hoặc đã được thay bằng mã mới. Hãy kiểm tra lại hoặc xin nhà trường mã mới.",
@@ -3795,7 +3802,7 @@
     "kyTuLa": "Mã chỉ gồm chữ và số.",
     "nut": "Vào",
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
-    "dangNhapEmail": "Đăng nhập bằng email hoặc Google",
+    "dangNhapEmail": "Chọn cách đăng nhập khác",
     "hienMa": "Hiện mã",
     "anMa": "Ẩn mã"
   },

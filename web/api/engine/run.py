@@ -137,11 +137,17 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(than)
 
     def do_POST(self):
+        # Đọc thân TRƯỚC khi trả lời, kể cả khi cổng đóng: đóng kết nối lúc còn dữ liệu chưa đọc thì máy khách có thể mất câu trả lời.
+        try:
+            tho = self.rfile.read(min(max(int(self.headers.get("Content-Length") or 0), 0), 4096))
+        except ValueError:
+            tho = None
         if os.environ.get("W0_DO_SPIKE") != "1":
             return self._tra(404, _loi("tep_khong_hop_le", path="POST"))
         try:
-            n = min(int(self.headers.get("Content-Length") or 0), 4096)
-            body = json.loads(self.rfile.read(n) or b"{}")
+            if tho is None:
+                raise ValueError("Content-Length")
+            body = json.loads(tho or b"{}")
             if not isinstance(body, dict):
                 raise ValueError("body")
         except (ValueError, TypeError):

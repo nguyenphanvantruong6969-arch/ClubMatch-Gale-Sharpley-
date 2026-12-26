@@ -7,6 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { UUID } from "../portal/dieu_huong";
 import { Rest, type CauHinhRest, type Loi } from "../db/rest";
+import { kiemNoiDung } from "./noi_dung_tep";
 import { DUONG_DAN_KHO, TOI_DA_BYTE, tenTepKho } from "./trang_thai";
 
 export const TOI_DA_THAN = 4000;
@@ -17,6 +18,8 @@ export const HANH_DONG: readonly HanhDong[] = ["bat-dau", "lay-de", "luu-cau", "
 export interface KhoTaiLen {
   kyTaiLen(path: string, mime: string): Promise<{ token: string; pathname: string }>;
   xemTep(path: string): Promise<{ size: number; mime: string } | null>;
+  /** AV1: vài byte đầu của tệp, để đối chiếu với loại đã khai. */
+  dauTep(path: string): Promise<Uint8Array | null>;
   ghiTep(path: string, attempt: string, tep: { size: number; mime: string }): Promise<void>;
 }
 
@@ -111,6 +114,13 @@ export async function xuLyLamBai(
       if (!tep) return loi(200, "tai_len_loi");
       if (tep.size > TOI_DA_BYTE) return loi(200, "media_qua_lon", { toi_da_mb: 30 });
       if (!Number.isInteger(tep.size) || tep.size <= 0 || !MIME_CHO_PHEP.includes(tep.mime)) return loi(200, "media_khong_hop_le");
+      let dau: Uint8Array | null;
+      try {
+        dau = await kho.dauTep(path);
+      } catch {
+        return loi(503, "khong_ket_noi");
+      }
+      if (!dau || !kiemNoiDung(tep.mime, dau)) return loi(200, "media_khong_hop_le");
       try {
         await kho.ghiTep(path, b.attempt, tep);
       } catch {

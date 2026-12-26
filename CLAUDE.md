@@ -26,7 +26,8 @@ Truong is usually away. A turn that ends on a question stalls the work for hours
 
 ## CI
 - Never poll, `sleep` or schedule wake-ups to watch CI. After push + subscribe, end the turn only when nothing else is left: results arrive as PR events and wake you. No PR-event tool: check at most every 20 min, 3 times, then report.
-- One push per batch of fixes: a push cancels the branch's running CI (Python suite ~40 min wall).
+- One push per batch of fixes: a push cancels the branch's running CI. CI runs only what the changed files need (`.github/pham_vi_ci.py`); a PR that touches kiosk code runs the full suite, so keep web and kiosk changes in separate PRs.
+- Vercel (100 deployments a day, free plan): `claude/…` branches get no preview. Name the branch `claude/xem-…` only when a live preview is really needed; otherwise check in local Chromium.
 - Red: read only failing jobs (log tail ≤ 100 lines), group by root cause, reproduce with related tests, fix the cause. Max 3 rounds per failure, then "Needs Truong" and continue other work. Never skip/xfail/loosen a test, push empty commits or close/reopen to retrigger.
 
 ## Design laws (Truong, 2026-12-23: never forget them)

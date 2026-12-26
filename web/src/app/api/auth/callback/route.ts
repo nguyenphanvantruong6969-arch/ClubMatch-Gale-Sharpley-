@@ -1,9 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { neonAuth } from "@/lib/auth/neon";
+import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN } from "@/lib/ma_ca_nhan/cookie";
 
 /** Sentinel: the Neon middleware "redirects to login" here when there is no session; we turn that into `auth_error`. */
 const KHONG_PHIEN = "/__khong-phien";
+
+/** DN1: nhà cung cấp trả email đã thuộc một cách đăng nhập khác. Chỉ hai mã này có câu riêng, không lộ gì thêm. */
+const KHAC_CACH = ["account_not_linked", "unable_to_link_account"];
 
 /**
  * Google comes back here (via Neon Auth) with a one-time verifier and a challenge cookie. The Neon middleware swaps
@@ -12,7 +16,11 @@ const KHONG_PHIEN = "/__khong-phien";
  */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
-  const next = safeNextPath(searchParams.get("next"), "/");
+  // Neon Auth nối `error=` vào địa chỉ quay về bằng `&`; bản cũ hơn nối bằng `?` nên nó nằm trong `next`.
+  const [tho, loiTrongNext] = (searchParams.get("next") ?? "").split("?error=");
+  const loi = searchParams.get("error") ?? loiTrongNext ?? "";
+  const khacCach = KHAC_CACH.includes(loi);
+  const next = safeNextPath(searchParams.get("next") === null ? null : tho, "/");
   const auth = neonAuth();
   const back = new URL(next, origin);
   if (auth) {
@@ -20,8 +28,18 @@ export async function GET(request: NextRequest) {
     const loc = res.headers.get("location");
     if (loc && new URL(loc, origin).pathname !== KHONG_PHIEN) return res; // verifier swapped: come back once more
     const { data } = await auth.getSession(); // checks with Neon Auth; cookies it refreshes go on this response
-    if (data?.session) return NextResponse.redirect(back);
+    if (data?.session) {
+      const ve = NextResponse.redirect(back);
+      if (loi) {
+        // MD5: đang đăng nhập mà quay về kèm lỗi BẤT KỲ (vd. email không trùng) là gắn tài khoản không được: hiện lại
+        // gợi ý kèm câu giải thích. Giá trị lỗi không được chép vào cookie hay địa chỉ.
+        const chung = { httpOnly: true, secure: true, sameSite: "lax", path: "/" } as const;
+        ve.cookies.set(COOKIE_GOI_Y_GAN, "1", { ...chung, maxAge: 3600 });
+        ve.cookies.set(COOKIE_GAN_LOI, "gan_khong_khop", { ...chung, maxAge: 120 });
+      }
+      return ve;
+    }
   }
-  back.searchParams.set("auth_error", "1"); // the sign-in page shows `errors.auth.failed`
+  back.searchParams.set("auth_error", khacCach ? "khac_cach" : "1"); // the sign-in page shows `errors.auth.failed`
   return NextResponse.redirect(back);
 }

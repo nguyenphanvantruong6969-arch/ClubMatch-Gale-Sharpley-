@@ -918,8 +918,11 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## GL (web) — Audit trước khi mở web (thêm 25/12/2026; Truong: «I want to audit the codebase and everything before the website can go live»)
 - **GL1** — Sửa `/notifications` hỏng, kế hoạch audit (S). **GL2** — Sao lưu, khôi phục (S). **GL3** — Phân quyền (L). **GL4** — Luồng chính theo vai (M). **GL5** — Kết quả xếp web khớp kiosk (M). **GL6** — Tải (M). **GL7** — Giám sát, quay lui (S). **GL8** — Giao diện (S). Kế hoạch: `docs/ke_hoach/web/GL_KE_HOACH_GO_LIVE.md`.
+- **GL9** — Ít yêu cầu máy chủ hơn và kiểm quyền rẻ hơn (thêm 26/12/2026; Truong: «go ahead with the other fixed»): lô A không tải trước khi trang vừa mở, lô B RLS tính một lần mỗi câu lệnh, lô C không để một người khoá cả trường khỏi đăng nhập bằng mã (M).
+
 ## SL1 (web) — Lỗi sau đăng nhập (thêm 25/12/2026; Truong: «oke fix all of the bugs»)
 - **SL1** — Trang Thông báo, mã thô sau khi chuyển giai đoạn, bảng cookie che nút, tên cột trong nhật ký, nút Tiếp tục khi chưa chọn; kèm bộ kiểm mở mọi trang sau đăng nhập trong CI (S).
+- **SL2** — Đầu trang tràn ngang ở màn 896 đến 1120px khi đã đăng nhập; thanh mục nằm ngang từ 72rem và bộ kiểm đo thêm 1024px (S).
 
 ## NC1 (web) — Ngày nghỉ chung của cả trường (thêm 25/12/2026; Truong: «Làm ngày nghỉ chung»)
 - **NC1** — Quản trị nhập ngày nghỉ một lần, mọi câu lạc bộ cùng nghỉ, trang học sinh, điểm danh và tệp lịch theo đó, gửi thông báo là một bước riêng (M). Giao thức: `docs/phien/NC1_GIAO_THUC.md`.
@@ -930,3 +933,20 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## SP2 (web) — Khoảng cách và biểu mẫu (thêm 26/12/2026; Truong: "phần mềm của mình nhìn sài spacing hơi thừa")
 - **SP2** — Mười hai luật khoảng cách S1 đến S12, sửa dòng nổi bóng sát chữ, ví dụ trong ô nhập, trang đăng ký trường hai cột có bước kiểm tra trước khi gửi, che mã cá nhân (M). Giao thức: `docs/phien/SP2_GIAO_THUC.md`.
+
+## DN1 (web) — Nhiều cách đăng nhập (thêm 26/12/2026; Truong: "hãy để nhiều options. Cho đăng nhập vào microsolf, cho đăng nhập vào gmail,.... cho ng dùng lựa chọn hoặc chỉ dùng mã học sinh thôi cx đc")
+- **DN1** — Trang đăng nhập cho chọn Google, Microsoft (cờ máy chủ, mặc định tắt), mã qua email hoặc mã học sinh; lỗi trùng cách đăng nhập có câu chỉ dẫn (S/M). Hướng dẫn cấu hình: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
+## AV1 (web) — Theo OWASP ASVS 5.0 mức 3 (thêm 26/12/2026; Truong: "just find the standard and follow it")
+- **AV1** — Bảng 345 yêu cầu có trạng thái và bằng chứng, rồi sửa theo bốn lô: soát, mã và cấu hình, đăng nhập và phiên, nhật ký và quy trình; đối chiếu SSDF, ISO 27001, SOC 2 (L). Giao thức: `docs/phien/AV1_GIAO_THUC.md`.
+
+## CI1 (thêm 26/12/2026)
+- **CI1** — Mỗi commit chạy CI một lần (đẩy nhánh chạy qua pull request, `main` chạy khi push); cổng đo tốc độ đọc hết thân trước khi trả 404 để hết lỗi WinError 10053 lúc có lúc không (S).
+
+## CI2 (thêm 26/12/2026)
+- **CI2** — Pull request không đụng phần mềm Windows thì không chạy 9 job Windows; `main` theo luật của CI4 (S).
+
+## CI3 (thêm 26/12/2026)
+- **CI3** — Nhánh `claude/…` không tự tạo bản xem trước trên Vercel; cần xem trước thì đặt tên nhánh `claude/xem-…` (S).
+
+## CI4 (thêm 26/12/2026)
+- **CI4** — CI chỉ chạy phần liên quan tới tệp đã đổi (web hay kiosk), chia nhỏ các job web chậm, mỗi đêm chạy đủ một lần trên `main` (M).

@@ -1,5 +1,6 @@
 import "server-only";
 import type { AuthApi, AuthErr } from "./flows";
+import type { NhaCungCap } from "./nha_cung_cap";
 import { neonAuth } from "./neon";
 
 type Res<T = unknown> = Promise<{ data: T | null; error: AuthErr | null }>;
@@ -12,7 +13,7 @@ type NeonOtpApi = {
   emailOtp: { sendVerificationOtp(a: { email: string; type: "sign-in" }): Res };
   signIn: {
     emailOtp(a: { email: string; otp: string }): Res;
-    social(a: { provider: "google"; callbackURL: string; errorCallbackURL?: string; disableRedirect?: boolean }): Res<{ url?: string | null }>;
+    social(a: { provider: NhaCungCap; callbackURL: string; errorCallbackURL?: string; disableRedirect?: boolean }): Res<{ url?: string | null }>;
   };
 };
 
@@ -23,7 +24,7 @@ export function neonAuthApi(): AuthApi | null {
   return {
     sendOtp: (email) => auth.emailOtp.sendVerificationOtp({ email, type: "sign-in" }),
     verifyOtp: (email, otp) => auth.signIn.emailOtp({ email, otp }),
-    googleUrl: (callbackURL) =>
-      auth.signIn.social({ provider: "google", callbackURL, errorCallbackURL: callbackURL, disableRedirect: true }),
+    socialUrl: (provider, callbackURL) =>
+      auth.signIn.social({ provider, callbackURL, errorCallbackURL: callbackURL, disableRedirect: true }),
   };
 }

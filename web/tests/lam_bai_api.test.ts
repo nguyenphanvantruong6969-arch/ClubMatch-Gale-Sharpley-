@@ -92,6 +92,10 @@ function khoGia(o: { tep?: { size: number; mime: string } | null; loiKy?: boolea
       if (o.loiXem) throw new Error("kho");
       return o.tep === undefined ? { size: 5_000_000, mime: "video/mp4" } : o.tep;
     },
+    async dauTep() {
+      // đầu tệp thật của loại mà kho báo (WebM hoặc MP4)
+      return o.tep?.mime === "video/webm" ? new Uint8Array([0x1a, 0x45, 0xdf, 0xa3]) : new Uint8Array([0, 0, 0, 32, 102, 116, 121, 112, 105, 115, 111, 109]);
+    },
     async ghiTep(path: string, attempt: string, tep: { size: number; mime: string }) {
       if (o.loiGhi) throw new Error("db");
       ghi.so.push([path, attempt, tep]);

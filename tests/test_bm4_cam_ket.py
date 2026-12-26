@@ -58,11 +58,12 @@ def test_K3_khong_cam_ket_muon(pg):  # noqa: F811
 
 
 def test_K4_cach_sinh_hat_giong_khong_doi(pg):  # noqa: F811
-    bt = "(('x' || substr(md5(gen_random_uuid()::text), 1, 8))::bit(32)::bigint & 2147483647)::integer"
+    bt = "(('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))::bit(32)::bigint & 2147483647)::integer"
     out = _chu(pg, "select pg_get_functiondef('public.lay_hat_giong(uuid, uuid)'::regprocedure);"
                "select pg_get_functiondef('app.cam_ket_hat_giong()'::regprocedure);")
     nguon = "\n".join(out)
     assert nguon.count(bt) == 2, "trigger cam kết phải sinh hạt giống bằng đúng biểu thức của lay_hat_giong"
+    assert "md5(" not in nguon
 
 
 def _tu_kiem(pg, vai, pre=""):  # noqa: F811

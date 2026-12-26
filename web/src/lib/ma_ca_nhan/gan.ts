@@ -19,6 +19,7 @@ export async function lienKetGoogle(a: {
       headers: { "Content-Type": "application/json", Cookie: a.cookie, Origin: a.origin },
       body: JSON.stringify({ provider: "google", callbackURL: a.callbackURL, errorCallbackURL: a.callbackURL, disableRedirect: true }),
       cache: "no-store",
+      redirect: "error",
     });
     if (res.status === 404) return { loi: "khong_ho_tro" };
     if (!res.ok) return { loi: "loi_chung" };

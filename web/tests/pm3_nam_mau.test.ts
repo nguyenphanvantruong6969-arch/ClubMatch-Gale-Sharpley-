@@ -16,7 +16,7 @@ import { chiaNhom, nhomCua, tachCau } from "../src/lib/thong_bao/nhom";
 
 // PM3: năm mẫu màn hình (docs/phien/PM34_GIAO_THUC.md mục 2).
 const may = vi.hoisted(() => ({ gui: vi.fn(), kiem: vi.fn() }));
-vi.mock("@/app/[locale]/sign-in/actions", () => ({ requestOtp: may.gui, verifyOtp: may.kiem, signInWithGoogle: vi.fn() }));
+vi.mock("@/app/[locale]/sign-in/actions", () => ({ requestOtp: may.gui, verifyOtp: may.kiem, signInWithGoogle: vi.fn(), signInWithMicrosoft: vi.fn() }));
 vi.mock("@/components/TurnstileWidget", () => ({ default: () => null }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -91,7 +91,7 @@ describe("PM3: đăng nhập bằng mã", () => {
   const dung = () => {
     const d = document.body.appendChild(document.createElement("div"));
     goc = createRoot(d);
-    act(() => goc!.render(h(NextIntlClientProvider, { locale: "vi", timeZone: "Asia/Ho_Chi_Minh", messages: { ...viTin, [KIA]: en } as never, children: h(SignInForm, { next: "/", siteKey: null, failed: false }) })));
+    act(() => goc!.render(h(NextIntlClientProvider, { locale: "vi", timeZone: "Asia/Ho_Chi_Minh", messages: { ...viTin, [KIA]: en } as never, children: h(SignInForm, { next: "/", siteKey: null, loi: null, coMicrosoft: false }) })));
     return d;
   };
   const o = (d: HTMLElement, id: string) => d.querySelector<HTMLInputElement>(`#${id}`);

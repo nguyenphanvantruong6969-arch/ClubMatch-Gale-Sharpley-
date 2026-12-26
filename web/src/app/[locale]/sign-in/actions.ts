@@ -3,7 +3,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SITE_URL } from "@/i18n/config";
-import { googleFlow, requestOtpFlow, verifyOtpFlow } from "@/lib/auth/flows";
+import { requestOtpFlow, socialFlow, verifyOtpFlow } from "@/lib/auth/flows";
+import { nhaDangBat, type NhaCungCap } from "@/lib/auth/nha_cung_cap";
 import { fail, type ActionResult } from "@/lib/auth/result";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
@@ -33,10 +34,22 @@ export async function verifyOtp(_prev: ActionResult | null, fd: FormData): Promi
   return res;
 }
 
-export async function signInWithGoogle(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
+/** `provider` do máy chủ đặt ở hai hành động dưới đây, không đọc từ biểu mẫu. */
+async function quaNhaCungCap(provider: NhaCungCap, fd: FormData): Promise<ActionResult> {
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL; // our own origin, never the Host header
   const next = safeNextPath(text(fd, "next"), "/");
-  const res = await googleFlow(`${origin}/api/auth/callback?next=${encodeURIComponent(next)}`, await deps(fd));
+  const res = await socialFlow(provider, `${origin}/api/auth/callback?next=${encodeURIComponent(next)}`, {
+    ...(await deps(fd)),
+    nhaBat: nhaDangBat(),
+  });
   if (res.ok) redirect(res.data.url);
   return res.ok ? fail("auth.failed") : res;
+}
+
+export async function signInWithGoogle(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  return quaNhaCungCap("google", fd);
+}
+
+export async function signInWithMicrosoft(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  return quaNhaCungCap("microsoft", fd);
 }

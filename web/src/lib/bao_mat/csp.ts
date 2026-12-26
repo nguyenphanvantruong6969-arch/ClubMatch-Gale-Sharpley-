@@ -57,9 +57,10 @@ export function dungCsp({ nonce, dev = false, posthogHost }: TuyChonCsp): string
     ["worker-src", ["'self'"]],
     ["manifest-src", ["'self'"]],
     ["object-src", ["'none'"]],
-    ["base-uri", ["'self'"]],
+    ["base-uri", ["'none'"]],
     ["form-action", ["'self'"]],
     ["frame-ancestors", ["'none'"]],
+    ["report-uri", ["/api/csp-bao-cao"]],
   ];
   // Không thêm upgrade-insecure-requests: HSTS đã buộc https, còn chỉ thị đó làm hỏng `next start` trên http://localhost.
   return chiThi.map(([k, v]) => `${k} ${v.join(" ")}`).join("; ");

@@ -6,6 +6,7 @@ Dùng: python .github/chia_test.py <phan> <so_phan> [--windows] [--song-song | -
       --tuan-tu:   chỉ tệp NHẠY THỜI GIAN (giao diện Chromium có timeout, test đo tốc độ có ngưỡng giây),
                    phải chạy một tiến trình — chạy song song thì tranh CPU làm chúng hỏng giả.
       Không cờ nào: cả hai nhóm (như trước).
+     python .github/chia_test.py --loc <song-song|tuan-tu> <tệp...>   -> lọc danh sách có sẵn theo cùng luật.
 
 Trọng số mỗi tệp (giây ước tính):
 - Có trong `.github/thoi_gian_test.json` (đo thật, tổng thời gian các test của tệp) -> dùng số đó.
@@ -88,7 +89,9 @@ def chia(so_phan, windows=False):
     return [sorted(p) for p in phan]
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] == "--loc":
+    print(" ".join(t for t in sys.argv[3:] if nhay_thoi_gian(t) == (sys.argv[2] == "tuan-tu")))
+elif __name__ == "__main__":
     k, n = int(sys.argv[1]), int(sys.argv[2])
     co = sys.argv[3:]
     ds = chia(n, windows="--windows" in co)[k - 1]

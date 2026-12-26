@@ -54,7 +54,7 @@ export const xepTheoThieu = (clb: ClbGoiY[]) => [...clb].sort((p, q) => q.nv1 / 
 /** CSV mở được bằng Excel: BOM, xuống dòng CRLF; ô bắt đầu bằng ký tự công thức được thêm dấu nháy đơn. */
 export function csv(dong: (string | number)[][]): string {
   const o = (v: string | number) => {
-    const s = typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v);
+    const s = typeof v === "string" && /^[=+\-@\t\r\u0000]/.test(v) ? `'${v}` : String(v);
     return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
   };
   return "\ufeff" + dong.map((d) => d.map(o).join(",")).join("\r\n") + "\r\n";
