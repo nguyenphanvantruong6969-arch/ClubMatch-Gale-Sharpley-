@@ -60,6 +60,13 @@ jobs:
         run: |
           pip install "pip-audit==2.10.1"
           pip-audit -r requirements.txt
+      - name: Danh mục thư viện (AV1, ASVS 15.1.2)
+        run: node scripts/sbom.mjs > sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom-web
+          path: web/sbom.cdx.json
+          retention-days: 90
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

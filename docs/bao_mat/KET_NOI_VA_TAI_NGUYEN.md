@@ -1,0 +1,34 @@
+# Kết nối ra ngoài và việc tốn tài nguyên (ASVS 13.1.1, 13.2.4, 15.1.3)
+
+Mô tả hệ thống ngày 26/12/2026.
+
+## Mọi nơi hệ thống nói chuyện
+| Ai gọi | Đến đâu | Địa chỉ lấy từ |
+|---|---|---|
+| Máy chủ | Neon (Postgres, Data API, Auth) | biến môi trường |
+| Máy chủ | Vercel Blob | khoá kho |
+| Máy chủ | Cloudflare Turnstile | cố định trong mã |
+| Máy chủ | Brevo (gửi thư) | cố định trong mã |
+| Máy chủ | PostHog (lỗi máy chủ) | biến môi trường |
+| Máy chủ | dịch vụ đẩy của trình duyệt | do trình duyệt cấp, chỉ nhận máy chủ trong danh sách cho phép (Google, Mozilla, Microsoft, Apple) |
+| Máy chủ | hàm Python của chính dự án | cùng gốc |
+| Trình duyệt | chính ứng dụng, Turnstile, PostHog, Vercel Blob (tải lên) | CSP `connect-src` (`web/src/lib/bao_mat/csp.ts`) |
+| GitHub Actions | Neon (sao lưu), ứng dụng (việc theo lịch) | secret và biến của kho |
+
+Người dùng không chỉ định được địa chỉ nào để máy chủ gọi tới, trừ địa chỉ nhận thông báo đẩy đã nêu.
+
+## Danh sách đích cho phép (ASVS 13.2.4)
+Thực hiện ở tầng ứng dụng: các đích ở bảng trên nằm trong mã hoặc biến môi trường do chủ dự án đặt; địa chỉ đẩy được kiểm bằng `endpointHopLe` (`web/src/lib/thong_bao/push_khach.ts`); trình duyệt bị giới hạn bởi CSP. Tầng nền tảng không chặn đích đi ra (ASVS 13.2.5 còn thiếu).
+
+## Việc tốn thời gian hoặc tài nguyên (ASVS 15.1.3, 15.2.2)
+| Việc | Ai gọi được | Chống quá tải | Người chờ tối đa |
+|---|---|---|---|
+| Xếp và xếp thử | quản trị trường | tối đa 8 MiB đầu vào, hàm chạy tối đa 60 giây, máy gọi bỏ sau 58 giây | 60 giây |
+| Gợi ý chỉ tiêu | quản trị trường | như trên | 60 giây |
+| Xuất Sổ nhập Excel | quản trị trường | hàm chạy tối đa 30 giây | 30 giây |
+| Phát mã và phiếu PDF | quản trị trường | theo danh sách của một trường (tối đa 5000 dòng mỗi lần nhập) | một lượt tải |
+| Băm scrypt khi vào bằng mã | ai cũng được | chạy sau Turnstile và giới hạn thử; khoảng 50 ms mỗi lần | vài giây |
+| Gửi thư, đẩy | việc theo lịch | trần thư mỗi ngày, mỗi tin đẩy chờ tối đa 5 giây, thư 10 giây | không ai chờ |
+| Đếm chỗ trực tiếp | học sinh | hỏi theo chu kỳ có giãn ngẫu nhiên | |
+
+Không có hàng đợi; mỗi yêu cầu chạy ngay. Giới hạn số hàm chạy song song là của Vercel và chưa được đặt riêng.

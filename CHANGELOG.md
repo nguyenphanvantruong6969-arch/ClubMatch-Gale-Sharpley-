@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D, phần mức 2 (web): tài liệu bảo mật và danh mục thư viện
+
+- `docs/bao_mat/`: luật nhất quán và giới hạn nghiệp vụ, tệp tải lên, đường đăng nhập và phiên, quyền theo trường, khoá và mật mã, kết nối ngoài, mức dữ liệu, kiểm kê nhật ký.
+- `web/scripts/sbom.mjs`: SBOM CycloneDX; CI lưu artifact `sbom-web`.
+- Tests: `web/tests/av1d_sbom.test.ts`, `tests/test_av1_tai_lieu.py`.
+
 ## 2026-12-26 — AV1 lô D, phần mức 1 (web): luật bảo mật viết ra và hai bước CI
 
 - Bốn tài liệu trong `docs/bao_mat/`: luật kiểm dữ liệu vào, chống dò và chống khoá ác ý, phân quyền, thời hạn vá thư viện. Sáu dòng mức 1 của lô D trong `ASVS_5_0.csv` thành `dat` (2.1.1, 6.1.1, 8.1.1, 13.4.1, 15.1.1, 15.2.1).

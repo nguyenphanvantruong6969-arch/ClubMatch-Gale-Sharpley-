@@ -22,3 +22,25 @@ Cấu hình: ngưỡng của đường mã cá nhân nằm trong `web/neon/migra
 
 ## Giới hạn đã biết
 Giới hạn gửi mã và thử đăng nhập ở phía dịch vụ Neon Auth do Neon quản, dự án không chỉnh được (ASVS 6.3.1 còn `mot_phan`).
+
+## Mọi đường xác thực và độ mạnh (ASVS 6.1.3)
+| Đường | Ai dùng | Yếu tố | Kiểm soát áp dụng chung |
+|---|---|---|---|
+| Google, Microsoft (khi bật) | người lớn | tài khoản của nhà cung cấp (độ mạnh do họ quyết) | phiên theo hạn dưới đây; quyền theo `membership` |
+| Mã 6 số qua email | người lớn | quyền đọc hộp thư | Turnstile; cùng phiên và quyền |
+| Mã cá nhân | học sinh, giáo viên chưa có tài khoản | một bí mật 75 bit được phát trên phiếu | giới hạn thử; thu hồi mã thì xoá phiên |
+| Trang tự kiểm kết quả | ai có đường dẫn | không đăng nhập (chỉ dữ liệu công khai theo thiết kế) | chỉ đọc |
+| Việc chạy theo lịch `/api/cron/thong-bao` | máy | bí mật `CRON_SECRET` | so sánh thời gian hằng |
+
+Không đường nào được bỏ qua RLS. Không có đường đăng nhập bằng mật khẩu do người đặt.
+
+## Từ theo ngữ cảnh không được dùng làm mật khẩu (ASVS 6.1.2)
+Áp dụng nếu sau này có mật khẩu do người đặt: `clubmatch`, `club match`, `visef`, `rbda`, `gale`, `shapley`, `clb`, `caulacbo`, `hocsinh`, `giaovien`, `quantri`, `admin`, tên và tên viết tắt của trường, tên miền của ứng dụng, và biến thể có số hoặc năm đi kèm. Hiện chưa có chỗ nào đặt mật khẩu nên danh sách chưa được cài.
+
+## Phiên đăng nhập (ASVS 7.1.1, 7.1.2, 7.1.3, 7.6.1)
+- Tuổi tối đa 30 ngày, hết hạn sau 7 ngày không dùng (`web/src/lib/auth/han_phien.ts`, việc chạy theo lịch xoá phiên quá hạn). Lịch chạy hằng ngày và hằng giờ nên phiên có thể sống quá hạn tới lần chạy kế tiếp.
+- Token gửi kèm lời gọi dữ liệu sống khoảng 15 phút; đóng phiên có hiệu lực hẳn sau tối đa chừng đó.
+- Lệch so với NIST SP 800-63B, bản 3 (AAL1 đăng nhập lại mỗi 30 ngày; AAL2 mỗi 12 giờ và sau 30 phút không dùng): ClubMatch đặt theo mức AAL1 cho mọi vai, vì dùng theo đợt đăng ký ngắn trên máy cá nhân. Quản trị trường chưa có hạn chặt hơn; đây là rủi ro còn lại.
+- Số phiên song song: không giới hạn. Người dùng xem và đóng phiên ở trang "Phiên đang mở" (phải vừa đăng nhập trong 15 phút).
+- Liên kết với nhà cung cấp (Google, Microsoft): họ chỉ xác nhận danh tính lúc đăng nhập. Phiên ClubMatch do Neon Auth tạo, độc lập với phiên ở nhà cung cấp: đăng xuất Google không đăng xuất ClubMatch, đăng xuất ClubMatch không đăng xuất Google. Ứng dụng không yêu cầu đăng nhập lại ở nhà cung cấp theo chu kỳ; lần đăng nhập mới xảy ra khi phiên ClubMatch hết hạn.
+- Cấp lại mã cá nhân hoặc thu hồi mã: phiên cũ bị xoá ngay trong cơ sở dữ liệu.

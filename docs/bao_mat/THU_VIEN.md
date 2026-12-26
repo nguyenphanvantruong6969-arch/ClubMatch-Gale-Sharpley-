@@ -1,4 +1,4 @@
-# Thư viện bên thứ ba: thời hạn vá và cập nhật (ASVS 15.1.1, 15.2.1)
+# Thư viện bên thứ ba: thời hạn vá, cập nhật và danh mục (ASVS 15.1.1, 15.1.2, 15.2.1)
 
 Áp dụng cho web (`web/package-lock.json`, `web/requirements.txt`) từ ngày 26/12/2026. Phần mềm kiosk Windows không thuộc phạm vi ASVS của web.
 
@@ -27,6 +27,9 @@ Không vá được đúng hạn thì ghi lý do, biện pháp bù và ngày xem
 Lỗ hổng trung bình và thấp được xem ở lần cập nhật hằng tháng bằng `npm audit`.
 
 Đo ngày 26/12/2026: `npm audit` 0 lỗ hổng mọi mức, `pip-audit` không thấy lỗ hổng.
+
+## Danh mục thư viện (SBOM)
+`web/scripts/sbom.mjs` đọc `package-lock.json` và `requirements.txt`, ra tệp CycloneDX 1.5 gồm mọi gói trực tiếp và gói kéo theo. CI tạo lại ở mỗi lượt chạy web và giữ 90 ngày (artifact `sbom-web`). Nguồn được tin: `registry.npmjs.org` (có mã băm, `npm ci` kiểm) và PyPI (ghim phiên bản). `web/tests/av1d_sbom.test.ts` chặn gói npm lấy từ nơi khác.
 
 ## Ngoại lệ đang mở
 Không có.

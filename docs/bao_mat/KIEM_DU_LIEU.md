@@ -44,3 +44,43 @@ Mô tả hệ thống ngày 26/12/2026. Nguồn đúng cuối cùng là hàm SQL
 | Địa chỉ nhận thông báo đẩy | URL | `https`, tối đa 1000, máy chủ đẩy trong danh sách cho phép | `web/src/lib/thong_bao/push_khach.ts` |
 
 Khi thêm trường dữ liệu mới: thêm ràng buộc trong SQL, thêm dòng vào bảng này.
+
+## Nhất quán giữa các trường (ASVS 2.1.2)
+Kiểm trong hàm SQL và ràng buộc, lỗi thì không ghi gì.
+
+| Luật | Áp ở |
+|---|---|
+| Buổi, câu lạc bộ, phiếu, huy chương phải cùng một học kỳ | khoá ngoại ghép và hàm ghi |
+| Nguyện vọng của một buổi chỉ chọn câu lạc bộ của buổi đó, mỗi thứ hạng một lần | `luu_dang_ky` |
+| Phiếu chỉ sửa khi học kỳ ở giai đoạn `OPEN`; người ghi phải là chủ phiếu | policy RLS |
+| Giai đoạn học kỳ chỉ đổi theo bước cho phép | `chuyen_giai_doan`, `kiem_tra_chuyen` |
+| Ngày buổi, ngày nghỉ, ngày sự kiện phải nằm trong khoảng cho phép của lịch học kỳ | hàm lịch và nhật ký buổi |
+| Nhóm dự trữ chỉ nhận thành viên của cùng học kỳ | `reserve_member_ok` |
+| Kết quả xếp chỉ công bố được khi dữ liệu đầu vào chưa đổi từ lúc xếp | dấu vân tay trong `allocation_run` |
+
+## Giới hạn nghiệp vụ (ASVS 2.1.3, 2.3.2)
+| Việc | Giới hạn | Tính theo |
+|---|---|---|
+| Nguyện vọng | 10 mỗi buổi | học sinh |
+| Khiếu nại | 3 | học sinh, mỗi học kỳ |
+| Mã phụ huynh còn hiệu lực | 5 | học sinh, mỗi trường |
+| Đơn đăng ký trường | 3 trong 30 ngày | người nộp |
+| Xếp lại vòng 2 | 20 trong 1 giờ | học kỳ |
+| Bản nháp thông báo của ban cán sự | 5 | câu lạc bộ |
+| Đề xuất sự kiện đang chờ | 10 | câu lạc bộ |
+| Thông báo câu lạc bộ | 10 trong 24 giờ | câu lạc bộ |
+| Ngày nghỉ | 30 | học kỳ |
+| Vào bằng mã thành công | 3000 mỗi giờ | trường |
+| Sức chứa câu lạc bộ | không nhận quá số chỗ | câu lạc bộ |
+| Thư gửi đi | trần mỗi ngày (`email_quota`) | toàn hệ thống |
+
+Giới hạn thử sai khi đăng nhập: `XAC_THUC.md`.
+
+## Tệp tải lên (ASVS 5.1.1)
+Loại, phần mở rộng và cỡ tối đa: bảng "Tệp và dữ liệu hàng loạt" ở trên. Ứng dụng không nhận tệp nén nên không có cỡ sau giải nén.
+
+Cách giữ an toàn cho người tải về:
+- Tệp bài làm nằm ở kho riêng tư, chỉ tải qua `/api/media/...` sau khi hàm `media_read_ok` cho phép.
+- Byte đầu không khớp loại đã khai, cỡ sai hoặc loại ngoài danh sách: không ghi sổ, nên không ai tải lại được.
+- Phản hồi phục vụ tệp có CSP `sandbox`, `nosniff`, không lưu đệm công khai.
+- Không có quét mã độc. CSV và JSON được phân tích thành dữ liệu, không lưu nguyên tệp.

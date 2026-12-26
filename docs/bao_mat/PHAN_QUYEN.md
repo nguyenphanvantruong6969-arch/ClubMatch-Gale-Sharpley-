@@ -58,3 +58,20 @@ Trạng thái `invited`, `pending`, `left` không có quyền.
 Ghi: phần lớn bảng chỉ có `SELECT` cho người đăng nhập, ghi qua hàm. Ghi trực tiếp được: `term`, `session_day`, `club`, `reserve_group`, `reserve_member`, `club_staff`, `challenge`, `question` (xoá), `grader_assignment`, `guardian_link`, `invite`, `membership`, `profile`, `consent`, `registration`, `preference`, `medal`, `notification` (đánh dấu đã đọc), mỗi bảng theo policy và quyền cột.
 
 Khi thêm bảng hoặc hàm mới: bật RLS, thu quyền thừa, ghi vào tài liệu này.
+
+## Quyền theo từng trường (ASVS 8.1.2)
+Người đăng nhập chỉ ghi trực tiếp được các cột sau; cột khác chỉ đổi qua hàm.
+
+| Bảng | Thêm | Sửa | Điều kiện theo trạng thái |
+|---|---|---|---|
+| `term` | tên, giờ mở, giờ đóng, cấu hình, trường, nguồn chép | tên, giờ mở, giờ đóng, cấu hình | quản trị; `phase` chỉ đổi qua hàm |
+| `club` | mọi cột thiết lập | loại, sức chứa, mô tả, ảnh, duyệt, buổi | quản trị hoặc phụ trách; thêm và xoá chỉ khi `SETUP`, `PRECHECK` |
+| `registration` | thành viên, học kỳ, trạng thái | trạng thái | chủ phiếu, `OPEN` |
+| `preference` | đủ cột của một nguyện vọng | thứ hạng | chủ phiếu, `OPEN` |
+| `medal` | đủ cột | huy chương, cờ mặc định | chủ phiếu, `OPEN` |
+| `challenge` | cấu hình đề | cấu hình đề, trừ `club_id` và loại | người quản câu lạc bộ, giai đoạn đầu |
+| `grader_assignment` | bài, người chấm, lượt | điểm (chỉ người chấm được giao) | |
+| `notification` | không | `read_at` | chính chủ |
+| `reserve_group` | đủ cột | tên, câu lạc bộ | quản trị, trước khi công bố |
+
+Đọc theo cột: `ma_dang_nhap` không trả cột băm mã; `yeu_cau_xoa` chỉ trả các cột theo dõi yêu cầu; `question.answer_key` nằm ở bảng riêng `question_key` không ai đọc qua Data API; danh tính người làm bài bị ẩn với người chấm tới khi đóng thử thách.
