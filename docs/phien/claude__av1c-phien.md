@@ -11,8 +11,9 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 - [x] Item 3: session lifetime 30 days / 7 idle
 - [x] Item 1: "Open sessions" page
 - [x] Security review of items 1 and 3; findings applied
-- [x] Item 5: notice and email when a sign-in method is added (6.3.7, partial); not yet seen by a checker
-- [ ] Items 2 and 4, after finding what Neon Auth admin rights allow
+- [x] Item 5: notice and email when a sign-in method is added (6.3.7, partial); checker findings applied
+- [ ] Items 2 and 4: STOPPED as the parent asked. Note: Auth admin endpoints need an admin role that school staff do
+  not have; item 2 can use the existing SQL deletion of sessions, item 4 a session-age check. No admin role needed.
 
 ## Current state
 - Base: claude/ci1-mot-luot-ci (PR #210, a9c51844, not merged at handoff). No PR for this branch yet.
@@ -34,7 +35,7 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 
 ## Next steps
 2. When #210 is on main: merge main, open the PR (body: Before/After, Defaults I chose, Needs Truong), subscribe.
-3. Items 2 and 4.
+3. Items 2 and 4 only when the parent says so.
 
 ## Files touched
 - web/src/lib/ma_ca_nhan/cookie.ts, vao actions/components, web/messages: cookie names
@@ -46,3 +47,4 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-26 | Sonnet | Cookie rows, lot C plan and trial, items 3 and 1 | handoff at ~400k context |
+| 2026-12-26 | Sonnet | Review fixes, item 5, updatedAt and user-agent measured on the test branch | waiting for #210 |
