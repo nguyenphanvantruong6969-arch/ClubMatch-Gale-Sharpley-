@@ -1,3 +1,4 @@
+import { NHA_CUNG_CAP, type NhaCungCap } from "./nha_cung_cap";
 import { fail, ok, type ActionResult } from "./result";
 import { normalizeCode, normalizeEmail } from "./validate";
 
@@ -9,7 +10,7 @@ type Res<T = unknown> = Promise<{ data?: T | null; error: AuthErr | null }>;
 export type AuthApi = {
   sendOtp(email: string): Res;
   verifyOtp(email: string, otp: string): Res;
-  googleUrl(callbackURL: string): Res<{ url?: string | null }>;
+  socialUrl(provider: NhaCungCap, callbackURL: string): Res<{ url?: string | null }>;
 };
 
 export type Deps = { auth: AuthApi | null; verifyCaptcha: (token: string | null) => Promise<boolean> };
@@ -47,10 +48,18 @@ export async function verifyOtpFlow(input: { email: unknown; code: unknown }, de
   return ok(null);
 }
 
-/** Đăng nhập Google: trả URL của Google. `callbackURL` phải dựng từ origin của ta, không bao giờ từ dữ liệu yêu cầu. */
-export async function googleFlow(callbackURL: string, deps: Deps): Promise<ActionResult<{ url: string }>> {
+/**
+ * Đăng nhập qua nhà cung cấp ngoài: trả URL của họ. `provider` phải nằm trong danh sách cho phép và đang bật;
+ * `callbackURL` phải dựng từ origin của ta, không bao giờ từ dữ liệu yêu cầu.
+ */
+export async function socialFlow(
+  provider: NhaCungCap,
+  callbackURL: string,
+  deps: Deps & { nhaBat: readonly NhaCungCap[] },
+): Promise<ActionResult<{ url: string }>> {
+  if (!NHA_CUNG_CAP.includes(provider) || !deps.nhaBat.includes(provider)) return fail("auth.failed");
   if (!deps.auth) return fail("auth.not_configured");
-  const { data, error } = await deps.auth.googleUrl(callbackURL);
+  const { data, error } = await deps.auth.socialUrl(provider, callbackURL);
   const url = data?.url ?? "";
   if (error || !/^https:\/\//.test(url)) return fail("auth.failed");
   return ok({ url });

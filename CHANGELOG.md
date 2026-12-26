@@ -23,6 +23,14 @@
 - Sau 100 lần sai/giờ từ một IP, lần thử đã qua Turnstile vẫn được tra: mã đúng vào được, mã sai nhận `qua_nhieu_lan_thu`. Chưa qua Turnstile thì từ chối như cũ, trước khi tra. Form hiện ô Turnstile cả khi bị báo quá nhiều lần thử. Các ngưỡng khác giữ nguyên.
 - Migration `web/neon/migrations/20261227140000_gl9_khoa_ip.sql` (**chưa chạy trên Neon chính**), `web/src/lib/ma_ca_nhan/vao.ts`, `web/src/components/vao/VaoForm.tsx`, `web/messages/{vi,en}.json`.
 - Tests: `tests/test_md4_vao_bang_ma.py` (đổi kỳ vọng của `test_1000_...` theo quy tắc mới), `web/tests/md4_vao.test.ts`.
+## 2026-12-26 — DN1 (web): nhiều cách đăng nhập (thêm Microsoft, mặc định tắt)
+
+- `/sign-in` có nút "Tiếp tục với Microsoft" ngay dưới Google khi máy chủ đặt `AUTH_MICROSOFT_BAT=1`; chưa đặt thì như cũ. Tên nhà cung cấp gửi sang Neon Auth lấy từ danh sách cho phép (`lib/auth/nha_cung_cap.ts`), không từ yêu cầu.
+- Email đã đăng nhập bằng cách khác (`account_not_linked`, `unable_to_link_account`): câu chỉ dẫn dùng lại cách cũ, ở trang đăng nhập và ở gợi ý gắn tài khoản.
+- Gắn tài khoản sau khi vào bằng mã vẫn chỉ Google. Email Microsoft chưa xác minh không được nhận vai hay dòng danh sách (test CSDL). Không có migration, không đổi CSP.
+- Hướng dẫn: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
+- Tệp: `web/src/{components/SignInForm.tsx,lib/auth/*,app/[locale]/sign-in/*,app/api/auth/callback/route.ts}`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/dn1_dang_nhap.test.ts`, `web/tests/auth/flows.test.ts`, `tests/test_dn1_email_chua_xac_minh.py`.
 
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
