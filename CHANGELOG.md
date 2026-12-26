@@ -9,6 +9,24 @@
 - Tests: `web/tests/sp2_bieu_mau.test.ts`.
 - Chưa làm: thanh xuất danh sách (`.ds-thanh`) giữ nguyên, vì chữ đầu tiên đã cách tiêu đề 23 đến 32px; khoảng trống lớn còn lại ở màn hẹp là dòng giữ chỗ cho tiếng Anh.
 
+## 2026-12-26 — CI4: CI chỉ chạy phần liên quan tới tệp đã đổi, chia nhỏ các job web chậm
+
+- `.github/pham_vi_ci.py`: chọn job theo tệp đã đổi. PR chỉ đổi web, tài liệu: một job Linux chạy test liên quan (thay cho 6 phần), test CSDL chỉ chạy khi đổi lược đồ, API hoặc test CSDL, kiểm bằng trình duyệt chỉ chạy khi trang đổi. Đổi mã kiosk hoặc tệp lạ: chạy đủ.
+- `.github/workflows/web.yml`: test CSDL chia 2 máy, mỗi máy 4 tiến trình có Postgres riêng (`tests/test_w2_rls.py` chọn cổng theo tiến trình), kiểm bằng trình duyệt chia 3 máy. Tệp test CSDL được tự nhận diện, không còn danh sách viết tay; `tests/test_c1_fix1.py` trước đây bị sót nay được chạy.
+- `.github/workflows/tests.yml`: push lên `main` cũng chạy theo phạm vi; mỗi đêm chạy đủ một lần trên `main` (cả web).
+- `.github/chia_test.py`: thêm `--loc`. `.github/chay_rai.py`: rải các test CSDL rất lâu cho từng tiến trình. `CLAUDE.md`: mục CI.
+- Tests: `tests/test_ci2_pham_vi.py`.
+
+## 2026-12-26 — CI3 (web): nhánh `claude/` không tự tạo bản xem trước trên Vercel
+
+- `web/vercel.json`: Vercel chỉ tự triển khai `main` và nhánh tên `claude/xem-…`; các nhánh `claude/…` khác không triển khai. Gói miễn phí có 100 lượt mỗi ngày, dùng hết thì `main` cũng không lên được web.
+- Tests: `web/tests/ci3_ban_xem_truoc.test.ts`.
+
+## 2026-12-26 — CI2: pull request không đụng phần mềm Windows thì không chạy 9 job Windows
+
+- `.github/pham_vi_ci.py`, `.github/workflows/tests.yml`: PR chỉ đổi web, tài liệu thì bỏ phần Windows; có đổi `tests/test_*.py` thì một job Windows chạy đúng các tệp đó. Đổi tệp nào khác thì chạy đủ 9 phần. (Phần Linux và `main`: xem CI4.)
+- Tests: `tests/test_ci2_pham_vi.py`.
+
 ## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
 
 - `web/api/engine/run.py`: đọc thân yêu cầu trước khi trả 404 lúc cổng đo tốc độ đang đóng. Trước đây đóng kết nối khi thân chưa đọc, nên trên Windows máy khách đôi khi mất câu trả lời (WinError 10053). Mã trả về và quyền không đổi.
