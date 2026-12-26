@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest, NextResponse } from "next/server";
 
-// DN1 (Truong, 2026-12-26): nhi�"�u cách đăng nhập. Microsoft mặc đ�"�nh TẮT.
+// DN1 (Truong, 2026-12-26): nhiều cách đăng nhập. Microsoft mặc định TẮT.
 const may = vi.hoisted(() => ({ neonAuth: vi.fn(), social: vi.fn(), redirect: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/auth/neon", () => ({ neonAuth: may.neonAuth, neonAuthEnv: () => null }));
@@ -34,22 +34,22 @@ const fd = (o: Record<string, string>) => {
   return f;
 };
 
-describe("DN1: c�"� bật Microsoft", () => {
-  it("mặc đ�"�nh tắt; ch�"� giá tr�"� ""1"" m�"�i bật", () => {
+describe("DN1: cờ bật Microsoft", () => {
+  it("mặc định tắt; chỉ giá trị 1 mới bật", () => {
     for (const env of [{}, { AUTH_MICROSOFT_BAT: "" }, { AUTH_MICROSOFT_BAT: "0" }, { AUTH_MICROSOFT_BAT: "false" }]) {
       expect(nhaDangBat(env)).toEqual(["google"]);
     }
     expect(nhaDangBat({ AUTH_MICROSOFT_BAT: "1" })).toEqual(["google", "microsoft"]);
   });
 
-  it("đang tắt thì g�"�i thẳng server action cũng không t�"�i Neon Auth", async () => {
+  it("đang tắt thì gọi thẳng server action cũng không tới Neon Auth", async () => {
     const r = await signInWithMicrosoft(null, fd({}));
     expect(r.ok).toBe(false);
     expect(may.social).not.toHaveBeenCalled();
     expect(may.redirect).not.toHaveBeenCalled();
   });
 
-  it("đang bật: tên nhà cung cấp do máy ch�"� đặt, đ�"�a ch�"� quay v�"� d�"�ng t�"" g�"�c c�"�a ta", async () => {
+  it("đang bật: tên nhà cung cấp do máy chủ đặt, địa chỉ quay về dựng từ gốc của ta", async () => {
     vi.stubEnv("AUTH_MICROSOFT_BAT", "1");
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://clubmatch.example");
     await signInWithMicrosoft(null, fd({ provider: "github", next: "https://evil.example", callbackURL: "https://evil.example" }));
@@ -69,28 +69,28 @@ describe("DN1: trang đăng nhập", () => {
         h(SignInForm, { next: "/sign-in", siteKey: null, loi, coMicrosoft })),
     );
 
-  it("tắt: ch�"� Google và email; bật: thêm Microsoft ngay dư�"�i Google, logo b�"�n màu", () => {
+  it("tắt: chỉ Google và email; bật: thêm Microsoft ngay dưới Google, logo bốn màu", () => {
     const tat = dung(vi_, "vi", false);
-    expect(tat).toContain("Tiếp t�"�c v�"�i Google");
+    expect(tat).toContain("Tiếp tục với Google");
     expect(tat).not.toContain("Microsoft");
     const bat = dung(vi_, "vi", true);
-    expect(bat).toContain("Tiếp t�"�c v�"�i Microsoft");
-    expect(bat.indexOf("Tiếp t�"�c v�"�i Google")).toBeLessThan(bat.indexOf("Tiếp t�"�c v�"�i Microsoft"));
+    expect(bat).toContain("Tiếp tục với Microsoft");
+    expect(bat.indexOf("Tiếp tục với Google")).toBeLessThan(bat.indexOf("Tiếp tục với Microsoft"));
     for (const mau of ["#F25022", "#7FBA00", "#00A4EF", "#FFB900"]) expect(bat).toContain(mau);
     expect(dung(en, "en", true)).toContain("Continue with Microsoft");
-    // M�"�t đi�"�m nhấn: ch�"� nút g�"�i mã tô đầy.
+    // Một điểm nhấn: chỉ nút gửi mã tô đầy.
     expect(bat.match(/btn-primary/g)).toHaveLength(1);
   });
 
-  it("email đã dùng cách khác: ch�"� bảo dùng lại cách cũ, không nói gì thêm", () => {
+  it("email đã dùng cách khác: chỉ bảo dùng lại cách cũ, không nói gì thêm", () => {
     for (const [m, l] of [[vi_, "vi"], [en, "en"]] as const) {
       const cau = m.errors.auth.account_not_linked;
       expect(dung(m, l, true, "khac_cach")).toContain(cau);
-      expect(cau).not.toMatch(/google|microsoft|email|t�"�n tại|exists/i);
+      expect(cau).not.toMatch(/google|microsoft|email|tồn tại|exists/i);
     }
   });
 
-  it("ch�"� gi�"�i thi�"�u nhắc Microsoft ch�"� khi bật; trang mã d�"n v�"� trang đăng nhập", () => {
+  it("chữ giới thiệu nhắc Microsoft chỉ khi bật; hai trang dẫn sang nhau", () => {
     for (const m of [vi_, en]) {
       expect(m.auth.lede).not.toContain("Microsoft");
       expect(m.auth.ledeMicrosoft).toContain("Microsoft");
@@ -100,7 +100,7 @@ describe("DN1: trang đăng nhập", () => {
   });
 });
 
-describe("DN1: quay v�"� t�"" nhà cung cấp kèm l�"�i", () => {
+describe("DN1: quay về từ nhà cung cấp kèm lỗi", () => {
   const phien = (session: unknown) => ({
     middleware: () => async () => NextResponse.next(),
     getSession: async () => ({ data: session ? { session } : null }),
@@ -108,7 +108,7 @@ describe("DN1: quay v�"� t�"" nhà cung cấp kèm l�"�i", () => {
   const goi = (u: string) => callback(new NextRequest(u));
   const goc = "https://site/api/auth/callback?next=%2Fsign-in";
 
-  it("account_not_linked / unable_to_link_account -> auth_error=khac_cach (cả hai ki�"�u n�"�i tham s�"�)", async () => {
+  it("account_not_linked / unable_to_link_account -> auth_error=khac_cach (cả hai kiểu nối tham số)", async () => {
     may.neonAuth.mockReturnValue(phien(null));
     for (const u of [`${goc}&error=account_not_linked`, `${goc}&error=unable_to_link_account`, `${goc}?error=account_not_linked`]) {
       expect((await goi(u)).headers.get("location"), u).toBe("https://site/sign-in?auth_error=khac_cach");
@@ -116,7 +116,7 @@ describe("DN1: quay v�"� t�"" nhà cung cấp kèm l�"�i", () => {
     expect((await goi(`${goc}&error=la_hoac`)).headers.get("location")).toBe("https://site/sign-in?auth_error=1");
   });
 
-  it("đang đăng nhập mà gắn không đư�"�c: v�"� lại trang cũ, g�"�i ý hi�"�n lại kèm câu giải thích", async () => {
+  it("đang đăng nhập mà gắn không được: về lại trang cũ, gợi ý hiện lại kèm câu giải thích", async () => {
     may.neonAuth.mockReturnValue(phien({ id: "s" }));
     const res = await goi("https://site/api/auth/callback?next=%2Fs%2Fo1&error=unable_to_link_account");
     expect(res.headers.get("location")).toBe("https://site/s/o1");
@@ -126,7 +126,7 @@ describe("DN1: quay v�"� t�"" nhà cung cấp kèm l�"�i", () => {
     expect(thuong.cookies.get(COOKIE_GAN_LOI)).toBeUndefined();
   });
 
-  it("có câu ch�"� cho l�"�i gắn, hai ngôn ng�"�", () => {
+  it("có câu chữ cho lỗi gắn, hai ngôn ngữ", () => {
     for (const m of [vi_, en]) expect((m.hocKy.loi as Record<string, string>).gan_khong_khop).toBeTruthy();
   });
 });

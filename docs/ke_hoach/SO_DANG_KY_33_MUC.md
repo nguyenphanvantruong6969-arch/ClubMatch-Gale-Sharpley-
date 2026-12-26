@@ -931,5 +931,5 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 ## SP2 (web) — Khoảng cách và biểu mẫu (thêm 26/12/2026; Truong: "phần mềm của mình nhìn sài spacing hơi thừa")
 - **SP2** — Mười hai luật khoảng cách S1 đến S12, sửa dòng nổi bóng sát chữ, ví dụ trong ô nhập, trang đăng ký trường hai cột có bước kiểm tra trước khi gửi, che mã cá nhân (M). Giao thức: `docs/phien/SP2_GIAO_THUC.md`.
 
-## DN1 (web) — Nhi�"�u cách đăng nhập (thêm 26/12/2026; Truong: ""hãy đ�"� nhi�"�u options. Cho đăng nhập vào microsolf, cho đăng nhập vào gmail,.... cho ng dùng l�"�a ch�"�n hoặc ch�"� dùng mã h�"�c sinh thôi cx đc"")
-- **DN1** — Trang đăng nhập cho ch�"�n Google, Microsoft (c�"� máy ch�"�, mặc đ�"�nh tắt), mã qua email hoặc mã h�"�c sinh; l�"�i trùng cách đăng nhập có câu ch�"� d�"n (S/M). Hư�"�ng d�"n cấu hình: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
+## DN1 (web) — Nhiều cách đăng nhập (thêm 26/12/2026; Truong: "hãy để nhiều options. Cho đăng nhập vào microsolf, cho đăng nhập vào gmail,.... cho ng dùng lựa chọn hoặc chỉ dùng mã học sinh thôi cx đc")
+- **DN1** — Trang đăng nhập cho chọn Google, Microsoft (cờ máy chủ, mặc định tắt), mã qua email hoặc mã học sinh; lỗi trùng cách đăng nhập có câu chỉ dẫn (S/M). Hướng dẫn cấu hình: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
