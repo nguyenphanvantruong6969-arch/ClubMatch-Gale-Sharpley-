@@ -1072,7 +1072,6 @@
   .hint-loi { color: var(--danger); }
   .field input[aria-invalid="true"] { border-color: var(--danger); }
   .field-error { color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
-  .field-error::before { content: "! "; font-weight: 700; }
 }
 
 /* B1: in danh sách lớp chủ nhiệm: chỉ còn nội dung trang. */
