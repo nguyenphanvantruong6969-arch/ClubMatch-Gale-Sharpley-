@@ -8,6 +8,7 @@ import { cookies } from "next/headers";
 import DangKyOffline from "@/components/DangKyOffline";
 import { connection } from "next/server";
 import BangDongYCookie from "@/components/BangDongYCookie";
+import CanhTrinhDuyet from "@/components/CanhTrinhDuyet";
 import BaoDangXuLy from "@/components/BaoDangXuLy";
 import DangMo from "@/components/DangMo";
 import GiuCheDo from "@/components/GiuCheDo";
@@ -20,6 +21,7 @@ import { DOAN_CHUNG, LOCALES, SITE_URL } from "@/i18n/config";
 import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
 import { docCookieMay } from "@/lib/bao_mat/ten_cookie";
 import { cheDoTuCookie, MAU_THANH, TEN_COOKIE } from "@/lib/giao_dien/che_do";
+import { COOKIE_TRINH_DUYET } from "@/lib/giao_dien/trinh_duyet";
 import "../globals.css";
 
 const bvp = Be_Vietnam_Pro({
@@ -58,7 +60,9 @@ export default async function LocaleLayout({
   // trình duyệt sẽ chặn hết script của nó). Nên mọi trang dưới layout này đều vẽ động.
   await connection();
   // PX2: chế độ sáng / đêm đọc từ cookie ngay ở máy chủ (trang đã vẽ động vì nonce), nên không nháy và không cần script nội tuyến.
-  const cheDo = cheDoTuCookie(docCookieMay(await cookies(), TEN_COOKIE));
+  const jar = await cookies();
+  const cheDo = cheDoTuCookie(docCookieMay(jar, TEN_COOKIE));
+  const daNhac = docCookieMay(jar, COOKIE_TRINH_DUYET) === "1";
   const t = await getTranslations({ locale, namespace: "a11y" });
   // UI11: chỉ nhóm bản dịch client dùng ở mọi trang; trang cần thêm thì tự bọc <TinNhanKhach>.
   const messages = chonTinNhan(await getMessages({ locale }), NS_CHUNG);
@@ -79,6 +83,7 @@ export default async function LocaleLayout({
           <a href="#main" className="skip-link">
             {t.giu("skip")}
           </a>
+          {!daNhac && <CanhTrinhDuyet locale={locale} />}
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
