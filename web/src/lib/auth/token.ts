@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { SITE_URL } from "@/i18n/config";
 import { COOKIE_PHIEN, neonAuthEnv } from "./neon";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 const JWT = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/;
 
@@ -30,6 +31,7 @@ export const layJwt = cache(async (): Promise<string | null> => {
     const body = (await res.json()) as { token?: unknown };
     return typeof body.token === "string" && JWT.test(body.token) ? body.token : null;
   } catch {
+    ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: "token" });
     return null;
   }
 });

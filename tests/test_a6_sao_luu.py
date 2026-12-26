@@ -143,3 +143,15 @@ def test_lenh_khoi_phuc_trong_workflow_ghi_that_vao_csdl(pg, tmp_path, monkeypat
         assert kq["bang"] and kq["thieu"] == [] and kq["rong"] == []
     finally:
         _chay(pg.env, "psql", "-X", "-q", "-d", "postgres", "-c", "drop database if exists %s" % db)
+
+
+def test_kiem_chung_chi_dat_verify_full_va_mac_dinh_giu_nguyen():
+    """AV1 (ASVS 12.3.2)."""
+    url = "postgresql://u:p@ep-1.neon.tech/neondb?sslmode=require"
+    cu = sao_luu_kiem.url_sang_pg(url)
+    assert cu["PGSSLMODE"] == "require" and "PGSSLROOTCERT" not in cu
+    moi = sao_luu_kiem.kiem_chung_chi(cu)
+    assert (moi["PGSSLMODE"], moi["PGSSLROOTCERT"]) == ("verify-full", "system")
+    yml = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".github", "workflows", "sao-luu.yml"),
+               encoding="utf-8").read()
+    assert yml.count("--kiem-chung-chi") == 2

@@ -26,11 +26,13 @@ Mô tả hệ thống ngày 26/12/2026.
 | `phan_quyen` | vào cổng không đúng vai, tải tệp hoặc chạy xếp không đủ quyền | từ chối |
 | `nguon_goc` | yêu cầu ghi từ trang khác | từ chối |
 | `bi_mat_cron` | gọi việc theo lịch sai bí mật | từ chối |
+| `loi_kiem_soat` | không gọi được Turnstile hoặc không đổi được token với Neon Auth (lỗi mạng, TLS) | thất bại |
 
 Mỗi dòng có `luc` (UTC), `su_kien`, `ket_qua` và khi biết thì `ly_do`, `cach`, `uid`, `duong`. Hàm ghi chỉ nhận giá trị đúng dạng, nên không có email, mã, token hay địa chỉ IP.
 
 ## Còn thiếu
-- Đường vào bằng mã và route phát mã không ghi sự kiện (test canh cấm log ở các tệp đó).
+- Đường vào bằng mã và route phát mã không ghi sự kiện (test canh cấm log ở các tệp đó). Số lần sai theo IP băm và số lần vào thành công theo trường vẫn được đếm trong cơ sở dữ liệu (`lan_thu_ma_dang_nhap`), xem theo giờ.
+- Lỗi kết nối tới Data API không được ghi riêng.
 - Lời gọi thẳng tới dịch vụ đăng nhập không đi qua ứng dụng nên không được ghi.
 - Lần bị RLS hoặc hàm SQL từ chối, và lần bị từ chối vì dữ liệu sai hoặc quá giới hạn nghiệp vụ, chưa được ghi.
 - Chưa chuyển nhật ký sang hệ thống riêng để cảnh báo (16.4.3).
