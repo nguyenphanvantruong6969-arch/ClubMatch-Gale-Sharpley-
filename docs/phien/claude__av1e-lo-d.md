@@ -12,8 +12,8 @@ Coordinator session reviews and merges; never merge here.
 - [ ] PR4: level 3, SSDF and ISO 27001 mapping
 
 ## Current state
-- #218 and #222 merged. Open: security event logging (16.3.x), rows stay mot_phan.
-- Blocked: logging in vao/actions.ts and the code-issuing route (guard tests forbid console there); not changed.
+- #218, #222, #223 merged. Open: level 3 documents + SSDF / ISO 27001 mapping (last planned PR of lot D).
+- Rows still open in lot D need code, provider settings or an exception decision by Truong.
 
 ## Decisions and gotchas
 - Patch deadlines (7/14/90 days) and monthly updates are defaults; Truong can change them.
@@ -22,7 +22,7 @@ Coordinator session reviews and merges; never merge here.
 
 ## Next steps
 1. CI green, message the coordinator.
-2. PR4: level 3, SSDF and ISO 27001 mapping.
+2. After PR4 merges: report the remaining rows to the coordinator.
 
 ## Files touched
 - docs/bao_mat/{KIEM_DU_LIEU,XAC_THUC,PHAN_QUYEN,THU_VIEN}.md, ASVS_5_0.csv, CHUAN.md
@@ -34,3 +34,4 @@ Coordinator session reviews and merges; never merge here.
 | 2026-12-26 | Sonnet | PR1 level 1 | |
 | 2026-12-26 | Sonnet | #218 merged; opened the next small PR | |
 | 2026-12-26 | Sonnet | security event log PR | |
+| 2026-12-26 | Sonnet | level 3 documents and mapping PR | |

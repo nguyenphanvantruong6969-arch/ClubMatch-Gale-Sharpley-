@@ -27,3 +27,8 @@ Base64 và nội dung JWT tính như dữ liệu rõ.
 
 ## Chưa thực hiện đúng (ASVS 14.2.4)
 Việc tự xoá theo bảng thời hạn đang tắt (`DON_DU_LIEU` chưa bật), nên dữ liệu hết hạn vẫn còn.
+
+## Tối thiểu hoá khi xử lý (ASVS 11.7.2)
+- Truy vấn chỉ chọn cột cần; mã cá nhân không được lưu, chỉ bản băm; danh sách mã chỉ hiện 4 ký tự cuối.
+- Bản xuất nghiên cứu khử định danh ngay trong cơ sở dữ liệu. Gói tự kiểm khử định danh trong hàm Python (hàm này nhận dữ liệu thật) trước khi được lưu.
+- Dữ liệu trong bộ nhớ của hàm chỉ tồn tại trong một yêu cầu; chưa có biện pháp xoá bộ nhớ chủ động.

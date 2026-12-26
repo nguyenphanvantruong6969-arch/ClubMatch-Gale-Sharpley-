@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D, phần mức 3 và đối chiếu (web): tài liệu
+
+- `docs/bao_mat/`: tính năng trình duyệt và tài nguyên ngoài, yếu tố ngữ cảnh, kiểm kê và kế hoạch mật mã, thời gian chờ từng dịch vụ, thư viện và chức năng rủi ro, đối chiếu SSDF 1.1 và Phụ lục A nhóm 8 của ISO 27001:2022.
+- Tests: `tests/test_av1_tai_lieu.py`.
+
 ## 2026-12-26 — AV1 lô D (web): ghi sự kiện bảo mật
 
 - Đăng nhập qua email và Google, đăng xuất, đóng phiên, lần bị từ chối quyền ở trang và route, yêu cầu từ trang khác, gọi cron sai bí mật: mỗi sự kiện một dòng JSON trong log máy chủ, không email, mã, token hay IP. `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`, `docs/bao_mat/NHAT_KY.md`.

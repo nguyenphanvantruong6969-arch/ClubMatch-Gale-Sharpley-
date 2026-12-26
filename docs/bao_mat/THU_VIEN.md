@@ -33,3 +33,23 @@ Lỗ hổng trung bình và thấp được xem ở lần cập nhật hằng th
 
 ## Ngoại lệ đang mở
 Không có.
+
+## Thư viện rủi ro (ASVS 15.1.4)
+| Gói | Vì sao coi là rủi ro | Dùng ở đâu |
+|---|---|---|
+| `pdf-lib`, `@pdf-lib/fontkit` | bản phát hành mới nhất từ 2021 và 2020 | tạo phiếu mã PDF ở máy chủ; không đọc PDF của người dùng |
+| `@neon/auth` | phiên bản 0.x, giữ việc đăng nhập | đăng nhập, phiên |
+| `web-push` | xử lý khoá và gọi ra địa chỉ do trình duyệt cấp; đang ở bản cũ hơn bản chính mới | thông báo đẩy |
+| `openpyxl` (Python) | đọc và ghi tệp Excel | đọc bảng dựng từ dữ liệu của trường |
+| `posthog-js` | chạy trong trình duyệt của học sinh | đo lường, lỗi |
+
+## Chức năng nguy hiểm (ASVS 15.1.5)
+| Chức năng | Ở đâu |
+|---|---|
+| Chạy SQL bỏ qua RLS (`service_role`) | `web/src/lib/db/admin.ts` và nơi gọi |
+| Hàm SQL quyền cao (`SECURITY DEFINER`) | `web/neon/migrations/` |
+| Nhận và phát lại tệp người dùng tải lên | `web/src/lib/media/`, `web/src/lib/lam_bai/` |
+| Phân tích CSV, JSON người dùng đưa vào | `web/src/lib/thanh_vien/csv.ts`, `web/src/lib/thu_thach/` |
+| Chèn HTML trực tiếp (mã QR do máy chủ sinh) | `web/src/app/[locale]/a/[org]/thanh-vien/page.tsx` |
+| Chạy động cơ Python trên dữ liệu của trường | `web/api/` |
+| Gọi tới địa chỉ do trình duyệt cấp | `web/src/lib/thong_bao/` |

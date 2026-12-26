@@ -39,8 +39,36 @@ Khoá công khai (`NEXT_PUBLIC_*`, khoá PostHog chỉ ghi) không phải bí m�
 | Mật khẩu của tài khoản bóng | scrypt (N 16384, r 16, p 1) | muối 16 byte mỗi bản | mã cá nhân ở Neon Auth |
 | Nhật ký kiểm toán | SHA-256 nối chuỗi | không | phát hiện sửa nhật ký |
 | Cam kết hạt giống, băm kết quả, khử định danh | SHA-256 kèm muối 256 bit | muối trong cơ sở dữ liệu | công bằng, ẩn danh |
-| Thông báo đẩy | ECDSA P-256 (VAPID), mã hoá theo chuẩn Web Push | `VAPID_PRIVATE_KEY` | nội dung thông báo |
+| Thông báo đẩy | ECDSA P-256 (VAPID), mã hoá theo chuẩn Web Push (ECDH P-256, AES-128-GCM) | `VAPID_PRIVATE_KEY` | nội dung thông báo |
 | Bản sao lưu | GPG AES-256 | `BACKUP_PASSPHRASE` | toàn bộ dữ liệu |
 | Số ngẫu nhiên | CSPRNG của Node và Postgres | | nonce, mã, hạt giống |
 
 Không dùng khoá nào ở trên cho việc khác ngoài cột "Việc". Thứ tự câu hỏi và cách chọn biến thể trong thử thách dùng `random()` của Postgres, không phải việc mật mã.
+
+## Dò mọi chỗ dùng mật mã (ASVS 11.1.3)
+`tests/test_av1_tai_lieu.py` quét mã web, mã Python của động cơ được đóng gói và các migration; một tệp mới có lời gọi mật mã quen thuộc, hoặc một hàm băm mới trong migration, mà không có trong bảng dưới thì test đỏ. Test dò theo tên hàm nên không thấy mọi cách gọi, và không soát cách dùng mới trong tệp đã liệt kê.
+
+| Tệp | Dùng |
+|---|---|
+| `web/src/lib/ma_ca_nhan/ma.ts` | số ngẫu nhiên, HMAC-SHA256, so sánh thời gian hằng |
+| `web/src/lib/ma_ca_nhan/vao.ts` | HMAC-SHA256 địa chỉ IP |
+| `web/src/lib/ma_ca_nhan/mat_khau.ts` | scrypt |
+| `web/src/app/[locale]/vao/actions.ts` | số ngẫu nhiên nhận thiết bị |
+| `web/src/lib/bao_mat/csp.ts` | nonce |
+| `web/src/lib/lam_bai/api.ts` | UUID cho đường dẫn tệp |
+| `web/src/lib/phan_bo/ket_qua.ts` | SHA-256 đầu vào |
+| `web/src/components/tu_kiem/KiemCamKet.tsx` | SHA-256 kiểm cam kết ở trình duyệt |
+| `web/src/app/api/cron/thong-bao/route.ts` | khoá VAPID |
+| `web/api/engine/run.py`, `web/api/phan_bo/chay.py` | SHA-256 băm kết quả |
+
+Động cơ đóng gói từ gốc kho: `rbda_priority_pipeline`, `phuong_an_xep`, `fa_bien_ban` (SHA-256); `ma_tra_cuu` (số ngẫu nhiên); `tai_khoan`, `api_dang_ky` (PBKDF2, thuộc tài khoản của kiosk, web không gọi); `api_xuat` (so sánh thời gian hằng).
+
+Migration: `sha256` (cam kết, chuỗi nhật ký, khử định danh), `md5` (chỉ còn trong định nghĩa cũ đã bị migration sau thay; không hàm đang chạy nào dùng), `gen_random_uuid` (nguồn ngẫu nhiên).
+
+## Kế hoạch chuyển thuật toán (ASVS 11.1.4)
+| Thuật toán | Trước máy tính lượng tử | Việc sẽ làm |
+|---|---|---|
+| SHA-256, HMAC-SHA256, HKDF, AES-256, AES-128-GCM (thông báo đẩy), scrypt | còn an toàn với cỡ khoá hiện tại | giữ |
+| EdDSA (token), ECDSA P-256 (VAPID), ECDH P-256 (mã hoá thông báo đẩy), trao đổi khoá TLS | bị ảnh hưởng | chuyển khi Neon, trình duyệt và Vercel hỗ trợ thuật toán hậu lượng tử đã chuẩn hoá (ML-KEM, ML-DSA) |
+
+Thời hạn theo dõi theo NIST IR 8547 (đang là dự thảo, mốc xa nhất 2035). Xem lại mỗi năm cùng lịch đổi khoá. Mã băm cá nhân có số phiên bản pepper; đổi thuật toán băm mã thì phải phát lại mã.
