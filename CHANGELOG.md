@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 (web): rời trường cuối cùng thì đóng mọi phiên
+
+- Người không còn là thành viên đang hoạt động ở trường nào bị xoá mọi phiên đăng nhập. Migration `20261229120000_av1_dong_phien_khi_roi.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_dong_phien.py`.
+
 ## 2026-12-26 — AV1 lô C (web): báo khi có cách đăng nhập mới
 
 - Tài khoản có sẵn được thêm cách đăng nhập thì chủ tài khoản nhận một thông báo và một thư (cách đăng nhập có trước khi migration chạy thì không báo; thư không mang tên hiển thị). Migration `20261229110000_av1_bao_lien_ket.sql` đã chạy trên Neon chính ngày 26/12/2026.
