@@ -9,13 +9,15 @@ import {
 } from "@simplewebauthn/server";
 import type { SqlDichVu } from "../db/admin";
 import type { Kq } from "../db/rest";
-import { bamMaDuPhong, chuanMa, taoMaDuPhong } from "./bi_mat";
+import { bamMaDuPhong, chuanMa, sha256Hex, taoMaDuPhong } from "./bi_mat";
 
 export interface NguCanh {
   uid: string;
   email: string;
   /** SHA-256 hex của bằng chứng ứng với phiên đang dùng. */
   phien: string;
+  /** SHA-256 hex của token phiên (trùng `token` trong danh sách phiên), để đóng phiên thì bỏ được bản ghi. */
+  tokenBam: string;
   sql: SqlDichVu;
   rp: { rpID: string; origin: string; ten: string };
 }
@@ -39,6 +41,12 @@ async function goi<T>(c: NguCanh, ham: string, ...tham: unknown[]): Promise<Kq<T
   } catch {
     return that("khong_ket_noi");
   }
+}
+
+/** Sau mỗi lần ghi bằng chứng: gắn nó với phiên. Lỗi ở đây không mở thêm quyền (phiên đóng thì cookie cũng hết dùng được). */
+async function ganPhien<T>(c: NguCanh, r: Kq<T>): Promise<Kq<T>> {
+  if (r.ok) await goi(c, "pk_gan_phien", c.uid, c.phien, c.tokenBam);
+  return r;
 }
 
 export const docTrangThai = (c: NguCanh): Promise<Kq<TrangThai>> => goi<TrangThai>(c, "pk_trang_thai", c.uid, c.phien);
@@ -84,8 +92,8 @@ export async function hoanTatDangKy(c: NguCanh, traLoi: RegistrationResponseJSON
   }
   if (!kq.verified) return that("pk_khong_xac_nhan_duoc");
   const { credential, credentialDeviceType } = kq.registrationInfo;
-  return goi<null>(c, "pk_them_khoa", c.uid, c.phien, credential.id, Buffer.from(credential.publicKey).toString("base64url"),
-    credential.counter, credentialDeviceType === "multiDevice" ? "dong_bo" : "thiet_bi", credential.transports ?? [], tenChuan);
+  return ganPhien(c, await goi<null>(c, "pk_them_khoa", c.uid, c.phien, credential.id, Buffer.from(credential.publicKey).toString("base64url"),
+    credential.counter, credentialDeviceType === "multiDevice" ? "dong_bo" : "thiet_bi", credential.transports ?? [], tenChuan));
 }
 
 export async function batDauXacNhan(c: NguCanh): Promise<Kq<PublicKeyCredentialRequestOptionsJSON>> {
@@ -120,7 +128,7 @@ export async function hoanTatXacNhan(c: NguCanh, traLoi: AuthenticationResponseJ
   } catch {
     return that("pk_khong_xac_nhan_duoc");
   }
-  return goi<null>(c, "pk_xac_nhan", c.uid, c.phien, k.credential_id, k.counter, dem);
+  return ganPhien(c, await goi<null>(c, "pk_xac_nhan", c.uid, c.phien, k.credential_id, k.counter, dem));
 }
 
 export function doiTen(c: NguCanh, id: string, ten: unknown): Promise<Kq<null>> {
@@ -139,10 +147,13 @@ export async function taoMa(c: NguCanh): Promise<Kq<string[]>> {
   return r.ok ? xong(ma) : (r as Kq<never>);
 }
 
-export function dungMa(c: NguCanh, ma: unknown): Promise<Kq<null>> {
+export async function dungMa(c: NguCanh, ma: unknown): Promise<Kq<null>> {
   const m = typeof ma === "string" ? chuanMa(ma) : null;
   // Mã sai dạng cũng tính một lần thử ở SQL, để không dò được dạng mã miễn phí.
-  return goi<null>(c, "pk_dung_ma", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32));
+  return ganPhien(c, await goi<null>(c, "pk_dung_ma", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32)));
 }
+
+export const dongPhien = (c: NguCanh, token: string): Promise<Kq<null>> => goi<null>(c, "pk_dong_phien", c.uid, sha256Hex(token));
+export const dongPhienKhac = (c: NguCanh): Promise<Kq<null>> => goi<null>(c, "pk_dong_phien_khac", c.uid, c.phien);
 
 export const xoaBangChung = (c: NguCanh): Promise<Kq<null>> => goi<null>(c, "pk_xoa_bang_chung", c.uid, c.phien);

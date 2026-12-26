@@ -4145,7 +4145,7 @@
     "dungLan": "Last used {ngay}.",
     "doiTen": "Rename",
     "go": "Remove",
-    "goHoi": "Remove this passkey from the account?",
+    "goHoi": "Remove this passkey from the account? The old recovery codes stop working too.",
     "goCuoi": "This is the only passkey. Removing it also cancels the recovery codes.",
     "goChac": "Remove passkey",
     "thoi": "Keep it",

@@ -108,13 +108,13 @@ def test_bang_chung_het_han_sau_tam_gio(pg):  # noqa: F811
     assert dong[1] == "28800" and json.loads(dong[2])["data"]["da_xac_nhan"] is False
 
 
-def test_go_khoa_bo_bang_chung_phien_khac_va_ma_khi_het_khoa(pg):  # noqa: F811
+def test_go_khoa_bo_bang_chung_phien_khac_va_moi_ma(pg):  # noqa: F811
     go = "select app.pk_go_khoa('%s', '%s', id)::text from public.passkey where credential_id = '%s';"
     tt1, tt2 = _goi("pk_trang_thai", P1), _goi("pk_trang_thai", P2)
     r = _chay(pg, _them(), _them(cred=CRED2), _goi("pk_xac_nhan", P2, CRED, "0", "1"),
               "select app.pk_tao_ma('%s', '%s', array['%s'])::text;" % (U["c1"], P1, "aa" * 32),
               go % (U["c1"], P1, CRED), tt1, tt2, go % (U["c1"], P1, CRED2), tt1)
-    assert r[5]["data"]["da_xac_nhan"] is True and r[6]["data"]["da_xac_nhan"] is False and r[5]["data"]["so_ma_con"] == 1
+    assert r[5]["data"]["da_xac_nhan"] is True and r[6]["data"]["da_xac_nhan"] is False and r[5]["data"]["so_ma_con"] == 0
     assert r[8]["data"] == {**r[8]["data"], "khoa": [], "so_ma_con": 0, "da_xac_nhan": False}
 
 
@@ -166,3 +166,24 @@ def test_xoa_tai_khoan_thi_xoa_ca_passkey(pg):  # noqa: F811
                            % ("00000000-0000-0000-0000-00000000abcd", "00000000-0000-0000-0000-00000000abcd", CRED,
                               "00000000-0000-0000-0000-00000000abcd"))
     assert rc == 0 and out == "0", err
+
+
+def test_khong_phai_can_bo_thi_csdl_khong_nhan_khoa(pg):  # noqa: F811
+    (r,) = _chay(pg, _them(user="s1"))
+    assert _ma(r) == "khong_du_quyen"
+
+
+def test_transports_chi_giu_gia_tri_biet_truoc(pg):  # noqa: F811
+    them = _them().replace("'{internal}'", "'{internal,internal,la,usb}'")
+    _, tt = _chay(pg, them, _goi("pk_trang_thai", P1))
+    assert sorted(tt["data"]["khoa"][0]["transports"]) == ["internal", "usb"]
+
+
+def test_dong_phien_bo_bang_chung_cua_phien_do(pg):  # noqa: F811
+    t1, t2 = "aa" * 32, "bb" * 32
+    lenh = [_them(), _goi("pk_gan_phien", P1, t1), _goi("pk_xac_nhan", P2, CRED, "0", "1"), _goi("pk_gan_phien", P2, t2)]
+    tt1, tt2 = _goi("pk_trang_thai", P1), _goi("pk_trang_thai", P2)
+    r = _chay(pg, *lenh, _goi("pk_dong_phien", t2), tt1, tt2)
+    assert r[5]["data"]["da_xac_nhan"] is True and r[6]["data"]["da_xac_nhan"] is False
+    r = _chay(pg, *lenh, _goi("pk_dong_phien_khac", P2), tt1, tt2)
+    assert r[5]["data"]["da_xac_nhan"] is False and r[6]["data"]["da_xac_nhan"] is True

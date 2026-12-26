@@ -4145,7 +4145,7 @@
     "dungLan": "Dùng gần nhất ngày {ngay}.",
     "doiTen": "Đổi tên",
     "go": "Gỡ",
-    "goHoi": "Gỡ passkey này khỏi tài khoản?",
+    "goHoi": "Gỡ passkey này khỏi tài khoản? Mã khôi phục cũ cũng hết hiệu lực.",
     "goCuoi": "Đây là passkey duy nhất. Gỡ xong, mã khôi phục cũng hết hiệu lực.",
     "goChac": "Gỡ passkey",
     "thoi": "Giữ nguyên",

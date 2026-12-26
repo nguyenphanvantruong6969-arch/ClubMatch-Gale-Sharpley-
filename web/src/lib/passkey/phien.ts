@@ -23,6 +23,8 @@ export async function nguCanhPasskey(): Promise<NguCanh | null> {
       uid,
       email: emailTrongToken(token),
       phien: sha256Hex(bangChung(cookiePhien, env.secret)),
+      // Cookie phiên là `<token>.<chữ ký>`. Bằng chứng dùng cả hai (người chỉ biết token không tính được).
+      tokenBam: sha256Hex(cookiePhien.split(".")[0]),
       sql: sqlDichVu(),
       rp: rpTuMoiTruong(),
     };

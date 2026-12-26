@@ -35,7 +35,7 @@ function csdl(opts: { canBo?: boolean; daXacNhan?: boolean } = {}) {
     }
     return ok();
   });
-  const c: pk.NguCanh = { uid: UID, email: "gv@vi-du.test", phien: "ab".repeat(32), sql: sql as never, rp: RP };
+  const c: pk.NguCanh = { uid: UID, email: "gv@vi-du.test", phien: "ab".repeat(32), tokenBam: "cd".repeat(32), sql: sql as never, rp: RP };
   return { c, goi, khoa };
 }
 const ma = (r: { ok: boolean; errors: { code: string }[] }) => (r.ok ? null : r.errors[0].code);
@@ -116,7 +116,8 @@ describe("PK1: xác nhận", () => {
   it("chữ ký đúng: ghi qua pk_xac_nhan với số đếm cũ và mới", async () => {
     const x = await sanSang();
     expect(ma(await xacNhan(x))).toBeNull();
-    expect(x.goi.at(-1)).toEqual(["pk_xac_nhan", [UID, x.c.phien, x.may.id, 0, 1]]);
+    expect(x.goi.at(-2)).toEqual(["pk_xac_nhan", [UID, x.c.phien, x.may.id, 0, 1]]);
+    expect(x.goi.at(-1)).toEqual(["pk_gan_phien", [UID, x.c.phien, x.c.tokenBam]]);
   });
   it.each<[string, Sai]>([
     ["sai origin", { origin: "https://ke-gian.test" }],

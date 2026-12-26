@@ -14,8 +14,20 @@ import type { Kq } from "@/lib/db/rest";
 
 export type KhoaHien = { id: string; ten: string; loai: "thiet_bi" | "dong_bo"; tu: string; dung: string | null };
 
+/** Máy chủ báo trang đang cũ (bằng chứng hết hạn, khoá đã đổi ở nơi khác): đọc lại để hiện đúng nút. */
+const TRANG_CU = ["pk_can_xac_nhan", "pk_khong_tim_thay", "pk_chua_co_khoa"];
+
 /** Lỗi của trình duyệt khi người dùng đóng hộp thoại, hoặc thiết bị đã có khoá. */
-const maTrinhDuyet = (e: unknown): string => {
+class LoiHop extends Error {
+  constructor(readonly goc: unknown) {
+    super();
+  }
+}
+const trongHop = <T,>(p: Promise<T>): Promise<T> => p.catch((e) => Promise.reject(new LoiHop(e)));
+const maLoi = (loi: unknown): string => {
+  // Không phải từ hộp passkey thì là mạng hoặc máy chủ.
+  if (!(loi instanceof LoiHop)) return "khong_ket_noi";
+  const e = loi.goc;
   const n = (e as { name?: string } | null)?.name;
   return n === "NotAllowedError" || n === "AbortError" ? "pk_dong_hop" : n === "InvalidStateError" ? "pk_khoa_da_co" : "pk_trinh_duyet";
 };
@@ -37,13 +49,12 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
     setLoi(null);
     try {
       const r = await lam();
-      if (!r.ok) setLoi(r.errors[0]?.code ?? "loi_chung");
-      else {
-        xong?.();
-        router.refresh();
-      }
+      const code = r.ok ? null : r.errors[0]?.code ?? "loi_chung";
+      setLoi(code);
+      if (!code) xong?.();
+      if (!code || TRANG_CU.includes(code)) router.refresh();
     } catch (e) {
-      setLoi(maTrinhDuyet(e));
+      setLoi(maLoi(e));
     }
     setDang(null);
   }
@@ -51,13 +62,13 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
   const them = () => chay("them", async () => {
     const o = await batDauDangKyAction();
     if (!o.ok || !o.data) return o;
-    return hoanTatDangKyAction(await startRegistration({ optionsJSON: o.data }), ten);
+    return hoanTatDangKyAction(await trongHop(startRegistration({ optionsJSON: o.data })), ten);
   }, () => setTen(""));
 
   const xacNhan = () => chay("xacNhan", async () => {
     const o = await batDauXacNhanAction();
     if (!o.ok || !o.data) return o;
-    return hoanTatXacNhanAction(await startAuthentication({ optionsJSON: o.data }));
+    return hoanTatXacNhanAction(await trongHop(startAuthentication({ optionsJSON: o.data })));
   });
 
   return (
@@ -105,7 +116,7 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
                 <div>
                   <p>{t.giu(khoa.length === 1 ? "goCuoi" : "goHoi")}</p>
                   <p className="row-actions">
-                    <NutGui type="button" className="btn btn-secondary" dang={dang === "go"} onClick={() => void chay("go", () => goKhoaAction(k.id), () => setSua(null))}>{t.giu("goChac")}</NutGui>
+                    <NutGui type="button" className="btn btn-secondary" dang={dang === "go"} onClick={() => void chay("go", () => goKhoaAction(k.id), () => { setSua(null); setMaMoi(null); })}>{t.giu("goChac")}</NutGui>
                     <button type="button" className="link-btn" onClick={() => setSua(null)}>{t.giu("thoi")}</button>
                   </p>
                 </div>

@@ -14,7 +14,8 @@ create table if not exists public.passkey (
   public_key    text not null check (public_key ~ '^[A-Za-z0-9_-]+$' and char_length(public_key) <= 4000),
   counter       bigint not null default 0 check (counter >= 0),
   loai          text not null check (loai in ('thiet_bi', 'dong_bo')),
-  transports    text[] not null default '{}',
+  transports    text[] not null default '{}'
+                check (cardinality(transports) <= 7 and transports <@ array['ble', 'cable', 'hybrid', 'internal', 'nfc', 'smart-card', 'usb']),
   ten           text not null check (char_length(ten) between 1 and 60),
   tao_luc       timestamptz not null default now(),
   dung_luc      timestamptz
@@ -33,6 +34,8 @@ create index if not exists passkey_thach_nguoi on public.passkey_thach (user_id)
 
 create table if not exists public.passkey_bang_chung (
   ban_bam bytea primary key check (octet_length(ban_bam) = 32),
+  -- SHA-256 của token phiên, chỉ để bỏ bản ghi khi phiên bị đóng từ trang phiên đăng nhập.
+  token_bam bytea check (octet_length(token_bam) = 32),
   user_id uuid not null references neon_auth."user" (id) on delete cascade,
   het_luc timestamptz not null,
   tao_luc timestamptz not null default now()
@@ -108,13 +111,19 @@ as $$
   on conflict (ban_bam) do update set user_id = excluded.user_id, het_luc = excluded.het_luc, tao_luc = now();
 $$;
 
+create or replace function app.pk_la_can_bo(p_user uuid) returns boolean
+language sql stable set search_path = ''
+as $$
+  select exists (select 1 from public.membership m where m.user_id = p_user and m.status = 'active'
+                   and m.role in ('school_admin', 'club_staff', 'homeroom'))
+      or exists (select 1 from public.platform_admin a where a.user_id = p_user)
+$$;
+
 create or replace function app.pk_trang_thai(p_user uuid, p_phien text) returns jsonb
 language sql stable set search_path = ''
 as $$
   select app.pk_ok(jsonb_build_object(
-    'can_bo', exists (select 1 from public.membership m where m.user_id = p_user and m.status = 'active'
-                        and m.role in ('school_admin', 'club_staff', 'homeroom'))
-              or exists (select 1 from public.platform_admin a where a.user_id = p_user),
+    'can_bo', app.pk_la_can_bo(p_user),
     'da_xac_nhan', app.pk_da_xac_nhan(p_user, p_phien),
     'so_ma_con', (select count(*) from public.passkey_ma_du_phong d where d.user_id = p_user and d.dung_luc is null),
     'khoa', coalesce((select jsonb_agg(jsonb_build_object('id', k.id, 'ten', k.ten, 'loai', k.loai, 'tao_luc', k.tao_luc,
@@ -154,11 +163,15 @@ declare
   v_n integer;
 begin
   perform app.pk_khoa_nguoi(p_user);
+  -- Vai trò có thể vừa bị gỡ sau bước đầu: CSDL mới là ranh giới.
+  if not app.pk_la_can_bo(p_user) then return app.pk_loi('khong_du_quyen'); end if;
   select count(*) into v_n from public.passkey where user_id = p_user;
   if v_n > 0 and not app.pk_da_xac_nhan(p_user, p_phien) then return app.pk_loi('pk_can_xac_nhan'); end if;
   if v_n >= 10 then return app.pk_loi('pk_qua_nhieu_khoa'); end if;
   insert into public.passkey (user_id, credential_id, public_key, counter, loai, transports, ten)
-  values (p_user, p_credential_id, p_public_key, p_counter, p_loai, coalesce(p_transports, '{}'), p_ten)
+  values (p_user, p_credential_id, p_public_key, p_counter, p_loai,
+          array(select distinct x from unnest(p_transports) x
+                 where x in ('ble', 'cable', 'hybrid', 'internal', 'nfc', 'smart-card', 'usb')), p_ten)
   on conflict (credential_id) do nothing;
   if not found then return app.pk_loi('pk_khoa_da_co'); end if;
   perform app.pk_ghi_bang_chung(p_user, p_phien);
@@ -188,7 +201,8 @@ begin
   return app.pk_ok();
 end $$;
 
--- Gỡ một khoá: bằng chứng của các phiên khác hết hiệu lực (có thể đã lấy bằng khoá bị gỡ). Gỡ khoá cuối thì bỏ luôn mã.
+-- Gỡ một khoá: bằng chứng của các phiên khác và mọi mã khôi phục hết hiệu lực (người giữ khoá bị gỡ có thể đã lấy
+-- chúng). Gỡ khoá cuối thì bỏ luôn bằng chứng của phiên này.
 create or replace function app.pk_go_khoa(p_user uuid, p_phien text, p_id uuid) returns jsonb
 language plpgsql set search_path = ''
 as $$
@@ -198,8 +212,8 @@ begin
   delete from public.passkey where id = p_id and user_id = p_user;
   if not found then return app.pk_loi('pk_khong_tim_thay'); end if;
   delete from public.passkey_bang_chung where user_id = p_user and ban_bam <> decode(p_phien, 'hex');
+  delete from public.passkey_ma_du_phong where user_id = p_user;
   if not exists (select 1 from public.passkey where user_id = p_user) then
-    delete from public.passkey_ma_du_phong where user_id = p_user;
     delete from public.passkey_bang_chung where user_id = p_user;
   end if;
   return app.pk_ok();
@@ -230,6 +244,32 @@ begin
    where user_id = p_user and ma_bam = decode(p_bam, 'hex') and dung_luc is null;
   if not found then return app.pk_loi('pk_ma_sai'); end if;
   perform app.pk_ghi_bang_chung(p_user, p_phien);
+  return app.pk_ok();
+end $$;
+
+create or replace function app.pk_gan_phien(p_user uuid, p_phien text, p_token_bam text) returns jsonb
+language plpgsql set search_path = ''
+as $$
+begin
+  update public.passkey_bang_chung set token_bam = decode(p_token_bam, 'hex')
+   where user_id = p_user and ban_bam = decode(p_phien, 'hex');
+  return app.pk_ok();
+end $$;
+
+-- Phiên bị đóng từ trang phiên đăng nhập: đóng một phiên, hoặc mọi phiên trừ phiên đang dùng.
+create or replace function app.pk_dong_phien(p_user uuid, p_token_bam text) returns jsonb
+language plpgsql set search_path = ''
+as $$
+begin
+  delete from public.passkey_bang_chung where user_id = p_user and token_bam = decode(p_token_bam, 'hex');
+  return app.pk_ok();
+end $$;
+
+create or replace function app.pk_dong_phien_khac(p_user uuid, p_phien text) returns jsonb
+language plpgsql set search_path = ''
+as $$
+begin
+  delete from public.passkey_bang_chung where user_id = p_user and ban_bam <> decode(p_phien, 'hex');
   return app.pk_ok();
 end $$;
 
