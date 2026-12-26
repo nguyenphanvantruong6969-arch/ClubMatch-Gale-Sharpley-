@@ -83,7 +83,7 @@ export default async function Page({ params, searchParams }: {
             {x.gv_da_ghi ? <p>{t.ghep((t, l) => t("gvDaGhi", { ngay: ngayHien(x.ngay, l) }))}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>
                 {chung}
-                <div className="table-wrap bang-du bang-dd">
+                <div className="table-wrap bang-du bang-dd" tabIndex={0}>
                   <table className="progress-table">
                     <caption className="visually-hidden">{t.giu("diemDanhHo")}</caption>
                     <thead>

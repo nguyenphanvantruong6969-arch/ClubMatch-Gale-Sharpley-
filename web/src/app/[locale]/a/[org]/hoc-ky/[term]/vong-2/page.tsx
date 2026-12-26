@@ -132,7 +132,7 @@ export default async function Page({ params, searchParams }: {
             {!moi ? <p className="muted">{b.giu("admin.chuaXep")}</p> : (
               <>
                 <p>{b.ghep((b, l) => b("admin.lanMoi", { luc: fmt(moi.created_at, l), xep: moi.stats.da_xep, chua: moi.stats.chua_xep }))}</p>
-                <div className="table-wrap">
+                <div className="table-wrap" tabIndex={0}>
                   <table className="progress-table">
                     <caption className="visually-hidden">{b.giu("admin.xemTruoc")}</caption>
                     <thead><tr><th scope="col">{b.giu("admin.cotHocSinh")}</th><th scope="col">{b.giu("admin.cotBuoi")}</th><th scope="col">{b.giu("admin.cotKetQua")}</th></tr></thead>

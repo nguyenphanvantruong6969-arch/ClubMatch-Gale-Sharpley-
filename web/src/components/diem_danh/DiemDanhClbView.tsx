@@ -7,7 +7,7 @@ import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { xoaBuoiHoAction } from "@/app/[locale]/cong-cu-clb/actions";
 import KhoiBuoiNghi, { BuoiDaNghi } from "@/components/cong_cu_clb/KhoiBuoiNghi";
 import { coBuoi } from "@/lib/phan_bo/buoi_nghi";
-import { ngayToi as ngayKe } from "@/lib/hoc_sinh/trang_chu";
+import { ngayToiBoNghi } from "@/lib/hoc_sinh/trang_chu";
 import NhatKyBuoi from "@/components/cong_cu_clb/NhatKyBuoi";
 import { BUOI_MAX, ngayThu, type BanCanSu, type NhatKy } from "@/lib/phan_bo/cong_cu_clb";
 
@@ -36,9 +36,11 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   // BN1: chỉ khi cơ sở dữ liệu đã có `nghi` (chưa chạy migration thì trang như cũ).
   const dsNghi = nhatKy?.nghi;
   const nghi = dsNghi?.find((x) => x.ngay === ngayChon);
-  const ke = nhatKy?.lich ? ngayKe(nhatKy.lich, new Date()) : null;
+  // NC1: buổi tới bỏ qua ngày nhà trường cho nghỉ (buổi câu lạc bộ tự báo nghỉ vẫn giữ để còn mở lại).
+  const ke = nhatKy?.lich ? ngayToiBoNghi(nhatKy.lich, (dsNghi ?? []).filter((x) => x.chung), new Date()).toi : null;
   const khongCoBuoi = !!dsNghi && !coBuoi(nhatKy!, ngayChon);
   const buoiKe = dsNghi && ke?.loai === "ngay" && ke.ngay !== ngayChon && ke.ngay <= toiDa ? ke.ngay : null;
+  const lienKetKe = buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t.ghep((t, l) => t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, l) }))}</LienKet>;
   const coNghi = !!dsNghi && !khongCoBuoi && ngayChon >= d.hom_nay;
   const soNhan = nhatKy?.so_nhan ?? d.hoc_sinh.length;
   const anBuoi = <>{chung}{an("ngay", ngayChon)}{an("trang", "buoi")}</>;
@@ -68,14 +70,17 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
               </form>
             </details>
           </div>
-          {((khongCoBuoi && !nghi) || buoiKe) && (
+          {((khongCoBuoi && !nghi) || (lienKetKe && !nghi?.chung)) && (
             <p>
               {khongCoBuoi && !nghi && <>{t.giu("khongCoBuoi")}{" "}</>}
-              {buoiKe && <LienKet className="cham" href={`?ngay=${buoiKe}`}>{t.ghep((t, l) => t(dsNghi?.some((x) => x.ngay === buoiKe) ? "buoiKeNghi" : "buoiKe", { ngay: ngayThu(buoiKe, l) }))}</LienKet>}
+              {lienKetKe}
             </p>
           )}
           {nghi ? (
-            <BuoiDaNghi locale={locale} nghi={nghi} clb={d.clb.name} soNhan={soNhan} homNay={d.hom_nay} an={anBuoi} />
+            <>
+              <BuoiDaNghi locale={locale} nghi={nghi} clb={d.clb.name} soNhan={soNhan} homNay={d.hom_nay} an={anBuoi} />
+              {nghi.chung && lienKetKe && <p>{lienKetKe}</p>}
+            </>
           ) : (
           <>
           {ngayToi ? <p className="muted">{t.giu("ngayToi")}</p> : (
@@ -91,7 +96,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           )}
           <form action={luuDiemDanhAction}>
             {chung}{an("ngay", ngayChon)}
-            <div className="table-wrap bang-du bang-dd">
+            <div className="table-wrap bang-du bang-dd" tabIndex={0}>
               <table className="progress-table">
                 <caption className="visually-hidden">{t.giu("ghiTieuDe")}</caption>
                 <thead>

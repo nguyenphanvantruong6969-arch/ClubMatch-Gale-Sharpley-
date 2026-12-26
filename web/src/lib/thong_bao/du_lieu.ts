@@ -8,13 +8,13 @@ export type LoaiThongBao = "bien_nhan_nop" | "nhac_han_48h" | "nhac_han_6h" | "n
   | "khieu_nai_moi" | "khieu_nai_tra_loi" | "danh_sach_san_sang" | "moi_vao_clb" | "loi_moi_huy"
   | "vang_canh_bao" | "tra_cho_vang" | "phu_huynh_lien_ket" | "phu_huynh_bo_lien_ket" | "truong_dang_ky_moi" | "truong_duoc_duyet" | "truong_bi_tu_choi" | "vong_2_mo" | "vong_2_ket_qua" | "khao_sat_tuan3"
   | "co_hoi_2_mo" | "co_hoi_2_ket_qua" | "co_hoi_2_roi_clb" | "co_hoi_2_vao_clb" | "co_hoi_2_con" | "doi_cho_tay" | "thong_bao_clb"
-  | "dang_nhap_thiet_bi_moi" | "ban_can_su" | "nhap_thong_bao_clb" | "su_kien_de_xuat" | "su_kien_duyet" | "su_kien_moi" | "su_kien_huy";
+  | "dang_nhap_thiet_bi_moi" | "ban_can_su" | "nhap_thong_bao_clb" | "su_kien_de_xuat" | "su_kien_duyet" | "su_kien_moi" | "su_kien_huy" | "ngay_nghi" | "ngay_nghi_huy";
 export const LOAI_BIET: readonly LoaiThongBao[] = [
   "bien_nhan_nop", "nhac_han_48h", "nhac_han_6h", "nhac_dang_ky", "ket_qua_cong_bo", "khieu_nai_moi", "khieu_nai_tra_loi",
   "danh_sach_san_sang", "moi_vao_clb", "loi_moi_huy", "vang_canh_bao", "tra_cho_vang", "phu_huynh_lien_ket", "phu_huynh_bo_lien_ket",
   "truong_dang_ky_moi", "truong_duoc_duyet", "truong_bi_tu_choi", "vong_2_mo", "vong_2_ket_qua", "khao_sat_tuan3",
   "co_hoi_2_mo", "co_hoi_2_ket_qua", "co_hoi_2_roi_clb", "co_hoi_2_vao_clb", "co_hoi_2_con", "doi_cho_tay", "thong_bao_clb",
-  "dang_nhap_thiet_bi_moi", "ban_can_su", "nhap_thong_bao_clb", "su_kien_de_xuat", "su_kien_duyet", "su_kien_moi", "su_kien_huy",
+  "dang_nhap_thiet_bi_moi", "ban_can_su", "nhap_thong_bao_clb", "su_kien_de_xuat", "su_kien_duyet", "su_kien_moi", "su_kien_huy", "ngay_nghi", "ngay_nghi_huy",
 ];
 
 export type MucThongBao = {
@@ -45,9 +45,15 @@ export function khoaNoiDung(kind: string): string {
 }
 
 /** Tham số hiển thị: tên học kỳ (rỗng nếu không có) và số lần lưu của biên nhận. */
-export function thamSoNoiDung(m: Pick<MucThongBao, "payload" | "term_name">): { hocKy: string; lan: number } {
+export function thamSoNoiDung(m: Pick<MucThongBao, "payload" | "term_name">): { hocKy: string; lan: number; nghi?: { ten: string; tu: string; den: string } } {
   const v = Number(m.payload?.version);
-  return { hocKy: (m.term_name ?? "").slice(0, 120), lan: Number.isFinite(v) && v > 0 ? Math.trunc(v) : 1 };
+  const { ten, tu, den } = m.payload ?? {};
+  const ngay = (x: unknown): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x);
+  return {
+    hocKy: (m.term_name ?? "").slice(0, 120), lan: Number.isFinite(v) && v > 0 ? Math.trunc(v) : 1,
+    // NC1: tin ngày nghỉ chung kèm tên đợt nghỉ và khoảng ngày.
+    ...(ngay(tu) && ngay(den) && { nghi: { ten: typeof ten === "string" ? ten.slice(0, 100) : "", tu, den } }),
+  };
 }
 
 /** Số trên chuông: quá 99 thì hiện "99+". */

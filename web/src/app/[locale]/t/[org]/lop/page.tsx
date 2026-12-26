@@ -96,7 +96,7 @@ export default async function Page({ params, searchParams }: {
                 {hienThi.length === 0 ? (
                   <ThongBao loai="ok" tieuDe={t.giu("daNopHet")} />
                 ) : (
-                  <div className="table-wrap">
+                  <div className="table-wrap" tabIndex={0}>
                     <table>
                       <thead><tr><th>{t.giu("cotLop")}</th><th>{t.giu("cotTen")}</th><th>{t.giu("cotMa")}</th><th>{t.giu("cotTrangThai")}</th></tr></thead>
                       <tbody>

@@ -1,3 +1,4 @@
+import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -59,7 +60,7 @@ export default async function Page({ params, searchParams }: {
       {flash && "ok" in flash && t.has(`ok.${flash.ok}` as never) && <ThongBao loai="ok" tieuDe={tt.giu(`ok.${flash.ok}`, flash.params)} />}
       {flash && "loi" in flash && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, flash.loi, (k) => h.has(k as never)))} />}
       {!clbs.ok && <ThongBao loai="err" tieuDe={h.ghep((hh, ng) => moTaLoiThuThach(hh as never, t.o(ng) as never, clbs.errors[0], (k) => h.has(k as never)))} />}
-      {dsClb.length === 0 && <p className="muted">{t.giu("ds.chuaCo")}</p>}
+      {dsClb.length === 0 && <EmptyState tieuDe={t.giu("ds.chuaCo")} moTa={t.giu("ds.chuaCoMoTa")} />}
       {dsClb.length > 0 && (
         <ul className="notice-list">
           {dsClb.map((c) => {

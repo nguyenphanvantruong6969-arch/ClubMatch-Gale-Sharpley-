@@ -1,4 +1,5 @@
 import type { Kq, Rest } from "@/lib/db/rest";
+import type { NgayNghi } from "@/lib/lich/ngay_nghi";
 
 /**
  * D2: lịch sinh hoạt CLB dạng iCalendar (RFC 5545) để mở bằng Google Calendar, Apple Calendar, Outlook.
@@ -10,7 +11,7 @@ export const THU = [1, 2, 3, 4, 5, 6, 7] as const;
 const BYDAY = ["", "MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 
 /** BN1: một buổi giáo viên đã báo nghỉ. */
-export type Nghi = { ngay: string; ly_do: string };
+export type Nghi = { ngay: string; ly_do: string; /** NC1: nhà trường cho nghỉ (ly_do là tên đợt nghỉ). */ chung?: boolean };
 export type MucLich = {
   day_id: string; label: string; thu: number; bat_dau: string | null; ket_thuc: string | null;
   club_id: string; club_name: string; vai: "hoc_sinh" | "giao_vien";
@@ -21,7 +22,11 @@ export type LichCuaToi = {
   term: { id: string; name: string }; org: { name: string; slug: string }; tu: string; den: string; muc: MucLich[];
 };
 export type BuoiLich = { day_id: string; label: string; weekday: number | null; thu: number | null; bat_dau: string | null; ket_thuc: string | null };
-export type LichHocKy = { tu: string | null; den: string | null; buoi: BuoiLich[] };
+export type LichHocKy = {
+  tu: string | null; den: string | null; buoi: BuoiLich[];
+  /** NC1: thiếu cả ba khi cơ sở dữ liệu chưa chạy migration (mục ngày nghỉ chung ẩn). */
+  hom_nay?: string; giai_doan?: string; ngay_nghi?: NgayNghi[];
+};
 
 const NGAY = /^\d{4}-\d{2}-\d{2}$/;
 const GIO = /^([01]\d|2[0-3]):[0-5]\d$/;
