@@ -5,6 +5,7 @@ import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
+import { nhaDangBat } from "@/lib/auth/nha_cung_cap";
 import { currentUser } from "@/lib/auth/session";
 import { privateMetadata } from "@/lib/seo";
 import SignInForm from "@/components/SignInForm";
@@ -49,10 +50,10 @@ export default async function Page({
   if (portal) {
     redirect({ href: "org" in portal ? { pathname: portal.route, params: { org: portal.org } } : portal.route, locale });
   }
-  return <Body locale={locale as Locale} signedInEmail={user?.email ?? null} failed={auth_error === "1"} tu={tu && Object.hasOwn(DICH, tu) ? (tu as Tu) : null} />;
+  return <Body locale={locale as Locale} signedInEmail={user?.email ?? null} loi={auth_error === "khac_cach" ? "khac_cach" : auth_error === "1" ? "chung" : null} coMicrosoft={nhaDangBat().includes("microsoft")} tu={tu && Object.hasOwn(DICH, tu) ? (tu as Tu) : null} />;
 }
 
-function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInEmail: string | null; failed: boolean; tu: Tu | null }) {
+function Body({ locale, signedInEmail, loi, coMicrosoft, tu }: { locale: Locale; signedInEmail: string | null; loi: "chung" | "khac_cach" | null; coMicrosoft: boolean; tu: Tu | null }) {
   const t = useTranslations("auth");
   // Bị chuyển tới từ một trang cần đăng nhập thì quay lại đúng trang đó; không thì trang này đưa về cổng theo vai.
   const next = getPathname({ href: tu ? DICH[tu] : "/sign-in", locale });
@@ -60,7 +61,7 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
+        <p className="lede">{t.giu(coMicrosoft ? "ledeMicrosoft" : "lede")}</p>
       </div>
       {tu && !signedInEmail && <p role="status">{t.giu(`tu.${tu}`)}</p>}
       {signedInEmail ? (
@@ -76,7 +77,7 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
         </>
       ) : (
         <>
-          <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} failed={failed} />
+          <SignInForm next={next} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} loi={loi} coMicrosoft={coMicrosoft} />
           <p className="muted small auth-khac">{t.doan((t) => <>{t("coPhieuMa")} <Link href="/vao">{t("vaoBangMa")}</Link></>)}</p>
           <p className="muted small" hidden={tu === "truong"}>{t.doan((t) => <>{t("laQuanTri")} <Link href="/register-school">{t("dangKyTruong")}</Link></>)}</p>
         </>

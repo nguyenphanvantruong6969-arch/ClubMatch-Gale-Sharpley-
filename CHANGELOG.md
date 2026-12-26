@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-26 — DN1 (web): nhi�"�u cách đăng nhập (thêm Microsoft, mặc đ�"�nh tắt)
+
+- `/sign-in` có nút ""Tiếp t�"�c v�"�i Microsoft"" ngay dư�"�i Google khi máy ch�"� đặt `AUTH_MICROSOFT_BAT=1`; chưa đặt thì như cũ. Tên nhà cung cấp g�"�i sang Neon Auth lấy t�"" danh sách cho phép (`lib/auth/nha_cung_cap.ts`), không t�"" yêu cầu.
+- Email đã đăng nhập bằng cách khác (`account_not_linked`, `unable_to_link_account`): câu ch�"� d�"n dùng lại cách cũ, �"� trang đăng nhập và �"� g�"�i ý gắn tài khoản.
+- Gắn tài khoản sau khi vào bằng mã v�"n ch�"� Google. Email Microsoft chưa xác minh không đư�"�c nhận vai hay dòng danh sách (test CSDL). Không có migration, không đ�"�i CSP.
+- Hư�"�ng d�"n: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
+- T�"�p: `web/src/{components/SignInForm.tsx,lib/auth/*,app/[locale]/sign-in/*,app/api/auth/callback/route.ts}`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/dn1_dang_nhap.test.ts`, `web/tests/auth/flows.test.ts`, `tests/test_dn1_email_chua_xac_minh.py`.
+
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
 - `DESIGN.md` mục 8 thêm mười hai luật khoảng cách S1 đến S12 (GitHub Primer, Apple HIG, Meta Astryx, GOV.UK, NN/g), mỗi luật có cách kiểm. Chưa đổi giao diện.

@@ -73,7 +73,7 @@
     },
     "/sign-in": {
       "title": "Sign in",
-      "description": "Sign in with Google or a 6-digit code sent by email."
+      "description": "Sign in to ClubMatch with an account, a 6-digit email code or your personal code."
     },
     "/sign-out": {
       "title": "Sign out",
@@ -1177,7 +1177,8 @@
       "qua_nhieu_ngay_nghi": "A term holds at most {toi_da} periods of days off.",
       "ngay_nghi_da_qua": "This period is over, so nothing needs to change.",
       "khong_co_nguoi_nhan": "There is nobody to notify yet, so the notice is still unsent.",
-      "ngay_nghi_chung": "The school is off that day, so the club cannot change the session."
+      "ngay_nghi_chung": "The school is off that day, so the club cannot change the session.",
+      "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1779,7 +1780,9 @@
   "auth": {
     "title": "Sign in",
     "lede": "Use your Google account or get a 6-digit code by email. No password.",
+    "ledeMicrosoft": "Use your Google or Microsoft account, or get a 6-digit code by email.",
     "google": "Continue with Google",
+    "microsoft": "Continue with Microsoft",
     "or": "or",
     "emailLabel": "Email",
     "emailHint": "We will send a 6-digit code to this address.",
@@ -1789,7 +1792,6 @@
     "codeHint": "If the code has not arrived, check the spam folder.",
     "verify": "Sign in",
     "noCaptcha": "The anti-bot check is not set up on this server.",
-    "googleFailed": "Google sign-in did not work. Try again.",
     "noSchool": "Signed in as {email}, but this account does not belong to a school yet. Enter the school's invite code.",
     "signOutTitle": "Sign out",
     "signOutLede": "Sign out on this device.",
@@ -1815,7 +1817,8 @@
       "captcha_failed": "Verification failed. Reload the page and try again.",
       "rate_limited": "Too many attempts. Wait a few minutes and try again.",
       "not_configured": "Sign-in is not set up on this server.",
-      "failed": "Something went wrong. Try again."
+      "failed": "Something went wrong. Try again.",
+      "account_not_linked": "This way of signing in did not work. Sign in the way you did before."
     },
     "trang": {
       "title": "This page ran into a problem",
@@ -3748,7 +3751,7 @@
     "kyTuLa": "The code has only letters and digits.",
     "nut": "Sign in",
     "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
-    "dangNhapEmail": "Sign in with email or Google"
+    "dangNhapEmail": "Choose another way to sign in"
   },
   "ganTaiKhoan": {
     "tieuDe": "Skip the code next time",

@@ -73,7 +73,7 @@
     },
     "/sign-in": {
       "title": "Đăng nhập",
-      "description": "Đăng nhập bằng Google hoặc mã 6 số gửi qua email."
+      "description": "Đăng nhập ClubMatch bằng tài khoản, mã 6 số gửi qua email hoặc mã cá nhân."
     },
     "/sign-out": {
       "title": "Đăng xuất",
@@ -1177,7 +1177,8 @@
       "qua_nhieu_ngay_nghi": "Mỗi học kỳ nhập được tối đa {toi_da} đợt nghỉ.",
       "ngay_nghi_da_qua": "Đợt nghỉ này đã qua nên không cần thay đổi.",
       "khong_co_nguoi_nhan": "Chưa có ai để nhận thông báo, nên đợt nghỉ vẫn để ở trạng thái chưa gửi.",
-      "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi."
+      "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi.",
+      "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1779,7 +1780,9 @@
   "auth": {
     "title": "Đăng nhập",
     "lede": "Đăng nhập bằng tài khoản Google hoặc mã 6 số gửi qua email, không cần mật khẩu.",
+    "ledeMicrosoft": "Đăng nhập bằng tài khoản Google, Microsoft hoặc mã 6 số gửi qua email.",
     "google": "Tiếp tục với Google",
+    "microsoft": "Tiếp tục với Microsoft",
     "or": "hoặc",
     "emailLabel": "Email",
     "emailHint": "Mã 6 số sẽ được gửi tới địa chỉ này.",
@@ -1789,7 +1792,6 @@
     "codeHint": "Nếu chưa thấy mã, hãy kiểm tra thư mục thư rác.",
     "verify": "Đăng nhập",
     "noCaptcha": "Máy chủ này chưa bật bước xác minh chống tự động.",
-    "googleFailed": "Chưa đăng nhập được bằng Google. Hãy thử lại.",
     "noSchool": "Tài khoản {email} chưa thuộc trường nào. Hãy nhập mã mời của trường để tham gia.",
     "signOutTitle": "Đăng xuất",
     "signOutLede": "Đăng xuất khỏi thiết bị này.",
@@ -1815,7 +1817,8 @@
       "captcha_failed": "Chưa xác minh được. Hãy tải lại trang rồi thử lại.",
       "rate_limited": "Đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
       "not_configured": "Máy chủ này chưa bật đăng nhập.",
-      "failed": "Chưa đăng nhập được. Hãy thử lại."
+      "failed": "Chưa đăng nhập được. Hãy thử lại.",
+      "account_not_linked": "Chưa đăng nhập được bằng cách này. Hãy đăng nhập bằng cách đã dùng trước đây."
     },
     "trang": {
       "title": "Trang này đang gặp lỗi",
@@ -3748,7 +3751,7 @@
     "kyTuLa": "Mã chỉ gồm chữ và số.",
     "nut": "Vào",
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
-    "dangNhapEmail": "Đăng nhập bằng email hoặc Google"
+    "dangNhapEmail": "Chọn cách đăng nhập khác"
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",

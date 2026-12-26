@@ -113,8 +113,8 @@
   @media (max-width: 30rem) { .btn-primary:not(.btn-hang) { inline-size: 100%; } :is(td, .account-nav, .demo-dock, .action-bar) .btn-primary { inline-size: auto; } }
   .btn-secondary { background: var(--tonal); color: var(--on-tonal); border-color: transparent; }
   .btn-secondary:hover { background: color-mix(in oklab, var(--tonal), var(--on-tonal) 8%); color: var(--on-tonal); }
-  /* Nút Google giữ nền trắng theo quy định thương hiệu của Google. */
-  .nut-google .btn-secondary { background: var(--surface-raised); color: var(--text); border-color: var(--border-control); }
+  /* Nút Google và Microsoft giữ nền trắng, viền rõ theo quy định thương hiệu của hai hãng. */
+  :is(.nut-google, .nut-microsoft) .btn-secondary { background: var(--surface-raised); color: var(--text); border-color: var(--border-control); }
   /* Nút đầy trong một hàng danh sách: cao bằng hàng chạm, rộng theo chữ, nên hàng đầu không cao khác các hàng sau. */
   .btn-primary.btn-hang { min-height: var(--tap); min-inline-size: 0; padding-inline: 1.25rem; font-size: 1rem; }
   .btn-secondary[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 2px var(--action); }
@@ -1030,6 +1030,11 @@
   @media (min-width: 48rem) { .auth-page { padding-block-start: var(--s-2xl); } }
   .auth { display: grid; gap: var(--s-lg); }
   .auth-block { display: grid; gap: var(--s-md); }
+  .auth-cach { display: grid; gap: var(--s-sm); }
+  /* DN1: logo các nhà cung cấp thẳng một cột, chữ bắt đầu cùng một mép. */
+  .auth-cach .btn { justify-content: flex-start; padding-inline-start: max(1.25rem, calc(50% - 6.75rem)); }
+  /* Lỗi ở đầu biểu mẫu: dấu ! cùng hàng với câu. */
+  .auth > .field-error { display: flex; gap: 0.4em; }
   /* NN2: hộp xác minh của Cloudflare (cao 65px) tới sau trang; chừa sẵn chỗ để nút bên dưới không bị đẩy xuống lúc đang bấm. */
   .turnstile-box { block-size: 65px; }
   .btn-block { width: 100%; }
