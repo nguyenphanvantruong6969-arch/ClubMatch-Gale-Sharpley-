@@ -24,6 +24,15 @@
 - `.github/workflows/{tests,web}.yml`: đẩy lên nhánh chỉ chạy CI qua pull request; `main` vẫn chạy khi push. Thêm nút chạy tay.
 - Tests: `tests/test_gl3_cong_dong_co.py`.
 
+## 2026-12-26 — SP2 lô B (web): đơn đăng ký trường kiểm trước rồi mới gửi
+
+- Trang đăng ký trường chia hai cột: thông tin bên trái, nút và bản tóm tắt bên phải (đứng yên khi cuộn). Bước một "Kiểm tra đơn" (phím Enter cũng vậy), bước hai mới "Gửi đơn"; bấm đúp không gửi.
+- Cho biết còn bao nhiêu lần gửi trong 30 ngày; hết lượt thì chỉ hiện ngày gửi lại được. Lý do chưa được duyệt đứng trên biểu mẫu, thẳng mép với tờ biểu mẫu. "Rút đơn" hỏi lại trước khi rút. Đơn cũ gộp vào một hàng đóng.
+- Máy chủ báo lỗi thì giữ nguyên chữ đã gõ; lỗi đường dẫn hiện ở ô đường dẫn.
+- Câu báo lỗi ở mọi ô trên web không còn dấu chấm than đứng trước (B8); câu bắt đầu thẳng mép ô.
+- `web/src/components/truong/DonTruongForm.tsx` (mới), `web/src/app/[locale]/register-school/{page.tsx,actions.ts}`, `web/src/lib/truong/dang_ky.ts`, `web/messages/{vi,en}.json`, `web/src/app/globals.css`, `web/src/i18n/tin_nhan_khach.ts`.
+- Tests: `web/tests/sp2_don_truong.test.ts`, `web/scripts/kiem-trang-cong.mjs` (Chromium: 1280, 1024, 360).
+
 ## 2026-12-26 — SP2 lô A (web): hàng không nhô lên, khoảng ô rộng hơn, chữ ví dụ một kiểu
 
 - Rê chuột lên một hàng (thông báo, câu lạc bộ, học kỳ) không còn hiện bóng, nên chữ không còn trông như tràn ra ngoài khung.
