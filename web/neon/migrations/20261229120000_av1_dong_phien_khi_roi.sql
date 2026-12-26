@@ -17,7 +17,7 @@ revoke all on function app.av1_dong_phien_khi_roi() from public;
 drop trigger if exists av1_dong_phien_doi on public.membership;
 create constraint trigger av1_dong_phien_doi after update of status on public.membership
   deferrable initially deferred for each row
-  when (old.status = 'active' and new.status <> 'active')
+  when (old.status = 'active' and new.status = 'left')
   execute function app.av1_dong_phien_khi_roi();
 
 drop trigger if exists av1_dong_phien_xoa on public.membership;

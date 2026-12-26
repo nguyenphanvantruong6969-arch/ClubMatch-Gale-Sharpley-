@@ -52,3 +52,9 @@ def test_quan_tri_nen_tang_giu_phien(pg):  # noqa: F811
            + TV % ("a1", "school_admin", "active") + TV % ("a2", "school_admin", "active")
            + "update public.membership set status = 'left' where %s; " % NGUOI)
     assert _phien(pg, sql) == "phien=1"
+
+
+def test_chi_viec_roi_moi_dong_phien(pg):  # noqa: F811
+    """Đường của ứng dụng không chuyển active về pending; nếu có ai sửa thẳng như vậy thì đó chưa phải rời trường."""
+    sql = TV % ("a1", "club_staff", "active") + "update public.membership set status = 'pending' where %s; " % NGUOI
+    assert _phien(pg, sql) == "phien=1"
