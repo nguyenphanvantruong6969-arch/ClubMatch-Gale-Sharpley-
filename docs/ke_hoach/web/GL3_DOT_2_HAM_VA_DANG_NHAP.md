@@ -6,7 +6,7 @@
 | # | Phát hiện | Mức | Xử lí |
 |---|---|---|---|
 | 1 | Quản trị nền tảng (PA) **chưa mở khoá khẩn** vẫn gọi được: xếp thử (máy chủ đọc toàn bộ phiếu của trường), mở / đóng / công bố vòng 2 và cơ hội 2 (đổi chỗ của học sinh), tải bản xuất nghiên cứu. Trái luật LT4. | Vừa (chỉ tài khoản PA, hiện là của Truong) | Đã sửa: `20261226130000_gl3_pa_mo_khoa.sql`, `tests/test_gl3_pa_mo_khoa.py` (8 test đỏ trước khi sửa). **Chưa chạy trên Neon chính.** |
-| 2 | Giới hạn của chính dịch vụ đăng nhập (Neon Auth) nằm một phần ngoài tầm kiểm soát của dự án: xem ASVS 6.3.1. | Vừa | Xem «Giới hạn thử» |
+| 2 | Giới hạn của chính dịch vụ đăng nhập (Neon Auth) nằm một phần ngoài tầm kiểm soát của dự án: xem ASVS 6.3.1. | Vừa | Xem mục "Giới hạn thử" |
 
 Ngoài hai điểm trên, không thấy lỗ hổng phân quyền nào.
 
