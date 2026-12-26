@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
+
+- `web/api/engine/run.py`: đọc thân yêu cầu trước khi trả 404 lúc cổng đo tốc độ đang đóng. Trước đây đóng kết nối khi thân chưa đọc, nên trên Windows máy khách đôi khi mất câu trả lời (WinError 10053). Mã trả về và quyền không đổi.
+- `.github/workflows/{tests,web}.yml`: đẩy lên nhánh chỉ chạy CI qua pull request; `main` vẫn chạy khi push. Thêm nút chạy tay.
+- Tests: `tests/test_gl3_cong_dong_co.py`.
+
 ## 2026-12-26 — SP2 lô A (web): hàng không nhô lên, khoảng ô rộng hơn, chữ ví dụ một kiểu
 
 - Rê chuột lên một hàng (thông báo, câu lạc bộ, học kỳ) không còn hiện bóng, nên chữ không còn trông như tràn ra ngoài khung.

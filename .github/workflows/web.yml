@@ -3,9 +3,11 @@ name: Web (clubmatch-web)
 # Chi chay khi doi web/** hoac chinh tep nay. KHONG sua tests.yml.
 on:
   push:
+    branches: [main]
     paths: ["web/**", "scripts/neon/**", ".github/workflows/web.yml"]
   pull_request:
     paths: ["web/**", "scripts/neon/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: read

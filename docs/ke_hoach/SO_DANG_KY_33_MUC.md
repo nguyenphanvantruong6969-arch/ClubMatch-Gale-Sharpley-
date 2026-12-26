@@ -937,3 +937,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 - **DN1** — Trang đăng nhập cho chọn Google, Microsoft (cờ máy chủ, mặc định tắt), mã qua email hoặc mã học sinh; lỗi trùng cách đăng nhập có câu chỉ dẫn (S/M). Hướng dẫn cấu hình: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
 ## AV1 (web) — Theo OWASP ASVS 5.0 mức 3 (thêm 26/12/2026; Truong: "just find the standard and follow it")
 - **AV1** — Bảng 345 yêu cầu có trạng thái và bằng chứng, rồi sửa theo bốn lô: soát, mã và cấu hình, đăng nhập và phiên, nhật ký và quy trình; đối chiếu SSDF, ISO 27001, SOC 2 (L). Giao thức: `docs/phien/AV1_GIAO_THUC.md`.
+
+## CI1 (thêm 26/12/2026)
+- **CI1** — Mỗi commit chạy CI một lần (đẩy nhánh chạy qua pull request, `main` chạy khi push); cổng đo tốc độ đọc hết thân trước khi trả 404 để hết lỗi WinError 10053 lúc có lúc không (S).
