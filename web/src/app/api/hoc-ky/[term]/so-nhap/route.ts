@@ -29,10 +29,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   if (!h.ok) return loi(h.errors[0].code === "khong_dang_nhap" ? 401 : 503, h.errors[0].code, h.errors[0].params);
   if (!h.data) return loi(404, "khong_tim_thay");
   const nguon = await docNguonXuat(rest, h.data);
-  if (!nguon.ok || !nguon.data) {
-    ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/hoc-ky/[term]/so-nhap" });
-    return loi(403, nguon.errors[0]?.code ?? "khong_du_quyen");
-  }
+  if (!nguon.ok || !nguon.data) return loi(403, nguon.errors[0]?.code ?? "khong_du_quyen");
   const duLieu = dungBanMau(ghepDauVaoXuat(nguon.data));
   let res: Response;
   try {
@@ -46,6 +43,8 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   const kq = (await res.json().catch(() => null)) as { ok?: boolean; data?: { so_nhap_b64?: string } | null; errors?: Loi[] } | null;
   if (!res.ok || !kq?.ok || !kq.data?.so_nhap_b64) {
     const e = kq?.errors?.[0] ?? { code: "loi_chung", params: {} };
+    // Hàm Python hỏi lại `term_admin`: đây là nơi người không phải quản trị bị từ chối.
+    if (e.code === "khong_du_quyen") ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/hoc-ky/[term]/so-nhap" });
     return loi(res.status >= 400 ? res.status : 502, e.code, e.params);
   }
   return new Response(Buffer.from(kq.data.so_nhap_b64, "base64"), {

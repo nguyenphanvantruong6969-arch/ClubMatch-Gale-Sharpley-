@@ -22,7 +22,10 @@ async function duocDong() {
 export async function dongPhienAction(f: FormData) {
   const trang = noi(f);
   const p = await duocDong();
-  if (!p) return redirect(trang);
+  if (!p) {
+    ghiSuKien("dong_phien", "tu_choi");
+    return redirect(trang);
+  }
   const { data } = await p.auth.listSessions();
   const s = (data ?? []).find((x) => x.id === f.get("id") && x.id !== p.hienTai);
   const ok = s ? !(await p.auth.revokeSession({ token: s.token })).error : false;
@@ -33,7 +36,10 @@ export async function dongPhienAction(f: FormData) {
 export async function dongPhienKhacAction(f: FormData) {
   const trang = noi(f);
   const p = await duocDong();
-  if (!p) return redirect(trang);
+  if (!p) {
+    ghiSuKien("dong_phien", "tu_choi");
+    return redirect(trang);
+  }
   const { error } = await p.auth.revokeOtherSessions();
   ghiSuKien("dong_phien", error ? "that_bai" : "thanh_cong", { cach: "phien_khac" });
   redirect(`${trang}?kq=${error ? "loi" : "xong"}`);

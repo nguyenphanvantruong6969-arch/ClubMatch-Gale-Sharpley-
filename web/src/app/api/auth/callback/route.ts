@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
     if (loc && new URL(loc, origin).pathname !== KHONG_PHIEN) return res; // verifier swapped: come back once more
     const { data } = await auth.getSession(); // checks with Neon Auth; cookies it refreshes go on this response
     if (data?.session) {
-      ghiSuKien("dang_nhap_ngoai", "thanh_cong", { uid: data.user?.id });
+      ghiSuKien("dang_nhap_ngoai", loi ? "that_bai" : "thanh_cong", { uid: data.user?.id, ...(loi ? { lyDo: "gan_that_bai" } : {}) });
       const ve = NextResponse.redirect(back);
       if (loi) {
         // MD5: đang đăng nhập mà quay về kèm lỗi BẤT KỲ (vd. email không trùng) là gắn tài khoản không được: hiện lại

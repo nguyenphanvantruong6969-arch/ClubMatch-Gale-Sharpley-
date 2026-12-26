@@ -21,8 +21,8 @@ Mô tả hệ thống ngày 26/12/2026.
 |---|---|---|
 | `gui_ma_email` | xin mã qua email | thành công, thất bại kèm mã lý do (kể cả Turnstile trượt, quá giới hạn) |
 | `dang_nhap_ma_email` | nhập mã email | thành công, thất bại |
-| `dang_nhap_ngoai` | quay về từ Google, Microsoft | thành công (kèm id người dùng), thất bại |
-| `dang_xuat`, `dong_phien` | đăng xuất, đóng phiên | thành công, thất bại |
+| `dang_nhap_ngoai` | địa chỉ quay về từ Google, Microsoft được mở | thành công khi có phiên hợp lệ (kèm id người dùng; mở lại địa chỉ khi đã đăng nhập cũng ghi), thất bại; không ghi được là Google hay Microsoft |
+| `dang_xuat`, `dong_phien` | đăng xuất, đóng phiên | thành công, thất bại; đóng phiên bị từ chối vì chưa vừa đăng nhập |
 | `phan_quyen` | vào cổng không đúng vai, tải tệp hoặc chạy xếp không đủ quyền | từ chối |
 | `nguon_goc` | yêu cầu ghi từ trang khác | từ chối |
 | `bi_mat_cron` | gọi việc theo lịch sai bí mật | từ chối |
