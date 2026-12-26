@@ -15,4 +15,7 @@ it("SP2", async () => {
   await ve("sp2_dk_truong_tu_choi", vao);
   datRest({ rpc: { don_dang_ky_cua_toi: [don("cho", null)] } });
   await ve("sp2_dk_truong_cho", vao);
+  const nay = new Date().toISOString();
+  datRest({ rpc: { don_dang_ky_cua_toi: [don("huy", null), don("huy", null), don("tu_choi", "Chưa xác minh được trường.")].map((d, i) => ({ ...d, id: `${d.id}${i}`, created_at: nay })) } });
+  await ve("sp2_dk_truong_het_luot", vao);
 });

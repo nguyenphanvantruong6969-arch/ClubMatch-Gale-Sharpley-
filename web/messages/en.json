@@ -2968,14 +2968,15 @@
       "choGiaiThich": "ClubMatch will check the school and reply in Notifications.",
       "rut": "Withdraw",
       "lyDo": "Reason: {ly_do}",
-      "vaoTruong": "Open admin"
+      "vaoTruong": "Open admin",
+      "hoiRut": "Withdraw this application? It still counts toward the 3 sends in 30 days.",
+      "giuDon": "Keep it",
+      "truocDay": "Earlier applications"
     },
     "form": {
-      "tieuDe": "School details",
-      "moTa": "You can have one application waiting at a time. The person who applies becomes the school's first admin.",
       "ten": "School name",
       "slug": "School address (optional)",
-      "slugHint": "Leave empty and ClubMatch builds it from the name. Example: {vi_du}",
+      "slugHint": "If left empty, ClubMatch makes it from the school name.",
       "tinh": "Province or city",
       "chucVu": "Role at the school",
       "soHs": "Number of students (estimate)",
@@ -2995,6 +2996,40 @@
       "lyDo": "Reason for declining",
       "tuChoi": "Decline",
       "xuLy": "Approve or decline"
+    },
+    "nhom": {
+      "truong": "School details",
+      "nguoi": "Sender"
+    },
+    "viDu": {
+      "ten": "Example: THPT Chu Văn An",
+      "slug": "Example: thpt-chu-van-an",
+      "tinh": "Example: Hà Nội",
+      "chucVu": "Example: Vice principal",
+      "soHs": "Example: 800",
+      "ghiChu": "Example: thpt-vidu.edu.vn"
+    },
+    "tuChoi": {
+      "tieuDe": "The application for {ten} was not approved",
+      "tiep": "Correct the details and send a new one."
+    },
+    "gui": {
+      "tieuDe": "Send the application",
+      "con": "{n, plural, one {# send} other {# sends}} left in 30 days. Only one application can wait at a time.",
+      "kiemTra": "Check the application",
+      "kiemTraTieuDe": "Check before sending",
+      "sau": "After this, {n, plural, one {# send is} other {# sends are}} left in 30 days. Withdrawn applications count.",
+      "suaLai": "Edit",
+      "hetLuot": "All 3 sends in 30 days are used. A new application can be sent from {ngay}.",
+      "khongCo": "None"
+    },
+    "tom": {
+      "ten": "School",
+      "slug": "Address",
+      "tinh": "Province",
+      "soHs": "Students",
+      "chucVu": "Position",
+      "ghiChu": "Note"
     }
   },
   "viecCanLam": {
