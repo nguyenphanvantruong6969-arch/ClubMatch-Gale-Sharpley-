@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // GL9: liên kết không tải trước khi trang vừa mở; rê chuột, focus hoặc chạm thì mới bật lại prefetch.
-import { act, createElement, createRef, type ComponentType } from "react";
+import { act, createElement, createRef, type ComponentType, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { NextIntlClientProvider } from "next-intl";
 import { readFileSync, readdirSync } from "node:fs";
@@ -11,6 +11,9 @@ import { LienKetThuong } from "../src/components/LienKetYDinh";
 import LienKet from "../src/components/LienKet";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+// `children` đi qua đối số thứ ba (luật react/no-children-prop); kiểu của provider đòi nó trong props.
+const Khung = NextIntlClientProvider as ComponentType<{ locale: string; messages: object; children?: ReactNode }>;
 
 const daNhan: Record<string, unknown>[] = [];
 vi.mock("next/link", async () => {
@@ -44,7 +47,7 @@ describe.each(ca)("%s", (_ten, Lk) => {
     const prop = { onPointerEnter: goi, onFocus: goi, onTouchStart: goi };
     act(() =>
       root.render(
-        createElement(NextIntlClientProvider, { locale: "vi", messages: {}, children: createElement(Lk, { href: "/research", className: "btn-primary", ref, ...prop }, "chu") }),
+        createElement(Khung, { locale: "vi", messages: {} }, createElement(Lk, { href: "/research", className: "btn-primary", ref, ...prop }, "chu")),
       ),
     );
     const a = goc.querySelector("a")!;

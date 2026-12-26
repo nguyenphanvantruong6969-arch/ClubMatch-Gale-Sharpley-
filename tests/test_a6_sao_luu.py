@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(GOC, ".github"))
 import sao_luu_kiem  # noqa: E402
 
 WORKFLOW = os.path.join(GOC, ".github", "workflows", "sao-luu.yml")
+DIEN_TAP = os.path.join(GOC, ".github", "workflows", "dien-tap-khoi-phuc.yml")
 
 
 def _chay(env, *args, **kw):
@@ -86,10 +87,13 @@ def test_url_sang_pg_va_chay_qua_bien_moi_truong(pg, khoi_phuc, monkeypatch, cap
                  "PGSSLMODE": "require", "PGCHANNELBINDING": "require"}
     with pytest.raises(ValueError):
         sao_luu_kiem.url_sang_pg("mysql://x/y")
-    monkeypatch.setenv("NGUON_T", "postgresql://u:'q w;$x'@h/d")
-    assert sao_luu_kiem.main(["--xuat-pg", "NGUON_T"]) == 0
-    dong = capsys.readouterr().out.splitlines()
-    assert "export PGPASSWORD=\"'q w;$x'\"" in dong or any(x.startswith("export PGPASSWORD=") and "'" in x for x in dong)
+    # lenh con nhan PG* qua moi truong; ban than script khong in mat khau ra dau ca
+    monkeypatch.setenv("NGUON_T", "postgresql://u:q%20w%3B%24x@h/d")
+    thu = "import os, sys; sys.exit(0 if os.environ['PGPASSWORD'] == 'q w;$x' and os.environ['PGHOST'] == 'h' else 3)"
+    assert sao_luu_kiem.main(["--voi-pg", "NGUON_T", "--", sys.executable, "-c", thu]) == 0
+    assert sao_luu_kiem.main(["--voi-pg", "NGUON_T", "--", sys.executable, "-c", "raise SystemExit(5)"]) == 5
+    ra = capsys.readouterr()
+    assert "q w;$x" not in ra.out + ra.err
     # chay that voi dict PG* (khong co mat khau tren dong lenh): ban khoi phuc nguyen ven -> khong co bang trong tron
     env, db, _ = khoi_phuc
     base = {k: env[k] for k in ("PGHOST", "PGUSER") if k in env}
@@ -104,7 +108,7 @@ def test_workflow_khong_dua_chuoi_ket_noi_len_dong_lenh_va_tro_dung_tai_lieu():
             continue
         assert 'pg_dump "$' not in dong and '--dbname="$' not in dong, dong
         assert '--nguon "$' not in dong and '--dich "$' not in dong, dong
-    assert "--xuat-pg NGUON" in s and "--nguon-env NGUON --dich-env DICH" in s
+    assert "--voi-pg NGUON -- pg_dump" in s and "--nguon-env NGUON --dich-env DICH" in s
     # B7: tieu de chi toi tai lieu co that
     import re
     m = re.search(r"(docs/[A-Za-z_/]+\.md)", s)
@@ -117,3 +121,25 @@ def test_tai_lieu_khoi_phuc_buoc_6_nguon_la_nhanh_cu_dich_la_nhanh_moi():
     b6 = [x for x in s.splitlines() if x.startswith("6.")][0]
     assert "--nguon" in b6 and "CŨ" in b6 and "--dich" in b6 and "MỚI" in b6
     assert '--nguon "<nhanh moi>" --dich "<nhanh moi>"' not in s
+
+
+@pytest.mark.parametrize("duong, ten_db", [(WORKFLOW, "khoi_phuc"), (DIEN_TAP, "dien_tap")])
+def test_lenh_khoi_phuc_trong_workflow_ghi_that_vao_csdl(pg, tmp_path, monkeypatch, duong, ten_db):  # noqa: F811
+    """GL2: chay DUNG dong pg_restore trong workflow. Lan chay that 2026-12-26 hong vi pg_restore khong doc PGDATABASE."""
+    dong = [x.strip() for x in open(duong, encoding="utf-8") if "pg_restore --no-owner" in x]
+    assert len(dong) == 1, dong
+    for k, v in pg.env.items():
+        monkeypatch.setenv(k, v)
+    db = "wf_" + uuid.uuid4().hex[:8]
+    r = _chay(pg.env, "pg_dump", "--format=custom", "--no-owner", "--file", str(tmp_path / "csdl.dump"), pg.db)
+    assert r.returncode == 0, r.stderr
+    assert _chay(pg.env, "psql", "-X", "-q", "-d", "postgres", "-c", "create database %s" % db).returncode == 0
+    try:
+        lenh = dong[0].replace("--dbname=" + ten_db, "--dbname=" + db).replace("PGDATABASE=" + ten_db, "PGDATABASE=" + db)
+        _chay(pg.env, "bash", "-c", lenh, cwd=str(tmp_path))
+        nhat_ky = (tmp_path / "khoi_phuc.log").read_text(encoding="utf-8")
+        assert "must be specified" not in nhat_ky, nhat_ky
+        kq = sao_luu_kiem.so_sanh(pg.db, db, "public,neon_auth")
+        assert kq["bang"] and kq["thieu"] == [] and kq["rong"] == []
+    finally:
+        _chay(pg.env, "psql", "-X", "-q", "-d", "postgres", "-c", "drop database if exists %s" % db)
