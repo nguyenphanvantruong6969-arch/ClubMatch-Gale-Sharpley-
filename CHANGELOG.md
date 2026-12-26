@@ -7,22 +7,26 @@
 - Chữ ví dụ trong ô trống: nghiêng, màu chữ phụ, đặt một lần cho cả web.
 - `web/src/app/motion.css`, `web/src/app/globals.css`.
 - Tests: `web/tests/sp2_khoang_cach.test.ts`.
+
 ## 2026-12-26 — GL9 lô A (web): không tải trước trang khi vừa mở
 
 - Liên kết chỉ tải trước khi người dùng rê chuột, focus hoặc chạm. Trang chủ lúc mở: từ 18 yêu cầu máy chủ (1280 px; 14 ở 360 px) còn 2 (trang và `/api/auth/toi`), đo trên bản dựng thật tại máy.
 - `web/src/components/{LienKetYDinh,LienKetNgonNgu}.tsx`, `web/src/i18n/navigation.ts`, `web/src/components/{LienKet,PortalTabs}.tsx`. Không đổi giao diện hay chữ.
 - Tests: `web/tests/gl9_tai_truoc.test.ts`.
+
 ## 2026-12-26 — GL9 lô B (web): kiểm quyền đọc phiếu tính một lần mỗi câu lệnh
 
 - Policy đọc của `registration`, `preference`, `medal` tính tập dòng được phép một lần, không gọi hàm kiểm quyền trên từng dòng. Ai đọc được gì giữ nguyên.
 - Đo trên Postgres cục bộ, dữ liệu **mô phỏng** (800 học sinh, 700 phiếu, 5 600 nguyện vọng): quản trị đọc bảng nguyện vọng 1,15–1,30 s còn khoảng 4 ms; học sinh đọc cả bảng (RLS lọc) 2,75–2,91 s còn khoảng 5 ms.
-- Migration `web/neon/migrations/20261227130000_gl9_rls_tinh_mot_lan.sql` (**chưa chạy trên Neon chính**), `.github/workflows/web.yml`.
+- Migration `web/neon/migrations/20261227130000_gl9_rls_tinh_mot_lan.sql` (đã chạy trên Neon chính 26/12/2026), `.github/workflows/web.yml`.
 - Tests: `tests/test_gl9_rls_tuong_duong.py`.
+
 ## 2026-12-26 — GL9 lô C (web): một người không khoá được cả trường khỏi vào bằng mã
 
 - Sau 100 lần sai/giờ từ một IP, lần thử đã qua Turnstile vẫn được tra: mã đúng vào được, mã sai nhận `qua_nhieu_lan_thu`. Chưa qua Turnstile thì từ chối như cũ, trước khi tra. Form hiện ô Turnstile cả khi bị báo quá nhiều lần thử. Các ngưỡng khác giữ nguyên.
-- Migration `web/neon/migrations/20261227140000_gl9_khoa_ip.sql` (**chưa chạy trên Neon chính**), `web/src/lib/ma_ca_nhan/vao.ts`, `web/src/components/vao/VaoForm.tsx`, `web/messages/{vi,en}.json`.
+- Migration `web/neon/migrations/20261227140000_gl9_khoa_ip.sql` (đã chạy trên Neon chính 26/12/2026), `web/src/lib/ma_ca_nhan/vao.ts`, `web/src/components/vao/VaoForm.tsx`, `web/messages/{vi,en}.json`.
 - Tests: `tests/test_md4_vao_bang_ma.py` (đổi kỳ vọng của `test_1000_...` theo quy tắc mới), `web/tests/md4_vao.test.ts`.
+
 ## 2026-12-26 — DN1 (web): nhiều cách đăng nhập (thêm Microsoft, mặc định tắt)
 
 - `/sign-in` có nút "Tiếp tục với Microsoft" ngay dưới Google khi máy chủ đặt `AUTH_MICROSOFT_BAT=1`; chưa đặt thì như cũ. Tên nhà cung cấp gửi sang Neon Auth lấy từ danh sách cho phép (`lib/auth/nha_cung_cap.ts`), không từ yêu cầu.
@@ -31,6 +35,7 @@
 - Hướng dẫn: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
 - Tệp: `web/src/{components/SignInForm.tsx,lib/auth/*,app/[locale]/sign-in/*,app/api/auth/callback/route.ts}`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `web/tests/auth/flows.test.ts`, `tests/test_dn1_email_chua_xac_minh.py`.
+
 ## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0
 
 - Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.
