@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô B (web): sửa mã và cấu hình theo ASVS 5.0
+
+- Route dùng cookie kiểm nguồn yêu cầu; trang chỉ nhận GET, HEAD, POST, OPTIONS.
+- Header: COOP, CSP và CORP cho API, `base-uri 'none'`, nơi nhận báo cáo CSP, `Clear-Site-Data` khi đăng xuất.
+- Tệp tải lên phải khớp byte đầu với loại đã khai; tệp media có tên; Excel và CSV chặn công thức.
+- Liên kết mời để mã sau `#` (liên kết cũ vẫn chạy); cookie mã mời đổi sang `__Host-cm_ma_moi`, còn đọc tên cũ.
+- Lời gọi ra ngoài không theo chuyển hướng. Migration `20261228100000_av1_sha256.sql` bỏ MD5 ở ba chỗ (chưa chạy trên Neon chính).
+- Tests: `web/tests/av1b_bao_mat.test.ts`, `tests/test_av1_sha256.py`.
+
 ## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0
 
 - Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.

@@ -34,7 +34,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   try {
     res = await fetch(new URL("/api/so_nhap/xuat", req.url), {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ term_id: term, du_lieu: duLieu }), cache: "no-store",
+      body: JSON.stringify({ term_id: term, du_lieu: duLieu }), cache: "no-store", redirect: "error",
     });
   } catch {
     return loi(503, "khong_ket_noi");

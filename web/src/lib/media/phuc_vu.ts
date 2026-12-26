@@ -48,7 +48,7 @@ export async function phucVuMedia(
       "Accept-Ranges": "bytes",
       "Content-Type": MIME_CHO_PHEP.includes(tep.mime) ? tep.mime : "application/octet-stream",
       "Content-Length": String(tep.size),
-      "Content-Disposition": "inline",
+      "Content-Disposition": `inline; filename="${manh[2]}"`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
       "Content-Security-Policy": "default-src 'none'; sandbox",

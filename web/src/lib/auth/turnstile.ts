@@ -16,7 +16,7 @@ export async function verifyTurnstile(
   const body = new URLSearchParams({ secret, response: token });
   if (opts.remoteIp) body.set("remoteip", opts.remoteIp);
   try {
-    const res = await (opts.fetcher ?? fetch)(VERIFY_URL, { method: "POST", body, cache: "no-store" });
+    const res = await (opts.fetcher ?? fetch)(VERIFY_URL, { method: "POST", body, cache: "no-store", redirect: "error" });
     if (!res.ok) return false;
     const json = (await res.json()) as { success?: boolean };
     return json.success === true;

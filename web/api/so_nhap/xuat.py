@@ -34,6 +34,16 @@ def _loi(code, **params):
     return {"ok": False, "data": None, "errors": [{"code": code, "params": params}]}
 
 
+class _KhongChuyenHuong(urllib.request.HTTPRedirectHandler):
+    """AV1 (ASVS 15.3.2): lời gọi mang token không bao giờ đi theo chuyển hướng."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+MO = urllib.request.build_opener(_KhongChuyenHuong).open
+
+
 def _nap_dong_co():
     """Đặt ../_dong_co lên sys.path (nếu chưa có `api` trong tiến trình, như run.py) và trả (dk2_so_nhap, dang_ky_sang_xep)."""
     goc = os.path.abspath(DONG_CO)
@@ -55,7 +65,7 @@ def dich_xac_thuc(env):
     return None
 
 
-def xac_thuc_admin(term_id, authorization, mo=urllib.request.urlopen):
+def xac_thuc_admin(term_id, authorization, mo=MO):
     """(ma_http, ma_loi | None). Chỉ trả (200, None) khi Neon xác nhận token là admin của trường của `term_id`."""
     token = authorization[7:].strip() if isinstance(authorization, str) and authorization[:7].lower() == "bearer " else ""
     if not token or not JWT.match(token):

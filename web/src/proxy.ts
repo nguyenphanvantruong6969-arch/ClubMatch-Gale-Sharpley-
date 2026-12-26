@@ -37,7 +37,11 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
   return res;
 }
 
+const PHUONG_THUC = ["GET", "HEAD", "POST", "OPTIONS"];
+
 export default async function proxy(request: NextRequest) {
+  // AV1 (ASVS 4.1.4): trang chỉ cần đọc và gửi biểu mẫu (Server Action).
+  if (!PHUONG_THUC.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: PHUONG_THUC.join(", ") } });
   const doi = theoNgonNguDaChon(request);
   if (doi) return doi;
   // BM6: mỗi trang một nonce. Next đọc nonce từ header CSP của YÊU CẦU và gắn vào mọi script của nó.
