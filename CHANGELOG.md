@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-26 — GL9 lô B (web): kiểm quyền đọc phiếu tính một lần mỗi câu lệnh
+
+- Policy đọc của `registration`, `preference`, `medal` tính tập dòng được phép một lần, không gọi hàm kiểm quyền trên từng dòng. Ai đọc được gì giữ nguyên.
+- Đo trên Postgres cục bộ, dữ liệu **mô phỏng** (800 học sinh, 700 phiếu, 5 600 nguyện vọng): quản trị đọc bảng nguyện vọng 1,15–1,30 s còn khoảng 4 ms; học sinh đọc cả bảng (RLS lọc) 2,75–2,91 s còn khoảng 5 ms.
+- Migration `web/neon/migrations/20261227130000_gl9_rls_tinh_mot_lan.sql` (**chưa chạy trên Neon chính**), `.github/workflows/web.yml`.
+- Tests: `tests/test_gl9_rls_tuong_duong.py`.
+
 ## 2026-12-25 — NC1 (web): ngày nghỉ chung của cả trường
 
 - Trang lịch sinh hoạt có mục «Ngày nghỉ chung»: quản trị nhập một đợt (tên, từ ngày, đến ngày) thì mọi câu lạc bộ cùng nghỉ; trang học sinh, giáo viên, điểm danh, nhật ký buổi và tệp lịch .ics theo đó. Buổi đã điểm danh thì không tính là nghỉ.
