@@ -48,7 +48,7 @@ export default async function Page({ params, searchParams }: {
   const laPa = (await currentUser())?.isPlatformAdmin === true;
   const flash = docFlash(await searchParams);
   const goc = SITE_URL.replace(/\/+$/, ""); // gốc của CHÍNH trang (môi trường), không lấy từ header Host
-  const linkThamGia = (code: string) => `${goc}${getPathname({ href: "/join", locale: locale as Locale })}?ma=${code}`;
+  const linkThamGia = (code: string) => `${goc}${getPathname({ href: "/join", locale: locale as Locale })}#ma=${code}`;
   const qr = await Promise.all((ma.data ?? []).map((m) => QRCode.toString(linkThamGia(m.code), { type: "svg", margin: 1, width: 132 })));
   const ngay = ngayGio(locale, { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
     const an = (extra?: Record<string, string>) => (

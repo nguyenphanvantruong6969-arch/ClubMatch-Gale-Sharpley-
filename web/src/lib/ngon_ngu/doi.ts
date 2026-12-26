@@ -13,7 +13,7 @@ export const diaChiMoi = (l: Locale, o: { pathname: string; search: string; hash
  * vẫn về trang trước). Chữ mới hiện ngay từ chữ có sẵn trên trang (`xemTruoc`); `GiuNgonNgu` thấy địa chỉ và chữ lệch nhau thì lấy phần của máy chủ.
  */
 export function doiNgonNgu(l: Locale) {
-  document.cookie = ghiNgonNgu(l);
+  document.cookie = ghiNgonNgu(l, window.location.protocol === "https:");
   window.history.replaceState(null, "", diaChiMoi(l));
   xemTruoc(l);
 }

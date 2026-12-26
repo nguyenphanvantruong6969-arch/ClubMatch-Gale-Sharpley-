@@ -1,16 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
-import { googleFlow, requestOtpFlow, verifyOtpFlow, type AuthApi, type Deps } from "../../src/lib/auth/flows";
+import { socialFlow, requestOtpFlow, verifyOtpFlow, type AuthApi, type Deps } from "../../src/lib/auth/flows";
 import { normalizeCode, normalizeEmail } from "../../src/lib/auth/validate";
+import type { NhaCungCap } from "../../src/lib/auth/nha_cung_cap";
 import messages from "../../messages/vi.json";
 
-function deps(over: Partial<AuthApi> = {}, captcha = true): Deps & { auth: AuthApi & Record<string, ReturnType<typeof vi.fn>> } {
+function deps(over: Partial<AuthApi> = {}, captcha = true): Deps & { nhaBat: NhaCungCap[] } & { auth: AuthApi & Record<string, ReturnType<typeof vi.fn>> } {
   const auth = {
     sendOtp: vi.fn(async () => ({ error: null })),
     verifyOtp: vi.fn(async () => ({ error: null })),
-    googleUrl: vi.fn(async () => ({ data: { url: "https://accounts.google.com/x" }, error: null })),
+    socialUrl: vi.fn(async () => ({ data: { url: "https://accounts.google.com/x" }, error: null })),
     ...over,
   };
-  return { auth: auth as never, verifyCaptcha: vi.fn(async () => captcha) };
+  return { auth: auth as never, verifyCaptcha: vi.fn(async () => captcha), nhaBat: ["google" as const] };
 }
 
 /** Every result must follow the contract {ok, data, errors:[{code, params?}]}. */
@@ -52,7 +53,7 @@ describe("requestOtpFlow", () => {
   });
   it("invalid email, not configured, rate limit, other error", async () => {
     expect((await requestOtpFlow({ email: "x", captchaToken: "t" }, deps())).errors[0].code).toBe("auth.invalid_email");
-    expect((await requestOtpFlow({ email: "a@b.vn", captchaToken: "t" }, { auth: null, verifyCaptcha: async () => true })).errors[0].code).toBe("auth.not_configured");
+    expect((await requestOtpFlow({ email: "a@b.vn", captchaToken: "t" }, { ...deps(), auth: null })).errors[0].code).toBe("auth.not_configured");
     const limited = deps({ sendOtp: async () => ({ error: { status: 429, code: "over_request_rate_limit" } }) });
     expect((await requestOtpFlow({ email: "a@b.vn", captchaToken: "t" }, limited)).errors[0].code).toBe("auth.rate_limited");
     const broken = deps({ sendOtp: async () => ({ error: { status: 500 } }) });
@@ -84,14 +85,24 @@ describe("verifyOtpFlow", () => {
   });
 });
 
-describe("googleFlow", () => {
+describe("socialFlow", () => {
   it("returns the provider url; no url or error fails", async () => {
-    expect((await googleFlow("https://x/cb", deps())).ok).toBe(true);
-    const none = deps({ googleUrl: async () => ({ data: { url: null }, error: null }) });
-    expect((await googleFlow("https://x/cb", none)).errors[0].code).toBe("auth.failed");
-    const notHttps = deps({ googleUrl: async () => ({ data: { url: "javascript:alert(1)" }, error: null }) });
-    expect((await googleFlow("https://x/cb", notHttps)).errors[0].code).toBe("auth.failed");
-    expect((await googleFlow("https://x/cb", { auth: null, verifyCaptcha: async () => true })).errors[0].code).toBe("auth.not_configured");
+    expect((await socialFlow("google", "https://x/cb", deps())).ok).toBe(true);
+    const none = deps({ socialUrl: async () => ({ data: { url: null }, error: null }) });
+    expect((await socialFlow("google", "https://x/cb", none)).errors[0].code).toBe("auth.failed");
+    const notHttps = deps({ socialUrl: async () => ({ data: { url: "javascript:alert(1)" }, error: null }) });
+    expect((await socialFlow("google", "https://x/cb", notHttps)).errors[0].code).toBe("auth.failed");
+    expect((await socialFlow("google", "https://x/cb", { ...deps(), auth: null })).errors[0].code).toBe("auth.not_configured");
+  });
+  it("chỉ gửi sang Neon Auth tên nhà cung cấp nằm trong danh sách cho phép VÀ đang bật", async () => {
+    for (const la of ["microsoft", "github", "apple", "", "Google", "toString", null]) {
+      const d = deps();
+      expect((await socialFlow(la as never, "https://x/cb", d)).errors[0].code, String(la)).toBe("auth.failed");
+      expect(d.auth.socialUrl).not.toHaveBeenCalled();
+    }
+    const bat = { ...deps(), nhaBat: ["google", "microsoft", "github"] as never };
+    expect((await socialFlow("microsoft", "https://x/cb", bat)).ok).toBe(true);
+    expect((await socialFlow("github" as never, "https://x/cb", bat)).ok).toBe(false);
   });
 });
 
@@ -103,8 +114,8 @@ describe("contract and messages", () => {
       await requestOtpFlow({ email: "a@b.vn", captchaToken: "t" }, deps()),
       await verifyOtpFlow({ email: "a@b.vn", code: "1" }, deps()),
       await verifyOtpFlow({ email: "a@b.vn", code: "123456" }, deps()),
-      await googleFlow("https://x", deps()),
-      await googleFlow("https://x", { auth: null, verifyCaptcha: async () => true }),
+      await socialFlow("google", "https://x", deps()),
+      await socialFlow("google", "https://x", { ...deps(), auth: null }),
     ];
     for (const r of results) {
       contract(r);

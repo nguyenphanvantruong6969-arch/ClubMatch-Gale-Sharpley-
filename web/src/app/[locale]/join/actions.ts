@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getPathname } from "@/i18n/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
-import { chuanHoaMaMoi, COOKIE_MA, thamGia } from "@/lib/thanh_vien/du_lieu";
+import { chuanHoaMaMoi, COOKIE_MA, thamGia, xoaMaNho } from "@/lib/thanh_vien/du_lieu";
 
 function boi(f: FormData) {
   const raw = String(f.get("locale") ?? "");
@@ -20,17 +20,23 @@ export async function nhoMaRoiDangNhap(f: FormData) {
   redirect(signIn);
 }
 
+/** AV1: trang Tham gia đã điền mã đã nhớ vào ô thì bỏ cookie. Chỉ khi đã đăng nhập, để mã còn qua được lượt đăng nhập. */
+export async function quenMaNhoAction() {
+  if ("loi" in (await layPhien())) return;
+  xoaMaNho(await cookies());
+}
+
 /** A7: dùng mã mời. Vào thẳng thì về trang đăng nhập (trang đó đưa vào đúng cổng); chờ duyệt thì báo ở trang này. */
 export async function thamGiaAction(f: FormData) {
   const { join, signIn } = boi(f);
   const tho = String(f.get("ma") ?? "");
   const ma = chuanHoaMaMoi(tho);
-  (await cookies()).delete(COOKIE_MA);
+  xoaMaNho(await cookies());
   if (!ma) redirect(`${join}?loi=ma_moi_sai`);
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await thamGia(p.rest, ma);
-  if (!r.ok) redirect(`${join}?ma=${ma}&loi=${encodeURIComponent(r.errors[0]?.code ?? "loi_chung")}`);
+  if (!r.ok) redirect(`${join}?loi=${encodeURIComponent(r.errors[0]?.code ?? "loi_chung")}#ma=${ma}`);
   const vao = r.data?.vao?.[0];
   if (vao?.status === "active") redirect(signIn);
   redirect(`${join}?trang_thai=cho`);

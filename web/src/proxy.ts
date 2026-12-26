@@ -4,6 +4,7 @@ import { DOAN_CHUNG } from "./i18n/config";
 import { routing } from "./i18n/routing";
 import { refreshSession } from "./lib/auth/proxy";
 import { dungCsp, ganVaoYeuCau, taoNonce } from "./lib/bao_mat/csp";
+import { docCookieMay } from "./lib/bao_mat/ten_cookie";
 import { duongChung } from "./lib/ngon_ngu/duong";
 import { COOKIE_NGON_NGU, duongDaChon } from "./lib/ngon_ngu/nho";
 
@@ -25,7 +26,7 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
   const duong = duongDaChon({
     method: request.method,
     pathname: url.pathname,
-    chon: request.cookies.get(COOKIE_NGON_NGU)?.value,
+    chon: docCookieMay(request.cookies, COOKIE_NGON_NGU),
     accept: request.headers.get("accept"),
     referer: request.headers.get("referer"),
     host: request.headers.get("host"),
@@ -34,10 +35,20 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
   url.pathname = duong;
   const res = NextResponse.redirect(url, 307);
   res.headers.set("Cache-Control", "private, no-store");
+  res.headers.set("Content-Security-Policy", CSP_TRONG);
   return res;
 }
 
+const PHUONG_THUC = ["GET", "HEAD", "POST", "OPTIONS"];
+/** AV1: phản hồi không vẽ trang (chuyển hướng, 405) cũng mang CSP. */
+const CSP_TRONG = "default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+
+/** Địa chỉ không phải trang mà vẫn tới đây: có dấu chấm (tệp không tồn tại) hoặc dưới /_next. Next sẽ vẽ trang 404 cần nonce. */
+const KHONG_PHAI_TRANG = /\.|^\/_next\//;
+
 export default async function proxy(request: NextRequest) {
+  // AV1 (ASVS 4.1.4): trang chỉ cần đọc và gửi biểu mẫu (Server Action).
+  if (!PHUONG_THUC.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: PHUONG_THUC.join(", "), "Content-Security-Policy": CSP_TRONG } });
   const doi = theoNgonNguDaChon(request);
   if (doi) return doi;
   // BM6: mỗi trang một nonce. Next đọc nonce từ header CSP của YÊU CẦU và gắn vào mọi script của nó.
@@ -50,6 +61,11 @@ export default async function proxy(request: NextRequest) {
   const them = { "content-security-policy": csp, "x-nonce": nonce };
   const headers = new Headers(request.headers);
   for (const [k, v] of Object.entries(them)) headers.set(k, v);
+  if (KHONG_PHAI_TRANG.test(new URL(request.url).pathname)) {
+    const res404 = NextResponse.next({ request: { headers } });
+    res404.headers.set("Content-Security-Policy", csp);
+    return res404;
+  }
   const yeuCau = new NextRequest(request, { headers });
   const trang = intl(yeuCau);
   motCayTrang(yeuCau, trang);
@@ -61,5 +77,9 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // Everything except API routes, Next internals and files with an extension (sitemap.xml, robots.txt, logo.svg...).
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // AV1: và địa chỉ có dấu chấm không phải tệp có thật (tệp thật nhận CSP ở next.config).
+  matcher: [
+    "/((?!api|_next|_vercel|.*\\..*).*)",
+    "/((?!api/|_next/static|_vercel|sw\\.js|sw-quy-tac\\.js|offline\\.html|logo\\.svg|icon-|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|favicon\\.ico|apple-icon).*(?:\\.|_next/).*)",
+  ],
 };

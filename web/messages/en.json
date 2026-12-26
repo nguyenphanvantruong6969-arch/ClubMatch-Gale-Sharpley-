@@ -73,7 +73,7 @@
     },
     "/sign-in": {
       "title": "Sign in",
-      "description": "Sign in with Google or a 6-digit code sent by email."
+      "description": "Sign in to ClubMatch with an account, a 6-digit email code or your personal code."
     },
     "/sign-out": {
       "title": "Sign out",
@@ -377,7 +377,7 @@
       },
       {
         "title": "Cookies and storage on your device",
-        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_ngon_ngu: remembers the language you chose (VI or EN). Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
+        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_ngon_ngu: remembers the language you chose (VI or EN). Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• On https pages, the four cookies cm_ma_moi, cm_theme, cm_ngon_ngu and cm_dong_y carry __Host- at the start of their name.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
       },
       {
         "title": "With an account: what we collect and why",
@@ -1177,7 +1177,8 @@
       "qua_nhieu_ngay_nghi": "A term holds at most {toi_da} periods of days off.",
       "ngay_nghi_da_qua": "This period is over, so nothing needs to change.",
       "khong_co_nguoi_nhan": "There is nobody to notify yet, so the notice is still unsent.",
-      "ngay_nghi_chung": "The school is off that day, so the club cannot change the session."
+      "ngay_nghi_chung": "The school is off that day, so the club cannot change the session.",
+      "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1779,7 +1780,9 @@
   "auth": {
     "title": "Sign in",
     "lede": "Use your Google account or get a 6-digit code by email. No password.",
+    "ledeMicrosoft": "Use your Google or Microsoft account, or get a 6-digit code by email.",
     "google": "Continue with Google",
+    "microsoft": "Continue with Microsoft",
     "or": "or",
     "emailLabel": "Email",
     "emailHint": "We will send a 6-digit code to this address.",
@@ -1789,12 +1792,15 @@
     "codeHint": "If the code has not arrived, check the spam folder.",
     "verify": "Sign in",
     "noCaptcha": "The anti-bot check is not set up on this server.",
-    "googleFailed": "Google sign-in did not work. Try again.",
     "noSchool": "Signed in as {email}, but this account does not belong to a school yet. Enter the school's invite code.",
     "signOutTitle": "Sign out",
     "signOutLede": "Sign out on this device.",
     "signOut": "Sign out",
     "nhapMaMoi": "Enter an invite code",
+    "nhanDanhSach": {
+      "dang": "Looking for a school with this email.",
+      "nut": "Find a school by email"
+    },
     "laPhuHuynh": "I am a parent",
     "coPhieuMa": "Got a code sheet from school?",
     "vaoBangMa": "Sign in with a personal code",
@@ -1815,7 +1821,8 @@
       "captcha_failed": "Verification failed. Reload the page and try again.",
       "rate_limited": "Too many attempts. Wait a few minutes and try again.",
       "not_configured": "Sign-in is not set up on this server.",
-      "failed": "Something went wrong. Try again."
+      "failed": "Something went wrong. Try again.",
+      "account_not_linked": "This way of signing in did not work. Sign in the way you did before."
     },
     "trang": {
       "title": "This page ran into a problem",
@@ -1826,7 +1833,7 @@
     },
     "vao": {
       "chua_cau_hinh": "Code sign-in is not set up on this server.",
-      "qua_nhieu_lan_thu": "Many codes were tried from this network in a short time. Wait an hour and try again.",
+      "qua_nhieu_lan_thu": "Many codes were tried from this network in a short time. Check the code, complete the check below and press Sign in, or wait an hour.",
       "can_xac_minh": "Complete the check below, then press Sign in again.",
       "ma_go_sai": "That does not look like a valid code. Check it.",
       "ma_sai": "The code is wrong or has been replaced. Check it, or ask your school for a new one.",
@@ -3783,7 +3790,7 @@
     "kyTuLa": "The code has only letters and digits.",
     "nut": "Sign in",
     "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
-    "dangNhapEmail": "Sign in with email or Google"
+    "dangNhapEmail": "Choose another way to sign in"
   },
   "ganTaiKhoan": {
     "tieuDe": "Skip the code next time",

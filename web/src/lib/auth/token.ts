@@ -24,6 +24,7 @@ export const layJwt = cache(async (): Promise<string | null> => {
     const res = await fetch(`${env.baseUrl}/token`, {
       headers: { Cookie: cookie, Origin: process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL },
       cache: "no-store",
+      redirect: "error",
     });
     if (!res.ok) return null;
     const body = (await res.json()) as { token?: unknown };

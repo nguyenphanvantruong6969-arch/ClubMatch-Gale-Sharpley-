@@ -53,14 +53,15 @@ export async function vaoBangMaFlow(
   if (!d.pepper) return fail("vao.chua_cau_hinh");
   const ip = bamIp(input.ip, d.pepper);
   const gh = await d.gioiHan(ip);
-  if (gh.chan) return fail("vao.qua_nhieu_lan_thu");
   // Có token thì luôn kiểm (CSDL kiểm lại ngưỡng dưới khoá; yêu cầu song song có thể vừa vượt ngưỡng).
   const daXacMinh = input.captchaToken ? await d.xacMinh(input.captchaToken) : false;
+  // GL9: IP đã quá ngưỡng sai chỉ được thử tiếp khi đã qua Turnstile, để một người không khoá cả trường chung IP.
+  if (gh.chan && !daXacMinh) return fail("vao.qua_nhieu_lan_thu");
   if (gh.can_xac_minh && !daXacMinh) return fail("vao.can_xac_minh");
   const k = kiemMa(typeof input.ma === "string" ? input.ma.slice(0, 200) : "");
   if (!k.ok) {
     await d.ghiThatBai(ip);
-    return fail("vao.ma_go_sai");
+    return fail(gh.chan ? "vao.qua_nhieu_lan_thu" : "vao.ma_go_sai");
   }
   const kq = await d.vao(bamMa(k.ma, d.pepper), ip, await d.bamMatKhau(k.ma), input.thietBiMoi, daXacMinh);
   if (!kq.ok || !kq.data) {
