@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — CI2: dành lượt dựng Vercel cho trang thật
+
+- `web/vercel.json`: nhánh `claude/*` không tự dựng bản xem trước. Ngày 26/12 các nhánh dùng hết 100 lượt một ngày của gói miễn phí, nên `main` không lên được trang thật. `main` vẫn dựng như cũ; nhánh cần bản xem trước thì đặt tên `xem/...`.
+- Tests: `web/tests/ci2_luot_vercel.test.ts`.
+
 ## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
 
 - `web/api/engine/run.py`: đọc thân yêu cầu trước khi trả 404 lúc cổng đo tốc độ đang đóng. Trước đây đóng kết nối khi thân chưa đọc, nên trên Windows máy khách đôi khi mất câu trả lời (WinError 10053). Mã trả về và quyền không đổi.
