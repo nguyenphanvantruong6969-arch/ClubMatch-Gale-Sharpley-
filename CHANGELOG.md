@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô C (web): trang Phiên đang mở
+
+- `/phien-dang-nhap` (`/en/sessions`), vào từ trang Đăng xuất: xem các phiên, đóng một phiên hoặc mọi phiên khác; phải vừa đăng nhập trong 15 phút. Token không xuống trình duyệt.
+- Tests: `web/tests/av1c_phien_mo.test.ts`.
+
 ## 2026-12-26 — AV1 lô C (web): hạn phiên đăng nhập
 
 - Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Migration `20261229100000_av1_han_phien.sql` chưa chạy trên Neon chính.

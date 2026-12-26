@@ -75,6 +75,10 @@
       "title": "Đăng nhập",
       "description": "Đăng nhập ClubMatch bằng tài khoản, mã 6 số gửi qua email hoặc mã cá nhân."
     },
+    "/sessions": {
+      "title": "Phiên đang mở",
+      "description": "Các phiên đang mở của tài khoản ClubMatch."
+    },
     "/sign-out": {
       "title": "Đăng xuất",
       "description": "Đăng xuất khỏi ClubMatch trên thiết bị này."
@@ -1794,6 +1798,7 @@
     "noCaptcha": "Máy chủ này chưa bật bước xác minh chống tự động.",
     "noSchool": "Tài khoản {email} chưa thuộc trường nào. Hãy nhập mã mời của trường để tham gia.",
     "signOutTitle": "Đăng xuất",
+    "xemPhien": "Xem các phiên đang mở",
     "signOutLede": "Đăng xuất khỏi thiết bị này.",
     "signOut": "Đăng xuất",
     "nhapMaMoi": "Nhập mã mời",
@@ -4076,5 +4081,18 @@
     "themMo": "Thêm một đợt nghỉ",
     "daQua": "Đợt nghỉ đã qua",
     "soDot": "{n} đợt"
+  },
+  "phienMo": {
+    "tieuDe": "Phiên đang mở",
+    "moTa": "Các nơi đang đăng nhập bằng tài khoản này.",
+    "phienNay": "Phiên này",
+    "thietBiLa": "Thiết bị không rõ",
+    "tu": "Đăng nhập lúc {luc}",
+    "dong": "Đóng phiên",
+    "dongHet": "Đóng mọi phiên khác",
+    "daDong": "Đã đóng. Nơi đó sẽ phải đăng nhập lại.",
+    "loi": "Chưa đóng được. Hãy thử lại.",
+    "dangNhapLai": "Để đóng phiên, hãy đăng xuất rồi đăng nhập lại.",
+    "toiDangXuat": "Tới trang đăng xuất"
   }
 }

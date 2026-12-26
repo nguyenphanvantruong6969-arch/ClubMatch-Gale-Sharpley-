@@ -1,5 +1,6 @@
 import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { privateMetadata } from "@/lib/seo";
 import SignOutForm from "@/components/SignOutForm";
 
@@ -18,6 +19,7 @@ export default function Page() {
         <p className="lede">{t.giu("signOutLede")}</p>
       </div>
       <SignOutForm />
+      <p><Link href="/sessions" className="link-btn">{t.giu("xemPhien")}</Link></p>
     </div>
   );
 }

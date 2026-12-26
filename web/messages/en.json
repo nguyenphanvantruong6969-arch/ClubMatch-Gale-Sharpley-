@@ -75,6 +75,10 @@
       "title": "Sign in",
       "description": "Sign in to ClubMatch with an account, a 6-digit email code or your personal code."
     },
+    "/sessions": {
+      "title": "Open sessions",
+      "description": "Open sessions of your ClubMatch account."
+    },
     "/sign-out": {
       "title": "Sign out",
       "description": "Sign out of ClubMatch on this device."
@@ -1794,6 +1798,7 @@
     "noCaptcha": "The anti-bot check is not set up on this server.",
     "noSchool": "Signed in as {email}, but this account does not belong to a school yet. Enter the school's invite code.",
     "signOutTitle": "Sign out",
+    "xemPhien": "See open sessions",
     "signOutLede": "Sign out on this device.",
     "signOut": "Sign out",
     "nhapMaMoi": "Enter an invite code",
@@ -4076,5 +4081,18 @@
     "themMo": "Add another period",
     "daQua": "Past days off",
     "soDot": "{n, plural, one {# period} other {# periods}}"
+  },
+  "phienMo": {
+    "tieuDe": "Open sessions",
+    "moTa": "Places where this account is signed in.",
+    "phienNay": "This session",
+    "thietBiLa": "Unknown device",
+    "tu": "Signed in {luc}",
+    "dong": "End session",
+    "dongHet": "End all other sessions",
+    "daDong": "Ended. That place will need to sign in again.",
+    "loi": "Not ended yet. Try again.",
+    "dangNhapLai": "To end a session, sign out and sign in again.",
+    "toiDangXuat": "Go to sign out"
   }
 }
