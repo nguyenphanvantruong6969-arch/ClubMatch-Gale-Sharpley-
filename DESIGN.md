@@ -279,9 +279,9 @@ no auto-submit on change.
 - OTP / PIN: one input with `autocomplete="one-time-code"` and `inputmode="numeric"`, not six boxes.
 
 ### Navigation
-- **Phone:** top bar (logo, account button, menu; theme and language live in the menu); primary sections in a native `popover` menu.
+- **Below 72rem (1152px):** top bar (logo, account button, menu; theme, language and sign out live in the menu); primary sections in a native `popover` menu.
   Sticky bottom **action bar** (Sheet shadow) for the screen's one primary action ("Lưu và tiếp tục").
-- **Desktop:** top bar with inline section links; current page = Kiln Clay Deep 2px underline + `aria-current`.
+- **From 72rem:** top bar with inline section links (narrower, the signed-in header does not fit); current page = Kiln Clay Deep 2px underline + `aria-current`.
   Admin adds a Paper Shade side panel for term phases.
 
 ### Single-form pages (PX9)

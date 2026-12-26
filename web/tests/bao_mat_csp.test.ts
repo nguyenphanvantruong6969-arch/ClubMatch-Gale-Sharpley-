@@ -19,7 +19,7 @@ describe("BM6 CSP", () => {
     expect(m.get("script-src")).toEqual(["'self'", `'nonce-${NONCE}'`, "'strict-dynamic'"]);
     expect(m.get("object-src")).toEqual(["'none'"]);
     expect(m.get("frame-ancestors")).toEqual(["'none'"]);
-    expect(m.get("base-uri")).toEqual(["'self'"]);
+    expect(m.get("base-uri")).toEqual(["'none'"]);
     expect(dungCsp({ nonce: NONCE })).not.toContain("unsafe-eval");
     expect(dungCsp({ nonce: NONCE, dev: true })).toContain("'unsafe-eval'");
   });

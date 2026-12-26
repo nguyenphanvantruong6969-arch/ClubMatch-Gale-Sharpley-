@@ -31,20 +31,20 @@ Chỉ nói "đạt mức N" khi mọi yêu cầu của mức đó và các mức
 
 Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phép CC BY-SA 4.0 (`yeu_cau` giữ nguyên văn tiếng Anh).
 
-## Số đếm sau lô A (soát ngày 26/12/2026)
+## Số đếm (cập nhật sau lô B, ngày 26/12/2026)
 
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 23 | 7 | 12 | 19 | 9 | 0 | 0 | 70 |
-| 2 | 50 | 6 | 42 | 41 | 44 | 0 | 0 | 183 |
-| 3 | 11 | 1 | 20 | 21 | 39 | 0 | 0 | 92 |
-| Cộng | 84 | 14 | 74 | 81 | 92 | 0 | 0 | 345 |
+| 1 | 28 | 7 | 12 | 16 | 7 | 0 | 0 | 70 |
+| 2 | 53 | 6 | 42 | 39 | 43 | 0 | 0 | 183 |
+| 3 | 17 | 1 | 20 | 17 | 37 | 0 | 0 | 92 |
+| Cộng | 98 | 14 | 74 | 72 | 87 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 
 | Lô | Mức 1 | Mức 2 | Mức 3 |
 |---|---|---|---|
-| B | 10 | 18 | 21 |
+| B | 5 | 15 | 15 |
 | C | 12 | 27 | 10 |
 | D | 6 | 40 | 29 |
 

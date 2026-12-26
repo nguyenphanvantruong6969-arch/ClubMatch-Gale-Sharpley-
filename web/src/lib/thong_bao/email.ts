@@ -107,6 +107,7 @@ export async function guiQuaBrevo(fetchFn: typeof fetch, cfg: CauHinhThu, t: Thu
         tags: ["clubmatch", t.kind],
       }),
       signal: AbortSignal.timeout(10_000),
+      redirect: "error",
     });
     return r.ok;
   } catch {
