@@ -930,3 +930,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## SP2 (web) — Khoảng cách và biểu mẫu (thêm 26/12/2026; Truong: "phần mềm của mình nhìn sài spacing hơi thừa")
 - **SP2** — Mười hai luật khoảng cách S1 đến S12, sửa dòng nổi bóng sát chữ, ví dụ trong ô nhập, trang đăng ký trường hai cột có bước kiểm tra trước khi gửi, che mã cá nhân (M). Giao thức: `docs/phien/SP2_GIAO_THUC.md`.
+
+## AV1 (web) — Theo OWASP ASVS 5.0 mức 3 (thêm 26/12/2026; Truong: "just find the standard and follow it")
+- **AV1** — Bảng 345 yêu cầu có trạng thái và bằng chứng, rồi sửa theo bốn lô: soát, mã và cấu hình, đăng nhập và phiên, nhật ký và quy trình; đối chiếu SSDF, ISO 27001, SOC 2 (L). Giao thức: `docs/phien/AV1_GIAO_THUC.md`.

@@ -1,0 +1,32 @@
+# Các chuẩn bảo mật ClubMatch theo (AV1)
+
+Truong, 26/12/2026: "just find the standard and follow it", mục tiêu ASVS mức 3 và các chuẩn dưới đây.
+
+| Chuẩn | Áp dụng cho ClubMatch | Cách theo | Được phép nói gì |
+|---|---|---|---|
+| **OWASP ASVS 5.0, mức 3** | Có, chuẩn chính cho mã và cấu hình | `ASVS_5_0.csv`: 345 yêu cầu, mỗi dòng có trạng thái và bằng chứng | "Tự đánh giá theo ASVS 5.0", kèm số mục đạt. OWASP không cấp chứng nhận |
+| **NIST SSDF (SP 800-218)** | Có, chuẩn cho quy trình làm phần mềm | Bảng đối chiếu ở lô D | "Tự đối chiếu theo SSDF" |
+| **ISO/IEC 27001** | Một phần: chuẩn dành cho tổ chức, cần chính sách, người chịu trách nhiệm và đơn vị đánh giá độc lập | Chỉ đối chiếu các biện pháp kỹ thuật của Phụ lục A | Không được nói "đạt ISO 27001" |
+| **SOC 2 Type II** | Một phần: cần kiểm toán viên theo dõi hoạt động trong một khoảng thời gian | Dùng chung bằng chứng với ISO (nhật ký, sao lưu, phân quyền) | Không được nói "đạt SOC 2" |
+| **PCI DSS 4.0** | Không: web không nhận, lưu hay chuyển dữ liệu thẻ | Giữ nguyên như vậy. Sau này nếu thu tiền thì dùng trang thanh toán của nhà cung cấp, rồi soát lại | "Không thuộc phạm vi" |
+| **Checklist của Cloudflare** | Có, danh sách ngắn để soát chéo | Trang chặn truy cập tự động (403) ngày 26/12/2026; cần nội dung do Truong dán | Chưa đối chiếu |
+
+## Trạng thái trong `ASVS_5_0.csv`
+- `chua_soat`: chưa ai kiểm. `dat`: đã kiểm, có bằng chứng (tệp mã, test hoặc tài liệu nhà cung cấp).
+- `mot_phan`, `chua_dat`: còn thiếu, `ghi_chu` nói thiếu gì, `lo` nói lô nào sửa.
+- `nha_cung_cap`: do Neon, Vercel hay Google thực hiện; bằng chứng là tài liệu chính thức của họ. Không tìm được tài liệu thì ghi `chua_dat`.
+- `khong_ap_dung`: ClubMatch không có tính năng đó.
+- `ngoai_le`: không làm được trên nền tảng hiện tại hoặc với học sinh; phải ghi lý do, rủi ro còn lại và biện pháp bù. Ngoại lệ **không tính là đạt**.
+
+Chỉ nói "đạt mức N" khi mọi yêu cầu của mức đó và các mức dưới là `dat`, `nha_cung_cap` hoặc `khong_ap_dung`.
+
+## Các mục mức 3 dự kiến khó hoặc không làm được trên nền tảng hiện tại
+| Mục | Đòi gì | Dự kiến |
+|---|---|---|
+| 6.3.3 | Một lớp xác thực bằng phần cứng (passkey, khóa FIDO) | Làm cho quản trị và giáo viên. Học sinh vào bằng mã cá nhân: ngoại lệ có lý do |
+| 6.3.6 | Không dùng email để xác thực | Bỏ được sau khi quản trị và giáo viên đã có passkey |
+| 10.3.5, 10.4.13 | Token gắn với thiết bị, PAR | Tùy Neon Auth và Google |
+| 11.7.1, 13.3.3 | Mã hóa toàn bộ bộ nhớ, khóa nằm trong mô-đun riêng | Tùy Vercel và Neon; có thể phải đổi gói hoặc thêm dịch vụ |
+| 12.1.5 | Encrypted Client Hello | Tùy Vercel |
+
+Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phép CC BY-SA 4.0 (`yeu_cau` giữ nguyên văn tiếng Anh).
