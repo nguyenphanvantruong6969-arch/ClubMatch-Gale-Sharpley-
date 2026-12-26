@@ -35,7 +35,16 @@ describe("GG1: lời chuyên nghiệp, không xưng hô thân mật", () => {
     expect(sai).toEqual([]);
   });
   it("chữ viết thẳng trong thư nhắc, trang ngoại tuyến và mã giao diện", () => {
-    const boChuThich = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1").replace(/<!--[\s\S]*?-->/g, "");
+    const boChuThich = (s: string) => {
+      let ra = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
+      // Lặp đến khi không đổi: một lượt có thể để lại «<!--» ghép từ hai mảnh.
+      let truoc: string;
+      do {
+        truoc = ra;
+        ra = ra.replace(/<!--[\s\S]*?-->/g, "");
+      } while (ra !== truoc);
+      return ra;
+    };
     for (const p of [...tep("src", /\.tsx?$/), "public/offline.html"]) {
       expect(boChuThich(doc(p)), p).not.toMatch(/(?<![\wÀ-ỹ])(Bạn|bạn|[Tt]hầy cô|[Aa]nh chị|[Cc]ảm ơn|nhé)(?![\wÀ-ỹ])/);
     }

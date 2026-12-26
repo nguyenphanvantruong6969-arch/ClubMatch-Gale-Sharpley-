@@ -87,10 +87,13 @@ def test_url_sang_pg_va_chay_qua_bien_moi_truong(pg, khoi_phuc, monkeypatch, cap
                  "PGSSLMODE": "require", "PGCHANNELBINDING": "require"}
     with pytest.raises(ValueError):
         sao_luu_kiem.url_sang_pg("mysql://x/y")
-    monkeypatch.setenv("NGUON_T", "postgresql://u:'q w;$x'@h/d")
-    assert sao_luu_kiem.main(["--xuat-pg", "NGUON_T"]) == 0
-    dong = capsys.readouterr().out.splitlines()
-    assert "export PGPASSWORD=\"'q w;$x'\"" in dong or any(x.startswith("export PGPASSWORD=") and "'" in x for x in dong)
+    # lenh con nhan PG* qua moi truong; ban than script khong in mat khau ra dau ca
+    monkeypatch.setenv("NGUON_T", "postgresql://u:q%20w%3B%24x@h/d")
+    thu = "import os, sys; sys.exit(0 if os.environ['PGPASSWORD'] == 'q w;$x' and os.environ['PGHOST'] == 'h' else 3)"
+    assert sao_luu_kiem.main(["--voi-pg", "NGUON_T", "--", sys.executable, "-c", thu]) == 0
+    assert sao_luu_kiem.main(["--voi-pg", "NGUON_T", "--", sys.executable, "-c", "raise SystemExit(5)"]) == 5
+    ra = capsys.readouterr()
+    assert "q w;$x" not in ra.out + ra.err
     # chay that voi dict PG* (khong co mat khau tren dong lenh): ban khoi phuc nguyen ven -> khong co bang trong tron
     env, db, _ = khoi_phuc
     base = {k: env[k] for k in ("PGHOST", "PGUSER") if k in env}
@@ -105,7 +108,7 @@ def test_workflow_khong_dua_chuoi_ket_noi_len_dong_lenh_va_tro_dung_tai_lieu():
             continue
         assert 'pg_dump "$' not in dong and '--dbname="$' not in dong, dong
         assert '--nguon "$' not in dong and '--dich "$' not in dong, dong
-    assert "--xuat-pg NGUON" in s and "--nguon-env NGUON --dich-env DICH" in s
+    assert "--voi-pg NGUON -- pg_dump" in s and "--nguon-env NGUON --dich-env DICH" in s
     # B7: tieu de chi toi tai lieu co that
     import re
     m = re.search(r"(docs/[A-Za-z_/]+\.md)", s)
