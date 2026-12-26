@@ -16,7 +16,7 @@ export default async function TangCho({ locale, action, an, id, ten, cho, nhuCau
       {Object.entries({ ...an, id }).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <div className="field">
         <label htmlFor={`tc-${id}`}>{t.giu("nhan")}<span className="visually-hidden"> {ten}</span></label>
-        <input id={`tc-${id}`} name="cho" type="number" inputMode="numeric" required step={1} min={cho + 1} max={CHO_TOI_DA} defaultValue={cho + 1} />
+        <input id={`tc-${id}`} name="cho" type="number" className="be-so" inputMode="numeric" required step={1} min={cho + 1} max={CHO_TOI_DA} defaultValue={cho + 1} />
       </div>
       <NutGui className="link-btn">{t.giu("nut")}</NutGui>
     </form>

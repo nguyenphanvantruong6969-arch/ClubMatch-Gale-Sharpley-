@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
 
 export interface NhanPhieu {
-  lich: ReactNode; moNhom: ReactNode; co: ReactNode; khong: ReactNode; choToiDa: ReactNode; lyDo: ReactNode; lyDoHint: ReactNode; phong: ReactNode; thanhVien: ReactNode; kyNang: ReactNode;
+  lich: ReactNode; lichViDu: string; moNhom: ReactNode; co: ReactNode; khong: ReactNode; choToiDa: ReactNode; lyDo: ReactNode; lyDoHint: ReactNode; phong: ReactNode; thanhVien: ReactNode; kyNang: ReactNode;
   thuThach: ReactNode; thuThachTen: Record<LoaiThuThach, ReactNode>; diemSan: ReactNode; diemSanHint: ReactNode; loaiTuDong: ReactNode; luu: ReactNode; canDuyet: ReactNode;
   loaiTen: Record<string, ReactNode>; lyDoLoai: Record<string, ReactNode>; loi: Record<string, string>;
 }
@@ -35,7 +35,7 @@ export default function PhieuThietLapForm({ action, clubId, locale, org, khoi, n
       <input type="hidden" name="org" value={org} />
       <div className="field">
         <label htmlFor={`lich-${clubId}`}>{nhan.lich}</label>
-        <input id={`lich-${clubId}`} name="lich" type="text" defaultValue={bd.lichSinhHoat ?? ""} disabled={dis} required maxLength={200} />
+        <input id={`lich-${clubId}`} name="lich" type="text" className="be-vua" placeholder={nhan.lichViDu} defaultValue={bd.lichSinhHoat ?? ""} disabled={dis} required maxLength={200} />
       </div>
       <fieldset className="field">
         <legend>{nhan.moNhom}</legend>
@@ -47,13 +47,13 @@ export default function PhieuThietLapForm({ action, clubId, locale, org, khoi, n
       {moNhom ? (
         <div className="field">
           <label htmlFor={`phong-${clubId}`}>{nhan.phong}</label>
-          <input id={`phong-${clubId}`} name="phong" type="number" min={1} step={1} inputMode="numeric" value={phong} onChange={(e) => setPhong(e.target.value)} disabled={dis} required />
+          <input id={`phong-${clubId}`} name="phong" type="number" className="be-so" min={1} step={1} inputMode="numeric" value={phong} onChange={(e) => setPhong(e.target.value)} disabled={dis} required />
         </div>
       ) : (
         <>
           <div className="field">
             <label htmlFor={`cho-${clubId}`}>{nhan.choToiDa}</label>
-            <input id={`cho-${clubId}`} name="cho" type="number" min={1} step={1} inputMode="numeric" value={cho} onChange={(e) => setCho(e.target.value)} disabled={dis} required />
+            <input id={`cho-${clubId}`} name="cho" type="number" className="be-so" min={1} step={1} inputMode="numeric" value={cho} onChange={(e) => setCho(e.target.value)} disabled={dis} required />
           </div>
           <div className="field">
             <label htmlFor={`lydo-${clubId}`}>{nhan.lyDo}</label>
@@ -64,7 +64,7 @@ export default function PhieuThietLapForm({ action, clubId, locale, org, khoi, n
       )}
       <div className="field">
         <label htmlFor={`tv-${clubId}`}>{nhan.thanhVien}</label>
-        <input id={`tv-${clubId}`} name="thanhVien" type="number" min={1} step={1} inputMode="numeric" value={thanhVien} onChange={(e) => setThanhVien(e.target.value)} disabled={dis} required />
+        <input id={`tv-${clubId}`} name="thanhVien" type="number" className="be-so" min={1} step={1} inputMode="numeric" value={thanhVien} onChange={(e) => setThanhVien(e.target.value)} disabled={dis} required />
       </div>
       {!moNhom && (
         <fieldset className="field">
@@ -86,7 +86,7 @@ export default function PhieuThietLapForm({ action, clubId, locale, org, khoi, n
           </div>
           <div className="field">
             <label htmlFor={`ds-${clubId}`}>{nhan.diemSan}</label>
-            <input id={`ds-${clubId}`} name="diemSan" type="number" min={0} max={10} step={1} inputMode="numeric" value={diemSan} onChange={(e) => setDiemSan(e.target.value)} disabled={dis} required />
+            <input id={`ds-${clubId}`} name="diemSan" type="number" className="be-so" min={0} max={10} step={1} inputMode="numeric" value={diemSan} onChange={(e) => setDiemSan(e.target.value)} disabled={dis} required />
             <span className="hint">{nhan.diemSanHint}</span>
           </div>
         </>

@@ -119,6 +119,7 @@ export default function SignInForm({ next, siteKey, failed }: { next: string; si
             value={emailGo}
             onChange={(e) => datEmailGo(e.target.value)}
             id="email"
+            placeholder={t("emailViDu")}
             name="email"
             type="email"
             autoComplete="email"

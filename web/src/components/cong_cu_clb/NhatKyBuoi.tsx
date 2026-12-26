@@ -26,7 +26,7 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
         </div>
         <div className="field">
           <label htmlFor="b-phut">{t.giu("soPhut")}</label>
-          <input id="b-phut" name="so_phut" type="number" min={1} max={BUOI_MAX.soPhut} defaultValue={b?.so_phut ?? ""} />
+          <input id="b-phut" name="so_phut" type="number" className="be-so" min={1} max={BUOI_MAX.soPhut} defaultValue={b?.so_phut ?? ""} />
           <span className="hint">{t.giu("soPhutGoiY")}</span>
         </div>
         <div className="row-actions"><NutGui className="btn btn-secondary">{toi ? t.giu("luuKeHoach") : t.giu("luu")}</NutGui></div>

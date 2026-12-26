@@ -581,6 +581,8 @@
   .list-rows { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
   .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-sm); align-items: center; padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
   .form-row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: flex-end; margin-block: var(--s-md); }
+  /* SP2 lô C: hàng đứng ngay trong trang đã có khoảng cách của trang, không cộng thêm lề. */
+  .page.portal > .form-row { margin-block: 0; }
   /* QL4: ô chọn có tên dài không được đẩy trang rộng hơn màn hình (cột lưới co được). */
   .portal, .portal > .section { grid-template-columns: minmax(0, 1fr); }
   .form-row select { max-inline-size: 100%; min-inline-size: 0; }
@@ -931,7 +933,9 @@
     .don-truong > .cot-phu { grid-column: 2; grid-row: 1; position: sticky; inset-block-start: calc(var(--header-h) + var(--s-md)); }
     .don-truong > .bao-don ~ .cot-phu { grid-row: 1 / span 2; }
     /* Ô lý do rộng bằng tờ biểu mẫu: hai hộp thẳng mép, chữ thẳng dòng với tiêu đề và nhãn (luật S5). */
-    .don-truong > .bao-don { margin-inline-start: calc(-1 * var(--s-md)); padding: var(--s-md); border: 0; }
+    .don-truong > .bao-don, .portal > .notice:has(~ .hai-cot) { margin-inline-start: calc(-1 * var(--s-md)); padding: var(--s-md); border: 0; }
+    /* SP2 lô C: thông báo đứng trên hai cột thẳng mép với tờ ở cột chính. */
+    .portal > .draft-banner:has(~ .hai-cot) { margin-inline-start: calc(-1 * var(--s-md)); }
   }
   /* GG1 (C): hàng gấp của một danh sách (câu hỏi, thông báo): chữ thường, tên chiếm chỗ trống, tình trạng ở mép phải. */
   .hang-gap.hang-muc > summary { display: grid; grid-template-columns: minmax(0, 1fr); font-weight: 400; overflow-wrap: anywhere; }

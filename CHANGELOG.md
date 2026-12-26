@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-26 — SP2 lô C (web): ví dụ trong ô, ô số hẹp, mép thông báo thẳng
+
+- Các ô tên, chức vụ, địa điểm, tiêu đề, lịch và email có chữ ví dụ. Gợi ý không lặp lại ví dụ.
+- Ô số chỉ rộng vừa đủ; ô tên ngắn rộng tối đa 22rem. Giờ mở và đóng thử thách, ngày đầu và ngày cuối của lịch đứng một hàng.
+- Thông báo đứng trên trang hai cột thẳng mép với tờ trắng bên dưới. Hàng lọc ngay dưới tiêu đề trang bớt khoảng trống.
+- `web/src/app/globals.css`, `web/messages/{vi,en}.json` và các biểu mẫu trong `web/src/{app,components}`.
+- Tests: `web/tests/sp2_bieu_mau.test.ts`.
+
 ## 2026-12-26 — SP2 lô B (web): đơn đăng ký trường kiểm trước rồi mới gửi
 
 - Trang đăng ký trường chia hai cột: thông tin bên trái, nút và bản tóm tắt bên phải (đứng yên khi cuộn). Bước một "Kiểm tra đơn" (phím Enter cũng vậy), bước hai mới "Gửi đơn"; bấm đúp không gửi.

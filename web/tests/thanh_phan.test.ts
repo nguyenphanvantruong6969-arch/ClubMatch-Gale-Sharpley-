@@ -34,7 +34,7 @@ describe("ThongBao", () => {
 });
 
 const nhanPhieu: NhanPhieu = {
-  lich: "Lịch", moNhom: "Mở nhóm?", co: "Có", khong: "Không", choToiDa: "Chỗ", lyDo: "Lý do", lyDoHint: "ví dụ", phong: "Phòng", thanhVien: "Thành viên", kyNang: "Kỹ năng?",
+  lich: "Lịch", lichViDu: "Ví dụ: 15:30", moNhom: "Mở nhóm?", co: "Có", khong: "Không", choToiDa: "Chỗ", lyDo: "Lý do", lyDoHint: "ví dụ", phong: "Phòng", thanhVien: "Thành viên", kyNang: "Kỹ năng?",
   thuThach: "Thử thách", thuThachTen: { TRAC_NGHIEM: "Trắc nghiệm", VIDEO: "Video", ANH: "Ảnh" }, diemSan: "Mốc", diemSanHint: "0 đến 10",
   loaiTuDong: "Loại (tự động)", luu: "Lưu", canDuyet: "Cần duyệt", loaiTen: vi.hocKy.loai, lyDoLoai: vi.hocKy.lyDoLoai, loi: vi.hocKy.loi,
 };
