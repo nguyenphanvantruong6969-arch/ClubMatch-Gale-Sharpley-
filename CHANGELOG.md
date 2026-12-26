@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — GL9 lô C (web): một người không khoá được cả trường khỏi vào bằng mã
+
+- Sau 100 lần sai/giờ từ một IP, lần thử đã qua Turnstile vẫn được tra: mã đúng vào được, mã sai nhận `qua_nhieu_lan_thu`. Chưa qua Turnstile thì từ chối như cũ, trước khi tra. Form hiện ô Turnstile cả khi bị báo quá nhiều lần thử. Các ngưỡng khác giữ nguyên.
+- Migration `web/neon/migrations/20261227140000_gl9_khoa_ip.sql` (**chưa chạy trên Neon chính**), `web/src/lib/ma_ca_nhan/vao.ts`, `web/src/components/vao/VaoForm.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `tests/test_md4_vao_bang_ma.py` (đổi kỳ vọng của `test_1000_...` theo quy tắc mới), `web/tests/md4_vao.test.ts`.
+
 ## 2026-12-25 — NC1 (web): ngày nghỉ chung của cả trường
 
 - Trang lịch sinh hoạt có mục «Ngày nghỉ chung»: quản trị nhập một đợt (tên, từ ngày, đến ngày) thì mọi câu lạc bộ cùng nghỉ; trang học sinh, giáo viên, điểm danh, nhật ký buổi và tệp lịch .ics theo đó. Buổi đã điểm danh thì không tính là nghỉ.

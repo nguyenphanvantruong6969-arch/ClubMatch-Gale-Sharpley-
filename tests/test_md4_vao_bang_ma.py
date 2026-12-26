@@ -107,21 +107,28 @@ def test_ma_sai_va_ma_thu_hoi_cung_mot_loi(pg):  # noqa: F811
     assert J(out[0])["errors"][0]["code"] == "ma_sai" and J(out[1])["errors"][0]["code"] == "ma_sai"
 
 
-def test_1000_lan_do_sai_bi_chan_ca_ma_dung(pg):  # noqa: F811
+def test_1000_lan_do_sai_bi_chan_nhung_ma_dung_da_xac_minh_van_vao(pg):  # noqa: F811
+    """GL9: qua 100 lan sai, ma sai van bi tu choi va ma dung CHUA qua Turnstile van bi chan; chi ma dung da xac minh vao."""
     body = ("do $$ declare i integer; c text; chan integer := 0; sai integer := 0; begin "
             "for i in 1..1000 loop "
             "c := app.md4_vao(decode(lpad(to_hex(i), 64, 'f'), 'hex'), 'ke-do', '%s', false, true) -> 'errors' -> 0 ->> 'code'; "
             "if c = 'qua_nhieu_lan_thu' then chan := chan + 1; elsif c = 'ma_sai' then sai := sai + 1; end if; "
             "end loop; raise warning 'KQ %%:%%', sai, chan; end $$;"
-            "select %s::text; select app.md4_gioi_han('ke-do')::text; select app.md4_gioi_han('ip-khac')::text;"
-            % (MK, vao(bam(1), ip="ke-do", xm=True)))
+            "update public.ma_dang_nhap set trang_thai = 'da_thu_hoi', thu_hoi_luc = now() where roster_id = '%s';"
+            "select %s::text; select %s::text; reset role; select count(*) from public.nguoi_dung_bong;"
+            "select app.md4_dem('ip', 'ke-do'); set local role service_role; select %s::text; select app.md4_gioi_han('ke-do')::text; select app.md4_gioi_han('ip-khac')::text;"
+            % (MK, R_GV, vao(bam(2), ip="ke-do", xm=True), vao(bam(1), ip="ke-do"), vao(bam(1), ip="ke-do", xm=True)))
     rc, out, err = pg.psql("begin; %s set local role service_role; %s rollback;" % (NAP, body))
     assert rc == 0, err
-    assert "KQ 100:900" in err   # ke da qua Turnstile: chi 100 lan duoc tra ma, 900 lan bi chan truoc khi cham bang ma
-    lines = out.splitlines()
-    assert J(lines[0])["errors"][0]["code"] == "qua_nhieu_lan_thu"   # ma dung cung bi chan tu IP do
-    assert J(lines[1]) == {"chan": True, "can_xac_minh": True}
-    assert J(lines[2]) == {"chan": False, "can_xac_minh": False}
+    assert "KQ 100:900" in err   # moi ma sai deu bi tu choi; tu lan 101 chi nhan loi gioi han
+    lines = [x for x in out.splitlines() if x]
+    assert J(lines[0])["errors"][0]["code"] == "qua_nhieu_lan_thu"   # ma da thu hoi: nhu ma sai, khong lo da tung ton tai
+    assert J(lines[1])["errors"][0]["code"] == "qua_nhieu_lan_thu"   # ma dung chua qua Turnstile: bi chan truoc khi tra
+    assert lines[2] == "0"                                           # va khong tao gi
+    assert lines[3] == "1001"                                        # bo dem van dem: 1000 lan do + ma da thu hoi
+    assert J(lines[4])["ok"] is True                                 # ma dung da xac minh: vao duoc
+    assert J(lines[5]) == {"chan": True, "can_xac_minh": True}
+    assert J(lines[6]) == {"chan": False, "can_xac_minh": True}     # IP khac khong bi chan; can Turnstile vi toan cuc >= 1000
 
 
 def test_can_xac_minh_sau_3_lan_va_toan_cuc(pg):  # noqa: F811
