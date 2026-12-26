@@ -126,6 +126,20 @@ describe("DN1: quay về từ nhà cung cấp kèm lỗi", () => {
     expect(thuong.cookies.get(COOKIE_GAN_LOI)).toBeUndefined();
   });
 
+  it("đang đăng nhập: mọi lỗi khác rỗng đều có câu giải thích, không chép lại giá trị; không lỗi thì không đặt gì", async () => {
+    may.neonAuth.mockReturnValue(phien({ id: "s" }));
+    const goc2 = "https://site/api/auth/callback?next=%2Fs%2Fo1";
+    for (const u of ["&error=email_does_not_match", "&error=account_already_linked_to_different_user", "&error=email_doesn't_match", "?error=email_doesn't_match", "&error=la_hoac_%3Cb%3E"]) {
+      const res = await goi(goc2 + u);
+      expect(res.cookies.get(COOKIE_GAN_LOI)?.value, u).toBe("gan_khong_khop");
+      expect(res.headers.get("location"), u).toBe("https://site/s/o1");
+    }
+    for (const u of ["", "&error="]) {
+      const res = await goi(goc2 + u);
+      expect([res.cookies.get(COOKIE_GAN_LOI), res.cookies.get(COOKIE_GOI_Y_GAN)], u).toEqual([undefined, undefined]);
+    }
+  });
+
   it("có câu chữ cho lỗi gắn, hai ngôn ngữ", () => {
     for (const m of [vi_, en]) expect((m.hocKy.loi as Record<string, string>).gan_khong_khop).toBeTruthy();
   });

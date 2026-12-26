@@ -38,16 +38,20 @@ Không có claim thì vẫn đăng nhập được, nhưng email bị coi là ch
 
 ## 3. Chọn ai được đăng nhập (tenant)
 
-| Giá trị đặt trong Neon | Ai đăng nhập được | Supported account types tương ứng | Ghi chú |
-| --- | --- | --- | --- |
-| Tenant ID (GUID) hoặc tên miền tenant của trường | Chỉ tài khoản thuộc tenant đó, kể cả khách được mời | Chỉ tổ chức này | **Nên chọn** khi chỉ có một trường |
-| `organizations` | Tài khoản cơ quan, trường học của mọi tenant | Nhiều tổ chức | Dùng khi nhiều trường |
-| `common` (mặc định) | Như trên, cộng tài khoản Microsoft cá nhân | Nhiều tổ chức và tài khoản cá nhân | Rộng nhất |
-| `consumers` | Chỉ tài khoản cá nhân | Tài khoản cá nhân | Không phù hợp với trường |
+**Với ClubMatch hiện nay, bắt buộc đặt Tenant ID (GUID) của chính trường** trong Neon, và trong Entra chọn loại tài khoản chỉ của tổ chức này. Tenant ID xem ở trang **Overview** của ứng dụng vừa đăng ký (**Directory (tenant) ID**).
+
+| Giá trị đặt trong Neon | Ai đăng nhập được | Dùng cho ClubMatch |
+| --- | --- | --- |
+| Tenant ID (GUID) của trường | Tài khoản thuộc tenant của trường, kể cả khách được mời | **Bắt buộc dùng** |
+| `organizations` | Tài khoản cơ quan, trường học của mọi tenant | Chưa dùng cho tới khi thử xong trên nhánh Neon thử |
+| `common` (mặc định của Neon) | Như trên, cộng tài khoản Microsoft cá nhân | Chưa dùng cho tới khi thử xong trên nhánh Neon thử |
+| `consumers` | Chỉ tài khoản Microsoft cá nhân | Chưa dùng cho tới khi thử xong trên nhánh Neon thử |
+
+Ô tenant bỏ trống thì Neon dùng `common`, nên phải điền.
 
 Ai đăng nhập được KHÔNG đồng nghĩa với được vào trường: vai trò và danh sách vẫn do ClubMatch quyết định.
 
-**Tài khoản Microsoft cá nhân và tài khoản khách luôn ở trạng thái chưa xác minh.** Những người này cần mã mời của trường (và được quản trị trường duyệt), hoặc dùng mã cá nhân trên phiếu, Google, hay mã qua email.
+**Tài khoản khách (và tài khoản Microsoft cá nhân) luôn ở trạng thái chưa xác minh.** Những người này cần mã mời của trường (và được quản trị trường duyệt), hoặc dùng mã cá nhân trên phiếu, Google, hay mã qua email.
 
 ## 4. Khoá bí mật
 
@@ -57,7 +61,7 @@ Ai đăng nhập được KHÔNG đồng nghĩa với được vào trường: v
 
 ## 5. Khai báo trong Neon
 
-Trong Neon Console, đúng nhánh: **Auth**, thêm nhà cung cấp **Microsoft**, dán Client ID, Client Secret và tenant (mục 3). Kiểm tra địa chỉ trang web đã nằm trong danh sách tên miền tin cậy (trusted domains) của Auth.
+Trong Neon Console, đúng nhánh: **Auth**, thêm nhà cung cấp **Microsoft**, dán Client ID, Client Secret và Tenant ID của trường (mục 3, không để trống). Kiểm tra địa chỉ trang web đã nằm trong danh sách tên miền tin cậy (trusted domains) của Auth.
 
 ## 6. Bật nút trên web
 

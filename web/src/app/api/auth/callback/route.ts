@@ -30,8 +30,9 @@ export async function GET(request: NextRequest) {
     const { data } = await auth.getSession(); // checks with Neon Auth; cookies it refreshes go on this response
     if (data?.session) {
       const ve = NextResponse.redirect(back);
-      if (khacCach) {
-        // MD5: đang đăng nhập mà gắn tài khoản không được: hiện lại gợi ý kèm câu giải thích.
+      if (loi) {
+        // MD5: đang đăng nhập mà quay về kèm lỗi BẤT KỲ (vd. email không trùng) là gắn tài khoản không được: hiện lại
+        // gợi ý kèm câu giải thích. Giá trị lỗi không được chép vào cookie hay địa chỉ.
         const chung = { httpOnly: true, secure: true, sameSite: "lax", path: "/" } as const;
         ve.cookies.set(COOKIE_GOI_Y_GAN, "1", { ...chung, maxAge: 3600 });
         ve.cookies.set(COOKIE_GAN_LOI, "gan_khong_khop", { ...chung, maxAge: 120 });
