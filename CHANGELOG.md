@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D, phần mức 1 (web): luật bảo mật viết ra và hai bước CI
+
+- Bốn tài liệu trong `docs/bao_mat/`: luật kiểm dữ liệu vào, chống dò và chống khoá ác ý, phân quyền, thời hạn vá thư viện. Sáu dòng mức 1 của lô D trong `ASVS_5_0.csv` thành `dat` (2.1.1, 6.1.1, 8.1.1, 13.4.1, 15.1.1, 15.2.1).
+- `.github/workflows/web.yml`: thêm `pip-audit` cho gói Python của web. `web/scripts/check-bundle-secrets.mjs`: chặn hàm chạy kéo theo `.git` hay `.svn`.
+- Sửa dòng 6.3.7 bị lệch cột trong bảng.
+- Tests: `tests/test_av1_tai_lieu.py`, `tests/test_av1_asvs.py`.
+
 ## 2026-12-26 — AV1 lô C (web): báo khi có cách đăng nhập mới
 
 - Tài khoản có sẵn được thêm cách đăng nhập thì chủ tài khoản nhận một thông báo và một thư (cách đăng nhập có trước khi migration chạy thì không báo; thư không mang tên hiển thị). Migration `20261229110000_av1_bao_lien_ket.sql` đã chạy trên Neon chính ngày 26/12/2026.

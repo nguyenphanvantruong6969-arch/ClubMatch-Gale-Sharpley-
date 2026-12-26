@@ -1,0 +1,60 @@
+# Luật phân quyền của web (ASVS 8.1.1)
+
+Mô tả hệ thống ngày 26/12/2026, rút từ Postgres đã nạp mọi tệp trong `web/neon/migrations/`. Ranh giới là Row-Level Security (RLS) và hàm SQL; kiểm ở trang (`web/src/lib/auth/guard.ts`) và ở giao diện chỉ để tiện dùng. Ma trận được kiểm bằng `tests/test_w2_rls.py`, `tests/test_bm2_quet_definer.py` và `tests/test_gl3_cung_truong.py`.
+
+## Người dùng
+| Vai | Điều kiện | Cổng |
+|---|---|---|
+| Khách | chưa đăng nhập | trang công khai |
+| Học sinh | `membership` vai `student`, trạng thái `active` | `/s/[trường]` |
+| Phụ huynh | `guardian_link` đã xác minh | `/parent` |
+| Phụ trách câu lạc bộ | vai `club_staff` và có dòng `club_staff` của câu lạc bộ đó | `/t/[trường]` |
+| Chủ nhiệm | vai `homeroom` và có lớp được giao | `/t/[trường]` |
+| Quản trị trường | vai `school_admin` `active` | `/a/[trường]` |
+| Quản trị nền tảng | có trong `platform_admin`; muốn xem dữ liệu một trường phải mở khoá khẩn (`mo_khoa_khan`) có lý do và hạn giờ | `/super` |
+| Máy chủ (`service_role`) | chỉ mã máy chủ, qua `DATABASE_URL` | không |
+
+Trạng thái `invited`, `pending`, `left` không có quyền.
+
+## Quyền theo chức năng
+- Vai `anonymous` không đọc bảng nào và chỉ gọi được một hàm công khai: trang tự kiểm kết quả (`tu_kiem_ket_qua`).
+- Người đăng nhập gọi hàm quyền cao (`SECURITY DEFINER`); mỗi hàm tự kiểm:
+
+| Nhóm chức năng | Câu kiểm |
+|---|---|
+| Học kỳ, lịch, vòng 2, khiếu nại, đổi chỗ, sự kiện, thống kê | `term_admin` (quản trị trường, hoặc PA đang mở khoá) |
+| Danh sách, mời, chủ nhiệm, xoá dữ liệu | `has_role(trường, school_admin)` hoặc `app.pa_mo_khoa` |
+| Điểm danh, thông báo, hồ sơ, thử thách, chấm | `app.duoc_diem_danh`, `is_club_staff`, `challenge_manage`, phân công chấm |
+| Phiếu, bài làm, khiếu nại, lời mời, khảo sát | dòng `membership` của chính người gọi |
+| Phụ huynh | `guardian_link` đã xác minh |
+| Thông báo, máy nhận đẩy, đơn đăng ký trường | chính chủ |
+| Duyệt trường, chế độ chỉ đọc, mở khoá khẩn | `is_platform_admin` |
+
+- Route API: mọi route đọc ghi dữ liệu đi qua Data API bằng token của người gọi; các việc cần `service_role` (đăng nhập bằng mã, xếp thử, đáp án) kiểm danh tính trước.
+- Chế độ chỉ đọc (`app_setting.read_only`) chặn mọi lệnh ghi.
+
+## Quyền theo dữ liệu và thuộc tính
+Đọc theo bảng (RLS). "Quản trị" gồm PA đang mở khoá.
+
+| Bảng | Đọc được |
+|---|---|
+| `profile` | chính mình; quản trị của trường người đó; phụ huynh của người đó; PA theo luật riêng |
+| `organization` | thành viên; PA |
+| `membership` | chính mình; quản trị trường; phụ huynh; PA mở khoá (dòng đã ẩn chỉ PA) |
+| `roster_entry`, `invite`, `ket_qua_an_danh`, `allocation_run`, `term_lottery` | quản trị trường (hạt giống bốc thăm mở cho mọi người sau khi đóng cổng) |
+| `term`, `session_day` | quản trị và nhân sự trường; học sinh, phụ huynh từ giai đoạn mở cổng |
+| `club` | quản trị; phụ trách của nó; người khác chỉ câu lạc bộ đã duyệt, từ giai đoạn mở |
+| `registration`, `preference`, `medal` | chủ phiếu; phụ huynh; quản trị học kỳ. Ghi: chỉ chủ phiếu, chỉ khi giai đoạn `OPEN` |
+| `allocation_result` | quản trị; học sinh chỉ sau khi công bố |
+| `ket_qua_cong_bo`, `khao_sat_tuan3`, `result_feedback` | chính học sinh |
+| `appeal`, `seat_offer`, `placement_change`, `round2_preference`, `attendance_*` | quản trị; phụ trách (điểm danh); chính học sinh |
+| `challenge`, `question`, `attempt`, `answer`, `score`, `grader_assignment` | người quản thử thách; người chấm được giao; học sinh chỉ bài của mình; chấm ẩn danh tới khi đóng |
+| `question_key` | không ai qua Data API (chỉ máy chủ) |
+| `notification`, `push_subscription`, `parent_link_code` | chính chủ |
+| `audit_log` | quản trị trường; dòng không thuộc trường nào thì PA |
+| `ma_dang_nhap` | quản trị trường, không có cột băm mã |
+| Bảng còn lại không có policy (bí mật, hàng đợi, đếm lần thử) | chỉ qua hàm hoặc máy chủ |
+
+Ghi: phần lớn bảng chỉ có `SELECT` cho người đăng nhập, ghi qua hàm. Ghi trực tiếp được: `term`, `session_day`, `club`, `reserve_group`, `reserve_member`, `club_staff`, `challenge`, `question` (xoá), `grader_assignment`, `guardian_link`, `invite`, `membership`, `profile`, `consent`, `registration`, `preference`, `medal`, `notification` (đánh dấu đã đọc), mỗi bảng theo policy và quyền cột.
+
+Khi thêm bảng hoặc hàm mới: bật RLS, thu quyền thừa, ghi vào tài liệu này.

@@ -35,14 +35,14 @@ Phiên sống tối đa 30 ngày và hết hạn sau 7 ngày không dùng (`web/
 
 Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phép CC BY-SA 4.0 (`yeu_cau` giữ nguyên văn tiếng Anh).
 
-## Số đếm (cập nhật sau lô B, ngày 26/12/2026)
+## Số đếm (cập nhật sau lô D phần mức 1, ngày 26/12/2026)
 
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 29 | 7 | 12 | 15 | 7 | 0 | 0 | 70 |
+| 1 | 35 | 7 | 12 | 11 | 5 | 0 | 0 | 70 |
 | 2 | 53 | 6 | 42 | 42 | 40 | 0 | 0 | 183 |
 | 3 | 17 | 1 | 20 | 18 | 36 | 0 | 0 | 92 |
-| Cộng | 99 | 14 | 74 | 75 | 83 | 0 | 0 | 345 |
+| Cộng | 105 | 14 | 74 | 71 | 81 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 
@@ -50,6 +50,6 @@ Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 |---|---|---|---|
 | B | 4 | 15 | 15 |
 | C | 12 | 27 | 10 |
-| D | 6 | 40 | 29 |
+| D | 0 | 40 | 29 |
 
 Bằng chứng đo trên trang thật: `DO_TRUC_TIEP_2026-12-26.md`. Bảng là tự đánh giá; chưa mức nào đạt đủ.
