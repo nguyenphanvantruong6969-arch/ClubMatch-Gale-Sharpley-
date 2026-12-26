@@ -129,8 +129,8 @@ export default async function Page({ params, searchParams }: {
                       {VAI_MOI.map((r) => (<option key={r} value={r}>{t(`vai.${r}`)}</option>))}
                     </select>
                   </div>
-                  <div className="field"><label htmlFor="luot">{t.giu("maLuot")}</label><input id="luot" name="luot" type="number" min={1} max={100000} defaultValue={500} required /></div>
-                  <div className="field"><label htmlFor="ngay">{t.giu("maNgay")}</label><input id="ngay" name="ngay" type="number" min={0} max={365} defaultValue={30} /><span className="hint">{t.giu("maNgayHint")}</span></div>
+                  <div className="field"><label htmlFor="luot">{t.giu("maLuot")}</label><input id="luot" name="luot" type="number" className="be-so" min={1} max={100000} defaultValue={500} required /></div>
+                  <div className="field"><label htmlFor="ngay">{t.giu("maNgay")}</label><input id="ngay" name="ngay" type="number" className="be-so" min={0} max={365} defaultValue={30} /><span className="hint">{t.giu("maNgayHint")}</span></div>
                   <NutGui className="btn btn-secondary">{t.giu("maTao")}</NutGui>
                 </form>
                 {dsMa.length > 0 && (

@@ -2,7 +2,7 @@
 
 ## 2026-12-26 — AV1 lô C (web): báo khi có cách đăng nhập mới
 
-- Tài khoản có sẵn được thêm cách đăng nhập thì chủ tài khoản nhận một thông báo và một thư (cách đăng nhập có trước khi migration chạy thì không báo; thư không mang tên hiển thị). Migration `20261229110000_av1_bao_lien_ket.sql` chưa chạy trên Neon chính.
+- Tài khoản có sẵn được thêm cách đăng nhập thì chủ tài khoản nhận một thông báo và một thư (cách đăng nhập có trước khi migration chạy thì không báo; thư không mang tên hiển thị). Migration `20261229110000_av1_bao_lien_ket.sql` đã chạy trên Neon chính ngày 26/12/2026.
 - Tests: `tests/test_av1_bao_lien_ket.py`, `web/tests/av1c_bao_lien_ket.test.ts`.
 
 ## 2026-12-26 — AV1 lô C (web): trang Phiên đang mở
@@ -12,7 +12,7 @@
 
 ## 2026-12-26 — AV1 lô C (web): hạn phiên đăng nhập
 
-- Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Phiên có trước khi migration chạy tính tuổi từ lúc chạy; phiên dịch vụ còn coi là đang sống theo hạn 7 ngày không bị coi là bỏ không. Migration `20261229100000_av1_han_phien.sql` chưa chạy trên Neon chính.
+- Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Phiên có trước khi migration chạy tính tuổi từ lúc chạy; phiên dịch vụ còn coi là đang sống theo hạn 7 ngày không bị coi là bỏ không. Migration `20261229100000_av1_han_phien.sql` đã chạy trên Neon chính ngày 26/12/2026.
 - Tests: `tests/test_av1_han_phien.py`, `web/tests/av1c_han_phien.test.ts`.
 
 ## 2026-12-26 — AV1 (web): cookie đường vào bằng mã mang `__Host-`
@@ -20,6 +20,33 @@
 - `cm_tb`, `cm_goi_y_gan`, `cm_gan_loi`, `cm_su_kien_vao` đặt dưới tên `__Host-`; tên cũ còn đọc được và được xoá; thiết bị đã biết được chuyển sang tên mới ở lần vào kế tiếp. Mục cookie của chính sách quyền riêng tư (VI, EN) sửa theo.
 - `web/src/lib/ma_ca_nhan/cookie.ts`, `web/src/app/[locale]/vao/{actions,gan_actions}.ts`, `web/src/components/vao/{GoiYGan,SuKienVao}.tsx`, `web/messages`.
 - Tests: `web/tests/av1b4_cookie.test.ts`, `web/tests/av1b4_su_kien.test.ts`.
+
+## 2026-12-26 — SP2 lô C (web): ví dụ trong ô, ô số hẹp, mép thông báo thẳng
+
+- Các ô tên, chức vụ, địa điểm, tiêu đề, lịch và email có chữ ví dụ. Gợi ý không lặp lại ví dụ.
+- Ô số chỉ rộng vừa đủ; ô tên ngắn rộng tối đa 22rem. Giờ mở và đóng thử thách, ngày đầu và ngày cuối của lịch đứng một hàng.
+- Thông báo đứng trên trang hai cột thẳng mép với tờ trắng bên dưới. Hàng lọc ngay dưới tiêu đề trang bớt khoảng trống.
+- `web/src/app/globals.css`, `web/messages/{vi,en}.json` và các biểu mẫu trong `web/src/{app,components}`.
+- Tests: `web/tests/sp2_bieu_mau.test.ts`.
+- Chưa làm: thanh xuất danh sách (`.ds-thanh`) giữ nguyên, vì chữ đầu tiên đã cách tiêu đề 23 đến 32px; khoảng trống lớn còn lại ở màn hẹp là dòng giữ chỗ cho tiếng Anh.
+
+## 2026-12-26 — CI4: CI chỉ chạy phần liên quan tới tệp đã đổi, chia nhỏ các job web chậm
+
+- `.github/pham_vi_ci.py`: chọn job theo tệp đã đổi. PR chỉ đổi web, tài liệu: một job Linux chạy test liên quan (thay cho 6 phần), test CSDL chỉ chạy khi đổi lược đồ, API hoặc test CSDL, kiểm bằng trình duyệt chỉ chạy khi trang đổi. Đổi mã kiosk hoặc tệp lạ: chạy đủ.
+- `.github/workflows/web.yml`: test CSDL chia 2 máy, mỗi máy 4 tiến trình có Postgres riêng (`tests/test_w2_rls.py` chọn cổng theo tiến trình), kiểm bằng trình duyệt chia 3 máy. Tệp test CSDL được tự nhận diện, không còn danh sách viết tay; `tests/test_c1_fix1.py` trước đây bị sót nay được chạy.
+- `.github/workflows/tests.yml`: push lên `main` cũng chạy theo phạm vi; mỗi đêm chạy đủ một lần trên `main` (cả web).
+- `.github/chia_test.py`: thêm `--loc`. `.github/chay_rai.py`: rải các test CSDL rất lâu cho từng tiến trình. `CLAUDE.md`: mục CI.
+- Tests: `tests/test_ci2_pham_vi.py`.
+
+## 2026-12-26 — CI3 (web): nhánh `claude/` không tự tạo bản xem trước trên Vercel
+
+- `web/vercel.json`: Vercel chỉ tự triển khai `main` và nhánh tên `claude/xem-…`; các nhánh `claude/…` khác không triển khai. Gói miễn phí có 100 lượt mỗi ngày, dùng hết thì `main` cũng không lên được web.
+- Tests: `web/tests/ci3_ban_xem_truoc.test.ts`.
+
+## 2026-12-26 — CI2: pull request không đụng phần mềm Windows thì không chạy 9 job Windows
+
+- `.github/pham_vi_ci.py`, `.github/workflows/tests.yml`: PR chỉ đổi web, tài liệu thì bỏ phần Windows; có đổi `tests/test_*.py` thì một job Windows chạy đúng các tệp đó. Đổi tệp nào khác thì chạy đủ 9 phần. (Phần Linux và `main`: xem CI4.)
+- Tests: `tests/test_ci2_pham_vi.py`.
 
 ## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
 

@@ -57,13 +57,15 @@ export default async function Page({ params, searchParams }: {
           <input type="hidden" name="org" value={org} />
           <input type="hidden" name="term" value={term} />
           <div className="form-grid">
-            <div className="field">
-              <label htmlFor="tu">{t.giu("lich.tu")}</label>
-              <input id="tu" name="tu" type="date" required defaultValue={d.tu ?? ""} />
-            </div>
-            <div className="field">
-              <label htmlFor="den">{t.giu("lich.den")}</label>
-              <input id="den" name="den" type="date" required defaultValue={d.den ?? ""} />
+            <div className="o-ngan">
+              <div className="field">
+                <label htmlFor="tu">{t.giu("lich.tu")}</label>
+                <input id="tu" name="tu" type="date" required defaultValue={d.tu ?? ""} />
+              </div>
+              <div className="field">
+                <label htmlFor="den">{t.giu("lich.den")}</label>
+                <input id="den" name="den" type="date" required defaultValue={d.den ?? ""} />
+              </div>
             </div>
           </div>
           <div className="table-wrap" tabIndex={0}>

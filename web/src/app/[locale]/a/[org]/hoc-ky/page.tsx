@@ -46,8 +46,7 @@ export default async function Page({ params, searchParams }: {
             <input type="hidden" name="orgId" value={o.data.id} />
             <div className="field">
               <label htmlFor="ten">{t.giu("admin.tenLabel")}</label>
-              <input id="ten" name="ten" type="text" required maxLength={200} />
-              <span className="hint">{t.giu("admin.tenHint")}</span>
+              <input id="ten" name="ten" type="text" required maxLength={200} placeholder={t("admin.tenViDu")} />
             </div>
             <div className="row-actions"><NutGui className="btn btn-primary">{t.giu("admin.taoNut")}</NutGui></div>
           </form>
@@ -73,8 +72,7 @@ export default async function Page({ params, searchParams }: {
                   <input type="hidden" name="orgId" value={o.data.id} />
                   <div className="field">
                     <label htmlFor="ten">{t.giu("admin.tenLabel")}</label>
-                    <input id="ten" name="ten" type="text" required maxLength={200} />
-                    <span className="hint">{t.giu("admin.tenHint")}</span>
+                    <input id="ten" name="ten" type="text" required maxLength={200} placeholder={t("admin.tenViDu")} />
                   </div>
                   <div className="row-actions"><NutGui className="btn btn-primary">{t.giu("admin.taoNut")}</NutGui></div>
                 </form>
@@ -92,7 +90,7 @@ export default async function Page({ params, searchParams }: {
                   </div>
                   <div className="field">
                     <label htmlFor="ten2">{t.giu("admin.tenLabel")}</label>
-                    <input id="ten2" name="ten" type="text" required maxLength={200} />
+                    <input id="ten2" name="ten" type="text" required maxLength={200} placeholder={t("admin.tenViDu")} />
                   </div>
                   <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("admin.saoChepNut")}</NutGui></div>
                 </form>

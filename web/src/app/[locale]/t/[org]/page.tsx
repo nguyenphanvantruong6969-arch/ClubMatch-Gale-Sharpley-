@@ -71,7 +71,7 @@ export default async function Page({ params, searchParams }: {
   const nhanGt = Object.fromEntries((["tieuDe", "luuY", "moTa", "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "luu"] as const).map((k) => [k, t.giu(`giaoVien.gioiThieu.${k}`)])) as NhanGioiThieu;
   const flash = docFlash(await searchParams);
   const nhan: NhanPhieu = {
-    lich: t.giu("giaoVien.lichLabel"), moNhom: t.giu("giaoVien.moNhomLabel"), co: t.giu("chung.co"), khong: t.giu("chung.khong"), choToiDa: t.giu("giaoVien.choToiDaLabel"),
+    lich: t.giu("giaoVien.lichLabel"), lichViDu: t("giaoVien.lichViDu"), moNhom: t.giu("giaoVien.moNhomLabel"), co: t.giu("chung.co"), khong: t.giu("chung.khong"), choToiDa: t.giu("giaoVien.choToiDaLabel"),
     lyDo: t.giu("giaoVien.lyDoLabel"), lyDoHint: t.giu("giaoVien.lyDoHint"), phong: t.giu("giaoVien.phongLabel"), thanhVien: t.giu("giaoVien.thanhVienLabel"), kyNang: t.giu("giaoVien.kyNangLabel"),
     thuThach: t.giu("giaoVien.thuThachLabel"), thuThachTen: { TRAC_NGHIEM: t.giu("giaoVien.thuThach.TRAC_NGHIEM"), VIDEO: t.giu("giaoVien.thuThach.VIDEO"), ANH: t.giu("giaoVien.thuThach.ANH") },
     diemSan: t.giu("giaoVien.diemSanLabel"), diemSanHint: t.giu("giaoVien.diemSanHint"), loaiTuDong: t.giu("giaoVien.loaiTuDong"), luu: t.giu("giaoVien.luuNut"), canDuyet: t.giu("giaoVien.canDuyet"),

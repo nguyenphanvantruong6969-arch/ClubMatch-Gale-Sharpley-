@@ -79,7 +79,7 @@ export default async function Page({ params, searchParams }: {
         <input type="hidden" name="trang" value="cham" /><input type="hidden" name="attemptId" value={b.attempt_id} />
         <div className="field">
           <label htmlFor={`d-${b.ma}`}>{t.giu("cham.diem")}</label>
-          <input id={`d-${b.ma}`} name="diem" type="number" inputMode="numeric" min={0} max={10} step={1} required defaultValue={b.my_score ?? undefined} />
+          <input id={`d-${b.ma}`} name="diem" type="number" className="be-so" inputMode="numeric" min={0} max={10} step={1} required defaultValue={b.my_score ?? undefined} />
         </div>
         <div className="row-actions"><NutGui className={chinh ? "btn btn-primary btn-hang" : "link-btn"}>{b.my_score === null ? t.giu("cham.luu") : t.giu("cham.sua")}</NutGui></div>
       </form>

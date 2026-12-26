@@ -687,13 +687,13 @@
       "chuaCo": "This school has no terms yet. Create the first one below.",
       "taoTieuDe": "Create a new term",
       "tenLabel": "Term name",
-      "tenHint": "For example: Term 1, 2026–2027",
       "taoNut": "Create term",
       "saoChepTieuDe": "Start from a previous term",
       "saoChepMoTa": "Sessions, clubs, assigned teachers and reserve group names are copied, but no student data is. Selective clubs must be approved again.",
       "nguonLabel": "Source term",
       "saoChepNut": "Copy",
-      "mo": "Open term"
+      "mo": "Open term",
+      "tenViDu": "Example: Term 1, school year 2026-2027"
     },
     "chiTiet": {
       "giaiDoan": "Phase",
@@ -867,7 +867,10 @@
       "daBotKhoiNhom": "Student removed from the reserve group.",
       "daThemNgayNghi": "Days off added. No notice has been sent.",
       "daGoNgayNghi": "Days off removed; people told: {n}.",
-      "daBaoNgayNghi": "Notice sent; recipients: {n}."
+      "daBaoNgayNghi": "Notice sent; recipients: {n}.",
+      "buoiViDu": "Example: Monday",
+      "nhomViDu": "Example: Math team",
+      "clbViDu": "Example: Basketball"
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -970,7 +973,8 @@
       },
       "nghiBuoi": "No session on {ngay}",
       "truongNghiBuoi": "School day off on {ngay}",
-      "chuaCoMoTa": "After the school assigns a club, its setup form and attendance appear here."
+      "chuaCoMoTa": "After the school assigns a club, its setup form and attendance appear here.",
+      "lichViDu": "Example: 15:30 to 17:00"
     },
     "loi": {
       "khong_du_quyen": "This account cannot do that yet. If you need it, ask the school admin.",
@@ -1646,7 +1650,8 @@
       "rut": "Withdraw",
       "soNguoi": "{n, plural, one {# person} other {# people}}",
       "chuaCo": "None yet",
-      "soChoDuyet": "{n} awaiting approval"
+      "soChoDuyet": "{n} awaiting approval",
+      "tieuDeViDu": "Example: New meeting room this week"
     },
     "thamGia": {
       "tieuDe": "Confirm participation records",
@@ -1730,7 +1735,9 @@
       "huyNut": "Cancel event",
       "daXong": "Finished",
       "coMat": "{n} of {m} present",
-      "suaTongKet": "Edit attendance and summary"
+      "suaTongKet": "Edit attendance and summary",
+      "tenViDu": "Example: Charity concert night",
+      "diaDiemViDu": "Example: Hall A"
     },
     "hoatDong": {
       "tieuDe": "Activities",
@@ -1815,7 +1822,8 @@
       "truong": "Sign in to register a school. The form opens right after.",
       "phu-huynh": "Sign in to open the parent page, then enter the code the student created."
     },
-    "doiEmail": "Change email or resend the code"
+    "doiEmail": "Change email or resend the code",
+    "emailViDu": "Example: name@school.edu.vn"
   },
   "errors": {
     "auth": {
@@ -2110,7 +2118,8 @@
       "nguongNhanhHint": "Students answering faster get a reminder to read carefully. Leave empty to calculate it from past attempts (3 seconds with fewer than 5).",
       "luu": "Save settings",
       "tao": "Create challenge",
-      "nangCao": "Advanced settings"
+      "nangCao": "Advanced settings",
+      "tenViDu": "Example: Entry test"
     },
     "cau": {
       "loai": "Question type",
@@ -2423,7 +2432,9 @@
     "ten": "Signer's full name",
     "chucVu": "Title",
     "uyQuyen": "The school has authorised me to sign this agreement, and I agree to the text above on the school's behalf.",
-    "nut": "Sign the agreement"
+    "nut": "Sign the agreement",
+    "tenViDu": "Example: Nguyễn Văn An",
+    "chucVuViDu": "Example: Principal"
   },
   "thamGia": {
     "title": "Join a school",
@@ -3593,7 +3604,8 @@
     "nhapCua": "Drafted by {ten}",
     "boNhap": "Discard draft",
     "cuHon": "{n} older messages",
-    "viet": "Write a notice"
+    "viet": "Write a notice",
+    "tieuDeViDu": "Example: New meeting room this week"
   },
   "thongBaoDay": {
     "tieuDe": "Notifications on this device",
@@ -4110,13 +4122,14 @@
     "goBaoLai": "Because the notice was sent, the {nguoi, plural, one {# person} other {# people}} who received it will be told that sessions take place as usual.",
     "nutGo": "Confirm removal",
     "ten": "Name of the period",
-    "tenGoiY": "Students read this name, for example Lunar New Year.",
+    "tenGoiY": "Students read this name.",
     "tu": "First day",
     "den": "Last day",
     "them": "Add days off",
     "themMo": "Add another period",
     "daQua": "Past days off",
-    "soDot": "{n, plural, one {# period} other {# periods}}"
+    "soDot": "{n, plural, one {# period} other {# periods}}",
+    "tenViDu": "Example: Lunar New Year"
   },
   "phienMo": {
     "tieuDe": "Open sessions",

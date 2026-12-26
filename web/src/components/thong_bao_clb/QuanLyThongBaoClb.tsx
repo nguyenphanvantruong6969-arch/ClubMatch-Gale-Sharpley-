@@ -33,7 +33,7 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
           {chung}
           <div className="field">
             <label htmlFor="tieu_de">{t.giu("tieuDeNhan")}</label>
-            <input id="tieu_de" name="tieu_de" type="text" required maxLength={TIEU_DE_MAX} />
+            <input id="tieu_de" name="tieu_de" type="text" placeholder={t("tieuDeViDu")} required maxLength={TIEU_DE_MAX} />
           </div>
           <div className="field">
             <label htmlFor="noi_dung">{t.giu("noiDungNhan")}</label>

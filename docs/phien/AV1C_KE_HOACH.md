@@ -84,5 +84,7 @@ Các dòng còn lại của lô C (mật khẩu 6.2, token 9.2 và 10.x) phụ t
 
 ## Needs Truong
 
+**Đã trả lời (26/12/2026):** passkey tự làm, mục PK1.
+
 1. Passkey: chờ Neon (A), hay cho làm bước thử của B.
 2. Hai con số thời hạn phiên.

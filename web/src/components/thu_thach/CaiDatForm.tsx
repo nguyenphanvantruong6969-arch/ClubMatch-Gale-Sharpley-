@@ -37,30 +37,32 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
       )}
       <div className="field">
         <label htmlFor="cd-title">{t.giu("cd.ten")}</label>
-        <input id="cd-title" name="title" type="text" defaultValue={g.title} maxLength={200} disabled={khoa} />
+        <input id="cd-title" name="title" type="text" placeholder={t("cd.tenViDu")} defaultValue={g.title} maxLength={200} disabled={khoa} />
       </div>
       <div className="field">
         <label htmlFor="cd-phut">{t.giu("cd.phut")}</label>
-        <input id="cd-phut" name="phut" type="number" min={0.5} max={120} step={0.5} inputMode="decimal" defaultValue={g.duration_sec / 60} disabled={khoa} required />
+        <input id="cd-phut" name="phut" type="number" className="be-so" min={0.5} max={120} step={0.5} inputMode="decimal" defaultValue={g.duration_sec / 60} disabled={khoa} required />
       </div>
       <div className="field">
         <label htmlFor="cd-moicau">{t.giu("cd.moiCau")}</label>
-        <input id="cd-moicau" name="moiCau" type="number" min={5} max={3600} step={1} inputMode="numeric" defaultValue={g.per_question_sec} disabled={khoa} required />
+        <input id="cd-moicau" name="moiCau" type="number" className="be-so" min={5} max={3600} step={1} inputMode="numeric" defaultValue={g.per_question_sec} disabled={khoa} required />
         <span className="hint">{t.giu("cd.moiCauHint")}</span>
       </div>
       <div className="field">
         <label htmlFor="cd-diemdat">{t.giu("cd.diemDat")}</label>
-        <input id="cd-diemdat" name="diemDat" type="number" min={0} max={10} step={1} inputMode="numeric" defaultValue={g.pass_mark} disabled={khoa} required />
+        <input id="cd-diemdat" name="diemDat" type="number" className="be-so" min={0} max={10} step={1} inputMode="numeric" defaultValue={g.pass_mark} disabled={khoa} required />
         <span className="hint">{t.giu("cd.diemDatHint")}</span>
       </div>
-      <div className="field">
-        <label htmlFor="cd-mo">{t.giu("cd.mo")}</label>
-        <input id="cd-mo" name="mo" type="datetime-local" defaultValue={oTuNgayGio(g.opens_at)} disabled={khoa && !gia} required />
-      </div>
-      <div className="field">
-        <label htmlFor="cd-dong">{t.giu("cd.dong")}</label>
-        <input id="cd-dong" name="dong" type="datetime-local" defaultValue={oTuNgayGio(g.closes_at)} required />
-        <span className="hint">{t.giu("cd.gioVn")}</span>
+      <div className="o-ngan">
+        <div className="field">
+          <label htmlFor="cd-mo">{t.giu("cd.mo")}</label>
+          <input id="cd-mo" name="mo" type="datetime-local" defaultValue={oTuNgayGio(g.opens_at)} disabled={khoa && !gia} required />
+        </div>
+        <div className="field">
+          <label htmlFor="cd-dong">{t.giu("cd.dong")}</label>
+          <input id="cd-dong" name="dong" type="datetime-local" defaultValue={oTuNgayGio(g.closes_at)} required />
+          <span className="hint">{t.giu("cd.gioVn")}</span>
+        </div>
       </div>
       <MoKhiSai ten={t.giu("cd.nangCao")}>
         {kind === "QUIZ" && (
@@ -71,7 +73,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
                 const ten = { easy: "mixDe", medium: "mixVua", hard: "mixKho" }[d];
                 return (
                   <label key={d}>{t.giu(`doKho.${d}`)}
-                    <input name={ten} type="number" min={0} max={100} step={1} inputMode="numeric" defaultValue={mix[d]} disabled={khoa} required aria-label={t(`doKho.${d}`)} />
+                    <input name={ten} type="number" className="be-so" min={0} max={100} step={1} inputMode="numeric" defaultValue={mix[d]} disabled={khoa} required aria-label={t(`doKho.${d}`)} />
                   </label>
                 );
               })}
@@ -90,7 +92,7 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
         {kind === "QUIZ" && (
           <div className="field">
             <label htmlFor="cd-nhanh">{t.giu("cd.nguongNhanh")}</label>
-            <input id="cd-nhanh" name="nguongNhanh" type="number" min={0} max={600} step={0.5} inputMode="decimal" defaultValue={g.fast_threshold_ms === null ? "" : g.fast_threshold_ms / 1000} disabled={khoa} />
+            <input id="cd-nhanh" name="nguongNhanh" type="number" className="be-so" min={0} max={600} step={0.5} inputMode="decimal" defaultValue={g.fast_threshold_ms === null ? "" : g.fast_threshold_ms / 1000} disabled={khoa} />
             <span className="hint">{t.giu("cd.nguongNhanhHint")}</span>
           </div>
         )}

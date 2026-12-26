@@ -80,7 +80,7 @@ export default function CauHoiForm({ t, action, co, challengeId, loai, cau, khoa
         </div>
         <div className="field">
           <label htmlFor={id("diem")}>{t.giu("cau.diem")}</label>
-          <input id={id("diem")} name="diem" type="number" min={1} max={10} step={1} inputMode="numeric" defaultValue={cau?.points ?? 1} disabled={khoa} required />
+          <input id={id("diem")} name="diem" type="number" className="be-so" min={1} max={10} step={1} inputMode="numeric" defaultValue={cau?.points ?? 1} disabled={khoa} required />
         </div>
       </MoKhiSai>
       {!khoa && (

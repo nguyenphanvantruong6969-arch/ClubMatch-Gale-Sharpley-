@@ -96,7 +96,7 @@ def test_url_sang_pg_va_chay_qua_bien_moi_truong(pg, khoi_phuc, monkeypatch, cap
     assert "q w;$x" not in ra.out + ra.err
     # chay that voi dict PG* (khong co mat khau tren dong lenh): ban khoi phuc nguyen ven -> khong co bang trong tron
     env, db, _ = khoi_phuc
-    base = {k: env[k] for k in ("PGHOST", "PGUSER") if k in env}
+    base = {k: env[k] for k in ("PGHOST", "PGPORT", "PGUSER") if k in env}
     kq = sao_luu_kiem.so_sanh(dict(base, PGDATABASE=pg.db), dict(base, PGDATABASE=db), "public,neon_auth")
     assert kq["thieu"] == [] and kq["rong"] == [] and kq["tong_dong"] > 0
 

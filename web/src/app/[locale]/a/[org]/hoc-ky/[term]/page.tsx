@@ -114,7 +114,7 @@ export default async function Page({ params, searchParams }: {
   const formBuoi = (
           <form action={themBuoi} className="form-grid">
             {hidden()}
-            <div className="field"><label htmlFor="bt">{t.giu("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} /></div>
+            <div className="field"><label htmlFor="bt">{t.giu("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} className="be-vua" placeholder={t("chiTiet.buoiViDu")} /></div>
             <div className="field"><label htmlFor="bw">{t.giu("chiTiet.buoiThu")}</label>
               <select id="bw" name="thu"><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</select></div>
             <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
@@ -286,7 +286,7 @@ export default async function Page({ params, searchParams }: {
                     <summary>{t.giu("chiTiet.nhomTaoNut")}</summary>
                     <form action={taoNhomDuTru} className="form-grid">
                       {hidden()}
-                      <div className="field"><label htmlFor="nt">{t.giu("chiTiet.nhomTen")}</label><input id="nt" name="ten" type="text" required maxLength={200} /></div>
+                      <div className="field"><label htmlFor="nt">{t.giu("chiTiet.nhomTen")}</label><input id="nt" name="ten" type="text" required maxLength={200} className="be-vua" placeholder={t("chiTiet.nhomViDu")} /></div>
                       {clbGiuCho.length > 0 && chonClb("nc", "", t("chiTiet.nhomClbChonSau"))}
                       {clbGiuCho.length > 0 && <p className="hint">{t.giu("chiTiet.nhomLuat")}</p>}
                       <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chiTiet.nhomTaoNut")}</NutGui></div>
@@ -364,13 +364,13 @@ export default async function Page({ params, searchParams }: {
                 <summary>{t.giu("chiTiet.clbThemTieuDe")}</summary>
                 <form action={themClb} className="form-grid">
                   {hidden()}
-                  <div className="field"><label htmlFor="ct">{t.giu("chiTiet.clbTen")}</label><input id="ct" name="ten" type="text" required maxLength={200} /></div>
+                  <div className="field"><label htmlFor="ct">{t.giu("chiTiet.clbTen")}</label><input id="ct" name="ten" type="text" required maxLength={200} className="be-vua" placeholder={t("chiTiet.clbViDu")} /></div>
                   <div className="field"><label htmlFor="cb">{t.giu("chung.buoi")}</label>
                     <select id="cb" name="buoi" required>{d.buoi.map((b) => (<option key={b.id} value={b.id}>{b.label}</option>))}</select></div>
                   <div className="field"><label htmlFor="cl">{t.giu("chiTiet.clbLoai")}</label>
                     <select id="cl" name="loai" required>{(["FREE", "LIMITED", "SELECTIVE"] as const).map((k) => (<option key={k} value={k}>{t(`loai.${k}` as never)}</option>))}</select>
                     <span className="hint">{t.giu("chiTiet.clbLoaiHint")}</span></div>
-                  <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" name="cho" type="number" min={1} step={1} inputMode="numeric" />
+                  <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" className="be-so" name="cho" type="number" min={1} step={1} inputMode="numeric" />
                     <span className="hint">{t.giu("chiTiet.clbChoHint")}</span></div>
                   <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
                 </form>

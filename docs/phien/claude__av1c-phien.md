@@ -19,8 +19,11 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 - PR #214 (base main) is open and subscribed: cookies + lot C. main (with #210) is merged in. Vercel red = daily build limit, not required.
 - Local checks after the merge: vitest 1893, lint, typecheck, next build, kiem_nhanh 7/7, 37 related Python tests.
 - CI not finished when this was written.
-- Migrations 20261229100000_av1_han_phien.sql and 20261229110000_av1_bao_lien_ket.sql are NOT run on main Neon; they must
-  run BEFORE #214 merges. Waiting for Truong (the parent asked them). Do not run them, do not merge.
+- Truong approved the two migrations and the new copy; the parent ran both on main Neon at about 14:42Z on 2026-12-26
+  (functions seen read-only). Do NOT run them again (a rerun moves the cut-off time). Do not merge: the parent merges.
+- Passkey: Truong chose to build it (item PK1, another session, branch claude/pk1-passkey). Do not change app.uid() or
+  web/src/lib/db/rest.ts.
+- main (5e782ba1) merged in; web.yml now finds Postgres tests by the pg fixture, the hand-written list is gone.
 - Not verified against the real auth service: sessions page, notice email.
 - Test branch br-bold-block-bia5dyiw keeps a test function and one made-up user; it expires by itself on 2026-12-27.
 
@@ -35,8 +38,8 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 - New UI copy (sessions page, sign-out link, privacy cookie sentence) needs Truong's approval.
 
 ## Next steps
-1. Handle CI results and review comments on #214 (fix red).
-2. When Truong approves the copy or asks changes, apply them. Items 2 and 4 and option B only when the parent says so.
+1. Get #214 green, then tell the parent (it merges).
+2. Item 2 (end sessions when a member is disabled) on a new branch, then lot D.
 
 ## Files touched
 - web/src/lib/ma_ca_nhan/cookie.ts, vao actions/components, web/messages: cookie names
@@ -50,3 +53,4 @@ Read docs/phien/AV1_GIAO_THUC.md, docs/bao_mat/CHUAN.md, docs/phien/AV1C_KE_HOAC
 | 2026-12-26 | Sonnet | Cookie rows, lot C plan and trial, items 3 and 1 | handoff at ~400k context |
 | 2026-12-26 | Sonnet | Review fixes, item 5, updatedAt and user-agent measured on the test branch | waiting for #210 |
 | 2026-12-26 | Sonnet | Merged main, opened PR #214 | waiting for CI and Truong |
+| 2026-12-26 | Sonnet | Merged main 5e782ba1; recorded migration approval and passkey choice | one push |

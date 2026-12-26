@@ -87,8 +87,8 @@ export default async function Page({ params, searchParams }: {
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="org" value={org} />
                 <input type="hidden" name="orgId" value={truong.id} />
-                <div className="field"><label htmlFor="ten">{t.giu("ten")}</label><input id="ten" name="ten" type="text" required maxLength={200} autoComplete="name" /></div>
-                <div className="field"><label htmlFor="cv">{t.giu("chucVu")}</label><input id="cv" name="chuc_vu" type="text" required maxLength={200} /></div>
+                <div className="field"><label htmlFor="ten">{t.giu("ten")}</label><input id="ten" name="ten" type="text" required maxLength={200} autoComplete="name" className="be-vua" placeholder={t("tenViDu")} /></div>
+                <div className="field"><label htmlFor="cv">{t.giu("chucVu")}</label><input id="cv" name="chuc_vu" type="text" required maxLength={200} className="be-vua" placeholder={t("chucVuViDu")} /></div>
                 <label className="check">
                   <input type="checkbox" name="uy_quyen" value="1" required />
                   <span>{t.giu("uyQuyen")}</span>

@@ -61,7 +61,7 @@ export default async function NgayNghiChung({ locale, d, moi, an, bao = null }: 
       {an}
       <div className="field">
         <label htmlFor="nn-ten">{t.giu("ten")}</label>
-        <input id="nn-ten" name="ten" type="text" required maxLength={NGHI_MAX.ten} aria-describedby="nn-ten-goi-y" />
+        <input id="nn-ten" name="ten" type="text" className="be-vua" placeholder={t("tenViDu")} required maxLength={NGHI_MAX.ten} aria-describedby="nn-ten-goi-y" />
         <span id="nn-ten-goi-y" className="hint">{t.giu("tenGoiY")}</span>
       </div>
       <div className="nn-ngay">
