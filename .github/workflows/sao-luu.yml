@@ -54,9 +54,8 @@ jobs:
         run: |
           umask 077
           # Chuoi ket noi di qua bien PG* (khong nam tren dong lenh, khong hien trong danh sach tien trinh).
-          eval "$(python .github/sao_luu_kiem.py --xuat-pg NGUON)"
           pg_dump --version
-          pg_dump --format=custom --compress=9 --no-owner --file=csdl.dump
+          python .github/sao_luu_kiem.py --voi-pg NGUON -- pg_dump --format=custom --compress=9 --no-owner --file=csdl.dump
           pg_restore --list csdl.dump > /dev/null
           ls -l csdl.dump
       - name: Thu khoi phuc vao Postgres sach
@@ -75,7 +74,7 @@ jobs:
           end $$;
           SQL
           # Mot so muc rieng cua Neon (extension, quyen) co the bao loi o Postgres thuong; buoc sau moi quyet dinh dat hay truot.
-          PGDATABASE=khoi_phuc pg_restore --no-owner --no-privileges csdl.dump 2> khoi_phuc.log || true
+          pg_restore --no-owner --no-privileges --dbname=khoi_phuc csdl.dump 2> khoi_phuc.log || true
           echo "So loi pg_restore: $(grep -c 'error:' khoi_phuc.log || true)"
           grep 'error:' khoi_phuc.log | head -20 || true
       - name: So sanh bang va so dong
