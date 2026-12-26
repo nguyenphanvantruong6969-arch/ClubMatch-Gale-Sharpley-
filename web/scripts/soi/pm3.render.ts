@@ -19,7 +19,7 @@ vi.mock("react", async (goc) => {
   };
   return { ...m, useActionState };
 });
-vi.mock("@/app/[locale]/sign-in/actions", () => ({ requestOtp: function requestOtp() {}, verifyOtp: function verifyOtp() {}, signInWithGoogle: function signInWithGoogle() {} }));
+vi.mock("@/app/[locale]/sign-in/actions", () => ({ requestOtp: function requestOtp() {}, verifyOtp: function verifyOtp() {}, signInWithGoogle: function signInWithGoogle() {}, signInWithMicrosoft: function signInWithMicrosoft() {} }));
 
 // Khoá công khai giả, để hàng «Thông báo trên máy này» được dựng (mô-đun đọc khoá lúc nạp).
 vi.hoisted(() => { process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY = "BGia"; });
