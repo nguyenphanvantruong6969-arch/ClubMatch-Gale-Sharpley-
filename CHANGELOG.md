@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-26 — SP2 lô C (web): ví dụ trong ô, ô số hẹp, mép thông báo thẳng
+
+- Các ô tên, chức vụ, địa điểm, tiêu đề, lịch và email có chữ ví dụ. Gợi ý không lặp lại ví dụ.
+- Ô số chỉ rộng vừa đủ; ô tên ngắn rộng tối đa 22rem. Giờ mở và đóng thử thách, ngày đầu và ngày cuối của lịch đứng một hàng.
+- Thông báo đứng trên trang hai cột thẳng mép với tờ trắng bên dưới. Hàng lọc ngay dưới tiêu đề trang bớt khoảng trống.
+- `web/src/app/globals.css`, `web/messages/{vi,en}.json` và các biểu mẫu trong `web/src/{app,components}`.
+- Tests: `web/tests/sp2_bieu_mau.test.ts`.
+- Chưa làm: thanh xuất danh sách (`.ds-thanh`) giữ nguyên, vì chữ đầu tiên đã cách tiêu đề 23 đến 32px; khoảng trống lớn còn lại ở màn hẹp là dòng giữ chỗ cho tiếng Anh.
+
 ## 2026-12-26 — CI4: CI chỉ chạy phần liên quan tới tệp đã đổi, chia nhỏ các job web chậm
 
 - `.github/pham_vi_ci.py`: chọn job theo tệp đã đổi. PR chỉ đổi web, tài liệu: một job Linux chạy test liên quan (thay cho 6 phần), test CSDL chỉ chạy khi đổi lược đồ, API hoặc test CSDL, kiểm bằng trình duyệt chỉ chạy khi trang đổi. Đổi mã kiosk hoặc tệp lạ: chạy đủ.

@@ -49,7 +49,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
             </div>
             <div className="field">
               <label htmlFor="sk-ten">{t.giu("ten")}</label>
-              <input id="sk-ten" name="ten" type="text" required maxLength={SU_KIEN_MAX.ten} />
+              <input id="sk-ten" name="ten" type="text" placeholder={t("tenViDu")} required maxLength={SU_KIEN_MAX.ten} />
             </div>
             <div className="o-ngan">
               <div className="field">
@@ -68,7 +68,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
             </div>
             <div className="field">
               <label htmlFor="sk-dd">{t.giu("diaDiem")}</label>
-              <input id="sk-dd" name="dia_diem" type="text" maxLength={SU_KIEN_MAX.diaDiem} />
+              <input id="sk-dd" name="dia_diem" type="text" placeholder={t("diaDiemViDu")} maxLength={SU_KIEN_MAX.diaDiem} />
             </div>
             <div className="field">
               <label htmlFor="sk-mt">{t.giu("moTa")}</label>

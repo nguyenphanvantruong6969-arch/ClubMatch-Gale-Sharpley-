@@ -145,6 +145,7 @@ export default function SignInForm({ next, siteKey, loi: loiVe, coMicrosoft }: {
             value={emailGo}
             onChange={(e) => datEmailGo(e.target.value)}
             id="email"
+            placeholder={t("emailViDu")}
             name="email"
             type="email"
             autoComplete="email"

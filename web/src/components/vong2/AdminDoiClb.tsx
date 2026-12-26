@@ -123,7 +123,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                 </p>
                 <p className="field">
                   <label htmlFor="dc-tran">{b.giu("admin.doiClb.tranRoi")}</label>
-                  <input id="dc-tran" name="tran_roi" type="number" min={1} max={999} inputMode="numeric" defaultValue={tranMacDinh} form="dc-mo" />
+                  <input id="dc-tran" name="tran_roi" type="number" className="be-so" min={1} max={999} inputMode="numeric" defaultValue={tranMacDinh} form="dc-mo" />
                   <span className="hint">{b.giu("admin.doiClb.tranGhiChu")}</span>
                 </p>
               </HangGap>
