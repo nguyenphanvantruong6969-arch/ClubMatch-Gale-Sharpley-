@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 (web): đề thử thách chỉ trả khi lượt đang làm
+
+- `lay_de_thi` trả `da_nop` sau khi nộp và `het_gio` sau hạn, không kèm câu hỏi; `bat_dau_thu_thach` chỉ tiếp tục lượt dở trong hạn (trước đây thêm 30 giây). Trang làm bài đã xử lí hai mã này (`laLoiKetThuc`). Migration `20261229140000_av1_de_thi_khi_dang_lam.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_de_thi.py`; `tests/test_w4_rls.py` đổi thứ tự bước chuẩn bị của một ca.
+
 ## 2026-12-26 — AV1 lô D (web): thời gian chờ cho lời gọi ra ngoài
 
 - Turnstile, đổi token, kiểm phiên: 10 giây; gọi hàm xuất Sổ nhập: 28 giây (`web/src/lib/bao_mat/han_cho.ts`). Trước đó chờ tới khi hàm Vercel hết hạn. Lỗi do quá giờ đi vào nhánh lỗi có sẵn.
