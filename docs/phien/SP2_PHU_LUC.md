@@ -19,7 +19,7 @@
 | `/vao` button | Hiện mã / Ẩn mã | Show code / Hide code |
 
 ## B. Examples and widths
-Every example starts with «Ví dụ:» / «Example:». An example already written in a hint moves into the field: never in both. A rule never moves.
+Every example starts with "Ví dụ:" / "Example:". An example already written in a hint moves into the field: never in both. A rule never moves.
 
 | Field | Example | Width | Lot |
 |---|---|---|---|
