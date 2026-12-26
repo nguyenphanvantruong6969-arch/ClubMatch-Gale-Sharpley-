@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): cột phiên bản thuật toán băm
+
+- `audit_log.bam_thuat_toan` và `term_lottery.cam_ket_thuat_toan`, mặc định `sha256-v1`; không đổi mã băm, hàm kiểm hay dữ liệu cũ. Migration `20261229160000_av1_phien_ban_thuat_toan.sql` chưa chạy trên Neon chính.
+- `docs/bao_mat/KHOA_VA_MAT_MA.md` thêm thiết kế đổi thuật toán; bảng ASVS: 12.1.4 thành `nha_cung_cap`, 11.2.2 cập nhật (vẫn `mot_phan`).
+- Tests: `tests/test_av1_phien_ban_thuat_toan.py`.
+
 ## 2026-12-26 — AV1 (web): đề thử thách chỉ trả khi lượt đang làm
 
 - `lay_de_thi` trả `da_nop` sau khi nộp và `het_gio` sau hạn, không kèm câu hỏi; `bat_dau_thu_thach` chỉ tiếp tục lượt dở trong hạn (trước đây thêm 30 giây). Trang làm bài đã xử lí hai mã này (`laLoiKetThuc`). Migration `20261229140000_av1_de_thi_khi_dang_lam.sql` chưa chạy trên Neon chính.
