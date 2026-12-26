@@ -534,3 +534,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | SP2 lô A (web: hàng không nhô lên, khoảng ô, chữ ví dụ) | đang: PR mở | 2026-12-26 | web/src/app/motion.css, web/src/app/globals.css | web/tests/sp2_khoang_cach.test.ts | Truong 2026-12-26; không có migration |
 | SP2 lô B (web: đơn đăng ký trường hai bước) | đang: PR mở | 2026-12-26 | web/src/components/truong/DonTruongForm.tsx, web/src/app/[locale]/register-school/ | web/tests/sp2_don_truong.test.ts, web/scripts/kiem-trang-cong.mjs | Truong 2026-12-26; không có migration |
 | SP2 lô C (web: ví dụ, ô số hẹp, mép thông báo) | đang: chờ PR (sau khi lô B vào main) | 2026-12-26 | web/src/app/globals.css, web/messages, các biểu mẫu | web/tests/sp2_bieu_mau.test.ts | |
+| SP2 lô D (web: che mã cá nhân) | đang: chờ PR (sau khi lô C vào main) | 2026-12-26 | web/src/components/vao/VaoForm.tsx | web/tests/sp2_ma_che.test.ts | |

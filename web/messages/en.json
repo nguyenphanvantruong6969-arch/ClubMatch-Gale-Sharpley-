@@ -3795,7 +3795,9 @@
     "kyTuLa": "The code has only letters and digits.",
     "nut": "Sign in",
     "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
-    "dangNhapEmail": "Sign in with email or Google"
+    "dangNhapEmail": "Sign in with email or Google",
+    "hienMa": "Show code",
+    "anMa": "Hide code"
   },
   "ganTaiKhoan": {
     "tieuDe": "Skip the code next time",

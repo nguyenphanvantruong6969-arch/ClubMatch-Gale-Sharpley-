@@ -22,14 +22,21 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const id = useId();
   const [kq, gui] = useActionState(vaoBangMa, null);
   const [ma, datMa] = useState("");
+  // SP2 lô D: che khi mã đã đủ và người dùng rời ô. Không dùng ô mật khẩu: trình duyệt sẽ đề nghị lưu mã trên máy chung.
+  const [che, datChe] = useState(false);
+  const [cheDuoc, datCheDuoc] = useState(false);
+  const [kqCu, datKqCu] = useState(kq);
 
   useEffect(() => {
+    // Chỉ trình duyệt biết có che được không; khi dựng trên máy chủ thì chưa che.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    datCheDuoc(typeof CSS !== "undefined" && CSS.supports("-webkit-text-security", "disc"));
     // QR mở /vao#ma=XXXX-…: lấy mã rồi xoá khỏi thanh địa chỉ (không để lại trong lịch sử trình duyệt).
     const m = window.location.hash.match(/ma=([^&]+)/i);
     if (m) {
       // Một lần lúc gắn: `#…` không tới máy chủ nên không thể là giá trị ban đầu khi dựng trên máy chủ.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       datMa(nhomBon(decodeURIComponent(m[1])));
+      datChe(true);
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     }
   }, []);
@@ -40,17 +47,35 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const bao = k.ok ? t.giu("du") : k.ly_do === "rong" ? "" : k.ly_do === "thieu" ? t.giu("dem", { n: tho.length, tong: DO_DAI })
     : k.ly_do === "go_sai" ? t.giu("goSai") : k.ly_do === "thua" ? t.giu("thua") : t.giu("kyTuLa");
   const canXacMinh = kq && !kq.ok && kq.errors.some((e) => e.code === "vao.can_xac_minh");
+  // Mã bị báo sai thì hiện lại để sửa.
+  if (kq !== kqCu) {
+    datKqCu(kq);
+    if (kq && !kq.ok && !canXacMinh) datChe(false);
+  }
+  const dangChe = cheDuoc && che && k.ok;
 
   return (
     <form action={gui} className="auth-block vao-form">
       <input type="hidden" name="locale" value={locale} />
       <div className="field">
-        <label htmlFor={`${id}-ma`}>{t.giu("nhan")}</label>
+        <div className="vao-nhan">
+          <label htmlFor={`${id}-ma`}>{t.giu("nhan")}</label>
+          {cheDuoc ? (
+            <button
+              type="button" className={k.ok ? "link-btn" : "link-btn vao-an-cho"}
+              // Giữ con trỏ trong ô: bấm nút không được tính là rời ô.
+              onMouseDown={(e) => e.preventDefault()} onClick={() => datChe(!che)}
+            >
+              {dangChe ? t.giu("hienMa") : t.giu("anMa")}
+            </button>
+          ) : null}
+        </div>
         <input
           id={`${id}-ma`} name="ma" type="text" required autoComplete="off" autoCapitalize="characters" spellCheck={false}
-          inputMode="text" enterKeyHint="go" className="invite-code vao-ma" value={ma} placeholder="XXXX-XXXX-XXXX-XXXX"
+          inputMode="text" enterKeyHint="go" className={dangChe ? "invite-code vao-ma vao-che" : "invite-code vao-ma"} value={ma} placeholder="XXXX-XXXX-XXXX-XXXX"
           aria-invalid={loiGo || undefined} aria-describedby={`${id}-goi-y ${id}-bao${kq && !kq.ok ? ` ${id}-loi` : ""}`}
-          onChange={(e) => datMa(nhomBon(e.target.value).slice(0, 40))}
+          onChange={(e) => { datChe(false); datMa(nhomBon(e.target.value).slice(0, 40)); }}
+          onBlur={() => { if (k.ok) datChe(true); }}
         />
         <span className="hint" id={`${id}-goi-y`}>{t.giu("goiY")}</span>
         <span className={loiGo ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite">{bao}</span>

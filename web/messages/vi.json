@@ -3795,7 +3795,9 @@
     "kyTuLa": "Mã chỉ gồm chữ và số.",
     "nut": "Vào",
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
-    "dangNhapEmail": "Đăng nhập bằng email hoặc Google"
+    "dangNhapEmail": "Đăng nhập bằng email hoặc Google",
+    "hienMa": "Hiện mã",
+    "anMa": "Ẩn mã"
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",

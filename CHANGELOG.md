@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-26 — SP2 lô D (web): che mã cá nhân sau khi nhập
+
+- Mã cá nhân đọc được lúc đang gõ; khi đã đủ và rời ô thì che. Nút "Hiện mã" hoặc "Ẩn mã" bên phải nhãn. Mã từ liên kết QR che ngay; mã bị báo sai thì hiện lại để sửa.
+- Ô vẫn là ô chữ, không phải ô mật khẩu, để trình duyệt không đề nghị lưu mã trên máy dùng chung. Trình duyệt không che được thì ô đọc được như trước.
+- `web/src/components/vao/VaoForm.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/sp2_ma_che.test.ts` (D1 đến D4).
+
 ## 2026-12-26 — SP2 lô C (web): ví dụ trong ô, ô số hẹp, mép thông báo thẳng
 
 - Các ô tên, chức vụ, địa điểm, tiêu đề, lịch và email có chữ ví dụ. Gợi ý không lặp lại ví dụ.
