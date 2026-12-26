@@ -1,6 +1,6 @@
-# Chuẩn bị chạy migration GL3 đến GL6 trên Neon chính (26/12/2026)
+# Chạy migration GL3 đến GL6 trên Neon chính (26/12/2026)
 
-**Trạng thái: đã chuẩn bị, CHƯA chạy.** Chờ Truong xác nhận.
+**Trạng thái: ĐÃ CHẠY trên Neon chính ngày 26/12/2026** (Truong: «Chạy GL3 đến GL6»).
 
 ## Sao lưu
 - Snapshot `truoc-gl3-gl6-2026-12-26` (`snap-lucky-surf-bilti08g`) của nhánh `production`, tạo 00:33 UTC 26/12.
@@ -23,3 +23,10 @@ Không có `drop`, `truncate` hay xoá dữ liệu; chỉ thay 10 hàm, thêm 3 
 ## Lưu ý
 - NC1 (`20261227100000_nc1_ngay_nghi.sql`, PR #188) **cũng chưa chạy** trên Neon chính, không nằm trong yêu cầu lần này.
 - Ưu tiên hoàn tác bằng tệp SQL. Khôi phục snapshot có thể cần một nhánh mới, mà dự án đã đủ nhánh.
+
+## Sau khi chạy
+- 20 câu lệnh trong một giao dịch, không lỗi. Số hàm `app` + `public`: 337 → 340.
+- 13 hàm (thân hàm, quyền gọi, `security definer`) trùng khớp bản dựng cục bộ; chỉ mục `preference_club_idx` đã có.
+- Đã làm mới bộ đệm cấu trúc của Data API; cài đặt Data API không đổi.
+- Vercel: không có lỗi chạy trong 2 giờ quanh lúc đó. **Chưa** đăng nhập web thật để thử các chức năng.
+- NC1 vẫn chưa chạy.
