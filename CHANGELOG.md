@@ -2,11 +2,42 @@
 
 ## 2026-12-26 — PK1 lô 1 (web): passkey cho giáo viên và quản trị, phần nền (chưa chặn gì)
 
-- Trang mới `/passkey` (`/en/passkeys`): thêm, đổi tên, gỡ passkey; xác nhận bằng passkey; 10 mã khôi phục dùng một lần (tối đa 5 lần thử mỗi giờ). Đăng xuất thì bằng chứng của phiên hết hiệu lực.
+- Trang mới `/passkey` (`/en/passkeys`): thêm, đổi tên, gỡ passkey; xác nhận bằng passkey; 10 mã khôi phục dùng một lần (tối đa 5 lần thử mỗi giờ). Đăng xuất hoặc đóng phiên ở trang Phiên đang mở thì bằng chứng của phiên đó hết hiệu lực.
 - Ẩn hoàn toàn khi máy chủ chưa đặt `PASSKEY_BAT=1`. Chỉ tài khoản có vai cán bộ dùng được. Quyền truy cập dữ liệu không đổi.
 - Migration `web/neon/migrations/20261230100000_pk1_passkey.sql` (năm bảng, hàm `app.pk_*` chỉ máy chủ gọi). Chưa chạy trên Neon chính.
 - Gói mới: `@simplewebauthn/server` 13.3.3, `@simplewebauthn/browser` 13.3.0 (ghim).
 - Tests: `tests/test_pk1_passkey.py`, `web/tests/pk1_passkey.test.ts`.
+
+## 2026-12-26 — AV1 (web): lỗi khi đóng phiên không chặn việc rời trường
+
+- `app.av1_dong_phien_khi_roi()`: xoá phiên mà lỗi (vd. Neon Auth đổi bảng phiên) thì chỉ ghi cảnh báo; việc rời trường, gỡ liên kết phụ huynh hay xoá trường vẫn chốt. Sửa thẳng trong `20261229120000_av1_dong_phien_khi_roi.sql` vì migration này chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_dong_phien.py` (thêm ca xoá phiên hỏng).
+
+## 2026-12-26 — AV1 (web): rời trường cuối cùng thì đóng mọi phiên
+
+- Người không còn là thành viên đang hoạt động ở trường nào bị xoá mọi phiên đăng nhập. Migration `20261229120000_av1_dong_phien_khi_roi.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_dong_phien.py`.
+
+## 2026-12-26 — AV1 lô C (web): báo khi có cách đăng nhập mới
+
+- Tài khoản có sẵn được thêm cách đăng nhập thì chủ tài khoản nhận một thông báo và một thư (cách đăng nhập có trước khi migration chạy thì không báo; thư không mang tên hiển thị). Migration `20261229110000_av1_bao_lien_ket.sql` đã chạy trên Neon chính ngày 26/12/2026.
+- Tests: `tests/test_av1_bao_lien_ket.py`, `web/tests/av1c_bao_lien_ket.test.ts`.
+
+## 2026-12-26 — AV1 lô C (web): trang Phiên đang mở
+
+- `/phien-dang-nhap` (`/en/sessions`), vào từ trang Đăng xuất: xem các phiên, đóng một phiên hoặc mọi phiên khác; phải vừa đăng nhập trong 15 phút mới xem và đóng được (dịch vụ cũng chỉ cho liệt kê khi mới đăng nhập). Token không xuống trình duyệt. Dòng thiết bị chỉ hiện khi nhận ra được; lời báo đã đóng nói rõ khoảng 15 phút. Trang đọc phiên qua `lib/auth/phien_dich_vu.ts`, không ghi cookie lúc dựng trang.
+- Tests: `web/tests/av1c_phien_mo.test.ts`.
+
+## 2026-12-26 — AV1 lô C (web): hạn phiên đăng nhập
+
+- Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Phiên có trước khi migration chạy tính tuổi từ lúc chạy; phiên dịch vụ còn coi là đang sống theo hạn 7 ngày không bị coi là bỏ không. Migration `20261229100000_av1_han_phien.sql` đã chạy trên Neon chính ngày 26/12/2026.
+- Tests: `tests/test_av1_han_phien.py`, `web/tests/av1c_han_phien.test.ts`.
+
+## 2026-12-26 — AV1 (web): cookie đường vào bằng mã mang `__Host-`
+
+- `cm_tb`, `cm_goi_y_gan`, `cm_gan_loi`, `cm_su_kien_vao` đặt dưới tên `__Host-`; tên cũ còn đọc được và được xoá; thiết bị đã biết được chuyển sang tên mới ở lần vào kế tiếp. Mục cookie của chính sách quyền riêng tư (VI, EN) sửa theo.
+- `web/src/lib/ma_ca_nhan/cookie.ts`, `web/src/app/[locale]/vao/{actions,gan_actions}.ts`, `web/src/components/vao/{GoiYGan,SuKienVao}.tsx`, `web/messages`.
+- Tests: `web/tests/av1b4_cookie.test.ts`, `web/tests/av1b4_su_kien.test.ts`.
 
 ## 2026-12-26 — SP2 lô C (web): ví dụ trong ô, ô số hẹp, mép thông báo thẳng
 

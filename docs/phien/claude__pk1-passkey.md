@@ -24,6 +24,10 @@ Protocol, design and tests: `docs/phien/PK1_GIAO_THUC.md`. Reply to Truong in Vi
 - Lot 2: enforcement and the confirm page follow the database; `PASSKEY_BAT` only hides enrolment and the school switch.
 - Lot 1 (done): with a key on the account, every change to keys or codes needs a confirmed session.
 
+## Rules for the release (from the review of PR #215)
+- `PASSKEY_BAT` stays off in production until lot 3 is merged (emails on adding or removing a key and on using a recovery code).
+- No PK1 migration runs on the main database until Truong approves them all together.
+
 ## Next steps
 1. Checker on lot 1, then lot 2 on a stacked branch `claude/pk1b-chan`.
 2. A temporary Neon branch needs a free slot (10 of 10 used on 2026-12-26).

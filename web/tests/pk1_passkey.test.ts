@@ -157,3 +157,12 @@ describe("PK1: biến chung tắt thì không đổi gì", () => {
     vi.unstubAllEnvs();
   });
 });
+
+describe("PK1: đóng phiên ở trang phiên đăng nhập", () => {
+  it("bỏ đúng bản ghi của phiên đó, hoặc của mọi phiên khác", async () => {
+    const x = csdl();
+    await pk.dongPhien(x.c, "token-kia");
+    await pk.dongPhienKhac(x.c);
+    expect(x.goi).toEqual([["pk_dong_phien", [UID, sha256Hex("token-kia")]], ["pk_dong_phien_khac", [UID, x.c.phien]]]);
+  });
+});

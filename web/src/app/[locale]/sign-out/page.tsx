@@ -1,5 +1,6 @@
 import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { privateMetadata } from "@/lib/seo";
 import SignOutForm from "@/components/SignOutForm";
 import LienKetPasskey from "@/components/passkey/LienKetPasskey";
@@ -21,6 +22,7 @@ export default function Page() {
       </div>
       <SignOutForm />
       {passkeyBat() && <LienKetPasskey />}
+      <p><Link href="/sessions" className="link-btn">{t.giu("xemPhien")}</Link></p>
     </div>
   );
 }
