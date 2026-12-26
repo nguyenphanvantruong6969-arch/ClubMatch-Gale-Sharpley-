@@ -12,6 +12,19 @@
 - `app.av1_dong_phien_khi_roi()`: xoá phiên mà lỗi (vd. Neon Auth đổi bảng phiên) thì chỉ ghi cảnh báo; việc rời trường, gỡ liên kết phụ huynh hay xoá trường vẫn chốt. Sửa thẳng trong `20261229120000_av1_dong_phien_khi_roi.sql` vì migration này chưa chạy trên Neon chính.
 - Tests: `tests/test_av1_dong_phien.py` (thêm ca xoá phiên hỏng).
 
+## 2026-12-26 — AV1 lô D, phần mức 2 (web): tài liệu bảo mật và danh mục thư viện
+
+- `docs/bao_mat/`: luật nhất quán và giới hạn nghiệp vụ, tệp tải lên, đường đăng nhập và phiên, quyền theo trường, khoá và mật mã, kết nối ngoài, mức dữ liệu, kiểm kê nhật ký.
+- `web/scripts/sbom.mjs`: SBOM CycloneDX; CI lưu artifact `sbom-web`.
+- Tests: `web/tests/av1d_sbom.test.ts`, `tests/test_av1_tai_lieu.py`.
+
+## 2026-12-26 — AV1 lô D, phần mức 1 (web): luật bảo mật viết ra và hai bước CI
+
+- Bốn tài liệu trong `docs/bao_mat/`: luật kiểm dữ liệu vào, chống dò và chống khoá ác ý, phân quyền, thời hạn vá thư viện. Sáu dòng mức 1 của lô D trong `ASVS_5_0.csv` thành `dat` (2.1.1, 6.1.1, 8.1.1, 13.4.1, 15.1.1, 15.2.1).
+- `.github/workflows/web.yml`: thêm `pip-audit` cho gói Python của web. `web/scripts/check-bundle-secrets.mjs`: chặn hàm chạy kéo theo `.git` hay `.svn`.
+- Sửa dòng 6.3.7 bị lệch cột trong bảng.
+- Tests: `tests/test_av1_tai_lieu.py`, `tests/test_av1_asvs.py`.
+
 ## 2026-12-26 — AV1 (web): rời trường cuối cùng thì đóng mọi phiên
 
 - Người không còn là thành viên đang hoạt động ở trường nào bị xoá mọi phiên đăng nhập. Migration `20261229120000_av1_dong_phien_khi_roi.sql` chưa chạy trên Neon chính.

@@ -34,3 +34,10 @@ def test_tep_bang_chung_co_that():
         for m in filter(None, (x.strip() for x in r["bang_chung"].split(";"))):
             if not m.startswith("https://"):
                 assert os.path.exists(os.path.join(GOC, m.split(":")[0])), f"{r['ma']}: {m}"
+
+
+def test_moi_dong_du_cot():
+    """Ghi chú có dấu phẩy mà thiếu ngoặc kép thì dòng bị lệch cột."""
+    with open(os.path.join(GOC, "docs", "bao_mat", "ASVS_5_0.csv"), encoding="utf-8", newline="") as f:
+        hang = list(csv.reader(f))
+    assert [h[0] for h in hang if len(h) != len(hang[0])] == []
