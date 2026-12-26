@@ -927,3 +927,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 ## PM (web) — Giao diện cao cấp hơn (thêm 25/12/2026; Truong: «find premium upgrade to make website look more premium. Apply design law from apple»)
 - **PM1** — Nền trung tính ấm, nút phẳng, đầu trang, nhãn, thanh cookie, trang công khai (M). **PM2** — Trang sau đăng nhập: bớt đường kẻ, thẳng mép cuối, hết khoảng trống (M). Giao thức: `docs/phien/PM_GIAO_THUC.md`.
 - **PM3** — Năm mẫu màn hình: đăng nhập, cài đặt, màn hình trống, thông báo theo mức quan trọng (M). **PM4** — Chiều sâu: nền đậm hơn một bậc, ba mức bóng, đầu trang mờ, hộp thoại và menu (M). Giao thức: `docs/phien/PM34_GIAO_THUC.md`.
+
+## SP2 (web) — Khoảng cách và biểu mẫu (thêm 26/12/2026; Truong: «phần mềm của mình nhìn sài spacing hơi thừa»)
+- **SP2** — Mười hai luật khoảng cách S1 đến S12, sửa dòng nổi bóng sát chữ, ví dụ trong ô nhập, trang đăng ký trường hai cột có bước kiểm tra trước khi gửi, che mã cá nhân (M). Giao thức: `docs/phien/SP2_GIAO_THUC.md`.

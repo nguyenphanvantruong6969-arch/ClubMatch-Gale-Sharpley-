@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
+
+- `DESIGN.md` mục 8 thêm mười hai luật khoảng cách S1 đến S12 (GitHub Primer, Apple HIG, Meta Astryx, GOV.UK, NN/g), mỗi luật có cách kiểm. Chưa đổi giao diện.
+- Kế hoạch bốn lô và ảnh trước, sau: `docs/phien/SP2_GIAO_THUC.md`; cảnh soi `web/scripts/soi/sp2.render.ts`.
+- Tests: chưa có (chỉ tài liệu và cảnh soi).
+
 ## 2026-12-26 — A6, GL3, GG1: ba cảnh báo quét mã (CodeQL)
 
 - Sao lưu hằng tuần: script không còn in mật khẩu CSDL ra màn hình. `--xuat-pg` đổi thành `--voi-pg BIEN -- lệnh`, mật khẩu chỉ đi qua môi trường của lệnh con.
