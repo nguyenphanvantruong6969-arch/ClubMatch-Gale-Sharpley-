@@ -18,7 +18,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
     <section className="section" aria-labelledby="viec-can-lam-tieu-de">
       <h2 id="viec-can-lam-tieu-de">{tx.giu("title")}</h2>
       <p role="status">{viec.conLai === 0 ? tx.giu("xong") : tx.giu("conLai", { so: viec.conLai })}</p>
-      {han && <p className="muted">{han}</p>}
+      {han && <p className="han">{han}</p>}
       <ul className="list-rows">
         <li className="list-row">
           <span>
@@ -39,7 +39,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
           </li>
         ))}
       </ul>
-      {viec.quaHan > 0 && <p className="muted">{tx.giu("quaHan", { so: viec.quaHan })}</p>}
+      {viec.quaHan > 0 && <p className="han">{tx.giu("quaHan", { so: viec.quaHan })}</p>}
     </section>
   );
 }
