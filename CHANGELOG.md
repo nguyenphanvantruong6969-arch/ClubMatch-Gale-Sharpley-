@@ -14,6 +14,7 @@
 - Thông báo đứng trên trang hai cột thẳng mép với tờ trắng bên dưới. Hàng lọc ngay dưới tiêu đề trang bớt khoảng trống.
 - `web/src/app/globals.css`, `web/messages/{vi,en}.json` và các biểu mẫu trong `web/src/{app,components}`.
 - Tests: `web/tests/sp2_bieu_mau.test.ts`.
+- Chưa làm: thanh xuất danh sách (`.ds-thanh`) giữ nguyên, vì chữ đầu tiên đã cách tiêu đề 23 đến 32px; khoảng trống lớn còn lại ở màn hẹp là dòng giữ chỗ cho tiếng Anh.
 
 ## 2026-12-26 — SP2 lô B (web): đơn đăng ký trường kiểm trước rồi mới gửi
 
