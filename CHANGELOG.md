@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0
+
+- Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.
+- Tests: `tests/test_av1_asvs.py` (không đổi).
+
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
 - `DESIGN.md` mục 8 thêm mười hai luật khoảng cách S1 đến S12 (GitHub Primer, Apple HIG, Meta Astryx, GOV.UK, NN/g), mỗi luật có cách kiểm. Chưa đổi giao diện.
