@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 (web): đề thử thách chỉ trả khi lượt đang làm
+
+- `lay_de_thi` trả `da_nop` sau khi nộp và `het_gio` sau hạn, không kèm câu hỏi; `bat_dau_thu_thach` chỉ tiếp tục lượt dở trong hạn (trước đây thêm 30 giây). Trang làm bài đã xử lí hai mã này (`laLoiKetThuc`). Migration `20261229140000_av1_de_thi_khi_dang_lam.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_de_thi.py`; `tests/test_w4_rls.py` đổi thứ tự bước chuẩn bị của một ca.
+
 ## 2026-12-26 — AV1 lô D (web): log máy chủ một dạng JSON, luật đọc theo trường
 
 - Lỗi cron, báo cáo CSP và lỗi hàm Python ghi thành một dòng JSON có `loai`, `luc`; hàm kiểm quyền của Python ghi khi không hỏi được Data API.
@@ -1261,7 +1266,6 @@
 - Tệp: `web/src/lib/viec_can_lam/tong_hop.ts` (logic thuần), `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/app/[locale]/s/[org]/page.tsx` (gắn danh sách, bọc phiếu trong `#dang-ky`), `web/messages/vi.json` và `en.json` (namespace `viecCanLam`).
 - Tests: `web/tests/viec_can_lam.test.ts` (36 ca: mọi tổ hợp phiếu × trạng thái thử thách, đếm ngược, giờ Việt Nam, giao diện vi/en có/không có nút).
 
-
 ## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `CLAUDE.md`: thêm mục Autonomy (chọn mặc định an toàn rồi làm tiếp; chỉ hỏi về tài khoản, khoá bí mật, tiền, thao tác phá CSDL Neon chính, force-push, đổi bất biến; gom câu hỏi một lần), Done (5 bước tới PR + CI xanh), CI (chờ sự kiện PR, không poll; tối đa 3 vòng sửa), lệnh kiểm cho `web/`. Luật 6: việc vướng thì bỏ qua + ghi «Needs Truong», không dừng cả việc; gói web/dev và migration web không còn là việc vướng. Luật 7: cho subagent đọc, và làm checker chỉ cho việc cỡ M/L (Truong chọn 12/12; cỡ S tự soát). Quy trình nhiều phiên: phiên tự mở phiên kế/phiên soát, không nhờ Truong dán prompt.
@@ -1608,7 +1612,6 @@
 - CI `bat-bien`: `kiem_nhanh.py --so-seed 20` so với điểm rẽ nhánh (bất biến 1, 4, 6, i18n) + `.github/kiem_changelog.py` (luật 6). Trước đây chỉ chạy khi agent tự nhớ gọi skill `soat-ma`.
 - Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); thêm BB2 hành vi (đảo thứ tự nguyện vọng không được đổi `base_rank` với mọi tuỳ chọn của `run_rbda`; tham số mới phải khai vào `THAM_SO_MAU`) — sinh ra từ lỗi lặp lại ở ablation TL1; sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
 
-
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
 - CI run 46114453369 đỏ ở `tests/test_a13_13_kiem_nhan.py::test_F1_script_do_tat_wharton_ro_rang` (Windows 7/9 và Linux 3/6, 1 test, 711+839 test còn lại xanh): `bo_demo_hackathon/tao_bo_demo.py`, `tao_excel_dang_ky.py` dựa vào mặc định.
@@ -1691,7 +1694,6 @@
 
 - 2 test giao diện cũ cập nhật theo thiết kế mới: `tests/test_giao_dien_dk3_cong.py::test_10_...` (lùi qua giai đoạn học sinh có nguyện vọng cần `xac_nhan=True`), `tests/test_giao_dien_dkl_giao_vien.py::test_3_...` (dữ liệu thử không có CLB Tự do nên tắt ràng buộc trước khi duyệt).
 - Lỗi 7 («Đặng Văn Nam 4»): NGUYÊN NHÂN CHƯA XÁC NHẬN (chưa có ảnh). Giả thuyết dựa trên `docs/phien/VG1_KIEM_TRA_TOAN_DIEN.md` #8: thẻ «Giáo viên (N)» ở tab Danh sách gấp sẵn nên sau khi nạp Excel chỉ thấy tiêu đề kèm số đếm. `js/dang_ky_quan_tri.js`: danh sách giáo viên ≤ 50 người MỞ SẴN. Test hồi quy `tests/test_giao_dien_vg1.py::test_l7_tab_danh_sach_thay_ngay_ten_giao_vien`. Nếu Truong gửi ảnh cho thấy khác thì mở lại.
-
 
 ## 2026-11-27 — VG2 (vá gấp 2: tài khoản, toàn vẹn dữ liệu, giao diện, đơn giản hoá; từ kiểm tra theo vai)
 
@@ -4501,7 +4503,6 @@ Theo yêu cầu của Truong qua phiên điều phối. Mô phỏng. Tắt Đi�
 - **CI Windows (`e1f6d56`) và `ws_v_cong_thuc` (`2f313ec`):** `chan_doan` chuẩn hoá `\r\n` trước khi so mục trùng; `sinh_du_lieu_diem_quyet_tam.py` và `kiem_nhanh.py` reconfigure stdout/stderr utf-8, `kiem_nhanh` thêm `errors="replace"`; chuỗi `ws_v_cong_thuc` không còn " - " đứng riêng. Test giả lập: `tests/test_a13_12_windows.py` (CRLF, cp1252). Chưa có Windows thật để xác nhận.
 - **Kiểm (28/10/2026):** toàn bộ test có Chromium, `-rs`, phủ **92,98 %**: 3.051 qua, 1 bỏ qua (cần người dùng thường trên POSIX), 2 ca đỏ ở `tests/test_i18n_sync.py` do lượt chạy trùng lúc sửa `i18n_errors.py` (chưa sinh lại `i18n_loi.js`); chạy lại tệp đó sau khi sinh lại: 9 qua. Lượt chạy này có trước ba commit cuối (`4d02c6d`, `2f313ec`, `e1f6d56`); các tệp test liên quan đã chạy lại riêng: 135 qua (`test_a13_9_stress`, `test_du_lieu_mau_diem_quyet_tam`, `test_skill_soat_ma`, `test_a13_12_windows`) và 25 qua (`test_van_phong_tu_nhien`, `test_i18n_sync`, `test_giao_dien_a13_12_ws`). `kiem_nhanh.py --co-so e08af78`: **7/7**, trùng khít 15 ca. `ruff check .` sạch.
 
-
 ## 2026-10-28 — A13.11 Sửa 4 phát hiện N1–N4 của đợt stress test (trên đỉnh A13.9)
 
 Theo danh sách Truong chọn trong phiên điều phối (`docs/ke_hoach/VAN_DE_STRESS_TEST.md`, N1–N4). Mô phỏng. Test mới: `tests/test_a13_11_stress.py`, `tests/test_giao_dien_a13_11_csdl_ban.py` (mỗi mục đỏ trước, xanh sau). Không đụng màn Điểm chuẩn (phiên A13.10).
@@ -4648,7 +4649,6 @@ Tắt Wharton thì thẻ Quản lý, mọi API cũ, kết quả, dấu vân tay 
   (`test_giao_dien_tro_nang::test_moi_o_nhap_deu_co_ten_doc_duoc`) bắt được hai ô gõ chữ xác nhận thiếu tên đọc được; đã sửa bằng `aria-label` qua `i18n.js`.
 - **Cần biết:** ở màn (kiosk và thẻ Quản lý) khung chỉ có một CLB tự điền 100 và khoá ô; giao diện gửi cả ô đó khi bấm Lưu nên server GHI ô đó (đúng với "ô người dùng gửi thì được ghi"). Cách A (không ghi ô tự điền)
   vì vậy giữ trọn với gọi API trực tiếp, nạp tệp và Sổ nhập; đường bấm Lưu trên giao diện vẫn ghi ô 100 như vòng 2 (`js/04_nhap_tai_cho.js` ngoài phạm vi vòng này để sửa phần thu thập).
-
 
 ## 2026-10-25 — A13 Điểm Wharton: pipeline tự điền quỹ một CLB trong bộ nhớ (theo quyết định của Truong, cách A)
 
