@@ -920,6 +920,19 @@
     .hai-cot > .cot-phu { padding-block-start: var(--s-md); }
     .portal > .hai-cot { border-block-start: 0; padding-block-start: 0; }
   }
+  /* SP2 lô B: đơn đăng ký trường. Cột bên mang việc gửi và bản tóm tắt; từ 64rem nó đứng yên dưới đầu trang khi cuộn. */
+  .don-truong .cot-chinh { gap: var(--s-lg); }
+  .don-truong legend { margin-block-end: var(--s-md); }
+  .gui-don { gap: var(--s-md); }
+  .tom-don dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .gui-don-nut { display: grid; gap: var(--s-lg); justify-items: start; scroll-margin-block: var(--s-md); }
+  @media screen and (min-width: 64rem) {
+    .don-truong > .cot-chinh, .don-truong > .bao-don { grid-column: 1; }
+    .don-truong > .cot-phu { grid-column: 2; grid-row: 1; position: sticky; inset-block-start: calc(var(--header-h) + var(--s-md)); }
+    .don-truong > .bao-don ~ .cot-phu { grid-row: 1 / span 2; }
+    /* Ô lý do rộng bằng tờ biểu mẫu: hai hộp thẳng mép, chữ thẳng dòng với tiêu đề và nhãn (luật S5). */
+    .don-truong > .bao-don { margin-inline-start: calc(-1 * var(--s-md)); padding: var(--s-md); border: 0; }
+  }
   /* GG1 (C): hàng gấp của một danh sách (câu hỏi, thông báo): chữ thường, tên chiếm chỗ trống, tình trạng ở mép phải. */
   .hang-gap.hang-muc > summary { display: grid; grid-template-columns: minmax(0, 1fr); font-weight: 400; overflow-wrap: anywhere; }
   .hang-muc > summary > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

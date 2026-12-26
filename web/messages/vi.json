@@ -2968,14 +2968,15 @@
       "choGiaiThich": "ClubMatch sẽ xác minh trường và trả lời trong mục Thông báo.",
       "rut": "Rút đơn",
       "lyDo": "Lý do: {ly_do}",
-      "vaoTruong": "Vào quản trị"
+      "vaoTruong": "Vào quản trị",
+      "hoiRut": "Rút đơn này? Đơn đã rút vẫn được tính vào 3 lần gửi trong 30 ngày.",
+      "giuDon": "Không rút",
+      "truocDay": "Đơn trước đây"
     },
     "form": {
-      "tieuDe": "Thông tin trường",
-      "moTa": "Mỗi người chỉ có một đơn chờ duyệt tại một thời điểm.",
       "ten": "Tên trường",
       "slug": "Đường dẫn của trường, không bắt buộc",
-      "slugHint": "Nếu để trống, ClubMatch sẽ tạo từ tên trường. Ví dụ: {vi_du}",
+      "slugHint": "Nếu để trống, ClubMatch sẽ tạo từ tên trường.",
       "tinh": "Tỉnh / thành phố",
       "chucVu": "Chức vụ ở trường",
       "soHs": "Số học sinh ước tính",
@@ -2995,6 +2996,40 @@
       "lyDo": "Lý do từ chối",
       "tuChoi": "Từ chối",
       "xuLy": "Duyệt hoặc từ chối"
+    },
+    "nhom": {
+      "truong": "Thông tin trường",
+      "nguoi": "Người gửi đơn"
+    },
+    "viDu": {
+      "ten": "Ví dụ: THPT Chu Văn An",
+      "slug": "Ví dụ: thpt-chu-van-an",
+      "tinh": "Ví dụ: Hà Nội",
+      "chucVu": "Ví dụ: Phó hiệu trưởng",
+      "soHs": "Ví dụ: 800",
+      "ghiChu": "Ví dụ: thpt-vidu.edu.vn"
+    },
+    "tuChoi": {
+      "tieuDe": "Đơn của {ten} chưa được duyệt",
+      "tiep": "Có thể sửa thông tin rồi gửi đơn mới."
+    },
+    "gui": {
+      "tieuDe": "Gửi đơn",
+      "con": "Còn {n} lần gửi trong 30 ngày. Mỗi lần chỉ có một đơn chờ duyệt.",
+      "kiemTra": "Kiểm tra đơn",
+      "kiemTraTieuDe": "Kiểm tra trước khi gửi",
+      "sau": "Sau khi gửi còn {n} lần gửi trong 30 ngày. Đơn đã rút vẫn được tính.",
+      "suaLai": "Sửa lại",
+      "hetLuot": "Đã dùng đủ 3 lần gửi trong 30 ngày. Có thể gửi đơn mới từ ngày {ngay}.",
+      "khongCo": "Không có"
+    },
+    "tom": {
+      "ten": "Tên trường",
+      "slug": "Đường dẫn",
+      "tinh": "Tỉnh thành",
+      "soHs": "Số học sinh",
+      "chucVu": "Chức vụ",
+      "ghiChu": "Ghi chú"
     }
   },
   "viecCanLam": {
