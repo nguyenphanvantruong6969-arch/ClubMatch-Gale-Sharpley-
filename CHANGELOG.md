@@ -7,6 +7,11 @@
 - `web/src/components/vao/VaoForm.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/sp2_ma_che.test.ts` (D1 đến D4).
 
+## 2026-12-26 — AV1 (web): lỗi khi đóng phiên không chặn việc rời trường
+
+- `app.av1_dong_phien_khi_roi()`: xoá phiên mà lỗi (vd. Neon Auth đổi bảng phiên) thì chỉ ghi cảnh báo; việc rời trường, gỡ liên kết phụ huynh hay xoá trường vẫn chốt. Sửa thẳng trong `20261229120000_av1_dong_phien_khi_roi.sql` vì migration này chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_dong_phien.py` (thêm ca xoá phiên hỏng).
+
 ## 2026-12-26 — AV1 (web): rời trường cuối cùng thì đóng mọi phiên
 
 - Người không còn là thành viên đang hoạt động ở trường nào bị xoá mọi phiên đăng nhập. Migration `20261229120000_av1_dong_phien_khi_roi.sql` chưa chạy trên Neon chính.

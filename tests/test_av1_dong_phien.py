@@ -58,3 +58,18 @@ def test_chi_viec_roi_moi_dong_phien(pg):  # noqa: F811
     """Đường của ứng dụng không chuyển active về pending; nếu có ai sửa thẳng như vậy thì đó chưa phải rời trường."""
     sql = TV % ("a1", "club_staff", "active") + "update public.membership set status = 'pending' where %s; " % NGUOI
     assert _phien(pg, sql) == "phien=1"
+
+
+def test_xoa_phien_hong_van_roi_truong_duoc(pg):  # noqa: F811
+    """Xoá phiên mà lỗi (vd. Neon Auth đổi bảng) thì chỉ cảnh báo: người đó vẫn rời trường, phiên còn nguyên."""
+    hong = ("create function pg_temp.hong() returns trigger language plpgsql as "
+            "$$ begin raise exception 'thu_xoa_phien_hong'; end $$; "
+            "create trigger thu_hong before delete on neon_auth.session for each row execute function pg_temp.hong(); ")
+    sql = ("begin; " + DUNG + TV % ("a1", "club_staff", "active") + hong + ROI
+           + "set constraints all immediate; select 'tt=' || status from public.membership where %s; " % NGUOI
+           + "select 'phien=' || count(*) from neon_auth.session where \"userId\" = '11111111-1111-4111-8111-1111111111a1'; rollback;")
+    rc, out, err = pg.psql(sql)
+    assert rc == 0, err
+    dong = out.splitlines()
+    assert "tt=left" in dong and "phien=1" in dong
+    assert "thu_xoa_phien_hong" in err
