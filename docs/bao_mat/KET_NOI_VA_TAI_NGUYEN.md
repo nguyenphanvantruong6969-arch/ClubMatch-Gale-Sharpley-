@@ -36,13 +36,14 @@ Không có hàng đợi; mỗi yêu cầu chạy ngay. Giới hạn số hàm ch
 ## Thời gian chờ, thử lại và giới hạn kết nối (ASVS 13.1.2, 13.1.3)
 | Dịch vụ | Thời gian chờ trong mã | Thử lại | Khi lỗi hoặc đầy |
 |---|---|---|---|
-| Neon Data API, Neon Auth, Postgres qua HTTP | phía Next không đặt, theo hạn chạy của hàm Vercel; hàm Python gọi Data API chờ tối đa 8 giây | không | trả mã lỗi, người dùng bấm lại |
+| Neon Data API, các lời gọi qua thư viện `@neon/auth`, Postgres qua HTTP | phía Next không đặt, theo hạn chạy của hàm Vercel; hàm Python gọi Data API chờ tối đa 8 giây | không | trả mã lỗi, người dùng bấm lại |
 | Vercel Blob | không đặt | theo thư viện | trả mã lỗi |
-| Turnstile | không đặt | không | coi là kiểm thất bại |
+| Turnstile | 10 giây | không | coi là kiểm thất bại, ghi `loi_kiem_soat` |
+| Đổi token và kiểm phiên với Neon Auth | 10 giây | không | coi là chưa đăng nhập (kiểm phiên: không rõ, giữ nguyên trang) |
 | Brevo | 10 giây | không trong lượt; thư hỏng được trả lại hàng đợi | gửi ở lượt sau |
 | Dịch vụ đẩy | 5 giây | không | bỏ máy đẩy hỏng |
 | Hàm xếp Python | 58 giây | không | báo lỗi |
-| Hàm xuất Sổ nhập | không đặt ở bên gọi; bên trong gọi Data API chờ tối đa 8 giây | không | trả mã lỗi |
+| Hàm xuất Sổ nhập | 28 giây ở bên gọi; bên trong gọi Data API chờ tối đa 8 giây | không | trả mã lỗi |
 | PostHog | theo thư viện | theo thư viện | bỏ qua, không chặn việc chính |
 
 Giới hạn kết nối đồng thời: ứng dụng không giữ hồ kết nối riêng (mỗi yêu cầu một lời gọi HTTP); giới hạn của Neon, Vercel, Brevo theo gói và chưa được ghi ở đây.

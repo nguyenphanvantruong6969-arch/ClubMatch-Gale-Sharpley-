@@ -4,6 +4,7 @@ import { dungBanMau } from "@/lib/hoc_ky/xuat_so_nhap";
 import { UUID } from "@/lib/portal/dieu_huong";
 import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { HAN_CHO_MS } from "@/lib/bao_mat/han_cho";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
     res = await fetch(new URL("/api/so_nhap/xuat", req.url), {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ term_id: term, du_lieu: duLieu }), cache: "no-store", redirect: "error",
+      signal: AbortSignal.timeout(HAN_CHO_MS.xuatSoNhap),
     });
   } catch {
     return loi(503, "khong_ket_noi");

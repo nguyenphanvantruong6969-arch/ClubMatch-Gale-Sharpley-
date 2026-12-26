@@ -1,4 +1,5 @@
 import { ghiSuKien } from "../bao_mat/nhat_ky_bao_mat";
+import { HAN_CHO_MS } from "../bao_mat/han_cho";
 
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -21,7 +22,7 @@ export async function verifyTurnstile(
   const body = new URLSearchParams({ secret, response: token });
   if (opts.remoteIp) body.set("remoteip", opts.remoteIp);
   try {
-    const res = await (opts.fetcher ?? fetch)(VERIFY_URL, { method: "POST", body, cache: "no-store", redirect: "error" });
+    const res = await (opts.fetcher ?? fetch)(VERIFY_URL, { method: "POST", body, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(HAN_CHO_MS.xacThuc) });
     if (!res.ok) {
       hong();
       return false;
