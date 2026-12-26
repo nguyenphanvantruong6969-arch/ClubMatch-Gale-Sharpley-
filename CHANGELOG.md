@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 (web): cookie đường vào bằng mã mang `__Host-`
+
+- `cm_tb`, `cm_goi_y_gan`, `cm_gan_loi`, `cm_su_kien_vao` đặt dưới tên `__Host-`; tên cũ còn đọc được và được xoá; thiết bị đã biết được chuyển sang tên mới ở lần vào kế tiếp. Mục cookie của chính sách quyền riêng tư (VI, EN) sửa theo.
+- `web/src/lib/ma_ca_nhan/cookie.ts`, `web/src/app/[locale]/vao/{actions,gan_actions}.ts`, `web/src/components/vao/{GoiYGan,SuKienVao}.tsx`, `web/messages`.
+- Tests: `web/tests/av1b4_cookie.test.ts`, `web/tests/av1b4_su_kien.test.ts`.
+
 ## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
 
 - `web/api/engine/run.py`: đọc thân yêu cầu trước khi trả 404 lúc cổng đo tốc độ đang đóng. Trước đây đóng kết nối khi thân chưa đọc, nên trên Windows máy khách đôi khi mất câu trả lời (WinError 10053). Mã trả về và quyền không đổi.
