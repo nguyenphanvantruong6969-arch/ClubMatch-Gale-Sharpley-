@@ -31,3 +31,16 @@ describe("AV1: nhật ký sự kiện bảo mật (ASVS 16.3)", () => {
     ]) expect(readFileSync(p, "utf8"), p).toContain("ghiSuKien(");
   });
 });
+
+describe("AV1: lớp kiểm soát hỏng được ghi (ASVS 16.3.4)", () => {
+  it("Turnstile không gọi được thì ghi; người dùng trượt kiểm thì không", async () => {
+    const { verifyTurnstile } = await import("../src/lib/auth/turnstile");
+    const ghi = vi.spyOn(console, "log").mockImplementation(() => {});
+    const truot = async () => new Response(JSON.stringify({ success: false }));
+    expect(await verifyTurnstile("t", { secret: "s", fetcher: truot as typeof fetch })).toBe(false);
+    expect(ghi).not.toHaveBeenCalled();
+    const hong = async () => { throw new Error("tls"); };
+    expect(await verifyTurnstile("t", { secret: "s", fetcher: hong as typeof fetch })).toBe(false);
+    expect(JSON.parse(String(ghi.mock.calls[0][0]))).toMatchObject({ su_kien: "loi_kiem_soat", ly_do: "turnstile" });
+  });
+});

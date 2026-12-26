@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web, CI): sao lưu kiểm chứng chỉ đầy đủ, ghi lỗi lớp kiểm soát
+
+- Sao lưu hằng tuần nối tới Neon bằng `verify-full` với kho chứng chỉ hệ thống (`sao_luu_kiem.py --kiem-chung-chi`; không có cờ thì giữ nguyên). Chưa chạy thật trên Neon.
+- Turnstile hoặc đổi token không gọi được thì có một dòng `loi_kiem_soat` trong log máy chủ.
+- Tests: `tests/test_a6_sao_luu.py`, `web/tests/av1d_nhat_ky.test.ts`.
+
 ## 2026-12-26 — AV1 lô D, phần mức 3 và đối chiếu (web): tài liệu
 
 - `docs/bao_mat/`: tính năng trình duyệt và tài nguyên ngoài, yếu tố ngữ cảnh, kiểm kê và kế hoạch mật mã, thời gian chờ từng dịch vụ, thư viện và chức năng rủi ro, đối chiếu SSDF 1.1 và Phụ lục A nhóm 8 của ISO 27001:2022.

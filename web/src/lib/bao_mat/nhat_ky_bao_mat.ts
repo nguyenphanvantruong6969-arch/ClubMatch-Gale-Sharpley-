@@ -9,7 +9,8 @@ export type SuKienBaoMat =
   | "dong_phien"
   | "phan_quyen"
   | "nguon_goc"
-  | "bi_mat_cron";
+  | "bi_mat_cron"
+  | "loi_kiem_soat";
 
 export type KetQuaSuKien = "thanh_cong" | "that_bai" | "tu_choi";
 

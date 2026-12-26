@@ -35,3 +35,4 @@ Coordinator session reviews and merges; never merge here.
 | 2026-12-26 | Sonnet | #218 merged; opened the next small PR | |
 | 2026-12-26 | Sonnet | security event log PR | |
 | 2026-12-26 | Sonnet | level 3 documents and mapping PR | |
+| 2026-12-26 | Sonnet | #224 merged; TLS verify-full for backup, control-failure log | |
