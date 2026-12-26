@@ -4,8 +4,8 @@
 SP2 lot B (register-school in two steps). Plan: `SP2_GIAO_THUC.md` (with point 5 and B7). Stacked on `claude/sp2a-khoang-cach` (PR 200).
 
 ## Current state
-- Done: lot B, tests B1 to B6 (`web/tests/sp2_don_truong.test.ts`), B7 and behaviour in real Chromium (`web/scripts/kiem-trang-cong.mjs`).
-- In progress: checker review, PR, CI.
+- Done: lot B, checker findings fixed, tests B1 to B6 (`web/tests/sp2_don_truong.test.ts`, `sp2_trang_don_truong.test.ts`), B7 and behaviour in real Chromium (`web/scripts/kiem-trang-cong.mjs`).
+- In progress: PR, CI.
 
 ## Decisions and gotchas
 - Signed-in header overflows at 1024px on every page (pre-existing): lot B check looks at `main` only there; suggested as a separate task.

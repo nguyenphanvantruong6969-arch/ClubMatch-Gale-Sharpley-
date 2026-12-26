@@ -189,7 +189,7 @@ async function bangTrinhDuyet() {
         const gom = d.p.locator(".gui-don-nut");
         await gom.waitFor();
         await d.p.waitForTimeout(500);
-        can(gui === 0, `${nhan}: bấm đúp «Kiểm tra đơn» không gửi (${gui} lần)`);
+        can(gui === 0, `${nhan}: bấm đúp "Kiểm tra đơn" không gửi (${gui} lần)`);
         const thay = await gom.locator("button").evaluateAll((ds) => ds.every((e) => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight && e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }));
         can(thay, `${nhan}: cả hai nút của bước hai nằm trong màn hình`);
         // Chỉ xét thân trang: ở 1024px thanh đầu trang đã đăng nhập tự nó tràn trên mọi trang (việc riêng, không thuộc SP2).
@@ -202,6 +202,7 @@ async function bangTrinhDuyet() {
         await d.p.locator('[name="tinh"]').press("Enter");
         await gom.waitFor();
         can(gui === 0, `${nhan}: phím Enter chỉ mở bước kiểm tra`);
+        await d.p.waitForTimeout(600);
         await gom.locator('button[type="submit"]').click();
         await d.p.locator("#slug-loi").waitFor({ timeout: 8000 }).catch(() => {});
         const con = await d.p.evaluate((ks) => Object.fromEntries(ks.map((k) => [k, document.querySelector(`[name="${k}"]`).value])), Object.keys(vua));

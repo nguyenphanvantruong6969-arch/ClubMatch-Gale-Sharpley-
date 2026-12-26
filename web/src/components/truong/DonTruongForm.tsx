@@ -21,10 +21,11 @@ const TOM = ["ten", "slug", "tinh", "soHs", "chucVu", "ghiChu"] as const;
 type Tom = Record<(typeof TOM)[number], string>;
 
 const khongNghe = () => () => {};
+const laLoiDuongDan = (ma: string) => ma === "slug_sai" || ma === "slug_da_dung";
 
 /**
  * SP2 lô B: đơn đăng ký trường đi hai bước. Bước một kiểm và hiện lại ở cột bên; bước hai mới gửi.
- * Khi script chưa chạy, nút là «Gửi đơn» và gửi một bước như trước.
+ * Khi script chưa chạy, nút là "Gửi đơn" và gửi một bước như trước.
  */
 export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
   const t = useTranslations("dangKyTruong");
@@ -43,6 +44,10 @@ export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
   const bieuMau = useRef<HTMLFormElement>(null);
   const tieuDe = useRef<HTMLHeadingElement>(null);
   const nut = useRef<HTMLDivElement>(null);
+  const oLoi = useRef<HTMLDivElement>(null);
+  const lucMo = useRef(0);
+  // Lỗi máy chủ đã được sửa: không nhắc lại nữa.
+  const [daSua, datDaSua] = useState<KetQuaDon>(null);
 
   useEffect(() => {
     if (!tom) return;
@@ -52,15 +57,18 @@ export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
 
   const o = (ten: string) => bieuMau.current!.elements.namedItem(ten) as HTMLInputElement;
 
-  // Luật L2: câu lỗi của máy chủ phải nằm trong màn hình. Lỗi đường dẫn ở ô đường dẫn, lỗi khác ở trên nút.
+  // Luật L2: câu lỗi phải nằm trong màn hình và giữ con trỏ. Lỗi đường dẫn ở ô đường dẫn, lỗi khác ở trên nút.
   useEffect(() => {
     if (!kq) return;
-    if (kq.loi.code === "slug_sai" || kq.loi.code === "slug_da_dung") {
+    if (laLoiDuongDan(kq.loi.code)) {
       o("slug").focus({ preventScroll: true });
       o("slug").closest(".field")!.scrollIntoView({ block: "center" });
-    }
-    else bieuMau.current?.querySelector(".gui-don .notice-err")?.scrollIntoView({ block: "nearest" });
+    } else oLoi.current?.focus();
   }, [kq]);
+
+  useEffect(() => {
+    if (thieu === "du_lieu_sai") oLoi.current?.focus();
+  }, [thieu]);
 
   function kiem() {
     const f = bieuMau.current!;
@@ -75,6 +83,7 @@ export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
       if (ma === "slug_sai") o("slug").focus();
       return;
     }
+    lucMo.current = performance.now();
     datTom({ ten: d.ten, slug, tinh: d.tinh, soHs: String(d.soHs), chucVu: d.chucVu, ghiChu: d.ghiChu });
   }
 
@@ -84,10 +93,10 @@ export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
     kiem();
   }
 
-  const loi = thieu ? { code: thieu, params: {} } : kq?.loi;
-  const loiSlug = loi?.code === "slug_sai" || loi?.code === "slug_da_dung" ? loi : null;
+  const loi = thieu ? { code: thieu, params: {} } : daSua === kq ? undefined : kq?.loi;
+  const loiSlug = loi && laLoiDuongDan(loi.code) ? loi : null;
   const cauLoi = (l: NonNullable<typeof loi>) => h.ghep((h) => moTaLoi(h as never, l, (k) => h.has(k as never)));
-  const loiChung = loi && !loiSlug ? <ThongBao loai="err" tieuDe={cauLoi(loi)} /> : null;
+  const loiChung = loi && !loiSlug ? <div ref={oLoi} tabIndex={-1}><ThongBao loai="err" tieuDe={cauLoi(loi)} /></div> : null;
   const gia = kq?.gia;
 
   return (
@@ -96,7 +105,12 @@ export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
       action={gui}
       className="hai-cot don-truong"
       onSubmit={nopThu}
-      onChange={() => { datTom(null); datThieu(null); }}
+      onChange={(e) => {
+        datTom(null);
+        datThieu(null);
+        // Lỗi đường dẫn chỉ mất khi sửa đường dẫn hoặc tên (tên sinh ra đường dẫn); lỗi khác mất khi sửa bất kỳ ô nào.
+        if (kq && (!laLoiDuongDan(kq.loi.code) || ["slug", "ten"].includes((e.target as unknown as HTMLInputElement).name))) datDaSua(kq);
+      }}
       onKeyDown={(e) => {
         // Enter trong một ô không bao giờ gửi thẳng: luôn qua bước kiểm tra.
         if (coScript && e.key === "Enter" && e.target instanceof HTMLInputElement && !e.nativeEvent.isComposing) {
@@ -169,8 +183,9 @@ export default function DonTruongForm({ locale, action, con, tuChoi }: Props) {
             <p className="muted">{t.giu("gui.sau", { n: con - 1 })}</p>
             {loiChung}
             <div className="gui-don-nut" ref={nut}>
-              {/* Bấm đúp ở «Kiểm tra đơn» không được rơi xuống nút này. */}
-              <NutGui key="gui" className="btn btn-primary btn-block" onClick={(e) => { if (e.detail > 1) e.preventDefault(); }}>
+              {/* Bấm đúp hay chạm hai lần ở "Kiểm tra đơn" không được rơi xuống nút này: trong nửa giây đầu nút chưa nhận chuột. */}
+              <NutGui key="gui" className="btn btn-primary btn-block"
+                onClick={(e) => { if (e.detail > 1 || (e.detail === 1 && performance.now() - lucMo.current < 500)) e.preventDefault(); }}>
                 {t.giu("form.nut")}
               </NutGui>
               <button type="button" className="link-btn" onClick={() => { datTom(null); o("ten").focus(); }}>{t.giu("gui.suaLai")}</button>

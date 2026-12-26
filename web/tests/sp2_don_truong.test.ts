@@ -32,7 +32,7 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = vi.fn();
   mocks.layPhien.mockResolvedValue({ rest: { rpc: mocks.rpc } });
 });
-afterEach(() => { act(() => goc?.unmount()); document.body.innerHTML = ""; mocks.rpc.mockReset(); });
+afterEach(() => { vi.restoreAllMocks(); act(() => goc?.unmount()); document.body.innerHTML = ""; mocks.rpc.mockReset(); });
 
 function dung(props: Partial<Parameters<typeof DonTruongForm>[0]> = {}) {
   const action = props.action ?? vi.fn(async () => null);
@@ -53,7 +53,9 @@ function go(d: Element, ten: string, giaTri: string) {
 }
 const dien = (d: Element) => { for (const [k, v] of Object.entries(GIA)) go(d, k, v); };
 const nut = (d: Element, chu: string) => [...d.querySelectorAll("button")].find((b) => b.textContent === chu);
-const bam = async (b: HTMLElement, detail = 1) => { await act(async () => { b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail })); }); };
+/** Bấm chuột sau khi người dùng đã kịp đọc (mỗi lần đồng hồ nhích một giây). */
+let dongHo = 0;
+const bam = async (b: HTMLElement, detail = 1, sau = 1000) => { vi.spyOn(performance, "now").mockReturnValue((dongHo += sau)); await act(async () => { b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail })); }); };
 
 describe("SP2 lô B: hai bước", () => {
   it("B1: lần gửi đầu chỉ mở bản tóm tắt, không gọi máy chủ; đường dẫn để trống thì hiện đường dẫn sẽ tạo", async () => {
@@ -81,7 +83,9 @@ describe("SP2 lô B: hai bước", () => {
     const { d, action } = dung();
     dien(d);
     await bam(nut(d, "Kiểm tra đơn")!);
-    await bam(nut(d, "Gửi đơn")!, 2);
+    await bam(nut(d, "Gửi đơn")!, 2, 100);
+    // Chạm lần hai trên điện thoại có thể không được đếm là bấm đúp: nút vừa hiện thì chưa nhận.
+    await bam(nut(d, "Gửi đơn")!, 1, 100);
     expect(action).not.toHaveBeenCalled();
     await bam(nut(d, "Gửi đơn")!);
     expect(action).toHaveBeenCalledTimes(1);
@@ -97,6 +101,15 @@ describe("SP2 lô B: hai bước", () => {
     await bam(nut(d, "Sửa lại")!);
     expect(d.querySelector(".tom-tat")).toBeNull();
     expect(document.activeElement).toBe(o(d, "ten"));
+  });
+
+  it("kiểm không đạt thì con trỏ tới câu lỗi (điện thoại cũng thấy)", async () => {
+    const { d } = dung();
+    dien(d);
+    go(d, "ten", "     ");
+    await bam(nut(d, "Kiểm tra đơn")!);
+    expect(d.querySelector(".tom-tat")).toBeNull();
+    expect(document.activeElement?.querySelector(".notice-err")).not.toBeNull();
   });
 
   it("tên không tạo được đường dẫn thì dừng ở ô đường dẫn", async () => {
@@ -135,8 +148,20 @@ describe("SP2 lô B: máy chủ báo lỗi thì giữ chữ đã gõ", () => {
     const oDuongDan = ma === "slug_sai" || ma === "slug_da_dung";
     expect(o(d, "slug").getAttribute("aria-invalid")).toBe(oDuongDan ? "true" : null);
     if (oDuongDan) expect(document.activeElement).toBe(o(d, "slug"));
+    else expect(document.activeElement?.querySelector(".notice-err")).not.toBeNull();
     expect(d.querySelector(oDuongDan ? ".field .field-error" : ".gui-don .notice-err")).not.toBeNull();
     expect(nut(d, "Kiểm tra đơn")).toBeDefined();
+  });
+
+  it.each(["slug_da_dung", "che_do_chi_doc"])("sửa đúng chỗ thì câu lỗi %s cũ mất", async (ma) => {
+    mocks.rpc.mockResolvedValue({ ok: false, data: null, errors: [{ code: ma, params: { slug: "thpt-mau" } }] });
+    const { d } = dung({ action: guiDonAction });
+    dien(d);
+    await bam(nut(d, "Kiểm tra đơn")!);
+    await bam(nut(d, "Gửi đơn")!);
+    go(d, "slug", "thpt-mau-2");
+    expect(d.querySelector(".field-error, .notice-err")).toBeNull();
+    expect(o(d, "slug").getAttribute("aria-invalid")).toBeNull();
   });
 
   it("gửi được thì chuyển trang như cũ", async () => {
