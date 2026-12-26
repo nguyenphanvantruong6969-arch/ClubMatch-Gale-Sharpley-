@@ -7,6 +7,11 @@
 - Chữ ví dụ trong ô trống: nghiêng, màu chữ phụ, đặt một lần cho cả web.
 - `web/src/app/motion.css`, `web/src/app/globals.css`.
 - Tests: `web/tests/sp2_khoang_cach.test.ts`.
+## 2026-12-26 — GL9 lô A (web): không tải trước trang khi vừa mở
+
+- Liên kết chỉ tải trước khi người dùng rê chuột, focus hoặc chạm. Trang chủ lúc mở: từ 18 yêu cầu máy chủ (1280 px; 14 ở 360 px) còn 2 (trang và `/api/auth/toi`), đo trên bản dựng thật tại máy.
+- `web/src/components/{LienKetYDinh,LienKetNgonNgu}.tsx`, `web/src/i18n/navigation.ts`, `web/src/components/{LienKet,PortalTabs}.tsx`. Không đổi giao diện hay chữ.
+- Tests: `web/tests/gl9_tai_truoc.test.ts`.
 
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 

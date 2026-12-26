@@ -918,6 +918,8 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## GL (web) — Audit trước khi mở web (thêm 25/12/2026; Truong: «I want to audit the codebase and everything before the website can go live»)
 - **GL1** — Sửa `/notifications` hỏng, kế hoạch audit (S). **GL2** — Sao lưu, khôi phục (S). **GL3** — Phân quyền (L). **GL4** — Luồng chính theo vai (M). **GL5** — Kết quả xếp web khớp kiosk (M). **GL6** — Tải (M). **GL7** — Giám sát, quay lui (S). **GL8** — Giao diện (S). Kế hoạch: `docs/ke_hoach/web/GL_KE_HOACH_GO_LIVE.md`.
+- **GL9** — Ít yêu cầu máy chủ hơn và kiểm quyền rẻ hơn (thêm 26/12/2026; Truong: «go ahead with the other fixed»): lô A không tải trước khi trang vừa mở, lô B RLS tính một lần mỗi câu lệnh, lô C không để một người khoá cả trường khỏi đăng nhập bằng mã (M).
+
 ## SL1 (web) — Lỗi sau đăng nhập (thêm 25/12/2026; Truong: «oke fix all of the bugs»)
 - **SL1** — Trang Thông báo, mã thô sau khi chuyển giai đoạn, bảng cookie che nút, tên cột trong nhật ký, nút Tiếp tục khi chưa chọn; kèm bộ kiểm mở mọi trang sau đăng nhập trong CI (S).
 
