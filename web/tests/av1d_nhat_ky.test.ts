@@ -44,3 +44,15 @@ describe("AV1: lớp kiểm soát hỏng được ghi (ASVS 16.3.4)", () => {
     expect(JSON.parse(String(ghi.mock.calls[0][0]))).toMatchObject({ su_kien: "loi_kiem_soat", ly_do: "turnstile" });
   });
 });
+
+describe("AV1: log máy chủ cùng một dạng JSON (ASVS 16.2.4)", () => {
+  it("lỗi và báo cáo CSP là một dòng JSON; tên lỗi lạ bị thay", async () => {
+    const { ghiCsp, ghiLoi } = await import("../src/lib/bao_mat/nhat_ky_bao_mat");
+    const loi = vi.spyOn(console, "error").mockImplementation(() => {});
+    const canh = vi.spyOn(console, "warn").mockImplementation(() => {});
+    ghiLoi("/api/cron/thong-bao", "email a@b.vn");
+    ghiCsp("script-src", "https://a.test");
+    expect(JSON.parse(String(loi.mock.calls[0][0]))).toMatchObject({ loai: "loi", noi: "/api/cron/thong-bao", ten: "Error" });
+    expect(JSON.parse(String(canh.mock.calls[0][0]))).toMatchObject({ loai: "csp", chi_thi: "script-src", goc: "https://a.test" });
+  });
+});

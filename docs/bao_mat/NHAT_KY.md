@@ -8,7 +8,7 @@ Mô tả hệ thống ngày 26/12/2026.
 | Dọn dữ liệu (`lan_don_du_lieu`) | số dòng đã xoá mỗi lần | dòng Postgres, chỉ thêm | Neon | PA | giữ | kiểm việc dọn |
 | Đếm lần thử (`lan_thu_*`) | số lần sai theo IP băm hoặc tài khoản | dòng Postgres | Neon | không ai qua ứng dụng | 1 ngày (khi bật dọn) | chặn dò |
 | Sự kiện bảo mật (`web/src/lib/bao_mat/nhat_ky_bao_mat.ts`) | xem mục "Sự kiện bảo mật" | một dòng JSON | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | phát hiện, điều tra |
-| Máy chủ Next và hàm Python | tên lỗi, chỉ thị CSP bị vi phạm; không thông điệp lỗi, không dữ liệu người | văn bản | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | gỡ lỗi |
+| Máy chủ Next và hàm Python | tên lỗi (`loi`, `loi_kiem_soat`), chỉ thị CSP bị vi phạm (`csp`); không thông điệp lỗi, không dữ liệu người | một dòng JSON có `loai`, `luc` | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | gỡ lỗi |
 | Lỗi máy chủ Next, cron | tên lỗi, ngăn xếp, đường dẫn không chuỗi truy vấn | sự kiện PostHog | PostHog | chủ dự án | theo cài đặt dự án PostHog | cảnh báo lỗi |
 | Lỗi trình duyệt | loại lỗi và ngăn xếp (người không từ chối đo lường) | sự kiện PostHog | PostHog | chủ dự án | như trên | gỡ lỗi |
 | Neon Auth, Neon, Vercel | đăng nhập, truy vấn, yêu cầu HTTP theo mặc định của họ | của nhà cung cấp | của họ | chủ dự án qua bảng điều khiển | theo gói | điều tra |
@@ -32,7 +32,7 @@ Mỗi dòng có `luc` (UTC), `su_kien`, `ket_qua` và khi biết thì `ly_do`, `
 
 ## Còn thiếu
 - Đường vào bằng mã và route phát mã không ghi sự kiện (test canh cấm log ở các tệp đó). Số lần sai theo IP băm và số lần vào thành công theo trường vẫn được đếm trong cơ sở dữ liệu (`lan_thu_ma_dang_nhap`), xem theo giờ.
-- Lỗi kết nối tới Data API không được ghi riêng.
+- Lỗi kết nối tới Data API từ phần Next không được ghi riêng (phần Python có ghi khi không kiểm được quyền).
 - Lời gọi thẳng tới dịch vụ đăng nhập không đi qua ứng dụng nên không được ghi.
 - Lần bị RLS hoặc hàm SQL từ chối, và lần bị từ chối vì dữ liệu sai hoặc quá giới hạn nghiệp vụ, chưa được ghi.
 - Chưa chuyển nhật ký sang hệ thống riêng để cảnh báo (16.4.3).

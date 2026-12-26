@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): log máy chủ một dạng JSON, luật đọc theo trường
+
+- Lỗi cron, báo cáo CSP và lỗi hàm Python ghi thành một dòng JSON có `loai`, `luc`; hàm kiểm quyền của Python ghi khi không hỏi được Data API.
+- `docs/bao_mat/PHAN_QUYEN.md`: ai đọc trường dữ liệu cá nhân nào (8.1.2, còn `mot_phan`).
+- Tests: `tests/test_av1_nhat_ky_python.py`, `web/tests/av1d_nhat_ky.test.ts`.
+
 ## 2026-12-26 — AV1 lô D (web): thời gian chờ cho lời gọi ra ngoài
 
 - Turnstile, đổi token, kiểm phiên: 10 giây; gọi hàm xuất Sổ nhập: 28 giây (`web/src/lib/bao_mat/han_cho.ts`). Trước đó chờ tới khi hàm Vercel hết hạn. Lỗi do quá giờ đi vào nhánh lỗi có sẵn.
