@@ -15,14 +15,14 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - [x] BN1 merged: PR 164 (4228e36c)
 - [x] NC1 protocol and coder session
 - [x] NC1 UI audit (passed, head 2769f76e)
-- [ ] NC1 merged
+- [x] NC1 merged: PR 188 (52d97bd8), together with work of other sessions
 
-## Current state (2026-12-25, about 00:55 UTC)
-- XT1 (PR 162), GV1 (161), TH1 (163) and BN1 (164) are merged. NC1 (school-wide days off, `NC1_GIAO_THUC.md`) is PR 188 on `claude/nc1-ngay-nghi-chung`, coder session_01YVAyu3GUp4F74a2ey1q9vY.
-  UI PASS given for head 2769f76e (round 2). CI was queued; the coder merges when green. Its migration `20261227100000_nc1_ngay_nghi.sql` has not been run on Neon.
-  Render: `SOI_OUT=scripts/soi/out/nc1 npx vitest run -c scripts/soi/vitest.config.ts nc1`, then `node scripts/soi/chup.mjs scripts/soi/out/nc1 --toi`. main is at d3ce3b4b, CI green.
-- Migrations: TIEN_DO records XT1, DT2, DT3, TH1 and BN1 as run on the main Neon branch (24/12). Check DR1 (another session) in TIEN_DO.
-- Later UI work by other sessions (BN2, GG1, GG2, PX27 to PX32) changed these screens after the audits here.
+## Current state (2026-12-26, about 02:00 UTC)
+- XT1, GV1, TH1, BN1 and NC1 are merged. No item of this planner session is in progress. main is at 52d97bd8, CI green, Vercel deployed.
+- PR 188 was merged at 1a810c96, after other sessions merged their branches (GL4, PM1 to PM3, GL8) into it. The UI PASS was for 2769f76e; `ui.css` and
+  the lich page changed after it and were not audited again.
+- Read-only check of the main Neon branch on 2026-12-26: NC1 is NOT there (no `term_ngay_nghi`). TIEN_DO also lists GL3, GL5, GL6 and GL4 as not run.
+  Order by file name: GL3, GL5, NC1, GL6, GL4. Until NC1 runs, the days-off section stays hidden.
 
 ## Sessions
 - TH1 coder: session_01YVAyu4BDadkJipZVPXrvdf
@@ -39,11 +39,13 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - To find U+00B7 use Python; `grep $'\u00b7'` misses it in a C locale.
 
 ## Next steps (ordered)
-1. Wait for the NC1 merge report; if the merge call is blocked, Truong approves. Then remind Truong of its migration.
+1. Wait for Truong to choose the next item.
+2. After the NC1 migration: check that the section shows on the lich page.
 3. Ideas not approved yet: absence request, cancel session / change room, session reminder, parent calendar, club Q&A.
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
 ## Needs Truong
+- Approve running the open migrations on Neon (test branch first).
 - Switch the club preview on in the term page before OPEN. Try the new pages with real teachers and students.
 
 ## Files touched
@@ -69,3 +71,4 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 | 2026-12-25 | Opus | Planned NC1, coder session started | Truong: «Làm ngày nghỉ chung» |
 | 2026-12-25 | Opus | NC1 UI audit round 1: 3 blocks, 4 notes | Waiting for the new head |
 | 2026-12-25 | Opus | NC1 UI audit round 2: pass for 2769f76e | Waiting for CI and the merge |
+| 2026-12-26 | Opus | NC1 merged; checked Neon read-only: its migration has not run | Waiting for Truong |
