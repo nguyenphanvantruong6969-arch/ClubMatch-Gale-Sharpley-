@@ -623,7 +623,6 @@ Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delet
 
 | Law | Today | To meet the law |
 |---|---|---|
-| S4 | Measured 2026-12-26: `.notice-item` gets a shadow on hover but has no side padding, so its text touches the edge. 236 rows on 33 of 159 test scenes. | SP2 lot A. |
 | S2, S7, S8, S10 | `register-school`: number field 640px wide, right 40 % empty, button 1,100px down the page. | SP2 lot B. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |

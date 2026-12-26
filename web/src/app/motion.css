@@ -31,8 +31,7 @@
   .tile:active { transform: scale(0.985); }
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover { box-shadow: var(--shadow-lift); }
-    .result-block, .notice-item { transition: box-shadow var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }
-    .notice-item:hover { box-shadow: var(--shadow-lift); }
+    .result-block { transition: box-shadow var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }
   }
 
   /* Trang mới vào (mỗi lần chuyển trang React gắn phần tử mới nên hiệu ứng chạy lại). Chỉ mờ dần, ngắn. */
