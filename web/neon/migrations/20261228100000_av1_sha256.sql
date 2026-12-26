@@ -1,8 +1,9 @@
--- AV1 (ASVS 11.4.1): bỏ MD5 ở ba chỗ. Chỉ thay biểu thức băm; phần còn lại của mỗi hàm giữ nguyên bản mới nhất.
+-- AV1 (ASVS 11.4.1): bỏ MD5 ở bốn hàm. Chỉ thay biểu thức băm; phần còn lại của mỗi hàm giữ nguyên bản mới nhất.
 --  * muối cam kết hạt giống (BM4): vẫn 64 ký tự hex, lấy thẳng từ gen_random_uuid. Cam kết đã ghi không đổi.
 --  * chuỗi "mật khẩu vô hiệu" của người dùng bóng (MD4): vẫn đúng dạng "32 hex:128 hex", không ứng với mật khẩu nào.
 --  * thứ tự ẩn danh ở bảng điểm thử thách: SHA-256 thay MD5 (thứ tự các dòng ẩn danh đang chấm sẽ đổi một lần).
--- CHƯA đổi: biểu thức sinh hạt giống trong lay_hat_giong và trigger cam kết (test_bm4 K4 giữ nguyên biểu thức; chờ Truong).
+--  * biểu thức sinh hạt giống (lay_hat_giong và trigger cam kết): 8 hex đầu của UUID v4 (ngẫu nhiên hoàn toàn) thay cho 8 hex
+--    của MD5. Vẫn 0..2147483647. Truong duyệt ngày 26/12/2026. Hạt giống, muối, cam kết đã ghi trong term_lottery không đổi.
 
 create or replace function app.cam_ket_hat_giong() returns trigger
 language plpgsql security definer set search_path = ''
@@ -16,13 +17,35 @@ begin
     insert into public.term_lottery (term_id, org_id, seed, muoi, cam_ket, cam_ket_luc)
     select x.term_id, x.org_id, x.seed, v_muoi, app.bam_cam_ket(x.seed, x.term_id, v_muoi), now()
     from (select new.id as term_id, new.org_id as org_id,
-                 (('x' || substr(md5(gen_random_uuid()::text), 1, 8))::bit(32)::bigint & 2147483647)::integer as seed) x
+                 (('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))::bit(32)::bigint & 2147483647)::integer as seed) x
     on conflict (term_id) do nothing;
     insert into public.audit_log (org_id, actor_id, action, entity, entity_id, after)
     select new.org_id, app.uid(), 'cam_ket_hat_giong', 'term', new.id, jsonb_build_object('cam_ket', l.cam_ket)
     from public.term_lottery l where l.term_id = new.id and l.cam_ket is not null;
   end if;
   return null;
+end $$;
+
+-- Bản gốc: 20261213140000_c1_phan_bo.sql. Quyền và chủ sở hữu giữ nguyên qua create or replace.
+create or replace function public.lay_hat_giong(p_term uuid, p_user uuid) returns jsonb
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_loi jsonb := app.kiem_tra_xep(p_term, p_user);
+  v_seed integer;
+begin
+  if v_loi is not null then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(v_loi));
+  end if;
+  -- 31 bit ngau nhien tu gen_random_uuid (nguon ngau nhien manh cua may chu), chi sinh MOT lan cho moi hoc ky.
+  insert into public.term_lottery (term_id, org_id, seed)
+  select t.id, t.org_id, (('x' || substr(replace(gen_random_uuid()::text, '-', ''), 1, 8))::bit(32)::bigint & 2147483647)::integer
+  from public.term t where t.id = p_term
+  on conflict (term_id) do nothing;
+  select seed into v_seed from public.term_lottery where term_id = p_term;
+  -- Dau van tay TRUOC khi dong co doc du lieu; ghi_lan_xep so lai de biet du lieu khong doi trong luc xep.
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb,
+    'data', jsonb_build_object('seed', v_seed, 'dau_van_tay', app.dau_van_tay_xep(p_term)));
 end $$;
 
 create or replace function app.md4_mat_khau_vo_hieu() returns text

@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 """AV1 (ASVS 11.4.1): migration bỏ MD5 ở muối cam kết, mật khẩu vô hiệu và thứ tự ẩn danh."""
+import hashlib
+import os
 import re
 
-from test_w2_rls import pg  # noqa: F401
+from test_w2_rls import NEON, pg  # noqa: F401
+from test_w3_rls import G, du_lieu_w3  # noqa: F401
 
-HAM = ("app.cam_ket_hat_giong()", "app.md4_mat_khau_vo_hieu()", "public.bang_diem_thu_thach(uuid)")
+TEP = os.path.join(NEON, "migrations", "20261228100000_av1_sha256.sql")
+HAM = ("public.lay_hat_giong(uuid, uuid)", "app.cam_ket_hat_giong()", "app.md4_mat_khau_vo_hieu()", "public.bang_diem_thu_thach(uuid)")
 
 
 def test_mat_khau_vo_hieu_dung_dang_va_khong_md5(pg):  # noqa: F811
@@ -14,12 +18,29 @@ def test_mat_khau_vo_hieu_dung_dang_va_khong_md5(pg):  # noqa: F811
     assert re.fullmatch(r"[0-9a-f]{32}:[0-9a-f]{128}", a) and a != b
 
 
-def test_con_md5_chi_o_bieu_thuc_sinh_hat_giong(pg):  # noqa: F811
+def test_khong_con_md5(pg):  # noqa: F811
     for ham in HAM:
         rc, out, err = pg.psql("select pg_get_functiondef('%s'::regprocedure);" % ham)
         assert rc == 0, err
-        con = out.replace("substr(md5(gen_random_uuid()::text), 1, 8)", "")
-        assert "md5(" not in con, ham
+        assert "md5(" not in out, ham
+
+
+def test_hat_giong_da_ghi_khong_doi_va_hoc_ky_moi_van_khop_cam_ket(pg):  # noqa: F811
+    """Chạy lại tệp migration trên học kỳ đã có hạt giống: dòng đã ghi giữ nguyên; học kỳ mở sau đó tự kiểm được."""
+    mo = "update public.term set phase = 'OPEN' where id = '%s';"
+    doc = ("select seed || ' ' || muoi || ' ' || cam_ket || ' ' || cam_ket_luc from public.term_lottery "
+           "where term_id = '%s';" % G["TP"])
+    with open(TEP, encoding="utf-8") as f:
+        tep = f.read()
+    moi = ("delete from public.term_lottery where term_id = '%(t)s'; update public.term set phase = 'CLOSED' "
+           "where id = '%(t)s';" % {"t": G["TP"]}) + mo % G["TP"]
+    rc, out, err = pg.psql("begin; " + mo % G["TP"] + doc + "\n" + tep + "\n" + doc + moi + doc + "rollback;")
+    assert rc == 0, err
+    truoc, sau, hk_moi = [d for d in out.splitlines() if d.strip()][-3:]
+    assert truoc == sau
+    seed, muoi, cam_ket = hk_moi.split()[:3]
+    assert 0 <= int(seed) < 2 ** 31
+    assert cam_ket == hashlib.sha256((seed + G["TP"] + muoi).encode("utf-8")).hexdigest()
 
 
 def test_ham_python_co_bo_bat_loi_cuoi():
