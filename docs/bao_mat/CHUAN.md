@@ -27,7 +27,7 @@ Chỉ nói "đạt mức N" khi mọi yêu cầu của mức đó và các mức
 | 6.3.6 | Không dùng email để xác thực | Bỏ được sau khi quản trị và giáo viên đã có passkey |
 | 10.3.5, 10.4.13 | Token gắn với thiết bị, PAR | Tùy Neon Auth và Google |
 | 11.7.1, 13.3.3 | Mã hóa toàn bộ bộ nhớ, khóa nằm trong mô-đun riêng | Tùy Vercel và Neon; có thể phải đổi gói hoặc thêm dịch vụ |
-| 12.1.5 | Encrypted Client Hello | Tùy Vercel |
+| 12.1.5 | Encrypted Client Hello | Vercel tự bật khi có thể; tên máy hiện tại chưa thấy |
 
 Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phép CC BY-SA 4.0 (`yeu_cau` giữ nguyên văn tiếng Anh).
 
@@ -37,8 +37,8 @@ Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phé
 |---|---|---|---|---|---|---|---|---|
 | 1 | 23 | 7 | 12 | 19 | 9 | 0 | 0 | 70 |
 | 2 | 50 | 8 | 42 | 39 | 44 | 0 | 0 | 183 |
-| 3 | 11 | 1 | 20 | 20 | 40 | 0 | 0 | 92 |
-| Cộng | 84 | 16 | 74 | 78 | 93 | 0 | 0 | 345 |
+| 3 | 11 | 1 | 20 | 21 | 39 | 0 | 0 | 92 |
+| Cộng | 84 | 16 | 74 | 79 | 92 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 
