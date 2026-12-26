@@ -35,14 +35,17 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
   url.pathname = duong;
   const res = NextResponse.redirect(url, 307);
   res.headers.set("Cache-Control", "private, no-store");
+  res.headers.set("Content-Security-Policy", CSP_TRONG);
   return res;
 }
 
 const PHUONG_THUC = ["GET", "HEAD", "POST", "OPTIONS"];
+/** AV1: phản hồi không vẽ trang (chuyển hướng, 405) cũng mang CSP. */
+const CSP_TRONG = "default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 
 export default async function proxy(request: NextRequest) {
   // AV1 (ASVS 4.1.4): trang chỉ cần đọc và gửi biểu mẫu (Server Action).
-  if (!PHUONG_THUC.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: PHUONG_THUC.join(", ") } });
+  if (!PHUONG_THUC.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: PHUONG_THUC.join(", "), "Content-Security-Policy": CSP_TRONG } });
   const doi = theoNgonNguDaChon(request);
   if (doi) return doi;
   // BM6: mỗi trang một nonce. Next đọc nonce từ header CSP của YÊU CẦU và gắn vào mọi script của nó.

@@ -50,7 +50,7 @@ describe("3.4 header", () => {
     const ds = await cfg.headers!();
     const cua = (src: string) => Object.fromEntries(ds.filter((r) => r.source === src).flatMap((r) => r.headers.map((h) => [h.key, h.value])));
     expect(cua("/:path*")["Cross-Origin-Opener-Policy"]).toBe("same-origin");
-    expect(cua("/api/:path((?!media/).*)")["Content-Security-Policy"]).toBe("default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+    expect(cua("/api/:path((?!media/).*)")["Content-Security-Policy"]).toBe("default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
     expect(cua("/api/:path((?!media/).*)")["Cross-Origin-Resource-Policy"]).toBe("same-origin");
     for (const s of ["/dang-xuat", "/en/sign-out"]) {
       expect(cua(s)["Clear-Site-Data"]).toBe('"cache", "storage"');

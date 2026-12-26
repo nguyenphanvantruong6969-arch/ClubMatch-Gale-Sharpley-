@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô B đợt ba (web): CSP cho mọi phản hồi, trang cổng tự dọn khi phiên hết
+
+- CSP tối thiểu cho tệp tĩnh, service worker, trang mất mạng, chuyển hướng, 405 và phản hồi lỗi của `/api/media`.
+- Trang cổng tự tải lại khi đã đăng xuất ở thẻ khác hoặc phiên hết hạn (`/api/auth/phien`).
+- Tests: `web/tests/av1b2_bao_mat.test.ts`.
+
 ## 2026-12-26 — AV1 lô B (web): sửa mã và cấu hình theo ASVS 5.0
 
 - Route dùng cookie kiểm nguồn yêu cầu; trang chỉ nhận GET, HEAD, POST, OPTIONS.

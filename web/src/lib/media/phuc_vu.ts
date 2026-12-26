@@ -20,8 +20,9 @@ export function urlMedia(duongDan: string): string | null {
   return DUONG_DAN_KHO.test(duongDan) ? `/api/media/${duongDan}` : null;
 }
 
+const CSP = "default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; sandbox";
 const khong = (status: number) =>
-  new Response(null, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+  new Response(null, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": CSP } });
 
 export async function phucVuMedia(
   manh: string[], cfg: CauHinhRest | null, token: string | null, kho: KhoDoc | null, goi: typeof fetch = fetch, range: string | null = null,
@@ -51,7 +52,7 @@ export async function phucVuMedia(
       "Content-Disposition": `inline; filename="${manh[2]}"`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": "default-src 'none'; sandbox",
+      "Content-Security-Policy": CSP,
       "Cross-Origin-Resource-Policy": "same-origin",
     },
   });
