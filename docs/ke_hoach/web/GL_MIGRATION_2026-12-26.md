@@ -29,4 +29,16 @@ Không có `drop`, `truncate` hay xoá dữ liệu; chỉ thay 10 hàm, thêm 3 
 - 13 hàm (thân hàm, quyền gọi, `security definer`) trùng khớp bản dựng cục bộ; chỉ mục `preference_club_idx` đã có.
 - Đã làm mới bộ đệm cấu trúc của Data API; cài đặt Data API không đổi.
 - Vercel: không có lỗi chạy trong 2 giờ quanh lúc đó. **Chưa** đăng nhập web thật để thử các chức năng.
-- NC1 vẫn chưa chạy.
+- NC1 chưa nằm trong lần chạy này; đã chạy riêng, xem mục dưới.
+
+## NC1, chạy riêng sau đó (26/12/2026, Truong: «Chạy NC1»)
+
+`20261227100000_nc1_ngay_nghi.sql` **ĐÃ CHẠY trên Neon chính**, một giao dịch.
+
+- Sao lưu: **không tạo được snapshot mới** (Neon chỉ cho một snapshot thủ công, chỗ đó đang giữ bản trước GL3; không xoá). Thay bằng tệp `GL_HOAN_TAC_NC1.sql`; Neon giữ lịch sử khôi phục 6 giờ.
+- Snapshot `truoc-gl3-gl6-2026-12-26` tạo trước cả GL3 đến GL6: khôi phục nó sẽ mất luôn GL3 đến GL6.
+- Trước khi chạy: 8 hàm sắp thay trùng khớp bản cục bộ; 340 hàm, 128 trigger, chưa có bảng `term_ngay_nghi`.
+- Thử cục bộ: áp NC1 rồi hoàn tác trả đúng trạng thái cũ.
+- Sau khi chạy: 14 hàm (thân hàm, quyền gọi, `security definer`, `search_path`) trùng khớp bản cục bộ; 346 hàm, 129 trigger; bảng bật RLS, `anonymous` và `authenticated` không có quyền trực tiếp; có chỉ mục và trigger chế độ chỉ đọc.
+- Đã làm mới bộ đệm Data API, cài đặt không đổi. Vercel không có lỗi chạy trong 1 giờ.
+- **Chưa** đăng nhập web thật để thử nhập ngày nghỉ.

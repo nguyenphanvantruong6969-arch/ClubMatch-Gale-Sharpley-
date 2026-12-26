@@ -15,7 +15,7 @@ Findings go to `docs/ke_hoach/web/GL8_GIAO_DIEN.md` with measured numbers.
 ## Current state
 - #182, #184, #185, #189 (GL4) and #190 (GL8) are merged.
 - 2026-12-26: Truong approved; GL3, GL5, GL6, GL4 migrations APPLIED to production Neon and verified. Record: `docs/ke_hoach/web/GL_MIGRATION_2026-12-26.md`; rollback: `GL_HOAN_TAC_GL3_GL6.sql`; snapshot `snap-lucky-surf-bilti08g`.
-- NC1 migration (PR #188) is still NOT applied to production; Truong was told and did not include it.
+- NC1 migration (PR #188) applied to production 2026-12-26 (Truong: "Chạy NC1"); verified; record in GL_MIGRATION_2026-12-26.md, rollback GL_HOAN_TAC_NC1.sql. No new snapshot (limit 1).
 - This branch holds only records. No PR.
 
 ## Decisions and gotchas
@@ -24,7 +24,7 @@ Findings go to `docs/ke_hoach/web/GL8_GIAO_DIEN.md` with measured numbers.
 - Never weaken `web/tests/px24_luat_thiet_ke.test.ts`. New dark colours are not planned (DESIGN.md "Open").
 
 ## Next steps
-1. Nothing pending from this session. Open for Truong: NC1 migration, closes_at behaviour, cookie bar wording, Open Graph image, CRON_SECRET on Vercel, GL2 backup secrets.
+1. Nothing pending from this session. Open for Truong: closes_at behaviour, cookie bar wording, Open Graph image, CRON_SECRET on Vercel, GL2 backup secrets.
 
 ## Files touched
 - web/scripts/gl8/kiem.cjs: measurement script.
