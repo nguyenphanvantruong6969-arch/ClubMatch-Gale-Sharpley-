@@ -10,6 +10,9 @@ const XML_SAI = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g;
 const thoat = (s: string) =>
   s.replace(XML_SAI, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** AV1 (ASVS 1.2.10): chữ bắt đầu bằng ký tự mở công thức thì thêm dấu nháy đơn (tệp có thể được lưu lại thành CSV). */
+const chongCongThuc = (s: string) => (/^[=+\-@\t\u0000]/.test(s) ? `'${s}` : s);
+
 /** Tên trang hợp lệ cho Excel: tối đa 31 ký tự, không []:*?/\, không trùng (thêm số), không rỗng. */
 export function tenTrang(ten: string[]): string[] {
   const da = new Set<string>();
@@ -38,7 +41,7 @@ function trangXml(t: Trang): string {
       const s = ri === 0 ? ' s="1"' : "";
       if (v === null || v === undefined || v === "") return "";
       if (typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
-      return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${thoat(String(v))}</t></is></c>`;
+      return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${thoat(chongCongThuc(String(v)))}</t></is></c>`;
     }).join("");
     return `<row r="${ri + 1}">${cells}</row>`;
   }).join("");

@@ -71,6 +71,17 @@ describe("MD4 vaoBangMaFlow", () => {
     expect(d.vao).not.toHaveBeenCalled();
   });
 
+  it("GL9: IP bị chặn nhưng đã qua Turnstile -> mã vẫn được tra; token hỏng thì không tra", async () => {
+    const gioiHan = vi.fn(async () => ({ chan: true, can_xac_minh: true }));
+    const d = deps({ gioiHan, xacMinh: vi.fn(async (t) => t === "tok") });
+    expect((await vao(taoMa(), d, { captchaToken: "hong" })).errors[0].code).toBe("vao.qua_nhieu_lan_thu");
+    expect(d.vao).not.toHaveBeenCalled();
+    expect((await vao(taoMa(), d, { captchaToken: "tok" })).ok).toBe(true);
+    expect((d.vao as unknown as ReturnType<typeof vi.fn>).mock.calls[0][4]).toBe(true);
+    expect((await vao("sai", d, { captchaToken: "tok" })).errors[0].code).toBe("vao.qua_nhieu_lan_thu");
+    expect(d.ghiThatBai).toHaveBeenCalledTimes(1);
+  });
+
   it("vượt ngưỡng -> cần Turnstile; có token hợp lệ thì vào được", async () => {
     const d = deps({ gioiHan: vi.fn(async () => ({ chan: false, can_xac_minh: true })), xacMinh: vi.fn(async (t) => t === "tok") });
     expect((await vao(taoMa(), d)).errors[0].code).toBe("vao.can_xac_minh");
@@ -139,6 +150,9 @@ describe("MD4 trang và phễu", () => {
     expect(f).toContain('from "@/lib/ma_ca_nhan/ma_chung"');
     expect(f).not.toMatch(/from "@\/lib\/ma_ca_nhan\/ma"/);
     expect(readFileSync("src/lib/ma_ca_nhan/ma_chung.ts", "utf8")).not.toMatch(/node:crypto|server-only/);
+  });
+  it("GL9: bị báo quá nhiều lần thử thì form vẫn hiện Turnstile để người có mã đúng vào được", () => {
+    expect(readFileSync("src/components/vao/VaoForm.tsx", "utf8")).toMatch(/canXacMinh = .*"vao\.can_xac_minh".*"vao\.qua_nhieu_lan_thu"/);
   });
   it("action vào bằng mã không ghi log", () => {
     for (const p of ["src/app/[locale]/vao/actions.ts", "src/lib/ma_ca_nhan/vao.ts", "src/lib/ma_ca_nhan/mat_khau.ts"]) {

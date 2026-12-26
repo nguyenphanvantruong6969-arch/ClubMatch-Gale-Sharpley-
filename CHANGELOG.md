@@ -9,6 +9,12 @@
 - Tests: `web/tests/sp2_bieu_mau.test.ts`.
 - Chưa làm: thanh xuất danh sách (`.ds-thanh`) giữ nguyên, vì chữ đầu tiên đã cách tiêu đề 23 đến 32px; khoảng trống lớn còn lại ở màn hẹp là dòng giữ chỗ cho tiếng Anh.
 
+## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
+
+- `web/api/engine/run.py`: đọc thân yêu cầu trước khi trả 404 lúc cổng đo tốc độ đang đóng. Trước đây đóng kết nối khi thân chưa đọc, nên trên Windows máy khách đôi khi mất câu trả lời (WinError 10053). Mã trả về và quyền không đổi.
+- `.github/workflows/{tests,web}.yml`: đẩy lên nhánh chỉ chạy CI qua pull request; `main` vẫn chạy khi push. Thêm nút chạy tay.
+- Tests: `tests/test_gl3_cong_dong_co.py`.
+
 ## 2026-12-26 — SP2 lô B (web): đơn đăng ký trường kiểm trước rồi mới gửi
 
 - Trang đăng ký trường chia hai cột: thông tin bên trái, nút và bản tóm tắt bên phải (đứng yên khi cuộn). Bước một "Kiểm tra đơn" (phím Enter cũng vậy), bước hai mới "Gửi đơn"; bấm đúp không gửi.
@@ -25,6 +31,76 @@
 - Chữ ví dụ trong ô trống: nghiêng, màu chữ phụ, đặt một lần cho cả web.
 - `web/src/app/motion.css`, `web/src/app/globals.css`.
 - Tests: `web/tests/sp2_khoang_cach.test.ts`.
+
+## 2026-12-26 — GL9 lô A (web): không tải trước trang khi vừa mở
+
+- Liên kết chỉ tải trước khi người dùng rê chuột, focus hoặc chạm. Trang chủ lúc mở: từ 18 yêu cầu máy chủ (1280 px; 14 ở 360 px) còn 2 (trang và `/api/auth/toi`), đo trên bản dựng thật tại máy.
+- `web/src/components/{LienKetYDinh,LienKetNgonNgu}.tsx`, `web/src/i18n/navigation.ts`, `web/src/components/{LienKet,PortalTabs}.tsx`. Không đổi giao diện hay chữ.
+- Tests: `web/tests/gl9_tai_truoc.test.ts`.
+
+## 2026-12-26 — GL9 lô B (web): kiểm quyền đọc phiếu tính một lần mỗi câu lệnh
+
+- Policy đọc của `registration`, `preference`, `medal` tính tập dòng được phép một lần, không gọi hàm kiểm quyền trên từng dòng. Ai đọc được gì giữ nguyên.
+- Đo trên Postgres cục bộ, dữ liệu **mô phỏng** (800 học sinh, 700 phiếu, 5 600 nguyện vọng): quản trị đọc bảng nguyện vọng 1,15–1,30 s còn khoảng 4 ms; học sinh đọc cả bảng (RLS lọc) 2,75–2,91 s còn khoảng 5 ms.
+- Migration `web/neon/migrations/20261227130000_gl9_rls_tinh_mot_lan.sql` (đã chạy trên Neon chính 26/12/2026), `.github/workflows/web.yml`.
+- Tests: `tests/test_gl9_rls_tuong_duong.py`.
+
+## 2026-12-26 — GL9 lô C (web): một người không khoá được cả trường khỏi vào bằng mã
+
+- Sau 100 lần sai/giờ từ một IP, lần thử đã qua Turnstile vẫn được tra: mã đúng vào được, mã sai nhận `qua_nhieu_lan_thu`. Chưa qua Turnstile thì từ chối như cũ, trước khi tra. Form hiện ô Turnstile cả khi bị báo quá nhiều lần thử. Các ngưỡng khác giữ nguyên.
+- Migration `web/neon/migrations/20261227140000_gl9_khoa_ip.sql` (đã chạy trên Neon chính 26/12/2026), `web/src/lib/ma_ca_nhan/vao.ts`, `web/src/components/vao/VaoForm.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `tests/test_md4_vao_bang_ma.py` (đổi kỳ vọng của `test_1000_...` theo quy tắc mới), `web/tests/md4_vao.test.ts`.
+
+## 2026-12-26 — DN1 (web): nhiều cách đăng nhập (thêm Microsoft, mặc định tắt)
+
+- `/sign-in` có nút "Tiếp tục với Microsoft" ngay dưới Google khi máy chủ đặt `AUTH_MICROSOFT_BAT=1`; chưa đặt thì như cũ. Tên nhà cung cấp gửi sang Neon Auth lấy từ danh sách cho phép (`lib/auth/nha_cung_cap.ts`), không từ yêu cầu.
+- Email đã đăng nhập bằng cách khác (`account_not_linked`, `unable_to_link_account`): câu chỉ dẫn dùng lại cách cũ, ở trang đăng nhập và ở gợi ý gắn tài khoản.
+- Gắn tài khoản sau khi vào bằng mã vẫn chỉ Google. Email Microsoft chưa xác minh không được nhận vai hay dòng danh sách (test CSDL). Không có migration, không đổi CSP.
+- Hướng dẫn: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
+- Tệp: `web/src/{components/SignInForm.tsx,lib/auth/*,app/[locale]/sign-in/*,app/api/auth/callback/route.ts}`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/dn1_dang_nhap.test.ts`, `web/tests/auth/flows.test.ts`, `tests/test_dn1_email_chua_xac_minh.py`.
+
+## 2026-12-26 — AV1-SHA: bỏ MD5 ở hạt giống bốc thăm
+
+- `lay_hat_giong` và trigger `app.cam_ket_hat_giong` lấy 8 hex đầu của `gen_random_uuid()` thay cho MD5 của nó. Miền giá trị không đổi; hạt giống, muối, cam kết đã ghi giữ nguyên.
+- Sửa thẳng `web/neon/migrations/20261228100000_av1_sha256.sql`. Hoàn tác: `docs/phien/AV1_SHA_hoan_tac.sql`.
+- Đã chạy `20261228100000_av1_sha256.sql` trên Neon chính ngày 26/12/2026 (Truong duyệt); ASVS 11.4.1 chuyển `dat`.
+- Tests: `tests/test_bm4_cam_ket.py` (K4 ghim biểu thức mới, cấm `md5(`; Truong duyệt), `tests/test_av1_sha256.py`.
+
+## 2026-12-26 — AV1 lô B đợt bốn (web): tham gia bằng mã đã nhớ phải bấm nút
+
+- Gỡ `GET /api/moi/dung-ma`. Người đã đăng nhập còn mã mời đã nhớ được đưa tới trang Tham gia, mã điền sẵn, bấm nút để tham gia; trang bỏ cookie sau khi đã cầm mã.
+- Xoá lựa chọn đồng ý cookie thì xoá cả tên cũ lẫn tên mới. Mục cookie của chính sách ghi thêm tiền tố `__Host-`.
+- Tests: `web/tests/av1b3_ma_moi.test.ts`.
+- AV1 (3.5.3): mở trang đăng nhập (GET) không còn tự nhận dòng danh sách; người đã đăng nhập mà chưa thuộc trường được gửi biểu mẫu một lần (`sign-in/nhan_actions.ts`, `components/auth/NhanDanhSach.tsx`, `web/messages`; test `av1b3_nhan_danh_sach.test.ts`). Trong lúc gửi, ô trạng thái hiện "Đang tìm trường theo email này." thay vì câu chưa thuộc trường nào.
+
+## 2026-12-26 — AV1 lô B đợt ba (web): CSP cho mọi phản hồi, trang cổng tự dọn khi phiên hết
+
+- CSP tối thiểu cho tệp tĩnh, service worker, trang mất mạng, chuyển hướng, 405 và phản hồi lỗi của `/api/media`.
+- Trang cổng tự tải lại khi đã đăng xuất ở thẻ khác hoặc phiên hết hạn (`/api/auth/phien`).
+- Tests: `web/tests/av1b2_bao_mat.test.ts`.
+
+## 2026-12-26 — AV1 lô B (web): sửa mã và cấu hình theo ASVS 5.0
+
+- Route dùng cookie kiểm nguồn yêu cầu; trang chỉ nhận GET, HEAD, POST, OPTIONS.
+- Header: COOP, CSP và CORP cho API, `base-uri 'none'`, nơi nhận báo cáo CSP, `Clear-Site-Data` khi đăng xuất.
+- Tệp tải lên phải khớp byte đầu với loại đã khai; tệp media có tên; Excel và CSV chặn công thức.
+- Liên kết mời để mã sau `#` (liên kết cũ vẫn chạy); cookie mã mời đổi sang `__Host-cm_ma_moi`, còn đọc tên cũ.
+- Ba cookie tuỳ chọn mang `__Host-` trên https, còn đọc tên cũ. Ba hàm Python nhận POST có bộ bắt lỗi cuối.
+- Lời gọi ra ngoài không theo chuyển hướng. Migration `20261228100000_av1_sha256.sql` bỏ MD5 ở ba chỗ (xem AV1-SHA).
+- Tests: `web/tests/av1b_bao_mat.test.ts`, `tests/test_av1_sha256.py`.
+
+## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0
+
+- Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.
+- Tests: `tests/test_av1_asvs.py` (không đổi).
+
+## 2026-12-26 — SL2 (web): đầu trang tràn ngang ở màn 896 đến 1120px
+
+- Người đã đăng nhập mở trang ở 1024px thì cả trang cuộn ngang 83px. Thanh mục nay nằm ngang từ 72rem (1152px) thay vì 56rem. Hẹp hơn thì các mục, sáng / đêm, ngôn ngữ và Đăng xuất nằm trong Menu.
+- `web/scripts/kiem-trang-cong.mjs` đo thêm ở 1024px, đo cả trang công khai (khách và người đã đăng nhập), và đợi đầu trang nhận phiên đăng nhập rồi mới đo.
+- `web/src/app/globals.css`, `DESIGN.md` mục 5.
+- Tests: `web/scripts/kiem-trang-cong.mjs` (trước khi sửa: tràn 83px ở 1024px; sau khi sửa: không trang nào tràn ở 360, 1024, 1280px, hai ngôn ngữ).
 
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 

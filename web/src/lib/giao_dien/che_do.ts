@@ -1,6 +1,8 @@
 // PX2 + PX2-FIX2: lựa chọn giao diện SÁNG / ĐÊM. Lưu trong cookie `cm_theme` (không phải dữ liệu cá nhân, không gửi đi đâu).
 // Chỉ có hai chế độ. Không có cookie = SÁNG (mặc định); không còn "theo hệ thống".
 
+import { docChuoiCookie, tenCookie } from "../bao_mat/ten_cookie";
+
 export const CHE_DO = ["light", "dark"] as const;
 export type CheDo = (typeof CHE_DO)[number];
 export const MAC_DINH: CheDo = "light";
@@ -13,13 +15,12 @@ export const THOI_GIAN_CHUYEN = 350;
 
 /** Đọc chế độ từ chuỗi `document.cookie` (hoặc header Cookie). Giá trị lạ hoặc thiếu → sáng. */
 export function docCheDo(cookie: string | null | undefined): CheDo {
-  const m = new RegExp(`(?:^|;\\s*)${TEN_COOKIE}=([^;]*)`).exec(cookie ?? "");
-  return m && m[1] === "dark" ? "dark" : MAC_DINH;
+  return docChuoiCookie(cookie, TEN_COOKIE) === "dark" ? "dark" : MAC_DINH;
 }
 
 /** Chuỗi cookie để ghi (1 năm, cùng site). */
-export function ghiCheDo(che: CheDo): string {
-  return `${TEN_COOKIE}=${che}; Path=/; Max-Age=31536000; SameSite=Lax`;
+export function ghiCheDo(che: CheDo, https = false): string {
+  return `${tenCookie(TEN_COOKIE, https)}=${che}; Path=/; Max-Age=31536000; SameSite=Lax${https ? "; Secure" : ""}`;
 }
 
 /** Giá trị cookie (hoặc undefined) → chế độ. Dùng ở máy chủ (`cookies().get`). Giá trị lạ → sáng. */
@@ -56,7 +57,7 @@ let luot = 0;
 export function datCheDo(che: CheDo, tam?: { x: number; y: number }) {
   const goc = document.documentElement;
   const dat = () => {
-    document.cookie = ghiCheDo(che);
+    document.cookie = ghiCheDo(che, window.location.protocol === "https:");
     apCheDo(che);
     nguoiNghe.forEach((f) => f());
   };

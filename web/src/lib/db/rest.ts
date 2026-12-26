@@ -58,6 +58,7 @@ export class Rest {
       res = await this.goi(`${this.cfg.url}/rest/v1/${duong}`, {
         ...init,
         cache: "no-store",
+        redirect: "error",
         headers: {
           Authorization: `Bearer ${this.token}`,
           "Content-Type": "application/json",

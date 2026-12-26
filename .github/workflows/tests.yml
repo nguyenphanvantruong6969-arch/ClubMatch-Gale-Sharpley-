@@ -3,9 +3,13 @@ name: Tests (rbda-kiosk)
 # Chay TU DONG o moi lan day code va moi pull request. Truoc day bo test chi
 # chay khi ai do bam tay de build ban phat hanh — loi lot vao nhanh chinh ma
 # khong ai biet cho toi luc dong goi.
+# CI1: day len nhanh chi chay qua pull request (truoc day moi commit chay hai lan, nghen hang doi). main van chay khi push;
+# nhanh chua co PR thi mo PR hoac bam tay.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 # Chi doc ma nguon. Job nay khong dang gi len GitHub.
 permissions:
