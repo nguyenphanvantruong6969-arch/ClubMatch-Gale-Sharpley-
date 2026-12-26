@@ -4,6 +4,7 @@ import { cache } from "react";
 import { SITE_URL } from "@/i18n/config";
 import { COOKIE_PHIEN, neonAuthEnv } from "./neon";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { HAN_CHO_MS } from "@/lib/bao_mat/han_cho";
 
 const JWT = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/;
 
@@ -26,6 +27,7 @@ export const layJwt = cache(async (): Promise<string | null> => {
       headers: { Cookie: cookie, Origin: process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL },
       cache: "no-store",
       redirect: "error",
+      signal: AbortSignal.timeout(HAN_CHO_MS.xacThuc),
     });
     if (!res.ok) return null;
     const body = (await res.json()) as { token?: unknown };

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): thời gian chờ cho lời gọi ra ngoài
+
+- Turnstile, đổi token, kiểm phiên: 10 giây; gọi hàm xuất Sổ nhập: 28 giây (`web/src/lib/bao_mat/han_cho.ts`). Trước đó chờ tới khi hàm Vercel hết hạn. Lỗi do quá giờ đi vào nhánh lỗi có sẵn.
+- Tests: `web/tests/av1d_han_cho.test.ts`.
+
 ## 2026-12-26 — AV1 lô D (web, CI): sao lưu kiểm chứng chỉ đầy đủ, ghi lỗi lớp kiểm soát
 
 - Sao lưu hằng tuần nối tới Neon bằng `verify-full` với kho chứng chỉ hệ thống (`sao_luu_kiem.py --kiem-chung-chi`; không có cờ thì giữ nguyên). Chưa chạy thật trên Neon.
