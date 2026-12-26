@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): giới hạn xếp hỏi trước khi chạy, nhật ký không chứa bí mật
+
+- `lay_hat_giong` từ chối khi học kỳ đã xếp 20 lần trong một giờ, trước khi động cơ chạy. Migration `20261229150000_av1_gioi_han_truoc_khi_xep.sql` chưa chạy trên Neon chính.
+- Test canh: `audit_log` không chứa mã mời, bản băm mã, mật khẩu, token, đáp án (ASVS 16.2.5 thành `dat`).
+- Tests: `tests/test_c1_phan_bo.py`, `tests/test_av1_nhat_ky_khong_bi_mat.py`.
 ## 2026-12-26 — AV1 (web): đề thử thách chỉ trả khi lượt đang làm
 
 - `lay_de_thi` trả `da_nop` sau khi nộp và `het_gio` sau hạn, không kèm câu hỏi; `bat_dau_thu_thach` chỉ tiếp tục lượt dở trong hạn (trước đây thêm 30 giây). Trang làm bài đã xử lí hai mã này (`laLoiKetThuc`). Migration `20261229140000_av1_de_thi_khi_dang_lam.sql` chưa chạy trên Neon chính.
