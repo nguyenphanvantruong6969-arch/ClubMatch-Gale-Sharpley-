@@ -3808,7 +3808,9 @@
     "kyTuLa": "Mã chỉ gồm chữ và số.",
     "nut": "Vào",
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
-    "dangNhapEmail": "Chọn cách đăng nhập khác"
+    "dangNhapEmail": "Chọn cách đăng nhập khác",
+    "hienMa": "Hiện mã",
+    "anMa": "Ẩn mã"
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",

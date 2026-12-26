@@ -627,6 +627,12 @@
   /* BM4: mã băm dài (cam kết, muối) xuống dòng ở bất kỳ ký tự nào, không tràn khung trên điện thoại; chữ số dạng bảng, không monospace (DESIGN.md). */
   .ma-dai { font-family: inherit; font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; overflow-wrap: anywhere; }
   .invite-code { font-family: ui-monospace, monospace; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.08em; }
+  /* SP2 lô D: nút Hiện mã đứng bên phải nhãn; chưa đủ mã thì giữ chỗ để không có gì xê dịch. */
+  .vao-nhan { display: flex; justify-content: space-between; align-items: center; gap: var(--s-sm); }
+  .vao-nhan .link-btn { justify-content: flex-end; text-align: end; font-size: var(--fs-label); }
+  .vao-nhan .link-btn > chu-n { justify-items: end; text-align: end; }
+  .vao-nhan .vao-an-cho { visibility: hidden; }
+  .vao-che { -webkit-text-security: disc; }
   .invite-link { overflow-wrap: anywhere; }
   .table-wrap { margin-inline: calc(-1 * var(--s-xs)); position: relative; overflow-x: auto; max-block-size: 28rem; border-block: 1px solid var(--border); }
   /* Bảng phải điền hết (điểm danh): không cắt ngang, cuộn theo trang. */

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-26 — SP2 lô D (web): che mã cá nhân sau khi nhập
+
+- Mã cá nhân đọc được lúc đang gõ; khi đã đủ và rời ô thì che. Nút "Hiện mã" hoặc "Ẩn mã" bên phải nhãn. Mã từ liên kết QR che ngay; mã bị báo sai thì hiện lại để sửa.
+- Ô vẫn là ô chữ, không phải ô mật khẩu, để trình duyệt không đề nghị lưu mã trên máy dùng chung. Trình duyệt không che được thì ô đọc được như trước.
+- `web/src/components/vao/VaoForm.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/sp2_ma_che.test.ts` (D1 đến D4).
+
 ## 2026-12-26 — AV1 (web): lỗi khi đóng phiên không chặn việc rời trường
 
 - `app.av1_dong_phien_khi_roi()`: xoá phiên mà lỗi (vd. Neon Auth đổi bảng phiên) thì chỉ ghi cảnh báo; việc rời trường, gỡ liên kết phụ huynh hay xoá trường vẫn chốt. Sửa thẳng trong `20261229120000_av1_dong_phien_khi_roi.sql` vì migration này chưa chạy trên Neon chính.
