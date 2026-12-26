@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): giới hạn xếp hỏi trước khi chạy, nhật ký không chứa bí mật
+
+- `lay_hat_giong` từ chối khi học kỳ đã xếp 20 lần trong một giờ, trước khi động cơ chạy. Migration `20261229150000_av1_gioi_han_truoc_khi_xep.sql` chưa chạy trên Neon chính.
+- Test canh: `audit_log` không chứa mã mời, bản băm mã, mật khẩu, token, đáp án (ASVS 16.2.5 thành `dat`).
+- Tests: `tests/test_c1_phan_bo.py`, `tests/test_av1_nhat_ky_khong_bi_mat.py`.
+
 ## 2026-12-26 — AV1 lô D (web): log máy chủ một dạng JSON, luật đọc theo trường
 
 - Lỗi cron, báo cáo CSP và lỗi hàm Python ghi thành một dòng JSON có `loai`, `luc`; hàm kiểm quyền của Python ghi khi không hỏi được Data API.

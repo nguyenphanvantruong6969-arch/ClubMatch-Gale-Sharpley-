@@ -17,7 +17,7 @@ Base64 và nội dung JWT tính như dữ liệu rõ.
 | Truyền | TLS | TLS |
 | Lưu | chỉ dạng băm hoặc trong kho bí mật; mã hoá đĩa | mã hoá đĩa của nhà cung cấp; tệp ở kho riêng tư |
 | Toàn vẹn | đổi qua hàm | nhật ký kiểm toán có chuỗi băm cho thao tác quản trị |
-| Truy cập | chỉ máy chủ | RLS theo `PHAN_QUYEN.md`; PA cần mở khoá có lý do |
+| Truy cập | chỉ máy chủ; riêng hạt giống bốc thăm thì quản trị trường đọc được (bằng chứng công bằng) | RLS theo `PHAN_QUYEN.md`; PA cần mở khoá có lý do |
 | Nhật ký | không bao giờ ghi | không ghi vào log máy chủ hay công cụ lỗi; `audit_log` giữ giá trị trước và sau, chỉ quản trị đọc |
 | Bên ngoài | không gửi | chỉ bên xử lý cần thiết: Neon, Vercel (lưu và chạy), Brevo (email và nội dung thư), dịch vụ đẩy (nội dung mã hoá), Cloudflare (IP khi kiểm Turnstile) |
 | Đo lường | không gửi | PostHog không nhận tên, email, mã, chuỗi truy vấn, thông điệp lỗi |

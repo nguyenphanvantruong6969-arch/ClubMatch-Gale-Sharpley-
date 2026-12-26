@@ -556,3 +556,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô D (web: mức 3, đối chiếu SSDF và ISO 27001) | xong: PR #224 đã gộp | 2026-12-26 | docs/bao_mat/ | tests/test_av1_tai_lieu.py | |
 | AV1 lô D (web, CI: verify-full khi sao lưu, ghi lỗi lớp kiểm soát) | đang: PR mở | 2026-12-26 | .github/sao_luu_kiem.py, .github/workflows/sao-luu.yml, web/src/lib/auth/ | tests/test_a6_sao_luu.py | |
 | AV1 lô D (web: log một dạng JSON, luật đọc theo trường) | đang: PR mở | 2026-12-26 | web/src/lib/bao_mat/nhat_ky_bao_mat.ts, web/api/, docs/bao_mat/ | tests/test_av1_nhat_ky_python.py | |
+| AV1 lô D (web: giới hạn xếp trước khi chạy, nhật ký không bí mật) | đang: PR mở, migration chờ Truong | 2026-12-26 | web/neon/migrations/20261229150000_av1_gioi_han_truoc_khi_xep.sql | tests/test_c1_phan_bo.py, tests/test_av1_nhat_ky_khong_bi_mat.py | |
