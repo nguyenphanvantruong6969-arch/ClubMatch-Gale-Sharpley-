@@ -52,6 +52,7 @@ Every example starts with "Ví dụ:" / "Example:". An example already written i
 | `c_tt_tao` | `CaiDatForm.tsx` | Numbers to `.be-so`; opening and closing time in one row (`.o-ngan`) |
 | `nn_trong`, `nn_chua_lich`, `nn_mot_moi_them`, `nn_ten_dai`, `nn_truoc_cong_bo` | `lich/page.tsx` | First and last day in one row (`.o-ngan`) |
 | Export bar at 1280, filter row at 360 | `.ds-thanh` (60px, 4 scenes) and `.form-row` (109px, 4 scenes) under the page title | Other pages have 19 to 51px there. Find the cause first, then bring both to 24 to 48px |
+| `a_pb_luu`, `a_pb_publish`, `b_thoa_thuan`, `c_tt_soan_khoa` | notice above `.hai-cot` | Notice starts 16px right of the sheet: same treatment as `.bao-don`, left edge equal to the sheet's. `.draft-banner` of `b_thoa_thuan` too. Measured on all 54 two-column scenes; the other 50 are fine |
 
 A start and an end may share a row; other fields stay in one column (S8).
 

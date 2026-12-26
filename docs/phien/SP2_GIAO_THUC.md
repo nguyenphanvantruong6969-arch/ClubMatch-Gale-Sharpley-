@@ -10,7 +10,7 @@ Size M, no migration, no new package. Rules: `_GIAO_THUC_GON.md`, `DESIGN.md` se
 | Example text, grey, italic | One `::placeholder` rule, examples field by field | A, C | Every field in appendix B has its example; labels and hints stay |
 | Mask what is sensitive | Personal code hides once typed, "Hiện mã" shows it | D | Test D1 to D4 |
 | Text sticks out, everywhere | Rows stop lifting (236 rows, 33 scenes, one CSS cause) | A | Test A1: 0 rows |
-| Wasted space on the right | Action and summary move there | B | "Kiểm tra đơn" ends at 429px, was 1,168px |
+| Wasted space on the right | Action and summary move there | B | "Kiểm tra đơn" ends at 290px, was 1,168px |
 | Button away from wrong presses, confirm first | Check step beside the form; second button is never where the first was | B | Test B1, B2 |
 
 ## 2. What version 1 got wrong (checked 2026-12-26; do not go back)
@@ -20,7 +20,7 @@ Size M, no migration, no new package. Rules: `_GIAO_THUC_GON.md`, `DESIGN.md` se
 | New class `.o-ngan` for a narrow field | Exists (`globals.css:614`), lays out rows in `DsSuKien.tsx`, `CauHoiForm.tsx` | New names `.be-so` (8rem), `.be-vua` (22rem) |
 | Mask with `type="password"` | Browsers offer to save it even with `autocomplete="off"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Turning_off_form_autocompletion)): a shared school computer would keep a student's code | `-webkit-text-security: disc` on a text field |
 | Sticky column at 1rem | Hidden under the 4rem sticky header | `calc(var(--header-h) + var(--s-md))` |
-| Summary with label above value | With long values "Gửi đơn" ended at 907px on an 800px screen | Label beside value, two lines at most: 740px |
+| Summary with label above value | With long values "Gửi đơn" ended at 907px on an 800px screen | Label beside value, two lines at most: 624px |
 | Refusal in the side column | On phones it fell to the bottom | A notice above the form, on every width |
 | "71 pages use little width" | That counts the typical line. Only 24 pages leave the right side empty at every height, 22 of them fit one screen | Verdicts are done: appendix C |
 | Pending page: narrower sheet | Sheets that change width from page to page jump | Same sheet, one column |
@@ -38,13 +38,15 @@ Tested and dropped: a real italic font (33 KB more; the browser's slant reads th
    Step two submits. The new button must not appear under the pointer: a double click sends nothing. Editing any field, or "Sửa lại", returns to step one ("Sửa lại" focuses the first field).
 3. An empty address shows the one that will be made (`goiYSlug`). If that is empty too, step one stops at the field with the existing `slug_sai` sentence.
 4. Left to send = 3 minus applications of the last 30 days, all states, from `docDonCuaToi` (already read; it returns all). At 0: no form, only the date when the next can be sent. A test reads 3 and 30 from the migration file, so code and SQL cannot drift.
-5. Latest application refused: notice with the reason above the form. Older ones: closed row under the form. Pending: one column, and "Rút đơn" asks first with `hoc_ky/XoaCoXacNhan.tsx`.
+5. Latest application refused: notice with the reason above the form, first child of `form.hai-cot`. **Same box as the sheet** (Truong, 2026-12-26, on the third picture: the grey box was indented, so the two boxes did not line up):
+   from 64rem it takes the sheet's left and right edge (`margin-inline-start: calc(-1 * var(--s-md))`, padding `--s-md`, no border), so page title, reason, group headings and labels share one left line. It sits in row 1 of the left column, the sheet in row 2,
+   and the side column spans both rows and starts beside the notice (same grid as `.cot-duoi`). Class `.bao-don`; on phones it is an ordinary notice. Older ones: closed row under the form. Pending: one column, and "Rút đơn" asks first with `hoc_ky/XoaCoXacNhan.tsx`.
 6. A server error keeps what was typed: `useActionState` returns the values, fields take them as `defaultValue` (React clears uncontrolled fields after an action). `slug_sai`, `slug_da_dung` show at the address field, the others above the buttons. Success redirects as today.
 7. Before scripts run, the button reads "Gửi đơn" and sends in one step, as today. Known limit: an expired session still goes to sign-in and loses the text.
-*Tests* `web/tests/sp2_don_truong.test.ts`: **B1** first submit and Enter do not call the action; **B2** double click: 0 sent; **B3** each error code keeps six values; **B4** 0, 1, 3 used, day 30 and 31; **B5** refusal is before the first field in the DOM; **B6** 3 and 30 equal the migration.
+*Tests* `web/tests/sp2_don_truong.test.ts`: **B1** first submit and Enter do not call the action; **B2** double click: 0 sent; **B3** each error code keeps six values; **B4** 0, 1, 3 used, day 30 and 31; **B5** refusal is before the first field in the DOM; **B6** 3 and 30 equal the migration; **B7** (Chromium, 1280px) notice and sheet have equal left and right edges, and title, reason, legend and label start within 1px.
 In Chromium, longest allowed values, 1280x800, 1024x700, 360x740: both buttons visible after step one, no sideways scroll. The prototype passes all three.
 
-**C. Other forms.** First line: examples and widths of appendix B. Then, if budget remains, the changes in the table of appendix C. Nothing else.
+**C. Other forms.** First line: examples and widths of appendix B, and the notices of appendix C that are indented 16px from the sheet. Then, if budget remains, the changes in the table of appendix C. Nothing else.
 
 **D. Personal code** (`VaoForm.tsx` only). Readable while typing, because it is copied from paper. When the code is valid **and** the field loses focus, it is masked; focusing it again does not unmask. Button "Hiện mã" / "Ẩn mã" right of the label, `type="button"`, `aria-pressed` not used (the words change).
 A code from the QR link is masked at once. A wrong code comes back readable, so it can be corrected. Without support for the property the field stays readable. Email code, invite code and `Mã học sinh` stay readable: one use, made to be shown, and not a secret.
