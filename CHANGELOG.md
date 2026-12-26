@@ -31,6 +31,10 @@
 - Hướng dẫn: `docs/huong_dan/DANG_NHAP_MICROSOFT.md`.
 - Tệp: `web/src/{components/SignInForm.tsx,lib/auth/*,app/[locale]/sign-in/*,app/api/auth/callback/route.ts}`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `web/tests/auth/flows.test.ts`, `tests/test_dn1_email_chua_xac_minh.py`.
+## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0
+
+- Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.
+- Tests: `tests/test_av1_asvs.py` (không đổi).
 
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
