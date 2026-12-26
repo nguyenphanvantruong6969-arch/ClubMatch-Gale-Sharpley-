@@ -199,6 +199,56 @@ async function bangTrinhDuyet() {
         await n.xong();
       }
 
+      // SP2 lô B: đơn đăng ký trường kiểm trước rồi mới gửi (B1, B2, B3, B7), giá trị dài nhất được phép.
+      for (const [r, c] of rong < 500 ? [[360, 740]] : [[1280, 800], [1024, 700]]) {
+        const d = await vao("student.REFUSED");
+        await d.p.setViewportSize({ width: r, height: c });
+        await d.mo("/register-school");
+        const nhan = `[${r}x${c} ${lang}] đăng ký trường`;
+        if (r === 1280) {
+          const mep = await d.p.evaluate(() => {
+            const h = (s) => document.querySelector(s).getBoundingClientRect();
+            const bao = h(".don-truong > .bao-don"), to = h(".don-truong > .cot-chinh");
+            const chu = ["main h1", ".bao-don p", ".don-truong legend h2", "label[for=ten]"].map((s) => h(s).left);
+            return { hop: Math.max(Math.abs(bao.left - to.left), Math.abs(bao.right - to.right)), chu: Math.max(...chu) - Math.min(...chu) };
+          });
+          can(mep.hop <= 1 && mep.chu <= 1, `${nhan}: ô lý do thẳng mép tờ biểu mẫu (hộp lệch ${mep.hop}px, chữ lệch ${mep.chu}px)`);
+        }
+        let gui = 0;
+        d.p.on("request", (q) => { if (q.method() === "POST" && q.headers()["next-action"]) gui++; });
+        const dai = { ten: "Trường ".padEnd(200, "Mẫu "), slug: "a".repeat(63), tinh: "T".repeat(80), so_hs: "20000", chuc_vu: "C".repeat(80), ghi_chu: "G".repeat(1000) };
+        const dien = async (gia) => { for (const [k, v] of Object.entries(gia)) await d.p.locator(`[name="${k}"]`).fill(v); };
+        await dien(dai);
+        const kiem = d.p.getByRole("button", { name: m.dangKyTruong.gui.kiemTra });
+        await kiem.dblclick();
+        const gom = d.p.locator(".gui-don-nut");
+        await gom.waitFor();
+        await d.p.waitForTimeout(500);
+        can(gui === 0, `${nhan}: bấm đúp "Kiểm tra đơn" không gửi (${gui} lần)`);
+        const thay = await gom.locator("button").evaluateAll((ds) => ds.every((e) => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight && e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }));
+        can(thay, `${nhan}: cả hai nút của bước hai nằm trong màn hình`);
+        // Chỉ xét thân trang: ở 1024px thanh đầu trang đã đăng nhập tự nó tràn trên mọi trang (việc riêng, không thuộc SP2).
+        const loRa = await d.p.locator("main *").evaluateAll((ds) => ds.filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).length);
+        can(loRa === 0 && (r === 1024 || await tran(d.p) <= 0), `${nhan}: không tràn ngang`);
+        await d.chup(`dang-ky-truong-kiem-${r}`);
+        // Máy chủ báo trùng đường dẫn: chữ đã gõ còn nguyên.
+        const vua = { ten: "THPT Mẫu", slug: "thpt-mau", tinh: "Hà Nội", so_hs: "800", chuc_vu: "Phó hiệu trưởng", ghi_chu: "thpt-vidu.edu.vn" };
+        await dien(vua);
+        await d.p.locator('[name="tinh"]').press("Enter");
+        await gom.waitFor();
+        can(gui === 0, `${nhan}: phím Enter chỉ mở bước kiểm tra`);
+        await d.p.waitForTimeout(600);
+        await gom.locator('button[type="submit"]').click();
+        await d.p.locator("#slug-loi").waitFor({ timeout: 8000 }).catch(() => {});
+        const con = await d.p.evaluate((ks) => Object.fromEntries(ks.map((k) => [k, document.querySelector(`[name="${k}"]`).value])), Object.keys(vua));
+        can(gui === 1 && await d.p.locator("#slug-loi").count() === 1 && JSON.stringify(con) === JSON.stringify(vua), `${nhan}: máy chủ báo lỗi thì giữ đủ sáu ô`);
+        await d.p.waitForTimeout(800);
+        const trongMan = await d.p.locator("#slug-loi").evaluate((e) => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight; });
+        can(trongMan, `${nhan}: câu lỗi của máy chủ nằm trong màn hình`);
+        await d.chup(`dang-ky-truong-loi-${r}`);
+        await d.xong();
+      }
+
       // Mọi trang trong cổng: không tràn ngang.
       for (const vai of ["student", "teacher", "admin"]) {
         const n = await vao(`${vai}.OPEN`);
