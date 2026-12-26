@@ -11,6 +11,8 @@ export type ThuCanGui = {
   closes_at: string | null;
   org_slug: string | null;
   org_name: string | null;
+  /** Chỉ có ở thư `cach_dang_nhap_moi`: mã nhà cung cấp. */
+  cach?: string | null;
 };
 
 export type CauHinhThu = { khoa: string; guiTu: string; tenGui: string; trangChu: string };
@@ -64,8 +66,30 @@ function gioHan(iso: string | null): string {
   return new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(d);
 }
 
+const CACH: Record<string, string> = { google: "Google", microsoft: "Microsoft", credential: "mật khẩu" };
+
+/** AV1 (ASVS 6.3.7): tài khoản vừa được thêm một cách đăng nhập. */
+function thuCachMoi(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
+  const lienKet = `${trangChu}/phien-dang-nhap`;
+  const cach = (t.cach && CACH[t.cach]) || "một nhà cung cấp khác";
+  const dong = [
+    t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Xin chào,",
+    "",
+    `Tài khoản ClubMatch của địa chỉ này vừa được thêm cách đăng nhập: ${cach}.`,
+    "Nếu chính chủ tài khoản đã làm thì không cần làm gì thêm. Nếu không, hãy đăng nhập và đóng các phiên khác ở trang dưới đây. Đóng phiên chưa gỡ được cách đăng nhập đó, nên hãy báo cho nhà trường.",
+    `Phiên đang mở: ${lienKet}`,
+    "",
+    "A new way to sign in was added to your ClubMatch account. If this was not you, sign in and end the other sessions at the link above. Ending sessions does not remove the new sign-in method, so tell your school.",
+  ];
+  const html = dong
+    .map((d) => (d === "" ? "<br>" : d.startsWith("Phiên đang mở: ") ? `<p>Phiên đang mở: <a href="${thoatHtml(lienKet)}">${thoatHtml(lienKet)}</a></p>` : `<p>${thoatHtml(d)}</p>`))
+    .join("");
+  return { tieuDe: "Tài khoản ClubMatch có thêm một cách đăng nhập", van: dong.join("\n"), html };
+}
+
 /** Nội dung thư (tiếng Việt, kèm một dòng tiếng Anh). Chỉ có tên học kỳ, tên trường, giờ đóng và liên kết về cổng học sinh. */
 export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
+  if (t.kind === "cach_dang_nhap_moi") return thuCachMoi(t, trangChu);
   const hocKy = (t.term_name ?? "").slice(0, 120) || "học kỳ này";
   const truong = (t.org_name ?? "").slice(0, 120);
   const han = gioHan(t.closes_at);

@@ -1,0 +1,37 @@
+"use server";
+// AV1 (ASVS 7.5.2): đóng phiên. Máy chủ tự kiểm lại "vừa đăng nhập"; token không bao giờ xuống trình duyệt.
+import { redirect } from "next/navigation";
+import type { Locale } from "@/i18n/config";
+import { getPathname } from "@/i18n/navigation";
+import { neonAuth } from "@/lib/auth/neon";
+import { vuaDangNhap } from "@/lib/auth/phien_mo";
+
+const noi = (f: FormData) => {
+  const locale = (f.get("locale") === "en" ? "en" : "vi") as Locale;
+  return getPathname({ href: "/sessions", locale });
+};
+
+async function duocDong() {
+  const auth = neonAuth();
+  if (!auth) return null;
+  const { data } = await auth.getSession();
+  return data?.session && vuaDangNhap(data.session.createdAt, new Date()) ? { auth, hienTai: data.session.id } : null;
+}
+
+export async function dongPhienAction(f: FormData) {
+  const trang = noi(f);
+  const p = await duocDong();
+  if (!p) return redirect(trang);
+  const { data } = await p.auth.listSessions();
+  const s = (data ?? []).find((x) => x.id === f.get("id") && x.id !== p.hienTai);
+  const ok = s ? !(await p.auth.revokeSession({ token: s.token })).error : false;
+  redirect(`${trang}?kq=${ok ? "xong" : "loi"}`);
+}
+
+export async function dongPhienKhacAction(f: FormData) {
+  const trang = noi(f);
+  const p = await duocDong();
+  if (!p) return redirect(trang);
+  const { error } = await p.auth.revokeOtherSessions();
+  redirect(`${trang}?kq=${error ? "loi" : "xong"}`);
+}

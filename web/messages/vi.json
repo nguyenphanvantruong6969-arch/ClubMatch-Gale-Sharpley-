@@ -75,6 +75,10 @@
       "title": "Đăng nhập",
       "description": "Đăng nhập ClubMatch bằng tài khoản, mã 6 số gửi qua email hoặc mã cá nhân."
     },
+    "/sessions": {
+      "title": "Phiên đang mở",
+      "description": "Các phiên đang mở của tài khoản ClubMatch."
+    },
     "/sign-out": {
       "title": "Đăng xuất",
       "description": "Đăng xuất khỏi ClubMatch trên thiết bị này."
@@ -377,7 +381,7 @@
       },
       {
         "title": "Cookie và bộ nhớ trên máy của bạn",
-        "body": "ClubMatch chỉ dùng cookie của chính mình. Không có cookie quảng cáo, và chúng tôi không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ bạn đăng nhập, mất khi bạn đăng xuất hoặc hết phiên.\n\n• cm_tb: nhớ thiết bị bạn đã dùng, để báo cho bạn khi có thiết bị lạ vào bằng mã của bạn. Giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ tạm mã mời hoặc bước đang làm khi vào bằng mã, từ vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm bạn chọn. Giữ 1 năm.\n\n• cm_ngon_ngu: nhớ ngôn ngữ bạn chọn (VI hoặc EN). Giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của bạn ở bảng cookie. Giữ 180 ngày, sau đó hỏi lại.\n\n• Trên trang chạy https, bốn cookie cm_ma_moi, cm_theme, cm_ngon_ngu và cm_dong_y có thêm __Host- ở đầu tên.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chặn phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn: nếu bạn đồng ý, chúng tôi đo lượt truy cập bằng PostHog (xem mục Công cụ đo lường (PostHog)). Công cụ này không đặt cookie. Mặc định tắt. Bạn bật, tắt hoặc xem lại bất cứ lúc nào qua nút Cài đặt cookie ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu không theo dõi (GPC hoặc DNT), chúng tôi coi như bạn đã từ chối.\n\nBạn dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật."
+        "body": "ClubMatch chỉ dùng cookie của chính mình. Không có cookie quảng cáo, và chúng tôi không bán hay chia sẻ dữ liệu để quảng cáo.\n\nCookie thiết yếu (không cần hỏi vì thiếu thì dịch vụ không chạy):\n\n• Phiên đăng nhập (__Secure-neon-auth.*, do Neon Auth đặt): giữ bạn đăng nhập, mất khi bạn đăng xuất hoặc hết phiên.\n\n• cm_tb: nhớ thiết bị bạn đã dùng, để báo cho bạn khi có thiết bị lạ vào bằng mã của bạn. Giữ 1 năm.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: nhớ tạm mã mời hoặc bước đang làm khi vào bằng mã, từ vài phút đến 1 giờ.\n\n• cm_theme: nhớ chế độ sáng / đêm bạn chọn. Giữ 1 năm.\n\n• cm_ngon_ngu: nhớ ngôn ngữ bạn chọn (VI hoặc EN). Giữ 1 năm.\n\n• cm_dong_y: nhớ lựa chọn của bạn ở bảng cookie. Giữ 180 ngày, sau đó hỏi lại.\n\n• Trên trang chạy https, tên mọi cookie cm_* ở trên có thêm __Host- ở đầu.\n\n• Cloudflare Turnstile ở biểu mẫu đăng nhập và nhập mã: chặn phần mềm tự động, do Cloudflare vận hành.\n\nTuỳ chọn: nếu bạn đồng ý, chúng tôi đo lượt truy cập bằng PostHog (xem mục Công cụ đo lường (PostHog)). Công cụ này không đặt cookie. Mặc định tắt. Bạn bật, tắt hoặc xem lại bất cứ lúc nào qua nút Cài đặt cookie ở chân trang; rút lại dễ như lúc đồng ý. Nếu trình duyệt gửi tín hiệu không theo dõi (GPC hoặc DNT), chúng tôi coi như bạn đã từ chối.\n\nBạn dưới 16 tuổi: nhờ phụ huynh hoặc thầy cô xem cùng trước khi bật."
       },
       {
         "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
@@ -1801,6 +1805,7 @@
     "noCaptcha": "Máy chủ này chưa bật bước xác minh chống tự động.",
     "noSchool": "Tài khoản {email} chưa thuộc trường nào. Hãy nhập mã mời của trường để tham gia.",
     "signOutTitle": "Đăng xuất",
+    "xemPhien": "Xem các phiên đang mở",
     "signOutLede": "Đăng xuất khỏi thiết bị này.",
     "signOut": "Đăng xuất",
     "nhapMaMoi": "Nhập mã mời",
@@ -2599,6 +2604,7 @@
       "co_hoi_2_roi_clb": "Có học sinh vừa rời câu lạc bộ đang phụ trách qua Cơ hội thứ hai của {hocKy}. Danh sách đã được cập nhật.",
       "co_hoi_2_vao_clb": "Có học sinh mới vào câu lạc bộ đang phụ trách qua Cơ hội thứ hai của {hocKy}. Danh sách đã được cập nhật.",
       "co_hoi_2_con": "Học sinh đã chuyển sang câu lạc bộ mới qua Cơ hội thứ hai của {hocKy}.",
+      "cach_dang_nhap_moi": "Tài khoản này vừa được thêm một cách đăng nhập. Nếu chủ tài khoản không làm việc đó, hãy đóng các phiên khác ở trang Đăng xuất và báo cho nhà trường.",
       "dang_nhap_thiet_bi_moi": "Tài khoản này vừa được đăng nhập trên một thiết bị mới. Nếu đây không phải là chủ tài khoản, hãy báo ngay quản trị trường để đổi mã.",
       "ban_can_su": "Tài khoản này vừa được giao một vai trò trong ban cán sự câu lạc bộ của {hocKy}.",
       "nhap_thong_bao_clb": "Ban cán sự vừa gửi một bản nháp thông báo của {hocKy} và đang chờ duyệt.",
@@ -4126,5 +4132,18 @@
     "daQua": "Đợt nghỉ đã qua",
     "soDot": "{n} đợt",
     "tenViDu": "Ví dụ: Tết Nguyên đán"
+  },
+  "phienMo": {
+    "tieuDe": "Phiên đang mở",
+    "moTa": "Các nơi đang đăng nhập bằng tài khoản này.",
+    "phienNay": "Phiên này",
+    "tu": "Đăng nhập lúc {luc}",
+    "dong": "Đóng phiên",
+    "dongHet": "Đóng mọi phiên khác",
+    "daDong": "Đã đóng. Nơi đó sẽ phải đăng nhập lại trong khoảng 15 phút.",
+    "loi": "Chưa đóng được. Hãy thử lại.",
+    "loiDoc": "Chưa đọc được danh sách. Hãy tải lại trang.",
+    "dangNhapLai": "Để xem và đóng phiên, hãy đăng xuất rồi đăng nhập lại.",
+    "toiDangXuat": "Tới trang đăng xuất"
   }
 }

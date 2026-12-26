@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { SITE_URL } from "@/i18n/config";
 import { neonAuthEnv } from "@/lib/auth/neon";
 import { safeNextPath } from "@/lib/auth/safe-next";
-import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN } from "@/lib/ma_ca_nhan/cookie";
+import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN, xoaCookieVao } from "@/lib/ma_ca_nhan/cookie";
 import { lienKetGoogle } from "@/lib/ma_ca_nhan/gan";
 
 const ve = (fd: FormData) => safeNextPath(typeof fd.get("ve") === "string" ? (fd.get("ve") as string) : null, "/");
@@ -13,8 +13,8 @@ const ve = (fd: FormData) => safeNextPath(typeof fd.get("ve") === "string" ? (fd
 /** MD5: "Để sau": tắt gợi ý (mã vẫn dùng như thường). */
 export async function boQuaGan(fd: FormData) {
   const store = await cookies();
-  store.delete(COOKIE_GOI_Y_GAN);
-  store.delete(COOKIE_GAN_LOI);
+  xoaCookieVao(store, COOKIE_GOI_Y_GAN);
+  xoaCookieVao(store, COOKIE_GAN_LOI);
   redirect(ve(fd));
 }
 
@@ -27,7 +27,7 @@ export async function ganGoogle(fd: FormData) {
     store.set(COOKIE_GAN_LOI, code, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 120 });
     redirect(quay);
   };
-  store.delete(COOKIE_GAN_LOI);
+  xoaCookieVao(store, COOKIE_GAN_LOI);
   if (!env) return baoLoi("gan_chua_san_sang");
   const goc = (process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL).replace(/\/+$/, "");
   const kq = await lienKetGoogle({
@@ -37,6 +37,6 @@ export async function ganGoogle(fd: FormData) {
     callbackURL: `${goc}/api/auth/callback?next=${encodeURIComponent(quay)}`,
   });
   if ("loi" in kq) return baoLoi(kq.loi === "khong_ho_tro" ? "gan_chua_san_sang" : "gan_that_bai");
-  store.delete(COOKIE_GOI_Y_GAN);
+  xoaCookieVao(store, COOKIE_GOI_Y_GAN);
   redirect(kq.url);
 }

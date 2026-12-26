@@ -1,4 +1,5 @@
 import webpush from "web-push";
+import { HAN_PHIEN } from "@/lib/auth/han_phien";
 import { sqlDichVu } from "@/lib/db/admin";
 import { cauHinhPush, guiHangLoat as guiPush, type PushCanGui } from "@/lib/thong_bao/push";
 import { baoLoiMayChu } from "@/lib/phan_tich/loi_may_chu";
@@ -26,6 +27,29 @@ async function baoHong(loi: unknown): Promise<void> {
   await baoLoiMayChu(loi, { path: DUONG, method: "GET" }, { routePath: DUONG, routeType: "route" });
 }
 const hongVi = (ten: string) => Object.assign(new Error(""), { name: ten });
+
+/**
+ * AV1: xoá phiên đăng nhập quá hạn (`HAN_PHIEN`). Khối lỗi riêng: hỏng (vd. migration chưa chạy) không chặn việc khác.
+ */
+async function donPhien(sql: Sql): Promise<{ so: number } | { loi: unknown }> {
+  try {
+    const [{ av1_don_phien: so }] = await sql<{ av1_don_phien: number }>("select public.av1_don_phien($1, $2)", [HAN_PHIEN.toiDaNgay, HAN_PHIEN.khongDungNgay]);
+    return { so };
+  } catch (loi) {
+    return { loi };
+  }
+}
+
+/** AV1: thư về tài khoản. Khối lỗi riêng như dọn phiên. */
+async function thuBaoMat(sql: Sql, toiDa: number): Promise<ThuCanGui[]> {
+  try {
+    const [{ av1_bao_lien_ket: ds }] = await sql<{ av1_bao_lien_ket: ThuCanGui[] }>("select public.av1_bao_lien_ket($1)", [toiDa]);
+    return ds ?? [];
+  } catch (loi) {
+    await baoHong(loi);
+    return [];
+  }
+}
 
 /**
  * NF3: đẩy các thông báo mới (24 giờ) tới máy đã bật, SAU phần thư và trong khối lỗi riêng: lỗi đẩy không làm hỏng thư.
@@ -59,23 +83,32 @@ export async function GET(req: Request) {
   }
   // SUA-F1 B14: lỗi SQL / thư không bao giờ lộ nguyên văn ra ngoài.
   try {
+    // Dọn phiên đứng đầu (có khối lỗi riêng): bước sau hỏng thì phiên quá hạn vẫn được dọn.
+    const don_phien = await donPhien(sql);
     const [{ quet_nhac_han: daTao }] = await sql<{ quet_nhac_han: number }>("select public.quet_nhac_han()", []);
     // C6: lời mời danh sách chờ quá 48 giờ -> hết hạn, rồi mời em kế tiếp (cũng chạy mỗi khi có người trả lời / trả chỗ).
     const [{ quet_loi_moi: q }] = await sql<{ quet_loi_moi: { data?: { clb_het_han?: number } } }>("select public.quet_loi_moi()", []);
     const hetHan = q?.data?.clb_het_han ?? 0;
+    // Báo lỗi dọn phiên sau hai bước chính: khi cả cơ sở dữ liệu hỏng thì chỉ một báo lỗi.
+    if ("loi" in don_phien) await baoHong(don_phien.loi);
+    const phien = "so" in don_phien ? { phien_het_han: don_phien.so } : { loi_phien: true };
     // LT1: dọn dữ liệu tạm hết hạn, chỉ khi DON_DU_LIEU=1 (mặc định không xoá gì). Hỏng ở đây không chặn việc gửi nhắc.
     const don = await donNeuBat(sql as never, process.env);
     // LT2: tệp Blob của học sinh đã bị xoá hẳn (cũng chỉ khi DON_DU_LIEU=1).
     const tep = await xoaTepCho(sql as never, xoaBlobMedia(), process.env);
     const cfg = cauHinhThu(process.env);
-    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep } });
+    // AV1 (6.3.7): không có cấu hình thư thì chỉ tạo thông báo "có cách đăng nhập mới" trong ứng dụng (hạn mức 0).
+    if (!cfg.ok) await thuBaoMat(sql, 0);
+    if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep, ...phien } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
-    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, thu ?? []);
+    // Giữ chỗ thư tài khoản SAU khi đã lấy xong thư nhắc: bước trước hỏng thì không thư nào bị đánh dấu rồi bỏ.
+    const baoMat = await thuBaoMat(sql, tranNgay(process.env));
+    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...(thu ?? [])]);
     if (hong.length) {
       await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
       await baoHong(hongVi("ThuGuiHong"));
     }
-    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, day: await dayThongBao(sql), ...don, ...tep } });
+    return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: daGui, hong: hong.length, day: await dayThongBao(sql), ...don, ...tep, ...phien } });
   } catch (e) {
     await baoHong(e);
     return tra(500, { ok: false, data: null, errors: [{ code: "loi_chung", params: {} }] });

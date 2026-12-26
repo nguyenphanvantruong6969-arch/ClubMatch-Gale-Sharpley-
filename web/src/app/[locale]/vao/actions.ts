@@ -7,7 +7,7 @@ import { neonAuth } from "@/lib/auth/neon";
 import { fail, type ActionResult } from "@/lib/auth/result";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { sqlDichVu } from "@/lib/db/admin";
-import { COOKIE_GOI_Y_GAN, COOKIE_SU_KIEN_VAO, COOKIE_THIET_BI } from "@/lib/ma_ca_nhan/cookie";
+import { COOKIE_GOI_Y_GAN, COOKIE_SU_KIEN_VAO, COOKIE_THIET_BI, docCookieVao, xoaCookieVao } from "@/lib/ma_ca_nhan/cookie";
 import { docPepper } from "@/lib/ma_ca_nhan/phat";
 import { bamMatKhauBetterAuth } from "@/lib/ma_ca_nhan/mat_khau";
 import { vaoBangMaFlow, type KetQuaVao } from "@/lib/ma_ca_nhan/vao";
@@ -31,7 +31,8 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
   const ip = h.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || h.get("x-forwarded-for")?.split(",")[0]?.trim()
     || h.get("x-real-ip") || null;
   const store = await cookies();
-  const thietBiMoi = !/^[0-9a-f]{32}$/.test(store.get(COOKIE_THIET_BI)?.value ?? "");
+  const thietBi = docCookieVao(store, COOKIE_THIET_BI) ?? "";
+  const thietBiMoi = !/^[0-9a-f]{32}$/.test(thietBi);
   const p = docPepper();
   const token = typeof fd.get("cf-turnstile-response") === "string" ? (fd.get("cf-turnstile-response") as string) : null;
   let kq: ActionResult<KetQuaVao>;
@@ -53,7 +54,11 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
   }
   if (!kq.ok) return kq;
   const nam = 400 * 86_400;
-  if (thietBiMoi) store.set(COOKIE_THIET_BI, randomBytes(16).toString("hex"), { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: nam });
+  // Máy đã biết mà còn giữ tên cũ thì chuyển giá trị sang tên mới.
+  if (thietBiMoi || !store.get(COOKIE_THIET_BI)) {
+    xoaCookieVao(store, COOKIE_THIET_BI);
+    store.set(COOKIE_THIET_BI, thietBiMoi ? randomBytes(16).toString("hex") : thietBi, { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: nam });
+  }
   if (kq.data.lan_dau_ma) store.set(COOKIE_GOI_Y_GAN, "1", { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 3600 });
   if (kq.data.vai === "student") store.set(COOKIE_SU_KIEN_VAO, "1", { httpOnly: false, secure: true, sameSite: "lax", path: "/", maxAge: 600 });
   redirect(hrefCong(locale, `/${kq.data.vai === "student" ? "s" : "t"}/${kq.data.org}`));
