@@ -50,6 +50,26 @@ Ngày 26/12/2026. Chưa viết mã nào cho lô C. Kho công khai nên chỉ mô
 
 **Ý kiến của em:** nếu Truong muốn hướng tới mức 3 thì làm bước thử của B trước rồi mới quyết; nếu thử không đạt thì A. Đề xuất A ở trên là khi chưa có yêu cầu mức 3.
 
+## Kết quả bước thử của B (26/12/2026, nhánh Neon thử, một người dùng bịa)
+
+Thử bằng một hàm SQL chỉ đọc tiêu đề và claim của chính lượt gọi. Không token nào được in hay lưu.
+
+| Câu hỏi | Trả lời | Bằng chứng |
+|---|---|---|
+| Hàm SQL đọc được tiêu đề yêu cầu qua Data API? | Có | `current_setting('request.headers', true)` trả tên: authorization, x-forwarded-for, user-agent, origin, host, content-type và tiêu đề riêng |
+| Người gọi thêm hoặc ghi đè được? | Có | tiêu đề riêng tới nguyên vẹn; giá trị x-forwarded-for do người gọi gửi cũng tới hàm, nên không được tin tiêu đề đó trong SQL (hiện chưa hàm nào dùng) |
+| Authorization tới nguyên vẹn? | Có | SHA-256 tính trong SQL trùng SHA-256 tính ở máy gọi |
+| Token có mã phiên? | Không | claim gồm sub, email, role, aud, iss, iat, exp và các trường hồ sơ |
+| Token mới cùng phiên, hoặc của phiên đăng nhập khác, có khớp bản đã đăng ký? | Không | cả hai lệch băm (phiên khác tạo bằng đăng nhập thứ hai, không gửi email) |
+| Token đã đăng ký gửi lại khi còn hạn, kể cả sau đăng xuất? | Vẫn khớp | token sống 900 giây; đăng xuất không thu hồi token đã cấp |
+| Độ trễ thêm | Không thấy | 30 lượt mỗi loại: giữa 673 ms so với 667 ms của một hàm khác (đo từ máy thử, chủ yếu là đường mạng); trong SQL hàm thử chạy 1,2 ms. Chưa đo lượt tra bảng |
+
+**Cách gắn bước hai với phiên, theo kết quả trên.** Không băm token (máy chủ xin token mới ở mỗi yêu cầu, sẽ phải ghi một dòng mỗi lượt). Dùng tiêu đề riêng mang bí mật theo phiên, chỉ máy chủ tạo được từ khoá của máy chủ và mã phiên; cơ sở dữ liệu so bản băm với dòng đã đăng ký sau khi kiểm passkey, có hạn, và xoá khi đăng xuất. Trình duyệt không cần giữ bí mật này.
+
+**Token thô hôm nay.** Ứng dụng không đưa token xuống trình duyệt. Nhưng chủ tài khoản, hay người qua được lớp đăng nhập đầu, vẫn tự xin được token từ dịch vụ đăng nhập. Vì vậy bí mật phải nằm ngoài token, như trên.
+
+**Kết luận bước thử:** B làm được về kỹ thuật. Chưa xây gì; chờ Truong quyết.
+
 ## Việc làm được ngay, không cần passkey
 
 | Thứ tự | Việc | Dòng | Ghi chú |
