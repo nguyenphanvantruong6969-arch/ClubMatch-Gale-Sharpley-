@@ -45,9 +45,22 @@
 ## 2026-12-26 — AV1-SHA: bỏ MD5 ở hạt giống bốc thăm
 
 - `lay_hat_giong` và trigger `app.cam_ket_hat_giong` lấy 8 hex đầu của `gen_random_uuid()` thay cho MD5 của nó. Miền giá trị không đổi; hạt giống, muối, cam kết đã ghi giữ nguyên.
-- Sửa thẳng `web/neon/migrations/20261228100000_av1_sha256.sql` (chưa chạy trên Neon chính). Hoàn tác: `docs/phien/AV1_SHA_hoan_tac.sql`.
+- Sửa thẳng `web/neon/migrations/20261228100000_av1_sha256.sql`. Hoàn tác: `docs/phien/AV1_SHA_hoan_tac.sql`.
 - Đã chạy `20261228100000_av1_sha256.sql` trên Neon chính ngày 26/12/2026 (Truong duyệt); ASVS 11.4.1 chuyển `dat`.
 - Tests: `tests/test_bm4_cam_ket.py` (K4 ghim biểu thức mới, cấm `md5(`; Truong duyệt), `tests/test_av1_sha256.py`.
+
+## 2026-12-26 — AV1 lô B đợt bốn (web): tham gia bằng mã đã nhớ phải bấm nút
+
+- Gỡ `GET /api/moi/dung-ma`. Người đã đăng nhập còn mã mời đã nhớ được đưa tới trang Tham gia, mã điền sẵn, bấm nút để tham gia; trang bỏ cookie sau khi đã cầm mã.
+- Xoá lựa chọn đồng ý cookie thì xoá cả tên cũ lẫn tên mới. Mục cookie của chính sách ghi thêm tiền tố `__Host-`.
+- Tests: `web/tests/av1b3_ma_moi.test.ts`.
+- AV1 (3.5.3): mở trang đăng nhập (GET) không còn tự nhận dòng danh sách; người đã đăng nhập mà chưa thuộc trường được gửi biểu mẫu một lần (`sign-in/nhan_actions.ts`, `components/auth/NhanDanhSach.tsx`, `web/messages`; test `av1b3_nhan_danh_sach.test.ts`). Trong lúc gửi, ô trạng thái hiện "Đang tìm trường theo email này." thay vì câu chưa thuộc trường nào.
+
+## 2026-12-26 — AV1 lô B đợt ba (web): CSP cho mọi phản hồi, trang cổng tự dọn khi phiên hết
+
+- CSP tối thiểu cho tệp tĩnh, service worker, trang mất mạng, chuyển hướng, 405 và phản hồi lỗi của `/api/media`.
+- Trang cổng tự tải lại khi đã đăng xuất ở thẻ khác hoặc phiên hết hạn (`/api/auth/phien`).
+- Tests: `web/tests/av1b2_bao_mat.test.ts`.
 
 ## 2026-12-26 — AV1 lô B (web): sửa mã và cấu hình theo ASVS 5.0
 
@@ -56,7 +69,7 @@
 - Tệp tải lên phải khớp byte đầu với loại đã khai; tệp media có tên; Excel và CSV chặn công thức.
 - Liên kết mời để mã sau `#` (liên kết cũ vẫn chạy); cookie mã mời đổi sang `__Host-cm_ma_moi`, còn đọc tên cũ.
 - Ba cookie tuỳ chọn mang `__Host-` trên https, còn đọc tên cũ. Ba hàm Python nhận POST có bộ bắt lỗi cuối.
-- Lời gọi ra ngoài không theo chuyển hướng. Migration `20261228100000_av1_sha256.sql` bỏ MD5 ở ba chỗ (chưa chạy trên Neon chính).
+- Lời gọi ra ngoài không theo chuyển hướng. Migration `20261228100000_av1_sha256.sql` bỏ MD5 ở ba chỗ (xem AV1-SHA).
 - Tests: `web/tests/av1b_bao_mat.test.ts`, `tests/test_av1_sha256.py`.
 
 ## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0

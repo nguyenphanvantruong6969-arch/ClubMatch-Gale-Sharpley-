@@ -1,6 +1,6 @@
 // AV1 lô B: các biện pháp ASVS sửa trong mã và cấu hình.
 import { describe, expect, it, vi } from "vitest";
-import { cungNguon, duocDungMaQuaGet } from "@/lib/bao_mat/nguon_goc";
+import { cungNguon } from "@/lib/bao_mat/nguon_goc";
 import { dungCsp } from "@/lib/bao_mat/csp";
 import { kiemNoiDung } from "@/lib/lam_bai/noi_dung_tep";
 import { xuLyLamBai } from "@/lib/lam_bai/api";
@@ -26,17 +26,6 @@ describe("3.5.1 cùng nguồn cho route POST dùng cookie", () => {
   });
 });
 
-describe("3.5.3 đường GET có đổi dữ liệu", () => {
-  const get = (h: Record<string, string>) => new Request(`${G}/api/moi/dung-ma`, { headers: h });
-  it("nhận chuyển trang (kể cả về từ Google) và gọi cùng nguồn, từ chối tải tài nguyên từ trang khác", () => {
-    expect(duocDungMaQuaGet(get({}))).toBe(true); // trình duyệt cũ không gửi Sec-Fetch
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" }))).toBe(true);
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "same-origin", "sec-fetch-mode": "cors", "sec-fetch-dest": "empty" }))).toBe(true);
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "no-cors", "sec-fetch-dest": "image" }))).toBe(false);
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "navigate", "sec-fetch-dest": "iframe" }))).toBe(false);
-  });
-});
-
 describe("3.4 header", () => {
   it("base-uri none và có nơi nhận báo cáo vi phạm", () => {
     const csp = dungCsp({ nonce: "AAAAAAAAAAAAAAAAAAAAAA==" });
@@ -50,7 +39,7 @@ describe("3.4 header", () => {
     const ds = await cfg.headers!();
     const cua = (src: string) => Object.fromEntries(ds.filter((r) => r.source === src).flatMap((r) => r.headers.map((h) => [h.key, h.value])));
     expect(cua("/:path*")["Cross-Origin-Opener-Policy"]).toBe("same-origin");
-    expect(cua("/api/:path((?!media/).*)")["Content-Security-Policy"]).toBe("default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+    expect(cua("/api/:path((?!media/).*)")["Content-Security-Policy"]).toBe("default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
     expect(cua("/api/:path((?!media/).*)")["Cross-Origin-Resource-Policy"]).toBe("same-origin");
     for (const s of ["/dang-xuat", "/en/sign-out"]) {
       expect(cua(s)["Clear-Site-Data"]).toBe('"cache", "storage"');

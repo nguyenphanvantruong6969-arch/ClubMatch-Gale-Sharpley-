@@ -16,9 +16,16 @@ const BAO_MAT = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/** AV1 (ASVS 3.4.3, 3.4.6): CSP tối thiểu cho mọi phản hồi không phải trang HTML. */
+const KHOA = "object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+const csp = (value: string) => ({ key: "Content-Security-Policy", value });
+const CSP_TINH = csp(`default-src 'none'; ${KHOA}`);
+/** Nút "Thử lại" của trang mất mạng: mã băm của đúng chuỗi onclick trong public/offline.html (có test đối chiếu). */
+const CSP_OFFLINE = csp(`default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-hashes' 'sha256-9gOBGqEQINNDuds+tkXbNzih6klbz+KeCyxEj4KRLeM='; ${KHOA}`);
+
 /** AV1: phản hồi API không bao giờ là trang để vẽ, và chỉ chính trang này được nhúng. */
 const BAO_MAT_API = [
-  { key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'; base-uri 'none'" },
+  CSP_TINH,
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
 ];
 
@@ -38,9 +45,12 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Clear-Site-Data", value: '"cache", "storage"' }],
       })),
       { source: "/logo.svg", headers: [{ key: "Content-Type", value: "image/svg+xml; charset=utf-8" }] },
+      // AV1: tệp có thật không qua proxy, nên đặt CSP ở đây (địa chỉ có dấu chấm không phải tệp thì proxy cho CSP có nonce).
+      { source: "/:tinh(icon-192.png|icon-512.png|icon-maskable-512.png|logo.svg|robots.txt|sitemap.xml|manifest.webmanifest|favicon.ico|apple-icon.png)", headers: [CSP_TINH] },
+      { source: "/_next/static/:path*", headers: [CSP_TINH] },
       // BS5: service worker và quy tắc của nó luôn được kiểm tra lại (không lưu ở CDN/trình duyệt) để bản mới có hiệu lực ngay.
-      { source: "/:sw(sw.js|sw-quy-tac.js)", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }, { key: "Service-Worker-Allowed", value: "/" }] },
-      { source: "/offline.html", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }] },
+      { source: "/:sw(sw.js|sw-quy-tac.js)", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }, { key: "Service-Worker-Allowed", value: "/" }, csp(`default-src 'self'; ${KHOA}`)] },
+      { source: "/offline.html", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }, CSP_OFFLINE] },
       // Biểu tượng ứng dụng hiếm khi đổi: lưu 7 ngày ở trình duyệt và CDN.
       { source: "/:icon(icon-192.png|icon-512.png|icon-maskable-512.png)", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
     ];

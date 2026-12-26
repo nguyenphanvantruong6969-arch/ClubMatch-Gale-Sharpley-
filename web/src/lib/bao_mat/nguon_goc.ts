@@ -13,13 +13,3 @@ export function cungNguon(req: Request): boolean {
     return false;
   }
 }
-
-/**
- * Đường GET có đổi dữ liệu (dùng mã mời đã nhớ): nhận gọi từ cùng nguồn hoặc một lần MỞ TRANG (về từ Google cũng tính là
- * cross-site), từ chối khi trang khác tải nó như ảnh, khung, script. Trình duyệt không gửi Sec-Fetch thì giữ hành vi cũ.
- */
-export function duocDungMaQuaGet(req: Request): boolean {
-  const site = req.headers.get("sec-fetch-site");
-  if (site === null || site === "same-origin" || site === "none") return true;
-  return req.headers.get("sec-fetch-mode") === "navigate" && req.headers.get("sec-fetch-dest") === "document";
-}

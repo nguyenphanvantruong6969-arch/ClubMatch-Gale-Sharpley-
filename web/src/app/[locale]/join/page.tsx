@@ -1,11 +1,13 @@
+import { cookies } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { ngonNguKia } from "@/i18n/giu_cho";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import OMaMoi from "@/components/thanh_vien/OMaMoi";
+import QuenMaNho from "@/components/thanh_vien/QuenMaNho";
 import { layPhien } from "@/lib/auth/phien";
 import { privateMetadata } from "@/lib/seo";
-import { chuanHoaMaMoi } from "@/lib/thanh_vien/du_lieu";
+import { chuanHoaMaMoi, docMaNho } from "@/lib/thanh_vien/du_lieu";
 import { nhoMaRoiDangNhap, thamGiaAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +25,9 @@ export default async function Page({ searchParams }: {
   const sp = await searchParams;
   const t = await getTranslations({ locale, namespace: "thamGia" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
-  const ma = chuanHoaMaMoi(sp.ma ?? "") ?? "";
+  // AV1: mã đã nhớ trước khi đăng nhập được điền sẵn; người dùng bấm nút để tham gia (POST).
+  const maNho = chuanHoaMaMoi(docMaNho(await cookies()) ?? "");
+  const ma = chuanHoaMaMoi(sp.ma ?? "") ?? maNho ?? "";
   const p = await layPhien();
   const daDangNhap = !("loi" in p);
   const loi = sp.loi && /^[a-z_]{1,60}$/.test(sp.loi) ? th.giu(th.has(`loi.${sp.loi}` as never) ? `loi.${sp.loi}` as never : "loi.loi_chung") : null;
@@ -36,6 +40,7 @@ export default async function Page({ searchParams }: {
       </div>
       {sp.trang_thai === "cho" && <ThongBao loai="ok" tieuDe={t.giu("choDuyet")} />}
       {loi && <ThongBao loai="err" tieuDe={loi} />}
+      {daDangNhap && maNho && <QuenMaNho />}
       <form action={daDangNhap ? thamGiaAction : nhoMaRoiDangNhap} className="consent-form">
         <input type="hidden" name="locale" value={locale} />
         <OMaMoi nhan={t.giu("ma")} goiY={t.giu("maHint")} nut={daDangNhap ? t.giu("nut") : t.giu("nutDangNhap")} macDinh={ma}
