@@ -74,8 +74,11 @@ def test_st_b_008_cau_canh_bao_khong_hua_chan_chay(trang, api, monkeypatch):
         kq = goc()
         kq["data"] = dict(kq["data"], n_high=1, n_warnings=max(1, kq["data"]["n_warnings"]))
         return kq
-    monkeypatch.setattr(api, "get_data_health_report", chan)
     page, loi = trang
+    # Đợi lần hỏi sức khoẻ lúc khởi động về hẳn rồi mới thay hàm: đang bay thì capNhatViecTiepTheo() dùng chung kết quả cũ
+    # (window.healthDangHoi), trạng thái không bao giờ thành 'canh_bao' (đỏ trên CI chậm, 2026-12-26).
+    page.wait_for_function("!!document.getElementById('viecTiepTheo').dataset.trangThai && !window.healthDangHoi")
+    monkeypatch.setattr(api, "get_data_health_report", chan)
     page.evaluate("capNhatViecTiepTheo()")
     page.wait_for_function("document.getElementById('viecTiepTheo').dataset.trangThai === 'canh_bao'")
     assert "trước khi chạy" not in page.locator("#viecTiepTheoCau").inner_text()
