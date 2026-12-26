@@ -117,14 +117,35 @@ describe("SP2 lô D: che mã cá nhân", () => {
     expect(x.che()).toBe(false);
   });
 
-  it("D4: không địa chỉ, sự kiện đo lường hay ảnh chụp phiên nào mang mã", () => {
-    const suKien: unknown[] = [];
-    const nghe = vi.spyOn(window, "dispatchEvent").mockImplementation((e) => { if (e instanceof CustomEvent) suKien.push(e.detail); return true; });
-    window.history.replaceState(null, "", `/vi/vao#ma=${NHOM}`);
+  it("lỗi không phải do mã thì vẫn che", async () => {
+    mocks.vaoBangMa.mockResolvedValue({ ok: false, data: null, errors: [{ code: "vao.thu_lai_sau" }] });
     const x = dung();
-    x.vao(); x.roi(); bam(x.nut()); bam(x.nut());
-    expect(window.location.href).not.toContain("ma=");
-    expect(JSON.stringify(suKien)).not.toContain(MA.slice(0, 4));
+    x.vao(); x.go(MA); x.roi();
+    await act(async () => { x.d.querySelector("form")!.requestSubmit(); });
+    expect(x.d.querySelector('[role="alert"]')).not.toBeNull();
+    expect(x.che()).toBe(true);
+  });
+
+  it("phím không đổi mã thì không hiện mã đang che", () => {
+    const x = dung();
+    x.vao(); x.go(MA); x.roi(); x.vao();
+    x.go(`${NHOM} `);
+    expect(x.o.value).toBe(NHOM);
+    expect(x.che()).toBe(true);
+  });
+
+  it("D4: không địa chỉ, lời gọi mạng, sự kiện đo lường hay ảnh chụp phiên nào mang mã", () => {
+    const ra: unknown[] = [];
+    const ghi = (...a: unknown[]) => { ra.push(a); return Promise.resolve(new Response()); };
+    vi.stubGlobal("fetch", vi.fn(ghi));
+    Object.defineProperty(navigator, "sendBeacon", { configurable: true, value: vi.fn(ghi) });
+    const nghe = vi.spyOn(window, "dispatchEvent").mockImplementation((e) => { if (e instanceof CustomEvent) ra.push(e.detail); return true; });
+    window.history.replaceState(null, "", `/vi/vao#ma=${NHOM}`);
+    const doiDiaChi = [vi.spyOn(window.history, "replaceState"), vi.spyOn(window.history, "pushState")];
+    const x = dung();
+    x.vao(); x.roi(); bam(x.nut()); bam(x.nut()); x.go(MA.slice(0, -1)); x.go(MA); x.roi();
+    const daGui = JSON.stringify([ra, window.location.href, ...doiDiaChi.map((s) => s.mock.calls)]);
+    for (const manh of [MA, NHOM, NHOM.slice(0, 9), MA.slice(-8)]) expect(daGui).not.toContain(manh);
     nghe.mockRestore();
     const cfg = cauHinhPostHog("phc_1234567890abcdef1234567890", "https://eu.i.posthog.com", "production");
     expect(cfg?.tuyChon).toMatchObject({ autocapture: false, disable_session_recording: true, mask_all_element_attributes: true });

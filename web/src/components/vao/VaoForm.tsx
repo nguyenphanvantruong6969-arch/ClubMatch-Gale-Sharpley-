@@ -47,10 +47,11 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const bao = k.ok ? t.giu("du") : k.ly_do === "rong" ? "" : k.ly_do === "thieu" ? t.giu("dem", { n: tho.length, tong: DO_DAI })
     : k.ly_do === "go_sai" ? t.giu("goSai") : k.ly_do === "thua" ? t.giu("thua") : t.giu("kyTuLa");
   const canXacMinh = kq && !kq.ok && kq.errors.some((e) => e.code === "vao.can_xac_minh");
-  // Mã bị báo sai thì hiện lại để sửa.
+  // Chỉ khi chính mã bị báo sai mới hiện lại để sửa; lỗi khác (máy chủ bận, thử quá nhiều) thì vẫn che.
+  const maSai = !!kq && !kq.ok && kq.errors.some((e) => e.code === "vao.ma_sai" || e.code === "vao.ma_go_sai");
   if (kq !== kqCu) {
     datKqCu(kq);
-    if (kq && !kq.ok && !canXacMinh) datChe(false);
+    if (maSai) datChe(false);
   }
   const dangChe = cheDuoc && che && k.ok;
 
@@ -74,7 +75,12 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
           id={`${id}-ma`} name="ma" type="text" required autoComplete="off" autoCapitalize="characters" spellCheck={false}
           inputMode="text" enterKeyHint="go" className={dangChe ? "invite-code vao-ma vao-che" : "invite-code vao-ma"} value={ma} placeholder="XXXX-XXXX-XXXX-XXXX"
           aria-invalid={loiGo || undefined} aria-describedby={`${id}-goi-y ${id}-bao${kq && !kq.ok ? ` ${id}-loi` : ""}`}
-          onChange={(e) => { datChe(false); datMa(nhomBon(e.target.value).slice(0, 40)); }}
+          onChange={(e) => {
+            const moi = nhomBon(e.target.value).slice(0, 40);
+            // Phím không làm đổi mã (dấu cách, gạch nối) thì không hiện mã đang che.
+            if (moi !== ma) datChe(false);
+            datMa(moi);
+          }}
           onBlur={() => { if (k.ok) datChe(true); }}
         />
         <span className="hint" id={`${id}-goi-y`}>{t.giu("goiY")}</span>
