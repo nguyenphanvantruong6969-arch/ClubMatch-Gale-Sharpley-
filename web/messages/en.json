@@ -1826,7 +1826,7 @@
     },
     "vao": {
       "chua_cau_hinh": "Code sign-in is not set up on this server.",
-      "qua_nhieu_lan_thu": "Many codes were tried from this network in a short time. Wait an hour and try again.",
+      "qua_nhieu_lan_thu": "Many codes were tried from this network in a short time. Check the code, complete the check below and press Sign in, or wait an hour.",
       "can_xac_minh": "Complete the check below, then press Sign in again.",
       "ma_go_sai": "That does not look like a valid code. Check it.",
       "ma_sai": "The code is wrong or has been replaced. Check it, or ask your school for a new one.",

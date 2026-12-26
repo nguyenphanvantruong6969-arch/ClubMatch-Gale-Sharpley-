@@ -18,6 +18,11 @@
 - Đo trên Postgres cục bộ, dữ liệu **mô phỏng** (800 học sinh, 700 phiếu, 5 600 nguyện vọng): quản trị đọc bảng nguyện vọng 1,15–1,30 s còn khoảng 4 ms; học sinh đọc cả bảng (RLS lọc) 2,75–2,91 s còn khoảng 5 ms.
 - Migration `web/neon/migrations/20261227130000_gl9_rls_tinh_mot_lan.sql` (**chưa chạy trên Neon chính**), `.github/workflows/web.yml`.
 - Tests: `tests/test_gl9_rls_tuong_duong.py`.
+## 2026-12-26 — GL9 lô C (web): một người không khoá được cả trường khỏi vào bằng mã
+
+- Sau 100 lần sai/giờ từ một IP, lần thử đã qua Turnstile vẫn được tra: mã đúng vào được, mã sai nhận `qua_nhieu_lan_thu`. Chưa qua Turnstile thì từ chối như cũ, trước khi tra. Form hiện ô Turnstile cả khi bị báo quá nhiều lần thử. Các ngưỡng khác giữ nguyên.
+- Migration `web/neon/migrations/20261227140000_gl9_khoa_ip.sql` (**chưa chạy trên Neon chính**), `web/src/lib/ma_ca_nhan/vao.ts`, `web/src/components/vao/VaoForm.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `tests/test_md4_vao_bang_ma.py` (đổi kỳ vọng của `test_1000_...` theo quy tắc mới), `web/tests/md4_vao.test.ts`.
 
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 

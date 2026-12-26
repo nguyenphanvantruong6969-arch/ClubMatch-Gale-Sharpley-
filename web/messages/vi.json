@@ -1826,7 +1826,7 @@
     },
     "vao": {
       "chua_cau_hinh": "Máy chủ này chưa bật đăng nhập bằng mã.",
-      "qua_nhieu_lan_thu": "Mạng này đã thử nhiều mã trong thời gian ngắn. Hãy đợi một giờ rồi thử lại.",
+      "qua_nhieu_lan_thu": "Mạng này đã thử nhiều mã trong thời gian ngắn. Hãy kiểm tra lại mã, hoàn tất bước xác minh bên dưới rồi bấm Vào, hoặc đợi một giờ.",
       "can_xac_minh": "Hãy hoàn tất bước xác minh bên dưới rồi bấm Vào.",
       "ma_go_sai": "Mã chưa đúng định dạng. Hãy kiểm tra lại.",
       "ma_sai": "Mã không đúng hoặc đã được thay bằng mã mới. Hãy kiểm tra lại hoặc xin nhà trường mã mới.",
