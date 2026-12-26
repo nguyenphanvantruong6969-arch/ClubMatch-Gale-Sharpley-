@@ -17,13 +17,15 @@ export default function CanhPhien() {
         // mất mạng: giữ nguyên trang, lần sau hỏi lại
       }
     };
+    // `pageshow` cũng bắn khi mở trang bình thường; chỉ quan tâm trang lấy lại từ bộ nhớ quay lui.
+    const quayLai = (e: PageTransitionEvent) => { if (e.persisted) void hoi(); };
     document.addEventListener("visibilitychange", hoi);
     window.addEventListener("focus", hoi);
-    window.addEventListener("pageshow", hoi);
+    window.addEventListener("pageshow", quayLai);
     return () => {
       document.removeEventListener("visibilitychange", hoi);
       window.removeEventListener("focus", hoi);
-      window.removeEventListener("pageshow", hoi);
+      window.removeEventListener("pageshow", quayLai);
     };
   }, []);
   return null;
