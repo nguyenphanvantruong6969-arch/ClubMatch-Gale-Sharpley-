@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — GL9 lô A (web): không tải trước trang khi vừa mở
+
+- Liên kết chỉ tải trước khi người dùng rê chuột, focus hoặc chạm. Trang chủ lúc mở: từ 18 yêu cầu máy chủ (1280 px; 14 ở 360 px) còn 2 (trang và `/api/auth/toi`), đo trên bản dựng thật tại máy.
+- `web/src/components/{LienKetYDinh,LienKetNgonNgu}.tsx`, `web/src/i18n/navigation.ts`, `web/src/components/{LienKet,PortalTabs}.tsx`. Không đổi giao diện hay chữ.
+- Tests: `web/tests/gl9_tai_truoc.test.ts`.
+
 ## 2026-12-25 — NC1 (web): ngày nghỉ chung của cả trường
 
 - Trang lịch sinh hoạt có mục «Ngày nghỉ chung»: quản trị nhập một đợt (tên, từ ngày, đến ngày) thì mọi câu lạc bộ cùng nghỉ; trang học sinh, giáo viên, điểm danh, nhật ký buổi và tệp lịch .ics theo đó. Buổi đã điểm danh thì không tính là nghỉ.
