@@ -81,7 +81,7 @@ jobs:
             if not exists (select 1 from pg_roles where rolname = 'authenticator') then create role authenticator nologin; end if;
           end $$;
           SQL
-          PGDATABASE=dien_tap pg_restore --no-owner --no-privileges csdl.dump 2> khoi_phuc.log || true
+          pg_restore --no-owner --no-privileges --dbname=dien_tap csdl.dump 2> khoi_phuc.log || true
           echo "So loi pg_restore (muc rieng cua Neon co the bao loi o Postgres thuong): $(grep -c 'error:' khoi_phuc.log || true)"
           psql -X -q -d dien_tap -c "analyze"
           echo "GIAY=$(( $(date +%s) - BAT_DAU ))" >> "$GITHUB_ENV"

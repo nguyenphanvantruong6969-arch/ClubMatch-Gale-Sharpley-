@@ -75,7 +75,7 @@ jobs:
           end $$;
           SQL
           # Mot so muc rieng cua Neon (extension, quyen) co the bao loi o Postgres thuong; buoc sau moi quyet dinh dat hay truot.
-          PGDATABASE=khoi_phuc pg_restore --no-owner --no-privileges csdl.dump 2> khoi_phuc.log || true
+          pg_restore --no-owner --no-privileges --dbname=khoi_phuc csdl.dump 2> khoi_phuc.log || true
           echo "So loi pg_restore: $(grep -c 'error:' khoi_phuc.log || true)"
           grep 'error:' khoi_phuc.log | head -20 || true
       - name: So sanh bang va so dong
