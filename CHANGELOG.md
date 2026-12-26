@@ -5,6 +5,7 @@
 - Gỡ `GET /api/moi/dung-ma`. Người đã đăng nhập còn mã mời đã nhớ được đưa tới trang Tham gia, mã điền sẵn, bấm nút để tham gia; trang bỏ cookie sau khi đã cầm mã.
 - Xoá lựa chọn đồng ý cookie thì xoá cả tên cũ lẫn tên mới. Mục cookie của chính sách ghi thêm tiền tố `__Host-`.
 - Tests: `web/tests/av1b3_ma_moi.test.ts`.
+- AV1 (3.5.3): mở trang đăng nhập (GET) không còn tự nhận dòng danh sách; người đã đăng nhập mà chưa thuộc trường được gửi biểu mẫu một lần (`sign-in/nhan_actions.ts`, `components/auth/NhanDanhSach.tsx`, `web/messages`; test `av1b3_nhan_danh_sach.test.ts`).
 
 ## 2026-12-26 — AV1 lô B đợt ba (web): CSP cho mọi phản hồi, trang cổng tự dọn khi phiên hết
 

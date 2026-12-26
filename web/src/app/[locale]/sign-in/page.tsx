@@ -7,9 +7,9 @@ import type { Locale } from "@/i18n/config";
 import { currentUser } from "@/lib/auth/session";
 import { privateMetadata } from "@/lib/seo";
 import SignInForm from "@/components/SignInForm";
+import NhanDanhSach from "@/components/auth/NhanDanhSach";
 import { Link } from "@/i18n/navigation";
-import { layPhien } from "@/lib/auth/phien";
-import { chuanHoaMaMoi, docMaNho, thamGia } from "@/lib/thanh_vien/du_lieu";
+import { chuanHoaMaMoi, docMaNho } from "@/lib/thanh_vien/du_lieu";
 
 /** Trang nào đã chuyển người chưa đăng nhập tới đây (`?tu=`). */
 const DICH = { truong: "/register-school", "phu-huynh": "/parent" } as const;
@@ -23,30 +23,23 @@ export async function generateMetadata() {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ auth_error?: string; tu?: string }>;
+  searchParams: Promise<{ auth_error?: string; tu?: string; da_nhan?: string }>;
 }) {
   const locale = await getLocale();
-  const { auth_error, tu } = await searchParams;
+  const { auth_error, tu, da_nhan } = await searchParams;
 
-  let user = await currentUser();
+  const user = await currentUser();
   // B9 + AV1: còn mã mời đã nhớ thì sang trang Tham gia (trang đó điền sẵn và bỏ cookie), kể cả khi đã có cổng.
   if (user && chuanHoaMaMoi(docMaNho(await cookies()) ?? "")) redirect({ href: "/join", locale });
-  if (user && !user.portal) {
-    // A7: vừa đăng nhập mà chưa thuộc trường nào: nhận danh sách trường đã nhập sẵn cho email này (nếu có) rồi đọc lại cổng.
-    const p = await layPhien();
-    if (!("loi" in p)) {
-      const r = await thamGia(p.rest, null);
-      if (r.ok && (r.data?.vao ?? []).some((v) => v.status === "active")) user = await currentUser();
-    }
-  }
   const portal = user?.portal;
   if (portal) {
     redirect({ href: "org" in portal ? { pathname: portal.route, params: { org: portal.org } } : portal.route, locale });
   }
-  return <Body locale={locale as Locale} signedInEmail={user?.email ?? null} failed={auth_error === "1"} tu={tu && Object.hasOwn(DICH, tu) ? (tu as Tu) : null} />;
+  // A7 + AV1: chưa thuộc trường nào thì gửi biểu mẫu nhận danh sách (POST), mỗi lần đăng nhập một lượt.
+  return <Body nhan={!!user && da_nhan !== "1"} locale={locale as Locale} signedInEmail={user?.email ?? null} failed={auth_error === "1"} tu={tu && Object.hasOwn(DICH, tu) ? (tu as Tu) : null} />;
 }
 
-function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInEmail: string | null; failed: boolean; tu: Tu | null }) {
+function Body({ nhan, locale, signedInEmail, failed, tu }: { nhan: boolean; locale: Locale; signedInEmail: string | null; failed: boolean; tu: Tu | null }) {
   const t = useTranslations("auth");
   // Bị chuyển tới từ một trang cần đăng nhập thì quay lại đúng trang đó; không thì trang này đưa về cổng theo vai.
   const next = getPathname({ href: tu ? DICH[tu] : "/sign-in", locale });
@@ -67,6 +60,8 @@ function Body({ locale, signedInEmail, failed, tu }: { locale: Locale; signedInE
             <Link href="/parent" className="link-btn">{t.giu("laPhuHuynh")}</Link>
             <Link href="/register-school" className="link-btn">{t.giu("dangKyTruong")}</Link>
           </p>
+          {/* Đặt cuối trang: biểu mẫu mất đi sau lượt gửi thì không nút nào phải dời chỗ. */}
+          {nhan && <NhanDanhSach locale={locale} />}
         </>
       ) : (
         <>

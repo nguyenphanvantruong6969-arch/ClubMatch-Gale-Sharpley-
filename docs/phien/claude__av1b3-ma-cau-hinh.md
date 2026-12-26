@@ -15,10 +15,10 @@ This repo is PUBLIC: describe gaps in general terms only. Reply to Truong in Vie
 - [ ] Lots C and D (only when the parent says so)
 
 ## Current state
-- All pushed. Local checks passed (vitest 1793, lint, typecheck, next build, kiem_nhanh 7/7, Chromium 360/1280).
+- 3.5.3 finished (row now `dat`). Local checks passed (vitest 1805, lint, typecheck, next build, Chromium 360/1280).
 - Parent told about #208 (session_01YVAyu1mUWtyXB18NTvNPXo). Nothing in progress. CI not finished when last seen.
 - Not verified: live Vercel headers, real Google sign-in with a remembered invite, Neon /token 401, real Blob upload.
-- Open with parent: 3.5.3 stays partial (sign-in page GET still claims the roster row of the verified own email).
+- Parent: no new stacked lot until #207 is on main and lot B has landed.
 
 ## Decisions and gotchas
 - The parent session coordinates and merges. Never merge. Report with send_message.
