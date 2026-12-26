@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-26 — SL2 (web): đầu trang tràn ngang ở màn 896 đến 1120px
+
+- Người đã đăng nhập mở trang ở 1024px thì cả trang cuộn ngang 83px. Thanh mục nay nằm ngang từ 72rem (1152px) thay vì 56rem. Hẹp hơn thì các mục, sáng / đêm, ngôn ngữ và Đăng xuất nằm trong Menu.
+- `web/scripts/kiem-trang-cong.mjs` đo thêm ở 1024px, đo cả trang công khai (khách và người đã đăng nhập), và đợi đầu trang nhận phiên đăng nhập rồi mới đo.
+- `web/src/app/globals.css`, `DESIGN.md` mục 5.
+- Tests: `web/scripts/kiem-trang-cong.mjs` (trước khi sửa: tràn 83px ở 1024px; sau khi sửa: không trang nào tràn ở 360, 1024, 1280px, hai ngôn ngữ).
+
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
 - `DESIGN.md` mục 8 thêm mười hai luật khoảng cách S1 đến S12 (GitHub Primer, Apple HIG, Meta Astryx, GOV.UK, NN/g), mỗi luật có cách kiểm. Chưa đổi giao diện.

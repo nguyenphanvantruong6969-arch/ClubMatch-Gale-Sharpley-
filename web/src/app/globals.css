@@ -173,7 +173,8 @@
   @media (max-width: 24rem) { .brand { font-size: var(--fs-label); } .header-tools > .account-nav .btn { padding-inline: var(--s-xs); } }
   .header-tools .cd-rong { display: none; }
   .header-tools .menu-label { display: none; }
-  @media (min-width: 56rem) {
+  /* Thanh mục chỉ nằm ngang từ 72rem: người đã đăng nhập cần khoảng 1122px (logo, bốn mục, sáng / đêm, ngôn ngữ, Trang của tôi, Đăng xuất). */
+  @media (min-width: 72rem) {
     .nav-inline { display: flex; }
     .menu-btn { display: none; }
     .header-tools > .cd-rong, .header-tools > .account-nav .cd-rong { display: inline-flex; }

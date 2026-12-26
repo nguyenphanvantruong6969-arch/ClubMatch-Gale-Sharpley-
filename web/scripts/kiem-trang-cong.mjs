@@ -2,7 +2,7 @@
 //   npx next build && node scripts/kiem-trang-cong.mjs [--khong-trinh-duyet] [--anh <thư mục>]
 // Vì sao cần: test dựng trang bằng React thường vẫn xanh khi một trang máy chủ nhận hàm `onClick`, còn Next thật thì đổ cả trang.
 // 1. Đọc thẳng từng trang (không cần trình duyệt): máy chủ không được báo lỗi, chữ trên trang không được là mã thô.
-// 2. Chromium ở 360 và 1280 px, hai ngôn ngữ: không tràn ngang; thông báo, chuyển giai đoạn, phiếu đăng ký, nhập danh sách, nhật ký dùng được.
+// 2. Chromium ở 360, 1024 và 1280 px, hai ngôn ngữ: không tràn ngang (cả trang công khai, khách và người đã đăng nhập); thông báo, chuyển giai đoạn, phiếu đăng ký, nhập danh sách, nhật ký dùng được.
 import { spawn } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -36,6 +36,9 @@ const trangCua = (cong) => readdirSync(join(WEB, "src/app/[locale]", cong), { re
   .map((f) => `/${cong}/${f}`.replace(/\/page\.tsx$/, "").replace("[org]", TRUONG).replace("[term]", KY).replace(/\[\w+\]/g, CLB)).sort();
 const TRANG = [["student", trangCua("s")], ["teacher", trangCua("t")], ["admin", trangCua("a")]].flatMap(([vai, ds]) => ["/thong-bao", ...ds].map((duong) => ({ vai, duong })));
 const T = `/a/${TRUONG}/hoc-ky/${KY}`;
+/** Trang công khai không có tham số, đọc từ bảng địa chỉ (src/i18n/routes.ts) để trang thêm sau này cũng được kiểm. */
+const CONG_KHAI = [...readFileSync(join(WEB, "src/i18n/routes.ts"), "utf8").matchAll(/^ {2}"(\/[^"[]*)": (?:"([^"]+)"|\{ vi: "([^"]+)", en: "([^"]+)" \}),/gm)]
+  .map(([, , chung, viet, anhNgu]) => ({ vi: chung ?? viet, en: `/en${chung ?? anhNgu}`.replace(/\/$/, "") }));
 const theo = (lang, duong) => (lang === "vi" ? duong : `/en${duong === "/thong-bao" ? "/notifications" : duong}`);
 
 async function docThang() {
@@ -54,13 +57,13 @@ async function bangTrinhDuyet() {
   const td = await chromium.launch();
   if (anh) mkdirSync(anh, { recursive: true });
   try {
-    await Promise.all([360, 1280].flatMap((rong) => ["vi", "en"].map(async (lang) => {
+    await Promise.all([360, 1024, 1280].flatMap((rong) => ["vi", "en"].map(async (lang) => {
       const m = lang === "vi" ? vi : en;
       const ten = `${rong} ${lang}`;
       /** Mỗi người một phiên trình duyệt riêng, chưa trả lời bảng cookie. */
       const vao = async (phien, { traLoi = true } = {}) => {
         const ctx = await td.newContext({ viewport: { width: rong, height: rong < 500 ? 640 : 800 }, locale: lang === "vi" ? "vi-VN" : "en-GB" });
-        await ctx.addCookies([{ name: "__Secure-neon-auth.session_token", value: phien, domain: "localhost", path: "/", secure: true, httpOnly: true }]);
+        if (phien) await ctx.addCookies([{ name: "__Secure-neon-auth.session_token", value: phien, domain: "localhost", path: "/", secure: true, httpOnly: true }]);
         const p = await ctx.newPage();
         /** Khung chờ đã mang sẵn tiêu đề thật, nên phải đợi khung chờ biến mất thì mới là trang có dữ liệu. */
         const mo = async (duong) => {
@@ -77,6 +80,8 @@ async function bangTrinhDuyet() {
         return { p, mo, chup, xong: () => ctx.close() };
       };
       const tran = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      /** Đầu trang hỏi phiên sau khi trang đã hiện: đo sớm hơn thì đầu trang còn ngắn và tràn ngang lọt lưới. */
+      const coTaiKhoan = (p) => p.locator('.header-tools a[href$="/dang-xuat"], .header-tools a[href$="/sign-out"]').first().waitFor({ state: "attached" });
       const chuTrang = (p) => p.locator("main").innerText();
 
       // Thông báo chưa đọc: trang mở được và nút đánh dấu chạy.
@@ -164,12 +169,31 @@ async function bangTrinhDuyet() {
         await d.xong();
       }
 
+      // Trang công khai: khách và người đã đăng nhập (đầu trang dài hơn) đều không tràn ngang.
+      for (const phien of [null, "student.REFUSED"]) {
+        const n = await vao(phien, { traLoi: false });
+        const ds = [];
+        for (const x of CONG_KHAI) {
+          // Đã đăng nhập thì trang Đăng nhập tự chuyển đi ngay trong trình duyệt; trang đích đã được đo ở vòng cổng bên dưới.
+          if (phien && x.en === "/en/sign-in") continue;
+          // Chờ mạng lặng: vài trang chuyển hướng sau khi tải (vd. /super).
+          await n.p.goto(GOC + x[lang], { waitUntil: "networkidle" });
+          await n.p.locator("h1").first().waitFor();
+          if (phien) await coTaiKhoan(n.p);
+          const du = await tran(n.p);
+          if (du > 0) ds.push(`${x[lang]} (+${du}px)`);
+        }
+        can(ds.length === 0, `[${ten}] ${phien ? "đã đăng nhập" : "khách"}: ${CONG_KHAI.length} trang công khai không tràn ngang${ds.length ? `: ${ds.join(", ")}` : ""}`);
+        await n.xong();
+      }
+
       // Mọi trang trong cổng: không tràn ngang.
       for (const vai of ["student", "teacher", "admin"]) {
         const n = await vao(`${vai}.OPEN`);
         const ds = [];
         for (const x of TRANG.filter((y) => y.vai === vai)) {
           await n.mo(x.duong);
+          await coTaiKhoan(n.p);
           const du = await tran(n.p);
           if (du > 0) ds.push(`${x.duong} (+${du}px)`);
         }
