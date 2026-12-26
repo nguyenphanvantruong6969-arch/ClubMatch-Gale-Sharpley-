@@ -5,6 +5,14 @@
 - Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.
 - Tests: `tests/test_av1_asvs.py` (không đổi).
 
+## 2026-12-26 — SP2 lô A (web): hàng không nhô lên, khoảng ô rộng hơn, chữ ví dụ một kiểu
+
+- Rê chuột lên một hàng (thông báo, câu lạc bộ, học kỳ) không còn hiện bóng, nên chữ không còn trông như tràn ra ngoài khung.
+- Hai ô trong biểu mẫu cách nhau `--s-md` (trước là `--s-sm`). Thêm lớp `.be-so` (8rem) và `.be-vua` (22rem) cho lô B, C.
+- Chữ ví dụ trong ô trống: nghiêng, màu chữ phụ, đặt một lần cho cả web.
+- `web/src/app/motion.css`, `web/src/app/globals.css`.
+- Tests: `web/tests/sp2_khoang_cach.test.ts`.
+
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
 - `DESIGN.md` mục 8 thêm mười hai luật khoảng cách S1 đến S12 (GitHub Primer, Apple HIG, Meta Astryx, GOV.UK, NN/g), mỗi luật có cách kiểm. Chưa đổi giao diện.

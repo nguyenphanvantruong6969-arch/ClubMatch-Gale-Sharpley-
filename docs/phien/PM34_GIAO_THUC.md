@@ -60,7 +60,7 @@ Finding from two tries: shadows alone were invisible, because page and sheet wer
    scrolls under it, an edge and soft shadow fade in (CSS scroll timeline; without support the edge is always there). `prefers-reduced-transparency` or `prefers-contrast: more`: solid with a border.
    `backdrop-filter` makes the header the frame for `position: fixed` children: check the phone menu.
 5. **Dialog and menu.** Dialog: scrim, opens from 0.97 scale and opacity in 200 ms. Menu opens from its button (`transform-origin` at the top right), 180 ms. Closing is shorter. Reduced motion: opacity only.
-6. **List rows** do not lift under the mouse (`.notice-item:hover` today): a row changes its fill, an object lifts.
+6. **List rows** do not lift under the mouse (`.notice-item:hover` today): a row changes its fill, an object lifts. **Done in SP2 lot A** (2026-12-26): the hover shadow is gone.
 7. **Art stays flat** (`LogoLon`, `KhoiHinh`): Truong chose it and tests hold it. Radius stays at most 4px.
 8. **Dark.** Today the sheet is darker than the page, so it reads as a hole, and a shadow cannot fix that. Truong said «Chưa làm» about new dark colors on 2026-12-24. Ship dark with the 1px light ring only.
    The fix shown in the picture (`--c-lowest` #221f1e, `--c-low` #2a2625, `--c-container` #2d2928, `--c-high` #383433, `--c-highest` #433e3c, light top edge) goes under "Needs Truong" with the picture, unless he has agreed by then.
