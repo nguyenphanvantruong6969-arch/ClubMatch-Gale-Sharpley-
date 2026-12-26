@@ -90,3 +90,21 @@ Người đăng nhập chỉ ghi trực tiếp được các cột sau; cột kh
 | Mở khoá khẩn của quản trị nền tảng | có lý do, còn hạn giờ | cho đọc dữ liệu một trường |
 
 Không dùng vị trí địa lý, giờ trong ngày hay loại thiết bị để quyết định quyền.
+
+## Đọc theo trường dữ liệu cá nhân (ASVS 8.1.2)
+Đọc trực tiếp từ bảng: ai đọc được dòng thì đọc mọi cột của dòng, trừ `ma_dang_nhap` và `yeu_cau_xoa` (nêu trên). Qua hàm SQL, mỗi hàm chỉ trả các trường của màn nó phục vụ. Luật chính cho dữ liệu gắn với tên:
+
+| Trường | Ai đọc | Điều kiện |
+|---|---|---|
+| Họ tên, lớp, mã học sinh | quản trị; phụ trách (học sinh của câu lạc bộ mình); chủ nhiệm (lớp mình); chính em; phụ huynh | phụ trách và chủ nhiệm thấy danh sách xếp từ khi công bố |
+| Email | quản trị; học sinh thấy email phụ huynh đã liên kết; quản trị nền tảng thấy email người nộp đơn đăng ký trường | |
+| Năm sinh | chính mình, phụ huynh, quản trị | không hàm nào trả |
+| Nguyện vọng, phiếu | chủ phiếu, phụ huynh, quản trị | con số gộp (nhu cầu) cho phụ trách từ khi đóng cổng |
+| Điểm thử thách | quản trị, người quản thử thách, người chấm được giao (bài của mình) | học sinh thấy điểm của mình trong phiếu giải trình sau công bố |
+| Đáp án | không vai người dùng nào | chỉ máy chủ |
+| Kết quả xếp | quản trị; chính em và phụ huynh | chính em, phụ huynh, phụ trách: sau công bố |
+| Nhận xét khảo sát | chính em | người khác chỉ thấy số gộp, từ 5 phiếu trở lên |
+| Khiếu nại (chữ) | chính em, quản trị | |
+| Điểm danh | quản trị, phụ trách, ban cán sự, chính em, phụ huynh (số gộp) | |
+
+Dữ liệu giả danh (gói tự kiểm kết quả, bản xuất nghiên cứu) có luật riêng ở `DU_LIEU.md` và không nằm trong bảng này. Bảng được rút từ các hàm đọc chính; chưa đối chiếu hết mọi hàm.
