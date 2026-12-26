@@ -7,6 +7,7 @@ import { donNeuBat } from "@/lib/luu_giu/don";
 import { xoaTepCho } from "@/lib/luu_giu/xoa_tep";
 import { xoaBlobMedia } from "@/lib/media/kho";
 import { cauHinhThu, dungBiMat, guiHangLoat, tranNgay, type ThuCanGui } from "@/lib/thong_bao/email";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -73,6 +74,7 @@ async function dayThongBao(sql: Sql): Promise<{ da_day: number; may_hong: number
 export async function GET(req: Request) {
   if (!process.env.CRON_SECRET) return tra(503, { ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: { thieu: "CRON_SECRET" } }] });
   if (!dungBiMat(req.headers.get("authorization"), process.env.CRON_SECRET)) {
+    ghiSuKien("bi_mat_cron", "tu_choi", { duong: DUONG });
     return tra(401, { ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] });
   }
   let sql;
