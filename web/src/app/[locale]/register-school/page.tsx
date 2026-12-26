@@ -1,17 +1,21 @@
 import { ngayGio } from "@/i18n/ngay_gio";
-import NutGui from "@/components/ui/NutGui";
+import HangGap from "@/components/cong_cu_clb/HangGap";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import TrangCan from "@/components/hoc_ky/TrangCan";
+import XoaCoXacNhan from "@/components/hoc_ky/XoaCoXacNhan";
+import TinNhanKhach from "@/components/TinNhanKhach";
+import DonTruongForm from "@/components/truong/DonTruongForm";
+import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
-import { docDonCuaToi } from "@/lib/truong/dang_ky";
+import { docDonCuaToi, luotGui, type DonTruong } from "@/lib/truong/dang_ky";
 import { guiDonAction, rutDonAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +24,9 @@ export async function generateMetadata() {
   const locale = await getLocale();
   return privateMetadata(locale, "/register-school");
 }
+
+/** Ngày đầu tiên chắc chắn gửi lại được cả ngày (giờ Việt Nam): mở lại giữa ngày thì là hôm sau. */
+const ngayGuiLai = (moLai: Date) => new Date(moLai.getTime() + 86_400_000 - 1);
 
 const CHIP: Record<string, string> = { cho: "chip chip-can", duyet: "chip chip-ok", tu_choi: "chip", huy: "chip" };
 
@@ -40,9 +47,18 @@ export default async function Page({ searchParams }: {
   const r = await docDonCuaToi(p.rest);
   if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0] ?? { code: "loi_chung", params: {} }, (k) => h.has(k as never)))} />;
   const don = r.data;
-  const dangCho = don.some((d) => d.trang_thai === "cho");
+  const cho = don.find((d) => d.trang_thai === "cho");
+  const daDuyet = don.filter((d) => d.trang_thai === "duyet");
+  const tuChoi = !cho && don[0]?.trang_thai === "tu_choi" ? don[0] : null;
+  const cu = don.filter((d) => d !== cho && d !== tuChoi && d.trang_thai !== "duyet");
+  const { con, moLai } = luotGui(don);
   const ngay = ngayGio(locale, { dateStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
-  const goc = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+  const dong = (d: DonTruong) => (
+    <>
+      <p className="notice-text"><strong>{d.ten_truong}</strong> <span className={CHIP[d.trang_thai] ?? "chip"}>{t.giu(`trangThai.${d.trang_thai}` as never)}</span></p>
+      <p className="muted">{t.ghep((t, l) => t("don.guiLuc", { ngay: ngay(d.created_at, l) }))}</p>
+    </>
+  );
   return (
     <div className="wrap page portal">
       <div className="page-head">
@@ -50,69 +66,64 @@ export default async function Page({ searchParams }: {
         <p className="lede">{t.giu("lede")}</p>
       </div>
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} />
-      {don.length > 0 && (
+      {daDuyet.length > 0 && (
         <section className="section" aria-labelledby="don">
           <h2 id="don">{t.giu("don.tieuDe")}</h2>
           <ul className="notice-list">
-            {don.map((d) => (
+            {daDuyet.map((d) => (
               <li key={d.id} className="notice-item">
-                <p className="notice-text"><strong>{d.ten_truong}</strong> <span className={CHIP[d.trang_thai] ?? "chip"}>{t.giu(`trangThai.${d.trang_thai}` as never)}</span></p>
-                <p className="muted">{t.ghep((t, l) => t("don.guiLuc", { ngay: ngay(d.created_at, l) }))}</p>
-                {d.trang_thai === "cho" && (
-                  <>
-                    <p>{t.giu("don.choGiaiThich")}</p>
-                    <form action={rutDonAction} className="row-actions">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="id" value={d.id} />
-                      <NutGui className="link-btn">{t.giu("don.rut")}</NutGui>
-                    </form>
-                  </>
-                )}
-                {d.trang_thai === "tu_choi" && d.ly_do_tu_choi && <p>{t.giu("don.lyDo", { ly_do: d.ly_do_tu_choi })}</p>}
-                {d.trang_thai === "duyet" && d.org_slug && SLUG.test(d.org_slug) && (
-                  <p><LienKet className="btn btn-primary" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t.giu("don.vaoTruong")}</LienKet></p>
+                {dong(d)}
+                {d.org_slug && SLUG.test(d.org_slug) && (
+                  <p><LienKet className="btn btn-secondary" href={hrefCong(locale, `/a/${d.org_slug}`)}>{t.giu("don.vaoTruong")}</LienKet></p>
                 )}
               </li>
             ))}
           </ul>
         </section>
       )}
-      {!dangCho && (
-        <section className="section" aria-labelledby="form">
-          <h2 id="form">{t.giu("form.tieuDe")}</h2>
-          <p className="muted">{t.giu("form.moTa")}</p>
-          <form action={guiDonAction} className="form-grid">
-            <input type="hidden" name="locale" value={locale} />
-            <div className="field">
-              <label htmlFor="ten">{t.giu("form.ten")}</label>
-              <input id="ten" name="ten" type="text" required minLength={3} maxLength={200} autoComplete="organization" />
-            </div>
-            <div className="field">
-              <label htmlFor="slug">{t.giu("form.slug")}</label>
-              <input id="slug" name="slug" type="text" minLength={2} maxLength={63} pattern="[a-z0-9][a-z0-9\-]{1,62}"
-                autoCapitalize="none" spellCheck={false} />
-              <span className="hint">{t.giu("form.slugHint", { vi_du: `${goc}/a/thpt-chu-van-an` })}</span>
-            </div>
-            <div className="field">
-              <label htmlFor="tinh">{t.giu("form.tinh")}</label>
-              <input id="tinh" name="tinh" type="text" required minLength={2} maxLength={80} autoComplete="address-level1" />
-            </div>
-            <div className="field">
-              <label htmlFor="chuc_vu">{t.giu("form.chucVu")}</label>
-              <input id="chuc_vu" name="chuc_vu" type="text" required minLength={2} maxLength={80} autoComplete="organization-title" />
-            </div>
-            <div className="field">
-              <label htmlFor="so_hs">{t.giu("form.soHs")}</label>
-              <input id="so_hs" name="so_hs" type="number" required min={1} max={20000} inputMode="numeric" />
-            </div>
-            <div className="field">
-              <label htmlFor="ghi_chu">{t.giu("form.ghiChu")}</label>
-              <textarea id="ghi_chu" name="ghi_chu" maxLength={1000} rows={3} />
-              <span className="hint">{t.giu("form.ghiChuHint")}</span>
-            </div>
-            <NutGui className="btn btn-primary">{t.giu("form.nut")}</NutGui>
-          </form>
+      {cho ? (
+        <section className="section" aria-labelledby="cho">
+          <h2 id="cho">{t.giu("don.tieuDe")}</h2>
+          <ul className="notice-list">
+            <li className="notice-item">
+              {dong(cho)}
+              <p>{t.giu("don.choGiaiThich")}</p>
+              <div className="row-actions">
+                <XoaCoXacNhan action={rutDonAction} an={{ locale, id: cho.id }}
+                  nhan={{ xoa: t.giu("don.rut"), xacNhan: t.giu("don.rut"), huy: t.giu("don.giuDon"), cauHoi: t.giu("don.hoiRut") }} />
+              </div>
+            </li>
+          </ul>
         </section>
+      ) : con === 0 ? (
+        <>
+          {tuChoi && (
+            <div className="notice">
+              <p className="notice-td">{t.giu("tuChoi.tieuDe", { ten: tuChoi.ten_truong })}</p>
+              {tuChoi.ly_do_tu_choi && <p>{t.giu("don.lyDo", { ly_do: tuChoi.ly_do_tu_choi })}</p>}
+            </div>
+          )}
+          <p>{t.ghep((t, l) => t("gui.hetLuot", { ngay: ngay(ngayGuiLai(moLai!), l) }))}</p>
+        </>
+      ) : (
+        <TinNhanKhach ns={NS_TRANG.donTruong}>
+          <DonTruongForm locale={locale} action={guiDonAction} con={con}
+            tuChoi={tuChoi ? { ten: tuChoi.ten_truong, lyDo: tuChoi.ly_do_tu_choi ?? "" } : null} />
+        </TinNhanKhach>
+      )}
+      {cu.length > 0 && (
+        <div className="hang-gap-ds">
+          <HangGap nhom="don" ten={t.giu("don.truocDay")} tinhTrang={<span className="num">{cu.length}</span>}>
+            <ul className="notice-list">
+              {cu.map((d) => (
+                <li key={d.id} className="notice-item">
+                  {dong(d)}
+                  {d.trang_thai === "tu_choi" && d.ly_do_tu_choi && <p>{t.giu("don.lyDo", { ly_do: d.ly_do_tu_choi })}</p>}
+                </li>
+              ))}
+            </ul>
+          </HangGap>
+        </div>
       )}
     </div>
   );

@@ -38,6 +38,18 @@ export function goiYSlug(ten: string): string {
   return SLUG_DON.test(s) ? s : "";
 }
 
+/** Cùng con số với hàm `dang_ky_truong` (test B6 đọc tệp migration): 3 đơn trong 30 ngày, tính cả đơn đã rút hay bị từ chối. */
+export const TOI_DA_DON = 3;
+export const SO_NGAY_DON = 30;
+
+/** Còn gửi được mấy đơn; hết thì `moLai` là lúc gửi lại được. */
+export function luotGui(don: Pick<DonTruong, "created_at">[], luc: number = Date.now()): { con: number; moLai: Date | null } {
+  const han = SO_NGAY_DON * 86_400_000;
+  const gan = don.map((d) => Date.parse(d.created_at)).filter((t) => t > luc - han).sort((a, b) => a - b);
+  const con = Math.max(0, TOI_DA_DON - gan.length);
+  return { con, moLai: con === 0 ? new Date(gan[gan.length - TOI_DA_DON] + han) : null };
+}
+
 export type DuLieuDon = { ten: string; slug: string; tinh: string; chucVu: string; soHs: number; ghiChu: string };
 
 /** Kiểm sơ bộ (cùng giới hạn với bảng). Trả null nếu hợp lệ, không thì mã lỗi. */

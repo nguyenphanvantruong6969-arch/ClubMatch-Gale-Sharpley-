@@ -49,6 +49,9 @@ function bang({ vai, phase }) {
     },
     rpc: {
       is_platform_admin: false,
+      // SP2: trang đăng ký trường. Phiên `…REFUSED` có một đơn chưa được duyệt; gửi đơn mới thì trùng đường dẫn.
+      don_dang_ky_cua_toi: { ok: true, errors: [], data: phase === "REFUSED" ? [{ id: uid(801), ten_truong: "THPT Mẫu", trang_thai: "tu_choi", ly_do_tu_choi: "Chưa xác minh được số điện thoại văn phòng.", org_slug: null, created_at: sau(-3) }] : [] },
+      dang_ky_truong: { ok: false, data: null, errors: [{ code: "slug_da_dung", params: { slug: "thpt-mau" } }] },
       thong_bao_cua_toi: THONG_BAO,
       danh_dau_da_doc: { da_doc: 2 },
       kiem_tra_chuyen: { ok: true, data: {}, errors: [] },
