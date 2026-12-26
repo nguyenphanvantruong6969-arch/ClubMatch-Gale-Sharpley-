@@ -10,6 +10,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # CI4: PR va push chi chay phan lien quan, nen moi dem chay du mot lan tren main de bat loi lot.
+  schedule:
+    - cron: "23 18 * * *" # 01:23 sang, gio Sai Gon
 
 # Chi doc ma nguon. Job nay khong dang gi len GitHub.
 permissions:
@@ -20,7 +23,8 @@ permissions:
 # hai luot cua cung mot commit khong huy lan nhau. Nhanh main khong huy:
 # moi commit tren main deu can ket qua day du.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  # CI4: moi commit tren main mot nhom rieng: commit sau khong duoc thay cho commit truoc, vi moi luot chi xet tep cua no.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || (github.ref == 'refs/heads/main' && github.sha) || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -44,6 +48,7 @@ jobs:
     outputs:
       phan: ${{ steps.pham_vi.outputs.phan }}
       tep_doi: ${{ steps.pham_vi.outputs.tep_doi }}
+      linux: ${{ steps.pham_vi.outputs.linux }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,7 +72,7 @@ jobs:
           echo "cs=$CS" >> "$GITHUB_OUTPUT"
       # CI2: PR khong dung toi phan mem Windows thi khong chay 9 job Windows (nghen hang doi). Dat truoc kiem_nhanh
       # de van co ket qua khi buoc sau hong.
-      - name: Chon phan Windows can chay
+      - name: Chon phan can chay
         id: pham_vi
         run: python .github/pham_vi_ci.py "${{ github.event_name }}" "${{ steps.co_so.outputs.cs }}" | tee -a "$GITHUB_OUTPUT"
       - run: python .claude/skills/soat-ma/scripts/kiem_nhanh.py --co-so ${{ steps.co_so.outputs.cs }} --so-seed 20
@@ -77,6 +82,8 @@ jobs:
   # truoc day mot may chay noi tiep 51-73 phut. Moi phan ghi do phu rieng; job "do-phu" gop lai.
   test-linux:
     name: Bo test day du + giao dien that (Linux ${{ matrix.phan }}/6)
+    needs: bat-bien
+    if: ${{ !cancelled() && needs.bat-bien.outputs.linux != 'lien_quan' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -144,6 +151,32 @@ jobs:
             exit 1
           fi
 
+  # CI4: PR chi doi web, tai lieu: mot job thay cho 6 phan. Chay test doc web / tai lieu / cau hinh CI va test vua doi.
+  test-lien-quan:
+    name: Test lien quan (Linux)
+    needs: bat-bien
+    if: ${{ !cancelled() && needs.bat-bien.outputs.linux == 'lien_quan' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Chay test
+        env:
+          TEP_DOI: ${{ needs.bat-bien.outputs.tep_doi }}
+        run: |
+          TEP=$(printf '%s\n' $(python .github/pham_vi_ci.py --lien-quan) $TEP_DOI | sort -u)
+          SS=$(python .github/chia_test.py --loc song-song $TEP)
+          TT=$(python .github/chia_test.py --loc tuan-tu $TEP)
+          rc=0
+          if [ -n "$SS" ]; then python -m pytest -q -n auto $SS || rc=$?; fi
+          if [ -n "$TT" ]; then python -m pytest -q $TT || rc=$?; fi
+          exit $rc
+
   do-phu:
     name: Do phu gop (>= 85 %)
     needs: test-linux
@@ -162,7 +195,7 @@ jobs:
           python -m coverage combine .coverage.phan*
           python -m coverage report
 
-  # CI2: chi chay phan can thiet (.github/pham_vi_ci.py). Thieu ket qua thi chay du 9 phan; main luon chay du.
+  # CI2: chi chay phan can thiet (.github/pham_vi_ci.py). Thieu ket qua thi chay du 9 phan.
   test-windows:
     name: Bo test (Windows ${{ matrix.phan }}/9)
     needs: bat-bien

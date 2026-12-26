@@ -542,4 +542,5 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô B đợt ba (web: CSP mọi phản hồi, dọn trang khi phiên hết) | đang: còn mục B chưa sửa | 2026-12-26 | web/next.config.ts, web/src/components/CanhPhien.tsx | web/tests/av1b2_bao_mat.test.ts |
 | AV1 lô B đợt bốn (web: tham gia bằng mã đã nhớ bằng nút) | đang: còn mục B chưa sửa | 2026-12-26 | web/src/app/[locale]/join, web/src/app/[locale]/sign-in/page.tsx | web/tests/av1b3_ma_moi.test.ts |
 | SL2 (web: đầu trang tràn ngang ở 896 đến 1120px) | xong, chờ CI | 2026-12-26 | web/src/app/globals.css, DESIGN.md | web/scripts/kiem-trang-cong.mjs |
-| CI3 (web: nhánh `claude/` không tự tạo bản xem trước trên Vercel, trừ `claude/xem-…`) | xong phần mã, chờ CI | 2026-12-26 | web/vercel.json | web/tests/ci3_ban_xem_truoc.test.ts | chồng trên CI2 (#211) |
+| CI3 (web: nhánh `claude/` không tự tạo bản xem trước trên Vercel, trừ `claude/xem-…`) | xong phần mã, chờ CI | 2026-12-26 | web/vercel.json | web/tests/ci3_ban_xem_truoc.test.ts | cùng PR #211 |
+| CI4 (CI chạy theo tệp đã đổi, chia nhỏ job web, chạy đủ mỗi đêm) | xong phần mã, chờ CI | 2026-12-26 | .github/pham_vi_ci.py, .github/chia_test.py, .github/workflows/tests.yml, .github/workflows/web.yml, CLAUDE.md | tests/test_ci2_pham_vi.py | cùng PR #211 |
