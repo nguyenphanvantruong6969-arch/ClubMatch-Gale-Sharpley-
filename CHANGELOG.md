@@ -4,6 +4,7 @@
 
 - `lay_hat_giong` và trigger `app.cam_ket_hat_giong` lấy 8 hex đầu của `gen_random_uuid()` thay cho MD5 của nó. Miền giá trị không đổi; hạt giống, muối, cam kết đã ghi giữ nguyên.
 - Sửa thẳng `web/neon/migrations/20261228100000_av1_sha256.sql` (chưa chạy trên Neon chính). Hoàn tác: `docs/phien/AV1_SHA_hoan_tac.sql`.
+- Đã chạy `20261228100000_av1_sha256.sql` trên Neon chính ngày 26/12/2026 (Truong duyệt); ASVS 11.4.1 chuyển `dat`.
 - Tests: `tests/test_bm4_cam_ket.py` (K4 ghim biểu thức mới, cấm `md5(`; Truong duyệt), `tests/test_av1_sha256.py`.
 
 ## 2026-12-26 — AV1 lô B (web): sửa mã và cấu hình theo ASVS 5.0
