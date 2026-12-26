@@ -430,7 +430,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20 are below.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20 and the spacing laws S1 to S12 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -594,11 +594,37 @@ One limit is honest to state: a button can react only once it has been drawn. Th
 
 Left out on purpose: the Laws of UX advice that an added delay can raise trust (against L3).
 
+### Spacing laws (SP2)
+Truong, 2026-12-26: the spacing looks a little wasteful; study how GitHub, Apple and Facebook space things and give at least ten laws. Each source page was opened and read on that day.
+These laws make rules 1, 3 and 15 measurable. Numbers marked † are chosen here. "Meta" is [Astryx](https://astryx.atmeta.com/docs/spacing), the design system Meta published; it is not
+a measurement of facebook.com. Apple gives principles, and few numbers for web pages.
+
+| Law | Rule here | Check | Source |
+|---|---|---|---|
+| **S1. One scale** | Every gap is a `--s-*` token on the 4px grid. If the value is missing, rethink the layout before adding a value. | No raw spacing value in new CSS (section 7, rule 1). | GitHub [Primer](https://primer.style/product/primitives/size/) stack gap 8, 16, 24; Meta: 4px unit, "if a value isn't on the scale, reconsider the design" |
+| **S2. Tight binds, wide separates** | Label to field 4px, field to field 16px, group to group 24px, plus a heading. Hint belongs to its field: 4px. | Gap outside a group is at least 1.5 times the gap inside it†, and at least twice where nothing else marks the group (L9). | Meta [layout](https://astryx.atmeta.com/docs/layout): 4 to 8 binds, 16 to 24 separates; [NN/g](https://www.nngroup.com/articles/form-design-white-space/): label closest to its own field |
+| **S3. The container owns the padding** | A box, sheet or panel sets the padding; its children have no outer margin. Never add two gaps for one separation. | Distance between two neighbours equals one token, not a sum. | Meta: "the container owns padding, and children zero their margins"; [Primer](https://primer.style/product/primitives/migrating/): gap instead of margin |
+| **S4. A visible edge needs padding** | Anything that shows a fill, border or shadow, also only on hover, has at least 12px† between that edge and its text. A plain row shows no edge, so it never lifts. | For each state: if a background, border box or shadow appears, inline padding is at least `--s-sm`. | Apple [Boxes](https://developer.apple.com/design/human-interface-guidelines/boxes): padding and alignment show grouping inside a box |
+| **S5. One content line** | Title, headings, labels, fields and rows of a region share one left edge. The sheet grows outward; the text does not move inward. | Left edges in a region differ by at most 1px. | Apple [Layout](https://developer.apple.com/design/human-interface-guidelines/layout): align elements to make them easier to scan; Meta: one content line per region |
+| **S6. Fill or cap, decided first** | Tables fill their region. Text, forms and lists are capped (form 40rem). Never stretch a field to use up space. | Every region is named "fill" or "capped" in the plan of the page. | Meta: 640 for text and forms, 960 for mixed content; [GitHub](https://primer.style/product/getting-started/foundations/layout/) caps the page at 1280 |
+| **S7. A side column must earn its place** | When a capped region leaves more than a third† of the sheet empty at 1280px, move real secondary work beside it (`.hai-cot`): status, summary, main action. If there is none, narrow the sheet. Never add filler. | No sheet at 1280px with an empty right third, except a short page (rule 15). | Meta: side panel 340 to 420, and no multi-column grid for one short form; GitHub: pane beside content, stacked on narrow screens |
+| **S8. A field is as wide as its answer** | Number 8rem, province or job title 22rem, name or link full width. One column of fields; only a start and its end may share a row. | A number field is never wider than 10rem†. | Apple [Text fields](https://developer.apple.com/design/human-interface-guidelines/text-fields): match the size to the expected text; [Primer forms](https://primer.style/product/ui-patterns/forms/): size to the value, no columns just to save height; [GOV.UK](https://design-system.service.gov.uk/components/text-input/) |
+| **S9. Room around what is pressed** | Two targets that do different things are at least 8px apart, and a destructive one is never the filled button nor right beside it (`--s-lg`, or behind a fold). | Measure the gap between neighbouring targets. | Apple [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): enough space around a button, 44pt target, no primary role for a destructive action |
+| **S10. The action stays with its work** | One main action per region. Short form: under the last field, on the left edge. Form taller than the screen: sticky below the header in the side column from 64rem; on phones after the last field. A button that replaces another never appears under the pointer. | At 1280 x 800 the main action of a long form is in view at any scroll position. | Meta: actions that commit the work must stay reachable; GOV.UK [Button](https://design-system.service.gov.uk/components/button/): left edge of the form |
+| **S11. Weakest separator first** | Space, then a Hairline, then a heading, then a box. Not two at once for one separation. | Remove the line: if the groups still read, leave it out. | Meta: weakest container that reads as a group; Apple Boxes: nested boxes feel busy |
+| **S12. Narrow screens stack, order is by need** | Below 64rem one column, 16px side margin. What the reader must know first (a refusal, a deadline) comes before the form, whatever column it has on a wide screen. | At 360px: no sideways scroll, and the refusal reason is above the first field. | GitHub: padding follows the breakpoint, pane stacks; Apple: most important near the top and leading side |
+
+**Example text in fields.** A short example ("Ví dụ: Hà Nội") sits in an empty field, italic, in `--text-2`. The label always stays above, and anything needed to answer correctly stays below as a hint,
+because the example disappears while typing. Sources disagree: Apple allows a hint in the field together with a label; [NN/g](https://www.nngroup.com/articles/form-design-placeholders/) and GOV.UK advise against it.
+Truong asked for it (2026-12-26), so the example is never the only place a rule is written.
+
 ### Known gaps, measured on 2026-12-24
 Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delete a line when it is fixed.
 
 | Law | Today | To meet the law |
 |---|---|---|
+| S4 | Measured 2026-12-26: `.notice-item` gets a shadow on hover but has no side padding, so its text touches the edge. 236 rows on 33 of 159 test scenes. | SP2 lot A. |
+| S2, S7, S8, S10 | `register-school`: number field 640px wide, right 40 % empty, button 1,100px down the page. | SP2 lot B. |
 | L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
 | L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
 
@@ -627,6 +653,7 @@ the query of the same page still reloads it, so that no input from the old day o
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
+- [ ] Spacing laws S1 to S12: hover every row, and look at 1280 px for an empty right third (S4, S7).
 - [ ] Squint test: exactly one thing stands out, and it is the right one.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
