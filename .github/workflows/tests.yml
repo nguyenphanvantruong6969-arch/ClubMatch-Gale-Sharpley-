@@ -41,6 +41,9 @@ jobs:
   bat-bien:
     name: Bat bien CLAUDE.md (kiem_nhanh 20 seed + CHANGELOG)
     runs-on: ubuntu-latest
+    outputs:
+      phan: ${{ steps.pham_vi.outputs.phan }}
+      tep_doi: ${{ steps.pham_vi.outputs.tep_doi }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,6 +65,11 @@ jobs:
             CS=$(git merge-base HEAD origin/main)
           fi
           echo "cs=$CS" >> "$GITHUB_OUTPUT"
+      # CI2: PR khong dung toi phan mem Windows thi khong chay 9 job Windows (nghen hang doi). Dat truoc kiem_nhanh
+      # de van co ket qua khi buoc sau hong.
+      - name: Chon phan Windows can chay
+        id: pham_vi
+        run: python .github/pham_vi_ci.py "${{ github.event_name }}" "${{ steps.co_so.outputs.cs }}" | tee -a "$GITHUB_OUTPUT"
       - run: python .claude/skills/soat-ma/scripts/kiem_nhanh.py --co-so ${{ steps.co_so.outputs.cs }} --so-seed 20
       - run: python .github/kiem_changelog.py ${{ steps.co_so.outputs.cs }}
 
@@ -154,15 +162,18 @@ jobs:
           python -m coverage combine .coverage.phan*
           python -m coverage report
 
+  # CI2: chi chay phan can thiet (.github/pham_vi_ci.py). Thieu ket qua thi chay du 9 phan; main luon chay du.
   test-windows:
     name: Bo test (Windows ${{ matrix.phan }}/9)
+    needs: bat-bien
+    if: ${{ !cancelled() && needs.bat-bien.outputs.phan != '[]' }}
     runs-on: windows-latest
     # 9 phan (do that tren CI 2026-11-21): GitHub chi chay cung luc ~15 job; 6 Linux + 9 Windows + lint
     # (20 giay) = 16 -> gan nhu khong job nao phai xep hang. Windows ~79 phut test / 9 = ~9 phut moi phan.
     strategy:
       fail-fast: false
       matrix:
-        phan: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        phan: ${{ fromJSON(needs.bat-bien.outputs.phan || '[1, 2, 3, 4, 5, 6, 7, 8, 9]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -177,7 +188,15 @@ jobs:
           pip install -r requirements.txt
           # python-docx: các test sinh tệp Forms (.docx) chạy THẬT trên Windows (PR #14, Truong chọn), không bỏ qua
           pip install "pytest>=8.0,<10" "pytest-xdist>=3.5,<4" "pillow>=10.0,<13" "python-docx>=1.1,<2" "pypdf>=4,<6"
+      - name: Chay cac tep test da doi
+        if: matrix.phan == 'doi'
+        shell: bash
+        env:
+          TEP_DOI: ${{ needs.bat-bien.outputs.tep_doi }}
+        # Ma 5 = khong co test nao chay (tep giao dien tu bo qua tren Windows): khong phai test hong.
+        run: python -m pytest -q --junitxml=junit_ss.xml $TEP_DOI || [ $? -eq 5 ]
       - name: Chay test
+        if: matrix.phan != 'doi'
         shell: bash
         run: |
           SS=$(python .github/chia_test.py ${{ matrix.phan }} 9 --windows --song-song)

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — CI2: pull request không đụng phần mềm Windows thì không chạy 9 job Windows
+
+- `.github/pham_vi_ci.py`, `.github/workflows/tests.yml`: PR chỉ đổi web, tài liệu thì bỏ phần Windows; có đổi `tests/test_*.py` thì một job Windows chạy đúng các tệp đó. Đổi tệp nào khác thì chạy đủ 9 phần. Linux luôn chạy đủ; `main` luôn chạy đủ cả hai.
+- Tests: `tests/test_ci2_pham_vi.py`.
+
 ## 2026-12-26 — CI1: mỗi commit chạy CI một lần, sửa một test hay hỏng trên Windows
 
 - `web/api/engine/run.py`: đọc thân yêu cầu trước khi trả 404 lúc cổng đo tốc độ đang đóng. Trước đây đóng kết nối khi thân chưa đọc, nên trên Windows máy khách đôi khi mất câu trả lời (WinError 10053). Mã trả về và quyền không đổi.

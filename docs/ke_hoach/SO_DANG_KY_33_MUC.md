@@ -940,3 +940,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## CI1 (thêm 26/12/2026)
 - **CI1** — Mỗi commit chạy CI một lần (đẩy nhánh chạy qua pull request, `main` chạy khi push); cổng đo tốc độ đọc hết thân trước khi trả 404 để hết lỗi WinError 10053 lúc có lúc không (S).
+
+## CI2 (thêm 26/12/2026)
+- **CI2** — Pull request không đụng phần mềm Windows thì không chạy 9 job Windows; `main` vẫn chạy đủ (S).
