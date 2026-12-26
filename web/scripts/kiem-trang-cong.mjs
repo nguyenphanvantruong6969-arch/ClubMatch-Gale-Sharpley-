@@ -176,11 +176,15 @@ async function bangTrinhDuyet() {
         for (const x of CONG_KHAI) {
           // Đã đăng nhập thì trang Đăng nhập tự chuyển đi ngay trong trình duyệt; trang đích đã được đo ở vòng cổng bên dưới.
           if (phien && x.en === "/en/sign-in") continue;
-          // Chờ mạng lặng: vài trang chuyển hướng sau khi tải (vd. /super).
-          await n.p.goto(GOC + x[lang], { waitUntil: "networkidle" });
-          await n.p.locator("h1").first().waitFor();
-          if (phien) await coTaiKhoan(n.p);
-          const du = await tran(n.p);
+          await n.p.goto(GOC + x[lang], { waitUntil: "load" });
+          const do_ = async () => {
+            await n.p.locator("h1").first().waitFor();
+            if (phien) await coTaiKhoan(n.p);
+            return tran(n.p);
+          };
+          // Vài trang chuyển hướng sau khi tải (vd. /super), làm hỏng lần đo đang chạy: đợi trang đích rồi đo lại một lần.
+          // Không chờ mạng lặng: Turnstile và PostHog (có khoá trên CI) giữ mạng bận mãi.
+          const du = await do_().catch(async () => { await n.p.waitForLoadState("load"); return do_(); });
           if (du > 0) ds.push(`${x[lang]} (+${du}px)`);
         }
         can(ds.length === 0, `[${ten}] ${phien ? "đã đăng nhập" : "khách"}: ${CONG_KHAI.length} trang công khai không tràn ngang${ds.length ? `: ${ds.join(", ")}` : ""}`);
