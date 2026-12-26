@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 (web): lỗi khi đóng phiên không chặn việc rời trường
+
+- `app.av1_dong_phien_khi_roi()`: xoá phiên mà lỗi (vd. Neon Auth đổi bảng phiên) thì chỉ ghi cảnh báo; việc rời trường, gỡ liên kết phụ huynh hay xoá trường vẫn chốt. Sửa thẳng trong `20261229120000_av1_dong_phien_khi_roi.sql` vì migration này chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_dong_phien.py` (thêm ca xoá phiên hỏng).
+
 ## 2026-12-26 — AV1 lô D, phần mức 2 (web): tài liệu bảo mật và danh mục thư viện
 
 - `docs/bao_mat/`: luật nhất quán và giới hạn nghiệp vụ, tệp tải lên, đường đăng nhập và phiên, quyền theo trường, khoá và mật mã, kết nối ngoài, mức dữ liệu, kiểm kê nhật ký.

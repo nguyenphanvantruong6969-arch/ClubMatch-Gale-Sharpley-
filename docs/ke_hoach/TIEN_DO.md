@@ -550,4 +550,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | CI3 (web: nhánh `claude/` không tự tạo bản xem trước trên Vercel, trừ `claude/xem-…`) | xong phần mã, chờ CI | 2026-12-26 | web/vercel.json | web/tests/ci3_ban_xem_truoc.test.ts | cùng PR #211 |
 | CI4 (CI chạy theo tệp đã đổi, chia nhỏ job web, chạy đủ mỗi đêm) | xong phần mã, chờ CI | 2026-12-26 | .github/pham_vi_ci.py, .github/chia_test.py, .github/workflows/tests.yml, .github/workflows/web.yml, CLAUDE.md | tests/test_ci2_pham_vi.py | cùng PR #211 |
 | AV1 lô D (web: mức 1, tài liệu bảo mật và CI) | đang: PR mở | 2026-12-26 | docs/bao_mat/, .github/workflows/web.yml, web/scripts/check-bundle-secrets.mjs | tests/test_av1_tai_lieu.py | |
-| AV1 lô C mục 2 (web: rời trường cuối thì đóng phiên) | đang: PR mở, chờ Truong duyệt migration | 2026-12-26 | web/neon/migrations/20261229120000_av1_dong_phien_khi_roi.sql | tests/test_av1_dong_phien.py | |
+| AV1 lô C mục 2 (web: rời trường cuối thì đóng phiên; lỗi đóng phiên chỉ cảnh báo) | đang: PR sửa mở, Truong đã duyệt chạy migration sau khi gộp | 2026-12-26 | web/neon/migrations/20261229120000_av1_dong_phien_khi_roi.sql | tests/test_av1_dong_phien.py | |
