@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** SP2 lô B: đơn đăng ký trường kiểm trước rồi mới gửi. B7 (thẳng mép) kiểm bằng Chromium ở `scripts/kiem-trang-cong.mjs`. */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { NextIntlClientProvider } from "next-intl";
 import { act, createElement as h } from "react";
@@ -192,5 +192,19 @@ describe("SP2 lô B: số lần gửi còn lại", () => {
     const ham = sql.slice(sql.indexOf("function public.dang_ky_truong"), sql.indexOf("function public.ds_don_dang_ky"));
     const [, ngay, toiDa] = ham.match(/interval '(\d+) days'\) >= (\d+)/)!;
     expect([Number(toiDa), Number(ngay)]).toEqual([TOI_DA_DON, SO_NGAY_DON]);
+  });
+});
+
+describe("SP2 lô B: B8 không dấu chấm than trước câu báo", () => {
+  it("không `content` nào trong CSS mang dấu chấm than", () => {
+    const tep = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((x) => x.endsWith(".css"));
+    expect(tep.length).toBeGreaterThan(3);
+    for (const t of tep) {
+      const chuoi = [...readFileSync(join("src", t), "utf8").matchAll(/content:\s*("[^"]*"|'[^']*')/g)].map((m) => m[1]);
+      expect(chuoi.filter((c) => c.includes("!")), t).toEqual([]);
+    }
+  });
+  it.each(["vi", "en"])("không câu nào trong messages/%s.json mang dấu chấm than", (l) => {
+    expect(readFileSync(`messages/${l}.json`, "utf8")).not.toContain("!");
   });
 });
