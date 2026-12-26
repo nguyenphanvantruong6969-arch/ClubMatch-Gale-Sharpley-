@@ -4,14 +4,13 @@
 Dung:  python .github/sao_luu_kiem.py --nguon-env NGUON --dich-env DICH [--schemas public,neon_auth]
        (--nguon-env / --dich-env: TEN bien moi truong giu chuoi ket noi; mat khau khong bao gio nam tren dong lenh.
         --nguon / --dich nhan thang URL hoac ten CSDL, danh cho thu nghiem cuc bo.)
-       eval "$(python .github/sao_luu_kiem.py --xuat-pg NGUON)"   # dat PGHOST/PGUSER/... tu bien NGUON cho pg_dump/psql
+       python .github/sao_luu_kiem.py --voi-pg NGUON -- pg_dump ...   # chay lenh voi PGHOST/PGUSER/... lay tu bien NGUON
 Ket noi qua psql (doc PG* tu moi truong). In bang Markdown (va ghi vao GITHUB_STEP_SUMMARY neu co).
 Truot (exit 1) khi: nguon khong co bang nao, co bang cua nguon khong co o ban khoi phuc, hoac co bang nguon > 0 dong
 ma ban khoi phuc 0 dong (khoi phuc hong). So dong lech con lai chi canh bao (::warning::), vi nguon van co the ghi trong luc dump.
 """
 import argparse
 import os
-import shlex
 import subprocess
 import sys
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -84,13 +83,16 @@ def main(argv=None):
     ap.add_argument("--dich")
     ap.add_argument("--nguon-env", help="ten bien moi truong giu chuoi ket noi nguon")
     ap.add_argument("--dich-env", help="ten bien moi truong giu chuoi ket noi ban khoi phuc")
-    ap.add_argument("--xuat-pg", metavar="BIEN", help="in cac lenh `export PG*=...` tu chuoi ket noi trong bien BIEN (dung voi eval)")
+    ap.add_argument("--voi-pg", metavar="BIEN", help="chay lenh sau `--` voi PG* lay tu chuoi ket noi trong bien BIEN (khong in mat khau)")
+    ap.add_argument("lenh", nargs="*", help="lenh cho --voi-pg")
     ap.add_argument("--schemas", default="public,neon_auth")
     a = ap.parse_args(argv)
-    if a.xuat_pg:
-        for k, v in url_sang_pg(os.environ[a.xuat_pg]).items():
-            print("export %s=%s" % (k, shlex.quote(v)))
-        return 0
+    if a.voi_pg:
+        if not a.lenh:
+            ap.error("--voi-pg can mot lenh sau `--`")
+        return subprocess.run(a.lenh, env=dict(os.environ, **url_sang_pg(os.environ[a.voi_pg]))).returncode
+    if a.lenh:
+        ap.error("lenh thua: %s" % a.lenh[0])
     nguon = url_sang_pg(os.environ[a.nguon_env]) if a.nguon_env else a.nguon
     dich = url_sang_pg(os.environ[a.dich_env]) if a.dich_env else a.dich
     if not nguon or not dich:
