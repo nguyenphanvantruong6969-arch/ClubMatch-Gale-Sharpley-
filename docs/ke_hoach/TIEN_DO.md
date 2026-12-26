@@ -558,3 +558,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô D (web: log một dạng JSON, luật đọc theo trường) | xong: PR #228 đã gộp | 2026-12-26 | web/src/lib/bao_mat/nhat_ky_bao_mat.ts, web/api/, docs/bao_mat/ | tests/test_av1_nhat_ky_python.py | |
 | AV1 (web: đề thử thách chỉ trả khi đang làm) | đang: PR mở, migration chờ Truong | 2026-12-26 | web/neon/migrations/20261229140000_av1_de_thi_khi_dang_lam.sql | tests/test_av1_de_thi.py | |
 | AV1 lô D (web: cột phiên bản thuật toán băm) | đang: PR mở, migration chờ Truong | 2026-12-26 | web/neon/migrations/20261229160000_av1_phien_ban_thuat_toan.sql | tests/test_av1_phien_ban_thuat_toan.py | |
+| AV1 lô D (web: ghi lời gọi dữ liệu bị từ chối) | đang: PR mở | 2026-12-26 | web/src/lib/bao_mat/goi_co_nhat_ky.ts | web/tests/av1d_tu_choi_du_lieu.test.ts | |

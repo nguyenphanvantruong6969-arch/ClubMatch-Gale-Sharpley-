@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
+
+- Mọi `new Rest(...)` ở máy chủ Next dùng `goiCoNhatKy()`: bị từ chối quyền, dữ liệu sai hay quá giới hạn thì ghi một dòng sự kiện (mã lý do, người gọi, đường không kèm truy vấn). Không đổi yêu cầu, phản hồi hay `rest.ts`.
+- `docs/bao_mat/NHAT_KY.md` và ghi chú ASVS 16.2.1, 16.3.2, 16.3.3 (vẫn `mot_phan`).
+- Tests: `web/tests/av1d_tu_choi_du_lieu.test.ts`.
+
 ## 2026-12-26 — AV1 lô D (web): cột phiên bản thuật toán băm
 
 - `audit_log.bam_thuat_toan` và `term_lottery.cam_ket_thuat_toan`, mặc định `sha256-v1`; không đổi mã băm, hàm kiểm hay dữ liệu cũ. Migration `20261229160000_av1_phien_ban_thuat_toan.sql` chưa chạy trên Neon chính.

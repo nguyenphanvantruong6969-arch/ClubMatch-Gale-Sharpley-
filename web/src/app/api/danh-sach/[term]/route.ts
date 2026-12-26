@@ -5,6 +5,7 @@ import { docDanhSach, KIEU_DANH_SACH, tenTep, trangXlsx, type KieuDanhSach } fro
 import { UUID } from "@/lib/portal/dieu_huong";
 import { taoXlsx } from "@/lib/xuat/xlsx";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { goiCoNhatKy } from "@/lib/bao_mat/goi_co_nhat_ky";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   if (!cfg) return loi(503, "chua_cau_hinh");
   const token = await layToken();
   if (!token) return loi(401, "khong_dang_nhap");
-  const r = await docDanhSach(new Rest(cfg, token), term);
+  const r = await docDanhSach(new Rest(cfg, token, goiCoNhatKy()), term);
   if (!r.ok || !r.data) {
     const e = r.errors[0] ?? { code: "loi_chung", params: {} };
     if (MA_HTTP[e.code] === 403) ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/danh-sach/[term]" });
