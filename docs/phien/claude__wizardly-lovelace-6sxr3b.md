@@ -21,8 +21,8 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
 - XT1, GV1, TH1, BN1 and NC1 are merged. No item of this planner session is in progress. main is at 52d97bd8, CI green, Vercel deployed.
 - PR 188 was merged at 1a810c96, after other sessions merged their branches (GL4, PM1 to PM3, GL8) into it. The UI PASS was for 2769f76e; `ui.css` and
   the lich page changed after it and were not audited again.
-- Read-only check of the main Neon branch on 2026-12-26: NC1 is NOT there (no `term_ngay_nghi`). TIEN_DO also lists GL3, GL5, GL6 and GL4 as not run.
-  Order by file name: GL3, GL5, NC1, GL6, GL4. Until NC1 runs, the days-off section stays hidden.
+- Read-only check of the main Neon branch on 2026-12-26: NC1 is NOT there (no `term_ngay_nghi`). GL3, GL4, GL5 and GL6 ARE there,
+  although TIEN_DO still says not run. NC1 is the only open one found. Until it runs, the days-off section stays hidden.
 
 ## Sessions
 - TH1 coder: session_01YVAyu4BDadkJipZVPXrvdf
@@ -45,7 +45,7 @@ the screens. Truong, 2026-12-23: «mở phiên sonnet làm nhé, bạn chịu tr
    Also seen: the attendance table squeezes long club names at 360 px; the result banner does not name its term when a newer term is running.
 
 ## Needs Truong
-- Approve running the open migrations on Neon (test branch first).
+- Approve running the NC1 migration on Neon (test branch first).
 - Switch the club preview on in the term page before OPEN. Try the new pages with real teachers and students.
 
 ## Files touched
