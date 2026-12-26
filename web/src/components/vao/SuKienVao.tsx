@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
+import { TIEN_TO } from "@/lib/bao_mat/ten_cookie";
 import { COOKIE_SU_KIEN_VAO } from "@/lib/ma_ca_nhan/cookie";
 
 /**
@@ -9,8 +10,10 @@ import { COOKIE_SU_KIEN_VAO } from "@/lib/ma_ca_nhan/cookie";
  */
 export default function SuKienVao() {
   useEffect(() => {
-    if (!document.cookie.split("; ").includes(`${COOKIE_SU_KIEN_VAO}=1`)) return;
-    document.cookie = `${COOKIE_SU_KIEN_VAO}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
+    const co = document.cookie.split("; ");
+    const ten = [COOKIE_SU_KIEN_VAO, COOKIE_SU_KIEN_VAO.slice(TIEN_TO.length)].filter((t) => co.includes(`${t}=1`));
+    if (!ten.length) return;
+    for (const t of ten) document.cookie = `${t}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
     // PostHog tải sau khi trang hiện: đợi một chút để sự kiện không bị bỏ.
     const h = setTimeout(() => ghiSuKien("vao_ma_thanh_cong"), 1500);
     return () => clearTimeout(h);

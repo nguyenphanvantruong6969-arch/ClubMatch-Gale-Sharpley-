@@ -75,6 +75,10 @@
       "title": "Sign in",
       "description": "Sign in to ClubMatch with an account, a 6-digit email code or your personal code."
     },
+    "/sessions": {
+      "title": "Open sessions",
+      "description": "Open sessions of your ClubMatch account."
+    },
     "/sign-out": {
       "title": "Sign out",
       "description": "Sign out of ClubMatch on this device."
@@ -377,7 +381,7 @@
       },
       {
         "title": "Cookies and storage on your device",
-        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_ngon_ngu: remembers the language you chose (VI or EN). Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• On https pages, the four cookies cm_ma_moi, cm_theme, cm_ngon_ngu and cm_dong_y carry __Host- at the start of their name.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
+        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_ngon_ngu: remembers the language you chose (VI or EN). Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• On the https site, the name of every cm_* cookie above also starts with __Host-.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
       },
       {
         "title": "With an account: what we collect and why",
@@ -1801,6 +1805,7 @@
     "noCaptcha": "The anti-bot check is not set up on this server.",
     "noSchool": "Signed in as {email}, but this account does not belong to a school yet. Enter the school's invite code.",
     "signOutTitle": "Sign out",
+    "xemPhien": "See open sessions",
     "signOutLede": "Sign out on this device.",
     "signOut": "Sign out",
     "nhapMaMoi": "Enter an invite code",
@@ -2599,6 +2604,7 @@
       "co_hoi_2_roi_clb": "Some students left your club through \"Second chance\" ({hocKy}). The club list is updated.",
       "co_hoi_2_vao_clb": "New students joined your club through \"Second chance\" ({hocKy}). The club list is updated.",
       "co_hoi_2_con": "The student moved to a new club through \"Second chance\" ({hocKy}).",
+      "cach_dang_nhap_moi": "A new way to sign in was added to this account. If the owner did not do this, end the other sessions from the Sign out page and tell the school.",
       "dang_nhap_thiet_bi_moi": "Someone just signed in with your code on a new device. If this was not you, tell your school admin right away so they can change the code.",
       "ban_can_su": "You were given an officer role in your club ({hocKy}).",
       "nhap_thong_bao_clb": "A club officer sent an announcement draft for approval ({hocKy}).",
@@ -4124,5 +4130,18 @@
     "daQua": "Past days off",
     "soDot": "{n, plural, one {# period} other {# periods}}",
     "tenViDu": "Example: Lunar New Year"
+  },
+  "phienMo": {
+    "tieuDe": "Open sessions",
+    "moTa": "Places where this account is signed in.",
+    "phienNay": "This session",
+    "tu": "Signed in {luc}",
+    "dong": "End session",
+    "dongHet": "End all other sessions",
+    "daDong": "Ended. That place will need to sign in again within about 15 minutes.",
+    "loi": "Not ended yet. Try again.",
+    "loiDoc": "The list did not load. Reload the page.",
+    "dangNhapLai": "To see and end sessions, sign out and sign in again.",
+    "toiDangXuat": "Go to sign out"
   }
 }
