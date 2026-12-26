@@ -21,7 +21,7 @@ Tự đối chiếu ngày 26/12/2026. Không phải chứng nhận. `Có`: đang
 | PW.7 | Soát mã | Có | CodeQL trên PR, `GL3_DOT_2_HAM_VA_DANG_NHAP.md` |
 | PW.8 | Kiểm thử mã chạy | Có | vitest, pytest, ma trận RLS |
 | PW.9 | Cấu hình mặc định an toàn | Có | `web/next.config.ts`, RLS bật trên mọi bảng |
-| RV.1 | Tìm lỗ hổng liên tục | Một phần | quét mỗi đêm và mỗi PR; chưa có nơi người ngoài báo lỗi |
+| RV.1 | Tìm lỗ hổng liên tục | Một phần | quét mỗi đêm và ở PR đụng web; chưa có nơi người ngoài báo lỗi |
 | RV.2 | Đánh giá và vá | Có | thời hạn trong `THU_VIEN.md` |
 | RV.3 | Tìm nguyên nhân gốc | Một phần | ghi trong `CHANGELOG.md`; chưa có mẫu phân tích |
 
@@ -60,7 +60,7 @@ Tự đối chiếu ngày 26/12/2026. Không phải chứng nhận. `Có`: đang
 | A.8.30 | Phát triển thuê ngoài | Ngoài phạm vi | |
 | A.8.31 | Tách môi trường | Một phần | bản xem trước chưa tách khỏi bản chính |
 | A.8.32 | Quản lý thay đổi | Một phần | PR và CI; luật nhánh chưa bắt buộc |
-| A.8.33 | Dữ liệu kiểm thử | Có | dữ liệu mô phỏng |
+| A.8.33 | Dữ liệu kiểm thử | Một phần | test dùng dữ liệu mô phỏng; bản xem trước dùng chung cơ sở dữ liệu với bản chính |
 | A.8.34 | Bảo vệ hệ thống khi đánh giá | Chưa | chưa có đợt đánh giá |
 
 Nhóm 5 đến 7 của Phụ lục A (tổ chức, con người, vật lý) không đối chiếu: đó là việc của một tổ chức.

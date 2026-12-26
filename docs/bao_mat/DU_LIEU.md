@@ -30,5 +30,5 @@ Việc tự xoá theo bảng thời hạn đang tắt (`DON_DU_LIEU` chưa bật
 
 ## Tối thiểu hoá khi xử lý (ASVS 11.7.2)
 - Truy vấn chỉ chọn cột cần; mã cá nhân không được lưu, chỉ bản băm; danh sách mã chỉ hiện 4 ký tự cuối.
-- Gói tự kiểm và bản xuất nghiên cứu khử định danh trước khi rời cơ sở dữ liệu; động cơ xếp nhận mã ẩn danh khi đóng gói tự kiểm.
+- Bản xuất nghiên cứu khử định danh ngay trong cơ sở dữ liệu. Gói tự kiểm khử định danh trong hàm Python (hàm này nhận dữ liệu thật) trước khi được lưu.
 - Dữ liệu trong bộ nhớ của hàm chỉ tồn tại trong một yêu cầu; chưa có biện pháp xoá bộ nhớ chủ động.

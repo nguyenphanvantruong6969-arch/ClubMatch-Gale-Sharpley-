@@ -45,7 +45,7 @@ def test_moi_bi_mat_trong_ma_co_trong_danh_muc():
 
 
 MAT_MA = re.compile(r"createHash|createHmac|scrypt\(|pbkdf2|subtle\.|randomBytes|randomUUID|getRandomValues|timingSafeEqual"
-                    r"|setVapidDetails|hashlib\.|secrets\.(?:token_|choice|rand|compare)|hmac\.compare|hmac\.new")
+                    r"|createCipher|createSign|generateKeyPair|from hashlib import|from secrets import|setVapidDetails|hashlib\.|secrets\.(?:token_|choice|rand|compare)|hmac\.compare|hmac\.new")
 
 
 def test_moi_cho_dung_mat_ma_co_trong_kiem_ke():
