@@ -12,7 +12,7 @@ Mô tả hệ thống ngày 26/12/2026.
 | `X-Frame-Options`, `frame-ancestors` | chống nhúng trang | mất lớp phòng thủ này |
 | `Cross-Origin-Opener-Policy` | cách ly cửa sổ | mất lớp phòng thủ này |
 
-Cách xử lý đã chọn: ứng dụng không dò trình duyệt, không cảnh báo và không chặn. Quyền và kiểm dữ liệu nằm ở máy chủ nên trình duyệt cũ không mở thêm quyền; phần mất là bảo vệ cho chính người dùng trình duyệt đó. Việc cảnh báo trình duyệt quá cũ (ASVS 3.7.5) chưa làm.
+Cách xử lý (ASVS 3.7.5): trình duyệt cũ thấy một lời nhắc cập nhật ở đầu mọi trang; ứng dụng không chặn. Dấu hiệu "cũ" là không có hàm màu `color-mix()` của CSS (trước Chrome 111, Safari 16.2, Firefox 113); đó là dấu hiệu theo tuổi trình duyệt, không dò từng cơ chế trong bảng. Lời nhắc hiện bằng CSS nên không cần script. Bấm "Đã hiểu" thì ẩn 30 ngày (cookie `cm_trinh_duyet`). Quyền và kiểm dữ liệu nằm ở máy chủ nên trình duyệt cũ không mở thêm quyền.
 
 ## Tài nguyên nạp từ ngoài và quyết định không dùng SRI
 CSP dùng nonce với `strict-dynamic`: danh sách máy chủ không giới hạn nguồn script, một script đã được tin có thể nạp thêm script khác.

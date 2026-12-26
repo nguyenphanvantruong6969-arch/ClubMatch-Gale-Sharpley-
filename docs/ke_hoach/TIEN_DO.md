@@ -554,4 +554,5 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô D (web: thu quyền thừa goi_tu_kiem) | xong: PR #222 đã gộp | 2026-12-26 | web/neon/migrations/20261229130000_av1_goi_tu_kiem_quyen.sql | tests/test_av1_quyen_bang.py | |
 | AV1 lô D (web: ghi sự kiện bảo mật) | xong: PR #223 đã gộp | 2026-12-26 | web/src/lib/bao_mat/nhat_ky_bao_mat.ts, docs/bao_mat/NHAT_KY.md | web/tests/av1d_nhat_ky.test.ts | |
 | AV1 lô D (web: mức 3, đối chiếu SSDF và ISO 27001) | xong: PR #224 đã gộp | 2026-12-26 | docs/bao_mat/ | tests/test_av1_tai_lieu.py | |
-| AV1 lô D (web, CI: verify-full khi sao lưu, ghi lỗi lớp kiểm soát) | đang: PR mở | 2026-12-26 | .github/sao_luu_kiem.py, .github/workflows/sao-luu.yml, web/src/lib/auth/ | tests/test_a6_sao_luu.py | |
+| AV1 lô D (web, CI: verify-full khi sao lưu, ghi lỗi lớp kiểm soát) | xong: PR #225, #226 đã gộp | 2026-12-26 | .github/sao_luu_kiem.py, .github/workflows/sao-luu.yml, web/src/lib/auth/ | tests/test_a6_sao_luu.py | |
+| AV1 lô D (web: nhắc trình duyệt cũ) | đang: PR mở, chờ Truong duyệt chữ | 2026-12-26 | web/src/components/CanhTrinhDuyet.tsx | web/tests/av1d_trinh_duyet.test.ts | |

@@ -1112,3 +1112,10 @@
 
 /* NF2: nội dung thông báo CLB giữ xuống dòng của người viết */
 .giu-dong { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* AV1 (ASVS 3.7.5): để NGOÀI mọi @layer, vì trình duyệt cũ bỏ cả khối @layer. Trình duyệt có color-mix()
+   (Chrome 111, Safari 16.2, Firefox 113 trở lên) không thấy lời nhắc. */
+.canh-cu { display: block; margin: 0; padding-block: 0.5rem; background: var(--surface-2); color: var(--text); }
+.canh-cu .wrap { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; }
+.canh-cu p { margin: 0; max-inline-size: none; }
+@supports (color: color-mix(in srgb, red, blue)) { .canh-cu { display: none; } }

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): nhắc cập nhật trình duyệt quá cũ (ASVS 3.7.5)
+
+- Trình duyệt không có `color-mix()` thấy một lời nhắc ở đầu trang (chỉ bằng CSS); bấm "Đã hiểu" thì ẩn 30 ngày. Thêm cookie `cm_trinh_duyet` vào mục cookie của chính sách quyền riêng tư (VI, EN).
+- `web/src/components/CanhTrinhDuyet.tsx`, `web/src/lib/giao_dien/trinh_duyet{,_actions}.ts`, `web/src/app/[locale]/layout.tsx`, `globals.css`, `web/messages`.
+- Tests: `web/tests/av1d_trinh_duyet.test.ts`.
+
 ## 2026-12-26 — AV1 lô D (web): thời gian chờ cho lời gọi ra ngoài
 
 - Turnstile, đổi token, kiểm phiên: 10 giây; gọi hàm xuất Sổ nhập: 28 giây (`web/src/lib/bao_mat/han_cho.ts`). Trước đó chờ tới khi hàm Vercel hết hạn. Lỗi do quá giờ đi vào nhánh lỗi có sẵn.
