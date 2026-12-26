@@ -29,6 +29,10 @@ Chỉ nói "đạt mức N" khi mọi yêu cầu của mức đó và các mức
 | 11.7.1, 13.3.3 | Mã hóa toàn bộ bộ nhớ, khóa nằm trong mô-đun riêng | Tùy Vercel và Neon; có thể phải đổi gói hoặc thêm dịch vụ |
 | 12.1.5 | Encrypted Client Hello | Vercel tự bật khi có thể; tên máy hiện tại chưa thấy |
 
+## Hạn phiên đăng nhập (7.1, 7.3)
+
+Phiên sống tối đa 30 ngày và hết hạn sau 7 ngày không dùng (`web/src/lib/auth/han_phien.ts`). Lý do: học sinh và giáo viên dùng theo đợt đăng ký vài tuần, trên máy cá nhân; đăng nhập lại mỗi tháng một lần là chấp nhận được, còn phiên bỏ quên trên máy dùng chung không sống quá một tuần. Đây là con số mặc định, Truong đổi được.
+
 Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phép CC BY-SA 4.0 (`yeu_cau` giữ nguyên văn tiếng Anh).
 
 ## Số đếm (cập nhật sau lô B, ngày 26/12/2026)
@@ -36,9 +40,9 @@ Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phé
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 29 | 7 | 12 | 15 | 7 | 0 | 0 | 70 |
-| 2 | 53 | 6 | 42 | 39 | 43 | 0 | 0 | 183 |
+| 2 | 53 | 6 | 42 | 40 | 42 | 0 | 0 | 183 |
 | 3 | 17 | 1 | 20 | 17 | 37 | 0 | 0 | 92 |
-| Cộng | 99 | 14 | 74 | 71 | 87 | 0 | 0 | 345 |
+| Cộng | 99 | 14 | 74 | 72 | 86 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 

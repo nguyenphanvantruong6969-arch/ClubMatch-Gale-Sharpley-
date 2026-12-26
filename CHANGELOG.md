@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô C (web): hạn phiên đăng nhập
+
+- Phiên quá 30 ngày hoặc bỏ không quá 7 ngày bị xoá bởi việc chạy theo lịch. Một hằng: `web/src/lib/auth/han_phien.ts`. Migration `20261229100000_av1_han_phien.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_han_phien.py`, `web/tests/av1c_han_phien.test.ts`.
+
 ## 2026-12-26 — AV1 (web): cookie đường vào bằng mã mang `__Host-`
 
 - `cm_tb`, `cm_goi_y_gan`, `cm_gan_loi`, `cm_su_kien_vao` đặt dưới tên `__Host-`; tên cũ còn đọc được và được xoá; thiết bị đã biết được chuyển sang tên mới ở lần vào kế tiếp. Mục cookie của chính sách quyền riêng tư (VI, EN) sửa theo.
