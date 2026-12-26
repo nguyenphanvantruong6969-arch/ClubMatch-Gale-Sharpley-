@@ -534,3 +534,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 (web: OWASP ASVS 5.0 mức 3) | đang: xong lô A (soát), chờ phiên điều phối soát trước khi làm B, C, D | 2026-12-26 | docs/bao_mat/ASVS_5_0.csv, docs/bao_mat/CHUAN.md, docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md | tests/test_av1_asvs.py |
 | AV1 lô B (web: ASVS, mã và cấu hình) | đang: đợt đầu xong, còn mục B chưa sửa | 2026-12-26 | web/next.config.ts, web/src/lib/bao_mat, web/neon/migrations/20261228100000_av1_sha256.sql | web/tests/av1b_bao_mat.test.ts, tests/test_av1_sha256.py |
 | AV1 lô B đợt ba (web: CSP mọi phản hồi, dọn trang khi phiên hết) | đang: còn mục B chưa sửa | 2026-12-26 | web/next.config.ts, web/src/components/CanhPhien.tsx | web/tests/av1b2_bao_mat.test.ts |
+| AV1 lô B đợt bốn (web: tham gia bằng mã đã nhớ bằng nút) | đang: còn mục B chưa sửa | 2026-12-26 | web/src/app/[locale]/join, web/src/app/[locale]/sign-in/page.tsx | web/tests/av1b3_ma_moi.test.ts |

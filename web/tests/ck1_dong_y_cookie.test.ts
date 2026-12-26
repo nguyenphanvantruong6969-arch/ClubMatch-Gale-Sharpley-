@@ -75,7 +75,9 @@ describe("CK1: quy tắc đồng ý cookie, hàng loạt tình huống", () => {
     expect(https).toContain("Secure");
     expect(https).not.toContain("HttpOnly");
     expect(ghiDongY(d, false)).not.toContain("Secure");
-    expect(xoaDongY(true)).toContain("Max-Age=0");
+    for (const s of xoaDongY(true)) expect(s).toContain("Max-Age=0");
+    expect(xoaDongY(true).map((s) => s.split("=")[0])).toEqual([`__Host-${TEN_COOKIE_DONG_Y}`, TEN_COOKIE_DONG_Y]);
+    expect(xoaDongY(false)).toHaveLength(1);
     expect(maHoaDongY(d)).toBe(`v${PHIEN_BAN_DONG_Y}.pt0.t${t}`);
   });
 });

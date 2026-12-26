@@ -1,7 +1,6 @@
 import { useTranslations } from "@/i18n/dich";
 import { cookies } from "next/headers";
 import { getLocale } from "next-intl/server";
-import { redirect as nextRedirect } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -30,15 +29,10 @@ export default async function Page({
   const { auth_error, tu } = await searchParams;
 
   let user = await currentUser();
-  // B9: mã mời đã nhớ (cookie) được dùng ngay cả khi người dùng đã có cổng; route xoá cookie rồi quay lại trang này.
-  if (user && user.portal && chuanHoaMaMoi(docMaNho(await cookies()) ?? "")) {
-    nextRedirect(`/api/moi/dung-ma?locale=${locale}`);
-  }
+  // B9 + AV1: còn mã mời đã nhớ thì sang trang Tham gia (trang đó điền sẵn và bỏ cookie), kể cả khi đã có cổng.
+  if (user && chuanHoaMaMoi(docMaNho(await cookies()) ?? "")) redirect({ href: "/join", locale });
   if (user && !user.portal) {
-    // A7: vừa đăng nhập mà chưa thuộc trường nào. Có mã mời đang chờ (từ trang tham gia) thì quay lại đó;
-    // không thì nhận danh sách trường đã nhập sẵn cho email này (nếu có) rồi đọc lại cổng.
-    const ma = chuanHoaMaMoi(docMaNho(await cookies()) ?? "");
-    if (ma) redirect({ href: { pathname: "/join", query: { ma } }, locale });
+    // A7: vừa đăng nhập mà chưa thuộc trường nào: nhận danh sách trường đã nhập sẵn cho email này (nếu có) rồi đọc lại cổng.
     const p = await layPhien();
     if (!("loi" in p)) {
       const r = await thamGia(p.rest, null);

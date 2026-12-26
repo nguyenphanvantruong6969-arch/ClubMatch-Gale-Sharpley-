@@ -43,9 +43,10 @@ export function ghiDongY(d: DongYCookie, https: boolean): string {
   return `${tenCookie(TEN_COOKIE_DONG_Y, https)}=${maHoaDongY(d)}; Path=/; Max-Age=${HAN_GIAY}; SameSite=Lax${https ? "; Secure" : ""}`;
 }
 
-/** Chuỗi xoá cookie đồng ý (dùng khi muốn hỏi lại từ đầu). */
-export function xoaDongY(https: boolean): string {
-  return `${tenCookie(TEN_COOKIE_DONG_Y, https)}=; Path=/; Max-Age=0; SameSite=Lax${https ? "; Secure" : ""}`;
+/** Chuỗi xoá cookie đồng ý (hỏi lại từ đầu): cả tên mới và tên cũ, để bản cũ không được đọc lại. Ghi lần lượt từng chuỗi. */
+export function xoaDongY(https: boolean): string[] {
+  const het = (ten: string) => `${ten}=; Path=/; Max-Age=0; SameSite=Lax${https ? "; Secure" : ""}`;
+  return [...new Set([tenCookie(TEN_COOKIE_DONG_Y, https), TEN_COOKIE_DONG_Y])].map(het);
 }
 
 /** Được tải công cụ đo lường không: phải có đồng ý còn hạn VÀ trình duyệt không gửi tín hiệu "không theo dõi". */

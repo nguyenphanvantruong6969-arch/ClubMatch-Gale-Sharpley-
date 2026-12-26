@@ -20,6 +20,12 @@ export async function nhoMaRoiDangNhap(f: FormData) {
   redirect(signIn);
 }
 
+/** AV1: trang Tham gia đã điền mã đã nhớ vào ô thì bỏ cookie. Chỉ khi đã đăng nhập, để mã còn qua được lượt đăng nhập. */
+export async function quenMaNhoAction() {
+  if ("loi" in (await layPhien())) return;
+  xoaMaNho(await cookies());
+}
+
 /** A7: dùng mã mời. Vào thẳng thì về trang đăng nhập (trang đó đưa vào đúng cổng); chờ duyệt thì báo ở trang này. */
 export async function thamGiaAction(f: FormData) {
   const { join, signIn } = boi(f);

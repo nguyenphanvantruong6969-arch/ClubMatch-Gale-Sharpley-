@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô B đợt bốn (web): tham gia bằng mã đã nhớ phải bấm nút
+
+- Gỡ `GET /api/moi/dung-ma`. Người đã đăng nhập còn mã mời đã nhớ được đưa tới trang Tham gia, mã điền sẵn, bấm nút để tham gia; trang bỏ cookie sau khi đã cầm mã.
+- Xoá lựa chọn đồng ý cookie thì xoá cả tên cũ lẫn tên mới. Mục cookie của chính sách ghi thêm tiền tố `__Host-`.
+- Tests: `web/tests/av1b3_ma_moi.test.ts`.
+
 ## 2026-12-26 — AV1 lô B đợt ba (web): CSP cho mọi phản hồi, trang cổng tự dọn khi phiên hết
 
 - CSP tối thiểu cho tệp tĩnh, service worker, trang mất mạng, chuyển hướng, 405 và phản hồi lỗi của `/api/media`.

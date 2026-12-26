@@ -4,61 +4,12 @@ import en from "../messages/en.json";
 import vi from "../messages/vi.json";
 import type { Kq, Rest } from "../src/lib/db/rest";
 import { luuTenMien } from "../src/lib/thanh_vien/du_lieu";
-import { dungMaDaLuu } from "../src/lib/thanh_vien/dung_ma";
 import { LOAI_BIET } from "../src/lib/thong_bao/du_lieu";
 
+// F2/B9 (mã mời đã nhớ): từ AV1 dùng nút trên trang Tham gia, kiểm ở tests/av1b3_ma_moi.test.ts.
 const doc = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf-8");
 const ok = <T,>(data: T): Kq<T> => ({ ok: true, data, errors: [] });
 const loi = (code: string): Kq<never> => ({ ok: false, data: null, errors: [{ code, params: {} }] });
-
-describe("F2/B9: dùng mã mời đã nhớ trong cookie", () => {
-  function gia(cookie: string | undefined, kq: Kq<{ vao: { org: string; role: string; status: "active" | "pending" | "left" }[] }>) {
-    const nhat = { xoa: 0, goi: [] as string[], thuTu: [] as string[] };
-    return {
-      nhat,
-      d: {
-        doc: () => cookie,
-        xoa: () => { nhat.xoa++; nhat.thuTu.push("xoa"); },
-        thamGia: async (ma: string) => { nhat.goi.push(ma); nhat.thuTu.push("goi"); return kq; },
-      },
-    };
-  }
-  it("không có cookie: không làm gì", async () => {
-    const g = gia(undefined, ok({ vao: [] }));
-    expect(await dungMaDaLuu(g.d)).toEqual({ loai: "khong_co" });
-    expect(g.nhat.xoa).toBe(0);
-    expect(g.nhat.goi).toEqual([]);
-  });
-  it("mã tốt: dùng mã đã chuẩn hoá, xoá cookie TRƯỚC khi gọi, vào thẳng", async () => {
-    const g = gia(" abcde fghij ", ok({ vao: [{ org: "o1", role: "student", status: "active" }] }));
-    expect(await dungMaDaLuu(g.d)).toEqual({ loai: "vao" });
-    expect(g.nhat.goi).toEqual(["ABCDEFGHIJ"]);
-    expect(g.nhat.thuTu).toEqual(["xoa", "goi"]);
-  });
-  it("chờ duyệt", async () => {
-    const g = gia("ABCDEFGHIJ", ok({ vao: [{ org: "o1", role: "student", status: "pending" }] }));
-    expect(await dungMaDaLuu(g.d)).toEqual({ loai: "cho" });
-  });
-  it("lỗi (kể cả bị khoá) vẫn xoá cookie và trả mã lỗi", async () => {
-    const g = gia("ABCDEFGHIJ", loi("qua_nhieu_lan_thu"));
-    expect(await dungMaDaLuu(g.d)).toEqual({ loai: "loi", code: "qua_nhieu_lan_thu", ma: "ABCDEFGHIJ" });
-    expect(g.nhat.xoa).toBe(1);
-  });
-  it("cookie sai dạng: xoá, không gọi CSDL", async () => {
-    const g = gia("xx", ok({ vao: [] }));
-    expect(await dungMaDaLuu(g.d)).toEqual({ loai: "loi", code: "ma_moi_sai", ma: "" });
-    expect(g.nhat.xoa).toBe(1);
-    expect(g.nhat.goi).toEqual([]);
-  });
-  it("trang đăng nhập xử lý cookie trước khi chuyển sang cổng của người đã có cổng", () => {
-    const s = doc("src/app/[locale]/sign-in/page.tsx");
-    const dung = s.indexOf("/api/moi/dung-ma");
-    const cong = s.indexOf("const portal = user?.portal");
-    expect(dung).toBeGreaterThan(0);
-    expect(dung).toBeLessThan(cong);
-    expect(s.slice(0, dung)).toMatch(/user\.portal && chuanHoaMaMoi/);
-  });
-});
 
 describe("F2/S4: tên miền email chỉ platform admin đổi", () => {
   function rest(laPa: boolean, patch: Kq<unknown[]> = ok([])) {

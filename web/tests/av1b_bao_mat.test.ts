@@ -1,6 +1,6 @@
 // AV1 lô B: các biện pháp ASVS sửa trong mã và cấu hình.
 import { describe, expect, it, vi } from "vitest";
-import { cungNguon, duocDungMaQuaGet } from "@/lib/bao_mat/nguon_goc";
+import { cungNguon } from "@/lib/bao_mat/nguon_goc";
 import { dungCsp } from "@/lib/bao_mat/csp";
 import { kiemNoiDung } from "@/lib/lam_bai/noi_dung_tep";
 import { xuLyLamBai } from "@/lib/lam_bai/api";
@@ -23,17 +23,6 @@ describe("3.5.1 cùng nguồn cho route POST dùng cookie", () => {
     expect(cungNguon(yc({ "sec-fetch-site": "cross-site", origin: G }))).toBe(false);
     expect(cungNguon(yc({ "sec-fetch-site": "same-site" }))).toBe(false);
     expect(cungNguon(yc({}))).toBe(false);
-  });
-});
-
-describe("3.5.3 đường GET có đổi dữ liệu", () => {
-  const get = (h: Record<string, string>) => new Request(`${G}/api/moi/dung-ma`, { headers: h });
-  it("nhận chuyển trang (kể cả về từ Google) và gọi cùng nguồn, từ chối tải tài nguyên từ trang khác", () => {
-    expect(duocDungMaQuaGet(get({}))).toBe(true); // trình duyệt cũ không gửi Sec-Fetch
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" }))).toBe(true);
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "same-origin", "sec-fetch-mode": "cors", "sec-fetch-dest": "empty" }))).toBe(true);
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "no-cors", "sec-fetch-dest": "image" }))).toBe(false);
-    expect(duocDungMaQuaGet(get({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "navigate", "sec-fetch-dest": "iframe" }))).toBe(false);
   });
 });
 

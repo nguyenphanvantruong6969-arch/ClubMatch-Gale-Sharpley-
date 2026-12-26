@@ -20,6 +20,11 @@ This repo is PUBLIC: describe gaps in general terms only. Reply to Truong in Vie
 - Not verified: headers on the live Vercel site (parent measures after deploy); Neon /token 401 on the real service
   (tests use a fake); real Blob upload with the magic-byte check.
 
+## Branch claude/av1b3-ma-cau-hinh (stacked on this one)
+- Parent decisions: state-changing GET removed (join by button); xoaDongY clears both names; policy names updated.
+- #202 is now inside combined PR #207: do not push to #202. When the parent says #207 is on main, merge main once
+  into the lot B branch, finish the vao cookie rows, point #204 at main.
+
 ## Decisions and gotchas
 - The parent session (session_01YVAyu1mUWtyXB18NTvNPXo) coordinates and merges. Report with send_message. Never merge.
 - Do NOT push to #204 unless its CI is red.
