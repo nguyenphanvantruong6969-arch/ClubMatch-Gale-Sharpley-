@@ -16,3 +16,4 @@ Sau mỗi lần chạy, chép dòng trong Summary vào bảng dưới (mới nh�
 
 | Ngày | Bản sao lưu | Tuổi bản (ngày) | Thời gian khôi phục (giây) | Số bảng | Tổng dòng | Kết quả |
 |---|---|---:|---:|---:|---:|---|
+| 2026-12-26 | sao-luu-2026-12-26 | 0 | 10 | 75 | 8 | DAT |

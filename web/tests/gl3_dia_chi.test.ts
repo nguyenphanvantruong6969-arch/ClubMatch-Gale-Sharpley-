@@ -14,6 +14,8 @@ function* tep(d: string): Generator<string> {
 }
 
 it("mã nguồn không dẫn tới clubmatch.vercel.app", () => {
-  const sai = [...tep(SRC)].filter((p) => readFileSync(p, "utf8").includes("https://clubmatch.vercel.app"));
+  // So đúng tên máy, không so chuỗi con của địa chỉ.
+  const tenMay = (s: string) => [...s.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1].toLowerCase());
+  const sai = [...tep(SRC)].filter((p) => tenMay(readFileSync(p, "utf8")).some((h) => h === "clubmatch.vercel.app"));
   expect(sai.map((p) => relative(SRC, p))).toEqual([]);
 });
