@@ -176,15 +176,21 @@ async function bangTrinhDuyet() {
         for (const x of CONG_KHAI) {
           // Đã đăng nhập thì trang Đăng nhập tự chuyển đi ngay trong trình duyệt; trang đích đã được đo ở vòng cổng bên dưới.
           if (phien && x.en === "/en/sign-in") continue;
-          await n.p.goto(GOC + x[lang], { waitUntil: "load" });
           const do_ = async () => {
-            await n.p.locator("h1").first().waitFor();
-            if (phien) await coTaiKhoan(n.p);
-            return tran(n.p);
+            // Mỗi địa chỉ một thẻ mới: chuyển hướng muộn của trang trước không ngắt được lần mở trang sau.
+            const p = await n.p.context().newPage();
+            try {
+              await p.goto(GOC + x[lang], { waitUntil: "load" });
+              await p.locator("h1").first().waitFor();
+              if (phien) await coTaiKhoan(p);
+              return await tran(p);
+            } finally {
+              await p.close();
+            }
           };
-          // Vài trang chuyển hướng sau khi tải (vd. /super), làm hỏng lần đo đang chạy: đợi trang đích rồi đo lại một lần.
+          // Trang tự chuyển hướng sau khi tải (vd. /super) có thể làm hỏng lần đo: đo lại một lần.
           // Không chờ mạng lặng: Turnstile và PostHog (có khoá trên CI) giữ mạng bận mãi.
-          const du = await do_().catch(async () => { await n.p.waitForLoadState("load"); return do_(); });
+          const du = await do_().catch(do_);
           if (du > 0) ds.push(`${x[lang]} (+${du}px)`);
         }
         can(ds.length === 0, `[${ten}] ${phien ? "đã đăng nhập" : "khách"}: ${CONG_KHAI.length} trang công khai không tràn ngang${ds.length ? `: ${ds.join(", ")}` : ""}`);
