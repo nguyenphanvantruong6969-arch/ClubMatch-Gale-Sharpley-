@@ -49,6 +49,14 @@ beforeEach(() => {
 });
 
 describe("phiên đang mở", () => {
+  it("lời báo đã đóng (en) nói khoảng 15 phút", async () => {
+    const m = (await import("../messages/en.json")).default;
+    expect(m.phienMo.daDong).toContain("15");
+  });
+  it("lời báo đã đóng (vi) nói khoảng 15 phút", async () => {
+    const m = (await import("../messages/vi.json")).default;
+    expect(m.phienMo.daDong).toContain("15");
+  });
   it("tên thiết bị chỉ lấy loại trình duyệt và hệ điều hành", () => {
     expect(tenThietBi(UA)).toBe("Chrome, Windows");
     expect(tenThietBi("node")).toBeNull();
@@ -68,6 +76,12 @@ describe("phiên đang mở", () => {
     expect(dong[0].querySelector("button")).toBeNull();
     expect(dong[1].querySelector('input[name="id"]')?.getAttribute("value")).toBe("s2");
     expect(h.querySelectorAll("button.btn-primary")).toHaveLength(1);
+  });
+  it("không nhận ra thiết bị thì chỉ có giờ đăng nhập, không có dòng thiết bị", async () => {
+    const dong = [...(await ve()).querySelectorAll("li")];
+    expect(dong[0].querySelector(".notice-text")?.textContent).toBe("Chrome, Windows");
+    expect(dong[1].querySelector(".notice-text")?.textContent).toBe("tu");
+    expect(dong[1].textContent).not.toContain("thietBiLa");
   });
   it("đăng nhập đã lâu thì không hỏi danh sách (dịch vụ từ chối phiên cũ), chỉ nhắc đăng nhập lại", async () => {
     hienTai = { ...hienTai, createdAt: phut(60 * 30) };

@@ -76,10 +76,10 @@ function thuCachMoi(t: ThuCanGui, trangChu: string): { tieuDe: string; van: stri
     t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Xin chào,",
     "",
     `Tài khoản ClubMatch của địa chỉ này vừa được thêm cách đăng nhập: ${cach}.`,
-    "Nếu chính chủ tài khoản đã làm thì không cần làm gì thêm. Nếu không, hãy đăng nhập, đóng các phiên khác ở trang dưới đây và báo cho nhà trường.",
+    "Nếu chính chủ tài khoản đã làm thì không cần làm gì thêm. Nếu không, hãy đăng nhập và đóng các phiên khác ở trang dưới đây. Đóng phiên chưa gỡ được cách đăng nhập đó, nên hãy báo cho nhà trường.",
     `Phiên đang mở: ${lienKet}`,
     "",
-    "A new way to sign in was added to your ClubMatch account. If this was not you, sign in, end the other sessions at the link above and tell your school.",
+    "A new way to sign in was added to your ClubMatch account. If this was not you, sign in and end the other sessions at the link above. Ending sessions does not remove the new sign-in method, so tell your school.",
   ];
   const html = dong
     .map((d) => (d === "" ? "<br>" : d.startsWith("Phiên đang mở: ") ? `<p>Phiên đang mở: <a href="${thoatHtml(lienKet)}">${thoatHtml(lienKet)}</a></p>` : `<p>${thoatHtml(d)}</p>`))

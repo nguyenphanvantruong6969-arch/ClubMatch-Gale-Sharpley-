@@ -14,6 +14,7 @@ describe("thư cách đăng nhập mới", () => {
     expect(n.van).toContain("https://x.test/phien-dang-nhap");
     expect(n.van).not.toContain("phiếu");
     expect(n.van).not.toContain("!");
+    expect(n.van).toContain("chưa gỡ được cách đăng nhập đó");
     expect(n.html).toContain('href="https://x.test/phien-dang-nhap"');
   });
   it("tên lạ của nhà cung cấp không được chép vào thư", () => {

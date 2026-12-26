@@ -37,6 +37,13 @@ describe("dọn phiên quá hạn", () => {
     expect((await GET(req())).status).toBe(500);
     expect(goi.some(([q]) => q.includes("av1_don_phien"))).toBe(true);
   });
+  it("thư tài khoản chỉ được giữ chỗ sau khi thư nhắc đã lấy xong, để không mất thư", async () => {
+    vi.stubEnv("BREVO_API_KEY", "khoa-gia");
+    vi.stubEnv("EMAIL_GUI_TU", "a@t.test");
+    await GET(req());
+    const ten = goi.map(([q]) => q);
+    expect(ten.findIndex((q) => q.includes("av1_bao_lien_ket"))).toBeGreaterThan(ten.findIndex((q) => q.includes("lay_thu_can_gui")));
+  });
   it("hàm chưa có thì lịch vẫn chạy xong", async () => {
     hongPhien = true;
     const res = await GET(req());

@@ -47,8 +47,9 @@ function Than({ ds, locale, duoc, hongDoc, kq }: { ds: Dong[]; locale: Locale; d
       {ds.length > 0 && <ul className="notice-list">
         {ds.map((d) => (
           <li key={d.id} className="notice-item">
-            <p className="notice-text">{d.thietBi ?? t.giu("thietBiLa")}</p>
-            <p className="note">{t.giu("tu", { luc: fmt(d.tu) })}</p>
+            {/* Không nhận ra thiết bị thì chỉ có giờ đăng nhập: không in dòng "không rõ" ở mọi phiên. */}
+            {d.thietBi && <p className="notice-text">{d.thietBi}</p>}
+            <p className={d.thietBi ? "note" : "notice-text"}>{t.giu("tu", { luc: fmt(d.tu) })}</p>
             {/* Phiên đang dùng không có nút đóng; chữ đứng đúng chỗ của nút. */}
             {d.nay && <p><strong>{t.giu("phienNay")}</strong></p>}
             {!d.nay && (

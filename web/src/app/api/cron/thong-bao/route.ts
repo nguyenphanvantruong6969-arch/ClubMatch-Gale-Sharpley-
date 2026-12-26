@@ -97,10 +97,12 @@ export async function GET(req: Request) {
     // LT2: tệp Blob của học sinh đã bị xoá hẳn (cũng chỉ khi DON_DU_LIEU=1).
     const tep = await xoaTepCho(sql as never, xoaBlobMedia(), process.env);
     const cfg = cauHinhThu(process.env);
-    // AV1: báo "có cách đăng nhập mới" (6.3.7). Không có cấu hình thư thì chỉ tạo thông báo trong ứng dụng (hạn mức 0).
-    const baoMat = await thuBaoMat(sql, cfg.ok ? tranNgay(process.env) : 0);
+    // AV1 (6.3.7): không có cấu hình thư thì chỉ tạo thông báo "có cách đăng nhập mới" trong ứng dụng (hạn mức 0).
+    if (!cfg.ok) await thuBaoMat(sql, 0);
     if (!cfg.ok) return tra(200, { ok: true, errors: [], data: { da_tao: daTao, loi_moi_het_han: hetHan, da_gui: 0, thieu: cfg.thieu, day: await dayThongBao(sql), ...don, ...tep, ...phien } });
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
+    // Giữ chỗ thư tài khoản SAU khi đã lấy xong thư nhắc: bước trước hỏng thì không thư nào bị đánh dấu rồi bỏ.
+    const baoMat = await thuBaoMat(sql, tranNgay(process.env));
     const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...(thu ?? [])]);
     if (hong.length) {
       await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
