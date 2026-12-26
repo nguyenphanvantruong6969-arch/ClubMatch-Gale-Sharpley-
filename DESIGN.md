@@ -430,7 +430,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20 and the spacing laws S1 to S12 are below.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20, the spacing laws S1 to S12 and the hierarchy laws H1 to H10 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -619,6 +619,48 @@ a measurement of facebook.com. Apple gives principles, and few numbers for web p
 because the example disappears while typing. Sources disagree: Apple allows a hint in the field together with a label; [NN/g](https://www.nngroup.com/articles/form-design-placeholders/) and GOV.UK advise against it.
 Truong asked for it (2026-12-26), so the example is never the only place a rule is written.
 
+### Hierarchy laws (PC2)
+Truong, 2026-12-26: the site looks stale and lacks visual hierarchy; he then gave a hierarchy instruction to improve and write down here. These laws make rule 2, rule 12 and L8 measurable.
+Sources, opened and read on that day: NN/g [Visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) (V) and
+[Principles of visual design](https://www.nngroup.com/articles/principles-visual-design/) (P). They are expert guidance, not experiments. Numbers marked † are chosen here.
+
+**Before any markup, write four lines** (in the protocol or the PR body): who reads the page and in which phase; the one thing they came to do; the one main action, or "none"; stops 1, 2 and 3 of the eye.
+If the four lines do not fit one page, it is two pages.
+
+| Law | Rule here | Check | Source |
+|---|---|---|---|
+| **H1. Three stops, in order** | The first screen leads the eye 1, 2, 3: what this is or how it stands, what to do, what supports it. DOM order is the same order. | A person who has not seen the page names the three stops after two seconds†. | V: each element is taken in "in the order of intended importance" |
+| **H2. Quiet the rest first** | To make one thing stand out, first mute, shrink or remove its neighbours. Only then make it larger. | A change that enlarges or bolds something names what became quieter in the same view. | V: "If everything is contrasted, then nothing stands out" |
+| **H3. Steps the eye can see** | Page title, section, row title and body are different sizes. A lower level never looks like the one above it. | Page to section at least 1.2 at 360 px and 1.5 at 1280 px†; section to row title at least 1.2†. No two heading levels on a page compute to the same size. | V, P: scale marks importance |
+| **H4. Few sizes, few big things** | One region uses at most three text sizes. At most two elements in a view are large. | Count the sizes in each region; count what is at Page size or above. | V: at most 3 sizes, at most 2 big elements |
+| **H5. Three voices of text** | Ink for what must be read, muted ink for support, clay for the action. No fourth. Green, gold and rust are statuses with a word (rule 2), not levels. | Text colors in a view without a status: at most three. | V: no more than 3 contrast variations; never color alone |
+| **H6. The value leads, its label follows** | «20» is stronger than «Học sinh». A deadline, a refusal or an unsent form is Figure size in ink, never muted. | No deadline, refusal or missing step inside `.muted`. | V: contrast shows importance |
+| **H7. Only the exception is loud** | In a list, healthy values are regular weight; the one that needs a decision is bold. «Không ai» under «Vắng nhiều» stays quiet, «3 học sinh» does not. | With all-healthy data, no value in the rows is bold. | V: as H2; rule 2 |
+| **H8. Three tiers of action** | Filled, then tonal, then text (section 5). At most one filled button per view, stricter than one per card. In repeated rows only the main action is clay; the other links are muted ink and keep their underline (rule 16). | At most one clay link per row; `gg2_nut_mau.test.ts`. | L5, L8 |
+| **H9. Rank survives the phone** | From 1280 to 360 px the order of importance does not change. The main action is on the first screen or in the bottom bar, and never apart from what it acts on. | At 360 × 640: stops 1 and 2 are visible without scrolling, or the action is in `.action-bar`. | S10, S12 |
+| **H10. Unequal things look unequal** | Boxes of equal size and weight say "equally important". Use them only when that is true, as for clubs to choose from. Otherwise size follows importance, or use rows. | No grid in which every box repeats icon, title, paragraph and button. | P: size signals rank; section 6 |
+
+**Order of tools.** Position, space, tone, weight, size, and color last. Use the first that is enough. More than two on one element is usually shouting.
+
+**Stops for the main pages.** A new page adds its row.
+
+| Page | 1 | 2 | 3 |
+|---|---|---|---|
+| Home (public) | Headline | Đăng nhập | Opened logo |
+| Student, registration open | Deadline and form state | The clubs of the day | Tiếp tục |
+| Student, result | Club name, or that there is no seat yet | The reason | The next option |
+| Teacher home, clubs running | Club name | Điểm danh | Who is often absent, only if someone is |
+| Admin home | The step in progress | Its button | What is still missing, with the number |
+| Admin term | Current phase | The button to the next phase | Clubs without a teacher |
+
+The page title is the frame of a portal page, not a stop: it may be the largest text because it says where the reader is.
+
+**Blur test.** Take a screenshot at 360 and 1280 px, light and dark, and blur it by 5 to 10 px (V). The filled button, or stop 1 when there is none, must still stand out; groups must
+still read as groups; no two neighbours may look equally heavy unless they are equal (H10). In Playwright: `document.body.style.filter = "blur(8px)"` before the screenshot.
+
+**Left out of the original instruction, on purpose:** a smaller caption size (`--text-xs`), because nothing goes below 15 px (rule 9); labels with wide letter spacing, because muted ink
+is enough; new token names, because section 2 already has a role for each; an outlined second button, because ours is tonal (PM1).
+
 ### Known gaps, measured on 2026-12-24
 Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delete a line when it is fixed.
 
@@ -653,7 +695,7 @@ the query of the same page still reloads it, so that no input from the old day o
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Spacing laws S1 to S12: hover every row, and look at 1280 px for an empty right third (S4, S7).
-- [ ] Squint test: exactly one thing stands out, and it is the right one.
+- [ ] Hierarchy laws H1 to H10: the four lines and the three stops are written down, and the blur test passes at 360 and 1280 px.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
 - [ ] Block scripts and press each kind of control: it reacts under 100 ms (L1). Load the page slowly: its own skeleton shows and nothing jumps (L18).
