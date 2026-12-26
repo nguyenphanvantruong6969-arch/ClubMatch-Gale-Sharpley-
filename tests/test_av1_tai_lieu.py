@@ -76,3 +76,15 @@ def test_bang_doi_chieu_du_muc():
             "PW.8", "PW.9", "RV.1", "RV.2", "RV.3"]
     iso = ["A.8.%d" % i for i in range(1, 35)]
     assert [m for m in ssdf + iso if "| %s |" % m not in tl] == []
+
+
+def test_khong_cho_nao_tat_kiem_chung_chi():
+    """12.3.2: client TLS của web và CI giữ kiểm chứng chỉ."""
+    xau = re.compile(r"rejectUnauthorized\s*:\s*false|NODE_TLS_REJECT_UNAUTHORIZED|verify\s*=\s*False|CERT_NONE|_create_unverified"
+                     r"|sslmode=(?:disable|allow|prefer)|\bcurl\b[^\n|]*\s(?:-k|--insecure)\b")
+    thay = []
+    for goc in (os.path.join("web", "src"), os.path.join("web", "api"), os.path.join("web", "scripts"), ".github"):
+        for thu_muc, con, tep in os.walk(os.path.join(GOC, goc)):
+            con[:] = [c for c in con if c not in ("_dong_co", "__pycache__", "node_modules")]
+            thay += [t for t in tep if t.endswith((".ts", ".tsx", ".mjs", ".py", ".yml")) and xau.search(_doc(thu_muc, t))]
+    assert thay == []
