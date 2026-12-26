@@ -551,4 +551,5 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | CI4 (CI chạy theo tệp đã đổi, chia nhỏ job web, chạy đủ mỗi đêm) | xong phần mã, chờ CI | 2026-12-26 | .github/pham_vi_ci.py, .github/chia_test.py, .github/workflows/tests.yml, .github/workflows/web.yml, CLAUDE.md | tests/test_ci2_pham_vi.py | cùng PR #211 |
 | AV1 lô D (web: mức 1, tài liệu bảo mật và CI) | xong: PR #218 đã gộp | 2026-12-26 | docs/bao_mat/, .github/workflows/web.yml, web/scripts/check-bundle-secrets.mjs | tests/test_av1_tai_lieu.py | |
 | AV1 lô C mục 2 (web: rời trường cuối thì đóng phiên; lỗi đóng phiên chỉ cảnh báo) | đang: PR sửa mở, Truong đã duyệt chạy migration sau khi gộp | 2026-12-26 | web/neon/migrations/20261229120000_av1_dong_phien_khi_roi.sql | tests/test_av1_dong_phien.py | |
-| AV1 lô D (web: thu quyền thừa goi_tu_kiem) | đang: PR mở | 2026-12-26 | web/neon/migrations/20261229130000_av1_goi_tu_kiem_quyen.sql | tests/test_av1_quyen_bang.py | |
+| AV1 lô D (web: thu quyền thừa goi_tu_kiem) | xong: PR #222 đã gộp | 2026-12-26 | web/neon/migrations/20261229130000_av1_goi_tu_kiem_quyen.sql | tests/test_av1_quyen_bang.py | |
+| AV1 lô D (web: ghi sự kiện bảo mật) | đang: PR mở | 2026-12-26 | web/src/lib/bao_mat/nhat_ky_bao_mat.ts, docs/bao_mat/NHAT_KY.md | web/tests/av1d_nhat_ky.test.ts | |

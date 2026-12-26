@@ -40,9 +40,9 @@ Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phé
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 35 | 7 | 12 | 11 | 5 | 0 | 0 | 70 |
-| 2 | 74 | 6 | 42 | 38 | 23 | 0 | 0 | 183 |
+| 2 | 74 | 6 | 42 | 41 | 20 | 0 | 0 | 183 |
 | 3 | 18 | 1 | 20 | 18 | 35 | 0 | 0 | 92 |
-| Cộng | 127 | 14 | 74 | 67 | 63 | 0 | 0 | 345 |
+| Cộng | 127 | 14 | 74 | 70 | 60 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 

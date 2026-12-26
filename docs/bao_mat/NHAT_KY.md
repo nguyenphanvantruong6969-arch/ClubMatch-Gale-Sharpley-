@@ -7,6 +7,7 @@ Mô tả hệ thống ngày 26/12/2026.
 | Ứng dụng (`audit_log`) | thao tác quản trị và thao tác đổi dữ liệu quan trọng: ai, làm gì, trên đâu, giá trị trước và sau, lúc nào (UTC) | dòng Postgres, nối chuỗi băm, chỉ thêm | Neon | quản trị trường (trường mình), PA mở khoá | chưa đặt hạn (giữ) | đối chất, điều tra |
 | Dọn dữ liệu (`lan_don_du_lieu`) | số dòng đã xoá mỗi lần | dòng Postgres, chỉ thêm | Neon | PA | giữ | kiểm việc dọn |
 | Đếm lần thử (`lan_thu_*`) | số lần sai theo IP băm hoặc tài khoản | dòng Postgres | Neon | không ai qua ứng dụng | 1 ngày (khi bật dọn) | chặn dò |
+| Sự kiện bảo mật (`web/src/lib/bao_mat/nhat_ky_bao_mat.ts`) | xem mục "Sự kiện bảo mật" | một dòng JSON | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | phát hiện, điều tra |
 | Máy chủ Next và hàm Python | tên lỗi, chỉ thị CSP bị vi phạm; không thông điệp lỗi, không dữ liệu người | văn bản | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | gỡ lỗi |
 | Lỗi máy chủ Next, cron | tên lỗi, ngăn xếp, đường dẫn không chuỗi truy vấn | sự kiện PostHog | PostHog | chủ dự án | theo cài đặt dự án PostHog | cảnh báo lỗi |
 | Lỗi trình duyệt | loại lỗi và ngăn xếp (người không từ chối đo lường) | sự kiện PostHog | PostHog | chủ dự án | như trên | gỡ lỗi |
@@ -15,4 +16,21 @@ Mô tả hệ thống ngày 26/12/2026.
 
 Ứng dụng không gửi nhật ký đến nơi nào ngoài bảng này.
 
-Còn thiếu: chưa ghi lần đăng nhập thành công và thất bại, lần bị từ chối quyền (16.3.1, 16.3.2); chưa chuyển nhật ký sang hệ thống riêng để cảnh báo (16.4.3).
+## Sự kiện bảo mật (ASVS 16.3.3)
+| Sự kiện (`su_kien`) | Khi nào | Kết quả ghi |
+|---|---|---|
+| `gui_ma_email` | xin mã qua email | thành công, thất bại kèm mã lý do (kể cả Turnstile trượt, quá giới hạn) |
+| `dang_nhap_ma_email` | nhập mã email | thành công, thất bại |
+| `dang_nhap_ngoai` | quay về từ Google, Microsoft | thành công (kèm id người dùng), thất bại |
+| `dang_xuat`, `dong_phien` | đăng xuất, đóng phiên | thành công, thất bại |
+| `phan_quyen` | vào cổng không đúng vai, tải tệp hoặc chạy xếp không đủ quyền | từ chối |
+| `nguon_goc` | yêu cầu ghi từ trang khác | từ chối |
+| `bi_mat_cron` | gọi việc theo lịch sai bí mật | từ chối |
+
+Mỗi dòng có `luc` (UTC), `su_kien`, `ket_qua` và khi biết thì `ly_do`, `cach`, `uid`, `duong`. Hàm ghi chỉ nhận giá trị đúng dạng, nên không có email, mã, token hay địa chỉ IP.
+
+## Còn thiếu
+- Đường vào bằng mã và route phát mã không ghi sự kiện (test canh cấm log ở các tệp đó).
+- Lời gọi thẳng tới dịch vụ đăng nhập không đi qua ứng dụng nên không được ghi.
+- Lần bị RLS hoặc hàm SQL từ chối, và lần bị từ chối vì dữ liệu sai hoặc quá giới hạn nghiệp vụ, chưa được ghi.
+- Chưa chuyển nhật ký sang hệ thống riêng để cảnh báo (16.4.3).

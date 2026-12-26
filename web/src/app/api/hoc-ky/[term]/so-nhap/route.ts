@@ -3,6 +3,7 @@ import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "@/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "@/lib/hoc_ky/xuat_so_nhap";
 import { UUID } from "@/lib/portal/dieu_huong";
 import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,10 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   if (!h.ok) return loi(h.errors[0].code === "khong_dang_nhap" ? 401 : 503, h.errors[0].code, h.errors[0].params);
   if (!h.data) return loi(404, "khong_tim_thay");
   const nguon = await docNguonXuat(rest, h.data);
-  if (!nguon.ok || !nguon.data) return loi(403, nguon.errors[0]?.code ?? "khong_du_quyen");
+  if (!nguon.ok || !nguon.data) {
+    ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/hoc-ky/[term]/so-nhap" });
+    return loi(403, nguon.errors[0]?.code ?? "khong_du_quyen");
+  }
   const duLieu = dungBanMau(ghepDauVaoXuat(nguon.data));
   let res: Response;
   try {

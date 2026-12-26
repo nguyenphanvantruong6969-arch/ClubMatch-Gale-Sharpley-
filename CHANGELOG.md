@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-26 — AV1 lô D (web): ghi sự kiện bảo mật
+
+- Đăng nhập qua email và Google, đăng xuất, đóng phiên, lần bị từ chối quyền ở trang và route, yêu cầu từ trang khác, gọi cron sai bí mật: mỗi sự kiện một dòng JSON trong log máy chủ, không email, mã, token hay IP. `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`, `docs/bao_mat/NHAT_KY.md`.
+- Đường vào bằng mã và route phát mã giữ nguyên, không ghi log.
+- Tests: `web/tests/av1d_nhat_ky.test.ts`.
+
 ## 2026-12-26 — AV1 (web): thu quyền thừa trên bảng gói tự kiểm
 
 - Vai `anonymous`, `authenticated` không còn quyền nào trên `public.goi_tu_kiem`. Migration `20261229130000_av1_goi_tu_kiem_quyen.sql` chưa chạy trên Neon chính (chạy hay chưa thì quyền ở đó hiện vẫn như vậy).

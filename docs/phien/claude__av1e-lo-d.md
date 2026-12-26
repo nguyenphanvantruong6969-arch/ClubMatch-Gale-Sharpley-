@@ -12,8 +12,8 @@ Coordinator session reviews and merges; never merge here.
 - [ ] PR4: level 3, SSDF and ISO 27001 mapping
 
 ## Current state
-- #218 merged. This PR: goi_tu_kiem revoke + guard test, shorter sign-in limit text.
-- Level 2 still open in lot D: 19 rows (most need code: logging 16.x, 4.x, 12.3.2, 13.2.x, 13.3.x).
+- #218 and #222 merged. Open: security event logging (16.3.x), rows stay mot_phan.
+- Blocked: logging in vao/actions.ts and the code-issuing route (guard tests forbid console there); not changed.
 
 ## Decisions and gotchas
 - Patch deadlines (7/14/90 days) and monthly updates are defaults; Truong can change them.
@@ -22,7 +22,7 @@ Coordinator session reviews and merges; never merge here.
 
 ## Next steps
 1. CI green, message the coordinator.
-2. PR3: security logging (16.3.x). PR4: level 3, SSDF and ISO 27001 mapping.
+2. PR4: level 3, SSDF and ISO 27001 mapping.
 
 ## Files touched
 - docs/bao_mat/{KIEM_DU_LIEU,XAC_THUC,PHAN_QUYEN,THU_VIEN}.md, ASVS_5_0.csv, CHUAN.md
@@ -33,3 +33,4 @@ Coordinator session reviews and merges; never merge here.
 |---|---|---|---|
 | 2026-12-26 | Sonnet | PR1 level 1 | |
 | 2026-12-26 | Sonnet | #218 merged; opened the next small PR | |
+| 2026-12-26 | Sonnet | security event log PR | |

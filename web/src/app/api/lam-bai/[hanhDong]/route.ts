@@ -3,6 +3,7 @@ import { layToken } from "@/lib/auth/phien";
 import { xuLyLamBai } from "@/lib/lam_bai/api";
 import { khoMedia } from "@/lib/media/kho";
 import { cauHinhTuMoiTruong } from "@/lib/db/rest";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,10 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(req: Request, ctx: { params: Promise<{ hanhDong: string }> }) {
   const { hanhDong } = await ctx.params;
-  if (!cungNguon(req)) return Response.json({ ok: false, data: null, errors: [{ code: "khong_du_quyen", params: {} }] }, { status: 403 });
+  if (!cungNguon(req)) {
+    ghiSuKien("nguon_goc", "tu_choi", { duong: "/api/lam-bai/[hanhDong]" });
+    return Response.json({ ok: false, data: null, errors: [{ code: "khong_du_quyen", params: {} }] }, { status: 403 });
+  }
   const cfg = cauHinhTuMoiTruong();
   if (!cfg) return Response.json({ ok: false, data: null, errors: [{ code: "chua_cau_hinh", params: {} }] }, { status: 503 });
   const token = await layToken();
