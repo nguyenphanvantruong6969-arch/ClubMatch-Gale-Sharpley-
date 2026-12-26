@@ -3,7 +3,19 @@ import type { Kq, Rest } from "@/lib/db/rest";
 import type { DongNhap } from "./csv";
 
 /** Cookie nhớ mã mời trong lúc người dùng đi đăng nhập (1 giờ). */
-export const COOKIE_MA = "cm_ma_moi";
+export const COOKIE_MA = "__Host-cm_ma_moi";
+/** Tên trước AV1: cookie sống 1 giờ, còn đọc để không ai mất mã đang nhớ lúc triển khai; bỏ được sau đó. */
+const COOKIE_MA_CU = "cm_ma_moi";
+export const docMaNho = (jar: { get(ten: string): { value: string } | undefined }): string | undefined =>
+  (jar.get(COOKIE_MA) ?? jar.get(COOKIE_MA_CU))?.value;
+export function xoaMaNho(jar: {
+  set(ten: string, giaTri: string, o: { path: string; secure: boolean; maxAge: number }): unknown;
+  delete(ten: string): unknown;
+}): void {
+  // Trình duyệt bỏ qua lệnh xoá cookie `__Host-` thiếu Secure, nên xoá bằng cách đặt hết hạn kèm Secure.
+  jar.set(COOKIE_MA, "", { path: "/", secure: true, maxAge: 0 });
+  jar.delete(COOKIE_MA_CU);
+}
 
 export const VAI_MOI = ["student", "club_staff", "homeroom", "parent"] as const;
 export type VaiMoi = (typeof VAI_MOI)[number];

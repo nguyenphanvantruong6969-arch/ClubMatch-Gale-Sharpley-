@@ -42,6 +42,23 @@
 - Tệp: `web/src/{components/SignInForm.tsx,lib/auth/*,app/[locale]/sign-in/*,app/api/auth/callback/route.ts}`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `web/tests/auth/flows.test.ts`, `tests/test_dn1_email_chua_xac_minh.py`.
 
+## 2026-12-26 — AV1-SHA: bỏ MD5 ở hạt giống bốc thăm
+
+- `lay_hat_giong` và trigger `app.cam_ket_hat_giong` lấy 8 hex đầu của `gen_random_uuid()` thay cho MD5 của nó. Miền giá trị không đổi; hạt giống, muối, cam kết đã ghi giữ nguyên.
+- Sửa thẳng `web/neon/migrations/20261228100000_av1_sha256.sql` (chưa chạy trên Neon chính). Hoàn tác: `docs/phien/AV1_SHA_hoan_tac.sql`.
+- Đã chạy `20261228100000_av1_sha256.sql` trên Neon chính ngày 26/12/2026 (Truong duyệt); ASVS 11.4.1 chuyển `dat`.
+- Tests: `tests/test_bm4_cam_ket.py` (K4 ghim biểu thức mới, cấm `md5(`; Truong duyệt), `tests/test_av1_sha256.py`.
+
+## 2026-12-26 — AV1 lô B (web): sửa mã và cấu hình theo ASVS 5.0
+
+- Route dùng cookie kiểm nguồn yêu cầu; trang chỉ nhận GET, HEAD, POST, OPTIONS.
+- Header: COOP, CSP và CORP cho API, `base-uri 'none'`, nơi nhận báo cáo CSP, `Clear-Site-Data` khi đăng xuất.
+- Tệp tải lên phải khớp byte đầu với loại đã khai; tệp media có tên; Excel và CSV chặn công thức.
+- Liên kết mời để mã sau `#` (liên kết cũ vẫn chạy); cookie mã mời đổi sang `__Host-cm_ma_moi`, còn đọc tên cũ.
+- Ba cookie tuỳ chọn mang `__Host-` trên https, còn đọc tên cũ. Ba hàm Python nhận POST có bộ bắt lỗi cuối.
+- Lời gọi ra ngoài không theo chuyển hướng. Migration `20261228100000_av1_sha256.sql` bỏ MD5 ở ba chỗ (chưa chạy trên Neon chính).
+- Tests: `web/tests/av1b_bao_mat.test.ts`, `tests/test_av1_sha256.py`.
+
 ## 2026-12-26 — AV1 lô A (web): soát 345 yêu cầu ASVS 5.0
 
 - Điền trạng thái, bằng chứng và lô cho mọi dòng `docs/bao_mat/ASVS_5_0.csv`; bảng đếm ở cuối `docs/bao_mat/CHUAN.md`; phép đo trên trang thật ở `docs/bao_mat/DO_TRUC_TIEP_2026-12-26.md`. Chỉ tài liệu, chưa đổi mã.

@@ -1,15 +1,17 @@
 // NN1: ngôn ngữ người dùng ĐÃ CHỌN bằng nút VI / EN, lưu trong cookie `cm_ngon_ngu` (chỉ "vi" hoặc "en", không gửi đi đâu).
 // Chỉ ghi khi bấm nút. Không đoán từ trình duyệt, không ghi khi chỉ mở một liên kết.
 import { isLocale, type Locale } from "@/i18n/config";
+import { docChuoiCookie, tenCookie } from "../bao_mat/ten_cookie";
 import { doiDuong, ngonNguCuaDuong } from "./duong";
 
 export const COOKIE_NGON_NGU = "cm_ngon_ngu";
 
-export const ghiNgonNgu = (l: Locale): string => `${COOKIE_NGON_NGU}=${l}; Path=/; Max-Age=31536000; SameSite=Lax`;
+export const ghiNgonNgu = (l: Locale, https = false): string =>
+  `${tenCookie(COOKIE_NGON_NGU, https)}=${l}; Path=/; Max-Age=31536000; SameSite=Lax${https ? "; Secure" : ""}`;
 
 /** Đọc từ `document.cookie`. Thiếu hoặc giá trị lạ: null (chưa chọn). */
 export function docNgonNgu(cookie: string | null | undefined): Locale | null {
-  const v = new RegExp(`(?:^|;\\s*)${COOKIE_NGON_NGU}=([^;]*)`).exec(cookie ?? "")?.[1];
+  const v = docChuoiCookie(cookie, COOKIE_NGON_NGU);
   return isLocale(v) ? v : null;
 }
 

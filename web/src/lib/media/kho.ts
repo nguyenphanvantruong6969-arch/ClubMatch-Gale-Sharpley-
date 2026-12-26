@@ -2,6 +2,7 @@ import "server-only";
 import { BlobNotFoundError, del, get, head, list } from "@vercel/blob";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import { sqlDichVu } from "@/lib/db/admin";
+import { SO_BYTE_DAU } from "@/lib/lam_bai/noi_dung_tep";
 
 /**
  * Kho tệp MEDIA trên Vercel Blob (kho RIÊNG TƯ). Chỉ máy chủ giữ khoá đọc-ghi; trình duyệt chỉ nhận một token tải lên
@@ -19,6 +20,8 @@ export interface KhoMedia {
   kyTaiLen(path: string, mime: string): Promise<{ token: string; pathname: string }>;
   /** Tệp đã có trên kho? Kích thước + MIME do KHO báo. null nếu chưa có. */
   xemTep(path: string): Promise<TepKho | null>;
+  /** Vài byte đầu của tệp đã có trên kho (AV1: đối chiếu loại). null nếu không đọc được. */
+  dauTep(path: string): Promise<Uint8Array | null>;
   /** Ghi sổ cái public.media_object (vai service_role), sau khi đã xem tệp thật. */
   ghiTep(path: string, attempt: string, tep: TepKho): Promise<void>;
   /** Đọc tệp để phục vụ lại (sau khi đã kiểm quyền đọc), có thể một khoảng byte (Safari cần để phát video). null nếu không có. */
@@ -51,6 +54,11 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
         if (e instanceof BlobNotFoundError) return null;
         throw e;
       }
+    },
+    async dauTep(path) {
+      const r = await get(TIEN_TO + path, { access: "private", token, useCache: false, headers: { range: `bytes=0-${SO_BYTE_DAU - 1}` } });
+      if (!r || r.statusCode !== 200) return null;
+      return new Uint8Array(await new Response(r.stream).arrayBuffer()).subarray(0, SO_BYTE_DAU);
     },
     async ghiTep(path, attempt, tep) {
       await sql(

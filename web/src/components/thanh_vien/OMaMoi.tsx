@@ -1,10 +1,15 @@
 "use client";
 import type { ReactNode } from "react";
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { giuChu } from "@/i18n/giu_cho";
 import NutGui from "@/components/ui/NutGui";
 import { boMaMoi, DO_DAI_MA_MOI, trangThaiGo } from "@/lib/thanh_vien/ma_moi";
+
+function ngheDiaChi(goi: () => void) {
+  window.addEventListener("hashchange", goi);
+  return () => window.removeEventListener("hashchange", goi);
+}
 
 /**
  * UX16: ô nhập mã mời. Viết hoa và bỏ cách/gạch ngay khi gõ, dán cả đường dẫn `…?ma=…` cũng lấy ra đúng mã,
@@ -19,7 +24,10 @@ export default function OMaMoi(p: {
   macDinh?: string;
 }) {
   const id = useId(), l = useLocale();
-  const [ma, datMa] = useState(() => boMaMoi(p.macDinh ?? ""));
+  // AV1 (ASVS 14.2.1): liên kết mời để mã sau `#`, phần không gửi tới máy chủ; chỉ trình duyệt đọc được. Liên kết `?ma=` cũ vẫn chạy.
+  const bam = useSyncExternalStore(ngheDiaChi, () => window.location.hash, () => "");
+  const [daGo, datMa] = useState<string | null>(null);
+  const ma = daGo ?? (/^#ma=/i.test(bam) ? boMaMoi(bam).slice(0, 40) : boMaMoi(p.macDinh ?? ""));
   const tt = trangThaiGo(ma);
   const loi = tt === "ky_tu_la" || tt === "thua";
   const [nay, kia] = [p.chu.nay, p.chu.kia].map((c) => c[tt === "ky_tu_la" || tt === "thua" || tt === "du" ? tt : "dem"].replace("{n}", String(ma.length)).replace("{tong}", String(DO_DAI_MA_MOI)));

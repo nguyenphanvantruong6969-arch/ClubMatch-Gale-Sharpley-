@@ -4,6 +4,7 @@ import { DOAN_CHUNG } from "./i18n/config";
 import { routing } from "./i18n/routing";
 import { refreshSession } from "./lib/auth/proxy";
 import { dungCsp, ganVaoYeuCau, taoNonce } from "./lib/bao_mat/csp";
+import { docCookieMay } from "./lib/bao_mat/ten_cookie";
 import { duongChung } from "./lib/ngon_ngu/duong";
 import { COOKIE_NGON_NGU, duongDaChon } from "./lib/ngon_ngu/nho";
 
@@ -25,7 +26,7 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
   const duong = duongDaChon({
     method: request.method,
     pathname: url.pathname,
-    chon: request.cookies.get(COOKIE_NGON_NGU)?.value,
+    chon: docCookieMay(request.cookies, COOKIE_NGON_NGU),
     accept: request.headers.get("accept"),
     referer: request.headers.get("referer"),
     host: request.headers.get("host"),
@@ -37,7 +38,11 @@ function theoNgonNguDaChon(request: NextRequest): NextResponse | null {
   return res;
 }
 
+const PHUONG_THUC = ["GET", "HEAD", "POST", "OPTIONS"];
+
 export default async function proxy(request: NextRequest) {
+  // AV1 (ASVS 4.1.4): trang chỉ cần đọc và gửi biểu mẫu (Server Action).
+  if (!PHUONG_THUC.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: PHUONG_THUC.join(", ") } });
   const doi = theoNgonNguDaChon(request);
   if (doi) return doi;
   // BM6: mỗi trang một nonce. Next đọc nonce từ header CSP của YÊU CẦU và gắn vào mọi script của nó.
