@@ -174,6 +174,10 @@ def pg():
     if os.environ.get("W2_PG_HOST"):
         env = dict(os.environ, PGHOST=os.environ["W2_PG_HOST"], PGOPTIONS="-c client_min_messages=warning")
         env.setdefault("PGUSER", "postgres")
+        # CI4: chay nhieu tien trinh (pytest-xdist) thi moi tien trinh dung mot may chu rieng, theo cong trong W2_PG_CONG.
+        tt = os.environ.get("PYTEST_XDIST_WORKER", "")
+        if os.environ.get("W2_PG_CONG") and tt:
+            env["PGPORT"] = os.environ["W2_PG_CONG"].split()[int(tt[2:])]
     else:
         env, stop = _start_local()
     db = "w2_rls_" + uuid.uuid4().hex[:8]

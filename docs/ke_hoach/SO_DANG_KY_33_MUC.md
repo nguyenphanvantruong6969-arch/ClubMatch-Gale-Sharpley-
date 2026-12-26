@@ -941,3 +941,12 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## CI1 (thêm 26/12/2026)
 - **CI1** — Mỗi commit chạy CI một lần (đẩy nhánh chạy qua pull request, `main` chạy khi push); cổng đo tốc độ đọc hết thân trước khi trả 404 để hết lỗi WinError 10053 lúc có lúc không (S).
+
+## CI2 (thêm 26/12/2026)
+- **CI2** — Pull request không đụng phần mềm Windows thì không chạy 9 job Windows; `main` theo luật của CI4 (S).
+
+## CI3 (thêm 26/12/2026)
+- **CI3** — Nhánh `claude/…` không tự tạo bản xem trước trên Vercel; cần xem trước thì đặt tên nhánh `claude/xem-…` (S).
+
+## CI4 (thêm 26/12/2026)
+- **CI4** — CI chỉ chạy phần liên quan tới tệp đã đổi (web hay kiosk), chia nhỏ các job web chậm, mỗi đêm chạy đủ một lần trên `main` (M).
