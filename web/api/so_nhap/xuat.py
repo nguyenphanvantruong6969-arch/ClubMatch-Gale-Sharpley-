@@ -109,6 +109,13 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            self._xu_ly()
+        except Exception as loi:  # noqa: BLE001 - AV1: bộ bắt cuối; chỉ ghi loại lỗi (thông điệp có thể chứa dữ liệu học sinh)
+            sys.stderr.write("loi khong luong truoc: %s\n" % type(loi).__name__)
+            self._tra(500, {"ok": False, "data": None, "errors": [{"code": "loi_chung", "params": {}}]})
+
+    def _xu_ly(self):
+        try:
             n = int(self.headers.get("Content-Length") or 0)
             if n > TOI_DA_BYTE:
                 return self._tra(413, _loi("tep_khong_hop_le", path="request"))

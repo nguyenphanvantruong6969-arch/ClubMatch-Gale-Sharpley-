@@ -162,3 +162,33 @@ describe("14.2.1 liên kết mời để mã sau #", () => {
     expect(readFileSync("src/app/[locale]/join/actions.ts", "utf-8")).not.toContain("?ma=");
   });
 });
+
+describe("3.3 cookie tuỳ chọn có tiền tố __Host- khi chạy https", () => {
+  it("ghi tên mới kèm Secure trên https, giữ tên cũ trên http", async () => {
+    const { ghiCheDo } = await import("@/lib/giao_dien/che_do");
+    const { ghiNgonNgu } = await import("@/lib/ngon_ngu/nho");
+    const { ghiDongY } = await import("@/lib/dong_y_cookie/dong_y");
+    for (const s of [ghiCheDo("dark", true), ghiNgonNgu("en", true), ghiDongY({ phanTich: false, luc: 0 }, true)]) {
+      expect(s).toMatch(/^__Host-cm_[a-z_]+=/);
+      expect(s).toContain("; Path=/");
+      expect(s).toContain("; Secure");
+      expect(s).not.toContain("Domain");
+    }
+    expect(ghiCheDo("dark")).toBe("cm_theme=dark; Path=/; Max-Age=31536000; SameSite=Lax");
+    expect(ghiNgonNgu("en")).toBe("cm_ngon_ngu=en; Path=/; Max-Age=31536000; SameSite=Lax");
+  });
+  it("đọc tên mới trước, còn đọc tên cũ", async () => {
+    const { docCheDo } = await import("@/lib/giao_dien/che_do");
+    const { docNgonNgu } = await import("@/lib/ngon_ngu/nho");
+    const { docDongY } = await import("@/lib/dong_y_cookie/dong_y");
+    const { docCookieMay } = await import("@/lib/bao_mat/ten_cookie");
+    expect(docCheDo("cm_theme=light; __Host-cm_theme=dark")).toBe("dark");
+    expect(docCheDo("cm_theme=dark")).toBe("dark");
+    expect(docNgonNgu("cm_ngon_ngu=vi; __Host-cm_ngon_ngu=en")).toBe("en");
+    const t = Math.floor(Date.now() / 1000);
+    expect(docDongY(`cm_dong_y=v1.pt0.t${t}; __Host-cm_dong_y=v1.pt1.t${t}`, Date.now())?.phanTich).toBe(true);
+    const jar = (o: Record<string, string>) => ({ get: (k: string) => (k in o ? { value: o[k] } : undefined) });
+    expect(docCookieMay(jar({ x: "cu", "__Host-x": "moi" }), "x")).toBe("moi");
+    expect(docCookieMay(jar({ x: "cu" }), "x")).toBe("cu");
+  });
+});
