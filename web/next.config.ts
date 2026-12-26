@@ -36,10 +36,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: BAO_MAT },
-      // AV1: mọi địa chỉ có dấu chấm (tệp, và trang 404 của tệp không có) không qua proxy, nên đặt CSP ở đây. Mục riêng phía dưới đè lại.
-      // Trừ /api: route tự đặt hoặc lấy mục API.
-      { source: "/:tep((?!api/).*\\..*)", headers: [CSP_TINH] },
-      { source: "/_next/:path*", headers: [CSP_TINH] },
       // Trừ /api/media: route đó tự đặt CSP có sandbox và CORP, không để header chung chồng lên.
       { source: "/api/:path((?!media/).*)", headers: BAO_MAT_API },
       // AV1 (ASVS 14.3.1): bấm đăng xuất (Server Action của trang này) thì trình duyệt xoá bộ đệm và dữ liệu lưu; cookie tuỳ chọn giữ.
@@ -49,6 +45,9 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Clear-Site-Data", value: '"cache", "storage"' }],
       })),
       { source: "/logo.svg", headers: [{ key: "Content-Type", value: "image/svg+xml; charset=utf-8" }] },
+      // AV1: tệp có thật không qua proxy, nên đặt CSP ở đây (địa chỉ có dấu chấm không phải tệp thì proxy cho CSP có nonce).
+      { source: "/:tinh(icon-192.png|icon-512.png|icon-maskable-512.png|logo.svg|robots.txt|sitemap.xml|manifest.webmanifest|favicon.ico|apple-icon.png)", headers: [CSP_TINH] },
+      { source: "/_next/static/:path*", headers: [CSP_TINH] },
       // BS5: service worker và quy tắc của nó luôn được kiểm tra lại (không lưu ở CDN/trình duyệt) để bản mới có hiệu lực ngay.
       { source: "/:sw(sw.js|sw-quy-tac.js)", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }, { key: "Service-Worker-Allowed", value: "/" }, csp(`default-src 'self'; ${KHOA}`)] },
       { source: "/offline.html", headers: [{ key: "Cache-Control", value: "no-cache, max-age=0" }, CSP_OFFLINE] },

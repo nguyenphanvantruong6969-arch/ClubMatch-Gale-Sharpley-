@@ -24,8 +24,8 @@ async function headerCua(duong: string) {
 describe("3.4.3, 3.4.6 CSP ngoài trang HTML", () => {
   it.each([
     "/api/:path((?!media/).*)",
-    "/:tep((?!api/).*\\..*)",
-    "/_next/:path*",
+    "/:tinh(icon-192.png|icon-512.png|icon-maskable-512.png|logo.svg|robots.txt|sitemap.xml|manifest.webmanifest|favicon.ico|apple-icon.png)",
+    "/_next/static/:path*",
     "/:sw(sw.js|sw-quy-tac.js)",
     "/offline.html",
   ])("%s", async (duong) => {
@@ -52,6 +52,12 @@ describe("3.4.3, 3.4.6 CSP ngoài trang HTML", () => {
     const loi = await phucVuMedia(["sai"], null, null, null);
     expect(loi.status).toBe(404);
     expect(loi.headers.get("Content-Security-Policy")).toContain("frame-ancestors 'none'");
+  });
+
+  it("trang 404 của tệp không tồn tại có CSP nonce, nên vẫn vẽ được", async () => {
+    const r = await proxy(new NextRequest("https://c.test/khong-co.js"));
+    expect(r.headers.get("Content-Security-Policy")).toContain("'nonce-");
+    expect(r.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
   it("chuyển hướng theo ngôn ngữ và 405 cũng có CSP", async () => {

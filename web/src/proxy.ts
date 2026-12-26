@@ -43,6 +43,9 @@ const PHUONG_THUC = ["GET", "HEAD", "POST", "OPTIONS"];
 /** AV1: phản hồi không vẽ trang (chuyển hướng, 405) cũng mang CSP. */
 const CSP_TRONG = "default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 
+/** Địa chỉ không phải trang mà vẫn tới đây: có dấu chấm (tệp không tồn tại) hoặc dưới /_next. Next sẽ vẽ trang 404 cần nonce. */
+const KHONG_PHAI_TRANG = /\.|^\/_next\//;
+
 export default async function proxy(request: NextRequest) {
   // AV1 (ASVS 4.1.4): trang chỉ cần đọc và gửi biểu mẫu (Server Action).
   if (!PHUONG_THUC.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: PHUONG_THUC.join(", "), "Content-Security-Policy": CSP_TRONG } });
@@ -58,6 +61,11 @@ export default async function proxy(request: NextRequest) {
   const them = { "content-security-policy": csp, "x-nonce": nonce };
   const headers = new Headers(request.headers);
   for (const [k, v] of Object.entries(them)) headers.set(k, v);
+  if (KHONG_PHAI_TRANG.test(new URL(request.url).pathname)) {
+    const res404 = NextResponse.next({ request: { headers } });
+    res404.headers.set("Content-Security-Policy", csp);
+    return res404;
+  }
   const yeuCau = new NextRequest(request, { headers });
   const trang = intl(yeuCau);
   motCayTrang(yeuCau, trang);
@@ -69,5 +77,9 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
   // Everything except API routes, Next internals and files with an extension (sitemap.xml, robots.txt, logo.svg...).
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // AV1: và địa chỉ có dấu chấm không phải tệp có thật (tệp thật nhận CSP ở next.config).
+  matcher: [
+    "/((?!api|_next|_vercel|.*\\..*).*)",
+    "/((?!api/|_next/static|_vercel|sw\\.js|sw-quy-tac\\.js|offline\\.html|logo\\.svg|icon-|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|favicon\\.ico|apple-icon).*(?:\\.|_next/).*)",
+  ],
 };
