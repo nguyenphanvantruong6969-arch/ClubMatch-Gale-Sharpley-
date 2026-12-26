@@ -12,6 +12,12 @@
 - Liên kết chỉ tải trước khi người dùng rê chuột, focus hoặc chạm. Trang chủ lúc mở: từ 18 yêu cầu máy chủ (1280 px; 14 ở 360 px) còn 2 (trang và `/api/auth/toi`), đo trên bản dựng thật tại máy.
 - `web/src/components/{LienKetYDinh,LienKetNgonNgu}.tsx`, `web/src/i18n/navigation.ts`, `web/src/components/{LienKet,PortalTabs}.tsx`. Không đổi giao diện hay chữ.
 - Tests: `web/tests/gl9_tai_truoc.test.ts`.
+## 2026-12-26 — GL9 lô B (web): kiểm quyền đọc phiếu tính một lần mỗi câu lệnh
+
+- Policy đọc của `registration`, `preference`, `medal` tính tập dòng được phép một lần, không gọi hàm kiểm quyền trên từng dòng. Ai đọc được gì giữ nguyên.
+- Đo trên Postgres cục bộ, dữ liệu **mô phỏng** (800 học sinh, 700 phiếu, 5 600 nguyện vọng): quản trị đọc bảng nguyện vọng 1,15–1,30 s còn khoảng 4 ms; học sinh đọc cả bảng (RLS lọc) 2,75–2,91 s còn khoảng 5 ms.
+- Migration `web/neon/migrations/20261227130000_gl9_rls_tinh_mot_lan.sql` (**chưa chạy trên Neon chính**), `.github/workflows/web.yml`.
+- Tests: `tests/test_gl9_rls_tuong_duong.py`.
 
 ## 2026-12-26 — SP2 (web): luật khoảng cách và kế hoạch
 
