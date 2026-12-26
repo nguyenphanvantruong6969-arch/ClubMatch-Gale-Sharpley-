@@ -52,9 +52,14 @@ function Body({ nhan, locale, signedInEmail, failed, tu }: { nhan: boolean; loca
       {tu && !signedInEmail && <p role="status">{t.giu(`tu.${tu}`)}</p>}
       {signedInEmail ? (
         <>
-          <p className="note" role="status">
-            {t.giu("noSchool", { email: signedInEmail })}
-          </p>
+          {nhan ? (
+            <p className="note cho-tim" role="status">
+              <span className="khi-co-js">{t.giu("nhanDanhSach.dang")}</span>
+              <span className="khi-khong-js">{t.giu("noSchool", { email: signedInEmail })}</span>
+            </p>
+          ) : (
+            <p className="note" role="status">{t.giu("noSchool", { email: signedInEmail })}</p>
+          )}
           <p className="row-actions">
             <Link href="/join" className="btn btn-primary">{t.giu("nhapMaMoi")}</Link>
             <Link href="/parent" className="link-btn">{t.giu("laPhuHuynh")}</Link>

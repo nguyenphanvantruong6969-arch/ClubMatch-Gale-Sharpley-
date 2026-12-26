@@ -1026,6 +1026,14 @@
   .auth-page .page-head { padding-block-end: 0; }
   .auth-page:not(.is-wide) .page-head { text-align: center; justify-items: center; }
   .auth-page .consent-form { justify-items: stretch; margin-block-start: 0; }
+  /* AV1: ô trạng thái lúc đang tìm trường. Hai câu chồng một chỗ nên đổi câu không xê dịch gì. */
+  .cho-tim { display: grid; }
+  .cho-tim > * { grid-area: 1 / 1; }
+  .cho-tim > .khi-khong-js { visibility: hidden; }
+  @media (scripting: none) {
+    .cho-tim > .khi-khong-js { visibility: visible; }
+    .cho-tim > .khi-co-js { visibility: hidden; }
+  }
   .auth-khac { padding-block-start: var(--s-lg); border-block-start: 1px solid var(--border); }
   @media (min-width: 48rem) { .auth-page { padding-block-start: var(--s-2xl); } }
   .auth { display: grid; gap: var(--s-lg); }

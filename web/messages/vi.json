@@ -1796,6 +1796,7 @@
     "signOut": "Đăng xuất",
     "nhapMaMoi": "Nhập mã mời",
     "nhanDanhSach": {
+      "dang": "Đang tìm trường theo email này.",
       "nut": "Tìm trường theo email"
     },
     "laPhuHuynh": "Tôi là phụ huynh",

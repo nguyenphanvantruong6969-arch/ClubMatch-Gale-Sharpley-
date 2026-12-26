@@ -1796,6 +1796,7 @@
     "signOut": "Sign out",
     "nhapMaMoi": "Enter an invite code",
     "nhanDanhSach": {
+      "dang": "Looking for a school with this email.",
       "nut": "Find a school by email"
     },
     "laPhuHuynh": "I am a parent",

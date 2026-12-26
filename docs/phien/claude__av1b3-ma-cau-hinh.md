@@ -19,6 +19,7 @@ This repo is PUBLIC: describe gaps in general terms only. Reply to Truong in Vie
 - Parent told about #208 (session_01YVAyu1mUWtyXB18NTvNPXo). Nothing in progress. CI not finished when last seen.
 - Not verified: live Vercel headers, real Google sign-in with a remembered invite, Neon /token 401, real Blob upload.
 - Parent: no new stacked lot until #207 is on main and lot B has landed.
+- One local commit (checking line while claiming) is NOT pushed: the parent asked to push it together with the main merge.
 
 ## Decisions and gotchas
 - The parent session coordinates and merges. Never merge. Report with send_message.

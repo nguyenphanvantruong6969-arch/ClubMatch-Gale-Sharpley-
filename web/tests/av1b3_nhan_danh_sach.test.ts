@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 // AV1 (ASVS 3.5.3): nhận dòng danh sách của email đã xác minh bằng Server Action (POST), không phải lúc mở trang (GET).
-import { act, createElement } from "react";
+import { readFileSync } from "node:fs";
+import { act, createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
 import vi_ from "../messages/vi.json";
@@ -52,6 +54,28 @@ describe("mở trang đăng nhập (GET)", () => {
   });
 });
 
+describe("ô trạng thái lúc đang tìm trường", () => {
+  const ve = async (sp: Record<string, string> = {}) => {
+    const hop = document.createElement("div");
+    hop.innerHTML = renderToStaticMarkup((await mo(sp)) as unknown as ReactElement);
+    return hop.querySelector('[role="status"]')!;
+  };
+  it("đang gửi: có JS thấy câu đang tìm, không JS thấy câu chưa thuộc trường nào, cùng một ô", async () => {
+    const o = await ve();
+    expect(o.querySelector(".khi-co-js")?.textContent).toBe("nhanDanhSach.dang");
+    expect(o.querySelector(".khi-khong-js")?.textContent).toBe("noSchool");
+  });
+  it("đã thử xong: chỉ còn câu chưa thuộc trường nào", async () => {
+    expect((await ve({ da_nhan: "1" })).textContent).toBe("noSchool");
+  });
+  it("CSS xếp hai câu chồng một chỗ và chọn theo việc có JS", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain(".cho-tim > * { grid-area: 1 / 1; }");
+    expect(css).toContain(".cho-tim > .khi-khong-js { visibility: hidden; }");
+    expect(css).toContain("@media (scripting: none)");
+  });
+});
+
 describe("gửi biểu mẫu (POST)", () => {
   it("nhận được trường: về trang đăng nhập để vào cổng", async () => {
     thamGia.mockResolvedValue(kq([{ status: "active" }]));
@@ -83,6 +107,6 @@ describe("biểu mẫu trong trình duyệt", () => {
   });
   it.each([["vi", vi_], ["en", en]] as const)("câu chữ %s không có dấu chấm than", (_n, m) => {
     const c = (m as unknown as { auth: { nhanDanhSach: Record<string, string> } }).auth.nhanDanhSach;
-    for (const k of ["nut"]) { expect(c[k]).toBeTruthy(); expect(c[k]).not.toContain("!"); }
+    for (const k of ["dang", "nut"]) { expect(c[k]).toBeTruthy(); expect(c[k]).not.toContain("!"); }
   });
 });
