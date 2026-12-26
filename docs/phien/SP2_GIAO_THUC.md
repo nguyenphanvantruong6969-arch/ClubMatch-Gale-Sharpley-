@@ -1,68 +1,66 @@
-# SP2: spacing and forms. Protocol for ONE Sonnet session
+# SP2: spacing and forms. Protocol for ONE Sonnet session (version 2)
 
-Truong, 2026-12-26 (two pictures of `/register-school`): grey italic example text in empty fields; mask sensitive codes; text sticks out of its box («phổ biến ở cả web»); wasted space on the right, the button could go
-there, away from accidental presses, with a confirmation; at least ten spacing laws from GitHub, Apple, Facebook; then a plan.
-Size M, no migration, no new package. Rules: `_GIAO_THUC_GON.md`, `DESIGN.md` sections 7 and 8, above all the spacing laws S1 to S12 (new).
-Pictures: `sp2_anh/truoc_1280.png`, `sp2_anh/sau_1280.png`, `sp2_anh/sau_xac_nhan_1280.png` (prototype drawn over the real page; not product code).
+Truong, 2026-12-26 (two pictures of `/register-school`): grey italic example in empty fields; mask sensitive codes; text sticks out of its box («phổ biến ở cả web»); the empty right side is wasteful, move the button there away
+from accidental presses and confirm first; at least ten spacing laws (done: S1 to S12, `DESIGN.md` section 8); then this plan.
+Size M, no migration, no new package. Rules: `_GIAO_THUC_GON.md`, `DESIGN.md` sections 7 and 8. Words, examples, page verdicts: `SP2_PHU_LUC.md`. Pictures (prototype, simulated data): `sp2_anh/`.
 
-## 1. Measured on 2026-12-26 (159 Vietnamese scenes of `web/scripts/soi`, 1280 px, simulated data)
-| Finding | Number | Cause |
+## 1. His request, and where it is answered
+| He said | Answer | Lot | Finished when |
+|---|---|---|---|
+| Example text, grey, italic | One `::placeholder` rule, examples field by field | A, C | Every field in appendix B has its example; labels and hints stay |
+| Mask what is sensitive | Personal code hides once typed, «Hiện mã» shows it | D | Test D1 to D4 |
+| Text sticks out, everywhere | Rows stop lifting (236 rows, 33 scenes, one CSS cause) | A | Test A1: 0 rows |
+| Wasted space on the right | Action and summary move there | B | «Kiểm tra đơn» ends at 429px, was 1,168px |
+| Button away from wrong presses, confirm first | Check step beside the form; second button is never where the first was | B | Test B1, B2 |
+
+## 2. What version 1 got wrong (checked 2026-12-26; do not go back)
+| Version 1 | Fact | Now |
 |---|---|---|
-| Text touches the edge of a lifted row | 236 rows on 33 scenes | `motion.css`: `.notice-item:hover` has a shadow, but the row has no side padding (S4) |
-| Page uses little width | median 0.64 of the content width; 71 scenes under 0.6 | Often a capped form or list with nothing beside it. Many are short pages, which is allowed (rule 15): a list to look at, not 71 errors |
-| Number field 640 px wide | `register-school`, `c_home_thietlap`, `c_tt_cham`, `c_tt_tao` | No width by type (S8) |
-| Empty text field without an example | 20 scenes, some of them fields that need none | Never decided |
-| `register-school` | page body 1,176 px, button ends at 1,168 px | Prototype: 973 px, button in view at the top |
+| «Có thể rút đơn» presented as harmless | `dang_ky_truong` allows 3 applications in 30 days and counts withdrawn and refused ones | Say how many are left; withdrawing asks first |
+| New class `.o-ngan` for a narrow field | Exists (`globals.css:614`), lays out rows in `DsSuKien.tsx`, `CauHoiForm.tsx` | New names `.be-so` (8rem), `.be-vua` (22rem) |
+| Mask with `type="password"` | Browsers offer to save it even with `autocomplete="off"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Turning_off_form_autocompletion)): a shared school computer would keep a student's code | `-webkit-text-security: disc` on a text field |
+| Sticky column at 1rem | Hidden under the 4rem sticky header | `calc(var(--header-h) + var(--s-md))` |
+| Summary with label above value | With long values «Gửi đơn» ended at 907px on an 800px screen | Label beside value, two lines at most: 740px |
+| Refusal in the side column | On phones it fell to the bottom | A notice above the form, on every width |
+| «71 pages use little width» | That counts the typical line. Only 24 pages leave the right side empty at every height, 22 of them fit one screen | Verdicts are done: appendix C |
+| Pending page: narrower sheet | Sheets that change width from page to page jump | Same sheet, one column |
 
-Two more, read from the code: a server error on `register-school` redirects, so everything typed is lost (against L19). The page shows six fields in one group (L6 allows five).
+Tested and dropped: a real italic font (33 KB more; the browser's slant reads the same in Vietnamese), and less space under page titles in one rule (no effect: the sum was already removed there).
 
-## 2. Layout choice for a long form
-| Option | For | Against |
+## 3. Lots (one PR each, in this order; A, B, D must ship, C is optional after its first line)
+**A. Everywhere, small.** 1. `motion.css:34-35`: drop `.notice-item` from the transition and delete its hover shadow (PM4 item 6 in `PM34_GIAO_THUC.md`: tick it). A row that is a link keeps underline and press reaction.
+2. `.form-grid` gap `--s-sm` to `--s-md`. 3. `.be-so`, `.be-vua` as `max-inline-size`. 4. One `::placeholder` rule in `globals.css`: italic, `--text-2`, opacity 1; the one of `.demo-score` keeps only its size.
+*Tests* `web/tests/sp2_khoang_cach.test.ts`: **A1** no hover shadow on `.notice-item`, `.list-row`, `.term-item`, `.club-row`, `.invite-card`; **A2** placeholder color and slant are set once; **A3** `.o-ngan` unchanged.
+
+**B. `/register-school`.** New client part `web/src/components/truong/DonTruongForm.tsx`; the page keeps reading data. As in `sau_1280.png`, `sau_xac_nhan_1280.png`, `sau_360.png`.
+1. **One `<form>` wraps both columns** (`form.hai-cot`), or `NutGui` loses its waiting state. Left: two `fieldset`, Thông tin trường (tên, đường dẫn, tỉnh, số học sinh) and Người gửi đơn (chức vụ, ghi chú). Right, sticky from 64rem: action.
+2. Step one, `onSubmit`: browser validation has passed, so `preventDefault()` and show the summary. **The Enter key goes the same way.** Focus the summary heading; bring both buttons into view.
+   Step two submits. The new button must not appear under the pointer: a double click sends nothing. Editing any field, or «Sửa lại», returns to step one («Sửa lại» focuses the first field).
+3. An empty address shows the one that will be made (`goiYSlug`). If that is empty too, step one stops at the field with the existing `slug_sai` sentence.
+4. Left to send = 3 minus applications of the last 30 days, all states, from `docDonCuaToi` (already read; it returns all). At 0: no form, only the date when the next can be sent. A test reads 3 and 30 from the migration file, so code and SQL cannot drift.
+5. Latest application refused: notice with the reason above the form. Older ones: closed row under the form. Pending: one column, and «Rút đơn» asks first with `hoc_ky/XoaCoXacNhan.tsx`.
+6. A server error keeps what was typed: `useActionState` returns the values, fields take them as `defaultValue` (React clears uncontrolled fields after an action). `slug_sai`, `slug_da_dung` show at the address field, the others above the buttons. Success redirects as today.
+7. Before scripts run, the button reads «Gửi đơn» and sends in one step, as today. Known limit: an expired session still goes to sign-in and loses the text.
+*Tests* `web/tests/sp2_don_truong.test.ts`: **B1** first submit and Enter do not call the action; **B2** double click: 0 sent; **B3** each error code keeps six values; **B4** 0, 1, 3 used, day 30 and 31; **B5** refusal is before the first field in the DOM; **B6** 3 and 30 equal the migration.
+In Chromium, longest allowed values, 1280x800, 1024x700, 360x740: both buttons visible after step one, no sideways scroll. The prototype passes all three.
+
+**C. Other forms.** First line: examples and widths of appendix B. Then, if budget remains, the changes in the table of appendix C. Nothing else.
+
+**D. Personal code** (`VaoForm.tsx` only). Readable while typing, because it is copied from paper. When the code is valid **and** the field loses focus, it is masked; focusing it again does not unmask. Button «Hiện mã» / «Ẩn mã» right of the label, `type="button"`, `aria-pressed` not used (the words change).
+A code from the QR link is masked at once. A wrong code comes back readable, so it can be corrected. Without support for the property the field stays readable. Email code, invite code and `Mã học sinh` stay readable: one use, made to be shown, and not a secret.
+*Tests* `web/tests/sp2_ma_che.test.ts`: **D1** field type is never `password`; **D2** masked only when valid and left; **D3** button changes words and state; **D4** no analytics call or address holds the code. Same size masked and readable (checked in the prototype).
+
+## 4. Where a check step belongs
+Only where an action is rare, reaches other people **and** is costly to undo: this application (one of three), withdrawing it, publishing, deleting. Not for saving, filtering, attendance or ranking: routine confirmations stop being read ([NN/g](https://www.nngroup.com/articles/confirmation-dialog/)).
+Pattern: [GOV.UK, check answers](https://design-system.service.gov.uk/patterns/check-answers/). Placement beside the form is a choice made here, not a GOV.UK rule.
+
+## 5. Risks
+| Risk | Seen by | Way back |
 |---|---|---|
-| A. Keep one column, button under the last field | GOV.UK and Meta default | Right third empty; button below the screen |
-| B. Narrow the sheet to the form | No empty area; simplest | Refusal and summary still push the form down |
-| **C. Form left, action and status right (chosen)** | Uses the space for real content; button always in view and away from the fields; same `.hai-cot` as other pages | Button is far from the last field, so it must be sticky; order on phones needs care |
+| Lot A changes every page | `scripts/soi` before and after, 360 and 1280, light and dark | Revert one CSS commit |
+| Teachers cannot send (B) | B1 to B3, then one real application on the Vercel preview | Revert B; the server action keeps its field names, nothing in the database changed |
+| Students cannot read their code (D) | D2, D3 | Revert D alone |
+| Clash with PM4 (`motion.css`) | SP2 merges first | |
 
-Distance alone does not stop a wrong press; the check step does. Use C only when there is real content for the right side (S7), otherwise B.
-
-## 3. Lots (one PR each, in this order)
-**A. Everywhere, small (must ship).**
-1. `motion.css`: remove the shadow and the `translate` transition of `.notice-item`; rows that are links keep their underline and press reaction. This is item 6 of PM4 section 3, done early: tick it there.
-2. Check the other things that show an edge on hover or when selected (`.result-block`, `.tile`, `.phase-step`, `tr`): padding at least `--s-sm`, or no edge.
-3. `.form-grid` gap `--s-sm` to `--s-md`. New `.o-ngan` (8rem) and `.o-vua` (22rem) for field widths. One `::placeholder` rule: italic, `--text-2`, opacity 1 (replaces the one of `.demo-score`).
-4. Test `web/tests/sp2_khoang_cach.test.ts`: no shadow on a hovered row without padding; the placeholder rule exists once. Add its contrast pair in light and dark to `px2_che_do_toi.test.ts` if missing.
-
-**B. `/register-school` (must ship).** As in the pictures:
-1. Two groups: Thông tin trường (tên, đường dẫn, tỉnh, số học sinh) and Người gửi đơn (chức vụ, ghi chú). Examples as in the picture; keep both hints, but the address example moves into the field.
-2. From 64rem: form in `.cot-chinh`, sticky right column with the action, then earlier applications. **On phones a refused application and its reason come before the form** (S12; the prototype got this wrong), and the action comes last.
-   The pending state (`sp2_dk_truong_cho`) has no form: keep one column, sheet narrowed (option B).
-3. «Kiểm tra đơn» runs the browser's own validation, then the right column shows what was typed, the line «Đơn được gửi tới ClubMatch. Có thể rút đơn khi đơn chưa được duyệt.», «Gửi đơn» and the text action «Sửa lại».
-   Not a dialog (DESIGN section 6). Focus moves to the summary heading, and back to the first field on «Sửa lại». Editing a field closes the summary. Fields stay on the page, so nothing is typed twice.
-   An empty address shows the one that will be made (`goiYSlug`). The summary sits in room that does not move the form.
-4. Without scripts the button is «Gửi đơn» and sends in one step, as today. `NutGui` stays on the real submit.
-5. A server error keeps the typed values: `useActionState` in a client form, as in `SignInForm.tsx`. The success redirect stays.
-
-**C. Other forms (must ship).** Examples and widths for the scenes with empty fields: `a_hk_setup_rong`, `b_thoa_thuan`, `c_home_thietlap`, `c_sk_trong`, `c_tb_clb_trong`, `c_tt_soan_trong`, `c_tt_tao`, `c_tt_cham`, `dang_nhap`, `ph_trong`, `nn_trong`,
-`dd_mo_bao_nghi`. An example starts with «Ví dụ:» and is plainly invented.
-**No example** in: the word typed to confirm a deletion (`b_xoa*`), reasons and survey answers (it would steer the answer), one-time codes, anything prefilled.
-Then look at the 71 scenes under 0.6: list which get C, which get B, which stay. At most eight pages change in this lot; the rest go in the branch file.
-
-**D. Sensitive codes (must ship, last).** The web has no password: sign-in is Google, an email code, or a personal code.
-| Value | Now | Change |
-|---|---|---|
-| Personal code (`/vao`, `VaoForm.tsx`) | Always readable | Readable while typing, because it is copied from paper and typing blind causes errors; once complete and the field is left, it is masked. Button «Hiện mã» / «Ẩn mã» beside the label |
-| Email code (six digits) | Readable | None: one use, and masking only adds errors |
-| Invite code and QR (members page) | Inside a closed row | None: made to be shown and printed |
-
-Mask with `type="password"` and `autocomplete="off"`; the width and height of the field do not change (section 7). The reveal button works by keyboard and names its state. Without scripts the field stays readable. `kiem_ma`
-results stay in words. The code is never written to the address, a log or an analytics event: check, do not assume.
-Sources: [Apple, secure fields](https://developer.apple.com/design/human-interface-guidelines/entering-data), [GOV.UK password input](https://design-system.service.gov.uk/components/password-input/) (hidden, with a show button), [NN/g](https://www.nngroup.com/articles/stop-password-masking/) (masking causes typing errors).
-
-## 4. Confirmation, where and where not
-A check step belongs to actions that are rare and reach other people: sending a school application, publishing, sending to a class, deleting. Not to saving, filtering, attendance or ranking: [NN/g](https://www.nngroup.com/articles/confirmation-dialog/) warns that
-routine confirmations stop being read. Deletions already ask (`XoaCoXacNhan.tsx`). No others are added in SP2.
-
-## 5. Done
-Per PR: `scripts/soi` before and after (360 and 1280, light and dark, VI and EN), `kiem-dung-yen.mjs`, `kiem-phan-ung.mjs`, `kiem-trang-cong.mjs`, web checks of CLAUDE.md, `CHANGELOG.md`, `TIEN_DO.md`, at most 3 pictures,
-one checker subagent after B and after D. New sentences in both languages are listed in the PR. Delete the fixed lines under "Known gaps" in `DESIGN.md`. Merge on green (Truong, 2026-12-23).
-PM4 (depth) comes after SP2: both edit `motion.css`.
+## 6. Done
+Per PR: `scripts/soi`, `kiem-dung-yen.mjs`, `kiem-phan-ung.mjs`, `kiem-trang-cong.mjs`, web checks of `CLAUDE.md`, `CHANGELOG.md`, `TIEN_DO.md`, at most 3 pictures. One checker after B and after D. Delete the fixed lines under "Known gaps" in `DESIGN.md`. Merge on green (Truong, 2026-12-23).
