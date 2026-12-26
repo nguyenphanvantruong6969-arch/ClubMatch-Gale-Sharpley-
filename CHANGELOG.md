@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-26 — A6, GL3, GG1: ba cảnh báo quét mã (CodeQL)
+
+- Sao lưu hằng tuần: script không còn in mật khẩu CSDL ra màn hình. `--xuat-pg` đổi thành `--voi-pg BIEN -- lệnh`, mật khẩu chỉ đi qua môi trường của lệnh con.
+- Hai test web: so đúng tên máy thay vì chuỗi con; bỏ chú thích HTML lặp đến khi hết.
+- `.github/sao_luu_kiem.py`, `.github/workflows/sao-luu.yml`.
+- Tests: `tests/test_a6_sao_luu.py`, `web/tests/gl3_dia_chi.test.ts`, `web/tests/gg1_chung.test.ts`.
+
 ## 2026-12-25 — NC1 (web): ngày nghỉ chung của cả trường
 
 - Trang lịch sinh hoạt có mục «Ngày nghỉ chung»: quản trị nhập một đợt (tên, từ ngày, đến ngày) thì mọi câu lạc bộ cùng nghỉ; trang học sinh, giáo viên, điểm danh, nhật ký buổi và tệp lịch .ics theo đó. Buổi đã điểm danh thì không tính là nghỉ.
