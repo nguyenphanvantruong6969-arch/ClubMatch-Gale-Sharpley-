@@ -39,6 +39,21 @@ const T = `/a/${TRUONG}/hoc-ky/${KY}`;
 /** Trang công khai không có tham số, đọc từ bảng địa chỉ (src/i18n/routes.ts) để trang thêm sau này cũng được kiểm. */
 const CONG_KHAI = [...readFileSync(join(WEB, "src/i18n/routes.ts"), "utf8").matchAll(/^ {2}"(\/[^"[]*)": (?:"([^"]+)"|\{ vi: "([^"]+)", en: "([^"]+)" \}),/gm)]
   .map(([, , chung, viet, anhNgu]) => ({ vi: chung ?? viet, en: `/en${chung ?? anhNgu}`.replace(/\/$/, "") }));
+/**
+ * Địa chỉ mà trang dừng lại sau mọi chuyển hướng, hỏi trước khi mở bằng trình duyệt. Trang đã gửi một phần rồi mới chuyển hướng
+ * (vd. /super) thì Next chèn `meta refresh` và trình duyệt tự đi tiếp, cắt ngang lần mở hoặc lần đo đang chạy trên máy chậm.
+ */
+async function dichDen(duong, phien) {
+  const headers = phien ? { cookie: `__Secure-neon-auth.session_token=${phien}` } : {};
+  for (let i = 0; i < 5; i++) {
+    const r = await fetch(GOC + duong, { redirect: "manual", headers });
+    const toi = r.headers.get("location") ?? (await r.text()).match(/id="__next-page-redirect"[^>]*url=([^"]+)"/)?.[1]?.replaceAll("&amp;", "&");
+    if (!toi) return duong;
+    const u = new URL(toi, GOC);
+    duong = u.pathname + u.search;
+  }
+  throw new Error(`chuyển hướng quá 5 lần: ${duong}`);
+}
 const theo = (lang, duong) => (lang === "vi" ? duong : `/en${duong === "/thong-bao" ? "/notifications" : duong}`);
 
 async function docThang() {
@@ -174,23 +189,10 @@ async function bangTrinhDuyet() {
         const n = await vao(phien, { traLoi: false });
         const ds = [];
         for (const x of CONG_KHAI) {
-          // Đã đăng nhập thì trang Đăng nhập tự chuyển đi ngay trong trình duyệt; trang đích đã được đo ở vòng cổng bên dưới.
-          if (phien && x.en === "/en/sign-in") continue;
-          const do_ = async () => {
-            // Mỗi địa chỉ một thẻ mới: chuyển hướng muộn của trang trước không ngắt được lần mở trang sau.
-            const p = await n.p.context().newPage();
-            try {
-              await p.goto(GOC + x[lang], { waitUntil: "load" });
-              await p.locator("h1").first().waitFor();
-              if (phien) await coTaiKhoan(p);
-              return await tran(p);
-            } finally {
-              await p.close();
-            }
-          };
-          // Trang tự chuyển hướng sau khi tải (vd. /super) có thể làm hỏng lần đo: đo lại một lần.
-          // Không chờ mạng lặng: Turnstile và PostHog (có khoá trên CI) giữ mạng bận mãi.
-          const du = await do_().catch(do_);
+          await n.p.goto(GOC + await dichDen(x[lang], phien), { waitUntil: "load" });
+          await n.p.locator("h1").first().waitFor();
+          if (phien) await coTaiKhoan(n.p);
+          const du = await tran(n.p);
           if (du > 0) ds.push(`${x[lang]} (+${du}px)`);
         }
         can(ds.length === 0, `[${ten}] ${phien ? "đã đăng nhập" : "khách"}: ${CONG_KHAI.length} trang công khai không tràn ngang${ds.length ? `: ${ds.join(", ")}` : ""}`);
