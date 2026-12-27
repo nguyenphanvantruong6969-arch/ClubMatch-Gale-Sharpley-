@@ -21,6 +21,7 @@ export const NS_TRANG = {
   moPhong: ["px5", "demo"],
   vao: ["vao"],
   donTruong: ["dangKyTruong", "hocKy"],
+  passkey: ["passkey"],
 } as const;
 
 type Messages = Record<string, unknown>;

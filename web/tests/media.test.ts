@@ -11,7 +11,7 @@ const db = vi.hoisted(() => ({ calls: [] as [string, unknown[]][] }));
 vi.mock("@/lib/db/admin", () => ({
   sqlDichVu: (env: Record<string, string | undefined>) => {
     if (!env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
-    return async (text: string, params: unknown[]) => { db.calls.push([text, params]); return []; };
+    return async (text: string, params: unknown[]) => { db.calls.push([text, params]); return text.includes("media_xac_nhan") ? [{ duoc: true }] : []; };
   },
 }));
 
@@ -47,17 +47,16 @@ describe("khoMedia", () => {
     const kho = khoMedia(ENV)!;
     blob.head.mockResolvedValueOnce({ size: 99, contentType: "image/png" });
     expect(await kho.xemTep(PATH)).toEqual({ size: 99, mime: "image/png" });
-    expect(blob.head.mock.calls[0]).toEqual([`challenge-media/${PATH}`, { token: ENV.BLOB_READ_WRITE_TOKEN }]);
+    expect(blob.head.mock.calls[0]).toEqual([`challenge-media/${PATH}`, { token: ENV.BLOB_READ_WRITE_TOKEN, abortSignal: expect.any(AbortSignal) }]);
     blob.head.mockRejectedValueOnce(new blob.NotFound("x"));
     expect(await kho.xemTep(PATH)).toBeNull();
     blob.head.mockRejectedValueOnce(new Error("mạng"));
     await expect(kho.xemTep(PATH)).rejects.toThrow("mạng");
   });
-  it("ghiTep: một câu insert có tham số, không ghi đè dòng đã có", async () => {
+  it("ghiTep: một lời gọi có tham số tới hàm kiểm và ghi (không ghi đè dòng đã có: ràng buộc trong hàm)", async () => {
     await khoMedia(ENV)!.ghiTep(PATH, A, { size: 5, mime: "video/mp4" });
     expect(db.calls).toHaveLength(1);
-    expect(db.calls[0][0]).toContain("insert into public.media_object");
-    expect(db.calls[0][0]).toContain("on conflict (path) do nothing");
+    expect(db.calls[0][0]).toContain("public.media_xac_nhan($1, $2::uuid, $3, $4)");
     expect(db.calls[0][1]).toEqual([PATH, A, 5, "video/mp4"]);
   });
   it("docTep: đọc riêng tư, không qua bộ nhớ đệm, chuyển tiếp khoảng byte", async () => {

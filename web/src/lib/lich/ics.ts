@@ -121,7 +121,7 @@ export function taoIcs(l: LichCuaToi, nhan: NhanIcs, bay: Date = new Date()): st
 /** Tên tệp an toàn (ASCII) cho Content-Disposition. */
 export function tenTepIcs(tenHocKy: string): string {
   const ascii = tenHocKy.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
-    .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+    .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   return `lich-clb-${ascii || "hoc-ky"}.ics`;
 }
 

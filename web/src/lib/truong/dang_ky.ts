@@ -32,9 +32,9 @@ export function goiYSlug(ten: string): string {
     .replace(/[đĐ]/g, "d")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-|-$/g, "")
     .slice(0, 40)
-    .replace(/-+$/g, "");
+    .replace(/-$/, "");
   return SLUG_DON.test(s) ? s : "";
 }
 

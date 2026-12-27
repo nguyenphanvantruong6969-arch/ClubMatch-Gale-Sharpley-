@@ -68,12 +68,15 @@ function gioHan(iso: string | null): string {
 
 const CACH: Record<string, string> = { google: "Google", microsoft: "Microsoft", credential: "mật khẩu" };
 
+/** AV1 (ASVS 1.3.3): tên do người dùng đặt vào tiêu đề và dòng chữ không được mang ký tự điều khiển. */
+const motDong = (s: string | null | undefined, toiDa: number) => (s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").slice(0, toiDa);
+
 /** AV1 (ASVS 6.3.7): tài khoản vừa được thêm một cách đăng nhập. */
 function thuCachMoi(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
   const lienKet = `${trangChu}/phien-dang-nhap`;
   const cach = (t.cach && CACH[t.cach]) || "một nhà cung cấp khác";
   const dong = [
-    t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Xin chào,",
+    t.ten ? `Chào ${motDong(t.ten, 80)},` : "Xin chào,",
     "",
     `Tài khoản ClubMatch của địa chỉ này vừa được thêm cách đăng nhập: ${cach}.`,
     "Nếu chính chủ tài khoản đã làm thì không cần làm gì thêm. Nếu không, hãy đăng nhập và đóng các phiên khác ở trang dưới đây. Đóng phiên chưa gỡ được cách đăng nhập đó, nên hãy báo cho nhà trường.",
@@ -87,16 +90,31 @@ function thuCachMoi(t: ThuCanGui, trangChu: string): { tieuDe: string; van: stri
   return { tieuDe: "Tài khoản ClubMatch có thêm một cách đăng nhập", van: dong.join("\n"), html };
 }
 
+/** AV1 (ASVS 6.3.7): nhà trường vừa cấp lại mã đăng nhập. */
+function thuCapLaiMa(trangChu: string): { tieuDe: string; van: string; html: string } {
+  const dong = [
+    "Xin chào,",
+    "",
+    "Nhà trường vừa cấp lại mã đăng nhập cho tài khoản ClubMatch của địa chỉ này, nên mã cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy hỏi nhà trường.",
+    `Trang ClubMatch: ${trangChu}`,
+    "",
+    "The school issued a new sign-in code for the ClubMatch account of this address, so the old code no longer works. If you did not ask for it, contact the school.",
+  ];
+  const html = dong.map((d) => (d === "" ? "<br>" : d.startsWith("Trang ClubMatch: ") ? `<p>Trang ClubMatch: <a href="${thoatHtml(trangChu)}">${thoatHtml(trangChu)}</a></p>` : `<p>${thoatHtml(d)}</p>`)).join("");
+  return { tieuDe: "Mã đăng nhập ClubMatch vừa được cấp lại", van: dong.join("\n"), html };
+}
+
 /** Nội dung thư (tiếng Việt, kèm một dòng tiếng Anh). Chỉ có tên học kỳ, tên trường, giờ đóng và liên kết về cổng học sinh. */
 export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
   if (t.kind === "cach_dang_nhap_moi") return thuCachMoi(t, trangChu);
-  const hocKy = (t.term_name ?? "").slice(0, 120) || "học kỳ này";
-  const truong = (t.org_name ?? "").slice(0, 120);
+  if (t.kind === "cap_lai_ma") return thuCapLaiMa(trangChu);
+  const hocKy = motDong(t.term_name, 120) || "học kỳ này";
+  const truong = motDong(t.org_name, 120);
   const han = gioHan(t.closes_at);
   const lienKet = t.org_slug && SLUG.test(t.org_slug) ? `${trangChu}/s/${t.org_slug}` : trangChu;
   const gap = t.kind === "nhac_han_6h";
   const tieuDe = gap ? `Còn dưới 6 giờ để nộp phiếu đăng ký câu lạc bộ cho ${hocKy}` : `Còn dưới 2 ngày để nộp phiếu đăng ký câu lạc bộ cho ${hocKy}`;
-  const chao = t.ten ? `Chào ${t.ten.slice(0, 80)},` : "Xin chào,";
+  const chao = t.ten ? `Chào ${motDong(t.ten, 80)},` : "Xin chào,";
   const dong = [
     chao,
     "",
@@ -116,7 +134,7 @@ export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; va
 
 /** Gửi một thư qua Brevo. Trả true khi Brevo nhận (2xx). Không ném lỗi. */
 export async function guiQuaBrevo(fetchFn: typeof fetch, cfg: CauHinhThu, t: ThuCanGui): Promise<boolean> {
-  if (!EMAIL.test(t.email)) return false;
+  if (t.email.length > 254 || !EMAIL.test(t.email)) return false;
   const nd = noiDungThu(t, cfg.trangChu);
   try {
     const r = await fetchFn("https://api.brevo.com/v3/smtp/email", {
@@ -124,7 +142,7 @@ export async function guiQuaBrevo(fetchFn: typeof fetch, cfg: CauHinhThu, t: Thu
       headers: { "api-key": cfg.khoa, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
         sender: { email: cfg.guiTu, name: cfg.tenGui },
-        to: [{ email: t.email, ...(t.ten ? { name: t.ten.slice(0, 80) } : {}) }],
+        to: [{ email: t.email, ...(t.ten ? { name: motDong(t.ten, 80) } : {}) }],
         subject: nd.tieuDe,
         textContent: nd.van,
         htmlContent: nd.html,

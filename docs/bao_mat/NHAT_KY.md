@@ -1,0 +1,45 @@
+# Kiểm kê nhật ký (ASVS 16.1.1, 16.2.3)
+
+Mô tả hệ thống ngày 26/12/2026.
+
+| Tầng | Ghi gì | Dạng | Lưu ở | Ai đọc | Giữ bao lâu | Dùng để |
+|---|---|---|---|---|---|---|
+| Ứng dụng (`audit_log`) | thao tác quản trị và thao tác đổi dữ liệu quan trọng: ai, làm gì, trên đâu, giá trị trước và sau, lúc nào (UTC) | dòng Postgres, nối chuỗi băm, chỉ thêm | Neon | quản trị trường (trường mình), PA mở khoá | chưa đặt hạn (giữ) | đối chất, điều tra |
+| Dọn dữ liệu (`lan_don_du_lieu`) | số dòng đã xoá mỗi lần | dòng Postgres, chỉ thêm | Neon | PA | giữ | kiểm việc dọn |
+| Đếm lần thử (`lan_thu_*`) | số lần sai theo IP băm hoặc tài khoản | dòng Postgres | Neon | không ai qua ứng dụng | 1 ngày (khi bật dọn) | chặn dò |
+| Sự kiện bảo mật (`web/src/lib/bao_mat/nhat_ky_bao_mat.ts`) | xem mục "Sự kiện bảo mật" | một dòng JSON | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | phát hiện, điều tra |
+| Máy chủ Next và hàm Python | tên lỗi (`loi`, `loi_kiem_soat`), chỉ thị CSP bị vi phạm (`csp`); không thông điệp lỗi, không dữ liệu người | một dòng JSON có `loai`, `luc` | log của Vercel | chủ dự án | theo gói Vercel (ngắn) | gỡ lỗi |
+| Lỗi máy chủ Next, cron | tên lỗi, ngăn xếp, đường dẫn không chuỗi truy vấn | sự kiện PostHog | PostHog | chủ dự án | theo cài đặt dự án PostHog | cảnh báo lỗi |
+| Lỗi trình duyệt | loại lỗi và ngăn xếp (người không từ chối đo lường) | sự kiện PostHog | PostHog | chủ dự án | như trên | gỡ lỗi |
+| Neon Auth, Neon, Vercel | đăng nhập, truy vấn, yêu cầu HTTP theo mặc định của họ | của nhà cung cấp | của họ | chủ dự án qua bảng điều khiển | theo gói | điều tra |
+| CI, sao lưu | kết quả chạy, không dữ liệu người | log GitHub Actions | GitHub (công khai) | mọi người | 90 ngày | kiểm bản dựng |
+
+Ứng dụng không gửi nhật ký đến nơi nào ngoài bảng này.
+
+## Dữ liệu được ghi theo mức bảo vệ (ASVS 16.2.5)
+- `audit_log` giữ giá trị trước và sau của dòng bị đổi (dữ liệu mức 2, chỉ quản trị đọc). Không có mã mời, bản băm mã cá nhân, mật khẩu, token hay đáp án: bảng chứa chúng không được ghi, hoặc cột đó được bỏ trước khi ghi (`tests/test_av1_nhat_ky_khong_bi_mat.py`).
+- Hạt giống bốc thăm và mã cam kết được ghi vì là bằng chứng công bằng.
+- Sự kiện bảo mật và lỗi máy chủ chỉ nhận giá trị đúng dạng (xem dưới).
+
+## Sự kiện bảo mật (ASVS 16.3.3)
+| Sự kiện (`su_kien`) | Khi nào | Kết quả ghi |
+|---|---|---|
+| `gui_ma_email` | xin mã qua email | thành công, thất bại kèm mã lý do (kể cả Turnstile trượt, quá giới hạn) |
+| `dang_nhap_ma_email` | nhập mã email | thành công, thất bại |
+| `dang_nhap_ngoai` | địa chỉ quay về từ Google, Microsoft được mở | thành công khi có phiên hợp lệ (kèm id người dùng; mở lại địa chỉ khi đã đăng nhập cũng ghi), thất bại; ghi Google hay Microsoft theo địa chỉ quay về (người dùng sửa được địa chỉ này) |
+| `dang_xuat`, `dong_phien` | đăng xuất, đóng phiên | thành công, thất bại; đóng phiên bị từ chối vì chưa vừa đăng nhập |
+| `them_passkey`, `go_passkey`, `xac_nhan_passkey`, `dung_ma_khoi_phuc` | thêm, gỡ passkey; xác nhận bước hai; dùng mã khôi phục | thành công, thất bại kèm mã lý do, từ chối khi phiên chưa xác nhận; kèm id người dùng |
+| `phan_quyen` | vào cổng không đúng vai; tải tệp hoặc chạy xếp không đủ quyền; lời gọi Data API qua `Rest` từ máy chủ Next bị Data API hay hàm SQL từ chối quyền, hoặc sửa, xoá không trúng dòng nào | từ chối |
+| `tu_choi_du_lieu` | lời gọi Data API qua `Rest` bị từ chối vì dữ liệu sai, sai giai đoạn hay quá giới hạn (mã lý do của hàm SQL); không tính hàm chạy thử `kiem_tra_chuyen` và các mã `chua_cong_bo`, `chua_chon_lan_xep`, `chua_gan_lop` | từ chối |
+| `nguon_goc` | yêu cầu ghi từ trang khác | từ chối |
+| `bi_mat_cron` | gọi việc theo lịch sai bí mật | từ chối |
+| `loi_kiem_soat` | không gọi được Turnstile hoặc không đổi được token với Neon Auth; lời gọi Data API lỗi kết nối hay quá thời gian chờ; header hoặc địa chỉ gửi đi quá dài nên không gửi | thất bại |
+
+Mỗi dòng có `luc` (UTC), `su_kien`, `ket_qua` và khi biết thì `ly_do`, `cach`, `uid`, `duong`. Hàm ghi chỉ nhận giá trị đúng dạng, nên không có email, mã, token hay địa chỉ IP.
+
+## Còn thiếu
+- Đường vào bằng mã và route phát mã không tự ghi sự kiện (test canh cấm log ở các tệp đó); route phát mã chỉ có dòng chung khi lời gọi Data API bị từ chối, không chứa mã. Số lần sai theo IP băm và số lần vào thành công theo trường vẫn được đếm trong cơ sở dữ liệu (`lan_thu_ma_dang_nhap`), xem theo giờ.
+- Lỗi kết nối tới Data API từ phần Next không được ghi riêng (phần Python có ghi khi không kiểm được quyền).
+- Lời gọi thẳng tới dịch vụ đăng nhập không đi qua ứng dụng nên không được ghi.
+- Lần bị từ chối chỉ được ghi khi lời gọi đi qua máy chủ Next (`web/src/lib/bao_mat/goi_co_nhat_ky.ts`). Lời gọi từ hàm Python, lời gọi SQL trực tiếp bằng quyền máy chủ, gọi thẳng Data API, lần đọc bị RLS lọc rỗng, và lần dữ liệu bị ứng dụng loại trước khi gọi thì chưa được ghi. Ở vài route tải tệp, một lần từ chối có thể thành hai dòng. Dòng do lời gọi dữ liệu bị từ chối có trần 30 dòng mỗi người mỗi giờ trong mỗi tiến trình máy chủ (dòng thứ 31 ghi `bo_bot`, sau đó im), nên không phải số đếm đầy đủ.
+- Chưa chuyển nhật ký sang hệ thống riêng để cảnh báo (16.4.3).

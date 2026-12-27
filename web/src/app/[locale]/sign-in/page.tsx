@@ -24,12 +24,16 @@ export async function generateMetadata() {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ auth_error?: string; tu?: string; da_nhan?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = await getLocale();
-  const { auth_error, tu, da_nhan } = await searchParams;
+  const sp = await searchParams;
+  const { auth_error, da_nhan } = sp;
+  const tu = typeof sp.tu === "string" ? sp.tu : undefined;
 
   const user = await currentUser();
+  // PK1: phiên chưa qua bước hai thì CSDL chưa cho đọc trường nào; đừng báo "chưa thuộc trường".
+  if (user?.canBuocHai) redirect({ href: "/confirm", locale });
   // B9 + AV1: còn mã mời đã nhớ thì sang trang Tham gia (trang đó điền sẵn và bỏ cookie), kể cả khi đã có cổng.
   if (user && chuanHoaMaMoi(docMaNho(await cookies()) ?? "")) redirect({ href: "/join", locale });
   const portal = user?.portal;

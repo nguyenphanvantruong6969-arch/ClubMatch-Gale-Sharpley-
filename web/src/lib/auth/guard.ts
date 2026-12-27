@@ -2,7 +2,9 @@ import "server-only";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
+import { toiTrangXacNhan } from "@/lib/passkey/toi_xac_nhan";
 import { currentUser } from "./session";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 type OrgRoute = "/s/[org]" | "/t/[org]" | "/a/[org]";
 const ROLES: Record<OrgRoute, string[]> = {
@@ -16,11 +18,13 @@ export async function requirePortal(locale: Locale, route: OrgRoute | "/super", 
   // PX29: khung chờ hiện trước khi soát đồng ý xong, nên chính trang cũng chờ lần soát đó rồi mới đọc và gửi dữ liệu.
   const [user] = await Promise.all([currentUser(), chanChuaDongY(locale)]);
   if (!user) return redirect({ href: "/sign-in", locale });
+  if (user.canBuocHai) await toiTrangXacNhan(locale);
   const allowed =
     route === "/super"
       ? user.isPlatformAdmin
       : user.memberships.some((m) => m.status === "active" && m.slug === org && ROLES[route].includes(m.role));
   if (!allowed) {
+    ghiSuKien("phan_quyen", "tu_choi", { uid: user.id, duong: route });
     const p = user.portal;
     if (!p) return redirect({ href: "/sign-in", locale });
     return redirect({ href: "org" in p ? { pathname: p.route, params: { org: p.org } } : p.route, locale });

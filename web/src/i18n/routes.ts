@@ -15,6 +15,10 @@ export const PATHNAMES = {
   // Accounts (W2). Private: not in the sitemap, `noindex`.
   "/sign-in": { vi: "/dang-nhap", en: "/sign-in" },
   "/sign-out": { vi: "/dang-xuat", en: "/sign-out" },
+  // PK1: passkey của cán bộ (chỉ khi biến chung bật).
+  "/passkeys": { vi: "/passkey", en: "/passkeys" },
+  // PK1: phiên chưa qua bước hai của trường đã bật được đưa tới đây (không phụ thuộc biến chung).
+  "/confirm": { vi: "/xac-nhan", en: "/confirm" },
   // AV1: các phiên đang mở của tài khoản.
   "/sessions": { vi: "/phien-dang-nhap", en: "/sessions" },
   "/consent": { vi: "/dong-y", en: "/consent" },
@@ -43,4 +47,4 @@ export const NAV_PAGES = ["/how-it-works", "/demo", "/research", "/faq"] as cons
 export const FOOTER_PAGES = ["/privacy", "/terms", "/contact"] as const satisfies readonly AppPathname[];
 
 /** Routes behind sign-in: excluded from the sitemap and marked `noindex`. */
-export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/sessions", "/consent", "/join", "/notifications", "/parent", "/register-school", "/vao", "/s/[org]", "/t/[org]", "/a/[org]", "/super", "/self-check/[term]"] as const satisfies readonly AppPathname[];
+export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/passkeys", "/confirm", "/sessions", "/consent", "/join", "/notifications", "/parent", "/register-school", "/vao", "/s/[org]", "/t/[org]", "/a/[org]", "/super", "/self-check/[term]"] as const satisfies readonly AppPathname[];

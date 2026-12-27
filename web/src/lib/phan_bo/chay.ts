@@ -7,11 +7,13 @@ import "server-only";
  *  4. nối kết quả về id web và ghi MỘT lần qua `ghi_lan_xep` (kiểm lại quyền, giai đoạn, hạt giống; một giao dịch).
  *  Dấu vân tay dữ liệu lấy ở bước 2, TRƯỚC khi đọc; `ghi_lan_xep` từ chối nếu dữ liệu đã đổi, `chon_lan_xep` cũng vậy.
  */
+import { tieuDeBuocHai } from "../passkey/tieu_de";
 import { sqlDichVu } from "../db/admin";
 import type { Kq, Loi, Rest } from "../db/rest";
 import { demBaiChuaCham, docHocKy, docNguonXuat, ghepDauVaoXuat, maClbXuat, type NguonXuat } from "../hoc_ky/du_lieu";
 import { dungBanMau } from "../hoc_ky/xuat_so_nhap";
 import { bamDauVao, banDoTuNguon, coTheXep, ghepKetQua, type KetQuaDongCo, type ThongKe } from "./ket_qua";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 const loi = (code: string, params: Loi["params"] = {}): Kq<never> => ({ ok: false, data: null, errors: [{ code, params }] });
 
@@ -26,7 +28,7 @@ export function tenClbTrongLoi(errors: Loi[], n: Pick<NguonXuat, "buoi" | "clb">
 
 /** Gọi một hàm Python cùng triển khai. `goc` = https://host của chính trang (không lấy từ dữ liệu người dùng). */
 export async function goiPython<T>(goc: string, duong: string, token: string, body: unknown): Promise<Kq<T>> {
-  const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+  const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(await tieuDeBuocHai()) };
   const vuot = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   if (vuot) headers["x-vercel-protection-bypass"] = vuot;
   let res: Response;
@@ -47,7 +49,10 @@ export async function xepThu(p: { rest: Rest; token: string; uid: string }, term
   if (!coTheXep(h.data.phase)) return loi("sai_giai_doan_xep", { giai_doan: h.data.phase });
   const quyen = await p.rest.rpc<boolean>("term_admin", { t: termId });
   if (!quyen.ok) return { ok: false, data: null, errors: quyen.errors };
-  if (quyen.data !== true) return loi("khong_du_quyen");
+  if (quyen.data !== true) {
+    ghiSuKien("phan_quyen", "tu_choi", { uid: p.uid, duong: "/a/[org]/hoc-ky/[term]" });
+    return loi("khong_du_quyen");
+  }
   let sql: ReturnType<typeof sqlDichVu>;
   try {
     sql = sqlDichVu();

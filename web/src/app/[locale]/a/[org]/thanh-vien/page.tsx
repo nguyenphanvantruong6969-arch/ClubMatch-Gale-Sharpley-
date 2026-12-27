@@ -19,7 +19,7 @@ import MaDangNhap from "@/components/thanh_vien/MaDangNhap";
 import { docTinhTrangMa } from "@/lib/ma_ca_nhan/du_lieu";
 import { docPepper } from "@/lib/ma_ca_nhan/phat";
 import { demDanhSach, docChoDuyet, docMaMoi, maHetHieuLuc, VAI_MOI } from "@/lib/thanh_vien/du_lieu";
-import { duyetAction, luuLopChuNhiemAction, luuTenMienAction, taoMaAction, tuChoiAction, xoaMaAction } from "./actions";
+import { duyetAction, luuLopChuNhiemAction, luuTenMienAction, dongPhienAction, taoMaAction, tuChoiAction, xoaMaAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +43,7 @@ export default async function Page({ params, searchParams }: {
   const o = await p.rest.select<Org>("organization", `slug=eq.${org}&select=id,name,email_domain&limit=1`);
   const truong = o.ok ? o.data?.[0] : undefined;
   if (!truong) return khong;
-  const [cho, ma, ds, gvcn, tinhTrangMa] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id), docTinhTrangMa(p.rest, truong.id)]);
+  const [cho, ma, ds, gvcn, tinhTrangMa, dongDuoc] = await Promise.all([docChoDuyet(p.rest, truong.id), docMaMoi(p.rest, truong.id), demDanhSach(p.rest, truong.id), danhSachChuNhiem(p.rest, truong.id), docTinhTrangMa(p.rest, truong.id), p.rest.rpc<boolean>("phien_truong_co", { p_org: truong.id })]);
   const tm = await getTranslations({ locale, namespace: "maDangNhap" });
   const laPa = (await currentUser())?.isPlatformAdmin === true;
   const flash = docFlash(await searchParams);
@@ -181,6 +181,23 @@ export default async function Page({ params, searchParams }: {
                   </ul>
                 </>
               )
+            ))}
+
+            {dongDuoc.ok && dongDuoc.data === true && hang(t.giu("phienTitle"), t.giu("phienTinhTrang"), vua === "daDongPhien", (
+              <>
+                <p className="muted">{t.giu("phienMoTa")}</p>
+                <form action={dongPhienAction} className="form-row">
+                  {an()}
+                  <div className="field"><label htmlFor="phien_ai">{t.giu("phienAi")}</label><input id="phien_ai" name="ai" type="text" maxLength={254} required /></div>
+                  <NutGui className="btn btn-secondary">{t.giu("phienMot")}</NutGui>
+                </form>
+                <p className="muted">{t.giu("phienCaMoTa")}</p>
+                <form action={dongPhienAction} className="form-row">
+                  {an({ ca_truong: "1" })}
+                  <label className="check"><input type="checkbox" name="hieu" value="1" required />{t.giu("phienHieu")}</label>
+                  <NutGui className="btn btn-secondary">{t.giu("phienCa")}</NutGui>
+                </form>
+              </>
             ))}
 
             {hang(t.giu("tmTitle"), truong.email_domain ?? t.giu("tmChuaDat"), vua === "tvDaLuuTenMien", (

@@ -3,6 +3,10 @@
  * nên Row-Level Security (W2/W3 L2) quyết định ai thấy và ghi gì; mã ở đây không tự kiểm quyền.
  * Trả `{ok, data, errors}` với `errors = [{code, params}]` (bất biến 6); câu chữ nằm ở messages `hocKy.loi.*`.
  */
+import { HAN_CHO_MS } from "../bao_mat/han_cho";
+import { headerVua } from "../bao_mat/header_ra";
+import { ghiSuKien } from "../bao_mat/nhat_ky_bao_mat";
+
 export interface Loi {
   code: string;
   params: Record<string, string | number>;
@@ -27,6 +31,11 @@ export function cauHinhTuMoiTruong(env: Record<string, string | undefined> = pro
   return /^https:\/\/[^/?#@\s]+\/[^?#\s]+\/rest\/v1$/.test(neon) ? { url: neon.replace(/\/rest\/v1$/, "") } : null;
 }
 
+/** ASVS 4.2.5: địa chỉ dài hơn mức này không gửi (Data API trả 431 khi địa chỉ cùng header quá khoảng 16 KB). */
+const DIA_CHI_TOI_DA = 12_000;
+/** ASVS 15.4.3: giao dịch bị huỷ vì bế tắc hay xung đột thì chưa ghi gì, nên thử lại đúng một lần. */
+const THU_LAI = new Set(["40P01", "40001"]);
+
 /** Số ký tự tối đa của một danh sách `in.(...)` trong một lời gọi. */
 const DANH_SACH_TOI_DA = 6_000;
 
@@ -35,6 +44,8 @@ const that = <T = never>(code: string, params: Loi["params"] = {}): Kq<T> => ({ 
 
 /** Mã lỗi hiển thị cho một phản hồi lỗi của PostgREST. */
 export function maLoiTuHttp(status: number, body: unknown): string {
+  // PK1: app.uid() từ chối phiên chưa qua bước hai.
+  if (typeof body === "object" && body !== null && (body as { message?: unknown }).message === "can_buoc_hai") return "can_buoc_hai";
   const pg = typeof body === "object" && body !== null ? String((body as { code?: unknown }).code ?? "") : "";
   if (status === 401) return "khong_dang_nhap";
   if (status === 403 || pg === "42501") return "khong_du_quyen";
@@ -52,24 +63,39 @@ export class Rest {
     private readonly goi: typeof fetch = fetch,
   ) {}
 
-  private async chay<T>(duong: string, init: RequestInit, hopLe: (b: unknown) => boolean = () => true): Promise<Kq<T>> {
+  private async chay<T>(duong: string, init: RequestInit, hopLe: (b: unknown) => boolean = () => true, lanDau = true): Promise<Kq<T>> {
     let res: Response;
+    let text: string;
+    const diaChi = `${this.cfg.url}/rest/v1/${duong}`;
+    if (diaChi.length > DIA_CHI_TOI_DA) {
+      ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: "dia_chi_qua_dai" });
+      return that("du_lieu_sai");
+    }
+    if (!headerVua(`Bearer ${this.token}`)) return that("khong_dang_nhap");
+    // PK1: chỉ nạp ở máy chủ (tệp này còn được thành phần client nhập kiểu); không có phiên thì không thêm gì.
+    const buocHai = typeof window === "undefined"
+      ? await import("../passkey/tieu_de").then((m) => m.tieuDeBuocHai(), (): Record<string, string> => ({}))
+      : {};
     try {
-      res = await this.goi(`${this.cfg.url}/rest/v1/${duong}`, {
+      res = await this.goi(diaChi, {
+        signal: AbortSignal.timeout(HAN_CHO_MS.duLieu),
         ...init,
         cache: "no-store",
         redirect: "error",
         headers: {
           Authorization: `Bearer ${this.token}`,
           "Content-Type": "application/json",
+          ...buocHai,
           ...((init.headers as Record<string, string>) ?? {}),
         },
       });
-    } catch {
+      text = await res.text();
+    } catch (e) {
+      // ASVS 16.3.4: lỗi kết nối hay quá thời gian chờ; không ghi địa chỉ vì nó chứa mã dòng.
+      ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: (e as Error)?.name === "TimeoutError" ? "data_api_cho" : "data_api" });
       return that("khong_ket_noi");
     }
     let body: unknown = null;
-    const text = await res.text();
     if (text) {
       try {
         body = JSON.parse(text);
@@ -77,7 +103,11 @@ export class Rest {
         return that("loi_chung");
       }
     }
-    if (!res.ok) return that(maLoiTuHttp(res.status, body));
+    if (!res.ok) {
+      const pg = String((body as { code?: unknown } | null)?.code ?? "");
+      if (lanDau && THU_LAI.has(pg)) return this.chay<T>(duong, init, hopLe, false);
+      return that(maLoiTuHttp(res.status, body));
+    }
     if (!hopLe(body)) return that("khong_du_quyen");
     return { ok: true, data: body as T, errors: [] };
   }

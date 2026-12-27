@@ -61,6 +61,8 @@ export default async function proxy(request: NextRequest) {
   const them = { "content-security-policy": csp, "x-nonce": nonce };
   const headers = new Headers(request.headers);
   for (const [k, v] of Object.entries(them)) headers.set(k, v);
+  // PK1: trang xác nhận bằng passkey cần biết đường đang mở để quay lại (ghi đè mọi giá trị trình duyệt gửi).
+  headers.set("x-duong", new URL(request.url).pathname);
   if (KHONG_PHAI_TRANG.test(new URL(request.url).pathname)) {
     const res404 = NextResponse.next({ request: { headers } });
     res404.headers.set("Content-Security-Policy", csp);

@@ -3,6 +3,8 @@ import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { privateMetadata } from "@/lib/seo";
 import SignOutForm from "@/components/SignOutForm";
+import LienKetPasskey from "@/components/passkey/LienKetPasskey";
+import { passkeyBat } from "@/lib/passkey/cau_hinh";
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -19,6 +21,7 @@ export default function Page() {
         <p className="lede">{t.giu("signOutLede")}</p>
       </div>
       <SignOutForm />
+      {passkeyBat() && <LienKetPasskey />}
       <p><Link href="/sessions" className="link-btn">{t.giu("xemPhien")}</Link></p>
     </div>
   );

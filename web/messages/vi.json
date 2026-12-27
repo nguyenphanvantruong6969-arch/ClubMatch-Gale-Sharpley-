@@ -83,6 +83,14 @@
       "title": "Đăng xuất",
       "description": "Đăng xuất khỏi ClubMatch trên thiết bị này."
     },
+    "/passkeys": {
+      "title": "Passkey",
+      "description": "Passkey và mã khôi phục của tài khoản."
+    },
+    "/confirm": {
+      "title": "Xác nhận bằng passkey",
+      "description": "Bước xác nhận thứ hai trước khi vào trang của trường."
+    },
     "/s/[org]": {
       "title": "Trang học sinh",
       "description": "Đăng ký câu lạc bộ và xem kết quả."
@@ -870,7 +878,8 @@
       "daBaoNgayNghi": "Đã gửi thông báo ngày nghỉ tới {n} người.",
       "buoiViDu": "Ví dụ: Thứ Hai",
       "nhomViDu": "Ví dụ: Đội tuyển Toán",
-      "clbViDu": "Ví dụ: Bóng rổ"
+      "clbViDu": "Ví dụ: Bóng rổ",
+      "daDongPhien": "Đã đóng {so} phiên đăng nhập."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1186,7 +1195,10 @@
       "ngay_nghi_da_qua": "Đợt nghỉ này đã qua nên không cần thay đổi.",
       "khong_co_nguoi_nhan": "Chưa có ai để nhận thông báo, nên đợt nghỉ vẫn để ở trạng thái chưa gửi.",
       "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi.",
-      "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được."
+      "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được.",
+      "thao_tac_qua_nhanh": "Thao tác này đã lặp lại quá nhiều lần trong một giờ nên hệ thống tạm dừng nhận. Hãy thử lại sau một giờ.",
+      "phien_khong_dong_duoc": "Người này còn thuộc trường khác hoặc là quản trị hệ thống, nên không đóng được phiên từ trang này.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -2365,7 +2377,9 @@
       "du_lieu_sai": "Chưa gửi được. Hãy tải lại trang rồi thử lại.",
       "tep_khong_hop_le": "Chưa nhận được tệp này. Hãy chọn lại tệp.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Hãy thử lại sau.",
-      "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại."
+      "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại.",
+      "het_han_muc_tep": "Đã đạt giới hạn tải tệp bài làm nên tệp này chưa được nhận. Hãy chọn tệp nhỏ hơn; nếu vẫn chưa được thì nộp bài với các tệp đã tải lên.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     }
   },
   "dongY": {
@@ -2518,7 +2532,15 @@
     "cnThieuLop": "{n} chưa gán lớp",
     "cnChuaCo": "Chưa có",
     "cnChuaGan": "Chưa gán lớp",
-    "cnDoi": "Đổi lớp"
+    "cnDoi": "Đổi lớp",
+    "phienTitle": "Phiên đăng nhập",
+    "phienTinhTrang": "Đóng khi cần",
+    "phienMoTa": "Đóng phiên của một người khi mất thiết bị hoặc nghi có người khác đang dùng tài khoản. Trang đang mở còn dùng được tối đa khoảng 15 phút.",
+    "phienAi": "Email hoặc mã số học sinh",
+    "phienMot": "Đóng phiên của người này",
+    "phienCaMoTa": "Đóng phiên của mọi người trong trường, trừ tài khoản đang bấm. Học sinh đang làm thử thách sẽ bị đăng xuất giữa chừng.",
+    "phienHieu": "Đã biết người đang làm thử thách sẽ bị đăng xuất",
+    "phienCa": "Đóng phiên cả trường"
   },
   "chiDoc": {
     "title": "Chế độ chỉ đọc",
@@ -2614,7 +2636,8 @@
       "su_kien_huy": "Một sự kiện đã đăng ký của {hocKy} vừa bị huỷ.",
       "ngay_nghi": "Nhà trường cho nghỉ {khoang} ({ten}), nên các buổi câu lạc bộ trong thời gian này không diễn ra.",
       "ngay_nghi_huy": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường.",
-      "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác."
+      "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác.",
+      "cap_lai_ma": "Nhà trường vừa cấp lại mã đăng nhập cho tài khoản này, nên mã cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy hỏi nhà trường."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn câu lạc bộ vòng 2",
@@ -3302,6 +3325,7 @@
       "so_dong": "Số dòng",
       "so_dong_y": "Số đồng ý đã rút",
       "so_em": "Số học sinh",
+      "so_phien": "Số phiên đã đóng",
       "so_em_co_mat": "Số học sinh có mặt",
       "so_hoc_sinh": "Số học sinh",
       "so_ma": "Số mã",
@@ -3552,7 +3576,9 @@
       "khong_du_quyen": "Khảo sát này chỉ dành cho học sinh có câu lạc bộ trong học kỳ này.",
       "khong_dang_nhap": "Phiên đăng nhập đã hết. Hãy đăng nhập để tiếp tục.",
       "che_do_chi_doc": "Hệ thống đang bảo trì nên tạm thời chỉ xem được. Hãy thử lại sau.",
-      "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau."
+      "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau.",
+      "thao_tac_qua_nhanh": "Thao tác này đã lặp lại quá nhiều lần trong một giờ nên hệ thống tạm dừng nhận. Hãy thử lại sau một giờ.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "viec": {
       "tieuDe": "Việc cần làm",
@@ -3808,7 +3834,9 @@
     "kyTuLa": "Mã chỉ gồm chữ và số.",
     "nut": "Vào",
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
-    "dangNhapEmail": "Chọn cách đăng nhập khác"
+    "dangNhapEmail": "Chọn cách đăng nhập khác",
+    "hienMa": "Hiện mã",
+    "anMa": "Ẩn mã"
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",
@@ -4143,5 +4171,64 @@
     "loiDoc": "Chưa đọc được danh sách. Hãy tải lại trang.",
     "dangNhapLai": "Để xem và đóng phiên, hãy đăng xuất rồi đăng nhập lại.",
     "toiDangXuat": "Tới trang đăng xuất"
+  },
+  "passkey": {
+    "tieuDe": "Passkey",
+    "moTa": "Bước xác nhận thứ hai bằng vân tay, khuôn mặt, mã khoá máy hoặc khoá bảo mật.",
+    "lienKet": "Quản lý passkey",
+    "loiDoc": "Chưa đọc được danh sách passkey. Tải lại trang sau ít phút.",
+    "canXacNhan": "Xác nhận bằng một passkey đã có để thay đổi trên trang này.",
+    "xacNhan": "Xác nhận bằng passkey",
+    "matKhoa": "Dùng mã khôi phục",
+    "maKhoiPhuc": "Mã khôi phục",
+    "dungMa": "Xác nhận bằng mã",
+    "dongBo": "Đồng bộ qua tài khoản đám mây",
+    "trenThietBi": "Gắn với một thiết bị",
+    "tu": "Thêm ngày {ngay}.",
+    "dungLan": "Dùng gần nhất ngày {ngay}.",
+    "doiTen": "Đổi tên",
+    "go": "Gỡ",
+    "goHoi": "Gỡ passkey này khỏi tài khoản? Mã khôi phục cũ cũng hết hiệu lực.",
+    "goCuoi": "Đây là passkey duy nhất. Gỡ xong, mã khôi phục cũng hết hiệu lực.",
+    "goChac": "Gỡ passkey",
+    "thoi": "Giữ nguyên",
+    "luu": "Lưu tên",
+    "tenKhoa": "Tên passkey",
+    "tenGoiY": "Đặt theo thiết bị, ví dụ Điện thoại.",
+    "them": "Thêm passkey",
+    "maLuu": "Lưu 10 mã này ở nơi riêng. Mỗi mã dùng một lần và chỉ hiện lúc này.",
+    "maDaLuu": "Đã lưu các mã",
+    "maCon": "Còn {n} mã chưa dùng.",
+    "maChua": "Mã khôi phục giúp vào lại khi mất thiết bị. Chưa có mã nào.",
+    "maTao": "Tạo mã khôi phục",
+    "maTaoLai": "Tạo mã mới",
+    "loi": {
+      "loi_chung": "Chưa làm được. Thử lại sau ít phút.",
+      "khong_ket_noi": "Chưa kết nối được máy chủ. Thử lại sau ít phút.",
+      "khong_dang_nhap": "Phiên đăng nhập đã hết. Đăng nhập lại để tiếp tục.",
+      "khong_du_quyen": "Passkey dành cho giáo viên và quản trị của trường.",
+      "du_lieu_sai": "Tải lại trang rồi thử lại.",
+      "pk_can_xac_nhan": "Xác nhận bằng passkey trước, rồi thử lại.",
+      "pk_het_han": "Lượt xác nhận đã quá 5 phút. Bấm lại để tiếp tục.",
+      "pk_khong_xac_nhan_duoc": "Chưa xác nhận được passkey này. Thử lại hoặc chọn passkey khác.",
+      "pk_khoa_da_co": "Thiết bị này đã có passkey trong tài khoản.",
+      "pk_qua_nhieu_khoa": "Tài khoản đã đủ 10 passkey. Gỡ một passkey rồi thêm.",
+      "pk_chua_co_khoa": "Thêm một passkey trước.",
+      "pk_khong_tim_thay": "Passkey này không còn trong tài khoản. Tải lại trang.",
+      "pk_ten_khoa": "Đặt tên từ 1 đến 60 ký tự.",
+      "pk_ma_sai": "Mã này chưa khớp hoặc đã dùng. Kiểm lại rồi thử mã khác.",
+      "pk_thu_qua_nhieu": "Đã thử 5 lần trong một giờ. Thử lại sau.",
+      "pk_dong_hop": "Đã đóng hộp xác nhận. Bấm lại để tiếp tục.",
+      "pk_trinh_duyet": "Trình duyệt này chưa dùng được passkey. Thử trình duyệt hoặc thiết bị khác.",
+      "pk_khoa_cuoi": "Trường đang đòi bước hai. Thêm một passkey khác trước khi gỡ passkey này.",
+      "pk_can_ma_dang_ky": "Trường đã bật bước hai. Quản trị của trường cấp mã đăng ký.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
+    },
+    "trang": {
+      "tieuDe": "Xác nhận bằng passkey",
+      "moTa": "Trường đã bật bước xác nhận thứ hai. Xác nhận một lần cho mỗi phiên đăng nhập.",
+      "chuaCoKhoa": "Tài khoản chưa có passkey. Liên hệ quản trị của trường để được cấp mã đăng ký.",
+      "thuLai": "Thử lại"
+    }
   }
 }

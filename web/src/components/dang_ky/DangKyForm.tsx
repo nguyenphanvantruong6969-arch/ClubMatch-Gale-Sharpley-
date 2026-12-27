@@ -137,7 +137,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     <div className="reg">
       <div className="reg-top">
         {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
-        {han && <p className="muted">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
+        {han && <p className="han">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
         <p className="muted reg-luu" role="status" aria-live="polite">
           {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
         </p>

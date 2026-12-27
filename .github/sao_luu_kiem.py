@@ -39,6 +39,11 @@ def url_sang_pg(url):
     return kq
 
 
+def kiem_chung_chi(pg):
+    """AV1 (ASVS 12.3.2): bat libpq kiem ca chuoi chung chi lan ten may, bang kho chung chi cua he thong (libpq >= 16)."""
+    return dict(pg, PGSSLMODE="verify-full", PGSSLROOTCERT="system")
+
+
 def _psql(dsn, sql):
     """dsn: chuoi (URL / ten CSDL, cho thu nghiem) hoac dict bien moi truong PG* (khong dua mat khau len dong lenh)."""
     if isinstance(dsn, dict):
@@ -85,16 +90,22 @@ def main(argv=None):
     ap.add_argument("--dich-env", help="ten bien moi truong giu chuoi ket noi ban khoi phuc")
     ap.add_argument("--voi-pg", metavar="BIEN", help="chay lenh sau `--` voi PG* lay tu chuoi ket noi trong bien BIEN (khong in mat khau)")
     ap.add_argument("lenh", nargs="*", help="lenh cho --voi-pg")
+    ap.add_argument("--kiem-chung-chi", action="store_true", help="ket noi NGUON phai dung verify-full")
     ap.add_argument("--schemas", default="public,neon_auth")
     a = ap.parse_args(argv)
     if a.voi_pg:
         if not a.lenh:
             ap.error("--voi-pg can mot lenh sau `--`")
-        return subprocess.run(a.lenh, env=dict(os.environ, **url_sang_pg(os.environ[a.voi_pg]))).returncode
+        pg = url_sang_pg(os.environ[a.voi_pg])
+        if a.kiem_chung_chi:
+            pg = kiem_chung_chi(pg)
+        return subprocess.run(a.lenh, env=dict(os.environ, **pg)).returncode
     if a.lenh:
         ap.error("lenh thua: %s" % a.lenh[0])
     nguon = url_sang_pg(os.environ[a.nguon_env]) if a.nguon_env else a.nguon
     dich = url_sang_pg(os.environ[a.dich_env]) if a.dich_env else a.dich
+    if a.kiem_chung_chi and isinstance(nguon, dict):
+        nguon = kiem_chung_chi(nguon)
     if not nguon or not dich:
         ap.error("can --nguon/--nguon-env va --dich/--dich-env")
     kq = so_sanh(nguon, dich, a.schemas)

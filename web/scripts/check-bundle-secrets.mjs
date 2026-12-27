@@ -1,5 +1,5 @@
 // After `next build`: nothing a browser can download (.next/static) may mention a server secret,
-// neither by variable name nor by value. Run with the sentinel values set at build time (see web.yml).
+// neither by variable name nor by value. Also: no server function trace may include .git or .svn. Run with the sentinel values set at build time (see web.yml).
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -34,8 +34,22 @@ if (scanned === 0) {
   console.error("check-bundle-secrets: no client files found; did `next build` run?");
   process.exit(2);
 }
+// AV1 (ASVS 13.4.1): không hàm chạy nào được kéo theo thư mục quản lý mã nguồn.
+const SERVER = join(process.cwd(), ".next");
+let traced = 0;
+for (const file of walk(SERVER)) {
+  if (!file.endsWith(".nft.json")) continue;
+  traced += 1;
+  for (const f of JSON.parse(readFileSync(file, "utf8")).files ?? [])
+    if (/(^|\/)\.(git|svn)(\/|$)/.test(f)) hits.push(`${file}: traces ${f}`);
+}
+if (traced === 0) {
+  console.error("check-bundle-secrets: no function traces found; did `next build` run?");
+  process.exit(2);
+}
+
 if (hits.length) {
   console.error(hits.join("\n"));
   process.exit(1);
 }
-console.log(`check-bundle-secrets: ${scanned} client files clean (${NAMES.length} names, ${VALUES.length} values checked)`);
+console.log(`check-bundle-secrets: ${scanned} client files clean (${NAMES.length} names, ${VALUES.length} values checked); ${traced} function traces without source control metadata`);
