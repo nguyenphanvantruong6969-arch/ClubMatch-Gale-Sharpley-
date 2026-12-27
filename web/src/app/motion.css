@@ -15,7 +15,7 @@
 /* ---------- Mọi người (kể cả giảm chuyển động): chỉ đổi màu / bóng, không dịch chuyển ---------- */
 /* Skeleton cho một mục trong trang (cả trang: trang/KhungCho). PX29: vạch đặc, nhịp mờ ba lần rồi đứng yên. */
 .skel { display: grid; gap: var(--s-sm); }
-.skel-line { block-size: 1rem; border-radius: var(--r-sm); background: var(--surface-3); }
+.skel-line { block-size: 1rem; border-radius: var(--r-sm); background: var(--khung); }
 .skel-line.is-title { block-size: 2rem; inline-size: min(28rem, 70%); }
 .skel-line.is-short { inline-size: 40%; }
 .skel-card { block-size: 6rem; border-radius: var(--r-md); }

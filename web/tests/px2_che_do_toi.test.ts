@@ -166,3 +166,52 @@ describe("PX2-FIX2 hai giao diện: sáng (mặc định) và đêm, chuyển m�
     expect(MAU_THANH.dark).toBe("#161312");
   });
 });
+
+// DM1 (Truong, 2026-12-26): giao diện đêm ngang giao diện sáng. Luật L14, L15, L8 ở DESIGN.md mục 8.
+const dem = { ...sang, ...toi };
+const doSang = (ten: string) => Number(/^oklch\(\s*([\d.]+)/.exec(giai(dem, ten))![1]);
+/** L* của CIE, tính từ độ chói. */
+const lSao = (ten: string) => { const y = luong(giai(dem, ten)); return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y; };
+/** Vai mới của DM1 và giá trị bên sáng: đúng token mà luật CSS dùng trước đó, nên bên sáng không đổi. */
+const VAI_MOI: Record<string, string> = {
+  "--hinh-lon": "var(--brand)", "--hinh-dam": "var(--text)", "--hinh-nhat": "var(--selected)", "--dang-lam": "var(--surface-1)", "--cham-xep": "var(--ok)",
+  "--noi": "var(--surface-raised)", "--khung": "var(--surface-3)",
+};
+
+describe("DM1 giao diện đêm: mặt phẳng, bậc chữ, hình trang trí", () => {
+  it("L14: càng gần người đọc càng sáng; tờ chính hơn nền trang 3 đến 8 L*", () => {
+    const bac = ["--surface", "--surface-2", "--surface-raised", "--surface-3"];
+    for (let i = 1; i < bac.length; i++) expect(doSang(bac[i]), `${bac[i]} phải sáng hơn ${bac[i - 1]}`).toBeGreaterThan(doSang(bac[i - 1]));
+    const hon = lSao("--surface-raised") - lSao("--surface");
+    expect(hon).toBeGreaterThanOrEqual(3);
+    expect(hon).toBeLessThanOrEqual(8);
+  });
+  it.each(["--surface", "--surface-2", "--surface-raised", "--surface-3"])("chữ thân và chữ mờ ≥ 7:1 trên %s", (nen) => {
+    for (const chu of ["--text", "--text-2"]) expect(tuongPhan(giai(dem, chu), giai(dem, nen)), chu).toBeGreaterThanOrEqual(7);
+  });
+  it("trình đơn và thông báo nổi (--noi) sáng hơn tờ chính; vạch khung chờ cách tờ 6 đến 11 L*", () => {
+    expect(doSang("--noi")).toBeGreaterThan(doSang("--surface-raised"));
+    for (const bang of [sang, dem]) {
+      const l = (t: string) => 116 * Math.cbrt(luong(giai(bang, t))) - 16;
+      const cach = Math.abs(l("--khung") - l("--surface-raised"));
+      expect(cach).toBeGreaterThanOrEqual(6);
+      expect(cach).toBeLessThanOrEqual(11);
+    }
+  });
+  it("chữ thân tách rõ khỏi chữ mờ (tỉ số ≥ 1.6)", () => {
+    expect(tuongPhan(giai(dem, "--text"), giai(dem, "--text-2"))).toBeGreaterThanOrEqual(1.6);
+  });
+  it("nút phụ và trạng thái đã chọn không chung một màu", () => {
+    expect(giai(dem, "--tonal")).not.toBe(giai(dem, "--selected"));
+  });
+  it.each(["--hinh-lon", "--hinh-dam", "--hinh-nhat"])("L8: %s dưới L* 35, không chói hơn nút chính", (ten) => {
+    expect(lSao(ten)).toBeLessThan(35);
+  });
+  it.each(Object.entries(VAI_MOI))("%s: bên sáng vẫn là %s, bên đêm có giá trị riêng", (ten, cu) => {
+    expect(sang[ten]).toBe(cu);
+    expect(toi[ten], `đêm thiếu ${ten}`).toBeTruthy();
+  });
+  it.each(["--text", "--text-2", "--action"])("bước đang làm: %s trên --dang-lam ≥ 4.5 ở cả hai giao diện", (chu) => {
+    for (const bang of [sang, dem]) expect(tuongPhan(giai(bang, chu), giai(bang, "--dang-lam"))).toBeGreaterThanOrEqual(4.5);
+  });
+});

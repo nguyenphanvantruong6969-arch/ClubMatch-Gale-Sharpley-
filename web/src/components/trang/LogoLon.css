@@ -3,9 +3,9 @@
 @layer components {
   .logo-lon { position: relative; inline-size: 100%; max-inline-size: 30rem; aspect-ratio: 1; container-type: inline-size; }
   .logo-lon svg { display: block; inline-size: 100%; block-size: 100%; }
-  .ll-nen { fill: var(--brand); }
-  .ll-vuong { fill: var(--text); }
-  .ll-tron { fill: var(--selected); }
+  .ll-nen { fill: var(--hinh-lon); }
+  .ll-vuong { fill: var(--hinh-dam); }
+  .ll-tron { fill: var(--hinh-nhat); }
   .logo-lon .ll-tia { fill: var(--surface-raised); stroke: var(--surface-raised); stroke-width: 2.5; }
   .logo-lon .ll-tia.la-chon { fill: var(--text); stroke: var(--text); stroke-width: 8; }
   .ll-clb {
