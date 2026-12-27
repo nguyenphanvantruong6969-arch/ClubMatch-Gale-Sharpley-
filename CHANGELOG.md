@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — AV2 (kiosk): chữ giống công thức trong mọi sổ Excel (ASVS 1.2.10)
+
+- Chữ mở đầu bằng `=`, `+`, `-`, `@` hoặc tab trong sổ Excel do phần mềm ghi nay luôn là chữ và có dấu nháy đơn của Excel, nên mở, sửa rồi lưu lại vẫn không thành công thức. Trước đây Sổ nhập thiếu dấu nháy; phiếu PIN, tệp đề thi và bảng xem lại đáp án còn ghi `=...` thành công thức thật. Giá trị đọc lại không đổi.
+- `so_nhap.py` (`giu_o_la_chu`), `so_excel.py`, `fa_bien_ban.py`, `api_dang_ky_excel.py`, `mau_forms_thi_clb/{so_de_thi,tao_mau_forms}.py`.
+- Tests: `tests/test_av2_o_cong_thuc.py`.
+
 ## 2026-12-27 — BS4 (web): đưa trang so sánh học kỳ vào main
 
 - Bản BS4 ngày 15/12 (PR 103) đã gộp vào một nhánh cũ nên chưa từng vào main. Nay đưa vào main, giữ cách chạy như cũ, sửa theo luật đã có từ đó.

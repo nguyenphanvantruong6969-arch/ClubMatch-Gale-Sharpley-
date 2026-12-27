@@ -81,6 +81,10 @@ def ghi_mau_kiosk(duong, clubs, de=None):
     ws = wb.create_sheet("Huong_dan")
     for dong in _HUONG_DAN:
         ws.append([dong])
+    for ws in wb.worksheets:
+        for hang in ws.iter_rows():
+            for o in hang:
+                so_nhap.giu_o_la_chu(o)
     os.makedirs(os.path.dirname(os.path.abspath(duong)), exist_ok=True)
     wb.save(duong)
     return duong

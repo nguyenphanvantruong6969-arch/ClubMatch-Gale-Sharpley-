@@ -20,7 +20,7 @@ from api_dang_ky import GIAO_VIEN, HOC_SINH, QUAN_TRI, _bam, _khoi_cua_lop, _Loi
 from i18n_errors import err
 from i18n_errors import phan_hoi_loi as _fail
 from i18n_errors import phan_hoi_ok as _ok
-from so_nhap import bo_dau, o_thanh_chu
+from so_nhap import bo_dau, giu_o_la_chu, o_thanh_chu
 
 TOI_DA_MB = 5
 TOI_DA_GIAI_NEN_MB = 50           # chặn tệp zip nén quá mức (cỡ sau giải nén), như `_soat_co_xlsx` của sổ nhập
@@ -339,6 +339,7 @@ class DangKyExcelMixin:
                     ws.append([str(x) for x in d])                 # mọi ô là chữ: PIN «0042» và mã «0123» không bị Excel đổi thành số
                     for c in ws[ws.max_row]:
                         c.number_format = "@"
+                        giu_o_la_chu(c)
                 for i, w in enumerate(rong):
                     ws.column_dimensions[chr(ord("A") + i)].width = w
                 ws.freeze_panes = "A2"

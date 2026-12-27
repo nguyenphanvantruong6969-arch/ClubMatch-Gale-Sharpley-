@@ -9,6 +9,7 @@ import hashlib
 import html
 
 from rbda_priority_pipeline import khoa_sap_buoi
+from so_nhap import giu_o_la_chu
 
 THU_TU_LE = (
     "Chốt dữ liệu và in dấu vân tay dữ liệu (ô bên dưới) trước khi nhập hạt giống.",
@@ -129,7 +130,5 @@ def ghi_xlsx(bg, duong):
         for c in row:
             c.alignment = Alignment(wrap_text=True, vertical="top", horizontal="left")
             # FA-P1: tên kỳ / tên buổi do người dùng đặt; "=..." không được thành công thức (như so_excel.Trang.o)
-            if c.data_type == "f":
-                c.data_type = "s"
-                c.quotePrefix = True
+            giu_o_la_chu(c)
     wb.save(duong)
