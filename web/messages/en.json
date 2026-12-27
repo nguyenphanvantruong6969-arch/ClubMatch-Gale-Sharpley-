@@ -2078,7 +2078,7 @@
     "daNop": "Form submitted at {luc}. You can change it until {han}.",
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",
-    "daLuuNhap": "Draft saved at {luc}. The form only counts once submitted.",
+    "daLuuNhap": "Draft saved at {luc}.",
     "buoiThu": "Session {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Choose clubs",
@@ -2159,7 +2159,7 @@
     "chuaNop": "Not submitted yet.",
     "daNopGon": "Form submitted.",
     "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here.",
-    "chuaNopLai": "Changes are not submitted yet. Press Submit again, or the school keeps the earlier version.",
+    "chuaNopLai": "Changes not submitted yet.",
     "denBuocNop": "Go to submit"
   },
   "thuThach": {
@@ -2894,7 +2894,7 @@
       "nhaTruongBo": "The school removed your seat for {buoi}.",
       "daDoiCoHoi2": "Moved to {clb} through Second chance ({buoi})",
       "chuaCoLoiMoi": "No offers yet",
-      "tuChoiHeQua": "If you decline, the seat goes to the next student and you cannot get it back."
+      "tuChoiHeQua": "Declining gives up this seat for good."
     },
     "diemDanh": {
       "tieuDe": "Attendance",
@@ -3033,7 +3033,7 @@
       "vang_phep": "Excused"
     },
     "viecKhac": "Also",
-    "chuaLuu": "This session is not saved yet. Every student is pre-marked present.",
+    "chuaLuu": "This session is not saved yet.",
     "cuHonGanDay": "Sessions older than the last 6 do not show their saved marks. Saving now overwrites them with what is selected."
   },
   "lich": {
@@ -3704,9 +3704,8 @@
       "nopBuoi": "Save {buoi} request"
     },
     "moTrang": "Choose round 2 clubs",
-    "daLuuBuoi": "The list for this session is saved.",
-    "chuaLuuBuoi": "No list is saved for this session yet.",
-    "luuTungBuoi": "Each session is saved on its own, so press the save button in every session.",
+    "daLuuBuoi": "Saved.",
+    "chuaLuuBuoi": "Not saved yet.",
     "nopBuoi": "Save {buoi} list"
   },
   "bs1": {
