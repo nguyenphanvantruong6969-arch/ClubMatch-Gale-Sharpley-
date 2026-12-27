@@ -1023,6 +1023,8 @@
      Không dùng cho trang chỉ có một câu ở cột chính, hay bảng rộng cần cả bề ngang. */
   .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border); }
   .cot-chinh, .cot-phu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; min-inline-size: 0; }
+  /* Địa chỉ email dài («Tài khoản: …») xuống dòng trong cột, không tràn ra ngoài. */
+  .cot-phu > p { overflow-wrap: anywhere; }
   .hai-cot .section { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem 0; }
   .cot-chinh > .section:first-child, .cot-phu > .section:first-child { padding-block-start: 0; border-block-start: 0; }
   .hai-cot .hang-gap-ds { max-inline-size: none; }

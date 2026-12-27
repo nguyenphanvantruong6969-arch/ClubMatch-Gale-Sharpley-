@@ -4,7 +4,8 @@
 
 - Khung quản trị (đầu trang, thanh bên, nội dung, chân trang) rộng tối đa 90rem thay vì 72rem; thanh bên 14rem, cột phụ 18rem, khoảng cách giữa thanh bên, cột chính và cột phụ rộng hơn.
 - Trang một tấm (nhật ký, thành viên…) giữ tối đa 64rem, đứng sát trái để mép trái không đổi giữa các trang.
-- Chỉ CSS; màn dưới 72rem và các trang ngoài cổng quản trị không đổi. Không migration.
+- Địa chỉ email dài ở cột phụ xuống dòng, không còn tràn ra ngoài cột.
+- Chỉ CSS; khung rộng không đổi gì ở màn dưới 72rem và ngoài cổng quản trị. Không migration.
 - `web/src/app/globals.css`.
 
 ## 2026-12-27 — BT5 (web): ba trang giới thiệu sản phẩm
