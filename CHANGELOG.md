@@ -3,8 +3,6 @@
 ## 2026-12-27 — SV3 (web): các chỗ nhỏ còn dễ hiểu lầm
 
 - Vòng 2, Cơ hội thứ hai: đã lưu rồi mà đổi ô chọn thì dòng «đã lưu» đổi thành «Thay đổi chưa được lưu».
-- Quản trị mở vòng 2: phần tuỳ chọn nói chỉ được lưu khi bấm Mở / Mở lại.
-- Quản trị, chủ đề câu lạc bộ: ô đang điền sẵn theo gợi ý nói chưa được lưu.
 - Tham gia trường: đăng nhập xong quay lại thì nói chưa tham gia, còn phải bấm «Tham gia».
 - Chạy thử: hàng «Đổi điểm hoặc thứ tự nguyện vọng» có dấu gập, không còn trông như tiêu đề trống.
 - Không đổi dữ liệu, không migration.
@@ -32,7 +30,7 @@
 
 ## 2026-12-27 — SV1 (web): trang nói rõ đã lưu hay chưa
 
-- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi. Dòng lưu nháp nói phiếu chỉ được tính sau khi nộp.
+- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi.
 - Vòng 2 và Cơ hội thứ hai: mỗi buổi tự nói đã lưu hay chưa; có hơn một buổi thì nút lưu gọi tên buổi.
 - Điểm danh (giáo viên, quản trị, ban cán sự): buổi chưa lưu thì nói chưa lưu; ngày cũ hơn 6 buổi gần nhất thì báo lưu sẽ ghi đè.
 - Xoá cả thử thách: phải đánh dấu xác nhận, câu xác nhận nói số câu hỏi sẽ mất. Lời mời chỗ trống: nói hệ quả của «Từ chối» trước khi bấm.

@@ -384,8 +384,7 @@ export default async function Page({ params, searchParams }: {
                     {hidden()}
                     <div className="cd-ds">
                       {d.clb.map((c) => (
-                        <ChonChuDe key={c.id} hang id={`cd-${c.id}`} clubId={c.id} nhan={c.name} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe}
-                          goiY={!chuDe.has(c.id) && goiYChuDe(c.name) ? t.giu("chuDe.chuaLuu") : undefined} />
+                        <ChonChuDe key={c.id} hang id={`cd-${c.id}`} clubId={c.id} nhan={c.name} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe} />
                       ))}
                     </div>
                     <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chuDe.luu")}</NutGui></div>

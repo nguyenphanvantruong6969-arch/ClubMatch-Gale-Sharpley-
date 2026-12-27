@@ -1852,7 +1852,6 @@
       "chuaChon": "Not chosen",
       "goiY": "Students see this picture beside the club name.",
       "theoTen": "Suggested from the club name. Check it, then save.",
-      "chuaLuu": "This suggested topic is not saved yet.",
       "tieuDe": "Choose club topics",
       "moTa": "Students see the topic picture beside the club name. Clubs without a topic start with one suggested from their name, so check them before saving.",
       "con": "{n, plural, one {# club has} other {# clubs have}} no topic yet.",
@@ -2079,7 +2078,7 @@
     "daNop": "Form submitted at {luc}. You can change it until {han}.",
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",
-    "daLuuNhap": "Draft saved at {luc}. The form only counts once submitted.",
+    "daLuuNhap": "Draft saved at {luc}.",
     "buoiThu": "Session {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Choose clubs",
@@ -2160,7 +2159,7 @@
     "chuaNop": "Not submitted yet.",
     "daNopGon": "Form submitted.",
     "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here.",
-    "chuaNopLai": "Changes are not submitted yet. Press Submit again, or the school keeps the earlier version.",
+    "chuaNopLai": "Changes not submitted yet.",
     "denBuocNop": "Go to submit"
   },
   "thuThach": {
@@ -2551,7 +2550,7 @@
     "du": "All 10 characters entered.",
     "kyTuLa": "The code has only letters and digits. Check the last character you typed.",
     "thua": "The code is longer than 10 characters. Check it again.",
-    "chuaThamGia": "Not joined yet. Press “Join” to finish."
+    "chuaThamGia": "Not joined yet."
   },
   "thanhVien": {
     "title": "Members",
@@ -2896,7 +2895,7 @@
       "nhaTruongBo": "The school removed your seat for {buoi}.",
       "daDoiCoHoi2": "Moved to {clb} through Second chance ({buoi})",
       "chuaCoLoiMoi": "No offers yet",
-      "tuChoiHeQua": "If you decline, the seat goes to the next student and you cannot get it back."
+      "tuChoiHeQua": "Declining gives up this seat for good."
     },
     "diemDanh": {
       "tieuDe": "Attendance",
@@ -3035,7 +3034,7 @@
       "vang_phep": "Excused"
     },
     "viecKhac": "Also",
-    "chuaLuu": "This session is not saved yet. Every student is pre-marked present."
+    "chuaLuu": "This session is not saved yet."
   },
   "lich": {
     "ics": {
@@ -3675,7 +3674,6 @@
         "tuyChonTt": "Leaving cap: {tran}, absent: {vang}"
       },
       "datHan": "Set a deadline",
-      "apDungKhiMo": "These options are saved only when you press “{nut}”.",
       "tomTatCho": "{n} seats in {clb} clubs"
     },
     "ketQua": {
@@ -3706,10 +3704,9 @@
       "nopBuoi": "Save {buoi} request"
     },
     "moTrang": "Choose round 2 clubs",
-    "daLuuBuoi": "The list for this session is saved.",
-    "chuaLuuBuoi": "No list is saved for this session yet.",
-    "doiChuaLuu": "Changes not saved yet. Press this day's button to save.",
-    "luuTungBuoi": "Each session is saved on its own, so press the save button in every session.",
+    "daLuuBuoi": "List saved.",
+    "chuaLuuBuoi": "Not saved yet.",
+    "doiChuaLuu": "Changes not saved yet.",
     "nopBuoi": "Save {buoi} list"
   },
   "bs1": {
