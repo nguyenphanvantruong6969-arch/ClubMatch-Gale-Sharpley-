@@ -184,6 +184,50 @@ async function bangTrinhDuyet() {
       can(Math.abs(v2.bar.bottom - v2.cao) <= 1, `[${ten}] trả lời xong thì thanh nút về sát đáy`);
       await s.chup("dang-ky-xep");
       await s.xong();
+      // BT9: phiếu đã nộp mà đổi thứ tự thì không còn báo đã nộp, nộp lại được tại chỗ, và rời trang thì bị hỏi.
+      {
+        const n = await vao("student.OPEN.danop");
+        const hoi = [];
+        n.p.on("dialog", (d) => { hoi.push(d.type()); void d.dismiss(); });
+        await n.mo(`/s/${TRUONG}`);
+        const dau = n.p.locator(".reg-top");
+        const xong = n.p.locator(".reg-top .notice-ok");
+        can(await xong.isVisible(), `[${ten}] phiếu đã nộp: có dòng báo đã nộp`);
+        await n.p.locator(".action-bar .btn-primary").click();
+        const xuong = n.p.locator(".rank-row .icon-btn:not(.rank-handle)").nth(1);
+        const viTri = () => n.p.evaluate(() => [".reg-step h2", ".action-bar .btn-primary", ".action-bar > .link-btn"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y + scrollY * (s === ".reg-step h2")), Math.round(r.width)].join(); }).join(" "));
+        // Nút vừa bấm còn đang nảy về sau khi lún (phản hồi khi bấm): đo khi trang đã đứng yên.
+        await n.p.mouse.move(0, 0);
+        await n.p.waitForTimeout(500);
+        const truoc = await viTri();
+        await xuong.click();
+        await n.p.waitForTimeout(400);
+        await n.chup("bt9-doi-thu-tu");
+        const sau = await viTri();
+        can(await xong.count() === 0 && await dau.getByText(m.dangKy.chuaNopLai).first().isVisible(), `[${ten}] đổi thứ tự sau khi nộp: báo chưa gửi thay cho đã nộp`);
+        can(truoc === sau && await tran(n.p) <= 0, `[${ten}] báo chưa gửi không đẩy tiêu đề hay nút (${truoc} → ${sau})`);
+        const nopLai = n.p.locator(".action-bar").getByRole("button", { name: m.dangKy.nopLai });
+        const coNut = await nopLai.count() === 1;
+        can(coNut, `[${ten}] bước xếp thứ tự có nút Nộp lại`);
+        if (coNut) {
+          await nopLai.click();
+          can(await n.p.locator(".action-bar .is-ok").waitFor({ timeout: 8000 }).then(() => true, () => false) && await xong.isVisible(), `[${ten}] nộp lại xong thì báo đã nộp`);
+          await n.chup("bt9-nop-lai");
+          await n.p.getByRole("button", { name: m.dangKy.xem.sua }).first().click();
+          await n.p.locator(".action-bar .btn-primary").click();
+          await xuong.click();
+        }
+        // Liên kết trong app: hỏi, chọn ở lại thì vẫn ở trang này.
+        await n.p.locator('.reg a[href$="how-it-works"], .reg a[href$="cach-hoat-dong"]').first().click();
+        await n.p.waitForTimeout(600);
+        can(hoi.includes("confirm") && await n.p.locator(".rank-list").count() === 1, `[${ten}] chưa gửi mà bấm liên kết: hỏi lại và ở lại được`);
+        // Đóng thẻ: trình duyệt hỏi (để cuối, vì trang không hỏi thì thẻ đóng luôn).
+        await n.p.close({ runBeforeUnload: true });
+        await new Promise((r) => setTimeout(r, 600));
+        can(hoi.includes("beforeunload"), `[${ten}] chưa gửi mà đóng thẻ: trình duyệt hỏi lại`);
+        await n.xong();
+      }
+
       // BT1: mỗi thẻ có hình chủ đề ở mọi bề rộng, hình và tên thẳng cột; quản trị và giáo viên chọn được chủ đề.
       const chupDai = (n, t) => (anh ? n.p.screenshot({ path: join(anh, `${t}_${rong}_${lang}.png`), fullPage: true }) : null);
       const h = await vao("student.OPEN");
@@ -218,6 +262,12 @@ async function bangTrinhDuyet() {
       const bo = (o) => JSON.stringify({ ...o, mau: 0 });
       can(truoc.length === 3 && truoc.every((o, i) => o.rong === 32 && o.ten > o.hinh + 32 && bo(o) === bo(truoc[0]) && bo(o) === bo(sau[i])) && sau[0].mau !== sau[1].mau && truoc[0].mau === sau[1].mau && await tran(k.p) <= 0,
         `[${ten}] trang chủ, thử làm học sinh: ba hình thẳng cột, chọn chỉ đổi màu (${JSON.stringify(sau[0])})`);
+      // BT10: trên điện thoại, học sinh thấy lối vào bằng mã mà không phải cuộn.
+      if (rong === 360) {
+        await k.p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+        const day = await k.p.locator('.hero-actions a[href$="/vao"], .hero-actions a[href$="/en/enter"], .hero-actions a[href$="/en/vao"]').first().evaluate((e) => Math.round(e.getBoundingClientRect().bottom));
+        can(day <= 640, `[${ten}] trang chủ: nút vào bằng mã nằm trong màn hình đầu (đáy ${day}px / 640px)`);
+      }
       // BT4: chân trang chia cột, có dải đồi, không tràn ngang.
       can(await k.p.locator("footer .chan-muc").count() === 4 && await k.p.locator("footer .chan-canh").isVisible() && await tran(k.p) <= 0, `[${ten}] trang chủ: chân trang bốn cột và dải đồi, không tràn`);
       if (anh) await k.p.locator("footer").screenshot({ path: join(anh, `bt4-chan-trang_${rong}_${lang}.png`) });

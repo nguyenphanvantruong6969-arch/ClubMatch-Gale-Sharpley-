@@ -40,13 +40,12 @@ export default function Home() {
             <p className="lede">{t.giu("hero.lede")}</p>
             <div className="hero-actions">
               <TaiKhoanNav kieu="hero" />
-              <Link href="/demo" className="btn btn-secondary">{t.giu("hero.ctaDemo")}</Link>
+              {/* BT10: học sinh là nhóm dùng đông nhất, nên lối vào bằng mã là một nút. */}
+              <Link href="/vao" className="btn btn-secondary">{t.giu("hero.useCode")}</Link>
             </div>
           </div>
           <div className="hero-ways">
-            <Link href="/vao">{t.giu("hero.useCode")}</Link>
-            <Link href="/register-school">{t.giu("hero.register")}</Link>
-            <Link href="/research">{t.giu("hero.researchLink")}</Link>
+            <Link href="/demo">{t.giu("hero.ctaDemo")}</Link>
           </div>
           <LogoLon />
         </div>

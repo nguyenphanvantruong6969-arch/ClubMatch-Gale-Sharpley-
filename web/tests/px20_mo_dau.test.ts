@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 // PX20 (Truong, 2026-12-23): logo mở ra khi vào trang, các mục hiện nhẹ khi cuộn.
 const css = readFileSync(join(__dirname, "..", "src/components/trang/MoDau.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const theoChuot = readFileSync(join(__dirname, "..", "src/components/trang/TheoChuot.tsx"), "utf8");
 const moc = css.indexOf("@media (prefers-reduced-motion: no-preference)");
 const cuon = css.indexOf("@supports ((animation-timeline: view()) and (animation-range: entry))");
 
@@ -27,5 +28,12 @@ describe("PX20: chuyển động phần mở đầu và khi cuộn", () => {
   });
   it("mục hiện khi cuộn chỉ dùng translate và opacity, không đè lên scale của phản hồi khi chạm", () => {
     expect(css.match(/@keyframes md-len \{ from \{([^}]*)\}/)![1]).not.toMatch(/scale/);
+  });
+});
+
+describe("BT10: logo mở ra đúng một lần", () => {
+  it("xong thì đánh dấu và tắt hiệu ứng mở, để đổi ngôn ngữ không bắt nó chạy lại", () => {
+    expect(theoChuot).toContain('el.dataset.daMo = ""');
+    expect(css).toContain(".logo-lon[data-da-mo] :is(.ll-nen, .ll-phieu, .ll-tia line, .ll-tia circle, .ll-clb) { animation: none; }");
   });
 });
