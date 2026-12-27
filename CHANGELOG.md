@@ -1,10 +1,14 @@
 # CHANGELOG
 
-## 2026-12-26 — DM1 (web): giao diện tối ngang giao diện sáng
+## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
 
-- Bảng màu tối mới: càng gần người đọc càng sáng, chữ thân tách rõ khỏi chữ mờ, đất nung đậm hơn, hình trang trí và chấm «đã có chỗ» lặng hơn nút chính; trình đơn, thông báo nổi, bảng cookie nổi trên tờ. Giao diện sáng không đổi. Không đổi câu chữ, không migration.
-- Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
-- Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
+- `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3, 6.8.1, 9.2.4, 10.5.3 thành `nha_cung_cap`; 9.2.3, 10.3.1 ghi rõ Data API chưa đặt aud.
+
+## 2026-12-27 — AV1 lô B (web): làm sạch ở đích xuất, trần cho header gửi đi
+
+- Tiêu đề và tên trong thư, phiếu PDF bỏ ký tự điều khiển; ô Excel cắt ở 32767 ký tự.
+- Header `Cookie`, `Authorization` do ứng dụng gửi đi quá 8192 byte thì không gửi và ghi một sự kiện.
+- Bảng ASVS: 1.3.3 thành `dat`, ghi chú 4.2.5 (`mot_phan`). Tests: `web/tests/av1t_dich_va_header.test.ts`.
 
 ## 2026-12-27 — AV1 lô B (web): giới hạn điểm ảnh, luật tổ hợp dữ liệu
 
@@ -51,6 +55,12 @@
 
 - Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
+
+## 2026-12-26 — DM1 (web): giao diện tối ngang giao diện sáng
+
+- Bảng màu tối mới: càng gần người đọc càng sáng, chữ thân tách rõ khỏi chữ mờ, đất nung đậm hơn, hình trang trí và chấm «đã có chỗ» lặng hơn nút chính; trình đơn, thông báo nổi, bảng cookie nổi trên tờ. Giao diện sáng không đổi. Không đổi câu chữ, không migration.
+- Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
 ## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
 

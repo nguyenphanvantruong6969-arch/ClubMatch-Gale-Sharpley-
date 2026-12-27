@@ -110,3 +110,19 @@ Cơ sở dữ liệu giữ các luật dưới đây. `tests/test_av1_to_hop.py`
 | Trần số em rời CLB chỉ có khi vòng đổi CLB | `20261221090000_t15_doi_clb.sql` | `(pham_vi = 'doi_clb' or (not cho_vang and tran_roi_clb is null))` |
 | Mở khoá khẩn tối đa một giờ | `20261220160000_lt4_mo_khoa_khan.sql` | `check (het_luc > mo_luc and het_luc <= mo_luc + interval '1 hour')` |
 | Danh sách học sinh có email hoặc mã số | `20261220110000_md2_ma_dang_nhap.sql` | `check (email is not null or student_code is not null)` |
+
+## Đích xuất và cách làm sạch (ASVS 1.3.3)
+| Đích | Cách làm sạch và cắt độ dài | Nơi |
+|---|---|---|
+| Trang HTML | React tự thoát; `dangerouslySetInnerHTML` chỉ cho mã QR do thư viện sinh từ liên kết mời | `web/src/app/` |
+| Thư (HTML, tiêu đề) | thoát HTML; bỏ ký tự điều khiển, cắt tên; địa chỉ người nhận kiểm dạng, tối đa 254 | `web/src/lib/thong_bao/email.ts` |
+| CSV | dấu nháy đơn trước ký tự mở công thức, bọc ngoặc kép | `web/src/lib/phan_bo/goi_y_chi_tieu.ts` |
+| Excel | ô chữ kiểu chuỗi, thoát XML, dấu nháy đơn, tối đa 32767 ký tự, tên trang hợp lệ | `web/src/lib/xuat/xlsx.ts` |
+| Lịch (.ics) | thoát ký tự phân cách và xuống dòng, gập dòng | `web/src/lib/lich/ics.ts` |
+| PDF phiếu mã | bỏ ký tự điều khiển, cắt theo bề rộng ô | `web/src/lib/ma_ca_nhan/phieu_pdf.ts` |
+| Tên tệp tải về | chỉ chữ, số, gạch; phần còn lại là hằng hay giá trị đã kiểm | các route tải tệp |
+| Truy vấn CSDL | tham số của SQL; chuỗi truy vấn Data API chỉ nhận giá trị đã kiểm (test dò action và trang) | `web/tests/av1l_dau_vao.test.ts`, `web/tests/av1p_trang.test.ts` |
+| Nhật ký | chỉ giá trị đúng mẫu | `web/src/lib/bao_mat/nhat_ky_bao_mat.ts` |
+| Tin đẩy | câu chung theo loại, cắt 240 ký tự | `web/src/lib/thong_bao/push.ts` |
+
+Sổ Excel do mã kiosk sinh khi web xuất Sổ nhập không nằm trong bảng này; xem dòng 1.2.10.
