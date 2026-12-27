@@ -17,7 +17,7 @@ Chưa bí mật nào được đổi theo lịch này; mốc đầu là 26/12/20
 | `DATABASE_URL` | máy chủ nối Postgres | Vercel | 12 tháng | không |
 | `NEON_BACKUP_DATABASE_URL` | sao lưu | GitHub | 12 tháng | không |
 | `BACKUP_PASSPHRASE` | mã hoá bản sao lưu | GitHub và chủ dự án | 12 tháng | giữ cụm cũ 90 ngày |
-| `NEON_AUTH_COOKIE_SECRET` | ký cookie phiên | Vercel | 12 tháng | mọi người đăng nhập lại |
+| `NEON_AUTH_COOKIE_SECRET` | ký cookie phiên; dẫn xuất khoá bằng chứng bước hai (HKDF, nhãn riêng) | Vercel | 12 tháng | mọi người đăng nhập lại và xác nhận passkey lại |
 | `BLOB_READ_WRITE_TOKEN` | kho tệp | Vercel | 12 tháng | không |
 | `MA_DANG_NHAP_PEPPER` | băm mã cá nhân | Vercel | chỉ khi nghi lộ | phải phát lại mã (có số phiên bản) |
 | `TURNSTILE_SECRET_KEY` | kiểm Turnstile | Vercel | 12 tháng | không |
@@ -26,7 +26,7 @@ Chưa bí mật nào được đổi theo lịch này; mốc đầu là 26/12/20
 | `VAPID_PRIVATE_KEY` | thông báo đẩy | Vercel | chỉ khi nghi lộ | người dùng bật lại thông báo |
 | Khoá riêng OAuth (Google, Microsoft) | đăng nhập | Neon Auth | theo hạn của nhà cung cấp, tối đa 24 tháng | không |
 
-Khoá công khai (`NEXT_PUBLIC_*`, khoá PostHog chỉ ghi) không phải bí mật.
+Khoá công khai (`NEXT_PUBLIC_*`, khoá PostHog chỉ ghi) không phải bí mật. `PASSKEY_BAT` cũng không phải bí mật: đó là công tắc hiện trang passkey.
 
 ## Thuật toán, khoá và chứng chỉ
 | Việc | Thuật toán | Khoá | Bảo vệ dữ liệu gì |
@@ -35,6 +35,8 @@ Khoá công khai (`NEXT_PUBLIC_*`, khoá PostHog chỉ ghi) không phải bí m�
 | Lưu trữ | mã hoá đĩa của Neon và Vercel Blob | của nhà cung cấp | toàn bộ cơ sở dữ liệu và tệp |
 | Token Data API | EdDSA (Neon Auth ký) | của Neon Auth | danh tính người gọi |
 | Cookie phiên | chữ ký HMAC của `@neon/auth` | `NEON_AUTH_COOKIE_SECRET` | phiên |
+| Passkey (WebAuthn) | chữ ký do `@simplewebauthn/server` kiểm (ES256, RS256, EdDSA) | khoá riêng nằm ở thiết bị người dùng | bước hai của cán bộ |
+| Bằng chứng bước hai, mã khôi phục | HKDF và HMAC-SHA256; CSDL chỉ giữ SHA-256 | dẫn xuất từ `NEON_AUTH_COOKIE_SECRET`; mã khôi phục 80 bit ngẫu nhiên | phiên đã xác nhận |
 | Mã cá nhân, địa chỉ IP | HMAC-SHA256 | `MA_DANG_NHAP_PEPPER` | mã, IP |
 | Mật khẩu của tài khoản bóng | scrypt (N 16384, r 16, p 1) | muối 16 byte mỗi bản | mã cá nhân ở Neon Auth |
 | Nhật ký kiểm toán | SHA-256 nối chuỗi | không | phát hiện sửa nhật ký |
@@ -51,6 +53,7 @@ Không dùng khoá nào ở trên cho việc khác ngoài cột "Việc". Thứ 
 | Tệp | Dùng |
 |---|---|
 | `web/src/lib/ma_ca_nhan/ma.ts` | số ngẫu nhiên, HMAC-SHA256, so sánh thời gian hằng |
+| `web/src/lib/passkey/bi_mat.ts` | HKDF, HMAC-SHA256, SHA-256, số ngẫu nhiên |
 | `web/src/lib/ma_ca_nhan/vao.ts` | HMAC-SHA256 địa chỉ IP |
 | `web/src/lib/ma_ca_nhan/mat_khau.ts` | scrypt |
 | `web/src/app/[locale]/vao/actions.ts` | số ngẫu nhiên nhận thiết bị |

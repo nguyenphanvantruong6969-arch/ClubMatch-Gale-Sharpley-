@@ -6,6 +6,7 @@ import { getPathname } from "@/i18n/navigation";
 import { neonAuth } from "@/lib/auth/neon";
 import { vuaDangNhap } from "@/lib/auth/phien_mo";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { boBuocHai } from "@/lib/passkey/dong_phien";
 
 const noi = (f: FormData) => {
   const locale = (f.get("locale") === "en" ? "en" : "vi") as Locale;
@@ -30,6 +31,7 @@ export async function dongPhienAction(f: FormData) {
   const s = (data ?? []).find((x) => x.id === f.get("id") && x.id !== p.hienTai);
   const ok = s ? !(await p.auth.revokeSession({ token: s.token })).error : false;
   ghiSuKien("dong_phien", ok ? "thanh_cong" : "that_bai", { cach: "mot_phien" });
+  if (s && ok) await boBuocHai(s.token);
   redirect(`${trang}?kq=${ok ? "xong" : "loi"}`);
 }
 
@@ -42,5 +44,6 @@ export async function dongPhienKhacAction(f: FormData) {
   }
   const { error } = await p.auth.revokeOtherSessions();
   ghiSuKien("dong_phien", error ? "that_bai" : "thanh_cong", { cach: "phien_khac" });
+  if (!error) await boBuocHai();
   redirect(`${trang}?kq=${error ? "loi" : "xong"}`);
 }
