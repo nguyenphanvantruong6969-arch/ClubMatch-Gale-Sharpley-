@@ -9,6 +9,19 @@
 - Liên kết "So sánh các học kỳ" ở cột phụ trang Học kỳ khi trường có từ hai học kỳ.
 - Tests: `tests/test_bs4_so_sanh_hoc_ky.py` (quản trị nền tảng cần mở khoá khẩn), `web/tests/so_sanh_ky.test.ts`, `web/tests/av1l_dau_vao.test.ts` (route mới).
 
+## 2026-12-27 — AV2 (web): ghi đủ sự kiện bảo mật (ASVS 16.2.1, 16.3.1, 16.3.3, 16.3.4)
+
+- Ghi thêm: vào bằng mã (chỉ kết quả và mã lý do), dữ liệu bị ứng dụng loại hay biểu mẫu bị sửa, dịch vụ đăng nhập và kho tệp hỏng, lần hàm Python từ chối. Mọi dòng bắt buộc có nơi phát sinh. Không ghi mã, email, IP hay giá trị người dùng gõ.
+- Lời gọi đọc phiên và gắn Google nay có thời gian chờ như các lời gọi khác.
+- `web/src/lib/bao_mat/{nhat_ky_bao_mat,loi_dau_vao}.ts`, các `actions.ts`, `web/api/`, `docs/bao_mat/NHAT_KY.md`.
+- Tests: `web/tests/av2b_nhat_ky.test.ts`, `tests/test_av1_nhat_ky_python.py`.
+
+## 2026-12-27 — AV2 (web): gỡ siêu dữ liệu khỏi ảnh và video bài làm (ASVS 14.2.8)
+
+- Trang làm bài gỡ vị trí GPS, tên máy, XMP, ghi chú và phần dính sau ảnh trước khi tải lên (JPEG, PNG, WebP, HEIC, MP4, MOV, WebM); giữ hướng xoay và chất lượng. Máy chủ không nhận tệp mà phần đầu còn siêu dữ liệu.
+- `web/src/lib/lam_bai/sieu_du_lieu.ts`, `web/src/lib/lam_bai/api.ts`, `web/src/components/lam_bai/LamBai.tsx`.
+- Tests: `web/tests/av2a_sieu_du_lieu.test.ts` (tệp mẫu thật ở `web/tests/mau_sieu_du_lieu/`).
+
 ## 2026-12-27 — AV1 lô D: câu đầy đủ về bản ghi bảo mật trên trang Quyền riêng tư
 
 - `web/messages/{vi,en}.json`, mục "Khi có tài khoản": câu về bản ghi nay kể các sự kiện bảo mật được ghi (đăng nhập, đăng xuất, gửi mã, thay đổi passkey, yêu cầu bị từ chối), khớp `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`. Truong duyệt ngày 27/12/2026.

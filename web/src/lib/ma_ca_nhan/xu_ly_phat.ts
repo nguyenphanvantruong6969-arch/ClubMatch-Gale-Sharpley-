@@ -1,3 +1,4 @@
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
 import "server-only";
 import type { Loi } from "@/lib/db/rest";
 import type { SqlDichVu } from "@/lib/db/admin";
@@ -44,7 +45,7 @@ export async function xuLyPhat(req: Request, d: PhuThuoc): Promise<Response> {
   const ve = (l: Loi | undefined) =>
     Response.redirect(new URL(urlVoiFlash(goc, { loi: l ?? { code: "loi_chung", params: {} } }), req.url), 303);
   const e = (code: string): Loi => ({ code, params: {} });
-  if (!f || !SLUG.test(org) || !UUID.test(orgId)) return ve(e("du_lieu_sai"));
+  if (!f || !SLUG.test(org) || !UUID.test(orgId)) return ve(loiDauVao("/api/ma-dang-nhap/phat", "du_lieu_sai"));
   const p = await d.phien();
   if ("loi" in p) return ve(e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh"));
   // PK1: lời gọi dưới dùng vai máy chủ, nên hỏi quyền bằng token của chính người gọi trước (kiểm cả bước hai).

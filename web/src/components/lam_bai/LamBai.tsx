@@ -218,12 +218,20 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     const sai = kiemTraTep({ size: f.size, type: f.type, name: f.name }, gio);
     if (sai) return setTep({ s: "loi", ten: f.name, loi: sai });
     setTep({ s: "tai", ten: f.name });
-    const u = await goi<{ client_token: string; pathname: string; path: string }>("tai-len", { attempt: de.attempt_id, question: cau.id, type: f.type, size: f.size });
+    // AV1 (ASVS 14.2.8): gỡ vị trí, tên máy và siêu dữ liệu khác ngay trên máy học sinh; bản gốc không rời máy.
+    let sach: Blob;
+    try {
+      const { goSieuDuLieu } = await import("@/lib/lam_bai/sieu_du_lieu");
+      sach = new Blob([goSieuDuLieu(f.type, new Uint8Array(await f.arrayBuffer())) as Uint8Array<ArrayBuffer>], { type: f.type });
+    } catch {
+      return setTep({ s: "loi", ten: f.name, loi: { code: "tai_len_loi", params: {} } });
+    }
+    const u = await goi<{ client_token: string; pathname: string; path: string }>("tai-len", { attempt: de.attempt_id, question: cau.id, type: f.type, size: sach.size });
     if (!u.ok || !u.data) return setTep({ s: "loi", ten: f.name, loi: u.errors[0] ?? LOI_MANG });
     try {
       // Tải thẳng lên kho riêng tư (Vercel Blob) bằng token ngắn hạn chỉ cho đúng đường dẫn này.
       const { put } = await import("@vercel/blob/client");   // chỉ tải thư viện khi có bài MEDIA
-      await put(u.data.pathname, f, { access: "private", token: u.data.client_token, contentType: f.type });
+      await put(u.data.pathname, sach, { access: "private", token: u.data.client_token, contentType: f.type });
     } catch {
       return setTep({ s: "loi", ten: f.name, loi: { code: "tai_len_loi", params: {} } });
     }

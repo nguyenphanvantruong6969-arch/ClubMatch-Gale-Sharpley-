@@ -9,17 +9,20 @@ import { TOI_DA_DONG } from "@/lib/thanh_vien/csv";
 import {
   chuanHoaTenMien, hetHanSau, luuTenMien, nhapDanhSach, quyetDinh, taoMaMoi, VAI_MOI, xoaMaMoi, type KetQuaNhap, type VaiMoi,
 } from "@/lib/thanh_vien/du_lieu";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/thanh-vien";
 
 type F = FormData;
 const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
-const e = (code: string): Loi => ({ code, params: {} });
+const e = (code: string): Loi => loiDauVao(DUONG, code);
 
 /** Mọi thao tác trên trang Thành viên: kiểm đầu vào cơ bản, gọi Data API bằng token của người dùng, quay lại kèm thông báo. */
 async function chay(f: F, lam: (rest: Rest, uid: string, orgId: string) => Promise<Kq<unknown> | Loi>, ok: string) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const orgId = chuoi(f, "orgId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/thanh-vien`);
   if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: e("khong_tim_thay") }));
   const p = await layPhien();
@@ -99,7 +102,7 @@ export async function dongPhienAction(f: F) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const orgId = chuoi(f, "orgId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/thanh-vien`);
   if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: e("khong_tim_thay") }));
   const caTruong = chuoi(f, "ca_truong") === "1";

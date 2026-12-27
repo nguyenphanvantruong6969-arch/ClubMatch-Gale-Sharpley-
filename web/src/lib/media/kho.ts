@@ -1,5 +1,6 @@
 import "server-only";
 import { HAN_CHO_MS } from "../bao_mat/han_cho";
+import { coGhiLoi } from "../bao_mat/nhat_ky_bao_mat";
 import { BlobNotFoundError, del, get, head, list } from "@vercel/blob";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import { sqlDichVu } from "@/lib/db/admin";
@@ -56,7 +57,7 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
   } catch {
     return null;
   }
-  return {
+  return ghiLoiKho({
     async kyTaiLen(path, mime, toiDa = TOI_DA) {
       const pathname = TIEN_TO + path;
       const t = await generateClientTokenFromReadWriteToken({
@@ -91,7 +92,13 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
         throw e;
       }
     },
-  };
+  });
+}
+
+/** AV2 (ASVS 16.3.4): kho tệp hay lời ghi sổ hỏng thì có một dòng nhật ký (tệp không có không phải là hỏng). */
+function ghiLoiKho(k: KhoMedia): KhoMedia {
+  const g = <A extends unknown[], T>(f: (...a: A) => Promise<T>) => (...a: A) => coGhiLoi("/kho-tep", "kho_tep", () => f(...a));
+  return { kyTaiLen: g(k.kyTaiLen), xemTep: g(k.xemTep), dauTep: g(k.dauTep), ghiTep: g(k.ghiTep), docTep: g(k.docTep) };
 }
 
 /**

@@ -6,6 +6,9 @@ import { gocHamPython } from "@/lib/phan_bo/goc";
 import { xepVong2 } from "@/lib/phan_bo/chay_vong2";
 import { dongVong2, moVong2, tranTuForm, type PhamViVong2 } from "@/lib/phan_bo/vong2";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/hoc-ky/[term]/vong-2";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 const LOI_CHUNG: Loi = { code: "loi_chung", params: {} };
@@ -16,7 +19,7 @@ function dauVao(f: FormData) {
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");
   const phamVi: PhamViVong2 = chuoi(f, "pham_vi") === "doi_clb" ? "doi_clb" : "chua_co_cho";
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/vong-2`);
   const kem = phamVi === "doi_clb" ? "&pv=doi_clb" : "";
   const ve = (x: Parameters<typeof urlVoiFlash>[1]) => urlVoiFlash(goc, x) + kem;
@@ -40,7 +43,7 @@ export async function moVong2Action(f: FormData) {
   const { term, phamVi, ve } = dauVao(f);
   const han = hanTuForm(chuoi(f, "het_han"));
   const tran = phamVi === "doi_clb" ? tranTuForm(chuoi(f, "tran_roi")) : null;
-  if (han === "sai" || tran === "sai") redirect(ve({ loi: { code: "du_lieu_sai", params: {} } }));
+  if (han === "sai" || tran === "sai") redirect(ve({ loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await phien(ve);
   const r = await moVong2(p.rest, term, han, phamVi === "doi_clb" ? { choVang: chuoi(f, "cho_vang") === "1", tranRoi: tran } : undefined);
   redirect(r.ok ? ve({ ok: phamVi === "doi_clb" ? "daMoDoiClb" : "daMoVong2" }) : ve({ loi: r.errors[0] ?? LOI_CHUNG }));
@@ -67,7 +70,7 @@ export async function xepVong2Action(f: FormData) {
 export async function congBoVong2Action(f: FormData) {
   const { phamVi, ve } = dauVao(f);
   const run = chuoi(f, "run");
-  if (!UUID.test(run)) redirect(ve({ loi: { code: "du_lieu_sai", params: {} } }));
+  if (!UUID.test(run)) redirect(ve({ loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await phien(ve);
   const r = await p.rest.rpc<{ run_id: string }>("cong_bo_vong_2", { p_run: run });
   redirect(r.ok ? ve({ ok: phamVi === "doi_clb" ? "daCongBoDoiClb" : "daCongBoVong2" }) : ve({ loi: r.errors[0] ?? LOI_CHUNG }));

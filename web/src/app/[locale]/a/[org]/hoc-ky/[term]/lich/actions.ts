@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import type { Kq, Loi, Rest } from "@/lib/db/rest";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/hoc-ky/[term]/lich";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -11,7 +14,7 @@ export async function datLichAction(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/lich`);
   const ids = f.getAll("day").filter((x): x is string => typeof x === "string" && UUID.test(x)).slice(0, 14);
   const gio = ids.map((id) => ({ day_id: id, thu: chuoi(f, `thu_${id}`), bat_dau: chuoi(f, `bd_${id}`), ket_thuc: chuoi(f, `kt_${id}`) }));
@@ -26,7 +29,7 @@ async function ngayNghi(f: FormData, goi: (r: Rest, term: string) => Promise<Kq<
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/lich`);
   // `muc=nghi`: lời đáp (được hay lỗi) hiện ngay trong mục ngày nghỉ, nơi người bấm đang đứng, không phải ở đầu trang.
   const veMuc = (url: string) => `${url}${url.includes("?") ? "&" : "?"}muc=nghi#ngay-nghi`;
