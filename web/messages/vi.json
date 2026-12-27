@@ -2086,7 +2086,7 @@
     "buoiThu": "Buổi {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Chọn câu lạc bộ",
-      "goiY": "Chọn tối đa {toiDa} câu lạc bộ.",
+      "goiY": "Chọn tối đa {toiDa} câu lạc bộ theo sở thích thật, không theo số người đang chọn.",
       "khongCo": "Buổi này chưa có câu lạc bộ nào.",
       "daChon": "Đã chọn",
       "chon": "Chọn",
@@ -2117,7 +2117,7 @@
       "chuDe": "Chủ đề"
     },
     "goiY": {
-      "thatLong": "Hãy xếp đúng thứ tự yêu thích thật. Để được một câu lạc bộ xét cao hơn, hãy đổi huy chương thay vì đổi thứ tự, vì đổi thứ tự có thể làm mất câu lạc bộ yêu thích hơn.",
+      "thatLong": "Hãy xếp đúng thứ tự yêu thích thật. Huy chương, điểm và số bốc thăm quyết định câu lạc bộ nào nhận được, rồi học sinh vào câu lạc bộ đứng cao nhất trong số đó.",
       "xemCach": "Xem cách xếp câu lạc bộ",
       "duPhong": "{n, plural, other {Các câu lạc bộ đã chọn ở buổi {buoi} đều có nhiều người chọn hơn số chỗ. Thêm một câu lạc bộ tự do vào cuối danh sách sẽ chắc chắn có chỗ.}}"
     },
@@ -2151,6 +2151,7 @@
     "xem": {
       "tieuDe": "Xem lại và nộp",
       "chuaChon": "Chưa chọn câu lạc bộ nào cho buổi này.",
+      "in": "In hoặc lưu phiếu đã nộp",
       "sua": "Sửa buổi này",
       "suaSauNop": "Sau khi sửa, hãy bấm Nộp lại ở cuối trang để lưu thay đổi."
     },

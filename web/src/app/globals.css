@@ -771,6 +771,10 @@
   .reg-tt { display: grid; }
   .reg-tt > * { grid-area: 1 / 1; }
   .reg-tt-giu { visibility: hidden; }
+  /* BT12: bản in của phiếu chỉ còn tên, lúc nộp và danh sách. */
+  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .han, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
+  /* BT12: trên điện thoại thanh nút thấp hơn, chừa chỗ cho câu lạc bộ. */
+  @media (max-width: 30rem) { .reg .action-bar { padding-block: var(--s-xs); } }
   .reg-step { display: grid; gap: var(--s-sm); }
   .reg-step h2 { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .notice-info { background: var(--surface-2); }

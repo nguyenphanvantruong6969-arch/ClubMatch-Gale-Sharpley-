@@ -66,6 +66,6 @@ describe("chỉ là lời khuyên", () => {
   });
   it("lời đủ vi/en, câu thật lòng là lời Truong đã duyệt (2026-12-24)", () => {
     expect(Object.keys(en.dangKy.goiY).sort()).toEqual(Object.keys(vi.dangKy.goiY).sort());
-    expect(vi.dangKy.goiY.thatLong).toBe("Hãy xếp đúng thứ tự yêu thích thật. Để được một câu lạc bộ xét cao hơn, hãy đổi huy chương thay vì đổi thứ tự, vì đổi thứ tự có thể làm mất câu lạc bộ yêu thích hơn.");
+    expect(vi.dangKy.goiY.thatLong).toBe("Hãy xếp đúng thứ tự yêu thích thật. Huy chương, điểm và số bốc thăm quyết định câu lạc bộ nào nhận được, rồi học sinh vào câu lạc bộ đứng cao nhất trong số đó.");
   });
 });

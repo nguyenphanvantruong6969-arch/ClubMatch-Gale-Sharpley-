@@ -174,6 +174,16 @@ async function bangTrinhDuyet() {
       await tiep.click({ force: true });
       can(await tiep.getAttribute("aria-disabled") === "true" && await lyDo.isVisible() && await s.p.getByRole("heading", { name: m.dangKy.chon.tieuDe }).count() === 1, `[${ten}] chưa chọn câu lạc bộ: nút Tiếp tục khoá, có lý do`);
       await s.chup("dang-ky-cookie");
+      // BT12: ở 360 × 640, sau khi trả lời bảng cookie, cả câu lạc bộ đầu tiên thấy được mà không phải cuộn.
+      if (rong === 360) {
+        const b = await vao("student.OPEN");
+        await b.mo(`/s/${TRUONG}`);
+        await b.p.waitForTimeout(400);
+        const d = await b.p.evaluate(() => ({ the: Math.round(document.querySelector(".tile-item").getBoundingClientRect().bottom), thanh: Math.round(document.querySelector(".action-bar").getBoundingClientRect().top), dau: Math.round(document.querySelector(".tile-item").getBoundingClientRect().top) }));
+        can(d.the <= d.thanh, `[${ten}] câu lạc bộ đầu tiên nằm trọn trên thanh nút (thẻ ${d.dau} tới ${d.the}px, thanh từ ${d.thanh}px)`);
+        await b.chup("bt12-the-dau");
+        await b.xong();
+      }
       await s.p.locator("button.tile").first().click();
       can(await tiep.getAttribute("aria-disabled") === null && await lyDo.count() === 0, `[${ten}] chọn một câu lạc bộ thì nút mở`);
       await tiep.click();

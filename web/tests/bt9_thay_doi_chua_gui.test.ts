@@ -123,3 +123,26 @@ describe("BT9: bản nháp", () => {
     expect(roiTrang()).toBe(false);
   });
 });
+
+describe("BT12: in hoặc lưu phiếu đã nộp", () => {
+  const XEM = async () => { await bam("Tiếp tục"); await bam("Tiếp tục"); };
+  it("phiếu đã nộp và chưa đổi gì thì có nút in ở bước xem lại", async () => {
+    const in_ = vi.fn();
+    window.print = in_;
+    dung();
+    await XEM();
+    await bam("In hoặc lưu phiếu đã nộp");
+    expect(in_).toHaveBeenCalledOnce();
+  });
+  it("bản nháp hoặc còn thay đổi chưa gửi thì không có nút in", async () => {
+    dung("draft");
+    await XEM();
+    expect(nut("In hoặc lưu phiếu đã nộp")).toBeUndefined();
+    act(() => goc!.unmount());
+    document.body.innerHTML = "";
+    dung();
+    await doiThuTu();
+    await bam("Tiếp tục");
+    expect(nut("In hoặc lưu phiếu đã nộp")).toBeUndefined();
+  });
+});
