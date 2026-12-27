@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-27 — BT2 (web): bố cục theo luật, hình cho từng nơi đi tới
+
+- Các hàng liên kết dài đứng dưới tên nhóm (V6): trang xếp câu lạc bộ (Chỗ trong câu lạc bộ, Hoạt động, Tài liệu), trang học kỳ (Theo dõi, Thiết lập), trang quản trị (Học kỳ, Trường). Trang quản trị có thêm lối vào Thành viên; trước đây xong năm bước thì không còn liên kết nào tới trang đó.
+- Hàng liên kết, thanh mục của cổng, menu trên điện thoại và «Lối vào cho từng người» có hình đứng trước chữ (V1, V3, V4). Hình chép từ Phosphor Icons (MIT), không thêm gói. Thanh ba mục của giáo viên bỏ hình ở điện thoại để vẫn nằm một hàng.
+- Liên kết dùng đúng tên trang nó mở (V5): «Tiến độ đăng ký», vòng 2, cơ hội thứ hai, báo cáo, phiếu giải trình, so sánh, danh sách câu lạc bộ.
+- Phiếu đăng ký: câu lạc bộ lên trước, dòng «sửa được đến khi đóng cổng» và «Đọc về các câu lạc bộ» xuống sau phiếu (V12). Học sinh sau công bố thấy ba nơi đi tới thành ba hàng. Giáo viên trên điện thoại thấy bốn lối vào của một câu lạc bộ thành lưới 2 × 2.
+- Không đổi dữ liệu, không migration.
+- `web/src/lib/giao_dien/hinh_di.ts`, `web/src/components/ui/HinhDi.tsx`, `web/src/lib/portal/tab_cong.tsx`, các trang của `a/[org]`, `s/[org]`, `components/{hoc_ky/HangLienKet,cong_cu_clb/LienKetHocSinh,giao_vien/TrangGiaoVienView,NavLinks,PortalTabs}.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/tab_cong.test.ts` (mục có hình đứng trước chữ).
+
 ## 2026-12-27 — BT1 (web): hình câu lạc bộ ở trang chủ
 
 - Phần "Thử làm học sinh" ở trang chủ có hình của từng câu lạc bộ (Robot, Sân khấu, Cờ vua), cùng bộ hình và cùng thứ tự với thẻ đăng ký thật: hình, tên, số chỗ, rồi thứ tự đã chọn ở mép phải (trước đây ở mép trái).

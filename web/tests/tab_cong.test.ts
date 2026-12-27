@@ -23,6 +23,7 @@ describe("mục trong cổng (UI3)", () => {
     const h = renderToStaticMarkup(createElement(PortalTabs, { nhanVung: "Các mục", muc: tabGiaoVien("vi", "x", "thuThach", dich(vi.congTab)) }));
     expect(h).toContain('aria-label="Các mục"');
     expect((h.match(/aria-current="page"/g) ?? []).length).toBe(1);
-    expect(h).toMatch(/aria-current="page"[^>]*>Thử thách</);
+    // BT2: mỗi mục có hình đứng trước chữ.
+    expect(h).toMatch(/aria-current="page"[^>]*><svg class="hinh-di"[^>]*><path [^>]*><\/path><\/svg>Thử thách</);
   });
 });

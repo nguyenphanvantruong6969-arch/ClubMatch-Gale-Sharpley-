@@ -4,14 +4,20 @@ import { Link } from "@/i18n/navigation";
 import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import { NAV_PAGES } from "@/i18n/routes";
 import ChuCoDinh from "./ChuCoDinh";
+import HinhDi from "./ui/HinhDi";
+import type { TenHinh } from "@/lib/giao_dien/hinh_di";
+
+const HINH: Record<(typeof NAV_PAGES)[number], TenHinh> = { "/how-it-works": "cachHoatDong", "/demo": "chayThu", "/research": "nghienCuu", "/faq": "hoiDap" };
 
 /** The main section links. `usePathname` returns the internal route, so `aria-current` works in both languages. */
-export default function NavLinks() {
+/** BT2: `coHinh` cho menu điện thoại; thanh trên cùng ở màn rộng giữ chữ thôi vì chật. */
+export default function NavLinks({ coHinh = false }: { coHinh?: boolean }) {
   const current = useTrang();
   return (
     <>
       {NAV_PAGES.map((href) => (
         <Link key={href} href={href} className="nav-link" aria-current={current === href ? "page" : undefined}>
+          {coHinh && <HinhDi ten={HINH[href]} />}
           <ChuCoDinh khoa={href} />
         </Link>
       ))}

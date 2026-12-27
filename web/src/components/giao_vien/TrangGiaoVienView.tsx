@@ -1,6 +1,7 @@
 import { ngayGio } from "@/i18n/ngay_gio";
 import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
+import HinhDi from "@/components/ui/HinhDi";
 import type { ReactNode } from "react";
 import type { Dich } from "@/i18n/giu_cho";
 import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
@@ -95,11 +96,11 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
           </dl>
         )}
         <div className="gv-cuoi">
-          <p className="gv-lk">
-            <LienKet className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}>{nhan.giu("giaoVien.lienKet.danhSach")}</LienKet>
-            <LienKet className="cham" href={cong(`/thong-bao-clb/${c.id}`)}>{nhan.giu("giaoVien.lienKet.thongBao")}</LienKet>
-            {g.hk.id === d.hkSuKien && <LienKet className="cham" href={cong("/su-kien")}>{nhan.giu("giaoVien.lienKet.suKien")}</LienKet>}
-            <LienKet className="cham" href={cong(`/ho-so-clb/${c.id}`)}>{nhan.giu("giaoVien.lienKet.hoSo")}</LienKet>
+          <p className="gv-lk gv-loi">
+            <LienKet className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}><HinhDi ten="danhSach" />{nhan.giu("giaoVien.lienKet.danhSach")}</LienKet>
+            <LienKet className="cham" href={cong(`/thong-bao-clb/${c.id}`)}><HinhDi ten="thongBaoClb" />{nhan.giu("giaoVien.lienKet.thongBao")}</LienKet>
+            {g.hk.id === d.hkSuKien && <LienKet className="cham" href={cong("/su-kien")}><HinhDi ten="suKien" />{nhan.giu("giaoVien.lienKet.suKien")}</LienKet>}
+            <LienKet className="cham" href={cong(`/ho-so-clb/${c.id}`)}><HinhDi ten="hoSo" />{nhan.giu("giaoVien.lienKet.hoSo")}</LienKet>
           </p>
           {phieuDoc(c)}
           {d.gioiThieu?.(c, true)}

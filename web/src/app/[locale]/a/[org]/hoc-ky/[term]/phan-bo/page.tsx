@@ -207,43 +207,56 @@ export default async function Page({ params, searchParams }: {
         </div>
 
         <div className="cot-phu">
-          <section className="section" aria-labelledby="viec-pb">
-            <h2 id="viec-pb">{t.giu(daCongBo ? "phanBo.sauCongBo" : "phanBo.chuanBi")}</h2>
-            <div className="hang-gap-ds">
-              {daCongBo && (
-                <>
-                  <HangLienKet href={trang("danh-sach-cho")} ten={t.giu("cho.tieuDe")} />
-                  <HangLienKet href={trang("khieu-nai")} ten={t.giu("khieuNai.tieuDe")} tinhTrang={t.giu("khieuNai.tt")} />
-                  <HangLienKet href={trang("diem-danh")} ten={t.giu("diemDanh.tieuDe")} tinhTrang={t.giu("diemDanh.tt")} />
-                  <HangLienKet href={trang("tinh-hinh-clb")} ten={t.giu("tinhHinh.tieuDe")} />
-                  <HangLienKet href={trang("su-kien")} ten={t.giu("suKien.tieuDe")} />
-                  <HangLienKet href={trang("thong-bao-clb")} ten={tc.giu("tieuDe")} />
-                  <HangLienKet href={trang("doi-cho")} ten={t.giu("doiTay.tieuDe")} />
+          {/* BT2: nhiều hơn sáu trang thì đứng dưới tên nhóm (V6): chỗ trong câu lạc bộ, rồi hoạt động hằng tuần. */}
+          {daCongBo ? (
+            <>
+              <section className="section" aria-labelledby="nhom-cho">
+                <h2 id="nhom-cho">{t.giu("phanBo.nhomCho")}</h2>
+                <div className="hang-gap-ds">
+                  <HangLienKet hinh="danhSachCho" href={trang("danh-sach-cho")} ten={t.giu("cho.tieuDe")} />
+                  <HangLienKet hinh="baoSai" href={trang("khieu-nai")} ten={t.giu("khieuNai.tieuDe")} tinhTrang={t.giu("khieuNai.tt")} />
+                  <HangLienKet hinh="doiCho" href={trang("doi-cho")} ten={t.giu("doiTay.tieuDe")} />
                   {daChon && (
                     <>
-                      <HangLienKet href={trang("vong-2")} ten={b2.giu("admin.moTrang")} />
-                      <HangLienKet href={`${trang("vong-2")}?pv=doi_clb`} ten={b2.giu("admin.doiClb.moTrang")} />
+                      <HangLienKet hinh="vong2" href={trang("vong-2")} ten={b2.giu("admin.moTrang")} />
+                      <HangLienKet hinh="doiClb" href={`${trang("vong-2")}?pv=doi_clb`} ten={b2.giu("admin.doiClb.moTrang")} />
                     </>
                   )}
-                </>
-              )}
-              <HangLienKet href={trang("lich")} ten={t.giu("lich.tieuDe")} />
-              {daCongBo && <HangLienKet href={trang("goi-y-chi-tieu")} ten={t.giu("goiYChiTieu.tieuDe")} />}
-            </div>
-          </section>
+                  <HangLienKet hinh="goiY" href={trang("goi-y-chi-tieu")} ten={t.giu("goiYChiTieu.tieuDe")} />
+                </div>
+              </section>
+              <section className="section" aria-labelledby="nhom-hd">
+                <h2 id="nhom-hd">{t.giu("phanBo.nhomHoatDong")}</h2>
+                <div className="hang-gap-ds">
+                  <HangLienKet hinh="diemDanh" href={trang("diem-danh")} ten={t.giu("diemDanh.tieuDe")} tinhTrang={t.giu("diemDanh.tt")} />
+                  <HangLienKet hinh="tinhHinh" href={trang("tinh-hinh-clb")} ten={t.giu("tinhHinh.tieuDe")} />
+                  <HangLienKet hinh="suKien" href={trang("su-kien")} ten={t.giu("suKien.tieuDe")} />
+                  <HangLienKet hinh="thongBaoClb" href={trang("thong-bao-clb")} ten={tc.giu("tieuDe")} />
+                  <HangLienKet hinh="lich" href={trang("lich")} ten={t.giu("lich.tieuDe")} />
+                </div>
+              </section>
+            </>
+          ) : (
+            <section className="section" aria-labelledby="viec-pb">
+              <h2 id="viec-pb">{t.giu("phanBo.chuanBi")}</h2>
+              <div className="hang-gap-ds">
+                <HangLienKet hinh="lich" href={trang("lich")} ten={t.giu("lich.tieuDe")} />
+              </div>
+            </section>
+          )}
           {runs.length > 0 && (
             <section className="section" aria-labelledby="tai-lieu">
               <h2 id="tai-lieu">{t.giu("phanBo.taiLieu")}</h2>
               <div className="hang-gap-ds">
                 {daChon && (
                   <>
-                    <HangLienKet href={trang("danh-sach")} ten={t.giu("phanBo.moDanhSach")} />
-                    <HangLienKet href={trang("bien-ban")} ten={lk.giu("bienBan")} />
-                    <HangLienKet href={trang("phieu")} ten={lk.giu("phieu")} />
-                    <HangLienKet href={trang("bao-cao")} ten={lk.giu("baoCao")} />
+                    <HangLienKet hinh="danhSach" href={trang("danh-sach")} ten={t.giu("phanBo.moDanhSach")} />
+                    <HangLienKet hinh="bienBan" href={trang("bien-ban")} ten={lk.giu("bienBan")} />
+                    <HangLienKet hinh="phieu" href={trang("phieu")} ten={lk.giu("phieu")} />
+                    <HangLienKet hinh="baoCao" href={trang("bao-cao")} ten={lk.giu("baoCao")} />
                   </>
                 )}
-                <HangLienKet href={trang("cong-bang")} ten={t.giu("congBang.tieuDe")} />
+                <HangLienKet hinh="congBang" href={trang("cong-bang")} ten={t.giu("congBang.tieuDe")} />
               </div>
             </section>
           )}

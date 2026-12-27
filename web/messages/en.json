@@ -880,7 +880,9 @@
       "nhomViDu": "Example: Math team",
       "clbViDu": "Example: Basketball",
       "daDongPhien": "Ended {so} sign-in sessions.",
-      "daLuuChuDe": "Club topics saved. Students see the new pictures when they reopen the page."
+      "daLuuChuDe": "Club topics saved. Students see the new pictures when they reopen the page.",
+      "nhomTheoDoi": "Tracking",
+      "nhomThietLap": "Setup"
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1249,13 +1251,15 @@
       "khongGioiHan": "No limit",
       "phanTram": "{n} ({pt})",
       "soDong": "{n} placements",
-      "moDanhSach": "Club and class lists (print, PDF, Excel)",
+      "moDanhSach": "Club lists",
       "tuKiem": "Public self-check page",
       "doiLan": "Seats changed since last run: {n}",
       "sauCongBo": "After publishing",
       "chuanBi": "Before publishing",
       "taiLieu": "Documents",
-      "theoClbTt": "{n, plural, one {# club} other {# clubs}}"
+      "theoClbTt": "{n, plural, one {# club} other {# clubs}}",
+      "nhomCho": "Club seats",
+      "nhomHoatDong": "Activities"
     },
     "khieuNai": {
       "tieuDe": "Data error reports",
@@ -2000,7 +2004,8 @@
         "nopTren": "{nop} / {tong}",
         "chuaXepLop": "No class yet",
         "them": "{n, plural, one {# more class} other {# more classes}}"
-      }
+      },
+      "nhomTruong": "School"
     },
     "xoaTt": "erased after 30 days",
     "moKhoaTt": "{n, plural, one {# time} other {# times}}",
@@ -2019,7 +2024,7 @@
     },
     "qt": {
       "hocKy": "Term",
-      "tienDo": "Progress"
+      "tienDo": "Registration progress"
     }
   },
   "dangKy": {
@@ -3446,7 +3451,7 @@
   "bs4": {
     "tieuDe": "Term comparison",
     "lede": "Published terms side by side: share placed in first choice, in the first two choices, unplaced, decided by lottery, satisfaction, appeals and demand per club.",
-    "lienKet": "Compare terms",
+    "lienKet": "Term comparison",
     "lienKetMoTa": "See the published terms side by side, metric by metric.",
     "veHocKy": "Back to terms",
     "moPhong": "simulated",
@@ -3552,7 +3557,7 @@
     "admin": {
       "tieuDe": "Round 2 for students without a club",
       "moTa": "Uses the same lottery numbers and scores as round 1. Round 1 seats stay as they are.",
-      "moTrang": "Round 2 (students without a club)",
+      "moTrang": "Round 2 for students without a club",
       "sauCongBo": "Round 2 can only open after round 1 results are published.",
       "trangThai": "Status",
       "tt": {
@@ -3592,7 +3597,7 @@
       "doiClb": {
         "tieuDe": "Second chance: move to a club with free seats",
         "moTa": "Students who have a club can ask to move to one with free seats. Nobody who has a seat loses it. A club with people on its waiting list is not open, because the waiting list goes first. Priority stays the same as in round 1.",
-        "moTrang": "Second chance (change club)",
+        "moTrang": "Second chance: move to a club with free seats",
         "chiTheoDoi": "Runs only in the Monitoring phase, from day 14 to the end of day 17 after publication.",
         "moc": "Can open from {mo} and must close before {dong}. Publish before {ks}, when the week 3 survey opens.",
         "chuaCongBo": "Results are not published yet, so there are no dates.",
@@ -3856,8 +3861,8 @@
     },
     "lienKet": {
       "bienBan": "Lottery record",
-      "baoCao": "Summary report",
-      "phieu": "Explanation slips"
+      "baoCao": "Term summary report",
+      "phieu": "Result explanation slip"
     }
   },
   "xoaDuLieu": {

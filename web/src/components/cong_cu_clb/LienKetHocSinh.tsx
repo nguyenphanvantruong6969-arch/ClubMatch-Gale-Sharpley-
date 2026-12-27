@@ -1,6 +1,8 @@
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
+import HinhDi from "@/components/ui/HinhDi";
+import type { TenHinh } from "@/lib/giao_dien/hinh_di";
 import type { Rest } from "@/lib/db/rest";
 import { docViecBan } from "@/lib/phan_bo/cong_cu_clb";
 import { hrefCong } from "@/lib/portal/dieu_huong";
@@ -15,16 +17,25 @@ export default async function LienKetHocSinh({ locale, org, orgId, rest, truoc =
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.hoatDong" });
   const v = await docViecBan(rest, orgId);
-  const muc: [string, React.ReactNode][] = [
-    ["su-kien", t.giu("suKien")],
-    ["ho-so", t.giu("hoSo")],
-    ...(v.ok && v.data && v.data.length > 0 ? [["ban-can-su", t.giu("banCanSu")] as [string, React.ReactNode]] : []),
+  const muc: [string, React.ReactNode, TenHinh][] = [
+    ["su-kien", t.giu("suKien"), "suKien"],
+    ["ho-so", t.giu("hoSo"), "hoSo"],
+    ...(v.ok && v.data && v.data.length > 0 ? [["ban-can-su", t.giu("banCanSu"), "banCanSu"] as [string, React.ReactNode, TenHinh]] : []),
   ];
-  if (hang) return <>{muc.map(([d, n]) => <HangLienKet key={d} href={hrefCong(locale, `/s/${org}/${d}`)} ten={n} />)}</>;
+  if (hang) return <>{muc.map(([d, n, h]) => <HangLienKet key={d} hinh={h} href={hrefCong(locale, `/s/${org}/${d}`)} ten={n} />)}</>;
   return (
-    <nav className={truoc.length ? "row-actions no-print lien-ket-clb" : "row-actions no-print"} aria-label={t("tieuDe")}>
-      {truoc.map((x, i) => <LienKet key={`truoc-${i}`} className="cham" href={x.href} data-loi-ket-qua={x.loiKetQua ? "" : undefined}>{x.nhan}</LienKet>)}
-      {muc.map(([d, n]) => <LienKet key={d} className="cham" href={hrefCong(locale, `/s/${org}/${d}`)}>{n}</LienKet>)}
+    // BT2: mỗi nơi một hàng có hình và tên, thay cho các liên kết dính liền nhau trên một dòng.
+    <nav className="hang-gap-ds no-print" aria-label={t("tieuDe")}>
+      {truoc.map((x, i) => (
+        <LienKet key={`truoc-${i}`} className="hang-lk" href={x.href} data-loi-ket-qua={x.loiKetQua ? "" : undefined}>
+          <span className="co-hinh-di"><HinhDi ten="ketQua" />{x.nhan}</span>
+        </LienKet>
+      ))}
+      {muc.map(([d, n, h]) => (
+        <LienKet key={d} className="hang-lk" href={hrefCong(locale, `/s/${org}/${d}`)}>
+          <span className="co-hinh-di"><HinhDi ten={h} />{n}</span>
+        </LienKet>
+      ))}
     </nav>
   );
 }

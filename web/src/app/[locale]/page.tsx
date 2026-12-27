@@ -10,12 +10,14 @@ import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhon
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routes";
+import HinhDi from "@/components/ui/HinhDi";
+import type { TenHinh } from "@/lib/giao_dien/hinh_di";
 import { pageMetadata } from "@/lib/seo";
 
-const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPathname]> = [
-  ["teacher", "/sign-in"],
-  ["student", "/vao"],
-  ["parent", "/parent"],
+const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPathname, TenHinh]> = [
+  ["teacher", "/sign-in", "giaoVien"],
+  ["student", "/vao", "hocSinh"],
+  ["parent", "/parent", "phuHuynh"],
 ];
 
 /** BT1 (V1, V2): hình chủ đề của ba câu lạc bộ trong phần thử làm học sinh, cùng bộ hình với thẻ đăng ký thật. */
@@ -62,9 +64,9 @@ export default function Home() {
         <div className="wrap">
           <h2 id="people-h">{t.giu("people.title")}</h2>
           <ul className="checks">
-            {PEOPLE.map(([r, href]) => (
+            {PEOPLE.map(([r, href, hinh]) => (
               <li key={r} className="check-row">
-                <span className="check-name">{t.giu(`people.rows.${r}.name`)}</span>
+                <span className="check-name co-hinh-di"><HinhDi ten={hinh} />{t.giu(`people.rows.${r}.name`)}</span>
                 <span>{t.giu(`people.rows.${r}.text`)}</span>
                 <Link href={href}>{t.giu(`people.rows.${r}.link`)}</Link>
               </li>
