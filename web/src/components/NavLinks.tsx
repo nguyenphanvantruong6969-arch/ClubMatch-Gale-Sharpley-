@@ -5,7 +5,7 @@ import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import { NAV_PAGES } from "@/i18n/routes";
 import ChuCoDinh from "./ChuCoDinh";
 import HinhDi from "./ui/HinhDi";
-import { congCua } from "@/lib/portal/muc_dieu_huong";
+import { useCong } from "@/lib/portal/dung_cong";
 import type { TenHinh } from "@/lib/giao_dien/hinh_di";
 
 const HINH: Record<(typeof NAV_PAGES)[number], TenHinh> = { "/how-it-works": "cachHoatDong", "/demo": "chayThu", "/faq": "hoiDap" };
@@ -14,8 +14,9 @@ const HINH: Record<(typeof NAV_PAGES)[number], TenHinh> = { "/how-it-works": "ca
 /** BT2: `coHinh` cho menu điện thoại; thanh trên cùng ở màn rộng giữ chữ thôi vì chật. */
 export default function NavLinks({ coHinh = false }: { coHinh?: boolean }) {
   const current = useTrang();
+  const cong = useCong();
   // BT3: đã vào cổng thì đầu trang chỉ còn việc của cổng; bốn mục giới thiệu web ở lại các trang công khai.
-  if (congCua(current)) return null;
+  if (cong) return null;
   return (
     <>
       {NAV_PAGES.map((href) => (
