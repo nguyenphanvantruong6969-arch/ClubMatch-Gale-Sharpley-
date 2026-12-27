@@ -19,10 +19,13 @@ export async function generateMetadata() {
 
 /** A7: tham gia trường bằng mã mời (gõ tay hoặc quét QR, liên kết `?ma=`). */
 export default async function Page({ searchParams }: {
-  searchParams: Promise<{ ma?: string; loi?: string; trang_thai?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = await getLocale();
-  const sp = await searchParams;
+  const tho = await searchParams;
+  // AV1 (ASVS 15.3.7): tham số lặp trên địa chỉ thành mảng; chỉ nhận giá trị đơn.
+  const mot = (k: string) => (typeof tho[k] === "string" ? tho[k] : undefined);
+  const sp = { ma: mot("ma"), loi: mot("loi"), trang_thai: mot("trang_thai") };
   const t = await getTranslations({ locale, namespace: "thamGia" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   // AV1: mã đã nhớ trước khi đăng nhập được điền sẵn; người dùng bấm nút để tham gia (POST).
