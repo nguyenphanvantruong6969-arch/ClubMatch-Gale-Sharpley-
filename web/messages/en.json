@@ -2158,7 +2158,9 @@
     "camKetXem": "See the commitment",
     "chuaNop": "Not submitted yet.",
     "daNopGon": "Form submitted.",
-    "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here."
+    "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here.",
+    "chuaNopLai": "Changes not submitted yet.",
+    "denBuocNop": "Go to submit"
   },
   "thuThach": {
     "ds": {
@@ -2271,7 +2273,8 @@
       "soCauDe": "Questions per paper",
       "suaCaiDat": "Edit settings",
       "canThem": "To add before opening:",
-      "cauSai": "Some questions need fixing:"
+      "cauSai": "Some questions need fixing:",
+      "xoaHieu": "{n, plural, one {Deletes the challenge and its # question for good.} other {Deletes the challenge and its # questions for good.}}"
     },
     "meo": {
       "title": "Writing good questions",
@@ -2547,7 +2550,8 @@
     "dem": "{n}/{tong} characters",
     "du": "All 10 characters entered.",
     "kyTuLa": "The code has only letters and digits. Check the last character you typed.",
-    "thua": "The code is longer than 10 characters. Check it again."
+    "thua": "The code is longer than 10 characters. Check it again.",
+    "chuaThamGia": "Not joined yet."
   },
   "thanhVien": {
     "title": "Members",
@@ -2891,7 +2895,8 @@
       "nhaTruongChuyen": "The school moved you to {clb} ({buoi}).",
       "nhaTruongBo": "The school removed your seat for {buoi}.",
       "daDoiCoHoi2": "Moved to {clb} through Second chance ({buoi})",
-      "chuaCoLoiMoi": "No offers yet"
+      "chuaCoLoiMoi": "No offers yet",
+      "tuChoiHeQua": "Declining gives up this seat for good."
     },
     "diemDanh": {
       "tieuDe": "Attendance",
@@ -3029,7 +3034,8 @@
       "vang": "No leave",
       "vang_phep": "Excused"
     },
-    "viecKhac": "Also"
+    "viecKhac": "Also",
+    "chuaLuu": "This session is not saved yet."
   },
   "lich": {
     "ics": {
@@ -3695,9 +3701,14 @@
       "khongThuocDien": "Nothing to do in \"Second chance\".",
       "luuY": "You can change once per term. Lottery numbers, scores and medals are the same as in round 1, and survey answers have no effect.",
       "dangMo": "\"Second chance\" is open: a move to a club with free seats can be requested.",
-      "xem": "Open Second chance"
+      "xem": "Open Second chance",
+      "nopBuoi": "Save {buoi} request"
     },
-    "moTrang": "Choose round 2 clubs"
+    "moTrang": "Choose round 2 clubs",
+    "daLuuBuoi": "List saved.",
+    "chuaLuuBuoi": "Not saved yet.",
+    "doiChuaLuu": "Changes not saved yet.",
+    "nopBuoi": "Save {buoi} list"
   },
   "bs1": {
     "tieuDe": "Week 3 survey",
