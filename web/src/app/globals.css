@@ -230,7 +230,13 @@
   .footer-note { color: var(--text-2); font-size: var(--fs-label); max-width: 32ch; }
   .chan-duoi { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-xs) var(--s-lg); padding-block: var(--s-md); border-block-start: 1px solid var(--border); }
   .chan-duoi p { color: var(--text-2); font-size: var(--fs-label); margin: 0; }
-  .chan-canh { position: relative; block-size: clamp(7rem, 20vw, 17rem); overflow: clip; }
+  /* BT7 (Truong, 2026-12-27, «Make it shorter»): dải đồi thấp lại, theo cả bề cao cửa sổ; từ 64rem bớt khoảng trống, để cả chân trang nằm trọn cửa sổ 1900 × 700. */
+  .chan-canh { position: relative; block-size: clamp(7rem, min(11vw, 22vh), 10rem); overflow: clip; }
+  @media (min-width: 64rem) {
+    .site-footer { padding-block-start: var(--s-lg); }
+    .chan { padding-block-end: var(--s-sm); }
+    .chan-duoi { padding-block: var(--s-xs); }
+  }
   .chan-canh svg { display: block; inline-size: 100%; block-size: 100%; }
   .chan-canh::after { content: ""; position: absolute; inset: 0; background: url("/hat.png"); pointer-events: none; }
   .doi-xa { fill: color-mix(in oklab, var(--brand) 28%, var(--surface-2)); }

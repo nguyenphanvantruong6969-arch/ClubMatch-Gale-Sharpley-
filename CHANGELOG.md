@@ -7,6 +7,19 @@
 - `web/src/lib/phan_bo/diem_danh.ts`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, hai trang điểm danh, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/sv2_diem_danh_buoi_cu.test.ts`.
 
+## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
+
+- Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).
+- Làm rõ L7, L10, L11, L17. Ghi đúng sự thật: phông đang phục vụ không có chữ số đều bề rộng, nên `.num` chưa có tác dụng.
+- Ghi những mục không lấy và lý do. Không đổi mã của trang, không migration.
+
+## 2026-12-27 — BT7 (web): chân trang thấp lại
+
+- Dải đồi cao 7 đến 10rem, theo cả bề cao cửa sổ (trước tới 17rem). Từ 64rem bớt khoảng trống trên, dưới.
+- Cả chân trang nằm trọn dưới thanh đầu trang ở cửa sổ 1900 × 700. Điện thoại giữ nguyên.
+- `web/src/app/globals.css`. Không migration.
+- Tests: `web/scripts/kiem-trang-cong.mjs` đo chân trang ở 1900 × 700.
+
 ## 2026-12-27 — SV1 (web): trang nói rõ đã lưu hay chưa
 
 - Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi. Dòng lưu nháp nói phiếu chỉ được tính sau khi nộp.

@@ -221,6 +221,15 @@ async function bangTrinhDuyet() {
       // BT4: chân trang chia cột, có dải đồi, không tràn ngang.
       can(await k.p.locator("footer .chan-muc").count() === 4 && await k.p.locator("footer .chan-canh").isVisible() && await tran(k.p) <= 0, `[${ten}] trang chủ: chân trang bốn cột và dải đồi, không tràn`);
       if (anh) await k.p.locator("footer").screenshot({ path: join(anh, `bt4-chan-trang_${rong}_${lang}.png`) });
+      // BT7: cửa sổ thấp 1900 × 700, cả chân trang nằm trọn dưới thanh đầu trang.
+      if (rong === 1280) {
+        await k.p.setViewportSize({ width: 1900, height: 700 });
+        const cao = (s) => k.p.locator(s).first().evaluate((e) => Math.round(e.getBoundingClientRect().height));
+        const [dau, chan] = [await cao("header"), await cao("footer.site-footer")];
+        console.log(`::notice title=chan-trang ${lang}::chân trang ${chan}px, đầu trang ${dau}px, cửa sổ 1900x700`);
+        can(chan + dau <= 700, `[${lang}] cửa sổ 1900 × 700: chân trang ${chan}px cùng đầu trang ${dau}px nằm trọn`);
+        await k.p.setViewportSize({ width: rong, height: 800 });
+      }
       if (anh) await k.p.screenshot({ path: join(anh, `bt3-trang-chu-dau_${rong}_${lang}.png`) });
       if (anh) await k.p.locator(".mp-hs").screenshot({ path: join(anh, `bt1-trang-chu_${rong}_${lang}.png`) });
       await k.xong();
