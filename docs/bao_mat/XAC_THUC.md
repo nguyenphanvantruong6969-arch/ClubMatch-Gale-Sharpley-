@@ -43,7 +43,7 @@ Không đường nào được bỏ qua RLS. Không có đường đăng nhập 
 - Lệch so với NIST SP 800-63B, bản 3 (AAL1 đăng nhập lại mỗi 30 ngày; AAL2 mỗi 12 giờ và sau 30 phút không dùng): ClubMatch đặt theo mức AAL1 cho mọi vai, vì dùng theo đợt đăng ký ngắn trên máy cá nhân. Quản trị trường chưa có hạn chặt hơn; đây là rủi ro còn lại.
 - Số phiên song song: không giới hạn. Người dùng xem và đóng phiên ở trang "Phiên đang mở" (phải vừa đăng nhập trong 15 phút). Gắn Google hay thêm passkey đầu tiên cũng cần vậy, và xong thì có lời mời đóng các phiên khác. Thao tác rất nhạy cảm của quản trị và phụ huynh cần đăng nhập trong 60 phút (danh sách ở `PHAN_QUYEN.md`).
 - Liên kết với nhà cung cấp (Google, Microsoft): họ chỉ xác nhận danh tính lúc đăng nhập. Phiên ClubMatch do Neon Auth tạo, độc lập với phiên ở nhà cung cấp: đăng xuất Google không đăng xuất ClubMatch, đăng xuất ClubMatch không đăng xuất Google. Ứng dụng không yêu cầu đăng nhập lại ở nhà cung cấp theo chu kỳ; lần đăng nhập mới xảy ra khi phiên ClubMatch hết hạn.
-- Bước hai bằng passkey cho cán bộ (PK1): đã viết, chưa bật ở đâu. Cách vận hành: `docs/huong_dan/PASSKEY_VAN_HANH.md`.
+- Bước hai bằng passkey cho cán bộ (PK1): trang quản lý đã hiện cho cán bộ từ 27/12/2026, chưa trường nào đòi. Cách vận hành: `docs/huong_dan/PASSKEY_VAN_HANH.md`.
 - Cấp lại mã cá nhân hoặc thu hồi mã: phiên cũ bị xoá ngay trong cơ sở dữ liệu.
 
 ## Dịch vụ đăng nhập làm gì (đọc tài liệu và mã, 27/12/2026)
@@ -66,7 +66,7 @@ Neon ghi Neon Auth chạy Better Auth 1.7.12 ([nguồn](https://neon.com/docs/au
 | Nối tài khoản | nhận theo cặp nhà cung cấp và mã tài khoản; tự nối theo email chỉ khi email đã xác minh | [link-account](https://unpkg.com/better-auth@1.7.12/dist/oauth2/link-account.mjs) |
 
 ## Passkey của cán bộ: cấp và khôi phục (ASVS 6.4.4, 6.7.1, 6.7.2)
-Phần này mô tả mã đã viết; chưa trường nào bật và biến `PASSKEY_BAT` chưa đặt.
+Cán bộ thêm được passkey từ 27/12/2026. Chưa trường nào bật việc đòi bước hai.
 
 | Tình huống | Ai làm | Bằng chứng cần có |
 |---|---|---|

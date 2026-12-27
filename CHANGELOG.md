@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — PK1 (web): passkey hiện cho cán bộ, chưa trường nào bị đòi
+
+- Ba migration `20261230100000`, `20261230110000`, `20261231110000` đã chạy trên Neon chính sau một bản sao lưu; `PASSKEY_BAT=1` ở Production. Trước đó thử trên một nhánh sao chép với tài khoản giả: 790 cặp vai và bảng cho cùng kết quả trước và sau, 50 bước nghiệp vụ đúng.
+- Còn lại: thử với một trường giả xem tiêu đề của bước hai có tới CSDL qua Data API. Trước lúc đó không trường thật nào được bật việc đòi bước hai.
+- `docs/huong_dan/PASSKEY_VAN_HANH.md`, `docs/bao_mat/{XAC_THUC.md,ASVS_5_0.csv,CHUAN.md}`, `docs/ke_hoach/TIEN_DO.md`. Bảng ASVS: 6.4.4, 6.7.1, 6.7.2 từ "không áp dụng" thành "đạt".
+
 ## 2026-12-27 — AV2 (kiosk): chữ giống công thức trong mọi sổ Excel (ASVS 1.2.10)
 
 - Chữ mở đầu bằng `=`, `+`, `-`, `@` hoặc tab trong sổ Excel do phần mềm ghi nay luôn là chữ và có dấu nháy đơn của Excel, nên mở, sửa rồi lưu lại vẫn không thành công thức. Trước đây Sổ nhập thiếu dấu nháy; phiếu PIN, tệp đề thi và bảng xem lại đáp án còn ghi `=...` thành công thức thật. Giá trị đọc lại không đổi.
