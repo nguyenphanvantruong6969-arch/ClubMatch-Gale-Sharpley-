@@ -15,6 +15,8 @@ describe("BT3: thanh điều hướng của cổng quản trị", () => {
     expect(congCua("/self-check/abc")).toBeNull();
     expect(congCua("/a/thpt-mau/hoc-ky")).toEqual({ vai: "a", org: "thpt-mau", phan: ["hoc-ky"] });
     expect(congCua("/s/thpt-mau")?.vai).toBe("s");
+    // Địa chỉ thật có thể mang tiền tố ngôn ngữ, và trang chính của cổng phải giữ được mã trường.
+    for (const d of ["/a/thpt-mau", "/vi/a/thpt-mau", "/en/a/thpt-mau"]) expect(congCua(d), d).toEqual({ vai: "a", org: "thpt-mau", phan: [] });
   });
 
   it("luôn đúng một mục được đánh dấu đang xem", () => {

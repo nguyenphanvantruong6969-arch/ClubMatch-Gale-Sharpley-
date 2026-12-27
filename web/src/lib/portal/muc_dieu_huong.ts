@@ -1,11 +1,12 @@
-/** BT3: phần thuần của thanh điều hướng trong cổng. Nhận tên trang không kèm ngôn ngữ, ví dụ `/a/thpt-mau/hoc-ky`. */
+/** BT3: phần thuần của thanh điều hướng trong cổng. Nhận địa chỉ thật, có hoặc không có tiền tố ngôn ngữ. */
+import { boNgonNgu } from "@/lib/ngon_ngu/duong";
 import { SLUG, UUID } from "./dieu_huong";
 
 export type Cong = { vai: "s" | "t" | "a"; org: string; phan: string[] };
 
 /** Địa chỉ này thuộc cổng nào. Trang công khai hay đường lạ thì null. */
-export function congCua(trang: string): Cong | null {
-  const [vai, org, ...phan] = trang.split("/").filter(Boolean);
+export function congCua(duong: string): Cong | null {
+  const [vai, org, ...phan] = boNgonNgu(duong).split("/").filter(Boolean);
   if ((vai !== "s" && vai !== "t" && vai !== "a") || !org || !SLUG.test(org)) return null;
   return { vai, org, phan };
 }

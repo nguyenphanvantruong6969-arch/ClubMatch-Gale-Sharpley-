@@ -2,9 +2,9 @@
 
 import { useLocale } from "next-intl";
 import { useTranslations } from "@/i18n/dich";
-import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import { hrefCong } from "@/lib/portal/dieu_huong";
-import { congCua, nhomQuanTri } from "@/lib/portal/muc_dieu_huong";
+import { useCong } from "@/lib/portal/dung_cong";
+import { nhomQuanTri } from "@/lib/portal/muc_dieu_huong";
 import ChuCoDinh from "./ChuCoDinh";
 import { LienKetThuong as Link } from "./LienKetYDinh";
 import HinhDi from "./ui/HinhDi";
@@ -13,7 +13,7 @@ import HinhDi from "./ui/HinhDi";
 export default function MucQuanTri({ passkey }: { passkey: boolean }) {
   const t = useTranslations("nav");
   const locale = useLocale();
-  const cong = congCua(useTrang());
+  const cong = useCong();
   if (!cong) return null;
   return (
     <nav className="muc-qt" aria-label={t("qtNhan")}>
