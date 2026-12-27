@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — BT10 (web): học sinh có nút vào bằng mã
+
+- Logo lớn mở ra đúng một lần: trên điện thoại, đổi VI / EN không còn làm nhãn câu lạc bộ co lại rồi bật ra lần nữa.
+- Phần mở đầu: Đăng nhập (nút chính), Vào bằng mã cá nhân (nút phụ), chạy thử thành liên kết. Đăng ký trường ở mục riêng bên dưới, dự án nghiên cứu ở chân trang.
+- Đổi một lựa chọn trước của Truong: trang chủ nói với nhà trường trước (PX11). Hiệu ứng mờ dần khi cuộn giữ nguyên.
+- `web/src/app/[locale]/page.tsx`, `web/src/components/trang/{MoDau.css,TheoChuot.tsx}`, `web/messages/{vi,en}.json`, `DESIGN.md`. Không migration.
+- Tests: `web/tests/px20_mo_dau.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs`.
+
 ## 2026-12-27 — BT9 (web): không mất thay đổi sau khi nộp phiếu
 
 - Lỗi: đã nộp rồi đổi thứ tự thì không được gửi, nhưng đầu trang vẫn báo «Phiếu đã nộp», đóng trang cũng không hỏi.
