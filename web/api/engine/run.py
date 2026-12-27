@@ -107,6 +107,30 @@ def _khung(tb):
     return ra
 
 
+def doc_json(tho):
+    """AV1 (ASVS 1.5.3): đọc thân JSON chặt như nhau ở mọi hàm Python: khoá lặp, NaN và Infinity đều bị từ chối."""
+    def cap(cac):
+        d = dict(cac)
+        if len(d) != len(cac):
+            raise ValueError("khoa_lap")
+        return d
+
+    def hang(_):
+        raise ValueError("so_khong_hop_le")
+
+    return json.loads(tho, object_pairs_hook=cap, parse_constant=hang)
+
+
+class _KhongChuyenHuong(urllib.request.HTTPRedirectHandler):
+    """AV1 (ASVS 15.3.2): báo lỗi không đi theo chuyển hướng."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+MO = urllib.request.build_opener(_KhongChuyenHuong).open
+
+
 def bao_loi(loi, env=None, gui=None):
     env = os.environ if env is None else env
     khoa = env.get("NEXT_PUBLIC_POSTHOG_KEY") or ""
@@ -121,7 +145,7 @@ def bao_loi(loi, env=None, gui=None):
     try:
         yc = urllib.request.Request(host + "/i/v0/e/", data=json.dumps(su_kien).encode("utf-8"),
                                     headers={"Content-Type": "application/json"}, method="POST")
-        (gui or urllib.request.urlopen)(yc, timeout=3).close()
+        (gui or MO)(yc, timeout=3).close()
         return True
     except Exception:  # noqa: BLE001 - báo lỗi không bao giờ được che lỗi gốc
         return False
@@ -147,7 +171,7 @@ class handler(BaseHTTPRequestHandler):
         try:
             if tho is None:
                 raise ValueError("Content-Length")
-            body = json.loads(tho or b"{}")
+            body = doc_json(tho or b"{}")
             if not isinstance(body, dict):
                 raise ValueError("body")
         except (ValueError, TypeError):

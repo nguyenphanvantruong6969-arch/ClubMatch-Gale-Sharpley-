@@ -55,7 +55,9 @@ export function duongQr(noiDung: string): { canh: number; path: string } {
 }
 
 /** Cắt chữ cho vừa bề rộng (thêm "…"). */
-function vua(f: PDFFont, s: string, co: number, rong: number): string {
+function vua(f: PDFFont, tho: string, co: number, rong: number): string {
+  // AV1 (ASVS 1.3.3): một ô là một dòng; ký tự điều khiển trong tên không được vào PDF.
+  const s = tho.replace(/[\u0000-\u001f\u007f]+/g, " ");
   if (f.widthOfTextAtSize(s, co) <= rong) return s;
   let t = s;
   while (t.length > 1 && f.widthOfTextAtSize(t + "…", co) > rong) t = t.slice(0, -1);

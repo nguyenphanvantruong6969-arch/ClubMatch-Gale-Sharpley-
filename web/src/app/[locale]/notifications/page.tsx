@@ -30,10 +30,11 @@ export async function generateMetadata() {
 
 /** B2: hộp thông báo trong ứng dụng (biên nhận, nhắc hạn, lời nhắc của trường). Đọc trong ứng dụng thì không nhận thư nhắc. */
 export default async function Page({ searchParams }: {
-  searchParams: Promise<{ loi?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = await getLocale();
-  const sp = await searchParams;
+  const tho = await searchParams;
+  const sp = { loi: typeof tho.loi === "string" ? tho.loi : undefined };
   const t = await getTranslations({ locale, namespace: "thongBao" });
   const th = await getTranslations({ locale, namespace: "hocKy" });
   const tk = await getTranslations({ locale, namespace: "bs1" });

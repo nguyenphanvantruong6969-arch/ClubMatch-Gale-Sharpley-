@@ -2,6 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { SITE_URL } from "@/i18n/config";
 import { neonAuthEnv } from "./neon";
+import { cookieNeonAuth } from "@/lib/bao_mat/header_ra";
 
 /**
  * AV1: đọc phiên lúc dựng trang. Gọi thẳng dịch vụ và BỎ QUA Set-Cookie (như `token.ts`): Server Component không được
@@ -13,7 +14,8 @@ async function doc(duong: string): Promise<unknown> {
   const store = await cookies();
   const env = neonAuthEnv();
   if (!env) return null;
-  const cookie = store.getAll().filter((c) => c.name.includes("neon-auth")).map((c) => `${c.name}=${c.value}`).join("; ");
+  const cookie = cookieNeonAuth(store.getAll());
+  if (cookie === null) return null;
   try {
     const res = await fetch(`${env.baseUrl}/${duong}`, {
       headers: { Cookie: cookie, Origin: process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL },

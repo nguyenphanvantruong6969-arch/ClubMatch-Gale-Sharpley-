@@ -75,3 +75,16 @@ Migration: `sha256` (cam kết, chuỗi nhật ký, khử định danh), `md5` (
 | EdDSA (token), ECDSA P-256 (VAPID), ECDH P-256 (mã hoá thông báo đẩy), trao đổi khoá TLS | bị ảnh hưởng | chuyển khi Neon, trình duyệt và Vercel hỗ trợ thuật toán hậu lượng tử đã chuẩn hoá (ML-KEM, ML-DSA) |
 
 Thời hạn theo dõi theo NIST IR 8547 (đang là dự thảo, mốc xa nhất 2035). Xem lại mỗi năm cùng lịch đổi khoá. Mã băm cá nhân có số phiên bản pepper; đổi thuật toán băm mã thì phải phát lại mã.
+
+## Đổi thuật toán băm (ASVS 11.2.2)
+Mỗi dòng `audit_log` có cột `bam_thuat_toan`, mỗi dòng `term_lottery` có cột `cam_ket_thuat_toan`; hiện chỉ nhận `sha256-v1` (migration `20261229160000_av1_phien_ban_thuat_toan.sql`, chưa chạy trên Neon chính). Test `tests/test_av1_phien_ban_thuat_toan.py` kiểm rằng dòng ghi trước khi có cột vẫn kiểm được.
+
+Khi cần đổi, một migration phải làm đủ các bước sau, theo thứ tự:
+1. Mở ràng buộc của cột cho phiên bản mới.
+2. Cho `app.audit_bam` và `app.bam_cam_ket` chọn cách tính theo phiên bản của từng dòng, đưa phiên bản vào phần được băm của phiên bản mới, giữ nguyên cách tính `sha256-v1`.
+3. Thêm cột phiên bản vào danh sách cột bị khoá của `term_lottery`.
+4. Sửa phần kiểm cam kết ở trình duyệt (`web/src/components/tu_kiem/KiemCamKet.tsx`), rồi mới đổi mặc định.
+
+Dòng cũ không được băm lại: nhật ký chỉ thêm và cam kết đã công bố.
+
+Chưa có cách đổi tương tự cho: băm kết quả xếp, khử định danh, mật khẩu scrypt, HMAC của mã cá nhân (đổi là phát lại mã), và việc mã hoá lại dữ liệu đang lưu (do nhà cung cấp giữ khoá).

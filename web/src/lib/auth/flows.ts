@@ -1,6 +1,7 @@
 import { NHA_CUNG_CAP, type NhaCungCap } from "./nha_cung_cap";
 import { fail, ok, type ActionResult } from "./result";
 import { normalizeCode, normalizeEmail } from "./validate";
+import { dichDangNhapHopLe } from "./dich_ngoai";
 
 /** Lỗi trả về từ Neon Auth: `code` đã chuẩn hóa (vd. `over_request_rate_limit`), `message` là câu của máy chủ. */
 export type AuthErr = { status?: number; code?: string; message?: string };
@@ -61,6 +62,6 @@ export async function socialFlow(
   if (!deps.auth) return fail("auth.not_configured");
   const { data, error } = await deps.auth.socialUrl(provider, callbackURL);
   const url = data?.url ?? "";
-  if (error || !/^https:\/\//.test(url)) return fail("auth.failed");
+  if (error || !dichDangNhapHopLe(url, process.env.NEON_AUTH_BASE_URL)) return fail("auth.failed");
   return ok({ url });
 }

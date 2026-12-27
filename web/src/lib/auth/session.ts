@@ -3,6 +3,7 @@ import { cauHinhTuMoiTruong, Rest } from "@/lib/db/rest";
 import { emailTrongToken, idNguoiDung } from "./phien";
 import { portalFor, type MembershipRow, type Portal } from "./portal";
 import { layJwt } from "./token";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 type MembershipQuery = { role: string; status: string; joined_at: string | null; organization: { slug: string } | { slug: string }[] | null };
 
@@ -12,7 +13,7 @@ export async function currentUser() {
   const id = token ? idNguoiDung(token) : null;
   const cfg = cauHinhTuMoiTruong();
   if (!token || !id || !cfg) return null;
-  const rest = new Rest(cfg, token);
+  const rest = new Rest(cfg, token, goiCoNhatKy());
   const [pa, mem] = await Promise.all([
     rest.rpc<boolean>("is_platform_admin", {}),
     rest.select<MembershipQuery>("membership", `select=role,status,joined_at,organization(slug)&user_id=eq.${id}`),

@@ -7,6 +7,7 @@ import { neonAuthEnv } from "@/lib/auth/neon";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN, xoaCookieVao } from "@/lib/ma_ca_nhan/cookie";
 import { lienKetGoogle } from "@/lib/ma_ca_nhan/gan";
+import { cookieNeonAuth } from "@/lib/bao_mat/header_ra";
 
 const ve = (fd: FormData) => safeNextPath(typeof fd.get("ve") === "string" ? (fd.get("ve") as string) : null, "/");
 
@@ -30,11 +31,13 @@ export async function ganGoogle(fd: FormData) {
   xoaCookieVao(store, COOKIE_GAN_LOI);
   if (!env) return baoLoi("gan_chua_san_sang");
   const goc = (process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL).replace(/\/+$/, "");
+  const cookie = cookieNeonAuth(store.getAll());
+  if (cookie === null) return baoLoi("gan_that_bai");
   const kq = await lienKetGoogle({
     baseUrl: env.baseUrl,
-    cookie: store.getAll().filter((c) => c.name.includes("neon-auth")).map((c) => `${c.name}=${c.value}`).join("; "),
+    cookie,
     origin: goc,
-    callbackURL: `${goc}/api/auth/callback?next=${encodeURIComponent(quay)}`,
+    callbackURL: `${goc}/api/auth/callback?cach=google&next=${encodeURIComponent(quay)}`,
   });
   if ("loi" in kq) return baoLoi(kq.loi === "khong_ho_tro" ? "gan_chua_san_sang" : "gan_that_bai");
   xoaCookieVao(store, COOKIE_GOI_Y_GAN);
