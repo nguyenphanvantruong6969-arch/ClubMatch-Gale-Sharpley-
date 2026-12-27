@@ -66,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   return (
     <div className="wrap page portal">
       {dau}
-      {clb.length === 0 ? <EmptyState tieuDe={t.giu("tinhHinh.khongCoClb")} /> : (
+      {clb.length === 0 ? <EmptyState tieuDe={t.giu("tinhHinh.khongCoClb")} moTa={t.giu("tinhHinh.khongCoClbMoTa")} /> : (
         <>
           <section className="section" aria-labelledby="th-can-xem">
             <h2 id="th-can-xem">{canXem.length > 0 ? t.giu("tinhHinh.canXem", { n: canXem.length }) : t.giu("tinhHinh.khongCanXem")}</h2>

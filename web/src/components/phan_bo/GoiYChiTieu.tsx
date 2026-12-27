@@ -77,15 +77,16 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
               <div><dt>{g.giu("cotBuoc")}</dt><dd className="gy-chu">{cauDv("lenXuong", { u: k.so_len, d: k.so_xuong })}</dd></div>
             </dl>
           ) : <p className="gy-phu gy-cot">{g.giu("khongTinhRieng")}</p>}
-          {k && soDoi > 0 && (
-            <details className="gy-mo gy-ca-hang">
-              <summary>{cauDv("xemDoi", { n: soDoi })}</summary>
-              <BangDoi dong={dongDoi(k.doi, ten, g.giu)} ten={g("xemDoi", { n: soDoi, dv })}
-                cot={{ truoc: g.giu("doiCot.truoc"), sau: g.giu("doiCot.sau"), thayDoi: g.giu("doiCot.thayDoi"), so: cauDv("doiCot.so", {}) }} />
-            </details>
-          )}
             </div>
           </details>
+          {/* BT16 (L25): danh sách học sinh đổi chỗ gập riêng, không nằm trong phần chi tiết. */}
+        {k && soDoi > 0 && (
+          <details className="gy-mo gy-ca-hang">
+            <summary>{cauDv("xemDoi", { n: soDoi })}</summary>
+            <BangDoi dong={dongDoi(k.doi, ten, g.giu)} ten={g("xemDoi", { n: soDoi, dv })}
+              cot={{ truoc: g.giu("doiCot.truoc"), sau: g.giu("doiCot.sau"), thayDoi: g.giu("doiCot.thayDoi"), so: cauDv("doiCot.so", {}) }} />
+          </details>
+        )}
         </div>
       </li>
     );
