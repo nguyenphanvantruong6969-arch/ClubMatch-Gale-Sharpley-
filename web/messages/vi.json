@@ -186,9 +186,7 @@
       "title": "Đăng ký câu lạc bộ, không cần nhanh tay.",
       "lede": "Phiếu nộp lúc nào trong hạn cũng được xét như nhau, và ai cũng biết lý do của kết quả xếp.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
-      "useCode": "Vào bằng mã cá nhân",
-      "register": "Đăng ký trường mới",
-      "researchLink": "Dự án nghiên cứu của học sinh"
+      "useCode": "Vào bằng mã cá nhân"
     },
     "logoLon": {
       "moTa": "Hình logo ClubMatch phóng lớn: phiếu nguyện vọng ở giữa, nối tới các câu lạc bộ xung quanh.",
@@ -2075,6 +2073,9 @@
       "chuaMo": "Cổng đăng ký chưa mở. Danh sách câu lạc bộ sẽ hiện ở đây khi cổng mở.",
       "daDong": "Cổng đăng ký đã đóng và phiếu được giữ nguyên. Kết quả sẽ hiện ở đây khi nhà trường công bố."
     },
+    "thayDoiChuaGuiGon": "Thay đổi chưa được nộp.",
+    "roiTrangDaNop": "Thay đổi chưa được nộp. Vẫn rời trang?",
+    "roiTrangNhap": "Thay đổi chưa được lưu. Vẫn rời trang?",
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",
@@ -2159,8 +2160,7 @@
     "chuaNop": "Phiếu chưa được nộp.",
     "daNopGon": "Phiếu đã nộp.",
     "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
-    "chuaNopLai": "Thay đổi chưa được nộp.",
-    "denBuocNop": "Đến bước nộp"
+    "chuaNopLai": "Thay đổi chưa được nộp."
   },
   "thuThach": {
     "ds": {
@@ -3492,7 +3492,132 @@
     "kiemChuoi": "Kiểm tra nhật ký",
     "kiemChuoiMoTa": "Kiểm tra xem có dòng nào trong nhật ký bị sửa hay xoá không.",
     "chuaKiem": "Chưa kiểm",
-    "maKhac": "Mục khác ({ma})"
+    "maKhac": "Mục khác ({ma})",
+    "khongChiTiet": "Không có chi tiết nào cần xem thêm.",
+    "giaTri": {
+      "role": {
+        "school_admin": "Quản trị trường",
+        "club_staff": "Giáo viên câu lạc bộ",
+        "homeroom": "Giáo viên chủ nhiệm",
+        "student": "Học sinh",
+        "parent": "Phụ huynh"
+      },
+      "status": {
+        "invited": "Đã mời",
+        "pending": "Đang chờ duyệt",
+        "active": "Đang hoạt động",
+        "left": "Đã rời",
+        "suspended": "Tạm ngưng",
+        "draft": "Bản nháp",
+        "submitted": "Đã nộp"
+      },
+      "phase": {
+        "SETUP": "Chuẩn bị",
+        "PRECHECK": "Kiểm tra",
+        "OPEN": "Nhận đăng ký",
+        "CLOSED": "Đã đóng cổng",
+        "DEMAND_REVIEW": "Xem nhu cầu",
+        "ALLOCATED": "Đã xếp",
+        "PUBLISHED": "Đã công bố",
+        "APPEAL": "Khiếu nại",
+        "MONITORING": "Theo dõi",
+        "ARCHIVED": "Lưu trữ"
+      },
+      "type": {
+        "FREE": "Tự do",
+        "LIMITED": "Giới hạn",
+        "SELECTIVE": "Tuyển chọn"
+      },
+      "kind": {
+        "QUIZ": "Bài trắc nghiệm",
+        "MEDIA": "Nộp video hoặc ảnh",
+        "ma_moi": "Mã mời",
+        "ma_phu_huynh": "Mã phụ huynh",
+        "mcq": "Trắc nghiệm",
+        "numeric": "Điền số",
+        "upload": "Nộp tệp",
+        "tos": "Điều khoản",
+        "privacy": "Quyền riêng tư",
+        "parent": "Đồng ý của phụ huynh",
+        "school_data": "Thoả thuận dữ liệu của trường"
+      },
+      "loai": {
+        "dang_ky": "Đăng ký",
+        "xac_nhan": "Xác nhận",
+        "diem_sai": "Điểm bị ghi sai",
+        "huy_chuong_sai": "Huy chương bị ghi sai",
+        "phieu_sai": "Phiếu bị ghi sai",
+        "khac": "Khác",
+        "ip": "Theo địa chỉ mạng",
+        "toan_cuc": "Toàn hệ thống",
+        "truong": "Theo trường",
+        "thiet_bi": "Theo thiết bị",
+        "dong_bo": "Đồng bộ được"
+      },
+      "trang_thai": {
+        "cho": "Đang chờ",
+        "da_huy": "Đã huỷ",
+        "da_xoa": "Đã xoá hẳn",
+        "dang_xem": "Đang xem",
+        "chap_nhan": "Đã chấp nhận",
+        "tu_choi": "Đã từ chối",
+        "duyet": "Đã duyệt",
+        "huy": "Đã huỷ",
+        "nhan": "Đã nhận",
+        "het_han": "Đã hết hạn",
+        "co_mat": "Có mặt",
+        "vang": "Vắng không phép",
+        "vang_phep": "Vắng có phép",
+        "de_xuat": "Chờ duyệt",
+        "da_duyet": "Đã duyệt",
+        "tong_ket": "Đã tổng kết",
+        "hieu_luc": "Đang dùng được",
+        "da_thu_hoi": "Đã thu hồi",
+        "mo": "Đang mở",
+        "dong": "Đã đóng",
+        "cong_bo": "Đã công bố"
+      },
+      "pham_vi": {
+        "chua_co_cho": "Học sinh chưa có chỗ",
+        "doi_clb": "Đổi câu lạc bộ",
+        "quan_tri": "Quản trị",
+        "can_bo": "Cán bộ"
+      },
+      "source": {
+        "auto": "Tự động",
+        "manual": "Nhập tay",
+        "import": "Nhập từ tệp"
+      },
+      "vai": {
+        "school_admin": "Quản trị trường",
+        "parent": "Phụ huynh",
+        "platform_admin": "Quản trị ClubMatch"
+      },
+      "vai_tro": {
+        "student": "Học sinh",
+        "teacher": "Giáo viên",
+        "truong": "Trưởng câu lạc bộ",
+        "pho": "Phó câu lạc bộ",
+        "thanh_vien": "Thành viên"
+      }
+    },
+    "co": "Có",
+    "khong": "Không",
+    "khongCo": "(trống)",
+    "daXoa": "(không còn trong hệ thống)",
+    "caiDat": "Cài đặt chi tiết",
+    "daDoi": "đã thay đổi",
+    "thu": {
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy",
+      "7": "Chủ nhật"
+    },
+    "tieuDeDong": "{hanhDong} {doiTuong}",
+    "nguoiKhongTen": "Tài khoản không có tên ({ma})"
   },
   "bs4": {
     "tieuDe": "So sánh giữa các học kỳ",

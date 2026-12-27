@@ -212,10 +212,14 @@
   /* Điều quan trọng trong một hàng (thứ, ngày, hạn) đậm hơn phần còn lại. */
   .nhan-manh, .portal .nhan-manh, .portal .han { font-weight: 700; color: var(--text); }
   @media (min-width: 72rem) {
-    .khung-cong { display: grid; grid-template-columns: 12rem minmax(0, 1fr); max-inline-size: var(--wrap); margin-inline: auto; padding-inline-start: var(--gutter); }
+    /* BT6 (Truong, 2026-12-27: «hai bên trống, giữa chật»): cổng quản trị dùng khung rộng hơn; đầu trang và chân trang theo cùng khung để thẳng mép. */
+    body:has(.khung-cong) { --wrap: 90rem; }
+    .khung-cong { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--s-lg); max-inline-size: var(--wrap); margin-inline: auto; padding-inline-start: var(--gutter); }
     .khung-ben { display: grid; align-content: start; gap: var(--s-sm); position: sticky; inset-block-start: var(--header-h); align-self: start;
       max-block-size: calc(100dvh - var(--header-h)); overflow: hidden auto; padding-block: var(--s-md); }
-    .khung-noi .hai-cot { grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.5rem; }
+    .khung-noi .hai-cot { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: var(--s-xl); }
+    /* Trang một tấm (nhật ký, thành viên…) không kéo giãn hết khung; đứng sát trái để mép trái không đổi giữa các trang. */
+    .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 64rem; margin-inline: 0; }
     .khung-ben .bell-bar .wrap { justify-content: flex-start; padding-inline: 0; }
     .khung-noi { min-inline-size: 0; }
     .khung-noi .bell-bar, .khung-noi .tab-cong, .khung-cong .co-thanh-ben { display: none; }
@@ -786,6 +790,10 @@
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
   /* Giữ sẵn một dòng cho «Đã lưu nháp», để danh sách không nhảy xuống khi máy tự lưu. */
   .reg-luu { min-block-size: 1lh; }
+  /* BT9: «đã nộp» và «chưa gửi» chung một ô, ô cao theo câu dài hơn. */
+  .reg-tt { display: grid; }
+  .reg-tt > * { grid-area: 1 / 1; }
+  .reg-tt-giu { visibility: hidden; }
   .reg-step { display: grid; gap: var(--s-sm); }
   .reg-step h2 { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .notice-info { background: var(--surface-2); }
@@ -894,6 +902,9 @@
   .bar-bao .is-ok { color: var(--ok); }
   .bar-bao .is-loi { color: var(--danger); }
   .action-bar .btn { flex: 1 1 0; min-width: 0; max-width: 20rem; padding-inline: var(--s-xs); }
+  /* BT9: nút Nộp lại đứng cạnh câu «chưa gửi», trên hàng riêng, nên Quay lại và Tiếp tục không dời chỗ. */
+  .bar-chua-gui { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-xs) var(--s-sm); }
+  .action-bar .bar-chua-gui .btn { flex: none; }
   .figure-line { font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
   .table-wrap { overflow-x: auto; }
   .progress-table { width: 100%; border-collapse: collapse; font-feature-settings: "tnum" 1, "lnum" 1; }
@@ -1044,6 +1055,8 @@
      Không dùng cho trang chỉ có một câu ở cột chính, hay bảng rộng cần cả bề ngang. */
   .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border); }
   .cot-chinh, .cot-phu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; min-inline-size: 0; }
+  /* Địa chỉ email dài («Tài khoản: …») xuống dòng trong cột, không tràn ra ngoài. */
+  .cot-phu > p { overflow-wrap: anywhere; }
   .hai-cot .section { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem 0; }
   .cot-chinh > .section:first-child, .cot-phu > .section:first-child { padding-block-start: 0; border-block-start: 0; }
   .hai-cot .hang-gap-ds { max-inline-size: none; }
