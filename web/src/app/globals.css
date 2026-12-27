@@ -208,7 +208,7 @@
   /* ---------- Footer ---------- */
   /* BT4 (Truong, 2026-12-27, theo ảnh mẫu): dấu hiệu và một câu bên trái, các cột có tên, vạch mảnh, rồi dải đồi bằng màu của ClubMatch.
      Chữ chỉ nằm trên nền phẳng hoặc nền ấm rất nhạt; dải đồi nằm riêng bên dưới, không bao giờ chui sau chữ. */
-  .site-footer { margin-block-start: var(--s-2xl); background: linear-gradient(var(--surface-2) 40%, var(--selected)); border-block-start: 1px solid var(--border); padding-block-start: var(--s-xl); }
+  .site-footer { margin-block-start: var(--s-2xl); background: linear-gradient(color-mix(in oklab, var(--brand) 9%, var(--surface-2)) 40%, var(--selected)); border-block-start: 1px solid var(--border); padding-block-start: var(--s-xl); }
   .chan { display: grid; gap: var(--s-xl) var(--s-lg); padding-block-end: var(--s-lg); }
   .chan-hieu { display: grid; gap: var(--s-xs); align-content: start; justify-items: start; }
   .chan-cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: start; }
