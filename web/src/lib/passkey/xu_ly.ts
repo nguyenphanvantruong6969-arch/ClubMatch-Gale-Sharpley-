@@ -10,7 +10,7 @@ import {
 import type { SqlDichVu } from "../db/admin";
 import type { Kq } from "../db/rest";
 import { ghiSuKien, type SuKienBaoMat } from "../bao_mat/nhat_ky_bao_mat";
-import { bamMaDuPhong, chuanMa, sha256Hex, taoMaDuPhong } from "./bi_mat";
+import { bamMaDuPhong, chuanMa, sha256Hex, taoMaDuPhong, taoMotMa } from "./bi_mat";
 
 export interface NguCanh {
   uid: string;
@@ -27,7 +27,7 @@ export interface KhoaLuu {
   id: string; ten: string; loai: "thiet_bi" | "dong_bo"; tao_luc: string; dung_luc: string | null;
   credential_id: string; transports: AuthenticatorTransportFuture[]; public_key: string; counter: number;
 }
-export interface TrangThai { can_bo: boolean; bat_buoc?: boolean; da_xac_nhan: boolean; so_ma_con: number; khoa: KhoaLuu[] }
+export interface TrangThai { can_bo: boolean; bat_buoc?: boolean; da_xac_nhan: boolean; da_nhap_ma?: boolean; so_ma_con: number; khoa: KhoaLuu[] }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const that = (code: string): Kq<never> => ({ ok: false, data: null, errors: [{ code, params: {} }] });
@@ -50,10 +50,12 @@ async function ganPhien<T>(c: NguCanh, r: Kq<T>): Promise<Kq<T>> {
   return r;
 }
 
+const TU_CHOI = new Set(["pk_can_xac_nhan", "khong_du_quyen", "pk_ngoai_truong", "pk_khong_tu_cap"]);
+
 /** ASVS 16.3: mỗi lần thêm, gỡ, xác nhận, dùng mã đều vào nhật ký sự kiện (không khoá, không mã, không lời thách). */
-function ghi<T>(c: NguCanh, suKien: SuKienBaoMat, r: Kq<T>): Kq<T> {
+function ghi<T>(c: NguCanh, suKien: SuKienBaoMat, r: Kq<T>, duong = "/passkey"): Kq<T> {
   const lyDo = r.ok ? undefined : r.errors[0]?.code;
-  ghiSuKien(suKien, r.ok ? "thanh_cong" : lyDo === "pk_can_xac_nhan" ? "tu_choi" : "that_bai", { uid: c.uid, lyDo, duong: "/passkey" });
+  ghiSuKien(suKien, r.ok ? "thanh_cong" : TU_CHOI.has(lyDo ?? "") ? "tu_choi" : "that_bai", { uid: c.uid, lyDo, duong });
   return r;
 }
 
@@ -169,6 +171,36 @@ export async function dungMa(c: NguCanh, ma: unknown): Promise<Kq<null>> {
   // Mã sai dạng cũng tính một lần thử ở SQL, để không dò được dạng mã miễn phí.
   return ghi(c, "dung_ma_khoi_phuc",
     await ganPhien(c, await goi<null>(c, "pk_dung_ma", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32))));
+}
+
+/** Mã đăng ký do quản trị của trường cấp: chỉ mở đường thêm passkey đầu tiên ở phiên này. Sai dạng cũng tính một lần thử. */
+export async function dungMaDangKy(c: NguCanh, ma: unknown): Promise<Kq<null>> {
+  const m = typeof ma === "string" ? chuanMa(ma) : null;
+  return ghi(c, "dung_ma_dang_ky", await goi<null>(c, "pk_dung_ma_dang_ky", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32)));
+}
+
+const DUONG_TRUONG = "/a/[org]/passkey";
+export const MUC = ["tat", "quan_tri", "can_bo"] as const;
+export type Muc = (typeof MUC)[number];
+export interface NguoiTruong { id: string; ten: string; email: string; quan_tri: boolean; toi: boolean; so_khoa: number; ma_het_luc: string | null }
+export interface TrangTruong { bat: boolean; pham_vi: "quan_tri" | "can_bo"; nguoi: NguoiTruong[] }
+
+/** Quyền (quản trị của đúng trường, phiên đã xác nhận bằng passkey) do hàm SQL kiểm, ở cả ba lời gọi dưới đây. */
+export const docTruong = (c: NguCanh, org: string): Promise<Kq<TrangTruong>> =>
+  UUID.test(org) ? goi<TrangTruong>(c, "pk_doc_truong", c.uid, c.phien, org) : Promise.resolve(that("du_lieu_sai"));
+
+export async function batTruong(c: NguCanh, org: string, muc: unknown): Promise<Kq<null>> {
+  if (!UUID.test(org) || !MUC.includes(muc as Muc)) return that("du_lieu_sai");
+  return ghi(c, "doi_buoc_hai_truong", await goi<null>(c, "pk_bat_truong", c.uid, c.phien, org, muc !== "tat", muc === "quan_tri" ? "quan_tri" : "can_bo"), DUONG_TRUONG);
+}
+
+/** Trả mã đăng ký đúng một lần; CSDL giữ băm gắn với người nhận. `datLai` thì bỏ mọi passkey cũ của người đó trước. */
+export async function capMa(c: NguCanh, org: string, nguoi: string, datLai: boolean): Promise<Kq<string>> {
+  if (!UUID.test(org) || !UUID.test(nguoi)) return that("du_lieu_sai");
+  const ma = taoMotMa();
+  const r = ghi(c, datLai ? "dat_lai_passkey" : "cap_ma_passkey",
+    await goi<null>(c, "pk_cap_ma", c.uid, c.phien, org, nguoi, bamMaDuPhong(nguoi.toLowerCase(), chuanMa(ma)!), datLai), DUONG_TRUONG);
+  return r.ok ? xong(ma) : (r as Kq<never>);
 }
 
 export const dongPhien = (c: NguCanh, token: string): Promise<Kq<null>> => goi<null>(c, "pk_dong_phien", c.uid, sha256Hex(token));

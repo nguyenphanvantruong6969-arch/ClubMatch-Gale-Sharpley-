@@ -582,6 +582,10 @@
   .small { font-size: var(--fs-label); }
   .list-rows { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
   .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-sm); align-items: center; padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
+  /* PK1: phần mở ra dưới một hàng (câu hỏi lại, mã vừa cấp, câu lỗi) chiếm trọn dòng. */
+  .list-row > .hang-day { flex-basis: 100%; }
+  .hang-day > p { margin-block: 0 var(--s-xs); }
+  .chon-muc { display: grid; gap: var(--s-xs); margin: 0; padding: 0; border: 0; }
   .form-row { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: flex-end; margin-block: var(--s-md); }
   /* SP2 lô C: hàng đứng ngay trong trang đã có khoảng cách của trang, không cộng thêm lề. */
   .page.portal > .form-row { margin-block: 0; }

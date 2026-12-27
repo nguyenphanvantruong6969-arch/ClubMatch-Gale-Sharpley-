@@ -1,7 +1,7 @@
 import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { useTranslations } from "@/i18n/dich";
-import { redirect } from "@/i18n/navigation";
+import { getPathname, redirect } from "@/i18n/navigation";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import Passkey, { type KhoaHien } from "@/components/passkey/Passkey";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -26,6 +26,8 @@ export default async function Page() {
   const c = await nguCanhPasskey();
   const t = c ? await docTrangThai(c) : null;
   if (t?.data && !t.data.can_bo) notFound();
+  // Trường đã bật mà phiên chưa qua bước hai: trang xác nhận có cả ô nhập mã đăng ký cho người chưa có passkey.
+  if (t?.data?.bat_buoc && !t.data.da_xac_nhan) return redirect({ href: { pathname: "/confirm", query: { ve: getPathname({ href: "/passkeys", locale }) } }, locale });
   const fmt = ngayGio(locale, { dateStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const khoa: KhoaHien[] | null = t?.data
     ? t.data.khoa.map((k) => ({ id: k.id, ten: k.ten, loai: k.loai, tu: fmt(k.tao_luc), dung: k.dung_luc ? fmt(k.dung_luc) : null }))

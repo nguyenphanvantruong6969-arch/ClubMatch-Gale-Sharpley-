@@ -104,10 +104,47 @@ function thuCapLaiMa(trangChu: string): { tieuDe: string; van: string; html: str
   return { tieuDe: "Mã đăng nhập ClubMatch vừa được cấp lại", van: dong.join("\n"), html };
 }
 
+/** PK1 (ASVS 6.3.7): passkey của tài khoản vừa thay đổi. Mỗi loại một câu tiếng Việt, một câu tiếng Anh. */
+const PASSKEY: Record<string, { tieuDe: string; vi: string; en: string }> = {
+  passkey_them: {
+    tieuDe: "Tài khoản ClubMatch vừa có thêm passkey",
+    vi: "Tài khoản ClubMatch của địa chỉ này vừa được thêm một passkey. Nếu chủ tài khoản không làm việc đó, hãy báo ngay cho quản trị của trường.",
+    en: "A passkey was just added to the ClubMatch account of this address. If the account owner did not do this, tell a school administrator right away.",
+  },
+  passkey_go: {
+    tieuDe: "Một passkey vừa được gỡ khỏi tài khoản ClubMatch",
+    vi: "Một passkey vừa được gỡ khỏi tài khoản ClubMatch của địa chỉ này. Nếu chủ tài khoản không làm việc đó, hãy báo ngay cho quản trị của trường.",
+    en: "A passkey was just removed from the ClubMatch account of this address. If the account owner did not do this, tell a school administrator right away.",
+  },
+  passkey_ma: {
+    tieuDe: "Một mã khôi phục của tài khoản ClubMatch vừa được dùng",
+    vi: "Một mã khôi phục vừa được dùng để xác nhận tài khoản ClubMatch của địa chỉ này. Nếu chủ tài khoản không dùng mã, hãy báo ngay cho quản trị của trường.",
+    en: "A recovery code was just used to confirm the ClubMatch account of this address. If the account owner did not use one, tell a school administrator right away.",
+  },
+  passkey_ma_dang_ky: {
+    tieuDe: "Nhà trường vừa cấp mã đăng ký passkey",
+    vi: "Nhà trường vừa cấp mã đăng ký passkey cho tài khoản ClubMatch của địa chỉ này. Nếu chủ tài khoản không yêu cầu mã, hãy hỏi quản trị của trường.",
+    en: "The school just issued a passkey enrolment code for the ClubMatch account of this address. If the account owner did not ask for it, check with a school administrator.",
+  },
+  passkey_dat_lai: {
+    tieuDe: "Passkey của tài khoản ClubMatch vừa được đặt lại",
+    vi: "Passkey của tài khoản ClubMatch của địa chỉ này vừa được đặt lại, nên passkey và mã khôi phục cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy báo ngay cho quản trị của trường.",
+    en: "The passkeys of the ClubMatch account of this address were just reset, so the old passkeys and recovery codes no longer work. If the account owner did not ask for this, tell a school administrator right away.",
+  },
+};
+
+function thuPasskey(c: { tieuDe: string; vi: string; en: string }, trangChu: string): { tieuDe: string; van: string; html: string } {
+  const lienKet = `${trangChu}/passkey`;
+  const html = ["Xin chào,", c.vi].map((d) => `<p>${thoatHtml(d)}</p>`).join("")
+    + `<p>Trang Passkey: <a href="${thoatHtml(lienKet)}">${thoatHtml(lienKet)}</a></p><br><p>${thoatHtml(c.en)}</p>`;
+  return { tieuDe: c.tieuDe, van: ["Xin chào,", "", c.vi, `Trang Passkey: ${lienKet}`, "", c.en].join("\n"), html };
+}
+
 /** Nội dung thư (tiếng Việt, kèm một dòng tiếng Anh). Chỉ có tên học kỳ, tên trường, giờ đóng và liên kết về cổng học sinh. */
 export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
   if (t.kind === "cach_dang_nhap_moi") return thuCachMoi(t, trangChu);
   if (t.kind === "cap_lai_ma") return thuCapLaiMa(trangChu);
+  if (Object.hasOwn(PASSKEY, t.kind)) return thuPasskey(PASSKEY[t.kind], trangChu);
   const hocKy = motDong(t.term_name, 120) || "học kỳ này";
   const truong = motDong(t.org_name, 120);
   const han = gioHan(t.closes_at);

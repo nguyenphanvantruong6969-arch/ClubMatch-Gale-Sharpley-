@@ -143,6 +143,7 @@ const KHONG_QUA_BIEU: Record<string, string> = {
   batDauDangKyAction: "rieng", hoanTatDangKyAction: "rieng", batDauXacNhanAction: "rieng", hoanTatXacNhanAction: "rieng",
   doiTenAction: "rieng", goKhoaAction: "rieng", taoMaAction: "rieng", dungMaAction: "rieng",
   xacNhanPhienBatDauAction: "rieng", xacNhanPhienHoanTatAction: "rieng", xacNhanPhienBangMaAction: "rieng",
+  nhapMaDangKyAction: "rieng", themKhoaDauBatDauAction: "rieng", themKhoaDauHoanTatAction: "rieng", doiMucAction: "rieng", capMaDangKyAction: "rieng",
 };
 
 async function moiAction() {

@@ -10,6 +10,7 @@ const GIO = 3_600_000;
 const HAN_GIO: Readonly<Record<string, number>> = {
   nhac_han_6h: 6, nhac_han_48h: 48, moi_vao_clb: 48,
   vang_canh_bao: Infinity, phu_huynh_lien_ket: Infinity, dang_nhap_thiet_bi_moi: Infinity, cach_dang_nhap_moi: Infinity, cap_lai_ma: Infinity,
+  passkey_them: Infinity, passkey_go: Infinity, passkey_ma: Infinity, passkey_ma_dang_ky: Infinity, passkey_dat_lai: Infinity,
 };
 export type NhomThongBao = "quanTrong" | "homNay" | "truocDo";
 

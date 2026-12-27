@@ -16,12 +16,12 @@ const CHU = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 export const SO_MA = 10;
 const DAI_MA = 16; // 80 bit
 
-export function taoMaDuPhong(): string[] {
-  return Array.from({ length: SO_MA }, () => {
-    const s = Array.from({ length: DAI_MA }, () => CHU[randomInt(CHU.length)]).join("");
-    return s.match(/.{4}/g)!.join("-");
-  });
+/** Một mã 80 bit, viết thành bốn nhóm: mã khôi phục và mã đăng ký dùng chung một dạng. */
+export function taoMotMa(): string {
+  const s = Array.from({ length: DAI_MA }, () => CHU[randomInt(CHU.length)]).join("");
+  return s.match(/.{4}/g)!.join("-");
 }
+export const taoMaDuPhong = (): string[] => Array.from({ length: SO_MA }, taoMotMa);
 
 /** Bỏ gạch, khoảng trắng, đổi chữ dễ nhầm; sai độ dài thì null. */
 export function chuanMa(ma: string): string | null {
