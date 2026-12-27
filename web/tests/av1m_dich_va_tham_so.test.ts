@@ -48,3 +48,13 @@ describe("AV1: tham số lặp và khoá lạ trên địa chỉ (ASVS 15.3.6, 1
     expect(({} as Record<string, unknown>).bi).toBeUndefined();
   });
 });
+
+describe("AV1: mã mời và mã phụ huynh không đọc từ chuỗi truy vấn (ASVS 14.2.1)", () => {
+  it("trang Tham gia và Phụ huynh không lấy `ma` từ địa chỉ; dán liên kết cũ vào ô vẫn ra mã", async () => {
+    for (const p of ["src/app/[locale]/join/page.tsx", "src/app/[locale]/parent/page.tsx"]) {
+      expect(readFileSync(p, "utf8"), p).not.toMatch(/sp\.ma\b|mot\("ma"\)|searchParams[^\n]*\bma\b/);
+    }
+    const { chuanHoaMaMoi } = await import("../src/lib/thanh_vien/ma_moi");
+    expect(chuanHoaMaMoi("https://x.vn/join?ma=ABCDE12345")).toBe("ABCDE12345");
+  });
+});

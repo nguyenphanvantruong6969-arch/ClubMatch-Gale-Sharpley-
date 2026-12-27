@@ -87,4 +87,4 @@ Cách giữ an toàn cho người tải về:
 - Không có quét mã độc. CSV và JSON được phân tích thành dữ liệu, không lưu nguyên tệp.
 
 ## Test giữ việc kiểm đầu vào (ASVS 2.2.1)
-`web/tests/av1l_dau_vao.test.ts` gọi mọi server action với từng ô sai dạng và ghi lại những gì gửi tới Data API. Chỉ các ô trong danh sách `DI_NGUYEN` (chữ tự do, ngày giờ, mã câu hỏi) được đi nguyên xuống hàm SQL. Thêm action, ô chữ hay route mới mà chưa khai thì test đỏ. Trang (`params`, `searchParams`) chưa được test này dò: trang chỉ đọc, sau cổng vai và RLS.
+`web/tests/av1l_dau_vao.test.ts` gọi mọi server action với từng ô sai dạng và ghi lại những gì gửi tới Data API. Chỉ các ô trong danh sách `DI_NGUYEN` (chữ tự do, ngày giờ, mã câu hỏi) được đi nguyên xuống hàm SQL. Thêm action, ô chữ hay route mới mà chưa khai thì test đỏ. Trang có `params` hay `searchParams` do `web/tests/av1p_trang.test.ts` dò theo cùng cách.
