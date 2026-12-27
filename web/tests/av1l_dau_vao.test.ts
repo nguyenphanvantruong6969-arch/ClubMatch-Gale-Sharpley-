@@ -44,6 +44,8 @@ vi.mock("@/lib/auth/phien", async () => {
     emailTrongToken: () => "a@b.vn",
   };
 });
+// Phiên vừa đăng nhập: việc đòi đăng nhập lại có test riêng (av2c_dang_nhap_lai).
+vi.mock("@/lib/auth/vua_dang_nhap", () => ({ chanPhienCu: async () => null }));
 vi.mock("@/lib/db/admin", () => ({
   sqlDichVu: () => async (q: unknown, p?: unknown) => { gui.push(`SQL ${JSON.stringify(p ?? [])}`); return [{ kq: { ok: true, data: {}, errors: [] } }]; },
 }));

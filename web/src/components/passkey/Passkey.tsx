@@ -10,6 +10,7 @@ import {
 import NutGui from "@/components/ui/NutGui";
 import Field from "@/components/ui/Field";
 import { useTranslations } from "@/i18n/dich";
+import { Link } from "@/i18n/navigation";
 import type { Kq } from "@/lib/db/rest";
 import { maLoi, TRANG_CU, trongHop } from "./loi";
 
@@ -23,6 +24,7 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
   const [ten, setTen] = useState("");
   const [ma, setMa] = useState("");
   const [sua, setSua] = useState<{ id: string; kieu: "ten" | "go"; ten: string } | null>(null);
+  const [daDoi, setDaDoi] = useState(false);
   const [maMoi, setMaMoi] = useState<string[] | null>(null);
   const coKhoa = khoa.length > 0;
   const duocSua = !coKhoa || daXacNhan;
@@ -46,7 +48,7 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
     const o = await batDauDangKyAction();
     if (!o.ok || !o.data) return o;
     return hoanTatDangKyAction(await trongHop(startRegistration({ optionsJSON: o.data })), ten);
-  }, () => setTen(""));
+  }, () => { setTen(""); setDaDoi(true); });
 
   const xacNhan = () => chay("xacNhan", async () => {
     const o = await batDauXacNhanAction();
@@ -56,7 +58,9 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
 
   return (
     <div>
-      {loi && <p className="field-error" role="alert">{t.giu(t.has(`loi.${loi}`) ? `loi.${loi}` : "loi.loi_chung")}</p>}
+      {loi && <p className="field-error" role="alert">{t.giu(t.has(`loi.${loi}`) ? `loi.${loi}` : "loi.loi_chung")}{loi === "can_dang_nhap_lai" && <> <Link href="/sign-out">{t.giu("toiDangXuat")}</Link></>}</p>}
+      {/* AV2 (ASVS 7.4.3): vừa thêm hay gỡ passkey thì mời xem và đóng các phiên khác. */}
+      {daDoi && !loi && <p className="note" role="status">{t.giu("daDoi")} <Link href="/sessions">{t.giu("xemPhien")}</Link></p>}
 
       {coKhoa && !daXacNhan && (
         <section className="auth-block">
@@ -99,7 +103,7 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
                 <div>
                   <p>{t.giu(khoa.length === 1 ? "goCuoi" : "goHoi")}</p>
                   <p className="row-actions">
-                    <NutGui type="button" className="btn btn-secondary" dang={dang === "go"} onClick={() => void chay("go", () => goKhoaAction(k.id), () => { setSua(null); setMaMoi(null); })}>{t.giu("goChac")}</NutGui>
+                    <NutGui type="button" className="btn btn-secondary" dang={dang === "go"} onClick={() => void chay("go", () => goKhoaAction(k.id), () => { setSua(null); setMaMoi(null); setDaDoi(true); })}>{t.giu("goChac")}</NutGui>
                     <button type="button" className="link-btn" onClick={() => setSua(null)}>{t.giu("thoi")}</button>
                   </p>
                 </div>

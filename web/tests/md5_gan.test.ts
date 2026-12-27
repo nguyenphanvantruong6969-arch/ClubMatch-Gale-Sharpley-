@@ -25,7 +25,7 @@ describe("MD5 gắn Google", () => {
     expect(await lienKetGoogle({ ...A, fetcher: vi.fn(async () => { throw new Error("mạng"); }) as never })).toEqual({ loi: "loi_chung" });
   });
   it("gợi ý chỉ hiện khi vừa vào bằng mã, có ở cả cổng học sinh và giáo viên; không đụng mật khẩu (mã vẫn dùng được)", () => {
-    expect(readFileSync("src/components/vao/GoiYGan.tsx", "utf8")).toContain('!== "1") return null');
+    expect(readFileSync("src/components/vao/GoiYGan.tsx", "utf8")).toContain('if (buoc !== "xong" && buoc !== "1") return null');
     for (const p of ["src/app/[locale]/s/[org]/layout.tsx", "src/app/[locale]/t/[org]/layout.tsx"]) {
       expect(readFileSync(p, "utf8")).toContain("<GoiYGan");
     }

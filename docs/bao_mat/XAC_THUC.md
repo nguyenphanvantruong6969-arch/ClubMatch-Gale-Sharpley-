@@ -41,7 +41,7 @@ Không đường nào được bỏ qua RLS. Không có đường đăng nhập 
 - Tuổi tối đa 30 ngày, hết hạn sau 7 ngày không dùng (`web/src/lib/auth/han_phien.ts`, việc chạy theo lịch xoá phiên quá hạn). Lịch chạy hằng ngày và hằng giờ nên phiên có thể sống quá hạn tới lần chạy kế tiếp.
 - Token gửi kèm lời gọi dữ liệu sống khoảng 15 phút; đóng phiên có hiệu lực hẳn sau tối đa chừng đó.
 - Lệch so với NIST SP 800-63B, bản 3 (AAL1 đăng nhập lại mỗi 30 ngày; AAL2 mỗi 12 giờ và sau 30 phút không dùng): ClubMatch đặt theo mức AAL1 cho mọi vai, vì dùng theo đợt đăng ký ngắn trên máy cá nhân. Quản trị trường chưa có hạn chặt hơn; đây là rủi ro còn lại.
-- Số phiên song song: không giới hạn. Người dùng xem và đóng phiên ở trang "Phiên đang mở" (phải vừa đăng nhập trong 15 phút).
+- Số phiên song song: không giới hạn. Người dùng xem và đóng phiên ở trang "Phiên đang mở" (phải vừa đăng nhập trong 15 phút). Gắn Google hay thêm passkey đầu tiên cũng cần vậy, và xong thì có lời mời đóng các phiên khác. Thao tác rất nhạy cảm của quản trị và phụ huynh cần đăng nhập trong 60 phút (danh sách ở `PHAN_QUYEN.md`).
 - Liên kết với nhà cung cấp (Google, Microsoft): họ chỉ xác nhận danh tính lúc đăng nhập. Phiên ClubMatch do Neon Auth tạo, độc lập với phiên ở nhà cung cấp: đăng xuất Google không đăng xuất ClubMatch, đăng xuất ClubMatch không đăng xuất Google. Ứng dụng không yêu cầu đăng nhập lại ở nhà cung cấp theo chu kỳ; lần đăng nhập mới xảy ra khi phiên ClubMatch hết hạn.
 - Cấp lại mã cá nhân hoặc thu hồi mã: phiên cũ bị xoá ngay trong cơ sở dữ liệu.
 

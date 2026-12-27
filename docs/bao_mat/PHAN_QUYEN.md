@@ -83,13 +83,27 @@ Người đăng nhập chỉ ghi trực tiếp được các cột sau; cột kh
 | Địa chỉ IP (dạng băm) khi vào bằng mã | sai từ 3 lần mỗi giờ; từ 100 lần | đòi Turnstile; chỉ tra khi đã qua Turnstile |
 | Tổng số lần sai toàn hệ thống | từ 1000 mỗi giờ | đòi Turnstile |
 | Thiết bị đã từng vào (cookie ngẫu nhiên) | thiết bị mới | cho vào, gửi thông báo |
-| Tuổi phiên | quá 15 phút từ lúc đăng nhập | không cho xem và đóng phiên, phải đăng nhập lại |
+| Tuổi phiên | quá 15 phút từ lúc đăng nhập | không cho xem và đóng phiên, gắn Google, thêm passkey đầu tiên; phải đăng nhập lại |
+| Tuổi phiên | quá 60 phút từ lúc đăng nhập | không cho làm các thao tác rất nhạy cảm (mục dưới); phải đăng nhập lại |
 | Phiên | quá 30 ngày hoặc 7 ngày không dùng | xoá |
 | Nguồn yêu cầu | khác trang của ứng dụng | từ chối (route ghi dùng cookie) |
 | Chế độ chỉ đọc | bật | từ chối mọi lệnh ghi |
 | Mở khoá khẩn của quản trị nền tảng | có lý do, còn hạn giờ | cho đọc dữ liệu một trường |
 
 Không dùng vị trí địa lý, giờ trong ngày hay loại thiết bị để quyết định quyền.
+
+## Thao tác rất nhạy cảm (ASVS 7.5.3)
+Đủ quyền rồi vẫn phải đăng nhập trong 60 phút gần nhất. Máy chủ hỏi thẳng dịch vụ đăng nhập (`web/src/lib/auth/vua_dang_nhap.ts`), không đọc được phiên thì từ chối.
+
+| Thao tác | Vì sao |
+|---|---|
+| Yêu cầu xoá dữ liệu một học sinh (quản trị, phụ huynh) | ẩn ngay, sau 30 ngày không lấy lại được |
+| Phát hay cấp lại mã đăng nhập cá nhân | người cầm mã vào được tài khoản của người khác |
+| Tạo mã mời phụ trách, chủ nhiệm; đặt tên miền tự duyệt | mở quyền xem dữ liệu học sinh |
+| Đóng phiên của người khác hoặc cả trường | làm gián đoạn cả trường |
+| Duyệt trường, mở khoá khẩn, chế độ chỉ đọc (quản trị nền tảng) | tạo quản trị trường, xem dữ liệu một trường, dừng mọi lệnh ghi |
+
+Việc rút lại hoặc siết lại (huỷ yêu cầu xoá, xoá mã mời, đóng mở khoá, từ chối đơn) không cần, để lúc gấp làm được ngay. Lần kiểm nằm ở máy chủ web: hàm SQL vẫn chỉ kiểm vai, nên người gọi thẳng Data API bằng token còn hạn không bị hỏi tuổi phiên (token sống khoảng 15 phút).
 
 ## Đọc theo trường dữ liệu cá nhân (ASVS 8.1.2)
 Đọc trực tiếp từ bảng: ai đọc được dòng thì đọc mọi cột của dòng, trừ `ma_dang_nhap` và `yeu_cau_xoa` (nêu trên). Qua hàm SQL, mỗi hàm chỉ trả các trường của màn nó phục vụ. Luật chính cho dữ liệu gắn với tên:
