@@ -215,3 +215,16 @@ describe("DM1 giao diện đêm: mặt phẳng, bậc chữ, hình trang trí", 
     for (const bang of [sang, dem]) expect(tuongPhan(giai(bang, chu), giai(bang, "--dang-lam"))).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// Truong, 2026-12-27: đĩa đất nung đầu trang chủ phải đọc được ngay, thẻ tách rõ khỏi đĩa, ở cả hai giao diện.
+describe("DM1 logo mở đầu: chữ rõ, thẻ tách khỏi đĩa", () => {
+  const BANG = [["sáng", sang], ["đêm", dem]] as const;
+  it.each(BANG)("%s: thẻ trên đĩa ≥ 4.5:1", (_, b) => {
+    expect(tuongPhan(giai(b, "--logo-the"), giai(b, "--logo-dia"))).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(BANG)("%s: chữ trên thẻ ≥ 7:1, thẻ được chọn ≥ 7:1, chữ phụ và số ≥ 4.5:1", (_, b) => {
+    expect(tuongPhan(giai(b, "--logo-chu"), giai(b, "--logo-the"))).toBeGreaterThanOrEqual(7);
+    expect(tuongPhan(giai(b, "--logo-chon-chu"), giai(b, "--logo-chon"))).toBeGreaterThanOrEqual(7);
+    for (const t of ["--logo-phu", "--logo-so"]) expect(tuongPhan(giai(b, t), giai(b, "--logo-the")), t).toBeGreaterThanOrEqual(4.5);
+  });
+});

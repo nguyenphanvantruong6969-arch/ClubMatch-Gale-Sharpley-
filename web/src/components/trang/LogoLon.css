@@ -3,23 +3,23 @@
 @layer components {
   .logo-lon { position: relative; inline-size: 100%; max-inline-size: 30rem; aspect-ratio: 1; container-type: inline-size; }
   .logo-lon svg { display: block; inline-size: 100%; block-size: 100%; }
-  .ll-nen { fill: var(--hinh-lon); }
+  .ll-nen { fill: var(--logo-dia); }
   .ll-vuong { fill: var(--hinh-dam); }
   .ll-tron { fill: var(--hinh-nhat); }
-  .logo-lon .ll-tia { fill: var(--surface-raised); stroke: var(--surface-raised); stroke-width: 2.5; }
-  .logo-lon .ll-tia.la-chon { fill: var(--text); stroke: var(--text); stroke-width: 8; }
+  .logo-lon .ll-tia { fill: var(--logo-the); stroke: var(--logo-the); stroke-width: 3; }
+  .logo-lon .ll-tia.la-chon { fill: var(--logo-chon); stroke: var(--logo-chon); stroke-width: 8; }
   .ll-clb {
     position: absolute; translate: -50% -50%; padding: 0.25rem 0.75rem; border-radius: var(--r-sm);
-    background: var(--surface-raised); color: var(--text); font-size: var(--fs-label); font-weight: 600; line-height: 1.4; white-space: nowrap;
+    background: var(--logo-the); color: var(--logo-chu); font-size: var(--fs-body); font-weight: 600; line-height: 1.4; white-space: nowrap;
   }
-  .ll-clb.la-chon { background: var(--text); color: var(--surface-raised); }
+  .ll-clb.la-chon { background: var(--logo-chon); color: var(--logo-chon-chu); outline: 2px solid var(--logo-the); }
   .ll-phieu {
     position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; display: grid; gap: 0.125rem;
-    padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); background: var(--surface-raised); white-space: nowrap;
+    padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); background: var(--logo-the); color: var(--logo-chu); white-space: nowrap;
   }
-  .ll-phieu > span { color: var(--text-2); font-size: var(--fs-label); }
+  .ll-phieu > span { color: var(--logo-phu); font-size: var(--fs-label); }
   .ll-phieu b { display: flex; gap: var(--s-xs); font-size: var(--fs-body); font-weight: 600; }
-  .ll-phieu i { color: var(--action); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ll-phieu i { color: var(--logo-so); font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
   @container (max-width: 21rem) {
     .ll-clb { padding-inline: 0.5rem; }
     .ll-phieu { padding: var(--s-xs) var(--s-sm); }

@@ -67,6 +67,14 @@
   --cham-xep:         var(--ok);           /* nhiều chấm «đã có chỗ» cùng lúc */
   --noi:              var(--surface-raised);   /* lớp nổi trên tờ: trình đơn, thông báo nổi, bảng cookie */
   --khung:            var(--surface-3);        /* vạch của khung chờ */
+  /* Logo mở ra ở đầu trang chủ (Truong, 2026-12-27: chữ rõ, thẻ tách khỏi đĩa). Thẻ sáng trên đĩa đậm ở cả hai giao diện. */
+  --logo-dia:         var(--action);
+  --logo-the:         var(--surface-raised);
+  --logo-chu:         var(--text);
+  --logo-phu:         var(--text-2);
+  --logo-so:          var(--action);
+  --logo-chon:        var(--text);
+  --logo-chon-chu:    var(--surface-raised);
   --scrim:            oklch(0.2252 0.0051 39.4 / 0.45);
   --ink-tint:         oklch(0.2252 0.0051 39.4 / 0.08);   /* nền rê chuột của nút viền, bóng nhẹ */
   --press:            oklch(0.2252 0.0051 39.4 / 0.10);   /* PX28: lớp phủ khi đang bấm (bam.css) */
@@ -152,6 +160,13 @@
   --cham-xep:       oklch(0.620 0.075 155);
   --noi:            var(--surface-3);
   --khung:          var(--tonal);
+  --logo-dia:       var(--hinh-lon);
+  --logo-the:       oklch(0.890 0.015 70);
+  --logo-chu:       var(--c-surface);
+  --logo-phu:       oklch(0.400 0.015 50);
+  --logo-so:        oklch(0.470 0.130 40);
+  --logo-chon:      var(--c-surface);
+  --logo-chon-chu:  var(--c-on-surface);
   --on-action:      var(--c-surface);
   --action-edge:    oklch(0.600 0.110 42);
   --scrim:          oklch(0 0 0 / 0.6);
