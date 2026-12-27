@@ -209,7 +209,7 @@
     "loiIch": {
       "title": "What schools get",
       "chinh": {
-        "term": "The whole school in one go",
+        "term": "All placed in one go",
         "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>no student is affected</b>."
       },
       "lyDo": {
@@ -275,7 +275,7 @@
       "body": "Submit and see why."
     },
     "truong": {
-      "title": "Place a whole school",
+      "title": "Try a whole school",
       "body": "This is a simulated school. Each column is a club and each dot is a student.",
       "how": "Read how it works",
       "more": "Change scores and choices"
@@ -534,7 +534,7 @@
     "scenarios": {
       "co-ban": {
         "name": "Basic",
-        "desc": "8 students and 3 clubs. The Robotics club has an entry test."
+        "desc": "8 students, 3 clubs. Robotics has a test."
       },
       "bang-diem": {
         "name": "Equal scores",
@@ -3984,8 +3984,8 @@
     "tinhTrang": "{co} of {tong} have a code"
   },
   "vao": {
-    "title": "Sign in with your personal code",
-    "lede": "Type the code on the slip from your school, or scan the QR. No email needed.",
+    "title": "Use your personal code",
+    "lede": "Type the slip code or scan its QR. No email needed.",
     "nhan": "Code",
     "goiY": "16 characters, with or without dashes.",
     "dem": "{n}/{tong} characters typed.",
@@ -4472,7 +4472,7 @@
           "muc": [
             {
               "ten": "No race to sign up",
-              "noiDung": "Signing up early or late before the deadline makes no difference."
+              "noiDung": "Early or late before the deadline is the same."
             },
             {
               "ten": "A reason each time",
@@ -4480,7 +4480,7 @@
             },
             {
               "ten": "Class by class",
-              "noiDung": "Teachers see each class's forms and can remind students in time."
+              "noiDung": "Teachers see forms per class and remind in time."
             },
             {
               "ten": "Waiting list",
@@ -4528,7 +4528,7 @@
             },
             {
               "ten": "School invite",
-              "noiDung": "Sign in with email, enter the invite code and wait for the school to approve."
+              "noiDung": "Sign in by email, enter the code, await approval."
             }
           ]
         },
