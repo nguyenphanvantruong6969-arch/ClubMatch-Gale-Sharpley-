@@ -9,6 +9,7 @@ import {
 } from "@simplewebauthn/server";
 import type { SqlDichVu } from "../db/admin";
 import type { Kq } from "../db/rest";
+import { ghiSuKien, type SuKienBaoMat } from "../bao_mat/nhat_ky_bao_mat";
 import { bamMaDuPhong, chuanMa, sha256Hex, taoMaDuPhong } from "./bi_mat";
 
 export interface NguCanh {
@@ -49,6 +50,13 @@ async function ganPhien<T>(c: NguCanh, r: Kq<T>): Promise<Kq<T>> {
   return r;
 }
 
+/** ASVS 16.3: mỗi lần thêm, gỡ, xác nhận, dùng mã đều vào nhật ký sự kiện (không khoá, không mã, không lời thách). */
+function ghi<T>(c: NguCanh, suKien: SuKienBaoMat, r: Kq<T>): Kq<T> {
+  const lyDo = r.ok ? undefined : r.errors[0]?.code;
+  ghiSuKien(suKien, r.ok ? "thanh_cong" : lyDo === "pk_can_xac_nhan" ? "tu_choi" : "that_bai", { uid: c.uid, lyDo });
+  return r;
+}
+
 export const docTrangThai = (c: NguCanh): Promise<Kq<TrangThai>> => goi<TrangThai>(c, "pk_trang_thai", c.uid, c.phien);
 
 /** Tên khoá: bỏ ký tự điều khiển, tối đa 60 ký tự. */
@@ -77,6 +85,10 @@ export async function batDauDangKy(c: NguCanh): Promise<Kq<PublicKeyCredentialCr
 }
 
 export async function hoanTatDangKy(c: NguCanh, traLoi: RegistrationResponseJSON, ten: unknown): Promise<Kq<null>> {
+  return ghi(c, "them_passkey", await themKhoa(c, traLoi, ten));
+}
+
+async function themKhoa(c: NguCanh, traLoi: RegistrationResponseJSON, ten: unknown): Promise<Kq<null>> {
   const tenChuan = chuanTen(ten);
   if (!tenChuan) return that("pk_ten_khoa");
   const thach = await goi<string>(c, "pk_dung_thach", c.uid, c.phien, "dang_ky");
@@ -110,6 +122,10 @@ export async function batDauXacNhan(c: NguCanh): Promise<Kq<PublicKeyCredentialR
 }
 
 export async function hoanTatXacNhan(c: NguCanh, traLoi: AuthenticationResponseJSON): Promise<Kq<null>> {
+  return ghi(c, "xac_nhan_passkey", await xacNhanKhoa(c, traLoi));
+}
+
+async function xacNhanKhoa(c: NguCanh, traLoi: AuthenticationResponseJSON): Promise<Kq<null>> {
   const thach = await goi<string>(c, "pk_dung_thach", c.uid, c.phien, "xac_nhan");
   if (!thach.ok || !thach.data) return thach as Kq<never>;
   const t = await docTrangThai(c);
@@ -137,8 +153,9 @@ export function doiTen(c: NguCanh, id: string, ten: unknown): Promise<Kq<null>> 
   return UUID.test(id) ? goi<null>(c, "pk_doi_ten", c.uid, c.phien, id, tenChuan) : Promise.resolve(that("du_lieu_sai"));
 }
 
-export const goKhoa = (c: NguCanh, id: string): Promise<Kq<null>> =>
-  UUID.test(id) ? goi<null>(c, "pk_go_khoa", c.uid, c.phien, id) : Promise.resolve(that("du_lieu_sai"));
+export async function goKhoa(c: NguCanh, id: string): Promise<Kq<null>> {
+  return ghi(c, "go_passkey", UUID.test(id) ? await goi<null>(c, "pk_go_khoa", c.uid, c.phien, id) : that("du_lieu_sai"));
+}
 
 /** Mã mới thay mã cũ; bản rõ chỉ trả đúng một lần, CSDL giữ băm. */
 export async function taoMa(c: NguCanh): Promise<Kq<string[]>> {
@@ -150,7 +167,8 @@ export async function taoMa(c: NguCanh): Promise<Kq<string[]>> {
 export async function dungMa(c: NguCanh, ma: unknown): Promise<Kq<null>> {
   const m = typeof ma === "string" ? chuanMa(ma) : null;
   // Mã sai dạng cũng tính một lần thử ở SQL, để không dò được dạng mã miễn phí.
-  return ganPhien(c, await goi<null>(c, "pk_dung_ma", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32)));
+  return ghi(c, "dung_ma_khoi_phuc",
+    await ganPhien(c, await goi<null>(c, "pk_dung_ma", c.uid, c.phien, m ? bamMaDuPhong(c.uid, m) : "00".repeat(32))));
 }
 
 export const dongPhien = (c: NguCanh, token: string): Promise<Kq<null>> => goi<null>(c, "pk_dong_phien", c.uid, sha256Hex(token));

@@ -62,3 +62,19 @@ describe("PK1: nơi dùng vai máy chủ", () => {
     expect(thay).toEqual(DA_SOAT);
   });
 });
+
+describe("PK1: nhật ký sự kiện passkey", () => {
+  it("dùng mã, gỡ khoá ghi một dòng có người và kết quả, không có mã", async () => {
+    const pk = await import("@/lib/passkey/xu_ly");
+    const ghi = vi.spyOn(console, "log").mockImplementation(() => {});
+    const c = { uid: "00000000-0000-0000-0000-000000000009", email: "", phien: "ab", tokenBam: "cd", rp: {} as never,
+      sql: (async () => [{ kq: { ok: false, data: null, errors: [{ code: "pk_ma_sai", params: {} }] } }]) as never };
+    await pk.dungMa(c, "AAAA-AAAA-AAAA-AAAA");
+    await pk.goKhoa(c, "khong-phai-uuid");
+    const dong = ghi.mock.calls.map((x) => String(x[0]));
+    expect(dong.map((d) => JSON.parse(d).su_kien)).toEqual(["dung_ma_khoi_phuc", "go_passkey"]);
+    expect(JSON.parse(dong[0])).toMatchObject({ ket_qua: "that_bai", ly_do: "pk_ma_sai", uid: c.uid });
+    expect(dong.join()).not.toContain("AAAA");
+    ghi.mockRestore();
+  });
+});

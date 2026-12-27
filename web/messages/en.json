@@ -2374,7 +2374,8 @@
       "du_lieu_sai": "Not sent yet. Reload the page and try again.",
       "tep_khong_hop_le": "The file did not arrive. Choose the file again.",
       "chua_cau_hinh": "The server is not ready. Try again later.",
-      "loi_chung": "Something went wrong. Try again."
+      "loi_chung": "Something went wrong. Try again.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
     }
   },
   "dongY": {
@@ -3561,7 +3562,8 @@
       "khong_du_quyen": "This survey is only for students who have a club this term.",
       "khong_dang_nhap": "Sign-in required.",
       "che_do_chi_doc": "The system is under maintenance and is view only for now. Try again later.",
-      "loi_chung": "Could not save. Try again later."
+      "loi_chung": "Could not save. Try again later.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
     },
     "viec": {
       "tieuDe": "To do",
@@ -4210,7 +4212,8 @@
     "trang": {
       "tieuDe": "Confirm with a passkey",
       "moTa": "The school requires a second step. Confirm once per sign-in.",
-      "chuaCoKhoa": "This account has no passkey yet. Ask a school administrator for an enrolment code."
+      "chuaCoKhoa": "This account has no passkey yet. Ask a school administrator for an enrolment code.",
+      "thuLai": "Try again"
     }
   }
 }

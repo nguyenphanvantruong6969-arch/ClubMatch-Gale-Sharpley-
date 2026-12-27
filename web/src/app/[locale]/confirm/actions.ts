@@ -10,12 +10,12 @@ async function voiNguoi<T>(lam: (c: pk.NguCanh) => Promise<Kq<T>>): Promise<Kq<T
   return c ? lam(c) : { ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] };
 }
 
-export async function batDauXacNhanAction() {
+export async function xacNhanPhienBatDauAction() {
   return voiNguoi(pk.batDauXacNhan);
 }
-export async function hoanTatXacNhanAction(traLoi: AuthenticationResponseJSON) {
+export async function xacNhanPhienHoanTatAction(traLoi: AuthenticationResponseJSON) {
   return voiNguoi((c) => pk.hoanTatXacNhan(c, traLoi));
 }
-export async function dungMaAction(ma: string) {
+export async function xacNhanPhienBangMaAction(ma: string) {
   return voiNguoi((c) => pk.dungMa(c, ma));
 }

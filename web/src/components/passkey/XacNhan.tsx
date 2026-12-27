@@ -2,7 +2,7 @@
 
 import { startAuthentication } from "@simplewebauthn/browser";
 import { useState } from "react";
-import { batDauXacNhanAction, dungMaAction, hoanTatXacNhanAction } from "@/app/[locale]/confirm/actions";
+import { xacNhanPhienBangMaAction, xacNhanPhienBatDauAction, xacNhanPhienHoanTatAction } from "@/app/[locale]/confirm/actions";
 import Field from "@/components/ui/Field";
 import NutGui from "@/components/ui/NutGui";
 import { useTranslations } from "@/i18n/dich";
@@ -31,9 +31,9 @@ export default function XacNhan({ ve }: { ve: string }) {
   }
 
   const xacNhan = () => chay("xacNhan", async () => {
-    const o = await batDauXacNhanAction();
+    const o = await xacNhanPhienBatDauAction();
     if (!o.ok || !o.data) return o;
-    return hoanTatXacNhanAction(await trongHop(startAuthentication({ optionsJSON: o.data })));
+    return xacNhanPhienHoanTatAction(await trongHop(startAuthentication({ optionsJSON: o.data })));
   });
 
   return (
@@ -42,7 +42,7 @@ export default function XacNhan({ ve }: { ve: string }) {
       <NutGui type="button" className="btn btn-primary" dang={dang === "xacNhan"} onClick={xacNhan}>{t.giu("xacNhan")}</NutGui>
       <details className="gy-mo">
         <summary>{t.giu("matKhoa")}</summary>
-        <form className="auth-block" onSubmit={(e) => { e.preventDefault(); void chay("ma", () => dungMaAction(ma)); }}>
+        <form className="auth-block" onSubmit={(e) => { e.preventDefault(); void chay("ma", () => xacNhanPhienBangMaAction(ma)); }}>
           <Field label={t.giu("maKhoiPhuc")} value={ma} onChange={(e) => setMa(e.target.value)} required autoComplete="off" autoCapitalize="characters" spellCheck={false} />
           <NutGui className="btn btn-secondary" dang={dang === "ma"}>{t.giu("dungMa")}</NutGui>
         </form>

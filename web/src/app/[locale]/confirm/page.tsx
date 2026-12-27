@@ -18,11 +18,11 @@ export async function generateMetadata() {
 }
 
 /** PK1: cổng bước hai. Không bị giữ thì đi tiếp ngay; bị giữ thì xác nhận bằng passkey hoặc mã khôi phục. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ ve?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const locale = (await getLocale()) as Locale;
   if (!(await layToken())) return redirect({ href: "/sign-in", locale });
   const { ve } = await searchParams;
-  const dich = safeNextPath(ve ?? null, "/");
+  const dich = safeNextPath(typeof ve === "string" ? ve : null, "/");
   const c = await nguCanhXacNhan();
   const t = c ? await docTrangThai(c) : null;
   if (t?.data && (!t.data.bat_buoc || t.data.da_xac_nhan)) chuyen(dich);
@@ -38,7 +38,13 @@ function Than({ coKhoa, ve }: { coKhoa: boolean | null; ve: string }) {
         <h1>{t.giu("trang.tieuDe")}</h1>
         <p className="lede">{t.giu("trang.moTa")}</p>
       </div>
-      {coKhoa === null && <p className="field-error" role="alert">{t.giu("loiDoc")}</p>}
+      {coKhoa === null && (
+        <>
+          <p className="field-error" role="alert">{t.giu("loiDoc")}</p>
+          {/* Tải lại cả trang, không phải chuyển trang trong ứng dụng. */}
+          <p><a href={`?ve=${encodeURIComponent(ve)}`} className="link-btn">{t.giu("trang.thuLai")}</a></p>
+        </>
+      )}
       {coKhoa === false && <p>{t.giu("trang.chuaCoKhoa")}</p>}
       {coKhoa && (
         <TinNhanKhach ns={NS_TRANG.passkey}>

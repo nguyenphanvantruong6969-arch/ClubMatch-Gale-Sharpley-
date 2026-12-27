@@ -2374,7 +2374,8 @@
       "du_lieu_sai": "Chưa gửi được. Hãy tải lại trang rồi thử lại.",
       "tep_khong_hop_le": "Chưa nhận được tệp này. Hãy chọn lại tệp.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Hãy thử lại sau.",
-      "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại."
+      "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     }
   },
   "dongY": {
@@ -3561,7 +3562,8 @@
       "khong_du_quyen": "Khảo sát này chỉ dành cho học sinh có câu lạc bộ trong học kỳ này.",
       "khong_dang_nhap": "Phiên đăng nhập đã hết. Hãy đăng nhập để tiếp tục.",
       "che_do_chi_doc": "Hệ thống đang bảo trì nên tạm thời chỉ xem được. Hãy thử lại sau.",
-      "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau."
+      "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "viec": {
       "tieuDe": "Việc cần làm",
@@ -4210,7 +4212,8 @@
     "trang": {
       "tieuDe": "Xác nhận bằng passkey",
       "moTa": "Trường đã bật bước xác nhận thứ hai. Xác nhận một lần cho mỗi phiên đăng nhập.",
-      "chuaCoKhoa": "Tài khoản chưa có passkey. Liên hệ quản trị của trường để được cấp mã đăng ký."
+      "chuaCoKhoa": "Tài khoản chưa có passkey. Liên hệ quản trị của trường để được cấp mã đăng ký.",
+      "thuLai": "Thử lại"
     }
   }
 }
