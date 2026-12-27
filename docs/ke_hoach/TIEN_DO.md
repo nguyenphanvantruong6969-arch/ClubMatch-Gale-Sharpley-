@@ -566,3 +566,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô B (web: rà ReDoS) | đang: PR mở | 2026-12-27 | web/tests/av1n_redos.test.ts, web/src/lib/ | web/tests/av1n_redos.test.ts | |
 | AV1 lô B (web: đọc JSON chặt) | đang: PR mở | 2026-12-27 | web/api/ | tests/test_av1_doc_json.py | |
 | AV1 lô B (web: dò tham số trang, thôi đọc ?ma=) | đang: PR mở | 2026-12-27 | web/tests/av1p_trang.test.ts, join/, parent/ | web/tests/av1p_trang.test.ts | |
+| AV1 lô B (web: giải mã một chỗ) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/giai_ma.ts | web/tests/av1q_giai_ma.test.ts | |

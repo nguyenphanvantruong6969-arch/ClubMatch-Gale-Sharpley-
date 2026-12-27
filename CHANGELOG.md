@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): giải mã một chỗ, sửa lỗi dán mã hỏng
+
+- Sửa: dán hay mở liên kết có `#ma=%` (mã hoá hỏng) làm trang vào bằng mã lỗi; nay coi là mã sai.
+- `lib/bao_mat/giai_ma.ts` là chỗ giải `%XX` duy nhất cho chuỗi dán. Bảng ASVS: 1.1.1 thành `dat`, ghi chú 3.7.2. Tests: `web/tests/av1q_giai_ma.test.ts`.
+
 ## 2026-12-27 — AV1 lô B (web): dò tham số của mọi trang, thôi đọc mã từ địa chỉ
 
 - `web/tests/av1p_trang.test.ts`: mọi trang có tham số không chuyển giá trị sai dạng xuống CSDL. Bảng ASVS: 2.2.1 giữ `dat`.
