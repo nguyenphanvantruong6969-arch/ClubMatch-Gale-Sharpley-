@@ -26,9 +26,10 @@ Mô tả hệ thống ngày 26/12/2026.
 |---|---|---|
 | `gui_ma_email` | xin mã qua email | thành công, thất bại kèm mã lý do (kể cả Turnstile trượt, quá giới hạn) |
 | `dang_nhap_ma_email` | nhập mã email | thành công, thất bại |
-| `dang_nhap_ngoai` | địa chỉ quay về từ Google, Microsoft được mở | thành công khi có phiên hợp lệ (kèm id người dùng; mở lại địa chỉ khi đã đăng nhập cũng ghi), thất bại; không ghi được là Google hay Microsoft |
+| `dang_nhap_ngoai` | địa chỉ quay về từ Google, Microsoft được mở | thành công khi có phiên hợp lệ (kèm id người dùng; mở lại địa chỉ khi đã đăng nhập cũng ghi), thất bại; ghi Google hay Microsoft theo địa chỉ quay về (người dùng sửa được địa chỉ này) |
 | `dang_xuat`, `dong_phien` | đăng xuất, đóng phiên | thành công, thất bại; đóng phiên bị từ chối vì chưa vừa đăng nhập |
-| `phan_quyen` | vào cổng không đúng vai, tải tệp hoặc chạy xếp không đủ quyền | từ chối |
+| `phan_quyen` | vào cổng không đúng vai; tải tệp hoặc chạy xếp không đủ quyền; lời gọi Data API qua `Rest` từ máy chủ Next bị Data API hay hàm SQL từ chối quyền, hoặc sửa, xoá không trúng dòng nào | từ chối |
+| `tu_choi_du_lieu` | lời gọi Data API qua `Rest` bị từ chối vì dữ liệu sai, sai giai đoạn hay quá giới hạn (mã lý do của hàm SQL); không tính hàm chạy thử `kiem_tra_chuyen` và các mã `chua_cong_bo`, `chua_chon_lan_xep`, `chua_gan_lop` | từ chối |
 | `nguon_goc` | yêu cầu ghi từ trang khác | từ chối |
 | `bi_mat_cron` | gọi việc theo lịch sai bí mật | từ chối |
 | `loi_kiem_soat` | không gọi được Turnstile hoặc không đổi được token với Neon Auth (lỗi mạng, TLS) | thất bại |
@@ -36,8 +37,8 @@ Mô tả hệ thống ngày 26/12/2026.
 Mỗi dòng có `luc` (UTC), `su_kien`, `ket_qua` và khi biết thì `ly_do`, `cach`, `uid`, `duong`. Hàm ghi chỉ nhận giá trị đúng dạng, nên không có email, mã, token hay địa chỉ IP.
 
 ## Còn thiếu
-- Đường vào bằng mã và route phát mã không ghi sự kiện (test canh cấm log ở các tệp đó). Số lần sai theo IP băm và số lần vào thành công theo trường vẫn được đếm trong cơ sở dữ liệu (`lan_thu_ma_dang_nhap`), xem theo giờ.
+- Đường vào bằng mã và route phát mã không tự ghi sự kiện (test canh cấm log ở các tệp đó); route phát mã chỉ có dòng chung khi lời gọi Data API bị từ chối, không chứa mã. Số lần sai theo IP băm và số lần vào thành công theo trường vẫn được đếm trong cơ sở dữ liệu (`lan_thu_ma_dang_nhap`), xem theo giờ.
 - Lỗi kết nối tới Data API từ phần Next không được ghi riêng (phần Python có ghi khi không kiểm được quyền).
 - Lời gọi thẳng tới dịch vụ đăng nhập không đi qua ứng dụng nên không được ghi.
-- Lần bị RLS hoặc hàm SQL từ chối, và lần bị từ chối vì dữ liệu sai hoặc quá giới hạn nghiệp vụ, chưa được ghi.
+- Lần bị từ chối chỉ được ghi khi lời gọi đi qua máy chủ Next (`web/src/lib/bao_mat/goi_co_nhat_ky.ts`). Lời gọi từ hàm Python, lời gọi SQL trực tiếp bằng quyền máy chủ, gọi thẳng Data API, lần đọc bị RLS lọc rỗng, và lần dữ liệu bị ứng dụng loại trước khi gọi thì chưa được ghi. Ở vài route tải tệp, một lần từ chối có thể thành hai dòng. Dòng do lời gọi dữ liệu bị từ chối có trần 30 dòng mỗi người mỗi giờ trong mỗi tiến trình máy chủ (dòng thứ 31 ghi `bo_bot`, sau đó im), nên không phải số đếm đầy đủ.
 - Chưa chuyển nhật ký sang hệ thống riêng để cảnh báo (16.4.3).

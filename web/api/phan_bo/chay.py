@@ -172,7 +172,7 @@ class handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if n > TOI_DA_BYTE:
                 return self._tra(413, _loi("tep_khong_hop_le", path="request"))
-            body = json.loads(self.rfile.read(n) or b"{}")
+            body = xuat.doc_json(self.rfile.read(n) or b"{}")
             if not isinstance(body, dict) or not isinstance(body.get("du_lieu"), dict):
                 raise ValueError("body")
         except (ValueError, TypeError):

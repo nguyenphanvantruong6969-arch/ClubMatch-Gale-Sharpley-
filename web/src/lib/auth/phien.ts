@@ -1,5 +1,6 @@
 import { cauHinhTuMoiTruong, Rest } from "../db/rest";
 import { layJwt } from "./token";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 /**
  * Phiên đăng nhập (W2-L2, C2): token truy cập là JWT của Neon Auth (cookie `__Secure-neon-auth.*`, proxy làm mới).
@@ -38,5 +39,5 @@ export async function layPhien(): Promise<Phien> {
   const token = await layToken();
   const uid = token ? idNguoiDung(token) : null;
   if (!token || !uid) return { loi: "canDangNhap" };
-  return { rest: new Rest(cfg, token), token, uid };
+  return { rest: new Rest(cfg, token, goiCoNhatKy()), token, uid };
 }

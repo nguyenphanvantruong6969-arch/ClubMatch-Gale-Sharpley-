@@ -46,6 +46,20 @@ class _KhongChuyenHuong(urllib.request.HTTPRedirectHandler):
 MO = urllib.request.build_opener(_KhongChuyenHuong).open
 
 
+def doc_json(tho):
+    """AV1 (ASVS 1.5.3): đọc thân JSON chặt như nhau ở mọi hàm Python: khoá lặp, NaN và Infinity đều bị từ chối."""
+    def cap(cac):
+        d = dict(cac)
+        if len(d) != len(cac):
+            raise ValueError("khoa_lap")
+        return d
+
+    def hang(_):
+        raise ValueError("so_khong_hop_le")
+
+    return json.loads(tho, object_pairs_hook=cap, parse_constant=hang)
+
+
 def _nap_dong_co():
     """Đặt ../_dong_co lên sys.path (nếu chưa có `api` trong tiến trình, như run.py) và trả (dk2_so_nhap, dang_ky_sang_xep)."""
     goc = os.path.abspath(DONG_CO)
@@ -135,7 +149,7 @@ class handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if n > TOI_DA_BYTE:
                 return self._tra(413, _loi("tep_khong_hop_le", path="request"))
-            body = json.loads(self.rfile.read(n) or b"{}")
+            body = doc_json(self.rfile.read(n) or b"{}")
             if not isinstance(body, dict) or not isinstance(body.get("du_lieu"), dict):
                 raise ValueError("body")
         except (ValueError, TypeError):

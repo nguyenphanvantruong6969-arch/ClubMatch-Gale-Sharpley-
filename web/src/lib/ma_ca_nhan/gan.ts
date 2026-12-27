@@ -1,4 +1,5 @@
 import "server-only";
+import { dichDangNhapHopLe } from "../auth/dich_ngoai";
 
 /**
  * MD5: gắn Google vào tài khoản bóng (người vừa vào bằng mã) để lần sau đăng nhập bằng Google, khỏi gõ mã. Gọi thẳng
@@ -25,7 +26,7 @@ export async function lienKetGoogle(a: {
     if (!res.ok) return { loi: "loi_chung" };
     const body = (await res.json().catch(() => null)) as { url?: unknown } | null;
     const url = typeof body?.url === "string" ? body.url : "";
-    return /^https:\/\//.test(url) ? { url } : { loi: "loi_chung" };
+    return dichDangNhapHopLe(url, a.baseUrl) ? { url } : { loi: "loi_chung" };
   } catch {
     return { loi: "loi_chung" };
   }

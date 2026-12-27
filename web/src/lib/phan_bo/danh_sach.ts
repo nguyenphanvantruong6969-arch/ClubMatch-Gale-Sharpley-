@@ -124,6 +124,6 @@ export function trangXlsx(d: DanhSachXep, kieu: KieuDanhSach, n: NhanCot): Trang
 /** Tên tệp an toàn (ASCII) cho Content-Disposition. */
 export function tenTep(hocKy: string, kieu: KieuDanhSach): string {
   const goc = hocKy.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
-    .replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "hoc_ky";
+    .replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 60) || "hoc_ky";
   return `${kieu === "clb" ? "danh_sach_clb" : "danh_sach_lop"}_${goc}.xlsx`;
 }

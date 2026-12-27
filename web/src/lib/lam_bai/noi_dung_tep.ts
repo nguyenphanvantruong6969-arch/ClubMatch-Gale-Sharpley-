@@ -4,9 +4,6 @@ const batDau = (d: Uint8Array, ...x: number[]) => d.length >= x.length && x.ever
 const HOP_ISO = ["ftyp", "moov", "mdat", "wide", "free", "skip"];
 const NHAN_HEIF = ["heic", "heix", "heim", "heis", "hevc", "hevx", "mif1", "msf1"];
 
-/** Số byte đầu cần đọc. */
-export const SO_BYTE_DAU = 16;
-
 export function kiemNoiDung(mime: string, d: Uint8Array): boolean {
   switch (mime) {
     case "image/jpeg": return batDau(d, 0xff, 0xd8, 0xff);

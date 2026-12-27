@@ -560,4 +560,17 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô D (web: giới hạn xếp trước khi chạy, nhật ký không bí mật) | đang: PR mở, migration chờ Truong | 2026-12-26 | web/neon/migrations/20261229150000_av1_gioi_han_truoc_khi_xep.sql | tests/test_c1_phan_bo.py, tests/test_av1_nhat_ky_khong_bi_mat.py | |
 | AV1 lô D (web: log một dạng JSON, luật đọc theo trường) | xong: PR #228 đã gộp | 2026-12-26 | web/src/lib/bao_mat/nhat_ky_bao_mat.ts, web/api/, docs/bao_mat/ | tests/test_av1_nhat_ky_python.py | |
 | AV1 (web: đề thử thách chỉ trả khi đang làm) | đang: PR mở, migration chờ Truong | 2026-12-26 | web/neon/migrations/20261229140000_av1_de_thi_khi_dang_lam.sql | tests/test_av1_de_thi.py | |
+| AV1 lô D (web: cột phiên bản thuật toán băm) | đang: PR mở, migration chờ Truong | 2026-12-26 | web/neon/migrations/20261229160000_av1_phien_ban_thuat_toan.sql | tests/test_av1_phien_ban_thuat_toan.py | |
+| AV1 lô D (web: ghi lời gọi dữ liệu bị từ chối) | đang: PR mở | 2026-12-26 | web/src/lib/bao_mat/goi_co_nhat_ky.ts | web/tests/av1d_tu_choi_du_lieu.test.ts | |
+| AV1 lô D (web: ghi loại nhà cung cấp đăng nhập) | đang: PR mở | 2026-12-27 | web/src/app/api/auth/callback/route.ts | web/tests/dn1_dang_nhap.test.ts, tests/test_av1_jsonb_ok_truoc.py | |
+| AV1 lô B (web: test kiểm đầu vào) | đang: PR mở | 2026-12-27 | web/tests/av1l_dau_vao.test.ts, docs/bao_mat/ | web/tests/av1l_dau_vao.test.ts | |
+| AV1 lô B (web: tên máy chuyển hướng, tham số lặp) | đang: PR mở | 2026-12-27 | web/src/lib/auth/dich_ngoai.ts | web/tests/av1m_dich_va_tham_so.test.ts | |
+| AV1 lô B (web: rà ReDoS) | đang: PR mở | 2026-12-27 | web/tests/av1n_redos.test.ts, web/src/lib/ | web/tests/av1n_redos.test.ts | |
+| AV1 lô B (web: đọc JSON chặt) | đang: PR mở | 2026-12-27 | web/api/ | tests/test_av1_doc_json.py | |
+| AV1 lô B (web: dò tham số trang, thôi đọc ?ma=) | đang: PR mở | 2026-12-27 | web/tests/av1p_trang.test.ts, join/, parent/ | web/tests/av1p_trang.test.ts | |
+| AV1 lô B (web: giải mã một chỗ) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/giai_ma.ts | web/tests/av1q_giai_ma.test.ts | |
+| AV1 lô B (web: test mật mã hỏng thì đóng) | đang: PR mở | 2026-12-27 | web/tests/av1r_mat_ma_hong.test.ts | web/tests/av1r_mat_ma_hong.test.ts | |
+| AV1 lô B (web: điểm ảnh, tổ hợp dữ liệu) | đang | 2026-12-27 | web/src/lib/lam_bai/, docs/bao_mat/ | web/tests/av1s_diem_anh.test.ts, tests/test_av1_to_hop.py | |
+| AV1 lô B (web: đích xuất, header gửi đi) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/header_ra.ts, web/src/lib/ | web/tests/av1t_dich_va_header.test.ts | |
+| AV1 lô C (web: tài liệu dịch vụ đăng nhập, mức 1) | đang: PR mở | 2026-12-27 | docs/bao_mat/XAC_THUC.md | tests/test_av1_asvs.py | |
 | PK1 lô 2 (web: chặn ở CSDL, trang xác nhận; công tắc tắt) | xong phần mã, chờ CI | 2026-12-27 | web/neon/migrations/20261230110000_pk1b_chan.sql, web/src/lib/passkey, web/src/app/[locale]/confirm | tests/test_pk1b_chan.py, web/tests/pk1b_chan.test.ts |

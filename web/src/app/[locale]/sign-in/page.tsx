@@ -24,10 +24,12 @@ export async function generateMetadata() {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ auth_error?: string; tu?: string; da_nhan?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = await getLocale();
-  const { auth_error, tu, da_nhan } = await searchParams;
+  const sp = await searchParams;
+  const { auth_error, da_nhan } = sp;
+  const tu = typeof sp.tu === "string" ? sp.tu : undefined;
 
   const user = await currentUser();
   // B9 + AV1: còn mã mời đã nhớ thì sang trang Tham gia (trang đó điền sẵn và bỏ cookie), kể cả khi đã có cổng.

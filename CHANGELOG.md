@@ -17,6 +17,75 @@
 - Gói mới: `@simplewebauthn/server` 13.3.3, `@simplewebauthn/browser` 13.3.0 (ghim).
 - Tests: `tests/test_pk1_passkey.py`, `web/tests/pk1_passkey.test.ts`.
 
+## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
+
+- `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3, 6.8.1, 9.2.4, 10.5.3 thành `nha_cung_cap`; 9.2.3, 10.3.1 ghi rõ Data API chưa đặt aud.
+
+## 2026-12-27 — AV1 lô B (web): làm sạch ở đích xuất, trần cho header gửi đi
+
+- Tiêu đề và tên trong thư, phiếu PDF bỏ ký tự điều khiển; ô Excel cắt ở 32767 ký tự.
+- Header `Cookie`, `Authorization` do ứng dụng gửi đi quá 8192 byte thì không gửi và ghi một sự kiện.
+- Bảng ASVS: 1.3.3 thành `dat`, ghi chú 4.2.5 (`mot_phan`). Tests: `web/tests/av1t_dich_va_header.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): giới hạn điểm ảnh, luật tổ hợp dữ liệu
+
+- Ảnh bài làm trên 120 triệu điểm ảnh (hoặc không đọc được kích thước) bị từ chối bằng thông báo tệp không hợp lệ. Video không đổi.
+- `docs/bao_mat/KIEM_DU_LIEU.md` thêm bảng luật tổ hợp. Bảng ASVS: 5.2.6, 2.2.3 thành `dat`.
+- Tests: `web/tests/av1s_diem_anh.test.ts`, `tests/test_av1_to_hop.py`.
+
+## 2026-12-27 — AV1 lô B (web): test mật mã hỏng thì đóng
+
+- `web/tests/av1r_mat_ma_hong.test.ts`: lỗi ở băm, captcha, đăng nhập không bao giờ cho vào. Không đổi mã sản phẩm. Bảng ASVS: 11.2.5 thành `dat`.
+
+## 2026-12-27 — AV1 lô B (web): giải mã một chỗ, sửa lỗi dán mã hỏng
+
+- Sửa: dán hay mở liên kết có `#ma=%` (mã hoá hỏng) làm trang vào bằng mã lỗi; nay coi là mã sai.
+- `lib/bao_mat/giai_ma.ts` là chỗ giải `%XX` duy nhất cho chuỗi dán. Bảng ASVS: 1.1.1 thành `dat`, ghi chú 3.7.2. Tests: `web/tests/av1q_giai_ma.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): dò tham số của mọi trang, thôi đọc mã từ địa chỉ
+
+- `web/tests/av1p_trang.test.ts`: mọi trang có tham số không chuyển giá trị sai dạng xuống CSDL. Bảng ASVS: 2.2.1 giữ `dat`.
+- Trang Tham gia và Phụ huynh thôi điền mã từ `?ma=`; dán liên kết cũ vào ô vẫn chạy (chưa có mã mời hay thành viên nào trên bản chính). 14.2.1 vẫn `mot_phan` vì mã một lần của dịch vụ đăng nhập.
+
+## 2026-12-27 — AV1 lô B (web): hàm Python đọc JSON chặt, báo lỗi không theo chuyển hướng
+
+- `web/api/*`: thân yêu cầu có khoá lặp, NaN hoặc Infinity bị từ chối; lời gọi PostHog của động cơ không đi theo chuyển hướng.
+- Bảng ASVS: 1.5.3 thành `dat`, ghi chú 15.3.2. Tests: `tests/test_av1_doc_json.py`.
+
+## 2026-12-27 — AV1 lô B (web): rà biểu thức chính quy
+
+- `web/tests/av1n_redos.test.ts` quét mọi mẫu bằng `recheck` (gói dev mới, ghim 4.5.0). Đổi vài mẫu bậc hai sang dạng tuyến tính (tên tệp, slug, ô số), thêm chặn độ dài email người nhận. Kết quả không đổi.
+- Bảng ASVS: 1.3.12 thành `dat`.
+
+## 2026-12-27 — AV1 lô B (web): danh sách tên máy khi chuyển ra ngoài, tham số lặp
+
+- `lib/auth/dich_ngoai.ts`: đăng nhập ngoài và gắn Google chỉ chuyển tới `accounts.google.com`, `login.microsoftonline.com` hoặc máy chủ Neon Auth.
+- Trang Tham gia, Thông báo, Đồng ý, Đăng nhập chịu được tham số lặp trên địa chỉ (trước đây `/join?ma=a&ma=b` lỗi trang).
+- Bảng ASVS: 3.7.2, 15.3.6, 15.3.7 thành `dat`. Tests: `web/tests/av1m_dich_va_tham_so.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): test kiểm đầu vào của mọi server action và route
+
+- `web/tests/av1l_dau_vao.test.ts`: mã định danh, lựa chọn, số sai dạng không tới Data API; action, ô hay route mới phải khai. Không đổi mã sản phẩm.
+- Bảng ASVS: 2.2.1 thành `dat` (trang chỉ đọc chưa dò), ghi chú 14.2.1 nêu ai còn giữ liên kết `?ma=`.
+
+## 2026-12-27 — AV1 lô D (web): nhật ký ghi loại nhà cung cấp đăng nhập
+
+- Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
+- Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
+
+## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
+
+- Mọi `new Rest(...)` ở máy chủ Next dùng `goiCoNhatKy()`: bị từ chối quyền, dữ liệu sai hay quá giới hạn thì ghi một dòng sự kiện (mã lý do, người gọi, đường không kèm truy vấn). Không đổi yêu cầu, phản hồi hay `rest.ts`.
+- `docs/bao_mat/NHAT_KY.md` và ghi chú ASVS 16.2.1, 16.3.2, 16.3.3 (vẫn `mot_phan`).
+- Tests: `web/tests/av1d_tu_choi_du_lieu.test.ts`.
+
+## 2026-12-26 — AV1 lô D (web): cột phiên bản thuật toán băm
+
+- `audit_log.bam_thuat_toan` và `term_lottery.cam_ket_thuat_toan`, mặc định `sha256-v1`; không đổi mã băm, hàm kiểm hay dữ liệu cũ. Migration `20261229160000_av1_phien_ban_thuat_toan.sql` chưa chạy trên Neon chính.
+- `docs/bao_mat/KHOA_VA_MAT_MA.md` thêm thiết kế đổi thuật toán; bảng ASVS: 12.1.4 thành `nha_cung_cap`, 11.2.2 cập nhật (vẫn `mot_phan`).
+- Tests: `tests/test_av1_phien_ban_thuat_toan.py`.
+
+
 ## 2026-12-26 — AV1 lô D (web): giới hạn xếp hỏi trước khi chạy, nhật ký không chứa bí mật
 
 - `lay_hat_giong` từ chối khi học kỳ đã xếp 20 lần trong một giờ, trước khi động cơ chạy. Migration `20261229150000_av1_gioi_han_truoc_khi_xep.sql` chưa chạy trên Neon chính.

@@ -8,6 +8,7 @@ export type SuKienBaoMat =
   | "dang_xuat"
   | "dong_phien"
   | "phan_quyen"
+  | "tu_choi_du_lieu"
   | "nguon_goc"
   | "bi_mat_cron"
   | "loi_kiem_soat";

@@ -166,3 +166,17 @@ describe("PK1: đóng phiên ở trang phiên đăng nhập", () => {
     expect(x.goi).toEqual([["pk_dong_phien", [UID, sha256Hex("token-kia")]], ["pk_dong_phien_khac", [UID, x.c.phien]]]);
   });
 });
+
+describe("PK1: đầu vào sai dạng không tới CSDL", () => {
+  const XAU = `zzDAUzz'"<>&;/../`;
+  it("tên, mã định danh, mã khôi phục và phản hồi passkey bịa", async () => {
+    const x = csdl({ daXacNhan: true });
+    await pk.doiTen(x.c, XAU, "Máy");
+    await pk.goKhoa(x.c, XAU);
+    await pk.dungMa(x.c, XAU);
+    await pk.hoanTatXacNhan(x.c, { id: XAU } as never);
+    await pk.hoanTatDangKy(x.c, { id: XAU } as never, "Máy");
+    await pk.doiTen(x.c, UID, "x".repeat(61));
+    expect(JSON.stringify(x.goi)).not.toContain("zzDAUzz");
+  });
+});

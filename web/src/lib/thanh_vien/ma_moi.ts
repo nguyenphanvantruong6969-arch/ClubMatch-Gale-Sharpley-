@@ -1,3 +1,5 @@
+import { giaiMaMot } from "../bao_mat/giai_ma";
+
 /**
  * Mã mời trường (A7): 10 chữ/số. Thuần, dùng được cả ở máy chủ và trình duyệt (UX16: ô nhập mã).
  * Người dùng hay gõ chữ thường, thêm cách/gạch, hoặc dán nguyên đường dẫn `…/join?ma=XXXXXXXXXX` từ tin nhắn.
@@ -9,11 +11,7 @@ export function boMaMoi(vao: string): string {
   let s = String(vao ?? "");
   const m = s.match(/[?&#]ma=([^&#\s]*)/i);
   if (m) {
-    try {
-      s = decodeURIComponent(m[1]);
-    } catch {
-      s = m[1];
-    }
+    s = giaiMaMot(m[1]);
   }
   return s.replace(/[\s\-_.]/g, "").toUpperCase();
 }
