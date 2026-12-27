@@ -22,6 +22,8 @@ export default function OMaMoi(p: {
   /** Câu báo khi gõ, theo ngôn ngữ đang xem và ngôn ngữ kia (mẫu có {n}, {tong}). */
   chu: Record<"nay" | "kia", Record<"dem" | "du" | "ky_tu_la" | "thua", string>>;
   macDinh?: string;
+  /** SV3: vừa đăng nhập xong để tham gia: nói rõ còn phải bấm nút. */
+  nhac?: ReactNode;
 }) {
   const id = useId(), l = useLocale();
   // AV1 (ASVS 14.2.1): liên kết mời để mã sau `#`, phần không gửi tới máy chủ; chỉ trình duyệt đọc được. Liên kết `?ma=` cũ vẫn chạy.
@@ -29,6 +31,8 @@ export default function OMaMoi(p: {
   const [daGo, datMa] = useState<string | null>(null);
   // Mã điền sẵn giữ nguyên dù trang được dựng lại sau khi cookie nhớ mã đã bỏ.
   const [dienSan] = useState(() => boMaMoi(p.macDinh ?? ""));
+  // Giữ câu nhắc cả khi trang dựng lại sau khi bỏ cookie.
+  const [nhac] = useState(() => p.nhac);
   const ma = daGo ?? (/^#ma=/i.test(bam) ? boMaMoi(bam).slice(0, 40) : dienSan);
   const tt = trangThaiGo(ma);
   const loi = tt === "ky_tu_la" || tt === "thua";
@@ -48,6 +52,7 @@ export default function OMaMoi(p: {
           {tt === "rong" ? "" : giuChu(nay, kia, l)}
         </span>
       </div>
+      {nhac && <p role="status"><strong>{nhac}</strong></p>}
       <NutGui className="btn btn-primary" disabled={tt !== "du"}>{p.nut}</NutGui>
     </>
   );

@@ -2081,7 +2081,7 @@
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",
-    "daLuuNhap": "Đã lưu nháp lúc {luc}. Phiếu chỉ được tính sau khi nộp.",
+    "daLuuNhap": "Đã lưu nháp lúc {luc}.",
     "buoiThu": "Bước {b} trên {tong}, buổi {ten}",
     "buocCuoi": "Bước {b} trên {tong}",
     "chon": {
@@ -2164,7 +2164,7 @@
     "chuaNop": "Phiếu chưa được nộp.",
     "daNopGon": "Phiếu đã nộp.",
     "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
-    "chuaNopLai": "Thay đổi chưa được nộp. Hãy bấm Nộp lại, nếu không nhà trường vẫn giữ bản nộp trước."
+    "chuaNopLai": "Thay đổi chưa được nộp."
   },
   "thuThach": {
     "ds": {
@@ -2553,7 +2553,8 @@
     "dem": "{n}/{tong} ký tự",
     "du": "Đủ 10 ký tự.",
     "kyTuLa": "Mã chỉ gồm chữ và số. Hãy kiểm tra lại ký tự vừa nhập.",
-    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại."
+    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại.",
+    "chuaThamGia": "Chưa tham gia."
   },
   "thanhVien": {
     "title": "Thành viên",
@@ -2898,7 +2899,7 @@
       "nhaTruongBo": "Nhà trường đã bỏ chỗ ở buổi {buoi}.",
       "daDoiCoHoi2": "Đã đổi sang {clb} vào buổi {buoi} qua Cơ hội thứ hai",
       "chuaCoLoiMoi": "Chưa có lời mời",
-      "tuChoiHeQua": "Nếu từ chối, chỗ này được mời cho học sinh kế tiếp và không lấy lại được."
+      "tuChoiHeQua": "Từ chối thì mất chỗ này, không lấy lại được."
     },
     "diemDanh": {
       "tieuDe": "Điểm danh",
@@ -3037,8 +3038,7 @@
       "vang_phep": "Có phép"
     },
     "viecKhac": "Việc khác",
-    "chuaLuu": "Buổi này chưa được lưu. Bảng đang đánh dấu sẵn mọi học sinh là có mặt.",
-    "cuHonGanDay": "Buổi cũ hơn 6 buổi gần nhất không hiện lại dấu đã ghi. Lưu lúc này sẽ ghi đè bằng những gì đang chọn."
+    "chuaLuu": "Buổi này chưa được lưu."
   },
   "lich": {
     "ics": {
@@ -3708,9 +3708,9 @@
       "nopBuoi": "Lưu yêu cầu {buoi}"
     },
     "moTrang": "Chọn câu lạc bộ vòng 2",
-    "daLuuBuoi": "Đã lưu danh sách cho buổi này.",
-    "chuaLuuBuoi": "Chưa lưu danh sách cho buổi này.",
-    "luuTungBuoi": "Mỗi buổi được lưu riêng, nên hãy bấm nút lưu ở từng buổi.",
+    "daLuuBuoi": "Đã lưu danh sách.",
+    "chuaLuuBuoi": "Chưa lưu.",
+    "doiChuaLuu": "Thay đổi chưa được lưu.",
     "nopBuoi": "Lưu danh sách {buoi}"
   },
   "bs1": {
