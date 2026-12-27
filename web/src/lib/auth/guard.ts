@@ -1,4 +1,5 @@
 import "server-only";
+import { headers } from "next/headers";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
@@ -16,6 +17,10 @@ export async function requirePortal(locale: Locale, route: OrgRoute | "/super", 
   // PX29: khung chờ hiện trước khi soát đồng ý xong, nên chính trang cũng chờ lần soát đó rồi mới đọc và gửi dữ liệu.
   const [user] = await Promise.all([currentUser(), chanChuaDongY(locale)]);
   if (!user) return redirect({ href: "/sign-in", locale });
+  if (user.canBuocHai) {
+    const ve = (await headers()).get("x-duong") ?? "";
+    return redirect({ href: { pathname: "/confirm", query: ve ? { ve } : {} }, locale });
+  }
   const allowed =
     route === "/super"
       ? user.isPlatformAdmin

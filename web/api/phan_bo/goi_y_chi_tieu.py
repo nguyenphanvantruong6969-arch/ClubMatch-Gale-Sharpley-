@@ -228,7 +228,8 @@ class handler(BaseHTTPRequestHandler):
                 raise ValueError("body")
         except (ValueError, TypeError):
             return self._tra(400, _loi("tep_khong_hop_le", path="request"))
-        ma, loi = chay.xuat.xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"))
+        ma, loi = chay.xuat.xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"),
+                                           buoc_hai=self.headers.get("x-cm-buoc-hai"))
         if loi:
             return self._tra(ma, _loi(loi))
         kq = goi_y(body["du_lieu"], body.get("seed"), body.get("ket_qua"), body.get("buoc"))

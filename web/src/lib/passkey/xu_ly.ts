@@ -26,7 +26,7 @@ export interface KhoaLuu {
   id: string; ten: string; loai: "thiet_bi" | "dong_bo"; tao_luc: string; dung_luc: string | null;
   credential_id: string; transports: AuthenticatorTransportFuture[]; public_key: string; counter: number;
 }
-export interface TrangThai { can_bo: boolean; da_xac_nhan: boolean; so_ma_con: number; khoa: KhoaLuu[] }
+export interface TrangThai { can_bo: boolean; bat_buoc?: boolean; da_xac_nhan: boolean; so_ma_con: number; khoa: KhoaLuu[] }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const that = (code: string): Kq<never> => ({ ok: false, data: null, errors: [{ code, params: {} }] });

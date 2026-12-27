@@ -6,7 +6,7 @@ Protocol, design and tests: `docs/phien/PK1_GIAO_THUC.md`. Reply to Truong in Vi
 
 ## Plan (written by the planner; ticked by the coder)
 - [x] Lot 1: tables, library, enrol/list/remove keys, recovery codes, step-up record (nothing enforced)
-- [ ] Lot 2: enforcement in `app.uid()`, school switch, header forwarding, confirm page
+- [x] Lot 2: enforcement in `app.uid()`, school switch, header forwarding, confirm page
 - [ ] Lot 3: enrolment codes, reset by a colleague, notices, audit, guides, ASVS rows
 
 ## Current state
@@ -23,6 +23,12 @@ Protocol, design and tests: `docs/phien/PK1_GIAO_THUC.md`. Reply to Truong in Vi
 - Lot 2: server calls that use the service role for a user must ask the database for `app.uid()` first (guard test on the call sites).
 - Lot 2: enforcement and the confirm page follow the database; `PASSKEY_BAT` only hides enrolment and the school switch.
 - Lot 1 (done): with a key on the account, every change to keys or codes needs a confirmed session.
+
+## Lot 2 (branch `claude/pk1b-chan`)
+- `app.uid()` raises `PT403` `can_buoc_hai` (accepted change from the planning session) instead of returning null.
+- Platform-admin switch is `app_setting.pk_bat_pa`. The school switch has SQL but no screen yet: add it in lot 3 with the enrolment codes.
+- Emergency off: the two statements at the top of the lot 2 migration.
+- Performance on 3000 students: large tables not slower; about 1.5 ms once per new database connection.
 
 ## Rules for the release (from the review of PR #215)
 - `PASSKEY_BAT` stays off in production until lot 3 is merged (emails on adding or removing a key and on using a recovery code).

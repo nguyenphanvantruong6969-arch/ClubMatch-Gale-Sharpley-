@@ -12,7 +12,11 @@ import type { NguCanh } from "./xu_ly";
  * vụ đăng nhập cấp cho máy chủ trong yêu cầu này, nên `sub` của nó là người đang đăng nhập.
  */
 export async function nguCanhPasskey(): Promise<NguCanh | null> {
-  if (!passkeyBat()) return null;
+  return passkeyBat() ? nguCanhXacNhan() : null;
+}
+
+/** Như trên nhưng không nhìn biến chung: chỉ dùng cho trang xác nhận, để tắt biến không làm ai bị kẹt. */
+export async function nguCanhXacNhan(): Promise<NguCanh | null> {
   const env = neonAuthEnv();
   const token = await layToken();
   const uid = token ? idNguoiDung(token) : null;

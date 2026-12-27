@@ -87,6 +87,10 @@
       "title": "Passkeys",
       "description": "Passkeys and recovery codes for your account."
     },
+    "/confirm": {
+      "title": "Confirm with a passkey",
+      "description": "The second step before the school pages open."
+    },
     "/s/[org]": {
       "title": "Student home",
       "description": "Register for clubs and see your result."
@@ -1190,7 +1194,8 @@
       "ngay_nghi_da_qua": "This period is over, so nothing needs to change.",
       "khong_co_nguoi_nhan": "There is nobody to notify yet, so the notice is still unsent.",
       "ngay_nghi_chung": "The school is off that day, so the club cannot change the session.",
-      "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works."
+      "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -4195,7 +4200,15 @@
       "pk_ma_sai": "That code does not match or was already used. Check it or try another code.",
       "pk_thu_qua_nhieu": "5 tries used this hour. Try again later.",
       "pk_dong_hop": "The confirmation box was closed. Press again to continue.",
-      "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device."
+      "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device.",
+      "pk_khoa_cuoi": "The school requires a second step. Add another passkey before removing this one.",
+      "pk_can_ma_dang_ky": "The school has the second step on. A school administrator issues enrolment codes.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
+    },
+    "trang": {
+      "tieuDe": "Confirm with a passkey",
+      "moTa": "The school requires a second step. Confirm once per sign-in.",
+      "chuaCoKhoa": "This account has no passkey yet. Ask a school administrator for an enrolment code."
     }
   }
 }

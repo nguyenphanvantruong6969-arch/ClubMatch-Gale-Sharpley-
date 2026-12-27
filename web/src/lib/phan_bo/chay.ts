@@ -7,6 +7,7 @@ import "server-only";
  *  4. nối kết quả về id web và ghi MỘT lần qua `ghi_lan_xep` (kiểm lại quyền, giai đoạn, hạt giống; một giao dịch).
  *  Dấu vân tay dữ liệu lấy ở bước 2, TRƯỚC khi đọc; `ghi_lan_xep` từ chối nếu dữ liệu đã đổi, `chon_lan_xep` cũng vậy.
  */
+import { tieuDeBuocHai } from "../passkey/tieu_de";
 import { sqlDichVu } from "../db/admin";
 import type { Kq, Loi, Rest } from "../db/rest";
 import { demBaiChuaCham, docHocKy, docNguonXuat, ghepDauVaoXuat, maClbXuat, type NguonXuat } from "../hoc_ky/du_lieu";
@@ -26,7 +27,7 @@ export function tenClbTrongLoi(errors: Loi[], n: Pick<NguonXuat, "buoi" | "clb">
 
 /** Gọi một hàm Python cùng triển khai. `goc` = https://host của chính trang (không lấy từ dữ liệu người dùng). */
 export async function goiPython<T>(goc: string, duong: string, token: string, body: unknown): Promise<Kq<T>> {
-  const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+  const headers: Record<string, string> = { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(await tieuDeBuocHai()) };
   const vuot = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   if (vuot) headers["x-vercel-protection-bypass"] = vuot;
   let res: Response;

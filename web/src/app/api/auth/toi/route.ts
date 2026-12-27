@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isLocale, DEFAULT_LOCALE } from "@/i18n/config";
 import { currentUser } from "@/lib/auth/session";
 import { trangCuaToi } from "@/lib/auth/trang_cua_toi";
+import { PATHNAMES } from "@/i18n/routes";
+import { hrefCong } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +15,6 @@ export async function GET(request: NextRequest) {
   const l = request.nextUrl.searchParams.get("locale") ?? undefined;
   const locale = isLocale(l) ? l : DEFAULT_LOCALE;
   const user = await currentUser();
-  const body = user ? { dangNhap: true, trang: trangCuaToi(locale, user.portal) } : { dangNhap: false, trang: null };
+  const body = user ? { dangNhap: true, trang: user.canBuocHai ? hrefCong(locale, PATHNAMES["/confirm"][locale]) : trangCuaToi(locale, user.portal) } : { dangNhap: false, trang: null };
   return NextResponse.json(body, { headers: { "Cache-Control": "private, no-store" } });
 }
