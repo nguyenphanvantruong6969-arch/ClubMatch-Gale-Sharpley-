@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — AV2 (web): gỡ siêu dữ liệu khỏi ảnh và video bài làm (ASVS 14.2.8)
+
+- Trang làm bài gỡ vị trí GPS, tên máy, XMP, ghi chú và phần dính sau ảnh trước khi tải lên (JPEG, PNG, WebP, HEIC, MP4, MOV, WebM); giữ hướng xoay và chất lượng. Máy chủ không nhận tệp mà phần đầu còn siêu dữ liệu.
+- `web/src/lib/lam_bai/sieu_du_lieu.ts`, `web/src/lib/lam_bai/api.ts`, `web/src/components/lam_bai/LamBai.tsx`.
+- Tests: `web/tests/av2a_sieu_du_lieu.test.ts` (tệp mẫu thật ở `web/tests/mau_sieu_du_lieu/`).
+
 ## 2026-12-27 — AV1 lô D: câu đầy đủ về bản ghi bảo mật trên trang Quyền riêng tư
 
 - `web/messages/{vi,en}.json`, mục "Khi có tài khoản": câu về bản ghi nay kể các sự kiện bảo mật được ghi (đăng nhập, đăng xuất, gửi mã, thay đổi passkey, yêu cầu bị từ chối), khớp `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`. Truong duyệt ngày 27/12/2026.

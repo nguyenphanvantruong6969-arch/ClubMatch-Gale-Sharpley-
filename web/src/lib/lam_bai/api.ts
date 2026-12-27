@@ -9,6 +9,7 @@ import { UUID } from "../portal/dieu_huong";
 import { Rest, type CauHinhRest, type Loi } from "../db/rest";
 import { kiemNoiDung } from "./noi_dung_tep";
 import { anhQuaLon } from "./kich_thuoc_anh";
+import { goSieuDuLieu } from "./sieu_du_lieu";
 import { DUONG_DAN_KHO, TOI_DA_BYTE, tenTepKho } from "./trang_thai";
 import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
@@ -130,6 +131,8 @@ export async function xuLyLamBai(
         return loi(503, "khong_ket_noi");
       }
       if (!dau || !kiemNoiDung(tep.mime, dau) || anhQuaLon(tep.mime, dau)) return loi(200, "media_khong_hop_le");
+      // AV1 (ASVS 14.2.8): trang làm bài đã gỡ siêu dữ liệu trước khi tải; phần đầu tệp vẫn còn thì không nhận.
+      if (goSieuDuLieu(tep.mime, dau) !== dau) return loi(200, "media_khong_hop_le");
       const day = await hetHanMuc(rest, path, tep.size);
       if (day) return day;
       try {
