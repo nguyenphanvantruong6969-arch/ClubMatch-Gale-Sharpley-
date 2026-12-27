@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { neonAuth } from "@/lib/auth/neon";
 import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN } from "@/lib/ma_ca_nhan/cookie";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 /** Sentinel: the Neon middleware "redirects to login" here when there is no session; we turn that into `auth_error`. */
 const KHONG_PHIEN = "/__khong-phien";
@@ -29,6 +30,7 @@ export async function GET(request: NextRequest) {
     if (loc && new URL(loc, origin).pathname !== KHONG_PHIEN) return res; // verifier swapped: come back once more
     const { data } = await auth.getSession(); // checks with Neon Auth; cookies it refreshes go on this response
     if (data?.session) {
+      ghiSuKien("dang_nhap_ngoai", loi ? "that_bai" : "thanh_cong", { uid: data.user?.id, ...(loi ? { lyDo: "gan_that_bai" } : {}) });
       const ve = NextResponse.redirect(back);
       if (loi) {
         // MD5: đang đăng nhập mà quay về kèm lỗi BẤT KỲ (vd. email không trùng) là gắn tài khoản không được: hiện lại
@@ -40,6 +42,7 @@ export async function GET(request: NextRequest) {
       return ve;
     }
   }
+  ghiSuKien("dang_nhap_ngoai", "that_bai", { lyDo: khacCach ? "khac_cach" : "khong_co_phien" });
   back.searchParams.set("auth_error", khacCach ? "khac_cach" : "1"); // the sign-in page shows `errors.auth.failed`
   return NextResponse.redirect(back);
 }

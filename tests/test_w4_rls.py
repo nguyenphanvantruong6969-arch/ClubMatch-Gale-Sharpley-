@@ -464,8 +464,8 @@ select public.luu_cau(:'aid', :'qn', '""" + resp + """')::text;
 
 def test_luu_cau_sau_deadline_bi_tu_choi(pg):  # noqa: F811
     rc, out, err = beh(pg, "s1", start() + """
-update public.attempt set deadline_at = clock_timestamp() - interval '1 second' where id = :'aid';
 select (public.lay_de_thi(:'aid')->'data'->>'current_question_id') as q1 \\gset
+update public.attempt set deadline_at = clock_timestamp() - interval '1 second' where id = :'aid';
 select public.luu_cau(:'aid', :'q1', '{"choice": 0}')::text;
 select count(*) from public.answer;
 """)

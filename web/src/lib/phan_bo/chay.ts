@@ -12,6 +12,7 @@ import type { Kq, Loi, Rest } from "../db/rest";
 import { demBaiChuaCham, docHocKy, docNguonXuat, ghepDauVaoXuat, maClbXuat, type NguonXuat } from "../hoc_ky/du_lieu";
 import { dungBanMau } from "../hoc_ky/xuat_so_nhap";
 import { bamDauVao, banDoTuNguon, coTheXep, ghepKetQua, type KetQuaDongCo, type ThongKe } from "./ket_qua";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 const loi = (code: string, params: Loi["params"] = {}): Kq<never> => ({ ok: false, data: null, errors: [{ code, params }] });
 
@@ -47,7 +48,10 @@ export async function xepThu(p: { rest: Rest; token: string; uid: string }, term
   if (!coTheXep(h.data.phase)) return loi("sai_giai_doan_xep", { giai_doan: h.data.phase });
   const quyen = await p.rest.rpc<boolean>("term_admin", { t: termId });
   if (!quyen.ok) return { ok: false, data: null, errors: quyen.errors };
-  if (quyen.data !== true) return loi("khong_du_quyen");
+  if (quyen.data !== true) {
+    ghiSuKien("phan_quyen", "tu_choi", { uid: p.uid, duong: "/a/[org]/hoc-ky/[term]" });
+    return loi("khong_du_quyen");
+  }
   let sql: ReturnType<typeof sqlDichVu>;
   try {
     sql = sqlDichVu();
