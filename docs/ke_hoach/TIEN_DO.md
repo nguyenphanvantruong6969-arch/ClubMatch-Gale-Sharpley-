@@ -584,3 +584,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | PK1 lô 2 (web: chặn ở CSDL, trang xác nhận; công tắc tắt) | xong phần mã, chờ CI | 2026-12-27 | web/neon/migrations/20261230110000_pk1b_chan.sql, web/src/lib/passkey, web/src/app/[locale]/confirm | tests/test_pk1b_chan.py, web/tests/pk1b_chan.test.ts |
 | AV1 (web: thời gian chờ, log, trần địa chỉ, thử lại) | đang: PR mở | 2026-12-27 | web/src/lib/db/, docs/bao_mat/ | web/tests/av1x_rest.test.ts | |
 | AV1 (web: đóng phiên cũ, che thẻ khác) | đang: PR mở | 2026-12-27 | web/src/lib/auth/, web/src/components/CanhPhien.tsx | web/tests/av1y_phien.test.ts | |
+| AV2 (web: gỡ siêu dữ liệu tệp bài làm) | đang: PR mở | 2026-12-27 | web/src/lib/lam_bai/sieu_du_lieu.ts | web/tests/av2a_sieu_du_lieu.test.ts | |
