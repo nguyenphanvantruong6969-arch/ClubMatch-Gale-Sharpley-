@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — SV2 (web): điểm danh buổi cũ hiện lại đúng dấu đã ghi
+
+- Giáo viên, quản trị: chọn một buổi cũ hơn 6 buổi gần nhất thì bảng hiện dấu đã ghi, không còn «có mặt» cho mọi em; bấm Lưu không còn ghi đè nhầm. Đọc không được thì báo lỗi, không dựng bảng.
+- Bỏ câu cảnh báo ghi đè của SV1. Không migration: đọc thẳng hai bảng điểm danh, quyền đọc do RLS sẵn có quyết định.
+- `web/src/lib/phan_bo/diem_danh.ts`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, hai trang điểm danh, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/sv2_diem_danh_buoi_cu.test.ts`.
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).
