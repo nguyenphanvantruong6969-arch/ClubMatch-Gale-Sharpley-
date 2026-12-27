@@ -47,7 +47,20 @@
       "/privacy": "Quyền riêng tư",
       "/terms": "Điều khoản",
       "/contact": "Liên hệ",
-      "/research": "Nghiên cứu"
+      "/research": "Nghiên cứu",
+      "/how-it-works": "Cách hoạt động",
+      "/demo": "Chạy thử",
+      "/faq": "Hỏi đáp",
+      "/sign-in": "Đăng nhập",
+      "/vao": "Vào bằng mã cá nhân",
+      "/parent": "Trang phụ huynh",
+      "/register-school": "Đăng ký trường mới"
+    },
+    "cot": {
+      "timHieu": "Tìm hiểu",
+      "vao": "Vào hệ thống",
+      "duAn": "Dự án",
+      "phapLy": "Pháp lý"
     }
   },
   "meta": {

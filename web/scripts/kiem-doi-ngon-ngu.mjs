@@ -119,7 +119,7 @@ async function lichSuVaGhiNho(co) {
   await t.goBack();
   await t.waitForURL("**/en/faq");
   await t.waitForFunction(() => document.querySelector("h1")?.textContent === "FAQ" && document.documentElement.lang === "en");
-  dung((await t.locator("footer a").first().innerText()) === "Privacy", `${co.ten} Quay lại: trang trước cũng hiện tiếng Anh, từ đầu tới chân trang`);
+  dung((await t.locator("footer a[href$='/privacy']").innerText()) === "Privacy", `${co.ten} Quay lại: trang trước cũng hiện tiếng Anh, từ đầu tới chân trang`);
 
   const o = await nut(t, "vi");
   const o2 = t.locator(`${co.ten === "360" ? "#site-menu" : ".header-tools > .cd-rong"} .lang-switch a[lang=en]`);

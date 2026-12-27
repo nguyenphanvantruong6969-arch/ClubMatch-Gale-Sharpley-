@@ -44,7 +44,14 @@ export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
 
 /** Pages in the main navigation, in order. Home is the logo; privacy/terms/contact live in the footer. */
 export const NAV_PAGES = ["/how-it-works", "/demo", "/faq"] as const satisfies readonly AppPathname[];
-export const FOOTER_PAGES = ["/privacy", "/terms", "/contact", "/research"] as const satisfies readonly AppPathname[];
+/** BT4: chân trang chia cột có tên (V6). Thứ tự là thứ tự hiện trên trang. */
+export const FOOTER_COT = [
+  ["timHieu", ["/how-it-works", "/demo", "/faq"]],
+  ["vao", ["/sign-in", "/vao", "/parent", "/register-school"]],
+  ["duAn", ["/research", "/contact"]],
+  ["phapLy", ["/privacy", "/terms"]],
+] as const satisfies ReadonlyArray<readonly [string, readonly AppPathname[]]>;
+export const FOOTER_PAGES = FOOTER_COT.flatMap(([, trang]) => trang);
 
 /** Routes behind sign-in: excluded from the sitemap and marked `noindex`. */
 export const PRIVATE_PAGES = ["/sign-in", "/sign-out", "/passkeys", "/confirm", "/sessions", "/consent", "/join", "/notifications", "/parent", "/register-school", "/vao", "/s/[org]", "/t/[org]", "/a/[org]", "/super", "/self-check/[term]"] as const satisfies readonly AppPathname[];
