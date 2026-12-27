@@ -9,6 +9,8 @@ import { layToken } from "@/lib/auth/phien";
 import { passkeyBat } from "@/lib/passkey/cau_hinh";
 import { nguCanhPasskey } from "@/lib/passkey/phien";
 import { docTrangThai } from "@/lib/passkey/xu_ly";
+import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import LienKet from "@/components/LienKet";
 import { privateMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/config";
 
@@ -18,7 +20,7 @@ export async function generateMetadata() {
 }
 
 /** PK1: khoá passkey và mã khôi phục của chính mình. Chỉ cán bộ; khoá công khai không xuống trình duyệt. */
-export default async function Page() {
+export default async function Page(props?: { searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
   if (!passkeyBat()) notFound();
   const locale = (await getLocale()) as Locale;
   if (!(await layToken())) return redirect({ href: "/sign-in", locale });
@@ -30,10 +32,13 @@ export default async function Page() {
   const khoa: KhoaHien[] | null = t?.data
     ? t.data.khoa.map((k) => ({ id: k.id, ten: k.ten, loai: k.loai, tu: k.tao_luc, dung: k.dung_luc }))
     : null;
-  return <Than khoa={khoa} daXacNhan={t?.data?.da_xac_nhan ?? false} soMa={t?.data?.so_ma_con ?? 0} />;
+  // Đến từ trang bước xác nhận thứ hai của một trường: nhắc rằng ở đây chưa lưu gì cho trường, và có lối quay lại.
+  const truong = (await props?.searchParams)?.truong;
+  const veTruong = typeof truong === "string" && SLUG.test(truong) ? hrefCong(locale, `/a/${truong}/passkey`) : null;
+  return <Than khoa={khoa} daXacNhan={t?.data?.da_xac_nhan ?? false} soMa={t?.data?.so_ma_con ?? 0} veTruong={veTruong} />;
 }
 
-function Than({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[] | null; daXacNhan: boolean; soMa: number }) {
+function Than({ khoa, daXacNhan, soMa, veTruong }: { khoa: KhoaHien[] | null; daXacNhan: boolean; soMa: number; veTruong: string | null }) {
   const t = useTranslations("passkey");
   return (
     <div className="wrap page auth-page">
@@ -41,6 +46,9 @@ function Than({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[] | null; daXacNhan: b
         <h1>{t.giu("tieuDe")}</h1>
         <p className="lede">{t.giu("moTa")}</p>
       </div>
+      {veTruong && (
+        <p className="note">{t.giu("veTruong")} <LienKet href={veTruong}>{t.giu("veTruongNut")}</LienKet></p>
+      )}
       {khoa ? (
         <TinNhanKhach ns={NS_TRANG.passkey}>
           <Passkey khoa={khoa} daXacNhan={daXacNhan} soMa={soMa} />

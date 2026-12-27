@@ -4438,9 +4438,9 @@
       "thieu": "{n} người trong nhóm này chưa có passkey. Khi lưu, họ cần mã đăng ký mới vào được, nên hãy cấp mã cho từng người.",
       "luu": "Lưu",
       "daLuu": {
-        "tat": "Bước xác nhận thứ hai đã tắt cho cả trường.",
-        "quan_tri": "Từ lần mở trang tiếp theo, quản trị của trường cần xác nhận bằng passkey.",
-        "can_bo": "Từ lần mở trang tiếp theo, quản trị và giáo viên của trường cần xác nhận bằng passkey."
+        "tat": "Đã lưu. Bước xác nhận thứ hai đã tắt cho cả trường.",
+        "quan_tri": "Đã lưu. Từ lần mở trang tiếp theo, quản trị của trường cần xác nhận bằng passkey.",
+        "can_bo": "Đã lưu. Từ lần mở trang tiếp theo, quản trị và giáo viên của trường cần xác nhận bằng passkey."
       },
       "canBo": "Cán bộ của trường",
       "quanTri": "Quản trị",
@@ -4454,8 +4454,25 @@
       "datLaiChac": "Đặt lại và cấp mã",
       "maMoi": "Mã đăng ký của {ten}. Hãy đưa trực tiếp cho người này. Mã dùng một lần trong 24 giờ và chỉ hiện lúc này.",
       "maDaDua": "Đã đưa mã",
-      "canDangNhapLai": "Việc này cần một lần đăng nhập trong 60 phút gần nhất. Hãy đăng xuất, đăng nhập lại rồi làm tiếp."
-    }
+      "canDangNhapLai": "Việc này cần một lần đăng nhập trong 60 phút gần nhất. Hãy đăng xuất, đăng nhập lại rồi làm tiếp.",
+      "hienTai": {
+        "tat": "Cài đặt đang lưu: chưa yêu cầu ai xác nhận bằng passkey.",
+        "quan_tri": "Cài đặt đang lưu: quản trị phải xác nhận bằng passkey.",
+        "can_bo": "Cài đặt đang lưu: quản trị và giáo viên phải xác nhận bằng passkey."
+      },
+      "chuaLuu": "Chưa lưu. Lựa chọn “{muc}” chỉ có hiệu lực sau khi bấm Lưu.",
+      "conThieu": "Còn thiếu một việc trước khi lưu được: thêm một passkey nữa hoặc tạo mã khôi phục cho tài khoản này.",
+      "roiTrang": "Lựa chọn chưa được lưu. Vẫn rời trang này?",
+      "chuaDoi": "Chưa có gì được lưu. Cài đặt của trường chỉ đổi khi bấm Lưu trên trang này.",
+      "buoc": {
+        "xacNhan": "Xác nhận bằng passkey.",
+        "them": "Thêm passkey cho tài khoản này, rồi quay lại trang này.",
+        "chon": "Chọn nhóm áp dụng.",
+        "luu": "Bấm Lưu."
+      }
+    },
+    "veTruong": "Thêm hay xác nhận passkey ở trang này chưa đổi gì cho trường. Để bật yêu cầu, quay lại chọn nhóm rồi bấm Lưu.",
+    "veTruongNut": "Quay lại Bước xác nhận thứ hai"
   },
   "gioiThieu": {
     "truong": {
