@@ -3436,6 +3436,7 @@
     "nguoiLam": "By: {ma}",
     "heThong": "System",
     "khongDoi": "No changes.",
+    "khongChiTiet": "There are no further details to show.",
     "them": "added",
     "xoa": "removed",
     "trong": "No log entries match the filter.",
@@ -3458,7 +3459,131 @@
     "kiemChuoi": "Check the log",
     "kiemChuoiMoTa": "Recompute the hash of every row to see whether any was edited or removed.",
     "chuaKiem": "Not checked",
-    "maKhac": "Other ({ma})"
+    "maKhac": "Other ({ma})",
+    "giaTri": {
+      "role": {
+        "school_admin": "School admin",
+        "club_staff": "Club teacher",
+        "homeroom": "Homeroom teacher",
+        "student": "Student",
+        "parent": "Parent"
+      },
+      "status": {
+        "invited": "Invited",
+        "pending": "Waiting for approval",
+        "active": "Active",
+        "left": "Left",
+        "suspended": "Suspended",
+        "draft": "Draft",
+        "submitted": "Submitted"
+      },
+      "phase": {
+        "SETUP": "Setup",
+        "PRECHECK": "Checking",
+        "OPEN": "Registration open",
+        "CLOSED": "Registration closed",
+        "DEMAND_REVIEW": "Reviewing demand",
+        "ALLOCATED": "Placed",
+        "PUBLISHED": "Published",
+        "APPEAL": "Appeals",
+        "MONITORING": "Monitoring",
+        "ARCHIVED": "Archived"
+      },
+      "type": {
+        "FREE": "Free",
+        "LIMITED": "Limited",
+        "SELECTIVE": "Selective"
+      },
+      "kind": {
+        "QUIZ": "Quiz",
+        "MEDIA": "Video or photo",
+        "ma_moi": "Invite code",
+        "ma_phu_huynh": "Parent code",
+        "mcq": "Multiple choice",
+        "numeric": "Number answer",
+        "upload": "File upload",
+        "tos": "Terms",
+        "privacy": "Privacy",
+        "parent": "Parent consent",
+        "school_data": "School data agreement"
+      },
+      "loai": {
+        "dang_ky": "Registration",
+        "xac_nhan": "Confirmation",
+        "diem_sai": "Wrong score",
+        "huy_chuong_sai": "Wrong medal",
+        "phieu_sai": "Wrong form",
+        "khac": "Other",
+        "ip": "By network address",
+        "toan_cuc": "Whole system",
+        "truong": "By school",
+        "thiet_bi": "Device-bound",
+        "dong_bo": "Synced"
+      },
+      "trang_thai": {
+        "cho": "Waiting",
+        "da_huy": "Cancelled",
+        "da_xoa": "Permanently deleted",
+        "dang_xem": "Under review",
+        "chap_nhan": "Accepted",
+        "tu_choi": "Declined",
+        "duyet": "Approved",
+        "huy": "Cancelled",
+        "nhan": "Accepted",
+        "het_han": "Expired",
+        "co_mat": "Present",
+        "vang": "Absent without leave",
+        "vang_phep": "Absent with leave",
+        "de_xuat": "Waiting for approval",
+        "da_duyet": "Approved",
+        "tong_ket": "Wrapped up",
+        "hieu_luc": "In force",
+        "da_thu_hoi": "Revoked",
+        "mo": "Open",
+        "dong": "Closed",
+        "cong_bo": "Published"
+      },
+      "pham_vi": {
+        "chua_co_cho": "Students without a place",
+        "doi_clb": "Club change",
+        "quan_tri": "Admins",
+        "can_bo": "Staff"
+      },
+      "source": {
+        "auto": "Automatic",
+        "manual": "By hand",
+        "import": "Imported"
+      },
+      "vai": {
+        "school_admin": "School admin",
+        "parent": "Parent",
+        "platform_admin": "ClubMatch admin"
+      },
+      "vai_tro": {
+        "student": "Student",
+        "teacher": "Teacher",
+        "truong": "Club leader",
+        "pho": "Deputy leader",
+        "thanh_vien": "Member"
+      }
+    },
+    "co": "Yes",
+    "khong": "No",
+    "khongCo": "(empty)",
+    "daXoa": "(no longer in the system)",
+    "caiDat": "Detailed settings",
+    "daDoi": "changed",
+    "thu": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "tieuDeDong": "{hanhDong} {doiTuong}",
+    "nguoiKhongTen": "Unnamed account ({ma})"
   },
   "bs4": {
     "tieuDe": "Term comparison",

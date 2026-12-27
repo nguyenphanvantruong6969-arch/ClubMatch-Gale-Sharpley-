@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường
+
+- Trang Nhật ký hiện tên người, câu lạc bộ, học kỳ thay cho mã; vai trò, trạng thái, giai đoạn thành chữ (VI và EN); giờ ISO thành giờ Việt Nam. Dòng tiêu đề nói rõ việc gì, với ai («Thêm thành viên: …»).
+- Ẩn cột nội bộ (mã dòng, mã trường, mã băm), cột trống và giờ trùng với giờ của chính mục đó.
+- Chỉ đổi cách hiện: dòng đã lưu trong `audit_log` và chuỗi băm không đổi. Không migration. Tên được đọc bằng đúng quyền của quản trị đang xem (RLS).
+- `web/src/lib/nhat_ky/de_doc.ts`, `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/app/[locale]/a/[org]/nhat-ky/page.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/nhat_ky.test.ts`.
+
 ## 2026-12-27 — BT3 (web): điều hướng gọn hơn
 
 - Trong cổng, đầu trang không còn các mục giới thiệu web và nút «Trang chính»; logo đưa về trang chính của cổng. Đăng xuất hiện ngay, không chờ hỏi phiên.
