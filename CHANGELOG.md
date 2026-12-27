@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 (web): đăng nhập lại đóng phiên cũ, đăng xuất che các thẻ khác
+
+- Đăng nhập thành công thì phiên trình duyệt đang cầm bị đóng ở dịch vụ đăng nhập.
+- Đăng xuất ở một thẻ thì trang cổng ở thẻ khác che nội dung ngay, rồi tải lại khi phiên đã hết.
+- Bảng ASVS: ghi chú 7.2.4, 14.3.1. Tests: `web/tests/av1y_phien.test.ts`, `web/tests/av1b2_canh_phien.test.ts`.
+
 ## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
 
 - Mỗi học sinh, mỗi học kỳ tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`. Chỉ tệp mới nhất của mỗi câu được tính; tệp đã thay và chỗ xin tải lên chưa xác nhận có trần riêng 60 tệp, 1 GiB trong 24 giờ.
