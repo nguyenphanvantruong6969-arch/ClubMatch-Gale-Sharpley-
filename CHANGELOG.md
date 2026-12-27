@@ -3,6 +3,7 @@
 ## 2026-12-27 — BT10 (web): trang chủ không làm mờ chữ, học sinh có nút vào bằng mã
 
 - Ô lợi ích và danh sách lối vào không còn mờ 35 % khi cuộn; vẫn trượt lên nhẹ.
+- Đổi VI / EN giữa trang: vị trí đang đọc không còn neo vào hình trang trí (trên điện thoại, logo nay nằm cao hơn nên trang bị xê 2 px).
 - Phần mở đầu: Đăng nhập (nút chính), Vào bằng mã cá nhân (nút phụ), chạy thử thành liên kết. Đăng ký trường ở mục riêng bên dưới, dự án nghiên cứu ở chân trang.
 - Đổi hai lựa chọn trước của Truong: hiệu ứng mờ dần PX20 (23/12) và trang chủ nói với nhà trường trước PX11.
 - `web/src/app/[locale]/page.tsx`, `web/src/components/trang/MoDau.css`, `web/messages/{vi,en}.json`, `DESIGN.md`. Không migration.

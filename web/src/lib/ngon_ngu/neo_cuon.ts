@@ -12,7 +12,8 @@ export function layNeo(): Neo {
   if (!chinh || window.scrollY < 1) return null;
   const dauTrang = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
   for (let y = Math.max(0, dauTrang) + 4; y < window.innerHeight; y += 16) {
-    let el: Element | null = document.elementsFromPoint(window.innerWidth / 2, y).find((e) => chinh.contains(e) && e !== chinh) ?? null;
+    // Hình trang trí không phải dòng đang đọc, và có khối đung đưa: neo vào đó thì cả trang bị cuộn lệch theo nhịp đung đưa.
+    let el: Element | null = document.elementsFromPoint(window.innerWidth / 2, y).find((e) => chinh.contains(e) && e !== chinh && !e.closest('[aria-hidden="true"], [role="img"]')) ?? null;
     if (!el || !laDong(el)) continue; // khoảng trống giữa hai khối: tìm tiếp xuống dưới
     // Liên kết hay chữ đậm giữa câu có thể sang dòng khác ở ngôn ngữ kia, trong khi đoạn văn đứng yên: neo vào khối chứa nó.
     while (el !== chinh && !el.matches("input, select, textarea, button, img, svg") && /^(inline|contents)$/.test(getComputedStyle(el).display)) el = el.parentElement!;
