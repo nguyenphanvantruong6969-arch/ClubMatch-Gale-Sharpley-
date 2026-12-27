@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — BT15 (tài liệu): cách kiểm từng luật, kịch bản thử với người thật
+
+- DESIGN.md có bảng «How each law is checked»: 64 luật, mỗi luật ghi test giữ nó (đủ hoặc một phần) hoặc ghi là lời khuyên. Hôm nay: 2 đủ, 29 một phần, 33 lời khuyên.
+- `docs/ke_hoach/THU_NGHIEM_NGUOI_DUNG.md`: bản nháp kịch bản thử cho 5 học sinh, 3 giáo viên và phiếu đồng ý; nhà trường duyệt trước khi dùng. Chưa thử với ai.
+- Không đổi mã của trang, không migration.
+- Tests: `web/tests/bt15_cach_kiem_luat.test.ts`.
+
 ## 2026-12-27 — BT13 (web): nút nói vì sao, danh sách trống có bước tiếp, một tầng gập
 
 - Nút lưu câu trả lời và nút Vào (mã cá nhân) luôn bấm được; bấm khi còn thiếu thì nói thiếu gì (L21).
