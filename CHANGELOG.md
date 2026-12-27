@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): hàm Python đọc JSON chặt, báo lỗi không theo chuyển hướng
+
+- `web/api/*`: thân yêu cầu có khoá lặp, NaN hoặc Infinity bị từ chối; lời gọi PostHog của động cơ không đi theo chuyển hướng.
+- Bảng ASVS: 1.5.3 thành `dat`, ghi chú 15.3.2. Tests: `tests/test_av1_doc_json.py`.
+
 ## 2026-12-27 — AV1 lô B (web): rà biểu thức chính quy
 
 - `web/tests/av1n_redos.test.ts` quét mọi mẫu bằng `recheck` (gói dev mới, ghim 4.5.0). Đổi vài mẫu bậc hai sang dạng tuyến tính (tên tệp, slug, ô số), thêm chặn độ dài email người nhận. Kết quả không đổi.
