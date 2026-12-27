@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): rà biểu thức chính quy
+
+- `web/tests/av1n_redos.test.ts` quét mọi mẫu bằng `recheck` (gói dev mới, ghim 4.5.0). Đổi vài mẫu bậc hai sang dạng tuyến tính (tên tệp, slug, ô số), thêm chặn độ dài email người nhận. Kết quả không đổi.
+- Bảng ASVS: 1.3.12 thành `dat`.
+
 ## 2026-12-27 — AV1 lô B (web): danh sách tên máy khi chuyển ra ngoài, tham số lặp
 
 - `lib/auth/dich_ngoai.ts`: đăng nhập ngoài và gắn Google chỉ chuyển tới `accounts.google.com`, `login.microsoftonline.com` hoặc máy chủ Neon Auth.
