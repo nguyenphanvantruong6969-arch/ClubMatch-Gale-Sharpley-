@@ -168,11 +168,11 @@ async function bangTrinhDuyet() {
       await h.mo(`/s/${TRUONG}`);
       await h.p.locator("button.tile").first().click();
       const the = await h.p.locator("button.tile").evaluateAll((ds) => ds.map((e) => {
-        const r = (s) => e.querySelector(s).getBoundingClientRect(), k = e.getBoundingClientRect(), a = r(".hinh-cd"), b = r(".tile-name"), c = r(".tile-state");
-        return { rong: a.width, trai: a.left - k.left, ten: b.left - k.left, cach: b.left - a.right, phai: k.right - c.right, thoang: c.left - b.right };
+        const r = (s) => e.querySelector(s).getBoundingClientRect(), k = e.getBoundingClientRect(), a = r(".hinh-cd"), b = r(".tile-name"), c = r(".tile-state"), l = r(".tile-meta");
+        return { rong: a.width, trai: a.left - k.left, ten: b.left - k.left, cach: b.left - a.right, phai: k.right - c.right, thoang: c.left - b.right, dinh: Math.abs(a.top - b.top), sat: l.top - b.bottom };
       }));
       const deu = (k) => Math.max(...the.map((x) => x[k])) - Math.min(...the.map((x) => x[k])) <= 1;
-      can(the.length > 1 && the.every((x) => Math.abs(x.rong - 32) <= 1 && x.cach >= 8 && x.thoang >= 0) && ["trai", "ten", "phai"].every(deu), `[${ten}] thẻ câu lạc bộ: ${the.length} hình cùng cỡ, thẳng cột với tên`);
+      can(the.length > 1 && the.every((x) => Math.abs(x.rong - 32) <= 1 && x.cach >= 8 && x.thoang >= 0 && x.dinh <= 8 && x.sat >= 0 && x.sat <= 12) && ["trai", "ten", "phai"].every(deu), `[${ten}] thẻ câu lạc bộ: ${the.length} hình cùng cỡ, thẳng cột với tên`);
       await chupDai(h, "bt1-the");
       await h.mo(`/s/${TRUONG}/cau-lac-bo`);
       can(await h.p.locator(".hinh-cd").count() === 6 && await tran(h.p) <= 0, `[${ten}] trang xem trước: đủ sáu hình, không tràn`);
@@ -181,7 +181,8 @@ async function bangTrinhDuyet() {
       const g = await vao("teacher.PRECHECK");
       await g.mo(`/t/${TRUONG}`);
       await g.p.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; }));
-      can(await g.p.locator('select[name="chu_de"]').count() === 3 && await tran(g.p) <= 0, `[${ten}] giáo viên: mỗi câu lạc bộ một ô chủ đề, không tràn`);
+      const [soO, soForm] = [await g.p.locator('select[name="chu_de"]').count(), await g.p.locator('[name="buoi_thuong_lam"]').count()];
+      can(soForm > 0 && soO === soForm && await tran(g.p) <= 0, `[${ten}] giáo viên: mỗi câu lạc bộ một ô chủ đề, không tràn`);
       await chupDai(g, "bt1-giao-vien");
       await g.xong();
       const q = await vao("admin.SETUP");
