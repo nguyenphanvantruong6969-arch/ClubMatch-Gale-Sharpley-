@@ -15,8 +15,13 @@
   font: inherit; text-align: start; color: var(--text); background-color: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); cursor: pointer;
 }
 .mp-chon button[aria-pressed="true"], .mp-ds button[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
-.mp-chon button { display: grid; grid-template-columns: 2rem minmax(0, 1fr); }
-.mp-chon .mp-so { grid-row: span 2; }
+/* BT1 (V4, V7): như thẻ đăng ký thật: hình bên trái, tên và thứ tự đã chọn ở dòng đầu, số chỗ ở dòng dưới. */
+.mp-chon button { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 1.75rem; }
+.mp-chon button > * { grid-column: 2; }
+.mp-chon .mp-phu { grid-column: 2 / -1; }
+.mp-chon .hinh-cd { grid-area: 1 / 1 / span 2; }
+.mp-chon .mp-so { grid-area: 1 / 3; }
+.mp-chon button[aria-pressed="true"] .hinh-cd { color: var(--action); }
 .mp-so { inline-size: 1.75rem; block-size: 1.75rem; display: grid; place-items: center; border: 1px dashed var(--text-3); border-radius: var(--r-pill); font-weight: 600; font-size: var(--fs-label); }
 .mp-chon button[aria-pressed="true"] .mp-so { border: 1px solid var(--action); color: var(--action); }
 .mp-boc { display: inline-flex; align-items: center; gap: var(--s-2xs); font-size: var(--fs-label); }

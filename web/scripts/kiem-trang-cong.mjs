@@ -178,6 +178,23 @@ async function bangTrinhDuyet() {
       can(await h.p.locator(".hinh-cd").count() === 6 && await tran(h.p) <= 0, `[${ten}] trang xem trước: đủ sáu hình, không tràn`);
       await chupDai(h, "bt1-xem-truoc");
       await h.xong();
+      // BT1: phần thử làm học sinh ở trang chủ (khách, chưa đăng nhập) có hình, chọn thì đổi màu mà không ô nào nhảy.
+      const k = await vao(null, { traLoi: false });
+      await k.mo("/");
+      await k.p.getByRole("button", { name: m.ck.tuChoi }).click();
+      const doO = () => k.p.locator(".mp-chon button").evaluateAll((ds) => ds.map((e) => {
+        const r = (s) => e.querySelector(s).getBoundingClientRect(), b = e.getBoundingClientRect(), a = r(".hinh-cd"), t = r(".mp-ten"), c = r(".mp-so");
+        return { cao: Math.round(b.height), rong: Math.round(a.width), hinh: Math.round(a.left - b.left), ten: Math.round(t.left - b.left), so: Math.round(b.right - c.right), mau: getComputedStyle(e.querySelector(".hinh-cd")).color };
+      }));
+      const truoc = await doO();
+      await k.p.locator(".mp-chon button").first().click();
+      await k.p.locator('.mp-chon button[aria-pressed="true"]').waitFor();
+      const sau = await doO();
+      const bo = (o) => JSON.stringify({ ...o, mau: 0 });
+      can(truoc.length === 3 && truoc.every((o, i) => o.rong === 32 && o.ten > o.hinh + 32 && bo(o) === bo(truoc[0]) && bo(o) === bo(sau[i])) && sau[0].mau !== sau[1].mau && truoc[0].mau === sau[1].mau && await tran(k.p) <= 0,
+        `[${ten}] trang chủ, thử làm học sinh: ba hình thẳng cột, chọn chỉ đổi màu (${JSON.stringify(sau[0])})`);
+      if (anh) await k.p.locator(".mp-hs").screenshot({ path: join(anh, `bt1-trang-chu_${rong}_${lang}.png`) });
+      await k.xong();
       const g = await vao("teacher.PRECHECK");
       await g.mo(`/t/${TRUONG}`);
       await g.p.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; }));
