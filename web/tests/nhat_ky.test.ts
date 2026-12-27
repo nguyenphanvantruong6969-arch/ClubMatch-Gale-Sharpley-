@@ -6,6 +6,7 @@ import NhatKyBang from "../src/components/nhat_ky/NhatKyBang";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
 import { Rest } from "../src/lib/db/rest";
+import { docThayDoi, docTen, chuThe } from "../src/lib/nhat_ky/de_doc";
 import { CO_TRANG, docBoLoc, docNhatKy, dungTruyVan, gioVnDayDu, hrefTrang, rutMa, soSanh, type DongNhatKy } from "../src/lib/nhat_ky/nhat_ky";
 
 const ORG = "11111111-1111-1111-1111-111111111111";
@@ -146,8 +147,9 @@ describe("giao diện", () => {
     it(`${ten}: hiện sự khác biệt, không có nút ghi nào`, () => {
       const h = ve([dong(1)]);
       expect(h).toContain(`<strong>${m.cot.phase}</strong>`);
-      expect(h).toContain("<code>SETUP</code>");
-      expect(h).toContain("<code>OPEN</code>");
+      // NK1: mã giai đoạn hiện thành chữ, không còn mã thô.
+      expect(h).toContain(`${m.giaTri.phase.SETUP} → ${m.giaTri.phase.OPEN}`);
+      expect(h).not.toContain("SETUP");
       expect(h).toContain("12/12/2026 08:00:00");
       expect(h).not.toContain('method="post"');
       expect(h).not.toContain("<button type=\"button\"");
@@ -166,4 +168,59 @@ describe("giao diện", () => {
       expect(ve([dong(1)])).not.toContain("trang=2");
     });
   }
+});
+
+describe("NK1: nhật ký bằng lời thường", () => {
+  const U = "75c1e2d6-96cc-482b-adc4-272d05881ad9";
+  const M = "32c0c0e0-aeab-4428-852f-6255ad34a92e";
+  const AT = "2026-12-27T10:09:33.401893+00:00";
+  const them = dong(1, {
+    action: "insert", entity: "membership", entity_id: M, actor_id: null, before: null, at: AT,
+    after: { id: M, org_id: ORG, user_id: U, role: "school_admin", status: "active", class_name: null, left_at: null, created_at: AT, joined_at: AT },
+  });
+  const truoc = JSON.stringify(them);
+
+  it("bỏ cột nội bộ, cột trống và giờ trùng giờ của mục; không đụng dòng đã lưu", () => {
+    expect(docThayDoi(them, { [U]: "Nguyễn An" })).toEqual([
+      { khoa: "role", kieu: "them", truoc: null, sau: { loai: "ma", cot: "role", ma: "school_admin" } },
+      { khoa: "status", kieu: "them", truoc: null, sau: { loai: "ma", cot: "status", ma: "active" } },
+      { khoa: "user_id", kieu: "them", truoc: null, sau: { loai: "chu", chu: "Nguyễn An" } },
+    ]);
+    expect(JSON.stringify(them)).toBe(truoc);
+  });
+  it("mã không tra được tên thì không hiện khi thêm, và báo không còn khi sửa", () => {
+    expect(docThayDoi(them, {}).map((x) => x.khoa)).toEqual(["role", "status"]);
+    const sua = dong(2, { before: { club_id: U, updated_at: "2026-12-01T00:00:00Z" }, after: { club_id: M, updated_at: AT } });
+    expect(docThayDoi(sua, { [M]: "Guitar" })).toEqual([{ khoa: "club_id", kieu: "doi", truoc: { loai: "nhan", khoa: "daXoa" }, sau: { loai: "chu", chu: "Guitar" } }]);
+  });
+  it("giờ, ngày, đúng sai, thứ và cài đặt đọc được", () => {
+    const d = dong(3, { before: null, action: "insert", after: { opens_at: "2026-12-27T10:00:00+00:00", ngay: "2026-12-28", read_only: false, weekday: 1, settings: { a: 1 } } });
+    expect(Object.fromEntries(docThayDoi(d, {}).map((x) => [x.khoa, x.sau]))).toEqual({
+      opens_at: { loai: "chu", chu: "27/12/2026 17:00" }, ngay: { loai: "chu", chu: "28/12/2026" },
+      read_only: { loai: "nhan", khoa: "khong" }, weekday: { loai: "thu", so: 1 }, settings: { loai: "nhan", khoa: "caiDat" },
+    });
+  });
+  it("tiêu đề nói về ai", () => expect(chuThe(them, { [U]: "Nguyễn An" })).toBe("Nguyễn An"));
+  it("trang hiện tên và chữ, không còn mã, null hay giờ ISO", () => {
+    for (const [, m] of [["vi", vi.nhatKy], ["en", en.nhatKy]] as const) {
+      const h = renderToStaticMarkup(createElement(NhatKyBang, { dong: [them], loc: loc0, coTrangSau: false, hrefTruoc: null, hrefSau: "", ten: { [U]: "Nguyễn An", [M]: "Nguyễn An" }, ...dich(m as Msg) }));
+      expect(h).toContain(m.giaTri.role.school_admin);
+      expect(h).toContain(`: Nguyễn An`);
+      for (const tho of ["null", "school_admin", "32c0c0e0", "75c1e2d6", "2026-12-27T10:09:33.401893+00:00<"]) expect(h.replace(/dateTime="[^"]*"/g, "")).not.toContain(tho);
+    }
+  });
+  it("tra tên bằng quyền người xem; đọc hỏng một bảng thì trang vẫn mở", async () => {
+    const goi: string[] = [];
+    const f = (async (url: string) => {
+      goi.push(url);
+      if (url.includes("/profile?")) return new Response(JSON.stringify([{ user_id: U, full_name: "Nguyễn An" }]), { status: 200 });
+      if (url.includes("/membership?")) return new Response(JSON.stringify([{ id: M, user_id: U }]), { status: 200 });
+      if (url.includes("/challenge?")) return new Response("{}", { status: 403 });
+      return new Response("[]", { status: 200 });
+    }) as unknown as typeof fetch;
+    const ten = await docTen(new Rest({ url: "https://x.test/db" }, "tok", f), ORG, [them]);
+    expect(ten[U]).toBe("Nguyễn An");
+    expect(ten[M]).toBe("Nguyễn An");
+    expect(goi.filter((u) => u.includes("/membership?")).every((u) => u.includes(`org_id=eq.${ORG}`))).toBe(true);
+  });
 });
