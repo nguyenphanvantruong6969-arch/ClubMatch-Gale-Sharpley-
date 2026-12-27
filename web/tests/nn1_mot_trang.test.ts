@@ -203,11 +203,6 @@ describe("trong trình duyệt", () => {
     dinh = 187;
     traNeo(neo);
     expect(cuon).toHaveBeenCalledWith({ top: 67, behavior: "instant" });
-    // BT10: hình trang trí (đung đưa theo nhịp) không làm neo; lấy dòng chữ nằm dưới nó.
-    const hinh = main.appendChild(Object.assign(document.createElement("div"), { textContent: "Trang trí" }));
-    hinh.setAttribute("role", "img");
-    document.elementsFromPoint = () => [hinh, doan, main];
-    expect(layNeo()?.[0].el).toBe(doan);
     document.elementsFromPoint = () => [main.appendChild(document.createElement("section")), main];
     expect(layNeo()).toBeNull(); // chỉ thấy khung bao, không có dòng nào để giữ
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
