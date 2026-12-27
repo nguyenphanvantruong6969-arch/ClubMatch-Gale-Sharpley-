@@ -4098,7 +4098,7 @@
     "nutCapLaiLop": "Reissue class (PDF)",
     "maHs": "Student or teacher code",
     "nutCapLaiNguoi": "Reissue code (PDF)",
-    "chuaCauHinh": "Codes cannot be issued: the server is missing the secret MA_DANG_NHAP_PEPPER.",
+    "chuaCauHinh": "Sign-in codes can't be issued yet because this feature isn't fully set up. Contact the ClubMatch administrator.",
     "pdf": {
       "tieuDe": "ClubMatch sign-in code",
       "lop": "Class",

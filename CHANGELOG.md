@@ -4,6 +4,7 @@
 
 - Bỏ bảy câu chỉ giải thích trang hay cách hệ thống chạy: gợi ý chỉ tiêu, lịch sinh hoạt, xếp thử, tiến độ nộp phiếu, so sánh học kỳ, giải thích bốc thăm ở trang công bằng, danh sách học sinh.
 - Giữ mọi câu nói hệ quả, hạn, cách nhập, riêng tư và chỗ trống. Trang nhật ký chưa đụng vì PR 266 đang viết lại.
+- Hộp báo thiếu cấu hình ở trang Thành viên nói bằng lời cho nhà trường, không còn nêu tên biến máy chủ; mép trên hộp bằng mép trên thẻ chính (`web/tests/bt18_hop_bao_cho_nha_truong.test.ts`).
 - `web/src/app/[locale]/a/[org]/…`, `web/messages/{vi,en}.json`. Không migration.
 - Tests: `web/tests/gg1_b.test.ts`.
 ## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường

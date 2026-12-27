@@ -4098,7 +4098,7 @@
     "nutCapLaiLop": "Cấp lại cả lớp và tải PDF",
     "maHs": "Mã học sinh hoặc mã giáo viên",
     "nutCapLaiNguoi": "Cấp lại mã và tải PDF",
-    "chuaCauHinh": "Chưa phát mã được vì máy chủ thiếu khoá bí mật MA_DANG_NHAP_PEPPER.",
+    "chuaCauHinh": "Chưa phát được mã đăng nhập vì phần này chưa được cài đặt xong. Hãy liên hệ quản trị ClubMatch.",
     "pdf": {
       "tieuDe": "Mã đăng nhập ClubMatch",
       "lop": "Lớp",
