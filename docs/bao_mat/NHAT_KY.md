@@ -16,6 +16,11 @@ Mô tả hệ thống ngày 26/12/2026.
 
 Ứng dụng không gửi nhật ký đến nơi nào ngoài bảng này.
 
+## Dữ liệu được ghi theo mức bảo vệ (ASVS 16.2.5)
+- `audit_log` giữ giá trị trước và sau của dòng bị đổi (dữ liệu mức 2, chỉ quản trị đọc). Không có mã mời, bản băm mã cá nhân, mật khẩu, token hay đáp án: bảng chứa chúng không được ghi, hoặc cột đó được bỏ trước khi ghi (`tests/test_av1_nhat_ky_khong_bi_mat.py`).
+- Hạt giống bốc thăm và mã cam kết được ghi vì là bằng chứng công bằng.
+- Sự kiện bảo mật và lỗi máy chủ chỉ nhận giá trị đúng dạng (xem dưới).
+
 ## Sự kiện bảo mật (ASVS 16.3.3)
 | Sự kiện (`su_kien`) | Khi nào | Kết quả ghi |
 |---|---|---|

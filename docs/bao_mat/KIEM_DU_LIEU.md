@@ -65,7 +65,8 @@ Kiểm trong hàm SQL và ràng buộc, lỗi thì không ghi gì.
 | Khiếu nại | 3 | học sinh, mỗi học kỳ |
 | Mã phụ huynh còn hiệu lực | 5 | học sinh, mỗi trường |
 | Đơn đăng ký trường | 3 trong 30 ngày | người nộp |
-| Xếp lại vòng 2 | 20 trong 1 giờ | học kỳ |
+| Xếp, xếp thử | 20 trong 1 giờ, hỏi trước khi động cơ chạy và hỏi lại khi ghi | học kỳ |
+| Xếp lại vòng 2 | 20 trong 1 giờ, hỏi khi ghi | học kỳ |
 | Bản nháp thông báo của ban cán sự | 5 | câu lạc bộ |
 | Đề xuất sự kiện đang chờ | 10 | câu lạc bộ |
 | Thông báo câu lạc bộ | 10 trong 24 giờ | câu lạc bộ |

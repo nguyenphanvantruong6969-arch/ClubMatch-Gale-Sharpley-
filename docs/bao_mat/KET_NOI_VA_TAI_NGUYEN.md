@@ -23,7 +23,7 @@ Thực hiện ở tầng ứng dụng: các đích ở bảng trên nằm trong 
 ## Việc tốn thời gian hoặc tài nguyên (ASVS 15.1.3, 15.2.2)
 | Việc | Ai gọi được | Chống quá tải | Người chờ tối đa |
 |---|---|---|---|
-| Xếp và xếp thử | quản trị trường | tối đa 8 MiB đầu vào, hàm chạy tối đa 60 giây, máy gọi bỏ sau 58 giây | 60 giây |
+| Xếp và xếp thử | quản trị trường | tối đa 8 MiB đầu vào, hàm chạy tối đa 60 giây, máy gọi bỏ sau 58 giây, 20 lần mỗi giờ mỗi học kỳ; không giới hạn số lượt chạy song song | 60 giây |
 | Gợi ý chỉ tiêu | quản trị trường | như trên | 60 giây |
 | Xuất Sổ nhập Excel | quản trị trường | hàm chạy tối đa 30 giây | 30 giây |
 | Phát mã và phiếu PDF | quản trị trường | theo danh sách của một trường (tối đa 5000 dòng mỗi lần nhập) | một lượt tải |

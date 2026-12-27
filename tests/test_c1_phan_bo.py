@@ -282,3 +282,12 @@ def test_ghi_so_dau_van_tay_luc_doc(pg):  # noqa: F811
     assert json.loads(out[1])["ok"]
     assert _ma(json.loads(out[2])) == "du_lieu_da_doi"
     assert out[3] == "1"
+
+
+def test_qua_gioi_han_thi_khong_cap_hat_giong(pg):  # noqa: F811
+    """AV1 (15.2.2): chặn trước khi động cơ chạy."""
+    pre = ("insert into public.term_lottery (term_id, org_id, seed) values ('%(t)s', '%(o)s', 9); "
+           "insert into public.allocation_run (org_id, term_id, seed, input_hash, result_hash) "
+           "select '%(o)s', '%(t)s', 9, '%(h)s', '%(h)s' from generate_series(1, 20);" % {"t": G["TD"], "o": ORG1, "h": HASH})
+    out = _dv(pg, "select %s::text;" % (HAT % (G["TD"], U["a1"])), pre=pre)
+    assert _ma(json.loads(out[0])) == "qua_nhieu_lan_xep"
