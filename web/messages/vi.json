@@ -2374,6 +2374,7 @@
     }
   },
   "lamBai": {
+    "thieu": {"chon": "Hãy chọn một đáp án rồi lưu.", "so": "Hãy nhập đáp số bằng con số rồi lưu.", "tep": "Hãy chọn tệp rồi lưu.", "dangTai": "Tệp đang được tải lên. Hãy lưu sau khi tải xong."},
     "ds": {
       "title": "Thử thách đầu vào",
       "lede": "Mỗi câu lạc bộ tuyển chọn đã chọn có một bài thử riêng. Học sinh có điểm cao hơn được xét trước.",
@@ -2936,7 +2937,7 @@
     "goiYIn": "Khi in, mỗi lớp hoặc mỗi câu lạc bộ nằm trên một trang riêng.",
     "soEm": "{n} học sinh",
     "clbTrong": "Câu lạc bộ này chưa có học sinh.",
-    "trong": "Chưa có danh sách nào để xem.",
+    "trong": "Chưa có danh sách nào. Danh sách sẽ hiện ở đây sau khi nhà trường xếp câu lạc bộ.",
     "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",
     "loc": {
       "tim": "Tìm học sinh",
@@ -3995,7 +3996,7 @@
       "inPdf": "In hoặc lưu PDF",
       "goiYIn": "Khi in, mỗi phiếu nằm trên một trang riêng.",
       "soPhieu": "{n} phiếu",
-      "trong": "Chưa có phiếu nào để xem.",
+      "trong": "Chưa có phiếu nào. Phiếu sẽ hiện ở đây sau khi nhà trường xếp câu lạc bộ.",
       "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",
       "hocKy": "Học kỳ",
       "xem": "Xem",
@@ -4135,7 +4136,8 @@
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
     "dangNhapEmail": "Chọn cách đăng nhập khác",
     "hienMa": "Hiện mã",
-    "anMa": "Ẩn mã"
+    "anMa": "Ẩn mã",
+    "thieuMa": "Hãy nhập đủ mã rồi bấm Vào: đã nhập {n}/{tong} ký tự."
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",
