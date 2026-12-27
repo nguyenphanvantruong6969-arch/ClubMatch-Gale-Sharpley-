@@ -793,6 +793,79 @@ The pictures were treated as material, not as proof.
 - One press that approves many students at once: each approval is a decision about one child; not adopted without a separate choice.
 - Swipe and hold gestures for new actions: hidden from a first-time reader, and every visit here is nearly a first visit (BT1).
 
+### How each law is checked (BT15)
+Truong, 2026-12-27 (design action plan, action 16): stop adding laws; every law is checked by a test or marked as advice.
+**test** = the check fails when the rule is broken. **partly** = a check covers only some pages or one half of the rule; the rest is read by eye.
+**advice** = nothing automatic; use the list under «Before you say a page is done». Today: 2 test, 29 partly, 33 advice.
+Names are files in `web/tests/` (`.test.ts`) or `web/scripts/` (`.mjs`). A new law gets a row here, or `bt15_cach_kiem_luat.test.ts` fails.
+
+| Law | Checked | By |
+|---|---|---|
+| L1 | test | px28_phan_ung_khi_bam, kiem-phan-ung |
+| L2 | partly | px30_nut_gui |
+| L3 | partly | px32_cho_lau |
+| L4 | partly | gl8_tro_nang |
+| L5 | partly | gg2_nut_mau, gl8_tro_nang |
+| L6 | advice |  |
+| L7 | partly | px32_cho_lau |
+| L8 | partly | px2_che_do_toi |
+| L9 | advice |  |
+| L10 | advice |  |
+| L11 | advice |  |
+| L12 | advice |  |
+| L13 | partly | px2_che_do_toi, px28_phan_ung_khi_bam |
+| L14 | test | px2_che_do_toi |
+| L15 | partly | px2_che_do_toi |
+| L16 | partly | chuyen_dong, px28_phan_ung_khi_bam |
+| L17 | partly | nn2_doi_ngon_ngu_muot, px28_phan_ung_khi_bam |
+| L18 | partly | px29_khung_cho |
+| L19 | partly | px31_cau_chu |
+| L20 | partly | px31_cau_chu |
+| L21 | partly | bt13_nut_noi_vi_sao |
+| L22 | partly | bt13_nut_noi_vi_sao |
+| L23 | advice |  |
+| L24 | advice |  |
+| L25 | partly | bt13_mot_tang_gap |
+| S1 | advice |  |
+| S2 | partly | sp2_khoang_cach |
+| S3 | advice |  |
+| S4 | advice |  |
+| S5 | advice |  |
+| S6 | advice |  |
+| S7 | advice |  |
+| S8 | advice |  |
+| S9 | advice |  |
+| S10 | advice |  |
+| S11 | advice |  |
+| S12 | partly | kiem-trang-cong |
+| S13 | advice |  |
+| H1 | advice |  |
+| H2 | advice |  |
+| H3 | partly | pc1_phan_cap |
+| H4 | advice |  |
+| H5 | advice |  |
+| H6 | partly | pc1_phan_cap |
+| H7 | partly | pc1_phan_cap |
+| H8 | partly | gg2_nut_mau |
+| H9 | advice |  |
+| H10 | advice |  |
+| V1 | partly | bt1_chu_de |
+| V2 | advice |  |
+| V3 | partly | bt1_chu_de |
+| V4 | partly | bt1_chu_de |
+| V5 | advice |  |
+| V6 | advice |  |
+| V7 | advice |  |
+| V8 | advice |  |
+| V9 | partly | bt1_chu_de |
+| V10 | partly | bt1_chu_de |
+| V11 | partly | gg2_nut_mau |
+| V12 | advice |  |
+| V13 | advice |  |
+| V14 | advice |  |
+| V15 | partly | px29_khung_cho |
+| V16 | advice |  |
+
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Spacing laws S1 to S13: hover every row, and look at 1280 px for an empty right third (S4, S7).
