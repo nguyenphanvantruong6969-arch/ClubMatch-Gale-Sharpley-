@@ -11,3 +11,4 @@
 - Chưa migration nào chạy trên Neon chính; các dòng 2.4.1, 5.2.4, 6.3.7, 7.4.5 giữ `mot_phan`.
 - Mức 30 tệp và 300 MB chưa đo trên bài làm thật.
 - Nếu #246 merge trước: merge main vào nhánh này, chú ý `web/src/lib/lam_bai/api.ts`.
+- Lựa chọn mặc định: hạn mức tính theo học kỳ; chỗ xin tải lên giữ 24 giờ; thư cấp lại mã tối đa 30 mỗi ngày; ghi lại đúng đăng ký thông báo đẩy đã có thì không tính vào nhịp.

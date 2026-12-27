@@ -37,7 +37,10 @@ begin
     select n.id from public.notification n join neon_auth."user" u on u.id = n.user_id
      where n.kind = 'cap_lai_ma' and n.emailed_at is null and n.created_at > now() - interval '2 days'
        and u."emailVerified" and u.email not like '%@ma.clubmatch.invalid'
-     order by n.created_at limit greatest(v_tran - v_da, 0) for update of n skip locked
+     order by n.created_at -- Riêng thư này tối đa 30 mỗi ngày, để không lấy hết hạn mức của thư nhắc hạn.
+     limit least(greatest(v_tran - v_da, 0), greatest(30 - (select count(*) from public.notification d
+             where d.kind = 'cap_lai_ma' and d.emailed_at >= v_ngay::timestamp at time zone 'utc'), 0))
+     for update of n skip locked
   ), danh_dau as (
     update public.notification n set emailed_at = now() from chon where n.id = chon.id returning n.id, n.user_id, n.kind
   )

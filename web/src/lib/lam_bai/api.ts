@@ -18,7 +18,7 @@ export const HANH_DONG: readonly HanhDong[] = ["bat-dau", "lay-de", "luu-cau", "
 
 /** Phần kho tệp mà cầu nối cần (bản thật: `lib/media/kho.ts`, chỉ máy chủ). Không nhập trực tiếp để test chạy không cần Vercel Blob. */
 export interface KhoTaiLen {
-  kyTaiLen(path: string, mime: string): Promise<{ token: string; pathname: string }>;
+  kyTaiLen(path: string, mime: string, toiDa?: number): Promise<{ token: string; pathname: string }>;
   xemTep(path: string): Promise<{ size: number; mime: string } | null>;
   /** AV1: vài byte đầu của tệp, để đối chiếu với loại đã khai. */
   dauTep(path: string): Promise<Uint8Array | null>;
@@ -47,8 +47,12 @@ async function duocTaiLen(rest: Rest, path: string): Promise<KqApi | null> {
   const q = await rest.rpc<boolean>("media_upload_ok", { p_name: path });
   if (!q.ok) return ketQua(q).status === 200 ? loi(200, "khong_du_quyen") : ketQua(q);
   if (q.data !== true) return loi(200, "khong_du_quyen");   // không phải bài của em, hết giờ, đã nộp...
-  // AV1 (ASVS 5.2.4): hạn mức tệp mỗi học sinh. Cơ sở dữ liệu chưa có hàm này thì không hỏi được và cho qua.
-  const han = await rest.rpc<boolean>("media_con_cho", { p_name: path });
+  return null;
+}
+
+/** AV1 (ASVS 5.2.4): giữ chỗ trong hạn mức tệp của học sinh. Cơ sở dữ liệu chưa có hàm này thì không hỏi được và cho qua. */
+async function hetHanMuc(rest: Rest, path: string, byte: number): Promise<KqApi | null> {
+  const han = await rest.rpc<boolean>("media_giu_cho", { p_name: path, p_bytes: byte });
   return han.ok && han.data === false ? loi(200, "het_han_muc_tep") : null;
 }
 
@@ -93,10 +97,10 @@ export async function xuLyLamBai(
       const path = `${b.attempt}/${b.question}/${ten}`;
       if (!DUONG_DAN_KHO.test(path)) return loi(500, "loi_chung");
       if (!kho) return loi(503, "chua_cau_hinh");
-      const chan = await duocTaiLen(rest, path);
+      const chan = (await duocTaiLen(rest, path)) ?? (await hetHanMuc(rest, path, b.size));
       if (chan) return chan;
       try {
-        const k = await kho.kyTaiLen(path, b.type);
+        const k = await kho.kyTaiLen(path, b.type, b.size);
         return { status: 200, body: { ok: true, data: { client_token: k.token, pathname: k.pathname, path }, errors: [] } };
       } catch {
         return loi(503, "khong_ket_noi");
@@ -126,9 +130,12 @@ export async function xuLyLamBai(
         return loi(503, "khong_ket_noi");
       }
       if (!dau || !kiemNoiDung(tep.mime, dau) || anhQuaLon(tep.mime, dau)) return loi(200, "media_khong_hop_le");
+      const day = await hetHanMuc(rest, path, tep.size);
+      if (day) return day;
       try {
         await kho.ghiTep(path, b.attempt, tep);
-      } catch {
+      } catch (e) {
+        if (String(e).includes("media_het_han_muc")) return loi(200, "het_han_muc_tep");
         return loi(503, "khong_ket_noi");
       }
       return { status: 200, body: { ok: true, data: { path, size_bytes: tep.size }, errors: [] } };

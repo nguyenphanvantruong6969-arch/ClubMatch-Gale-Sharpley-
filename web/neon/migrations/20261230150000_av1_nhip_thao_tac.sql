@@ -2,7 +2,7 @@
 -- sự kiện, bật thông báo đẩy). Trigger chặn cả ghi thẳng qua Data API; `nhip_con` để web báo câu dễ hiểu. Không tính lưu phiếu,
 -- câu trả lời bài làm, điểm danh. Web chạy được khi migration chưa chạy. Chạy lại được.
 create table if not exists app.dem_nhip (
-  user_id uuid not null,
+  user_id uuid not null references neon_auth."user" (id) on delete cascade,
   viec    text not null,
   gio     timestamptz not null,
   so      integer not null,
@@ -28,6 +28,12 @@ declare v_toi uuid := app.uid(); v_so integer;
 begin
   if v_toi is null then
     return new;
+  end if;
+  -- Trình duyệt ghi lại đăng ký thông báo đẩy mỗi lần mở trang: ghi đè chính đăng ký đã có thì không đếm.
+  if tg_table_name = 'push_subscription' then
+    if exists (select 1 from public.push_subscription p where p.user_id = v_toi and p.endpoint = to_jsonb(new) ->> 'endpoint') then
+      return new;
+    end if;
   end if;
   delete from app.dem_nhip d where d.user_id = v_toi and d.gio < date_trunc('hour', now());
   insert into app.dem_nhip as d (user_id, viec, gio, so) values (v_toi, tg_table_name, date_trunc('hour', now()), 1)

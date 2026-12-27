@@ -26,7 +26,8 @@ declare
   v_loi text;
 begin
   if v_toi is null then v_loi := 'khong_dang_nhap';
-  elsif p_org is null or not public.has_role(p_org, array['school_admin']) then v_loi := 'khong_du_quyen';
+  elsif p_org is null or not public.has_role(p_org, array['school_admin'])
+     or not exists (select 1 from public.organization o where o.id = p_org and o.status = 'active') then v_loi := 'khong_du_quyen';
   elsif app.chi_doc_dang_bat() then v_loi := 'che_do_chi_doc';
   end if;
   if v_loi is null then

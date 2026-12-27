@@ -2,7 +2,7 @@
 
 ## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
 
-- Mỗi học sinh tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`.
+- Mỗi học sinh, mỗi học kỳ tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`. Chỗ xin tải lên được giữ 24 giờ kể cả khi không xác nhận.
 - Cấp lại mã đăng nhập thì chủ tài khoản nhận thông báo và thư.
 - Trang Thành viên: quản trị trường đóng phiên của một người hoặc cả trường, có ghi nhật ký.
 - Phản hồi, khảo sát, đăng ký sự kiện, thông báo đẩy: tối đa 60 lần mỗi người mỗi giờ cho mỗi việc.

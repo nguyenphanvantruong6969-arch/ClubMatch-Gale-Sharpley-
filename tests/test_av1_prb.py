@@ -17,11 +17,20 @@ def _dong(pg, actor, sql):  # noqa: F811
 
 
 def test_han_muc_so_tep(pg):  # noqa: F811
-    out = _dong(pg, "s1", start("CHM") + THEM % ("'t' || g", 10, 29) + "select public.media_con_cho(" + DUONG % "'x'" + ");\n"
-                + THEM % ("'u' || g", 10, 1) + "select public.media_con_cho(" + DUONG % "'x'" + ");\n")
+    hoi = "select public.media_giu_cho(" + DUONG % "'x'" + ", 10);\n"
+    out = _dong(pg, "s1", start("CHM") + THEM % ("'t' || g", 10, 29) + hoi + THEM % ("'u' || g", 10, 1)
+                + hoi.replace("'x'", "'y'"))
     assert out[-2:] == ["t", "f"], out
     rc, _, err = beh(pg, "s1", start("CHM") + THEM % ("'t' || g", 10, 31))
     assert rc != 0 and "media_het_han_muc" in err
+
+
+def test_han_muc_tinh_ca_cho_dang_giu(pg):  # noqa: F811
+    """Xin tải lên mà không xác nhận vẫn chiếm chỗ; hỏi lại đúng đường dẫn đó thì không tính hai lần."""
+    giu = "select count(*) filter (where public.media_giu_cho(" + DUONG % "'g' || g" + ", 31457280)) from generate_series(1, 11) g;\n"
+    lai = "select public.media_giu_cho(" + DUONG % "'g1'" + ", 31457280);\n"
+    out = _dong(pg, "s1", start("CHM") + giu + lai)
+    assert out[-2:] == ["10", "t"], out
 
 
 def test_han_muc_dung_luong(pg):  # noqa: F811
@@ -69,3 +78,22 @@ def test_tran_nhip_chan_o_lan_thu_61(pg):  # noqa: F811
 def test_vai_nguoi_dung_khong_doc_bang_dem(pg):  # noqa: F811
     rc, _, _ = pg.as_actor("s1", "select * from app.dem_nhip;")
     assert rc != 0
+
+
+def test_dong_phien_khong_cham_quan_tri_nen_tang_va_nguoi_o_truong_khac(pg):  # noqa: F811
+    ph = ("insert into neon_auth.session (\"userId\", token, \"expiresAt\", \"updatedAt\") "
+          "select u, gen_random_uuid()::text, now() + interval '1 day', now() from unnest(array['%s','%s']::uuid[]) u; " % (U["s1"], U["s2"]))
+    # s1 thành quản trị nền tảng; s2 còn đang hoạt động ở một trường khác.
+    dat = ("insert into public.platform_admin (user_id) values ('%s'); "
+           "insert into public.organization (id, name, slug, status) values ('00000000-0000-4000-8000-0000000000ee', 'K', 'av1-k', 'active'); "
+           "insert into public.membership (org_id, user_id, role, status) values ('00000000-0000-4000-8000-0000000000ee', '%s', 'student', 'active'); "
+           % (U["s1"], U["s2"]))
+    toi = "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$; " % U["a1"]
+    mot = "select public.dong_phien_truong('%s', (select email from neon_auth.\"user\" where id = '%s'))::text; "
+    ca = "select public.dong_phien_truong('%s')::text; " % ORG1
+    dem = "select count(*) from neon_auth.session where \"userId\" = any (array['%s','%s']::uuid[]); " % (U["s1"], U["s2"])
+    rc, out, err = pg.psql("begin; " + ph + dat + toi + mot % (ORG1, U["s1"]) + mot % (ORG1, U["s2"]) + ca + dem + "rollback;")
+    assert rc == 0, err
+    dong = [d for d in out.splitlines() if d.strip()]
+    assert [code(js(dong[0])), code(js(dong[1]))] == ["phien_khong_dong_duoc"] * 2
+    assert dong[3] == "2", out
