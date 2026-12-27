@@ -2075,6 +2075,10 @@
       "chuaMo": "Cổng đăng ký chưa mở. Danh sách câu lạc bộ sẽ hiện ở đây khi cổng mở.",
       "daDong": "Cổng đăng ký đã đóng và phiếu được giữ nguyên. Kết quả sẽ hiện ở đây khi nhà trường công bố."
     },
+    "thayDoiChuaGui": "Thay đổi chưa được gửi, nên phiếu đã nộp vẫn như cũ. Hãy bấm Nộp lại để gửi.",
+    "thayDoiChuaGuiGon": "Thay đổi chưa được gửi.",
+    "roiTrangDaNop": "Thay đổi chưa được gửi. Vẫn rời trang?",
+    "roiTrangNhap": "Thay đổi chưa được lưu. Vẫn rời trang?",
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",

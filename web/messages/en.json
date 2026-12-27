@@ -2075,6 +2075,10 @@
       "chuaMo": "Registration is not open yet. Clubs will appear here when it opens.",
       "daDong": "Registration is closed and the form is kept as it is. Results will show here once the school publishes them."
     },
+    "thayDoiChuaGui": "Changes are not sent yet, so the submitted form is still the old one. Press Submit again to send them.",
+    "thayDoiChuaGuiGon": "Changes are not sent yet.",
+    "roiTrangDaNop": "Changes are not sent yet. Leave the page anyway?",
+    "roiTrangNhap": "Changes are not saved yet. Leave the page anyway?",
     "daNop": "Form submitted at {luc}. You can change it until {han}.",
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",

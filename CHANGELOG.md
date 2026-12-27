@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — BT9 (web): không mất thay đổi sau khi nộp phiếu
+
+- Lỗi: đã nộp rồi đổi thứ tự thì không được gửi, nhưng đầu trang vẫn báo «Phiếu đã nộp», đóng trang cũng không hỏi.
+- Nay: thôi báo đã nộp, nói «Thay đổi chưa được gửi», có nút Nộp lại ở mọi bước, và hỏi lại trước khi rời trang (kể cả bản nháp chưa kịp lưu). Phiếu đã nộp không tự bị ghi đè.
+- Giới hạn: Safari trên iPhone không hỏi khi đóng thẻ; nút Quay lại của trình duyệt chưa bắt được.
+- `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/portal/canh_roi_trang.ts`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/bt9_thay_doi_chua_gui.test.ts`, `web/scripts/kiem-trang-cong.mjs` (`web/scripts/cong/may_gia.mjs` thêm phiếu đã nộp).
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).
