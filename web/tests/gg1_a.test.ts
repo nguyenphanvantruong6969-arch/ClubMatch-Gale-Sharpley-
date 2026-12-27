@@ -91,12 +91,13 @@ describe("GG1 danh sách học kỳ", () => {
 
 describe("GG1 trang học kỳ", () => {
   const CHUNG = ["chuyenGiaiDoanAction", "ganGiaoVien", "goGiaoVien"];
-  it("PRECHECK: đủ biểu mẫu; chỉ chuyển giai đoạn và duyệt nằm ngoài phần gấp", async () => {
+  it("PRECHECK: đủ biểu mẫu; chỉ chuyển giai đoạn, duyệt và thẻ chủ đề nằm ngoài phần gấp", async () => {
     const h = await dung(HocKy, { phase: "PRECHECK", thieu: 2 });
     // xoaBuoi nằm sau bước xác nhận (XoaCoXacNhan) nên chưa có trong HTML.
     expect(viec(h)).toEqual([...CHUNG, "boKhoiNhom", "datClbNhom", "datXemTruocAction", "duyetClb", "luuChuDeClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
     const thay = ngoaiGap(h);
-    expect(viec(thay)).toEqual(["chuyenGiaiDoanAction", "duyetClb"]);
+    // BT17: chủ đề không còn gấp; mỗi câu lạc bộ một thẻ ở cuối trang, nút lưu là nút phụ.
+    expect(viec(thay)).toEqual(["chuyenGiaiDoanAction", "duyetClb", "luuChuDeClb"]);
     expect(dem(thay, "btn-primary")).toBe(1);
     expect(thay).toContain("3 câu lạc bộ chờ duyệt.");
     expect(thay).toContain("2 câu lạc bộ chưa gán giáo viên.");

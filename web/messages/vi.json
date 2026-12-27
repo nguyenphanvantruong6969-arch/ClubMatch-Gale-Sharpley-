@@ -1850,10 +1850,8 @@
     "chuDe": {
       "nhan": "Chủ đề",
       "chuaChon": "Chưa chọn",
-      "goiY": "Học sinh thấy hình này bên cạnh tên câu lạc bộ.",
-      "theoTen": "Chủ đề được gợi ý theo tên câu lạc bộ. Hãy xem lại rồi lưu.",
+      "chuaLuu": "Chưa lưu",
       "tieuDe": "Chọn chủ đề cho câu lạc bộ",
-      "moTa": "Học sinh thấy hình của chủ đề bên cạnh tên câu lạc bộ. Câu lạc bộ chưa có chủ đề được gợi ý sẵn theo tên, vì vậy hãy xem lại trước khi lưu.",
       "con": "{n} câu lạc bộ chưa có chủ đề.",
       "luu": "Lưu chủ đề",
       "ten": {

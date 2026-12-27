@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — BT17 (web): chủ đề câu lạc bộ thành thẻ, mỗi câu lạc bộ một thẻ
+
+- Trang học kỳ của quản trị: bỏ hàng gập, mỗi câu lạc bộ là một thẻ nổi trên nền trang, hình đứng cùng tên, ô chọn nằm dưới.
+- Bỏ câu giải thích phía trên danh sách và dòng «gợi ý theo tên» ở trang giáo viên; thay bằng chữ «Chưa lưu» ở thẻ nào đang hiện khác bản đã lưu.
+- Ai được chọn chủ đề không đổi: quản trị trường và giáo viên phụ trách. Không migration.
+- `web/src/components/xem_truoc/ChonChuDe.tsx`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`, `web/src/app/[locale]/t/[org]/page.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/bt17_the_chu_de.test.ts`, `web/tests/gg1_a.test.ts`.
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).

@@ -1850,10 +1850,8 @@
     "chuDe": {
       "nhan": "Topic",
       "chuaChon": "Not chosen",
-      "goiY": "Students see this picture beside the club name.",
-      "theoTen": "Suggested from the club name. Check it, then save.",
+      "chuaLuu": "Not saved",
       "tieuDe": "Choose club topics",
-      "moTa": "Students see the topic picture beside the club name. Clubs without a topic start with one suggested from their name, so check them before saving.",
       "con": "{n, plural, one {# club has} other {# clubs have}} no topic yet.",
       "luu": "Save topics",
       "ten": {

@@ -374,24 +374,6 @@ export default async function Page({ params, searchParams }: {
                 })}
               </ul>
             )}
-            {chuDe && d.clb.length > 0 && (
-              <>
-                {soChuaChuDe > 0 && <p className="muted">{t.giu("chuDe.con", { n: soChuaChuDe })}</p>}
-                <details className="gy-mo">
-                  <summary>{t.giu("chuDe.tieuDe")}</summary>
-                  <p className="muted">{t.giu("chuDe.moTa")}</p>
-                  <form action={luuChuDeClb}>
-                    {hidden()}
-                    <div className="cd-ds">
-                      {d.clb.map((c) => (
-                        <ChonChuDe key={c.id} hang id={`cd-${c.id}`} clubId={c.id} nhan={c.name} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe} />
-                      ))}
-                    </div>
-                    <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chuDe.luu")}</NutGui></div>
-                  </form>
-                </details>
-              </>
-            )}
             {sanSangSoanBuoi && d.buoi.length > 0 && (
               <details className="gy-mo" open={d.clb.length === 0}>
                 <summary>{t.giu("chiTiet.clbThemTieuDe")}</summary>
@@ -412,6 +394,24 @@ export default async function Page({ params, searchParams }: {
           </section>
         </div>
       </div>
+
+      {/* BT17: đứng riêng trên nền trang, mỗi câu lạc bộ một thẻ, nên nhìn ra hai lớp: nền rồi thẻ. */}
+      {chuDe && d.clb.length > 0 && (
+        <section className="section cd-khu" aria-labelledby="cd">
+          <h2 id="cd">{t.giu("chuDe.tieuDe")}</h2>
+          {soChuaChuDe > 0 && <p className="muted">{t.giu("chuDe.con", { n: soChuaChuDe })}</p>}
+          <form action={luuChuDeClb}>
+            {hidden()}
+            <div className="cd-luoi">
+              {d.clb.map((c) => (
+                <ChonChuDe key={c.id} the id={`cd-${c.id}`} clubId={c.id} nhan={c.name} daLuu={chuDe.get(c.id) ?? ""} chuaLuu={t.giu("chuDe.chuaLuu")}
+                  macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe} />
+              ))}
+            </div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chuDe.luu")}</NutGui></div>
+          </form>
+        </section>
+      )}
     </div>
   );
 }
