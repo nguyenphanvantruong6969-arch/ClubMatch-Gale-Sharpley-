@@ -1,5 +1,6 @@
 import "server-only";
 import { neon } from "@neondatabase/serverless";
+import { HAN_CHO_MS } from "../bao_mat/han_cho";
 
 /**
  * Cửa máy chủ BỎ QUA RLS (C3, thay client service role của Supabase). Chỉ tệp máy chủ (`server-only`: nhập từ thành phần
@@ -15,7 +16,9 @@ export function sqlDichVu(env: Record<string, string | undefined> = process.env)
   if (!/^postgres(ql)?:\/\//.test(url)) throw new Error("DATABASE_URL is not configured");
   const sql = neon(url);
   return async <T>(text: string, params: unknown[]) => {
-    const [, rows] = await sql.transaction([sql.query("set local role service_role"), sql.query(text, params)]);
+    const [, rows] = await sql.transaction([sql.query("set local role service_role"), sql.query(text, params)], {
+      fetchOptions: { signal: AbortSignal.timeout(HAN_CHO_MS.duLieu) },
+    });
     return rows as T[];
   };
 }
