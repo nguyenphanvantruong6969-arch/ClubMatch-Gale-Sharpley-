@@ -119,6 +119,7 @@ describe("MD3 xuLyPhat (route)", () => {
     phien: async () => ({ uid: "22222222-2222-4222-8222-222222222222" }),
     sql: () => sql as never,
     quyen: async () => null,
+    phienCu: async () => null,
     nhan: async () => ({ ...NHAN, tenTep: "ma" }),
     tenTruong: async () => "THPT Thử",
     phong: async () => ({ thuong: phong("Regular"), dam: phong("Bold") }),

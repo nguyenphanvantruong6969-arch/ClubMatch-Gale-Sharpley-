@@ -3,9 +3,11 @@
 import { randomBytes } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { dongPhienCu, tokenPhien } from "@/lib/auth/dong_phien_cu";
 import { neonAuth } from "@/lib/auth/neon";
 import { fail, type ActionResult } from "@/lib/auth/result";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 import { sqlDichVu } from "@/lib/db/admin";
 import { COOKIE_GOI_Y_GAN, COOKIE_SU_KIEN_VAO, COOKIE_THIET_BI, docCookieVao, xoaCookieVao } from "@/lib/ma_ca_nhan/cookie";
 import { docPepper } from "@/lib/ma_ca_nhan/phat";
@@ -36,6 +38,7 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
   const p = docPepper();
   const token = typeof fd.get("cf-turnstile-response") === "string" ? (fd.get("cf-turnstile-response") as string) : null;
   let kq: ActionResult<KetQuaVao>;
+  const phienCu = await tokenPhien();
   try {
     kq = await vaoBangMaFlow({ ma: fd.get("ma"), ip, captchaToken: token, thietBiMoi }, {
       pepper: p?.pepper ?? null,
@@ -50,9 +53,14 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
       xacMinh: (t) => verifyTurnstile(t, { remoteIp: ip ?? undefined }),
     });
   } catch {
-    return fail("vao.loi_chung");
+    kq = fail("vao.loi_chung");
   }
+  // AV2 (ASVS 16.3.1): chỉ kết quả và mã lý do; không bao giờ mã người dùng gõ, email hay IP. Lần thành công ghi vai và cổng.
+  ghiSuKien("dang_nhap_ma_ca_nhan", kq.ok ? "thanh_cong" : "that_bai", {
+    duong: "/vao", ...(kq.ok ? { cach: kq.data.vai === "student" ? "ma_hoc_sinh" : "ma_giao_vien" } : { lyDo: kq.errors[0]?.code }),
+  });
   if (!kq.ok) return kq;
+  await dongPhienCu(phienCu, await tokenPhien()); // ASVS 7.2.4
   const nam = 400 * 86_400;
   // Máy đã biết mà còn giữ tên cũ thì chuyển giá trị sang tên mới.
   if (thietBiMoi || !store.get(COOKIE_THIET_BI)) {

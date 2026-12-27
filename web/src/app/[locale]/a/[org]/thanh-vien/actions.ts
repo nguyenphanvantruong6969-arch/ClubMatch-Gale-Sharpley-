@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
+import { chanPhienCu } from "@/lib/auth/vua_dang_nhap";
 import type { Kq, Loi, Rest } from "@/lib/db/rest";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { datLopChuNhiem, tachLop, TOI_DA_LOP } from "@/lib/chu_nhiem/du_lieu";
@@ -9,17 +10,21 @@ import { TOI_DA_DONG } from "@/lib/thanh_vien/csv";
 import {
   chuanHoaTenMien, hetHanSau, luuTenMien, nhapDanhSach, quyetDinh, taoMaMoi, VAI_MOI, xoaMaMoi, type KetQuaNhap, type VaiMoi,
 } from "@/lib/thanh_vien/du_lieu";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/thanh-vien";
 
 type F = FormData;
+const VAI_CAN_BO = new Set<VaiMoi>(["club_staff", "homeroom"]);
 const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
-const e = (code: string): Loi => ({ code, params: {} });
+const e = (code: string): Loi => loiDauVao(DUONG, code);
 
 /** Mọi thao tác trên trang Thành viên: kiểm đầu vào cơ bản, gọi Data API bằng token của người dùng, quay lại kèm thông báo. */
 async function chay(f: F, lam: (rest: Rest, uid: string, orgId: string) => Promise<Kq<unknown> | Loi>, ok: string) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const orgId = chuoi(f, "orgId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/thanh-vien`);
   if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: e("khong_tim_thay") }));
   const p = await layPhien();
@@ -50,6 +55,9 @@ export async function taoMaAction(f: F) {
     const ngay = Number(chuoi(f, "ngay") || "0");
     if (!VAI_MOI.includes(vai)) return e("du_lieu_sai");
     if (!Number.isInteger(luot) || luot < 1 || luot > 100000) return e("so_luot_sai");
+    // Mã cho người của trường mở quyền xem dữ liệu học sinh; mã cho học sinh và phụ huynh thì không.
+    const cu = VAI_CAN_BO.has(vai) ? await chanPhienCu(DUONG) : null;
+    if (cu) return cu;
     return taoMaMoi(rest, orgId, uid, vai, luot, hetHanSau(ngay));
   }, "tvDaTaoMa");
 }
@@ -63,6 +71,8 @@ export async function xoaMaAction(f: F) {
 
 export async function luuTenMienAction(f: F) {
   await chay(f, async (rest, _u, orgId) => {
+    const cu = await chanPhienCu(DUONG);
+    if (cu) return cu;
     return luuTenMien(rest, orgId, chuanHoaTenMien(chuoi(f, "ten_mien")));
   }, "tvDaLuuTenMien");
 }
@@ -92,4 +102,23 @@ export async function luuLopChuNhiemAction(f: F) {
     if (lop.length > TOI_DA_LOP || lop.some((l) => l.length > 64)) return e("lop_chu_nhiem_sai");
     return datLopChuNhiem(rest, orgId, id, lop);
   }, "tvDaLuuLop");
+}
+
+/** AV1 (ASVS 7.4.5): đóng phiên đăng nhập của một người (email hoặc mã học sinh), hoặc cả trường khi đã đánh dấu đã biết hậu quả. */
+export async function dongPhienAction(f: F) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const orgId = chuoi(f, "orgId");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
+  const goc = hrefCong(locale, `/a/${org}/thanh-vien`);
+  if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: e("khong_tim_thay") }));
+  const caTruong = chuoi(f, "ca_truong") === "1";
+  const ai = chuoi(f, "ai").slice(0, 254);
+  if (caTruong ? chuoi(f, "hieu") !== "1" : !ai) redirect(urlVoiFlash(goc, { loi: e("du_lieu_sai") }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh") }));
+  const cu = await chanPhienCu(DUONG);
+  if (cu) redirect(urlVoiFlash(goc, { loi: cu }));
+  const r = await p.rest.rpc<{ so: number }>("dong_phien_truong", { p_org: orgId, p_pham_vi: caTruong ? "ca_truong" : "mot_nguoi", p_ai: caTruong ? null : ai });
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daDongPhien", params: { so: r.data?.so ?? 0 } }) : urlVoiFlash(goc, { loi: r.errors[0] ?? e("loi_chung") }));
 }

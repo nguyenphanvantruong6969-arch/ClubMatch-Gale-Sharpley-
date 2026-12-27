@@ -6,7 +6,7 @@ export const TOI_DA_HEADER = 8_192;
 
 export function headerVua(giaTri: string): boolean {
   if (Buffer.byteLength(giaTri) <= TOI_DA_HEADER) return true;
-  ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: "header_qua_dai" });
+  ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/dich-vu-ngoai", lyDo: "header_qua_dai" });
   return false;
 }
 

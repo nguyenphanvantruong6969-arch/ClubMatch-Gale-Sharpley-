@@ -389,11 +389,11 @@
       },
       {
         "title": "Cookies and storage on your device",
-        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_ngon_ngu: remembers the language you chose (VI or EN). Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• On the https site, the name of every cm_* cookie above also starts with __Host-.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
+        "body": "ClubMatch uses only its own cookies. There are no advertising cookies, and we do not sell or share data for advertising.\n\nEssential cookies (no consent needed, because the service cannot work without them):\n\n• Sign-in session (__Secure-neon-auth.*, set by Neon Auth): keeps you signed in; it ends when you sign out or the session expires.\n\n• cm_tb: remembers the devices you have used, so we can warn you if an unfamiliar device signs in with your code. Kept 1 year.\n\n• cm_ma_moi, cm_goi_y_gan, cm_gan_loi, cm_su_kien_vao: briefly remember an invitation code or the step you are on when signing in with a code, from a few minutes up to 1 hour.\n\n• cm_theme: remembers the light / dark mode you chose. Kept 1 year.\n\n• cm_ngon_ngu: remembers the language you chose (VI or EN). Kept 1 year.\n\n• cm_dong_y: remembers your choice in the cookie panel. Kept 180 days, then we ask again.\n\n• cm_trinh_duyet: remembers that the reminder to update the browser has been read. Kept for 30 days.\n\n• On the https site, the name of every cm_* cookie above also starts with __Host-.\n\n• Cloudflare Turnstile on the sign-in and code forms: blocks automated software; operated by Cloudflare.\n\nOptional: if you agree, we measure visits with PostHog (see “Analytics (PostHog)”). It sets no cookies. Off by default. You can turn it on, off or review it at any time with the “Cookie settings” button in the footer; withdrawing is as easy as agreeing. If your browser sends a “do not track” signal (GPC or DNT), we treat it as a refusal.\n\nIf you are under 16, ask a parent or teacher to look at this with you before turning anything on."
       },
       {
         "title": "With an account: what we collect and why",
-        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below."
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below.\n\nOur server records security events such as sign-ins, sign-outs, codes sent, passkey changes and refused requests, with an account ID when known. These records contain no email or IP address and are kept only for the short period set by our hosting service."
       },
       {
         "title": "Legal basis and consent",
@@ -878,7 +878,8 @@
       "daBaoNgayNghi": "Notice sent; recipients: {n}.",
       "buoiViDu": "Example: Monday",
       "nhomViDu": "Example: Math team",
-      "clbViDu": "Example: Basketball"
+      "clbViDu": "Example: Basketball",
+      "daDongPhien": "Ended {so} sign-in sessions."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1195,7 +1196,11 @@
       "khong_co_nguoi_nhan": "There is nobody to notify yet, so the notice is still unsent.",
       "ngay_nghi_chung": "The school is off that day, so the club cannot change the session.",
       "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works.",
-      "can_buoc_hai": "Confirm with a passkey to continue."
+      "thao_tac_qua_nhanh": "This action was repeated too many times within an hour, so it is paused. Try again in an hour.",
+      "phien_khong_dong_duoc": "This person also belongs to another school or runs the system, so their sessions cannot be ended from this page.",
+      "can_buoc_hai": "Confirm with a passkey to continue.",
+      "can_dang_nhap_lai": "This step needs a sign-in from the last {phut} minutes. Sign out, sign in again, then continue.",
+      "gan_can_dang_nhap_lai": "This sign-in is more than 15 minutes old. To link Google, sign out and sign in again with the code on the slip."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1795,7 +1800,8 @@
       "APPEAL": "appeals",
       "MONITORING": "monitoring",
       "ARCHIVED": "archiving"
-    }
+    },
+    "toiDangXuat": "Go to sign out"
   },
   "auth": {
     "title": "Sign in",
@@ -2375,6 +2381,7 @@
       "tep_khong_hop_le": "The file did not arrive. Choose the file again.",
       "chua_cau_hinh": "The server is not ready. Try again later.",
       "loi_chung": "Something went wrong. Try again.",
+      "het_han_muc_tep": "The limit for uploading challenge files has been reached, so this file was not accepted. Choose a smaller file; if that does not work, submit with the files already uploaded.",
       "can_buoc_hai": "Confirm with a passkey to continue."
     }
   },
@@ -2528,7 +2535,15 @@
     "cnThieuLop": "{n} without class",
     "cnChuaCo": "None yet",
     "cnChuaGan": "No class",
-    "cnDoi": "Change classes"
+    "cnDoi": "Change classes",
+    "phienTitle": "Sign-in sessions",
+    "phienTinhTrang": "End when needed",
+    "phienMoTa": "End one person's sessions when a device is lost or someone else may be using the account. Open pages keep working for up to about 15 minutes.",
+    "phienAi": "Email or student code",
+    "phienMot": "End this person's sessions",
+    "phienCaMoTa": "End the sessions of everyone in the school except this account. Students in the middle of a challenge will be signed out.",
+    "phienHieu": "People in the middle of a challenge will be signed out",
+    "phienCa": "End every session in the school"
   },
   "chiDoc": {
     "title": "Read-only mode",
@@ -2624,7 +2639,8 @@
       "su_kien_huy": "An event you signed up for was cancelled ({hocKy}).",
       "ngay_nghi": "The school is off {khoang} ({ten}), so club sessions do not take place then.",
       "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual.",
-      "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers."
+      "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers.",
+      "cap_lai_ma": "The school issued a new sign-in code for this account, so the old code no longer works. If the owner did not ask for it, contact the school."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -3312,6 +3328,7 @@
       "so_dong": "Rows",
       "so_dong_y": "Consents withdrawn",
       "so_em": "Students",
+      "so_phien": "Sessions ended",
       "so_em_co_mat": "Students present",
       "so_hoc_sinh": "Students",
       "so_ma": "Codes",
@@ -3563,6 +3580,7 @@
       "khong_dang_nhap": "Sign-in required.",
       "che_do_chi_doc": "The system is under maintenance and is view only for now. Try again later.",
       "loi_chung": "Could not save. Try again later.",
+      "thao_tac_qua_nhanh": "This action was repeated too many times within an hour, so it is paused. Try again in an hour.",
       "can_buoc_hai": "Confirm with a passkey to continue."
     },
     "viec": {
@@ -3827,7 +3845,10 @@
     "tieuDe": "Skip the code next time",
     "moTa": "Link a Google account to sign in with Google next time. This is optional, and the code on your slip keeps working.",
     "ganGoogle": "Link Google",
-    "deSau": "Not now"
+    "deSau": "Not now",
+    "daGan": "Google is linked. If the account is still signed in on another device, check the open sessions and end the ones no longer used.",
+    "xemPhien": "See open sessions",
+    "toiDangXuat": "Go to sign out"
   },
   "px1": {
     "pending": "Working…",
@@ -4157,6 +4178,10 @@
     "dangNhapLai": "To see and end sessions, sign out and sign in again.",
     "toiDangXuat": "Go to sign out"
   },
+  "trinhDuyet": {
+    "cu": "This browser is out of date. Update it so that ClubMatch displays correctly and stays protected.",
+    "daHieu": "Got it"
+  },
   "passkey": {
     "tieuDe": "Passkeys",
     "moTa": "A second step with a fingerprint, face, screen lock or security key.",
@@ -4187,6 +4212,9 @@
     "maChua": "Recovery codes let you back in if you lose your device. None yet.",
     "maTao": "Create recovery codes",
     "maTaoLai": "Create new codes",
+    "toiDangXuat": "Go to sign out",
+    "daDoi": "Passkeys updated. If the account is still signed in on another device, check the open sessions and end the ones no longer used.",
+    "xemPhien": "See open sessions",
     "loi": {
       "loi_chung": "That did not go through. Try again in a few minutes.",
       "khong_ket_noi": "The server could not be reached. Try again in a few minutes.",
@@ -4207,7 +4235,8 @@
       "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device.",
       "pk_khoa_cuoi": "The school requires a second step. Add another passkey before removing this one.",
       "pk_can_ma_dang_ky": "The school has the second step on. A school administrator issues enrolment codes.",
-      "can_buoc_hai": "Confirm with a passkey to continue."
+      "can_buoc_hai": "Confirm with a passkey to continue.",
+      "can_dang_nhap_lai": "Adding the first passkey needs a sign-in from the last 15 minutes. Sign out, sign in again, then continue."
     },
     "trang": {
       "tieuDe": "Confirm with a passkey",

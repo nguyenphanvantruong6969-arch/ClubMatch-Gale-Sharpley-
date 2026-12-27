@@ -6,6 +6,9 @@ import { xepThu } from "@/lib/phan_bo/chay";
 import { phanTramChu } from "@/lib/phan_bo/cong_bang";
 import { gocHamPython } from "@/lib/phan_bo/goc";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/hoc-ky/[term]/phan-bo";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -13,7 +16,7 @@ function dauVao(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect(veTrangDau(DUONG));
   return { locale, term, goc: hrefCong(locale, `/a/${org}/hoc-ky/${term}/phan-bo`) };
 }
 
@@ -33,7 +36,7 @@ export async function xepThuAction(f: FormData) {
 export async function chonLanXepAction(f: FormData) {
   const { goc } = dauVao(f);
   const run = chuoi(f, "run");
-  if (!UUID.test(run)) redirect(urlVoiFlash(goc, { loi: { code: "tep_khong_hop_le", params: {} } }));
+  if (!UUID.test(run)) redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "tep_khong_hop_le") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc<{ run_id: string }>("chon_lan_xep", { p_run: run });

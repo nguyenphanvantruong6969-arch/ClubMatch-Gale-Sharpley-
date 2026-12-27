@@ -90,7 +90,7 @@ export default function CaTruongDemo() {
         const el = hatRef.current[i];
         if (!h || !el) return [];
         // Có chỗ thì đổi màu lúc chạm đáy; mất chỗ thì đổi ngay khi bật lên.
-        const a = el.animate(chuyen(h, (k) => ({ fill: (h.vao ? k >= BUOC : k === 0 && khung[vong][x.id]) ? "var(--ok)" : "var(--text-3)" })), { delay: h.tre, duration: h.keo, endDelay: ke.tong - h.tre - h.keo, fill: "both" });
+        const a = el.animate(chuyen(h, (k) => ({ fill: (h.vao ? k >= BUOC : k === 0 && khung[vong][x.id]) ? "var(--cham-xep)" : "var(--text-3)" })), { delay: h.tre, duration: h.keo, endDelay: ke.tong - h.tre - h.keo, fill: "both" });
         a.playbackRate = ke.tocDo;
         return [a];
       });

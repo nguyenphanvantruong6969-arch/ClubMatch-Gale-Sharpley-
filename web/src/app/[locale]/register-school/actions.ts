@@ -6,6 +6,9 @@ import { layPhien } from "@/lib/auth/phien";
 import type { Loi } from "@/lib/db/rest";
 import { UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { goiYSlug, guiDon, kiemDon, rutDon } from "@/lib/truong/dang_ky";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/register-school";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string) : "");
 
@@ -28,7 +31,7 @@ export async function guiDonAction(_truoc: KetQuaDon, f: FormData): Promise<KetQ
     soHs: Number(gia.so_hs), ghiChu: gia.ghi_chu,
   };
   const ma = kiemDon(d);
-  if (ma) return { loi: { code: ma, params: {} }, gia };
+  if (ma) return { loi: loiDauVao(DUONG, ma), gia };
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await guiDon(p.rest, d);
@@ -40,7 +43,7 @@ export async function guiDonAction(_truoc: KetQuaDon, f: FormData): Promise<KetQ
 export async function rutDonAction(f: FormData) {
   const { trang, signIn } = boi(f);
   const id = chuoi(f, "id").trim();
-  if (!UUID.test(id)) redirect(urlVoiFlash(trang, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!UUID.test(id)) redirect(urlVoiFlash(trang, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await rutDon(p.rest, id);

@@ -3,6 +3,9 @@ import { layPhien } from "@/lib/auth/phien";
 import { TOI_DA_NGUYEN_VONG } from "@/lib/hoc_ky/phieu_dang_ky";
 import { UUID } from "@/lib/portal/dieu_huong";
 import type { Kq } from "@/lib/db/rest";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/s/[org]";
 
 export interface NgayGui { day_id: string; clubs: string[]; medals: Record<string, string>; is_default: boolean }
 export interface KetQuaLuu { registration_id: string; status: "draft" | "submitted"; version: number }
@@ -26,7 +29,7 @@ export async function luuDangKy(termId: string, ngay: NgayGui[], nop: boolean): 
 
 /** XT1: thêm hoặc bỏ dấu quan tâm của CHÍNH học sinh (hàm SQL kiểm quyền). Không ghi phân tích: dấu là riêng tư. */
 export async function danhDauClb(clubId: string, danhDau: boolean): Promise<Kq<unknown>> {
-  if (!UUID.test(clubId)) return { ok: false, data: null, errors: [{ code: "du_lieu_sai", params: {} }] };
+  if (!UUID.test(clubId)) return { ok: false, data: null, errors: [loiDauVao(DUONG, "du_lieu_sai")] };
   const p = await layPhien();
   if ("loi" in p) return { ok: false, data: null, errors: [{ code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} }] };
   return p.rest.rpc("danh_dau_clb", { p_club: clubId, p_danh_dau: danhDau === true });

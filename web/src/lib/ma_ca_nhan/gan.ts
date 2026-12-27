@@ -1,3 +1,5 @@
+import { HAN_CHO_MS } from "../bao_mat/han_cho";
+import { ghiSuKien } from "../bao_mat/nhat_ky_bao_mat";
 import "server-only";
 import { dichDangNhapHopLe } from "../auth/dich_ngoai";
 
@@ -21,6 +23,7 @@ export async function lienKetGoogle(a: {
       body: JSON.stringify({ provider: "google", callbackURL: a.callbackURL, errorCallbackURL: a.callbackURL, disableRedirect: true }),
       cache: "no-store",
       redirect: "error",
+      signal: AbortSignal.timeout(HAN_CHO_MS.xacThuc),
     });
     if (res.status === 404) return { loi: "khong_ho_tro" };
     if (!res.ok) return { loi: "loi_chung" };
@@ -28,6 +31,7 @@ export async function lienKetGoogle(a: {
     const url = typeof body?.url === "string" ? body.url : "";
     return dichDangNhapHopLe(url, a.baseUrl) ? { url } : { loi: "loi_chung" };
   } catch {
+    ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/dich-vu-dang-nhap", lyDo: "gan_google" });
     return { loi: "loi_chung" };
   }
 }

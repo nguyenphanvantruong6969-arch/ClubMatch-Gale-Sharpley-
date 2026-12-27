@@ -52,6 +52,17 @@ async function thuBaoMat(sql: Sql, toiDa: number): Promise<ThuCanGui[]> {
   }
 }
 
+/** AV1 (ASVS 6.3.7): thư báo cấp lại mã. Cơ sở dữ liệu chưa chạy migration (không có hàm, mã 42883) thì bỏ qua. */
+async function thuCapLai(sql: Sql, toiDa: number): Promise<ThuCanGui[]> {
+  try {
+    const [{ av1_thu_cap_lai_ma: ds }] = await sql<{ av1_thu_cap_lai_ma: ThuCanGui[] }>("select public.av1_thu_cap_lai_ma($1)", [toiDa]);
+    return ds ?? [];
+  } catch (loi) {
+    if ((loi as { code?: unknown }).code !== "42883") await baoHong(loi);
+    return [];
+  }
+}
+
 /**
  * NF3: đẩy các thông báo mới (24 giờ) tới máy đã bật, SAU phần thư và trong khối lỗi riêng: lỗi đẩy không làm hỏng thư.
  * Mỗi tin chờ tối đa 5 giây. Thiếu khoá VAPID thì bỏ qua và báo tên biến còn thiếu.
@@ -105,7 +116,8 @@ export async function GET(req: Request) {
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
     // Giữ chỗ thư tài khoản SAU khi đã lấy xong thư nhắc: bước trước hỏng thì không thư nào bị đánh dấu rồi bỏ.
     const baoMat = await thuBaoMat(sql, tranNgay(process.env));
-    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...(thu ?? [])]);
+    const capLai = await thuCapLai(sql, tranNgay(process.env));
+    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...capLai, ...(thu ?? [])]);
     if (hong.length) {
       await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
       await baoHong(hongVi("ThuGuiHong"));

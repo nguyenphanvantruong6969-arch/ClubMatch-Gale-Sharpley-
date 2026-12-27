@@ -44,6 +44,8 @@ vi.mock("@/lib/auth/phien", async () => {
     emailTrongToken: () => "a@b.vn",
   };
 });
+// Phiên vừa đăng nhập: việc đòi đăng nhập lại có test riêng (av2c_dang_nhap_lai).
+vi.mock("@/lib/auth/vua_dang_nhap", () => ({ chanPhienCu: async () => null }));
 vi.mock("@/lib/db/admin", () => ({
   sqlDichVu: () => async (q: unknown, p?: unknown) => { gui.push(`SQL ${JSON.stringify(p ?? [])}`); return [{ kq: { ok: true, data: {}, errors: [] } }]; },
 }));
@@ -126,13 +128,15 @@ const DI_NGUYEN: Record<string, string> = {
   tuChoiDonAction: "ly_do", moKhoaAction: "ly_do", luuPhieu: "lich,lyDo", luuGioiThieu: "mo_ta,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach",
   themBanGiaoAction: "viec_tot,kho_khan,goi_y", suaBanGiaoAction: "viec_tot,kho_khan,goi_y", dangThongBaoAction: "tieu_de,noi_dung",
   luuCauHoi: "id,stem", huyCauAction: "lyDo",
+  // Email hay mã học sinh: hàm `dong_phien_truong` so đúng chuỗi trong trường của người gọi.
+  dongPhienAction: "ai",
 };
 /** Thao tác mà bài dò biểu mẫu không đưa tới Data API. `rieng` = có ca riêng bên dưới. */
 const KHONG_QUA_BIEU: Record<string, string> = {
   nhapAction: "rieng", luuPushAction: "rieng", xoaPushAction: "rieng", luuDangKy: "rieng", danhDauClb: "rieng",
   nhapNganHang: "tệp JSON: kiểm toàn bộ bằng docJson (tests/thu_thach_ngan_hang.test.ts)",
   thuThayDoi: "trả giao diện; đầu vào qua UUID và docBuocThu",
-  nhoMaRoiDangNhap: "chỉ ghi cookie, mã qua chuanHoaMaMoi", quenMaNhoAction: "không nhận đầu vào", boQuaGan: "chỉ xoá cookie và quay về",
+  nhoMaRoiDangNhap: "chỉ ghi cookie, mã qua chuanHoaMaMoi", quenMaNhoAction: "không nhận đầu vào", daDocNhacTrinhDuyet: "không nhận đầu vào", boQuaGan: "chỉ xoá cookie và quay về",
   requestOtp: "cần Turnstile thật; email kiểm ở flows (tests/auth)",
   vaoBangMa: "cần khoá băm và Turnstile; mã kiểm ở md4 (tests/md4_vao.test.ts)",
   // PK1: không nhận biểu mẫu và đóng khi PASSKEY_BAT tắt; đầu vào sai dạng kiểm ở tests/pk1_passkey.test.ts.

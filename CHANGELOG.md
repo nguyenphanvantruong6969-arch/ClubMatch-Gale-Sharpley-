@@ -1,5 +1,72 @@
 # CHANGELOG
 
+## 2026-12-27 — AV2 (web): đăng nhập lại trước thao tác rất nhạy cảm (ASVS 7.4.3, 7.5.1, 7.5.3)
+
+- Quá 60 phút từ lúc đăng nhập thì phải đăng nhập lại mới được: yêu cầu xoá dữ liệu học sinh, phát hay cấp lại mã đăng nhập, tạo mã mời cho phụ trách và chủ nhiệm, đặt tên miền tự duyệt, đóng phiên của người khác, duyệt trường, mở khoá khẩn, chế độ chỉ đọc. Gắn Google và thêm passkey đầu tiên: quá 15 phút.
+- Gắn Google hoặc đổi passkey xong có lời mời kèm liên kết tới trang Phiên đang mở. Câu chữ mới ở vi và en.
+- `web/src/lib/auth/vua_dang_nhap.ts`, các `actions.ts` liên quan, `web/src/components/{hoc_ky/Flash,vao/GoiYGan,passkey/Passkey}.tsx`, `docs/bao_mat/PHAN_QUYEN.md`.
+- Tests: `web/tests/av2c_dang_nhap_lai.test.ts`.
+
+## 2026-12-27 — AV2 (web): ghi đủ sự kiện bảo mật (ASVS 16.2.1, 16.3.1, 16.3.3, 16.3.4)
+
+- Ghi thêm: vào bằng mã (chỉ kết quả và mã lý do), dữ liệu bị ứng dụng loại hay biểu mẫu bị sửa, dịch vụ đăng nhập và kho tệp hỏng, lần hàm Python từ chối. Mọi dòng bắt buộc có nơi phát sinh. Không ghi mã, email, IP hay giá trị người dùng gõ.
+- Lời gọi đọc phiên và gắn Google nay có thời gian chờ như các lời gọi khác.
+- `web/src/lib/bao_mat/{nhat_ky_bao_mat,loi_dau_vao}.ts`, các `actions.ts`, `web/api/`, `docs/bao_mat/NHAT_KY.md`.
+- Tests: `web/tests/av2b_nhat_ky.test.ts`, `tests/test_av1_nhat_ky_python.py`.
+
+## 2026-12-27 — AV2 (web): gỡ siêu dữ liệu khỏi ảnh và video bài làm (ASVS 14.2.8)
+
+- Trang làm bài gỡ vị trí GPS, tên máy, XMP, ghi chú và phần dính sau ảnh trước khi tải lên (JPEG, PNG, WebP, HEIC, MP4, MOV, WebM); giữ hướng xoay và chất lượng. Máy chủ không nhận tệp mà phần đầu còn siêu dữ liệu.
+- `web/src/lib/lam_bai/sieu_du_lieu.ts`, `web/src/lib/lam_bai/api.ts`, `web/src/components/lam_bai/LamBai.tsx`.
+- Tests: `web/tests/av2a_sieu_du_lieu.test.ts` (tệp mẫu thật ở `web/tests/mau_sieu_du_lieu/`).
+
+## 2026-12-27 — AV1 lô D: câu đầy đủ về bản ghi bảo mật trên trang Quyền riêng tư
+
+- `web/messages/{vi,en}.json`, mục "Khi có tài khoản": câu về bản ghi nay kể các sự kiện bảo mật được ghi (đăng nhập, đăng xuất, gửi mã, thay đổi passkey, yêu cầu bị từ chối), khớp `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`. Truong duyệt ngày 27/12/2026.
+- Tests: không thêm (chỉ đổi câu chữ; `web/tests/av1d_trinh_duyet.test.ts` vẫn chạy).
+
+## 2026-12-27 — AV1 lô D: câu về bản ghi đăng nhập trên trang Quyền riêng tư
+
+- Thêm một đoạn (vi, en) ở mục "Khi có tài khoản": máy chủ ghi lần đăng nhập và lần bị từ chối quyền. Gộp main vào nhánh nhắc trình duyệt cũ; bảng ASVS đếm lại.
+- Tests: `web/tests/av1l_dau_vao.test.ts` (khai báo thao tác `daDocNhacTrinhDuyet`), `web/tests/av1d_trinh_duyet.test.ts`.
+
+## 2026-12-26 — AV1 lô D (web): nhắc cập nhật trình duyệt quá cũ (ASVS 3.7.5)
+
+- Trình duyệt không có `color-mix()` thấy một lời nhắc ở đầu trang (chỉ bằng CSS); bấm "Đã hiểu" thì ẩn 30 ngày. Thêm cookie `cm_trinh_duyet` vào mục cookie của chính sách quyền riêng tư (VI, EN).
+- `web/src/components/CanhTrinhDuyet.tsx`, `web/src/lib/giao_dien/trinh_duyet{,_actions}.ts`, `web/src/app/[locale]/layout.tsx`, `globals.css`, `web/messages`.
+- Tests: không thêm (chỉ đổi câu chữ; `web/tests/av1d_trinh_duyet.test.ts` vẫn chạy).
+
+## 2026-12-27 — PC1 (web): phân cấp chữ
+
+- Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
+- Tệp: `web/src/app/tokens.css`, `web/src/app/globals.css`, `web/src/components/trang/KhungCho.{css,tsx}`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, trang `vong-2` và `khao-sat` của học sinh, `DESIGN.md`. Tests: `web/tests/pc1_phan_cap.test.ts`.
+
+## 2026-12-27 — AV1 (web): thời gian chờ, ghi lỗi kết nối, trần địa chỉ, thử lại khi bế tắc
+
+- Lời gọi Data API và Postgres chờ tối đa 30 giây; đọc kho tệp 15 giây. Lỗi kết nối Data API được ghi `loi_kiem_soat`.
+- Địa chỉ Data API quá 12000 ký tự thì không gửi. Bế tắc (`40P01`, `40001`) thì thử lại một lần.
+- Bảng ASVS: ghi chú 4.2.5, 13.1.3, 15.4.3, 16.3.4. Tests: `web/tests/av1x_rest.test.ts`; `web/tests/media.test.ts` (khai báo tín hiệu huỷ).
+
+## 2026-12-27 — AV1 (web): đăng nhập lại đóng phiên cũ, đăng xuất che các thẻ khác
+
+- Đăng nhập thành công thì phiên trình duyệt đang cầm bị đóng ở dịch vụ đăng nhập.
+- Đăng xuất ở một thẻ thì trang cổng ở thẻ khác che nội dung ngay, rồi tải lại khi phiên đã hết.
+- Bảng ASVS: ghi chú 7.2.4, 14.3.1. Tests: `web/tests/av1y_phien.test.ts`, `web/tests/av1b2_canh_phien.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
+
+- Mỗi học sinh, mỗi học kỳ tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`. Chỉ tệp mới nhất của mỗi câu được tính; tệp đã thay và chỗ xin tải lên chưa xác nhận có trần riêng 60 tệp, 1 GiB trong 24 giờ.
+- Cấp lại mã đăng nhập thì chủ tài khoản nhận thông báo và thư.
+- Trang Thành viên: quản trị trường đóng phiên của một người hoặc cả trường, có ghi nhật ký.
+- Phản hồi, khảo sát, đăng ký sự kiện, thông báo đẩy: tối đa 60 lần mỗi người mỗi giờ cho mỗi việc.
+- Bốn migration `20261229180000` đến `20261229210000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
+- Tests: `tests/test_av1_prb.py`, `web/tests/av1w_prb.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): ghi sổ tệp bài làm trong một giao dịch
+
+- Hàm SQL `media_xac_nhan` khoá lượt làm, kiểm lại hạn nộp rồi mới ghi sổ. Migration `20261229170000_av1_media_xac_nhan.sql` chưa chạy trên Neon chính; khi chưa chạy web ghi như trước.
+- Bảng ASVS: ghi chú 15.4.2 và 4.3.1. Tests: `web/tests/av1v_media_xac_nhan.test.ts`, `tests/test_w4_l3.py`; `web/tests/media.test.ts` đổi một ca theo lời gọi mới.
+
 ## 2026-12-27 — PK1 lô 2 (web): trường đã bật thì cán bộ phải xác nhận bằng passkey (công tắc mặc định tắt)
 
 - `app.uid()`: người cần bước hai mà lượt gọi không có bằng chứng còn hạn thì câu lệnh bị từ chối (`PT403`, `can_buoc_hai`). Không công tắc nào bật thì kết quả như trước với mọi người.
@@ -72,6 +139,12 @@
 
 - Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
+
+## 2026-12-26 — DM1 (web): giao diện tối ngang giao diện sáng
+
+- Bảng màu tối mới: càng gần người đọc càng sáng, chữ thân tách rõ khỏi chữ mờ, đất nung đậm hơn, hình trang trí và chấm «đã có chỗ» lặng hơn nút chính; trình đơn, thông báo nổi, bảng cookie nổi trên tờ. Giao diện sáng chỉ đổi ở logo mở đầu trang chủ: đĩa giữ màu cam, chữ 16 px, thẻ chữ có viền mực (cả hai giao diện). Không đổi câu chữ, không migration.
+- Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
 ## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
 

@@ -1,3 +1,4 @@
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
 import "server-only";
 import type { Loi } from "@/lib/db/rest";
 import type { SqlDichVu } from "@/lib/db/admin";
@@ -12,6 +13,8 @@ export interface PhuThuoc {
   sql: () => SqlDichVu;
   /** Người gọi có được phát mã cho trường này không, hỏi qua Data API bằng token của họ. `null` là được, còn lại là mã lỗi. */
   quyen: (orgId: string) => Promise<string | null>;
+  /** Phiên đăng nhập có quá cũ cho việc phát mã không (AV2, ASVS 7.5.3). `null` là được. */
+  phienCu: () => Promise<Loi | null>;
   nhan: (locale: "vi" | "en") => Promise<NhanPhieu & { tenTep: string }>;
   tenTruong: (orgId: string) => Promise<string | null>;
   phong: () => Promise<{ thuong: Uint8Array; dam: Uint8Array }>;
@@ -44,12 +47,14 @@ export async function xuLyPhat(req: Request, d: PhuThuoc): Promise<Response> {
   const ve = (l: Loi | undefined) =>
     Response.redirect(new URL(urlVoiFlash(goc, { loi: l ?? { code: "loi_chung", params: {} } }), req.url), 303);
   const e = (code: string): Loi => ({ code, params: {} });
-  if (!f || !SLUG.test(org) || !UUID.test(orgId)) return ve(e("du_lieu_sai"));
+  if (!f || !SLUG.test(org) || !UUID.test(orgId)) return ve(loiDauVao("/api/ma-dang-nhap/phat", "du_lieu_sai"));
   const p = await d.phien();
   if ("loi" in p) return ve(e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh"));
   // PK1: lời gọi dưới dùng vai máy chủ, nên hỏi quyền bằng token của chính người gọi trước (kiểm cả bước hai).
   const quyen = await d.quyen(orgId);
   if (quyen) return ve(e(quyen));
+  const cu = await d.phienCu();
+  if (cu) return ve(cu);
   let sql: SqlDichVu;
   try {
     sql = d.sql();

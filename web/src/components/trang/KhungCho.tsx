@@ -72,7 +72,7 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
   return (
     <div ref={goc} className={`wrap page portal khung-cho${ngay ? " la-ngay" : ""}`} aria-busy="true">
       {dau}
-      <div className="page-head">
+      <div className={`page-head${khoa.endsWith("diem-danh/*") ? " dau-gon" : ""}`}>
         {tenTrang ? <h1>{tenTrang}</h1> : <div className="skel-nhom" aria-hidden="true"><V r={55} cao="to" /></div>}
       </div>
       {HAI_COT.has(khung.hinh) ? (

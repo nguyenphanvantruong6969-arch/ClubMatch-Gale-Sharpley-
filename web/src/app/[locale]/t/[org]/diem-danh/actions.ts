@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import { docForm, NGAY_ISO } from "@/lib/phan_bo/diem_danh";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/t/[org]/diem-danh";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -19,10 +22,10 @@ function goc(f: FormData): { goc: string } | null {
 /** D6: lưu một buổi điểm danh (ghi đè nếu ngày đó đã có). Hàm SQL kiểm quyền, giai đoạn, ngày và em đang giữ chỗ. */
 export async function luuDiemDanhAction(f: FormData) {
   const g = goc(f);
-  if (!g) redirect("/");
+  if (!g) redirect(veTrangDau(DUONG));
   const ngay = chuoi(f, "ngay");
   const marks = docForm(f.entries());
-  if (!NGAY_ISO.test(ngay) || !marks) redirect(urlVoiFlash(g.goc, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!NGAY_ISO.test(ngay) || !marks) redirect(urlVoiFlash(g.goc, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(g.goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc<{ so_em: number }>("diem_danh", { p_club: chuoi(f, "club"), p_ngay: ngay, p_marks: marks });
@@ -33,9 +36,9 @@ export async function luuDiemDanhAction(f: FormData) {
 /** D6: trả chỗ của một em vắng không phép 2 trong 3 buổi gần nhất; em kế tiếp trong danh sách chờ được mời (C6). */
 export async function traChoDoVangAction(f: FormData) {
   const g = goc(f);
-  if (!g) redirect("/");
+  if (!g) redirect(veTrangDau(DUONG));
   const ms = chuoi(f, "ms");
-  if (!UUID.test(ms) || chuoi(f, "xac_nhan") !== "1") redirect(urlVoiFlash(g.goc, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!UUID.test(ms) || chuoi(f, "xac_nhan") !== "1") redirect(urlVoiFlash(g.goc, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(g.goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc("tra_cho_do_vang", { p_club: chuoi(f, "club"), p_ms: ms });
