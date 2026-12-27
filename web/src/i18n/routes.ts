@@ -9,6 +9,10 @@ export const PATHNAMES = {
   "/demo": "/demo",
   "/research": { vi: "/nghien-cuu", en: "/research" },
   "/faq": { vi: "/hoi-dap", en: "/faq" },
+  // BT5: ba trang giới thiệu sản phẩm (cho trường, cho học sinh, dữ liệu và bảo mật).
+  "/for-schools": { vi: "/cho-truong", en: "/for-schools" },
+  "/for-students": { vi: "/cho-hoc-sinh", en: "/for-students" },
+  "/security": { vi: "/du-lieu-va-bao-mat", en: "/security" },
   "/privacy": { vi: "/quyen-rieng-tu", en: "/privacy" },
   "/terms": { vi: "/dieu-khoan", en: "/terms" },
   "/contact": { vi: "/lien-he", en: "/contact" },
@@ -46,10 +50,10 @@ export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
 export const NAV_PAGES = ["/how-it-works", "/demo", "/faq"] as const satisfies readonly AppPathname[];
 /** BT4: chân trang chia cột có tên (V6). Thứ tự là thứ tự hiện trên trang. */
 export const FOOTER_COT = [
-  ["timHieu", ["/how-it-works", "/demo", "/faq"]],
+  ["timHieu", ["/how-it-works", "/for-schools", "/for-students", "/demo", "/faq"]],
   ["vao", ["/sign-in", "/vao", "/parent", "/register-school"]],
   ["duAn", ["/research", "/contact"]],
-  ["phapLy", ["/privacy", "/terms"]],
+  ["phapLy", ["/security", "/privacy", "/terms"]],
 ] as const satisfies ReadonlyArray<readonly [string, readonly AppPathname[]]>;
 export const FOOTER_PAGES = FOOTER_COT.flatMap(([, trang]) => trang);
 
