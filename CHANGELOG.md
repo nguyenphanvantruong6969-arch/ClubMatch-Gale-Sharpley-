@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): làm sạch ở đích xuất, trần cho header gửi đi
+
+- Tiêu đề và tên trong thư, phiếu PDF bỏ ký tự điều khiển; ô Excel cắt ở 32767 ký tự.
+- Header `Cookie`, `Authorization` do ứng dụng gửi đi quá 8192 byte thì không gửi và ghi một sự kiện.
+- Bảng ASVS: 1.3.3 thành `dat`, ghi chú 4.2.5 (`mot_phan`). Tests: `web/tests/av1t_dich_va_header.test.ts`.
+
 ## 2026-12-27 — AV1 lô B (web): giới hạn điểm ảnh, luật tổ hợp dữ liệu
 
 - Ảnh bài làm trên 120 triệu điểm ảnh (hoặc không đọc được kích thước) bị từ chối bằng thông báo tệp không hợp lệ. Video không đổi.
