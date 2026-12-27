@@ -34,7 +34,7 @@ export async function ganGoogle(fd: FormData) {
     baseUrl: env.baseUrl,
     cookie: store.getAll().filter((c) => c.name.includes("neon-auth")).map((c) => `${c.name}=${c.value}`).join("; "),
     origin: goc,
-    callbackURL: `${goc}/api/auth/callback?next=${encodeURIComponent(quay)}`,
+    callbackURL: `${goc}/api/auth/callback?cach=google&next=${encodeURIComponent(quay)}`,
   });
   if ("loi" in kq) return baoLoi(kq.loi === "khong_ho_tro" ? "gan_chua_san_sang" : "gan_that_bai");
   xoaCookieVao(store, COOKIE_GOI_Y_GAN);
