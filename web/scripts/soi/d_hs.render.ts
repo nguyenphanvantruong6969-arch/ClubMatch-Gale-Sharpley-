@@ -2,7 +2,7 @@
 import { expect, it, vi } from "vitest";
 import KetQua from "../../src/app/[locale]/s/[org]/ket-qua/page";
 import Home from "../../src/app/[locale]/s/[org]/page";
-import { bangKetQua, CLB, DAI, KY, NGAY, ORG, type CanhKq } from "../../tests/fixtures/gg1_d";
+import { bangKetQua, CLB, DAI, KY, NGAY, ORG, XEM_TRUOC, type CanhKq } from "../../tests/fixtures/gg1_d";
 import { restGia } from "../../tests/fixtures/th1";
 import { datRest, ve } from "./khung";
 
@@ -45,7 +45,7 @@ function bangDangKy() {
       club_demand: CLB.map((c, i) => ({ club_id: c.id, chosen: 20 + i * 4, capacity: c.type === "FREE" ? null : 30 })),
       challenge: [], attempt: [],
     },
-    rpc: { xem_truoc_clb: null, viec_ban_can_su: [] },
+    rpc: { xem_truoc_clb: XEM_TRUOC, viec_ban_can_su: [] },
   };
 }
 

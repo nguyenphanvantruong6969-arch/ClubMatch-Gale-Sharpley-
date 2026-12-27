@@ -12,6 +12,8 @@ import {
 import type { Loi } from "@/lib/db/rest";
 import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
+import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
+import { coHinhChuDe } from "@/lib/xem_truoc/du_lieu";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
 import { ngayGioVn } from "@/lib/dang_ky/chi_tiet";
@@ -54,6 +56,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   const loaiMap = useMemo(() => new Map(clb.map((c) => [c.id, c.type])), [clb]);
   const loaiCua = useCallback((id: string): Loai => loaiMap.get(id) ?? "LIMITED", [loaiMap]);
+  const coHinh = useMemo(() => coHinhChuDe(clb.map((c) => c.chuDe)), [clb]);
   const ten = useCallback((id: string) => clb.find((c) => c.id === id)?.name ?? "", [clb]);
   const moTaLoi = (l: Loi) => tl.giu((tl.has(`loi.${l.code}` as never) ? `loi.${l.code}` : "loi.loi_chung") as never, l.params as never);
 
@@ -153,7 +156,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
             <p className="muted">{t.giu("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <p className="muted">{t.giu("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
             {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
-            <ul className="tiles">
+            <ul className={coHinh ? "tiles co-hinh" : "tiles"}>
               {dsClb.map((c) => {
                 const chon = t0.thuTu.includes(c.id);
                 const m = mucCho(cho[c.id]?.chosen ?? 0, c.type === "FREE" ? null : cho[c.id]?.capacity ?? null);
@@ -163,7 +166,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                       type="button" className="tile" aria-pressed={chon}
                       onClick={() => capNhat(d.id, (x) => (chon ? boKhoiDanhSach(x, c.id, loaiCua) : themVaoDanhSach(x, c.id, loaiCua)))}
                     >
-                      <span className="tile-mark" aria-hidden="true">{c.name.trim().charAt(0).toUpperCase()}</span>
+                      {coHinh && <HinhChuDe chuDe={c.chuDe} />}
                       <span className="tile-body">
                         <span className="tile-name">{c.name}</span>
                         <span className="tile-meta">

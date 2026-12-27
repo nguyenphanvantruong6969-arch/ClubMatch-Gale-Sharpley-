@@ -879,7 +879,8 @@
       "buoiViDu": "Ví dụ: Thứ Hai",
       "nhomViDu": "Ví dụ: Đội tuyển Toán",
       "clbViDu": "Ví dụ: Bóng rổ",
-      "daDongPhien": "Đã đóng {so} phiên đăng nhập."
+      "daDongPhien": "Đã đóng {so} phiên đăng nhập.",
+      "daLuuChuDe": "Đã lưu chủ đề của các câu lạc bộ. Học sinh thấy hình mới khi mở lại trang."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1801,7 +1802,42 @@
       "MONITORING": "theo dõi",
       "ARCHIVED": "lưu trữ"
     },
-    "toiDangXuat": "Tới trang đăng xuất"
+    "toiDangXuat": "Tới trang đăng xuất",
+    "chuDe": {
+      "nhan": "Chủ đề",
+      "chuaChon": "Chưa chọn",
+      "goiY": "Học sinh thấy hình này bên cạnh tên câu lạc bộ.",
+      "theoTen": "Chủ đề được gợi ý theo tên câu lạc bộ. Hãy xem lại rồi lưu.",
+      "tieuDe": "Chọn chủ đề cho câu lạc bộ",
+      "moTa": "Học sinh thấy hình của chủ đề bên cạnh tên câu lạc bộ. Câu lạc bộ chưa có chủ đề được gợi ý sẵn theo tên, vì vậy hãy xem lại trước khi lưu.",
+      "con": "{n} câu lạc bộ chưa có chủ đề.",
+      "luu": "Lưu chủ đề",
+      "ten": {
+        "robot": "Robot",
+        "lap_trinh": "Lập trình",
+        "khoa_hoc": "Khoa học",
+        "thien_van": "Thiên văn",
+        "toan": "Toán",
+        "tieng_anh": "Tiếng Anh",
+        "tranh_bien": "Tranh biện",
+        "doc_sach": "Đọc sách",
+        "bao_chi": "Báo chí",
+        "bong_ro": "Bóng rổ",
+        "bong_da": "Bóng đá",
+        "cau_long": "Cầu lông",
+        "co_vua": "Cờ vua",
+        "nhay": "Nhảy",
+        "am_nhac": "Âm nhạc",
+        "guitar": "Guitar",
+        "san_khau": "Sân khấu",
+        "my_thuat": "Mỹ thuật",
+        "nhiep_anh": "Nhiếp ảnh",
+        "nau_an": "Nấu ăn",
+        "lam_vuon": "Làm vườn",
+        "tinh_nguyen": "Tình nguyện",
+        "khac": "Chủ đề khác"
+      }
+    }
   },
   "auth": {
     "title": "Đăng nhập",
@@ -2028,7 +2064,8 @@
       "dong": "Đóng",
       "buoi_thuong_lam": "Buổi thường làm",
       "can_chuan_bi": "Cần chuẩn bị",
-      "nguoi_phu_trach": "Người phụ trách"
+      "nguoi_phu_trach": "Người phụ trách",
+      "chuDe": "Chủ đề"
     },
     "goiY": {
       "thatLong": "Hãy xếp đúng thứ tự yêu thích thật. Để được một câu lạc bộ xét cao hơn, hãy đổi huy chương thay vì đổi thứ tự, vì đổi thứ tự có thể làm mất câu lạc bộ yêu thích hơn.",
@@ -3208,6 +3245,7 @@
       "bat_buoc_hai": "Bật bước xác nhận thứ hai",
       "tat_buoc_hai": "Tắt bước xác nhận thứ hai",
       "cap_ma_passkey": "Cấp mã đăng ký passkey",
+      "dat_chu_de_clb": "Chọn chủ đề câu lạc bộ",
       "dat_lai_passkey": "Đặt lại passkey"
     },
     "doiTuong": {

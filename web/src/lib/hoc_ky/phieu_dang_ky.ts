@@ -21,6 +21,8 @@ export interface ClbDangKy {
   gioiThieu?: { buoi_thuong_lam: string; can_chuan_bi: string; nguoi_phu_trach: string };
   /** XT1: học sinh tự đánh dấu quan tâm. Không đổi nguyện vọng, huy chương hay thứ tự. */
   quanTam?: boolean;
+  /** BT1 (chỉ để hiển thị): mã chủ đề, quyết định hình bên cạnh tên. */
+  chuDe?: string | null;
 }
 export interface NgayDangKy { id: string; label: string }
 /** dayId → trạng thái của ngày đó. */

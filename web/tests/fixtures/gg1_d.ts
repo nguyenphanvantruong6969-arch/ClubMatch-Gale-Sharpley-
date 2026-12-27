@@ -1,4 +1,5 @@
 /** GG1 nhóm D: dữ liệu MÔ PHỎNG đầy (12+ câu lạc bộ, tên dài, mọi phần của trang) cho cảnh soi và test. */
+import { goiYChuDe } from "../../src/lib/xem_truoc/chu_de";
 import { DAI } from "./th1";
 
 export { DAI };
@@ -99,6 +100,6 @@ export const CON = ["Hoàng Thị Minh Khuê", "Hoàng Gia Bảo"].map((ten, k) 
 export const XEM_TRUOC = {
   term: { id: KY, name: "Học kỳ 1 năm 2026-2027", phase: "PRECHECK" }, bat: true,
   buoi: NGAY.map((n) => ({ ...n, weekday: 5 })),
-  clb: CLB.map((x) => ({ ...x, buoi_thuong_lam: "Tập theo nhóm.", can_chuan_bi: "Vở ghi.", nguoi_phu_trach: "Cô Hà", capacity: 30, quan_tam: false })),
+  clb: CLB.map((x) => ({ ...x, buoi_thuong_lam: "Tập theo nhóm.", can_chuan_bi: "Vở ghi.", nguoi_phu_trach: "Cô Hà", capacity: 30, quan_tam: false, chu_de: goiYChuDe(x.name) })),
 };
 export const THU_THACH = [0, 1, 2].map((i) => ({ id: uid(380 + i), club_id: c([1, 4, 7][i]), kind: "QUIZ", title: "Bài thử", duration_sec: 600, per_question_sec: 30, opens_at: "2026-09-01T00:00:00Z", closes_at: `${ngayToi(2 + i)}T10:00:00Z`, first_session_check: i === 0 }));

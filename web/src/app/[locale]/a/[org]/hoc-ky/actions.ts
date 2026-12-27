@@ -7,6 +7,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { chonTheoDanhSach, type Kq, type Loi } from "@/lib/db/rest";
 import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+import { docFormChuDe } from "@/lib/xem_truoc/chu_de";
 
 const DUONG = "/a/[org]/hoc-ky";
 
@@ -83,6 +84,14 @@ export async function themClb(f: F) {
     if (loai !== "FREE" && !(Number.isInteger(cho) && cho > 0)) return e("thieu_so_cho");
     return p.rest.insert("club", { term_id: term, day_id: buoi, name: ten, type: loai, capacity: loai === "FREE" ? null : cho, created_by: p.uid });
   }, () => ({ ok: "daThemClb", params: { clb: chuoi(f, "ten") } }));
+}
+
+/** BT1: chủ đề của nhiều câu lạc bộ một lần. Hàm SQL kiểm quyền từng câu lạc bộ; một câu lạc bộ sai thì không lưu gì. */
+export async function luuChuDeClb(f: F) {
+  await chay(f, true, async (p) => {
+    const o = docFormChuDe(f, UUID);
+    return o ? p.rest.rpc("dat_chu_de_clb", o) : e("du_lieu_sai");
+  }, () => ({ ok: "daLuuChuDe" }));
 }
 
 /** Duyệt CLB Tuyển chọn: chỉ admin (trigger SQL kiểm lại) và chỉ trước khi mở đăng ký. */

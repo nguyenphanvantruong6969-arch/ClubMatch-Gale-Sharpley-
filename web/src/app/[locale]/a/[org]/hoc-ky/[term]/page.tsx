@@ -18,10 +18,12 @@ import { docNhuCau } from "@/lib/hoc_ky/nhu_cau";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { soChuaGioiThieu, type GioiThieu } from "@/lib/xem_truoc/du_lieu";
 import { cauHoiXoaBuoi } from "@/lib/hoc_ky/xoa_buoi";
+import ChonChuDe from "@/components/xem_truoc/ChonChuDe";
+import { CHU_DE, docChuDe, goiYChuDe } from "@/lib/xem_truoc/chu_de";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
-  chuyenGiaiDoanAction, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, datClbNhom, boKhoiNhom, xoaBuoi,
+  chuyenGiaiDoanAction, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, datClbNhom, boKhoiNhom, luuChuDeClb, xoaBuoi,
 } from "../actions";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import type { Locale } from "@/i18n/config";
@@ -53,6 +55,8 @@ export default async function Page({ params, searchParams }: {
   const d = ct.data;
   const flash = docFlash(await searchParams);
   const { tien, lui } = buocTiep(hocKy.phase);
+  // BT1: đọc cùng lúc với phần dưới; null = chưa đọc được (chưa chạy migration) thì không hiện mục chủ đề.
+  const docCd = hocKy.phase === "ARCHIVED" ? null : docChuDe(p.rest, d.clb.map((c) => c.id));
   // Chạy thử điều kiện của bước tiếp theo bằng ĐÚNG hàm SQL mà nút bấm sẽ gọi (không có bản sao logic ở web).
   const thu = tien ? await kiemTraChuyen(p.rest, term, tien) : null;
   const loiThu = thu && !thu.ok ? thu.errors.map((e) => t.ghep((t) => moTaLoi(t as never, e, coMa))) : [];
@@ -69,6 +73,9 @@ export default async function Page({ params, searchParams }: {
           : Promise.resolve({ ok: true as const, data: [] as (GioiThieu & { club_id: string })[], errors: [] }),
       ])
     : [null, null];
+  const chuDe = await docCd;
+  const soChuaChuDe = chuDe ? d.clb.filter((c) => !chuDe.has(c.id)).length : 0;
+  const tenChuDe = CHU_DE.map((ma) => ({ ma, ten: t(`chuDe.ten.${ma}` as never) }));
   const dangBat = !!xtBat?.data?.[0]?.bat;
   const thieuGt = soChuaGioiThieu(d.clb, xtGt?.data ?? []);
   const nhan = Object.fromEntries(GIAI_DOAN.map((g) => [g, t.giu(`giaiDoan.${g}`)])) as Record<GiaiDoan, React.ReactNode>;
@@ -358,6 +365,24 @@ export default async function Page({ params, searchParams }: {
                   );
                 })}
               </ul>
+            )}
+            {chuDe && d.clb.length > 0 && (
+              <>
+                {soChuaChuDe > 0 && <p className="muted">{t.giu("chuDe.con", { n: soChuaChuDe })}</p>}
+                <details className="gy-mo">
+                  <summary>{t.giu("chuDe.tieuDe")}</summary>
+                  <p className="muted">{t.giu("chuDe.moTa")}</p>
+                  <form action={luuChuDeClb}>
+                    {hidden()}
+                    <div className="cd-ds">
+                      {d.clb.map((c) => (
+                        <ChonChuDe key={c.id} hang id={`cd-${c.id}`} clubId={c.id} nhan={c.name} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe} />
+                      ))}
+                    </div>
+                    <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chuDe.luu")}</NutGui></div>
+                  </form>
+                </details>
+              </>
             )}
             {sanSangSoanBuoi && d.buoi.length > 0 && (
               <details className="gy-mo" open={d.clb.length === 0}>

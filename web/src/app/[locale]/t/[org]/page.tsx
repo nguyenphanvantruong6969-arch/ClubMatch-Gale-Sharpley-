@@ -20,6 +20,8 @@ import { coClbDangChay, xepTrang } from "@/lib/portal/trang_giao_vien";
 import { luuGioiThieu, luuPhieu, tangChoAction } from "./actions";
 import GioiThieuForm, { type NhanGioiThieu } from "@/components/xem_truoc/GioiThieuForm";
 import type { GioiThieu } from "@/lib/xem_truoc/du_lieu";
+import ChonChuDe from "@/components/xem_truoc/ChonChuDe";
+import { CHU_DE, docChuDe, goiYChuDe } from "@/lib/xem_truoc/chu_de";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import type { Locale } from "@/i18n/config";
 
@@ -66,7 +68,11 @@ export default async function Page({ params, searchParams }: {
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));
   const cau = new Map(nhuCau.flatMap((m) => [...m]));
   // XT1: đọc lỗi (chưa chạy migration) thì không hiện form, trang như trước
-  const gtKq = ids.length ? await p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${ids.join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`) : null;
+  const [gtKq, chuDe] = await Promise.all([
+    ids.length ? p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${ids.join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`) : null,
+    docChuDe(p.rest, ids),
+  ]);
+  const tenChuDe = CHU_DE.map((ma) => ({ ma, ten: t(`chuDe.ten.${ma}` as never) }));
   const gt = new Map((gtKq?.data ?? []).map((g) => [g.club_id, g]));
   const nhanGt = Object.fromEntries((["tieuDe", "luuY", "moTa", "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "luu"] as const).map((k) => [k, t.giu(`giaoVien.gioiThieu.${k}`)])) as NhanGioiThieu;
   const flash = docFlash(await searchParams);
@@ -100,7 +106,11 @@ export default async function Page({ params, searchParams }: {
             tangCho: (c) => c.capacity !== null && <TangCho locale={locale} action={tangChoAction} an={{ locale, org }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={cau.get(c.id)} />,
             gioiThieu: gtKq?.ok ? (c, gon) => (
               <GioiThieuForm action={luuGioiThieu} clubId={c.id} locale={locale} org={org} moTa={c.description ?? ""} gt={gt.get(c.id)}
-                nhan={gon ? { ...nhanGt, tieuDe: t.giu("giaoVien.gioiThieu.ngan") } : nhanGt} gon={gon ? c.name : undefined} />
+                nhan={gon ? { ...nhanGt, tieuDe: t.giu("giaoVien.gioiThieu.ngan") } : nhanGt} gon={gon ? c.name : undefined}
+                chuDe={chuDe && (
+                  <ChonChuDe id={`cd-${c.id}`} nhan={t.giu("chuDe.nhan")} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe}
+                    goiY={t.giu(!chuDe.has(c.id) && goiYChuDe(c.name) ? "chuDe.theoTen" : "chuDe.goiY")} />
+                )} />
             ) : undefined,
             phieu: (c) => (
               <PhieuThietLapForm

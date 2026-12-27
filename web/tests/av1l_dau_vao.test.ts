@@ -60,7 +60,7 @@ const CHUNG: Record<string, string> = {
   cho_vang: "1", bo: "0", gui: "0", huy: "1", tinh: "Ha Noi", chuc_vu: "Hieu truong", kind: "QUIZ", doKho: "EASY",
   phut: "10", moiCau: "0", diemDat: "5", mixDe: "1", mixVua: "0", mixKho: "0", nguongNhanh: "0", mo: "2030-01-01T10:00",
   dong: "2030-02-01T10:00", ten: "Ten hop le du dai", ly_do: "Ly do hop le du dai", noi_dung: "Noi dung hop le du dai",
-  tieu_de: "Tieu de hop le", "cf-turnstile-response": "t",
+  tieu_de: "Tieu de hop le", "cf-turnstile-response": "t", chu_de: "robot",
 };
 /** Riêng từng thao tác, khi một ô cùng tên cần dạng khác. */
 const RIENG: Record<string, Record<string, string>> = {
