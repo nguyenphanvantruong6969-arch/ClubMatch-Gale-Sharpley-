@@ -2549,7 +2549,8 @@
     "dem": "{n}/{tong} characters",
     "du": "All 10 characters entered.",
     "kyTuLa": "The code has only letters and digits. Check the last character you typed.",
-    "thua": "The code is longer than 10 characters. Check it again."
+    "thua": "The code is longer than 10 characters. Check it again.",
+    "chuaThamGia": "Not joined yet."
   },
   "thanhVien": {
     "title": "Members",
@@ -3705,6 +3706,7 @@
     "moTrang": "Choose round 2 clubs",
     "daLuuBuoi": "List saved.",
     "chuaLuuBuoi": "Not saved yet.",
+    "doiChuaLuu": "Changes not saved yet.",
     "nopBuoi": "Save {buoi} list"
   },
   "bs1": {

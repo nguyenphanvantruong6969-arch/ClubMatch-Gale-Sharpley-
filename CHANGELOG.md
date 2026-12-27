@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — SV3 (web): các chỗ nhỏ còn dễ hiểu lầm
+
+- Vòng 2, Cơ hội thứ hai: đã lưu rồi mà đổi ô chọn thì dòng «đã lưu» đổi thành «Thay đổi chưa được lưu».
+- Tham gia trường: đăng nhập xong quay lại thì nói chưa tham gia, còn phải bấm «Tham gia».
+- Chạy thử: hàng «Đổi điểm hoặc thứ tự nguyện vọng» có dấu gập, không còn trông như tiêu đề trống.
+- Không đổi dữ liệu, không migration.
+- Tests: `web/tests/sv3_cho_de_hieu_lam.test.ts`.
+
 ## 2026-12-27 — SV2 (web): điểm danh buổi cũ hiện lại đúng dấu đã ghi
 
 - Giáo viên, quản trị: chọn một buổi cũ hơn 6 buổi gần nhất thì bảng hiện dấu đã ghi, không còn «có mặt» cho mọi em; bấm Lưu không còn ghi đè nhầm. Đọc không được thì báo lỗi, không dựng bảng.

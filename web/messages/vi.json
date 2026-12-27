@@ -2549,7 +2549,8 @@
     "dem": "{n}/{tong} ký tự",
     "du": "Đủ 10 ký tự.",
     "kyTuLa": "Mã chỉ gồm chữ và số. Hãy kiểm tra lại ký tự vừa nhập.",
-    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại."
+    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại.",
+    "chuaThamGia": "Chưa tham gia."
   },
   "thanhVien": {
     "title": "Thành viên",
@@ -3705,6 +3706,7 @@
     "moTrang": "Chọn câu lạc bộ vòng 2",
     "daLuuBuoi": "Đã lưu danh sách.",
     "chuaLuuBuoi": "Chưa lưu.",
+    "doiChuaLuu": "Thay đổi chưa được lưu.",
     "nopBuoi": "Lưu danh sách {buoi}"
   },
   "bs1": {
