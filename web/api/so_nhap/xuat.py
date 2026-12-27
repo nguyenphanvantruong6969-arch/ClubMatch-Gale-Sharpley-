@@ -28,6 +28,7 @@ DONG_CO = os.environ.get("W0_DONG_CO_DIR") or os.path.join(AQUI, os.pardir, "_do
 TOI_DA_BYTE = 8 * 1024 * 1024
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 JWT = re.compile(r"^[A-Za-z0-9_-]{4,4096}\.[A-Za-z0-9_-]{4,4096}\.[A-Za-z0-9_-]{0,4096}$")
+BUOC_HAI = re.compile(r"^[A-Za-z0-9_-]{43}\Z")
 HAN_GIAY = 8
 
 
@@ -80,7 +81,7 @@ def dich_xac_thuc(env):
     return None
 
 
-def xac_thuc_admin(term_id, authorization, mo=MO):
+def xac_thuc_admin(term_id, authorization, mo=MO, buoc_hai=None):
     """(ma_http, ma_loi | None). Chỉ trả (200, None) khi Neon xác nhận token là admin của trường của `term_id`."""
     token = authorization[7:].strip() if isinstance(authorization, str) and authorization[:7].lower() == "bearer " else ""
     if not token or not JWT.match(token):
@@ -90,8 +91,11 @@ def xac_thuc_admin(term_id, authorization, mo=MO):
     url = dich_xac_thuc(os.environ)
     if url is None:
         return 503, "chua_cau_hinh"
-    req = urllib.request.Request(url, data=json.dumps({"t": term_id}).encode("utf-8"), method="POST",
-                                 headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    tieu_de = {"Authorization": "Bearer " + token, "Content-Type": "application/json"}
+    # PK1: bằng chứng bước hai do máy chủ web gắn; chuyển nguyên cho CSDL, chỉ CSDL quyết nó đúng hay không.
+    if isinstance(buoc_hai, str) and BUOC_HAI.match(buoc_hai):
+        tieu_de["x-cm-buoc-hai"] = buoc_hai
+    req = urllib.request.Request(url, data=json.dumps({"t": term_id}).encode("utf-8"), method="POST", headers=tieu_de)
     try:
         with mo(req, timeout=HAN_GIAY) as r:
             ket = json.loads(r.read(1024).decode("utf-8"))
@@ -150,7 +154,8 @@ class handler(BaseHTTPRequestHandler):
                 raise ValueError("body")
         except (ValueError, TypeError):
             return self._tra(400, _loi("tep_khong_hop_le", path="request"))
-        ma, loi = xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"))
+        ma, loi = xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"),
+                                 buoc_hai=self.headers.get("x-cm-buoc-hai"))
         if loi:
             return self._tra(ma, _loi(loi))
         kq = xuat(body["du_lieu"])

@@ -118,6 +118,7 @@ describe("MD3 xuLyPhat (route)", () => {
     siteUrl: SITE,
     phien: async () => ({ uid: "22222222-2222-4222-8222-222222222222" }),
     sql: () => sql as never,
+    quyen: async () => null,
     nhan: async () => ({ ...NHAN, tenTep: "ma" }),
     tenTruong: async () => "THPT Thử",
     phong: async () => ({ thuong: phong("Regular"), dam: phong("Bold") }),
@@ -127,6 +128,16 @@ describe("MD3 xuLyPhat (route)", () => {
   const sqlOk = () => vi.fn()
     .mockResolvedValueOnce([{ kq: { ok: true, data: dongCan(2), errors: [] } }])
     .mockResolvedValueOnce([{ kq: { ok: true, data: { so_ma: 2, thu_hoi: 1 }, errors: [] } }]);
+
+  // PK1: hỏi quyền bằng token của người gọi trước khi dùng vai máy chủ.
+  it("bị từ chối (chưa qua bước hai, không phải quản trị) thì không lời gọi SQL nào", async () => {
+    for (const code of ["can_buoc_hai", "khong_du_quyen"]) {
+      const sql = sqlOk();
+      const r = await xuLyPhat(req(SITE), deps(sql, { quyen: async () => code }));
+      expect(r.status).toBe(303);
+      expect(sql).not.toHaveBeenCalled();
+    }
+  });
 
   it("khác gốc hoặc thiếu Origin -> 403, không chạm CSDL", async () => {
     const sql = sqlOk();
