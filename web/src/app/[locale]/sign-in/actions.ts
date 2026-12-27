@@ -28,14 +28,14 @@ async function deps(fd: FormData) {
 
 export async function requestOtp(_prev: ActionResult<{ email: string }> | null, fd: FormData) {
   const res = await requestOtpFlow({ email: text(fd, "email"), captchaToken: text(fd, "cf-turnstile-response") }, await deps(fd));
-  ghiSuKien("gui_ma_email", res.ok ? "thanh_cong" : "that_bai", { lyDo: res.errors[0]?.code });
+  ghiSuKien("gui_ma_email", res.ok ? "thanh_cong" : "that_bai", { duong: "/sign-in", lyDo: res.errors[0]?.code });
   return res;
 }
 
 export async function verifyOtp(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
   const cu = await tokenPhien();
   const res = await verifyOtpFlow({ email: text(fd, "email"), code: text(fd, "code") }, await deps(fd));
-  ghiSuKien("dang_nhap_ma_email", res.ok ? "thanh_cong" : "that_bai", { lyDo: res.errors[0]?.code });
+  ghiSuKien("dang_nhap_ma_email", res.ok ? "thanh_cong" : "that_bai", { duong: "/sign-in", lyDo: res.errors[0]?.code });
   if (res.ok) await dongPhienCu(cu, await tokenPhien()); // ASVS 7.2.4
   if (res.ok) redirect(safeNextPath(text(fd, "next"), "/")); // the sign-in page then routes by role
   return res;
@@ -51,7 +51,7 @@ async function quaNhaCungCap(provider: NhaCungCap, fd: FormData): Promise<Action
   });
   // Đây mới là bước chuyển sang nhà cung cấp; kết quả đăng nhập được ghi ở api/auth/callback.
   if (res.ok) redirect(res.data.url);
-  ghiSuKien("dang_nhap_ngoai", "that_bai", { cach: provider, lyDo: res.errors[0]?.code });
+  ghiSuKien("dang_nhap_ngoai", "that_bai", { duong: "/sign-in", cach: provider, lyDo: res.errors[0]?.code });
   return res.ok ? fail("auth.failed") : res;
 }
 

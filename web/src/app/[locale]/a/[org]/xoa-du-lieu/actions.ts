@@ -4,14 +4,17 @@ import { layPhien } from "@/lib/auth/phien";
 import type { Loi } from "@/lib/db/rest";
 import { chuanHoaLyDo, huyYeuCauXoa, timHocSinh, yeuCauXoa } from "@/lib/luu_giu/yeu_cau_xoa";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/xoa-du-lieu";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
-const e = (code: string): Loi => ({ code, params: {} });
+const e = (code: string): Loi => loiDauVao(DUONG, code);
 
 function goc(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   return hrefCong(locale, `/a/${org}/xoa-du-lieu`);
 }
 

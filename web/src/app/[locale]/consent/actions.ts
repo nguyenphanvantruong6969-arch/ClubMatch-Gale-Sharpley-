@@ -4,6 +4,9 @@ import { getPathname } from "@/i18n/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
 import { CAN_DONG_Y, thieuDongY, truyVanDongY } from "@/lib/dong_y/phien_ban";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/consent";
 
 /**
  * A5: ghi đồng ý điều khoản và quyền riêng tư cho CHÍNH người dùng (RLS `consent_insert` buộc user_id = mình).
@@ -15,7 +18,7 @@ export async function dongYAction(f: FormData) {
   const locale = (LOCALES as readonly string[]).includes(String(raw)) ? (raw as Locale) : LOCALES[0];
   const signIn = getPathname({ href: "/sign-in", locale });
   const here = getPathname({ href: "/consent", locale });
-  if (f.get("dong_y") !== "1") redirect(`${here}?loi=chua_tick`);
+  if (f.get("dong_y") !== "1") redirect(`${here}?loi=${loiDauVao(DUONG, "chua_tick").code}`);
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const co = await p.rest.select<{ kind: string; version: string }>("consent", truyVanDongY(p.uid));

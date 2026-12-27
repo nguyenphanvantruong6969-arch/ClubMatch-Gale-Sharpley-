@@ -5,6 +5,9 @@ import { getPathname } from "@/i18n/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
 import { chuanHoaMaMoi, COOKIE_MA, thamGia, xoaMaNho } from "@/lib/thanh_vien/du_lieu";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/join";
 
 function boi(f: FormData) {
   const raw = String(f.get("locale") ?? "");
@@ -32,7 +35,7 @@ export async function thamGiaAction(f: FormData) {
   const tho = String(f.get("ma") ?? "");
   const ma = chuanHoaMaMoi(tho);
   xoaMaNho(await cookies());
-  if (!ma) redirect(`${join}?loi=ma_moi_sai`);
+  if (!ma) redirect(`${join}?loi=${loiDauVao(DUONG, "ma_moi_sai").code}`);
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await thamGia(p.rest, ma);

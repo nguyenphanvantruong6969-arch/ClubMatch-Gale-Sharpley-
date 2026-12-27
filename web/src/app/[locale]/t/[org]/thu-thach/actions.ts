@@ -6,6 +6,9 @@ import type { Loi } from "@/lib/db/rest";
 import { docThuThach, luuCau, suaDuoc, suaThuThach, taoThuThach, xoaCau, xoaThuThach, docCauHoi } from "@/lib/thu_thach/du_lieu";
 import { docCaiDat, docCauHoi as docCauTuForm } from "@/lib/thu_thach/form";
 import { docJson, kiemTraCau, TOI_DA_CAU, TOI_DA_JSON } from "@/lib/thu_thach/ngan_hang";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/t/[org]/thu-thach";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -14,12 +17,12 @@ async function batDau(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const clubId = chuoi(f, "clubId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const duong = UUID.test(clubId) ? `/t/${org}/thu-thach/${clubId}` : `/t/${org}/thu-thach`;
   const ve = (x: { ok: string; params?: object } | { loi: Loi }) => redirect(urlVoiFlash(hrefCong(locale, duong), x));
   const p = await layPhien();
   if ("loi" in p) return ve({ loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } });
-  if (!UUID.test(clubId)) return ve({ loi: { code: "khong_tim_thay", params: {} } });
+  if (!UUID.test(clubId)) return ve({ loi: loiDauVao(DUONG, "khong_tim_thay") });
   return { p, ve, locale, org, clubId };
 }
 
@@ -39,7 +42,7 @@ export async function luuCaiDat(f: FormData) {
 export async function luuCauHoi(f: FormData) {
   const { p, ve } = await batDau(f);
   const challengeId = chuoi(f, "challengeId");
-  if (!UUID.test(challengeId)) return ve({ loi: { code: "khong_tim_thay", params: {} } });
+  if (!UUID.test(challengeId)) return ve({ loi: loiDauVao(DUONG, "khong_tim_thay") });
   const cau = docCauTuForm(f);
   const sai = kiemTraCau(cau);
   if (sai.length) return ve({ loi: sai[0] });
@@ -51,7 +54,7 @@ export async function xoaCauHoi(f: FormData) {
   const { p, ve } = await batDau(f);
   const challengeId = chuoi(f, "challengeId");
   const id = chuoi(f, "id");
-  if (!UUID.test(challengeId) || !UUID.test(id)) return ve({ loi: { code: "khong_tim_thay", params: {} } });
+  if (!UUID.test(challengeId) || !UUID.test(id)) return ve({ loi: loiDauVao(DUONG, "khong_tim_thay") });
   const r = await xoaCau(p.rest, challengeId, id);
   return ve(r.ok ? { ok: "cauDaXoa" } : { loi: r.errors[0] });
 }
@@ -60,12 +63,12 @@ export async function xoaCauHoi(f: FormData) {
 export async function nhapNganHang(f: FormData) {
   const { p, ve, clubId } = await batDau(f);
   const tep = f.get("tep");
-  if (!(tep instanceof File) || tep.size === 0) return ve({ loi: { code: "tep_khong_hop_le", params: {} } });
-  if (tep.size > TOI_DA_JSON) return ve({ loi: { code: "tep_qua_lon", params: {} } });
+  if (!(tep instanceof File) || tep.size === 0) return ve({ loi: loiDauVao(DUONG, "tep_khong_hop_le") });
+  if (tep.size > TOI_DA_JSON) return ve({ loi: loiDauVao(DUONG, "tep_qua_lon") });
   const tc = await docThuThach(p.rest, clubId);
   if (!tc.ok) return ve({ loi: tc.errors[0] });
-  if (!tc.data) return ve({ loi: { code: "khong_tim_thay", params: {} } });
-  if (!(await suaDuoc(p.rest, tc.data.id))) return ve({ loi: { code: "thu_thach_da_khoa", params: {} } });
+  if (!tc.data) return ve({ loi: loiDauVao(DUONG, "khong_tim_thay") });
+  if (!(await suaDuoc(p.rest, tc.data.id))) return ve({ loi: loiDauVao(DUONG, "thu_thach_da_khoa") });
   const kq = docJson(await tep.text(), tc.data.kind);
   if (!kq.ok) return ve({ loi: kq.loi[0] });
   const dang = await docCauHoi(p.rest, tc.data.id);

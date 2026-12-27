@@ -6,7 +6,7 @@ const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 export type Fetcher = typeof fetch;
 
 /** AV1 (ASVS 16.3.4): lớp kiểm soát hỏng (không phải người dùng trượt kiểm). */
-const hong = () => ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: "turnstile" });
+const hong = () => ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/turnstile", lyDo: "turnstile" });
 
 /**
  * Verifies a Cloudflare Turnstile token on the server. Never trust the browser: the secret stays in the environment.

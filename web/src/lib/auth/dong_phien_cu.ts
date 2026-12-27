@@ -6,6 +6,7 @@ import { SITE_URL } from "@/i18n/config";
 import { COOKIE_PHIEN, neonAuthEnv } from "./neon";
 import { HAN_CHO_MS } from "../bao_mat/han_cho";
 import { headerVua } from "../bao_mat/header_ra";
+import { ghiSuKien } from "../bao_mat/nhat_ky_bao_mat";
 
 export async function tokenPhien(): Promise<string | null> {
   return (await cookies()).get(COOKIE_PHIEN)?.value || null;
@@ -32,6 +33,6 @@ export async function dongPhienCu(cu: string | null, moi: string | null, goi: ty
       signal: AbortSignal.timeout(HAN_CHO_MS.xacThuc),
     });
   } catch {
-    // không tới được dịch vụ: bỏ qua
+    ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/dich-vu-dang-nhap", lyDo: "dong_phien_cu" }); // không chặn đăng nhập
   }
 }

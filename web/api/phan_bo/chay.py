@@ -152,7 +152,10 @@ def xep(du_lieu, seed, thu_muc_tam=None):
 
 
 class handler(BaseHTTPRequestHandler):
+    DUONG = "/api/phan_bo/chay"
+
     def _tra(self, ma, kq):
+        xuat.ghi_tu_choi(self.DUONG, ma, kq)
         than = json.dumps(kq, ensure_ascii=False).encode("utf-8")
         self.send_response(ma)
         self.send_header("Content-Type", "application/json; charset=utf-8")

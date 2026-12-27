@@ -4,7 +4,7 @@ import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy } from "@/lib/thu_thach/du_lieu";
 import { docDapAn, khachDichVu } from "@/lib/thu_thach/dich_vu";
 import { xuatJson } from "@/lib/thu_thach/ngan_hang";
-import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { ghiDauVaoSai, ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 import { goiCoNhatKy } from "@/lib/bao_mat/goi_co_nhat_ky";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,10 @@ const loi = (status: number, code: string, params: Loi["params"] = {}) =>
  */
 export async function GET(_req: Request, ctx: { params: Promise<{ club: string }> }) {
   const { club } = await ctx.params;
-  if (!UUID.test(club)) return loi(400, "tep_khong_hop_le");
+  if (!UUID.test(club)) {
+    ghiDauVaoSai("/api/thu-thach/[club]/ngan-hang", "tep_khong_hop_le");
+    return loi(400, "tep_khong_hop_le");
+  }
   const cfg = cauHinhTuMoiTruong();
   if (!cfg) return loi(503, "chua_cau_hinh");
   const token = await layToken();

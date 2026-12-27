@@ -2,6 +2,9 @@
 import { layPhien } from "@/lib/auth/phien";
 import type { Kq } from "@/lib/db/rest";
 import { endpointHopLe } from "@/lib/thong_bao/push_khach";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/notifications";
 
 const BASE64URL = /^[A-Za-z0-9_=-]{8,200}$/;
 
@@ -17,7 +20,7 @@ export async function luuPushAction(dk: { endpoint: string; p256dh: string; auth
 
 /** NF3: tắt thông báo đẩy trên máy này. */
 export async function xoaPushAction(endpoint: string): Promise<Kq<{ da_xoa: number }>> {
-  if (typeof endpoint !== "string" || endpoint.length > 1000) return { ok: false, data: null, errors: [{ code: "du_lieu_sai", params: {} }] };
+  if (typeof endpoint !== "string" || endpoint.length > 1000) return { ok: false, data: null, errors: [loiDauVao(DUONG, "du_lieu_sai")] };
   const p = await layPhien();
   if ("loi" in p) return { ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] };
   return p.rest.rpc<{ da_xoa: number }>("xoa_push", { p_endpoint: endpoint });

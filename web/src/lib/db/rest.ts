@@ -68,7 +68,7 @@ export class Rest {
     let text: string;
     const diaChi = `${this.cfg.url}/rest/v1/${duong}`;
     if (diaChi.length > DIA_CHI_TOI_DA) {
-      ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: "dia_chi_qua_dai" });
+      ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/data-api", lyDo: "dia_chi_qua_dai" });
       return that("du_lieu_sai");
     }
     if (!headerVua(`Bearer ${this.token}`)) return that("khong_dang_nhap");
@@ -92,7 +92,7 @@ export class Rest {
       text = await res.text();
     } catch (e) {
       // ASVS 16.3.4: lỗi kết nối hay quá thời gian chờ; không ghi địa chỉ vì nó chứa mã dòng.
-      ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: (e as Error)?.name === "TimeoutError" ? "data_api_cho" : "data_api" });
+      ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/data-api", lyDo: (e as Error)?.name === "TimeoutError" ? "data_api_cho" : "data_api" });
       return that("khong_ket_noi");
     }
     let body: unknown = null;

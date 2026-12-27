@@ -6,6 +6,9 @@ import { layPhien } from "@/lib/auth/phien";
 import { huyYeuCauXoa, yeuCauXoa } from "@/lib/luu_giu/yeu_cau_xoa";
 import { boLienKet, chuanHoaMaPhuHuynh, lienKet } from "@/lib/phu_huynh/du_lieu";
 import { UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/parent";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -19,7 +22,7 @@ function boi(f: FormData) {
 export async function lienKetAction(f: FormData) {
   const { trang, signIn } = boi(f);
   const ma = chuanHoaMaPhuHuynh(chuoi(f, "ma"));
-  if (!ma) redirect(urlVoiFlash(trang, { loi: { code: "ma_ph_sai", params: {} } }));
+  if (!ma) redirect(urlVoiFlash(trang, { loi: loiDauVao(DUONG, "ma_ph_sai") }));
   const dongY = f.get("dong_y") === "1";
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
@@ -31,7 +34,7 @@ export async function lienKetAction(f: FormData) {
 export async function boLienKetAction(f: FormData) {
   const { trang, signIn } = boi(f);
   const hs = chuoi(f, "hoc_sinh");
-  if (!UUID.test(hs)) redirect(urlVoiFlash(trang, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!UUID.test(hs)) redirect(urlVoiFlash(trang, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await boLienKet(p.rest, p.uid, hs);
@@ -42,7 +45,7 @@ export async function boLienKetAction(f: FormData) {
 export async function xoaConAction(f: FormData) {
   const { trang, signIn } = boi(f);
   const ms = chuoi(f, "membership");
-  if (!UUID.test(ms) || f.get("hieu") !== "1") redirect(urlVoiFlash(trang, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!UUID.test(ms) || f.get("hieu") !== "1") redirect(urlVoiFlash(trang, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await yeuCauXoa(p.rest, ms, null);
@@ -53,7 +56,7 @@ export async function xoaConAction(f: FormData) {
 export async function huyXoaConAction(f: FormData) {
   const { trang, signIn } = boi(f);
   const id = chuoi(f, "id");
-  if (!UUID.test(id)) redirect(urlVoiFlash(trang, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!UUID.test(id)) redirect(urlVoiFlash(trang, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
   const r = await huyYeuCauXoa(p.rest, id);
