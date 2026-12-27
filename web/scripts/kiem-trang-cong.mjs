@@ -204,7 +204,7 @@ async function bangTrinhDuyet() {
         await n.p.waitForTimeout(400);
         await n.chup("bt9-doi-thu-tu");
         const sau = await viTri();
-        can(await xong.count() === 0 && await dau.getByText(m.dangKy.thayDoiChuaGui ?? "BT9").first().isVisible(), `[${ten}] đổi thứ tự sau khi nộp: báo chưa gửi thay cho đã nộp`);
+        can(await xong.count() === 0 && await dau.getByText(m.dangKy.chuaNopLai).first().isVisible(), `[${ten}] đổi thứ tự sau khi nộp: báo chưa gửi thay cho đã nộp`);
         can(truoc === sau && await tran(n.p) <= 0, `[${ten}] báo chưa gửi không đẩy tiêu đề hay nút (${truoc} → ${sau})`);
         const nopLai = n.p.locator(".action-bar").getByRole("button", { name: m.dangKy.nopLai });
         const coNut = await nopLai.count() === 1;

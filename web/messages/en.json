@@ -2075,14 +2075,13 @@
       "chuaMo": "Registration is not open yet. Clubs will appear here when it opens.",
       "daDong": "Registration is closed and the form is kept as it is. Results will show here once the school publishes them."
     },
-    "thayDoiChuaGui": "Changes are not sent yet, so the submitted form is still the old one. Press Submit again to send them.",
-    "thayDoiChuaGuiGon": "Changes are not sent yet.",
-    "roiTrangDaNop": "Changes are not sent yet. Leave the page anyway?",
+    "thayDoiChuaGuiGon": "Changes are not submitted yet.",
+    "roiTrangDaNop": "Changes are not submitted yet. Leave the page anyway?",
     "roiTrangNhap": "Changes are not saved yet. Leave the page anyway?",
     "daNop": "Form submitted at {luc}. You can change it until {han}.",
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",
-    "daLuuNhap": "Draft saved at {luc}.",
+    "daLuuNhap": "Draft saved at {luc}. The form only counts once submitted.",
     "buoiThu": "Session {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Choose clubs",
@@ -2162,7 +2161,8 @@
     "camKetXem": "See the commitment",
     "chuaNop": "Not submitted yet.",
     "daNopGon": "Form submitted.",
-    "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here."
+    "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here.",
+    "chuaNopLai": "Changes are not submitted yet. Press Submit again, or the school keeps the earlier version."
   },
   "thuThach": {
     "ds": {
@@ -2275,7 +2275,8 @@
       "soCauDe": "Questions per paper",
       "suaCaiDat": "Edit settings",
       "canThem": "To add before opening:",
-      "cauSai": "Some questions need fixing:"
+      "cauSai": "Some questions need fixing:",
+      "xoaHieu": "{n, plural, one {Deletes the challenge and its # question for good.} other {Deletes the challenge and its # questions for good.}}"
     },
     "meo": {
       "title": "Writing good questions",
@@ -2894,7 +2895,8 @@
       "nhaTruongChuyen": "The school moved you to {clb} ({buoi}).",
       "nhaTruongBo": "The school removed your seat for {buoi}.",
       "daDoiCoHoi2": "Moved to {clb} through Second chance ({buoi})",
-      "chuaCoLoiMoi": "No offers yet"
+      "chuaCoLoiMoi": "No offers yet",
+      "tuChoiHeQua": "If you decline, the seat goes to the next student and you cannot get it back."
     },
     "diemDanh": {
       "tieuDe": "Attendance",
@@ -3032,7 +3034,9 @@
       "vang": "No leave",
       "vang_phep": "Excused"
     },
-    "viecKhac": "Also"
+    "viecKhac": "Also",
+    "chuaLuu": "This session is not saved yet. Every student is pre-marked present.",
+    "cuHonGanDay": "Sessions older than the last 6 do not show their saved marks. Saving now overwrites them with what is selected."
   },
   "lich": {
     "ics": {
@@ -3698,9 +3702,14 @@
       "khongThuocDien": "Nothing to do in \"Second chance\".",
       "luuY": "You can change once per term. Lottery numbers, scores and medals are the same as in round 1, and survey answers have no effect.",
       "dangMo": "\"Second chance\" is open: a move to a club with free seats can be requested.",
-      "xem": "Open Second chance"
+      "xem": "Open Second chance",
+      "nopBuoi": "Save {buoi} request"
     },
-    "moTrang": "Choose round 2 clubs"
+    "moTrang": "Choose round 2 clubs",
+    "daLuuBuoi": "The list for this session is saved.",
+    "chuaLuuBuoi": "No list is saved for this session yet.",
+    "luuTungBuoi": "Each session is saved on its own, so press the save button in every session.",
+    "nopBuoi": "Save {buoi} list"
   },
   "bs1": {
     "tieuDe": "Week 3 survey",
