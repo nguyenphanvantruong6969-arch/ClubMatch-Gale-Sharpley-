@@ -84,7 +84,7 @@ def test_chi_cac_truong_an_toan(pg):  # noqa: F811
     d = _xem(pg)["data"]
     c = next(x for x in d["clb"] if x["name"] == "P1")
     assert set(c) == {"id", "day_id", "name", "type", "description", "capacity", "room_capacity",
-                      "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "quan_tam"}
+                      "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "quan_tam", "chu_de"}
     assert set(d) == {"term", "bat", "buoi", "clb"}
     assert "BIMAT" not in json.dumps(d) and U["a1"] not in json.dumps(d) and U["c1"] not in json.dumps(d)
     assert c["description"] == "Mo ta P1" and c["capacity"] == 5 and c["room_capacity"] == 30 and c["quan_tam"] is False

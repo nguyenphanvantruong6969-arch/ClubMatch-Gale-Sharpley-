@@ -26,7 +26,7 @@ vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ email: "qt@ex
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ refresh() {} }), notFound: () => {}, redirect: () => {} }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: object) => createElement("a", p), usePathname: () => "/", useRouter: () => ({}) }));
 vi.mock("@/app/[locale]/a/[org]/hoc-ky/actions", hoa.ten("chuyenGiaiDoanAction", "datXemTruocAction", "duyetClb", "ganGiaoVien", "goGiaoVien",
-  "themBuoi", "themClb", "themVaoNhom", "tangChoAction", "datClbNhom", "boKhoiNhom", "taoNhomDuTru", "xoaBuoi", "saoChepHocKyAction", "taoHocKy", "nhacDangKyAction"));
+  "themBuoi", "themClb", "themVaoNhom", "tangChoAction", "datClbNhom", "boKhoiNhom", "taoNhomDuTru", "xoaBuoi", "saoChepHocKyAction", "taoHocKy", "nhacDangKyAction", "luuChuDeClb"));
 vi.mock("@/app/[locale]/a/[org]/hoc-ky/[term]/phan-bo/actions", hoa.ten("chonLanXepAction", "xepThuAction"));
 
 import TrangChu from "../src/app/[locale]/a/[org]/page";
@@ -94,7 +94,7 @@ describe("GG1 trang học kỳ", () => {
   it("PRECHECK: đủ biểu mẫu; chỉ chuyển giai đoạn và duyệt nằm ngoài phần gấp", async () => {
     const h = await dung(HocKy, { phase: "PRECHECK", thieu: 2 });
     // xoaBuoi nằm sau bước xác nhận (XoaCoXacNhan) nên chưa có trong HTML.
-    expect(viec(h)).toEqual([...CHUNG, "boKhoiNhom", "datClbNhom", "datXemTruocAction", "duyetClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
+    expect(viec(h)).toEqual([...CHUNG, "boKhoiNhom", "datClbNhom", "datXemTruocAction", "duyetClb", "luuChuDeClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
     const thay = ngoaiGap(h);
     expect(viec(thay)).toEqual(["chuyenGiaiDoanAction", "duyetClb"]);
     expect(dem(thay, "btn-primary")).toBe(1);

@@ -7,7 +7,8 @@ import { useTranslations } from "@/i18n/dich";
 import { useState } from "react";
 import { danhDauClb } from "@/app/[locale]/s/[org]/actions";
 import ChiTietClb from "@/components/dang_ky/ChiTietClb";
-import { dongSoCho, nhomTheoBuoi, type XemTruoc } from "@/lib/xem_truoc/du_lieu";
+import { coHinhChuDe, dongSoCho, nhomTheoBuoi, type XemTruoc } from "@/lib/xem_truoc/du_lieu";
+import HinhChuDe from "./HinhChuDe";
 
 export default function DsXemTruoc({ d }: { d: XemTruoc }) {
   const t = useTranslations("xemTruoc");
@@ -37,6 +38,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
     }
   };
 
+  const coHinh = coHinhChuDe(d.clb.map((c) => c.chu_de));
   const nhom = nhomTheoBuoi(d, chi ? dau : null);
   return (
     <>
@@ -52,7 +54,8 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
           <ul className="club-rows xt-ds">
             {b.clb.map((c) => (
               <li key={c.id} className="club-row xt-row">
-                <div className="xt-chu">
+                <div className={coHinh ? "xt-chu co-hinh" : "xt-chu"}>
+                  {coHinh && <HinhChuDe chuDe={c.chu_de} />}
                   <span className="club-row-name">{c.name}</span>
                   <span className="muted">{tl.giu(`loai.${c.type}` as never)}</span>
                   {c.description && <span className="xt-mo">{c.description}</span>}
@@ -60,7 +63,7 @@ export default function DsXemTruoc({ d }: { d: XemTruoc }) {
                 </div>
                 <div className="xt-viec">
                   <ChiTietClb
-                    clb={{ ...c, gioiThieu: { buoi_thuong_lam: c.buoi_thuong_lam, can_chuan_bi: c.can_chuan_bi, nguoi_phu_trach: c.nguoi_phu_trach } }}
+                    clb={{ ...c, chuDe: c.chu_de, gioiThieu: { buoi_thuong_lam: c.buoi_thuong_lam, can_chuan_bi: c.can_chuan_bi, nguoi_phu_trach: c.nguoi_phu_trach } }}
                     xemTruoc={{ soCho: dongSoCho(c) }}
                   />
                   <button

@@ -7,6 +7,7 @@ import { useTranslations } from "@/i18n/dich";
 import { Fragment, useId, useRef } from "react";
 import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
 import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
+import { laChuDe } from "@/lib/xem_truoc/chu_de";
 
 /** `xemTruoc`: trang đọc trước, không có lựa chọn để nói tới giờ thử thách; dòng số chỗ do nơi gọi đưa vào (null thì ẩn). */
 export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc?: { soCho: { khoa: "soChoNhan" | "sucChua"; n: number } | null } }) {
@@ -45,6 +46,12 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
           <p><span className={`chip chip-${ct.loai.toLowerCase()}`}>{tl.giu(`loai.${ct.loai}` as never)}</span></p>
           <p className={ct.moTa ? undefined : "muted"}>{ct.moTa || t.giu("khongMoTa")}</p>
           <dl className="sheet-facts">
+            {laChuDe(clb.chuDe) && clb.chuDe !== "khac" && (
+              <>
+                <dt>{t.giu("chuDe")}</dt>
+                <dd>{tl.giu(`chuDe.ten.${clb.chuDe}` as never)}</dd>
+              </>
+            )}
             {ct.gioiThieu?.map((g) => (
               <Fragment key={g.khoa}>
                 <dt>{t.giu(g.khoa)}</dt>

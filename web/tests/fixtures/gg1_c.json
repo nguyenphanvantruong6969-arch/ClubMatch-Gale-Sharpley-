@@ -1,7 +1,7 @@
 {
  "c_home_chay": {
   "form": [
-   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,clubId,locale,mo_ta,nguoi_phu_trach,org"
+   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,chu_de,clubId,locale,mo_ta,nguoi_phu_trach,org"
   ],
   "lienKet": [
    "/t/thpt-mau",
@@ -23,7 +23,7 @@
  },
  "c_home_thietlap": {
   "form": [
-   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,clubId,locale,mo_ta,nguoi_phu_trach,org",
+   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,chu_de,clubId,locale,mo_ta,nguoi_phu_trach,org",
    "luuPhieu cho,clubId,diemSan,kyNang,lich,locale,lyDo,moNhom,org,thanhVien,thuThach",
    "luuPhieu cho,clubId,kyNang,lich,locale,lyDo,moNhom,org,thanhVien"
   ],
@@ -35,7 +35,7 @@
  },
  "c_home_nhucau": {
   "form": [
-   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,clubId,locale,mo_ta,nguoi_phu_trach,org",
+   "luuGioiThieu buoi_thuong_lam,can_chuan_bi,chu_de,clubId,locale,mo_ta,nguoi_phu_trach,org",
    "tangChoAction cho,id,locale,org"
   ],
   "lienKet": [

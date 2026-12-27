@@ -4,11 +4,14 @@
  */
 import type { Kq, Rest } from "../db/rest";
 import type { ClbDangKy } from "../hoc_ky/phieu_dang_ky";
+import { laChuDe } from "./chu_de";
 
 export interface GioiThieu { buoi_thuong_lam: string; can_chuan_bi: string; nguoi_phu_trach: string }
 export interface ClbXemTruoc extends GioiThieu {
   id: string; day_id: string; name: string; type: ClbDangKy["type"]; description: string;
   capacity: number | null; room_capacity: number | null; quan_tam: boolean;
+  /** BT1: thiếu khi chưa chạy migration. */
+  chu_de?: string | null;
 }
 export interface XemTruoc {
   term: { id: string; name: string; phase: string };
@@ -49,9 +52,13 @@ export function gopXemTruoc(ds: ClbDangKy[], xt: XemTruoc | null): ClbDangKy[] {
       ...c,
       gioiThieu: { buoi_thuong_lam: x.buoi_thuong_lam, can_chuan_bi: x.can_chuan_bi, nguoi_phu_trach: x.nguoi_phu_trach },
       quanTam: x.quan_tam,
+      chuDe: x.chu_de ?? null,
     };
   });
 }
+
+/** BT1: chỉ vẽ hình khi có ít nhất một câu lạc bộ đã có chủ đề; cả danh sách cùng một hình trung tính thì không nói lên điều gì. */
+export const coHinhChuDe = (ds: readonly (string | null | undefined)[]) => ds.some(laChuDe);
 
 /** Ba dòng giới thiệu từ form của giáo viên; null khi quá dài. */
 export function docGioiThieu(f: FormData): ({ mo_ta: string } & GioiThieu) | null {

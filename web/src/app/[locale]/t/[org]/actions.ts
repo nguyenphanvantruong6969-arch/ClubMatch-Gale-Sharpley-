@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { tangCho } from "@/lib/hoc_ky/nhu_cau";
 import { docGioiThieu } from "@/lib/xem_truoc/du_lieu";
+import { laChuDe } from "@/lib/xem_truoc/chu_de";
 import { layPhien } from "@/lib/auth/phien";
 import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
@@ -65,7 +66,7 @@ export async function tangChoAction(f: FormData) {
   redirect(urlVoiFlash(goc, r.ok && r.data ? { ok: "daTangCho", params: r.data } : { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }
 
-/** XT1: mô tả và ba dòng giới thiệu học sinh đọc khi xem trước. Hàm SQL `luu_gioi_thieu_clb` kiểm quyền và chế độ chỉ đọc. */
+/** XT1: mô tả và ba dòng giới thiệu học sinh đọc khi xem trước, kèm chủ đề khi form có ô đó (BT1). Hai hàm SQL tự kiểm quyền và chế độ chỉ đọc. */
 export async function luuGioiThieu(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
@@ -73,11 +74,13 @@ export async function luuGioiThieu(f: FormData) {
   if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/t/${org}`);
   const o = docGioiThieu(f);
-  if (!o || !UUID.test(clubId)) redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
+  const chuDe = f.has("chu_de") ? chuoi(f, "chu_de") : null;
+  if (!o || !UUID.test(clubId) || (chuDe && !laChuDe(chuDe))) redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
-  const r = await p.rest.rpc("luu_gioi_thieu_clb", {
+  let r = await p.rest.rpc("luu_gioi_thieu_clb", {
     p_club: clubId, p_mo_ta: o.mo_ta, p_buoi_thuong_lam: o.buoi_thuong_lam, p_can_chuan_bi: o.can_chuan_bi, p_nguoi_phu_trach: o.nguoi_phu_trach,
   });
+  if (r.ok && chuDe !== null) r = await p.rest.rpc("dat_chu_de_clb", { p_club: [clubId], p_chu_de: [chuDe] });
   redirect(urlVoiFlash(goc, r.ok ? { ok: "daLuuGioiThieu" } : { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

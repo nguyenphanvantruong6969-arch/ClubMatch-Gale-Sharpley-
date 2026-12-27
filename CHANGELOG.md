@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — BT1 (web): chủ đề và hình của câu lạc bộ
+
+- Người phụ trách hoặc quản trị trường chọn chủ đề cho câu lạc bộ: 22 chủ đề và "Chủ đề khác", ứng dụng gợi ý sẵn theo tên. Quản trị chọn cho mọi câu lạc bộ trong một lần lưu ở trang học kỳ; giáo viên chọn trong phần Giới thiệu với học sinh.
+- Thẻ câu lạc bộ ở phiếu đăng ký có hình của chủ đề thay cho chữ cái đầu tên, cả trên điện thoại (trước đây bị ẩn dưới 480 px). Trang xem trước và hộp chi tiết cũng có chủ đề. Chưa câu lạc bộ nào có chủ đề thì không hiện hình.
+- Hình chép từ Phosphor Icons (MIT), không thêm gói. Chủ đề chỉ để hiển thị, không đi vào phân bổ hay Sổ nhập.
+- Migration `20261231120000_bt1_chu_de_clb.sql` (cột `club_gioi_thieu.chu_de`, hàm `dat_chu_de_clb`), **chưa chạy trên Neon chính**. Chưa chạy thì web mở như cũ, chỉ không có ô chọn chủ đề và hình.
+- `web/src/lib/xem_truoc/{chu_de,hinh_chu_de,du_lieu}.ts`, `web/src/components/xem_truoc/{HinhChuDe,ChonChuDe,DsXemTruoc,GioiThieuForm}.tsx`, `web/src/components/dang_ky/{DangKyForm,ChiTietClb}.tsx`, trang và `actions.ts` của `a/[org]/hoc-ky` và `t/[org]`.
+- Tests: `web/tests/bt1_chu_de.test.ts`, `tests/test_bt1_chu_de_clb.py`, `tests/test_xt1_xem_truoc.py` (thêm trường `chu_de`), `web/scripts/kiem-trang-cong.mjs`.
+
 ## 2026-12-27 — PK1 (web): passkey hiện cho cán bộ, chưa trường nào bị đòi
 
 - Ba migration `20261230100000`, `20261230110000`, `20261231110000` đã chạy trên Neon chính sau một bản sao lưu; `PASSKEY_BAT=1` ở Production. Trước đó thử trên một nhánh sao chép với tài khoản giả: 790 cặp vai và bảng cho cùng kết quả trước và sau, 50 bước nghiệp vụ đúng.

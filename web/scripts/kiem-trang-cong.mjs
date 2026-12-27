@@ -162,6 +162,42 @@ async function bangTrinhDuyet() {
       can(Math.abs(v2.bar.bottom - v2.cao) <= 1, `[${ten}] trả lời xong thì thanh nút về sát đáy`);
       await s.chup("dang-ky-xep");
       await s.xong();
+      // BT1: mỗi thẻ có hình chủ đề ở mọi bề rộng, hình và tên thẳng cột; quản trị và giáo viên chọn được chủ đề.
+      const chupDai = (n, t) => (anh ? n.p.screenshot({ path: join(anh, `${t}_${rong}_${lang}.png`), fullPage: true }) : null);
+      const h = await vao("student.OPEN");
+      await h.mo(`/s/${TRUONG}`);
+      await h.p.locator("button.tile").first().click();
+      const the = await h.p.locator("button.tile").evaluateAll((ds) => ds.map((e) => {
+        const r = (s) => e.querySelector(s).getBoundingClientRect(), k = e.getBoundingClientRect(), a = r(".hinh-cd"), b = r(".tile-name"), c = r(".tile-state"), l = r(".tile-meta");
+        return { rong: a.width, trai: a.left - k.left, ten: b.left - k.left, cach: b.left - a.right, phai: k.right - c.right, thoang: c.left - b.right, dinh: Math.abs(a.top - b.top), sat: l.top - b.bottom };
+      }));
+      const deu = (k) => Math.max(...the.map((x) => x[k])) - Math.min(...the.map((x) => x[k])) <= 1;
+      can(the.length > 1 && the.every((x) => Math.abs(x.rong - 32) <= 1 && x.cach >= 8 && x.thoang >= 0 && x.dinh <= 8 && x.sat >= 0 && x.sat <= 12) && ["trai", "ten", "phai"].every(deu), `[${ten}] thẻ câu lạc bộ: ${the.length} hình cùng cỡ, thẳng cột với tên`);
+      await chupDai(h, "bt1-the");
+      await h.mo(`/s/${TRUONG}/cau-lac-bo`);
+      can(await h.p.locator(".hinh-cd").count() === 6 && await tran(h.p) <= 0, `[${ten}] trang xem trước: đủ sáu hình, không tràn`);
+      await chupDai(h, "bt1-xem-truoc");
+      await h.xong();
+      const g = await vao("teacher.PRECHECK");
+      await g.mo(`/t/${TRUONG}`);
+      await g.p.evaluate(() => document.querySelectorAll("main details").forEach((d) => { d.open = true; }));
+      const [soO, soForm] = [await g.p.locator('select[name="chu_de"]').count(), await g.p.locator('[name="buoi_thuong_lam"]').count()];
+      can(soForm > 0 && soO === soForm && await tran(g.p) <= 0, `[${ten}] giáo viên: mỗi câu lạc bộ một ô chủ đề, không tràn`);
+      await chupDai(g, "bt1-giao-vien");
+      await g.xong();
+      const q = await vao("admin.SETUP");
+      await q.mo(T);
+      await q.p.locator("summary", { hasText: m.hocKy.chuDe.tieuDe }).click();
+      const o6 = q.p.locator('select[name="chu_de"]');
+      can((await o6.evaluateAll((ds) => ds.map((e) => e.value))).join() === "guitar,bong_ro,khoa_hoc,co_vua,nhiep_anh,tranh_bien", `[${ten}] quản trị: chủ đề đã lưu, và gợi ý theo tên cho hai câu lạc bộ chưa chọn`);
+      const net = () => q.p.locator(".cd-chon path").nth(1).getAttribute("d");
+      const cu = await net();
+      await o6.first().selectOption("am_nhac");
+      can(await net() !== cu && await tran(q.p) <= 0, `[${ten}] quản trị: đổi chủ đề thì hình đổi theo, không tràn`);
+      await chupDai(q, "bt1-quan-tri");
+      await q.p.getByRole("button", { name: m.hocKy.chuDe.luu }).click();
+      can(await q.p.getByText(m.hocKy.chiTiet.daLuuChuDe).first().waitFor({ timeout: 8000 }).then(() => true, () => false), `[${ten}] quản trị: lưu chủ đề báo xong`);
+      await q.xong();
       // Bản chạy thử công khai có một thanh nút dính đáy cùng kiểu (chỉ ở màn hẹp, sau bước đầu, khi hàng nút chính đã khuất).
       if (rong < 1024) {
         const d = await vao("student.OPEN", { traLoi: false });

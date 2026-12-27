@@ -879,7 +879,8 @@
       "buoiViDu": "Example: Monday",
       "nhomViDu": "Example: Math team",
       "clbViDu": "Example: Basketball",
-      "daDongPhien": "Ended {so} sign-in sessions."
+      "daDongPhien": "Ended {so} sign-in sessions.",
+      "daLuuChuDe": "Club topics saved. Students see the new pictures when they reopen the page."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1801,7 +1802,42 @@
       "MONITORING": "monitoring",
       "ARCHIVED": "archiving"
     },
-    "toiDangXuat": "Go to sign out"
+    "toiDangXuat": "Go to sign out",
+    "chuDe": {
+      "nhan": "Topic",
+      "chuaChon": "Not chosen",
+      "goiY": "Students see this picture beside the club name.",
+      "theoTen": "Suggested from the club name. Check it, then save.",
+      "tieuDe": "Choose club topics",
+      "moTa": "Students see the topic picture beside the club name. Clubs without a topic start with one suggested from their name, so check them before saving.",
+      "con": "{n, plural, one {# club has} other {# clubs have}} no topic yet.",
+      "luu": "Save topics",
+      "ten": {
+        "robot": "Robotics",
+        "lap_trinh": "Coding",
+        "khoa_hoc": "Science",
+        "thien_van": "Astronomy",
+        "toan": "Maths",
+        "tieng_anh": "English",
+        "tranh_bien": "Debate",
+        "doc_sach": "Reading",
+        "bao_chi": "Journalism",
+        "bong_ro": "Basketball",
+        "bong_da": "Football",
+        "cau_long": "Badminton",
+        "co_vua": "Chess",
+        "nhay": "Dance",
+        "am_nhac": "Music",
+        "guitar": "Guitar",
+        "san_khau": "Theatre",
+        "my_thuat": "Art",
+        "nhiep_anh": "Photography",
+        "nau_an": "Cooking",
+        "lam_vuon": "Gardening",
+        "tinh_nguyen": "Volunteering",
+        "khac": "Other topic"
+      }
+    }
   },
   "auth": {
     "title": "Sign in",
@@ -2028,7 +2064,8 @@
       "buoi_thuong_lam": "A usual session",
       "can_chuan_bi": "What to bring",
       "nguoi_phu_trach": "Led by",
-      "soChoNhan": "Places"
+      "soChoNhan": "Places",
+      "chuDe": "Topic"
     },
     "goiY": {
       "thatLong": "Rank clubs in the order you really like them. To be ranked higher by a club, change your medals instead of the order, because changing the order may lose you a club you like more.",
@@ -3208,6 +3245,7 @@
       "bat_buoc_hai": "Turned on the second sign-in step",
       "tat_buoc_hai": "Turned off the second sign-in step",
       "cap_ma_passkey": "Issued a passkey enrolment code",
+      "dat_chu_de_clb": "Club topic chosen",
       "dat_lai_passkey": "Reset passkeys"
     },
     "doiTuong": {
@@ -3251,6 +3289,7 @@
       "che_do": "How codes were issued",
       "cho_vang": "Students who lost a seat for absences may apply",
       "class_name": "Class",
+      "chu_de": "Topic",
       "clb_con_cho": "Clubs with seats left",
       "closes_at": "Closes at",
       "club_id": "Club",

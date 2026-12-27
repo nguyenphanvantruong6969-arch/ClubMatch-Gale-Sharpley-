@@ -17,6 +17,9 @@ const CLB = TEN.map((name, i) => ({
   id: uid(100 + i), term_id: KY, day_id: NGAY[i % 2].id, name, description: "Sinh hoạt hằng tuần, tập theo nhóm nhỏ.", type: i === 3 ? "FREE" : i === 5 ? "SELECTIVE" : "LIMITED",
   capacity: i === 3 ? null : 30, room_capacity: null, min_members: 5, max_groups: 1, approved: true, setup_answers: {},
 }));
+/** BT1: hai câu lạc bộ cuối chưa có chủ đề, để thấy hình trung tính và phần gợi ý theo tên. */
+const CHU_DE = ["guitar", "bong_ro", "khoa_hoc", "co_vua", null, null];
+const GIOI_THIEU = { buoi_thuong_lam: "", can_chuan_bi: "", nguoi_phu_trach: "" };
 const sau = (n) => new Date(Date.now() + n * 86_400_000).toISOString();
 const VAI = { student: "student", teacher: "club_staff", admin: "school_admin" };
 
@@ -45,6 +48,7 @@ function bang({ vai, phase }) {
       consent: ["tos", "privacy"].map((kind) => ({ kind, version: "2026-12-draft" })),
       club_demand: CLB.map((c, i) => ({ club_id: c.id, chosen: 10 + i * 9, capacity: c.capacity })),
       club_staff: CLB.slice(0, 3).map((c) => ({ club_id: c.id, user_id: uid(7) })),
+      club_gioi_thieu: CLB.map((c, i) => ({ club_id: c.id, ...GIOI_THIEU, chu_de: CHU_DE[i] })),
       profile: [{ user_id: uid(7), full_name: "Lê Thu Hà" }],
     },
     rpc: {
@@ -59,7 +63,9 @@ function bang({ vai, phase }) {
       luu_dang_ky: { ok: true, data: {}, errors: [] },
       clb_diem_danh: { term, clb: CLB.slice(0, 3).map((c) => ({ id: c.id, name: c.name, day_id: c.day_id, so_em: 20, so_buoi: 3, can_xem: 0 })) },
       tien_do_dang_ky: { lop: ["10A1", "10A2", "11A1"].map((lop, i) => ({ lop, tong: 40, da_nop: 20 + i * 5, nhap: 6, chua_bat_dau: 14 - i * 5 })) },
-      vong2_cua_toi: null, xem_truoc_clb: null, con_cua_toi: [], thong_bao_clb_cua_toi: [], phu_huynh_cua_em: { ma: [], phu_huynh: [] },
+      vong2_cua_toi: null, con_cua_toi: [], thong_bao_clb_cua_toi: [], phu_huynh_cua_em: { ma: [], phu_huynh: [] },
+      xem_truoc_clb: vai === "student" && phase === "OPEN" ? { term, bat: true, buoi: NGAY, clb: CLB.map((c, i) => ({ ...c, ...GIOI_THIEU, quan_tam: false, chu_de: CHU_DE[i] })) } : null,
+      dat_chu_de_clb: ({ p_club }) => ({ ok: true, data: { so: p_club.length }, errors: [] }),
       nhu_cau_clb: [], danh_sach_cho_duyet: [], danh_sach_chu_nhiem: [], viec_ban_can_su: [], lich_cua_toi: { term, tu: "2026-09-01", den: "2027-05-31", muc: [] },
     },
   };
