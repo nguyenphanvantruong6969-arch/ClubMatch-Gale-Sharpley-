@@ -2,7 +2,7 @@ import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { luuDiemDanhAction, traChoDoVangAction } from "@/app/[locale]/t/[org]/diem-danh/actions";
-import { canTraCho, macDinh, NGAY_ISO, SO_BUOI_XET, TRANG_THAI_DD, type DiemDanhClb } from "@/lib/phan_bo/diem_danh";
+import { buoiCua, canTraCho, macDinh, NGAY_ISO, SO_BUOI_XET, TRANG_THAI_DD, type DiemDanhClb } from "@/lib/phan_bo/diem_danh";
 import { moChoGiaiDoan } from "@/lib/phan_bo/danh_sach_cho";
 import { xoaBuoiHoAction } from "@/app/[locale]/cong-cu-clb/actions";
 import KhoiBuoiNghi, { BuoiDaNghi } from "@/components/cong_cu_clb/KhoiBuoiNghi";
@@ -31,10 +31,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
   const ngayToi = ngayChon > d.hom_nay;
   const an = (name: string, value: string) => <input type="hidden" name={name} value={value} />;
   const chung = <>{an("locale", locale)}{an("org", org)}{an("term", d.term.id)}{an("club", d.clb.id)}{an("ve", ve)}</>;
-  const daCo = d.buoi_gan_day.some((b) => b.ngay === ngayChon);
-  // SV1: máy chủ chỉ trả 6 buổi đã ghi gần nhất. Ngày cũ hơn thì không biết đã lưu hay chưa, và bảng hiện «có mặt» cho mọi em.
-  const cuNhat = d.buoi_gan_day.length >= 6 ? d.buoi_gan_day[d.buoi_gan_day.length - 1].ngay : null;
-  const ngoaiGanDay = !daCo && !!cuNhat && ngayChon < cuNhat;
+  const daCo = !!buoiCua(d, ngayChon);
   const canXem = d.hoc_sinh.filter((h) => canTraCho(h.vang_gan_day));
   // BN1: chỉ khi cơ sở dữ liệu đã có `nghi` (chưa chạy migration thì trang như cũ).
   const dsNghi = nhatKy?.nghi;
@@ -88,7 +85,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           <>
           {ngayToi ? <p className="muted">{t.giu("ngayToi")}</p> : (
           <>
-          {daCo ? <p className="muted">✓ {t.giu("daCoBuoi")}</p> : <p><strong>{t.giu(ngoaiGanDay ? "cuHonGanDay" : "chuaLuu")}</strong></p>}
+          {daCo ? <p className="muted">✓ {t.giu("daCoBuoi")}</p> : <p><strong>{t.giu("chuaLuu")}</strong></p>}
           {coNghi && <p className="lk-viec"><a className="cham" href="#viec-buoi">{t.giu(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
           {ban?.buoi_ho.includes(ngayChon) && (
             <form action={xoaBuoiHoAction} className="row-actions">
