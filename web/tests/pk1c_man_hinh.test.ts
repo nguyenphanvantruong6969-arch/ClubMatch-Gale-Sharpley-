@@ -111,3 +111,47 @@ describe("tài khoản chưa có passkey ở trường đã bật", () => {
     expect(nut(t.trang.tiepTuc)).toBeTruthy();
   });
 });
+
+describe("PK1: không ai rời trang mà tưởng đã lưu", () => {
+  const trang = (o: { duPhong?: boolean } = {}) => ve(createElement(PasskeyTruong, { orgId: "o", muc: "tat" as const, nguoi: NGUOI, ...o }));
+  const chon = (v: string) => act(async () => (hop.querySelector(`input[value="${v}"]`) as HTMLInputElement).click());
+  const roi = () => { const e = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; };
+  const chuaLuu = () => hop.textContent!.includes(t.truong.chuaLuu.replace("{muc}", t.truong.muc.quan_tri));
+
+  it("luôn nói cài đặt đang lưu; chọn mà chưa lưu thì báo và chặn rời trang; lưu xong thì hết", async () => {
+    goi.muc.mockResolvedValue(ok());
+    await trang();
+    expect(hop.textContent).toContain(t.truong.hienTai.tat);
+    expect(roi()).toBe(false);
+    await chon("quan_tri");
+    expect(chuaLuu()).toBe(true);
+    expect(roi()).toBe(true);
+    await bam(t.truong.luu);
+    expect(hop.textContent).toContain(t.truong.hienTai.quan_tri);
+    expect(hop.textContent).toContain(t.truong.daLuu.quan_tri);
+    expect(chuaLuu()).toBe(false);
+    expect(roi()).toBe(false);
+  });
+
+  it("lưu bị từ chối thì vẫn là chưa lưu", async () => {
+    goi.muc.mockResolvedValue(sai("pk_can_du_phong"));
+    await trang({ duPhong: false });
+    await chon("quan_tri");
+    expect(hop.textContent).toContain(t.truong.conThieu);
+    await bam(t.truong.luu);
+    expect(hop.textContent).toContain(t.truong.hienTai.tat);
+    expect(chuaLuu()).toBe(true);
+  });
+
+  it("bấm liên kết khi chưa lưu thì hỏi lại", async () => {
+    const hoi = vi.spyOn(window, "confirm").mockReturnValue(false);
+    await trang();
+    const a = hop.appendChild(Object.assign(document.createElement("a"), { href: "/a/x" }));
+    await chon("quan_tri");
+    const e = new MouseEvent("click", { bubbles: true, cancelable: true });
+    a.dispatchEvent(e);
+    expect(hoi).toHaveBeenCalledWith(t.truong.roiTrang);
+    expect(e.defaultPrevented).toBe(true);
+    hoi.mockRestore();
+  });
+});

@@ -8,6 +8,15 @@
 - Chỉ CSS; khung rộng không đổi gì ở màn dưới 72rem và ngoài cổng quản trị. Không migration.
 - `web/src/app/globals.css`.
 
+## 2026-12-27 — PK1 (web): trang «Bước xác nhận thứ hai» nói rõ đã lưu chưa và còn thiếu gì
+
+- Luôn hiện «Cài đặt đang lưu». Chọn mà chưa bấm Lưu thì hiện «Chưa lưu», và đóng, tải lại hay bấm liên kết rời trang đều hỏi lại.
+- Phiên chưa xác nhận passkey: nói «Chưa có gì được lưu», liệt kê ba bước, và xác nhận ngay tại trang (không phải sang trang Passkey rồi quên quay lại).
+- Thiếu passkey dự phòng hoặc mã khôi phục thì báo trước khi bấm Lưu. Đi sang trang Passkey từ đây thì trang đó nhắc là chưa bật gì cho trường và có lối quay lại.
+- Không đổi quyền, hàm SQL hay dữ liệu; không migration.
+- `web/src/components/passkey/PasskeyTruong.tsx`, `web/src/app/[locale]/a/[org]/passkey/page.tsx`, `web/src/app/[locale]/passkeys/page.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/pk1c_man_hinh.test.ts`.
+
 ## 2026-12-27 — BT5 (web): ba trang giới thiệu sản phẩm
 
 - Trang mới: «Dành cho trường» (`/cho-truong`, `/en/for-schools`), «Dành cho học sinh» (`/cho-hoc-sinh`, `/en/for-students`), «Dữ liệu và bảo mật» (`/du-lieu-va-bao-mat`, `/en/security`). Liên kết ở chân trang; thanh trên giữ ba mục.
