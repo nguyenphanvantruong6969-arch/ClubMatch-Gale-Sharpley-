@@ -137,8 +137,9 @@ Two registers share the tokens:
   state only.
 - **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
   neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
-  (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong), **Đăng nhập** is the primary button, the demo the secondary
-  one. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
+  (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong). **Đăng nhập** is the primary button and
+  **Vào bằng mã cá nhân** the secondary one, because students are the largest group of users; the demo is a text link (BT10, Truong 2026-12-27). School sign-up
+  has its own section lower down and the research page is linked from the footer. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
   then the three **Small Demos** (PX12). No "sample data" lines on the page (PX22, Truong 2026-12-23); the whole-school demo, the only one with figures, introduces itself as a simulated school.
   **Opened logo (PX17, chosen by Truong 2026-12-23):** the hero's right side holds the logo enlarged: a clay disc, the choice list in the middle, lines to ten named clubs, one chosen in ink; behind it one small Clay Wash circle and one ink square. Flat primitives only: no shadow, no gradient. Its text stays at Label / Body size and never scales with the picture.
   **Touch feedback (PX19, asked for by Truong 2026-12-23):** each small benefit box holds one flat primitive (circle, square,
@@ -236,8 +237,8 @@ Hairline = `--border` (`--border-control` on form controls).
 **Be Vietnam Pro** for everything (self-hosted woff2, weights 400/500/600/700, `latin` + `vietnamese` subsets,
 `font-display: swap`). Chosen for voice, not by reflex: it was drawn by Vietnamese designers for Vietnamese
 diacritics, which stack cleanly at every size, and it is already the kiosk's face (one family across products).
-Hierarchy comes from weight and size contrast inside the family. No monospace anywhere; numbers use tabular
-figures instead.
+Hierarchy comes from weight and size contrast inside the family. No monospace anywhere; numbers are meant to use tabular
+figures instead (not met yet: section 7, rule 7).
 
 ### Hierarchy
 - **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
@@ -382,7 +383,7 @@ no auto-submit on change.
 ### Do:
 - **Do** show the reason next to every result, and the Lottery Stub (gold dot) whenever the draw decided it.
 - **Do** keep each phone screen to one task with one filled button.
-- **Do** use Be Vietnam Pro tabular figures for every number a student compares (seats, ranks, lottery numbers).
+- **Do** use tabular figures for every number a student compares (seats, ranks, lottery numbers); see section 7, rule 7.
 - **Do** give every status a word and an icon as well as a color; test at 360 px and 200 % zoom.
 - **Do** wrap entrance and spatial motion in `@media (prefers-reduced-motion: no-preference)`; keep color/background
   transitions for everyone. Ease out with `cubic-bezier(0.23, 1, 0.32, 1)`.
@@ -428,6 +429,9 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    (`min-block-size: 100dvh`) with a flexing `main`, so the footer sits at the bottom of short pages. Header height is
    `--header-h`; do not let a page override it. Content width and `.wrap` gutters are identical on every page.
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
+   **Not met today (BT8, 2026-12-27):** the Be Vietnam Pro files the site serves have no tabular figures (`tnum`), so `.num` changes
+   nothing: at weight 400 «1» is 385 units wide and «4» is 710. A number that changes in place or stacks in a column needs a figure face
+   that has `tnum`, or a fixed-width slot. Which of the two is still open. Check: two different numbers of equal length measure the same width.
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
    component to another font stack for a state.
    **Mode switch (PX23):** one View Transition of the whole page, never per-element color transitions: the new theme opens as a circle from
@@ -471,7 +475,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20, the spacing laws S1 to S12, the hierarchy laws H1 to H10 and the icon and clarity laws V1 to V16 are below.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L25, the spacing laws S1 to S13, the hierarchy laws H1 to H10 and the icon and clarity laws V1 to V16 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -549,7 +553,7 @@ standard or platform guideline, not an experiment). Rules and numbers marked †
 | **L4. Fitts's Law** | The main button is large (52px, 10rem). Every target is at least `--tap` high (48px, 52px on touch). The main action sits next to what it acts on. | `getBoundingClientRect()` of each control is at least `--tap` high; links inside a sentence are excepted. Nothing is ever under 24 × 24. | Every control, first the icon buttons and close buttons | [Laws of UX](https://lawsofux.com/); [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) sets 24 px, 2.5.5 sets 44 px. Strong. |
 | **L5. Hick's Law, Choice Overload** | At most one filled and one tonal button per view; rows use text actions; rare options go in `<details>` or a text link. Never hide or shorten the list of clubs to make choosing easier: group it by day and make the clubs comparable. | `gg2_nut_mau.test.ts`; every open club of the day is on the page. | Every view; choosing clubs | Mixed: one meta-analysis finds [almost no average effect](https://consensus.app/papers/details/w:f0cd1c81-9839-4802-a917-7b8062771055/?utm_source=claude_desktop), a later one finds it [when the choice is hard or unfamiliar](https://consensus.app/papers/details/w:7dc60da1-d6aa-47bf-9195-013959390c46/?utm_source=claude_desktop). |
 | **L6. Miller's Law, Chunking** | Split long lists and forms into named groups. Do not ask people to remember a number from another page. | A visible group has at most five fields†. A value needed here is printed here. | Forms, term setup, reports | [Cowan 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034): 3 to 5 items, not 7. Strong for memory; it does not limit how long a visible list may be. |
-| **L7. Jakob's Law, Similarity** | Same meaning, same look and place on every page. Links look like links. Use the native control before a custom one, and give every gesture a visible button that does the same. | One component per meaning (`components/ui`); each drag has Lên and Xuống. | Every page | [Laws of UX](https://lawsofux.com/); [Nielsen, heuristic 4](https://www.nngroup.com/articles/ten-usability-heuristics/). Standard. |
+| **L7. Jakob's Law, Similarity** | Same meaning, same look and place on every page. Links look like links. Use the native control before a custom one, and give every gesture a visible button that does the same. A press or drag can be given up before release, or undone after. | One component per meaning (`components/ui`); each drag has Lên and Xuống, and a cancelled pointer leaves the old order. | Every page | [Laws of UX](https://lawsofux.com/); [Nielsen, heuristic 4](https://www.nngroup.com/articles/ten-usability-heuristics/); [WCAG 2.5.2](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation). Standard. |
 | **L8. Von Restorff Effect, Selective Attention** | One thing per view may stand out: the filled button. If two things shout, quiet one. Decoration never outshines it, in light or dark, and a large shape never borrows a text color. | Squint test in both themes: the eye lands on the filled button or the heading. In dark, a large decorative shape stays under L* 35†. | Every view, first the home page in dark | [Laws of UX](https://lawsofux.com/). Standard; judged by eye. |
 | **L9. Proximity, Common Region** | Group with space first, a Hairline second, a box last. | The gap between groups is at least twice† the gap inside them (`--s-sm` inside, `--s-lg` between). | Every page | [Laws of UX](https://lawsofux.com/). Standard. |
 
@@ -557,8 +561,8 @@ standard or platform guideline, not an experiment). Rules and numbers marked †
 
 | Law | Rule here | Check | Applies to | Source and evidence |
 |---|---|---|---|---|
-| **L10. Peak-End Rule, Serial Position** | What matters most goes first. End a task with a clear, polite confirmation: what was done, whether it can still be changed, what happens next. A page that can carry bad news gives the reason and the next option, and never celebrates. | The confirmation of each task answers all three. No confetti or cheering on a result page. | Registration, joining, results, withdrawal | Strong [on average over 174 effects](https://consensus.app/papers/details/w:9e60ed6f-6711-4eb1-81e4-b1fa2bb766df/?utm_source=claude_desktop); weaker in [long, varied experiences](https://consensus.app/papers/details/w:d03f226f-d9e2-4eaa-b34f-54b0eddb656e/?utm_source=claude_desktop). |
-| **L11. Tesler's Law, Postel's Law** | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. Accept what people really type or paste, then store one clean form. | A code pasted with spaces, dashes or lower case works. A field the system already knows is prefilled. | Personal code, invite code, list import, term setup | [Laws of UX](https://lawsofux.com/). Standard. |
+| **L10. Peak-End Rule, Serial Position** | What matters most goes first. End a task with a clear, polite confirmation: what was done, whether it can still be changed, what happens next. A page that can carry bad news gives the reason and the next option, and never celebrates. Links and tabs keep one order on every page: serial position is about remembering a list, not a reason to move a destination to an end. | The confirmation of each task answers all three. No confetti or cheering on a result page. | Registration, joining, results, withdrawal | Strong [on average over 174 effects](https://consensus.app/papers/details/w:9e60ed6f-6711-4eb1-81e4-b1fa2bb766df/?utm_source=claude_desktop); weaker in [long, varied experiences](https://consensus.app/papers/details/w:d03f226f-d9e2-4eaa-b34f-54b0eddb656e/?utm_source=claude_desktop). |
+| **L11. Tesler's Law, Postel's Law** | Complexity that stays is carried by the system (defaults, prefilled dates), not by the teacher. Accept what people really type or paste, then store one clean form. Tidy the form, never the meaning: spaces, dashes and case are cleaned; a value that could mean two things is shown back, not guessed; names keep their diacritics and capitals. | A code pasted with spaces, dashes or lower case works. A field the system already knows is prefilled. | Personal code, invite code, list import, term setup | [Laws of UX](https://lawsofux.com/); [RFC 9413](https://www.rfc-editor.org/rfc/rfc9413.html) on why accepting anything is not safe. Standard. |
 | **L12. Error prevention, user control** | A step that changes or deletes someone's data can be undone, is checked first, or asks once and names what will be lost. Cancel is always visible. | Each delete, publish and submit meets at least one of the three. | Deleting, publishing, submitting, withdrawing | [WCAG 3.3.4](https://www.w3.org/WAI/WCAG21/Understanding/error-prevention-legal-financial-data); [Nielsen, heuristics 3 and 5](https://www.nngroup.com/articles/ten-usability-heuristics/). Standard. |
 
 **Personal and positive**
@@ -584,7 +588,7 @@ familiar address: rule 8 (no «bạn», no exclamation marks) stays.
 | Law | Rule here | Check | Applies to | Source and evidence |
 |---|---|---|---|---|
 | **L16. Safe motion** | With reduced motion nothing slides, spins, zooms or springs, and every state still shows through color, opacity and words. Nothing moves for more than 5 s beside other content, except a waiting marker while the reader waits. A skeleton pulses three times, then holds still. | Emulate reduced motion: no `transform` or `translate` animation runs and each state can still be told apart (`chuyen_dong.test.ts`). | Every animation | [WCAG 2.3.3](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions), [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide). Standard. |
-| **L17. Short, cheap motion** | In portals motion only answers an action: 150 to 250 ms, 300 ms at most when a panel opens, ease-out. A press shows at once (0 ms in, 150 ms out), sinks 1 to 3 % and moves nothing beside it. Animate `transform` and `opacity`; a loop never animates anything else. | No portal transition above 300 ms, except the theme switch (PX23); no `@keyframes` loop touches size, position or background. | Portals; the public site keeps PX19 to PX21 | [web.dev](https://web.dev/articles/animations-guide) for cost; in [Ge 2024](https://consensus.app/papers/details/w:ce6621cb-107f-42fb-81ab-eb9eb1af4a81/?utm_source=claude_desktop) the delay after a press mattered to perceived smoothness, so shorten the wait before polishing the animation. Mixed. |
+| **L17. Short, cheap motion** | In portals motion only answers an action: 150 to 250 ms, 300 ms at most when a panel opens, ease-out. A press shows at once (0 ms in, 150 ms out), sinks 1 to 3 % and moves nothing beside it. Animate `transform` and `opacity`; a loop never animates anything else. A popover grows from the control that opened it, never from nothing (start at 0.95 or larger†). Leaving is shorter than entering. What enters or leaves eases out; what moves from one place to another eases in and out. No overshoot in portals. A thing held by the finger follows it with no easing. | No portal transition above 300 ms, except the theme switch (PX23); no `@keyframes` loop touches size, position or background. | Portals; the public site keeps PX19 to PX21 | [web.dev](https://web.dev/articles/animations-guide) for cost; [Material](https://m1.material.io/motion/duration-easing.html) for shorter exits (225 ms in, 195 ms out) and the in-and-out curve; [Kowalski](https://emilkowal.ski/ui/7-practical-animation-tips) for origin and start size (a practitioner, not a study); in [Ge 2024](https://consensus.app/papers/details/w:ce6621cb-107f-42fb-81ab-eb9eb1af4a81/?utm_source=claude_desktop) the delay after a press mattered to perceived smoothness, so shorten the wait before polishing the animation. Mixed. |
 
 Also keep in mind: **Prägnanz, Occam's Razor** (remove an element; if nobody misses it, leave it out) and the **Aesthetic-Usability Effect** (a nice page can hide a
 usability problem: test the task, not the look).
@@ -657,6 +661,7 @@ a measurement of facebook.com. Apple gives principles, and few numbers for web p
 | **S10. The action stays with its work** | One main action per region. Short form: under the last field, on the left edge. Form taller than the screen: sticky below the header in the side column from 64rem; on phones after the last field. A button that replaces another never appears under the pointer. | At 1280 x 800 the main action of a long form is in view at any scroll position. | Meta: actions that commit the work must stay reachable; GOV.UK [Button](https://design-system.service.gov.uk/components/button/): left edge of the form |
 | **S11. Weakest separator first** | Space, then a Hairline, then a heading, then a box. Not two at once for one separation. | Remove the line: if the groups still read, leave it out. | Meta: weakest container that reads as a group; Apple Boxes: nested boxes feel busy |
 | **S12. Narrow screens stack, order is by need** | Below 64rem one column, 16px side margin. What the reader must know first (a refusal, a deadline) comes before the form, whatever column it has on a wide screen. | At 360px: no sideways scroll, and the refusal reason is above the first field. | GitHub: padding follows the breakpoint, pane stacks; Apple: most important near the top and leading side |
+| **S13. Center by eye, inside the drawing** | A lopsided shape (arrow, play triangle, chevron) is balanced inside its own drawing, not nudged where it is used, so it is right everywhere at once. | At 4× zoom it looks centered in its button or circle; no `margin` or `translate` at the place of use for this. | Apple [Icons](https://developer.apple.com/design/human-interface-guidelines/icons): add padding for optical alignment |
 
 **Example text in fields.** A short example ("Ví dụ: Hà Nội") sits in an empty field, italic, in `--text-2`. The label always stays above, and anything needed to answer correctly stays below as a hint,
 because the example disappears while typing. Sources disagree: Apple allows a hint in the field together with a label; [NN/g](https://www.nngroup.com/articles/form-design-placeholders/) and GOV.UK advise against it.
@@ -710,7 +715,7 @@ is enough; new token names, because section 2 already has a role for each; an ou
 **Bars at the bottom of the screen** (`.action-bar`, `.demo-dock`) sit at `inset-block-end: var(--cookie-cao, 0px)`. The cookie summary writes its height there while it is open, so it
 never covers a button; after the answer the bar is back at the edge. A new bottom bar uses the same value (`sl1_sau_dang_nhap.test.ts`).
 
-**A next step that is not ready** is `aria-disabled`, not `disabled`, and the reason stands right above the button («Hãy chọn ít nhất một câu lạc bộ để tiếp tục.»).
+**A next step that is not ready** (L22) is `aria-disabled`, not `disabled`, and the reason stands right above the button («Hãy chọn ít nhất một câu lạc bộ để tiếp tục.»).
 
 **Signed-in pages** are opened in CI on the real Next server with fake data (`web/scripts/kiem-trang-cong.mjs`): no server error, no raw message key, no sideways scroll at 360 px. A page
 rendered by plain React can pass a unit test and still fail there, because a server page may not hand a function to a button.
@@ -759,13 +764,35 @@ order), a side menu for students, a dark or gradient banner, headlines that fade
 
 **The footer (BT4, Truong's example).** Brand and one line on the left, four named columns, a thin rule, then a band of hills in our own colors
 (`components/CanhDoi.tsx` with a fine grain). It is the one place with scenery: text never sits on the hills, and working pages show only the legal links.
+The whole footer fits under the header in a short desktop window (1900 × 700), so the hills stay between 7rem and 10rem and follow the window height (BT7).
 
 **Where no icon goes.** The benefit boxes on the home page stay without icons (PX14), and "no identical icon-card grids" (section 6) stands. Club tiles are the one exception, because clubs to choose from are truly
 equal (H10).
 
+### Waiting, empty and hidden things (BT8)
+Truong, 2026-12-27: a list of eight design words and eleven pictures of rules; research them and update this file. Visual hierarchy (H1 to H10), proximity
+(L9, S2), skeletons (L18), labels above fields (section 5) and press feedback (L1, L17) were already here. These are the rules that were missing.
+The pictures were treated as material, not as proof.
+
+| Law | Rule here | Why | Check | Source and evidence |
+|---|---|---|---|---|
+| **L21. An empty place says what to do** | An empty list says what will appear there and gives the first step as a link or button when the reader can take it. If only someone else can act, it names who. If all is well, it says so (L20). | «Nothing here» reads as a fault and ends the path. | `EmptyState` (title and description) or two sentences. A lone «Chưa có X.» with no next step: 0. | [NN/g](https://www.nngroup.com/articles/empty-state-interface-design/): show status, teach, give a direct path. Expert guidance. |
+| **L22. Say why a button is off** | Prefer a button that stays on and answers a press with what is missing. If it must look off: `aria-disabled`, the reason in words right beside it, linked with `aria-describedby`. A control at the end of its range (Lên on the first row) is excepted: its place says why. | A grey button with no reason looks broken, and `disabled` takes it away from the keyboard. | Every `disabled` or `aria-disabled` has a visible reason beside it, or is an end control. | [GOV.UK](https://design-system.service.gov.uk/components/button/): disabled buttons confuse some users, avoid them if possible. Standard. |
+| **L23. Show where the task ends** | First remove steps. A task that still takes more than one screen says where the reader is, in words and figures («Câu 2 trên 5»), with a total only when it is certain and counts every screen that has its own button. No bar that moves unevenly (L3). | A reader with five minutes between classes needs to know if there is time. | Each step of a multi-screen task shows its position. | [GOV.UK question pages](https://design-system.service.gov.uk/patterns/question-pages): test without one first. Mixed: in [32 experiments](https://research.google/pubs/where-am-i-a-meta-analysis-of-experiments-on-the-effects-of-progress-indicators-for-web-surveys/) a steady indicator did not reliably reduce quitting, and a slow-then-fast one raised it (surveys, not school forms). |
+| **L24. Act ahead of the server only when being wrong costs nothing** | The screen may show a result before the server answers only for a change the reader makes to their own view, that they can reverse, and that harms nobody if it fails (theme, language, order before Nộp). Never for sending a form or ranking, a seat, a result, attendance, an invite or a deletion: those show working until the server confirms (L2). A failure puts the old value back and says so. | A student who believes a form was sent when it was not can lose a seat. | No «done» state on submit, publish, delete or attendance before the server's answer. | [React](https://react.dev/reference/react/useOptimistic): when the action fails the guessed value is dropped, without a message unless one is written. Reasoning from L2 and L3. |
+| **L25. Two levels, never a fold inside a fold** | The basics are on the page; the rest is one press away. Fold only what some readers need; errors, deadlines and pending decisions never (rule 10). The summary names what is inside. | Each further level hides things from the person who does not know they are there. | No `<details>` inside a `<details>` or a `HangGap`. | [GOV.UK details](https://design-system.service.gov.uk/components/details/): do not hide what most users need. [Nielsen](https://uxtigers.com/post/progressive-disclosure): stop at two levels; his estimate, not a measurement. |
+
+**Not taken from the pictures, on purpose:**
+- Cursor and hover tricks (tilt, cursor line, drag cursor, wide ticket, row inset), stretching knobs, arcs, staggered rows, a success pulse, blur fades, rubber
+  banding: decoration (section 1), most readers are on phones, a pulse celebrates (L10), and stagger delays content. `layoutId` belongs to a library the site does not use.
+- «Use cards to group»: space first, box last (L9, rule 6). «Put the important tab at the end»: see L10. «Accept any format»: see L11.
+- «Instant within 0.4 s»: 0.1 s is what reads as instant; 400 ms is the limit for a result or a waiting state (L1).
+- One press that approves many students at once: each approval is a decision about one child; not adopted without a separate choice.
+- Swipe and hold gestures for new actions: hidden from a first-time reader, and every visit here is nearly a first visit (BT1).
+
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
-- [ ] Spacing laws S1 to S12: hover every row, and look at 1280 px for an empty right third (S4, S7).
+- [ ] Spacing laws S1 to S13: hover every row, and look at 1280 px for an empty right third (S4, S7).
 - [ ] Icon and clarity laws V1 to V16: hide the icons and the page still works; one family, no shape behind an icon, no color per topic.
 - [ ] Hierarchy laws H1 to H10: the four lines and the three stops are written down, and the blur test passes at 360 and 1280 px.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
@@ -773,6 +800,7 @@ equal (H10).
 - [ ] Block scripts and press each kind of control: it reacts under 100 ms (L1). Load the page slowly: its own skeleton shows and nothing jumps (L18).
 - [ ] Press every submit on a slow network: it shows it is working, a second press does nothing, and the answer is in view (L1, L2).
 - [ ] Dark: nearer surfaces are lighter, and no decoration is brighter than the main button (L8, L14). Reduced motion: every state is still clear (L16).
+- [ ] Empty lists name the next step (L21), every off button says why (L22), every multi-screen task shows its position (L23), no fold inside a fold (L25).
 - [ ] Read every message aloud: does it say the next step, without blame?
 - [ ] Delete every sentence nobody would miss. No eyebrow, no familiar address, nothing under 15 px.
 - [ ] No form, link, warning or deadline was lost compared with the old page.

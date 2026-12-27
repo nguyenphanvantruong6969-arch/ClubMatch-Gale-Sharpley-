@@ -234,7 +234,13 @@
   .footer-note { color: var(--text-2); font-size: var(--fs-label); max-width: 32ch; }
   .chan-duoi { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-xs) var(--s-lg); padding-block: var(--s-md); border-block-start: 1px solid var(--border); }
   .chan-duoi p { color: var(--text-2); font-size: var(--fs-label); margin: 0; }
-  .chan-canh { position: relative; block-size: clamp(7rem, 20vw, 17rem); overflow: clip; }
+  /* BT7 (Truong, 2026-12-27, «Make it shorter»): dải đồi thấp lại, theo cả bề cao cửa sổ; từ 64rem bớt khoảng trống, để cả chân trang nằm trọn cửa sổ 1900 × 700. */
+  .chan-canh { position: relative; block-size: clamp(7rem, min(11vw, 22vh), 10rem); overflow: clip; }
+  @media (min-width: 64rem) {
+    .site-footer { padding-block-start: var(--s-lg); }
+    .chan { padding-block-end: var(--s-sm); }
+    .chan-duoi { padding-block: var(--s-xs); }
+  }
   .chan-canh svg { display: block; inline-size: 100%; block-size: 100%; }
   .chan-canh::after { content: ""; position: absolute; inset: 0; background: url("/hat.png"); pointer-events: none; }
   .doi-xa { fill: color-mix(in oklab, var(--brand) 28%, var(--surface-2)); }
@@ -556,6 +562,9 @@
   .demo-r-name { font-weight: 600; }
   .demo-edit { border-block-start: 1px solid var(--border); padding-block-start: var(--s-md); }
   .demo-edit summary { cursor: pointer; font-weight: 600; font-size: var(--fs-title); min-height: var(--tap); display: flex; align-items: center; }
+  /* SV3: `display: flex` làm mất dấu gập của trình duyệt, nên hàng này trông như một tiêu đề trống. */
+  .demo-edit summary::after { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-start: var(--s-sm); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .demo-edit[open] summary::after { transform: translateY(2px) rotate(225deg); }
   .demo-edit-list { list-style: none; margin: var(--s-md) 0; padding: 0; display: grid; gap: var(--s-md); }
   .demo-edit-row { display: grid; gap: var(--s-xs); padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .demo-edit-head { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: center; justify-content: space-between; }
@@ -765,6 +774,10 @@
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
   /* Giữ sẵn một dòng cho «Đã lưu nháp», để danh sách không nhảy xuống khi máy tự lưu. */
   .reg-luu { min-block-size: 1lh; }
+  /* BT9: «đã nộp» và «chưa gửi» chung một ô, ô cao theo câu dài hơn. */
+  .reg-tt { display: grid; }
+  .reg-tt > * { grid-area: 1 / 1; }
+  .reg-tt-giu { visibility: hidden; }
   .reg-step { display: grid; gap: var(--s-sm); }
   .reg-step h2 { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .notice-info { background: var(--surface-2); }
@@ -873,6 +886,9 @@
   .bar-bao .is-ok { color: var(--ok); }
   .bar-bao .is-loi { color: var(--danger); }
   .action-bar .btn { flex: 1 1 0; min-width: 0; max-width: 20rem; padding-inline: var(--s-xs); }
+  /* BT9: nút Nộp lại đứng cạnh câu «chưa gửi», trên hàng riêng, nên Quay lại và Tiếp tục không dời chỗ. */
+  .bar-chua-gui { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-xs) var(--s-sm); }
+  .action-bar .bar-chua-gui .btn { flex: none; }
   .figure-line { font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
   .table-wrap { overflow-x: auto; }
   .progress-table { width: 100%; border-collapse: collapse; font-feature-settings: "tnum" 1, "lnum" 1; }
