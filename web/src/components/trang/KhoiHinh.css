@@ -7,15 +7,15 @@
 .dai-hinh > span { display: block; aspect-ratio: 1; overflow: clip; touch-action: manipulation; }
 .dai-hinh svg { display: block; inline-size: 100%; block-size: 100%; }
 .dai-hinh g { transform-origin: 50px 50px; }
-.dai-hinh [data-mau="a"] { background: var(--selected); fill: var(--brand); }
-.dai-hinh [data-mau="b"] { background: var(--surface-2); fill: var(--text); }
-.dai-hinh [data-mau="c"] { background: var(--brand); fill: var(--selected); }
-.dai-hinh [data-mau="d"] { background: var(--text); fill: var(--brand); }
+.dai-hinh [data-mau="a"] { background: var(--hinh-nhat); fill: var(--hinh-lon); }
+.dai-hinh [data-mau="b"] { background: var(--surface-2); fill: var(--hinh-dam); }
+.dai-hinh [data-mau="c"] { background: var(--hinh-lon); fill: var(--hinh-nhat); }
+.dai-hinh [data-mau="d"] { background: var(--hinh-dam); fill: var(--hinh-lon); }
 
 /* ---------- Khối quanh logo mở ra ---------- */
-.kh-vong { fill: none; stroke: var(--text); stroke-width: 12; }
+.kh-vong { fill: none; stroke: var(--hinh-dam); stroke-width: 12; }
 .kh-vuong-nho, .kh-cham { fill: var(--brand); }
-.kh-nua { fill: var(--text); }
+.kh-nua { fill: var(--hinh-dam); }
 .kh-chuot > * { transform-box: fill-box; transform-origin: 50% 50%; }
 
 @media (prefers-reduced-motion: no-preference) {

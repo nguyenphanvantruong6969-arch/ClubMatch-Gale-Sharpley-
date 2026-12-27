@@ -93,6 +93,12 @@
 - Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
 
+## 2026-12-26 — DM1 (web): giao diện tối ngang giao diện sáng
+
+- Bảng màu tối mới: càng gần người đọc càng sáng, chữ thân tách rõ khỏi chữ mờ, đất nung đậm hơn, hình trang trí và chấm «đã có chỗ» lặng hơn nút chính; trình đơn, thông báo nổi, bảng cookie nổi trên tờ. Giao diện sáng chỉ đổi ở logo mở đầu trang chủ: đĩa giữ màu cam, chữ 16 px, thẻ chữ có viền mực (cả hai giao diện). Không đổi câu chữ, không migration.
+- Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
+
 ## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
 
 - Mọi `new Rest(...)` ở máy chủ Next dùng `goiCoNhatKy()`: bị từ chối quyền, dữ liệu sai hay quá giới hạn thì ghi một dòng sự kiện (mã lý do, người gọi, đường không kèm truy vấn). Không đổi yêu cầu, phản hồi hay `rest.ts`.
