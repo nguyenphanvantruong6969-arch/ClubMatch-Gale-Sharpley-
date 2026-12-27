@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const nhap = (await getTranslations({ locale, namespace: "thanhVien.nhap" })).long;
   const taoChu = (n: Bo, th: Bo): ChuNhap => ({
     chonTep: n("chonTep"), dan: n("dan"), danHint: n("danHint"), doc: n("doc"), xemTruoc: n("xemTruoc"), nhap: n.raw("nhap") as string,
-    dangXuLy: n("dangXuLy"), cot: n("cot"), dong: n("dong"), email: n("email"), ten: n("ten"), lop: n("lop"), ma: n("ma"), loi: n("loi"),
+    dangXuLy: n("dangXuLy"), chuaCoGi: n("chuaCoGi"), cot: n("cot"), dong: n("dong"), email: n("email"), ten: n("ten"), lop: n("lop"), ma: n("ma"), loi: n("loi"),
     tomTat: n.raw("tomTat") as string, khongLoi: n("khongLoi"), daNhap: n.raw("daNhap") as string,
     conLoi: n.raw("conLoi") as string, chiHien: n.raw("chiHien") as string,
     loiMa: Object.fromEntries(MA_LOI.map((m) => [m, (th.has(`loi.${m}`) ? th.raw(`loi.${m}`) : th.raw("loi.loi_chung")) as string])),

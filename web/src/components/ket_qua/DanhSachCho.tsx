@@ -67,8 +67,8 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
       <HangGap nhom="kq" ten={t.giu("cho.tieuDe")} tinhTrang={mo && dangMo.length === 0 ? t.giu("cho.chuaCoLoiMoi") : undefined}>
       <p className="muted">{t.giu("cho.moTa")}</p>
       {mo && coCho.length > 0 && (
-        <details>
-          <summary>{t.giu("cho.traChoTieuDe")}</summary>
+        <>
+          <h3>{t.giu("cho.traChoTieuDe")}</h3>
           <p className="muted">{t.giu("cho.traChoMoTa")}</p>
           {coCho.map((n) => (
             <form key={n.id} action={traChoAction} className="form-row">
@@ -80,7 +80,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
               <NutGui className="btn btn-secondary">{t.giu("cho.traCho")}</NutGui>
             </form>
           ))}
-        </details>
+        </>
       )}
       {(daQua.length > 0 || doi.length > 0) && (
         <>

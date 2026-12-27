@@ -41,8 +41,9 @@ export default async function QuanLyThongBaoClb({ locale, org, d, flash, ve, ter
             <span className="hint">{t.giu("goiY", { n: TOI_DA_24_GIO })}</span>
           </div>
           <div className="row-actions">
-            <NutGui className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} disabled={d.clb.so_em === 0}>{t.giu("gui", { n: d.clb.so_em })}</NutGui>
+            <NutGui className={nhap.length > 0 ? "btn btn-secondary" : "btn btn-primary"} disabled={d.clb.so_em === 0} aria-describedby={d.clb.so_em === 0 ? "chua-co-hs" : undefined}>{t.giu("gui", { n: d.clb.so_em })}</NutGui>
           </div>
+          {d.clb.so_em === 0 && <p id="chua-co-hs" className="hint">{t.giu("chuaCoHocSinh")}</p>}
         </form>
   );
 
