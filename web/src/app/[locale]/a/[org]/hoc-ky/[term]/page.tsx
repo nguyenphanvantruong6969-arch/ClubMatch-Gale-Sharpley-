@@ -240,20 +240,18 @@ export default async function Page({ params, searchParams }: {
                     ))}
                   </ul>
                 )}
-                {sanSangSoanBuoi ? (
-                  <details className="gy-mo">
-                    <summary>{t.giu("chiTiet.buoiThem")}</summary>
-                    {formBuoi}
-                  </details>
-                ) : <p className="muted">{t.giu("chiTiet.buoiKhoa")}</p>}
+                {/* BT13: chỉ một tầng gập (L25), nên biểu mẫu thêm buổi nằm ngay trong hàng đã mở. */}
+                {sanSangSoanBuoi ? formBuoi : <p className="muted">{t.giu("chiTiet.buoiKhoa")}</p>}
               </HangGap>
             </div>
             )}
           {nhomTt.map((x, i) => x.loai !== "giu" && x.loai !== "chua_gan" && (
             <ThongBao key={d.nhom[i].id} loai="info" tieuDe={t.giu("chiTiet.nhomDongTd", { ten: d.nhom[i].name, clb: x.clb })} muc={[t.giu("chiTiet.nhomNhieuHonCho", { clb: x.clb, cho: x.cho })]} />
           ))}
-          <div className="hang-gap-ds" id="nhom">
-            <HangGap nhom="hk" ten={t.giu("chiTiet.nhomTieuDe")} tinhTrang={d.nhom.length === 0 ? t.giu("chiTiet.nhomChuaCo") : soNhomChuaGan > 0 && nhomGhiDuoc ? t.giu("chiTiet.nhomTtChuaGan", { n: soNhomChuaGan }) : t.giu("chiTiet.nhomTt", { n: d.nhom.length, m: thanhVien })}>
+          {/* BT13: nhóm dự trữ có biểu mẫu gập cho từng nhóm, nên cả mục không gập thêm một tầng nữa (L25). */}
+          <div id="nhom" className="section">
+              <h3>{t.giu("chiTiet.nhomTieuDe")}</h3>
+              <p className="muted">{d.nhom.length === 0 ? t.giu("chiTiet.nhomChuaCo") : soNhomChuaGan > 0 && nhomGhiDuoc ? t.giu("chiTiet.nhomTtChuaGan", { n: soNhomChuaGan }) : t.giu("chiTiet.nhomTt", { n: d.nhom.length, m: thanhVien })}</p>
               <p className="muted">{t.giu("chiTiet.nhomMoTa")}</p>
               {d.nhom.length > 0 && (
                 <ul className="clb-ds">
@@ -320,7 +318,6 @@ export default async function Page({ params, searchParams }: {
                   )}
                 </>
               ) : <p className="muted">{t.giu("chiTiet.nhomKhoa")}</p>}
-            </HangGap>
           </div>
           </section>
         </div>

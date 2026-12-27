@@ -216,7 +216,7 @@
       "points": {
         "p1": {
           "term": "Bốc thăm kiểm tra lại được",
-          "text": "Kiểm tra minh bạch công khai thông tin."
+          "text": "Ai cũng kiểm tra được số bốc thăm có bị thay hay không."
         },
         "p2": {
           "term": "Theo dõi phiếu của từng lớp",
@@ -231,7 +231,7 @@
           "text": "Học sinh có ba ngày để gửi báo sai."
         },
         "p5": {
-          "term": "Phần mềm chạy offline bảo mật",
+          "term": "Chạy được khi không có mạng",
           "text": "Có bản cài trên máy Windows."
         }
       },
@@ -2080,15 +2080,16 @@
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",
     "daLuuNhap": "Đã lưu nháp lúc {luc}.",
-    "buoiThu": "Buổi {ten} ({i}/{n})",
+    "buoiThu": "Bước {b} trên {tong}, buổi {ten}",
+    "buocCuoi": "Bước {b} trên {tong}",
     "chon": {
       "tieuDe": "Chọn câu lạc bộ",
-      "goiY": "Chọn tối đa {toiDa} câu lạc bộ.",
-      "khongCo": "Buổi này chưa có câu lạc bộ nào.",
+      "goiY": "Chọn tối đa {toiDa} câu lạc bộ theo sở thích thật, không theo số người đang chọn.",
+      "khongCo": "Buổi này chưa có câu lạc bộ nào. Danh sách hiện ở đây khi nhà trường thêm.",
       "daChon": "Đã chọn",
       "chon": "Chọn",
       "daDanhDau": "Đã đánh dấu",
-      "canChon": "Hãy chọn ít nhất một câu lạc bộ để tiếp tục."
+      "canChon": "Hãy chọn một câu lạc bộ."
     },
     "cho": {
       "dem": "{n} người chọn / {cho} chỗ",
@@ -2114,7 +2115,7 @@
       "chuDe": "Chủ đề"
     },
     "goiY": {
-      "thatLong": "Hãy xếp đúng thứ tự yêu thích thật. Để được một câu lạc bộ xét cao hơn, hãy đổi huy chương thay vì đổi thứ tự, vì đổi thứ tự có thể làm mất câu lạc bộ yêu thích hơn.",
+      "thatLong": "Hãy xếp đúng thứ tự yêu thích thật. Huy chương, điểm và số bốc thăm quyết định câu lạc bộ nào nhận được, rồi học sinh vào câu lạc bộ đứng cao nhất trong số đó.",
       "xemCach": "Xem cách xếp câu lạc bộ",
       "duPhong": "{n, plural, other {Các câu lạc bộ đã chọn ở buổi {buoi} đều có nhiều người chọn hơn số chỗ. Thêm một câu lạc bộ tự do vào cuối danh sách sẽ chắc chắn có chỗ.}}"
     },
@@ -2148,6 +2149,7 @@
     "xem": {
       "tieuDe": "Xem lại và nộp",
       "chuaChon": "Chưa chọn câu lạc bộ nào cho buổi này.",
+      "in": "In hoặc lưu phiếu đã nộp",
       "sua": "Sửa buổi này",
       "suaSauNop": "Sau khi sửa, hãy bấm Nộp lại ở cuối trang để lưu thay đổi."
     },
@@ -2372,6 +2374,7 @@
     }
   },
   "lamBai": {
+    "thieu": {"chon": "Hãy chọn một đáp án rồi lưu.", "so": "Hãy nhập đáp số bằng con số rồi lưu.", "tep": "Hãy chọn tệp rồi lưu.", "dangTai": "Tệp đang được tải lên. Hãy lưu sau khi tải xong."},
     "ds": {
       "title": "Thử thách đầu vào",
       "lede": "Mỗi câu lạc bộ tuyển chọn đã chọn có một bài thử riêng. Học sinh có điểm cao hơn được xét trước.",
@@ -2934,7 +2937,7 @@
     "goiYIn": "Khi in, mỗi lớp hoặc mỗi câu lạc bộ nằm trên một trang riêng.",
     "soEm": "{n} học sinh",
     "clbTrong": "Câu lạc bộ này chưa có học sinh.",
-    "trong": "Chưa có danh sách nào để xem.",
+    "trong": "Chưa có danh sách nào. Danh sách sẽ hiện ở đây sau khi nhà trường xếp câu lạc bộ.",
     "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",
     "loc": {
       "tim": "Tìm học sinh",
@@ -3993,7 +3996,7 @@
       "inPdf": "In hoặc lưu PDF",
       "goiYIn": "Khi in, mỗi phiếu nằm trên một trang riêng.",
       "soPhieu": "{n} phiếu",
-      "trong": "Chưa có phiếu nào để xem.",
+      "trong": "Chưa có phiếu nào. Phiếu sẽ hiện ở đây sau khi nhà trường xếp câu lạc bộ.",
       "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",
       "hocKy": "Học kỳ",
       "xem": "Xem",
@@ -4133,7 +4136,8 @@
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
     "dangNhapEmail": "Chọn cách đăng nhập khác",
     "hienMa": "Hiện mã",
-    "anMa": "Ẩn mã"
+    "anMa": "Ẩn mã",
+    "thieuMa": "Hãy nhập đủ mã rồi bấm Vào: đã nhập {n}/{tong} ký tự."
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",

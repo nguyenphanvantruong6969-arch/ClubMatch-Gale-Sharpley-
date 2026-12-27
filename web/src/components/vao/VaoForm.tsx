@@ -27,6 +27,8 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const [che, datChe] = useState(false);
   const [cheDuoc, datCheDuoc] = useState(false);
   const [kqCu, datKqCu] = useState(kq);
+  // BT13 (L21): nút Vào luôn bấm được và đi tới được bằng bàn phím; bấm khi mã chưa đủ thì nói còn thiếu gì.
+  const [bamThieu, datBamThieu] = useState(false);
 
   useEffect(() => {
     // Chỉ trình duyệt biết có che được không; khi dựng trên máy chủ thì chưa che.
@@ -45,7 +47,8 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const tho = chuanHoa(ma);
   const k = kiemMa(tho);
   const loiGo = !k.ok && (k.ly_do === "ky_tu_la" || k.ly_do === "thua" || k.ly_do === "go_sai");
-  const bao = k.ok ? t.giu("du") : k.ly_do === "rong" ? "" : k.ly_do === "thieu" ? t.giu("dem", { n: tho.length, tong: DO_DAI })
+  const thieuMa = bamThieu && !k.ok && (k.ly_do === "rong" || k.ly_do === "thieu");
+  const bao = thieuMa ? t.giu("thieuMa", { n: tho.length, tong: DO_DAI }) : k.ok ? t.giu("du") : k.ly_do === "rong" ? "" : k.ly_do === "thieu" ? t.giu("dem", { n: tho.length, tong: DO_DAI })
     : k.ly_do === "go_sai" ? t.giu("goSai") : k.ly_do === "thua" ? t.giu("thua") : t.giu("kyTuLa");
   const canXacMinh = kq && !kq.ok && kq.errors.some((e) => e.code === "vao.can_xac_minh" || e.code === "vao.qua_nhieu_lan_thu");
   // Chỉ khi chính mã bị báo sai mới hiện lại để sửa; lỗi khác (máy chủ bận, thử quá nhiều) thì vẫn che.
@@ -57,7 +60,15 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
   const dangChe = cheDuoc && che && k.ok;
 
   return (
-    <form action={gui} className="auth-block vao-form">
+    <form
+      action={gui} className="auth-block vao-form"
+      onSubmit={(e) => {
+        if (k.ok) return;
+        e.preventDefault();
+        datBamThieu(true);
+        e.currentTarget.querySelector<HTMLInputElement>('input[name="ma"]')?.focus();
+      }}
+    >
       <input type="hidden" name="locale" value={locale} />
       <div className="field">
         <div className="vao-nhan">
@@ -85,13 +96,13 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
           onBlur={() => { if (k.ok) datChe(true); }}
         />
         <span className="hint" id={`${id}-goi-y`}>{t.giu("goiY")}</span>
-        <span className={loiGo ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite">{bao}</span>
+        <span className={loiGo || thieuMa ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite">{bao}</span>
         {kq && !kq.ok ? (
           <p className="field-error" id={`${id}-loi`} role="alert">{te.ghep((te) => kq.errors.map((e) => te(e.code as never, e.params as never)).join(" "))}</p>
         ) : null}
       </div>
       {canXacMinh && siteKey ? <TurnstileWidget siteKey={siteKey} resetKey={kq} /> : null}
-      <NutGui className="btn btn-primary btn-block" disabled={!k.ok}>{t.giu("nut")}</NutGui>
+      <NutGui className="btn btn-primary btn-block" formNoValidate onClick={(e) => { if (!k.ok) { e.preventDefault(); datBamThieu(true); e.currentTarget.form?.querySelector<HTMLInputElement>('input[name="ma"]')?.focus(); } }}>{t.giu("nut")}</NutGui>
     </form>
   );
 }
