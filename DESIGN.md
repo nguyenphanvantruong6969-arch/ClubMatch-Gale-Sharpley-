@@ -430,7 +430,8 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
    Be Vietnam Pro has no tabular figures (`tnum`), so the ten digits in those places come from `so-deu` (BT14): a face made of
    fonts already on the device (Arial, Helvetica, Roboto, Liberation Sans), limited to U+0030 to U+0039. Nothing is downloaded;
-   letters stay Be Vietnam Pro; a device with none of those fonts keeps the old digits. A new rule that declares `tnum` or
+   letters stay Be Vietnam Pro; kerning is off there, because
+   Arial and Liberation pull two «1» together; a device with none of those fonts keeps the old digits. A new rule that declares `tnum` or
    `tabular-nums` is added to the `so-deu` list in `globals.css`. Check: 111 and 444 measure the same width
    (`kiem-trang-cong.mjs`), and `bt14_so_deu.test.ts` keeps the list complete.
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a

@@ -20,6 +20,10 @@ describe("BT14: chữ số rộng bằng nhau", () => {
     }
   });
 
+  it("tắt kern, để «11» không hẹp hơn «44»", () => {
+    expect(css).toMatch(/font-family: "so-deu", var\(--font\); font-kerning: none;/);
+  });
+
   it("mọi chỗ khai tnum hay tabular-nums đều nằm trong danh sách dùng so-deu", () => {
     const can = [css, doc("components/trang/LogoLon.css")].flatMap((s) =>
       luat(s).filter(([, than]) => /tabular-nums|"tnum"/.test(than)).flatMap(([chon]) => tach(chon)));
