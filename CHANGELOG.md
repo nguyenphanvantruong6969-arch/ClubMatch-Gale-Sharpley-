@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — BT13 (web): nút nói vì sao, danh sách trống có bước tiếp, một tầng gập
+
+- Nút lưu câu trả lời và nút Vào (mã cá nhân) luôn bấm được; bấm khi còn thiếu thì nói thiếu gì (L21).
+- Trang danh sách và trang phiếu khi trống nói bao giờ sẽ có.
+- Trang học kỳ: không còn mục gập nằm trong mục gập (L25); nhóm dự trữ thành một mục có tiêu đề.
+- `web/src/components/{lam_bai/LamBai,vao/VaoForm}.tsx`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/bt13_nut_noi_vi_sao.test.ts`, `web/tests/bt13_mot_tang_gap.test.ts`.
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).

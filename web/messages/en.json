@@ -1940,6 +1940,7 @@
       "ma": "Error code: {ma}"
     },
     "vao": {
+      "thieuMa": "Type the whole code first: {n}/{tong} characters so far.",
       "chua_cau_hinh": "Code sign-in is not set up on this server.",
       "qua_nhieu_lan_thu": "Many codes were tried from this network in a short time. Check the code, complete the check below and press Sign in, or wait an hour.",
       "can_xac_minh": "Complete the check below, then press Sign in again.",
@@ -2369,6 +2370,7 @@
     }
   },
   "lamBai": {
+    "thieu": {"chon": "Choose an answer, then save.", "so": "Enter the answer as a number, then save.", "tep": "Choose a file, then save.", "dangTai": "The file is still uploading. Save when it is done."},
     "ds": {
       "title": "Entry challenges",
       "lede": "Each chosen Selective club has its own short challenge. Higher scores are considered first.",
@@ -2929,7 +2931,7 @@
     "goiYIn": "Printing puts each class or club on its own page.",
     "soEm": "{n} students",
     "clbTrong": "No students in this club yet.",
-    "trong": "No lists to view yet.",
+    "trong": "No lists yet. They appear here after the school places students.",
     "chuaCongBo": "No term has published results yet.",
     "loc": {
       "tim": "Find a student",
@@ -3857,7 +3859,7 @@
       "inPdf": "Print or save as PDF",
       "goiYIn": "Each sheet prints on its own page.",
       "soPhieu": "{n} slips",
-      "trong": "There are no slips to view yet.",
+      "trong": "No slips yet. They appear here after the school places students.",
       "chuaCongBo": "No term has published results yet.",
       "hocKy": "Term",
       "xem": "View",
