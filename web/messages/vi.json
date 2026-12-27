@@ -2551,7 +2551,7 @@
     "du": "Đủ 10 ký tự.",
     "kyTuLa": "Mã chỉ gồm chữ và số. Hãy kiểm tra lại ký tự vừa nhập.",
     "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại.",
-    "chuaThamGia": "Chưa tham gia trường. Bấm «Tham gia» để hoàn tất."
+    "chuaThamGia": "Chưa tham gia trường. Bấm Tham gia để hoàn tất."
   },
   "thanhVien": {
     "title": "Thành viên",
@@ -3675,7 +3675,7 @@
         "tuyChonTt": "Rời mỗi câu lạc bộ: {tran}, vắng: {vang}"
       },
       "datHan": "Đặt hạn nộp",
-      "apDungKhiMo": "Các tuỳ chọn này chỉ được lưu khi bấm «{nut}».",
+      "apDungKhiMo": "Các tuỳ chọn này chỉ được lưu khi bấm {nut}.",
       "tomTatCho": "{n} chỗ ở {clb} câu lạc bộ"
     },
     "ketQua": {
