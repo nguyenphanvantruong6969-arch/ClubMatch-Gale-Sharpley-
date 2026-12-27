@@ -174,6 +174,21 @@ async function bangTrinhDuyet() {
       await tiep.click({ force: true });
       can(await tiep.getAttribute("aria-disabled") === "true" && await lyDo.isVisible() && await s.p.getByRole("heading", { name: m.dangKy.chon.tieuDe }).count() === 1, `[${ten}] chưa chọn câu lạc bộ: nút Tiếp tục khoá, có lý do`);
       await s.chup("dang-ky-cookie");
+      // BT12: ở 360 × 640, sau khi trả lời bảng cookie, thấy tên và nút Chọn của câu lạc bộ đầu tiên mà không phải cuộn.
+      // Cả thẻ (mô tả, số chỗ, Chi tiết) cao hơn phần còn lại của màn hình này nên không đặt làm mức.
+      if (rong === 360) {
+        const b = await vao("student.OPEN");
+        await b.mo(`/s/${TRUONG}`);
+        await b.p.waitForTimeout(400);
+        const d = await b.p.evaluate(() => {
+          const h = (s) => document.querySelector(s).getBoundingClientRect();
+          return { dau: Math.round(h(".tile-item").top), ten: Math.round(h(".tile-item .tile-name").bottom), nut: Math.round(h(".tile-item .tile-state").bottom), het: Math.round(h(".tile-item").bottom), thanh: Math.round(h(".action-bar").top) };
+        });
+        console.log(`::notice title=the-dau ${lang}::thẻ ${d.dau} tới ${d.het}px, thanh nút từ ${d.thanh}px`);
+        can(d.ten <= d.thanh && d.nut <= d.thanh, `[${ten}] câu lạc bộ đầu tiên: tên và nút Chọn thấy được (thẻ ${d.dau} tới ${d.het}px, thanh từ ${d.thanh}px)`);
+        await b.chup("bt12-the-dau");
+        await b.xong();
+      }
       await s.p.locator("button.tile").first().click();
       can(await tiep.getAttribute("aria-disabled") === null && await lyDo.count() === 0, `[${ten}] chọn một câu lạc bộ thì nút mở`);
       await tiep.click();

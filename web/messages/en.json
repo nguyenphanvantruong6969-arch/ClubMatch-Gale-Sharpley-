@@ -2080,15 +2080,16 @@
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",
     "daLuuNhap": "Draft saved at {luc}.",
-    "buoiThu": "Session {ten} ({i}/{n})",
+    "buoiThu": "Step {b} of {tong}, session {ten}",
+    "buocCuoi": "Step {b} of {tong}",
     "chon": {
       "tieuDe": "Choose clubs",
-      "goiY": "Choose up to {toiDa}.",
-      "khongCo": "There are no clubs in this session yet.",
+      "goiY": "Choose up to {toiDa} clubs you really like, not by how many others are choosing.",
+      "khongCo": "There are no clubs in this session yet. The list appears when the school adds clubs.",
       "daChon": "Chosen",
       "chon": "Choose",
       "daDanhDau": "Marked",
-      "canChon": "Choose at least one club to continue."
+      "canChon": "Choose a club to continue."
     },
     "cho": {
       "dem": "{n} chosen / {cho} seats",
@@ -2114,7 +2115,7 @@
       "chuDe": "Topic"
     },
     "goiY": {
-      "thatLong": "Rank clubs in the order you really like them. To be ranked higher by a club, change your medals instead of the order, because changing the order may lose you a club you like more.",
+      "thatLong": "Rank clubs in the order you really like them. Medals, scores and the lottery decide which clubs can take you, and you get the one highest on your list.",
       "xemCach": "See how clubs are allocated",
       "duPhong": "{n, plural, one {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of your list so you're sure of a place you chose.} other {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of each list so you're sure of a place you chose.}}"
     },
@@ -2148,6 +2149,7 @@
     "xem": {
       "tieuDe": "Review and submit",
       "chuaChon": "No club chosen for this session yet.",
+      "in": "Print or save the submitted form",
       "sua": "Edit this session",
       "suaSauNop": "After any change, press Submit again at the bottom to save it."
     },
