@@ -43,6 +43,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
                 </p>
                 <p>{t.ghep((t, l) => t("cho.han", { het: fmt(o.het_luc, l) }))}</p>
                 <p className="muted">{cu ? t.giu("cho.roiChoCu", { clb: tenClb(cu) }) : t.giu("cho.chuaCoChoCu")}</p>
+                <p>{t.giu("cho.tuChoiHeQua")}</p>
                 <div className="row-actions">
                   <form action={traLoiLoiMoiAction}>
                     {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "1")}
