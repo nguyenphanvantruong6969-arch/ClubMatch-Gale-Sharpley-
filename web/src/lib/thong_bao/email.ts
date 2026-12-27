@@ -116,7 +116,7 @@ export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; va
 
 /** Gửi một thư qua Brevo. Trả true khi Brevo nhận (2xx). Không ném lỗi. */
 export async function guiQuaBrevo(fetchFn: typeof fetch, cfg: CauHinhThu, t: ThuCanGui): Promise<boolean> {
-  if (!EMAIL.test(t.email)) return false;
+  if (t.email.length > 254 || !EMAIL.test(t.email)) return false;
   const nd = noiDungThu(t, cfg.trangChu);
   try {
     const r = await fetchFn("https://api.brevo.com/v3/smtp/email", {
