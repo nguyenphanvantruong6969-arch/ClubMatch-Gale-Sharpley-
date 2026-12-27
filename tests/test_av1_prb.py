@@ -134,3 +134,12 @@ def test_dong_phien_doi_pham_vi_ro_rang(pg):  # noqa: F811
     assert rc == 0, err
     assert [code(js(d)) for d in out.splitlines() if d.strip()] == ["du_lieu_sai"] * 4, out
 
+
+def test_xac_nhan_qua_han_muc_bi_trigger_chan(pg):  # noqa: F811
+    """`media_xac_nhan` (15.4.2) ghi qua trigger hạn mức: quá hạn mức thì báo `media_het_han_muc`, web đổi thành mã riêng."""
+    goi = "select public.media_xac_nhan(:'aid' || '/%s/x.mp4', :'aid'::uuid, 31457280, 'video/mp4');\n" % QM
+    out = _dong(pg, "s1", start("CHM") + KHAC % (31457280, 9) + goi)
+    assert out[-1] == "t", out
+    rc, _, err = beh(pg, "s1", start("CHM") + KHAC % (31457280, 10) + goi)
+    assert rc != 0 and "media_het_han_muc" in err
+

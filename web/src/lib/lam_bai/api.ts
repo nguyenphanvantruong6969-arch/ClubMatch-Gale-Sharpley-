@@ -22,7 +22,7 @@ export interface KhoTaiLen {
   xemTep(path: string): Promise<{ size: number; mime: string } | null>;
   /** AV1: vài byte đầu của tệp, để đối chiếu với loại đã khai. */
   dauTep(path: string): Promise<Uint8Array | null>;
-  ghiTep(path: string, attempt: string, tep: { size: number; mime: string }): Promise<void>;
+  ghiTep(path: string, attempt: string, tep: { size: number; mime: string }): Promise<boolean | void>;
 }
 
 export interface KqApi { status: number; body: { ok: boolean; data: unknown; errors: Loi[] } }
@@ -133,7 +133,8 @@ export async function xuLyLamBai(
       const day = await hetHanMuc(rest, path, tep.size);
       if (day) return day;
       try {
-        await kho.ghiTep(path, b.attempt, tep);
+        // `false`: nộp bài hay hết giờ chen vào giữa lúc kiểm và lúc ghi.
+        if ((await kho.ghiTep(path, b.attempt, tep)) === false) return loi(200, "khong_du_quyen");
       } catch (e) {
         if (String(e).includes("media_het_han_muc")) return loi(200, "het_han_muc_tep");
         return loi(503, "khong_ket_noi");
