@@ -172,7 +172,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
             <h2 id="buoc-tieu-de" className="reg-td-chon">{t.giu("chon.tieuDe")}</h2>
             {/* BT12: buổi và lời dặn chung một đoạn, để câu lạc bộ đầu tiên nằm trong màn hình điện thoại. Lời dặn đứng cạnh số người chọn. */}
-            <p>{t.doan((t) => <><strong>{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}.</strong> <span className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</span></>)}</p>
+            <p>{t.doan((t) => <><strong>{t("buoiThu", { ten: d.label, b: 2 * buoc.ngay + 1, tong: thuTuBuoc.length })}.</strong> <span className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</span></>)}</p>
             {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
             <ul className={coHinh ? "tiles co-hinh" : "tiles"}>
               {dsClb.map((c) => {
@@ -221,6 +221,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t.giu("xem.tieuDe")}</h2>
+          {/* BT12 (L23): tổng số bước tính cả bước xem lại, vì bước này có nút riêng. */}
+          <p className="muted">{t.giu("buocCuoi", { b: thuTuBuoc.length, tong: thuTuBuoc.length })}</p>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (
@@ -382,7 +384,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
   return (
     <section aria-labelledby="xep-tieu-de" className="reg-step">
       <h2 id="xep-tieu-de">{t.giu("xep.tieuDe")}</h2>
-      <p className="muted">{t.giu("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
+      <p className="muted">{t.giu("buoiThu", { ten: ngay.label, b: 2 * i + 2, tong: 2 * n + 1 })}</p>
       <p className="muted">{t.giu("xep.goiY")}</p>
       <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>
       <div>
