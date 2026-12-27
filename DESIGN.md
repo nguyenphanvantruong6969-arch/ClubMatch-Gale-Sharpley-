@@ -389,7 +389,7 @@ no auto-submit on change.
   boxes inside boxes, no default blue links.
 - **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 4px on containers.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
-  club tiles show photo or initial, one-line description and type.
+  club tiles show the picture of the club's topic (V2), a short description and type.
 - **Don't** use `border-left`/`border-right` > 1px as a colored accent stripe on any row, card or callout.
 - **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
@@ -466,7 +466,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20, the spacing laws S1 to S12 and the hierarchy laws H1 to H10 are below.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20, the spacing laws S1 to S12, the hierarchy laws H1 to H10 and the icon and clarity laws V1 to V16 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -720,9 +720,42 @@ server reports none. The note under the button and the running line share one ce
 **Links in the app** use `components/LienKet.tsx`, which keeps the page frame and shows the next skeleton at once. Plain `<a>` is for files, `/api` and anchors. A link that only changes
 the query of the same page still reloads it, so that no input from the old day or filter stays behind.
 
+### Icon and clarity laws (BT1)
+Truong, 2026-12-27: study how Aave and Kamino make a page easy and premium, with Jupiter Lend as the bad example, and define at least twelve laws with the exact reason; find the icons on GitHub first.
+Truong then asked to build it. Studied on that day: [Aave Pro](https://pro.aave.com/explore/earn) in full, the first seconds of [Kamino](https://kamino.com/home), and the page text and layout of
+[Jupiter Multiply](https://jup.ag/lend/borrow/multiply) behind its terms window. **Seen** is an observation, not proof; papers were read as abstracts. Numbers marked † are chosen here.
+
+These sites serve people who return every day. A student opens ClubMatch once or twice a year, so every visit is a first visit: a picture has to work without being learned.
+
+| Law | Rule here | Why | Check | Evidence |
+|---|---|---|---|---|
+| **V1. A picture always has its word** | An icon that names a topic or a destination stands beside its word, also on phones. Icon-only stays limited to the few controls that have a name for screen readers (menu, bell, theme, close). | A word is understood at once; a picture must be learned first. | Hide every icon: the page is still fully usable. | [Wiedenbeck 1999](https://doi.org/10.1080/014492999119129): in the first session icons alone did much worse than words, or icons with words. Seen: both menus. |
+| **V2. The picture shows the thing itself** | One simple, concrete object: a ball for Bóng rổ. Never the first letter of a name, never an abstract mark. A club without a topic gets the neutral picture. | At first sight, what counts most is how close the picture is to its meaning. | Cover the words: four of five students† name the topic. | [Isherwood 2007](https://doi.org/10.1518/001872007x200102), [Goetz 2023](https://doi.org/10.1080/0144929x.2023.2286527). |
+| **V3. One icon family, one meaning each** | New icons come from [Phosphor](https://github.com/phosphor-icons/core) (MIT), copied as path data without a package, with the licence kept beside them. Two sizes†: 1.25rem beside text, 2rem on a club tile. One icon never has two meanings. | A repeated shape becomes a sign that can be trusted; mixed styles look unfinished. | One source file, two sizes. | Reasoning. Seen: Aave's Leverage icon is the same one in the menu and on its card. |
+| **V4. Icons stay quieter than words** | At rest an icon is muted ink. The chosen or open one takes the color of its state, and an outline becomes filled. Size and letter weight never change with state (section 7). | The eye goes to the strongest contrast first, so quiet icons let the words lead. | Icon at least 3:1 (L13); choosing moves nothing. | Seen: Aave's icon is one step lighter than its label; Kamino fills only the open one. Aave's bolder open label is left out: it breaks section 7. |
+| **V5. Name things by the goal, once** | A tab, link row or back link uses the title of the page it opens, word for word. | The same word on arrival confirms the choice; a new word makes people check again. | Compare each link with the title it opens. | Seen: Earn opens Earn; on Jupiter, Multiply opens "Amplify Exposure to Your Assets". Sharpens L7. |
+| **V6. Every group has a name, two levels at most** | Links to more than about six pages† stand under plain group names. No page is more than two presses from its portal home or term page. Students have two tabs and need no menu. | A named group is skipped or searched as a whole. | Count the presses; read only the group names. | [Hornof 2001](https://doi.org/10.1145/502907.502908), [Brumby 2015](https://doi.org/10.1145/2702123.2702177), [Larson 1998](https://doi.org/10.1145/274644.274649). Sharpens L6, L9. |
+| **V7. Same fact, same place, on every item** | Items of one list keep one order: picture, name, type, description, seats, state. A missing part leaves the others where they are. | The reader learns one item and then only compares. | In a list, names start on one line and states end on one line. | [Chun and Jiang 1998](https://doi.org/10.1006/cogp.1998.0681). Sharpens rule 1. |
+| **V8. One fact leads each item** | Club tile: the name. Result: the club placed. Tiến độ: how many students have no form yet. Everything else steps down. | Two facts of equal size make the reader decide which one matters. | Blur test: one thing per item stands out, and it is the right one. | Seen: Aave, 18 px ink over 14 and 12 px grey. Sharpens H6. |
+| **V9. Color belongs to the content** | No color per topic and no colored icon at rest. Clay on an icon means chosen, like the clay wash. | In a quiet field any color is noticed, so it can carry meaning. | Strong color under 2 %† of the pixels on a portal page, each patch with a meaning. | Measured: 0.3 to 0.8 % on Aave. [Tuch 2012](https://consensus.app/papers/details/w:64c01ca4-5200-48e1-966f-12b6054e7f73/). Sharpens rule 2. |
+| **V10. Two near-white tones and a thin line** | Confirms section 4. No circle, square or tint is drawn behind an icon. | More edges are more clutter. | No box in a box; no shape behind an icon. | [Henderson 2009](https://doi.org/10.1167/9.1.32). |
+| **V11. One strong button per screen** | Confirms L8 and H8. A filled icon never sits beside the filled button. | One strong shape needs no searching; a second one halves its effect. | Filled shapes next to the main button: none. | Seen: Aave has one black button. |
+| **V12. Open on the choices, not on a welcome** | While registration is open, a student without a form lands on the clubs of the first day, under the deadline. | People understand a page by its contents; an empty welcome costs a press. | At 360 × 640 the first club is in view. | Seen: without a wallet, Aave's Home opens Earn. Sharpens L19, rule 13. |
+| **V13. A control shows its current setting** | A filter or sort shows its value on the control, the list says how many items are shown, and one press clears it. | A list with a hidden filter looks like missing data. | From a screenshot, a stranger can tell how the list is filtered. | Seen: "Sort by: APY". |
+| **V14. Explain a hard word where it stands** | Only words a reader cannot guess (Tuyển chọn, Giới hạn, số bốc thăm), opened by a press, never by hover alone. A consequence, a deadline or a lost seat is never behind it (rules 10 and 14). | Those who know are not slowed; those who do not are not sent elsewhere. | Works by touch and by keyboard. | [Carroll 1984](https://doi.org/10.1145/358198.358218). |
+| **V15. Loading already has the final shape** | Confirms L18. The place of an icon is reserved, and no notice is inserted above content that already shows. | Nothing may move under the finger. | As L18, also with a notice present. | Measured: on Jupiter a late promotion pushed the heading about 93 px. |
+| **V16. Nothing stands in front of the first look** | No window, promotion or tour over a page that just opened. The cookie notice never covers the main button. | The first seconds decide what a visitor thinks the place is. | At 360 × 640, first visit: title and main button in view. | [Bailey 2006](https://doi.org/10.1016/j.chb.2005.12.009): interruptions lower performance and mood. Sharpens rule 5. |
+
+**Not copied, on purpose:** grey text below 4.5:1 (Aave: 3.94:1), 11 px headings in capitals, pills, names cut short, trend lines or rankings of clubs (they push students toward the crowd instead of their own
+order), a side menu for students, a dark or gradient banner, headlines that fade in late, promotion cards.
+
+**Where no icon goes.** The benefit boxes on the home page stay without icons (PX14), and "no identical icon-card grids" (section 6) stands. Club tiles are the one exception, because clubs to choose from are truly
+equal (H10).
+
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Spacing laws S1 to S12: hover every row, and look at 1280 px for an empty right third (S4, S7).
+- [ ] Icon and clarity laws V1 to V16: hide the icons and the page still works; one family, no shape behind an icon, no color per topic.
 - [ ] Hierarchy laws H1 to H10: the four lines and the three stops are written down, and the blur test passes at 360 and 1280 px.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
