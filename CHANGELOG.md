@@ -16,7 +16,7 @@
 - Tests: `web/tests/gg1_b.test.ts`.
 ## 2026-12-27 — BT16 (web): sửa các chỗ còn sai luật mới L21, L22, L25
 
-- Trang chủ, điện thoại rộng: tên cột «Ai nhanh thì được» trong bảng so sánh không còn chừa dòng trống; bảng kiểm chờ phần mô phỏng nạp xong rồi mới đo (`web/scripts/kiem-trang-cong.mjs`).
+- Trang chủ, điện thoại: tên cột trong bảng so sánh cả trường rút câu tiếng Anh còn «Fastest wins», hết dòng trống ở trang tiếng Việt; bảng kiểm chờ phần mô phỏng nạp xong rồi mới đo (`web/scripts/kiem-trang-cong.mjs`).
 - Ô gập trong ô gập (L25): phân tích câu hỏi của thử thách nay là một phần luôn mở; trả chỗ trong danh sách chờ không gập riêng; danh sách học sinh đổi chỗ trong gợi ý chỉ tiêu là ô gập đứng riêng.
 - Chỗ trống (L21): thêm câu nói cái gì sẽ hiện ở đây hoặc ai làm bước tiếp, ở điểm danh, thông báo câu lạc bộ, chấm bài, kết quả, lớp chủ nhiệm, so sánh học kỳ, sự kiện, lịch, phụ huynh, tình hình câu lạc bộ.
 - Nút tắt (L22): «Xem trước» khi nhập danh sách luôn bấm được và nói còn thiếu gì; nút gửi thông báo ghi lý do khi câu lạc bộ chưa có học sinh.

@@ -4267,6 +4267,7 @@
       "thuTu": "Order of submission",
       "nut": "Change who submits first",
       "nhanh": "First come, first served",
+      "cotNhanh": "Fastest wins",
       "clubmatch": "ClubMatch",
       "dau": {
         "nhanh": "An scored 9 on the test but applied late, so Robotics is full.",
