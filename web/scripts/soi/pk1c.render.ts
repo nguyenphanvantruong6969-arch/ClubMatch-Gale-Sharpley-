@@ -30,3 +30,13 @@ it("nhập mã đăng ký", async () => {
     await ve(ten, xem);
   }
 });
+
+it("passkey của chính mình", async () => {
+  const xem = async () => (await import("../../src/app/[locale]/passkeys/page")).default();
+  const khoa = [["Điện thoại", "dong_bo", "2026-12-28T02:00:00Z"], ["Khoá bảo mật ở phòng làm việc của ban giám hiệu", "thiet_bi", null]]
+    .map(([ten, loai, dung_luc], i) => ({ id: `k${i}`, ten, loai, tao_luc: "2026-12-05T02:00:00Z", dung_luc }));
+  for (const [ten, da_xac_nhan, ds] of [["pk_khoa", true, khoa], ["pk_khoa_can_xac_nhan", false, khoa], ["pk_khoa_chua_co", false, []]] as const) {
+    cb.tt = { ok: true, errors: [], data: { can_bo: true, bat_buoc: false, da_xac_nhan, da_nhap_ma: false, so_ma_con: da_xac_nhan ? 9 : 0, khoa: ds } };
+    await ve(ten, xem);
+  }
+});

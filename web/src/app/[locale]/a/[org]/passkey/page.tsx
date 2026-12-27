@@ -8,7 +8,6 @@ import TinNhanKhach from "@/components/TinNhanKhach";
 import type { Locale } from "@/i18n/config";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { Link } from "@/i18n/navigation";
-import { ngayGio } from "@/i18n/ngay_gio";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
@@ -37,9 +36,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const c = await nguCanhPasskey();
   const r = c ? await docTruong(c, o.data.id) : null;
   const canXacNhan = r?.errors[0]?.code === "pk_can_xac_nhan";
-  const luc = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const nguoi: NguoiHien[] = (r?.data?.nguoi ?? []).map((n) => ({
-    id: n.id, ten: n.ten || n.email, email: n.email, quanTri: n.quan_tri, toi: n.toi, soKhoa: n.so_khoa, maDen: n.ma_het_luc ? luc(n.ma_het_luc) : null,
+    id: n.id, ten: n.ten || n.email, email: n.email, quanTri: n.quan_tri, toi: n.toi, soKhoa: n.so_khoa, maDen: n.ma_het_luc,
   }));
   return (
     <div className="wrap page portal">

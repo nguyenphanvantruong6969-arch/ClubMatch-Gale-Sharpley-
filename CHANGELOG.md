@@ -7,7 +7,7 @@
 - Mỗi lần thêm, gỡ, dùng mã khôi phục, cấp mã, đặt lại: thông báo trong ứng dụng và một thư. Trang Quyền riêng tư nói rõ dữ liệu passkey được lưu.
 - Migration `20261231110000_pk1c_van_hanh.sql`, chưa chạy trên Neon chính. Chưa có `PASSKEY_BAT` thì không trang nào đổi.
 - `web/src/app/[locale]/{a/[org]/passkey,confirm,passkeys}/`, `web/src/components/passkey/{PasskeyTruong,KhoaDau}.tsx`, `web/src/lib/{passkey,thong_bao}/`, `docs/huong_dan/PASSKEY*.md`.
-- Tests: `tests/test_pk1c_van_hanh.py`, `web/tests/pk1c_van_hanh.test.ts`, `web/tests/pk1c_man_hinh.test.ts`.
+- Tests: `tests/test_pk1c_van_hanh.py`, `web/tests/pk1c_van_hanh.test.ts`, `web/tests/pk1c_man_hinh.test.ts`, `web/tests/pk1c_truoc_migration.test.ts`.
 
 ## 2026-12-27 — AV2 (web): đăng nhập lại trước thao tác rất nhạy cảm (ASVS 7.4.3, 7.5.1, 7.5.3)
 

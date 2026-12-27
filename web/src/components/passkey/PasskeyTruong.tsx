@@ -1,11 +1,13 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { capMaDangKyAction, doiMucAction } from "@/app/[locale]/a/[org]/passkey/actions";
 import NutGui from "@/components/ui/NutGui";
 import { useTranslations } from "@/i18n/dich";
 import { Link } from "@/i18n/navigation";
+import { ngayGio } from "@/i18n/ngay_gio";
 import type { Kq } from "@/lib/db/rest";
 
 export type NguoiHien = { id: string; ten: string; email: string; quanTri: boolean; toi: boolean; soKhoa: number; maDen: string | null };
@@ -15,6 +17,7 @@ const MUC: readonly Muc[] = ["tat", "quan_tri", "can_bo"];
 export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; muc: Muc; nguoi: NguoiHien[] }) {
   const t = useTranslations("passkey");
   const router = useRouter();
+  const luc = ngayGio(useLocale(), { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const [chon, setChon] = useState<Muc>(muc);
   const [dang, setDang] = useState<string | null>(null);
   const [loi, setLoi] = useState<{ o: string; code: string } | null>(null);
@@ -80,7 +83,7 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
               <span>
                 <strong>{n.ten}</strong><br />
                 <span className="muted">{t.ghep((t) => [n.ten === n.email ? "" : n.email, t(n.quanTri ? "truong.quanTri" : "truong.giaoVien"), t("truong.soKhoa", { n: n.soKhoa })].filter(Boolean).join(", "))}</span>
-                {n.maDen && ma?.id !== n.id && <><br /><span className="muted">{t.giu("truong.maDen", { luc: n.maDen })}</span></>}
+                {n.maDen && ma?.id !== n.id && <><br /><span className="muted">{t.ghep((t, l) => t("truong.maDen", { luc: luc(n.maDen, l) }))}</span></>}
               </span>
               {!n.toi && hoi !== n.id && ma?.id !== n.id && (
                 <span className="row-actions">
