@@ -31,7 +31,7 @@ export const layJwt = cache(async (): Promise<string | null> => {
     const body = (await res.json()) as { token?: unknown };
     return typeof body.token === "string" && JWT.test(body.token) && headerVua(`Bearer ${body.token}`) ? body.token : null;
   } catch {
-    ghiSuKien("loi_kiem_soat", "that_bai", { lyDo: "token" });
+    ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/dich-vu-dang-nhap", lyDo: "token" });
     return null;
   }
 });

@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
 import { PHIEN_BAN_THOA_THUAN_DU_LIEU } from "@/lib/dong_y/phien_ban";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/thoa-thuan-du-lieu";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -14,14 +17,14 @@ export async function kyThoaThuanAction(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const orgId = chuoi(f, "orgId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`);
-  if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: { code: "khong_tim_thay", params: {} } }));
-  if (f.get("uy_quyen") !== "1") redirect(urlVoiFlash(goc, { loi: { code: "chua_xac_nhan_uy_quyen", params: {} } }));
+  if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "khong_tim_thay") }));
+  if (f.get("uy_quyen") !== "1") redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "chua_xac_nhan_uy_quyen") }));
   const ten = chuoi(f, "ten");
   const chucVu = chuoi(f, "chuc_vu");
   if (ten.length < 1 || ten.length > 200 || chucVu.length < 1 || chucVu.length > 200) {
-    redirect(urlVoiFlash(goc, { loi: { code: "du_lieu_sai", params: {} } }));
+    redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   }
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));

@@ -128,8 +128,22 @@ def ghi_loi(noi, ten, loai="loi"):
     sys.stderr.write(json.dumps({"loai": loai, "luc": luc, "noi": noi, "ten": ten}) + "\n")
 
 
+def ghi_tu_choi(duong, ma, kq):
+    """AV2 (ASVS 16.3.2, 16.3.3): một dòng cùng dạng với phần Next khi hàm Python từ chối; chỉ mã lỗi, không tham số."""
+    su_kien = {401: "phan_quyen", 403: "phan_quyen", 400: "dau_vao_sai", 413: "dau_vao_sai"}.get(ma)
+    if su_kien is None:
+        return
+    code = ((kq.get("errors") or [{}])[0] or {}).get("code") or "loi_chung"
+    luc = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    sys.stderr.write(json.dumps({"loai": "bao_mat", "luc": luc, "su_kien": su_kien, "ket_qua": "tu_choi",
+                                 "ly_do": code, "duong": duong}) + "\n")
+
+
 class handler(BaseHTTPRequestHandler):
+    DUONG = "/api/so_nhap/xuat"
+
     def _tra(self, ma, kq):
+        ghi_tu_choi(self.DUONG, ma, kq)
         than = json.dumps(kq, ensure_ascii=False).encode("utf-8")
         self.send_response(ma)
         self.send_header("Content-Type", "application/json; charset=utf-8")

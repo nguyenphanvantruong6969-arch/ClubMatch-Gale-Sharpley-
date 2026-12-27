@@ -8,6 +8,9 @@ import { dongDoi } from "@/lib/phan_bo/dong_doi";
 import { docBuocThu } from "@/lib/phan_bo/goi_y_chi_tieu";
 import { gocHamPython } from "@/lib/phan_bo/goc";
 import { UUID } from "@/lib/portal/dieu_huong";
+import { loiDauVao } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/hoc-ky/[term]/goi-y-chi-tieu";
 
 /** CT2: xếp lại với một thay đổi người dùng chọn. Chỉ đọc; hàm Python tự kiểm quyền quản trị của học kỳ. */
 export async function thuThayDoi(_truoc: KqThu | null, f: FormData): Promise<KqThu> {
@@ -17,9 +20,9 @@ export async function thuThayDoi(_truoc: KqThu | null, f: FormData): Promise<KqT
   const loi = (code: string, params: Record<string, string | number> = {}): KqThu =>
     ({ loi: moTaLoi((k, v) => t(k as never, v as never), { code, params }, (k) => t.has(k as never)) });
   const term = f.get("term");
-  if (typeof term !== "string" || !UUID.test(term)) return loi("khong_tim_thay");
+  if (typeof term !== "string" || !UUID.test(term)) return loi(loiDauVao(DUONG, "khong_tim_thay").code);
   const buoc = docBuocThu(f.get("tu"), f.get("den"), f.get("k"));
-  if (!buoc) return loi("ct1_buoc_khong_hop_le");
+  if (!buoc) return loi(loiDauVao(DUONG, "ct1_buoc_khong_hop_le").code);
   const p = await layPhien();
   if ("loi" in p) return loi(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh");
   const goc = gocHamPython();

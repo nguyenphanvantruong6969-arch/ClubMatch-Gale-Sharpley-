@@ -1,3 +1,4 @@
+import { ghiSuKien } from "../bao_mat/nhat_ky_bao_mat";
 import type { NextRequest, NextResponse } from "next/server";
 import { COOKIE_PHIEN, neonAuth } from "./neon";
 
@@ -14,7 +15,7 @@ export async function refreshSession(request: NextRequest, response: NextRespons
     const res = await auth.middleware({ loginUrl: KHONG_PHIEN })(request);
     for (const c of res.headers.getSetCookie()) response.headers.append("Set-Cookie", c);
   } catch {
-    // Neon Auth không trả lời: giữ nguyên trang; lần sau sẽ làm mới.
+    ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/dich-vu-dang-nhap", lyDo: "lam_moi_phien" }); // giữ nguyên trang; lần sau sẽ làm mới
   }
   return response;
 }

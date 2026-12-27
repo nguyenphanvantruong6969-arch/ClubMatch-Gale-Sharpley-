@@ -40,9 +40,9 @@ Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phé
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 36 | 10 | 12 | 10 | 2 | 0 | 0 | 70 |
-| 2 | 82 | 9 | 42 | 37 | 13 | 0 | 0 | 183 |
+| 2 | 86 | 9 | 42 | 33 | 13 | 0 | 0 | 183 |
 | 3 | 32 | 2 | 20 | 18 | 20 | 0 | 0 | 92 |
-| Cộng | 150 | 21 | 74 | 65 | 35 | 0 | 0 | 345 |
+| Cộng | 154 | 21 | 74 | 61 | 35 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 
@@ -50,6 +50,6 @@ Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 |---|---|---|---|
 | B | 3 | 9 | 10 |
 | C | 9 | 24 | 10 |
-| D | 0 | 17 | 18 |
+| D | 0 | 13 | 18 |
 
 Bằng chứng đo trên trang thật: `DO_TRUC_TIEP_2026-12-26.md`. Bảng là tự đánh giá; chưa mức nào đạt đủ.

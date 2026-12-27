@@ -6,6 +6,9 @@ import { tangCho } from "@/lib/hoc_ky/nhu_cau";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { chonTheoDanhSach, type Kq, type Loi } from "@/lib/db/rest";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/a/[org]/hoc-ky";
 
 type F = FormData;
 const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
@@ -15,7 +18,7 @@ async function chay(f: F, termTrang: boolean, lam: (p: { rest: import("@/lib/db/
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || (termTrang && !UUID.test(term))) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || (termTrang && !UUID.test(term))) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/a/${org}/hoc-ky${termTrang ? `/${term}` : ""}`);
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
@@ -25,7 +28,7 @@ async function chay(f: F, termTrang: boolean, lam: (p: { rest: import("@/lib/db/
 }
 
 const tenHopLe = (s: string, toiDa: number) => s.length >= 1 && s.length <= toiDa;
-const e = (code: string): Loi => ({ code, params: {} });
+const e = (code: string): Loi => loiDauVao(DUONG, code);
 
 export async function taoHocKy(f: F) {
   await chay(f, false, async (p, _t, orgId) => {

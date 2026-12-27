@@ -18,8 +18,10 @@ export async function signOut(_prev: ActionResult | null = null): Promise<Action
     const pk = await nguCanhPasskey();
     if (pk) await xoaBangChung(pk);
   }
+  // ASVS 16.2.1: ai đăng xuất. Đọc trước khi phiên bị đóng; không đọc được thì vẫn đăng xuất.
+  const uid = await import("@/lib/auth/phien").then(async (m) => m.idNguoiDung((await m.layToken()) ?? "") ?? undefined, () => undefined);
   const { error } = await auth.signOut();
-  ghiSuKien("dang_xuat", error ? "that_bai" : "thanh_cong");
+  ghiSuKien("dang_xuat", error ? "that_bai" : "thanh_cong", { duong: "/sign-out", uid });
   if (error) return fail("auth.failed");
   redirect("/");
 }

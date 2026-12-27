@@ -53,7 +53,7 @@ async function ganPhien<T>(c: NguCanh, r: Kq<T>): Promise<Kq<T>> {
 /** ASVS 16.3: mỗi lần thêm, gỡ, xác nhận, dùng mã đều vào nhật ký sự kiện (không khoá, không mã, không lời thách). */
 function ghi<T>(c: NguCanh, suKien: SuKienBaoMat, r: Kq<T>): Kq<T> {
   const lyDo = r.ok ? undefined : r.errors[0]?.code;
-  ghiSuKien(suKien, r.ok ? "thanh_cong" : lyDo === "pk_can_xac_nhan" ? "tu_choi" : "that_bai", { uid: c.uid, lyDo });
+  ghiSuKien(suKien, r.ok ? "thanh_cong" : lyDo === "pk_can_xac_nhan" ? "tu_choi" : "that_bai", { uid: c.uid, lyDo, duong: "/passkey" });
   return r;
 }
 

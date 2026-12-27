@@ -207,6 +207,7 @@ class _LoiXep(Exception):
 
 
 class handler(BaseHTTPRequestHandler):
+    DUONG = "/api/phan_bo/goi_y_chi_tieu"
     _tra = chay.handler._tra
     do_GET = chay.handler.do_GET
 

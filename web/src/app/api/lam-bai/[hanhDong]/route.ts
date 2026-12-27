@@ -3,7 +3,7 @@ import { layToken } from "@/lib/auth/phien";
 import { xuLyLamBai } from "@/lib/lam_bai/api";
 import { khoMedia } from "@/lib/media/kho";
 import { cauHinhTuMoiTruong } from "@/lib/db/rest";
-import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { ghiDauVaoSai, ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 export const dynamic = "force-dynamic";
 
@@ -22,5 +22,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ hanhDong: stri
   const token = await layToken();
   if (!token) return Response.json({ ok: false, data: null, errors: [{ code: "khong_dang_nhap", params: {} }] }, { status: 401 });
   const r = await xuLyLamBai(hanhDong, await req.text(), cfg, token, fetch, undefined, khoMedia());
+  // ASVS 16.3.3: 4xx ở đây là dữ liệu bị ứng dụng loại, trước khi hỏi cơ sở dữ liệu.
+  if ([400, 404, 413].includes(r.status)) ghiDauVaoSai("/api/lam-bai/[hanhDong]", r.body.errors[0]?.code ?? "du_lieu_sai");
   return Response.json(r.body, { status: r.status, headers: { "Cache-Control": "no-store" } });
 }

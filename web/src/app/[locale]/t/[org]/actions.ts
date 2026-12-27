@@ -5,6 +5,9 @@ import { docGioiThieu } from "@/lib/xem_truoc/du_lieu";
 import { layPhien } from "@/lib/auth/phien";
 import { phanLoai, type LoaiThuThach, type PhieuThietLap } from "@/lib/hoc_ky/loai_clb";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
+
+const DUONG = "/t/[org]";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 const soTuForm = (f: FormData, k: string): number | null => {
@@ -20,11 +23,11 @@ export async function luuPhieu(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const clubId = chuoi(f, "clubId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/t/${org}`);
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
-  if (!UUID.test(clubId)) redirect(urlVoiFlash(goc, { loi: { code: "khong_tim_thay", params: {} } }));
+  if (!UUID.test(clubId)) redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "khong_tim_thay") }));
 
   const moNhom = chuoi(f, "moNhom") === "co";
   const phieu: PhieuThietLap = {
@@ -54,7 +57,7 @@ export async function luuPhieu(f: FormData) {
 export async function tangChoAction(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/t/${org}`);
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
@@ -67,10 +70,10 @@ export async function luuGioiThieu(f: FormData) {
   const locale = chuoi(f, "locale");
   const org = chuoi(f, "org");
   const clubId = chuoi(f, "clubId");
-  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect(veTrangDau(DUONG));
   const goc = hrefCong(locale, `/t/${org}`);
   const o = docGioiThieu(f);
-  if (!o || !UUID.test(clubId)) redirect(urlVoiFlash(goc, { loi: { code: "du_lieu_sai", params: {} } }));
+  if (!o || !UUID.test(clubId)) redirect(urlVoiFlash(goc, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc("luu_gioi_thieu_clb", {
