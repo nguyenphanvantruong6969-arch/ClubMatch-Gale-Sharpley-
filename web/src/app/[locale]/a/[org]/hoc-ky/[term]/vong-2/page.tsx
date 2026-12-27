@@ -164,6 +164,7 @@ export default async function Page({ params, searchParams }: {
           <div className="hang-gap-ds">
             {coFormMo && (
               <HangGap nhom="v2-han" ten={b.giu("admin.datHan")}>
+                <p className="muted">{b.ghep((b) => b("admin.apDungKhiMo", { nut: trangThai === "dong" ? b("admin.moLai") : b("admin.mo") }))}</p>
                 <p className="field"><label htmlFor="het_han">{b.giu("admin.hanTuChon")}</label><input id="het_han" name="het_han" type="datetime-local" form="v2-mo" /></p>
               </HangGap>
             )}

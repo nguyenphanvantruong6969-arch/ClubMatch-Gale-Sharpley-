@@ -1852,6 +1852,7 @@
       "chuaChon": "Not chosen",
       "goiY": "Students see this picture beside the club name.",
       "theoTen": "Suggested from the club name. Check it, then save.",
+      "chuaLuu": "This suggested topic is not saved yet.",
       "tieuDe": "Choose club topics",
       "moTa": "Students see the topic picture beside the club name. Clubs without a topic start with one suggested from their name, so check them before saving.",
       "con": "{n, plural, one {# club has} other {# clubs have}} no topic yet.",
@@ -2549,7 +2550,8 @@
     "dem": "{n}/{tong} characters",
     "du": "All 10 characters entered.",
     "kyTuLa": "The code has only letters and digits. Check the last character you typed.",
-    "thua": "The code is longer than 10 characters. Check it again."
+    "thua": "The code is longer than 10 characters. Check it again.",
+    "chuaThamGia": "Not joined yet. Press “Join” to finish."
   },
   "thanhVien": {
     "title": "Members",
@@ -3673,6 +3675,7 @@
         "tuyChonTt": "Leaving cap: {tran}, absent: {vang}"
       },
       "datHan": "Set a deadline",
+      "apDungKhiMo": "These options are saved only when you press “{nut}”.",
       "tomTatCho": "{n} seats in {clb} clubs"
     },
     "ketQua": {
@@ -3705,6 +3708,7 @@
     "moTrang": "Choose round 2 clubs",
     "daLuuBuoi": "The list for this session is saved.",
     "chuaLuuBuoi": "No list is saved for this session yet.",
+    "doiChuaLuu": "Changes not saved yet. Press this day's button to save.",
     "luuTungBuoi": "Each session is saved on its own, so press the save button in every session.",
     "nopBuoi": "Save {buoi} list"
   },

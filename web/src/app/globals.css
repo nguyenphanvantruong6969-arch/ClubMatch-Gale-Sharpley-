@@ -552,6 +552,9 @@
   .demo-r-name { font-weight: 600; }
   .demo-edit { border-block-start: 1px solid var(--border); padding-block-start: var(--s-md); }
   .demo-edit summary { cursor: pointer; font-weight: 600; font-size: var(--fs-title); min-height: var(--tap); display: flex; align-items: center; }
+  /* SV3: `display: flex` làm mất dấu gập của trình duyệt, nên hàng này trông như một tiêu đề trống. */
+  .demo-edit summary::after { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-start: var(--s-sm); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .demo-edit[open] summary::after { transform: translateY(2px) rotate(225deg); }
   .demo-edit-list { list-style: none; margin: var(--s-md) 0; padding: 0; display: grid; gap: var(--s-md); }
   .demo-edit-row { display: grid; gap: var(--s-xs); padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .demo-edit-head { display: flex; flex-wrap: wrap; gap: var(--s-sm); align-items: center; justify-content: space-between; }

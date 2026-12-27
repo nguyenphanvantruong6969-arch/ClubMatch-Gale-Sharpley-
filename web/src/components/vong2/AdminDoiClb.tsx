@@ -116,6 +116,7 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
           <div className="hang-gap-ds">
             {duocPhep && (trangThai === null || trangThai === "dong") && (
               <HangGap nhom="dc-chon" ten={b.giu("admin.doiClb.tuyChon")} tinhTrang={b.ghep((b) => b("admin.doiClb.tuyChonTt", { vang: d.cua?.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"), tran: tranMacDinh === "" ? b("admin.doiClb.khongTran") : tranMacDinh }))}>
+                <p className="muted">{b.ghep((b) => b("admin.apDungKhiMo", { nut: trangThai === "dong" ? b("admin.moLai") : b("admin.doiClb.mo") }))}</p>
                 <p className="field"><label htmlFor="dc-het-han">{b.giu("admin.doiClb.hanTuChon")}</label><input id="dc-het-han" name="het_han" type="datetime-local" form="dc-mo" /></p>
                 <p className="check">
                   <input id="dc-cho-vang" name="cho_vang" type="checkbox" value="1" defaultChecked={!!d.cua?.cho_vang} form="dc-mo" />

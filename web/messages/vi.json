@@ -1852,6 +1852,7 @@
       "chuaChon": "Chưa chọn",
       "goiY": "Học sinh thấy hình này bên cạnh tên câu lạc bộ.",
       "theoTen": "Chủ đề được gợi ý theo tên câu lạc bộ. Hãy xem lại rồi lưu.",
+      "chuaLuu": "Chủ đề gợi ý này chưa được lưu.",
       "tieuDe": "Chọn chủ đề cho câu lạc bộ",
       "moTa": "Học sinh thấy hình của chủ đề bên cạnh tên câu lạc bộ. Câu lạc bộ chưa có chủ đề được gợi ý sẵn theo tên, vì vậy hãy xem lại trước khi lưu.",
       "con": "{n} câu lạc bộ chưa có chủ đề.",
@@ -2549,7 +2550,8 @@
     "dem": "{n}/{tong} ký tự",
     "du": "Đủ 10 ký tự.",
     "kyTuLa": "Mã chỉ gồm chữ và số. Hãy kiểm tra lại ký tự vừa nhập.",
-    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại."
+    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại.",
+    "chuaThamGia": "Chưa tham gia trường. Bấm «Tham gia» để hoàn tất."
   },
   "thanhVien": {
     "title": "Thành viên",
@@ -3673,6 +3675,7 @@
         "tuyChonTt": "Rời mỗi câu lạc bộ: {tran}, vắng: {vang}"
       },
       "datHan": "Đặt hạn nộp",
+      "apDungKhiMo": "Các tuỳ chọn này chỉ được lưu khi bấm «{nut}».",
       "tomTatCho": "{n} chỗ ở {clb} câu lạc bộ"
     },
     "ketQua": {
@@ -3705,6 +3708,7 @@
     "moTrang": "Chọn câu lạc bộ vòng 2",
     "daLuuBuoi": "Đã lưu danh sách cho buổi này.",
     "chuaLuuBuoi": "Chưa lưu danh sách cho buổi này.",
+    "doiChuaLuu": "Thay đổi chưa được lưu. Bấm nút lưu của buổi này.",
     "luuTungBuoi": "Mỗi buổi được lưu riêng, nên hãy bấm nút lưu ở từng buổi.",
     "nopBuoi": "Lưu danh sách {buoi}"
   },
