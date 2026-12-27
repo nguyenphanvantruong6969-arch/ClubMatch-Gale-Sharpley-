@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { goiCoNhatKy } from "../src/lib/bao_mat/goi_co_nhat_ky";
+import { goiCoNhatKy, TRAN_MOI_GIO } from "../src/lib/bao_mat/goi_co_nhat_ky";
 import { Rest } from "../src/lib/db/rest";
 
 const UID = "00000000-0000-0000-0000-000000000001";
@@ -57,6 +57,19 @@ describe("AV1: lời gọi dữ liệu bị từ chối được ghi (ASVS 16.3.
     expect(g).not.toHaveBeenCalled();
     await rest(tuChoi("danh_sach_co_loi", { loi_dong: "x".repeat(10_000) })).rpc("y", {});
     expect(dong(g)).toEqual([expect.objectContaining({ ly_do: "danh_sach_co_loi" })]);
+  });
+
+  it("gọi sai liên tục: ghi đến trần mỗi giờ rồi một dòng bo_bot, giờ sau ghi lại", async () => {
+    vi.useFakeTimers({ now: new Date("2030-01-01T00:00:00Z") });
+    const g = nghe();
+    const r = rest(tra("{}", 403));
+    for (let i = 0; i < TRAN_MOI_GIO + 20; i++) await r.select("term");
+    expect(dong(g)).toHaveLength(TRAN_MOI_GIO + 1);
+    expect(dong(g).at(-1)).toMatchObject({ ly_do: "bo_bot", uid: UID });
+    vi.setSystemTime(new Date("2030-01-01T01:00:00Z"));
+    await r.select("term");
+    expect(dong(g)).toHaveLength(TRAN_MOI_GIO + 2);
+    vi.useRealTimers();
   });
 
   it("mọi chỗ tạo Rest trong ứng dụng đều ghi lần từ chối", () => {

@@ -10,6 +10,23 @@ const CHUA_CO = new Set(["chua_cong_bo", "chua_chon_lan_xep", "chua_gan_lop"]);
 /** Kết quả `{ok:false}` của hàm SQL: jsonb luôn in khoá `ok` trước, nên khỏi phân tích phản hồi thành công. */
 const TU_CHOI = /^\s*\{\s*"ok"\s*:\s*false\b/;
 
+/** Trần số dòng mỗi người mỗi giờ (trong một tiến trình máy chủ), để gọi sai liên tục không làm ngập nhật ký. */
+export const TRAN_MOI_GIO = 30;
+let gio = 0;
+const dem = new Map<string, number>();
+
+/** true nếu còn được ghi. Dòng cuối trước khi im mang mã `bo_bot`. */
+function conDuoc(ai: string): "ghi" | "bo_bot" | "thoi" {
+  const bayGio = Math.floor(Date.now() / 3_600_000);
+  if (bayGio !== gio) {
+    gio = bayGio;
+    dem.clear();
+  }
+  const n = (dem.get(ai) ?? 0) + 1;
+  dem.set(ai, n);
+  return n <= TRAN_MOI_GIO ? "ghi" : n === TRAN_MOI_GIO + 1 ? "bo_bot" : "thoi";
+}
+
 /** `sub` của token trong header (chỉ để ghi ai gọi; `ghiSuKien` bỏ giá trị không phải uuid). */
 function nguoiGoi(headers: HeadersInit | undefined): string | undefined {
   const token = new Headers(headers).get("authorization")?.split(" ")[1];
@@ -28,7 +45,8 @@ async function xet(url: string, method: string, res: Response, headers: HeadersI
     } catch {
       // Token sai dạng: vẫn ghi sự kiện, không có người gọi.
     }
-    ghiSuKien(su, "tu_choi", { uid, duong, lyDo });
+    const duocGhi = conDuoc(uid ?? "");
+    if (duocGhi !== "thoi") ghiSuKien(su, "tu_choi", { uid, duong, lyDo: duocGhi === "bo_bot" ? "bo_bot" : lyDo });
   };
   if (res.status === 401 || res.status === 403) return ghi("phan_quyen", res.status === 401 ? "khong_dang_nhap" : "khong_du_quyen");
   if (res.status === 400 || res.status === 409 || res.status === 422) return ghi("tu_choi_du_lieu", "du_lieu_sai");
