@@ -5,7 +5,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import XacNhan from "@/components/passkey/XacNhan";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
-import { layToken } from "@/lib/auth/phien";
+import { layPhien, layToken } from "@/lib/auth/phien";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { nguCanhXacNhan } from "@/lib/passkey/phien";
 import { docTrangThai } from "@/lib/passkey/xu_ly";
@@ -25,8 +25,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const dich = safeNextPath(typeof ve === "string" ? ve : null, "/");
   const c = await nguCanhXacNhan();
   const t = c ? await docTrangThai(c) : null;
-  if (t?.data && (!t.data.bat_buoc || t.data.da_xac_nhan)) chuyen(dich);
-  return <Than coKhoa={t?.data ? t.data.khoa.length > 0 : null} ve={dich} />;
+  // Máy chủ thấy đã xác nhận mà lời gọi mang token vẫn bị từ chối (bằng chứng không tới được CSDL) thì dừng ở đây với câu lỗi,
+  // không đẩy đi rồi bị đẩy về mãi.
+  const ket = !!t?.data?.bat_buoc && t.data.da_xac_nhan && (await conBiGiu());
+  if (t?.data && !ket && (!t.data.bat_buoc || t.data.da_xac_nhan)) chuyen(dich);
+  return <Than coKhoa={t?.data && !ket ? t.data.khoa.length > 0 : null} ve={dich} />;
+}
+
+async function conBiGiu(): Promise<boolean> {
+  const p = await layPhien();
+  return !("loi" in p) && (await p.rest.rpc("is_platform_admin", {})).errors[0]?.code === "can_buoc_hai";
 }
 
 function Than({ coKhoa, ve }: { coKhoa: boolean | null; ve: string }) {

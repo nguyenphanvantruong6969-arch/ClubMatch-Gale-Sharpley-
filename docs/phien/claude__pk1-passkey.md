@@ -16,14 +16,16 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 - The four review points are in: cost table in the PR, `ve` accepted only as one string, retry on `/confirm`, a
   required Neon check before any switch. Passkey events are logged with `ghiSuKien`.
 - Tests: web 2019 and `kiem_nhanh.py` passed on `d303333`; database suite 2812 passed just before the last main merge.
-- A fresh lot 2 checker (subagent, told never to use `psql` or `rm -rf`) is running; no findings yet.
-- The planning session was told not to merge #233 until that checker reports.
+- Lot 2 checker reported: no first-factor bypass; two lock-out defects and the confirm loop risk fixed (sign-in page,
+  `chanChuaDongY` sends held sessions to `/confirm`, `/confirm` probes with the user token). Web 2021 passed.
+  Not changed: sign-out keeps the proof when `PASSKEY_BAT` is off (the proof is useless once the cookie is gone);
+  `/parent`, `/notifications`, `/register-school` do not redirect by themselves (the header link leads to `/confirm`).
 - Neon test branch `thu-pk1-passkey` not created (branch limit). `br-bold-block-bia5dyiw` expires 11:30Z.
 - Nothing of PK1 has run on main Neon.
 
 ## Next steps
 1. Read notifications; check CI of #233.
-2. When the checker reports: fix real findings (two rounds at most), one push, tell the planning session.
+2. When CI is green, tell the planning session; it merges.
 3. After 11:30Z (scheduled check at 11:39Z): create the Neon branch with an expiry of 7 days or less, check the branch id
    before every write, apply both migrations, try the Data API with made-up accounts and no real email: does the
    `x-cm-buoc-hai` header reach `app.uid()`, and does the refusal arrive as `message: can_buoc_hai`? Write the result in

@@ -78,3 +78,25 @@ describe("PK1: nhật ký sự kiện passkey", () => {
     ghi.mockRestore();
   });
 });
+
+describe("PK1: cổng chung của các trang đưa phiên bị giữ tới trang xác nhận", () => {
+  it.each([
+    ["câu đọc đồng ý bị từ chối", { ok: false, data: null, errors: [{ code: "can_buoc_hai" }] }, "/confirm"],
+    ["chưa có dòng đồng ý nhưng đang bị giữ", { ok: true, data: [], errors: [] }, "/confirm"],
+  ])("%s", async (_, doc, dich) => {
+    const di: string[] = [];
+    vi.resetModules();
+    vi.doMock("@/i18n/navigation", () => ({ redirect: (x: { href: string | { pathname: string } }) => {
+      di.push(typeof x.href === "string" ? x.href : x.href.pathname);
+      throw new Error("CHUYEN");
+    } }));
+    vi.doMock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ get: () => undefined, getAll: () => [] }) }));
+    vi.doMock("@/lib/auth/phien", () => ({ layPhien: async () => ({ uid: "u", rest: {
+      select: async () => doc,
+      rpc: async () => ({ ok: false, data: null, errors: [{ code: "can_buoc_hai" }] }),
+    } }) }));
+    const { chanChuaDongY } = await import("@/lib/dong_y/chan");
+    await expect(chanChuaDongY("vi")).rejects.toThrow("CHUYEN");
+    expect(di).toEqual([dich]);
+  });
+});
