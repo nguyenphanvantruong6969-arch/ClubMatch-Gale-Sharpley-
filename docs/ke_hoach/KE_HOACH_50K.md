@@ -103,3 +103,21 @@ Tổng thô: khoảng 50 đến 150 USD trong tháng mở đăng ký. Đây khô
 - https://help.brevo.com/hc/en-us/articles/208580669
 - https://posthog.com/pricing
 - https://web.dev/articles/defining-core-web-vitals-thresholds
+
+## 9. Phương án miễn phí và mã nguồn mở (nghiên cứu ngày 27/12/2026)
+
+Không tìm thấy gói miễn phí nào chắc chắn chịu được 50.000 người cùng lúc.
+
+| Phương án | Tiền | Điểm mạnh | Điểm yếu |
+|---|---|---|---|
+| A. Giữ như hiện tại | 0 | Không phải chuyển | Không đủ cho 50.000; Vercel Hobby chỉ cho dùng cá nhân |
+| B. Tự vận hành trên Oracle Always Free (2 OCPU, 12 GB, 200 GB, 10 TB ra mỗi tháng), Cloudflare Free đứng trước | 0 | Mã nguồn mở, không giới hạn số lần gọi | Một máy, không dự phòng; phải chuyển mã; tự lo vá lỗi và sao lưu; máy nhàn rỗi có thể bị thu hồi |
+| C. Trả phí một tháng khi mở đăng ký | khoảng 50 đến 150 USD | Ít việc nhất | Có phí |
+
+Phần cần chuyển cho phương án B: Neon Auth sang Better Auth tự chạy; Data API sang PostgREST; `@neondatabase/serverless` sang `pg`; Vercel Blob sang lưu tệp khác; hàm Python và cron sang dịch vụ trên máy.
+
+Ước tính thô, chưa đo: nếu mỗi lượt dựng trang tốn 50 ms CPU thì 2 lõi dựng khoảng 40 trang mỗi giây, 50.000 lượt mất khoảng 21 phút. Phương án B chỉ hợp khi mở đăng ký theo đợt.
+
+Chương trình tài trợ: Neon Open Source cần giấy phép được OSI công nhận và GitHub Sponsors; kho này chưa có tệp giấy phép. Vercel Open Source đang đóng đơn.
+
+Nguồn: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm , https://developers.cloudflare.com/workers/platform/limits/ , https://supabase.com/pricing , https://neon.com/programs/open-source , https://vercel.com/open-source-program
