@@ -6,6 +6,13 @@
 - `so_nhap.py` (`giu_o_la_chu`), `so_excel.py`, `fa_bien_ban.py`, `api_dang_ky_excel.py`, `mau_forms_thi_clb/{so_de_thi,tao_mau_forms}.py`.
 - Tests: `tests/test_av2_o_cong_thuc.py`.
 
+## 2026-12-27 — AV2 (web): đăng nhập lại trước thao tác rất nhạy cảm (ASVS 7.4.3, 7.5.1, 7.5.3)
+
+- Quá 60 phút từ lúc đăng nhập thì phải đăng nhập lại mới được: yêu cầu xoá dữ liệu học sinh, phát hay cấp lại mã đăng nhập, tạo mã mời cho phụ trách và chủ nhiệm, đặt tên miền tự duyệt, đóng phiên của người khác, duyệt trường, mở khoá khẩn, chế độ chỉ đọc. Gắn Google và thêm passkey đầu tiên: quá 15 phút.
+- Gắn Google hoặc đổi passkey xong có lời mời kèm liên kết tới trang Phiên đang mở. Câu chữ mới ở vi và en.
+- `web/src/lib/auth/vua_dang_nhap.ts`, các `actions.ts` liên quan, `web/src/components/{hoc_ky/Flash,vao/GoiYGan,passkey/Passkey}.tsx`, `docs/bao_mat/PHAN_QUYEN.md`.
+- Tests: `web/tests/av2c_dang_nhap_lai.test.ts`.
+
 ## 2026-12-27 — AV2 (web): đóng kín khi lỗi, soát lại bảng ASVS
 
 - Trang cổng đang mở tự che nội dung đúng lúc phiên hết hạn, kể cả khi mất kết nối (14.3.1). Không đọc được dữ liệu đồng ý thì dừng ở trang thử lại thay vì cho qua (16.5.3).

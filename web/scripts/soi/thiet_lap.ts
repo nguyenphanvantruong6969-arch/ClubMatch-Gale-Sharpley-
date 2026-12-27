@@ -14,6 +14,7 @@ vi.mock("next-intl/server", () => ({
   },
 }));
 vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: kho().rest, uid: "u", token: "t" }) }));
+vi.mock("@/lib/auth/vua_dang_nhap", () => ({ chanPhienCu: async () => null }));
 vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => {} }));
 

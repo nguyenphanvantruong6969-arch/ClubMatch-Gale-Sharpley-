@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
+import { chanPhienCu } from "@/lib/auth/vua_dang_nhap";
 import type { Kq, Loi, Rest } from "@/lib/db/rest";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { datLopChuNhiem, tachLop, TOI_DA_LOP } from "@/lib/chu_nhiem/du_lieu";
@@ -14,6 +15,7 @@ import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
 const DUONG = "/a/[org]/thanh-vien";
 
 type F = FormData;
+const VAI_CAN_BO = new Set<VaiMoi>(["club_staff", "homeroom"]);
 const chuoi = (f: F, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 const e = (code: string): Loi => loiDauVao(DUONG, code);
 
@@ -53,6 +55,9 @@ export async function taoMaAction(f: F) {
     const ngay = Number(chuoi(f, "ngay") || "0");
     if (!VAI_MOI.includes(vai)) return e("du_lieu_sai");
     if (!Number.isInteger(luot) || luot < 1 || luot > 100000) return e("so_luot_sai");
+    // Mã cho người của trường mở quyền xem dữ liệu học sinh; mã cho học sinh và phụ huynh thì không.
+    const cu = VAI_CAN_BO.has(vai) ? await chanPhienCu(DUONG) : null;
+    if (cu) return cu;
     return taoMaMoi(rest, orgId, uid, vai, luot, hetHanSau(ngay));
   }, "tvDaTaoMa");
 }
@@ -66,6 +71,8 @@ export async function xoaMaAction(f: F) {
 
 export async function luuTenMienAction(f: F) {
   await chay(f, async (rest, _u, orgId) => {
+    const cu = await chanPhienCu(DUONG);
+    if (cu) return cu;
     return luuTenMien(rest, orgId, chuanHoaTenMien(chuoi(f, "ten_mien")));
   }, "tvDaLuuTenMien");
 }
@@ -110,6 +117,8 @@ export async function dongPhienAction(f: F) {
   if (caTruong ? chuoi(f, "hieu") !== "1" : !ai) redirect(urlVoiFlash(goc, { loi: e("du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh") }));
+  const cu = await chanPhienCu(DUONG);
+  if (cu) redirect(urlVoiFlash(goc, { loi: cu }));
   const r = await p.rest.rpc<{ so: number }>("dong_phien_truong", { p_org: orgId, p_pham_vi: caTruong ? "ca_truong" : "mot_nguoi", p_ai: caTruong ? null : ai });
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daDongPhien", params: { so: r.data?.so ?? 0 } }) : urlVoiFlash(goc, { loi: r.errors[0] ?? e("loi_chung") }));
 }
