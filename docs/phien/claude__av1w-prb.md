@@ -1,7 +1,7 @@
 # Bàn giao nhánh claude/av1w-prb (AV1, PR B)
 
 ## Đã làm
-- Bốn migration `20261230120000` (hạn mức tệp), `130000` (báo cấp lại mã), `140000` (đóng phiên), `150000` (nhịp thao tác); test `tests/test_av1_prb.py`.
+- Bốn migration `20261229180000` (hạn mức tệp), `20261229190000` (báo cấp lại mã), `20261229200000` (đóng phiên), `20261229210000` (nhịp thao tác); test `tests/test_av1_prb.py`.
 - Web: kiểm hạn mức khi xác nhận tệp, thư `cap_lai_ma` trong cron, mục "Phiên đăng nhập" ở trang Thành viên, kiểm nhịp trước ba loại thao tác; test `web/tests/av1w_prb.test.ts`.
 - Mọi lời gọi hàm mới đều chạy tiếp như cũ khi cơ sở dữ liệu chưa có hàm.
 - Đã xem trang Thành viên ở 360 và 1280 px (dữ liệu giả): không tràn ngang.

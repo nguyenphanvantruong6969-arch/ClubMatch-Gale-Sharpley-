@@ -6,7 +6,7 @@
 - Cấp lại mã đăng nhập thì chủ tài khoản nhận thông báo và thư.
 - Trang Thành viên: quản trị trường đóng phiên của một người hoặc cả trường, có ghi nhật ký.
 - Phản hồi, khảo sát, đăng ký sự kiện, thông báo đẩy: tối đa 60 lần mỗi người mỗi giờ cho mỗi việc.
-- Bốn migration `20261230120000` đến `20261230150000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
+- Bốn migration `20261229180000` đến `20261229210000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
 - Tests: `tests/test_av1_prb.py`, `web/tests/av1w_prb.test.ts`.
 
 ## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
