@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — BT4 (web): chân trang mới
+
+- Chân trang: dấu hiệu và một câu bên trái; bốn cột có tên (Tìm hiểu, Vào hệ thống, Dự án, Pháp lý), chỉ liên kết tới trang đang có; vạch mảnh, dòng bản quyền; dải đồi bằng màu của ClubMatch có hạt mịn (`public/hat.png`, tự sinh), đổi theo sáng / đêm.
+- Trong cổng và các trang làm việc: chỉ còn cột pháp lý và dòng cuối.
+- Không thêm gói, không nút mạng xã hội. Không migration.
+- `web/src/components/{SiteFooter,CanhDoi}.tsx`, `web/src/i18n/routes.ts` (`FOOTER_COT`), `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/gg1_chung.test.ts`, `web/scripts/kiem-doi-ngon-ngu.mjs`, `web/scripts/kiem-trang-cong.mjs`.
+
 ## 2026-12-27 — BT3 (web): điều hướng gọn hơn
 
 - Trong cổng, đầu trang không còn các mục giới thiệu web và nút «Trang chính»; logo đưa về trang chính của cổng. Đăng xuất hiện ngay, không chờ hỏi phiên.

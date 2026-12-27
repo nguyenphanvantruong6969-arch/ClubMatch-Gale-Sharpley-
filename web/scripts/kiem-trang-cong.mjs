@@ -218,6 +218,10 @@ async function bangTrinhDuyet() {
       const bo = (o) => JSON.stringify({ ...o, mau: 0 });
       can(truoc.length === 3 && truoc.every((o, i) => o.rong === 32 && o.ten > o.hinh + 32 && bo(o) === bo(truoc[0]) && bo(o) === bo(sau[i])) && sau[0].mau !== sau[1].mau && truoc[0].mau === sau[1].mau && await tran(k.p) <= 0,
         `[${ten}] trang chủ, thử làm học sinh: ba hình thẳng cột, chọn chỉ đổi màu (${JSON.stringify(sau[0])})`);
+      // BT4: chân trang chia cột, có dải đồi, không tràn ngang.
+      can(await k.p.locator("footer .chan-muc").count() === 4 && await k.p.locator("footer .chan-canh").isVisible() && await tran(k.p) <= 0, `[${ten}] trang chủ: chân trang bốn cột và dải đồi, không tràn`);
+      if (anh) await k.p.locator("footer").screenshot({ path: join(anh, `bt4-chan-trang_${rong}_${lang}.png`) });
+      if (anh) await k.p.screenshot({ path: join(anh, `bt3-trang-chu-dau_${rong}_${lang}.png`) });
       if (anh) await k.p.locator(".mp-hs").screenshot({ path: join(anh, `bt1-trang-chu_${rong}_${lang}.png`) });
       await k.xong();
       const g = await vao("teacher.PRECHECK");

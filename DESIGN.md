@@ -755,6 +755,9 @@ order), a side menu for students, a dark or gradient banner, headlines that fade
 **Where the destination icons are (BT2).** Portal tabs, link rows, the menu on phones and the three ways in on the home page. Path data is in
 `web/src/lib/giao_dien/hinh_di.ts` (regular, plus fill for the current tab), one picture for one destination. A bar with three tabs drops its pictures below 26rem.
 
+**The footer (BT4, Truong's example).** Brand and one line on the left, four named columns, a thin rule, then a band of hills in our own colors
+(`components/CanhDoi.tsx` with a fine grain). It is the one place with scenery: text never sits on the hills, and working pages show only the legal links.
+
 **Where no icon goes.** The benefit boxes on the home page stay without icons (PX14), and "no identical icon-card grids" (section 6) stands. Club tiles are the one exception, because clubs to choose from are truly
 equal (H10).
 

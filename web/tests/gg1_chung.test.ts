@@ -23,9 +23,9 @@ const THAN_MAT = /(?<![\wÀ-ỹ{])(bạn|mình|thầy|anh chị|con(?! số)|em|
 const boThuatNgu = (s: string) => s.replace(/trẻ em/gi, "").replaceAll("{em}", "").replaceAll("{con}", "");
 
 describe("GG1: không eyebrow", () => {
-  it("chỉ chân trang còn dùng .eyebrow", () => {
+  it("không nơi nào còn dùng .eyebrow (BT4: chân trang đã bỏ)", () => {
     const con = tep("src", /\.tsx$/).filter((p) => /className="[^"]*\beyebrow\b/.test(doc(p)));
-    expect(con).toEqual(["src/components/SiteFooter.tsx"]);
+    expect(con).toEqual([]);
   });
 });
 

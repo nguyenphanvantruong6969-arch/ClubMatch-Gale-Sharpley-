@@ -47,7 +47,20 @@
       "/privacy": "Privacy",
       "/terms": "Terms",
       "/contact": "Contact",
-      "/research": "Research"
+      "/research": "Research",
+      "/how-it-works": "How it works",
+      "/demo": "Try the demo",
+      "/faq": "FAQ",
+      "/sign-in": "Sign in",
+      "/vao": "Sign in with a personal code",
+      "/parent": "Parent page",
+      "/register-school": "Register a new school"
+    },
+    "cot": {
+      "timHieu": "Learn",
+      "vao": "Get in",
+      "duAn": "Project",
+      "phapLy": "Legal"
     }
   },
   "meta": {
