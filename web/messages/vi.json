@@ -918,7 +918,7 @@
       "nhomViDu": "Ví dụ: Đội tuyển Toán",
       "clbViDu": "Ví dụ: Bóng rổ",
       "daDongPhien": "Đã đóng {so} phiên đăng nhập.",
-      "daLuuChuDe": "Đã lưu chủ đề của các câu lạc bộ. Học sinh thấy hình mới khi mở lại trang.",
+      "daLuuChuDe": "Đã lưu biểu tượng của các câu lạc bộ. Học sinh thấy biểu tượng mới khi mở lại trang.",
       "nhomTheoDoi": "Theo dõi",
       "nhomThietLap": "Thiết lập"
     },
@@ -1846,12 +1846,12 @@
     },
     "toiDangXuat": "Tới trang đăng xuất",
     "chuDe": {
-      "nhan": "Chủ đề",
+      "nhan": "Biểu tượng",
       "chuaChon": "Chưa chọn",
       "chuaLuu": "Chưa lưu",
-      "tieuDe": "Chọn chủ đề cho câu lạc bộ",
-      "con": "{n} câu lạc bộ chưa có chủ đề.",
-      "luu": "Lưu chủ đề",
+      "tieuDe": "Chọn biểu tượng cho câu lạc bộ",
+      "con": "{n} câu lạc bộ chưa có biểu tượng.",
+      "luu": "Lưu biểu tượng",
       "ten": {
         "robot": "Robot",
         "lap_trinh": "Lập trình",
@@ -1875,7 +1875,7 @@
         "nau_an": "Nấu ăn",
         "lam_vuon": "Làm vườn",
         "tinh_nguyen": "Tình nguyện",
-        "khac": "Chủ đề khác"
+        "khac": "Biểu tượng khác"
       }
     }
   },
@@ -3294,7 +3294,7 @@
       "bat_buoc_hai": "Bật bước xác nhận thứ hai",
       "tat_buoc_hai": "Tắt bước xác nhận thứ hai",
       "cap_ma_passkey": "Cấp mã đăng ký passkey",
-      "dat_chu_de_clb": "Chọn chủ đề câu lạc bộ",
+      "dat_chu_de_clb": "Chọn biểu tượng câu lạc bộ",
       "dat_lai_passkey": "Đặt lại passkey"
     },
     "doiTuong": {
@@ -3338,7 +3338,7 @@
       "che_do": "Cách phát mã",
       "cho_vang": "Cho học sinh mất chỗ do vắng được xin",
       "class_name": "Lớp",
-      "chu_de": "Chủ đề",
+      "chu_de": "Biểu tượng",
       "clb_con_cho": "Số câu lạc bộ còn chỗ",
       "closes_at": "Lúc đóng",
       "club_id": "Câu lạc bộ",

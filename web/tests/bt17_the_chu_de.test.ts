@@ -2,6 +2,8 @@
 import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
+import en from "../messages/en.json";
+import vi from "../messages/vi.json";
 import ChonChuDe from "../src/components/xem_truoc/ChonChuDe";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -34,5 +36,11 @@ describe("BT17: mỗi câu lạc bộ một thẻ, hình đi cùng tên", () => 
     act(() => { o.value = ""; o.dispatchEvent(new Event("change", { bubbles: true })); });
     expect(chu.className).toBe("chip cd-an");
     expect(o.hasAttribute("aria-describedby")).toBe(false);
+  });
+  it("chữ trên trang gọi là biểu tượng, không gọi là chủ đề, ở cả hai thứ tiếng (Truong 27/12)", () => {
+    expect(vi.hocKy.chuDe.tieuDe).toBe("Chọn biểu tượng cho câu lạc bộ");
+    const chu = (m: typeof vi) => JSON.stringify([m.hocKy.chuDe, m.hocKy.chiTiet.daLuuChuDe, m.nhatKy.hanhDong.dat_chu_de_clb, m.nhatKy.cot.chu_de], (k, v) => v);
+    expect(chu(vi)).not.toMatch(/[Cc]hủ đề/);
+    expect(Object.values(en.hocKy.chuDe).filter((v) => typeof v === "string").join(" ")).not.toMatch(/topic/i);
   });
 });
