@@ -118,7 +118,6 @@ export default async function Page({ params, searchParams }: {
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky/${term}`)}>← {h.data.name}</LienKet>
       <div className="page-head">
         <h1>{t.giu("phanBo.tieuDe")}</h1>
-        <p className="lede">{t.giu("phanBo.moTa")}</p>
       </div>
       <FlashView flash={flash} t={tt} coMa={coMa} />
       {daCongBo ? <ThongBao loai="info" tieuDe={t.giu("phanBo.daCongBo")} /> : !xepDuoc && <ThongBao loai="info" tieuDe={t.giu("phanBo.chuaDenLuc")} />}

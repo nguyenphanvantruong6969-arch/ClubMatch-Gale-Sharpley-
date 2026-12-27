@@ -1248,7 +1248,6 @@
     "tienDo": {
       "tieuDe": "Registration progress",
       "moNut": "View progress",
-      "moTa": "This page only shows whether students have submitted, not what they chose.",
       "chuaMo": "Registration has not opened, so there is no data yet.",
       "tong": "{nop} of {tong} students submitted",
       "lop": "Class",
@@ -1263,7 +1262,6 @@
     "phanBo": {
       "tieuDe": "Club allocation",
       "moNut": "Open allocation",
-      "moTa": "Run trials, compare them and choose one to publish. The method is Gale–Shapley with priorities, the same as the school PC software.",
       "chuaDenLuc": "You can allocate only after registration closes and before results are published.",
       "daCongBo": "Results are published, so the chosen run can no longer change.",
       "hatGiong": "The lottery seed is {seed} and is locked for the whole term, so the same data always gives the same result.",
@@ -1380,7 +1378,6 @@
         "bocTham": "Needed the lottery: {v}",
         "nhoBocTham": "Got in through the lottery: {v}"
       },
-      "giaiThichBocTham": "The lottery is only used when students tie on score and priority. Lottery numbers are locked before allocation, so a rerun gives the same result.",
       "theoHang": "By choice",
       "theoBuoi": "By session",
       "theoLop": "By class",
@@ -1405,7 +1402,6 @@
     },
     "lich": {
       "tieuDe": "Club calendar",
-      "lede": "After publishing, students and teachers can add this schedule to their phones.",
       "lienKetMoTa": "Set dates, weekdays and times so students and teachers can add them to Google Calendar, Apple Calendar or Outlook.",
       "moTrang": "Set the club calendar",
       "chuaCoBuoi": "This term has no sessions yet.",
@@ -1480,7 +1476,6 @@
     },
     "goiYChiTieu": {
       "tieuDe": "Seat suggestions",
-      "lede": "This page suggests how seats could move between clubs next term. The school decides, and nothing here changes any seats.",
       "lienKetMoTa": "Suggested seat moves between clubs for next term, based on this term's choices.",
       "moTrang": "Open seat suggestions",
       "chuaCongBo": "Suggestions are available once results are published.",
@@ -2565,7 +2560,6 @@
     "dsTitle": "Student list",
     "dsDem": "{tong} students imported, {vao} have signed in.",
     "dsChuaCo": "No list imported yet.",
-    "dsMoTa": "Anyone on the list joins by signing in with that exact email, with no invite code or approval.",
     "dsNhapNut": "Import from a CSV file",
     "maTitle": "Invite codes",
     "maMoTa": "People on the list or using a school email join straight away, while anyone else waits for approval.",
@@ -3490,7 +3484,6 @@
   },
   "bs4": {
     "tieuDe": "Term comparison",
-    "lede": "Published terms side by side: share placed in first choice, in the first two choices, unplaced, decided by lottery, satisfaction, appeals and demand per club.",
     "lienKet": "Term comparison",
     "lienKetMoTa": "See the published terms side by side, metric by metric.",
     "veHocKy": "Back to terms",

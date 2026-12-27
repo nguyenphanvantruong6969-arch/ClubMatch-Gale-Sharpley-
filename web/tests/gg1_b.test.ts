@@ -174,7 +174,7 @@ describe("GG1 đổi chỗ, công bằng, tình hình", () => {
       { cong_bang: { run: { id: id(9), created_at: "2026-12-01T00:00:00Z", chosen: true }, tong: { ...d, vao_nho_boc_tham: 1, so_em: 10 }, theo_hang: [{ rank: 1, n: 6 }], theo_buoi: [{ ...d, label: "Thứ Ba" }], theo_lop: [{ lop: "12B", n: 3, an: true }] } });
     const h = await dung(CongBang);
     const v = thay(h);
-    for (const s of ['id="cb-tong"', 'id="cb-hang"', 'id="cb-buoi"', 'id="cb-lop"', viMsg.hocKy.congBang.giaiThichBocTham]) expect(v).toContain(s);
+    for (const s of ['id="cb-tong"', 'id="cb-hang"', 'id="cb-buoi"', 'id="cb-lop"']) expect(v).toContain(s);
     expect(v).not.toContain(`?lan=${id(10)}`);
     expect(h).toContain(`?lan=${id(10)}`);
     expect(v).toContain("(60%)");

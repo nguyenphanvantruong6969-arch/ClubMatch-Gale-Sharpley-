@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — BT18 (web): bớt chữ giải thích ở trang quản trị
+
+- Bỏ bảy câu chỉ giải thích trang hay cách hệ thống chạy: gợi ý chỉ tiêu, lịch sinh hoạt, xếp thử, tiến độ nộp phiếu, so sánh học kỳ, giải thích bốc thăm ở trang công bằng, danh sách học sinh.
+- Giữ mọi câu nói hệ quả, hạn, cách nhập, riêng tư và chỗ trống. Trang nhật ký chưa đụng vì PR 266 đang viết lại.
+- `web/src/app/[locale]/a/[org]/…`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/gg1_b.test.ts`.
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).
