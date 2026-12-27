@@ -55,7 +55,7 @@ jobs:
           umask 077
           # Chuoi ket noi di qua bien PG* (khong nam tren dong lenh, khong hien trong danh sach tien trinh).
           pg_dump --version
-          python .github/sao_luu_kiem.py --voi-pg NGUON -- pg_dump --format=custom --compress=9 --no-owner --file=csdl.dump
+          python .github/sao_luu_kiem.py --kiem-chung-chi --voi-pg NGUON -- pg_dump --format=custom --compress=9 --no-owner --file=csdl.dump
           pg_restore --list csdl.dump > /dev/null
           ls -l csdl.dump
       - name: Thu khoi phuc vao Postgres sach
@@ -78,7 +78,7 @@ jobs:
           echo "So loi pg_restore: $(grep -c 'error:' khoi_phuc.log || true)"
           grep 'error:' khoi_phuc.log | head -20 || true
       - name: So sanh bang va so dong
-        run: python .github/sao_luu_kiem.py --nguon-env NGUON --dich-env DICH
+        run: python .github/sao_luu_kiem.py --kiem-chung-chi --nguon-env NGUON --dich-env DICH
       - name: Ma hoa
         run: |
           umask 077

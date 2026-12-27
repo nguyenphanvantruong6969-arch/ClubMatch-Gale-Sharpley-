@@ -6,6 +6,7 @@ import { UUID } from "../portal/dieu_huong";
 import { Rest, type CauHinhRest, type Loi } from "../db/rest";
 import { nhapDiemCsv } from "./cham_diem";
 import { TOI_DA_DONG_CSV, type DongCsv } from "./diem";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 export const TOI_DA_THAN_CSV = 1_200_000;
 interface Kq { status: number; body: { ok: boolean; data: unknown; errors: Loi[] } }
@@ -31,7 +32,7 @@ export async function xuLyNhapDiem(than: string, cfg: CauHinhRest, token: string
     if (code === null || club === null || score === null || typeof line !== "number" || !Number.isInteger(line) || line < 0) return loi(400, "csv_khong_hop_le");
     rows.push({ line, student_code: code, club, score });
   }
-  const r = await nhapDiemCsv(new Rest(cfg, token, goi), b.term, rows, b.commit);
+  const r = await nhapDiemCsv(new Rest(cfg, token, goiCoNhatKy(goi)), b.term, rows, b.commit);
   const ma = r.errors[0]?.code;
   if (ma === "khong_dang_nhap") return { status: 401, body: { ok: false, data: r.data, errors: r.errors } };
   if (ma === "khong_ket_noi") return { status: 503, body: { ok: false, data: r.data, errors: r.errors } };

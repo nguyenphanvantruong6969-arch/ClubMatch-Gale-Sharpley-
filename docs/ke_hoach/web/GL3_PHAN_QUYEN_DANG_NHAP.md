@@ -23,8 +23,8 @@ Nguồn: `get_neon_auth_config` và https://neon.com/docs/auth/production-checkl
 - Học sinh không dùng đăng ký email: họ vào bằng mã cá nhân (người dùng «bóng», MD4), email tổng hợp không đoán được.
 - Vì thế rủi ro của «đăng ký mở» thấp. Nhưng SMTP dùng chung bị giới hạn tần suất là rủi ro vận hành thật: 800 học sinh hiếm khi dùng email, nhưng giáo viên và quản trị đăng nhập bằng mã OTP qua email này, nên lúc cao điểm thư OTP có thể chậm hoặc rớt. Đây là lý do nên đặt SMTP riêng.
 
-## Giới hạn tần suất chưa đo
-- Ngưỡng giới hạn của Neon Auth cho `/sign-in/email-otp` và `/email-otp/send-verification-otp` chưa đo (MD4A ghi điều này cho `/sign-in/email`). Giới hạn riêng của ứng dụng chỉ bọc đường vào bằng mã (`md4_vao`), không bọc đường OTP của giáo viên/quản trị. SMTP riêng (có hạn mức cao hơn) giảm nhẹ việc này.
+## Giới hạn tần suất
+Giới hạn của chính dịch vụ đăng nhập (Neon Auth) nằm một phần ngoài tầm kiểm soát của dự án: xem ASVS 6.3.1.
 
 ## Cần Truong
 1. Trong Neon Console → Settings → Better Auth: tắt Allow Localhost, đặt SMTP riêng, đặt tên ứng dụng, dán OAuth Google riêng.

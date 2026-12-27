@@ -1,4 +1,6 @@
 // AV1 (ASVS 3.4.7): nơi trình duyệt gửi báo cáo vi phạm CSP. Ai cũng gọi được, nên chỉ đọc ít và chỉ ghi phần vô hại.
+import { ghiCsp } from "@/lib/bao_mat/nhat_ky_bao_mat";
+
 export const dynamic = "force-dynamic";
 
 const TOI_DA = 8192;
@@ -30,7 +32,7 @@ export async function POST(req: Request) {
     const chan = String(r["blocked-uri"] ?? "");
     let goc = /^[a-z-]{1,20}$/.test(chan) ? chan : "";
     if (!goc) goc = new URL(chan).origin.slice(0, 120);
-    console.warn(`csp: ${chiThi} ${goc}`);
+    ghiCsp(chiThi, goc);
   } catch {
     // báo cáo hỏng: bỏ qua
   }

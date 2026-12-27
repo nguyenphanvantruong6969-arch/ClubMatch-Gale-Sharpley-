@@ -5,6 +5,7 @@
  */
 import { Rest, type CauHinhRest } from "../db/rest";
 import { DUONG_DAN_KHO } from "../lam_bai/trang_thai";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 const MIME_CHO_PHEP = ["video/mp4", "video/webm", "video/quicktime", "image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
 
@@ -31,7 +32,7 @@ export async function phucVuMedia(
   if (manh.length !== 3 || !DUONG_DAN_KHO.test(path)) return khong(404);
   if (!cfg || !kho) return khong(503);
   if (!token) return khong(401);
-  const q = await new Rest(cfg, token, goi).rpc<boolean>("media_read_ok", { p_name: path });
+  const q = await new Rest(cfg, token, goiCoNhatKy(goi)).rpc<boolean>("media_read_ok", { p_name: path });
   if (!q.ok && q.errors[0]?.code === "khong_ket_noi") return khong(503);
   if (!q.ok || q.data !== true) return khong(404);
   let tep: Awaited<ReturnType<KhoDoc["docTep"]>>;

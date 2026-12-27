@@ -9,6 +9,7 @@ import { UUID } from "../portal/dieu_huong";
 import { Rest, type CauHinhRest, type Loi } from "../db/rest";
 import { kiemNoiDung } from "./noi_dung_tep";
 import { DUONG_DAN_KHO, TOI_DA_BYTE, tenTepKho } from "./trang_thai";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 export const TOI_DA_THAN = 4000;
 export type HanhDong = "bat-dau" | "lay-de" | "luu-cau" | "nop-bai" | "bao-co" | "tai-len" | "xac-nhan-tep";
@@ -61,7 +62,7 @@ export async function xuLyLamBai(
   } catch {
     return loi(400, "du_lieu_sai");
   }
-  const rest = new Rest(cfg, token, goi);
+  const rest = new Rest(cfg, token, goiCoNhatKy(goi));
   switch (hanhDong as HanhDong) {
     case "bat-dau":
       if (!dungUuid(b.challenge)) return loi(400, "du_lieu_sai");

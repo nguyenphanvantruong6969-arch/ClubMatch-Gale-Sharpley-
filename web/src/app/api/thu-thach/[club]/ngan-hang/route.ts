@@ -4,6 +4,8 @@ import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { docCauHoi, docThuThach, ganDapAn, laNguoiQuanLy } from "@/lib/thu_thach/du_lieu";
 import { docDapAn, khachDichVu } from "@/lib/thu_thach/dich_vu";
 import { xuatJson } from "@/lib/thu_thach/ngan_hang";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { goiCoNhatKy } from "@/lib/bao_mat/goi_co_nhat_ky";
 
 export const dynamic = "force-dynamic";
 
@@ -22,11 +24,14 @@ export async function GET(_req: Request, ctx: { params: Promise<{ club: string }
   if (!cfg) return loi(503, "chua_cau_hinh");
   const token = await layToken();
   if (!token) return loi(401, "khong_dang_nhap");
-  const rest = new Rest(cfg, token);
+  const rest = new Rest(cfg, token, goiCoNhatKy());
   const tc = await docThuThach(rest, club);
   if (!tc.ok) return loi(tc.errors[0].code === "khong_dang_nhap" ? 401 : 503, tc.errors[0].code, tc.errors[0].params);
   if (!tc.data) return loi(404, "khong_tim_thay");
-  if (!(await laNguoiQuanLy(rest, tc.data.id))) return loi(403, "khong_du_quyen");
+  if (!(await laNguoiQuanLy(rest, tc.data.id))) {
+    ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/thu-thach/[club]/ngan-hang" });
+    return loi(403, "khong_du_quyen");
+  }
   const svc = await khachDichVu();
   if (!svc) return loi(503, "chua_cau_hinh");
   const cau = await docCauHoi(rest, tc.data.id);
