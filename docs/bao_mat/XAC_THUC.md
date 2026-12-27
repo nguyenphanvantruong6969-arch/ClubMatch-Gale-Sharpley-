@@ -9,7 +9,7 @@ Giao diện ClubMatch không có ô mật khẩu. Người lớn vào bằng Goo
 | Đường | Chống tự động hoá | Giới hạn | Phản ứng thêm |
 |---|---|---|---|
 | Mã cá nhân (`/vao`) | Turnstile khi một địa chỉ IP sai từ 3 lần mỗi giờ, hoặc toàn hệ thống sai từ 1000 lần mỗi giờ | IP sai từ 100 lần mỗi giờ: chỉ lượt đã qua Turnstile mới được tra. Mỗi trường tối đa 3000 lần vào thành công mỗi giờ | Báo "đăng nhập từ thiết bị mới" |
-| Mã qua email | sống 300 giây mặc định; gắn với địa chỉ email, không gắn với phiên yêu cầu | [email-otp](https://unpkg.com/better-auth@1.7.12/dist/plugins/email-otp/routes.mjs) |
+| Mã qua email | Turnstile trước khi gửi mã | Số lần thử một mã do Neon Auth giới hạn | Thư báo khi thêm cách đăng nhập |
 | Google, Microsoft | của nhà cung cấp | của nhà cung cấp | của nhà cung cấp |
 | Mã mời trường, mã phụ huynh | phải đăng nhập trước | 5 lần sai trong 60 phút cho một tài khoản | |
 
@@ -60,7 +60,6 @@ Neon ghi Neon Auth chạy Better Auth 1.7.12 ([nguồn](https://neon.com/docs/au
 ### Token, đăng nhập ngoài và mã email
 | Việc | Điều đọc được | Nguồn |
 |---|---|---|
-| Audience của token | Neon ghi `iss` và `aud` đều là gốc của địa chỉ đăng nhập; Data API của dự án chưa đặt `aud` phải khớp (đọc cấu hình ngày 27/12/2026, không đổi gì) | [JWT](https://neon.com/docs/auth/guides/plugins/jwt.md), [aud ở Data API](https://neon.com/docs/data-api/custom-authentication-providers.md) |
+| Audience của token | Neon ghi `iss` và `aud` đều là gốc của địa chỉ đăng nhập; Data API chưa kiểm audience, chờ thay đổi cấu hình | [JWT](https://neon.com/docs/auth/guides/plugins/jwt.md), [aud ở Data API](https://neon.com/docs/data-api/custom-authentication-providers.md) |
 | Google | địa chỉ uỷ quyền và đổi mã cố định trong mã, không đọc metadata; dùng PKCE, không dùng `nonce`; ID token lấy thẳng từ Google qua TLS | [google](https://unpkg.com/@better-auth/core@1.7.12/dist/social-providers/google.mjs) |
 | Nối tài khoản | nhận theo cặp nhà cung cấp và mã tài khoản; tự nối theo email chỉ khi email đã xác minh | [link-account](https://unpkg.com/better-auth@1.7.12/dist/oauth2/link-account.mjs) |
-| Mã qua email | sống 300 giây mặc định; gắn với địa chỉ email, không gắn với phiên yêu cầu | [email-otp](https://unpkg.com/better-auth@1.7.12/dist/plugins/email-otp/routes.mjs) |
