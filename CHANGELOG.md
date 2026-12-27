@@ -5,6 +5,14 @@
 - Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
 - Tệp: `web/src/app/tokens.css`, `web/src/app/globals.css`, `web/src/components/trang/KhungCho.{css,tsx}`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, trang `vong-2` và `khao-sat` của học sinh, `DESIGN.md`. Tests: `web/tests/pc1_phan_cap.test.ts`.
 
+## 2026-12-26 — PK1 lô 1 (web): passkey cho giáo viên và quản trị, phần nền (chưa chặn gì)
+
+- Trang mới `/passkey` (`/en/passkeys`): thêm, đổi tên, gỡ passkey; xác nhận bằng passkey; 10 mã khôi phục dùng một lần (tối đa 5 lần thử mỗi giờ). Đăng xuất hoặc đóng phiên ở trang Phiên đang mở thì bằng chứng của phiên đó hết hiệu lực.
+- Ẩn hoàn toàn khi máy chủ chưa đặt `PASSKEY_BAT=1`. Chỉ tài khoản có vai cán bộ dùng được. Quyền truy cập dữ liệu không đổi.
+- Migration `web/neon/migrations/20261230100000_pk1_passkey.sql` (năm bảng, hàm `app.pk_*` chỉ máy chủ gọi). Chưa chạy trên Neon chính.
+- Gói mới: `@simplewebauthn/server` 13.3.3, `@simplewebauthn/browser` 13.3.0 (ghim).
+- Tests: `tests/test_pk1_passkey.py`, `web/tests/pk1_passkey.test.ts`.
+
 ## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
 
 - `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3, 6.8.1, 9.2.4, 10.5.3 thành `nha_cung_cap`; 9.2.3, 10.3.1 ghi rõ Data API chưa đặt aud.
