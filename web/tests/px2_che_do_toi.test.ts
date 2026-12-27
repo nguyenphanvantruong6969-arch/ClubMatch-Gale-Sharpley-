@@ -216,11 +216,16 @@ describe("DM1 giao diện đêm: mặt phẳng, bậc chữ, hình trang trí", 
   });
 });
 
-// Truong, 2026-12-27: đĩa đất nung đầu trang chủ phải đọc được ngay, thẻ tách rõ khỏi đĩa, ở cả hai giao diện.
-describe("DM1 logo mở đầu: chữ rõ, thẻ tách khỏi đĩa", () => {
+// Truong, 2026-12-27: đĩa giữ màu cam thương hiệu; thẻ chữ phải thấy ngay nhờ viền mực, ở cả hai giao diện.
+describe("DM1 logo mở đầu: đĩa cam, thẻ chữ viền mực", () => {
   const BANG = [["sáng", sang], ["đêm", dem]] as const;
-  it.each(BANG)("%s: thẻ trên đĩa ≥ 4.5:1", (_, b) => {
-    expect(tuongPhan(giai(b, "--logo-the"), giai(b, "--logo-dia"))).toBeGreaterThanOrEqual(4.5);
+  it.each(BANG)("%s: đĩa là màu thương hiệu; viền thẻ ≥ 4.5:1 với đĩa và ≥ 7:1 với thẻ", (_, b) => {
+    expect(b["--logo-dia"]).toBe("var(--brand)");
+    expect(tuongPhan(giai(b, "--logo-vien"), giai(b, "--logo-dia"))).toBeGreaterThanOrEqual(4.5);
+    expect(tuongPhan(giai(b, "--logo-vien"), giai(b, "--logo-the"))).toBeGreaterThanOrEqual(7);
+  });
+  it.each(BANG)("%s: thẻ được chọn ≥ 4.5:1 với đĩa", (_, b) => {
+    expect(tuongPhan(giai(b, "--logo-chon"), giai(b, "--logo-dia"))).toBeGreaterThanOrEqual(4.5);
   });
   it.each(BANG)("%s: chữ trên thẻ ≥ 7:1, thẻ được chọn ≥ 7:1, chữ phụ và số ≥ 4.5:1", (_, b) => {
     expect(tuongPhan(giai(b, "--logo-chu"), giai(b, "--logo-the"))).toBeGreaterThanOrEqual(7);

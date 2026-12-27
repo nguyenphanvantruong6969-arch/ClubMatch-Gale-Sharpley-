@@ -67,8 +67,9 @@
   --cham-xep:         var(--ok);           /* nhiều chấm «đã có chỗ» cùng lúc */
   --noi:              var(--surface-raised);   /* lớp nổi trên tờ: trình đơn, thông báo nổi, bảng cookie */
   --khung:            var(--surface-3);        /* vạch của khung chờ */
-  /* Logo mở ra ở đầu trang chủ (Truong, 2026-12-27: chữ rõ, thẻ tách khỏi đĩa). Thẻ sáng trên đĩa đậm ở cả hai giao diện. */
-  --logo-dia:         oklch(0.530 0.075 42);   /* đất nung dịu (Truong, 2026-12-27) */
+  /* Logo mở ra ở đầu trang chủ (Truong, 2026-12-27: giữ màu cam vui, thẻ chữ phải thấy ngay). Thẻ sáng viền mực trên đĩa cam. */
+  --logo-dia:         var(--brand);              /* cam đất nung như cũ (Truong, 2026-12-27) */
+  --logo-vien:        var(--text);               /* viền mực để thẻ chữ nổi trên đĩa cam */
   --logo-the:         var(--surface-raised);
   --logo-chu:         var(--text);
   --logo-phu:         var(--text-2);
@@ -160,11 +161,12 @@
   --cham-xep:       oklch(0.620 0.075 155);
   --noi:            var(--surface-3);
   --khung:          var(--tonal);
-  --logo-dia:       oklch(0.400 0.060 42);
-  --logo-the:       oklch(0.840 0.015 70);
+  --logo-dia:       var(--brand);
+  --logo-vien:      var(--c-surface);
+  --logo-the:       var(--c-on-surface);
   --logo-chu:       var(--c-surface);
   --logo-phu:       oklch(0.400 0.015 50);
-  --logo-so:        oklch(0.440 0.120 40);
+  --logo-so:        oklch(0.470 0.130 40);
   --logo-chon:      var(--c-surface);
   --logo-chon-chu:  var(--c-on-surface);
   --on-action:      var(--c-surface);

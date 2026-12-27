@@ -191,8 +191,8 @@ so light did not change. Components read the role; `[data-theme]` appears in `to
 | `--cham-xep` | `--ok` | #619472 | many «placed» dots at once, quieter than the green of text |
 | `--noi` | `--surface-raised` | `--surface-3` | floating over the sheet: menu, toast, cookie banner |
 | `--khung` | `--surface-3` | `--tonal` | skeleton bars |
-| `--logo-dia` | oklch(0.530 0.075 42) | oklch(0.400 0.060 42) | disc of the opened logo on the home page, a soft clay |
-| `--logo-the` | `--surface-raised` | oklch(0.840 0.015 70) | club names, choice card and lines on that disc: light in both themes, so they read at a glance (Truong, 2026-12-27) |
+| `--logo-dia` | `--brand` | `--brand` | disc of the opened logo on the home page: the bright clay in both themes. Truong's choice (2026-12-27) over L8's «dark shape under L* 35»: a darker disc did not look positive |
+| `--logo-the` / `--logo-vien` | `--surface-raised` / `--text` | cream / `--c-surface` | club names and choice card: light boxes with an ink edge, so they are spotted at once on the clay |
 
 In dark, a surface that is nearer is lighter (L14), and the Kiln Clay accents are deeper in color: logo #d3754f, main button #f39466.
 

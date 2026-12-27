@@ -950,3 +950,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## CI4 (thêm 26/12/2026)
 - **CI4** — CI chỉ chạy phần liên quan tới tệp đã đổi (web hay kiosk), chia nhỏ các job web chậm, mỗi đêm chạy đủ một lần trên `main` (M).
+
+## PK1 (thêm 26/12/2026)
+- **PK1** — Web: passkey làm bước hai cho giáo viên và quản trị, chặn ở cơ sở dữ liệu, bật theo từng trường, mặc định tắt (L).
