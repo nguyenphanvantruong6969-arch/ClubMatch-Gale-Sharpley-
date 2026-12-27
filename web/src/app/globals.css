@@ -139,7 +139,7 @@
   }
   .menu-pop {
     margin: 0; inset: var(--header-h) 0 auto auto; width: min(20rem, 100vw); padding: var(--s-sm);
-    background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text);
+    background: var(--noi); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text);
     box-shadow: var(--shadow-lift);
   }
   .menu-pop .nav-link { display: flex; width: 100%; border-block-end: 0; border-radius: var(--r-sm); }
@@ -196,7 +196,7 @@
   .link-btn:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   .site-footer .link-btn { color: inherit; font-weight: 400; text-decoration: underline; }
   /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
-  .cookie-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; background: var(--surface-raised); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); max-block-size: 85vh; overflow-y: auto; padding-block: var(--s-md); }
+  .cookie-bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 30; background: var(--noi); border-block-start: 1px solid var(--border); box-shadow: var(--shadow-lift); max-block-size: 85vh; overflow-y: auto; padding-block: var(--s-md); }
   .cookie-in { display: grid; gap: var(--s-xs); }
   .cookie-in p { font-size: var(--fs-label); line-height: 1.45; }
   .cookie-in h2 { font-size: var(--fs-body); font-weight: 600; }
@@ -249,7 +249,7 @@
   /* UX1: thuật sĩ 5 bước của trang chủ quản trị. PM2: bước đang làm nền trung tính; chỉ nút đầy nổi bật, màu đất nhạt để dành cho "đang chọn". */
   .thuat-si { list-style: none; padding: 0; margin: var(--s-md) 0 0; display: grid; gap: var(--s-xs); }
   .thuat-si > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-sm); padding: var(--s-sm) var(--s-md); border-block-start: 1px solid var(--border); }
-  .thuat-si > li[aria-current="step"] { background: var(--surface-1); border-radius: var(--r-md); border-block-start-color: transparent; }
+  .thuat-si > li[aria-current="step"] { background: var(--dang-lam); border-radius: var(--r-md); border-block-start-color: transparent; }
   .thuat-si > li[data-trang-thai="chua"] .rank-n { color: var(--text-2); }
   .thuat-si h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; display: flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
   /* PM2: tên chiếm chỗ trống nên tình trạng của mọi bước thẳng một mép cuối; hàng hẹp thì tình trạng xuống ngay dưới tên. */
@@ -261,7 +261,7 @@
   .thuat-si .progress-table caption { text-align: start; padding-block-end: var(--s-xs); }
   /* PM2: bảng theo lớp thẳng mép với chữ của bước và nằm trên cùng một nền, không khung riêng. */
   .thuat-si .bang-gon { margin-inline: 0; border-block: 0; }
-  .thuat-si .progress-table thead th { background: var(--surface-1); }
+  .thuat-si .progress-table thead th { background: var(--dang-lam); }
   .thuat-si .bang-gon :is(th, td):first-child { padding-inline-start: 0; }
   .thuat-si .bang-gon :is(th, td):last-child { padding-inline-end: 0; }
   /* UX2: thẻ kết quả của học sinh (một khối lớn mỗi buổi) và các câu vì sao nguyện vọng cao hơn chưa vào. */
@@ -319,7 +319,7 @@
   .o-so b { color: var(--action); font-weight: 700; }
   .o-chinh > .o-nho { font-size: var(--fs-label); font-weight: 500; }
   .o-hinh { inline-size: 100%; block-size: auto; display: block; overflow: visible; margin-block: var(--s-sm) 0; }
-  .o-hinh circle { fill: var(--ok); }
+  .o-hinh circle { fill: var(--cham-xep); }
   .o-hinh .o-cot { fill: var(--surface-raised); }
   .o-hinh text { fill: var(--text-2); font-size: 11px; }
   @media (min-width: 48rem) { .o-chinh { padding: var(--s-xl); } }

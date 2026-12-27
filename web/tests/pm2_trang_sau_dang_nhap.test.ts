@@ -8,7 +8,9 @@ const css = doc("src/app/globals.css");
 
 describe("PM2", () => {
   it("bước đang làm của trang quản trị nền trung tính; màu đất nhạt chỉ nghĩa là «đang chọn»", () => {
-    expect(css).toMatch(/\.thuat-si > li\[aria-current="step"\] \{ background: var\(--surface-1\);/);
+    expect(css).toMatch(/\.thuat-si > li\[aria-current="step"\] \{ background: var\(--dang-lam\);/);
+    // DM1: bên sáng vẫn là nền trung tính cũ; bên đêm px2 canh bước đang làm phải nổi lên.
+    expect(doc("src/app/tokens.css")).toMatch(/--dang-lam:\s+var\(--surface-1\);/);
     expect(css).toMatch(/\.phase-step\[data-state="current"\] \{ background: var\(--surface-2\);/);
     expect(css).toMatch(/\.tile\[aria-pressed="true"\] \{[^}]*var\(--selected\)/);
   });

@@ -89,7 +89,7 @@
 .mp-truong rect { fill: var(--surface-2); }
 .mp-truong rect[data-chon] { stroke: var(--action); stroke-width: 2; }
 .mp-truong circle { fill: var(--text-3); }
-.mp-truong circle[data-co] { fill: var(--ok); }
+.mp-truong circle[data-co] { fill: var(--cham-xep); }
 .mp-truong .mp-ban circle { fill: var(--action); }
 .mp-truong .mp-ban text { fill: var(--action); font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
 .mp-truong .mp-loi { font-size: var(--fs-title); line-height: 1.4; }

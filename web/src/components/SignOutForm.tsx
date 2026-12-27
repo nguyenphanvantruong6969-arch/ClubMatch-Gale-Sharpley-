@@ -4,6 +4,7 @@ import { useTranslations } from "@/i18n/dich";
 import { useActionState } from "react";
 import { xoaPushAction } from "@/app/[locale]/notifications/push_actions";
 import { signOut } from "@/app/[locale]/sign-out/actions";
+import { KENH_PHIEN } from "@/components/CanhPhien";
 import NutGui from "@/components/ui/NutGui";
 import { goMayTruocKhiThoat } from "@/lib/thong_bao/push_khach";
 
@@ -14,6 +15,12 @@ export default function SignOutForm() {
   // NF3: gỡ thông báo đẩy của tài khoản này khỏi máy trước khi đăng xuất (máy dùng chung ở trường).
   const [result, action] = useActionState(async (prev: Awaited<ReturnType<typeof signOut>> | null) => {
     await goMayTruocKhiThoat(xoaPushAction);
+    // AV1 (ASVS 14.3.1): báo các thẻ khác che nội dung.
+    if (typeof BroadcastChannel === "function") {
+      const k = new BroadcastChannel(KENH_PHIEN);
+      k.postMessage("dang_xuat");
+      k.close();
+    }
     return signOut(prev);
   }, null);
   return (
