@@ -184,7 +184,7 @@
   "home": {
     "hero": {
       "title": "Club sign-up without the rush.",
-      "lede": "Apply any time before the deadline and you are treated the same. Everyone can see why they were placed where they were.",
+      "lede": "Apply any time before the deadline, with equal treatment. Everyone can see why.",
       "ctaDemo": "Try it, no account needed",
       "useCode": "Sign in with a personal code"
     },
@@ -207,7 +207,7 @@
     "loiIch": {
       "title": "What schools get",
       "chinh": {
-        "term": "The whole school, placed in one go",
+        "term": "All placed in one go",
         "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>no student is affected</b>."
       },
       "lyDo": {
@@ -216,22 +216,22 @@
       "points": {
         "p1": {
           "term": "A checkable lottery",
-          "text": "Open checks with public information."
+          "text": "Anyone can check that the lottery was not changed."
         },
         "p2": {
           "term": "Track forms class by class",
-          "text": "Teachers see how many forms each class has and remind students who have not applied before the deadline."
+          "text": "Teachers see forms per class and remind students to apply before the deadline."
         },
         "p3": {
           "term": "The next student is invited",
-          "text": "The first student on the waiting list has two days to take the seat."
+          "text": "The next student on the waiting list has two days to take it."
         },
         "p4": {
-          "term": "Report a wrong score online",
+          "term": "Report a score online",
           "text": "Students have three days to report it."
         },
         "p5": {
-          "term": "Secure offline software",
+          "term": "Works without the internet",
           "text": "Installs on Windows computers."
         }
       },
@@ -270,24 +270,24 @@
     },
     "thu": {
       "title": "Try it as a student",
-      "body": "Submit a form, then see the result and why."
+      "body": "Submit and see why."
     },
     "truong": {
-      "title": "Place a whole school yourself",
+      "title": "Try a whole school",
       "body": "This is a simulated school. Each column is a club and each dot is a student.",
       "how": "Read how it works",
       "more": "Change scores and choices"
     },
     "phone": {
       "title": "Try it as a teacher",
-      "body": "Tap a student's name to read the reason."
+      "body": "Tap a name to see why."
     }
   },
   "sample": {
     "label": "Sample data, not a real student",
     "club": "Chess Club",
     "chip": "Got choice 2",
-    "reason": "Robotics filled up with students who scored higher. This student's lottery number was low enough for a seat at Chess.",
+    "reason": "Robotics filled with higher scores. The lottery number was low enough for Chess.",
     "stubLabel": "Lottery number",
     "stubNumber": "0427",
     "stubNote": "Chess does not use scores. When medals are equal too, this number decides who goes first."
@@ -332,13 +332,13 @@
     "exampleBody": "This is sample data. The lottery number appears only when it decided the result.",
     "ctaDemo": "Watch each step in the demo",
     "gioTitle": "Change the timing, same result",
-    "gioBody": "When clubs fill by who signs up first, timing decides who gets a seat. ClubMatch places everyone after the deadline, so applying early or late before it makes no difference."
+    "gioBody": "If sign-up order decides, timing decides who gets a seat. ClubMatch places everyone after the deadline, so early or late is the same."
   },
   "faq": {
     "lede": "What students, parents and schools often ask.",
     "groups": [
       {
-        "title": "Registering and placement",
+        "title": "Applying and places",
         "items": [
           {
             "q": "Will I lose out if I rank clubs in the order I really like?",
@@ -367,7 +367,7 @@
         ]
       },
       {
-        "title": "Seeing results and reporting errors",
+        "title": "Results and reports",
         "items": [
           {
             "q": "Who can see the results?",
@@ -384,7 +384,7 @@
         ]
       },
       {
-        "title": "About the project and the demo",
+        "title": "The project and demo",
         "items": [
           {
             "q": "Is the demo the real software?",
@@ -532,7 +532,7 @@
     "scenarios": {
       "co-ban": {
         "name": "Basic",
-        "desc": "8 students and 3 clubs. The Robotics club has an entry test."
+        "desc": "8 students, 3 clubs. Robotics has a test."
       },
       "bang-diem": {
         "name": "Equal scores",
@@ -2081,15 +2081,16 @@
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",
     "daLuuNhap": "Draft saved at {luc}.",
-    "buoiThu": "Session {ten} ({i}/{n})",
+    "buoiThu": "Step {b} of {tong}, session {ten}",
+    "buocCuoi": "Step {b} of {tong}",
     "chon": {
       "tieuDe": "Choose clubs",
-      "goiY": "Choose up to {toiDa}.",
-      "khongCo": "There are no clubs in this session yet.",
+      "goiY": "Choose up to {toiDa} clubs you really like, not by how many others are choosing.",
+      "khongCo": "There are no clubs in this session yet. The list appears when the school adds clubs.",
       "daChon": "Chosen",
       "chon": "Choose",
       "daDanhDau": "Marked",
-      "canChon": "Choose at least one club to continue."
+      "canChon": "Choose a club to continue."
     },
     "cho": {
       "dem": "{n} chosen / {cho} seats",
@@ -2115,7 +2116,7 @@
       "chuDe": "Topic"
     },
     "goiY": {
-      "thatLong": "Rank clubs in the order you really like them. To be ranked higher by a club, change your medals instead of the order, because changing the order may lose you a club you like more.",
+      "thatLong": "Rank clubs in the order you really like them. Medals, scores and the lottery decide which clubs can take you, and you get the one highest on your list.",
       "xemCach": "See how clubs are allocated",
       "duPhong": "{n, plural, one {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of your list so you're sure of a place you chose.} other {On {buoi}, every club you picked has more students choosing it than seats. You can add a Free club at the end of each list so you're sure of a place you chose.}}"
     },
@@ -2149,6 +2150,7 @@
     "xem": {
       "tieuDe": "Review and submit",
       "chuaChon": "No club chosen for this session yet.",
+      "in": "Print or save the submitted form",
       "sua": "Edit this session",
       "suaSauNop": "After any change, press Submit again at the bottom to save it."
     },
@@ -4124,8 +4126,8 @@
     "tinhTrang": "{co} of {tong} have a code"
   },
   "vao": {
-    "title": "Sign in with your personal code",
-    "lede": "Type the code on the slip from your school, or scan the QR. No email needed.",
+    "title": "Use your personal code",
+    "lede": "Type the slip code or scan its QR. No email needed.",
     "nhan": "Code",
     "goiY": "16 characters, with or without dashes.",
     "dem": "{n}/{tong} characters typed.",
@@ -4296,7 +4298,7 @@
       "goiY": "Tap the student who should give up a seat.",
       "dung": "Correct. {ten} has {so}, the highest of the four, so {ten} gives up the seat and asks the next club.",
       "sai": "Not quite. {chon} has a lower number than {ten}. {ten} gives up the seat, because {so} is the highest.",
-      "mau": "Seats are only held until nobody is turned away any more. Medals are left out here."
+      "mau": "Seats are held until nobody is turned away. No medals here."
     },
     "truong": {
       "nhan": "Simulation of a whole school",
@@ -4613,7 +4615,7 @@
           "muc": [
             {
               "ten": "No race to sign up",
-              "noiDung": "Signing up early or late before the deadline makes no difference."
+              "noiDung": "Early or late before the deadline is the same."
             },
             {
               "ten": "A reason each time",
@@ -4621,7 +4623,7 @@
             },
             {
               "ten": "Class by class",
-              "noiDung": "Teachers see each class's forms and can remind students in time."
+              "noiDung": "Teachers see forms per class and remind in time."
             },
             {
               "ten": "Waiting list",
@@ -4669,7 +4671,7 @@
             },
             {
               "ten": "School invite",
-              "noiDung": "Sign in with email, enter the invite code and wait for the school to approve."
+              "noiDung": "Sign in by email, enter the code, await approval."
             }
           ]
         },
@@ -4690,7 +4692,7 @@
             },
             {
               "ten": "Wait for the deadline",
-              "noiDung": "You can change your form until registration closes. Early or late makes no difference."
+              "noiDung": "The form can change until closing. Early or late is the same."
             }
           ]
         },
@@ -4703,7 +4705,7 @@
             },
             {
               "ten": "Report an error",
-              "noiDung": "When the school opens reports, you have three days to report a wrong score or choice."
+              "noiDung": "When reports open, there are three days to report a mistake."
             },
             {
               "ten": "Parents",
@@ -4767,7 +4769,7 @@
             },
             {
               "ten": "Sign-in sessions",
-              "noiDung": "People with an email account can see where they are signed in and end sessions."
+              "noiDung": "Email accounts can see and end their sign-ins."
             },
             {
               "ten": "Second sign-in step",
@@ -4784,7 +4786,7 @@
           "muc": [
             {
               "ten": "Deleting data",
-              "noiDung": "The school sends a deletion request: the student leaves every list at once and the data is deleted for good after 30 days, during which it can be cancelled."
+              "noiDung": "On the school's request, the student leaves every list at once. Data is deleted after 30 days unless cancelled."
             },
             {
               "ten": "Past results",

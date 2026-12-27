@@ -102,6 +102,9 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const ds = await docDanhSachHs(p.rest);
   // GG1: không có thử thách thì việc duy nhất là chính phiếu ngay bên dưới, không dựng thêm một khung nhắc lại.
   const viec = ds.ok ? gomViecCanLam(d.trangThai, d.hocKy.closes_at, ds.data ?? [], bayGio()) : null;
+  // BT12: tên trên bản in của phiếu đã nộp.
+  const hoSo = await p.rest.select<{ full_name: string | null }>("profile", `user_id=eq.${p.uid}&select=full_name&limit=1`);
+  const phieuIn = [hoSo.ok ? hoSo.data?.[0]?.full_name : "", d.hocKy.name].filter(Boolean).join(" · ");
   return (
     <div className="wrap page portal">
       {tabs}
@@ -119,7 +122,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       {!ds.ok && <ThongBao loai="err" tieuDe={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], (k) => t.has(k as never)))} />}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
-      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} nopLuc={d.nopLuc} />
+      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} nopLuc={d.nopLuc} phieuIn={phieuIn} />
       </TinNhanKhach>
       </div>
       {/* BT2: câu lạc bộ phải thấy ngay trên điện thoại, nên hai dòng phụ đứng sau phiếu. */}
