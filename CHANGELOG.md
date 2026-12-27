@@ -8,6 +8,7 @@
 - `web/src/components/xem_truoc/ChonChuDe.tsx`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`, `web/src/app/[locale]/t/[org]/page.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/bt17_the_chu_de.test.ts`, `web/tests/gg1_a.test.ts`.
 ## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường
+- Tên câu lạc bộ được cả bề ngang còn lại của thẻ, hình ngang dòng đầu; chữ Chưa lưu chuyển xuống dưới ô chọn.
 
 - Trang Nhật ký hiện tên người, câu lạc bộ, học kỳ thay cho mã; vai trò, trạng thái, giai đoạn thành chữ (VI và EN); giờ ISO thành giờ Việt Nam. Dòng tiêu đề nói rõ việc gì, với ai («Thêm thành viên: …»).
 - Ẩn cột nội bộ (mã dòng, mã trường, mã băm), cột trống và giờ trùng với giờ của chính mục đó.
