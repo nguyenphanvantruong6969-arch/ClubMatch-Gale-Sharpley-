@@ -17,7 +17,7 @@ export interface TepKho { size: number; mime: string }
 export interface TepDoc { stream: ReadableStream<Uint8Array>; size: number; mime: string; contentRange: string | null }
 export interface KhoMedia {
   /** Token tải lên cho trình duyệt (một đường dẫn, một MIME, 10 phút). */
-  kyTaiLen(path: string, mime: string): Promise<{ token: string; pathname: string }>;
+  kyTaiLen(path: string, mime: string, toiDa?: number): Promise<{ token: string; pathname: string }>;
   /** Tệp đã có trên kho? Kích thước + MIME do KHO báo. null nếu chưa có. */
   xemTep(path: string): Promise<TepKho | null>;
   /** Vài byte đầu của tệp đã có trên kho (AV1: đối chiếu loại). null nếu không đọc được. */
@@ -56,10 +56,10 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
     return null;
   }
   return {
-    async kyTaiLen(path, mime) {
+    async kyTaiLen(path, mime, toiDa = TOI_DA) {
       const pathname = TIEN_TO + path;
       const t = await generateClientTokenFromReadWriteToken({
-        token, pathname, allowedContentTypes: [mime], maximumSizeInBytes: TOI_DA,
+        token, pathname, allowedContentTypes: [mime], maximumSizeInBytes: Math.min(toiDa, TOI_DA),
         validUntil: Date.now() + HAN_TOKEN_MS, addRandomSuffix: false, allowOverwrite: false,
       });
       return { token: t, pathname };
