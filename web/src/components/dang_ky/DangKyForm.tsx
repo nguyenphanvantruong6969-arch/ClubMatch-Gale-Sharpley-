@@ -113,6 +113,15 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     return () => { dung = true; clearTimeout(hen); };
   }, [buoc.kieu, termId]);
 
+  // SV1: đã nộp rồi mà còn sửa thì bản đang thấy chưa phải bản đã nộp; phải nói ra, không để dấu «đã nộp» đứng một mình.
+  const chuaNopLai = trangThai === "submitted" && daSua;
+  useEffect(() => {
+    if (!chuaNopLai) return;
+    const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, [chuaNopLai]);
+
   const router = useRouter();
   const nop = async () => {
     const loi = kiemTraNop(phieu, ngay);
@@ -139,7 +148,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   return (
     <div className="reg">
       <div className="reg-top">
-        {trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
+        {chuaNopLai ? <p className="notice notice-info" role="status">{t.giu("chuaNopLai")}</p>
+          : trangThai === "submitted" && <p className="notice notice-ok" role="status">✓ {daNop}</p>}
         {han && <p className="han">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
         <p className="muted reg-luu" role="status" aria-live="polite">
           {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
@@ -238,6 +248,10 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         <div className="bar-bao">
           <div role="status">{vuaNop && buoc.kieu === "xem" && <p className="is-ok">✓ {daNop}</p>}</div>
           {canChon && <p id="can-chon">{t.giu("chon.canChon")}</p>}
+          {/* SV1: ở các bước trước bước nộp, nhắc ngay chỗ đang bấm và cho đi thẳng tới nút Nộp lại. */}
+          {chuaNopLai && buoc.kieu !== "xem" && (
+            <p>{t.giu("chuaNopLai")} <button type="button" className="link-btn" onClick={() => setBuoc({ kieu: "xem" })}>{t.giu("denBuocNop")}</button></p>
+          )}
           <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
         </div>
         <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc(truoc)}>{t.giu("quayLai")}</button>

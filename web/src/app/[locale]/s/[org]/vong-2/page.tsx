@@ -82,7 +82,7 @@ export default async function Page({ params, searchParams }: {
           {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b.giu("khongCo")} /> : (
             <div className="d-luoi">
               {d.ngay.map((n, i) => (
-                <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} chinh={i === 0} />
+                <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} chinh={i === 0} nhieuBuoi={d.ngay.length > 1} />
               ))}
             </div>
           )}
@@ -110,7 +110,7 @@ export default async function Page({ params, searchParams }: {
             ? <ThongBao loai="info" tieuDe={dd.da_doi ? b.giu("doiClb.daDoiTrongKy") : b.giu("doiClb.khongThuocDien")} />
             : <div className="d-luoi">{dd.ngay.map((n, i) => (
               <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={null} phamVi="doi_clb"
-                dangMo={dd.dang_mo && dd.trang_thai === "mo"} chinh={!d && i === 0} />
+                dangMo={dd.dang_mo && dd.trang_thai === "mo"} chinh={!d && i === 0} nhieuBuoi={dd.ngay.length > 1} />
             ))}</div>)}
           <p className="muted">{b.giu("doiClb.luuY")}</p>
         </section>
