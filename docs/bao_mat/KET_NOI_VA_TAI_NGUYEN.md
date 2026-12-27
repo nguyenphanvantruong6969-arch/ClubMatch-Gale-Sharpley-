@@ -1,6 +1,6 @@
 # Kết nối ra ngoài và việc tốn tài nguyên (ASVS 13.1.1, 13.2.4, 15.1.3)
 
-Mô tả hệ thống ngày 26/12/2026.
+Mô tả hệ thống ngày 27/12/2026.
 
 ## Mọi nơi hệ thống nói chuyện
 | Ai gọi | Đến đâu | Địa chỉ lấy từ |
@@ -49,4 +49,18 @@ Không có hàng đợi; mỗi yêu cầu chạy ngay. Giới hạn số hàm ch
 | Hàm xuất Sổ nhập | 28 giây ở bên gọi; bên trong gọi Data API chờ tối đa 8 giây | không | trả mã lỗi |
 | PostHog | theo thư viện | theo thư viện | bỏ qua, không chặn việc chính |
 
-Giới hạn kết nối đồng thời: ứng dụng không giữ hồ kết nối riêng (mỗi yêu cầu một lời gọi HTTP); giới hạn của Neon, Vercel, Brevo theo gói và chưa được ghi ở đây.
+### Số kết nối đồng thời tối đa
+Ứng dụng không giữ hồ kết nối riêng: mỗi lời gọi là một yêu cầu HTTP, kết thúc khi có trả lời hoặc quá thời gian chờ, nên không có kết nối nào phải trả lại bằng tay. Luồng đọc tệp từ kho đóng khi trình duyệt nhận xong hoặc ngắt.
+
+| Dịch vụ | Trần của dịch vụ | Trần do mã đặt | Khi chạm trần |
+|---|---|---|---|
+| Postgres (bản chính, tối đa 2 CU) | 901 kết nối trực tiếp (`max_connections`, đọc ngày 27/12/2026); hồ kết nối của Neon nhận tới 10.000 kết nối, tối đa 90% của `max_connections` chạy cùng lúc cho mỗi vai ([tài liệu](https://neon.com/docs/connect/connection-pooling)) | câu lệnh của người dùng bị huỷ sau 8 giây (`statement_timeout`) | lời gọi chờ trong hồ, quá thời gian chờ ở bảng trên thì trả mã lỗi; người dùng bấm lại |
+| Neon Data API | Neon không công bố số riêng; đi qua cùng Postgres | như trên | như trên |
+| Neon Auth | không công bố | không | 429 hoặc quá chờ thì trả mã lỗi, người dùng bấm lại |
+| Hàm Vercel | tự tăng theo nhu cầu; mỗi máy tối đa 1.024 tệp và kết nối đang mở ([tài liệu](https://vercel.com/docs/functions/limitations)) | việc xếp 20 lần mỗi giờ mỗi học kỳ | Vercel trả lỗi, trang báo thử lại |
+| Vercel Blob (gói Hobby) | 1.200 lượt đọc và 1.500 lượt ghi mỗi phút ([tài liệu](https://vercel.com/docs/vercel-blob/usage-and-pricing)) | hạn mức tệp mỗi học sinh | trả mã lỗi, học sinh tải lại tệp |
+| Brevo | 1.000 lời gọi mỗi giây ([tài liệu](https://developers.brevo.com/docs/api-limits)) | 8 lời gọi cùng lúc, 100 thư mỗi ngày | 429: thư về lại hàng đợi, gửi ở lượt sau |
+| Dịch vụ đẩy | không công bố | 20 lời gọi cùng lúc | bỏ lượt đó |
+| Turnstile | không công bố | một lời gọi mỗi lần gửi biểu mẫu | coi là kiểm thất bại |
+
+`tests/test_av1_tai_lieu.py` kiểm rằng các con số "do mã đặt" ở đây và ở bảng thời gian chờ khớp với mã (ASVS 13.2.6).

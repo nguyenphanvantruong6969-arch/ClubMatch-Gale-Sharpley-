@@ -88,3 +88,43 @@ def test_khong_cho_nao_tat_kiem_chung_chi():
             con[:] = [c for c in con if c not in ("_dong_co", "__pycache__", "node_modules")]
             thay += [t for t in tep if t.endswith((".ts", ".tsx", ".mjs", ".py", ".yml")) and xau.search(_doc(thu_muc, t))]
     assert thay == []
+
+
+def test_so_ket_noi_va_thoi_gian_cho_khop_tai_lieu():
+    """13.1.2, 13.1.3, 13.2.6: con số trong tài liệu là con số đang chạy."""
+    tl = _doc("docs", "bao_mat", "KET_NOI_VA_TAI_NGUYEN.md")
+    cho = {k: int(v.replace("_", "")) // 1000 for k, v in
+           re.findall(r"^  (\w+): ([\d_]+),$", _doc("web", "src", "lib", "bao_mat", "han_cho.ts"), re.M)}
+    thu, day = (_doc("web", "src", "lib", "thong_bao", t) for t in ("email.ts", "push.ts"))
+    cung_luc_thu = re.search(r"moiDot = (\d+)", thu).group(1)
+    cung_luc_day = re.search(r"nhom = (\d+)", day).group(1)
+    tran_ngay = re.search(r"TRAN_TOI_DA = (\d+)", thu).group(1)
+    for hang, so in (
+        ("| Neon Data API từ phần Next |", f"{cho['duLieu']} giây"),
+        ("| Postgres qua HTTP (quyền máy chủ) |", f"{cho['duLieu']} giây"),
+        ("| Đổi token và kiểm phiên với Neon Auth |", f"{cho['xacThuc']} giây"),
+        ("| Hàm xuất Sổ nhập |", f"{cho['xuatSoNhap']} giây"),
+        ("| Vercel Blob | hỏi", f"{cho['kho']} giây"),
+        ("| Brevo | 1.000", f"{cung_luc_thu} lời gọi cùng lúc, {tran_ngay} thư mỗi ngày"),
+        ("| Dịch vụ đẩy | không công bố", f"{cung_luc_day} lời gọi cùng lúc"),
+    ):
+        dong = [d for d in tl.splitlines() if d.startswith(hang)]
+        assert len(dong) == 1 and so in dong[0], (hang, so)
+
+
+def test_thu_vien_chi_lay_tu_kho_chinh_thuc():
+    """15.2.4: mọi gói npm trong tệp khoá (kể cả gói kéo theo) lấy từ npmjs kèm mã băm; pip không trỏ kho nào khác PyPI."""
+    khoa = json.loads(_doc("web", "package-lock.json"))
+    for ten, goi in khoa["packages"].items():
+        if ten and not goi.get("inBundle") and not goi.get("link"):
+            assert goi["resolved"].startswith("https://registry.npmjs.org/") and goi["integrity"].startswith("sha512-"), ten
+    for goc in (("web",), ()):
+        for t in (".npmrc", "pip.conf"):
+            assert not os.path.exists(os.path.join(GOC, *goc, t)), t
+    tep = [os.path.join(GOC, t) for t in os.listdir(GOC) if t.startswith("requirements")] + [os.path.join(GOC, "web", "requirements.txt")]
+    quy_trinh = os.path.join(GOC, ".github", "workflows")
+    tep += [os.path.join(quy_trinh, t) for t in os.listdir(quy_trinh)]
+    for t in tep:
+        with open(t, encoding="utf-8") as f:
+            nd = f.read()
+        assert "index-url" not in nd and "find-links" not in nd and "git+" not in nd, t

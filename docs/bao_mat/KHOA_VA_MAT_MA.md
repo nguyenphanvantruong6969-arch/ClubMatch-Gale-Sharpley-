@@ -77,7 +77,7 @@ Migration: `sha256` (cam kết, chuỗi nhật ký, khử định danh), `md5` (
 Thời hạn theo dõi theo NIST IR 8547 (đang là dự thảo, mốc xa nhất 2035). Xem lại mỗi năm cùng lịch đổi khoá. Mã băm cá nhân có số phiên bản pepper; đổi thuật toán băm mã thì phải phát lại mã.
 
 ## Đổi thuật toán băm (ASVS 11.2.2)
-Mỗi dòng `audit_log` có cột `bam_thuat_toan`, mỗi dòng `term_lottery` có cột `cam_ket_thuat_toan`; hiện chỉ nhận `sha256-v1` (migration `20261229160000_av1_phien_ban_thuat_toan.sql`, chưa chạy trên Neon chính). Test `tests/test_av1_phien_ban_thuat_toan.py` kiểm rằng dòng ghi trước khi có cột vẫn kiểm được.
+Mỗi dòng `audit_log` có cột `bam_thuat_toan`, mỗi dòng `term_lottery` có cột `cam_ket_thuat_toan`; hiện chỉ nhận `sha256-v1` (migration `20261229160000_av1_phien_ban_thuat_toan.sql`, đã chạy trên Neon chính ngày 27/12/2026). Test `tests/test_av1_phien_ban_thuat_toan.py` kiểm rằng dòng ghi trước khi có cột vẫn kiểm được.
 
 Khi cần đổi, một migration phải làm đủ các bước sau, theo thứ tự:
 1. Mở ràng buộc của cột cho phiên bản mới.
