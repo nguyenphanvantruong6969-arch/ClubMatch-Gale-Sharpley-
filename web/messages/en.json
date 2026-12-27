@@ -21,7 +21,18 @@
     "/how-it-works": "How it works",
     "/demo": "Try the demo",
     "/research": "Research",
-    "/faq": "FAQ"
+    "/faq": "FAQ",
+    "qtNhan": "Admin sections",
+    "qtTongQuan": "Overview",
+    "qtTatCa": "Terms",
+    "qtNhomDangXem": "This term",
+    "qtHocKy": "Term page",
+    "qtTienDo": "Progress",
+    "qtNhomTruong": "School",
+    "qtThanhVien": "Members",
+    "qtNhatKy": "Log",
+    "qtThoaThuan": "Agreement",
+    "qtPasskey": "Two-step"
   },
   "lang": {
     "label": "Language",
@@ -35,7 +46,8 @@
     "links": {
       "/privacy": "Privacy",
       "/terms": "Terms",
-      "/contact": "Contact"
+      "/contact": "Contact",
+      "/research": "Research"
     }
   },
   "meta": {
@@ -960,9 +972,9 @@
       "diemDanh": "Take attendance",
       "soHs": "Students",
       "soBuoi": "Sessions",
-      "theoDoi": "Absent often",
-      "canXem": "{n} students",
-      "khongAiVang": "No one",
+      "theoDoi": "Attendance",
+      "canXem": "{n} to follow up",
+      "khongAiVang": "No concerns",
       "chuaTaiSo": "The numbers did not load. Reload the page.",
       "lienKet": {
         "danhSach": "Class list",
@@ -2928,7 +2940,7 @@
   "diemDanh": {
     "tieuDe": "Attendance",
     "lede": "Choose a club to take attendance for each session.",
-    "ledeAdmin": "Often absent: at least 2 unexcused absences in the last 3 sessions.",
+    "ledeAdmin": "To follow up: at least 2 unexcused absences in the last 3 sessions.",
     "veCong": "Back to the teacher page",
     "veDs": "Back to clubs",
     "chuaMo": "No term has published results yet, so there is no attendance to take.",
@@ -2957,7 +2969,7 @@
       "clb": "Club",
       "soEm": "Students",
       "soBuoi": "Sessions",
-      "canXem": "Often absent",
+      "canXem": "To follow up",
       "ten": "Student",
       "vangGanDay": "Absent in last {so} sessions",
       "hoSo": "Record"

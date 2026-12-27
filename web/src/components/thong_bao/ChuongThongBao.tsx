@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -8,11 +9,15 @@ import { docThongBao, nhanSo } from "@/lib/thong_bao/du_lieu";
  * B2: chuông thông báo ở đầu mỗi cổng. Chỉ đếm (gọi `thong_bao_cua_toi(0)`, việc này cũng tạo nhắc hạn đến lúc), danh sách nằm
  * ở trang /thong-bao. Lỗi đọc thì không hiện gì để không chặn cổng.
  */
-export default async function ChuongThongBao({ locale }: { locale: string }) {
+/** BT3: chuông có thể đặt hai chỗ (dòng trên nội dung và thanh bên) nhưng mỗi lượt xem chỉ đếm một lần. */
+const demChuong = cache(async () => {
   const p = await layPhien();
-  if ("loi" in p) return null;
-  const r = await docThongBao(p.rest, 0);
-  if (!r.ok || !r.data) return null;
+  return "loi" in p ? null : docThongBao(p.rest, 0);
+});
+
+export default async function ChuongThongBao({ locale }: { locale: string }) {
+  const r = await demChuong();
+  if (!r?.ok || !r.data) return null;
   const t = await getTranslations({ locale, namespace: "thongBao" });
   const so = nhanSo(r.data.chua_doc);
   return (

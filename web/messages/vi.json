@@ -21,7 +21,18 @@
     "/how-it-works": "Cách hoạt động",
     "/demo": "Chạy thử",
     "/research": "Nghiên cứu",
-    "/faq": "Hỏi đáp"
+    "/faq": "Hỏi đáp",
+    "qtNhan": "Mục quản trị",
+    "qtTongQuan": "Tổng quan",
+    "qtTatCa": "Học kỳ",
+    "qtNhomDangXem": "Học kỳ đang xem",
+    "qtHocKy": "Trang học kỳ",
+    "qtTienDo": "Tiến độ",
+    "qtNhomTruong": "Trường",
+    "qtThanhVien": "Thành viên",
+    "qtNhatKy": "Nhật ký",
+    "qtThoaThuan": "Thoả thuận",
+    "qtPasskey": "Xác nhận 2 bước"
   },
   "lang": {
     "label": "Ngôn ngữ",
@@ -35,7 +46,8 @@
     "links": {
       "/privacy": "Quyền riêng tư",
       "/terms": "Điều khoản",
-      "/contact": "Liên hệ"
+      "/contact": "Liên hệ",
+      "/research": "Nghiên cứu"
     }
   },
   "meta": {
@@ -960,9 +972,9 @@
       "diemDanh": "Điểm danh",
       "soHs": "Học sinh",
       "soBuoi": "Buổi đã ghi",
-      "theoDoi": "Vắng nhiều",
-      "canXem": "{n} học sinh",
-      "khongAiVang": "Không ai",
+      "theoDoi": "Chuyên cần",
+      "canXem": "{n} cần theo dõi",
+      "khongAiVang": "Không có cảnh báo",
       "chuaTaiSo": "Chưa tải được số liệu. Hãy tải lại trang.",
       "lienKet": {
         "danhSach": "Danh sách",
@@ -2928,7 +2940,7 @@
   "diemDanh": {
     "tieuDe": "Điểm danh",
     "lede": "Chọn câu lạc bộ để điểm danh từng buổi.",
-    "ledeAdmin": "Học sinh vắng nhiều là học sinh vắng không phép ít nhất 2 trong 3 buổi gần nhất.",
+    "ledeAdmin": "Học sinh cần theo dõi là học sinh vắng không phép ít nhất 2 trong 3 buổi gần nhất.",
     "veCong": "Về trang giáo viên",
     "veDs": "Về danh sách câu lạc bộ",
     "chuaMo": "Phần điểm danh sẽ mở sau khi nhà trường công bố kết quả.",
@@ -2957,7 +2969,7 @@
       "clb": "Câu lạc bộ",
       "soEm": "Số học sinh",
       "soBuoi": "Số buổi đã điểm danh",
-      "canXem": "Học sinh vắng nhiều",
+      "canXem": "Cần theo dõi",
       "ten": "Học sinh",
       "vangGanDay": "Vắng trong {so} buổi gần nhất",
       "hoSo": "Hồ sơ"

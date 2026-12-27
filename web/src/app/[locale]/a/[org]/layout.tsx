@@ -1,6 +1,8 @@
 import { getLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import KhungCong from "@/components/trang/KhungCong";
+import MucQuanTri from "@/components/MucQuanTri";
+import { passkeyBat } from "@/lib/passkey/cau_hinh";
 import BangLenhCong from "@/components/bang_lenh/BangLenhCong";
 import ToastCong from "@/components/ui/ToastCong";
 
@@ -10,7 +12,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   const locale = await getLocale();
   return (
     <ToastCong>
-      <KhungCong locale={locale} cong="a">
+      <KhungCong locale={locale} cong="a" ben={<MucQuanTri passkey={passkeyBat()} />}>
         {children}
         <BangLenhCong vaiTro="a" locale={locale} org={org} />
       </KhungCong>

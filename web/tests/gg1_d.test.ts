@@ -61,7 +61,9 @@ describe("GG1 đăng ký", () => {
     expect(h).not.toContain("viec-can-lam-tieu-de");
     expect(h).toContain("Phiếu chưa được nộp.");
     expect(h).toContain("tile-desc gon");
-    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</button>")).toBe(10);
+    // Buổi đầu là thứ Hai (xếp theo thứ, không theo vần): đúng các câu lạc bộ của buổi ấy.
+    expect(h).toContain("Thứ Hai");
+    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</button>")).toBe(F.CLB.filter((x) => x.day_id === "d2").length);
     expect(dem(h, "btn-primary")).toBeLessThanOrEqual(1);
   });
 });

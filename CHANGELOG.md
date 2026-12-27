@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-27 — BT3 (web): điều hướng gọn hơn
+
+- Trong cổng, đầu trang không còn các mục giới thiệu web và nút «Trang chính»; logo đưa về trang chính của cổng. Đăng xuất hiện ngay, không chờ hỏi phiên.
+- Cổng quản trị, màn rộng từ 72rem: thanh bên đứng yên, nhóm có tên (Học kỳ đang xem, Trường), mục đang xem tô nền; chuông thông báo nằm trong thanh bên. Thanh mục và ba hàng liên kết trùng ở trang chính được ẩn. Màn hẹp: cùng danh sách ấy trong menu.
+- Trang công khai: còn ba mục trên đầu trang (Cách hoạt động, Chạy thử, Hỏi đáp); «Nghiên cứu» xuống chân trang và vẫn có liên kết ở trang chủ.
+- Cổng giáo viên và học sinh giữ thanh mục 2 đến 3 mục như cũ.
+- Theo góp ý của Truong trên bản xem trước: thanh bên dùng tên ngắn và không còn thanh cuộn ngang; cột phụ hẹp lại để cột giữa rộng; thứ, ngày học in đậm; «Vắng nhiều» đổi thành «Chuyên cần» / «cần theo dõi»; buổi sinh hoạt xếp theo thứ trong tuần (trước đây theo vần: «Thứ Ba» đứng trước «Thứ Hai»); nền xám pha chút cam.
+- Không đổi dữ liệu, không migration.
+- `web/src/components/{MucQuanTri,ThuongHieu}.tsx`, `web/src/lib/portal/muc_dieu_huong.ts`, `web/src/components/trang/KhungCong.tsx`, `web/src/app/globals.css`.
+- Tests: `web/tests/muc_dieu_huong.test.ts`, `web/scripts/kiem-trang-cong.mjs` (thanh bên, menu, ảnh chụp).
+
 ## 2026-12-27 — BT2 (web): bố cục theo luật, hình cho từng nơi đi tới
 
 - Các hàng liên kết dài đứng dưới tên nhóm (V6): trang xếp câu lạc bộ (Chỗ trong câu lạc bộ, Hoạt động, Tài liệu), trang học kỳ (Theo dõi, Thiết lập), trang quản trị (Học kỳ, Trường). Trang quản trị có thêm lối vào Thành viên; trước đây xong năm bước thì không còn liên kết nào tới trang đó.

@@ -315,10 +315,15 @@ no auto-submit on change.
 - OTP / PIN: one input with `autocomplete="one-time-code"` and `inputmode="numeric"`, not six boxes.
 
 ### Navigation
+- **Public pages and portals have different bars (BT3).** Public: three sections (how it works, demo, questions), theme, language, account; the research page is in
+  the footer and on the home page. Inside a portal the public sections are gone: the bar holds only theme, language and sign out, and the logo opens the portal home.
+- **Admin portal (BT3):** from 72rem a left side bar stays in place, with named groups (this term, school), the unread notifications, and the current page filled;
+  its page tabs and the duplicate school rows on the home page are hidden there. Below 72rem the same list is in the menu. Teachers and students keep their two or three tabs.
+- **Side bar names are short (Truong, 2026-12-27)**, starting with the page title's words; they may wrap, never scroll sideways. School days are always listed
+  Monday first, never alphabetically. The page canvas is the warm grey with a little clay mixed in (`--nen`).
 - **Below 72rem (1152px):** top bar (logo, account button, menu; theme, language and sign out live in the menu); primary sections in a native `popover` menu.
   Sticky bottom **action bar** (Sheet shadow) for the screen's one primary action ("Lưu và tiếp tục").
 - **From 72rem:** top bar with inline section links (narrower, the signed-in header does not fit); current page = Kiln Clay Deep 2px underline + `aria-current`.
-  Admin adds a Paper Shade side panel for term phases.
 
 ### Single-form pages (PX9)
 - Sign-in, personal code, join, sign-out: `.auth-page`, one 26rem column centred on every width, heading centred, form

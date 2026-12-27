@@ -1,7 +1,8 @@
 import { useTranslations } from "@/i18n/dich";
-import { Link } from "@/i18n/navigation";
 import ChuyenCheDo from "./ChuyenCheDo";
 import Logo from "./Logo";
+import ThuongHieu from "./ThuongHieu";
+import { passkeyBat } from "@/lib/passkey/cau_hinh";
 import LocaleSwitch from "./LocaleSwitch";
 import MenuPopover from "./MenuPopover";
 import NavLinks from "./NavLinks";
@@ -13,10 +14,10 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link href="/" className="brand">
+        <ThuongHieu>
           <Logo />
           <span>{t.giu("brand.name")}</span>
-        </Link>
+        </ThuongHieu>
         <nav className="nav-inline" aria-label={t("nav.label")}>
           <VetDieuHuong />
           <NavLinks />
@@ -25,7 +26,7 @@ export default function SiteHeader() {
           <span className="cd-rong"><ChuyenCheDo /></span>
           <span className="cd-rong"><LocaleSwitch /></span>
           <TaiKhoanNav kieu="dau" />
-          <MenuPopover />
+          <MenuPopover passkey={passkeyBat()} />
         </div>
       </div>
     </header>

@@ -224,9 +224,9 @@ export default async function Page({ params }: { params: Promise<{ org: string }
           <section className="section" aria-labelledby="truong">
             <h2 id="truong">{tW.giu("nhomTruong")}</h2>
             <div className="hang-gap-ds">
-              <HangLienKet hinh="thanhVien" href={hrefCong(locale, `/a/${org}/thanh-vien`)} ten={tM.giu("title")} />
-              <HangLienKet hinh="nhatKy" href={hrefCong(locale, `/a/${org}/nhat-ky`)} ten={tV.giu("nhatKy.tieuDe")} />
-              {passkeyBat() && <HangLienKet hinh="passkey" href={hrefCong(locale, `/a/${org}/passkey`)} ten={tP.giu("truong.tieuDe")} />}
+              <HangLienKet hinh="thanhVien" coThanhBen href={hrefCong(locale, `/a/${org}/thanh-vien`)} ten={tM.giu("title")} />
+              <HangLienKet hinh="nhatKy" coThanhBen href={hrefCong(locale, `/a/${org}/nhat-ky`)} ten={tV.giu("nhatKy.tieuDe")} />
+              {passkeyBat() && <HangLienKet hinh="passkey" coThanhBen href={hrefCong(locale, `/a/${org}/passkey`)} ten={tP.giu("truong.tieuDe")} />}
               {moKhoa.length > 0 && (
                 <HangGap nhom="qt" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
                   <ul>
