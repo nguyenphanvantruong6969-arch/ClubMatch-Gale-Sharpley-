@@ -114,8 +114,6 @@
 .mp-doi-chieu caption { text-align: start; font-weight: 700; padding-block-end: var(--s-xs); }
 .mp-doi-chieu th, .mp-doi-chieu td { padding: var(--s-xs) 0 var(--s-xs) var(--s-sm); border-block-start: 1px solid var(--border); text-align: end; vertical-align: baseline; }
 .mp-doi-chieu thead th { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
-/* Điện thoại rộng: tên cột một dòng ở cả hai thứ tiếng, không chừa dòng trống cho câu tiếng Anh dài hơn. */
-@media (min-width: 30rem) and (max-width: 39.99rem) { .mp-doi-chieu thead th { white-space: nowrap; } }
 .mp-doi-chieu tbody th { text-align: start; font-weight: 400; padding-inline-start: 0; }
 .mp-doi-chieu td.num { font-size: var(--fs-figure); font-weight: 700; }
 .mp-hang { display: flex; flex-wrap: wrap; align-content: start; gap: var(--s-sm); }
