@@ -1,4 +1,5 @@
-/* PX20 (Truong, 2026-12-23): logo lớn tự mở ra một lần khi vào trang, và các mục hiện lên nhẹ khi cuộn.
+/* PX20 (Truong, 2026-12-23): logo lớn tự mở ra một lần khi vào trang, và các mục trượt lên nhẹ khi cuộn.
+   BT10: không làm mờ chữ khi cuộn (lúc mờ 35 %, chữ phụ chỉ còn khoảng 1,7:1).
    Tiêu đề, lời dẫn và nút không chờ hiệu ứng. Chỉ dùng scale / translate / opacity nên không gì bị đẩy đi (SP1).
    Trình duyệt chưa có hiệu ứng theo cuộn, hoặc máy bật giảm chuyển động: mọi thứ hiện đủ ngay. */
 
@@ -29,6 +30,6 @@
       animation-timeline: view();
       animation-range: cover 0px cover 30vh;
     }
-    @keyframes md-len { from { opacity: 0.35; translate: 0 1.5rem; } }
+    @keyframes md-len { from { translate: 0 1.5rem; } }
   }
 }

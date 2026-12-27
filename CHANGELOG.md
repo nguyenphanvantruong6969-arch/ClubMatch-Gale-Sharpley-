@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — BT10 (web): trang chủ không làm mờ chữ, học sinh có nút vào bằng mã
+
+- Ô lợi ích và danh sách lối vào không còn mờ 35 % khi cuộn; vẫn trượt lên nhẹ.
+- Phần mở đầu: Đăng nhập (nút chính), Vào bằng mã cá nhân (nút phụ), chạy thử thành liên kết. Đăng ký trường ở mục riêng bên dưới, dự án nghiên cứu ở chân trang.
+- Đổi hai lựa chọn trước của Truong: hiệu ứng mờ dần PX20 (23/12) và trang chủ nói với nhà trường trước PX11.
+- `web/src/app/[locale]/page.tsx`, `web/src/components/trang/MoDau.css`, `web/messages/{vi,en}.json`, `DESIGN.md`. Không migration.
+- Tests: `web/tests/px20_mo_dau.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs`.
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// PX20 (Truong, 2026-12-23): logo mở ra khi vào trang, các mục hiện nhẹ khi cuộn.
+// PX20 (Truong, 2026-12-23): logo mở ra khi vào trang, các mục trượt lên nhẹ khi cuộn. BT10 (Truong, 2026-12-27): bỏ làm mờ.
 const css = readFileSync(join(__dirname, "..", "src/components/trang/MoDau.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const moc = css.indexOf("@media (prefers-reduced-motion: no-preference)");
 const cuon = css.indexOf("@supports ((animation-timeline: view()) and (animation-range: entry))");
@@ -25,7 +25,7 @@ describe("PX20: chuyển động phần mở đầu và khi cuộn", () => {
     for (const m of css.matchAll(/(\d+)ms var\(--ease-out\) calc\((\d+)ms \+ var\(--i\) \* (\d+)ms\)/g))
       expect(Number(m[1]) + Number(m[2]) + 9 * Number(m[3])).toBeLessThan(2000);
   });
-  it("mục hiện khi cuộn chỉ dùng translate và opacity, không đè lên scale của phản hồi khi chạm", () => {
-    expect(css.match(/@keyframes md-len \{ from \{([^}]*)\}/)![1]).not.toMatch(/scale/);
+  it("mục trượt khi cuộn chỉ dùng translate: chữ không bao giờ mờ (BT10), không đè lên scale của phản hồi khi chạm", () => {
+    expect(css.match(/@keyframes md-len \{ from \{([^}]*)\}/)![1]).not.toMatch(/scale|opacity/);
   });
 });
