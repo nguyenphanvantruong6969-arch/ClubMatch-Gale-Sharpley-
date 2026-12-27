@@ -2,7 +2,7 @@
 
 ## 2026-12-27 — BT12 (web): phiếu đăng ký
 
-- Buổi và lời dặn chung một đoạn, thanh nút thấp hơn trên điện thoại, để câu lạc bộ đầu tiên nằm trong màn hình đầu.
+- Trên điện thoại: tên trang nhỏ hơn, tiêu đề bước ẩn (còn cho trình đọc màn hình), dòng «đã lưu nháp» xuống dưới danh sách, lời nhắc ngắn hơn: tên và nút Chọn của câu lạc bộ đầu tiên thấy được ở 360 × 640. Cả thẻ chưa vừa.
 - Lời giải thích xếp thật mới (đổi câu Truong đã duyệt ngày 24/12, chờ duyệt lại), đối chiếu với động cơ: huy chương, điểm thi và số bốc thăm quyết định ưu tiên; thứ tự chỉ quyết định nhận câu lạc bộ nào trong số nhận được.
 - Số người đang chọn giữ nguyên, thêm lời dặn chọn theo sở thích thật.
 - Đã nộp thì có nút In hoặc lưu phiếu (tên, học kỳ, lúc nộp, danh sách).

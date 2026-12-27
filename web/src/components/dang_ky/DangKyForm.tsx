@@ -162,9 +162,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           </div>
         )}
         {han && <p className="han">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
-        <p className="muted reg-luu" role="status" aria-live="polite">
-          {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
-        </p>
       </div>
 
       {buoc.kieu === "chon" && (() => {
@@ -173,7 +170,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         const t0 = phieu[d.id];
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
-            <h2 id="buoc-tieu-de">{t.giu("chon.tieuDe")}</h2>
+            <h2 id="buoc-tieu-de" className="reg-td-chon">{t.giu("chon.tieuDe")}</h2>
             {/* BT12: buổi và lời dặn chung một đoạn, để câu lạc bộ đầu tiên nằm trong màn hình điện thoại. Lời dặn đứng cạnh số người chọn. */}
             <p>{t.doan((t) => <><strong>{t("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}.</strong> <span className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</span></>)}</p>
             {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
@@ -255,6 +252,11 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           {trangThai === "submitted" && !chuaGui && <button type="button" className="link-btn" onClick={() => window.print()}>{t.giu("xem.in")}</button>}
         </section>
       )}
+
+      {/* BT12: dòng «đã lưu nháp» đứng dưới danh sách, gần thanh nút, để câu lạc bộ đầu tiên lên cao trên điện thoại. */}
+      <p className="muted reg-luu" role="status" aria-live="polite">
+        {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
+      </p>
 
       <div className="action-bar">
         {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
