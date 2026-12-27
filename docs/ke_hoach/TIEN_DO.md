@@ -597,4 +597,8 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | BT4 (web: chân trang theo ảnh mẫu) | đang: PR chờ Truong duyệt, xếp trên BT3 | 2026-12-27 | web/src/components/SiteFooter.tsx, web/src/components/CanhDoi.tsx |
 | BT5 (web: trang cho trường, cho học sinh, dữ liệu và bảo mật) | đang: PR chờ Truong duyệt, xếp trên BT4 | 2026-12-27 | web/src/components/trang/TrangGioiThieu.tsx, web/src/app/[locale]/{for-schools,for-students,security} |
 | BT1 (web: luật biểu tượng, chủ đề và hình câu lạc bộ; hình ở trang chủ) | phần chính xong: đã gộp #259, #260; migration 20261231120000 đã chạy trên Neon chính 27/12, 3/3 hàm khớp tệp, sao lưu: nhánh backup-before-2026-12-27-bt1-chu-de. Hình ở trang chủ: PR mở | 2026-12-27 | web/src/app/[locale]/page.tsx, web/src/components/trang/HocSinhDemo.tsx | web/tests/bt1_chu_de.test.ts, web/tests/px9_trang_chu.test.ts | Truong 2026-12-27 «Yes, do both», «Yes, add them» |
+<<<<<<< HEAD
 | NK1 (web: nhật ký thao tác bằng lời thường) | đang: PR chờ Truong duyệt | 2026-12-27 | web/src/lib/nhat_ky/de_doc.ts, web/src/components/nhat_ky/NhatKyBang.tsx | web/tests/nhat_ky.test.ts | Truong 2026-12-27 «Fix the data displaying like this» |
+=======
+| PK1 (web: trang bước xác nhận thứ hai nói rõ đã lưu chưa) | đang: PR chờ Truong duyệt | 2026-12-27 | web/src/components/passkey/PasskeyTruong.tsx, web/src/app/[locale]/a/[org]/passkey/page.tsx | web/tests/pk1c_man_hinh.test.ts | Truong 2026-12-27 «apply fix, i dont want this to happen again» |
+>>>>>>> origin/main

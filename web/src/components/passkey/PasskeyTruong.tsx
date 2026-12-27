@@ -2,7 +2,7 @@
 
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { capMaDangKyAction, doiMucAction } from "@/app/[locale]/a/[org]/passkey/actions";
 import NutGui from "@/components/ui/NutGui";
 import { useTranslations } from "@/i18n/dich";
@@ -14,7 +14,13 @@ export type NguoiHien = { id: string; ten: string; email: string; quanTri: boole
 type Muc = "tat" | "quan_tri" | "can_bo";
 const MUC: readonly Muc[] = ["tat", "quan_tri", "can_bo"];
 
-export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; muc: Muc; nguoi: NguoiHien[] }) {
+export default function PasskeyTruong({ orgId, muc, nguoi, duPhong = true, truong }: {
+  orgId: string; muc: Muc; nguoi: NguoiHien[];
+  /** Tài khoản đang dùng đã đủ đường dự phòng để bật (hai passkey, hoặc một passkey và mã khôi phục). CSDL vẫn là nơi quyết định. */
+  duPhong?: boolean;
+  /** Tên trường trong địa chỉ: để trang Passkey có lối quay lại đây. */
+  truong?: string;
+}) {
   const t = useTranslations("passkey");
   const router = useRouter();
   const luc = ngayGio(useLocale(), { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
@@ -24,6 +30,25 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
   const [xong, setXong] = useState<Muc | null>(null);
   const [hoi, setHoi] = useState<string | null>(null);
   const [ma, setMa] = useState<{ id: string; ma: string } | null>(null);
+  // Mức CSDL đang giữ: theo máy chủ, và cập nhật ngay khi một lần lưu thành công (không chờ trang đọc lại).
+  const [luu, setLuu] = useState<{ may: Muc; muc: Muc }>({ may: muc, muc });
+  if (luu.may !== muc) setLuu({ may: muc, muc });
+  const chuaLuu = chon !== luu.muc;
+
+  // Chưa lưu mà rời trang (đóng, tải lại, bấm liên kết) thì hỏi lại: không ai đi mà tưởng đã lưu.
+  useEffect(() => {
+    if (!chuaLuu) return;
+    const dongTrang = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    const bamLienKet = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (!a || a.getAttribute("target") === "_blank" || a.getAttribute("href")?.startsWith("#")) return;
+      if (!window.confirm(t("truong.roiTrang"))) { e.preventDefault(); e.stopPropagation(); }
+    };
+    window.addEventListener("beforeunload", dongTrang);
+    document.addEventListener("click", bamLienKet, true);
+    return () => { window.removeEventListener("beforeunload", dongTrang); document.removeEventListener("click", bamLienKet, true); };
+  }, [chuaLuu, t]);
+
   const thieu = (qt: boolean) => nguoi.filter((n) => n.quanTri === qt && n.soKhoa === 0).length;
   const soThieu = chon === "tat" ? 0 : thieu(true) + (chon === "can_bo" ? thieu(false) : 0);
 
@@ -58,7 +83,8 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
     <>
       <section className="section" aria-labelledby="muc">
         <h2 id="muc">{t.giu("truong.mucTieuDe")}</h2>
-        <form className="form-grid" onSubmit={(e) => { e.preventDefault(); void chay("muc", () => doiMucAction(orgId, chon), () => setXong(chon)); }}>
+        <p><strong>{t.giu(`truong.hienTai.${luu.muc}`)}</strong></p>
+        <form className="form-grid" onSubmit={(e) => { e.preventDefault(); void chay("muc", () => doiMucAction(orgId, chon), () => { setXong(chon); setLuu({ may: muc, muc: chon }); }); }}>
           <fieldset className="chon-muc">
             <legend className="visually-hidden">{t.giu("truong.mucTieuDe")}</legend>
             {MUC.map((m) => (
@@ -68,9 +94,11 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
               </label>
             ))}
           </fieldset>
-          {soThieu > 0 && chon !== muc && <p>{t.giu("truong.thieu", { n: soThieu })}</p>}
+          {soThieu > 0 && chuaLuu && <p>{t.giu("truong.thieu", { n: soThieu })}</p>}
+          {chuaLuu && chon !== "tat" && !duPhong && <p>{t.giu("truong.conThieu")} <Link href={truong ? { pathname: "/passkeys", query: { truong } } : "/passkeys"}>{t.giu("truong.toiPasskey")}</Link></p>}
           {cauLoi("muc")}
           {xong && <p className="note" role="status">{t.giu(`truong.daLuu.${xong}`)}</p>}
+          {chuaLuu && <p className="note" role="status">{t.ghep((t) => t("truong.chuaLuu", { muc: t(`truong.muc.${chon}`) }))}</p>}
           <p><NutGui className="btn btn-primary" dang={dang === "muc"}>{t.giu("truong.luu")}</NutGui></p>
         </form>
       </section>
