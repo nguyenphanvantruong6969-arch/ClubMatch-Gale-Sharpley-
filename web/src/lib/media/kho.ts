@@ -1,4 +1,5 @@
 import "server-only";
+import { HAN_CHO_MS } from "../bao_mat/han_cho";
 import { BlobNotFoundError, del, get, head, list } from "@vercel/blob";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import { sqlDichVu } from "@/lib/db/admin";
@@ -66,7 +67,7 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
     },
     async xemTep(path) {
       try {
-        const h = await head(TIEN_TO + path, { token });
+        const h = await head(TIEN_TO + path, { token, abortSignal: AbortSignal.timeout(HAN_CHO_MS.kho) });
         return { size: h.size, mime: h.contentType };
       } catch (e) {
         if (e instanceof BlobNotFoundError) return null;
@@ -74,7 +75,7 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
       }
     },
     async dauTep(path) {
-      const r = await get(TIEN_TO + path, { access: "private", token, useCache: false, headers: { range: `bytes=0-${SO_BYTE_DOC_ANH - 1}` } });
+      const r = await get(TIEN_TO + path, { access: "private", token, useCache: false, headers: { range: `bytes=0-${SO_BYTE_DOC_ANH - 1}` }, abortSignal: AbortSignal.timeout(HAN_CHO_MS.kho) });
       if (!r || r.statusCode !== 200) return null;
       return new Uint8Array(await new Response(r.stream).arrayBuffer()).subarray(0, SO_BYTE_DOC_ANH);
     },

@@ -47,7 +47,7 @@ describe("khoMedia", () => {
     const kho = khoMedia(ENV)!;
     blob.head.mockResolvedValueOnce({ size: 99, contentType: "image/png" });
     expect(await kho.xemTep(PATH)).toEqual({ size: 99, mime: "image/png" });
-    expect(blob.head.mock.calls[0]).toEqual([`challenge-media/${PATH}`, { token: ENV.BLOB_READ_WRITE_TOKEN }]);
+    expect(blob.head.mock.calls[0]).toEqual([`challenge-media/${PATH}`, { token: ENV.BLOB_READ_WRITE_TOKEN, abortSignal: expect.any(AbortSignal) }]);
     blob.head.mockRejectedValueOnce(new blob.NotFound("x"));
     expect(await kho.xemTep(PATH)).toBeNull();
     blob.head.mockRejectedValueOnce(new Error("mạng"));

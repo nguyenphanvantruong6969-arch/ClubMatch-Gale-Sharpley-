@@ -393,7 +393,7 @@
       },
       {
         "title": "With an account: what we collect and why",
-        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below.\n\nOur server records sign-ins and refused access, with an account ID when known. These records contain no email or IP address and are kept only for the short period set by our hosting service."
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below.\n\nOur server records security events such as sign-ins, sign-outs, codes sent, passkey changes and refused requests, with an account ID when known. These records contain no email or IP address and are kept only for the short period set by our hosting service."
       },
       {
         "title": "Legal basis and consent",

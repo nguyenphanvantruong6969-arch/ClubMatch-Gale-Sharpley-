@@ -116,7 +116,7 @@
   .toast {
     pointer-events: auto; display: flex; align-items: center; gap: var(--s-sm); max-inline-size: min(28rem, 100%);
     padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); border: 1px solid var(--border);
-    background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-lift); font-size: var(--fs-label);
+    background: var(--noi); color: var(--text); box-shadow: var(--shadow-lift); font-size: var(--fs-label);
   }
   .toast-ok { border-color: var(--ok); }
   .toast-info { border-color: var(--text-2); }

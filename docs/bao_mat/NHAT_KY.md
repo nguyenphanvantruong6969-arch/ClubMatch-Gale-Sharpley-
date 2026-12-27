@@ -33,7 +33,7 @@ Mô tả hệ thống ngày 26/12/2026.
 | `tu_choi_du_lieu` | lời gọi Data API qua `Rest` bị từ chối vì dữ liệu sai, sai giai đoạn hay quá giới hạn (mã lý do của hàm SQL); không tính hàm chạy thử `kiem_tra_chuyen` và các mã `chua_cong_bo`, `chua_chon_lan_xep`, `chua_gan_lop` | từ chối |
 | `nguon_goc` | yêu cầu ghi từ trang khác | từ chối |
 | `bi_mat_cron` | gọi việc theo lịch sai bí mật | từ chối |
-| `loi_kiem_soat` | không gọi được Turnstile hoặc không đổi được token với Neon Auth (lỗi mạng, TLS) | thất bại |
+| `loi_kiem_soat` | không gọi được Turnstile hoặc không đổi được token với Neon Auth; lời gọi Data API lỗi kết nối hay quá thời gian chờ; header hoặc địa chỉ gửi đi quá dài nên không gửi | thất bại |
 
 Mỗi dòng có `luc` (UTC), `su_kien`, `ket_qua` và khi biết thì `ly_do`, `cach`, `uid`, `duong`. Hàm ghi chỉ nhận giá trị đúng dạng, nên không có email, mã, token hay địa chỉ IP.
 

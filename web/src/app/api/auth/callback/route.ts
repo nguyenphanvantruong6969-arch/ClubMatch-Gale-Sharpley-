@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { safeNextPath } from "@/lib/auth/safe-next";
-import { neonAuth } from "@/lib/auth/neon";
+import { dongPhienCu, tokenDatMoi } from "@/lib/auth/dong_phien_cu";
+import { COOKIE_PHIEN, neonAuth } from "@/lib/auth/neon";
 import { COOKIE_GAN_LOI, COOKIE_GOI_Y_GAN } from "@/lib/ma_ca_nhan/cookie";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
@@ -30,7 +31,11 @@ export async function GET(request: NextRequest) {
   if (auth) {
     const res = await auth.middleware({ loginUrl: KHONG_PHIEN })(request);
     const loc = res.headers.get("location");
-    if (loc && new URL(loc, origin).pathname !== KHONG_PHIEN) return res; // verifier swapped: come back once more
+    if (loc && new URL(loc, origin).pathname !== KHONG_PHIEN) {
+      // ASVS 7.2.4: lượt đổi mã dùng một lần lấy phiên mới thì đóng phiên trình duyệt đang cầm.
+      await dongPhienCu(request.cookies.get(COOKIE_PHIEN)?.value ?? null, tokenDatMoi(res.headers));
+      return res; // verifier swapped: come back once more
+    }
     const { data } = await auth.getSession(); // checks with Neon Auth; cookies it refreshes go on this response
     if (data?.session) {
       ghiSuKien("dang_nhap_ngoai", loi ? "that_bai" : "thanh_cong", { cach, uid: data.user?.id, ...(loi ? { lyDo: "gan_that_bai" } : {}) });

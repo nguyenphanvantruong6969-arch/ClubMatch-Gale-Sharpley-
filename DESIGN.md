@@ -31,6 +31,18 @@ typography:
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.025em"
+  page:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.022em"
+  section:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.012em"
   headline:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "1.75rem"
@@ -162,22 +174,39 @@ OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **P
 premium. Apply design law from apple and stuff from your suggestion». This replaces the clay-tinted white of GG2. The neutrals take the roles of
 [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) `sand` (steps 1-2 page, 3-5 control fills, 6 separators,
 7-8 control borders, 11-12 text) with our own values; no package. Apple HIG [Color](https://developer.apple.com/design/human-interface-guidelines/color):
-color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the clay wash means "selected" only. The dark color values are unchanged.
+color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the clay wash means "selected" only.
 
 | Role (tier 2) | Light | Dark | Use |
 |---|---|---|---|
 | `--surface` | #f8f7f5 | #161312 | page background (canvas): never pure white |
-| `--surface-raised` | #ffffff | #100e0d | the one main sheet, inputs |
-| `--surface-1` | #f4f2f0 | #1e1b1a | hover, faint layer |
-| `--surface-2` | #f1efec | #221f1e | side panels, table heads, quiet notices |
-| `--surface-3` | #eae7e3 | #2d2928 | dialogs |
-| `--surface-4` | #e2dfda | #383433 | strongest neutral, the VI/EN mark |
-| `--text` | #1d1b19 | #e9e1de | body |
-| `--text-2`, `--text-3` | #57534e | #ccc5c3 | muted text (nothing lighter is used for text) |
-| `--border` | #dedad5 | #4a4644 | dividers, header tool borders |
-| `--border-control` | #7d7873 | #968f8d | borders that identify a control (3:1) |
-| `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #53433e / #f5ded6 | second button |
-| `--selected` | #f8ebe5 | #53433e | selected row, tile or choice; also the decorative shapes on the home page |
+| `--surface-raised` | #ffffff | #28211e | the one main sheet, inputs |
+| `--surface-1` | #f4f2f0 | #1e1815 | hover, faint layer |
+| `--surface-2` | #f1efec | #221c18 | side panels, table heads, quiet notices |
+| `--surface-3` | #eae7e3 | #322a25 | dialogs |
+| `--surface-4` | #e2dfda | #423833 | strongest neutral, the VI/EN mark |
+| `--text` | #1d1b19 | #f5efe7 | body |
+| `--text-2`, `--text-3` | #57534e | #c1b7ad | muted text (nothing lighter is used for text) |
+| `--border` | #dedad5 | #463c37 | dividers, header tool borders |
+| `--border-control` | #7d7873 | #91837a | borders that identify a control (3:1) |
+| `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #3e342f / #eee6de | second button |
+| `--selected` | #f8ebe5 | #4b2c20 | selected row, tile or choice |
+
+**Roles that differ only in dark** (DM1, Truong 2026-12-26: «dark mode to have quality as the light mode»). The light value is the token the rule used before,
+so light did not change. Components read the role; `[data-theme]` appears in `tokens.css` only.
+
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| `--hinh-lon` | `--brand` | #813b21 | the largest decorative shape: the opened logo's disc, tiles of the shape band |
+| `--hinh-dam` | `--text` | #503224 | strong decorative shapes (square, ring, half disc) |
+| `--hinh-nhat` | `--selected` | #3d281f | faint decorative shapes |
+| `--dang-lam` | `--surface-1` | `--surface-3` | the step to do now: it rises, it does not sink |
+| `--cham-xep` | `--ok` | #619472 | many «placed» dots at once, quieter than the green of text |
+| `--noi` | `--surface-raised` | `--surface-3` | floating over the sheet: menu, toast, cookie banner |
+| `--khung` | `--surface-3` | `--tonal` | skeleton bars |
+| `--logo-dia` | `--brand` | `--brand` | disc of the opened logo on the home page: the bright clay in both themes. Truong's choice (2026-12-27) over L8's «dark shape under L* 35»: a darker disc did not look positive |
+| `--logo-the` / `--logo-vien` | `--surface-raised` / `--text` | cream / `--c-surface` | club names and choice card: light boxes with an ink edge, so they are spotted at once on the clay |
+
+In dark, a surface that is nearer is lighter (L14), and the Kiln Clay accents are deeper in color: logo #d3754f, main button #f39466.
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
@@ -213,11 +242,18 @@ figures instead.
 ### Hierarchy
 - **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
   only. Max ratio 1.8× min, so 200 % zoom still works.
-- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả câu lạc bộ").
-- **Title** (600, 1.25rem, 1.3): section and club names.
+- **Page** (700, `--fs-page`: clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem), 1.12, -0.022em): the one h1 of a portal or public page («Chọn câu lạc bộ»), and the
+  audience headings of the home page. One per view.
+- **Section** (700, `--fs-section`: 1.5rem, 1.25, -0.012em): the h2 that splits the main column (portal and public sections, steps of the form, sheet title).
+- **Headline** (700, 1.75rem, 1.2): a result that is the point of the view (the club a student got, the date of a register).
+- **Title** (600, 1.25rem, 1.3): names of rows (clubs on the teacher page), headings of the side column (quieter than the main column), and the compact
+  page title `.dau-gon`, where the work below matters more than the name.
 - **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
 - **Label** (500, 0.9375rem, 0.01em): form labels, table headers, chips, hints. Table cells and names in lists use Body (1rem). Sentence case, never all caps.
 - **Figure** (600, 1.125rem, `tnum` + `lnum`): counters ("37 / 40 chỗ"), lottery numbers, ranks, scores.
+- **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
+  `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
+  only the one that needs a decision is bold (`.gv-can`).
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -430,7 +466,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
 strong buttons, warm layered white.
-Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20 and the spacing laws S1 to S12 are below.
+Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L20, the spacing laws S1 to S12 and the hierarchy laws H1 to H10 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
 ### Truong's rules
@@ -474,6 +510,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     underline, 2px on hover. Color alone is not enough: clay against body text is 2.95:1, below the 3:1 of WCAG 1.4.1 (technique G183).
     Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
     Rows that open in place keep their arrow and no underline.
+    Secondary links repeated in rows (teacher page) and in the footer are muted ink (`--text-2`) with the same underline, so the one action of the row stands
+    out (PC1). Links in running text stay clay.
 
 17. **Full, connected sentences** (Truong, 2026-12-24: the text was too clipped). Sources: Apple HIG [Writing](https://developer.apple.com/design/human-interface-guidelines/writing)
     and [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), Material [Notifications](https://m3.material.io/foundations/content-design/notifications).
@@ -589,7 +627,7 @@ One limit is honest to state: a button can react only once it has been drawn. Th
 6. **Words too.** From 1 s† «Đang tải» is visible at the bottom of the screen, where it moves nothing; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
    ([Roselli](https://adrianroselli.com/2020/11/more-accessible-skeletons.html)).
 7. **Screen readers.** Bars are `aria-hidden`, the region is `aria-busy`, and one `role="status"` says the words.
-8. **Dark.** The bar is a surface role (`--surface-3`), 6 to 11 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
+8. **Dark.** The bar has its own role (`--khung`), 6 to 11 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
 9. **Consent first.** The skeleton may show while the terms check runs; no page reads or sends data before it passes (`KhungCong.tsx`, `chanChuaDongY`).
 10. **Not for everything.** Sending a form uses the working state (L2). Refreshing data that is already on screen keeps the old data. A failed load becomes a message with «Tải lại».
 
@@ -619,15 +657,47 @@ a measurement of facebook.com. Apple gives principles, and few numbers for web p
 because the example disappears while typing. Sources disagree: Apple allows a hint in the field together with a label; [NN/g](https://www.nngroup.com/articles/form-design-placeholders/) and GOV.UK advise against it.
 Truong asked for it (2026-12-26), so the example is never the only place a rule is written.
 
-### Known gaps, measured on 2026-12-24
-Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delete a line when it is fixed.
+### Hierarchy laws (PC2)
+Truong, 2026-12-26: the site looks stale and lacks visual hierarchy; he then gave a hierarchy instruction to improve and write down here. These laws make rule 2, rule 12 and L8 measurable.
+Sources, opened and read on that day: NN/g [Visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) (V) and
+[Principles of visual design](https://www.nngroup.com/articles/principles-visual-design/) (P). They are expert guidance, not experiments. Numbers marked † are chosen here.
 
-| Law | Today | To meet the law |
-|---|---|---|
-| L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
-| L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
+**Before any markup, write four lines** (in the protocol or the PR body): who reads the page and in which phase; the one thing they came to do; the one main action, or "none"; stops 1, 2 and 3 of the eye.
+If the four lines do not fit one page, it is two pages.
 
-**Open:** new dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
+| Law | Rule here | Check | Source |
+|---|---|---|---|
+| **H1. Three stops, in order** | The first screen leads the eye 1, 2, 3: what this is or how it stands, what to do, what supports it. DOM order is the same order. | A person who has not seen the page names the three stops after two seconds†. | V: each element is taken in "in the order of intended importance" |
+| **H2. Quiet the rest first** | To make one thing stand out, first mute, shrink or remove its neighbours. Only then make it larger. | A change that enlarges or bolds something names what became quieter in the same view. | V: "If everything is contrasted, then nothing stands out" |
+| **H3. Steps the eye can see** | Page title, section, row title and body are different sizes. A lower level never looks like the one above it. | Page to section at least 1.2 at 360 px and 1.5 at 1280 px†; section to row title at least 1.2†. No two heading levels on a page compute to the same size. | V, P: scale marks importance |
+| **H4. Few sizes, few big things** | One region uses at most three text sizes. At most two elements in a view are large. | Count the sizes in each region; count what is at Page size or above. | V: at most 3 sizes, at most 2 big elements |
+| **H5. Three voices of text** | Ink for what must be read, muted ink for support, clay for the action. No fourth. Green, gold and rust are statuses with a word (rule 2), not levels. | Text colors in a view without a status: at most three. | V: no more than 3 contrast variations; never color alone |
+| **H6. The value leads, its label follows** | «20» is stronger than «Học sinh». A deadline, a refusal or an unsent form is Figure size in ink, never muted. | No deadline, refusal or missing step inside `.muted`. | V: contrast shows importance |
+| **H7. Only the exception is loud** | In a list, healthy values are regular weight; the one that needs a decision is bold. «Không ai» under «Vắng nhiều» stays quiet, «3 học sinh» does not. | With all-healthy data, no value in the rows is bold. | V: as H2; rule 2 |
+| **H8. Three tiers of action** | Filled, then tonal, then text (section 5). At most one filled button per view, stricter than one per card. In repeated rows only the main action is clay; the other links are muted ink and keep their underline (rule 16). | At most one clay link per row; `gg2_nut_mau.test.ts`. | L5, L8 |
+| **H9. Rank survives the phone** | From 1280 to 360 px the order of importance does not change. The main action is on the first screen or in the bottom bar, and never apart from what it acts on. | At 360 × 640: stops 1 and 2 are visible without scrolling, or the action is in `.action-bar`. | S10, S12 |
+| **H10. Unequal things look unequal** | Boxes of equal size and weight say "equally important". Use them only when that is true, as for clubs to choose from. Otherwise size follows importance, or use rows. | No grid in which every box repeats icon, title, paragraph and button. | P: size signals rank; section 6 |
+
+**Order of tools.** Position, space, tone, weight, size, and color last. Use the first that is enough. More than two on one element is usually shouting.
+
+**Stops for the main pages.** A new page adds its row.
+
+| Page | 1 | 2 | 3 |
+|---|---|---|---|
+| Home (public) | Headline | Đăng nhập | Opened logo |
+| Student, registration open | Deadline and form state | The clubs of the day | Tiếp tục |
+| Student, result | Club name, or that there is no seat yet | The reason | The next option |
+| Teacher home, clubs running | Club name | Điểm danh | Who is often absent, only if someone is |
+| Admin home | The step in progress | Its button | What is still missing, with the number |
+| Admin term | Current phase | The button to the next phase | Clubs without a teacher |
+
+The page title is the frame of a portal page, not a stop: it may be the largest text because it says where the reader is.
+
+**Blur test.** Take a screenshot at 360 and 1280 px, light and dark, and blur it by 5 to 10 px (V). The filled button, or stop 1 when there is none, must still stand out; groups must
+still read as groups; no two neighbours may look equally heavy unless they are equal (H10). In Playwright: `document.body.style.filter = "blur(8px)"` before the screenshot.
+
+**Left out of the original instruction, on purpose:** a smaller caption size (`--text-xs`), because nothing goes below 15 px (rule 9); labels with wide letter spacing, because muted ink
+is enough; new token names, because section 2 already has a role for each; an outlined second button, because ours is tonal (PM1).
 
 **Confirmations** travel as `?ok=<code>`: the code must be in `OK_HOP_LE` (`lib/portal/dieu_huong.ts`) and have its own sentence in both languages, or the page stays silent
 (`px31_cau_chu.test.ts` checks every action).
@@ -653,7 +723,7 @@ the query of the same page still reloads it, so that no input from the old day o
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).
 - [ ] Spacing laws S1 to S12: hover every row, and look at 1280 px for an empty right third (S4, S7).
-- [ ] Squint test: exactly one thing stands out, and it is the right one.
+- [ ] Hierarchy laws H1 to H10: the four lines and the three stops are written down, and the blur test passes at 360 and 1280 px.
 - [ ] Real page in Chromium at 360 px and 1280 px, light and dark, long names, empty and full data. Left edges line up.
 - [ ] Count colors, boxes and buttons. Remove one of each if you can.
 - [ ] Block scripts and press each kind of control: it reacts under 100 ms (L1). Load the page slowly: its own skeleton shows and nothing jumps (L18).

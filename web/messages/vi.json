@@ -393,7 +393,7 @@
       },
       {
         "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
-        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ, số bốc thăm và việc điểm danh. Chúng tôi không thu số điện thoại hay ngày sinh đầy đủ.\n\nMục đích duy nhất: xếp học sinh vào câu lạc bộ, báo kết quả, điểm danh và kiểm tra lại kết quả xếp. Không dùng để quảng cáo, không bán, không chia cho bên khác ngoài danh sách bên xử lý bên dưới.\n\nMáy chủ ghi lại các lần đăng nhập và các lần bị từ chối quyền, kèm mã tài khoản khi biết. Bản ghi này không có email hay địa chỉ IP và chỉ được giữ trong thời gian ngắn theo dịch vụ máy chủ."
+        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ, số bốc thăm và việc điểm danh. Chúng tôi không thu số điện thoại hay ngày sinh đầy đủ.\n\nMục đích duy nhất: xếp học sinh vào câu lạc bộ, báo kết quả, điểm danh và kiểm tra lại kết quả xếp. Không dùng để quảng cáo, không bán, không chia cho bên khác ngoài danh sách bên xử lý bên dưới.\n\nMáy chủ ghi lại các sự kiện bảo mật như đăng nhập, đăng xuất, gửi mã, thay đổi passkey và các yêu cầu bị từ chối, kèm mã tài khoản khi biết. Bản ghi này không có email hay địa chỉ IP và chỉ được giữ trong thời gian ngắn theo dịch vụ máy chủ."
       },
       {
         "title": "Cơ sở xử lý và sự đồng ý",

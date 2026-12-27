@@ -59,6 +59,23 @@
   --danger:           var(--c-rust);       /* Red Means Wrong: errors only */
   --danger-wash:      var(--c-rust-wash);
   --focus:            var(--c-indigo);
+  /* DM1: vai riêng cho hình trang trí lớn và cho chỗ mà bản đêm cần màu khác. Bên sáng trỏ đúng token cũ. */
+  --hinh-lon:         var(--brand);        /* khối lớn nhất: nền logo mở ra, ô gạch a, c, d */
+  --hinh-dam:         var(--text);         /* khối đậm: vuông, vòng, nửa tròn */
+  --hinh-nhat:        var(--selected);     /* khối nhạt */
+  --dang-lam:         var(--surface-1);    /* nền của bước cần làm lúc này */
+  --cham-xep:         var(--ok);           /* nhiều chấm «đã có chỗ» cùng lúc */
+  --noi:              var(--surface-raised);   /* lớp nổi trên tờ: trình đơn, thông báo nổi, bảng cookie */
+  --khung:            var(--surface-3);        /* vạch của khung chờ */
+  /* Logo mở ra ở đầu trang chủ (Truong, 2026-12-27: giữ màu cam vui, thẻ chữ phải thấy ngay). Thẻ sáng viền mực trên đĩa cam. */
+  --logo-dia:         var(--brand);              /* cam đất nung như cũ (Truong, 2026-12-27) */
+  --logo-vien:        var(--text);               /* viền mực để thẻ chữ nổi trên đĩa cam */
+  --logo-the:         var(--surface-raised);
+  --logo-chu:         var(--text);
+  --logo-phu:         var(--text-2);
+  --logo-so:          var(--action);
+  --logo-chon:        var(--text);
+  --logo-chon-chu:    var(--surface-raised);
   --scrim:            oklch(0.2252 0.0051 39.4 / 0.45);
   --ink-tint:         oklch(0.2252 0.0051 39.4 / 0.08);   /* nền rê chuột của nút viền, bóng nhẹ */
   --press:            oklch(0.2252 0.0051 39.4 / 0.10);   /* PX28: lớp phủ khi đang bấm (bam.css) */
@@ -68,6 +85,9 @@
   --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   --fs-hero: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
+  /* PC1: bậc chữ trang > mục > hàng (--fs-title) > sự kiện chính (--fs-figure). */
+  --fs-page: clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem);
+  --fs-section: 1.5rem;
   --fs-headline: 1.75rem;
   --fs-title: 1.25rem;
   --fs-figure: 1.125rem;
@@ -112,34 +132,51 @@
 
   /* PX2: bộ token ĐÊM. Cùng sắc độ (hue) với bộ sáng; độ sáng đảo lại. Chữ ≥ 4.5:1, vòng focus ≥ 3:1
      (web/tests/px2_che_do_toi.test.ts tính lại từ chính tệp này). */
-  --c-surface:         oklch(0.1899 0.0053 39.4);  /* #161312 */
-  --c-lowest:          oklch(0.1658 0.0040 48.5);  /* #100e0d */
-  --c-low:             oklch(0.2252 0.0051 39.4);  /* #1e1b1a */
-  --c-container:       oklch(0.2423 0.0050 39.4);  /* #221f1e */
-  --c-high:            oklch(0.2849 0.0062 34.3);  /* #2d2928 */
-  --c-highest:         oklch(0.3288 0.0060 34.3);  /* #383433 */
-  --c-on-surface:      oklch(0.9152 0.0097 41.9);  /* #e9e1de */
-  --c-on-variant:      oklch(0.8285 0.0083 36.5);  /* #ccc5c3 */
-  --c-outline:         oklch(0.6555 0.0089 36.5);  /* #968f8d */
-  --c-outline-variant: oklch(0.3974 0.0064 48.6);  /* #4a4644 */
-  --c-tonal:           oklch(0.3981 0.0237 38.1);  /* #53433e */
-  --c-on-tonal:        oklch(0.9171 0.0277 40.2);  /* #f5ded6 */
-  --c-selected:        oklch(0.3981 0.0237 38.1);  /* #53433e  as before PM1 */
-  --c-clay:         oklch(0.700 0.115 42);
-  --c-clay-deep:    oklch(0.780 0.105 45);
-  --c-clay-deeper:  oklch(0.840 0.090 45);
-  --c-moss:         oklch(0.790 0.095 155);
-  --c-moss-wash:    oklch(0.300 0.040 155);
-  --c-gold:         oklch(0.820 0.110 80);
-  --c-gold-wash:    oklch(0.320 0.055 80);
-  --c-rust:         oklch(0.790 0.115 28);
-  --c-rust-wash:    oklch(0.300 0.050 28);
-  --c-indigo:       oklch(0.790 0.115 262);
+  /* DM1 (Truong, 2026-12-26: «dark mode to have quality as the light mode»): càng gần người đọc càng sáng (L14), xám ấm hơn,
+     chữ thân tách khỏi chữ mờ, đất nung đậm màu hơn, hình trang trí lặng hơn nút chính (L8). */
+  --c-surface:         oklch(0.1899 0.0053 39.4);  /* #161312  nền trang; giữ nguyên cho MAU_THANH */
+  --c-low:             oklch(0.214 0.011 50);
+  --c-container:       oklch(0.232 0.012 50);      /* cột phụ, đầu bảng */
+  --c-lowest:          oklch(0.256 0.013 50);      /* tờ chính, ô nhập */
+  --c-high:            oklch(0.292 0.015 50);      /* hộp thoại, trình đơn */
+  --c-highest:         oklch(0.350 0.017 50);
+  --c-on-surface:      oklch(0.955 0.012 75);
+  --c-on-variant:      oklch(0.785 0.018 65);
+  --c-outline:         oklch(0.620 0.022 55);
+  --c-outline-variant: oklch(0.365 0.016 50);
+  --c-tonal:           oklch(0.335 0.016 50);
+  --c-on-tonal:        oklch(0.930 0.014 70);
+  --c-selected:        oklch(0.330 0.050 42);
+  --c-clay:         oklch(0.660 0.130 42);
+  --c-clay-deep:    oklch(0.755 0.130 46);
+  --c-clay-deeper:  oklch(0.815 0.110 50);
+  --c-moss:         oklch(0.770 0.085 155);
+  --c-moss-wash:    oklch(0.320 0.050 155);
+  --c-gold:         oklch(0.830 0.125 82);
+  --c-gold-wash:    oklch(0.335 0.060 80);
+  --c-rust:         oklch(0.775 0.125 20);
+  --c-rust-wash:    oklch(0.320 0.070 22);
+  --c-indigo:       oklch(0.790 0.105 262);
+  --hinh-lon:       oklch(0.440 0.105 40);
+  --hinh-dam:       oklch(0.350 0.050 45);
+  --hinh-nhat:      oklch(0.300 0.035 45);
+  --dang-lam:       var(--surface-3);
+  --cham-xep:       oklch(0.620 0.075 155);
+  --noi:            var(--surface-3);
+  --khung:          var(--tonal);
+  --logo-dia:       var(--brand);
+  --logo-vien:      var(--c-surface);
+  --logo-the:       var(--c-on-surface);
+  --logo-chu:       var(--c-surface);
+  --logo-phu:       oklch(0.400 0.015 50);
+  --logo-so:        oklch(0.470 0.130 40);
+  --logo-chon:      var(--c-surface);
+  --logo-chon-chu:  var(--c-on-surface);
   --on-action:      var(--c-surface);
   --action-edge:    oklch(0.600 0.110 42);
   --scrim:          oklch(0 0 0 / 0.6);
-  --ink-tint:       oklch(0.9152 0.0097 41.9 / 0.10);
-  --press:          oklch(0.9152 0.0097 41.9 / 0.08);
+  --ink-tint:       oklch(0.955 0.012 75 / 0.10);
+  --press:          oklch(0.955 0.012 75 / 0.08);
   --press-dam:      oklch(0 0 0 / 0.20);   /* nút đầy ban đêm nền sáng nên tối đi khi bấm */
   --shadow-lift: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
   --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0 0 0 / 0.4);

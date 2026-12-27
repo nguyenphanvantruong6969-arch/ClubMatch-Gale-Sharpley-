@@ -4,4 +4,8 @@ export const HAN_CHO_MS = {
   xacThuc: 10_000,
   /** Hàm xuất Sổ nhập (hàm Python chạy tối đa 30 giây). */
   xuatSoNhap: 28_000,
+  /** Data API và Postgres qua HTTP. */
+  duLieu: 30_000,
+  /** Hỏi thông tin và đọc đầu tệp ở kho (không áp cho luồng phát lại video). */
+  kho: 15_000,
 } as const;

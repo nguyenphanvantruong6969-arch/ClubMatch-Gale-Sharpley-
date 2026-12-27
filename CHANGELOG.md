@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô D: câu đầy đủ về bản ghi bảo mật trên trang Quyền riêng tư
+
+- `web/messages/{vi,en}.json`, mục "Khi có tài khoản": câu về bản ghi nay kể các sự kiện bảo mật được ghi (đăng nhập, đăng xuất, gửi mã, thay đổi passkey, yêu cầu bị từ chối), khớp `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`. Truong duyệt ngày 27/12/2026.
+- Tests: không thêm (chỉ đổi câu chữ; `web/tests/av1d_trinh_duyet.test.ts` vẫn chạy).
+
 ## 2026-12-27 — AV1 lô D: câu về bản ghi đăng nhập trên trang Quyền riêng tư
 
 - Thêm một đoạn (vi, en) ở mục "Khi có tài khoản": máy chủ ghi lần đăng nhập và lần bị từ chối quyền. Gộp main vào nhánh nhắc trình duyệt cũ; bảng ASVS đếm lại.
@@ -9,7 +14,24 @@
 
 - Trình duyệt không có `color-mix()` thấy một lời nhắc ở đầu trang (chỉ bằng CSS); bấm "Đã hiểu" thì ẩn 30 ngày. Thêm cookie `cm_trinh_duyet` vào mục cookie của chính sách quyền riêng tư (VI, EN).
 - `web/src/components/CanhTrinhDuyet.tsx`, `web/src/lib/giao_dien/trinh_duyet{,_actions}.ts`, `web/src/app/[locale]/layout.tsx`, `globals.css`, `web/messages`.
-- Tests: `web/tests/av1d_trinh_duyet.test.ts`.
+- Tests: không thêm (chỉ đổi câu chữ; `web/tests/av1d_trinh_duyet.test.ts` vẫn chạy).
+
+## 2026-12-27 — PC1 (web): phân cấp chữ
+
+- Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
+- Tệp: `web/src/app/tokens.css`, `web/src/app/globals.css`, `web/src/components/trang/KhungCho.{css,tsx}`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, trang `vong-2` và `khao-sat` của học sinh, `DESIGN.md`. Tests: `web/tests/pc1_phan_cap.test.ts`.
+
+## 2026-12-27 — AV1 (web): thời gian chờ, ghi lỗi kết nối, trần địa chỉ, thử lại khi bế tắc
+
+- Lời gọi Data API và Postgres chờ tối đa 30 giây; đọc kho tệp 15 giây. Lỗi kết nối Data API được ghi `loi_kiem_soat`.
+- Địa chỉ Data API quá 12000 ký tự thì không gửi. Bế tắc (`40P01`, `40001`) thì thử lại một lần.
+- Bảng ASVS: ghi chú 4.2.5, 13.1.3, 15.4.3, 16.3.4. Tests: `web/tests/av1x_rest.test.ts`; `web/tests/media.test.ts` (khai báo tín hiệu huỷ).
+
+## 2026-12-27 — AV1 (web): đăng nhập lại đóng phiên cũ, đăng xuất che các thẻ khác
+
+- Đăng nhập thành công thì phiên trình duyệt đang cầm bị đóng ở dịch vụ đăng nhập.
+- Đăng xuất ở một thẻ thì trang cổng ở thẻ khác che nội dung ngay, rồi tải lại khi phiên đã hết.
+- Bảng ASVS: ghi chú 7.2.4, 14.3.1. Tests: `web/tests/av1y_phien.test.ts`, `web/tests/av1b2_canh_phien.test.ts`.
 
 ## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
 
@@ -97,6 +119,12 @@
 
 - Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
+
+## 2026-12-26 — DM1 (web): giao diện tối ngang giao diện sáng
+
+- Bảng màu tối mới: càng gần người đọc càng sáng, chữ thân tách rõ khỏi chữ mờ, đất nung đậm hơn, hình trang trí và chấm «đã có chỗ» lặng hơn nút chính; trình đơn, thông báo nổi, bảng cookie nổi trên tờ. Giao diện sáng chỉ đổi ở logo mở đầu trang chủ: đĩa giữ màu cam, chữ 16 px, thẻ chữ có viền mực (cả hai giao diện). Không đổi câu chữ, không migration.
+- Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
 ## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
 
