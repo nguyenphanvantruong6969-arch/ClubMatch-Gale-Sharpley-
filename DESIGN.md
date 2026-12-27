@@ -429,9 +429,12 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    (`min-block-size: 100dvh`) with a flexing `main`, so the footer sits at the bottom of short pages. Header height is
    `--header-h`; do not let a page override it. Content width and `.wrap` gutters are identical on every page.
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
-   **Not met today (BT8, 2026-12-27):** the Be Vietnam Pro files the site serves have no tabular figures (`tnum`), so `.num` changes
-   nothing: at weight 400 «1» is 385 units wide and «4» is 710. A number that changes in place or stacks in a column needs a figure face
-   that has `tnum`, or a fixed-width slot. Which of the two is still open. Check: two different numbers of equal length measure the same width.
+   Be Vietnam Pro has no tabular figures (`tnum`), so the ten digits in those places come from `so-deu` (BT14): a face made of
+   fonts already on the device (Arial, Helvetica, Roboto, Liberation Sans), limited to U+0030 to U+0039. Nothing is downloaded;
+   letters stay Be Vietnam Pro; kerning is off there, because
+   Arial and Liberation pull two «1» together; a device with none of those fonts keeps the old digits. A new rule that declares `tnum` or
+   `tabular-nums` is added to the `so-deu` list in `globals.css`. Check: 111 and 444 measure the same width
+   (`kiem-trang-cong.mjs`), and `bt14_so_deu.test.ts` keeps the list complete.
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
    component to another font stack for a state.
    **Mode switch (PX23):** one View Transition of the whole page, never per-element color transitions: the new theme opens as a circle from

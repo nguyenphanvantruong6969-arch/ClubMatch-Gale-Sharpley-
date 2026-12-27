@@ -16,8 +16,21 @@ export default function TurnstileWidget({ siteKey, resetKey }: { siteKey: string
   const idRef = useRef<string | null>(null);
 
   const ve = useCallback(() => {
-    idRef.current = veTurnstile(window.turnstile, boxRef.current, siteKey, idRef.current);
+    // BT11: hộp theo ngôn ngữ và nền sáng / đêm của trang, không theo trình duyệt.
+    const { lang, dataset } = document.documentElement;
+    idRef.current = veTurnstile(window.turnstile, boxRef.current, siteKey, idRef.current, { theme: dataset.theme === "dark" ? "dark" : "light", language: lang || undefined });
   }, [siteKey]);
+
+  // Đổi VI / EN hay sáng / đêm tại chỗ thì vẽ lại hộp.
+  useEffect(() => {
+    const nghe = new MutationObserver(() => {
+      goTurnstile(window.turnstile, idRef.current);
+      idRef.current = null;
+      ve();
+    });
+    nghe.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-theme"] });
+    return () => nghe.disconnect();
+  }, [ve]);
 
   useEffect(() => {
     ve(); // api.js đã tải từ trang trước: vẽ ngay; chưa tải thì onReady của Script sẽ vẽ

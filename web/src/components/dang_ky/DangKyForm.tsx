@@ -32,8 +32,10 @@ const DEBOUNCE_MS = 1500;
  * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 15 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
  * - Quyền ghi do RLS quyết (hàm SQL `luu_dang_ky` chạy bằng quyền của chính học sinh).
  */
-export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, nopLuc = null }: {
+export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, nopLuc = null, phieuIn = "" }: {
   termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null; nopLuc?: string | null;
+  /** BT12: tên học sinh và học kỳ, chỉ hiện trên bản in. */
+  phieuIn?: string;
 }) {
   const t = useTranslations("dangKy");
   const tl = useTranslations("hocKy");
@@ -150,6 +152,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   return (
     <div className="reg">
+      {phieuIn && <p className="chi-in">{phieuIn}</p>}
       <div className="reg-top">
         {/* BT9: hai câu nằm chung một ô, câu kia ẩn, nên đổi trạng thái không đẩy phần bên dưới. */}
         {trangThai === "submitted" && (
@@ -159,9 +162,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           </div>
         )}
         {han && <p className="han">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
-        <p className="muted reg-luu" role="status" aria-live="polite">
-          {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
-        </p>
       </div>
 
       {buoc.kieu === "chon" && (() => {
@@ -170,9 +170,9 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         const t0 = phieu[d.id];
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
-            <h2 id="buoc-tieu-de">{t.giu("chon.tieuDe")}</h2>
-            <p className="nhan-manh">{t.giu("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
-            <p className="muted">{t.giu("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
+            <h2 id="buoc-tieu-de" className="reg-td-chon">{t.giu("chon.tieuDe")}</h2>
+            {/* BT12: buổi và lời dặn chung một đoạn, để câu lạc bộ đầu tiên nằm trong màn hình điện thoại. Lời dặn đứng cạnh số người chọn. */}
+            <p>{t.doan((t) => <><strong>{t("buoiThu", { ten: d.label, b: 2 * buoc.ngay + 1, tong: thuTuBuoc.length })}.</strong> <span className="muted">{t("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</span></>)}</p>
             {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
             <ul className={coHinh ? "tiles co-hinh" : "tiles"}>
               {dsClb.map((c) => {
@@ -221,6 +221,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t.giu("xem.tieuDe")}</h2>
+          {/* BT12 (L23): tổng số bước tính cả bước xem lại, vì bước này có nút riêng. */}
+          <p className="muted">{t.giu("buocCuoi", { b: thuTuBuoc.length, tong: thuTuBuoc.length })}</p>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (
@@ -248,8 +250,15 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           ))}
           </div>
           {trangThai === "submitted" && <p className="muted">{t.giu("xem.suaSauNop")}</p>}
+          {/* BT12: học sinh giữ được bằng chứng đã nộp gì, lúc nào (in ra giấy hoặc lưu PDF). */}
+          {trangThai === "submitted" && !chuaGui && <button type="button" className="link-btn" onClick={() => window.print()}>{t.giu("xem.in")}</button>}
         </section>
       )}
+
+      {/* BT12: dòng «đã lưu nháp» đứng dưới danh sách, gần thanh nút, để câu lạc bộ đầu tiên lên cao trên điện thoại. */}
+      <p className="muted reg-luu" role="status" aria-live="polite">
+        {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
+      </p>
 
       <div className="action-bar">
         {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
@@ -375,7 +384,7 @@ function BuocXep({ ngay, i, n, t0, loaiCua, ten, capNhat, nhac, datNhac }: {
   return (
     <section aria-labelledby="xep-tieu-de" className="reg-step">
       <h2 id="xep-tieu-de">{t.giu("xep.tieuDe")}</h2>
-      <p className="muted">{t.giu("buoiThu", { ten: ngay.label, i: i + 1, n })}</p>
+      <p className="muted">{t.giu("buoiThu", { ten: ngay.label, b: 2 * i + 2, tong: 2 * n + 1 })}</p>
       <p className="muted">{t.giu("xep.goiY")}</p>
       <div className={oHuyChuong.length > 0 ? "reg-xep co-huy-chuong" : "reg-xep"}>
       <div>

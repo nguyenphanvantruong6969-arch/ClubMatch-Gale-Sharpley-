@@ -119,6 +119,23 @@ async function bangTrinhDuyet() {
       const cau = m.hocKy.chiTiet.ketQuaChuyen.replace("{giaiDoan}", m.hocKy.giaiDoanTrongCau.PRECHECK);
       can(await a.p.getByText(cau).first().waitFor({ timeout: 8000 }).then(() => true, () => false), `[${ten}] chuyển giai đoạn báo «${cau}»`);
       await a.chup("chuyen-giai-doan");
+      // BT14 (DESIGN.md mục 7, luật 7): «111» và «444» rộng bằng nhau ở những chỗ có số, cả chữ thường lẫn chữ đậm.
+      const lechSo = await a.p.evaluate(async () => {
+        const kq = [];
+        for (const lop of ["num", "seat-text", "rank-n", "figure-line"]) {
+          const o = document.createElement("span");
+          o.className = lop;
+          o.style.cssText = "position:absolute;white-space:pre";
+          document.querySelector("main").append(o);
+          const cs = getComputedStyle(o);
+          await document.fonts.load(`${cs.fontWeight} ${cs.fontSize} so-deu`, "14").catch(() => {});
+          const [mot, bon] = ["111", "444"].map((chu) => { o.textContent = chu; return o.getBoundingClientRect().width; });
+          if (Math.abs(mot - bon) > 0.5) kq.push(`.${lop}: 111 rộng ${mot.toFixed(1)}, 444 rộng ${bon.toFixed(1)}`);
+          o.remove();
+        }
+        return kq;
+      });
+      can(lechSo.length === 0, `[${ten}] chữ số rộng bằng nhau${lechSo.length ? `: ${lechSo.join("; ")}` : ""}`);
       // Nhập danh sách: chọn tệp tên dài, trang không tràn.
       await a.mo(`/a/${TRUONG}/thanh-vien/nhap`);
       await a.p.locator("#tep").setInputFiles({ name: "danh_sach_hoc_sinh_khoi_10_11_12_nam_hoc_2026_2027_ban_cuoi.csv", mimeType: "text/csv", buffer: Buffer.from("email,ho_ten\nan@vidu.vn,Nguyễn An\n") });
@@ -174,6 +191,21 @@ async function bangTrinhDuyet() {
       await tiep.click({ force: true });
       can(await tiep.getAttribute("aria-disabled") === "true" && await lyDo.isVisible() && await s.p.getByRole("heading", { name: m.dangKy.chon.tieuDe }).count() === 1, `[${ten}] chưa chọn câu lạc bộ: nút Tiếp tục khoá, có lý do`);
       await s.chup("dang-ky-cookie");
+      // BT12: ở 360 × 640, sau khi trả lời bảng cookie, thấy tên và nút Chọn của câu lạc bộ đầu tiên mà không phải cuộn.
+      // Cả thẻ (mô tả, số chỗ, Chi tiết) cao hơn phần còn lại của màn hình này nên không đặt làm mức.
+      if (rong === 360) {
+        const b = await vao("student.OPEN");
+        await b.mo(`/s/${TRUONG}`);
+        await b.p.waitForTimeout(400);
+        const d = await b.p.evaluate(() => {
+          const h = (s) => document.querySelector(s).getBoundingClientRect();
+          return { dau: Math.round(h(".tile-item").top), ten: Math.round(h(".tile-item .tile-name").bottom), nut: Math.round(h(".tile-item .tile-state").bottom), het: Math.round(h(".tile-item").bottom), thanh: Math.round(h(".action-bar").top) };
+        });
+        console.log(`::notice title=the-dau ${lang}::thẻ ${d.dau} tới ${d.het}px, thanh nút từ ${d.thanh}px`);
+        can(d.ten <= d.thanh && d.nut <= d.thanh, `[${ten}] câu lạc bộ đầu tiên: tên và nút Chọn thấy được (thẻ ${d.dau} tới ${d.het}px, thanh từ ${d.thanh}px)`);
+        await b.chup("bt12-the-dau");
+        await b.xong();
+      }
       await s.p.locator("button.tile").first().click();
       can(await tiep.getAttribute("aria-disabled") === null && await lyDo.count() === 0, `[${ten}] chọn một câu lạc bộ thì nút mở`);
       await tiep.click();
@@ -308,6 +340,11 @@ async function bangTrinhDuyet() {
         const d = await vao("student.OPEN", { traLoi: false });
         await d.mo("/demo");
         await d.p.locator(".cookie-bar").waitFor();
+        if (rong === 360) {
+          const day = await d.p.locator(".demo-controls .btn-primary").evaluate((e) => Math.round(e.getBoundingClientRect().bottom));
+          can(day <= 640, `[${ten}] bản chạy thử: nút Bước tiếp theo nằm trong màn hình đầu (đáy ${day}px / 640px)`);
+          await d.chup("bt11-demo-dau");
+        }
         await d.p.getByRole("button", { name: m.demo.controls.step, exact: true }).first().click();
         let dock = null;
         for (let i = 0; i < 12 && !dock; i++) {
@@ -337,6 +374,35 @@ async function bangTrinhDuyet() {
           if (du > 0) ds.push(`${x[lang]} (+${du}px)`);
         }
         can(ds.length === 0, `[${ten}] ${phien ? "đã đăng nhập" : "khách"}: ${CONG_KHAI.length} trang công khai không tràn ngang${ds.length ? `: ${ds.join(", ")}` : ""}`);
+        await n.xong();
+      }
+
+      // BT11: trang tiếng Việt không chừa dòng trống cho câu tiếng Anh dài hơn (VI và EN vẫn cùng vị trí: rút câu tiếng Anh).
+      if (rong === 360 && lang === "vi") {
+        const n = await vao(null, { traLoi: false });
+        const ds = [];
+        for (const r of [360, 500]) {
+          await n.p.setViewportSize({ width: r, height: 800 });
+          // Trang quyền riêng tư và trang nghiên cứu: lời pháp lý và lời của tác giả, chỉ đổi khi được duyệt riêng.
+          for (const x of CONG_KHAI.filter((y) => !["/quyen-rieng-tu", "/nghien-cuu", "/dieu-khoan"].includes(y.vi))) {
+            await n.p.goto(GOC + await dichDen(x.vi, null), { waitUntil: "load" });
+            await n.p.locator("h1").first().waitFor();
+            await n.p.evaluate(() => document.fonts.ready);
+            const du = await n.p.evaluate(() => [...document.querySelectorAll("main chu-n[data-en]")].flatMap((e) => {
+              const chu = e.querySelector(":scope > chu-t");
+              if (!chu || getComputedStyle(e).display !== "inline-grid" || !e.getClientRects().length) return [];
+              const v = document.createRange();
+              v.selectNodeContents(chu);
+              const dong = [...v.getClientRects()].filter((o) => o.width > 0);
+              if (!dong.length) return [];
+              const cao = Math.max(...dong.map((o) => o.bottom)) - Math.min(...dong.map((o) => o.top));
+              const mot = parseFloat(getComputedStyle(chu).lineHeight) || 24;
+              return e.getBoundingClientRect().height - cao >= mot * 0.8 ? [e.getAttribute("data-en")] : [];
+            }));
+            ds.push(...du.map((c) => `${r}px ${x.vi}: ${c}`));
+          }
+        }
+        can(ds.length === 0, `trang công khai tiếng Việt không có dòng trống chừa cho tiếng Anh (360 và 500px)${ds.length ? `:\n  ${ds.join("\n  ")}` : ""}`);
         await n.xong();
       }
 
