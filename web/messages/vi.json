@@ -3988,7 +3988,6 @@
     "tinhTrang": "{co}/{tong} có mã"
   },
   "vao": {
-    "thieuMa": "Hãy nhập đủ mã rồi bấm Vào: đã nhập {n}/{tong} ký tự.",
     "title": "Vào bằng mã cá nhân",
     "lede": "Hãy nhập mã trên phiếu do trường phát hoặc quét mã QR, không cần email.",
     "nhan": "Mã",
@@ -4002,7 +4001,8 @@
     "matPhieu": "Nếu mất phiếu hoặc mã không dùng được, hãy báo quản trị trường để lấy mã mới.",
     "dangNhapEmail": "Chọn cách đăng nhập khác",
     "hienMa": "Hiện mã",
-    "anMa": "Ẩn mã"
+    "anMa": "Ẩn mã",
+    "thieuMa": "Hãy nhập đủ mã rồi bấm Vào: đã nhập {n}/{tong} ký tự."
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",
