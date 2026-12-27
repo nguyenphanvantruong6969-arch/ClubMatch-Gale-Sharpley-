@@ -119,6 +119,23 @@ async function bangTrinhDuyet() {
       const cau = m.hocKy.chiTiet.ketQuaChuyen.replace("{giaiDoan}", m.hocKy.giaiDoanTrongCau.PRECHECK);
       can(await a.p.getByText(cau).first().waitFor({ timeout: 8000 }).then(() => true, () => false), `[${ten}] chuyển giai đoạn báo «${cau}»`);
       await a.chup("chuyen-giai-doan");
+      // BT14 (DESIGN.md mục 7, luật 7): «111» và «444» rộng bằng nhau ở những chỗ có số, cả chữ thường lẫn chữ đậm.
+      const lechSo = await a.p.evaluate(async () => {
+        const kq = [];
+        for (const lop of ["num", "seat-text", "rank-n", "figure-line"]) {
+          const o = document.createElement("span");
+          o.className = lop;
+          o.style.cssText = "position:absolute;white-space:pre";
+          document.querySelector("main").append(o);
+          const cs = getComputedStyle(o);
+          await document.fonts.load(`${cs.fontWeight} ${cs.fontSize} so-deu`, "14").catch(() => {});
+          const [mot, bon] = ["111", "444"].map((chu) => { o.textContent = chu; return o.getBoundingClientRect().width; });
+          if (Math.abs(mot - bon) > 0.5) kq.push(`.${lop}: 111 rộng ${mot.toFixed(1)}, 444 rộng ${bon.toFixed(1)}`);
+          o.remove();
+        }
+        return kq;
+      });
+      can(lechSo.length === 0, `[${ten}] chữ số rộng bằng nhau${lechSo.length ? `: ${lechSo.join("; ")}` : ""}`);
       // Nhập danh sách: chọn tệp tên dài, trang không tràn.
       await a.mo(`/a/${TRUONG}/thanh-vien/nhap`);
       await a.p.locator("#tep").setInputFiles({ name: "danh_sach_hoc_sinh_khoi_10_11_12_nam_hoc_2026_2027_ban_cuoi.csv", mimeType: "text/csv", buffer: Buffer.from("email,ho_ten\nan@vidu.vn,Nguyễn An\n") });

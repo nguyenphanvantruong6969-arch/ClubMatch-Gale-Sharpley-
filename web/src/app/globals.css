@@ -48,6 +48,22 @@
   --header-h: 4rem;
 }
 
+/* BT14 (DESIGN.md mục 7, luật 7): Be Vietnam Pro không có chữ số rộng bằng nhau. Riêng mười chữ số ở những chỗ có số
+   lấy từ phông có sẵn trên máy, vốn rộng bằng nhau (Arial, Helvetica, Roboto, Liberation Sans). Không tải thêm tệp nào;
+   máy không có phông nào trong số này thì chữ số vẫn là Be Vietnam Pro như trước. Chữ cái không đổi. */
+@font-face {
+  font-family: "so-deu";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"), local("LiberationSans");
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "so-deu";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  unicode-range: U+0030-0039;
+}
+
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   /* SP1: khoảng cách không đổi khi chuyển chế độ/tab/trang: chừa sẵn chỗ thanh cuộn (khỏi nhảy ngang
@@ -1207,6 +1223,12 @@
   .hint-loi { color: var(--danger); }
   .field input[aria-invalid="true"] { border-color: var(--danger); }
   .field-error { color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
+
+  /* BT14: mọi chỗ khai chữ số rộng bằng nhau đều lấy chữ số từ "so-deu". Đặt cuối lớp để thắng `font-family: inherit`.
+     Thêm chỗ mới có tnum thì thêm vào đây (tests/bt14_so_deu.test.ts giữ). */
+  .num, .field input[autocomplete="one-time-code"], .dcs, .phase-step::before, .gv-so, .ma-dai, .sheet-facts dd, .seat-text,
+  .bs4-ve li, .rank-n, .figure-line, .progress-table, .table-wrap .cot-so, .gy-o-so, .gy-chip, .gy-cot dd,
+  .gy .table-wrap .gy-so, .lb-gio, .lb-tien-do, .ll-phieu i { font-family: "so-deu", var(--font); }
 }
 
 /* B1: in danh sách lớp chủ nhiệm: chỉ còn nội dung trang. */
