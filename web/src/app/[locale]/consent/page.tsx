@@ -18,7 +18,7 @@ export async function generateMetadata() {
 
 /** A5: trang đồng ý điều khoản và quyền riêng tư, hiện một lần sau khi đăng nhập (và lại khi văn bản đổi phiên bản). */
 export default async function Page({ searchParams }: {
-  searchParams: Promise<{ loi?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = await getLocale();
   const { loi } = await searchParams;

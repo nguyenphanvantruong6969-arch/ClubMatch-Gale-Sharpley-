@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): danh sách tên máy khi chuyển ra ngoài, tham số lặp
+
+- `lib/auth/dich_ngoai.ts`: đăng nhập ngoài và gắn Google chỉ chuyển tới `accounts.google.com`, `login.microsoftonline.com` hoặc máy chủ Neon Auth.
+- Trang Tham gia, Thông báo, Đồng ý, Đăng nhập chịu được tham số lặp trên địa chỉ (trước đây `/join?ma=a&ma=b` lỗi trang).
+- Bảng ASVS: 3.7.2, 15.3.6, 15.3.7 thành `dat`. Tests: `web/tests/av1m_dich_va_tham_so.test.ts`.
+
 ## 2026-12-27 — AV1 lô B (web): test kiểm đầu vào của mọi server action và route
 
 - `web/tests/av1l_dau_vao.test.ts`: mã định danh, lựa chọn, số sai dạng không tới Data API; action, ô hay route mới phải khai. Không đổi mã sản phẩm.
