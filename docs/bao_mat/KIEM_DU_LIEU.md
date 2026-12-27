@@ -85,3 +85,6 @@ Cách giữ an toàn cho người tải về:
 - Byte đầu không khớp loại đã khai, cỡ sai hoặc loại ngoài danh sách: không ghi sổ, nên không ai tải lại được.
 - Phản hồi phục vụ tệp có CSP `sandbox`, `nosniff`, không lưu đệm công khai.
 - Không có quét mã độc. CSV và JSON được phân tích thành dữ liệu, không lưu nguyên tệp.
+
+## Test giữ việc kiểm đầu vào (ASVS 2.2.1)
+`web/tests/av1l_dau_vao.test.ts` gọi mọi server action với từng ô sai dạng và ghi lại những gì gửi tới Data API. Chỉ các ô trong danh sách `DI_NGUYEN` (chữ tự do, ngày giờ, mã câu hỏi) được đi nguyên xuống hàm SQL. Thêm action, ô chữ hay route mới mà chưa khai thì test đỏ. Trang (`params`, `searchParams`) chưa được test này dò: trang chỉ đọc, sau cổng vai và RLS.
