@@ -570,3 +570,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô B (web: test mật mã hỏng thì đóng) | đang: PR mở | 2026-12-27 | web/tests/av1r_mat_ma_hong.test.ts | web/tests/av1r_mat_ma_hong.test.ts | |
 | AV1 lô B (web: điểm ảnh, tổ hợp dữ liệu) | đang | 2026-12-27 | web/src/lib/lam_bai/, docs/bao_mat/ | web/tests/av1s_diem_anh.test.ts, tests/test_av1_to_hop.py | |
 | AV1 lô B (web: đích xuất, header gửi đi) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/header_ra.ts, web/src/lib/ | web/tests/av1t_dich_va_header.test.ts | |
+| AV1 lô C (web: tài liệu dịch vụ đăng nhập, mức 1) | đang: PR mở | 2026-12-27 | docs/bao_mat/XAC_THUC.md | tests/test_av1_asvs.py | |

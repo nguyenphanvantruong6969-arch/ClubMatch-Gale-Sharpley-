@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô C: đọc tài liệu và mã của dịch vụ đăng nhập (mức 1)
+
+- `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3 thành `nha_cung_cap`.
+
 ## 2026-12-27 — AV1 lô B (web): làm sạch ở đích xuất, trần cho header gửi đi
 
 - Tiêu đề và tên trong thư, phiếu PDF bỏ ký tự điều khiển; ô Excel cắt ở 32767 ký tự.

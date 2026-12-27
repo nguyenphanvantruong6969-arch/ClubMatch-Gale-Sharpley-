@@ -44,3 +44,16 @@ Không đường nào được bỏ qua RLS. Không có đường đăng nhập 
 - Số phiên song song: không giới hạn. Người dùng xem và đóng phiên ở trang "Phiên đang mở" (phải vừa đăng nhập trong 15 phút).
 - Liên kết với nhà cung cấp (Google, Microsoft): họ chỉ xác nhận danh tính lúc đăng nhập. Phiên ClubMatch do Neon Auth tạo, độc lập với phiên ở nhà cung cấp: đăng xuất Google không đăng xuất ClubMatch, đăng xuất ClubMatch không đăng xuất Google. Ứng dụng không yêu cầu đăng nhập lại ở nhà cung cấp theo chu kỳ; lần đăng nhập mới xảy ra khi phiên ClubMatch hết hạn.
 - Cấp lại mã cá nhân hoặc thu hồi mã: phiên cũ bị xoá ngay trong cơ sở dữ liệu.
+
+## Dịch vụ đăng nhập làm gì (đọc tài liệu và mã, 27/12/2026)
+Neon ghi Neon Auth chạy Better Auth 1.7.12 ([nguồn](https://neon.com/docs/auth/about.md)). Các điều dưới đây đọc từ mã của đúng bản đó. Neon không công bố cấu hình họ đặt, và chưa lời gọi thử nào được gửi tới dịch vụ thật, nên giá trị mặc định chỉ là mặc định.
+
+| Việc | Trong mã Better Auth 1.7.12 | Đổi được bằng cấu hình | Nguồn |
+|---|---|---|---|
+| Độ dài mật khẩu | tối thiểu 8, tối đa 128 | có | [create-context](https://unpkg.com/better-auth@1.7.12/dist/context/create-context.mjs) |
+| Luật thành phần mật khẩu | không có, chỉ kiểm độ dài | không | [password](https://unpkg.com/better-auth@1.7.12/dist/utils/password.mjs) |
+| Đổi mật khẩu | bắt buộc gửi mật khẩu hiện tại và mật khẩu mới | không | [update-user](https://unpkg.com/better-auth@1.7.12/dist/api/routes/update-user.mjs) |
+| Băm mật khẩu | chuẩn hoá Unicode NFKC rồi scrypt; không cắt, không đổi hoa thường | có (thay hàm băm) | [@better-auth/utils](https://unpkg.com/@better-auth/utils@0.5.0/dist/password.node.mjs) |
+| Mật khẩu phổ biến, đã lộ | không kiểm; phần bổ sung `haveibeenpwned` không có trong [danh sách Neon hỗ trợ](https://neon.com/docs/auth/guides/plugins.md) | | |
+| Token phiên | 32 ký tự a-z, A-Z, 0-9 từ `crypto.getRandomValues` (khoảng 190 bit) | không | [internal-adapter](https://unpkg.com/better-auth@1.7.12/dist/db/internal-adapter.mjs), [random](https://unpkg.com/@better-auth/utils@0.5.0/dist/random.mjs) |
+| Giới hạn tần suất | đăng nhập, đăng ký, đổi mật khẩu: 3 lần trong 10 giây; gửi mã email: 3 lần trong 60 giây; chỉ bật mặc định ở môi trường sản xuất | có | [rate-limiter](https://unpkg.com/better-auth@1.7.12/dist/api/rate-limiter/index.mjs) |
