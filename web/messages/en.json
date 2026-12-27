@@ -4342,7 +4342,11 @@
       },
       "thieu": "{n, plural, one {# person in this group has} other {# people in this group have}} no passkey yet. Once saved, they need an enrolment code to get in, so issue a code to each of them.",
       "luu": "Save",
-      "daLuu": "Saved.",
+      "daLuu": {
+        "tat": "The second step is off for the whole school.",
+        "quan_tri": "From the next page load, school administrators confirm with a passkey.",
+        "can_bo": "From the next page load, school administrators and teachers confirm with a passkey."
+      },
       "canBo": "School staff",
       "quanTri": "Administrator",
       "giaoVien": "Teacher",

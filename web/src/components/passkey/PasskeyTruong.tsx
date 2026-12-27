@@ -67,7 +67,7 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
           </fieldset>
           {soThieu > 0 && chon !== muc && <p>{t.giu("truong.thieu", { n: soThieu })}</p>}
           {cauLoi("muc")}
-          {xong && <p className="note" role="status">{t.giu("truong.daLuu")}</p>}
+          {xong && <p className="note" role="status">{t.giu(`truong.daLuu.${muc}`)}</p>}
           <p><NutGui className="btn btn-primary" dang={dang === "muc"}>{t.giu("truong.luu")}</NutGui></p>
         </form>
       </section>

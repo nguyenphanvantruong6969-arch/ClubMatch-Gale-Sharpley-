@@ -102,6 +102,7 @@ Không dùng vị trí địa lý, giờ trong ngày hay loại thiết bị đ�
 | Tạo mã mời phụ trách, chủ nhiệm; đặt tên miền tự duyệt | mở quyền xem dữ liệu học sinh |
 | Đóng phiên của người khác hoặc cả trường | làm gián đoạn cả trường |
 | Duyệt trường, mở khoá khẩn, chế độ chỉ đọc (quản trị nền tảng) | tạo quản trị trường, xem dữ liệu một trường, dừng mọi lệnh ghi |
+| Bật, tắt bước hai của trường; cấp mã đăng ký; đặt lại passkey của đồng nghiệp | đổi cách cán bộ vào tài khoản; ngoài 60 phút còn phải xác nhận bằng passkey, và hàm SQL kiểm điều này |
 
 Việc rút lại hoặc siết lại (huỷ yêu cầu xoá, xoá mã mời, đóng mở khoá, từ chối đơn) không cần, để lúc gấp làm được ngay. Lần kiểm nằm ở máy chủ web: hàm SQL vẫn chỉ kiểm vai, nên người gọi thẳng Data API bằng token còn hạn không bị hỏi tuổi phiên (token sống khoảng 15 phút).
 

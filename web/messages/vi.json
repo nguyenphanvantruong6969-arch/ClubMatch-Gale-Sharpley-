@@ -4342,7 +4342,11 @@
       },
       "thieu": "{n} người trong nhóm này chưa có passkey. Khi lưu, họ cần mã đăng ký mới vào được, nên hãy cấp mã cho từng người.",
       "luu": "Lưu",
-      "daLuu": "Đã lưu.",
+      "daLuu": {
+        "tat": "Bước xác nhận thứ hai đã tắt cho cả trường.",
+        "quan_tri": "Từ lần mở trang tiếp theo, quản trị của trường cần xác nhận bằng passkey.",
+        "can_bo": "Từ lần mở trang tiếp theo, quản trị và giáo viên của trường cần xác nhận bằng passkey."
+      },
       "canBo": "Cán bộ của trường",
       "quanTri": "Quản trị",
       "giaoVien": "Giáo viên",
