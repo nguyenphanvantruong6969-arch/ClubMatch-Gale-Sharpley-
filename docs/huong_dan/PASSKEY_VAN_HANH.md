@@ -1,12 +1,12 @@
 # Vận hành passkey (PK1): dành cho người vận hành ClubMatch
 
-Mọi thứ đang tắt. Hướng dẫn cho cán bộ của trường: `PASSKEY.md`. Thiết kế: `docs/phien/PK1_GIAO_THUC.md`.
+Từ 27/12/2026 trang passkey đã hiện cho cán bộ; chưa trường nào và chưa quản trị nền tảng nào bị đòi. Hướng dẫn cho cán bộ của trường: `PASSKEY.md`. Thiết kế: `docs/phien/PK1_GIAO_THUC.md`.
 
 ## Trước khi bật lần đầu
 1. Chốt tên miền chính thức (`NEXT_PUBLIC_SITE_URL`). Passkey gắn với tên miền: đổi tên miền thì mọi người phải đăng ký lại.
-2. Chạy ba migration trên Neon chính, đúng thứ tự: `20261230100000_pk1_passkey.sql`, `20261230110000_pk1b_chan.sql`, `20261231110000_pk1c_van_hanh.sql`. Chạy xong vẫn chưa ai bị đòi gì.
-3. Thử trên một nhánh Neon có hạn: tiêu đề của bước hai có tới CSDL qua Data API thật không. Chưa thử thì chưa bật.
-4. Đặt `PASSKEY_BAT=1` trên Vercel rồi triển khai lại. Lúc này cán bộ thấy trang passkey, chưa trường nào bị đòi.
+2. Chạy ba migration trên Neon chính, đúng thứ tự: `20261230100000_pk1_passkey.sql`, `20261230110000_pk1b_chan.sql`, `20261231110000_pk1c_van_hanh.sql`. Chạy xong vẫn chưa ai bị đòi gì. (Bước 2 và 3 xong ngày 27/12/2026; bước 4 chưa làm.)
+3. Đặt `PASSKEY_BAT=1` trên Vercel rồi triển khai lại. Lúc này cán bộ thấy trang passkey, chưa trường nào bị đòi.
+4. Thử bằng một trường giả: tiêu đề của bước hai có tới CSDL qua Data API thật không. Chưa thử thì chưa trường thật nào được bật.
 5. Quản trị của từng trường tự bật ở trang **Bước xác nhận thứ hai**, quản trị trước rồi mới tới giáo viên.
 
 ## Tắt khẩn cấp
