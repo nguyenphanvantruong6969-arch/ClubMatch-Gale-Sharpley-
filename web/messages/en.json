@@ -218,7 +218,7 @@
       "points": {
         "p1": {
           "term": "A checkable lottery",
-          "text": "Open checks with public information."
+          "text": "Anyone can check that the lottery was not changed."
         },
         "p2": {
           "term": "Track forms class by class",
@@ -233,7 +233,7 @@
           "text": "Students have three days to report it."
         },
         "p5": {
-          "term": "Secure offline software",
+          "term": "Works without the internet",
           "text": "Installs on Windows computers."
         }
       },

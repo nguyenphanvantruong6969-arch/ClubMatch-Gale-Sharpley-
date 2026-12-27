@@ -133,8 +133,42 @@ export default function DemoClient() {
           </label>
         ))}
       </fieldset>
+      {/* BT11: màn hẹp chỉ hiện tên ba tình huống; mô tả của tình huống đang chọn nằm ở đây, chỗ cao theo câu dài nhất. */}
+      <div className="demo-mo-ta">
+        {SCENARIOS.map((s, i) => (
+          <p key={s.id} data-an={idx !== i || undefined}>{t.giu(`scenarios.${s.id}.desc`)}</p>
+        ))}
+      </div>
 
       <div className="demo-main">
+        {/* BT11: nút đứng trước sân khấu, để trên điện thoại thấy ngay mà không phải cuộn. Màn rộng vẫn ở đầu cột phải. */}
+        <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
+          <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
+            {t.giu("controls.step")}
+          </button>
+          <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+            {t.giu("controls.back")}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
+            {running ? t.giu("controls.pause") : t.giu("controls.play")}
+          </button>
+          <button type="button" className="link-btn" onClick={restart} disabled={step === 0}>
+            {t.giu("controls.reset")}
+          </button>
+          <label className="demo-speed">
+            <span>{t.giu("controls.speed")}</span>
+            <span className="chon-giu">
+              {t.chon((t) => (Object.keys(SPEEDS) as Speed[]).map((k) => t(`controls.${k}`)))}
+              <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
+                {(Object.keys(SPEEDS) as Speed[]).map((k) => (
+                  <option key={k} value={k}>
+                    {t(`controls.${k}`)}
+                  </option>
+                ))}
+              </select>
+            </span>
+          </label>
+        </div>
         <div className="demo-stage">
           <svg viewBox={`0 0 360 ${H}`} role="img" aria-label={t("stageLabel")} aria-describedby="stage-desc">
             {students.map((s, i) => {
@@ -176,33 +210,6 @@ export default function DemoClient() {
         </div>
 
         <div className="demo-side">
-          <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
-            <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
-              {t.giu("controls.step")}
-            </button>
-            <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-              {t.giu("controls.back")}
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
-              {running ? t.giu("controls.pause") : t.giu("controls.play")}
-            </button>
-            <button type="button" className="link-btn" onClick={restart} disabled={step === 0}>
-              {t.giu("controls.reset")}
-            </button>
-            <label className="demo-speed">
-              <span>{t.giu("controls.speed")}</span>
-              <span className="chon-giu">
-                {t.chon((t) => (Object.keys(SPEEDS) as Speed[]).map((k) => t(`controls.${k}`)))}
-                <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
-                  {(Object.keys(SPEEDS) as Speed[]).map((k) => (
-                    <option key={k} value={k}>
-                      {t(`controls.${k}`)}
-                    </option>
-                  ))}
-                </select>
-              </span>
-            </label>
-          </div>
           <p className="demo-progress num">{t.giu("progress", { n: step, total })}</p>
           <p className="demo-now" aria-live="polite" aria-atomic="true">
             {now}

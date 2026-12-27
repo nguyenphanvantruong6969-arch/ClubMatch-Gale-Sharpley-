@@ -258,6 +258,11 @@ async function bangTrinhDuyet() {
         const d = await vao("student.OPEN", { traLoi: false });
         await d.mo("/demo");
         await d.p.locator(".cookie-bar").waitFor();
+        if (rong === 360) {
+          const day = await d.p.locator(".demo-controls .btn-primary").evaluate((e) => Math.round(e.getBoundingClientRect().bottom));
+          can(day <= 640, `[${ten}] bản chạy thử: nút Bước tiếp theo nằm trong màn hình đầu (đáy ${day}px / 640px)`);
+          await d.chup("bt11-demo-dau");
+        }
         await d.p.getByRole("button", { name: m.demo.controls.step, exact: true }).first().click();
         let dock = null;
         for (let i = 0; i < 12 && !dock; i++) {
@@ -287,6 +292,34 @@ async function bangTrinhDuyet() {
           if (du > 0) ds.push(`${x[lang]} (+${du}px)`);
         }
         can(ds.length === 0, `[${ten}] ${phien ? "đã đăng nhập" : "khách"}: ${CONG_KHAI.length} trang công khai không tràn ngang${ds.length ? `: ${ds.join(", ")}` : ""}`);
+        await n.xong();
+      }
+
+      // BT11: trang tiếng Việt không chừa dòng trống cho câu tiếng Anh dài hơn (VI và EN vẫn cùng vị trí: rút câu tiếng Anh).
+      if (rong === 360 && lang === "vi") {
+        const n = await vao(null, { traLoi: false });
+        const ds = [];
+        for (const r of [360, 500]) {
+          await n.p.setViewportSize({ width: r, height: 800 });
+          for (const x of CONG_KHAI) {
+            await n.p.goto(GOC + await dichDen(x.vi, null), { waitUntil: "load" });
+            await n.p.locator("h1").first().waitFor();
+            await n.p.evaluate(() => document.fonts.ready);
+            const du = await n.p.evaluate(() => [...document.querySelectorAll("main chu-n[data-en]")].flatMap((e) => {
+              const chu = e.querySelector(":scope > chu-t");
+              if (!chu || getComputedStyle(e).display !== "inline-grid" || !e.getClientRects().length) return [];
+              const v = document.createRange();
+              v.selectNodeContents(chu);
+              const dong = [...v.getClientRects()].filter((o) => o.width > 0);
+              if (!dong.length) return [];
+              const cao = Math.max(...dong.map((o) => o.bottom)) - Math.min(...dong.map((o) => o.top));
+              const mot = parseFloat(getComputedStyle(chu).lineHeight) || 24;
+              return e.getBoundingClientRect().height - cao >= mot * 0.8 ? [e.getAttribute("data-en")] : [];
+            }));
+            ds.push(...du.map((c) => `${r}px ${x.vi}: ${c}`));
+          }
+        }
+        can(ds.length === 0, `trang công khai tiếng Việt không có dòng trống chừa cho tiếng Anh (360 và 500px)${ds.length ? `:\n  ${ds.join("\n  ")}` : ""}`);
         await n.xong();
       }
 

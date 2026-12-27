@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — BT11 (web): trang công khai gọn hơn
+
+- Chạy thử: trên điện thoại, ba tình huống đứng một hàng (mô tả của tình huống đang chọn ở dưới), nút Bước tiếp theo đứng trước sân khấu.
+- Hộp xác minh Cloudflare theo ngôn ngữ và nền sáng / đêm của trang.
+- Thay hai câu mơ hồ ở trang chủ (đổi câu Truong đã chọn ở PX18).
+- Chưa làm: chỉ hiện hộp xác minh khi cần bấm, vì chỗ 65 px sẽ để trống hoặc nút phải nhảy.
+- `web/src/components/demo/DemoClient.tsx`, `web/src/components/TurnstileWidget.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/auth/turnstile_widget.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs` (đo dòng trống VI, nút của bản chạy thử).
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).

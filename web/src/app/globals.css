@@ -501,8 +501,23 @@
   .demo-scenario > span { display: grid; gap: var(--s-2xs); }
   .demo-scenario > span > span { color: var(--text-2); font-size: var(--fs-label); }
   @media (min-width: 52rem) { .demo-scenarios { grid-template-columns: repeat(3, minmax(0, 1fr)); } .demo-scenarios legend { grid-column: 1 / -1; } }
+  .demo-mo-ta { display: grid; color: var(--text-2); font-size: var(--fs-label); margin-block-start: calc(var(--s-xs) - var(--s-lg)); }
+  .demo-mo-ta > p { grid-area: 1 / 1; }
+  .demo-mo-ta > [data-an] { visibility: hidden; }
+  @media (min-width: 52rem) { .demo-mo-ta { display: none; } }
+  @media (max-width: 51.99rem) {
+    .demo-scenarios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .demo-scenarios legend { grid-column: 1 / -1; }
+    .demo-scenario { gap: var(--s-xs); padding-inline: var(--s-xs); }
+    .demo-scenario > span > span { display: none; }
+  }
   .demo-main { display: grid; gap: var(--s-lg); align-items: start; }
-  @media (min-width: 64rem) { .demo-main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  @media (min-width: 64rem) {
+    .demo-main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: var(--s-sm); }
+    .demo-main > .demo-stage { grid-area: 1 / 1 / span 2; }
+    .demo-main > .demo-controls { grid-area: 1 / 2; }
+    .demo-main > .demo-side { grid-area: 2 / 2; }
+  }
   .demo-stage { background: var(--surface-2); border-radius: var(--r-md); padding: var(--s-md); display: grid; gap: var(--s-xs); }
   .demo-stage svg { width: 100%; max-width: 32rem; height: auto; margin-inline: auto; display: block; }
   .demo-hint { color: var(--text-2); font-size: var(--fs-label); }

@@ -72,12 +72,12 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
 });
 
 describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => {
-  it("dùng đúng câu Truong chọn, bỏ hẳn các dòng bị gạch", () => {
+  it("dùng đúng câu Truong chọn (hai câu mơ hồ được thay ở BT11), bỏ hẳn các dòng bị gạch", () => {
     const l = vi.home.loiIch;
     expect(vi.sample.chip).toBe("Trúng nguyện vọng 2");
-    expect(l.points.p1.text).toBe("Kiểm tra minh bạch công khai thông tin.");
+    expect(l.points.p1.text).toBe("Ai cũng kiểm tra được số bốc thăm có bị thay hay không.");
     expect(l.points.p2.text).toBe("Giáo viên thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn.");
-    expect(l.points.p5.term).toBe("Phần mềm chạy offline bảo mật");
+    expect(l.points.p5.term).toBe("Chạy được khi không có mạng");
     for (const x of [vi, en]) expect(x.home.loiIch.chinh.text).toContain(".<br></br>ClubMatch:");
     expect(JSON.stringify(l)).not.toMatch(/canh giờ mở đơn|Phụ huynh hỏi/);
     // Câu liền, không phẩy giữa câu; gọi «học sinh», không gọi «bạn».

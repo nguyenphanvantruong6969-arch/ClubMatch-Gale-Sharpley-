@@ -218,7 +218,7 @@
       "points": {
         "p1": {
           "term": "Bốc thăm kiểm tra lại được",
-          "text": "Kiểm tra minh bạch công khai thông tin."
+          "text": "Ai cũng kiểm tra được số bốc thăm có bị thay hay không."
         },
         "p2": {
           "term": "Theo dõi phiếu của từng lớp",
@@ -233,7 +233,7 @@
           "text": "Học sinh có ba ngày để gửi báo sai."
         },
         "p5": {
-          "term": "Phần mềm chạy offline bảo mật",
+          "term": "Chạy được khi không có mạng",
           "text": "Có bản cài trên máy Windows."
         }
       },
