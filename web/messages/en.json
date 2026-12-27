@@ -393,7 +393,7 @@
       },
       {
         "title": "With an account: what we collect and why",
-        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below.\n\nOur server records security events such as sign-ins, sign-outs, codes sent, passkey changes and refused requests, with an account ID when known. These records contain no email or IP address and are kept only for the short period set by our hosting service."
+        "body": "Name, class, school email address, choices, medals, challenge scores, allocation results, lottery numbers and attendance. We do not collect phone numbers or full dates of birth.\n\nThe only purpose: placing students in clubs, reporting results, taking attendance and letting results be checked. We do not use data for advertising, do not sell it and do not share it beyond the processors listed below.\n\nOur server records security events such as sign-ins, sign-outs, codes sent, passkey changes and refused requests, with an account ID when known. These records contain no email or IP address and are kept only for the short period set by our hosting service.\n\nWhen a teacher or administrator adds a passkey, we store its public key, its name, the date it was added and the date it was last used. Fingerprints, faces and screen lock codes stay on the device and never reach our servers."
       },
       {
         "title": "Legal basis and consent",
@@ -2640,7 +2640,12 @@
       "ngay_nghi": "The school is off {khoang} ({ten}), so club sessions do not take place then.",
       "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual.",
       "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers.",
-      "cap_lai_ma": "The school issued a new sign-in code for this account, so the old code no longer works. If the owner did not ask for it, contact the school."
+      "cap_lai_ma": "The school issued a new sign-in code for this account, so the old code no longer works. If the owner did not ask for it, contact the school.",
+      "passkey_them": "A passkey was just added to this account. If the account owner did not do this, tell a school administrator right away.",
+      "passkey_go": "A passkey was just removed from this account. If the account owner did not do this, tell a school administrator right away.",
+      "passkey_ma": "A recovery code was just used to confirm this account. If the account owner did not use one, tell a school administrator right away.",
+      "passkey_ma_dang_ky": "The school just issued a passkey enrolment code for this account. If the account owner did not ask for it, check with a school administrator.",
+      "passkey_dat_lai": "The passkeys of this account were just reset, so the old passkeys and recovery codes no longer work. If the account owner did not ask for this, tell a school administrator right away."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -3199,7 +3204,11 @@
       "yeu_cau_xoa_du_lieu": "Data deletion requested",
       "them_ngay_nghi": "Added school-wide days off",
       "xoa_ngay_nghi": "Removed school-wide days off",
-      "bao_ngay_nghi": "Sent a days-off notice"
+      "bao_ngay_nghi": "Sent a days-off notice",
+      "bat_buoc_hai": "Turned on the second sign-in step",
+      "tat_buoc_hai": "Turned off the second sign-in step",
+      "cap_ma_passkey": "Issued a passkey enrolment code",
+      "dat_lai_passkey": "Reset passkeys"
     },
     "doiTuong": {
       "organization": "School",
@@ -3222,7 +3231,8 @@
       "parent_link_code": "Parent link code",
       "consent": "Data consent",
       "club_ban_giao": "Handover note",
-      "school_application": "School application"
+      "school_application": "School application",
+      "user": "Account"
     },
     "cot": {
       "admin": "School admin",
@@ -4298,15 +4308,58 @@
       "pk_dong_hop": "The confirmation box was closed. Press again to continue.",
       "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device.",
       "pk_khoa_cuoi": "The school requires a second step. Add another passkey before removing this one.",
-      "pk_can_ma_dang_ky": "The school has the second step on. A school administrator issues enrolment codes.",
+      "pk_can_ma_dang_ky": "The school requires a second step, so the first passkey needs an enrolment code from a school administrator.",
       "can_buoc_hai": "Confirm with a passkey to continue.",
-      "can_dang_nhap_lai": "Adding the first passkey needs a sign-in from the last 15 minutes. Sign out, sign in again, then continue."
+      "can_dang_nhap_lai": "Adding the first passkey needs a sign-in from the last 15 minutes. Sign out, sign in again, then continue.",
+      "pk_ma_dang_ky_sai": "That code does not match, was already used or is more than 24 hours old. Check it, or ask a school administrator for a new one.",
+      "pk_can_du_phong": "Before turning this on, the account in use needs two passkeys, or one passkey and recovery codes, so that it cannot be locked out.",
+      "pk_khong_tu_cap": "Passkeys of this account are managed on the Passkeys page.",
+      "pk_khong_phai_can_bo": "This person is no longer a teacher or administrator of the school. Reload the page.",
+      "pk_nguoi_da_co_khoa": "This person has just added a passkey. Reload the page.",
+      "pk_ngoai_truong": "This account also works somewhere else that requires a second step, so only the ClubMatch operator can reset it."
     },
     "trang": {
       "tieuDe": "Confirm with a passkey",
       "moTa": "The school requires a second step. Confirm once per sign-in.",
-      "chuaCoKhoa": "This account has no passkey yet. Ask a school administrator for an enrolment code.",
-      "thuLai": "Try again"
+      "chuaCoKhoa": "This account has no passkey yet. Enter the enrolment code from a school administrator to add the first one.",
+      "thuLai": "Try again",
+      "maDangKy": "Enrolment code",
+      "tiepTuc": "Continue",
+      "themDau": "The code matches. Name the passkey and add it within 30 minutes."
+    },
+    "truong": {
+      "tieuDe": "Second sign-in step",
+      "moTa": "Teachers and administrators confirm with a passkey once per sign-in. Nothing changes for students and parents.",
+      "quayLai": "Admin home",
+      "canXacNhan": "This page opens only after the session is confirmed with a passkey.",
+      "toiPasskey": "Go to Passkeys",
+      "loiDoc": "The school information could not be read. Reload the page in a few minutes.",
+      "mucTieuDe": "Applies to",
+      "muc": {
+        "tat": "No one yet",
+        "quan_tri": "Administrators",
+        "can_bo": "Administrators and teachers"
+      },
+      "thieu": "{n, plural, one {# person in this group has} other {# people in this group have}} no passkey yet. Once saved, they need an enrolment code to get in, so issue a code to each of them.",
+      "luu": "Save",
+      "daLuu": {
+        "tat": "The second step is off for the whole school.",
+        "quan_tri": "From the next page load, school administrators confirm with a passkey.",
+        "can_bo": "From the next page load, school administrators and teachers confirm with a passkey."
+      },
+      "canBo": "School staff",
+      "quanTri": "Administrator",
+      "giaoVien": "Teacher",
+      "soKhoa": "{n, plural, =0 {no passkey yet} one {# passkey} other {# passkeys}}",
+      "maDen": "Enrolment code valid until {luc}.",
+      "capMa": "Issue enrolment code",
+      "capMaMoi": "Issue another code",
+      "datLai": "Reset passkeys",
+      "datLaiHoi": "Reset the passkeys of {ten}? All old passkeys and recovery codes stop working, and a new enrolment code appears. Do this only after meeting or calling this person.",
+      "datLaiChac": "Reset and issue code",
+      "maMoi": "Enrolment code for {ten}. Hand it over in person. It works once within 24 hours and is shown only now.",
+      "maDaDua": "Code handed over",
+      "canDangNhapLai": "This step needs a sign-in from the last 60 minutes. Sign out, sign in again, then continue."
     }
   }
 }

@@ -43,6 +43,7 @@ Không đường nào được bỏ qua RLS. Không có đường đăng nhập 
 - Lệch so với NIST SP 800-63B, bản 3 (AAL1 đăng nhập lại mỗi 30 ngày; AAL2 mỗi 12 giờ và sau 30 phút không dùng): ClubMatch đặt theo mức AAL1 cho mọi vai, vì dùng theo đợt đăng ký ngắn trên máy cá nhân. Quản trị trường chưa có hạn chặt hơn; đây là rủi ro còn lại.
 - Số phiên song song: không giới hạn. Người dùng xem và đóng phiên ở trang "Phiên đang mở" (phải vừa đăng nhập trong 15 phút). Gắn Google hay thêm passkey đầu tiên cũng cần vậy, và xong thì có lời mời đóng các phiên khác. Thao tác rất nhạy cảm của quản trị và phụ huynh cần đăng nhập trong 60 phút (danh sách ở `PHAN_QUYEN.md`).
 - Liên kết với nhà cung cấp (Google, Microsoft): họ chỉ xác nhận danh tính lúc đăng nhập. Phiên ClubMatch do Neon Auth tạo, độc lập với phiên ở nhà cung cấp: đăng xuất Google không đăng xuất ClubMatch, đăng xuất ClubMatch không đăng xuất Google. Ứng dụng không yêu cầu đăng nhập lại ở nhà cung cấp theo chu kỳ; lần đăng nhập mới xảy ra khi phiên ClubMatch hết hạn.
+- Bước hai bằng passkey cho cán bộ (PK1): đã viết, chưa bật ở đâu. Cách vận hành: `docs/huong_dan/PASSKEY_VAN_HANH.md`.
 - Cấp lại mã cá nhân hoặc thu hồi mã: phiên cũ bị xoá ngay trong cơ sở dữ liệu.
 
 ## Dịch vụ đăng nhập làm gì (đọc tài liệu và mã, 27/12/2026)
@@ -63,3 +64,20 @@ Neon ghi Neon Auth chạy Better Auth 1.7.12 ([nguồn](https://neon.com/docs/au
 | Audience của token | Neon ghi `iss` và `aud` đều là gốc của địa chỉ đăng nhập; Data API chưa kiểm audience, chờ thay đổi cấu hình | [JWT](https://neon.com/docs/auth/guides/plugins/jwt.md), [aud ở Data API](https://neon.com/docs/data-api/custom-authentication-providers.md) |
 | Google | địa chỉ uỷ quyền và đổi mã cố định trong mã, không đọc metadata; dùng PKCE, không dùng `nonce`; ID token lấy thẳng từ Google qua TLS | [google](https://unpkg.com/@better-auth/core@1.7.12/dist/social-providers/google.mjs) |
 | Nối tài khoản | nhận theo cặp nhà cung cấp và mã tài khoản; tự nối theo email chỉ khi email đã xác minh | [link-account](https://unpkg.com/better-auth@1.7.12/dist/oauth2/link-account.mjs) |
+
+## Passkey của cán bộ: cấp và khôi phục (ASVS 6.4.4, 6.7.1, 6.7.2)
+Phần này mô tả mã đã viết; chưa trường nào bật và biến `PASSKEY_BAT` chưa đặt.
+
+| Tình huống | Ai làm | Bằng chứng cần có |
+|---|---|---|
+| Thêm passkey đầu tiên khi trường chưa bật | chính người đó | đăng nhập trong 15 phút |
+| Thêm passkey đầu tiên khi trường đã bật | chính người đó | mã đăng ký do quản trị cấp: 24 giờ, dùng một lần, gắn với phiên đã nhập, CSDL giữ băm |
+| Thêm, gỡ passkey khi đã có một cái | chính người đó | phiên đã xác nhận bằng passkey hoặc mã khôi phục |
+| Mất passkey, còn mã khôi phục | chính người đó | một mã khôi phục, tối đa 5 lần thử mỗi giờ |
+| Mất cả hai | một quản trị khác của trường | quản trị đã xác nhận bằng passkey, đã gặp hoặc gọi người đó; sau đó như thêm passkey đầu tiên |
+| Trường chỉ có một quản trị, quản trị nền tảng, hoặc người làm ở trường khác đã bật | người vận hành | xác minh ngoài hệ thống theo `PASSKEY_VAN_HANH.md` |
+
+- Đặt lại không yếu hơn lúc cấp: cả hai đều đi qua một mã đăng ký do người có thẩm quyền trao trực tiếp.
+- Khoá công khai chỉ máy chủ ghi được qua hàm `app.pk_*`; vai của Data API không đọc được cột khoá và không ghi được bảng.
+- Lời thách do `@simplewebauthn/server` sinh (256 bit ngẫu nhiên), dùng một lần, hạn 5 phút, gắn với người và phiên.
+- Mỗi lần thêm, gỡ, dùng mã khôi phục, cấp mã, đặt lại: chủ tài khoản có thông báo trong ứng dụng và một thư.

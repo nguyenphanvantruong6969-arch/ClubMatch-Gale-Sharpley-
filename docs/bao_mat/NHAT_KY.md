@@ -32,6 +32,8 @@ Mô tả hệ thống ngày 27/12/2026.
 | `dang_xuat`, `dong_phien` | đăng xuất, đóng phiên | thành công, thất bại; đóng phiên bị từ chối vì chưa vừa đăng nhập |
 | `xac_thuc_lai` | thao tác rất nhạy cảm, gắn Google hay thêm passkey đầu tiên khi phiên đã cũ (`phien_cu`) hoặc không đọc được phiên | từ chối |
 | `them_passkey`, `go_passkey`, `xac_nhan_passkey`, `dung_ma_khoi_phuc` | thêm, gỡ passkey; xác nhận bước hai; dùng mã khôi phục | thành công, thất bại kèm mã lý do, từ chối khi phiên chưa xác nhận; kèm id người dùng |
+| `dung_ma_dang_ky` | cán bộ chưa có passkey nhập mã đăng ký của trường | thành công, thất bại kèm mã lý do; không có mã |
+| `cap_ma_passkey`, `dat_lai_passkey`, `doi_buoc_hai_truong` | quản trị của trường cấp mã đăng ký, đặt lại passkey của đồng nghiệp, đổi mức áp dụng bước hai | thành công, từ chối, thất bại; kèm id người làm. Người được cấp hay đặt lại nằm trong `audit_log` của trường |
 | `phan_quyen` | vào cổng không đúng vai; tải tệp hoặc chạy xếp không đủ quyền; lời gọi Data API qua `Rest` từ máy chủ Next bị Data API hay hàm SQL từ chối quyền, hoặc sửa, xoá không trúng dòng nào | từ chối |
 | `tu_choi_du_lieu` | lời gọi Data API qua `Rest` bị từ chối vì dữ liệu sai, sai giai đoạn hay quá giới hạn (mã lý do của hàm SQL); không tính hàm chạy thử `kiem_tra_chuyen` và các mã `chua_cong_bo`, `chua_chon_lan_xep`, `chua_gan_lop` | từ chối |
 | `dau_vao_sai` | ứng dụng loại dữ liệu trước khi gọi cơ sở dữ liệu: ô sai dạng, trường ẩn của biểu mẫu bị sửa (`bieu_mau_bi_sua`), thao tác quá nhanh, tệp nhập sai; hàm Python trả 400 hay 413. Trần 200 dòng mỗi giờ mỗi tiến trình, dòng cuối là `bo_bot` | từ chối |
