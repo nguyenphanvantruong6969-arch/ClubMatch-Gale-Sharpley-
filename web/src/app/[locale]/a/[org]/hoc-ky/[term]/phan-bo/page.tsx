@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
@@ -54,7 +55,7 @@ export default async function Page({ params, searchParams }: {
   const [lan, hat, buoi, clb] = await Promise.all([
     p.rest.select<LanXep>("allocation_run", `term_id=eq.${term}&vong=eq.1&select=id,seed,input_hash,result_hash,stats,created_at,chosen_at&order=created_at.desc&limit=10`),
     p.rest.select<{ seed: number }>("term_lottery", `term_id=eq.${term}&select=seed&limit=1`),
-    p.rest.select<Buoi>("session_day", `term_id=eq.${term}&select=id,term_id,label,weekday&order=label`),
+    p.rest.select<Buoi>("session_day", `term_id=eq.${term}&select=id,term_id,label,weekday&order=label`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
     p.rest.select<Clb>("club", `term_id=eq.${term}&select=id,term_id,day_id,name,type,capacity&order=name`),
   ]);
   if (!lan.ok) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={t.ghep((tt) => moTaLoi(tt as never, lan.errors[0], coMa))} />;
