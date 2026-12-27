@@ -82,8 +82,8 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
       <li key={c.id} className="gv-hang">
         <div className="gv-dau">
           <h3>{c.name}</h3>
-          <p className="muted">{d.buoi.get(c.day_id) ?? nhan.giu("giaoVien.phieu.trong")}</p>
-          {d.nghi?.has(c.id) && <p className="muted">{nhan.ghep((t, l) => t(d.nghi!.get(c.id)!.chung ? "giaoVien.truongNghiBuoi" : "giaoVien.nghiBuoi", { ngay: ngayNghi(`${d.nghi!.get(c.id)!.ngay}T00:00:00Z`, l) }))}</p>}
+          <p className="nhan-manh">{d.buoi.get(c.day_id) ?? nhan.giu("giaoVien.phieu.trong")}</p>
+          {d.nghi?.has(c.id) && <p className="nhan-manh">{nhan.ghep((t, l) => t(d.nghi!.get(c.id)!.chung ? "giaoVien.truongNghiBuoi" : "giaoVien.nghiBuoi", { ngay: ngayNghi(`${d.nghi!.get(c.id)!.ngay}T00:00:00Z`, l) }))}</p>}
         </div>
         <LienKet className={mot ? "btn btn-primary btn-hang gv-chinh" : "link-btn gv-chinh"} href={cong(`/diem-danh/${c.id}`)}>
           {nhan.giu("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>

@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import { hoacDich } from "@/i18n/giu_cho";
 import DongCho from "@/components/ui/DongCho";
 import NutGui from "@/components/ui/NutGui";
@@ -55,7 +56,7 @@ export default async function Page({ params, searchParams }: {
   const trangThai = d.cua?.trang_thai ?? null;
   const [lan, buoi, hs] = await Promise.all([
     p.rest.select<Lan>("allocation_run", `term_id=eq.${term}&vong=eq.2&or=(pham_vi.is.null,pham_vi.eq.chua_co_cho)&select=id,created_at,stats&order=created_at.desc&limit=5`),
-    p.rest.select<{ id: string; label: string }>("session_day", `term_id=eq.${term}&select=id,label`),
+    p.rest.select<{ id: string; label: string; weekday: number | null }>("session_day", `term_id=eq.${term}&select=id,label,weekday`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
     p.rest.select<{ id: string; student_code: string | null; class_name: string | null }>("membership", `org_id=eq.${o.data.id}&role=eq.student&select=id,student_code,class_name&limit=5000`),
   ]);
   const moi = lan.ok ? (lan.data ?? [])[0] : undefined;

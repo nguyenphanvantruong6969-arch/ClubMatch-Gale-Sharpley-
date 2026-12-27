@@ -2,6 +2,7 @@
  * Đọc dữ liệu cho màn hình đăng ký của học sinh (W3-L4), qua `Rest` với token của CHÍNH học sinh: RLS quyết định thấy gì.
  * Học sinh chỉ đọc được phiếu của mình; bộ đếm chỗ chỉ là số đếm (view `club_demand`).
  */
+import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import type { Kq, Rest } from "../db/rest";
 import type { HocKy } from "../hoc_ky/du_lieu";
 import type { Medal } from "../hoc_ky/huy_chuong";
@@ -48,7 +49,7 @@ export async function docTrangDangKy(rest: Rest, orgId: string, chiHocKy?: (phas
   if (chiHocKy?.(h.phase)) return { ok: true, errors: [], data: { hocKy: h, ngay: [], clb: [], phieu: dungLaiPhieu([], [], []), trangThai: "none", nopLuc: null, cho: {} } };
   const cuaEm = toi?.ok && toi.data?.[0] ? `&membership_id=eq.${toi.data[0].id}` : "";
   const [ngay, clb, reg] = await Promise.all([
-    rest.select<NgayDangKy>("session_day", `term_id=eq.${h.id}&select=id,label&order=label`),
+    rest.select<NgayDangKy & { weekday?: number | null }>("session_day", `term_id=eq.${h.id}&select=id,label,weekday&order=label`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
     rest.select<ClbDangKy>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type,room_capacity&order=name`),
     rest.select<{ id: string; status: "draft" | "submitted"; submitted_at: string | null }>("registration", `term_id=eq.${h.id}${cuaEm}&select=id,status,submitted_at&limit=1`),
   ]);
