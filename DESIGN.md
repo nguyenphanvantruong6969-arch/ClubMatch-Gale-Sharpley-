@@ -429,9 +429,12 @@ Rule of thumb: **only color may change when state changes; size, space and posit
    (`min-block-size: 100dvh`) with a flexing `main`, so the footer sits at the bottom of short pages. Header height is
    `--header-h`; do not let a page override it. Content width and `.wrap` gutters are identical on every page.
 7. **Numbers don't jiggle.** Counters, seat counts, timers and table figures use `.num` (`tabular-nums lining-nums`).
-   **Not met today (BT8, 2026-12-27):** the Be Vietnam Pro files the site serves have no tabular figures (`tnum`), so `.num` changes
-   nothing: at weight 400 «1» is 385 units wide and «4» is 710. A number that changes in place or stacks in a column needs a figure face
-   that has `tnum`, or a fixed-width slot. Which of the two is still open. Check: two different numbers of equal length measure the same width.
+   Be Vietnam Pro has no tabular figures (`tnum`), so the ten digits in those places come from `so-deu` (BT14): a face made of
+   fonts already on the device (Arial, Helvetica, Roboto, Liberation Sans), limited to U+0030 to U+0039. Nothing is downloaded;
+   letters stay Be Vietnam Pro; kerning is off there, because
+   Arial and Liberation pull two «1» together; a device with none of those fonts keeps the old digits. A new rule that declares `tnum` or
+   `tabular-nums` is added to the `so-deu` list in `globals.css`. Check: 111 and 444 measure the same width
+   (`kiem-trang-cong.mjs`), and `bt14_so_deu.test.ts` keeps the list complete.
 8. **Fonts swap without reflow.** Use the configured `next/font` with size-adjusted fallback; never switch a
    component to another font stack for a state.
    **Mode switch (PX23):** one View Transition of the whole page, never per-element color transitions: the new theme opens as a circle from
@@ -789,6 +792,79 @@ The pictures were treated as material, not as proof.
 - «Instant within 0.4 s»: 0.1 s is what reads as instant; 400 ms is the limit for a result or a waiting state (L1).
 - One press that approves many students at once: each approval is a decision about one child; not adopted without a separate choice.
 - Swipe and hold gestures for new actions: hidden from a first-time reader, and every visit here is nearly a first visit (BT1).
+
+### How each law is checked (BT15)
+Truong, 2026-12-27 (design action plan, action 16): stop adding laws; every law is checked by a test or marked as advice.
+**test** = the check fails when the rule is broken. **partly** = a check covers only some pages or one half of the rule; the rest is read by eye.
+**advice** = nothing automatic; use the list under «Before you say a page is done». Today: 2 test, 29 partly, 33 advice.
+Names are files in `web/tests/` (`.test.ts`) or `web/scripts/` (`.mjs`). A new law gets a row here, or `bt15_cach_kiem_luat.test.ts` fails.
+
+| Law | Checked | By |
+|---|---|---|
+| L1 | test | px28_phan_ung_khi_bam, kiem-phan-ung |
+| L2 | partly | px30_nut_gui |
+| L3 | partly | px32_cho_lau |
+| L4 | partly | gl8_tro_nang |
+| L5 | partly | gg2_nut_mau, gl8_tro_nang |
+| L6 | advice |  |
+| L7 | partly | px32_cho_lau |
+| L8 | partly | px2_che_do_toi |
+| L9 | advice |  |
+| L10 | advice |  |
+| L11 | advice |  |
+| L12 | advice |  |
+| L13 | partly | px2_che_do_toi, px28_phan_ung_khi_bam |
+| L14 | test | px2_che_do_toi |
+| L15 | partly | px2_che_do_toi |
+| L16 | partly | chuyen_dong, px28_phan_ung_khi_bam |
+| L17 | partly | nn2_doi_ngon_ngu_muot, px28_phan_ung_khi_bam |
+| L18 | partly | px29_khung_cho |
+| L19 | partly | px31_cau_chu |
+| L20 | partly | px31_cau_chu |
+| L21 | partly | bt13_nut_noi_vi_sao |
+| L22 | partly | bt13_nut_noi_vi_sao |
+| L23 | advice |  |
+| L24 | advice |  |
+| L25 | partly | bt13_mot_tang_gap |
+| S1 | advice |  |
+| S2 | partly | sp2_khoang_cach |
+| S3 | advice |  |
+| S4 | advice |  |
+| S5 | advice |  |
+| S6 | advice |  |
+| S7 | advice |  |
+| S8 | advice |  |
+| S9 | advice |  |
+| S10 | advice |  |
+| S11 | advice |  |
+| S12 | partly | kiem-trang-cong |
+| S13 | advice |  |
+| H1 | advice |  |
+| H2 | advice |  |
+| H3 | partly | pc1_phan_cap |
+| H4 | advice |  |
+| H5 | advice |  |
+| H6 | partly | pc1_phan_cap |
+| H7 | partly | pc1_phan_cap |
+| H8 | partly | gg2_nut_mau |
+| H9 | advice |  |
+| H10 | advice |  |
+| V1 | partly | bt1_chu_de |
+| V2 | advice |  |
+| V3 | partly | bt1_chu_de |
+| V4 | partly | bt1_chu_de |
+| V5 | advice |  |
+| V6 | advice |  |
+| V7 | advice |  |
+| V8 | advice |  |
+| V9 | partly | bt1_chu_de |
+| V10 | partly | bt1_chu_de |
+| V11 | partly | gg2_nut_mau |
+| V12 | advice |  |
+| V13 | advice |  |
+| V14 | advice |  |
+| V15 | partly | px29_khung_cho |
+| V16 | advice |  |
 
 ### Before you say a page is done
 - [ ] Run the audit tool on the page, before and after (`web/scripts/soi/`: real pages with fake data, screenshots, height, buttons, width used).

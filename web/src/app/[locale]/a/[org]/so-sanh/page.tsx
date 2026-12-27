@@ -44,7 +44,6 @@ export default async function Page({ params, searchParams }: {
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t.giu("veHocKy")}</LienKet>
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
     </>
   );

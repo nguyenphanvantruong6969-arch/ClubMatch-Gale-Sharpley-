@@ -12,7 +12,7 @@ import type { KetQuaNhap } from "@/lib/thanh_vien/du_lieu";
 export interface ChuNhap {
   chonTep: string; dan: string; danHint: string; doc: string; xemTruoc: string; nhap: string; dangXuLy: string;
   cot: string; dong: string; email: string; ten: string; lop: string; ma: string; loi: string;
-  tomTat: string; khongLoi: string; daNhap: string; conLoi: string; chiHien: string;
+  tomTat: string; khongLoi: string; daNhap: string; conLoi: string; chiHien: string; chuaCoGi: string;
   loiMa: Record<string, string>;
 }
 
@@ -29,6 +29,8 @@ export default function NhapDanhSach({ orgId, chu, kia, hanhDong }: {
   const [van, setVan] = useState("");
   const [phan, setPhan] = useState<Phan | null>(null);
   const [dang, batDau] = useTransition();
+  // BT16 (L22): nút xem trước luôn bấm được; bấm khi chưa có gì thì nói còn thiếu gì.
+  const [thieu, setThieu] = useState(false);
 
   const l = useLocale();
   const g = (f: (c: ChuNhap) => string) => giuChu(f(chu), f(kia), l);
@@ -67,7 +69,8 @@ export default function NhapDanhSach({ orgId, chu, kia, hanhDong }: {
         <textarea id="dan" rows={6} value={van} onChange={(ev) => setVan(ev.target.value)} placeholder={"email,ho_ten,lop,ma_hoc_sinh\nan.nguyen@truong.edu.vn,Nguyễn An,10A1,HS001"} />
         <span className="hint">{g((c) => c.danHint)}</span>
       </div>
-      <NutGui type="button" className="btn btn-secondary" dang={dang} disabled={van.trim() === ""} onClick={() => xemTruoc(van)}>{g((c) => c.xemTruoc)}</NutGui>
+      <NutGui type="button" className="btn btn-secondary" dang={dang} onClick={() => { if (van.trim() === "") { setThieu(true); document.getElementById("dan")?.focus(); } else xemTruoc(van); }}>{g((c) => c.xemTruoc)}</NutGui>
+      <p className="field-error" role="alert">{thieu && van.trim() === "" ? g((c) => c.chuaCoGi) : ""}</p>
 
       {phan && (
         <div aria-live="polite" style={{ display: "grid", gap: "var(--s-sm)", width: "100%" }}>

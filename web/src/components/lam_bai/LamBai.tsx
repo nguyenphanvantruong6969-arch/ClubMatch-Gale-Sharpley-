@@ -66,6 +66,8 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
   const [lamLai, setLamLai] = useState(luot?.retakeOffered ?? false);
   const [choice, setChoice] = useState<number | null>(null);
   const [so, setSo] = useState("");
+  // BT13 (L21): nút lưu luôn bấm được; bấm khi còn thiếu thì nói thiếu gì.
+  const [bamThieu, setBamThieu] = useState(false);
   const [tep, setTep] = useState<Tep>({ s: "yen" });
   const [quaHan, setQuaHan] = useState(false);
   const deRef = useRef<DeThi | null>(null);
@@ -84,6 +86,7 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     setMan(manHinhTuDe(d));
     setChoice(null);
     setSo("");
+    setBamThieu(false);
     setTep({ s: "yen" });
     setLoi(null);
     setMat(false);
@@ -312,7 +315,8 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
   const soCau = td.xong + 1;
   const cuoi = soCau === td.tong;
   const traLoi = thanTraLoi(cau, { choice, so, media: tep.media ?? null });
-  const gui = (e: React.FormEvent) => { e.preventDefault(); if (traLoi !== null) void luuCau(cau, traLoi); };
+  const conThieu = tep.s === "tai" ? "dangTai" : traLoi !== null ? null : cau.kind === "mcq" ? "chon" : cau.kind === "numeric" ? "so" : "tep";
+  const gui = (e: React.FormEvent) => { e.preventDefault(); setBamThieu(conThieu !== null); if (conThieu === null && traLoi !== null) void luuCau(cau, traLoi); };
   return (
     <div className="lam-bai">
       {dongHo}
@@ -352,8 +356,9 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
         {conCau !== null && conCau <= 15 && <p className="lb-gio-cau" role="status">{conCau > 0 ? t.giu("lam.conCau", { giay: conCau }) : t.giu("lam.sapHetGioCau")}</p>}
         {cau.kind !== "upload" && de.per_question_sec && <p className="hint">{t.giu("lam.moiCau", { giay: de.per_question_sec })}</p>}
         {thongLoi}
+        {bamThieu && conThieu && <p id="lb-thieu" className="field-error" role="alert">{t.giu(`thieu.${conThieu}`)}</p>}
         <div className="row-actions">
-          <NutGui className="btn btn-primary" dang={dang} disabled={traLoi === null || tep.s === "tai"}>{cuoi ? t.giu("lam.luuCuoi") : t.giu("lam.luuTiep")}</NutGui>
+          <NutGui className="btn btn-primary" dang={dang} aria-describedby={bamThieu && conThieu ? "lb-thieu" : undefined}>{cuoi ? t.giu("lam.luuCuoi") : t.giu("lam.luuTiep")}</NutGui>
         </div>
       </form>
     </div>

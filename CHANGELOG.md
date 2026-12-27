@@ -7,6 +7,59 @@
 - Ai được chọn chủ đề không đổi: quản trị trường và giáo viên phụ trách. Không migration.
 - `web/src/components/xem_truoc/ChonChuDe.tsx`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`, `web/src/app/[locale]/t/[org]/page.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/bt17_the_chu_de.test.ts`, `web/tests/gg1_a.test.ts`.
+## 2026-12-27 — BT18 (web): bớt chữ giải thích ở trang quản trị
+
+- Bỏ bảy câu chỉ giải thích trang hay cách hệ thống chạy: gợi ý chỉ tiêu, lịch sinh hoạt, xếp thử, tiến độ nộp phiếu, so sánh học kỳ, giải thích bốc thăm ở trang công bằng, danh sách học sinh.
+- Giữ mọi câu nói hệ quả, hạn, cách nhập, riêng tư và chỗ trống. Trang nhật ký chưa đụng vì PR 266 đang viết lại.
+- Hộp báo thiếu cấu hình ở trang Thành viên nói bằng lời cho nhà trường, không còn nêu tên biến máy chủ; mép trên hộp bằng mép trên thẻ chính (`web/tests/bt18_hop_bao_cho_nha_truong.test.ts`).
+- `web/src/app/[locale]/a/[org]/…`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/gg1_b.test.ts`.
+## 2026-12-27 — BT16 (web): sửa các chỗ còn sai luật mới L21, L22, L25
+
+- Ô gập trong ô gập (L25): phân tích câu hỏi của thử thách nay là một phần luôn mở; trả chỗ trong danh sách chờ không gập riêng; danh sách học sinh đổi chỗ trong gợi ý chỉ tiêu là ô gập đứng riêng.
+- Chỗ trống (L21): thêm câu nói cái gì sẽ hiện ở đây hoặc ai làm bước tiếp, ở điểm danh, thông báo câu lạc bộ, chấm bài, kết quả, lớp chủ nhiệm, so sánh học kỳ, sự kiện, lịch, phụ huynh, tình hình câu lạc bộ.
+- Nút tắt (L22): «Xem trước» khi nhập danh sách luôn bấm được và nói còn thiếu gì; nút gửi thông báo ghi lý do khi câu lạc bộ chưa có học sinh.
+- Chưa sửa: trang nhật ký (PR 266 đang viết lại). Không migration.
+- Tests: `web/tests/bt16_luat_moi.test.ts`.
+
+## 2026-12-27 — BT15 (tài liệu): cách kiểm từng luật, kịch bản thử với người thật
+
+- DESIGN.md có bảng «How each law is checked»: 64 luật, mỗi luật ghi test giữ nó (đủ hoặc một phần) hoặc ghi là lời khuyên. Hôm nay: 2 đủ, 29 một phần, 33 lời khuyên.
+- `docs/ke_hoach/THU_NGHIEM_NGUOI_DUNG.md`: bản nháp kịch bản thử cho 5 học sinh, 3 giáo viên và phiếu đồng ý; nhà trường duyệt trước khi dùng. Chưa thử với ai.
+- Không đổi mã của trang, không migration.
+- Tests: `web/tests/bt15_cach_kiem_luat.test.ts`.
+
+## 2026-12-27 — BT14 (web): chữ số rộng bằng nhau
+
+- Be Vietnam Pro không có chữ số đều bề rộng. Mười chữ số ở bảng, bộ đếm, số ghế, hạng và giờ nay lấy từ phông có sẵn trên máy (Arial, Helvetica, Roboto, Liberation Sans); chữ cái giữ nguyên, không tải thêm tệp nào.
+- Máy không có phông nào trong số đó thì chữ số như trước. Chưa thử trên điện thoại thật.
+- `web/src/app/globals.css`, `DESIGN.md` mục 7 luật 7. Không migration.
+- Tests: `web/tests/bt14_so_deu.test.ts`, `web/scripts/kiem-trang-cong.mjs` đo «111» và «444» bằng Chromium.
+## 2026-12-27 — BT13 (web): nút nói vì sao, danh sách trống có bước tiếp, một tầng gập
+
+- Nút lưu câu trả lời và nút Vào (mã cá nhân) luôn bấm được; bấm khi còn thiếu thì nói thiếu gì (L21).
+- Trang danh sách và trang phiếu khi trống nói bao giờ sẽ có.
+- Trang học kỳ: không còn mục gập nằm trong mục gập (L25); nhóm dự trữ thành một mục có tiêu đề.
+- `web/src/components/{lam_bai/LamBai,vao/VaoForm}.tsx`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/bt13_nut_noi_vi_sao.test.ts`, `web/tests/bt13_mot_tang_gap.test.ts`.
+## 2026-12-27 — BT12 (web): phiếu đăng ký
+
+- Đầu mỗi bước ghi «Bước {b} trên {tong}», tính cả bước xem lại (L23); buổi chưa có câu lạc bộ nói khi nào danh sách hiện (L21).
+- Trên điện thoại: tên trang nhỏ hơn, tiêu đề bước ẩn (còn cho trình đọc màn hình), dòng «đã lưu nháp» xuống dưới danh sách, lời nhắc ngắn hơn: tên và nút Chọn của câu lạc bộ đầu tiên thấy được ở 360 × 640. Cả thẻ chưa vừa.
+- Lời giải thích xếp thật mới (đổi câu Truong đã duyệt ngày 24/12, chờ duyệt lại), đối chiếu với động cơ: huy chương, điểm thi và số bốc thăm quyết định ưu tiên; thứ tự chỉ quyết định nhận câu lạc bộ nào trong số nhận được.
+- Số người đang chọn giữ nguyên, thêm lời dặn chọn theo sở thích thật.
+- Đã nộp thì có nút In hoặc lưu phiếu (tên, học kỳ, lúc nộp, danh sách).
+- `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/app/[locale]/s/[org]/page.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/goi_y_dang_ky.test.ts`, `web/tests/bt9_thay_doi_chua_gui.test.ts`, `web/scripts/kiem-trang-cong.mjs`.
+## 2026-12-27 — BT11 (web): trang công khai gọn hơn
+
+- Chạy thử: nút Bước tiếp theo và sân khấu đứng trước, chọn tình huống đứng sau (màn rộng: cột phải).
+- Trang chủ, cách hoạt động, hỏi đáp, cho học sinh, dữ liệu và bảo mật: rút câu tiếng Anh để trang tiếng Việt hết dòng trống. Quyền riêng tư và trang nghiên cứu giữ nguyên.
+- Hộp xác minh Cloudflare theo ngôn ngữ và nền sáng / đêm của trang.
+- Thay hai câu mơ hồ ở trang chủ (đổi câu Truong đã chọn ở PX18).
+- Chưa làm: chỉ hiện hộp xác minh khi cần bấm, vì chỗ 65 px sẽ để trống hoặc nút phải nhảy.
+- `web/src/components/demo/DemoClient.tsx`, `web/src/components/TurnstileWidget.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/auth/turnstile_widget.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs` (đo dòng trống VI, nút của bản chạy thử).
 ## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường
 - Trang gọi là «biểu tượng» thay cho «chủ đề»: đầu mục, dòng đếm, nút lưu, nhãn, câu báo đã lưu và nhật ký (VI, EN).
 - Tên câu lạc bộ được cả bề ngang còn lại của thẻ, hình ngang dòng đầu; chữ Chưa lưu chuyển xuống dưới ô chọn.

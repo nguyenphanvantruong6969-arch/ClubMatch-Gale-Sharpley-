@@ -106,44 +106,47 @@ export default async function Page({ params, searchParams }: {
         <p className="muted">{t.giu("kq.ghiChuSoNhap")}</p>
       </section>
 
-      <div className="hang-gap-ds ds-rong">
-        {thuThach.kind === "QUIZ" && phanTich && (
-          <HangGap nhom="kq" ten={t.giu("kq.phanTich")} tinhTrang={canXem > 0 ? t.giu("kq.canXemCau", { n: canXem }) : t.giu("kq.soCauPt", { n: phanTich.items.length })}>
-            <p className="muted">{t.giu("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
-            <div className="table-wrap" tabIndex={0}>
-              <table>
-                <thead><tr><th>{t.giu("kq.cau")}</th><th className="cot-so">{t.giu("kq.soLuot")}</th><th className="cot-so">{t.giu("kq.phanTramDung")}</th><th className="cot-so">{t.giu("kq.doPhanBiet")}</th><th>{t.giu("kq.co")}</th>{admin && <th />}</tr></thead>
-                <tbody>
-                  {phanTich.items.map((m) => (
-                    <tr key={m.question_id}>
-                      <td>{t.ghep((t) => `${(m.stem ?? "").slice(0, 80)}${m.voided ? ` (${t("kq.daHuy")})` : ""}`)}</td>
-                      <td className="cot-so">{m.n_seen}</td>
-                      <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
-                      <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
-                      <td>{t.ghep((t, l) => m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(l, f === "too_easy" ? 90 : 20) })).join("; "))}</td>
-                      {admin && (
-                        <td>
-                          <details className="gy-mo">
-                            <summary>{m.voided ? t.giu("kq.khoiPhuc") : t.giu("kq.boCau")}</summary>
-                            <form action={huyCauAction} className="form-grid">
-                              <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
-                              <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
-                              <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t.giu("kq.lyDo")}</label>
-                              <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
-                              <NutGui className="link-btn" disabled={!choCham}>{m.voided ? t.giu("kq.khoiPhuc") : t.giu("kq.huyCau")}</NutGui>
-                            </form>
-                          </details>
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {admin && <p className="muted">{t.giu("kq.huyHint")}</p>}
-          </HangGap>
-        )}
+      {/* BT16 (L25): mỗi hàng của bảng có ô gập riêng, nên cả phần phân tích không gập thêm một tầng nữa. */}
+      {thuThach.kind === "QUIZ" && phanTich && (
+        <section className="section" aria-labelledby="pt-h">
+          <h2 id="pt-h">{t.giu("kq.phanTich")}</h2>
+          <p><strong>{canXem > 0 ? t.giu("kq.canXemCau", { n: canXem }) : t.giu("kq.soCauPt", { n: phanTich.items.length })}</strong></p>
+          <p className="muted">{t.giu("kq.phanTichHint", { n: phanTich.min_n_flag, m: phanTich.min_n_discrimination })}</p>
+          <div className="table-wrap" tabIndex={0}>
+            <table>
+              <thead><tr><th>{t.giu("kq.cau")}</th><th className="cot-so">{t.giu("kq.soLuot")}</th><th className="cot-so">{t.giu("kq.phanTramDung")}</th><th className="cot-so">{t.giu("kq.doPhanBiet")}</th><th>{t.giu("kq.co")}</th>{admin && <th />}</tr></thead>
+              <tbody>
+                {phanTich.items.map((m) => (
+                  <tr key={m.question_id}>
+                    <td>{t.ghep((t) => `${(m.stem ?? "").slice(0, 80)}${m.voided ? ` (${t("kq.daHuy")})` : ""}`)}</td>
+                    <td className="cot-so">{m.n_seen}</td>
+                    <td className="cot-so">{m.pct_correct === null ? "–" : `${Math.round(m.pct_correct * 100)}%`}</td>
+                    <td className="cot-so">{m.discrimination === null ? "–" : m.discrimination.toFixed(2)}</td>
+                    <td>{t.ghep((t, l) => m.flags.map((f) => t(`co.${f}`, { pt: phanTramChu(l, f === "too_easy" ? 90 : 20) })).join("; "))}</td>
+                    {admin && (
+                      <td>
+                        <details className="gy-mo">
+                          <summary>{m.voided ? t.giu("kq.khoiPhuc") : t.giu("kq.boCau")}</summary>
+                          <form action={huyCauAction} className="form-grid">
+                            <input type="hidden" name="clubId" value={clb.id} /><input type="hidden" name="locale" value={locale} /><input type="hidden" name="org" value={org} />
+                            <input type="hidden" name="questionId" value={m.question_id} /><input type="hidden" name="huy" value={m.voided ? "0" : "1"} />
+                            <label className="visually-hidden" htmlFor={`ly-${m.question_id}`}>{t.giu("kq.lyDo")}</label>
+                            <input id={`ly-${m.question_id}`} name="lyDo" type="text" maxLength={500} placeholder={t("kq.lyDo")} />
+                            <NutGui className="link-btn" disabled={!choCham}>{m.voided ? t.giu("kq.khoiPhuc") : t.giu("kq.huyCau")}</NutGui>
+                          </form>
+                        </details>
+                      </td>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {admin && <p className="muted">{t.giu("kq.huyHint")}</p>}
+        </section>
+      )}
 
+      <div className="hang-gap-ds ds-rong">
         {thuThach.kind === "MEDIA" && (
           <HangGap nhom="kq" ten={t.giu("kq.chamMedia")} tinhTrang={phanTich?.grader_gap ? t.giu("kq.conThieu", { n: phanTich.grader_gap.n_pending }) : undefined}>
             {phanTich?.grader_gap && <p>{t.giu("kq.lechTb", { lech: phanTich.grader_gap.avg_gap ?? 0, cap: phanTich.grader_gap.n_pairs, cho: phanTich.grader_gap.n_pending })}</p>}

@@ -135,7 +135,6 @@ export default async function Page({ params, searchParams }: {
           <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.bocTham", { v: ptChu(tong.cham_boc_tham, tong.n, l) }))}</span></li>
           <li className="notice-item"><span className="notice-text">{t.ghep((t, l) => t("congBang.tong.nhoBocTham", { v: ptChu(tong.vao_nho_boc_tham, tong.n, l) }))}</span></li>
         </ul>
-        <p className="hint">{t.giu("congBang.giaiThichBocTham")}</p>
       </section>
 
       {d.theo_hang.length > 0 && (
