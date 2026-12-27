@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
+
+- Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).
+- Làm rõ L7, L10, L11, L17. Ghi đúng sự thật: phông đang phục vụ không có chữ số đều bề rộng, nên `.num` chưa có tác dụng.
+- Ghi những mục không lấy và lý do. Không đổi mã của trang, không migration.
+
 ## 2026-12-27 — BT7 (web): chân trang thấp lại
 
 - Dải đồi cao 7 đến 10rem, theo cả bề cao cửa sổ (trước tới 17rem). Từ 64rem bớt khoảng trống trên, dưới.
