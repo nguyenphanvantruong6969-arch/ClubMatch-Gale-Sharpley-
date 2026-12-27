@@ -1,5 +1,6 @@
 // AV1 (ASVS 14.3.1): phiên của trình duyệt này còn không. Chỉ nói "het" khi chắc chắn, để mất mạng hay dịch vụ lỗi không đẩy ai ra.
 import { COOKIE_PHIEN, neonAuthEnv } from "./neon";
+import { HAN_CHO_MS } from "../bao_mat/han_cho";
 
 export type TrangThaiPhien = "con" | "het" | "khong_ro";
 
@@ -19,6 +20,7 @@ export async function trangThaiPhien(
       },
       cache: "no-store",
       redirect: "error",
+      signal: AbortSignal.timeout(HAN_CHO_MS.xacThuc),
     });
     if (res.status === 401) return "het";
     return res.ok ? "con" : "khong_ro";

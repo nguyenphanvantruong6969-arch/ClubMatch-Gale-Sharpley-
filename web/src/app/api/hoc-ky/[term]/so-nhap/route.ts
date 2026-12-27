@@ -4,6 +4,8 @@ import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "@/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "@/lib/hoc_ky/xuat_so_nhap";
 import { UUID } from "@/lib/portal/dieu_huong";
 import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
+import { HAN_CHO_MS } from "@/lib/bao_mat/han_cho";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +38,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
     res = await fetch(new URL("/api/so_nhap/xuat", req.url), {
       method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(await tieuDeBuocHai()) },
       body: JSON.stringify({ term_id: term, du_lieu: duLieu }), cache: "no-store", redirect: "error",
+      signal: AbortSignal.timeout(HAN_CHO_MS.xuatSoNhap),
     });
   } catch {
     return loi(503, "khong_ket_noi");
@@ -43,6 +46,8 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   const kq = (await res.json().catch(() => null)) as { ok?: boolean; data?: { so_nhap_b64?: string } | null; errors?: Loi[] } | null;
   if (!res.ok || !kq?.ok || !kq.data?.so_nhap_b64) {
     const e = kq?.errors?.[0] ?? { code: "loi_chung", params: {} };
+    // Hàm Python hỏi lại `term_admin`: đây là nơi người không phải quản trị bị từ chối.
+    if (e.code === "khong_du_quyen") ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/hoc-ky/[term]/so-nhap" });
     return loi(res.status >= 400 ? res.status : 502, e.code, e.params);
   }
   return new Response(Buffer.from(kq.data.so_nhap_b64, "base64"), {

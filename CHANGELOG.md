@@ -17,10 +17,75 @@
 - Gói mới: `@simplewebauthn/server` 13.3.3, `@simplewebauthn/browser` 13.3.0 (ghim).
 - Tests: `tests/test_pk1_passkey.py`, `web/tests/pk1_passkey.test.ts`.
 
+## 2026-12-26 — AV1 lô D (web): giới hạn xếp hỏi trước khi chạy, nhật ký không chứa bí mật
+
+- `lay_hat_giong` từ chối khi học kỳ đã xếp 20 lần trong một giờ, trước khi động cơ chạy. Migration `20261229150000_av1_gioi_han_truoc_khi_xep.sql` chưa chạy trên Neon chính.
+- Test canh: `audit_log` không chứa mã mời, bản băm mã, mật khẩu, token, đáp án (ASVS 16.2.5 thành `dat`).
+- Tests: `tests/test_c1_phan_bo.py`, `tests/test_av1_nhat_ky_khong_bi_mat.py`.
+## 2026-12-26 — AV1 (web): đề thử thách chỉ trả khi lượt đang làm
+
+- `lay_de_thi` trả `da_nop` sau khi nộp và `het_gio` sau hạn, không kèm câu hỏi; `bat_dau_thu_thach` chỉ tiếp tục lượt dở trong hạn (trước đây thêm 30 giây). Trang làm bài đã xử lí hai mã này (`laLoiKetThuc`). Migration `20261229140000_av1_de_thi_khi_dang_lam.sql` chưa chạy trên Neon chính.
+- Tests: `tests/test_av1_de_thi.py`; `tests/test_w4_rls.py` đổi thứ tự bước chuẩn bị của một ca.
+
+## 2026-12-26 — AV1 lô D (web): log máy chủ một dạng JSON, luật đọc theo trường
+
+- Lỗi cron, báo cáo CSP và lỗi hàm Python ghi thành một dòng JSON có `loai`, `luc`; hàm kiểm quyền của Python ghi khi không hỏi được Data API.
+- `docs/bao_mat/PHAN_QUYEN.md`: ai đọc trường dữ liệu cá nhân nào (8.1.2, còn `mot_phan`).
+- Tests: `tests/test_av1_nhat_ky_python.py`, `web/tests/av1d_nhat_ky.test.ts`.
+
+## 2026-12-26 — AV1 lô D (web): thời gian chờ cho lời gọi ra ngoài
+
+- Turnstile, đổi token, kiểm phiên: 10 giây; gọi hàm xuất Sổ nhập: 28 giây (`web/src/lib/bao_mat/han_cho.ts`). Trước đó chờ tới khi hàm Vercel hết hạn. Lỗi do quá giờ đi vào nhánh lỗi có sẵn.
+- Tests: `web/tests/av1d_han_cho.test.ts`.
+- ASVS 12.3.2 thành `dat`: lượt sao lưu 51981637766 chạy đạt với `verify-full`. Tests: `tests/test_av1_tai_lieu.py`.
+
+## 2026-12-26 — AV1 lô D (web, CI): sao lưu kiểm chứng chỉ đầy đủ, ghi lỗi lớp kiểm soát
+
+- Sao lưu hằng tuần nối tới Neon bằng `verify-full` với kho chứng chỉ hệ thống (`sao_luu_kiem.py --kiem-chung-chi`; không có cờ thì giữ nguyên). Chưa chạy thật trên Neon.
+- Turnstile hoặc đổi token không gọi được thì có một dòng `loi_kiem_soat` trong log máy chủ.
+- Tests: `tests/test_a6_sao_luu.py`, `web/tests/av1d_nhat_ky.test.ts`.
+
+## 2026-12-26 — AV1 lô D, phần mức 3 và đối chiếu (web): tài liệu
+
+- `docs/bao_mat/`: tính năng trình duyệt và tài nguyên ngoài, yếu tố ngữ cảnh, kiểm kê và kế hoạch mật mã, thời gian chờ từng dịch vụ, thư viện và chức năng rủi ro, đối chiếu SSDF 1.1 và Phụ lục A nhóm 8 của ISO 27001:2022.
+- Tests: `tests/test_av1_tai_lieu.py`.
+
+## 2026-12-26 — AV1 lô D (web): ghi sự kiện bảo mật
+
+- Đăng nhập qua email và Google, đăng xuất, đóng phiên, lần bị từ chối quyền ở trang và route, yêu cầu từ trang khác, gọi cron sai bí mật: mỗi sự kiện một dòng JSON trong log máy chủ, không email, mã, token hay IP. `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`, `docs/bao_mat/NHAT_KY.md`.
+- Đường vào bằng mã và route phát mã giữ nguyên, không ghi log.
+- Tests: `web/tests/av1d_nhat_ky.test.ts`.
+
+## 2026-12-26 — AV1 (web): thu quyền thừa trên bảng gói tự kiểm
+
+- Vai `anonymous`, `authenticated` không còn quyền nào trên `public.goi_tu_kiem`. Migration `20261229130000_av1_goi_tu_kiem_quyen.sql` chưa chạy trên Neon chính (chạy hay chưa thì quyền ở đó hiện vẫn như vậy).
+- Gọn phần giới hạn đăng nhập trong hai tài liệu GL3 và `docs/bao_mat/XAC_THUC.md`.
+- Tests: `tests/test_av1_quyen_bang.py`.
+
+## 2026-12-26 — SP2 lô D (web): che mã cá nhân sau khi nhập
+
+- Mã cá nhân đọc được lúc đang gõ; khi đã đủ và rời ô thì che. Nút "Hiện mã" hoặc "Ẩn mã" bên phải nhãn. Mã từ liên kết QR che ngay; mã bị báo sai thì hiện lại để sửa.
+- Ô vẫn là ô chữ, không phải ô mật khẩu, để trình duyệt không đề nghị lưu mã trên máy dùng chung. Trình duyệt không che được thì ô đọc được như trước.
+- `web/src/components/vao/VaoForm.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/sp2_ma_che.test.ts` (D1 đến D4).
+
 ## 2026-12-26 — AV1 (web): lỗi khi đóng phiên không chặn việc rời trường
 
 - `app.av1_dong_phien_khi_roi()`: xoá phiên mà lỗi (vd. Neon Auth đổi bảng phiên) thì chỉ ghi cảnh báo; việc rời trường, gỡ liên kết phụ huynh hay xoá trường vẫn chốt. Sửa thẳng trong `20261229120000_av1_dong_phien_khi_roi.sql` vì migration này chưa chạy trên Neon chính.
 - Tests: `tests/test_av1_dong_phien.py` (thêm ca xoá phiên hỏng).
+
+## 2026-12-26 — AV1 lô D, phần mức 2 (web): tài liệu bảo mật và danh mục thư viện
+
+- `docs/bao_mat/`: luật nhất quán và giới hạn nghiệp vụ, tệp tải lên, đường đăng nhập và phiên, quyền theo trường, khoá và mật mã, kết nối ngoài, mức dữ liệu, kiểm kê nhật ký.
+- `web/scripts/sbom.mjs`: SBOM CycloneDX; CI lưu artifact `sbom-web`.
+- Tests: `web/tests/av1d_sbom.test.ts`, `tests/test_av1_tai_lieu.py`.
+
+## 2026-12-26 — AV1 lô D, phần mức 1 (web): luật bảo mật viết ra và hai bước CI
+
+- Bốn tài liệu trong `docs/bao_mat/`: luật kiểm dữ liệu vào, chống dò và chống khoá ác ý, phân quyền, thời hạn vá thư viện. Sáu dòng mức 1 của lô D trong `ASVS_5_0.csv` thành `dat` (2.1.1, 6.1.1, 8.1.1, 13.4.1, 15.1.1, 15.2.1).
+- `.github/workflows/web.yml`: thêm `pip-audit` cho gói Python của web. `web/scripts/check-bundle-secrets.mjs`: chặn hàm chạy kéo theo `.git` hay `.svn`.
+- Sửa dòng 6.3.7 bị lệch cột trong bảng.
+- Tests: `tests/test_av1_tai_lieu.py`, `tests/test_av1_asvs.py`.
 
 ## 2026-12-26 — AV1 (web): rời trường cuối cùng thì đóng mọi phiên
 
@@ -1223,7 +1288,6 @@
 - Tệp: `web/src/lib/viec_can_lam/tong_hop.ts` (logic thuần), `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/app/[locale]/s/[org]/page.tsx` (gắn danh sách, bọc phiếu trong `#dang-ky`), `web/messages/vi.json` và `en.json` (namespace `viecCanLam`).
 - Tests: `web/tests/viec_can_lam.test.ts` (36 ca: mọi tổ hợp phiếu × trạng thái thử thách, đếm ngược, giờ Việt Nam, giao diện vi/en có/không có nút).
 
-
 ## 2026-12-12 — TL2: agent tự chạy tới xong, không cần Truong trông (ngoài sổ 33 mục; Truong yêu cầu)
 
 - `CLAUDE.md`: thêm mục Autonomy (chọn mặc định an toàn rồi làm tiếp; chỉ hỏi về tài khoản, khoá bí mật, tiền, thao tác phá CSDL Neon chính, force-push, đổi bất biến; gom câu hỏi một lần), Done (5 bước tới PR + CI xanh), CI (chờ sự kiện PR, không poll; tối đa 3 vòng sửa), lệnh kiểm cho `web/`. Luật 6: việc vướng thì bỏ qua + ghi «Needs Truong», không dừng cả việc; gói web/dev và migration web không còn là việc vướng. Luật 7: cho subagent đọc, và làm checker chỉ cho việc cỡ M/L (Truong chọn 12/12; cỡ S tự soát). Quy trình nhiều phiên: phiên tự mở phiên kế/phiên soát, không nhờ Truong dán prompt.
@@ -1570,7 +1634,6 @@
 - CI `bat-bien`: `kiem_nhanh.py --so-seed 20` so với điểm rẽ nhánh (bất biến 1, 4, 6, i18n) + `.github/kiem_changelog.py` (luật 6). Trước đây chỉ chạy khi agent tự nhớ gọi skill `soat-ma`.
 - Tests: `tests/test_bat_bien_may.py` (mới, 7: BB2 chữ ký + thân `compute_club_priority`, BB3 cấm `hash()`, BB4 trigger, BB7 tiêu đề CSV mẫu), `tests/test_kiem_changelog.py` (mới, 3); thêm BB2 hành vi (đảo thứ tự nguyện vọng không được đổi `base_rank` với mọi tuỳ chọn của `run_rbda`; tham số mới phải khai vào `THAM_SO_MAU`) — sinh ra từ lỗi lặp lại ở ablation TL1; sửa có chủ đích `tests/test_giao_dien_ct1.py::test_chua_co_ket_qua_hien_cau_thuong` (bỏ trigger trước khi xoá). 71 tệp test đụng `run_history`: 1587 xanh.
 
-
 ## 2026-11-28 — Sửa CI đỏ do bộ demo: luật F1 (script trong `du_lieu_test/` phải ghi tường minh `"wharton": False`)
 
 - CI run 46114453369 đỏ ở `tests/test_a13_13_kiem_nhan.py::test_F1_script_do_tat_wharton_ro_rang` (Windows 7/9 và Linux 3/6, 1 test, 711+839 test còn lại xanh): `bo_demo_hackathon/tao_bo_demo.py`, `tao_excel_dang_ky.py` dựa vào mặc định.
@@ -1653,7 +1716,6 @@
 
 - 2 test giao diện cũ cập nhật theo thiết kế mới: `tests/test_giao_dien_dk3_cong.py::test_10_...` (lùi qua giai đoạn học sinh có nguyện vọng cần `xac_nhan=True`), `tests/test_giao_dien_dkl_giao_vien.py::test_3_...` (dữ liệu thử không có CLB Tự do nên tắt ràng buộc trước khi duyệt).
 - Lỗi 7 («Đặng Văn Nam 4»): NGUYÊN NHÂN CHƯA XÁC NHẬN (chưa có ảnh). Giả thuyết dựa trên `docs/phien/VG1_KIEM_TRA_TOAN_DIEN.md` #8: thẻ «Giáo viên (N)» ở tab Danh sách gấp sẵn nên sau khi nạp Excel chỉ thấy tiêu đề kèm số đếm. `js/dang_ky_quan_tri.js`: danh sách giáo viên ≤ 50 người MỞ SẴN. Test hồi quy `tests/test_giao_dien_vg1.py::test_l7_tab_danh_sach_thay_ngay_ten_giao_vien`. Nếu Truong gửi ảnh cho thấy khác thì mở lại.
-
 
 ## 2026-11-27 — VG2 (vá gấp 2: tài khoản, toàn vẹn dữ liệu, giao diện, đơn giản hoá; từ kiểm tra theo vai)
 
@@ -4463,7 +4525,6 @@ Theo yêu cầu của Truong qua phiên điều phối. Mô phỏng. Tắt Đi�
 - **CI Windows (`e1f6d56`) và `ws_v_cong_thuc` (`2f313ec`):** `chan_doan` chuẩn hoá `\r\n` trước khi so mục trùng; `sinh_du_lieu_diem_quyet_tam.py` và `kiem_nhanh.py` reconfigure stdout/stderr utf-8, `kiem_nhanh` thêm `errors="replace"`; chuỗi `ws_v_cong_thuc` không còn " - " đứng riêng. Test giả lập: `tests/test_a13_12_windows.py` (CRLF, cp1252). Chưa có Windows thật để xác nhận.
 - **Kiểm (28/10/2026):** toàn bộ test có Chromium, `-rs`, phủ **92,98 %**: 3.051 qua, 1 bỏ qua (cần người dùng thường trên POSIX), 2 ca đỏ ở `tests/test_i18n_sync.py` do lượt chạy trùng lúc sửa `i18n_errors.py` (chưa sinh lại `i18n_loi.js`); chạy lại tệp đó sau khi sinh lại: 9 qua. Lượt chạy này có trước ba commit cuối (`4d02c6d`, `2f313ec`, `e1f6d56`); các tệp test liên quan đã chạy lại riêng: 135 qua (`test_a13_9_stress`, `test_du_lieu_mau_diem_quyet_tam`, `test_skill_soat_ma`, `test_a13_12_windows`) và 25 qua (`test_van_phong_tu_nhien`, `test_i18n_sync`, `test_giao_dien_a13_12_ws`). `kiem_nhanh.py --co-so e08af78`: **7/7**, trùng khít 15 ca. `ruff check .` sạch.
 
-
 ## 2026-10-28 — A13.11 Sửa 4 phát hiện N1–N4 của đợt stress test (trên đỉnh A13.9)
 
 Theo danh sách Truong chọn trong phiên điều phối (`docs/ke_hoach/VAN_DE_STRESS_TEST.md`, N1–N4). Mô phỏng. Test mới: `tests/test_a13_11_stress.py`, `tests/test_giao_dien_a13_11_csdl_ban.py` (mỗi mục đỏ trước, xanh sau). Không đụng màn Điểm chuẩn (phiên A13.10).
@@ -4610,7 +4671,6 @@ Tắt Wharton thì thẻ Quản lý, mọi API cũ, kết quả, dấu vân tay 
   (`test_giao_dien_tro_nang::test_moi_o_nhap_deu_co_ten_doc_duoc`) bắt được hai ô gõ chữ xác nhận thiếu tên đọc được; đã sửa bằng `aria-label` qua `i18n.js`.
 - **Cần biết:** ở màn (kiosk và thẻ Quản lý) khung chỉ có một CLB tự điền 100 và khoá ô; giao diện gửi cả ô đó khi bấm Lưu nên server GHI ô đó (đúng với "ô người dùng gửi thì được ghi"). Cách A (không ghi ô tự điền)
   vì vậy giữ trọn với gọi API trực tiếp, nạp tệp và Sổ nhập; đường bấm Lưu trên giao diện vẫn ghi ô 100 như vòng 2 (`js/04_nhap_tai_cho.js` ngoài phạm vi vòng này để sửa phần thu thập).
-
 
 ## 2026-10-25 — A13 Điểm Wharton: pipeline tự điền quỹ một CLB trong bộ nhớ (theo quyết định của Truong, cách A)
 

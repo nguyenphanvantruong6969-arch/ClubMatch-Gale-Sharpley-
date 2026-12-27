@@ -5,7 +5,7 @@ Truong, 26/12/2026: "just find the standard and follow it", mục tiêu ASVS m�
 | Chuẩn | Áp dụng cho ClubMatch | Cách theo | Được phép nói gì |
 |---|---|---|---|
 | **OWASP ASVS 5.0, mức 3** | Có, chuẩn chính cho mã và cấu hình | `ASVS_5_0.csv`: 345 yêu cầu, mỗi dòng có trạng thái và bằng chứng | "Tự đánh giá theo ASVS 5.0", kèm số mục đạt. OWASP không cấp chứng nhận |
-| **NIST SSDF (SP 800-218)** | Có, chuẩn cho quy trình làm phần mềm | Bảng đối chiếu ở lô D | "Tự đối chiếu theo SSDF" |
+| **NIST SSDF (SP 800-218)** | Có, chuẩn cho quy trình làm phần mềm | Bảng đối chiếu: `DOI_CHIEU_SSDF_ISO.md` | "Tự đối chiếu theo SSDF" |
 | **ISO/IEC 27001** | Một phần: chuẩn dành cho tổ chức, cần chính sách, người chịu trách nhiệm và đơn vị đánh giá độc lập | Chỉ đối chiếu các biện pháp kỹ thuật của Phụ lục A | Không được nói "đạt ISO 27001" |
 | **SOC 2 Type II** | Một phần: cần kiểm toán viên theo dõi hoạt động trong một khoảng thời gian | Dùng chung bằng chứng với ISO (nhật ký, sao lưu, phân quyền) | Không được nói "đạt SOC 2" |
 | **PCI DSS 4.0** | Không: web không nhận, lưu hay chuyển dữ liệu thẻ | Giữ nguyên như vậy. Sau này nếu thu tiền thì dùng trang thanh toán của nhà cung cấp, rồi soát lại | "Không thuộc phạm vi" |
@@ -35,14 +35,14 @@ Phiên sống tối đa 30 ngày và hết hạn sau 7 ngày không dùng (`web/
 
 Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phép CC BY-SA 4.0 (`yeu_cau` giữ nguyên văn tiếng Anh).
 
-## Số đếm (cập nhật sau lô B, ngày 26/12/2026)
+## Số đếm (cập nhật sau lô D, ngày 26/12/2026)
 
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 29 | 7 | 12 | 15 | 7 | 0 | 0 | 70 |
-| 2 | 53 | 6 | 42 | 42 | 40 | 0 | 0 | 183 |
-| 3 | 17 | 1 | 20 | 18 | 36 | 0 | 0 | 92 |
-| Cộng | 99 | 14 | 74 | 75 | 83 | 0 | 0 | 345 |
+| 1 | 35 | 7 | 12 | 11 | 5 | 0 | 0 | 70 |
+| 2 | 76 | 6 | 42 | 39 | 20 | 0 | 0 | 183 |
+| 3 | 26 | 1 | 20 | 20 | 25 | 0 | 0 | 92 |
+| Cộng | 137 | 14 | 74 | 70 | 50 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 
@@ -50,6 +50,6 @@ Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 |---|---|---|---|
 | B | 4 | 15 | 15 |
 | C | 12 | 27 | 10 |
-| D | 6 | 40 | 29 |
+| D | 0 | 17 | 20 |
 
 Bằng chứng đo trên trang thật: `DO_TRUC_TIEP_2026-12-26.md`. Bảng là tự đánh giá; chưa mức nào đạt đủ.

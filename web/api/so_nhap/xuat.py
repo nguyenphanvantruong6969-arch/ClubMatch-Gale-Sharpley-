@@ -13,6 +13,7 @@ C7: `NEON_DATA_API_URL` (dạng `https://…/rest/v1`, không anon key), giống
 C8: gỡ đường dự phòng Supabase. http chỉ nhận cho 127.0.0.1/localhost (máy thử).
 """
 
+import datetime
 import json
 import os
 import re
@@ -85,8 +86,13 @@ def xac_thuc_admin(term_id, authorization, mo=MO, buoc_hai=None):
         with mo(req, timeout=HAN_GIAY) as r:
             ket = json.loads(r.read(1024).decode("utf-8"))
     except urllib.error.HTTPError as e:
-        return (401, "khong_dang_nhap") if e.code in (401, 403) else (503, "khong_xac_thuc_duoc")
-    except (urllib.error.URLError, OSError, ValueError):
+        if e.code in (401, 403):
+            return 401, "khong_dang_nhap"
+        ghi_loi("/api/so_nhap/xuat", "HTTPError", "loi_kiem_soat")
+        return 503, "khong_xac_thuc_duoc"
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        # Không hỏi được Data API (mạng, TLS, trả lời hỏng): lớp kiểm quyền không chạy được.
+        ghi_loi("/api/so_nhap/xuat", type(e).__name__, "loi_kiem_soat")
         return 503, "khong_xac_thuc_duoc"
     return (200, None) if ket is True else (403, "khong_du_quyen")
 
@@ -102,6 +108,12 @@ def xuat(du_lieu):
         "so_nhap_b64": b64, "so_clb": len(du_lieu["clb"]), "so_hs": len(du_lieu.get("hocSinh") or [])}}
 
 
+def ghi_loi(noi, ten, loai="loi"):
+    """AV1 (ASVS 16.2.4, 16.3.4): một dòng JSON ra log máy chủ; chỉ nơi xảy ra và TÊN lỗi, không thông điệp."""
+    luc = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    sys.stderr.write(json.dumps({"loai": loai, "luc": luc, "noi": noi, "ten": ten}) + "\n")
+
+
 class handler(BaseHTTPRequestHandler):
     def _tra(self, ma, kq):
         than = json.dumps(kq, ensure_ascii=False).encode("utf-8")
@@ -115,7 +127,7 @@ class handler(BaseHTTPRequestHandler):
         try:
             self._xu_ly()
         except Exception as loi:  # noqa: BLE001 - AV1: bộ bắt cuối; chỉ ghi loại lỗi (thông điệp có thể chứa dữ liệu học sinh)
-            sys.stderr.write("loi khong luong truoc: %s\n" % type(loi).__name__)
+            ghi_loi("/api/so_nhap/xuat", type(loi).__name__)
             self._tra(500, {"ok": False, "data": None, "errors": [{"code": "loi_chung", "params": {}}]})
 
     def _xu_ly(self):

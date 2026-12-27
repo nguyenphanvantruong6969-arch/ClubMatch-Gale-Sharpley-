@@ -215,7 +215,7 @@ class handler(BaseHTTPRequestHandler):
         try:
             self._xu_ly()
         except Exception as loi:  # noqa: BLE001 - AV1: bộ bắt cuối; chỉ ghi loại lỗi (thông điệp có thể chứa dữ liệu học sinh)
-            sys.stderr.write("loi khong luong truoc: %s\n" % type(loi).__name__)
+            chay.xuat.ghi_loi("/api/phan_bo/goi_y_chi_tieu", type(loi).__name__)
             self._tra(500, {"ok": False, "data": None, "errors": [{"code": "loi_chung", "params": {}}]})
 
     def _xu_ly(self):

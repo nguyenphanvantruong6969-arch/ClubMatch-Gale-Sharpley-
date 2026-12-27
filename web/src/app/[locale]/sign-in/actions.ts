@@ -9,6 +9,7 @@ import { fail, type ActionResult } from "@/lib/auth/result";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
 import { neonAuthApi } from "@/lib/auth/neon-api";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 const text = (fd: FormData, key: string) => {
   const v = fd.get(key);
@@ -25,11 +26,14 @@ async function deps(fd: FormData) {
 }
 
 export async function requestOtp(_prev: ActionResult<{ email: string }> | null, fd: FormData) {
-  return requestOtpFlow({ email: text(fd, "email"), captchaToken: text(fd, "cf-turnstile-response") }, await deps(fd));
+  const res = await requestOtpFlow({ email: text(fd, "email"), captchaToken: text(fd, "cf-turnstile-response") }, await deps(fd));
+  ghiSuKien("gui_ma_email", res.ok ? "thanh_cong" : "that_bai", { lyDo: res.errors[0]?.code });
+  return res;
 }
 
 export async function verifyOtp(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
   const res = await verifyOtpFlow({ email: text(fd, "email"), code: text(fd, "code") }, await deps(fd));
+  ghiSuKien("dang_nhap_ma_email", res.ok ? "thanh_cong" : "that_bai", { lyDo: res.errors[0]?.code });
   if (res.ok) redirect(safeNextPath(text(fd, "next"), "/")); // the sign-in page then routes by role
   return res;
 }
@@ -42,7 +46,9 @@ async function quaNhaCungCap(provider: NhaCungCap, fd: FormData): Promise<Action
     ...(await deps(fd)),
     nhaBat: nhaDangBat(),
   });
+  // Đây mới là bước chuyển sang nhà cung cấp; kết quả đăng nhập được ghi ở api/auth/callback.
   if (res.ok) redirect(res.data.url);
+  ghiSuKien("dang_nhap_ngoai", "that_bai", { cach: provider, lyDo: res.errors[0]?.code });
   return res.ok ? fail("auth.failed") : res;
 }
 

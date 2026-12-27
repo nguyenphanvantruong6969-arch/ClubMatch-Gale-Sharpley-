@@ -4,6 +4,7 @@ import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { docDanhSach, KIEU_DANH_SACH, tenTep, trangXlsx, type KieuDanhSach } from "@/lib/phan_bo/danh_sach";
 import { UUID } from "@/lib/portal/dieu_huong";
 import { taoXlsx } from "@/lib/xuat/xlsx";
+import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   const r = await docDanhSach(new Rest(cfg, token), term);
   if (!r.ok || !r.data) {
     const e = r.errors[0] ?? { code: "loi_chung", params: {} };
+    if (MA_HTTP[e.code] === 403) ghiSuKien("phan_quyen", "tu_choi", { duong: "/api/danh-sach/[term]" });
     return loi(MA_HTTP[e.code] ?? 503, e.code, e.params);
   }
   const t = await getTranslations({ locale, namespace: "danhSach" });
