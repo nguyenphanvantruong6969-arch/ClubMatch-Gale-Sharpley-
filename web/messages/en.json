@@ -1940,7 +1940,6 @@
       "ma": "Error code: {ma}"
     },
     "vao": {
-      "thieuMa": "Type the whole code first: {n}/{tong} characters so far.",
       "chua_cau_hinh": "Code sign-in is not set up on this server.",
       "qua_nhieu_lan_thu": "Many codes were tried from this network in a short time. Check the code, complete the check below and press Sign in, or wait an hour.",
       "can_xac_minh": "Complete the check below, then press Sign in again.",
@@ -3986,6 +3985,7 @@
     "tinhTrang": "{co} of {tong} have a code"
   },
   "vao": {
+    "thieuMa": "Type the whole code first: {n}/{tong} characters so far.",
     "title": "Sign in with your personal code",
     "lede": "Type the code on the slip from your school, or scan the QR. No email needed.",
     "nhan": "Code",
