@@ -3985,7 +3985,6 @@
     "tinhTrang": "{co} of {tong} have a code"
   },
   "vao": {
-    "thieuMa": "Type the whole code first: {n}/{tong} characters so far.",
     "title": "Sign in with your personal code",
     "lede": "Type the code on the slip from your school, or scan the QR. No email needed.",
     "nhan": "Code",
@@ -3999,7 +3998,8 @@
     "matPhieu": "Lost your slip or the code does not work? Ask your school admin for a new one.",
     "dangNhapEmail": "Choose another way to sign in",
     "hienMa": "Show code",
-    "anMa": "Hide code"
+    "anMa": "Hide code",
+    "thieuMa": "Type the whole code first: {n}/{tong} characters so far."
   },
   "ganTaiKhoan": {
     "tieuDe": "Skip the code next time",
