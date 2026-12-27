@@ -242,7 +242,6 @@ async function bangTrinhDuyet() {
       await g.xong();
       const q = await vao("admin.SETUP");
       await q.mo(T);
-      await q.p.locator("summary", { hasText: m.hocKy.chuDe.tieuDe }).click();
       const o6 = q.p.locator('select[name="chu_de"]');
       can((await o6.evaluateAll((ds) => ds.map((e) => e.value))).join() === "guitar,bong_ro,khoa_hoc,co_vua,nhiep_anh,tranh_bien", `[${ten}] quản trị: chủ đề đã lưu, và gợi ý theo tên cho hai câu lạc bộ chưa chọn`);
       const net = () => q.p.locator(".cd-chon path").nth(1).getAttribute("d");
