@@ -398,6 +398,8 @@ async function bangTrinhDuyet() {
           for (const x of CONG_KHAI.filter((y) => !["/quyen-rieng-tu", "/nghien-cuu", "/dieu-khoan"].includes(y.vi))) {
             await n.p.goto(GOC + await dichDen(x.vi, null), { waitUntil: "load" });
             await n.p.locator("h1").first().waitFor();
+            // Phần mô phỏng cả trường nạp sau (không dựng ở máy chủ): chờ nó hiện rồi mới đo, nếu không lượt đo lúc có lúc không thấy.
+            await n.p.locator(".mp-cho").first().waitFor({ state: "detached", timeout: 8000 }).catch(() => {});
             await n.p.evaluate(() => document.fonts.ready);
             const du = await n.p.evaluate(() => [...document.querySelectorAll("main chu-n[data-en]")].flatMap((e) => {
               const chu = e.querySelector(":scope > chu-t");
