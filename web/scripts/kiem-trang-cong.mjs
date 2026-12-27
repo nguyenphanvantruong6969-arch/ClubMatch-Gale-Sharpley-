@@ -196,6 +196,9 @@ async function bangTrinhDuyet() {
         await n.p.locator(".action-bar .btn-primary").click();
         const xuong = n.p.locator(".rank-row .icon-btn:not(.rank-handle)").nth(1);
         const viTri = () => n.p.evaluate(() => [".reg-step h2", ".action-bar .btn-primary", ".action-bar > .link-btn"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y + scrollY * (s === ".reg-step h2")), Math.round(r.width)].join(); }).join(" "));
+        // Nút vừa bấm còn đang nảy về sau khi lún (phản hồi khi bấm): đo khi trang đã đứng yên.
+        await n.p.mouse.move(0, 0);
+        await n.p.waitForTimeout(500);
         const truoc = await viTri();
         await xuong.click();
         await n.p.waitForTimeout(400);
