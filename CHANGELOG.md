@@ -6,6 +6,11 @@
 - Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
 - Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
+## 2026-12-27 — AV1 lô B (web): test kiểm đầu vào của mọi server action và route
+
+- `web/tests/av1l_dau_vao.test.ts`: mã định danh, lựa chọn, số sai dạng không tới Data API; action, ô hay route mới phải khai. Không đổi mã sản phẩm.
+- Bảng ASVS: 2.2.1 thành `dat` (trang chỉ đọc chưa dò), ghi chú 14.2.1 nêu ai còn giữ liên kết `?ma=`.
+
 ## 2026-12-27 — AV1 lô D (web): nhật ký ghi loại nhà cung cấp đăng nhập
 
 - Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
