@@ -1205,6 +1205,11 @@ def ghi_xem_lai_dap_an(de, duong):
             for i, q in enumerate(qs, 1):
                 ws.append([clb["name"], clb["club_id"], chu, i, q["cau"],
                            "%s. %s" % (CHU_CAI[q["dap_an"]].upper(), q["lua_chon"][q["dap_an"]])])
+    for hang in ws.iter_rows(min_row=2):
+        for o in hang:
+            # Nội dung câu do người soạn gõ ("=2+3" là chữ, không phải công thức); cùng luật với so_nhap.giu_o_la_chu.
+            if isinstance(o.value, str) and o.value.startswith(("=", "+", "-", "@", "\t")):
+                o.data_type, o.quotePrefix = "s", True
     wb.save(duong)
     return duong
 

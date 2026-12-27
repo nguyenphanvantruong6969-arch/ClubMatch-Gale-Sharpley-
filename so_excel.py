@@ -18,6 +18,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.hyperlink import Hyperlink
 from openpyxl.worksheet.pagebreak import Break
 from openpyxl.worksheet.properties import PageSetupProperties
+from so_nhap import giu_o_la_chu
 
 NEN_TIEU_DE_COT = PatternFill("solid", fgColor="DDE5F0")
 NEN_KHOI = PatternFill("solid", fgColor="C9D7EA")
@@ -77,9 +78,7 @@ class Trang:
         if gia_tri == "":
             gia_tri = None
         c = self.ws.cell(row=hang, column=cot, value=gia_tri)
-        if c.data_type == "f":
-            c.data_type = "s"
-            c.quotePrefix = True
+        giu_o_la_chu(c)
         if do_rong and gia_tri is not None:
             self.rong[cot] = max(self.rong.get(cot, 0), len(str(gia_tri)))
         self.so_cot = max(self.so_cot, cot)

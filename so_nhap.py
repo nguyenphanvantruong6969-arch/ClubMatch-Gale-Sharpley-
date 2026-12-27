@@ -37,6 +37,16 @@ import unicodedata
 from i18n_errors import err
 from nhan_ws import dang_chu
 
+KY_TU_DAU_CONG_THUC = ("=", "+", "-", "@", "\t", "\r", "\0")
+
+
+def giu_o_la_chu(o) -> None:
+    """Ô Excel (openpyxl) mở đầu bằng ký tự công thức: ghi là CHỮ kèm dấu nháy đơn của Excel (`quotePrefix`), nên mở, sửa rồi lưu lại vẫn
+    là chữ (ASVS 1.2.10). Giá trị đọc lại giữ nguyên văn; số thật (không phải chữ) không bị đụng tới."""
+    if isinstance(o.value, str) and o.value.startswith(KY_TU_DAU_CONG_THUC):
+        o.data_type = "s"
+        o.quotePrefix = True
+
 # ---------------------------------------------------------------------------
 # Tên sheet, tiêu đề cột
 # ---------------------------------------------------------------------------
@@ -1822,8 +1832,7 @@ def ghi_so_nhap(duong_dan_hoac_tep, clubs=(), students=(), so_nv=None, co_nhom=T
     for trang in (ws, wh) + ((wg,) if wg is not None else ()):
         for hang in trang.iter_rows(min_row=2, max_row=trang.max_row):
             for o in hang:
-                if isinstance(o.value, str) and o.value.startswith("="):
-                    o.data_type = "s"
+                giu_o_la_chu(o)
 
     # SM2 (checker lỗi 1): từ điển viết bằng từ vựng trường học ("1. CLB", "Mã HS", "học sinh"), nên chỉ
     # ghi khi sổ dùng đúng từ vựng đó; workspace đặt nhãn riêng (vd. công ty) thì bỏ, để không chỉ tới
