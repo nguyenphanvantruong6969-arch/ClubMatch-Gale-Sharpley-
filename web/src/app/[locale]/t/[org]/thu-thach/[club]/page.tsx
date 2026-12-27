@@ -207,7 +207,8 @@ export default async function Page({ params, searchParams }: {
                 <HangGap nhom="cai-dat" ten={t.giu("soan.xoaThuThach")}>
                   <form action={xoaThuThachAction} className="form-grid">
                     {anChung}
-                    <label className="check"><input type="checkbox" name="xac_nhan" value="1" required /><span>{t.giu("soan.xoaHieu", { n: cau.length })}</span></label>
+                    {/* Chỉ để trình duyệt hỏi lại (required); máy chủ không đọc nên ô không cần tên. */}
+                    <label className="check"><input type="checkbox" required /><span>{t.giu("soan.xoaHieu", { n: cau.length })}</span></label>
                     <NutGui className="btn btn-secondary">{t.giu("soan.xoaThuThach")}</NutGui>
                   </form>
                 </HangGap>
