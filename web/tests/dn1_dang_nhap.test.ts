@@ -53,12 +53,13 @@ describe("DN1: cờ bật Microsoft", () => {
     vi.stubEnv("AUTH_MICROSOFT_BAT", "1");
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://clubmatch.example");
     await signInWithMicrosoft(null, fd({ provider: "github", next: "https://evil.example", callbackURL: "https://evil.example" }));
-    const cb = "https://clubmatch.example/api/auth/callback?next=%2F";
+    const cb = "https://clubmatch.example/api/auth/callback?cach=microsoft&next=%2F";
     expect(may.social).toHaveBeenCalledWith({ provider: "microsoft", callbackURL: cb, errorCallbackURL: cb, disableRedirect: true });
     expect(may.redirect).toHaveBeenCalledWith("https://login.microsoftonline.com/x");
     may.social.mockClear();
     await signInWithGoogle(null, fd({ provider: "microsoft" }));
     expect(may.social.mock.calls[0][0].provider).toBe("google");
+    expect(may.social.mock.calls[0][0].callbackURL).toBe("https://clubmatch.example/api/auth/callback?cach=google&next=%2F");
   });
 });
 
@@ -124,6 +125,18 @@ describe("DN1: quay về từ nhà cung cấp kèm lỗi", () => {
     expect(res.cookies.get(COOKIE_GOI_Y_GAN)?.value).toBe("1");
     const thuong = await goi("https://site/api/auth/callback?next=%2Fs%2Fo1");
     expect(thuong.cookies.get(COOKIE_GAN_LOI)).toBeUndefined();
+  });
+
+  it("nhật ký ghi cách đăng nhập trên địa chỉ quay về; giá trị lạ bị bỏ (ASVS 16.3.1)", async () => {
+    const ghi = vi.spyOn(console, "log").mockImplementation(() => {});
+    may.neonAuth.mockReturnValue(phien({ id: "s" }));
+    await goi("https://site/api/auth/callback?cach=microsoft&next=%2Fs%2Fo1");
+    await goi("https://site/api/auth/callback?cach=ai%40b.vn&next=%2Fs%2Fo1");
+    may.neonAuth.mockReturnValue(phien(null));
+    await goi("https://site/api/auth/callback?cach=google&next=%2Fs%2Fo1&error=la_hoac");
+    const d = ghi.mock.calls.map((c) => JSON.parse(String(c[0])) as { cach?: string; ket_qua: string });
+    expect(d.map((o) => [o.cach, o.ket_qua])).toEqual([["microsoft", "thanh_cong"], [undefined, "thanh_cong"], ["google", "that_bai"]]);
+    ghi.mockRestore();
   });
 
   it("đang đăng nhập: mọi lỗi khác rỗng đều có câu giải thích, không chép lại giá trị; không lỗi thì không đặt gì", async () => {

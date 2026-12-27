@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô D (web): nhật ký ghi loại nhà cung cấp đăng nhập
+
+- Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
+- Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
+
 ## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
 
 - Mọi `new Rest(...)` ở máy chủ Next dùng `goiCoNhatKy()`: bị từ chối quyền, dữ liệu sai hay quá giới hạn thì ghi một dòng sự kiện (mã lý do, người gọi, đường không kèm truy vấn). Không đổi yêu cầu, phản hồi hay `rest.ts`.
