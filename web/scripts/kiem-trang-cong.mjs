@@ -301,7 +301,8 @@ async function bangTrinhDuyet() {
         const ds = [];
         for (const r of [360, 500]) {
           await n.p.setViewportSize({ width: r, height: 800 });
-          for (const x of CONG_KHAI) {
+          // Trang quyền riêng tư và trang nghiên cứu: lời pháp lý và lời của tác giả, chỉ đổi khi được duyệt riêng.
+          for (const x of CONG_KHAI.filter((y) => !["/quyen-rieng-tu", "/nghien-cuu", "/dieu-khoan"].includes(y.vi))) {
             await n.p.goto(GOC + await dichDen(x.vi, null), { waitUntil: "load" });
             await n.p.locator("h1").first().waitFor();
             await n.p.evaluate(() => document.fonts.ready);

@@ -2,7 +2,8 @@
 
 ## 2026-12-27 — BT11 (web): trang công khai gọn hơn
 
-- Chạy thử: trên điện thoại, ba tình huống đứng một hàng (mô tả của tình huống đang chọn ở dưới), nút Bước tiếp theo đứng trước sân khấu.
+- Chạy thử: nút Bước tiếp theo và sân khấu đứng trước, chọn tình huống đứng sau (màn rộng: cột phải).
+- Trang chủ, cách hoạt động, hỏi đáp, cho học sinh, dữ liệu và bảo mật: rút câu tiếng Anh để trang tiếng Việt hết dòng trống. Quyền riêng tư và trang nghiên cứu giữ nguyên.
 - Hộp xác minh Cloudflare theo ngôn ngữ và nền sáng / đêm của trang.
 - Thay hai câu mơ hồ ở trang chủ (đổi câu Truong đã chọn ở PX18).
 - Chưa làm: chỉ hiện hộp xác minh khi cần bấm, vì chỗ 65 px sẽ để trống hoặc nút phải nhảy.

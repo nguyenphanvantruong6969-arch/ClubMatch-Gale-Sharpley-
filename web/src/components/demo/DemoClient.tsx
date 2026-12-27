@@ -121,25 +121,6 @@ export default function DemoClient() {
         <span>{t.giu("labelNote")}</span>
       </p>
 
-      <fieldset className="demo-scenarios">
-        <legend>{t.giu("scenarioLabel")}</legend>
-        {SCENARIOS.map((s, i) => (
-          <label key={s.id} className="demo-scenario">
-            <input type="radio" name="scenario" checked={idx === i} onChange={() => pick(i)} />
-            <span>
-              <strong>{t.giu(`scenarios.${s.id}.name`)}</strong>
-              <span>{t.giu(`scenarios.${s.id}.desc`)}</span>
-            </span>
-          </label>
-        ))}
-      </fieldset>
-      {/* BT11: màn hẹp chỉ hiện tên ba tình huống; mô tả của tình huống đang chọn nằm ở đây, chỗ cao theo câu dài nhất. */}
-      <div className="demo-mo-ta">
-        {SCENARIOS.map((s, i) => (
-          <p key={s.id} data-an={idx !== i || undefined}>{t.giu(`scenarios.${s.id}.desc`)}</p>
-        ))}
-      </div>
-
       <div className="demo-main">
         {/* BT11: nút đứng trước sân khấu, để trên điện thoại thấy ngay mà không phải cuộn. Màn rộng vẫn ở đầu cột phải. */}
         <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
@@ -209,6 +190,19 @@ export default function DemoClient() {
           </p>
         </div>
 
+        {/* BT11: chọn tình huống đứng sau nút và sân khấu, để trên điện thoại thấy hai thứ đó trước. */}
+        <fieldset className="demo-scenarios">
+          <legend>{t.giu("scenarioLabel")}</legend>
+          {SCENARIOS.map((s, i) => (
+            <label key={s.id} className="demo-scenario">
+              <input type="radio" name="scenario" checked={idx === i} onChange={() => pick(i)} />
+              <span>
+                <strong>{t.giu(`scenarios.${s.id}.name`)}</strong>
+                <span>{t.giu(`scenarios.${s.id}.desc`)}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
         <div className="demo-side">
           <p className="demo-progress num">{t.giu("progress", { n: step, total })}</p>
           <p className="demo-now" aria-live="polite" aria-atomic="true">

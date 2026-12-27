@@ -108,7 +108,7 @@ describe("PX15: theo ảnh Truong gửi", () => {
   });
   it("demo giáo viên: lời Việt và Anh cùng ý, bấm tên để đọc lý do", () => {
     expect(vi.home.phone).toEqual({ title: "Thử làm giáo viên", body: "Bấm tên học sinh để đọc lý do." });
-    expect(en.home.phone).toEqual({ title: "Try it as a teacher", body: "Tap a student's name to read the reason." });
+    expect(en.home.phone).toEqual({ title: "Try it as a teacher", body: "Tap a name to see why." });
   });
   it("chữ phụ đậm hơn trước; chuyển động của demo chỉ chạy khi không chọn giảm chuyển động", () => {
     const m = doc("src/app/tokens.css").match(/--c-on-variant:\s*oklch\(([\d.]+)/);
