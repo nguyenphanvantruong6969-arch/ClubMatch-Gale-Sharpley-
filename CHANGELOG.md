@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): test mật mã hỏng thì đóng
+
+- `web/tests/av1r_mat_ma_hong.test.ts`: lỗi ở băm, captcha, đăng nhập không bao giờ cho vào. Không đổi mã sản phẩm. Bảng ASVS: 11.2.5 thành `dat`.
+
 ## 2026-12-27 — AV1 lô B (web): giải mã một chỗ, sửa lỗi dán mã hỏng
 
 - Sửa: dán hay mở liên kết có `#ma=%` (mã hoá hỏng) làm trang vào bằng mã lỗi; nay coi là mã sai.
