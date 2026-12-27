@@ -157,8 +157,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {/* BT9: hai câu nằm chung một ô, câu kia ẩn, nên đổi trạng thái không đẩy phần bên dưới. */}
         {trangThai === "submitted" && (
           <div className="reg-tt">
-            <p className={chuaGui ? "notice notice-info notice-td" : "notice notice-ok"} role="status">{chuaGui ? t.giu("thayDoiChuaGui") : <>✓ {daNop}</>}</p>
-            <p className="notice reg-tt-giu" aria-hidden="true">{chuaGui ? <>✓ {daNop}</> : t.giu("thayDoiChuaGui")}</p>
+            <p className={chuaGui ? "notice notice-info notice-td" : "notice notice-ok"} role="status">{chuaGui ? t.giu("chuaNopLai") : <>✓ {daNop}</>}</p>
+            <p className="notice reg-tt-giu" aria-hidden="true">{chuaGui ? <>✓ {daNop}</> : t.giu("chuaNopLai")}</p>
           </div>
         )}
         {han && <p className="han">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}

@@ -56,7 +56,7 @@ describe("BT9: phiếu đã nộp rồi đổi thứ tự", () => {
     await doiThuTu();
     await act(async () => { vi.advanceTimersByTime(10_000); });
     expect(baoRa()).not.toContain("Phiếu đã nộp.");
-    expect(baoRa()).toContain("Thay đổi chưa được gửi");
+    expect(baoRa()).toContain("Thay đổi chưa được nộp");
     expect(may.luu).not.toHaveBeenCalled();
   });
 
@@ -96,7 +96,7 @@ describe("BT9: phiếu đã nộp rồi đổi thứ tự", () => {
     expect(may.luu.mock.calls[0][1][0].clubs).toEqual(["b", "a"]);
     expect(may.luu.mock.calls[0][2]).toBe(true);
     expect(baoRa()).toContain("Phiếu đã nộp.");
-    expect(baoRa()).not.toContain("chưa được gửi");
+    expect(baoRa()).not.toContain("Thay đổi chưa được nộp");
     expect(roiTrang()).toBe(false);
   });
 
