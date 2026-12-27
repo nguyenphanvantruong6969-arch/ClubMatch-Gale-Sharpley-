@@ -21,6 +21,7 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
+  const tb = await getTranslations({ locale, namespace: "bs4" });
   const tt = t.long;
   if (!SLUG.test(org)) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   const p = await layPhien();
@@ -65,6 +66,9 @@ export default async function Page({ params, searchParams }: {
           </div>
           <div className="cot-phu">
             <div className="hang-gap-ds">
+              {dsHocKy.length > 1 && (
+                <HangLienKet href={hrefCong(locale, `/a/${org}/so-sanh`)} ten={tb.giu("lienKet")} />
+              )}
               <HangGap nhom="hk" ten={t.giu("admin.taoTieuDe")}>
                 <form action={taoHocKy} className="form-grid">
                   <input type="hidden" name="locale" value={locale} />
