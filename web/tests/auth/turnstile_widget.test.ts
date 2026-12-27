@@ -29,6 +29,12 @@ describe("C2-FIX1: Turnstile vẽ bằng tay", () => {
     expect(a.render).toHaveBeenCalledWith(el, { sitekey: "k", theme: "light" });
   });
 
+  it("BT11: vẽ theo ngôn ngữ và nền của trang", () => {
+    const a = api();
+    veTurnstile(a, el, "k", null, { theme: "dark", language: "vi" });
+    expect(a.render).toHaveBeenCalledWith(el, { sitekey: "k", theme: "dark", language: "vi" });
+  });
+
   it("không vẽ hai lần; chưa có api hoặc chưa có phần tử thì chờ", () => {
     const a = api();
     expect(veTurnstile(a, el, "k", "w0")).toBe("w0");
