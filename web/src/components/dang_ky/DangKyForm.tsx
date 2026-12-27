@@ -153,7 +153,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         return (
           <section aria-labelledby="buoc-tieu-de" className="reg-step">
             <h2 id="buoc-tieu-de">{t.giu("chon.tieuDe")}</h2>
-            <p className="muted">{t.giu("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
+            <p className="nhan-manh">{t.giu("buoiThu", { ten: d.label, i: buoc.ngay + 1, n: ngay.length })}</p>
             <p className="muted">{t.giu("chon.goiY", { toiDa: TOI_DA_NGUYEN_VONG })}</p>
             {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
             <ul className={coHinh ? "tiles co-hinh" : "tiles"}>

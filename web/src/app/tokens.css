@@ -34,6 +34,7 @@
 
   /* Tier 2: semantic roles */
   --surface:          var(--c-surface);
+  --nen:              color-mix(in oklab, var(--c-clay) 7%, var(--surface));   /* nền trang: xám ấm pha chút cam (Truong, 2026-12-27) */
   --surface-raised:   var(--c-lowest);
   --surface-1:        var(--c-low);
   --surface-2:        var(--c-container);

@@ -1,4 +1,5 @@
 import { getLocale } from "next-intl/server";
+import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import TrangGiaoVienView, { type SoLieuClb } from "@/components/giao_vien/TrangGiaoVienView";
 import FlashView from "@/components/hoc_ky/Flash";
@@ -49,12 +50,17 @@ export default async function Page({ params, searchParams }: {
   const ids = (gan.data ?? []).map((g) => g.club_id);
   const clbs = ids.length ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`) : { ok: true, data: [] as Clb[], errors: [] };
   const terms = hk.data ?? [];
-  const xep = xepTrang(clbs.data ?? [], terms);
+  // Câu lạc bộ xếp theo thứ của buổi sinh hoạt (thứ Hai trước), cùng thứ thì theo tên.
+  const maHk = [...new Set((clbs.data ?? []).map((c) => c.term_id))];
+  const ngay = maHk.length ? await p.rest.select<{ id: string; label: string; weekday: number | null }>("session_day", `term_id=in.(${maHk.join(",")})&select=id,label,weekday`) : null;
+  const viTri = new Map(xepTheoThu(ngay?.data ?? []).map((b, i) => [b.id, i]));
+  const theoThu = [...(clbs.data ?? [])].sort((a, b) => (viTri.get(a.day_id) ?? 99) - (viTri.get(b.day_id) ?? 99) || a.name.localeCompare(b.name, "vi"));
+  const xep = xepTrang(theoThu, terms);
   const dangChay = xep.hienTai.filter((g) => g.nhom === "dangChay");
   // Đọc song song, mỗi học kỳ một lần (không theo từng câu lạc bộ).
   const [dem, buoi, nhuCau, lich] = await Promise.all([
     Promise.all(dangChay.map((g) => docClbDiemDanh(p.rest, g.hk.id))),
-    dangChay.length ? p.rest.select<{ id: string; label: string }>("session_day", `term_id=in.(${dangChay.map((g) => g.hk.id).join(",")})&select=id,label`) : null,
+    ngay,
     Promise.all(xep.hienTai.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
     Promise.all(dangChay.map((g) => docLichCuaToi(p.rest, g.hk.id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
   ]);

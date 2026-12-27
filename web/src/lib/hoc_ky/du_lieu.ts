@@ -2,6 +2,7 @@
  * Đọc/ghi dữ liệu học kỳ qua `Rest` (RLS quyết quyền) và các hàm THUẦN dựng dữ liệu hiển thị / xuất.
  * Không có thao tác nào ở đây bỏ qua RLS; mọi chuyển giai đoạn đi qua hàm SQL `chuyen_giai_doan`.
  */
+import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import type { GiaiDoan, LoaiClb } from "./giai_doan";
 import { GIAI_DOAN } from "./giai_doan";
 import type { Medal } from "./huy_chuong";
@@ -58,7 +59,7 @@ export interface ChiTiet {
 export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> {
   const q = `term_id=eq.${term.id}`;
   const [buoi, clb, nhom, thanhVienNhom, hs, gv] = await Promise.all([
-    rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday&order=label`),
+    rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday&order=label`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
     rest.select<Clb>("club", `${q}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`),
     rest.select<NhomDuTru>("reserve_group", `${q}&select=id,term_id,name,club_id&order=name`),
     rest.select<{ group_id: string; membership_id: string }>("reserve_member", `${q}&select=group_id,membership_id`),
@@ -201,7 +202,7 @@ export async function docNguonXuat(rest: Rest, term: HocKy): Promise<Kq<NguonXua
   await rest.rpc("chot_qua_han_hoc_ky", { p_term: term.id });
   const q = `term_id=eq.${term.id}`;
   const [buoi, clb, hs, phieu, nv, hc] = await Promise.all([
-    rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday`),
+    rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
     rest.select<Clb>("club", `${q}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers`),
     rest.select<HangHs>("membership", `org_id=eq.${term.org_id}&role=eq.student&status=eq.active&select=id,user_id,student_code,class_name`),
     rest.select<HangPhieu>("registration", `${q}&status=eq.submitted&select=id,membership_id`),
