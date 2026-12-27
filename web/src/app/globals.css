@@ -196,10 +196,14 @@
   /* Điều quan trọng trong một hàng (thứ, ngày, hạn) đậm hơn phần còn lại. */
   .nhan-manh, .portal .nhan-manh, .portal .han { font-weight: 700; color: var(--text); }
   @media (min-width: 72rem) {
-    .khung-cong { display: grid; grid-template-columns: 12rem minmax(0, 1fr); max-inline-size: var(--wrap); margin-inline: auto; padding-inline-start: var(--gutter); }
+    /* BT6 (Truong, 2026-12-27: «hai bên trống, giữa chật»): cổng quản trị dùng khung rộng hơn; đầu trang và chân trang theo cùng khung để thẳng mép. */
+    body:has(.khung-cong) { --wrap: 90rem; }
+    .khung-cong { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--s-lg); max-inline-size: var(--wrap); margin-inline: auto; padding-inline-start: var(--gutter); }
     .khung-ben { display: grid; align-content: start; gap: var(--s-sm); position: sticky; inset-block-start: var(--header-h); align-self: start;
       max-block-size: calc(100dvh - var(--header-h)); overflow: hidden auto; padding-block: var(--s-md); }
-    .khung-noi .hai-cot { grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.5rem; }
+    .khung-noi .hai-cot { grid-template-columns: minmax(0, 1fr) 18rem; column-gap: var(--s-xl); }
+    /* Trang một tấm (nhật ký, thành viên…) không kéo giãn hết khung; đứng sát trái để mép trái không đổi giữa các trang. */
+    .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 64rem; margin-inline: 0; }
     .khung-ben .bell-bar .wrap { justify-content: flex-start; padding-inline: 0; }
     .khung-noi { min-inline-size: 0; }
     .khung-noi .bell-bar, .khung-noi .tab-cong, .khung-cong .co-thanh-ben { display: none; }
@@ -1044,6 +1048,8 @@
      Không dùng cho trang chỉ có một câu ở cột chính, hay bảng rộng cần cả bề ngang. */
   .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border); }
   .cot-chinh, .cot-phu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; min-inline-size: 0; }
+  /* Địa chỉ email dài («Tài khoản: …») xuống dòng trong cột, không tràn ra ngoài. */
+  .cot-phu > p { overflow-wrap: anywhere; }
   .hai-cot .section { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem 0; }
   .cot-chinh > .section:first-child, .cot-phu > .section:first-child { padding-block-start: 0; border-block-start: 0; }
   .hai-cot .hang-gap-ds { max-inline-size: none; }

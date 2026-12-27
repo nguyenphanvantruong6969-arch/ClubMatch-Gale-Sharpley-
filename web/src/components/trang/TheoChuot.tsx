@@ -5,6 +5,16 @@ import { useEffect, useRef, type ReactNode } from "react";
 /** PX21: ghi vị trí chuột trong phần mở đầu vào hai biến CSS (-1 → 1). Các khối sau logo trôi theo, xa gần khác nhau (KhoiHinh.css). */
 export default function TheoChuot({ className, nhan, children }: { className: string; nhan: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  // BT10: logo chỉ mở ra một lần. Xong thì tắt hẳn hiệu ứng mở (MoDau.css), để không gì bắt nó chạy lại:
+  // trên điện thoại, đổi VI / EN làm nhãn câu lạc bộ co lại rồi bật ra lần nữa.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el?.getAnimations) return;
+    let bo = false;
+    const mo = el.getAnimations({ subtree: true }).filter((a) => (a as CSSAnimation).animationName?.startsWith("md-"));
+    void Promise.allSettled(mo.map((a) => a.finished)).then(() => { if (!bo) el.dataset.daMo = ""; });
+    return () => { bo = true; };
+  }, []);
   useEffect(() => {
     const el = ref.current;
     const vung = el?.closest<HTMLElement>(".hero");
