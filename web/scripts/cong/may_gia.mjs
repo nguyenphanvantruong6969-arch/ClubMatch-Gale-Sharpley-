@@ -39,7 +39,14 @@ const NHAT_KY = [
   { action: "chuyen_giai_doan", entity: "term", before: { phase: "SETUP" }, after: { phase: "PRECHECK" } },
 ].map((d, i) => ({ id: 50 - i, actor_id: uid(7), entity_id: uid(20 + i), at: "2026-12-20T02:03:04Z", ...d }));
 
-function bang({ vai, phase }) {
+/** BT9: phiên `student.OPEN.danop` là học sinh đã nộp phiếu: hai câu lạc bộ mỗi buổi. */
+const PHIEU_DA_NOP = () => ({
+  registration: [{ id: uid(400), term_id: KY, status: "submitted", submitted_at: sau(-1) }],
+  preference: [[11, 100, 1], [11, 102, 2], [12, 101, 1], [12, 103, 2]].map(([d, c, rank]) => ({ day_id: uid(d), club_id: uid(c), rank })),
+  medal: [[11, 100, "GOLD"], [11, 102, "SILVER"], [12, 101, "GOLD"]].map(([d, c, medal]) => ({ day_id: uid(d), club_id: uid(c), medal, is_default: true })),
+});
+
+function bang({ vai, phase, them }) {
   const toi = { user_id: uid(7), org_id: ORG.id, role: VAI[vai], status: "active", joined_at: "2026-09-01", organization: { slug: TRUONG } };
   const term = { id: KY, org_id: ORG.id, name: "Học kỳ 1 năm 2026-2027", phase, phase_changed_at: sau(-1), opens_at: sau(-2), closes_at: sau(5), copied_from: null, created_at: sau(-9) };
   return {
@@ -50,6 +57,7 @@ function bang({ vai, phase }) {
       club_staff: CLB.slice(0, 3).map((c) => ({ club_id: c.id, user_id: uid(7) })),
       club_gioi_thieu: CLB.map((c, i) => ({ club_id: c.id, ...GIOI_THIEU, chu_de: CHU_DE[i] })),
       profile: [{ user_id: uid(7), full_name: "Lê Thu Hà" }],
+      ...(them === "danop" ? PHIEU_DA_NOP() : {}),
     },
     rpc: {
       is_platform_admin: false,
@@ -95,10 +103,10 @@ export async function moMayGia() {
       if (url.pathname.endsWith("/token")) return tra({ token: `${b64({ alg: "none" })}.${b64({ sub: uid(7), email: "nguoi.dung@vidu.vn", exp: het, phien })}.x` });
       return tra({ session: { id: uid(8), userId: uid(7), token: phien, expiresAt: sau(1) }, user: { id: uid(7), email: "nguoi.dung@vidu.vn", name: "Người dùng mẫu" } });
     }
-    const [vai, phase] = JSON.parse(Buffer.from((req.headers.authorization ?? "").split(".")[1] ?? "e30", "base64url").toString()).phien?.split(".") ?? [];
+    const [vai, phase, them] = JSON.parse(Buffer.from((req.headers.authorization ?? "").split(".")[1] ?? "e30", "base64url").toString()).phien?.split(".") ?? [];
     if (!vai) return tra({ code: "401" }, 401);
     const [, loai, ten] = /\/rest\/v1\/(rpc\/)?(\w+)/.exec(url.pathname) ?? [];
-    const co = bang({ vai, phase })[loai ? "rpc" : "select"];
+    const co = bang({ vai, phase, them })[loai ? "rpc" : "select"];
     if (!(ten in co)) thieu.add(`${loai ?? ""}${ten}`);
     if (!loai) return tra(loc(co[ten] ?? [], url.searchParams));
     // Hàm chưa có dữ liệu giả trả lỗi có mã như hàm SQL thật (không bao giờ trả rỗng trơn), nên trang hiện trạng thái lỗi của nó.

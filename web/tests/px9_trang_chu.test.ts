@@ -10,10 +10,12 @@ const css = doc("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const trang = doc("src/app/[locale]/page.tsx");
 
 describe("PX9: lối đăng nhập rõ ràng", () => {
-  it("phần mở đầu có nút đăng nhập, bản chạy thử, vào bằng mã và đăng ký trường", () => {
+  it("phần mở đầu có nút đăng nhập, nút vào bằng mã và liên kết chạy thử; đăng ký trường nằm thấp hơn (BT10)", () => {
     const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf("<XemTruocSanPham"));
     expect(hero).toContain('<TaiKhoanNav kieu="hero" />');
-    for (const h of ["/demo", "/vao", "/register-school"]) expect(hero).toContain(`href="${h}"`);
+    expect(hero).toContain('<Link href="/vao" className="btn btn-secondary">');
+    expect(hero).toContain('<Link href="/demo">');
+    expect(trang.slice(trang.indexOf('id="cta-h"'))).toContain('href="/register-school"');
   });
   it("nút tài khoản ở đầu trang hiện ở mọi bề rộng; sáng / đêm và ngôn ngữ vẫn có trong menu màn hẹp", () => {
     expect(css).toMatch(/\.account-nav \{ display: flex;/);
@@ -121,7 +123,7 @@ describe("PX15: theo ảnh Truong gửi", () => {
 describe("PX17: logo mở ra ở phần mở đầu", () => {
   const hinh = doc("src/components/trang/LogoLon.tsx");
   const kieu = doc("src/components/trang/LogoLon.css").replace(/\/\*[\s\S]*?\*\//g, "");
-  it("đứng cuối phần mở đầu, sau tiêu đề, nút và ba lối vào", () => {
+  it("đứng cuối phần mở đầu, sau tiêu đề, nút và liên kết chạy thử", () => {
     const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf('className="loi-ich"'));
     expect(hero.indexOf("<LogoLon />")).toBeGreaterThan(hero.indexOf('className="hero-ways"'));
   });
