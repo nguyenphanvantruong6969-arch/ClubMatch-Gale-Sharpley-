@@ -8,25 +8,17 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 ## Plan
 - [x] Lot 1: tables, library, enrol/list/remove keys, recovery codes, step-up record (PR #215)
 - [x] Lot 2: enforcement in `app.uid()`, switch in SQL, header forwarding, confirm page (PR #233, stacked)
-- [ ] Lot 3: enrolment codes, reset by a colleague, school switch screen, emails, audit, guides, ASVS rows
+- [x] Lot 3 (PR open, waits for Truong): enrolment codes, reset by a colleague, school switch screen, emails, audit, guides, ASVS rows
 
-## Current state (2026-12-27, about 02:30Z)
-- #215 (lot 1) and #233 (lot 2) are merged into main (`d6704221`). Nothing of PK1 has run on main Neon.
-- Lot 3 not started. Work branch `claude/pk1c-van-hanh`, made from main.
-- `PASSKEY_BAT` is unset in production; no switch is on anywhere.
-- Neon test-branch check not done (branch limit at 02:00Z). `br-bold-block-bia5dyiw` expires 11:30Z, others about 15:30Z.
+## Current state (2026-12-27, about 05:00Z)
+- #215 (lot 1) and #233 (lot 2) are in main. Lot 3 is on `claude/pk1c-van-hanh`, on top of `claude/av2c-dang-nhap-lai` (#254):
+  merge #254 first. Nothing of PK1 has run on main Neon; `PASSKEY_BAT` is unset; no switch is on.
 
 ## Next steps
-1. Lot 3 from main (request of the planning session, 02:29Z): enrolment code issued by a school admin (24 hours, single
-   use, stored hashed), reset of a colleague's keys, the switch screen (admins first, then teachers), emails, audit,
-   VI/EN guides for staff, ASVS rows. Migrations numbered from `20261230120000`. The web must keep working when a
-   migration has not run. List every new visible string VI/EN in the PR for Truong to approve, together with `passkey.*`
-   from lots 1 and 2. Checker after the lot (attacker first, then locked-out staff), at most two fix rounds.
-2. Neon check (required before any switch): a branch that expires within 24 hours, never production; apply the PK1
-   migrations; through the real Data API with made-up accounts and no real email: does `x-cm-buoc-hai` reach
-   `app.uid()`, and does the refusal arrive with `message: can_buoc_hai`? Report the result to the planning session.
-   If the branch limit is reached, delete nothing; retry after a branch expires.
-3. Open the lot 3 PR, subscribe, report to the planning session when checked and green. Never merge.
+1. Truong approves the wording (tables in the PR bodies) and the three PK1 migrations.
+2. Neon check (required before any switch): a test branch that expires within 24 hours, never production; does `x-cm-buoc-hai`
+   reach `app.uid()` through the real Data API, and does the refusal arrive with `message: can_buoc_hai`? Delete no branch.
+3. Follow `docs/huong_dan/PASSKEY_VAN_HANH.md`, in that order.
 
 ## Decisions and gotchas
 - `app.uid()` raises `PT403` `can_buoc_hai` instead of returning null (accepted by the planning session).
@@ -42,6 +34,10 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 - Project rules ask the user for every `psql` and `rm -rf`: use the pytest `pg` fixture, and `npm ci` rather than
   removing `node_modules`. New server actions must be listed in `web/tests/av1l_dau_vao.test.ts`, new crypto files and
   secret-like env names in `docs/bao_mat/KHOA_VA_MAT_MA.md`, `searchParams` typed as string or string[].
+
+- Lot 3: an enrolment code only binds to the session that typed it; the key is what opens access. A school cannot reset a
+  platform admin or someone who also works at another school with the step on (`pk_ngoai_truong`): operator only, by SQL.
+- `passkey_truong.pham_vi`: `quan_tri` (admins only) then `can_bo` (all staff). Emails go out with the scheduled job.
 
 ## Needs Truong
 - Approve the PK1 migrations and the new wording; confirm the official domain before staff add passkeys.
@@ -66,3 +62,4 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 | 2026-12-27 | Sonnet | Lot 2, review fixes, main merges, handoff | checker pending; Neon trial pending |
 | 2026-12-27 | Sonnet | #215 merged; four review points on #233; new checker | Neon trial pending |
 | 2026-12-27 | Sonnet | #233 merged; handoff to a successor session for lot 3 | Neon trial pending |
+| 2026-12-27 | Opus | Lot 3 | Neon trial pending; wording and migrations wait for Truong |
