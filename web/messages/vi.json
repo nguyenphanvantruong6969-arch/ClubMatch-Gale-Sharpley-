@@ -2078,7 +2078,7 @@
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",
-    "daLuuNhap": "Đã lưu nháp lúc {luc}.",
+    "daLuuNhap": "Đã lưu nháp lúc {luc}. Phiếu chỉ được tính sau khi nộp.",
     "buoiThu": "Buổi {ten} ({i}/{n})",
     "chon": {
       "tieuDe": "Chọn câu lạc bộ",
@@ -2158,7 +2158,9 @@
     "camKetXem": "Xem mã cam kết",
     "chuaNop": "Phiếu chưa được nộp.",
     "daNopGon": "Phiếu đã nộp.",
-    "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây."
+    "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
+    "chuaNopLai": "Thay đổi chưa được nộp. Hãy bấm Nộp lại, nếu không nhà trường vẫn giữ bản nộp trước.",
+    "denBuocNop": "Đến bước nộp"
   },
   "thuThach": {
     "ds": {
@@ -2271,7 +2273,8 @@
       "soCauDe": "Số câu mỗi đề",
       "suaCaiDat": "Sửa cài đặt",
       "canThem": "Cần bổ sung trước khi mở thử thách",
-      "cauSai": "Một số câu hỏi chưa hợp lệ"
+      "cauSai": "Một số câu hỏi chưa hợp lệ",
+      "xoaHieu": "Xoá cả thử thách và {n} câu hỏi, không lấy lại được."
     },
     "meo": {
       "title": "Cách ra câu hỏi tốt",
@@ -2890,7 +2893,8 @@
       "nhaTruongChuyen": "Nhà trường đã chuyển chỗ sang {clb} vào buổi {buoi}.",
       "nhaTruongBo": "Nhà trường đã bỏ chỗ ở buổi {buoi}.",
       "daDoiCoHoi2": "Đã đổi sang {clb} vào buổi {buoi} qua Cơ hội thứ hai",
-      "chuaCoLoiMoi": "Chưa có lời mời"
+      "chuaCoLoiMoi": "Chưa có lời mời",
+      "tuChoiHeQua": "Nếu từ chối, chỗ này được mời cho học sinh kế tiếp và không lấy lại được."
     },
     "diemDanh": {
       "tieuDe": "Điểm danh",
@@ -3028,7 +3032,9 @@
       "vang": "Không phép",
       "vang_phep": "Có phép"
     },
-    "viecKhac": "Việc khác"
+    "viecKhac": "Việc khác",
+    "chuaLuu": "Buổi này chưa được lưu. Bảng đang đánh dấu sẵn mọi học sinh là có mặt.",
+    "cuHonGanDay": "Buổi cũ hơn 6 buổi gần nhất không hiện lại dấu đã ghi. Lưu lúc này sẽ ghi đè bằng những gì đang chọn."
   },
   "lich": {
     "ics": {
@@ -3694,9 +3700,14 @@
       "khongThuocDien": "Học sinh không cần làm gì ở Cơ hội thứ hai.",
       "luuY": "Mỗi học kỳ chỉ đổi được một lần. Số bốc thăm, điểm và huy chương giữ như vòng 1, còn câu trả lời khảo sát không ảnh hưởng.",
       "dangMo": "Cơ hội thứ hai đang mở. Học sinh có thể xin đổi sang câu lạc bộ còn chỗ.",
-      "xem": "Xem Cơ hội thứ hai"
+      "xem": "Xem Cơ hội thứ hai",
+      "nopBuoi": "Lưu yêu cầu {buoi}"
     },
-    "moTrang": "Chọn câu lạc bộ vòng 2"
+    "moTrang": "Chọn câu lạc bộ vòng 2",
+    "daLuuBuoi": "Đã lưu danh sách cho buổi này.",
+    "chuaLuuBuoi": "Chưa lưu danh sách cho buổi này.",
+    "luuTungBuoi": "Mỗi buổi được lưu riêng, nên hãy bấm nút lưu ở từng buổi.",
+    "nopBuoi": "Lưu danh sách {buoi}"
   },
   "bs1": {
     "tieuDe": "Khảo sát tuần 3",

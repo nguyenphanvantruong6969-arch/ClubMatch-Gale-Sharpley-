@@ -7,8 +7,8 @@ import type { NgayVong2, PhamViVong2 } from "@/lib/phan_bo/vong2";
  * BS2 / T1-5: một buổi = một biểu mẫu. Các ô "Nguyện vọng 1..n" là danh sách thả xuống; ô trống bị bỏ; nộp lại sẽ thay danh sách cũ.
  * chua_co_cho: tối đa `toiDa` (5) ô. doi_clb: một ô cho mỗi CLB đang mở (không giới hạn 5), kèm CLB em đang học; không hiện số chỗ.
  */
-export default async function FormVong2({ locale, org, termId, ngay, toiDa, dangMo, phamVi = "chua_co_cho", chinh = true }: {
-  locale: string; org: string; termId: string; ngay: NgayVong2; toiDa: number | null; dangMo: boolean; phamVi?: PhamViVong2; /** Chỉ biểu mẫu đầu trang mang nút chính. */ chinh?: boolean;
+export default async function FormVong2({ locale, org, termId, ngay, toiDa, dangMo, phamVi = "chua_co_cho", chinh = true, nhieuBuoi = false }: {
+  locale: string; org: string; termId: string; ngay: NgayVong2; toiDa: number | null; dangMo: boolean; phamVi?: PhamViVong2; /** Chỉ biểu mẫu đầu trang mang nút chính. */ chinh?: boolean; /** SV1: có hơn một buổi thì nút phải gọi tên buổi. */ nhieuBuoi?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: "bs2" });
   const doi = phamVi === "doi_clb";
@@ -27,6 +27,8 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
           <input type="hidden" name="term" value={termId} />
           <input type="hidden" name="buoi" value={ngay.day_id} />
           <input type="hidden" name="pham_vi" value={phamVi} />
+          {/* SV1: mỗi buổi lưu riêng, nên mỗi buổi tự nói đã lưu hay chưa. */}
+          {dangMo && (ngay.da_chon.length > 0 ? <p className="muted">✓ {t.giu("daLuuBuoi")}</p> : <p><strong>{t.giu("chuaLuuBuoi")}</strong></p>)}
           {Array.from({ length: o }, (_, i) => (
             <p key={i} className="field">
               <label htmlFor={`${id}-${i}`}>{t.giu("thuTu", { so: i + 1 })}</label>
@@ -36,7 +38,7 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
               </select>
             </p>
           ))}
-          {dangMo && <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{doi ? t.giu("doiClb.nop") : t.giu("nop")}</NutGui>}
+          {dangMo && <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{nhieuBuoi ? t.giu(doi ? "doiClb.nopBuoi" : "nopBuoi", { buoi: ngay.label }) : doi ? t.giu("doiClb.nop") : t.giu("nop")}</NutGui>}
           {dangMo && doi && <p className="muted">{t.giu("doiClb.rangBuoc")}</p>}
         </form>
       )}

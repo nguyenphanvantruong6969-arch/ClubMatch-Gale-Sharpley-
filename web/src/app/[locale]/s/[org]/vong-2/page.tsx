@@ -79,10 +79,11 @@ export default async function Page({ params, searchParams }: {
           {d.trang_thai === "cong_bo" ? <ThongBao loai="info" tieuDe={b.giu("daCongBo")} />
             : !d.dang_mo ? <ThongBao loai="info" tieuDe={b.giu("daDong")} />
             : d.het_han ? <p className="han">{b.ghep((b, l) => b("hanNop", { han: fmt(d.het_han, l) }))}</p> : null}
+          {d.ngay.length > 1 && d.dang_mo && d.trang_thai === "mo" && <p><strong>{b.giu("luuTungBuoi")}</strong></p>}
           {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b.giu("khongCo")} /> : (
             <div className="d-luoi">
               {d.ngay.map((n, i) => (
-                <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} chinh={i === 0} />
+                <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={d.toi_da} dangMo={d.dang_mo && d.trang_thai === "mo"} chinh={i === 0} nhieuBuoi={d.ngay.length > 1} />
               ))}
             </div>
           )}
@@ -106,11 +107,12 @@ export default async function Page({ params, searchParams }: {
             )
           ) : !dd.dang_mo ? <ThongBao loai="info" tieuDe={b.giu("doiClb.daDong")} />
             : dd.het_han ? <p className="han">{b.ghep((b, l) => b("hanNop", { han: fmt(dd.het_han, l) }))}</p> : null}
+          {dd.ngay.length > 1 && dd.dang_mo && dd.trang_thai === "mo" && <p><strong>{b.giu("luuTungBuoi")}</strong></p>}
           {dd.trang_thai !== "cong_bo" && (dd.ngay.length === 0
             ? <ThongBao loai="info" tieuDe={dd.da_doi ? b.giu("doiClb.daDoiTrongKy") : b.giu("doiClb.khongThuocDien")} />
             : <div className="d-luoi">{dd.ngay.map((n, i) => (
               <FormVong2 key={n.day_id} locale={locale} org={org} termId={termId} ngay={n} toiDa={null} phamVi="doi_clb"
-                dangMo={dd.dang_mo && dd.trang_thai === "mo"} chinh={!d && i === 0} />
+                dangMo={dd.dang_mo && dd.trang_thai === "mo"} chinh={!d && i === 0} nhieuBuoi={dd.ngay.length > 1} />
             ))}</div>)}
           <p className="muted">{b.giu("doiClb.luuY")}</p>
         </section>
