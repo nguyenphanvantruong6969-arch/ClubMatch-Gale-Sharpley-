@@ -8,6 +8,7 @@ import { BUOI_MAX, docBuoi, docNhatKy, docSuKien, SU_KIEN_MAX, VAI_TRO_BAN } fro
 import { docForm, NGAY_ISO } from "@/lib/phan_bo/diem_danh";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { chuanXuongDong } from "@/lib/thong_bao_clb/du_lieu";
+import { quaNhip } from "@/lib/bao_mat/nhip";
 
 /** QL3..QL6: mọi form không cần JavaScript. Trang quay về được dựng lại từ các phần đã kiểm, không nhận đường dẫn tự do. */
 const chu = (f: FormData, k: string) => (typeof f.get(k) === "string" ? chuanXuongDong(f.get(k) as string).trim() : "");
@@ -205,5 +206,7 @@ export async function dangKySuKienAction(f: FormData) {
   const id = chu(f, "id");
   const dangKy = chu(f, "dang_ky") === "1";
   if (!UUID.test(id)) redirect(loi(ve, "du_lieu_sai"));
+  const p = await layPhien();
+  if (dangKy && !("loi" in p) && (await quaNhip(p.rest, "club_event_signup"))) redirect(loi(ve, "thao_tac_qua_nhanh"));
   await goi(ve, (r) => r.rpc("dang_ky_su_kien", { p_id: id, p_dang_ky: dangKy }), dangKy ? "daDangKySuKien" : "daHuyDangKy");
 }

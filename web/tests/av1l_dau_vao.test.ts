@@ -126,6 +126,8 @@ const DI_NGUYEN: Record<string, string> = {
   tuChoiDonAction: "ly_do", moKhoaAction: "ly_do", luuPhieu: "lich,lyDo", luuGioiThieu: "mo_ta,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach",
   themBanGiaoAction: "viec_tot,kho_khan,goi_y", suaBanGiaoAction: "viec_tot,kho_khan,goi_y", dangThongBaoAction: "tieu_de,noi_dung",
   luuCauHoi: "id,stem", huyCauAction: "lyDo",
+  // Email hay mã học sinh: hàm `dong_phien_truong` so đúng chuỗi trong trường của người gọi.
+  dongPhienAction: "ai",
 };
 /** Thao tác mà bài dò biểu mẫu không đưa tới Data API. `rieng` = có ca riêng bên dưới. */
 const KHONG_QUA_BIEU: Record<string, string> = {

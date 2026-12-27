@@ -93,3 +93,20 @@ export async function luuLopChuNhiemAction(f: F) {
     return datLopChuNhiem(rest, orgId, id, lop);
   }, "tvDaLuuLop");
 }
+
+/** AV1 (ASVS 7.4.5): đóng phiên đăng nhập của một người (email hoặc mã học sinh), hoặc cả trường khi đã đánh dấu đã biết hậu quả. */
+export async function dongPhienAction(f: F) {
+  const locale = chuoi(f, "locale");
+  const org = chuoi(f, "org");
+  const orgId = chuoi(f, "orgId");
+  if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org)) redirect("/");
+  const goc = hrefCong(locale, `/a/${org}/thanh-vien`);
+  if (!UUID.test(orgId)) redirect(urlVoiFlash(goc, { loi: e("khong_tim_thay") }));
+  const caTruong = chuoi(f, "ca_truong") === "1";
+  const ai = chuoi(f, "ai").slice(0, 254);
+  if (caTruong ? chuoi(f, "hieu") !== "1" : !ai) redirect(urlVoiFlash(goc, { loi: e("du_lieu_sai") }));
+  const p = await layPhien();
+  if ("loi" in p) redirect(urlVoiFlash(goc, { loi: e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh") }));
+  const r = await p.rest.rpc<{ so: number }>("dong_phien_truong", { p_org: orgId, p_ai: caTruong ? null : ai });
+  redirect(r.ok ? urlVoiFlash(goc, { ok: "daDongPhien", params: { so: r.data?.so ?? 0 } }) : urlVoiFlash(goc, { loi: r.errors[0] ?? e("loi_chung") }));
+}

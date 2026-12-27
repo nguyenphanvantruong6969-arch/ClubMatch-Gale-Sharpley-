@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
+
+- Mỗi học sinh tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`.
+- Cấp lại mã đăng nhập thì chủ tài khoản nhận thông báo và thư.
+- Trang Thành viên: quản trị trường đóng phiên của một người hoặc cả trường, có ghi nhật ký.
+- Phản hồi, khảo sát, đăng ký sự kiện, thông báo đẩy: tối đa 60 lần mỗi người mỗi giờ cho mỗi việc.
+- Bốn migration `20261230120000` đến `20261230150000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
+- Tests: `tests/test_av1_prb.py`, `web/tests/av1w_prb.test.ts`.
+
 ## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
 
 - `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3, 6.8.1, 9.2.4, 10.5.3 thành `nha_cung_cap`; 9.2.3, 10.3.1 ghi rõ Data API chưa đặt aud.

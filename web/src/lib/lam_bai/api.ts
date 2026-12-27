@@ -46,7 +46,10 @@ function ketQua(r: { ok: boolean; data: unknown; errors: Loi[] }): KqApi {
 async function duocTaiLen(rest: Rest, path: string): Promise<KqApi | null> {
   const q = await rest.rpc<boolean>("media_upload_ok", { p_name: path });
   if (!q.ok) return ketQua(q).status === 200 ? loi(200, "khong_du_quyen") : ketQua(q);
-  return q.data === true ? null : loi(200, "khong_du_quyen");   // không phải bài của em, hết giờ, đã nộp...
+  if (q.data !== true) return loi(200, "khong_du_quyen");   // không phải bài của em, hết giờ, đã nộp...
+  // AV1 (ASVS 5.2.4): hạn mức tệp mỗi học sinh. Cơ sở dữ liệu chưa có hàm này thì không hỏi được và cho qua.
+  const han = await rest.rpc<boolean>("media_con_cho", { p_name: path });
+  return han.ok && han.data === false ? loi(200, "het_han_muc_tep") : null;
 }
 
 export async function xuLyLamBai(
