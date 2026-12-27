@@ -90,9 +90,24 @@ function thuCachMoi(t: ThuCanGui, trangChu: string): { tieuDe: string; van: stri
   return { tieuDe: "Tài khoản ClubMatch có thêm một cách đăng nhập", van: dong.join("\n"), html };
 }
 
+/** AV1 (ASVS 6.3.7): nhà trường vừa cấp lại mã đăng nhập. */
+function thuCapLaiMa(trangChu: string): { tieuDe: string; van: string; html: string } {
+  const dong = [
+    "Xin chào,",
+    "",
+    "Nhà trường vừa cấp lại mã đăng nhập cho tài khoản ClubMatch của địa chỉ này, nên mã cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy hỏi nhà trường.",
+    `Trang ClubMatch: ${trangChu}`,
+    "",
+    "The school issued a new sign-in code for the ClubMatch account of this address, so the old code no longer works. If you did not ask for it, contact the school.",
+  ];
+  const html = dong.map((d) => (d === "" ? "<br>" : d.startsWith("Trang ClubMatch: ") ? `<p>Trang ClubMatch: <a href="${thoatHtml(trangChu)}">${thoatHtml(trangChu)}</a></p>` : `<p>${thoatHtml(d)}</p>`)).join("");
+  return { tieuDe: "Mã đăng nhập ClubMatch vừa được cấp lại", van: dong.join("\n"), html };
+}
+
 /** Nội dung thư (tiếng Việt, kèm một dòng tiếng Anh). Chỉ có tên học kỳ, tên trường, giờ đóng và liên kết về cổng học sinh. */
 export function noiDungThu(t: ThuCanGui, trangChu: string): { tieuDe: string; van: string; html: string } {
   if (t.kind === "cach_dang_nhap_moi") return thuCachMoi(t, trangChu);
+  if (t.kind === "cap_lai_ma") return thuCapLaiMa(trangChu);
   const hocKy = motDong(t.term_name, 120) || "học kỳ này";
   const truong = motDong(t.org_name, 120);
   const han = gioHan(t.closes_at);

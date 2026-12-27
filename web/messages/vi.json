@@ -878,7 +878,8 @@
       "daBaoNgayNghi": "Đã gửi thông báo ngày nghỉ tới {n} người.",
       "buoiViDu": "Ví dụ: Thứ Hai",
       "nhomViDu": "Ví dụ: Đội tuyển Toán",
-      "clbViDu": "Ví dụ: Bóng rổ"
+      "clbViDu": "Ví dụ: Bóng rổ",
+      "daDongPhien": "Đã đóng {so} phiên đăng nhập."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1195,6 +1196,8 @@
       "khong_co_nguoi_nhan": "Chưa có ai để nhận thông báo, nên đợt nghỉ vẫn để ở trạng thái chưa gửi.",
       "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi.",
       "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được.",
+      "thao_tac_qua_nhanh": "Thao tác này đã lặp lại quá nhiều lần trong một giờ nên hệ thống tạm dừng nhận. Hãy thử lại sau một giờ.",
+      "phien_khong_dong_duoc": "Người này còn thuộc trường khác hoặc là quản trị hệ thống, nên không đóng được phiên từ trang này.",
       "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "tienDo": {
@@ -2375,6 +2378,7 @@
       "tep_khong_hop_le": "Chưa nhận được tệp này. Hãy chọn lại tệp.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Hãy thử lại sau.",
       "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại.",
+      "het_han_muc_tep": "Đã đạt giới hạn tải tệp bài làm nên tệp này chưa được nhận. Hãy chọn tệp nhỏ hơn; nếu vẫn chưa được thì nộp bài với các tệp đã tải lên.",
       "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     }
   },
@@ -2528,7 +2532,15 @@
     "cnThieuLop": "{n} chưa gán lớp",
     "cnChuaCo": "Chưa có",
     "cnChuaGan": "Chưa gán lớp",
-    "cnDoi": "Đổi lớp"
+    "cnDoi": "Đổi lớp",
+    "phienTitle": "Phiên đăng nhập",
+    "phienTinhTrang": "Đóng khi cần",
+    "phienMoTa": "Đóng phiên của một người khi mất thiết bị hoặc nghi có người khác đang dùng tài khoản. Trang đang mở còn dùng được tối đa khoảng 15 phút.",
+    "phienAi": "Email hoặc mã số học sinh",
+    "phienMot": "Đóng phiên của người này",
+    "phienCaMoTa": "Đóng phiên của mọi người trong trường, trừ tài khoản đang bấm. Học sinh đang làm thử thách sẽ bị đăng xuất giữa chừng.",
+    "phienHieu": "Đã biết người đang làm thử thách sẽ bị đăng xuất",
+    "phienCa": "Đóng phiên cả trường"
   },
   "chiDoc": {
     "title": "Chế độ chỉ đọc",
@@ -2624,7 +2636,8 @@
       "su_kien_huy": "Một sự kiện đã đăng ký của {hocKy} vừa bị huỷ.",
       "ngay_nghi": "Nhà trường cho nghỉ {khoang} ({ten}), nên các buổi câu lạc bộ trong thời gian này không diễn ra.",
       "ngay_nghi_huy": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường.",
-      "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác."
+      "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác.",
+      "cap_lai_ma": "Nhà trường vừa cấp lại mã đăng nhập cho tài khoản này, nên mã cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy hỏi nhà trường."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn câu lạc bộ vòng 2",
@@ -3312,6 +3325,7 @@
       "so_dong": "Số dòng",
       "so_dong_y": "Số đồng ý đã rút",
       "so_em": "Số học sinh",
+      "so_phien": "Số phiên đã đóng",
       "so_em_co_mat": "Số học sinh có mặt",
       "so_hoc_sinh": "Số học sinh",
       "so_ma": "Số mã",
@@ -3563,6 +3577,7 @@
       "khong_dang_nhap": "Phiên đăng nhập đã hết. Hãy đăng nhập để tiếp tục.",
       "che_do_chi_doc": "Hệ thống đang bảo trì nên tạm thời chỉ xem được. Hãy thử lại sau.",
       "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau.",
+      "thao_tac_qua_nhanh": "Thao tác này đã lặp lại quá nhiều lần trong một giờ nên hệ thống tạm dừng nhận. Hãy thử lại sau một giờ.",
       "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "viec": {

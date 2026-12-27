@@ -4,6 +4,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { LOAI_KHIEU_NAI, noiDungHopLe } from "@/lib/phan_bo/khieu_nai";
 import { CAU_PHAN_HOI } from "@/lib/phan_bo/phan_hoi";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
+import { quaNhip } from "@/lib/bao_mat/nhip";
 
 const chuoi = (f: FormData, k: string) => (typeof f.get(k) === "string" ? (f.get(k) as string).trim() : "");
 
@@ -21,6 +22,7 @@ export async function guiPhanHoiAction(f: FormData) {
   }
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  if (await quaNhip(p.rest, "result_feedback")) redirect(urlVoiFlash(goc, { loi: { code: "thao_tac_qua_nhanh", params: {} } }));
   const r = await p.rest.rpc("gui_phan_hoi", { p_term: term, p_cau: cau, p_gia_tri: giaTri });
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daGuiPhanHoi" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }
@@ -40,6 +42,7 @@ export async function guiKhieuNaiAction(f: FormData) {
   }
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
+  if (await quaNhip(p.rest, "appeal")) redirect(urlVoiFlash(goc, { loi: { code: "thao_tac_qua_nhanh", params: {} } }));
   const r = await p.rest.rpc("gui_khieu_nai", { p_term: term, p_day: buoi || null, p_loai: loai, p_noi_dung: noiDung });
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daGuiKhieuNai" }) : urlVoiFlash(goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }

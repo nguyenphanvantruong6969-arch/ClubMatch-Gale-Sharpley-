@@ -11,6 +11,15 @@
 - `web/src/components/CanhTrinhDuyet.tsx`, `web/src/lib/giao_dien/trinh_duyet{,_actions}.ts`, `web/src/app/[locale]/layout.tsx`, `globals.css`, `web/messages`.
 - Tests: `web/tests/av1d_trinh_duyet.test.ts`.
 
+## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
+
+- Mỗi học sinh, mỗi học kỳ tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`. Chỉ tệp mới nhất của mỗi câu được tính; tệp đã thay và chỗ xin tải lên chưa xác nhận có trần riêng 60 tệp, 1 GiB trong 24 giờ.
+- Cấp lại mã đăng nhập thì chủ tài khoản nhận thông báo và thư.
+- Trang Thành viên: quản trị trường đóng phiên của một người hoặc cả trường, có ghi nhật ký.
+- Phản hồi, khảo sát, đăng ký sự kiện, thông báo đẩy: tối đa 60 lần mỗi người mỗi giờ cho mỗi việc.
+- Bốn migration `20261229180000` đến `20261229210000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
+- Tests: `tests/test_av1_prb.py`, `web/tests/av1w_prb.test.ts`.
+
 ## 2026-12-27 — AV1 lô B (web): ghi sổ tệp bài làm trong một giao dịch
 
 - Hàm SQL `media_xac_nhan` khoá lượt làm, kiểm lại hạn nộp rồi mới ghi sổ. Migration `20261229170000_av1_media_xac_nhan.sql` chưa chạy trên Neon chính; khi chưa chạy web ghi như trước.
