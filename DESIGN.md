@@ -149,8 +149,8 @@ Two registers share the tokens:
   Nothing plays by itself. Reduced motion keeps the colour change only.
   **Opening and scroll motion (PX20, asked for by Truong 2026-12-23; replaces the still logo of PX17 and the scroll-reveal ban of PX9):**
   the opened logo plays once on load, under 2 s: the disc grows, lines draw from the list to each club, names pop in turn, the chosen
-  club beats once. Title, lede and buttons never wait. While scrolling, each section rises 1.5rem over
-  the first 30 % of a screen. It never fades: text stays at full strength at every scroll position (BT10, Truong 2026-12-27). Driven by CSS scroll timelines; without support, or with reduced motion, everything is simply there.
+  club beats once. Title, lede and buttons never wait. While scrolling, each section rises 1.5rem and goes from 35 % to full opacity over
+  the first 30 % of a screen. Driven by CSS scroll timelines; without support, or with reduced motion, everything is simply there.
   **More primitives (PX21, asked for by Truong 2026-12-23):** six flat shapes sit behind the opened logo (square, circle, ring, half circle,
   small square, three dots); they pop in, sway for under 5 s and rest, follow the mouse at different depths and spread on scroll. Between the benefit boxes and
   the ways in runs one **tile band**: twelve square tiles (six per row on phones), eight shapes, clay / ink / wash only; tiles turn into place on scroll and
