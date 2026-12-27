@@ -21,7 +21,18 @@
     "/how-it-works": "Cách hoạt động",
     "/demo": "Chạy thử",
     "/research": "Nghiên cứu",
-    "/faq": "Hỏi đáp"
+    "/faq": "Hỏi đáp",
+    "qtNhan": "Mục quản trị",
+    "qtTongQuan": "Tổng quan",
+    "qtTatCa": "Học kỳ",
+    "qtNhomDangXem": "Học kỳ đang xem",
+    "qtHocKy": "Trang học kỳ",
+    "qtTienDo": "Tiến độ đăng ký",
+    "qtNhomTruong": "Trường",
+    "qtThanhVien": "Thành viên",
+    "qtNhatKy": "Nhật ký thao tác",
+    "qtThoaThuan": "Thoả thuận xử lý dữ liệu",
+    "qtPasskey": "Bước xác nhận thứ hai"
   },
   "lang": {
     "label": "Ngôn ngữ",
@@ -35,7 +46,8 @@
     "links": {
       "/privacy": "Quyền riêng tư",
       "/terms": "Điều khoản",
-      "/contact": "Liên hệ"
+      "/contact": "Liên hệ",
+      "/research": "Nghiên cứu"
     }
   },
   "meta": {

@@ -134,6 +134,28 @@ async function bangTrinhDuyet() {
       await a.chup("nhat-ky");
       await a.xong();
 
+      // BT3: điều hướng quản trị. Màn rộng là thanh bên đứng yên; màn hẹp là cùng danh sách ấy trong menu; luôn thấy mình đang ở đâu.
+      const d3 = await vao("admin.SETUP");
+      const rongLon = rong >= 1152;
+      for (const [duong, t] of [[`/a/${TRUONG}`, "bt3-qt-trang-chinh"], [T, "bt3-qt-hoc-ky"]]) {
+        await d3.mo(duong);
+        const ben = d3.p.locator(".khung-ben .muc-qt");
+        can(await ben.isVisible() === rongLon && await tran(d3.p) <= 0, `[${ten}] ${duong}: thanh bên ${rongLon ? "hiện" : "ẩn"}, không tràn`);
+        await d3.chup(t);
+        if (!rongLon) {
+          await d3.p.locator(".menu-btn").click();
+          const trong = d3.p.locator("#site-menu .muc-qt");
+          await trong.waitFor();
+          can(await trong.locator('a[aria-current="page"]').count() === 1, `[${ten}] ${duong}: menu có đúng một mục đang xem`);
+          await d3.chup(`${t}-menu`);
+          await d3.p.keyboard.press("Escape");
+        } else {
+          can(await ben.locator('a[aria-current="page"]').count() === 1 && await d3.p.locator("main .tab-cong").first().isHidden().catch(() => true),
+            `[${ten}] ${duong}: thanh bên có đúng một mục đang xem, không lặp thanh mục`);
+        }
+      }
+      await d3.xong();
+
       // Phiếu đăng ký khi CHƯA trả lời bảng cookie.
       const s = await vao("student.OPEN", { traLoi: false });
       await s.mo(`/s/${TRUONG}`);

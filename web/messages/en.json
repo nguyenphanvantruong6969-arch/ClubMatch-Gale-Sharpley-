@@ -21,7 +21,18 @@
     "/how-it-works": "How it works",
     "/demo": "Try the demo",
     "/research": "Research",
-    "/faq": "FAQ"
+    "/faq": "FAQ",
+    "qtNhan": "Admin sections",
+    "qtTongQuan": "Overview",
+    "qtTatCa": "Terms",
+    "qtNhomDangXem": "This term",
+    "qtHocKy": "Term page",
+    "qtTienDo": "Registration progress",
+    "qtNhomTruong": "School",
+    "qtThanhVien": "Members",
+    "qtNhatKy": "Activity log",
+    "qtThoaThuan": "Data processing agreement",
+    "qtPasskey": "Second sign-in step"
   },
   "lang": {
     "label": "Language",
@@ -35,7 +46,8 @@
     "links": {
       "/privacy": "Privacy",
       "/terms": "Terms",
-      "/contact": "Contact"
+      "/contact": "Contact",
+      "/research": "Research"
     }
   },
   "meta": {

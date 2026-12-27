@@ -19,8 +19,8 @@ async function DaDongY({ locale, children }: { locale: Locale; children: ReactNo
  * PX29: khung chung của các cổng. Khung chờ hiện ngay trong lúc soát đồng ý (A5) và đọc dữ liệu đầu trang; nội dung vẫn chỉ hiện sau khi
  * soát xong, như trước. Chuông tải riêng để không giữ chân cả trang.
  */
-export default function KhungCong({ locale, cong, khoa, children }: { locale: string; cong?: "s" | "t" | "a"; khoa?: string; children: ReactNode }) {
-  return (
+export default function KhungCong({ locale, cong, khoa, ben, children }: { locale: string; cong?: "s" | "t" | "a"; khoa?: string; ben?: ReactNode; children: ReactNode }) {
+  const than = (
     <Suspense fallback={<><ChoChuong /><DangTai cong={cong} khoa={khoa} ngoai /></>}>
       <DaDongY locale={locale as Locale}>
         <CanhPhienKhiDaVao />
@@ -29,5 +29,20 @@ export default function KhungCong({ locale, cong, khoa, children }: { locale: st
         {children}
       </DaDongY>
     </Suspense>
+  );
+  if (!ben) return than;
+  // BT3: cổng có nhiều mục thì màn rộng có thanh bên; chuông nằm trong thanh bên thay cho dòng riêng.
+  return (
+    <div className="khung-cong">
+      <div className="khung-ben no-print">
+        {ben}
+        <Suspense fallback={<ChoChuong />}>
+          <DaDongY locale={locale as Locale}>
+            <Suspense fallback={<ChoChuong />}><ChuongThongBao locale={locale} /></Suspense>
+          </DaDongY>
+        </Suspense>
+      </div>
+      <div className="khung-noi">{than}</div>
+    </div>
   );
 }

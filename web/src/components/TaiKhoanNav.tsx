@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import { docTrangThai, type TrangThai } from "@/lib/auth/trang_cua_toi";
 import ChuCoDinh from "./ChuCoDinh";
+import { congCua } from "@/lib/portal/muc_dieu_huong";
 
 // Đầu trang (màn rộng) và menu (màn hẹp) cùng hỏi một lần cho mỗi trang.
 let lanHoi: { khoa: string; hua: Promise<unknown> } | null = null;
@@ -51,6 +52,14 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
     );
   }
   const lop = kieu === "dau" ? "account-nav" : "account-nav account-nav-menu";
+  // BT3: trong cổng thì chắc chắn đã đăng nhập (chưa thì trang đã chuyển đi), nên hiện ngay Đăng xuất; lối về trang chính là logo.
+  if (congCua(pathname)) {
+    return (
+      <div className={lop}>
+        <Link href="/sign-out" className={kieu === "dau" ? "btn btn-secondary cd-rong" : "btn btn-secondary"}><ChuCoDinh khoa="signOut" /></Link>
+      </div>
+    );
+  }
   if (!tt.dangNhap) {
     // PX9: đầu trang luôn hiện nút Đăng nhập ở mọi bề rộng, nên menu không lặp lại.
     if (kieu === "menu" || pathname === "/sign-in") return null;

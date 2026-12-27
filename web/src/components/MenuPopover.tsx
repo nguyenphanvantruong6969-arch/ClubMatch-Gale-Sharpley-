@@ -5,11 +5,13 @@ import { useTranslations } from "@/i18n/dich";
 import { useTrang } from "@/lib/ngon_ngu/dung_trang";
 import ChuyenCheDo from "./ChuyenCheDo";
 import LocaleSwitch from "./LocaleSwitch";
+import MucQuanTri from "./MucQuanTri";
 import NavLinks from "./NavLinks";
 import TaiKhoanNav from "./TaiKhoanNav";
+import { congCua } from "@/lib/portal/muc_dieu_huong";
 
 /** Narrow-screen menu: a native `popover` (light dismiss and Esc for free); we only close it after navigation. */
-export default function MenuPopover() {
+export default function MenuPopover({ passkey = false }: { passkey?: boolean }) {
   const t = useTranslations("nav");
   const tc = useTranslations("px2");
   const tl = useTranslations("lang");
@@ -30,7 +32,7 @@ export default function MenuPopover() {
         <span className="menu-label">{t.giu("menu")}</span>
       </button>
       <nav id="site-menu" ref={pop} popover="auto" className="menu-pop" aria-label={t("label")}>
-        <NavLinks coHinh />
+        {congCua(pathname)?.vai === "a" ? <MucQuanTri passkey={passkey} /> : <NavLinks coHinh />}
         <TaiKhoanNav kieu="menu" />
         <div className="menu-caidat">
           <div className="menu-hang"><span>{tc.giu("nhan")}</span><ChuyenCheDo /></div>
