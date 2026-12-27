@@ -2369,7 +2369,7 @@
       "tep_khong_hop_le": "The file did not arrive. Choose the file again.",
       "chua_cau_hinh": "The server is not ready. Try again later.",
       "loi_chung": "Something went wrong. Try again.",
-      "het_han_muc_tep": "This account has reached the limit for challenge files (30 files or 300 MB), so this file was not accepted. Tell the club teacher."
+      "het_han_muc_tep": "The limit for uploading challenge files has been reached, so this file was not accepted. Choose a smaller file; if that does not work, submit with the files already uploaded."
     }
   },
   "dongY": {
@@ -3315,6 +3315,7 @@
       "so_dong": "Rows",
       "so_dong_y": "Consents withdrawn",
       "so_em": "Students",
+      "so_phien": "Sessions ended",
       "so_em_co_mat": "Students present",
       "so_hoc_sinh": "Students",
       "so_ma": "Codes",

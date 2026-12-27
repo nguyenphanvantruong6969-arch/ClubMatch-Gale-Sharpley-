@@ -2369,7 +2369,7 @@
       "tep_khong_hop_le": "Chưa nhận được tệp này. Hãy chọn lại tệp.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Hãy thử lại sau.",
       "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại.",
-      "het_han_muc_tep": "Tài khoản đã đạt giới hạn tệp bài làm (30 tệp hoặc 300 MB) nên tệp này chưa được nhận. Hãy báo giáo viên phụ trách câu lạc bộ."
+      "het_han_muc_tep": "Đã đạt giới hạn tải tệp bài làm nên tệp này chưa được nhận. Hãy chọn tệp nhỏ hơn; nếu vẫn chưa được thì nộp bài với các tệp đã tải lên."
     }
   },
   "dongY": {
@@ -3315,6 +3315,7 @@
       "so_dong": "Số dòng",
       "so_dong_y": "Số đồng ý đã rút",
       "so_em": "Số học sinh",
+      "so_phien": "Số phiên đã đóng",
       "so_em_co_mat": "Số học sinh có mặt",
       "so_hoc_sinh": "Số học sinh",
       "so_ma": "Số mã",

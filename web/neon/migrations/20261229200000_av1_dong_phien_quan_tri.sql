@@ -15,7 +15,7 @@ as $$ select public.has_role(p_org, array['school_admin']) $$;
 revoke all on function public.phien_truong_co(uuid) from public, anonymous;
 grant execute on function public.phien_truong_co(uuid) to authenticated, service_role;
 
-create or replace function public.dong_phien_truong(p_org uuid, p_ai text default null) returns jsonb
+create or replace function public.dong_phien_truong(p_org uuid, p_pham_vi text, p_ai text default null) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -29,6 +29,9 @@ begin
   elsif p_org is null or not public.has_role(p_org, array['school_admin'])
      or not exists (select 1 from public.organization o where o.id = p_org and o.status = 'active') then v_loi := 'khong_du_quyen';
   elsif app.chi_doc_dang_bat() then v_loi := 'che_do_chi_doc';
+  -- Phạm vi phải nói rõ: để trống ô tên không bao giờ thành đóng cả trường.
+  elsif p_pham_vi is null or p_pham_vi not in ('mot_nguoi', 'ca_truong')
+     or (p_pham_vi = 'mot_nguoi') <> (v_ai is not null) then v_loi := 'du_lieu_sai';
   end if;
   if v_loi is null then
     select array_agg(distinct m.user_id) into v_ds
@@ -48,8 +51,8 @@ begin
   get diagnostics v_n = row_count;
   insert into public.audit_log (org_id, actor_id, action, entity, entity_id, after)
   values (p_org, v_toi, 'dong_phien', 'organization', p_org,
-          jsonb_build_object('pham_vi', case when v_ai is null then 'ca_truong' else 'mot_nguoi' end, 'so_phien', v_n));
+          jsonb_build_object('pham_vi', p_pham_vi, 'so_phien', v_n));
   return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('so', v_n));
 end $$;
-revoke all on function public.dong_phien_truong(uuid, text) from public, anonymous;
-grant execute on function public.dong_phien_truong(uuid, text) to authenticated, service_role;
+revoke all on function public.dong_phien_truong(uuid, text, text) from public, anonymous;
+grant execute on function public.dong_phien_truong(uuid, text, text) to authenticated, service_role;

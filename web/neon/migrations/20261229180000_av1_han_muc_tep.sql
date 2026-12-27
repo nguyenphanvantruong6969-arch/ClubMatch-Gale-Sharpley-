@@ -1,5 +1,6 @@
 -- AV1 (ASVS 5.2.4): mỗi học sinh, mỗi học kỳ tối đa 30 tệp và 300 MB bài làm. `media_giu_cho` giữ chỗ lúc xin tải lên
--- (chỗ giữ tính vào hạn mức trong 24 giờ, kể cả khi không xác nhận) và được hỏi lại lúc xác nhận; trigger chặn ở CSDL.
+-- và được hỏi lại lúc xác nhận; trigger chặn ở CSDL. Tệp chưa xác nhận có trần riêng (60 chỗ, 1 GiB trong 24 giờ), không trừ
+-- vào hạn mức, để mạng chập chờn không làm học sinh mất lượt.
 -- Web chạy được khi migration chưa chạy (không hỏi được thì cho qua). Chạy lại được.
 create table if not exists app.media_giu (
   path          text primary key,
@@ -33,15 +34,19 @@ begin
   perform 1 from public.membership m where m.id = v_ms for update;
   delete from app.media_giu g where g.membership_id = v_ms and g.luc < now() - interval '24 hours';
   v_ky := app.hoc_ky_cua_luot(v_att);
-  select count(*), coalesce(sum(t.bytes), 0) into v_so, v_byte from (
-    select m.size_bytes as bytes, m.attempt_id from public.media_object m join public.attempt a on a.id = m.attempt_id
-     where a.membership_id = v_ms
-    union all
-    select g.bytes, g.attempt_id from app.media_giu g
-     where g.membership_id = v_ms and g.path <> p_name and not exists (select 1 from public.media_object m where m.path = g.path)
-  ) t where app.hoc_ky_cua_luot(t.attempt_id) = v_ky;
+  select count(*), coalesce(sum(o.size_bytes), 0) into v_so, v_byte
+    from public.media_object o join public.attempt a on a.id = o.attempt_id
+   where a.membership_id = v_ms and app.hoc_ky_cua_luot(a.id) = v_ky;
   if v_so >= 30 or v_byte + p_bytes > 314572800 then
     return false;
+  end if;
+  -- Đường dẫn đã giữ chỗ (lúc xác nhận) thì không tính trần chưa xác nhận lần nữa.
+  if not exists (select 1 from app.media_giu g where g.path = p_name) then
+    select count(*), coalesce(sum(g.bytes), 0) into v_so, v_byte from app.media_giu g
+     where g.membership_id = v_ms and not exists (select 1 from public.media_object o where o.path = g.path);
+    if v_so >= 60 or v_byte + p_bytes > 1073741824 then
+      return false;
+    end if;
   end if;
   insert into app.media_giu (path, membership_id, attempt_id, bytes) values (p_name, v_ms, v_att, p_bytes)
   on conflict (path) do update set bytes = excluded.bytes;

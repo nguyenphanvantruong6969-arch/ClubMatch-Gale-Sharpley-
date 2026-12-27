@@ -107,6 +107,6 @@ export async function dongPhienAction(f: F) {
   if (caTruong ? chuoi(f, "hieu") !== "1" : !ai) redirect(urlVoiFlash(goc, { loi: e("du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(goc, { loi: e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh") }));
-  const r = await p.rest.rpc<{ so: number }>("dong_phien_truong", { p_org: orgId, p_ai: caTruong ? null : ai });
+  const r = await p.rest.rpc<{ so: number }>("dong_phien_truong", { p_org: orgId, p_pham_vi: caTruong ? "ca_truong" : "mot_nguoi", p_ai: caTruong ? null : ai });
   redirect(r.ok ? urlVoiFlash(goc, { ok: "daDongPhien", params: { so: r.data?.so ?? 0 } }) : urlVoiFlash(goc, { loi: r.errors[0] ?? e("loi_chung") }));
 }

@@ -25,12 +25,20 @@ def test_han_muc_so_tep(pg):  # noqa: F811
     assert rc != 0 and "media_het_han_muc" in err
 
 
-def test_han_muc_tinh_ca_cho_dang_giu(pg):  # noqa: F811
-    """Xin tải lên mà không xác nhận vẫn chiếm chỗ; hỏi lại đúng đường dẫn đó thì không tính hai lần."""
-    giu = "select count(*) filter (where public.media_giu_cho(" + DUONG % "'g' || g" + ", 31457280)) from generate_series(1, 11) g;\n"
+def test_muoi_lan_tai_hong_khong_lam_mat_luot(pg):  # noqa: F811
+    """Mạng chập chờn: mười lượt xin tải 30 MB không xác nhận, lượt thứ mười một vẫn được và ghi sổ được."""
+    giu = "select count(*) filter (where public.media_giu_cho(" + DUONG % "'g' || g" + ", 31457280)) from generate_series(1, 10) g;\n"
+    mot_mot = "select public.media_giu_cho(" + DUONG % "'x'" + ", 31457280);\n"
+    out = _dong(pg, "s1", start("CHM") + giu + mot_mot + THEM % ("'x' || left(g::text, 0)", 31457280, 1)
+                + "select count(*) from public.media_object;\n")
+    assert out[-3:-1] == ["10", "t"] and out[-1] == "1", out
+
+
+def test_cho_chua_xac_nhan_co_tran_rieng(pg):  # noqa: F811
+    giu = "select count(*) filter (where public.media_giu_cho(" + DUONG % "'g' || g" + ", 31457280)) from generate_series(1, 35) g;\n"
     lai = "select public.media_giu_cho(" + DUONG % "'g1'" + ", 31457280);\n"
     out = _dong(pg, "s1", start("CHM") + giu + lai)
-    assert out[-2:] == ["10", "t"], out
+    assert out[-2:] == ["34", "t"], out
 
 
 def test_han_muc_dung_luong(pg):  # noqa: F811
@@ -54,9 +62,9 @@ def test_dong_phien_theo_vai_va_pham_vi(pg):  # noqa: F811
           "select u, gen_random_uuid()::text, now() + interval '1 day', now() from unnest(array['%s','%s','%s']::uuid[]) u; "
           % (U["s1"], U["s2"], U["a1"]))
     toi = "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$; "
-    goi = "select public.dong_phien_truong('%s', %s)::text; "
+    goi = "select public.dong_phien_truong('%s', 'ca_truong')::text; "
     dem = "select count(*) from neon_auth.session where \"userId\" = any (array['%s','%s','%s']::uuid[]); " % (U["s1"], U["s2"], U["a1"])
-    rc, out, err = pg.psql("begin; " + ph + toi % U["s1"] + goi % (ORG1, "null") + toi % U["a1"] + goi % (ORG1, "null") + dem + "rollback;")
+    rc, out, err = pg.psql("begin; " + ph + toi % U["s1"] + goi % ORG1 + toi % U["a1"] + goi % ORG1 + dem + "rollback;")
     assert rc == 0, err
     dong = [d for d in out.splitlines() if d.strip()]
     assert code(js(dong[0])) == "khong_du_quyen"
@@ -89,11 +97,21 @@ def test_dong_phien_khong_cham_quan_tri_nen_tang_va_nguoi_o_truong_khac(pg):  # 
            "insert into public.membership (org_id, user_id, role, status) values ('00000000-0000-4000-8000-0000000000ee', '%s', 'student', 'active'); "
            % (U["s1"], U["s2"]))
     toi = "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$; " % U["a1"]
-    mot = "select public.dong_phien_truong('%s', (select email from neon_auth.\"user\" where id = '%s'))::text; "
-    ca = "select public.dong_phien_truong('%s')::text; " % ORG1
+    mot = "select public.dong_phien_truong('%s', 'mot_nguoi', (select email from neon_auth.\"user\" where id = '%s'))::text; "
+    ca = "select public.dong_phien_truong('%s', 'ca_truong')::text; " % ORG1
     dem = "select count(*) from neon_auth.session where \"userId\" = any (array['%s','%s']::uuid[]); " % (U["s1"], U["s2"])
     rc, out, err = pg.psql("begin; " + ph + dat + toi + mot % (ORG1, U["s1"]) + mot % (ORG1, U["s2"]) + ca + dem + "rollback;")
     assert rc == 0, err
     dong = [d for d in out.splitlines() if d.strip()]
     assert [code(js(dong[0])), code(js(dong[1]))] == ["phien_khong_dong_duoc"] * 2
     assert dong[3] == "2", out
+
+
+def test_dong_phien_doi_pham_vi_ro_rang(pg):  # noqa: F811
+    toi = "do $$ begin perform set_config('request.jwt.claim.sub', '%s', true); end $$; " % U["a1"]
+    goi = "select public.dong_phien_truong('" + ORG1 + "', %s)::text; "
+    rc, out, err = pg.psql("begin; " + toi + goi % "'mot_nguoi'" + goi % "'mot_nguoi', '  '" + goi % "'ca_truong', 'a@b.test'"
+                           + goi % "null" + "rollback;")
+    assert rc == 0, err
+    assert [code(js(d)) for d in out.splitlines() if d.strip()] == ["du_lieu_sai"] * 4, out
+
