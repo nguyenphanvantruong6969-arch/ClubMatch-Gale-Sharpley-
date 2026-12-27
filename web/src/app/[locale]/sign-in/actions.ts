@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SITE_URL } from "@/i18n/config";
+import { dongPhienCu, tokenPhien } from "@/lib/auth/dong_phien_cu";
 import { requestOtpFlow, socialFlow, verifyOtpFlow } from "@/lib/auth/flows";
 import { nhaDangBat, type NhaCungCap } from "@/lib/auth/nha_cung_cap";
 import { fail, type ActionResult } from "@/lib/auth/result";
@@ -32,8 +33,10 @@ export async function requestOtp(_prev: ActionResult<{ email: string }> | null, 
 }
 
 export async function verifyOtp(_prev: ActionResult | null, fd: FormData): Promise<ActionResult> {
+  const cu = await tokenPhien();
   const res = await verifyOtpFlow({ email: text(fd, "email"), code: text(fd, "code") }, await deps(fd));
   ghiSuKien("dang_nhap_ma_email", res.ok ? "thanh_cong" : "that_bai", { lyDo: res.errors[0]?.code });
+  if (res.ok) await dongPhienCu(cu, await tokenPhien()); // ASVS 7.2.4
   if (res.ok) redirect(safeNextPath(text(fd, "next"), "/")); // the sign-in page then routes by role
   return res;
 }

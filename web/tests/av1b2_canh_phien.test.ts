@@ -53,3 +53,43 @@ describe("lúc nào thì hỏi", () => {
     expect(goi).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("thẻ khác bấm đăng xuất (ASVS 14.3.1)", () => {
+  class Kenh {
+    static moi: Kenh | null = null;
+    onmessage: (() => void) | null = null;
+    constructor() { Kenh.moi = this; }
+    close() {}
+    postMessage() {}
+  }
+  const ve = async (phienTra: () => Promise<Response>) => {
+    vi.useFakeTimers();
+    vi.stubGlobal("BroadcastChannel", Kenh);
+    vi.stubGlobal("fetch", phienTra);
+    const goc = createRoot(document.body.appendChild(document.createElement("div")));
+    act(() => goc.render(createElement(CanhPhien)));
+    await act(async () => { Kenh.moi!.onmessage!(); });
+    return async () => {
+      act(() => goc.unmount());
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+      document.documentElement.style.visibility = "";
+    };
+  };
+  const choHet = async () => { for (let i = 0; i < 6; i++) await act(async () => { await vi.advanceTimersByTimeAsync(1_000); }); };
+
+  it("che ngay; mất mạng thì giữ che", async () => {
+    const xong = await ve(async () => { throw new Error("mạng"); });
+    expect(document.documentElement.style.visibility).toBe("hidden");
+    await choHet();
+    expect(document.documentElement.style.visibility).toBe("hidden");
+    await xong();
+  });
+  it("đăng xuất không thành (phiên còn) thì hiện lại", async () => {
+    const xong = await ve(async () => new Response(JSON.stringify({ phien: "con" })));
+    expect(document.documentElement.style.visibility).toBe("hidden");
+    await choHet();
+    expect(document.documentElement.style.visibility).toBe("");
+    await xong();
+  });
+});
