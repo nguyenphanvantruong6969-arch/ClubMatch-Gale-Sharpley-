@@ -571,4 +571,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô B (web: điểm ảnh, tổ hợp dữ liệu) | đang | 2026-12-27 | web/src/lib/lam_bai/, docs/bao_mat/ | web/tests/av1s_diem_anh.test.ts, tests/test_av1_to_hop.py | |
 | AV1 lô B (web: đích xuất, header gửi đi) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/header_ra.ts, web/src/lib/ | web/tests/av1t_dich_va_header.test.ts | |
 | AV1 lô C (web: tài liệu dịch vụ đăng nhập, mức 1) | đang: PR mở | 2026-12-27 | docs/bao_mat/XAC_THUC.md | tests/test_av1_asvs.py | |
-| AV1 lô B (web: ghi sổ tệp một giao dịch) | đang: PR mở, migration chờ Truong | 2026-12-27 | web/neon/migrations/20261230110000_av1_media_xac_nhan.sql, web/src/lib/media/kho.ts | web/tests/av1v_media_xac_nhan.test.ts, tests/test_w4_l3.py | |
+| AV1 lô B (web: ghi sổ tệp một giao dịch) | đang: PR mở, migration chờ Truong | 2026-12-27 | web/neon/migrations/20261229170000_av1_media_xac_nhan.sql, web/src/lib/media/kho.ts | web/tests/av1v_media_xac_nhan.test.ts, tests/test_w4_l3.py | |

@@ -2,7 +2,7 @@
 
 ## 2026-12-27 — AV1 lô B (web): ghi sổ tệp bài làm trong một giao dịch
 
-- Hàm SQL `media_xac_nhan` khoá lượt làm, kiểm lại hạn nộp rồi mới ghi sổ. Migration `20261230110000_av1_media_xac_nhan.sql` chưa chạy trên Neon chính; khi chưa chạy web ghi như trước.
+- Hàm SQL `media_xac_nhan` khoá lượt làm, kiểm lại hạn nộp rồi mới ghi sổ. Migration `20261229170000_av1_media_xac_nhan.sql` chưa chạy trên Neon chính; khi chưa chạy web ghi như trước.
 - Bảng ASVS: ghi chú 15.4.2 và 4.3.1. Tests: `web/tests/av1v_media_xac_nhan.test.ts`, `tests/test_w4_l3.py`; `web/tests/media.test.ts` đổi một ca theo lời gọi mới.
 
 ## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
