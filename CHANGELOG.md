@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — BT17 (web): chủ đề câu lạc bộ thành thẻ, mỗi câu lạc bộ một thẻ
+
+- Trang học kỳ của quản trị: bỏ hàng gập, mỗi câu lạc bộ là một thẻ nổi trên nền trang, hình đứng cùng tên, ô chọn nằm dưới.
+- Bỏ câu giải thích phía trên danh sách và dòng «gợi ý theo tên» ở trang giáo viên; thay bằng chữ «Chưa lưu» ở thẻ nào đang hiện khác bản đã lưu.
+- Ai được chọn chủ đề không đổi: quản trị trường và giáo viên phụ trách. Không migration.
+- `web/src/components/xem_truoc/ChonChuDe.tsx`, `web/src/app/[locale]/a/[org]/hoc-ky/[term]/page.tsx`, `web/src/app/[locale]/t/[org]/page.tsx`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/bt17_the_chu_de.test.ts`, `web/tests/gg1_a.test.ts`.
 ## 2026-12-27 — BT18 (web): bớt chữ giải thích ở trang quản trị
 
 - Bỏ bảy câu chỉ giải thích trang hay cách hệ thống chạy: gợi ý chỉ tiêu, lịch sinh hoạt, xếp thử, tiến độ nộp phiếu, so sánh học kỳ, giải thích bốc thăm ở trang công bằng, danh sách học sinh.
@@ -55,6 +62,8 @@
 - `web/src/components/demo/DemoClient.tsx`, `web/src/components/TurnstileWidget.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
 - Tests: `web/tests/auth/turnstile_widget.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs` (đo dòng trống VI, nút của bản chạy thử).
 ## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường
+- Trang gọi là «biểu tượng» thay cho «chủ đề»: đầu mục, dòng đếm, nút lưu, nhãn, câu báo đã lưu và nhật ký (VI, EN).
+- Tên câu lạc bộ được cả bề ngang còn lại của thẻ, hình ngang dòng đầu; chữ Chưa lưu chuyển xuống dưới ô chọn.
 
 - Trang Nhật ký hiện tên người, câu lạc bộ, học kỳ thay cho mã; vai trò, trạng thái, giai đoạn thành chữ (VI và EN); giờ ISO thành giờ Việt Nam. Dòng tiêu đề nói rõ việc gì, với ai («Thêm thành viên: …»).
 - Ẩn cột nội bộ (mã dòng, mã trường, mã băm), cột trống và giờ trùng với giờ của chính mục đó.

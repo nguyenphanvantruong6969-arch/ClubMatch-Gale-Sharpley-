@@ -114,8 +114,7 @@ export default async function Page({ params, searchParams }: {
               <GioiThieuForm action={luuGioiThieu} clubId={c.id} locale={locale} org={org} moTa={c.description ?? ""} gt={gt.get(c.id)}
                 nhan={gon ? { ...nhanGt, tieuDe: t.giu("giaoVien.gioiThieu.ngan") } : nhanGt} gon={gon ? c.name : undefined}
                 chuDe={chuDe && (
-                  <ChonChuDe id={`cd-${c.id}`} nhan={t.giu("chuDe.nhan")} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe}
-                    goiY={t.giu(!chuDe.has(c.id) && goiYChuDe(c.name) ? "chuDe.theoTen" : "chuDe.goiY")} />
+                  <ChonChuDe id={`cd-${c.id}`} nhan={t.giu("chuDe.nhan")} daLuu={chuDe.get(c.id) ?? ""} chuaLuu={t.giu("chuDe.chuaLuu")} macDinh={chuDe.get(c.id) ?? goiYChuDe(c.name) ?? ""} chuaChon={t("chuDe.chuaChon")} tuyChon={tenChuDe} />
                 )} />
             ) : undefined,
             phieu: (c) => (

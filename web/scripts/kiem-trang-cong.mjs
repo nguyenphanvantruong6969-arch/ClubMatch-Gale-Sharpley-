@@ -324,14 +324,23 @@ async function bangTrinhDuyet() {
       await g.xong();
       const q = await vao("admin.SETUP");
       await q.mo(T);
-      await q.p.locator("summary", { hasText: m.hocKy.chuDe.tieuDe }).click();
       const o6 = q.p.locator('select[name="chu_de"]');
       can((await o6.evaluateAll((ds) => ds.map((e) => e.value))).join() === "guitar,bong_ro,khoa_hoc,co_vua,nhiep_anh,tranh_bien", `[${ten}] quản trị: chủ đề đã lưu, và gợi ý theo tên cho hai câu lạc bộ chưa chọn`);
-      const net = () => q.p.locator(".cd-chon path").nth(1).getAttribute("d");
+      const net = () => q.p.locator(".cd-luoi .hinh-cd path").nth(1).getAttribute("d");
       const cu = await net();
       await o6.first().selectOption("am_nhac");
       can(await net() !== cu && await tran(q.p) <= 0, `[${ten}] quản trị: đổi chủ đề thì hình đổi theo, không tràn`);
       await chupDai(q, "bt1-quan-tri");
+      // BT17: tên rất dài và một từ dài không ngắt được vẫn hiện đủ, được cả bề ngang còn lại của thẻ, hình ngang dòng đầu.
+      for (const ten2 of ["Câu lạc bộ Nghiên cứu khoa học liên môn và Sáng tạo kỹ thuật dành cho học sinh khối 10, 11 và 12", "Nghiêncứukhoahọcliênmônvàsángtạokỹthuậtdànhchohọcsinhkhốimười"]) {
+        const do1 = await q.p.locator(".cd-the").first().evaluate((the, t) => {
+          const l = the.querySelector("label"), cu = l.textContent; l.textContent = t;
+          const k = the.getBoundingClientRect(), a = the.querySelector(".hinh-cd").getBoundingClientRect(), r = l.getBoundingClientRect(), cs = getComputedStyle(the);
+          const ra = { thua: k.right - parseFloat(cs.paddingRight) - 1 - r.right, tran: l.scrollWidth - l.clientWidth, lech: Math.abs(a.top + a.height / 2 - (r.top + parseFloat(getComputedStyle(l).paddingTop) + parseFloat(getComputedStyle(l).lineHeight) / 2)) };
+          l.textContent = cu; return ra;
+        }, ten2);
+        can(Math.abs(do1.thua) <= 1 && do1.tran <= 0 && do1.lech <= 3, `[${ten}] quản trị: tên dài được cả bề ngang thẻ, hình ngang dòng đầu (${JSON.stringify(do1)})`);
+      }
       await q.p.getByRole("button", { name: m.hocKy.chuDe.luu }).click();
       can(await q.p.getByText(m.hocKy.chiTiet.daLuuChuDe).first().waitFor({ timeout: 8000 }).then(() => true, () => false), `[${ten}] quản trị: lưu chủ đề báo xong`);
       await q.xong();

@@ -918,7 +918,7 @@
       "nhomViDu": "Example: Math team",
       "clbViDu": "Example: Basketball",
       "daDongPhien": "Ended {so} sign-in sessions.",
-      "daLuuChuDe": "Club topics saved. Students see the new pictures when they reopen the page.",
+      "daLuuChuDe": "Club icons saved. Students see the new icons when they reopen the page.",
       "nhomTheoDoi": "Tracking",
       "nhomThietLap": "Setup"
     },
@@ -1842,14 +1842,12 @@
     },
     "toiDangXuat": "Go to sign out",
     "chuDe": {
-      "nhan": "Topic",
+      "nhan": "Icon",
       "chuaChon": "Not chosen",
-      "goiY": "Students see this picture beside the club name.",
-      "theoTen": "Suggested from the club name. Check it, then save.",
-      "tieuDe": "Choose club topics",
-      "moTa": "Students see the topic picture beside the club name. Clubs without a topic start with one suggested from their name, so check them before saving.",
-      "con": "{n, plural, one {# club has} other {# clubs have}} no topic yet.",
-      "luu": "Save topics",
+      "chuaLuu": "Not saved",
+      "tieuDe": "Choose club icons",
+      "con": "{n, plural, one {# club has} other {# clubs have}} no icon yet.",
+      "luu": "Save icons",
       "ten": {
         "robot": "Robotics",
         "lap_trinh": "Coding",
@@ -1873,7 +1871,7 @@
         "nau_an": "Cooking",
         "lam_vuon": "Gardening",
         "tinh_nguyen": "Volunteering",
-        "khac": "Other topic"
+        "khac": "Other"
       }
     }
   },
@@ -3295,7 +3293,7 @@
       "bat_buoc_hai": "Turned on the second sign-in step",
       "tat_buoc_hai": "Turned off the second sign-in step",
       "cap_ma_passkey": "Issued a passkey enrolment code",
-      "dat_chu_de_clb": "Club topic chosen",
+      "dat_chu_de_clb": "Club icon chosen",
       "dat_lai_passkey": "Reset passkeys"
     },
     "doiTuong": {
@@ -3339,7 +3337,7 @@
       "che_do": "How codes were issued",
       "cho_vang": "Students who lost a seat for absences may apply",
       "class_name": "Class",
-      "chu_de": "Topic",
+      "chu_de": "Icon",
       "clb_con_cho": "Clubs with seats left",
       "closes_at": "Closes at",
       "club_id": "Club",

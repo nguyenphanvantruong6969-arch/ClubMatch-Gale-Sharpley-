@@ -1005,11 +1005,20 @@
   /* BT1: chọn chủ đề. Trong form giới thiệu là một ô; ở trang học kỳ mỗi câu lạc bộ một hàng, tên bên trái, ô chọn thẳng cột bên phải. */
   .cd-chon { display: grid; grid-template-columns: 2rem 14rem; gap: var(--s-sm); align-items: center; }
   .cd-chon select { min-inline-size: 0; inline-size: 100%; }
-  .cd-ds { margin-block-start: var(--s-sm); border-block-end: 1px solid var(--border); }
-  .cd-hang { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2xs) var(--s-md); align-items: center; padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
-  .cd-hang label { font-weight: 600; overflow-wrap: anywhere; }
-  .cd-hang select { min-height: var(--tap); padding-inline: var(--s-xs); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
-  @media (min-width: 40rem) { .cd-hang { grid-template-columns: minmax(0, 1fr) auto; } }
+  /* BT17: chủ đề câu lạc bộ. Mỗi câu lạc bộ là một thẻ nổi trên nền trang (DESIGN.md mục 4 và 5: lớp bằng sắc độ, không đổ bóng, không lồng hộp).
+     Hình đứng cùng tên câu lạc bộ, ô chọn nằm dưới. */
+  .cd-khu form { display: grid; gap: var(--s-md); }
+  .cd-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--s-sm); }
+  .cd-the { display: flex; flex-direction: column; gap: var(--s-sm); padding: var(--s-md) var(--s-md) var(--s-xs); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-inline-size: 0; }
+  .cd-dau { display: flex; align-items: center; gap: var(--s-sm); min-inline-size: 0; }
+  .cd-dau label { flex: 1; min-inline-size: 0; font-weight: 600; overflow-wrap: anywhere; }
+  /* Hình ngang hàng với dòng đầu của tên; tên dài xuống dòng trong cả phần còn lại. Ô chọn các thẻ cùng hàng thẳng nhau ở đáy. */
+  .cd-the > .cd-dau { align-items: flex-start; }
+  .cd-the > .cd-dau label { padding-block-start: max(0px, calc((2rem - 1lh) / 2)); }
+  .cd-the > select { margin-block-start: auto; }
+  .cd-the > .chip { align-self: flex-start; margin-block-start: calc(var(--s-2xs) - var(--s-sm)); }
+  .cd-an { visibility: hidden; }
+  .cd-the select { inline-size: 100%; min-inline-size: 0; min-height: var(--tap); padding-inline: var(--s-xs); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
   .clb-hang { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-md); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .clb-hang > div { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-sm); align-items: center; min-inline-size: 0; }
   .clb-hang > div:first-child, .clb-hang > .gy-mo[open], .clb-hang > .gy-nhu-cau { flex-basis: 100%; }
