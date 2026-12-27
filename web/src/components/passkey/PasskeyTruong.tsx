@@ -55,7 +55,7 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
     <>
       <section className="section" aria-labelledby="muc">
         <h2 id="muc">{t.giu("truong.mucTieuDe")}</h2>
-        <form className="auth-block" onSubmit={(e) => { e.preventDefault(); void chay("muc", () => doiMucAction(orgId, chon), () => setXong(true)); }}>
+        <form className="form-grid" onSubmit={(e) => { e.preventDefault(); void chay("muc", () => doiMucAction(orgId, chon), () => setXong(true)); }}>
           <fieldset className="chon-muc">
             <legend className="visually-hidden">{t.giu("truong.mucTieuDe")}</legend>
             {MUC.map((m) => (
@@ -68,13 +68,13 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
           {soThieu > 0 && chon !== muc && <p>{t.giu("truong.thieu", { n: soThieu })}</p>}
           {cauLoi("muc")}
           {xong && <p className="note" role="status">{t.giu("truong.daLuu")}</p>}
-          <NutGui className="btn btn-primary" dang={dang === "muc"}>{t.giu("truong.luu")}</NutGui>
+          <p><NutGui className="btn btn-primary" dang={dang === "muc"}>{t.giu("truong.luu")}</NutGui></p>
         </form>
       </section>
 
       <section className="section" aria-labelledby="cb">
         <h2 id="cb">{t.giu("truong.canBo")}</h2>
-        <ul className="list-rows">
+        <ul className="list-rows ds-can-bo">
           {nguoi.map((n) => (
             <li key={n.id} className="list-row">
               <span>
