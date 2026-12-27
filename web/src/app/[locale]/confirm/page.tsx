@@ -3,6 +3,7 @@ import { redirect as chuyen } from "next/navigation";
 import { useTranslations } from "@/i18n/dich";
 import { Link, redirect } from "@/i18n/navigation";
 import TinNhanKhach from "@/components/TinNhanKhach";
+import KhoaDau from "@/components/passkey/KhoaDau";
 import XacNhan from "@/components/passkey/XacNhan";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { layPhien, layToken } from "@/lib/auth/phien";
@@ -17,7 +18,7 @@ export async function generateMetadata() {
   return privateMetadata(locale, "/confirm");
 }
 
-/** PK1: cổng bước hai. Không bị giữ thì đi tiếp ngay; bị giữ thì xác nhận bằng passkey hoặc mã khôi phục. */
+/** PK1: cổng bước hai. Không bị giữ thì đi tiếp ngay; bị giữ thì xác nhận bằng passkey hoặc mã khôi phục, chưa có passkey thì nhập mã đăng ký. */
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const locale = (await getLocale()) as Locale;
   if (!(await layToken())) return redirect({ href: "/sign-in", locale });
@@ -29,7 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   // không đẩy đi rồi bị đẩy về mãi.
   const ket = !!t?.data?.bat_buoc && t.data.da_xac_nhan && (await conBiGiu());
   if (t?.data && !ket && (!t.data.bat_buoc || t.data.da_xac_nhan)) chuyen(dich);
-  return <Than coKhoa={t?.data && !ket ? t.data.khoa.length > 0 : null} ve={dich} />;
+  return <Than coKhoa={t?.data && !ket ? t.data.khoa.length > 0 : null} daNhapMa={t?.data?.da_nhap_ma ?? false} ve={dich} />;
 }
 
 async function conBiGiu(): Promise<boolean> {
@@ -37,7 +38,7 @@ async function conBiGiu(): Promise<boolean> {
   return !("loi" in p) && (await p.rest.rpc("is_platform_admin", {})).errors[0]?.code === "can_buoc_hai";
 }
 
-function Than({ coKhoa, ve }: { coKhoa: boolean | null; ve: string }) {
+function Than({ coKhoa, daNhapMa, ve }: { coKhoa: boolean | null; daNhapMa: boolean; ve: string }) {
   const t = useTranslations("passkey");
   const ta = useTranslations("auth");
   return (
@@ -53,7 +54,11 @@ function Than({ coKhoa, ve }: { coKhoa: boolean | null; ve: string }) {
           <p><a href={`?ve=${encodeURIComponent(ve)}`} className="link-btn">{t.giu("trang.thuLai")}</a></p>
         </>
       )}
-      {coKhoa === false && <p>{t.giu("trang.chuaCoKhoa")}</p>}
+      {coKhoa === false && (
+        <TinNhanKhach ns={NS_TRANG.passkey}>
+          <KhoaDau ve={ve} daNhapMa={daNhapMa} />
+        </TinNhanKhach>
+      )}
       {coKhoa && (
         <TinNhanKhach ns={NS_TRANG.passkey}>
           <XacNhan ve={ve} />

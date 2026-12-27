@@ -1,6 +1,7 @@
 "use client";
 
 import { startAuthentication, startRegistration } from "@simplewebauthn/browser";
+import { useLocale } from "next-intl";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -11,6 +12,7 @@ import NutGui from "@/components/ui/NutGui";
 import Field from "@/components/ui/Field";
 import { useTranslations } from "@/i18n/dich";
 import { Link } from "@/i18n/navigation";
+import { ngayGio } from "@/i18n/ngay_gio";
 import type { Kq } from "@/lib/db/rest";
 import { maLoi, TRANG_CU, trongHop } from "./loi";
 
@@ -19,6 +21,7 @@ export type KhoaHien = { id: string; ten: string; loai: "thiet_bi" | "dong_bo"; 
 export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; daXacNhan: boolean; soMa: number }) {
   const t = useTranslations("passkey");
   const router = useRouter();
+  const ngay = ngayGio(useLocale(), { dateStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const [dang, setDang] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [ten, setTen] = useState("");
@@ -82,7 +85,7 @@ export default function Passkey({ khoa, daXacNhan, soMa }: { khoa: KhoaHien[]; d
             <li key={k.id} className="notice-item">
               <p className="notice-text">{k.ten}</p>
               <p className="note">
-                {t.ghep((t) => `${t(k.loai === "dong_bo" ? "dongBo" : "trenThietBi")}. ${t("tu", { ngay: k.tu })}${k.dung ? ` ${t("dungLan", { ngay: k.dung })}` : ""}`)}
+                {t.ghep((t, l) => `${t(k.loai === "dong_bo" ? "dongBo" : "trenThietBi")}. ${t("tu", { ngay: ngay(k.tu, l) })}${k.dung ? ` ${t("dungLan", { ngay: ngay(k.dung, l) })}` : ""}`)}
               </p>
               {daXacNhan && sua?.id !== k.id && (
                 <p className="row-actions">

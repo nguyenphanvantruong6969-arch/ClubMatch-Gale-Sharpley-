@@ -1,4 +1,4 @@
-# Branch handoff: claude/pk1-passkey (lot 2: claude/pk1b-chan)
+# Branch handoff: PK1 (lot 3: claude/pk1c-van-hanh)
 
 ## Feature / goal
 PK1: our own passkey step-up for school staff (item in `docs/ke_hoach/SO_DANG_KY_33_MUC.md`).
@@ -8,29 +8,17 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 ## Plan
 - [x] Lot 1: tables, library, enrol/list/remove keys, recovery codes, step-up record (PR #215)
 - [x] Lot 2: enforcement in `app.uid()`, switch in SQL, header forwarding, confirm page (PR #233, stacked)
-- [ ] Lot 3: enrolment codes, reset by a colleague, school switch screen, emails, audit, guides, ASVS rows
+- [x] Lot 3 (PR open, waits for Truong): enrolment codes, reset by a colleague, school switch screen, emails, audit, guides, ASVS rows
 
-## Current state (2026-12-27, about 02:30Z)
-- #215 (lot 1) is merged into main. This session no longer gets its events.
-- #233 (lot 2) now targets `main`, head `claude/pk1b-chan` `d303333` plus this handoff. Main merged after #215.
-- The four review points are in: cost table in the PR, `ve` accepted only as one string, retry on `/confirm`, a
-  required Neon check before any switch. Passkey events are logged with `ghiSuKien`.
-- Tests: web 2019 and `kiem_nhanh.py` passed on `d303333`; database suite 2812 passed just before the last main merge.
-- Lot 2 checker reported: no first-factor bypass; two lock-out defects and the confirm loop risk fixed (sign-in page,
-  `chanChuaDongY` sends held sessions to `/confirm`, `/confirm` probes with the user token). Web 2021 passed.
-  Not changed: sign-out keeps the proof when `PASSKEY_BAT` is off (the proof is useless once the cookie is gone);
-  `/parent`, `/notifications`, `/register-school` do not redirect by themselves (the header link leads to `/confirm`).
-- Neon test branch `thu-pk1-passkey` not created (branch limit). `br-bold-block-bia5dyiw` expires 11:30Z.
-- Nothing of PK1 has run on main Neon.
+## Current state (2026-12-27, about 05:00Z)
+- #215 (lot 1) and #233 (lot 2) are in main. Lot 3 is on `claude/pk1c-van-hanh`, on top of `claude/av2c-dang-nhap-lai` (#254):
+  merge #254 first. Nothing of PK1 has run on main Neon; `PASSKEY_BAT` is unset; no switch is on.
 
 ## Next steps
-1. Read notifications; check CI of #233.
-2. When CI is green, tell the planning session; it merges.
-3. After 11:30Z (scheduled check at 11:39Z): create the Neon branch with an expiry of 7 days or less, check the branch id
-   before every write, apply both migrations, try the Data API with made-up accounts and no real email: does the
-   `x-cm-buoc-hai` header reach `app.uid()`, and does the refusal arrive as `message: can_buoc_hai`? Write the result in
-   the PR or tell the planning session.
-4. Lot 3 on `claude/pk1c-...` from main once #233 is merged (or stacked on `claude/pk1b-chan`).
+1. Truong approves the wording (tables in the PR bodies) and the three PK1 migrations.
+2. Neon check (required before any switch): a test branch that expires within 24 hours, never production; does `x-cm-buoc-hai`
+   reach `app.uid()` through the real Data API, and does the refusal arrive with `message: can_buoc_hai`? Delete no branch.
+3. Follow `docs/huong_dan/PASSKEY_VAN_HANH.md`, in that order.
 
 ## Decisions and gotchas
 - `app.uid()` raises `PT403` `can_buoc_hai` instead of returning null (accepted by the planning session).
@@ -47,6 +35,10 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
   removing `node_modules`. New server actions must be listed in `web/tests/av1l_dau_vao.test.ts`, new crypto files and
   secret-like env names in `docs/bao_mat/KHOA_VA_MAT_MA.md`, `searchParams` typed as string or string[].
 
+- Lot 3: an enrolment code only binds to the session that typed it; the key is what opens access. A school cannot reset a
+  platform admin or someone who also works at another school with the step on (`pk_ngoai_truong`): operator only, by SQL.
+- `passkey_truong.pham_vi`: `quan_tri` (admins only) then `can_bo` (all staff). Emails go out with the scheduled job.
+
 ## Needs Truong
 - Approve the PK1 migrations and the new wording; confirm the official domain before staff add passkeys.
 - Set `PASSKEY_BAT=1` on Vercel only after lot 3. Privacy page: mention stored passkey public keys or not.
@@ -57,9 +49,10 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 - `web/src/lib/{db/rest,auth/guard,auth/session,ma_ca_nhan/xu_ly_phat,phan_bo/chay}.ts`, `web/src/proxy.ts`, `web/api/*`
 - Tests: `tests/test_pk1_passkey.py`, `tests/test_pk1b_chan.py`, `web/tests/pk1*.ts`
 
-## Local tools (scratchpad, may be gone)
-- Worktree of lot 2: `/home/user/pk1b` (its `web/node_modules` is a hard-linked copy).
-- Python venv and browser harness (fake sign-in and data services over local Postgres) under the session scratchpad.
+## Local tools worth rebuilding
+- Database tests: `pytest` with the `pg` fixture of `tests/test_w2_rls.py` (no direct `psql` commands).
+- Browser check: `next build`/`start` with fake sign-in, Data API and Neon SQL served by a `--require` fetch shim over a
+  local Postgres, and Chromium's virtual authenticator (CDP `WebAuthn.addVirtualAuthenticator`), at 360 and 1280 px.
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
@@ -68,3 +61,5 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 | 2026-12-26 | Sonnet | Design check, lot 1 | nothing enforced |
 | 2026-12-27 | Sonnet | Lot 2, review fixes, main merges, handoff | checker pending; Neon trial pending |
 | 2026-12-27 | Sonnet | #215 merged; four review points on #233; new checker | Neon trial pending |
+| 2026-12-27 | Sonnet | #233 merged; handoff to a successor session for lot 3 | Neon trial pending |
+| 2026-12-27 | Opus | Lot 3 | Neon trial pending; wording and migrations wait for Truong |

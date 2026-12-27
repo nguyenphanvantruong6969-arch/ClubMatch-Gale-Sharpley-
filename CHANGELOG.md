@@ -6,6 +6,15 @@
 - `so_nhap.py` (`giu_o_la_chu`), `so_excel.py`, `fa_bien_ban.py`, `api_dang_ky_excel.py`, `mau_forms_thi_clb/{so_de_thi,tao_mau_forms}.py`.
 - Tests: `tests/test_av2_o_cong_thuc.py`.
 
+## 2026-12-27 — PK1 lô 3 (web): vận hành passkey cho cán bộ, vẫn tắt
+
+- Trang "Bước xác nhận thứ hai" của quản trị trường: áp dụng cho chưa ai, quản trị, hoặc quản trị và giáo viên; cấp mã đăng ký 24 giờ dùng một lần; đặt lại passkey của đồng nghiệp. Cả ba cần phiên đã xác nhận bằng passkey và đăng nhập trong 60 phút, và hàm SQL tự kiểm quyền.
+- Trường đã bật mà tài khoản chưa có passkey: trang xác nhận có ô nhập mã đăng ký rồi thêm passkey đầu tiên. Mã gắn với phiên đã nhập, CSDL chỉ giữ băm.
+- Mỗi lần thêm, gỡ, dùng mã khôi phục, cấp mã, đặt lại: thông báo trong ứng dụng và một thư. Trang Quyền riêng tư nói rõ dữ liệu passkey được lưu.
+- Migration `20261231110000_pk1c_van_hanh.sql`, chưa chạy trên Neon chính. Chưa có `PASSKEY_BAT` thì không trang nào đổi.
+- `web/src/app/[locale]/{a/[org]/passkey,confirm,passkeys}/`, `web/src/components/passkey/{PasskeyTruong,KhoaDau}.tsx`, `web/src/lib/{passkey,thong_bao}/`, `docs/huong_dan/PASSKEY*.md`.
+- Tests: `tests/test_pk1c_van_hanh.py`, `web/tests/pk1c_van_hanh.test.ts`, `web/tests/pk1c_man_hinh.test.ts`, `web/tests/pk1c_truoc_migration.test.ts`.
+
 ## 2026-12-27 — AV2 (web): đăng nhập lại trước thao tác rất nhạy cảm (ASVS 7.4.3, 7.5.1, 7.5.3)
 
 - Quá 60 phút từ lúc đăng nhập thì phải đăng nhập lại mới được: yêu cầu xoá dữ liệu học sinh, phát hay cấp lại mã đăng nhập, tạo mã mời cho phụ trách và chủ nhiệm, đặt tên miền tự duyệt, đóng phiên của người khác, duyệt trường, mở khoá khẩn, chế độ chỉ đọc. Gắn Google và thêm passkey đầu tiên: quá 15 phút.

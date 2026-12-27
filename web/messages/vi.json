@@ -393,7 +393,7 @@
       },
       {
         "title": "Khi có tài khoản, chúng tôi thu gì và để làm gì",
-        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ, số bốc thăm và việc điểm danh. Chúng tôi không thu số điện thoại hay ngày sinh đầy đủ.\n\nMục đích duy nhất: xếp học sinh vào câu lạc bộ, báo kết quả, điểm danh và kiểm tra lại kết quả xếp. Không dùng để quảng cáo, không bán, không chia cho bên khác ngoài danh sách bên xử lý bên dưới.\n\nMáy chủ ghi lại các sự kiện bảo mật như đăng nhập, đăng xuất, gửi mã, thay đổi passkey và các yêu cầu bị từ chối, kèm mã tài khoản khi biết. Bản ghi này không có email hay địa chỉ IP và chỉ được giữ trong thời gian ngắn theo dịch vụ máy chủ."
+        "body": "Họ tên, lớp, email của trường, nguyện vọng, huy chương, điểm thử thách, kết quả xếp chỗ, số bốc thăm và việc điểm danh. Chúng tôi không thu số điện thoại hay ngày sinh đầy đủ.\n\nMục đích duy nhất: xếp học sinh vào câu lạc bộ, báo kết quả, điểm danh và kiểm tra lại kết quả xếp. Không dùng để quảng cáo, không bán, không chia cho bên khác ngoài danh sách bên xử lý bên dưới.\n\nMáy chủ ghi lại các sự kiện bảo mật như đăng nhập, đăng xuất, gửi mã, thay đổi passkey và các yêu cầu bị từ chối, kèm mã tài khoản khi biết. Bản ghi này không có email hay địa chỉ IP và chỉ được giữ trong thời gian ngắn theo dịch vụ máy chủ.\n\nKhi giáo viên hoặc quản trị thêm passkey, chúng tôi lưu khoá công khai, tên passkey, ngày thêm và ngày dùng gần nhất. Vân tay, khuôn mặt và mã khoá máy không rời khỏi thiết bị và không bao giờ tới máy chủ của chúng tôi."
       },
       {
         "title": "Cơ sở xử lý và sự đồng ý",
@@ -2640,7 +2640,12 @@
       "ngay_nghi": "Nhà trường cho nghỉ {khoang} ({ten}), nên các buổi câu lạc bộ trong thời gian này không diễn ra.",
       "ngay_nghi_huy": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường.",
       "ngay_nghi_huy_mot_phan": "Lịch nghỉ {ten} đã được gỡ, nên các buổi câu lạc bộ {khoang} diễn ra như thường, trừ những ngày còn thuộc đợt nghỉ khác.",
-      "cap_lai_ma": "Nhà trường vừa cấp lại mã đăng nhập cho tài khoản này, nên mã cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy hỏi nhà trường."
+      "cap_lai_ma": "Nhà trường vừa cấp lại mã đăng nhập cho tài khoản này, nên mã cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy hỏi nhà trường.",
+      "passkey_them": "Tài khoản này vừa được thêm một passkey. Nếu chủ tài khoản không làm việc đó, hãy báo ngay cho quản trị của trường.",
+      "passkey_go": "Một passkey vừa được gỡ khỏi tài khoản này. Nếu chủ tài khoản không làm việc đó, hãy báo ngay cho quản trị của trường.",
+      "passkey_ma": "Một mã khôi phục vừa được dùng để xác nhận tài khoản này. Nếu chủ tài khoản không dùng mã, hãy báo ngay cho quản trị của trường.",
+      "passkey_ma_dang_ky": "Nhà trường vừa cấp mã đăng ký passkey cho tài khoản này. Nếu chủ tài khoản không yêu cầu mã, hãy hỏi quản trị của trường.",
+      "passkey_dat_lai": "Passkey của tài khoản này vừa được đặt lại, nên passkey và mã khôi phục cũ không còn dùng được. Nếu chủ tài khoản không yêu cầu việc đó, hãy báo ngay cho quản trị của trường."
     },
     "xemKetQua": "Xem kết quả",
     "xemVong2": "Chọn câu lạc bộ vòng 2",
@@ -3199,7 +3204,11 @@
       "yeu_cau_xoa_du_lieu": "Yêu cầu xoá dữ liệu",
       "them_ngay_nghi": "Thêm ngày nghỉ chung",
       "xoa_ngay_nghi": "Gỡ ngày nghỉ chung",
-      "bao_ngay_nghi": "Gửi thông báo ngày nghỉ chung"
+      "bao_ngay_nghi": "Gửi thông báo ngày nghỉ chung",
+      "bat_buoc_hai": "Bật bước xác nhận thứ hai",
+      "tat_buoc_hai": "Tắt bước xác nhận thứ hai",
+      "cap_ma_passkey": "Cấp mã đăng ký passkey",
+      "dat_lai_passkey": "Đặt lại passkey"
     },
     "doiTuong": {
       "organization": "Trường",
@@ -3222,7 +3231,8 @@
       "parent_link_code": "Mã liên kết phụ huynh",
       "consent": "Đồng ý dữ liệu",
       "club_ban_giao": "Sổ bàn giao",
-      "school_application": "Đơn đăng ký trường"
+      "school_application": "Đơn đăng ký trường",
+      "user": "Tài khoản"
     },
     "cot": {
       "admin": "Quản trị viên",
@@ -4298,15 +4308,58 @@
       "pk_dong_hop": "Đã đóng hộp xác nhận. Bấm lại để tiếp tục.",
       "pk_trinh_duyet": "Trình duyệt này chưa dùng được passkey. Thử trình duyệt hoặc thiết bị khác.",
       "pk_khoa_cuoi": "Trường đang đòi bước hai. Thêm một passkey khác trước khi gỡ passkey này.",
-      "pk_can_ma_dang_ky": "Trường đã bật bước hai. Quản trị của trường cấp mã đăng ký.",
+      "pk_can_ma_dang_ky": "Trường đã bật bước xác nhận thứ hai, nên passkey đầu tiên cần mã đăng ký do quản trị của trường cấp.",
       "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục.",
-      "can_dang_nhap_lai": "Thêm passkey đầu tiên cần một lần đăng nhập trong 15 phút gần nhất. Hãy đăng xuất, đăng nhập lại rồi làm tiếp."
+      "can_dang_nhap_lai": "Thêm passkey đầu tiên cần một lần đăng nhập trong 15 phút gần nhất. Hãy đăng xuất, đăng nhập lại rồi làm tiếp.",
+      "pk_ma_dang_ky_sai": "Mã này chưa khớp, đã dùng hoặc đã quá 24 giờ. Hãy kiểm lại, hoặc xin quản trị của trường một mã mới.",
+      "pk_can_du_phong": "Trước khi bật, tài khoản đang dùng cần hai passkey, hoặc một passkey và mã khôi phục, để không bị khoá ngoài.",
+      "pk_khong_tu_cap": "Passkey của chính tài khoản này được quản lý ở trang Passkey.",
+      "pk_khong_phai_can_bo": "Người này không còn là giáo viên hay quản trị của trường. Hãy tải lại trang.",
+      "pk_nguoi_da_co_khoa": "Người này vừa thêm passkey. Hãy tải lại trang.",
+      "pk_ngoai_truong": "Tài khoản này còn làm việc ở nơi khác đã bật bước xác nhận thứ hai, nên chỉ đơn vị vận hành ClubMatch đặt lại được."
     },
     "trang": {
       "tieuDe": "Xác nhận bằng passkey",
       "moTa": "Trường đã bật bước xác nhận thứ hai. Xác nhận một lần cho mỗi phiên đăng nhập.",
-      "chuaCoKhoa": "Tài khoản chưa có passkey. Liên hệ quản trị của trường để được cấp mã đăng ký.",
-      "thuLai": "Thử lại"
+      "chuaCoKhoa": "Tài khoản chưa có passkey. Hãy nhập mã đăng ký do quản trị của trường cấp để thêm passkey đầu tiên.",
+      "thuLai": "Thử lại",
+      "maDangKy": "Mã đăng ký",
+      "tiepTuc": "Tiếp tục",
+      "themDau": "Mã đã khớp. Hãy đặt tên rồi thêm passkey trong 30 phút."
+    },
+    "truong": {
+      "tieuDe": "Bước xác nhận thứ hai",
+      "moTa": "Giáo viên và quản trị xác nhận bằng passkey một lần cho mỗi phiên đăng nhập. Học sinh và phụ huynh không cần làm gì.",
+      "quayLai": "Trang quản trị",
+      "canXacNhan": "Trang này chỉ mở khi phiên đã được xác nhận bằng passkey.",
+      "toiPasskey": "Tới trang Passkey",
+      "loiDoc": "Chưa đọc được thông tin của trường. Tải lại trang sau ít phút.",
+      "mucTieuDe": "Áp dụng cho",
+      "muc": {
+        "tat": "Chưa ai",
+        "quan_tri": "Quản trị",
+        "can_bo": "Quản trị và giáo viên"
+      },
+      "thieu": "{n} người trong nhóm này chưa có passkey. Khi lưu, họ cần mã đăng ký mới vào được, nên hãy cấp mã cho từng người.",
+      "luu": "Lưu",
+      "daLuu": {
+        "tat": "Bước xác nhận thứ hai đã tắt cho cả trường.",
+        "quan_tri": "Từ lần mở trang tiếp theo, quản trị của trường cần xác nhận bằng passkey.",
+        "can_bo": "Từ lần mở trang tiếp theo, quản trị và giáo viên của trường cần xác nhận bằng passkey."
+      },
+      "canBo": "Cán bộ của trường",
+      "quanTri": "Quản trị",
+      "giaoVien": "Giáo viên",
+      "soKhoa": "{n, plural, =0 {chưa có passkey} other {# passkey}}",
+      "maDen": "Mã đăng ký dùng được đến {luc}.",
+      "capMa": "Cấp mã đăng ký",
+      "capMaMoi": "Cấp mã khác",
+      "datLai": "Đặt lại passkey",
+      "datLaiHoi": "Đặt lại passkey của {ten}? Mọi passkey và mã khôi phục cũ hết hiệu lực, và một mã đăng ký mới sẽ hiện ra. Chỉ làm khi đã gặp hoặc gọi trực tiếp cho người này.",
+      "datLaiChac": "Đặt lại và cấp mã",
+      "maMoi": "Mã đăng ký của {ten}. Hãy đưa trực tiếp cho người này. Mã dùng một lần trong 24 giờ và chỉ hiện lúc này.",
+      "maDaDua": "Đã đưa mã",
+      "canDangNhapLai": "Việc này cần một lần đăng nhập trong 60 phút gần nhất. Hãy đăng xuất, đăng nhập lại rồi làm tiếp."
     }
   }
 }

@@ -13,6 +13,7 @@ import {
   buocThuatSi, chonHocKyHienTai, congTienDo, coTienDo, phanTramBuoc, phanTramTheoLop, type BuocThuatSi, type MaBuoc,
   type PhanTramLop, type TongTienDo, viecTiepTheo, type Viec,
 } from "@/lib/trang_chu_admin/viec_tiep";
+import { passkeyBat } from "@/lib/passkey/cau_hinh";
 import { hrefCong } from "@/lib/portal/dieu_huong";
 import type { MoKhoa } from "@/lib/che_do/mo_khoa";
 import { privateMetadata } from "@/lib/seo";
@@ -39,6 +40,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const tK = await getTranslations({ locale, namespace: "moKhoa.admin" });
   const luc = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
+  const tP = await getTranslations({ locale, namespace: "passkey" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
   let dsHocKy: { id: string; name: string; phase: GiaiDoan }[] | null = null;
@@ -220,6 +222,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
           <div className="hang-gap-ds">
             <HangLienKet href={hrefCong(locale, `/a/${org}/nhat-ky`)} ten={tV.giu("nhatKy.tieuDe")} />
             <HangLienKet href={hrefCong(locale, `/a/${org}/xoa-du-lieu`)} ten={tX.giu("tieuDe")} tinhTrang={tV.giu("xoaTt")} />
+            {passkeyBat() && <HangLienKet href={hrefCong(locale, `/a/${org}/passkey`)} ten={tP.giu("truong.tieuDe")} />}
             {moKhoa.length > 0 && (
               <HangGap nhom="qt" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
                 <ul>

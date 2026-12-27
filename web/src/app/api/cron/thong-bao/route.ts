@@ -52,10 +52,17 @@ async function thuBaoMat(sql: Sql, toiDa: number): Promise<ThuCanGui[]> {
   }
 }
 
-/** AV1 (ASVS 6.3.7): thư báo cấp lại mã. Cơ sở dữ liệu chưa chạy migration (không có hàm, mã 42883) thì bỏ qua. */
-async function thuCapLai(sql: Sql, toiDa: number): Promise<ThuCanGui[]> {
+/**
+ * ASVS 6.3.7: thư báo cấp lại mã (AV1) và thư báo passkey thay đổi (PK1). Mỗi loại một khối lỗi riêng; cơ sở dữ liệu chưa
+ * chạy migration (không có hàm, mã 42883) thì bỏ qua.
+ */
+const THU_THEO_HAM = [
+  "select public.av1_thu_cap_lai_ma($1) as ds",
+  "select public.pk1_thu_passkey($1) as ds",
+] as const;
+async function thuTheoHam(sql: Sql, cau: (typeof THU_THEO_HAM)[number], toiDa: number): Promise<ThuCanGui[]> {
   try {
-    const [{ av1_thu_cap_lai_ma: ds }] = await sql<{ av1_thu_cap_lai_ma: ThuCanGui[] }>("select public.av1_thu_cap_lai_ma($1)", [toiDa]);
+    const [{ ds }] = await sql<{ ds: ThuCanGui[] }>(cau, [toiDa]);
     return ds ?? [];
   } catch (loi) {
     if ((loi as { code?: unknown }).code !== "42883") await baoHong(loi);
@@ -116,8 +123,9 @@ export async function GET(req: Request) {
     const [{ lay_thu_can_gui: thu }] = await sql<{ lay_thu_can_gui: ThuCanGui[] }>("select public.lay_thu_can_gui($1)", [tranNgay(process.env)]);
     // Giữ chỗ thư tài khoản SAU khi đã lấy xong thư nhắc: bước trước hỏng thì không thư nào bị đánh dấu rồi bỏ.
     const baoMat = await thuBaoMat(sql, tranNgay(process.env));
-    const capLai = await thuCapLai(sql, tranNgay(process.env));
-    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...capLai, ...(thu ?? [])]);
+    // Lần lượt, vì mỗi hàm giữ chỗ trong cùng hạn mức ngày.
+    for (const cau of THU_THEO_HAM) baoMat.push(...await thuTheoHam(sql, cau, tranNgay(process.env)));
+    const { daGui, hong } = await guiHangLoat(fetch, cfg.cfg, [...baoMat, ...(thu ?? [])]);
     if (hong.length) {
       await sql("select public.tra_lai_thu($1::uuid[])", [hong]);
       await baoHong(hongVi("ThuGuiHong"));
