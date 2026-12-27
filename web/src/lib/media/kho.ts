@@ -17,15 +17,33 @@ export interface TepKho { size: number; mime: string }
 export interface TepDoc { stream: ReadableStream<Uint8Array>; size: number; mime: string; contentRange: string | null }
 export interface KhoMedia {
   /** Token tải lên cho trình duyệt (một đường dẫn, một MIME, 10 phút). */
-  kyTaiLen(path: string, mime: string): Promise<{ token: string; pathname: string }>;
+  kyTaiLen(path: string, mime: string, toiDa?: number): Promise<{ token: string; pathname: string }>;
   /** Tệp đã có trên kho? Kích thước + MIME do KHO báo. null nếu chưa có. */
   xemTep(path: string): Promise<TepKho | null>;
   /** Vài byte đầu của tệp đã có trên kho (AV1: đối chiếu loại). null nếu không đọc được. */
   dauTep(path: string): Promise<Uint8Array | null>;
   /** Ghi sổ cái public.media_object (vai service_role), sau khi đã xem tệp thật. */
-  ghiTep(path: string, attempt: string, tep: TepKho): Promise<void>;
+  ghiTep(path: string, attempt: string, tep: TepKho): Promise<boolean>;
   /** Đọc tệp để phục vụ lại (sau khi đã kiểm quyền đọc), có thể một khoảng byte (Safari cần để phát video). null nếu không có. */
   docTep(path: string, khoang?: string | null): Promise<TepDoc | null>;
+}
+
+/**
+ * AV1 (ASVS 15.4.2): kiểm lại lượt làm và ghi sổ trong một giao dịch (`media_xac_nhan`). `false` = lượt đã nộp hay hết giờ.
+ * Cơ sở dữ liệu chưa chạy migration đó (mã 42883) thì ghi như trước.
+ */
+export async function ghiSoCai(sql: ReturnType<typeof sqlDichVu>, path: string, attempt: string, tep: TepKho): Promise<boolean> {
+  try {
+    const [r] = await sql<{ duoc: boolean }>("select public.media_xac_nhan($1, $2::uuid, $3, $4) as duoc", [path, attempt, tep.size, tep.mime]);
+    return r.duoc;
+  } catch (loi) {
+    if ((loi as { code?: unknown }).code !== "42883") throw loi;
+    await sql(
+      "insert into public.media_object (path, attempt_id, size_bytes, mime) values ($1, $2::uuid, $3, $4) on conflict (path) do nothing",
+      [path, attempt, tep.size, tep.mime],
+    );
+    return true;
+  }
 }
 
 export function khoMedia(env: Record<string, string | undefined> = process.env): KhoMedia | null {
@@ -38,10 +56,10 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
     return null;
   }
   return {
-    async kyTaiLen(path, mime) {
+    async kyTaiLen(path, mime, toiDa = TOI_DA) {
       const pathname = TIEN_TO + path;
       const t = await generateClientTokenFromReadWriteToken({
-        token, pathname, allowedContentTypes: [mime], maximumSizeInBytes: TOI_DA,
+        token, pathname, allowedContentTypes: [mime], maximumSizeInBytes: Math.min(toiDa, TOI_DA),
         validUntil: Date.now() + HAN_TOKEN_MS, addRandomSuffix: false, allowOverwrite: false,
       });
       return { token: t, pathname };
@@ -60,12 +78,7 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
       if (!r || r.statusCode !== 200) return null;
       return new Uint8Array(await new Response(r.stream).arrayBuffer()).subarray(0, SO_BYTE_DOC_ANH);
     },
-    async ghiTep(path, attempt, tep) {
-      await sql(
-        "insert into public.media_object (path, attempt_id, size_bytes, mime) values ($1, $2::uuid, $3, $4) on conflict (path) do nothing",
-        [path, attempt, tep.size, tep.mime],
-      );
-    },
+    ghiTep: (path, attempt, tep) => ghiSoCai(sql, path, attempt, tep),
     async docTep(path, khoang) {
       try {
         const headers: Record<string, string> = khoang ? { range: khoang } : {};

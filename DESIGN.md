@@ -174,22 +174,39 @@ OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **P
 premium. Apply design law from apple and stuff from your suggestion». This replaces the clay-tinted white of GG2. The neutrals take the roles of
 [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) `sand` (steps 1-2 page, 3-5 control fills, 6 separators,
 7-8 control borders, 11-12 text) with our own values; no package. Apple HIG [Color](https://developer.apple.com/design/human-interface-guidelines/color):
-color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the clay wash means "selected" only. The dark color values are unchanged.
+color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the clay wash means "selected" only.
 
 | Role (tier 2) | Light | Dark | Use |
 |---|---|---|---|
 | `--surface` | #f8f7f5 | #161312 | page background (canvas): never pure white |
-| `--surface-raised` | #ffffff | #100e0d | the one main sheet, inputs |
-| `--surface-1` | #f4f2f0 | #1e1b1a | hover, faint layer |
-| `--surface-2` | #f1efec | #221f1e | side panels, table heads, quiet notices |
-| `--surface-3` | #eae7e3 | #2d2928 | dialogs |
-| `--surface-4` | #e2dfda | #383433 | strongest neutral, the VI/EN mark |
-| `--text` | #1d1b19 | #e9e1de | body |
-| `--text-2`, `--text-3` | #57534e | #ccc5c3 | muted text (nothing lighter is used for text) |
-| `--border` | #dedad5 | #4a4644 | dividers, header tool borders |
-| `--border-control` | #7d7873 | #968f8d | borders that identify a control (3:1) |
-| `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #53433e / #f5ded6 | second button |
-| `--selected` | #f8ebe5 | #53433e | selected row, tile or choice; also the decorative shapes on the home page |
+| `--surface-raised` | #ffffff | #28211e | the one main sheet, inputs |
+| `--surface-1` | #f4f2f0 | #1e1815 | hover, faint layer |
+| `--surface-2` | #f1efec | #221c18 | side panels, table heads, quiet notices |
+| `--surface-3` | #eae7e3 | #322a25 | dialogs |
+| `--surface-4` | #e2dfda | #423833 | strongest neutral, the VI/EN mark |
+| `--text` | #1d1b19 | #f5efe7 | body |
+| `--text-2`, `--text-3` | #57534e | #c1b7ad | muted text (nothing lighter is used for text) |
+| `--border` | #dedad5 | #463c37 | dividers, header tool borders |
+| `--border-control` | #7d7873 | #91837a | borders that identify a control (3:1) |
+| `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #3e342f / #eee6de | second button |
+| `--selected` | #f8ebe5 | #4b2c20 | selected row, tile or choice |
+
+**Roles that differ only in dark** (DM1, Truong 2026-12-26: «dark mode to have quality as the light mode»). The light value is the token the rule used before,
+so light did not change. Components read the role; `[data-theme]` appears in `tokens.css` only.
+
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| `--hinh-lon` | `--brand` | #813b21 | the largest decorative shape: the opened logo's disc, tiles of the shape band |
+| `--hinh-dam` | `--text` | #503224 | strong decorative shapes (square, ring, half disc) |
+| `--hinh-nhat` | `--selected` | #3d281f | faint decorative shapes |
+| `--dang-lam` | `--surface-1` | `--surface-3` | the step to do now: it rises, it does not sink |
+| `--cham-xep` | `--ok` | #619472 | many «placed» dots at once, quieter than the green of text |
+| `--noi` | `--surface-raised` | `--surface-3` | floating over the sheet: menu, toast, cookie banner |
+| `--khung` | `--surface-3` | `--tonal` | skeleton bars |
+| `--logo-dia` | `--brand` | `--brand` | disc of the opened logo on the home page: the bright clay in both themes. Truong's choice (2026-12-27) over L8's «dark shape under L* 35»: a darker disc did not look positive |
+| `--logo-the` / `--logo-vien` | `--surface-raised` / `--text` | cream / `--c-surface` | club names and choice card: light boxes with an ink edge, so they are spotted at once on the clay |
+
+In dark, a surface that is nearer is lighter (L14), and the Kiln Clay accents are deeper in color: logo #d3754f, main button #f39466.
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
@@ -610,7 +627,7 @@ One limit is honest to state: a button can react only once it has been drawn. Th
 6. **Words too.** From 1 s† «Đang tải» is visible at the bottom of the screen, where it moves nothing; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
    ([Roselli](https://adrianroselli.com/2020/11/more-accessible-skeletons.html)).
 7. **Screen readers.** Bars are `aria-hidden`, the region is `aria-busy`, and one `role="status"` says the words.
-8. **Dark.** The bar is a surface role (`--surface-3`), 6 to 11 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
+8. **Dark.** The bar has its own role (`--khung`), 6 to 11 L* points† from the sheet it lies on, lighter in dark and darker in light. No moving shine.
 9. **Consent first.** The skeleton may show while the terms check runs; no page reads or sends data before it passes (`KhungCong.tsx`, `chanChuaDongY`).
 10. **Not for everything.** Sending a form uses the working state (L2). Refreshing data that is already on screen keeps the old data. A failed load becomes a message with «Tải lại».
 
@@ -639,16 +656,6 @@ a measurement of facebook.com. Apple gives principles, and few numbers for web p
 **Example text in fields.** A short example ("Ví dụ: Hà Nội") sits in an empty field, italic, in `--text-2`. The label always stays above, and anything needed to answer correctly stays below as a hint,
 because the example disappears while typing. Sources disagree: Apple allows a hint in the field together with a label; [NN/g](https://www.nngroup.com/articles/form-design-placeholders/) and GOV.UK advise against it.
 Truong asked for it (2026-12-26), so the example is never the only place a rule is written.
-
-### Known gaps, measured on 2026-12-24
-Read from the code at `7dd07a1`. This section is a to-do list, not a rule: delete a line when it is fixed.
-
-| Law | Today | To meet the law |
-|---|---|---|
-| L8 | In dark, the black shapes of the home page turn cream, as bright as the headline. | Give decoration its own quieter role. |
-| L14 | In dark, `--surface-raised` (#100e0d) is darker than the page (#161312), so sheets look like holes. The table in section 2 has the same order. | Reorder the dark roles, once Truong asks for the new colors. |
-
-**Open:** new dark colors, the main button included, are not planned for now (Truong, 2026-12-24: «Chưa làm»). Until he chooses, L1, L2, L14 and L18 fix what must be true, not how it looks.
 
 **Confirmations** travel as `?ok=<code>`: the code must be in `OK_HOP_LE` (`lib/portal/dieu_huong.ts`) and have its own sentence in both languages, or the page stays silent
 (`px31_cau_chu.test.ts` checks every action).

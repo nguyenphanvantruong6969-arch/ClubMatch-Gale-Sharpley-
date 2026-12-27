@@ -87,6 +87,10 @@
       "title": "Passkeys",
       "description": "Passkeys and recovery codes for your account."
     },
+    "/confirm": {
+      "title": "Confirm with a passkey",
+      "description": "The second step before the school pages open."
+    },
     "/s/[org]": {
       "title": "Student home",
       "description": "Register for clubs and see your result."
@@ -874,7 +878,8 @@
       "daBaoNgayNghi": "Notice sent; recipients: {n}.",
       "buoiViDu": "Example: Monday",
       "nhomViDu": "Example: Math team",
-      "clbViDu": "Example: Basketball"
+      "clbViDu": "Example: Basketball",
+      "daDongPhien": "Ended {so} sign-in sessions."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1190,7 +1195,10 @@
       "ngay_nghi_da_qua": "This period is over, so nothing needs to change.",
       "khong_co_nguoi_nhan": "There is nobody to notify yet, so the notice is still unsent.",
       "ngay_nghi_chung": "The school is off that day, so the club cannot change the session.",
-      "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works."
+      "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works.",
+      "thao_tac_qua_nhanh": "This action was repeated too many times within an hour, so it is paused. Try again in an hour.",
+      "phien_khong_dong_duoc": "This person also belongs to another school or runs the system, so their sessions cannot be ended from this page.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -2369,7 +2377,9 @@
       "du_lieu_sai": "Not sent yet. Reload the page and try again.",
       "tep_khong_hop_le": "The file did not arrive. Choose the file again.",
       "chua_cau_hinh": "The server is not ready. Try again later.",
-      "loi_chung": "Something went wrong. Try again."
+      "loi_chung": "Something went wrong. Try again.",
+      "het_han_muc_tep": "The limit for uploading challenge files has been reached, so this file was not accepted. Choose a smaller file; if that does not work, submit with the files already uploaded.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
     }
   },
   "dongY": {
@@ -2522,7 +2532,15 @@
     "cnThieuLop": "{n} without class",
     "cnChuaCo": "None yet",
     "cnChuaGan": "No class",
-    "cnDoi": "Change classes"
+    "cnDoi": "Change classes",
+    "phienTitle": "Sign-in sessions",
+    "phienTinhTrang": "End when needed",
+    "phienMoTa": "End one person's sessions when a device is lost or someone else may be using the account. Open pages keep working for up to about 15 minutes.",
+    "phienAi": "Email or student code",
+    "phienMot": "End this person's sessions",
+    "phienCaMoTa": "End the sessions of everyone in the school except this account. Students in the middle of a challenge will be signed out.",
+    "phienHieu": "People in the middle of a challenge will be signed out",
+    "phienCa": "End every session in the school"
   },
   "chiDoc": {
     "title": "Read-only mode",
@@ -2618,7 +2636,8 @@
       "su_kien_huy": "An event you signed up for was cancelled ({hocKy}).",
       "ngay_nghi": "The school is off {khoang} ({ten}), so club sessions do not take place then.",
       "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual.",
-      "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers."
+      "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers.",
+      "cap_lai_ma": "The school issued a new sign-in code for this account, so the old code no longer works. If the owner did not ask for it, contact the school."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -3306,6 +3325,7 @@
       "so_dong": "Rows",
       "so_dong_y": "Consents withdrawn",
       "so_em": "Students",
+      "so_phien": "Sessions ended",
       "so_em_co_mat": "Students present",
       "so_hoc_sinh": "Students",
       "so_ma": "Codes",
@@ -3556,7 +3576,9 @@
       "khong_du_quyen": "This survey is only for students who have a club this term.",
       "khong_dang_nhap": "Sign-in required.",
       "che_do_chi_doc": "The system is under maintenance and is view only for now. Try again later.",
-      "loi_chung": "Could not save. Try again later."
+      "loi_chung": "Could not save. Try again later.",
+      "thao_tac_qua_nhanh": "This action was repeated too many times within an hour, so it is paused. Try again in an hour.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
     },
     "viec": {
       "tieuDe": "To do",
@@ -4197,7 +4219,16 @@
       "pk_ma_sai": "That code does not match or was already used. Check it or try another code.",
       "pk_thu_qua_nhieu": "5 tries used this hour. Try again later.",
       "pk_dong_hop": "The confirmation box was closed. Press again to continue.",
-      "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device."
+      "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device.",
+      "pk_khoa_cuoi": "The school requires a second step. Add another passkey before removing this one.",
+      "pk_can_ma_dang_ky": "The school has the second step on. A school administrator issues enrolment codes.",
+      "can_buoc_hai": "Confirm with a passkey to continue."
+    },
+    "trang": {
+      "tieuDe": "Confirm with a passkey",
+      "moTa": "The school requires a second step. Confirm once per sign-in.",
+      "chuaCoKhoa": "This account has no passkey yet. Ask a school administrator for an enrolment code.",
+      "thuLai": "Try again"
     }
   }
 }

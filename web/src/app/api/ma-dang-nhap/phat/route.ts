@@ -20,6 +20,13 @@ export async function POST(req: Request) {
       return "loi" in p ? p : { uid: p.uid };
     },
     sql: () => sqlDichVu(),
+    quyen: async (orgId) => {
+      const p = await layPhien();
+      if ("loi" in p) return "khong_dang_nhap";
+      const r = await p.rest.rpc<boolean>("has_role", { org: orgId, roles: ["school_admin"] });
+      if (!r.ok) return r.errors[0]?.code ?? "loi_chung";
+      return r.data === true ? null : "khong_du_quyen";
+    },
     nhan: async (locale) => {
       const t = await getTranslations({ locale, namespace: "maDangNhap.pdf" });
       return {

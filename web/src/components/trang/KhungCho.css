@@ -1,8 +1,8 @@
-/* PX29 (luật L18, L3): khung chờ. Vạch dùng --surface-3; hiện dần sau 150 ms để trang nhanh không bị nháy; nhịp mờ ba lần rồi đứng yên.
+/* PX29 (luật L18, L3): khung chờ. Vạch dùng --khung; hiện dần sau 150 ms để trang nhanh không bị nháy; nhịp mờ ba lần rồi đứng yên.
    Không có dải sáng chạy, không dựng thời gian chờ tối thiểu. */
 /* GL8: khung cao ít nhất một màn hình nên chân trang nằm ngoài màn hình lúc chờ, nội dung về không đẩy nó (CLS). */
 .khung-cho { min-block-size: 100svh; align-content: start; }
-.skel-v { display: block; block-size: 0.75rem; margin-block: 0.4rem; max-inline-size: 100%; border-radius: var(--r-sm); background: var(--surface-3); }
+.skel-v { display: block; block-size: 0.75rem; margin-block: 0.4rem; max-inline-size: 100%; border-radius: var(--r-sm); background: var(--khung); }
 .skel-v.is-to { block-size: 1.25rem; }
 /* PC1 (L18): vạch chờ tên trang cao bằng một dòng tên trang thật; trang đầu gọn (điểm danh) giữ cỡ cũ. */
 .khung-cho .page-head:not(.dau-gon) > .skel-nhom { display: grid; align-content: center; min-block-size: calc(var(--fs-page) * 1.12); }
@@ -19,7 +19,7 @@
 .kc-cai { display: grid; align-items: center; min-block-size: var(--tap); border-block-start: 1px solid var(--border); }
 .kc-hang { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; gap: var(--s-lg); align-items: center; min-block-size: 4rem; border-block-start: 1px solid var(--border); }
 .kc-hang.is-cham { grid-template-columns: minmax(0, 1fr) repeat(3, 1.25rem); }
-.kc-hang.is-cham i { inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: var(--surface-3); }
+.kc-hang.is-cham i { inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: var(--khung); }
 .kc-hang.is-bang, .kc-hang.is-dau { grid-template-columns: 2fr 1fr 1fr; min-block-size: var(--tap); }
 .kc-hang.is-dau { padding-inline: var(--s-xs); background: var(--surface-2); }
 .kc-hang.is-dau .skel-v { background: var(--surface-4); }

@@ -550,6 +550,8 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô C (web: hạn phiên, trang Phiên đang mở, báo cách đăng nhập mới) | xong, PR #214 đã gộp và lên web; 2 migration đã chạy | 2026-12-26 | web/src/app/[locale]/sessions, web/neon/migrations/20261229* | tests/test_av1_han_phien.py, tests/test_av1_bao_lien_ket.py | |
 | CI3 (web: nhánh `claude/` không tự tạo bản xem trước trên Vercel, trừ `claude/xem-…`) | xong phần mã, chờ CI | 2026-12-26 | web/vercel.json | web/tests/ci3_ban_xem_truoc.test.ts | cùng PR #211 |
 | CI4 (CI chạy theo tệp đã đổi, chia nhỏ job web, chạy đủ mỗi đêm) | xong phần mã, chờ CI | 2026-12-26 | .github/pham_vi_ci.py, .github/chia_test.py, .github/workflows/tests.yml, .github/workflows/web.yml, CLAUDE.md | tests/test_ci2_pham_vi.py | cùng PR #211 |
+| AV1 lô C mục 2 (web: rời trường cuối thì đóng phiên; lỗi đóng phiên chỉ cảnh báo) | đang: PR sửa mở, Truong đã duyệt chạy migration sau khi gộp | 2026-12-26 | web/neon/migrations/20261229120000_av1_dong_phien_khi_roi.sql | tests/test_av1_dong_phien.py | |
+| DM1 (web: giao diện tối ngang giao diện sáng) | xong phần mã, chờ Truong xem ảnh rồi mới gộp | 2026-12-26 | web/src/app/tokens.css | web/tests/px2_che_do_toi.test.ts | |
 | PK1 lô 1 (web: passkey, phần nền, chưa chặn) | xong phần mã, chờ CI | 2026-12-26 | web/neon/migrations/20261230100000_pk1_passkey.sql, web/src/lib/passkey, web/src/app/[locale]/passkeys | tests/test_pk1_passkey.py, web/tests/pk1_passkey.test.ts |
 | AV1 lô C mục 2 (web: rời trường cuối thì đóng phiên; lỗi đóng phiên chỉ cảnh báo) | đang: PR sửa mở, Truong đã duyệt chạy migration sau khi gộp | 2026-12-26 | web/neon/migrations/20261229120000_av1_dong_phien_khi_roi.sql | tests/test_av1_dong_phien.py | |
 | AV1 lô D (web: mức 1, tài liệu bảo mật và CI) | xong: PR #218 đã gộp | 2026-12-26 | docs/bao_mat/, .github/workflows/web.yml, web/scripts/check-bundle-secrets.mjs | tests/test_av1_tai_lieu.py | |
@@ -574,3 +576,7 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô B (web: điểm ảnh, tổ hợp dữ liệu) | đang | 2026-12-27 | web/src/lib/lam_bai/, docs/bao_mat/ | web/tests/av1s_diem_anh.test.ts, tests/test_av1_to_hop.py | |
 | AV1 lô B (web: đích xuất, header gửi đi) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/header_ra.ts, web/src/lib/ | web/tests/av1t_dich_va_header.test.ts | |
 | AV1 lô C (web: tài liệu dịch vụ đăng nhập, mức 1) | đang: PR mở | 2026-12-27 | docs/bao_mat/XAC_THUC.md | tests/test_av1_asvs.py | |
+| AV1 lô B (web: hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp) | đang: PR chờ Truong duyệt chữ | 2026-12-27 | web/neon/migrations/20261229[18-21]*_av1_*, web/src/lib/bao_mat/nhip.ts | tests/test_av1_prb.py, web/tests/av1w_prb.test.ts | |
+| AV1 lô B (web: ghi sổ tệp một giao dịch) | đang: PR mở, migration chờ Truong | 2026-12-27 | web/neon/migrations/20261229170000_av1_media_xac_nhan.sql, web/src/lib/media/kho.ts | web/tests/av1v_media_xac_nhan.test.ts, tests/test_w4_l3.py | |
+| PK1 lô 2 (web: chặn ở CSDL, trang xác nhận; công tắc tắt) | xong phần mã, chờ CI | 2026-12-27 | web/neon/migrations/20261230110000_pk1b_chan.sql, web/src/lib/passkey, web/src/app/[locale]/confirm | tests/test_pk1b_chan.py, web/tests/pk1b_chan.test.ts |
+| AV1 (web: đóng phiên cũ, che thẻ khác) | đang: PR mở | 2026-12-27 | web/src/lib/auth/, web/src/components/CanhPhien.tsx | web/tests/av1y_phien.test.ts | |

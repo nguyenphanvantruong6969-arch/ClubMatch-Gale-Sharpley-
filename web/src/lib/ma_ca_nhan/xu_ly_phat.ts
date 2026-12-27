@@ -10,6 +10,8 @@ export interface PhuThuoc {
   siteUrl: string;
   phien: () => Promise<{ uid: string } | { loi: "chuaCauHinh" | "canDangNhap" }>;
   sql: () => SqlDichVu;
+  /** Người gọi có được phát mã cho trường này không, hỏi qua Data API bằng token của họ. `null` là được, còn lại là mã lỗi. */
+  quyen: (orgId: string) => Promise<string | null>;
   nhan: (locale: "vi" | "en") => Promise<NhanPhieu & { tenTep: string }>;
   tenTruong: (orgId: string) => Promise<string | null>;
   phong: () => Promise<{ thuong: Uint8Array; dam: Uint8Array }>;
@@ -45,6 +47,9 @@ export async function xuLyPhat(req: Request, d: PhuThuoc): Promise<Response> {
   if (!f || !SLUG.test(org) || !UUID.test(orgId)) return ve(e("du_lieu_sai"));
   const p = await d.phien();
   if ("loi" in p) return ve(e(p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh"));
+  // PK1: lời gọi dưới dùng vai máy chủ, nên hỏi quyền bằng token của chính người gọi trước (kiểm cả bước hai).
+  const quyen = await d.quyen(orgId);
+  if (quyen) return ve(e(quyen));
   let sql: SqlDichVu;
   try {
     sql = d.sql();

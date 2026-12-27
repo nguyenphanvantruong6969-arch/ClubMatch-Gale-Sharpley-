@@ -5,6 +5,35 @@
 - Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
 - Tệp: `web/src/app/tokens.css`, `web/src/app/globals.css`, `web/src/components/trang/KhungCho.{css,tsx}`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, trang `vong-2` và `khao-sat` của học sinh, `DESIGN.md`. Tests: `web/tests/pc1_phan_cap.test.ts`.
 
+## 2026-12-27 — AV1 (web): đăng nhập lại đóng phiên cũ, đăng xuất che các thẻ khác
+
+- Đăng nhập thành công thì phiên trình duyệt đang cầm bị đóng ở dịch vụ đăng nhập.
+- Đăng xuất ở một thẻ thì trang cổng ở thẻ khác che nội dung ngay, rồi tải lại khi phiên đã hết.
+- Bảng ASVS: ghi chú 7.2.4, 14.3.1. Tests: `web/tests/av1y_phien.test.ts`, `web/tests/av1b2_canh_phien.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp thao tác
+
+- Mỗi học sinh, mỗi học kỳ tối đa 30 tệp và 300 MB bài làm; vượt thì báo lỗi `het_han_muc_tep`. Chỉ tệp mới nhất của mỗi câu được tính; tệp đã thay và chỗ xin tải lên chưa xác nhận có trần riêng 60 tệp, 1 GiB trong 24 giờ.
+- Cấp lại mã đăng nhập thì chủ tài khoản nhận thông báo và thư.
+- Trang Thành viên: quản trị trường đóng phiên của một người hoặc cả trường, có ghi nhật ký.
+- Phản hồi, khảo sát, đăng ký sự kiện, thông báo đẩy: tối đa 60 lần mỗi người mỗi giờ cho mỗi việc.
+- Bốn migration `20261229180000` đến `20261229210000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
+- Tests: `tests/test_av1_prb.py`, `web/tests/av1w_prb.test.ts`.
+
+## 2026-12-27 — AV1 lô B (web): ghi sổ tệp bài làm trong một giao dịch
+
+- Hàm SQL `media_xac_nhan` khoá lượt làm, kiểm lại hạn nộp rồi mới ghi sổ. Migration `20261229170000_av1_media_xac_nhan.sql` chưa chạy trên Neon chính; khi chưa chạy web ghi như trước.
+- Bảng ASVS: ghi chú 15.4.2 và 4.3.1. Tests: `web/tests/av1v_media_xac_nhan.test.ts`, `tests/test_w4_l3.py`; `web/tests/media.test.ts` đổi một ca theo lời gọi mới.
+
+## 2026-12-27 — PK1 lô 2 (web): trường đã bật thì cán bộ phải xác nhận bằng passkey (công tắc mặc định tắt)
+
+- `app.uid()`: người cần bước hai mà lượt gọi không có bằng chứng còn hạn thì câu lệnh bị từ chối (`PT403`, `can_buoc_hai`). Không công tắc nào bật thì kết quả như trước với mọi người.
+- Công tắc theo trường (`passkey_truong`, hàm `app.pk_bat_truong`) và cho quản trị nền tảng (`app_setting.pk_bat_pa`). Chưa có nút bật trên giao diện (lô 3).
+- Máy chủ web gắn tiêu đề bằng chứng vào mọi lời gọi mang token, kể cả hàm Python. Trang `/xac-nhan` (`/en/confirm`) rồi quay lại đúng chỗ. Phát mã đăng nhập hỏi quyền bằng token của người gọi trước.
+- Trường đã bật: không tự thêm passkey đầu tiên, không gỡ passkey cuối cùng.
+- Migration `web/neon/migrations/20261230110000_pk1b_chan.sql`. Chưa chạy trên Neon chính.
+- Tests: `tests/test_pk1b_chan.py`, `tests/test_c7_xuat_neon.py`, `web/tests/pk1b_chan.test.ts`, `web/tests/md3_phat_ma.test.ts`.
+
 ## 2026-12-26 — PK1 lô 1 (web): passkey cho giáo viên và quản trị, phần nền (chưa chặn gì)
 
 - Trang mới `/passkey` (`/en/passkeys`): thêm, đổi tên, gỡ passkey; xác nhận bằng passkey; 10 mã khôi phục dùng một lần (tối đa 5 lần thử mỗi giờ). Đăng xuất hoặc đóng phiên ở trang Phiên đang mở thì bằng chứng của phiên đó hết hiệu lực.
@@ -68,6 +97,12 @@
 
 - Địa chỉ quay về từ Google, Microsoft mang `cach`; sự kiện `dang_nhap_ngoai` ghi giá trị này (ASVS 16.3.1 vẫn `mot_phan`). Ghi chú 14.2.6 nêu chỗ chưa che email.
 - Tests: `web/tests/dn1_dang_nhap.test.ts`, `tests/test_av1_jsonb_ok_truoc.py`.
+
+## 2026-12-26 — DM1 (web): giao diện tối ngang giao diện sáng
+
+- Bảng màu tối mới: càng gần người đọc càng sáng, chữ thân tách rõ khỏi chữ mờ, đất nung đậm hơn, hình trang trí và chấm «đã có chỗ» lặng hơn nút chính; trình đơn, thông báo nổi, bảng cookie nổi trên tờ. Giao diện sáng chỉ đổi ở logo mở đầu trang chủ: đĩa giữ màu cam, chữ 16 px, thẻ chữ có viền mực (cả hai giao diện). Không đổi câu chữ, không migration.
+- Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
+- Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
 ## 2026-12-26 — AV1 lô D (web): ghi lời gọi dữ liệu bị từ chối
 
