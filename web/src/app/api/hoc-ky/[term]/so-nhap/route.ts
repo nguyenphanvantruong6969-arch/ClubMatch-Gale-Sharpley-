@@ -5,6 +5,7 @@ import { UUID } from "@/lib/portal/dieu_huong";
 import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 import { HAN_CHO_MS } from "@/lib/bao_mat/han_cho";
+import { goiCoNhatKy } from "@/lib/bao_mat/goi_co_nhat_ky";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   if (!cfg) return loi(503, "chua_cau_hinh");
   const token = await layToken();
   if (!token) return loi(401, "khong_dang_nhap");
-  const rest = new Rest(cfg, token);
+  const rest = new Rest(cfg, token, goiCoNhatKy());
   const h = await docHocKy(rest, term);
   if (!h.ok) return loi(h.errors[0].code === "khong_dang_nhap" ? 401 : 503, h.errors[0].code, h.errors[0].params);
   if (!h.data) return loi(404, "khong_tim_thay");
