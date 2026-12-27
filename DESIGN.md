@@ -31,6 +31,18 @@ typography:
     fontWeight: 700
     lineHeight: 1.05
     letterSpacing: "-0.025em"
+  page:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.022em"
+  section:
+    fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.012em"
   headline:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "1.75rem"
@@ -230,11 +242,18 @@ figures instead.
 ### Hierarchy
 - **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
   only. Max ratio 1.8× min, so 200 % zoom still works.
-- **Headline** (700, 1.75rem, 1.2): page title in portals ("Chọn câu lạc bộ", "Kết quả câu lạc bộ").
-- **Title** (600, 1.25rem, 1.3): section and club names.
+- **Page** (700, `--fs-page`: clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem), 1.12, -0.022em): the one h1 of a portal or public page («Chọn câu lạc bộ»), and the
+  audience headings of the home page. One per view.
+- **Section** (700, `--fs-section`: 1.5rem, 1.25, -0.012em): the h2 that splits the main column (portal and public sections, steps of the form, sheet title).
+- **Headline** (700, 1.75rem, 1.2): a result that is the point of the view (the club a student got, the date of a register).
+- **Title** (600, 1.25rem, 1.3): names of rows (clubs on the teacher page), headings of the side column (quieter than the main column), and the compact
+  page title `.dau-gon`, where the work below matters more than the name.
 - **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
 - **Label** (500, 0.9375rem, 0.01em): form labels, table headers, chips, hints. Table cells and names in lists use Body (1rem). Sentence case, never all caps.
 - **Figure** (600, 1.125rem, `tnum` + `lnum`): counters ("37 / 40 chỗ"), lottery numbers, ranks, scores.
+- **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
+  `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
+  only the one that needs a decision is bold (`.gv-can`).
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -491,6 +510,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     underline, 2px on hover. Color alone is not enough: clay against body text is 2.95:1, below the 3:1 of WCAG 1.4.1 (technique G183).
     Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
     Rows that open in place keep their arrow and no underline.
+    Secondary links repeated in rows (teacher page) and in the footer are muted ink (`--text-2`) with the same underline, so the one action of the row stands
+    out (PC1). Links in running text stay clay.
 
 17. **Full, connected sentences** (Truong, 2026-12-24: the text was too clipped). Sources: Apple HIG [Writing](https://developer.apple.com/design/human-interface-guidelines/writing)
     and [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), Material [Notifications](https://m3.material.io/foundations/content-design/notifications).

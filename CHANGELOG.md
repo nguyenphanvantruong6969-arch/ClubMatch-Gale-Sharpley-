@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — PC1 (web): phân cấp chữ
+
+- Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
+- Tệp: `web/src/app/tokens.css`, `web/src/app/globals.css`, `web/src/components/trang/KhungCho.{css,tsx}`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, trang `vong-2` và `khao-sat` của học sinh, `DESIGN.md`. Tests: `web/tests/pc1_phan_cap.test.ts`.
+
 ## 2026-12-27 — AV1 (web): thời gian chờ, ghi lỗi kết nối, trần địa chỉ, thử lại khi bế tắc
 
 - Lời gọi Data API và Postgres chờ tối đa 30 giây; đọc kho tệp 15 giây. Lỗi kết nối Data API được ghi `loi_kiem_soat`.

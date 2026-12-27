@@ -4,6 +4,8 @@
 .khung-cho { min-block-size: 100svh; align-content: start; }
 .skel-v { display: block; block-size: 0.75rem; margin-block: 0.4rem; max-inline-size: 100%; border-radius: var(--r-sm); background: var(--khung); }
 .skel-v.is-to { block-size: 1.25rem; }
+/* PC1 (L18): vạch chờ tên trang cao bằng một dòng tên trang thật; trang đầu gọn (điểm danh) giữ cỡ cũ. */
+.khung-cho .page-head:not(.dau-gon) > .skel-nhom { display: grid; align-content: center; min-block-size: calc(var(--fs-page) * 1.12); }
 .skel-v.is-nut { block-size: var(--tap); }
 .skel-nhom { animation: skel-vao 150ms 150ms linear both; }
 .la-ngay .skel-nhom { animation: none; }
