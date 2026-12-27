@@ -10,6 +10,12 @@ THEM = ("insert into public.media_object (path, attempt_id, size_bytes, mime) "
         "select " + DUONG + ", :'aid'::uuid, %s, 'video/mp4' from generate_series(1, %s) g;\n")
 
 
+# Mỗi tệp một câu khác nhau (câu nào cũng tính); `THEM` ở trên là làm lại nhiều lần cùng một câu.
+KHAC = ("insert into public.media_object (path, attempt_id, size_bytes, mime) "
+        "select :'aid' || '/' || gen_random_uuid() || '/t.mp4', :'aid'::uuid, %s, 'video/mp4' from generate_series(1, %s) g;\n")
+HOI_KHAC = "select public.media_giu_cho(:'aid' || '/' || gen_random_uuid() || '/t.mp4', %s);\n"
+
+
 def _dong(pg, actor, sql):  # noqa: F811
     rc, out, err = beh(pg, actor, sql)
     assert rc == 0, err
@@ -17,11 +23,24 @@ def _dong(pg, actor, sql):  # noqa: F811
 
 
 def test_han_muc_so_tep(pg):  # noqa: F811
-    hoi = "select public.media_giu_cho(" + DUONG % "'x'" + ", 10);\n"
-    out = _dong(pg, "s1", start("CHM") + THEM % ("'t' || g", 10, 29) + hoi + THEM % ("'u' || g", 10, 1)
-                + hoi.replace("'x'", "'y'"))
+    out = _dong(pg, "s1", start("CHM") + KHAC % (10, 29) + HOI_KHAC % 10 + KHAC % (10, 1) + HOI_KHAC % 10)
     assert out[-2:] == ["t", "f"], out
-    rc, _, err = beh(pg, "s1", start("CHM") + THEM % ("'t' || g", 10, 31))
+    rc, _, err = beh(pg, "s1", start("CHM") + KHAC % (10, 31))
+    assert rc != 0 and "media_het_han_muc" in err
+
+
+def test_lam_lai_cung_mot_cau_chi_tinh_mot_lan(pg):  # noqa: F811
+    """Năm lần quay lại video 30 MB cho một câu chiếm một chỗ: vẫn đủ chỗ cho chín câu khác, câu thứ mười một thì hết."""
+    out = _dong(pg, "s1", start("CHM") + THEM % ("'t' || g", 31457280, 5) + KHAC % (31457280, 8) + HOI_KHAC % 31457280
+                + KHAC % (31457280, 1) + HOI_KHAC % 31457280)
+    assert out[-2:] == ["t", "f"], out
+
+
+def test_thay_tep_mai_tren_mot_cau_van_dung_o_tran_rong(pg):  # noqa: F811
+    out = _dong(pg, "s1", start("CHM") + THEM % ("'t' || g", 31457280, 35) + "select public.media_giu_cho(" + DUONG % "'x'"
+                + ", 31457280);\n")
+    assert out[-1] == "f", out
+    rc, _, err = beh(pg, "s1", start("CHM") + THEM % ("'t' || g", 31457280, 36))
     assert rc != 0 and "media_het_han_muc" in err
 
 
@@ -42,7 +61,7 @@ def test_cho_chua_xac_nhan_co_tran_rieng(pg):  # noqa: F811
 
 
 def test_han_muc_dung_luong(pg):  # noqa: F811
-    rc, _, err = beh(pg, "s1", start("CHM") + THEM % ("'t' || g", 31457280, 11))
+    rc, _, err = beh(pg, "s1", start("CHM") + KHAC % (31457280, 11))
     assert rc != 0 and "media_het_han_muc" in err
 
 
