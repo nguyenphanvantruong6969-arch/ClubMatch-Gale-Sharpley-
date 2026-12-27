@@ -189,6 +189,9 @@ async function bangTrinhDuyet() {
       const truoc = await doO();
       await k.p.locator(".mp-chon button").first().click();
       await k.p.locator('.mp-chon button[aria-pressed="true"]').waitFor();
+      // Nút vừa bấm lún xuống 98% rồi nảy lại (phản hồi khi bấm): đo khi nó đã đứng yên.
+      await k.p.mouse.move(0, 0);
+      await k.p.waitForFunction(() => document.querySelector(".mp-chon").getAnimations({ subtree: true }).length === 0);
       const sau = await doO();
       const bo = (o) => JSON.stringify({ ...o, mau: 0 });
       can(truoc.length === 3 && truoc.every((o, i) => o.rong === 32 && o.ten > o.hinh + 32 && bo(o) === bo(truoc[0]) && bo(o) === bo(sau[i])) && sau[0].mau !== sau[1].mau && truoc[0].mau === sau[1].mau && await tran(k.p) <= 0,
