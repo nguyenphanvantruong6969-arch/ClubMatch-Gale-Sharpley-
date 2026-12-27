@@ -54,7 +54,10 @@ const ghi = (t) => t.evaluate(() => {
     g.khung.push({ ts, cuon: scrollY, nut: nutChon(), lang: document.documentElement.lang, xem: document.documentElement.dataset.xem, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
     if (g.chay) requestAnimationFrame(vong);
   };
-  g.ten = khoi.map((e) => `${e.localName}.${e.className} «${e.textContent.slice(0, 40)}»`);
+  g.ten = khoi.map((e) => {
+    const chay = document.getAnimations().filter((a) => a.effect?.target?.contains?.(e)).map((a) => `${a.animationName ?? "khác"} ${a.playState} ${Math.round(a.currentTime)}`);
+    return `${e.localName}.${e.className}<${e.parentElement?.parentElement?.className}> «${e.textContent.slice(0, 40)}» [${chay.join("; ")}]`;
+  });
   requestAnimationFrame(vong);
   g.phong0 = performance.now();
 });
