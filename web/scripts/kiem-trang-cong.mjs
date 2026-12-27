@@ -335,6 +335,17 @@ async function bangTrinhDuyet() {
       await q.p.getByRole("button", { name: m.hocKy.chuDe.luu }).click();
       can(await q.p.getByText(m.hocKy.chiTiet.daLuuChuDe).first().waitFor({ timeout: 8000 }).then(() => true, () => false), `[${ten}] quản trị: lưu chủ đề báo xong`);
       await q.xong();
+      // BT18: hộp báo đứng đầu cột phụ (chỉ hiện khi máy thiếu cấu hình) có mép trên bằng mép trên thẻ chính.
+      if (rong >= 1024) {
+        const tv = await vao("admin.SETUP");
+        await tv.mo(`/a/${TRUONG}/thanh-vien`);
+        const lech = await tv.p.evaluate(() => {
+          const h = document.querySelector(".hai-cot > .cot-phu > .notice:first-child"), c = document.querySelector(".hai-cot > .cot-chinh");
+          return h && c ? Math.abs(h.getBoundingClientRect().top - c.getBoundingClientRect().top) : null;
+        });
+        can(lech === null || lech <= 1, `[${ten}] thành viên: hộp báo thẳng mép trên với thẻ chính (${lech === null ? "không có hộp" : lech})`);
+        await tv.xong();
+      }
       // Bản chạy thử công khai có một thanh nút dính đáy cùng kiểu (chỉ ở màn hẹp, sau bước đầu, khi hàng nút chính đã khuất).
       if (rong < 1024) {
         const d = await vao("student.OPEN", { traLoi: false });

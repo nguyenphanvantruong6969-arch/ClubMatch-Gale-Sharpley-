@@ -1246,7 +1246,6 @@
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
       "moNut": "Xem tiến độ",
-      "moTa": "Trang này chỉ cho biết học sinh đã nộp phiếu hay chưa, không hiện nguyện vọng.",
       "chuaMo": "Cổng đăng ký chưa mở nên chưa có số liệu.",
       "tong": "{nop}/{tong} học sinh đã nộp phiếu",
       "lop": "Lớp",
@@ -1261,7 +1260,6 @@
     "phanBo": {
       "tieuDe": "Xếp câu lạc bộ",
       "moNut": "Mở trang xếp",
-      "moTa": "Hãy xếp thử, so sánh các lần xếp rồi chọn một lần để công bố.",
       "chuaDenLuc": "Việc xếp chỗ chỉ thực hiện được sau khi đóng cổng đăng ký và trước khi công bố kết quả.",
       "daCongBo": "Kết quả đã được công bố nên không đổi lần xếp được nữa.",
       "hatGiong": "Hạt giống bốc thăm là {seed} và đã khoá cho cả học kỳ, nên cùng một dữ liệu luôn cho cùng một kết quả.",
@@ -1378,7 +1376,6 @@
         "bocTham": "Phải dùng đến bốc thăm: {v}",
         "nhoBocTham": "Vào câu lạc bộ nhờ bốc thăm: {v}"
       },
-      "giaiThichBocTham": "Bốc thăm chỉ dùng khi các học sinh bằng điểm và ngang ưu tiên. Số bốc thăm được khoá từ trước khi xếp, nên chạy lại vẫn cho cùng kết quả.",
       "theoHang": "Theo nguyện vọng",
       "theoBuoi": "Theo buổi",
       "theoLop": "Theo lớp",
@@ -1403,7 +1400,6 @@
     },
     "lich": {
       "tieuDe": "Lịch sinh hoạt câu lạc bộ",
-      "lede": "Sau khi công bố, học sinh và giáo viên có thể tải lịch này về điện thoại.",
       "lienKetMoTa": "Đặt ngày, thứ và giờ để học sinh và giáo viên thêm lịch vào Google Calendar, Apple Calendar hoặc Outlook.",
       "moTrang": "Đặt lịch sinh hoạt",
       "chuaCoBuoi": "Học kỳ chưa có buổi nào. Hãy thêm buổi ở trang học kỳ.",
@@ -1478,7 +1474,6 @@
     },
     "goiYChiTieu": {
       "tieuDe": "Gợi ý chỉ tiêu",
-      "lede": "Trang này gợi ý cách chuyển chỗ giữa các câu lạc bộ cho kỳ sau. Nhà trường là bên quyết định, và trang này không tự đổi số chỗ nào.",
       "lienKetMoTa": "Gợi ý chuyển chỗ giữa các câu lạc bộ cho kỳ sau, dựa trên nguyện vọng của kỳ này.",
       "moTrang": "Mở gợi ý chỉ tiêu",
       "chuaCongBo": "Gợi ý sẽ hiện ở đây sau khi công bố kết quả.",
@@ -2573,7 +2568,6 @@
     "dsTitle": "Danh sách học sinh",
     "dsDem": "{vao} trong {tong} học sinh đã đăng nhập.",
     "dsChuaCo": "Trường chưa nhập danh sách học sinh.",
-    "dsMoTa": "Học sinh có trong danh sách chỉ cần đăng nhập bằng đúng email đó, không cần mã mời hay chờ duyệt.",
     "dsNhapNut": "Nhập từ tệp CSV",
     "maTitle": "Mã mời",
     "maMoTa": "Người có trong danh sách hoặc dùng email của trường được vào ngay. Những người khác cần chờ duyệt.",
@@ -3626,7 +3620,6 @@
   },
   "bs4": {
     "tieuDe": "So sánh giữa các học kỳ",
-    "lede": "Đặt các học kỳ đã công bố cạnh nhau: tỉ lệ vào nguyện vọng 1, vào hai nguyện vọng đầu, chưa có chỗ, do bốc thăm quyết định, mức hài lòng, số khiếu nại và nhu cầu từng câu lạc bộ.",
     "lienKet": "So sánh giữa các học kỳ",
     "lienKetMoTa": "Xem các học kỳ đã công bố cạnh nhau, theo từng chỉ số.",
     "veHocKy": "Về danh sách học kỳ",
@@ -4111,7 +4104,7 @@
     "nutCapLaiLop": "Cấp lại cả lớp và tải PDF",
     "maHs": "Mã học sinh hoặc mã giáo viên",
     "nutCapLaiNguoi": "Cấp lại mã và tải PDF",
-    "chuaCauHinh": "Chưa phát mã được vì máy chủ thiếu khoá bí mật MA_DANG_NHAP_PEPPER.",
+    "chuaCauHinh": "Chưa phát được mã đăng nhập vì phần này chưa được cài đặt xong. Hãy liên hệ quản trị ClubMatch.",
     "pdf": {
       "tieuDe": "Mã đăng nhập ClubMatch",
       "lop": "Lớp",

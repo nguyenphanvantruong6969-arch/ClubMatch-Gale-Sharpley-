@@ -107,7 +107,6 @@ export default async function Page({ params, searchParams }: {
           <section className="section" aria-labelledby="ds">
             <h2 id="ds">{t.giu("dsTitle")}</h2>
             <p>{ds.ok && ds.data ? t.giu("dsDem", { tong: ds.data.tong, vao: ds.data.daVao }) : t.giu("dsChuaCo")}</p>
-            <p className="muted">{t.giu("dsMoTa")}</p>
             <p><LienKet className={coCho ? "link-btn" : "btn btn-primary"} href={hrefCong(locale, `/a/${org}/thanh-vien/nhap`)}>{t.giu("dsNhapNut")}</LienKet></p>
           </section>
         </div>

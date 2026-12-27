@@ -43,7 +43,6 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
       <div className="page-head">
         <p className="chi-in">{o.data.name}, {h.data.name}</p>
         <h1>{g.giu("tieuDe")}</h1>
-        <p className="lede">{g.giu("lede")}</p>
       </div>
       {!daCongBo ? <ThongBao loai="info" tieuDe={g.giu("chuaCongBo")} /> : (
         <Suspense fallback={<div className="gy"><p><DongCho dang viec={g("dangTinh")} /></p><Skeleton kieu="tieude" /><Skeleton kieu="the" dong={3} /></div>}>

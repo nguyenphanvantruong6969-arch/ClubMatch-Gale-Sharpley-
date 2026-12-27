@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — BT18 (web): bớt chữ giải thích ở trang quản trị
+
+- Bỏ bảy câu chỉ giải thích trang hay cách hệ thống chạy: gợi ý chỉ tiêu, lịch sinh hoạt, xếp thử, tiến độ nộp phiếu, so sánh học kỳ, giải thích bốc thăm ở trang công bằng, danh sách học sinh.
+- Giữ mọi câu nói hệ quả, hạn, cách nhập, riêng tư và chỗ trống. Trang nhật ký chưa đụng vì PR 266 đang viết lại.
+- Hộp báo thiếu cấu hình ở trang Thành viên nói bằng lời cho nhà trường, không còn nêu tên biến máy chủ; mép trên hộp bằng mép trên thẻ chính (`web/tests/bt18_hop_bao_cho_nha_truong.test.ts`).
+- `web/src/app/[locale]/a/[org]/…`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/gg1_b.test.ts`.
 ## 2026-12-27 — BT16 (web): sửa các chỗ còn sai luật mới L21, L22, L25
 
 - Trang chủ, điện thoại: tên cột trong bảng so sánh cả trường rút câu tiếng Anh còn «Fastest wins», hết dòng trống ở trang tiếng Việt; bảng kiểm chờ phần mô phỏng nạp xong rồi mới đo (`web/scripts/kiem-trang-cong.mjs`).

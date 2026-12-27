@@ -50,7 +50,6 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <h1>{t.giu("tienDo.tieuDe")}</h1>
         <p className="muted">{h.data.name}</p>
-        <p className="lede">{t.giu("tienDo.moTa")}</p>
       </div>
       {dangMo && <TienDoLive termId={term} />}
       <FlashView flash={flash} t={tt} coMa={coMa} />
