@@ -77,7 +77,7 @@ export function conLaiCauGiay(de: DeThi, lechMs: number, clientNowMs: number): n
 /** Số nhập cho câu điền số: chấp nhận dấu phẩy thập phân kiểu Việt ("3,5"); rỗng, chữ, vô cực -> null. */
 export function docSo(chuoi: string): number | null {
   const s = chuoi.trim().replace(",", ".");
-  if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) return null;
+  if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s)) return null;
   const v = Number(s);
   return Number.isFinite(v) ? v : null;
 }

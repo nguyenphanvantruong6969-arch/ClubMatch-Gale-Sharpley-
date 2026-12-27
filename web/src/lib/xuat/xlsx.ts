@@ -17,7 +17,7 @@ const chongCongThuc = (s: string) => (/^[=+\-@\t\u0000]/.test(s) ? `'${s}` : s);
 export function tenTrang(ten: string[]): string[] {
   const da = new Set<string>();
   return ten.map((t, i) => {
-    const goc = [...(t.replace(/[[\]:*?/\\]/g, " ").replace(XML_SAI, "").trim().replace(/^'+|'+$/g, "") || `Trang ${i + 1}`)];
+    const goc = [...(t.slice(0, 200).replace(/[[\]:*?/\\]/g, " ").replace(XML_SAI, "").trim().replace(/^'+|'+$/g, "") || `Trang ${i + 1}`)];
     let ra = goc.slice(0, 31).join("");
     for (let n = 2; da.has(ra.toLowerCase()); n++) ra = goc.slice(0, 31 - ` (${n})`.length).join("") + ` (${n})`;
     da.add(ra.toLowerCase());

@@ -6,6 +6,16 @@
 - Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
 - Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
+## 2026-12-27 — AV1 lô B (web): hàm Python đọc JSON chặt, báo lỗi không theo chuyển hướng
+
+- `web/api/*`: thân yêu cầu có khoá lặp, NaN hoặc Infinity bị từ chối; lời gọi PostHog của động cơ không đi theo chuyển hướng.
+- Bảng ASVS: 1.5.3 thành `dat`, ghi chú 15.3.2. Tests: `tests/test_av1_doc_json.py`.
+
+## 2026-12-27 — AV1 lô B (web): rà biểu thức chính quy
+
+- `web/tests/av1n_redos.test.ts` quét mọi mẫu bằng `recheck` (gói dev mới, ghim 4.5.0). Đổi vài mẫu bậc hai sang dạng tuyến tính (tên tệp, slug, ô số), thêm chặn độ dài email người nhận. Kết quả không đổi.
+- Bảng ASVS: 1.3.12 thành `dat`.
+
 ## 2026-12-27 — AV1 lô B (web): danh sách tên máy khi chuyển ra ngoài, tham số lặp
 
 - `lib/auth/dich_ngoai.ts`: đăng nhập ngoài và gắn Google chỉ chuyển tới `accounts.google.com`, `login.microsoftonline.com` hoặc máy chủ Neon Auth.

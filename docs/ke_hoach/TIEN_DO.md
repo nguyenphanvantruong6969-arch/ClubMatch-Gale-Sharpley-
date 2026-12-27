@@ -565,3 +565,5 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô D (web: ghi loại nhà cung cấp đăng nhập) | đang: PR mở | 2026-12-27 | web/src/app/api/auth/callback/route.ts | web/tests/dn1_dang_nhap.test.ts, tests/test_av1_jsonb_ok_truoc.py | |
 | AV1 lô B (web: test kiểm đầu vào) | đang: PR mở | 2026-12-27 | web/tests/av1l_dau_vao.test.ts, docs/bao_mat/ | web/tests/av1l_dau_vao.test.ts | |
 | AV1 lô B (web: tên máy chuyển hướng, tham số lặp) | đang: PR mở | 2026-12-27 | web/src/lib/auth/dich_ngoai.ts | web/tests/av1m_dich_va_tham_so.test.ts | |
+| AV1 lô B (web: rà ReDoS) | đang: PR mở | 2026-12-27 | web/tests/av1n_redos.test.ts, web/src/lib/ | web/tests/av1n_redos.test.ts | |
+| AV1 lô B (web: đọc JSON chặt) | đang: PR mở | 2026-12-27 | web/api/ | tests/test_av1_doc_json.py | |
