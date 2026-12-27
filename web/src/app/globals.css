@@ -738,6 +738,16 @@
   .seat-text { font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; color: var(--text-2); }
   .seat-bar { display: block; height: 0.25rem; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
   .seat-fill { display: block; height: 100%; background: var(--text-2); }
+  /* BS4: biểu đồ nhỏ so sánh học kỳ (thanh ngang HTML, chữ cỡ nhãn). Thanh mô phỏng gạch chéo, không chỉ đổi màu. */
+  .bs4-luoi { display: grid; gap: var(--s-lg); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .bs4-ve { margin: 0; display: grid; gap: var(--s-xs); }
+  .bs4-ve figcaption { font-weight: 600; }
+  .bs4-ve ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
+  .bs4-ve li { display: grid; grid-template-columns: minmax(0, 7rem) minmax(3rem, 1fr) auto; gap: var(--s-xs); align-items: center; font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; }
+  .bs4-nhan { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+  .bs4-ve .seat-bar { height: 0.5rem; }
+  .bs4-mo-phong { background: repeating-linear-gradient(45deg, var(--text-2) 0 3px, transparent 3px 6px); }
+  .bs4-hang-lien-ket { display: flex; flex-wrap: wrap; gap: var(--s-md); }
   .seat-over { background: var(--text); }
   .rank-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-sm); align-items: center; padding: var(--s-xs) var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); position: relative; }
   .rank-n { color: var(--action); font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
