@@ -10,6 +10,7 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
+import { docTen } from "@/lib/nhat_ky/de_doc";
 import { docBoLoc, docNhatKy, hrefTrang, kiemChuoi } from "@/lib/nhat_ky/nhat_ky";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 import { privateMetadata } from "@/lib/seo";
@@ -41,6 +42,7 @@ export default async function Page({ params, searchParams }: {
   const coKiem = sp.kiem === "chuoi";
   const [r, chuoi] = await Promise.all([docNhatKy(p.rest, o.data.id, loc), coKiem ? kiemChuoi(p.rest, o.data.id) : Promise.resolve(null)]);
   const goc = hrefCong(locale, `/a/${org}/nhat-ky`);
+  const ten = r.ok && r.data ? await docTen(p.rest, o.data.id, r.data.dong) : {};
   // Chưa kiểm: hàng "Kiểm tra nhật ký" đứng cùng dòng với bộ lọc; đã kiểm: kết quả hiện ở trên, không gấp.
   const nutKiem = !chuoi && (
     <div className="hang-gap-ds" id="chuoi-bam" style={{ flex: "1 1 16rem", marginBlockStart: "1.5rem" }}>
@@ -91,6 +93,7 @@ export default async function Page({ params, searchParams }: {
           hrefSau={hrefTrang(goc, loc, loc.trang + 1)}
           tx={t.long}
           coMa={(k) => t.has(k as never)}
+          ten={ten}
         />
       )}
     </div>

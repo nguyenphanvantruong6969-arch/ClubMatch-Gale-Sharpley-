@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường
+
+- Trang Nhật ký hiện tên người, câu lạc bộ, học kỳ thay cho mã; vai trò, trạng thái, giai đoạn thành chữ (VI và EN); giờ ISO thành giờ Việt Nam. Dòng tiêu đề nói rõ việc gì, với ai («Thêm thành viên: …»).
+- Ẩn cột nội bộ (mã dòng, mã trường, mã băm), cột trống và giờ trùng với giờ của chính mục đó.
+- Chỉ đổi cách hiện: dòng đã lưu trong `audit_log` và chuỗi băm không đổi. Không migration. Tên được đọc bằng đúng quyền của quản trị đang xem (RLS).
+- `web/src/lib/nhat_ky/de_doc.ts`, `web/src/components/nhat_ky/NhatKyBang.tsx`, `web/src/app/[locale]/a/[org]/nhat-ky/page.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/nhat_ky.test.ts`.
+
+## 2026-12-27 — BT6 (web): cổng quản trị dùng được hai bên trống trên màn rộng
+
+- Khung quản trị (đầu trang, thanh bên, nội dung, chân trang) rộng tối đa 90rem thay vì 72rem; thanh bên 14rem, cột phụ 18rem, khoảng cách giữa thanh bên, cột chính và cột phụ rộng hơn.
+- Trang một tấm (nhật ký, thành viên…) giữ tối đa 64rem, đứng sát trái để mép trái không đổi giữa các trang.
+- Địa chỉ email dài ở cột phụ xuống dòng, không còn tràn ra ngoài cột.
+- Chỉ CSS; khung rộng không đổi gì ở màn dưới 72rem và ngoài cổng quản trị. Không migration.
+- `web/src/app/globals.css`.
+
 ## 2026-12-27 — BT10 (web): học sinh có nút vào bằng mã
 
 - Logo lớn mở ra đúng một lần: trên điện thoại, đổi VI / EN không còn làm nhãn câu lạc bộ co lại rồi bật ra lần nữa.
