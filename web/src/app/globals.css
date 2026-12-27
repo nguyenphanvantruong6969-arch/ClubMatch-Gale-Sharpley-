@@ -199,6 +199,16 @@
     .khung-noi .bell-bar, .khung-noi .tab-cong, .khung-cong .co-thanh-ben { display: none; }
   }
 
+  /* BT5: trang giới thiệu sản phẩm. Mục là tên đậm và một câu, ngăn bằng vạch mảnh; không hộp, không hình trang trí. */
+  .gt-nut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-sm) var(--s-lg); }
+  .gt-nut a:not(.btn) { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+  .gt-ds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--s-lg); counter-reset: gt; }
+  .gt-ds li { display: grid; gap: var(--s-2xs); align-content: start; padding-block-start: var(--s-sm); border-block-start: 1px solid var(--border); }
+  .gt-ds h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
+  .gt-ds p { color: var(--text-2); }
+  .gt-ds.co-so li { counter-increment: gt; }
+  .gt-ds.co-so h3::before { content: counter(gt) ". "; color: var(--action); }
+
   /* ---------- Footer ---------- */
   /* BT4 (Truong, 2026-12-27, theo ảnh mẫu): dấu hiệu và một câu bên trái, các cột có tên, vạch mảnh, rồi dải đồi bằng màu của ClubMatch.
      Chữ chỉ nằm trên nền phẳng hoặc nền ấm rất nhạt; dải đồi nằm riêng bên dưới, không bao giờ chui sau chữ. */

@@ -18,6 +18,7 @@ const RONG = [360, 768, 1280];
 const LECH = 1; // px, sai số làm tròn
 /** [tên, địa chỉ VI, địa chỉ EN]: lấy từ src/i18n/routes.ts. */
 const CONG = [["home", "/", "/en"], ["how", "/cach-hoat-dong", "/en/how-it-works"], ["demo", "/demo", "/en/demo"], ["research", "/nghien-cuu", "/en/research"], ["faq", "/hoi-dap", "/en/faq"],
+  ["truong", "/cho-truong", "/en/for-schools"], ["hoc-sinh", "/cho-hoc-sinh", "/en/for-students"], ["bao-mat", "/du-lieu-va-bao-mat", "/en/security"],
   ["privacy", "/quyen-rieng-tu", "/en/privacy"], ["terms", "/dieu-khoan", "/en/terms"], ["contact", "/lien-he", "/en/contact"], ["sign-in", "/dang-nhap", "/en/sign-in"], ["vao", "/vao", "/en/vao"], ["404", "/khong-co-trang-nay", "/en/khong-co-trang-nay"]];
 /** Chỗ không thể đứng yên mà không cắt chữ hoặc để một khoảng trống xấu: [trang, bộ chọn, vì sao]. Thêm vào đây phải kèm lý do. */
 const NGOAI_LE = [];

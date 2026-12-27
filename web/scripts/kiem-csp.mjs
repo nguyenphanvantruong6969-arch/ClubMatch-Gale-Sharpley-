@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 
 const goc = process.argv[2] ?? "http://localhost:3000";
 const TRANG = [
-  "/", "/how-it-works", "/faq", "/research", "/privacy", "/terms", "/contact", "/register-school",
+  "/", "/how-it-works", "/for-schools", "/for-students", "/security", "/faq", "/research", "/privacy", "/terms", "/contact", "/register-school",
   "/sign-in", "/join", "/demo", "/consent", "/parent", "/notifications", "/a/khong-co", "/s/khong-co", "/t/khong-co",
   "/trang-khong-ton-tai",
 ];
