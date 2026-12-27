@@ -41,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const luc = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
   const tP = await getTranslations({ locale, namespace: "passkey" });
+  const tM = await getTranslations({ locale, namespace: "thanhVien" });
 
   // Đọc tên trường và học kỳ; đọc lỗi thì vẫn hiện trang với lối vào Học kỳ.
   let dsHocKy: { id: string; name: string; phase: GiaiDoan }[] | null = null;
@@ -212,25 +213,30 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             ) : null}
             <div className="hang-gap-ds">
               {ganDay.map((h) => (
-                <HangLienKet key={h.id} href={hrefCong(locale, `/a/${org}/hoc-ky/${h.id}`)} ten={h.name} tinhTrang={tGd.giu(h.phase as never)} />
+                <HangLienKet key={h.id} hinh="hocKy" href={hrefCong(locale, `/a/${org}/hoc-ky/${h.id}`)} ten={h.name} tinhTrang={tGd.giu(h.phase as never)} />
               ))}
               {/* Tiến độ của học kỳ cũ mở từ thẻ trong trang học kỳ đó. */}
-              {ganDay[0] && <HangLienKet href={hrefCong(locale, `/a/${org}/hoc-ky/${(hienTai ?? ganDay[0]).id}/tien-do`)} ten={t.giu("adminHome.tienDo")} />}
-              <HangLienKet href={hocKy} ten={dsHocKy && dsHocKy.length === 0 ? t.giu("adminHome.taoDau") : t.giu("adminHome.tatCa")} />
+              {ganDay[0] && <HangLienKet hinh="tienDo" href={hrefCong(locale, `/a/${org}/hoc-ky/${(hienTai ?? ganDay[0]).id}/tien-do`)} ten={t.giu("adminHome.tienDo")} />}
+              <HangLienKet hinh="danhSach" href={hocKy} ten={dsHocKy && dsHocKy.length === 0 ? t.giu("adminHome.taoDau") : t.giu("adminHome.tatCa")} />
             </div>
           </section>
-          <div className="hang-gap-ds">
-            <HangLienKet href={hrefCong(locale, `/a/${org}/nhat-ky`)} ten={tV.giu("nhatKy.tieuDe")} />
-            <HangLienKet href={hrefCong(locale, `/a/${org}/xoa-du-lieu`)} ten={tX.giu("tieuDe")} tinhTrang={tV.giu("xoaTt")} />
-            {passkeyBat() && <HangLienKet href={hrefCong(locale, `/a/${org}/passkey`)} ten={tP.giu("truong.tieuDe")} />}
-            {moKhoa.length > 0 && (
-              <HangGap nhom="qt" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
-                <ul>
-                  {moKhoa.map((k) => (<li key={k.id} className="muted">{tK.ghep((tK, l) => tK("dong", { luc: luc(k.mo_luc, l), ly_do: k.ly_do }))}</li>))}
-                </ul>
-              </HangGap>
-            )}
-          </div>
+          {/* BT2: nhóm có tên (V6); thành viên mở được cả khi năm bước đã xong; việc xoá dữ liệu đứng cuối (S9). */}
+          <section className="section" aria-labelledby="truong">
+            <h2 id="truong">{tW.giu("nhomTruong")}</h2>
+            <div className="hang-gap-ds">
+              <HangLienKet hinh="thanhVien" href={hrefCong(locale, `/a/${org}/thanh-vien`)} ten={tM.giu("title")} />
+              <HangLienKet hinh="nhatKy" href={hrefCong(locale, `/a/${org}/nhat-ky`)} ten={tV.giu("nhatKy.tieuDe")} />
+              {passkeyBat() && <HangLienKet hinh="passkey" href={hrefCong(locale, `/a/${org}/passkey`)} ten={tP.giu("truong.tieuDe")} />}
+              {moKhoa.length > 0 && (
+                <HangGap nhom="qt" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
+                  <ul>
+                    {moKhoa.map((k) => (<li key={k.id} className="muted">{tK.ghep((tK, l) => tK("dong", { luc: luc(k.mo_luc, l), ly_do: k.ly_do }))}</li>))}
+                  </ul>
+                </HangGap>
+              )}
+              <HangLienKet hinh="xoa" href={hrefCong(locale, `/a/${org}/xoa-du-lieu`)} ten={tX.giu("tieuDe")} tinhTrang={tV.giu("xoaTt")} />
+            </div>
+          </section>
           <p className="muted">{t.ghep((t) => `${t("account")}: ${user.email}`)}</p>
         </div>
       </div>

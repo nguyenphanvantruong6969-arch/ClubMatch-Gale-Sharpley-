@@ -59,7 +59,7 @@ export default async function Page({ params, searchParams }: {
               <h2 id="ds">{t.giu("admin.danhSach")}</h2>
               <div className="hang-gap-ds">
                 {dsHocKy.map((h) => (
-                  <HangLienKet key={h.id} href={hrefCong(locale, `/a/${org}/hoc-ky/${h.id}`)} ten={h.name} tinhTrang={t.giu(`giaiDoan.${h.phase}` as never)} />
+                  <HangLienKet key={h.id} hinh="hocKy" href={hrefCong(locale, `/a/${org}/hoc-ky/${h.id}`)} ten={h.name} tinhTrang={t.giu(`giaiDoan.${h.phase}` as never)} />
                 ))}
               </div>
             </section>
@@ -67,7 +67,7 @@ export default async function Page({ params, searchParams }: {
           <div className="cot-phu">
             <div className="hang-gap-ds">
               {dsHocKy.length > 1 && (
-                <HangLienKet href={hrefCong(locale, `/a/${org}/so-sanh`)} ten={tb.giu("lienKet")} />
+                <HangLienKet hinh="soSanh" href={hrefCong(locale, `/a/${org}/so-sanh`)} ten={tb.giu("lienKet")} />
               )}
               <HangGap nhom="hk" ten={t.giu("admin.taoTieuDe")}>
                 <form action={taoHocKy} className="form-grid">

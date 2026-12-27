@@ -107,7 +107,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       {tabs}
       <div className="page-head">
         <h1>{td.giu("title")}</h1>
-        <p className="lede">{td.giu("lede")}</p>
       </div>
       {viec && viec.thuThach.length > 0 && (
         <ViecCanLam
@@ -118,12 +117,14 @@ export default async function Page({ params }: { params: Promise<{ org: string }
         />
       )}
       {!ds.ok && <ThongBao loai="err" tieuDe={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], (k) => t.has(k as never)))} />}
-      {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx.giu("xem")}</LienKet></p>}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
       <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} nopLuc={d.nopLuc} />
       </TinNhanKhach>
       </div>
+      {/* BT2: câu lạc bộ phải thấy ngay trên điện thoại, nên hai dòng phụ đứng sau phiếu. */}
+      <p className="muted">{td.giu("lede")}</p>
+      {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx.giu("xem")}</LienKet></p>}
       <p className="muted">{td.doan((td) => <>{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></>)}</p>
     </div>
   );

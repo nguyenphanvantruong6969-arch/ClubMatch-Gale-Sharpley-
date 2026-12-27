@@ -88,11 +88,11 @@ export default async function Page({ params, searchParams }: {
   const thanhVien = Object.values(d.soThanhVienNhom).reduce((a, n) => a + n, 0);
   const trang = (duong: string) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/${duong}`);
   // Chỉ trang dùng được ở giai đoạn này; trang của giai đoạn đang chạy đứng đầu.
-  const lkTienDo = tu("OPEN") ? <HangLienKet key="td" href={trang("tien-do")} ten={t.giu("tienDo.tieuDe")} /> : null;
-  const lkPhanBo = tu("CLOSED") ? <HangLienKet key="pb" href={trang("phan-bo")} ten={t.giu("phanBo.tieuDe")} /> : null;
+  const lkTienDo = tu("OPEN") ? <HangLienKet key="td" hinh="tienDo" href={trang("tien-do")} ten={t.giu("tienDo.tieuDe")} /> : null;
+  const lkPhanBo = tu("CLOSED") ? <HangLienKet key="pb" hinh="phanBo" href={trang("phan-bo")} ten={t.giu("phanBo.tieuDe")} /> : null;
   const lkXuat = tu("OPEN") ? (
     <div key="xuat">
-      <HangLienKet href={`/api/hoc-ky/${term}/so-nhap`} ten={t.giu("chiTiet.xuatNut")} tinhTrang={t.giu("chiTiet.xuatTt")} />
+      <HangLienKet hinh="taiVe" href={`/api/hoc-ky/${term}/so-nhap`} ten={t.giu("chiTiet.xuatNut")} tinhTrang={t.giu("chiTiet.xuatTt")} />
       {hocKy.phase === "OPEN" && <ThongBao loai="info" tieuDe={t.giu("chiTiet.xuatCanhBao")} />}
     </div>
   ) : null;
@@ -172,15 +172,31 @@ export default async function Page({ params, searchParams }: {
         </div>
 
         <div className="cot-phu">
-          {(tu("OPEN") || coXemTruoc) && (
-            <div className="hang-gap-ds" id="xuat">
-              {lienKet}
-              {tu("ALLOCATED") && (
-                <HangGap nhom="hk" ten={t.giu("chiTiet.nghienCuuTieuDe")} tinhTrang={t.giu("chiTiet.nghienCuuTt")}>
-                  <p className="muted">{t.giu("chiTiet.nghienCuuMoTa")}</p>
-                  <div className="row-actions"><a className="link-btn" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t.giu("chiTiet.nghienCuuNut")}</a></div>
-                </HangGap>
-              )}
+          {/* Chưa có buổi nào: thêm buổi là việc đang làm, không gấp. */}
+          {d.buoi.length === 0 && sanSangSoanBuoi && (
+            <section className="section" id="buoi" aria-labelledby="buoi-td">
+              <h2 id="buoi-td">{t.giu("chiTiet.buoiThem")}</h2>
+              {formBuoi}
+            </section>
+          )}
+          {/* BT2: mỗi nhóm một tên (V6): nơi để xem và tải, rồi phần thiết lập. */}
+          {tu("OPEN") && (
+            <section className="section" aria-labelledby="theo-doi">
+              <h2 id="theo-doi">{t.giu("chiTiet.nhomTheoDoi")}</h2>
+              <div className="hang-gap-ds" id="xuat">
+                {lienKet}
+                {tu("ALLOCATED") && (
+                  <HangGap nhom="hk" ten={t.giu("chiTiet.nghienCuuTieuDe")} tinhTrang={t.giu("chiTiet.nghienCuuTt")}>
+                    <p className="muted">{t.giu("chiTiet.nghienCuuMoTa")}</p>
+                    <div className="row-actions"><a className="link-btn" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t.giu("chiTiet.nghienCuuNut")}</a></div>
+                  </HangGap>
+                )}
+              </div>
+            </section>
+          )}
+          <section className="section" aria-labelledby="thiet-lap">
+            <h2 id="thiet-lap">{t.giu("chiTiet.nhomThietLap")}</h2>
+            <div className="hang-gap-ds">
               {coXemTruoc && (
                 <HangGap nhom="hk" ten={t.giu("chiTiet.xtTieuDe")}
                   tinhTrang={t.ghep((t) => `${t(dangBat ? "chiTiet.xtDangBat" : "chiTiet.xtDangTat")}${d.clb.length > 0 && thieuGt ? ` ${t("chiTiet.xtThieu", { n: thieuGt })}` : ""}`)}>
@@ -192,15 +208,7 @@ export default async function Page({ params, searchParams }: {
                 </HangGap>
               )}
             </div>
-          )}
-
-          {d.buoi.length === 0 && sanSangSoanBuoi ? (
-            // Chưa có buổi nào: thêm buổi là việc đang làm, không gấp.
-            <section className="section" id="buoi" aria-labelledby="buoi-td">
-              <h2 id="buoi-td">{t.giu("chiTiet.buoiThem")}</h2>
-              {formBuoi}
-            </section>
-          ) : (
+            {!(d.buoi.length === 0 && sanSangSoanBuoi) && (
             <div className="hang-gap-ds" id="buoi">
               <HangGap nhom="hk" ten={t.giu("chiTiet.buoiTieuDe")} tinhTrang={d.buoi.length === 0 ? t.giu("chiTiet.buoiChuaCo") : d.buoi.map((b) => b.label).join(", ")}>
                 {d.buoi.length > 0 && (
@@ -240,8 +248,7 @@ export default async function Page({ params, searchParams }: {
                 ) : <p className="muted">{t.giu("chiTiet.buoiKhoa")}</p>}
               </HangGap>
             </div>
-          )}
-
+            )}
           {nhomTt.map((x, i) => x.loai !== "giu" && x.loai !== "chua_gan" && (
             <ThongBao key={d.nhom[i].id} loai="info" tieuDe={t.giu("chiTiet.nhomDongTd", { ten: d.nhom[i].name, clb: x.clb })} muc={[t.giu("chiTiet.nhomNhieuHonCho", { clb: x.clb, cho: x.cho })]} />
           ))}
@@ -315,6 +322,7 @@ export default async function Page({ params, searchParams }: {
               ) : <p className="muted">{t.giu("chiTiet.nhomKhoa")}</p>}
             </HangGap>
           </div>
+          </section>
         </div>
         <div className="cot-duoi">
           <section className="section" aria-labelledby="clb">

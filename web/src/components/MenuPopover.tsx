@@ -30,7 +30,7 @@ export default function MenuPopover() {
         <span className="menu-label">{t.giu("menu")}</span>
       </button>
       <nav id="site-menu" ref={pop} popover="auto" className="menu-pop" aria-label={t("label")}>
-        <NavLinks />
+        <NavLinks coHinh />
         <TaiKhoanNav kieu="menu" />
         <div className="menu-caidat">
           <div className="menu-hang"><span>{tc.giu("nhan")}</span><ChuyenCheDo /></div>

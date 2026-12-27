@@ -63,7 +63,7 @@ export default async function Page({ params, searchParams }: {
   const r = await docKetQuaCuaToi(p.rest, o.data.id);
   if (!r.ok) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], (k) => h.has(k as never)))} />;
   const ve = <LienKet className="crumb" href={hrefCong(locale, `/s/${org}`)}>← {t.giu("veCong")}</LienKet>;
-  const hangPhuHuynh = <HangLienKet href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t.giu("phuHuynh.tieuDe")} />;
+  const hangPhuHuynh = <HangLienKet hinh="phuHuynh" href={hrefCong(locale, `/s/${org}/phu-huynh`)} ten={t.giu("phuHuynh.tieuDe")} />;
   if (!r.data) {
     return (
       <div className="wrap page portal">
@@ -232,7 +232,7 @@ export default async function Page({ params, searchParams }: {
           </div>
           <div className="hang-gap-ds no-print">
             {hangPhuHuynh}
-            <HangLienKet href={hrefCong(locale, `/s/${org}/phieu`)} ten={lk.giu("phieu")} />
+            <HangLienKet hinh="phieu" href={hrefCong(locale, `/s/${org}/phieu`)} ten={lk.giu("phieu")} />
             <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} hang />
           </div>
         </div>

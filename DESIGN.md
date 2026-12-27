@@ -749,6 +749,9 @@ These sites serve people who return every day. A student opens ClubMatch once or
 **Not copied, on purpose:** grey text below 4.5:1 (Aave: 3.94:1), 11 px headings in capitals, pills, names cut short, trend lines or rankings of clubs (they push students toward the crowd instead of their own
 order), a side menu for students, a dark or gradient banner, headlines that fade in late, promotion cards.
 
+**Where the destination icons are (BT2).** Portal tabs, link rows, the menu on phones and the three ways in on the home page. Path data is in
+`web/src/lib/giao_dien/hinh_di.ts` (regular, plus fill for the current tab), one picture for one destination. A bar with three tabs drops its pictures below 26rem.
+
 **Where no icon goes.** The benefit boxes on the home page stay without icons (PX14), and "no identical icon-card grids" (section 6) stands. Club tiles are the one exception, because clubs to choose from are truly
 equal (H10).
 

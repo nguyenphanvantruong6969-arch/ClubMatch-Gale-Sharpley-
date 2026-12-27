@@ -524,9 +524,19 @@
     color: var(--text-2); font-weight: 500; text-decoration: none; border-block-end: 3px solid transparent;
   }
   .portal-tabs a:hover { color: var(--text); }
+  /* BT2: hình của nơi đi tới đứng trước chữ, mờ hơn chữ (V4); đất nung là mục đang xem (V9). */
+  .portal-tabs a, .co-hinh-di { gap: var(--s-xs); }
+  .hinh-di { display: block; inline-size: 1.25rem; block-size: 1.25rem; flex: none; color: var(--text-2); }
+  .co-hinh-di { display: inline-flex; align-items: center; }
+  .portal-tabs a[aria-current="page"] .hinh-di, .menu-pop .nav-link[aria-current="page"] .hinh-di { color: var(--action); }
+  .menu-pop .nav-link { gap: var(--s-sm); align-items: center; }
+  .check-row .co-hinh-di { align-items: baseline; }
+  .check-row .co-hinh-di .hinh-di { align-self: center; }
   .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; border-block-end-color: var(--action); }
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
-  @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); } }
+  @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } }
+  /* Ba mục không đủ chỗ cho hình ở điện thoại: bỏ hình, giữ chữ trên một hàng (V1 cho phép chữ không hình). */
+  @media (max-width: 26rem) { .portal-tabs:has(> a:nth-child(3)) .hinh-di { display: none; } }
   /* Menu nhảy trong trang học kỳ (UI4). */
   .crumb { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
@@ -616,6 +626,8 @@
   .gv-lk { display: flex; flex-wrap: wrap; gap: 0 var(--s-sm); }
   @media (min-width: 40rem) { .gv-lk { column-gap: var(--s-md); } }
   .gv-lk a:not(.btn) { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+  .gv-loi a.cham { gap: var(--s-xs); }
+  @media (max-width: 39.99rem) { .gv-loi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .gv-lk a.cham { color: var(--text-2); } /* PC1: liên kết phụ để chữ mờ, «Điểm danh» nổi lên */
   /* Liên kết và phiếu đang gấp chung một hàng; phiếu mở thì xuống hàng riêng. Phiếu ít dùng nên chữ nhẹ. */
   .gv-cuoi { display: flex; flex-wrap: wrap; column-gap: var(--s-md); align-items: center; }
@@ -878,6 +890,9 @@
   .hang-lk::after { content: ""; position: absolute; inset-inline-end: 0.15rem; inset-block-start: calc(50% - 0.25rem); inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
   .hang-gap-ds > :is(.hang-lk, div):not(:last-child) { border-block-end: 1px solid var(--border); }
   .hang-gap-ds:empty { display: none; }
+  /* BT2 (V7, S5): ở cột phụ hẹp, tình trạng luôn nằm dưới tên và thẳng mép với tên. */
+  .cot-phu .hang-lk > .hang-gap-tt, .cot-phu .hang-gap > summary > .hang-gap-tt { flex-basis: 100%; text-align: start; }
+  .cot-phu .co-hinh-di + .hang-gap-tt { padding-inline-start: calc(1.25rem + var(--s-xs)); }
   /* GG1-a: một câu lạc bộ một hàng số liệu; việc sửa gấp ở cuối hàng, mở ra thì chiếm cả hàng. */
   .clb-ds { list-style: none; margin: 0; padding: 0; }
   /* BT1: chọn chủ đề. Trong form giới thiệu là một ô; ở trang học kỳ mỗi câu lạc bộ một hàng, tên bên trái, ô chọn thẳng cột bên phải. */

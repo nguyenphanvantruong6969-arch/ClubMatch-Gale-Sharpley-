@@ -880,7 +880,9 @@
       "nhomViDu": "Ví dụ: Đội tuyển Toán",
       "clbViDu": "Ví dụ: Bóng rổ",
       "daDongPhien": "Đã đóng {so} phiên đăng nhập.",
-      "daLuuChuDe": "Đã lưu chủ đề của các câu lạc bộ. Học sinh thấy hình mới khi mở lại trang."
+      "daLuuChuDe": "Đã lưu chủ đề của các câu lạc bộ. Học sinh thấy hình mới khi mở lại trang.",
+      "nhomTheoDoi": "Theo dõi",
+      "nhomThietLap": "Thiết lập"
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1249,13 +1251,15 @@
       "khongGioiHan": "Không giới hạn",
       "phanTram": "{n} ({pt})",
       "soDong": "{n} lượt xếp",
-      "moDanhSach": "Danh sách câu lạc bộ và lớp",
+      "moDanhSach": "Danh sách câu lạc bộ",
       "tuKiem": "Trang tự kiểm công khai",
       "doiLan": "{n} lượt đổi chỗ so với lần trước",
       "sauCongBo": "Sau công bố",
       "chuanBi": "Chuẩn bị công bố",
       "taiLieu": "Tài liệu",
-      "theoClbTt": "{n} câu lạc bộ"
+      "theoClbTt": "{n} câu lạc bộ",
+      "nhomCho": "Chỗ trong câu lạc bộ",
+      "nhomHoatDong": "Hoạt động"
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
@@ -2000,7 +2004,8 @@
         "nopTren": "{nop} / {tong}",
         "chuaXepLop": "Chưa xếp lớp",
         "them": "Thêm {n} lớp"
-      }
+      },
+      "nhomTruong": "Trường"
     },
     "xoaTt": "xoá hẳn sau 30 ngày",
     "moKhoaTt": "{n} lần",
@@ -2019,7 +2024,7 @@
     },
     "qt": {
       "hocKy": "Học kỳ",
-      "tienDo": "Tiến độ"
+      "tienDo": "Tiến độ đăng ký"
     }
   },
   "dangKy": {
@@ -3446,7 +3451,7 @@
   "bs4": {
     "tieuDe": "So sánh giữa các học kỳ",
     "lede": "Đặt các học kỳ đã công bố cạnh nhau: tỉ lệ vào nguyện vọng 1, vào hai nguyện vọng đầu, chưa có chỗ, do bốc thăm quyết định, mức hài lòng, số khiếu nại và nhu cầu từng câu lạc bộ.",
-    "lienKet": "So sánh các học kỳ",
+    "lienKet": "So sánh giữa các học kỳ",
     "lienKetMoTa": "Xem các học kỳ đã công bố cạnh nhau, theo từng chỉ số.",
     "veHocKy": "Về danh sách học kỳ",
     "moPhong": "mô phỏng",
@@ -3552,7 +3557,7 @@
     "admin": {
       "tieuDe": "Vòng 2 cho học sinh chưa có câu lạc bộ",
       "moTa": "Vòng 2 dùng lại số bốc thăm và điểm của vòng 1. Các chỗ đã xếp ở vòng 1 được giữ nguyên.",
-      "moTrang": "Vòng 2 cho học sinh chưa có chỗ",
+      "moTrang": "Vòng 2 cho học sinh chưa có câu lạc bộ",
       "sauCongBo": "Vòng 2 chỉ mở được sau khi công bố kết quả vòng 1.",
       "trangThai": "Trạng thái",
       "tt": {
@@ -3592,7 +3597,7 @@
       "doiClb": {
         "tieuDe": "Cơ hội thứ hai: đổi sang câu lạc bộ còn chỗ",
         "moTa": "Học sinh đã có câu lạc bộ có thể xin đổi sang câu lạc bộ còn chỗ, và không ai bị mất chỗ đang có. Câu lạc bộ còn danh sách chờ thì chưa nhận, vì danh sách chờ được xét trước.",
-        "moTrang": "Cơ hội thứ hai để đổi câu lạc bộ",
+        "moTrang": "Cơ hội thứ hai: đổi sang câu lạc bộ còn chỗ",
         "chiTheoDoi": "Cơ hội thứ hai chỉ chạy ở giai đoạn theo dõi, từ ngày 14 đến hết ngày 17 sau khi công bố.",
         "moc": "Có thể mở từ {mo} và phải đóng trước {dong}. Kết quả cần được công bố trước {ks}, khi khảo sát tuần 3 mở.",
         "chuaCongBo": "Học kỳ chưa công bố kết quả nên chưa xác định được ngày mở.",
@@ -3856,8 +3861,8 @@
     },
     "lienKet": {
       "bienBan": "Biên bản bốc thăm",
-      "baoCao": "Báo cáo tổng hợp",
-      "phieu": "Phiếu giải trình"
+      "baoCao": "Báo cáo tổng hợp học kỳ",
+      "phieu": "Phiếu giải trình kết quả"
     }
   },
   "xoaDuLieu": {
