@@ -60,11 +60,22 @@ describe("PC1: phân cấp chữ", () => {
 
   it("hạn đăng ký là sự kiện chính: mực, đậm, cỡ số liệu, không mờ và không đỏ", () => {
     const form = doc("src/components/dang_ky/DangKyForm.tsx");
-    expect(form).toMatch(/className="reg-han">\{t\.ghep\(\(t\) => `\$\{t\("han"/);
-    const han = luat(".reg-han");
+    expect(form).toMatch(/className="han">\{t\.ghep\(\(t\) => `\$\{t\("han"/);
+    const han = luat(".han");
     expect(han).toMatch(/font-size:\s*var\(--fs-figure\)/);
     expect(han).toMatch(/font-weight:\s*600/);
     expect(han).toMatch(/color:\s*var\(--text\)/);
+  });
+
+  it("H6: hạn chót của học sinh không nằm trong chữ mờ", () => {
+    for (const p of ["src/components/viec_can_lam/ViecCanLam.tsx", "src/app/[locale]/s/[org]/vong-2/page.tsx", "src/app/[locale]/s/[org]/khao-sat/page.tsx"]) {
+      expect(doc(p), p).not.toMatch(/className="muted">\{(han\}|[^\n]*"(hanNop|hanDong|quaHan)")/);
+    }
+  });
+
+  it("L18: khung chờ giữ đúng chiều cao một dòng tên trang", () => {
+    expect(doc("src/components/trang/KhungCho.css")).toContain("min-block-size: calc(var(--fs-page) * 1.12)");
+    expect(doc("src/components/trang/KhungCho.tsx")).toContain('khoa.endsWith("diem-danh/*") ? " dau-gon"');
   });
 
   it("chuông không tự kẻ một dải trống đầu trang", () => {

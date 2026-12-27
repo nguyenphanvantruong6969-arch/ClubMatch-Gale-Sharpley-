@@ -68,7 +68,7 @@ export default async function Page({ params, searchParams }: {
       {d.clb.length === 0 && d.trang_thai !== "chua_cong_bo" && <p className="muted">{t.giu("khongCoClb")}</p>}
       {d.trang_thai === "dang_mo" && (
         <>
-          <p className="muted">{t.ghep((t, l) => t("hanDong", { ngay: ngay(d.dong, l) }))}</p>
+          <p className="han">{t.ghep((t, l) => t("hanDong", { ngay: ngay(d.dong, l) }))}</p>
           <div className="d-luoi">
           {d.clb.map((c) => (
             <KhaoSatForm key={c.club_id} chinh={c.club_id === (d.clb.find((x) => !x.da_tra_loi) ?? d.clb[0]).club_id} locale={locale} org={org} termId={hk.data!.id} clb={c}
