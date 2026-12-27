@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — PC1 (web): phân cấp chữ
+
+- Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
+- Tệp: `web/src/app/tokens.css`, `web/src/app/globals.css`, `web/src/components/trang/KhungCho.{css,tsx}`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, trang `vong-2` và `khao-sat` của học sinh, `DESIGN.md`. Tests: `web/tests/pc1_phan_cap.test.ts`.
+
 ## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
 
 - `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3, 6.8.1, 9.2.4, 10.5.3 thành `nha_cung_cap`; 9.2.3, 10.3.1 ghi rõ Data API chưa đặt aud.
