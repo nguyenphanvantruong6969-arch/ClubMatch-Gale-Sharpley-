@@ -47,7 +47,23 @@
       "/privacy": "Quyền riêng tư",
       "/terms": "Điều khoản",
       "/contact": "Liên hệ",
-      "/research": "Nghiên cứu"
+      "/research": "Nghiên cứu",
+      "/how-it-works": "Cách hoạt động",
+      "/demo": "Chạy thử",
+      "/faq": "Hỏi đáp",
+      "/sign-in": "Đăng nhập",
+      "/vao": "Vào bằng mã cá nhân",
+      "/parent": "Trang phụ huynh",
+      "/register-school": "Đăng ký trường mới",
+      "/for-schools": "Dành cho trường",
+      "/for-students": "Dành cho học sinh",
+      "/security": "Dữ liệu và bảo mật"
+    },
+    "cot": {
+      "timHieu": "Tìm hiểu",
+      "vao": "Vào hệ thống",
+      "duAn": "Dự án",
+      "phapLy": "Pháp lý"
     }
   },
   "meta": {
@@ -146,6 +162,18 @@
     "/self-check/[term]": {
       "title": "Tự kiểm kết quả bốc thăm",
       "description": "Kiểm tra số bốc thăm có bị đổi không và chạy lại thuật toán xếp câu lạc bộ của một học kỳ."
+    },
+    "/for-schools": {
+      "title": "Dành cho trường",
+      "description": "Trường được gì và bắt đầu dùng ClubMatch thế nào."
+    },
+    "/for-students": {
+      "title": "Dành cho học sinh",
+      "description": "Vào ClubMatch, xếp nguyện vọng và đọc kết quả."
+    },
+    "/security": {
+      "title": "Dữ liệu và bảo mật",
+      "description": "ClubMatch giữ gì, ai xem được và được bảo vệ thế nào."
     }
   },
   "notFound": {
@@ -4434,5 +4462,201 @@
     },
     "veTruong": "Thêm hay xác nhận passkey ở trang này chưa đổi gì cho trường. Để bật yêu cầu, quay lại chọn nhóm rồi bấm Lưu.",
     "veTruongNut": "Quay lại Bước xác nhận thứ hai"
+  },
+  "gioiThieu": {
+    "truong": {
+      "lede": "Xếp cả trường vào câu lạc bộ trong một lần sau hạn đăng ký, và mỗi kết quả đều có lý do.",
+      "phan": [
+        {
+          "ten": "Trường được gì",
+          "muc": [
+            {
+              "ten": "Không cần nhanh tay",
+              "noiDung": "Nộp sớm hay muộn trong hạn đều được xét như nhau."
+            },
+            {
+              "ten": "Kết quả có lý do",
+              "noiDung": "Học sinh biết lý do được vào câu lạc bộ đó."
+            },
+            {
+              "ten": "Theo dõi từng lớp",
+              "noiDung": "Giáo viên thấy số phiếu của từng lớp để nhắc trước hạn."
+            },
+            {
+              "ten": "Danh sách chờ",
+              "noiDung": "Có chỗ trống thì học sinh đứng đầu được mời và có hai ngày để nhận."
+            },
+            {
+              "ten": "Bốc thăm kiểm lại được",
+              "noiDung": "Ai cũng kiểm tra được số bốc thăm có bị thay hay không."
+            }
+          ],
+          "ghiChu": "Có cả bản chạy trên máy Windows, không cần mạng."
+        },
+        {
+          "ten": "Bắt đầu thế nào",
+          "muc": [
+            {
+              "ten": "Gửi thông tin trường",
+              "noiDung": "Đăng nhập rồi điền tên trường, tỉnh và vai trò của người gửi."
+            },
+            {
+              "ten": "Chờ duyệt",
+              "noiDung": "ClubMatch kiểm tra trường và trả lời trong mục Thông báo."
+            },
+            {
+              "ten": "Ký thoả thuận dữ liệu",
+              "noiDung": "Người gửi thành quản trị của trường và ký thoả thuận."
+            },
+            {
+              "ten": "Mở học kỳ",
+              "noiDung": "Mời giáo viên, học sinh rồi mở học kỳ đầu tiên."
+            }
+          ]
+        }
+      ]
+    },
+    "hocSinh": {
+      "lede": "Xếp các câu lạc bộ đúng theo sở thích, rồi nhận kết quả kèm lý do.",
+      "phan": [
+        {
+          "ten": "Vào bằng cách nào",
+          "muc": [
+            {
+              "ten": "Mã cá nhân",
+              "noiDung": "Gõ mã trên phiếu trường phát, hoặc quét QR. Không cần email."
+            },
+            {
+              "ten": "Mã mời của trường",
+              "noiDung": "Đăng nhập bằng email, nhập mã mời rồi chờ trường duyệt."
+            }
+          ]
+        },
+        {
+          "ten": "Đăng ký",
+          "muc": [
+            {
+              "ten": "Chọn và xếp thứ tự",
+              "noiDung": "Thích nhất đứng đầu. Xếp đúng sở thích thật là cách có lợi nhất."
+            },
+            {
+              "ten": "Gắn huy chương",
+              "noiDung": "Mỗi buổi có huy chương vàng, bạc, đồng cho những câu lạc bộ quan trọng hơn."
+            },
+            {
+              "ten": "Làm thử thách",
+              "noiDung": "Chỉ câu lạc bộ chọn lọc mới có bài thử ngắn."
+            },
+            {
+              "ten": "Chờ đóng cổng",
+              "noiDung": "Phiếu sửa được đến khi đóng cổng. Nộp sớm hay muộn không khác nhau."
+            }
+          ]
+        },
+        {
+          "ten": "Khi có kết quả",
+          "muc": [
+            {
+              "ten": "Lý do",
+              "noiDung": "Trang kết quả ghi câu lạc bộ được vào, là nguyện vọng số mấy, và vì sao."
+            },
+            {
+              "ten": "Báo sai dữ liệu",
+              "noiDung": "Khi trường mở nhận, học sinh có ba ngày để báo điểm hoặc phiếu bị ghi sai."
+            },
+            {
+              "ten": "Phụ huynh",
+              "noiDung": "Phụ huynh đã liên kết xem được kết quả và không sửa được gì."
+            },
+            {
+              "ten": "Không kịp đăng ký",
+              "noiDung": "Học sinh được xếp vào câu lạc bộ tự do còn ít người nhất của buổi đó, và được báo."
+            }
+          ]
+        }
+      ]
+    },
+    "anToan": {
+      "lede": "ClubMatch giữ những dữ liệu gì, ai xem được, và trường hay gia đình làm được gì với dữ liệu đó.",
+      "phan": [
+        {
+          "ten": "Giữ những gì",
+          "muc": [
+            {
+              "ten": "Để xếp câu lạc bộ",
+              "noiDung": "Họ tên, lớp, email trường cấp, nguyện vọng, huy chương, điểm thử thách, kết quả, số bốc thăm và điểm danh."
+            },
+            {
+              "ten": "Không hỏi",
+              "noiDung": "Không hỏi số điện thoại hay ngày sinh đầy đủ của học sinh."
+            },
+            {
+              "ten": "Nơi lưu",
+              "noiDung": "Máy chủ cơ sở dữ liệu đặt ở Singapore."
+            }
+          ]
+        },
+        {
+          "ten": "Ai xem được",
+          "muc": [
+            {
+              "ten": "Học sinh",
+              "noiDung": "Chỉ dữ liệu của bản thân."
+            },
+            {
+              "ten": "Phụ huynh đã liên kết",
+              "noiDung": "Dữ liệu của học sinh đã liên kết, chỉ xem."
+            },
+            {
+              "ten": "Giáo viên phụ trách",
+              "noiDung": "Câu lạc bộ đang phụ trách."
+            },
+            {
+              "ten": "Quản trị trường",
+              "noiDung": "Dữ liệu của trường đang quản trị."
+            }
+          ]
+        },
+        {
+          "ten": "Bảo vệ thế nào",
+          "muc": [
+            {
+              "ten": "Kiểm quyền ở cơ sở dữ liệu",
+              "noiDung": "Cơ sở dữ liệu tự kiểm ai được đọc từng dòng, không chỉ dựa vào giao diện."
+            },
+            {
+              "ten": "Phiên đăng nhập",
+              "noiDung": "Người có tài khoản email xem được nơi đang đăng nhập và đóng phiên."
+            },
+            {
+              "ten": "Bước xác nhận thứ hai",
+              "noiDung": "Trường có thể yêu cầu quản trị và giáo viên xác nhận thêm bằng passkey."
+            },
+            {
+              "ten": "Nhật ký thao tác",
+              "noiDung": "Quản trị trường xem được ai đã thay đổi gì."
+            }
+          ]
+        },
+        {
+          "ten": "Lựa chọn về dữ liệu",
+          "muc": [
+            {
+              "ten": "Xoá dữ liệu",
+              "noiDung": "Trường gửi yêu cầu xoá: học sinh rời mọi danh sách ngay, dữ liệu bị xoá hẳn sau 30 ngày, trong thời gian đó huỷ được."
+            },
+            {
+              "ten": "Kết quả đã xếp",
+              "noiDung": "Được giữ để kiểm tra công bằng, nhưng không còn tên."
+            },
+            {
+              "ten": "Phân tích truy cập",
+              "noiDung": "Chỉ chạy sau khi người dùng đồng ý. Không có quảng cáo."
+            }
+          ],
+          "ghiChu": "Đầy đủ ở bản nháp Quyền riêng tư, đang chờ rà soát pháp lý."
+        }
+      ]
+    }
   }
 }

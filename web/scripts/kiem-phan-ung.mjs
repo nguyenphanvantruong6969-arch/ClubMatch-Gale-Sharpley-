@@ -11,7 +11,7 @@ const ts = process.argv.slice(2);
 const goc = ts.find((t) => t.startsWith("http"));
 const soi = ts.includes("--soi") ? resolve(ts[ts.indexOf("--soi") + 1]) : null;
 const TRAN = 100;
-const TRANG = ["/", "/how-it-works", "/faq", "/demo", "/sign-in", "/join", "/register-school", "/contact"];
+const TRANG = ["/", "/how-it-works", "/for-schools", "/for-students", "/security", "/faq", "/demo", "/sign-in", "/join", "/register-school", "/contact"];
 const BAM_DUOC = 'a[href], button, summary, [role="option"], label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))';
 
 const may = process.env.CHROMIUM ?? (existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : undefined);

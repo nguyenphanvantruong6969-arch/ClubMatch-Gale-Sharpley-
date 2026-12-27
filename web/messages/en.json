@@ -47,7 +47,23 @@
       "/privacy": "Privacy",
       "/terms": "Terms",
       "/contact": "Contact",
-      "/research": "Research"
+      "/research": "Research",
+      "/how-it-works": "How it works",
+      "/demo": "Try the demo",
+      "/faq": "FAQ",
+      "/sign-in": "Sign in",
+      "/vao": "Sign in with a personal code",
+      "/parent": "Parent page",
+      "/register-school": "Register a new school",
+      "/for-schools": "For schools",
+      "/for-students": "For students",
+      "/security": "Data and security"
+    },
+    "cot": {
+      "timHieu": "Learn",
+      "vao": "Get in",
+      "duAn": "Project",
+      "phapLy": "Legal"
     }
   },
   "meta": {
@@ -146,6 +162,18 @@
     "/self-check/[term]": {
       "title": "Check the lottery yourself",
       "description": "Check that the lottery was not changed, and rerun a term's club allocation."
+    },
+    "/for-schools": {
+      "title": "For schools",
+      "description": "What a school gets and how to start using ClubMatch."
+    },
+    "/for-students": {
+      "title": "For students",
+      "description": "Get in, rank clubs and read your result."
+    },
+    "/security": {
+      "title": "Data and security",
+      "description": "What ClubMatch keeps, who can see it and how it is protected."
     }
   },
   "notFound": {
@@ -4434,5 +4462,201 @@
     },
     "veTruong": "Adding or confirming a passkey here changes nothing for the school. To turn the requirement on, go back, choose the group and press Save.",
     "veTruongNut": "Back to Second sign-in step"
+  },
+  "gioiThieu": {
+    "truong": {
+      "lede": "Place the whole school in clubs in one run after the deadline, with a reason for every result.",
+      "phan": [
+        {
+          "ten": "What the school gets",
+          "muc": [
+            {
+              "ten": "No race to sign up",
+              "noiDung": "Signing up early or late before the deadline makes no difference."
+            },
+            {
+              "ten": "A reason each time",
+              "noiDung": "Students see why they got their club."
+            },
+            {
+              "ten": "Class by class",
+              "noiDung": "Teachers see each class's forms and can remind students in time."
+            },
+            {
+              "ten": "Waiting list",
+              "noiDung": "When a seat frees up, the next student is invited and has two days to take it."
+            },
+            {
+              "ten": "Checkable lottery",
+              "noiDung": "Anyone can check whether the lottery was changed."
+            }
+          ],
+          "ghiChu": "There is also an offline version for Windows."
+        },
+        {
+          "ten": "How to start",
+          "muc": [
+            {
+              "ten": "Send the school's details",
+              "noiDung": "Sign in, then give the school's name, province and your role."
+            },
+            {
+              "ten": "Wait for approval",
+              "noiDung": "ClubMatch checks the school and replies in Notifications."
+            },
+            {
+              "ten": "Sign the data agreement",
+              "noiDung": "The sender becomes the school's admin and signs it."
+            },
+            {
+              "ten": "Open a term",
+              "noiDung": "Invite teachers and students, then open the first term."
+            }
+          ]
+        }
+      ]
+    },
+    "hocSinh": {
+      "lede": "Rank clubs the way you really like them, then get a result with its reason.",
+      "phan": [
+        {
+          "ten": "Getting in",
+          "muc": [
+            {
+              "ten": "Personal code",
+              "noiDung": "Type the code on your school's slip, or scan the QR. No email needed."
+            },
+            {
+              "ten": "School invite",
+              "noiDung": "Sign in with email, enter the invite code and wait for the school to approve."
+            }
+          ]
+        },
+        {
+          "ten": "Registering",
+          "muc": [
+            {
+              "ten": "Pick and rank",
+              "noiDung": "Favourite first. Your true order is your best strategy."
+            },
+            {
+              "ten": "Give medals",
+              "noiDung": "Each session has gold, silver and bronze for the clubs that matter most."
+            },
+            {
+              "ten": "Take the challenge",
+              "noiDung": "Only selective clubs have a short test."
+            },
+            {
+              "ten": "Wait for the deadline",
+              "noiDung": "You can change your form until registration closes. Early or late makes no difference."
+            }
+          ]
+        },
+        {
+          "ten": "When results are out",
+          "muc": [
+            {
+              "ten": "The reason",
+              "noiDung": "You see your club, which choice it was, and why."
+            },
+            {
+              "ten": "Report an error",
+              "noiDung": "When the school opens reports, you have three days to report a wrong score or choice."
+            },
+            {
+              "ten": "Parents",
+              "noiDung": "A linked parent can see the result and cannot change it."
+            },
+            {
+              "ten": "Missed the deadline",
+              "noiDung": "You are placed in the free club with the fewest members that session, and told."
+            }
+          ]
+        }
+      ]
+    },
+    "anToan": {
+      "lede": "What ClubMatch keeps, who can see it, and what a school or family can do about it.",
+      "phan": [
+        {
+          "ten": "What is kept",
+          "muc": [
+            {
+              "ten": "To place students",
+              "noiDung": "Name, class, school email, choices, medals, challenge scores, results, lottery number and attendance."
+            },
+            {
+              "ten": "Not asked",
+              "noiDung": "No phone number or full date of birth for students."
+            },
+            {
+              "ten": "Where",
+              "noiDung": "The database servers are in Singapore."
+            }
+          ]
+        },
+        {
+          "ten": "Who can see it",
+          "muc": [
+            {
+              "ten": "Students",
+              "noiDung": "Their own data."
+            },
+            {
+              "ten": "Linked parents",
+              "noiDung": "Their child's data, view only."
+            },
+            {
+              "ten": "Club teachers",
+              "noiDung": "The clubs they run."
+            },
+            {
+              "ten": "School admins",
+              "noiDung": "Their own school's data."
+            }
+          ]
+        },
+        {
+          "ten": "How it is protected",
+          "muc": [
+            {
+              "ten": "Checked in the database",
+              "noiDung": "The database itself checks who may read each row, not only the screens."
+            },
+            {
+              "ten": "Sign-in sessions",
+              "noiDung": "People with an email account can see where they are signed in and end sessions."
+            },
+            {
+              "ten": "Second sign-in step",
+              "noiDung": "A school can require a passkey from its admins and teachers."
+            },
+            {
+              "ten": "Activity log",
+              "noiDung": "School admins can see who changed what."
+            }
+          ]
+        },
+        {
+          "ten": "Your choices",
+          "muc": [
+            {
+              "ten": "Deleting data",
+              "noiDung": "The school sends a deletion request: the student leaves every list at once and the data is deleted for good after 30 days, during which it can be cancelled."
+            },
+            {
+              "ten": "Past results",
+              "noiDung": "Kept so fairness can be checked, with the name removed."
+            },
+            {
+              "ten": "Analytics",
+              "noiDung": "Runs only after you agree. There are no ads."
+            }
+          ],
+          "ghiChu": "Full detail is in the privacy draft, which is waiting for legal review."
+        }
+      ]
+    }
   }
 }
