@@ -8,6 +8,7 @@ export type SuKienBaoMat =
   | "dang_nhap_ma_ca_nhan"
   | "dang_xuat"
   | "dong_phien"
+  | "xac_thuc_lai"
   | "them_passkey"
   | "go_passkey"
   | "xac_nhan_passkey"

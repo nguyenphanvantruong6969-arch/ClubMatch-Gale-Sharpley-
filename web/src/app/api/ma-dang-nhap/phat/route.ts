@@ -3,6 +3,7 @@ import path from "node:path";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { SITE_URL } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
+import { chanPhienCu } from "@/lib/auth/vua_dang_nhap";
 import { sqlDichVu } from "@/lib/db/admin";
 import { xuLyPhat } from "@/lib/ma_ca_nhan/xu_ly_phat";
 
@@ -27,6 +28,7 @@ export async function POST(req: Request) {
       if (!r.ok) return r.errors[0]?.code ?? "loi_chung";
       return r.data === true ? null : "khong_du_quyen";
     },
+    phienCu: () => chanPhienCu("/api/ma-dang-nhap/phat"),
     nhan: async (locale) => {
       const t = await getTranslations({ locale, namespace: "maDangNhap.pdf" });
       return {

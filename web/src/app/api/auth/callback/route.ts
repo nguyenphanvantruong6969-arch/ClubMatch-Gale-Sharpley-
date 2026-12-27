@@ -40,10 +40,12 @@ export async function GET(request: NextRequest) {
     if (data?.session) {
       ghiSuKien("dang_nhap_ngoai", loi ? "that_bai" : "thanh_cong", { duong: "/api/auth/callback", cach, uid: data.user?.id, ...(loi ? { lyDo: "gan_that_bai" } : {}) });
       const ve = NextResponse.redirect(back);
+      const chung = { httpOnly: true, secure: true, sameSite: "lax", path: "/" } as const;
+      // AV2 (ASVS 7.4.3): lượt này do nút "Gắn Google" mở (cookie đặt lúc đi) thì mời xem các phiên khác.
+      if (!loi && request.cookies.get(COOKIE_GOI_Y_GAN)?.value === "cho") ve.cookies.set(COOKIE_GOI_Y_GAN, "xong", { ...chung, maxAge: 120 });
       if (loi) {
         // MD5: đang đăng nhập mà quay về kèm lỗi BẤT KỲ (vd. email không trùng) là gắn tài khoản không được: hiện lại
         // gợi ý kèm câu giải thích. Giá trị lỗi không được chép vào cookie hay địa chỉ.
-        const chung = { httpOnly: true, secure: true, sameSite: "lax", path: "/" } as const;
         ve.cookies.set(COOKIE_GOI_Y_GAN, "1", { ...chung, maxAge: 3600 });
         ve.cookies.set(COOKIE_GAN_LOI, "gan_khong_khop", { ...chung, maxAge: 120 });
       }

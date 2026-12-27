@@ -1198,7 +1198,9 @@
       "gan_khong_khop": "This account could not be linked. Keep signing in the way you did before; the code on your slip still works.",
       "thao_tac_qua_nhanh": "This action was repeated too many times within an hour, so it is paused. Try again in an hour.",
       "phien_khong_dong_duoc": "This person also belongs to another school or runs the system, so their sessions cannot be ended from this page.",
-      "can_buoc_hai": "Confirm with a passkey to continue."
+      "can_buoc_hai": "Confirm with a passkey to continue.",
+      "can_dang_nhap_lai": "This step needs a sign-in from the last {phut} minutes. Sign out, sign in again, then continue.",
+      "gan_can_dang_nhap_lai": "This sign-in is more than 15 minutes old. To link Google, sign out and sign in again with the code on the slip."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1798,7 +1800,8 @@
       "APPEAL": "appeals",
       "MONITORING": "monitoring",
       "ARCHIVED": "archiving"
-    }
+    },
+    "toiDangXuat": "Go to sign out"
   },
   "auth": {
     "title": "Sign in",
@@ -3906,7 +3909,10 @@
     "tieuDe": "Skip the code next time",
     "moTa": "Link a Google account to sign in with Google next time. This is optional, and the code on your slip keeps working.",
     "ganGoogle": "Link Google",
-    "deSau": "Not now"
+    "deSau": "Not now",
+    "daGan": "Google is linked. If the account is still signed in on another device, check the open sessions and end the ones no longer used.",
+    "xemPhien": "See open sessions",
+    "toiDangXuat": "Go to sign out"
   },
   "px1": {
     "pending": "Working…",
@@ -4270,6 +4276,9 @@
     "maChua": "Recovery codes let you back in if you lose your device. None yet.",
     "maTao": "Create recovery codes",
     "maTaoLai": "Create new codes",
+    "toiDangXuat": "Go to sign out",
+    "daDoi": "Passkeys updated. If the account is still signed in on another device, check the open sessions and end the ones no longer used.",
+    "xemPhien": "See open sessions",
     "loi": {
       "loi_chung": "That did not go through. Try again in a few minutes.",
       "khong_ket_noi": "The server could not be reached. Try again in a few minutes.",
@@ -4290,7 +4299,8 @@
       "pk_trinh_duyet": "This browser cannot use passkeys. Try another browser or device.",
       "pk_khoa_cuoi": "The school requires a second step. Add another passkey before removing this one.",
       "pk_can_ma_dang_ky": "The school has the second step on. A school administrator issues enrolment codes.",
-      "can_buoc_hai": "Confirm with a passkey to continue."
+      "can_buoc_hai": "Confirm with a passkey to continue.",
+      "can_dang_nhap_lai": "Adding the first passkey needs a sign-in from the last 15 minutes. Sign out, sign in again, then continue."
     },
     "trang": {
       "tieuDe": "Confirm with a passkey",

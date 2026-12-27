@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getPathname } from "@/i18n/navigation";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { layPhien } from "@/lib/auth/phien";
+import { chanPhienCu } from "@/lib/auth/vua_dang_nhap";
 import { huyYeuCauXoa, yeuCauXoa } from "@/lib/luu_giu/yeu_cau_xoa";
 import { boLienKet, chuanHoaMaPhuHuynh, lienKet } from "@/lib/phu_huynh/du_lieu";
 import { UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
@@ -48,6 +49,8 @@ export async function xoaConAction(f: FormData) {
   if (!UUID.test(ms) || f.get("hieu") !== "1") redirect(urlVoiFlash(trang, { loi: loiDauVao(DUONG, "du_lieu_sai") }));
   const p = await layPhien();
   if ("loi" in p) redirect(signIn);
+  const cu = await chanPhienCu(DUONG);
+  if (cu) redirect(urlVoiFlash(trang, { loi: cu }));
   const r = await yeuCauXoa(p.rest, ms, null);
   redirect(r.ok ? urlVoiFlash(trang, { ok: "daYeuCauXoa" }) : urlVoiFlash(trang, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
 }
