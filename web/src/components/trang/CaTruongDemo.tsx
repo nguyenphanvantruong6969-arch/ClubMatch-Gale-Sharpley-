@@ -167,7 +167,7 @@ export default function CaTruongDemo() {
       <div className="mp-hai-cach">
       <table className="mp-doi-chieu" data-cho={!xong || undefined}>
         <caption>{t.giu("truong.bang")}</caption>
-        <thead><tr><td /><th scope="col">{t.giu("ss.nhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
+        <thead><tr><td /><th scope="col">{t.giu("ss.cotNhanh")}</th><th scope="col">ClubMatch</th></tr></thead>
         <tbody>
           {(["doi", "oan", "dau"] as const).map((k) => (
             <tr key={k}><th scope="row">{t.giu(`truong.dong.${k}`)}</th><td className="num">{xong ? soSanh.nhanh[k] : "?"}</td><td className="num">{xong ? soSanh.clubmatch[k] : "?"}</td></tr>
