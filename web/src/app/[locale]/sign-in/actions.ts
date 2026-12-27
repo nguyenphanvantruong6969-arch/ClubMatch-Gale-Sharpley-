@@ -42,7 +42,7 @@ export async function verifyOtp(_prev: ActionResult | null, fd: FormData): Promi
 async function quaNhaCungCap(provider: NhaCungCap, fd: FormData): Promise<ActionResult> {
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL; // our own origin, never the Host header
   const next = safeNextPath(text(fd, "next"), "/");
-  const res = await socialFlow(provider, `${origin}/api/auth/callback?next=${encodeURIComponent(next)}`, {
+  const res = await socialFlow(provider, `${origin}/api/auth/callback?cach=${provider}&next=${encodeURIComponent(next)}`, {
     ...(await deps(fd)),
     nhaBat: nhaDangBat(),
   });

@@ -11,7 +11,6 @@ Luật đề xuất là của kiosk (`chi_tieu_ct1`, CT1): giữ nguyên tổng 
 Thứ hạng nguyện vọng chỉ dùng để ĐẾM nhu cầu, không đi vào ưu tiên của học sinh nào (bất biến 2).
 """
 
-import json
 import os
 import shutil
 import sqlite3
@@ -215,7 +214,7 @@ class handler(BaseHTTPRequestHandler):
         try:
             self._xu_ly()
         except Exception as loi:  # noqa: BLE001 - AV1: bộ bắt cuối; chỉ ghi loại lỗi (thông điệp có thể chứa dữ liệu học sinh)
-            sys.stderr.write("loi khong luong truoc: %s\n" % type(loi).__name__)
+            chay.xuat.ghi_loi("/api/phan_bo/goi_y_chi_tieu", type(loi).__name__)
             self._tra(500, {"ok": False, "data": None, "errors": [{"code": "loi_chung", "params": {}}]})
 
     def _xu_ly(self):
@@ -223,12 +222,13 @@ class handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if n > chay.TOI_DA_BYTE:
                 return self._tra(413, _loi("tep_khong_hop_le", path="request"))
-            body = json.loads(self.rfile.read(n) or b"{}")
+            body = chay.xuat.doc_json(self.rfile.read(n) or b"{}")
             if not isinstance(body, dict) or not isinstance(body.get("du_lieu"), dict):
                 raise ValueError("body")
         except (ValueError, TypeError):
             return self._tra(400, _loi("tep_khong_hop_le", path="request"))
-        ma, loi = chay.xuat.xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"))
+        ma, loi = chay.xuat.xac_thuc_admin(body.get("term_id"), self.headers.get("Authorization"),
+                                           buoc_hai=self.headers.get("x-cm-buoc-hai"))
         if loi:
             return self._tra(ma, _loi(loi))
         kq = goi_y(body["du_lieu"], body.get("seed"), body.get("ket_qua"), body.get("buoc"))

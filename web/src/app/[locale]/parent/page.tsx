@@ -107,7 +107,7 @@ export default async function Page({ searchParams }: {
       ))}
       <div className="hang-gap-ds">
       {/* Đã liên kết con thì nhập thêm mã là việc hiếm; mở sẵn khi chưa có con, khi đang điền mã từ liên kết hoặc vừa gặp lỗi. */}
-      <details className="hang-gap" open={con.length === 0 || !!sp.ma || (!!flash && !("ok" in flash))}>
+      <details className="hang-gap" open={con.length === 0 || (!!flash && !("ok" in flash))}>
         <summary><span>{con.length ? t.giu("nhap.themCon") : t.giu("nhap.tieuDe")}</span></summary>
         <div className="hang-gap-than">
         <p className="muted">{t.giu("nhap.moTa")}</p>
@@ -116,7 +116,7 @@ export default async function Page({ searchParams }: {
           <div className="field">
             <label htmlFor="ma">{t.giu("nhap.ma")}</label>
             <input id="ma" name="ma" type="text" required minLength={8} maxLength={11} autoComplete="off" autoCapitalize="characters"
-              spellCheck={false} className="invite-code" defaultValue={typeof sp.ma === "string" ? sp.ma.slice(0, 11) : ""} />
+              spellCheck={false} className="invite-code" />
             <span className="hint">{t.giu("nhap.maHint")}</span>
           </div>
           <div className="field">

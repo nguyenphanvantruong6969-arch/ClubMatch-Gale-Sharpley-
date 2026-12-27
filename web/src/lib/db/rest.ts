@@ -35,6 +35,8 @@ const that = <T = never>(code: string, params: Loi["params"] = {}): Kq<T> => ({ 
 
 /** Mã lỗi hiển thị cho một phản hồi lỗi của PostgREST. */
 export function maLoiTuHttp(status: number, body: unknown): string {
+  // PK1: app.uid() từ chối phiên chưa qua bước hai.
+  if (typeof body === "object" && body !== null && (body as { message?: unknown }).message === "can_buoc_hai") return "can_buoc_hai";
   const pg = typeof body === "object" && body !== null ? String((body as { code?: unknown }).code ?? "") : "";
   if (status === 401) return "khong_dang_nhap";
   if (status === 403 || pg === "42501") return "khong_du_quyen";
@@ -54,6 +56,10 @@ export class Rest {
 
   private async chay<T>(duong: string, init: RequestInit, hopLe: (b: unknown) => boolean = () => true): Promise<Kq<T>> {
     let res: Response;
+    // PK1: chỉ nạp ở máy chủ (tệp này còn được thành phần client nhập kiểu); không có phiên thì không thêm gì.
+    const buocHai = typeof window === "undefined"
+      ? await import("../passkey/tieu_de").then((m) => m.tieuDeBuocHai(), (): Record<string, string> => ({}))
+      : {};
     try {
       res = await this.goi(`${this.cfg.url}/rest/v1/${duong}`, {
         ...init,
@@ -62,6 +68,7 @@ export class Rest {
         headers: {
           Authorization: `Bearer ${this.token}`,
           "Content-Type": "application/json",
+          ...buocHai,
           ...((init.headers as Record<string, string>) ?? {}),
         },
       });

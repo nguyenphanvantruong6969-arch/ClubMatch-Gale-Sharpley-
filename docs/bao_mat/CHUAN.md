@@ -39,17 +39,17 @@ Nguồn danh mục: OWASP ASVS 5.0.0, https://github.com/OWASP/ASVS, giấy phé
 
 | Mức | `dat` | `nha_cung_cap` | `khong_ap_dung` | `mot_phan` | `chua_dat` | `ngoai_le` | `chua_soat` | Tổng |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 35 | 7 | 12 | 11 | 5 | 0 | 0 | 70 |
-| 2 | 75 | 6 | 42 | 40 | 20 | 0 | 0 | 183 |
-| 3 | 27 | 1 | 20 | 20 | 24 | 0 | 0 | 92 |
-| Cộng | 137 | 14 | 74 | 71 | 49 | 0 | 0 | 345 |
+| 1 | 36 | 10 | 12 | 10 | 2 | 0 | 0 | 70 |
+| 2 | 82 | 9 | 42 | 37 | 13 | 0 | 0 | 183 |
+| 3 | 31 | 2 | 20 | 17 | 22 | 0 | 0 | 92 |
+| Cộng | 149 | 21 | 74 | 64 | 37 | 0 | 0 | 345 |
 
 Việc còn lại theo lô (`mot_phan` + `chua_dat`):
 
 | Lô | Mức 1 | Mức 2 | Mức 3 |
 |---|---|---|---|
-| B | 4 | 15 | 15 |
-| C | 12 | 27 | 10 |
-| D | 0 | 18 | 19 |
+| B | 3 | 9 | 11 |
+| C | 9 | 24 | 10 |
+| D | 0 | 17 | 18 |
 
 Bằng chứng đo trên trang thật: `DO_TRUC_TIEP_2026-12-26.md`. Bảng là tự đánh giá; chưa mức nào đạt đủ.

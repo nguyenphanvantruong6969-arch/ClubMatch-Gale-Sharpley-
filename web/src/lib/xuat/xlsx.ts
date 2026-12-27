@@ -6,6 +6,8 @@
 export type O = string | number | null | undefined;
 export type Trang = { ten: string; dong: O[][]; doRong?: number[] };
 
+/** Số ký tự tối đa của một ô Excel. */
+const TOI_DA_O = 32_767;
 const XML_SAI = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g;
 const thoat = (s: string) =>
   s.replace(XML_SAI, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -17,7 +19,7 @@ const chongCongThuc = (s: string) => (/^[=+\-@\t\u0000]/.test(s) ? `'${s}` : s);
 export function tenTrang(ten: string[]): string[] {
   const da = new Set<string>();
   return ten.map((t, i) => {
-    const goc = [...(t.replace(/[[\]:*?/\\]/g, " ").replace(XML_SAI, "").trim().replace(/^'+|'+$/g, "") || `Trang ${i + 1}`)];
+    const goc = [...(t.slice(0, 200).replace(/[[\]:*?/\\]/g, " ").replace(XML_SAI, "").trim().replace(/^'+|'+$/g, "") || `Trang ${i + 1}`)];
     let ra = goc.slice(0, 31).join("");
     for (let n = 2; da.has(ra.toLowerCase()); n++) ra = goc.slice(0, 31 - ` (${n})`.length).join("") + ` (${n})`;
     da.add(ra.toLowerCase());
@@ -41,7 +43,7 @@ function trangXml(t: Trang): string {
       const s = ri === 0 ? ' s="1"' : "";
       if (v === null || v === undefined || v === "") return "";
       if (typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
-      return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${thoat(chongCongThuc(String(v)))}</t></is></c>`;
+      return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${thoat(chongCongThuc(String(v)).slice(0, TOI_DA_O))}</t></is></c>`;
     }).join("");
     return `<row r="${ri + 1}">${cells}</row>`;
   }).join("");

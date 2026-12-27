@@ -7,7 +7,12 @@ export type SuKienBaoMat =
   | "dang_nhap_ngoai"
   | "dang_xuat"
   | "dong_phien"
+  | "them_passkey"
+  | "go_passkey"
+  | "xac_nhan_passkey"
+  | "dung_ma_khoi_phuc"
   | "phan_quyen"
+  | "tu_choi_du_lieu"
   | "nguon_goc"
   | "bi_mat_cron"
   | "loi_kiem_soat";
@@ -38,4 +43,17 @@ export function ghiSuKien(suKien: SuKienBaoMat, ketQua: KetQuaSuKien, them: Them
     ...(them.uid && UID.test(them.uid) ? { uid: them.uid } : {}),
     ...(them.duong && DUONG.test(them.duong) ? { duong: them.duong } : {}),
   }));
+}
+
+// AV1 (ASVS 16.2.4): mọi log máy chủ của ứng dụng cùng một dạng: một dòng JSON có `loai` và `luc` (UTC).
+const dong = (loai: "loi" | "csp", them: Record<string, string>) => JSON.stringify({ loai, luc: new Date().toISOString(), ...them });
+
+/** Lỗi không lường trước ở máy chủ: chỉ nơi xảy ra và TÊN lỗi (thông điệp có thể chứa dữ liệu học sinh). */
+export function ghiLoi(noi: string, ten: string): void {
+  console.error(dong("loi", { noi: DUONG.test(noi) ? noi : "/", ten: /^[A-Za-z]{1,40}$/.test(ten) ? ten : "Error" }));
+}
+
+/** Báo cáo vi phạm CSP (người gọi đã lọc chỉ thị và gốc bị chặn). */
+export function ghiCsp(chiThi: string, goc: string): void {
+  console.warn(dong("csp", { chi_thi: chiThi, goc }));
 }

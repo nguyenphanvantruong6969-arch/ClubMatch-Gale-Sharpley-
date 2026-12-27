@@ -1,10 +1,12 @@
 import { layToken } from "@/lib/auth/phien";
+import { tieuDeBuocHai } from "@/lib/passkey/tieu_de";
 import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "@/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "@/lib/hoc_ky/xuat_so_nhap";
 import { UUID } from "@/lib/portal/dieu_huong";
 import { cauHinhTuMoiTruong, Rest, type Loi } from "@/lib/db/rest";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 import { HAN_CHO_MS } from "@/lib/bao_mat/han_cho";
+import { goiCoNhatKy } from "@/lib/bao_mat/goi_co_nhat_ky";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +27,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   if (!cfg) return loi(503, "chua_cau_hinh");
   const token = await layToken();
   if (!token) return loi(401, "khong_dang_nhap");
-  const rest = new Rest(cfg, token);
+  const rest = new Rest(cfg, token, goiCoNhatKy());
   const h = await docHocKy(rest, term);
   if (!h.ok) return loi(h.errors[0].code === "khong_dang_nhap" ? 401 : 503, h.errors[0].code, h.errors[0].params);
   if (!h.data) return loi(404, "khong_tim_thay");
@@ -35,7 +37,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   let res: Response;
   try {
     res = await fetch(new URL("/api/so_nhap/xuat", req.url), {
-      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(await tieuDeBuocHai()) },
       body: JSON.stringify({ term_id: term, du_lieu: duLieu }), cache: "no-store", redirect: "error",
       signal: AbortSignal.timeout(HAN_CHO_MS.xuatSoNhap),
     });

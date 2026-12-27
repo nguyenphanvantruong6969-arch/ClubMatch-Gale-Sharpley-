@@ -3,6 +3,7 @@ import { cauHinhTuMoiTruong, Rest } from "@/lib/db/rest";
 import { emailTrongToken, idNguoiDung } from "./phien";
 import { portalFor, type MembershipRow, type Portal } from "./portal";
 import { layJwt } from "./token";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 type MembershipQuery = { role: string; status: string; joined_at: string | null; organization: { slug: string } | { slug: string }[] | null };
 
@@ -12,16 +13,20 @@ export async function currentUser() {
   const id = token ? idNguoiDung(token) : null;
   const cfg = cauHinhTuMoiTruong();
   if (!token || !id || !cfg) return null;
-  const rest = new Rest(cfg, token);
+  const rest = new Rest(cfg, token, goiCoNhatKy());
   const [pa, mem] = await Promise.all([
     rest.rpc<boolean>("is_platform_admin", {}),
     rest.select<MembershipQuery>("membership", `select=role,status,joined_at,organization(slug)&user_id=eq.${id}`),
   ]);
+  // PK1: phiên chưa qua bước hai thì CSDL từ chối mọi lần đọc: báo riêng, đừng coi là người không thuộc trường nào.
+  if ([pa, mem].some((r) => r.errors?.[0]?.code === "can_buoc_hai")) {
+    return { id, email: emailTrongToken(token), isPlatformAdmin: false, memberships: [] as MembershipRow[], portal: null, canBuocHai: true };
+  }
   const rows: MembershipRow[] = (mem.data ?? []).flatMap((m) => {
     const org = Array.isArray(m.organization) ? m.organization[0] : m.organization;
     return org ? [{ role: m.role, status: m.status, joined_at: m.joined_at, slug: org.slug }] : [];
   });
   const isPlatformAdmin = pa.data === true;
   const portal: Portal | null = portalFor(isPlatformAdmin, rows);
-  return { id, email: emailTrongToken(token), isPlatformAdmin, memberships: rows, portal };
+  return { id, email: emailTrongToken(token), isPlatformAdmin, memberships: rows, portal, canBuocHai: false };
 }

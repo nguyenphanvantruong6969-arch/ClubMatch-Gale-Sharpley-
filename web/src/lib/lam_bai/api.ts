@@ -8,7 +8,9 @@ import { randomUUID } from "node:crypto";
 import { UUID } from "../portal/dieu_huong";
 import { Rest, type CauHinhRest, type Loi } from "../db/rest";
 import { kiemNoiDung } from "./noi_dung_tep";
+import { anhQuaLon } from "./kich_thuoc_anh";
 import { DUONG_DAN_KHO, TOI_DA_BYTE, tenTepKho } from "./trang_thai";
+import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 
 export const TOI_DA_THAN = 4000;
 export type HanhDong = "bat-dau" | "lay-de" | "luu-cau" | "nop-bai" | "bao-co" | "tai-len" | "xac-nhan-tep";
@@ -20,7 +22,7 @@ export interface KhoTaiLen {
   xemTep(path: string): Promise<{ size: number; mime: string } | null>;
   /** AV1: vài byte đầu của tệp, để đối chiếu với loại đã khai. */
   dauTep(path: string): Promise<Uint8Array | null>;
-  ghiTep(path: string, attempt: string, tep: { size: number; mime: string }): Promise<void>;
+  ghiTep(path: string, attempt: string, tep: { size: number; mime: string }): Promise<boolean | void>;
 }
 
 export interface KqApi { status: number; body: { ok: boolean; data: unknown; errors: Loi[] } }
@@ -61,7 +63,7 @@ export async function xuLyLamBai(
   } catch {
     return loi(400, "du_lieu_sai");
   }
-  const rest = new Rest(cfg, token, goi);
+  const rest = new Rest(cfg, token, goiCoNhatKy(goi));
   switch (hanhDong as HanhDong) {
     case "bat-dau":
       if (!dungUuid(b.challenge)) return loi(400, "du_lieu_sai");
@@ -120,9 +122,10 @@ export async function xuLyLamBai(
       } catch {
         return loi(503, "khong_ket_noi");
       }
-      if (!dau || !kiemNoiDung(tep.mime, dau)) return loi(200, "media_khong_hop_le");
+      if (!dau || !kiemNoiDung(tep.mime, dau) || anhQuaLon(tep.mime, dau)) return loi(200, "media_khong_hop_le");
       try {
-        await kho.ghiTep(path, b.attempt, tep);
+        // `false`: nộp bài hay hết giờ chen vào giữa lúc kiểm và lúc ghi.
+        if ((await kho.ghiTep(path, b.attempt, tep)) === false) return loi(200, "khong_du_quyen");
       } catch {
         return loi(503, "khong_ket_noi");
       }
