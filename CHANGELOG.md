@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — BT7 (web): chân trang thấp lại
+
+- Dải đồi cao 7 đến 10rem, theo cả bề cao cửa sổ (trước tới 17rem). Từ 64rem bớt khoảng trống trên, dưới.
+- Cả chân trang nằm trọn dưới thanh đầu trang ở cửa sổ 1900 × 700. Điện thoại giữ nguyên.
+- `web/src/app/globals.css`. Không migration.
+- Tests: `web/scripts/kiem-trang-cong.mjs` đo chân trang ở 1900 × 700.
+
 ## 2026-12-27 — PK1 (web): trang «Bước xác nhận thứ hai» nói rõ đã lưu chưa và còn thiếu gì
 
 - Luôn hiện «Cài đặt đang lưu». Chọn mà chưa bấm Lưu thì hiện «Chưa lưu», và đóng, tải lại hay bấm liên kết rời trang đều hỏi lại.

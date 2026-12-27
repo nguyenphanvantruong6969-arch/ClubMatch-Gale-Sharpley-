@@ -759,6 +759,7 @@ order), a side menu for students, a dark or gradient banner, headlines that fade
 
 **The footer (BT4, Truong's example).** Brand and one line on the left, four named columns, a thin rule, then a band of hills in our own colors
 (`components/CanhDoi.tsx` with a fine grain). It is the one place with scenery: text never sits on the hills, and working pages show only the legal links.
+The whole footer fits under the header in a short desktop window (1900 × 700), so the hills stay between 7rem and 10rem and follow the window height (BT7).
 
 **Where no icon goes.** The benefit boxes on the home page stay without icons (PX14), and "no identical icon-card grids" (section 6) stands. Club tiles are the one exception, because clubs to choose from are truly
 equal (H10).
