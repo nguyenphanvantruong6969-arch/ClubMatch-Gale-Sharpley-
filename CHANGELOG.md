@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — BT6 (web): cổng quản trị dùng được hai bên trống trên màn rộng
+
+- Khung quản trị (đầu trang, thanh bên, nội dung, chân trang) rộng tối đa 90rem thay vì 72rem; thanh bên 14rem, cột phụ 18rem, khoảng cách giữa thanh bên, cột chính và cột phụ rộng hơn.
+- Trang một tấm (nhật ký, thành viên…) giữ tối đa 64rem, đứng sát trái để mép trái không đổi giữa các trang.
+- Chỉ CSS; màn dưới 72rem và các trang ngoài cổng quản trị không đổi. Không migration.
+- `web/src/app/globals.css`.
+
 ## 2026-12-27 — BT5 (web): ba trang giới thiệu sản phẩm
 
 - Trang mới: «Dành cho trường» (`/cho-truong`, `/en/for-schools`), «Dành cho học sinh» (`/cho-hoc-sinh`, `/en/for-students`), «Dữ liệu và bảo mật» (`/du-lieu-va-bao-mat`, `/en/security`). Liên kết ở chân trang; thanh trên giữ ba mục.
