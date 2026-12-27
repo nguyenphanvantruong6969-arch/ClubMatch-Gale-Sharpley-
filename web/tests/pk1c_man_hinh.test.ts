@@ -88,7 +88,7 @@ describe("trang của quản trị", () => {
     expect(hop.querySelector('[role="alert"] a')?.getAttribute("href")).toBe("/passkeys");
     await bam(t.truong.luu);
     expect(hop.querySelector('[role="alert"]')).toBeNull();
-    expect(hop.textContent).toContain(t.truong.daLuu);
+    expect(hop.textContent).toContain(t.truong.daLuu.can_bo);
   });
 });
 

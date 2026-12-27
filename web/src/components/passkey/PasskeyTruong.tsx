@@ -18,7 +18,7 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
   const [chon, setChon] = useState<Muc>(muc);
   const [dang, setDang] = useState<string | null>(null);
   const [loi, setLoi] = useState<{ o: string; code: string } | null>(null);
-  const [xong, setXong] = useState(false);
+  const [xong, setXong] = useState<Muc | null>(null);
   const [hoi, setHoi] = useState<string | null>(null);
   const [ma, setMa] = useState<{ id: string; ma: string } | null>(null);
   const thieu = (qt: boolean) => nguoi.filter((n) => n.quanTri === qt && n.soKhoa === 0).length;
@@ -27,7 +27,7 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
   async function chay<T>(o: string, lam: () => Promise<Kq<T>>, sau: (d: T | null) => void) {
     setDang(o);
     setLoi(null);
-    setXong(false);
+    setXong(null);
     try {
       const r = await lam();
       if (r.ok) {
@@ -55,19 +55,19 @@ export default function PasskeyTruong({ orgId, muc, nguoi }: { orgId: string; mu
     <>
       <section className="section" aria-labelledby="muc">
         <h2 id="muc">{t.giu("truong.mucTieuDe")}</h2>
-        <form className="form-grid" onSubmit={(e) => { e.preventDefault(); void chay("muc", () => doiMucAction(orgId, chon), () => setXong(true)); }}>
+        <form className="form-grid" onSubmit={(e) => { e.preventDefault(); void chay("muc", () => doiMucAction(orgId, chon), () => setXong(chon)); }}>
           <fieldset className="chon-muc">
             <legend className="visually-hidden">{t.giu("truong.mucTieuDe")}</legend>
             {MUC.map((m) => (
               <label key={m} className="check">
-                <input type="radio" name="muc" value={m} checked={chon === m} onChange={() => { setChon(m); setXong(false); }} />
+                <input type="radio" name="muc" value={m} checked={chon === m} onChange={() => { setChon(m); setXong(null); }} />
                 {t.giu(`truong.muc.${m}`)}
               </label>
             ))}
           </fieldset>
           {soThieu > 0 && chon !== muc && <p>{t.giu("truong.thieu", { n: soThieu })}</p>}
           {cauLoi("muc")}
-          {xong && <p className="note" role="status">{t.giu(`truong.daLuu.${muc}`)}</p>}
+          {xong && <p className="note" role="status">{t.giu(`truong.daLuu.${xong}`)}</p>}
           <p><NutGui className="btn btn-primary" dang={dang === "muc"}>{t.giu("truong.luu")}</NutGui></p>
         </form>
       </section>

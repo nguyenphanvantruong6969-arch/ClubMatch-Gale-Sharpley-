@@ -4,6 +4,7 @@
 Fixture W2: a1 quản trị O1, c1 giáo viên CLB O1, s1 học sinh O1, a2 quản trị O2, z1 quản trị nền tảng.
 """
 import hashlib
+from pathlib import Path
 
 import pytest
 
@@ -178,3 +179,13 @@ def test_tin_cua_minh_doc_duoc_trong_ung_dung(pg):  # noqa: F811
     truoc = "set local role service_role; " + ADMIN + _cap("c1") + " reset role;"
     out = _chay(pg, truoc, _nhu("c1"), "select public.thong_bao_cua_toi(5)::text;")
     assert "passkey_ma_dang_ky" in out.splitlines()[-1]
+
+
+def test_chay_lai_ca_ba_migration_van_nhu_cu(pg):  # noqa: F811
+    goc = Path(__file__).resolve().parent.parent / "web" / "neon" / "migrations"
+    sql = "\n".join((goc / t).read_text(encoding="utf-8") for t in
+                    ("20261230100000_pk1_passkey.sql", "20261230110000_pk1b_chan.sql", "20261231110000_pk1c_van_hanh.sql"))
+    rc, out, err = pg.psql("begin;\n%s\nselect string_agg(p.oid::regprocedure::text || '=' || has_function_privilege('service_role', p.oid, 'execute'), ' ') "
+                           "from pg_proc p where p.proname in ('pk_bat_truong', 'pk_van_hanh_dat_lai');\nrollback;" % sql)
+    assert rc == 0, err
+    assert "pk_van_hanh_dat_lai(text)=false" in out and out.count("pk_bat_truong(") == 1, out
