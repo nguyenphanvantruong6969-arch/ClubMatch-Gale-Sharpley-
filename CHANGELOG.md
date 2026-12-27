@@ -6,6 +6,21 @@
 - Tệp: `web/src/app/{tokens,globals,ui,motion}.css`, `web/src/components/trang/{KhoiHinh,LogoLon,KhungCho,MoPhong}.css`, `CaTruongDemo.tsx`, `DESIGN.md`.
 - Tests: `web/tests/px2_che_do_toi.test.ts` (thêm), `gg2_nut_mau.test.ts` (cột màu tối mới), `pm2_trang_sau_dang_nhap.test.ts` (nền bước đang làm là `--dang-lam`).
 
+## 2026-12-27 — AV1 lô B (web): giới hạn điểm ảnh, luật tổ hợp dữ liệu
+
+- Ảnh bài làm trên 120 triệu điểm ảnh (hoặc không đọc được kích thước) bị từ chối bằng thông báo tệp không hợp lệ. Video không đổi.
+- `docs/bao_mat/KIEM_DU_LIEU.md` thêm bảng luật tổ hợp. Bảng ASVS: 5.2.6, 2.2.3 thành `dat`.
+- Tests: `web/tests/av1s_diem_anh.test.ts`, `tests/test_av1_to_hop.py`.
+
+## 2026-12-27 — AV1 lô B (web): test mật mã hỏng thì đóng
+
+- `web/tests/av1r_mat_ma_hong.test.ts`: lỗi ở băm, captcha, đăng nhập không bao giờ cho vào. Không đổi mã sản phẩm. Bảng ASVS: 11.2.5 thành `dat`.
+
+## 2026-12-27 — AV1 lô B (web): giải mã một chỗ, sửa lỗi dán mã hỏng
+
+- Sửa: dán hay mở liên kết có `#ma=%` (mã hoá hỏng) làm trang vào bằng mã lỗi; nay coi là mã sai.
+- `lib/bao_mat/giai_ma.ts` là chỗ giải `%XX` duy nhất cho chuỗi dán. Bảng ASVS: 1.1.1 thành `dat`, ghi chú 3.7.2. Tests: `web/tests/av1q_giai_ma.test.ts`.
+
 ## 2026-12-27 — AV1 lô B (web): dò tham số của mọi trang, thôi đọc mã từ địa chỉ
 
 - `web/tests/av1p_trang.test.ts`: mọi trang có tham số không chuyển giá trị sai dạng xuống CSDL. Bảng ASVS: 2.2.1 giữ `dat`.

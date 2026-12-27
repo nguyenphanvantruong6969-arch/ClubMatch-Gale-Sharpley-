@@ -2,6 +2,8 @@
  * MD1/MD4: phần THUẦN của mã đăng nhập cá nhân (không thư viện mật mã, không chỉ-máy-chủ), dùng được ở trình duyệt để báo
  * "gõ sai" trước khi gửi. Sinh mã và băm vẫn chỉ ở máy chủ (`ma.ts`).
  */
+import { giaiMaMot } from "../bao_mat/giai_ma";
+
 export const BANG_CHU = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 export const SO_KY_TU_NGAU_NHIEN = 15;
 export const DO_DAI = SO_KY_TU_NGAU_NHIEN + 1;
@@ -26,7 +28,7 @@ export function kyTuKiemTra(than: string): string {
 export function chuanHoa(vao: string): string {
   let s = String(vao ?? "");
   const m = s.match(/[#?&]ma=([^&#\s]+)/i);
-  if (m) s = decodeURIComponent(m[1]);
+  if (m) s = giaiMaMot(m[1]);
   return s
     .toUpperCase()
     .replace(/[\s\-_.]/g, "")

@@ -6,6 +6,7 @@ import { useActionState, useEffect, useId, useState } from "react";
 import { vaoBangMa } from "@/app/[locale]/vao/actions";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { chuanHoa, DO_DAI, kiemMa } from "@/lib/ma_ca_nhan/ma_chung";
+import { giaiMaMot } from "@/lib/bao_mat/giai_ma";
 
 /** Chỉ giữ chữ / số, viết hoa, O->0, I/L->1 (như máy chủ); hiện lại theo nhóm 4 ký tự. */
 export function nhomBon(s: string): string {
@@ -35,7 +36,7 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
     const m = window.location.hash.match(/ma=([^&]+)/i);
     if (m) {
       // Một lần lúc gắn: `#…` không tới máy chủ nên không thể là giá trị ban đầu khi dựng trên máy chủ.
-      datMa(nhomBon(decodeURIComponent(m[1])));
+      datMa(nhomBon(giaiMaMot(m[1])));
       datChe(true);
       window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
     }

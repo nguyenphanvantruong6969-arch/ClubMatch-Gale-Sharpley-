@@ -2,7 +2,7 @@ import "server-only";
 import { BlobNotFoundError, del, get, head, list } from "@vercel/blob";
 import { generateClientTokenFromReadWriteToken } from "@vercel/blob/client";
 import { sqlDichVu } from "@/lib/db/admin";
-import { SO_BYTE_DAU } from "@/lib/lam_bai/noi_dung_tep";
+import { SO_BYTE_DOC_ANH } from "@/lib/lam_bai/kich_thuoc_anh";
 
 /**
  * Kho tệp MEDIA trên Vercel Blob (kho RIÊNG TƯ). Chỉ máy chủ giữ khoá đọc-ghi; trình duyệt chỉ nhận một token tải lên
@@ -56,9 +56,9 @@ export function khoMedia(env: Record<string, string | undefined> = process.env):
       }
     },
     async dauTep(path) {
-      const r = await get(TIEN_TO + path, { access: "private", token, useCache: false, headers: { range: `bytes=0-${SO_BYTE_DAU - 1}` } });
+      const r = await get(TIEN_TO + path, { access: "private", token, useCache: false, headers: { range: `bytes=0-${SO_BYTE_DOC_ANH - 1}` } });
       if (!r || r.statusCode !== 200) return null;
-      return new Uint8Array(await new Response(r.stream).arrayBuffer()).subarray(0, SO_BYTE_DAU);
+      return new Uint8Array(await new Response(r.stream).arrayBuffer()).subarray(0, SO_BYTE_DOC_ANH);
     },
     async ghiTep(path, attempt, tep) {
       await sql(
