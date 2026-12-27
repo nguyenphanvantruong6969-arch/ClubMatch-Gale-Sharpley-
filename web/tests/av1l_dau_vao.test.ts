@@ -134,7 +134,7 @@ const KHONG_QUA_BIEU: Record<string, string> = {
   nhapAction: "rieng", luuPushAction: "rieng", xoaPushAction: "rieng", luuDangKy: "rieng", danhDauClb: "rieng",
   nhapNganHang: "tệp JSON: kiểm toàn bộ bằng docJson (tests/thu_thach_ngan_hang.test.ts)",
   thuThayDoi: "trả giao diện; đầu vào qua UUID và docBuocThu",
-  nhoMaRoiDangNhap: "chỉ ghi cookie, mã qua chuanHoaMaMoi", quenMaNhoAction: "không nhận đầu vào", boQuaGan: "chỉ xoá cookie và quay về",
+  nhoMaRoiDangNhap: "chỉ ghi cookie, mã qua chuanHoaMaMoi", quenMaNhoAction: "không nhận đầu vào", daDocNhacTrinhDuyet: "không nhận đầu vào", boQuaGan: "chỉ xoá cookie và quay về",
   requestOtp: "cần Turnstile thật; email kiểm ở flows (tests/auth)",
   vaoBangMa: "cần khoá băm và Turnstile; mã kiểm ở md4 (tests/md4_vao.test.ts)",
   // PK1: không nhận biểu mẫu và đóng khi PASSKEY_BAT tắt; đầu vào sai dạng kiểm ở tests/pk1_passkey.test.ts.

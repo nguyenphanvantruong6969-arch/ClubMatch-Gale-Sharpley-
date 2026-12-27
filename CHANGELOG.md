@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô D: câu đầy đủ về bản ghi bảo mật trên trang Quyền riêng tư
+
+- `web/messages/{vi,en}.json`, mục "Khi có tài khoản": câu về bản ghi nay kể các sự kiện bảo mật được ghi (đăng nhập, đăng xuất, gửi mã, thay đổi passkey, yêu cầu bị từ chối), khớp `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`. Truong duyệt ngày 27/12/2026.
+- Tests: không thêm (chỉ đổi câu chữ; `web/tests/av1d_trinh_duyet.test.ts` vẫn chạy).
+
+## 2026-12-27 — AV1 lô D: câu về bản ghi đăng nhập trên trang Quyền riêng tư
+
+- Thêm một đoạn (vi, en) ở mục "Khi có tài khoản": máy chủ ghi lần đăng nhập và lần bị từ chối quyền. Gộp main vào nhánh nhắc trình duyệt cũ; bảng ASVS đếm lại.
+- Tests: `web/tests/av1l_dau_vao.test.ts` (khai báo thao tác `daDocNhacTrinhDuyet`), `web/tests/av1d_trinh_duyet.test.ts`.
+
+## 2026-12-26 — AV1 lô D (web): nhắc cập nhật trình duyệt quá cũ (ASVS 3.7.5)
+
+- Trình duyệt không có `color-mix()` thấy một lời nhắc ở đầu trang (chỉ bằng CSS); bấm "Đã hiểu" thì ẩn 30 ngày. Thêm cookie `cm_trinh_duyet` vào mục cookie của chính sách quyền riêng tư (VI, EN).
+- `web/src/components/CanhTrinhDuyet.tsx`, `web/src/lib/giao_dien/trinh_duyet{,_actions}.ts`, `web/src/app/[locale]/layout.tsx`, `globals.css`, `web/messages`.
+- Tests: không thêm (chỉ đổi câu chữ; `web/tests/av1d_trinh_duyet.test.ts` vẫn chạy).
+
 ## 2026-12-27 — PC1 (web): phân cấp chữ
 
 - Bậc chữ trang > mục > hàng > hạn chót > thân bài (`--fs-page`, `--fs-section`). Hạn chót của học sinh là chữ mực đậm, không mờ (`.han`). Trang giáo viên: tên câu lạc bộ lớn hơn, liên kết phụ và chân trang chữ mờ; thanh chuông bỏ đường kẻ và đệm. Khung chờ theo chiều cao tên trang mới. Không đổi chữ, không có migration.
