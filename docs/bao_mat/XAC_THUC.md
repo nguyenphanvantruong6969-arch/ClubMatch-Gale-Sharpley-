@@ -57,3 +57,11 @@ Neon ghi Neon Auth chạy Better Auth 1.7.12 ([nguồn](https://neon.com/docs/au
 | Mật khẩu phổ biến, đã lộ | không kiểm; phần bổ sung `haveibeenpwned` không có trong [danh sách Neon hỗ trợ](https://neon.com/docs/auth/guides/plugins.md) | | |
 | Token phiên | 32 ký tự a-z, A-Z, 0-9 từ `crypto.getRandomValues` (khoảng 190 bit) | không | [internal-adapter](https://unpkg.com/better-auth@1.7.12/dist/db/internal-adapter.mjs), [random](https://unpkg.com/@better-auth/utils@0.5.0/dist/random.mjs) |
 | Giới hạn tần suất | đăng nhập, đăng ký, đổi mật khẩu: 3 lần trong 10 giây; gửi mã email: 3 lần trong 60 giây; chỉ bật mặc định ở môi trường sản xuất | có | [rate-limiter](https://unpkg.com/better-auth@1.7.12/dist/api/rate-limiter/index.mjs) |
+
+### Token, đăng nhập ngoài và mã email
+| Việc | Điều đọc được | Nguồn |
+|---|---|---|
+| Audience của token | Neon ghi `iss` và `aud` đều là gốc của địa chỉ đăng nhập; Data API của dự án chưa đặt `aud` phải khớp (đọc cấu hình ngày 27/12/2026, không đổi gì) | [JWT](https://neon.com/docs/auth/guides/plugins/jwt.md), [aud ở Data API](https://neon.com/docs/data-api/custom-authentication-providers.md) |
+| Google | địa chỉ uỷ quyền và đổi mã cố định trong mã, không đọc metadata; dùng PKCE, không dùng `nonce`; ID token lấy thẳng từ Google qua TLS | [google](https://unpkg.com/@better-auth/core@1.7.12/dist/social-providers/google.mjs) |
+| Nối tài khoản | nhận theo cặp nhà cung cấp và mã tài khoản; tự nối theo email chỉ khi email đã xác minh | [link-account](https://unpkg.com/better-auth@1.7.12/dist/oauth2/link-account.mjs) |
+| Mã qua email | sống 300 giây, sai 3 lần thì huỷ (mặc định); gắn với địa chỉ email, không gắn với phiên yêu cầu | [email-otp](https://unpkg.com/better-auth@1.7.12/dist/plugins/email-otp/routes.mjs) |
