@@ -50,8 +50,9 @@ const ghi = (t) => t.evaluate(() => {
     .observe(document.documentElement, { attributeFilter: ["data-xem"] });
   try { new PerformanceObserver((l) => g.dai.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ type: "longtask" }); } catch {}
   const dauTrang = [...document.querySelectorAll(".site-header .wrap > *, .site-header .nav-link, .header-tools > *")];
+  const e_chu = () => { const x = document.querySelector(".ll-clb chu-t"); return x ? [...x.parentElement.parentElement.children].map((c) => `${c.localName}.${getComputedStyle(c).display}.${Math.round(c.getBoundingClientRect().height * 10) / 10}`) : null; };
   const vong = (ts) => {
-    g.khung.push({ ts, cuon: scrollY, nut: nutChon(), lang: document.documentElement.lang, xem: document.documentElement.dataset.xem, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
+    g.khung.push({ ts, chan: [document.documentElement.scrollHeight, innerHeight, document.querySelector("#site-menu")?.matches(":popover-open"), Math.round((document.querySelector(".logo-lon")?.getBoundingClientRect().top ?? 0) * 10) / 10, Math.round((document.querySelector(".logo-lon")?.getBoundingClientRect().height ?? 0) * 10) / 10, [...document.querySelectorAll(".ll-clb")].slice(0, 3).map((e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return `${r.top.toFixed(1)}/${r.height.toFixed(1)} s=${c.scale} o=${c.opacity} h=${e.matches(":hover")} ${e.getAnimations().map((a) => `${a.animationName ?? "chuyển"}:${a.playState}:${Math.round(a.currentTime)}`).join("+")}`; }).join(" | "), JSON.stringify(e_chu())].join(" ; "), cuon: scrollY, nut: nutChon(), lang: document.documentElement.lang, xem: document.documentElement.dataset.xem, dam: khoi.filter((e) => e.isConnected).slice(0, 6).reduce((a, e) => Math.max(a, dam(e)), 0), y: khoi.map((e, i) => (laKhoi[i] && e.isConnected ? e.getBoundingClientRect().top : null)), dau: dauTrang.map((e) => Math.round(e.getBoundingClientRect().left * 10)).join() });
     if (g.chay) requestAnimationFrame(vong);
   };
   g.ten = khoi.map((e) => {
@@ -67,7 +68,7 @@ const tong = (t) => t.evaluate(() => {
   let nhay = 0, nhayO = "", cham = 0, giat = 0;
   for (let i = 1; i < k.length; i++) {
     const d = k[i].ts - k[i - 1].ts; if (d > cham) cham = d; if (d > 34) giat++;
-    k[i].y.forEach((y, j) => { const c = k[i - 1].y[j]; if (y !== null && c !== null) if (Math.abs(y - c) > nhay) { nhay = Math.abs(y - c); nhayO = `${g.ten[j]} (đỉnh ${c.toFixed(1)} → ${y.toFixed(1)}, cuộn ${k[i - 1].cuon} → ${k[i].cuon}, lúc ${Math.round(k[i].ts - g.bam)} ms, cùng nhảy ${k[i].y.filter((v, n) => v !== null && k[i - 1].y[n] !== null && Math.abs(v - k[i - 1].y[n]) > 1).length}/${k[i].y.filter((v) => v !== null).length})`; } });
+    k[i].y.forEach((y, j) => { const c = k[i - 1].y[j]; if (y !== null && c !== null) if (Math.abs(y - c) > nhay) { nhay = Math.abs(y - c); nhayO = `TRƯỚC [${k[i - 1].chan}] SAU [${k[i].chan}] ${g.ten[j]} (đỉnh ${c.toFixed(1)} → ${y.toFixed(1)}, cuộn ${k[i - 1].cuon} → ${k[i].cuon}, lúc ${Math.round(k[i].ts - g.bam)} ms, cùng nhảy ${k[i].y.filter((v, n) => v !== null && k[i - 1].y[n] !== null && Math.abs(v - k[i - 1].y[n]) > 1).length}/${k[i].y.filter((v) => v !== null).length})`; } });
   }
   const mo = k.slice(1).reduce((a, f, i) => a + (f.dam < 0.5 ? f.ts - k[i].ts : 0), 0);
   const dau = k.find((f) => f.nut !== g.nut0), chu = k.find((f) => f.xem !== k[0].xem), may = k.find((f) => f.lang !== k[0].lang);
