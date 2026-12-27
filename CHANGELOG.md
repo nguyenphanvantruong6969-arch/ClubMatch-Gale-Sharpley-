@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 (web): thời gian chờ, ghi lỗi kết nối, trần địa chỉ, thử lại khi bế tắc
+
+- Lời gọi Data API và Postgres chờ tối đa 30 giây; đọc kho tệp 15 giây. Lỗi kết nối Data API được ghi `loi_kiem_soat`.
+- Địa chỉ Data API quá 12000 ký tự thì không gửi. Bế tắc (`40P01`, `40001`) thì thử lại một lần.
+- Bảng ASVS: ghi chú 4.2.5, 13.1.3, 15.4.3, 16.3.4. Tests: `web/tests/av1x_rest.test.ts`; `web/tests/media.test.ts` (khai báo tín hiệu huỷ).
+
 ## 2026-12-27 — AV1 (web): đăng nhập lại đóng phiên cũ, đăng xuất che các thẻ khác
 
 - Đăng nhập thành công thì phiên trình duyệt đang cầm bị đóng ở dịch vụ đăng nhập.

@@ -578,4 +578,5 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AV1 lô B (web: hạn mức tệp, báo cấp lại mã, đóng phiên, nhịp) | đang: PR chờ Truong duyệt chữ | 2026-12-27 | web/neon/migrations/20261229[18-21]*_av1_*, web/src/lib/bao_mat/nhip.ts | tests/test_av1_prb.py, web/tests/av1w_prb.test.ts | |
 | AV1 lô B (web: ghi sổ tệp một giao dịch) | đang: PR mở, migration chờ Truong | 2026-12-27 | web/neon/migrations/20261229170000_av1_media_xac_nhan.sql, web/src/lib/media/kho.ts | web/tests/av1v_media_xac_nhan.test.ts, tests/test_w4_l3.py | |
 | PK1 lô 2 (web: chặn ở CSDL, trang xác nhận; công tắc tắt) | xong phần mã, chờ CI | 2026-12-27 | web/neon/migrations/20261230110000_pk1b_chan.sql, web/src/lib/passkey, web/src/app/[locale]/confirm | tests/test_pk1b_chan.py, web/tests/pk1b_chan.test.ts |
+| AV1 (web: thời gian chờ, log, trần địa chỉ, thử lại) | đang: PR mở | 2026-12-27 | web/src/lib/db/, docs/bao_mat/ | web/tests/av1x_rest.test.ts | |
 | AV1 (web: đóng phiên cũ, che thẻ khác) | đang: PR mở | 2026-12-27 | web/src/lib/auth/, web/src/components/CanhPhien.tsx | web/tests/av1y_phien.test.ts | |
