@@ -11,7 +11,6 @@ Luật đề xuất là của kiosk (`chi_tieu_ct1`, CT1): giữ nguyên tổng 
 Thứ hạng nguyện vọng chỉ dùng để ĐẾM nhu cầu, không đi vào ưu tiên của học sinh nào (bất biến 2).
 """
 
-import json
 import os
 import shutil
 import sqlite3
@@ -223,7 +222,7 @@ class handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             if n > chay.TOI_DA_BYTE:
                 return self._tra(413, _loi("tep_khong_hop_le", path="request"))
-            body = json.loads(self.rfile.read(n) or b"{}")
+            body = chay.xuat.doc_json(self.rfile.read(n) or b"{}")
             if not isinstance(body, dict) or not isinstance(body.get("du_lieu"), dict):
                 raise ValueError("body")
         except (ValueError, TypeError):
