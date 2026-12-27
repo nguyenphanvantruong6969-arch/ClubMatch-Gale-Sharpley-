@@ -121,20 +121,35 @@ export default function DemoClient() {
         <span>{t.giu("labelNote")}</span>
       </p>
 
-      <fieldset className="demo-scenarios">
-        <legend>{t.giu("scenarioLabel")}</legend>
-        {SCENARIOS.map((s, i) => (
-          <label key={s.id} className="demo-scenario">
-            <input type="radio" name="scenario" checked={idx === i} onChange={() => pick(i)} />
-            <span>
-              <strong>{t.giu(`scenarios.${s.id}.name`)}</strong>
-              <span>{t.giu(`scenarios.${s.id}.desc`)}</span>
+      <div className="demo-main">
+        {/* BT11: nút đứng trước sân khấu, để trên điện thoại thấy ngay mà không phải cuộn. Màn rộng vẫn ở đầu cột phải. */}
+        <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
+          <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
+            {t.giu("controls.step")}
+          </button>
+          <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+            {t.giu("controls.back")}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
+            {running ? t.giu("controls.pause") : t.giu("controls.play")}
+          </button>
+          <button type="button" className="link-btn" onClick={restart} disabled={step === 0}>
+            {t.giu("controls.reset")}
+          </button>
+          <label className="demo-speed">
+            <span>{t.giu("controls.speed")}</span>
+            <span className="chon-giu">
+              {t.chon((t) => (Object.keys(SPEEDS) as Speed[]).map((k) => t(`controls.${k}`)))}
+              <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
+                {(Object.keys(SPEEDS) as Speed[]).map((k) => (
+                  <option key={k} value={k}>
+                    {t(`controls.${k}`)}
+                  </option>
+                ))}
+              </select>
             </span>
           </label>
-        ))}
-      </fieldset>
-
-      <div className="demo-main">
+        </div>
         <div className="demo-stage">
           <svg viewBox={`0 0 360 ${H}`} role="img" aria-label={t("stageLabel")} aria-describedby="stage-desc">
             {students.map((s, i) => {
@@ -175,34 +190,20 @@ export default function DemoClient() {
           </p>
         </div>
 
-        <div className="demo-side">
-          <div ref={controlsRef} role="group" aria-label={t("controls.label")} className="demo-controls">
-            <button type="button" className="btn btn-primary" onClick={() => setStep((s) => Math.min(total, s + 1))} disabled={done}>
-              {t.giu("controls.step")}
-            </button>
-            <button type="button" className="link-btn" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-              {t.giu("controls.back")}
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={() => setPlaying((p) => !p)} disabled={done} aria-pressed={running}>
-              {running ? t.giu("controls.pause") : t.giu("controls.play")}
-            </button>
-            <button type="button" className="link-btn" onClick={restart} disabled={step === 0}>
-              {t.giu("controls.reset")}
-            </button>
-            <label className="demo-speed">
-              <span>{t.giu("controls.speed")}</span>
-              <span className="chon-giu">
-                {t.chon((t) => (Object.keys(SPEEDS) as Speed[]).map((k) => t(`controls.${k}`)))}
-                <select value={speed} onChange={(e) => setSpeed(e.target.value as Speed)}>
-                  {(Object.keys(SPEEDS) as Speed[]).map((k) => (
-                    <option key={k} value={k}>
-                      {t(`controls.${k}`)}
-                    </option>
-                  ))}
-                </select>
+        {/* BT11: chọn tình huống đứng sau nút và sân khấu, để trên điện thoại thấy hai thứ đó trước. */}
+        <fieldset className="demo-scenarios">
+          <legend>{t.giu("scenarioLabel")}</legend>
+          {SCENARIOS.map((s, i) => (
+            <label key={s.id} className="demo-scenario">
+              <input type="radio" name="scenario" checked={idx === i} onChange={() => pick(i)} />
+              <span>
+                <strong>{t.giu(`scenarios.${s.id}.name`)}</strong>
+                <span>{t.giu(`scenarios.${s.id}.desc`)}</span>
               </span>
             </label>
-          </div>
+          ))}
+        </fieldset>
+        <div className="demo-side">
           <p className="demo-progress num">{t.giu("progress", { n: step, total })}</p>
           <p className="demo-now" aria-live="polite" aria-atomic="true">
             {now}

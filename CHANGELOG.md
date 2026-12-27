@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — BT11 (web): trang công khai gọn hơn
+
+- Chạy thử: nút Bước tiếp theo và sân khấu đứng trước, chọn tình huống đứng sau (màn rộng: cột phải).
+- Trang chủ, cách hoạt động, hỏi đáp, cho học sinh, dữ liệu và bảo mật: rút câu tiếng Anh để trang tiếng Việt hết dòng trống. Quyền riêng tư và trang nghiên cứu giữ nguyên.
+- Hộp xác minh Cloudflare theo ngôn ngữ và nền sáng / đêm của trang.
+- Thay hai câu mơ hồ ở trang chủ (đổi câu Truong đã chọn ở PX18).
+- Chưa làm: chỉ hiện hộp xác minh khi cần bấm, vì chỗ 65 px sẽ để trống hoặc nút phải nhảy.
+- `web/src/components/demo/DemoClient.tsx`, `web/src/components/TurnstileWidget.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/auth/turnstile_widget.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs` (đo dòng trống VI, nút của bản chạy thử).
 ## 2026-12-27 — NK1 (web): nhật ký thao tác bằng lời thường
 
 - Trang Nhật ký hiện tên người, câu lạc bộ, học kỳ thay cho mã; vai trò, trạng thái, giai đoạn thành chữ (VI và EN); giờ ISO thành giờ Việt Nam. Dòng tiêu đề nói rõ việc gì, với ai («Thêm thành viên: …»).
