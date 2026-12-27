@@ -2075,6 +2075,9 @@
       "chuaMo": "Cổng đăng ký chưa mở. Danh sách câu lạc bộ sẽ hiện ở đây khi cổng mở.",
       "daDong": "Cổng đăng ký đã đóng và phiếu được giữ nguyên. Kết quả sẽ hiện ở đây khi nhà trường công bố."
     },
+    "thayDoiChuaGuiGon": "Thay đổi chưa được nộp.",
+    "roiTrangDaNop": "Thay đổi chưa được nộp. Vẫn rời trang?",
+    "roiTrangNhap": "Thay đổi chưa được lưu. Vẫn rời trang?",
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",
@@ -2159,8 +2162,7 @@
     "chuaNop": "Phiếu chưa được nộp.",
     "daNopGon": "Phiếu đã nộp.",
     "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
-    "chuaNopLai": "Thay đổi chưa được nộp.",
-    "denBuocNop": "Đến bước nộp"
+    "chuaNopLai": "Thay đổi chưa được nộp."
   },
   "thuThach": {
     "ds": {

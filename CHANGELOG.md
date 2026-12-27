@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — BT9 (web): không mất thay đổi sau khi nộp phiếu
+
+- Lỗi: đã nộp rồi đổi thứ tự thì không được gửi, nhưng đầu trang vẫn báo «Phiếu đã nộp», đóng trang cũng không hỏi.
+- Dựng trên SV1 (PR 268), thay lời nhắc và lời hỏi khi đóng trang của SV1 ở phiếu này để chỉ còn một: câu của SV1, cách nhận thay đổi của BT9 (đổi rồi đổi lại như cũ thì thôi nhắc).
+- Nay: thôi báo đã nộp, nói «Thay đổi chưa được nộp», có nút Nộp lại ở mọi bước, và hỏi lại trước khi rời trang (kể cả bản nháp chưa kịp lưu). Phiếu đã nộp không tự bị ghi đè.
+- Giới hạn: Safari trên iPhone không hỏi khi đóng thẻ; nút Quay lại của trình duyệt chưa bắt được.
+- `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/portal/canh_roi_trang.ts`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/bt9_thay_doi_chua_gui.test.ts`, `web/scripts/kiem-trang-cong.mjs` (`web/scripts/cong/may_gia.mjs` thêm phiếu đã nộp).
+
 ## 2026-12-27 — SV3 (web): các chỗ nhỏ còn dễ hiểu lầm
 
 - Vòng 2, Cơ hội thứ hai: đã lưu rồi mà đổi ô chọn thì dòng «đã lưu» đổi thành «Thay đổi chưa được lưu».
@@ -29,6 +38,8 @@
 - Tests: `web/scripts/kiem-trang-cong.mjs` đo chân trang ở 1900 × 700.
 
 ## 2026-12-27 — SV1 (web): trang nói rõ đã lưu hay chưa
+
+- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi. Dòng lưu nháp nói phiếu chỉ được tính sau khi nộp.
 
 - Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi.
 - Vòng 2 và Cơ hội thứ hai: mỗi buổi tự nói đã lưu hay chưa; có hơn một buổi thì nút lưu gọi tên buổi.

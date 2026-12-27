@@ -2075,6 +2075,9 @@
       "chuaMo": "Registration is not open yet. Clubs will appear here when it opens.",
       "daDong": "Registration is closed and the form is kept as it is. Results will show here once the school publishes them."
     },
+    "thayDoiChuaGuiGon": "Changes are not submitted yet.",
+    "roiTrangDaNop": "Changes are not submitted yet. Leave the page anyway?",
+    "roiTrangNhap": "Changes are not saved yet. Leave the page anyway?",
     "daNop": "Form submitted at {luc}. You can change it until {han}.",
     "han": "Registration closes in {ngay} days {gio} hours.",
     "dangLuu": "Saving draft…",
@@ -2159,8 +2162,7 @@
     "chuaNop": "Not submitted yet.",
     "daNopGon": "Form submitted.",
     "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here.",
-    "chuaNopLai": "Changes not submitted yet.",
-    "denBuocNop": "Go to submit"
+    "chuaNopLai": "Changes not submitted yet."
   },
   "thuThach": {
     "ds": {
