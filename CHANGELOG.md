@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-27 — SV2 (web): điểm danh buổi cũ hiện lại đúng dấu đã ghi
+
+- Giáo viên, quản trị: chọn một buổi cũ hơn 6 buổi gần nhất thì bảng hiện dấu đã ghi, không còn «có mặt» cho mọi em; bấm Lưu không còn ghi đè nhầm. Đọc không được thì báo lỗi, không dựng bảng.
+- Bỏ câu cảnh báo ghi đè của SV1. Không migration: đọc thẳng hai bảng điểm danh, quyền đọc do RLS sẵn có quyết định.
+- `web/src/lib/phan_bo/diem_danh.ts`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, hai trang điểm danh, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/sv2_diem_danh_buoi_cu.test.ts`.
+
 ## 2026-12-27 — SV1 (web): trang nói rõ đã lưu hay chưa
 
 - Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi. Dòng lưu nháp nói phiếu chỉ được tính sau khi nộp.
