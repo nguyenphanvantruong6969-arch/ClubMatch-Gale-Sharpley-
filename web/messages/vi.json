@@ -186,9 +186,7 @@
       "title": "Đăng ký câu lạc bộ, không cần nhanh tay.",
       "lede": "Phiếu nộp lúc nào trong hạn cũng được xét như nhau, và ai cũng biết lý do của kết quả xếp.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
-      "useCode": "Vào bằng mã cá nhân",
-      "register": "Đăng ký trường mới",
-      "researchLink": "Dự án nghiên cứu của học sinh"
+      "useCode": "Vào bằng mã cá nhân"
     },
     "logoLon": {
       "moTa": "Hình logo ClubMatch phóng lớn: phiếu nguyện vọng ở giữa, nối tới các câu lạc bộ xung quanh.",
@@ -2075,6 +2073,9 @@
       "chuaMo": "Cổng đăng ký chưa mở. Danh sách câu lạc bộ sẽ hiện ở đây khi cổng mở.",
       "daDong": "Cổng đăng ký đã đóng và phiếu được giữ nguyên. Kết quả sẽ hiện ở đây khi nhà trường công bố."
     },
+    "thayDoiChuaGuiGon": "Thay đổi chưa được nộp.",
+    "roiTrangDaNop": "Thay đổi chưa được nộp. Vẫn rời trang?",
+    "roiTrangNhap": "Thay đổi chưa được lưu. Vẫn rời trang?",
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
     "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
     "dangLuu": "Đang lưu nháp…",
@@ -2158,7 +2159,8 @@
     "camKetXem": "Xem mã cam kết",
     "chuaNop": "Phiếu chưa được nộp.",
     "daNopGon": "Phiếu đã nộp.",
-    "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây."
+    "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
+    "chuaNopLai": "Thay đổi chưa được nộp."
   },
   "thuThach": {
     "ds": {
@@ -2271,7 +2273,8 @@
       "soCauDe": "Số câu mỗi đề",
       "suaCaiDat": "Sửa cài đặt",
       "canThem": "Cần bổ sung trước khi mở thử thách",
-      "cauSai": "Một số câu hỏi chưa hợp lệ"
+      "cauSai": "Một số câu hỏi chưa hợp lệ",
+      "xoaHieu": "Xoá cả thử thách và {n} câu hỏi, không lấy lại được."
     },
     "meo": {
       "title": "Cách ra câu hỏi tốt",
@@ -2546,7 +2549,8 @@
     "dem": "{n}/{tong} ký tự",
     "du": "Đủ 10 ký tự.",
     "kyTuLa": "Mã chỉ gồm chữ và số. Hãy kiểm tra lại ký tự vừa nhập.",
-    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại."
+    "thua": "Mã dài hơn 10 ký tự. Hãy kiểm tra lại.",
+    "chuaThamGia": "Chưa tham gia."
   },
   "thanhVien": {
     "title": "Thành viên",
@@ -2890,7 +2894,8 @@
       "nhaTruongChuyen": "Nhà trường đã chuyển chỗ sang {clb} vào buổi {buoi}.",
       "nhaTruongBo": "Nhà trường đã bỏ chỗ ở buổi {buoi}.",
       "daDoiCoHoi2": "Đã đổi sang {clb} vào buổi {buoi} qua Cơ hội thứ hai",
-      "chuaCoLoiMoi": "Chưa có lời mời"
+      "chuaCoLoiMoi": "Chưa có lời mời",
+      "tuChoiHeQua": "Từ chối thì mất chỗ này, không lấy lại được."
     },
     "diemDanh": {
       "tieuDe": "Điểm danh",
@@ -3028,7 +3033,8 @@
       "vang": "Không phép",
       "vang_phep": "Có phép"
     },
-    "viecKhac": "Việc khác"
+    "viecKhac": "Việc khác",
+    "chuaLuu": "Buổi này chưa được lưu."
   },
   "lich": {
     "ics": {
@@ -3819,9 +3825,14 @@
       "khongThuocDien": "Học sinh không cần làm gì ở Cơ hội thứ hai.",
       "luuY": "Mỗi học kỳ chỉ đổi được một lần. Số bốc thăm, điểm và huy chương giữ như vòng 1, còn câu trả lời khảo sát không ảnh hưởng.",
       "dangMo": "Cơ hội thứ hai đang mở. Học sinh có thể xin đổi sang câu lạc bộ còn chỗ.",
-      "xem": "Xem Cơ hội thứ hai"
+      "xem": "Xem Cơ hội thứ hai",
+      "nopBuoi": "Lưu yêu cầu {buoi}"
     },
-    "moTrang": "Chọn câu lạc bộ vòng 2"
+    "moTrang": "Chọn câu lạc bộ vòng 2",
+    "daLuuBuoi": "Đã lưu danh sách.",
+    "chuaLuuBuoi": "Chưa lưu.",
+    "doiChuaLuu": "Thay đổi chưa được lưu.",
+    "nopBuoi": "Lưu danh sách {buoi}"
   },
   "bs1": {
     "tieuDe": "Khảo sát tuần 3",

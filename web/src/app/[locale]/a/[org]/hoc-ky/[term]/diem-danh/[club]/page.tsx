@@ -31,11 +31,11 @@ export default async function Page({ params, searchParams }: {
   if (!SLUG.test(org) || !UUID.test(term) || !UUID.test(club)) return khong;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
-  const [o, r] = await Promise.all([docOrg(p.rest, org), docDiemDanhClb(p.rest, club)]);
+  const sp = await searchParams;
+  const [o, r] = await Promise.all([docOrg(p.rest, org), docDiemDanhClb(p.rest, club, typeof sp.ngay === "string" ? sp.ngay : "")]);
   if (!o.ok || !o.data) return khong;
   if (!r.ok || !r.data) return <TrangCan tieuDe={t.giu("tieuDe")} noiDung={h.ghep((hh) => moTaLoi(hh as never, r.errors[0], coMa))} />;
   if (r.data.term.id !== term) return khong;
-  const sp = await searchParams;
   const [nk, ban, tg] = await Promise.all([docNhatKy(p.rest, club), docBanCanSu(p.rest, club), docThamGiaClb(p.rest, club)]);
   return (
     <div className="wrap page portal">
