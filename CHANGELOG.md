@@ -22,7 +22,7 @@
 
 ## 2026-12-27 — SV1 (web): trang nói rõ đã lưu hay chưa
 
-- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi. Dòng lưu nháp nói phiếu chỉ được tính sau khi nộp.
+- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi.
 - Vòng 2 và Cơ hội thứ hai: mỗi buổi tự nói đã lưu hay chưa; có hơn một buổi thì nút lưu gọi tên buổi.
 - Điểm danh (giáo viên, quản trị, ban cán sự): buổi chưa lưu thì nói chưa lưu; ngày cũ hơn 6 buổi gần nhất thì báo lưu sẽ ghi đè.
 - Xoá cả thử thách: phải đánh dấu xác nhận, câu xác nhận nói số câu hỏi sẽ mất. Lời mời chỗ trống: nói hệ quả của «Từ chối» trước khi bấm.
