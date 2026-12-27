@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — BT14 (web): chữ số rộng bằng nhau
+
+- Be Vietnam Pro không có chữ số đều bề rộng. Mười chữ số ở bảng, bộ đếm, số ghế, hạng và giờ nay lấy từ phông có sẵn trên máy (Arial, Helvetica, Roboto, Liberation Sans); chữ cái giữ nguyên, không tải thêm tệp nào.
+- Máy không có phông nào trong số đó thì chữ số như trước. Chưa thử trên điện thoại thật.
+- `web/src/app/globals.css`, `DESIGN.md` mục 7 luật 7. Không migration.
+- Tests: `web/tests/bt14_so_deu.test.ts`, `web/scripts/kiem-trang-cong.mjs` đo «111» và «444» bằng Chromium.
 ## 2026-12-27 — BT13 (web): nút nói vì sao, danh sách trống có bước tiếp, một tầng gập
 
 - Nút lưu câu trả lời và nút Vào (mã cá nhân) luôn bấm được; bấm khi còn thiếu thì nói thiếu gì (L21).
