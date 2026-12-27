@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — AV1 lô B (web): dò tham số của mọi trang, thôi đọc mã từ địa chỉ
+
+- `web/tests/av1p_trang.test.ts`: mọi trang có tham số không chuyển giá trị sai dạng xuống CSDL. Bảng ASVS: 2.2.1 giữ `dat`.
+- Trang Tham gia và Phụ huynh thôi điền mã từ `?ma=`; dán liên kết cũ vào ô vẫn chạy (chưa có mã mời hay thành viên nào trên bản chính). 14.2.1 vẫn `mot_phan` vì mã một lần của dịch vụ đăng nhập.
+
 ## 2026-12-27 — AV1 lô B (web): hàm Python đọc JSON chặt, báo lỗi không theo chuyển hướng
 
 - `web/api/*`: thân yêu cầu có khoá lặp, NaN hoặc Infinity bị từ chối; lời gọi PostHog của động cơ không đi theo chuyển hướng.
