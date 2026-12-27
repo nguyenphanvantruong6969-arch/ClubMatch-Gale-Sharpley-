@@ -6,6 +6,7 @@
 - Gắn Google hoặc đổi passkey xong có lời mời kèm liên kết tới trang Phiên đang mở. Câu chữ mới ở vi và en.
 - `web/src/lib/auth/vua_dang_nhap.ts`, các `actions.ts` liên quan, `web/src/components/{hoc_ky/Flash,vao/GoiYGan,passkey/Passkey}.tsx`, `docs/bao_mat/PHAN_QUYEN.md`.
 - Tests: `web/tests/av2c_dang_nhap_lai.test.ts`.
+
 ## 2026-12-27 — BS4 (web): đưa trang so sánh học kỳ vào main
 
 - Bản BS4 ngày 15/12 (PR 103) đã gộp vào một nhánh cũ nên chưa từng vào main. Nay đưa vào main, giữ cách chạy như cũ, sửa theo luật đã có từ đó.
