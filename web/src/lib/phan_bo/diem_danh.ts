@@ -10,6 +10,8 @@ export type TrangThaiDd = (typeof TRANG_THAI_DD)[number];
 export const SO_BUOI_XET = 3;
 export const NGUONG_VANG = 2;
 export const NGAY_LUI_TOI_DA = 120;
+/** Số buổi gần nhất hàm `diem_danh_clb` trả kèm. */
+export const SO_BUOI_TRA = 6;
 
 export type ClbDiemDanh = { id: string; name: string; day_id: string; so_em: number; so_buoi: number; can_xem: number };
 export type DsClbDiemDanh = { term: { id: string; name: string; phase: string }; clb: ClbDiemDanh[] };
@@ -21,6 +23,8 @@ export type DiemDanhClb = {
   hom_nay: string;
   hoc_sinh: HsDiemDanh[];
   buoi_gan_day: BuoiDiemDanh[];
+  /** SV2: buổi đang xem khi nó đã ghi nhưng cũ hơn các buổi trong `buoi_gan_day` (đọc thêm từ bảng). */
+  buoi_cu?: BuoiDiemDanh;
 };
 
 export const NGAY_ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -43,9 +47,14 @@ export function docForm(f: Iterable<[string, FormDataEntryValue]>): { membership
   return ra.length > 0 && ra.length <= 500 ? ra : null;
 }
 
+/** Buổi đã ghi của một ngày, nếu có. */
+export function buoiCua(d: Pick<DiemDanhClb, "buoi_gan_day" | "buoi_cu">, ngay: string): BuoiDiemDanh | undefined {
+  return d.buoi_gan_day.find((b) => b.ngay === ngay) ?? (d.buoi_cu?.ngay === ngay ? d.buoi_cu : undefined);
+}
+
 /** Giá trị mặc định của mỗi em cho một ngày: đã ghi thì lấy, chưa thì "có mặt". */
-export function macDinh(d: Pick<DiemDanhClb, "buoi_gan_day">, ngay: string, membershipId: string): TrangThaiDd {
-  return d.buoi_gan_day.find((b) => b.ngay === ngay)?.diem[membershipId] ?? "co_mat";
+export function macDinh(d: Pick<DiemDanhClb, "buoi_gan_day" | "buoi_cu">, ngay: string, membershipId: string): TrangThaiDd {
+  return buoiCua(d, ngay)?.diem[membershipId] ?? "co_mat";
 }
 
 export type DongCuaEm = { club_id: string; ngay: string; trang_thai: TrangThaiDd };
@@ -70,8 +79,26 @@ export function docClbDiemDanh(rest: Rest, termId: string): Promise<Kq<DsClbDiem
   return rest.rpc<DsClbDiemDanh>("clb_diem_danh", { p_term: termId });
 }
 
-export function docDiemDanhClb(rest: Rest, clubId: string): Promise<Kq<DiemDanhClb>> {
-  return rest.rpc<DiemDanhClb>("diem_danh_clb", { p_club: clubId });
+const ngayCoThat = (ngay: string) => NGAY_ISO.test(ngay) && !Number.isNaN(Date.parse(ngay)) && new Date(ngay).toISOString().startsWith(ngay);
+
+/**
+ * Trang điểm danh của một CLB. Hàm SQL chỉ trả 6 buổi gần nhất, nên khi `ngay` cũ hơn thì đọc thêm buổi đó từ bảng (RLS: giáo
+ * viên CLB và admin). Không đọc được thì trả lỗi: bảng «có mặt hết» mà bấm Lưu sẽ ghi đè dấu thật.
+ */
+export async function docDiemDanhClb(rest: Rest, clubId: string, ngay = ""): Promise<Kq<DiemDanhClb>> {
+  const r = await rest.rpc<DiemDanhClb>("diem_danh_clb", { p_club: clubId });
+  if (!r.ok || !r.data) return r;
+  const gan = r.data.buoi_gan_day;
+  // Chưa đủ 6 buổi, hoặc ngày không cũ hơn buổi cũ nhất đã trả: không còn buổi nào bị thiếu.
+  if (gan.length < SO_BUOI_TRA || !ngayCoThat(ngay) || ngay >= gan[gan.length - 1].ngay) return r;
+  const s = await rest.select<{ id: string }>("attendance_session", `club_id=eq.${clubId}&ngay=eq.${ngay}&select=id`);
+  if (!s.ok) return { ok: false, data: null, errors: s.errors };
+  const id = s.data?.[0]?.id;
+  if (!id) return r;
+  const m = await rest.select<{ membership_id: string; trang_thai: TrangThaiDd }>("attendance_mark", `session_id=eq.${id}&select=membership_id,trang_thai`);
+  if (!m.ok) return { ok: false, data: null, errors: m.errors };
+  const diem = Object.fromEntries((m.data ?? []).map((k) => [k.membership_id, k.trang_thai]));
+  return { ...r, data: { ...r.data, buoi_cu: { id, ngay, diem } } };
 }
 
 export async function docDiemDanhCuaToi(rest: Rest, termId: string): Promise<Kq<DongCuaEm[]>> {
