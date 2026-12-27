@@ -45,6 +45,7 @@ export const KHUNG: Record<string, Khung> = {
   "a/thanh-vien/nhap": { hinh: "chu", ten: "thanhVien.nhap.title", ve: true },
   "a/thoa-thuan-du-lieu": { hinh: "chu", ten: "thoaThuan.title", ve: true },
   "a/xoa-du-lieu": { hinh: "hang", ten: "xoaDuLieu.tieuDe", ve: true },
+  "a/so-sanh": { hinh: "bang", ten: "bs4.tieuDe", ve: true },
   "a/hoc-ky/*": { hinh: "haiCot", tab: "hocKy", ve: true },
   "a/hoc-ky/*/tien-do": { hinh: "bang", ten: "hocKy.tienDo.tieuDe", tab: "tienDo", ve: true },
   "a/hoc-ky/*/phan-bo": { hinh: "haiCot", ten: "hocKy.phanBo.tieuDe", ve: true },

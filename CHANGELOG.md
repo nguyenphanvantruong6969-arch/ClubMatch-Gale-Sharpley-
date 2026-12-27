@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — BS4 (web): đưa trang so sánh học kỳ vào main
+
+- Bản BS4 ngày 15/12 (PR 103) đã gộp vào một nhánh cũ nên chưa từng vào main. Nay đưa vào main, giữ cách chạy như cũ, sửa theo luật đã có từ đó.
+- Migration đổi số thành `20261231100000_bs4_so_sanh_hoc_ky.sql`; quản trị nền tảng chỉ xem được khi đang mở khoá khẩn (LT4, `app.pa_mo_khoa`). Chưa chạy trên Neon chính.
+- `web/src/app/[locale]/a/[org]/so-sanh/page.tsx`: khung trang như các trang cổng hiện nay (`chanChuaDongY`, `requirePortal`, `t.giu`, khung chờ `a/so-sanh`), bảng cuộn được bằng bàn phím. Biểu đồ vẽ bằng thanh HTML nên không chữ nào dưới 15 px và theo chế độ tối.
+- Câu chữ theo luật từ vựng (học sinh thay cho em, câu lạc bộ thay cho CLB, không xưng bạn, không dấu « »); lỗi `du_lieu_sai` viết lại. Route xuất Excel ghi lần bị từ chối (`goiCoNhatKy`).
+- Liên kết "So sánh các học kỳ" ở cột phụ trang Học kỳ khi trường có từ hai học kỳ.
+- Tests: `tests/test_bs4_so_sanh_hoc_ky.py` (quản trị nền tảng cần mở khoá khẩn), `web/tests/so_sanh_ky.test.ts`, `web/tests/av1l_dau_vao.test.ts` (route mới).
+
 ## 2026-12-27 — AV1 lô D: câu đầy đủ về bản ghi bảo mật trên trang Quyền riêng tư
 
 - `web/messages/{vi,en}.json`, mục "Khi có tài khoản": câu về bản ghi nay kể các sự kiện bảo mật được ghi (đăng nhập, đăng xuất, gửi mã, thay đổi passkey, yêu cầu bị từ chối), khớp `web/src/lib/bao_mat/nhat_ky_bao_mat.ts`. Truong duyệt ngày 27/12/2026.
@@ -1205,6 +1214,12 @@
 - `web/scripts/kiem_offline.mjs`: kiểm bằng Chromium thật (tải lại khi mất mạng hiện trang offline, cache không chứa trang động). Không chạy trong CI.
 - Tests: `web/tests/mat_mang.test.ts` (23: định tuyến, 5xx, giới hạn cache, riêng tư, cache có phiên bản, mô phỏng sw.js bằng vm, tệp tĩnh).
 - Truong đã duyệt (2026-12-15) thay 2 test bảo vệ «không có chế độ ngoại tuyến» (`web/tests/ung_dung_cai_dat.test.ts`) bằng bản siết: chỉ sw.js + sw-quy-tac.js, chỉ DangKyOffline.tsx đăng ký.
+
+## 2026-12-15 — BS4 (web): so sánh giữa các học kỳ
+
+- Hàm SQL chỉ đọc `public.so_sanh_hoc_ky(org, gom_thu)` (`web/neon/migrations/20261215130000_bs4_so_sanh_hoc_ky.sql`): mỗi học kỳ đã công bố một dòng (lần xếp đã chọn): nv1, top2, chưa có chỗ, bốc thăm, hài lòng C3 (chỉ khi ≥ 5 trả lời), số khiếu nại, nhu cầu từng CLB. Admin trường / platform admin. `gom_thu` mặc định false; học kỳ chưa công bố chỉ hiện khi bật và ghi «mô phỏng».
+- Web: `web/src/lib/phan_bo/so_sanh_ky.ts`, trang `/a/[org]/so-sanh` (biểu đồ cột nhỏ SVG + bảng + nhu cầu CLB), `web/src/components/so_sanh/BieuDoCot.tsx`, tải Excel `/api/so-sanh/[org]`, lối vào ở danh sách học kỳ, khối `bs4` trong `web/messages/{vi,en}.json`.
+- Tests: `web/tests/so_sanh_ky.test.ts` (6), `tests/test_bs4_so_sanh_hoc_ky.py` (RLS; chạy ở job `rls`, thêm vào `web.yml`).
 
 ## 2026-12-15 — BS2 (web): vòng 2 cho học sinh chưa có CLB
 

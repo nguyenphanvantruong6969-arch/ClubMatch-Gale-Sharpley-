@@ -214,6 +214,7 @@ describe("AV1: đầu vào được kiểm trước khi tới CSDL (ASVS 2.2.1)"
       ["tu-kiem", async (v) => (await import("../src/app/api/tu-kiem/[term]/route")).GET(req(), ctx({ term: v }))],
       ["ngan-hang", async (v) => (await import("../src/app/api/thu-thach/[club]/ngan-hang/route")).GET(req(), ctx({ club: v }))],
       ["media", async (v) => (await import("../src/app/api/media/[...duong]/route")).GET(req(), ctx({ duong: [v] }))],
+      ["so-sanh", async (v) => (await import("../src/app/api/so-sanh/[org]/route")).GET(req(), ctx({ org: v }))],
     ];
     for (const [ten, goi] of bo) {
       gui.length = 0;
@@ -228,7 +229,7 @@ describe("AV1: đầu vào được kiểm trước khi tới CSDL (ASVS 2.2.1)"
     expect(route).toEqual([
       // Dò ở trên.
       "dang-ky/[term]/cho", "danh-sach/[term]", "hoc-ky/[term]/nghien-cuu", "hoc-ky/[term]/so-nhap", "lich/[term]", "media/[...duong]",
-      "thu-thach/[club]/ngan-hang", "tu-kiem/[term]",
+      "so-sanh/[org]", "thu-thach/[club]/ngan-hang", "tu-kiem/[term]",
       // Có test riêng: callback (dn1_dang_nhap), lam-bai và nhap-diem (xuLyLamBai, xuLyNhapDiem), csp-bao-cao, cron (bí mật), ma-dang-nhap (md3).
       "auth/callback", "cron/thong-bao", "csp-bao-cao", "lam-bai/[hanhDong]", "ma-dang-nhap/phat", "thu-thach/nhap-diem",
       // Không nhận đầu vào quyết định gì: phien không có tham số, toi chỉ có ngôn ngữ để chọn câu chữ.
