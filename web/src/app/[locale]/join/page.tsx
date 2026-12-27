@@ -48,6 +48,7 @@ export default async function Page({ searchParams }: {
       <form action={daDangNhap ? thamGiaAction : nhoMaRoiDangNhap} className="consent-form">
         <input type="hidden" name="locale" value={locale} />
         <OMaMoi nhan={t.giu("ma")} goiY={t.giu("maHint")} nut={daDangNhap ? t.giu("nut") : t.giu("nutDangNhap")} macDinh={ma}
+          nhac={daDangNhap && maNho ? t.giu("chuaThamGia") : undefined}
           chu={{ nay: chuGo(locale), kia: chuGo(ngonNguKia(locale)) }} />
       </form>
     </div>

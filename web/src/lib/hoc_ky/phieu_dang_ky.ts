@@ -125,6 +125,10 @@ export function thanhPayload(p: Phieu, ngay: NgayDangKy[]) {
   });
 }
 
+/** BT9: dấu của một phiếu, để biết máy chủ đã nhận đúng thứ đang hiện chưa. Không tính thứ tự ghi các huy chương. */
+export const khoaPhieu = (p: Phieu, ngay: NgayDangKy[]) =>
+  JSON.stringify(thanhPayload(p, ngay).map((d) => ({ ...d, medals: Object.entries(d.medals).sort(([a], [b]) => a.localeCompare(b)) })));
+
 export interface DongNguyenVong { day_id: string; club_id: string; rank: number }
 export interface DongHuyChuong { day_id: string; club_id: string; medal: Medal; is_default: boolean }
 

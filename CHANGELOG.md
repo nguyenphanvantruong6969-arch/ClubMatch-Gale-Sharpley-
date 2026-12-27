@@ -8,6 +8,30 @@
 - `web/src/app/[locale]/page.tsx`, `web/src/components/trang/{MoDau.css,TheoChuot.tsx}`, `web/messages/{vi,en}.json`, `DESIGN.md`. Không migration.
 - Tests: `web/tests/px20_mo_dau.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs`.
 
+## 2026-12-27 — BT9 (web): không mất thay đổi sau khi nộp phiếu
+
+- Lỗi: đã nộp rồi đổi thứ tự thì không được gửi, nhưng đầu trang vẫn báo «Phiếu đã nộp», đóng trang cũng không hỏi.
+- Dựng trên SV1 (PR 268), thay lời nhắc và lời hỏi khi đóng trang của SV1 ở phiếu này để chỉ còn một: câu của SV1, cách nhận thay đổi của BT9 (đổi rồi đổi lại như cũ thì thôi nhắc).
+- Nay: thôi báo đã nộp, nói «Thay đổi chưa được nộp», có nút Nộp lại ở mọi bước, và hỏi lại trước khi rời trang (kể cả bản nháp chưa kịp lưu). Phiếu đã nộp không tự bị ghi đè.
+- Giới hạn: Safari trên iPhone không hỏi khi đóng thẻ; nút Quay lại của trình duyệt chưa bắt được.
+- `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/portal/canh_roi_trang.ts`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`. Không migration.
+- Tests: `web/tests/bt9_thay_doi_chua_gui.test.ts`, `web/scripts/kiem-trang-cong.mjs` (`web/scripts/cong/may_gia.mjs` thêm phiếu đã nộp).
+
+## 2026-12-27 — SV3 (web): các chỗ nhỏ còn dễ hiểu lầm
+
+- Vòng 2, Cơ hội thứ hai: đã lưu rồi mà đổi ô chọn thì dòng «đã lưu» đổi thành «Thay đổi chưa được lưu».
+- Tham gia trường: đăng nhập xong quay lại thì nói chưa tham gia, còn phải bấm «Tham gia».
+- Chạy thử: hàng «Đổi điểm hoặc thứ tự nguyện vọng» có dấu gập, không còn trông như tiêu đề trống.
+- Không đổi dữ liệu, không migration.
+- Tests: `web/tests/sv3_cho_de_hieu_lam.test.ts`.
+
+## 2026-12-27 — SV2 (web): điểm danh buổi cũ hiện lại đúng dấu đã ghi
+
+- Giáo viên, quản trị: chọn một buổi cũ hơn 6 buổi gần nhất thì bảng hiện dấu đã ghi, không còn «có mặt» cho mọi em; bấm Lưu không còn ghi đè nhầm. Đọc không được thì báo lỗi, không dựng bảng.
+- Bỏ câu cảnh báo ghi đè của SV1. Không migration: đọc thẳng hai bảng điểm danh, quyền đọc do RLS sẵn có quyết định.
+- `web/src/lib/phan_bo/diem_danh.ts`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, hai trang điểm danh, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/sv2_diem_danh_buoi_cu.test.ts`.
+
 ## 2026-12-27 — BT8 (tài liệu): DESIGN.md thêm luật từ danh sách của Truong
 
 - Luật mới L21 đến L25 (chỗ trống, nút đang tắt, chỗ kết thúc của việc nhiều bước, hiện trước khi máy chủ trả lời, hai tầng ẩn hiện) và S13 (căn bằng mắt).
@@ -20,6 +44,18 @@
 - Cả chân trang nằm trọn dưới thanh đầu trang ở cửa sổ 1900 × 700. Điện thoại giữ nguyên.
 - `web/src/app/globals.css`. Không migration.
 - Tests: `web/scripts/kiem-trang-cong.mjs` đo chân trang ở 1900 × 700.
+
+## 2026-12-27 — SV1 (web): trang nói rõ đã lưu hay chưa
+
+- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi. Dòng lưu nháp nói phiếu chỉ được tính sau khi nộp.
+
+- Phiếu đăng ký: đã nộp rồi mà còn sửa thì dấu «đã nộp» đổi thành «Thay đổi chưa được nộp», nhắc ở mọi bước, có lối đi thẳng tới bước nộp; tải lại hoặc đóng trang thì trình duyệt hỏi.
+- Vòng 2 và Cơ hội thứ hai: mỗi buổi tự nói đã lưu hay chưa; có hơn một buổi thì nút lưu gọi tên buổi.
+- Điểm danh (giáo viên, quản trị, ban cán sự): buổi chưa lưu thì nói chưa lưu; ngày cũ hơn 6 buổi gần nhất thì báo lưu sẽ ghi đè.
+- Xoá cả thử thách: phải đánh dấu xác nhận, câu xác nhận nói số câu hỏi sẽ mất. Lời mời chỗ trống: nói hệ quả của «Từ chối» trước khi bấm.
+- Không đổi dữ liệu, không migration.
+- `web/src/components/{dang_ky/DangKyForm,vong2/FormVong2,diem_danh/DiemDanhClbView,ket_qua/DanhSachCho}.tsx`, `web/src/app/[locale]/{s/[org]/vong-2,s/[org]/ban-can-su,t/[org]/thu-thach/[club]}/page.tsx`, `web/messages/{vi,en}.json`.
+- Tests: không thêm; chạy bộ kiểm sẵn có trên CI.
 
 ## 2026-12-27 — PK1 (web): trang «Bước xác nhận thứ hai» nói rõ đã lưu chưa và còn thiếu gì
 
