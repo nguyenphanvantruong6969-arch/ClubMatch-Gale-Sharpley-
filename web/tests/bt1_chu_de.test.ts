@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
 import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
+import { SCENARIOS } from "@/lib/demo/scenarios";
 import type { Rest } from "@/lib/db/rest";
 import { docFlash, UUID } from "@/lib/portal/dieu_huong";
 import { CHU_DE, docChuDe, docFormChuDe, goiYChuDe, laChuDe } from "@/lib/xem_truoc/chu_de";
@@ -79,6 +80,16 @@ describe("BT1 hình trên trang", () => {
   it("không câu lạc bộ nào có chủ đề thì không vẽ hình cho cả danh sách", () => {
     expect(coHinhChuDe([null, undefined, "la_hoac"])).toBe(false);
     expect(coHinhChuDe([null, "toan"])).toBe(true);
+  });
+
+  it("trang chủ: mỗi câu lạc bộ thử có hình riêng, dựng ở máy chủ nên gói của phần thử không mang cả bộ hình", () => {
+    const trang = doc("src/app/[locale]/page.tsx"), thu = doc("src/components/trang/HocSinhDemo.tsx");
+    const cap = [...trang.matchAll(/(\w+): <HinhChuDe chuDe="(\w+)" \/>/g)].map((m) => [m[1], m[2]]);
+    expect(cap.map(([id]) => id).sort()).toEqual(SCENARIOS.find((s) => s.id === "co-ban")!.clubs.map((c) => c.id).sort());
+    for (const [, ma] of cap) expect(laChuDe(ma)).toBe(true);
+    expect(new Set(cap.map(([, ma]) => ma)).size).toBe(cap.length);
+    expect(thu).toContain("{hinh[c.id]}");
+    expect(thu).not.toMatch(/import .*(HinhChuDe|hinh_chu_de)/);
   });
 
   it("thẻ đăng ký không còn chữ cái đầu tên; màn hẹp không giấu hình; màu đất chỉ khi đang được chọn; không khung sau hình", () => {

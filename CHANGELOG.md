@@ -10,6 +10,14 @@
 - `web/src/lib/giao_dien/hinh_di.ts`, `web/src/components/ui/HinhDi.tsx`, `web/src/lib/portal/tab_cong.tsx`, các trang của `a/[org]`, `s/[org]`, `components/{hoc_ky/HangLienKet,cong_cu_clb/LienKetHocSinh,giao_vien/TrangGiaoVienView,NavLinks,PortalTabs}.tsx`, `web/messages/{vi,en}.json`.
 - Tests: `web/tests/tab_cong.test.ts` (mục có hình đứng trước chữ).
 
+## 2026-12-27 — BT1 (web): hình câu lạc bộ ở trang chủ
+
+- Phần "Thử làm học sinh" ở trang chủ có hình của từng câu lạc bộ (Robot, Sân khấu, Cờ vua), cùng bộ hình và cùng thứ tự với thẻ đăng ký thật: hình, tên, số chỗ, rồi thứ tự đã chọn ở mép phải (trước đây ở mép trái).
+- Hình dựng ở máy chủ nên gói JavaScript của phần thử không mang cả bộ hình. Không có migration.
+- Migration `20261231120000_bt1_chu_de_clb.sql` đã chạy trên Neon chính ngày 27/12 sau khi sao lưu.
+- `web/src/app/[locale]/page.tsx`, `web/src/components/trang/HocSinhDemo.tsx`, `web/src/components/trang/MoPhong.css`.
+- Tests: `web/tests/bt1_chu_de.test.ts`, `web/tests/px9_trang_chu.test.ts`, `web/scripts/kiem-trang-cong.mjs`.
+
 ## 2026-12-27 — BT1 (web): chủ đề và hình của câu lạc bộ
 
 - Người phụ trách hoặc quản trị trường chọn chủ đề cho câu lạc bộ: 22 chủ đề và "Chủ đề khác", ứng dụng gợi ý sẵn theo tên. Quản trị chọn cho mọi câu lạc bộ trong một lần lưu ở trang học kỳ; giáo viên chọn trong phần Giới thiệu với học sinh.

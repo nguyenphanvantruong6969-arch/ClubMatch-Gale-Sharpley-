@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "@/i18n/dich";
 import { duongDi } from "@/lib/demo/duong_di";
 import { runDemo, type DemoStudent } from "@/lib/demo/engine";
@@ -15,8 +15,9 @@ const VAI = (SC.students.find((s) => s.name === "Chi") ?? SC.students[0]).id;
 const NOP_CUOI = THU_TU.find((o) => o[o.length - 1] === VAI) ?? THU_TU[0];
 const DIEM = [7, 8, 9] as const;
 
-/** PX12, PX13: "Bạn là học sinh". Bấm câu lạc bộ theo thứ tự thích, nộp, rồi xem mình vào đâu và vì sao. Bảy bạn kia giữ nguyên và đều nộp trước. */
-export default function HocSinhDemo() {
+/** PX12, PX13: "Bạn là học sinh". Bấm câu lạc bộ theo thứ tự thích, nộp, rồi xem mình vào đâu và vì sao. Bảy bạn kia giữ nguyên và đều nộp trước.
+ *  BT1: `hinh` là hình chủ đề của từng câu lạc bộ, dựng sẵn ở máy chủ để gói này không phải mang cả bộ hình. */
+export default function HocSinhDemo({ hinh }: { hinh: Record<string, ReactNode> }) {
   const t = useTranslations("px5");
   const [chon, setChon] = useState<string[]>([]);
   const [diemRobot, setDiemRobot] = useState<number>(9);
@@ -56,6 +57,7 @@ export default function HocSinhDemo() {
             return (
               <li key={c.id}>
                 <button type="button" aria-pressed={i >= 0} onClick={() => bam(c.id)}>
+                  {hinh[c.id]}
                   <span className="mp-so num">{i >= 0 ? i + 1 : ""}</span>
                   <span className="mp-ten">{clbGiu(c.id)}</span>
                   <span className="mp-phu">{choGiu(c)}</span>

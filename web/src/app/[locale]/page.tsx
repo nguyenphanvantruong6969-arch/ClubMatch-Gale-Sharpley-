@@ -5,6 +5,7 @@ import TinNhanKhach from "@/components/TinNhanKhach";
 import LogoLon from "@/components/trang/LogoLon";
 import DaiHinh from "@/components/trang/DaiHinh";
 import LoiIch from "@/components/trang/LoiIch";
+import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
 import { CaTruongLazy, HocSinhLazy, ThayCoLazy } from "@/components/trang/MoPhongLazy";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import { Link } from "@/i18n/navigation";
@@ -18,6 +19,9 @@ const PEOPLE: ReadonlyArray<readonly ["teacher" | "student" | "parent", StaticPa
   ["student", "/vao", "hocSinh"],
   ["parent", "/parent", "phuHuynh"],
 ];
+
+/** BT1 (V1, V2): hình chủ đề của ba câu lạc bộ trong phần thử làm học sinh, cùng bộ hình với thẻ đăng ký thật. */
+const HINH = { robot: <HinhChuDe chuDe="robot" />, drama: <HinhChuDe chuDe="san_khau" />, chess: <HinhChuDe chuDe="co_vua" /> };
 
 export async function generateMetadata() {
   const locale = await getLocale();
@@ -88,7 +92,7 @@ export default function Home() {
             <p>{t.giu("thu.body")}</p>
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
-            <HocSinhLazy />
+            <HocSinhLazy hinh={HINH} />
           </TinNhanKhach>
         </div>
       </section>
