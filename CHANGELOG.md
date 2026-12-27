@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-27 — AV2 (web): đóng kín khi lỗi, soát lại bảng ASVS
+
+- Trang cổng đang mở tự che nội dung đúng lúc phiên hết hạn, kể cả khi mất kết nối (14.3.1). Không đọc được dữ liệu đồng ý thì dừng ở trang thử lại thay vì cho qua (16.5.3).
+- Ghi trần kết nối của từng dịch vụ và việc xảy ra khi chạm trần; test so con số trong tài liệu với mã, và kiểm mọi gói chỉ lấy từ npmjs hay PyPI (13.1.2, 13.1.3, 13.2.6, 15.2.4).
+- Đọc lại Neon chính: chín migration AV1 đã có, nên cập nhật các mục đang chờ chúng (5.2.4, 6.3.7, 7.4.2, 7.4.5, 15.2.2, 15.4.2). Đếm lại: mức 1 60/70, mức 2 140/183, mức 3 62/92.
+- `web/src/components/CanhPhien.tsx`, `web/src/lib/auth/trang_thai_phien.ts`, `web/src/lib/dong_y/chan.ts`, `docs/bao_mat/`.
+- Tests: `web/tests/av2d_dong_kin.test.ts`, `tests/test_av1_tai_lieu.py`.
+
 ## 2026-12-27 — AV2 (web): ghi đủ sự kiện bảo mật (ASVS 16.2.1, 16.3.1, 16.3.3, 16.3.4)
 
 - Ghi thêm: vào bằng mã (chỉ kết quả và mã lý do), dữ liệu bị ứng dụng loại hay biểu mẫu bị sửa, dịch vụ đăng nhập và kho tệp hỏng, lần hàm Python từ chối. Mọi dòng bắt buộc có nơi phát sinh. Không ghi mã, email, IP hay giá trị người dùng gõ.

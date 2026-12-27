@@ -5,6 +5,30 @@ import { cookieNeonAuth } from "../bao_mat/header_ra";
 
 export type TrangThaiPhien = "con" | "het" | "khong_ro";
 
+/** Phiên còn bao lâu (mili-giây), để trang đang mở tự che khi tới giờ dù đã mất kết nối (AV2, ASVS 14.3.1). `null` = không biết. */
+export async function phienConLai(
+  cookie: { name: string; value: string }[],
+  env: Record<string, string | undefined> = process.env,
+  goi: typeof fetch = fetch,
+): Promise<number | null> {
+  const cfg = neonAuthEnv(env);
+  const chuyen = cfg && cookieNeonAuth(cookie);
+  if (!cfg || !chuyen) return null;
+  try {
+    const res = await goi(`${cfg.baseUrl}/get-session?disableCookieCache=true&disableRefresh=true`, {
+      headers: { Cookie: chuyen, Origin: env.NEXT_PUBLIC_SITE_URL ?? "https://clubmatch-mauve.vercel.app" },
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(HAN_CHO_MS.xacThuc),
+    });
+    const s = res.ok ? ((await res.json()) as { session?: { expiresAt?: string } } | null)?.session : null;
+    const t = new Date(s?.expiresAt ?? "").getTime();
+    return Number.isFinite(t) ? Math.max(t - Date.now(), 0) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function trangThaiPhien(
   cookie: { name: string; value: string }[],
   env: Record<string, string | undefined> = process.env,

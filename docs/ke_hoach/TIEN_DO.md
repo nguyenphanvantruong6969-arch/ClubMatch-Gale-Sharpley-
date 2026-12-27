@@ -584,5 +584,6 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | PK1 lô 2 (web: chặn ở CSDL, trang xác nhận; công tắc tắt) | xong phần mã, chờ CI | 2026-12-27 | web/neon/migrations/20261230110000_pk1b_chan.sql, web/src/lib/passkey, web/src/app/[locale]/confirm | tests/test_pk1b_chan.py, web/tests/pk1b_chan.test.ts |
 | AV1 (web: thời gian chờ, log, trần địa chỉ, thử lại) | đang: PR mở | 2026-12-27 | web/src/lib/db/, docs/bao_mat/ | web/tests/av1x_rest.test.ts | |
 | AV1 (web: đóng phiên cũ, che thẻ khác) | đang: PR mở | 2026-12-27 | web/src/lib/auth/, web/src/components/CanhPhien.tsx | web/tests/av1y_phien.test.ts | |
-| AV2 (web: gỡ siêu dữ liệu tệp bài làm) | đang: PR mở | 2026-12-27 | web/src/lib/lam_bai/sieu_du_lieu.ts | web/tests/av2a_sieu_du_lieu.test.ts | |
-| AV2 (web: ghi đủ sự kiện bảo mật) | đang: PR mở | 2026-12-27 | web/src/lib/bao_mat/, web/api/, docs/bao_mat/NHAT_KY.md | web/tests/av2b_nhat_ky.test.ts, tests/test_av1_nhat_ky_python.py | |
+| AV2 (web: gỡ siêu dữ liệu tệp bài làm) | xong: PR #251 | 2026-12-27 | web/src/lib/lam_bai/sieu_du_lieu.ts | web/tests/av2a_sieu_du_lieu.test.ts | |
+| AV2 (web: ghi đủ sự kiện bảo mật) | xong: PR #252 | 2026-12-27 | web/src/lib/bao_mat/, web/api/, docs/bao_mat/NHAT_KY.md | web/tests/av2b_nhat_ky.test.ts, tests/test_av1_nhat_ky_python.py | |
+| AV2 (web: đóng kín khi lỗi, soát lại bảng ASVS) | đang: PR mở | 2026-12-27 | web/src/components/CanhPhien.tsx, web/src/lib/dong_y/chan.ts, docs/bao_mat/ | web/tests/av2d_dong_kin.test.ts, tests/test_av1_tai_lieu.py | |
