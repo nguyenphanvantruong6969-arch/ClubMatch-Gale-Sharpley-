@@ -4427,9 +4427,9 @@
       "thieu": "{n, plural, one {# person in this group has} other {# people in this group have}} no passkey yet. Once saved, they need an enrolment code to get in, so issue a code to each of them.",
       "luu": "Save",
       "daLuu": {
-        "tat": "The second step is off for the whole school.",
-        "quan_tri": "From the next page load, school administrators confirm with a passkey.",
-        "can_bo": "From the next page load, school administrators and teachers confirm with a passkey."
+        "tat": "Saved. The second step is off for the whole school.",
+        "quan_tri": "Saved. From the next page load, school administrators confirm with a passkey.",
+        "can_bo": "Saved. From the next page load, school administrators and teachers confirm with a passkey."
       },
       "canBo": "School staff",
       "quanTri": "Administrator",
@@ -4443,8 +4443,25 @@
       "datLaiChac": "Reset and issue code",
       "maMoi": "Enrolment code for {ten}. Hand it over in person. It works once within 24 hours and is shown only now.",
       "maDaDua": "Code handed over",
-      "canDangNhapLai": "This step needs a sign-in from the last 60 minutes. Sign out, sign in again, then continue."
-    }
+      "canDangNhapLai": "This step needs a sign-in from the last 60 minutes. Sign out, sign in again, then continue.",
+      "hienTai": {
+        "tat": "Saved setting: nobody is asked to confirm with a passkey.",
+        "quan_tri": "Saved setting: administrators must confirm with a passkey.",
+        "can_bo": "Saved setting: administrators and teachers must confirm with a passkey."
+      },
+      "chuaLuu": "Not saved yet. “{muc}” takes effect only after pressing Save.",
+      "conThieu": "One thing is missing before this can be saved: add another passkey or create recovery codes for this account.",
+      "roiTrang": "The choice has not been saved. Leave this page anyway?",
+      "chuaDoi": "Nothing has been saved. The school's setting changes only when Save is pressed on this page.",
+      "buoc": {
+        "xacNhan": "Confirm with a passkey.",
+        "them": "Add a passkey to this account, then come back to this page.",
+        "chon": "Choose who it applies to.",
+        "luu": "Press Save."
+      }
+    },
+    "veTruong": "Adding or confirming a passkey here changes nothing for the school. To turn the requirement on, go back, choose the group and press Save.",
+    "veTruongNut": "Back to Second sign-in step"
   },
   "gioiThieu": {
     "truong": {

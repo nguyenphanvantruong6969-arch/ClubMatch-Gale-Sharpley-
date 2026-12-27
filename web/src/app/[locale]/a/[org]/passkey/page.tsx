@@ -4,6 +4,7 @@ import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import LienKet from "@/components/LienKet";
 import PasskeyTruong, { type NguoiHien } from "@/components/passkey/PasskeyTruong";
+import XacNhan from "@/components/passkey/XacNhan";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import type { Locale } from "@/i18n/config";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -14,7 +15,7 @@ import { layPhien } from "@/lib/auth/phien";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
 import { passkeyBat } from "@/lib/passkey/cau_hinh";
 import { nguCanhPasskey } from "@/lib/passkey/phien";
-import { docTruong } from "@/lib/passkey/xu_ly";
+import { docTrangThai, docTruong } from "@/lib/passkey/xu_ly";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
 
 export const dynamic = "force-dynamic";
@@ -34,8 +35,12 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return khong;
   const c = await nguCanhPasskey();
-  const r = c ? await docTruong(c, o.data.id) : null;
+  const [r, tt] = c ? await Promise.all([docTruong(c, o.data.id), docTrangThai(c)]) : [null, null];
   const canXacNhan = r?.errors[0]?.code === "pk_can_xac_nhan";
+  const soKhoa = tt?.data?.khoa.length ?? null;
+  // Không đọc được thì không nói là thiếu.
+  const duPhong = soKhoa === null || soKhoa >= 2 || (soKhoa === 1 && (tt?.data?.so_ma_con ?? 0) > 0);
+  const toiPasskey = { pathname: "/passkeys", query: { truong: org } } as const;
   const nguoi: NguoiHien[] = (r?.data?.nguoi ?? []).map((n) => ({
     id: n.id, ten: n.ten || n.email, email: n.email, quanTri: n.quan_tri, toi: n.toi, soKhoa: n.so_khoa, maDen: n.ma_het_luc,
   }));
@@ -48,12 +53,24 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       </div>
       {r?.data ? (
         <TinNhanKhach ns={NS_TRANG.passkey}>
-          <PasskeyTruong orgId={o.data.id} muc={r.data.bat ? r.data.pham_vi : "tat"} nguoi={nguoi} />
+          <PasskeyTruong orgId={o.data.id} muc={r.data.bat ? r.data.pham_vi : "tat"} nguoi={nguoi} duPhong={duPhong} truong={org} />
         </TinNhanKhach>
       ) : canXacNhan ? (
+        // Phiên chưa qua bước hai: nói rõ chưa lưu gì, còn những bước nào, và xác nhận NGAY TẠI ĐÂY (không phải đi vòng rồi quên lưu).
         <section className="section">
-          <p>{t.giu("truong.canXacNhan")}</p>
-          <p><Link href="/passkeys" className="btn btn-primary">{t.giu("truong.toiPasskey")}</Link></p>
+          <p><strong>{t.giu("truong.chuaDoi")}</strong></p>
+          <ol>
+            <li><strong>{t.giu(soKhoa === 0 ? "truong.buoc.them" : "truong.buoc.xacNhan")}</strong></li>
+            <li>{t.giu("truong.buoc.chon")}</li>
+            <li>{t.giu("truong.buoc.luu")}</li>
+          </ol>
+          {soKhoa === 0 ? (
+            <p><Link href={toiPasskey} className="btn btn-primary">{t.giu("truong.toiPasskey")}</Link></p>
+          ) : (
+            <TinNhanKhach ns={NS_TRANG.passkey}>
+              <XacNhan ve={hrefCong(locale, `/a/${org}/passkey`)} />
+            </TinNhanKhach>
+          )}
         </section>
       ) : (
         <ThongBao loai="err" tieuDe={t.giu("truong.loiDoc")} />
