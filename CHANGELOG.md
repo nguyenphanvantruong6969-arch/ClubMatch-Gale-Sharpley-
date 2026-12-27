@@ -9,6 +9,23 @@
 - Bốn migration `20261229180000` đến `20261229210000` chưa chạy trên Neon chính; web chạy như cũ khi chưa có chúng.
 - Tests: `tests/test_av1_prb.py`, `web/tests/av1w_prb.test.ts`.
 
+## 2026-12-27 — PK1 lô 2 (web): trường đã bật thì cán bộ phải xác nhận bằng passkey (công tắc mặc định tắt)
+
+- `app.uid()`: người cần bước hai mà lượt gọi không có bằng chứng còn hạn thì câu lệnh bị từ chối (`PT403`, `can_buoc_hai`). Không công tắc nào bật thì kết quả như trước với mọi người.
+- Công tắc theo trường (`passkey_truong`, hàm `app.pk_bat_truong`) và cho quản trị nền tảng (`app_setting.pk_bat_pa`). Chưa có nút bật trên giao diện (lô 3).
+- Máy chủ web gắn tiêu đề bằng chứng vào mọi lời gọi mang token, kể cả hàm Python. Trang `/xac-nhan` (`/en/confirm`) rồi quay lại đúng chỗ. Phát mã đăng nhập hỏi quyền bằng token của người gọi trước.
+- Trường đã bật: không tự thêm passkey đầu tiên, không gỡ passkey cuối cùng.
+- Migration `web/neon/migrations/20261230110000_pk1b_chan.sql`. Chưa chạy trên Neon chính.
+- Tests: `tests/test_pk1b_chan.py`, `tests/test_c7_xuat_neon.py`, `web/tests/pk1b_chan.test.ts`, `web/tests/md3_phat_ma.test.ts`.
+
+## 2026-12-26 — PK1 lô 1 (web): passkey cho giáo viên và quản trị, phần nền (chưa chặn gì)
+
+- Trang mới `/passkey` (`/en/passkeys`): thêm, đổi tên, gỡ passkey; xác nhận bằng passkey; 10 mã khôi phục dùng một lần (tối đa 5 lần thử mỗi giờ). Đăng xuất hoặc đóng phiên ở trang Phiên đang mở thì bằng chứng của phiên đó hết hiệu lực.
+- Ẩn hoàn toàn khi máy chủ chưa đặt `PASSKEY_BAT=1`. Chỉ tài khoản có vai cán bộ dùng được. Quyền truy cập dữ liệu không đổi.
+- Migration `web/neon/migrations/20261230100000_pk1_passkey.sql` (năm bảng, hàm `app.pk_*` chỉ máy chủ gọi). Chưa chạy trên Neon chính.
+- Gói mới: `@simplewebauthn/server` 13.3.3, `@simplewebauthn/browser` 13.3.0 (ghim).
+- Tests: `tests/test_pk1_passkey.py`, `web/tests/pk1_passkey.test.ts`.
+
 ## 2026-12-27 — AV1 lô C: đọc tài liệu, mã và cấu hình của dịch vụ đăng nhập
 
 - `docs/bao_mat/XAC_THUC.md` thêm bảng Better Auth 1.7.12 kèm nguồn. Bảng ASVS: 6.2.x, 6.3.1, 7.2.3 cập nhật bằng chứng; 6.2.3, 6.2.5, 7.2.3, 6.8.1, 9.2.4, 10.5.3 thành `nha_cung_cap`; 9.2.3, 10.3.1 ghi rõ Data API chưa đặt aud.
