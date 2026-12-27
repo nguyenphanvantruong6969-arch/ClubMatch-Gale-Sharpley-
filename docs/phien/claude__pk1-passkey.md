@@ -10,22 +10,25 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 - [x] Lot 2: enforcement in `app.uid()`, switch in SQL, header forwarding, confirm page (PR #233, stacked)
 - [ ] Lot 3: enrolment codes, reset by a colleague, school switch screen, emails, audit, guides, ASVS rows
 
-## Current state (2026-12-27)
-- #215 head `9171b2b`: main merged up to PR #245, mergeable, CI queued at last look (02:00Z). Lot 1 checker done, fixes in.
-- #233 head `claude/pk1b-chan`: DOES NOT yet contain `9171b2b` (main AV1 batches). Database and web suites passed before that.
-- Lot 2 checker (subagent) was waiting on a Bash permission prompt; no findings received yet.
-- Neon test branch `thu-pk1-passkey` not created: branch limit reached. `br-bold-block-bia5dyiw` expires 11:30Z.
+## Current state (2026-12-27, about 02:30Z)
+- #215 (lot 1) is merged into main. This session no longer gets its events.
+- #233 (lot 2) now targets `main`, head `claude/pk1b-chan` `d303333` plus this handoff. Main merged after #215.
+- The four review points are in: cost table in the PR, `ve` accepted only as one string, retry on `/confirm`, a
+  required Neon check before any switch. Passkey events are logged with `ghiSuKien`.
+- Tests: web 2019 and `kiem_nhanh.py` passed on `d303333`; database suite 2812 passed just before the last main merge.
+- A fresh lot 2 checker (subagent, told never to use `psql` or `rm -rf`) is running; no findings yet.
+- The planning session was told not to merge #233 until that checker reports.
+- Neon test branch `thu-pk1-passkey` not created (branch limit). `br-bold-block-bia5dyiw` expires 11:30Z.
 - Nothing of PK1 has run on main Neon.
 
 ## Next steps
-1. Read notifications and CI of #215 and #233.
-2. After the lot 2 checker: merge `claude/pk1-passkey` into `claude/pk1b-chan`, apply fixes, one push. In that merge:
-   rename the confirm page's actions (they share names with `/passkeys` actions) and register every new server action in
-   `web/tests/av1l_dau_vao.test.ts`; list new crypto files and switches in `docs/bao_mat/KHOA_VA_MAT_MA.md`.
-3. After 11:30Z (a scheduled check is set for 11:39Z): create the Neon branch with an expiry of 7 days or less, check the
-   branch id before every write, apply both migrations, try the Data API with made-up accounts (no real email): does the
-   refusal arrive as `message: can_buoc_hai`, and does the header reach `app.uid()`?
-4. Report to the planning session when the checker is done and CI is green. Then lot 3 on `claude/pk1c-...`.
+1. Read notifications; check CI of #233.
+2. When the checker reports: fix real findings (two rounds at most), one push, tell the planning session.
+3. After 11:30Z (scheduled check at 11:39Z): create the Neon branch with an expiry of 7 days or less, check the branch id
+   before every write, apply both migrations, try the Data API with made-up accounts and no real email: does the
+   `x-cm-buoc-hai` header reach `app.uid()`, and does the refusal arrive as `message: can_buoc_hai`? Write the result in
+   the PR or tell the planning session.
+4. Lot 3 on `claude/pk1c-...` from main once #233 is merged (or stacked on `claude/pk1b-chan`).
 
 ## Decisions and gotchas
 - `app.uid()` raises `PT403` `can_buoc_hai` instead of returning null (accepted by the planning session).
@@ -37,7 +40,10 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 - All PK1 migrations are approved by Truong together. `npm` packages pinned at simplewebauthn 13.x (Node 20).
 - Server calls made with the service role for a user ask the database with the user's token first
   (`web/tests/pk1b_chan.test.ts` keeps the list of call sites).
-- Lot 3 also: log passkey events with `ghiSuKien` (`web/src/lib/bao_mat/nhat_ky_bao_mat.ts`); email on recovery-code use.
+- Lot 3 also: email on adding or removing a key and on recovery-code use; log resets with `ghiSuKien`.
+- Project rules ask the user for every `psql` and `rm -rf`: use the pytest `pg` fixture, and `npm ci` rather than
+  removing `node_modules`. New server actions must be listed in `web/tests/av1l_dau_vao.test.ts`, new crypto files and
+  secret-like env names in `docs/bao_mat/KHOA_VA_MAT_MA.md`, `searchParams` typed as string or string[].
 
 ## Needs Truong
 - Approve the PK1 migrations and the new wording; confirm the official domain before staff add passkeys.
@@ -59,3 +65,4 @@ Planning session: `session_01YVAyu1mUWtyXB18NTvNPXo` (coordinates, reviews, merg
 | 2026-12-26 | Opus | Plan and protocol | no code |
 | 2026-12-26 | Sonnet | Design check, lot 1 | nothing enforced |
 | 2026-12-27 | Sonnet | Lot 2, review fixes, main merges, handoff | checker pending; Neon trial pending |
+| 2026-12-27 | Sonnet | #215 merged; four review points on #233; new checker | Neon trial pending |
