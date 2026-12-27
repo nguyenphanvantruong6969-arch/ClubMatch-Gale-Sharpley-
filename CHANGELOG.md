@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-27 — PK1 (web): trang «Bước xác nhận thứ hai» nói rõ đã lưu chưa và còn thiếu gì
+
+- Luôn hiện «Cài đặt đang lưu». Chọn mà chưa bấm Lưu thì hiện «Chưa lưu», và đóng, tải lại hay bấm liên kết rời trang đều hỏi lại.
+- Phiên chưa xác nhận passkey: nói «Chưa có gì được lưu», liệt kê ba bước, và xác nhận ngay tại trang (không phải sang trang Passkey rồi quên quay lại).
+- Thiếu passkey dự phòng hoặc mã khôi phục thì báo trước khi bấm Lưu. Đi sang trang Passkey từ đây thì trang đó nhắc là chưa bật gì cho trường và có lối quay lại.
+- Không đổi quyền, hàm SQL hay dữ liệu; không migration.
+- `web/src/components/passkey/PasskeyTruong.tsx`, `web/src/app/[locale]/a/[org]/passkey/page.tsx`, `web/src/app/[locale]/passkeys/page.tsx`, `web/messages/{vi,en}.json`.
+- Tests: `web/tests/pk1c_man_hinh.test.ts`.
+
 ## 2026-12-27 — BT3 (web): điều hướng gọn hơn
 
 - Trong cổng, đầu trang không còn các mục giới thiệu web và nút «Trang chính»; logo đưa về trang chính của cổng. Đăng xuất hiện ngay, không chờ hỏi phiên.
