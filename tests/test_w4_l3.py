@@ -263,3 +263,17 @@ def test_chay_lai_migration_an_toan(pg):  # noqa: F811
     f = [x for x in glob.glob(os.path.join(os.path.dirname(__file__), "..", "web", "neon", "migrations", "*_w4_l3_*.sql"))][0]
     rc, _, err = pg.psql(open(f, encoding="utf-8").read(), migration=True)
     assert rc == 0, err
+
+
+def test_media_xac_nhan_kiem_va_ghi_mot_lan(pg):  # noqa: F811
+    """AV1 (ASVS 15.4.2): hàm ghi sổ chỉ nhận khi lượt còn làm; vai người dùng không gọi được."""
+    goi = "select public.media_xac_nhan(%s, :'aid'::uuid, 10, 'video/mp4');\n"
+    nop = "update public.attempt set submitted_at = now() where id = :'aid';\n"
+    la = "(:'aid' || '/00000000-0000-0000-0000-0000000000ff/clip.mp4')"
+    sql = (START_M + goi % NAME + goi % la + nop + goi % ("(:'aid' || '/%s/hai.mp4')" % QM)
+           + "select count(*) from public.media_object where attempt_id = :'aid';\n")
+    rc, out, err = beh(pg, "s1", sql)
+    assert rc == 0, err
+    assert out[-4:] == ["t", "f", "f", "1"], out
+    rc, _, err = pg.as_actor("s1", "select public.media_xac_nhan('x', gen_random_uuid(), 1, 'video/mp4');")
+    assert rc != 0 and "media_xac_nhan" in err, err
