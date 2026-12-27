@@ -19,20 +19,23 @@ describe("AV1: ảnh quá nhiều điểm ảnh bị từ chối (ASVS 5.2.6)", 
     ["image/png", png], ["image/jpeg", jpeg], ["image/webp", webpX], ["image/webp", webpL], ["image/webp", webp],
   ] as const)("%s đọc đúng kích thước", (mime, f) => {
     expect(soDiemAnh(mime, f(4000, 3000))).toBe(12_000_000);
-    expect(anhQuaLon(mime, f(4000, 3000), 5_000_000)).toBe(false);
-    expect(anhQuaLon(mime, f(16000, 12000), 5_000_000)).toBe(true);
+    expect(anhQuaLon(mime, f(4000, 3000))).toBe(false);
+    expect(anhQuaLon(mime, f(16000, 12000))).toBe(true);
   });
 
   it("HEIC: lấy hộp ispe lớn nhất (ảnh thu nhỏ đứng trước không che được)", () => {
     expect(soDiemAnh("image/heic", heic([320, 240], [20000, 20000]))).toBe(400_000_000);
-    expect(anhQuaLon("image/heif", heic([4032, 3024]), 2_000_000)).toBe(false);
+    expect(anhQuaLon("image/heif", heic([4032, 3024]))).toBe(false);
   });
 
-  it("kích thước nằm ngoài phần đã đọc thì từ chối; tệp đã đọc hết mà không có thì để kiểm loại quyết", () => {
-    const dem = new Uint8Array(SO_BYTE_DOC_ANH);
-    dem.set([0xff, 0xd8, 0xff, 0xe1, 0xff, 0xff]);
-    expect(anhQuaLon("image/jpeg", dem, 2_000_000)).toBe(true);
-    expect(anhQuaLon("image/jpeg", b([0xff, 0xd8, 0xff]), 3)).toBe(false);
-    expect(anhQuaLon("video/mp4", dem, 2_000_000)).toBe(false);
+  it("không đọc được kích thước thì từ chối, dù tệp nhỏ hay lớn, với mọi loại ảnh", () => {
+    for (const mime of ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]) {
+      expect(anhQuaLon(mime, b([0xff, 0xd8, 0xff])), mime).toBe(true);
+      expect(anhQuaLon(mime, new Uint8Array(SO_BYTE_DOC_ANH)), mime).toBe(true);
+    }
+    // JPEG nhỏ có rác đứng trước khung SOF: bộ đọc dừng ở đó, trình giải mã dễ tính thì không.
+    const rac = b([0xff, 0xd8], [0x00, 0x11, 0x22], [...jpeg(16000, 12000)].slice(2));
+    expect(anhQuaLon("image/jpeg", rac)).toBe(true);
+    expect(anhQuaLon("video/mp4", new Uint8Array(16))).toBe(false);
   });
 });

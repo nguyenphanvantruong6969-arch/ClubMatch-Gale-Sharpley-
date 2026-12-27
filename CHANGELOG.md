@@ -2,7 +2,7 @@
 
 ## 2026-12-27 — AV1 lô B (web): giới hạn điểm ảnh, luật tổ hợp dữ liệu
 
-- Ảnh bài làm trên 120 triệu điểm ảnh (hoặc không đọc được kích thước trong 512 KB đầu) bị từ chối bằng thông báo tệp không hợp lệ. Video không đổi.
+- Ảnh bài làm trên 120 triệu điểm ảnh (hoặc không đọc được kích thước) bị từ chối bằng thông báo tệp không hợp lệ. Video không đổi.
 - `docs/bao_mat/KIEM_DU_LIEU.md` thêm bảng luật tổ hợp. Bảng ASVS: 5.2.6, 2.2.3 thành `dat`.
 - Tests: `web/tests/av1s_diem_anh.test.ts`, `tests/test_av1_to_hop.py`.
 

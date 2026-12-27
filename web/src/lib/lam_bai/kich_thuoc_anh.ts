@@ -49,9 +49,9 @@ export function soDiemAnh(mime: string, d: Uint8Array): number | null {
   return mime === "image/heic" || mime === "image/heif" ? heif(d) : null;
 }
 
-/** Ảnh quá lớn, hoặc tệp còn phần chưa đọc mà kích thước chưa thấy (có thể giấu ra sau). Video không xét. */
-export function anhQuaLon(mime: string, dau: Uint8Array, coTep: number): boolean {
+/** Ảnh quá lớn, hoặc không đọc được kích thước (trình giải mã dễ tính vẫn có thể mở tệp mà bộ đọc này bỏ qua). Video không xét. */
+export function anhQuaLon(mime: string, dau: Uint8Array): boolean {
   if (!mime.startsWith("image/")) return false;
   const so = soDiemAnh(mime, dau);
-  return so === null ? coTep > dau.length && dau.length >= SO_BYTE_DOC_ANH : so > TOI_DA_DIEM_ANH;
+  return so === null || so > TOI_DA_DIEM_ANH;
 }

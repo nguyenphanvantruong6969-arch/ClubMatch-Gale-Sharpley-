@@ -122,7 +122,7 @@ export async function xuLyLamBai(
       } catch {
         return loi(503, "khong_ket_noi");
       }
-      if (!dau || !kiemNoiDung(tep.mime, dau) || anhQuaLon(tep.mime, dau, tep.size)) return loi(200, "media_khong_hop_le");
+      if (!dau || !kiemNoiDung(tep.mime, dau) || anhQuaLon(tep.mime, dau)) return loi(200, "media_khong_hop_le");
       try {
         await kho.ghiTep(path, b.attempt, tep);
       } catch {
