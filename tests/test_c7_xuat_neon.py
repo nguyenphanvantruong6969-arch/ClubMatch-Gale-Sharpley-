@@ -97,3 +97,14 @@ def test_neon_tra_false_hoac_401_thi_tu_choi(mod, env):
     hong = urllib.error.HTTPError(NEON, 500, "x", {}, io.BytesIO(b""))
     assert mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo([], loi=hong)) == (503, "khong_xac_thuc_duoc")
     assert mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo([], loi=urllib.error.URLError("x"))) == (503, "khong_xac_thuc_duoc")
+
+
+def test_pk1_chuyen_bang_chung_buoc_hai_dung_dang(mod, env):
+    """PK1: bằng chứng bước hai máy chủ web gắn được chuyển nguyên cho CSDL; chuỗi sai dạng thì bỏ."""
+    env.setenv("NEON_DATA_API_URL", NEON)
+    log = []
+    bc = "A" * 43
+    for gia_tri in (bc, None, "ngan", bc + "\n", "x y" * 20):
+        mod.xac_thuc_admin(TERM, "Bearer " + TOKEN, mo=_mo(log), buoc_hai=gia_tri)
+    gui = [{k.lower(): v for k, v in r.header_items()}.get("x-cm-buoc-hai") for r in log]
+    assert gui == [bc, None, None, None, None]

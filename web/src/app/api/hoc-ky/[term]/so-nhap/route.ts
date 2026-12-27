@@ -1,4 +1,5 @@
 import { layToken } from "@/lib/auth/phien";
+import { tieuDeBuocHai } from "@/lib/passkey/tieu_de";
 import { docHocKy, docNguonXuat, ghepDauVaoXuat } from "@/lib/hoc_ky/du_lieu";
 import { dungBanMau } from "@/lib/hoc_ky/xuat_so_nhap";
 import { UUID } from "@/lib/portal/dieu_huong";
@@ -36,7 +37,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ term: string }>
   let res: Response;
   try {
     res = await fetch(new URL("/api/so_nhap/xuat", req.url), {
-      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(await tieuDeBuocHai()) },
       body: JSON.stringify({ term_id: term, du_lieu: duLieu }), cache: "no-store", redirect: "error",
       signal: AbortSignal.timeout(HAN_CHO_MS.xuatSoNhap),
     });

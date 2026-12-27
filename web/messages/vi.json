@@ -87,6 +87,10 @@
       "title": "Passkey",
       "description": "Passkey và mã khôi phục của tài khoản."
     },
+    "/confirm": {
+      "title": "Xác nhận bằng passkey",
+      "description": "Bước xác nhận thứ hai trước khi vào trang của trường."
+    },
     "/s/[org]": {
       "title": "Trang học sinh",
       "description": "Đăng ký câu lạc bộ và xem kết quả."
@@ -1190,7 +1194,8 @@
       "ngay_nghi_da_qua": "Đợt nghỉ này đã qua nên không cần thay đổi.",
       "khong_co_nguoi_nhan": "Chưa có ai để nhận thông báo, nên đợt nghỉ vẫn để ở trạng thái chưa gửi.",
       "ngay_nghi_chung": "Nhà trường cho nghỉ ngày này nên câu lạc bộ không đổi được buổi.",
-      "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được."
+      "gan_khong_khop": "Chưa gắn được tài khoản này. Hãy tiếp tục đăng nhập bằng cách đã dùng trước đây; mã trên phiếu vẫn dùng được.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -2369,7 +2374,8 @@
       "du_lieu_sai": "Chưa gửi được. Hãy tải lại trang rồi thử lại.",
       "tep_khong_hop_le": "Chưa nhận được tệp này. Hãy chọn lại tệp.",
       "chua_cau_hinh": "Máy chủ chưa sẵn sàng. Hãy thử lại sau.",
-      "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại."
+      "loi_chung": "Hệ thống chưa thực hiện được việc này. Hãy thử lại.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     }
   },
   "dongY": {
@@ -3556,7 +3562,8 @@
       "khong_du_quyen": "Khảo sát này chỉ dành cho học sinh có câu lạc bộ trong học kỳ này.",
       "khong_dang_nhap": "Phiên đăng nhập đã hết. Hãy đăng nhập để tiếp tục.",
       "che_do_chi_doc": "Hệ thống đang bảo trì nên tạm thời chỉ xem được. Hãy thử lại sau.",
-      "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau."
+      "loi_chung": "Chưa lưu được câu trả lời. Hãy thử lại sau.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
     },
     "viec": {
       "tieuDe": "Việc cần làm",
@@ -4197,7 +4204,16 @@
       "pk_ma_sai": "Mã này chưa khớp hoặc đã dùng. Kiểm lại rồi thử mã khác.",
       "pk_thu_qua_nhieu": "Đã thử 5 lần trong một giờ. Thử lại sau.",
       "pk_dong_hop": "Đã đóng hộp xác nhận. Bấm lại để tiếp tục.",
-      "pk_trinh_duyet": "Trình duyệt này chưa dùng được passkey. Thử trình duyệt hoặc thiết bị khác."
+      "pk_trinh_duyet": "Trình duyệt này chưa dùng được passkey. Thử trình duyệt hoặc thiết bị khác.",
+      "pk_khoa_cuoi": "Trường đang đòi bước hai. Thêm một passkey khác trước khi gỡ passkey này.",
+      "pk_can_ma_dang_ky": "Trường đã bật bước hai. Quản trị của trường cấp mã đăng ký.",
+      "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục."
+    },
+    "trang": {
+      "tieuDe": "Xác nhận bằng passkey",
+      "moTa": "Trường đã bật bước xác nhận thứ hai. Xác nhận một lần cho mỗi phiên đăng nhập.",
+      "chuaCoKhoa": "Tài khoản chưa có passkey. Liên hệ quản trị của trường để được cấp mã đăng ký.",
+      "thuLai": "Thử lại"
     }
   }
 }

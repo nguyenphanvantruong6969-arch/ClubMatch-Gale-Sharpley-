@@ -138,6 +138,7 @@ const KHONG_QUA_BIEU: Record<string, string> = {
   // PK1: không nhận biểu mẫu và đóng khi PASSKEY_BAT tắt; đầu vào sai dạng kiểm ở tests/pk1_passkey.test.ts.
   batDauDangKyAction: "rieng", hoanTatDangKyAction: "rieng", batDauXacNhanAction: "rieng", hoanTatXacNhanAction: "rieng",
   doiTenAction: "rieng", goKhoaAction: "rieng", taoMaAction: "rieng", dungMaAction: "rieng",
+  xacNhanPhienBatDauAction: "rieng", xacNhanPhienHoanTatAction: "rieng", xacNhanPhienBangMaAction: "rieng",
 };
 
 async function moiAction() {

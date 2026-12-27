@@ -27,7 +27,7 @@ export async function generateMetadata() {
 }
 
 const MA_CSV = ["ma_hoc_sinh_khong_ton_tai", "clb_khong_ton_tai", "clb_khong_co_thu_thach", "khong_liet_ke_clb", "diem_khong_hop_le", "trung_dong",
-  "khong_du_quyen", "csv_khong_hop_le", "csv_co_loi", "het_giai_doan_cham", "khong_dang_nhap", "khong_ket_noi", "loi_chung"];
+  "khong_du_quyen", "can_buoc_hai", "csv_khong_hop_le", "csv_co_loi", "het_giai_doan_cham", "khong_dang_nhap", "khong_ket_noi", "loi_chung"];
 
 export default async function Page({ params, searchParams }: {
   params: Promise<{ org: string; club: string }>; searchParams: Promise<Record<string, string | string[] | undefined>>;
