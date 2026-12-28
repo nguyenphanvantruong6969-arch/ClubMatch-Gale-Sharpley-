@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-28 — CHU1 đợt 3 (web): chữ phóng tới 200 % vẫn vừa khung
+
+- Ở màn 360px, chữ 100, 130, 150 và 200 %: 375 trang (hai thứ tiếng, cả khi mọi hàng gấp đang mở) không tràn ngang, không ngắt giữa từ ngắn, chữ không trào khỏi nút hay khỏi hình. Trước đó 20 trang tràn ở 150 % và 117 trang ở 200 %.
+- Tiêu đề và lề phóng tới mức bề ngang màn hình cho phép; bảng, thẻ và danh sách hai cột tự về một cột khi hết chỗ. 347 trang trong cổng giữ nguyên bố cục ở cỡ chữ thường.
+- Sửa lỗi có sẵn: dấu phẩy đứng đầu dòng ở trang lớp, trang phụ huynh và hai trang thông báo; ô chọn dài hiện dấu ba chấm; hình ở bản chạy thử tiếng Anh cắt chữ "seats" ở cỡ chữ thường.
+- `web/src/app/{globals,ui}.css`, `web/src/components/trang/{MoPhong,KhungCho}.css`, `web/src/components/demo/DemoClient.tsx`, `web/src/components/bien_ban/{BaoCaoView,BienBanView}.tsx`, bốn trang có dấu phẩy, `web/scripts/kiem-phong-chu.mjs`, `.github/workflows/web.yml`, `DESIGN.md` mục 3, `docs/ke_hoach/web/CHU1_TYPOGRAPHY_APPLE_HIG.md` mục 10.
+- Tests: `web/tests/chu1_phong_chu.test.ts`.
+
 ## 2026-12-28 — CHU1 đợt 2 (web): chữ phóng 130 % không còn làm trang tràn ngang
 
 - Ở màn 360px, chữ 130 %: 375 trang (trang công khai và trang trong cổng, hai thứ tiếng) đều vừa khung, cả khi mọi hàng gấp đang mở. Đầu trang hết chỗ thì tên web nhường, còn logo; nút Đăng nhập và menu luôn nằm trong màn hình.

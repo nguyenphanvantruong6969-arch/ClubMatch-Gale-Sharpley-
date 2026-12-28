@@ -36,10 +36,13 @@
   .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: baseline; }
   .hang, .ghi { padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .hang:has(> .hang-ten > a) { padding-block: 0 var(--s-sm); }
+  .hang-ds { container-type: inline-size; }
   .hang > .hang-phu, .hang-them { grid-column: 1 / -1; }
   .hang-so { grid-area: 1 / 2; }
+  @container (max-width: 13.5rem) { .hang { grid-template-columns: minmax(0, 1fr); } .hang-so { grid-area: 2 / 1; } }
   .hang-ten > a { padding-block: var(--s-xs); }
   .hang > .hang-cot { display: grid; grid-template-columns: 1fr 1fr; }
+  @container (max-width: 11rem) { .hang > .hang-cot { grid-template-columns: minmax(0, 1fr); } }
   .hang-them { margin-block-start: var(--s-xs); }
   /* TH1: câu lạc bộ của học sinh (giờ, buổi tới, phòng) và ẩn dải báo khi trang đã có lối vào kết quả. */
   h2.hang-ten { margin: 0; }
@@ -81,6 +84,7 @@
   .hang-phu { display: flex; flex-wrap: wrap; gap: 0 var(--s-md); color: var(--text-2); font-size: var(--fs-label); }
   .hang-ly-do { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
   .hang-so { justify-self: end; white-space: nowrap; color: var(--text-2); font-size: var(--fs-label); }
+  @container (max-width: 13.5rem) { .hang-so { justify-self: start; } }
   .hang-so strong { color: var(--text); font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; }
   .ghi-o { display: grid; gap: var(--s-sm); margin-block: var(--s-xs); max-inline-size: var(--measure); }
   .ghi-o dt { color: var(--text-2); font-size: var(--fs-label); font-weight: 500; }

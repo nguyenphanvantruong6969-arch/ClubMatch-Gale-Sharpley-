@@ -19,24 +19,24 @@ export default async function BaoCaoView({ locale, tenHocKy, b, chinhThuc }: { l
       <section className="section" aria-labelledby="bc-xep">
         <h2 id="bc-xep">{t.giu("xepHang")}</h2>
         <p className="muted">{t.giu("luot", { n: b.luot, em: b.soEm })}</p>
-        <table className="progress-table"><tbody>
+        <div className="bang-hai-cot"><table className="progress-table"><tbody>
           {hang("nv1", pt(b.nv1, b.nv1Ti))}{hang("top2", pt(b.top2, b.top2Ti))}{hang("nvSau", b.nvSau)}
           {hang("tuDo", pt(b.tuDo, b.tuDoTi))}{hang("chuaCo", pt(b.chuaCo, b.chuaCoTi))}
-        </tbody></table>
+        </tbody></table></div>
       </section>
       <div>
       <section className="section" aria-labelledby="bc-cho">
         <h2 id="bc-cho">{t.giu("cho")}</h2>
-        <table className="progress-table"><tbody>
+        <div className="bang-hai-cot"><table className="progress-table"><tbody>
           {hang("choXep", b.cho.choXep)}{hang("choGiu", b.cho.dangGiu)}{hang("choNhan", b.cho.daNhan)}
-        </tbody></table>
+        </tbody></table></div>
       </section>
       <section className="section" aria-labelledby="bc-kn">
         <h2 id="bc-kn">{t.giu("khieuNai")}</h2>
-        <table className="progress-table"><tbody>
+        <div className="bang-hai-cot"><table className="progress-table"><tbody>
           {hang("khieuNaiTong", b.khieuNai.tong)}{hang("khieuNaiCho", b.khieuNai.cho)}{hang("khieuNaiDangXem", b.khieuNai.dangXem)}
           {hang("khieuNaiChap", b.khieuNai.chapNhan)}{hang("khieuNaiTu", b.khieuNai.tuChoi)}
-        </tbody></table>
+        </tbody></table></div>
       </section>
       </div>
       </div>

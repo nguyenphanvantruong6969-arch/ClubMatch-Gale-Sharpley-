@@ -196,3 +196,18 @@ Phép đo mới chặt hơn mục 8: đo cả hai thứ tiếng, cả trang côn
 - Tự động: `web/scripts/kiem-phong-chu.mjs` chạy trong CI. Ở 150 % còn 20 trang tràn, để đợt 3.
 - Ở cỡ chữ thường, vị trí và kích thước mọi phần tử trong 347 cảnh giữ nguyên ở 360 và 1280px.
 - Giới hạn: phép đo đổi cỡ chữ gốc của trang trong Chromium, chưa thử trên điện thoại thật.
+
+## 10. Kết quả đợt 3 (2026-12-28)
+
+Màn 360px, 375 trang, hai thứ tiếng. "Trước" là bản đã gộp ở đợt 2.
+
+| Trang tràn ngang | Trước | Sau |
+|---|---|---|
+| Chữ 150 % | 20 | 0 |
+| Chữ 200 % | 117 | 0 |
+
+- Cách làm theo Dynamic Type: chữ nội dung phóng đủ, tiêu đề và lề phóng ít hơn vì có trần theo bề ngang màn hình. Khối hai cột tự đo chỗ của mình rồi về một cột.
+- Cho phép ngắt chữ ở mọi chỗ cũng hết tràn, nhưng làm vỡ từ ngắn ("Trườ/ng") nên đã bỏ. Bộ kiểm có thêm hai phép: không ngắt giữa từ ngắn, chữ không trào khỏi nút hay bị hình cắt.
+- Phép mới tìm ra một lỗi có sẵn ở cỡ chữ thường: hình bản chạy thử tiếng Anh cắt chữ "seats". Đã sửa, nên CI đo cả 100 %.
+- Ở cỡ chữ thường, vị trí và kích thước mọi phần tử trong 347 cảnh trong cổng giữ nguyên ở 360 và 1280px (so CSS cũ với CSS mới).
+- Giới hạn: chữ trong hình của bản chạy thử không phóng theo, nhật ký từng bước bên dưới thì có. Ở 200 %, bảng cookie cao tới 85 % màn hình và phải cuộn trong bảng để thấy hết nút. Chưa thử trên điện thoại thật.

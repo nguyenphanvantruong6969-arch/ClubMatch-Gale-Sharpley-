@@ -265,7 +265,7 @@ figures instead (not met yet: section 7, rule 7).
     because larger text makes the two languages differ in line count (BT11). The content is ink, not muted.
   - *Look up* (`.table-wrap`): Body at 1.4 (`--lh-row`), so more rows fit and a wrapped name stays one block.
   - *Do* (forms, portals): Body at 1.6. *One result*: Headline. *First look* (home): Display.
-- **Room to Grow (CHU1).** At 360px with text at 130 % no page scrolls sideways; grid columns that hold text use `minmax(0, …)`. When the public header runs out of room the
+- **Room to Grow (CHU1).** At 360px with text at 100, 130, 150 and 200 % no page scrolls sideways, no short word breaks in the middle and no label spills out of its button or figure. On phones headings and side margins are capped by `min(rem, vw)`, so body text grows most; two-column blocks are containers that fall to one column when narrow; grid columns that hold text use `minmax(0, …)`. When the public header runs out of room the
   brand name gives way and the mark stays; sign-in and menu never leave the screen. `web/scripts/kiem-phong-chu.mjs` measures every page in CI.
 - **Balance the Headline.** `text-wrap: balance` on h1–h3 without a visible box; never on `*`.
 

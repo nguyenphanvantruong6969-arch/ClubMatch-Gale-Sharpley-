@@ -12,7 +12,7 @@ type Speed = keyof typeof SPEEDS;
 
 const PITCH = 28;
 const DOT_X = 68;
-const CLUB_X = 236;
+const CLUB_X = 224; // chừa đủ chỗ cho "0 / 3 seats" ở màn hẹp
 const CLUB_R = 26;
 
 const clone = (s: DemoStudent[]): DemoStudent[] => s.map((x) => ({ ...x, prefs: x.prefs.map((p) => ({ ...p })) }));

@@ -144,7 +144,7 @@ jobs:
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts
           node scripts/kiem-phan-ung.mjs http://localhost:3000 --soi scripts/soi/out
-      - name: Phóng chữ 130 % ở 360 px, không trang nào tràn ngang (CHU1, Playwright)
+      - name: Chữ 100, 130, 150, 200 % ở 360 px, không trang nào tràn ngang hay cắt chữ (CHU1, Playwright)
         if: matrix.phan == 1
         run: node scripts/kiem-phong-chu.mjs http://localhost:3000 --soi scripts/soi/out
       - name: VI và EN, mọi phần tử cùng vị trí và kích thước (NN2, Playwright)
