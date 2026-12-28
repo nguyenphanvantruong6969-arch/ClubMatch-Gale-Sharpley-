@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 — VL4 (web): các phần trang chủ phân nhau bằng màu nền, bỏ đường kẻ
+
+- Bỏ đường kẻ ngang giữa các phần và hai đường khung dọc; cứ cách một phần là một dải màu đất nhạt chạy hết bề rộng. Dải họa tiết thẳng mép với chữ. Đường kẻ giữa các dòng "Lối vào cho từng người" giữ nguyên.
+- `web/src/app/{globals,khung_ke,tokens}.css`, `DESIGN.md` mục 5.
+- Tests: `web/tests/{vl2_khung_ke,vl1_vat_lieu}.test.ts`.
+
 ## 2026-12-28 — VL3 (web): lợi ích ở trang chủ thành dải thẻ trượt, bỏ ô "Xếp cả trường trong một lần"
 
 - Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai mũi tên không khung nằm giữa, dưới dải thẻ (máy cảm ứng chỉ vuốt, không có mũi tên); bên nào còn thẻ thì mép bên đó mờ; dải họa tiết ở chế độ tối dùng một nền và hai màu hình (`KhoiHinh.css`); không tự chạy. Thẻ "Kết quả nào cũng có lý do" dùng câu giải thích của Truong thay cho bảng kết quả mẫu. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.

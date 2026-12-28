@@ -451,7 +451,6 @@
     .check-row > a { justify-self: end; text-align: end; }
     .check-row > a > chu-n { justify-items: end; text-align: end; }
   }
-  .aud + .aud { border-block-start: 1px solid var(--border); }
   .cta-grid { display: grid; gap: var(--s-md); align-items: center; }
   .cta-grid div { display: grid; gap: var(--s-xs); }
   @media (min-width: 52rem) { .cta-grid { grid-template-columns: minmax(0, 1fr) auto; } }
