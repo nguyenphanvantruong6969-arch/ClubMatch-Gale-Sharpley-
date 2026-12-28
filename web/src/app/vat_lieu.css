@@ -29,6 +29,6 @@
   main:not(:has(.portal)) { --surface-raised: var(--am-to); --surface-2: var(--am-2); --tonal: var(--am-tonal); --border: var(--am-vien); }
 
   /* Trang chủ: ô lợi ích là mặt sáng trên nền ấm, không viền; bản kết quả nằm thẳng trong ô, chỉ một đường kẻ, không hộp trong hộp. */
-  .o:not(.o-chinh) { background: var(--surface-raised); border-color: transparent; }
+  .o { background: var(--surface-raised); border-color: transparent; }
   .o-ly-do > .result-block { padding: var(--s-sm) 0 0; background: transparent; border: 0; border-block-start: 1px solid var(--border); border-radius: 0; }
 }

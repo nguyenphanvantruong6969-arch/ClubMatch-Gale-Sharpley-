@@ -39,16 +39,6 @@
     .dai-hinh g { animation: kh-xoay auto linear backwards; animation-timeline: --dai; animation-range: cover calc(var(--i) * 1vh) cover calc(26vh + var(--i) * 2vh); }
     @keyframes kh-xoay { from { rotate: -180deg; } }
 
-    /* Hai mươi cột chấm mọc từ dưới lên. */
-    .o-hinh { view-timeline-name: --cot; }
-    .o-hinh .o-nay { animation: kh-moc auto linear backwards; animation-timeline: --cot; animation-range: cover calc(4vh + var(--i) * 0.8vh) cover calc(28vh + var(--i) * 0.8vh); }
-    @keyframes kh-moc { from { scale: 1 0; } }
-
-    /* Khối ở góc ô trượt vào. */
-    .o[data-hinh] { view-timeline-name: --o; }
-    .o[data-hinh]::after { animation: kh-truot auto linear backwards; animation-timeline: --o; animation-range: cover 12vh cover 34vh; }
-    @keyframes kh-truot { from { translate: 100% 100%; } }
-
     /* Khối quanh logo tản ra khi rời phần mở đầu. */
     .kh { animation: kh-tan auto linear both; animation-timeline: scroll(root); animation-range: 0px 90vh; }
     @keyframes kh-tan { to { translate: var(--tx) var(--ty); } }

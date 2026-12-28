@@ -1,8 +1,14 @@
 # CHANGELOG
 
+## 2026-12-28 — VL3 (web): lợi ích ở trang chủ thành dải thẻ trượt, bỏ ô "Xếp cả trường trong một lần"
+
+- Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai nút; không tự chạy. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.
+- `web/src/components/trang/{DaiThe,LoiIch,LuoiCham}.tsx`, `web/src/components/trang/{DaiThe,ChamNay,KhoiHinh,MoDau}.css`, `web/src/app/{globals,khung_ke,vat_lieu}.css`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 1, 2, 5.
+- Tests: `web/tests/vl3_dai_the.test.ts`; `px9_trang_chu.test.ts`, `chu1_nhip_chu.test.ts` bỏ các dòng canh ô đã bỏ.
+
 ## 2026-12-28 — VL2 (web): trang chủ theo bố cục của trang mẫu Truong gửi (dub.co)
 
-- Lời mở đầu căn giữa, lưới kẻ mảnh hai bên, logo mở ra nằm trên sân khấu màu nhạt; ô lợi ích ghép liền chia bằng đường kẻ; hai đường khung chạy dọc trang trên màn hình rộng. Nền ấm, nút màu đất và lời chữ giữ nguyên.
+- Lời mở đầu căn giữa, lưới kẻ mảnh hai bên, logo mở ra nằm trên sân khấu màu nhạt; hai đường khung chạy dọc trang trên màn hình rộng. Nền ấm, nút màu đất và lời chữ giữ nguyên.
 - `web/src/app/{khung_ke,tokens,globals}.css`, `web/src/app/[locale]/page.tsx`, `DESIGN.md` mục 1, 5.
 - Tests: `web/tests/vl2_khung_ke.test.ts`.
 

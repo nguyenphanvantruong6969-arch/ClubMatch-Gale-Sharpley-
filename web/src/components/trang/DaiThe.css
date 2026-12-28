@@ -1,0 +1,14 @@
+/* VL3: dải thẻ trượt ngang ở trang chủ. Thẻ kế tiếp luôn lộ một phần để thấy là còn nữa. */
+@layer components {
+  .dt-dai {
+    list-style: none; margin: 0; padding: var(--s-lg) var(--gutter); display: flex; gap: var(--s-md);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .dt-dai::-webkit-scrollbar { display: none; }
+  .dt-dai > * { flex: 0 0 86%; min-inline-size: 0; scroll-snap-align: start; }
+  @media (min-width: 40rem) { .dt-dai > * { flex-basis: 20rem; } }
+  @media (min-width: 74rem) { .dt-dai > * { flex-basis: calc((100% - 3 * var(--s-md)) / 3.2); } }
+  .dt-nut { display: flex; justify-content: flex-end; gap: var(--s-xs); padding: 0 var(--gutter) var(--s-lg); }
+}
+@media (prefers-reduced-motion: no-preference) { .dt-dai { scroll-behavior: smooth; } }
+@media print { .dt-dai { flex-wrap: wrap; overflow: visible; } .dt-nut { display: none; } }

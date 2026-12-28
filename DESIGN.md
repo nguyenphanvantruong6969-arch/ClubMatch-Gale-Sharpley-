@@ -144,7 +144,7 @@ Two registers share the tokens:
   **Touch feedback (PX19, asked for by Truong 2026-12-23):** each small benefit box holds one flat primitive (circle, square,
   half circle, triangle, diamond) in its corner, behind the text, in Clay Wash. A mouse over the box zooms it slightly
   (1.015) and the primitive more; a press sinks the box (0.98) and it springs back (420 ms, about 8 % overshoot) while the primitive
-  grows and turns OK Wash, the Placed chip pops and the 20 columns bounce in a wave. `scale` only, so nothing beside it moves.
+  grows and turns OK Wash and the Placed chip pops. `scale` only, so nothing beside it moves.
   Nothing plays by itself. Reduced motion keeps the colour change only.
   **Opening and scroll motion (PX20, asked for by Truong 2026-12-23; replaces the still logo of PX17 and the scroll-reveal ban of PX9):**
   the opened logo plays once on load, under 2 s: the disc grows, lines draw from the list to each club, names pop in turn, the chosen
@@ -153,7 +153,7 @@ Two registers share the tokens:
   **More primitives (PX21, asked for by Truong 2026-12-23):** six flat shapes sit behind the opened logo (square, circle, ring, half circle,
   small square, three dots); they pop in, sway for under 5 s and rest, follow the mouse at different depths and spread on scroll. Between the benefit boxes and
   the ways in runs one **tile band**: twelve square tiles (six per row on phones), eight shapes, clay / ink / wash only; tiles turn into place on scroll and
-  turn 90° when hovered or touched. The 20 columns grow from the bottom on scroll. One band per page; decorative, hidden from screen readers. No endless loop.
+  turn 90° when hovered or touched. One band per page; decorative, hidden from screen readers. No endless loop.
   **Large screens (PX22):** the root font size is 112.5 % from 1360 px, 125 % from 1840 px and 150 % from 2400 px; everything is in rem, so proportions stay.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
@@ -218,7 +218,7 @@ portals four roles take the canvas's hue; portals keep the values above, because
 | `--tonal` | `--am-tonal` | 0.898 L | 0.345 L |
 | `--border` | `--am-vien` | 0.872 L | 0.375 L |
 
-The small benefit boxes on the home page are light surfaces without a border; the sample result sits directly in its box under one line, so there is no box in a box.
+The benefit cards on the home page are light surfaces without a border; the sample result sits directly in its box under one line, so there is no box in a box.
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
@@ -398,13 +398,16 @@ no auto-submit on change.
 
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
-- **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain light boxes without a border (VL1). No icons, no equal-size grid.
+- **Benefit cards (PX14; VL3, Truong 2026-12-28: each white box becomes "1 card slide qua lại", and the whole-school box is no longer needed).** Six white cards of equal height in one
+  row that scrolls sideways; the reason for a result, with a sample, comes first. The next card always shows a little, so it is clear that there is more. Swipe, wheel, keyboard and two
+  buttons (one card per press) do the same thing; at an end the button is `aria-disabled` and keeps focus. It never plays by itself, never loops, and jumps without motion under reduced motion.
+  Code: `web/src/components/trang/DaiThe.tsx`. The whole-school demo stays at the end of the page.
 - **Home frame (VL2, Truong 2026-12-28: "I link this style", dub.co).** Home page only; code `web/src/app/khung_ke.css`, check `web/tests/vl2_khung_ke.test.ts`.
   Taken from the reference: a centered opening (Display at weight 600), a faint 4rem line grid that fades out before it reaches the words (from 48rem), a full-width stage under
-  the words, and one frame: two Hairlines down the page at the edges of the content (from 74rem). The benefit boxes are cells of one table that share a Hairline, with no gap and no corners.
+  the words, and one frame: two Hairlines down the page at the edges of the content (from 74rem). The benefit cards slide between these two lines.
   Kept from ClubMatch: the warm canvas, the clay button (the reference uses black), the opened logo as the picture, 4px corners. No customer logos, figures or quotes, because there are none to show.
   The stage runs from `--san-dat` (clay) through the canvas to `--san-reu` (moss wash). It is the only gradient on the page and no text sits directly on it.
-  The centered opening is the one exception to law 1 (one left edge). Below it every section, cells included, starts on the same left edge.
+  The centered opening is the one exception to law 1 (one left edge). Below it every section, cards included, starts on the same left edge.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
   Home: *Chọn câu lạc bộ* (rank clubs, submit, see where you got in and why), the teacher demo (tap a name, read the reason).

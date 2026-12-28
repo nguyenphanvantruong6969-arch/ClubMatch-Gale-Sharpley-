@@ -206,10 +206,6 @@
     },
     "loiIch": {
       "title": "What schools get",
-      "chinh": {
-        "term": "All placed in one go",
-        "text": "First come, first served: change the sign-up times and the results change.<br></br>ClubMatch: <b>no student is affected</b>."
-      },
       "lyDo": {
         "term": "Every result has a reason"
       },
@@ -235,7 +231,8 @@
           "text": "Installs on Windows computers."
         }
       },
-      "tuThu": "Try it"
+      "theTruoc": "Previous card",
+      "theSau": "Next card"
     },
     "preview": {
       "title": "Choices",
