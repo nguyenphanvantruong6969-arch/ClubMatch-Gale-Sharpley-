@@ -153,3 +153,17 @@ Máy này đạt đỉnh khoảng 75 yêu cầu mỗi giây và chậm rõ từ 
 - Chấp nhận đăng xuất chậm tối đa 60 s để nhớ token? (đề nghị: chỉ quyết sau khi đo bậc 2)
 - Gửi yêu cầu cho Vercel xin phép thử tải (cần tài khoản của Truong).
 - Mục tiêu quy mô: một trường 800 em, hay nhiều trường cùng tuần đăng ký?
+
+## 11. QM6: bớt lời gọi của trang đăng ký (28/12/2026, mô phỏng)
+
+Một lần mở trang: 18 lời gọi Data API xuống 15. Đo Locust 200 người ảo, 60 giây, cùng một máy 4 nhân, xen kẽ bản cũ và bản mới:
+
+| Bản | Yêu cầu/giây (các lượt) | p95 mở trang, giây |
+|---|---|---|
+| Cũ | 70,8; 74,2; 64,2; 64,2 | 5,1; 4,9; 6,9; 7,1 |
+| Mới | 66,0; 67,7; 63,7; 69,7 | 4,6; 5,8; 6,9; 6,6 |
+
+Kết luận: chênh lệch nằm trong mức dao động của máy, **không chứng minh được là nhanh hơn**. Lợi ích chắc chắn chỉ là ít yêu cầu hơn tới Data API. Cách giảm lỗi khi dồn đông vẫn là cho các lớp đăng ký lệch giờ. Chưa đo trên Neon và Vercel thật.
+
+Đo riêng ở ba lượt đọc đồng thời mười yêu cầu: phiếu đọc lồng 1,1 ms so với 1,9 ms khi đọc ba lần; câu lạc bộ kèm thử thách không khác đáng kể.
+

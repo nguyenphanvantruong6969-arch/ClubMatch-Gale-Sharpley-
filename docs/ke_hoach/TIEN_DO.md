@@ -626,3 +626,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | QM1-a (web: đo bộ đếm chỗ 50, 200, 800 em mô phỏng) | xong, đã gộp (#287) | 2026-12-28 | web/scripts/tai/do_bo_dem.mjs | chạy kịch bản, kết quả ở QM1_MO_RONG.md mục 8 | Truong 2026-12-28 "Làm QM1-a" |
 | QM1 tổng duyệt (đo tải bậc 1: 200 em trong 1 phút, 800 em trong 5 phút, mô phỏng) | đạt tiêu chí, PR chờ Truong | 2026-12-28 | docs/ke_hoach/web/QM1_MO_RONG.md mục 9 | chay.sh | Truong 2026-12-28 "Chạy tổng duyệt" |
 | QM5 (web: thu nhỏ ảnh bài nộp trên máy học sinh, lưu hat.png) | đang: chờ CI | 2026-12-28 | web/src/lib/lam_bai/thu_nho_anh.ts, web/next.config.ts | web/tests/qm5_thu_nho_anh.test.ts | Truong 2026-12-28 "caching ... user device" |
+| QM6 (web: trang đăng ký 15 lời gọi thay vì 18) | đang: chờ CI, chờ Truong gộp | 2026-12-28 | web/src/lib/dang_ky/du_lieu.ts | web/tests/gl6_doc_trang.test.ts, the_clb.test.ts | Truong 2026-12-28 "Gộp bớt lần gọi dữ liệu" |

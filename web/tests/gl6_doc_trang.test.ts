@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 import type { Rest } from "../src/lib/db/rest";
 import { docDemand, docTrangDangKy } from "../src/lib/dang_ky/du_lieu";
+import { dungLaiPhieu } from "../src/lib/hoc_ky/phieu_dang_ky";
 
 /** `coHam`: CSDL đã chạy migration QM2 (có hàm `dem_cho`) hay chưa. */
 function may(coHam = false) {
@@ -17,10 +18,12 @@ function may(coHam = false) {
     goi.push({ bang, q, dot });
     const bangDl: Record<string, unknown[]> = {
       term: [{ id: "h1", org_id: "o1", name: "HK", phase: "OPEN" }],
-      membership: [{ id: "m1" }],
       session_day: [{ id: "d1", label: "T2" }],
-      club: [{ id: "c1", day_id: "d1", name: "A", type: "LIMITED" }, { id: "c2", day_id: "d1", name: "B", type: "SELECTIVE" }],
-      registration: [{ id: "r1", status: "submitted", submitted_at: null }],
+      club: [{ id: "c1", day_id: "d1", name: "A", type: "LIMITED" }, { id: "c2", day_id: "d1", name: "B", type: "SELECTIVE", challenge: { opens_at: "a", closes_at: "b" } }],
+      registration: [{
+        id: "r1", status: "submitted", submitted_at: null,
+        preference: [{ day_id: "d1", club_id: "c1", rank: 1, medal: [{ medal: "GOLD", is_default: false }] }, { day_id: "d1", club_id: "c2", rank: 2, medal: [] }],
+      }],
       club_demand: [{ club_id: "c1", chosen: 3, capacity: 5 }],
     };
     return new Promise((xong) => cho.push(() => xong({ ok: true, data: bangDl[bang] ?? [], errors: [] })));
@@ -37,27 +40,32 @@ function may(coHam = false) {
 describe("GL6 đọc trang đăng ký", () => {
   it("chỉ đọc phiếu của chính em, câu lạc bộ đọc một lần, tối đa 3 lượt đi về nối tiếp", async () => {
     const m = may();
-    const r = await docTrangDangKy(m.rest, "o1", undefined, "u1");
+    const r = await docTrangDangKy(m.rest, "o1", undefined, "m1");
     expect(r.ok).toBe(true);
     expect(r.data!.trangThai).toBe("submitted");
     expect(r.data!.cho).toEqual({ c1: { chosen: 3, capacity: 5 } });
-    expect(m.goi.find((g) => g.bang === "membership")!.q).toContain("user_id=eq.u1");
     expect(m.goi.find((g) => g.bang === "registration")!.q).toContain("membership_id=eq.m1");
     expect(m.goi.filter((g) => g.bang === "club")).toHaveLength(1);
     expect(m.goi.find((g) => g.bang === "club_demand")!.q).toContain("club_id=in.(c1,c2)");
     expect(m.soDot()).toBeLessThanOrEqual(3);
+    // QM6: phiếu, thứ tự, huy chương đi trong một lời gọi; khung giờ thử thách đi cùng câu lạc bộ.
+    expect(m.goi.map((g) => g.bang).sort()).toEqual(["club", "club_demand", "registration", "rpc:dem_cho", "session_day", "term"]);
+    expect(r.data!.phieu).toEqual(dungLaiPhieu([{ id: "d1", label: "T2" }],
+      [{ day_id: "d1", club_id: "c1", rank: 1 }, { day_id: "d1", club_id: "c2", rank: 2 }],
+      [{ day_id: "d1", club_id: "c1", medal: "GOLD", is_default: false }]));
+    expect(r.data!.clb.map((c) => c.thuThach)).toEqual([undefined, { opens_at: "a", closes_at: "b" }]);
+    expect(r.data!.clb.some((c) => "challenge" in c)).toBe(false);
   });
 
-  it("không biết người dùng là ai thì đọc như trước (RLS vẫn là ranh giới quyền)", async () => {
+  it("không biết phiếu của ai thì không lọc (RLS vẫn là ranh giới quyền)", async () => {
     const m = may();
     await docTrangDangKy(m.rest, "o1");
-    expect(m.goi.some((g) => g.bang === "membership")).toBe(false);
     expect(m.goi.find((g) => g.bang === "registration")!.q).not.toContain("membership_id");
   });
 
   it("QM2: có hàm dem_cho thì đếm chỗ bằng một lời gọi, không đọc view", async () => {
     const m = may(true);
-    const r = await docTrangDangKy(m.rest, "o1", undefined, "u1");
+    const r = await docTrangDangKy(m.rest, "o1", undefined, "m1");
     expect(r.data!.cho).toEqual({ c1: { chosen: 3, capacity: 5 } });
     expect(m.goi.find((g) => g.bang === "rpc:dem_cho")!.q).toBe('{"p_term":"h1"}');
     expect(m.goi.some((g) => g.bang === "club_demand")).toBe(false);
