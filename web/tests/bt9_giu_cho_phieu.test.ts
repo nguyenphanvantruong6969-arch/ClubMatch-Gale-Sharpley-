@@ -11,9 +11,11 @@ const dam = (lop: string) => new RegExp(`\\.${lop} \\{[^}]*font-weight: (\\d+)`)
 describe("BT9: câu giữ chỗ của phiếu đăng ký", () => {
   it("bản ẩn của câu đã nộp đậm như .notice-ok", () => {
     expect(dam("notice-ok")).toBeTruthy();
-    expect(/\.reg-tt-giu:not\(\.notice-td\) \{ font-weight: (\d+); \}/.exec(css)?.[1]).toBe(dam("notice-ok"));
+    expect(dam("reg-tt-giu")).toBe(dam("notice-ok"));
   });
-  it("bản ẩn của câu chưa gửi dùng .notice-td như bản hiện", () => {
+  it("bản ẩn của câu chưa gửi dùng .notice-td như bản hiện, và đậm như nó", () => {
+    expect(dam("notice-td")).toBeTruthy();
+    expect(dam("reg-tt-giu\\.notice-td")).toBe(dam("notice-td"));
     expect(doc("src/components/dang_ky/DangKyForm.tsx")).toContain('className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"}');
   });
 });
