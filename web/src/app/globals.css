@@ -814,6 +814,7 @@
   .reg-tt { display: grid; }
   .reg-tt > * { grid-area: 1 / 1; }
   .reg-tt-giu { visibility: hidden; }
+  .reg-tt-giu:not(.notice-td) { font-weight: 500; }   /* cùng độ đậm với .notice-ok để xuống dòng như nhau */
   /* BT12: bản in của phiếu chỉ còn tên, lúc nộp và danh sách. */
   @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .han, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
   /* BT12: trên điện thoại thanh nút thấp hơn, chừa chỗ cho câu lạc bộ. */

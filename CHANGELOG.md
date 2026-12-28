@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 — BT9 (web, sửa lỗi): tiêu đề trang đăng ký không còn nhảy khi đổi thứ tự sau khi nộp
+
+- Câu ẩn giữ chỗ có cùng độ đậm với câu hiện nên xuống dòng như nhau. Trước đây ở điện thoại, tuỳ ngày giờ nộp, tiêu đề nhảy 26px và CI trượt lúc có lúc không.
+- `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/app/globals.css`.
+- Tests: `web/tests/bt9_giu_cho_phieu.test.ts`.
+
 ## 2026-12-28 — VL1 (web): vật liệu mờ kiểu Apple và màu ấm cho trang công khai
 
 - Thanh đầu trang, trình đơn, bảng cookie và thanh nút dính đáy dùng vật liệu mờ; ở đầu trang thanh hoà vào nền, cuộn xuống thì vật liệu hiện. Nội dung không dùng. Máy giảm trong suốt, tăng tương phản hoặc trình duyệt cũ giữ nền đặc.
