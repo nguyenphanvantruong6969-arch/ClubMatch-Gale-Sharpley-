@@ -209,6 +209,18 @@ so light did not change. Components read the role; `[data-theme]` appears in `to
 
 In dark, a surface that is nearer is lighter (L14), and the Kiln Clay accents are deeper in color: logo #d3754f, main button #f39466.
 
+**Public pages (VL1, Truong 2026-12-28).** The canvas `--nen` carries a little clay, so the neutral greys of PM1 looked cold and slightly green on it. On pages outside the
+portals four roles take the canvas's hue; portals keep the values above, because their white sheet lies between. In dark this also makes panels visible against the page.
+
+| Role | Token | Light | Dark |
+|---|---|---|---|
+| `--surface-raised` | `--am-to` | white | 0.284 L |
+| `--surface-2` | `--am-2` | 0.924 L | 0.252 L |
+| `--tonal` | `--am-tonal` | 0.898 L | 0.345 L |
+| `--border` | `--am-vien` | 0.872 L | 0.375 L |
+
+The small benefit boxes on the home page are light surfaces without a border; the sample result sits directly in its box under one line, so there is no box in a box.
+
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
 inside the sheet is a `--surface-2` fill or plain rows. Print stays white paper.
@@ -272,7 +284,26 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
   bottom action bar on phones.
 
 ### Named Rules
-- **Shadow Means Moving or Floating.** Nothing at rest has a shadow. No glass, no blur.
+- **Shadow Means Moving or Floating.** Nothing at rest has a shadow. Blur belongs to the materials below and nothing else.
+
+### Materials (VL1)
+Truong, 2026-12-28: "Apply apple materials and ways to improve the coloring of the website especially with the landing pages". This replaces the earlier
+"no glass, no blur". Source, read that day: Apple HIG [Materials](https://developer.apple.com/design/human-interface-guidelines/materials) and
+[Color](https://developer.apple.com/design/human-interface-guidelines/color). Apple's material is a separate layer for controls and navigation that floats above
+the content, and is not used in the content itself. Code: `web/src/app/vat_lieu.css`; check: `web/tests/vl1_vat_lieu.test.ts`.
+
+| Material | Token | Where | Why this thickness |
+|---|---|---|---|
+| Regular | `--vl-thuong` (82 % of `--nen`) | top bar | a few short words; the page still shows through |
+| Thick | `--vl-day` (90 % of `--noi`) | menu, cookie notice, `.action-bar`, `.demo-dock` | sentences and links need more contrast |
+
+- **Never on content.** Cards, rows, demos, results and club names stay opaque. Adding a selector to the material list needs a reason here.
+- **At rest it disappears.** At the top of the page nothing passes under the bar, so it has no fill and no line; both arrive over the first 4rem of scroll.
+- **Controls on the bar are fills, not glass on glass:** `--vl-o`, 8 % of the text color, no white box, no border. Words on the bar are ink or muted ink; clay stays on the
+  line under the current page.
+- **Worst case is the test.** Text keeps 4.5:1 with ink, clay, green or cream fully under the material, in both themes, without counting the blur.
+- **Solid when asked.** Reduced transparency, increased contrast, forced colors, print and browsers without blur get the solid fills.
+- Put `backdrop-filter` on the bar itself: it has a `view-transition-name`, so a pseudo-element inside it cannot see the page and does not blur.
 
 ## 5. Components
 
@@ -359,7 +390,7 @@ no auto-submit on change.
 
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
-- **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain bordered boxes. No icons, no equal-size grid.
+- **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain light boxes without a border (VL1). No icons, no equal-size grid.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
   Home: *Chọn câu lạc bộ* (rank clubs, submit, see where you got in and why), the teacher demo (tap a name, read the reason).
@@ -400,7 +431,7 @@ no auto-submit on change.
 - **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glassmorphism or countdown animations.
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations.
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 

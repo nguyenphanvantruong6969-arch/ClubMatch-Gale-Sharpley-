@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-28 — VL1 (web): vật liệu mờ kiểu Apple và màu ấm cho trang công khai
+
+- Thanh đầu trang, trình đơn, bảng cookie và thanh nút dính đáy dùng vật liệu mờ; ở đầu trang thanh hoà vào nền, cuộn xuống thì vật liệu hiện. Nội dung không dùng. Máy giảm trong suốt, tăng tương phản hoặc trình duyệt cũ giữ nền đặc.
+- Trang công khai: tấm nền, nút phụ và đường kẻ pha cùng sắc ấm với nền trang (trước đây xám ngả xanh; ban đêm tấm gần như không thấy). Ô lợi ích ở trang chủ là mặt sáng không viền, bỏ hộp trong hộp.
+- DESIGN.md mục 2, 4, 6: luật "không kính mờ" đổi thành "chỉ ở lớp điều khiển nổi" theo yêu cầu của Truong.
+- `web/src/app/{vat_lieu,tokens,globals}.css`, `DESIGN.md`.
+- Tests: `web/tests/vl1_vat_lieu.test.ts`.
+
 ## 2026-12-28 — QM6 (web): trang đăng ký gọi dữ liệu 15 lần thay vì 18
 
 - Phiếu đọc kèm thứ tự và huy chương, câu lạc bộ đọc kèm khung giờ thử thách (quan hệ lồng của Data API, RLS vẫn áp trên từng bảng); mã thành viên lấy từ lần đọc khi đăng nhập. Không đổi CSDL, không đổi giao diện.
