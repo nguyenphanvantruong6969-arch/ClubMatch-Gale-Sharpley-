@@ -17,7 +17,9 @@ function css(): { lop: string; lk: string } {
   const ds = readdirSync(CSS_DIR).filter((f) => f.endsWith(".css")).map((f) => join(CSS_DIR, f));
   if (ds.length === 0) throw new Error("[soi] không thấy CSS đã build: chạy `npx next build` trước");
   ds.sort((a, b) => statSync(b).size - statSync(a).size);
-  const lop = /\.([\w-]*variable)\{--font-bvp/.exec(readFileSync(ds[0], "utf8"))?.[1] ?? "";
+  // CHU1: lớp phông có thể nằm ở bất kỳ tệp CSS nào; thiếu nó thì trang soi hiện bằng phông dự phòng và mọi số đo chữ đều sai.
+  const lop = ds.map((f) => /\.([\w-]*variable)\{--font-bvp/.exec(readFileSync(f, "utf8"))?.[1]).find(Boolean);
+  if (!lop) throw new Error("[soi] không thấy lớp phông --font-bvp trong CSS đã build");
   return (dau = { lop, lk: ds.map((f) => `<link rel="stylesheet" href="file://${f}">`).join("") });
 }
 

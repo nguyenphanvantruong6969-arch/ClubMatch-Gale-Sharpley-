@@ -74,7 +74,7 @@ describe("PC1: phân cấp chữ", () => {
   });
 
   it("L18: khung chờ giữ đúng chiều cao một dòng tên trang", () => {
-    expect(doc("src/components/trang/KhungCho.css")).toContain("min-block-size: calc(var(--fs-page) * 1.12)");
+    expect(doc("src/components/trang/KhungCho.css")).toContain("min-block-size: calc(var(--fs-page) * var(--lh-head))");
     expect(doc("src/components/trang/KhungCho.tsx")).toContain('khoa.endsWith("diem-danh/*") ? " dau-gon"');
   });
 

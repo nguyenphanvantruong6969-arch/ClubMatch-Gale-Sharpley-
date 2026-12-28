@@ -164,3 +164,20 @@ Nên sửa cùng đợt 1 để tài liệu và mã khớp nhau:
 | Cỡ chữ lấy từ token | Còn cỡ viết thẳng: `.read-only-bar` 0.95rem, `.btn-primary` 1.0625rem, `.invite-code` 1.4rem, `.gy-moi` 2rem |
 
 Ngoài ra, chữ gợi ý trong ô nhập đang `italic`, nhưng web không tải kiểu nghiêng nên trình duyệt tự bẻ nghiêng chữ. Test SP2 đang giữ kiểu này; chỉ ghi nhận, chưa đề xuất đổi.
+
+## 8. Đợt 1 đã làm và phần đính chính (2026-12-28)
+
+**Đính chính số đo.** Trong lượt đo lại, trang dữ liệu giả hiện bằng phông dự phòng, vì `web/scripts/soi/khung.ts` chỉ tìm lớp phông trong tệp CSS lớn nhất.
+Số ở mục 1 và mục 4 có thể đã đo bằng phông đó. Công cụ đã sửa: thiếu lớp phông thì dừng và báo lỗi. Bảng dưới đo lại cả hai bản bằng đúng phông, thay cho các số cũ:
+
+| Phép đo (178 cảnh tiếng Việt, dữ liệu giả) | Trước | Sau |
+|---|---|---|
+| Dòng dài nhất của đoạn, trung vị, 1280px | 87 ký tự | 69 ký tự |
+| Đoạn có dòng vượt 80 ký tự | 146 trên 264 | 20 trên 340 |
+| Chỗ dấu hai dòng tiêu đề chồng nhau, 360px | 1 (chồng 2.6px) | 0 (hẹp nhất còn hở 1.3px) |
+| Cảnh tràn ngang ở 360px, chữ 130 % / 150 % / 200 % | 8 / 23 / 66 | 5 / 12 / 46 |
+
+**Đổi so với đề xuất:** `--ls-head` là -0.02em, không phải -0.01em. Trị số -0.01em trước đây chỉ là suy luận. Đo thật thì nó làm thêm 19 tiêu đề xuống dòng ở 360px,
+và câu mở đầu trang chủ thành 4 dòng nên thanh cookie che nút Đăng nhập (trái luật V16).
+
+**Chưa đạt:** điều kiện "không quá 3 cảnh tràn ở 130 %" còn 5: `b_super`, `c_home_thietlap`, `c_lop`, `ck_privacy`, `ck_terms`. Chuyển sang đợt 2.
