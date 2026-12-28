@@ -20,7 +20,15 @@ export interface TrangDangKy {
 
 export interface DongDemand { club_id: string; chosen: number; capacity: number | null }
 
+/**
+ * QM2: một lời gọi `dem_cho` (kiểm quyền một lần rồi đếm gộp) thay cho hai lần đọc và view tính quyền trên từng câu lạc bộ.
+ * Chưa chạy migration thì Data API báo không có hàm: đọc như cũ.
+ */
 export async function docDemand(rest: Rest, termId: string, clbDaDoc?: string[]): Promise<Kq<DongDemand[]>> {
+  if (clbDaDoc && !clbDaDoc.length) return { ok: true, data: [], errors: [] };
+  const gon = await rest.rpc<DongDemand[]>("dem_cho", { p_term: termId });
+  if (gon.ok && Array.isArray(gon.data)) return gon;
+  if (!gon.ok && gon.errors[0]?.code !== "khong_tim_thay") return gon;
   let ds = clbDaDoc;
   if (!ds) {
     const ids = await rest.select<{ id: string }>("club", `term_id=eq.${termId}&approved=eq.true&select=id`);
