@@ -403,9 +403,9 @@ no auto-submit on change.
   bare arrows centered under the cards (no box, `--tap` high, one card per press) do the same thing; at an end the arrow fades, is `aria-disabled` and keeps focus. Touch devices only swipe: no arrows. A side with more cards has a blurred edge (`.dt-mo`, `--dt-mep` wide, never over the card being read); this is the one blur outside the control layer, asked for by Truong. In dark mode the tile strip has one background (`--surface-raised`) with clay and warm gray shapes only. It never plays by itself, never loops, and jumps without motion under reduced motion.
   Code: `web/src/components/trang/DaiThe.tsx`. The whole-school demo stays at the end of the page.
 - **Home frame (VL2, Truong 2026-12-28: "I link this style", dub.co).** Home page only; code `web/src/app/khung_ke.css`, check `web/tests/vl2_khung_ke.test.ts`.
-  Taken from the reference: a centered opening (Display at weight 600), a faint 4rem line grid that fades out before it reaches the words (from 48rem), a full-width stage under
-  the words, and one frame: two Hairlines down the page at the edges of the content (from 74rem). The benefit cards slide between these two lines.
-  Sections below the opening are set apart by space only, with no line across the page (Truong, 2026-12-28).
+  Taken from the reference: a centered opening (Display at weight 600), a faint 4rem line grid that fades out before it reaches the words (from 48rem), and a full-width stage
+  under the words. **Sections are told apart by color, never by a line** (VL4, Truong 2026-12-28: "a more nature way to replace these, like changing color"): every second
+  section is a full-width band of `--am-2`; on a band, panels and quiet buttons turn to `--am-to` (dark: buttons `--am-tonal`) so they still stand out.
   Kept from ClubMatch: the warm canvas, the clay button (the reference uses black), the opened logo as the picture, 4px corners. No customer logos, figures or quotes, because there are none to show.
   The stage runs from `--san-dat` (clay) through the canvas to `--san-reu` (moss wash). It is the only gradient on the page and no text sits directly on it.
   The centered opening is the one exception to law 1 (one left edge). Below it every section, cards included, starts on the same left edge.

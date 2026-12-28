@@ -1,10 +1,10 @@
 # CHANGELOG
 
-## 2026-12-28 — VL4 (web): bỏ đường kẻ ngang giữa các phần ở trang chủ
+## 2026-12-28 — VL4 (web): các phần trang chủ phân nhau bằng màu nền, bỏ đường kẻ
 
-- Các phần dưới dải thẻ cách nhau bằng khoảng trống; hai đường khung dọc và đường kẻ giữa các dòng "Lối vào cho từng người" giữ nguyên.
-- `web/src/app/globals.css`, `DESIGN.md` mục 5.
-- Tests: `web/tests/vl2_khung_ke.test.ts`.
+- Bỏ đường kẻ ngang giữa các phần và hai đường khung dọc; cứ cách một phần là một dải màu đất nhạt chạy hết bề rộng. Dải họa tiết thẳng mép với chữ. Đường kẻ giữa các dòng "Lối vào cho từng người" giữ nguyên.
+- `web/src/app/{globals,khung_ke,tokens}.css`, `DESIGN.md` mục 5.
+- Tests: `web/tests/{vl2_khung_ke,vl1_vat_lieu}.test.ts`.
 
 ## 2026-12-28 — VL3 (web): lợi ích ở trang chủ thành dải thẻ trượt, bỏ ô "Xếp cả trường trong một lần"
 
