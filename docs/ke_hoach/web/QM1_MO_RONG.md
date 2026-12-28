@@ -115,6 +115,23 @@ Không lượt nào lỗi. Hàng "trước QM2" được dựng bằng cách xo�
 
 **Chưa đo được:** Neon thật, Neon Auth (mỗi lần hỏi gọi `/token` một lần), mạng, và cảnh mọi em hỏi cùng một giây. Thuộc QM1-e.
 
+## 9. Tổng duyệt giờ đăng ký trên máy cục bộ (28/12/2026)
+
+`SO_HS=... TRONG_GIAY=... TRE_MS=15 bash scripts/tai/chay.sh` (trong `web/`): một tiến trình `next start`, PostgREST thật, Postgres 16, 4 nhân, cộng 15 ms mỗi lời gọi Data API. Dữ liệu **MÔ PHỎNG**, đăng nhập giả. Mỗi lần mở trang: 18 lời gọi Data API.
+
+| Kịch bản | Mở trang p95 | Nộp phiếu p95 | Lỗi | Tiêu chí ở mục 5 |
+|---|---|---|---|---|
+| 50 em trong 30 giây | 220 ms | 68 ms | 0 | |
+| 200 em trong 1 phút | 205 ms | 73 ms | 0 | Đạt (dưới 1 s) |
+| 800 em trong 5 phút | 208 ms | 73 ms | 0 | Đạt (dưới 2 s) |
+| 50 em cùng một giây | 2,4 s | 0,7 s | 0 | Đạt (không lỗi) |
+| 200 em cùng một giây | 8,0 s | 2,6 s | 0 | Ngoài kế hoạch |
+| 800 em cùng một giây | 31 s | 9,4 s | 0 | Ngoài kế hoạch |
+
+**Đọc kết quả:** đến đều thì ổn. Dồn vào cùng một giây thì không lỗi nhưng chờ lâu vì một tiến trình phải dựng lần lượt từng trang; Vercel chạy nhiều tiến trình nên số này không dùng để đoán web thật. Vẫn nên cho các lớp vào lệch giờ.
+
+**Chưa đo:** bộ đếm chỗ chạy cùng lúc (đo riêng ở mục 8), Neon Auth thật, khởi động nguội, mạng trường. Thuộc QM1-e.
+
 ## Cần Truong
 
 - Đồng ý bật `pg_stat_statements` trên Neon chính?
