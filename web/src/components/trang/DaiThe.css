@@ -8,7 +8,12 @@
   .dt-dai > * { flex: 0 0 86%; min-inline-size: 0; scroll-snap-align: start; }
   @media (min-width: 40rem) { .dt-dai > * { flex-basis: 20rem; } }
   @media (min-width: 74rem) { .dt-dai > * { flex-basis: calc((100% - 3 * var(--s-md)) / 3.2); } }
-  .dt-nut { display: flex; justify-content: flex-end; gap: var(--s-xs); padding: 0 var(--gutter) var(--s-lg); }
+  .dt-nut { display: flex; justify-content: center; gap: var(--s-md); padding: 0 var(--gutter) var(--s-md); }
 }
+/* Truong, 2026-12-28: "remove the box and it only show the arrow". Vùng bấm vẫn cao bằng --tap; hết thẻ thì mũi tên nhạt đi (vẫn từ 3:1).
+   Phản ứng khi bấm (L1) là đổi màu; rê chuột không đổi màu, nếu không bấm sẽ không thấy khác. */
+.dt-nut .icon-btn, .dt-nut .icon-btn[aria-disabled="true"]:not([aria-busy="true"]) { background: none; border-color: transparent; }
+.dt-nut .icon-btn[aria-disabled="true"]:not([aria-busy="true"]) { color: var(--border-control); }
+.dt-nut .icon-btn[aria-disabled="false"]:active { color: var(--action); }
 @media (prefers-reduced-motion: no-preference) { .dt-dai { scroll-behavior: smooth; } }
 @media print { .dt-dai { flex-wrap: wrap; overflow: visible; } .dt-nut { display: none; } }

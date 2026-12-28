@@ -43,6 +43,10 @@ describe("VL3: dải thẻ trượt", () => {
     expect([nut("Thẻ trước"), nut("Thẻ sau")].map((n) => n.getAttribute("aria-disabled"))).toEqual(["false", "true"]);
     expect(nut("Thẻ sau").disabled).toBe(false);
   });
+  it("nút chỉ còn mũi tên, nằm giữa, không khung không nền", () => {
+    expect(css).toMatch(/\.dt-nut \{[^}]*justify-content: center/);
+    expect(css).toMatch(/\.dt-nut \.icon-btn, [^{]*\{ background: none; border-color: transparent; \}/);
+  });
   it("bàn phím vào được dải; không tự chạy; giảm chuyển động thì nhảy thẳng", () => {
     expect(dai().tabIndex).toBe(0);
     expect(css).not.toMatch(/animation|infinite/);

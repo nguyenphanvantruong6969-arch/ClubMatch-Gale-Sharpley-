@@ -36,7 +36,7 @@ export default function DaiThe({ truoc, sau, children }: { truoc: string; sau: s
         {([[-1, truoc, o.dau, "M12.5 4.5L7 10l5.5 5.5"], [1, sau, o.cuoi, "M7.5 4.5L13 10l-5.5 5.5"]] as const).map(([h, nhan, het, ve]) => (
           // aria-disabled thay cho disabled: đang bấm mà hết thẻ thì bàn phím không mất chỗ đứng.
           <button key={h} type="button" className="icon-btn" aria-label={nhan} aria-disabled={het} onClick={() => { if (!het) truot(h); }}>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={ve} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+            <svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d={ve} fill="none" stroke="currentColor" strokeWidth="2" /></svg>
           </button>
         ))}
       </div>
