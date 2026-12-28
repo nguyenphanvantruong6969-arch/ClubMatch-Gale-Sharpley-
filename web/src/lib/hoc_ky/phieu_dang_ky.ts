@@ -160,3 +160,13 @@ export function conLai(closesAt: string | null, bay: Date): { ngay: number; gio:
   const gio = Math.floor(ms / 3_600_000);
   return { ngay: Math.floor(gio / 24), gio: gio % 24 };
 }
+
+export type DonViDem = "ngay" | "gio" | "phut";
+/** Hai đơn vị lớn nhất còn lại: ngày và giờ; dưới một ngày thì giờ và phút; dưới một giờ thì chỉ phút (ít nhất 1). Hết hạn: null. */
+export function demNguoc(closesAt: string | null, bay: Date): { donVi: DonViDem; so: number }[] | null {
+  const c = conLai(closesAt, bay);
+  if (!c) return null;
+  if (c.ngay > 0) return [{ donVi: "ngay", so: c.ngay }, { donVi: "gio", so: c.gio }];
+  const phut = Math.floor((Date.parse(closesAt!) - bay.getTime()) / 60_000) % 60;
+  return c.gio > 0 ? [{ donVi: "gio", so: c.gio }, { donVi: "phut", so: phut }] : [{ donVi: "phut", so: Math.max(1, phut) }];
+}

@@ -254,6 +254,8 @@ figures instead (not met yet: section 7, rule 7).
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
+- **Time Left (HD1).** The registration deadline shows the two largest units as Page-size numbers (`DemNguoc`), next to the closing time and the form state in `.han`.
+  It updates from server time without seconds, animation or red.
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -502,6 +504,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    Never soften or hide a real problem or a lost seat.
 5. **Answered means gone.** A banner, cookie notice or prompt disappears at once after the answer and does not leave a second bar behind.
 6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
+   Exception (Truong, 2026-12-28): four or more short facts about one item go in a fact box (`HopDuKien`): tonal, no border, label above value, facts of
+   one kind in one group with a Hairline between groups. Never run them together as sentences. From 60rem, club rows drop the box and use fixed columns.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.

@@ -856,6 +856,13 @@
   .reg-top { display: grid; gap: var(--s-2xs); }
   /* PC1 (H6): hạn chót là điều cần thấy nhất; mực đậm, không bao giờ mờ hay đỏ (Red Means Wrong). */
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
+  /* Thời gian còn lại: con số lớn bên trái, giờ đóng và tình trạng phiếu bên phải; hết chỗ thì xuống hàng. Không đếm giây, không hoạt ảnh. */
+  .dem-nguoc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-sm); padding: var(--s-xs); background: var(--surface-2); border-radius: var(--r-sm); }
+  .dem-nguoc > .han { flex: 1 1 9rem; line-height: 1.4; text-wrap: wrap; white-space: pre-line; }
+  .dem-so { display: flex; gap: var(--s-2xs); }
+  .dem-o { display: grid; justify-items: center; min-inline-size: 2.5rem; }
+  .dem-o > strong { min-inline-size: 2ch; text-align: center; font-size: var(--fs-page); font-weight: 700; line-height: 1.15; }
+  .dem-o > span { color: var(--text-2); font-size: var(--fs-label); line-height: 1.3; }
   /* Giữ sẵn một dòng cho «Đã lưu nháp», để danh sách không nhảy xuống khi máy tự lưu. */
   .reg-luu { min-block-size: 1lh; }
   /* BT9: «đã nộp» và «chưa gửi» chung một ô, ô cao theo câu dài hơn. */
@@ -863,7 +870,7 @@
   .reg-tt > * { grid-area: 1 / 1; }
   .reg-tt-giu { visibility: hidden; font-weight: 500; }
   /* BT12: bản in của phiếu chỉ còn tên, lúc nộp và danh sách. */
-  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .han, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
+  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .dem-nguoc, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
   /* BT12: trên điện thoại thanh nút thấp hơn, chừa chỗ cho câu lạc bộ. */
   @media (max-width: 30rem) {
     .reg .action-bar { padding-block: var(--s-xs); }

@@ -1597,9 +1597,9 @@
       "coMat": "có mặt",
       "chuaDiemDanh": "Chưa điểm danh",
       "xemDiemDanh": "Xem điểm danh",
-      "hocSinh": "{n} học sinh",
-      "soBuoi": "{n} buổi đã ghi",
-      "buoiCuoi": "Gần nhất {ngay}",
+      "hocSinh": "Học sinh",
+      "soBuoi": "Đã ghi",
+      "buoiCuoi": "Gần nhất",
       "lyDo": {
         "lau_chua_diem_danh": "Câu lạc bộ chưa điểm danh trong {ngay} ngày qua.",
         "giam": "Tỉ lệ có mặt giảm từ {truoc} xuống {cuoi} trong 3 buổi gần nhất.",
@@ -1611,7 +1611,9 @@
         "giam": "Tỉ lệ có mặt của 3 buổi gần nhất thấp hơn 3 buổi trước đó từ 15 điểm trở lên (thang 100).",
         "vang": "Ít nhất 3 học sinh và một phần năm câu lạc bộ vắng không phép từ 2 trong 3 buổi gần nhất.",
         "luuY": "Một câu lạc bộ chưa điểm danh không có nghĩa là đã ngừng sinh hoạt."
-      }
+      },
+      "buoi": "Buổi",
+      "nBuoi": "{n} buổi"
     },
     "hoSo": {
       "tieuDe": "Hồ sơ câu lạc bộ",
@@ -1626,9 +1628,9 @@
       "chuaXep": "Chưa công bố",
       "chuaDiemDanh": "Chưa điểm danh",
       "coMat": "có mặt",
-      "sucChua": "{n} chỗ",
-      "hocSinh": "{n} học sinh",
-      "soBuoi": "{n} buổi đã ghi",
+      "sucChua": "Số chỗ",
+      "hocSinh": "Học sinh",
+      "soBuoi": "Đã ghi",
       "khaoSat": "Khảo sát tuần 3 đạt {diem, number} trên 5 điểm hài lòng, và {lai} trong {n} người trả lời muốn chọn lại câu lạc bộ này.",
       "khaoSatAn": "Kết quả khảo sát chỉ hiện khi có đủ câu trả lời để không lộ ai đã trả lời.",
       "ghiChu": "Ghi chú bàn giao",
@@ -1652,7 +1654,10 @@
       "khongCoUngVien": "Không còn hồ sơ nào để nối.",
       "tach": "Tách khỏi hồ sơ này",
       "xacNhanTach": "Tách",
-      "cauHoiTach": "Tách câu lạc bộ của học kỳ này thành hồ sơ riêng?"
+      "cauHoiTach": "Tách câu lạc bộ của học kỳ này thành hồ sơ riêng?",
+      "buoi": "Buổi",
+      "loai": "Loại",
+      "nBuoi": "{n} buổi"
     },
     "buoi": {
       "nhatKy": "Nhật ký",
@@ -2071,7 +2076,7 @@
     "roiTrangDaNop": "Thay đổi chưa được nộp. Vẫn rời trang?",
     "roiTrangNhap": "Thay đổi chưa được lưu. Vẫn rời trang?",
     "daNop": "Phiếu đã nộp lúc {luc}, còn sửa được đến {han}.",
-    "han": "Cổng đăng ký sẽ đóng sau {ngay} ngày {gio} giờ.",
+    "han": "Đóng lúc {gio} ngày {ngay}.",
     "dangLuu": "Đang lưu nháp…",
     "daLuuNhap": "Đã lưu nháp lúc {luc}.",
     "buoiThu": "Bước {b} trên {tong}, buổi {ten}",
@@ -2156,7 +2161,13 @@
     "chuaNop": "Phiếu chưa được nộp.",
     "daNopGon": "Phiếu đã nộp.",
     "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
-    "chuaNopLai": "Thay đổi chưa được nộp."
+    "chuaNopLai": "Thay đổi chưa được nộp.",
+    "dem": {
+      "con": "Còn",
+      "ngay": "ngày",
+      "gio": "giờ",
+      "phut": "phút"
+    }
   },
   "thuThach": {
     "ds": {
@@ -3127,15 +3138,22 @@
     "pa": {
       "tieuDe": "Đơn đăng ký trường đang chờ",
       "rong": "Không có đơn nào đang chờ.",
-      "nguoiNop": "Người gửi: {ten} ({email}), {chuc_vu}",
+      "nguoiNop": "Người gửi",
       "emailDaXacMinh": "Email đã xác minh",
       "emailChuaXacMinh": "Email CHƯA xác minh",
-      "chiTiet": "Khoảng {so} học sinh, gửi {ngay}",
       "slug": "Đường dẫn của trường",
       "duyet": "Duyệt",
       "lyDo": "Lý do từ chối",
       "tuChoi": "Từ chối",
-      "xuLy": "Duyệt hoặc từ chối"
+      "xuLy": "Duyệt hoặc từ chối",
+      "tinh": "Tỉnh thành",
+      "soHocSinh": "Số học sinh",
+      "khoang": "Khoảng {so}",
+      "chuaCoTen": "Chưa có tên",
+      "chucVu": "Chức vụ",
+      "email": "Email",
+      "guiLuc": "Gửi lúc",
+      "ghiChu": "Ghi chú"
     },
     "nhom": {
       "truong": "Thông tin trường",

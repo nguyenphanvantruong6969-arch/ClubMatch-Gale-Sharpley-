@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-28 — HD1 (web): hộp dữ kiện và thời gian còn lại tới hạn
+
+- Tình hình câu lạc bộ, hồ sơ câu lạc bộ và đơn đăng ký trường: dữ kiện nằm trong hộp nền nhạt, mỗi ô một nhãn và một giá trị, thông tin cùng loại một cụm. Màn rộng của hai trang câu lạc bộ thành bốn cột thẳng nhau.
+- Trang đăng ký của học sinh: thời gian còn lại là con số lớn (ngày và giờ; ngày cuối đổi sang giờ và phút), cạnh giờ đóng và tình trạng phiếu. Tự cập nhật theo giờ máy chủ, không đếm giây, không hoạt ảnh.
+- Đơn đăng ký trường: ô đường dẫn và ô lý do từ chối có nhãn và viền thấy được.
+- `web/src/components/ui/HopDuKien.tsx` (mới), `web/src/components/dang_ky/{DemNguoc (mới),DangKyForm}.tsx`, `web/src/components/ho_so/{HangClb,HoSoClbView}.tsx`, `web/src/components/truong/DonDangKyPa.tsx`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/{globals,ui}.css`, `web/messages/{vi,en}.json`, trang tình hình câu lạc bộ và trang học sinh, `DESIGN.md` mục 3 và 8.
+- Tests: `web/tests/hd1_hop_du_kien.test.ts` (mới); `bt9_thay_doi_chua_gui`, `sl1_sau_dang_nhap` thêm giờ máy chủ vào dữ liệu mẫu.
+
 ## 2026-12-28 — CHU1 đợt 3 (web): chữ phóng tới 200 % vẫn vừa khung
 
 - Ở màn 360px, chữ 100, 130, 150 và 200 %: 375 trang (hai thứ tiếng, cả khi mọi hàng gấp đang mở) không tràn ngang, không ngắt giữa từ ngắn, chữ không trào khỏi nút hay khỏi hình. Trước đó 20 trang tràn ở 150 % và 117 trang ở 200 %.
