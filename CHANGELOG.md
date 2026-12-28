@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-28 — CHU1 đợt 2 (web): chữ phóng 130 % không còn làm trang tràn ngang
+
+- Ở màn 360px, chữ 130 %: 375 trang (trang công khai và trang trong cổng, hai thứ tiếng) đều vừa khung, cả khi mọi hàng gấp đang mở. Đầu trang hết chỗ thì tên web nhường, còn logo; nút Đăng nhập và menu luôn nằm trong màn hình.
+- Sửa lỗi có sẵn: báo "đã nộp" chữ đậm hơn dòng giữ chỗ của nó, nên có giờ trong ngày nội dung nhảy một dòng (lỗi làm CI của `main` đỏ).
+- CI đo tràn ngang ở 130 % trên mỗi PR đổi web. Cỡ chữ thường giữ nguyên bố cục.
+- `web/src/app/globals.css`, `web/scripts/kiem-phong-chu.mjs` (mới), `.github/workflows/web.yml`, `DESIGN.md` mục 3, `docs/ke_hoach/web/CHU1_TYPOGRAPHY_APPLE_HIG.md` mục 9.
+- Tests: `web/tests/chu1_phong_chu.test.ts`.
+
 ## 2026-12-28 — CHU2 (web): kiểu chữ theo mục đích của trang
 
 - Trang để đọc (cách hoạt động, hỏi đáp, dành cho trường, dành cho học sinh, an toàn, nghiên cứu, quyền riêng tư, điều khoản): từ 768px trở lên chữ 17px, giãn dòng 1.7; điện thoại giữ 16px. Câu trả lời và phần giải thích dùng màu mực chính.

@@ -181,3 +181,18 @@ Số ở mục 1 và mục 4 có thể đã đo bằng phông đó. Công cụ �
 và câu mở đầu trang chủ thành 4 dòng nên thanh cookie che nút Đăng nhập (trái luật V16).
 
 **Chưa đạt:** điều kiện "không quá 3 cảnh tràn ở 130 %" còn 5: `b_super`, `c_home_thietlap`, `c_lop`, `ck_privacy`, `ck_terms`. Chuyển sang đợt 2.
+
+## 9. Kết quả đợt 2 (2026-12-28)
+
+Phép đo mới chặt hơn mục 8: đo cả hai thứ tiếng, cả trang công khai thật (có đầu trang và chân trang), cả lúc mọi hàng gấp đang mở. Màn 360px, chữ 130 %, 375 trang.
+
+| Trang tràn ngang ở 130 % | Trước | Sau |
+|---|---|---|
+| Trang trong cổng (347, dữ liệu giả) | 20 | 0 |
+| Trang công khai (28) | 26 | 0 |
+
+- Lỗi lớn nhất nằm ở đầu trang công khai: nút menu bị đẩy ra ngoài màn hình 26px. Đợt 1 không thấy vì trang dữ liệu giả không có đầu trang.
+- Đầu trang hết chỗ thì tên web nhường, còn logo; trình đọc màn hình vẫn đọc tên. Nút Đăng nhập và menu giữ nguyên.
+- Tự động: `web/scripts/kiem-phong-chu.mjs` chạy trong CI. Ở 150 % còn 20 trang tràn, để đợt 3.
+- Ở cỡ chữ thường, vị trí và kích thước mọi phần tử trong 347 cảnh giữ nguyên ở 360 và 1280px.
+- Giới hạn: phép đo đổi cỡ chữ gốc của trang trong Chromium, chưa thử trên điện thoại thật.
