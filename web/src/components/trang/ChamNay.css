@@ -11,6 +11,7 @@
   content: ""; position: absolute; z-index: -1; inset: auto calc(-1 * var(--s-xs)) calc(-1 * var(--s-xs)) auto;
   inline-size: 7.5rem; block-size: 7.5rem; background: var(--selected); transition: background-color var(--t-base) ease;
 }
+.o[data-hinh="phan-tu"]::after { border-radius: 100% 0 0; }
 .o[data-hinh="tron"]::after { border-radius: 50%; }
 .o[data-hinh="ban-nguyet"]::after { border-radius: var(--r-pill) var(--r-pill) 0 0; }
 .o[data-hinh="tam-giac"]::after { clip-path: polygon(100% 0, 100% 100%, 0 100%); }

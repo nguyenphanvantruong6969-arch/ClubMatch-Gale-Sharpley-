@@ -207,7 +207,8 @@
     "loiIch": {
       "title": "What schools get",
       "lyDo": {
-        "term": "Every result has a reason"
+        "term": "Every result has a reason",
+        "text": "Each student's result is explained clearly with specific numbers."
       },
       "points": {
         "p1": {

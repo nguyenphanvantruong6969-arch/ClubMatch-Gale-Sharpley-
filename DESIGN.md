@@ -399,7 +399,7 @@ no auto-submit on change.
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
 - **Benefit cards (PX14; VL3, Truong 2026-12-28: each white box becomes "1 card slide qua lại", and the whole-school box is no longer needed).** Six white cards of equal height in one
-  row that scrolls sideways; the reason for a result, with a sample, comes first. The next card always shows a little, so it is clear that there is more. Swipe, wheel, keyboard and two
+  row that scrolls sideways; the reason for a result comes first, in the same form as the others (title, one sentence, corner shape). The next card always shows a little, so it is clear that there is more. Swipe, wheel, keyboard and two
   bare arrows centered under the cards (no box, `--tap` high, one card per press) do the same thing; at an end the arrow fades, is `aria-disabled` and keeps focus. Touch devices only swipe: no arrows. A side with more cards has a blurred edge (`.dt-mo`, `--dt-mep` wide, never over the card being read); this is the one blur outside the control layer, asked for by Truong. In dark mode the tile strip has one background (`--surface-raised`) with clay and warm gray shapes only. It never plays by itself, never loops, and jumps without motion under reduced motion.
   Code: `web/src/components/trang/DaiThe.tsx`. The whole-school demo stays at the end of the page.
 - **Home frame (VL2, Truong 2026-12-28: "I link this style", dub.co).** Home page only; code `web/src/app/khung_ke.css`, check `web/tests/vl2_khung_ke.test.ts`.

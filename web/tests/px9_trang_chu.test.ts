@@ -64,7 +64,7 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
   it("VL3 (Truong, 2026-12-28): bỏ ô xếp cả trường, lợi ích là thẻ trượt; không nêu con số mô phỏng nào (PX18)", () => {
     const o = doc("src/components/trang/LoiIch.tsx");
     expect(o).not.toMatch(/o-chinh|chayTruong|haiCach|soSanh/);
-    expect(o.indexOf("o-ly-do")).toBeGreaterThan(o.indexOf("<DaiThe"));
+    expect(o).toMatch(/const THE = \["lyDo"/);   // lý do của kết quả là thẻ đầu, cùng kiểu với các thẻ khác
     // PX18: nơi còn nêu con số thì vẫn phải ghi mô phỏng.
     const ca = doc("src/components/trang/CaTruongDemo.tsx");
     expect(ca).toContain("soSanh.nhanh.doi");
@@ -84,7 +84,8 @@ describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => 
     // Câu liền, không phẩy giữa câu; gọi «học sinh», không gọi «bạn».
     for (const o of [l.lyDo, ...Object.values(l.points)]) expect(JSON.stringify(Object.values(o))).not.toMatch(/[^"],|\bbạn\b/i);
     expect(vi.sample.reason).not.toMatch(/bạn/i);
-    for (const x of [vi, en]) expect(x.home.loiIch.lyDo).not.toHaveProperty("text");
+    // Truong, 2026-12-28: bảng kết quả mẫu trong thẻ được thay bằng câu này.
+    expect(l.lyDo.text).toBe("Kết quả của từng học sinh được giải thích rõ ràng với số liệu cụ thể.");
   });
 });
 

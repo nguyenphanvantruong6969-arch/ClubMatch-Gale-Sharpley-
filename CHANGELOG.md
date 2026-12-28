@@ -2,9 +2,9 @@
 
 ## 2026-12-28 — VL3 (web): lợi ích ở trang chủ thành dải thẻ trượt, bỏ ô "Xếp cả trường trong một lần"
 
-- Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai mũi tên không khung nằm giữa, dưới dải thẻ (máy cảm ứng chỉ vuốt, không có mũi tên); bên nào còn thẻ thì mép bên đó mờ; dải họa tiết ở chế độ tối dùng một nền và hai màu hình (`KhoiHinh.css`); không tự chạy. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.
+- Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai mũi tên không khung nằm giữa, dưới dải thẻ (máy cảm ứng chỉ vuốt, không có mũi tên); bên nào còn thẻ thì mép bên đó mờ; dải họa tiết ở chế độ tối dùng một nền và hai màu hình (`KhoiHinh.css`); không tự chạy. Thẻ "Kết quả nào cũng có lý do" dùng câu giải thích của Truong thay cho bảng kết quả mẫu. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.
 - `web/src/components/trang/{DaiThe,LoiIch,LuoiCham}.tsx`, `web/src/components/trang/{DaiThe,ChamNay,KhoiHinh,MoDau}.css`, `web/src/app/{globals,khung_ke,vat_lieu}.css`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 1, 2, 5.
-- Tests: `web/tests/vl3_dai_the.test.ts`; `px9_trang_chu.test.ts`, `chu1_nhip_chu.test.ts` bỏ các dòng canh ô đã bỏ.
+- Tests: `web/tests/vl3_dai_the.test.ts`; `px9_trang_chu.test.ts`, `chu1_nhip_chu.test.ts` bỏ các dòng canh ô đã bỏ; `px9`, `px19_cham_nay.test.ts` theo lời và khối hình mới của thẻ đầu.
 
 ## 2026-12-28 — VL2 (web): trang chủ theo bố cục của trang mẫu Truong gửi (dub.co)
 

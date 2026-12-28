@@ -22,9 +22,9 @@ describe("PX19: chạm vào là có phản hồi", () => {
     expect(css).toMatch(/@supports \(transition-timing-function: linear\(0, 1\)\)/);
     expect(css).toContain("scale var(--nay) var(--ease-out)");
   });
-  it("năm ô nhỏ có năm khối hình khác nhau, chỉ dùng màu trong bộ token", () => {
+  it("sáu thẻ có sáu khối hình khác nhau, chỉ dùng màu trong bộ token", () => {
     const hinh = [...doc("LoiIch.tsx").match(/const HINH = \{([^}]*)\}/)![1].matchAll(/"([a-z-]+)"/g)].map((m) => m[1]);
-    expect(new Set(hinh).size).toBe(5);
+    expect(new Set(hinh).size).toBe(6);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|oklch|gradient|box-shadow: [^v]/i);
   });
   it("vuốt để cuộn không tính là chạm", () => {

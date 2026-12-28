@@ -207,7 +207,8 @@
     "loiIch": {
       "title": "Trường được lợi gì",
       "lyDo": {
-        "term": "Kết quả nào cũng có lý do"
+        "term": "Kết quả nào cũng có lý do",
+        "text": "Kết quả của từng học sinh được giải thích rõ ràng với số liệu cụ thể."
       },
       "points": {
         "p1": {
