@@ -36,6 +36,9 @@ const DIA_CHI_TOI_DA = 12_000;
 /** ASVS 15.4.3: giao dịch bị huỷ vì bế tắc hay xung đột thì chưa ghi gì, nên thử lại đúng một lần. */
 const THU_LAI = new Set(["40P01", "40001"]);
 
+/** QM3: lời gọi từ mức này trở lên được ghi lại để biết chỗ nào chậm thật. */
+const CHAM_MS = 500;
+
 /** Số ký tự tối đa của một danh sách `in.(...)` trong một lời gọi. */
 const DANH_SACH_TOI_DA = 6_000;
 
@@ -63,7 +66,7 @@ export class Rest {
     private readonly goi: typeof fetch = fetch,
   ) {}
 
-  private async chay<T>(duong: string, init: RequestInit, hopLe: (b: unknown) => boolean = () => true, lanDau = true): Promise<Kq<T>> {
+  private async chay<T>(duong: string, init: RequestInit, hopLe: (b: unknown) => boolean = () => true, lanDau = true, nhanHeader?: (h: Headers) => void): Promise<Kq<T>> {
     let res: Response;
     let text: string;
     const diaChi = `${this.cfg.url}/rest/v1/${duong}`;
@@ -76,6 +79,7 @@ export class Rest {
     const buocHai = typeof window === "undefined"
       ? await import("../passkey/tieu_de").then((m) => m.tieuDeBuocHai(), (): Record<string, string> => ({}))
       : {};
+    const batDau = performance.now();
     try {
       res = await this.goi(diaChi, {
         signal: AbortSignal.timeout(HAN_CHO_MS.duLieu),
@@ -90,6 +94,10 @@ export class Rest {
         },
       });
       text = await res.text();
+      const ms = Math.round(performance.now() - batDau);
+      // Chỉ tên bảng hay hàm: phần sau dấu `?` chứa mã người dùng nên không bao giờ ghi.
+      if (ms >= CHAM_MS) console.log(JSON.stringify({ loai: "cham", dich: duong.split("?")[0], ms }));
+      nhanHeader?.(res.headers);
     } catch (e) {
       // ASVS 16.3.4: lỗi kết nối hay quá thời gian chờ; không ghi địa chỉ vì nó chứa mã dòng.
       ghiSuKien("loi_kiem_soat", "that_bai", { duong: "/data-api", lyDo: (e as Error)?.name === "TimeoutError" ? "data_api_cho" : "data_api" });
@@ -105,7 +113,7 @@ export class Rest {
     }
     if (!res.ok) {
       const pg = String((body as { code?: unknown } | null)?.code ?? "");
-      if (lanDau && THU_LAI.has(pg)) return this.chay<T>(duong, init, hopLe, false);
+      if (lanDau && THU_LAI.has(pg)) return this.chay<T>(duong, init, hopLe, false, nhanHeader);
       return that(maLoiTuHttp(res.status, body));
     }
     if (!hopLe(body)) return that("khong_du_quyen");
@@ -115,6 +123,15 @@ export class Rest {
   /** `query` đã mã hóa, ví dụ `org_id=eq.<uuid>&select=id,name&order=name`. */
   select<T>(bang: string, query = ""): Promise<Kq<T[]>> {
     return this.chay<T[]>(`${bang}${query ? `?${query}` : ""}`, { method: "GET" });
+  }
+
+  /** QM3: số dòng khớp `query` (vẫn qua RLS) mà không tải dòng nào. Máy chủ không trả số thì `loi_chung`. */
+  async dem(bang: string, query: string): Promise<Kq<number>> {
+    let so = NaN;
+    const r = await this.chay<unknown>(`${bang}?${query}&limit=0`, { method: "GET", headers: { Prefer: "count=exact" } }, () => true, true,
+      (h) => { so = Number(/\/(\d+)$/.exec(h.get("content-range") ?? "")?.[1] ?? NaN); });
+    if (!r.ok) return that<number>(r.errors[0].code, r.errors[0].params);
+    return Number.isFinite(so) ? { ok: true, data: so, errors: [] } : that<number>("loi_chung");
   }
 
   insert<T>(bang: string, dong: object | object[]): Promise<Kq<T[]>> {

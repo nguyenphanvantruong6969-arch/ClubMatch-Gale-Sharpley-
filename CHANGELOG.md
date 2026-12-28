@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 — QM3 (web): trang quản trị tải ít hơn, ghi lại lời gọi chậm
+
+- Trang học kỳ của quản trị đếm học sinh trên máy chủ và chỉ đọc mã của em thuộc nhóm dự trữ, thay vì tải cả trường (800 em mô phỏng: 68 kB mỗi lần mở). Data API không trả số đếm thì đọc như cũ.
+- Lời gọi Data API từ 500 ms được ghi vào nhật ký máy chủ: chỉ tên bảng hay hàm và thời gian.
+- `web/src/lib/db/rest.ts`, `web/src/lib/hoc_ky/du_lieu.ts`, `web/scripts/soi/gia.ts`.
+- Tests: `web/tests/qm3_doc_gon.test.ts`.
+
 ## 2026-12-28 — QM2 (web, CSDL): đường đọc của học sinh nhanh hơn
 
 - Đếm chỗ dùng hàm `dem_cho` (kiểm quyền một lần rồi đếm gộp), một lời gọi Data API thay cho hai. Chưa chạy migration thì web đọc như cũ.
