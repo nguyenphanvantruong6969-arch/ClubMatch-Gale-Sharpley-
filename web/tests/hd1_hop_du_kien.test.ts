@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import vi from "../messages/vi.json";
 import DemNguoc from "../src/components/dang_ky/DemNguoc";
+import TrangThai from "../src/components/ui/TrangThai";
 import HopDuKien from "../src/components/ui/HopDuKien";
 import { demNguoc } from "../src/lib/hoc_ky/phieu_dang_ky";
 
@@ -62,5 +63,24 @@ describe("HD1: hộp dữ kiện", () => {
     const s = doc("src/components/truong/DonDangKyPa.tsx");
     for (const k of ["tinh", "so_hoc_sinh", "nguoi_nop.ten", "nguoi_nop.email", "chuc_vu", "email_xac_minh", "created_at", "ghi_chu"]) expect(s).toContain(`d.${k.startsWith("email") ? `nguoi_nop.${k}` : k}`);
     expect(s).not.toContain("visually-hidden");
+  });
+});
+
+describe("HD1: dòng trạng thái còn thiếu (Truong, 2026-12-28)", () => {
+  it("khung đỏ có dấu chấm than và chữ; hình bị trình đọc màn hình bỏ qua", () => {
+    const ra = renderToStaticMarkup(TrangThai({ kieu: "canh", children: "Phiếu chưa được nộp." }));
+    expect(ra).toMatch(/<svg[^>]*aria-hidden="true"/);
+    expect(ra).toContain("<span>Phiếu chưa được nộp.</span>");
+    expect(doc("src/app/globals.css")).toMatch(/\.notice-canh \{ background: var\(--danger-wash\); border-color: var\(--danger\); color: var\(--danger\); \}/);
+  });
+  it("phiếu chưa nộp, thay đổi chưa nộp, email chưa xác minh và thử thách quá hạn đều dùng khung này", () => {
+    for (const [p, khoa] of [["dang_ky/DangKyForm", "chuaNop"], ["dang_ky/DangKyForm", "chuaNopLai"], ["truong/DonDangKyPa", "pa.emailChuaXacMinh"], ["viec_can_lam/ViecCanLam", "quaHan"]]) {
+      expect(doc(`src/components/${p}.tsx`), khoa).toMatch(new RegExp(`<TrangThai kieu="canh">\\{tx?\\.giu\\("${khoa.replace(".", "\\.")}"`));
+    }
+  });
+  it("cùng khổ với hộp đồng hồ: hết bề ngang, cùng góc, cùng bóng, chữ cùng cỡ với giờ đóng", () => {
+    const css = doc("src/app/globals.css");
+    expect(css).toMatch(/\.tt-gon, \.reg-tt > \.notice \{ max-inline-size: none;[^}]*border-radius: var\(--r-sm\); box-shadow: var\(--shadow-hop\); \}/);
+    expect(css).toMatch(/\.tt-gon \{ font-size: var\(--fs-figure\)/);
   });
 });

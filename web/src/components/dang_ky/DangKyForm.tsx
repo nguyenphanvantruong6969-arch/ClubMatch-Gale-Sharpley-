@@ -12,6 +12,7 @@ import {
 import type { Loi } from "@/lib/db/rest";
 import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
+import TrangThai from "@/components/ui/TrangThai";
 import DemNguoc from "./DemNguoc";
 import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
 import { coHinhChuDe } from "@/lib/xem_truoc/du_lieu";
@@ -158,13 +159,14 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {/* BT9: hai câu nằm chung một ô, câu kia ẩn, nên đổi trạng thái không đẩy phần bên dưới. */}
         {trangThai === "submitted" && (
           <div className="reg-tt">
-            <p className={chuaGui ? "notice notice-info notice-td" : "notice notice-ok"} role="status">{chuaGui ? t.giu("chuaNopLai") : <>✓ {daNop}</>}</p>
-            <p className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"} aria-hidden="true">{chuaGui ? <>✓ {daNop}</> : t.giu("chuaNopLai")}</p>
+            <p className={chuaGui ? "notice notice-canh notice-td" : "notice notice-ok"} role="status">{chuaGui ? <TrangThai kieu="canh">{t.giu("chuaNopLai")}</TrangThai> : <TrangThai kieu="dat">{daNop}</TrangThai>}</p>
+            <p className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"} aria-hidden="true">{chuaGui ? <TrangThai kieu="dat">{daNop}</TrangThai> : <TrangThai kieu="canh">{t.giu("chuaNopLai")}</TrangThai>}</p>
           </div>
         )}
         <DemNguoc han={hanDong} bayDau={bayDau}>
-          <p className="han">{t.ghep((t) => `${t("han", { ngay: ngayHan, gio: gioHan })}${trangThai !== "submitted" ? `\n${t("chuaNop")}` : ""}`)}</p>
+          <p className="han">{t.ghep((t) => `${t("han", { ngay: ngayHan, gio: gioHan })}`)}</p>
         </DemNguoc>
+        {trangThai !== "submitted" && <p className="notice notice-canh notice-td tt-gon"><TrangThai kieu="canh">{t.giu("chuaNop")}</TrangThai></p>}
       </div>
 
       {buoc.kieu === "chon" && (() => {

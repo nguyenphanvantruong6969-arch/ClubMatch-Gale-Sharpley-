@@ -1,6 +1,7 @@
 import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
+import TrangThai from "@/components/ui/TrangThai";
 import HopDuKien from "@/components/ui/HopDuKien";
 import type { DonChoPa } from "@/lib/truong/dang_ky";
 import { duyetDonAction, tuChoiDonAction } from "@/app/[locale]/super/actions";
@@ -22,12 +23,14 @@ export default async function DonDangKyPa({ locale, don }: { locale: string; don
           {don.map((d) => (
             <li key={d.id} className="notice-item">
               <h3>{d.ten_truong}</h3>
+              <p className={`notice notice-td tt-gon ${d.nguoi_nop.email_xac_minh ? "notice-ok" : "notice-canh"}`}>
+                {d.nguoi_nop.email_xac_minh ? <TrangThai kieu="dat">{t.giu("pa.emailDaXacMinh")}</TrangThai> : <TrangThai kieu="canh">{t.giu("pa.emailChuaXacMinh")}</TrangThai>}
+              </p>
               <HopDuKien nhom={[
                 [{ nhan: t.giu("pa.tinh"), gia: d.tinh }, { nhan: t.giu("pa.soHocSinh"), gia: t.giu("pa.khoang", { so: d.so_hoc_sinh }) }],
                 [
                   { nhan: t.giu("pa.nguoiNop"), gia: d.nguoi_nop.ten || t.giu("pa.chuaCoTen") }, { nhan: t.giu("pa.chucVu"), gia: d.chuc_vu },
-                  { nhan: t.giu("pa.email"), ca: true, gia: <>{thu(d.nguoi_nop.email)}<strong className="dk-dong" data-xac-minh={d.nguoi_nop.email_xac_minh ? "co" : "chua"}>
-                    {d.nguoi_nop.email_xac_minh ? t.giu("pa.emailDaXacMinh") : t.giu("pa.emailChuaXacMinh")}</strong></> },
+                  { nhan: t.giu("pa.email"), ca: true, gia: thu(d.nguoi_nop.email) },
                 ],
                 [{ nhan: t.giu("pa.guiLuc"), ca: true, gia: ngay.giu(d.created_at) }, ...(d.ghi_chu ? [{ nhan: t.giu("pa.ghiChu"), ca: true, gia: d.ghi_chu }] : [])],
               ]} />

@@ -89,7 +89,6 @@
   .hop-dk dt { color: var(--text-2); font-size: var(--fs-label); }
   .hop-dk dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
   .hop-dk .dk-ca { grid-column: 1 / -1; }
-  .dk-dong { display: block; }
   .don-ds { container-type: inline-size; }
   @container (max-width: 15rem) { .hop-dk:not(.hang-dk) > dl { grid-template-columns: minmax(0, 1fr); } }
   @container (max-width: 11rem) { .hang-dk > dl { grid-template-columns: minmax(0, 1fr); } .dk-trong { display: none; } }

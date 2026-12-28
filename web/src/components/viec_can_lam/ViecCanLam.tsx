@@ -1,5 +1,6 @@
 import type { Dich } from "@/i18n/giu_cho";
 import LienKet from "@/components/LienKet";
+import TrangThai from "@/components/ui/TrangThai";
 import type { ViecCanLam as Viec } from "@/lib/viec_can_lam/tong_hop";
 
 
@@ -39,7 +40,7 @@ export default function ViecCanLam({ viec, hrefDangKy, hrefThuThach, tx }: {
           </li>
         ))}
       </ul>
-      {viec.quaHan > 0 && <p className="han">{tx.giu("quaHan", { so: viec.quaHan })}</p>}
+      {viec.quaHan > 0 && <p className="notice notice-canh notice-td tt-gon"><TrangThai kieu="canh">{tx.giu("quaHan", { so: viec.quaHan })}</TrangThai></p>}
     </section>
   );
 }

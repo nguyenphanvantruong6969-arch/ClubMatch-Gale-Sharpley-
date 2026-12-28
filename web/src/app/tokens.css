@@ -58,7 +58,7 @@
   --ok-wash:          var(--c-moss-wash);
   --draw:             var(--c-gold);       /* Gold Is the Draw: lottery numbers only */
   --draw-wash:        var(--c-gold-wash);
-  --danger:           var(--c-rust);       /* Red Means Wrong: errors only */
+  --danger:           var(--c-rust);       /* lỗi, thao tác xoá, việc còn thiếu */
   --danger-wash:      var(--c-rust-wash);
   --focus:            var(--c-indigo);
   /* DM1: vai riêng cho hình trang trí lớn và cho chỗ mà bản đêm cần màu khác. Bên sáng trỏ đúng token cũ. */

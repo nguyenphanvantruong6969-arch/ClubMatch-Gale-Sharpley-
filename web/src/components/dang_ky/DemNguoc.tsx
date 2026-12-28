@@ -16,7 +16,7 @@ function ChuSo({ so }: { so: string }) {
 }
 
 /**
- * Đồng hồ tới hạn: ngày, giờ, phút trong ba ô đều nhau, luôn hai chữ số; `children` là giờ đóng và tình trạng phiếu.
+ * Đồng hồ tới hạn: ngày, giờ, phút trong ba ô đều nhau, luôn hai chữ số; `children` là giờ đóng.
  * Theo giờ máy chủ, đổi đúng lúc sang phút mới, không đếm giây. Hết hạn thì ẩn.
  */
 export default function DemNguoc({ han, bayDau, children }: { han: string | null; /** Giờ máy chủ (ms) lúc dựng trang. */ bayDau: number; children: ReactNode }) {

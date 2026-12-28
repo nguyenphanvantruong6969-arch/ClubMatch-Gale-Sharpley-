@@ -5,8 +5,9 @@
 - Tình hình câu lạc bộ, hồ sơ câu lạc bộ và đơn đăng ký trường: dữ kiện nằm trong hộp nền nhạt, mỗi ô một nhãn và một giá trị, thông tin cùng loại một cụm. Màn rộng của hai trang câu lạc bộ thành bốn cột thẳng nhau.
 - Trang đăng ký của học sinh: đồng hồ tới hạn gồm ba ô ngày, giờ, phút rộng bằng nhau, luôn hai chữ số. Theo giờ máy chủ, đổi đúng lúc sang phút mới; chỉ chữ số vừa đổi trượt xuống, máy đặt giảm chuyển động thì không trượt.
 - Hộp dữ kiện và đồng hồ có viền đậm và bóng nhẹ.
+- Phiếu chưa nộp, thay đổi chưa nộp, email chưa xác minh và thử thách quá hạn nằm trong khung đỏ riêng, có dấu chấm than. Đã nộp và đã xác minh có dấu tích, nền xanh.
 - Đơn đăng ký trường: ô đường dẫn và ô lý do từ chối có nhãn và viền thấy được.
-- `web/src/components/ui/HopDuKien.tsx` (mới), `web/src/components/dang_ky/{DemNguoc (mới),DangKyForm}.tsx`, `web/src/components/ho_so/{HangClb,HoSoClbView}.tsx`, `web/src/components/truong/DonDangKyPa.tsx`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/{globals,ui,tokens}.css`, `web/messages/{vi,en}.json`, trang tình hình câu lạc bộ và trang học sinh, `DESIGN.md` mục 3, 4, 6 và 8.
+- `web/src/components/ui/{HopDuKien,TrangThai}.tsx` (mới), `web/src/lib/giao_dien/hinh_di.ts`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/components/dang_ky/{DemNguoc (mới),DangKyForm}.tsx`, `web/src/components/ho_so/{HangClb,HoSoClbView}.tsx`, `web/src/components/truong/DonDangKyPa.tsx`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/{globals,ui,tokens}.css`, `web/messages/{vi,en}.json`, trang tình hình câu lạc bộ và trang học sinh, `DESIGN.md` mục 2, 3, 4, 6 và 8.
 - Tests: `web/tests/hd1_hop_du_kien.test.ts`, `web/tests/hd1_dong_ho.test.ts` (mới); `bt9_thay_doi_chua_gui`, `sl1_sau_dang_nhap` thêm giờ máy chủ vào dữ liệu mẫu.
 
 ## 2026-12-28 — CHU1 đợt 3 (web): chữ phóng tới 200 % vẫn vừa khung

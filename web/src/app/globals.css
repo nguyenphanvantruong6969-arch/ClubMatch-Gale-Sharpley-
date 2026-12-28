@@ -694,6 +694,14 @@
   .notice-ok { background: var(--ok-wash); border-color: transparent; color: var(--ok); font-weight: 500; }
   .notice-err { background: var(--danger-wash); border-color: transparent; color: var(--danger); }
   .notice-td { font-weight: 600; }
+  /* Việc còn thiếu (Truong, 2026-12-28): khung đỏ riêng, dấu chấm than và chữ; màu không bao giờ là dấu hiệu duy nhất. */
+  .notice-canh { background: var(--danger-wash); border-color: var(--danger); color: var(--danger); }
+  /* Cùng khổ với hộp đồng hồ và hộp dữ kiện đứng cạnh: bề ngang, viền, góc, bóng, lề trong và cỡ chữ của dòng "Đóng lúc". */
+  .tt-gon, .reg-tt > .notice { max-inline-size: none; padding: var(--s-2xs) var(--s-sm); border-radius: var(--r-sm); box-shadow: var(--shadow-hop); }
+  .tt-gon.notice-ok, .reg-tt > .notice-ok { border-color: var(--ok); }
+  .tt-gon { font-size: var(--fs-figure); line-height: 1.3; }
+  .tt-dong { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s-xs); }
+  .tt-dong > svg { inline-size: 1.25em; block-size: 1lh; }
   .notice ul { list-style: disc; padding-inline-start: 1.125rem; display: grid; gap: var(--s-xs); }
   .notice li { text-wrap: pretty; }
   .form-grid { display: grid; gap: var(--s-md); max-width: 40rem; }
@@ -839,10 +847,10 @@
 
   /* ---------- Student registration (W3-L4) ---------- */
   .reg { display: grid; gap: var(--s-md); padding-block-end: 6rem; }
-  .reg-top { display: grid; gap: var(--s-2xs); }
+  .reg-top { display: grid; gap: var(--s-xs); }
   /* PC1 (H6): hạn chót là điều cần thấy nhất; mực đậm, không bao giờ mờ hay đỏ (Red Means Wrong). */
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
-  /* Đồng hồ tới hạn (Truong, 2026-12-28): ba ô ngày, giờ, phút rộng bằng nhau, mỗi chữ số một ô con bằng nhau; giờ đóng và tình trạng phiếu ở bên phải, hết chỗ thì xuống dưới. */
+  /* Đồng hồ tới hạn (Truong, 2026-12-28): ba ô ngày, giờ, phút rộng bằng nhau, mỗi chữ số một ô con bằng nhau; giờ đóng ở bên phải, hết chỗ thì xuống dưới. */
   .dem-nguoc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-md); padding: var(--s-sm); background: var(--surface-2); border: 1px solid var(--vien-hop); border-radius: var(--r-sm); box-shadow: var(--shadow-hop); }
   .dem-nguoc > .han { flex: 1 1 12rem; line-height: 1.4; text-wrap: wrap; white-space: pre-line; }
   .dem-so { flex: 1 1 14rem; max-inline-size: 20rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); }
@@ -861,7 +869,7 @@
   .reg-tt-giu { visibility: hidden; font-weight: 500; }   /* cùng độ đậm với .notice-ok để xuống dòng như nhau */
   .reg-tt-giu.notice-td { font-weight: 600; }   /* câu chưa gửi: cùng độ đậm với .notice-td */
   /* BT12: bản in của phiếu chỉ còn tên, lúc nộp và danh sách. */
-  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .dem-nguoc, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
+  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .dem-nguoc, .reg .tt-gon, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
   /* BT12: trên điện thoại thanh nút thấp hơn, chừa chỗ cho câu lạc bộ. */
   @media (max-width: 30rem) {
     .reg .action-bar { padding-block: var(--s-xs); }

@@ -238,8 +238,9 @@ Hairline = `--border` (`--border-control` on form controls).
 ### Named Rules
 - **Gold Is the Draw.** Lottery numbers, and only lottery numbers, are gold. A reason that came from scores or
   priority is ink; a reason that came from the lottery shows the gold stub.
-- **Red Means Wrong.** Rust appears only for an actual error or a destructive action. Deadlines, closing soon and
-  "chưa nộp" are ink with a clock icon, not red.
+- **Red Means Wrong or Still Missing.** Rust appears only for an actual error, a destructive action, or a required step that is not done yet: form not submitted, changes
+  not submitted, email not verified, challenge past its deadline (Truong, 2026-12-28). A missing step is one short line in its own box (`.notice-canh` with `TrangThai`):
+  exclamation icon, words, at most one per item. It shares the width, border weight, corner and shadow of the box next to it. Deadlines and closing soon stay ink, not red.
 - **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button. The header's **Đăng nhập** button is the one exception; once signed in,
   the header buttons are outlined so they never compete with the page (PX24).
 
@@ -267,7 +268,7 @@ figures instead (not met yet: section 7, rule 7).
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
 - **Deadline Clock (HD1; Truong, 2026-12-28).** `DemNguoc` shows days, hours : minutes in three tiles of equal width, always two digits (04 23:07), with the closing
-  time and the form state in `.han` beside or below. Server time, no seconds, no red. When a minute passes, only the digit that changed rolls down (at most 300 ms,
+  time in `.han` beside or below; the form state is its own status line under the clock. Server time, no seconds, no red. When a minute passes, only the digit that changed rolls down (at most 300 ms,
   `transform` and `opacity`, once); with reduced motion it just changes. Screen readers get one sentence instead of the tiles.
 
 ### Named Rules
@@ -450,7 +451,7 @@ no auto-submit on change.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
   club tiles show the picture of the club's topic (V2), a short description and type.
 - **Don't** use `border-left`/`border-right` > 1px as a colored accent stripe on any row, card or callout.
-- **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
+- **Don't** use red for deadlines (Red Means Wrong or Still Missing), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
 - **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations (only exception: the Deadline Clock in section 3).
