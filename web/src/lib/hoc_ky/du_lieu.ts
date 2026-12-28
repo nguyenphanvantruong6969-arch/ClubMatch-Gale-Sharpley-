@@ -58,15 +58,24 @@ export interface ChiTiet {
 /** Mọi bảng của một học kỳ (admin). Lỗi bất kỳ -> trả lỗi đầu tiên. */
 export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> {
   const q = `term_id=eq.${term.id}`;
-  const [buoi, clb, nhom, thanhVienNhom, hs, gv] = await Promise.all([
+  const locHs = `org_id=eq.${term.org_id}&role=eq.student`;
+  const [buoi, clb, nhom, thanhVienNhom, soHs, gv] = await Promise.all([
     rest.select<Buoi>("session_day", `${q}&select=id,term_id,label,weekday&order=label`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
     rest.select<Clb>("club", `${q}&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`),
     rest.select<NhomDuTru>("reserve_group", `${q}&select=id,term_id,name,club_id&order=name`),
     rest.select<{ group_id: string; membership_id: string }>("reserve_member", `${q}&select=group_id,membership_id`),
-    rest.select<{ id: string; student_code: string | null; status: string }>("membership", `org_id=eq.${term.org_id}&role=eq.student&select=id,student_code,status`),
+    // QM3: trang chỉ cần SỐ học sinh, không cần tải cả trường.
+    rest.dem("membership", `${locHs}&status=eq.active&select=id`),
     rest.select<{ user_id: string }>("membership", `org_id=eq.${term.org_id}&role=eq.club_staff&status=eq.active&select=user_id`),
   ]);
-  for (const r of [buoi, clb, nhom, thanhVienNhom, hs, gv]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
+  for (const r of [buoi, clb, nhom, thanhVienNhom, gv]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
+  // Mã học sinh chỉ cần cho thành viên nhóm dự trữ. Data API không trả số đếm thì đọc cả danh sách như cũ.
+  type Hs = { id: string; student_code: string | null; status?: string };
+  const trongNhom = [...new Set((thanhVienNhom.data ?? []).map((m) => m.membership_id))];
+  const hs: Kq<Hs[]> = soHs.ok
+    ? await chonTheoDanhSach<Hs>(rest, "membership", "id", trongNhom, `${locHs}&select=id,student_code`)
+    : await rest.select<Hs>("membership", `${locHs}&select=id,student_code,status`);
+  if (!hs.ok) return { ok: false, data: null, errors: hs.errors };
   const ids = (clb.data ?? []).map((c) => c.id);
   const staff = ids.length ? await rest.select<NhanSu>("club_staff", `club_id=in.(${ids.join(",")})&select=club_id,user_id`) : { ok: true as const, data: [] as NhanSu[], errors: [] as Loi[] };
   if (!staff.ok) return { ok: false, data: null, errors: staff.errors };
@@ -88,7 +97,7 @@ export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> 
     ok: true, errors: [],
     data: {
       buoi: buoi.data ?? [], clb: clb.data ?? [], nhanSu: staff.data ?? [], nhom: nhom.data ?? [], soThanhVienNhom: dem, thanhVienNhom: thanhVien,
-      giaoVien: userIds.map((u) => ({ user_id: u, name: tenCua.get(u) || u.slice(0, 8) })), soHocSinhActive: (hs.data ?? []).filter((h) => h.status === "active").length,
+      giaoVien: userIds.map((u) => ({ user_id: u, name: tenCua.get(u) || u.slice(0, 8) })), soHocSinhActive: soHs.ok ? soHs.data! : (hs.data ?? []).filter((h) => h.status === "active").length,
     },
   };
 }

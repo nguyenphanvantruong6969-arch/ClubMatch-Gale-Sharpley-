@@ -36,6 +36,8 @@ function restGiaLap(bang: BangGia): Rest {
   return {
     select: (ten: string, query?: string) => goi("select", ten, query),
     rpc: (ten: string, args?: unknown) => goi("rpc", ten, args),
+    // QM3: rest giả không trả số đếm, nên trang đọc danh sách như cũ.
+    dem: () => Promise.resolve({ ok: false, data: null, errors: [{ code: "loi_chung", params: {} }] }),
   } as unknown as Rest;
 }
 

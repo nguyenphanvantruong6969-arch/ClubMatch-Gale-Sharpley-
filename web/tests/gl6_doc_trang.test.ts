@@ -4,9 +4,10 @@
  */
 import { describe, expect, it } from "vitest";
 import type { Rest } from "../src/lib/db/rest";
-import { docTrangDangKy } from "../src/lib/dang_ky/du_lieu";
+import { docDemand, docTrangDangKy } from "../src/lib/dang_ky/du_lieu";
 
-function may() {
+/** `coHam`: CSDL đã chạy migration QM2 (có hàm `dem_cho`) hay chưa. */
+function may(coHam = false) {
   const goi: { bang: string; q: string; dot: number }[] = [];
   let dot = 0;
   let cho: (() => void)[] = [];
@@ -24,7 +25,13 @@ function may() {
     };
     return new Promise((xong) => cho.push(() => xong({ ok: true, data: bangDl[bang] ?? [], errors: [] })));
   };
-  return { rest: { select } as unknown as Rest, goi, soDot: () => dot };
+  const rpc = (ham: string, tham: object) => {
+    goi.push({ bang: `rpc:${ham}`, q: JSON.stringify(tham), dot });
+    return Promise.resolve(coHam
+      ? { ok: true, data: [{ club_id: "c1", chosen: 3, capacity: 5 }], errors: [] }
+      : { ok: false, data: null, errors: [{ code: "khong_tim_thay", params: {} }] });
+  };
+  return { rest: { select, rpc } as unknown as Rest, goi, soDot: () => dot };
 }
 
 describe("GL6 đọc trang đăng ký", () => {
@@ -46,5 +53,23 @@ describe("GL6 đọc trang đăng ký", () => {
     await docTrangDangKy(m.rest, "o1");
     expect(m.goi.some((g) => g.bang === "membership")).toBe(false);
     expect(m.goi.find((g) => g.bang === "registration")!.q).not.toContain("membership_id");
+  });
+
+  it("QM2: có hàm dem_cho thì đếm chỗ bằng một lời gọi, không đọc view", async () => {
+    const m = may(true);
+    const r = await docTrangDangKy(m.rest, "o1", undefined, "u1");
+    expect(r.data!.cho).toEqual({ c1: { chosen: 3, capacity: 5 } });
+    expect(m.goi.find((g) => g.bang === "rpc:dem_cho")!.q).toBe('{"p_term":"h1"}');
+    expect(m.goi.some((g) => g.bang === "club_demand")).toBe(false);
+  });
+
+  it("QM2: bộ đếm hỏi lại cũng chỉ một lời gọi; chưa có hàm thì đọc như cũ", async () => {
+    const moi = may(true);
+    await docDemand(moi.rest, "h1");
+    expect(moi.goi.map((g) => g.bang)).toEqual(["rpc:dem_cho"]);
+    const cu = may();
+    const r = await docDemand(cu.rest, "h1");
+    expect(cu.goi.map((g) => g.bang)).toEqual(["rpc:dem_cho", "club", "club_demand"]);
+    expect(r.data).toHaveLength(1);
   });
 });
