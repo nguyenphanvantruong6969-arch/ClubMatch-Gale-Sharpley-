@@ -13,7 +13,7 @@ export default function TrangGioiThieu({ trang, route, chinh, phu, buoc }: { tra
   const t = useTranslations("gioiThieu"), m = useTranslations("meta"), chung = useTranslations();
   const ds = t.raw(`${trang}.phan`) as Phan[];
   return (
-    <div className="wrap page">
+    <div className="wrap page trang-doc">
       <div className="page-head">
         <h1>{m.giu(`${route}.title`)}</h1>
         <p className="lede">{t.giu(`${trang}.lede`)}</p>

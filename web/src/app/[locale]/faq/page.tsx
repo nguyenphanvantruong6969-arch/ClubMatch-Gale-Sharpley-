@@ -12,7 +12,7 @@ export default function Page() {
   const m = useTranslations("meta");
   const groups = t.raw("groups") as Array<{ title: string; items: Array<{ q: string; a: string }> }>;
   return (
-    <div className="wrap page">
+    <div className="wrap page trang-doc">
       <div className="page-head">
         <h1>{m.giu("/faq.title")}</h1>
         <p className="lede">{t.giu("lede")}</p>
