@@ -47,6 +47,19 @@ describe("VL3: dải thẻ trượt", () => {
     expect(css).toMatch(/\.dt-nut \{[^}]*justify-content: center/);
     expect(css).toMatch(/\.dt-nut \.icon-btn, [^{]*\{ background: none; border-color: transparent; \}/);
   });
+  it("mép còn thẻ thì mờ, hết thẻ thì rõ; lớp mờ không chặn tay và không phủ thẻ đang đọc", () => {
+    const mep = () => [...goc.querySelectorAll(".dt-mo")].map((m) => m.getAttribute("data-het"));
+    expect(mep()).toEqual(["true", "false"]);
+    cuonToi(340);
+    expect(mep()).toEqual(["false", "false"]);
+    cuonToi(1000);
+    expect(mep()).toEqual(["false", "true"]);
+    expect(css).toMatch(/\.dt-mo \{[^}]*inline-size: var\(--dt-mep\); pointer-events: none/);
+    expect(css).toContain("scroll-padding-inline: var(--dt-mep)");
+  });
+  it("máy cảm ứng chỉ vuốt, không hiện mũi tên", () => {
+    expect(css).toMatch(/@media \(hover: none\) and \(pointer: coarse\) \{ \.dt-nut \{ display: none; \} \}/);
+  });
   it("bàn phím vào được dải; không tự chạy; giảm chuyển động thì nhảy thẳng", () => {
     expect(dai().tabIndex).toBe(0);
     expect(css).not.toMatch(/animation|infinite/);

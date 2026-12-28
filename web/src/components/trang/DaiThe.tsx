@@ -31,7 +31,11 @@ export default function DaiThe({ truoc, sau, children }: { truoc: string; sau: s
   };
   return (
     <div className="dt" ref={khung}>
-      <LuoiCham className="dt-dai" cuon>{children}</LuoiCham>
+      <div className="dt-khung">
+        <LuoiCham className="dt-dai" cuon>{children}</LuoiCham>
+        <span className="dt-mo" data-ben="truoc" data-het={o.dau} aria-hidden="true" />
+        <span className="dt-mo" data-ben="sau" data-het={o.cuoi} aria-hidden="true" />
+      </div>
       <div className="dt-nut">
         {([[-1, truoc, o.dau, "M12.5 4.5L7 10l5.5 5.5"], [1, sau, o.cuoi, "M7.5 4.5L13 10l-5.5 5.5"]] as const).map(([h, nhan, het, ve]) => (
           // aria-disabled thay cho disabled: đang bấm mà hết thẻ thì bàn phím không mất chỗ đứng.

@@ -2,7 +2,7 @@
 
 ## 2026-12-28 — VL3 (web): lợi ích ở trang chủ thành dải thẻ trượt, bỏ ô "Xếp cả trường trong một lần"
 
-- Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai mũi tên không khung nằm giữa, dưới dải thẻ; không tự chạy. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.
+- Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai mũi tên không khung nằm giữa, dưới dải thẻ (máy cảm ứng chỉ vuốt, không có mũi tên); bên nào còn thẻ thì mép bên đó mờ; dải họa tiết ở chế độ tối dùng một nền và hai màu hình (`KhoiHinh.css`); không tự chạy. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.
 - `web/src/components/trang/{DaiThe,LoiIch,LuoiCham}.tsx`, `web/src/components/trang/{DaiThe,ChamNay,KhoiHinh,MoDau}.css`, `web/src/app/{globals,khung_ke,vat_lieu}.css`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 1, 2, 5.
 - Tests: `web/tests/vl3_dai_the.test.ts`; `px9_trang_chu.test.ts`, `chu1_nhip_chu.test.ts` bỏ các dòng canh ô đã bỏ.
 

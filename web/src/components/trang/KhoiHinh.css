@@ -12,6 +12,10 @@
 .dai-hinh [data-mau="c"] { background: var(--hinh-lon); fill: var(--hinh-nhat); }
 .dai-hinh [data-mau="d"] { background: var(--hinh-dam); fill: var(--hinh-lon); }
 
+/* Đêm (Truong, 2026-12-28): mọi ô chung màu tờ thẻ, hình chỉ còn cam và xám ấm. Mảng nâu đỏ lớn dính nhau trông đục và lạc khỏi trang. */
+:root[data-theme="dark"] .dai-hinh [data-mau] { background: var(--surface-raised); }
+:root[data-theme="dark"] .dai-hinh :is([data-mau="b"], [data-mau="c"]) { fill: color-mix(in oklab, var(--text) 22%, var(--surface-raised)); }
+
 /* ---------- Khối quanh logo mở ra ---------- */
 .kh-vong { fill: none; stroke: var(--hinh-dam); stroke-width: 12; }
 .kh-vuong-nho, .kh-cham { fill: var(--brand); }
