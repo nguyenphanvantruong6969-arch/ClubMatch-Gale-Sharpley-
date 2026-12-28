@@ -21,17 +21,17 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
       <div className="row-actions no-print"><NutIn nhan={t.giu("inPdf")} /></div>
       <p><span className={d.run.chosen_at ? "chip chip-ok" : "chip"}>{d.run.chosen_at ? t.ghep((t, l) => t("chinhThuc", { luc: luc(d.run.chosen_at, l) })) : t.ghep((t, l) => t("moPhong", { luc: luc(d.run.created_at, l) }))}</span></p>
       <section className="section" aria-labelledby="bb-chung">
-        <table className="progress-table"><tbody>
+        <div className="bang-hai-cot"><table className="progress-table"><tbody>
           {hang.map(([k, v], i) => <tr key={i}><th scope="row">{t.giu(k)}</th><td>{v}</td></tr>)}
           <tr><th scope="row">{t.giu("hashVao")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.input_hash}</code></td></tr>
           <tr><th scope="row">{t.giu("hashRa")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.result_hash}</code></td></tr>
           <tr><th scope="row">{t.giu("dauVanTay")}</th><td><code style={{ wordBreak: "break-all" }}>{d.run.dau_van_tay ?? t.giu("khongDauVanTay")}</code></td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p className="muted">{t.giu("giaiThichHat")}</p>
       </section>
       <section className="section" aria-labelledby="bb-dem">
         <h2 id="bb-dem">{t.giu("dem")}</h2>
-        <table className="progress-table"><tbody>
+        <div className="bang-hai-cot"><table className="progress-table"><tbody>
           <tr><th scope="row">{t.giu("tongLuot")}</th><td>{d.tong.n}</td></tr>
           <tr><th scope="row">{t.giu("soEm")}</th><td>{d.tong.so_em}</td></tr>
           <tr><th scope="row">{t.giu("daXep")}</th><td>{n.daXep}</td></tr>
@@ -39,7 +39,7 @@ export default async function BienBanView({ locale, d }: { locale: string; d: Bi
           <tr><th scope="row">{t.giu("nhoBocTham")}</th><td>{t.ghep((t, l) => t("pt", { n: n.nhoBocTham, pt: phanTramChu(l, n.nhoBocThamTi) }))}</td></tr>
           <tr><th scope="row">{t.giu("chamBocTham")}</th><td>{t.ghep((t, l) => t("pt", { n: n.chamBocTham, pt: phanTramChu(l, n.chamBocThamTi) }))}</td></tr>
           <tr><th scope="row">{t.giu("chuaCo")}</th><td>{d.tong.chua_co}</td></tr>
-        </tbody></table>
+        </tbody></table></div>
         <p className="muted">{t.giu("ghiChuDem")}</p>
       </section>
       <section className="section" aria-labelledby="bb-ky">

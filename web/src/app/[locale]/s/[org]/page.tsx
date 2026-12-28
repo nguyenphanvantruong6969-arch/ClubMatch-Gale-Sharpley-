@@ -122,7 +122,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       {!ds.ok && <ThongBao loai="err" tieuDe={t.ghep((tt) => moTaLoi(tt as never, ds.errors[0], (k) => t.has(k as never)))} />}
       <div id="dang-ky">
       <TinNhanKhach ns={NS_TRANG.dangKy}>
-      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} nopLuc={d.nopLuc} phieuIn={phieuIn} />
+      <DangKyForm termId={d.hocKy.id} ngay={d.ngay} clb={gopXemTruoc(d.clb, xt?.term.id === d.hocKy.id ? xt : null)} ban={d.phieu} trangThaiDau={d.trangThai} choDau={d.cho} hanDong={d.hocKy.closes_at} bayDau={bayGio()} nopLuc={d.nopLuc} phieuIn={phieuIn} />
       </TinNhanKhach>
       </div>
       {/* BT2: câu lạc bộ phải thấy ngay trên điện thoại, nên hai dòng phụ đứng sau phiếu. */}

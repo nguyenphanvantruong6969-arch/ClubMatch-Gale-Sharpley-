@@ -160,3 +160,12 @@ export function conLai(closesAt: string | null, bay: Date): { ngay: number; gio:
   const gio = Math.floor(ms / 3_600_000);
   return { ngay: Math.floor(gio / 24), gio: gio % 24 };
 }
+
+/**
+ * Đồng hồ tới hạn: ngày, giờ, phút. Phút làm tròn lên, nên phút cuối còn hiện 1 và số về hết đúng lúc cổng đóng. Hết hạn: null.
+ */
+export function demNguoc(closesAt: string | null, bay: Date): { ngay: number; gio: number; phut: number } | null {
+  if (!conLai(closesAt, bay)) return null;
+  const han = Date.parse(closesAt!), tong = Math.ceil((han - bay.getTime()) / 60_000);
+  return { ...conLai(closesAt, new Date(han - tong * 60_000))!, phut: tong % 60 };
+}

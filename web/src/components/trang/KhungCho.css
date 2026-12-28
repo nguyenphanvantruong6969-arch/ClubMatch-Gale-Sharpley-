@@ -12,7 +12,7 @@
 @keyframes skel-vao { from { opacity: 0; } }
 
 .kc-than { display: grid; gap: var(--s-sm); grid-template-columns: minmax(0, 1fr); }
-.kc-ve { inline-size: 12rem; block-size: var(--tap); display: grid; align-items: center; }
+.kc-ve { inline-size: min(12rem, 100%); block-size: var(--tap); display: grid; align-items: center; }
 .kc-ds { border-block-end: 1px solid var(--border); }
 .kc-tb { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-xs); }
 @media (min-width: 48rem) { .kc-tb > .kc-hep { display: none; } }

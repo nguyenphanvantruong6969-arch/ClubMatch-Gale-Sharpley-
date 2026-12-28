@@ -53,8 +53,8 @@ export default async function Page({ params }: { params: Promise<{ org: string; 
   const conLai = clb.filter((c) => c.co.length === 0);
   const hang = (c: ClbTinhHinh) => (
     <HangClb key={c.id} ten={c.name} href={`${goc}/ho-so-clb/${c.id}`} tiLe={phanTram(c.ti_le)} nhanTiLe={t.giu("tinhHinh.coMat")} trong={t.giu("tinhHinh.chuaDiemDanh")}
-      phu={[c.buoi, t.giu("tinhHinh.hocSinh", { n: c.so_em }), c.so_buoi > 0 ? t.giu("tinhHinh.soBuoi", { n: c.so_buoi }) : null,
-        c.buoi_cuoi ? t.ghep((t, l) => t("tinhHinh.buoiCuoi", { ngay: ngayHien(c.buoi_cuoi!, l) })) : null]}>
+      phu={[{ nhan: t.giu("tinhHinh.buoi"), gia: c.buoi }, { nhan: t.giu("tinhHinh.hocSinh"), gia: c.so_em }, { nhan: t.giu("tinhHinh.soBuoi"), gia: t.giu("tinhHinh.nBuoi", { n: c.so_buoi }) },
+        c.buoi_cuoi ? { nhan: t.giu("tinhHinh.buoiCuoi"), gia: t.ghep((_, l) => ngayHien(c.buoi_cuoi!, l)) } : null]}>
       {c.co.length > 0 && (
         <>
           <ul className="hang-ly-do">{c.co.map((x) => <li key={x}>{t.giu(`tinhHinh.lyDo.${x}`, soLieuLyDo(c))}</li>)}</ul>

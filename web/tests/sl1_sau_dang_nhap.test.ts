@@ -101,7 +101,7 @@ describe("lỗi 7: chưa chọn câu lạc bộ thì chưa đi tiếp", () => {
   // eslint-disable-next-line react/no-children-prop -- tệp .ts: kiểu bắt `children` nằm trong props
   const ve = (o: { clb?: typeof CLB; daChon?: boolean }, m: typeof viMsg = viMsg, locale = "vi") => renderToStaticMarkup(createElement(NextIntlClientProvider, {
     locale, messages: m as never, timeZone: "Asia/Ho_Chi_Minh",
-    children: createElement(DangKyForm, { termId: "t", ngay: NGAY, clb: o.clb ?? CLB, ban: dungLaiPhieu(NGAY, o.daChon ? [{ day_id: "d1", club_id: "c1", rank: 1 }] : [], []), trangThaiDau: "none", choDau: {}, hanDong: null }),
+    children: createElement(DangKyForm, { termId: "t", ngay: NGAY, clb: o.clb ?? CLB, ban: dungLaiPhieu(NGAY, o.daChon ? [{ day_id: "d1", club_id: "c1", rank: 1 }] : [], []), trangThaiDau: "none", choDau: {}, hanDong: null, bayDau: 0 }),
   }));
   const thanh = (h: string) => h.slice(h.indexOf('class="action-bar"'));
   it.each([["vi", viMsg], ["en", en as unknown as typeof viMsg]] as const)("%s: nút khoá và nói rõ lý do, nối với nút cho trình đọc màn hình", (locale, m) => {

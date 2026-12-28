@@ -26,7 +26,7 @@ let hop: HTMLElement;
 const dung = (trangThaiDau: "draft" | "submitted" = "submitted") => {
   hop = document.body.appendChild(document.createElement("div"));
   goc = createRoot(hop);
-  const form = h(DangKyForm, { termId: "k", ngay: NGAY, clb: CLB, ban: BAN, trangThaiDau, choDau: {}, hanDong: null });
+  const form = h(DangKyForm, { termId: "k", ngay: NGAY, clb: CLB, ban: BAN, trangThaiDau, choDau: {}, hanDong: null, bayDau: 0 });
   act(() => goc!.render(h(NextIntlClientProvider, { locale: "vi", messages: vi_ as never, timeZone: "UTC", children: form })));
 };
 const nut = (chu: string) => [...hop.querySelectorAll("button")].find((b) => b.getAttribute("aria-label") === chu || chuThay(b) === chu);

@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2026-12-28 — HD1 (web): hộp dữ kiện và thời gian còn lại tới hạn
+
+- Tình hình câu lạc bộ, hồ sơ câu lạc bộ và đơn đăng ký trường: dữ kiện nằm trong hộp nền nhạt, mỗi ô một nhãn và một giá trị, thông tin cùng loại một cụm. Màn rộng của hai trang câu lạc bộ thành bốn cột thẳng nhau.
+- Trang đăng ký của học sinh: đồng hồ tới hạn gồm ba ô ngày, giờ, phút rộng bằng nhau, luôn hai chữ số. Theo giờ máy chủ, đổi đúng lúc sang phút mới; chỉ chữ số vừa đổi trượt xuống, máy đặt giảm chuyển động thì không trượt.
+- Hộp dữ kiện và đồng hồ có viền đậm và bóng nhẹ.
+- Phiếu chưa nộp, thay đổi chưa nộp, email chưa xác minh và thử thách quá hạn nằm trong khung đỏ riêng, có dấu chấm than. Đã nộp và đã xác minh có dấu tích, nền xanh.
+- Đơn đăng ký trường: ô đường dẫn và ô lý do từ chối có nhãn và viền thấy được.
+- `web/src/components/ui/{HopDuKien,TrangThai}.tsx` (mới), `web/src/lib/giao_dien/hinh_di.ts`, `web/src/components/viec_can_lam/ViecCanLam.tsx`, `web/src/components/dang_ky/{DemNguoc (mới),DangKyForm}.tsx`, `web/src/components/ho_so/{HangClb,HoSoClbView}.tsx`, `web/src/components/truong/DonDangKyPa.tsx`, `web/src/lib/hoc_ky/phieu_dang_ky.ts`, `web/src/app/{globals,ui,tokens}.css`, `web/messages/{vi,en}.json`, trang tình hình câu lạc bộ và trang học sinh, `DESIGN.md` mục 2, 3, 4, 6 và 8.
+- Tests: `web/tests/hd1_hop_du_kien.test.ts`, `web/tests/hd1_dong_ho.test.ts` (mới); `bt9_thay_doi_chua_gui`, `sl1_sau_dang_nhap` thêm giờ máy chủ vào dữ liệu mẫu.
+
+## 2026-12-28 — CHU1 đợt 3 (web): chữ phóng tới 200 % vẫn vừa khung
+
+- Ở màn 360px, chữ 100, 130, 150 và 200 %: 375 trang (hai thứ tiếng, cả khi mọi hàng gấp đang mở) không tràn ngang, không ngắt giữa từ ngắn, chữ không trào khỏi nút hay khỏi hình. Trước đó 20 trang tràn ở 150 % và 117 trang ở 200 %.
+- Tiêu đề và lề phóng tới mức bề ngang màn hình cho phép; bảng, thẻ và danh sách hai cột tự về một cột khi hết chỗ. 347 trang trong cổng giữ nguyên bố cục ở cỡ chữ thường.
+- Sửa lỗi có sẵn: dấu phẩy đứng đầu dòng ở trang lớp, trang phụ huynh và hai trang thông báo; ô chọn dài hiện dấu ba chấm; hình ở bản chạy thử tiếng Anh cắt chữ "seats" ở cỡ chữ thường.
+- `web/src/app/{globals,ui}.css`, `web/src/components/trang/{MoPhong,KhungCho}.css`, `web/src/components/demo/DemoClient.tsx`, `web/src/components/bien_ban/{BaoCaoView,BienBanView}.tsx`, bốn trang có dấu phẩy, `web/scripts/kiem-phong-chu.mjs`, `.github/workflows/web.yml`, `DESIGN.md` mục 3, `docs/ke_hoach/web/CHU1_TYPOGRAPHY_APPLE_HIG.md` mục 10.
+- Tests: `web/tests/chu1_phong_chu.test.ts`.
+
 ## 2026-12-28 — VL4 (web): các phần trang chủ phân nhau bằng màu nền, bỏ đường kẻ
 
 - Bỏ đường kẻ ngang giữa các phần và hai đường khung dọc; cứ cách một phần là một dải màu đất nhạt chạy hết bề rộng. Dải họa tiết thẳng mép với chữ. Đường kẻ giữa các dòng "Lối vào cho từng người" giữ nguyên.

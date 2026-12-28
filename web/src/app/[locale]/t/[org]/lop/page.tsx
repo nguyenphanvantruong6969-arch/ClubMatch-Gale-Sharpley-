@@ -69,8 +69,8 @@ export default async function Page({ params, searchParams }: {
           ) : d ? (
             <>
               <p>
-                <strong>{d.term.name}</strong>, {th.giu(`giaiDoan.${d.term.phase}`)}
-                {d.term.closes_at ? t.ghep((t, l) => `, ${t("dongLuc", { luc: ngay(d.term!.closes_at, l) })}`) : ""}
+                <strong>{d.term.name}</strong>, {th.giu(`giaiDoan.${d.term.phase}`)}{d.term.closes_at ? ", " : ""}
+                {d.term.closes_at ? t.ghep((t, l) => t("dongLuc", { luc: ngay(d.term!.closes_at, l) })) : ""}
               </p>
               {d.lop.length === 0 ? (
                 <p className="muted">{t.giu("lopTrong")}</p>

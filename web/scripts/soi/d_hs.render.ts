@@ -36,7 +36,7 @@ function bangDangKy() {
   return {
     select: {
       organization: [ORG],
-      term: [{ id: KY, org_id: ORG.id, name: "Học kỳ 1 năm 2026-2027", phase: "OPEN", opens_at: null, closes_at: new Date(Date.now() + 5 * 86_400_000).toISOString(), copied_from: null }],
+      term: [{ id: KY, org_id: ORG.id, name: "Học kỳ 1 năm 2026-2027", phase: "OPEN", opens_at: null, closes_at: new Date(Date.now() + 4.98 * 86_400_000).toISOString(), copied_from: null }],
       session_day: NGAY,
       club: CLB,
       registration: [{ id: "r", status: "draft", submitted_at: null }],

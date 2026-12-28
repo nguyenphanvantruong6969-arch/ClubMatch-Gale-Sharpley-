@@ -59,7 +59,7 @@ export default async function Page({ searchParams }: {
         <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
           <h2 id={`con-${c.student_user_id}`}>
             {c.ten || t.giu("conKhongTen")}
-            {(c.lop || nhieuTruong) && <span className="muted">{t.ghep((t) => `, ${[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}`)}</span>}
+            {(c.lop || nhieuTruong) && <span className="muted">, {t.ghep((t) => `${[c.lop ? t("lop", { lop: c.lop }) : "", nhieuTruong ? c.org.name : ""].filter(Boolean).join(", ")}`)}</span>}
           </h2>
           {!c.hoc_ky ? (
             <p className="muted">{t.giu("chuaCongBo")}</p>

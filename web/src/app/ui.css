@@ -36,10 +36,13 @@
   .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: baseline; }
   .hang, .ghi { padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .hang:has(> .hang-ten > a) { padding-block: 0 var(--s-sm); }
+  .hang-ds { container-type: inline-size; }
   .hang > .hang-phu, .hang-them { grid-column: 1 / -1; }
   .hang-so { grid-area: 1 / 2; }
+  @container (max-width: 13.5rem) { .hang { grid-template-columns: minmax(0, 1fr); } .hang-so { grid-area: 2 / 1; } }
   .hang-ten > a { padding-block: var(--s-xs); }
   .hang > .hang-cot { display: grid; grid-template-columns: 1fr 1fr; }
+  @container (max-width: 11rem) { .hang > .hang-cot { grid-template-columns: minmax(0, 1fr); } }
   .hang-them { margin-block-start: var(--s-xs); }
   /* TH1: câu lạc bộ của học sinh (giờ, buổi tới, phòng) và ẩn dải báo khi trang đã có lối vào kết quả. */
   h2.hang-ten { margin: 0; }
@@ -79,8 +82,28 @@
   }
   .hang-ten { font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .hang-phu { display: flex; flex-wrap: wrap; gap: 0 var(--s-md); color: var(--text-2); font-size: var(--fs-label); }
+  /* Hộp dữ kiện (Truong, 2026-12-28): nhãn mờ trên, giá trị dưới; thông tin cùng loại một cụm, cụm ngăn bằng đường kẻ mảnh. Hết chỗ thì về một cột. */
+  .hop-dk { padding-inline: var(--s-sm); background: var(--surface-2); border: 1px solid var(--vien-hop); border-radius: var(--r-sm); box-shadow: var(--shadow-hop); }
+  .hop-dk > dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-xs) var(--s-sm); margin: 0; padding-block: var(--s-sm); }
+  .hop-dk > dl + dl { border-block-start: 1px solid var(--border); }
+  .hop-dk dt { color: var(--text-2); font-size: var(--fs-label); }
+  .hop-dk dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+  .hop-dk .dk-ca { grid-column: 1 / -1; }
+  .don-ds { container-type: inline-size; }
+  @container (max-width: 15rem) { .hop-dk:not(.hang-dk) > dl { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 11rem) { .hang-dk > dl { grid-template-columns: minmax(0, 1fr); } .dk-trong { display: none; } }
+  .don-ds > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); padding-block: var(--s-md); }
+  .don-ds .field { inline-size: 100%; max-inline-size: 28rem; }
+  .don-ds h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; margin: 0; }
+  .hang > .hang-dk { grid-column: 1 / -1; margin-block-start: var(--s-2xs); }
+  @media (min-width: 60rem) {
+    .hang > .hang-dk { grid-area: 1 / 2; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+    .hang-dk > dl { grid-template-columns: 9rem 6rem 9rem 1fr; padding-block: var(--s-2xs); }
+  }
+
   .hang-ly-do { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2xs); }
   .hang-so { justify-self: end; white-space: nowrap; color: var(--text-2); font-size: var(--fs-label); }
+  @container (max-width: 13.5rem) { .hang-so { justify-self: start; } }
   .hang-so strong { color: var(--text); font-size: var(--fs-figure); font-weight: 600; line-height: 1.35; }
   .ghi-o { display: grid; gap: var(--s-sm); margin-block: var(--s-xs); max-inline-size: var(--measure); }
   .ghi-o dt { color: var(--text-2); font-size: var(--fs-label); font-weight: 500; }
@@ -125,6 +148,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Đồng hồ tới hạn: chỉ chữ số vừa đổi trượt xuống, một lần mỗi phút (Truong, 2026-12-28, theo Telegram). */
+  .cs > .cs-ra { display: block; position: absolute; inset: 0; animation: 200ms var(--ease-out) both cs-ra; }
+  .cs > .cs-vao { animation: 300ms var(--ease-out) both cs-vao; }
+  @keyframes cs-ra { to { opacity: 0; translate: 0 70%; } }
+  @keyframes cs-vao { from { opacity: 0; translate: 0 -70%; } }
   @starting-style {
     .toast { opacity: 0; translate: 0 0.5rem; }
   }

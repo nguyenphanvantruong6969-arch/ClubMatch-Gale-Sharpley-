@@ -98,8 +98,8 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
         <ul className="hang-ds">
           {d.ky.map((k) => (
             <HangClb key={k.club_id} ten={k.term_name} tiLe={phanTram(k.ti_le)} nhanTiLe={tt.giu("coMat")} trong={tt.giu(k.so_em === null ? "chuaXep" : "chuaDiemDanh")}
-              phu={[k.buoi, k.capacity !== null ? tt.giu("sucChua", { n: k.capacity }) : t.giu(`loai.${k.type}`),
-                k.so_em !== null ? tt.giu("hocSinh", { n: k.so_em }) : null, k.so_buoi ? tt.giu("soBuoi", { n: k.so_buoi }) : null]}>
+              phu={[{ nhan: tt.giu("buoi"), gia: k.buoi }, k.capacity !== null ? { nhan: tt.giu("sucChua"), gia: k.capacity } : { nhan: tt.giu("loai"), gia: t.giu(`loai.${k.type}`) },
+                k.so_em !== null ? { nhan: tt.giu("hocSinh"), gia: k.so_em } : null, k.so_buoi ? { nhan: tt.giu("soBuoi"), gia: tt.giu("nBuoi", { n: k.so_buoi }) } : null]}>
               {(k.name !== d.clb.name || k.khao_sat) && (
                 <>
                   {k.name !== d.clb.name && <p className="small">{tt.giu("tenKhiDo", { ten: k.name })}</p>}

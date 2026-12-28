@@ -5,13 +5,15 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { luuDangKy } from "@/app/[locale]/s/[org]/actions";
 import { nhacVangTuyenChon, type Loai, type Medal, type TrangThaiNgay } from "@/lib/hoc_ky/huy_chuong";
 import {
-  CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, THU_TU_HUY_CHUONG, boKhoiDanhSach, capNhatThuTu, clbNhanHuyChuong, conLai,
+  CHU_KY_DEM_CHO_GIAY, TOI_DA_NGUYEN_VONG, THU_TU_HUY_CHUONG, boKhoiDanhSach, capNhatThuTu, clbNhanHuyChuong,
   datHuyChuongVaoO, dichChuyen, dua, giuHuyChuong, khoaPhieu, kiemTraNop, mucCho, nhuongCho, themVaoDanhSach, thanhPayload,
   viTriKeo, type ClbDangKy, type KhungDong, type NgayDangKy, type Phieu,
 } from "@/lib/hoc_ky/phieu_dang_ky";
 import type { Loi } from "@/lib/db/rest";
 import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
+import TrangThai from "@/components/ui/TrangThai";
+import DemNguoc from "./DemNguoc";
 import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
 import { coHinhChuDe } from "@/lib/xem_truoc/du_lieu";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
@@ -32,8 +34,8 @@ const DEBOUNCE_MS = 1500;
  * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 30 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
  * - Quyền ghi do RLS quyết (hàm SQL `luu_dang_ky` chạy bằng quyền của chính học sinh).
  */
-export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, nopLuc = null, phieuIn = "" }: {
-  termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null; nopLuc?: string | null;
+export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, bayDau, nopLuc = null, phieuIn = "" }: {
+  termId: string; ngay: NgayDangKy[]; clb: ClbDangKy[]; ban: Phieu; trangThaiDau: "none" | "draft" | "submitted"; choDau: Cho; hanDong: string | null; bayDau: number; nopLuc?: string | null;
   /** BT12: tên học sinh và học kỳ, chỉ hiện trên bản in. */
   phieuIn?: string;
 }) {
@@ -140,7 +142,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     else setLoiNop(kq.errors);
   };
 
-  const han = conLai(hanDong, new Date());
+  const [ngayHan, gioHan] = hanDong ? ngayGioVn(hanDong).split(" ") : [];
   // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
   const daNop = luc && hanDong ? t.giu("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t.giu("daNopGon");
   const thuTuBuoc: Buoc[] = [...ngay.flatMap((_, i) => [{ kieu: "chon", ngay: i } as Buoc, { kieu: "xep", ngay: i } as Buoc]), { kieu: "xem" }];
@@ -157,11 +159,14 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {/* BT9: hai câu nằm chung một ô, câu kia ẩn, nên đổi trạng thái không đẩy phần bên dưới. */}
         {trangThai === "submitted" && (
           <div className="reg-tt">
-            <p className={chuaGui ? "notice notice-info notice-td" : "notice notice-ok"} role="status">{chuaGui ? t.giu("chuaNopLai") : <>✓ {daNop}</>}</p>
-            <p className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"} aria-hidden="true">{chuaGui ? <>✓ {daNop}</> : t.giu("chuaNopLai")}</p>
+            <p className={chuaGui ? "notice notice-canh notice-td" : "notice notice-ok"} role="status">{chuaGui ? <TrangThai kieu="canh">{t.giu("chuaNopLai")}</TrangThai> : <TrangThai kieu="dat">{daNop}</TrangThai>}</p>
+            <p className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"} aria-hidden="true">{chuaGui ? <TrangThai kieu="dat">{daNop}</TrangThai> : <TrangThai kieu="canh">{t.giu("chuaNopLai")}</TrangThai>}</p>
           </div>
         )}
-        {han && <p className="han">{t.ghep((t) => `${t("han", { ngay: han.ngay, gio: han.gio })}${trangThai !== "submitted" ? ` ${t("chuaNop")}` : ""}`)}</p>}
+        <DemNguoc han={hanDong} bayDau={bayDau}>
+          <p className="han">{t.ghep((t) => `${t("han", { ngay: ngayHan, gio: gioHan })}`)}</p>
+        </DemNguoc>
+        {trangThai !== "submitted" && <p className="notice notice-canh notice-td tt-gon"><TrangThai kieu="canh">{t.giu("chuaNop")}</TrangThai></p>}
       </div>
 
       {buoc.kieu === "chon" && (() => {

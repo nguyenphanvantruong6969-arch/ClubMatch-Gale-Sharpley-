@@ -238,8 +238,9 @@ Hairline = `--border` (`--border-control` on form controls).
 ### Named Rules
 - **Gold Is the Draw.** Lottery numbers, and only lottery numbers, are gold. A reason that came from scores or
   priority is ink; a reason that came from the lottery shows the gold stub.
-- **Red Means Wrong.** Rust appears only for an actual error or a destructive action. Deadlines, closing soon and
-  "chưa nộp" are ink with a clock icon, not red.
+- **Red Means Wrong or Still Missing.** Rust appears only for an actual error, a destructive action, or a required step that is not done yet: form not submitted, changes
+  not submitted, email not verified, challenge past its deadline (Truong, 2026-12-28). A missing step is one short line in its own box (`.notice-canh` with `TrangThai`):
+  exclamation icon, words, at most one per item. It shares the width, border weight, corner and shadow of the box next to it. Deadlines and closing soon stay ink, not red.
 - **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button. The header's **Đăng nhập** button is the one exception; once signed in,
   the header buttons are outlined so they never compete with the page (PX24).
 
@@ -266,6 +267,9 @@ figures instead (not met yet: section 7, rule 7).
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
+- **Deadline Clock (HD1; Truong, 2026-12-28).** `DemNguoc` shows days, hours : minutes in three tiles of equal width, always two digits (04 23:07), with the closing
+  time in `.han` beside or below; the form state is its own status line under the clock. Server time, no seconds, no red. When a minute passes, only the digit that changed rolls down (at most 300 ms,
+  `transform` and `opacity`, once); with reduced motion it just changes. Screen readers get one sentence instead of the tiles.
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -277,7 +281,7 @@ figures instead (not met yet: section 7, rule 7).
     because larger text makes the two languages differ in line count (BT11). The content is ink, not muted.
   - *Look up* (`.table-wrap`): Body at 1.4 (`--lh-row`), so more rows fit and a wrapped name stays one block.
   - *Do* (forms, portals): Body at 1.6. *One result*: Headline. *First look* (home): Display.
-- **Room to Grow (CHU1).** At 360px with text at 130 % no page scrolls sideways; grid columns that hold text use `minmax(0, …)`. When the public header runs out of room the
+- **Room to Grow (CHU1).** At 360px with text at 100, 130, 150 and 200 % no page scrolls sideways, no short word breaks in the middle and no label spills out of its button or figure. On phones headings and side margins are capped by `min(rem, vw)`, so body text grows most; two-column blocks are containers that fall to one column when narrow; grid columns that hold text use `minmax(0, …)`. When the public header runs out of room the
   brand name gives way and the mark stays; sign-in and menu never leave the screen. `web/scripts/kiem-phong-chu.mjs` measures every page in CI.
 - **Balance the Headline.** `text-wrap: balance` on h1–h3 without a visible box; never on `*`.
 
@@ -288,11 +292,12 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 ### Shadow Vocabulary
 - **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
   a club tile while it is being dragged, and popovers/menus.
+- **Fact box** (`--shadow-hop`, with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the deadline clock.
 - **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
   bottom action bar on phones.
 
 ### Named Rules
-- **Shadow Means Moving or Floating.** Nothing at rest has a shadow. Blur belongs to the materials below and nothing else.
+- **Shadow Means Moving or Floating.** Nothing at rest has a shadow, except the fact box above (Truong, 2026-12-28: flat grey boxes look too plain). Blur belongs to the materials below and nothing else.
 
 ### Materials (VL1)
 Truong, 2026-12-28: "Apply apple materials and ways to improve the coloring of the website especially with the landing pages". This replaces the earlier
@@ -446,10 +451,10 @@ no auto-submit on change.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
   club tiles show the picture of the club's topic (V2), a short description and type.
 - **Don't** use `border-left`/`border-right` > 1px as a colored accent stripe on any row, card or callout.
-- **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
+- **Don't** use red for deadlines (Red Means Wrong or Still Missing), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations.
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations (only exception: the Deadline Clock in section 3).
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 
@@ -543,6 +548,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    Never soften or hide a real problem or a lost seat.
 5. **Answered means gone.** A banner, cookie notice or prompt disappears at once after the answer and does not leave a second bar behind.
 6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
+   Exception (Truong, 2026-12-28): four or more short facts about one item go in a fact box (`HopDuKien`): tonal, 1px ink edge and a small shadow, label above value, facts of
+   one kind in one group with a Hairline between groups. Never run them together as sentences. From 60rem, club rows drop the box and use fixed columns.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.
