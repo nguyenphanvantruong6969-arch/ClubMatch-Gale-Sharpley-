@@ -29,7 +29,7 @@ const DEBOUNCE_MS = 1500;
  * Đăng ký của học sinh. Mỗi buổi: (1) chọn CLB, (2) xếp hạng + huy chương; cuối cùng xem lại và nộp.
  * - Lưu nháp tự động (sau 1,5 giây yên tĩnh) cho tới khi nộp; đã nộp thì chỉ lưu khi bấm "Nộp lại" (không để phiếu thiếu buổi nằm ở trạng thái đã nộp).
  * - BT9: thứ đang hiện khác thứ máy chủ đã nhận thì hỏi lại trước khi rời trang; đã nộp thì còn thôi báo "đã nộp" và cho nộp lại ở mọi bước.
- * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 15 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
+ * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 30 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
  * - Quyền ghi do RLS quyết (hàm SQL `luu_dang_ky` chạy bằng quyền của chính học sinh).
  */
 export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDau, hanDong, nopLuc = null, phieuIn = "" }: {
@@ -93,7 +93,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
     return () => clearTimeout(h);
   }, [daSua, trangThai, luuNhap]);
 
-  // ---- bộ đếm chỗ: tra khoảng 15 giây (rải đều, lùi dần khi máy chủ bận: UI11), chỉ khi tab hiện và đang ở bước chọn
+  // ---- bộ đếm chỗ: tra khoảng 30 giây (rải đều, lùi dần khi máy chủ bận: UI11), chỉ khi tab hiện và đang ở bước chọn
   useEffect(() => {
     if (buoc.kieu !== "chon") return;
     let dung = false;

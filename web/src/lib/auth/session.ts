@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { cauHinhTuMoiTruong, Rest } from "@/lib/db/rest";
 import { emailTrongToken, idNguoiDung } from "./phien";
 import { portalFor, type MembershipRow, type Portal } from "./portal";
@@ -8,7 +9,7 @@ import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
 type MembershipQuery = { role: string; status: string; joined_at: string | null; organization: { slug: string } | { slug: string }[] | null };
 
 /** Người đang đăng nhập (Neon Auth kiểm phiên rồi mới ký JWT, không chỉ tin cookie) và họ thuộc về đâu. */
-export async function currentUser() {
+export const currentUser = cache(async () => {
   const token = await layJwt();
   const id = token ? idNguoiDung(token) : null;
   const cfg = cauHinhTuMoiTruong();
@@ -29,4 +30,4 @@ export async function currentUser() {
   const isPlatformAdmin = pa.data === true;
   const portal: Portal | null = portalFor(isPlatformAdmin, rows);
   return { id, email: emailTrongToken(token), isPlatformAdmin, memberships: rows, portal, canBuocHai: false };
-}
+});

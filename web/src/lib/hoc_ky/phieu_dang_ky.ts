@@ -8,7 +8,7 @@ import type { Loi } from "../db/rest";
 
 export const TOI_DA_NGUYEN_VONG = 10;
 /** Chu kỳ cập nhật bộ đếm chỗ (giây): KHÔNG nhỏ hơn 15 (KIEN_TRUC §1.6; không dùng Realtime cho học sinh). */
-export const CHU_KY_DEM_CHO_GIAY = 15;
+export const CHU_KY_DEM_CHO_GIAY = 30;
 export const THU_TU_HUY_CHUONG: Medal[] = ["GOLD", "SILVER", "BRONZE"];
 
 export interface ClbDangKy {
