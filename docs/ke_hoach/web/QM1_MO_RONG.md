@@ -98,6 +98,23 @@ Nguồn: https://vercel.com/docs/limits/fair-use-guidelines, https://vercel.com/
 4. QM1-d: cache máy chủ 10 s, chỉ khi số đo sau QM1-b còn cần.
 5. QM1-e: thử tải bậc 2.
 
+## 8. Kết quả QM1-a: bộ đếm chỗ (28/12/2026)
+
+Đo bằng `KICH_BAN=do_bo_dem bash scripts/tai/chay.sh` (trong `web/`): `next start` và PostgREST thật trên Postgres 16 cục bộ 4 nhân, dữ liệu **MÔ PHỎNG** 800 học sinh, yêu cầu đến đều trong 45 giây. Đăng nhập là giả.
+
+| Cách đọc | Số em | Chu kỳ | Yêu cầu/giây | p95 | Nhân CSDL bận |
+|---|---|---|---|---|---|
+| Trước QM2 (đọc view, 3 lời gọi) | 800 | 15 s | 53 | 57 ms | 1,75 |
+| Hàm `dem_cho` | 800 | 15 s | 53 | 10 ms | 0,22 |
+| Hàm `dem_cho`, sau QM1-c | 800 | 30 s | 27 | 12 ms | 0,11 |
+| Hàm `dem_cho`, sau QM1-c | 200 | 30 s | 7 | 16 ms | 0,03 |
+
+Không lượt nào lỗi. Hàng "trước QM2" được dựng bằng cách xoá hàm `dem_cho` (web tự đọc view), với policy `club` mới, nên số thật lúc đó không thấp hơn.
+
+**Quyết định:** chưa làm QM1-d (máy chủ giữ số đếm 10 giây). CSDL chỉ bận khoảng 0,1 nhân cho 800 em, không đáng thêm rủi ro sai khoá cache.
+
+**Chưa đo được:** Neon thật, Neon Auth (mỗi lần hỏi gọi `/token` một lần), mạng, và cảnh mọi em hỏi cùng một giây. Thuộc QM1-e.
+
 ## Cần Truong
 
 - Đồng ý bật `pg_stat_statements` trên Neon chính?
