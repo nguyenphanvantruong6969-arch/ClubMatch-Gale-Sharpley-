@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 — VL2 (web): trang chủ theo bố cục của trang mẫu Truong gửi (dub.co)
+
+- Lời mở đầu căn giữa, lưới kẻ mảnh hai bên, logo mở ra nằm trên sân khấu màu nhạt; ô lợi ích ghép liền chia bằng đường kẻ; hai đường khung chạy dọc trang trên màn hình rộng. Nền ấm, nút màu đất và lời chữ giữ nguyên.
+- `web/src/app/{khung_ke,tokens,globals}.css`, `web/src/app/[locale]/page.tsx`, `DESIGN.md` mục 1, 5.
+- Tests: `web/tests/vl2_khung_ke.test.ts`.
+
 ## 2026-12-28 — BT9 (web, sửa lỗi): tiêu đề trang đăng ký không còn nhảy khi đổi thứ tự sau khi nộp
 
 - Câu ẩn giữ chỗ có cùng độ đậm với câu hiện nên xuống dòng như nhau. Trước đây ở điện thoại, tuỳ ngày giờ nộp, tiêu đề nhảy 26px và CI trượt lúc có lúc không.

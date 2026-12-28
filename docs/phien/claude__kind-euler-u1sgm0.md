@@ -13,4 +13,5 @@ VL1: Apple-style materials on the floating control layer and warm surfaces on pu
 - Portals keep the PM1 greys; only the top bar, menu and bottom bars change there.
 
 ## Next steps
-1. CI, then merge when green (standing rule of 2026-12-23).
+1. VL2 (home page in the layout of dub.co, `web/src/app/khung_ke.css`) is on the same PR #295; wait for CI.
+2. Merge only after Truong says yes in the session.

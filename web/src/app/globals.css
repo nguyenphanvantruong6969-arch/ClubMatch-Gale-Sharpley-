@@ -5,6 +5,7 @@
 @import "./ui.css";
 @import "./giu_cho.css";
 @import "./vat_lieu.css";
+@import "./khung_ke.css";
 
 /* Tier-2 tokens only. The default Tailwind palette is cleared so a raw colour cannot be used by accident. */
 @theme inline {
