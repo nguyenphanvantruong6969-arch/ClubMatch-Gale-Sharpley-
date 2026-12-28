@@ -56,6 +56,25 @@ Kiểm: `tests/test_qm2_doc_nhanh.py` so policy và hàm mới với cách cũ t
 
 Nguồn khác: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-122.pdf, https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html, https://sre.google/sre-book/handling-overload/, https://research.google/pubs/pub40801/, https://www.jpmorganchase.com/about/technology/blog/evolution-of-data-mesh-architecture, https://aave.com/security, https://supabase.com/docs/guides/database/postgres/row-level-security-performance
 
+## 5. QM4: các bảng lớn (28/12/2026)
+
+Đo từng bảng theo vai, thấy 11 policy còn kiểm quyền trên từng dòng. Đã sửa bằng cùng cách của GL9 và QM2. Dữ liệu **MÔ PHỎNG**, Postgres 16 cục bộ, lấy lần nhanh nhất trong 3 lần `EXPLAIN ANALYZE`.
+
+| Truy vấn kiểu ứng dụng | Trước | Sau | Dòng |
+|---|---|---|---|
+| Học sinh: điểm danh cả học kỳ | 3496 ms | 5,8 ms | 30 |
+| Học sinh: lịch sử đổi chỗ | 225 ms | 2,9 ms | 2 |
+| Học sinh: lượt làm bài của em đó | 89 ms | 5,9 ms | 1 |
+| Học sinh: lời mời danh sách chờ | 81 ms | 3,3 ms | 2 |
+| Quản trị: điểm danh cả học kỳ | 1598 ms | 6,8 ms | 21 000 |
+| Quản trị: đã nộp bài | 339 ms | 7,5 ms | 1000 |
+| Quản trị: điểm thử thách | 309 ms | 7,2 ms | 1000 |
+| Quản trị: kết quả một lần chạy | 105 ms | 3,0 ms | 1400 |
+| Ai gọi thẳng Data API: `answer` | 4004 ms | 6,6 ms | 0 |
+
+Chưa sửa: `membership`, `profile`, `consent` (ứng dụng luôn lọc sẵn, lợi nhỏ, bảng nhạy cảm) và `challenge`, `question` (ít dòng). Không thêm chỉ mục: chỉ mục hiện có đã đủ cho các truy vấn trên.
+
 ## Cần Truong
 
 - Duyệt chạy `20261231130000_qm2_doc_nhanh.sql` trên Neon chính. Chưa thử trên nhánh Neon (gói Free đã hết hạn mức nhánh ngày 25/12) và Neon chạy Postgres 18, máy đo chạy 16.
+- Duyệt chạy `20261231140000_qm4_rls_mot_lan.sql` trên Neon chính, sau tệp QM2 (dùng hàm của GL9 và QM2).

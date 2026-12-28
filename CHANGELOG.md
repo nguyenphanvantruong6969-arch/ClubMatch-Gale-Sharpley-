@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 — QM4 (web, CSDL): các bảng lớn không còn kiểm quyền trên từng dòng
+
+- Policy đọc của `answer`, `attempt`, `score`, `attendance_mark`, `attendance_session`, `allocation_result`, `round2_preference`, `placement_change`, `seat_offer`, `appeal`, `audit_log` tính quyền một lần mỗi câu lệnh. Ai đọc được gì giữ nguyên.
+- Đo trên Postgres 16 cục bộ, dữ liệu **mô phỏng** (800 học sinh, 21 000 dòng điểm danh): học sinh đọc điểm danh cả học kỳ 3,5 s còn 6 ms; quản trị đọc điểm thử thách 309 ms còn 7 ms. Số dòng trả về không đổi.
+- Migration `web/neon/migrations/20261231140000_qm4_rls_mot_lan.sql` (chưa chạy trên Neon chính).
+- Tests: `tests/test_qm4_rls_tuong_duong.py`.
+
 ## 2026-12-28 — QM3 (web): trang quản trị tải ít hơn, ghi lại lời gọi chậm
 
 - Trang học kỳ của quản trị đếm học sinh trên máy chủ và chỉ đọc mã của em thuộc nhóm dự trữ, thay vì tải cả trường (800 em mô phỏng: 68 kB mỗi lần mở). Data API không trả số đếm thì đọc như cũ.
