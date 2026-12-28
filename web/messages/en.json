@@ -216,19 +216,19 @@
         },
         "p2": {
           "term": "Track forms class by class",
-          "text": "Teachers see forms per class and remind students to apply before the deadline."
+          "text": "Teachers see forms per class and remind students before the deadline."
         },
         "p3": {
           "term": "The next student is invited",
-          "text": "The next student on the waiting list has two days to take it."
+          "text": "The first student waiting has two days to accept."
         },
         "p4": {
           "term": "Report a score online",
-          "text": "Students have three days to report it."
+          "text": "Report it within three days."
         },
         "p5": {
           "term": "Works without the internet",
-          "text": "Installs on Windows computers."
+          "text": "Installs on Windows."
         }
       },
       "theTruoc": "Previous card",
