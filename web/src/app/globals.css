@@ -90,6 +90,10 @@
   h1, h2, h3 { margin: 0; text-wrap: balance; }
   p, ul, ol, dl, figure { margin: 0; }
   p { text-wrap: pretty; max-width: var(--measure); }
+  /* CHU1: chữ nhấn nhẹ hơn tiêu đề (700); chữ dài xuống dòng thay vì đẩy trang khi phóng chữ. */
+  strong, b, th { font-weight: 600; }
+  thead th { font-weight: 500; }
+  h1, h2, h3, p { overflow-wrap: break-word; }
   /* Mọi liên kết và chữ bấm được đều gạch chân (Truong, 2026-12-24); trừ nút, logo, chuông và thanh mục, vốn có hình riêng. */
   a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   a:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
@@ -304,7 +308,7 @@
   /* ---------- Page scaffolding ---------- */
   .page { padding-block: var(--s-xl) var(--s-2xl); }
   .page-head { display: grid; gap: var(--s-sm); padding-block-end: var(--s-lg); }
-  .page-head h1 { font-size: var(--fs-page); line-height: 1.12; letter-spacing: -0.022em; font-weight: 700; }
+  .page-head h1 { font-size: var(--fs-page); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 700; }
   .page-head .lede { color: var(--text-2); }
   .eyebrow { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
   .section { display: grid; gap: var(--s-sm); padding-block: var(--s-xl); border-block-start: 1px solid var(--border); }
@@ -365,8 +369,9 @@
   /* ---------- Hero (PX9, PX17): lời mở đầu bên trái, logo mở ra bên phải ---------- */
   .hero { display: grid; align-content: center; min-block-size: calc(100svh - var(--header-h) - 1px); padding-block: clamp(var(--s-lg), 8svh, var(--s-2xl)); border-block-end: 1px solid var(--border); }
   .hero > .wrap { inline-size: 100%; }
-  .hero-grid { display: grid; gap: clamp(var(--s-md), 5svh, var(--s-xl)); grid-template-columns: minmax(0, 1fr); }
-  .hero h1 { font-size: var(--fs-display); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; max-width: 20ch; }
+  /* CHU1: khoảng này nhỏ để nút chính nằm trên thanh cookie ở 360 x 640 (luật V16). */
+  .hero-grid { display: grid; gap: clamp(var(--s-md), 2.5svh, var(--s-xl)); grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: var(--fs-display); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 700; text-wrap: balance; max-width: 20ch; }
   .hero-copy { display: grid; gap: var(--s-lg); align-content: start; }
   .hero-copy .lede { font-size: clamp(var(--fs-figure), 1rem + 0.4vw, var(--fs-title)); color: var(--text-2); max-width: 46ch; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); }
@@ -397,7 +402,7 @@
   .o:not(.o-chinh) > h3 { text-wrap: pretty; letter-spacing: -0.01em; }
   .o > p { margin: 0; color: var(--text-2); }
   .o-chinh { background: var(--surface-2); border-color: transparent; gap: var(--s-sm); }
-  .o-chinh h3 { font-size: var(--fs-hero); line-height: 1.12; letter-spacing: -0.02em; }
+  .o-chinh h3 { font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); }
   .o-chinh > .o-so { color: var(--text); font-size: var(--fs-title); font-weight: 600; line-height: 1.4; }
   .o-so b { color: var(--action); font-weight: 700; }
   .o-chinh > .o-nho { font-size: var(--fs-label); font-weight: 500; }
@@ -419,7 +424,7 @@
   /* ---------- Home sections: each audience has its own layout ---------- */
   .aud { padding-block: var(--s-2xl); }
   .aud-grid > div:first-child > p, .truong-grid > p, .cta-grid p, .check-row > span:not(.check-name) { color: var(--text-2); }
-  .aud h2 { font-size: var(--fs-page); line-height: 1.12; letter-spacing: -0.022em; font-weight: 700; margin-block: var(--s-2xs) var(--s-sm); }
+  .aud h2 { font-size: var(--fs-page); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 700; margin-block: var(--s-2xs) var(--s-sm); }
   .aud-grid { display: grid; gap: var(--s-xl); }
   .aud-grid > div:first-child { display: grid; gap: var(--s-sm); align-content: start; }
   .aud-grid h2 { margin-block-end: 0; }
@@ -427,7 +432,7 @@
   @media (max-width: 63.99rem) { .aud-grid.is-demo { grid-template-columns: minmax(0, 1fr); gap: var(--s-lg); } }
   @media (min-width: 64rem) { .is-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); } .is-demo > div:first-child { position: sticky; inset-block-start: calc(var(--header-h) + var(--s-lg)); } }
   .truong-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); }
-  .truong-grid h2 { font-size: var(--fs-hero); line-height: 1.12; margin: 0; }
+  .truong-grid h2 { font-size: var(--fs-hero); line-height: var(--lh-head); margin: 0; }
   .truong-grid .mp { margin-block-start: var(--s-sm); }
   .truong-grid .row-actions { column-gap: var(--s-lg); }
   .ledger { display: grid; margin: 0; }
@@ -438,7 +443,7 @@
   .checks { list-style: none; padding: 0; margin: var(--s-lg) 0 0; display: grid; }
   .check-row { display: grid; gap: var(--s-2xs) var(--s-lg); padding-block: var(--s-md); border-block-start: 1px solid var(--border); align-items: baseline; }
   .check-row:last-child { border-block-end: 1px solid var(--border); }
-  .check-name { font-weight: 600; font-size: var(--fs-title); }
+  .check-name { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); }
   @media (min-width: 52rem) {
     .check-row { grid-template-columns: 15rem minmax(0, 1fr) auto; }
     /* PM1: liên kết cuối hàng chạm mép phải ở cả VI lẫn EN; chỗ chừa cho bản dài hơn nằm ở đầu chữ. */
@@ -663,6 +668,9 @@
   .be-so { max-inline-size: 8rem; }
   .be-vua { max-inline-size: 22rem; }
   .field { display: grid; gap: var(--s-2xs); }
+  /* CHU1: khi phóng chữ, ô nhập co theo khung thay vì đẩy trang. */
+  .form-row > .field { min-inline-size: 0; max-inline-size: 100%; }
+  :where(.field > *) { min-inline-size: 0; max-inline-size: 100%; }
   .field label, .field legend { font-size: var(--fs-label); font-weight: 500; }
   .field .hint { color: var(--text-2); font-size: var(--fs-label); }
   .field input[type="text"], .field input[type="number"], .field select, .field textarea {
@@ -765,7 +773,7 @@
   .club-rows { display: grid; border-block-end: 1px solid var(--border); padding: 0; list-style: none; }
   .club-row { display: grid; gap: var(--s-xs); padding-block: var(--s-xs); border-block-start: 1px solid var(--border); }
   .club-row-head { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-sm); align-items: center; }
-  .club-row-name { font-weight: 600; font-size: var(--fs-title); }
+  .club-row-name { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); }
   /* XT1: chữ rồi một hàng việc, cùng mép trái; màn rộng thì hàng việc đứng ở mép phải */
   .xt-row { grid-template-columns: minmax(0, 1fr); align-items: start; column-gap: var(--s-md); }
   .xt-chu { display: grid; justify-items: start; gap: var(--s-2xs); overflow-wrap: anywhere; }
@@ -819,7 +827,7 @@
   .co-hinh .tile { grid-template-columns: 2rem minmax(0, 1fr) auto; }
   .tile[aria-pressed="true"] .hinh-cd { color: var(--action); }
   .tile-body { display: grid; gap: var(--s-2xs); min-width: 0; }
-  .tile-name { font-weight: 600; font-size: var(--fs-title); overflow-wrap: anywhere; }
+  .tile-name { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); overflow-wrap: anywhere; }
   .tile-desc { color: var(--text-2); font-size: var(--fs-label); overflow-wrap: anywhere; }
   /* Chữ trạng thái giữ một bề rộng: chọn hay bỏ chọn không làm phần còn lại của thẻ xê dịch (PX24). */
   .tile-state { min-inline-size: 5.5rem; text-align: end; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); white-space: nowrap; }

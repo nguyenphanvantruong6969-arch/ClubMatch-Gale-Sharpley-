@@ -29,14 +29,14 @@ typography:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)"
     fontWeight: 700
-    lineHeight: 1.05
-    letterSpacing: "-0.025em"
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
   page:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem)"
     fontWeight: 700
-    lineHeight: 1.12
-    letterSpacing: "-0.022em"
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
   section:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "1.5rem"
@@ -47,8 +47,8 @@ typography:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.015em"
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "1.25rem"
@@ -64,7 +64,6 @@ typography:
     fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: "0.01em"
   figure:
     fontFamily: "'Be Vietnam Pro', system-ui, sans-serif"
     fontSize: "1.125rem"
@@ -237,20 +236,20 @@ Hairline = `--border` (`--border-control` on form controls).
 **Be Vietnam Pro** for everything (self-hosted woff2, weights 400/500/600/700, `latin` + `vietnamese` subsets,
 `font-display: swap`). Chosen for voice, not by reflex: it was drawn by Vietnamese designers for Vietnamese
 diacritics, which stack cleanly at every size, and it is already the kiosk's face (one family across products).
-Hierarchy comes from weight and size contrast inside the family. No monospace anywhere; numbers are meant to use tabular
+Hierarchy comes from weight and size contrast inside the family. No monospace except the invitation code (`.invite-code`); numbers are meant to use tabular
 figures instead (not met yet: section 7, rule 7).
 
 ### Hierarchy
-- **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.05, -0.025em): public site hero and section openers
+- **Display** (700, clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem), 1.25, -0.02em): public site hero and section openers
   only. Max ratio 1.8× min, so 200 % zoom still works.
-- **Page** (700, `--fs-page`: clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem), 1.12, -0.022em): the one h1 of a portal or public page («Chọn câu lạc bộ»), and the
+- **Page** (700, `--fs-page`: clamp(1.875rem, 1.625rem + 1.1vw, 2.5rem), 1.25, -0.02em): the one h1 of a portal or public page («Chọn câu lạc bộ»), and the
   audience headings of the home page. One per view.
 - **Section** (700, `--fs-section`: 1.5rem, 1.25, -0.012em): the h2 that splits the main column (portal and public sections, steps of the form, sheet title).
-- **Headline** (700, 1.75rem, 1.2): a result that is the point of the view (the club a student got, the date of a register).
+- **Headline** (700, 1.75rem, 1.25): a result that is the point of the view (the club a student got, the date of a register).
 - **Title** (600, 1.25rem, 1.3): names of rows (clubs on the teacher page), headings of the side column (quieter than the main column), and the compact
   page title `.dau-gon`, where the work below matters more than the name.
-- **Body** (400, 1rem, 1.6): running text, max 68ch. `text-wrap: pretty` on paragraphs.
-- **Label** (500, 0.9375rem, 0.01em): form labels, table headers, chips, hints. Table cells and names in lists use Body (1rem). Sentence case, never all caps.
+- **Body** (400, 1rem, 1.6): running text, max 54ch (`--measure`, about 73 Vietnamese characters: `ch` is the width of "0", 0.676em in this font). Emphasis inside text is 600, never the 700 of a heading. `text-wrap: pretty` on paragraphs.
+- **Label** (500, 0.9375rem): form labels, table headers, chips, hints. Table cells and names in lists use Body (1rem). Sentence case, never all caps.
 - **Figure** (600, 1.125rem, `tnum` + `lnum`): counters ("37 / 40 chỗ"), lottery numbers, ranks, scores.
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
@@ -259,6 +258,8 @@ figures instead (not met yet: section 7, rule 7).
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
   Unitless line-height. `<meta name="text-scale" content="scale">` in the root layout.
+- **Room for the Marks (CHU1).** Large headings share `--lh-head` (1.25) and `--ls-head` (-0.02em): bold Vietnamese letters with stacked marks above a line with a dot below
+  touch when the lines are tighter. Looser letters make more headings wrap. `web/tests/chu1_nhip_chu.test.ts` checks it.
 - **Balance the Headline.** `text-wrap: balance` on h1–h3 without a visible box; never on `*`.
 
 ## 4. Elevation

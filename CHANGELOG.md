@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-28 — CHU1 đợt 1 (web): nhịp chữ theo báo cáo typography
+
+- Đoạn văn hẹp lại (`--measure` 68ch thành 54ch, khoảng 73 ký tự). Tiêu đề lớn dùng chung giãn dòng 1.25 và giãn chữ -0.02em để dấu tiếng Việt hai dòng không chạm nhau. Tên trong danh sách giãn dòng 1.3. Chữ nhấn đậm 600, đầu bảng 500.
+- Khi phóng chữ, chữ dài xuống dòng và ô nhập co theo khung. Khoảng cách ở đầu trang chủ nhỏ lại để nút chính nằm trên thanh cookie ở 360 x 640.
+- Công cụ soi trang tìm lớp phông trong mọi tệp CSS, thiếu thì báo lỗi (trước đây âm thầm dùng phông dự phòng).
+- `web/src/app/{tokens,globals}.css`, `web/src/components/trang/KhungCho.css`, `web/scripts/soi/khung.ts`, `DESIGN.md` mục 3, `docs/ke_hoach/web/CHU1_TYPOGRAPHY_APPLE_HIG.md` mục 8.
+- Tests: `web/tests/chu1_nhip_chu.test.ts` (mới), `web/tests/pc1_phan_cap.test.ts` (một dòng, Truong duyệt).
+
 ## 2026-12-28 — QM6 (web): trang đăng ký gọi dữ liệu 15 lần thay vì 18
 
 - Phiếu đọc kèm thứ tự và huy chương, câu lạc bộ đọc kèm khung giờ thử thách (quan hệ lồng của Data API, RLS vẫn áp trên từng bảng); mã thành viên lấy từ lần đọc khi đăng nhập. Không đổi CSDL, không đổi giao diện.
