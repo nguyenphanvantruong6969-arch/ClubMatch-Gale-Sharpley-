@@ -88,6 +88,7 @@
   --am-2:             oklch(0.9240 0.0165 52);
   --am-tonal:         oklch(0.8980 0.0190 52);
   --am-vien:          oklch(0.8720 0.0170 52);
+  --dai-nut:          var(--am-to);            /* nút phụ nằm trên dải màu của trang chủ */
   /* VL2: hai đầu sân khấu ở trang chủ. */
   --san-dat:          color-mix(in oklab, var(--c-clay) 20%, var(--nen));
   --san-reu:          color-mix(in oklab, var(--ok-wash) 80%, var(--nen));
@@ -200,6 +201,7 @@
   --am-2:           oklch(0.252 0.018 46);
   --am-tonal:       oklch(0.345 0.022 48);
   --am-vien:        oklch(0.375 0.020 48);
+  --dai-nut:        var(--am-tonal);
   --scrim:          oklch(0 0 0 / 0.6);
   --ink-tint:       oklch(0.955 0.012 75 / 0.10);
   --press:          oklch(0.955 0.012 75 / 0.08);

@@ -95,6 +95,7 @@ describe("VL1: mặt phẳng của trang công khai", () => {
     for (const [ten, bang] of HAI) {
       const c = (t: string) => rgb(lab(bang, `var(${t})`));
       for (const nen of ["--am-to", "--am-2", "--nen"]) for (const chu of ["--text", "--text-2", "--action", "--ok"]) expect(tuongPhan(c(chu), c(nen)), `${ten} ${chu} / ${nen}`).toBeGreaterThanOrEqual(4.5);
+      expect(tuongPhan(c("--on-tonal"), c("--dai-nut")), ten).toBeGreaterThanOrEqual(4.5);   // VL4
       expect(tuongPhan(c("--on-tonal"), c("--am-tonal")), ten).toBeGreaterThanOrEqual(4.5);
     }
   });

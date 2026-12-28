@@ -1,5 +1,5 @@
 /* VL2 (Truong, 2026-12-28: "I link this style", trang dub.co). Luật: DESIGN.md mục 5, Home frame.
-   Lấy cách bố trí: mở đầu căn giữa, lưới kẻ mảnh, sân khấu màu nhạt, khung dọc hai bên.
+   Lấy cách bố trí: mở đầu căn giữa, lưới kẻ mảnh, sân khấu màu nhạt.
    Giữ của ClubMatch: nền ấm, nút màu đất, logo mở ra. Chỉ áp dụng cho trang chủ. */
 
 @media screen {
@@ -33,17 +33,14 @@
   }
   .hero .hero-san .logo-lon { grid-area: auto; inline-size: 100%; margin-inline: auto; }
 
-  /* ---------- Thẻ lợi ích (VL3): dải trượt chạy sát hai đường khung ---------- */
+  /* ---------- Thẻ lợi ích (VL3) ---------- */
   .loi-ich { padding-block: 0; }
   .loi-ich > .wrap { padding-inline: 0; }
   .loi-ich .dai-hinh { margin-block-start: 0; border-radius: 0; }
 
-  /* ---------- Khung: hai đường dọc chạy suốt trang, đúng mép nội dung ---------- */
-  @media (min-width: 74rem) {
-    main:has(> .hero) { position: relative; }
-    main:has(> .hero)::after {
-      content: ""; position: absolute; inset-block: 0; inset-inline: calc((100% - var(--wrap)) / 2 - 1px); z-index: 1; pointer-events: none;
-      border-inline: 1px solid var(--border);
-    }
-  }
+  /* Màn rộng: dải họa tiết thẳng mép với chữ và thẻ. */
+  @media (min-width: 74rem) { .loi-ich .dai-hinh { margin-inline: var(--gutter); } }
+
+  /* ---------- Màu nền phân phần, thay cho mọi đường kẻ (Truong, 2026-12-28): cứ cách một phần là một dải màu đất nhạt ---------- */
+  main:has(> .hero) > .aud:nth-of-type(even) { background: var(--am-2); --surface-2: var(--am-to); --tonal: var(--dai-nut); }
 }
