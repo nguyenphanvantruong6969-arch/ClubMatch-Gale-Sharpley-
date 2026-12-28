@@ -161,12 +161,11 @@ export function conLai(closesAt: string | null, bay: Date): { ngay: number; gio:
   return { ngay: Math.floor(gio / 24), gio: gio % 24 };
 }
 
-export type DonViDem = "ngay" | "gio" | "phut";
-/** Hai đơn vị lớn nhất còn lại: ngày và giờ; dưới một ngày thì giờ và phút; dưới một giờ thì chỉ phút (ít nhất 1). Hết hạn: null. */
-export function demNguoc(closesAt: string | null, bay: Date): { donVi: DonViDem; so: number }[] | null {
-  const c = conLai(closesAt, bay);
-  if (!c) return null;
-  if (c.ngay > 0) return [{ donVi: "ngay", so: c.ngay }, { donVi: "gio", so: c.gio }];
-  const phut = Math.floor((Date.parse(closesAt!) - bay.getTime()) / 60_000) % 60;
-  return c.gio > 0 ? [{ donVi: "gio", so: c.gio }, { donVi: "phut", so: phut }] : [{ donVi: "phut", so: Math.max(1, phut) }];
+/**
+ * Đồng hồ tới hạn: ngày, giờ, phút. Phút làm tròn lên, nên phút cuối còn hiện 1 và số về hết đúng lúc cổng đóng. Hết hạn: null.
+ */
+export function demNguoc(closesAt: string | null, bay: Date): { ngay: number; gio: number; phut: number } | null {
+  if (!conLai(closesAt, bay)) return null;
+  const han = Date.parse(closesAt!), tong = Math.ceil((han - bay.getTime()) / 60_000);
+  return { ...conLai(closesAt, new Date(han - tong * 60_000))!, phut: tong % 60 };
 }

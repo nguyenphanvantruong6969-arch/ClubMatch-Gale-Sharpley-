@@ -2163,7 +2163,7 @@
     "chuaCoHocKyMoTa": "Khi nhà trường mở cổng đăng ký, danh sách câu lạc bộ sẽ hiện ở đây.",
     "chuaNopLai": "Thay đổi chưa được nộp.",
     "dem": {
-      "con": "Còn",
+      "doc": "Còn {ngay} ngày {gio} giờ {phut} phút.",
       "ngay": "ngày",
       "gio": "giờ",
       "phut": "phút"

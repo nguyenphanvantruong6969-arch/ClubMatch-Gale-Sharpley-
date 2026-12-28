@@ -42,6 +42,7 @@
   --surface-4:        var(--c-highest);
   --border:           var(--c-outline-variant);
   --border-control:   var(--c-outline);
+  --vien-hop:         var(--c-on-surface);   /* viền đậm của hộp dữ kiện */
   --text:             var(--c-on-surface);
   --text-2:           var(--c-on-variant);
   --text-3:           var(--c-on-variant);   /* cùng một bậc với --text-2: chữ mờ không bao giờ nhạt hơn */
@@ -121,6 +122,7 @@
   --tap: 48px;
   --shadow-lift: 0 1px 2px oklch(0.2252 0.0051 39.4 / 0.08), 0 8px 24px oklch(0.2252 0.0051 39.4 / 0.10);
   --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0.2252 0.0051 39.4 / 0.06);
+  --shadow-hop: 0 1px 2px oklch(0.2252 0.0051 39.4 / 0.10), 0 3px 8px oklch(0.2252 0.0051 39.4 / 0.08);   /* hộp dữ kiện và đồng hồ tới hạn */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --t-fast: 150ms;
   --t-base: 200ms;
@@ -187,4 +189,6 @@
   --press-dam:      oklch(0 0 0 / 0.20);   /* nút đầy ban đêm nền sáng nên tối đi khi bấm */
   --shadow-lift: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
   --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0 0 0 / 0.4);
+  --vien-hop:       var(--c-outline);   /* nền tối: viền trắng tinh quá gắt */
+  --shadow-hop: 0 1px 2px oklch(0 0 0 / 0.3), 0 3px 8px oklch(0 0 0 / 0.25);
 }

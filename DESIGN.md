@@ -254,8 +254,9 @@ figures instead (not met yet: section 7, rule 7).
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
-- **Time Left (HD1).** The registration deadline shows the two largest units as Page-size numbers (`DemNguoc`), next to the closing time and the form state in `.han`.
-  It updates from server time without seconds, animation or red.
+- **Deadline Clock (HD1; Truong, 2026-12-28).** `DemNguoc` shows days, hours : minutes in three tiles of equal width, always two digits (04 23:07), with the closing
+  time and the form state in `.han` beside or below. Server time, no seconds, no red. When a minute passes, only the digit that changed rolls down (at most 300 ms,
+  `transform` and `opacity`, once); with reduced motion it just changes. Screen readers get one sentence instead of the tiles.
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -278,11 +279,12 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 ### Shadow Vocabulary
 - **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
   a club tile while it is being dragged, and popovers/menus.
+- **Fact box** (`--shadow-hop`, with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the deadline clock.
 - **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
   bottom action bar on phones.
 
 ### Named Rules
-- **Shadow Means Moving or Floating.** Nothing at rest has a shadow. No glass, no blur.
+- **Shadow Means Moving or Floating.** Nothing at rest has a shadow, except the fact box above (Truong, 2026-12-28: flat grey boxes look too plain). No glass, no blur.
 
 ## 5. Components
 
@@ -410,7 +412,7 @@ no auto-submit on change.
 - **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glassmorphism or countdown animations.
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glassmorphism or countdown animations (only exception: the Deadline Clock in section 3).
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 
@@ -504,7 +506,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    Never soften or hide a real problem or a lost seat.
 5. **Answered means gone.** A banner, cookie notice or prompt disappears at once after the answer and does not leave a second bar behind.
 6. **Few rounded squares.** Radius 2 px or 4 px. Lists are Hairline rows, not stacks of boxes. A box is for one thing the user acts on as a unit.
-   Exception (Truong, 2026-12-28): four or more short facts about one item go in a fact box (`HopDuKien`): tonal, no border, label above value, facts of
+   Exception (Truong, 2026-12-28): four or more short facts about one item go in a fact box (`HopDuKien`): tonal, 1px ink edge and a small shadow, label above value, facts of
    one kind in one group with a Hairline between groups. Never run them together as sentences. From 60rem, club rows drop the box and use fixed columns.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term

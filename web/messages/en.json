@@ -2163,10 +2163,10 @@
     "chuaCoHocKyMoTa": "When the school opens registration, the list of clubs appears here.",
     "chuaNopLai": "Changes not submitted yet.",
     "dem": {
-      "con": "Time left",
+      "doc": "Time left: {ngay, plural, one {# day} other {# days}}, {gio, plural, one {# hour} other {# hours}}, {phut, plural, one {# minute} other {# minutes}}.",
       "ngay": "{n, plural, one {day} other {days}}",
       "gio": "{n, plural, one {hour} other {hours}}",
-      "phut": "{n, plural, one {minute} other {minutes}}"
+      "phut": "{n, plural, one {min} other {mins}}"
     }
   },
   "thuThach": {

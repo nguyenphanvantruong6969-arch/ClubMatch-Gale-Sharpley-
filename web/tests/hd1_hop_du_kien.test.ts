@@ -1,33 +1,52 @@
 // HD1 (Truong, 2026-12-28: "way too much information that is congested"): hộp dữ kiện và thời gian còn lại tới hạn.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createElement } from "react";
+import { NextIntlClientProvider } from "next-intl";
+import { createElement, createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import vi from "../messages/vi.json";
+import DemNguoc from "../src/components/dang_ky/DemNguoc";
 import HopDuKien from "../src/components/ui/HopDuKien";
 import { demNguoc } from "../src/lib/hoc_ky/phieu_dang_ky";
 
 const doc = (p: string) => readFileSync(join(process.cwd(), p), "utf-8");
 const bay = new Date("2026-12-10T00:00:00Z");
-const so = (han: string | null) => demNguoc(han, bay)?.map((x) => `${x.so} ${x.donVi}`).join(" ") ?? null;
+const so = (han: string | null) => { const c = demNguoc(han, bay); return c && [c.ngay, c.gio, c.phut].join(" "); };
 
-describe("HD1: thời gian còn lại", () => {
-  it("hai đơn vị lớn nhất, đổi sang giờ và phút ở ngày cuối", () => {
-    expect(so("2026-12-14T23:59:00Z")).toBe("4 ngay 23 gio");
-    expect(so("2026-12-11T00:00:00Z")).toBe("1 ngay 0 gio");
-    expect(so("2026-12-10T23:59:59Z")).toBe("23 gio 59 phut");
-    expect(so("2026-12-10T01:00:00Z")).toBe("1 gio 0 phut");
-    expect(so("2026-12-10T00:59:59Z")).toBe("59 phut");
-    expect(so("2026-12-10T00:00:30Z")).toBe("1 phut");
+describe("HD1: đồng hồ tới hạn", () => {
+  it("đếm tới phút, làm tròn lên để về hết đúng lúc cổng đóng", () => {
+    expect(so("2026-12-14T23:17:00Z")).toBe("4 23 17");
+    expect(so("2026-12-14T23:16:01Z")).toBe("4 23 17");
+    expect(so("2026-12-11T00:00:00Z")).toBe("1 0 0");
+    expect(so("2026-12-10T23:59:30Z")).toBe("1 0 0");
+    expect(so("2026-12-10T05:07:00Z")).toBe("0 5 7");
+    expect(so("2026-12-10T00:00:01Z")).toBe("0 0 1");
   });
   it("hết hạn, không có hạn hay hạn hỏng thì không hiện", () => {
     for (const x of ["2026-12-10T00:00:00Z", "2026-12-09T00:00:00Z", "hỏng", null]) expect(so(x)).toBeNull();
   });
-  it("dùng giờ máy chủ, không đếm giây, không hoạt ảnh, không đỏ", () => {
+  it("ba ô luôn đủ hai chữ số; trình đọc màn hình nghe một câu", () => {
+    const ra = renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(DemNguoc, { han: "2026-12-14T03:07:00Z", bayDau: bay.getTime(), children: null }) }));
+    expect([...ra.matchAll(/<span class="cs"><span>(\d)<\/span><\/span>/g)].map((m) => m[1]).join("")).toBe("040307");
+    expect(ra).toContain('<p class="visually-hidden">Còn 4 ngày 3 giờ 7 phút.</p>');
+    expect(ra).toContain('class="dem-so" aria-hidden="true"');
+    expect(ra).not.toMatch(/cs-ra|cs-vao/);
+  });
+  it("giờ máy chủ; ba cột và chữ số rộng bằng nhau; không đỏ", () => {
     const s = doc("src/components/dang_ky/DemNguoc.tsx"), css = doc("src/app/globals.css");
     expect(s).toMatch(/useState\(bayDau\)/);
     expect(s).toMatch(/bayDau - Date\.now\(\)/);
+    expect(css).toMatch(/\.dem-so \{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/\.cs \{[^}]*inline-size: 0\.68em/);
     for (const [, khoi] of css.matchAll(/\.dem-[^{]*\{([^}]*)\}/g)) expect(khoi).not.toMatch(/animation|transition|danger|--action/);
+  });
+  it("chữ số chỉ trượt khi máy cho phép chuyển động, không quá 300 ms, không lặp", () => {
+    const ui = doc("src/app/ui.css"), moc = ui.indexOf("@media (prefers-reduced-motion: no-preference)");
+    expect(doc("src/app/globals.css")).toMatch(/\.cs > \.cs-ra \{ display: none; \}/);
+    const dong = [...ui.matchAll(/animation: (\d+)ms ([^;]*cs-(?:ra|vao));/g)];
+    expect(dong).toHaveLength(2);
+    for (const m of dong) { expect(m.index).toBeGreaterThan(moc); expect(Number(m[1])).toBeLessThanOrEqual(300); expect(m[2]).not.toContain("infinite"); }
   });
 });
 
