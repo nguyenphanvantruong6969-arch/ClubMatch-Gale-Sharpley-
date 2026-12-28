@@ -41,9 +41,10 @@ const NHAT_KY = [
 
 /** BT9: phiên `student.OPEN.danop` là học sinh đã nộp phiếu: hai câu lạc bộ mỗi buổi. */
 const PHIEU_DA_NOP = () => ({
-  registration: [{ id: uid(400), term_id: KY, status: "submitted", submitted_at: sau(-1) }],
-  preference: [[11, 100, 1], [11, 102, 2], [12, 101, 1], [12, 103, 2]].map(([d, c, rank]) => ({ day_id: uid(d), club_id: uid(c), rank })),
-  medal: [[11, 100, "GOLD"], [11, 102, "SILVER"], [12, 101, "GOLD"]].map(([d, c, medal]) => ({ day_id: uid(d), club_id: uid(c), medal, is_default: true })),
+  registration: [{
+    id: uid(400), term_id: KY, status: "submitted", submitted_at: sau(-1),
+    preference: [[11, 100, 1, "GOLD"], [11, 102, 2, "SILVER"], [12, 101, 1, "GOLD"], [12, 103, 2]].map(([d, c, rank, medal]) => ({ day_id: uid(d), club_id: uid(c), rank, medal: medal ? [{ medal, is_default: true }] : [] })),
+  }],
 });
 
 function bang({ vai, phase, them }) {
@@ -51,7 +52,7 @@ function bang({ vai, phase, them }) {
   const term = { id: KY, org_id: ORG.id, name: "Học kỳ 1 năm 2026-2027", phase, phase_changed_at: sau(-1), opens_at: sau(-2), closes_at: sau(5), copied_from: null, created_at: sau(-9) };
   return {
     select: {
-      organization: [ORG], term: [term], session_day: NGAY, club: CLB, membership: [toi], audit_log: NHAT_KY,
+      organization: [ORG], term: [term], session_day: NGAY, club: CLB, membership: [{ id: uid(9), ...toi }], audit_log: NHAT_KY,
       consent: ["tos", "privacy"].map((kind) => ({ kind, version: "2026-12-draft" })),
       club_demand: CLB.map((c, i) => ({ club_id: c.id, chosen: 10 + i * 9, capacity: c.capacity })),
       club_staff: CLB.slice(0, 3).map((c) => ({ club_id: c.id, user_id: uid(7) })),

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 — QM6 (web): trang đăng ký gọi dữ liệu 15 lần thay vì 18
+
+- Phiếu đọc kèm thứ tự và huy chương, câu lạc bộ đọc kèm khung giờ thử thách (quan hệ lồng của Data API, RLS vẫn áp trên từng bảng); mã thành viên lấy từ lần đọc khi đăng nhập. Không đổi CSDL, không đổi giao diện.
+- Đo trên máy cục bộ (mô phỏng): không thấy nhanh hơn rõ ở 200 người ảo.
+- `web/src/lib/dang_ky/du_lieu.ts`, `web/src/lib/auth/{session,portal}.ts`, `web/src/app/[locale]/s/[org]/page.tsx`, `web/scripts/cong/may_gia.mjs`.
+- Tests: `web/tests/gl6_doc_trang.test.ts`, `web/tests/the_clb.test.ts`.
+
 ## 2026-12-28 — QM1 (web, đo tải): thử quá sức bằng Locust trên máy cục bộ
 
 - Kịch bản Locust tăng dần số người, từ chối chạy với địa chỉ ngoài máy cục bộ; không đổi mã sản phẩm. Kết quả: `docs/ke_hoach/web/QM1_MO_RONG.md` mục 10.
