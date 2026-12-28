@@ -132,6 +132,21 @@ Không lượt nào lỗi. Hàng "trước QM2" được dựng bằng cách xo�
 
 **Chưa đo:** bộ đếm chỗ chạy cùng lúc (đo riêng ở mục 8), Neon Auth thật, khởi động nguội, mạng trường. Thuộc QM1-e.
 
+## 10. Thử quá sức bằng Locust (28/12/2026)
+
+`KICH_BAN=do_locust TRE_MS=15 bash scripts/tai/chay.sh` (trong `web/`), Locust 2.48.0, chỉ chạy với máy cục bộ. Một tiến trình `next start`, PostgREST, Postgres 16 và Locust chung 4 nhân. Dữ liệu **MÔ PHỎNG**. Mỗi người nghỉ 1 đến 3 giây giữa hai việc (mở trang, hỏi số chỗ, nộp theo tỉ lệ 1:3:1), mỗi mức 60 giây.
+
+| Người cùng dùng | Yêu cầu/giây | Lỗi | p95 mở trang | p95 nộp | p95 hỏi chỗ |
+|---|---|---|---|---|---|
+| 25 | 12 | 0/727 | 0,25 s | 76 ms | 43 ms |
+| 50 | 23 | 0/1400 | 0,32 s | 88 ms | 51 ms |
+| 100 | 46 | 0/2773 | 0,59 s | 0,18 s | 0,10 s |
+| 200 | 76 | 0/4559 | 4,2 s | 0,91 s | 0,54 s |
+| 400 | 65 | 0/4035 | 32 s | 3,5 s | 2,2 s |
+| 800 | 57 | 177/4015 | 61 s | 3,8 s | 2,4 s |
+
+Máy này đạt đỉnh khoảng 75 yêu cầu mỗi giây và chậm rõ từ 200 người. Lỗi ở mức 800 đều là mở trang không nhận được phản hồi. Nghi nghẽn ở khâu dựng trang, **chưa đo để xác nhận**. Không dùng số này để đoán web thật.
+
 ## Cần Truong
 
 - Đồng ý bật `pg_stat_statements` trên Neon chính?
