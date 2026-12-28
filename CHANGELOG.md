@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 — QM5 (web): thu nhỏ ảnh trên máy học sinh
+
+- Ảnh bài nộp JPEG, WebP có cạnh dài trên 2560 điểm được thu nhỏ ngay trên máy trước khi tải lên. PNG, HEIC, video giữ nguyên; máy không xử lý được thì gửi bản gốc. Giới hạn 30 MB của tệp chọn giữ nguyên.
+- Trình duyệt giữ `hat.png` 7 ngày như biểu tượng ứng dụng.
+- `web/src/lib/lam_bai/thu_nho_anh.ts`, `web/src/components/lam_bai/LamBai.tsx`, `web/next.config.ts`.
+- Tests: `web/tests/qm5_thu_nho_anh.test.ts`.
+
 ## 2026-12-28 — QM1-a (web, đo tải): kịch bản bộ đếm chỗ
 
 - Thêm kịch bản đo bộ đếm chỗ 50, 200, 800 học sinh mô phỏng trên máy cục bộ; không đổi mã sản phẩm.
