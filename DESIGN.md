@@ -140,11 +140,11 @@ Two registers share the tokens:
   **Vào bằng mã cá nhân** the secondary one, because students are the largest group of users; the demo is a text link (BT10, Truong 2026-12-27). School sign-up
   has its own section lower down and the research page is linked from the footer. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
   then the three **Small Demos** (PX12). No "sample data" lines on the page (PX22, Truong 2026-12-23); the whole-school demo, the only one with figures, introduces itself as a simulated school.
-  **Opened logo (PX17, chosen by Truong 2026-12-23):** the hero's right side holds the logo enlarged: a clay disc, the choice list in the middle, lines to ten named clubs, one chosen in ink; behind it one small Clay Wash circle and one ink square. Flat primitives only: no shadow, no gradient. Its text stays at Label / Body size and never scales with the picture.
+  **Opened logo (PX17, chosen by Truong 2026-12-23):** the hero holds the logo enlarged (since VL2 on the stage under the centered words, before that on the right): a clay disc, the choice list in the middle, lines to ten named clubs, one chosen in ink; behind it one small Clay Wash circle and one ink square. Flat primitives only: no shadow, no gradient. Its text stays at Label / Body size and never scales with the picture.
   **Touch feedback (PX19, asked for by Truong 2026-12-23):** each small benefit box holds one flat primitive (circle, square,
   half circle, triangle, diamond) in its corner, behind the text, in Clay Wash. A mouse over the box zooms it slightly
   (1.015) and the primitive more; a press sinks the box (0.98) and it springs back (420 ms, about 8 % overshoot) while the primitive
-  grows and turns OK Wash, the Placed chip pops and the 20 columns bounce in a wave. `scale` only, so nothing beside it moves.
+  grows and turns OK Wash and the Placed chip pops. `scale` only, so nothing beside it moves.
   Nothing plays by itself. Reduced motion keeps the colour change only.
   **Opening and scroll motion (PX20, asked for by Truong 2026-12-23; replaces the still logo of PX17 and the scroll-reveal ban of PX9):**
   the opened logo plays once on load, under 2 s: the disc grows, lines draw from the list to each club, names pop in turn, the chosen
@@ -153,7 +153,7 @@ Two registers share the tokens:
   **More primitives (PX21, asked for by Truong 2026-12-23):** six flat shapes sit behind the opened logo (square, circle, ring, half circle,
   small square, three dots); they pop in, sway for under 5 s and rest, follow the mouse at different depths and spread on scroll. Between the benefit boxes and
   the ways in runs one **tile band**: twelve square tiles (six per row on phones), eight shapes, clay / ink / wash only; tiles turn into place on scroll and
-  turn 90° when hovered or touched. The 20 columns grow from the bottom on scroll. One band per page; decorative, hidden from screen readers. No endless loop.
+  turn 90° when hovered or touched. One band per page; decorative, hidden from screen readers. No endless loop.
   **Large screens (PX22):** the root font size is 112.5 % from 1360 px, 125 % from 1840 px and 150 % from 2400 px; everything is in rem, so proportions stay.
   Copy test for every public line: can the reader picture it, can it be proven true or false, could another product
   not say it. No invented numbers, quotes or customers. No label above a
@@ -207,6 +207,18 @@ so light did not change. Components read the role; `[data-theme]` appears in `to
 | `--logo-the` / `--logo-vien` | `--surface-raised` / `--text` | cream / `--c-surface` | club names and choice card: light boxes with an ink edge, so they are spotted at once on the clay |
 
 In dark, a surface that is nearer is lighter (L14), and the Kiln Clay accents are deeper in color: logo #d3754f, main button #f39466.
+
+**Public pages (VL1, Truong 2026-12-28).** The canvas `--nen` carries a little clay, so the neutral greys of PM1 looked cold and slightly green on it. On pages outside the
+portals four roles take the canvas's hue; portals keep the values above, because their white sheet lies between. In dark this also makes panels visible against the page.
+
+| Role | Token | Light | Dark |
+|---|---|---|---|
+| `--surface-raised` | `--am-to` | white | 0.284 L |
+| `--surface-2` | `--am-2` | 0.924 L | 0.252 L |
+| `--tonal` | `--am-tonal` | 0.898 L | 0.345 L |
+| `--border` | `--am-vien` | 0.872 L | 0.375 L |
+
+The benefit cards on the home page are light surfaces without a border; the sample result sits directly in its box under one line, so there is no box in a box.
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
 when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
@@ -284,7 +296,26 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
   bottom action bar on phones.
 
 ### Named Rules
-- **Shadow Means Moving or Floating.** Nothing at rest has a shadow, except the fact box above (Truong, 2026-12-28: flat grey boxes look too plain). No glass, no blur.
+- **Shadow Means Moving or Floating.** Nothing at rest has a shadow, except the fact box above (Truong, 2026-12-28: flat grey boxes look too plain). Blur belongs to the materials below and nothing else.
+
+### Materials (VL1)
+Truong, 2026-12-28: "Apply apple materials and ways to improve the coloring of the website especially with the landing pages". This replaces the earlier
+"no glass, no blur". Source, read that day: Apple HIG [Materials](https://developer.apple.com/design/human-interface-guidelines/materials) and
+[Color](https://developer.apple.com/design/human-interface-guidelines/color). Apple's material is a separate layer for controls and navigation that floats above
+the content, and is not used in the content itself. Code: `web/src/app/vat_lieu.css`; check: `web/tests/vl1_vat_lieu.test.ts`.
+
+| Material | Token | Where | Why this thickness |
+|---|---|---|---|
+| Regular | `--vl-thuong` (82 % of `--nen`) | top bar | a few short words; the page still shows through |
+| Thick | `--vl-day` (90 % of `--noi`) | menu, cookie notice, `.action-bar`, `.demo-dock` | sentences and links need more contrast |
+
+- **Never on content.** Cards, rows, demos, results and club names stay opaque. Adding a selector to the material list needs a reason here.
+- **At rest it disappears.** At the top of the page nothing passes under the bar, so it has no fill and no line; both arrive over the first 4rem of scroll.
+- **Controls on the bar are fills, not glass on glass:** `--vl-o`, 8 % of the text color, no white box, no border. Words on the bar are ink or muted ink; clay stays on the
+  line under the current page.
+- **Worst case is the test.** Text keeps 4.5:1 with ink, clay, green or cream fully under the material, in both themes, without counting the blur.
+- **Solid when asked.** Reduced transparency, increased contrast, forced colors, print and browsers without blur get the solid fills.
+- Put `backdrop-filter` on the bar itself: it has a `view-transition-name`, so a pseudo-element inside it cannot see the page and does not blur.
 
 ## 5. Components
 
@@ -371,7 +402,16 @@ no auto-submit on change.
 
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
-- **Benefit boxes (PX14, asked for by Truong):** box area follows the weight of the feature. The largest box (Paper Shade, Hero type) is placing the whole school at once, with a still picture of 20 filled clubs; second is the reason for each student, with a sample result; the rest are plain bordered boxes. No icons, no equal-size grid.
+- **Benefit cards (PX14; VL3, Truong 2026-12-28: each white box becomes "1 card slide qua lại", and the whole-school box is no longer needed).** Six white cards of equal height in one
+  row that scrolls sideways; the reason for a result comes first, in the same form as the others (title, one sentence, corner shape). The next card always shows a little, so it is clear that there is more. Swipe, wheel, keyboard and two
+  bare arrows centered under the cards (no box, `--tap` high, one card per press) do the same thing; at an end the arrow fades, is `aria-disabled` and keeps focus. Touch devices only swipe: no arrows. A side with more cards has a blurred edge (`.dt-mo`, `--dt-mep` wide, never over the card being read); this is the one blur outside the control layer, asked for by Truong. In dark mode the tile strip has one background (`--surface-raised`) with clay and warm gray shapes only. It never plays by itself, never loops, and jumps without motion under reduced motion.
+  Code: `web/src/components/trang/DaiThe.tsx`. The whole-school demo stays at the end of the page.
+- **Home frame (VL2, Truong 2026-12-28: "I link this style", dub.co).** Home page only; code `web/src/app/khung_ke.css`, check `web/tests/vl2_khung_ke.test.ts`.
+  Taken from the reference: a centered opening (Display at weight 600), a faint 4rem line grid that fades out before it reaches the words (from 48rem), a full-width stage under
+  the words, and one frame: two Hairlines down the page at the edges of the content (from 74rem). The benefit cards slide between these two lines.
+  Kept from ClubMatch: the warm canvas, the clay button (the reference uses black), the opened logo as the picture, 4px corners. No customer logos, figures or quotes, because there are none to show.
+  The stage runs from `--san-dat` (clay) through the canvas to `--san-reu` (moss wash). It is the only gradient on the page and no text sits directly on it.
+  The centered opening is the one exception to law 1 (one left edge). Below it every section, cards included, starts on the same left edge.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
 - **Small Demos (PX12, chosen by Truong; replace the PX11 Seat Board):** five demos, one task each, one tap to an answer.
   Home: *Chọn câu lạc bộ* (rank clubs, submit, see where you got in and why), the teacher demo (tap a name, read the reason).
@@ -412,7 +452,7 @@ no auto-submit on change.
 - **Don't** use red for deadlines or "not submitted" (Red Means Wrong), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glassmorphism or countdown animations (only exception: the Deadline Clock in section 3).
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations (only exception: the Deadline Clock in section 3).
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 

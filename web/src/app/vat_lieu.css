@@ -1,0 +1,33 @@
+/* VL1 (Truong, 2026-12-28: "Apply apple materials and ways to improve the coloring"). Luật: DESIGN.md mục 4, Materials.
+   Theo Apple HIG, Materials: vật liệu mờ là lớp điều hướng và điều khiển nổi trên nội dung; nội dung không bao giờ dùng.
+   Trình duyệt không làm mờ được, máy giảm trong suốt hoặc tăng tương phản: giữ nền đặc của globals.css. */
+
+@media screen {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+      /* Đặt thẳng trên thanh, không ở lớp giả: thanh có `view-transition-name` nên lớp giả bên trong không thấy trang để làm mờ. */
+      .site-header { background: var(--vl-thuong); -webkit-backdrop-filter: var(--vl-loc); backdrop-filter: var(--vl-loc); }
+      /* Chữ trên vật liệu dùng một màu; vạch cam dưới mục đang mở vẫn báo vị trí. */
+      .site-header .nav-inline .nav-link[aria-current="page"] { color: var(--text); }
+
+      .menu-pop, .cookie-bar, .action-bar, .demo-dock { background: var(--vl-day); -webkit-backdrop-filter: var(--vl-loc); backdrop-filter: var(--vl-loc); }
+
+      /* Đầu trang chưa có gì chạy bên dưới nên thanh hoà vào nền; cuộn 4rem thì vật liệu hiện đủ. Không hỗ trợ: vật liệu luôn hiện. */
+      @supports ((animation-timeline: scroll()) and (animation-range: 0px 1px)) {
+        .site-header { animation: vl-hien auto linear both; animation-timeline: scroll(root); animation-range: 0px 4rem; }
+        @keyframes vl-hien { from { background: transparent; border-color: transparent; -webkit-backdrop-filter: blur(0) saturate(1); backdrop-filter: blur(0) saturate(1); } }
+      }
+    }
+  }
+
+  /* Nút nhỏ trên thanh: nền pha từ chữ, không hộp trắng có viền. */
+  .site-header :is(.theme-btn, .menu-btn, .lang-switch, .account-nav .btn-secondary) { background-color: var(--vl-o); border-color: transparent; color: var(--text); }
+  .site-header .lang-switch a { color: var(--text); }
+  .site-header :is(.theme-btn, .menu-btn, .account-nav .btn-secondary):hover { background-color: color-mix(in oklab, var(--text) 14%, transparent); }
+
+  /* Trang công khai: các mặt phẳng cùng sắc ấm với nền trang. Cổng đã đăng nhập giữ bộ xám của PM1. */
+  main:not(:has(.portal)) { --surface-raised: var(--am-to); --surface-2: var(--am-2); --tonal: var(--am-tonal); --border: var(--am-vien); }
+
+  /* Trang chủ: ô lợi ích là mặt sáng trên nền ấm, không viền. */
+  .o { background: var(--surface-raised); border-color: transparent; }
+}

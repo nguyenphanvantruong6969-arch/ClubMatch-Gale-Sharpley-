@@ -12,6 +12,10 @@
 .dai-hinh [data-mau="c"] { background: var(--hinh-lon); fill: var(--hinh-nhat); }
 .dai-hinh [data-mau="d"] { background: var(--hinh-dam); fill: var(--hinh-lon); }
 
+/* Đêm (Truong, 2026-12-28): mọi ô chung màu tờ thẻ, hình chỉ còn cam và xám ấm. Mảng nâu đỏ lớn dính nhau trông đục và lạc khỏi trang. */
+:root[data-theme="dark"] .dai-hinh [data-mau] { background: var(--surface-raised); }
+:root[data-theme="dark"] .dai-hinh :is([data-mau="b"], [data-mau="c"]) { fill: color-mix(in oklab, var(--text) 22%, var(--surface-raised)); }
+
 /* ---------- Khối quanh logo mở ra ---------- */
 .kh-vong { fill: none; stroke: var(--hinh-dam); stroke-width: 12; }
 .kh-vuong-nho, .kh-cham { fill: var(--brand); }
@@ -38,16 +42,6 @@
     .dai-hinh { view-timeline-name: --dai; }
     .dai-hinh g { animation: kh-xoay auto linear backwards; animation-timeline: --dai; animation-range: cover calc(var(--i) * 1vh) cover calc(26vh + var(--i) * 2vh); }
     @keyframes kh-xoay { from { rotate: -180deg; } }
-
-    /* Hai mươi cột chấm mọc từ dưới lên. */
-    .o-hinh { view-timeline-name: --cot; }
-    .o-hinh .o-nay { animation: kh-moc auto linear backwards; animation-timeline: --cot; animation-range: cover calc(4vh + var(--i) * 0.8vh) cover calc(28vh + var(--i) * 0.8vh); }
-    @keyframes kh-moc { from { scale: 1 0; } }
-
-    /* Khối ở góc ô trượt vào. */
-    .o[data-hinh] { view-timeline-name: --o; }
-    .o[data-hinh]::after { animation: kh-truot auto linear backwards; animation-timeline: --o; animation-range: cover 12vh cover 34vh; }
-    @keyframes kh-truot { from { translate: 100% 100%; } }
 
     /* Khối quanh logo tản ra khi rời phần mở đầu. */
     .kh { animation: kh-tan auto linear both; animation-timeline: scroll(root); animation-range: 0px 90vh; }

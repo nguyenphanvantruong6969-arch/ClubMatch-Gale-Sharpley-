@@ -61,12 +61,11 @@ describe("PX14: lợi ích trước, tự thử cuối trang", () => {
   it("phần mở đầu là mục riêng: cao trọn màn hình đầu, có đường kẻ ngăn với ô lợi ích", () => {
     expect(css).toMatch(/\.hero \{[^}]*min-block-size: calc\(100svh - var\(--header-h\)[^}]*border-block-end: 1px solid/);
   });
-  it("ô xếp cả trường đứng đầu và rộng nhất; không nêu con số mô phỏng nào (PX18)", () => {
+  it("VL3 (Truong, 2026-12-28): bỏ ô xếp cả trường, lợi ích là thẻ trượt; không nêu con số mô phỏng nào (PX18)", () => {
     const o = doc("src/components/trang/LoiIch.tsx");
-    expect(o.indexOf("o-chinh")).toBeLessThan(o.indexOf("o-ly-do"));
-    expect(css).toMatch(/\.o-chinh \{ grid-column: span 4;/);
-    // PX18 (Truong, 2026-12-23): bỏ con số và dòng «dữ liệu mô phỏng» ở ô này; nơi còn nêu con số thì vẫn phải ghi mô phỏng.
-    expect(o).not.toMatch(/haiCach|soSanh/);
+    expect(o).not.toMatch(/o-chinh|chayTruong|haiCach|soSanh/);
+    expect(o).toMatch(/const THE = \["lyDo"/);   // lý do của kết quả là thẻ đầu, cùng kiểu với các thẻ khác
+    // PX18: nơi còn nêu con số thì vẫn phải ghi mô phỏng.
     const ca = doc("src/components/trang/CaTruongDemo.tsx");
     expect(ca).toContain("soSanh.nhanh.doi");
     expect(vi.home.truong.body).toContain("trường mô phỏng");
@@ -80,12 +79,13 @@ describe("PX18: lời các ô lợi ích theo ảnh Truong đánh dấu", () => 
     expect(l.points.p1.text).toBe("Ai cũng kiểm tra được số bốc thăm có bị thay hay không.");
     expect(l.points.p2.text).toBe("Giáo viên thấy số phiếu của từng lớp và nhắc học sinh chưa nộp trước khi hết hạn.");
     expect(l.points.p5.term).toBe("Chạy được khi không có mạng");
-    for (const x of [vi, en]) expect(x.home.loiIch.chinh.text).toContain(".<br></br>ClubMatch:");
+    for (const x of [vi, en]) expect(x.home.loiIch).not.toHaveProperty("chinh");   // VL3
     expect(JSON.stringify(l)).not.toMatch(/canh giờ mở đơn|Phụ huynh hỏi/);
     // Câu liền, không phẩy giữa câu; gọi «học sinh», không gọi «bạn».
     for (const o of [l.lyDo, ...Object.values(l.points)]) expect(JSON.stringify(Object.values(o))).not.toMatch(/[^"],|\bbạn\b/i);
-    expect(l.chinh.text + vi.sample.reason).not.toMatch(/bạn/i);
-    for (const x of [vi, en]) expect(x.home.loiIch.lyDo).not.toHaveProperty("text");
+    expect(vi.sample.reason).not.toMatch(/bạn/i);
+    // Truong, 2026-12-28: bảng kết quả mẫu trong thẻ được thay bằng câu này.
+    expect(l.lyDo.text).toBe("Kết quả của từng học sinh được giải thích rõ ràng với số liệu cụ thể.");
   });
 });
 

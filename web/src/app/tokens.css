@@ -78,6 +78,19 @@
   --logo-so:          var(--action);
   --logo-chon:        var(--text);
   --logo-chon-chu:    var(--surface-raised);
+  /* VL1 (Truong, 2026-12-28: "Apply apple materials"): vật liệu mờ chỉ cho lớp điều hướng và điều khiển nổi (vat_lieu.css). Càng nhiều chữ càng dày. */
+  --vl-thuong:        color-mix(in oklab, var(--nen) 82%, transparent);            /* thanh đầu trang */
+  --vl-day:           color-mix(in oklab, var(--noi) 90%, transparent);            /* trình đơn, bảng cookie, thanh nút dính đáy */
+  --vl-loc:           blur(20px) saturate(1.6);
+  --vl-o:             color-mix(in oklab, var(--text) 8%, transparent);            /* nền nút nhỏ nằm trên vật liệu */
+  /* VL1: mặt phẳng của trang công khai, pha cùng sắc cam với --nen để xám không ngả xanh khi nằm trên nền trang. */
+  --am-to:            var(--c-lowest);
+  --am-2:             oklch(0.9240 0.0165 52);
+  --am-tonal:         oklch(0.8980 0.0190 52);
+  --am-vien:          oklch(0.8720 0.0170 52);
+  /* VL2: hai đầu sân khấu ở trang chủ. */
+  --san-dat:          color-mix(in oklab, var(--c-clay) 20%, var(--nen));
+  --san-reu:          color-mix(in oklab, var(--ok-wash) 80%, var(--nen));
   --scrim:            oklch(0.2252 0.0051 39.4 / 0.45);
   --ink-tint:         oklch(0.2252 0.0051 39.4 / 0.08);   /* nền rê chuột của nút viền, bóng nhẹ */
   --press:            oklch(0.2252 0.0051 39.4 / 0.10);   /* PX28: lớp phủ khi đang bấm (bam.css) */
@@ -183,6 +196,10 @@
   --logo-chon-chu:  var(--c-on-surface);
   --on-action:      var(--c-surface);
   --action-edge:    oklch(0.600 0.110 42);
+  --am-to:          oklch(0.284 0.016 48);
+  --am-2:           oklch(0.252 0.018 46);
+  --am-tonal:       oklch(0.345 0.022 48);
+  --am-vien:        oklch(0.375 0.020 48);
   --scrim:          oklch(0 0 0 / 0.6);
   --ink-tint:       oklch(0.955 0.012 75 / 0.10);
   --press:          oklch(0.955 0.012 75 / 0.08);

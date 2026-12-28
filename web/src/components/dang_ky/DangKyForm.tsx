@@ -159,7 +159,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {trangThai === "submitted" && (
           <div className="reg-tt">
             <p className={chuaGui ? "notice notice-info notice-td" : "notice notice-ok"} role="status">{chuaGui ? t.giu("chuaNopLai") : <>✓ {daNop}</>}</p>
-            <p className="notice reg-tt-giu" aria-hidden="true">{chuaGui ? <>✓ {daNop}</> : t.giu("chuaNopLai")}</p>
+            <p className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"} aria-hidden="true">{chuaGui ? <>✓ {daNop}</> : t.giu("chuaNopLai")}</p>
           </div>
         )}
         <DemNguoc han={hanDong} bayDau={bayDau}>
