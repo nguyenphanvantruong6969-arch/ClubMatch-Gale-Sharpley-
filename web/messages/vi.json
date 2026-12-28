@@ -206,12 +206,9 @@
     },
     "loiIch": {
       "title": "Trường được lợi gì",
-      "chinh": {
-        "term": "Xếp cả trường trong một lần",
-        "text": "Ai nhanh thì được: đổi giờ nộp là kết quả đổi theo.<br></br>ClubMatch: <b>không học sinh nào bị ảnh hưởng</b>."
-      },
       "lyDo": {
-        "term": "Kết quả nào cũng có lý do"
+        "term": "Kết quả nào cũng có lý do",
+        "text": "Kết quả của từng học sinh được giải thích rõ ràng với số liệu cụ thể."
       },
       "points": {
         "p1": {
@@ -235,7 +232,8 @@
           "text": "Có bản cài trên máy Windows."
         }
       },
-      "tuThu": "Tự thử"
+      "theTruoc": "Thẻ trước",
+      "theSau": "Thẻ sau"
     },
     "preview": {
       "title": "Nguyện vọng",

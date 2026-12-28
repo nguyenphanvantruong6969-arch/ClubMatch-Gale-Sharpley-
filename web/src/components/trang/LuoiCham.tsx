@@ -5,8 +5,8 @@ import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 const GIU = 180; // ms: chạm rất nhanh vẫn kịp thấy ô lún xuống
 const CHO_CUON = 70; // ms: ngón tay đang vuốt để cuộn thì không tính là chạm
 
-/** PX19: lưới ô phản hồi khi chạm. Chỉ gắn `data-cham` cho ô đang được chạm; toàn bộ chuyển động nằm trong ChamNay.css. */
-export default function LuoiCham({ className, children }: { className: string; children: ReactNode }) {
+/** PX19: lưới ô phản hồi khi chạm. Chỉ gắn `data-cham` cho ô đang được chạm; toàn bộ chuyển động nằm trong ChamNay.css. `cuon`: dải cuộn ngang, bàn phím vào được. */
+export default function LuoiCham({ className, cuon = false, children }: { className: string; cuon?: boolean; children: ReactNode }) {
   const o = useRef<HTMLElement | null>(null);
   const luc = useRef(0);
   const cho = useRef<number | undefined>(undefined);
@@ -38,7 +38,7 @@ export default function LuoiCham({ className, children }: { className: string; c
   useEffect(() => () => window.clearTimeout(cho.current), []);
 
   return (
-    <ul className={className} onPointerDown={xuong} onPointerUp={len} onPointerCancel={tat} onPointerLeave={(e) => { if (e.pointerType === "mouse") tat(); }}>
+    <ul className={className} tabIndex={cuon ? 0 : undefined} onPointerDown={xuong} onPointerUp={len} onPointerCancel={tat} onPointerLeave={(e) => { if (e.pointerType === "mouse") tat(); }}>
       {children}
     </ul>
   );

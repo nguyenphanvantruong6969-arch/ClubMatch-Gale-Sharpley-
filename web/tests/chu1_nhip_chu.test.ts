@@ -24,8 +24,8 @@ describe("CHU1: nhịp chữ", () => {
 
   it("tiêu đề lớn đủ chỗ cho dấu hai dòng, cùng một giãn dòng", () => {
     expect(Number(token("lh-head"))).toBeGreaterThanOrEqual(1.25);
-    for (const s of [".page-head h1", ".aud h2", ".hero h1", ".o-chinh h3", ".truong-grid h2"]) expect(luat(s), s).toMatch(/line-height:\s*var\(--lh-head\)/);
-    for (const s of [".page-head h1", ".aud h2", ".hero h1", ".o-chinh h3"]) expect(luat(s), s).toMatch(/letter-spacing:\s*var\(--ls-head\)/);
+    for (const s of [".page-head h1", ".aud h2", ".hero h1", ".truong-grid h2"]) expect(luat(s), s).toMatch(/line-height:\s*var\(--lh-head\)/);
+    for (const s of [".page-head h1", ".aud h2", ".hero h1"]) expect(luat(s), s).toMatch(/letter-spacing:\s*var\(--ls-head\)/);
     // Thưa hơn thì câu mở đầu trang chủ thêm một dòng ở 360px và thanh cookie che nút chính (luật V16).
     expect(token("ls-head")).toMatch(/^-0\.02em$/);
   });

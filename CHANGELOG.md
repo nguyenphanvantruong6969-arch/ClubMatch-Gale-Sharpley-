@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 2026-12-28 — VL3 (web): lợi ích ở trang chủ thành dải thẻ trượt, bỏ ô "Xếp cả trường trong một lần"
+
+- Sáu ô trắng thành sáu thẻ trượt ngang: vuốt, bàn phím hoặc hai mũi tên không khung nằm giữa, dưới dải thẻ (máy cảm ứng chỉ vuốt, không có mũi tên); bên nào còn thẻ thì mép bên đó mờ; dải họa tiết ở chế độ tối dùng một nền và hai màu hình (`KhoiHinh.css`); không tự chạy. Thẻ "Kết quả nào cũng có lý do" dùng câu giải thích của Truong thay cho bảng kết quả mẫu. Ô lớn bị bỏ theo yêu cầu của Truong; phần thử xếp cả trường ở cuối trang giữ nguyên.
+- `web/src/components/trang/{DaiThe,LoiIch,LuoiCham}.tsx`, `web/src/components/trang/{DaiThe,ChamNay,KhoiHinh,MoDau}.css`, `web/src/app/{globals,khung_ke,vat_lieu}.css`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 1, 2, 5.
+- Tests: `web/tests/vl3_dai_the.test.ts`; `px9_trang_chu.test.ts`, `chu1_nhip_chu.test.ts` bỏ các dòng canh ô đã bỏ; `px9`, `px19_cham_nay.test.ts` theo lời và khối hình mới của thẻ đầu.
+
+## 2026-12-28 — VL2 (web): trang chủ theo bố cục của trang mẫu Truong gửi (dub.co)
+
+- Lời mở đầu căn giữa, lưới kẻ mảnh hai bên, logo mở ra nằm trên sân khấu màu nhạt; hai đường khung chạy dọc trang trên màn hình rộng. Nền ấm, nút màu đất và lời chữ giữ nguyên.
+- `web/src/app/{khung_ke,tokens,globals}.css`, `web/src/app/[locale]/page.tsx`, `DESIGN.md` mục 1, 5.
+- Tests: `web/tests/vl2_khung_ke.test.ts`.
+
+## 2026-12-28 — BT9 (web, sửa lỗi): tiêu đề trang đăng ký không còn nhảy khi đổi thứ tự sau khi nộp
+
+- Câu ẩn giữ chỗ có cùng độ đậm với câu hiện nên xuống dòng như nhau. Trước đây ở điện thoại, tuỳ ngày giờ nộp, tiêu đề nhảy 26px và CI trượt lúc có lúc không.
+- `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/app/globals.css`.
+- Tests: `web/tests/bt9_giu_cho_phieu.test.ts`.
+
+## 2026-12-28 — VL1 (web): vật liệu mờ kiểu Apple và màu ấm cho trang công khai
+
+- Thanh đầu trang, trình đơn, bảng cookie và thanh nút dính đáy dùng vật liệu mờ; ở đầu trang thanh hoà vào nền, cuộn xuống thì vật liệu hiện. Nội dung không dùng. Máy giảm trong suốt, tăng tương phản hoặc trình duyệt cũ giữ nền đặc.
+- Trang công khai: tấm nền, nút phụ và đường kẻ pha cùng sắc ấm với nền trang (trước đây xám ngả xanh; ban đêm tấm gần như không thấy). Ô lợi ích ở trang chủ là mặt sáng không viền, bỏ hộp trong hộp.
+- DESIGN.md mục 2, 4, 6: luật "không kính mờ" đổi thành "chỉ ở lớp điều khiển nổi" theo yêu cầu của Truong.
+- `web/src/app/{vat_lieu,tokens,globals}.css`, `DESIGN.md`.
+- Tests: `web/tests/vl1_vat_lieu.test.ts`.
+
 ## 2026-12-28 — CHU1 đợt 2 (web): chữ phóng 130 % không còn làm trang tràn ngang
 
 - Ở màn 360px, chữ 130 %: 375 trang (trang công khai và trang trong cổng, hai thứ tiếng) đều vừa khung, cả khi mọi hàng gấp đang mở. Đầu trang hết chỗ thì tên web nhường, còn logo; nút Đăng nhập và menu luôn nằm trong màn hình.

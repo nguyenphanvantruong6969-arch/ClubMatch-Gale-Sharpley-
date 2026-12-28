@@ -1,7 +1,7 @@
 import { useTranslations } from "@/i18n/dich";
 
 /** DESIGN.md "Result Block": club, Placed chip, one-sentence reason, gold Lottery Stub. Always sample data on this site; the note is for screen readers only (Truong, 2026-12-23). */
-export default function ResultBlock({ gon = false }: { gon?: boolean }) {
+export default function ResultBlock() {
   const t = useTranslations("sample");
   return (
     <figure className="result-block">
@@ -18,7 +18,7 @@ export default function ResultBlock({ gon = false }: { gon?: boolean }) {
         <span className="stub">
           <span>{t.giu("stubLabel")}</span> <span className="stub-num num">{t.giu("stubNumber")}</span>
         </span>
-        {!gon && <span className="stub-note">{t.giu("stubNote")}</span>}
+        <span className="stub-note">{t.giu("stubNote")}</span>
       </p>
     </figure>
   );

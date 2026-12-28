@@ -47,6 +47,9 @@ export default function Home() {
           <div className="hero-ways">
             <Link href="/demo">{t.giu("hero.ctaDemo")}</Link>
           </div>
+        </div>
+        {/* VL2: sân khấu rộng hết màn hình, màu rất nhạt, dưới lời mở đầu căn giữa. */}
+        <div className="hero-san">
           <LogoLon />
         </div>
       </section>

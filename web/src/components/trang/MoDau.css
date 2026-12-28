@@ -26,7 +26,7 @@
 
   /* Cuộn: mỗi mục trượt lên một chút trong khoảng 30 % màn hình đầu tiên nó xuất hiện. `translate`, không `scale`, để không đè lên phản hồi khi chạm (PX19). */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .o-luoi > .o, .aud > .wrap {
+    .dt, .aud > .wrap {
       animation: md-len auto linear backwards;
       animation-timeline: view();
       animation-range: cover 0px cover 30vh;

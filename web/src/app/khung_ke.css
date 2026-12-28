@@ -1,0 +1,49 @@
+/* VL2 (Truong, 2026-12-28: "I link this style", trang dub.co). Luật: DESIGN.md mục 5, Home frame.
+   Lấy cách bố trí: mở đầu căn giữa, lưới kẻ mảnh, sân khấu màu nhạt, khung dọc hai bên.
+   Giữ của ClubMatch: nền ấm, nút màu đất, logo mở ra. Chỉ áp dụng cho trang chủ. */
+
+@media screen {
+  /* ---------- Phần mở đầu: lời căn giữa, sân khấu ở dưới ---------- */
+  .hero { position: relative; isolation: isolate; align-content: stretch; grid-template-rows: auto 1fr; padding-block: 0; border-block-end: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; text-align: center; padding-block: clamp(var(--s-lg), 9svh, calc(2 * var(--s-xl))) clamp(var(--s-md), 4svh, var(--s-xl)); }
+  .hero h1 { grid-column: 1; align-self: auto; font-weight: 600; }
+  .hero-copy { justify-items: center; }
+  .hero-actions, .hero-ways { justify-content: center; }
+  .hero-grid chu-n { justify-items: center; text-align: center; }
+  @media (max-width: 29.99rem) { .hero-copy, .hero-actions { inline-size: 100%; } }
+  /* Màn hẹp: lề trên nhỏ để nút Đăng nhập nằm trên thanh cookie ở 360 x 640 (luật V16). */
+  @media (max-width: 47.99rem) { .hero-grid { padding-block-start: clamp(var(--s-md), 5svh, var(--s-2xl)); } }
+
+  /* Lưới kẻ mảnh chỉ hiện ở hai bên, tan hết trước khi chạm chữ. */
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(to right, var(--border) 1px, transparent 1px) 50% 0 / 4rem 4rem,
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px) 50% 0 / 4rem 4rem;
+    -webkit-mask-image: radial-gradient(ellipse 55% 75% at 50% 35%, transparent 60%, black 130%);
+    mask-image: radial-gradient(ellipse 55% 75% at 50% 35%, transparent 60%, black 130%);
+  }
+  @media (max-width: 47.99rem) { .hero::before { content: none; } }
+
+  /* Sân khấu: hai sắc có sẵn (đất và rêu) pha thật nhạt trên nền trang. Không có chữ nằm thẳng trên nền này. */
+  .hero-san {
+    display: grid; justify-items: center; align-content: start; padding: var(--s-xl) var(--gutter);
+    background: linear-gradient(100deg, var(--san-dat), var(--nen) 50%, var(--san-reu));
+    border-block: 1px solid var(--border);
+  }
+  .hero .hero-san .logo-lon { grid-area: auto; inline-size: 100%; margin-inline: auto; }
+
+  /* ---------- Thẻ lợi ích (VL3): dải trượt chạy sát hai đường khung ---------- */
+  .loi-ich { padding-block: 0; }
+  .loi-ich > .wrap { padding-inline: 0; }
+  .loi-ich .dai-hinh { margin-block-start: 0; border-radius: 0; }
+
+  /* ---------- Khung: hai đường dọc chạy suốt trang, đúng mép nội dung ---------- */
+  @media (min-width: 74rem) {
+    main:has(> .hero) { position: relative; }
+    main:has(> .hero)::after {
+      content: ""; position: absolute; inset-block: 0; inset-inline: calc((100% - var(--wrap)) / 2 - 1px); z-index: 1; pointer-events: none;
+      border-inline: 1px solid var(--border);
+    }
+  }
+}
