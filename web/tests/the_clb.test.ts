@@ -7,7 +7,6 @@ import { describe, expect, it } from "vitest";
 import ChiTietClb from "../src/components/dang_ky/ChiTietClb";
 import { chiTietClb, ngayGioVn } from "../src/lib/dang_ky/chi_tiet";
 import { ganThuThach } from "../src/lib/dang_ky/du_lieu";
-import type { Rest } from "../src/lib/db/rest";
 import { macDinh } from "../src/lib/hoc_ky/huy_chuong";
 import { phieuRong, thanhPayload, type ClbDangKy, type NgayDangKy } from "../src/lib/hoc_ky/phieu_dang_ky";
 import en from "../messages/en.json";
@@ -41,25 +40,13 @@ describe("chiTietClb (thuần)", () => {
   });
 });
 
-describe("ganThuThach (đọc qua phiên của học sinh)", () => {
-  const gia = (kq: { ok: boolean; data: unknown }) => {
-    const goi: string[] = [];
-    const rest = { select: async (b: string, q: string) => { goi.push(`${b}?${q}`); return { ...kq, errors: [] }; } } as unknown as Rest;
-    return { rest, goi };
-  };
-  it("chỉ hỏi CLB Tuyển chọn, gắn khung giờ thấy được", async () => {
-    const { rest, goi } = gia({ ok: true, data: [{ club_id: "s1", opens_at: "a", closes_at: "b" }] });
-    const ds = await ganThuThach(rest, [sel, free]);
-    expect(goi).toEqual(["challenge?club_id=in.(s1)&select=club_id,opens_at,closes_at"]);
-    expect(ds[0].thuThach).toEqual({ opens_at: "a", closes_at: "b" });
-    expect(ds[1]).toBe(free);
-  });
-  it("không có CLB Tuyển chọn -> không gọi; lỗi đọc -> giữ nguyên danh sách", async () => {
-    const a = gia({ ok: true, data: [] });
-    expect(await ganThuThach(a.rest, [free])).toEqual([free]);
-    expect(a.goi).toEqual([]);
-    const b = gia({ ok: false, data: null });
-    expect(await ganThuThach(b.rest, [sel])).toEqual([sel]);
+describe("ganThuThach (khung giờ đọc kèm câu lạc bộ)", () => {
+  const gio = { opens_at: "a", closes_at: "b" };
+  it("chỉ gắn cho CLB Tuyển chọn thấy được khung giờ; bỏ trường thô", () => {
+    expect(ganThuThach([{ ...sel, challenge: gio }, { ...free, challenge: null }])).toEqual([{ ...sel, thuThach: gio }, free]);
+    expect(ganThuThach([{ ...sel, challenge: [gio] }])).toEqual([{ ...sel, thuThach: gio }]);
+    expect(ganThuThach([{ ...free, challenge: gio }, { ...sel, challenge: [] }])).toEqual([free, sel]);
+    expect(ganThuThach([sel, free])).toEqual([sel, free]);
   });
 });
 
