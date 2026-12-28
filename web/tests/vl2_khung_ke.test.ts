@@ -22,6 +22,9 @@ describe("VL2: khung kẻ của trang chủ", () => {
     for (const l of [".hero::before", "main:has(> .hero)::after"]) expect(css.slice(css.indexOf(`${l} {`)).split("}")[0]).toContain("pointer-events: none");
     expect(css).not.toMatch(/\.hero chu-n/);
   });
+  it("VL4 (Truong, 2026-12-28): các phần cách nhau bằng khoảng trống, không có đường kẻ ngang chạy hết trang", () => {
+    for (const f of ["globals.css", "ui.css", "vat_lieu.css", "khung_ke.css"]) expect(doc(`src/app/${f}`), f).not.toMatch(/\.aud( \+ \.aud)? \{[^}]*border/);
+  });
   it("chỉ dùng màu trong bộ token, không bóng, không góc bo mới", () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|oklch|box-shadow|border-radius: (?!0)/i);
   });

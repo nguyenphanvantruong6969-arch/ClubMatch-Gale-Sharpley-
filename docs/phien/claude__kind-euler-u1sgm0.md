@@ -13,5 +13,5 @@ VL1: Apple-style materials on the floating control layer and warm surfaces on pu
 - Portals keep the PM1 greys; only the top bar, menu and bottom bars change there.
 
 ## Next steps
-1. VL3 (benefit cards slide, `DaiThe.tsx`) and VL2 (home page in the layout of dub.co, `web/src/app/khung_ke.css`) is on the same PR #295; wait for CI.
+1. VL1, VL2, VL3 are merged (PR #295, 2026-12-28). VL4 (no lines across the home page between sections) is on its own PR; wait for CI, then merge only after Truong says yes.
 2. Merge only after Truong says yes in the session.
