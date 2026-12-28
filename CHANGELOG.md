@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-28 — QM1 (web, đo tải): thử quá sức bằng Locust trên máy cục bộ
+
+- Kịch bản Locust tăng dần số người, từ chối chạy với địa chỉ ngoài máy cục bộ; không đổi mã sản phẩm. Kết quả: `docs/ke_hoach/web/QM1_MO_RONG.md` mục 10.
+- `web/scripts/tai/{locustfile.py,do_locust.mjs,requirements-locust.txt}`.
+
 ## 2026-12-28 — QM5 (web): thu nhỏ ảnh trên máy học sinh
 
 - Ảnh bài nộp JPEG, WebP có cạnh dài trên 2560 điểm được thu nhỏ ngay trên máy trước khi tải lên. PNG, HEIC, video giữ nguyên; máy không xử lý được thì gửi bản gốc. Giới hạn 30 MB của tệp chọn giữ nguyên.
