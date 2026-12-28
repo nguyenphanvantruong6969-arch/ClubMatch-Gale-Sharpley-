@@ -225,7 +225,9 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
     let sach: Blob;
     try {
       const { goSieuDuLieu } = await import("@/lib/lam_bai/sieu_du_lieu");
-      sach = new Blob([goSieuDuLieu(f.type, new Uint8Array(await f.arrayBuffer())) as Uint8Array<ArrayBuffer>], { type: f.type });
+      const { thuNhoAnh } = await import("@/lib/lam_bai/thu_nho_anh");
+      const anh = await thuNhoAnh(f);   // QM5: ảnh lớn được thu nhỏ ngay trên máy, cùng kiểu tệp
+      sach = new Blob([goSieuDuLieu(f.type, new Uint8Array(await anh.arrayBuffer())) as Uint8Array<ArrayBuffer>], { type: f.type });
     } catch {
       return setTep({ s: "loi", ten: f.name, loi: { code: "tai_len_loi", params: {} } });
     }
