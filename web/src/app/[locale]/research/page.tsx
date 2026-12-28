@@ -27,7 +27,7 @@ export default function Page() {
   const m = useTranslations("meta");
   const refs = t.raw("refs.items") as string[];
   return (
-    <div className="wrap page">
+    <div className="wrap page trang-doc">
       <div className="page-head">
         <h1>{m.giu("/research.title")}</h1>
         <p className="lede">{t.giu("lede")}</p>

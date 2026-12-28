@@ -260,6 +260,11 @@ figures instead (not met yet: section 7, rule 7).
   Unitless line-height. `<meta name="text-scale" content="scale">` in the root layout.
 - **Room for the Marks (CHU1).** Large headings share `--lh-head` (1.25) and `--ls-head` (-0.02em): bold Vietnamese letters with stacked marks above a line with a dot below
   touch when the lines are tighter. Looser letters make more headings wrap. `web/tests/chu1_nhip_chu.test.ts` checks it.
+- **Type Follows the Purpose (CHU2).** One family; size, line height and ink change with what the reader does. `web/tests/chu2_chu_theo_muc_dich.test.ts` checks it.
+  - *Read* (how it works, FAQ, for schools, for students, security, research, privacy, terms; class `trang-doc`): from 48rem, 1.0625rem (`--fs-read`) at 1.7 (`--lh-read`). On phones Body stays,
+    because larger text makes the two languages differ in line count (BT11). The content is ink, not muted.
+  - *Look up* (`.table-wrap`): Body at 1.4 (`--lh-row`), so more rows fit and a wrapped name stays one block.
+  - *Do* (forms, portals): Body at 1.6. *One result*: Headline. *First look* (home): Display.
 - **Balance the Headline.** `text-wrap: balance` on h1–h3 without a visible box; never on `*`.
 
 ## 4. Elevation

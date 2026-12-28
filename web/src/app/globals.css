@@ -319,6 +319,12 @@
   .prose { display: grid; gap: var(--s-md); }
   .prose h2 { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; margin-block-start: var(--s-lg); }
   .prose ul { padding-inline-start: 1.25rem; display: grid; gap: var(--s-xs); max-width: var(--measure); }
+  /* CHU2: trang để đọc: nội dung chính dùng màu mực (luật H5). Cột rộng thì chữ lớn và thoáng dòng hơn trang thao tác; điện thoại giữ cỡ Body,
+     vì chữ lớn hơn làm câu tiếng Anh thêm dòng và để lại khoảng trống ở bản tiếng Việt (BT11). Phần chạy thử giữ cỡ riêng. */
+  .trang-doc :is(.faq-item p, .gt-ds p, .ledger dd) { color: var(--text); }
+  @media (min-width: 48rem) {
+    .trang-doc :is(.page-head > .lede, .prose p:not(.credit), .prose li, .flow-step > div > p, .flow-list, .faq-item p, .gt-ds p, .ledger dd, .plain-list, .refs, .section > p:not(.note)) { font-size: var(--fs-read); line-height: var(--lh-read); }
+  }
   .draft-banner {
     display: flex; gap: var(--s-sm); align-items: flex-start; padding: var(--s-sm) var(--s-md); border-radius: var(--r-md);
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border); margin-block-end: var(--s-lg);
@@ -763,7 +769,7 @@
   /* Danh sách hoặc bảng nằm cuối mục: bỏ đường kẻ cuối, mục sau đã có đường kẻ của nó. */
   .section > .notice-list:last-child, .section > .table-wrap:last-child, .section > .hang-ds:last-child, .section > :is(.list-rows, .term-list, .club-rows, .invite-list):last-child, .portal > .notice-list:has(+ .section) { border-block-end: 0; }
   .table-wrap table { border-collapse: collapse; inline-size: 100%; font-size: var(--fs-body); }
-  .table-wrap th, .table-wrap td { padding: var(--s-2xs) var(--s-sm); border-block-end: 1px solid var(--border); text-align: start; }
+  .table-wrap th, .table-wrap td { line-height: var(--lh-row); padding: var(--s-2xs) var(--s-sm); border-block-end: 1px solid var(--border); text-align: start; }
   .table-wrap th:first-child, .table-wrap td:first-child { padding-inline-start: var(--s-xs); }
   .table-wrap th:last-child, .table-wrap td:last-child { padding-inline-end: var(--s-xs); }
   .table-wrap tbody tr:last-child > * { border-block-end: 0; }

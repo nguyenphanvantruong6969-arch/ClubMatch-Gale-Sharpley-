@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 — CHU2 (web): kiểu chữ theo mục đích của trang
+
+- Trang để đọc (cách hoạt động, hỏi đáp, dành cho trường, dành cho học sinh, an toàn, nghiên cứu, quyền riêng tư, điều khoản): từ 768px trở lên chữ 17px, giãn dòng 1.7; điện thoại giữ 16px. Câu trả lời và phần giải thích dùng màu mực chính.
+- Bảng: giãn dòng 1.4, thấp hơn khoảng 8 đến 10 %. Trang thao tác giữ nguyên. Vẫn một họ chữ.
+- `web/src/app/{tokens,globals}.css`, `web/src/components/ProsePage.tsx`, `web/src/components/trang/TrangGioiThieu.tsx`, `web/src/app/[locale]/{how-it-works,faq,research}/page.tsx`, `DESIGN.md` mục 3.
+- Tests: `web/tests/chu2_chu_theo_muc_dich.test.ts`.
+
 ## 2026-12-28 — CHU1 đợt 1 (web): nhịp chữ theo báo cáo typography
 
 - Đoạn văn hẹp lại (`--measure` 68ch thành 54ch, khoảng 73 ký tự). Tiêu đề lớn dùng chung giãn dòng 1.25 và giãn chữ -0.02em để dấu tiếng Việt hai dòng không chạm nhau. Tên trong danh sách giãn dòng 1.3. Chữ nhấn đậm 600, đầu bảng 500.

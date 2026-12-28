@@ -13,7 +13,7 @@ export default function ProsePage({ ns }: { ns: "privacy" | "terms" }) {
   const sections = t.raw("sections") as Section[];
   const kia = t.rawKia("sections") as Section[] | undefined;
   return (
-    <div className="wrap page">
+    <div className="wrap page trang-doc">
       <div className="page-head">
         <h1>{m.giu(`/${ns}.title`)}</h1>
         <p className="lede">{t.giu("lede")}</p>
