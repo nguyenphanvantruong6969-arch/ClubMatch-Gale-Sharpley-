@@ -2,6 +2,7 @@
  * Đọc/ghi dữ liệu học kỳ qua `Rest` (RLS quyết quyền) và các hàm THUẦN dựng dữ liệu hiển thị / xuất.
  * Không có thao tác nào ở đây bỏ qua RLS; mọi chuyển giai đoạn đi qua hàm SQL `chuyen_giai_doan`.
  */
+import { cache } from "react";
 import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import type { GiaiDoan, LoaiClb } from "./giai_doan";
 import { GIAI_DOAN } from "./giai_doan";
@@ -35,10 +36,11 @@ export interface ThanhVienGv { user_id: string; name: string }
 
 const sach = (s: string) => encodeURIComponent(s);
 
-export async function docOrg(rest: Rest, slug: string): Promise<Kq<Org | null>> {
+/** QM1-c: khung và trang cùng hỏi một trường thì chỉ một lời gọi (khoá: cùng máy khách `layPhien` và cùng slug). */
+export const docOrg = cache(async (rest: Rest, slug: string): Promise<Kq<Org | null>> => {
   const r = await rest.select<Org>("organization", `slug=eq.${sach(slug)}&select=id,name,slug,status&limit=1`);
   return r.ok ? { ok: true, data: r.data?.[0] ?? null, errors: [] } : { ok: false, data: null, errors: r.errors };
-}
+});
 
 export const docDanhSachHocKy = (rest: Rest, orgId: string) =>
   rest.select<HocKy>("term", `org_id=eq.${orgId}&select=id,org_id,name,phase,opens_at,closes_at,copied_from&order=created_at.desc`);

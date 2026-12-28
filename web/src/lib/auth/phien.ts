@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cauHinhTuMoiTruong, Rest } from "../db/rest";
 import { layJwt } from "./token";
 import { goiCoNhatKy } from "../bao_mat/goi_co_nhat_ky";
@@ -33,11 +34,12 @@ export function emailTrongToken(token: string): string {
 
 export type Phien = { rest: Rest; token: string; uid: string } | { loi: "chuaCauHinh" | "canDangNhap" };
 
-export async function layPhien(): Promise<Phien> {
+/** QM1-c: một lần mỗi lượt dựng trang (React `cache`), để khung và trang dùng chung một máy khách Data API. */
+export const layPhien = cache(async (): Promise<Phien> => {
   const cfg = cauHinhTuMoiTruong();
   if (!cfg) return { loi: "chuaCauHinh" };
   const token = await layToken();
   const uid = token ? idNguoiDung(token) : null;
   if (!token || !uid) return { loi: "canDangNhap" };
   return { rest: new Rest(cfg, token, goiCoNhatKy()), token, uid };
-}
+});

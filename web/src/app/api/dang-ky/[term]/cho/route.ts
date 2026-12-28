@@ -10,7 +10,7 @@ const loi = (status: number, code: string, params: Loi["params"] = {}) =>
   Response.json({ ok: false, data: null, errors: [{ code, params }] }, { status });
 
 /**
- * Bộ đếm chỗ cho học sinh: chỉ SỐ ĐẾM (`club_demand`), không có dòng học sinh. Màn hình gọi mỗi 15 giây (không Realtime).
+ * Bộ đếm chỗ cho học sinh: chỉ SỐ ĐẾM (`club_demand`), không có dòng học sinh. Màn hình gọi mỗi 30 giây (không Realtime).
  * `private, max-age=10`: trình duyệt dùng lại trong 10 giây, nên gọi dồn không đè lên cơ sở dữ liệu.
  */
 export async function GET(_req: Request, ctx: { params: Promise<{ term: string }> }) {

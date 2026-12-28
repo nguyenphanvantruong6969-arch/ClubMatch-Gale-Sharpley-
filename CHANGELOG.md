@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-28 — QM1-c (web): bớt lời gọi lặp
+
+- Trong một lượt dựng trang, phiên, người đang đăng nhập và trường chỉ đọc một lần (React `cache`, không dùng chung giữa các yêu cầu). Khung và trang của cổng học sinh trước đây mỗi bên hỏi trường một lần.
+- Trình duyệt giữ `logo.svg` 7 ngày như biểu tượng ứng dụng.
+- Bộ đếm chỗ của học sinh hỏi mỗi 30 giây thay vì 15: giảm khoảng một nửa số lần hỏi, số chỗ trên màn hình có thể cũ hơn.
+- `web/src/lib/auth/{phien,session}.ts`, `web/src/lib/hoc_ky/{du_lieu,phieu_dang_ky}.ts`, `web/next.config.ts`.
+- Tests: `web/tests/qm1c_cache.test.ts`.
+
 ## 2026-12-28 — QM4 (web, CSDL): các bảng lớn không còn kiểm quyền trên từng dòng
 
 - Policy đọc của `answer`, `attempt`, `score`, `attendance_mark`, `attendance_session`, `allocation_result`, `round2_preference`, `placement_change`, `seat_offer`, `appeal`, `audit_log` tính quyền một lần mỗi câu lệnh. Ai đọc được gì giữ nguyên.
