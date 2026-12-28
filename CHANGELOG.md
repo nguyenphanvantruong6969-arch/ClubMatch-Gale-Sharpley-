@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 — QM1-a (web, đo tải): kịch bản bộ đếm chỗ
+
+- Thêm kịch bản đo bộ đếm chỗ 50, 200, 800 học sinh mô phỏng trên máy cục bộ; không đổi mã sản phẩm.
+- Kết quả và quyết định chưa làm cache máy chủ: `docs/ke_hoach/web/QM1_MO_RONG.md` mục 8.
+- `web/scripts/tai/do_bo_dem.mjs`, `web/scripts/tai/chay.sh`.
+
 ## 2026-12-28 — QM1-c (web): bớt lời gọi lặp
 
 - Trong một lượt dựng trang, phiên, người đang đăng nhập và trường chỉ đọc một lần (React `cache`, không dùng chung giữa các yêu cầu). Khung và trang của cổng học sinh trước đây mỗi bên hỏi trường một lần.

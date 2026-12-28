@@ -3,6 +3,7 @@
 #   bash scripts/tai/chay.sh            đo với bản dựng đang có trong .next
 #   BUILD=1 bash scripts/tai/chay.sh    build lại trước
 #   TRE_MS=15 bash scripts/tai/chay.sh  cộng 15 ms vào mỗi lời gọi Data API
+#   KICH_BAN=do_bo_dem ...              QM1-a: chỉ đo bộ đếm chỗ
 #   GIU=1 ...                           giữ Postgres lại (để EXPLAIN), in cách kết nối
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -26,5 +27,5 @@ docker run -d --name "$CT" --network host -e PGRST_DB_URI=postgres://authenticat
   -e PGRST_DB_POOL=10 -e PGRST_SERVER_PORT=55433 postgrest/postgrest:v12.2.3 >/dev/null
 for _ in $(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:55433/ && break; sleep 0.5; done
 [ -z "${BUILD:-}" ] || npx next build >/dev/null
-node scripts/tai/do_tai.mjs
+node "scripts/tai/${KICH_BAN:-do_tai}.mjs"
 [ -z "${GIU:-}" ] || echo "Postgres còn chạy: psql -h 127.0.0.1 -p 55432 -U postgres tai   (thư mục $D)"
