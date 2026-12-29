@@ -7,6 +7,7 @@ import { useTranslations } from "@/i18n/dich";
 import { Fragment, useId, useRef } from "react";
 import type { ClbDangKy } from "@/lib/hoc_ky/phieu_dang_ky";
 import { chiTietClb } from "@/lib/dang_ky/chi_tiet";
+import { datGocMo } from "@/lib/giao_dien/mo_tu_nut";
 import { laChuDe } from "@/lib/xem_truoc/chu_de";
 
 /** `xemTruoc`: trang đọc trước, không có lựa chọn để nói tới giờ thử thách; dòng số chỗ do nơi gọi đưa vào (null thì ẩn). */
@@ -23,6 +24,7 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
     const d = hop.current;
     if (!d || d.open) return;
     d.showModal();
+    if (nut.current) datGocMo(d, nut.current);
     // Mở ở đầu nội dung: showModal tự đưa tiêu điểm tới nút Đóng ở cuối và cuộn xuống đó.
     tieuDe.current?.focus({ preventScroll: true });
     d.scrollTop = 0;

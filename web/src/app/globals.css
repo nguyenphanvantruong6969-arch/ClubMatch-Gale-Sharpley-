@@ -947,12 +947,14 @@
   @media (min-width: 64rem) { .reg-xep.co-huy-chuong { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: var(--s-xl); } }
   .tile-more { justify-self: end; font-size: var(--fs-label); font-weight: 600; }
   .sheet { margin: auto; inline-size: min(32rem, calc(100vw - 2 * var(--gutter))); max-block-size: calc(100dvh - 2 * var(--gutter)); padding: 0; color: var(--text); background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-lift); }
-  .sheet::backdrop { background: var(--scrim); }
+  .sheet::backdrop { background: var(--scrim-dam); }
+  html:has(.sheet[open]) { overflow: hidden; }
   .sheet-body { display: grid; gap: var(--s-sm); padding: var(--s-md); overflow-wrap: anywhere; }
   .sheet-title { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .sheet-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2xs) var(--s-sm); margin: 0; }
   @media (min-width: 30rem) { .sheet-facts { grid-template-columns: auto minmax(0, 1fr); } }
-  .sheet-facts dt { color: var(--text-2); font-size: var(--fs-label); }
+  /* MN3 (Truong, 2026-12-29: "làm bolded mấy cái chữ quan trọng"): loại câu lạc bộ và tên từng dữ kiện đậm, giá trị chữ thường. */
+  .sheet-facts dt, .sheet-body .chip { color: var(--text); font-size: var(--fs-label); font-weight: 700; }
   .sheet-facts dd { margin: 0; font-feature-settings: "tnum" 1, "lnum" 1; }
   .seat { display: grid; gap: var(--s-2xs); }
   .seat-text { font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; color: var(--text-2); }
