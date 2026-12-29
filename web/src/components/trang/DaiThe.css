@@ -1,6 +1,8 @@
 /* VL3: dải thẻ trượt ngang ở trang chủ. Thẻ kế tiếp luôn lộ một phần để thấy là còn nữa. */
 @layer components {
   /* --dt-mep: bề rộng mép mờ, cũng là chỗ thẻ dừng, nên thẻ đang đọc không bao giờ nằm dưới lớp mờ. */
+  /* Nằm trong lưới (mục của trang Cách hoạt động) thì dải trượt không được đẩy cột rộng ra. */
+  .dt { min-inline-size: 0; }
   .dt-khung { position: relative; --dt-mep: 2.25rem; }
   .dt-dai {
     list-style: none; margin: 0; padding: var(--s-lg) var(--gutter); display: flex; gap: var(--s-md);

@@ -82,8 +82,8 @@ describe("BT1 hình trên trang", () => {
     expect(coHinhChuDe([null, "toan"])).toBe(true);
   });
 
-  it("trang chủ: mỗi câu lạc bộ thử có hình riêng, dựng ở máy chủ nên gói của phần thử không mang cả bộ hình", () => {
-    const trang = doc("src/app/[locale]/page.tsx"), thu = doc("src/components/trang/HocSinhDemo.tsx");
+  it("trang Chạy thử (TD3): mỗi câu lạc bộ thử có hình riêng, dựng ở máy chủ nên gói của phần thử không mang cả bộ hình", () => {
+    const trang = doc("src/app/[locale]/demo/page.tsx"), thu = doc("src/components/trang/HocSinhDemo.tsx");
     const cap = [...trang.matchAll(/(\w+): <HinhChuDe chuDe="(\w+)" \/>/g)].map((m) => [m[1], m[2]]);
     expect(cap.map(([id]) => id).sort()).toEqual(SCENARIOS.find((s) => s.id === "co-ban")!.clubs.map((c) => c.id).sort());
     for (const [, ma] of cap) expect(laChuDe(ma)).toBe(true);

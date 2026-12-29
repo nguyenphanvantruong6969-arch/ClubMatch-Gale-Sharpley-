@@ -32,7 +32,8 @@
     "qtThanhVien": "Members",
     "qtNhatKy": "Log",
     "qtThoaThuan": "Agreement",
-    "qtPasskey": "Two-step"
+    "qtPasskey": "Two-step",
+    "signUp": "Sign up"
   },
   "lang": {
     "label": "Language",
@@ -184,8 +185,7 @@
   "home": {
     "hero": {
       "title": "Club sign-up without the rush.",
-      "lede": "Apply any time before the deadline, with equal treatment. Everyone can see why.",
-      "ctaDemo": "Try it, no account needed",
+      "lede": "ClubMatch places students into school clubs by their ranked choices and shows why.",
       "useCode": "Sign in with a personal code"
     },
     "logoLon": {
@@ -241,31 +241,6 @@
       "b": "Chess",
       "c": "Drama"
     },
-    "people": {
-      "title": "A way in for everyone",
-      "rows": {
-        "teacher": {
-          "name": "Club teachers",
-          "text": "Grade challenges, see your list, take attendance.",
-          "link": "Sign in"
-        },
-        "student": {
-          "name": "Students",
-          "text": "Rank clubs, take the challenge, see your result.",
-          "link": "Sign in with a personal code"
-        },
-        "parent": {
-          "name": "Parents",
-          "text": "See the student's club and attendance.",
-          "link": "Parent page"
-        }
-      }
-    },
-    "cta": {
-      "title": "Use ClubMatch for next term's clubs",
-      "body": "Send your school's details. Once approved, sign the data agreement and open your first term.",
-      "button": "Register a new school"
-    },
     "thu": {
       "title": "Try it as a student",
       "body": "Submit and see why."
@@ -273,12 +248,40 @@
     "truong": {
       "title": "Try a whole school",
       "body": "This is a simulated school. Each column is a club and each dot is a student.",
-      "how": "Read how it works",
-      "more": "Change scores and choices"
+      "how": "Read how it works"
     },
     "phone": {
       "title": "Try it as a teacher",
       "body": "Tap a name to see why."
+    },
+    "vai": {
+      "hs": {
+        "ten": "Students",
+        "loi": "Early or late makes no difference.",
+        "text": "Enter with a personal code to rank clubs and see the result with its reason.",
+        "anh": "A phone showing the club a student was placed in and why."
+      },
+      "truong": {
+        "ten": "Schools",
+        "loi": "The same data gives the same result.",
+        "text": "Track forms by class and place students once the deadline has passed.",
+        "anh": "A laptop and a phone showing club placement and form progress."
+      },
+      "gv": {
+        "ten": "Teachers",
+        "loi": "Attendance right on the phone.",
+        "text": "See the clubs in charge and record attendance after each session.",
+        "anh": "A phone showing the attendance sheet of one club."
+      },
+      "ph": {
+        "ten": "Parents",
+        "loi": "Follow the club and attendance.",
+        "text": "Link with a code made by the student to see results for each session.",
+        "anh": "A phone showing a student's clubs and sessions attended."
+      },
+      "ghiChu": "Screenshots show simulated data.",
+      "thu": "Try it without an account",
+      "moi": "Ready to explore?"
     }
   },
   "sample": {
@@ -1913,7 +1916,11 @@
       "phu-huynh": "Sign in to open the parent page, then enter the code the student created."
     },
     "doiEmail": "Change email or resend the code",
-    "emailViDu": "Example: name@school.edu.vn"
+    "emailViDu": "Example: name@school.edu.vn",
+    "moi": {
+      "title": "Sign up",
+      "lede": "Enter an email to get a 6-digit code. The account is created once the code is confirmed."
+    }
   },
   "errors": {
     "auth": {
@@ -4292,8 +4299,8 @@
       "cotNhanh": "Fastest wins",
       "clubmatch": "ClubMatch",
       "dau": {
-        "nhanh": "An scored 9 on the test but applied late, so Robotics is full.",
-        "clubmatch": "An gets into Robotics on score, not on timing."
+        "nhanh": "Alex scored 9 on the test but applied late, so Robotics is full.",
+        "clubmatch": "Alex gets into Robotics on score, not on timing."
       },
       "doi": "{n, plural, =0 {Nobody changes club.} one {# student changes club, only because the timing changed.} other {# students change club, only because the timing changed.}}",
       "mau": "Same eight students, same choices. Only the timing differs.",

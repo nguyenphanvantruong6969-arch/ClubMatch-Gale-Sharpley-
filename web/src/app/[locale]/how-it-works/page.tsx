@@ -1,6 +1,8 @@
 import { useTranslations } from "@/i18n/dich";
 import { getLocale } from "next-intl/server";
 import TinNhanKhach from "@/components/TinNhanKhach";
+import DaiHinh from "@/components/trang/DaiHinh";
+import LoiIch from "@/components/trang/LoiIch";
 import { ClbLazy, SoSanhLazy } from "@/components/trang/MoPhongLazy";
 import XemTruocSanPham from "@/components/trang/XemTruocSanPham";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
@@ -34,6 +36,7 @@ function StepOneDetail() {
 export default function Page() {
   const t = useTranslations("how");
   const m = useTranslations("meta");
+  const h = useTranslations("home.loiIch");
   return (
     <div className="wrap page trang-doc">
       <div className="page-head">
@@ -65,6 +68,12 @@ export default function Page() {
         <TinNhanKhach ns={NS_TRANG.moPhong}>
           <SoSanhLazy />
         </TinNhanKhach>
+      </section>
+      {/* TD3: thẻ lợi ích chuyển từ trang đầu sang đây. */}
+      <section className="section" aria-labelledby="loi-h">
+        <h2 id="loi-h">{h.giu("title")}</h2>
+        <LoiIch />
+        <DaiHinh />
       </section>
       <section className="section example">
         <div>

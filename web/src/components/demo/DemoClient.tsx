@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale } from "next-intl";
 import ChuHinh from "@/components/ChuHinh";
 import { useTranslations } from "@/i18n/dich";
 import { runDemo, type DemoEvent, type DemoStudent } from "@/lib/demo/engine";
 import { SCENARIOS } from "@/lib/demo/scenarios";
+import { tenDemo } from "@/lib/demo/ten";
 import { viewAt } from "@/lib/demo/view";
 
 const SPEEDS = { slow: 1500, normal: 800, fast: 350 } as const;
@@ -19,6 +21,7 @@ const clone = (s: DemoStudent[]): DemoStudent[] => s.map((x) => ({ ...x, prefs: 
 
 export default function DemoClient() {
   const t = useTranslations("demo");
+  const locale = useLocale();
   const [idx, setIdx] = useState(0);
   const preset = SCENARIOS[idx];
   const [students, setStudents] = useState<DemoStudent[]>(() => clone(SCENARIOS[0].students));
@@ -90,20 +93,20 @@ export default function DemoClient() {
     const prefs = s.prefs.map((p) => ({ ...p }));
     [prefs[from], prefs[to]] = [prefs[to], prefs[from]];
     change(students.map((x) => (x.id === sid ? { ...x, prefs } : x)));
-    setMoved(t("edit.moved", { club: t(`clubs.${prefs[to].club}`), student: s.name, pos: to + 1, total: prefs.length }));
+    setMoved(t("edit.moved", { club: t(`clubs.${prefs[to].club}`), student: tenDemo(s.name, locale), pos: to + 1, total: prefs.length }));
   }
 
-  const name = (sid: string) => students.find((s) => s.id === sid)!.name;
-  const text = (e: DemoEvent, dich: (k: string, v?: Record<string, string | number>) => string): string => {
+  const name = (sid: string, l: string) => tenDemo(students.find((s) => s.id === sid)!.name, l);
+  const text = (e: DemoEvent, dich: (k: string, v?: Record<string, string | number>) => string, l: string): string => {
     const club = "club" in e ? dich(`clubs.${e.club}`) : "";
     switch (e.kind) {
-      case "propose": return dich("events.propose", { round: e.round, student: name(e.student), club });
-      case "hold": return dich("events.hold", { round: e.round, student: name(e.student), club });
-      case "reject": return dich(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student), club, reason: dich(`reason.${e.reason}`) });
-      case "out": return dich("events.out", { round: e.round, student: name(e.student) });
+      case "propose": return dich("events.propose", { round: e.round, student: name(e.student, l), club });
+      case "hold": return dich("events.hold", { round: e.round, student: name(e.student, l), club });
+      case "reject": return dich(e.bumped ? "events.bumped" : "events.reject", { round: e.round, student: name(e.student, l), club, reason: dich(`reason.${e.reason}`) });
+      case "out": return dich("events.out", { round: e.round, student: name(e.student, l) });
     }
   };
-  const now = t.ghep((t) => step === 0 ? t("now.start") : done ? `${text(result.events[step - 1], t)} ${t("now.done")}` : text(result.events[step - 1], t));
+  const now = t.ghep((t, l) => step === 0 ? t("now.start") : done ? `${text(result.events[step - 1], t, l)} ${t("now.done")}` : text(result.events[step - 1], t, l));
 
   const H = Math.max(students.length * PITCH + 16, clubs.length * 96);
   const yStudent = (i: number) => 16 + i * PITCH + PITCH / 2 - 6;
@@ -151,7 +154,7 @@ export default function DemoClient() {
           </label>
         </div>
         <div className="demo-stage">
-          <svg viewBox={`0 0 360 ${H}`} role="img" aria-label={t("stageLabel")} aria-describedby="stage-desc">
+          <svg viewBox={`-14 0 374 ${H}`} role="img" aria-label={t("stageLabel")} aria-describedby="stage-desc">
             {students.map((s, i) => {
               const v = view.students[s.id];
               const y = yStudent(i);
@@ -171,9 +174,7 @@ export default function DemoClient() {
                     />
                   )}
                   <circle className={`dd dd-${v.state}`} cx={DOT_X} cy={y} r={6} />
-                  <text className="dn" x={DOT_X - 12} y={y + 5} textAnchor="end">
-                    {s.name}
-                  </text>
+                  <ChuHinh className="dn" x={DOT_X - 12} y={y + 5} textAnchor="end" f={(l) => tenDemo(s.name, l)} />
                 </g>
               );
             })}
@@ -212,7 +213,7 @@ export default function DemoClient() {
           <ol ref={logRef} className="demo-log" tabIndex={0} aria-label={t("logLabel")}>
             {result.events.slice(0, step).map((e, i) => (
               <li key={i} aria-current={i === step - 1 ? "step" : undefined} className={i === step - 1 ? "is-now" : undefined}>
-                {t.ghep((t) => text(e, t))}
+                {t.ghep((t, l) => text(e, t, l))}
               </li>
             ))}
           </ol>
@@ -243,7 +244,7 @@ export default function DemoClient() {
               const club = result.assignment[s.id];
               return (
                 <li key={s.id}>
-                  <span className="demo-r-name">{s.name}</span>
+                  <span className="demo-r-name">{t.ghep((_, l) => tenDemo(s.name, l))}</span>
                   {club ? (
                     <>
                       <span>{t.giu(`clubs.${club}`)}</span>
@@ -269,7 +270,7 @@ export default function DemoClient() {
           {students.map((s) => (
             <li key={s.id} className="demo-edit-row">
               <div className="demo-edit-head">
-                <strong>{s.name}</strong>
+                <strong>{t.ghep((_, l) => tenDemo(s.name, l))}</strong>
                 <span className="stub">
                   <span>{t.giu("edit.lottery")}</span> <span className="stub-num num">{s.lottery}</span>
                 </span>
@@ -298,12 +299,12 @@ export default function DemoClient() {
                           />
                         </label>
                       )}
-                      <button type="button" className="icon-btn" onClick={() => move(s.id, i, -1)} disabled={i === 0} aria-label={t("edit.up", { club, student: s.name })}>
+                      <button type="button" className="icon-btn" onClick={() => move(s.id, i, -1)} disabled={i === 0} aria-label={t("edit.up", { club, student: tenDemo(s.name, locale) })}>
                         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
                           <path d="M5 12l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
                       </button>
-                      <button type="button" className="icon-btn" onClick={() => move(s.id, i, 1)} disabled={i === s.prefs.length - 1} aria-label={t("edit.down", { club, student: s.name })}>
+                      <button type="button" className="icon-btn" onClick={() => move(s.id, i, 1)} disabled={i === s.prefs.length - 1} aria-label={t("edit.down", { club, student: tenDemo(s.name, locale) })}>
                         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
                           <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>

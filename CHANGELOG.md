@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 2026-12-29 — TD3 (web): trang đầu tối giản theo ô sản phẩm, có tab Đăng ký
+
+- Theo Truong: trang đầu còn phần mở đầu với một nút và bốn ô lớn theo vai (Học sinh, Nhà trường, Giáo viên, Phụ huynh), mỗi ô có máy xếp quạt hiện màn hình thật (dữ liệu mô phỏng), theo kiểu ô sản phẩm của apple.com/vn.
+- Bỏ mục "Lối vào cho từng người", mục đăng ký trường và hai liên kết dưới nút mở đầu.
+- Ba phần tự thử chuyển sang trang Chạy thử; thẻ lợi ích chuyển sang trang Cách hoạt động.
+- Đầu trang có thêm "Đăng ký"; trang đăng nhập có hai mục Đăng nhập và Đăng ký (cùng biểu mẫu, tài khoản được tạo ở lần xác nhận mã đầu tiên).
+- Ảnh màn hình bản tiếng Anh dùng cả dữ liệu mẫu tiếng Anh (tên câu lạc bộ, học sinh, buổi).
+- Cuối trang đầu có lời mời "Đã sẵn sàng khám phá?" và nút sang trang Chạy thử. Logo lớn nằm cùng nền với lời mở đầu (bỏ dải nền và đường kẻ riêng); màn rộng thì lời bên trái, logo bên phải (`khung_ke.css`).
+- `web/src/components/trang/{VaiTro.tsx,VaiTro.css}` (mới, thay `CachDung.tsx`), `web/src/app/[locale]/{page,demo/page,how-it-works/page,sign-in/page}.tsx`, `web/src/components/TaiKhoanNav.tsx`, `web/src/app/{globals,khung_ke,tokens}.css`, `web/messages/{vi,en}.json`, `web/scripts/{chup-anh-san-pham,anh_du_lieu_en}.mjs`, `web/public/anh-*.png`, `web/scripts/kiem-trang-cong.mjs`.
+- Sửa theo phép kiểm trình duyệt: dải thẻ ở trang Cách hoạt động không còn đẩy trang rộng ra (`DaiThe.css`); nhãn hai mục đăng nhập giữ chỗ cho cả hai ngôn ngữ; `kiem-doi-ngon-ngu.mjs` chờ hình cả trường hiện rồi mới so chữ, `do-muot-ngon-ngu.mjs` chỉ tính thứ mới mờ sau các lượt bấm.
+- Tests: `web/tests/{px9_trang_chu,px5_mo_phong,bt1_chu_de,vl2_khung_ke}.test.ts` khoá bố cục mới thay bố cục cũ.
+
+## 2026-12-29 — TD2 (web): trang đầu nói ClubMatch là gì và cách dùng, có ảnh sản phẩm
+
+- Theo phản hồi của một người dùng thật: câu mở đầu nói rõ ClubMatch làm gì, thêm liên kết "Xem cách dùng".
+- Mục mới "Dùng ClubMatch qua bốn bước" theo kiểu ô sản phẩm: mỗi ô một lợi thế, một câu cách dùng và ảnh chụp màn hình thật (dữ liệu mô phỏng) trong khung điện thoại hoặc máy tính vẽ sẵn. Ảnh đổi theo VI / EN.
+- Thẻ câu lạc bộ trong phiếu đăng ký: "30 chỗ, Đông" dùng dấu phẩy thay dấu chấm giữa.
+- `web/src/components/trang/CachDung.tsx` (mới), `web/scripts/chup-anh-san-pham.mjs` (mới, chụp lại ảnh), `web/public/anh-*.png` (mới), `web/src/app/[locale]/page.tsx`, `globals.css`, `web/messages/{vi,en}.json`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/scripts/soi/d_hs.render.ts`.
+- Tests: bộ test web sẵn có và các phép đo trình duyệt của CI.
+
+## 2026-12-29 — TD1 (web): tên học sinh mẫu đổi theo ngôn ngữ
+
+- Bản tiếng Anh của trang đầu, trang Cách hoạt động và trang Demo dùng tên tiếng Anh: Alex, Ben, Chloe, Daniel, Emma, Finn, Grace, Henry (tiếp Isla, Jack, Kate, Leo, Mia, Noah). Bản tiếng Việt giữ nguyên. Dữ liệu mẫu của kiosk và kết quả xếp không đổi.
+- `web/src/lib/demo/ten.ts` (mới), `web/src/components/trang/{demo_chung,ThayCoDemo,ClbDemo,SoSanhDemo,HocSinhDemo}.tsx`, `web/src/components/demo/DemoClient.tsx`, `web/messages/en.json`.
+- Tests: `web/tests/px5_mo_phong.test.ts`.
+
 ## 2026-12-29 — SK1 (web): khung chờ trùng với nội dung sắp hiện
 
 - Khung chờ của 63 trang trong cổng nay rút từ chính trang thật: cùng thẻ, cùng lớp CSS, chữ thay bằng vạch dài tương đương. Trước đây 63 trang dùng chung 8 hình vẽ tay.

@@ -412,16 +412,14 @@
   .hero-copy { display: grid; gap: var(--s-lg); align-content: start; }
   .hero-copy .lede { font-size: clamp(var(--fs-figure), 1rem + 0.4vw, var(--fs-title)); color: var(--text-2); max-width: 46ch; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); }
-  .hero-ways { display: flex; flex-wrap: wrap; gap: var(--s-xs) var(--s-lg); color: var(--text-2); font-size: var(--fs-label); font-weight: 500; }
   /* UX1: liên kết đứng riêng ở lối vào cao bằng nút, dễ chạm bằng ngón tay. */
-  .hero-ways a, .auth-page p > a { display: inline-flex; align-items: center; min-block-size: var(--tap); }
+  .auth-page p > a { display: inline-flex; align-items: center; min-block-size: var(--tap); }
   @media (max-width: 29.99rem) { .hero-actions .btn { flex: 1 1 100%; } }
   .hero .logo-lon { margin-inline: auto; }
   @media (min-width: 48rem) {
     .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-xl); }
     .hero h1 { grid-column: 1 / -1; }
     .hero .logo-lon { grid-area: 2 / 2 / span 2; }
-    .hero-ways { align-content: start; }
   }
   /* Cột chữ rộng vừa hai dòng tiêu đề; hình lấy phần còn lại và lấn ra lề phải, không bao giờ quá mép màn hình. */
   @media (min-width: 72rem) {
@@ -447,7 +445,7 @@
 
   /* ---------- Home sections: each audience has its own layout ---------- */
   .aud { padding-block: var(--s-2xl); }
-  .aud-grid > div:first-child > p, .truong-grid > p, .cta-grid p, .check-row > span:not(.check-name) { color: var(--text-2); }
+  .aud-grid > div:first-child > p, .truong-grid > p, .check-row > span:not(.check-name) { color: var(--text-2); }
   .aud h2 { font-size: var(--fs-page); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 700; margin-block: var(--s-2xs) var(--s-sm); }
   .aud-grid { display: grid; gap: var(--s-xl); }
   .aud-grid > div:first-child { display: grid; gap: var(--s-sm); align-content: start; }
@@ -474,9 +472,6 @@
     .check-row > a { justify-self: end; text-align: end; }
     .check-row > a > chu-n { justify-items: end; text-align: end; }
   }
-  .cta-grid { display: grid; gap: var(--s-md); align-items: center; }
-  .cta-grid div { display: grid; gap: var(--s-xs); }
-  @media (min-width: 52rem) { .cta-grid { grid-template-columns: minmax(0, 1fr) auto; } }
 
   /* ---------- How it works ---------- */
   .flow { list-style: none; padding: 0; margin: 0; display: grid; }

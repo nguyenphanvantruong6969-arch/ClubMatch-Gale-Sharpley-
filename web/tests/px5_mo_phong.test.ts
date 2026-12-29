@@ -10,6 +10,7 @@ import { order, runDemo } from "../src/lib/demo/engine";
 import { aiNhanhThiDuoc, THU_TU } from "../src/lib/demo/nhanh_tay";
 import { SCENARIOS } from "../src/lib/demo/scenarios";
 import { dungKhung } from "../src/lib/demo/khung";
+import { tenDemo } from "../src/lib/demo/ten";
 import { viewAt } from "../src/lib/demo/view";
 import { groupByRound } from "../src/lib/demo/vong";
 
@@ -35,7 +36,7 @@ describe("PX5 groupByRound", () => {
 const DEMO = ["HocSinhDemo", "SoSanhDemo", "ThayCoDemo", "ClbDemo", "CaTruongDemo"];
 describe("PX12 landing wiring", () => {
   it("pages do not import the engine or fixtures directly, each demo is its own chunk", () => {
-    for (const f of ["page.tsx", "how-it-works/page.tsx"]) {
+    for (const f of ["demo/page.tsx", "how-it-works/page.tsx"]) {
       const page = read(`src/app/[locale]/${f}`);
       expect(page).toContain("MoPhongLazy");
       expect(page).not.toMatch(/lib\/demo\//);
@@ -264,5 +265,21 @@ describe("PX5 messages", () => {
     const b = keys((en as Record<string, unknown>).px5).sort();
     expect(a.length).toBeGreaterThan(8);
     expect(a).toEqual(b);
+  });
+});
+
+// TD1 (Truong, 2026-12-29): đổi sang tiếng Anh thì tên học sinh mẫu cũng là tên tiếng Anh.
+describe("TD1 tên học sinh mẫu theo ngôn ngữ", () => {
+  it("mọi học sinh trong ba tình huống có tên tiếng Anh riêng; tiếng Việt giữ nguyên", () => {
+    for (const sc of SCENARIOS) {
+      const en = sc.students.map((s) => tenDemo(s.name, "en"));
+      expect(new Set(en).size).toBe(sc.students.length);
+      for (const [i, s] of sc.students.entries()) {
+        expect(en[i]).not.toBe(s.name);
+        expect(tenDemo(s.name, "vi")).toBe(s.name);
+      }
+    }
+    expect(SCENARIOS[0].students.map((s) => tenDemo(s.name, "en"))).toEqual(["Alex", "Ben", "Chloe", "Daniel", "Emma", "Finn", "Grace", "Henry"]);
+    expect(tenDemo("You", "en")).toBe("You");
   });
 });

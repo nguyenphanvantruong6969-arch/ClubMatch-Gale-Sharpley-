@@ -5,6 +5,7 @@ import { useTranslations } from "@/i18n/dich";
 import type { DemoClub, DemoStudent } from "@/lib/demo/engine";
 import type { Chang } from "@/lib/demo/duong_di";
 import { SCENARIOS } from "@/lib/demo/scenarios";
+import { tenDemo } from "@/lib/demo/ten";
 import "./MoPhong.css";
 
 /** PX12: tình huống dùng chung cho mọi demo trên trang đầu và trang Cách hoạt động (tệp mẫu của kiosk). */
@@ -21,6 +22,9 @@ export function useLoi(students: DemoStudent[]) {
   const sv = (id: string) => students.find((s) => s.id === id)!;
   return {
     sv,
+    ten: (id: string, l = locale) => tenDemo(sv(id).name, l),
+    /** Tên đứng riêng trong một ô: giữ chỗ cho tên ở ngôn ngữ kia (NN2). */
+    tenGiu: (id: string) => t.ghep((_, l) => tenDemo(sv(id).name, l)),
     clb: (id: string, l = locale) => td.o(l)(`clubs.${id}`),
     clbGiu: (id: string) => td.giu(`clubs.${id}`),
     ds: (x: string[], l = locale) => new Intl.ListFormat(l, { type: "conjunction" }).format(x),
@@ -35,7 +39,7 @@ export function useLoi(students: DemoStudent[]) {
 /** Danh sách nguyện vọng của một bạn, kèm lý do ở câu lạc bộ không vào được. `khong`: câu lạc bộ không chọn, để danh sách luôn đủ hàng (mặc định không có). */
 export function LoTrinh({ students, id, chang, khong = [] }: { students: DemoStudent[]; id: string; chang: Chang[]; khong?: string[] }) {
   const t = useTranslations("px5");
-  const { sv, clbGiu, ds, so } = useLoi(students);
+  const { sv, ten, clbGiu, ds, so } = useLoi(students);
   const diem = (x: string, club: string) => sv(x).prefs.find((p) => p.club === club)?.score ?? null;
   /** Những bạn giữ chỗ có cùng điểm với bạn này: khi đó số bốc thăm quyết định. */
   const bang = (c: Chang) => (diem(id, c.club) === null ? [] : (c.giu ?? []).filter((x) => diem(x, c.club) === diem(id, c.club)));
@@ -44,13 +48,13 @@ export function LoTrinh({ students, id, chang, khong = [] }: { students: DemoStu
       {chang.map((c) => (
         <li key={c.club} data-tt={c.tt}>
           <span className="mp-clb">{clbGiu(c.club)}</span> <span className="mp-kq">{t.giu(`kq.${c.tt}`)}</span>
-          {c.tt === "duoc" && <p>{t.ghep((t, l) => t("vi.duoc", { ten: sv(id).name, so: so(id, c.club, l), n: SC.clubs.find((x) => x.id === c.club)!.capacity }))}</p>}
+          {c.tt === "duoc" && <p>{t.ghep((t, l) => t("vi.duoc", { ten: ten(id, l), so: so(id, c.club, l), n: SC.clubs.find((x) => x.id === c.club)!.capacity }))}</p>}
           {c.giu && (
             <p>{t.ghep((t, l) => t(c.reason === "score" ? "vi.diem" : bang(c).length > 0 ? "vi.bang" : "vi.so", {
-              bang: ds(bang(c).map((x) => sv(x).name), l),
+              bang: ds(bang(c).map((x) => ten(x, l)), l),
               n: c.giu!.length,
-              ds: ds(c.giu!.map((x) => dinh(`${sv(x).name} (${so(x, c.club, l)})`)), l),
-              ten: sv(id).name,
+              ds: ds(c.giu!.map((x) => dinh(`${ten(x, l)} (${so(x, c.club, l)})`)), l),
+              ten: ten(id, l),
               so: so(id, c.club, l),
             }))}</p>
           )}
