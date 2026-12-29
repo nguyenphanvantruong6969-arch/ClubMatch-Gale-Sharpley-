@@ -55,6 +55,8 @@ export default async function Page({ params, searchParams }: {
   const fmt = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const goc = hrefCong(locale, `/a/${org}/hoc-ky/${term}/doi-cho`);
   const an = (k: string, v: string) => <input type="hidden" name={k} value={v} />;
+  // Đơn đang xử lý thuộc buổi nào thì buổi đó đứng đầu danh sách chọn.
+  const buoiEm = em ? d.buoi.filter((b) => b.id in em.cho).sort((a, b) => Number(b.id === donChon?.day_id) - Number(a.id === donChon?.day_id)) : [];
   const donCuaEm = em ? d.don.filter((x) => x.membership_id === em.membership_id) : [];
   return (
     <div className="wrap page portal">
@@ -87,54 +89,55 @@ export default async function Page({ params, searchParams }: {
       {em && (
         <section aria-labelledby="em-dang-chon">
           <h2 id="em-dang-chon">{em.ten || em.ma} <span className="muted">{em.ma}{em.lop ? `, ${em.lop}` : ""}</span></h2>
-          <div className="hang-gap-ds">
-          {d.buoi.filter((b) => b.id in em.cho).map((b) => {
-            const hienTai = em.cho[b.id] ?? null;
-            return (
-              <details key={b.id} className="hang-gap" name="doi-cho" open={donChon?.day_id === b.id || undefined}>
-              <summary><span>{b.label}</span><span className="hang-gap-tt">{t.ghep((t) => t("doiTay.choHienTai", { clb: hienTai ? (tenClb.get(hienTai) ?? "") : t("doiTay.chuaCoCho") }))}</span></summary>
-              <form action={doiChoTayAction} className="form-grid hang-gap-than">
-                {an("locale", locale)}{an("org", org)}{an("term", term)}{an("hs", em.membership_id)}{an("buoi", b.id)}
-                <div className="field">
-                  <label htmlFor={`clb-${b.id}`}>{t.giu("doiTay.clbMoi")}</label>
-                  <select id={`clb-${b.id}`} name="clb" required defaultValue="">
-                    <option value="" disabled>{t("doiTay.chonClb")}</option>
-                    {clbCuaBuoi(d.clb, b.id).filter((c) => c.id !== hienTai).map((c) => {
-                      const con = choConLai(c);
-                      return (
-                        <option key={c.id} value={c.id}>
-                          {c.name}, {con === null ? t("doiTay.khongGioiHan") : con > 0 ? t("doiTay.conCho", { n: con }) : t("doiTay.hetCho")}
-                        </option>
-                      );
-                    })}
-                    {hienTai && <option value="bo">{t("doiTay.boCho")}</option>}
-                  </select>
-                </div>
-                <div className="field">
-                  <label htmlFor={`ld-${b.id}`}>{t.giu("doiTay.lyDoNhan")}</label>
-                  <textarea id={`ld-${b.id}`} name="ly_do" required minLength={LY_DO_MIN} maxLength={LY_DO_MAX} />
-                  <span className="hint">{t.giu("doiTay.lyDoGoiY")}</span>
-                </div>
-                {donCuaEm.some((x) => x.day_id === null || x.day_id === b.id) && (
-                  <div className="field">
-                    <label htmlFor={`don-${b.id}`}>{t.giu("doiTay.ganDon")}</label>
-                    <select id={`don-${b.id}`} name="don" defaultValue={donChon && (donChon.day_id === null || donChon.day_id === b.id) ? donChon.id : ""}>
-                      <option value="">{t("doiTay.khongGanDon")}</option>
-                      {donCuaEm.filter((x) => x.day_id === null || x.day_id === b.id).map((x) => (
-                        <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)}, {fmt(x.created_at)}</option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-                <label><input type="checkbox" name="vuot" value="1" /> {t.giu("doiTay.vuotSucChua")}</label>
-                <div className="row-actions">
-                  <NutGui className="btn btn-primary" disabled={!mo}>{t.giu("doiTay.luu")}</NutGui>
-                </div>
-              </form>
-              </details>
-            );
-          })}
-          </div>
+          <ul>
+            {buoiEm.map((b) => <li key={b.id}><strong>{b.label}</strong>: {t.ghep((t) => t("doiTay.choHienTai", { clb: em.cho[b.id] ? (tenClb.get(em.cho[b.id]!) ?? "") : t("doiTay.chuaCoCho") }))}</li>)}
+          </ul>
+          {/* LB4: một biểu mẫu cho mọi buổi (giá trị là "buổi:câu lạc bộ"), không còn mỗi buổi một hàng gấp. */}
+          <form action={doiChoTayAction} className="form-grid cach-tren">
+            {an("locale", locale)}{an("org", org)}{an("term", term)}{an("hs", em.membership_id)}
+            <div className="field">
+              <label htmlFor="clb-moi">{t.giu("doiTay.clbMoi")}</label>
+              <select id="clb-moi" name="clb" required defaultValue="">
+                <option value="" disabled>{t("doiTay.chonClb")}</option>
+                {buoiEm.map((b) => {
+                  const hienTai = em.cho[b.id] ?? null;
+                  return (
+                    <optgroup key={b.id} label={b.label}>
+                      {clbCuaBuoi(d.clb, b.id).filter((c) => c.id !== hienTai).map((c) => {
+                        const con = choConLai(c);
+                        return (
+                          <option key={c.id} value={`${b.id}:${c.id}`}>
+                            {c.name}, {con === null ? t("doiTay.khongGioiHan") : con > 0 ? t("doiTay.conCho", { n: con }) : t("doiTay.hetCho")}
+                          </option>
+                        );
+                      })}
+                      {hienTai && <option value={`${b.id}:bo`}>{t("doiTay.boCho")} ({b.label})</option>}
+                    </optgroup>
+                  );
+                })}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="ly-do">{t.giu("doiTay.lyDoNhan")}</label>
+              <textarea id="ly-do" name="ly_do" required minLength={LY_DO_MIN} maxLength={LY_DO_MAX} />
+              <span className="hint">{t.giu("doiTay.lyDoGoiY")}</span>
+            </div>
+            {donCuaEm.length > 0 && (
+              <div className="field">
+                <label htmlFor="don">{t.giu("doiTay.ganDon")}</label>
+                <select id="don" name="don" defaultValue={donChon?.id ?? ""}>
+                  <option value="">{t("doiTay.khongGanDon")}</option>
+                  {donCuaEm.map((x) => (
+                    <option key={x.id} value={x.id}>{tt(`khieuNai.loai.${x.loai}`)}{x.day_id ? `, ${tenBuoi.get(x.day_id) ?? ""}` : ""}, {fmt(x.created_at)}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <label><input type="checkbox" name="vuot" value="1" /> {t.giu("doiTay.vuotSucChua")}</label>
+            <div className="row-actions">
+              <NutGui className="btn btn-primary" disabled={!mo}>{t.giu("doiTay.luu")}</NutGui>
+            </div>
+          </form>
         </section>
       )}
 

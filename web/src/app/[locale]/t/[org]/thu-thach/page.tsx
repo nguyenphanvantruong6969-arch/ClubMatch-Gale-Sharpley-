@@ -71,7 +71,11 @@ export default async function Page({ params, searchParams }: {
                   <p className="notice-text"><strong>{c.name}</strong></p>
                   <p className="muted">{t.ghep((t) => `${hocKy.get(c.term_id)!.name}, ${x ? t(`loaiThuThach.${x.kind}`) : t("ds.chuaTao")}`)}</p>
                 </div>
-                <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t.giu("ds.soan") : t.giu("ds.tao")}<span className="visually-hidden"> {c.name}</span></LienKet></p>
+                <p className="gv-lk">
+                  <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}`)}>{x ? t.giu("ds.soan") : t.giu("ds.tao")}<span className="visually-hidden"> {c.name}</span></LienKet>
+                  {x && <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}/ket-qua`)}>{t.giu("soan.ketQua")}<span className="visually-hidden"> {c.name}</span></LienKet>}
+                  {x?.kind === "MEDIA" && <LienKet className="cham" href={hrefCong(locale, `/t/${org}/thu-thach/${c.id}/cham`)}>{t.giu("kq.denHangDoi")}<span className="visually-hidden"> {c.name}</span></LienKet>}
+                </p>
               </li>
             );
           })}

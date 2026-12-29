@@ -3,9 +3,10 @@ import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import type { Locale } from "@/i18n/config";
-import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
+import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
+import LoiVaoHocKy from "@/components/hoc_ky/LoiVaoHocKy";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docDanhSachHocKy, docOrg, docTienDo, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
@@ -40,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const tK = await getTranslations({ locale, namespace: "moKhoa.admin" });
   const luc = ngayGio(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   const tX = await getTranslations({ locale, namespace: "xoaDuLieu" });
+  const tH = await getTranslations({ locale, namespace: "hocKy" });
   const tP = await getTranslations({ locale, namespace: "passkey" });
   const tM = await getTranslations({ locale, namespace: "thanhVien" });
 
@@ -88,6 +90,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     }
   }
   const hienTai = chonHocKyHienTai(dsHocKy ?? []);
+  // LB4: sau công bố, mọi trang việc của học kỳ mở thẳng từ đây. Muốn công bố thì phải chọn một lần xếp, nên không cần đọc lại.
+  const daCongBo = !!hienTai && GIAI_DOAN.indexOf(hienTai.phase) >= GIAI_DOAN.indexOf("PUBLISHED");
   const nhanViec = (v: Viec) => tV.ghep((tV, l) => tV(`viec.${v.ma}` as never, { ...v.tham, ...(v.tham.giaiDoan ? { giaiDoan: tGdCau.o(l)(String(v.tham.giaiDoan) as never) } : {}) } as never));
   const denViec = (v: Viec) => hienTai ? hrefCong(locale, v.den === "tienDo" ? `/a/${org}/hoc-ky/${hienTai.id}/tien-do` : `/a/${org}/hoc-ky/${hienTai.id}`) : hrefCong(locale, `/a/${org}/hoc-ky`);
   const hocKy = hrefCong(locale, `/a/${org}/hoc-ky`);
@@ -151,6 +155,11 @@ export default async function Page({ params }: { params: Promise<{ org: string }
               <h2 id="viec">{tV.giu("tieuDe")}</h2>
               {dsViec}
             </section>
+          )}
+          {daCongBo && hienTai && (
+            <div className="luoi-nhom">
+              <LoiVaoHocKy locale={locale} org={org} term={hienTai.id} daCongBo daChon coLan />
+            </div>
           )}
           <section className="section" aria-labelledby="thuat-si">
             <h2 id="thuat-si">{tW.giu("tieuDe")}</h2>
@@ -217,6 +226,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
               ))}
               {/* Tiến độ của học kỳ cũ mở từ thẻ trong trang học kỳ đó. */}
               {ganDay[0] && <HangLienKet hinh="tienDo" href={hrefCong(locale, `/a/${org}/hoc-ky/${(hienTai ?? ganDay[0]).id}/tien-do`)} ten={t.giu("adminHome.tienDo")} />}
+              {/* LB4: trước công bố, lịch buổi và ngày nghỉ cũng mở thẳng từ đây. */}
+              {hienTai && !daCongBo && <HangLienKet hinh="lich" href={hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}/lich`)} ten={tH.giu("lich.tieuDe")} />}
               <HangLienKet hinh="danhSach" href={hocKy} ten={dsHocKy && dsHocKy.length === 0 ? t.giu("adminHome.taoDau") : t.giu("adminHome.tatCa")} />
             </div>
           </section>

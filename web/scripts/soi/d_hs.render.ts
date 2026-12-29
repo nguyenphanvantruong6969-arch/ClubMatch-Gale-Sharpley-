@@ -61,6 +61,11 @@ it("đăng ký", async () => {
 it("trang chủ sau công bố", async () => {
   datRest(restGia({ phase: "APPEAL", cho: [{ day: "d1", club: "c1" }, { day: "d2", club: null }], loiMoi: true, thongBao: 3, tenClb: { c1: DAI } }));
   await ve("home_sau", vaoTrang(Home as never));
+  // LB4: em có vai trò trong ban cán sự, để đếm lần bấm từ trang chủ.
+  const ban = restGia({ phase: "APPEAL", cho: [{ day: "d1", club: "c1" }] });
+  const vaiTro = { ok: true, data: [{ club_id: "c1", club_name: DAI }], errors: [] };
+  datRest({ select: ban.select, rpc: (t: string, a?: Record<string, unknown>) => (t === "viec_ban_can_su" ? Promise.resolve(vaiTro) : ban.rpc(t, a ?? {})) } as never);
+  await ve("home_ban", vaoTrang(Home as never));
   datRest(restGia({ phase: "CLOSED" }));
   await ve("home_dong", vaoTrang(Home as never));
   datRest({ select: { organization: [ORG] } });

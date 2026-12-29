@@ -70,15 +70,13 @@ export default async function Page({ params, searchParams }: {
           <section className="section" aria-labelledby="ghi">
             <div className="dau-buoi">
               <h2 id="ghi">{t.ghep((_, l) => ngayThu(x.ngay, l))}</h2>
-              <details className="gy-mo">
-                <summary>{d.giu("doiNgay")}</summary>
-                <form method="get" className="form-row">
-                  <input type="hidden" name="clb" value={x.clb.id} />
-                  <label htmlFor="ban-ngay">{d.giu("ngay")}</label>
-                  <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
-                  <button className="link-btn" type="submit">{d.giu("chonNgay")}</button>
-                </form>
-              </details>
+              {/* LB4: ô đổi ngày luôn hiện, vì mỗi hàng gấp là một lần bấm. */}
+              <form method="get" className="form-row doi-ngay">
+                <input type="hidden" name="clb" value={x.clb.id} />
+                <label htmlFor="ban-ngay">{d.giu("ngay")}</label>
+                <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
+                <button className="link-btn" type="submit">{d.giu("chonNgay")}</button>
+              </form>
             </div>
             {x.gv_da_ghi ? <p>{t.ghep((t, l) => t("gvDaGhi", { ngay: ngayHien(x.ngay, l) }))}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>

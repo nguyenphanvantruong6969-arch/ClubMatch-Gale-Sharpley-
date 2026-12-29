@@ -17,6 +17,7 @@ const p = { params: Promise.resolve({ org: "thpt-mau", term: KY }), searchParams
 const canh: [string, (x: never) => unknown, Kieu, string[]?][] = [
   ["a_chu_open", TrangChu, { phase: "OPEN", moKhoa: true, thieu: 1 }],
   ["a_chu_rong", TrangChu, { rong: true }],
+  ["a_chu_xep", TrangChu, { phase: "ALLOCATED", chon: true }],
   ["a_chu_publish", TrangChu, { phase: "PUBLISHED" }],
   ["a_chu_luu", TrangChu, { phase: "ARCHIVED" }],
   ["a_ds", DsHocKy, {}],

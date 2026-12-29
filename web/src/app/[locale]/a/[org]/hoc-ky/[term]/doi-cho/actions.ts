@@ -15,8 +15,8 @@ export async function doiChoTayAction(f: FormData) {
   const org = chuoi(f, "org");
   const term = chuoi(f, "term");
   const hs = chuoi(f, "hs");
-  const buoi = chuoi(f, "buoi");
-  const clb = chuoi(f, "clb");
+  // LB4: một ô chọn cho mọi buổi, giá trị là "buổi:câu lạc bộ" (hoặc "buổi:bo").
+  const [buoi, clb = ""] = chuoi(f, "clb").split(":");
   const don = chuoi(f, "don");
   const lyDo = chuoi(f, "ly_do");
   if (!/^[a-z]{2}$/.test(locale) || !SLUG.test(org) || !UUID.test(term)) redirect(veTrangDau(DUONG));

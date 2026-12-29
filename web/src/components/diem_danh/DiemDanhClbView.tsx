@@ -61,14 +61,12 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
         <section className="section" aria-labelledby="ghi">
           <div className="dau-buoi">
             <h2 id="ghi">{t.ghep((_, l) => ngayThu(ngayChon, l))}</h2>
-            <details className="gy-mo">
-              <summary>{t.giu("doiNgay")}</summary>
-              <form method="get" className="form-row">
-                <label htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
-                <input id="dd-ngay-xem" type="date" name="ngay" defaultValue={ngayChon} max={toiDa} />
-                <button className="link-btn" type="submit">{t.giu("chonNgay")}</button>
-              </form>
-            </details>
+            {/* LB4: ô đổi ngày luôn hiện, vì mỗi hàng gấp là một lần bấm. */}
+            <form method="get" className="form-row doi-ngay">
+              <label htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
+              <input id="dd-ngay-xem" type="date" name="ngay" defaultValue={ngayChon} max={toiDa} />
+              <button className="link-btn" type="submit">{t.giu("chonNgay")}</button>
+            </form>
           </div>
           {((khongCoBuoi && !nghi) || (lienKetKe && !nghi?.chung)) && (
             <p>

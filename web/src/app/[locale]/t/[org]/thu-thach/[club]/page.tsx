@@ -191,19 +191,6 @@ export default async function Page({ params, searchParams }: {
                 </ul>
               </HangGap>
               {!khoa && (
-                <HangGap nhom="cai-dat" ten={t.giu("soan.nhap")}>
-                  <p className="muted">{t.giu("soan.nhapHint")}</p>
-                  <form action={nhapNganHang} className="form-grid" encType="multipart/form-data">
-                    {anChung}
-                    <div className="field">
-                      <label htmlFor="tep">{t.giu("soan.tep")}</label>
-                      <input id="tep" name="tep" type="file" accept="application/json,.json" required />
-                    </div>
-                    <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("soan.nhapNut")}</NutGui></div>
-                  </form>
-                </HangGap>
-              )}
-              {!khoa && (
                 <HangGap nhom="cai-dat" ten={t.giu("soan.xoaThuThach")}>
                   <form action={xoaThuThachAction} className="form-grid">
                     {anChung}
@@ -214,6 +201,21 @@ export default async function Page({ params, searchParams }: {
                 </HangGap>
               )}
             </div>
+            {/* LB4: không gấp, để từ trang đầu tới lúc nhập xong chỉ bốn lần bấm (kể cả chọn tệp). */}
+            {!khoa && (
+              <>
+                <h3 className="td-nho">{t.giu("soan.nhap")}</h3>
+                <p className="muted">{t.giu("soan.nhapHint")}</p>
+                <form action={nhapNganHang} className="form-grid" encType="multipart/form-data">
+                  {anChung}
+                  <div className="field">
+                    <label htmlFor="tep">{t.giu("soan.tep")}</label>
+                    <input id="tep" name="tep" type="file" accept="application/json,.json" required />
+                  </div>
+                  <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("soan.nhapNut")}</NutGui></div>
+                </form>
+              </>
+            )}
           </section>
         </div>
       </div>

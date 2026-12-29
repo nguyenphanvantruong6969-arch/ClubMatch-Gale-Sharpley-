@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-29 — LB4 (web): từ trang đầu tới mọi việc tối đa 4 lần bấm
+
+- Trước: 34 trong 138 việc cần 5 đến 7 lần bấm, và phiếu đăng ký cần 2n+1 lần cho n buổi (5 buổi là 11 lần). Nay: 161 việc đếm được đều từ 1 đến 4 lần.
+- Phiếu đăng ký còn ba bước cho mọi số buổi: chọn, xếp thứ tự, xem lại rồi nộp. Buổi còn thiếu được gọi tên. Dữ liệu gửi đi không đổi.
+- Quản trị: sau khi công bố, trang đầu có sẵn liên kết tới mọi việc của học kỳ đang chạy; trước đó có liên kết Lịch.
+- Đổi chỗ bằng tay: một biểu mẫu cho mọi buổi. Điểm danh: chọn câu lạc bộ và ngày rồi mở thẳng buổi đó.
+- Ô đổi ngày, ghi chú bàn giao, nhập điểm và nhập ngân hàng câu hỏi không còn nằm trong hàng gấp. Danh sách thử thách có liên kết thẳng tới kết quả và hàng đợi chấm.
+- `web/src/components/{dang_ky/DangKyForm,hoc_ky/LoiVaoHocKy (mới),diem_danh/DiemDanhClbView,ho_so/HoSoClbView}.tsx`, các trang `a/[org]`, `phan-bo`, `doi-cho`, `diem-danh`, `s/[org]/ban-can-su`, `t/[org]/thu-thach`, `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `web/scripts/kiem-lan-bam.mjs` (mới, chạy trong CI), `web/scripts/kiem-trang-cong.mjs`, `DESIGN.md` mục 8 điều 18, `docs/ke_hoach/ux/LB4_LUONG_BAM.md`.
+- Tests: `web/tests/lb4_toi_da_bon_lan_bam.test.ts` (mới); `av1l_dau_vao`, `gg1_b`, `gg1_c`, `gg1_d` theo hình dạng biểu mẫu mới.
+
 ## 2026-12-29 — MN3 (web): mở chi tiết thì chỉ còn hộp để đọc, chữ bấm được dễ bấm hơn
 
 - Mở chi tiết câu lạc bộ: trang phía sau tối và mờ đi, không cuộn. Máy giảm trong suốt hoặc không làm mờ được thì nền tối hơn.
