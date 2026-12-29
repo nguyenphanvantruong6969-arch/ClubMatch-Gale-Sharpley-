@@ -582,7 +582,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     controls are folded or text actions. One fact is shown once per page.
 14. **Do not explain the obvious** («không overexplain mấy cái quá hiển nhiên»). Delete a sentence that repeats the heading, the button or what is visible.
     Keep consequences, deadlines, privacy and rules a user cannot guess. Use as few words as the meaning allows (Truong, 2026-12-29: "minimize instruction
-    and words where possible"); this wins over the longer form of rule 17. A title is the thing itself: «Tiếng Anh giao tiếp», not «Bạn vào Tiếng Anh giao tiếp».
+    and words where possible"), but stay gentle (Truong, 2026-12-29): a whole sentence such as "Nếu mất phiếu thì hãy liên lạc với quản trị viên của trường.",
+    never a clipped order. Say "liên lạc với", not "hỏi" or "báo", when a person must be reached. A title is the thing itself: «Tiếng Anh giao tiếp», not «Bạn vào Tiếng Anh giao tiếp».
     No «Trên trang này» row that repeats the headings below it (Truong, 2026-12-24).
 15. **No wasted space.** At 1280 px no half-empty page: use `.hai-cot` or the full table width. Do not stretch text past the measure or add filler (inside a portal the measure is
     `80ch`, so a one-line note fills its card and does not break halfway; portal headings use `text-wrap: pretty`, not `balance`; Truong, 2026-12-29); a page with

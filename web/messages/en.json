@@ -693,7 +693,7 @@
     },
     "chuaCauHinh": {
       "title": "Database not connected",
-      "body": "The server has no Neon Data API address (NEON_DATA_API_URL). Tell the person who set up the system."
+      "body": "The server has no Neon Data API address (NEON_DATA_API_URL). Contact the person who set up the system."
     },
     "khongTimThay": {
       "title": "Not found",
@@ -964,7 +964,7 @@
         "ANH": "Photo"
       },
       "diemSanLabel": "Minimum score, out of 10",
-      "diemSanHint": "Whole number, 0 to 10. Below it is not considered.",
+      "diemSanHint": "Whole number, 0 to 10. Students below this score are not considered.",
       "loaiTuDong": "Club type (automatic)",
       "luuNut": "Save form",
       "daLuu": "The form was saved, and the club type is {loai}.",
@@ -1028,7 +1028,7 @@
       "lichViDu": "Example: 15:30 to 17:00"
     },
     "loi": {
-      "khong_du_quyen": "This account cannot do that yet. If you need it, ask the school admin.",
+      "khong_du_quyen": "This account cannot do that yet. If you need it, contact your school admin.",
       "truong_chua_hoat_dong": "ClubMatch has not approved this school yet.",
       "giu_cho_vuot_cho": "{clb} has {suc_chua} seats but {n} reserved students chose it. Trim the group or add seats.",
       "chuyen_khong_hop_le": "Cannot move directly from phase {tu} to {den}.",
@@ -1140,7 +1140,7 @@
       "so_luot_sai": "The number of uses must be between 1 and 100000.",
       "ten_mien_sai": "This domain cannot be used for automatic approval because it is not valid or belongs to a public mail service like gmail.com.",
       "che_do_chi_doc": "The system is under maintenance and is view only for now. Try again later.",
-      "chua_gan_lop": "No homeroom class is assigned yet. Ask the school admin to assign one on the Members page.",
+      "chua_gan_lop": "No homeroom class is assigned yet. Contact your school admin to assign one on the Members page.",
       "khong_phai_chu_nhiem": "This person is not an active homeroom teacher at this school.",
       "lop_chu_nhiem_sai": "At most 20 classes, each class name up to 64 characters.",
       "sai_giai_doan_xep": "You can only allocate after registration closes and before results are published.",
@@ -1423,7 +1423,7 @@
         "6": "Saturday",
         "7": "Sunday"
       },
-      "goiY": "No time means an all-day event.",
+      "goiY": "If you leave the time blank, this is an all-day event.",
       "luu": "Save calendar"
     },
     "doiTay": {
@@ -1817,7 +1817,7 @@
       "vong2Xem": "Review extra round choices",
       "doiClb": "The second chance round is open for changing clubs",
       "loiDoc": "The result has not loaded yet. Reload the page in a few minutes.",
-      "chuaCoKetQua": "There is no result for this term yet. If choices were sent, ask the teacher in charge.",
+      "chuaCoKetQua": "There is no result for this term yet. If choices were sent, contact the teacher in charge.",
       "chuaCapNhat": "This is the result as it was published. Open the result page to see the latest changes.",
       "daHet": "The sessions of this term have ended.",
       "clbKhongRo": "Club",
@@ -1949,7 +1949,7 @@
       "ma_sai": "The code is wrong or has been replaced. Check it, or ask your school for a new one.",
       "da_co_tai_khoan": "An email account already exists at this school. Sign in with that email.",
       "truong_chua_hoat_dong": "ClubMatch has not approved this school yet.",
-      "khong_con_thanh_vien": "This account no longer belongs to the school. Ask your school admin.",
+      "khong_con_thanh_vien": "This account no longer belongs to the school. Contact your school admin.",
       "thu_lai_sau": "The system is busy. Try again in a few seconds.",
       "che_do_chi_doc": "The system is under maintenance. Try again later.",
       "loi_chung": "Something went wrong. Try again."
@@ -2216,7 +2216,7 @@
       "phut": "Time to complete (minutes)",
       "phutHint": "Suggested: 8 to 12 minutes for 10 to 15 questions.",
       "moiCau": "Limit per question (seconds)",
-      "moiCauHint": "Default 60 seconds. Unanswered counts as blank.",
+      "moiCauHint": "Default 60 seconds. When time runs out, the question is left blank.",
       "diemDat": "Pass mark (0 to 10)",
       "diemDatHint": "Students below this are not considered.",
       "mo": "Opens at",
@@ -2263,7 +2263,7 @@
       "chuaDuyet": "Awaiting club approval. Students cannot start yet.",
       "khoaGiaiDoan": "Registration is over, so a new challenge cannot be created.",
       "daKhoa": "Locked: attempts exist or registration ended. Closing time can still be extended.",
-      "thieuKhoaDichVu": "Saved answers unreadable. Re-mark the answer when editing.",
+      "thieuKhoaDichVu": "The saved answers could not be read. When editing a question, mark the answer again.",
       "caiDat": "Settings",
       "tinhTrang": "Are there enough questions?",
       "dem": "{do_kho}: {co} distinct ideas, {can} needed.",
@@ -2276,7 +2276,7 @@
       "xoaCau": "Delete this question",
       "themCau": "Add a question",
       "nhap": "Import a bank from a file",
-      "nhapHint": "Use the JSON from the download button. One bad question rejects the file.",
+      "nhapHint": "Use the JSON from the download button. If one question is wrong, the file is not imported.",
       "tep": "JSON file",
       "nhapNut": "Import",
       "xoaThuThach": "Delete this whole challenge",
@@ -2346,7 +2346,7 @@
       "lyDo": "Reason",
       "huyCau": "Void and regrade",
       "khoiPhuc": "Restore item",
-      "huyHint": "Dropping a question re-marks every paper and is logged.",
+      "huyHint": "When a question is dropped, every paper is marked again and this is logged.",
       "chamMedia": "Grade video/photo submissions",
       "lechTb": "The two graders differ by {lech} points on average across the {cap} submissions that have both scores. {cho} submissions are still missing one.",
       "canhBaoLech": "Markers differ by over 1.5 points. Agree on criteria.",
@@ -2359,7 +2359,7 @@
     },
     "csv": {
       "title": "Import scores from a CSV file",
-      "hint": "Each row: student code, club, score 0 to 10. One bad row rejects the file.",
+      "hint": "Each row: student code, club, score 0 to 10. If one row is wrong, the file is not saved.",
       "tep": "CSV file",
       "dinhDang": "Columns: student_code, club, score.",
       "xemTruoc": "Preview: {ok} valid rows, {loi} rows with errors, {ghide} rows will replace an existing score.",
@@ -2416,7 +2416,7 @@
       "thoiGian": "Time limit: {phut} minutes.",
       "moiCau": "Each question has at most {giay} seconds.",
       "motLan": "One attempt only. Answers are saved after every question.",
-      "matMang": "If offline, reopen this page. The clock keeps running.",
+      "matMang": "If you go offline, reopen this page. The clock keeps running.",
       "buoiDau": "The first club session has a similar quick check.",
       "batDau": "Start the challenge",
       "chuaMo": "The challenge is not open, or it is already finished."
@@ -2451,7 +2451,7 @@
       "hetGio": "Time ran out",
       "body": "The club uses this score.",
       "lamLaiTitle": "One retake allowed",
-      "lamLaiBody": "Many answers were very fast, so one retake is allowed before the deadline. Otherwise the first score stands.",
+      "lamLaiBody": "Many answers were very fast, so one retake is allowed before the deadline. If you do not retake, the first score stands.",
       "lamLai": "Retake"
     },
     "media": {
@@ -2468,7 +2468,7 @@
       "khong_co_thu_thach": "This challenge was not found. Open it again from Challenges.",
       "ngoai_thoi_gian": "The challenge is not open yet, or has closed.",
       "da_lam_thu_thach": "This challenge has already been taken.",
-      "ngan_hang_thieu": "The challenge is not ready. Tell the teacher in charge of the club.",
+      "ngan_hang_thieu": "The challenge is not ready. Contact the teacher in charge of the club.",
       "het_gio": "Time is up.",
       "het_gio_cau": "This question ran out of time, so it counts as blank.",
       "da_nop": "This challenge was already submitted.",
@@ -2503,8 +2503,8 @@
     "nut": "Agree and continue",
     "phienBan": "Text version: {v}",
     "loi": {
-      "chua_tick": "Please tick the box before you continue.",
-      "khong_luu_duoc": "Your choice was not saved. Please try again."
+      "chua_tick": "Tick the box before you continue.",
+      "khong_luu_duoc": "Your choice was not saved. Try again."
     }
   },
   "thoaThuan": {
@@ -2722,7 +2722,7 @@
       "loi_moi_huy": "Your club offer was cancelled because no seat is left ({hocKy}).",
       "tra_cho_vang": "You missed too many sessions, so your club seat was given to another student ({hocKy}).",
       "khao_sat_tuan3": "The week 3 survey for {hocKy} is open.",
-      "phu_huynh_lien_ket": "A parent just linked. Remove strangers at once.",
+      "phu_huynh_lien_ket": "A parent just linked. If you do not know this person, remove the link.",
       "truong_dang_ky_moi": "A new school has sent an application.",
       "truong_duoc_duyet": "Your school application was approved. You are now the school's admin.",
       "truong_bi_tu_choi": "Your school application was not approved. See the reason in your application.",
@@ -2734,8 +2734,8 @@
       "co_hoi_2_roi_clb": "Some students left your club through \"Second chance\" ({hocKy}). The club list is updated.",
       "co_hoi_2_vao_clb": "New students joined your club through \"Second chance\" ({hocKy}). The club list is updated.",
       "co_hoi_2_con": "The student moved to a new club through \"Second chance\" ({hocKy}).",
-      "cach_dang_nhap_moi": "A sign-in method was added. If the owner did not do it, close other sessions and tell the school.",
-      "dang_nhap_thiet_bi_moi": "New device sign-in. If it was not the owner, tell the school admin.",
+      "cach_dang_nhap_moi": "A sign-in method was added. If the owner did not do it, close other sessions and contact the school.",
+      "dang_nhap_thiet_bi_moi": "New device sign-in. If it was not the owner, contact the school admin.",
       "ban_can_su": "You were given an officer role in your club ({hocKy}).",
       "nhap_thong_bao_clb": "A club officer sent an announcement draft for approval ({hocKy}).",
       "su_kien_de_xuat": "An event proposal is waiting for approval ({hocKy}).",
@@ -2745,12 +2745,12 @@
       "ngay_nghi": "The school is off {khoang} ({ten}), so club sessions do not take place then.",
       "ngay_nghi_huy": "The {ten} days off were removed, so club sessions {khoang} take place as usual.",
       "ngay_nghi_huy_mot_phan": "The {ten} days off were removed, so club sessions {khoang} take place as usual, except on days another period still covers.",
-      "cap_lai_ma": "A new sign-in code was issued and the old one no longer works. If not requested, ask the school.",
-      "passkey_them": "A passkey was added. If the owner did not do it, tell the school admin.",
-      "passkey_go": "A passkey was removed. If the owner did not do it, tell the school admin.",
-      "passkey_ma": "A recovery code was used. If the owner did not do it, tell the school admin.",
-      "passkey_ma_dang_ky": "A passkey code was issued. If not requested, ask the school admin.",
-      "passkey_dat_lai": "Passkeys were reset and old codes no longer work. If not requested, tell the school admin."
+      "cap_lai_ma": "A new sign-in code was issued and the old one no longer works. If not requested, contact the school.",
+      "passkey_them": "A passkey was added. If the owner did not do it, contact the school admin.",
+      "passkey_go": "A passkey was removed. If the owner did not do it, contact the school admin.",
+      "passkey_ma": "A recovery code was used. If the owner did not do it, contact the school admin.",
+      "passkey_ma_dang_ky": "A passkey code was issued. If not requested, contact the school admin.",
+      "passkey_dat_lai": "Passkeys were reset and old codes no longer work. If not requested, contact the school admin."
     },
     "xemKetQua": "See results",
     "xemVong2": "Pick a round 2 club",
@@ -2855,7 +2855,7 @@
     },
     "khieuNai": {
       "tieuDe": "Report a data error",
-      "moTa": "Report a wrong score, medal or form.",
+      "moTa": "Send a report if a score, medal or form was recorded wrongly.",
       "han": "Reports can be sent until {het}, up to {con} more.",
       "loaiNhan": "What is wrong?",
       "loai": {
@@ -2895,7 +2895,7 @@
       "nhan": "Accept seat",
       "tuChoi": "Decline",
       "traChoTieuDe": "Give up seat",
-      "traChoMoTa": "Giving up the seat leaves the club for good.",
+      "traChoMoTa": "If you give up the seat, you leave the club and cannot get the seat back.",
       "traChoXacNhan": "I am sure I want to give up my seat in {clb} ({buoi})",
       "traCho": "Give up seat",
       "lichSu": "Changes",
@@ -3081,7 +3081,7 @@
       "khongTen": "Parent",
       "tu": "Linked since {ngay}",
       "go": "Remove link",
-      "thay": "Remove strangers at once and tell a teacher."
+      "thay": "If you do not know this person, remove the link and contact a teacher."
     },
     "veKetQua": "Back to results"
   },
@@ -3228,7 +3228,7 @@
       "vao": "Take the challenge",
       "xem": "View"
     },
-    "quaHan": "{so} challenges are past the deadline and not submitted. Ask the teacher in charge if needed."
+    "quaHan": "{so} challenges are past the deadline and not submitted. If you need help, contact the teacher in charge."
   },
   "nhatKy": {
     "title": "Activity log",
@@ -3504,7 +3504,7 @@
       "so": "Page {so}"
     },
     "chuoiHopLe": "{n} rows checked: none edited, and none removed from the middle. To see whether the last rows were removed, compare the hash below with the one you noted last time.",
-    "chuoiDut": "The log looks altered at row {so}: {lyDo}. Tell a ClubMatch admin.",
+    "chuoiDut": "The log looks altered at row {so}: {lyDo}. Contact a ClubMatch admin.",
     "chuoiCu": "{n} older rows were written before this feature existed and cannot be checked.",
     "chuoiDau": "Latest hash (note it down to compare next time):",
     "chuoiLyDo": {
@@ -3831,7 +3831,7 @@
     },
     "doiClb": {
       "tieuDe": "Second chance: change club",
-      "lede": "Rank clubs with seats. If none accepts, the current seat stays.",
+      "lede": "Rank clubs with seats. If none accepts you, your current seat stays.",
       "luat": "Clubs take the waiting list first, then use the same priority as round 1.",
       "dangHoc": "Current club: {clb}.",
       "daNha": "No club in this session, because the old seat was released for absences.",
@@ -4027,7 +4027,7 @@
       "dacChon": "Result: {clb}",
       "chonNv": "{clb}, choice {nv}",
       "chonTuDo": "{clb} (Free club)",
-      "chuThich": "Report wrong data before the deadline."
+      "chuThich": "If any data is wrong, report it before the deadline."
     },
     "baoCao": {
       "tieuDe": "Term summary report",
@@ -4135,7 +4135,7 @@
       "giaoVien": "Teachers",
       "khongLop": "No class",
       "huongDan": "Go to {url}, type the code or scan the QR.",
-      "giuKin": "Keep this code private. If you lose it, ask your school admin for a new one.",
+      "giuKin": "Keep this code private. If you lose it, contact your school admin for a new one.",
       "trang": "Page {n}",
       "tenTep": "sign-in-codes"
     },
@@ -4152,7 +4152,7 @@
     "thua": "The code is longer than 16 characters.",
     "kyTuLa": "The code has only letters and digits.",
     "nut": "Sign in",
-    "matPhieu": "Lost the slip? Ask the school admin.",
+    "matPhieu": "If you lose your slip, contact your school admin.",
     "dangNhapEmail": "Choose another way to sign in",
     "hienMa": "Show code",
     "anMa": "Hide code",
@@ -4220,7 +4220,7 @@
       "muoi": "Salt:",
       "dangTinh": "Your browser is recomputing the commitment…",
       "khop": "Matches the commitment published when registration opened",
-      "lech": "Does NOT match the commitment. Tell the school.",
+      "lech": "Does NOT match the commitment. Contact the school.",
       "khongTinhDuoc": "This browser cannot compute SHA-256. Use the command in step 3.",
       "chuaCongBo": "The seed will appear here once the school publishes the results."
     },
@@ -4384,7 +4384,7 @@
       "chuaLam": "Choice {nv}, {clb}: the challenge was not taken, so the club did not consider it.",
       "dongClb": "Choice {nv}, {clb}: the club did not reach its minimum size, so it is not open this term.",
       "khongXet": "Choice {nv}, {clb}: not considered, because a higher choice already gave a seat.",
-      "khac": "Choice {nv}, {clb}: ask your school for more about this result.",
+      "khac": "Choice {nv}, {clb}: contact your school for more about this result.",
       "vaoKhongHang": "{clb}: there was a seat, so this is the placement.",
       "chuaDatKhongSo": "Choice {nv}, {clb}: the club's point mark was not reached."
     },

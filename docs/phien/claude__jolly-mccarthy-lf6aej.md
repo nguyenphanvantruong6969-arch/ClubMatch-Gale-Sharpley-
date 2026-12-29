@@ -21,6 +21,8 @@ NH2: Truong asked to use as few words and instructions as possible on the portal
 - `tests/av1l_dau_vao.test.ts` failed once in a full run (requestOtp missing), passed 3 times alone and in the next full run.
 
 ## Decisions and gotchas
+- Wording (Truong, 2026-12-29): short but gentle; use "liên lạc với", never "hỏi" / "báo"; no clipped orders. No "vui lòng" or "please" (test).
+- A `next start` left by a check keeps port 3000; the next run then measures the old build. Kill by PID.
 - NH1 drops the outer box of the countdown, which reverses part of Truong's 2026-12-28 fact-box look. Told Truong.
 - Club card border uses `--border`, below the 3:1 of law L13. Told Truong.
 - `.seat-text` must keep tabular digits (CI measures it). `.notice-canh` fill and `.tt-gon` shadow token are locked by hd1 tests.
