@@ -3,8 +3,9 @@
 import { useParams, usePathname } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useTranslations } from "@/i18n/dich";
-import { useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createElement, Fragment, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import PortalTabs, { type TabCong } from "@/components/PortalTabs";
+import { chuGia, coThat, docHinh, type Nut } from "@/lib/giao_dien/hinh_khung";
 import { khoaTrang, khungCua, type HinhKhung, type Khung } from "@/lib/giao_dien/khung_cho";
 import { tabGiaoVien, tabHocSinh, tabQuanTri } from "@/lib/portal/tab_cong";
 import "./KhungCho.css";
@@ -30,6 +31,25 @@ const HINH: Record<HinhKhung, () => ReactNode> = {
 
 const HAI_COT = new Set<HinhKhung>(["haiCot", "ketQua", "diemDanh"]);
 
+const CHU = (n: number, key: number, motDong = false) => <span key={key} className={`skel-chu${motDong ? " is-mot" : ""}`} data-c={chuGia(n)} />;
+/**
+ * SK1: vẽ một nút của hình rút từ trang thật, bằng đúng thẻ và lớp của trang đó nên CSS của trang tự đặt hàng, cột và khoảng cách.
+ * Tên trang và thanh mục là phần thật; mọi phần khác `inert` (không đọc, không focus, không bấm được).
+ */
+function veNut(n: Nut, key: number, that: { ten: ReactNode; tab: ReactNode }, trongVach = false): ReactNode {
+  if (n.the === "@") return <Fragment key={key}>{that.tab}</Fragment>;
+  if (n.the === "h1" && that.ten) return <h1 key={key}>{that.ten}</h1>;
+  if (!n.the) return CHU(n.chu ?? 1, key);
+  const vach = !trongVach && (n.the === "h1" || !coThat(n));
+  const con = n.con.map((c, i) => veNut(c, i, that, trongVach || vach));
+  return createElement(n.the, {
+    key, className: [n.lop, vach && "skel-nhom"].filter(Boolean).join(" ") || undefined,
+    ...(vach ? { inert: true, "aria-hidden": true } : {}),
+    ...(n.the === "button" ? { type: "button" } : {}),
+    ...(n.kieu ? { style: n.kieu } : {}),
+  }, ...(n.chu ? [CHU(n.chu, -1, n.motDong)] : []), ...con);
+}
+
 let lanCuoi = -1e9;
 const khongDoi = () => () => {};
 
@@ -44,9 +64,10 @@ function mucCong(khung: Khung, khoa: string, locale: string, org: string, term: 
 
 /**
  * PX29: khung chờ vẽ đúng hình của trang sắp hiện. Tên trang và thanh mục là chữ thật, chỉ dữ liệu là vạch.
+ * `bang`: hình rút từ trang thật (SK1). Trang chưa có hình trong bảng thì dùng hình chung theo nhóm (`khung.hinh`).
  * `ngoai`: khung của cả cổng (trong lúc soát đồng ý điều khoản); khung bên trong tiếp ngay sau nó nên không mờ dần lại từ đầu.
  */
-export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }: { khoa?: string; ten: Record<string, ReactNode>; nhanTab: Record<string, ReactNode>; ngoai?: boolean }) {
+export default function KhungCho({ khoa: khoaSan, ten, nhanTab, bang, ngoai = false }: { khoa?: string; bang?: Record<string, string>; ten: Record<string, ReactNode>; nhanTab: Record<string, ReactNode>; ngoai?: boolean }) {
   const t = useTranslations("a11y");
   const ngonNgu = useLocale();
   const duong = usePathname();
@@ -68,6 +89,24 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
   const tab = muc ? <PortalTabs nhanVung={String(nhanTab.label ?? "")} muc={muc} /> : null;
   // Trang của giáo viên và học sinh: thanh mục rồi tới lối về; trang quản trị thì ngược lại.
   const dau = khoa.startsWith("a") ? <>{ve}{tab}</> : <>{tab}{ve}</>;
+  const hinh = bang?.[khoa];
+  const nut = useMemo(() => (hinh ? docHinh(hinh) : null), [hinh]);
+  const bao = (
+    <div className="kc-bao no-print">
+      <p role="status" className="visually-hidden">{t.giu("loading")}</p>
+      <p className="kc-chu" aria-hidden="true">{t.giu("dangTai")}</p>
+      {/* href rỗng = nạp lại đúng địa chỉ này, bấm được cả khi script chưa chạy. */}
+      <p className="kc-lau">{t.doan((t) => <>{t("vanDangTai")} <a href="">{t("taiLai")}</a></>)}</p>
+    </div>
+  );
+  if (nut) {
+    return (
+      <div ref={goc} className={`${nut.lop} khung-cho${ngay ? " la-ngay" : ""}`} aria-busy="true">
+        {nut.con.map((n, i) => veNut(n, i, { ten: tenTrang, tab }))}
+        {bao}
+      </div>
+    );
+  }
   const than = <div className="skel-nhom kc-than" aria-hidden="true">{HINH[khung.hinh]()}</div>;
   return (
     <div ref={goc} className={`wrap page portal khung-cho${ngay ? " la-ngay" : ""}`} aria-busy="true">
@@ -81,12 +120,7 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, ngoai = false }:
           <div className="cot-phu skel-nhom" aria-hidden="true">{HANG(4)}</div>
         </div>
       ) : than}
-      <div className="kc-bao no-print">
-        <p role="status" className="visually-hidden">{t.giu("loading")}</p>
-        <p className="kc-chu" aria-hidden="true">{t.giu("dangTai")}</p>
-        {/* href rỗng = nạp lại đúng địa chỉ này, bấm được cả khi script chưa chạy. */}
-        <p className="kc-lau">{t.doan((t) => <>{t("vanDangTai")} <a href="">{t("taiLai")}</a></>)}</p>
-      </div>
+      {bao}
     </div>
   );
 }

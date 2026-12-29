@@ -68,7 +68,7 @@ export default async function Page({ params, searchParams }: {
       </div>
     );
   }
-  const nhanKy = (h: DongKy) => (h.moPhong ? `${h.ten} (${t("moPhong")})` : h.ten);
+  const nhanKy = (h: DongKy) => (h.moPhong ? <>{h.ten} ({t.giu("moPhong")})</> : h.ten);
   const pc = (v: number) => `${v}%`;
   const so = (v: number) => String(v);
   const chiSo: { ma: string; chuoi: (number | null)[]; max: number; dinhDang: (v: number) => string }[] = [
@@ -96,7 +96,7 @@ export default async function Page({ params, searchParams }: {
             const h = huongDoi(c.chuoi, c.ma === "hailong" ? 0.05 : c.ma === "khieuNai" ? 1 : 0.5);
             return (
               <div key={c.ma}>
-                <BieuDoCot ten={t(`bieuDo.${c.ma}` as never)} max={c.max} dinhDang={c.dinhDang} khongDu={t("bieuDo.khongDu")}
+                <BieuDoCot ten={t.giu(`bieuDo.${c.ma}` as never)} max={c.max} dinhDang={c.dinhDang} khongDu={t.giu("bieuDo.khongDu")}
                   cot={hang.map((x, i) => ({ nhan: nhanKy(x), v: c.chuoi[i], moPhong: x.moPhong }))} />
                 {h && <p className="muted">{t.giu(`bieuDo.${h}` as never)}</p>}
               </div>

@@ -953,3 +953,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## PK1 (thêm 26/12/2026)
 - **PK1** — Web: passkey làm bước hai cho giáo viên và quản trị, chặn ở cơ sở dữ liệu, bật theo từng trường, mặc định tắt (L).
+
+## SK1 (thêm 29/12/2026)
+- **SK1** — Web: khung chờ của mỗi trang rút từ chính trang đó, CI đo độ khớp (M, mã tạm).

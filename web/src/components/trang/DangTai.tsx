@@ -1,6 +1,7 @@
 import { getTranslations } from "@/i18n/dich_may_chu";
 import { KHUNG } from "@/lib/giao_dien/khung_cho";
 import KhungCho from "./KhungCho";
+import KhungChoTrang from "./KhungChoTrang";
 
 const TAB: Record<string, string[]> = { s: ["label", "hs.dangKy", "hs.thuThach"], t: ["label", "gv.clb", "gv.thuThach", "gv.diemDanh"], a: ["label", "qt.hocKy", "qt.tienDo"] };
 
@@ -13,5 +14,6 @@ export default async function DangTai({ khoa, cong, ngoai }: { khoa?: string; co
   const cua = Object.entries(KHUNG).filter(([k]) => (khoa ? k === khoa : cong && (k === cong || k.startsWith(`${cong}/`))));
   const ten = Object.fromEntries(cua.flatMap(([, v]) => (v.ten ? [[v.ten, t.giu(v.ten)]] : [])));
   const nhanTab = Object.fromEntries((cong ? TAB[cong] : []).map((k) => [k, k === "label" ? t(`congTab.${k}` as never) : t.giu(`congTab.${k}`)]));
-  return <KhungCho khoa={khoa} ten={ten} nhanTab={nhanTab} ngoai={ngoai} />;
+  const Khung = khoa === "cong-khai" ? KhungCho : KhungChoTrang;
+  return <Khung khoa={khoa} ten={ten} nhanTab={nhanTab} ngoai={ngoai} />;
 }

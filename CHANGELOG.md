@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-29 — SK1 (web): khung chờ trùng với nội dung sắp hiện
+
+- Khung chờ của 63 trang trong cổng nay rút từ chính trang thật: cùng thẻ, cùng lớp CSS, chữ thay bằng vạch dài tương đương. Trước đây 63 trang dùng chung 8 hình vẽ tay.
+- Nội dung về thì tên trang, thanh mục, đường về và thanh nút đứng yên, chỉ phần dữ liệu hiện dần, không trượt.
+- Trang kết quả giữ một hình cho mọi kết quả, không hé lộ em có chỗ hay chưa.
+- Trang So sánh học kỳ: hết tràn ngang khi chữ 150 % trở lên trên điện thoại; tên chỉ số trong biểu đồ đổi ngay khi bấm VI / EN.
+- CI đo từng khung chờ cạnh trang thật ở 360 và 1280 px.
+- `web/src/lib/giao_dien/{hinh_khung,hinh_trang}.ts` (mới), `web/src/components/trang/{KhungChoTrang (mới),KhungCho,DangTai}.tsx`, `KhungCho.css`, `web/src/app/{motion,globals}.css`, trang `a/[org]/so-sanh`, `components/so_sanh/BieuDoCot.tsx`, `web/scripts/{rut-khung-cho,so-khung-cho}.mjs` (mới), `web/scripts/soi/*`, `.github/workflows/web.yml`, `DESIGN.md` mục 8 (L18).
+- Tests: `web/tests/sk1_khung_cho_dong_bo.test.ts` (mới).
+
 ## 2026-12-29 — LB5 (web): liên kết đã có hình thì bỏ gạch chân, trang đầu quản trị kín chỗ hơn
 
 - Hàng liên kết và liên kết câu lạc bộ của giáo viên đã có hình đứng trước thì không gạch chân nữa. Rê chuột hoặc đi bằng bàn phím thì gạch chân hiện lại. Liên kết không có hình giữ gạch chân.
