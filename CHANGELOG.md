@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-29 — NH1 (web): phiếu đăng ký của học sinh bớt cảm giác "nhựa"
+
+- Theo phản hồi của một người xem thiết kế. Đồng hồ tới hạn bỏ khung xám viền đậm bao ngoài, còn ba ô số.
+- Thẻ câu lạc bộ trong phiếu là một ô viền mảnh, liên kết "Chi tiết" nằm trong ô. Vạch số chỗ mảnh và xám, không còn vạch đen.
+- Nút đang tắt ở mọi trang bỏ viền nét đứt. Bóng của hộp dữ kiện và dòng trạng thái nhẹ đi.
+- `web/src/app/{globals,ui,tokens}.css`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Tests: `web/tests/nh1_bot_nhua.test.ts` (mới).
+
 ## 2026-12-29 — TD3 (web): trang đầu tối giản theo ô sản phẩm, có tab Đăng ký
 
 - Theo Truong: trang đầu còn phần mở đầu với một nút và bốn ô lớn theo vai (Học sinh, Nhà trường, Giáo viên, Phụ huynh), mỗi ô có máy xếp quạt hiện màn hình thật (dữ liệu mô phỏng), theo kiểu ô sản phẩm của apple.com/vn.

@@ -223,7 +223,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                             {m.coChiTieu && (
                               <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
                                 <span className="seat-text">{t.ghep((t) => `${t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}${m.dong ? `, ${t("cho.dong")}` : ""}`)}</span>
-                                <span className="seat-bar" aria-hidden="true"><span className={`seat-fill${m.dong ? " seat-over" : ""}`} style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
+                                <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
                               </span>
                             )}
                             {c.quanTam && <span className="tile-desc">{t.giu("chon.daDanhDau")}</span>}

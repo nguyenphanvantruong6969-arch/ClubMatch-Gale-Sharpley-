@@ -852,7 +852,7 @@
   /* PC1 (H6): hạn chót là điều cần thấy nhất; mực đậm, không bao giờ mờ hay đỏ (Red Means Wrong). */
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
   /* Đồng hồ tới hạn (Truong, 2026-12-28): ba ô ngày, giờ, phút rộng bằng nhau, mỗi chữ số một ô con bằng nhau; giờ đóng ở bên phải, hết chỗ thì xuống dưới. */
-  .dem-nguoc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-md); padding: var(--s-sm); background: var(--surface-2); border: 1px solid var(--vien-hop); border-radius: var(--r-sm); box-shadow: var(--shadow-hop); }
+  .dem-nguoc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-md); }
   .dem-nguoc > .han { flex: 1 1 12rem; line-height: 1.4; text-wrap: wrap; white-space: pre-line; }
   .dem-so { flex: 1 1 14rem; max-inline-size: 20rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); }
   .dem-o { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-block: var(--s-2xs); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); }
@@ -877,7 +877,7 @@
     .reg { gap: var(--s-sm); }
     .reg .reg-step:has(.reg-buoi-dau), .reg .reg-buoi { gap: var(--s-xs); }
     /* HD1: đồng hồ gọn theo chiều cao, để tên và nút Chọn của câu lạc bộ đầu tiên vẫn nằm trên thanh nút. */
-    .dem-nguoc { padding-block: var(--s-xs); row-gap: var(--s-2xs); }
+    .dem-nguoc { row-gap: var(--s-2xs); }
     .dem-nguoc > .han { line-height: 1.3; }
     .dem-o { padding-block: 2px; }
     .dem-o > strong { line-height: 1.1; }
@@ -915,7 +915,11 @@
   .tile-item { display: grid; gap: var(--s-2xs); }
   /* GG1 (D): thẻ đăng ký gọn: mô tả tối đa 2 dòng (đủ chữ trong «Chi tiết»), màn rộng 2 cột. */
   .reg .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); align-items: stretch; }
-  .reg .tile-item { grid-template-rows: 1fr auto; }
+  /* NH1: trong phiếu, thẻ là cả ô (tên, mô tả, chỗ, «Chi tiết»): một viền mảnh thay cho viền đậm quanh nút và liên kết rời bên dưới. */
+  .reg .tile-item { grid-template-rows: 1fr auto; gap: 0; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .reg .tile-item:has(> .tile[aria-pressed="true"]) { border-color: var(--action); background: var(--selected); }
+  .reg .tile { background-color: transparent; border-color: transparent; }
+  .reg .tile-more { margin: 0 var(--s-md) var(--s-xs); }
   .tile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2xs) var(--s-xs); }
   .reg .tile-desc.gon { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .reg .tile-state { min-inline-size: 0; }
@@ -967,8 +971,8 @@
   .sheet-facts dd { margin: 0; font-feature-settings: "tnum" 1, "lnum" 1; }
   .seat { display: grid; gap: var(--s-2xs); }
   .seat-text { font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; color: var(--text-2); }
-  .seat-bar { display: block; height: 0.25rem; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
-  .seat-fill { display: block; height: 100%; background: var(--text-2); }
+  .seat-bar { display: block; height: 0.1875rem; background: var(--border); border-radius: var(--r-pill); overflow: hidden; }
+  .seat-fill { display: block; height: 100%; background: var(--border-control); }
   /* BS4: biểu đồ nhỏ so sánh học kỳ (thanh ngang HTML, chữ cỡ nhãn). Thanh mô phỏng gạch chéo, không chỉ đổi màu. */
   .bs4-luoi { display: grid; gap: var(--s-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .bs4-ve { margin: 0; display: grid; gap: var(--s-xs); }
@@ -979,7 +983,6 @@
   .bs4-ve .seat-bar { height: 0.5rem; }
   .bs4-mo-phong { background: repeating-linear-gradient(45deg, var(--text-2) 0 3px, transparent 3px 6px); }
   .bs4-hang-lien-ket { display: flex; flex-wrap: wrap; gap: var(--s-md); }
-  .seat-over { background: var(--text); }
   .rank-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-sm); align-items: center; padding: var(--s-xs) var(--s-sm); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); position: relative; }
   .rank-n { color: var(--action); font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
   .rank-name { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-xs); align-items: center; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }

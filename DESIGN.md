@@ -267,7 +267,7 @@ figures instead (not met yet: section 7, rule 7).
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
-- **Deadline Clock (HD1; Truong, 2026-12-28).** `DemNguoc` shows days, hours : minutes in three tiles of equal width, always two digits (04 23:07), with the closing
+- **Deadline Clock (HD1; Truong, 2026-12-28).** `DemNguoc` shows days, hours : minutes in three tiles of equal width, always two digits (04 23:07), with no outer box around them (NH1), with the closing
   time in `.han` beside or below; the form state is its own status line under the clock. Server time, no seconds, no red. When a minute passes, only the digit that changed rolls down (at most 300 ms,
   `transform` and `opacity`, once); with reduced motion it just changes. Screen readers get one sentence instead of the tiles.
 
@@ -292,7 +292,8 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 ### Shadow Vocabulary
 - **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
   a club tile while it is being dragged, and popovers/menus.
-- **Fact box** (`--shadow-hop`, with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the deadline clock.
+- **Fact box** (`--shadow-hop`, one faint 1px layer since NH1; with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the
+  registration status line. The deadline clock has no outer box.
 - **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
   bottom action bar on phones.
 
@@ -347,7 +348,8 @@ no auto-submit on change.
 - **Status chips** (2px corners, never a pill, label type, icon + word) keep a wash only when the color carries meaning: Placed or done (moss), Waitlist and
   the draw (gold), Error (rust). **Neutral chips are words** (PM1): muted text, no fill, no side padding: club types Tự do / Giới hạn / Tuyển chọn,
   Not submitted and other neutral states. They differ by word and icon, not color. A "needs attention" chip (`.chip-can`: new, pending, a count) keeps its wash.
-  A disabled button keeps the grey fill and takes a dashed outline.
+  A disabled button keeps the grey fill and a soft solid edge (NH1: the old dashed outline read as an unfinished placeholder); the reason stands beside it (L22).
+  **Plastic look (NH1, Truong, 2026-12-29):** no box inside a box, no heavy bar or frame that repeats what the text says, one faint shadow at most.
 
 ### Cards / Containers
 - Prefer plain sections with a Hairline divider and spacing over boxes. A container earns a box only when it is a
