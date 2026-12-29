@@ -200,11 +200,11 @@
       "theoDoi": {
         "term": "Follow the forms",
         "loi": "See at once which class is behind",
-        "text": "The school sees forms per class and reminds students who have not sent one.",
+        "text": "The school counts forms by class and reminds late students.",
         "anh": "A laptop showing sign-up progress by class, sample data"
       },
       "xep": {
-        "term": "Place after the deadline",
+        "term": "Place students",
         "loi": "The same data gives the same result",
         "text": "The school runs trial placements and publishes one. The lottery seed is locked for the whole term.",
         "anh": "A laptop showing the placement runs, sample data"
