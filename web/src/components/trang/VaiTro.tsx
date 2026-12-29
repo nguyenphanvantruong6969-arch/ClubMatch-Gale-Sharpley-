@@ -35,7 +35,8 @@ export default function VaiTro() {
       ))}
       <div className="vai-cuoi">
         <p className="vai-ghi">{t.giu("ghiChu")}</p>
-        <Link href="/demo">{t.giu("thu")}</Link>
+        <h2>{t.giu("moi")}</h2>
+        <Link href="/demo" className="btn btn-secondary">{t.giu("thu")}</Link>
       </div>
     </>
   );

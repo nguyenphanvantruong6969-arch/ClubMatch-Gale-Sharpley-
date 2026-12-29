@@ -7,7 +7,7 @@
 - Ba phần tự thử chuyển sang trang Chạy thử; thẻ lợi ích chuyển sang trang Cách hoạt động.
 - Đầu trang có thêm "Đăng ký"; trang đăng nhập có hai mục Đăng nhập và Đăng ký (cùng biểu mẫu, tài khoản được tạo ở lần xác nhận mã đầu tiên).
 - Ảnh màn hình bản tiếng Anh dùng cả dữ liệu mẫu tiếng Anh (tên câu lạc bộ, học sinh, buổi).
-- Cuối trang đầu có liên kết sang trang Chạy thử. Logo lớn nằm cùng nền với lời mở đầu (bỏ dải nền và đường kẻ riêng); màn rộng thì lời bên trái, logo bên phải (`khung_ke.css`).
+- Cuối trang đầu có lời mời "Đã sẵn sàng khám phá?" và nút sang trang Chạy thử. Logo lớn nằm cùng nền với lời mở đầu (bỏ dải nền và đường kẻ riêng); màn rộng thì lời bên trái, logo bên phải (`khung_ke.css`).
 - `web/src/components/trang/{VaiTro.tsx,VaiTro.css}` (mới, thay `CachDung.tsx`), `web/src/app/[locale]/{page,demo/page,how-it-works/page,sign-in/page}.tsx`, `web/src/components/TaiKhoanNav.tsx`, `web/src/app/{globals,khung_ke,tokens}.css`, `web/messages/{vi,en}.json`, `web/scripts/{chup-anh-san-pham,anh_du_lieu_en}.mjs`, `web/public/anh-*.png`, `web/scripts/kiem-trang-cong.mjs`.
 - Tests: `web/tests/{px9_trang_chu,px5_mo_phong,bt1_chu_de,vl2_khung_ke}.test.ts` khoá bố cục mới thay bố cục cũ.
 
