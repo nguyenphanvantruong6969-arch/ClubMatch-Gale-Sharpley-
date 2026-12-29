@@ -132,6 +132,7 @@ it("khiếu nại, đổi chỗ, danh sách chờ", async () => {
   await ve("b_doi", trang(doi));
   await ve("b_doi_tim", trang(doi, { q: "nguyen" }));
   await ve("b_doi_em", trang(doi, { hs: id(3000) }));
+  await ve("b_doi_don", trang(doi, { don: id(701) }));
   datRest(chung("MONITORING", {}, { doi_cho_tay_du_lieu: du(0) })); await ve("b_doi_trong", trang(doi));
 
   const cho = await import("../../src/app/[locale]/a/[org]/hoc-ky/[term]/danh-sach-cho/page");

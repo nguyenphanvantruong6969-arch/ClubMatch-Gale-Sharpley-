@@ -162,7 +162,7 @@ export const canhC: Canh[] = [
   canh("c_home_trong", { select: { club_staff: [], homeroom_class: [], term: [] } }, goi(TrangChu)),
   canh("c_dd_ds", dsDiemDanh(12), goi(DdDs)),
   canh("c_dd_ds_trong", { select: { term: [] } }, goi(DdDs)),
-  canh("c_tt_ds", { select: { ...NV, club: [0, 3, 6, 9].map((i) => clb(i)), term: [hk("OPEN")], challenge: [thuThach("QUIZ")] } }, goi(TtDs)),
+  canh("c_tt_ds", { select: { ...NV, club: [0, 3, 6, 9].map((i) => clb(i)), term: [hk("OPEN")], challenge: [thuThach("QUIZ"), { ...thuThach("MEDIA"), id: uid(6), club_id: clb(3).id }] } }, goi(TtDs)),
   canh("c_tt_soan", soan("QUIZ", 32), goi(TtSoan, c)),
   canh("c_tt_soan_thieu", soan("QUIZ", 3), goi(TtSoan, c)),
   canh("c_tt_soan_trong", soan("QUIZ", 0), goi(TtSoan, c)),

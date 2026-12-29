@@ -158,13 +158,15 @@ export default async function Page({ params, searchParams }: {
           </HangGap>
         )}
 
-        {choCham && (
-          <HangGap nhom="kq" ten={t.giu("csv.title")}>
-            <p className="muted">{t.giu("csv.hint")}</p>
-            <NhapCsv chu={{ nay: chuCsv(locale), kia: chuCsv(ngonNguKia(locale)) }} termId={hocKy.id} />
-          </HangGap>
-        )}
       </div>
+      {/* LB4: không gấp, để từ trang đầu tới lúc ghi điểm chỉ bốn lần bấm (kể cả chọn tệp). */}
+      {choCham && (
+        <section className="section" aria-labelledby="s-csv">
+          <h2 id="s-csv">{t.giu("csv.title")}</h2>
+          <p className="muted">{t.giu("csv.hint")}</p>
+          <NhapCsv chu={{ nay: chuCsv(locale), kia: chuCsv(ngonNguKia(locale)) }} termId={hocKy.id} />
+        </section>
+      )}
     </div>
   );
 }

@@ -54,11 +54,12 @@ describe("GG1 C: không mất việc nào", () => {
 });
 
 describe("GG1 C: cái gì thấy, cái gì gấp", () => {
-  it("soạn thử thách: câu hỏi và chỗ còn thiếu thấy ngay; cài đặt, nhập tệp, xoá thì gấp", () => {
+  it("soạn thử thách: câu hỏi và chỗ còn thiếu thấy ngay; cài đặt, xoá thì gấp; nhập tệp thấy ngay (LB4)", () => {
     const v = thay(trang("c_tt_soan"));
     expect(v).not.toContain('name="phut"');
     expect(v).not.toContain('name="stem"');
-    expect(v).not.toContain('name="tep"');
+    expect(dem(v, 'name="tep"')).toBe(1);
+    expect(v).not.toContain("Xoá cả thử thách này</button>");
     expect(v).toContain("10 phút, mỗi câu 60 giây");
     expect(v).toContain("1. Câu 1:");
     expect(thay(trang("c_tt_soan_thieu"))).toContain("Cần bổ sung trước khi mở thử thách");
@@ -66,12 +67,12 @@ describe("GG1 C: cái gì thấy, cái gì gấp", () => {
   it("ngân hàng trống thì form thêm câu mở sẵn", () => {
     expect(thay(trang("c_tt_soan_trong"))).toContain('name="stem"');
   });
-  it("kết quả: bảng điểm thấy, phân tích gấp nhưng báo số câu cần xem, nhập tệp gấp; lệch chấm vẫn thấy", () => {
+  it("kết quả: bảng điểm thấy, phân tích gấp nhưng báo số câu cần xem, nhập tệp thấy ngay (LB4); lệch chấm vẫn thấy", () => {
     const v = thay(trang("c_tt_kq"));
     expect(v).toContain("HS100");
     expect(v).toContain("2 câu cần xem");
     expect(v).not.toContain('name="lyDo"');
-    expect(v).not.toContain('type="file"');
+    expect(dem(v, 'type="file"')).toBe(1);
     expect(thay(trang("c_tt_kq_media"))).toContain("lệch nhau trung bình hơn 1,5 điểm");
   });
   it("chấm: một bài trước mắt, các bài khác gấp; chỉ mã bài và điểm của chính người chấm", () => {

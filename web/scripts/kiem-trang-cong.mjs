@@ -187,9 +187,10 @@ async function bangTrinhDuyet() {
       const v1 = await vi_tri();
       can(v1.bar.bottom <= v1.ck.top + 1 && v1.bar.top > v1.cao * 0.3 && await thay(tiep) && await thay(s.p.locator(".action-bar .link-btn")), `[${ten}] bảng cookie không che thanh nút (thanh ${Math.round(v1.bar.top)}–${Math.round(v1.bar.bottom)}, bảng từ ${Math.round(v1.ck.top)}, màn hình ${v1.cao})`);
       // Chưa chọn câu lạc bộ nào thì chưa đi tiếp được, và trang nói vì sao.
-      const lyDo = s.p.getByText(m.dangKy.chon.canChon);
+      const lyDo = s.p.locator("#can-chon");
+      const conThieu = async (...buoi) => await lyDo.isVisible() && (await lyDo.innerText()).trim() === m.dangKy.chon.canChonBuoi.replace("{buoi}", buoi.join(", "));
       await tiep.click({ force: true });
-      can(await tiep.getAttribute("aria-disabled") === "true" && await lyDo.isVisible() && await s.p.getByRole("heading", { name: m.dangKy.chon.tieuDe }).count() === 1, `[${ten}] chưa chọn câu lạc bộ: nút Tiếp tục khoá, có lý do`);
+      can(await tiep.getAttribute("aria-disabled") === "true" && await conThieu("Thứ Hai", "Thứ Sáu") && await s.p.getByRole("heading", { name: m.dangKy.chon.tieuDe }).count() === 1, `[${ten}] chưa chọn câu lạc bộ: nút Tiếp tục khoá, có lý do kèm tên các buổi`);
       await s.chup("dang-ky-cookie");
       // BT12: ở 360 × 640, sau khi trả lời bảng cookie, thấy tên và nút Chọn của câu lạc bộ đầu tiên mà không phải cuộn.
       // Cả thẻ (mô tả, số chỗ, Chi tiết) cao hơn phần còn lại của màn hình này nên không đặt làm mức.
@@ -206,8 +207,12 @@ async function bangTrinhDuyet() {
         await b.chup("bt12-the-dau");
         await b.xong();
       }
-      await s.p.locator("button.tile").first().click();
-      can(await tiep.getAttribute("aria-disabled") === null && await lyDo.count() === 0, `[${ten}] chọn một câu lạc bộ thì nút mở`);
+      // LB4: bước chọn gồm mọi buổi, nên phải chọn đủ các buổi thì nút mới mở.
+      const buoi = s.p.locator(".reg-buoi");
+      await buoi.nth(0).locator("button.tile").first().click();
+      can(await tiep.getAttribute("aria-disabled") === "true" && await conThieu("Thứ Sáu"), `[${ten}] mới chọn một buổi: nút vẫn khoá, chỉ nêu buổi còn thiếu`);
+      await buoi.nth(1).locator("button.tile").first().click();
+      can(await tiep.getAttribute("aria-disabled") === null && await lyDo.count() === 0, `[${ten}] chọn đủ các buổi thì nút mở`);
       await tiep.click();
       can(await s.p.getByRole("heading", { name: m.dangKy.xep.tieuDe }).count() === 1, `[${ten}] bấm Tiếp tục sang bước xếp thứ tự`);
       await s.p.getByRole("button", { name: m.ck.tuChoi }).click();
@@ -252,7 +257,7 @@ async function bangTrinhDuyet() {
         // Liên kết trong app: hỏi, chọn ở lại thì vẫn ở trang này.
         await n.p.locator('.reg a[href$="how-it-works"], .reg a[href$="cach-hoat-dong"]').first().click();
         await n.p.waitForTimeout(600);
-        can(hoi.includes("confirm") && await n.p.locator(".rank-list").count() === 1, `[${ten}] chưa gửi mà bấm liên kết: hỏi lại và ở lại được`);
+        can(hoi.includes("confirm") && await n.p.locator(".rank-list").count() === 2, `[${ten}] chưa gửi mà bấm liên kết: hỏi lại và ở lại được`);
         // Đóng thẻ: trình duyệt hỏi (để cuối, vì trang không hỏi thì thẻ đóng luôn).
         await n.p.close({ runBeforeUnload: true });
         await new Promise((r) => setTimeout(r, 600));

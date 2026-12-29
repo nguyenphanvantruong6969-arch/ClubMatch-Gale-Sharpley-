@@ -144,6 +144,9 @@ jobs:
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts
           node scripts/kiem-phan-ung.mjs http://localhost:3000 --soi scripts/soi/out
+      - name: Từ trang đầu tới mọi việc tối đa 4 lần bấm (LB4)
+        if: matrix.phan == 1
+        run: node scripts/kiem-lan-bam.mjs --soi scripts/soi/out
       - name: Chữ 100, 130, 150, 200 % ở 360 px, không trang nào tràn ngang hay cắt chữ (CHU1, Playwright)
         if: matrix.phan == 1
         run: node scripts/kiem-phong-chu.mjs http://localhost:3000 --soi scripts/soi/out

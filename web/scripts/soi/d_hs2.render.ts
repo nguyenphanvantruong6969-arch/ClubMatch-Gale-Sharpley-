@@ -28,6 +28,7 @@ it("các trang phụ", async () => {
     ["hs_vong2", Vong2, { vong2_cua_toi: (a: { p_pham_vi?: string }) => (a.p_pham_vi ? F.DOI_CLB : F.VONG2), vong2_ket_qua_cua_toi: [] }],
     ["hs_khao_sat", KhaoSat, { khao_sat_cua_toi: F.KHAO_SAT }],
     ["hs_ban", BanCanSu, { viec_ban_can_su: [{ club_id: F.CLB[3].id, club_name: F.TEN[3] }], ban_can_su_clb: F.BAN }],
+    ["hs_ban_2clb", BanCanSu, { viec_ban_can_su: [2, 3].map((i) => ({ club_id: F.CLB[i].id, club_name: F.TEN[i] })), ban_can_su_clb: F.BAN }],
     ["hs_clb", CauLacBo, { xem_truoc_clb: F.XEM_TRUOC }],
   ];
   for (const [ten, P, rpc] of canh) {

@@ -9,9 +9,6 @@ import { GHI_CHU_MAX, NHAN_O, O_GHI_CHU, type GhiChu, type HoSo } from "@/lib/ph
 import HangClb from "./HangClb";
 import { phanTram } from "@/lib/phan_bo/tinh_hinh";
 
-/** Số ghi chú hiện đủ; cũ hơn thì gấp thành hàng. */
-const SO_GHI_MO = 2;
-
 /** QL2: lịch sử theo học kỳ và ghi chú bàn giao của một CLB; dùng chung cho admin (`ve="a"`) và giáo viên (`ve="t"`). */
 export default async function HoSoClbView({ locale, org, term, ve, d }: {
   locale: string; org: string; term: string; ve: "a" | "t"; d: HoSo;
@@ -36,7 +33,9 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
           <div key={k}><dt>{tt.giu(NHAN_O[k])}</dt><dd className="giu-dong">{g[k]}</dd></div>
         ))}
       </dl>
+      {/* LB4, L25: ghi chú cũ cũng hiện đủ, và nút xoá đứng ngoài hàng gấp. */}
       {g.duoc_sua && (
+        <>
         <details className="gy-mo ghi-sua">
           <summary>{tt.giu("sua")}</summary>
           <form action={suaBanGiaoAction} className="form-grid">
@@ -45,9 +44,10 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
             <p className="hint">{tt.giu("nhac")}</p>
             <div className="row-actions"><NutGui className="btn btn-secondary">{tt.giu("luuSua")}</NutGui></div>
           </form>
-          <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
-            nhan={{ xoa: tt.giu("xoa"), xacNhan: tt.giu("xacNhanXoa"), huy: tt.giu("huy"), cauHoi: tt.giu("cauHoiXoa") }} />
         </details>
+        <XoaCoXacNhan action={xoaBanGiaoAction} an={{ ...an, id: g.id }}
+          nhan={{ xoa: tt.giu("xoa"), xacNhan: tt.giu("xacNhanXoa"), huy: tt.giu("huy"), cauHoi: tt.giu("cauHoiXoa") }} />
+        </>
       )}
     </>
   );
@@ -59,26 +59,14 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
       <section className="section" aria-labelledby="hs-ghi">
         <h2 id="hs-ghi">{tt.giu("ghiChu")}</h2>
         {d.ghi_chu.length === 0 ? <p>{tt.giu("chuaCoGhiChu")}</p> : (
-          <>
             <ul className="hang-ds luoi-the">
-              {d.ghi_chu.slice(0, SO_GHI_MO).map((g) => (
+              {d.ghi_chu.map((g) => (
                 <li key={g.id} className="ghi">
                   <h3 className="hang-ten">{g.ky}</h3>
                   {noiDung(g)}
                 </li>
               ))}
             </ul>
-            {d.ghi_chu.length > SO_GHI_MO && (
-              <div className="hang-gap-ds ds-rong">
-                {d.ghi_chu.slice(SO_GHI_MO).map((g) => (
-                  <details key={g.id} className="hang-gap hang-muc">
-                    <summary><span>{g.ky}</span><span className="hang-gap-tt">{g.tac_gia}</span></summary>
-                    <div className="hang-gap-than ghi">{noiDung(g)}</div>
-                  </details>
-                ))}
-              </div>
-            )}
-          </>
         )}
         {d.them_duoc && (
           <details className="gy-mo">
@@ -130,14 +118,14 @@ export default async function HoSoClbView({ locale, org, term, ve, d }: {
                   <div className="row-actions"><NutGui className="btn btn-secondary">{tt.giu("noi")}</NutGui></div>
                 </form>
               )}
-              {d.ky.length > 1 && (
-                <div className="row-actions">
-                  <XoaCoXacNhan action={tachHoSoAction} an={an}
-                    nhan={{ xoa: tt.giu("tach"), xacNhan: tt.giu("xacNhanTach"), huy: tt.giu("huy"), cauHoi: tt.giu("cauHoiTach") }} />
-                </div>
-              )}
             </div>
           </details>
+          {d.ky.length > 1 && (
+            <div className="row-actions">
+              <XoaCoXacNhan action={tachHoSoAction} an={an}
+                nhan={{ xoa: tt.giu("tach"), xacNhan: tt.giu("xacNhanTach"), huy: tt.giu("huy"), cauHoi: tt.giu("cauHoiTach") }} />
+            </div>
+          )}
         </section>
       )}
     </>

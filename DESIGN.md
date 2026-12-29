@@ -598,6 +598,12 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     - `ThongBao` with `muc`: bold title for the point, then one flowing paragraph for a single item, or a bulleted list from two items.
     - `ketQua.lyDo.*` must match the allocation engine word for word; change both together or neither.
 
+18. **At most four presses** (Truong, 2026-12-29: "số nút cần được click phải tối đa là 4"). From the first page of a portal, every task is done in four
+    presses or fewer. A link, a row that must be opened, a button and a file picker count one each, the submit included; deleting with a confirmation counts two.
+    Typing, ticking and choosing from a list are the content of the task and do not count. The side bar and menu do not count as shortcuts.
+    When this meets rule 13 (closed forms), the four presses win: link straight to the page, or leave the form open. Never remove a confirmation to save a press.
+    Checked by `web/scripts/kiem-lan-bam.mjs` on every push and by `web/tests/lb4_toi_da_bon_lan_bam.test.ts` for the registration form.
+
 ### The laws to follow (PX27)
 Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).
 A page passes when every check of the laws that touch it passes. **Evidence** says how far to trust the law: strong, mixed, or standard (an accessibility

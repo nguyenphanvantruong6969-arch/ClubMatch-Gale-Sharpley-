@@ -61,9 +61,11 @@ describe("GG1 đăng ký", () => {
     expect(h).not.toContain("viec-can-lam-tieu-de");
     expect(h).toContain("Phiếu chưa được nộp.");
     expect(h).toContain("tile-desc gon");
-    // Buổi đầu là thứ Hai (xếp theo thứ, không theo vần): đúng các câu lạc bộ của buổi ấy.
-    expect(h).toContain("Thứ Hai");
-    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</button>")).toBe(F.CLB.filter((x) => x.day_id === "d2").length);
+    // LB4: bước chọn gồm mọi buổi. Thứ Hai đứng đầu (xếp theo thứ, không theo vần), và câu lạc bộ nào cũng có mặt.
+    const buoi = [...h.matchAll(/data-buoi="([^"]*)"/g)].map((m) => m[1]);
+    expect(buoi[0]).toBe("d2");
+    expect([...buoi].sort()).toEqual(F.NGAY.map((x) => x.id).sort());
+    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</button>")).toBe(F.CLB.length);
     expect(dem(h, "btn-primary")).toBeLessThanOrEqual(1);
   });
 });
@@ -89,8 +91,8 @@ describe("GG1 các trang phụ của học sinh", () => {
     const t = thay(h);
     expect(t).toContain("table-wrap bang-du");
     expect(t).toContain("1 chờ duyệt");
-    expect(t).toContain("Đổi ngày");
-    expect(t).not.toContain('type="date"');
+    // LB4: ô đổi ngày luôn hiện, đúng một ô.
+    expect(dem(t, 'type="date"')).toBe(1);
     expect(h).toContain("bang-dd");
     expect(h).toContain("ten-phu");
     expect(t).not.toContain('name="tieu_de"');

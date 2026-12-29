@@ -71,6 +71,8 @@ const RIENG: Record<string, Record<string, string>> = {
   nhoMaRoiDangNhap: { ma: "ABCDEFGH23" },
   lienKetAction: { ma: "ABCDEFGH" },
   moKhoaAction: { org: ID },
+  // LB4: ô chọn chỗ mới gồm cả buổi và câu lạc bộ.
+  doiChoTayAction: { clb: `${ID}:${ID}` },
   luuPhieu: { moNhom: "khong", cho: "20", thanhVien: "5", kyNang: "khong", thuThach: "" },
   luuCauHoi: { kind: "numeric", dapAn: "4", saiSo: "0", stem: "Cau hoi hop le", nhom: "a", diem: "1", sort: "1", doKho: "easy", giaTri: "4" },
 };

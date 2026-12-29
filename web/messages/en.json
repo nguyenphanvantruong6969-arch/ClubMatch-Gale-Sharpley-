@@ -2077,16 +2077,17 @@
     "han": "Closes at {gio} on {ngay}.",
     "dangLuu": "Saving draft…",
     "daLuuNhap": "Draft saved at {luc}.",
-    "buoiThu": "Step {b} of {tong}, session {ten}",
     "buocCuoi": "Step {b} of {tong}",
     "chon": {
       "tieuDe": "Choose clubs",
-      "goiY": "Choose up to {toiDa} clubs you really like, not by how many others are choosing.",
+      "goiY": "Choose clubs you really like, not by how many others choose.",
+      "toiDa": "Up to {toiDa} clubs",
       "khongCo": "There are no clubs in this session yet. The list appears when the school adds clubs.",
       "daChon": "Chosen",
       "chon": "Choose",
       "daDanhDau": "Marked",
-      "canChon": "Choose a club to continue."
+      "canChon": "Choose a club to continue.",
+      "canChonBuoi": "Still to choose: {buoi}."
     },
     "cho": {
       "dem": "{n} chosen / {cho} seats",
@@ -3034,7 +3035,7 @@
     "buoiKe": "Next session: {ngay}",
     "buoiKeNghi": "Next session: {ngay} (cancelled)",
     "khongCoBuoi": "No scheduled session.",
-    "doiNgay": "Change date",
+    "moBuoi": "Open this session",
     "caKy": "Whole term",
     "soBuoi": "{n, plural, one {# session} other {# sessions}}",
     "toiNghi": "Cancel or change room",

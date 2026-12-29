@@ -10,7 +10,7 @@ import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import TrangCan from "@/components/hoc_ky/TrangCan";
-import HangLienKet from "@/components/hoc_ky/HangLienKet";
+import LoiVaoHocKy from "@/components/hoc_ky/LoiVaoHocKy";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import TongHopPhanHoi from "@/components/ket_qua/TongHopPhanHoi";
 import TongHopKhaoSat from "@/components/khao_sat/TongHopKhaoSat";
@@ -41,10 +41,7 @@ export default async function Page({ params, searchParams }: {
   const locale = await getLocale();
   await chanChuaDongY(locale as Locale); // PX29: chưa đồng ý thì không đọc và không gửi dữ liệu
   const t = await getTranslations({ locale, namespace: "hocKy" });
-  const lk = await getTranslations({ locale, namespace: "bs3.lienKet" });
   const tt = t.long;
-  const b2 = await getTranslations({ locale, namespace: "bs2" });
-  const tc = await getTranslations({ locale, namespace: "thongBaoClb" });
   const coMa = (k: string) => t.has(k as never);
   const khong = <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   if (!SLUG.test(org) || !UUID.test(term)) return khong;
@@ -81,7 +78,6 @@ export default async function Page({ params, searchParams }: {
     </>
   );
   const daChon = runs.some((r) => r.chosen_at);
-  const trang = (duong: string) => hrefCong(locale, `/a/${org}/hoc-ky/${term}/${duong}`);
   const pt = (n: number, tong: number, l = locale) => t("phanBo.phanTram", { n, pt: phanTramChu(l, tiLe(n, tong)) });
   const ptGiu = (n: number, tong: number) => t.ghep((_, l) => pt(n, tong, l));
   const bangClb = (
@@ -207,59 +203,7 @@ export default async function Page({ params, searchParams }: {
         </div>
 
         <div className="cot-phu">
-          {/* BT2: nhiều hơn sáu trang thì đứng dưới tên nhóm (V6): chỗ trong câu lạc bộ, rồi hoạt động hằng tuần. */}
-          {daCongBo ? (
-            <>
-              <section className="section" aria-labelledby="nhom-cho">
-                <h2 id="nhom-cho">{t.giu("phanBo.nhomCho")}</h2>
-                <div className="hang-gap-ds">
-                  <HangLienKet hinh="danhSachCho" href={trang("danh-sach-cho")} ten={t.giu("cho.tieuDe")} />
-                  <HangLienKet hinh="baoSai" href={trang("khieu-nai")} ten={t.giu("khieuNai.tieuDe")} tinhTrang={t.giu("khieuNai.tt")} />
-                  <HangLienKet hinh="doiCho" href={trang("doi-cho")} ten={t.giu("doiTay.tieuDe")} />
-                  {daChon && (
-                    <>
-                      <HangLienKet hinh="vong2" href={trang("vong-2")} ten={b2.giu("admin.moTrang")} />
-                      <HangLienKet hinh="doiClb" href={`${trang("vong-2")}?pv=doi_clb`} ten={b2.giu("admin.doiClb.moTrang")} />
-                    </>
-                  )}
-                  <HangLienKet hinh="goiY" href={trang("goi-y-chi-tieu")} ten={t.giu("goiYChiTieu.tieuDe")} />
-                </div>
-              </section>
-              <section className="section" aria-labelledby="nhom-hd">
-                <h2 id="nhom-hd">{t.giu("phanBo.nhomHoatDong")}</h2>
-                <div className="hang-gap-ds">
-                  <HangLienKet hinh="diemDanh" href={trang("diem-danh")} ten={t.giu("diemDanh.tieuDe")} tinhTrang={t.giu("diemDanh.tt")} />
-                  <HangLienKet hinh="tinhHinh" href={trang("tinh-hinh-clb")} ten={t.giu("tinhHinh.tieuDe")} />
-                  <HangLienKet hinh="suKien" href={trang("su-kien")} ten={t.giu("suKien.tieuDe")} />
-                  <HangLienKet hinh="thongBaoClb" href={trang("thong-bao-clb")} ten={tc.giu("tieuDe")} />
-                  <HangLienKet hinh="lich" href={trang("lich")} ten={t.giu("lich.tieuDe")} />
-                </div>
-              </section>
-            </>
-          ) : (
-            <section className="section" aria-labelledby="viec-pb">
-              <h2 id="viec-pb">{t.giu("phanBo.chuanBi")}</h2>
-              <div className="hang-gap-ds">
-                <HangLienKet hinh="lich" href={trang("lich")} ten={t.giu("lich.tieuDe")} />
-              </div>
-            </section>
-          )}
-          {runs.length > 0 && (
-            <section className="section" aria-labelledby="tai-lieu">
-              <h2 id="tai-lieu">{t.giu("phanBo.taiLieu")}</h2>
-              <div className="hang-gap-ds">
-                {daChon && (
-                  <>
-                    <HangLienKet hinh="danhSach" href={trang("danh-sach")} ten={t.giu("phanBo.moDanhSach")} />
-                    <HangLienKet hinh="bienBan" href={trang("bien-ban")} ten={lk.giu("bienBan")} />
-                    <HangLienKet hinh="phieu" href={trang("phieu")} ten={lk.giu("phieu")} />
-                    <HangLienKet hinh="baoCao" href={trang("bao-cao")} ten={lk.giu("baoCao")} />
-                  </>
-                )}
-                <HangLienKet hinh="congBang" href={trang("cong-bang")} ten={t.giu("congBang.tieuDe")} />
-              </div>
-            </section>
-          )}
+          <LoiVaoHocKy locale={locale} org={org} term={term} daCongBo={daCongBo} daChon={daChon} coLan={runs.length > 0} />
         </div>
       </div>
     </div>

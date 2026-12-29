@@ -156,16 +156,21 @@ describe("GG1 báo sai dữ liệu", () => {
 });
 
 describe("GG1 đổi chỗ, công bằng, tình hình", () => {
-  it("mỗi buổi là một hàng gấp, chỗ hiện tại đọc được", async () => {
+  it("LB4: một biểu mẫu cho mọi buổi, thấy ngay; chỗ hiện tại của từng buổi đọc được", async () => {
     dat("MONITORING", {}, { doi_cho_tay_du_lieu: {
       term: { id: TERM, name: "HK1", phase: "MONITORING" }, buoi: [{ id: id(4), label: "Thứ Ba" }, { id: id(5), label: "Thứ Năm" }],
       clb: [{ id: id(3), name: "Cờ vua", day_id: id(4), type: "FREE", capacity: null, dang_giu: 0, moi_mo: 0 }],
       hoc_sinh: [{ membership_id: id(6), ten: "An", ma: "HS1", lop: "10A1", cho: { [id(4)]: id(3), [id(5)]: null } }], don: [], da_doi: [],
     } });
     const h = await dung(DoiCho, { hs: id(6) });
-    expect(dem(h, 'action="/act/doiChoTayAction"')).toBe(2);
+    expect(dem(h, 'action="/act/doiChoTayAction"')).toBe(1);
     expect(thay(h)).toContain("Chỗ hiện tại: Cờ vua");
-    expect(thay(h)).not.toContain("<textarea");
+    expect(thay(h)).toContain("<textarea");
+    // Mỗi buổi một nhóm lựa chọn; bỏ chỗ chỉ có ở buổi đang có chỗ, và câu lạc bộ đang giữ không đứng trong danh sách.
+    expect(dem(h, "<optgroup")).toBe(2);
+    expect(h).toContain(`value="${id(4)}:bo"`);
+    expect(h).not.toContain(`value="${id(5)}:bo"`);
+    expect(h).not.toContain(`value="${id(4)}:${id(3)}"`);
     motNutChinh(h);
   });
   it("công bằng: số liệu vẫn hiện, chỉ phần chọn lần xếp gấp", async () => {
