@@ -1,0 +1,19 @@
+/* TD3: ô lớn theo vai, kiểu ô sản phẩm của apple.com: tên to, một lợi thế, máy xếp quạt, đáy cắt ngang. */
+.vai-o { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: clip; padding: var(--s-2xl) var(--gutter) 0; text-align: center; text-wrap: balance; background: var(--surface-raised); }
+.vai-o + .vai-o { margin-block-start: var(--s-sm); }
+.vai-o[data-toi] { background: var(--o-toi); color: var(--o-toi-chu); }
+.vai-o h2 { margin: 0; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 800; }
+.vai-loi { margin: var(--s-xs) 0 0; font-size: var(--fs-section); line-height: 1.35; font-weight: 500; }
+.vai-cach { margin: var(--s-xs) 0 0; max-inline-size: 44ch; color: var(--text-2); }
+.vai-o[data-toi] .vai-cach { color: var(--o-toi-phu); }
+.quat { display: grid; justify-items: center; align-content: start; inline-size: 100%; block-size: 30rem; margin-block-start: var(--s-xl); }
+.quat > img { grid-area: 1 / 1; block-size: auto; inline-size: min(64vw, 18rem); }
+.quat > [data-cho="giua"] { z-index: 1; }
+.quat > [data-cho="trai"], .quat > [data-cho="phai"] { inline-size: min(52vw, 15rem); }
+.quat > [data-cho="trai"] { translate: -92% 5rem; rotate: -12deg; }
+.quat > [data-cho="phai"] { translate: 92% 5rem; rotate: 12deg; }
+.quat[data-kieu="may"] { align-content: end; block-size: auto; padding-block-end: var(--s-2xl); }
+.quat > [data-cho="may"] { inline-size: min(100%, 48rem); align-self: end; }
+.quat > [data-cho="goc"] { z-index: 1; align-self: end; inline-size: min(30vw, 11rem); translate: min(33vw, 23rem) var(--s-md); }
+.vai-ghi { margin: 0; max-inline-size: none; padding: var(--s-sm) var(--gutter); text-align: center; color: var(--text-2); font-size: var(--fs-label); }
+@media (max-width: 29.99rem) { .quat { block-size: 24rem; } .quat[data-kieu="may"] { block-size: auto; } }

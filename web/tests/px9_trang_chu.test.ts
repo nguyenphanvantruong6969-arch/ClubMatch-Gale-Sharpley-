@@ -8,14 +8,19 @@ import en from "../messages/en.json";
 const doc = (p: string) => readFileSync(join(__dirname, "..", p), "utf8");
 const css = doc("src/app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const trang = doc("src/app/[locale]/page.tsx");
+const chayThu = doc("src/app/[locale]/demo/page.tsx");
 
 describe("PX9: lối đăng nhập rõ ràng", () => {
-  it("phần mở đầu có nút đăng nhập, nút vào bằng mã và liên kết chạy thử; đăng ký trường nằm thấp hơn (BT10)", () => {
-    const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf("<XemTruocSanPham"));
-    expect(hero).toContain('<TaiKhoanNav kieu="hero" />');
-    expect(hero).toContain('<Link href="/vao" className="btn btn-secondary">');
-    expect(hero).toContain('<Link href="/demo">');
-    expect(trang.slice(trang.indexOf('id="cta-h"'))).toContain('href="/register-school"');
+  it("TD3: phần mở đầu chỉ một nút vào bằng mã; đăng nhập và đăng ký ở đầu trang", () => {
+    const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf("<VaiTro />"));
+    expect(hero).toContain('<TaiKhoanNav kieu="hero" khach={<Link href="/vao" className="btn btn-primary">');
+    expect(trang.match(/<Link /g)).toHaveLength(1);
+    const dau = doc("src/components/TaiKhoanNav.tsx");
+    expect(dau).toContain('<Link href="/sign-in" className="btn btn-secondary">');
+    expect(dau).toContain('query: { che: "dang-ky" }');
+    const vao = doc("src/app/[locale]/sign-in/page.tsx");
+    expect(vao).toContain("<PortalTabs");
+    expect(vao).toContain('<Link href="/register-school">');
   });
   it("nút tài khoản ở đầu trang hiện ở mọi bề rộng; sáng / đêm và ngôn ngữ vẫn có trong menu màn hẹp", () => {
     expect(css).toMatch(/\.account-nav \{ display: flex;/);
@@ -51,12 +56,19 @@ describe("PX9: bớt vẻ AI", () => {
   });
 });
 
-describe("PX14: lợi ích trước, tự thử cuối trang", () => {
-  it("thứ tự: mở đầu, lợi ích, lối vào, đăng ký, rồi ba demo; không demo nào đứng trước", () => {
-    const vt = ['className="hero"', "<LoiIch />", 'id="people-h"', 'id="cta-h"', "<HocSinhLazy hinh={HINH} />", "<CaTruongLazy />", "<ThayCoLazy />"].map((x) => trang.indexOf(x));
+describe("PX14 + TD3: trang đầu tối giản, tự thử ở trang Chạy thử", () => {
+  it("trang đầu: mở đầu rồi các ô theo vai; không demo, không thẻ lợi ích, không danh sách lối vào", () => {
+    expect(trang.indexOf("<VaiTro />")).toBeGreaterThan(trang.indexOf('className="hero"'));
+    expect(trang).not.toMatch(/Lazy|LoiIch|people-h|cta-h/);
+    const vai = doc("src/components/trang/VaiTro.tsx");
+    expect([...vai.matchAll(/khoa: "(\w+)"/g)].map((m) => m[1])).toEqual(["hs", "truong", "gv", "ph"]);
+    expect(vai).not.toMatch(/<a |<Link|<button/);
+  });
+  it("trang Chạy thử: mô phỏng từng bước đứng đầu, rồi ba demo; lợi ích ở trang Cách hoạt động", () => {
+    const vt = ["<DemoClient />", "<HocSinhLazy hinh={HINH} />", "<CaTruongLazy />", "<ThayCoLazy />"].map((x) => chayThu.indexOf(x));
     expect(vt.every((v) => v > 0)).toBe(true);
     expect(vt).toEqual([...vt].sort((a, b) => a - b));
-    expect(trang.slice(vt[6])).not.toContain("<section");
+    expect(doc("src/app/[locale]/how-it-works/page.tsx")).toContain("<LoiIch />");
   });
   it("phần mở đầu là mục riêng: cao trọn màn hình đầu, có đường kẻ ngăn với ô lợi ích", () => {
     expect(css).toMatch(/\.hero \{[^}]*min-block-size: calc\(100svh - var\(--header-h\)[^}]*border-block-end: 1px solid/);
@@ -100,8 +112,8 @@ describe("PX22: chữ to hơn trên màn hình lớn", () => {
 
 describe("PX15: theo ảnh Truong gửi", () => {
   const demo = (f: string) => doc(`src/components/trang/${f}`);
-  it("mục lợi ích không còn tiêu đề nhìn thấy, trình đọc màn hình vẫn có tên mục", () => {
-    expect(trang).toContain('<h2 id="loi-h" className="visually-hidden">');
+  it("mục lợi ích có tên mục (TD3: ở trang Cách hoạt động, tiêu đề nhìn thấy như các mục khác của trang)", () => {
+    expect(doc("src/app/[locale]/how-it-works/page.tsx")).toContain('<h2 id="loi-h">');
   });
   it("tên và điểm trong ngoặc luôn cùng một dòng, ở cả hai ngôn ngữ", () => {
     const c = demo("demo_chung.tsx");
@@ -124,8 +136,8 @@ describe("PX17: logo mở ra ở phần mở đầu", () => {
   const hinh = doc("src/components/trang/LogoLon.tsx");
   const kieu = doc("src/components/trang/LogoLon.css").replace(/\/\*[\s\S]*?\*\//g, "");
   it("đứng cuối phần mở đầu, sau tiêu đề, nút và liên kết chạy thử", () => {
-    const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf('className="loi-ich"'));
-    expect(hero.indexOf("<LogoLon />")).toBeGreaterThan(hero.indexOf('className="hero-ways"'));
+    const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf("<VaiTro />"));
+    expect(hero.indexOf("<LogoLon />")).toBeGreaterThan(hero.indexOf('className="hero-actions"'));
   });
   it("mười câu lạc bộ khác nhau ở mỗi ngôn ngữ, mỗi câu lạc bộ một vị trí", () => {
     for (const h of [vi.home, en.home]) expect(new Set(h.logoLon.clb).size).toBe(10);

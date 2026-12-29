@@ -1,7 +1,7 @@
 "use client";
 
 import LienKet from "@/components/LienKet";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useTrang } from "@/lib/ngon_ngu/dung_trang";
@@ -28,7 +28,7 @@ function hoiPhien(locale: string, pathname: string): Promise<unknown> {
  * Lối vào tài khoản ở đầu trang: "Đăng nhập" khi chưa đăng nhập; "Trang của tôi" và "Đăng xuất" khi đã đăng nhập.
  * Mặc định hiện "Đăng nhập" (đa số người xem trang công khai), rồi hỏi `/api/auth/toi` sau khi trang đã hiện.
  */
-export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" }) {
+export default function TaiKhoanNav({ kieu, khach }: { kieu: "dau" | "menu" | "hero"; khach?: ReactNode }) {
   const locale = useLocale();
   const pathname = useTrang();
   const cong = useCong();
@@ -44,13 +44,9 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
     };
   }, [locale, pathname]);
 
-  // PX9: nút chính ở phần mở đầu trang chủ dùng cùng trạng thái phiên với đầu trang.
+  // PX9: nút ở phần mở đầu trang chủ dùng cùng trạng thái phiên với đầu trang. TD3: chưa đăng nhập thì hiện nút `khach`.
   if (kieu === "hero") {
-    return tt.dangNhap ? (
-      <LienKet href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></LienKet>
-    ) : (
-      <Link href="/sign-in" className="btn btn-primary"><ChuCoDinh khoa="signIn" /></Link>
-    );
+    return tt.dangNhap ? <LienKet href={tt.trang} className="btn btn-primary"><ChuCoDinh khoa="myPage" /></LienKet> : khach;
   }
   const lop = kieu === "dau" ? "account-nav" : "account-nav account-nav-menu";
   // BT3: trong cổng thì chắc chắn đã đăng nhập (chưa thì trang đã chuyển đi), nên hiện ngay Đăng xuất; lối về trang chính là logo.
@@ -62,11 +58,14 @@ export default function TaiKhoanNav({ kieu }: { kieu: "dau" | "menu" | "hero" })
     );
   }
   if (!tt.dangNhap) {
-    // PX9: đầu trang luôn hiện nút Đăng nhập ở mọi bề rộng, nên menu không lặp lại.
-    if (kieu === "menu" || pathname === "/sign-in") return null;
+    // PX9: đầu trang luôn hiện nút Đăng nhập ở mọi bề rộng. TD3: thêm Đăng ký; màn hẹp thì Đăng ký nằm trong menu.
+    const dangKy = <Link href={{ pathname: "/sign-in", query: { che: "dang-ky" } }} className={kieu === "dau" ? "btn btn-secondary cd-rong" : "btn btn-secondary"}><ChuCoDinh khoa="signUp" /></Link>;
+    if (kieu === "menu") return <div className={lop}>{dangKy}</div>;
+    if (pathname === "/sign-in") return null;
     return (
       <div className={lop}>
         <Link href="/sign-in" className="btn btn-secondary"><ChuCoDinh khoa="signIn" /></Link>
+        {dangKy}
       </div>
     );
   }

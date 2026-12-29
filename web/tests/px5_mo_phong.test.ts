@@ -36,7 +36,7 @@ describe("PX5 groupByRound", () => {
 const DEMO = ["HocSinhDemo", "SoSanhDemo", "ThayCoDemo", "ClbDemo", "CaTruongDemo"];
 describe("PX12 landing wiring", () => {
   it("pages do not import the engine or fixtures directly, each demo is its own chunk", () => {
-    for (const f of ["page.tsx", "how-it-works/page.tsx"]) {
+    for (const f of ["demo/page.tsx", "how-it-works/page.tsx"]) {
       const page = read(`src/app/[locale]/${f}`);
       expect(page).toContain("MoPhongLazy");
       expect(page).not.toMatch(/lib\/demo\//);

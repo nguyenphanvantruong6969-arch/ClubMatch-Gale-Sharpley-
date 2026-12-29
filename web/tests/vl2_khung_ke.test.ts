@@ -14,7 +14,7 @@ describe("VL2: khung kẻ của trang chủ", () => {
     for (const c of chon) expect(c).toMatch(/^(\.hero|\.loi-ich|main:has\(> \.hero\))/);
   });
   it("lời mở đầu đứng trước sân khấu, và logo nằm trong sân khấu", () => {
-    const vt = ['id="hero-h"', 'className="hero-actions"', 'className="hero-ways"', 'className="hero-san"', "<LogoLon />"].map((x) => trang.indexOf(x));
+    const vt = ['id="hero-h"', 'className="hero-actions"', 'className="hero-san"', "<LogoLon />"].map((x) => trang.indexOf(x));
     expect(vt.every((v) => v > 0)).toBe(true);
     expect(vt).toEqual([...vt].sort((a, b) => a - b));
   });

@@ -8,7 +8,7 @@
   .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; text-align: center; padding-block: clamp(var(--s-lg), 9svh, calc(2 * var(--s-xl))) clamp(var(--s-md), 4svh, var(--s-xl)); }
   .hero h1 { grid-column: 1; align-self: auto; font-weight: 600; }
   .hero-copy { justify-items: center; }
-  .hero-actions, .hero-ways { justify-content: center; }
+  .hero-actions { justify-content: center; }
   .hero-grid chu-n { justify-items: center; text-align: center; }
   @media (max-width: 29.99rem) { .hero-copy, .hero-actions { inline-size: 100%; } }
   /* Màn hẹp: lề trên nhỏ để nút Đăng nhập nằm trên thanh cookie ở 360 x 640 (luật V16). */

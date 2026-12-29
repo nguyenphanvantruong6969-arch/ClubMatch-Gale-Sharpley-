@@ -84,6 +84,10 @@
   --vl-loc:           blur(20px) saturate(1.6);
   --vl-o:             color-mix(in oklab, var(--text) 8%, transparent);            /* nền nút nhỏ nằm trên vật liệu */
   /* VL1: mặt phẳng của trang công khai, pha cùng sắc cam với --nen để xám không ngả xanh khi nằm trên nền trang. */
+  /* TD3: ô tối của trang đầu giữ một màu ở cả giao diện sáng và đêm. */
+  --o-toi:            oklch(0.1899 0.0053 39.4);
+  --o-toi-chu:        oklch(0.955 0.012 75);
+  --o-toi-phu:        oklch(0.780 0.012 70);
   --am-to:            var(--c-lowest);
   --am-2:             oklch(0.9240 0.0165 52);
   --am-tonal:         oklch(0.8980 0.0190 52);

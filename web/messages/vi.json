@@ -32,7 +32,8 @@
     "qtThanhVien": "Thành viên",
     "qtNhatKy": "Nhật ký",
     "qtThoaThuan": "Thoả thuận",
-    "qtPasskey": "Xác nhận 2 bước"
+    "qtPasskey": "Xác nhận 2 bước",
+    "signUp": "Đăng ký"
   },
   "lang": {
     "label": "Ngôn ngữ",
@@ -185,36 +186,7 @@
     "hero": {
       "title": "Đăng ký câu lạc bộ, không cần nhanh tay.",
       "lede": "ClubMatch xếp học sinh vào câu lạc bộ theo nguyện vọng và nêu rõ lý do.",
-      "ctaDemo": "Chạy thử, không cần tài khoản",
-      "useCode": "Vào bằng mã cá nhân",
-      "cachDung": "Xem cách dùng"
-    },
-    "dung": {
-      "title": "Dùng ClubMatch qua bốn bước",
-      "chon": {
-        "term": "Xếp nguyện vọng",
-        "loi": "Nộp sớm hay muộn cũng như nhau",
-        "text": "Học sinh vào bằng mã cá nhân rồi chọn câu lạc bộ ngay trên điện thoại.",
-        "anh": "Điện thoại đang hiện phiếu chọn câu lạc bộ, dữ liệu mẫu"
-      },
-      "theoDoi": {
-        "term": "Theo dõi phiếu",
-        "loi": "Thấy ngay lớp nào còn thiếu phiếu",
-        "text": "Nhà trường xem số phiếu của từng lớp và nhắc học sinh chưa nộp.",
-        "anh": "Máy tính đang hiện tiến độ đăng ký theo lớp, dữ liệu mẫu"
-      },
-      "xep": {
-        "term": "Xếp chỗ khi hết hạn",
-        "loi": "Cùng dữ liệu luôn cho cùng kết quả",
-        "text": "Nhà trường xếp thử rồi chọn một lần xếp để công bố. Số bốc thăm được khoá cho cả học kỳ.",
-        "anh": "Máy tính đang hiện các lần xếp câu lạc bộ, dữ liệu mẫu"
-      },
-      "xem": {
-        "term": "Xem kết quả",
-        "loi": "Lý do được ghi rõ cho từng nguyện vọng",
-        "text": "Học sinh thấy câu lạc bộ được xếp và vì sao chưa vào nguyện vọng cao hơn.",
-        "anh": "Điện thoại đang hiện kết quả xếp cùng lý do, dữ liệu mẫu"
-      }
+      "useCode": "Vào bằng mã cá nhân"
     },
     "logoLon": {
       "moTa": "Hình logo ClubMatch phóng lớn: phiếu nguyện vọng ở giữa, nối tới các câu lạc bộ xung quanh.",
@@ -269,31 +241,6 @@
       "b": "Cờ vua",
       "c": "Sân khấu"
     },
-    "people": {
-      "title": "Lối vào cho từng người",
-      "rows": {
-        "teacher": {
-          "name": "Giáo viên phụ trách",
-          "text": "Chấm bài thử, xem danh sách và điểm danh.",
-          "link": "Đăng nhập"
-        },
-        "student": {
-          "name": "Học sinh",
-          "text": "Xếp nguyện vọng, làm bài thử và xem kết quả.",
-          "link": "Vào bằng mã cá nhân"
-        },
-        "parent": {
-          "name": "Phụ huynh",
-          "text": "Xem học sinh vào câu lạc bộ nào và đi mấy buổi.",
-          "link": "Trang phụ huynh"
-        }
-      }
-    },
-    "cta": {
-      "title": "Xếp câu lạc bộ học kỳ tới bằng ClubMatch",
-      "body": "Hãy gửi thông tin trường để được duyệt, sau đó ký thoả thuận dữ liệu và mở học kỳ đầu tiên.",
-      "button": "Đăng ký trường mới"
-    },
     "thu": {
       "title": "Thử làm học sinh",
       "body": "Nộp phiếu, xem kết quả và lý do."
@@ -301,12 +248,38 @@
     "truong": {
       "title": "Thử xếp cả trường",
       "body": "Đây là một trường mô phỏng. Mỗi cột là một câu lạc bộ và mỗi chấm là một học sinh.",
-      "how": "Đọc cách hoạt động",
-      "more": "Tự đổi điểm và nguyện vọng"
+      "how": "Đọc cách hoạt động"
     },
     "phone": {
       "title": "Thử làm giáo viên",
       "body": "Bấm tên học sinh để đọc lý do."
+    },
+    "vai": {
+      "hs": {
+        "ten": "Học sinh",
+        "loi": "Nộp sớm hay muộn cũng như nhau.",
+        "text": "Vào bằng mã cá nhân để xếp nguyện vọng và xem kết quả cùng lý do.",
+        "anh": "Điện thoại hiện câu lạc bộ học sinh được xếp và lý do."
+      },
+      "truong": {
+        "ten": "Nhà trường",
+        "loi": "Cùng dữ liệu luôn cho cùng kết quả.",
+        "text": "Theo dõi phiếu của từng lớp rồi xếp chỗ khi đã hết hạn nộp.",
+        "anh": "Máy tính và điện thoại hiện trang xếp câu lạc bộ và tiến độ đăng ký."
+      },
+      "gv": {
+        "ten": "Giáo viên",
+        "loi": "Điểm danh ngay trên điện thoại.",
+        "text": "Xem danh sách câu lạc bộ phụ trách và ghi chuyên cần sau mỗi buổi.",
+        "anh": "Điện thoại hiện bảng điểm danh của một câu lạc bộ."
+      },
+      "ph": {
+        "ten": "Phụ huynh",
+        "loi": "Theo dõi được câu lạc bộ và chuyên cần.",
+        "text": "Liên kết bằng mã do học sinh tạo để xem kết quả ở mỗi buổi.",
+        "anh": "Điện thoại hiện câu lạc bộ và số buổi có mặt của học sinh."
+      },
+      "ghiChu": "Ảnh màn hình dùng dữ liệu mô phỏng."
     }
   },
   "sample": {
@@ -1941,7 +1914,11 @@
       "phu-huynh": "Đăng nhập để vào trang phụ huynh, rồi nhập mã do học sinh tạo."
     },
     "doiEmail": "Đổi email hoặc gửi lại mã",
-    "emailViDu": "Ví dụ: ten@truong.edu.vn"
+    "emailViDu": "Ví dụ: ten@truong.edu.vn",
+    "moi": {
+      "title": "Đăng ký",
+      "lede": "Nhập email để nhận mã 6 số. Tài khoản được tạo khi mã được xác nhận."
+    }
   },
   "errors": {
     "auth": {
@@ -2406,7 +2383,12 @@
     }
   },
   "lamBai": {
-    "thieu": {"chon": "Hãy chọn một đáp án rồi lưu.", "so": "Hãy nhập đáp số bằng con số rồi lưu.", "tep": "Hãy chọn tệp rồi lưu.", "dangTai": "Tệp đang được tải lên. Hãy lưu sau khi tải xong."},
+    "thieu": {
+      "chon": "Hãy chọn một đáp án rồi lưu.",
+      "so": "Hãy nhập đáp số bằng con số rồi lưu.",
+      "tep": "Hãy chọn tệp rồi lưu.",
+      "dangTai": "Tệp đang được tải lên. Hãy lưu sau khi tải xong."
+    },
     "ds": {
       "title": "Thử thách đầu vào",
       "lede": "Mỗi câu lạc bộ tuyển chọn đã chọn có một bài thử riêng. Học sinh có điểm cao hơn được xét trước.",

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-29 — TD3 (web): trang đầu tối giản theo ô sản phẩm, có tab Đăng ký
+
+- Theo Truong: trang đầu còn phần mở đầu với một nút và bốn ô lớn theo vai (Học sinh, Nhà trường, Giáo viên, Phụ huynh), mỗi ô có máy xếp quạt hiện màn hình thật (dữ liệu mô phỏng), theo kiểu ô sản phẩm của apple.com/vn.
+- Bỏ mục "Lối vào cho từng người", mục đăng ký trường và hai liên kết dưới nút mở đầu.
+- Ba phần tự thử chuyển sang trang Chạy thử; thẻ lợi ích chuyển sang trang Cách hoạt động.
+- Đầu trang có thêm "Đăng ký"; trang đăng nhập có hai mục Đăng nhập và Đăng ký (cùng biểu mẫu, tài khoản được tạo ở lần xác nhận mã đầu tiên).
+- Ảnh màn hình bản tiếng Anh dùng cả dữ liệu mẫu tiếng Anh (tên câu lạc bộ, học sinh, buổi).
+- `web/src/components/trang/{VaiTro.tsx,VaiTro.css}` (mới, thay `CachDung.tsx`), `web/src/app/[locale]/{page,demo/page,how-it-works/page,sign-in/page}.tsx`, `web/src/components/TaiKhoanNav.tsx`, `web/src/app/{globals,khung_ke,tokens}.css`, `web/messages/{vi,en}.json`, `web/scripts/{chup-anh-san-pham,anh_du_lieu_en}.mjs`, `web/public/anh-*.png`, `web/scripts/kiem-trang-cong.mjs`.
+- Tests: `web/tests/{px9_trang_chu,px5_mo_phong,bt1_chu_de,vl2_khung_ke}.test.ts` khoá bố cục mới thay bố cục cũ.
+
 ## 2026-12-29 — TD2 (web): trang đầu nói ClubMatch là gì và cách dùng, có ảnh sản phẩm
 
 - Theo phản hồi của một người dùng thật: câu mở đầu nói rõ ClubMatch làm gì, thêm liên kết "Xem cách dùng".
