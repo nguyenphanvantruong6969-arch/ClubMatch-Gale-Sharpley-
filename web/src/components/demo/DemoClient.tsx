@@ -154,7 +154,7 @@ export default function DemoClient() {
           </label>
         </div>
         <div className="demo-stage">
-          <svg viewBox={`0 0 360 ${H}`} role="img" aria-label={t("stageLabel")} aria-describedby="stage-desc">
+          <svg viewBox={`-14 0 374 ${H}`} role="img" aria-label={t("stageLabel")} aria-describedby="stage-desc">
             {students.map((s, i) => {
               const v = view.students[s.id];
               const y = yStudent(i);
@@ -174,9 +174,7 @@ export default function DemoClient() {
                     />
                   )}
                   <circle className={`dd dd-${v.state}`} cx={DOT_X} cy={y} r={6} />
-                  <text className="dn" x={DOT_X - 12} y={y + 5} textAnchor="end">
-                    {tenDemo(s.name, locale)}
-                  </text>
+                  <ChuHinh className="dn" x={DOT_X - 12} y={y + 5} textAnchor="end" f={(l) => tenDemo(s.name, l)} />
                 </g>
               );
             })}
@@ -246,7 +244,7 @@ export default function DemoClient() {
               const club = result.assignment[s.id];
               return (
                 <li key={s.id}>
-                  <span className="demo-r-name">{tenDemo(s.name, locale)}</span>
+                  <span className="demo-r-name">{t.ghep((_, l) => tenDemo(s.name, l))}</span>
                   {club ? (
                     <>
                       <span>{t.giu(`clubs.${club}`)}</span>
@@ -272,7 +270,7 @@ export default function DemoClient() {
           {students.map((s) => (
             <li key={s.id} className="demo-edit-row">
               <div className="demo-edit-head">
-                <strong>{tenDemo(s.name, locale)}</strong>
+                <strong>{t.ghep((_, l) => tenDemo(s.name, l))}</strong>
                 <span className="stub">
                   <span>{t.giu("edit.lottery")}</span> <span className="stub-num num">{s.lottery}</span>
                 </span>

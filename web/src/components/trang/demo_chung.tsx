@@ -23,6 +23,8 @@ export function useLoi(students: DemoStudent[]) {
   return {
     sv,
     ten: (id: string, l = locale) => tenDemo(sv(id).name, l),
+    /** Tên đứng riêng trong một ô: giữ chỗ cho tên ở ngôn ngữ kia (NN2). */
+    tenGiu: (id: string) => t.ghep((_, l) => tenDemo(sv(id).name, l)),
     clb: (id: string, l = locale) => td.o(l)(`clubs.${id}`),
     clbGiu: (id: string) => td.giu(`clubs.${id}`),
     ds: (x: string[], l = locale) => new Intl.ListFormat(l, { type: "conjunction" }).format(x),

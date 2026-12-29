@@ -17,13 +17,13 @@ const MOI = KHUNG[K - 1].cot[CLB.id].xin;
 /** PX12: "Bạn là câu lạc bộ". Đã đủ chỗ thì có thêm một bạn tới xin: bạn cho ai nhường? */
 export default function ClbDemo() {
   const t = useTranslations("px5");
-  const { ten, clb, so } = useLoi(SC.students);
+  const { ten, tenGiu, clb, so } = useLoi(SC.students);
   const [chon, setChon] = useState<string | null>(null);
   const dung = chon === NHUONG.student;
   const the = (id: string) => (
     <li key={id}>
       <button type="button" aria-pressed={id === chon} onClick={() => setChon(id)}>
-        <span className="mp-ten">{ten(id)}</span>
+        <span className="mp-ten">{tenGiu(id)}</span>
         <span className="mp-boc num">{t.ghep((_, l) => so(id, CLB.id, l))}</span>
       </button>
     </li>
@@ -31,7 +31,7 @@ export default function ClbDemo() {
   return (
     <div className="mp mp-clb-demo" role="group" aria-label={t("clb.nhan")}>
       <h3>{t.ghep((t, l) => t("clb.title", { club: clb(CLB.id, l) }))}</h3>
-      <p>{t.giu("clb.hoi", { n: CLB.capacity, ten: MOI.map((x) => ten(x)).join(", ") })}</p>
+      <p>{t.ghep((t, l) => t("clb.hoi", { n: CLB.capacity, ten: MOI.map((x) => ten(x, l)).join(", ") }))}</p>
       <div className="mp-hai">
         <div><p className="mp-phu">{t.giu("clb.giu")}</p><ul className="mp-ds">{DANG_GIU.map(the)}</ul></div>
         <div><p className="mp-phu">{t.giu("clb.moi")}</p><ul className="mp-ds">{MOI.map(the)}</ul></div>

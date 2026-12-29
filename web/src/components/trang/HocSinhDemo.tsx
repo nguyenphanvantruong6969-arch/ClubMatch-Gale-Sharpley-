@@ -29,7 +29,7 @@ export default function HocSinhDemo({ hinh }: { hinh: Record<string, ReactNode> 
   const goc = SC.students.find((s) => s.id === VAI)!;
   const diem = (club: string) => (club === "robot" ? diemRobot : null);
   const students: DemoStudent[] = SC.students.map((s) => (s.id !== VAI ? s : { ...s, name: t("hs.ban"), prefs: chon.map((club) => ({ club, score: diem(club) })) }));
-  const { ten, clb, clbGiu, choGiu } = useLoi(students);
+  const { tenGiu, clb, clbGiu, choGiu } = useLoi(students);
   const chang = nop ? duongDi(SC.clubs, students, VAI) : [];
   const duoc = chang.findIndex((c) => c.tt === "duoc");
 
@@ -79,7 +79,7 @@ export default function HocSinhDemo({ hinh }: { hinh: Record<string, ReactNode> 
         <h2 ref={kqRef} tabIndex={-1}>{!nop ? " " : duoc >= 0 ? t.ghep((t, l) => t("hs.vao", { club: clb(chang[duoc].club, l) })) : t.giu("hs.chua")}</h2>
         <p className="mp-phu">{!nop ? " " : duoc >= 0 ? t.giu("hs.nv", { n: duoc + 1 }) : t.giu("hs.them")}</p>
         <ul className="mp-ghe">
-          {vao && students.filter((s) => ketQua[s.id] === vao).map((s) => <li key={s.id} data-ban={s.id === VAI || undefined}>{s.id === VAI ? t.giu("hs.ban") : ten(s.id)}</li>)}
+          {vao && students.filter((s) => ketQua[s.id] === vao).map((s) => <li key={s.id} data-ban={s.id === VAI || undefined}>{s.id === VAI ? t.giu("hs.ban") : tenGiu(s.id)}</li>)}
         </ul>
         <LoTrinh students={students} id={VAI} chang={chang} khong={nop ? SC.clubs.map((c) => c.id).filter((id) => !chon.includes(id)) : []} />
         <p className="mp-nhanh">{!nop ? " " : nhanh && nhanh === vao ? t.ghep((t, l) => t("hs.nhanhGiong", { club: clb(nhanh, l) })) : nhanh ? t.ghep((t, l) => t("hs.nhanhVao", { club: clb(nhanh, l) })) : t.giu("hs.nhanhHet")}</p>

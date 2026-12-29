@@ -13,7 +13,7 @@ const MAC_DINH = (SC.students.find((s) => s.name === "Giang") ?? SC.students[0])
 /** PX12: "Bàn của thầy cô". Danh sách kết quả; bấm tên một học sinh để có câu trả lời cho phụ huynh. */
 export default function ThayCoDemo() {
   const t = useTranslations("px5");
-  const { ten, clb, clbGiu } = useLoi(SC.students);
+  const { ten, tenGiu, clb, clbGiu } = useLoi(SC.students);
   const [chon, setChon] = useState(MAC_DINH);
   return (
     <div className="mp mp-tc" role="group" aria-label={t("tc.nhan")}>
@@ -21,7 +21,7 @@ export default function ThayCoDemo() {
         {SC.students.map((s) => (
           <li key={s.id}>
             <button type="button" aria-pressed={s.id === chon} onClick={() => setChon(s.id)}>
-              <span className="mp-ten">{ten(s.id)}</span>
+              <span className="mp-ten">{tenGiu(s.id)}</span>
               <span className="mp-phu">{clbGiu(KQ[s.id]!)}</span>
             </button>
           </li>
