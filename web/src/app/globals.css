@@ -1079,7 +1079,13 @@
   /* BN2: việc ít dùng là hàng kẻ mảnh: tên bên trái, tình trạng và mũi tên ở mép phải, thẳng cột ở mọi hàng. */
   /* LB4: các nhóm lối vào của học kỳ trên trang chủ quản trị, hai cột khi màn hình rộng. */
   .luoi-nhom { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-lg); align-items: start; }
-  @media (min-width: 64rem) { .luoi-nhom { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) {
+    .luoi-nhom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* LB5: nhóm lẻ cuối cùng trải cả hai cột, các hàng của nó cũng chia hai cột, để không chừa nửa trang trống. */
+    .luoi-nhom > .section:nth-child(odd):last-child { grid-column: 1 / -1; }
+    .luoi-nhom > .section:nth-child(odd):last-child > .hang-gap-ds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-lg); max-inline-size: none; border-block-start: 0; }
+    .luoi-nhom > .section:nth-child(odd):last-child > .hang-gap-ds > .hang-lk { border-block: 1px solid var(--border); border-block-end: 0; }
+  }
   .hang-gap-ds { max-inline-size: 40rem; border-block-start: 1px solid var(--border); scroll-margin-block-start: var(--s-lg); }
   .hang-gap:not(:last-child) { border-block-end: 1px solid var(--border); }
   form + .hang-gap-ds { margin-block-start: var(--s-md); }
@@ -1094,12 +1100,15 @@
   .hang-lk { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--s-sm); align-content: center; align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); padding-inline-end: calc(0.75rem + var(--s-sm)); color: var(--text); font-weight: 600; text-decoration: none; }
   .hang-lk span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   .hang-lk:hover span:first-child { text-decoration-thickness: 2px; }
+  /* LB5 (Truong, 2026-12-29): đã có hình đứng trước thì không gạch chân; hình, và mũi tên của hàng, đã nói là bấm được. */
+  .hang-lk > .co-hinh-di:first-child, a.cham:has(> .hinh-di) { text-decoration-line: none; }
+  .hang-lk:is(:hover, :focus-visible) > .co-hinh-di:first-child, a.cham:has(> .hinh-di):is(:hover, :focus-visible) { text-decoration-line: underline; }
   .hang-lk::after { content: ""; position: absolute; inset-inline-end: 0.15rem; inset-block-start: calc(50% - 0.25rem); inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
   .hang-gap-ds > :is(.hang-lk, div):not(:last-child) { border-block-end: 1px solid var(--border); }
   .hang-gap-ds:empty { display: none; }
   /* BT2 (V7, S5): ở cột phụ hẹp, tình trạng luôn nằm dưới tên và thẳng mép với tên. */
-  .cot-phu .hang-lk > .hang-gap-tt, .cot-phu .hang-gap > summary > .hang-gap-tt { flex-basis: 100%; text-align: start; }
-  .cot-phu .co-hinh-di + .hang-gap-tt { padding-inline-start: calc(1.25rem + var(--s-xs)); }
+  :is(.cot-phu, .luoi-nhom) .hang-lk > .hang-gap-tt, .cot-phu .hang-gap > summary > .hang-gap-tt { flex-basis: 100%; text-align: start; }
+  :is(.cot-phu, .luoi-nhom) .co-hinh-di + .hang-gap-tt { padding-inline-start: calc(1.25rem + var(--s-xs)); }
   /* GG1-a: một câu lạc bộ một hàng số liệu; việc sửa gấp ở cuối hàng, mở ra thì chiếm cả hàng. */
   .clb-ds { list-style: none; margin: 0; padding: 0; }
   /* BT1: chọn chủ đề. Trong form giới thiệu là một ô; ở trang học kỳ mỗi câu lạc bộ một hàng, tên bên trái, ô chọn thẳng cột bên phải. */

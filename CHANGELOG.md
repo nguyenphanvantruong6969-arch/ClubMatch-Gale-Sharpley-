@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-29 — LB5 (web): liên kết đã có hình thì bỏ gạch chân, trang đầu quản trị kín chỗ hơn
+
+- Hàng liên kết và liên kết câu lạc bộ của giáo viên đã có hình đứng trước thì không gạch chân nữa. Rê chuột hoặc đi bằng bàn phím thì gạch chân hiện lại. Liên kết không có hình giữ gạch chân.
+- "Đổi chỗ bằng tay" đổi tên thành "Đổi chỗ thủ công" ở mọi nơi.
+- Trang đầu quản trị trên màn rộng: nhóm Tài liệu trải hai cột, không còn khoảng trống bên phải.
+- `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 8 điều 16.
+- Tests: `web/tests/gg2_nut_mau.test.ts` theo quyết định mới của Truong.
+
 ## 2026-12-29 — LB4 sửa (web): trả lại viền cho ô ở trang Điểm danh của quản trị
 
 - Ô chọn câu lạc bộ và ô ngày mất viền từ bản LB4 trước; nay có viền và thẳng hàng với nút như các biểu mẫu khác. Ô ngày rộng hơn một chút để không cắt mất năm.

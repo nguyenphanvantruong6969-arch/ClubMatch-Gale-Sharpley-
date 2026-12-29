@@ -1424,7 +1424,7 @@
       "luu": "Lưu lịch"
     },
     "doiTay": {
-      "tieuDe": "Đổi chỗ bằng tay",
+      "tieuDe": "Đổi chỗ thủ công",
       "lede": "Chỉ dùng cho trường hợp đặc biệt hoặc đơn báo sai đã được chấp nhận. Mỗi lần đổi đều cần ghi lý do. Học sinh sẽ được báo về thay đổi nhưng không thấy lý do này.",
       "lienKetMoTa": "Chuyển một học sinh sang câu lạc bộ khác hoặc bỏ chỗ của học sinh đó, có ghi lý do.",
       "moTrang": "Mở trang đổi chỗ",
@@ -1448,7 +1448,7 @@
       "khongGanDon": "Không gắn đơn",
       "vuotSucChua": "Vẫn thêm học sinh khi câu lạc bộ đã hết chỗ và ghi vào nhật ký",
       "luu": "Lưu thay đổi",
-      "daDoi": "Các lần đổi bằng tay",
+      "daDoi": "Các lần đổi thủ công",
       "chuaDoi": "Chưa có lần đổi nào.",
       "daBo": "Bỏ chỗ",
       "daVuot": "vượt sức chứa",
@@ -3256,7 +3256,7 @@
       "de_xuat_su_kien": "Đề xuất sự kiện",
       "diem_danh": "Điểm danh",
       "diem_danh_ho": "Điểm danh hộ",
-      "doi_cho_tay": "Đổi chỗ tay",
+      "doi_cho_tay": "Đổi chỗ thủ công",
       "dong_mo_khoa": "Đóng mở khoá khẩn",
       "dong_vong_2": "Đóng vòng 2",
       "duyet_nhap_thong_bao": "Duyệt nháp thông báo",
