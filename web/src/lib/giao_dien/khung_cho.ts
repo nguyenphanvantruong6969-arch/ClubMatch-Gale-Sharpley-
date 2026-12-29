@@ -1,6 +1,7 @@
 /**
  * PX29 (luật L18): trang nào hiện khung chờ hình gì, và tên trang nào đã biết trước khi có dữ liệu.
  * Khoá là đường dẫn trong cổng, bỏ ngôn ngữ và tên trường, mã học kỳ / câu lạc bộ thành `*` (xem `khoaTrang`).
+ * Hình chi tiết rút từ trang thật nằm ở `hinh_trang.ts` (SK1); `hinh` ở đây chỉ dùng khi trang chưa có hình trong bảng đó.
  * `ten` là khoá bản dịch của đúng <h1> trên trang; bỏ trống khi tên chỉ biết sau khi có dữ liệu (tên câu lạc bộ, học kỳ).
  * `tests/px29_khung_cho.test.ts` bắt mọi trang trong cổng có một dòng ở đây và tên khớp với trang.
  */

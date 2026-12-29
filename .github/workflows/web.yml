@@ -144,6 +144,9 @@ jobs:
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts
           node scripts/kiem-phan-ung.mjs http://localhost:3000 --soi scripts/soi/out
+      - name: Khung chờ khớp trang thật, từng trang ở 360 và 1280 px (SK1, Playwright)
+        if: matrix.phan == 1
+        run: node scripts/so-khung-cho.mjs scripts/soi/out
       - name: Từ trang đầu tới mọi việc tối đa 4 lần bấm (LB4)
         if: matrix.phan == 1
         run: node scripts/kiem-lan-bam.mjs --soi scripts/soi/out

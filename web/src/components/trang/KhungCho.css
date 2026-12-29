@@ -5,11 +5,30 @@
 .skel-v { display: block; block-size: 0.75rem; margin-block: 0.4rem; max-inline-size: 100%; border-radius: var(--r-sm); background: var(--khung); }
 .skel-v.is-to { block-size: 1.25rem; }
 /* PC1 (L18): vạch chờ tên trang cao bằng một dòng tên trang thật; trang đầu gọn (điểm danh) giữ cỡ cũ. */
-.khung-cho .page-head:not(.dau-gon) > .skel-nhom { display: grid; align-content: center; min-block-size: calc(var(--fs-page) * var(--lh-head)); }
+.khung-cho .page-head:not(.dau-gon) > div.skel-nhom { display: grid; align-content: center; min-block-size: calc(var(--fs-page) * var(--lh-head)); }
 .skel-v.is-nut { block-size: var(--tap); }
 .skel-nhom { animation: skel-vao 150ms 150ms linear both; }
 .la-ngay .skel-nhom { animation: none; }
 @keyframes skel-vao { from { opacity: 0; } }
+
+/* SK1: hình rút từ trang thật (lib/giao_dien/hinh_trang.ts) giữ nguyên thẻ và lớp của trang, nên hàng, cột, đường kẻ do CSS của trang đặt.
+   Ở đây chỉ bỏ màu và hình trang trí, rồi thay chữ bằng vạch. */
+.khung-cho .skel-nhom:not(.kc-than, .kc-ve, .cot-phu) {
+  &, & * { color: transparent !important; border-color: var(--border) !important; box-shadow: none !important; text-decoration: none !important; }
+  &::before, &::after, & *:not(.skel-chu)::before, & *::after, & *::marker { color: transparent !important; background: none !important; border-color: transparent !important; }
+  &:is(.chip, .notice), & :is(.chip, .stub, .notice, .rank-n) { background: none !important; }
+  &.btn, & :is(.btn, .kc-hop, .kc-cham) { background: var(--khung) !important; border-color: transparent !important; }
+  & .kc-cham { border-radius: 50%; }
+  & .btn .skel-chu { background: none; }
+}
+.kc-hop, .kc-cham { display: inline-block; max-inline-size: 100%; border-radius: var(--r-sm); }
+/* Hàng lọc: ô rộng tối đa bằng chỗ chứa, như ô thật. */
+.khung-cho .form-row > .field:has(> .kc-hop) { grid-template-columns: minmax(0, max-content); }
+/* Chữ giả nằm trong thuộc tính, vẽ trong suốt: vạch dài và xuống dòng như câu thật; Ctrl+F và trình đọc màn hình không gặp. */
+.skel-chu { background: linear-gradient(var(--khung) 0 0) 0 55% / 100% 0.75em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Chữ một dòng: chỗ chứa hẹp hơn (phóng chữ to) thì chữ giả xuống dòng và chỉ hiện dòng đầu, nên vạch không tràn ngang. */
+.skel-chu.is-mot { display: inline-block; max-inline-size: 100%; max-block-size: 1lh; overflow: clip; vertical-align: bottom; }
+.skel-chu::before { content: attr(data-c); visibility: hidden; }
 
 .kc-than { display: grid; gap: var(--s-sm); grid-template-columns: minmax(0, 1fr); }
 .kc-ve { inline-size: min(12rem, 100%); block-size: var(--tap); display: grid; align-items: center; }
@@ -36,6 +55,6 @@
 @keyframes kc-hien { from, to { opacity: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .skel-v, .kc-hang.is-cham i { animation: skel-nhip 1.6s 300ms ease-in-out 3; }
+  .skel-v, .skel-chu, .kc-hop, .kc-cham, .kc-hang.is-cham i { animation: skel-nhip 1.6s 300ms ease-in-out 3; }
   @keyframes skel-nhip { 50% { opacity: 0.55; } }
 }

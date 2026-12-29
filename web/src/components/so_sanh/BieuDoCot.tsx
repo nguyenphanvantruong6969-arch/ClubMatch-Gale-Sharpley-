@@ -4,10 +4,12 @@
  * Chữ là chữ HTML cỡ nhãn, nên không có chữ nào dưới 15 px (DESIGN.md luật 9) và đổi theo chế độ tối.
  * Thanh mô phỏng gạch chéo, không chỉ đổi màu.
  */
-export type CotVe = { nhan: string; v: number | null; moPhong: boolean };
+import type { ReactNode } from "react";
+
+export type CotVe = { nhan: ReactNode; v: number | null; moPhong: boolean };
 
 export default function BieuDoCot({ ten, cot, max, dinhDang, khongDu }: {
-  ten: string; cot: CotVe[]; max: number; dinhDang: (v: number) => string; khongDu: string;
+  ten: ReactNode; cot: CotVe[]; max: number; dinhDang: (v: number) => string; khongDu: ReactNode;
 }) {
   const gioiHan = max > 0 ? max : 1;
   return (

@@ -692,22 +692,17 @@ busy for 400 ms, both styles showed nothing for 384 to 402 ms. So a stylesheet i
 One limit is honest to state: a button can react only once it has been drawn. The time before that belongs to the skeleton.
 
 #### Skeletons (L18)
-| Shape | Pages | What it draws |
-|---|---|---|
-| **Form of choices** | `s/[org]` | Real tabs and title, day line, four tile rows, room for the bottom bar |
-| **Result** | `s/[org]/ket-qua`, `vong-2` | Real title, one neutral block per day. The same for every outcome: it never hints at a result |
-| **Rows** | notifications, clubs, events, challenges, members | Real title, five rows: a name bar and a short state bar at the end |
-| **Attendance** | `diem-danh/[club]` | Title and date bars, eight rows: a name and the place of the attendance control |
-| **Table** | `tien-do`, `phan-bo`, `cong-bang`, `danh-sach`, `bao-cao`, `nhat-ky` | Real title and column heads, six rows |
-| **Two columns** | `a/[org]`, `t/[org]`, `hoc-ky/[term]` | Real title, main column with steps, side column with link rows |
-| **Text or short form** | parent, profile, survey, public pages | Real title, one paragraph, three fields or lines |
+A skeleton is the page itself with its words turned into bars (SK1, Truong, 2026-12-29: the skeleton must be in sync with the content that is about to load). Its shape is not drawn by hand.
 
-0. **Where it lives.** `web/src/lib/giao_dien/khung_cho.ts` maps every portal page to a shape and to the key of its title; `trang/KhungCho.tsx` draws it. A new page needs a line there
-   and a `loading.tsx` in the folder above it (`px29_khung_cho.test.ts` checks both).
+0. **Where it lives.** `web/src/lib/giao_dien/hinh_trang.ts` holds one shape per portal page: the same tags and CSS classes as the page, with text lengths only, so the page's own CSS places rows and columns at every width.
+   The file is generated from the simulated pages: after changing the layout of a page, run `npx next build && npx vitest run --config scripts/soi/vitest.config.ts && node scripts/rut-khung-cho.mjs` in `web/`.
+   `khung_cho.ts` maps every page to its title, its tabs and a fallback shape; a new page needs a line there, a scene in `scripts/soi/canh_khung_cho.ts` and a `loading.tsx` in the folder above it
+   (`px29_khung_cho.test.ts`, `sk1_khung_cho_dong_bo.test.ts`). CI measures each skeleton against its page at 360 and 1280 px (`scripts/so-khung-cho.mjs`): title within 8 px, first content within 26 px†, at least 60 %† of the area in common.
+   The result page is written by hand: the same shape for every outcome, so it never hints at a result.
 1. **Real first.** Tabs and any title known from the address are real text; the back link is a bar when its words come from data. Only data is a bar. Nothing in a skeleton looks pressable unless it works.
 2. **Same grid.** It uses the page's own rows, column widths and `--tap` heights, and fills only the first screen.
 3. **Fast loads do not flash.** The real parts show at once; the bars fade in after 150 ms†. No minimum time on screen (L3).
-4. **Part by part.** Each section replaces its own bars when its data arrives; the slowest one does not hold back the rest.
+4. **Part by part.** When the content arrives, the title, tabs, back link and action bar hold still and only the data fades in (220 ms), with no slide. Each section replaces its own bars when its data arrives; the slowest one does not hold back the rest.
 5. **Quiet pulse.** Opacity only, 1.6 s, three times, then still. No pulse with reduced motion ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)).
 6. **Words too.** From 1 s† «Đang tải» is visible at the bottom of the screen, where it moves nothing; from 10 s it says that loading still goes on and offers «Tải lại». Bars alone are faint for low vision
    ([Roselli](https://adrianroselli.com/2020/11/more-accessible-skeletons.html)).
