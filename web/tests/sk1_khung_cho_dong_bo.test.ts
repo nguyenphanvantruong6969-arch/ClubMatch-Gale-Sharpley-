@@ -54,7 +54,9 @@ describe("SK1: khung chờ vẽ ra", () => {
     const h = renderToStaticMarkup(createElement(KhungChoTrang, { ten: { "ketQua.tieuDe": "Kết quả câu lạc bộ" }, nhanTab: {} }));
     expect(h).toContain("<h1>Kết quả câu lạc bộ</h1>");
     expect(h).toMatch(/<div class="hai-cot skel-nhom" inert="" aria-hidden="true">/);
-    expect(h.slice(h.indexOf("hai-cot"), h.indexOf("kc-bao")).replace(/<[^>]*>/g, "").replace(/<div class="$/, "")).not.toMatch(/thong bao/);
+    const vach = h.slice(h.indexOf("hai-cot"), h.indexOf("kc-bao"));
+    expect(vach).toContain("skel-chu");
+    expect(vach.match(/>[^<>]+</g)).toBeNull(); // không một chữ nào giữa hai thẻ
   });
 
   it("nội dung về thì tên trang và thanh mục đứng yên, phần còn lại chỉ đậm dần, không trượt", () => {
