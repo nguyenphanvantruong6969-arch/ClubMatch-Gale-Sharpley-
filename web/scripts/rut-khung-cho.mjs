@@ -21,10 +21,12 @@ const TAY = {
 };
 
 function danhDau({ bo, cao }) {
+  const tinhAn = (e) => { const s = getComputedStyle(e); return s.position === "absolute" && e.getBoundingClientRect().width <= 2; };
   const dem = (e) => e.getBoundingClientRect().top < cao;
   for (const e of document.querySelectorAll("main .wrap *")) if (!e.closest(bo) && e.checkVisibility({ visibilityProperty: false }) && dem(e)) e.dataset.kc = "1";
   // Chữ nằm gọn một dòng ở màn hẹp nhất thì vạch cũng không được xuống dòng.
   if (innerWidth < 500) for (const e of document.querySelectorAll("main .wrap [data-kc]")) {
+    if (tinhAn(e)) continue; // chỉ hiện ở màn rộng: độ dài chữ lấy ở màn rộng
     const v = document.createRange(); v.selectNodeContents(e);
     const dong = Math.round(Math.max(v.getBoundingClientRect().height, ...[...e.children].filter((c) => c.localName === "chu-n").map((c) => c.getBoundingClientRect().height)) / parseFloat(getComputedStyle(e).lineHeight));
     if (e.textContent.trim() && dong <= 1) e.dataset.mot = "1";
