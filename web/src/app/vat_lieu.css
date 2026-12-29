@@ -15,16 +15,17 @@
       /* MN3: đang đọc chi tiết một câu lạc bộ thì danh sách phía sau mờ đi, chỉ còn hộp là rõ. */
       .sheet::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
-      /* Đầu trang chưa có gì chạy bên dưới nên thanh hoà vào nền; cuộn 4rem thì vật liệu hiện đủ. Không hỗ trợ: vật liệu luôn hiện. */
+      /* TD5: viên thanh luôn hiện; đầu trang chưa có gì chạy bên dưới nên chưa đổ bóng, cuộn 4rem thì nổi lên. */
       @supports ((animation-timeline: scroll()) and (animation-range: 0px 1px)) {
         .site-header { animation: vl-hien auto linear both; animation-timeline: scroll(root); animation-range: 0px 4rem; }
-        @keyframes vl-hien { from { background: transparent; border-color: transparent; -webkit-backdrop-filter: blur(0) saturate(1); backdrop-filter: blur(0) saturate(1); } }
+        @keyframes vl-hien { from { box-shadow: 0 0 0 transparent; } }
       }
     }
   }
 
-  /* Nút nhỏ trên thanh: nền pha từ chữ, không hộp trắng có viền. */
-  .site-header :is(.theme-btn, .menu-btn, .lang-switch, .account-nav .btn-secondary) { background-color: var(--vl-o); border-color: transparent; color: var(--text); }
+  /* Nút nhỏ trên thanh: để trần trên kính, rê vào mới hiện nền; chỉ công tắc ngôn ngữ có rãnh. Không hộp trắng có viền. */
+  .site-header :is(.theme-btn, .menu-btn, .account-nav .btn-secondary) { background-color: transparent; border-color: transparent; color: var(--text); }
+  .site-header .lang-switch { background-color: var(--vl-o); border-color: transparent; color: var(--text); }
   .site-header .lang-switch a { color: var(--text); }
   .site-header :is(.theme-btn, .menu-btn, .account-nav .btn-secondary):hover { background-color: color-mix(in oklab, var(--text) 14%, transparent); }
 

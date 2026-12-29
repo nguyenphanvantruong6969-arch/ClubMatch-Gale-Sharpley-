@@ -47,8 +47,11 @@
   --font: var(--font-bvp), system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 72rem;
   --gutter: var(--s-md);
-  --header-h: 4rem;
+  --dau-ho: 0.5rem; /* TD5: khoảng hở trên và dưới viên thanh đầu trang */
+  --header-h: calc(var(--tap) + 1.5rem);
 }
+/* TD5, điện thoại: thanh chiếm đúng chỗ như trước để nội dung đầu trang không bị đẩy xuống. Ngoài @layer để thắng khối gốc ở trên. */
+@media (max-width: 47.99rem) { :root { --dau-ho: 0.25rem; --header-h: calc(var(--tap) + 0.75rem); } }
 
 /* BT14 (DESIGN.md mục 7, luật 7): Be Vietnam Pro không có chữ số rộng bằng nhau. Riêng mười chữ số ở những chỗ có số
    lấy từ phông có sẵn trên máy, vốn rộng bằng nhau (Arial, Helvetica, Roboto, Liberation Sans). Không tải thêm tệp nào;
@@ -157,29 +160,39 @@
   .btn-secondary[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 2px var(--action); }
 
   /* ---------- Header ---------- */
-  .site-header { position: sticky; inset-block-start: 0; z-index: 20; background: var(--nen); border-block-end: 1px solid var(--border); }
-  .site-header .wrap { display: flex; align-items: center; gap: min(var(--s-sm), 3.5vw); min-height: var(--header-h); }
+  /* TD5 (Truong, 2026-12-29: "reimagine cái thanh ở trên cùng", "sang trọng hơn", "có thể bo tròn"): thanh là một viên kính nổi,
+     thẳng mép với cột chữ của trang. Ngoại lệ của luật 6 chỉ cho thanh này và trình đơn của nó. */
+  .site-header { position: sticky; inset-block-start: var(--dau-ho); z-index: 20; margin: var(--dau-ho) auto; inline-size: min(100% - 1rem, 70rem); background: var(--nen); border: 1px solid var(--border); border-radius: var(--r-pill); box-shadow: var(--shadow-lift); }
+  .site-header .wrap { display: flex; align-items: center; gap: min(var(--s-2xs), 2vw); min-height: calc(var(--header-h) - 2 * var(--dau-ho) - 2px); padding-inline: 0.25rem; }
+  .site-header .brand { padding-inline-start: 0.5rem; }
   .brand > svg, .brand > img { flex: none; }
   .brand { display: inline-flex; align-items: center; gap: var(--s-xs); color: var(--text); font-weight: 700; text-decoration: none; min-height: var(--tap); }
   .brand:hover { color: var(--text); }
-  .nav-inline { display: none; margin-inline-start: var(--s-lg); gap: var(--s-xs); }
+  .nav-inline { display: none; gap: var(--s-2xs); }
   .nav-link {
     display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-sm);
-    color: var(--text-2); font-weight: 500; text-decoration: none; border-block-end: 2px solid transparent;
+    color: var(--text-2); font-weight: 500; font-size: var(--fs-label); text-decoration: none;
   }
   .nav-link:hover { color: var(--text); }
-  .nav-link[aria-current="page"] { color: var(--action); border-block-end-color: var(--action); }
+  .nav-link[aria-current="page"] { color: var(--text); }
+  .site-header .nav-inline .nav-link[aria-current="page"] { background: var(--vl-o); border-radius: var(--r-pill); }
+  .site-header .account-nav .btn { border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 600; }
+  .site-header .account-nav a[href*="che=dang-ky"] { box-shadow: inset 0 0 0 1px var(--text); }
+  .site-header :is(.theme-btn, .menu-btn) { border-radius: 50%; inline-size: var(--tap); block-size: var(--tap); padding: 0; justify-content: center; }
+  .site-header .lang-switch, .site-header .lang-switch a { border-radius: var(--r-pill); }
+  /* Ô đang chọn nằm lọt trong rãnh, hở đều 3px. */
+  .site-header .lang-switch::before { inset-block: 3px; inset-inline-start: 3px; inline-size: calc(50% - 3px); border-radius: var(--r-pill); background: var(--noi); box-shadow: var(--shadow-lift); }
   .header-tools { display: flex; align-items: center; gap: var(--s-xs); margin-inline-start: auto; }
   .menu-btn { flex: none; white-space: nowrap;
     display: inline-flex; align-items: center; gap: var(--s-xs); min-height: var(--tap); padding-inline: min(var(--s-sm), 4vw);
     background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); font-weight: 600; cursor: pointer;
   }
   .menu-pop {
-    margin: 0; inset: var(--header-h) 0 auto auto; width: min(20rem, 100vw); padding: var(--s-sm);
-    background: var(--noi); border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text);
+    margin: 0; inset: var(--header-h) max(0.5rem, (100% - 70rem) / 2) auto auto; width: min(20rem, 100% - 1rem); padding: var(--s-sm);
+    background: var(--noi); border: 1px solid var(--border); border-radius: 1.5rem; color: var(--text);
     box-shadow: var(--shadow-lift);
   }
-  .menu-pop .nav-link { display: flex; width: 100%; border-block-end: 0; border-radius: var(--r-sm); }
+  .menu-pop .nav-link { display: flex; width: 100%; border-radius: var(--r-md); }
   .menu-pop .nav-link[aria-current="page"] { background: var(--selected); }
   /* Lối vào tài khoản: màn hẹp nằm trong menu, màn rộng nằm cạnh nút ngôn ngữ. */
   .account-nav { display: flex; gap: var(--s-xs); align-items: center; }
@@ -218,8 +231,11 @@
   .header-tools .menu-label { display: none; }
   /* Thanh mục chỉ nằm ngang từ 72rem: người đã đăng nhập cần khoảng 1122px (logo, bốn mục, sáng / đêm, ngôn ngữ, Trang của tôi, Đăng xuất). */
   @media (min-width: 72rem) {
+    .site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .site-header .brand { justify-self: start; }
+    .header-tools { justify-self: end; }
     .nav-inline { display: flex; }
-    .menu-btn { display: none; }
+    .site-header .menu-btn { display: none; }
     .header-tools > .cd-rong, .header-tools > .account-nav .cd-rong { display: inline-flex; }
   }
 

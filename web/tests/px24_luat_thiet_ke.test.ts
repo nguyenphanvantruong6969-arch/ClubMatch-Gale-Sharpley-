@@ -33,7 +33,10 @@ describe("PX24: luật thiết kế (DESIGN.md mục 8)", () => {
   it("nhãn, nút và hàng không có dạng viên thuốc", () => {
     const luat = css.flatMap(({ chu }) => [...chu.matchAll(/([^{}]+)\{([^{}]*border-radius:\s*var\(--r-pill\)[^{}]*)\}/g)].map((m) => m[1].trim()));
     expect(luat.length).toBeGreaterThan(0);
-    for (const s of luat) expect(s).not.toMatch(/chip|btn|tag|jump-nav|bell-link|demo-match|ll-ten/);
+    // TD5 (Truong, 2026-12-29: "có thể bo tròn"): riêng thanh đầu trang được dạng viên; mọi chỗ khác giữ luật.
+    for (const s of luat) for (const phan of s.split(",").map((x) => x.trim())) {
+      if (!phan.startsWith(".site-header ") && phan !== ".site-header") expect(phan).not.toMatch(/chip|btn|tag|jump-nav|bell-link|demo-match|ll-ten/);
+    }
   });
 
   it("danh sách là hàng kẻ mảnh, không phải chồng hộp", () => {
