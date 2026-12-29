@@ -257,25 +257,25 @@
     "vai": {
       "hs": {
         "ten": "Students",
-        "loi": "Early or late makes no difference.",
-        "text": "Enter with a personal code to rank clubs and see the result with its reason.",
+        "loi": "No more late nights or early mornings to get a club.",
+        "text": "Early or late makes no difference so students can rank clubs after thinking it over.",
         "anh": "A phone showing the club a student was placed in and why."
       },
       "truong": {
         "ten": "Schools",
-        "loi": "The same data gives the same result.",
-        "text": "Track forms by class and place students once the deadline has passed.",
+        "loi": "Transparent results and optimized club placement.",
+        "text": "The same data gives the same result so anyone can check it again.",
         "anh": "A laptop and a phone showing club placement and form progress."
       },
       "gv": {
         "ten": "Teachers",
-        "loi": "Attendance right on the phone.",
+        "loi": "No more paper lists to take attendance.",
         "text": "See the clubs in charge and record attendance after each session.",
         "anh": "A phone showing the attendance sheet of one club."
       },
       "ph": {
         "ten": "Parents",
-        "loi": "Follow the club and attendance.",
+        "loi": "No more guessing whether the student shows up.",
         "text": "Link with a code made by the student to see results for each session.",
         "anh": "A phone showing a student's clubs and sessions attended."
       },

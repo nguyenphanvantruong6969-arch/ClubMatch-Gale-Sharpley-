@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-29 — TD4 (web): dòng quảng bá nêu vấn đề thật, ô theo vai có quầng sáng và chuyển động
+
+- Theo Truong: dòng quảng bá của bốn ô nói đúng nỗi phiền từng người muốn bỏ (thức khuya dậy sớm để đăng ký, xếp chỗ thiếu minh bạch, danh sách giấy, đoán việc đi sinh hoạt).
+- Ô tối và ô sáng có quầng màu đất sau máy và bóng dưới máy, ở cả giao diện sáng và đêm. Cuộn tới thì máy xoè ra; bật giảm chuyển động thì máy đứng yên.
+- `web/src/components/trang/VaiTro.css`, `web/src/app/tokens.css`, `web/messages/{vi,en}.json`.
+- Tests: bộ test web sẵn có và các phép đo trình duyệt của CI.
+
 ## 2026-12-29 — TD3 (web): trang đầu tối giản theo ô sản phẩm, có tab Đăng ký
 
 - Theo Truong: trang đầu còn phần mở đầu với một nút và bốn ô lớn theo vai (Học sinh, Nhà trường, Giáo viên, Phụ huynh), mỗi ô có máy xếp quạt hiện màn hình thật (dữ liệu mô phỏng), theo kiểu ô sản phẩm của apple.com/vn.

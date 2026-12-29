@@ -1,13 +1,16 @@
 /* TD3: ô lớn theo vai, kiểu ô sản phẩm của apple.com: tên to, một lợi thế, máy xếp quạt, đáy cắt ngang. */
-.vai-o { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: clip; padding: var(--s-2xl) var(--gutter) 0; text-align: center; text-wrap: balance; background: var(--surface-raised); }
+.vai-o { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: clip; padding: var(--s-2xl) var(--gutter) 0; text-align: center; text-wrap: balance; background: var(--surface-raised); position: relative; isolation: isolate; --quang: var(--o-quang-sang); }
 .vai-o + .vai-o { margin-block-start: var(--s-sm); }
-.vai-o[data-toi] { background: var(--o-toi); color: var(--o-toi-chu); }
+.vai-o[data-toi] { background: var(--o-toi); color: var(--o-toi-chu); --quang: var(--o-quang-toi); }
+/* TD4 (Truong, 2026-12-29: "thêm một tí effect ... sẽ làm nổi bật hơn"): quầng ấm sau máy, sáng nhất ở đáy ô. */
+.vai-o::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 52% 72% at 50% 74%, var(--quang), transparent 72%); }
+@media (max-width: 47.99rem) { .vai-o::before { background: radial-gradient(ellipse 95% 60% at 50% 70%, var(--quang), transparent 72%); } }
 .vai-o h2 { margin: 0; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 800; }
 .vai-loi { margin: var(--s-xs) 0 0; font-size: var(--fs-section); line-height: 1.35; font-weight: 500; }
 .vai-cach { margin: var(--s-xs) 0 0; max-inline-size: 44ch; color: var(--text-2); }
 .vai-o[data-toi] .vai-cach { color: var(--o-toi-phu); }
 .quat { display: grid; justify-items: center; align-content: start; inline-size: 100%; block-size: 30rem; margin-block-start: var(--s-xl); }
-.quat > img { grid-area: 1 / 1; block-size: auto; inline-size: min(64vw, 18rem); }
+.quat > img { grid-area: 1 / 1; block-size: auto; inline-size: min(64vw, 18rem); filter: drop-shadow(0 0.75rem 1.25rem var(--o-bong)); }
 .quat > [data-cho="giua"] { z-index: 1; }
 .quat > [data-cho="trai"], .quat > [data-cho="phai"] { inline-size: min(52vw, 15rem); }
 .quat > [data-cho="trai"] { translate: -92% 5rem; rotate: -12deg; }
@@ -19,4 +22,17 @@
 .vai-ghi { margin: 0; max-inline-size: none; color: var(--text-2); font-size: var(--fs-label); }
 /* Lời mời và nút sang trang Chạy thử ở cuối trang. */
 .vai-cuoi h2 { margin: var(--s-xl) 0 0; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 700; }
+/* Máy xoè ra theo đà cuộn: chỉ đổi translate / rotate / scale nên không gì bị đẩy đi. Giảm chuyển động thì đứng yên ở vị trí cuối. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .quat > img { animation: vai-len linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .quat > [data-cho="trai"], .quat > [data-cho="phai"] { animation-name: vai-xoe-trai; }
+    .quat > [data-cho="phai"] { animation-name: vai-xoe-phai; }
+    .quat > [data-cho="goc"] { animation-name: vai-goc; }
+  }
+}
+@keyframes vai-len { from { translate: 0 4rem; scale: 0.94; } }
+@keyframes vai-xoe-trai { from { translate: -35% 8rem; rotate: 0deg; } }
+@keyframes vai-xoe-phai { from { translate: 35% 8rem; rotate: 0deg; } }
+@keyframes vai-goc { from { translate: min(42vw, 29rem) 4rem; } }
 @media (max-width: 29.99rem) { .quat { block-size: 24rem; } .quat[data-kieu="may"] { block-size: auto; } }

@@ -257,25 +257,25 @@
     "vai": {
       "hs": {
         "ten": "Học sinh",
-        "loi": "Nộp sớm hay muộn cũng như nhau.",
-        "text": "Vào bằng mã cá nhân để xếp nguyện vọng và xem kết quả cùng lý do.",
+        "loi": "Không còn phải thức khuya dậy sớm để đăng ký câu lạc bộ.",
+        "text": "Nộp sớm hay muộn cũng như nhau nên học sinh cứ xếp nguyện vọng khi đã nghĩ kỹ.",
         "anh": "Điện thoại hiện câu lạc bộ học sinh được xếp và lý do."
       },
       "truong": {
         "ten": "Nhà trường",
-        "loi": "Cùng dữ liệu luôn cho cùng kết quả.",
-        "text": "Theo dõi phiếu của từng lớp rồi xếp chỗ khi đã hết hạn nộp.",
+        "loi": "Kết quả minh bạch và câu lạc bộ được xếp chỗ tối ưu.",
+        "text": "Cùng dữ liệu luôn cho cùng kết quả nên ai cũng kiểm tra lại được.",
         "anh": "Máy tính và điện thoại hiện trang xếp câu lạc bộ và tiến độ đăng ký."
       },
       "gv": {
         "ten": "Giáo viên",
-        "loi": "Điểm danh ngay trên điện thoại.",
+        "loi": "Không còn phải dò danh sách giấy để điểm danh.",
         "text": "Xem danh sách câu lạc bộ phụ trách và ghi chuyên cần sau mỗi buổi.",
         "anh": "Điện thoại hiện bảng điểm danh của một câu lạc bộ."
       },
       "ph": {
         "ten": "Phụ huynh",
-        "loi": "Theo dõi được câu lạc bộ và chuyên cần.",
+        "loi": "Không còn phải đoán học sinh có đi sinh hoạt đều hay không.",
         "text": "Liên kết bằng mã do học sinh tạo để xem kết quả ở mỗi buổi.",
         "anh": "Điện thoại hiện câu lạc bộ và số buổi có mặt của học sinh."
       },

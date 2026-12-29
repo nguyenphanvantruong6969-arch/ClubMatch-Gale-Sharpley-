@@ -3,36 +3,33 @@
 > A fresh session reads CLAUDE.md, then THIS file.
 
 ## Feature / goal
-PR 303 (web only). TD1: English demos use English names. TD2: intro and product pictures on the landing page. TD3 (Truong, 2026-12-29, with an apple.com/vn Watch tile as the sample): minimal landing with four role tiles, English data in English pictures, a sign-up tab, demos on the "Chạy thử" page. TD1 to TD3 are temporary codes.
+TD4 (web only, temporary code). PR 303 (TD1 to TD3) is merged as f658d9a; this branch was restarted from main. Truong, 2026-12-29: the four role taglines must name a real problem; add an effect to the dark and light tiles in both themes.
 
 ## Plan
-- [x] TD1, TD2 (CI green on 7fe6645)
-- [x] TD3 code, unit tests, lint, typecheck
-- [x] TD3 pushed (0a95a46); closing link to the demo and logo integrated into the hero (Truong, same day)
-- [ ] CI green on the newest head
-- [ ] Merge: only if Truong says so (asked, no answer yet)
+- [x] Taglines VI/EN, glow, device shadow, scroll fan-out
+- [x] Unit tests, lint, local browser checks
+- [ ] PR open, CI green
+- [ ] Merge: only if Truong says so
 
 ## Decisions and gotchas
-- Sample data keeps Vietnamese names; the display layer swaps them (`web/src/lib/demo/ten.ts`); English pictures swap them at capture time (`web/scripts/anh_du_lieu_en.mjs`, which fails if Vietnamese is left in frame). A real school's data stays as typed.
-- Pictures: PNG directly in `web/public/` (`av1b2_bao_mat.test.ts`). Retake: `npx next build && npx vitest run --config scripts/soi/vitest.config.ts && node scripts/chup-anh-san-pham.mjs`, then build again.
-- Pictures are screenshots with simulated data, not photographs.
-- Landing has one button (personal code); sign in / sign up live in the header. Tiles have no buttons on purpose.
-- Sign-up is the same form as sign-in (`/sign-in?che=dang-ky`): the account is created on the first confirmed code.
-- Benefit cards moved to "Cách hoạt động"; demos moved to "Chạy thử" below the step-by-step demo (BT11 needs its first control on the first screen).
-- Button colours and press feedback unchanged (PM1, PX28).
-- From 64rem the hero is two columns (text left, logo right) on one background; this replaces the VL2 centred stage on wide screens only.
-- Local Chromium differs from CI's: run `.mjs` checks from a temp copy with `executablePath: '/opt/pw-browsers/chromium'`, then delete the copy.
+- The school tagline says "tối ưu" at Truong's request. Student-proposing DA is student-optimal only among stable results for the same priorities and lottery numbers; do not claim more elsewhere.
+- Glow colors are tokens (`--o-quang-toi`, `--o-quang-sang`, `--o-bong`), with stronger values under the dark theme.
+- `radial-gradient` sizes must not use `min()`: Chromium drops the whole declaration.
+- Motion uses translate / rotate / scale with `animation-timeline: view()`; no motion under reduced motion or without support.
+- Pictures: retake with `npx next build && npx vitest run --config scripts/soi/vitest.config.ts && node scripts/chup-anh-san-pham.mjs`, then build again.
+- Local Chromium differs from CI's: `kiem-trang-cong` flags one sign-in sentence locally only.
 
 ## Next steps
-1. Push, wait for PR events, fix any red job.
+1. Wait for PR events; fix any red job.
 2. Merge when Truong asks.
 
 ## Files touched
-- TD1: web/src/lib/demo/ten.ts, components/trang/*Demo.tsx, components/demo/DemoClient.tsx
-- TD2/TD3: see CHANGELOG.md entries
+- web/src/components/trang/VaiTro.css, web/src/app/tokens.css, web/messages/{vi,en}.json
+- CHANGELOG.md, docs/ke_hoach/TIEN_DO.md
 
 ## Session log (append only, newest last)
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-29 | Sonnet | TD1 and TD2 built, checked, pushed to PR 303 | waiting on CI and Truong's merge decision |
 | 2026-12-29 | Sonnet | TD3 built from Truong's message with the Apple sample | waiting on CI and merge decision |
+| 2026-12-29 | Sonnet | PR 303 merged; TD4 built | waiting on CI and merge decision |
