@@ -12,6 +12,9 @@
 
       .menu-pop, .cookie-bar, .action-bar, .demo-dock { background: var(--vl-day); -webkit-backdrop-filter: var(--vl-loc); backdrop-filter: var(--vl-loc); }
 
+      /* MN3: đang đọc chi tiết một câu lạc bộ thì danh sách phía sau mờ đi, chỉ còn hộp là rõ. */
+      .sheet::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
       /* Đầu trang chưa có gì chạy bên dưới nên thanh hoà vào nền; cuộn 4rem thì vật liệu hiện đủ. Không hỗ trợ: vật liệu luôn hiện. */
       @supports ((animation-timeline: scroll()) and (animation-range: 0px 1px)) {
         .site-header { animation: vl-hien auto linear both; animation-timeline: scroll(root); animation-range: 0px 4rem; }

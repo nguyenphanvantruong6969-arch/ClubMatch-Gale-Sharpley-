@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-29 — MN3 (web): mở chi tiết thì chỉ còn hộp để đọc, chữ bấm được dễ bấm hơn
+
+- Mở chi tiết câu lạc bộ: trang phía sau tối và mờ đi, không cuộn. Máy giảm trong suốt hoặc không làm mờ được thì nền tối hơn.
+- Vùng bấm của chữ bấm được, đường về và liên kết trong hàng rộng hơn chữ 8px mỗi bên. Riêng "Chi tiết": từ 55 lên 79px ở trang xem trước, lên 127px ở trang đăng ký. Không gì trên trang đổi chỗ.
+- `web/src/app/{ui,globals,tokens,vat_lieu}.css`, `DESIGN.md` mục 5.
+- Tests: `web/tests/mn3_de_bam.test.ts` (mới).
+
 ## 2026-12-29 — MN1, MN2 (web): hộp chi tiết mở ra từ nút đã bấm, khối ở góc thẻ trễ theo tay vuốt
 
 - MN1: hộp chi tiết câu lạc bộ trước đây bật ra tức thì; nay lớn lên từ đúng nút "Chi tiết" đã bấm (250 ms) và lùi về đó khi đóng (150 ms). Đóng giữa chừng không giật.

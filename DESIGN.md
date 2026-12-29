@@ -333,6 +333,7 @@ Three levels, 4px corners, never a pill:
 - **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Neutral `--tonal` fill, no visible border.
   A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill and an `outline` border (Google's brand rule).
 - **Text action (`.link-btn`)**: everything else. Clay, weight 600, underlined, at least `--tap` high.
+  The click area is wider than the words (MN3, Truong 2026-12-29: "might be off a bit but still click"): `--s-xs` on each side through `::after`, also on `a.crumb` and `a.cham`, so keep neighbours at least `--s-md` apart. **Chi tiết** reaches further into the empty space around it. Nothing visible moves.
 
 When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
 actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words, verb first;
@@ -403,6 +404,7 @@ no auto-submit on change.
 
 ### Club detail dialog (MN1)
 - `.sheet` grows from the button that opened it (`--goc`, `web/src/lib/giao_dien/mo_tu_nut.ts`): scale 0.95 to 1 in 250 ms, back in 150 ms (L17). It is a transition, so closing halfway turns around from where it is. Reduced motion: it just appears.
+- **Only the dialog is readable while it is open (MN3, Truong 2026-12-29: "so that the user can focus on the info of that card").** The page behind is dimmed and blurred (8px) and does not scroll. Where blur is off (reduced transparency, more contrast, no support) the dim is darker instead (`--scrim-dam`).
 
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.

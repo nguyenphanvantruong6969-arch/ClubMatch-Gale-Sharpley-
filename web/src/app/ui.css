@@ -32,6 +32,13 @@
   /* QL1 / QL2: hàng sổ (tên, dữ kiện, tỉ lệ có mặt) và ghi chú bàn giao. Đường kẻ mảnh thay cho hộp. */
   .cham { display: inline-flex; align-items: center; min-block-size: var(--tap); }
   label.cham { gap: var(--s-xs); }
+
+  /* MN3: bấm lệch một chút vẫn trúng. Vùng bấm rộng hơn chữ, không đổi chỗ của gì; hai nút cách nhau --s-md thì hai vùng chạm nhau chứ không chồng. */
+  :where(.link-btn, a.crumb, a.cham) { position: relative; }
+  :where(.link-btn, a.crumb, a.cham)::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--s-xs)); }
+  /* Chi tiết: nới thêm vào chỗ trống quanh nó. Trên thẻ chọn thì chỉ nới sang trái, không lấn vào thẻ. */
+  .xt-viec .tile-more::after { inset: calc(-1 * var(--s-xs)) calc(-1 * var(--s-xs)) calc(-1 * var(--s-xs)) calc(-1 * var(--s-md)); }
+  .tile-item .tile-more::after { inset-inline-start: calc(-1 * var(--s-2xl)); }
   .hang-ds { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--border); }
   .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: baseline; }
   .hang, .ghi { padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
