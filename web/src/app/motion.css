@@ -67,6 +67,19 @@
     transition: translate 250ms var(--ease-out), inline-size 250ms var(--ease-out), opacity 150ms var(--ease-out);
   }
 
+  /* MN1 (L17): hộp chi tiết câu lạc bộ lớn lên từ nút đã bấm (`--goc`: lib/giao_dien/mo_tu_nut.ts) và lùi về đó khi đóng, đóng ngắn hơn mở.
+     Transition, không phải keyframes: bấm đóng giữa chừng thì hộp quay lại từ chỗ đang đứng, không giật. */
+  .sheet { transform-origin: var(--goc, 50% 50%); transition: opacity var(--ease-out), scale var(--ease-out), overlay allow-discrete, display allow-discrete; }
+  .sheet::backdrop { transition: opacity var(--ease-out), overlay allow-discrete, display allow-discrete; }
+  .sheet, .sheet::backdrop { transition-duration: var(--t-fast); }
+  .sheet[open], .sheet[open]::backdrop { transition-duration: var(--t-slow); }
+  .sheet:not([open]) { opacity: 0; scale: 0.95; pointer-events: none; }
+  .sheet:not([open])::backdrop { opacity: 0; pointer-events: none; }
+  @starting-style {
+    .sheet[open] { opacity: 0; scale: 0.95; }
+    .sheet[open]::backdrop { opacity: 0; }
+  }
+
   .skel-line { animation: cm-skel 1.6s ease-in-out 3; }
   @keyframes cm-skel { 50% { opacity: 0.55; } }
 

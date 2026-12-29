@@ -401,11 +401,15 @@ no auto-submit on change.
   showing "Số bốc thăm 0427". Waitlist position uses the same stub. Three one-tap feedback
   buttons below.
 
+### Club detail dialog (MN1)
+- `.sheet` grows from the button that opened it (`--goc`, `web/src/lib/giao_dien/mo_tu_nut.ts`): scale 0.95 to 1 in 250 ms, back in 150 ms (L17). It is a transition, so closing halfway turns around from where it is. Reduced motion: it just appears.
+
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.
 - **Benefit cards (PX14; VL3, Truong 2026-12-28: each white box becomes "1 card slide qua lại", and the whole-school box is no longer needed).** Six white cards of equal height in one
   row that scrolls sideways; the reason for a result comes first, in the same form as the others (title, one sentence, corner shape). The next card always shows a little, so it is clear that there is more. Swipe, wheel, keyboard and two
   bare arrows centered under the cards (no box, `--tap` high, one card per press) do the same thing; at an end the arrow fades, is `aria-disabled` and keeps focus. Touch devices only swipe: no arrows. A side with more cards has a blurred edge (`.dt-mo`, `--dt-mep` wide, never over the card being read); this is the one blur outside the control layer, asked for by Truong. In dark mode the tile strip has one background (`--surface-raised`) with clay and warm gray shapes only. It never plays by itself, never loops, and jumps without motion under reduced motion.
+  While a card slides in or out, its corner shape trails behind it by up to 3.5rem (MN2, `KhoiHinh.css`, CSS scroll timeline); a card that is fully in view has its shape at rest, and the words never move against the card.
   Code: `web/src/components/trang/DaiThe.tsx`. The whole-school demo stays at the end of the page.
 - **Home frame (VL2, Truong 2026-12-28: "I link this style", dub.co).** Home page only; code `web/src/app/khung_ke.css`, check `web/tests/vl2_khung_ke.test.ts`.
   Taken from the reference: a centered opening (Display at weight 600), a faint 4rem line grid that fades out before it reaches the words (from 48rem), and a full-width stage
@@ -873,7 +877,7 @@ Names are files in `web/tests/` (`.test.ts`) or `web/scripts/` (`.mjs`). A new l
 | L14 | test | px2_che_do_toi |
 | L15 | partly | px2_che_do_toi |
 | L16 | partly | chuyen_dong, px28_phan_ung_khi_bam |
-| L17 | partly | nn2_doi_ngon_ngu_muot, px28_phan_ung_khi_bam |
+| L17 | partly | nn2_doi_ngon_ngu_muot, px28_phan_ung_khi_bam, mn1_mo_tu_nut |
 | L18 | partly | px29_khung_cho |
 | L19 | partly | px31_cau_chu |
 | L20 | partly | px31_cau_chu |

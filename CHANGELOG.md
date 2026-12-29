@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-29 — MN1, MN2 (web): hộp chi tiết mở ra từ nút đã bấm, khối ở góc thẻ trễ theo tay vuốt
+
+- MN1: hộp chi tiết câu lạc bộ trước đây bật ra tức thì; nay lớn lên từ đúng nút "Chi tiết" đã bấm (250 ms) và lùi về đó khi đóng (150 ms). Đóng giữa chừng không giật.
+- MN2: ở dải thẻ lợi ích trang chủ, khối hình ở góc đi trễ sau thẻ khi vuốt; thẻ nằm trọn trong dải thì khối ở đúng chỗ, chữ không dời.
+- Máy đặt giảm chuyển động: cả hai đều không chạy.
+- `web/src/lib/giao_dien/mo_tu_nut.ts` (mới), `web/src/components/dang_ky/ChiTietClb.tsx`, `web/src/app/motion.css`, `web/src/components/trang/KhoiHinh.css`, `DESIGN.md` mục 5, 8.
+- Tests: `web/tests/mn1_mo_tu_nut.test.ts`, `web/tests/mn2_khoi_tre.test.ts` (mới).
+
 ## 2026-12-28 — HD1 (web): hộp dữ kiện và thời gian còn lại tới hạn
 
 - Tình hình câu lạc bộ, hồ sơ câu lạc bộ và đơn đăng ký trường: dữ kiện nằm trong hộp nền nhạt, mỗi ô một nhãn và một giá trị, thông tin cùng loại một cụm. Màn rộng của hai trang câu lạc bộ thành bốn cột thẳng nhau.

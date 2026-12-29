@@ -43,6 +43,16 @@
     .dai-hinh g { animation: kh-xoay auto linear backwards; animation-timeline: --dai; animation-range: cover calc(var(--i) * 1vh) cover calc(26vh + var(--i) * 2vh); }
     @keyframes kh-xoay { from { rotate: -180deg; } }
 
+    /* MN2: vuốt dải thẻ lợi ích thì khối ở góc trễ nhẹ sau thẻ (chiều sâu). Thẻ nằm trọn trong dải thì khối ở đúng chỗ; chữ không dời. */
+    /* inset 0: mặc định lấy theo scroll-padding nên thẻ đầu và thẻ cuối đứng yên mà khối vẫn lệch vài px. */
+    .dt-dai > .o { view-timeline: --the inline; view-timeline-inset: 0px; }
+    .dt-dai > .o[data-hinh]::after { animation: kh-tre auto linear both; animation-timeline: --the; }
+    @keyframes kh-tre {
+      entry 0% { translate: -3.5rem 0; }
+      entry 100%, exit 0% { translate: 0 0; }
+      exit 100% { translate: 3.5rem 0; }
+    }
+
     /* Khối quanh logo tản ra khi rời phần mở đầu. */
     .kh { animation: kh-tan auto linear both; animation-timeline: scroll(root); animation-range: 0px 90vh; }
     @keyframes kh-tan { to { translate: var(--tx) var(--ty); } }
