@@ -9,7 +9,6 @@ import { currentUser } from "@/lib/auth/session";
 import { privateMetadata } from "@/lib/seo";
 import SignInForm from "@/components/SignInForm";
 import NhanDanhSach from "@/components/auth/NhanDanhSach";
-import ChuCoDinh from "@/components/ChuCoDinh";
 import PortalTabs from "@/components/PortalTabs";
 import { Link } from "@/i18n/navigation";
 import { chuanHoaMaMoi, docMaNho } from "@/lib/thanh_vien/du_lieu";
@@ -48,7 +47,7 @@ export default async function Page({
 }
 
 function Body({ nhan, locale, signedInEmail, loi, coMicrosoft, tu, dangKy }: { nhan: boolean; locale: Locale; signedInEmail: string | null; loi: "chung" | "khac_cach" | null; coMicrosoft: boolean; tu: Tu | null; dangKy: boolean }) {
-  const t = useTranslations("auth");
+  const t = useTranslations("auth"), n = useTranslations("nav");
   // Bị chuyển tới từ một trang cần đăng nhập thì quay lại đúng trang đó; không thì trang này đưa về cổng theo vai.
   const next = getPathname({ href: tu ? DICH[tu] : "/sign-in", locale });
   // TD3: chưa đăng nhập thì có hai mục Đăng nhập / Đăng ký. Cùng một biểu mẫu: tài khoản được tạo ở lần xác nhận đầu tiên.
@@ -57,8 +56,8 @@ function Body({ nhan, locale, signedInEmail, loi, coMicrosoft, tu, dangKy }: { n
     <div className="wrap page auth-page">
       {!signedInEmail && (
         <PortalTabs nhanVung={t("title")} muc={[
-          { href: getPathname({ href: "/sign-in", locale }), nhan: <ChuCoDinh khoa="signIn" />, hienTai: !moi },
-          { href: `${getPathname({ href: "/sign-in", locale })}?che=dang-ky`, nhan: <ChuCoDinh khoa="signUp" />, hienTai: moi },
+          { href: getPathname({ href: "/sign-in", locale }), nhan: n.giu("signIn"), hienTai: !moi },
+          { href: `${getPathname({ href: "/sign-in", locale })}?che=dang-ky`, nhan: n.giu("signUp"), hienTai: moi },
         ]} />
       )}
       <div className="page-head">

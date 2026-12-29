@@ -9,6 +9,7 @@
 - Ảnh màn hình bản tiếng Anh dùng cả dữ liệu mẫu tiếng Anh (tên câu lạc bộ, học sinh, buổi).
 - Cuối trang đầu có lời mời "Đã sẵn sàng khám phá?" và nút sang trang Chạy thử. Logo lớn nằm cùng nền với lời mở đầu (bỏ dải nền và đường kẻ riêng); màn rộng thì lời bên trái, logo bên phải (`khung_ke.css`).
 - `web/src/components/trang/{VaiTro.tsx,VaiTro.css}` (mới, thay `CachDung.tsx`), `web/src/app/[locale]/{page,demo/page,how-it-works/page,sign-in/page}.tsx`, `web/src/components/TaiKhoanNav.tsx`, `web/src/app/{globals,khung_ke,tokens}.css`, `web/messages/{vi,en}.json`, `web/scripts/{chup-anh-san-pham,anh_du_lieu_en}.mjs`, `web/public/anh-*.png`, `web/scripts/kiem-trang-cong.mjs`.
+- Sửa theo phép kiểm trình duyệt: dải thẻ ở trang Cách hoạt động không còn đẩy trang rộng ra (`DaiThe.css`); nhãn hai mục đăng nhập giữ chỗ cho cả hai ngôn ngữ; `kiem-doi-ngon-ngu.mjs` chờ hình cả trường hiện rồi mới so chữ, `do-muot-ngon-ngu.mjs` chỉ tính thứ mới mờ sau các lượt bấm.
 - Tests: `web/tests/{px9_trang_chu,px5_mo_phong,bt1_chu_de,vl2_khung_ke}.test.ts` khoá bố cục mới thay bố cục cũ.
 
 ## 2026-12-29 — TD2 (web): trang đầu nói ClubMatch là gì và cách dùng, có ảnh sản phẩm

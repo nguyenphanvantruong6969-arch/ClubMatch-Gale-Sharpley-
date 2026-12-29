@@ -70,6 +70,8 @@ async function motTrang(co, duong) {
   const chuSau = await chu(t);
   const moi = await mo(co);
   await vao(moi.t, new URL(t.url()).pathname);
+  // TD3: hình cả trường ở trang Chạy thử chỉ dựng trên trình duyệt; chờ nó hiện rồi mới so chữ.
+  await moi.t.locator(".mp-cho").first().waitFor({ state: "detached", timeout: 8000 }).catch(() => {});
   await moi.t.waitForTimeout(200);
   const ten = `${co.ten} ${duong} sang ${new URL(t.url()).pathname}`;
   // Bản minh hoạ tự chạy ở trang chủ tự thay vài phần tử theo giờ.

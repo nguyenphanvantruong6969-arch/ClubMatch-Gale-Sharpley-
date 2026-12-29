@@ -106,6 +106,8 @@ async function lienTuc(co, m) {
   await t.goto(`${goc}/demo`, { waitUntil: "load" });
   await t.waitForFunction(() => !document.querySelector("template[id^='B:']")); // hết khung chờ
   await t.waitForTimeout(1200);
+  // TD3: phần thử có sẵn thứ mờ lúc đứng yên (ô chọn vẽ riêng, nút chưa bấm được): chỉ tính thứ MỚI mờ sau các lượt bấm.
+  await t.evaluate(() => { window.__moSan = new Set([...document.querySelectorAll("main *")].filter((e) => Number(getComputedStyle(e).opacity) < 1)); });
   const a = await nut(t, "en"), b = await nut(t, "vi");
   await siet();
   await ghi(t);
@@ -114,7 +116,7 @@ async function lienTuc(co, m) {
   await t.waitForTimeout(900);
   const r = await tong(t);
   const sot = await t.evaluate(() => document.getAnimations().filter((x) => x.effect?.target?.closest?.("main") && x.playState !== "finished" && x.effect.getTiming().iterations !== Infinity).length
-    + [...document.querySelectorAll("main *")].filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1 && !e.closest("svg, [disabled]")).length);
+    + [...document.querySelectorAll("main *")].filter((e) => e.checkVisibility() && Number(getComputedStyle(e).opacity) < 1 && !window.__moSan.has(e) && !e.closest("svg, [disabled]")).length);
   if (sot) loi.push(`${co.ten} ${m.ten} bấm liên tục: còn ${sot} phần tử mờ hoặc đang chạy`);
   console.log(`${sot ? "TRƯỢT" : "ổn   "} ${co.ten} ${m.ten} bấm năm lần liền: nhảy ${r.nhay} px, khung chậm nhất ${r.cham} ms, khung trên 34 ms: ${r.giat}, việc dài [${r.dai}], còn mờ hoặc đang chạy ${sot}`);
   await ctx.close();
