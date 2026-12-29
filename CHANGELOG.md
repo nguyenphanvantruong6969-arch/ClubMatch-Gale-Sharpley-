@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-29 — TD2 (web): trang đầu nói ClubMatch là gì và cách dùng, có ảnh sản phẩm
+
+- Theo phản hồi của một người dùng thật: câu mở đầu nói rõ ClubMatch làm gì, thêm liên kết "Xem cách dùng".
+- Mục mới "Dùng ClubMatch qua bốn bước" theo kiểu ô sản phẩm: mỗi ô một lợi thế, một câu cách dùng và ảnh chụp màn hình thật (dữ liệu mô phỏng) trong khung điện thoại hoặc máy tính vẽ sẵn. Ảnh đổi theo VI / EN.
+- Thẻ câu lạc bộ trong phiếu đăng ký: "30 chỗ, Đông" dùng dấu phẩy thay dấu chấm giữa.
+- `web/src/components/trang/CachDung.tsx` (mới), `web/scripts/chup-anh-san-pham.mjs` (mới, chụp lại ảnh), `web/public/anh-*.png` (mới), `web/src/app/[locale]/page.tsx`, `globals.css`, `web/messages/{vi,en}.json`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/scripts/soi/d_hs.render.ts`.
+- Tests: bộ test web sẵn có và các phép đo trình duyệt của CI.
+
 ## 2026-12-29 — TD1 (web): tên học sinh mẫu đổi theo ngôn ngữ
 
 - Bản tiếng Anh của trang đầu, trang Cách hoạt động và trang Demo dùng tên tiếng Anh: Alex, Ben, Chloe, Daniel, Emma, Finn, Grace, Henry (tiếp Isla, Jack, Kate, Leo, Mia, Noah). Bản tiếng Việt giữ nguyên. Dữ liệu mẫu của kiosk và kết quả xếp không đổi.

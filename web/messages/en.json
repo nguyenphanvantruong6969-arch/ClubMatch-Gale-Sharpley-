@@ -184,9 +184,37 @@
   "home": {
     "hero": {
       "title": "Club sign-up without the rush.",
-      "lede": "Apply any time before the deadline, with equal treatment. Everyone can see why.",
+      "lede": "ClubMatch places students into school clubs by their ranked choices and shows why.",
       "ctaDemo": "Try it, no account needed",
-      "useCode": "Sign in with a personal code"
+      "useCode": "Sign in with a personal code",
+      "cachDung": "See how to use it"
+    },
+    "dung": {
+      "title": "ClubMatch in four steps",
+      "chon": {
+        "term": "Rank the clubs",
+        "loi": "Early or late makes no difference",
+        "text": "Students sign in with a personal code and pick clubs right on a phone.",
+        "anh": "A phone showing the club choice form, sample data"
+      },
+      "theoDoi": {
+        "term": "Follow the forms",
+        "loi": "See at once which class is behind",
+        "text": "The school sees forms per class and reminds students who have not sent one.",
+        "anh": "A laptop showing sign-up progress by class, sample data"
+      },
+      "xep": {
+        "term": "Place after the deadline",
+        "loi": "The same data gives the same result",
+        "text": "The school runs trial placements and publishes one. The lottery seed is locked for the whole term.",
+        "anh": "A laptop showing the placement runs, sample data"
+      },
+      "xem": {
+        "term": "See the result",
+        "loi": "A reason for every choice",
+        "text": "Students see their club and why a higher choice did not work out.",
+        "anh": "A phone showing a result with its reasons, sample data"
+      }
     },
     "logoLon": {
       "moTa": "The ClubMatch logo, enlarged: a list of choices in the middle, linked to the clubs around it.",

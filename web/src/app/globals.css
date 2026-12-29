@@ -450,6 +450,24 @@
   .aud-grid > div:first-child > p, .truong-grid > p, .cta-grid p, .check-row > span:not(.check-name) { color: var(--text-2); }
   .aud h2 { font-size: var(--fs-page); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 700; margin-block: var(--s-2xs) var(--s-sm); }
   .aud-grid { display: grid; gap: var(--s-xl); }
+  /* TD2: cách dùng theo kiểu ô sản phẩm (apple.com/vn): chữ căn giữa ở trên, ảnh lớn ở dưới. Ảnh điện thoại bị cắt ở đáy ô. */
+  .dung { scroll-margin-block-start: var(--header-h); }
+  .dung h2 { text-align: center; }
+  .dung-ds { list-style: none; margin: var(--s-lg) 0 0; padding: 0; display: grid; gap: var(--s-sm); counter-reset: dung; grid-template-columns: minmax(0, 1fr); }
+  .dung-ds > li { display: grid; gap: var(--s-xs); justify-items: center; align-content: start; min-inline-size: 0; padding: var(--s-xl) var(--s-md) 0; text-align: center; text-wrap: balance; background: var(--surface-raised); border-radius: var(--r-md); counter-increment: dung; }
+  .dung-ds h3 { font-size: var(--fs-headline); font-weight: 700; line-height: var(--lh-head); }
+  .dung-ds h3::before { content: counter(dung); display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; margin: 0 auto var(--s-sm); border-radius: 50%; background: var(--surface-2); color: var(--action); font-size: var(--fs-label); }
+  .dung-loi { font-size: var(--fs-title); font-weight: 500; line-height: 1.3; }
+  .dung-cach { color: var(--text-2); max-inline-size: 40ch; }
+  .dung-anh { display: grid; inline-size: 100%; block-size: 26rem; margin-block-start: var(--s-md); overflow: hidden; justify-items: center; align-content: start; }
+  .dung-anh > img { grid-area: 1 / 1; block-size: auto; inline-size: min(100%, 18rem); }
+  .dung-anh[data-may="mt"] { align-content: center; }
+  .dung-anh[data-may="mt"] > img { inline-size: min(100%, 35rem); }
+  @media (max-width: 29.99rem) { .dung-anh { block-size: 22rem; } .dung-anh[data-may="mt"] { block-size: auto; padding-block-end: var(--s-lg); } }
+  @media (min-width: 60rem) {
+    .dung-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dung-ds > li { grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--s-xs); }
+  }
   .aud-grid > div:first-child { display: grid; gap: var(--s-sm); align-content: start; }
   .aud-grid h2 { margin-block-end: 0; }
   @media (min-width: 52rem) { .aud-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--s-2xl); } }

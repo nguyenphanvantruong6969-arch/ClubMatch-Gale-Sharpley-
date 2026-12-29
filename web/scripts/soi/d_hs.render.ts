@@ -20,6 +20,7 @@ const vaoTrang = (P: typeof KetQua, sp: Record<string, string> = {}) => () => P(
 
 it("kết quả", async () => {
   const canh: [string, CanhKq, string[]?][] = [
+    ["kq_xep", { khongLoiMoi: true }],
     ["kq_day", { vong2: true }],
     ["kq_theo_doi", { phase: "MONITORING", khongLoiMoi: true }],
     ["kq_trong", { trong: true }],

@@ -3,6 +3,7 @@ import { getLocale } from "next-intl/server";
 import TaiKhoanNav from "@/components/TaiKhoanNav";
 import TinNhanKhach from "@/components/TinNhanKhach";
 import LogoLon from "@/components/trang/LogoLon";
+import CachDung from "@/components/trang/CachDung";
 import DaiHinh from "@/components/trang/DaiHinh";
 import LoiIch from "@/components/trang/LoiIch";
 import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
@@ -46,11 +47,19 @@ export default function Home() {
           </div>
           <div className="hero-ways">
             <Link href="/demo">{t.giu("hero.ctaDemo")}</Link>
+            <a href="#cach-dung">{t.giu("hero.cachDung")}</a>
           </div>
         </div>
         {/* VL2: sân khấu rộng hết màn hình, màu rất nhạt, dưới lời mở đầu căn giữa. */}
         <div className="hero-san">
           <LogoLon />
+        </div>
+      </section>
+
+      <section className="aud dung" id="cach-dung" aria-labelledby="dung-h">
+        <div className="wrap">
+          <h2 id="dung-h">{t.giu("dung.title")}</h2>
+          <CachDung />
         </div>
       </section>
 

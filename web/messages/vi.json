@@ -184,9 +184,37 @@
   "home": {
     "hero": {
       "title": "Đăng ký câu lạc bộ, không cần nhanh tay.",
-      "lede": "Phiếu nộp lúc nào trong hạn cũng được xét như nhau, và ai cũng biết lý do của kết quả xếp.",
+      "lede": "ClubMatch xếp học sinh vào câu lạc bộ theo nguyện vọng và nêu rõ lý do.",
       "ctaDemo": "Chạy thử, không cần tài khoản",
-      "useCode": "Vào bằng mã cá nhân"
+      "useCode": "Vào bằng mã cá nhân",
+      "cachDung": "Xem cách dùng"
+    },
+    "dung": {
+      "title": "Dùng ClubMatch qua bốn bước",
+      "chon": {
+        "term": "Xếp nguyện vọng",
+        "loi": "Nộp sớm hay muộn cũng như nhau",
+        "text": "Học sinh vào bằng mã cá nhân rồi chọn câu lạc bộ ngay trên điện thoại.",
+        "anh": "Điện thoại đang hiện phiếu chọn câu lạc bộ, dữ liệu mẫu"
+      },
+      "theoDoi": {
+        "term": "Theo dõi phiếu",
+        "loi": "Thấy ngay lớp nào còn thiếu phiếu",
+        "text": "Nhà trường xem số phiếu của từng lớp và nhắc học sinh chưa nộp.",
+        "anh": "Máy tính đang hiện tiến độ đăng ký theo lớp, dữ liệu mẫu"
+      },
+      "xep": {
+        "term": "Xếp chỗ khi hết hạn",
+        "loi": "Cùng dữ liệu luôn cho cùng kết quả",
+        "text": "Nhà trường xếp thử rồi chọn một lần xếp để công bố. Số bốc thăm được khoá cho cả học kỳ.",
+        "anh": "Máy tính đang hiện các lần xếp câu lạc bộ, dữ liệu mẫu"
+      },
+      "xem": {
+        "term": "Xem kết quả",
+        "loi": "Lý do được ghi rõ cho từng nguyện vọng",
+        "text": "Học sinh thấy câu lạc bộ được xếp và vì sao chưa vào nguyện vọng cao hơn.",
+        "anh": "Điện thoại đang hiện kết quả xếp cùng lý do, dữ liệu mẫu"
+      }
     },
     "logoLon": {
       "moTa": "Hình logo ClubMatch phóng lớn: phiếu nguyện vọng ở giữa, nối tới các câu lạc bộ xung quanh.",
