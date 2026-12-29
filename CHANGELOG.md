@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-29 — LB4 sửa (web): trả lại viền cho ô ở trang Điểm danh của quản trị
+
+- Ô chọn câu lạc bộ và ô ngày mất viền từ bản LB4 trước; nay có viền và thẳng hàng với nút như các biểu mẫu khác.
+- `web/src/app/globals.css`, `docs/ke_hoach/TIEN_DO.md`.
+- Tests: `web/tests/lb4_toi_da_bon_lan_bam.test.ts`.
+
 ## 2026-12-29 — LB4 (web): từ trang đầu tới mọi việc tối đa 4 lần bấm
 
 - Trước: 34 trong 138 việc cần 5 đến 7 lần bấm, và phiếu đăng ký cần 2n+1 lần cho n buổi (5 buổi là 11 lần). Nay: 161 việc đếm được đều từ 1 đến 4 lần.

@@ -748,9 +748,9 @@
   .portal, .portal > .section { grid-template-columns: minmax(0, 1fr); }
   .form-row select { max-inline-size: 100%; min-inline-size: 0; }
   /* Nhãn, ô và nút trên một hàng: cùng chiều cao, cùng tâm. */
-  .form-row:has(> label) { align-items: center; }
-  .form-row > input[type="date"] { flex: 1 1 8rem; inline-size: 8rem; min-inline-size: 0; max-inline-size: 11rem; }
-  .form-row > input[type="date"], .form-row > select { min-height: var(--tap); padding-inline: var(--s-sm); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
+  .form-row:has(> label, > .cap-o) { align-items: center; }
+  :is(.form-row, .form-row > .cap-o) > input[type="date"] { flex: 1 1 8rem; inline-size: 8rem; min-inline-size: 0; max-inline-size: 11rem; }
+  :is(.form-row, .form-row > .cap-o) > :is(input[type="date"], select) { min-height: var(--tap); padding-inline: var(--s-sm); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
   /* Hàng có việc ở cuối: chữ bên trái, việc bên phải, cùng một mép ở mọi hàng. */
   .hang-viec { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: center; }
   .hang-viec > :last-child { display: flex; flex-wrap: wrap; gap: 0 var(--s-md); justify-content: flex-end; text-align: end; }
