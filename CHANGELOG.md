@@ -2,7 +2,7 @@
 
 ## 2026-12-29 — LB4 sửa (web): trả lại viền cho ô ở trang Điểm danh của quản trị
 
-- Ô chọn câu lạc bộ và ô ngày mất viền từ bản LB4 trước; nay có viền và thẳng hàng với nút như các biểu mẫu khác.
+- Ô chọn câu lạc bộ và ô ngày mất viền từ bản LB4 trước; nay có viền và thẳng hàng với nút như các biểu mẫu khác. Ô ngày rộng hơn một chút để không cắt mất năm.
 - `web/src/app/globals.css`, `docs/ke_hoach/TIEN_DO.md`.
 - Tests: `web/tests/lb4_toi_da_bon_lan_bam.test.ts`.
 
