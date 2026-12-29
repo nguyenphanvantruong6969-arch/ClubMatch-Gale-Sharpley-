@@ -953,7 +953,8 @@
   .sheet-title { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .sheet-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2xs) var(--s-sm); margin: 0; }
   @media (min-width: 30rem) { .sheet-facts { grid-template-columns: auto minmax(0, 1fr); } }
-  .sheet-facts dt { color: var(--text-2); font-size: var(--fs-label); }
+  /* MN3 (Truong, 2026-12-29: "làm bolded mấy cái chữ quan trọng"): loại câu lạc bộ và tên từng dữ kiện đậm, giá trị chữ thường. */
+  .sheet-facts dt, .sheet-body .chip { color: var(--text); font-size: var(--fs-label); font-weight: 700; }
   .sheet-facts dd { margin: 0; font-feature-settings: "tnum" 1, "lnum" 1; }
   .seat { display: grid; gap: var(--s-2xs); }
   .seat-text { font-size: var(--fs-label); font-feature-settings: "tnum" 1, "lnum" 1; color: var(--text-2); }

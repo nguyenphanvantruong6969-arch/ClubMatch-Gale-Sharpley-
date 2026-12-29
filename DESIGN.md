@@ -405,6 +405,7 @@ no auto-submit on change.
 ### Club detail dialog (MN1)
 - `.sheet` grows from the button that opened it (`--goc`, `web/src/lib/giao_dien/mo_tu_nut.ts`): scale 0.95 to 1 in 250 ms, back in 150 ms (L17). It is a transition, so closing halfway turns around from where it is. Reduced motion: it just appears.
 - **Only the dialog is readable while it is open (MN3, Truong 2026-12-29: "so that the user can focus on the info of that card").** The page behind is dimmed and blurred (8px) and does not scroll. Where blur is off (reduced transparency, more contrast, no support) the dim is darker instead (`--scrim-dam`).
+  The club type and the name of each fact are bold ink, the values are regular (Truong 2026-12-29).
 
 ### Public-site components (W1)
 - **Ledger rows:** a definition list with a Hairline above each row (term in Title type, text in Ink Soft) replaces a card grid; used for mechanism parts.

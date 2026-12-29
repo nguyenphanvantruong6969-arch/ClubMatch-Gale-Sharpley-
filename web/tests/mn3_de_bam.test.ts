@@ -27,4 +27,7 @@ describe("MN3: mở hộp chi tiết thì chỉ còn hộp để đọc", () => 
   it("trang phía sau không cuộn khi hộp đang mở", () => {
     expect(doc("src/app/globals.css")).toMatch(/html:has\(\.sheet\[open\]\) \{ overflow: hidden; \}/);
   });
+  it("loại câu lạc bộ và nhãn dữ kiện in đậm, màu chữ chính", () => {
+    expect(doc("src/app/globals.css")).toMatch(/\.sheet-facts dt, \.sheet-body \.chip \{ color: var\(--text\);[^}]*font-weight: 700; \}/);
+  });
 });

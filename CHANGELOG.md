@@ -3,6 +3,7 @@
 ## 2026-12-29 — MN3 (web): mở chi tiết thì chỉ còn hộp để đọc, chữ bấm được dễ bấm hơn
 
 - Mở chi tiết câu lạc bộ: trang phía sau tối và mờ đi, không cuộn. Máy giảm trong suốt hoặc không làm mờ được thì nền tối hơn.
+- Trong hộp chi tiết, loại câu lạc bộ và tên từng dữ kiện (Chủ đề, Số chỗ...) in đậm.
 - Vùng bấm của chữ bấm được, đường về và liên kết trong hàng rộng hơn chữ 8px mỗi bên. Riêng "Chi tiết": từ 55 lên 79px ở trang xem trước, lên 127px ở trang đăng ký. Không gì trên trang đổi chỗ.
 - `web/src/app/{ui,globals,tokens,vat_lieu}.css`, `DESIGN.md` mục 5.
 - Tests: `web/tests/mn3_de_bam.test.ts` (mới).
