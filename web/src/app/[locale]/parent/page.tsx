@@ -52,7 +52,6 @@ export default async function Page({ searchParams }: {
     <div className="wrap page portal">
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} />
       {con.map((c) => (

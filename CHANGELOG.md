@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-29 — NH2 (web): bớt chữ ở các cổng học sinh, phụ huynh, giáo viên, quản trị
+
+- Theo Truong ("minimize instruction and words where possible"): hơn 250 câu hướng dẫn và thông báo được viết ngắn lại (tiếng Việt và tiếng Anh), 4 câu giới thiệu hiển nhiên được bỏ. Hạn chót, hệ quả, quyền riêng tư và lý do kết quả xếp giữ nguyên.
+- Không đổi trang công khai, văn bản pháp lý, lời đồng ý và `ketQua.lyDo.*`.
+- `web/messages/{vi,en}.json`, trang `nhat-ky`, `parent`, `s/phieu`, `t/danh-sach`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Tests: `web/tests/ct2_trang.test.ts` theo câu mới.
+
 ## 2026-12-29 — NH1 (web): phiếu đăng ký của học sinh bớt cảm giác "nhựa"
 
 - Theo phản hồi của một người xem thiết kế. Đồng hồ tới hạn bỏ khung xám viền đậm bao ngoài, còn ba ô số.

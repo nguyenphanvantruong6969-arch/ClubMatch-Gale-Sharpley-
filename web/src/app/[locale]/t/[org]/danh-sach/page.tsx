@@ -60,7 +60,6 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <p className="chi-in">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede no-print">{t.giu("ledeGiaoVien")}</p>
       </div>
       {(!hk || !r || !r.ok || !r.data) && <div className="ds-thanh no-print">{dau}</div>}
       {!hk || !r ? <ThongBao loai="info" tieuDe={t.giu("chuaCongBo")} />

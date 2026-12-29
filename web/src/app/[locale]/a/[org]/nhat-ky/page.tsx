@@ -47,7 +47,6 @@ export default async function Page({ params, searchParams }: {
   const nutKiem = !chuoi && (
     <div className="hang-gap-ds" id="chuoi-bam" style={{ flex: "1 1 16rem", marginBlockStart: "1.5rem" }}>
       <HangGap nhom="chuoi" ten={t.giu("kiemChuoi")} tinhTrang={t.giu("chuaKiem")}>
-        <p className="muted">{t.giu("kiemChuoiMoTa")}</p>
         <p><LienKet className="link-btn" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t.giu("kiemChuoi")}</LienKet></p>
       </HangGap>
     </div>
