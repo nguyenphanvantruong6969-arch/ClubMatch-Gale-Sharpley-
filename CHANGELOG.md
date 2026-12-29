@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-29 — NH3 (web): trang đăng ký của học sinh thành danh sách một dòng
+
+- Truong duyệt bản mẫu dựng sau khi đo các trang của Apple. Mỗi câu lạc bộ là một hàng ngăn bằng đường mảnh: vòng chọn, tên, một dòng (loại, số chọn và số chỗ), nút "i" mở chi tiết.
+- Đồng hồ ba ô thành một câu cạnh hạn đóng ("Còn 4 ngày."). Có hai buổi trở lên thì có dải nút ngày dính dưới thanh đầu trang. Cả trang chung một cột ở giữa.
+- Bỏ khỏi danh sách: hình chủ đề, mô tả ngắn, vạch số chỗ, chữ "Đông". Mô tả vẫn xem được sau nút "i". Số chọn và số chỗ giữ nguyên.
+- `web/src/components/dang_ky/{DangKyForm,DemNguoc,ChiTietClb}.tsx`, `web/src/app/{globals,ui,motion}.css`, `web/messages/{vi,en}.json`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `web/scripts/kiem-trang-cong.mjs`, `DESIGN.md`.
+- Tests: `web/tests/{bt1_chu_de,gg1_d,hd1_dong_ho,hd1_hop_du_kien,nh1_bot_nhua}.test.ts` theo thiết kế mới.
+
 ## 2026-12-29 — NH2 (web): bớt chữ ở các cổng học sinh, phụ huynh, giáo viên, quản trị
 
 - Theo Truong ("minimize instruction and words where possible"): hơn 250 câu hướng dẫn và thông báo được viết ngắn lại (tiếng Việt và tiếng Anh), 4 câu giới thiệu hiển nhiên được bỏ. Hạn chót, hệ quả, quyền riêng tư và lý do kết quả xếp giữ nguyên.

@@ -27,27 +27,21 @@ describe("HD1: đồng hồ tới hạn", () => {
   it("hết hạn, không có hạn hay hạn hỏng thì không hiện", () => {
     for (const x of ["2026-12-10T00:00:00Z", "2026-12-09T00:00:00Z", "hỏng", null]) expect(so(x)).toBeNull();
   });
-  it("ba ô luôn đủ hai chữ số; trình đọc màn hình nghe một câu", () => {
-    const ra = renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(DemNguoc, { han: "2026-12-14T03:07:00Z", bayDau: bay.getTime(), children: null }) }));
-    expect([...ra.matchAll(/<span class="cs"><span>(\d)<\/span><\/span>/g)].map((m) => m[1]).join("")).toBe("040307");
-    expect(ra).toContain('<p class="visually-hidden">Còn 4 ngày 3 giờ 7 phút.</p>');
-    expect(ra).toContain('class="dem-so" aria-hidden="true"');
-    expect(ra).not.toMatch(/cs-ra|cs-vao/);
+  it("một dòng: thời gian còn lại theo đơn vị lớn nhất (NH3 thay ba ô, Truong duyệt 2026-12-29)", () => {
+    const ve = (han: string) => renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(DemNguoc, { han, bayDau: bay.getTime(), children: null }) }));
+    for (const [han, chu] of [["2026-12-14T03:07:00Z", "Còn 4 ngày."], ["2026-12-10T05:07:00Z", "Còn 5 giờ."], ["2026-12-10T00:07:00Z", "Còn 7 phút."]]) {
+      const ra = ve(han);
+      expect(ra).toContain(chu);
+      expect(ra).not.toMatch(/dem-so|cs-ra|cs-vao/);
+    }
   });
-  it("giờ máy chủ; ba cột và chữ số rộng bằng nhau; không đỏ", () => {
+  it("giờ máy chủ; không đỏ, không chuyển động", () => {
     const s = doc("src/components/dang_ky/DemNguoc.tsx"), css = doc("src/app/globals.css");
     expect(s).toMatch(/useState\(bayDau\)/);
     expect(s).toMatch(/bayDau - Date\.now\(\)/);
-    expect(css).toMatch(/\.dem-so \{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
-    expect(css).toMatch(/\.cs \{[^}]*inline-size: 0\.68em/);
-    for (const [, khoi] of css.matchAll(/\.dem-[^{]*\{([^}]*)\}/g)) expect(khoi).not.toMatch(/animation|transition|danger|--action/);
-  });
-  it("chữ số chỉ trượt khi máy cho phép chuyển động, không quá 300 ms, không lặp", () => {
-    const ui = doc("src/app/ui.css"), moc = ui.indexOf("@media (prefers-reduced-motion: no-preference)");
-    expect(doc("src/app/globals.css")).toMatch(/\.cs > \.cs-ra \{ display: none; \}/);
-    const dong = [...ui.matchAll(/animation: (\d+)ms ([^;]*cs-(?:ra|vao));/g)];
-    expect(dong).toHaveLength(2);
-    for (const m of dong) { expect(m.index).toBeGreaterThan(moc); expect(Number(m[1])).toBeLessThanOrEqual(300); expect(m[2]).not.toContain("infinite"); }
+    const khoi = [...css.matchAll(/\.dem-[^{]*\{([^}]*)\}/g)];
+    expect(khoi.length).toBeGreaterThan(0);
+    for (const [, k] of khoi) expect(k).not.toMatch(/animation|transition|danger|--action/);
   });
 });
 

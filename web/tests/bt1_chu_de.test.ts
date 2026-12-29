@@ -92,12 +92,13 @@ describe("BT1 hình trên trang", () => {
     expect(thu).not.toMatch(/import .*(HinhChuDe|hinh_chu_de)/);
   });
 
-  it("thẻ đăng ký không còn chữ cái đầu tên; màn hẹp không giấu hình; màu đất chỉ khi đang được chọn; không khung sau hình", () => {
+  it("hàng đăng ký không còn hình hay chữ cái đầu tên (NH3); hình ở trang khác không bị giấu, không khung sau hình", () => {
     const form = doc("src/components/dang_ky/DangKyForm.tsx"), css = doc("src/app/globals.css");
-    expect(form).toContain("<HinhChuDe chuDe={c.chuDe} />");
+    // NH3 (Truong, 2026-12-29): duyệt bản mẫu danh sách một dòng, bỏ hình ở phiếu đăng ký.
+    expect(form).not.toContain("HinhChuDe");
     expect(form + css).not.toContain("tile-mark");
     const luat = [...css.matchAll(/([^{}]*\.hinh-cd[^{}]*)\{([^{}]*)\}/g)].map((m) => [m[1].trim(), m[2]]);
-    expect(luat.length).toBeGreaterThan(2);
+    expect(luat.length).toBeGreaterThanOrEqual(2); // NH3: hai luật hình của phiếu đăng ký đi cùng hình
     for (const [chon, than] of luat) {
       expect(than, chon).not.toMatch(/display: none|background|border/);
       if (than.includes("--action")) expect(chon).toContain('[aria-pressed="true"]');

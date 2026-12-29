@@ -267,9 +267,8 @@ figures instead (not met yet: section 7, rule 7).
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
-- **Deadline Clock (HD1; Truong, 2026-12-28).** `DemNguoc` shows days, hours : minutes in three tiles of equal width, always two digits (04 23:07), with no outer box around them (NH1), with the closing
-  time in `.han` beside or below; the form state is its own status line under the clock. Server time, no seconds, no red. When a minute passes, only the digit that changed rolls down (at most 300 ms,
-  `transform` and `opacity`, once); with reduced motion it just changes. Screen readers get one sentence instead of the tiles.
+- **Deadline line (HD1, NH3; Truong, 2026-12-29 approved the one-line form).** The closing time in `.han`, with the time left beside it in quiet text:
+  one sentence, largest unit only ("Còn 4 ngày."), server time, no seconds, no red, no motion. After the deadline it disappears.
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -293,7 +292,7 @@ Flat by default; depth comes from tonal layers (canvas, containers, sheet), not 
 - **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
   a club tile while it is being dragged, and popovers/menus.
 - **Fact box** (`--shadow-hop`, one faint 1px layer since NH1; with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the
-  registration status line. The deadline clock has no outer box.
+  registration status line. The deadline line has no box.
 - **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
   bottom action bar on phones.
 
@@ -353,7 +352,7 @@ no auto-submit on change.
 
 ### Cards / Containers
 - Prefer plain sections with a Hairline divider and spacing over boxes. A container earns a box only when it is a
-  thing the user acts on as a unit: a **club tile** or a **result block**. Radius 4px, Paper Raised, 1px
+  thing the user acts on as a unit: a **club tile** (outside the registration form) or a **result block**. Radius 4px, Paper Raised, 1px
   Hairline, padding `md`–`lg`. Never nest boxes.
 
 ### Inputs / Fields
@@ -392,10 +391,15 @@ no auto-submit on change.
   scrolls when the finger reaches the edge. FLIP on release. With reduced motion rows jump to place, no scale. Visible **Lên / Xuống** buttons on every row for keyboard and screen-reader users; moves
   announced in a polite live region ("Câu lạc bộ Robot, vị trí 2 trên 5").
 
+### Registration list (NH3; Truong, 2026-12-29: approved the mockup built after studying Apple's pages)
+- One centred reading column (46rem). Each club is one row with a hairline under it, no box, no icon, no description, no bar: selection circle, name,
+  one meta line (type, count), and a round "i" that opens the detail dialog. The circle and "i" sit on the name line; the circle keeps its width.
+- With two or more school days, a row of day buttons sticks under the header and jumps to that day; the day being read is filled with ink (no second accent).
+- The first day's name is already on those buttons, so its heading is for screen readers only; the per-day limit stays visible.
+
 ### Seat Counter
-- "37 người đã chọn / 40 chỗ" in Figure type with a thin bar (Hairline track, Ink Soft fill; Kiln Clay only when
-  over capacity, with the word "Đông" so color is not the only signal). Updates every 15 s by polling, no motion
-  beyond a 200 ms width transition.
+- In the registration list (NH3): "37 chọn / 40 chỗ" inside the row's meta line, label size, tabular figures, no bar. Updates every 15 s by polling.
+- Elsewhere: Figure type with a thin bar (Hairline track, Ink Soft fill; Kiln Clay only when over capacity, with the word "Đông" so color is not the only signal).
 
 ### Result Block (signature)
 - The student's result: club name in Headline, a **Placed** chip, then the reason as one plain sentence, and, when
@@ -458,12 +462,12 @@ no auto-submit on change.
   boxes inside boxes, no default blue links.
 - **Don't** look like a **kids' app**: no mascots, no candy palette, no radius above 4px on containers.
 - **Don't** look like **Google Forms**: no plain white single column with no sense of the club behind each choice;
-  club tiles show the picture of the club's topic (V2), a short description and type.
+  club pages show the picture of the club's topic (V2), a short description and type; in the registration list these sit one tap away behind "i" (NH3).
 - **Don't** use `border-left`/`border-right` > 1px as a colored accent stripe on any row, card or callout.
 - **Don't** use red for deadlines (Red Means Wrong or Still Missing), or gold for anything but the draw.
 - **Don't** open a modal for anything that can be inline (editing a club, confirming a rank); use native
   `<dialog>` only for destructive confirmation.
-- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations (only exception: the Deadline Clock in section 3).
+- **Don't** use `#000` text or a pure white page background, monospace, all-caps labels, glass on content (materials are for the floating control layer only, section 4) or countdown animations.
 
 ## 7. Stability Rules (SP1): spacing and layout never move
 
@@ -818,12 +822,12 @@ These sites serve people who return every day. A student opens ClubMatch once or
 |---|---|---|---|---|
 | **V1. A picture always has its word** | An icon that names a topic or a destination stands beside its word, also on phones. Icon-only stays limited to the few controls that have a name for screen readers (menu, bell, theme, close). | A word is understood at once; a picture must be learned first. | Hide every icon: the page is still fully usable. | [Wiedenbeck 1999](https://doi.org/10.1080/014492999119129): in the first session icons alone did much worse than words, or icons with words. Seen: both menus. |
 | **V2. The picture shows the thing itself** | One simple, concrete object: a ball for Bóng rổ. Never the first letter of a name, never an abstract mark. A club without a topic gets the neutral picture. | At first sight, what counts most is how close the picture is to its meaning. | Cover the words: four of five students† name the topic. | [Isherwood 2007](https://doi.org/10.1518/001872007x200102), [Goetz 2023](https://doi.org/10.1080/0144929x.2023.2286527). |
-| **V3. One icon family, one meaning each** | New icons come from [Phosphor](https://github.com/phosphor-icons/core) (MIT), copied as path data without a package, with the licence kept beside them. Two sizes†: 1.25rem beside text, 2rem on a club tile. One icon never has two meanings. | A repeated shape becomes a sign that can be trusted; mixed styles look unfinished. | One source file, two sizes. | Reasoning. Seen: Aave's Leverage icon is the same one in the menu and on its card. |
+| **V3. One icon family, one meaning each** | New icons come from [Phosphor](https://github.com/phosphor-icons/core) (MIT), copied as path data without a package, with the licence kept beside them. Two sizes†: 1.25rem beside text, 2rem on a club picture. One icon never has two meanings. | A repeated shape becomes a sign that can be trusted; mixed styles look unfinished. | One source file, two sizes. | Reasoning. Seen: Aave's Leverage icon is the same one in the menu and on its card. |
 | **V4. Icons stay quieter than words** | At rest an icon is muted ink. The chosen or open one takes the color of its state, and an outline becomes filled. Size and letter weight never change with state (section 7). | The eye goes to the strongest contrast first, so quiet icons let the words lead. | Icon at least 3:1 (L13); choosing moves nothing. | Seen: Aave's icon is one step lighter than its label; Kamino fills only the open one. Aave's bolder open label is left out: it breaks section 7. |
 | **V5. Name things by the goal, once** | A tab, link row or back link uses the title of the page it opens, word for word. | The same word on arrival confirms the choice; a new word makes people check again. | Compare each link with the title it opens. | Seen: Earn opens Earn; on Jupiter, Multiply opens "Amplify Exposure to Your Assets". Sharpens L7. |
 | **V6. Every group has a name, two levels at most** | Links to more than about six pages† stand under plain group names. No page is more than two presses from its portal home or term page. Students have two tabs and need no menu. | A named group is skipped or searched as a whole. | Count the presses; read only the group names. | [Hornof 2001](https://doi.org/10.1145/502907.502908), [Brumby 2015](https://doi.org/10.1145/2702123.2702177), [Larson 1998](https://doi.org/10.1145/274644.274649). Sharpens L6, L9. |
 | **V7. Same fact, same place, on every item** | Items of one list keep one order: picture, name, type, description, seats, state. A missing part leaves the others where they are. | The reader learns one item and then only compares. | In a list, names start on one line and states end on one line. | [Chun and Jiang 1998](https://doi.org/10.1006/cogp.1998.0681). Sharpens rule 1. |
-| **V8. One fact leads each item** | Club tile: the name. Result: the club placed. Tiến độ: how many students have no form yet. Everything else steps down. | Two facts of equal size make the reader decide which one matters. | Blur test: one thing per item stands out, and it is the right one. | Seen: Aave, 18 px ink over 14 and 12 px grey. Sharpens H6. |
+| **V8. One fact leads each item** | Club row or tile: the name. Result: the club placed. Tiến độ: how many students have no form yet. Everything else steps down. | Two facts of equal size make the reader decide which one matters. | Blur test: one thing per item stands out, and it is the right one. | Seen: Aave, 18 px ink over 14 and 12 px grey. Sharpens H6. |
 | **V9. Color belongs to the content** | No color per topic and no colored icon at rest. Clay on an icon means chosen, like the clay wash. | In a quiet field any color is noticed, so it can carry meaning. | Strong color under 2 %† of the pixels on a portal page, each patch with a meaning. | Measured: 0.3 to 0.8 % on Aave. [Tuch 2012](https://consensus.app/papers/details/w:64c01ca4-5200-48e1-966f-12b6054e7f73/). Sharpens rule 2. |
 | **V10. Two near-white tones and a thin line** | Confirms section 4. No circle, square or tint is drawn behind an icon. | More edges are more clutter. | No box in a box; no shape behind an icon. | [Henderson 2009](https://doi.org/10.1167/9.1.32). |
 | **V11. One strong button per screen** | Confirms L8 and H8. A filled icon never sits beside the filled button. | One strong shape needs no searching; a second one halves its effect. | Filled shapes next to the main button: none. | Seen: Aave has one black button. |

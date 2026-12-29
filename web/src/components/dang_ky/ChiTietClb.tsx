@@ -34,7 +34,8 @@ export default function ChiTietClb({ clb, xemTruoc }: { clb: ClbDangKy; xemTruoc
   return (
     <>
       <button ref={nut} type="button" className="link-btn tile-more" aria-haspopup="dialog" aria-label={t("moNhan", { ten: ct.ten })} onClick={mo}>
-        {t.giu("mo")}
+        {/* NH3: trong phiếu đăng ký là nút tròn "i" ở cuối hàng; chữ vẫn đọc được cho trình đọc màn hình. */}
+        {xemTruoc ? t.giu("mo") : <><span className="tile-i" aria-hidden="true">i</span><span className="visually-hidden">{t.giu("mo")}</span></>}
       </button>
       <dialog
         ref={hop}

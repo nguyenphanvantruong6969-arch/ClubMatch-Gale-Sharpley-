@@ -2094,10 +2094,11 @@
       "chon": "Choose",
       "daDanhDau": "Marked",
       "canChon": "Choose a club to continue.",
-      "canChonBuoi": "Still to choose: {buoi}."
+      "canChonBuoi": "Still to choose: {buoi}.",
+      "nhayBuoi": "Jump to day"
     },
     "cho": {
-      "dem": "{n} chosen / {cho} seats",
+      "dem": "{n} chose / {cho} seats",
       "nhan": "{n} students chose this club for {cho} seats",
       "dong": "Popular",
       "tuDo": "Always has room."
@@ -2169,10 +2170,9 @@
     "chuaCoHocKyMoTa": "Clubs appear when registration opens.",
     "chuaNopLai": "Changes not submitted yet.",
     "dem": {
-      "doc": "Time left: {ngay, plural, one {# day} other {# days}}, {gio, plural, one {# hour} other {# hours}}, {phut, plural, one {# minute} other {# minutes}}.",
-      "ngay": "{n, plural, one {day} other {days}}",
-      "gio": "{n, plural, one {hour} other {hours}}",
-      "phut": "{n, plural, one {min} other {mins}}"
+      "conNgay": "{n, plural, one {# day} other {# days}} left.",
+      "conGio": "{n, plural, one {# hour} other {# hours}} left.",
+      "conPhut": "{n, plural, one {# minute} other {# minutes}} left."
     }
   },
   "thuThach": {

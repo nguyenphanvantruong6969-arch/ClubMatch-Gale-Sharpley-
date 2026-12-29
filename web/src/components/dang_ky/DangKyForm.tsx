@@ -14,8 +14,6 @@ import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
 import TrangThai from "@/components/ui/TrangThai";
 import DemNguoc from "./DemNguoc";
-import HinhChuDe from "@/components/xem_truoc/HinhChuDe";
-import { coHinhChuDe } from "@/lib/xem_truoc/du_lieu";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
 import { ngayGioVn } from "@/lib/dang_ky/chi_tiet";
@@ -70,7 +68,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
 
   const loaiMap = useMemo(() => new Map(clb.map((c) => [c.id, c.type])), [clb]);
   const loaiCua = useCallback((id: string): Loai => loaiMap.get(id) ?? "LIMITED", [loaiMap]);
-  const coHinh = useMemo(() => coHinhChuDe(clb.map((c) => c.chuDe)), [clb]);
   const ten = useCallback((id: string) => clb.find((c) => c.id === id)?.name ?? "", [clb]);
   const moTaLoi = (l: Loi) => tl.giu((tl.has(`loi.${l.code}` as never) ? `loi.${l.code}` : "loi.loi_chung") as never, l.params as never);
 
@@ -158,6 +155,16 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   // LB4: đổi bước thì về đầu bước mới (hoặc buổi cần sửa); lần dựng đầu thì trang đứng yên.
   const khung = useRef<HTMLDivElement>(null);
   const buocCu = useRef(buoc);
+  // NH3: nút ngày của buổi đang đọc được tô đậm (dải ngày dính dưới thanh đầu trang).
+  const [dangXem, setDangXem] = useState(ngay[0]?.id);
+  useEffect(() => {
+    if (buoc.kieu !== "chon" || typeof IntersectionObserver === "undefined") return;
+    const q = new IntersectionObserver((ds) => {
+      for (const x of ds) if (x.isIntersecting) setDangXem((x.target as HTMLElement).dataset.ngay ?? "");
+    }, { rootMargin: "-30% 0px -65% 0px" });
+    khung.current?.querySelectorAll(".reg-buoi").forEach((el) => q.observe(el));
+    return () => q.disconnect();
+  }, [buoc.kieu]);
   const nhinToi = (id: string) => {
     const el = khung.current?.querySelector<HTMLElement>(`[data-buoi="${id}"]`);
     el?.scrollIntoView?.({ block: "start" });
@@ -191,18 +198,25 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         <section aria-labelledby="buoc-tieu-de" className="reg-step">
           <h2 id="buoc-tieu-de" className="reg-td-chon">{t.giu("chon.tieuDe")}</h2>
           {/* BT12: số bước và lời dặn chung một đoạn, để câu lạc bộ đầu tiên nằm trong màn hình điện thoại. Lời dặn đứng cạnh số người chọn. */}
-          <p>{t.doan((t) => <><strong>{t("buocCuoi", soBuoc)}.</strong> <span className="muted">{t("chon.goiY")}</span></>)}</p>
+          <p className="muted">{t.doan((t) => <>{t("buocCuoi", soBuoc)}. {t("chon.goiY")}</>)}</p>
+          {ngay.length > 1 && (
+            <nav className="reg-ngay" aria-label={t("chon.nhayBuoi")}>
+              {ngay.map((d) => (
+                <button key={d.id} type="button" aria-current={d.id === dangXem ? "true" : undefined} onClick={() => { setDangXem(d.id); nhinToi(d.id); }}>{d.label}</button>
+              ))}
+            </nav>
+          )}
           {ngay.map((d) => {
             const dsClb = clb.filter((c) => c.day_id === d.id);
             const t0 = phieu[d.id];
             return (
-              <section key={d.id} aria-labelledby={`buoi-${d.id}`} className="reg-buoi">
+              <section key={d.id} aria-labelledby={`buoi-${d.id}`} className="reg-buoi" data-ngay={d.id}>
                 <div className="reg-buoi-dau">
                   <h3 id={`buoi-${d.id}`} data-buoi={d.id} tabIndex={-1}>{d.label}</h3>
                   <span className="muted">{t.giu("chon.toiDa", { toiDa: TOI_DA_NGUYEN_VONG })}</span>
                 </div>
                 {dsClb.length === 0 && <p className="muted">{t.giu("chon.khongCo")}</p>}
-                <ul className={coHinh ? "tiles co-hinh" : "tiles"}>
+                <ul className="tiles">
                   {dsClb.map((c) => {
                     const chon = t0.thuTu.includes(c.id);
                     const m = mucCho(cho[c.id]?.chosen ?? 0, c.type === "FREE" ? null : cho[c.id]?.capacity ?? null);
@@ -212,23 +226,20 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                           type="button" className="tile" aria-pressed={chon}
                           onClick={() => capNhat(d.id, (x) => (chon ? boKhoiDanhSach(x, c.id, loaiCua) : themVaoDanhSach(x, c.id, loaiCua)))}
                         >
-                          {coHinh && <HinhChuDe chuDe={c.chuDe} />}
+                          <span className="tile-state"><span className="visually-hidden">{t.ghep((t) => chon ? t("chon.daChon") : t("chon.chon"))}</span></span>
                           <span className="tile-body">
                             <span className="tile-name">{c.name}</span>
                             <span className="tile-meta">
-                              <span className={`chip chip-${c.type.toLowerCase()}`}>{tl.giu(`loai.${c.type}` as never)}</span>
-                              {c.type === "FREE" && <span className="tile-desc">{t.giu("cho.tuDo")}</span>}
+                              <span>{tl.giu(`loai.${c.type}` as never)}{c.type === "FREE" ? "." : m.coChiTieu ? "," : ""}</span>
+                              {c.type === "FREE" && <span>{t.giu("cho.tuDo")}</span>}
+                              {m.coChiTieu && (
+                                <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
+                                  <span className="seat-text">{t.ghep((t) => t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 }))}</span>
+                                </span>
+                              )}
                             </span>
-                            {c.description && <span className="tile-desc gon">{c.description}</span>}
-                            {m.coChiTieu && (
-                              <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
-                                <span className="seat-text">{t.ghep((t) => `${t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}${m.dong ? `, ${t("cho.dong")}` : ""}`)}</span>
-                                <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${Math.round(m.tyLe * 100)}%` }} /></span>
-                              </span>
-                            )}
                             {c.quanTam && <span className="tile-desc">{t.giu("chon.daDanhDau")}</span>}
                           </span>
-                          <span className="tile-state">{t.ghep((t) => chon ? `✓ ${t("chon.daChon")}` : t("chon.chon"))}</span>
                         </button>
                         <ChiTietClb clb={c} />
                       </li>

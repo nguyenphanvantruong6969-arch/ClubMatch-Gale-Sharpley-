@@ -265,17 +265,18 @@ async function bangTrinhDuyet() {
         await n.xong();
       }
 
-      // BT1: mỗi thẻ có hình chủ đề ở mọi bề rộng, hình và tên thẳng cột; quản trị và giáo viên chọn được chủ đề.
+      // BT1: trang xem trước có hình chủ đề; quản trị và giáo viên chọn được chủ đề.
       const chupDai = (n, t) => (anh ? n.p.screenshot({ path: join(anh, `${t}_${rong}_${lang}.png`), fullPage: true }) : null);
       const h = await vao("student.OPEN");
       await h.mo(`/s/${TRUONG}`);
       await h.p.locator("button.tile").first().click();
-      const the = await h.p.locator("button.tile").evaluateAll((ds) => ds.map((e) => {
-        const r = (s) => e.querySelector(s).getBoundingClientRect(), k = e.getBoundingClientRect(), a = r(".hinh-cd"), b = r(".tile-name"), c = r(".tile-state"), l = r(".tile-meta");
-        return { rong: a.width, trai: a.left - k.left, ten: b.left - k.left, cach: b.left - a.right, phai: k.right - c.right, thoang: c.left - b.right, dinh: Math.abs(a.top - b.top), sat: l.top - b.bottom };
+      // NH3: hàng đăng ký không còn hình; vòng chọn cùng cỡ, thẳng cột với tên; dòng phụ nằm ngay dưới tên; nút "i" thẳng cột.
+      const the = await h.p.locator(".tile-item").evaluateAll((ds) => ds.map((e) => {
+        const r = (s) => e.querySelector(s).getBoundingClientRect(), k = e.getBoundingClientRect(), a = r(".tile-state"), b = r(".tile-name"), c = r(".tile-i"), l = r(".tile-meta");
+        return { rong: a.width, trai: a.left - k.left, ten: b.left - k.left, cach: b.left - a.right, phai: k.right - c.right, thoang: c.left - b.right, sat: l.top - b.bottom };
       }));
       const deu = (k) => Math.max(...the.map((x) => x[k])) - Math.min(...the.map((x) => x[k])) <= 1;
-      can(the.length > 1 && the.every((x) => Math.abs(x.rong - 32) <= 1 && x.cach >= 8 && x.thoang >= 0 && x.dinh <= 8 && x.sat >= 0 && x.sat <= 12) && ["trai", "ten", "phai"].every(deu), `[${ten}] thẻ câu lạc bộ: ${the.length} hình cùng cỡ, thẳng cột với tên`);
+      can(the.length > 1 && the.every((x) => Math.abs(x.rong - 22) <= 1 && x.cach >= 8 && x.thoang >= 0 && x.sat >= 0 && x.sat <= 12) && ["trai", "ten", "phai"].every(deu), `[${ten}] hàng câu lạc bộ: ${the.length} vòng chọn cùng cỡ, thẳng cột với tên và nút chi tiết`);
       await chupDai(h, "bt1-the");
       await h.mo(`/s/${TRUONG}/cau-lac-bo`);
       can(await h.p.locator(".hinh-cd").count() === 6 && await tran(h.p) <= 0, `[${ten}] trang xem trước: đủ sáu hình, không tràn`);

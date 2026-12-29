@@ -868,17 +868,8 @@
   /* PC1 (H6): hạn chót là điều cần thấy nhất; mực đậm, không bao giờ mờ hay đỏ (Red Means Wrong). */
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
   /* Đồng hồ tới hạn (Truong, 2026-12-28): ba ô ngày, giờ, phút rộng bằng nhau, mỗi chữ số một ô con bằng nhau; giờ đóng ở bên phải, hết chỗ thì xuống dưới. */
-  .dem-nguoc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-md); }
-  .dem-nguoc > .han { flex: 1 1 12rem; line-height: 1.4; text-wrap: wrap; white-space: pre-line; }
-  .dem-so { flex: 1 1 14rem; max-inline-size: 20rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-sm); }
-  .dem-o { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-block: var(--s-2xs); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-sm); }
-  .dem-o > strong { display: flex; font-size: var(--fs-page); font-weight: 700; line-height: 1.2; }
-  .dem-o > span { color: var(--text-2); font-size: min(var(--fs-label), 6.5vw); line-height: 1.3; }
-  .dem-phut::before { content: ":"; position: absolute; inset-inline-end: 100%; inset-block-start: var(--s-2xs); inline-size: var(--s-sm); display: grid; justify-content: center; font-size: var(--fs-page); font-weight: 700; line-height: 1.1; }
-  .cs { position: relative; display: block; inline-size: 0.68em; overflow: clip; }
-  .cs > span { display: block; text-align: center; }
-  .cs > .cs-ra { display: none; }
-  /* Giữ sẵn một dòng cho «Đã lưu nháp», để danh sách không nhảy xuống khi máy tự lưu. */
+  .dem-nguoc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-xs); }
+  .dem-con { color: var(--text-2); }
   .reg-luu { min-block-size: 1lh; }
   /* BT9: «đã nộp» và «chưa gửi» chung một ô, ô cao theo câu dài hơn. */
   .reg-tt { display: grid; }
@@ -893,22 +884,16 @@
     .reg { gap: var(--s-sm); }
     .reg .reg-step:has(.reg-buoi-dau), .reg .reg-buoi { gap: var(--s-xs); }
     /* HD1: đồng hồ gọn theo chiều cao, để tên và nút Chọn của câu lạc bộ đầu tiên vẫn nằm trên thanh nút. */
-    .dem-nguoc { row-gap: var(--s-2xs); }
-    .dem-nguoc > .han { line-height: 1.3; }
-    .dem-o { padding-block: 2px; }
-    .dem-o > strong { line-height: 1.1; }
-    .dem-phut::before { inset-block-start: 0; }
-    /* Tên trang đã nói đang đăng ký: tiêu đề bước chỉ còn cho trình đọc màn hình. */
-    .reg-td-chon { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .portal:has(.reg) > .page-head h1 { font-size: var(--fs-title); line-height: 1.3; }
   }
   .reg-step { display: grid; gap: var(--s-sm); }
   /* LB4: mỗi bước gồm mọi buổi; buổi sau cách buổi trước một đường kẻ. */
   .reg-buoi { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); }
-  .reg-buoi + .reg-buoi { margin-block-start: var(--s-md); padding-block-start: var(--s-md); border-block-start: 1px solid var(--border); }
+  .reg-buoi + .reg-buoi { margin-block-start: var(--s-lg); }
   .reg-buoi-dau { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-sm); }
   .reg-buoi h3 { font-size: var(--fs-title); line-height: 1.3; font-weight: 700; }
   .reg-buoi h3:focus { outline: none; }
+  /* Dải ngày dính ở trên, thanh nút dính ở dưới: cuộn tới hàng (kể cả bằng bàn phím) thì chừa hai khoảng đó. */
+  .reg-buoi h3, .reg .tile, .reg .tile-more { scroll-margin-block: 4.5rem 9rem; }
   .reg-step h2 { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .notice-info { background: var(--surface-2); }
   .tiles, .rank-list, .review-list { display: grid; gap: var(--s-sm); padding: 0; list-style: none; }
@@ -916,48 +901,49 @@
   .tile[aria-pressed="true"] { border-color: var(--action); background: var(--selected); }
   /* BT1 (luật V2 đến V4, V9, V10): hình chủ đề nhạt hơn tên, không khung không nền; màu đất chỉ khi thẻ đang được chọn. */
   .hinh-cd { display: block; inline-size: 2rem; block-size: 2rem; flex: none; color: var(--text-2); }
-  .co-hinh .tile { grid-template-columns: 2rem minmax(0, 1fr) auto; }
-  .tile[aria-pressed="true"] .hinh-cd { color: var(--action); }
   .tile-body { display: grid; gap: var(--s-2xs); min-width: 0; }
   .tile-name { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); overflow-wrap: anywhere; }
   .tile-desc { color: var(--text-2); font-size: var(--fs-label); overflow-wrap: anywhere; }
-  /* Chữ trạng thái giữ một bề rộng: chọn hay bỏ chọn không làm phần còn lại của thẻ xê dịch (PX24). */
-  .tile-state { min-inline-size: 5.5rem; text-align: end; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); white-space: nowrap; }
   .chip-draw { background: var(--draw-wash); color: var(--draw); }
   /* Cần chú ý nhưng không phải bốc thăm: đậm hơn, không thêm màu (PX24). */
   /* Cần chú ý không phải nhãn trung tính: giữ nền để không dính vào chữ đứng trước. */
   .chip-can { color: var(--text); font-weight: 600; background: var(--surface-2); padding-inline: 0.625rem; }
   /* F3/A3: thẻ chi tiết CLB (hộp thoại gốc) */
   .tile-item { display: grid; gap: var(--s-2xs); }
-  /* GG1 (D): thẻ đăng ký gọn: mô tả tối đa 2 dòng (đủ chữ trong «Chi tiết»), màn rộng 2 cột. */
-  .reg .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); align-items: stretch; }
-  /* NH1: trong phiếu, thẻ là cả ô (tên, mô tả, chỗ, «Chi tiết»): một viền mảnh thay cho viền đậm quanh nút và liên kết rời bên dưới. */
-  .reg .tile-item { grid-template-rows: 1fr auto; gap: 0; background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); }
-  .reg .tile-item:has(> .tile[aria-pressed="true"]) { border-color: var(--action); background: var(--selected); }
-  .reg .tile { background-color: transparent; border-color: transparent; }
-  .reg .tile-more { margin: 0 var(--s-md) var(--s-xs); }
-  .tile-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2xs) var(--s-xs); }
-  .reg .tile-desc.gon { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .reg .tile-state { min-inline-size: 0; }
-  /* BT1 (V1, V7): khung hẹp vẫn có hình; hình, tên và chữ trạng thái ở hai dòng đầu, mô tả và số chỗ dùng hết bề ngang bên dưới. */
+  /* NH3 (Truong, 2026-12-29: duyệt bản mẫu bố cục theo cách Apple làm): mỗi câu lạc bộ là một hàng, ngăn bằng đường mảnh, không khung.
+     Hàng: vòng chọn, tên, một dòng (loại, số chọn và số chỗ), nút tròn "i" mở chi tiết. Vòng chọn giữ bề rộng nên chọn hay bỏ không xê dịch gì. */
+  /* Tên trang đã nói đang đăng ký: tiêu đề bước chỉ còn cho trình đọc màn hình. */
+  .reg-td-chon { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Cả trang đăng ký chung một cột đọc ở giữa tờ trắng, ở mọi bước, nên mép trái và phải đứng yên. */
+  .portal:has(> #dang-ky > .reg) > * { inline-size: 100%; max-inline-size: 46rem; margin-inline: auto; }
+  .reg .tiles { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+  .reg .tile-item { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0; border-block-end: 1px solid var(--border); }
+  /* Vòng chọn và nút "i" thẳng hàng với dòng tên, kể cả khi tên dài nhiều dòng. */
+  .reg .tile { grid-template-columns: 1.375rem minmax(0, 1fr); align-items: start; gap: var(--s-sm); padding: var(--s-sm) 0; background: transparent; border: 0; border-radius: 0; }
+  .reg .tile-state { margin-block-start: 0.125rem; display: grid; place-items: center; inline-size: 1.375rem; block-size: 1.375rem; border: 1px solid var(--border-control); border-radius: 50%; }
+  .reg .tile[aria-pressed="true"] .tile-state { background: var(--action); border-color: var(--action); }
+  .reg .tile[aria-pressed="true"] .tile-state::after { content: ""; inline-size: 0.3rem; block-size: 0.6rem; border: solid var(--surface-raised); border-width: 0 2px 2px 0; translate: 0 -0.0625rem; rotate: 45deg; }
+  .tile-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-2xs); color: var(--text-2); font-size: var(--fs-label); }
+  .reg .tile-item .tile-more { display: grid; place-items: center; min-inline-size: var(--tap); min-block-size: var(--tap); margin: 0.1875rem 0 0; margin-inline-end: calc((1.375rem - var(--tap)) / 2); color: var(--text-2); text-decoration: none; }
+  .tile-i { display: grid; place-items: center; inline-size: 1.375rem; block-size: 1.375rem; border: 1px solid currentColor; border-radius: 50%; font-weight: 600; font-size: var(--fs-label); line-height: 1; }
+  /* Dải ngày dính dưới thanh đầu trang: bấm thì tới buổi đó; buổi đang đọc tô đậm (mực, không thêm màu nhấn). */
+  .reg-ngay { position: sticky; inset-block-start: var(--header-h); z-index: 4; display: flex; gap: var(--s-xs); overflow-x: auto; padding: var(--s-xs) 0; background: var(--plane, var(--nen)); border-block-end: 1px solid var(--border); }
+  .reg-ngay button { flex: none; min-block-size: var(--tap); padding-inline: var(--s-md); font: inherit; font-weight: 600; color: var(--text); background: transparent; border: 1px solid var(--border-control); border-radius: var(--r-sm); cursor: pointer; }
+  .reg-ngay button[aria-current="true"] { color: var(--plane, var(--nen)); background: var(--text); border-color: var(--text); }
+  /* Tên buổi đầu đã đứng ngay trên, ở dải ngày: tên trong tiêu đề chỉ còn cho trình đọc màn hình và để cuộn tới; giới hạn vẫn hiện. */
+  .reg-ngay + .reg-buoi h3 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   @media (max-width: 29.99rem) {
-    .reg .tile { padding-inline: var(--s-sm); }
-    .reg .co-hinh .tile { row-gap: var(--s-2xs); }
-    .co-hinh .tile-body { display: contents; }
-    .co-hinh .tile .hinh-cd { grid-area: 1 / 1 / span 2; }
-    .co-hinh .tile-name { grid-area: 1 / 2; }
-    .co-hinh .tile-state { grid-area: 1 / 3; }
-    .co-hinh .tile-meta { grid-area: 2 / 2 / auto / -1; }
-    .co-hinh .tile-body > :is(.tile-desc, .seat) { grid-column: 1 / -1; }
+    .portal:has(.reg) > .page-head h1 { font-size: var(--fs-section); line-height: 1.3; }
+    .reg .reg-top .notice { padding-block: 0; }
+    .reg-ngay { padding-block: var(--s-2xs); }
+    /* Hàng và khoảng cách gọn hơn, để tên và vòng chọn của câu lạc bộ đầu tiên vẫn nằm trên thanh nút. */
+    .reg { gap: var(--s-xs); }
+    .reg .reg-buoi { gap: 0; }
+    .reg .tile { padding-block: var(--s-xs); }
+    .reg .tile-item .tile-more { margin-block-start: 0; }
   }
-  .tiles { container-type: inline-size; }
-  @container (max-width: 13.5rem) {
-    .tile { grid-template-columns: minmax(0, 1fr); }
-    .tile-state { text-align: start; }
-    .co-hinh .tile { grid-template-columns: 2rem minmax(0, 1fr); }
-    .co-hinh .tile-state { grid-area: 2 / 2; }
-    .co-hinh .tile-meta { grid-area: 3 / 1 / auto / -1; }
-  }
+  /* Trạng thái phiếu là một dòng chữ có dấu, không đóng khung. */
+  .reg .reg-top .notice { background: none; border-color: transparent; box-shadow: none; padding-inline: 0; }
   /* GG1 (D): các khối ngang hàng (buổi, câu lạc bộ) đứng cạnh nhau khi đủ rộng; hàng có nút: chữ trái, nút phải. */
   .d-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-lg) var(--s-xl); align-items: start; }
   .d-luoi > * { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); align-content: start; min-inline-size: 0; }

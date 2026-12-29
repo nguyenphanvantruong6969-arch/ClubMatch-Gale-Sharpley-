@@ -9,17 +9,19 @@ describe("NH1: bớt cảm giác nhựa", () => {
   const css = doc("app/globals.css");
   const than = (chon: string) => css.match(new RegExp(`(?:^|\\n)\\s*${chon} \\{([^}]*)\\}`))?.[1] ?? "";
 
-  it("đồng hồ tới hạn không có khung ngoài quanh ba ô", () => {
+  // NH3 (Truong, 2026-12-29): phiếu đăng ký theo bản mẫu đã duyệt, thay ô đếm ngược và ô câu lạc bộ của NH1.
+  it("hạn chót là chữ, không đóng khung", () => {
     expect(than("\\.dem-nguoc")).toContain("display: flex");
     expect(than("\\.dem-nguoc")).not.toMatch(/border|background|box-shadow/);
-    expect(than("\\.dem-o")).toContain("border: 1px solid");
+    expect(css).not.toContain(".dem-o");
   });
 
-  it("trong phiếu, thẻ câu lạc bộ là một ô viền mảnh, «Chi tiết» nằm trong ô; đang chọn thì viền đất nung", () => {
-    expect(than("\\.reg \\.tile-item")).toBeDefined();
-    expect(css).toMatch(/\.reg \.tile-item \{[^}]*border: 1px solid var\(--border\)/);
-    expect(css).toMatch(/\.reg \.tile-item:has\(> \.tile\[aria-pressed="true"\]\) \{[^}]*var\(--action\)[^}]*var\(--selected\)/);
-    expect(than("\\.reg \\.tile")).toContain("border-color: transparent");
+  it("trong phiếu, câu lạc bộ là hàng ngăn bằng đường mảnh; đang chọn thì vòng chọn đất nung có dấu", () => {
+    expect(than("\\.reg \\.tile-item")).toContain("border-block-end: 1px solid var(--border)");
+    expect(than("\\.reg \\.tile-item")).not.toMatch(/border-radius|background/);
+    expect(than("\\.reg \\.tile")).toContain("border: 0");
+    expect(css).toMatch(/\.reg \.tile\[aria-pressed="true"\] \.tile-state \{[^}]*var\(--action\)/);
+    expect(css).toMatch(/\.reg \.tile\[aria-pressed="true"\] \.tile-state::after \{[^}]*rotate/);
   });
 
   it("nút đang tắt không dùng nét đứt; vạch số chỗ không dùng màu mực", () => {

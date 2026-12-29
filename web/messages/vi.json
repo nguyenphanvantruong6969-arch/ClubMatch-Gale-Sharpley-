@@ -2094,10 +2094,11 @@
       "chon": "Chọn",
       "daDanhDau": "Đã đánh dấu",
       "canChon": "Hãy chọn một câu lạc bộ.",
-      "canChonBuoi": "Hãy chọn cho buổi {buoi}."
+      "canChonBuoi": "Hãy chọn cho buổi {buoi}.",
+      "nhayBuoi": "Đến buổi"
     },
     "cho": {
-      "dem": "{n} người chọn / {cho} chỗ",
+      "dem": "{n} chọn / {cho} chỗ",
       "nhan": "{n} người đã chọn, câu lạc bộ có {cho} chỗ",
       "dong": "Đông",
       "tuDo": "Luôn có chỗ."
@@ -2169,10 +2170,9 @@
     "chuaCoHocKyMoTa": "Câu lạc bộ sẽ hiện khi cổng mở.",
     "chuaNopLai": "Thay đổi chưa được nộp.",
     "dem": {
-      "doc": "Còn {ngay} ngày {gio} giờ {phut} phút.",
-      "ngay": "ngày",
-      "gio": "giờ",
-      "phut": "phút"
+      "conNgay": "Còn {n} ngày.",
+      "conGio": "Còn {n} giờ.",
+      "conPhut": "Còn {n} phút."
     }
   },
   "thuThach": {
