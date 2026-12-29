@@ -307,7 +307,7 @@ the content, and is not used in the content itself. Code: `web/src/app/vat_lieu.
 
 | Material | Token | Where | Why this thickness |
 |---|---|---|---|
-| Regular | `--vl-thuong` (82 % of `--nen`) | top bar | a few short words; the page still shows through |
+| Regular | `--vl-thuong` (88 % of `--nen`) | top bar | a few short words; the page still shows through |
 | Thick | `--vl-day` (90 % of `--noi`) | menu, cookie notice, `.action-bar`, `.demo-dock` | sentences and links need more contrast |
 
 - **Never on content.** Cards, rows, demos, results and club names stay opaque. Adding a selector to the material list needs a reason here.
@@ -558,6 +558,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    Exception (Truong, 2026-12-28): four or more short facts about one item go in a fact box (`HopDuKien`): tonal, 1px ink edge and a small shadow, label above value, facts of
    one kind in one group with a Hairline between groups. Never run them together as sentences. From 60rem, club rows drop the box and use fixed columns.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
+   Exception (Truong, 2026-12-29: "reimagine" the top bar, "có thể bo tròn"): the top bar is one floating glass capsule. Inside it the buttons,
+   the current menu item and the VI/EN switch are pills, the icon buttons are circles, and its menu has large corners. Nowhere else.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.
 8. **Professional voice** (Truong: «bỏ hoàn toàn cách xưng hô thân mật»). Vietnamese text never uses «bạn», «mình», «thầy cô», «anh chị»,

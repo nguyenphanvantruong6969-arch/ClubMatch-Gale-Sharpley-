@@ -79,7 +79,7 @@
   --logo-chon:        var(--text);
   --logo-chon-chu:    var(--surface-raised);
   /* VL1 (Truong, 2026-12-28: "Apply apple materials"): vật liệu mờ chỉ cho lớp điều hướng và điều khiển nổi (vat_lieu.css). Càng nhiều chữ càng dày. */
-  --vl-thuong:        color-mix(in oklab, var(--nen) 82%, transparent);            /* thanh đầu trang */
+  --vl-thuong:        color-mix(in oklab, var(--nen) 88%, transparent);            /* thanh đầu trang */
   --vl-day:           color-mix(in oklab, var(--noi) 90%, transparent);            /* trình đơn, bảng cookie, thanh nút dính đáy */
   --vl-loc:           blur(20px) saturate(1.6);
   --vl-o:             color-mix(in oklab, var(--text) 8%, transparent);            /* nền nút nhỏ nằm trên vật liệu */

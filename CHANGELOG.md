@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-29 — TD5 (web): thanh trên cùng thành viên kính nổi
+
+- Theo Truong ("reimagine cái thanh ở trên cùng", "sang trọng hơn", "có thể bo tròn"), học cách Apple làm thanh điều hướng: nền kính, ít đường kẻ, mục để trần.
+- Thanh là một viên bo tròn, thẳng mép cột chữ; liên kết nằm giữa từ 72rem; mục đang mở có nền viên; VI/EN là công tắc trượt; nút biểu tượng tròn; Đăng ký có viền viên.
+- Ngoại lệ luật 6 chỉ cho thanh này và trình đơn của nó: `DESIGN.md`, `web/tests/px24_luat_thiet_ke.test.ts`.
+- `web/src/app/{globals.css,vat_lieu.css,tokens.css}`.
+- Tests: bộ test web sẵn có và các phép đo trình duyệt của CI.
+
 ## 2026-12-29 — TD4 (web): dòng quảng bá nêu vấn đề thật, ô theo vai có quầng sáng và chuyển động
 
 - Theo Truong: dòng quảng bá của bốn ô nói đúng nỗi phiền từng người muốn bỏ (thức khuya dậy sớm để đăng ký, xếp chỗ thiếu minh bạch, danh sách giấy, đoán việc đi sinh hoạt).
