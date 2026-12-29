@@ -1424,7 +1424,7 @@
       "luu": "Save calendar"
     },
     "doiTay": {
-      "tieuDe": "Move a student by hand",
+      "tieuDe": "Move a student manually",
       "lede": "Use this only for special cases or an accepted data error report. Every move needs a reason that only the school sees, and the student is told about the change but not the reason.",
       "lienKetMoTa": "Move one student to another club, or remove their seat, with a reason.",
       "moTrang": "Open manual moves",
@@ -3261,7 +3261,7 @@
       "de_xuat_su_kien": "Event proposed",
       "diem_danh": "Attendance taken",
       "diem_danh_ho": "Attendance taken by officer",
-      "doi_cho_tay": "Seat changed by hand",
+      "doi_cho_tay": "Seat changed manually",
       "dong_mo_khoa": "Emergency access closed",
       "dong_vong_2": "Round 2 closed",
       "duyet_nhap_thong_bao": "Notice draft reviewed",

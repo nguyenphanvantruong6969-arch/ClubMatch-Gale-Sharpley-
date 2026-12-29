@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-29 — LB5 (web): liên kết đã có hình thì bỏ gạch chân, trang đầu quản trị kín chỗ hơn
+
+- Hàng liên kết và liên kết câu lạc bộ của giáo viên đã có hình đứng trước thì không gạch chân nữa. Rê chuột hoặc đi bằng bàn phím thì gạch chân hiện lại. Liên kết không có hình giữ gạch chân.
+- "Đổi chỗ bằng tay" đổi tên thành "Đổi chỗ thủ công" ở mọi nơi.
+- Trang đầu quản trị trên màn rộng: nhóm Tài liệu trải hai cột, không còn khoảng trống bên phải.
+- Trong các cổng, câu chú thích đi hết bề ngang khung, tiêu đề không còn chia đều dòng, nên không xuống dòng giữa chừng.
+- Dòng thông báo: câu chính in đậm, có biểu tượng đứng trước và viền đậm.
+- `web/src/app/globals.css`, `web/src/components/hoc_ky/ThongBao.tsx`, `web/src/lib/giao_dien/hinh_di.ts`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 8 điều 15, 16, 17.
+- Tests: `web/tests/lb5_dong_chu.test.ts` (mới), `web/tests/gg2_nut_mau.test.ts` theo quyết định mới của Truong.
+
+## 2026-12-29 — LB4 sửa (web): trả lại viền cho ô ở trang Điểm danh của quản trị
+
+- Ô chọn câu lạc bộ và ô ngày mất viền từ bản LB4 trước; nay có viền và thẳng hàng với nút như các biểu mẫu khác. Ô ngày rộng hơn một chút để không cắt mất năm.
+- `web/src/app/globals.css`, `docs/ke_hoach/TIEN_DO.md`.
+- Tests: `web/tests/lb4_toi_da_bon_lan_bam.test.ts`.
+
 ## 2026-12-29 — LB4 (web): từ trang đầu tới mọi việc tối đa 4 lần bấm
 
 - Trước: 34 trong 138 việc cần 5 đến 7 lần bấm, và phiếu đăng ký cần 2n+1 lần cho n buổi (5 buổi là 11 lần). Nay: 161 việc đếm được đều từ 1 đến 4 lần.

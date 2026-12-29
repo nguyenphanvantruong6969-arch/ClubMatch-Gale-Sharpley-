@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from "node:fs";
 import { act, createElement as h, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { NextIntlClientProvider } from "next-intl";
@@ -92,5 +93,15 @@ describe("LB4: bộ đếm lần bấm", () => {
     const r = dem(canh);
     expect(r.viec.map((v) => [v.trang, v.bam])).toEqual([["z", 4]]);
     expect(r.lac).toEqual(["lac"]);
+  });
+});
+
+describe("LB4: ô đi cùng nhãn trong hàng biểu mẫu (trang Điểm danh của quản trị)", () => {
+  it("ô chọn và ô ngày trong .cap-o có cùng khung như ô đứng thẳng trong .form-row", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    const luat = [...css.matchAll(/^\s*([^{}\n]*\.form-row[^{}\n]*)\{([^}]*)\}/gm)].filter((m) => m[2].includes("border: 1px solid var(--border-control)"));
+    expect(luat).toHaveLength(1);
+    const o = new DOMParser().parseFromString('<form class="form-row"><select></select><input type="date"><span class="cap-o"><select></select><input type="date"></span></form>', "text/html");
+    expect(o.querySelectorAll(luat[0][1].trim())).toHaveLength(4);
   });
 });

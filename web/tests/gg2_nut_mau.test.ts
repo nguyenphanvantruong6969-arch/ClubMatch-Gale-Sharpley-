@@ -130,10 +130,14 @@ describe("GG2: ba bậc nút", () => {
   });
 });
 
-describe("GG2: liên kết gạch chân ở mọi nơi (Truong, 2026-12-24)", () => {
+describe("GG2: liên kết gạch chân, trừ khi đã có hình đứng trước (Truong, 2026-12-24 và 2026-12-29)", () => {
   const css = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
-  it("liên kết, chữ bấm được và hàng liên kết có gạch chân khi chưa rê chuột", () => {
+  it("liên kết, chữ bấm được và hàng liên kết không có hình có gạch chân khi chưa rê chuột", () => {
     for (const l of [/\n  a \{[^}]*text-decoration: underline;/, /\n  \.link-btn \{[^}]*text-decoration: underline;/, /\n  \.hang-lk span:first-child \{[^}]*text-decoration: underline;/]) expect(css).toMatch(l);
+  });
+  it("đã có hình thì không gạch chân; rê chuột hoặc đi bằng bàn phím thì gạch chân hiện lại", () => {
+    expect(css).toMatch(/\n  \.hang-lk > \.co-hinh-di:first-child, a\.cham:has\(> \.hinh-di\) \{ text-decoration-line: none; \}/);
+    expect(css).toMatch(/\n  \.hang-lk:is\(:hover, :focus-visible\) > \.co-hinh-di:first-child, a\.cham:has\(> \.hinh-di\):is\(:hover, :focus-visible\) \{ text-decoration-line: underline; \}/);
   });
   it("chỉ nút, logo, chuông, menu và thanh mục được bỏ gạch chân", () => {
     const bo = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{[^{}]*text-decoration: none[^{}]*\}/g)].map((m) => m[1].trim());

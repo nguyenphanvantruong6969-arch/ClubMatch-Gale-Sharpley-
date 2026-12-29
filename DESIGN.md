@@ -579,12 +579,15 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 14. **Do not explain the obvious** («không overexplain mấy cái quá hiển nhiên»). Delete a sentence that repeats the heading, the button or what is visible.
     Keep consequences, deadlines, privacy and rules a user cannot guess. A title is the thing itself: «Tiếng Anh giao tiếp», not «Bạn vào Tiếng Anh giao tiếp».
     No «Trên trang này» row that repeats the headings below it (Truong, 2026-12-24).
-15. **No wasted space.** At 1280 px no half-empty page: use `.hai-cot` or the full table width. Do not stretch text past the measure or add filler; a page with
+15. **No wasted space.** At 1280 px no half-empty page: use `.hai-cot` or the full table width. Do not stretch text past the measure or add filler (inside a portal the measure is
+    `80ch`, so a one-line note fills its card and does not break halfway; portal headings use `text-wrap: pretty`, not `balance`; Truong, 2026-12-29); a page with
     little content may stay short. Larger text is paid for with empty space, never by hiding facts.
-16. **Underline every link** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
+16. **Underline every link that has no icon** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
     underline, 2px on hover. Color alone is not enough: clay against body text is 2.95:1, below the 3:1 of WCAG 1.4.1 (technique G183).
     Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
     Rows that open in place keep their arrow and no underline.
+    A link with an icon in front of it (link rows, the club links of the teacher page) has no underline either (Truong, 2026-12-29: "đã có icon rồi" thì "không cần
+    gạch dưới"). The underline comes back on hover and keyboard focus. Links in running text never use this exception.
     Secondary links repeated in rows (teacher page) and in the footer are muted ink (`--text-2`) with the same underline, so the one action of the row stands
     out (PC1). Links in running text stay clay.
 
@@ -595,6 +598,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     - An action starts with «Hãy». Urgency comes from the deadline and the consequence, stated first, never from exclamation marks.
     - Sentence case. A phase name inside a sentence uses `hocKy.giaiDoanTrongCau` (lower case). Spell out «câu lạc bộ»; «CLB» only in a table column.
     - No aside in brackets on a link, button or heading. If the detail matters, it is a sentence; if not, delete it.
+    - `ThongBao` of kind `info`: bold main sentence, info icon in front and a dark border, so it is seen first (Truong, 2026-12-29).
     - `ThongBao` with `muc`: bold title for the point, then one flowing paragraph for a single item, or a bulleted list from two items.
     - `ketQua.lyDo.*` must match the allocation engine word for word; change both together or neither.
 
