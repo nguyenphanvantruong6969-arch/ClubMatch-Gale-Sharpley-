@@ -62,7 +62,8 @@ describe("PX14 + TD3: trang đầu tối giản, tự thử ở trang Chạy th�
     expect(trang).not.toMatch(/Lazy|LoiIch|people-h|cta-h/);
     const vai = doc("src/components/trang/VaiTro.tsx");
     expect([...vai.matchAll(/khoa: "(\w+)"/g)].map((m) => m[1])).toEqual(["hs", "truong", "gv", "ph"]);
-    expect(vai).not.toMatch(/<a |<Link|<button/);
+    expect(vai).not.toMatch(/<a |<button/);
+    expect(vai.match(/<Link [^>]*>/g)).toEqual(['<Link href="/demo">']);   // một liên kết sang Chạy thử ở cuối trang
   });
   it("trang Chạy thử: mô phỏng từng bước đứng đầu, rồi ba demo; lợi ích ở trang Cách hoạt động", () => {
     const vt = ["<DemoClient />", "<HocSinhLazy hinh={HINH} />", "<CaTruongLazy />", "<ThayCoLazy />"].map((x) => chayThu.indexOf(x));

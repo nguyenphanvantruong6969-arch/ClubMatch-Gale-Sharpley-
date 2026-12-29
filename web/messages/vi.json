@@ -279,7 +279,8 @@
         "text": "Liên kết bằng mã do học sinh tạo để xem kết quả ở mỗi buổi.",
         "anh": "Điện thoại hiện câu lạc bộ và số buổi có mặt của học sinh."
       },
-      "ghiChu": "Ảnh màn hình dùng dữ liệu mô phỏng."
+      "ghiChu": "Ảnh màn hình dùng dữ liệu mô phỏng.",
+      "thu": "Chạy thử mà không cần tài khoản"
     }
   },
   "sample": {

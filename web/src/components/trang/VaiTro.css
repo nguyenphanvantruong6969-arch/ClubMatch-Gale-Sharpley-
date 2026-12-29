@@ -15,5 +15,8 @@
 .quat[data-kieu="may"] { align-content: end; block-size: auto; padding-block-end: var(--s-2xl); }
 .quat > [data-cho="may"] { inline-size: min(100%, 48rem); align-self: end; }
 .quat > [data-cho="goc"] { z-index: 1; align-self: end; inline-size: min(30vw, 11rem); translate: min(33vw, 23rem) var(--s-md); }
-.vai-ghi { margin: 0; max-inline-size: none; padding: var(--s-sm) var(--gutter); text-align: center; color: var(--text-2); font-size: var(--fs-label); }
+.vai-cuoi { display: grid; justify-items: center; gap: var(--s-lg); padding: var(--s-sm) var(--gutter) var(--s-xl); text-align: center; }
+.vai-ghi { margin: 0; max-inline-size: none; color: var(--text-2); font-size: var(--fs-label); }
+/* Lối sang trang Chạy thử ở cuối trang. */
+.vai-cuoi > a { display: inline-flex; align-items: center; min-block-size: var(--tap); font-size: var(--fs-title); font-weight: 600; }
 @media (max-width: 29.99rem) { .quat { block-size: 24rem; } .quat[data-kieu="may"] { block-size: auto; } }

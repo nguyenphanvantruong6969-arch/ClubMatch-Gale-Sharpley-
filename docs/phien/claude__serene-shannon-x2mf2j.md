@@ -8,7 +8,8 @@ PR 303 (web only). TD1: English demos use English names. TD2: intro and product 
 ## Plan
 - [x] TD1, TD2 (CI green on 7fe6645)
 - [x] TD3 code, unit tests, lint, typecheck
-- [ ] TD3 local browser checks, push, CI
+- [x] TD3 pushed (0a95a46); closing link to the demo and logo integrated into the hero (Truong, same day)
+- [ ] CI green on the newest head
 - [ ] Merge: only if Truong says so (asked, no answer yet)
 
 ## Decisions and gotchas
@@ -19,6 +20,7 @@ PR 303 (web only). TD1: English demos use English names. TD2: intro and product 
 - Sign-up is the same form as sign-in (`/sign-in?che=dang-ky`): the account is created on the first confirmed code.
 - Benefit cards moved to "Cách hoạt động"; demos moved to "Chạy thử" below the step-by-step demo (BT11 needs its first control on the first screen).
 - Button colours and press feedback unchanged (PM1, PX28).
+- From 64rem the hero is two columns (text left, logo right) on one background; this replaces the VL2 centred stage on wide screens only.
 - Local Chromium differs from CI's: run `.mjs` checks from a temp copy with `executablePath: '/opt/pw-browsers/chromium'`, then delete the copy.
 
 ## Next steps

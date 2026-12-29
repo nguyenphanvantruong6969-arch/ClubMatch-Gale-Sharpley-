@@ -1,6 +1,7 @@
 import { useLocale } from "next-intl";
 import { useTranslations } from "@/i18n/dich";
 import { ngonNguKia } from "@/i18n/giu_cho";
+import { Link } from "@/i18n/navigation";
 import "./VaiTro.css";
 
 /** Cỡ ảnh do scripts/chup-anh-san-pham.mjs sinh ra (chụp ở 2x). */
@@ -32,7 +33,10 @@ export default function VaiTro() {
           </div>
         </section>
       ))}
-      <p className="vai-ghi">{t.giu("ghiChu")}</p>
+      <div className="vai-cuoi">
+        <p className="vai-ghi">{t.giu("ghiChu")}</p>
+        <Link href="/demo">{t.giu("thu")}</Link>
+      </div>
     </>
   );
 }

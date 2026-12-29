@@ -25,13 +25,20 @@
   }
   @media (max-width: 47.99rem) { .hero::before { content: none; } }
 
-  /* Sân khấu: hai sắc có sẵn (đất và rêu) pha thật nhạt trên nền trang. Không có chữ nằm thẳng trên nền này. */
-  .hero-san {
-    display: grid; justify-items: center; align-content: start; padding: var(--s-xl) var(--gutter);
-    background: linear-gradient(100deg, var(--san-dat), var(--nen) 50%, var(--san-reu));
-    border-block: 1px solid var(--border);
+  /* TD3 (Truong, 2026-12-29: "lồng sao để nó không bị awkward"): logo nằm cùng nền với lời mở đầu, không còn dải nền và đường kẻ riêng. */
+  .hero-san { display: grid; justify-items: center; align-content: start; padding: 0 var(--gutter) var(--s-xl); }
+  .hero .hero-san .logo-lon { grid-area: auto; inline-size: 100%; max-inline-size: 28rem; margin-inline: auto; }
+  /* Màn rộng: lời bên trái, logo bên phải, gọn trong một màn hình. */
+  @media (min-width: 64rem) {
+    .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto; align-content: center; align-items: center; column-gap: var(--s-lg); padding-inline: max(0px, (100% - var(--wrap)) / 2); }
+    .hero .hero-grid { justify-items: start; text-align: start; padding-block: var(--s-xl); }
+    .hero .hero-copy { justify-items: start; }
+    .hero .hero-actions { justify-content: flex-start; }
+    .hero .hero-grid chu-n { justify-items: start; text-align: start; }
+    .hero .hero-san { padding-block: var(--s-xl); }
+    /* Nửa trang thì tiêu đề nhỏ hơn một bậc, để cụm "câu lạc bộ" không bị ngắt đôi. */
+    .hero .hero-grid h1 { font-size: var(--fs-hero); }
   }
-  .hero .hero-san .logo-lon { grid-area: auto; inline-size: 100%; margin-inline: auto; }
 
   /* ---------- Thẻ lợi ích (VL3) ---------- */
   .loi-ich { padding-block: 0; }
