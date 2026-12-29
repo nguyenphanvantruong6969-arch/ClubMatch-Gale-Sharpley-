@@ -5,8 +5,10 @@
 - Hàng liên kết và liên kết câu lạc bộ của giáo viên đã có hình đứng trước thì không gạch chân nữa. Rê chuột hoặc đi bằng bàn phím thì gạch chân hiện lại. Liên kết không có hình giữ gạch chân.
 - "Đổi chỗ bằng tay" đổi tên thành "Đổi chỗ thủ công" ở mọi nơi.
 - Trang đầu quản trị trên màn rộng: nhóm Tài liệu trải hai cột, không còn khoảng trống bên phải.
-- `web/src/app/globals.css`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 8 điều 16.
-- Tests: `web/tests/gg2_nut_mau.test.ts` theo quyết định mới của Truong.
+- Trong các cổng, câu chú thích đi hết bề ngang khung, tiêu đề không còn chia đều dòng, nên không xuống dòng giữa chừng.
+- Dòng thông báo: câu chính in đậm, có biểu tượng đứng trước và viền đậm.
+- `web/src/app/globals.css`, `web/src/components/hoc_ky/ThongBao.tsx`, `web/src/lib/giao_dien/hinh_di.ts`, `web/messages/{vi,en}.json`, `DESIGN.md` mục 8 điều 15, 16, 17.
+- Tests: `web/tests/lb5_dong_chu.test.ts` (mới), `web/tests/gg2_nut_mau.test.ts` theo quyết định mới của Truong.
 
 ## 2026-12-29 — LB4 sửa (web): trả lại viền cho ô ở trang Điểm danh của quản trị
 

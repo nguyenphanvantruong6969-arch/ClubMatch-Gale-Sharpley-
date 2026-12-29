@@ -638,6 +638,9 @@
   .refs { padding-inline-start: 1.5rem; display: grid; gap: var(--s-sm); max-width: var(--measure); color: var(--text-2); }
 
   /* ---------- Portal (admin / teacher): terms, clubs, setup form ---------- */
+  /* LB5 (Truong, 2026-12-29): trong cổng, câu chú thích ngắn đi hết bề ngang khung thay vì xuống dòng ở giữa; tiêu đề không chia đều dòng. */
+  .portal { --measure: 80ch; }
+  .portal :is(h1, h2, h3) { text-wrap: pretty; }
   .portal { --khe: 1.25rem; display: grid; gap: var(--khe); }
   .portal > .section { padding-block: var(--khe) var(--s-xs); }
   .portal > .section:last-child { padding-block-end: 0; }
@@ -693,6 +696,9 @@
   .notice { display: grid; gap: var(--s-xs); padding: var(--s-sm) var(--s-md); border-radius: var(--r-md); background: var(--surface-2); border: 1px solid transparent; }
   .notice-ok { background: var(--ok-wash); border-color: transparent; color: var(--ok); font-weight: 500; }
   .notice-err { background: var(--danger-wash); border-color: transparent; color: var(--danger); }
+  .notice-info { border-color: var(--vien-hop); color: var(--text); }
+  /* Chỗ giữ sẵn cho ngôn ngữ kia chia đều trên dưới, để khung có viền không thừa một dòng ở đáy. */
+  .notice-info .tt-dong, .notice-info .tt-dong chu-n { align-items: center; }
   .notice-td { font-weight: 600; }
   /* Việc còn thiếu (Truong, 2026-12-28): khung đỏ riêng, dấu chấm than và chữ; màu không bao giờ là dấu hiệu duy nhất. */
   .notice-canh { background: var(--danger-wash); border-color: var(--danger); color: var(--danger); }
@@ -1232,7 +1238,7 @@
     .don-truong > .cot-phu { grid-column: 2; grid-row: 1; position: sticky; inset-block-start: calc(var(--header-h) + var(--s-md)); }
     .don-truong > .bao-don ~ .cot-phu { grid-row: 1 / span 2; }
     /* Ô lý do rộng bằng tờ biểu mẫu: hai hộp thẳng mép, chữ thẳng dòng với tiêu đề và nhãn (luật S5). */
-    .don-truong > .bao-don, .portal > .notice:has(~ .hai-cot) { margin-inline-start: calc(-1 * var(--s-md)); padding: var(--s-md); border: 0; }
+    .don-truong > .bao-don, .portal > .notice:has(~ .hai-cot) { margin-inline-start: calc(-1 * var(--s-md)); padding: var(--s-md); border-width: 1px; }
     /* SP2 lô C: thông báo đứng trên hai cột thẳng mép với tờ ở cột chính. */
     .portal > .draft-banner:has(~ .hai-cot) { margin-inline-start: calc(-1 * var(--s-md)); }
   }
