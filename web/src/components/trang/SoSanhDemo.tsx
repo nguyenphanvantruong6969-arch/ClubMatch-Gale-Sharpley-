@@ -13,7 +13,7 @@ const cachClubMatch = (n: number) => runDemo(SC.clubs, THU_TU[n % THU_TU.length]
 /** PX12: cùng tám bạn, cùng nguyện vọng; bên trái ai nộp trước lấy chỗ trước, bên phải ClubMatch xếp. Bấm để đổi giờ nộp. */
 export default function SoSanhDemo() {
   const t = useTranslations("px5");
-  const { sv, clbGiu, ds } = useLoi(SC.students);
+  const { ten, clbGiu, ds } = useLoi(SC.students);
   const [lan, setLan] = useState(0);
 
   const soDoi = (f: (n: number) => Record<string, string | null>) => { const a = f(lan); const b = f(lan - 1); return SC.students.filter((s) => a[s.id] !== b[s.id]).length; };
@@ -31,7 +31,7 @@ export default function SoSanhDemo() {
               <dt>{clbGiu(c.id)}</dt>
               <dd>
                 {SC.students.filter((s) => nay[s.id] === c.id).map((s) => (
-                  <span key={s.id} data-doi={nay[s.id] !== truoc[s.id] || undefined}>{s.name}</span>
+                  <span key={s.id} data-doi={nay[s.id] !== truoc[s.id] || undefined}>{ten(s.id)}</span>
                 ))}
               </dd>
             </div>
@@ -46,14 +46,14 @@ export default function SoSanhDemo() {
       <div className="mp-gio">
         <div>
           <h3>{t.giu("ss.thuTu")}</h3>
-          <ol>{THU_TU[lan % THU_TU.length].map((id) => <li key={id}>{sv(id).name}</li>)}</ol>
+          <ol>{THU_TU[lan % THU_TU.length].map((id) => <li key={id}>{ten(id)}</li>)}</ol>
         </div>
         <button type="button" className="btn btn-secondary" onClick={() => setLan(lan + 1)}>{t.giu("ss.nut")}</button>
       </div>
       {bang("nhanh", cachNhanh)}
       {bang("clubmatch", cachClubMatch)}
       <p className="visually-hidden" role="status">
-        {lan > 0 && t.giu("ss.doc", { ds: ds(THU_TU[lan % THU_TU.length].map((id) => sv(id).name)), n: soDoi(cachNhanh), m: soDoi(cachClubMatch) })}
+        {lan > 0 && t.giu("ss.doc", { ds: ds(THU_TU[lan % THU_TU.length].map((id) => ten(id))), n: soDoi(cachNhanh), m: soDoi(cachClubMatch) })}
       </p>
       <p className="mp-mau">{t.giu("ss.mau")}</p>
     </div>

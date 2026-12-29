@@ -4292,8 +4292,8 @@
       "cotNhanh": "Fastest wins",
       "clubmatch": "ClubMatch",
       "dau": {
-        "nhanh": "An scored 9 on the test but applied late, so Robotics is full.",
-        "clubmatch": "An gets into Robotics on score, not on timing."
+        "nhanh": "Alex scored 9 on the test but applied late, so Robotics is full.",
+        "clubmatch": "Alex gets into Robotics on score, not on timing."
       },
       "doi": "{n, plural, =0 {Nobody changes club.} one {# student changes club, only because the timing changed.} other {# students change club, only because the timing changed.}}",
       "mau": "Same eight students, same choices. Only the timing differs.",

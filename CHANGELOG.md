@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-29 — TD1 (web): tên học sinh mẫu đổi theo ngôn ngữ
+
+- Bản tiếng Anh của trang đầu, trang Cách hoạt động và trang Demo dùng tên tiếng Anh: Alex, Ben, Chloe, Daniel, Emma, Finn, Grace, Henry (tiếp Isla, Jack, Kate, Leo, Mia, Noah). Bản tiếng Việt giữ nguyên. Dữ liệu mẫu của kiosk và kết quả xếp không đổi.
+- `web/src/lib/demo/ten.ts` (mới), `web/src/components/trang/{demo_chung,ThayCoDemo,ClbDemo,SoSanhDemo,HocSinhDemo}.tsx`, `web/src/components/demo/DemoClient.tsx`, `web/messages/en.json`.
+- Tests: `web/tests/px5_mo_phong.test.ts`.
+
 ## 2026-12-29 — SK1 (web): khung chờ trùng với nội dung sắp hiện
 
 - Khung chờ của 63 trang trong cổng nay rút từ chính trang thật: cùng thẻ, cùng lớp CSS, chữ thay bằng vạch dài tương đương. Trước đây 63 trang dùng chung 8 hình vẽ tay.
