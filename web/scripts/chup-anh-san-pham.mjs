@@ -40,7 +40,7 @@ for (const { ten, canh, may, cuon } of ANH)
     await t.evaluate(() => document.fonts.ready);
     // CSS của màn hình nằm trong .next: build lại mà chưa dựng lại scripts/soi/out thì trang mất kiểu, ảnh hỏng.
     if (await t.evaluate(() => getComputedStyle(document.body).backgroundColor === "rgba(0, 0, 0, 0)")) throw new Error(`${canh}_${l}: thiếu CSS, hãy dựng lại scripts/soi/out sau lần build mới nhất`);
-    // TD3 (Truong: «every info including the club name should be in English»): dữ liệu mẫu cũng đổi sang tiếng Anh ở bản EN.
+    // TD3 (Truong: "every info including the club name should be in English"): dữ liệu mẫu cũng đổi sang tiếng Anh ở bản EN.
     if (l === "en") await t.evaluate(sangTiengAnh.ham, sangTiengAnh.bang);
     // Màn kết quả: cuộn tới buổi đã có chỗ, để ảnh cho thấy câu lạc bộ cùng lý do.
     if (cuon) {
