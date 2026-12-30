@@ -18,14 +18,17 @@ stopping to ask. Temporary item codes NH1 to NH4.
 - [ ] Truong reviews and says whether to merge (not merged; do not merge without Truong's word)
 
 ## Current state
-- Done: NH1 to NH4 on PR #305.
-- Last local run: `cd web && npm test` 2403 pass; so-khung-cho 126/126, kiem-phong-chu, kiem-dung-yen, kiem-lan-bam pass.
-- Do not export the dummy build env when running tests (av1l fails with TURNSTILE_SECRET_KEY set).
-- Open question to Truong (unanswered): hide the seat counts during registration (FA_DAA_VISION.md section 4.3)? Keep them until Truong says.
+- NH1 to NH4 are pushed to PR #305. Head 0e96abc2 (attendance gap fix) plus this handoff commit.
+- Last local run: `cd web && npm test` 2403 pass, lint and typecheck clean, `next build` ok, `kiem_nhanh.py` 7/7.
+- Browser checks: so-khung-cho 126/126, kiem-phong-chu, kiem-dung-yen, kiem-lan-bam pass; `kiem-trang-cong` fails only the known /dang-nhap blank-line item. Not rerun after the one-line gap fix.
+- CI was green on eb5a3711 (13 pass, 3 skipped); it runs again on the newer head.
+- Truong was shown phone and laptop before/after pictures. Waiting for: merge yes/no; hide seat counts yes/no.
 
 ## Decisions and gotchas
 - Wording (Truong, 2026-12-29): short but gentle; use "liên lạc với", never "hỏi" / "báo"; no clipped orders. No "vui lòng" or "please" (test).
-- A `next start` left by a check keeps port 3000; the next run then measures the old build. Kill by PID.
+- A `next start` left by a check keeps port 3000 (kiem-trang-cong uses 3100); the next run then hits the old server or hangs. Kill by PID.
+- Before/after pictures: build `git archive origin/main web` in the scratchpad; keep that tree until the pictures are rendered, its HTML links to its CSS.
+- `.ten-phu` sets display: block and comes late in globals.css; it beats single-class flex rules.
 - `.portal:has(> .tab-cong)` narrows student and teacher tab pages; admin tabs pass `rong` to keep their width; `.hai-cot` pages are exempt.
 - Ledger rows (`.hang`) now switch on the list's width (container query), not the window's; the narrow column had crushed the club name.
 - px24 forbids pill-shaped buttons, so the mockup's rounded day and continue buttons were built with the normal radius.
@@ -39,17 +42,17 @@ stopping to ask. Temporary item codes NH1 to NH4.
 
 ## Next steps
 1. On PR events: check CI on the current head, fix real failures (merge main if conflicting; no rebase).
-2. A safety-net check-in is scheduled for 2026-12-29T15:39Z (trig_01MLptMnqgPFazrGvwMc5M8r).
-3. If Truong circles a spot that still looks plastic, fix it here. Untried idea: neutral page background instead of the warm pink one (Truong chose the pink on 2026-12-27).
+2. Merge PR #305 only when Truong says so.
+3. If Truong asks to hide seat counts (FA_DAA_VISION.md section 4.3), do it here; until then keep them.
+4. If Truong comments on a screen, fix it on this branch.
 
 ## Files touched
-- web/src/app/{globals,ui,tokens}.css: NH1 styles
-- web/src/components/dang_ky/DangKyForm.tsx: unused seat-over class removed
-- web/messages/{vi,en}.json: NH2 copy
-- web/src/app/[locale]/{a/[org]/nhat-ky,parent,s/[org]/phieu,t/[org]/danh-sach}/page.tsx: intro removed
-- web/src/lib/giao_dien/hinh_trang.ts: regenerated skeleton shapes
-- web/tests/nh1_bot_nhua.test.ts (new), web/tests/ct2_trang.test.ts (new wording)
-- NH3: web/src/components/dang_ky/{DangKyForm,DemNguoc,ChiTietClb}.tsx, web/src/app/motion.css, web/scripts/kiem-trang-cong.mjs, five tests
+- web/src/app/{globals,ui,motion,tokens}.css: NH1, NH3, NH4 styles
+- web/src/components/dang_ky/{DangKyForm,ChiTietClb,HanDangKy}.tsx (DemNguoc.tsx removed)
+- web/src/components/{diem_danh/DsClbDiemDanh,giao_vien/TrangGiaoVienView,PortalTabs,trang/KhungCho}.tsx
+- web/src/app/[locale]: s/thu-thach, t/diem-danh, the two admin term pages; NH2 intro removals in four pages
+- web/messages/{vi,en}.json, web/src/lib/giao_dien/hinh_trang.ts (regenerated), web/scripts/kiem-trang-cong.mjs
+- web/tests: nh1_bot_nhua (new), ct2_trang, bt1_chu_de, gg1_d, hd1_dong_ho, hd1_hop_du_kien, gv1_trang_giao_vien, pc1_phan_cap
 - DESIGN.md, CHANGELOG.md, docs/ke_hoach/TIEN_DO.md
 
 ## Session log (append only, newest last)
@@ -58,3 +61,4 @@ stopping to ask. Temporary item codes NH1 to NH4.
 | 2026-12-29 | Sonnet | NH1 and NH2 built, tested, pushed to PR #305 | waiting on CI and Truong |
 | 2026-12-29 | Sonnet | NH3 built from the approved mockup, checked and pushed to PR #305 | waiting on CI and Truong |
 | 2026-12-30 | Sonnet | NH4: open/closed status and the other tabs | pushed to PR #305, waiting on CI and Truong |
+| 2026-12-30 | Sonnet | Laptop before/after pictures; fixed glued attendance facts; handoff | waiting on Truong |
