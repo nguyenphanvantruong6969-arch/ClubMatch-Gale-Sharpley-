@@ -301,14 +301,15 @@ figures instead (not met yet: section 7, rule 7).
 Flat by default; depth comes from tonal layers (canvas, containers, sheet), not shadows.
 
 ### Shadow Vocabulary
-- **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
-  a club tile while it is being dragged, and popovers/menus.
+- **Lift** (`box-shadow: 0 4px 12px oklch(0 0 0 / 0.08)`): floating things only:
+  the top bar, popovers and menus, dialogs, bars stuck to the screen edge, and a club tile while it is being dragged.
 - **Fact box** (`--shadow-hop`, one faint 1px layer since NH1; with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the
   registration status line. The deadline line has no box.
-- **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
+- **Sheet** (`box-shadow: 0 -1px 0 var(--c-outline-variant), 0 -4px 12px oklch(0 0 0 / 0.08)`): the sticky
   bottom action bar on phones.
 
 ### Named Rules
+- **One strength (DN2, Truong, 2026-12-30).** Every light-theme shadow is black at 8 %. Dark keeps stronger shadows, because 8 % cannot be seen there.
 - **Shadow Means Moving or Floating.** Nothing at rest has a shadow, except the fact box above (Truong, 2026-12-28: flat grey boxes look too plain). Blur belongs to the materials below and nothing else.
 
 ### Materials (VL1)
@@ -345,7 +346,7 @@ buttons «kém nổi bật», learn from Apple: the second level is **tinted** (
 
 **NT2, Truong 2026-12-30** («button have to be consistent», «the lowest number of button as possible»; this replaces the tinted level of NT1 inside `main`):
 a screen has at most one button, the filled one, and every button has the same size (`--nut-rong` by `--nut-cao`). Every other action, folds included, is a bold
-text link. Exceptions that keep their own shape: pressed toggles, Google and Microsoft sign-in (same size), the cookie bar (equal choices), the header, and on phones the sticky action bar (the button takes the width left beside Back and the step count).
+text link. DN2 (Truong, 2026-12-30): on the narrow one-form pages (`.auth-page`) a `.btn-block` button is as wide as the fields. Exceptions that keep their own shape: pressed toggles, Google and Microsoft sign-in (same size), the cookie bar (equal choices), the header, and on phones the sticky action bar (the button takes the width left beside Back and the step count).
 **NM8, Truong 2026-12-30** ("yes do it the full width"): below 40rem the filled button spans the whole column, so both edges line up and either thumb reaches it. The sticky action bar keeps its row.
 
 Three levels, 4px corners, never a pill:
@@ -594,7 +595,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    one kind in one group with a Hairline between groups. Never run them together as sentences. From 60rem, club rows drop the box and use fixed columns.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
    Exception (Truong, 2026-12-29: "reimagine" the top bar, "có thể bo tròn"): the top bar is one floating glass capsule. Inside it the buttons,
-   the current menu item and the VI/EN switch are pills, the icon buttons are circles, and its menu has large corners. Nowhere else.
+   the current menu item and the VI/EN switch are pills, the icon buttons are circles, and its menu has large corners. DN2 (Truong, 2026-12-30: "áp dụng trong các tab luôn"): portal tabs use the same pill, the current one white with the 8 % shadow. Nowhere else.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.
    Truong, 2026-12-30: "loại bỏ tối đa eye brow text bằng mọi giá". The same goes for the small grey line under a title when it only says what the title,
@@ -625,14 +626,14 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     little content may stay short. Larger text is paid for with empty space, never by hiding facts.
 16. **Underline every link that has no icon** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
     underline, 2px on hover. The underline is the only sign of a link, since links are ink (NM1; WCAG 1.4.1).
-    NM12: tabs are cards. An inactive tab has the `--tint` fill and 4px top corners, the current one is white with the ink bar; below 40rem they share the full width.
+    NM12 with DN2: portal tabs are pills on one `--tint` track, the current one white with the 8% shadow; below 40rem they share the full width.
     NM15: folding the admin side bar slides and reveals the wider content over 300 ms (`translate` and `clip-path`, layout changes once).
     NM14: every button answers a click with one soft ring (300 ms); day tabs and the admin side menu share the sliding bar;
     a step that has just been completed draws its link, grows its tick and rings once. No confetti, no overshoot; none of it under reduced motion.
-    NM13: the current tab's ink bar slides to the new tab, leading edge first and trailing edge after (340 ms); no slide under reduced motion.
+    NM13: on a tab change the white pill (day tabs and side menu: the ink bar) slides to the new tab, leading edge first and trailing edge after (340 ms); no slide under reduced motion.
     NM11 (Truong, 2026-12-30): the underline sits 0.35em below the text, under Vietnamese dots, with `text-decoration-skip-ink: none` so it never breaks.
     Back links carry an arrow, which counts as an icon, so they are underlined only on hover and focus.
-    Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
+    Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the filled pill means "you are here").
     Rows that open in place keep their arrow and no underline.
     A link with an icon in front of it (link rows, the club links of the teacher page) has no underline either (Truong, 2026-12-29: "đã có icon rồi" thì "không cần
     gạch dưới"). The underline comes back on hover and keyboard focus. Links in running text never use this exception.

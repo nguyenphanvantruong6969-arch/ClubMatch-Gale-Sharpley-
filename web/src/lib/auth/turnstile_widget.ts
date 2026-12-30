@@ -10,7 +10,7 @@
 export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 export type TurnstileApi = {
-  render: (el: HTMLElement, opts: { sitekey: string; theme?: "light" | "dark" | "auto"; language?: string }) => string | null | undefined;
+  render: (el: HTMLElement, opts: { sitekey: string; theme?: "light" | "dark" | "auto"; language?: string; size?: "flexible" }) => string | null | undefined;
   reset: (widget?: string) => void;
   remove: (widget: string) => void;
 };
@@ -25,7 +25,7 @@ export function veTurnstile(
 ): string | null {
   if (idCu || !api || !el) return idCu;
   try {
-    return api.render(el, { sitekey: siteKey, ...trang }) ?? null;
+    return api.render(el, { sitekey: siteKey, size: "flexible", ...trang }) ?? null;
   } catch {
     return null; // api.js ném lỗi (ví dụ khoá sai) thì để hộp trống, máy chủ vẫn đóng kín vì thiếu mã
   }
