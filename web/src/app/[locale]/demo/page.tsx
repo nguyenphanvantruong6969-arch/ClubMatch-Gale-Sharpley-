@@ -18,14 +18,12 @@ const HINH = { robot: <HinhChuDe chuDe="robot" />, drama: <HinhChuDe chuDe="san_
 
 /** TD3: mọi phần tự thử nằm ở đây, không còn ở trang đầu. */
 export default function Page() {
-  const t = useTranslations("demo");
   const m = useTranslations("meta");
   const h = useTranslations("home");
   return (
     <div className="wrap page">
       <div className="page-head">
         <h1>{m.giu("/demo.title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       <TinNhanKhach ns={NS_TRANG.demo}>
         <DemoClient />

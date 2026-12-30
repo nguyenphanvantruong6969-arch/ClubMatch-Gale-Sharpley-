@@ -80,7 +80,6 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
           </ul>
         </>
       )}
-      <p className="muted">{t.giu("khieuNai.ghiChu")}</p>
     </HangGap>
   );
 }

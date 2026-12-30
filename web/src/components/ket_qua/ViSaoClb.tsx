@@ -18,7 +18,6 @@ export default function ViSaoClb({ dong, tenClb, khongTieuDe = false }: {
   return (
     <div className="notice-item px6" role="group" aria-labelledby={khongTieuDe ? undefined : `px6-${dong.day_id}`}>
       {!khongTieuDe && <h3 id={`px6-${dong.day_id}`}>{t.giu("tieuDe")}</h3>}
-      <p className="muted">{t.giu("lede")}</p>
       <ol className="px6-path">
         {d.buoc.map((b) => {
           const co = b.kieu === "diem" ? b.chuan !== null && b.diem !== null : b.kieu === "bocTham" ? b.soBocTham !== null : b.kieu === "chuaDat" ? b.chuan !== null : true;

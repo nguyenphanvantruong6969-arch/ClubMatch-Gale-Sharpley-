@@ -40,7 +40,6 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head">
         <p className="chi-in">{o.data.name}{hk ? `, ${hk.name}` : ""}</p>
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede no-print">{t.giu("ledeGiaoVien")}</p>
       </div>
       {congBo.length > 1 && (
         <form method="get" className="form-row no-print">

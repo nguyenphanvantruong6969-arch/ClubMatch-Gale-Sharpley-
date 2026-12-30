@@ -43,7 +43,6 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           ))}
         </nav>
         <div className="field">
-          <span className="muted">{t.giu("goiYIn")}</span>
           <div className="row-actions">
             <NutIn nhan={t.giu("inPdf")} />
             <a className="link-btn" href={`/api/danh-sach/${d.term.id}?kieu=${k}&lang=${locale === "en" ? "en" : "vi"}`} download>{t.giu("taiExcel")}</a>

@@ -665,3 +665,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | NM5 (web: trang điểm danh có màu mang nghĩa, giãn dòng ngày; mã tạm) | xong (PR 309) | 2026-12-30 | web/src/app/globals.css, web/src/components/diem_danh/DiemDanhClbView.tsx, web/tests/nm4_thang_hang.test.ts | nhánh claude/optimistic-planck-wx3ciu |
 | NM6 (web: ngày DD/MM/YYYY ở mọi nơi, ô chọn ngày riêng, bỏ thêm dòng nhỏ; mã tạm) | đang: chờ CI | 2026-12-30 | web/src/components/bieu_mau/ONgay.tsx, web/src/i18n/ngay_gio.ts, web/tests/nm6_ngay_va_bot_chu.test.ts | nhánh claude/optimistic-planck-wx3ciu |
 | NT1, NT2 (web: nút ngắn, một màn hình một nút, một cỡ; mã tạm) | NT1 đã gộp PR 308; NT2 chờ CI và chờ Truong cho gộp PR 310 | 2026-12-30 | web/src/app/{globals,tokens}.css, web/messages | web/tests/nt1_nut_gon.test.ts | Truong 2026-12-30: "the lowest number of button as possible" |
+| NM7 (web: bỏ thêm chữ phụ quanh tiêu đề; mã tạm) | đang: chờ CI | 2026-12-30 | web/src, web/messages/{vi,en}.json |

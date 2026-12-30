@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-30 — NM7 (web): bỏ thêm chữ phụ quanh tiêu đề
+
+- Truong: "further remove aggressively any eye brow text that is unnecessary". Không còn eyebrow theo nghĩa hẹp, nên lượt này bỏ các dòng phụ chỉ nhắc lại tiêu đề, nút hoặc điều đã thấy, và cắt câu thừa.
+- Bỏ: Chạy thử, phiên đăng nhập, thông báo câu lạc bộ và phiếu giải trình (giáo viên), "Vì sao" (một dòng), gợi ý in (danh sách, phiếu), dòng ghi chú lặp ở đơn báo sai.
+- Cắt ngắn: đổi chỗ, thành viên (3 dòng), passkey (2 trang), ngày nghỉ chung, đơn báo sai.
+- Giữ: hạn, số liệu, hậu quả, quyền riêng tư, trạng thái rỗng, văn bản pháp lý và nghiên cứu.
+- Tệp: web/src (9 tệp), web/messages/{vi,en}.json. Test: toàn bộ `npm test` của web.
+
 ## 2026-12-30 — NT3 (web): trang giáo viên căn giữa, bỏ chữ phụ
 
 - Bỏ dòng số học sinh và số buổi, dòng không có cảnh báo, câu đang sinh hoạt. Cảnh báo vẫn hiện khi có việc cần xem. Trên điện thoại khối câu lạc bộ căn giữa.
