@@ -20,6 +20,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { DOAN_CHUNG, LOCALES, SITE_URL } from "@/i18n/config";
 import { NS_CHUNG, chonTinNhan } from "@/i18n/tin_nhan_khach";
+import { COOKIE_PHIEN } from "@/lib/auth/neon";
 import { docCookieMay } from "@/lib/bao_mat/ten_cookie";
 import { cheDoTuCookie, MAU_THANH, TEN_COOKIE } from "@/lib/giao_dien/che_do";
 import { COOKIE_TRINH_DUYET } from "@/lib/giao_dien/trinh_duyet";
@@ -64,6 +65,8 @@ export default async function LocaleLayout({
   const jar = await cookies();
   const cheDo = cheDoTuCookie(docCookieMay(jar, TEN_COOKIE));
   const daNhac = docCookieMay(jar, COOKIE_TRINH_DUYET) === "1";
+  // NM16: chỉ để chọn chân trang; quyền đọc dữ liệu vẫn do từng trang và RLS quyết.
+  const daVao = !!jar.get(COOKIE_PHIEN)?.value;
   const t = await getTranslations({ locale, namespace: "a11y" });
   // UI11: chỉ nhóm bản dịch client dùng ở mọi trang; trang cần thêm thì tự bọc <TinNhanKhach>.
   const messages = chonTinNhan(await getMessages({ locale }), NS_CHUNG);
@@ -88,7 +91,7 @@ export default async function LocaleLayout({
           <SiteHeader />
           <main id="main">{children}</main>
           <PhanHoiVui />
-          <SiteFooter />
+          <SiteFooter gon={daVao} />
           <PhanTich />
           <BangDongYCookie />
           <DangKyOffline />

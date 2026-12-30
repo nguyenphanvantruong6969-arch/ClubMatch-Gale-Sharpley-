@@ -18,7 +18,7 @@ describe("NM15", () => {
     expect(s).toContain("disabled={!!lai}");
   });
   it("gấp thanh bên có chuyển động và nội dung rộng ra thật", () => {
-    expect(readFileSync("src/app/motion.css", "utf8")).toMatch(/\.khung-cong \{ transition: grid-template-columns/);
+    expect(readFileSync("src/components/trang/KhungBen.tsx", "utf8")).toContain("clipPath");
     expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/\.ben-gap \.khung-noi \.page\.portal:not\(:has\(\.hai-cot\)\) \{ max-inline-size: 76rem/);
   });
 });

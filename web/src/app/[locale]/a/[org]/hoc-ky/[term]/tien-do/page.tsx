@@ -66,11 +66,12 @@ export default async function Page({ params, searchParams }: {
             {lai && <p className="td-lai">{t.ghep((t, l) => t("tienDo.nhacLai", { luc: gio(lai, l) }))}</p>}
           </form>
         )}
+        <span className="seat-bar nop-tong" aria-hidden="true"><span className="seat-fill" style={{ width: `${tong.tong ? Math.round((tong.nop / tong.tong) * 100) : 0}%` }} /></span>
       </div>
       {dangMo && <TienDoLive termId={term} />}
       <FlashView flash={flash} t={tt} coMa={coMa} />
       {!daQuaMo && <ThongBao loai="info" tieuDe={t.giu("tienDo.chuaMo")} />}
-      <div className="table-wrap bang-gon" tabIndex={0}>
+      <div className="table-wrap bang-gon bang-tien-do" tabIndex={0}>
         <table className="progress-table">
           <caption className="visually-hidden">{t.giu("tienDo.tieuDe")}</caption>
           <thead>

@@ -257,6 +257,16 @@
   /* Điều quan trọng trong một hàng (thứ, ngày, hạn) đậm hơn phần còn lại. */
   /* NM15: tên trang và con số bên trái, việc cần làm bên phải, để đầu trang không chừa một khoảng trống lớn. */
   .page-head.td-dau { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-md); }
+  /* NM16: trang ít lớp vẫn đầy đặn: hàng cao hơn, thanh tỉ lệ dài hơn. */
+  .bang-tien-do tbody :is(th, td) { padding-block: var(--s-md); }
+  @media (min-width: 72rem) { .bang-tien-do .cot-so .seat-bar { block-size: 0.5rem; } }
+  .td-dau > .nop-tong { flex-basis: 100%; block-size: 1rem; border-radius: var(--r-sm); }
+  /* NM16: các cột số đứng gần nhau, phần rộng còn lại dành cho thanh tỉ lệ cùng màu với thanh tổng. */
+  .bang-tien-do .seat-fill, .nop-tong .seat-fill { background: var(--ok); }
+  @media (min-width: 72rem) {
+    .bang-tien-do :is(th, td):not(:last-child) { inline-size: 8rem; white-space: nowrap; }
+    .bang-tien-do.bang-gon .cot-so .seat-bar { inline-size: 16rem; }
+  }
   .td-nhac { display: grid; gap: var(--s-2xs); justify-items: start; }
   .td-lai { margin: 0; color: var(--danger); font-weight: 600; }
   @media (max-width: 39.99rem) { .td-nhac { flex-basis: 100%; justify-items: stretch; } }
@@ -272,6 +282,11 @@
     .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 64rem; margin-inline: 0; }
     .khung-ben .bell-bar .wrap { justify-content: flex-start; padding-inline: 0; }
     .khung-noi { min-inline-size: 0; }
+    .khung-cong { overflow-x: clip; }
+    /* NM16 (Truong, 2026-12-30: «cái space ở dưới nó trống quá»): tấm nội dung kéo tới đáy màn hình. */
+    .khung-cong { min-block-size: calc(100dvh - var(--header-h)); }
+    .khung-noi { display: flex; flex-direction: column; }
+    .khung-noi > .page.portal { flex: 1 0 auto; align-content: start; inline-size: 100%; }
     /* LG14: gấp còn cột hình rộng bằng một ô bấm. Chữ vẫn nằm trong trang cho trình đọc màn hình; tên nhóm thành vạch mảnh. */
     .ben-muc { display: grid; gap: var(--s-sm); }
     .ben-nut { display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); padding: 0; color: var(--text-2); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
@@ -301,6 +316,8 @@
   /* BT4 (Truong, 2026-12-27, theo ảnh mẫu): dấu hiệu và một câu bên trái, các cột có tên, vạch mảnh, rồi dải đồi bằng màu của ClubMatch.
      Chữ chỉ nằm trên nền phẳng hoặc nền xám rất nhạt; dải đồi nằm riêng bên dưới, không bao giờ chui sau chữ. */
   .site-footer { margin-block-start: var(--s-2xl); background: var(--surface-2); border-block-start: 1px solid var(--border); padding-block-start: var(--s-xl); }
+  /* NM16: cổng quản trị nối liền chân trang, không chừa dải xám. */
+  main:has(.khung-cong) ~ .site-footer { margin-block-start: 0; }
   .chan { display: grid; gap: var(--s-xl) var(--s-lg); padding-block-end: var(--s-lg); }
   .chan-hieu { display: grid; gap: var(--s-xs); align-content: start; justify-items: start; }
   .chan-cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: start; }
@@ -327,10 +344,10 @@
   .doi-dat { fill: var(--brand); }
   .doi-gan { fill: var(--so-lieu); }
   /* Trong cổng (trang làm việc) chân trang gọn lại: chỉ cột pháp lý và dòng cuối, không dải đồi. */
-  main:has(.portal) ~ .site-footer :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])) { display: none; }
-  main:has(.portal) ~ .site-footer .chan { grid-template-columns: minmax(0, 1fr); }
-  main:has(.portal) ~ .site-footer .chan-cot { grid-template-columns: minmax(0, 1fr); }
-  main:has(.portal) ~ .site-footer .footer-links { display: flex; flex-wrap: wrap; column-gap: var(--s-lg); }
+  main:has(.portal) ~ .site-footer :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])), .chan-gon :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])) { display: none; }
+  main:has(.portal) ~ .site-footer .chan, .chan-gon .chan { grid-template-columns: minmax(0, 1fr); }
+  main:has(.portal) ~ .site-footer .chan-cot, .chan-gon .chan-cot { grid-template-columns: minmax(0, 1fr); }
+  main:has(.portal) ~ .site-footer .footer-links, .chan-gon .footer-links { display: flex; flex-wrap: wrap; column-gap: var(--s-lg); }
   @media print { .chan-canh { display: none; } }
 
   /* PX2-FIX2: đổi sáng / đêm ở trình duyệt chưa có View Transition (PX23: bình thường dùng hình tròn lan ra, ui.css). JS bật lớp này trên <html> trong ~0,4 giây lúc đổi (không bật khi người dùng chọn giảm chuyển động). */
@@ -583,7 +600,7 @@
   .bell-link { display: inline-flex; align-items: center; gap: var(--s-xs); min-block-size: var(--tap); padding-inline: var(--s-sm); color: var(--text-2); text-decoration: none; border-radius: var(--r-sm); }
   .bell-link:hover, .bell-link:focus-visible { color: var(--text); background: var(--surface-2); }
   .bell-link.has-unread { color: var(--text); font-weight: 600; }
-  .bell-count { min-inline-size: 1.5rem; padding-inline: 0.4rem; border-radius: var(--r-pill); background: var(--action); color: var(--on-action); font-size: var(--fs-label); text-align: center; line-height: 1.5rem; }
+  .bell-count { min-inline-size: 1.5rem; padding-inline: 0.4rem; border-radius: var(--r-pill); background: var(--selected); color: var(--text); font-weight: 700; font-size: var(--fs-label); text-align: center; line-height: 1.5rem; }
   .notice-list { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-block-end: 1px solid var(--border); }
   .notice-item { border-block-start: 1px solid var(--border); padding-block: var(--s-sm); }
 /* NM9: lời mời đọc ba chặng: chỗ, hạn, việc. Trong một chặng chữ sát nhau, giữa các chặng cách rộng hơn (L3). */
@@ -1455,6 +1472,7 @@
        và cột phụ bắt đầu ngay trên đường đó. */
     .hai-cot > .cot-chinh, .hai-cot > .cot-duoi { box-shadow: 0 0.625rem 1.25rem 0.625rem var(--surface-raised); }
     .page.portal:not(:has(.hai-cot)) { margin-block: var(--s-md) var(--s-xl); padding-block: var(--s-lg); }
+    .khung-noi > .page.portal:not(:has(.hai-cot)) { margin-block-end: 0; }
     .hai-cot > .cot-chinh { padding: var(--s-md); margin-inline-start: calc(-1 * var(--s-md)); }
     .hai-cot > .cot-phu { padding-block-start: 0; }
     /* Đỉnh chữ hoa của tiêu đề đầu cột nằm đúng trên đường mép tờ; danh sách đứng đầu thì đường kẻ đầu của nó là đường đó. */
