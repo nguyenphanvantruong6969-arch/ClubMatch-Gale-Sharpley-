@@ -1418,7 +1418,8 @@
     }
     /* Hộp báo đứng đầu cột phụ: mép trên bằng mép trên thẻ chính, không thụt xuống. */
     .hai-cot > .cot-phu:has(> .notice:first-child) { padding-block-start: 0; }
-    .hai-cot > .cot-phu > .notice:first-child { padding-block-start: 0; margin-block-start: -0.25em; }
+    .hai-cot > .cot-phu > .notice:first-child { padding-block-start: 0; border-block-start-width: 0; }
+    .hai-cot > .cot-phu > .notice:first-child > :first-child { margin-block-start: -0.25em; }
     .portal > .hai-cot { border-block-start: 0; padding-block-start: 0; }
   }
   /* SP2 lô B: đơn đăng ký trường. Cột bên mang việc gửi và bản tóm tắt; từ 64rem nó đứng yên dưới đầu trang khi cuộn. */
