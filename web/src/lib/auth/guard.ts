@@ -6,6 +6,7 @@ import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import { toiTrangXacNhan } from "@/lib/passkey/toi_xac_nhan";
+import { ghiNhoTruong } from "@/lib/hoc_ky/du_lieu";
 import { currentUser } from "./session";
 import { ghiSuKien } from "@/lib/bao_mat/nhat_ky_bao_mat";
 
@@ -38,5 +39,7 @@ export async function requirePortal(locale: Locale, route: OrgRoute | "/super", 
     if (!p) return redirect({ href: "/sign-in", locale });
     return redirect({ href: "org" in p ? { pathname: p.route, params: { org: p.org } } : p.route, locale });
   }
+  const truong = user.memberships.find((m) => m.status === "active" && m.slug === org)?.truong;
+  if (truong?.id) ghiNhoTruong(truong);
   return user;
 }

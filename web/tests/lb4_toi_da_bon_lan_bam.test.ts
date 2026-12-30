@@ -35,13 +35,13 @@ beforeEach(() => { vi.useFakeTimers(); may.luu.mockReset().mockResolvedValue({ o
 afterEach(() => { act(() => goc?.unmount()); document.body.innerHTML = ""; vi.useRealTimers(); });
 
 describe("LB4: phiếu đăng ký", () => {
-  it.each([1, 2, 3, 5, 6])("%i buổi: từ trang đầu tới lúc nộp xong tối đa 4 lần bấm nút, và nộp đủ mọi buổi", async (n) => {
+  it.each([1, 2, 3, 5, 6])("%i buổi: từ trang đầu tới lúc nộp xong 2 lần bấm nút (LG11), và nộp đủ mọi buổi", async (n) => {
     dung(n);
     for (let i = 0; i < n; i++) await chon(2 * i);
     let lan = 0;
     while (!may.luu.mock.calls.some((c) => c[2] === true)) {
       await bam(nutChinh());
-      expect(++lan).toBeLessThanOrEqual(4);
+      expect(++lan).toBeLessThanOrEqual(2);
     }
     const [, phieu] = may.luu.mock.calls.find((c) => c[2] === true)!;
     expect(phieu.map((x: { day_id: string; clubs: string[] }) => [x.day_id, x.clubs])).toEqual(Array.from({ length: n }, (_, i) => [`d${i}`, [`d${i}a`]]));

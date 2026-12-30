@@ -36,14 +36,12 @@ export default async function Page({ params, searchParams }: {
   if (!SLUG.test(org)) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={h.giu(`${p.loi}.title`)} noiDung={h.giu(`${p.loi}.body`)} />;
-  const o = await docOrg(p.rest, org);
+  const [o, gan] = await Promise.all([docOrg(p.rest, org), p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`)]);
   if (!o.ok || !o.data) return <TrangCan tieuDe={h.giu("khongTimThay.title")} noiDung={h.giu("khongTimThay.body")} />;
-  const gan = await p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`);
   const ids = (gan.data ?? []).map((g) => g.club_id);
-  const clbs = ids.length
-    ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`)
-    : { ok: true as const, data: [] as Clb[], errors: [] };
-  const hk = await docDanhSachHocKy(p.rest, o.data.id);
+  const [hk, clbs] = await Promise.all([docDanhSachHocKy(p.rest, o.data.id), ids.length
+    ? p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`)
+    : Promise.resolve({ ok: true as const, data: [] as Clb[], errors: [] })]);
   const hocKy = new Map((hk.data ?? []).map((x) => [x.id, x]));
   // GV1: đọc mọi câu lạc bộ để biết có hiện tab Điểm danh; danh sách chỉ lấy loại tuyển chọn.
   const coDiemDanh = coClbDangChay(xepTrang(clbs.data ?? [], hk.data ?? []));

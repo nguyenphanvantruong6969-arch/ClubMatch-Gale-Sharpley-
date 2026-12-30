@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-30 — LG11, LG12 (web): bớt lần bấm, bớt lần chờ (không thêm chữ nào)
+
+- Phiếu đăng ký còn hai bước (chọn, xếp) thay cho ba. "Nộp phiếu" nằm ngay ở bước xếp. Phiếu đã nộp mở ra là thấy phiếu, có "Sửa buổi này".
+- Mã đăng nhập qua email: đủ sáu số thì tự gửi, nút vẫn còn.
+- Duyệt thành viên: đánh dấu nhiều người rồi duyệt một lần (chia đợt 100). Từ chối vẫn làm từng người.
+- Trang học kỳ của quản trị: tạo hoặc sao chép học kỳ xong thì vào thẳng học kỳ đó; thêm câu lạc bộ hay buổi xong thì biểu mẫu vẫn mở, con trỏ ở ô đầu, giữ buổi và loại vừa chọn; gán giáo viên xong thì về đúng hàng vừa làm. Chọn thứ thì tên buổi được điền theo. Loại có giới hạn mà thiếu số chỗ thì trình duyệt báo ngay tại ô.
+- Điểm danh: chọn ngày trên lịch là mở ngày đó; lưu buổi cũ thì ở lại buổi đó.
+- LG12: các lần đọc không phụ thuộc nhau đi cùng lúc, trường chỉ đọc một lần mỗi lượt mở trang. Không đổi quyền, luật hay dữ liệu; không có migration.
+- Tệp: `web/src/components/bieu_mau/DienNhanh.tsx` (mới), `components/{SignInForm,dang_ky/DangKyForm,diem_danh/DiemDanhClbView,cong_cu_clb/HangGap}.tsx`, `app/[locale]/{s,t,a}`, `lib/{auth,dang_ky,hoc_ky,phan_bo,thanh_vien}`, `globals.css`, `messages/{vi,en}.json`, `scripts/{cong/may_gia,kiem-trang-cong}.mjs`, `scripts/soi/d_hs.render.ts`.
+- Kiểm thử: `web/tests/lg11_luong_nhanh.test.ts` (mới); `bt9_thay_doi_chua_gui`, `lb4_toi_da_bon_lan_bam`, `px30_nut_gui` theo luồng hai bước.
+
 ## 2026-12-30 — LG1 đến LG10 (web): rà lại luồng người dùng
 
 - LG1: hạn đóng đăng ký đặt được ở trang học kỳ (ít nhất 5 ngày sau khi mở) và máy chủ từ chối thay đổi phiếu sau hạn, cả khi ghi thẳng qua Data API. Quá hạn thì trang học sinh hiện "đã đóng". Migration `20261231150000_lg1_han_dong.sql` (chưa chạy trên Neon chính).

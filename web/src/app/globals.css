@@ -554,6 +554,9 @@
   .read-only-bar { background: var(--danger-wash); color: var(--danger); border-block-end: 1px solid var(--border); padding-block: var(--s-xs); font-size: 0.95rem; }
   .check { display: flex; gap: var(--s-xs); align-items: flex-start; }
   .check input { margin-block-start: 0.3rem; inline-size: 1.1rem; block-size: 1.1rem; flex: none; }
+  /* LG11: ô đánh dấu cả danh sách đứng thẳng cột với ô của từng hàng. */
+  .cho-dau { align-items: center; margin-block-end: var(--s-sm); }
+  .cho-dau > :is(input, h2) { margin-block: 0; }
   .draft-date { color: var(--text-2); }
 
   /* ---------- Demo ---------- */

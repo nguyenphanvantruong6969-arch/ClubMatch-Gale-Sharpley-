@@ -1,4 +1,7 @@
-export type MembershipRow = { id?: string; role: string; status: string; slug: string; joined_at?: string | null };
+export type MembershipRow = { id?: string; role: string; status: string; slug: string; joined_at?: string | null;
+  /** Trường của dòng này, đọc kèm trong cùng câu hỏi. */
+  truong?: { id: string; name: string; slug: string; status: string };
+};
 
 export type Portal =
   | { route: "/super" }

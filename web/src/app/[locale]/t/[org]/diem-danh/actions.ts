@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { layPhien } from "@/lib/auth/phien";
+import { bayGioVN } from "@/lib/hoc_sinh/trang_chu";
 import { docForm, NGAY_ISO } from "@/lib/phan_bo/diem_danh";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { loiDauVao, veTrangDau } from "@/lib/bao_mat/loi_dau_vao";
@@ -29,8 +30,10 @@ export async function luuDiemDanhAction(f: FormData) {
   const p = await layPhien();
   if ("loi" in p) redirect(urlVoiFlash(g.goc, { loi: { code: p.loi === "canDangNhap" ? "khong_dang_nhap" : "chua_cau_hinh", params: {} } }));
   const r = await p.rest.rpc<{ so_em: number }>("diem_danh", { p_club: chuoi(f, "club"), p_ngay: ngay, p_marks: marks });
-  redirect(r.ok ? urlVoiFlash(g.goc, { ok: "daLuuDiemDanh", params: { n: r.data?.so_em ?? 0 } })
-    : urlVoiFlash(g.goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }));
+  // LG11: đang ghi một buổi khác hôm nay thì lưu xong vẫn ở buổi đó.
+  const o = ngay === bayGioVN(new Date()).ngay ? "" : `&ngay=${ngay}`;
+  redirect(r.ok ? urlVoiFlash(g.goc, { ok: "daLuuDiemDanh", params: { n: r.data?.so_em ?? 0 } }) + o
+    : urlVoiFlash(g.goc, { loi: r.errors[0] ?? { code: "loi_chung", params: {} } }) + o);
 }
 
 /** D6: trả chỗ của một em vắng không phép 2 trong 3 buổi gần nhất; em kế tiếp trong danh sách chờ được mời (C6). */

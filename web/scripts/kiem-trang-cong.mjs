@@ -230,6 +230,8 @@ async function bangTrinhDuyet() {
         const dau = n.p.locator(".reg-top");
         const xong = n.p.locator(".reg-top .notice-ok");
         can(await xong.isVisible(), `[${ten}] phiếu đã nộp: có dòng báo đã nộp`);
+        // LG11: phiếu đã nộp mở ra là thấy phiếu; sửa từ đó.
+        await n.p.getByRole("button", { name: m.dangKy.xem.sua }).first().click();
         await n.p.locator(".action-bar .btn-primary").click();
         const xuong = n.p.locator(".rank-row .icon-btn:not(.rank-handle)").nth(1);
         const viTri = () => n.p.evaluate(() => [".reg-step h2", ".action-bar .btn-primary", ".action-bar > .link-btn"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y + scrollY * (s === ".reg-step h2")), Math.round(r.width)].join(); }).join(" "));

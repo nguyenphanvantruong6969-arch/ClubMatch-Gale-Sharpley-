@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import { ChonHet, NutDaChon } from "@/components/bieu_mau/DienNhanh";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -89,18 +90,25 @@ export default async function Page({ params, searchParams }: {
             <p className="muted">{t.giu("choRong")}</p>
           ) : (
             <section className="section" aria-labelledby="cho">
-              <h2 id="cho">{t.giu("choTitle", { n: danhSachCho.length })}</h2>
+              {/* LG11: đánh dấu rồi duyệt một lần; chỉ có một người chờ thì đã đánh dấu sẵn. Từ chối vẫn làm từng người. */}
+              <div className="check cho-dau">
+                {danhSachCho.length > 1 && <ChonHet form="duyet-cho" nhan="cho" />}
+                <h2 id="cho">{t.giu("choTitle", { n: danhSachCho.length })}</h2>
+              </div>
               <ul className="list-rows">
-                {danhSachCho.map((c, i) => (
+                {danhSachCho.map((c) => (
                   <li key={c.id} className="list-row">
-                    <span><strong>{c.name || c.email}</strong><br /><span className="muted">{t.ghep((t, l) => `${c.name ? `${c.email}, ` : ""}${t(`vai.${c.role}` as never)}, ${ngay(c.created_at, l)}`)}</span></span>
+                    <label className="check">
+                      <input type="checkbox" name="id" value={c.id} form="duyet-cho" defaultChecked={danhSachCho.length === 1} />
+                      <span><strong>{c.name || c.email}</strong><br /><span className="muted">{t.ghep((t, l) => `${c.name ? `${c.email}, ` : ""}${t(`vai.${c.role}` as never)}, ${ngay(c.created_at, l)}`)}</span></span>
+                    </label>
                     <span className="row-actions">
-                      <form action={duyetAction}>{an({ id: c.id })}<NutGui className={i === 0 ? "btn btn-primary btn-hang" : "link-btn"}>{t.giu("duyet")}</NutGui></form>
-                      <form action={tuChoiAction}>{an({ id: c.id })}<NutGui className="link-btn">{t.giu("tuChoi")}</NutGui></form>
+                      <form action={tuChoiAction}>{an({ id: c.id })}<NutGui className="link-btn">{t.giu("tuChoi")}<span className="visually-hidden"> {c.name || c.email}</span></NutGui></form>
                     </span>
                   </li>
                 ))}
               </ul>
+              <form action={duyetAction} id="duyet-cho" className="row-actions">{an()}<NutDaChon form="duyet-cho">{t.giu("duyet")}</NutDaChon></form>
             </section>
           )}
 

@@ -21,6 +21,8 @@ import { bayGio, docDanhSachHs } from "@/lib/lam_bai/du_lieu";
 import { gomViecCanLam } from "@/lib/viec_can_lam/tong_hop";
 import { docKhaoSatCuaToi, GIAI_DOAN_KHAO_SAT } from "@/lib/phan_bo/khao_sat";
 import ClbCuaBan from "@/components/hoc_sinh/ClbCuaBan";
+import type { GiaiDoan } from "@/lib/hoc_ky/giai_doan";
+import { docViecBan } from "@/lib/phan_bo/cong_cu_clb";
 import { laSauCongBo } from "@/lib/hoc_sinh/trang_chu";
 import ViecCanLam from "@/components/viec_can_lam/ViecCanLam";
 import { privateMetadata } from "@/lib/seo";
@@ -34,6 +36,12 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const locale = await getLocale();
   return privateMetadata(locale, "/s/[org]");
+}
+
+/** Gọi nhiều lần vẫn chỉ đọc một lần: chỗ gọi trước khởi động, chỗ gọi sau chờ cùng một kết quả. */
+function motLan<T>(doc: () => Promise<T>): () => Promise<T> {
+  let dang: Promise<T> | null = null;
+  return () => (dang ??= doc());
 }
 
 /** Trang học sinh: đăng ký khi học kỳ đang mở (OPEN); sau công bố là "Câu lạc bộ của bạn" (TH1); giai đoạn khác nói rõ đang ở đâu. */
@@ -51,7 +59,17 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
   const o = await docOrg(p.rest, org);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
-  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id, laSauCongBo, toi?.memberships?.find((m) => m.slug === org && m.role === "student")?.id), docXemTruoc(p.rest, o.data.id)]);
+  // LG12: những lần đọc không phụ thuộc nhau thì đi cùng lúc. Danh sách thử thách và tên chỉ cần khi cổng đang mở.
+  void docViecBan(p.rest, o.data.id);
+  const khiMo = motLan(() => Promise.all([
+    docDanhSachHs(p.rest),
+    p.rest.select<{ full_name: string | null }>("profile", `user_id=eq.${p.uid}&select=full_name&limit=1`),
+  ]));
+  const chiCanHocKy = (g: GiaiDoan) => {
+    if (g === "OPEN") void khiMo();
+    return laSauCongBo(g);
+  };
+  const [r, xt] = await Promise.all([docTrangDangKy(p.rest, o.data.id, chiCanHocKy, toi?.memberships?.find((m) => m.slug === org && m.role === "student")?.id), docXemTruoc(p.rest, o.data.id)]);
   const tx = await getTranslations({ locale, namespace: "xemTruoc" });
   const hrefXem = hrefCong(locale, `/s/${org}/cau-lac-bo`);
   /** XT1: nhà trường đã bật xem trước cho một học kỳ chưa mở. Học sinh chưa đọc được học kỳ đó nên trang này có thể đang nói về kỳ cũ. */
@@ -104,11 +122,10 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     );
   }
   const tv = await getTranslations({ locale, namespace: "viecCanLam" });
-  const ds = await docDanhSachHs(p.rest);
+  const [ds, hoSo] = await khiMo();
   // GG1: không có thử thách thì việc duy nhất là chính phiếu ngay bên dưới, không dựng thêm một khung nhắc lại.
   const viec = ds.ok ? gomViecCanLam(d.trangThai, d.hocKy.closes_at, ds.data ?? [], bayGio()) : null;
   // BT12: tên trên bản in của phiếu đã nộp.
-  const hoSo = await p.rest.select<{ full_name: string | null }>("profile", `user_id=eq.${p.uid}&select=full_name&limit=1`);
   const phieuIn = [hoSo.ok ? hoSo.data?.[0]?.full_name : "", d.hocKy.name].filter(Boolean).join(" · ");
   return (
     <div className="wrap page portal">

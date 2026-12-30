@@ -1,3 +1,4 @@
+import { ChonLoai, ChonThu } from "@/components/bieu_mau/DienNhanh";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -51,30 +52,35 @@ export default async function Page({ params, searchParams }: {
   const [o, h] = await Promise.all([docOrg(p.rest, org), docHocKy(p.rest, term)]);
   if (!o.ok || !o.data || !h.ok || !h.data || h.data.org_id !== o.data.id) return khong;
   const hocKy = h.data;
-  const ct = await docChiTiet(p.rest, hocKy);
+  const { tien, lui } = buocTiep(hocKy.phase);
+  const sanSangSoanBuoi = hocKy.phase === "SETUP" || hocKy.phase === "PRECHECK";
+  const [ct, thu, xtBat, nhuCau] = await Promise.all([
+    docChiTiet(p.rest, hocKy),
+    // Chạy thử điều kiện của bước tiếp theo bằng ĐÚNG hàm SQL mà nút bấm sẽ gọi (không có bản sao logic ở web).
+    tien ? kiemTraChuyen(p.rest, term, tien) : null,
+    // XT1: đọc lỗi (chưa chạy migration) thì không hiện mục này. Từ OPEN học sinh đọc được dù công tắc ra sao, nên chỉ hiện mục này trước đó.
+    sanSangSoanBuoi ? p.rest.select<{ bat: boolean }>("term_xem_truoc", `term_id=eq.${term}&select=bat`) : null,
+    hocKy.phase === "DEMAND_REVIEW" ? docNhuCau(p.rest, term) : null,
+  ]);
   if (!ct.ok || !ct.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={t.ghep((tt) => moTaLoi(tt as never, ct.errors[0], coMa))} />;
   const d = ct.data;
   const flash = docFlash(await searchParams);
-  const { tien, lui } = buocTiep(hocKy.phase);
+  // LG11: vừa thêm xong thì biểu mẫu vẫn mở, con trỏ ở ô tên, giữ buổi và loại vừa chọn: thêm nhiều câu lạc bộ liền một mạch.
+  const vua = flash && "ok" in flash ? flash.ok : "";
+  const vuaThem = flash && "ok" in flash && vua === "daThemClb" ? flash.params : null;
+  const loaiMoi = (["LIMITED", "SELECTIVE"] as const).find((k) => k === vuaThem?.loai) ?? "FREE";
   // BT1: đọc cùng lúc với phần dưới; null = chưa đọc được (chưa chạy migration) thì không hiện mục chủ đề.
   const docCd = hocKy.phase === "ARCHIVED" ? null : docChuDe(p.rest, d.clb.map((c) => c.id));
-  // Chạy thử điều kiện của bước tiếp theo bằng ĐÚNG hàm SQL mà nút bấm sẽ gọi (không có bản sao logic ở web).
-  const thu = tien ? await kiemTraChuyen(p.rest, term, tien) : null;
   const loiThu = thu && !thu.ok ? thu.errors.map((e) => t.ghep((t) => moTaLoi(t as never, e, coMa))) : [];
-  const sanSangSoanBuoi = hocKy.phase === "SETUP" || hocKy.phase === "PRECHECK";
   const nhomGhiDuoc = GIAI_DOAN.indexOf(hocKy.phase) <= GIAI_DOAN.indexOf("DEMAND_REVIEW");
-  const nhuCau = hocKy.phase === "DEMAND_REVIEW" ? await docNhuCau(p.rest, term) : null;
-  // XT1: đọc lỗi (chưa chạy migration) thì không hiện mục này
-  // Từ OPEN học sinh đọc được dù công tắc ra sao, nên chỉ hiện mục này trước đó.
-  const [xtBat, xtGt] = sanSangSoanBuoi
-    ? await Promise.all([
-        p.rest.select<{ bat: boolean }>("term_xem_truoc", `term_id=eq.${term}&select=bat`),
-        d.clb.length
+  const [xtGt, chuDe] = await Promise.all([
+    sanSangSoanBuoi
+      ? d.clb.length
           ? p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${d.clb.map((c) => c.id).join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`)
-          : Promise.resolve({ ok: true as const, data: [] as (GioiThieu & { club_id: string })[], errors: [] }),
-      ])
-    : [null, null];
-  const chuDe = await docCd;
+          : Promise.resolve({ ok: true as const, data: [] as (GioiThieu & { club_id: string })[], errors: [] })
+      : null,
+    docCd,
+  ]);
   const soChuaChuDe = chuDe ? d.clb.filter((c) => !chuDe.has(c.id)).length : 0;
   const tenChuDe = CHU_DE.map((ma) => ({ ma, ten: t(`chuDe.ten.${ma}` as never) }));
   const dangBat = !!xtBat?.data?.[0]?.bat;
@@ -120,11 +126,11 @@ export default async function Page({ params, searchParams }: {
     </>
   );
   const formBuoi = (
-          <form action={themBuoi} className="form-grid">
+          <form action={themBuoi} className="form-grid" key={d.buoi.length}>
             {hidden()}
-            <div className="field"><label htmlFor="bt">{t.giu("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} className="be-vua" placeholder={t("chiTiet.buoiViDu")} /></div>
             <div className="field"><label htmlFor="bw">{t.giu("chiTiet.buoiThu")}</label>
-              <select id="bw" name="thu"><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</select></div>
+              <ChonThu id="bw" name="thu" o="bt" autoFocus={vua === "daThemBuoiHk"}><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</ChonThu></div>
+            <div className="field"><label htmlFor="bt">{t.giu("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} className="be-vua" placeholder={t("chiTiet.buoiViDu")} /></div>
             <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
           </form>
   );
@@ -221,7 +227,7 @@ export default async function Page({ params, searchParams }: {
             </div>
             {!(d.buoi.length === 0 && sanSangSoanBuoi) && (
             <div className="hang-gap-ds" id="buoi">
-              <HangGap nhom="hk" ten={t.giu("chiTiet.buoiTieuDe")} tinhTrang={d.buoi.length === 0 ? t.giu("chiTiet.buoiChuaCo") : d.buoi.map((b) => b.label).join(", ")}>
+              <HangGap nhom="hk" mo={vua === "daThemBuoiHk"} ten={t.giu("chiTiet.buoiTieuDe")} tinhTrang={d.buoi.length === 0 ? t.giu("chiTiet.buoiChuaCo") : d.buoi.map((b) => b.label).join(", ")}>
                 {d.buoi.length > 0 && (
                   <ul className="clb-ds">
                     {d.buoi.map((b) => (
@@ -348,7 +354,7 @@ export default async function Page({ params, searchParams }: {
                   const canDuyet = c.type === "SELECTIVE" && !c.approved;
                   const tenGv = (u: string) => gvTen.get(u) ?? u.slice(0, 8);
                   return (
-                    <li key={c.id} className="clb-hang">
+                    <li key={c.id} id={`clb-${c.id}`} className="clb-hang">
                       <div><span className="club-row-name">{c.name}</span><span className="chip">{t.giu(`loai.${c.type}` as never)}</span></div>
                       <div className="muted">{t.ghep((t) => `${buoiTen.get(c.day_id)}, ${c.capacity === null ? t("chung.chiTieuTuDo") : t("chiTiet.soCho", { n: c.capacity })}`)}</div>
                       <div>{gan.length === 0 ? <strong>{t.giu("chiTiet.chuaGan")}</strong> : <span>{gan.map((s) => tenGv(s.user_id)).join(", ")}</span>}</div>
@@ -383,17 +389,17 @@ export default async function Page({ params, searchParams }: {
               </ul>
             )}
             {sanSangSoanBuoi && d.buoi.length > 0 && (
-              <details className="gy-mo" open={d.clb.length === 0}>
+              <details className="gy-mo" id="them-clb" open={d.clb.length === 0 || !!vuaThem}>
                 <summary>{t.giu("chiTiet.clbThemTieuDe")}</summary>
-                <form action={themClb} className="form-grid">
+                <form action={themClb} className="form-grid" key={d.clb.length}>
                   {hidden()}
-                  <div className="field"><label htmlFor="ct">{t.giu("chiTiet.clbTen")}</label><input id="ct" name="ten" type="text" required maxLength={200} className="be-vua" placeholder={t("chiTiet.clbViDu")} /></div>
+                  <div className="field"><label htmlFor="ct">{t.giu("chiTiet.clbTen")}</label><input id="ct" name="ten" autoFocus={!!vuaThem} type="text" required maxLength={200} className="be-vua" placeholder={t("chiTiet.clbViDu")} /></div>
                   <div className="field"><label htmlFor="cb">{t.giu("chung.buoi")}</label>
-                    <select id="cb" name="buoi" required>{d.buoi.map((b) => (<option key={b.id} value={b.id}>{b.label}</option>))}</select></div>
+                    <select id="cb" name="buoi" required defaultValue={d.buoi.find((b) => b.id === vuaThem?.buoi)?.id}>{d.buoi.map((b) => (<option key={b.id} value={b.id}>{b.label}</option>))}</select></div>
                   <div className="field"><label htmlFor="cl">{t.giu("chiTiet.clbLoai")}</label>
-                    <select id="cl" name="loai" required>{(["FREE", "LIMITED", "SELECTIVE"] as const).map((k) => (<option key={k} value={k}>{t(`loai.${k}` as never)}</option>))}</select>
+                    <ChonLoai id="cl" name="loai" required o="cc" defaultValue={loaiMoi}>{(["FREE", "LIMITED", "SELECTIVE"] as const).map((k) => (<option key={k} value={k}>{t(`loai.${k}` as never)}</option>))}</ChonLoai>
                     <span className="hint">{t.giu("chiTiet.clbLoaiHint")}</span></div>
-                  <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" className="be-so" name="cho" type="number" min={1} step={1} inputMode="numeric" />
+                  <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" className="be-so" required={loaiMoi !== "FREE"} name="cho" type="number" min={1} step={1} inputMode="numeric" />
                     <span className="hint">{t.giu("chiTiet.clbChoHint")}</span></div>
                   <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
                 </form>

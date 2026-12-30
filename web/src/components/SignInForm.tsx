@@ -129,6 +129,8 @@ export default function SignInForm({ next, siteKey, loi: loiVe, coMicrosoft }: {
             pattern="[0-9 ]*"
             maxLength={7}
             required
+            // LG11: đủ sáu số thì gửi luôn. Mỗi lần gõ hoặc dán chỉ gửi một lần; nút vẫn dùng được như cũ.
+            onChange={(e) => { if (!checking && /^\d{6}$/.test(e.target.value.replace(/ /g, ""))) e.target.form?.requestSubmit(); }}
           />
           <Button type="submit" block pending={checking} nhanDangXuLy={tp("pending")}>
             {t.giu("verify")}

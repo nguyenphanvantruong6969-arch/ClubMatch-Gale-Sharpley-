@@ -40,30 +40,35 @@ export default async function Page({ params, searchParams }: {
   if (!SLUG.test(org)) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
   const p = await layPhien();
   if ("loi" in p) return <TrangCan tieuDe={t.giu(`${p.loi}.title`)} noiDung={t.giu(`${p.loi}.body`)} />;
-  const o = await docOrg(p.rest, org);
+  // LG12: đọc theo đợt, mỗi đợt chỉ chờ đúng thứ nó cần: (1) trường, câu lạc bộ được gán; (2) phần của trường, của câu lạc bộ; (3) phần của học kỳ.
+  const [o, gan] = await Promise.all([docOrg(p.rest, org), p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`)]);
   if (!o.ok || !o.data) return <TrangCan tieuDe={t.giu("khongTimThay.title")} noiDung={t.giu("khongTimThay.body")} />;
-  const [gan, chuNhiem, hk] = await Promise.all([
-    p.rest.select<{ club_id: string }>("club_staff", `user_id=eq.${p.uid}&select=club_id`),
+  const ids = (gan.data ?? []).map((g) => g.club_id);
+  const [chuNhiem, hk, clbs, gtKq, chuDe] = await Promise.all([
     p.rest.select<{ class_name: string }>("homeroom_class", `org_id=eq.${o.data.id}&user_id=eq.${p.uid}&select=class_name&limit=1`),
     docDanhSachHocKy(p.rest, o.data.id),
+    ids.length ? p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`) : Promise.resolve({ ok: true, data: [] as Clb[], errors: [] }),
+    // XT1: đọc lỗi (chưa chạy migration) thì không hiện form, trang như trước
+    ids.length ? p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${ids.join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`) : null,
+    docChuDe(p.rest, ids),
   ]);
-  const ids = (gan.data ?? []).map((g) => g.club_id);
-  const clbs = ids.length ? await p.rest.select<Clb>("club", `id=in.(${ids.join(",")})&select=id,term_id,day_id,name,description,type,capacity,room_capacity,min_members,max_groups,approved,setup_answers&order=name`) : { ok: true, data: [] as Clb[], errors: [] };
   const terms = hk.data ?? [];
-  // Câu lạc bộ xếp theo thứ của buổi sinh hoạt (thứ Hai trước), cùng thứ thì theo tên.
   const maHk = [...new Set((clbs.data ?? []).map((c) => c.term_id))];
-  const ngay = maHk.length ? await p.rest.select<{ id: string; label: string; weekday: number | null }>("session_day", `term_id=in.(${maHk.join(",")})&select=id,label,weekday`) : null;
+  const docNgay = maHk.length ? p.rest.select<{ id: string; label: string; weekday: number | null }>("session_day", `term_id=in.(${maHk.join(",")})&select=id,label,weekday`) : null;
+  const nhomHk = xepTrang(clbs.data ?? [], terms).hienTai; // chỉ để biết học kỳ nào cần đọc thêm
+  const hkChay = nhomHk.filter((g) => g.nhom === "dangChay").map((g) => g.hk.id);
+  // Đọc song song, mỗi học kỳ một lần (không theo từng câu lạc bộ).
+  const [ngay, dem, nhuCau, lich] = await Promise.all([
+    docNgay,
+    Promise.all(hkChay.map((id) => docClbDiemDanh(p.rest, id))),
+    Promise.all(nhomHk.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
+    Promise.all(hkChay.map((id) => docLichCuaToi(p.rest, id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
+  ]);
+  // Câu lạc bộ xếp theo thứ của buổi sinh hoạt (thứ Hai trước), cùng thứ thì theo tên.
   const viTri = new Map(xepTheoThu(ngay?.data ?? []).map((b, i) => [b.id, i]));
   const theoThu = [...(clbs.data ?? [])].sort((a, b) => (viTri.get(a.day_id) ?? 99) - (viTri.get(b.day_id) ?? 99) || a.name.localeCompare(b.name, "vi"));
   const xep = xepTrang(theoThu, terms);
   const dangChay = xep.hienTai.filter((g) => g.nhom === "dangChay");
-  // Đọc song song, mỗi học kỳ một lần (không theo từng câu lạc bộ).
-  const [dem, buoi, nhuCau, lich] = await Promise.all([
-    Promise.all(dangChay.map((g) => docClbDiemDanh(p.rest, g.hk.id))),
-    ngay,
-    Promise.all(xep.hienTai.filter((g) => g.nhom === "nhuCau").map((g) => docNhuCau(p.rest, g.hk.id))),
-    Promise.all(dangChay.map((g) => docLichCuaToi(p.rest, g.hk.id))), // BN1: buổi nghỉ sắp tới; lỗi thì không hiện gì
-  ]);
   const bay = new Date();
   const nghi = new Map(lich.flatMap((r) => (r.ok && r.data ? r.data.muc.flatMap((m) => {
     if (m.vai !== "giao_vien" || !m.nghi?.length) return [];
@@ -73,11 +78,6 @@ export default async function Page({ params, searchParams }: {
   const soTheoClb = new Map(dem.flatMap((r) => (r.ok && r.data ? r.data.clb.map((c) => [c.id, c] as const) : [])));
   const soLieu = new Map<string, SoLieuClb | null>(dangChay.flatMap((g) => g.clb).map((c) => [c.id, soTheoClb.get(c.id) ?? null]));
   const cau = new Map(nhuCau.flatMap((m) => [...m]));
-  // XT1: đọc lỗi (chưa chạy migration) thì không hiện form, trang như trước
-  const [gtKq, chuDe] = await Promise.all([
-    ids.length ? p.rest.select<GioiThieu & { club_id: string }>("club_gioi_thieu", `club_id=in.(${ids.join(",")})&select=club_id,buoi_thuong_lam,can_chuan_bi,nguoi_phu_trach`) : null,
-    docChuDe(p.rest, ids),
-  ]);
   const tenChuDe = CHU_DE.map((ma) => ({ ma, ten: t(`chuDe.ten.${ma}` as never) }));
   const gt = new Map((gtKq?.data ?? []).map((g) => [g.club_id, g]));
   const nhanGt = Object.fromEntries((["tieuDe", "luuY", "moTa", "buoi_thuong_lam", "can_chuan_bi", "nguoi_phu_trach", "luu"] as const).map((k) => [k, t.giu(`giaoVien.gioiThieu.${k}`)])) as NhanGioiThieu;
@@ -107,7 +107,7 @@ export default async function Page({ params, searchParams }: {
           d={{
             locale, org, xep, terms, nhan: tt, soLieu, nghi,
             chuNhiem: (chuNhiem.data ?? []).length > 0,
-            buoi: new Map((buoi?.data ?? []).map((b) => [b.id, b.label])),
+            buoi: new Map((ngay?.data ?? []).map((b) => [b.id, b.label])),
             hkSuKien: terms.find((x) => moChoGiaiDoan(x.phase))?.id,
             tangCho: (c) => c.capacity !== null && <TangCho locale={locale} action={tangChoAction} an={{ locale, org }} id={c.id} ten={c.name} cho={c.capacity} nhuCau={cau.get(c.id)} />,
             gioiThieu: gtKq?.ok ? (c, gon) => (

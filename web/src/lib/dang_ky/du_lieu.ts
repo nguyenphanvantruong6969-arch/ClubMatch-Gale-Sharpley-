@@ -33,12 +33,12 @@ export interface DongDemand { club_id: string; chosen: number; capacity: number 
  * QM2: một lời gọi `dem_cho` (kiểm quyền một lần rồi đếm gộp) thay cho hai lần đọc và view tính quyền trên từng câu lạc bộ.
  * Chưa chạy migration thì Data API báo không có hàm: đọc như cũ.
  */
-export async function docDemand(rest: Rest, termId: string, clbDaDoc?: string[]): Promise<Kq<DongDemand[]>> {
-  if (clbDaDoc && !clbDaDoc.length) return { ok: true, data: [], errors: [] };
+export async function docDemand(rest: Rest, termId: string, clbDaDoc?: string[] | Promise<string[]>): Promise<Kq<DongDemand[]>> {
+  if (Array.isArray(clbDaDoc) && !clbDaDoc.length) return { ok: true, data: [], errors: [] };
   const gon = await rest.rpc<DongDemand[]>("dem_cho", { p_term: termId });
   if (gon.ok && Array.isArray(gon.data)) return gon;
   if (!gon.ok && gon.errors[0]?.code !== "khong_tim_thay") return gon;
-  let ds = clbDaDoc;
+  let ds = await clbDaDoc;
   if (!ds) {
     const ids = await rest.select<{ id: string }>("club", `term_id=eq.${termId}&approved=eq.true&select=id`);
     if (!ids.ok) return { ok: false, data: null, errors: ids.errors };
@@ -63,14 +63,15 @@ export async function docTrangDangKy(rest: Rest, orgId: string, chiHocKy?: (phas
   // TH1: trang chủ sau công bố không cần buổi, câu lạc bộ hay phiếu đăng ký; bỏ các lần đọc đó.
   if (chiHocKy?.(h.phase)) return { ok: true, errors: [], data: { hocKy: h, ngay: [], clb: [], phieu: dungLaiPhieu([], [], []), trangThai: "none", nopLuc: null, cho: {} } };
   const cuaEm = em ? `&membership_id=eq.${em}` : "";
-  const [ngay, clb, reg] = await Promise.all([
+  const docClb = rest.select<HangClb>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type,room_capacity,challenge(opens_at,closes_at)&order=name`);
+  const [ngay, clb, reg, dem] = await Promise.all([
     rest.select<NgayDangKy & { weekday?: number | null }>("session_day", `term_id=eq.${h.id}&select=id,label,weekday&order=label`).then((r) => (r.ok && r.data ? { ...r, data: xepTheoThu(r.data) } : r)),
-    rest.select<HangClb>("club", `term_id=eq.${h.id}&approved=eq.true&select=id,day_id,name,description,type,room_capacity,challenge(opens_at,closes_at)&order=name`),
+    docClb,
     rest.select<HangPhieu>("registration", `term_id=eq.${h.id}${cuaEm}&select=id,status,submitted_at,preference(day_id,club_id,rank,medal(medal,is_default))&limit=1`),
+    h.phase === "OPEN" ? docDemand(rest, h.id, docClb.then((r) => (r.data ?? []).map((c) => c.id))) : null, // LG12: đi cùng lúc, không chờ danh sách câu lạc bộ
   ]);
   for (const r of [ngay, clb, reg]) if (!r.ok) return { ok: false, data: null, errors: r.errors };
   const dk = reg.data?.[0];
-  const dem = h.phase === "OPEN" ? await docDemand(rest, h.id, (clb.data ?? []).map((c) => c.id)) : null;
   const pref = dk?.preference ?? [];
   const hc = pref.flatMap((x) => mang(x.medal).map((m) => ({ day_id: x.day_id, club_id: x.club_id, ...m })));
   const cho = Object.fromEntries(((dem?.ok ? dem.data : []) ?? []).map((d) => [d.club_id, { chosen: d.chosen, capacity: d.capacity }]));

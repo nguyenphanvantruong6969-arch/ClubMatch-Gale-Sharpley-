@@ -32,7 +32,7 @@ it("kết quả", async () => {
 });
 
 const PHIEU = { d1: CLB.slice(0, 5) };
-function bangDangKy() {
+function bangDangKy(daNop = false) {
   const xep = PHIEU.d1;
   return {
     select: {
@@ -40,7 +40,7 @@ function bangDangKy() {
       term: [{ id: KY, org_id: ORG.id, name: "Học kỳ 1 năm 2026-2027", phase: "OPEN", opens_at: null, closes_at: new Date(Date.now() + 4.98 * 86_400_000).toISOString(), copied_from: null }],
       session_day: NGAY,
       club: CLB,
-      registration: [{ id: "r", status: "draft", submitted_at: null }],
+      registration: [daNop ? { id: "r", status: "submitted", submitted_at: "2026-12-29T02:00:00Z" } : { id: "r", status: "draft", submitted_at: null }],
       preference: xep.map((c, i) => ({ day_id: "d1", club_id: c.id, rank: i + 1 })),
       medal: xep.slice(0, 3).map((c, i) => ({ day_id: "d1", club_id: c.id, medal: ["GOLD", "SILVER", "BRONZE"][i], is_default: true })),
       club_demand: CLB.map((c, i) => ({ club_id: c.id, chosen: 20 + i * 4, capacity: c.type === "FREE" ? null : 30 })),
@@ -51,9 +51,9 @@ function bangDangKy() {
 }
 
 it("đăng ký", async () => {
-  for (const [ten, buoc] of [["dk_chon", undefined], ["dk_xep", { kieu: "xep", ngay: 0 }], ["dk_xem", { kieu: "xem" }]] as const) {
+  for (const [ten, buoc] of [["dk_chon", undefined], ["dk_xep", { kieu: "xep", ngay: 0 }], ["dk_xem", undefined]] as const) {
     (globalThis as { __buoc?: unknown }).__buoc = buoc;
-    datRest(bangDangKy());
+    datRest(bangDangKy(ten === "dk_xem")); // LG11: phiếu đã nộp mở ra là thấy phiếu
     expect(await ve(ten, vaoTrang(Home as never))).toContain("Đăng ký");
   }
   (globalThis as { __buoc?: unknown }).__buoc = undefined;
