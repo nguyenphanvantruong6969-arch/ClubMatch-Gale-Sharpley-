@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM10 (web): cách phân cấp của lời mời dùng cho các trang khác
+
+- Truong: "Apply like this in another pages". Thêm `HanLon` (lời dặn, rồi ngày giờ lớn, đậm) ở lời mời trên trang học sinh, vòng 2 (học sinh và quản trị), đơn báo sai. Hệ quả của việc trả chỗ, đổi câu lạc bộ và công bố viết chữ đậm màu thường và đứng trước việc.
+- Tệp: web/src/components/ui/HanLon.tsx và các trang gọi nó, web/messages/{vi,en}.json. Test: web/tests/th1_trang_hoc_sinh.test.ts (hạn nay ở dòng riêng), nm9_loi_moi_thu_bac.test.ts.
+
 ## 2026-12-30 — NM9 (web): lời mời danh sách chờ có thứ bậc chữ
 
 - Truong khoanh khối lời mời: "typography visual hierarchy can be applied here". Đọc theo ba chặng: chỗ, hạn (dòng lớn, đậm), rồi mỗi hệ quả đứng ngay trên việc của nó.

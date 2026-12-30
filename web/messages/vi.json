@@ -1783,7 +1783,7 @@
       "tieuDe": "Câu lạc bộ",
       "ketQua": "Kết quả và lý do",
       "luuTru": "Học kỳ này đã kết thúc.",
-      "loiMoi": "{clb} vừa có chỗ vào buổi {buoi}. Hãy trả lời trước {het} để giữ chỗ.",
+      "loiMoi": "{clb} vừa có chỗ vào buổi {buoi}.",
       "clbKhac": "Một câu lạc bộ",
       "traLoiLoiMoi": "Trả lời lời mời",
       "vong2Mo": "Đợt đăng ký bổ sung đang mở.",
@@ -1807,7 +1807,8 @@
       "nghiNhieu": "Nghỉ {n} buổi từ {ngay}",
       "lyDoNghi": "Lý do: {ly_do}",
       "hetBuoi": "Không còn buổi nào trong học kỳ này",
-      "truongNghi": "Nhà trường cho nghỉ: {ly_do}"
+      "truongNghi": "Nhà trường cho nghỉ: {ly_do}",
+      "loiMoiHan": "Hãy trả lời trước"
     },
     "nutSang": {
       "PRECHECK": "Kiểm tra trước mở cổng",
@@ -2849,7 +2850,7 @@
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
       "moTa": "Chỉ dành cho điểm, huy chương hoặc phiếu bị ghi sai, không dùng để xin đổi câu lạc bộ.",
-      "han": "Hạn gửi đơn là {het}. Còn gửi được tối đa {con} đơn.",
+      "han": "Hãy gửi đơn trước",
       "loaiNhan": "Dữ liệu nào bị sai?",
       "loai": {
         "diem_sai": "Điểm thử thách bị ghi sai",
@@ -2875,7 +2876,8 @@
       },
       "den": "gửi đến {het}",
       "chuaMoNgan": "Chưa mở",
-      "daDongNgan": "Đã đóng"
+      "daDongNgan": "Đã đóng",
+      "conLuot": "Còn gửi được tối đa {con} đơn."
     },
     "cho": {
       "tieuDe": "Danh sách chờ và đổi chỗ",
@@ -3811,7 +3813,8 @@
         "tuyChonTt": "Rời mỗi câu lạc bộ: {tran}, vắng: {vang}"
       },
       "datHan": "Đặt hạn nộp",
-      "tomTatCho": "{n} chỗ ở {clb} câu lạc bộ"
+      "tomTatCho": "{n} chỗ ở {clb} câu lạc bộ",
+      "hanDong": "Hạn nộp"
     },
     "ketQua": {
       "nhan": "Vòng 2",
@@ -3844,7 +3847,8 @@
     "daLuuBuoi": "Đã lưu danh sách.",
     "chuaLuuBuoi": "Chưa lưu.",
     "doiChuaLuu": "Thay đổi chưa được lưu.",
-    "nopBuoi": "Lưu danh sách {buoi}"
+    "nopBuoi": "Lưu danh sách {buoi}",
+    "hanNhan": "Hãy nộp trước"
   },
   "bs1": {
     "tieuDe": "Khảo sát tuần 3",

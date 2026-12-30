@@ -1,4 +1,5 @@
 import ONgay from "@/components/bieu_mau/ONgay";
+import HanLon from "@/components/ui/HanLon";
 import { ngayGio } from "@/i18n/ngay_gio";
 import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import { hoacDich } from "@/i18n/giu_cho";
@@ -108,9 +109,10 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.sauCongBo")} />}
-          <p>{b.doan((b, l) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
-            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: fmt(d.cua.het_han, l) })}</span> : null}
+          <p>{b.doan((b) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
             <br />{b("admin.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>
+
+          {d.cua?.het_han ? <HanLon nhan={b.giu("admin.hanDong")} gio={b.ghep((_, l) => fmt(d.cua!.het_han!, l))} /> : null}
 
           {duocPhep && trangThai !== "cong_bo" && (
             <div className="form-grid">
@@ -150,11 +152,11 @@ export default async function Page({ params, searchParams }: {
                   </table>
                 </div>
                 {congBoDuoc && (
-                  <form action={congBoVong2Action} className="row-actions">
+                  <form action={congBoVong2Action} className="moi-viec">
                     {hidden}
                     <input type="hidden" name="run" value={moi!.id} />
+                    <p>{b.giu("admin.congBoGhiChu")}</p>
                     <NutGui className="btn btn-primary">{b.giu("admin.congBo")}</NutGui>
-                    <span className="muted">{b.giu("admin.congBoGhiChu")}</span>
                   </form>
                 )}
               </>

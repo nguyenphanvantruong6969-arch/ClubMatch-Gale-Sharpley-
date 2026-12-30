@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import HanLon from "@/components/ui/HanLon";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
@@ -35,7 +36,9 @@ export default async function KhieuNai({ locale, org, termId, ngay, cuaSo, don }
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="org" value={org} />
             <input type="hidden" name="term" value={termId} />
-            <p>{t.ghep((t, l) => t("khieuNai.han", { het: fmt(cuaSo.hetLuc!, l), con: conLuot }))}</p>
+            <HanLon nhan={t.giu("khieuNai.han")} gio={t.ghep((_, l) => fmt(cuaSo.hetLuc!, l))}>
+              <p className="muted">{t.ghep((t) => t("khieuNai.conLuot", { con: conLuot }))}</p>
+            </HanLon>
             <div className="field">
               <label htmlFor="kn-loai">{t.giu("khieuNai.loaiNhan")}</label>
               <select id="kn-loai" name="loai" required>

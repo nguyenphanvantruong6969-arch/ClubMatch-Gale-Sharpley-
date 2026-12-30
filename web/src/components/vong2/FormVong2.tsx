@@ -41,8 +41,8 @@ export default async function FormVong2({ locale, org, termId, ngay, toiDa, dang
               </select>
             </p>
           ))}
+          {dangMo && doi && <p>{t.giu("doiClb.rangBuoc")}</p>}
           {dangMo && <NutGui className={chinh ? "btn btn-primary" : "btn btn-secondary"}>{nhieuBuoi ? t.giu(doi ? "doiClb.nopBuoi" : "nopBuoi", { buoi: ngay.label }) : doi ? t.giu("doiClb.nop") : t.giu("nop")}</NutGui>}
-          {dangMo && doi && <p className="muted">{t.giu("doiClb.rangBuoc")}</p>}
         </form>
       )}
     </section>

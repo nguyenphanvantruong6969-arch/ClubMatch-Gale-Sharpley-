@@ -1783,7 +1783,7 @@
       "tieuDe": "Clubs",
       "ketQua": "Result and reasons",
       "luuTru": "This term has closed.",
-      "loiMoi": "{clb} now has a seat on {buoi}. Answer before {het} to keep the seat.",
+      "loiMoi": "{clb} has a free seat ({buoi}).",
       "clbKhac": "A club",
       "traLoiLoiMoi": "Answer the offer",
       "vong2Mo": "The extra sign-up round is open.",
@@ -1807,7 +1807,8 @@
       "nghiNhieu": "{n} sessions cancelled from {ngay}",
       "lyDoNghi": "Reason: {ly_do}",
       "hetBuoi": "No more sessions this term",
-      "truongNghi": "School day off: {ly_do}"
+      "truongNghi": "School day off: {ly_do}",
+      "loiMoiHan": "Reply before"
     },
     "nutSang": {
       "PRECHECK": "Pre-opening check",
@@ -2849,7 +2850,7 @@
     "khieuNai": {
       "tieuDe": "Report a data error",
       "moTa": "Only for a score, medal or form recorded wrongly, not for changing clubs.",
-      "han": "Reports can be sent until {het}, up to {con} more.",
+      "han": "Send the report before",
       "loaiNhan": "What is wrong?",
       "loai": {
         "diem_sai": "Challenge score is wrong",
@@ -2875,7 +2876,8 @@
       },
       "den": "send by {het}",
       "chuaMoNgan": "Not open yet",
-      "daDongNgan": "Closed"
+      "daDongNgan": "Closed",
+      "conLuot": "Reports left: {con}."
     },
     "cho": {
       "tieuDe": "Waiting list and seat changes",
@@ -3811,7 +3813,8 @@
         "tuyChonTt": "Leaving cap: {tran}, absent: {vang}"
       },
       "datHan": "Set a deadline",
-      "tomTatCho": "{n} seats in {clb} clubs"
+      "tomTatCho": "{n} seats in {clb} clubs",
+      "hanDong": "Submission deadline"
     },
     "ketQua": {
       "nhan": "Round 2",
@@ -3844,7 +3847,8 @@
     "daLuuBuoi": "List saved.",
     "chuaLuuBuoi": "Not saved yet.",
     "doiChuaLuu": "Changes not saved yet.",
-    "nopBuoi": "Save {buoi} list"
+    "nopBuoi": "Save {buoi} list",
+    "hanNhan": "Submit before"
   },
   "bs1": {
     "tieuDe": "Week 3 survey",
