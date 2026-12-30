@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import { ngayGio } from "@/i18n/ngay_gio";
 import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
 import { hoacDich } from "@/i18n/giu_cho";
@@ -164,7 +165,7 @@ export default async function Page({ params, searchParams }: {
           <div className="hang-gap-ds">
             {coFormMo && (
               <HangGap nhom="v2-han" ten={b.giu("admin.datHan")}>
-                <p className="field"><label htmlFor="het_han">{b.giu("admin.hanTuChon")}</label><input id="het_han" name="het_han" type="datetime-local" form="v2-mo" /></p>
+                <p className="field"><label htmlFor="het_han">{b.giu("admin.hanTuChon")}</label><ONgay id="het_han" name="het_han" gio form="v2-mo" /></p>
               </HangGap>
             )}
             <HangGap nhom="v2" ten={b.giu("admin.choConLai")} tinhTrang={d.clb.length === 0 ? b.giu("admin.khongClb") : b.giu("admin.tomTatCho", { clb: d.clb.length, n: d.clb.reduce((s, c) => s + (c.con_lai ?? 0), 0) })}>

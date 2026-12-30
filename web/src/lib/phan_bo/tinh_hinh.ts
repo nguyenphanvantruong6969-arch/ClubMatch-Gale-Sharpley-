@@ -30,7 +30,7 @@ export function soLieuLyDo(c: ClbTinhHinh) {
 
 /** "2026-12-01" -> ngày hiển thị theo ngôn ngữ, không lệch múi giờ. */
 export function ngayHien(ngay: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "short", timeZone: "UTC" }).format(new Date(`${ngay}T00:00:00Z`));
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(`${ngay}T00:00:00Z`));
 }
 
 export function docTinhHinh(rest: Rest, termId: string): Promise<Kq<TinhHinh>> {

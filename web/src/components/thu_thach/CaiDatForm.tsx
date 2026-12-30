@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import NutGui from "@/components/ui/NutGui";
 import { DO_KHO, type CoCau, type LoaiThuThach } from "@/lib/thu_thach/ngan_hang";
 import { oTuNgayGio } from "@/lib/thu_thach/form";
@@ -56,11 +57,11 @@ export default function CaiDatForm({ t, action, co, gia, khoa, diemDatGoiY }: {
       <div className="o-ngan">
         <div className="field">
           <label htmlFor="cd-mo">{t.giu("cd.mo")}</label>
-          <input id="cd-mo" name="mo" type="datetime-local" defaultValue={oTuNgayGio(g.opens_at)} disabled={khoa && !gia} required />
+          <ONgay id="cd-mo" name="mo" gio defaultValue={oTuNgayGio(g.opens_at)} disabled={khoa && !gia} required />
         </div>
         <div className="field">
           <label htmlFor="cd-dong">{t.giu("cd.dong")}</label>
-          <input id="cd-dong" name="dong" type="datetime-local" defaultValue={oTuNgayGio(g.closes_at)} required />
+          <ONgay id="cd-dong" name="dong" gio defaultValue={oTuNgayGio(g.closes_at)} required />
           <span className="hint">{t.giu("cd.gioVn")}</span>
         </div>
       </div>

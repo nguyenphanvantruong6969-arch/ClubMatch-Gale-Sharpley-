@@ -114,7 +114,7 @@ describe("page", () => {
       phase: "PUBLISHED", cho: [{ day: "d1", club: null }, { day: "d2", club: null }],
       loiMoi: [{ id: "a", club: "c3", day: "d2", het: "2026-09-20T08:30:00Z" }, { id: "b", club: "c2", day: "d1", het: "2026-09-19T08:30:00Z" }],
     });
-    expect(h).toContain("Bóng rổ vừa có chỗ vào buổi Thứ Sáu. Hãy trả lời trước 15:30 19/9/26 để giữ chỗ.");
+    expect(h).toContain("Bóng rổ vừa có chỗ vào buổi Thứ Sáu. Hãy trả lời trước 15:30 19/09/2026 để giữ chỗ.");
     expect(h).toContain("Tiếng Anh giao tiếp vừa có chỗ vào buổi Thứ Hai.");
     expect(h.indexOf("Bóng rổ vừa có chỗ")).toBeLessThan(h.indexOf("Tiếng Anh giao tiếp vừa có chỗ"));
     expect(dem(h, "#danh-sach-cho")).toBe(1);

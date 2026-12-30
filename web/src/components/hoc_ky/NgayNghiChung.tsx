@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import NutGui from "@/components/ui/NutGui";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -67,11 +68,11 @@ export default async function NgayNghiChung({ locale, d, moi, an, bao = null }: 
       <div className="nn-ngay">
         <div className="field">
           <label htmlFor="nn-tu">{t.giu("tu")}</label>
-          <input id="nn-tu" name="tu" type="date" required min={d.tu ?? undefined} max={d.den ?? undefined} />
+          <ONgay id="nn-tu" name="tu" required min={d.tu ?? undefined} max={d.den ?? undefined} />
         </div>
         <div className="field">
           <label htmlFor="nn-den">{t.giu("den")}</label>
-          <input id="nn-den" name="den" type="date" required min={d.tu && d.tu > d.hom_nay ? d.tu : d.hom_nay} max={d.den ?? undefined} />
+          <ONgay id="nn-den" name="den" required min={d.tu && d.tu > d.hom_nay ? d.tu : d.hom_nay} max={d.den ?? undefined} />
         </div>
       </div>
       <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("them")}</NutGui></div>

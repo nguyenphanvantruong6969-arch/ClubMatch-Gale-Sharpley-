@@ -1301,7 +1301,7 @@
       "dangMo": "Học sinh có thể gửi đơn đến {het}.",
       "chuaMo": "Học sinh có thể gửi đơn trong 3 ngày đầu của giai đoạn khiếu nại.",
       "daDong": "Đã hết hạn gửi. Vẫn trả lời được đơn tồn.",
-      "conMo": "Còn {n}/{tong} đơn chưa xử lý.",
+      "conMo": "{n}/{tong} đơn chưa xử lý.",
       "trong": "Chưa có đơn báo sai nào. Đơn mới sẽ hiện ở đây.",
       "khongTen": "Học sinh chưa có tên",
       "loai": {
@@ -1324,7 +1324,6 @@
         "tu_choi": "Không chấp nhận",
         "dang_xem": "Đánh dấu đang xem"
       },
-      "ghiChu": "Chấp nhận đơn không tự đổi kết quả. Hãy sửa dữ liệu và thông báo cho học sinh.",
       "lienKetMoTa": "Học sinh có thể báo sai điểm, huy chương hoặc phiếu trong 3 ngày đầu của giai đoạn khiếu nại.",
       "moTrang": "Mở danh sách đơn",
       "traLoi": "Trả lời",
@@ -1659,9 +1658,6 @@
       "daNghi": "nghỉ",
       "cacBuoiNghi": "Nhật ký và buổi nghỉ",
       "luuKeHoach": "Lưu kế hoạch",
-      "chuaGhi": "Chưa ghi",
-      "daGhi": "Đã ghi",
-      "soBuoi": "{n} buổi",
       "diaDiemGoiY": "Học sinh sẽ thấy địa điểm này.",
       "truongNghi": "nhà trường cho nghỉ"
     },
@@ -1692,8 +1688,6 @@
       "guiNhap": "Gửi giáo viên duyệt",
       "choDuyet": "Đang chờ giáo viên duyệt",
       "rut": "Rút lại",
-      "soNguoi": "{n} người",
-      "chuaCo": "Chưa có",
       "soChoDuyet": "{n} chờ duyệt",
       "tieuDeViDu": "Ví dụ: Đổi phòng sinh hoạt tuần này"
     },
@@ -1723,7 +1717,6 @@
       "suKien": "Sự kiện đã tham gia",
       "tamTinh": "Chờ giáo viên xác nhận",
       "tamTinhMoTa": "Số liệu này được tạm tính theo điểm danh và không có trong bản in.",
-      "du": "Đã đủ",
       "cho": "{n} chờ xác nhận"
     },
     "suKien": {
@@ -3012,7 +3005,6 @@
     "lichSu": "Điểm danh gần đây",
     "chuThich": "V là vắng không phép, P là vắng có phép.",
     "traChoTieuDe": "Học sinh có thể bị trả chỗ",
-    "traChoMoTa": "Học sinh rời câu lạc bộ, chỗ chuyển cho người chờ kế tiếp.",
     "traChoXacNhan": "Trả chỗ của {ten} (vắng {vang} trong {so} buổi gần nhất)",
     "traCho": "Trả chỗ",
     "moDiemDanh": "Điểm danh",
@@ -3048,16 +3040,12 @@
     "khongCoBuoi": "Ngày này không có buổi theo lịch.",
     "moBuoi": "Mở buổi này",
     "caKy": "Cả học kỳ",
-    "soBuoi": "{n} buổi",
-    "toiNghi": "Báo nghỉ, đổi phòng",
-    "toiDoiPhong": "Đổi phòng",
     "cotTrangThai": {
       "co_mat": "Có mặt",
       "vang": "Không phép",
       "vang_phep": "Có phép"
     },
     "viecKhac": "Việc khác",
-    "chuaLuu": "Buổi này chưa được lưu.",
     "hang": {
       "so": "{em} học sinh, {buoi} buổi đã điểm danh",
       "canXem": "{n} cần theo dõi"
@@ -3522,7 +3510,6 @@
     },
     "chuoiLoi": "Chưa kiểm tra được nhật ký. Hãy thử lại sau.",
     "kiemChuoi": "Kiểm tra nhật ký",
-    "chuaKiem": "Chưa kiểm",
     "maKhac": "Mục khác ({ma})",
     "khongChiTiet": "Không có chi tiết nào cần xem thêm.",
     "giaTri": {
@@ -4834,5 +4821,12 @@
     "t": "Trang giáo viên",
     "s": "Trang học sinh",
     "ph": "Trang phụ huynh"
+  },
+  "oNgay": {
+    "sai": "Nhập ngày theo dạng 30/12/2026.",
+    "saiGio": "Nhập ngày và giờ theo dạng 30/12/2026 17:00.",
+    "thieu": "Chọn ngày.",
+    "som": "Chọn từ {ngay} trở đi.",
+    "muon": "Chọn ngày muộn nhất là {ngay}."
   }
 }

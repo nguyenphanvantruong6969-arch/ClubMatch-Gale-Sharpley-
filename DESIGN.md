@@ -662,6 +662,9 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 22. **Neutral is not lifeless: a state has its colour** (NM5; Truong, 2026-12-30: "nhìn không có tí sức sống nào"). Where the user records or reads a state, the state is coloured: moss for
     present or done, rust for missing, ink on grey for the neutral case. The row that needs attention carries the pale wash. Gold stays with the lottery number, clay with the logo.
     The position and the words say the same as the colour.
+23. **Dates are DD/MM/YYYY** (NM6; Truong, 2026-12-30: "02/01/2027"). Two digits for day and month, four for the year, in both languages; `ngayGio` does it. Next to a weekday, day and month
+    alone are enough ("Thứ Tư 30/12"). Never use the browser's own date field, which follows the language of the machine: use `ONgay`. A folded row has no small line that only counts or
+    says "nothing yet"; it keeps one that carries a fact (a room) or a job waiting.
 
 ### The laws to follow (PX27)
 Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).

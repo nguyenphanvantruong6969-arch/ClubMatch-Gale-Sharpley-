@@ -28,7 +28,7 @@ describe("PX10: gọi đúng người", () => {
     "hocKy.chiTiet.daTraChoDoVang", "hocKy.chiTiet.daDoiChoTay", "hocKy.chiTiet.daBoChoTay", "hocKy.chiTiet.daYeuCauXoa", "hocKy.chiTiet.daHuyXoa",
     "hocKy.lyDoLoai.co_gioi_han_can_ky_nang", "hocKy.cho.lede", "hocKy.doiTay.lede", "hocKy.doiTay.lienKetMoTa", "hocKy.loi.da_o_clb_nay",
     "thuThach.ds.lede", "thuThach.cd.diemDatHint", "thuThach.cd.coCauHint", "thuThach.cd.nguongNhanhHint", "thuThach.cau.nhomHint", "thuThach.kq.ghiChuSoNhap",
-    "diemDanh.traChoMoTa", "chuNhiem.chiChuaNop", "xoaDuLieu.lede", "xoaDuLieu.buoc1", "xoaDuLieu.buoc3", "bs2.admin.congBoGhiChu", "bs2.admin.doiClb.thamSo",
+    "chuNhiem.chiChuaNop", "xoaDuLieu.lede", "xoaDuLieu.buoc1", "xoaDuLieu.buoc3", "bs2.admin.congBoGhiChu", "bs2.admin.doiClb.thamSo",
   ])("%s nói với thầy cô về «học sinh», không gọi học sinh là «bạn»", (k) => {
     expect(lay(vi, k)).toMatch(/học sinh/i);
     expect(lay(vi, k)).not.toMatch(/(?<![\wÀ-ỹ])bạn(?![\wÀ-ỹ])/i);
