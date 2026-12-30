@@ -343,6 +343,10 @@ style rather than size, always with a press state.
 buttons «kém nổi bật», learn from Apple: the second level is **tinted** (ink wash, ink words; clay is for the logo only, NM1), not grey. Name the action, not the sentence
 («Đóng cổng đăng ký», not «Chuyển sang đóng cổng đăng ký»). The label says what will happen when pressed; a phase name after «Sang» is not an action (Truong, 2026-12-30).
 
+**NT2, Truong 2026-12-30** («button have to be consistent», «the lowest number of button as possible»; this replaces the tinted level of NT1 inside `main`):
+a screen has at most one button, the filled one, and every button has the same size (`--nut-rong` by `--nut-cao`). Every other action, folds included, is a bold
+text link. Exceptions that keep their own shape: pressed toggles, Google and Microsoft sign-in (same size), the cookie bar (equal choices), the header, and on phones the sticky action bar (the button takes the width left beside Back and the step count).
+
 Three levels, 4px corners, never a pill:
 - **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat ink fill, no visible edge (a transparent border keeps the box size).
   Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.

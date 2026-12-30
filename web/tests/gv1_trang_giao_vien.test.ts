@@ -103,7 +103,7 @@ describe("GV1: nội dung trang", () => {
     expect(h).toContain(vi.hocKy.giaoVien.chuaTaiSo);
     expect(h).toContain("/t/x/diem-danh/1");
     expect(h).not.toContain(">0<");
-    expect(h).not.toContain(vi.hocKy.giaoVien.khongAiVang);
+    expect(h).not.toContain("gv-can");
   });
   it("không đọc được số liệu: nói một lần dưới tên học kỳ, không có <p> trong <dl>", () => {
     const h = dung([hk("t", "PUBLISHED")], [clb("1", "t"), clb("2", "t")]);
@@ -118,8 +118,12 @@ describe("GV1: nội dung trang", () => {
     expect(ds).not.toContain("<table");
   });
   it("mỗi học kỳ một câu nói đang ở đâu; lời dặn tăng chỗ chỉ một lần", () => {
-    for (const p of GIAI_DOAN.filter((g) => g !== "ARCHIVED")) expect(dung([hk("t", p)], [clb("1", "t")])).toContain((vi.hocKy.giaoVien.cho as Record<string, string>)[p]);
+    for (const p of GIAI_DOAN.filter((g) => g !== "ARCHIVED" && g !== "MONITORING")) expect(dung([hk("t", p)], [clb("1", "t")])).toContain((vi.hocKy.giaoVien.cho as Record<string, string>)[p]);
     expect(soLan(dung([hk("t", "DEMAND_REVIEW")], [clb("1", "t"), clb("2", "t")]), vi.hocKy.nhuCau.moTa)).toBe(1);
+  });
+  it("NT3: không còn dòng đếm và câu đang sinh hoạt; cảnh báo chỉ hiện khi có việc cần xem", () => {
+    const h = dung([hk("t", "MONITORING")], [clb("1", "t")], { soLieu: new Map([["1", { so_em: 18, so_buoi: 6, can_xem: 0 }]]) });
+    for (const chu of ["18 học sinh", "cảnh báo", "đang sinh hoạt trong học kỳ", "gv-so"]) expect(h).not.toContain(chu);
   });
   it("XT1: giới thiệu sau phiếu khi thiết lập, gấp cạnh phiếu ở giai đoạn sau, không có ở lưu trữ", () => {
     const gioiThieu = (c: Clb, gon: boolean) => createElement("div", { id: `gt-${c.id}`, "data-gon": String(gon) });

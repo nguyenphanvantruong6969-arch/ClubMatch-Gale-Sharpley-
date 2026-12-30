@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-30 — NT3 (web): trang giáo viên căn giữa, bỏ chữ phụ
+
+- Bỏ dòng số học sinh và số buổi, dòng không có cảnh báo, câu đang sinh hoạt. Cảnh báo vẫn hiện khi có việc cần xem. Trên điện thoại khối câu lạc bộ căn giữa.
+- Dòng báo nghỉ ghi "ngày {ngay}" thay cho "buổi {ngay}" ("buổi 1/1" đọc thành một trên một buổi). Ngày viết DD/MM/YYYY theo NM6.
+- Tệp: web/src/components/giao_vien/TrangGiaoVienView.tsx, web/src/app/globals.css, web/messages. Test: web/tests/gv1_trang_giao_vien.test.ts.
+
+## 2026-12-30 — NT2 (web): ít nút hơn, mọi nút một cỡ
+
+- Mỗi màn hình nhiều nhất một nút (nút đầy). Nút phụ và việc mở ra trở lại thành chữ bấm được, không bỏ chức năng nào.
+- Mọi nút trong thân trang cùng cỡ (14,5rem x 3,25rem), ở điện thoại và máy tính.
+- Tệp: `web/src/app/{globals,tokens}.css`, `DESIGN.md`. Kiểm thử: `web/tests/nt1_nut_gon.test.ts`.
+
 ## 2026-12-30 — NM6 (web): ngày viết DD/MM/YYYY ở mọi nơi, bỏ thêm dòng nhỏ
 - Truong đánh dấu trên ảnh: ngày phải là 02/01/2027, ô chọn ngày cũng theo ngày/tháng/năm. Ô ngày của trình duyệt viết theo ngôn ngữ của máy (12/30/2026), nên mọi biểu mẫu dùng ô mới `ONgay`:
   gõ được, tự thêm dấu gạch, bấm hình tờ lịch để chọn; máy chủ vẫn nhận dạng cũ. Áp dụng cho 15 ô ngày và ô ngày giờ.

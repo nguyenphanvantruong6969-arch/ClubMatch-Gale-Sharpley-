@@ -50,6 +50,8 @@
   /* NT1: nút thứ hai phủ màu (kiểu tinted của Apple), đậm hơn nền xám để không giống nút tắt. NM1: phủ mực, đất nung chỉ ở logo. */
   --tint:             color-mix(in oklab, var(--c-on-surface) 14%, var(--c-lowest));
   --on-tint:          var(--c-on-surface);
+  --nut-rong:         14.5rem;   /* NT2: một cỡ cho mọi nút; đủ cho nhãn dài nhất */
+  --nut-cao:          3.25rem;
   --brand:            var(--c-clay);
   --action:           var(--c-on-surface);
   --action-hover:     oklch(0.3477 0.0034 106.6);
