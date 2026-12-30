@@ -80,7 +80,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
   const hangDangChay = (g: NhomHocKy, c: Clb) => {
     const so = d.soLieu.get(c.id);
     return (
-      <li key={c.id} className="gv-hang">
+      <li key={c.id} className="gv-giua gv-hang">
         <div className="gv-dau">
           <h3>{c.name}</h3>
           <p className="nhan-manh">{d.buoi.get(c.day_id) ?? nhan.giu("giaoVien.phieu.trong")}</p>
@@ -89,12 +89,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         <LienKet className={mot ? "btn btn-primary btn-hang gv-chinh" : "link-btn gv-chinh"} href={cong(`/diem-danh/${c.id}`)}>
           {nhan.giu("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
         </LienKet>
-        {so && (
-          <p className="gv-so">
-            <span>{nhan.giu("giaoVien.tomTat", { em: so.so_em, buoi: so.so_buoi })}</span>
-            <span className={so.can_xem > 0 ? "gv-can" : undefined}>{so.can_xem > 0 ? nhan.giu("giaoVien.canXem", { n: so.can_xem }) : nhan.giu("giaoVien.khongAiVang")}</span>
-          </p>
-        )}
+        {!!so?.can_xem && <p className="gv-so"><span className="gv-can">{nhan.giu("giaoVien.canXem", { n: so.can_xem })}</span></p>}
         <div className="gv-cuoi">
           <p className="gv-lk gv-loi">
             <LienKet className="cham" href={`${cong("/danh-sach")}?hk=${g.hk.id}`}><HinhDi ten="danhSach" />{nhan.giu("giaoVien.lienKet.danhSach")}</LienKet>
@@ -158,7 +153,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
         <section key={g.hk.id} className="section" aria-labelledby={`hk-${g.hk.id}`}>
           <h2 id={`hk-${g.hk.id}`}>{g.hk.name}</h2>
           <ChangHocKy phase={g.hk.phase} t={nhan} vai="giaoVien" lop="tt-ngang" />
-          <p className="muted">{nhan.giu(`giaoVien.cho.${g.hk.phase}`)}</p>
+          {g.hk.phase !== "MONITORING" && <p className="muted">{nhan.giu(`giaoVien.cho.${g.hk.phase}`)}</p>}
           {g.nhom === "nhuCau" && g.clb.some((c) => c.capacity !== null) && <p className="muted">{nhan.giu("nhuCau.moTa")}</p>}
           {g.nhom === "dangChay" && g.clb.some((c) => !d.soLieu.get(c.id)) && <p>{nhan.giu("giaoVien.chuaTaiSo")}</p>}
           <ul className="gv-ds">{g.clb.map((c) => (g.nhom === "dangChay" ? hangDangChay(g, c) : hang(g, c)))}</ul>

@@ -977,8 +977,7 @@
         "SETUP": "Fill in the setup form before registration opens.",
         "PRECHECK": "Pre-check in progress. The setup form is still editable.",
         "PUBLISHED": "Results are published and clubs are meeting.",
-        "APPEAL": "Appeals are open and clubs keep meeting.",
-        "MONITORING": "Clubs are meeting this term."
+        "APPEAL": "Appeals are open and clubs keep meeting."
       },
       "phieu": {
         "tieuDe": "Setup form",
@@ -996,7 +995,6 @@
       },
       "diemDanh": "Take attendance",
       "canXem": "{n} to follow up",
-      "khongAiVang": "No concerns",
       "chuaTaiSo": "The numbers did not load. Reload the page.",
       "lienKet": {
         "danhSach": "Class list",
@@ -1020,8 +1018,7 @@
       "nghiBuoi": "No session on {ngay}",
       "truongNghiBuoi": "School day off on {ngay}",
       "chuaCoMoTa": "Waiting for the school to assign a club.",
-      "lichViDu": "Example: 15:30 to 17:00",
-      "tomTat": "{em, plural, one {# student} other {# students}}, {buoi, plural, one {# session} other {# sessions}} recorded"
+      "lichViDu": "Example: 15:30 to 17:00"
     },
     "loi": {
       "khong_du_quyen": "This account cannot do that yet. If you need it, contact your school admin.",

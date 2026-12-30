@@ -897,6 +897,12 @@
   .gv-lk a.cham { color: var(--text-2); } /* PC1: liên kết phụ để chữ mờ, «Điểm danh» nổi lên */
   /* CHU1 đợt 3: tên câu lạc bộ dùng hết bề ngang, số liệu và liên kết xếp dọc khi chữ phóng to. */
   @container (max-width: 28rem) { .gv-hang { grid-template-columns: minmax(0, 1fr); } .gv-hang > .gv-chinh { grid-column: 1; justify-self: start; } }
+  /* NT3 (Truong, 2026-12-30): trên điện thoại cả khối câu lạc bộ đang sinh hoạt căn giữa, một trục. */
+  @container (max-width: 28rem) {
+    .gv-giua { justify-items: center; text-align: center; }
+    .gv-giua > .gv-chinh { justify-self: center; }
+    .gv-giua .gv-lk, .gv-giua .gv-cuoi { justify-content: center; justify-items: center; }
+  }
   @container (max-width: 13.5rem) { .gv-loi { grid-template-columns: minmax(0, 1fr); } }
   /* Liên kết và phiếu đang gấp chung một hàng; phiếu mở thì xuống hàng riêng. Phiếu ít dùng nên chữ nhẹ. */
   .gv-cuoi { display: flex; flex-wrap: wrap; column-gap: var(--s-md); align-items: center; }

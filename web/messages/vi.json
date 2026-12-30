@@ -977,8 +977,7 @@
         "SETUP": "Hãy điền phiếu thiết lập trước khi mở đăng ký.",
         "PRECHECK": "Đang kiểm tra trước khi mở. Phiếu thiết lập vẫn sửa được.",
         "PUBLISHED": "Kết quả đã công bố và các câu lạc bộ đang sinh hoạt.",
-        "APPEAL": "Đang trong thời gian khiếu nại và các câu lạc bộ vẫn sinh hoạt.",
-        "MONITORING": "Các câu lạc bộ đang sinh hoạt trong học kỳ."
+        "APPEAL": "Đang trong thời gian khiếu nại và các câu lạc bộ vẫn sinh hoạt."
       },
       "phieu": {
         "tieuDe": "Phiếu thiết lập",
@@ -996,7 +995,6 @@
       },
       "diemDanh": "Điểm danh",
       "canXem": "{n} cần theo dõi",
-      "khongAiVang": "Không có cảnh báo",
       "chuaTaiSo": "Chưa tải được số liệu. Hãy tải lại trang.",
       "lienKet": {
         "danhSach": "Danh sách",
@@ -1020,8 +1018,7 @@
       "nghiBuoi": "Nghỉ buổi {ngay}",
       "truongNghiBuoi": "Nhà trường cho nghỉ buổi {ngay}",
       "chuaCoMoTa": "Chờ ban quản lý trường gán câu lạc bộ.",
-      "lichViDu": "Ví dụ: 15:30 đến 17:00",
-      "tomTat": "{em} học sinh, {buoi} buổi đã ghi"
+      "lichViDu": "Ví dụ: 15:30 đến 17:00"
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này chưa có quyền làm việc này. Nếu cần, hãy liên lạc với quản trị viên của trường.",
