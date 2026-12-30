@@ -26,7 +26,7 @@ vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => ({ email: "qt@ex
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ refresh() {} }), notFound: () => {}, redirect: () => {} }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: object) => createElement("a", p), usePathname: () => "/", useRouter: () => ({}) }));
 vi.mock("@/app/[locale]/a/[org]/hoc-ky/actions", hoa.ten("chuyenGiaiDoanAction", "datXemTruocAction", "duyetClb", "ganGiaoVien", "goGiaoVien",
-  "themBuoi", "themClb", "themVaoNhom", "tangChoAction", "datClbNhom", "boKhoiNhom", "taoNhomDuTru", "xoaBuoi", "saoChepHocKyAction", "taoHocKy", "nhacDangKyAction", "luuChuDeClb"));
+  "themBuoi", "themClb", "themVaoNhom", "tangChoAction", "datClbNhom", "boKhoiNhom", "taoNhomDuTru", "xoaBuoi", "saoChepHocKyAction", "taoHocKy", "nhacDangKyAction", "luuChuDeClb", "datHanDong"));
 vi.mock("@/app/[locale]/a/[org]/hoc-ky/[term]/phan-bo/actions", hoa.ten("chonLanXepAction", "xepThuAction"));
 
 import TrangChu from "../src/app/[locale]/a/[org]/page";
@@ -61,7 +61,7 @@ describe("GG1 trang chủ quản trị", () => {
     const h = await dung(TrangChu, { phase: "OPEN", moKhoa: true, thieu: 1 });
     const buoc = viMsg.trangChuAdmin.thuatSi.buoc;
     expect(h).toContain(buoc.moDongCong.moTa);
-    for (const k of ["taoTruong", "nhapDanhSach", "phatMa", "xepCongBo"] as const) expect(h).not.toContain(buoc[k].moTa);
+    for (const k of ["nhapDanhSach", "chuanBi", "phatMa", "xepCongBo"] as const) expect(h).not.toContain(buoc[k].moTa);
     expect(dem(h, "btn-primary")).toBe(1);
     expect(dem(ngoaiGap(h), '<th scope="row">')).toBe(6);
     expect(dem(h, '<th scope="row">')).toBe(18);
@@ -94,10 +94,10 @@ describe("GG1 trang học kỳ", () => {
   it("PRECHECK: đủ biểu mẫu; chỉ chuyển giai đoạn, duyệt và thẻ chủ đề nằm ngoài phần gấp", async () => {
     const h = await dung(HocKy, { phase: "PRECHECK", thieu: 2 });
     // xoaBuoi nằm sau bước xác nhận (XoaCoXacNhan) nên chưa có trong HTML.
-    expect(viec(h)).toEqual([...CHUNG, "boKhoiNhom", "datClbNhom", "datXemTruocAction", "duyetClb", "luuChuDeClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
+    expect(viec(h)).toEqual([...CHUNG, "boKhoiNhom", "datClbNhom", "datHanDong", "datXemTruocAction", "duyetClb", "luuChuDeClb", "taoNhomDuTru", "themBuoi", "themClb", "themVaoNhom"].sort());
     const thay = ngoaiGap(h);
     // BT17: chủ đề không còn gấp; mỗi câu lạc bộ một thẻ ở cuối trang, nút lưu là nút phụ.
-    expect(viec(thay)).toEqual(["chuyenGiaiDoanAction", "duyetClb", "luuChuDeClb"]);
+    expect(viec(thay)).toEqual(["chuyenGiaiDoanAction", "datHanDong", "duyetClb", "luuChuDeClb"]);
     expect(dem(thay, "btn-primary")).toBe(1);
     expect(thay).toContain("3 câu lạc bộ chờ duyệt.");
     expect(thay).toContain("2 câu lạc bộ chưa gán giáo viên.");

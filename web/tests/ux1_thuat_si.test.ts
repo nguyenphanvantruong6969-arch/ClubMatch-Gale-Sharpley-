@@ -6,14 +6,14 @@ import { buocThuatSi, phanTramBuoc, phanTramTheoLop } from "../src/lib/trang_chu
 const tt = (d: Parameters<typeof buocThuatSi>[0]) => buocThuatSi(d).map((b) => `${b.ma}:${b.trangThai}`).join(" ");
 
 describe("UX1 thuật sĩ 5 bước", () => {
-  it("trường mới: chỉ bước 1 xong, bước 2 đang làm", () => {
+  it("trường mới: chưa bước nào xong, bước 1 đang làm", () => {
     expect(tt({ coDanhSach: false, coMa: false, phase: null })).toBe(
-      "taoTruong:xong nhapDanhSach:dang phatMa:chua moDongCong:chua xepCongBo:chua");
-    expect(phanTramBuoc(buocThuatSi({ coDanhSach: false, coMa: false, phase: null }))).toBe(20);
+      "nhapDanhSach:dang chuanBi:chua phatMa:chua moDongCong:chua xepCongBo:chua");
+    expect(phanTramBuoc(buocThuatSi({ coDanhSach: false, coMa: false, phase: null }))).toBe(0);
   });
 
   it("đọc lỗi (null) coi như chưa xong", () => {
-    expect(buocThuatSi({ coDanhSach: null, coMa: null, phase: null })[1].trangThai).toBe("dang");
+    expect(buocThuatSi({ coDanhSach: null, coMa: null, phase: null })[0].trangThai).toBe("dang");
   });
 
   it("cổng đang mở: bước 4 đang làm; đóng cổng thì sang bước 5; công bố thì xong hết", () => {
@@ -27,7 +27,7 @@ describe("UX1 thuật sĩ 5 bước", () => {
 
   it("làm lệch thứ tự: bước sau đã xong vẫn tính xong, bước đang làm là bước đầu tiên chưa xong", () => {
     expect(tt({ coDanhSach: false, coMa: true, phase: "PUBLISHED" })).toBe(
-      "taoTruong:xong nhapDanhSach:dang phatMa:xong moDongCong:xong xepCongBo:xong");
+      "nhapDanhSach:dang chuanBi:xong phatMa:xong moDongCong:xong xepCongBo:xong");
   });
 
   it("% đã nộp theo lớp: lớp chậm nhất lên đầu, bỏ lớp rỗng", () => {

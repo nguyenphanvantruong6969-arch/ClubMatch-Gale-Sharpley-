@@ -62,7 +62,7 @@ export function viecTiepTheo(d: DauVaoViec): Viec[] {
 
 /* ------------------------------------------------------------------ UX1: thuật sĩ 5 bước của trang chủ quản trị */
 
-export const BUOC = ["taoTruong", "nhapDanhSach", "phatMa", "moDongCong", "xepCongBo"] as const;
+export const BUOC = ["nhapDanhSach", "chuanBi", "phatMa", "moDongCong", "xepCongBo"] as const;
 export type MaBuoc = (typeof BUOC)[number];
 export type TrangThaiBuoc = "xong" | "dang" | "chua";
 export interface BuocThuatSi { ma: MaBuoc; trangThai: TrangThaiBuoc }
@@ -79,14 +79,14 @@ export interface DauVaoThuatSi {
 const tu = (g: GiaiDoan | null, moc: GiaiDoan) => g !== null && GIAI_DOAN.indexOf(g) >= GIAI_DOAN.indexOf(moc);
 
 /**
- * Năm bước: Tạo trường (luôn xong: đang ở trang chủ của trường) → Nhập danh sách → Phát mã → Mở/đóng cổng (xong khi học kỳ đã qua
+ * Năm bước: Nhập danh sách → Chuẩn bị học kỳ (buổi, câu lạc bộ, giáo viên; xong từ PRECHECK) → Phát mã → Mở/đóng cổng (xong khi học kỳ đã qua
  * OPEN, tức CLOSED trở đi) → Xếp và công bố (xong khi PUBLISHED trở đi). Bước "đang" là bước đầu tiên chưa xong; các bước sau nó là "chưa"
  * dù có thể đã làm trước (vd. mở cổng trước khi nhập danh sách vẫn được tính xong).
  */
 export function buocThuatSi(d: DauVaoThuatSi): BuocThuatSi[] {
   const xong: Record<MaBuoc, boolean> = {
-    taoTruong: true,
     nhapDanhSach: d.coDanhSach === true,
+    chuanBi: tu(d.phase, "PRECHECK"),
     phatMa: d.coMa === true,
     moDongCong: tu(d.phase, "CLOSED"),
     xepCongBo: tu(d.phase, "PUBLISHED"),

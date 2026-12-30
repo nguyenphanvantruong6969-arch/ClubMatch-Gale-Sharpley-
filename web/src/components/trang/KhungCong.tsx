@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import BangChiDoc from "@/components/BangChiDoc";
+import DoiVai from "@/components/trang/DoiVai";
 import CanhPhienKhiDaVao from "@/components/CanhPhienKhiDaVao";
 import ChuongThongBao from "@/components/thong_bao/ChuongThongBao";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
@@ -25,6 +26,7 @@ export default function KhungCong({ locale, cong, khoa, ben, children }: { local
       <DaDongY locale={locale as Locale}>
         <CanhPhienKhiDaVao />
         <BangChiDoc locale={locale} />
+        <DoiVai locale={locale} />
         <Suspense fallback={<ChoChuong />}><ChuongThongBao locale={locale} /></Suspense>
         {children}
       </DaDongY>

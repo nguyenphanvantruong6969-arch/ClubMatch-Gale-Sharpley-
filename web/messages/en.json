@@ -32,8 +32,7 @@
     "qtThanhVien": "Members",
     "qtNhatKy": "Log",
     "qtThoaThuan": "Agreement",
-    "qtPasskey": "Two-step",
-    "signUp": "Sign up"
+    "qtPasskey": "Two-step"
   },
   "lang": {
     "label": "Language",
@@ -920,7 +919,11 @@
       "daDongPhien": "Ended {so} sign-in sessions.",
       "daLuuChuDe": "Icons saved.",
       "nhomTheoDoi": "Tracking",
-      "nhomThietLap": "Setup"
+      "nhomThietLap": "Setup",
+      "hanDong": "Registration deadline",
+      "hanDongHint": "Vietnam time, at least 5 days after opening. Leave empty for no deadline.",
+      "hanDongLuu": "Save deadline",
+      "daLuuHan": "Registration deadline saved."
     },
     "giaiDoan": {
       "SETUP": "Setup",
@@ -1239,7 +1242,9 @@
       "phien_khong_dong_duoc": "This person also belongs to another school or runs the system, so their sessions cannot be ended from this page.",
       "can_buoc_hai": "Confirm with a passkey to continue.",
       "can_dang_nhap_lai": "Needs a sign-in within {phut} minutes. Sign in again.",
-      "gan_can_dang_nhap_lai": "This sign-in is more than 15 minutes old. To link Google, sign out and sign in again with the code on the slip."
+      "gan_can_dang_nhap_lai": "This sign-in is more than 15 minutes old. To link Google, sign out and sign in again with the code on the slip.",
+      "han_dong_qua_gan": "The deadline must be at least 5 days after opening. Choose a later time.",
+      "het_han_dang_ky": "The deadline has passed, so the form can no longer change."
     },
     "tienDo": {
       "tieuDe": "Registration progress",
@@ -1799,7 +1804,8 @@
       "tieuDe": "Activities",
       "suKien": "Events",
       "hoSo": "Participation record",
-      "banCanSu": "Club officers"
+      "banCanSu": "Club officers",
+      "phuHuynh": "Parents"
     },
     "clbCuaBan": {
       "tieuDe": "Clubs",
@@ -1932,10 +1938,7 @@
     },
     "doiEmail": "Change email or resend the code",
     "emailViDu": "Example: name@school.edu.vn",
-    "moi": {
-      "title": "Sign up",
-      "lede": "Enter an email to get a 6-digit code. The account is created once the code is confirmed."
-    }
+    "trangPhuHuynh": "Parent page"
   },
   "errors": {
     "auth": {
@@ -2027,15 +2030,15 @@
         "chua": "Not started"
       },
       "buoc": {
-        "taoTruong": {
-          "ten": "Create the school",
-          "moTa": "The school is on ClubMatch.",
-          "nut": "Open members"
-        },
         "nhapDanhSach": {
           "ten": "Import the student list",
           "moTa": "Email, name, class and student code.",
           "nut": "Import the list"
+        },
+        "chuanBi": {
+          "ten": "Set up the term",
+          "moTa": "Add session days, clubs and teachers.",
+          "nut": "Open the term page"
         },
         "phatMa": {
           "ten": "Give students their codes",
@@ -2044,7 +2047,7 @@
         },
         "moDongCong": {
           "ten": "Open and close registration",
-          "moTa": "Open, monitor, then close at the deadline.",
+          "moTa": "Sign the agreement, open registration, follow it and close it.",
           "nut": "Open the term"
         },
         "xepCongBo": {
@@ -2062,7 +2065,8 @@
         "chuaXepLop": "No class yet",
         "them": "{n, plural, one {# more class} other {# more classes}}"
       },
-      "nhomTruong": "School"
+      "nhomTruong": "School",
+      "xemCong": "View registration"
     },
     "xoaTt": "erased after 30 days",
     "moKhoaTt": "{n, plural, one {# time} other {# times}}",
@@ -2102,7 +2106,7 @@
     "buocCuoi": "Step {b} of {tong}",
     "chon": {
       "tieuDe": "Choose clubs",
-      "goiY": "Choose clubs you really like, not by how many others choose.",
+      "goiY": "Choose the clubs you really like.",
       "toiDa": "Up to {toiDa} clubs",
       "khongCo": "No clubs in this session yet.",
       "daChon": "Chosen",
@@ -2113,10 +2117,9 @@
       "nhayBuoi": "Jump to day"
     },
     "cho": {
-      "dem": "{n} chose / {cho} seats",
-      "nhan": "{n} students chose this club for {cho} seats",
       "dong": "Popular",
-      "tuDo": "Always has room."
+      "tuDo": "Always has room.",
+      "soCho": "{cho} seats"
     },
     "chiTiet": {
       "mo": "Details",
@@ -2950,7 +2953,8 @@
     },
     "viSaoCaoHon": "Why higher choices did not work out:",
     "viSaoChuaVao": "Why none of the choices worked out:",
-    "lucCongBo": "Published result"
+    "lucCongBo": "Published result",
+    "viSaoLucCongBo": "Reasons for the result as published:"
   },
   "danhSach": {
     "tieuDe": "Club lists",
@@ -4176,7 +4180,9 @@
     "dangNhapEmail": "Choose another way to sign in",
     "hienMa": "Show code",
     "anMa": "Hide code",
-    "thieuMa": "Type the whole code first: {n}/{tong} characters so far."
+    "thieuMa": "Type the whole code first: {n}/{tong} characters so far.",
+    "laMaMoi": "This is a school invite code. Join the school here.",
+    "laMaPhuHuynh": "This is a parent code. Enter it on the parent page."
   },
   "ganTaiKhoan": {
     "tieuDe": "Skip the code next time",
@@ -4838,5 +4844,12 @@
         }
       ]
     }
+  },
+  "doiVai": {
+    "nhan": "Switch page",
+    "a": "Admin page",
+    "t": "Teacher page",
+    "s": "Student page",
+    "ph": "Parent page"
   }
 }

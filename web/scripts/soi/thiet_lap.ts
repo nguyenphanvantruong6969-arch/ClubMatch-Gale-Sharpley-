@@ -17,6 +17,7 @@ vi.mock("@/lib/auth/phien", () => ({ layPhien: async () => ({ rest: kho().rest, 
 vi.mock("@/lib/auth/vua_dang_nhap", () => ({ chanPhienCu: async () => null }));
 vi.mock("@/lib/dong_y/chan", () => ({ chanChuaDongY: async () => {} }));
 vi.mock("@/lib/auth/guard", () => ({ requirePortal: async () => {} }));
+vi.mock("@/lib/auth/session", () => ({ currentUser: async () => null }));
 
 const dinhTuyen = () => ({ push() {}, replace() {}, refresh() {}, back() {}, prefetch() {} });
 /** Trang tự chuyển hướng hay báo không tìm thấy thì cảnh sai: dừng và nói rõ. */

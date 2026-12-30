@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-30 — LG1 đến LG10 (web): rà lại luồng người dùng
+
+- LG1: hạn đóng đăng ký đặt được ở trang học kỳ (ít nhất 5 ngày sau khi mở) và máy chủ từ chối thay đổi phiếu sau hạn, cả khi ghi thẳng qua Data API. Quá hạn thì trang học sinh hiện "đã đóng". Migration `20261231150000_lg1_han_dong.sql` (chưa chạy trên Neon chính).
+- LG2: khi cổng đang mở, trang học sinh vẫn có lối tới Phụ huynh, Sự kiện, Hồ sơ tham gia, Ban cán sự.
+- LG3: người có nhiều vai có liên kết chuyển trang; trang đăng xuất có lối sang trang phụ huynh.
+- LG4: sau khi đổi chỗ, lý do được ghi rõ là của kết quả lúc công bố; số bốc thăm không lặp.
+- LG5: đăng nhập xong quay lại đúng trang; máy từng vào bằng mã thì được đưa tới trang nhập mã.
+- LG6, LG7: nút "Xem cổng đăng ký" khi cổng đã mở; năm bước có "Chuẩn bị học kỳ" thay cho "Tạo trường".
+- LG8: bỏ nút và mục "Đăng ký" (cùng một biểu mẫu với đăng nhập).
+- LG9: ô mã cá nhân nhận ra mã mời (10 ký tự) và mã phụ huynh (8 ký tự) và chỉ đường.
+- LG10: trang chọn câu lạc bộ chỉ hiện số chỗ, không hiện số người đang chọn.
+- Kiểm thử: `tests/test_lg1_han_dong.py`, `web/tests/lg_luong.test.ts` (mới); `gg1_a`, `px9_trang_chu`, `ux1_thuat_si` theo thiết kế mới.
+
 ## 2026-12-30 — NH6 (web): tiến độ là một đường thẳng có tick
 
 - Theo Truong: mọi chỗ nói về tiến độ được vẽ thành một đường nối các mốc, tick xanh cho mốc đã xong, chấm cam cho mốc hiện tại, kèm việc cần làm.

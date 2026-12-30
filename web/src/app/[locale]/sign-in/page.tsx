@@ -9,7 +9,8 @@ import { currentUser } from "@/lib/auth/session";
 import { privateMetadata } from "@/lib/seo";
 import SignInForm from "@/components/SignInForm";
 import NhanDanhSach from "@/components/auth/NhanDanhSach";
-import PortalTabs from "@/components/PortalTabs";
+import { duongQuayLai } from "@/lib/portal/quay_lai";
+import { redirect as nextRedirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { chuanHoaMaMoi, docMaNho } from "@/lib/thanh_vien/du_lieu";
 
@@ -33,36 +34,29 @@ export default async function Page({
   const tu = typeof sp.tu === "string" ? sp.tu : undefined;
 
   const user = await currentUser();
+  const ve = duongQuayLai(sp.ve);
   // PK1: phiên chưa qua bước hai thì CSDL chưa cho đọc trường nào; đừng báo "chưa thuộc trường".
   if (user?.canBuocHai) redirect({ href: "/confirm", locale });
   // B9 + AV1: còn mã mời đã nhớ thì sang trang Tham gia (trang đó điền sẵn và bỏ cookie), kể cả khi đã có cổng.
   if (user && chuanHoaMaMoi(docMaNho(await cookies()) ?? "")) redirect({ href: "/join", locale });
   const portal = user?.portal;
+  if (portal && ve) nextRedirect(ve); // cổng không có quyền thì requirePortal đưa về cổng của người đó
   if (portal) {
     redirect({ href: "org" in portal ? { pathname: portal.route, params: { org: portal.org } } : portal.route, locale });
   }
-  const dangKy = sp.che === "dang-ky";
   // A7 + AV1: chưa thuộc trường nào thì gửi biểu mẫu nhận danh sách (POST), mỗi lần đăng nhập một lượt.
-  return <Body nhan={!!user && da_nhan !== "1"} locale={locale as Locale} signedInEmail={user?.email ?? null} loi={auth_error === "khac_cach" ? "khac_cach" : auth_error === "1" ? "chung" : null} coMicrosoft={nhaDangBat().includes("microsoft")} tu={tu && Object.hasOwn(DICH, tu) ? (tu as Tu) : null} dangKy={dangKy} />;
+  return <Body nhan={!!user && da_nhan !== "1"} locale={locale as Locale} signedInEmail={user?.email ?? null} loi={auth_error === "khac_cach" ? "khac_cach" : auth_error === "1" ? "chung" : null} coMicrosoft={nhaDangBat().includes("microsoft")} tu={tu && Object.hasOwn(DICH, tu) ? (tu as Tu) : null} ve={ve} />;
 }
 
-function Body({ nhan, locale, signedInEmail, loi, coMicrosoft, tu, dangKy }: { nhan: boolean; locale: Locale; signedInEmail: string | null; loi: "chung" | "khac_cach" | null; coMicrosoft: boolean; tu: Tu | null; dangKy: boolean }) {
-  const t = useTranslations("auth"), n = useTranslations("nav");
+function Body({ nhan, locale, signedInEmail, loi, coMicrosoft, tu, ve }: { nhan: boolean; locale: Locale; signedInEmail: string | null; loi: "chung" | "khac_cach" | null; coMicrosoft: boolean; tu: Tu | null; ve: string | null }) {
+  const t = useTranslations("auth");
   // Bị chuyển tới từ một trang cần đăng nhập thì quay lại đúng trang đó; không thì trang này đưa về cổng theo vai.
-  const next = getPathname({ href: tu ? DICH[tu] : "/sign-in", locale });
-  // TD3: chưa đăng nhập thì có hai mục Đăng nhập / Đăng ký. Cùng một biểu mẫu: tài khoản được tạo ở lần xác nhận đầu tiên.
-  const moi = dangKy && !signedInEmail;
+  const next = ve ?? getPathname({ href: tu ? DICH[tu] : "/sign-in", locale });
   return (
     <div className="wrap page auth-page">
-      {!signedInEmail && (
-        <PortalTabs nhanVung={t("title")} muc={[
-          { href: getPathname({ href: "/sign-in", locale }), nhan: n.giu("signIn"), hienTai: !moi },
-          { href: `${getPathname({ href: "/sign-in", locale })}?che=dang-ky`, nhan: n.giu("signUp"), hienTai: moi },
-        ]} />
-      )}
       <div className="page-head">
-        <h1>{t.giu(moi ? "moi.title" : "title")}</h1>
-        <p className="lede">{t.giu(moi ? "moi.lede" : coMicrosoft ? "ledeMicrosoft" : "lede")}</p>
+        <h1>{t.giu("title")}</h1>
+        <p className="lede">{t.giu(coMicrosoft ? "ledeMicrosoft" : "lede")}</p>
       </div>
       {tu && !signedInEmail && <p role="status">{t.giu(`tu.${tu}`)}</p>}
       {signedInEmail ? (

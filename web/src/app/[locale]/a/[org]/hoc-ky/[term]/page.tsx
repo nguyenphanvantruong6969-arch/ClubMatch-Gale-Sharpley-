@@ -23,11 +23,12 @@ import { CHU_DE, docChuDe, goiYChuDe } from "@/lib/xem_truoc/chu_de";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
 import {
-  chuyenGiaiDoanAction, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, datClbNhom, boKhoiNhom, luuChuDeClb, xoaBuoi,
+  chuyenGiaiDoanAction, datHanDong, datXemTruocAction, duyetClb, ganGiaoVien, goGiaoVien, themBuoi, themClb, themVaoNhom, tangChoAction, taoNhomDuTru, datClbNhom, boKhoiNhom, luuChuDeClb, xoaBuoi,
 } from "../actions";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import type { Locale } from "@/i18n/config";
 
+import { hanRaO } from "@/lib/hoc_ky/han_dong";
 export const dynamic = "force-dynamic";
 
 /** Thứ trong tuần theo ISO: 1 là Thứ Hai, 7 là Chủ nhật. */
@@ -148,6 +149,17 @@ export default async function Page({ params, searchParams }: {
                   <p><LienKet href={hrefCong(locale, `/a/${org}/thoa-thuan-du-lieu`)}>{t.giu("chiTiet.moThoaThuan")} →</LienKet></p>
                 )}
               </>
+            )}
+            {["SETUP", "PRECHECK", "OPEN"].includes(hocKy.phase) && (
+              <form action={datHanDong} className="form-grid">
+                {hidden()}
+                <div className="field">
+                  <label htmlFor="han">{t.giu("chiTiet.hanDong")}</label>
+                  <input id="han" name="han" type="datetime-local" defaultValue={hanRaO(hocKy.closes_at)} />
+                  <span className="hint">{t.giu("chiTiet.hanDongHint")}</span>
+                </div>
+                <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chiTiet.hanDongLuu")}</NutGui></div>
+              </form>
             )}
             <div className="row-actions">
               {tien && (

@@ -58,14 +58,11 @@ export default function TaiKhoanNav({ kieu, khach }: { kieu: "dau" | "menu" | "h
     );
   }
   if (!tt.dangNhap) {
-    // PX9: đầu trang luôn hiện nút Đăng nhập ở mọi bề rộng. TD3: thêm Đăng ký; màn hẹp thì Đăng ký nằm trong menu.
-    const dangKy = <Link href={{ pathname: "/sign-in", query: { che: "dang-ky" } }} className={kieu === "dau" ? "btn btn-secondary cd-rong" : "btn btn-secondary"}><ChuCoDinh khoa="signUp" /></Link>;
-    if (kieu === "menu") return <div className={lop}>{dangKy}</div>;
-    if (pathname === "/sign-in") return null;
+    // PX9: đầu trang luôn hiện nút Đăng nhập ở mọi bề rộng. LG8: tài khoản được tạo ở lần đăng nhập đầu, nên không có nút Đăng ký.
+    if (kieu === "menu" || pathname === "/sign-in") return null;
     return (
       <div className={lop}>
         <Link href="/sign-in" className="btn btn-secondary"><ChuCoDinh khoa="signIn" /></Link>
-        {dangKy}
       </div>
     );
   }

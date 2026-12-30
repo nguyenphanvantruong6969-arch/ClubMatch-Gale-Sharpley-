@@ -14,6 +14,7 @@ import { docPepper } from "@/lib/ma_ca_nhan/phat";
 import { bamMatKhauBetterAuth } from "@/lib/ma_ca_nhan/mat_khau";
 import { vaoBangMaFlow, type KetQuaVao } from "@/lib/ma_ca_nhan/vao";
 import { hrefCong } from "@/lib/portal/dieu_huong";
+import { duongQuayLai } from "@/lib/portal/quay_lai";
 
 
 type Neon = { signIn: { email(a: { email: string; password: string }): Promise<{ error: { status?: number; code?: string; message?: string } | null }> } };
@@ -69,5 +70,7 @@ export async function vaoBangMa(_prev: ActionResult<KetQuaVao> | null, fd: FormD
   }
   if (kq.data.lan_dau_ma) store.set(COOKIE_GOI_Y_GAN, "1", { httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 3600 });
   if (kq.data.vai === "student") store.set(COOKIE_SU_KIEN_VAO, "1", { httpOnly: false, secure: true, sameSite: "lax", path: "/", maxAge: 600 });
-  redirect(hrefCong(locale, `/${kq.data.vai === "student" ? "s" : "t"}/${kq.data.org}`));
+  const goc = hrefCong(locale, `/${kq.data.vai === "student" ? "s" : "t"}/${kq.data.org}`);
+  const ve = duongQuayLai(fd.get("ve"));
+  redirect(ve && (ve === goc || ve.startsWith(`${goc}/`)) ? ve : goc);
 }

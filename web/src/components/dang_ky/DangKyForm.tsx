@@ -234,8 +234,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
                               <span>{tl.giu(`loai.${c.type}` as never)}{c.type === "FREE" ? "." : m.coChiTieu ? "," : ""}</span>
                               {c.type === "FREE" && <span>{t.giu("cho.tuDo")}</span>}
                               {m.coChiTieu && (
-                                <span className="seat" aria-label={t("cho.nhan", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 })}>
-                                  <span className="seat-text">{t.ghep((t) => t("cho.dem", { n: cho[c.id]?.chosen ?? 0, cho: cho[c.id]?.capacity ?? 0 }))}</span>
+                                <span className="seat">
+                                  <span className="seat-text">{t.ghep((t) => t("cho.soCho", { cho: cho[c.id]?.capacity ?? 0 }))}</span>
                                 </span>
                               )}
                             </span>

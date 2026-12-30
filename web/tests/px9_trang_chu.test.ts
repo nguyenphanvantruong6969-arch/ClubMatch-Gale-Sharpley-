@@ -11,15 +11,15 @@ const trang = doc("src/app/[locale]/page.tsx");
 const chayThu = doc("src/app/[locale]/demo/page.tsx");
 
 describe("PX9: lối đăng nhập rõ ràng", () => {
-  it("TD3: phần mở đầu chỉ một nút vào bằng mã; đăng nhập và đăng ký ở đầu trang", () => {
+  it("TD3: phần mở đầu chỉ một nút vào bằng mã; đăng nhập ở đầu trang (LG8: không còn Đăng ký)", () => {
     const hero = trang.slice(trang.indexOf('className="hero"'), trang.indexOf("<VaiTro />"));
     expect(hero).toContain('<TaiKhoanNav kieu="hero" khach={<Link href="/vao" className="btn btn-primary">');
     expect(trang.match(/<Link /g)).toHaveLength(1);
     const dau = doc("src/components/TaiKhoanNav.tsx");
     expect(dau).toContain('<Link href="/sign-in" className="btn btn-secondary">');
-    expect(dau).toContain('query: { che: "dang-ky" }');
+    expect(dau).not.toContain("dang-ky");
     const vao = doc("src/app/[locale]/sign-in/page.tsx");
-    expect(vao).toContain("<PortalTabs");
+    expect(vao).not.toContain("<PortalTabs");
     expect(vao).toContain('<Link href="/register-school">');
   });
   it("nút tài khoản ở đầu trang hiện ở mọi bề rộng; sáng / đêm và ngôn ngữ vẫn có trong menu màn hẹp", () => {
