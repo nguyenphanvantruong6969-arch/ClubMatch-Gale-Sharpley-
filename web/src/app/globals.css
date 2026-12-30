@@ -720,14 +720,20 @@
   .phase-phu { font-size: var(--fs-label); font-weight: 500; color: var(--text-2); }
   [data-state="miss"] .phase-phu { font-weight: 700; color: var(--text); }
   /* Đường nằm ngang: trang giáo viên, và trang học sinh khi không đủ chỗ bên phải. */
-  .vach-buoc { display: inline-flex; align-items: center; margin-inline-end: var(--s-xs); vertical-align: -0.2em; }
+  .vach-buoc { display: inline-flex; align-items: center; }
+  /* Số bước đứng giữa «Quay lại» và nút đi tiếp; điện thoại xếp vạch trên chữ để thanh không cao thêm. */
+  .action-bar > .bar-buoc { display: flex; align-items: center; gap: var(--s-xs); margin: 0 auto; color: var(--text-2); font-size: var(--fs-label); white-space: nowrap; }
+  @media (max-width: 39.99rem) { .action-bar > .bar-buoc { flex-direction: column; gap: var(--s-2xs); line-height: 1.2; } }
+  /* Máy rất hẹp (320px): chỉ giữ ba dấu để nút đi tiếp không rớt dòng; chữ vẫn đọc được bằng trình đọc màn hình. */
+  @media (max-width: 22rem) {
+    .action-bar > .bar-buoc > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .bar-buoc .vach-buoc > span + span::before { inline-size: 0.375rem; }
+  }
   .vach-buoc .moc { inline-size: 1rem; block-size: 1rem; }
   .vach-buoc .moc svg { inline-size: 0.75rem; block-size: 0.75rem; }
   .vach-buoc > span { display: inline-flex; align-items: center; }
   .vach-buoc > span + span::before { content: ""; inline-size: 0.875rem; block-size: 2px; background: var(--border); }
   .vach-buoc > span[data-state="done"] + span::before { background: var(--ok); }
-  /* Điện thoại, bước chọn: câu lạc bộ đầu tiên phải nằm trên thanh hành động, nên vạch không chiếm thêm một dòng. */
-  @media (max-width: 39.99rem) { .reg-td-chon + p > .vach-buoc { display: none; } }
   .phase-bar:is(.tt-ngang, .tt-ben) { grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); margin-block: var(--s-xs) var(--s-sm); }
   :is(.tt-ngang, .tt-ben) > .phase-step { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; padding-inline: 0.125rem; background: none; text-align: center; font-size: var(--fs-label); }
   :is(.tt-ngang, .tt-ben) > .phase-step > * { grid-column: 1; }

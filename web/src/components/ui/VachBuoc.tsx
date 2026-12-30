@@ -1,6 +1,6 @@
 import MocTienDo from "@/components/ui/MocTienDo";
 
-/** NH6: các bước của phiếu trên một vạch ngắn, đứng cùng dòng với chữ «Bước 1 trên 3» nên không đẩy câu lạc bộ xuống. */
+/** NH6: các bước của phiếu trên một vạch ngắn, ở thanh nút cạnh chữ «Bước 1 trên 3». */
 export default function VachBuoc({ b, tong }: { b: number; tong: number }) {
   return (
     <span className="vach-buoc" aria-hidden="true">

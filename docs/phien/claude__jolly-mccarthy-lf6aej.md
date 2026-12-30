@@ -18,9 +18,9 @@ stopping to ask. Temporary item codes NH1 to NH4.
 - [ ] Truong reviews and says whether to merge (not merged; do not merge without Truong's word)
 
 ## Current state
-- NH1 to NH6 are on PR #305. NH6 (Truong, 2026-12-30): every "progress" wording is a connected line with ticks (`TienTrinh`, `VachBuoc`, five-step admin list).
-- Local after NH6: `npm test` 2409 pass, lint and typecheck clean, `next build`, so-khung-cho 126/126, kiem-phong-chu 0, kiem-dung-yen 0 shifts, kiem-lan-bam ok, kiem-trang-cong one known env failure.
-- Waiting for: CI; merge yes/no; hide seat counts yes/no.
+- NH1 to NH6 are on PR #305. Last change: the three-step bar of the registration form moved into the bottom button bar.
+- Truong (2026-12-30): "Xong thì merge" = merge PR #305 into main once CI is green on the latest head.
+- Local: `npm test` 2410 pass, lint, typecheck, build, so-khung-cho 126/126, kiem-phong-chu 0, kiem-dung-yen 0, kiem-lan-bam ok, kiem-trang-cong one known env failure, kiem_nhanh 7/7.
 
 ## Decisions and gotchas
 - Wording (Truong, 2026-12-29): short but gentle; use "liên lạc với", never "hỏi" / "báo"; no clipped orders. No "vui lòng" or "please" (test).
@@ -41,10 +41,8 @@ stopping to ask. Temporary item codes NH1 to NH4.
 - Screenshots of every page with fake data: `SOI_OUT=<dir> npx vitest run --config scripts/soi/vitest.config.ts && node scripts/soi/chup.mjs <dir>` after `next build`.
 
 ## Next steps
-1. On PR events: check CI on the current head, fix real failures (merge main if conflicting; no rebase).
-2. Merge PR #305 only when Truong says so.
-3. If Truong asks to hide seat counts (FA_DAA_VISION.md section 4.3), do it here; until then keep them.
-4. If Truong comments on a screen, fix it on this branch.
+1. On the CI event for the latest head: if green and mergeable, merge PR #305 (Truong asked). Fix real failures first.
+2. After merge: check main's CI and report; unsubscribe from the PR.
 
 ## Files touched
 - web/src/app/{globals,ui,motion,tokens}.css: NH1, NH3, NH4 styles
@@ -64,3 +62,4 @@ stopping to ask. Temporary item codes NH1 to NH4.
 | 2026-12-30 | Sonnet | Laptop before/after pictures; fixed glued attendance facts; handoff | waiting on Truong |
 | 2026-12-30 | Sonnet | NH5: soft edge between the white sheet and the pink canvas | pushed to PR #305 |
 | 2026-12-30 | Sonnet | NH6: progress as a line with ticks | pushed to PR #305 |
+| 2026-12-30 | Sonnet | Step bar moved to the button bar; Truong asked to merge when done | waiting for CI |

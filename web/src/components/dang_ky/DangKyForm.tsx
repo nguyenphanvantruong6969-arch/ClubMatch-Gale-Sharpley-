@@ -198,8 +198,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "chon" && (
         <section aria-labelledby="buoc-tieu-de" className="reg-step">
           <h2 id="buoc-tieu-de" className="reg-td-chon">{t.giu("chon.tieuDe")}</h2>
-          {/* BT12: số bước và lời dặn chung một đoạn, để câu lạc bộ đầu tiên nằm trong màn hình điện thoại. Lời dặn đứng cạnh số người chọn. */}
-          <p className="muted"><VachBuoc {...soBuoc} />{t.doan((t) => <>{t("buocCuoi", soBuoc)}. {t("chon.goiY")}</>)}</p>
+          {/* BT12: lời dặn đứng cạnh số người chọn. NH6: số bước nằm ở thanh nút, để câu lạc bộ đầu tiên lên cao trên điện thoại. */}
+          <p className="muted">{t.giu("chon.goiY")}</p>
           {ngay.length > 1 && (
             <nav className="reg-ngay" aria-label={t("chon.nhayBuoi")}>
               {ngay.map((d) => (
@@ -256,7 +256,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xep" && (
         <section aria-labelledby="xep-tieu-de" className="reg-step">
           <h2 id="xep-tieu-de">{t.giu("xep.tieuDe")}</h2>
-          <p><VachBuoc {...soBuoc} />{t.doan((t) => <><strong>{t("buocCuoi", soBuoc)}.</strong> <span className="muted">{t("xep.goiY")}</span></>)}</p>
+          <p className="muted">{t.giu("xep.goiY")}</p>
           {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
           {ngay.some((d) => phieu[d.id].thuTu.length > 1) && (
             <p className="notice notice-info">{t.doan((t) => <>{t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link></>)}</p>
@@ -272,8 +272,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t.giu("xem.tieuDe")}</h2>
-          {/* BT12 (L23): tổng số bước tính cả bước xem lại, vì bước này có nút riêng. */}
-          <p className="muted"><VachBuoc {...soBuoc} />{t.giu("buocCuoi", soBuoc)}</p>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (
@@ -325,6 +323,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
           <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
         </div>
         <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc({ kieu: truoc })}>{t.giu("quayLai")}</button>
+        {/* NH6 (Truong, 2026-12-30): vạch bước đứng ngay chỗ bấm sang bước tiếp theo. BT12 (L23): tổng số bước tính cả bước xem lại. */}
+        <p className="bar-buoc"><VachBuoc {...soBuoc} /><span>{t.giu("buocCuoi", soBuoc)}</span></p>
         {sau ? (
           <Button aria-disabled={canChon} aria-describedby={canChon ? "can-chon" : undefined} onClick={() => (canChon ? nhinToi(thieu[0].id) : setBuoc({ kieu: sau }))}>{t.giu("tiep")}</Button>
         ) : (

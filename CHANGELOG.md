@@ -3,7 +3,7 @@
 ## 2026-12-30 — NH6 (web): tiến độ là một đường thẳng có tick
 
 - Theo Truong: mọi chỗ nói về tiến độ được vẽ thành một đường nối các mốc, tick xanh cho mốc đã xong, chấm cam cho mốc hiện tại, kèm việc cần làm.
-- Trang học kỳ của quản trị: mười giai đoạn đứng cột phải, luôn mở. Trang chủ quản trị: năm bước nối bằng đường, bỏ thanh phần trăm và nhãn chữ. Học sinh: bốn chặng (bên phải từ 75rem). Giáo viên: năm chặng dưới tên học kỳ. Phiếu đăng ký: vạch ba bước.
+- Trang học kỳ của quản trị: mười giai đoạn đứng cột phải, luôn mở. Trang chủ quản trị: năm bước nối bằng đường, bỏ thanh phần trăm và nhãn chữ. Học sinh: bốn chặng (bên phải từ 75rem). Giáo viên: năm chặng dưới tên học kỳ. Phiếu đăng ký: vạch ba bước và số bước nằm ở thanh nút, giữa «Quay lại» và nút đi tiếp.
 - Không đổi dữ liệu hay luật chuyển giai đoạn. Tệp: `web/src/components/ui/{TienTrinh,MocTienDo,VachBuoc}.tsx`, `components/hoc_ky/{PhaseBar,ChangHocKy}.tsx`, `lib/hoc_ky/chang.ts`, các trang `s/[org]`, `a/[org]`, `a/[org]/hoc-ky/[term]`, `TrangGiaoVienView`, `DangKyForm`, `globals.css`, `messages/{vi,en}.json`, `hinh_trang.ts` (sinh lại).
 - Kiểm thử: `web/tests/nh6_tien_trinh.test.ts` (mới).
 

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -60,5 +61,15 @@ describe("NH6: chặng của một học kỳ", () => {
     expect(h.match(/aria-current="step"/g)).toHaveLength(1);
     expect(h).toContain(vi.hocKy.tienTrinh.xong);
     expect(h).toContain(vi.hocKy.tienTrinh.dang);
+  });
+});
+
+describe("NH6: vạch bước của phiếu nằm ở thanh nút", () => {
+  it("chỉ có một vạch, đứng giữa «Quay lại» và nút đi tiếp", () => {
+    const f = readFileSync("src/components/dang_ky/DangKyForm.tsx", "utf8");
+    expect(f.match(/<VachBuoc /g)).toHaveLength(1);
+    const thanh = f.slice(f.indexOf('<div className="action-bar">'));
+    expect(thanh.indexOf('t.giu("quayLai")')).toBeLessThan(thanh.indexOf("<VachBuoc "));
+    expect(thanh.indexOf("<VachBuoc ")).toBeLessThan(thanh.indexOf('t.giu("tiep")'));
   });
 });
