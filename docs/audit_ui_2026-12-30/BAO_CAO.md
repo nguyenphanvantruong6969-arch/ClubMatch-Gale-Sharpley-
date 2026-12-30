@@ -18,7 +18,7 @@
 
 ## 1. Executive summary
 
-Nền giao diện khá kỷ luật: không trang nào tràn ngang, mỗi trang tối đa một nút đầy (một trang công khai là ngoại lệ có chữ 14,4 px).
+Nền giao diện khá kỷ luật: ở 360 và 1280 px không trang nào tràn ngang hay có quá một nút đầy; chỉ một trang công khai có chữ dưới 15 px (14,4 px).
 Không thấy lỗi P0. Ba lỗi nặng nhất:
 
 1. **Bảng các lần xếp không cộng đủ tổng**: nguyện vọng 4 đến 10 không nằm ở cột nào.
