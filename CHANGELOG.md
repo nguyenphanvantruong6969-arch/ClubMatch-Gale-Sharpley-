@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 — NM11 (web): gạch chân liền nét, GMT+7, hai tab một hàng
+
+- Truong đánh dấu trên ảnh: gạch chân che dấu và bị đứt, tab thứ hai kê lệch, "GMT+7". Gạch chân hạ xuống 0.35em và không né chân chữ; liên kết quay lại (có mũi tên) không gạch chân.
+- "Giờ Việt Nam" viết là GMT+7; bỏ dòng "ít nhất 5 ngày sau khi mở" dưới ô hạn đóng (lỗi vẫn báo khi chọn quá gần). Tab đổi thành "Chưa có câu lạc bộ" để đứng cùng hàng.
+- Tệp: web/src/app/{globals,giu_cho}.css, web/messages/{vi,en}.json, web/src/lib/giao_dien/hinh_trang.ts, DESIGN.md. Test: web/tests/nm11_gach_chan.test.ts.
+
 ## 2026-12-30 — NM10 (web): cách phân cấp của lời mời dùng cho các trang khác
 
 - Truong: "Apply like this in another pages". Thêm `HanLon` (lời dặn, rồi ngày giờ lớn, đậm) ở lời mời trên trang học sinh, vòng 2 (học sinh và quản trị), đơn báo sai. Hệ quả của việc trả chỗ, đổi câu lạc bộ và công bố viết chữ đậm màu thường và đứng trước việc.

@@ -101,7 +101,9 @@
   h1, h2, h3, p { overflow-wrap: break-word; }
   main code { overflow-wrap: anywhere; }
   /* Mọi liên kết và chữ bấm được đều gạch chân (Truong, 2026-12-24); trừ nút, logo, chuông và thanh mục, vốn có hình riêng. */
-  a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  /* NM11 (Truong, 2026-12-30): gạch chân nằm dưới dấu nặng và liền một nét, không né chân chữ. */
+  html { text-decoration-skip-ink: none; }
+  a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
   a:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
   button, input, select, textarea { font: inherit; }
@@ -327,7 +329,7 @@
   .doi-giao-dien, .doi-giao-dien *, .doi-giao-dien *::before, .doi-giao-dien *::after {
     transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease, outline-color 350ms ease !important;
   }
-  .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; white-space: nowrap; cursor: pointer; }
+  .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; white-space: nowrap; cursor: pointer; }
   .link-btn:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   .site-footer .link-btn { color: inherit; font-weight: 400; text-decoration: underline; }
   /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
@@ -441,7 +443,7 @@
   .bang-nop th:has(> .nut-xep) { padding-block: 0; }
   .nut-xep { display: inline-flex; align-items: center; gap: var(--s-2xs); min-block-size: var(--tap); padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
   .nut-xep svg { inline-size: 1rem; block-size: 1rem; }
-  .nut-xep:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .nut-xep:hover { text-decoration: underline; text-underline-offset: 0.35em; }
   .cot-phu .hang-gap-ds + .hang-gap-ds { margin-block-start: var(--s-md); }
   /* UX2: thẻ kết quả của học sinh (một khối lớn mỗi buổi) và các câu vì sao nguyện vọng cao hơn chưa vào. */
   .ket-qua-the { gap: var(--s-sm); }
@@ -741,6 +743,9 @@
   @media (max-width: 26rem) { .portal-tabs:has(> a:nth-child(3)) .hinh-di { display: none; } }
   /* Menu nhảy trong trang học kỳ (UI4). */
   .crumb { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); }
+  /* NM11: mũi tên là hình đứng trước nên liên kết quay lại không gạch chân (luật 16); gạch chỉ hiện khi rê chuột hay focus. */
+  a.crumb { text-decoration-line: none; }
+  a.crumb:is(:hover, :focus-visible) { text-decoration-line: underline; }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block: var(--s-md) var(--s-xl); }
   .portal > .page-head { gap: var(--s-2xs); }
@@ -1275,7 +1280,7 @@
   .hang-gap-tt { color: var(--text-2); font-size: var(--fs-label); font-weight: 400; text-align: end; overflow-wrap: anywhere; }
   /* GG1-a: hàng liên kết cùng cột với hàng gấp; danh sách rỗng thì không kẻ. */
   .hang-lk { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--s-sm); align-content: center; align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); padding-inline-end: calc(0.75rem + var(--s-sm)); color: var(--text); font-weight: 600; text-decoration: none; }
-  .hang-lk span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .hang-lk span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
   .hang-lk:hover span:first-child { text-decoration-thickness: 2px; }
   /* LB5 (Truong, 2026-12-29): đã có hình đứng trước thì không gạch chân; hình, và mũi tên của hàng, đã nói là bấm được. */
   .hang-lk > .co-hinh-di:first-child, a.cham:has(> .hinh-di) { text-decoration-line: none; }
@@ -1661,7 +1666,7 @@ main .btn-primary:not(.demo-dock *), main :is(.nut-google, .nut-microsoft) .btn 
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) {
   inline-size: auto; min-inline-size: 0; min-block-size: var(--tap); flex: 0 0 auto; padding: 0; justify-content: flex-start;
   background-color: transparent; border: 0; box-shadow: none; color: var(--action); font-size: 1rem;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em;
 }
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):hover { color: var(--action-hover); text-decoration-thickness: 2px; }
 main .btn-secondary:not([aria-pressed]):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: transparent; color: var(--text-2); text-decoration: none; }

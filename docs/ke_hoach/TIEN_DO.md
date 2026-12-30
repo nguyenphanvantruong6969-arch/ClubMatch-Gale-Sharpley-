@@ -669,3 +669,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | NM8 (web: nút chính rộng hết khung trên điện thoại; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/app/globals.css, web/tests/nt1_nut_gon.test.ts |
 | NM9 (web: thứ bậc chữ ở lời mời danh sách chờ; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/ket_qua/DanhSachCho.tsx, web/tests/nm9_loi_moi_thu_bac.test.ts |
 | NM10 (web: thứ bậc chữ cho hạn và hệ quả ở các trang khác; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/ui/HanLon.tsx |
+| NM11 (web: gạch chân liền nét, GMT+7, tab một hàng; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/app/globals.css, web/tests/nm11_gach_chan.test.ts |
