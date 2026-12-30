@@ -104,6 +104,9 @@ export function ghepKetQua(kq: KetQuaDongCo, bd: BanDo): { ok: true; rows: DongG
 export interface ThongKe {
   so_dong: number; so_hoc_sinh: number; nv1: number; nv2_3: number; da_xep: number; tu_do_thay: number; chua_xep: number; ty_le_nv1: number;
 }
+/** AU1: số lượt vào nguyện vọng 4 trở đi (tối đa 10). `stats` chỉ đếm NV 1 và 2-3, nên phần này là phần còn lại, tính được cả cho lần xếp cũ. */
+export const nguyenVongSau = (s: Pick<ThongKe, "so_dong" | "nv1" | "nv2_3" | "tu_do_thay" | "chua_xep">) =>
+  Math.max(0, s.so_dong - s.nv1 - s.nv2_3 - s.tu_do_thay - s.chua_xep);
 export interface LanXep { id: string; seed: number; input_hash: string; result_hash: string; stats: ThongKe; created_at: string; chosen_at: string | null }
 
 /** Số dòng (học sinh x buổi) có CLB khác nhau giữa hai lần xếp. */

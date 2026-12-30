@@ -16,6 +16,7 @@ import { ngayGio } from "@/i18n/ngay_gio";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
+import { tiLe } from "@/lib/ti_le";
 import { nhacDangKyAction } from "../../actions";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import type { Locale } from "@/i18n/config";
@@ -66,7 +67,7 @@ export default async function Page({ params, searchParams }: {
             {lai && <p className="td-lai">{t.ghep((t, l) => t("tienDo.nhacLai", { luc: gio(lai, l) }))}</p>}
           </form>
         )}
-        <span className="seat-bar nop-tong" aria-hidden="true"><span className="seat-fill" style={{ width: `${tong.tong ? Math.round((tong.nop / tong.tong) * 100) : 0}%` }} /></span>
+        <span className="seat-bar nop-tong" aria-hidden="true"><span className="seat-fill" style={{ width: `${tiLe(tong.nop, tong.tong).rong}%` }} /></span>
       </div>
       {dangMo && <TienDoLive termId={term} />}
       <FlashView flash={flash} t={tt} coMa={coMa} />
@@ -83,8 +84,8 @@ export default async function Page({ params, searchParams }: {
                 <th scope="row">{l.lop || t.giu("tienDo.khongLop")}</th>
                 <td className="cot-so">{l.da_nop}</td><td className="cot-so">{l.nhap}</td><td className="cot-so">{l.chua_bat_dau}</td>
                 <td className="cot-so">
-                  <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%` }} /></span>
-                  <span>{l.tong ? Math.round((l.da_nop / l.tong) * 100) : 0}%</span>
+                  <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${tiLe(l.da_nop, l.tong).rong}%` }} /></span>
+                  <span>{tiLe(l.da_nop, l.tong).chu}</span>
                 </td>
               </tr>
             ))}

@@ -8,10 +8,11 @@ import TrangCan from "@/components/hoc_ky/TrangCan";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
-import { chonHocKy, conPhaiNhac, phanTram, tienDoLop } from "@/lib/chu_nhiem/du_lieu";
+import { chonHocKy, conPhaiNhac, tienDoLop } from "@/lib/chu_nhiem/du_lieu";
 import { docDanhSachHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { hrefCong, SLUG } from "@/lib/portal/dieu_huong";
+import { tiLe } from "@/lib/ti_le";
 
 export const dynamic = "force-dynamic";
 
@@ -79,8 +80,8 @@ export default async function Page({ params, searchParams }: {
                   {d.lop.map((l) => (
                     <li key={l.lop}>
                       <span className="class-name">{l.lop || t.giu("chuaXepLop")}</span>
-                      <meter min={0} max={l.tong} value={l.da_nop} aria-label={t("daNopTren", { a: l.da_nop, b: l.tong })} />
-                      <span>{t.ghep((t) => `${t("daNopTren", { a: l.da_nop, b: l.tong })} (${phanTram(l.da_nop, l.tong)}%)${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
+                      <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${tiLe(l.da_nop, l.tong).rong}%` }} /></span>
+                      <span>{t.ghep((t) => `${t("daNopTren", { a: l.da_nop, b: l.tong })} (${tiLe(l.da_nop, l.tong).chu})${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
                     </li>
                   ))}
                 </ul>
@@ -96,7 +97,7 @@ export default async function Page({ params, searchParams }: {
                 {hienThi.length === 0 ? (
                   <ThongBao loai="ok" tieuDe={t.giu("daNopHet")} />
                 ) : (
-                  <div className="table-wrap" tabIndex={0}>
+                  <div className="table-wrap bang-du" tabIndex={0}>
                     <table>
                       <thead><tr><th className="an-hep">{t.giu("cotLop")}</th><th>{t.giu("cotTen")}</th><th className="an-hep">{t.giu("cotMa")}</th><th>{t.giu("cotTrangThai")}</th></tr></thead>
                       <tbody>

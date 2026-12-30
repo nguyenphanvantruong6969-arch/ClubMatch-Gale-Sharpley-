@@ -10,7 +10,7 @@ import BangLop from "@/components/truong/BangLop";
 const doc = (t: string) => readFileSync(t, "utf8");
 
 describe("NM3 bảng tỉ lệ nộp theo lớp", () => {
-  const ds = [0, 10, 10, 40, 100].map((pt, i) => ({ khoa: `L${i}`, pt, ten: `L${i}`, nop: `${pt} / 100` }));
+  const ds = [0, 10, 10, 40, 100].map((pt, i) => ({ khoa: `L${i}`, pt, chu: `${pt}%`, ten: `L${i}`, nop: `${pt} / 100` }));
   it("bấm cột Tỉ lệ thì đảo thứ tự của mọi lớp, kể cả lớp đang gấp; bấm lần nữa thì trở lại", async () => {
     const khung = document.createElement("div");
     const goc = createRoot(khung);

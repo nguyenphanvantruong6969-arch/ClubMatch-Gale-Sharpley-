@@ -1,19 +1,23 @@
 import { getTranslations } from "@/i18n/dich_may_chu";
 import HangGap from "@/components/cong_cu_clb/HangGap";
+import TrangThai from "@/components/ui/TrangThai";
 import { NGUONG_VANG, SO_BUOI_XET, tomTatCuaEm, type DongCuaEm } from "@/lib/phan_bo/diem_danh";
 
 type Props = { locale: string; dong: DongCuaEm[]; tenClb: (id: string | null) => string };
 
-/** D6: lời nhắc khi đã vắng không phép trong 3 buổi gần nhất. Là cảnh báo nên không bao giờ gấp lại. */
+/** D6: lời nhắc khi đã vắng không phép trong 3 buổi gần nhất. Là cảnh báo nên không bao giờ gấp lại. AU1: tới ngưỡng mất chỗ thì là khung đỏ có dấu chấm than. */
 export async function NhacVang({ locale, dong, tenClb }: Props) {
   const nhac = tomTatCuaEm(dong).filter((x) => x.vang_gan_day > 0);
   if (nhac.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "ketQua" });
+  const nguy = nhac.some((x) => x.vang_gan_day >= NGUONG_VANG);
+  const Dong = nguy ? "span" : "p";
+  const cau = nhac.map((x) => (
+    <Dong key={x.club_id} className={nguy ? "dong-vang" : undefined}>{t.doan((t) => <><strong>{tenClb(x.club_id)}:</strong> {t("diemDanh.nhac", { vang: x.vang_gan_day, so: SO_BUOI_XET, nguong: NGUONG_VANG })}</>)}</Dong>
+  ));
   return (
-    <div role="note" className="notice notice-info">
-      {nhac.map((x) => (
-        <p key={x.club_id}>{t.doan((t) => <><strong>{tenClb(x.club_id)}:</strong> {t("diemDanh.nhac", { vang: x.vang_gan_day, so: SO_BUOI_XET, nguong: NGUONG_VANG })}</>)}</p>
-      ))}
+    <div role="note" className={nguy ? "notice notice-canh" : "notice notice-info"}>
+      {nguy ? <TrangThai kieu="canh">{cau}</TrangThai> : cau}
     </div>
   );
 }

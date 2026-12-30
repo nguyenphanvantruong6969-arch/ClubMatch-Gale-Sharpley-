@@ -956,3 +956,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## SK1 (thêm 29/12/2026)
 - **SK1** — Web: khung chờ của mỗi trang rút từ chính trang đó, CI đo độ khớp (M, mã tạm).
+
+## AU1 (thêm 30/12/2026)
+- **AU1** — Web: Phase 1 của audit giao diện (tỉ lệ, cột NV 4+, điện thoại, cảnh báo vắng) (M, mã tạm).

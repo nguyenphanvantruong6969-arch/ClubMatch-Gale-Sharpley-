@@ -676,3 +676,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | NM14 (web: phản hồi khi bấm và khi tiến độ đi tới; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/PhanHoiVui.tsx, web/src/lib/giao_dien/moc_moi.ts, web/tests/nm14_phan_hoi_vui.test.ts |
 | NM15 (web: trang Tiến độ, khóa nút nhắc, gấp thanh bên; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | tien-do/page.tsx, web/src/lib/hoc_ky/nhac_lai.ts, web/tests/nm15_tien_do.test.ts |
 | NM16 (web: khoảng trống, chân trang khi đã đăng nhập, góp ý Gemini; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | SiteFooter.tsx, KhungBen.tsx, web/tests/nm16_cho_trong.test.ts |
+| AU1 (web: Phase 1 của audit giao diện; mã tạm) | đang: chờ CI | 2026-12-30 | web/src/lib/ti_le.ts, web/tests/au1_phase1.test.ts, docs/audit_ui_2026-12-30/ |
