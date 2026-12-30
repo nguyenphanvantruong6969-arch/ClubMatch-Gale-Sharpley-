@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Kq, Rest } from "@/lib/db/rest";
 import { NGAY_ISO, TRANG_THAI_DD, type TrangThaiDd } from "@/lib/phan_bo/diem_danh";
 import type { Nghi } from "@/lib/lich/ics";
@@ -66,7 +67,8 @@ export type SuKienCuaToi = {
 export const docNhatKy = (rest: Rest, club: string): Promise<Kq<NhatKy>> => rest.rpc("nhat_ky_buoi", { p_club: club });
 export const docBanCanSu = (rest: Rest, club: string): Promise<Kq<BanCanSu>> => rest.rpc("ban_can_su", { p_club: club });
 export const docNhapThongBao = (rest: Rest, club: string): Promise<Kq<NhapThongBao[]>> => rest.rpc("nhap_thong_bao", { p_club: club });
-export const docViecBan = (rest: Rest, org: string): Promise<Kq<ViecBan[]>> => rest.rpc("viec_ban_can_su", { p_org: org });
+/** LG12: một lần mỗi lượt dựng trang (React `cache`): trang hỏi trước, khối đường dẫn ở cuối trang dùng lại. */
+export const docViecBan = cache((rest: Rest, org: string): Promise<Kq<ViecBan[]>> => rest.rpc("viec_ban_can_su", { p_org: org }));
 export const docTrangBan = (rest: Rest, club: string, ngay: string | null): Promise<Kq<TrangBan>> =>
   rest.rpc("ban_can_su_clb", { p_club: club, p_ngay: ngay });
 export const docThamGiaClb = (rest: Rest, club: string): Promise<Kq<ThamGiaClb>> => rest.rpc("ho_so_tham_gia_clb", { p_club: club });

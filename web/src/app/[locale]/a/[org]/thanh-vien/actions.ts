@@ -34,17 +34,22 @@ async function chay(f: F, lam: (rest: Rest, uid: string, orgId: string) => Promi
   redirect(r.ok ? urlVoiFlash(goc, { ok }) : urlVoiFlash(goc, { loi: r.errors[0] ?? e("loi_chung") }));
 }
 
+/** LG11: duyệt mọi người đã đánh dấu trong một lần gửi. Chia đợt vì mã đi trong địa chỉ (GL5). */
+const MOI_DOT = 100;
 export async function duyetAction(f: F) {
   await chay(f, async (rest, _u, orgId) => {
-    const id = chuoi(f, "id");
-    return UUID.test(id) ? quyetDinh(rest, orgId, id, true) : e("khong_tim_thay");
+    const ids = [...new Set(f.getAll("id"))].filter((x): x is string => typeof x === "string" && UUID.test(x));
+    if (ids.length === 0 || ids.length > TOI_DA_DONG) return e("khong_tim_thay");
+    let r: Kq<unknown> | null = null;
+    for (let i = 0; i < ids.length && r?.ok !== false; i += MOI_DOT) r = await quyetDinh(rest, orgId, ids.slice(i, i + MOI_DOT), true);
+    return r!;
   }, "tvDaDuyet");
 }
 
 export async function tuChoiAction(f: F) {
   await chay(f, async (rest, _u, orgId) => {
     const id = chuoi(f, "id");
-    return UUID.test(id) ? quyetDinh(rest, orgId, id, false) : e("khong_tim_thay");
+    return UUID.test(id) ? quyetDinh(rest, orgId, [id], false) : e("khong_tim_thay");
   }, "tvDaTuChoi");
 }
 

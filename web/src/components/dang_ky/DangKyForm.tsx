@@ -23,14 +23,14 @@ import { khoangHoiTiep, phanLoaiTraLoi } from "@/lib/dang_ky/hoi_cho";
 import { useCanhRoiTrang } from "@/lib/portal/canh_roi_trang";
 
 type Cho = Record<string, { chosen: number; capacity: number | null }>;
-/** LB4: ba bước cho mọi số buổi. `toi` = buổi cần nhìn tới (nút "Sửa buổi này"). */
+/** LG11: hai bước (chọn, xếp) rồi nộp; "xem" là phiếu đã nộp, không phải một bước. `toi` = buổi cần nhìn tới (nút "Sửa buổi này"). */
 type Buoc = { kieu: "chon" | "xep" | "xem"; toi?: string };
-const THU_TU_BUOC = ["chon", "xep", "xem"] as const;
+const THU_TU_BUOC = ["chon", "xep"] as const;
 const DEBOUNCE_MS = 1500;
 
 /**
- * Đăng ký của học sinh, ba bước cho mọi số buổi (LB4: tối đa 4 lần bấm): (1) chọn CLB của các buổi, (2) xếp hạng + huy chương
- * của các buổi, (3) xem lại và nộp.
+ * Đăng ký của học sinh, hai bước cho mọi số buổi (LG11): (1) chọn CLB của các buổi, (2) xếp hạng + huy chương của các buổi rồi nộp
+ * ngay ở đó. Nộp xong, hoặc mở lại phiếu đã nộp, thì thấy phiếu đã nộp.
  * - Lưu nháp tự động (sau 1,5 giây yên tĩnh) cho tới khi nộp; đã nộp thì chỉ lưu khi bấm "Nộp lại" (không để phiếu thiếu buổi nằm ở trạng thái đã nộp).
  * - BT9: thứ đang hiện khác thứ máy chủ đã nhận thì hỏi lại trước khi rời trang; đã nộp thì còn thôi báo "đã nộp" và cho nộp lại ở mọi bước.
  * - Bộ đếm chỗ: gọi `/api/dang-ky/<term>/cho` mỗi 30 giây khi tab đang hiện. không có kết nối thời gian thực ở gói này.
@@ -45,7 +45,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const tl = useTranslations("hocKy");
   const tp = useTranslations("px1");
   const [phieu, setPhieu] = useState<Phieu>(ban);
-  const [buoc, setBuoc] = useState<Buoc>({ kieu: ngay.length ? "chon" : "xem" });
+  const [buoc, setBuoc] = useState<Buoc>({ kieu: trangThaiDau === "submitted" ? "xem" : "chon" });
   const [trangThai, setTrangThai] = useState(trangThaiDau);
   const [cho, setCho] = useState<Cho>(choDau);
   const [luu, setLuu] = useState<{ s: "yen" | "dang" | "xong" | "loi"; luc?: string; loi?: Loi }>({ s: "yen" });
@@ -59,6 +59,9 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const [daGui, setDaGui] = useState(() => khoaPhieu(ban, ngay));
   const chuaLuu = khoaPhieu(phieu, ngay) !== daGui;
   const chuaGui = trangThai === "submitted" && chuaLuu;
+  // LG11: đổi tiếp trong lúc đang gửi thì chưa chuyển sang phiếu đã nộp.
+  const khoaMoi = useRef("");
+  useEffect(() => { khoaMoi.current = khoaPhieu(phieu, ngay); }, [phieu, ngay]);
   useCanhRoiTrang(chuaLuu, t(chuaGui ? "roiTrangDaNop" : "roiTrangNhap"));
 
   // MD4: phễu "vào bằng mã -> mở phiếu -> nộp phiếu" (không thuộc tính nào).
@@ -131,23 +134,25 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
   const nop = async () => {
     const loi = kiemTraNop(phieu, ngay);
     setLoiNop(loi);
-    // BT9: nộp lại được từ mọi bước, còn kết quả và lỗi hiện ở bước xem lại.
-    if (loi.length) return setBuoc({ kieu: "xem" });
+    // BT9: nộp lại được từ mọi bước; lỗi hiện ở bước xếp thứ tự, nơi có nút nộp.
+    const veXep = () => setBuoc((b) => (b.kieu === "xep" ? b : { kieu: "xep" }));
+    if (loi.length) return veXep();
     setDangNop(true);
     setVuaNop(false);
     const gui = khoaPhieu(phieu, ngay);
     const kq = await luuDangKy(termId, thanhPayload(phieu, ngay), true);
     setDangNop(false);
-    setBuoc({ kieu: "xem" });
+    if (kq.ok && khoaMoi.current === gui) setBuoc({ kieu: "xem" });
     if (kq.ok) { setTrangThai("submitted"); setDaGui(gui); setVuaNop(true); setLuc(new Date().toISOString()); setLoiNop([]); setDaSua(false); setLuu({ s: "yen" }); ghiSuKien("nop_phieu"); router.refresh(); /* DT5: «Việc cần làm» do máy chủ dựng */ }
-    else setLoiNop(kq.errors);
+    else { setLoiNop(kq.errors); veXep(); }
   };
 
   const [ngayHan, gioHan] = hanDong ? ngayGioVn(hanDong).split(" ") : [];
   // PX31 (luật L19, L20): nói đúng phiếu này nộp lúc nào và còn sửa được đến khi nào.
   const daNop = luc && hanDong ? t.giu("daNop", { luc: ngayGioVn(luc), han: ngayGioVn(hanDong) }) : t.giu("daNopGon");
-  const viTriBuoc = THU_TU_BUOC.indexOf(buoc.kieu);
-  const truoc = ngay.length ? THU_TU_BUOC[viTriBuoc - 1] ?? null : null;
+  const viTriBuoc = buoc.kieu === "xep" ? 1 : 0;
+  // LG11: đang sửa phiếu đã nộp mà chưa đổi gì thì "Quay lại" về phiếu đã nộp.
+  const truoc: Buoc["kieu"] | null = buoc.kieu === "xep" ? "chon" : trangThai === "submitted" && !chuaGui ? "xem" : null;
   const sau = THU_TU_BUOC[viTriBuoc + 1] ?? null;
   const soBuoc = { b: viTriBuoc + 1, tong: THU_TU_BUOC.length };
   // SL1: buổi có câu lạc bộ mà chưa chọn câu nào thì chưa đi tiếp được, và nói rõ vì sao. Buổi trống thì vẫn đi qua.
@@ -257,6 +262,14 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         <section aria-labelledby="xep-tieu-de" className="reg-step">
           <h2 id="xep-tieu-de">{t.giu("xep.tieuDe")}</h2>
           <p className="muted">{t.giu("xep.goiY")}</p>
+          {(() => {
+            const can = buoiCanDuPhong(ngay, phieu, clb, cho);
+            return can.length > 0 && (
+              <div className="notice notice-info" role="note">
+                <p>{t.giu("goiY.duPhong", { buoi: can.map((d) => d.label).join(", "), n: can.length })}</p>
+              </div>
+            );
+          })()}
           {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
           {ngay.some((d) => phieu[d.id].thuTu.length > 1) && (
             <p className="notice notice-info">{t.doan((t) => <>{t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link></>)}</p>
@@ -272,14 +285,6 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xem" && (
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t.giu("xem.tieuDe")}</h2>
-          {(() => {
-            const can = buoiCanDuPhong(ngay, phieu, clb, cho);
-            return can.length > 0 && (
-              <div className="notice notice-info" role="note">
-                <p>{t.giu("goiY.duPhong", { buoi: can.map((d) => d.label).join(", "), n: can.length })}</p>
-              </div>
-            );
-          })()}
           <div className="reg-xem">
           {ngay.map((d) => (
             <div key={d.id} className="reg-review">
@@ -298,9 +303,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
             </div>
           ))}
           </div>
-          {trangThai === "submitted" && <p className="muted">{t.giu("xem.suaSauNop")}</p>}
           {/* BT12: học sinh giữ được bằng chứng đã nộp gì, lúc nào (in ra giấy hoặc lưu PDF). */}
-          {trangThai === "submitted" && !chuaGui && <button type="button" className="link-btn" onClick={() => window.print()}>{t.giu("xem.in")}</button>}
+          {!chuaGui && <button type="button" className="link-btn" onClick={() => window.print()}>{t.giu("xem.in")}</button>}
         </section>
       )}
 
@@ -309,6 +313,8 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         {luu.s === "dang" ? t.giu("dangLuu") : luu.s === "xong" ? t.giu("daLuuNhap", { luc: luu.luc ?? "" }) : luu.s === "loi" && luu.loi ? moTaLoi(luu.loi) : ""}
       </p>
 
+      {/* LG11: phiếu đã nộp không còn nút nào ở thanh nút; thanh chỉ hiện để báo vừa nộp xong. */}
+      <div hidden={buoc.kieu === "xem" && !vuaNop}>
       <div className="action-bar">
         {/* PX30: báo xong hoặc lỗi ngay trên nút vừa bấm, nơi mắt đang nhìn (đầu trang có thể đã trôi khỏi màn hình). */}
         <div className="bar-bao">
@@ -320,16 +326,19 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
             </div>
           )}
           {canChon && <p id="can-chon">{ngay.length > 1 ? t.giu("chon.canChonBuoi", { buoi: thieu.map((d) => d.label).join(", ") }) : t.giu("chon.canChon")}</p>}
-          <div role="alert">{buoc.kieu === "xem" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
+          <div role="alert">{buoc.kieu === "xep" && loiNop.map((l, i) => <p key={i} className="is-loi">{moTaLoi(l)}</p>)}</div>
         </div>
+        {buoc.kieu !== "xem" && <>
         <button type="button" className="link-btn" disabled={!truoc} onClick={() => truoc && setBuoc({ kieu: truoc })}>{t.giu("quayLai")}</button>
-        {/* NH6 (Truong, 2026-12-30): vạch bước đứng ngay chỗ bấm sang bước tiếp theo. BT12 (L23): tổng số bước tính cả bước xem lại. */}
+        {/* NH6 (Truong, 2026-12-30): vạch bước đứng ngay chỗ bấm sang bước tiếp theo. LG11: bước cuối là bước có nút nộp. */}
         <p className="bar-buoc"><VachBuoc {...soBuoc} /><span>{t.giu("buocCuoi", soBuoc)}</span></p>
         {sau ? (
           <Button aria-disabled={canChon} aria-describedby={canChon ? "can-chon" : undefined} onClick={() => (canChon ? nhinToi(thieu[0].id) : setBuoc({ kieu: sau }))}>{t.giu("tiep")}</Button>
         ) : (
           <Button pending={dangNop} nhanDangXuLy={tp("pending")} onClick={() => void nop()}>{trangThai === "submitted" ? t.giu("nopLai") : t.giu("nop")}</Button>
         )}
+        </>}
+      </div>
       </div>
     </div>
   );

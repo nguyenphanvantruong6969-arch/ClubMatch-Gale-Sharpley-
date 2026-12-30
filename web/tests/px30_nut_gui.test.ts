@@ -96,6 +96,6 @@ describe("PX30: phiếu đăng ký báo ngay trên nút", () => {
     const f = doc("src/components/dang_ky/DangKyForm.tsx");
     const thanh = f.slice(f.indexOf('<div className="action-bar">'));
     expect(thanh).toMatch(/role="status">\{vuaNop[^}]*\{daNop\}/);
-    expect(thanh).toMatch(/role="alert">\{buoc\.kieu === "xem" && loiNop\.map/);
+    expect(thanh).toMatch(/role="alert">\{buoc\.kieu === "xep" && loiNop\.map/);
   });
 });

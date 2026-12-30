@@ -2171,11 +2171,10 @@
       "SELECTIVE": "Selective"
     },
     "xem": {
-      "tieuDe": "Review and submit",
+      "tieuDe": "Submitted form",
       "chuaChon": "No club chosen for this session yet.",
       "in": "Print or save the submitted form",
-      "sua": "Edit this session",
-      "suaSauNop": "After editing, press Submit again."
+      "sua": "Edit this session"
     },
     "quayLai": "Back",
     "tiep": "Continue",

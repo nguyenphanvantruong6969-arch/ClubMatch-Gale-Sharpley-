@@ -37,7 +37,7 @@ const bam = async (chu: string) => { const b = nut(chu); expect(b, `không thấ
 const baoRa = () => [...hop.querySelectorAll('[role="status"], [role="alert"]')].map(chuThay).join(" | ");
 const roiTrang = () => { const e = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; };
 /** Sang bước xếp thứ tự rồi đẩy «Robot» xuống. */
-const doiThuTu = async () => { await bam("Tiếp tục"); await bam("Đưa Robot xuống một bậc"); };
+const doiThuTu = async () => { if (nut("Sửa buổi này")) await bam("Sửa buổi này"); await bam("Tiếp tục"); await bam("Đưa Robot xuống một bậc"); };
 
 beforeEach(() => { vi.useFakeTimers(); may.luu.mockReset().mockResolvedValue({ ok: true, data: {}, errors: [] }); });
 afterEach(() => { act(() => goc?.unmount()); document.body.innerHTML = ""; vi.useRealTimers(); vi.restoreAllMocks(); });
@@ -124,25 +124,45 @@ describe("BT9: bản nháp", () => {
   });
 });
 
+describe("LG11: hai bước rồi nộp", () => {
+  it("sửa mà chưa đổi gì thì Quay lại về phiếu đã nộp; đã đổi thì không", async () => {
+    dung();
+    await bam("Sửa buổi này");
+    await bam("Quay lại");
+    expect(nut("Sửa buổi này")).toBeDefined();
+    await doiThuTu();
+    await bam("Quay lại");
+    expect(nut("Quay lại")!.disabled).toBe(true);
+  });
+  it("máy chủ từ chối thì ở lại bước có nút nộp và nói vì sao; phiếu không hiện như đã nộp", async () => {
+    may.luu.mockResolvedValue({ ok: false, data: null, errors: [{ code: "loi_chung" }] });
+    dung("draft");
+    await bam("Tiếp tục");
+    await bam("Nộp phiếu");
+    expect(hop.querySelector('.action-bar [role="alert"]')!.textContent).not.toBe("");
+    expect(nut("Nộp phiếu")).toBeDefined();
+    expect(hop.querySelector(".reg-review")).toBeNull();
+  });
+});
+
 describe("BT12: in hoặc lưu phiếu đã nộp", () => {
-  const XEM = async () => { await bam("Tiếp tục"); await bam("Tiếp tục"); };
-  it("phiếu đã nộp và chưa đổi gì thì có nút in ở bước xem lại", async () => {
+  it("LG11: mở lại phiếu đã nộp thì thấy ngay phiếu đó, có nút in", async () => {
     const in_ = vi.fn();
     window.print = in_;
     dung();
-    await XEM();
+    expect(hop.querySelectorAll(".reg-review")).toHaveLength(1);
+    expect(hop.querySelector(".btn-primary")).toBeNull();
     await bam("In hoặc lưu phiếu đã nộp");
     expect(in_).toHaveBeenCalledOnce();
   });
   it("bản nháp hoặc còn thay đổi chưa gửi thì không có nút in", async () => {
     dung("draft");
-    await XEM();
+    await bam("Tiếp tục");
     expect(nut("In hoặc lưu phiếu đã nộp")).toBeUndefined();
     act(() => goc!.unmount());
     document.body.innerHTML = "";
     dung();
     await doiThuTu();
-    await bam("Tiếp tục");
     expect(nut("In hoặc lưu phiếu đã nộp")).toBeUndefined();
   });
 });

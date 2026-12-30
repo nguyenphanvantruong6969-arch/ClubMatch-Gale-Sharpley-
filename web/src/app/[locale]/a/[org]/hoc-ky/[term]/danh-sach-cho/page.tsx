@@ -57,10 +57,10 @@ export default async function Page({ params, searchParams }: {
             <thead>
               <tr>
                 <th scope="col">{t.giu("cho.cot.clb")}</th>
-                <th scope="col" className="cot-so">{t.giu("cho.cot.sucChua")}</th>
-                <th scope="col" className="cot-so">{t.giu("cho.cot.dangGiu")}</th>
-                <th scope="col" className="cot-so">{t.giu("cho.cot.moiMo")}</th>
-                <th scope="col" className="cot-so">{t.giu("cho.cot.daNhan")}</th>
+                <th scope="col" className="cot-so an-hep">{t.giu("cho.cot.sucChua")}</th>
+                <th scope="col" className="cot-so an-hep">{t.giu("cho.cot.dangGiu")}</th>
+                <th scope="col" className="cot-so an-hep">{t.giu("cho.cot.moiMo")}</th>
+                <th scope="col" className="cot-so an-hep">{t.giu("cho.cot.daNhan")}</th>
                 <th scope="col" className="cot-so">{t.giu("cho.cot.conCho")}</th>
                 <th scope="col"><span className="visually-hidden">{t.giu("cho.cot.thaoTac")}</span></th>
               </tr>
@@ -70,11 +70,11 @@ export default async function Page({ params, searchParams }: {
                 const trong = choTrong(c);
                 return (
                   <tr key={c.club_id}>
-                    <th scope="row">{c.name}</th>
-                    <td className="cot-so">{c.capacity}</td>
-                    <td className="cot-so">{c.dang_giu}</td>
-                    <td className="cot-so">{c.moi_mo}</td>
-                    <td className="cot-so">{c.da_nhan}</td>
+                    <th scope="row">{c.name}<span className="ten-phu chi-hep">{t.ghep((t) => ([["sucChua", c.capacity], ["dangGiu", c.dang_giu], ["moiMo", c.moi_mo], ["daNhan", c.da_nhan]] as const).map(([k, n]) => `${t(`cho.cot.${k}`)}: ${n ?? 0}`).join(", "))}</span></th>
+                    <td className="cot-so an-hep">{c.capacity}</td>
+                    <td className="cot-so an-hep">{c.dang_giu}</td>
+                    <td className="cot-so an-hep">{c.moi_mo}</td>
+                    <td className="cot-so an-hep">{c.da_nhan}</td>
                     <td className="cot-so">{c.cho_xep}</td>
                     <td>
                       {mo && trong > 0 && c.cho_xep > 0 ? (

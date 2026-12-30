@@ -1,3 +1,4 @@
+import { ONgay } from "@/components/bieu_mau/DienNhanh";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -64,7 +65,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             {/* LB4: ô đổi ngày luôn hiện, vì mỗi hàng gấp là một lần bấm. */}
             <form method="get" className="form-row doi-ngay">
               <label htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
-              <input id="dd-ngay-xem" type="date" name="ngay" defaultValue={ngayChon} max={toiDa} />
+              <ONgay id="dd-ngay-xem" name="ngay" defaultValue={ngayChon} max={toiDa} />
               <button className="link-btn" type="submit">{t.giu("chonNgay")}</button>
             </form>
           </div>

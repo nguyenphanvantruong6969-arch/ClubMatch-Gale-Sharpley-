@@ -15,7 +15,7 @@ describe("CHU1 đợt 2: phóng chữ", () => {
 
   it("tiến độ lớp: chỗ hẹp so với cỡ chữ thì câu trạng thái xuống hàng dưới", () => {
     expect(css).toMatch(/\.class-progress \{[^}]*container-type: inline-size/);
-    expect(css).toMatch(/@container \(max-width: 19rem\) \{ \.class-progress li/);
+    expect(css).toMatch(/@container \(max-width: 30rem\) \{ \.class-progress li/);
   });
 
   it("CI đo ở 100, 130, 150 và 200 %", () => {

@@ -2171,11 +2171,10 @@
       "SELECTIVE": "Tuyển chọn"
     },
     "xem": {
-      "tieuDe": "Xem lại và nộp",
+      "tieuDe": "Phiếu đã nộp",
       "chuaChon": "Chưa chọn câu lạc bộ nào cho buổi này.",
       "in": "In hoặc lưu phiếu đã nộp",
-      "sua": "Sửa buổi này",
-      "suaSauNop": "Sửa xong, hãy bấm Nộp lại."
+      "sua": "Sửa buổi này"
     },
     "quayLai": "Quay lại",
     "tiep": "Tiếp tục",

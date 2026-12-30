@@ -36,8 +36,14 @@ export interface ThanhVienGv { user_id: string; name: string }
 
 const sach = (s: string) => encodeURIComponent(s);
 
+/** LG12: trường mà `requirePortal` đã đọc kèm danh sách thành viên trong CHÍNH yêu cầu này (React `cache`), để không hỏi lại lần nữa. */
+const truongDaBiet = cache(() => new Map<string, Org>());
+export const ghiNhoTruong = (o: Org) => { truongDaBiet().set(o.slug, o); };
+
 /** QM1-c: khung và trang cùng hỏi một trường thì chỉ một lời gọi (khoá: cùng máy khách `layPhien` và cùng slug). */
 export const docOrg = cache(async (rest: Rest, slug: string): Promise<Kq<Org | null>> => {
+  const co = truongDaBiet().get(slug);
+  if (co) return { ok: true, data: co, errors: [] };
   const r = await rest.select<Org>("organization", `slug=eq.${sach(slug)}&select=id,name,slug,status&limit=1`);
   return r.ok ? { ok: true, data: r.data?.[0] ?? null, errors: [] } : { ok: false, data: null, errors: r.errors };
 });
@@ -74,15 +80,18 @@ export async function docChiTiet(rest: Rest, term: HocKy): Promise<Kq<ChiTiet>> 
   // Mã học sinh chỉ cần cho thành viên nhóm dự trữ. Data API không trả số đếm thì đọc cả danh sách như cũ.
   type Hs = { id: string; student_code: string | null; status?: string };
   const trongNhom = [...new Set((thanhVienNhom.data ?? []).map((m) => m.membership_id))];
-  const hs: Kq<Hs[]> = soHs.ok
-    ? await chonTheoDanhSach<Hs>(rest, "membership", "id", trongNhom, `${locHs}&select=id,student_code`)
-    : await rest.select<Hs>("membership", `${locHs}&select=id,student_code,status`);
-  if (!hs.ok) return { ok: false, data: null, errors: hs.errors };
   const ids = (clb.data ?? []).map((c) => c.id);
-  const staff = ids.length ? await rest.select<NhanSu>("club_staff", `club_id=in.(${ids.join(",")})&select=club_id,user_id`) : { ok: true as const, data: [] as NhanSu[], errors: [] as Loi[] };
-  if (!staff.ok) return { ok: false, data: null, errors: staff.errors };
   const userIds = [...new Set([...(gv.data ?? []).map((g) => g.user_id)])];
-  const ten = await chonTheoDanhSach<{ user_id: string; full_name: string }>(rest, "profile", "user_id", userIds, "select=user_id,full_name");
+  // LG12: ba lần đọc này không cần nhau nên đi cùng lúc.
+  const [hs, staff, ten] = await Promise.all([
+    soHs.ok
+      ? chonTheoDanhSach<Hs>(rest, "membership", "id", trongNhom, `${locHs}&select=id,student_code`)
+      : rest.select<Hs>("membership", `${locHs}&select=id,student_code,status`),
+    ids.length ? rest.select<NhanSu>("club_staff", `club_id=in.(${ids.join(",")})&select=club_id,user_id`) : Promise.resolve({ ok: true as const, data: [] as NhanSu[], errors: [] as Loi[] }),
+    chonTheoDanhSach<{ user_id: string; full_name: string }>(rest, "profile", "user_id", userIds, "select=user_id,full_name"),
+  ]);
+  if (!hs.ok) return { ok: false, data: null, errors: hs.errors };
+  if (!staff.ok) return { ok: false, data: null, errors: staff.errors };
   const tenCua = new Map((ten.ok ? ten.data ?? [] : []).map((p) => [p.user_id, p.full_name]));
   // GL4: giáo viên đăng nhập bằng mã email không có hồ sơ tên; hàm này trả tên hoặc email (chỉ quản trị). Chưa có hàm thì giữ cách cũ.
   if (userIds.some((u) => !tenCua.get(u))) {

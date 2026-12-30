@@ -32,8 +32,8 @@ export const taoMaMoi = (rest: Rest, orgId: string, uid: string, role: VaiMoi, m
 export const xoaMaMoi = (rest: Rest, orgId: string, id: string) => rest.delete("invite", `id=eq.${id}&org_id=eq.${orgId}`);
 export const docChoDuyet = (rest: Rest, orgId: string) => rest.rpc<ChoDuyet[]>("danh_sach_cho_duyet", { p_org: orgId });
 /** Duyệt (pending -> active) hoặc từ chối (pending -> left); trigger W2 chỉ cho đúng hai bước này. */
-export const quyetDinh = (rest: Rest, orgId: string, id: string, duyet: boolean) =>
-  rest.patch("membership", `id=eq.${id}&org_id=eq.${orgId}&status=eq.pending`, { status: duyet ? "active" : "left" });
+export const quyetDinh = (rest: Rest, orgId: string, ids: string[], duyet: boolean) =>
+  rest.patch("membership", `id=in.(${ids.join(",")})&org_id=eq.${orgId}&status=eq.pending`, { status: duyet ? "active" : "left" });
 export const nhapDanhSach = (rest: Rest, orgId: string, rows: DongNhap[], xemTruoc: boolean) =>
   rest.rpc<KetQuaNhap>("nhap_danh_sach", { p_org: orgId, p_rows: rows, p_chi_xem_truoc: xemTruoc });
 export const demDanhSach = async (rest: Rest, orgId: string): Promise<Kq<{ tong: number; daVao: number }>> => {

@@ -48,7 +48,7 @@ const PHIEU_DA_NOP = () => ({
 });
 
 function bang({ vai, phase, them }) {
-  const toi = { user_id: uid(7), org_id: ORG.id, role: VAI[vai], status: "active", joined_at: "2026-09-01", organization: { slug: TRUONG } };
+  const toi = { user_id: uid(7), org_id: ORG.id, role: VAI[vai], status: "active", joined_at: "2026-09-01", organization: ORG };
   const term = { id: KY, org_id: ORG.id, name: "Học kỳ 1 năm 2026-2027", phase, phase_changed_at: sau(-1), opens_at: sau(-2), closes_at: sau(5), copied_from: null, created_at: sau(-9) };
   return {
     select: {
@@ -67,6 +67,7 @@ function bang({ vai, phase, them }) {
       dang_ky_truong: { ok: false, data: null, errors: [{ code: "slug_da_dung", params: { slug: "thpt-mau" } }] },
       thong_bao_cua_toi: THONG_BAO,
       danh_dau_da_doc: { da_doc: 2 },
+      dem_cho: { ok: true, errors: [], data: CLB.map((c, i) => ({ club_id: c.id, chosen: 10 + i * 9, capacity: c.capacity })) },
       kiem_tra_chuyen: { ok: true, data: {}, errors: [] },
       chuyen_giai_doan: ({ p_to }) => ({ ok: true, data: { phase: p_to }, errors: [] }),
       luu_dang_ky: { ok: true, data: {}, errors: [] },
@@ -75,7 +76,15 @@ function bang({ vai, phase, them }) {
       vong2_cua_toi: null, con_cua_toi: [], thong_bao_clb_cua_toi: [], phu_huynh_cua_em: { ma: [], phu_huynh: [] },
       xem_truoc_clb: vai === "student" && phase === "OPEN" ? { term, bat: true, buoi: NGAY, clb: CLB.map((c, i) => ({ ...c, ...GIOI_THIEU, quan_tam: false, chu_de: CHU_DE[i] })) } : null,
       dat_chu_de_clb: ({ p_club }) => ({ ok: true, data: { so: p_club.length }, errors: [] }),
-      nhu_cau_clb: [], danh_sach_cho_duyet: [], danh_sach_chu_nhiem: [], viec_ban_can_su: [], lich_cua_toi: { term, tu: "2026-09-01", den: "2027-05-31", muc: [] },
+      nhu_cau_clb: [], danh_sach_cho_duyet: ["Trần Minh Anh", "Nguyễn Hoàng Bảo Ngọc", "Lê Gia Huy"].map((name, i) => ({ id: uid(600 + i), role: i === 2 ? "club_staff" : "student", email: `nguoi${i}@truong.edu.vn`, name, created_at: sau(-1 - i) })),
+      // LG11: sổ điểm danh của một câu lạc bộ, hai buổi đã ghi.
+      diem_danh_clb: () => {
+        const hoc_sinh = ["Trần Minh Anh", "Nguyễn Hoàng Bảo Ngọc", "Lê Gia Huy"].map((ten, i) => ({ membership_id: uid(500 + i), ten, ma: `HS00${i + 1}`, lop: "10A1", vang_gan_day: i }));
+        const buoi = (n) => ({ id: uid(520 + n), ngay: sau(-7 * n).slice(0, 10), diem: Object.fromEntries(hoc_sinh.map((h, i) => [h.membership_id, i === n ? "vang" : "co_mat"])) });
+        return { term, clb: { id: CLB[0].id, name: CLB[0].name, day_id: CLB[0].day_id, buoi: "Thứ Hai" }, hom_nay: sau(0).slice(0, 10), hoc_sinh, buoi_gan_day: [buoi(1), buoi(2)] };
+      },
+      diem_danh: { ok: true, data: { so_em: 3 }, errors: [] },
+      danh_sach_chu_nhiem: [], viec_ban_can_su: [], lich_cua_toi: { term, tu: "2026-09-01", den: "2027-05-31", muc: [] },
     },
   };
 }

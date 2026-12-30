@@ -21,7 +21,7 @@ export default function MucQuanTri({ passkey }: { passkey: boolean }) {
         <div key={n.ten ?? i} className="muc-nhom">
           {n.ten && <p className="muc-ten"><ChuCoDinh khoa={n.ten} /></p>}
           {n.muc.map((m) => (
-            <Link key={m.khoa} href={hrefCong(locale, m.duong)} className="nav-muc" aria-current={m.dang ?? undefined}>
+            <Link key={m.khoa} href={hrefCong(locale, m.duong)} className="nav-muc" title={t(m.khoa as never)} aria-current={m.dang ?? undefined}>
               <HinhDi ten={m.hinh} dam={!!m.dang} />
               <ChuCoDinh khoa={m.khoa} />
             </Link>
