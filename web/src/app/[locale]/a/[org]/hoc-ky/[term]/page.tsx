@@ -177,7 +177,7 @@ export default async function Page({ params, searchParams }: {
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <NutGui className="link-btn">{t.giu("chiTiet.quayVe")}<span className="visually-hidden">: {t.giu(`giaiDoan.${lui}`)}</span></NutGui>
+                  <NutGui className="link-btn">{t.giu("chiTiet.quayVe")}</NutGui>
                 </form>
               )}
             </div>

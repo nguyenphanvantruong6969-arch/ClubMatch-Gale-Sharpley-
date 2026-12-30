@@ -330,7 +330,7 @@ style rather than size, always with a press state.
 
 **NT1, Truong 2026-12-30:** a button label is at most 5 words and never breaks onto a second line (`white-space: nowrap`; check `web/tests/nt1_nut_gon.test.ts`);
 buttons «kém nổi bật», learn from Apple: the second level is **tinted** (clay wash, deep clay words), not grey. Name the action, not the sentence
-(«Đóng cổng đăng ký», not «Chuyển sang đóng cổng đăng ký»).
+(«Đóng cổng đăng ký», not «Chuyển sang đóng cổng đăng ký»). The label says what will happen when pressed; a phase name after «Sang» is not an action (Truong, 2026-12-30).
 
 Three levels, 4px corners, never a pill:
 - **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat clay fill, no visible edge (a transparent border keeps the box size).

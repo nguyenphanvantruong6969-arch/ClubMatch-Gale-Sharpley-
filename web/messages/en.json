@@ -744,7 +744,7 @@
     "chiTiet": {
       "giaiDoan": "Phase",
       "tiepTheo": "Next step",
-      "quayVe": "Back one step",
+      "quayVe": "Back to setup",
       "duDieuKien": "The term is ready to move to {giaiDoan}.",
       "thieuDieuKien": "{n, plural, one {# thing} other {# things}} to do before moving to {giaiDoan}",
       "khongCoBuocTiep": "The term is archived, so there is no further phase.",
@@ -1607,7 +1607,7 @@
         "giam": "Attendance fell from {truoc} to {cuoi} over the last 3 sessions.",
         "nhieu_hoc_sinh_vang": "{vang} of {em} students missed at least 2 of the last 3 sessions without leave."
       },
-      "cachTinh": "What needs a look?",
+      "cachTinh": "How clubs get flagged",
       "cach": {
         "lau": "No attendance for 14 days or more.",
         "giam": "The attendance rate of the last 3 sessions is at least 15 points (out of 100) below the 3 before.",
@@ -1837,14 +1837,14 @@
       "truongNghi": "School day off: {ly_do}"
     },
     "nutSang": {
-      "PRECHECK": "Go to checks",
+      "PRECHECK": "Check before opening",
       "OPEN": "Open registration",
       "CLOSED": "Close registration",
-      "DEMAND_REVIEW": "Review demand",
-      "ALLOCATED": "Mark as placed",
+      "DEMAND_REVIEW": "See sign-up numbers",
+      "ALLOCATED": "Lock seats for placement",
       "PUBLISHED": "Publish results",
       "APPEAL": "Open appeals",
-      "MONITORING": "Start monitoring",
+      "MONITORING": "Start club sessions",
       "ARCHIVED": "Archive term"
     },
     "giaiDoanTrongCau": {
