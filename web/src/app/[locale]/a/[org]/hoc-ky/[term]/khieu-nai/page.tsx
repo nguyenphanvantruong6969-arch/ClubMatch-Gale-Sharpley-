@@ -52,9 +52,9 @@ export default async function Page({ params, searchParams }: {
   const daXong = don.filter(xongCua);
   const dong = (d: (typeof don)[number]) => (
     <li key={d.id} className="notice-item">
-      <p className="notice-text">
-        <strong>{d.ten || t.giu("khieuNai.khongTen")}</strong>
-        {d.ma_hs ? <span className="muted">, {d.ma_hs}</span> : null}{" "}
+      <p className="notice-text dau-hang">
+        <span><strong>{d.ten || t.giu("khieuNai.khongTen")}</strong>
+        {d.ma_hs ? <span className="muted">, {d.ma_hs}</span> : null}</span>{" "}
         <span className={CHIP[d.trang_thai]}>{tt.giu(`khieuNai.trangThai.${d.trang_thai}`)}</span>
       </p>
       <p className="muted">{tt.ghep((tt, l) => `${tt(`khieuNai.loai.${d.loai}`)}${d.buoi ? `, ${d.buoi}` : ""}, ${fmt(d.created_at, l)}`)}</p>

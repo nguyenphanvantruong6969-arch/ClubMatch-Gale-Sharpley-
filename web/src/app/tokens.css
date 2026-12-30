@@ -47,6 +47,9 @@
   --text-3:           var(--c-on-variant);   /* cùng một bậc với --text-2: chữ mờ không bao giờ nhạt hơn */
   --tonal:            var(--c-tonal);
   --on-tonal:         var(--c-on-tonal);
+  /* NT1: nút thứ hai phủ màu (kiểu tinted của Apple), đậm hơn nền xám để không giống nút tắt. NM1: phủ mực, đất nung chỉ ở logo. */
+  --tint:             color-mix(in oklab, var(--c-on-surface) 14%, var(--c-lowest));
+  --on-tint:          var(--c-on-surface);
   --brand:            var(--c-clay);
   --action:           var(--c-on-surface);
   --action-hover:     oklch(0.3477 0.0034 106.6);

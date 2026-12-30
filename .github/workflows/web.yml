@@ -158,6 +158,9 @@ jobs:
         run: |
           npx vitest run --config scripts/soi/vitest.config.ts
           node scripts/kiem-dung-yen.mjs http://localhost:3000 --soi scripts/soi/out
+      - name: Cột, bảng, nút và hàng thẳng mép với nhau ở 360 và 1280 px (NM4, Playwright)
+        if: matrix.phan == 2
+        run: node scripts/kiem-thang-hang.mjs --soi scripts/soi/out
       - name: Mọi trang sau đăng nhập mở được và bấm được (SL1, Next và Chromium thật, dữ liệu giả)
         if: matrix.phan == 2
         run: node scripts/kiem-trang-cong.mjs --anh /tmp/anh-sl1

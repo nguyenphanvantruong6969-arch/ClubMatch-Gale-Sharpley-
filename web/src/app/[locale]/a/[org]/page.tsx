@@ -166,7 +166,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
                     </h3>
                     {b.trangThai === "dang" && (
                       <>
-                        <p className="muted">{tW.giu(`buoc.${b.ma}.moTa` as never)}</p>
                         {dsViec}
                         <p className="row-actions"><LienKet className="btn btn-primary" href={denBuoc[b.ma]}>{nutBuoc(b.ma)}</LienKet></p>
                         {b.ma === "moDongCong" && theoLop.length > 0 && (
@@ -211,7 +210,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
               <HangLienKet hinh="nhatKy" coThanhBen href={hrefCong(locale, `/a/${org}/nhat-ky`)} ten={tV.giu("nhatKy.tieuDe")} />
               {passkeyBat() && <HangLienKet hinh="passkey" coThanhBen href={hrefCong(locale, `/a/${org}/passkey`)} ten={tP.giu("truong.tieuDe")} />}
               {moKhoa.length > 0 && (
-                <HangGap nhom="qt" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
+                <HangGap nhom="qt" hinh="moKhoa" ten={tV.giu("moKhoaTen")} tinhTrang={tV.giu("moKhoaTt", { n: moKhoa.length })}>
                   <ul>
                     {moKhoa.map((k) => (<li key={k.id} className="muted">{tK.ghep((tK, l) => tK("dong", { luc: luc(k.mo_luc, l), ly_do: k.ly_do }))}</li>))}
                   </ul>

@@ -112,9 +112,9 @@ describe("GG2: lớp trắng kiểu Google", () => {
 
 describe("GG2: ba bậc nút", () => {
   const css = doc("src/app/globals.css");
-  it("nút đầy to và đậm hơn; nút thứ hai là nền trung tính không viền; việc còn lại là chữ", () => {
+  it("nút đầy to và đậm hơn; nút thứ hai phủ màu nhạt không viền; việc còn lại là chữ", () => {
     expect(css).toMatch(/\.btn-primary \{\s*min-height: 3\.25rem;[^}]*font-weight: 600;[^}]*border: 1\.5px solid transparent;/);
-    expect(css).toMatch(/\.btn-secondary \{ background: var\(--tonal\);[^}]*border-color: transparent/);
+    expect(css).toMatch(/\.btn-secondary \{ background: var\(--tint\); color: var\(--on-tint\); border-color: transparent/);   // NT1: phủ màu (tinted), thay nền xám
     expect(css).toMatch(/\.link-btn \{[^}]*color: var\(--action\);[^}]*font-weight: 600;/);
   });
   it("lớp nút cũ không còn dùng", () => {

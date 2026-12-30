@@ -18,7 +18,6 @@ export default function Page() {
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("signOutTitle")}</h1>
-        <p className="lede">{t.giu("signOutLede")}</p>
       </div>
       <SignOutForm />
       {passkeyBat() && <LienKetPasskey />}

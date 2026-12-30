@@ -171,13 +171,13 @@ export default async function Page({ params, searchParams }: {
               {tien && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: tien })}
-                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t.ghep((t) => t("chiTiet.chuyenNut", { giaiDoan: t(`giaiDoanTrongCau.${tien}` as never) }))}</NutGui>
+                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t.giu(`nutSang.${tien}`)}</NutGui>
                 </form>
               )}
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <NutGui className="link-btn">{t.ghep((t) => t("chiTiet.quayVe", { giaiDoan: t(`giaiDoanTrongCau.${lui}` as never) }))}</NutGui>
+                  <NutGui className="link-btn">{t.giu("chiTiet.quayVe")}</NutGui>
                 </form>
               )}
             </div>
@@ -203,7 +203,7 @@ export default async function Page({ params, searchParams }: {
               <div className="hang-gap-ds" id="xuat">
                 {lienKet}
                 {tu("ALLOCATED") && (
-                  <HangGap nhom="hk" ten={t.giu("chiTiet.nghienCuuTieuDe")} tinhTrang={t.giu("chiTiet.nghienCuuTt")}>
+                  <HangGap nhom="hk" hinh="nghienCuu" ten={t.giu("chiTiet.nghienCuuTieuDe")} tinhTrang={t.giu("chiTiet.nghienCuuTt")}>
                     <p className="muted">{t.giu("chiTiet.nghienCuuMoTa")}</p>
                     <div className="row-actions"><a className="link-btn" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t.giu("chiTiet.nghienCuuNut")}</a></div>
                   </HangGap>

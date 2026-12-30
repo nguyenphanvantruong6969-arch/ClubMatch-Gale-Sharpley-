@@ -170,7 +170,6 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         <section className="gy-the" aria-labelledby="gy-buoc">
           <div>
             <h2 id="gy-buoc">{g.giu("buocTieuDe")}</h2>
-            <p className="gy-phu">{g.giu("buocMoTa", { n: d.buoc.length })}</p>
           </div>
           <ol className="gy-ds">{d.buoc.map(motBuoc)}</ol>
         </section>

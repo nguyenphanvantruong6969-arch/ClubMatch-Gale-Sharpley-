@@ -65,10 +65,13 @@ export default async function Page({ params, searchParams }: {
             </section>
           </div>
           <div className="cot-phu">
-            <div className="hang-gap-ds">
-              {dsHocKy.length > 1 && (
+            {/* NM4: hàng có hình và hàng không hình là hai danh sách, để chữ trong mỗi danh sách thẳng một mép. */}
+            {dsHocKy.length > 1 && (
+              <div className="hang-gap-ds">
                 <HangLienKet hinh="soSanh" href={hrefCong(locale, `/a/${org}/so-sanh`)} ten={tb.giu("lienKet")} />
-              )}
+              </div>
+            )}
+            <div className="hang-gap-ds">
               <HangGap nhom="hk" ten={t.giu("admin.taoTieuDe")}>
                 <form action={taoHocKy} className="form-grid">
                   <input type="hidden" name="locale" value={locale} />

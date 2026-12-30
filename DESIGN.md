@@ -339,16 +339,20 @@ Research: Hick's Law and Von Restorff (lawsofux.com), Fitts's Law and NN/g targe
 PM1, Truong 2026-12-25 (more premium), after Apple HIG [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): flat, told apart by
 style rather than size, always with a press state.
 
+**NT1, Truong 2026-12-30:** a button label is at most 5 words and never breaks onto a second line (`white-space: nowrap`; check `web/tests/nt1_nut_gon.test.ts`);
+buttons «kém nổi bật», learn from Apple: the second level is **tinted** (ink wash, ink words; clay is for the logo only, NM1), not grey. Name the action, not the sentence
+(«Đóng cổng đăng ký», not «Chuyển sang đóng cổng đăng ký»). The label says what will happen when pressed; a phase name after «Sang» is not an action (Truong, 2026-12-30).
+
 Three levels, 4px corners, never a pill:
 - **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat ink fill, no visible edge (a transparent border keeps the box size).
   Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
-- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Neutral `--tonal` fill, no visible border.
+- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Ink-wash `--tint` fill with `--on-tint` words (Apple's tinted style; clay stays on the logo, NM1), no visible border. A fold that does something (`.gy-mo > summary`) looks the same.
   A pressed toggle gets a 2px ink ring. Google sign-in keeps a white fill and an `outline` border (Google's brand rule).
 - **Text action (`.link-btn`)**: everything else. Ink, weight 600, underlined, at least `--tap` high.
   The click area is wider than the words (MN3, Truong 2026-12-29: "might be off a bit but still click"): `--s-xs` on each side through `::after`, also on `a.crumb` and `a.cham`, so keep neighbours at least `--s-md` apart. **Chi tiết** reaches further into the empty space around it. Nothing visible moves.
 
 When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
-actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words, verb first;
+actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words where possible and never more than 5, verb first;
 keep the words that state a consequence («Xoá cả thử thách này», «Gửi cho 32 học sinh»). Every function, confirmation, no-JS path and keyboard path stays;
 no auto-submit on change.
 - **Focus:** 3px Focus Indigo outline, 2px offset. Never remove outline.
@@ -588,6 +592,8 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    the current menu item and the VI/EN switch are pills, the icon buttons are circles, and its menu has large corners. Nowhere else.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.
+   Truong, 2026-12-30: "loại bỏ tối đa eye brow text bằng mọi giá". The same goes for the small grey line under a title when it only says what the title,
+   the field label or the button already says: delete it. What stays: a deadline, a figure, a status, a consequence, an empty state, legal text.
 8. **Professional voice** (Truong: «bỏ hoàn toàn cách xưng hô thân mật»). Vietnamese text never uses «bạn», «mình», «thầy cô», «anh chị»,
    «con», «em», «nhé», «cảm ơn» or exclamation marks. Drop the subject; if it would be ambiguous, name the role («học sinh», «giáo viên»,
    «phụ huynh», «nhà trường»). No "!" as a sign in front of an error, announcement or instruction either, from CSS or an icon (Truong, 2026-12-26).
@@ -647,6 +653,12 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 20. **A number that matters is seen, then read** (NM2, NM3; Truong, 2026-12-30: "nội dung tôi đóng khung có thể được visualize tốt hơn"). The one or two figures a page is
     about are large, with a bar that spans the column; the words follow the figure. Bars next to each other share one scale. Every bar has its value in text. No icon is
     repeated down a list of the same kind of thing. A table sorted by a figure lets the reader flip the order from the column name (`aria-sort`).
+
+21. **One line for everything that starts together** (NM4; Truong, 2026-12-30: "các element phải align với nhau bao gồm cả nút"). From 64rem the side column starts exactly on the top edge of
+    the white sheet: the cap height of its heading, or the first Hairline of its list. The sheet's glow is shifted down so that its visible top is its real top.
+    Text, Hairlines, tables and buttons in one column share the same left and right edge; a table has no outer padding and no filled header. In a list of rows,
+    either every row has an icon or none has. A status sits at the end edge, never right after a name of varying length. Controls in one row share a centre line.
+    Measured in Chromium at 360 and 1280 px by `web/scripts/kiem-thang-hang.mjs` (CI).
 
 ### The laws to follow (PX27)
 Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).

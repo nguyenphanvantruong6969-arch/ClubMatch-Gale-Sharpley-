@@ -36,7 +36,6 @@ export default async function Page({ params, searchParams }: {
       <LienKet className="crumb" href={hrefCong(locale, `/t/${org}/diem-danh`)}>← {t.giu("hoSo.veDiemDanh")}</LienKet>
       <div className="page-head">
         <h1>{r.data.clb.name}</h1>
-        <p className="muted">{t.giu("hoSo.tieuDe")}</p>
         <p><LienKet className="cham" href={hrefCong(locale, `/t/${org}/diem-danh/${club}`)}>{t.giu("hoSo.xemDiemDanh")}</LienKet></p>
       </div>
       <FlashView flash={docFlash(await searchParams)} t={tt} coMa={coMa} />

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 — NM4 (web): mọi thứ thẳng một đường, bỏ chữ nhỏ quanh tiêu đề
+- Truong: "các element phải align với nhau bao gồm cả nút", mẫu là khung trắng thẳng với "Học kỳ". Trên mọi trang hai cột, cột phụ bắt đầu đúng ở mép trên của tờ trắng.
+- Bảng rộng đúng bằng cột: chữ, đường kẻ và nút dưới bảng cùng một mép (trước đây nền đầu bảng thò ra 8px mỗi bên). "Mở khoá khẩn" và "Bản xuất cho nghiên cứu" có hình như các hàng cùng nhóm.
+  Vòng tròn tiến độ học kỳ thẳng với tiêu đề; tên giáo viên cùng dòng với tên câu lạc bộ; tình trạng đơn báo sai và nút "Công bố lượt này" nằm ở mép cuối.
+- Bỏ các câu nhỏ chỉ nhắc lại tiêu đề: năm bước ở trang quản trị, nhật ký, hồ sơ câu lạc bộ, gợi ý chỉ tiêu, Hỏi đáp, Cách hoạt động, Chạy thử, tham gia, vào bằng mã, đăng xuất. Giữ hạn, số liệu, hậu quả và văn bản pháp lý.
+- Hợp nhất NT1: nút thứ hai vẫn phủ màu và tối đa 5 từ, màu phủ là mực thay cho đất nung (NM1).
+- Tệp: `web/src/app/{globals,tokens}.css`, `components/ui/HangGap.tsx`, `components/phan_bo/GoiYChiTieu.tsx`, các trang trên, `messages/{vi,en}.json`, `lib/giao_dien/hinh_trang.ts` (sinh lại), `scripts/kiem-thang-hang.mjs` (mới), `.github/workflows/web.yml`, `DESIGN.md`.
+- Test: `web/tests/nm4_thang_hang.test.ts` (mới) và phép đo bằng Chromium trong CI; `gg1_a`, `pm2_trang_sau_dang_nhap` theo cách bày mới.
+
 ## 2026-12-30 — NM2, NM3 (web): trang Gợi ý chỉ tiêu và trang quản trị trường đọc bằng hình
 - **NM2, Gợi ý chỉ tiêu.** Kết quả chung hiện bằng hình ngay đầu trang (thanh nguyện vọng 1, ô từng lượt, hai thanh tốt hơn và kém hơn cùng thang đo). Mỗi bước là một
   hàng: bên bớt chỗ, số chỗ chuyển, bên thêm chỗ; bấm một lần thấy cả lý do, số liệu và ai đổi. Mọi bước đều hiện (trước đây gấp từ bước 6, thành gấp trong gấp).
@@ -18,6 +27,13 @@
 - Ảnh máy ở trang chủ (`web/public/anh-*.png`) chụp lại từ màn hình thật với dữ liệu mô phỏng.
 - Tệp: `web/src/app/{tokens,globals,khung_ke,vat_lieu}.css`, `app/{manifest.ts,global-error.tsx}`, `components/trang/{DaiThe,MoPhong,VaiTro}.css`, `lib/giao_dien/che_do.ts`, `public/offline.html`, `scripts/{chup-anh-san-pham,anh_du_lieu_en}.mjs`, `DESIGN.md`.
 - Kiểm thử: `web/tests/nm1_nen_trung_tinh.test.ts` (mới); `gg2_nut_mau`, `px2_che_do_toi`, `ung_dung_cai_dat` theo bảng màu mới, ngưỡng tương phản giữ nguyên.
+
+## 2026-12-30 — NT1 (web): nút ngắn, một dòng, nổi hơn
+
+- Mọi nhãn nút tối đa 5 từ và nằm trên một dòng; chỉ khi chữ phóng to quá khổ màn hình (khổ dưới 19rem) mới xuống dòng. Nhãn ngắn khi ngữ cảnh đã rõ ("Duyệt", "Gán", "Đóng cổng"), dài hơn khi chưa rõ ("Kiểm tra trước mở cổng", "Xem số lượng đăng ký").
+- Nút thứ hai và việc mở ra (như "Đổi giáo viên") phủ màu đất nhạt, chữ đậm, theo kiểu tinted của Apple, thay nền xám. Góc vẫn 4px.
+- Tệp: `web/src/app/{globals,tokens,giu_cho}.css`, `messages/{vi,en}.json`, trang học kỳ, `DESIGN.md`.
+- Kiểm thử: `web/tests/nt1_nut_gon.test.ts` (mới); đổi theo nhãn và kiểu mới: `gg1_a`, `gg1_d`, `gg2_nut_mau`, `bt9_thay_doi_chua_gui`.
 
 ## 2026-12-30 — LG13, LG14 (web): tối ưu không gian, thanh bên gấp được (không thêm chữ nào)
 

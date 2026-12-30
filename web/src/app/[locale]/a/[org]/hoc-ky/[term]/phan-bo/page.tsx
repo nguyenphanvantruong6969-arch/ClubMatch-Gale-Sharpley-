@@ -158,10 +158,10 @@ export default async function Page({ params, searchParams }: {
                         </tr>
                         <tr className="dong-phu">
                           <td colSpan={5}>
-                            {r.chosen_at && <span className="chip">{t.giu("phanBo.daChon")}</span>}
-                            {i === 0 && !r.chosen_at && <span className="chip">{t.giu("phanBo.moiNhat")}</span>}
                             <span className="chi-hep">{t.ghep((t, l) => `${t("phanBo.cotNv23")}: ${pt(s.nv2_3, s.so_dong, l)}, ${t("phanBo.cotTuDo")}: ${s.tu_do_thay}`)}</span>
                             <span>{t.giu("phanBo.soDong", { n: s.so_dong })}</span>
+                            {r.chosen_at && <span className="chip">{t.giu("phanBo.daChon")}</span>}
+                            {i === 0 && !r.chosen_at && <span className="chip">{t.giu("phanBo.moiNhat")}</span>}
                             {i === 0 && doi !== null && <span>{t.giu("phanBo.doiLan", { n: doi })}</span>}
                             {truoc && truoc.input_hash !== r.input_hash && <strong>{t.giu("phanBo.duLieuDoi")}</strong>}
                             {i === 0 && xepDuoc && !r.chosen_at && (
