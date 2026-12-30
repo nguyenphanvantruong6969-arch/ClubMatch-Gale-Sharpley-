@@ -103,6 +103,7 @@
   /* Mọi liên kết và chữ bấm được đều gạch chân (Truong, 2026-12-24); trừ nút, logo, chuông và thanh mục, vốn có hình riêng. */
   /* NM11 (Truong, 2026-12-30): gạch chân nằm dưới dấu nặng và liền một nét, không né chân chữ. */
   html { text-decoration-skip-ink: none; }
+  abbr[title] { text-decoration-skip-ink: none; text-underline-offset: 0.35em; }
   a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
   a:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
@@ -737,6 +738,14 @@
   .check-row .co-hinh-di { align-items: baseline; }
   .check-row .co-hinh-di .hinh-di { align-self: center; }
   .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; border-block-end-color: var(--action); }
+  /* NM12 (Truong, 2026-12-30: "làm nó rõ hơn như một cái tab"): mục chưa chọn là một thẻ nền phủ bo hai góc trên, mục đang xem là thẻ trắng có vạch mực.
+     Áp dụng cho mọi thanh tab, gồm thanh chính của cổng. */
+  .portal-tabs a { justify-content: center; padding-inline: var(--s-sm); border-radius: var(--r-md) var(--r-md) 0 0; }
+  @media (max-width: 39.99rem) {
+    .portal-tabs a { flex: 1 1 auto; }
+    .portal-tabs > a:first-child { padding-inline-start: var(--s-xs); }
+    .portal-tabs a { padding-inline: var(--s-xs); }
+  }
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
   @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } .portal-tabs > a:first-child { padding-inline-start: 0; } }
   /* Ba mục không đủ chỗ cho hình ở điện thoại: bỏ hình, giữ chữ trên một hàng (V1 cho phép chữ không hình). */

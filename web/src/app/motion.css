@@ -91,6 +91,9 @@
   /* Thanh cổng: gạch chân trượt vào mục đang xem. */
   .portal-tabs a { background: linear-gradient(currentColor 0 0) 50% 100% / 0 2px no-repeat, var(--bam-lop); transition: --bam var(--t-fast) linear, background-size 250ms var(--ease-out), color var(--t-fast); }
   .portal-tabs a:hover { background-size: 100% 2px, auto; }
+  /* NM12: nền của tab đặt ở đây vì luật `background` phía trên nằm ngoài @layer. */
+  .portal-tabs a:not([aria-current="page"]) { background-color: var(--tint); color: var(--text); }
+  .portal-tabs a[aria-current="page"] { background-color: var(--c-lowest); }
 
 
 }

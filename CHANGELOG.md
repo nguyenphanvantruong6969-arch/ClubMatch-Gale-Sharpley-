@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM12 (web): tab nhìn ra là tab, gạch chân dưới dấu ở mọi nơi
+
+- Truong: "sửa ở mọi tab", "làm nó rõ hơn như một cái tab". Mục chưa chọn là thẻ nền phủ bo hai góc trên, mục đang xem là thẻ trắng có vạch mực; trên điện thoại các tab chia hết bề ngang. Áp dụng cho mọi thanh tab. Gạch chấm của chữ viết tắt cũng hạ xuống dưới dấu.
+- Tệp: web/src/app/{globals,motion}.css, DESIGN.md. Test: web/tests/nm12_tab_ro.test.ts.
+
 ## 2026-12-30 — NM11 (web): gạch chân liền nét, GMT+7, hai tab một hàng
 
 - Truong đánh dấu trên ảnh: gạch chân che dấu và bị đứt, tab thứ hai kê lệch, "GMT+7". Gạch chân hạ xuống 0.35em và không né chân chữ; liên kết quay lại (có mũi tên) không gạch chân.
