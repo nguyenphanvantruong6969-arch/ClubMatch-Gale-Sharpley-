@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import LienKet from "@/components/LienKet";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
@@ -54,7 +55,7 @@ export default async function Page({ params, searchParams }: {
           </span>
           <span className="cap-o">
             <label htmlFor="mo-ngay">{t.giu("ngay")}</label>
-            <input id="mo-ngay" type="date" name="ngay" required />
+            <ONgay id="mo-ngay" name="ngay" required />
           </span>
           <button className="btn btn-secondary" type="submit">{t.giu("moBuoi")}</button>
         </form>

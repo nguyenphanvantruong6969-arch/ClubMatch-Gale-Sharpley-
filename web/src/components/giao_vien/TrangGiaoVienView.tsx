@@ -9,7 +9,7 @@ import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
 import { hrefCong } from "@/lib/portal/dieu_huong";
 import type { NhomHocKy, XepTrang } from "@/lib/portal/trang_giao_vien";
 
-const ngayNghi = ngayGio("vi", (l) => ({ day: "numeric", month: l === "en" ? "short" : "numeric", timeZone: "UTC" }));
+const ngayNghi = ngayGio("vi", { dateStyle: "short", timeZone: "UTC" });
 
 export type SoLieuClb = { so_em: number; so_buoi: number; can_xem: number };
 export type DuLieuTrang = {

@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { coGiu } from "../src/i18n/giu_cho";
-import { renderToStaticMarkup } from "react-dom/server";
+import { veChuoi as renderToStaticMarkup } from "./ve_co_loi_van";
 import { describe, expect, it } from "vitest";
 import CaiDatForm from "../src/components/thu_thach/CaiDatForm";
 import CauHoiForm from "../src/components/thu_thach/CauHoiForm";

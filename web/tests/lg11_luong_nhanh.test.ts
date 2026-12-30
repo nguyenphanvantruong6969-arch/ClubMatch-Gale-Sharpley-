@@ -25,7 +25,8 @@ vi.mock("@/i18n/navigation", () => ({ Link: (p: { children: ReactNode }) => h("a
 import { duyetAction } from "../src/app/[locale]/a/[org]/thanh-vien/actions";
 import { ganGiaoVien, taoHocKy, themClb } from "../src/app/[locale]/a/[org]/hoc-ky/actions";
 import { luuDiemDanhAction } from "../src/app/[locale]/t/[org]/diem-danh/actions";
-import { ChonHet, ChonLoai, ChonThu, NutDaChon, ONgay } from "../src/components/bieu_mau/DienNhanh";
+import { ChonHet, ChonLoai, ChonThu, NutDaChon } from "../src/components/bieu_mau/DienNhanh";
+import ONgay from "../src/components/bieu_mau/ONgay";
 import SignInForm from "../src/components/SignInForm";
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -132,7 +133,7 @@ describe("LG11: điểm danh", () => {
   });
   it("chọn ngày trên lịch thì mở luôn; đang gõ bàn phím thì chưa", async () => {
     const gui = vi.spyOn(HTMLFormElement.prototype, "requestSubmit").mockImplementation(() => {});
-    dung(h("form", null, h(ONgay, { name: "ngay", max: "2026-12-31" })));
+    dung(h("form", null, h(ONgay, { name: "ngay", max: "2026-12-31", tuGui: true })));
     const o = hop.querySelector("input")!;
     act(() => { o.dispatchEvent(new KeyboardEvent("keydown", { key: "2", bubbles: true })); });
     await go(o, "2026-12-02");

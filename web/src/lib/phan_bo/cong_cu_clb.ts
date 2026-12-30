@@ -124,5 +124,5 @@ export function ngayThu(ngay: string, locale: string): string {
 }
 
 export function ngayHien(ngay: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${ngay.slice(0, 10)}T00:00:00Z`));
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(`${ngay.slice(0, 10)}T00:00:00Z`));
 }

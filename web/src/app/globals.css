@@ -864,7 +864,21 @@
   .form-row select { max-inline-size: 100%; min-inline-size: 0; }
   /* Nhãn, ô và nút trên một hàng: cùng chiều cao, cùng tâm. */
   .form-row:has(> label, > .cap-o) { align-items: center; }
-  :is(.form-row, .form-row > .cap-o) > input[type="date"] { flex: 1 1 9.5rem; inline-size: 9.5rem; min-inline-size: 0; max-inline-size: 11rem; }
+  /* NM6: ô ngày DD/MM/YYYY (bieu_mau/ONgay.tsx). Ô của trình duyệt trong suốt, nằm trên hình tờ lịch để mở lịch. */
+  .o-ngay { position: relative; display: block; inline-size: 10.5rem; max-inline-size: 100%; min-inline-size: 0; }
+  .o-ngay-gio { inline-size: 15rem; }
+  /* Chữ phóng 200 % trên điện thoại: ô ngày giờ co theo khung, không đẩy trang tràn ngang. */
+  .field:has(> .o-ngay) { grid-template-columns: minmax(0, 1fr); min-inline-size: 0; max-inline-size: 100%; }
+  .form-row .o-ngay { flex: 0 1 10.5rem; }
+  .o-ngay > input.o-ngay-chu { inline-size: 100%; min-block-size: var(--tap); padding-block: 0; padding-inline: var(--s-sm) var(--tap); font: inherit; font-size: max(1rem, 1em); font-variant-numeric: tabular-nums lining-nums; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
+  .o-ngay > .o-ngay-hinh { position: absolute; inset-inline-end: 0.875rem; inset-block: 0; margin-block: auto; color: var(--text); pointer-events: none; }
+  .o-ngay > input.o-ngay-goc { position: absolute; inset-inline-end: 0; inset-block: 0; inline-size: var(--tap); min-inline-size: 0; block-size: 100%; min-block-size: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+  .o-ngay > .o-ngay-goc::-webkit-calendar-picker-indicator { position: absolute; inset: 0; inline-size: auto; block-size: auto; margin: 0; cursor: pointer; }
+  .o-ngay > .o-ngay-goc:disabled { cursor: not-allowed; }
+  @media (scripting: none) {
+    .o-ngay > :is(.o-ngay-chu, .o-ngay-hinh) { display: none; }
+    .o-ngay > input.o-ngay-goc { position: static; inline-size: 100%; min-block-size: var(--tap); padding-inline: var(--s-sm); opacity: 1; }
+  }
   :is(.form-row, .form-row > .cap-o) > :is(input[type="date"], select) { min-height: var(--tap); padding-inline: var(--s-sm); font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
   /* Hàng có việc ở cuối: chữ bên trái, việc bên phải, cùng một mép ở mọi hàng. */
   .hang-viec { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: center; }
@@ -914,6 +928,7 @@
   @media (max-width: 40rem) { .hang-su-kien { grid-template-columns: minmax(0, 1fr); } .hang-su-kien > :last-child { justify-content: flex-start; text-align: start; } }
   /* Ô ngắn đứng cạnh nhau khi đủ chỗ. */
   .o-ngan { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--s-sm); align-items: start; }
+  .o-ngan:has(.o-ngay-gio) { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
   .invite-list { list-style: none; padding: 0; display: grid; border-block-end: 1px solid var(--border); }
   .invite-card { display: flex; flex-wrap: wrap; gap: var(--s-md); align-items: center; padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
   .invite-qr svg { display: block; inline-size: 132px; block-size: 132px; background: #fff; border-radius: var(--r-sm, 4px); }
@@ -1399,7 +1414,6 @@
     .phu-truoc > .cot-phu { grid-area: 1 / 2; }
     .phu-truoc > .cot-chinh { grid-area: 1 / 1; }
     /* Liên kết nhảy xuống việc của buổi chỉ cần khi chúng nằm dưới bảng. */
-    .lk-viec { display: none; }
   }
   /* GG2: lớp nền kiểu Google (Truong, 2026-12-24). Nền trang là `--surface` (trắng ngả), mỗi trang có đúng MỘT tờ trắng
      `--surface-raised`: cột chính khi trang có hai cột, còn không thì cả thân trang. Không bóng, không viền; cột phụ nằm trên nền.
@@ -1596,7 +1610,7 @@
 
   /* BT14: mọi chỗ khai chữ số rộng bằng nhau đều lấy chữ số từ "so-deu". Đặt cuối lớp để thắng `font-family: inherit`.
      Thêm chỗ mới có tnum thì thêm vào đây (tests/bt14_so_deu.test.ts giữ). Tắt kern: Arial và Liberation kéo hai số «1» lại gần nhau. */
-  .num, .field input[autocomplete="one-time-code"], .dcs, .thuat-si > li > .moc, .gv-so, .ma-dai, .sheet-facts dd, .seat-text,
+  .num, .o-ngay > input.o-ngay-chu, .field input[autocomplete="one-time-code"], .dcs, .thuat-si > li > .moc, .gv-so, .ma-dai, .sheet-facts dd, .seat-text,
   .bs4-ve li, .rank-n, .figure-line, .progress-table, .table-wrap .cot-so, .gy-o-so, .gy-doi, .gy-the-doi, .gy-cot dd, .nop-so,
   .gy .table-wrap .gy-so, .lb-gio, .lb-tien-do, .ll-phieu i { font-family: "so-deu", var(--font); font-kerning: none; }
 }

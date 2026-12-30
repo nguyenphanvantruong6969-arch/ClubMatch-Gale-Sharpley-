@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useRef, type ReactNode, type SelectHTMLAttributes } from "react";
 import NutGui from "@/components/ui/NutGui";
 
 /**
@@ -27,15 +27,6 @@ export function ChonThu({ o, ...con }: Chon) {
 /** Loại có giới hạn thì số chỗ là bắt buộc: trình duyệt báo ngay tại ô, không gửi đi rồi mất phần đã gõ. */
 export function ChonLoai({ o, ...con }: Chon) {
   return <select {...con} onChange={(e) => { const cho = oCua(e.currentTarget, o); if (cho) cho.required = e.currentTarget.value !== "FREE"; }} />;
-}
-
-/** Chọn ngày trên lịch là mở ngày đó. Đang gõ bằng bàn phím thì chờ Enter hoặc nút, vì mỗi phím đã đổi giá trị của ô. */
-export function ONgay(p: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
-  const go = useRef(false);
-  return (
-    <input {...p} type="date" onKeyDown={() => { go.current = true; }} onPointerDown={() => { go.current = false; }}
-      onChange={(e) => { if (!go.current && e.currentTarget.value && e.currentTarget.checkValidity()) e.currentTarget.form?.requestSubmit(); }} />
-  );
 }
 
 const oChon = (form: string) => [...document.querySelectorAll<HTMLInputElement>(`input[type="checkbox"][name="id"][form="${form}"]`)];

@@ -38,7 +38,7 @@ function rut() {
   const CHU = "thong bao truong hoc sinh tham gia cau lac bo ";
   const but = document.createElement("canvas").getContext("2d");
   const tinh = (e) => getComputedStyle(e);
-  const HOP = "input, select, textarea, svg, img, canvas, meter, progress, .seat-bar";
+  const HOP = "input, select, textarea, svg, img, canvas, meter, progress, .seat-bar, .o-ngay";
   const RIENG = `.btn, button, summary, label, chu-c, ${HOP}`;
   const px = (n) => Math.round(n / 4) / 4; // rem, bội của 4px
   const co = (e) => e.dataset.kc === "1";

@@ -1321,7 +1321,6 @@
         "tu_choi": "Decline",
         "dang_xem": "Mark as being reviewed"
       },
-      "ghiChu": "Accepting does not change results. Fix the data and tell the student.",
       "lienKetMoTa": "Students report score, medal or choice errors in the first 3 days of the Appeals phase.",
       "moTrang": "Open the reports",
       "traLoi": "Reply",
@@ -1656,9 +1655,6 @@
       "daNghi": "cancelled",
       "cacBuoiNghi": "Logs and cancelled sessions",
       "luuKeHoach": "Save plan",
-      "chuaGhi": "Not written",
-      "daGhi": "Written",
-      "soBuoi": "{n, plural, one {# session} other {# sessions}}",
       "diaDiemGoiY": "Students see this room.",
       "truongNghi": "school day off"
     },
@@ -1689,8 +1685,6 @@
       "guiNhap": "Send for approval",
       "choDuyet": "Waiting for the teacher",
       "rut": "Withdraw",
-      "soNguoi": "{n, plural, one {# person} other {# people}}",
-      "chuaCo": "None yet",
       "soChoDuyet": "{n} awaiting approval",
       "tieuDeViDu": "Example: New meeting room this week"
     },
@@ -1720,7 +1714,6 @@
       "suKien": "Events attended",
       "tamTinh": "Waiting for a teacher",
       "tamTinhMoTa": "These numbers are provisional, based on attendance, and are not printed.",
-      "du": "All confirmed",
       "cho": "{n} to confirm"
     },
     "suKien": {
@@ -3009,7 +3002,6 @@
     "lichSu": "Recent attendance",
     "chuThich": "V absent without leave, P excused.",
     "traChoTieuDe": "Seats that can be released",
-    "traChoMoTa": "The student leaves and the seat goes to the next in line.",
     "traChoXacNhan": "Release the seat of {ten} (absent {vang} of the last {so} sessions)",
     "traCho": "Release seat",
     "moDiemDanh": "Attendance",
@@ -3045,16 +3037,12 @@
     "khongCoBuoi": "No scheduled session.",
     "moBuoi": "Open this session",
     "caKy": "Whole term",
-    "soBuoi": "{n, plural, one {# session} other {# sessions}}",
-    "toiNghi": "Cancel or change room",
-    "toiDoiPhong": "Change room",
     "cotTrangThai": {
       "co_mat": "Present",
       "vang": "No leave",
       "vang_phep": "Excused"
     },
     "viecKhac": "Also",
-    "chuaLuu": "This session is not saved yet.",
     "hang": {
       "so": "{em, plural, one {# student} other {# students}}, {buoi, plural, one {# session} other {# sessions}} recorded",
       "canXem": "{n} to follow up"
@@ -3519,7 +3507,6 @@
     },
     "chuoiLoi": "The log could not be checked. Try again later.",
     "kiemChuoi": "Check the log",
-    "chuaKiem": "Not checked",
     "maKhac": "Other ({ma})",
     "khongChiTiet": "There are no further details to show.",
     "giaTri": {
@@ -4831,5 +4818,12 @@
     "t": "Teacher page",
     "s": "Student page",
     "ph": "Parent page"
+  },
+  "oNgay": {
+    "sai": "Enter the date as 30/12/2026.",
+    "saiGio": "Enter the date and time as 30/12/2026 17:00.",
+    "thieu": "Choose a date.",
+    "som": "Choose {ngay} or later.",
+    "muon": "Choose {ngay} or earlier."
   }
 }

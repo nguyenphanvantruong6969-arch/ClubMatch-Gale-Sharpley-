@@ -1,9 +1,9 @@
 /** BN2: trang điểm danh một câu lạc bộ gọn lại: một việc nổi bật, việc ít dùng gấp thành hàng. Dữ liệu MÔ PHỎNG. */
-import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { prerender } from "react-dom/static";
 import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
+import { bocLoiVan } from "./ve_co_loi_van";
 import en from "../messages/en.json";
 import viMsg from "../messages/vi.json";
 
@@ -32,7 +32,7 @@ const ban = { ban: [], buoi_ho: [] };
 async function dung(ngay: string, dd = d(), n = nk(), locale = "vi"): Promise<string> {
   const chung = { locale, org: "x", ve: "t" as const, d: dd, nhatKy: n, ban };
   const caKy = await CongCuBuoi({ ...chung, thamGia: null });
-  const { prelude } = await prerender(createElement("div", null, await DiemDanhClbView({ ...chung, ngay, children: caKy })));
+  const { prelude } = await prerender(bocLoiVan(createElement("div", null, await DiemDanhClbView({ ...chung, ngay, children: caKy })), locale));
   return new Response(prelude).text();
 }
 const dem = (h: string, s: string | RegExp) => h.split(s).length - 1;
@@ -60,7 +60,7 @@ describe("BN2: trang điểm danh gọn", () => {
   it("hàng kế hoạch cho thấy phòng và thời lượng mà không cần mở", async () => {
     const h = await dung(TOI, d(), nk({ buoi: [{ ngay: TOI, noi_dung: "Tập", dia_diem: "A204", so_phut: 90 }] }));
     expect(h).toContain('<span>Kế hoạch</span><span class="hang-gap-tt">A204, 90 phút</span>');
-    expect(await dung(TOI)).toContain('<span>Kế hoạch</span><span class="hang-gap-tt">Chưa ghi</span>');
+    expect(await dung(TOI)).toContain("<span>Kế hoạch</span></summary>"); // NM6: chưa ghi thì không có dòng nhỏ
   });
   it("học sinh vắng nhiều vẫn hiện, không bị gấp", async () => {
     const h = await dung(NAY, d({ hoc_sinh: [{ membership_id: "m", ten: "Nguyễn An", ma: "", lop: "10A1", vang_gan_day: 2 }] }));
@@ -103,9 +103,10 @@ describe("BN2: hai cột ở màn hình rộng", () => {
     expect(phu).not.toContain('id="viec-buoi"');
     thuTu(phu, ['id="tra-cho"', 'id="ca-ky"']);
   });
-  it("lối tắt xuống việc của buổi có đích và mang lớp ẩn khi hai cột", async () => {
-    expect(await dung(NAY)).toContain('<p class="lk-viec"><a class="cham" href="#viec-buoi">');
-    expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/\.lk-viec \{ display: none; \}/);
+  it("NM6: giữa ngày và bảng không còn câu «chưa được lưu» hay lối tắt; việc của buổi vẫn đứng ngay dưới nút lưu", async () => {
+    const h = await dung(NAY);
+    expect(h.slice(h.indexOf('id="ghi"'), h.indexOf("<table"))).not.toMatch(/chưa được lưu|#viec-buoi/);
+    expect(h).toContain('id="viec-buoi"');
   });
   it("không biểu mẫu nào mất, trường ẩn đủ", async () => {
     const h = await dung(NAY, vang);

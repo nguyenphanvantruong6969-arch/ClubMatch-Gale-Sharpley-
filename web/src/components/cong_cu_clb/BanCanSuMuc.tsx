@@ -11,7 +11,7 @@ export default async function BanCanSuMuc({ locale, d, hocSinh, mo, an }: {
 }) {
   const t = await getTranslations({ locale, namespace: "hocKy.ban" });
   return (
-    <HangGap nhom="ca-ky" ten={t.giu("trangTieuDe")} tinhTrang={d.ban.length > 0 ? t.giu("soNguoi", { n: d.ban.length }) : t.giu("chuaCo")}>
+    <HangGap nhom="ca-ky" ten={t.giu("trangTieuDe")}>
       <p className="muted">{t.giu("moTa")}</p>
       {d.ban.length > 0 && (
         <ul className="notice-list">

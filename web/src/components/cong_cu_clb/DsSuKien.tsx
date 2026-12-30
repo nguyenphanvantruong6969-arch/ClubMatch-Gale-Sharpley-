@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -54,7 +55,7 @@ export default async function DsSuKien({ locale, org, ve, d, href }: {
             <div className="o-ngan">
               <div className="field">
                 <label htmlFor="sk-ngay">{t.giu("ngay")}</label>
-                <input id="sk-ngay" name="ngay" type="date" required min={d.hom_nay} />
+                <ONgay id="sk-ngay" name="ngay" required min={d.hom_nay} />
               </div>
               <div className="field">
                 <label htmlFor="sk-phut">{t.giu("soPhut")}</label>

@@ -11,7 +11,7 @@ export default async function XacNhanThamGia({ locale, d, an }: { locale: string
   const b = await getTranslations({ locale, namespace: "hocKy.ban" });
   const canXacNhan = d.hoc_sinh.filter((h) => !h.da_xac_nhan || h.co_thay_doi).length;
   return (
-    <HangGap nhom="ca-ky" ten={t.giu("tieuDe")} tinhTrang={canXacNhan === 0 ? t.giu("du") : t.giu("cho", { n: canXacNhan })}>
+    <HangGap nhom="ca-ky" ten={t.giu("tieuDe")} tinhTrang={canXacNhan === 0 ? undefined : t.giu("cho", { n: canXacNhan })}>
       <p className="muted">{canXacNhan === 0 ? t.giu("daDu") : t.giu("conLai", { n: canXacNhan })}</p>
       {canXacNhan > 0 && (
         <form action={xacNhanThamGiaAction} className="row-actions">

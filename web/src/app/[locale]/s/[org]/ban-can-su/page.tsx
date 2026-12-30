@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -73,15 +74,15 @@ export default async function Page({ params, searchParams }: {
               {/* LB4: ô đổi ngày luôn hiện, vì mỗi hàng gấp là một lần bấm. */}
               <form method="get" className="form-row doi-ngay">
                 <input type="hidden" name="clb" value={x.clb.id} />
-                <label htmlFor="ban-ngay">{d.giu("ngay")}</label>
-                <input id="ban-ngay" type="date" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
+                <label className="visually-hidden" htmlFor="ban-ngay">{d.giu("ngay")}</label>
+                <ONgay id="ban-ngay" name="ngay" defaultValue={x.ngay} max={x.hom_nay} />
                 <button className="link-btn" type="submit">{d.giu("chonNgay")}</button>
               </form>
             </div>
             {x.gv_da_ghi ? <p>{t.ghep((t, l) => t("gvDaGhi", { ngay: ngayHien(x.ngay, l) }))}</p> : (
               <form action={diemDanhHoAction} key={x.ngay}>
                 {chung}
-                {x.hoc_sinh.some((hs) => hs.trang_thai) ? <p className="muted">✓ {d.giu("daCoBuoi")}</p> : <p><strong>{d.giu("chuaLuu")}</strong></p>}
+                {x.hoc_sinh.some((hs) => hs.trang_thai) && <p className="da-luu">✓ {d.giu("daCoBuoi")}</p>}
                 <div className="table-wrap bang-du bang-dd" tabIndex={0}>
                   <table className="progress-table">
                     <caption className="visually-hidden">{t.giu("diemDanhHo")}</caption>

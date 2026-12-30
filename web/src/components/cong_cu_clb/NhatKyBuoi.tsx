@@ -12,7 +12,7 @@ export default async function NhatKyBuoi({ locale, d, ngay, an }: { locale: stri
   const toi = ngay > d.hom_nay;
   const tomTat = t.ghep((t) => [b?.dia_diem, b?.so_phut ? t("phut", { n: b.so_phut }) : ""].filter(Boolean).join(", "));
   return (
-    <HangGap nhom="buoi" ten={toi ? t.giu("keHoach") : t.giu("nhatKy")} tinhTrang={tomTat || (b?.noi_dung ? t.giu("daGhi") : t.giu("chuaGhi"))}>
+    <HangGap nhom="buoi" ten={toi ? t.giu("keHoach") : t.giu("nhatKy")} tinhTrang={tomTat || undefined}>
       <form action={ghiBuoiAction} className="form-grid" key={ngay}>
         {an}
         <div className="field">
@@ -46,7 +46,7 @@ export async function DsNhatKy({ locale, d }: { locale: string; d: NhatKy }) {
   if (ds.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "hocKy.buoi" });
   return (
-    <HangGap nhom="ca-ky" ten={t.giu(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi")} tinhTrang={t.giu("soBuoi", { n: ds.length })}>
+    <HangGap nhom="ca-ky" ten={t.giu(nghi.size > 0 ? "cacBuoiNghi" : "cacBuoi")}>
       <ul className="notice-list">
         {ds.map((ngay) => {
           const b = ngayGhi.get(ngay) ?? { ngay, noi_dung: "", dia_diem: "", so_phut: null };
