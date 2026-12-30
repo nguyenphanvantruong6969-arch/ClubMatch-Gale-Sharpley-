@@ -21,7 +21,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       <TinNhanKhach ns={NS_TRANG.vao}>
         <VaoForm locale={locale} ve={ve} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} />

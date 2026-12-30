@@ -41,7 +41,6 @@ export default function Page() {
     <div className="wrap page trang-doc">
       <div className="page-head">
         <h1>{m.giu("/how-it-works.title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       <ol className="flow">
         {STEPS.map((s, i) => (

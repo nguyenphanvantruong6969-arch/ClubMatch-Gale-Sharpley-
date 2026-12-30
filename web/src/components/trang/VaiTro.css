@@ -2,7 +2,7 @@
 .vai-o { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow: clip; padding: var(--s-2xl) var(--gutter) 0; text-align: center; text-wrap: balance; background: var(--surface-raised); position: relative; isolation: isolate; --quang: var(--o-quang-sang); }
 .vai-o + .vai-o { margin-block-start: var(--s-sm); }
 .vai-o[data-toi] { background: var(--o-toi); color: var(--o-toi-chu); --quang: var(--o-quang-toi); }
-/* TD4 (Truong, 2026-12-29: "thêm một tí effect ... sẽ làm nổi bật hơn"): quầng ấm sau máy, sáng nhất ở đáy ô. */
+/* TD4 (Truong, 2026-12-29: "thêm một tí effect ... sẽ làm nổi bật hơn"): quầng sáng sau máy, sáng nhất ở đáy ô. */
 .vai-o::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 52% 72% at 50% 74%, var(--quang), transparent 72%); }
 @media (max-width: 47.99rem) { .vai-o::before { background: radial-gradient(ellipse 95% 60% at 50% 70%, var(--quang), transparent 72%); } }
 .vai-o h2 { margin: 0; font-size: var(--fs-hero); line-height: var(--lh-head); letter-spacing: var(--ls-head); font-weight: 800; }

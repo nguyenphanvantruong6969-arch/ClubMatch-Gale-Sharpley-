@@ -34,7 +34,6 @@ export default function Page() {
         <div className="aud-grid is-demo">
           <div>
             <h2 id="thu-h">{h.giu("thu.title")}</h2>
-            <p>{h.giu("thu.body")}</p>
           </div>
           <TinNhanKhach ns={NS_TRANG.moPhong}>
             <HocSinhLazy hinh={HINH} />

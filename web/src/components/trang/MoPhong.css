@@ -94,21 +94,21 @@
 .mp.mp-truong { padding: 0; background: none; }
 .mp-truong svg { overflow: visible; inline-size: 100%; block-size: auto; display: block; cursor: pointer; }
 .mp-truong rect { fill: var(--surface-2); }
-.mp-truong rect[data-chon] { stroke: var(--action); stroke-width: 2; }
+.mp-truong rect[data-chon] { stroke: var(--so-lieu); stroke-width: 2; }
 .mp-truong circle { fill: var(--text-3); }
 .mp-truong circle[data-co] { fill: var(--cham-xep); }
-.mp-truong .mp-ban circle { fill: var(--action); }
-.mp-truong .mp-ban text { fill: var(--action); font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+.mp-truong .mp-ban circle { fill: var(--so-lieu); }
+.mp-truong .mp-ban text { fill: var(--so-lieu); font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
 .mp-truong .mp-loi { font-size: var(--fs-title); line-height: 1.4; }
-.mp-truong .mp-loi b { font-size: 1.25em; line-height: 1.1; color: var(--action); }
-.mp-truong .mp-vong { fill: none; stroke: var(--action); stroke-width: 3; }
-.mp-truong .mp-vet { fill: none; stroke: var(--action); stroke-width: 1.5; stroke-linecap: round; opacity: 0.4; pointer-events: none; }
+.mp-truong .mp-loi b { font-size: 1.25em; line-height: 1.1; color: var(--so-lieu); }
+.mp-truong .mp-vong { fill: none; stroke: var(--so-lieu); stroke-width: 3; }
+.mp-truong .mp-vet { fill: none; stroke: var(--so-lieu); stroke-width: 1.5; stroke-linecap: round; opacity: 0.4; pointer-events: none; }
 .mp-truong .mp-vet[data-dang] { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .mp-truong .mp-loi { min-block-size: 6em; }
 .mp-truong svg { margin-block-start: var(--s-sm); }
 .mp-truong .mp-tra-loi { min-block-size: 26.5rem; }
 .mp-truong text { fill: var(--text-2); font-size: 16px; }
-.mp-truong text[data-chon] { fill: var(--action); font-weight: 600; }
+.mp-truong text[data-chon] { fill: var(--so-lieu); font-weight: 600; }
 .mp-doi-chieu { inline-size: 100%; border-collapse: collapse; }
 .mp-hai-cach { display: grid; gap: var(--s-sm); align-content: start; }
 .mp-truong .mp-chua { min-block-size: 6.4em; }

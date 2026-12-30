@@ -55,7 +55,6 @@ export default async function Page({ params, searchParams }: {
     <div className="wrap page portal">
       <div className="page-head">
         <h1>{t.giu("title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       {chuoi && (
         <div id="chuoi-bam">

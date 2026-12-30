@@ -40,7 +40,6 @@ export default async function Page({ searchParams }: {
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       {sp.trang_thai === "cho" && <ThongBao loai="ok" tieuDe={t.giu("choDuyet")} />}
       {loi && <ThongBao loai="err" tieuDe={loi} />}

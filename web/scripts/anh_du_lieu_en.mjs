@@ -31,6 +31,7 @@ const BANG = [
   ["Thứ Năm", "Thursday"],
   ["Thứ Sáu", "Friday"],
   ["Nguyễn An", "Alex Nguyen"],
+  ["Bùi Quang Huy", "Harry Bui"],
   ["Trần Bình", "Ben Tran"],
   ["Lê Chi", "Chloe Le"],
   ["Phạm Dũng", "Daniel Pham"],
