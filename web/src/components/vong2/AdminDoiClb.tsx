@@ -1,4 +1,5 @@
 import ONgay from "@/components/bieu_mau/ONgay";
+import HanLon from "@/components/ui/HanLon";
 import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -49,9 +50,9 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
         <div className="cot-chinh">
           {!duocPhep && <ThongBao loai="info" tieuDe={b.giu("admin.doiClb.chiTheoDoi")} />}
           <p>{d.moc?.cong_bo ? b.ghep((b, l) => b("admin.doiClb.moc", { mo: ngay(d.moc!.mo, l), dong: ngay(d.moc!.dong, l), ks: ngay(d.moc!.khao_sat_mo, l) })) : b.giu("admin.doiClb.chuaCongBo")}</p>
-          <p>{b.doan((b, l) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
-            {d.cua?.het_han ? <span className="muted">, {b("hanNop", { han: ngay(d.cua.het_han, l) })}</span> : null}
+          <p>{b.doan((b) => <>{b("admin.trangThai")}: <strong>{trangThai ? b(`admin.tt.${trangThai}` as never) : b("admin.tt.chuaMo")}</strong>
             <br />{b("admin.doiClb.demHocSinh", { n: d.hoc_sinh, nop: d.da_nop })}</>)}</p>
+          {d.cua?.het_han ? <HanLon nhan={b.giu("admin.hanDong")} gio={b.ghep((_, l) => ngay(d.cua!.het_han!, l))} /> : null}
           {d.cua && (
             <p className="muted">{b.ghep((b) => b("admin.doiClb.thamSo", {
               vang: d.cua?.cho_vang ? b("admin.doiClb.co") : b("admin.doiClb.khong"),
@@ -102,11 +103,11 @@ export default async function AdminDoiClb({ locale, org, term, phase, rest, d, m
                   </div>
                 )}
                 {congBoDuoc && (
-                  <form action={congBoVong2Action} className="row-actions">
+                  <form action={congBoVong2Action} className="moi-viec">
                     {hidden}
                     <input type="hidden" name="run" value={moi!.id} />
+                    <p>{b.giu("admin.doiClb.congBoGhiChu")}</p>
                     <NutGui className="btn btn-primary">{b.giu("admin.doiClb.congBo")}</NutGui>
-                    <span className="muted">{b.giu("admin.doiClb.congBoGhiChu")}</span>
                   </form>
                 )}
               </>

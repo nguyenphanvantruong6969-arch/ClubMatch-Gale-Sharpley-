@@ -5,20 +5,21 @@ import CanhDoi from "./CanhDoi";
 import Logo from "./Logo";
 import NutCaiDatCookie from "./NutCaiDatCookie";
 
-export default function SiteFooter() {
+/** `gon` (NM16, Truong, 2026-12-30: «người dùng vào rồi thì không nên hiện cái này»): đã đăng nhập thì chỉ còn các liên kết pháp lý. */
+export default function SiteFooter({ gon = false }: { gon?: boolean }) {
   const t = useTranslations();
   return (
-    <footer className="site-footer">
+    <footer className={gon ? "site-footer chan-gon" : "site-footer"}>
       <div className="wrap chan">
-        <div className="chan-hieu">
+        {!gon && <div className="chan-hieu">
           <Link href="/" className="brand">
             <Logo />
             <span>{t.giu("brand.name")}</span>
           </Link>
           <p className="footer-note">{t.giu("home.hero.title")}</p>
-        </div>
+        </div>}
         <nav className="chan-cot" aria-label={t("footer.label")}>
-          {FOOTER_COT.map(([cot, trang]) => (
+          {FOOTER_COT.filter(([cot]) => !gon || cot === "phapLy").map(([cot, trang]) => (
             <div key={cot} className="chan-muc" data-cot={cot}>
               <p className="chan-ten">{t.giu(`footer.cot.${cot}`)}</p>
               <ul className="footer-links">
@@ -41,7 +42,7 @@ export default function SiteFooter() {
         <p>© {new Date().getFullYear()} ClubMatch</p>
         <p>{t.giu("footer.project")}</p>
       </div>
-      <CanhDoi />
+      {!gon && <CanhDoi />}
     </footer>
   );
 }

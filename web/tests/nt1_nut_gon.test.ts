@@ -109,6 +109,9 @@ describe("NT2: ít nút nhất, mọi nút một cỡ", () => {
     expect(css).toMatch(/\nmain \.btn-primary:not\(\.demo-dock \*\), [^{]*\{\s*inline-size: min\(var\(--nut-rong\), [^;]+;[^}]*min-block-size: var\(--nut-cao\)/);
     expect(css).toMatch(/\nmain \.btn-secondary:not\(\[aria-pressed\]\)[^{]*\{[^}]*background-color: transparent;[^}]*text-decoration: underline/);
   });
+  it("trên điện thoại nút đầy rộng hết khung, trừ thanh nút dính đáy (NM8)", () => {
+    expect(css).toMatch(/@media \(max-width: 39\.99rem\) \{\s*main \.btn-primary:not\(\.demo-dock \*, \.action-bar \*\), [^{]*\{ inline-size: 100%; flex-basis: 100%; \}/);
+  });
   it("việc mở ra là chữ, không phải nút", () => {
     expect(/\n  \.gy-mo > summary \{([^}]*)\}/.exec(css)![1]).not.toMatch(/background|padding-inline/);
   });

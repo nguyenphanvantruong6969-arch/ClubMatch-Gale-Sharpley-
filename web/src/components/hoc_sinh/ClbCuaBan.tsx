@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import HanLon from "@/components/ui/HanLon";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import LienKetHocSinh from "@/components/cong_cu_clb/LienKetHocSinh";
@@ -107,7 +108,10 @@ export default async function ClbCuaBan({ locale, org, orgId, rest, termId, phas
       {loiMoi.length > 0 && (
         <div className="clb-cho">
           {loiMoi.map((o) => (
-            <ThongBao key={o.id} loai="info" tieuDe={t.ghep((t, l) => t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "", het: hanGio(o.het_luc, l) }))} />
+            <div key={o.id} className="loi-moi">
+              <h2>{t.ghep((t) => t("loiMoi", { clb: tenBiet.get(o.club_id) ?? t("clbKhac"), buoi: nhanBuoi.get(o.day_id) ?? "" }))}</h2>
+              <HanLon nhan={t.giu("loiMoiHan")} gio={t.ghep((_, l) => hanGio(o.het_luc, l))} />
+            </div>
           ))}
           <p><LienKet className="btn btn-primary" href={`${hrefKq}#danh-sach-cho`}>{t.giu("traLoiLoiMoi")}</LienKet></p>
         </div>

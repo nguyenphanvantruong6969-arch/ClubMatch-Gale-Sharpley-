@@ -522,7 +522,6 @@
     "note": "Không gửi thông tin cá nhân của học sinh qua email."
   },
   "demo": {
-    "lede": "Chọn một tình huống rồi bấm Bước tiếp theo để xem học sinh đề nghị và câu lạc bộ giữ chỗ hoặc từ chối.",
     "label": "Minh hoạ, không phải phần mềm thật",
     "labelNote": "Bản này không có chỗ dành riêng hay huy chương. Ba tình huống có sẵn cho kết quả giống hệt phần mềm đầy đủ.",
     "scenarioLabel": "Tình huống",
@@ -916,8 +915,8 @@
       "daLuuChuDe": "Đã lưu biểu tượng.",
       "nhomTheoDoi": "Theo dõi",
       "nhomThietLap": "Thiết lập",
-      "hanDong": "Hạn đóng đăng ký",
-      "hanDongHint": "Giờ Việt Nam, ít nhất 5 ngày sau khi mở. Để trống nếu không đặt hạn.",
+      "hanDong": "Hạn đóng đăng ký, GMT+7",
+      "hanDongHint": "Để trống nếu không đặt hạn.",
       "hanDongLuu": "Lưu hạn",
       "daLuuHan": "Đã lưu hạn đóng đăng ký."
     },
@@ -1251,7 +1250,8 @@
       "chua": "Chưa bắt đầu",
       "tiLe": "Tỉ lệ nộp",
       "nhacNut": "Nhắc học sinh chưa nộp",
-      "nhacGhiChu": "Mỗi học sinh nhận tối đa một lần trong 24 giờ."
+      "daNhac": "Đã nhắc",
+      "nhacLai": "Nhắc lại được sau {luc}."
     },
     "phanBo": {
       "tieuDe": "Xếp câu lạc bộ",
@@ -1422,7 +1422,7 @@
     },
     "doiTay": {
       "tieuDe": "Đổi chỗ thủ công",
-      "lede": "Cho trường hợp đặc biệt. Cần ghi lý do; học sinh được báo nhưng không thấy lý do.",
+      "lede": "Cần ghi lý do; học sinh được báo nhưng không thấy lý do.",
       "lienKetMoTa": "Chuyển một học sinh sang câu lạc bộ khác hoặc bỏ chỗ của học sinh đó, có ghi lý do.",
       "moTrang": "Mở trang đổi chỗ",
       "ngoaiGiaiDoan": "Chỉ đổi được sau công bố và trước lưu trữ.",
@@ -1784,7 +1784,7 @@
       "tieuDe": "Câu lạc bộ",
       "ketQua": "Kết quả và lý do",
       "luuTru": "Học kỳ này đã kết thúc.",
-      "loiMoi": "{clb} vừa có chỗ vào buổi {buoi}. Hãy trả lời trước {het} để giữ chỗ.",
+      "loiMoi": "{clb} vừa có chỗ vào buổi {buoi}.",
       "clbKhac": "Một câu lạc bộ",
       "traLoiLoiMoi": "Trả lời lời mời",
       "vong2Mo": "Đợt đăng ký bổ sung đang mở.",
@@ -1808,7 +1808,8 @@
       "nghiNhieu": "Nghỉ {n} buổi từ {ngay}",
       "lyDoNghi": "Lý do: {ly_do}",
       "hetBuoi": "Không còn buổi nào trong học kỳ này",
-      "truongNghi": "Nhà trường cho nghỉ: {ly_do}"
+      "truongNghi": "Nhà trường cho nghỉ: {ly_do}",
+      "loiMoiHan": "Hãy trả lời trước"
     },
     "nutSang": {
       "PRECHECK": "Kiểm tra trước mở cổng",
@@ -2214,7 +2215,7 @@
       "diemDatHint": "Học sinh dưới mốc không được xét.",
       "mo": "Mở lúc",
       "dong": "Đóng lúc",
-      "gioVn": "Giờ Việt Nam. Phải bắt đầu trước giờ đóng.",
+      "gioVn": "GMT+7. Phải bắt đầu trước giờ đóng.",
       "coCau": "Số câu theo độ khó",
       "coCauHint": "Số câu mỗi học sinh nhận, ví dụ 4 dễ, 4 trung bình, 2 khó.",
       "buoiDau": "Buổi sinh hoạt đầu có bài thử nhanh tương tự không?",
@@ -2595,14 +2596,14 @@
     "maHetHieuLuc": "hết hiệu lực",
     "maXoa": "Xoá mã",
     "tmTitle": "Tên miền email",
-    "tmMoTa": "Học sinh dùng email tên miền này được vào ngay. Để trống nếu không dùng.",
+    "tmMoTa": "Học sinh dùng email tên miền này được vào ngay.",
     "tmNhan": "Tên miền",
     "tmChiPa": "Để đặt hoặc đổi tên miền email, hãy liên hệ quản trị ClubMatch.",
     "tmChuaDat": "Chưa đặt",
     "nhap": {
       "chuaCoGi": "Hãy dán danh sách hoặc chọn tệp trước.",
       "title": "Nhập danh sách học sinh",
-      "lede": "CSV có hàng tiêu đề, bắt buộc cột email. Xem trước rồi mới ghi.",
+      "lede": "CSV có hàng tiêu đề, bắt buộc cột email.",
       "chonTep": "Chọn tệp CSV",
       "dan": "Hoặc dán nội dung",
       "danHint": "Trong Excel, lưu thành CSV UTF-8.",
@@ -2637,7 +2638,7 @@
     "cnDoi": "Đổi lớp",
     "phienTitle": "Phiên đăng nhập",
     "phienTinhTrang": "Đóng khi cần",
-    "phienMoTa": "Dùng khi mất thiết bị hoặc nghi bị dùng trộm. Có hiệu lực sau tối đa 15 phút.",
+    "phienMoTa": "Có hiệu lực sau tối đa 15 phút.",
     "phienAi": "Email hoặc mã số học sinh",
     "phienMot": "Đóng phiên của người này",
     "phienCaMoTa": "Trừ tài khoản đang bấm. Bài thử đang làm sẽ bị ngắt.",
@@ -2849,8 +2850,8 @@
     },
     "khieuNai": {
       "tieuDe": "Báo sai dữ liệu",
-      "moTa": "Gửi đơn nếu điểm, huy chương hoặc phiếu bị ghi sai.",
-      "han": "Hạn gửi đơn là {het}. Còn gửi được tối đa {con} đơn.",
+      "moTa": "Chỉ dành cho điểm, huy chương hoặc phiếu bị ghi sai, không dùng để xin đổi câu lạc bộ.",
+      "han": "Hãy gửi đơn trước",
       "loaiNhan": "Dữ liệu nào bị sai?",
       "loai": {
         "diem_sai": "Điểm thử thách bị ghi sai",
@@ -2874,16 +2875,17 @@
         "chap_nhan": "Đã chấp nhận",
         "tu_choi": "Không chấp nhận"
       },
-      "ghiChu": "Chỉ dành cho lỗi dữ liệu, không dùng để xin đổi câu lạc bộ.",
       "den": "gửi đến {het}",
       "chuaMoNgan": "Chưa mở",
-      "daDongNgan": "Đã đóng"
+      "daDongNgan": "Đã đóng",
+      "conLuot": "Còn gửi được tối đa {con} đơn."
     },
     "cho": {
       "tieuDe": "Danh sách chờ và đổi chỗ",
       "moTa": "Khi có chỗ, lời mời được giữ 48 giờ.",
       "coCho": "Có chỗ ở {clb} vào buổi {buoi}",
-      "han": "Hãy trả lời trước {het}, sau đó chỗ sẽ chuyển cho người kế tiếp.",
+      "han": "Hãy trả lời trước",
+      "quaHan": "Sau hạn này, chỗ sẽ chuyển cho người kế tiếp.",
       "roiChoCu": "Nếu nhận, chỗ hiện tại ở {clb} sẽ được trả lại.",
       "chuaCoChoCu": "Buổi này chưa có câu lạc bộ nào.",
       "nhan": "Nhận chỗ",
@@ -2944,7 +2946,6 @@
     },
     "inPdf": "In hoặc lưu PDF",
     "taiExcel": "Tải Excel",
-    "goiYIn": "Mỗi nhóm in một trang.",
     "soEm": "{n} học sinh",
     "clbTrong": "Câu lạc bộ này chưa có học sinh.",
     "trong": "Chờ nhà trường xếp câu lạc bộ.",
@@ -3759,7 +3760,7 @@
       "cotDangGiu": "Đang giữ",
       "cotLoiMoi": "Lời mời chưa trả lời",
       "cotConLai": "Còn lại",
-      "hanTuChon": "Hạn nộp theo giờ Việt Nam, không bắt buộc",
+      "hanTuChon": "Hạn nộp GMT+7, không bắt buộc",
       "mo": "Mở vòng 2",
       "moLai": "Mở lại",
       "dong": "Đóng nhận danh sách",
@@ -3777,7 +3778,7 @@
       "congBo": "Công bố vòng 2",
       "congBoGhiChu": "Công bố rồi không đổi được. Học sinh được xếp sẽ nhận thông báo.",
       "phamVi": "Chọn loại vòng 2",
-      "pvChuaCoCho": "Học sinh chưa có câu lạc bộ",
+      "pvChuaCoCho": "Chưa có câu lạc bộ",
       "pvDoiClb": "Cơ hội thứ hai",
       "doiClb": {
         "tieuDe": "Cơ hội thứ hai: đổi sang câu lạc bộ còn chỗ",
@@ -3796,7 +3797,7 @@
         "cotToiThieu": "Tối thiểu",
         "khongGioiHan": "Không giới hạn",
         "dongVinhCho": "0 (còn người chờ)",
-        "hanTuChon": "Hạn nộp theo giờ Việt Nam, không bắt buộc và không muộn hơn ngày đóng",
+        "hanTuChon": "Hạn nộp GMT+7, không bắt buộc và không muộn hơn ngày đóng",
         "choVang": "Cho học sinh mất chỗ do vắng được xin",
         "tranRoi": "Số học sinh tối đa được rời mỗi câu lạc bộ",
         "tranGhiChu": "Để trống là không giới hạn.",
@@ -3813,7 +3814,8 @@
         "tuyChonTt": "Rời mỗi câu lạc bộ: {tran}, vắng: {vang}"
       },
       "datHan": "Đặt hạn nộp",
-      "tomTatCho": "{n} chỗ ở {clb} câu lạc bộ"
+      "tomTatCho": "{n} chỗ ở {clb} câu lạc bộ",
+      "hanDong": "Hạn nộp"
     },
     "ketQua": {
       "nhan": "Vòng 2",
@@ -3846,7 +3848,8 @@
     "daLuuBuoi": "Đã lưu danh sách.",
     "chuaLuuBuoi": "Chưa lưu.",
     "doiChuaLuu": "Thay đổi chưa được lưu.",
-    "nopBuoi": "Lưu danh sách {buoi}"
+    "nopBuoi": "Lưu danh sách {buoi}",
+    "hanNhan": "Hãy nộp trước"
   },
   "bs1": {
     "tieuDe": "Khảo sát tuần 3",
@@ -3918,7 +3921,6 @@
   "thongBaoClb": {
     "chuaCoHocSinh": "Câu lạc bộ chưa có học sinh nên chưa gửi được.",
     "tieuDe": "Thông báo của câu lạc bộ",
-    "lede": "Học sinh không trả lời lại được.",
     "veCong": "Về trang giáo viên",
     "veDs": "Về danh sách câu lạc bộ",
     "chuaMo": "Thông báo chỉ gửi được sau khi công bố kết quả và trước khi lưu trữ học kỳ.",
@@ -4002,10 +4004,8 @@
     "phieu": {
       "tieuDe": "Phiếu giải trình kết quả",
       "ledeAdmin": "Mỗi học sinh có một phiếu ghi câu lạc bộ ở từng buổi và lý do. Khi in, mỗi phiếu nằm trên một trang riêng.",
-      "ledeGiaoVien": "Giáo viên câu lạc bộ chỉ thấy phần của câu lạc bộ phụ trách.",
       "veCong": "Quay lại",
       "inPdf": "In hoặc lưu PDF",
-      "goiYIn": "Khi in, mỗi phiếu nằm trên một trang riêng.",
       "soPhieu": "{n} phiếu",
       "trong": "Chờ nhà trường xếp câu lạc bộ.",
       "chuaCongBo": "Chưa có học kỳ nào đã công bố kết quả.",
@@ -4363,7 +4363,6 @@
   },
   "px6": {
     "tieuDe": "Vì sao vào câu lạc bộ này?",
-    "lede": "Hệ thống xét lần lượt từ nguyện vọng 1 cho đến khi có câu lạc bộ còn chỗ.",
     "buoc": {
       "vao": "Nguyện vọng {nv}, {clb}: còn chỗ nên học sinh được xếp vào đây.",
       "tuDo": "{clb}, câu lạc bộ tự do: học sinh được xếp vào đây vì các câu lạc bộ đã chọn đều hết chỗ.",
@@ -4451,7 +4450,7 @@
   },
   "ngayNghi": {
     "tieuDe": "Ngày nghỉ chung",
-    "moTa": "Trong những ngày này mọi câu lạc bộ đều nghỉ, và lịch, trang học sinh, điểm danh tự cập nhật theo.",
+    "moTa": "Trong những ngày này mọi câu lạc bộ đều nghỉ.",
     "guiSau": "Thông báo gửi được sau khi kết quả được công bố.",
     "khoang": "{tu} đến {den}",
     "anhHuong": "{buoi} buổi, {nguoi} người",
@@ -4478,7 +4477,6 @@
   },
   "phienMo": {
     "tieuDe": "Phiên đang mở",
-    "moTa": "Các nơi đang đăng nhập bằng tài khoản này.",
     "phienNay": "Phiên này",
     "tu": "Đăng nhập lúc {luc}",
     "dong": "Đóng phiên",
@@ -4557,7 +4555,7 @@
     },
     "trang": {
       "tieuDe": "Xác nhận bằng passkey",
-      "moTa": "Trường đã bật bước xác nhận thứ hai. Xác nhận một lần cho mỗi phiên đăng nhập.",
+      "moTa": "Xác nhận một lần cho mỗi phiên đăng nhập.",
       "chuaCoKhoa": "Tài khoản chưa có passkey. Hãy nhập mã đăng ký do quản trị của trường cấp để thêm passkey đầu tiên.",
       "thuLai": "Thử lại",
       "maDangKy": "Mã đăng ký",
@@ -4566,7 +4564,7 @@
     },
     "truong": {
       "tieuDe": "Bước xác nhận thứ hai",
-      "moTa": "Giáo viên và quản trị xác nhận bằng passkey một lần cho mỗi phiên đăng nhập. Học sinh và phụ huynh không cần làm gì.",
+      "moTa": "Giáo viên và quản trị xác nhận bằng passkey một lần cho mỗi phiên đăng nhập.",
       "quayLai": "Trang quản trị",
       "canXacNhan": "Trang này chỉ mở khi phiên đã được xác nhận bằng passkey.",
       "toiPasskey": "Tới trang Passkey",

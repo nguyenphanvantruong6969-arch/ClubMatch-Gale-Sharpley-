@@ -1,5 +1,6 @@
 "use client";
 
+import VachTab from "@/components/VachTab";
 import { useLocale } from "next-intl";
 import { useTranslations } from "@/i18n/dich";
 import { hrefCong } from "@/lib/portal/dieu_huong";
@@ -28,6 +29,7 @@ export default function MucQuanTri({ passkey }: { passkey: boolean }) {
           ))}
         </div>
       ))}
+      <VachTab doc />
     </nav>
   );
 }

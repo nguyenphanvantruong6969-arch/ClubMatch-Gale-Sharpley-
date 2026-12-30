@@ -522,7 +522,6 @@
     "note": "Do not send students' personal information by email."
   },
   "demo": {
-    "lede": "Pick a scenario, then press Next step to watch students propose and clubs hold or reject.",
     "label": "Illustration, not the real software",
     "labelNote": "This version has no reserved seats or medals. The three built-in scenarios give the same results as the full software.",
     "scenarioLabel": "Scenario",
@@ -916,8 +915,8 @@
       "daLuuChuDe": "Icons saved.",
       "nhomTheoDoi": "Tracking",
       "nhomThietLap": "Setup",
-      "hanDong": "Registration deadline",
-      "hanDongHint": "Vietnam time, at least 5 days after opening. Leave empty for no deadline.",
+      "hanDong": "Registration deadline, GMT+7",
+      "hanDongHint": "Leave blank for no deadline.",
       "hanDongLuu": "Save deadline",
       "daLuuHan": "Registration deadline saved."
     },
@@ -1251,7 +1250,8 @@
       "chua": "Not started",
       "tiLe": "Share submitted",
       "nhacNut": "Send reminders",
-      "nhacGhiChu": "At most one per student in 24 hours."
+      "daNhac": "Reminder sent",
+      "nhacLai": "You can remind again after {luc}."
     },
     "phanBo": {
       "tieuDe": "Club allocation",
@@ -1422,7 +1422,7 @@
     },
     "doiTay": {
       "tieuDe": "Move a student manually",
-      "lede": "For exceptions. A reason is required; the student is told but cannot see it.",
+      "lede": "A reason is required; the student is told but cannot see it.",
       "lienKetMoTa": "Move one student to another club, or remove their seat, with a reason.",
       "moTrang": "Open manual moves",
       "ngoaiGiaiDoan": "Changes run after publication and before archiving.",
@@ -1784,7 +1784,7 @@
       "tieuDe": "Clubs",
       "ketQua": "Result and reasons",
       "luuTru": "This term has closed.",
-      "loiMoi": "{clb} now has a seat on {buoi}. Answer before {het} to keep the seat.",
+      "loiMoi": "{clb} has a free seat ({buoi}).",
       "clbKhac": "A club",
       "traLoiLoiMoi": "Answer the offer",
       "vong2Mo": "The extra sign-up round is open.",
@@ -1808,7 +1808,8 @@
       "nghiNhieu": "{n} sessions cancelled from {ngay}",
       "lyDoNghi": "Reason: {ly_do}",
       "hetBuoi": "No more sessions this term",
-      "truongNghi": "School day off: {ly_do}"
+      "truongNghi": "School day off: {ly_do}",
+      "loiMoiHan": "Reply before"
     },
     "nutSang": {
       "PRECHECK": "Pre-opening check",
@@ -2214,7 +2215,7 @@
       "diemDatHint": "Students below this are not considered.",
       "mo": "Opens at",
       "dong": "Closes at",
-      "gioVn": "Vietnam time. Start before closing.",
+      "gioVn": "GMT+7. Must start before closing time.",
       "coCau": "Questions per difficulty",
       "coCauHint": "Questions per student, for example 4 easy, 4 medium, 2 hard.",
       "buoiDau": "Will the first session have a similar quick check?",
@@ -2597,12 +2598,12 @@
     "tmTitle": "Email domain",
     "tmChiPa": "To set or change the email domain, ask a ClubMatch admin.",
     "tmChuaDat": "Not set",
-    "tmMoTa": "Students with this email domain join at once. Leave blank to skip.",
+    "tmMoTa": "Students with this email domain join at once.",
     "tmNhan": "Domain",
     "nhap": {
       "chuaCoGi": "Paste a list or choose a file first.",
       "title": "Import the student list",
-      "lede": "CSV with a header row; email is required. Preview before saving.",
+      "lede": "CSV with a header row; email is required.",
       "chonTep": "Choose a CSV file",
       "dan": "Or paste the contents",
       "danHint": "In Excel, save as CSV UTF-8.",
@@ -2637,7 +2638,7 @@
     "cnDoi": "Change classes",
     "phienTitle": "Sign-in sessions",
     "phienTinhTrang": "End when needed",
-    "phienMoTa": "For a lost device or suspected misuse. Takes up to 15 minutes.",
+    "phienMoTa": "Takes up to 15 minutes.",
     "phienAi": "Email or student code",
     "phienMot": "End this person's sessions",
     "phienCaMoTa": "Except this account. Tests in progress will be cut off.",
@@ -2849,8 +2850,8 @@
     },
     "khieuNai": {
       "tieuDe": "Report a data error",
-      "moTa": "Send a report if a score, medal or form was recorded wrongly.",
-      "han": "Reports can be sent until {het}, up to {con} more.",
+      "moTa": "Only for a score, medal or form recorded wrongly, not for changing clubs.",
+      "han": "Send the report before",
       "loaiNhan": "What is wrong?",
       "loai": {
         "diem_sai": "Challenge score is wrong",
@@ -2874,16 +2875,17 @@
         "chap_nhan": "Accepted",
         "tu_choi": "Not accepted"
       },
-      "ghiChu": "For data errors only, not for changing clubs.",
       "den": "send by {het}",
       "chuaMoNgan": "Not open yet",
-      "daDongNgan": "Closed"
+      "daDongNgan": "Closed",
+      "conLuot": "Reports left: {con}."
     },
     "cho": {
       "tieuDe": "Waiting list and seat changes",
       "moTa": "When a seat opens, the offer lasts 48 hours.",
       "coCho": "A seat is free in {clb} ({buoi})",
-      "han": "Reply before {het}, or the seat goes to the next student.",
+      "han": "Reply before",
+      "quaHan": "After that, the seat goes to the next student.",
       "roiChoCu": "If you accept, you leave {clb} in this session.",
       "chuaCoChoCu": "No club in this session yet.",
       "nhan": "Accept seat",
@@ -2944,7 +2946,6 @@
     },
     "inPdf": "Print or save PDF",
     "taiExcel": "Download Excel",
-    "goiYIn": "Each group prints on its own page.",
     "soEm": "{n} students",
     "clbTrong": "No students in this club yet.",
     "trong": "Waiting for the school to place students.",
@@ -3759,7 +3760,7 @@
       "cotDangGiu": "Held",
       "cotLoiMoi": "Unanswered offers",
       "cotConLai": "Left",
-      "hanTuChon": "Deadline (Vietnam time, optional)",
+      "hanTuChon": "Submission deadline GMT+7, optional",
       "mo": "Open round 2",
       "moLai": "Reopen",
       "dong": "Close submissions",
@@ -3777,8 +3778,8 @@
       "congBo": "Publish round 2",
       "congBoGhiChu": "Publication is final. Placed students are notified.",
       "phamVi": "Choose round-2 type",
-      "pvChuaCoCho": "Students without a club",
-      "pvDoiClb": "Second chance (change club)",
+      "pvChuaCoCho": "No club yet",
+      "pvDoiClb": "Second chance",
       "doiClb": {
         "tieuDe": "Second chance: move to a club with free seats",
         "moTa": "Move to clubs with seats; no one loses a seat. Waiting lists go first.",
@@ -3796,7 +3797,7 @@
         "cotToiThieu": "Minimum",
         "khongGioiHan": "No limit",
         "dongVinhCho": "0 (waiting list)",
-        "hanTuChon": "Deadline (Vietnam time, optional, no later than the closing date)",
+        "hanTuChon": "Submission deadline GMT+7, optional and no later than the closing date",
         "choVang": "Let students who lost a seat for absences apply",
         "tranRoi": "Maximum students leaving each club",
         "tranGhiChu": "Blank means no limit.",
@@ -3813,7 +3814,8 @@
         "tuyChonTt": "Leaving cap: {tran}, absent: {vang}"
       },
       "datHan": "Set a deadline",
-      "tomTatCho": "{n} seats in {clb} clubs"
+      "tomTatCho": "{n} seats in {clb} clubs",
+      "hanDong": "Submission deadline"
     },
     "ketQua": {
       "nhan": "Round 2",
@@ -3846,7 +3848,8 @@
     "daLuuBuoi": "List saved.",
     "chuaLuuBuoi": "Not saved yet.",
     "doiChuaLuu": "Changes not saved yet.",
-    "nopBuoi": "Save {buoi} list"
+    "nopBuoi": "Save {buoi} list",
+    "hanNhan": "Submit before"
   },
   "bs1": {
     "tieuDe": "Week 3 survey",
@@ -3918,7 +3921,6 @@
   "thongBaoClb": {
     "chuaCoHocSinh": "This club has no students yet, so nothing can be sent.",
     "tieuDe": "Club notices",
-    "lede": "Students cannot reply.",
     "veCong": "Back to teacher home",
     "veDs": "Back to clubs",
     "chuaMo": "Notices can be sent only after results are published and before the term is archived.",
@@ -4002,10 +4004,8 @@
     "phieu": {
       "tieuDe": "Result explanation slip",
       "ledeAdmin": "One slip per student, with the club for each session and the reason. Each slip prints on its own page.",
-      "ledeGiaoVien": "Club teachers see only their club's part.",
       "veCong": "Back",
       "inPdf": "Print or save as PDF",
-      "goiYIn": "Each sheet prints on its own page.",
       "soPhieu": "{n} slips",
       "trong": "Waiting for placement.",
       "chuaCongBo": "No term has published results yet.",
@@ -4363,7 +4363,6 @@
   },
   "px6": {
     "tieuDe": "Why this club?",
-    "lede": "The system goes through the choices from choice 1 until a club has a seat.",
     "buoc": {
       "vao": "Choice {nv}, {clb}: there was a seat, so this is the placement.",
       "tuDo": "{clb} (Free club): every chosen club was full, so this is the placement.",
@@ -4451,7 +4450,7 @@
   },
   "ngayNghi": {
     "tieuDe": "School-wide days off",
-    "moTa": "Every club is off on these days, and the calendar, student pages and attendance follow.",
+    "moTa": "Every club is off on these days.",
     "guiSau": "Notices can be sent once results are published.",
     "khoang": "{tu} to {den}",
     "anhHuong": "{buoi, plural, one {# session} other {# sessions}}, {nguoi, plural, one {# person} other {# people}}",
@@ -4478,7 +4477,6 @@
   },
   "phienMo": {
     "tieuDe": "Open sessions",
-    "moTa": "Places where this account is signed in.",
     "phienNay": "This session",
     "tu": "Signed in {luc}",
     "dong": "End session",
@@ -4557,7 +4555,7 @@
     },
     "trang": {
       "tieuDe": "Confirm with a passkey",
-      "moTa": "The school requires a second step. Confirm once per sign-in.",
+      "moTa": "Confirm once per sign-in.",
       "chuaCoKhoa": "This account has no passkey yet. Enter the enrolment code from a school administrator to add the first one.",
       "thuLai": "Try again",
       "maDangKy": "Enrolment code",
@@ -4566,7 +4564,7 @@
     },
     "truong": {
       "tieuDe": "Second sign-in step",
-      "moTa": "Teachers and administrators confirm with a passkey once per sign-in. Nothing changes for students and parents.",
+      "moTa": "Teachers and administrators confirm with a passkey once per sign-in.",
       "quayLai": "Admin home",
       "canXacNhan": "This page opens only after the session is confirmed with a passkey.",
       "toiPasskey": "Go to Passkeys",

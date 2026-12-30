@@ -35,7 +35,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <LienKet className="crumb" href={hrefCong(locale, `/t/${org}`)}>← {t.giu("veCong")}</LienKet>
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       {!hk || !r ? <ThongBao loai="info" tieuDe={t.giu("chuaMo")} />
         : clb.length === 0 ? <p>{t.giu("khongCoClb")}</p> : (

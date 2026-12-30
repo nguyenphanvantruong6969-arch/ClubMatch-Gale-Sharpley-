@@ -101,7 +101,10 @@
   h1, h2, h3, p { overflow-wrap: break-word; }
   main code { overflow-wrap: anywhere; }
   /* Mọi liên kết và chữ bấm được đều gạch chân (Truong, 2026-12-24); trừ nút, logo, chuông và thanh mục, vốn có hình riêng. */
-  a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  /* NM11 (Truong, 2026-12-30): gạch chân nằm dưới dấu nặng và liền một nét, không né chân chữ. */
+  html { text-decoration-skip-ink: none; }
+  abbr[title] { text-decoration-skip-ink: none; text-underline-offset: 0.35em; }
+  a { color: var(--action); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
   a:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
   button, input, select, textarea { font: inherit; }
@@ -254,6 +257,21 @@
   nav.muc-qt .nav-muc > .chu-co-dinh { justify-items: start; text-align: start; min-inline-size: 0; }
   .muc-qt .chu-co-dinh > * { white-space: normal; }
   /* Điều quan trọng trong một hàng (thứ, ngày, hạn) đậm hơn phần còn lại. */
+  /* NM15: tên trang và con số bên trái, việc cần làm bên phải, để đầu trang không chừa một khoảng trống lớn. */
+  .page-head.td-dau { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-md); }
+  /* NM16: trang ít lớp vẫn đầy đặn: hàng cao hơn, thanh tỉ lệ dài hơn. */
+  .bang-tien-do tbody :is(th, td) { padding-block: var(--s-md); }
+  @media (min-width: 72rem) { .bang-tien-do .cot-so .seat-bar { block-size: 0.5rem; } }
+  .td-dau > .nop-tong { flex-basis: 100%; block-size: 1rem; border-radius: var(--r-sm); }
+  /* NM16: các cột số đứng gần nhau, phần rộng còn lại dành cho thanh tỉ lệ cùng màu với thanh tổng. */
+  .bang-tien-do .seat-fill, .nop-tong .seat-fill { background: var(--ok); }
+  @media (min-width: 72rem) {
+    .bang-tien-do :is(th, td):not(:last-child) { inline-size: 8rem; white-space: nowrap; }
+    .bang-tien-do.bang-gon .cot-so .seat-bar { inline-size: 16rem; }
+  }
+  .td-nhac { display: grid; gap: var(--s-2xs); justify-items: start; }
+  .td-lai { margin: 0; color: var(--danger); font-weight: 600; }
+  @media (max-width: 39.99rem) { .td-nhac { flex-basis: 100%; justify-items: stretch; } }
   .nhan-manh, .portal .nhan-manh, .portal .han { font-weight: 700; color: var(--text); }
   @media (min-width: 72rem) {
     /* BT6 (Truong, 2026-12-27: «hai bên trống, giữa chật»): cổng quản trị dùng khung rộng hơn; đầu trang và chân trang theo cùng khung để thẳng mép. */
@@ -266,11 +284,18 @@
     .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 64rem; margin-inline: 0; }
     .khung-ben .bell-bar .wrap { justify-content: flex-start; padding-inline: 0; }
     .khung-noi { min-inline-size: 0; }
+    .khung-cong { overflow-x: clip; }
+    /* NM16 (Truong, 2026-12-30: «cái space ở dưới nó trống quá»): tấm nội dung kéo tới đáy màn hình. */
+    .khung-cong { min-block-size: calc(100dvh - var(--header-h)); }
+    .khung-noi { display: flex; flex-direction: column; }
+    .khung-noi > .page.portal { flex: 1 0 auto; align-content: start; inline-size: 100%; }
     /* LG14: gấp còn cột hình rộng bằng một ô bấm. Chữ vẫn nằm trong trang cho trình đọc màn hình; tên nhóm thành vạch mảnh. */
     .ben-muc { display: grid; gap: var(--s-sm); }
     .ben-nut { display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); padding: 0; color: var(--text-2); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
     .ben-nut:hover { color: var(--text); background: var(--surface-2); }
     .ben-gap { grid-template-columns: var(--tap) minmax(0, 1fr); }
+    /* NM15: gấp thanh bên thì phần nội dung nhận luôn chỗ trống, không chỉ dịch sang trái. */
+    .ben-gap .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 76rem; }
     .ben-gap .nav-muc { justify-content: center; padding-inline: 0; }
     .ben-gap :is(.nav-muc > .chu-co-dinh, .muc-ten, .khung-ben .bell-link > span:not(.bell-count)) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .ben-gap .muc-nhom + .muc-nhom { margin-block-start: 0; padding-block-start: var(--s-xs); border-block-start: 1px solid var(--border); }
@@ -293,6 +318,8 @@
   /* BT4 (Truong, 2026-12-27, theo ảnh mẫu): dấu hiệu và một câu bên trái, các cột có tên, vạch mảnh, rồi dải đồi bằng màu của ClubMatch.
      Chữ chỉ nằm trên nền phẳng hoặc nền xám rất nhạt; dải đồi nằm riêng bên dưới, không bao giờ chui sau chữ. */
   .site-footer { margin-block-start: var(--s-2xl); background: var(--surface-2); border-block-start: 1px solid var(--border); padding-block-start: var(--s-xl); }
+  /* NM16: cổng quản trị nối liền chân trang, không chừa dải xám. */
+  main:has(.khung-cong) ~ .site-footer { margin-block-start: 0; }
   .chan { display: grid; gap: var(--s-xl) var(--s-lg); padding-block-end: var(--s-lg); }
   .chan-hieu { display: grid; gap: var(--s-xs); align-content: start; justify-items: start; }
   .chan-cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: start; }
@@ -319,17 +346,17 @@
   .doi-dat { fill: var(--brand); }
   .doi-gan { fill: var(--so-lieu); }
   /* Trong cổng (trang làm việc) chân trang gọn lại: chỉ cột pháp lý và dòng cuối, không dải đồi. */
-  main:has(.portal) ~ .site-footer :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])) { display: none; }
-  main:has(.portal) ~ .site-footer .chan { grid-template-columns: minmax(0, 1fr); }
-  main:has(.portal) ~ .site-footer .chan-cot { grid-template-columns: minmax(0, 1fr); }
-  main:has(.portal) ~ .site-footer .footer-links { display: flex; flex-wrap: wrap; column-gap: var(--s-lg); }
+  main:has(.portal) ~ .site-footer :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])), .chan-gon :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])) { display: none; }
+  main:has(.portal) ~ .site-footer .chan, .chan-gon .chan { grid-template-columns: minmax(0, 1fr); }
+  main:has(.portal) ~ .site-footer .chan-cot, .chan-gon .chan-cot { grid-template-columns: minmax(0, 1fr); }
+  main:has(.portal) ~ .site-footer .footer-links, .chan-gon .footer-links { display: flex; flex-wrap: wrap; column-gap: var(--s-lg); }
   @media print { .chan-canh { display: none; } }
 
   /* PX2-FIX2: đổi sáng / đêm ở trình duyệt chưa có View Transition (PX23: bình thường dùng hình tròn lan ra, ui.css). JS bật lớp này trên <html> trong ~0,4 giây lúc đổi (không bật khi người dùng chọn giảm chuyển động). */
   .doi-giao-dien, .doi-giao-dien *, .doi-giao-dien *::before, .doi-giao-dien *::after {
     transition: background-color 350ms ease, color 350ms ease, border-color 350ms ease, fill 350ms ease, stroke 350ms ease, box-shadow 350ms ease, outline-color 350ms ease !important;
   }
-  .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; white-space: nowrap; cursor: pointer; }
+  .link-btn { display: inline-flex; align-items: center; justify-self: start; gap: var(--s-xs); min-height: var(--tap); padding: 0; background: none; border: 0; color: var(--action); font: inherit; font-weight: 600; text-align: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; white-space: nowrap; cursor: pointer; }
   .link-btn:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
   .site-footer .link-btn { color: inherit; font-weight: 400; text-decoration: underline; }
   /* CK1: hộp đồng ý cookie, dính đáy màn hình, không che nội dung đang đọc quá nhiều. */
@@ -443,7 +470,7 @@
   .bang-nop th:has(> .nut-xep) { padding-block: 0; }
   .nut-xep { display: inline-flex; align-items: center; gap: var(--s-2xs); min-block-size: var(--tap); padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
   .nut-xep svg { inline-size: 1rem; block-size: 1rem; }
-  .nut-xep:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .nut-xep:hover { text-decoration: underline; text-underline-offset: 0.35em; }
   .cot-phu .hang-gap-ds + .hang-gap-ds { margin-block-start: var(--s-md); }
   /* UX2: thẻ kết quả của học sinh (một khối lớn mỗi buổi) và các câu vì sao nguyện vọng cao hơn chưa vào. */
   .ket-qua-the { gap: var(--s-sm); }
@@ -575,9 +602,16 @@
   .bell-link { display: inline-flex; align-items: center; gap: var(--s-xs); min-block-size: var(--tap); padding-inline: var(--s-sm); color: var(--text-2); text-decoration: none; border-radius: var(--r-sm); }
   .bell-link:hover, .bell-link:focus-visible { color: var(--text); background: var(--surface-2); }
   .bell-link.has-unread { color: var(--text); font-weight: 600; }
-  .bell-count { min-inline-size: 1.5rem; padding-inline: 0.4rem; border-radius: var(--r-pill); background: var(--action); color: var(--on-action); font-size: var(--fs-label); text-align: center; line-height: 1.5rem; }
+  .bell-count { min-inline-size: 1.5rem; padding-inline: 0.4rem; border-radius: var(--r-pill); background: var(--selected); color: var(--text); font-weight: 700; font-size: var(--fs-label); text-align: center; line-height: 1.5rem; }
   .notice-list { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-block-end: 1px solid var(--border); }
   .notice-item { border-block-start: 1px solid var(--border); padding-block: var(--s-sm); }
+/* NM9: lời mời đọc ba chặng: chỗ, hạn, việc. Trong một chặng chữ sát nhau, giữa các chặng cách rộng hơn (L3). */
+.loi-moi { display: grid; gap: var(--s-md); }
+.loi-moi p, .han-lon p, .moi-viec p { margin: 0; }
+.loi-moi :is(h2, h3) { font-size: var(--fs-title); font-weight: 700; line-height: 1.3; }
+.han-lon .moi-han { font-size: var(--fs-title); font-weight: 700; }
+.moi-viec { display: grid; justify-items: start; gap: var(--s-xs); margin: 0; }
+@media (max-width: 39.99rem) { .moi-viec > .btn-primary { justify-self: stretch; } }
   /* Chưa đọc: chấm nằm ngoài lề nên chữ của mọi hàng vẫn thẳng một cột (PX24). */
   .notice-item.is-unread { position: relative; }
   .notice-item.is-unread::before { content: ""; position: absolute; inset-inline-start: -0.75rem; inset-block-start: 1.25rem; inline-size: 0.375rem; block-size: 0.375rem; border-radius: var(--r-pill); background: var(--action); }
@@ -730,12 +764,22 @@
   .check-row .co-hinh-di { align-items: baseline; }
   .check-row .co-hinh-di .hinh-di { align-self: center; }
   .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; background-color: var(--surface-raised); box-shadow: var(--shadow-lift); }
+  /* NM12: các tab nằm trên một rãnh, nên mục chưa chọn cũng đọc ra là tab. Rãnh lấn ra đúng bằng phần đệm: chữ mục đầu vẫn thẳng cột. */
+  .portal-tabs { margin-inline: calc(-1 * var(--s-sm)); padding: var(--s-2xs) var(--s-sm); background: var(--tint); border-block-end: 0; border-radius: var(--r-pill); }
+  .portal-tabs a { justify-content: center; }
+  .portal-tabs a:not([aria-current="page"]) { color: var(--text); }
+  @media (max-width: 39.99rem) { .portal-tabs a { flex: 1 1 auto; } }
+  @media (min-width: 40rem) { .portal-tabs { inline-size: fit-content; justify-self: start; } }
+  @media (max-width: 26rem) { .portal-tabs { margin-inline: calc(-1 * var(--s-2xs)); padding-inline: var(--s-2xs); } }
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
   @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } .portal-tabs > a:first-child { margin-inline-start: calc(-1 * var(--s-2xs)); } }
   /* Ba mục không đủ chỗ cho hình ở điện thoại: bỏ hình, giữ chữ trên một hàng (V1 cho phép chữ không hình). */
   @media (max-width: 26rem) { .portal-tabs:has(> a:nth-child(3)) .hinh-di { display: none; } }
   /* Menu nhảy trong trang học kỳ (UI4). */
   .crumb { display: inline-flex; align-items: center; gap: 0.3em; min-height: var(--tap); }
+  /* NM11: mũi tên là hình đứng trước nên liên kết quay lại không gạch chân (luật 16); gạch chỉ hiện khi rê chuột hay focus. */
+  a.crumb { text-decoration-line: none; }
+  a.crumb:is(:hover, :focus-visible) { text-decoration-line: underline; }
   /* Đầu trang cổng gọn: mục, đường về và tiêu đề là một nhóm, sát nhau hơn khoảng cách giữa các phần. */
   .page.portal { padding-block: var(--s-md) var(--s-xl); }
   .portal > .page-head { gap: var(--s-2xs); }
@@ -1270,7 +1314,7 @@
   .hang-gap-tt { color: var(--text-2); font-size: var(--fs-label); font-weight: 400; text-align: end; overflow-wrap: anywhere; }
   /* GG1-a: hàng liên kết cùng cột với hàng gấp; danh sách rỗng thì không kẻ. */
   .hang-lk { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--s-sm); align-content: center; align-items: center; min-block-size: var(--tap); padding-block: var(--s-2xs); padding-inline-end: calc(0.75rem + var(--s-sm)); color: var(--text); font-weight: 600; text-decoration: none; }
-  .hang-lk span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .hang-lk span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
   .hang-lk:hover span:first-child { text-decoration-thickness: 2px; }
   /* LB5 (Truong, 2026-12-29): đã có hình đứng trước thì không gạch chân; hình, và mũi tên của hàng, đã nói là bấm được. */
   .hang-lk > .co-hinh-di:first-child, a.cham:has(> .hinh-di) { text-decoration-line: none; }
@@ -1429,6 +1473,7 @@
        và cột phụ bắt đầu ngay trên đường đó. */
     .hai-cot > .cot-chinh, .hai-cot > .cot-duoi { box-shadow: 0 0.625rem 1.25rem 0.625rem var(--surface-raised); }
     .page.portal:not(:has(.hai-cot)) { margin-block: var(--s-md) var(--s-xl); padding-block: var(--s-lg); }
+    .khung-noi > .page.portal:not(:has(.hai-cot)) { margin-block-end: 0; }
     .hai-cot > .cot-chinh { padding: var(--s-md); margin-inline-start: calc(-1 * var(--s-md)); }
     .hai-cot > .cot-phu { padding-block-start: 0; }
     /* Đỉnh chữ hoa của tiêu đề đầu cột nằm đúng trên đường mép tờ; danh sách đứng đầu thì đường kẻ đầu của nó là đường đó. */
@@ -1656,7 +1701,7 @@ main .btn-primary:not(.demo-dock *), main :is(.nut-google, .nut-microsoft) .btn 
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) {
   inline-size: auto; min-inline-size: 0; min-block-size: var(--tap); flex: 0 0 auto; padding: 0; justify-content: flex-start;
   background-color: transparent; border: 0; box-shadow: none; color: var(--action); font-size: 1rem;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em;
 }
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):hover { color: var(--action-hover); text-decoration-thickness: 2px; }
 main .btn-secondary:not([aria-pressed]):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: transparent; color: var(--text-2); text-decoration: none; }
@@ -1670,6 +1715,12 @@ main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) 
 
 /* NT2: trên điện thoại, thanh nút dính đáy còn chứa "Quay lại" và số bước, nên nút lấy phần còn lại để thanh giữ một hàng và không che danh sách. */
 @media (max-width: 39.99rem) { main .action-bar .btn-primary { inline-size: auto; min-inline-size: min-content; flex: 1 1 0; } }
+
+/* NM8 (Truong, 2026-12-30: "yes do it the full width"): trên điện thoại nút đầy rộng hết khung, hai mép thẳng với nội dung và tay nào cũng bấm được. */
+@media (max-width: 39.99rem) {
+  main .btn-primary:not(.demo-dock *, .action-bar *), main :is(.nut-google, .nut-microsoft) .btn { inline-size: 100%; flex-basis: 100%; }
+  main .row-actions > form:has(> .btn-primary:not(.action-bar *)) { flex-basis: 100%; }
+}
 
 /* NT1: nút một dòng. Riêng khi chữ được phóng to tới mức khổ trang còn dưới 19rem (khoảng 120 % trên điện thoại 360px) thì cho xuống dòng,
    vì nếu không nhãn sẽ tràn khỏi màn hình và người cần chữ to không đọc được (CHU1). rem ở đây theo cỡ chữ đang dùng. */

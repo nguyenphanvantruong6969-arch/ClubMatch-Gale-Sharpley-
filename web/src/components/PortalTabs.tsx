@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import VachTab from "@/components/VachTab";
 import { LienKetThuong as Link } from "./LienKetYDinh";
 
 /** Thanh mục nhỏ trong mỗi cổng (UI3): vài liên kết, mục đang xem có `aria-current="page"` và gạch chân, không chỉ dựa vào màu. */
@@ -15,6 +16,7 @@ export default function PortalTabs({ nhanVung, muc, rong }: { nhanVung: string; 
           {m.nhan}
         </Link>
       ))}
+      <VachTab />
     </nav>
   );
 }

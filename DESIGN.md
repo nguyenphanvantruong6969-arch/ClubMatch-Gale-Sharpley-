@@ -346,8 +346,8 @@ buttons «kém nổi bật», learn from Apple: the second level is **tinted** (
 
 **NT2, Truong 2026-12-30** («button have to be consistent», «the lowest number of button as possible»; this replaces the tinted level of NT1 inside `main`):
 a screen has at most one button, the filled one, and every button has the same size (`--nut-rong` by `--nut-cao`). Every other action, folds included, is a bold
-text link. DN2 (Truong, 2026-12-30): on the narrow one-form pages (`.auth-page`: sign-in, personal code, sign-out) a `.btn-block` button is as wide as the
-fields. Exceptions that keep their own shape: pressed toggles, Google and Microsoft sign-in (same size), the cookie bar (equal choices), the header, and on phones the sticky action bar (the button takes the width left beside Back and the step count).
+text link. DN2 (Truong, 2026-12-30): on the narrow one-form pages (`.auth-page`) a `.btn-block` button is as wide as the fields. Exceptions that keep their own shape: pressed toggles, Google and Microsoft sign-in (same size), the cookie bar (equal choices), the header, and on phones the sticky action bar (the button takes the width left beside Back and the step count).
+**NM8, Truong 2026-12-30** ("yes do it the full width"): below 40rem the filled button spans the whole column, so both edges line up and either thumb reaches it. The sticky action bar keeps its row.
 
 Three levels, 4px corners, never a pill:
 - **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat ink fill, no visible edge (a transparent border keeps the box size).
@@ -626,6 +626,13 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     little content may stay short. Larger text is paid for with empty space, never by hiding facts.
 16. **Underline every link that has no icon** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
     underline, 2px on hover. The underline is the only sign of a link, since links are ink (NM1; WCAG 1.4.1).
+    NM12 with DN2: portal tabs are pills on one `--tint` track, the current one white with the 8% shadow; below 40rem they share the full width.
+    NM15: folding the admin side bar slides and reveals the wider content over 300 ms (`translate` and `clip-path`, layout changes once).
+    NM14: every button answers a click with one soft ring (300 ms); day tabs and the admin side menu share the sliding bar;
+    a step that has just been completed draws its link, grows its tick and rings once. No confetti, no overshoot; none of it under reduced motion.
+    NM13: on a tab change the white pill (day tabs and side menu: the ink bar) slides to the new tab, leading edge first and trailing edge after (340 ms); no slide under reduced motion.
+    NM11 (Truong, 2026-12-30): the underline sits 0.35em below the text, under Vietnamese dots, with `text-decoration-skip-ink: none` so it never breaks.
+    Back links carry an arrow, which counts as an icon, so they are underlined only on hover and focus.
     Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the filled pill means "you are here").
     Rows that open in place keep their arrow and no underline.
     A link with an icon in front of it (link rows, the club links of the teacher page) has no underline either (Truong, 2026-12-29: "đã có icon rồi" thì "không cần

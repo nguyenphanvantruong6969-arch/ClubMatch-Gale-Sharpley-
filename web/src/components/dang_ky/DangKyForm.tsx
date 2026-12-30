@@ -1,4 +1,5 @@
 "use client";
+import VachTab from "@/components/VachTab";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "@/i18n/dich";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -210,6 +211,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
               {ngay.map((d) => (
                 <button key={d.id} type="button" aria-current={d.id === dangXem ? "true" : undefined} onClick={() => { setDangXem(d.id); nhinToi(d.id); }}>{d.label}</button>
               ))}
+              <VachTab />
             </nav>
           )}
           {ngay.map((d) => {

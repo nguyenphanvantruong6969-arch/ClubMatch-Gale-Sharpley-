@@ -39,7 +39,6 @@ function Than({ ds, locale, duoc, hongDoc, kq }: { ds: Dong[]; locale: Locale; d
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede">{t.giu("moTa")}</p>
       </div>
       {kq === "xong" && <p className="note" role="status">{t.giu("daDong")}</p>}
       {kq === "loi" && <p className="field-error" role="alert">{t.giu("loi")}</p>}

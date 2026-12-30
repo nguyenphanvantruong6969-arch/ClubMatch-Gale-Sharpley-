@@ -666,3 +666,13 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | NM6 (web: ngày DD/MM/YYYY ở mọi nơi, ô chọn ngày riêng, bỏ thêm dòng nhỏ; mã tạm) | đang: chờ CI | 2026-12-30 | web/src/components/bieu_mau/ONgay.tsx, web/src/i18n/ngay_gio.ts, web/tests/nm6_ngay_va_bot_chu.test.ts | nhánh claude/optimistic-planck-wx3ciu |
 | NT1, NT2 (web: nút ngắn, một màn hình một nút, một cỡ; mã tạm) | NT1 đã gộp PR 308; NT2 chờ CI và chờ Truong cho gộp PR 310 | 2026-12-30 | web/src/app/{globals,tokens}.css, web/messages | web/tests/nt1_nut_gon.test.ts | Truong 2026-12-30: "the lowest number of button as possible" |
 - 2026-12-30 DN2 (web): nút trang đăng nhập / đăng xuất rộng bằng ô nhập; nhánh claude/hopeful-lamport-inro8g.
+| NM7 (web: bỏ thêm chữ phụ quanh tiêu đề; mã tạm) | đang: chờ CI | 2026-12-30 | web/src, web/messages/{vi,en}.json |
+| NM8 (web: nút chính rộng hết khung trên điện thoại; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/app/globals.css, web/tests/nt1_nut_gon.test.ts |
+| NM9 (web: thứ bậc chữ ở lời mời danh sách chờ; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/ket_qua/DanhSachCho.tsx, web/tests/nm9_loi_moi_thu_bac.test.ts |
+| NM10 (web: thứ bậc chữ cho hạn và hệ quả ở các trang khác; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/ui/HanLon.tsx |
+| NM11 (web: gạch chân liền nét, GMT+7, tab một hàng; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/app/globals.css, web/tests/nm11_gach_chan.test.ts |
+| NM12 (web: tab rõ hơn, gạch chân dưới dấu; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/app/{globals,motion}.css, web/tests/nm12_tab_ro.test.ts |
+| NM13 (web: vạch tab trượt; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/VachTab.tsx, web/src/lib/giao_dien/vach_tab.ts, web/tests/nm13_vach_truot.test.ts |
+| NM14 (web: phản hồi khi bấm và khi tiến độ đi tới; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/PhanHoiVui.tsx, web/src/lib/giao_dien/moc_moi.ts, web/tests/nm14_phan_hoi_vui.test.ts |
+| NM15 (web: trang Tiến độ, khóa nút nhắc, gấp thanh bên; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | tien-do/page.tsx, web/src/lib/hoc_ky/nhac_lai.ts, web/tests/nm15_tien_do.test.ts |
+| NM16 (web: khoảng trống, chân trang khi đã đăng nhập, góp ý Gemini; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | SiteFooter.tsx, KhungBen.tsx, web/tests/nm16_cho_trong.test.ts |

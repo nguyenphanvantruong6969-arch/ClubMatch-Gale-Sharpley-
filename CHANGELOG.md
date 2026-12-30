@@ -1,5 +1,58 @@
 # CHANGELOG
 
+## 2026-12-30 — NM16 (web): bớt khoảng trống, chân trang gọn khi đã đăng nhập
+
+- Truong: "space ở dưới nó trống quá", "người dùng vào rồi thì không nên hiện cái này ở dưới nữa", kèm góp ý của Gemini. Đã đăng nhập thì chân trang chỉ còn liên kết pháp lý; tấm nội dung quản trị kéo tới đáy màn hình, nối liền chân trang; trang Tiến độ có thanh tổng màu xanh, hàng cao hơn, cột số đứng gần nhau và thanh tỉ lệ dài cùng màu; chấm số thông báo nhạt đi. Gấp thanh bên đổi bố cục một lần rồi trượt và mở dần.
+- Tệp: web/src/components/{SiteFooter,trang/KhungBen}.tsx, layout.tsx, tien-do/page.tsx, globals.css, motion.css, hinh_trang.ts. Test: web/tests/nm16_cho_trong.test.ts, nm15_tien_do.test.ts. Bảng lớp hiện đủ mọi hàng (trước đó bị cắt ở 28rem).
+
+## 2026-12-30 — NM15 (web): trang Tiến độ gọn lại, khóa nút nhắc, gấp thanh bên có chuyển động
+
+- Truong: bỏ hai dòng đã gạch, bớt khoảng trống, trong 24 giờ đã nhắc thì khóa nút. Nút nhắc lên cùng hàng tên trang; đã nhắc thì nút ghi "Đã nhắc" và một dòng đỏ ghi giờ nhắc lại được (đọc từ nhật ký, không đổi cơ sở dữ liệu). Gấp thanh bên quản trị thì cột và nội dung nở ra trong 300 ms; tắt chuyển động thì đổi ngay.
+- Tệp: web/src/app/[locale]/a/[org]/hoc-ky/[term]/tien-do/page.tsx, lib/hoc_ky/{nhac_lai,du_lieu}.ts, globals.css, motion.css, VachTab.tsx, hinh_trang.ts, messages, DESIGN.md. Test: web/tests/nm15_tien_do.test.ts.
+
+## 2026-12-30 — NM14 (web): phản hồi khi bấm nút và khi tiến độ đi tới
+
+- Truong: "đối với mỗi cái nút được bấm phải có animation", thanh tiến độ dịch chuyển cũng vậy. Bấm nút thì lún nhẹ rồi toả một vòng sáng; tab chọn ngày và menu quản trị có vạch trượt; bước vừa hoàn thành được tô đoạn nối, hiện dấu tích; thanh tỉ lệ chạy tới số mới. Không pháo giấy, không nảy quá đà; tắt chuyển động thì không có hiệu ứng.
+- Tệp: web/src/components/{PhanHoiVui,VachTab,MucQuanTri}.tsx, dang_ky/DangKyForm.tsx, web/src/lib/giao_dien/moc_moi.ts, motion.css, layout.tsx, DESIGN.md. Test: web/tests/nm14_phan_hoi_vui.test.ts.
+
+## 2026-12-30 — NM13 (web): vạch tab trượt khi đổi tab
+
+- Truong: "phần đầu đi trước phần đuôi theo sau giống như slide qua". Vạch mực trượt sang tab mới ngay khi bấm (340 ms), mép đi đầu chạy trước, mép đuôi bắt kịp sau; qua cả khung chờ và lần nạp lại trang. Người tắt chuyển động chỉ thấy vạch đổi chỗ. Không có script thì viền tab như cũ.
+- Tệp: web/src/components/{VachTab,PortalTabs}.tsx, web/src/lib/giao_dien/vach_tab.ts, motion.css, hai thanh tab riêng (danh sách xếp, vòng 2), DESIGN.md. Test: web/tests/nm13_vach_truot.test.ts.
+
+## 2026-12-30 — NM12 (web): tab nhìn ra là tab, gạch chân dưới dấu ở mọi nơi
+
+- Truong: "sửa ở mọi tab", "làm nó rõ hơn như một cái tab". Mục chưa chọn là thẻ nền phủ bo hai góc trên, mục đang xem là thẻ trắng có vạch mực; trên điện thoại các tab chia hết bề ngang. Áp dụng cho mọi thanh tab. Gạch chấm của chữ viết tắt cũng hạ xuống dưới dấu.
+- Tệp: web/src/app/{globals,motion}.css, DESIGN.md. Test: web/tests/nm12_tab_ro.test.ts.
+
+## 2026-12-30 — NM11 (web): gạch chân liền nét, GMT+7, hai tab một hàng
+
+- Truong đánh dấu trên ảnh: gạch chân che dấu và bị đứt, tab thứ hai kê lệch, "GMT+7". Gạch chân hạ xuống 0.35em và không né chân chữ; liên kết quay lại (có mũi tên) không gạch chân.
+- "Giờ Việt Nam" viết là GMT+7; bỏ dòng "ít nhất 5 ngày sau khi mở" dưới ô hạn đóng (lỗi vẫn báo khi chọn quá gần). Tab đổi thành "Chưa có câu lạc bộ" để đứng cùng hàng.
+- Tệp: web/src/app/{globals,giu_cho}.css, web/messages/{vi,en}.json, web/src/lib/giao_dien/hinh_trang.ts, DESIGN.md. Test: web/tests/nm11_gach_chan.test.ts.
+
+## 2026-12-30 — NM10 (web): cách phân cấp của lời mời dùng cho các trang khác
+
+- Truong: "Apply like this in another pages". Thêm `HanLon` (lời dặn, rồi ngày giờ lớn, đậm) ở lời mời trên trang học sinh, vòng 2 (học sinh và quản trị), đơn báo sai. Hệ quả của việc trả chỗ, đổi câu lạc bộ và công bố viết chữ đậm màu thường và đứng trước việc.
+- Tệp: web/src/components/ui/HanLon.tsx và các trang gọi nó, web/messages/{vi,en}.json. Test: web/tests/th1_trang_hoc_sinh.test.ts (hạn nay ở dòng riêng), nm9_loi_moi_thu_bac.test.ts.
+
+## 2026-12-30 — NM9 (web): lời mời danh sách chờ có thứ bậc chữ
+
+- Truong khoanh khối lời mời: "typography visual hierarchy can be applied here". Đọc theo ba chặng: chỗ, hạn (dòng lớn, đậm), rồi mỗi hệ quả đứng ngay trên việc của nó.
+- Tệp: web/src/components/ket_qua/DanhSachCho.tsx, web/src/app/globals.css, web/messages/{vi,en}.json. Test: web/tests/nm9_loi_moi_thu_bac.test.ts.
+
+## 2026-12-30 — NM8 (web): trên điện thoại nút chính rộng hết khung
+
+- Truong: "yes do it the full width". Dưới 40rem nút đầy (và nút Google, Microsoft) rộng bằng cột chữ; thanh nút dính đáy và máy tính giữ nguyên.
+- Tệp: web/src/app/globals.css, web/src/lib/giao_dien/hinh_trang.ts (khung chờ sinh lại), DESIGN.md. Test: web/tests/nt1_nut_gon.test.ts.
+
+## 2026-12-30 — NM7 (web): bỏ thêm chữ phụ quanh tiêu đề
+
+- Truong: "further remove aggressively any eye brow text that is unnecessary". Không còn eyebrow theo nghĩa hẹp, nên lượt này bỏ các dòng phụ chỉ nhắc lại tiêu đề, nút hoặc điều đã thấy, và cắt câu thừa.
+- Bỏ: Chạy thử, phiên đăng nhập, thông báo câu lạc bộ và phiếu giải trình (giáo viên), "Vì sao" (một dòng), gợi ý in (danh sách, phiếu), dòng ghi chú lặp ở đơn báo sai.
+- Cắt ngắn: đổi chỗ, thành viên (3 dòng), passkey (2 trang), ngày nghỉ chung, đơn báo sai.
+- Giữ: hạn, số liệu, hậu quả, quyền riêng tư, trạng thái rỗng, văn bản pháp lý và nghiên cứu.
+- Tệp: web/src (9 tệp), web/messages/{vi,en}.json, web/src/lib/giao_dien/hinh_trang.ts (khung chờ sinh lại). Test: toàn bộ `npm test` của web, `so-khung-cho.mjs`.
 ## 2026-12-30 — DN2 (web): nút đăng nhập và đăng xuất rộng bằng ô nhập
 
 - Ở trang đăng nhập, mã cá nhân và đăng xuất, nút và hộp xác minh Cloudflare rộng bằng ô nhập. Trước đó nút rộng cố định 14,5rem nên lệch khỏi cột.

@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import HanLon from "@/components/ui/HanLon";
 import { hoacDich } from "@/i18n/giu_cho";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -78,7 +79,7 @@ export default async function Page({ params, searchParams }: {
         <>
           {d.trang_thai === "cong_bo" ? <ThongBao loai="info" tieuDe={b.giu("daCongBo")} />
             : !d.dang_mo ? <ThongBao loai="info" tieuDe={b.giu("daDong")} />
-            : d.het_han ? <p className="han">{b.ghep((b, l) => b("hanNop", { han: fmt(d.het_han, l) }))}</p> : null}
+            : d.het_han ? <HanLon nhan={b.giu("hanNhan")} gio={b.ghep((_, l) => fmt(d.het_han!, l))} /> : null}
           {d.ngay.length === 0 ? <ThongBao loai="info" tieuDe={b.giu("khongCo")} /> : (
             <div className="d-luoi">
               {d.ngay.map((n, i) => (
@@ -105,7 +106,7 @@ export default async function Page({ params, searchParams }: {
               </ul>
             )
           ) : !dd.dang_mo ? <ThongBao loai="info" tieuDe={b.giu("doiClb.daDong")} />
-            : dd.het_han ? <p className="han">{b.ghep((b, l) => b("hanNop", { han: fmt(dd.het_han, l) }))}</p> : null}
+            : dd.het_han ? <HanLon nhan={b.giu("hanNhan")} gio={b.ghep((_, l) => fmt(dd.het_han!, l))} /> : null}
           {dd.trang_thai !== "cong_bo" && (dd.ngay.length === 0
             ? <ThongBao loai="info" tieuDe={dd.da_doi ? b.giu("doiClb.daDoiTrongKy") : b.giu("doiClb.khongThuocDien")} />
             : <div className="d-luoi">{dd.ngay.map((n, i) => (

@@ -294,4 +294,9 @@ export async function demBaiChuaCham(rest: Rest, n: NguonXuat): Promise<Kq<numbe
 
 export interface DongTienDo { lop: string; da_nop: number; nhap: number; chua_bat_dau: number; tong: number }
 export const docTienDo = (rest: Rest, termId: string) => rest.rpc<{ lop: DongTienDo[] }>("tien_do_dang_ky", { p_term: termId });
+/** NM15: lần bấm nhắc gần nhất của học kỳ, đọc từ nhật ký (RLS: chỉ quản trị trường đọc được). */
+export async function docLucNhac(rest: Rest, termId: string): Promise<string | null> {
+  const r = await rest.select<{ at: string }>("audit_log", `action=eq.nhac_dang_ky&entity_id=eq.${encodeURIComponent(termId)}&select=at&order=at.desc&limit=1`);
+  return r.ok ? r.data?.[0]?.at ?? null : null;
+}
 export const nhacDangKy = (rest: Rest, termId: string) => rest.rpc<{ da_nhac: number }>("nhac_dang_ky", { p_term: termId });

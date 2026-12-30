@@ -90,6 +90,22 @@
 
   /* Thanh cổng: nền viên thuốc hiện dần khi rê chuột. */
   .portal-tabs a { transition: --bam var(--t-fast) linear, background-color var(--t-fast), color var(--t-fast); }
+  /* NM13: vạch của tab chọn ngày và menu; trên thanh cổng nó là viên thuốc trắng trượt sau chữ, chỉ hiện lúc đang trượt. */
+  .portal-tabs, .reg-ngay { isolation: isolate; }
+  .portal-tabs { position: relative; }
+  .vach-tab { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 3px; background: var(--action); clip-path: inset(0 100% 0 0); pointer-events: none; }
+  .portal-tabs > .vach-tab { z-index: -1; visibility: hidden; background: var(--surface-raised); }
+  .portal-tabs[data-dang-truot] > .vach-tab { visibility: visible; }
+  .portal-tabs[data-dang-truot] a { transition-duration: 0s; background-color: transparent; box-shadow: none; }
+  /* NM14: tab chọn ngày có vạch ngay dưới nút; menu quản trị có vạch ở mép đầu dòng, trượt theo chiều dọc. */
+  .muc-qt { position: relative; }
+  .reg-ngay > .vach-tab { translate: 0 5px; }
+  .vach-tab.vach-doc { inset-inline: 0 auto; inline-size: 3px; }
+  /* NM14: mọi nút đều lún nhẹ khi bấm, như .btn. */
+  /* NM14: thanh tỉ lệ đổi số thì chạy tới chỗ mới chứ không nhảy. */
+  .seat-fill { transition: width 300ms var(--ease-out); }
+  .link-btn, .nav-muc, .reg-ngay button, .lang-switch a, summary { transition: --bam var(--t-fast) linear, transform var(--t-fast) var(--ease-out); }
+  .link-btn:active, .nav-muc:active, .reg-ngay button:active, .lang-switch a:active { transform: scale(0.97); }
 
 
 }
