@@ -175,7 +175,9 @@
   }
   .nav-link:hover { color: var(--text); }
   .nav-link[aria-current="page"] { color: var(--text); }
-  .site-header .nav-inline .nav-link[aria-current="page"] { background: var(--vl-o); border-radius: var(--r-pill); }
+  /* DN2: bo viên thuốc cho mọi mục, để nền lúc rê hay bấm cùng hình, cùng cỡ với mục đang chọn. */
+  .site-header .nav-inline .nav-link { border-radius: var(--r-pill); }
+  .site-header .nav-inline .nav-link[aria-current="page"] { background: var(--vl-o); }
   .site-header .account-nav .btn { border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 600; }
   .site-header :is(.theme-btn, .menu-btn) { border-radius: 50%; inline-size: var(--tap); block-size: var(--tap); padding: 0; justify-content: center; }
   .site-header .lang-switch, .site-header .lang-switch a { border-radius: var(--r-pill); }
@@ -710,15 +712,15 @@
   .portal h2 { font-size: var(--fs-section); line-height: 1.25; letter-spacing: -0.012em; font-weight: 700; }
   .cot-phu h2 { font-size: var(--fs-title); font-weight: 600; } /* PC1: cột phụ nhỏ hơn cột chính */
   .portal .muted { color: var(--text-2); font-size: var(--fs-label); }
-  /* Mục trong cổng (UI3): mục đang xem có gạch chân dày và chữ đậm, không chỉ dựa vào màu. */
-  .portal-tabs { display: flex; flex-wrap: wrap; gap: var(--s-xs); margin-block-end: var(--s-md); border-block-end: 1px solid var(--border); }
+  /* Mục trong cổng (UI3). DN2 (Truong, 2026-12-30): cùng dạng viên thuốc với thanh đầu trang; mục đang xem có nền trắng, bóng đen 8% và chữ đậm. */
+  .portal-tabs { display: flex; flex-wrap: wrap; gap: var(--s-xs); margin-block-end: var(--s-md); padding-block-end: var(--s-xs); border-block-end: 1px solid var(--border); }
   .portal-tabs a {
-    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-sm); margin-block-end: -1px;
-    color: var(--text-2); font-weight: 500; text-decoration: none; border-block-end: 3px solid transparent;
+    display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-sm); border-radius: var(--r-pill);
+    color: var(--text-2); font-weight: 500; text-decoration: none;
   }
-  /* NM5: chữ của mục đầu thẳng với mép cột (DESIGN.md luật 21). */
-  .portal-tabs > a:first-child { padding-inline-start: 0; }
-  .portal-tabs a:hover { color: var(--text); }
+  /* NM5: chữ của mục đầu thẳng với mép cột (DESIGN.md luật 21); viên thuốc lấn ra ngoài đúng bằng phần đệm của nó. */
+  .portal-tabs > a:first-child { margin-inline-start: calc(-1 * var(--s-sm)); }
+  .portal-tabs a:hover { color: var(--text); background-color: var(--vl-o); }
   /* BT2: hình của nơi đi tới đứng trước chữ, mờ hơn chữ (V4); màu mực là mục đang xem (V9). */
   .portal-tabs a, .co-hinh-di { gap: var(--s-xs); }
   .hinh-di { display: block; inline-size: 1.25rem; block-size: 1.25rem; flex: none; color: var(--text-2); }
@@ -727,9 +729,9 @@
   .menu-pop .nav-link { gap: var(--s-sm); align-items: center; }
   .check-row .co-hinh-di { align-items: baseline; }
   .check-row .co-hinh-di .hinh-di { align-self: center; }
-  .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; border-block-end-color: var(--action); }
+  .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; background-color: var(--surface-raised); box-shadow: var(--shadow-lift); }
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
-  @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } .portal-tabs > a:first-child { padding-inline-start: 0; } }
+  @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } .portal-tabs > a:first-child { margin-inline-start: calc(-1 * var(--s-2xs)); } }
   /* Ba mục không đủ chỗ cho hình ở điện thoại: bỏ hình, giữ chữ trên một hàng (V1 cho phép chữ không hình). */
   @media (max-width: 26rem) { .portal-tabs:has(> a:nth-child(3)) .hinh-di { display: none; } }
   /* Menu nhảy trong trang học kỳ (UI4). */
@@ -1659,6 +1661,9 @@ main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) 
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):hover { color: var(--action-hover); text-decoration-thickness: 2px; }
 main .btn-secondary:not([aria-pressed]):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: transparent; color: var(--text-2); text-decoration: none; }
 :root main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):active { color: var(--text); }
+
+/* DN2 (Truong, 2026-12-30): ở trang một biểu mẫu (cột hẹp), nút rộng đúng bằng ô nhập, không dùng cỡ chung của NT2. */
+main .auth-page:not(.is-wide) .btn-block { inline-size: 100%; }
 
 /* NT2: chữ bấm được thẳng mép trái với ô phía trên, kể cả khi ô giữ chỗ hai ngôn ngữ rộng hơn chữ đang hiện. */
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) :is(chu-n) { justify-items: start; text-align: start; }

@@ -36,6 +36,7 @@ describe("NM5: trang điểm danh có màu mang nghĩa", () => {
     for (const d of css.split("\n").filter((x) => x.includes(".bang-dd"))) expect(d).not.toContain("--draw");
   });
   it("chữ của mục đầu trên thanh mục thẳng với mép cột", () => {
-    expect(css.match(/\.portal-tabs > a:first-child \{ padding-inline-start: 0; \}/g)).toHaveLength(2);
+    // DN2: mục là viên thuốc có đệm, nên mục đầu lấn ra đúng bằng phần đệm để chữ vẫn thẳng cột (cả màn rộng và màn hẹp).
+    for (const k of ["--s-sm", "--s-2xs"]) expect(css).toContain(`.portal-tabs > a:first-child { margin-inline-start: calc(-1 * var(${k})); }`);
   });
 });

@@ -20,9 +20,11 @@ export default function Page() {
         <h1>{t.giu("signOutTitle")}</h1>
       </div>
       <SignOutForm />
-      {passkeyBat() && <LienKetPasskey />}
-      <p><Link href="/parent" className="link-btn">{t.giu("trangPhuHuynh")}</Link></p>
-      <p><Link href="/sessions" className="link-btn">{t.giu("xemPhien")}</Link></p>
+      <div className="auth-khac">
+        {passkeyBat() && <LienKetPasskey />}
+        <p><Link href="/parent" className="link-btn">{t.giu("trangPhuHuynh")}</Link></p>
+        <p><Link href="/sessions" className="link-btn">{t.giu("xemPhien")}</Link></p>
+      </div>
     </div>
   );
 }

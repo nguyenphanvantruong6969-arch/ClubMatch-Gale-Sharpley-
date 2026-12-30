@@ -25,7 +25,7 @@ export default function SignOutForm() {
   }, null);
   return (
     <form action={action} className="auth-block">
-      <NutGui className="btn btn-primary">
+      <NutGui className="btn btn-primary btn-block">
         {t.giu("signOut")}
       </NutGui>
       {result && !result.ok ? (

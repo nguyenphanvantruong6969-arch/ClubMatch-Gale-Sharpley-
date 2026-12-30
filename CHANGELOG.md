@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 — DN2 (web): nút đăng nhập và đăng xuất rộng bằng ô nhập
+
+- Ở trang đăng nhập, mã cá nhân và đăng xuất, nút và hộp xác minh Cloudflare rộng bằng ô nhập. Trước đó nút rộng cố định 14,5rem nên lệch khỏi cột.
+- Thanh đầu trang: nền khi rê hoặc bấm một mục cũng là hình viên thuốc, cùng cỡ với mục đang chọn.
+- Mọi bóng ở giao diện sáng (thanh đầu trang, trình đơn, hộp thoại, thanh dính mép, hộp dữ kiện) là đen 8%; giao diện đêm giữ như cũ.
+- Thanh mục trong cổng (học sinh, giáo viên, quản trị, phụ huynh) cũng là viên thuốc như đầu trang; mục đang xem nền trắng, bóng đen 8%, thay gạch chân. Sửa kỳ vọng trong `web/tests/nm4_thang_hang.test.ts`.
+- Trang đăng xuất gom hai liên kết thành một nhóm dưới một đường kẻ.
+- Tệp: `web/src/app/globals.css`, `web/src/app/[locale]/sign-out/page.tsx`, `web/src/components/SignOutForm.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `DESIGN.md`. Kiểm thử: `web/tests/dn2_nut_rong_o.test.ts`, `web/tests/auth/turnstile_widget.test.ts`.
+
 ## 2026-12-30 — NT3 (web): trang giáo viên căn giữa, bỏ chữ phụ
 
 - Bỏ dòng số học sinh và số buổi, dòng không có cảnh báo, câu đang sinh hoạt. Cảnh báo vẫn hiện khi có việc cần xem. Trên điện thoại khối câu lạc bộ căn giữa.
