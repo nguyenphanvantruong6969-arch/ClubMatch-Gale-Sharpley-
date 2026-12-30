@@ -1660,6 +1660,9 @@ main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):
 main .btn-secondary:not([aria-pressed]):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: transparent; color: var(--text-2); text-decoration: none; }
 :root main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):active { color: var(--text); }
 
+/* DN2 (Truong, 2026-12-30): ở trang một biểu mẫu (cột hẹp), nút rộng đúng bằng ô nhập, không dùng cỡ chung của NT2. */
+main .auth-page:not(.is-wide) .btn-block { inline-size: 100%; }
+
 /* NT2: chữ bấm được thẳng mép trái với ô phía trên, kể cả khi ô giữ chỗ hai ngôn ngữ rộng hơn chữ đang hiện. */
 main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) :is(chu-n) { justify-items: start; text-align: start; }
 

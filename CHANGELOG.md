@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 — DN2 (web): nút đăng nhập và đăng xuất rộng bằng ô nhập
+
+- Ở trang đăng nhập, mã cá nhân và đăng xuất, nút và hộp xác minh Cloudflare rộng bằng ô nhập. Trước đó nút rộng cố định 14,5rem nên lệch khỏi cột.
+- Trang đăng xuất gom hai liên kết thành một nhóm dưới một đường kẻ.
+- Tệp: `web/src/app/globals.css`, `web/src/app/[locale]/sign-out/page.tsx`, `web/src/components/SignOutForm.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `DESIGN.md`. Kiểm thử: `web/tests/dn2_nut_rong_o.test.ts`, `web/tests/auth/turnstile_widget.test.ts`.
+
 ## 2026-12-30 — NT3 (web): trang giáo viên căn giữa, bỏ chữ phụ
 
 - Bỏ dòng số học sinh và số buổi, dòng không có cảnh báo, câu đang sinh hoạt. Cảnh báo vẫn hiện khi có việc cần xem. Trên điện thoại khối câu lạc bộ căn giữa.
