@@ -17,3 +17,9 @@ describe("NM16: đã đăng nhập thì chân trang gọn", () => {
     expect(readFileSync("src/app/[locale]/layout.tsx", "utf8")).toContain("<SiteFooter gon={daVao} />");
   });
 });
+
+describe("NM16: bảng lớp hiện đủ", () => {
+  it("không giấu hàng sau vùng cuộn không có dấu hiệu", () => {
+    expect(readFileSync("src/app/[locale]/a/[org]/hoc-ky/[term]/tien-do/page.tsx", "utf8")).toContain("table-wrap bang-du");
+  });
+});

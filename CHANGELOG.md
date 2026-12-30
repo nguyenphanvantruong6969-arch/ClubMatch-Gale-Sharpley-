@@ -3,7 +3,7 @@
 ## 2026-12-30 — NM16 (web): bớt khoảng trống, chân trang gọn khi đã đăng nhập
 
 - Truong: "space ở dưới nó trống quá", "người dùng vào rồi thì không nên hiện cái này ở dưới nữa", kèm góp ý của Gemini. Đã đăng nhập thì chân trang chỉ còn liên kết pháp lý; tấm nội dung quản trị kéo tới đáy màn hình, nối liền chân trang; trang Tiến độ có thanh tổng màu xanh, hàng cao hơn, cột số đứng gần nhau và thanh tỉ lệ dài cùng màu; chấm số thông báo nhạt đi. Gấp thanh bên đổi bố cục một lần rồi trượt và mở dần.
-- Tệp: web/src/components/{SiteFooter,trang/KhungBen}.tsx, layout.tsx, tien-do/page.tsx, globals.css, motion.css, hinh_trang.ts. Test: web/tests/nm16_cho_trong.test.ts, nm15_tien_do.test.ts.
+- Tệp: web/src/components/{SiteFooter,trang/KhungBen}.tsx, layout.tsx, tien-do/page.tsx, globals.css, motion.css, hinh_trang.ts. Test: web/tests/nm16_cho_trong.test.ts, nm15_tien_do.test.ts. Bảng lớp hiện đủ mọi hàng (trước đó bị cắt ở 28rem).
 
 ## 2026-12-30 — NM15 (web): trang Tiến độ gọn lại, khóa nút nhắc, gấp thanh bên có chuyển động
 

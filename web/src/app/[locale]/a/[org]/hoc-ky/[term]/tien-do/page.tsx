@@ -71,7 +71,7 @@ export default async function Page({ params, searchParams }: {
       {dangMo && <TienDoLive termId={term} />}
       <FlashView flash={flash} t={tt} coMa={coMa} />
       {!daQuaMo && <ThongBao loai="info" tieuDe={t.giu("tienDo.chuaMo")} />}
-      <div className="table-wrap bang-gon bang-tien-do" tabIndex={0}>
+      <div className="table-wrap bang-du bang-gon bang-tien-do" tabIndex={0}>
         <table className="progress-table">
           <caption className="visually-hidden">{t.giu("tienDo.tieuDe")}</caption>
           <thead>
