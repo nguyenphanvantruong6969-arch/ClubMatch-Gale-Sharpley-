@@ -346,6 +346,7 @@ buttons «kém nổi bật», learn from Apple: the second level is **tinted** (
 **NT2, Truong 2026-12-30** («button have to be consistent», «the lowest number of button as possible»; this replaces the tinted level of NT1 inside `main`):
 a screen has at most one button, the filled one, and every button has the same size (`--nut-rong` by `--nut-cao`). Every other action, folds included, is a bold
 text link. Exceptions that keep their own shape: pressed toggles, Google and Microsoft sign-in (same size), the cookie bar (equal choices), the header, and on phones the sticky action bar (the button takes the width left beside Back and the step count).
+**NM8, Truong 2026-12-30** ("yes do it the full width"): below 40rem the filled button spans the whole column, so both edges line up and either thumb reaches it. The sticky action bar keeps its row.
 
 Three levels, 4px corners, never a pill:
 - **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat ink fill, no visible edge (a transparent border keeps the box size).

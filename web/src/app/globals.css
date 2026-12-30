@@ -1666,6 +1666,12 @@ main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) 
 /* NT2: trên điện thoại, thanh nút dính đáy còn chứa "Quay lại" và số bước, nên nút lấy phần còn lại để thanh giữ một hàng và không che danh sách. */
 @media (max-width: 39.99rem) { main .action-bar .btn-primary { inline-size: auto; min-inline-size: min-content; flex: 1 1 0; } }
 
+/* NM8 (Truong, 2026-12-30: "yes do it the full width"): trên điện thoại nút đầy rộng hết khung, hai mép thẳng với nội dung và tay nào cũng bấm được. */
+@media (max-width: 39.99rem) {
+  main .btn-primary:not(.demo-dock *, .action-bar *), main :is(.nut-google, .nut-microsoft) .btn { inline-size: 100%; flex-basis: 100%; }
+  main .row-actions > form:has(> .btn-primary:not(.action-bar *)) { flex-basis: 100%; }
+}
+
 /* NT1: nút một dòng. Riêng khi chữ được phóng to tới mức khổ trang còn dưới 19rem (khoảng 120 % trên điện thoại 360px) thì cho xuống dòng,
    vì nếu không nhãn sẽ tràn khỏi màn hình và người cần chữ to không đọc được (CHU1). rem ở đây theo cỡ chữ đang dùng. */
 body { container: trang / inline-size; }

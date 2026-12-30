@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM8 (web): trên điện thoại nút chính rộng hết khung
+
+- Truong: "yes do it the full width". Dưới 40rem nút đầy (và nút Google, Microsoft) rộng bằng cột chữ; thanh nút dính đáy và máy tính giữ nguyên.
+- Tệp: web/src/app/globals.css, web/src/lib/giao_dien/hinh_trang.ts (khung chờ sinh lại), DESIGN.md. Test: web/tests/nt1_nut_gon.test.ts.
+
 ## 2026-12-30 — NM7 (web): bỏ thêm chữ phụ quanh tiêu đề
 
 - Truong: "further remove aggressively any eye brow text that is unnecessary". Không còn eyebrow theo nghĩa hẹp, nên lượt này bỏ các dòng phụ chỉ nhắc lại tiêu đề, nút hoặc điều đã thấy, và cắt câu thừa.
