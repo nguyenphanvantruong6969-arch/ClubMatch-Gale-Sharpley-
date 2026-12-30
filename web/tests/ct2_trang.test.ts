@@ -78,7 +78,10 @@ describe("CT2 trang Gợi ý chỉ tiêu", () => {
   it.each(["vi", "en"])("%s: đủ năm khung của kiosk, không có CLB tự do, đúng một nút chính", (locale) => {
     const h = ve(locale, KQ);
     for (const id of ["gy-kn", "gy-buoc", "gy-thu", "gy-thieu", "gy-bang"]) expect(h).toContain(`id="${id}"`);
-    for (const s of ["Cờ vua 30 → 26", "Robot 30 → 34", "36 (+6)", "24 (−6)"]) expect(h).toContain(s);
+    for (const s of ["36 (+6)", "24 (−6)"]) expect(h).toContain(s);
+    // NM2: mỗi bước một hàng, tên và số chỗ trước rồi sau của cả hai bên.
+    const chu = h.replace(/<span class="visually-hidden">[^<]*(<chu-n[^>]*>[^<]*<\/chu-n>)?[^<]*<\/span>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    expect(chu).toMatch(/Cờ vua 30 → 26 .{0,20}Robot 30 → 34/);
     expect(h).not.toContain("Đọc sách");
     expect(h.match(/btn-primary/g)).toHaveLength(1);
     expect(decodeURIComponent(/href="data:text\/csv;charset=utf-8,([^"]+)"/.exec(h)![1])).toContain("Robot,Thứ Hai,30,36,40,12,3,0");

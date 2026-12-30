@@ -1,6 +1,6 @@
 /* VL2 (Truong, 2026-12-28: "I link this style", trang dub.co). Luật: DESIGN.md mục 5, Home frame.
    Lấy cách bố trí: mở đầu căn giữa, lưới kẻ mảnh, sân khấu màu nhạt.
-   Giữ của ClubMatch: nền ấm, nút màu đất, logo mở ra. Chỉ áp dụng cho trang chủ. */
+   Giữ của ClubMatch: logo mở ra màu đất (nền và nút trung tính từ NM1). Chỉ áp dụng cho trang chủ. */
 
 @media screen {
   /* ---------- Phần mở đầu: lời căn giữa, sân khấu ở dưới ---------- */
@@ -48,6 +48,6 @@
   /* Màn rộng: dải họa tiết thẳng mép với chữ và thẻ. */
   @media (min-width: 74rem) { .loi-ich .dai-hinh { margin-inline: var(--gutter); } }
 
-  /* ---------- Màu nền phân phần, thay cho mọi đường kẻ (Truong, 2026-12-28): cứ cách một phần là một dải màu đất nhạt ---------- */
+  /* ---------- Màu nền phân phần, thay cho mọi đường kẻ (Truong, 2026-12-28): cứ cách một phần là một dải xám nhạt ---------- */
   main:has(> .hero) > .aud:nth-of-type(even) { background: var(--am-2); --surface-2: var(--am-to); --tonal: var(--dai-nut); }
 }

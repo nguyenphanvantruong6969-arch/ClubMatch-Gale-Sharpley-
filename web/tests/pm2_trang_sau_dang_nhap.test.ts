@@ -11,7 +11,8 @@ describe("PM2", () => {
     expect(css).toMatch(/\.thuat-si > li\[aria-current="step"\] \{ background: var\(--dang-lam\);/);
     // DM1: bên sáng vẫn là nền trung tính cũ; bên đêm px2 canh bước đang làm phải nổi lên.
     expect(doc("src/app/tokens.css")).toMatch(/--dang-lam:\s+var\(--surface-1\);/);
-    expect(css).toMatch(/\.phase-step\[data-state="current"\] \{ background: var\(--surface-2\);/);
+    // NM4: bước đang làm của tiến độ học kỳ không còn mảng nền (mảng làm vòng tròn thụt khỏi mép tiêu đề); nổi lên bằng vòng tròn và chữ đậm.
+    expect(css).toMatch(/\.phase-step\[data-state="current"\] \{ color: var\(--text\); font-weight: 600; \}/);
     expect(css).toMatch(/\.tile\[aria-pressed="true"\] \{[^}]*var\(--selected\)/);
   });
   it("trong cổng không kẻ đường trên mục đã có tiêu đề, không lồng khung viền", () => {

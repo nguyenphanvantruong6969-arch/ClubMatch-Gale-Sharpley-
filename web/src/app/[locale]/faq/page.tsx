@@ -15,7 +15,6 @@ export default function Page() {
     <div className="wrap page trang-doc">
       <div className="page-head">
         <h1>{m.giu("/faq.title")}</h1>
-        <p className="lede">{t.giu("lede")}</p>
       </div>
       {groups.map((g, i) => (
         <section key={i} className="faq-group" aria-labelledby={`faq-g${i}`}>

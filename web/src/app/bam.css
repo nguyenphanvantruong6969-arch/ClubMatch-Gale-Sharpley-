@@ -12,7 +12,8 @@
   transition: --bam var(--t-fast) linear;
 }
 .btn { transition: --bam var(--t-fast) linear, background-color var(--t-fast), color var(--t-fast); }
-.btn-primary, .skip-link { --bam-mau: var(--press-dam); }
+/* Mọi nút có nền đặc màu chữ dùng lớp phủ đậm: `--press` cùng màu với nền đó nên không thấy gì. */
+.btn-primary, .skip-link, .reg-ngay button[aria-current="true"] { --bam-mau: var(--press-dam); }
 
 /* Đang bấm. Nút bị khoá thì không; hàng hoặc nhãn chứa một nút khác đang được bấm cũng không. */
 :root :where(a[href], button, summary, [role="option"], label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))):active:where(

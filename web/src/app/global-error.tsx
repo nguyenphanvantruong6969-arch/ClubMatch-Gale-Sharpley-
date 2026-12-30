@@ -7,7 +7,7 @@
 export default function LoiToanTrang({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <html lang="vi">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f8f7f5", color: "#1d1b19" }}>
+      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f6f6f5", color: "#1d1d1c" }}>
         <style>{"button:active{filter:brightness(.82)}"}</style>
         <main style={{ maxWidth: "36rem", margin: "4rem auto", padding: "0 1rem", lineHeight: 1.6 }} role="alert">
           <h1 style={{ fontSize: "1.75rem" }}>Trang đang gặp lỗi · Something went wrong</h1>
@@ -15,7 +15,7 @@ export default function LoiToanTrang({ reset }: { error: Error & { digest?: stri
           <button
             type="button"
             onClick={() => reset()}
-            style={{ minHeight: 48, padding: "0.75rem 1.25rem", border: 0, borderRadius: 4, background: "#a14d2f", color: "#ffffff", fontWeight: 600, cursor: "pointer" }}
+            style={{ minHeight: 48, padding: "0.75rem 1.25rem", border: 0, borderRadius: 4, background: "#1d1d1c", color: "#ffffff", fontWeight: 600, cursor: "pointer" }}
           >
             Thử lại · Try again
           </button>

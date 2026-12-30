@@ -64,7 +64,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             <h2 id="ghi">{t.ghep((_, l) => ngayThu(ngayChon, l))}</h2>
             {/* LB4: ô đổi ngày luôn hiện, vì mỗi hàng gấp là một lần bấm. */}
             <form method="get" className="form-row doi-ngay">
-              <label htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
+              <label className="visually-hidden" htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
               <ONgay id="dd-ngay-xem" name="ngay" defaultValue={ngayChon} max={toiDa} />
               <button className="link-btn" type="submit">{t.giu("chonNgay")}</button>
             </form>
@@ -84,7 +84,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           <>
           {ngayToi ? <p className="muted">{t.giu("ngayToi")}</p> : (
           <>
-          {daCo ? <p className="muted">✓ {t.giu("daCoBuoi")}</p> : <p><strong>{t.giu("chuaLuu")}</strong></p>}
+          {daCo ? <p className="da-luu">✓ {t.giu("daCoBuoi")}</p> : <p><strong>{t.giu("chuaLuu")}</strong></p>}
           {coNghi && <p className="lk-viec"><a className="cham" href="#viec-buoi">{t.giu(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
           {ban?.buoi_ho.includes(ngayChon) && (
             <form action={xoaBuoiHoAction} className="row-actions">

@@ -203,7 +203,7 @@ export default async function Page({ params, searchParams }: {
               <div className="hang-gap-ds" id="xuat">
                 {lienKet}
                 {tu("ALLOCATED") && (
-                  <HangGap nhom="hk" ten={t.giu("chiTiet.nghienCuuTieuDe")} tinhTrang={t.giu("chiTiet.nghienCuuTt")}>
+                  <HangGap nhom="hk" hinh="nghienCuu" ten={t.giu("chiTiet.nghienCuuTieuDe")} tinhTrang={t.giu("chiTiet.nghienCuuTt")}>
                     <p className="muted">{t.giu("chiTiet.nghienCuuMoTa")}</p>
                     <div className="row-actions"><a className="link-btn" href={`/api/hoc-ky/${term}/nghien-cuu`}>{t.giu("chiTiet.nghienCuuNut")}</a></div>
                   </HangGap>
