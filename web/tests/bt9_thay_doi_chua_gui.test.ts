@@ -152,17 +152,17 @@ describe("BT12: in hoặc lưu phiếu đã nộp", () => {
     dung();
     expect(hop.querySelectorAll(".reg-review")).toHaveLength(1);
     expect(hop.querySelector(".btn-primary")).toBeNull();
-    await bam("In hoặc lưu phiếu đã nộp");
+    await bam("In phiếu đã nộp");
     expect(in_).toHaveBeenCalledOnce();
   });
   it("bản nháp hoặc còn thay đổi chưa gửi thì không có nút in", async () => {
     dung("draft");
     await bam("Tiếp tục");
-    expect(nut("In hoặc lưu phiếu đã nộp")).toBeUndefined();
+    expect(nut("In phiếu đã nộp")).toBeUndefined();
     act(() => goc!.unmount());
     document.body.innerHTML = "";
     dung();
     await doiThuTu();
-    expect(nut("In hoặc lưu phiếu đã nộp")).toBeUndefined();
+    expect(nut("In phiếu đã nộp")).toBeUndefined();
   });
 });

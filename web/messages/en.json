@@ -52,7 +52,7 @@
       "/demo": "Try the demo",
       "/faq": "FAQ",
       "/sign-in": "Sign in",
-      "/vao": "Sign in with a personal code",
+      "/vao": "Use a personal code",
       "/parent": "Parent page",
       "/register-school": "Register a new school",
       "/for-schools": "For schools",
@@ -185,7 +185,7 @@
     "hero": {
       "title": "Club sign-up without the rush.",
       "lede": "ClubMatch places students into school clubs by their ranked choices and shows why.",
-      "useCode": "Sign in with a personal code"
+      "useCode": "Use a personal code"
     },
     "logoLon": {
       "moTa": "The ClubMatch logo, enlarged: a list of choices in the middle, linked to the clubs around it.",
@@ -279,7 +279,7 @@
         "anh": "A phone showing a student's clubs and sessions attended."
       },
       "ghiChu": "Screenshots show simulated data.",
-      "thu": "Try it without an account",
+      "thu": "Try the demo",
       "moi": "Ready to explore?"
     }
   },
@@ -330,7 +330,7 @@
     },
     "exampleTitle": "What a result looks like",
     "exampleBody": "This is sample data. The lottery number appears only when it decided the result.",
-    "ctaDemo": "Watch each step in the demo",
+    "ctaDemo": "See each step",
     "gioTitle": "Change the timing, same result",
     "gioBody": "If sign-up order decides, timing decides who gets a seat. ClubMatch places everyone after the deadline, so early or late is the same."
   },
@@ -744,8 +744,7 @@
     "chiTiet": {
       "giaiDoan": "Phase",
       "tiepTheo": "Next step",
-      "chuyenNut": "Move to {giaiDoan}",
-      "quayVe": "Go back to {giaiDoan}",
+      "quayVe": "Back to setup",
       "duDieuKien": "The term is ready to move to {giaiDoan}.",
       "thieuDieuKien": "{n, plural, one {# thing} other {# things}} to do before moving to {giaiDoan}",
       "khongCoBuocTiep": "The term is archived, so there is no further phase.",
@@ -1257,7 +1256,7 @@
       "nhap": "In progress",
       "chua": "Not started",
       "tiLe": "Share submitted",
-      "nhacNut": "Remind students who have not submitted",
+      "nhacNut": "Send reminders",
       "nhacGhiChu": "At most one per student in 24 hours."
     },
     "phanBo": {
@@ -1526,7 +1525,7 @@
       "lenXuong": "{u} {dv} up, {d} down",
       "luuY": "{d} {dv} are worse off after this step.",
       "khongTinhRieng": "No separate figures for this step.",
-      "xemDoi": "See {n} {dv} that change club",
+      "xemDoi": "See {n} {dv} changed",
       "xemThem": "Show {n} more steps",
       "ket": "After all {n} steps: {t} {dv} are better off, {k} {dv} are worse off.",
       "kemNhieu": "These steps leave {k} {dv} worse off, which is more than the {t} {dv} better off. Check each step before changing seats.",
@@ -1585,8 +1584,8 @@
       "chiTietBuoc": "Why and who moves",
       "hinhXem": "Show the charts",
       "thuMo": "Open the try-out",
-      "thieuTt": "{n} of {m} clubs have more first choices than seats",
-      "bangTt": "Show the table of {m} clubs"
+      "thieuTt": "Over capacity: {n} of {m}",
+      "bangTt": "Show the table"
     },
     "tinhHinh": {
       "khongCoClbMoTa": "Add clubs on the term page.",
@@ -1608,7 +1607,7 @@
         "giam": "Attendance fell from {truoc} to {cuoi} over the last 3 sessions.",
         "nhieu_hoc_sinh_vang": "{vang} of {em} students missed at least 2 of the last 3 sessions without leave."
       },
-      "cachTinh": "When does a club need a look?",
+      "cachTinh": "How clubs get flagged",
       "cach": {
         "lau": "No attendance for 14 days or more.",
         "giam": "The attendance rate of the last 3 sessions is at least 15 points (out of 100) below the 3 before.",
@@ -1837,6 +1836,17 @@
       "hetBuoi": "No more sessions this term",
       "truongNghi": "School day off: {ly_do}"
     },
+    "nutSang": {
+      "PRECHECK": "Pre-opening check",
+      "OPEN": "Open registration",
+      "CLOSED": "Close registration",
+      "DEMAND_REVIEW": "See sign-up numbers",
+      "ALLOCATED": "Lock seats",
+      "PUBLISHED": "Publish results",
+      "APPEAL": "Open appeals",
+      "MONITORING": "Close appeals",
+      "ARCHIVED": "Archive term"
+    },
     "giaiDoanTrongCau": {
       "SETUP": "setup",
       "PRECHECK": "pre-opening checks",
@@ -1929,14 +1939,14 @@
     },
     "laPhuHuynh": "I am a parent",
     "coPhieuMa": "Got a code sheet from school?",
-    "vaoBangMa": "Sign in with a personal code",
+    "vaoBangMa": "Use a personal code",
     "laQuanTri": "Want to use it for a school?",
     "dangKyTruong": "Register a new school",
     "tu": {
       "truong": "Sign in to register a school. The form opens right after.",
       "phu-huynh": "Sign in to open the parent page, then enter the code the student created."
     },
-    "doiEmail": "Change email or resend the code",
+    "doiEmail": "Change email or resend",
     "emailViDu": "Example: name@school.edu.vn",
     "trangPhuHuynh": "Parent page"
   },
@@ -2173,7 +2183,7 @@
     "xem": {
       "tieuDe": "Submitted form",
       "chuaChon": "No club chosen for this session yet.",
-      "in": "Print or save the submitted form",
+      "in": "Print submitted form",
       "sua": "Edit this session"
     },
     "quayLai": "Back",
@@ -2366,7 +2376,7 @@
       "chamMedia": "Grade video/photo submissions",
       "lechTb": "The two graders differ by {lech} points on average across the {cap} submissions that have both scores. {cho} submissions are still missing one.",
       "canhBaoLech": "Markers differ by over 1.5 points. Agree on criteria.",
-      "phanCong": "Assign graders to ungraded submissions",
+      "phanCong": "Assign graders",
       "anDanh": "Marked anonymously until every paper has a score.",
       "boCau": "Remove question",
       "canXemCau": "{n} to check",
@@ -2456,7 +2466,7 @@
       "conCau": "{giay} seconds left on this question",
       "sapHetGioCau": "This question is about to time out",
       "moiCau": "Each question has at most {giay} seconds.",
-      "luuTiep": "Save and go to the next question",
+      "luuTiep": "Save and continue",
       "luuCuoi": "Save the last question"
     },
     "xacNhan": {
@@ -2666,7 +2676,7 @@
     "phienMot": "End this person's sessions",
     "phienCaMoTa": "Except this account. Tests in progress will be cut off.",
     "phienHieu": "People in the middle of a challenge will be signed out",
-    "phienCa": "End every session in the school"
+    "phienCa": "End all school sessions"
   },
   "chiDoc": {
     "title": "Read-only mode",
@@ -2674,7 +2684,7 @@
     "dangBat": "On.",
     "dangBatTu": "On since {luc}.",
     "bat": "Turn on read-only mode",
-    "tat": "Turn off and reopen for everyone",
+    "tat": "Reopen for everyone",
     "lyDoNhan": "Reason shown to everyone (optional)",
     "lyDoGoiY": "For example: Maintenance until 22:00",
     "bangTitle": "Maintenance in progress.",
