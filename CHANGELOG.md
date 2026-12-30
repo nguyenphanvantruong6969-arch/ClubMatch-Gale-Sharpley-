@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 — NM5 (web): trang điểm danh có màu mang nghĩa
+- Truong: "nhìn không có tí sức sống nào". Có mặt màu xanh, vắng không phép màu đỏ và cả hàng phủ đỏ nhạt, vắng có phép màu mực trên nền xám. Ô chọn to hơn (24px), "Đã điểm danh" màu xanh.
+- Dòng ngày không còn dính vào ô chọn ngày; bỏ nhãn "Ngày" (trình đọc màn hình vẫn đọc). Trên điện thoại "Có mặt" không còn chạm "Không phép". Mục đầu của thanh mục thẳng với mép cột, ở mọi cổng.
+- Tệp: `web/src/app/globals.css`, `web/src/components/diem_danh/DiemDanhClbView.tsx`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Test: `web/tests/nm4_thang_hang.test.ts`.
+
 ## 2026-12-30 — NM4 (web): mọi thứ thẳng một đường, bỏ chữ nhỏ quanh tiêu đề
 - Truong: "các element phải align với nhau bao gồm cả nút", mẫu là khung trắng thẳng với "Học kỳ". Trên mọi trang hai cột, cột phụ bắt đầu đúng ở mép trên của tờ trắng.
 - Bảng rộng đúng bằng cột: chữ, đường kẻ và nút dưới bảng cùng một mép (trước đây nền đầu bảng thò ra 8px mỗi bên). "Mở khoá khẩn" và "Bản xuất cho nghiên cứu" có hình như các hàng cùng nhóm.

@@ -659,6 +659,9 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     Text, Hairlines, tables and buttons in one column share the same left and right edge; a table has no outer padding and no filled header. In a list of rows,
     either every row has an icon or none has. A status sits at the end edge, never right after a name of varying length. Controls in one row share a centre line.
     Measured in Chromium at 360 and 1280 px by `web/scripts/kiem-thang-hang.mjs` (CI).
+22. **Neutral is not lifeless: a state has its colour** (NM5; Truong, 2026-12-30: "nhìn không có tí sức sống nào"). Where the user records or reads a state, the state is coloured: moss for
+    present or done, rust for missing, ink on grey for the neutral case. The row that needs attention carries the pale wash. Gold stays with the lottery number, clay with the logo.
+    The position and the words say the same as the colour.
 
 ### The laws to follow (PX27)
 Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).

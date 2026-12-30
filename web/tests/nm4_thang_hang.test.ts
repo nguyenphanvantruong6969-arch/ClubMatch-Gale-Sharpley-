@@ -27,3 +27,15 @@ describe("NM4: không dòng chữ nhỏ thừa quanh tiêu đề", () => {
       expect(readFileSync(`src/app/[locale]/${p}/page.tsx`, "utf8"), p).not.toMatch(/<\/h1>\s*<p className="(lede|muted)">/);
   });
 });
+
+describe("NM5: trang điểm danh có màu mang nghĩa", () => {
+  it("có mặt xanh, không phép đỏ, có phép mực; không mượn màu vàng của số bốc thăm", () => {
+    expect(css).toMatch(/\.bang-dd \.o-chon input \{[^}]*accent-color: var\(--ok\); \}/);
+    expect(css).toMatch(/\.bang-dd \.o-chon input\[value="vang"\] \{ accent-color: var\(--danger\); \}/);
+    expect(css).toMatch(/\.bang-dd \.o-chon input\[value="vang_phep"\] \{ accent-color: var\(--text\); \}/);
+    for (const d of css.split("\n").filter((x) => x.includes(".bang-dd"))) expect(d).not.toContain("--draw");
+  });
+  it("chữ của mục đầu trên thanh mục thẳng với mép cột", () => {
+    expect(css.match(/\.portal-tabs > a:first-child \{ padding-inline-start: 0; \}/g)).toHaveLength(2);
+  });
+});

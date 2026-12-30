@@ -716,6 +716,8 @@
     display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-sm); margin-block-end: -1px;
     color: var(--text-2); font-weight: 500; text-decoration: none; border-block-end: 3px solid transparent;
   }
+  /* NM5: chữ của mục đầu thẳng với mép cột (DESIGN.md luật 21). */
+  .portal-tabs > a:first-child { padding-inline-start: 0; }
   .portal-tabs a:hover { color: var(--text); }
   /* BT2: hình của nơi đi tới đứng trước chữ, mờ hơn chữ (V4); màu mực là mục đang xem (V9). */
   .portal-tabs a, .co-hinh-di { gap: var(--s-xs); }
@@ -727,7 +729,7 @@
   .check-row .co-hinh-di .hinh-di { align-self: center; }
   .portal-tabs a[aria-current="page"] { color: var(--text); font-weight: 700; border-block-end-color: var(--action); }
   /* GV1: ba mục vẫn nằm một hàng ở điện thoại 360px. */
-  @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } }
+  @media (max-width: 26rem) { .portal-tabs { column-gap: var(--s-2xs); } .portal-tabs a { padding-inline: var(--s-2xs); gap: var(--s-2xs); } .portal-tabs > a:first-child { padding-inline-start: 0; } }
   /* Ba mục không đủ chỗ cho hình ở điện thoại: bỏ hình, giữ chữ trên một hàng (V1 cho phép chữ không hình). */
   @media (max-width: 26rem) { .portal-tabs:has(> a:nth-child(3)) .hinh-di { display: none; } }
   /* Menu nhảy trong trang học kỳ (UI4). */
@@ -1340,7 +1342,7 @@
   .dau-gon { padding-block-end: 0; gap: var(--s-2xs); }
   .dau-gon h1 { font-size: var(--fs-title); line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
   /* Ngày của buổi và «Đổi ngày» cùng một hàng; mở ra thì ô chọn xuống hàng riêng. */
-  .dau-buoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-md); }
+  .dau-buoi { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-sm) var(--s-md); }
   .dau-buoi > .doi-ngay { margin-block: 0; }
   /* LB4: nhãn luôn đi cùng ô của nó khi hàng xuống dòng. */
   .cap-o { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2xs) var(--s-sm); min-inline-size: 0; max-inline-size: 100%; }
@@ -1350,10 +1352,19 @@
   .portal .dau-buoi > h2 { font-size: var(--fs-headline); line-height: var(--lh-head); font-weight: 700; }
   .bang-dd th:not(:first-child), .bang-dd td { inline-size: 4.5rem; padding-inline: var(--s-2xs); text-align: center; }
   .bang-dd .o-chon { justify-content: center; }
+  /* NM5 (Truong, 2026-12-30: «không có tí sức sống nào»): màu mang nghĩa. Có mặt xanh, không phép đỏ, có phép xám (vàng chỉ dành cho số bốc thăm); hàng của học sinh vắng phủ nhẹ.
+     Vị trí cột và nhãn vẫn nói đủ, nên không ai phải dựa vào màu. */
+  .bang-dd .o-chon input { inline-size: 1.5rem; block-size: 1.5rem; accent-color: var(--ok); }
+  .bang-dd .o-chon input[value="vang"] { accent-color: var(--danger); }
+  .bang-dd .o-chon input[value="vang_phep"] { accent-color: var(--text); }
+  .bang-dd tr:has(input[value="vang"]:checked) { --phu: var(--danger-wash); }
+  .bang-dd tr:has(input[value="vang_phep"]:checked) { --phu: var(--selected); }
+  .bang-dd tbody tr:has(input:is([value="vang"], [value="vang_phep"]):checked) { background: var(--phu); box-shadow: calc(-1 * var(--s-2xs)) 0 var(--phu), var(--s-2xs) 0 var(--phu); }
+  .da-luu { color: var(--ok); font-weight: 600; }
   .bang-du.bang-dd thead th:last-child { min-inline-size: 0; }
   .ten-phu { display: block; color: var(--text-2); font-weight: 400; font-size: var(--fs-label); }
   .table-wrap thead th { font-size: var(--fs-label); }
-  @media (max-width: 30rem) { .bang-dd th:not(:first-child), .bang-dd td { inline-size: 3.25rem; padding-inline: 0; } .bang-dd tbody th { padding-inline-end: var(--s-2xs); } }
+  @media (max-width: 30rem) { .bang-dd th:not(:first-child), .bang-dd td { inline-size: 3.875rem; padding-inline: 0; } .bang-dd tbody th { padding-inline-end: var(--s-2xs); } }
   /* Bảng theo ngày ở khung hẹp: mở ra thấy buổi mới nhất (mép phải), cột tên đứng yên, kéo sang trái xem buổi cũ. */
   .table-wrap.cuon-cuoi { direction: rtl; }
   .cuon-cuoi > table { direction: ltr; }
