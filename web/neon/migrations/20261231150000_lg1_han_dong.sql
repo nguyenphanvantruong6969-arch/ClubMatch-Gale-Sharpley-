@@ -241,7 +241,7 @@ declare
   v_n     integer;
 begin
   select org_id, phase into v_org, v_phase from public.term where id = p_term;
-  if v_org is null or not (public.is_platform_admin() or public.has_role(v_org, array['school_admin'])) then
+  if v_org is null or not (app.pa_mo_khoa(v_org) or public.has_role(v_org, array['school_admin'])) then
     return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'khong_du_quyen', 'params', '{}'::jsonb)));
   end if;
   if v_phase <> 'OPEN' then

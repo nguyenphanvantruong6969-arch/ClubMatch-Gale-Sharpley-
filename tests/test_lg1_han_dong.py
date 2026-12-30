@@ -65,3 +65,10 @@ def test_han_gan_hon_5_ngay_thi_chua_mo_duoc(pg):  # noqa: F811
 def test_qua_han_thi_khong_nhac_nop(pg):  # noqa: F811
     _han(pg, "now() - interval '1 minute'")
     assert _loi(_goi(pg, "a1", "public.nhac_dang_ky('%s')" % G["TO"])) == ["het_han_dang_ky"]
+
+
+def test_nhac_nop_giu_quyen_mo_khoa_khan(pg):  # noqa: F811
+    """LG1 thay ham nhac_dang_ky: phai giu dieu kien cua LT4, quyen quan tri nen tang chi khi dang mo khoa khan."""
+    rc, out, err = pg.psql("select prosrc from pg_proc where proname = 'nhac_dang_ky';", migration=True)
+    assert rc == 0, err
+    assert "app.pa_mo_khoa(v_org)" in out and "is_platform_admin" not in out
