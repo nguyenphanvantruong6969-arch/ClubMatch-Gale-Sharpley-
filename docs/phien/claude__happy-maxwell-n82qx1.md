@@ -12,6 +12,7 @@ Web UI clean-up asked by Truong on 2026-12-30: less text, clearer hierarchy, pho
 - [x] NM12 every tab bar looks like tabs
 - [x] NM13 sliding tab bar (`VachTab`)
 - [x] NM14 press ring, day tabs and admin menu slide, progress celebration (`PhanHoiVui`)
+- [x] NM15 progress page compact, reminder button locks for 24 h, side bar fold animates
 - [ ] Merge PR 312 (needs Truong's explicit yes)
 
 ## Current state

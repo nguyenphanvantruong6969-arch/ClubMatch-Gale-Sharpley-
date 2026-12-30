@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM15 (web): trang Tiến độ gọn lại, khóa nút nhắc, gấp thanh bên có chuyển động
+
+- Truong: bỏ hai dòng đã gạch, bớt khoảng trống, trong 24 giờ đã nhắc thì khóa nút. Nút nhắc lên cùng hàng tên trang; đã nhắc thì nút ghi "Đã nhắc" và một dòng đỏ ghi giờ nhắc lại được (đọc từ nhật ký, không đổi cơ sở dữ liệu). Gấp thanh bên quản trị thì cột và nội dung nở ra trong 300 ms; tắt chuyển động thì đổi ngay.
+- Tệp: web/src/app/[locale]/a/[org]/hoc-ky/[term]/tien-do/page.tsx, lib/hoc_ky/{nhac_lai,du_lieu}.ts, globals.css, motion.css, VachTab.tsx, hinh_trang.ts, messages, DESIGN.md. Test: web/tests/nm15_tien_do.test.ts.
+
 ## 2026-12-30 — NM14 (web): phản hồi khi bấm nút và khi tiến độ đi tới
 
 - Truong: "đối với mỗi cái nút được bấm phải có animation", thanh tiến độ dịch chuyển cũng vậy. Bấm nút thì lún nhẹ rồi toả một vòng sáng; tab chọn ngày và menu quản trị có vạch trượt; bước vừa hoàn thành được tô đoạn nối, hiện dấu tích; thanh tỉ lệ chạy tới số mới. Không pháo giấy, không nảy quá đà; tắt chuyển động thì không có hiệu ứng.

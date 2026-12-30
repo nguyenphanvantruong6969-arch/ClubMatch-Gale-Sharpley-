@@ -55,8 +55,10 @@ export default function VachTab({ doc: dung = false }: { doc?: boolean }) {
     };
     const doiCo = () => dat(hienTai);
     thanh.addEventListener("click", bam, true);
-    window.addEventListener("resize", doiCo);
-    return () => { thanh.removeEventListener("click", bam, true); window.removeEventListener("resize", doiCo); };
+    // Đổi cỡ cửa sổ hoặc gấp thanh bên đều làm mục đổi chỗ.
+    const coDoi = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(doiCo);
+    coDoi?.observe(thanh);
+    return () => { thanh.removeEventListener("click", bam, true); coDoi?.disconnect(); };
   });
   return <span ref={vach} className={dung ? "vach-tab vach-doc" : "vach-tab"} aria-hidden="true" />;
 }

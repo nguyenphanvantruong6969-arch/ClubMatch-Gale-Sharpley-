@@ -626,6 +626,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 16. **Underline every link that has no icon** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
     underline, 2px on hover. The underline is the only sign of a link, since links are ink (NM1; WCAG 1.4.1).
     NM12: tabs are cards. An inactive tab has the `--tint` fill and 4px top corners, the current one is white with the ink bar; below 40rem they share the full width.
+    NM15: folding the admin side bar widens the content over 300 ms (`grid-template-columns`, an asked-for exception to L17).
     NM14: every button answers a click with one soft ring (300 ms); day tabs and the admin side menu share the sliding bar;
     a step that has just been completed draws its link, grows its tick and rings once. No confetti, no overshoot; none of it under reduced motion.
     NM13: the current tab's ink bar slides to the new tab, leading edge first and trailing edge after (340 ms); no slide under reduced motion.

@@ -1250,7 +1250,8 @@
       "chua": "Not started",
       "tiLe": "Share submitted",
       "nhacNut": "Send reminders",
-      "nhacGhiChu": "At most one per student in 24 hours."
+      "daNhac": "Reminder sent",
+      "nhacLai": "You can remind again after {luc}."
     },
     "phanBo": {
       "tieuDe": "Club allocation",

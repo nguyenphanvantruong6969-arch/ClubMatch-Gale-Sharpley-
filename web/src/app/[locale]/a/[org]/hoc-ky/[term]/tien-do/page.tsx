@@ -8,8 +8,11 @@ import TienDoLive from "@/components/hoc_ky/TienDoLive";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
 import { layPhien } from "@/lib/auth/phien";
-import { docHocKy, docOrg, docTienDo } from "@/lib/hoc_ky/du_lieu";
+import { docHocKy, docLucNhac, docOrg, docTienDo } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
+import { nhacLaiSau } from "@/lib/hoc_ky/nhac_lai";
+import { bayGio } from "@/lib/lam_bai/du_lieu";
+import { ngayGio } from "@/i18n/ngay_gio";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { tabQuanTri } from "@/lib/portal/tab_cong";
@@ -39,34 +42,34 @@ export default async function Page({ params, searchParams }: {
   const tien = await docTienDo(p.rest, term);
   if (!tien.ok || !tien.data) return <TrangCan tieuDe={t.giu("chung.loi")} noiDung={t.ghep((tt) => moTaLoi(tt as never, tien.errors[0], coMa))} />;
   const lop = tien.data.lop;
-  const tong = lop.reduce((a, l) => ({ nop: a.nop + l.da_nop, nhap: a.nhap + l.nhap, chua: a.chua + l.chua_bat_dau, tong: a.tong + l.tong }), { nop: 0, nhap: 0, chua: 0, tong: 0 });
+  const tong = lop.reduce((a, l) => ({ nop: a.nop + l.da_nop, tong: a.tong + l.tong }), { nop: 0, tong: 0 });
   const flash = docFlash(await searchParams);
   const dangMo = h.data.phase === "OPEN";
   const daQuaMo = GIAI_DOAN.indexOf(h.data.phase) >= GIAI_DOAN.indexOf("OPEN");
+  const lai = dangMo ? nhacLaiSau(await docLucNhac(p.rest, term), bayGio()) : null;
+  const gio = ngayGio(locale, { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t.giu("chung.quayLai")}</LienKet>
       <PortalTabs rong nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc.giu(k))} />
-      <div className="page-head">
-        <h1>{t.giu("tienDo.tieuDe")}</h1>
-        <p className="muted">{h.data.name}</p>
+      <div className="page-head td-dau">
+        <div>
+          <h1>{t.giu("tienDo.tieuDe")}</h1>
+          <p className="figure-line" role="status">{t.giu("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
+        </div>
+        {dangMo && (
+          <form action={nhacDangKyAction} className="td-nhac">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="org" value={org} />
+            <input type="hidden" name="term" value={term} />
+            <NutGui className="btn btn-primary" disabled={!!lai}>{t.giu(lai ? "tienDo.daNhac" : "tienDo.nhacNut")}</NutGui>
+            {lai && <p className="td-lai">{t.ghep((t, l) => t("tienDo.nhacLai", { luc: gio(lai, l) }))}</p>}
+          </form>
+        )}
       </div>
       {dangMo && <TienDoLive termId={term} />}
       <FlashView flash={flash} t={tt} coMa={coMa} />
       {!daQuaMo && <ThongBao loai="info" tieuDe={t.giu("tienDo.chuaMo")} />}
-      <div role="status">
-        <p className="figure-line">{t.giu("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
-        <p className="muted">{t.ghep((t) => `${t("tienDo.nhap")}: ${tong.nhap}, ${t("tienDo.chua").toLocaleLowerCase(locale)}: ${tong.chua}`)}</p>
-      </div>
-      {dangMo && (
-        <form action={nhacDangKyAction} className="row-actions">
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="org" value={org} />
-          <input type="hidden" name="term" value={term} />
-          <NutGui className="btn btn-primary">{t.giu("tienDo.nhacNut")}</NutGui>
-          <span className="muted">{t.giu("tienDo.nhacGhiChu")}</span>
-        </form>
-      )}
       <div className="table-wrap bang-gon" tabIndex={0}>
         <table className="progress-table">
           <caption className="visually-hidden">{t.giu("tienDo.tieuDe")}</caption>

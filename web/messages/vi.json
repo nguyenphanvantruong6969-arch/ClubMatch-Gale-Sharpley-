@@ -1250,7 +1250,8 @@
       "chua": "Chưa bắt đầu",
       "tiLe": "Tỉ lệ nộp",
       "nhacNut": "Nhắc học sinh chưa nộp",
-      "nhacGhiChu": "Mỗi học sinh nhận tối đa một lần trong 24 giờ."
+      "daNhac": "Đã nhắc",
+      "nhacLai": "Nhắc lại được sau {luc}."
     },
     "phanBo": {
       "tieuDe": "Xếp câu lạc bộ",

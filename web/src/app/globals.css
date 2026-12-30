@@ -255,6 +255,11 @@
   nav.muc-qt .nav-muc > .chu-co-dinh { justify-items: start; text-align: start; min-inline-size: 0; }
   .muc-qt .chu-co-dinh > * { white-space: normal; }
   /* Điều quan trọng trong một hàng (thứ, ngày, hạn) đậm hơn phần còn lại. */
+  /* NM15: tên trang và con số bên trái, việc cần làm bên phải, để đầu trang không chừa một khoảng trống lớn. */
+  .page-head.td-dau { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-md); }
+  .td-nhac { display: grid; gap: var(--s-2xs); justify-items: start; }
+  .td-lai { margin: 0; color: var(--danger); font-weight: 600; }
+  @media (max-width: 39.99rem) { .td-nhac { flex-basis: 100%; justify-items: stretch; } }
   .nhan-manh, .portal .nhan-manh, .portal .han { font-weight: 700; color: var(--text); }
   @media (min-width: 72rem) {
     /* BT6 (Truong, 2026-12-27: «hai bên trống, giữa chật»): cổng quản trị dùng khung rộng hơn; đầu trang và chân trang theo cùng khung để thẳng mép. */
@@ -272,6 +277,8 @@
     .ben-nut { display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); padding: 0; color: var(--text-2); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
     .ben-nut:hover { color: var(--text); background: var(--surface-2); }
     .ben-gap { grid-template-columns: var(--tap) minmax(0, 1fr); }
+    /* NM15: gấp thanh bên thì phần nội dung nhận luôn chỗ trống, không chỉ dịch sang trái. */
+    .ben-gap .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 76rem; }
     .ben-gap .nav-muc { justify-content: center; padding-inline: 0; }
     .ben-gap :is(.nav-muc > .chu-co-dinh, .muc-ten, .khung-ben .bell-link > span:not(.bell-count)) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .ben-gap .muc-nhom + .muc-nhom { margin-block-start: 0; padding-block-start: var(--s-xs); border-block-start: 1px solid var(--border); }
