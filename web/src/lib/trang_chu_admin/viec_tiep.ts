@@ -4,6 +4,7 @@
  */
 import { buocTiep } from "../hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "../hoc_ky/giai_doan";
+import { tiLe } from "@/lib/ti_le";
 
 export interface HocKyNgan { id: string; name: string; phase: GiaiDoan }
 
@@ -105,6 +106,6 @@ export interface PhanTramLop { lop: string; nop: number; tong: number; pt: numbe
 export function phanTramTheoLop(lop: readonly { lop: string; da_nop: number; tong: number }[]): PhanTramLop[] {
   return lop
     .filter((l) => l.tong > 0)
-    .map((l) => ({ lop: l.lop, nop: l.da_nop, tong: l.tong, pt: Math.round((l.da_nop / l.tong) * 100) }))
+    .map((l) => ({ lop: l.lop, nop: l.da_nop, tong: l.tong, pt: tiLe(l.da_nop, l.tong).pt }))
     .sort((a, b) => a.pt - b.pt || a.lop.localeCompare(b.lop));
 }

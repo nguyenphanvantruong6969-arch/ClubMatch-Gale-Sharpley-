@@ -16,6 +16,7 @@ import {
   buocThuatSi, chonHocKyHienTai, congTienDo, coTienDo, phanTramTheoLop, type BuocThuatSi, type MaBuoc,
   type PhanTramLop, type TongTienDo, viecTiepTheo, type Viec,
 } from "@/lib/trang_chu_admin/viec_tiep";
+import { tiLe } from "@/lib/ti_le";
 import { passkeyBat } from "@/lib/passkey/cau_hinh";
 import { hrefCong } from "@/lib/portal/dieu_huong";
 import type { MoKhoa } from "@/lib/che_do/mo_khoa";
@@ -132,7 +133,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       </ul>
     </>
   );
-  const lopHang = theoLop.map((l) => ({ khoa: l.lop, pt: l.pt, ten: l.lop || tW.giu("lop.chuaXepLop"), nop: tW.giu("lop.nopTren", { nop: l.nop, tong: l.tong }) }));
+  const lopHang = theoLop.map((l) => ({ khoa: l.lop, pt: l.pt, chu: tiLe(l.nop, l.tong).chu, ten: l.lop || tW.giu("lop.chuaXepLop"), nop: tW.giu("lop.nopTren", { nop: l.nop, tong: l.tong }) }));
   const LOP_HIEN = 6;
 
   return (

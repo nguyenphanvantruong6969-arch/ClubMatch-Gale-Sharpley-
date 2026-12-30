@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 
 /** Một lớp, đã dịch ở máy chủ. */
-export interface HangLop { khoa: string; pt: number; ten: ReactNode; nop: ReactNode }
+export interface HangLop { khoa: string; pt: number; chu: string; ten: ReactNode; nop: ReactNode }
 
 /**
  * NM3: tỉ lệ nộp phiếu theo lớp. Bấm tên cột "Tỉ lệ" để đảo thứ tự của MỌI lớp, kể cả các lớp đang gấp.
@@ -33,7 +33,7 @@ export default function BangLop({ ds, hien, chuThich, cot, them }: {
           <tr key={l.khoa}>
             <th scope="row">{l.ten}</th>
             <td className="cot-so">{l.nop}</td>
-            <td className="cot-so"><span className="lop-tl"><span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.pt}%` }} /></span><span>{l.pt}%</span></span></td>
+            <td className="cot-so"><span className="lop-tl"><span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.pt}%` }} /></span><span>{l.chu}</span></span></td>
           </tr>
         ))}
       </tbody>

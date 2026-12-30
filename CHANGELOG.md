@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — AU1 (web): Phase 1 của audit giao diện, số đúng và đọc được trên điện thoại
+
+- Truong: "Sửa Phase 1, giữ mực". Tỉ lệ nộp tính một cách ở mọi trang (làm tròn xuống, còn thiếu một người thì chưa 100%, dưới 1% ghi "<1%"); bảng các lần xếp thêm cột "NV 4+" để cộng đủ tổng (tính từ số đã lưu, không migration); ở màn hẹp nút nhắc đứng sau thanh tổng; lớp chủ nhiệm dùng cùng thanh tiến độ và hiện đủ danh sách; vắng tới ngưỡng mất chỗ thì là khung đỏ; dòng "nhắc lại được lúc" đổi từ đỏ sang màu chữ phụ. Màu nút giữ nguyên.
+- Tệp: web/src/lib/{ti_le,phan_bo/ket_qua,trang_chu_admin/viec_tiep,giao_dien/hinh_trang}.ts, các trang tien-do, phan-bo, lop, trang chủ quản trị, BangLop.tsx, DiemDanhCuaEm.tsx, globals.css, messages. Test: web/tests/au1_phase1.test.ts, ux1_thuat_si.test.ts, nm2_goi_y_va_quan_tri.test.ts. Báo cáo audit: docs/audit_ui_2026-12-30/BAO_CAO.md.
+
 ## 2026-12-30 — NM16 (web): bớt khoảng trống, chân trang gọn khi đã đăng nhập
 
 - Truong: "space ở dưới nó trống quá", "người dùng vào rồi thì không nên hiện cái này ở dưới nữa", kèm góp ý của Gemini. Đã đăng nhập thì chân trang chỉ còn liên kết pháp lý; tấm nội dung quản trị kéo tới đáy màn hình, nối liền chân trang; trang Tiến độ có thanh tổng màu xanh, hàng cao hơn, cột số đứng gần nhau và thanh tỉ lệ dài cùng màu; chấm số thông báo nhạt đi. Gấp thanh bên đổi bố cục một lần rồi trượt và mở dần.

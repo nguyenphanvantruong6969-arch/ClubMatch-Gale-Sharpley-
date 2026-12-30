@@ -19,7 +19,7 @@ import type { Buoi, Clb } from "@/lib/hoc_ky/du_lieu";
 import { docHocKy, docOrg } from "@/lib/hoc_ky/du_lieu";
 import { GIAI_DOAN } from "@/lib/hoc_ky/giai_doan";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
-import { coTheXep, soDoiCho, type LanXep } from "@/lib/phan_bo/ket_qua";
+import { nguyenVongSau, coTheXep, soDoiCho, type LanXep } from "@/lib/phan_bo/ket_qua";
 import { hrefTuKiem } from "@/lib/phan_bo/tu_kiem";
 import { docFlash, hrefCong, SLUG, UUID } from "@/lib/portal/dieu_huong";
 import { chonLanXepAction, xepThuAction } from "./actions";
@@ -139,7 +139,7 @@ export default async function Page({ params, searchParams }: {
                   <caption className="visually-hidden">{t.giu("phanBo.lanXep")}</caption>
                   <thead>
                     <tr>
-                      <th scope="col">{t.giu("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t.giu("phanBo.cotNv1")}</th><th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotNv23")}</th>
+                      <th scope="col">{t.giu("phanBo.cotLuc")}</th><th scope="col" className="cot-so">{t.giu("phanBo.cotNv1")}</th><th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotNv23")}</th><th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotNv4")}</th>
                       <th scope="col" className="cot-so an-hep">{t.giu("phanBo.cotTuDo")}</th><th scope="col" className="cot-so">{t.giu("phanBo.cotChuaXep")}</th>
                     </tr>
                   </thead>
@@ -153,12 +153,13 @@ export default async function Page({ params, searchParams }: {
                           <th scope="row" className="nowrap">{fmt.giu(r.created_at)}</th>
                           <td className="cot-so">{ptGiu(s.nv1, s.so_dong)}</td>
                           <td className="cot-so an-hep">{ptGiu(s.nv2_3, s.so_dong)}</td>
+                          <td className="cot-so an-hep">{nguyenVongSau(s)}</td>
                           <td className="cot-so an-hep">{s.tu_do_thay}</td>
                           <td className="cot-so">{s.chua_xep}</td>
                         </tr>
                         <tr className="dong-phu">
-                          <td colSpan={5}>
-                            <span className="chi-hep">{t.ghep((t, l) => `${t("phanBo.cotNv23")}: ${pt(s.nv2_3, s.so_dong, l)}, ${t("phanBo.cotTuDo")}: ${s.tu_do_thay}`)}</span>
+                          <td colSpan={6}>
+                            <span className="chi-hep">{t.ghep((t, l) => `${t("phanBo.cotNv23")}: ${pt(s.nv2_3, s.so_dong, l)}, ${t("phanBo.cotNv4")}: ${nguyenVongSau(s)}, ${t("phanBo.cotTuDo")}: ${s.tu_do_thay}`)}</span>
                             <span>{t.giu("phanBo.soDong", { n: s.so_dong })}</span>
                             {r.chosen_at && <span className="chip">{t.giu("phanBo.daChon")}</span>}
                             {i === 0 && !r.chosen_at && <span className="chip">{t.giu("phanBo.moiNhat")}</span>}

@@ -270,8 +270,9 @@
     .bang-tien-do.bang-gon .cot-so .seat-bar { inline-size: 16rem; }
   }
   .td-nhac { display: grid; gap: var(--s-2xs); justify-items: start; }
-  .td-lai { margin: 0; color: var(--danger); font-weight: 600; }
-  @media (max-width: 39.99rem) { .td-nhac { flex-basis: 100%; justify-items: stretch; } }
+  .td-lai { margin: 0; color: var(--text-2); font-weight: 600; }
+  /* AU1: màn hẹp đọc theo thứ tự số, thanh, rồi nút. */
+  @media (max-width: 39.99rem) { .td-nhac { order: 1; flex-basis: 100%; justify-items: stretch; } }
   .nhan-manh, .portal .nhan-manh, .portal .han { font-weight: 700; color: var(--text); }
   @media (min-width: 72rem) {
     /* BT6 (Truong, 2026-12-27: «hai bên trống, giữa chật»): cổng quản trị dùng khung rộng hơn; đầu trang và chân trang theo cùng khung để thẳng mép. */
@@ -595,7 +596,8 @@
   /* LG13: khung hẹp thì câu trạng thái nằm hàng dưới, đủ bề ngang, không bị ép thành cột sáu dòng. rem trong @container đi theo cỡ chữ người dùng chọn. */
   @container (max-width: 30rem) { .class-progress li { grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); } .class-progress li > :last-child { grid-column: 1 / -1; } }
   .class-progress .class-name { font-weight: 600; }
-  .class-progress meter { inline-size: 100%; block-size: 0.75rem; }
+  .class-progress .seat-bar { block-size: 0.5rem; }
+  .class-progress .seat-fill { background: var(--ok); }
   /* B2: chuông thông báo + hộp thông báo */
   .bell-bar { border: 0; padding-block: 0; }
   .bell-bar .wrap { display: flex; justify-content: flex-end; }
@@ -860,6 +862,7 @@
   .tt-gon.notice-ok, .reg-tt > .notice-ok { border-color: var(--ok); }
   .tt-gon { font-size: var(--fs-figure); line-height: 1.3; }
   .tt-dong { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s-xs); }
+  .dong-vang { display: block; }
   .tt-dong > svg { inline-size: 1.25em; block-size: 1lh; }
   .notice ul { list-style: disc; padding-inline-start: 1.125rem; display: grid; gap: var(--s-xs); }
   .notice li { text-wrap: pretty; }
