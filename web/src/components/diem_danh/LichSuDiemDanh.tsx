@@ -12,7 +12,7 @@ export default async function LichSuDiemDanh({ locale, d }: { locale: string; d:
   const fmt = ngayGio(locale, { day: "numeric", month: "numeric", timeZone: "UTC" });
   const buoi = [...d.buoi_gan_day].reverse();
   return (
-    <HangGap nhom="ca-ky" ten={t.giu("lichSu")} tinhTrang={t.giu("soBuoi", { n: buoi.length })}>
+    <HangGap nhom="ca-ky" ten={t.giu("lichSu")}>
       <p className="muted">{t.giu("chuThich")}</p>
       <div className="table-wrap bang-du cuon-cuoi" tabIndex={0}>
         <table className="progress-table">

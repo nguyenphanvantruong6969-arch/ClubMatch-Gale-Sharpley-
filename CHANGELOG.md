@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-30 — NM6 (web): ngày viết DD/MM/YYYY ở mọi nơi, bỏ thêm dòng nhỏ
+- Truong đánh dấu trên ảnh: ngày phải là 02/01/2027, ô chọn ngày cũng theo ngày/tháng/năm. Ô ngày của trình duyệt viết theo ngôn ngữ của máy (12/30/2026), nên mọi biểu mẫu dùng ô mới `ONgay`:
+  gõ được, tự thêm dấu gạch, bấm hình tờ lịch để chọn; máy chủ vẫn nhận dạng cũ. Áp dụng cho 15 ô ngày và ô ngày giờ.
+- Báo sai dữ liệu: "9/34 đơn chưa xử lý.", bỏ câu "Chấp nhận đơn không tự đổi kết quả…". Điểm danh: bỏ "Buổi này chưa được lưu.", lối tắt "Báo nghỉ, đổi phòng", câu giải thích trả chỗ và
+  các dòng nhỏ dưới tên hàng ("Chưa ghi", "2 buổi", "Chưa có"). Phòng đã ghi và số học sinh chờ xác nhận vẫn hiện. Trang điểm danh của ban cán sự theo cùng cách.
+- Tệp: `web/src/components/bieu_mau/ONgay.tsx`, `web/src/lib/giao_dien/o_ngay.ts` (mới), `web/src/i18n/ngay_gio.ts`, `web/src/app/globals.css`, các trang có ô ngày, `messages/{vi,en}.json`, `hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Test: `web/tests/nm6_ngay_va_bot_chu.test.ts` (mới); `bn2_diem_danh_gon`, `gg1_b`, `th1_trang_hoc_sinh`, `tu_vung`, `lg11_luong_nhanh` theo cách mới.
+
 ## 2026-12-30 — NM5 (web): trang điểm danh có màu mang nghĩa
 - Truong: "nhìn không có tí sức sống nào". Có mặt màu xanh, vắng không phép màu đỏ và cả hàng phủ đỏ nhạt, vắng có phép màu mực trên nền xám. Ô chọn to hơn (24px), "Đã điểm danh" màu xanh.
 - Dòng ngày không còn dính vào ô chọn ngày; bỏ nhãn "Ngày" (trình đọc màn hình vẫn đọc). Trên điện thoại "Có mặt" không còn chạm "Không phép". Mục đầu của thanh mục thẳng với mép cột, ở mọi cổng.

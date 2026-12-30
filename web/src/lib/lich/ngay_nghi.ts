@@ -13,7 +13,7 @@ export type NgayNghi = {
 };
 
 /** «22/12/2026»: ngắn để khoảng ngày nằm gọn một dòng, ở trang quản trị và trong tin. */
-export const ngayGon = (iso: string, l: string) => new Intl.DateTimeFormat(l === "en" ? "en-GB" : "vi-VN", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" })
+export const ngayGon = (iso: string, l: string) => new Intl.DateTimeFormat(l === "en" ? "en-GB" : "vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" })
   .format(new Date(`${iso}T00:00:00Z`));
 
 const PHA_GUI = ["PUBLISHED", "APPEAL", "MONITORING"];

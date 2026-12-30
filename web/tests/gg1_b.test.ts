@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { prerender } from "react-dom/static";
+import { bocLoiVan } from "./ve_co_loi_van";
 import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import en from "../messages/en.json";
@@ -66,7 +67,7 @@ function dat(phase: string, select: Record<string, unknown> = {}, rpc: Record<st
 type Trang = (p: never) => Promise<unknown>;
 async function dung(T: unknown, sp: Record<string, string> = {}, locale = "vi"): Promise<string> {
   const noi = await (T as Trang)({ params: Promise.resolve({ locale, org: "thu", term: TERM }), searchParams: Promise.resolve(sp) } as never);
-  const { prelude } = await prerender(noi as never);
+  const { prelude } = await prerender(bocLoiVan(noi as never, locale));
   return new Response(prelude).text();
 }
 const dem = (h: string, s: string | RegExp) => h.split(s).length - 1;
@@ -147,7 +148,7 @@ describe("GG1 báo sai dữ liệu", () => {
     expect(v).toContain("Nội dung đơn 11.");
     expect(v).not.toContain("Nội dung đơn 0.");
     expect(v).not.toContain("<textarea");
-    expect(v).toContain(viMsg.hocKy.khieuNai.ghiChu);
+    expect(v).not.toContain("Chấp nhận đơn không tự đổi kết quả"); // NM6: Truong gạch câu này
     expect(dem(h, 'action="/act/xuLyKhieuNaiAction"')).toBe(9);
     expect(h).toContain(`/a/thu/hoc-ky/${TERM}/doi-cho?don=${id(200)}`);
     expect(h).toContain(`/a/thu/hoc-ky/${TERM}/phan-bo`);

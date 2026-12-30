@@ -46,7 +46,7 @@ export default async function Page({ params, searchParams }: {
   // Chưa kiểm: hàng "Kiểm tra nhật ký" đứng cùng dòng với bộ lọc; đã kiểm: kết quả hiện ở trên, không gấp.
   const nutKiem = !chuoi && (
     <div className="hang-gap-ds" id="chuoi-bam" style={{ flex: "1 1 16rem", marginBlockStart: "1.5rem" }}>
-      <HangGap nhom="chuoi" ten={t.giu("kiemChuoi")} tinhTrang={t.giu("chuaKiem")}>
+      <HangGap nhom="chuoi" ten={t.giu("kiemChuoi")}>
         <p><LienKet className="link-btn" href={`${goc}?kiem=chuoi#chuoi-bam`}>{t.giu("kiemChuoi")}</LienKet></p>
       </HangGap>
     </div>

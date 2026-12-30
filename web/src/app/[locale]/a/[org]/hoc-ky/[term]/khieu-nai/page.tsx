@@ -108,7 +108,6 @@ export default async function Page({ params, searchParams }: {
             <ThongBao loai="info" tieuDe={cs.trangThai === "mo" && cs.hetLuc
               ? t.ghep((t, l) => t("khieuNai.dangMo", { het: fmt(cs.hetLuc!, l) }))
               : cs.trangThai === "chua" ? t.giu("khieuNai.chuaMo") : t.giu("khieuNai.daDong")} />
-            <p className="muted">{t.giu("khieuNai.ghiChu")}</p>
           </div>
           <div className="cot-chinh">
             <p><strong>{t.giu("khieuNai.conMo", { n: chuaXong.length, tong: don.length })}</strong></p>

@@ -1,4 +1,4 @@
-import { ONgay } from "@/components/bieu_mau/DienNhanh";
+import ONgay from "@/components/bieu_mau/ONgay";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -65,7 +65,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
             {/* LB4: ô đổi ngày luôn hiện, vì mỗi hàng gấp là một lần bấm. */}
             <form method="get" className="form-row doi-ngay">
               <label className="visually-hidden" htmlFor="dd-ngay-xem">{t.giu("ngay")}</label>
-              <ONgay id="dd-ngay-xem" name="ngay" defaultValue={ngayChon} max={toiDa} />
+              <ONgay id="dd-ngay-xem" name="ngay" defaultValue={ngayChon} max={toiDa} tuGui />
               <button className="link-btn" type="submit">{t.giu("chonNgay")}</button>
             </form>
           </div>
@@ -84,8 +84,7 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
           <>
           {ngayToi ? <p className="muted">{t.giu("ngayToi")}</p> : (
           <>
-          {daCo ? <p className="da-luu">✓ {t.giu("daCoBuoi")}</p> : <p><strong>{t.giu("chuaLuu")}</strong></p>}
-          {coNghi && <p className="lk-viec"><a className="cham" href="#viec-buoi">{t.giu(daCo ? "toiDoiPhong" : "toiNghi")}</a></p>}
+          {daCo && <p className="da-luu">✓ {t.giu("daCoBuoi")}</p>}
           {ban?.buoi_ho.includes(ngayChon) && (
             <form action={xoaBuoiHoAction} className="row-actions">
               {chung}{an("ngay", ngayChon)}{an("trang", "buoi")}
@@ -138,7 +137,6 @@ export default async function DiemDanhClbView({ locale, org, ve, d, ngay, nhatKy
       {canXem.length > 0 && (
         <section className="section" aria-labelledby="tra-cho">
           <h2 id="tra-cho">{t.giu("traChoTieuDe")}</h2>
-          <p className="muted">{t.giu("traChoMoTa")}</p>
           <ul className="notice-list">
             {canXem.map((h) => (
               <li key={h.membership_id} className="notice-item">

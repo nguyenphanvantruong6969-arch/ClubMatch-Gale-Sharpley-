@@ -1,6 +1,6 @@
 /** NC1: bấm ở mục ngày nghỉ thì lời đáp nằm trong mục đó. Dữ liệu MÔ PHỎNG. */
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { veChuoi as renderToStaticMarkup } from "./ve_co_loi_van";
 import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import vi_ from "../messages/vi.json";

@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -59,11 +60,11 @@ export default async function Page({ params, searchParams }: {
             <div className="o-ngan">
               <div className="field">
                 <label htmlFor="tu">{t.giu("lich.tu")}</label>
-                <input id="tu" name="tu" type="date" required defaultValue={d.tu ?? ""} />
+                <ONgay id="tu" name="tu" required defaultValue={d.tu ?? ""} />
               </div>
               <div className="field">
                 <label htmlFor="den">{t.giu("lich.den")}</label>
-                <input id="den" name="den" type="date" required defaultValue={d.den ?? ""} />
+                <ONgay id="den" name="den" required defaultValue={d.den ?? ""} />
               </div>
             </div>
           </div>

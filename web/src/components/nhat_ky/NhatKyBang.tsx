@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import type { Dich } from "@/i18n/giu_cho";
 import LienKet from "@/components/LienKet";
 import { chuThe, docThayDoi, type GiaTri, type Ten } from "@/lib/nhat_ky/de_doc";
@@ -43,8 +44,8 @@ export default function NhatKyBang({ canhLoc, dong, loc, coTrangSau, hrefTruoc, 
             {HANH_DONG.map((a) => <option key={a} value={a}>{nhan("hanhDong", a, tx)}</option>)}
           </select>
         </div>
-        <div className="field"><label htmlFor="nk-tu">{tx.giu("loc.tu")}</label><input id="nk-tu" name="tu" type="date" defaultValue={loc.tu} /></div>
-        <div className="field"><label htmlFor="nk-den">{tx.giu("loc.den")}</label><input id="nk-den" name="den" type="date" defaultValue={loc.den} /></div>
+        <div className="field"><label htmlFor="nk-tu">{tx.giu("loc.tu")}</label><ONgay id="nk-tu" name="tu" defaultValue={loc.tu} /></div>
+        <div className="field"><label htmlFor="nk-den">{tx.giu("loc.den")}</label><ONgay id="nk-den" name="den" defaultValue={loc.den} /></div>
         <button className="btn btn-secondary" type="submit">{tx.giu("loc.loc")}</button>
       </form>
       {canhLoc}

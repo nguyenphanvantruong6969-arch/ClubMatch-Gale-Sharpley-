@@ -1,3 +1,4 @@
+import ONgay from "@/components/bieu_mau/ONgay";
 import { ChonLoai, ChonThu } from "@/components/bieu_mau/DienNhanh";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
@@ -161,7 +162,7 @@ export default async function Page({ params, searchParams }: {
                 {hidden()}
                 <div className="field">
                   <label htmlFor="han">{t.giu("chiTiet.hanDong")}</label>
-                  <input id="han" name="han" type="datetime-local" defaultValue={hanRaO(hocKy.closes_at)} />
+                  <ONgay id="han" name="han" gio defaultValue={hanRaO(hocKy.closes_at)} />
                   <span className="hint">{t.giu("chiTiet.hanDongHint")}</span>
                 </div>
                 <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chiTiet.hanDongLuu")}</NutGui></div>
