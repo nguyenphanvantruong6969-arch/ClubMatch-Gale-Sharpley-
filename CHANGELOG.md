@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-30 — NT1 (web): nút ngắn, một dòng, nổi hơn
+
+- Mọi nhãn nút tối đa 5 từ và không xuống dòng. Nút đổi giai đoạn gọi thẳng tên việc ("Đóng cổng đăng ký", "Công bố kết quả"); nút lùi là "Quay lại bước trước".
+- Nút thứ hai và việc mở ra (như "Đổi giáo viên") phủ màu đất nhạt, chữ đậm, theo kiểu tinted của Apple, thay nền xám. Góc vẫn 4px.
+- Tệp: `web/src/app/{globals,tokens,giu_cho}.css`, `messages/{vi,en}.json`, trang học kỳ, `DESIGN.md`.
+- Kiểm thử: `web/tests/nt1_nut_gon.test.ts` (mới); đổi theo nhãn và kiểu mới: `gg1_a`, `gg1_d`, `gg2_nut_mau`, `bt9_thay_doi_chua_gui`.
+
 ## 2026-12-30 — LG13, LG14 (web): tối ưu không gian, thanh bên gấp được (không thêm chữ nào)
 
 - LG13, điện thoại: tên học sinh và tên câu lạc bộ được phần rộng nhất của hàng; mã, lớp và số liệu phụ nằm ngay dưới tên thay vì chiếm cột riêng (danh sách xếp, lớp chủ nhiệm, kết quả thử thách, đổi chỗ, danh sách chờ). Bản in vẫn đủ cột. Lý do đổi chỗ nằm một hàng riêng, đủ bề ngang.

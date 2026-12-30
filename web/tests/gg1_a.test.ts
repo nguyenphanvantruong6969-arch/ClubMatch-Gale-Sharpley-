@@ -177,7 +177,7 @@ describe("GG1 gợi ý chỉ tiêu", () => {
     expect(thay).not.toContain("<select");
     expect(h).toContain("<table");
     expect(h).toContain("<select");
-    expect(thay).toContain("5/14 câu lạc bộ");
+    expect(thay).toContain("Thiếu chỗ: 5/14");
     expect(dem(h, "btn-primary")).toBe(1);
     expect(readFileSync("src/app/globals.css", "utf8")).toContain(".gy details::details-content { content-visibility: visible;");
   });

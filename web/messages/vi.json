@@ -279,7 +279,7 @@
         "anh": "Điện thoại hiện câu lạc bộ và số buổi có mặt của học sinh."
       },
       "ghiChu": "Ảnh màn hình dùng dữ liệu mô phỏng.",
-      "thu": "Chạy thử mà không cần tài khoản",
+      "thu": "Chạy thử ngay",
       "moi": "Đã sẵn sàng khám phá?"
     }
   },
@@ -330,7 +330,7 @@
     },
     "exampleTitle": "Kết quả trông như thế này",
     "exampleBody": "Đây là dữ liệu mẫu. Số bốc thăm chỉ hiện khi chính nó quyết định kết quả.",
-    "ctaDemo": "Xem từng bước ở trang Chạy thử",
+    "ctaDemo": "Xem từng bước",
     "gioTitle": "Đổi giờ nộp, kết quả vẫn vậy",
     "gioBody": "Khi xếp theo ai đăng ký trước, giờ nộp quyết định ai có chỗ. ClubMatch chờ hết hạn rồi mới xếp, nên nộp sớm hay muộn trong hạn cũng như nhau."
   },
@@ -593,7 +593,7 @@
       "edited": "Dữ liệu đã đổi nên bảng này không còn so được với phần mềm."
     },
     "edit": {
-      "title": "Đổi điểm hoặc thứ tự nguyện vọng",
+      "title": "Đổi điểm, thứ tự",
       "hint": "Mỗi lần đổi, bản chạy thử bắt đầu lại từ đầu. Ô điểm để trống nghĩa là học sinh chưa thi ở câu lạc bộ đó và xếp sau các học sinh có điểm.",
       "lottery": "Số bốc thăm",
       "score": "Điểm thi tại {club}",
@@ -744,8 +744,7 @@
     "chiTiet": {
       "giaiDoan": "Giai đoạn",
       "tiepTheo": "Bước tiếp theo",
-      "chuyenNut": "Chuyển sang {giaiDoan}",
-      "quayVe": "Quay về giai đoạn {giaiDoan}",
+      "quayVe": "Quay lại bước trước",
       "duDieuKien": "Học kỳ đã đủ điều kiện để chuyển sang {giaiDoan}.",
       "thieuDieuKien": "Cần hoàn tất {n} việc để chuyển sang {giaiDoan}",
       "khongCoBuocTiep": "Học kỳ đã được lưu trữ và không còn giai đoạn nào tiếp theo.",
@@ -1526,7 +1525,7 @@
       "lenXuong": "{u} {dv} lên, {d} xuống",
       "luuY": "Bước này làm {d} {dv} có kết quả kém hơn.",
       "khongTinhRieng": "Bước này không có số liệu riêng.",
-      "xemDoi": "Xem {n} {dv} đổi câu lạc bộ",
+      "xemDoi": "Xem {n} {dv} đổi",
       "xemThem": "Xem thêm {n} bước",
       "ket": "Sau cả {n} bước, {t} {dv} có kết quả tốt hơn và {k} {dv} có kết quả kém hơn.",
       "kemNhieu": "Các bước này làm {k} {dv} có kết quả kém đi, nhiều hơn {t} {dv} được lợi. Hãy xem kỹ từng bước trước khi đổi số chỗ.",
@@ -1549,7 +1548,7 @@
       "chuyenCho": "Chuyển cho",
       "soCho": "Số chỗ",
       "chonClb": "Chọn câu lạc bộ",
-      "thuNut": "Xếp lại với thay đổi này",
+      "thuNut": "Xếp lại thử",
       "thuGhiChu": "Mỗi lần thử mất tối đa khoảng một phút.",
       "dangXep": "Đang xếp lại cả trường với thay đổi này.",
       "thuKq": "Khi chuyển {k} chỗ từ {tu} sang {den}, số vào nguyện vọng 1 đổi từ {a} thành {b}, còn số không vào câu lạc bộ đã chọn đổi từ {c} thành {d}. Có {u} {dv} tốt hơn và {v} kém hơn.",
@@ -1575,7 +1574,7 @@
         "khongDat": "Chưa đạt điểm",
         "trong": "Chỗ trống"
       },
-      "cachTieuDe": "Gợi ý được tính như thế nào?",
+      "cachTieuDe": "Cách tính gợi ý",
       "cach": {
         "a": "Muốn vào, chưa được: học sinh xếp câu lạc bộ đó cao hơn câu lạc bộ đang được nhận.",
         "b": "Không tính học sinh chưa đạt mốc điểm.",
@@ -1585,8 +1584,8 @@
       "chiTietBuoc": "Vì sao và ai đổi",
       "hinhXem": "Xem hình minh hoạ",
       "thuMo": "Mở ô thử",
-      "thieuTt": "{n}/{m} câu lạc bộ có nhiều người chọn đầu tiên hơn số chỗ",
-      "bangTt": "Xem bảng {m} câu lạc bộ"
+      "thieuTt": "Thiếu chỗ: {n}/{m}",
+      "bangTt": "Xem bảng chi tiết"
     },
     "tinhHinh": {
       "khongCoClbMoTa": "Hãy thêm câu lạc bộ ở trang học kỳ.",
@@ -1608,7 +1607,7 @@
         "giam": "Tỉ lệ có mặt giảm từ {truoc} xuống {cuoi} trong 3 buổi gần nhất.",
         "nhieu_hoc_sinh_vang": "{vang} trong {em} học sinh đã vắng không phép ít nhất 2 trong 3 buổi gần nhất."
       },
-      "cachTinh": "Khi nào một câu lạc bộ cần xem?",
+      "cachTinh": "Khi nào cần xem?",
       "cach": {
         "lau": "Chưa điểm danh từ 14 ngày.",
         "giam": "Tỉ lệ có mặt của 3 buổi gần nhất thấp hơn 3 buổi trước đó từ 15 điểm trở lên (thang 100).",
@@ -1837,6 +1836,17 @@
       "hetBuoi": "Không còn buổi nào trong học kỳ này",
       "truongNghi": "Nhà trường cho nghỉ: {ly_do}"
     },
+    "nutSang": {
+      "PRECHECK": "Sang kiểm tra",
+      "OPEN": "Mở cổng đăng ký",
+      "CLOSED": "Đóng cổng đăng ký",
+      "DEMAND_REVIEW": "Sang xem nhu cầu",
+      "ALLOCATED": "Xác nhận đã xếp",
+      "PUBLISHED": "Công bố kết quả",
+      "APPEAL": "Mở khiếu nại",
+      "MONITORING": "Sang theo dõi",
+      "ARCHIVED": "Lưu trữ học kỳ"
+    },
     "giaiDoanTrongCau": {
       "SETUP": "chuẩn bị",
       "PRECHECK": "kiểm tra",
@@ -1936,7 +1946,7 @@
       "truong": "Đăng nhập để đăng ký trường. Mẫu đăng ký sẽ mở ngay sau đó.",
       "phu-huynh": "Đăng nhập để vào trang phụ huynh, rồi nhập mã do học sinh tạo."
     },
-    "doiEmail": "Đổi email hoặc gửi lại mã",
+    "doiEmail": "Đổi email, gửi lại",
     "emailViDu": "Ví dụ: ten@truong.edu.vn",
     "trangPhuHuynh": "Trang phụ huynh"
   },
@@ -2173,7 +2183,7 @@
     "xem": {
       "tieuDe": "Phiếu đã nộp",
       "chuaChon": "Chưa chọn câu lạc bộ nào cho buổi này.",
-      "in": "In hoặc lưu phiếu đã nộp",
+      "in": "In phiếu đã nộp",
       "sua": "Sửa buổi này"
     },
     "quayLai": "Quay lại",
@@ -2366,7 +2376,7 @@
       "chamMedia": "Chấm bài video và ảnh",
       "lechTb": "Hai người chấm lệch nhau trung bình {lech} điểm, tính trên {cap} bài đã có đủ hai điểm. Còn {cho} bài chưa đủ điểm.",
       "canhBaoLech": "Hai người chấm lệch nhau trung bình hơn 1,5 điểm. Hãy thống nhất tiêu chí.",
-      "phanCong": "Phân công chấm các bài chưa có người chấm",
+      "phanCong": "Phân công người chấm",
       "anDanh": "Chấm ẩn danh đến khi mọi bài có điểm.",
       "boCau": "Bỏ câu",
       "canXemCau": "{n} câu cần xem",
@@ -2674,7 +2684,7 @@
     "dangBat": "Đang bật.",
     "dangBatTu": "Đang bật từ {luc}.",
     "bat": "Bật chế độ chỉ đọc",
-    "tat": "Tắt để mọi người dùng lại",
+    "tat": "Mở lại cho mọi người",
     "lyDoNhan": "Lý do hiện cho mọi người, không bắt buộc",
     "lyDoGoiY": "Ví dụ: Bảo trì đến 22:00",
     "bangTitle": "Hệ thống đang bảo trì.",
@@ -2771,7 +2781,7 @@
       "passkey_dat_lai": "Passkey đã được đặt lại, mã cũ hết hiệu lực. Nếu không yêu cầu, hãy liên lạc với quản trị viên của trường."
     },
     "xemKetQua": "Xem kết quả",
-    "xemVong2": "Chọn câu lạc bộ vòng 2",
+    "xemVong2": "Chọn vòng 2",
     "xemKhieuNai": "Xem đơn",
     "xemDanhSach": "Xem danh sách",
     "xemPhuHuynh": "Xem phụ huynh đã liên kết",
@@ -3837,7 +3847,7 @@
         "daChan": "{n} học sinh phải ở lại do giới hạn rời, nên không còn bảo đảm ổn định.",
         "khongAiDoi": "Lần xếp này không có học sinh nào được đổi.",
         "cotClbMoi": "Câu lạc bộ mới",
-        "congBo": "Công bố Cơ hội thứ hai",
+        "congBo": "Công bố kết quả",
         "congBoGhiChu": "Học sinh chuyển ngay và rời mọi danh sách chờ.",
         "tomTatCho": "{n} câu lạc bộ",
         "tuyChon": "Tuỳ chọn",
@@ -3873,7 +3883,7 @@
       "xem": "Xem Cơ hội thứ hai",
       "nopBuoi": "Lưu yêu cầu {buoi}"
     },
-    "moTrang": "Chọn câu lạc bộ vòng 2",
+    "moTrang": "Chọn vòng 2",
     "daLuuBuoi": "Đã lưu danh sách.",
     "chuaLuuBuoi": "Chưa lưu.",
     "doiChuaLuu": "Thay đổi chưa được lưu.",
@@ -4142,14 +4152,14 @@
   "maDangNhap": {
     "title": "Mã đăng nhập cá nhân",
     "moTa": "Mã chỉ hiện một lần trong tệp PDF. Hãy giữ kỹ.",
-    "nutPhat": "Phát {n} mã và tải PDF",
+    "nutPhat": "Phát {n} mã, tải PDF",
     "daDuHet": "Mọi người trong danh sách đều đã có mã.",
     "capLaiTitle": "Cấp lại",
     "capLaiMoTa": "Mã cũ hết hiệu lực ngay.",
     "chonLop": "Lớp",
-    "nutCapLaiLop": "Cấp lại cả lớp và tải PDF",
+    "nutCapLaiLop": "Cấp lại lớp, tải PDF",
     "maHs": "Mã học sinh hoặc mã giáo viên",
-    "nutCapLaiNguoi": "Cấp lại mã và tải PDF",
+    "nutCapLaiNguoi": "Cấp lại, tải PDF",
     "chuaCauHinh": "Chưa phát được mã đăng nhập vì phần này chưa được cài đặt xong. Hãy liên hệ quản trị ClubMatch.",
     "pdf": {
       "tieuDe": "Mã đăng nhập ClubMatch",

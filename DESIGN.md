@@ -328,16 +328,20 @@ Research: Hick's Law and Von Restorff (lawsofux.com), Fitts's Law and NN/g targe
 PM1, Truong 2026-12-25 (more premium), after Apple HIG [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): flat, told apart by
 style rather than size, always with a press state.
 
+**NT1, Truong 2026-12-30:** a button label is at most 5 words and never breaks onto a second line (`white-space: nowrap`; check `web/tests/nt1_nut_gon.test.ts`);
+buttons «kém nổi bật», learn from Apple: the second level is **tinted** (clay wash, deep clay words), not grey. Name the action, not the sentence
+(«Đóng cổng đăng ký», not «Chuyển sang đóng cổng đăng ký»).
+
 Three levels, 4px corners, never a pill:
 - **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat clay fill, no visible edge (a transparent border keeps the box size).
   Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
-- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Neutral `--tonal` fill, no visible border.
+- **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Clay-wash `--tint` fill with `--on-tint` words (Apple's tinted style), no visible border. A fold that does something (`.gy-mo > summary`) looks the same.
   A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill and an `outline` border (Google's brand rule).
 - **Text action (`.link-btn`)**: everything else. Clay, weight 600, underlined, at least `--tap` high.
   The click area is wider than the words (MN3, Truong 2026-12-29: "might be off a bit but still click"): `--s-xs` on each side through `::after`, also on `a.crumb` and `a.cham`, so keep neighbours at least `--s-md` apart. **Chi tiết** reaches further into the empty space around it. Nothing visible moves.
 
 When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
-actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words, verb first;
+actions and only the row that needs attention gets a button; destructive actions stay behind their fold or confirmation. Labels are 1-3 words where possible and never more than 5, verb first;
 keep the words that state a consequence («Xoá cả thử thách này», «Gửi cho 32 học sinh»). Every function, confirmation, no-JS path and keyboard path stays;
 no auto-submit on change.
 - **Focus:** 3px Focus Indigo outline, 2px offset. Never remove outline.

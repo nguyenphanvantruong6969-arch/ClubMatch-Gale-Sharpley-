@@ -171,13 +171,13 @@ export default async function Page({ params, searchParams }: {
               {tien && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: tien })}
-                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t.ghep((t) => t("chiTiet.chuyenNut", { giaiDoan: t(`giaiDoanTrongCau.${tien}` as never) }))}</NutGui>
+                  <NutGui className="btn btn-primary" disabled={loiThu.length > 0}>{t.giu(`nutSang.${tien}`)}</NutGui>
                 </form>
               )}
               {lui && (
                 <form action={chuyenGiaiDoanAction}>
                   {hidden({ den: lui })}
-                  <NutGui className="link-btn">{t.ghep((t) => t("chiTiet.quayVe", { giaiDoan: t(`giaiDoanTrongCau.${lui}` as never) }))}</NutGui>
+                  <NutGui className="link-btn">{t.giu("chiTiet.quayVe")}<span className="visually-hidden">: {t.giu(`giaiDoan.${lui}`)}</span></NutGui>
                 </form>
               )}
             </div>

@@ -31,7 +31,7 @@ html[data-xem="en"] [data-l="en"], html[data-xem="vi"] [data-l="vi"] { visibilit
 html[data-xem="en"] [data-l="vi"], html[data-xem="vi"] [data-l="en"] { visibility: hidden; }
 
 /* Nút, thẻ, nhãn: chữ ngắn hơn nằm giữa chỗ đã chừa. */
-.btn > chu-n, .btn > .nut-chu > chu-n, .ll-clb > chu-n, .chip > chu-n, .portal-tabs a > chu-n { justify-items: center; text-align: center; }
+.btn > chu-n, .btn > .nut-chu > chu-n, .gy-mo > summary > chu-n, .ll-clb > chu-n, .chip > chu-n, .portal-tabs a > chu-n { justify-items: center; text-align: center; }
 /* BT2: mục có hình thì chỗ dành cho tiếng kia nằm sau chữ, không tách hình khỏi chữ. */
 .portal-tabs a > .hinh-di + chu-n { justify-items: start; text-align: start; }
 /* PM1: bản ngắn hơn cũng nằm giữa theo chiều dọc khi bản kia chừa hai dòng (nút ở thanh cookie trên điện thoại). */
