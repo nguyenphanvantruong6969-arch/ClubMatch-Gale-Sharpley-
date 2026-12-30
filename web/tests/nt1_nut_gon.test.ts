@@ -66,7 +66,10 @@ describe("NT1: nút phủ màu, không xuống dòng", () => {
   const css = doc("src/app/globals.css");
   it("nút, chữ bấm được và việc mở ra đều giữ nhãn trên một dòng", () => {
     for (const l of [/\n  \.btn \{[^}]*white-space: nowrap;/, /\n  \.link-btn \{[^}]*white-space: nowrap;/, /\n  \.gy-mo > summary \{[^}]*white-space: nowrap;/]) expect(css).toMatch(l);
-    expect(css).not.toMatch(/\.btn[^{}]*\{[^}]*(white-space: normal|text-wrap: balance)/);
+    // Ngoại lệ duy nhất: chữ phóng to tới mức khổ trang dưới 19rem thì cho xuống dòng, để nhãn không tràn khỏi màn hình (CHU1).
+    const phong = /@container trang \(max-width: 19rem\) \{[\s\S]*?\n\}/.exec(css);
+    expect(phong).toBeTruthy();
+    expect(css.replace(phong![0], "")).not.toMatch(/\.btn[^{}]*\{[^}]*(white-space: normal|text-wrap: balance)/);
   });
   it("chữ trên nền phủ đạt 4.5:1 ở cả hai giao diện", () => {
     for (const toi of [false, true]) {

@@ -2,7 +2,7 @@
 
 ## 2026-12-30 — NT1 (web): nút ngắn, một dòng, nổi hơn
 
-- Mọi nhãn nút tối đa 5 từ và không xuống dòng. Nhãn nêu đúng chức năng theo mẫu việc làm và đối tượng ("Rà soát trước mở cổng", "Gán giáo viên", "Tạo nhóm dự trữ", "Từ chối khiếu nại").
+- Mọi nhãn nút tối đa 5 từ và nằm trên một dòng; chỉ khi chữ phóng to quá khổ màn hình (khổ dưới 19rem) mới xuống dòng. Nhãn ngắn khi ngữ cảnh đã rõ ("Duyệt", "Gán", "Đóng cổng"), dài hơn khi chưa rõ ("Kiểm tra trước mở cổng", "Xem số lượng đăng ký").
 - Nút thứ hai và việc mở ra (như "Đổi giáo viên") phủ màu đất nhạt, chữ đậm, theo kiểu tinted của Apple, thay nền xám. Góc vẫn 4px.
 - Tệp: `web/src/app/{globals,tokens,giu_cho}.css`, `messages/{vi,en}.json`, trang học kỳ, `DESIGN.md`.
 - Kiểm thử: `web/tests/nt1_nut_gon.test.ts` (mới); đổi theo nhãn và kiểu mới: `gg1_a`, `gg1_d`, `gg2_nut_mau`, `bt9_thay_doi_chua_gui`.

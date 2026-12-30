@@ -180,7 +180,7 @@ export default async function Page({ params, searchParams }: {
                               <label htmlFor={`lop-${g.user_id}`}>{t.giu("cnLop")}</label>
                               <input id={`lop-${g.user_id}`} name="lop" type="text" maxLength={1400} defaultValue={g.lop.join(", ")} placeholder="10A1, 10A2" />
                             </div>
-                            <NutGui className="btn btn-secondary">{t.giu("luuLop")}</NutGui>
+                            <NutGui className="btn btn-secondary">{th.giu("chung.luu")}</NutGui>
                           </form>
                         </details>
                       </li>
@@ -214,7 +214,7 @@ export default async function Page({ params, searchParams }: {
                   <form action={luuTenMienAction} className="form-row">
                     {an()}
                     <div className="field"><label htmlFor="ten_mien">{t.giu("tmNhan")}</label><input id="ten_mien" name="ten_mien" type="text" maxLength={253} defaultValue={truong.email_domain ?? ""} placeholder="thpt-vidu.edu.vn" /></div>
-                    <NutGui className="btn btn-secondary">{t.giu("luuTenMien")}</NutGui>
+                    <NutGui className="btn btn-secondary">{th.giu("chung.luu")}</NutGui>
                   </form>
                 ) : (
                   <p className="muted">{t.giu("tmChiPa")}</p>
