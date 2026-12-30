@@ -1229,6 +1229,10 @@
      Chỉ từ 64rem: điện thoại không mất bề ngang cho đệm của tờ. Tờ ở cột chính lấn ra lề đúng bằng đệm nên chữ vẫn thẳng mép. */
   @media screen and (min-width: 64rem) {
     .portal:not(:has(.hai-cot)), .hai-cot > .cot-chinh { --plane: var(--surface-raised); background: var(--surface-raised); border-radius: var(--r-md); }
+    /* NH5 (Truong, 2026-12-30): mép tờ trắng nhạt dần vào nền hồng, không cắt gắt. Quầng cùng màu với tờ, không phải bóng đổ. */
+    .portal:not(:has(.hai-cot)) { box-shadow: 0 0 2.5rem 0.75rem var(--surface-raised); }
+    /* Trang hai cột: quầng tắt hẳn trong khoảng trống 1,25rem, để không phủ lên tiêu đề phía trên tờ. */
+    .hai-cot > .cot-chinh, .hai-cot > .cot-duoi { box-shadow: 0 0 1.25rem 0.625rem var(--surface-raised); }
     .page.portal:not(:has(.hai-cot)) { margin-block: var(--s-md) var(--s-xl); padding-block: var(--s-lg); }
     .hai-cot > .cot-chinh { padding: var(--s-md); margin-inline-start: calc(-1 * var(--s-md)); }
     .hai-cot > .cot-phu { padding-block-start: var(--s-md); }

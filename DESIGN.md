@@ -221,7 +221,8 @@ portals four roles take the canvas's hue; portals keep the values above, because
 The benefit cards on the home page are light surfaces without a border; the sample result sits directly in its box under one line, so there is no box in a box.
 
 **Layering.** Depth comes from tones, not shadows. From 64rem a portal page has exactly one white sheet: the main column (`.cot-chinh`), or the whole page body
-when there is no side column. No shadow, no heavy border; the side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
+when there is no side column. No drop shadow, no heavy border; the sheet's edge fades into the canvas with a halo of the sheet's own colour (NH5;
+Truong, 2026-12-30), narrow on two-column pages so it never washes over text. The side column lies on the canvas. Phones have no sheet padding. Never nested cards: a block
 inside the sheet is a `--surface-2` fill or plain rows. Print stays white paper.
 
 Older names used further down: Paper Shade = `--surface-2`, Paper Raised = `--surface-raised`, Ink Soft and Ink Quiet = `--text-2`, Clay Wash = `--selected`,
@@ -583,7 +584,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 10. **Page shape.** Main work left, secondary work right (`.hai-cot`, one column on phones, DOM order is reading order). Rare or finished
     work is a `HangGap` or `HangLienKet` row: name left, state right, the state wraps under a long name. Never fold errors, warnings,
     deadlines, pending decisions, a lost seat or an unanswered offer.
-11. **One white sheet.** Page background is the warm canvas; each portal page has one white sheet from 64rem (see section 2). No shadow, no nested cards.
+11. **One white sheet.** Page background is the warm canvas; each portal page has one white sheet from 64rem (see section 2). Soft edge only, no nested cards.
 12. **Few buttons.** See Buttons in section 5. `web/tests/gg2_nut_mau.test.ts` checks tokens, contrast and one filled button per scene page.
 13. **No overload, no clusters** («data hiện quá nhiều và cảm giác nó bị cluster lại»). A page opens on what the user must do or know now, in this phase.
     Forms for adding or editing are closed unless the list is empty. Sections that hold only a link become one group of link rows. Rows show facts; their

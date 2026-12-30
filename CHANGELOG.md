@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NH5 (web): mép tờ trắng nhạt dần vào nền hồng
+
+- Theo Truong: chuyển từ trắng sang hồng mượt hơn. Từ 64rem, mép tờ trắng có quầng cùng màu nhạt dần; trang hai cột dùng quầng hẹp. Điện thoại không đổi.
+- `web/src/app/globals.css`, `DESIGN.md`.
+
 ## 2026-12-30 — NH4 (web): trạng thái "Đang mở", cùng một kiểu cho các tab khác
 
 - Theo Truong: chỗ "Còn 4 ngày." thay bằng trạng thái "Đang mở." hoặc "Đã đóng."; trang đang mở tự đổi khi hết hạn.
