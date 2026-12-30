@@ -289,8 +289,8 @@
 
   /* ---------- Footer ---------- */
   /* BT4 (Truong, 2026-12-27, theo ảnh mẫu): dấu hiệu và một câu bên trái, các cột có tên, vạch mảnh, rồi dải đồi bằng màu của ClubMatch.
-     Chữ chỉ nằm trên nền phẳng hoặc nền ấm rất nhạt; dải đồi nằm riêng bên dưới, không bao giờ chui sau chữ. */
-  .site-footer { margin-block-start: var(--s-2xl); background: linear-gradient(color-mix(in oklab, var(--brand) 9%, var(--surface-2)) 40%, var(--selected)); border-block-start: 1px solid var(--border); padding-block-start: var(--s-xl); }
+     Chữ chỉ nằm trên nền phẳng hoặc nền xám rất nhạt; dải đồi nằm riêng bên dưới, không bao giờ chui sau chữ. */
+  .site-footer { margin-block-start: var(--s-2xl); background: var(--surface-2); border-block-start: 1px solid var(--border); padding-block-start: var(--s-xl); }
   .chan { display: grid; gap: var(--s-xl) var(--s-lg); padding-block-end: var(--s-lg); }
   .chan-hieu { display: grid; gap: var(--s-xs); align-content: start; justify-items: start; }
   .chan-cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: start; }
@@ -315,7 +315,7 @@
   .doi-vang { fill: color-mix(in oklab, var(--draw) 42%, var(--selected)); }
   .doi-reu { fill: color-mix(in oklab, var(--ok) 55%, var(--surface-2)); }
   .doi-dat { fill: var(--brand); }
-  .doi-gan { fill: var(--action); }
+  .doi-gan { fill: var(--so-lieu); }
   /* Trong cổng (trang làm việc) chân trang gọn lại: chỉ cột pháp lý và dòng cuối, không dải đồi. */
   main:has(.portal) ~ .site-footer :is(.chan-canh, .chan-hieu, .chan-muc:not([data-cot="phapLy"])) { display: none; }
   main:has(.portal) ~ .site-footer .chan { grid-template-columns: minmax(0, 1fr); }
@@ -692,7 +692,7 @@
     color: var(--text-2); font-weight: 500; text-decoration: none; border-block-end: 3px solid transparent;
   }
   .portal-tabs a:hover { color: var(--text); }
-  /* BT2: hình của nơi đi tới đứng trước chữ, mờ hơn chữ (V4); đất nung là mục đang xem (V9). */
+  /* BT2: hình của nơi đi tới đứng trước chữ, mờ hơn chữ (V4); màu mực là mục đang xem (V9). */
   .portal-tabs a, .co-hinh-di { gap: var(--s-xs); }
   .hinh-di { display: block; inline-size: 1.25rem; block-size: 1.25rem; flex: none; color: var(--text-2); }
   .co-hinh-di { display: inline-flex; align-items: center; }
@@ -978,7 +978,7 @@
   .tiles, .rank-list, .review-list { display: grid; gap: var(--s-sm); padding: 0; list-style: none; }
   .tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-sm); align-items: start; width: 100%; min-height: 3.5rem; padding: var(--s-sm) var(--s-md); text-align: start; font: inherit; color: var(--text); background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-md); cursor: pointer; }
   .tile[aria-pressed="true"] { border-color: var(--action); background: var(--selected); }
-  /* BT1 (luật V2 đến V4, V9, V10): hình chủ đề nhạt hơn tên, không khung không nền; màu đất chỉ khi thẻ đang được chọn. */
+  /* BT1 (luật V2 đến V4, V9, V10): hình chủ đề nhạt hơn tên, không khung không nền; màu mực chỉ khi thẻ đang được chọn. */
   .hinh-cd { display: block; inline-size: 2rem; block-size: 2rem; flex: none; color: var(--text-2); }
   .tile-body { display: grid; gap: var(--s-2xs); min-width: 0; }
   .tile-name { font-weight: 600; font-size: var(--fs-title); line-height: var(--lh-title); overflow-wrap: anywhere; }
@@ -1119,7 +1119,7 @@
   .gy-the h3 { font-size: var(--fs-body); font-weight: 600; }
   .gy-phu, .gy-vi-sao, .gy-ghi, .gy-thanh-chu, .gy-chu-giai, .gy-cach { font-size: var(--fs-label); line-height: 1.5; color: var(--text-2); }
   .gy-tang { color: var(--ok); font-weight: 600; }
-  .gy-giam { color: var(--action); font-weight: 600; }
+  .gy-giam { color: var(--so-lieu); font-weight: 600; }
   @container (max-width: 11rem) { .gy-o-luoi .gy-o { grid-column: 1 / -1; } }
   .gy-o-luoi { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-sm); }
   .gy-o { display: flex; flex-direction: column; gap: var(--s-2xs); padding: var(--s-sm); border: 1px solid var(--border); border-radius: var(--r-md); font-size: var(--fs-label); }
@@ -1136,7 +1136,7 @@
   .gy-doan { flex: none; min-inline-size: 3px; border-inline-start: 2px solid var(--surface-raised); }
   .gy-doan.la-goc { display: flex; align-items: center; padding-inline-start: var(--s-sm); overflow: hidden; white-space: nowrap; border: 0; background: var(--text-2); color: var(--surface-raised); font-size: var(--fs-label); font-weight: 600; }
   .gy-doan.la-tang, .gy-vuong.la-xep, .gy-thanh-mong.la-tang, .gy-mau.la-tang { background: var(--ok); }
-  .gy-doan.la-giam, .gy-thanh-mong.la-giam, .gy-mau.la-giam { background: var(--action); }
+  .gy-doan.la-giam, .gy-thanh-mong.la-giam, .gy-mau.la-giam { background: var(--so-lieu); }
   .gy-thanh-mong.la-giu, .gy-mau.la-giu { background: var(--text-3); }
   .gy-thanh-mong.la-cho, .gy-mau.la-cho { background: var(--border); }
   .gy-thanh-chu { display: flex; justify-content: space-between; gap: var(--s-xs); max-width: none; }

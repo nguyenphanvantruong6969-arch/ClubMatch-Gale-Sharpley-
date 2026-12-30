@@ -2,21 +2,21 @@
 name: ClubMatch web (RB-DA)
 description: Fair, explainable club allocation for schools; the web sibling of the rbda-kiosk.
 colors:
-  canvas: "oklch(0.9763 0.0029 84.6)"               # #f8f7f5 page background
+  canvas: "oklch(0.9729 0.0013 106.4)"               # #f6f6f5 page background
   sheet: "oklch(1.0000 0.0000 0.0)"                 # #ffffff the one sheet per page, inputs
-  container-low: "oklch(0.9621 0.0034 67.8)"        # #f4f2f0 hover, quiet layer
-  container: "oklch(0.9528 0.0046 78.3)"            # #f1efec side panels, table heads, quiet notices
-  container-high: "oklch(0.9292 0.0063 75.4)"       # #eae7e3 dialogs
-  container-highest: "oklch(0.9046 0.0075 80.7)"    # #e2dfda strongest neutral
-  on-surface: "oklch(0.2236 0.0049 67.6)"           # #1d1b19 body text
-  on-surface-variant: "oklch(0.4444 0.0096 73.6)"   # #57534e muted text
-  outline: "oklch(0.5756 0.0097 67.6)"              # #7d7873 control borders 3:1
-  outline-variant: "oklch(0.8901 0.0081 73.7)"      # #dedad5 dividers
-  tonal: "oklch(0.9322 0.0063 75.4)"                # #ebe8e4 second button (neutral)
-  selected: "oklch(0.9487 0.0163 46.6)"           # #f8ebe5 clay wash: selected only
-  on-tonal: "oklch(0.2790 0.0070 67.5)"             # #2b2825 text on tonal
+  container-low: "oklch(0.9579 0.0013 106.4)"        # #f1f1f0 hover, quiet layer
+  container: "oklch(0.9486 0.0027 106.5)"            # #eeeeec side panels, table heads, quiet notices
+  container-high: "oklch(0.9274 0.0027 106.5)"       # #e7e7e5 dialogs
+  container-highest: "oklch(0.8998 0.0040 106.5)"    # #dededb strongest neutral
+  on-surface: "oklch(0.2304 0.0019 106.5)"           # #1d1d1c body text
+  on-surface-variant: "oklch(0.4416 0.0032 106.5)"   # #535351 muted text
+  outline: "oklch(0.5652 0.0030 106.5)"              # #767674 control borders 3:1
+  outline-variant: "oklch(0.8875 0.0041 106.5)"      # #dadad7 dividers
+  tonal: "oklch(0.9335 0.0027 106.5)"                # #e9e9e7 second button (neutral)
+  selected: "oklch(0.9150 0.0040 106.5)"           # #e3e3e0 grey wash: selected only
+  on-tonal: "oklch(0.2765 0.0018 106.5)"             # #282827 text on tonal
   kiln-clay: "oklch(0.640 0.115 42)"         # #c67352 logo, brand fills, large graphics only
-  kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f primary action, links, text-on-paper clay 5.4:1
+  kiln-clay-deep: "oklch(0.520 0.120 40)"    # #a14d2f marks in figures only (NM1)
   ledger-moss: "oklch(0.500 0.070 155)"      # #416f52 placed / success 5.3:1
   moss-wash: "oklch(0.940 0.025 155)"        # #dff0e4
   lottery-gold: "oklch(0.500 0.090 75)"      # #815b1f lottery numbers, waitlist 5.6:1
@@ -84,13 +84,13 @@ spacing:
   2xl: "4rem"
 components:
   button-primary:
-    backgroundColor: "{colors.kiln-clay-deep}"
+    backgroundColor: "{colors.on-surface}"
     textColor: "{colors.sheet}"
     rounded: "{rounded.md}"
     padding: "0.75rem 1.75rem"
     height: "52px"
   button-primary-hover:
-    backgroundColor: "oklch(0.470 0.115 40)"
+    backgroundColor: "oklch(0.3477 0.0034 106.6)"
   button-secondary:
     backgroundColor: "{colors.tonal}"
     textColor: "{colors.on-tonal}"
@@ -127,15 +127,15 @@ ink) and refines it for phones and the open web.
 
 Physical scene that sets the theme: *a grade-10 student on a mid-range Android phone in a bright corridor during
 the five-minute break, ranking clubs before the bell; a vice-principal on a laptop in a sunlit office reading why
-each student got their club.* Both are bright rooms and short attention: **light theme, warm-neutral layered white, high contrast.**
+each student got their club.* Both are bright rooms and short attention: **light theme, near-neutral layered white, high contrast.**
 Light is the default; since PX2 the reader can switch to a dark theme (laws L14 and L15 in section 8). Tokens are named semantically, so both themes share every rule.
 
 Two registers share the tokens:
-- **Portals (default, product register):** Restrained color. Neutrals carry 90 % of the surface; kiln clay
-  only for the primary action and current selection. Fixed rem type scale (ratio ~1.25). Motion 150–250 ms,
+- **Portals (default, product register):** Restrained color. Neutrals carry 90 % of the surface; ink for the
+  primary action and current selection (NM1). Fixed rem type scale (ratio ~1.25). Motion 150–250 ms,
   state only.
 - **Public site (brand register; PX9, Truong 2026-12-22, replaces the clay hero band and UI10 decorative motion):**
-  neutral ground, black ink, clay on the logo and the primary action only. The home page speaks to the school first
+  neutral ground, black ink, clay on the logo and its shapes only (NM1). The home page speaks to the school first
   (PX11): the headline names the pain it removes in one short line (no first-come rush; chosen by Truong). **Đăng nhập** is the primary button and
   **Vào bằng mã cá nhân** the secondary one, because students are the largest group of users; the demo is a text link (BT10, Truong 2026-12-27). School sign-up
   has its own section lower down and the research page is linked from the footer. **Benefits come first, the demos last (PX14, Truong 2026-12-22):** hero (a section of its own that fills the first screen, Display type, hairline below), benefit boxes, ways in, school sign-up,
@@ -168,28 +168,38 @@ never fluid body type. Use container queries for components that live in both a 
 
 Anti-references (from PRODUCT.md): SaaS template, old government / school portal, kids' app, Google Forms.
 
-## 2. Colors: warm neutrals (layered white)
+## 2. Colors: near-neutral ground, ink actions (NM1)
+
+**NM1, Truong 2026-12-30:** the pink ground with clay buttons "nhìn hơi AI"; of four palettes compared on the real pages Truong chose option C ("Làm phương án C").
+This section wins over older text below that calls the neutrals warm or an action clay.
+- **Ground:** near-neutral grey (`--nen` = `--surface`), no clay mixed in. Apple's `#f5f5f7` leans blue, which looks cold next to the clay logo, so ours is `#f6f6f5`.
+- **Action is ink:** the filled button, links, the current tab and the chosen mark use `--action` = `--text` (cream on charcoal in dark). A link is told from text by its underline, never by color.
+- **Clay is the brand:** logo, opened logo with its shapes, shape band, footer hills. `--so-lieu` (Kiln Clay Deep) marks one thing inside a figure (the part that shrinks, the student being followed), because ink on grey bars would not stand out.
+- **Red, green and gold** keep their single meaning, and no button comes near red any more.
+- The glow behind the devices on the home page is grey. Product pictures are retaken with `web/scripts/chup-anh-san-pham.mjs` whenever these values change.
+
+`web/tests/nm1_nen_trung_tinh.test.ts` checks it.
 
 OKLCH is canonical (frontmatter); hex comments are for tools that need sRGB. **PM1, Truong 2026-12-25:** «find premium upgrade to make website look more
 premium. Apply design law from apple and stuff from your suggestion». This replaces the clay-tinted white of GG2. The neutrals take the roles of
 [Radix Colors](https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale) `sand` (steps 1-2 page, 3-5 control fills, 6 separators,
 7-8 control borders, 11-12 text) with our own values; no package. Apple HIG [Color](https://developer.apple.com/design/human-interface-guidelines/color):
-color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the clay wash means "selected" only.
+color is reserved for what needs emphasis, so the page and the second button are neutral and, on controls and rows, the grey wash means "selected" only.
 
 | Role (tier 2) | Light | Dark | Use |
 |---|---|---|---|
-| `--surface` | #f8f7f5 | #161312 | page background (canvas): never pure white |
-| `--surface-raised` | #ffffff | #28211e | the one main sheet, inputs |
-| `--surface-1` | #f4f2f0 | #1e1815 | hover, faint layer |
-| `--surface-2` | #f1efec | #221c18 | side panels, table heads, quiet notices |
-| `--surface-3` | #eae7e3 | #322a25 | dialogs |
-| `--surface-4` | #e2dfda | #423833 | strongest neutral, the VI/EN mark |
-| `--text` | #1d1b19 | #f5efe7 | body |
-| `--text-2`, `--text-3` | #57534e | #c1b7ad | muted text (nothing lighter is used for text) |
-| `--border` | #dedad5 | #463c37 | dividers, header tool borders |
-| `--border-control` | #7d7873 | #91837a | borders that identify a control (3:1) |
-| `--tonal` / `--on-tonal` | #ebe8e4 / #2b2825 | #3e342f / #eee6de | second button |
-| `--selected` | #f8ebe5 | #4b2c20 | selected row, tile or choice |
+| `--surface` | #f6f6f5 | #161615 | page background (canvas): never pure white |
+| `--surface-raised` | #ffffff | #252524 | the one main sheet, inputs |
+| `--surface-1` | #f1f1f0 | #1c1c1b | hover, faint layer |
+| `--surface-2` | #eeeeec | #212120 | side panels, table heads, quiet notices |
+| `--surface-3` | #e7e7e5 | #30302f | dialogs |
+| `--surface-4` | #dededb | #40403e | strongest neutral, the VI/EN mark |
+| `--text` | #1d1d1c | #f2f2f0 | body |
+| `--text-2`, `--text-3` | #535351 | #c0c0bd | muted text (nothing lighter is used for text) |
+| `--border` | #dadad7 | #424240 | dividers, header tool borders |
+| `--border-control` | #767674 | #949491 | borders that identify a control (3:1) |
+| `--tonal` / `--on-tonal` | #e9e9e7 / #282827 | #3a3a38 / #ebebe9 | second button |
+| `--selected` | #e3e3e0 | #40403f | selected row, tile or choice |
 
 **Roles that differ only in dark** (DM1, Truong 2026-12-26: «dark mode to have quality as the light mode»). The light value is the token the rule used before,
 so light did not change. Components read the role; `[data-theme]` appears in `tokens.css` only.
@@ -197,8 +207,8 @@ so light did not change. Components read the role; `[data-theme]` appears in `to
 | Role | Light | Dark | Use |
 |---|---|---|---|
 | `--hinh-lon` | `--brand` | #813b21 | the largest decorative shape: the opened logo's disc, tiles of the shape band |
-| `--hinh-dam` | `--text` | #503224 | strong decorative shapes (square, ring, half disc) |
-| `--hinh-nhat` | `--selected` | #3d281f | faint decorative shapes |
+| `--hinh-dam` | `--text` | #3a3a38 | strong decorative shapes (square, ring, half disc) |
+| `--hinh-nhat` | `--selected` | #2e2e2d | faint decorative shapes |
 | `--dang-lam` | `--surface-1` | `--surface-3` | the step to do now: it rises, it does not sink |
 | `--cham-xep` | `--ok` | #619472 | many «placed» dots at once, quieter than the green of text |
 | `--noi` | `--surface-raised` | `--surface-3` | floating over the sheet: menu, toast, cookie banner |
@@ -206,17 +216,17 @@ so light did not change. Components read the role; `[data-theme]` appears in `to
 | `--logo-dia` | `--brand` | `--brand` | disc of the opened logo on the home page: the bright clay in both themes. Truong's choice (2026-12-27) over L8's «dark shape under L* 35»: a darker disc did not look positive |
 | `--logo-the` / `--logo-vien` | `--surface-raised` / `--text` | cream / `--c-surface` | club names and choice card: light boxes with an ink edge, so they are spotted at once on the clay |
 
-In dark, a surface that is nearer is lighter (L14), and the Kiln Clay accents are deeper in color: logo #d3754f, main button #f39466.
+In dark, a surface that is nearer is lighter (L14), and the logo is #d3754f and the main button is cream #f2f2f0.
 
-**Public pages (VL1, Truong 2026-12-28).** The canvas `--nen` carries a little clay, so the neutral greys of PM1 looked cold and slightly green on it. On pages outside the
-portals four roles take the canvas's hue; portals keep the values above, because their white sheet lies between. In dark this also makes panels visible against the page.
+**Public pages (VL1, Truong 2026-12-28).** On pages outside the
+portals four roles have their own steps, in the canvas's hue; portals keep the values above, because their white sheet lies between. In dark this also makes panels visible against the page.
 
 | Role | Token | Light | Dark |
 |---|---|---|---|
-| `--surface-raised` | `--am-to` | white | 0.284 L |
-| `--surface-2` | `--am-2` | 0.924 L | 0.252 L |
-| `--tonal` | `--am-tonal` | 0.898 L | 0.345 L |
-| `--border` | `--am-vien` | 0.872 L | 0.375 L |
+| `--surface-raised` | `--am-to` | white | 0.289 L |
+| `--surface-2` | `--am-2` | 0.933 L | 0.256 L |
+| `--tonal` | `--am-tonal` | 0.906 L | 0.359 L |
+| `--border` | `--am-vien` | 0.875 L | 0.390 L |
 
 The benefit cards on the home page are light surfaces without a border; the sample result sits directly in its box under one line, so there is no box in a box.
 
@@ -228,9 +238,10 @@ inside the sheet is a `--surface-2` fill or plain rows. Print stays white paper.
 Older names used further down: Paper Shade = `--surface-2`, Paper Raised = `--surface-raised`, Ink Soft and Ink Quiet = `--text-2`, Clay Wash = `--selected`,
 Hairline = `--border` (`--border-control` on form controls).
 
-### Accents (unchanged)
+### Accents
 - **Kiln Clay** (#c67352): logo and large graphics only, never body text.
-- **Kiln Clay Deep** (#a14d2f): the one filled button, links, text actions, active tab underline.
+- **Ink** (`--action`): the one filled button, links, text actions, active tab underline.
+- **Kiln Clay Deep** (#a14d2f): marks inside figures (`--so-lieu`) only.
 - **Ledger Moss** (#416f52) + **Moss Wash**: placed, saved, success; always with a word.
 - **Lottery Gold** (#815b1f) + **Gold Wash**: the lottery number and waitlist position, nothing else.
 - **Brick Rust** (#a04037) + **Rust Wash**: errors and destructive actions only.
@@ -242,7 +253,7 @@ Hairline = `--border` (`--border-control` on form controls).
 - **Red Means Wrong or Still Missing.** Rust appears only for an actual error, a destructive action, or a required step that is not done yet: form not submitted, changes
   not submitted, email not verified, challenge past its deadline (Truong, 2026-12-28). A missing step is one short line in its own box (`.notice-canh` with `TrangThai`):
   exclamation icon, words, at most one per item. It shares the width, border weight, corner and shadow of the box next to it. Deadlines and closing soon stay ink, not red.
-- **One Clay Action.** Each screen has at most one Kiln Clay Deep filled button. The header's **Đăng nhập** button is the one exception; once signed in,
+- **One Filled Action.** Each screen has at most one filled button, in ink. The header's **Đăng nhập** button is the one exception; once signed in,
   the header buttons are outlined so they never compete with the page (PX24).
 
 ## 3. Typography
@@ -313,7 +324,7 @@ the content, and is not used in the content itself. Code: `web/src/app/vat_lieu.
 
 - **Never on content.** Cards, rows, demos, results and club names stay opaque. Adding a selector to the material list needs a reason here.
 - **At rest it disappears.** At the top of the page nothing passes under the bar, so it has no fill and no line; both arrive over the first 4rem of scroll.
-- **Controls on the bar are fills, not glass on glass:** `--vl-o`, 8 % of the text color, no white box, no border. Words on the bar are ink or muted ink; clay stays on the
+- **Controls on the bar are fills, not glass on glass:** `--vl-o`, 8 % of the text color, no white box, no border. Words on the bar are ink or muted ink; full ink marks the
   line under the current page.
 - **Worst case is the test.** Text keeps 4.5:1 with ink, clay, green or cream fully under the material, in both themes, without counting the blur.
 - **Solid when asked.** Reduced transparency, increased contrast, forced colors, print and browsers without blur get the solid fills.
@@ -329,11 +340,11 @@ PM1, Truong 2026-12-25 (more premium), after Apple HIG [Buttons](https://develop
 style rather than size, always with a press state.
 
 Three levels, 4px corners, never a pill:
-- **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat clay fill, no visible edge (a transparent border keeps the box size).
+- **Filled (`.btn-primary`)**: at most one per view. 52px high, 17px semibold, at least 10rem wide, flat ink fill, no visible edge (a transparent border keeps the box size).
   Full width on phones for the page's main action. Inside a list row (`.btn-hang`) it is 48px and as wide as its label.
 - **Tonal (`.btn-secondary`)**: the second choice, at most one per view outside repeated rows. Neutral `--tonal` fill, no visible border.
-  A pressed toggle gets a 2px clay ring. Google sign-in keeps a white fill and an `outline` border (Google's brand rule).
-- **Text action (`.link-btn`)**: everything else. Clay, weight 600, underlined, at least `--tap` high.
+  A pressed toggle gets a 2px ink ring. Google sign-in keeps a white fill and an `outline` border (Google's brand rule).
+- **Text action (`.link-btn`)**: everything else. Ink, weight 600, underlined, at least `--tap` high.
   The click area is wider than the words (MN3, Truong 2026-12-29: "might be off a bit but still click"): `--s-xs` on each side through `::after`, also on `a.crumb` and `a.cham`, so keep neighbours at least `--s-md` apart. **Chi tiết** reaches further into the empty space around it. Nothing visible moves.
 
 When to use which: a button that only opens another page is a link row or text link; back and cancel are text links; repeated row actions are text
@@ -372,15 +383,15 @@ no auto-submit on change.
 - **Long names come first on phones (LG13).** In a table at 40rem or less, the person or club name takes the widest column and wraps; code, class and secondary figures
   sit under the name (`an-hep` with `ten-phu chi-hep`), never in columns that squeeze it. Long sentences such as reasons get their own full-width row. Print keeps every column.
 - **Side bar names are short (Truong, 2026-12-27)**, starting with the page title's words; they may wrap, never scroll sideways. School days are always listed
-  Monday first, never alphabetically. The page canvas is the warm grey with a little clay mixed in (`--nen`).
+  Monday first, never alphabetically. The page canvas is `--nen`.
 - **Below 72rem (1152px):** top bar (logo, account button, menu; theme, language and sign out live in the menu); primary sections in a native `popover` menu.
   Sticky bottom **action bar** (Sheet shadow) for the screen's one primary action ("Lưu và tiếp tục").
-- **From 72rem:** top bar with inline section links (narrower, the signed-in header does not fit); current page = Kiln Clay Deep 2px underline + `aria-current`.
+- **From 72rem:** top bar with inline section links (narrower, the signed-in header does not fit); current page = ink 2px underline + `aria-current`.
 
 ### Single-form pages (PX9)
 - Sign-in, personal code, join, sign-out: `.auth-page`, one 26rem column centred on every width, heading centred, form
   labels left. Consent uses `.is-wide` (40rem) because it is read, not filled in.
-- Google button: white with an outline and the four-colour G. The email code button is the clay action.
+- Google button: white with an outline and the four-colour G. The email code button is the filled action.
 
 ### Ledger Rows in portals (QL1, QL2)
 - `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. When the list itself is 52rem wide a row is one line: name, four fact columns of fixed
@@ -389,7 +400,7 @@ no auto-submit on change.
 - Rules, rare admin actions and long forms sit in a native `<details>` (`.gy-mo`).
 
 ### Ranking List (signature)
-- Vertical list of chosen clubs. Each row: large rank Figure in Kiln Clay Deep, club name (Title), club type chip,
+- Vertical list of chosen clubs. Each row: large rank Figure in ink, club name (Title), club type chip,
   medal control, and a drag handle at the inline end. Drag via pointer on the handle only (`touch-action: none`
   scoped to the handle): the real row is lifted (Lift shadow, scale 1.02) and follows the finger inside the list, the
   other rows make room so the gap shows where it lands, and the rank figures already show the new order. The page
@@ -433,7 +444,7 @@ no auto-submit on change.
   Taken from the reference: a centered opening (Display at weight 600), a faint 4rem line grid that fades out before it reaches the words (from 48rem), and a full-width stage
   under the words. **Sections are told apart by color, never by a line** (VL4, Truong 2026-12-28: "a more nature way to replace these, like changing color"): every second
   section is a full-width band of `--am-2`; on a band, panels and quiet buttons turn to `--am-to` (dark: buttons `--am-tonal`) so they still stand out.
-  Kept from ClubMatch: the warm canvas, the clay button (the reference uses black), the opened logo as the picture, 4px corners. No customer logos, figures or quotes, because there are none to show.
+  Kept from ClubMatch: the opened logo as the picture, 4px corners. No customer logos, figures or quotes, because there are none to show.
   The stage runs from `--san-dat` (clay) through the canvas to `--san-reu` (moss wash). It is the only gradient on the page and no text sits directly on it.
   The centered opening is the one exception to law 1 (one left edge). Below it every section, cards included, starts on the same left edge.
 - **Demo stage:** students (ink dots, names at the inline start) and clubs (Kiln Clay circles with seats held out of capacity) on Paper Shade; a held proposal is a 3px line, a pending one 1.5px, a rejection dashed. The step log is the accessible twin of the stage.
@@ -553,7 +564,7 @@ Rule of thumb: **only color may change when state changes; size, space and posit
 
 Truong, 2026-12-23: few rounded boxes, emphasis only where it counts, stable alignment, few colors, comfortable spacing, positive UX.
 Truong, 2026-12-24 (rules 7 to 15): no overload or clusters, no obvious explanations, no eyebrows, readable text, no wasted space, professional voice, few and
-strong buttons, warm layered white.
+strong buttons, layered white (near-neutral since NM1).
 Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proofs; when two conflict, the reader's task wins. The numbered laws L1 to L25, the spacing laws S1 to S13, the hierarchy laws H1 to H10 and the icon and clarity laws V1 to V16 are below.
 `web/tests/px24_luat_thiet_ke.test.ts` checks what a machine can check.
 
@@ -561,7 +572,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 1. **Stable alignment.** One left edge for title, headings, rows and first table column; facts in fixed columns; figures end-aligned and tabular.
    A missing value keeps its slot. Markers (unread dot) hang outside the edge. Nothing shifts on load, hover, tab, theme or language (section 7;
    layout shift [CLS](https://web.dev/articles/cls) at most 0.1).
-2. **Few colors.** Warm neutrals (layered white), plus clay for the one main action and text actions. Green only for done, gold only for the draw, rust only for errors.
+2. **Few colors.** Near-neutral greys (layered white), ink for the one main action and text actions, clay for the logo (NM1). Green only for done, gold only for the draw, rust only for errors.
    "Needs attention" is weight and a sentence, not a new color.
 3. **Comfortable spacing, none wasted.** `xs` to `sm` inside a group, `lg` between groups in portals. Space between groups is larger than space
    inside them. If a gap explains no grouping, shrink it.
@@ -588,7 +599,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
 10. **Page shape.** Main work left, secondary work right (`.hai-cot`, one column on phones, DOM order is reading order). Rare or finished
     work is a `HangGap` or `HangLienKet` row: name left, state right, the state wraps under a long name. Never fold errors, warnings,
     deadlines, pending decisions, a lost seat or an unanswered offer.
-11. **One white sheet.** Page background is the warm canvas; each portal page has one white sheet from 64rem (see section 2). Soft edge only, no nested cards.
+11. **One white sheet.** Page background is the grey canvas; each portal page has one white sheet from 64rem (see section 2). Soft edge only, no nested cards.
 12. **Few buttons.** See Buttons in section 5. `web/tests/gg2_nut_mau.test.ts` checks tokens, contrast and one filled button per scene page.
 13. **No overload, no clusters** («data hiện quá nhiều và cảm giác nó bị cluster lại»). A page opens on what the user must do or know now, in this phase.
     Forms for adding or editing are closed unless the list is empty. Sections that hold only a link become one group of link rows. Rows show facts; their
@@ -602,13 +613,13 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     `80ch`, so a one-line note fills its card and does not break halfway; portal headings use `text-wrap: pretty`, not `balance`; Truong, 2026-12-29); a page with
     little content may stay short. Larger text is paid for with empty space, never by hiding facts.
 16. **Underline every link that has no icon** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
-    underline, 2px on hover. Color alone is not enough: clay against body text is 2.95:1, below the 3:1 of WCAG 1.4.1 (technique G183).
+    underline, 2px on hover. The underline is the only sign of a link, since links are ink (NM1; WCAG 1.4.1).
     Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
     Rows that open in place keep their arrow and no underline.
     A link with an icon in front of it (link rows, the club links of the teacher page) has no underline either (Truong, 2026-12-29: "đã có icon rồi" thì "không cần
     gạch dưới"). The underline comes back on hover and keyboard focus. Links in running text never use this exception.
     Secondary links repeated in rows (teacher page) and in the footer are muted ink (`--text-2`) with the same underline, so the one action of the row stands
-    out (PC1). Links in running text stay clay.
+    out (PC1). Links in running text are ink with an underline.
 
 17. **Full, connected sentences** (Truong, 2026-12-24: the text was too clipped). Sources: Apple HIG [Writing](https://developer.apple.com/design/human-interface-guidelines/writing)
     and [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), Material [Notifications](https://m3.material.io/foundations/content-design/notifications).
@@ -628,7 +639,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     Checked by `web/scripts/kiem-lan-bam.mjs` on every push and by `web/tests/lb4_toi_da_bon_lan_bam.test.ts` for the registration form.
 
 19. **Progress is a line** (NH6; Truong, 2026-12-30: "thiết kế positive và hướng dẫn direction cụ thể"). Anything that says how far a term or a task has got is drawn
-    as connected marks: green tick for done, clay dot for here, grey ring for later, a dash for a missed step (never a tick). One short phrase under the current mark
+    as connected marks: green tick for done, ink dot for here, grey ring for later, a dash for a missed step (never a tick). One short phrase under the current mark
     says what to do next. `TienTrinh` (terms), `VachBuoc` (form steps) and the five-step admin list share the mark `MocTienDo`. Vertical on the right where there is
     room (admin term page; student pages from 75rem, in the free space beside the column, so nothing shifts), horizontal otherwise. On narrow screens the line is left
     out of the open registration form, which already says its step and deadline. Counts such as "12/36 đã nộp" stay as numbers.
@@ -682,7 +693,7 @@ familiar address: rule 8 (no «bạn», no exclamation marks) stays.
 |---|---|---|---|---|
 | **L13. Contrast** | Text at least 4.5:1; control borders, icons and focus at least 3:1, in both themes. Color is never the only sign (rule 16). A control that is off has its own grey pair†, not `opacity`, so that its label can be measured. | `px2_che_do_toi.test.ts` measures every pair of tokens; a new pair is added there first. No `opacity` on `:disabled`. | Every token pair | WCAG [1.4.3 and 1.4.11](https://w3.org/TR/WCAG/). Standard. |
 | **L14. Nearer is lighter** (dark elevation) | In dark, a surface that is closer to the reader is lighter: page, then side panel, then main sheet and inputs, then dialogs and menus. A dark theme is not the light one inverted, so each role is chosen again. | The OKLCH lightness of `--surface`, `--surface-2`, `--surface-raised`, `--surface-3` rises in that order in the dark block, and the main sheet is 3 to 8 L* points† above the page. | `tokens.css`, dark block | [Apple](https://developer.apple.com/design/human-interface-guidelines/dark-mode) (base recedes, elevated is brighter), [Material 2](https://m2.material.io/design/color/dark-theme.html) (higher is lighter), [Material 3](https://m3.material.io/blog/tone-based-surface-color-m3) («surface container lowest» has the lowest emphasis). Standard. |
-| **L15. Light by default, no pure black** (positive polarity) | Light is the default and dark is a choice the reader makes. The dark page is a warm charcoal, never `#000`; text is never `#fff`; dark text is never smaller or thinner than light. | `--surface` in dark is between L* 5 and 12†; body and muted text reach 7:1 on every dark surface; no font size or weight changes with the theme (section 7). | `tokens.css`, theme switch | Mixed: dark on light read better in [several](https://consensus.app/papers/details/w:882ab7e7-e2e7-403a-b1ec-ba387e2da412/?utm_source=claude_desktop) [studies](https://consensus.app/papers/details/w:48fdf521-5105-4b9e-b1e1-790f73678555/?utm_source=claude_desktop), above all for small text, but a [small 2024 study](https://consensus.app/papers/details/w:9d3c3775-a8f2-43fb-8dba-844a2e88cf11/?utm_source=claude_desktop) found the opposite for speed. |
+| **L15. Light by default, no pure black** (positive polarity) | Light is the default and dark is a choice the reader makes. The dark page is a neutral charcoal, never `#000`; text is never `#fff`; dark text is never smaller or thinner than light. | `--surface` in dark is between L* 5 and 12†; body and muted text reach 7:1 on every dark surface; no font size or weight changes with the theme (section 7). | `tokens.css`, theme switch | Mixed: dark on light read better in [several](https://consensus.app/papers/details/w:882ab7e7-e2e7-403a-b1ec-ba387e2da412/?utm_source=claude_desktop) [studies](https://consensus.app/papers/details/w:48fdf521-5105-4b9e-b1e1-790f73678555/?utm_source=claude_desktop), above all for small text, but a [small 2024 study](https://consensus.app/papers/details/w:9d3c3775-a8f2-43fb-8dba-844a2e88cf11/?utm_source=claude_desktop) found the opposite for speed. |
 
 **Motion**
 
@@ -777,10 +788,10 @@ If the four lines do not fit one page, it is two pages.
 | **H2. Quiet the rest first** | To make one thing stand out, first mute, shrink or remove its neighbours. Only then make it larger. | A change that enlarges or bolds something names what became quieter in the same view. | V: "If everything is contrasted, then nothing stands out" |
 | **H3. Steps the eye can see** | Page title, section, row title and body are different sizes. A lower level never looks like the one above it. | Page to section at least 1.2 at 360 px and 1.5 at 1280 px†; section to row title at least 1.2†. No two heading levels on a page compute to the same size. | V, P: scale marks importance |
 | **H4. Few sizes, few big things** | One region uses at most three text sizes. At most two elements in a view are large. | Count the sizes in each region; count what is at Page size or above. | V: at most 3 sizes, at most 2 big elements |
-| **H5. Three voices of text** | Ink for what must be read, muted ink for support, clay for the action. No fourth. Green, gold and rust are statuses with a word (rule 2), not levels. | Text colors in a view without a status: at most three. | V: no more than 3 contrast variations; never color alone |
+| **H5. Three voices of text** | Ink for what must be read, muted ink for support, underlined or filled ink for the action. No fourth. Green, gold and rust are statuses with a word (rule 2), not levels. | Text colors in a view without a status: at most three. | V: no more than 3 contrast variations; never color alone |
 | **H6. The value leads, its label follows** | «20» is stronger than «Học sinh». A deadline, a refusal or an unsent form is Figure size in ink, never muted. | No deadline, refusal or missing step inside `.muted`. | V: contrast shows importance |
 | **H7. Only the exception is loud** | In a list, healthy values are regular weight; the one that needs a decision is bold. «Không ai» under «Vắng nhiều» stays quiet, «3 học sinh» does not. | With all-healthy data, no value in the rows is bold. | V: as H2; rule 2 |
-| **H8. Three tiers of action** | Filled, then tonal, then text (section 5). At most one filled button per view, stricter than one per card. In repeated rows only the main action is clay; the other links are muted ink and keep their underline (rule 16). | At most one clay link per row; `gg2_nut_mau.test.ts`. | L5, L8 |
+| **H8. Three tiers of action** | Filled, then tonal, then text (section 5). At most one filled button per view, stricter than one per card. In repeated rows only the main action is full ink; the other links are muted ink and keep their underline (rule 16). | At most one full-ink link per row; `gg2_nut_mau.test.ts`. | L5, L8 |
 | **H9. Rank survives the phone** | From 1280 to 360 px the order of importance does not change. The main action is on the first screen or in the bottom bar, and never apart from what it acts on. | At 360 × 640: stops 1 and 2 are visible without scrolling, or the action is in `.action-bar`. | S10, S12 |
 | **H10. Unequal things look unequal** | Boxes of equal size and weight say "equally important". Use them only when that is true, as for clubs to choose from. Otherwise size follows importance, or use rows. | No grid in which every box repeats icon, title, paragraph and button. | P: size signals rank; section 6 |
 
@@ -843,7 +854,7 @@ These sites serve people who return every day. A student opens ClubMatch once or
 | **V6. Every group has a name, two levels at most** | Links to more than about six pages† stand under plain group names. No page is more than two presses from its portal home or term page. Students have two tabs and need no menu. | A named group is skipped or searched as a whole. | Count the presses; read only the group names. | [Hornof 2001](https://doi.org/10.1145/502907.502908), [Brumby 2015](https://doi.org/10.1145/2702123.2702177), [Larson 1998](https://doi.org/10.1145/274644.274649). Sharpens L6, L9. |
 | **V7. Same fact, same place, on every item** | Items of one list keep one order: picture, name, type, description, seats, state. A missing part leaves the others where they are. | The reader learns one item and then only compares. | In a list, names start on one line and states end on one line. | [Chun and Jiang 1998](https://doi.org/10.1006/cogp.1998.0681). Sharpens rule 1. |
 | **V8. One fact leads each item** | Club row or tile: the name. Result: the club placed. Tiến độ: how many students have no form yet. Everything else steps down. | Two facts of equal size make the reader decide which one matters. | Blur test: one thing per item stands out, and it is the right one. | Seen: Aave, 18 px ink over 14 and 12 px grey. Sharpens H6. |
-| **V9. Color belongs to the content** | No color per topic and no colored icon at rest. Clay on an icon means chosen, like the clay wash. | In a quiet field any color is noticed, so it can carry meaning. | Strong color under 2 %† of the pixels on a portal page, each patch with a meaning. | Measured: 0.3 to 0.8 % on Aave. [Tuch 2012](https://consensus.app/papers/details/w:64c01ca4-5200-48e1-966f-12b6054e7f73/). Sharpens rule 2. |
+| **V9. Color belongs to the content** | No color per topic and no colored icon at rest. Full ink on an icon means chosen, like the grey wash. | In a quiet field any color is noticed, so it can carry meaning. | Strong color under 2 %† of the pixels on a portal page, each patch with a meaning. | Measured: 0.3 to 0.8 % on Aave. [Tuch 2012](https://consensus.app/papers/details/w:64c01ca4-5200-48e1-966f-12b6054e7f73/). Sharpens rule 2. |
 | **V10. Two near-white tones and a thin line** | Confirms section 4. No circle, square or tint is drawn behind an icon. | More edges are more clutter. | No box in a box; no shape behind an icon. | [Henderson 2009](https://doi.org/10.1167/9.1.32). |
 | **V11. One strong button per screen** | Confirms L8 and H8. A filled icon never sits beside the filled button. | One strong shape needs no searching; a second one halves its effect. | Filled shapes next to the main button: none. | Seen: Aave has one black button. |
 | **V12. Open on the choices, not on a welcome** | While registration is open, a student without a form lands on the clubs of the first day, under the deadline. | People understand a page by its contents; an empty welcome costs a press. | At 360 × 640 the first club is in view. | Seen: without a wallet, Aave's Home opens Earn. Sharpens L19, rule 13. |

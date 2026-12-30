@@ -84,12 +84,12 @@ const sangChoi = (v: string) => { const [r, g, b] = tuyenTinh(v); return 0.2126 
 const tuongPhan = (a: string, b: string) => { const [x, y] = [sangChoi(a), sangChoi(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 describe("GG2: lớp trắng kiểu Google", () => {
-  // DM1 (Truong, 2026-12-26): cột đêm là bảng màu mới; cột sáng không đổi.
+  // NM1 (Truong, 2026-12-30: "Làm phương án C"): xám gần trung tính ở cả hai giao diện, thay bảng ấm của PM1 và DM1.
   const BANG: [string, string, string][] = [
-    ["--surface", "#f8f7f5", "#161312"], ["--surface-raised", "#ffffff", "#28211e"], ["--surface-1", "#f4f2f0", "#1e1815"],
-    ["--surface-2", "#f1efec", "#221c18"], ["--surface-3", "#eae7e3", "#322a25"], ["--surface-4", "#e2dfda", "#423833"],
-    ["--text", "#1d1b19", "#f5efe7"], ["--text-2", "#57534e", "#c1b7ad"], ["--text-3", "#57534e", "#c1b7ad"],
-    ["--border-control", "#7d7873", "#91837a"], ["--border", "#dedad5", "#463c37"], ["--tonal", "#ebe8e4", "#3e342f"], ["--on-tonal", "#2b2825", "#eee6de"],
+    ["--surface", "#f6f6f5", "#161615"], ["--surface-raised", "#ffffff", "#252524"], ["--surface-1", "#f1f1f0", "#1c1c1b"],
+    ["--surface-2", "#eeeeec", "#212120"], ["--surface-3", "#e7e7e5", "#30302f"], ["--surface-4", "#dededb", "#40403e"],
+    ["--text", "#1d1d1c", "#f2f2f0"], ["--text-2", "#535351", "#c0c0bd"], ["--text-3", "#535351", "#c0c0bd"],
+    ["--border-control", "#767674", "#949491"], ["--border", "#dadad7", "#424240"], ["--tonal", "#e9e9e7", "#3a3a38"], ["--on-tonal", "#282827", "#ebebe9"],
   ];
   it.each(BANG)("%s: sáng %s, đêm %s", (t, s, d) => {
     expect(hex(giai(sang, t))).toBe(s);

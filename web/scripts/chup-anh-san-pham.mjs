@@ -22,13 +22,13 @@ const MAY = { dt: { rong: 390, cao: 780, ra: 300 }, mt: { rong: 1100, cao: 690, 
 
 const khung = (may, anh, ra, ti) =>
   may === "dt"
-    ? `<div id="m" style="width:${ra}px;box-sizing:border-box;padding:9px;background:#201d1b;border-radius:46px;position:relative;box-shadow:inset 0 0 0 2px #6e6560">
-        <div style="border-radius:38px;overflow:hidden;background:#f6eee9;padding-top:30px"><img style="display:block;width:100%" src="${anh}"></div>
-        <div style="position:absolute;top:17px;left:50%;translate:-50%;width:84px;height:22px;border-radius:11px;background:#201d1b"></div></div>`
+    ? `<div id="m" style="width:${ra}px;box-sizing:border-box;padding:9px;background:#1d1d1c;border-radius:46px;position:relative;box-shadow:inset 0 0 0 2px #686866">
+        <div style="border-radius:38px;overflow:hidden;background:#f6f6f5;padding-top:30px"><img style="display:block;width:100%" src="${anh}"></div>
+        <div style="position:absolute;top:17px;left:50%;translate:-50%;width:84px;height:22px;border-radius:11px;background:#1d1d1c"></div></div>`
     : `<div id="m" style="width:${ra}px">
-        <div style="margin:0 30px;padding:10px;background:#201d1b;border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 2px #6e6560"><img style="display:block;width:100%;aspect-ratio:${ti};border-radius:3px" src="${anh}"></div>
-        <div style="height:14px;background:linear-gradient(#d8d2ce,#a8a09b);border-radius:2px 2px 14px 14px;position:relative">
-          <div style="position:absolute;left:50%;translate:-50%;width:90px;height:6px;background:#8f8782;border-radius:0 0 8px 8px"></div></div></div>`;
+        <div style="margin:0 30px;padding:10px;background:#1d1d1c;border-radius:14px 14px 0 0;box-shadow:inset 0 0 0 2px #686866"><img style="display:block;width:100%;aspect-ratio:${ti};border-radius:3px" src="${anh}"></div>
+        <div style="height:14px;background:linear-gradient(#d6d6d3,#a5a5a2);border-radius:2px 2px 14px 14px;position:relative">
+          <div style="position:absolute;left:50%;translate:-50%;width:90px;height:6px;background:#8b8b89;border-radius:0 0 8px 8px"></div></div></div>`;
 
 const san = "/opt/pw-browsers/chromium";
 const trinh = await chromium.launch(existsSync(san) ? { executablePath: san } : {});

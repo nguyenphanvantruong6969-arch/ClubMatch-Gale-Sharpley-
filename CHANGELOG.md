@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-30 — NM1 (web): nền xám trung tính, nút màu mực, đất nung chỉ còn ở logo
+
+- Truong: "màu đất nung của chúng ta nhìn hơi AI", chọn phương án C trong bốn bảng màu dựng trên trang thật. Nền `#f6f6f5`, chữ, nút và liên kết `#1d1d1c`; giao diện Đêm đổi theo.
+- Đất nung còn ở logo, các hình của logo, dải đồi chân trang và mốc trong hình số liệu (`--so-lieu`). Quầng sau máy ở trang chủ đổi sang xám. Không đổi chữ, bố cục, dữ liệu.
+- Ảnh máy ở trang chủ (`web/public/anh-*.png`) chụp lại từ màn hình thật với dữ liệu mô phỏng.
+- Tệp: `web/src/app/{tokens,globals,khung_ke,vat_lieu}.css`, `app/{manifest.ts,global-error.tsx}`, `components/trang/{DaiThe,MoPhong,VaiTro}.css`, `lib/giao_dien/che_do.ts`, `public/offline.html`, `scripts/{chup-anh-san-pham,anh_du_lieu_en}.mjs`, `DESIGN.md`.
+- Kiểm thử: `web/tests/nm1_nen_trung_tinh.test.ts` (mới); `gg2_nut_mau`, `px2_che_do_toi`, `ung_dung_cai_dat` theo bảng màu mới, ngưỡng tương phản giữ nguyên.
+
 ## 2026-12-30 — LG13, LG14 (web): tối ưu không gian, thanh bên gấp được (không thêm chữ nào)
 
 - LG13, điện thoại: tên học sinh và tên câu lạc bộ được phần rộng nhất của hàng; mã, lớp và số liệu phụ nằm ngay dưới tên thay vì chiếm cột riêng (danh sách xếp, lớp chủ nhiệm, kết quả thử thách, đổi chỗ, danh sách chờ). Bản in vẫn đủ cột. Lý do đổi chỗ nằm một hàng riêng, đủ bề ngang.

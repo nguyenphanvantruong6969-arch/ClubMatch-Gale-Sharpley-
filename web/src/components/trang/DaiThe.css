@@ -34,6 +34,6 @@
    Phản ứng khi bấm (L1) là đổi màu; rê chuột không đổi màu, nếu không bấm sẽ không thấy khác. */
 .dt-nut .icon-btn, .dt-nut .icon-btn[aria-disabled="true"]:not([aria-busy="true"]) { background: none; border-color: transparent; }
 .dt-nut .icon-btn[aria-disabled="true"]:not([aria-busy="true"]) { color: var(--border-control); }
-.dt-nut .icon-btn[aria-disabled="false"]:active { color: var(--action); }
+.dt-nut .icon-btn[aria-disabled="false"]:active { color: var(--text-2); }
 @media (prefers-reduced-motion: no-preference) { .dt-dai { scroll-behavior: smooth; } }
 @media print { .dt-dai { flex-wrap: wrap; overflow: visible; } .dt-nut, .dt-mo { display: none; } }
