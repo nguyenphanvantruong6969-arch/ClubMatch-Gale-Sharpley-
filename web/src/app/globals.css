@@ -162,7 +162,7 @@
   /* ---------- Header ---------- */
   /* TD5 (Truong, 2026-12-29: "reimagine cái thanh ở trên cùng", "sang trọng hơn", "có thể bo tròn"): thanh là một viên kính nổi,
      thẳng mép với cột chữ của trang. Ngoại lệ của luật 6 chỉ cho thanh này và trình đơn của nó. */
-  .site-header { position: sticky; inset-block-start: var(--dau-ho); z-index: 20; margin: var(--dau-ho) auto; inline-size: min(100% - 1rem, 70rem); background: var(--nen); border: 1px solid var(--border); border-radius: var(--r-pill); box-shadow: var(--shadow-lift); }
+  .site-header { position: sticky; inset-block-start: var(--dau-ho); z-index: 20; margin: var(--dau-ho) auto; inline-size: min(100% - 1rem, 70rem); background: var(--nen); border: 1px solid var(--border); border-radius: var(--r-pill); box-shadow: var(--shadow-dau); }
   .site-header .wrap { display: flex; align-items: center; gap: min(var(--s-2xs), 2vw); min-height: calc(var(--header-h) - 2 * var(--dau-ho) - 2px); padding-inline: 0.25rem; }
   .site-header .brand { padding-inline-start: 0.5rem; }
   .brand > svg, .brand > img { flex: none; }
