@@ -163,7 +163,7 @@ describe("GG1 trang tiến độ", () => {
 });
 
 describe("GG1 gợi ý chỉ tiêu", () => {
-  it("đề xuất, bốn con số, lượt xếp kém hơn và nút tải vẫn thấy; chi tiết và bảng dài được gấp, đủ khi in", async () => {
+  it("đề xuất, bốn con số, mọi bước, lượt xếp kém hơn và nút tải vẫn thấy; chi tiết và bảng dài được gấp, đủ khi in", async () => {
     const g = coGiu(createTranslator({ locale: "vi", messages: viMsg as never, namespace: "hocKy.goiYChiTieu" as never })).long;
     const d = goiYMau();
     const { prelude } = await prerender(createElement(GoiYChiTieu, { d, g, thu: async () => ({}), an: { locale: "vi", term: KY } }));
@@ -172,7 +172,7 @@ describe("GG1 gợi ý chỉ tiêu", () => {
     expect(dem(thay, 'class="gy-o"')).toBe(4);
     expect(thay).toContain("download=");
     expect(thay).toContain(g("in"));
-    expect(dem(thay, g("luuY", { d: 1, dv: g("luot") }))).toBe(d.buoc.slice(0, 5).filter((b) => b.ket_qua!.so_xuong).length);
+    expect(dem(thay, g("luuY", { d: 1, dv: g("luot") }))).toBe(d.buoc.filter((b) => b.ket_qua!.so_xuong).length);
     expect(thay).not.toContain("<table");
     expect(thay).not.toContain("<select");
     expect(h).toContain("<table");

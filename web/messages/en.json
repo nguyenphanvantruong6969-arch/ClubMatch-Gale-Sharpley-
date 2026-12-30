@@ -1507,11 +1507,8 @@
       "in": "Print or save as PDF",
       "buocTieuDe": "Results after each change",
       "buocMoTa": "{n} steps, each moving seats between two clubs in a session.",
-      "thanhTieuDe": "First choice: {a} → {b}",
       "thanhMoTa": "{a} now, {b} after the steps, out of {n}.",
-      "hienTai": "Now: {a}",
       "thanhChuThich": "Green is more, orange is fewer.",
-      "oTieuDe": "None of their chosen clubs: {a} → {b}",
       "oMoTa": "{a} {dv} got none of their chosen clubs, {x} get one after the steps, {b} remain.",
       "oChuThich": "Each square is one of the {dv}. A green square shows the step that helped, while a grey square still has none.",
       "oMatMoi": "Another {n} {dv} who had one of their chosen clubs no longer do.",
@@ -1527,8 +1524,6 @@
       "luuY": "{d} {dv} are worse off after this step.",
       "khongTinhRieng": "No separate figures for this step.",
       "xemDoi": "See {n} {dv} that change club",
-      "xemThem": "Show {n} more steps",
-      "ket": "After all {n} steps: {t} {dv} are better off, {k} {dv} are worse off.",
       "kemNhieu": "These steps leave {k} {dv} worse off, which is more than the {t} {dv} better off. Check each step before changing seats.",
       "doiCot": {
         "truoc": "Before",
@@ -1554,12 +1549,6 @@
       "dangXep": "Allocating the whole school again with this change.",
       "thuKq": "Moving {k} seats from {tu} to {den}: first choice from {a} to {b}, none of their chosen clubs from {c} to {d}. {u} {dv} up, {v} down.",
       "thieuTieuDe": "Which clubs are short of seats, and which have too many?",
-      "cg": {
-        "cho": "Seats now",
-        "tang": "Chose it first, add seats",
-        "giam": "Chose it first, remove seats",
-        "giu": "Chose it first, keep"
-      },
       "dongThanh": "{a} chose it first / {b} seats",
       "theTang": "add {k}",
       "theGiam": "remove {k}",
@@ -1582,11 +1571,10 @@
         "c": "Add seats where short, remove where empty.",
         "d": "Each club changes by at most a fifth (8 seats allowed)."
       },
-      "chiTietBuoc": "Why and who moves",
-      "hinhXem": "Show the charts",
-      "thuMo": "Open the try-out",
       "thieuTt": "{n} of {m} clubs have more first choices than seats",
-      "bangTt": "Show the table of {m} clubs"
+      "bangTt": "{m, plural, one {# club} other {# clubs}}",
+      "chuyenK": "{k, plural, one {# seat} other {# seats}}",
+      "thieuCon": "{n, plural, one {Show # club that keeps its seats} other {Show # clubs that keep their seats}}"
     },
     "tinhHinh": {
       "khongCoClbMoTa": "Add clubs on the term page.",
@@ -2005,13 +1993,12 @@
   },
   "trangChuAdmin": {
     "tieuDe": "Next steps",
-    "hocKyHienTai": "Current term: {ten}",
     "daNop": "Forms submitted: {nop} of {tong} students",
     "viec": {
-      "thieuDieuKien": "{n, plural, one {# condition} other {# conditions}} left before moving to {giaiDoan}. Open the term to see them.",
+      "thieuDieuKien": "{n, plural, one {condition} other {conditions}} left before moving to {giaiDoan}",
       "chuyenDuoc": "Ready to move to {giaiDoan}. Open the term to do it.",
       "chuaKiemDuoc": "Could not check the move to {giaiDoan}. Open the term.",
-      "conChuaNop": "{n} of {tong} students have not submitted. See progress by class.",
+      "conChuaNop": "{n, plural, one {student has} other {students have}} not submitted",
       "daNopHet": "{tong, plural, one {The only student has} other {All # students have}} submitted.",
       "hetBuoc": "This term has been through every phase."
     },
@@ -2022,7 +2009,6 @@
     },
     "thuatSi": {
       "tieuDe": "Five steps to a club allocation",
-      "tienDo": "{xong} of {tong} steps done",
       "taoHocKy": "Create a term",
       "trangThai": {
         "xong": "Done",
@@ -2057,7 +2043,7 @@
         }
       },
       "lop": {
-        "tieuDe": "Submitted by class, slowest first",
+        "tieuDe": "Submitted by class",
         "cotLop": "Class",
         "cotNop": "Submitted",
         "cotPhanTram": "Rate",
@@ -2070,7 +2056,8 @@
     },
     "xoaTt": "erased after 30 days",
     "moKhoaTt": "{n, plural, one {# time} other {# times}}",
-    "moKhoaTen": "Emergency unlocks"
+    "moKhoaTen": "Emergency unlocks",
+    "daNopSo": "of {n, plural, one {# student} other {# students}} submitted"
   },
   "congTab": {
     "label": "Sections",

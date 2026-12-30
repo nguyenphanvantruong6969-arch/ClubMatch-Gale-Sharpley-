@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import type { Locale } from "@/i18n/config";
 import { GIAI_DOAN, type GiaiDoan } from "@/lib/hoc_ky/giai_doan";
+import BangLop from "@/components/truong/BangLop";
 import HangGap from "@/components/cong_cu_clb/HangGap";
 import HangLienKet from "@/components/hoc_ky/HangLienKet";
 import LoiVaoHocKy from "@/components/hoc_ky/LoiVaoHocKy";
@@ -98,7 +99,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const hocKy = hrefCong(locale, `/a/${org}/hoc-ky`);
   const ganDay = (dsHocKy ?? []).slice(0, 3);
   const buoc: BuocThuatSi[] = buocThuatSi({ coDanhSach, coMa, phase: hienTai?.phase ?? null });
-  const soXong = buoc.filter((b) => b.trangThai === "xong").length;
   const denBuoc: Record<MaBuoc, string> = {
     chuanBi: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}`) : hocKy,
     nhapDanhSach: hrefCong(locale, `/a/${org}/thanh-vien/nhap`),
@@ -115,33 +115,24 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const dsViec = viec.length > 0 && (
     <>
       {!coDemNop && tienDo && tienDo.tong > 0 && <p>{tV.giu("daNop", { nop: tienDo.nop, tong: tienDo.tong })}</p>}
+      {coDemNop && tienDo && (
+        <div className="nop-do">
+          <p><span className="nop-so">{tienDo.nop}</span> {tV.giu("daNopSo", { n: tienDo.tong })}</p>
+          <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${(100 * tienDo.nop) / tienDo.tong}%` }} /></span>
+        </div>
+      )}
       <ul className="viec-ds">
         {viec.map((v) => (
-          <li key={v.ma}><LienKet href={denViec(v)}>{nhanViec(v)}</LienKet></li>
+          <li key={v.ma}>
+            <LienKet className="hang-lk" href={denViec(v)}>
+              <span>{v.tham.n != null && <span className="nop-so">{v.tham.n} </span>}{nhanViec(v)}</span>
+            </LienKet>
+          </li>
         ))}
       </ul>
     </>
   );
-  const bangLop = (ds: PhanTramLop[], chuThich: React.ReactNode) => (
-    <div className="table-wrap bang-du bang-gon" tabIndex={0}>
-      <table className="progress-table">
-        <caption className={chuThich ? "muted" : "visually-hidden"}>{chuThich || tW.giu("lop.tieuDe")}</caption>
-        <thead><tr><th scope="col">{tW.giu("lop.cotLop")}</th><th scope="col" className="cot-so">{tW.giu("lop.cotNop")}</th><th scope="col" className="cot-so">{tW.giu("lop.cotPhanTram")}</th></tr></thead>
-        <tbody>
-          {ds.map((l) => (
-            <tr key={l.lop}>
-              <th scope="row">{l.lop || tW.giu("lop.chuaXepLop")}</th>
-              <td className="cot-so">{tW.giu("lop.nopTren", { nop: l.nop, tong: l.tong })}</td>
-              <td className="cot-so">
-                <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${l.pt}%` }} /></span>
-                <span>{l.pt}%</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const lopHang = theoLop.map((l) => ({ khoa: l.lop, pt: l.pt, ten: l.lop || tW.giu("lop.chuaXepLop"), nop: tW.giu("lop.nopTren", { nop: l.nop, tong: l.tong }) }));
   const LOP_HIEN = 6;
 
   return (
@@ -163,11 +154,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             </div>
           )}
           <section className="section" aria-labelledby="thuat-si">
-            <h2 id="thuat-si">{tW.giu("tieuDe")}</h2>
-            <p className="muted">
-              {tW.giu("tienDo", { xong: soXong, tong: buoc.length })}
-              {hienTai && <>. {tV.giu("hocKyHienTai", { ten: hienTai.name })} <span className="chip">{tGd.giu(hienTai.phase)}</span></>}
-            </p>
+            <h2 id="thuat-si" className="visually-hidden">{tW.giu("tieuDe")}</h2>
             <ol className="thuat-si">
               {buoc.map((b, i) => (
                 <li key={b.ma} data-trang-thai={b.trangThai} aria-current={b.trangThai === "dang" ? "step" : undefined}>
@@ -183,15 +170,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
                         {dsViec}
                         <p className="row-actions"><LienKet className="btn btn-primary" href={denBuoc[b.ma]}>{nutBuoc(b.ma)}</LienKet></p>
                         {b.ma === "moDongCong" && theoLop.length > 0 && (
-                          <>
-                            {bangLop(theoLop.slice(0, LOP_HIEN), tW.giu("lop.tieuDe"))}
-                            {theoLop.length > LOP_HIEN && (
-                              <details className="gy-mo">
-                                <summary>{tW.giu("lop.them", { n: theoLop.length - LOP_HIEN })}</summary>
-                                {bangLop(theoLop.slice(LOP_HIEN), "")}
-                              </details>
-                            )}
-                          </>
+                          <BangLop ds={lopHang} hien={LOP_HIEN} chuThich={tW.giu("lop.tieuDe")}
+                            cot={{ lop: tW.giu("lop.cotLop"), nop: tW.giu("lop.cotNop"), pt: tW.giu("lop.cotPhanTram") }} them={tW.giu("lop.them", { n: theoLop.length - LOP_HIEN })} />
                         )}
                       </>
                     )}
@@ -209,10 +189,13 @@ export default async function Page({ params }: { params: Promise<{ org: string }
             ) : ganDay.length === 0 ? (
               <p className="muted">{t.giu("adminHome.chuaCo")}</p>
             ) : null}
+            {/* NM3: học kỳ là một nhóm riêng, không lặp cùng một hình ở mỗi hàng. */}
             <div className="hang-gap-ds">
               {ganDay.map((h) => (
-                <HangLienKet key={h.id} hinh="hocKy" href={hrefCong(locale, `/a/${org}/hoc-ky/${h.id}`)} ten={h.name} tinhTrang={tGd.giu(h.phase as never)} />
+                <HangLienKet key={h.id} href={hrefCong(locale, `/a/${org}/hoc-ky/${h.id}`)} ten={h.name} tinhTrang={tGd.giu(h.phase as never)} />
               ))}
+            </div>
+            <div className="hang-gap-ds">
               {/* Tiến độ của học kỳ cũ mở từ thẻ trong trang học kỳ đó. */}
               {ganDay[0] && <HangLienKet hinh="tienDo" href={hrefCong(locale, `/a/${org}/hoc-ky/${(hienTai ?? ganDay[0]).id}/tien-do`)} ten={t.giu("adminHome.tienDo")} />}
               {/* LB4: trước công bố, lịch buổi và ngày nghỉ cũng mở thẳng từ đây. */}

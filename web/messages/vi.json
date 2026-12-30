@@ -1507,11 +1507,8 @@
       "in": "In hoặc lưu PDF",
       "buocTieuDe": "Kết quả sau từng bước thay đổi",
       "buocMoTa": "{n} bước, mỗi bước chuyển chỗ giữa hai câu lạc bộ cùng buổi.",
-      "thanhTieuDe": "Vào nguyện vọng 1: {a} → {b}",
       "thanhMoTa": "Hiện tại {a}, sau các bước {b}, trên tổng {n}.",
-      "hienTai": "Hiện tại: {a}",
       "thanhChuThich": "Màu xanh là phần tăng thêm, màu cam là phần bớt đi.",
-      "oTieuDe": "Không vào câu lạc bộ đã chọn: {a} → {b}",
       "oMoTa": "{a} {dv} không vào câu lạc bộ đã chọn, {x} vào được sau các bước, còn {b}.",
       "oChuThich": "Mỗi ô là một {dv}. Ô xanh cho biết bước nào đã giúp vào được, còn ô xám là vẫn chưa vào được.",
       "oMatMoi": "Có {n} {dv} khác đang ở câu lạc bộ đã chọn nhưng sẽ không còn vào được.",
@@ -1527,8 +1524,6 @@
       "luuY": "Bước này làm {d} {dv} có kết quả kém hơn.",
       "khongTinhRieng": "Bước này không có số liệu riêng.",
       "xemDoi": "Xem {n} {dv} đổi câu lạc bộ",
-      "xemThem": "Xem thêm {n} bước",
-      "ket": "Sau cả {n} bước, {t} {dv} có kết quả tốt hơn và {k} {dv} có kết quả kém hơn.",
       "kemNhieu": "Các bước này làm {k} {dv} có kết quả kém đi, nhiều hơn {t} {dv} được lợi. Hãy xem kỹ từng bước trước khi đổi số chỗ.",
       "doiCot": {
         "truoc": "Trước",
@@ -1554,12 +1549,6 @@
       "dangXep": "Đang xếp lại cả trường với thay đổi này.",
       "thuKq": "Khi chuyển {k} chỗ từ {tu} sang {den}, số vào nguyện vọng 1 đổi từ {a} thành {b}, còn số không vào câu lạc bộ đã chọn đổi từ {c} thành {d}. Có {u} {dv} tốt hơn và {v} kém hơn.",
       "thieuTieuDe": "Câu lạc bộ nào thiếu chỗ, câu lạc bộ nào thừa chỗ?",
-      "cg": {
-        "cho": "Số chỗ hiện có",
-        "tang": "Chọn đầu tiên, nên thêm chỗ",
-        "giam": "Chọn đầu tiên, nên bớt chỗ",
-        "giu": "Chọn đầu tiên, giữ nguyên"
-      },
       "dongThanh": "{a} chọn đầu tiên / {b} chỗ",
       "theTang": "thêm {k}",
       "theGiam": "bớt {k}",
@@ -1582,11 +1571,10 @@
         "c": "Thêm chỗ nơi thiếu, bớt nơi còn trống.",
         "d": "Mỗi câu lạc bộ đổi tối đa một phần năm (ít nhất được 8 chỗ)."
       },
-      "chiTietBuoc": "Vì sao và ai đổi",
-      "hinhXem": "Xem hình minh hoạ",
-      "thuMo": "Mở ô thử",
       "thieuTt": "{n}/{m} câu lạc bộ có nhiều người chọn đầu tiên hơn số chỗ",
-      "bangTt": "Xem bảng {m} câu lạc bộ"
+      "bangTt": "{m} câu lạc bộ",
+      "chuyenK": "{k} chỗ",
+      "thieuCon": "Xem {n} câu lạc bộ giữ nguyên số chỗ"
     },
     "tinhHinh": {
       "khongCoClbMoTa": "Hãy thêm câu lạc bộ ở trang học kỳ.",
@@ -2005,13 +1993,12 @@
   },
   "trangChuAdmin": {
     "tieuDe": "Việc tiếp theo",
-    "hocKyHienTai": "Học kỳ đang chạy: {ten}",
     "daNop": "Đã nộp phiếu: {nop}/{tong} học sinh",
     "viec": {
-      "thieuDieuKien": "Còn {n} việc cần hoàn tất để chuyển sang {giaiDoan}.",
+      "thieuDieuKien": "việc cần hoàn tất để chuyển sang {giaiDoan}",
       "chuyenDuoc": "Học kỳ đã sẵn sàng chuyển sang {giaiDoan}.",
       "chuaKiemDuoc": "Chưa kiểm được điều kiện sang {giaiDoan}. Hãy mở học kỳ.",
-      "conChuaNop": "Còn {n} trong {tong} học sinh chưa nộp phiếu.",
+      "conChuaNop": "học sinh chưa nộp phiếu",
       "daNopHet": "Tất cả {tong} học sinh đã nộp phiếu.",
       "hetBuoc": "Học kỳ này đã hoàn tất mọi giai đoạn."
     },
@@ -2022,7 +2009,6 @@
     },
     "thuatSi": {
       "tieuDe": "Năm bước để xếp câu lạc bộ",
-      "tienDo": "Đã xong {xong}/{tong} bước",
       "taoHocKy": "Tạo học kỳ",
       "trangThai": {
         "xong": "Đã xong",
@@ -2057,7 +2043,7 @@
         }
       },
       "lop": {
-        "tieuDe": "Tỉ lệ nộp theo lớp, lớp chậm nhất ở trên",
+        "tieuDe": "Tỉ lệ nộp theo lớp",
         "cotLop": "Lớp",
         "cotNop": "Đã nộp",
         "cotPhanTram": "Tỉ lệ",
@@ -2070,7 +2056,8 @@
     },
     "xoaTt": "xoá hẳn sau 30 ngày",
     "moKhoaTt": "{n} lần",
-    "moKhoaTen": "Mở khoá khẩn"
+    "moKhoaTen": "Mở khoá khẩn",
+    "daNopSo": "trong {n} học sinh đã nộp phiếu"
   },
   "congTab": {
     "label": "Các mục",

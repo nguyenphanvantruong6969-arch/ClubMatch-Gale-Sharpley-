@@ -644,6 +644,10 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     room (admin term page; student pages from 75rem, in the free space beside the column, so nothing shifts), horizontal otherwise. On narrow screens the line is left
     out of the open registration form, which already says its step and deadline. Counts such as "12/36 đã nộp" stay as numbers.
 
+20. **A number that matters is seen, then read** (NM2, NM3; Truong, 2026-12-30: "nội dung tôi đóng khung có thể được visualize tốt hơn"). The one or two figures a page is
+    about are large, with a bar that spans the column; the words follow the figure. Bars next to each other share one scale. Every bar has its value in text. No icon is
+    repeated down a list of the same kind of thing. A table sorted by a figure lets the reader flip the order from the column name (`aria-sort`).
+
 ### The laws to follow (PX27)
 Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).
 A page passes when every check of the laws that touch it passes. **Evidence** says how far to trust the law: strong, mixed, or standard (an accessibility

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-30 — NM2, NM3 (web): trang Gợi ý chỉ tiêu và trang quản trị trường đọc bằng hình
+- **NM2, Gợi ý chỉ tiêu.** Kết quả chung hiện bằng hình ngay đầu trang (thanh nguyện vọng 1, ô từng lượt, hai thanh tốt hơn và kém hơn cùng thang đo). Mỗi bước là một
+  hàng: bên bớt chỗ, số chỗ chuyển, bên thêm chỗ; bấm một lần thấy cả lý do, số liệu và ai đổi. Mọi bước đều hiện (trước đây gấp từ bước 6, thành gấp trong gấp).
+  Câu lạc bộ thiếu hay thừa chỗ có thanh với vạch chỗ hiện có và chỗ đề xuất. Tự thử, bảng số chỗ và cách tính là ba hàng ở cuối. Bỏ câu tổng kết lặp lại số đầu trang.
+- **NM3, trang quản trị trường (Truong khoanh trên ảnh).** Bỏ tiêu đề năm bước (còn cho trình đọc màn hình), dòng tiến độ, chú thích bảng và ba hình lịch giống nhau.
+  Phiếu đã nộp là số lớn với thanh; việc còn lại là các hàng có số. Bảng theo lớp có thanh dài hơn và xếp được theo "Tỉ lệ" hai chiều, tính cả các lớp đang gấp.
+- Tệp: `web/src/components/phan_bo/GoiYChiTieu.tsx`, `web/src/components/truong/BangLop.tsx` (mới), `web/src/app/[locale]/a/[org]/page.tsx`, `web/src/app/globals.css`,
+  `web/messages/{vi,en}.json`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Test: `web/tests/nm2_goi_y_va_quan_tri.test.ts` (mới), `ct2_trang`, `gg1_a` theo cách bày mới.
+
 ## 2026-12-30 — NM1 (web): nền xám trung tính, nút màu mực, đất nung chỉ còn ở logo
 
 - Truong: "màu đất nung của chúng ta nhìn hơi AI", chọn phương án C trong bốn bảng màu dựng trên trang thật. Nền `#f6f6f5`, chữ, nút và liên kết `#1d1d1c`; giao diện Đêm đổi theo.
