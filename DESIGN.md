@@ -301,14 +301,15 @@ figures instead (not met yet: section 7, rule 7).
 Flat by default; depth comes from tonal layers (canvas, containers, sheet), not shadows.
 
 ### Shadow Vocabulary
-- **Lift** (`box-shadow: 0 1px 2px oklch(0.235 0.014 55 / 0.08), 0 8px 24px oklch(0.235 0.014 55 / 0.10)`): only
-  a club tile while it is being dragged, and popovers/menus.
+- **Lift** (`box-shadow: 0 4px 12px oklch(0 0 0 / 0.08)`): floating things only:
+  the top bar, popovers and menus, dialogs, bars stuck to the screen edge, and a club tile while it is being dragged.
 - **Fact box** (`--shadow-hop`, one faint 1px layer since NH1; with the `--vien-hop` ink edge; the control outline in dark): only fact boxes (`HopDuKien`) and the
   registration status line. The deadline line has no box.
-- **Sheet** (`box-shadow: 0 -1px 0 oklch(0.885 0.012 70), 0 -8px 24px oklch(0.235 0.014 55 / 0.06)`): the sticky
+- **Sheet** (`box-shadow: 0 -1px 0 var(--c-outline-variant), 0 -4px 12px oklch(0 0 0 / 0.08)`): the sticky
   bottom action bar on phones.
 
 ### Named Rules
+- **One strength (DN2, Truong, 2026-12-30).** Every light-theme shadow is black at 8 %. Dark keeps stronger shadows, because 8 % cannot be seen there.
 - **Shadow Means Moving or Floating.** Nothing at rest has a shadow, except the fact box above (Truong, 2026-12-28: flat grey boxes look too plain). Blur belongs to the materials below and nothing else.
 
 ### Materials (VL1)

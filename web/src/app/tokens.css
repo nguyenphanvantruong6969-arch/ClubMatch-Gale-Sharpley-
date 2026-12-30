@@ -145,10 +145,9 @@
   --r-md: 4px;
   --r-pill: 999px;  /* chỉ cho hình tròn thật và thanh tiến độ, không cho nhãn hay nút */
   --tap: 48px;
-  --shadow-lift: 0 1px 2px oklch(0.2252 0.0019 106.5 / 0.08), 0 8px 24px oklch(0.2252 0.0019 106.5 / 0.10);
-  --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0.2252 0.0019 106.5 / 0.06);
-  --shadow-dau: 0 4px 12px oklch(0 0 0 / 0.08);   /* DN2: bóng nhẹ một lớp của thanh đầu trang (Truong thử mức 8%) */
-  --shadow-hop: 0 1px 2px oklch(0.2252 0.0019 106.5 / 0.05);   /* hộp dữ kiện và đồng hồ tới hạn */
+  --shadow-lift: 0 4px 12px oklch(0 0 0 / 0.08);   /* DN2 (Truong, 2026-12-30): mọi bóng ở giao diện sáng là đen 8% */
+  --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -4px 12px oklch(0 0 0 / 0.08);
+  --shadow-hop: 0 1px 2px oklch(0 0 0 / 0.08);   /* hộp dữ kiện và đồng hồ tới hạn */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --t-fast: 150ms;
   --t-base: 200ms;
@@ -223,7 +222,6 @@
   --press-dam:      oklch(0 0 0 / 0.20);   /* nút đầy ban đêm nền sáng nên tối đi khi bấm */
   --shadow-lift: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.5);
   --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0 0 0 / 0.4);
-  --shadow-dau: var(--shadow-lift);   /* đêm: bóng 8% không thấy được nên giữ bóng cũ */
   --vien-hop:       var(--c-outline);   /* nền tối: viền trắng tinh quá gắt */
   --shadow-hop: 0 1px 2px oklch(0 0 0 / 0.3), 0 3px 8px oklch(0 0 0 / 0.25);
 }
