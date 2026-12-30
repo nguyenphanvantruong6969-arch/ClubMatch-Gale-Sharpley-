@@ -1015,8 +1015,8 @@
         "luu": "Lưu giới thiệu",
         "ngan": "Giới thiệu"
       },
-      "nghiBuoi": "Nghỉ buổi {ngay}",
-      "truongNghiBuoi": "Nhà trường cho nghỉ buổi {ngay}",
+      "nghiBuoi": "Nghỉ ngày {ngay}",
+      "truongNghiBuoi": "Trường nghỉ ngày {ngay}",
       "chuaCoMoTa": "Chờ ban quản lý trường gán câu lạc bộ.",
       "lichViDu": "Ví dụ: 15:30 đến 17:00"
     },

@@ -3,6 +3,7 @@
 ## 2026-12-30 — NT3 (web): trang giáo viên căn giữa, bỏ chữ phụ
 
 - Bỏ dòng số học sinh và số buổi, dòng không có cảnh báo, câu đang sinh hoạt. Cảnh báo vẫn hiện khi có việc cần xem. Trên điện thoại khối câu lạc bộ căn giữa.
+- Dòng báo nghỉ ghi "ngày {ngay}" thay cho "buổi {ngay}" ("buổi 1/1" đọc thành một trên một buổi).
 - Tệp: web/src/components/giao_vien/TrangGiaoVienView.tsx, web/src/app/globals.css, web/messages. Test: web/tests/gv1_trang_giao_vien.test.ts.
 
 ## 2026-12-30 — NT2 (web): ít nút hơn, mọi nút một cỡ
