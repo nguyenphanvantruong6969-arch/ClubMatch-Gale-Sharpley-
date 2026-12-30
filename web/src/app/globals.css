@@ -785,6 +785,8 @@
   .dd-clb .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: start; }
   .dd-clb strong a, .dd-clb .gv-can { color: var(--text); }
   .dd-clb .link-btn { color: var(--text-2); }
+  /* `.ten-phu` đứng sau đặt display: block, làm hai số liệu dính nhau: giữ flex ở đây. */
+  .dd-clb .list-row .gv-so { display: flex; }
   .gv-so .gv-can { color: var(--text); }
   .gv-phieu dt { color: var(--text-2); font-size: var(--fs-label); }
   .gv-phieu dd { margin: 0; overflow-wrap: anywhere; }
