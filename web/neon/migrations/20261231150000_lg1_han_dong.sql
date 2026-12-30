@@ -3,7 +3,9 @@
 create or replace function app.con_han_dang_ky(p_term uuid) returns boolean
 language sql stable security definer set search_path = ''
 as $$
-  select coalesce((select t.closes_at is null or t.closes_at > now() from public.term t where t.id = p_term), true)
+  -- Chi tra loi cho nguoi cua truong do (BM2: khong lo du mot bit sang truong khac); nguoi ngoai nhan false.
+  select coalesce((select t.closes_at is null or t.closes_at > now() from public.term t
+                    where t.id = p_term and public.has_role(t.org_id, array['school_admin', 'student'])), false)
 $$;
 revoke all on function app.con_han_dang_ky(uuid) from public;
 grant execute on function app.con_han_dang_ky(uuid) to authenticated, service_role;
