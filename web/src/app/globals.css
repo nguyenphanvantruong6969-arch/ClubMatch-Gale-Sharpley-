@@ -869,7 +869,7 @@
   @media (max-width: 39.99rem) { .gv-loi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .gv-lk a.cham { color: var(--text-2); } /* PC1: liên kết phụ để chữ mờ, «Điểm danh» nổi lên */
   /* CHU1 đợt 3: tên câu lạc bộ dùng hết bề ngang, số liệu và liên kết xếp dọc khi chữ phóng to. */
-  @container (max-width: 16rem) { .gv-hang { grid-template-columns: minmax(0, 1fr); } .gv-hang > .gv-chinh { grid-column: 1; justify-self: start; } }
+  @container (max-width: 28rem) { .gv-hang { grid-template-columns: minmax(0, 1fr); } .gv-hang > .gv-chinh { grid-column: 1; justify-self: start; } }
   @container (max-width: 13.5rem) { .gv-loi { grid-template-columns: minmax(0, 1fr); } }
   /* Liên kết và phiếu đang gấp chung một hàng; phiếu mở thì xuống hàng riêng. Phiếu ít dùng nên chữ nhẹ. */
   .gv-cuoi { display: flex; flex-wrap: wrap; column-gap: var(--s-md); align-items: center; }
