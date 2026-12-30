@@ -85,10 +85,10 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           {c.hocSinh.length === 0 ? <p>{t.giu("clbTrong")}</p> : (
             <div className="table-wrap" tabIndex={0}>
               <table className="progress-table">
-                <thead><tr><th scope="col">{t.giu("cot.stt")}</th><th scope="col">{t.giu("cot.ten")}</th><th scope="col">{t.giu("cot.ma")}</th><th scope="col">{t.giu("cot.lop")}</th><th scope="col">{t.giu("cot.kyTen")}</th></tr></thead>
+                <thead><tr><th scope="col">{t.giu("cot.stt")}</th><th scope="col">{t.giu("cot.ten")}</th><th scope="col" className="an-hep">{t.giu("cot.ma")}</th><th scope="col" className="an-hep">{t.giu("cot.lop")}</th><th scope="col" className="an-hep">{t.giu("cot.kyTen")}</th></tr></thead>
                 <tbody>
                   {c.hocSinh.map((h, j) => (
-                    <tr key={`${h.k}-${h.day_id}`}><td>{j + 1}</td><td>{h.ten || t.giu("khongTen")}</td><td>{h.ma}</td><td>{h.lop}</td><td /></tr>
+                    <tr key={`${h.k}-${h.day_id}`}><td>{j + 1}</td><td>{h.ten || t.giu("khongTen")}<span className="ten-phu chi-hep">{[h.lop, h.ma].filter(Boolean).join(", ")}</span></td><td className="an-hep">{h.ma}</td><td className="an-hep">{h.lop}</td><td className="an-hep" /></tr>
                   ))}
                 </tbody>
               </table>
@@ -100,14 +100,14 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           <h2 id={`l-${i}`}>{l.lop || t.giu("khongLop")}</h2>
           <p className="muted">{t.ghep((t) => `${d.term.name}, ${t("soEm", { n: l.dong.length })}`)}</p>
           <div className="table-wrap" tabIndex={0}>
-            <table className="progress-table">
+            <table className="progress-table bang-lop">
               <thead>
-                <tr><th scope="col">{t.giu("cot.stt")}</th><th scope="col">{t.giu("cot.ten")}</th><th scope="col">{t.giu("cot.ma")}</th>
+                <tr><th scope="col">{t.giu("cot.stt")}</th><th scope="col">{t.giu("cot.ten")}</th><th scope="col" className="an-hep">{t.giu("cot.ma")}</th>
                   {d.buoi.map((b) => <th key={b.id} scope="col">{b.label}</th>)}</tr>
               </thead>
               <tbody>
                 {l.dong.map((x, j) => (
-                  <tr key={`${x.ma}-${j}`}><td>{j + 1}</td><td>{x.ten || t.giu("khongTen")}</td><td>{x.ma}</td>
+                  <tr key={`${x.ma}-${j}`}><td>{j + 1}</td><td>{x.ten || t.giu("khongTen")}<span className="ten-phu chi-hep">{x.ma}</span></td><td className="an-hep">{x.ma}</td>
                     {x.clb.map((c, m) => <td key={m}>{c ?? <span className="muted">{t.giu("chuaCoCho")}</span>}</td>)}</tr>
                 ))}
               </tbody>

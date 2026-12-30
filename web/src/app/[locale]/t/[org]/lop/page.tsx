@@ -98,13 +98,13 @@ export default async function Page({ params, searchParams }: {
                 ) : (
                   <div className="table-wrap" tabIndex={0}>
                     <table>
-                      <thead><tr><th>{t.giu("cotLop")}</th><th>{t.giu("cotTen")}</th><th>{t.giu("cotMa")}</th><th>{t.giu("cotTrangThai")}</th></tr></thead>
+                      <thead><tr><th className="an-hep">{t.giu("cotLop")}</th><th>{t.giu("cotTen")}</th><th className="an-hep">{t.giu("cotMa")}</th><th>{t.giu("cotTrangThai")}</th></tr></thead>
                       <tbody>
                         {hienThi.map((h, i) => (
                           <tr key={`${h.ma}-${i}`}>
-                            <td>{h.lop || t.giu("chuaXepLop")}</td>
-                            <td>{h.ten || "?"}</td>
-                            <td>{h.ma}</td>
+                            <td className="an-hep">{h.lop || t.giu("chuaXepLop")}</td>
+                            <td>{h.ten || "?"}<span className="ten-phu chi-hep">{t.ghep((t) => [h.lop || t("chuaXepLop"), h.ma].filter(Boolean).join(", "))}</span></td>
+                            <td className="an-hep">{h.ma}</td>
                             <td>{t.ghep((t, l) => `${t(`trangThai.${h.trang_thai}`)}${h.luc ? `, ${ngay(h.luc, l)}` : ""}`)}</td>
                           </tr>
                         ))}

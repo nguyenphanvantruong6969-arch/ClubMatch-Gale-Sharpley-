@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 — LG13, LG14 (web): tối ưu không gian, thanh bên gấp được (không thêm chữ nào)
+
+- LG13, điện thoại: tên học sinh và tên câu lạc bộ được phần rộng nhất của hàng; mã, lớp và số liệu phụ nằm ngay dưới tên thay vì chiếm cột riêng (danh sách xếp, lớp chủ nhiệm, kết quả thử thách, đổi chỗ, danh sách chờ). Bản in vẫn đủ cột. Lý do đổi chỗ nằm một hàng riêng, đủ bề ngang.
+- LG13, điện thoại: "Từ chối" và "Đổi giáo viên" đứng cuối hàng thay vì chiếm một dòng; chọn biểu tượng mỗi câu lạc bộ một hàng; tiến độ lớp có câu trạng thái ở hàng dưới từ khung 30rem trở xuống (trước là 19rem).
+- LG14: thanh bên của cổng quản trị (từ 72rem) gấp còn cột hình, nội dung rộng thêm 176 px. Trạng thái giữ khi đi giữa các trang và khi đổi ngôn ngữ, tải lại trang thì mở ra. Không thêm cookie.
+- Sửa: email dài ở hàng chờ duyệt tràn màn hình khi phóng chữ 150 % và 200 %.
+- Tệp: `web/src/components/trang/{KhungBen (mới),KhungCong}.tsx`, `MucQuanTri.tsx`, `danh_sach/DanhSachXepView.tsx`, `app/[locale]/{a,t}`, `globals.css`, khung chờ (`KhungCho.css`, `lib/giao_dien/hinh_trang.ts` sinh lại), `scripts/kiem-trang-cong.mjs`, `DESIGN.md`.
+- Kiểm thử: `web/tests/lg13_khong_gian.test.ts` (mới), `chu1_phong_chu` theo ngưỡng 30rem, bước gấp và mở thanh bên trong `kiem-trang-cong.mjs`.
+
 ## 2026-12-30 — LG11, LG12 (web): bớt lần bấm, bớt lần chờ (không thêm chữ nào)
 
 - Phiếu đăng ký còn hai bước (chọn, xếp) thay cho ba. "Nộp phiếu" nằm ngay ở bước xếp. Phiếu đã nộp mở ra là thấy phiếu, có "Sửa buổi này".

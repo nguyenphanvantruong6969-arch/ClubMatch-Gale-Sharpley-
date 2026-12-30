@@ -6,6 +6,7 @@ import CanhPhienKhiDaVao from "@/components/CanhPhienKhiDaVao";
 import ChuongThongBao from "@/components/thong_bao/ChuongThongBao";
 import { chanChuaDongY } from "@/lib/dong_y/chan";
 import DangTai from "./DangTai";
+import KhungBen from "./KhungBen";
 
 /** Chỗ của chuông, cùng chiều cao với thanh thật, để trang không nhảy xuống khi số thông báo về. */
 const ChoChuong = () => <div className="bell-bar no-print" aria-hidden="true"><div className="wrap"><span className="bell-link" /></div></div>;
@@ -35,16 +36,13 @@ export default function KhungCong({ locale, cong, khoa, ben, children }: { local
   if (!ben) return than;
   // BT3: cổng có nhiều mục thì màn rộng có thanh bên; chuông nằm trong thanh bên thay cho dòng riêng.
   return (
-    <div className="khung-cong">
-      <div className="khung-ben no-print">
-        {ben}
-        <Suspense fallback={<ChoChuong />}>
-          <DaDongY locale={locale as Locale}>
-            <Suspense fallback={<ChoChuong />}><ChuongThongBao locale={locale} /></Suspense>
-          </DaDongY>
-        </Suspense>
-      </div>
-      <div className="khung-noi">{than}</div>
-    </div>
+    <KhungBen ben={<>
+      {ben}
+      <Suspense fallback={<ChoChuong />}>
+        <DaDongY locale={locale as Locale}>
+          <Suspense fallback={<ChoChuong />}><ChuongThongBao locale={locale} /></Suspense>
+        </DaDongY>
+      </Suspense>
+    </>}>{than}</KhungBen>
   );
 }

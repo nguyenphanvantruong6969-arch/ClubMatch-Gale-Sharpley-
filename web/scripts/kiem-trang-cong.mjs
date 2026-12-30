@@ -169,6 +169,18 @@ async function bangTrinhDuyet() {
         } else {
           can(await ben.locator('a[aria-current="page"]').count() === 1 && await d3.p.locator("main .tab-cong").first().isHidden().catch(() => true),
             `[${ten}] ${duong}: thanh bên có đúng một mục đang xem, không lặp thanh mục`);
+          // LG14: gấp còn cột hình, phần nội dung rộng ra đúng bằng chỗ vừa nhả; mục đang xem và tên mục cho trình đọc màn hình còn nguyên.
+          const nut = d3.p.locator(".ben-nut");
+          const noi = () => d3.p.locator(".khung-noi").evaluate((e) => Math.round(e.getBoundingClientRect().width));
+          const truoc = await noi();
+          await nut.click();
+          const sau = await noi();
+          can(await nut.getAttribute("aria-expanded") === "false" && sau - truoc >= 150 && await tran(d3.p) <= 0
+            && await ben.locator('a[aria-current="page"]').count() === 1 && await ben.locator("a").evaluateAll((a) => a.every((x) => x.textContent.trim() && x.getBoundingClientRect().width >= 44 && x.getBoundingClientRect().height >= 44)),
+          `[${ten}] ${duong}: gấp thanh bên thì nội dung rộng thêm ${sau - truoc}px, mọi mục còn tên và đủ chỗ bấm`);
+          await d3.chup(`${t}-gap`);
+          await nut.click();
+          can(await nut.getAttribute("aria-expanded") === "true" && await noi() === truoc, `[${ten}] ${duong}: mở lại thanh bên về đúng như cũ`);
         }
       }
       await d3.xong();

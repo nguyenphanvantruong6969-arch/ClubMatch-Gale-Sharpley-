@@ -95,7 +95,7 @@ export default async function Page({ params, searchParams }: {
                 {danhSachCho.length > 1 && <ChonHet form="duyet-cho" nhan="cho" />}
                 <h2 id="cho">{t.giu("choTitle", { n: danhSachCho.length })}</h2>
               </div>
-              <ul className="list-rows">
+              <ul className="list-rows cho-ds">
                 {danhSachCho.map((c) => (
                   <li key={c.id} className="list-row">
                     <label className="check">

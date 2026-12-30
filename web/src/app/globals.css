@@ -249,7 +249,7 @@
   .nav-muc[aria-current] .hinh-di { color: var(--action); }
   .khung-ben { display: none; }
   /* Tên mục được xuống dòng, không bao giờ đẩy thanh bên sinh ra thanh cuộn ngang. */
-  .muc-qt .chu-co-dinh { justify-items: start; min-inline-size: 0; }
+  nav.muc-qt .nav-muc > .chu-co-dinh { justify-items: start; text-align: start; min-inline-size: 0; }
   .muc-qt .chu-co-dinh > * { white-space: normal; }
   /* Điều quan trọng trong một hàng (thứ, ngày, hạn) đậm hơn phần còn lại. */
   .nhan-manh, .portal .nhan-manh, .portal .han { font-weight: 700; color: var(--text); }
@@ -264,6 +264,16 @@
     .khung-noi .page.portal:not(:has(.hai-cot)) { max-inline-size: 64rem; margin-inline: 0; }
     .khung-ben .bell-bar .wrap { justify-content: flex-start; padding-inline: 0; }
     .khung-noi { min-inline-size: 0; }
+    /* LG14: gấp còn cột hình rộng bằng một ô bấm. Chữ vẫn nằm trong trang cho trình đọc màn hình; tên nhóm thành vạch mảnh. */
+    .ben-muc { display: grid; gap: var(--s-sm); }
+    .ben-nut { display: grid; place-items: center; inline-size: var(--tap); block-size: var(--tap); padding: 0; color: var(--text-2); background: none; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+    .ben-nut:hover { color: var(--text); background: var(--surface-2); }
+    .ben-gap { grid-template-columns: var(--tap) minmax(0, 1fr); }
+    .ben-gap .nav-muc { justify-content: center; padding-inline: 0; }
+    .ben-gap :is(.nav-muc > .chu-co-dinh, .muc-ten, .khung-ben .bell-link > span:not(.bell-count)) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ben-gap .muc-nhom + .muc-nhom { margin-block-start: 0; padding-block-start: var(--s-xs); border-block-start: 1px solid var(--border); }
+    .ben-gap .khung-ben .bell-link { position: relative; justify-content: center; inline-size: var(--tap); padding-inline: 0; }
+    .ben-gap .khung-ben .bell-count { position: absolute; inset-block-start: 0; inset-inline-end: 0; min-inline-size: 1.25rem; padding-inline: 0.2rem; line-height: 1.25rem; }
     .khung-noi .bell-bar, .khung-noi .tab-cong, .khung-cong .co-thanh-ben { display: none; }
   }
 
@@ -528,8 +538,8 @@
   .section-head { display: flex; flex-wrap: wrap; gap: var(--s-sm); justify-content: space-between; align-items: center; }
   .class-progress { container-type: inline-size; list-style: none; padding: 0; display: grid; gap: var(--s-xs); margin-block: var(--s-md); }
   .class-progress li { display: grid; grid-template-columns: minmax(5rem, auto) minmax(8rem, 16rem) 1fr; gap: var(--s-sm); align-items: center; }
-  /* rem trong @container đi theo cỡ chữ người dùng chọn: 360px ở cỡ thường vẫn ba cột, phóng 130 % thì câu trạng thái xuống hàng dưới. */
-  @container (max-width: 19rem) { .class-progress li { grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); } .class-progress li > :last-child { grid-column: 1 / -1; } }
+  /* LG13: khung hẹp thì câu trạng thái nằm hàng dưới, đủ bề ngang, không bị ép thành cột sáu dòng. rem trong @container đi theo cỡ chữ người dùng chọn. */
+  @container (max-width: 30rem) { .class-progress li { grid-template-columns: minmax(5rem, auto) minmax(0, 1fr); } .class-progress li > :last-child { grid-column: 1 / -1; } }
   .class-progress .class-name { font-weight: 600; }
   .class-progress meter { inline-size: 100%; block-size: 0.75rem; }
   /* B2: chuông thông báo + hộp thông báo */
@@ -555,8 +565,18 @@
   .check { display: flex; gap: var(--s-xs); align-items: flex-start; }
   .check input { margin-block-start: 0.3rem; inline-size: 1.1rem; block-size: 1.1rem; flex: none; }
   /* LG11: ô đánh dấu cả danh sách đứng thẳng cột với ô của từng hàng. */
-  .cho-dau { align-items: center; margin-block-end: var(--s-sm); }
-  .cho-dau > :is(input, h2) { margin-block: 0; }
+  .check > :not(input) { min-inline-size: 0; overflow-wrap: anywhere; }
+  .cho-dau { align-items: flex-start; margin-block-end: var(--s-sm); }
+  .portal .cho-dau > h2 { margin-block: 0; }
+  .cho-dau > input { margin-block-start: 0.45rem; }
+  /* LG13: "Từ chối" đứng cuối hàng thay vì chiếm một dòng riêng; chữ phóng to thì tự xuống dòng. */
+  .cho-ds { container-type: inline-size; }
+  @container (min-width: 17rem) {
+    .cho-ds > .list-row { position: relative; }
+    .cho-ds > .list-row > .row-actions { position: absolute; inset-block-start: -0.2rem; inset-inline-end: 0; }
+    .cho-ds > .list-row > .check { flex: 1; }
+    .cho-ds > .list-row strong { display: inline-block; padding-inline-end: 5.5rem; }
+  }
   .draft-date { color: var(--text-2); }
 
   /* ---------- Demo ---------- */
@@ -1197,6 +1217,28 @@
   .clb-hang > div { display: flex; flex-wrap: wrap; gap: var(--s-2xs) var(--s-sm); align-items: center; min-inline-size: 0; }
   .clb-hang > div:first-child, .clb-hang > .gy-mo[open], .clb-hang > .gy-nhu-cau { flex-basis: 100%; }
   .clb-hang > div:empty { display: none; }
+  /* LG13: khung hẹp thì "Đổi giáo viên" đứng cuối hàng, cạnh thứ và tên giáo viên, không chiếm một dòng riêng. */
+  .clb-ds { container-type: inline-size; }
+  @media (max-width: 63.99rem) {
+  @container (max-width: 39.99rem) and (min-width: 17rem) {
+    .clb-ds > .clb-hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .clb-ds > .clb-hang > * { grid-column: 1 / -1; }
+    .clb-ds > .clb-hang > div:nth-child(2), .clb-ds > .clb-hang > div:nth-child(3) { grid-column: 1; }
+    .clb-ds > .clb-hang > .gy-mo:not([open]) { grid-area: 2 / 2 / span 2; }
+  }
+  }
+  /* LG13: điện thoại: chủ đề mỗi câu lạc bộ một hàng, tên bên trái, ô chọn thẳng cột bên phải; nhãn "Chưa lưu" chỉ chiếm chỗ khi có. */
+  @media (max-width: 40rem) {
+    .cd-luoi { container-type: inline-size; gap: 0; }
+    .cd-the { padding: var(--s-xs) 0; background: none; border: 0; border-block-start: 1px solid var(--border); border-radius: 0; }
+    @container (min-width: 17rem) {
+      .cd-the { flex-flow: row wrap; align-items: center; gap: var(--s-2xs) var(--s-sm); }
+      .cd-the > .cd-dau { flex: 1 1 auto; }
+      .cd-the > select { flex: 0 0 9.5rem; inline-size: 9.5rem; margin-inline-start: auto; }
+      .cd-the > .chip { flex: 0 0 9.5rem; margin: 0 0 0 calc(100% - 9.5rem); }
+      .cd-the > .cd-an { display: none; }
+    }
+  }
   @media (min-width: 64rem) {
     .clb-hang { display: grid; grid-template-columns: minmax(0, 2fr) 10rem minmax(0, 1.5fr) 12rem 10rem; }
     .clb-hang > div:empty { display: block; }
@@ -1222,6 +1264,11 @@
   /* GG2: khung hẹp thì số liệu phụ nằm dưới tên, bảng không phải cuộn ngang. */
   .table-wrap .chi-hep, .table-wrap .dong-phu > td > .chi-hep { display: none; }
   @media (max-width: 40rem) { .table-wrap :is(th, td).an-hep { display: none; } .table-wrap .chi-hep, .table-wrap .dong-phu > td > .chi-hep { display: block; } .bang-gon.bang-ten tbody th { min-inline-size: 0; } }
+  /* LG13: tên người và tên câu lạc bộ được phần rộng nhất của hàng; mã và lớp nằm ngay dưới tên. */
+  @media (max-width: 40rem) { .table-wrap :is(th, td):has(> .chi-hep) { inline-size: 50%; } .table-wrap .an-hep:first-child + * { padding-inline-start: var(--s-xs); } .table-wrap .bang-lop :is(th, td):has(> .chi-hep) { inline-size: 38%; } }
+  /* LG13: hàng phụ chỉ có ở khung hẹp. */
+  .table-wrap .hang-hep { display: none; }
+  @media (max-width: 40rem) { .table-wrap .hang-hep { display: table-row; } .table-wrap .hang-hep > td { padding-inline: var(--s-xs); color: var(--text-2); font-size: var(--fs-label); overflow-wrap: anywhere; } .table-wrap .co-phu-hep > * { border-block-end: 0; } }
   .bang-gon td .btn { min-inline-size: 9rem; }
   .bang-gon .cot-so .btn { white-space: normal; }
   .hang-gap-than { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); padding-block: var(--s-xs) var(--s-md); }
@@ -1241,7 +1288,7 @@
   .bang-du.bang-dd thead th:last-child { min-inline-size: 0; }
   .ten-phu { display: block; color: var(--text-2); font-weight: 400; font-size: var(--fs-label); }
   .table-wrap thead th { font-size: var(--fs-label); }
-  @media (max-width: 30rem) { .bang-dd th:not(:first-child), .bang-dd td { inline-size: 3.5rem; padding-inline: 0; } }
+  @media (max-width: 30rem) { .bang-dd th:not(:first-child), .bang-dd td { inline-size: 3.25rem; padding-inline: 0; } .bang-dd tbody th { padding-inline-end: var(--s-2xs); } }
   /* Bảng theo ngày ở khung hẹp: mở ra thấy buổi mới nhất (mép phải), cột tên đứng yên, kéo sang trái xem buổi cũ. */
   .table-wrap.cuon-cuoi { direction: rtl; }
   .cuon-cuoi > table { direction: ltr; }
@@ -1473,6 +1520,7 @@
 }
 
 /* PM2: tình trạng đứng cuối hàng thì chữ kết thúc đúng mép cuối, kể cả trong chỗ chừa cho ngôn ngữ kia. Ngoài @layer để thắng luật canh giữa của giu_cho.css. */
+@media (max-width: 63.99rem) { .clb-hang > div:nth-child(4) > .chip:not(.chip-ok, .chip-draw) > chu-n { justify-items: start; text-align: start; } }
 @media (min-width: 64rem) { .clb-hang > div:nth-child(4) > .chip:not(.chip-ok, .chip-draw) > chu-n { justify-items: end; text-align: end; } }
 
 /* NF2: nội dung thông báo CLB giữ xuống dòng của người viết */

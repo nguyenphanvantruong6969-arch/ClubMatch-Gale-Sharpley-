@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ngayGio } from "@/i18n/ngay_gio";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
@@ -148,22 +149,24 @@ export default async function Page({ params, searchParams }: {
             <caption className="visually-hidden">{t.giu("doiTay.daDoi")}</caption>
             <thead>
               <tr>
-                <th scope="col">{t.giu("doiTay.cot.luc")}</th>
+                <th scope="col" className="an-hep">{t.giu("doiTay.cot.luc")}</th>
                 <th scope="col">{t.giu("doiTay.cot.hocSinh")}</th>
-                <th scope="col">{t.giu("doiTay.cot.buoi")}</th>
+                <th scope="col" className="an-hep">{t.giu("doiTay.cot.buoi")}</th>
                 <th scope="col">{t.giu("doiTay.cot.clbMoi")}</th>
-                <th scope="col">{t.giu("doiTay.cot.lyDo")}</th>
+                <th scope="col" className="an-hep">{t.giu("doiTay.cot.lyDo")}</th>
               </tr>
             </thead>
             <tbody>
               {d.da_doi.map((x) => (
-                <tr key={x.id}>
-                  <td>{fmt.giu(x.at)}</td>
-                  <td>{tenHs.get(x.membership_id) ?? "—"}</td>
-                  <td>{tenBuoi.get(x.day_id) ?? ""}</td>
+                <Fragment key={x.id}><tr className="co-phu-hep">
+                  <td className="an-hep">{fmt.giu(x.at)}</td>
+                  <td>{tenHs.get(x.membership_id) ?? "—"}<span className="ten-phu chi-hep">{tenBuoi.get(x.day_id) ?? ""}</span></td>
+                  <td className="an-hep">{tenBuoi.get(x.day_id) ?? ""}</td>
                   <td>{t.ghep((t) => `${x.club_id ? (tenClb.get(x.club_id) ?? "") : t("doiTay.daBo")}${x.vuot_suc_chua ? `, ${t("doiTay.daVuot")}` : ""}`)}</td>
-                  <td>{x.ly_do}{x.appeal_id ? <span className="muted">{t.ghep((t) => `, ${t("doiTay.coDon")}`)}</span> : null}</td>
+                  <td className="an-hep">{x.ly_do}{x.appeal_id ? <span className="muted">{t.ghep((t) => `, ${t("doiTay.coDon")}`)}</span> : null}</td>
                 </tr>
+                {/* LG13: điện thoại: lý do là câu dài nên nằm một hàng riêng, đủ bề ngang. */}
+                <tr className="hang-hep"><td colSpan={2}>{fmt.giu(x.at)}<br />{x.ly_do}{x.appeal_id ? t.ghep((t) => `, ${t("doiTay.coDon")}`) : null}</td></tr></Fragment>
               ))}
             </tbody>
           </table>

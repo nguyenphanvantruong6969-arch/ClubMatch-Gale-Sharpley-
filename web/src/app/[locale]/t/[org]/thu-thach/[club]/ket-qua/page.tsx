@@ -91,11 +91,11 @@ export default async function Page({ params, searchParams }: {
         <p>{t.ghep((t) => (["GRADED", "BELOW_PASS", "NOT_ATTEMPTED", "IN_PROGRESS", "PENDING"] as const).map((s) => `${t(`trangThai.${s}`)} ${dem(s)}`).join(", "))}</p>
         <div className="table-wrap" tabIndex={0}>
           <table>
-            <thead><tr><th>{t.giu("kq.ma")}</th><th>{t.giu("kq.ten")}</th><th>{t.giu("kq.lop")}</th><th className="cot-so">{t.giu("kq.diem")}</th><th>{t.giu("kq.trangThai")}</th></tr></thead>
+            <thead><tr><th className="an-hep">{t.giu("kq.ma")}</th><th>{t.giu("kq.ten")}</th><th className="an-hep">{t.giu("kq.lop")}</th><th className="cot-so">{t.giu("kq.diem")}</th><th>{t.giu("kq.trangThai")}</th></tr></thead>
             <tbody>
               {dong.map((x, i) => (
                 <tr key={x.membership_id ?? i}>
-                  <td>{x.student_code ?? ""}</td><td>{x.full_name}</td><td>{x.class_name ?? ""}</td>
+                  <td className="an-hep">{x.student_code ?? ""}</td><td>{x.full_name}<span className="ten-phu chi-hep">{[x.class_name, x.student_code].filter(Boolean).join(", ")}</span></td><td className="an-hep">{x.class_name ?? ""}</td>
                   <td className="cot-so">{t.ghep((t) => `${x.final_score ?? "–"}${x.source === "import" ? ` (${t("kq.nhapTay")})` : ""}`)}</td>
                   <td>{t.giu(`trangThai.${x.status}`)}</td>
                 </tr>
