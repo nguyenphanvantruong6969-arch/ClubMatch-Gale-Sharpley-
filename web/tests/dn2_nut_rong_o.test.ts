@@ -5,6 +5,14 @@ import { describe, expect, it } from "vitest";
 
 const doc = (p: string) => readFileSync(join(__dirname, "..", p), "utf8");
 
+describe("DN2: thanh đầu trang", () => {
+  it("mục đang rê hay bấm có cùng hình viên thuốc với mục đang chọn", () => {
+    expect(doc("src/app/globals.css")).toContain(".site-header .nav-inline .nav-link { border-radius: var(--r-pill); }");
+    // Vệt trượt theo chuột: cao bằng cả mục và cũng bo viên thuốc.
+    expect(doc("src/app/motion.css")).toMatch(/\.nav-hover \{[^}]*inset-block: 0;[^}]*border-radius: var\(--r-pill\)/);
+  });
+});
+
 describe("DN2: trang một biểu mẫu", () => {
   it("nút rộng hết cột, đặt sau luật cỡ chung của NT2", () => {
     const css = doc("src/app/globals.css");

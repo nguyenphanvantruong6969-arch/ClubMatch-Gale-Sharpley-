@@ -175,7 +175,9 @@
   }
   .nav-link:hover { color: var(--text); }
   .nav-link[aria-current="page"] { color: var(--text); }
-  .site-header .nav-inline .nav-link[aria-current="page"] { background: var(--vl-o); border-radius: var(--r-pill); }
+  /* DN2: bo viên thuốc cho mọi mục, để nền lúc rê hay bấm cùng hình, cùng cỡ với mục đang chọn. */
+  .site-header .nav-inline .nav-link { border-radius: var(--r-pill); }
+  .site-header .nav-inline .nav-link[aria-current="page"] { background: var(--vl-o); }
   .site-header .account-nav .btn { border-radius: var(--r-pill); font-size: var(--fs-label); font-weight: 600; }
   .site-header :is(.theme-btn, .menu-btn) { border-radius: 50%; inline-size: var(--tap); block-size: var(--tap); padding: 0; justify-content: center; }
   .site-header .lang-switch, .site-header .lang-switch a { border-radius: var(--r-pill); }

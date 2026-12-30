@@ -3,6 +3,7 @@
 ## 2026-12-30 — DN2 (web): nút đăng nhập và đăng xuất rộng bằng ô nhập
 
 - Ở trang đăng nhập, mã cá nhân và đăng xuất, nút và hộp xác minh Cloudflare rộng bằng ô nhập. Trước đó nút rộng cố định 14,5rem nên lệch khỏi cột.
+- Thanh đầu trang: nền khi rê hoặc bấm một mục cũng là hình viên thuốc, cùng cỡ với mục đang chọn.
 - Trang đăng xuất gom hai liên kết thành một nhóm dưới một đường kẻ.
 - Tệp: `web/src/app/globals.css`, `web/src/app/[locale]/sign-out/page.tsx`, `web/src/components/SignOutForm.tsx`, `web/src/lib/auth/turnstile_widget.ts`, `DESIGN.md`. Kiểm thử: `web/tests/dn2_nut_rong_o.test.ts`, `web/tests/auth/turnstile_widget.test.ts`.
 

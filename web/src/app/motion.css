@@ -67,7 +67,7 @@
   /* AnimatedBackground: vệt chọn trượt giữa các mục điều hướng (vị trí do NavLinks đặt bằng biến CSS). */
   .nav-inline { position: relative; }
   .nav-hover {
-    display: block; position: absolute; inset-block: 0.5rem; inset-inline-start: 0; z-index: -1; border-radius: var(--r-sm); background: var(--surface-2);
+    display: block; position: absolute; inset-block: 0; inset-inline-start: 0; z-index: -1; border-radius: var(--r-pill); background: var(--surface-2);
     inline-size: var(--nh-w, 0); translate: var(--nh-x, 0) 0; opacity: var(--nh-o, 0);
     transition: translate 250ms var(--ease-out), inline-size 250ms var(--ease-out), opacity 150ms var(--ease-out);
   }
