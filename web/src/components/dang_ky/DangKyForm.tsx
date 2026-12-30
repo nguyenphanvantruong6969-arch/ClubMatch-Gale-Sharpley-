@@ -13,7 +13,7 @@ import type { Loi } from "@/lib/db/rest";
 import Button from "@/components/ui/Button";
 import ChiTietClb from "./ChiTietClb";
 import TrangThai from "@/components/ui/TrangThai";
-import DemNguoc from "./DemNguoc";
+import HanDangKy from "./HanDangKy";
 import { ghiSuKien } from "@/lib/phan_tich/su_kien";
 import { Link } from "@/i18n/navigation";
 import { ngayGioVn } from "@/lib/dang_ky/chi_tiet";
@@ -188,9 +188,9 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
             <p className={chuaGui ? "notice reg-tt-giu" : "notice notice-td reg-tt-giu"} aria-hidden="true">{chuaGui ? <TrangThai kieu="dat">{daNop}</TrangThai> : <TrangThai kieu="canh">{t.giu("chuaNopLai")}</TrangThai>}</p>
           </div>
         )}
-        <DemNguoc han={hanDong} bayDau={bayDau}>
+        <HanDangKy han={hanDong} bayDau={bayDau}>
           <p className="han">{t.ghep((t) => `${t("han", { ngay: ngayHan, gio: gioHan })}`)}</p>
-        </DemNguoc>
+        </HanDangKy>
         {trangThai !== "submitted" && <p className="notice notice-canh notice-td tt-gon"><TrangThai kieu="canh">{t.giu("chuaNop")}</TrangThai></p>}
       </div>
 

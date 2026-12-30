@@ -58,7 +58,7 @@
   body:has([data-loi-ket-qua]) .dai-ket-qua { display: none; }
   .hang-them, .ghi { display: grid; gap: var(--s-2xs); justify-items: start; }
   /* Màn rộng: tên, bốn cột dữ kiện và tỉ lệ nằm trên một dòng, cột rộng cố định nên mọi hàng thẳng nhau. */
-  @media (min-width: 60rem) {
+  @container (min-width: 52rem) {
     .hang { grid-template-columns: minmax(0, 1fr) 36rem 8rem; }
     .hang > .hang-cot { grid-area: 1 / 2; grid-template-columns: 7rem 8rem 9rem 1fr; }
     .hang-so { grid-area: 1 / 3; }

@@ -267,8 +267,8 @@ figures instead (not met yet: section 7, rule 7).
 - **Ladder (PC1, Truong 2026-12-26: «it is missing the visual hierarchy»).** Page > Section > Title > Figure > Body > Label, each step visibly different;
   `web/tests/pc1_phan_cap.test.ts` checks it. A deadline or a missed one (`.han`) is Figure size, weight 600, ink: never muted, never red. Values in rows stay regular;
   only the one that needs a decision is bold (`.gv-can`).
-- **Deadline line (HD1, NH3; Truong, 2026-12-29 approved the one-line form).** The closing time in `.han`, with the time left beside it in quiet text:
-  one sentence, largest unit only ("Còn 4 ngày."), server time, no seconds, no red, no motion. After the deadline it disappears.
+- **Deadline line (HD1, NH4; Truong, 2026-12-29).** The closing time in `.han`, with its state beside it in quiet text: "Đang mở." or "Đã đóng."
+  (server time; it flips at the deadline without a reload). No count of days left, no red, no motion.
 
 ### Named Rules
 - **Rem Only.** All font sizes in `rem` (body never below 1rem; form controls `max(1rem, 1em)` to stop iOS zoom).
@@ -378,7 +378,7 @@ no auto-submit on change.
 - Google button: white with an outline and the four-colour G. The email code button is the clay action.
 
 ### Ledger Rows in portals (QL1, QL2)
-- `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. From 60rem a row is one line: name, four fact columns of fixed
+- `HangClb` + `.hang-ds`: one row per club or term, Hairline between rows, no box. When the list itself is 52rem wide a row is one line: name, four fact columns of fixed
   width, one tabular figure at the inline end. A missing fact keeps its column empty; a missing rate is a word, never 0 %.
 - What needs attention gets its own section and says why in one sentence with the real numbers; no status chip. Healthy rows stay two lines.
 - Rules, rare admin actions and long forms sit in a native `<details>` (`.gy-mo`).
@@ -392,10 +392,14 @@ no auto-submit on change.
   announced in a polite live region ("Câu lạc bộ Robot, vị trí 2 trên 5").
 
 ### Registration list (NH3; Truong, 2026-12-29: approved the mockup built after studying Apple's pages)
-- One centred reading column (46rem). Each club is one row with a hairline under it, no box, no icon, no description, no bar: selection circle, name,
+- Every student and teacher page with tabs shares one centred reading column (46rem), so the tabs never move (NH4). Pages with two columns
+  (admin, one club's attendance) keep their width. Each club is one row with a hairline under it, no box, no icon, no description, no bar: selection circle, name,
   one meta line (type, count), and a round "i" that opens the detail dialog. The circle and "i" sit on the name line; the circle keeps its width.
 - With two or more school days, a row of day buttons sticks under the header and jumps to that day; the day being read is filled with ink (no second accent).
 - The first day's name is already on those buttons, so its heading is for screen readers only; the per-day limit stays visible.
+- **Other tabs (NH4; Truong: "làm ở mấy cái tab khác").** Lists are hairline rows: name, one plain line of facts, one action at the row end. Attendance is
+  such a list, not a table. A timed thing says its state first ("Đang mở đến…", "Đã đóng lúc…"). The read-ahead club page keeps pictures and a short
+  description, with the same round "i". A notice in a side column is a marked line without a box.
 
 ### Seat Counter
 - In the registration list (NH3): "37 chọn / 40 chỗ" inside the row's meta line, label size, tabular figures, no bar. Updates every 15 s by polling.

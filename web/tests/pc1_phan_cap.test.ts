@@ -52,7 +52,7 @@ describe("PC1: phân cấp chữ", () => {
 
   it("trang giáo viên: tên câu lạc bộ lớn hơn số liệu, số bình thường không đậm (H7); liên kết phụ là chữ mờ nên «Điểm danh» nổi lên", () => {
     expect(coCua(".gv-hang h3")).toBe("fs-title");
-    expect(luat(".gv-so dd")).not.toMatch(/font-weight|font-size/);
+    expect(luat(".gv-so")).not.toMatch(/font-weight|font-size/); // NH4: số liệu là một dòng chữ
     expect(luat(".gv-can")).toMatch(/font-weight:\s*700/);
     expect(luat(".gv-lk a.cham")).toMatch(/color:\s*var\(--text-2\)/);
     expect(luat(".footer-links a")).toMatch(/color:\s*var\(--text-2\)/);

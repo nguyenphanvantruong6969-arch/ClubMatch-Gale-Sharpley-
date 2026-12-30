@@ -780,9 +780,14 @@
   .gv-hang > h3, .gv-dau { grid-column: 1; }
   .gv-hang h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .gv-hang > .gv-chinh { grid-column: 2; }
-  .gv-so { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2xs) var(--s-md); margin: 0; font-variant-numeric: tabular-nums; }
-  .gv-so dt, .gv-phieu dt { color: var(--text-2); font-size: var(--fs-label); }
-  .gv-so dd, .gv-phieu dd { margin: 0; overflow-wrap: anywhere; }
+  .gv-so { display: flex; flex-wrap: wrap; column-gap: var(--s-md); margin: 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  /* NH4: hàng điểm danh: tên mực, "Hồ sơ" chữ mờ, luôn đứng cuối hàng. */
+  .dd-clb .list-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: start; }
+  .dd-clb strong a, .dd-clb .gv-can { color: var(--text); }
+  .dd-clb .link-btn { color: var(--text-2); }
+  .gv-so .gv-can { color: var(--text); }
+  .gv-phieu dt { color: var(--text-2); font-size: var(--fs-label); }
+  .gv-phieu dd { margin: 0; overflow-wrap: anywhere; }
   .gv-can { font-weight: 700; }
   .gv-lk { display: flex; flex-wrap: wrap; gap: 0 var(--s-sm); }
   @media (min-width: 40rem) { .gv-lk { column-gap: var(--s-md); } }
@@ -792,7 +797,6 @@
   .gv-lk a.cham { color: var(--text-2); } /* PC1: liên kết phụ để chữ mờ, «Điểm danh» nổi lên */
   /* CHU1 đợt 3: tên câu lạc bộ dùng hết bề ngang, số liệu và liên kết xếp dọc khi chữ phóng to. */
   @container (max-width: 16rem) { .gv-hang { grid-template-columns: minmax(0, 1fr); } .gv-hang > .gv-chinh { grid-column: 1; justify-self: start; } }
-  @container (max-width: 16rem) { .gv-so { grid-template-columns: minmax(0, 1fr); } }
   @container (max-width: 13.5rem) { .gv-loi { grid-template-columns: minmax(0, 1fr); } }
   /* Liên kết và phiếu đang gấp chung một hàng; phiếu mở thì xuống hàng riêng. Phiếu ít dùng nên chữ nhẹ. */
   .gv-cuoi { display: flex; flex-wrap: wrap; column-gap: var(--s-md); align-items: center; }
@@ -853,10 +857,13 @@
   /* GG1 (D): mô tả tối đa 2 dòng ở mọi khổ (đủ chữ trong «Chi tiết»); màn rộng 2 cột. */
   .xt-ds .xt-viec .xt-nut { inline-size: auto; }
   .xt-ds .xt-mo { display: -webkit-box; -webkit-line-clamp: 2; }
-  @media (min-width: 64rem) { .xt-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-xl); border-block-end: 0; } .xt-ds .xt-row { grid-template-columns: minmax(0, 1fr); align-content: space-between; } }
+  /* NH4: một cột như phiếu đăng ký; nút "i" đứng cuối hàng, ngang dòng tên; "Đánh dấu" nằm dưới. */
+  .xt-ds .xt-row { position: relative; row-gap: 0; }
+  .xt-ds .xt-chu { padding-inline-end: var(--tap); }
+  .xt-ds .xt-viec .tile-more { position: absolute; inset-inline-end: calc((1.375rem - var(--tap)) / 2); inset-block-start: var(--s-2xs); display: grid; place-items: center; min-inline-size: var(--tap); margin: 0; color: var(--text-2); text-decoration: none; }
   .xt-loc { align-items: center; min-block-size: var(--tap); }
   .xt-loc input { margin-block-start: 0; }
-  @media (min-width: 40rem) { .xt-row { grid-template-columns: minmax(0, 1fr) auto; } .xt-mo { display: block; } }
+  @media (min-width: 40rem) { .xt-mo { display: block; } }
   .inline-form { display: inline-flex; flex-wrap: wrap; gap: var(--s-xs); align-items: center; }
   .inline-form select, .table-wrap select { min-height: var(--tap); padding-inline: var(--s-xs); font: inherit; background: var(--surface-raised); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
   .table-wrap select { min-inline-size: 12rem; }
@@ -868,8 +875,8 @@
   /* PC1 (H6): hạn chót là điều cần thấy nhất; mực đậm, không bao giờ mờ hay đỏ (Red Means Wrong). */
   .han { font-size: var(--fs-figure); font-weight: 600; color: var(--text); }
   /* Đồng hồ tới hạn (Truong, 2026-12-28): ba ô ngày, giờ, phút rộng bằng nhau, mỗi chữ số một ô con bằng nhau; giờ đóng ở bên phải, hết chỗ thì xuống dưới. */
-  .dem-nguoc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-xs); }
-  .dem-con { color: var(--text-2); }
+  .han-dk { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-xs); }
+  .han-tt { color: var(--text-2); }
   .reg-luu { min-block-size: 1lh; }
   /* BT9: «đã nộp» và «chưa gửi» chung một ô, ô cao theo câu dài hơn. */
   .reg-tt { display: grid; }
@@ -877,7 +884,7 @@
   .reg-tt-giu { visibility: hidden; font-weight: 500; }   /* cùng độ đậm với .notice-ok để xuống dòng như nhau */
   .reg-tt-giu.notice-td { font-weight: 600; }   /* câu chưa gửi: cùng độ đậm với .notice-td */
   /* BT12: bản in của phiếu chỉ còn tên, lúc nộp và danh sách. */
-  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .dem-nguoc, .reg .tt-gon, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
+  @media print { .reg .action-bar, .reg .link-btn, .reg .reg-luu, .reg .han-dk, .reg .tt-gon, .cookie-bar { display: none; } .reg { padding-block-end: 0; } }
   /* BT12: trên điện thoại thanh nút thấp hơn, chừa chỗ cho câu lạc bộ. */
   @media (max-width: 30rem) {
     .reg .action-bar { padding-block: var(--s-xs); }
@@ -914,8 +921,8 @@
      Hàng: vòng chọn, tên, một dòng (loại, số chọn và số chỗ), nút tròn "i" mở chi tiết. Vòng chọn giữ bề rộng nên chọn hay bỏ không xê dịch gì. */
   /* Tên trang đã nói đang đăng ký: tiêu đề bước chỉ còn cho trình đọc màn hình. */
   .reg-td-chon { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* Cả trang đăng ký chung một cột đọc ở giữa tờ trắng, ở mọi bước, nên mép trái và phải đứng yên. */
-  .portal:has(> #dang-ky > .reg) > * { inline-size: 100%; max-inline-size: 46rem; margin-inline: auto; }
+  /* Mọi trang có thanh tab của học sinh và giáo viên chung một cột đọc ở giữa tờ trắng, nên mép trái và phải đứng yên khi đổi tab, đổi bước. Trang có hai cột (cổng quản trị, điểm danh một câu lạc bộ) giữ bề rộng. */
+  .portal:has(> .tab-cong:not(.tab-rong)):not(:has(.hai-cot)) > * { inline-size: 100%; max-inline-size: 46rem; margin-inline: auto; }
   .reg .tiles { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
   .reg .tile-item { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0; border-block-end: 1px solid var(--border); }
   /* Vòng chọn và nút "i" thẳng hàng với dòng tên, kể cả khi tên dài nhiều dòng. */
@@ -943,7 +950,7 @@
     .reg .tile-item .tile-more { margin-block-start: 0; }
   }
   /* Trạng thái phiếu là một dòng chữ có dấu, không đóng khung. */
-  .reg .reg-top .notice { background: none; border-color: transparent; box-shadow: none; padding-inline: 0; }
+  .reg .reg-top .notice, .cot-phu .notice { background: none; border-color: transparent; box-shadow: none; padding-inline: 0; }
   /* GG1 (D): các khối ngang hàng (buổi, câu lạc bộ) đứng cạnh nhau khi đủ rộng; hàng có nút: chữ trái, nút phải. */
   .d-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s-lg) var(--s-xl); align-items: start; }
   .d-luoi > * { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); align-content: start; min-inline-size: 0; }

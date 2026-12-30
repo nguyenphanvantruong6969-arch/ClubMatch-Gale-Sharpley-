@@ -5,26 +5,29 @@
 ## Feature / goal
 Web only. NH1: Truong's friend found the student and management pages "plasticky"; soften the student registration form.
 NH2: Truong asked to use as few words and instructions as possible on the portals. NH3: Truong approved ("yess") a mockup of the student registration page modelled on Apple's pages: one-line club rows,
-deadline sentence, day buttons; icons, short descriptions and seat bars leave the list; seat counts stay. Temporary item codes NH1 to NH3.
+deadline sentence, day buttons; icons, short descriptions and seat bars leave the list; seat counts stay. NH4: Truong asked (in Vietnamese) to show open/closed instead of days left, and to apply the look to the other tabs without
+stopping to ask. Temporary item codes NH1 to NH4.
 
 ## Plan
 - [x] NH1: countdown without outer box, club card as one hairline box, thin grey seat bar, no dashed disabled button, faint box shadow
 - [x] NH2: shorter portal copy (VI and EN), four obvious intros removed
 - [x] Push, PR #305, subscribe
 - [x] NH3: mockup built into the real registration page, tests and DESIGN.md updated
-- [ ] CI green on the head that holds NH3
+- [x] NH4: open/closed status; student challenges, read-ahead page, teacher home and attendance in the same style
+- [ ] CI green on the head that holds NH4
 - [ ] Truong reviews and says whether to merge (not merged; do not merge without Truong's word)
 
 ## Current state
-- Done: NH1, NH2, NH3 pushed to PR #305. NH3 replaces NH1's countdown tiles and club cards in the registration form.
-- Last local run: `cd web && npm test` 2403 pass, lint and typecheck clean, `next build` ok.
-- Browser checks passed locally: so-khung-cho 126/126, kiem-phong-chu, kiem-dung-yen, kiem-lan-bam. `kiem-trang-cong` fails only the known /dang-nhap blank-line item.
-- Not exported when running tests: the dummy build env. With TURNSTILE_SECRET_KEY set, `av1l_dau_vao` fails (requestOtp reaches fetch).
-- Open question to Truong (unanswered): hide the seat counts during registration (FA_DAA_VISION.md §4.3)? Keep them until Truong says.
+- Done: NH1 to NH4 on PR #305.
+- Last local run: `cd web && npm test` 2403 pass; so-khung-cho 126/126, kiem-phong-chu, kiem-dung-yen, kiem-lan-bam pass.
+- Do not export the dummy build env when running tests (av1l fails with TURNSTILE_SECRET_KEY set).
+- Open question to Truong (unanswered): hide the seat counts during registration (FA_DAA_VISION.md section 4.3)? Keep them until Truong says.
 
 ## Decisions and gotchas
 - Wording (Truong, 2026-12-29): short but gentle; use "liên lạc với", never "hỏi" / "báo"; no clipped orders. No "vui lòng" or "please" (test).
 - A `next start` left by a check keeps port 3000; the next run then measures the old build. Kill by PID.
+- `.portal:has(> .tab-cong)` narrows student and teacher tab pages; admin tabs pass `rong` to keep their width; `.hai-cot` pages are exempt.
+- Ledger rows (`.hang`) now switch on the list's width (container query), not the window's; the narrow column had crushed the club name.
 - px24 forbids pill-shaped buttons, so the mockup's rounded day and continue buttons were built with the normal radius.
 - The warm page background stays (design rule 11), although the mockup was plain white.
 - At 360px the first club's name and circle must stay above the action bar (kiem-trang-cong BT12): phone spacing is tight.
@@ -54,3 +57,4 @@ deadline sentence, day buttons; icons, short descriptions and seat bars leave th
 |---|---|---|---|
 | 2026-12-29 | Sonnet | NH1 and NH2 built, tested, pushed to PR #305 | waiting on CI and Truong |
 | 2026-12-29 | Sonnet | NH3 built from the approved mockup, checked and pushed to PR #305 | waiting on CI and Truong |
+| 2026-12-30 | Sonnet | NH4: open/closed status and the other tabs | pushed to PR #305, waiting on CI and Truong |

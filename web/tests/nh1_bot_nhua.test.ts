@@ -11,8 +11,8 @@ describe("NH1: bớt cảm giác nhựa", () => {
 
   // NH3 (Truong, 2026-12-29): phiếu đăng ký theo bản mẫu đã duyệt, thay ô đếm ngược và ô câu lạc bộ của NH1.
   it("hạn chót là chữ, không đóng khung", () => {
-    expect(than("\\.dem-nguoc")).toContain("display: flex");
-    expect(than("\\.dem-nguoc")).not.toMatch(/border|background|box-shadow/);
+    expect(than("\\.han-dk")).toContain("display: flex");
+    expect(than("\\.han-dk")).not.toMatch(/border|background|box-shadow/);
     expect(css).not.toContain(".dem-o");
   });
 

@@ -997,9 +997,6 @@
         "daDien": "Filled in"
       },
       "diemDanh": "Take attendance",
-      "soHs": "Students",
-      "soBuoi": "Sessions",
-      "theoDoi": "Attendance",
       "canXem": "{n} to follow up",
       "khongAiVang": "No concerns",
       "chuaTaiSo": "The numbers did not load. Reload the page.",
@@ -1025,7 +1022,8 @@
       "nghiBuoi": "No session on {ngay}",
       "truongNghiBuoi": "School day off on {ngay}",
       "chuaCoMoTa": "Waiting for the school to assign a club.",
-      "lichViDu": "Example: 15:30 to 17:00"
+      "lichViDu": "Example: 15:30 to 17:00",
+      "tomTat": "{em, plural, one {# student} other {# students}}, {buoi, plural, one {# session} other {# sessions}} recorded"
     },
     "loi": {
       "khong_du_quyen": "This account cannot do that yet. If you need it, contact your school admin.",
@@ -2169,10 +2167,9 @@
     "daNopGon": "Form submitted.",
     "chuaCoHocKyMoTa": "Clubs appear when registration opens.",
     "chuaNopLai": "Changes not submitted yet.",
-    "dem": {
-      "conNgay": "{n, plural, one {# day} other {# days}} left.",
-      "conGio": "{n, plural, one {# hour} other {# hours}} left.",
-      "conPhut": "{n, plural, one {# minute} other {# minutes}} left."
+    "trangThai": {
+      "mo": "Open.",
+      "dong": "Closed."
     }
   },
   "thuThach": {
@@ -2400,9 +2397,11 @@
       "daNop": "Submitted",
       "chuaLam": "Not started",
       "dangLam": "In progress",
-      "dongLuc": "Closes at {gio}",
+      "dongLuc": "Closed {gio}",
       "chuaCoMoTa": "Only selective clubs have a test.",
-      "moDangKy": "Open registration"
+      "moDangKy": "Open registration",
+      "moDen": "Open until {gio}",
+      "moLuc": "Opens {gio}"
     },
     "trang": {
       "chuaMoDangKy": "The challenge is only open during registration.",
@@ -3052,7 +3051,11 @@
       "vang_phep": "Excused"
     },
     "viecKhac": "Also",
-    "chuaLuu": "This session is not saved yet."
+    "chuaLuu": "This session is not saved yet.",
+    "hang": {
+      "so": "{em, plural, one {# student} other {# students}}, {buoi, plural, one {# session} other {# sessions}} recorded",
+      "canXem": "{n} to follow up"
+    }
   },
   "lich": {
     "ics": {

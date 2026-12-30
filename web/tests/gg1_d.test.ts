@@ -60,9 +60,9 @@ describe("GG1 đăng ký", () => {
     const h = await ve(import(`${S}/s/[org]/page`));
     expect(h).not.toContain("viec-can-lam-tieu-de");
     expect(h).toContain("Phiếu chưa được nộp.");
-    // NH3: hàng không còn mô tả, hình hay thanh chỗ; hạn chót kèm thời gian còn lại; có dải nút ngày.
+    // NH3: hàng không còn mô tả, hình hay thanh chỗ; hạn chót kèm trạng thái đang mở; có dải nút ngày.
     expect(h).not.toMatch(/tile-desc gon|seat-bar|hinh-cd|dem-so/);
-    expect(h).toContain('class="dem-con"');
+    expect(h).toContain('class="han-tt"');
     expect(dem(h.match(/<nav class="reg-ngay"[\s\S]*?<\/nav>/)?.[0] ?? "", "<button")).toBe(F.NGAY.length);
     // LB4: bước chọn gồm mọi buổi. Thứ Hai đứng đầu (xếp theo thứ, không theo vần), và câu lạc bộ nào cũng có mặt.
     const buoi = [...h.matchAll(/data-buoi="([^"]*)"/g)].map((m) => m[1]);

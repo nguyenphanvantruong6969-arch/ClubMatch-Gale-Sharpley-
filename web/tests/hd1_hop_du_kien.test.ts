@@ -6,7 +6,7 @@ import { createElement, createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import vi from "../messages/vi.json";
-import DemNguoc from "../src/components/dang_ky/DemNguoc";
+import HanDangKy from "../src/components/dang_ky/HanDangKy";
 import TrangThai from "../src/components/ui/TrangThai";
 import HopDuKien from "../src/components/ui/HopDuKien";
 import { demNguoc } from "../src/lib/hoc_ky/phieu_dang_ky";
@@ -27,19 +27,18 @@ describe("HD1: đồng hồ tới hạn", () => {
   it("hết hạn, không có hạn hay hạn hỏng thì không hiện", () => {
     for (const x of ["2026-12-10T00:00:00Z", "2026-12-09T00:00:00Z", "hỏng", null]) expect(so(x)).toBeNull();
   });
-  it("một dòng: thời gian còn lại theo đơn vị lớn nhất (NH3 thay ba ô, Truong duyệt 2026-12-29)", () => {
-    const ve = (han: string) => renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(DemNguoc, { han, bayDau: bay.getTime(), children: null }) }));
-    for (const [han, chu] of [["2026-12-14T03:07:00Z", "Còn 4 ngày."], ["2026-12-10T05:07:00Z", "Còn 5 giờ."], ["2026-12-10T00:07:00Z", "Còn 7 phút."]]) {
-      const ra = ve(han);
-      expect(ra).toContain(chu);
-      expect(ra).not.toMatch(/dem-so|cs-ra|cs-vao/);
-    }
+  it("một dòng: đang mở hay đã đóng (NH4 thay số ngày còn lại, Truong 2026-12-29)", () => {
+    const ve = (han: string) => renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(HanDangKy, { han, bayDau: bay.getTime(), children: null }) }));
+    expect(ve("2026-12-14T03:07:00Z")).toContain("Đang mở.");
+    expect(ve("2026-12-09T03:07:00Z")).toContain("Đã đóng.");
+    expect(ve("2026-12-14T03:07:00Z")).not.toMatch(/Còn \d|dem-so|cs-ra|cs-vao/);
+    expect(ve("hỏng")).not.toContain("han-tt");
   });
   it("giờ máy chủ; không đỏ, không chuyển động", () => {
-    const s = doc("src/components/dang_ky/DemNguoc.tsx"), css = doc("src/app/globals.css");
+    const s = doc("src/components/dang_ky/HanDangKy.tsx"), css = doc("src/app/globals.css");
     expect(s).toMatch(/useState\(bayDau\)/);
     expect(s).toMatch(/bayDau - Date\.now\(\)/);
-    const khoi = [...css.matchAll(/\.dem-[^{]*\{([^}]*)\}/g)];
+    const khoi = [...css.matchAll(/\.han-(?:dk|tt)[^{]*\{([^}]*)\}/g)];
     expect(khoi.length).toBeGreaterThan(0);
     for (const [, k] of khoi) expect(k).not.toMatch(/animation|transition|danger|--action/);
   });

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-30 — NH4 (web): trạng thái "Đang mở", cùng một kiểu cho các tab khác
+
+- Theo Truong: chỗ "Còn 4 ngày." thay bằng trạng thái "Đang mở." hoặc "Đã đóng."; trang đang mở tự đổi khi hết hạn.
+- Thử thách của học sinh: mỗi hàng nói đang mở đến lúc nào, đã đóng lúc nào hay bao giờ mở.
+- Điểm danh: danh sách câu lạc bộ thành hàng kẻ mảnh, không còn bảng bị cắt trên điện thoại. Câu lạc bộ phụ trách: ba ô số thành một dòng.
+- Trang đọc trước: một cột, nút "i". Trang học sinh và giáo viên có thanh tab chung một cột ở giữa. Thông báo ở cột phụ không còn đóng khung.
+- `web/src/components/dang_ky/HanDangKy.tsx` (thay `DemNguoc.tsx`), `ChiTietClb.tsx`, `diem_danh/DsClbDiemDanh.tsx`, `giao_vien/TrangGiaoVienView.tsx`, `PortalTabs.tsx`, `trang/KhungCho.tsx`, trang `s/thu-thach`, `t/diem-danh`, hai trang học kỳ của quản trị, `globals.css`, `ui.css`, `messages/{vi,en}.json`, `hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Tests: `web/tests/{hd1_dong_ho,hd1_hop_du_kien,gg1_d,gv1_trang_giao_vien,nh1_bot_nhua,pc1_phan_cap}.test.ts` theo thiết kế mới.
+
 ## 2026-12-29 — NH3 (web): trang đăng ký của học sinh thành danh sách một dòng
 
 - Truong duyệt bản mẫu dựng sau khi đo các trang của Apple. Mỗi câu lạc bộ là một hàng ngăn bằng đường mảnh: vòng chọn, tên, một dòng (loại, số chọn và số chỗ), nút "i" mở chi tiết.

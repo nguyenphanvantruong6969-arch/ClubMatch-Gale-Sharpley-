@@ -997,9 +997,6 @@
         "daDien": "Đã điền"
       },
       "diemDanh": "Điểm danh",
-      "soHs": "Học sinh",
-      "soBuoi": "Buổi đã ghi",
-      "theoDoi": "Chuyên cần",
       "canXem": "{n} cần theo dõi",
       "khongAiVang": "Không có cảnh báo",
       "chuaTaiSo": "Chưa tải được số liệu. Hãy tải lại trang.",
@@ -1025,7 +1022,8 @@
       "nghiBuoi": "Nghỉ buổi {ngay}",
       "truongNghiBuoi": "Nhà trường cho nghỉ buổi {ngay}",
       "chuaCoMoTa": "Chờ ban quản lý trường gán câu lạc bộ.",
-      "lichViDu": "Ví dụ: 15:30 đến 17:00"
+      "lichViDu": "Ví dụ: 15:30 đến 17:00",
+      "tomTat": "{em} học sinh, {buoi} buổi đã ghi"
     },
     "loi": {
       "khong_du_quyen": "Tài khoản này chưa có quyền làm việc này. Nếu cần, hãy liên lạc với quản trị viên của trường.",
@@ -2169,10 +2167,9 @@
     "daNopGon": "Phiếu đã nộp.",
     "chuaCoHocKyMoTa": "Câu lạc bộ sẽ hiện khi cổng mở.",
     "chuaNopLai": "Thay đổi chưa được nộp.",
-    "dem": {
-      "conNgay": "Còn {n} ngày.",
-      "conGio": "Còn {n} giờ.",
-      "conPhut": "Còn {n} phút."
+    "trangThai": {
+      "mo": "Đang mở.",
+      "dong": "Đã đóng."
     }
   },
   "thuThach": {
@@ -2400,9 +2397,11 @@
       "daNop": "Đã nộp",
       "chuaLam": "Chưa làm",
       "dangLam": "Đang làm dở",
-      "dongLuc": "Đóng lúc {gio}",
+      "dongLuc": "Đã đóng lúc {gio}",
       "chuaCoMoTa": "Chỉ câu lạc bộ tuyển chọn có bài thử.",
-      "moDangKy": "Mở trang đăng ký"
+      "moDangKy": "Mở trang đăng ký",
+      "moDen": "Đang mở đến {gio}",
+      "moLuc": "Mở lúc {gio}"
     },
     "trang": {
       "chuaMoDangKy": "Thử thách chỉ mở trong thời gian đăng ký.",
@@ -3052,7 +3051,11 @@
       "vang_phep": "Có phép"
     },
     "viecKhac": "Việc khác",
-    "chuaLuu": "Buổi này chưa được lưu."
+    "chuaLuu": "Buổi này chưa được lưu.",
+    "hang": {
+      "so": "{em} học sinh, {buoi} buổi đã điểm danh",
+      "canXem": "{n} cần theo dõi"
+    }
   },
   "lich": {
     "ics": {

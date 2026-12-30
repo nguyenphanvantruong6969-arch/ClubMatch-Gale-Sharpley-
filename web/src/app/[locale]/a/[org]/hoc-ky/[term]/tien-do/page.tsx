@@ -46,7 +46,7 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t.giu("chung.quayLai")}</LienKet>
-      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc.giu(k))} />
+      <PortalTabs rong nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "tienDo", (k) => tc.giu(k))} />
       <div className="page-head">
         <h1>{t.giu("tienDo.tieuDe")}</h1>
         <p className="muted">{h.data.name}</p>
