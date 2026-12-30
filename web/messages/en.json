@@ -744,7 +744,6 @@
     },
     "chiTiet": {
       "giaiDoan": "Phase",
-      "hienTai": "Current phase: {giaiDoan}",
       "tiepTheo": "Next step",
       "chuyenNut": "Move to {giaiDoan}",
       "quayVe": "Go back to {giaiDoan}",
@@ -891,7 +890,7 @@
       "daGoNghi": "The cancellation was removed, so attendance can be taken as usual.",
       "daDoiPhong": "The room was changed and {n} students were told.",
       "buoiKhongDoi": "Nothing changed, so nothing was sent.",
-      "loTrinh": "All 10 stages",
+      "loTrinh": "Progress",
       "clbCanDuyet": "{n, plural, one {# club} other {# clubs}} waiting for approval.",
       "clbChuaGan": "{n, plural, one {# club has} other {# clubs have}} no teacher.",
       "suaGv": "Edit teachers",
@@ -1877,6 +1876,24 @@
         "tinh_nguyen": "Volunteering",
         "khac": "Other"
       }
+    },
+    "tienTrinh": {
+      "ten": "Term progress",
+      "chang": {
+        "chuanBi": "Setup",
+        "dangKy": "Registration",
+        "xepCho": "Placement",
+        "ketQua": "Results",
+        "sinhHoat": "Club activity"
+      },
+      "xong": "Done",
+      "dang": "In progress",
+      "daNop": "Submitted",
+      "chuaNop": "Not submitted",
+      "chonNop": "Choose and submit",
+      "choKetQua": "Waiting for results",
+      "xemKetQua": "See the results",
+      "chuaMo": "Not open yet"
     }
   },
   "auth": {

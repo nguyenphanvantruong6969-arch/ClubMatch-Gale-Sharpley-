@@ -11,6 +11,7 @@ import {
 } from "@/lib/hoc_ky/phieu_dang_ky";
 import type { Loi } from "@/lib/db/rest";
 import Button from "@/components/ui/Button";
+import VachBuoc from "@/components/ui/VachBuoc";
 import ChiTietClb from "./ChiTietClb";
 import TrangThai from "@/components/ui/TrangThai";
 import HanDangKy from "./HanDangKy";
@@ -198,7 +199,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         <section aria-labelledby="buoc-tieu-de" className="reg-step">
           <h2 id="buoc-tieu-de" className="reg-td-chon">{t.giu("chon.tieuDe")}</h2>
           {/* BT12: số bước và lời dặn chung một đoạn, để câu lạc bộ đầu tiên nằm trong màn hình điện thoại. Lời dặn đứng cạnh số người chọn. */}
-          <p className="muted">{t.doan((t) => <>{t("buocCuoi", soBuoc)}. {t("chon.goiY")}</>)}</p>
+          <p className="muted"><VachBuoc {...soBuoc} />{t.doan((t) => <>{t("buocCuoi", soBuoc)}. {t("chon.goiY")}</>)}</p>
           {ngay.length > 1 && (
             <nav className="reg-ngay" aria-label={t("chon.nhayBuoi")}>
               {ngay.map((d) => (
@@ -255,7 +256,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
       {buoc.kieu === "xep" && (
         <section aria-labelledby="xep-tieu-de" className="reg-step">
           <h2 id="xep-tieu-de">{t.giu("xep.tieuDe")}</h2>
-          <p>{t.doan((t) => <><strong>{t("buocCuoi", soBuoc)}.</strong> <span className="muted">{t("xep.goiY")}</span></>)}</p>
+          <p><VachBuoc {...soBuoc} />{t.doan((t) => <><strong>{t("buocCuoi", soBuoc)}.</strong> <span className="muted">{t("xep.goiY")}</span></>)}</p>
           {/* F4/A4: lời của `dangKy.goiY.thatLong` đã được Truong duyệt (2026-12-24). Chỉ là lời khuyên, không đổi gì. */}
           {ngay.some((d) => phieu[d.id].thuTu.length > 1) && (
             <p className="notice notice-info">{t.doan((t) => <>{t("goiY.thatLong")} <Link href="/how-it-works">{t("goiY.xemCach")}</Link></>)}</p>
@@ -272,7 +273,7 @@ export default function DangKyForm({ termId, ngay, clb, ban, trangThaiDau, choDa
         <section aria-labelledby="xem-tieu-de" className="reg-step">
           <h2 id="xem-tieu-de">{t.giu("xem.tieuDe")}</h2>
           {/* BT12 (L23): tổng số bước tính cả bước xem lại, vì bước này có nút riêng. */}
-          <p className="muted">{t.giu("buocCuoi", soBuoc)}</p>
+          <p className="muted"><VachBuoc {...soBuoc} />{t.giu("buocCuoi", soBuoc)}</p>
           {(() => {
             const can = buoiCanDuPhong(ngay, phieu, clb, cho);
             return can.length > 0 && (

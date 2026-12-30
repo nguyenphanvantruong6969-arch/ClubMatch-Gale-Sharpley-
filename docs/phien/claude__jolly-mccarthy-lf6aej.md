@@ -18,15 +18,15 @@ stopping to ask. Temporary item codes NH1 to NH4.
 - [ ] Truong reviews and says whether to merge (not merged; do not merge without Truong's word)
 
 ## Current state
-- NH1 to NH5 are pushed to PR #305. NH5 (Truong, 2026-12-30): from 64rem the white sheet's edge fades into the pink canvas (halo of the sheet's colour; narrow on two-column pages). Phones unchanged.
-- Last local run after NH5: `cd web && npm test` 2403 pass, lint and typecheck clean, `next build` ok, `kiem_nhanh.py` 7/7; checked 360, 1024, 1280, 1366 px. Browser scripts not rerun since NH4 (NH5 changes no layout).
-- Truong was told the reading used (the edge between white and pink); if Truong meant an animation between pages, do that instead.
-- Waiting for: merge yes/no; hide seat counts yes/no.
+- NH1 to NH6 are on PR #305. NH6 (Truong, 2026-12-30): every "progress" wording is a connected line with ticks (`TienTrinh`, `VachBuoc`, five-step admin list).
+- Local after NH6: `npm test` 2409 pass, lint and typecheck clean, `next build`, so-khung-cho 126/126, kiem-phong-chu 0, kiem-dung-yen 0 shifts, kiem-lan-bam ok, kiem-trang-cong one known env failure.
+- Waiting for: CI; merge yes/no; hide seat counts yes/no.
 
 ## Decisions and gotchas
 - Wording (Truong, 2026-12-29): short but gentle; use "liên lạc với", never "hỏi" / "báo"; no clipped orders. No "vui lòng" or "please" (test).
 - A `next start` left by a check keeps port 3000 (kiem-trang-cong uses 3100); the next run then hits the old server or hangs. Kill by PID.
 - Before/after pictures: build `git archive origin/main web` in the scratchpad; keep that tree until the pictures are rendered, its HTML links to its CSS.
+- `.portal` is a grid: the student side line is absolute with `grid-row-start: 2`, else it sticks to the sheet's top.
 - A halo wider than the gap above a two-column sheet washes over the term title (the sheet is animated, so its shadow paints above earlier text). Keep the two-column halo within 1.25rem.
 - `.ten-phu` sets display: block and comes late in globals.css; it beats single-class flex rules.
 - `.portal:has(> .tab-cong)` narrows student and teacher tab pages; admin tabs pass `rong` to keep their width; `.hai-cot` pages are exempt.
@@ -63,3 +63,4 @@ stopping to ask. Temporary item codes NH1 to NH4.
 | 2026-12-30 | Sonnet | NH4: open/closed status and the other tabs | pushed to PR #305, waiting on CI and Truong |
 | 2026-12-30 | Sonnet | Laptop before/after pictures; fixed glued attendance facts; handoff | waiting on Truong |
 | 2026-12-30 | Sonnet | NH5: soft edge between the white sheet and the pink canvas | pushed to PR #305 |
+| 2026-12-30 | Sonnet | NH6: progress as a line with ticks | pushed to PR #305 |

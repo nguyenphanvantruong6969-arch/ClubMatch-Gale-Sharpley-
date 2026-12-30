@@ -744,7 +744,6 @@
     },
     "chiTiet": {
       "giaiDoan": "Giai đoạn",
-      "hienTai": "Giai đoạn hiện tại: {giaiDoan}",
       "tiepTheo": "Bước tiếp theo",
       "chuyenNut": "Chuyển sang {giaiDoan}",
       "quayVe": "Quay về giai đoạn {giaiDoan}",
@@ -891,7 +890,7 @@
       "daGoNghi": "Đã bỏ đánh dấu nghỉ. Buổi này có thể điểm danh như bình thường.",
       "daDoiPhong": "Đã đổi phòng và báo cho {n} học sinh.",
       "buoiKhongDoi": "Không đổi gì nên không gửi tin.",
-      "loTrinh": "Cả 10 giai đoạn",
+      "loTrinh": "Tiến độ",
       "clbCanDuyet": "{n} câu lạc bộ chờ duyệt.",
       "clbChuaGan": "{n} câu lạc bộ chưa gán giáo viên.",
       "suaGv": "Đổi giáo viên",
@@ -1877,6 +1876,24 @@
         "tinh_nguyen": "Tình nguyện",
         "khac": "Biểu tượng khác"
       }
+    },
+    "tienTrinh": {
+      "ten": "Tiến độ học kỳ",
+      "chang": {
+        "chuanBi": "Chuẩn bị",
+        "dangKy": "Đăng ký",
+        "xepCho": "Xếp chỗ",
+        "ketQua": "Kết quả",
+        "sinhHoat": "Sinh hoạt"
+      },
+      "xong": "Đã xong",
+      "dang": "Đang diễn ra",
+      "daNop": "Đã nộp",
+      "chuaNop": "Chưa nộp",
+      "chonNop": "Chọn và nộp phiếu",
+      "choKetQua": "Chờ kết quả",
+      "xemKetQua": "Xem kết quả",
+      "chuaMo": "Chưa mở"
     }
   },
   "auth": {

@@ -8,6 +8,7 @@ import TinNhanKhach from "@/components/TinNhanKhach";
 import { NS_TRANG } from "@/i18n/tin_nhan_khach";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import PortalTabs from "@/components/PortalTabs";
+import ChangHocKy from "@/components/hoc_ky/ChangHocKy";
 import ThongBao from "@/components/hoc_ky/ThongBao";
 import type { Locale } from "@/i18n/config";
 import { requirePortal } from "@/lib/auth/guard";
@@ -77,6 +78,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     return (
       <div className="wrap page portal">
         {tabs}
+        <ChangHocKy phase={d.hocKy.phase} t={t} vai="hocSinh" lop="tt-ben" />
         <div className="page-head">
           <h1>{tt.giu("clbCuaBan.tieuDe")}</h1>
         </div>
@@ -88,6 +90,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
     return (
       <div className="wrap page portal">
         {tabs}
+        <ChangHocKy phase={d.hocKy.phase} t={t} vai="hocSinh" daNop={d.trangThai === "submitted"} lop="tt-ben" />
         <div className="page-head">
           <h1>{td.giu("title")}</h1>
         </div>
@@ -108,6 +111,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   return (
     <div className="wrap page portal">
       {tabs}
+      <ChangHocKy phase={d.hocKy.phase} t={t} vai="hocSinh" daNop={d.trangThai === "submitted"} lop="tt-ben tt-an-hep" />
       <div className="page-head">
         <h1>{td.giu("title")}</h1>
       </div>

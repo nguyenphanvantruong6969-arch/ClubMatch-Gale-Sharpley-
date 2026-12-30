@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-30 — NH6 (web): tiến độ là một đường thẳng có tick
+
+- Theo Truong: mọi chỗ nói về tiến độ được vẽ thành một đường nối các mốc, tick xanh cho mốc đã xong, chấm cam cho mốc hiện tại, kèm việc cần làm.
+- Trang học kỳ của quản trị: mười giai đoạn đứng cột phải, luôn mở. Trang chủ quản trị: năm bước nối bằng đường, bỏ thanh phần trăm và nhãn chữ. Học sinh: bốn chặng (bên phải từ 75rem). Giáo viên: năm chặng dưới tên học kỳ. Phiếu đăng ký: vạch ba bước.
+- Không đổi dữ liệu hay luật chuyển giai đoạn. Tệp: `web/src/components/ui/{TienTrinh,MocTienDo,VachBuoc}.tsx`, `components/hoc_ky/{PhaseBar,ChangHocKy}.tsx`, `lib/hoc_ky/chang.ts`, các trang `s/[org]`, `a/[org]`, `a/[org]/hoc-ky/[term]`, `TrangGiaoVienView`, `DangKyForm`, `globals.css`, `messages/{vi,en}.json`, `hinh_trang.ts` (sinh lại).
+- Kiểm thử: `web/tests/nh6_tien_trinh.test.ts` (mới).
+
 ## 2026-12-30 — NH5 (web): mép tờ trắng nhạt dần vào nền hồng
 
 - Theo Truong: chuyển từ trắng sang hồng mượt hơn. Từ 64rem, mép tờ trắng có quầng cùng màu nhạt dần; trang hai cột dùng quầng hẹp. Điện thoại không đổi.

@@ -623,6 +623,12 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     When this meets rule 13 (closed forms), the four presses win: link straight to the page, or leave the form open. Never remove a confirmation to save a press.
     Checked by `web/scripts/kiem-lan-bam.mjs` on every push and by `web/tests/lb4_toi_da_bon_lan_bam.test.ts` for the registration form.
 
+19. **Progress is a line** (NH6; Truong, 2026-12-30: "thiết kế positive và hướng dẫn direction cụ thể"). Anything that says how far a term or a task has got is drawn
+    as connected marks: green tick for done, clay dot for here, grey ring for later, a dash for a missed step (never a tick). One short phrase under the current mark
+    says what to do next. `TienTrinh` (terms), `VachBuoc` (form steps) and the five-step admin list share the mark `MocTienDo`. Vertical on the right where there is
+    room (admin term page; student pages from 75rem, in the free space beside the column, so nothing shifts), horizontal otherwise. On narrow screens the line is left
+    out of the open registration form, which already says its step and deadline. Counts such as "12/36 đã nộp" stay as numbers.
+
 ### The laws to follow (PX27)
 Truong, 2026-12-24: «Tôi muốn ít nhất 10 định luật cụ thể để follow». Each law has a rule, a check that can pass or fail, and a source that was opened and read (for papers, the abstract).
 A page passes when every check of the laws that touch it passes. **Evidence** says how far to trust the law: strong, mixed, or standard (an accessibility

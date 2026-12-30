@@ -2,6 +2,7 @@ import { ngayGio } from "@/i18n/ngay_gio";
 import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
 import HinhDi from "@/components/ui/HinhDi";
+import ChangHocKy from "@/components/hoc_ky/ChangHocKy";
 import type { ReactNode } from "react";
 import type { Dich } from "@/i18n/giu_cho";
 import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
@@ -156,6 +157,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
       {xep.hienTai.map((g) => (
         <section key={g.hk.id} className="section" aria-labelledby={`hk-${g.hk.id}`}>
           <h2 id={`hk-${g.hk.id}`}>{g.hk.name}</h2>
+          <ChangHocKy phase={g.hk.phase} t={nhan} vai="giaoVien" lop="tt-ngang" />
           <p className="muted">{nhan.giu(`giaoVien.cho.${g.hk.phase}`)}</p>
           {g.nhom === "nhuCau" && g.clb.some((c) => c.capacity !== null) && <p className="muted">{nhan.giu("nhuCau.moTa")}</p>}
           {g.nhom === "dangChay" && g.clb.some((c) => !d.soLieu.get(c.id)) && <p>{nhan.giu("giaoVien.chuaTaiSo")}</p>}
