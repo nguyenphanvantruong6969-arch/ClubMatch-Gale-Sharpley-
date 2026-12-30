@@ -52,7 +52,7 @@ describe("GG1 kết quả của học sinh", () => {
 });
 
 describe("GG1 đăng ký", () => {
-  it("không nhắc lại phiếu khi không có thử thách; mô tả cắt 2 dòng; còn trạng thái chưa nộp", async () => {
+  it("không nhắc lại phiếu khi không có thử thách; hàng gọn một dòng, mô tả nằm trong «Chi tiết»; còn trạng thái chưa nộp", async () => {
     datRest({
       select: { ...chung, term: [{ id: F.KY, org_id: F.ORG.id, name: "Học kỳ 1", phase: "OPEN", closes_at: new Date(Date.now() + 5e8).toISOString() }], session_day: F.NGAY, club: F.CLB, challenge: [], club_demand: [] },
       rpc: { xem_truoc_clb: null },
@@ -60,12 +60,15 @@ describe("GG1 đăng ký", () => {
     const h = await ve(import(`${S}/s/[org]/page`));
     expect(h).not.toContain("viec-can-lam-tieu-de");
     expect(h).toContain("Phiếu chưa được nộp.");
-    expect(h).toContain("tile-desc gon");
+    // NH3: hàng không còn mô tả, hình hay thanh chỗ; hạn chót kèm trạng thái đang mở; có dải nút ngày.
+    expect(h).not.toMatch(/tile-desc gon|seat-bar|hinh-cd|dem-so/);
+    expect(h).toContain('class="han-tt"');
+    expect(dem(h.match(/<nav class="reg-ngay"[\s\S]*?<\/nav>/)?.[0] ?? "", "<button")).toBe(F.NGAY.length);
     // LB4: bước chọn gồm mọi buổi. Thứ Hai đứng đầu (xếp theo thứ, không theo vần), và câu lạc bộ nào cũng có mặt.
     const buoi = [...h.matchAll(/data-buoi="([^"]*)"/g)].map((m) => m[1]);
     expect(buoi[0]).toBe("d2");
     expect([...buoi].sort()).toEqual(F.NGAY.map((x) => x.id).sort());
-    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</button>")).toBe(F.CLB.length);
+    expect(dem(h.replaceAll("</chu-t></chu-n>", ""), "Chi tiết</span></button>")).toBe(F.CLB.length);
     expect(dem(h, "btn-primary")).toBeLessThanOrEqual(1);
   });
 });

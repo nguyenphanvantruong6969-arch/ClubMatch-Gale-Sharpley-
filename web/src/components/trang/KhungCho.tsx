@@ -86,7 +86,7 @@ export default function KhungCho({ khoa: khoaSan, ten, nhanTab, bang, ngoai = fa
   const muc = mucCong(khung, khoa, ngonNgu, p?.org ?? "", term, nhanTab);
   const tenTrang = khung.ten ? ten[khung.ten] : undefined;
   const ve = khung.ve ? <div className="crumb kc-ve skel-nhom" aria-hidden="true"><V r={100} /></div> : null;
-  const tab = muc ? <PortalTabs nhanVung={String(nhanTab.label ?? "")} muc={muc} /> : null;
+  const tab = muc ? <PortalTabs rong={khoa.startsWith("a")} nhanVung={String(nhanTab.label ?? "")} muc={muc} /> : null;
   // Trang của giáo viên và học sinh: thanh mục rồi tới lối về; trang quản trị thì ngược lại.
   const dau = khoa.startsWith("a") ? <>{ve}{tab}</> : <>{tab}{ve}</>;
   const hinh = bang?.[khoa];

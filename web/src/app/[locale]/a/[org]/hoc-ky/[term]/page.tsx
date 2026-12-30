@@ -130,7 +130,7 @@ export default async function Page({ params, searchParams }: {
   return (
     <div className="wrap page portal">
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}/hoc-ky`)}>← {t.giu("chung.quayLai")}</LienKet>
-      <PortalTabs nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc.giu(k))} />
+      <PortalTabs rong nhanVung={tc("label")} muc={tabQuanTri(locale, org, term, "hocKy", (k) => tc.giu(k))} />
       <div className="page-head">
         <h1>{hocKy.name}</h1>
       </div>
@@ -139,7 +139,7 @@ export default async function Page({ params, searchParams }: {
       <div className="hai-cot">
         <div className="cot-chinh">
           <section className="section" aria-labelledby="gd">
-            <h2 id="gd">{t.ghep((t) => t("chiTiet.hienTai", { giaiDoan: t(`giaiDoan.${hocKy.phase}` as never) }))}</h2>
+            <h2 id="gd">{t.giu(`giaiDoan.${hocKy.phase}`)}</h2>
             {hocKy.phase === "PRECHECK" && <p className="muted">{t.giu("chiTiet.hocSinhActive", { n: d.soHocSinhActive })}</p>}
             {tien && loiThu.length > 0 && (
               <>
@@ -163,15 +163,14 @@ export default async function Page({ params, searchParams }: {
                 </form>
               )}
             </div>
-            <div className="hang-gap-ds">
-              <HangGap nhom="hk-gd" ten={t.giu("chiTiet.loTrinh")} tinhTrang={`${GIAI_DOAN.indexOf(hocKy.phase) + 1}/${GIAI_DOAN.length}`}>
-                <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t.giu("chiTiet.nhanHienTai")} nhanDaQua={t.giu("chiTiet.nhanDaQua")} />
-              </HangGap>
-            </div>
           </section>
         </div>
 
         <div className="cot-phu">
+          <section className="section" aria-labelledby="lo-trinh">
+            <h2 id="lo-trinh">{t.giu("chiTiet.loTrinh")}</h2>
+            <PhaseBar hienTai={hocKy.phase} nhan={nhan} nhanHienTai={t.giu("chiTiet.nhanHienTai")} nhanDaQua={t.giu("chiTiet.nhanDaQua")} />
+          </section>
           {/* Chưa có buổi nào: thêm buổi là việc đang làm, không gấp. */}
           {d.buoi.length === 0 && sanSangSoanBuoi && (
             <section className="section" id="buoi" aria-labelledby="buoi-td">

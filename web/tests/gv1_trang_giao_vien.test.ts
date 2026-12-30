@@ -112,7 +112,10 @@ describe("GV1: nội dung trang", () => {
     expect(h).not.toContain("<dl class=\"gv-so\"");
   });
   it("danh sách điểm danh không bị cắt ngang trên điện thoại", () => {
-    expect(readFileSync(join(__dirname, "../src/components/diem_danh/DsClbDiemDanh.tsx"), "utf8")).toContain("table-wrap bang-du");
+    // NH4: hàng kẻ mảnh thay bảng, nên không còn gì để cắt.
+    const ds = readFileSync(join(__dirname, "../src/components/diem_danh/DsClbDiemDanh.tsx"), "utf8");
+    expect(ds).toContain("list-rows dd-clb");
+    expect(ds).not.toContain("<table");
   });
   it("mỗi học kỳ một câu nói đang ở đâu; lời dặn tăng chỗ chỉ một lần", () => {
     for (const p of GIAI_DOAN.filter((g) => g !== "ARCHIVED")) expect(dung([hk("t", p)], [clb("1", "t")])).toContain((vi.hocKy.giaoVien.cho as Record<string, string>)[p]);

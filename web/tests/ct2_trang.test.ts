@@ -118,7 +118,7 @@ describe("CT2 ô tăng chỗ", () => {
   it("có số đếm hoặc báo chưa có; ô nhập bắt đầu từ số chỗ hiện tại + 1", async () => {
     const p = { locale: "vi", action: async () => {}, an: { org: "thu" }, id: TERM, ten: "Robot", cho: 20 };
     const h = renderToStaticMarkup(await TangCho({ ...p, nhuCau: { club_id: TERM, nv1: 31, chon: 58 } }));
-    expect(h).toContain("Có 31 học sinh chọn đầu tiên trong tổng số 58 học sinh đã chọn. Câu lạc bộ có 20 chỗ.");
+    expect(h).toContain("31 học sinh chọn đầu tiên, 58 đã chọn, 20 chỗ.");
     expect(h).toContain('min="21"');
     expect(renderToStaticMarkup(await TangCho(p))).toContain("Chưa lấy được số học sinh");
   });

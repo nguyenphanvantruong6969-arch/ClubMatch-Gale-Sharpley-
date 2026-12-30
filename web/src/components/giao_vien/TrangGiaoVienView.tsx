@@ -2,6 +2,7 @@ import { ngayGio } from "@/i18n/ngay_gio";
 import EmptyState from "@/components/ui/EmptyState";
 import LienKet from "@/components/LienKet";
 import HinhDi from "@/components/ui/HinhDi";
+import ChangHocKy from "@/components/hoc_ky/ChangHocKy";
 import type { ReactNode } from "react";
 import type { Dich } from "@/i18n/giu_cho";
 import type { Clb, HocKy } from "@/lib/hoc_ky/du_lieu";
@@ -89,11 +90,10 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
           {nhan.giu("giaoVien.diemDanh")}<span className="visually-hidden"> {c.name}</span>
         </LienKet>
         {so && (
-          <dl className="gv-so">
-            <div><dt>{nhan.giu("giaoVien.soHs")}</dt><dd>{so.so_em}</dd></div>
-            <div><dt>{nhan.giu("giaoVien.soBuoi")}</dt><dd>{so.so_buoi}</dd></div>
-            <div><dt>{nhan.giu("giaoVien.theoDoi")}</dt><dd className={so.can_xem > 0 ? "gv-can" : undefined}>{so.can_xem > 0 ? nhan.giu("giaoVien.canXem", { n: so.can_xem }) : nhan.giu("giaoVien.khongAiVang")}</dd></div>
-          </dl>
+          <p className="gv-so">
+            <span>{nhan.giu("giaoVien.tomTat", { em: so.so_em, buoi: so.so_buoi })}</span>
+            <span className={so.can_xem > 0 ? "gv-can" : undefined}>{so.can_xem > 0 ? nhan.giu("giaoVien.canXem", { n: so.can_xem }) : nhan.giu("giaoVien.khongAiVang")}</span>
+          </p>
         )}
         <div className="gv-cuoi">
           <p className="gv-lk gv-loi">
@@ -157,6 +157,7 @@ export default function TrangGiaoVienView({ d }: { d: DuLieuTrang }) {
       {xep.hienTai.map((g) => (
         <section key={g.hk.id} className="section" aria-labelledby={`hk-${g.hk.id}`}>
           <h2 id={`hk-${g.hk.id}`}>{g.hk.name}</h2>
+          <ChangHocKy phase={g.hk.phase} t={nhan} vai="giaoVien" lop="tt-ngang" />
           <p className="muted">{nhan.giu(`giaoVien.cho.${g.hk.phase}`)}</p>
           {g.nhom === "nhuCau" && g.clb.some((c) => c.capacity !== null) && <p className="muted">{nhan.giu("nhuCau.moTa")}</p>}
           {g.nhom === "dangChay" && g.clb.some((c) => !d.soLieu.get(c.id)) && <p>{nhan.giu("giaoVien.chuaTaiSo")}</p>}

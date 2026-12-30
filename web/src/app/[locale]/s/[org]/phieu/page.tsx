@@ -43,7 +43,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <div className="page-head">
         <p className="chi-in">{o.data.name}, {hk.name}</p>
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede no-print">{t.giu("ledeHocSinh")}</p>
       </div>
       <PhieuView locale={locale} d={r.data} />
     </div>

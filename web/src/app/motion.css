@@ -29,6 +29,8 @@
   .tile, .icon-btn:not(.rank-handle), .theme-btn, .menu-btn, .toast-x { transition: --bam var(--t-fast) linear, transform var(--t-fast) var(--ease-out); }
   .icon-btn:not(.rank-handle):active, .theme-btn:active, .menu-btn:active, .toast-x:active { transform: scale(0.97); }
   .tile:active { transform: scale(0.985); }
+  /* NH3: hàng danh sách không co lại khi bấm (mép hàng phải đứng yên), chỉ tô nền. */
+  .reg .tile:active { transform: none; background: var(--selected); }
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover { box-shadow: var(--shadow-lift); }
     .result-block { transition: box-shadow var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }

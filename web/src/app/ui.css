@@ -38,7 +38,7 @@
   :where(.link-btn, a.crumb, a.cham)::after { content: ""; position: absolute; inset: 0 calc(-1 * var(--s-xs)); }
   /* Chi tiết: nới thêm vào chỗ trống quanh nó. Trên thẻ chọn thì chỉ nới sang trái, không lấn vào thẻ. */
   .xt-viec .tile-more::after { inset: calc(-1 * var(--s-xs)) calc(-1 * var(--s-xs)) calc(-1 * var(--s-xs)) calc(-1 * var(--s-md)); }
-  .tile-item .tile-more::after { inset-inline-start: calc(-1 * var(--s-2xl)); }
+  .tile-item .tile-more::after { inset-inline-start: calc(-1 * var(--s-xs)); }
   .hang-ds { list-style: none; margin: 0; padding: 0; border-block-end: 1px solid var(--border); }
   .hang { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-md); align-items: baseline; }
   .hang, .ghi { padding-block: var(--s-sm); border-block-start: 1px solid var(--border); }
@@ -58,7 +58,7 @@
   body:has([data-loi-ket-qua]) .dai-ket-qua { display: none; }
   .hang-them, .ghi { display: grid; gap: var(--s-2xs); justify-items: start; }
   /* Màn rộng: tên, bốn cột dữ kiện và tỉ lệ nằm trên một dòng, cột rộng cố định nên mọi hàng thẳng nhau. */
-  @media (min-width: 60rem) {
+  @container (min-width: 52rem) {
     .hang { grid-template-columns: minmax(0, 1fr) 36rem 8rem; }
     .hang > .hang-cot { grid-area: 1 / 2; grid-template-columns: 7rem 8rem 9rem 1fr; }
     .hang-so { grid-area: 1 / 3; }
@@ -155,11 +155,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Đồng hồ tới hạn: chỉ chữ số vừa đổi trượt xuống, một lần mỗi phút (Truong, 2026-12-28, theo Telegram). */
-  .cs > .cs-ra { display: block; position: absolute; inset: 0; animation: 200ms var(--ease-out) both cs-ra; }
-  .cs > .cs-vao { animation: 300ms var(--ease-out) both cs-vao; }
-  @keyframes cs-ra { to { opacity: 0; translate: 0 70%; } }
-  @keyframes cs-vao { from { opacity: 0; translate: 0 -70%; } }
   @starting-style {
     .toast { opacity: 0; translate: 0 0.5rem; }
   }
@@ -192,7 +187,7 @@
 /* PX30: ba trạng thái của nút, ngoài @layer để áp cho mọi loại nút. PM1: nút tắt có viền đứt nét, để khác nút thứ hai đang bật (cũng xám).
    Tắt: một cặp xám chung, không dùng opacity (chữ vẫn đủ tương phản: --text-2 trên --surface-3). */
 :is(.btn, .icon-btn, .link-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { cursor: not-allowed; }
-:is(.btn, .icon-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: var(--surface-3); color: var(--text-2); border-color: var(--border-control); border-style: dashed; }
+:is(.btn, .icon-btn):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: var(--surface-3); color: var(--text-2); border-color: color-mix(in oklab, var(--border-control) 50%, transparent); }
 .link-btn:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { color: var(--text-2); text-decoration: none; }
 /* Đang xử lý: giữ bậc màu của cú bấm, chữ và kích thước không đổi; vòng quay nằm trong phần đệm, cạnh chữ. */
 :is(.btn, .link-btn)[aria-busy="true"] { --bam: 1; cursor: progress; }

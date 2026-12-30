@@ -142,7 +142,7 @@
   --tap: 48px;
   --shadow-lift: 0 1px 2px oklch(0.2252 0.0051 39.4 / 0.08), 0 8px 24px oklch(0.2252 0.0051 39.4 / 0.10);
   --shadow-sheet: 0 -1px 0 var(--c-outline-variant), 0 -8px 24px oklch(0.2252 0.0051 39.4 / 0.06);
-  --shadow-hop: 0 1px 2px oklch(0.2252 0.0051 39.4 / 0.10), 0 3px 8px oklch(0.2252 0.0051 39.4 / 0.08);   /* hộp dữ kiện và đồng hồ tới hạn */
+  --shadow-hop: 0 1px 2px oklch(0.2252 0.0051 39.4 / 0.05);   /* hộp dữ kiện và đồng hồ tới hạn */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --t-fast: 150ms;
   --t-base: 200ms;

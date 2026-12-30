@@ -1,4 +1,5 @@
 import { ngayGio } from "@/i18n/ngay_gio";
+import MocTienDo from "@/components/ui/MocTienDo";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
@@ -11,7 +12,7 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { buocTiep, docDanhSachHocKy, docOrg, docTienDo, kiemTraChuyen } from "@/lib/hoc_ky/du_lieu";
 import {
-  buocThuatSi, chonHocKyHienTai, congTienDo, coTienDo, phanTramBuoc, phanTramTheoLop, type BuocThuatSi, type MaBuoc,
+  buocThuatSi, chonHocKyHienTai, congTienDo, coTienDo, phanTramTheoLop, type BuocThuatSi, type MaBuoc,
   type PhanTramLop, type TongTienDo, viecTiepTheo, type Viec,
 } from "@/lib/trang_chu_admin/viec_tiep";
 import { passkeyBat } from "@/lib/passkey/cau_hinh";
@@ -97,7 +98,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const hocKy = hrefCong(locale, `/a/${org}/hoc-ky`);
   const ganDay = (dsHocKy ?? []).slice(0, 3);
   const buoc: BuocThuatSi[] = buocThuatSi({ coDanhSach, coMa, phase: hienTai?.phase ?? null });
-  const pt = phanTramBuoc(buoc);
   const soXong = buoc.filter((b) => b.trangThai === "xong").length;
   const denBuoc: Record<MaBuoc, string> = {
     taoTruong: hrefCong(locale, `/a/${org}/thanh-vien`),
@@ -167,26 +167,14 @@ export default async function Page({ params }: { params: Promise<{ org: string }
               {tW.giu("tienDo", { xong: soXong, tong: buoc.length })}
               {hienTai && <>. {tV.giu("hocKyHienTai", { ten: hienTai.name })} <span className="chip">{tGd.giu(hienTai.phase)}</span></>}
             </p>
-            <span className="seat-bar thuat-si-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pt}
-              aria-valuetext={tW("tienDo", { xong: soXong, tong: buoc.length })}
-              aria-label={tW("tienDo", { xong: soXong, tong: buoc.length })}>
-              <span className="seat-fill" style={{ width: `${pt}%` }} />
-            </span>
             <ol className="thuat-si">
               {buoc.map((b, i) => (
                 <li key={b.ma} data-trang-thai={b.trangThai} aria-current={b.trangThai === "dang" ? "step" : undefined}>
-                  <span className="rank-n" aria-hidden="true">{i + 1}</span>
+                  <MocTienDo so={i + 1} />
                   <div className="thuat-si-noi-dung">
                     <h3>
                       {tW.giu(`buoc.${b.ma}.ten` as never)}{" "}
-                      <span className={b.trangThai === "xong" ? "chip chip-ok" : "chip"}>
-                        {b.trangThai === "xong" && (
-                          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                            <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
-                          </svg>
-                        )}
-                        {tW.giu(`trangThai.${b.trangThai}`)}
-                      </span>
+                      <span className="phase-tag">{tW.giu(`trangThai.${b.trangThai}`)}</span>
                     </h3>
                     {b.trangThai === "dang" && (
                       <>

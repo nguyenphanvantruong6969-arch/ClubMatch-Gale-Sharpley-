@@ -1,5 +1,50 @@
 # CHANGELOG
 
+## 2026-12-30 — NH6 (web): tiến độ là một đường thẳng có tick
+
+- Theo Truong: mọi chỗ nói về tiến độ được vẽ thành một đường nối các mốc, tick xanh cho mốc đã xong, chấm cam cho mốc hiện tại, kèm việc cần làm.
+- Trang học kỳ của quản trị: mười giai đoạn đứng cột phải, luôn mở. Trang chủ quản trị: năm bước nối bằng đường, bỏ thanh phần trăm và nhãn chữ. Học sinh: bốn chặng (bên phải từ 75rem). Giáo viên: năm chặng dưới tên học kỳ. Phiếu đăng ký: vạch ba bước và số bước nằm ở thanh nút, giữa «Quay lại» và nút đi tiếp.
+- Không đổi dữ liệu hay luật chuyển giai đoạn. Tệp: `web/src/components/ui/{TienTrinh,MocTienDo,VachBuoc}.tsx`, `components/hoc_ky/{PhaseBar,ChangHocKy}.tsx`, `lib/hoc_ky/chang.ts`, các trang `s/[org]`, `a/[org]`, `a/[org]/hoc-ky/[term]`, `TrangGiaoVienView`, `DangKyForm`, `globals.css`, `messages/{vi,en}.json`, `hinh_trang.ts` (sinh lại).
+- Kiểm thử: `web/tests/nh6_tien_trinh.test.ts` (mới).
+
+## 2026-12-30 — NH5 (web): mép tờ trắng nhạt dần vào nền hồng
+
+- Theo Truong: chuyển từ trắng sang hồng mượt hơn. Từ 64rem, mép tờ trắng có quầng cùng màu nhạt dần; trang hai cột dùng quầng hẹp. Điện thoại không đổi.
+- `web/src/app/globals.css`, `DESIGN.md`.
+
+## 2026-12-30 — NH4 (web): trạng thái "Đang mở", cùng một kiểu cho các tab khác
+
+- Theo Truong: chỗ "Còn 4 ngày." thay bằng trạng thái "Đang mở." hoặc "Đã đóng."; trang đang mở tự đổi khi hết hạn.
+- Thử thách của học sinh: mỗi hàng nói đang mở đến lúc nào, đã đóng lúc nào hay bao giờ mở.
+- Điểm danh: danh sách câu lạc bộ thành hàng kẻ mảnh, không còn bảng bị cắt trên điện thoại. Câu lạc bộ phụ trách: ba ô số thành một dòng.
+- Trang đọc trước: một cột, nút "i". Trang học sinh và giáo viên có thanh tab chung một cột ở giữa. Thông báo ở cột phụ không còn đóng khung.
+- `web/src/components/dang_ky/HanDangKy.tsx` (thay `DemNguoc.tsx`), `ChiTietClb.tsx`, `diem_danh/DsClbDiemDanh.tsx`, `giao_vien/TrangGiaoVienView.tsx`, `PortalTabs.tsx`, `trang/KhungCho.tsx`, trang `s/thu-thach`, `t/diem-danh`, hai trang học kỳ của quản trị, `globals.css`, `ui.css`, `messages/{vi,en}.json`, `hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Tests: `web/tests/{hd1_dong_ho,hd1_hop_du_kien,gg1_d,gv1_trang_giao_vien,nh1_bot_nhua,pc1_phan_cap}.test.ts` theo thiết kế mới.
+
+## 2026-12-29 — NH3 (web): trang đăng ký của học sinh thành danh sách một dòng
+
+- Truong duyệt bản mẫu dựng sau khi đo các trang của Apple. Mỗi câu lạc bộ là một hàng ngăn bằng đường mảnh: vòng chọn, tên, một dòng (loại, số chọn và số chỗ), nút "i" mở chi tiết.
+- Đồng hồ ba ô thành một câu cạnh hạn đóng ("Còn 4 ngày."). Có hai buổi trở lên thì có dải nút ngày dính dưới thanh đầu trang. Cả trang chung một cột ở giữa.
+- Bỏ khỏi danh sách: hình chủ đề, mô tả ngắn, vạch số chỗ, chữ "Đông". Mô tả vẫn xem được sau nút "i". Số chọn và số chỗ giữ nguyên.
+- `web/src/components/dang_ky/{DangKyForm,DemNguoc,ChiTietClb}.tsx`, `web/src/app/{globals,ui,motion}.css`, `web/messages/{vi,en}.json`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `web/scripts/kiem-trang-cong.mjs`, `DESIGN.md`.
+- Tests: `web/tests/{bt1_chu_de,gg1_d,hd1_dong_ho,hd1_hop_du_kien,nh1_bot_nhua}.test.ts` theo thiết kế mới.
+
+## 2026-12-29 — NH2 (web): bớt chữ ở các cổng học sinh, phụ huynh, giáo viên, quản trị
+
+- Theo Truong ("minimize instruction and words where possible"): hơn 250 câu hướng dẫn và thông báo được viết ngắn lại (tiếng Việt và tiếng Anh), 4 câu giới thiệu hiển nhiên được bỏ. Hạn chót, hệ quả, quyền riêng tư và lý do kết quả xếp giữ nguyên.
+- Sửa theo góp ý của Truong cùng ngày: câu nghe gắt hoặc cụt được viết lại thành câu đầy đủ, nhẹ; khi cần tìm người thì dùng "liên lạc với" thay cho "hỏi", "báo" (cả VI và EN).
+- Không đổi trang công khai, văn bản pháp lý, lời đồng ý và `ketQua.lyDo.*`.
+- `web/messages/{vi,en}.json`, trang `nhat-ky`, `parent`, `s/phieu`, `t/danh-sach`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Tests: `web/tests/ct2_trang.test.ts` theo câu mới.
+
+## 2026-12-29 — NH1 (web): phiếu đăng ký của học sinh bớt cảm giác "nhựa"
+
+- Theo phản hồi của một người xem thiết kế. Đồng hồ tới hạn bỏ khung xám viền đậm bao ngoài, còn ba ô số.
+- Thẻ câu lạc bộ trong phiếu là một ô viền mảnh, liên kết "Chi tiết" nằm trong ô. Vạch số chỗ mảnh và xám, không còn vạch đen.
+- Nút đang tắt ở mọi trang bỏ viền nét đứt. Bóng của hộp dữ kiện và dòng trạng thái nhẹ đi.
+- `web/src/app/{globals,ui,tokens}.css`, `web/src/components/dang_ky/DangKyForm.tsx`, `web/src/lib/giao_dien/hinh_trang.ts` (sinh lại), `DESIGN.md`.
+- Tests: `web/tests/nh1_bot_nhua.test.ts` (mới).
+
 ## 2026-12-29 — TD5 (web): thanh trên cùng thành viên kính nổi
 
 - Theo Truong ("reimagine cái thanh ở trên cùng", "sang trọng hơn", "có thể bo tròn"), học cách Apple làm thanh điều hướng: nền kính, ít đường kẻ, mục để trần.

@@ -6,7 +6,7 @@ import { createElement, createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import vi from "../messages/vi.json";
-import DemNguoc from "../src/components/dang_ky/DemNguoc";
+import HanDangKy from "../src/components/dang_ky/HanDangKy";
 import TrangThai from "../src/components/ui/TrangThai";
 import HopDuKien from "../src/components/ui/HopDuKien";
 import { demNguoc } from "../src/lib/hoc_ky/phieu_dang_ky";
@@ -27,27 +27,20 @@ describe("HD1: đồng hồ tới hạn", () => {
   it("hết hạn, không có hạn hay hạn hỏng thì không hiện", () => {
     for (const x of ["2026-12-10T00:00:00Z", "2026-12-09T00:00:00Z", "hỏng", null]) expect(so(x)).toBeNull();
   });
-  it("ba ô luôn đủ hai chữ số; trình đọc màn hình nghe một câu", () => {
-    const ra = renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(DemNguoc, { han: "2026-12-14T03:07:00Z", bayDau: bay.getTime(), children: null }) }));
-    expect([...ra.matchAll(/<span class="cs"><span>(\d)<\/span><\/span>/g)].map((m) => m[1]).join("")).toBe("040307");
-    expect(ra).toContain('<p class="visually-hidden">Còn 4 ngày 3 giờ 7 phút.</p>');
-    expect(ra).toContain('class="dem-so" aria-hidden="true"');
-    expect(ra).not.toMatch(/cs-ra|cs-vao/);
+  it("một dòng: đang mở hay đã đóng (NH4 thay số ngày còn lại, Truong 2026-12-29)", () => {
+    const ve = (han: string) => renderToStaticMarkup(h(NextIntlClientProvider, { locale: "vi", messages: vi as never, timeZone: "UTC", children: h(HanDangKy, { han, bayDau: bay.getTime(), children: null }) }));
+    expect(ve("2026-12-14T03:07:00Z")).toContain("Đang mở.");
+    expect(ve("2026-12-09T03:07:00Z")).toContain("Đã đóng.");
+    expect(ve("2026-12-14T03:07:00Z")).not.toMatch(/Còn \d|dem-so|cs-ra|cs-vao/);
+    expect(ve("hỏng")).not.toContain("han-tt");
   });
-  it("giờ máy chủ; ba cột và chữ số rộng bằng nhau; không đỏ", () => {
-    const s = doc("src/components/dang_ky/DemNguoc.tsx"), css = doc("src/app/globals.css");
+  it("giờ máy chủ; không đỏ, không chuyển động", () => {
+    const s = doc("src/components/dang_ky/HanDangKy.tsx"), css = doc("src/app/globals.css");
     expect(s).toMatch(/useState\(bayDau\)/);
     expect(s).toMatch(/bayDau - Date\.now\(\)/);
-    expect(css).toMatch(/\.dem-so \{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
-    expect(css).toMatch(/\.cs \{[^}]*inline-size: 0\.68em/);
-    for (const [, khoi] of css.matchAll(/\.dem-[^{]*\{([^}]*)\}/g)) expect(khoi).not.toMatch(/animation|transition|danger|--action/);
-  });
-  it("chữ số chỉ trượt khi máy cho phép chuyển động, không quá 300 ms, không lặp", () => {
-    const ui = doc("src/app/ui.css"), moc = ui.indexOf("@media (prefers-reduced-motion: no-preference)");
-    expect(doc("src/app/globals.css")).toMatch(/\.cs > \.cs-ra \{ display: none; \}/);
-    const dong = [...ui.matchAll(/animation: (\d+)ms ([^;]*cs-(?:ra|vao));/g)];
-    expect(dong).toHaveLength(2);
-    for (const m of dong) { expect(m.index).toBeGreaterThan(moc); expect(Number(m[1])).toBeLessThanOrEqual(300); expect(m[2]).not.toContain("infinite"); }
+    const khoi = [...css.matchAll(/\.han-(?:dk|tt)[^{]*\{([^}]*)\}/g)];
+    expect(khoi.length).toBeGreaterThan(0);
+    for (const [, k] of khoi) expect(k).not.toMatch(/animation|transition|danger|--action/);
   });
 });
 
