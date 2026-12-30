@@ -131,7 +131,7 @@ export default async function Page({ params, searchParams }: {
             <div className="field"><label htmlFor="bw">{t.giu("chiTiet.buoiThu")}</label>
               <ChonThu id="bw" name="thu" o="bt" autoFocus={vua === "daThemBuoiHk"}><option value="" />{THU.map((n) => (<option key={n} value={n}>{t(`chung.thu.t${n}` as never)}</option>))}</ChonThu></div>
             <div className="field"><label htmlFor="bt">{t.giu("chiTiet.buoiTen")}</label><input id="bt" name="ten" type="text" required maxLength={64} className="be-vua" placeholder={t("chiTiet.buoiViDu")} /></div>
-            <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
+            <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chiTiet.themBuoiNut")}</NutGui></div>
           </form>
   );
   return (
@@ -401,7 +401,7 @@ export default async function Page({ params, searchParams }: {
                     <span className="hint">{t.giu("chiTiet.clbLoaiHint")}</span></div>
                   <div className="field"><label htmlFor="cc">{t.giu("chiTiet.clbChoToiDa")}</label><input id="cc" className="be-so" required={loaiMoi !== "FREE"} name="cho" type="number" min={1} step={1} inputMode="numeric" />
                     <span className="hint">{t.giu("chiTiet.clbChoHint")}</span></div>
-                  <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chung.them")}</NutGui></div>
+                  <div className="row-actions"><NutGui className="btn btn-secondary">{t.giu("chiTiet.themClbNut")}</NutGui></div>
                 </form>
               </details>
             )}
