@@ -39,4 +39,7 @@ describe("NM1: nền trung tính, nút mực, đất nung là của logo", () =>
   it("màu logo không lên nút, liên kết hay nền chữ", () => {
     for (const l of luat.filter((x) => x.than.includes("var(--brand)"))) expect(l.chon).toMatch(/^\.(kh-|doi-|dc$)|^@theme/);
   });
+  it("nút ngày đang chọn có nền màu chữ nên dùng lớp phủ đậm, nếu không bấm sẽ không thấy đổi", () => {
+    expect(readFileSync("src/app/bam.css", "utf8")).toMatch(/\.reg-ngay button\[aria-current="true"\] \{ --bam-mau: var\(--press-dam\); \}/);
+  });
 });

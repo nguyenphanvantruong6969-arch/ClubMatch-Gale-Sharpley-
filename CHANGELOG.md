@@ -11,6 +11,7 @@
 - Test: `web/tests/nm2_goi_y_va_quan_tri.test.ts` (mới), `ct2_trang`, `gg1_a` theo cách bày mới.
 
 ## 2026-12-30 — NM1 (web): nền xám trung tính, nút màu mực, đất nung chỉ còn ở logo
+- Nút ngày đang chọn ở trang đăng ký dùng lớp phủ đậm khi bấm (`bam.css`): với màu mới, lớp phủ thường trùng màu nền nên bấm không thấy đổi.
 
 - Truong: "màu đất nung của chúng ta nhìn hơi AI", chọn phương án C trong bốn bảng màu dựng trên trang thật. Nền `#f6f6f5`, chữ, nút và liên kết `#1d1d1c`; giao diện Đêm đổi theo.
 - Đất nung còn ở logo, các hình của logo, dải đồi chân trang và mốc trong hình số liệu (`--so-lieu`). Quầng sau máy ở trang chủ đổi sang xám. Không đổi chữ, bố cục, dữ liệu.
