@@ -60,3 +60,8 @@ def test_han_gan_hon_5_ngay_thi_chua_mo_duoc(pg):  # noqa: F811
     assert "han_dong_qua_gan" in ma("now() + interval '2 days'")
     assert "han_dong_qua_gan" not in ma("now() + interval '6 days'")
     assert "han_dong_qua_gan" not in ma("null")
+
+
+def test_qua_han_thi_khong_nhac_nop(pg):  # noqa: F811
+    _han(pg, "now() - interval '1 minute'")
+    assert _loi(_goi(pg, "a1", "public.nhac_dang_ky('%s')" % G["TO"])) == ["het_han_dang_ky"]

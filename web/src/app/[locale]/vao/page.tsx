@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <VaoForm locale={locale} ve={ve} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null} />
       </TinNhanKhach>
       <p className="muted small">{t.giu("matPhieu")}</p>
-      <p className="muted small"><Link href="/sign-in">{t.giu("dangNhapEmail")}</Link></p>
+      <p className="muted small">{ve ? <Link href={{ pathname: "/sign-in", query: { ve } }}>{t.giu("dangNhapEmail")}</Link> : <Link href="/sign-in">{t.giu("dangNhapEmail")}</Link>}</p>
     </div>
   );
 }

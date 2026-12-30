@@ -101,9 +101,10 @@ export async function luuChuDeClb(f: F) {
  */
 export async function datHanDong(f: F) {
   await chay(f, true, async (p, term) => {
-    const h = await docHocKy(p.rest, term);
-    if (!h.ok || !h.data) return e("khong_tim_thay");
-    const han = hanTuForm(chuoi(f, "han"), h.data.phase === "OPEN" ? h.data.opens_at : null, new Date());
+    // Mốc 120 giờ tính từ lúc cổng mở: khi đang OPEN đó là lần chuyển giai đoạn gần nhất.
+    const h = await p.rest.select<{ phase: string; phase_changed_at: string | null }>("term", `id=eq.${term}&select=phase,phase_changed_at&limit=1`);
+    if (!h.ok || !h.data?.[0]) return e("khong_tim_thay");
+    const han = hanTuForm(chuoi(f, "han"), h.data[0].phase === "OPEN" ? h.data[0].phase_changed_at : null, new Date());
     if (han !== null && "loi" in han) return e(han.loi);
     return p.rest.patch("term", `id=eq.${term}`, { closes_at: han === null ? null : han.iso });
   }, () => ({ ok: "daLuuHan" }));

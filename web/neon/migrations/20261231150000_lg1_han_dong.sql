@@ -230,6 +230,38 @@ begin
   return jsonb_build_object('ok', true, 'data', jsonb_build_object('phase', p_to, 'warnings', '[]'::jsonb), 'errors', '[]'::jsonb);
 end $function$;
 
+create or replace function public.nhac_dang_ky(p_term uuid) returns jsonb
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_org   uuid;
+  v_phase text;
+  v_n     integer;
+begin
+  select org_id, phase into v_org, v_phase from public.term where id = p_term;
+  if v_org is null or not (public.is_platform_admin() or public.has_role(v_org, array['school_admin'])) then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'khong_du_quyen', 'params', '{}'::jsonb)));
+  end if;
+  if v_phase <> 'OPEN' then
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'chua_mo_dang_ky', 'params', '{}'::jsonb)));
+  end if;
+  if not app.con_han_dang_ky(p_term) then   -- LG1: qua han thi khong nhac nop nua
+    return jsonb_build_object('ok', false, 'data', null, 'errors', jsonb_build_array(jsonb_build_object('code', 'het_han_dang_ky', 'params', '{}'::jsonb)));
+  end if;
+  insert into public.notification (user_id, org_id, kind, payload)
+  select m.user_id, v_org, 'nhac_dang_ky', jsonb_build_object('term_id', p_term)
+    from public.membership m
+   where m.org_id = v_org and m.role = 'student' and m.status = 'active'
+     and not exists (select 1 from public.registration r where r.membership_id = m.id and r.term_id = p_term and r.status = 'submitted')
+     and not exists (select 1 from public.notification n
+                      where n.user_id = m.user_id and n.kind = 'nhac_dang_ky' and n.payload ->> 'term_id' = p_term::text
+                        and n.created_at > now() - interval '24 hours');
+  get diagnostics v_n = row_count;
+  insert into public.audit_log (org_id, actor_id, action, entity, entity_id, before, after)
+  values (v_org, app.uid(), 'nhac_dang_ky', 'term', p_term, null, jsonb_build_object('da_nhac', v_n));
+  return jsonb_build_object('ok', true, 'errors', '[]'::jsonb, 'data', jsonb_build_object('da_nhac', v_n));
+end $$;
+
 drop policy if exists lg1_han_registration_insert on public.registration;
 create policy lg1_han_registration_insert on public.registration as restrictive for insert to authenticated
   with check (app.con_han_dang_ky(term_id));
