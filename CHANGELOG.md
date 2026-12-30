@@ -6,7 +6,7 @@
 - Bỏ: Chạy thử, phiên đăng nhập, thông báo câu lạc bộ và phiếu giải trình (giáo viên), "Vì sao" (một dòng), gợi ý in (danh sách, phiếu), dòng ghi chú lặp ở đơn báo sai.
 - Cắt ngắn: đổi chỗ, thành viên (3 dòng), passkey (2 trang), ngày nghỉ chung, đơn báo sai.
 - Giữ: hạn, số liệu, hậu quả, quyền riêng tư, trạng thái rỗng, văn bản pháp lý và nghiên cứu.
-- Tệp: web/src (9 tệp), web/messages/{vi,en}.json. Test: toàn bộ `npm test` của web.
+- Tệp: web/src (9 tệp), web/messages/{vi,en}.json, web/src/lib/giao_dien/hinh_trang.ts (khung chờ sinh lại). Test: toàn bộ `npm test` của web, `so-khung-cho.mjs`.
 
 ## 2026-12-30 — NT3 (web): trang giáo viên căn giữa, bỏ chữ phụ
 
