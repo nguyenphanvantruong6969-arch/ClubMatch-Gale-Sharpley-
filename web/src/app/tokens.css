@@ -51,6 +51,8 @@
   /* NT1: nút thứ hai phủ màu đất nhạt, chữ đất đậm (kiểu tinted của Apple), thay nền xám nhìn như nút tắt. */
   --tint:             color-mix(in oklab, var(--c-clay-deep) 16%, var(--c-lowest));
   --on-tint:          var(--c-clay-deeper);
+  --nut-rong:         14.5rem;   /* NT2: một cỡ cho mọi nút; đủ cho nhãn dài nhất */
+  --nut-cao:          3.25rem;
   --brand:            var(--c-clay);
   --action:           var(--c-clay-deep);
   --action-hover:     var(--c-clay-deeper);

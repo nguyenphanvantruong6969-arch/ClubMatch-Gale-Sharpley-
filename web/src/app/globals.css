@@ -1159,9 +1159,7 @@
   p.gy-cot { display: block; }
   .gy-cot dd { font-size: var(--fs-figure); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
   .gy-cot dd.gy-chu, .gy-cot small { font-size: var(--fs-label); }
-  /* NT1 (Truong, 2026-12-30: «học hỏi apple thiết kế nút»): việc mở ra được trông như nút phủ màu nhạt của Apple (tinted), chữ không xuống dòng. */
-  .gy-mo > summary { display: inline-flex; align-items: center; min-block-size: var(--tap); padding-inline: var(--s-md); border-radius: var(--r-md); background: var(--tint); white-space: nowrap; cursor: pointer; color: var(--on-tint); font-size: 1rem; font-weight: 600; }
-  .gy-mo > summary:hover { background: color-mix(in oklab, var(--tint), var(--on-tint) 8%); }
+  .gy-mo > summary { display: inline-flex; align-items: center; min-block-size: var(--tap); white-space: nowrap; cursor: pointer; color: var(--action); font-size: var(--fs-label); font-weight: 600; }
   .gy-mo > summary::after { content: ""; inline-size: 0.45rem; block-size: 0.45rem; margin-inline-start: var(--s-xs); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
   .gy-mo[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   /* BN2: việc ít dùng là hàng kẻ mảnh: tên bên trái, tình trạng và mũi tên ở mép phải, thẳng cột ở mọi hàng. */
@@ -1534,6 +1532,24 @@
 .canh-cu .wrap { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; }
 .canh-cu p { margin: 0; max-inline-size: none; }
 @supports (color: color-mix(in srgb, red, blue)) { .canh-cu { display: none; } }
+
+/* NT2 (Truong, 2026-12-30: "buttons have to be consistent", "the lowest number of button as possible"): mỗi màn hình nhiều nhất một nút,
+   là nút đầy, và mọi nút cùng một cỡ. Việc còn lại là chữ bấm được. Nút bật tắt, nút Google và Microsoft, bảng cookie, đầu trang giữ dạng cũ. */
+main .btn-primary:not(.demo-dock *), main :is(.nut-google, .nut-microsoft) .btn {
+  inline-size: min(var(--nut-rong), calc(100vw - 2rem)); min-inline-size: 0; max-inline-size: none; min-block-size: var(--nut-cao); flex: 0 1 auto;
+  padding-inline: var(--s-sm); justify-content: center; font-size: 1.0625rem;
+}
+main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *) {
+  inline-size: auto; min-inline-size: 0; min-block-size: var(--tap); flex: 0 0 auto; padding: 0; justify-content: flex-start;
+  background-color: transparent; border: 0; box-shadow: none; color: var(--action); font-size: 1rem;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+}
+main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):hover { color: var(--action-hover); text-decoration-thickness: 2px; }
+main .btn-secondary:not([aria-pressed]):is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) { background-color: transparent; color: var(--text-2); text-decoration: none; }
+:root main .btn-secondary:not([aria-pressed]):not(:is(.nut-google, .nut-microsoft) *):active { color: var(--text); }
+
+/* NT2: trên điện thoại, thanh nút dính đáy còn chứa "Quay lại" và số bước, nên nút lấy phần còn lại để thanh giữ một hàng và không che danh sách. */
+@media (max-width: 39.99rem) { main .action-bar .btn-primary { inline-size: auto; min-inline-size: min-content; flex: 1 1 0; } }
 
 /* NT1: nút một dòng. Riêng khi chữ được phóng to tới mức khổ trang còn dưới 19rem (khoảng 120 % trên điện thoại 360px) thì cho xuống dòng,
    vì nếu không nhãn sẽ tràn khỏi màn hình và người cần chữ to không đọc được (CHU1). rem ở đây theo cỡ chữ đang dùng. */

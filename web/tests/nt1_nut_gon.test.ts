@@ -102,3 +102,14 @@ describe("NT1: nhãn nút ngắn", () => {
     expect([...dai].sort()).toEqual([]);
   });
 });
+
+describe("NT2: ít nút nhất, mọi nút một cỡ", () => {
+  const css = doc("src/app/globals.css");
+  it("trong thân trang chỉ nút đầy là nút, cùng rộng cùng cao", () => {
+    expect(css).toMatch(/\nmain \.btn-primary:not\(\.demo-dock \*\), [^{]*\{\s*inline-size: min\(var\(--nut-rong\), [^;]+;[^}]*min-block-size: var\(--nut-cao\)/);
+    expect(css).toMatch(/\nmain \.btn-secondary:not\(\[aria-pressed\]\)[^{]*\{[^}]*background-color: transparent;[^}]*text-decoration: underline/);
+  });
+  it("việc mở ra là chữ, không phải nút", () => {
+    expect(/\n  \.gy-mo > summary \{([^}]*)\}/.exec(css)![1]).not.toMatch(/background|padding-inline/);
+  });
+});

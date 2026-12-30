@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 — NT2 (web): ít nút hơn, mọi nút một cỡ
+
+- Mỗi màn hình nhiều nhất một nút (nút đầy). Nút phụ và việc mở ra trở lại thành chữ bấm được, không bỏ chức năng nào.
+- Mọi nút trong thân trang cùng cỡ (14,5rem x 3,25rem), ở điện thoại và máy tính.
+- Tệp: `web/src/app/{globals,tokens}.css`, `DESIGN.md`. Kiểm thử: `web/tests/nt1_nut_gon.test.ts`.
+
 ## 2026-12-30 — NT1 (web): nút ngắn, một dòng, nổi hơn
 
 - Mọi nhãn nút tối đa 5 từ và nằm trên một dòng; chỉ khi chữ phóng to quá khổ màn hình (khổ dưới 19rem) mới xuống dòng. Nhãn ngắn khi ngữ cảnh đã rõ ("Duyệt", "Gán", "Đóng cổng"), dài hơn khi chưa rõ ("Kiểm tra trước mở cổng", "Xem số lượng đăng ký").
