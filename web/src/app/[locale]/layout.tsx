@@ -13,6 +13,7 @@ import BaoDangXuLy from "@/components/BaoDangXuLy";
 import DangMo from "@/components/DangMo";
 import GiuCheDo from "@/components/GiuCheDo";
 import GiuNgonNgu from "@/components/GiuNgonNgu";
+import PhanHoiVui from "@/components/PhanHoiVui";
 import PhanTich from "@/components/PhanTich";
 import SuKienVao from "@/components/vao/SuKienVao";
 import SiteFooter from "@/components/SiteFooter";
@@ -86,6 +87,7 @@ export default async function LocaleLayout({
           {!daNhac && <CanhTrinhDuyet locale={locale} />}
           <SiteHeader />
           <main id="main">{children}</main>
+          <PhanHoiVui />
           <SiteFooter />
           <PhanTich />
           <BangDongYCookie />

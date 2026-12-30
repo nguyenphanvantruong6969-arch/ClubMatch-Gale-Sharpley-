@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM14 (web): phản hồi khi bấm nút và khi tiến độ đi tới
+
+- Truong: "đối với mỗi cái nút được bấm phải có animation", thanh tiến độ dịch chuyển cũng vậy. Bấm nút thì lún nhẹ rồi toả một vòng sáng; tab chọn ngày và menu quản trị có vạch trượt; bước vừa hoàn thành được tô đoạn nối, hiện dấu tích; thanh tỉ lệ chạy tới số mới. Không pháo giấy, không nảy quá đà; tắt chuyển động thì không có hiệu ứng.
+- Tệp: web/src/components/{PhanHoiVui,VachTab,MucQuanTri}.tsx, dang_ky/DangKyForm.tsx, web/src/lib/giao_dien/moc_moi.ts, motion.css, layout.tsx, DESIGN.md. Test: web/tests/nm14_phan_hoi_vui.test.ts.
+
 ## 2026-12-30 — NM13 (web): vạch tab trượt khi đổi tab
 
 - Truong: "phần đầu đi trước phần đuôi theo sau giống như slide qua". Vạch mực trượt sang tab mới ngay khi bấm (340 ms), mép đi đầu chạy trước, mép đuôi bắt kịp sau; qua cả khung chờ và lần nạp lại trang. Người tắt chuyển động chỉ thấy vạch đổi chỗ. Không có script thì viền tab như cũ.

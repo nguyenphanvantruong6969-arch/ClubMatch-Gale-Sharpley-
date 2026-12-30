@@ -12,20 +12,22 @@ const HAN_NHO_MS = 10_000;
  * Chỉ đổi `clip-path` nên không xê dịch bố cục. Không có script thì viền của tab đang xem giữ nguyên.
  * Nhớ số thứ tự chứ không nhớ điểm ảnh: tab đang xem in đậm nên rộng khác lúc chưa chọn.
  */
-export default function VachTab() {
+export default function VachTab({ doc: dung = false }: { doc?: boolean }) {
   const vach = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const v = vach.current, thanh = v?.parentElement;
     if (!v || !thanh) return;
-    const tab = [...thanh.querySelectorAll<HTMLElement>(":scope > a")];
-    const chon = tab.findIndex((a) => a.getAttribute("aria-current") === "page");
+    const tab = [...thanh.querySelectorAll<HTMLElement>("a, button")];
+    const chon = tab.findIndex((a) => a.hasAttribute("aria-current"));
     if (chon < 0 || !tab[chon].offsetWidth) return;
     const khoa = `vach:${thanh.getAttribute("aria-label")}`;
-    const mep = (i: number): Mep => [tab[i].offsetLeft, tab[i].offsetLeft + tab[i].offsetWidth];
-    const cat = ([t, p]: Mep) => `inset(0 ${thanh.clientWidth - p}px 0 ${t}px)`;
-    const doc = (): Nho | null => { try { return JSON.parse(sessionStorage.getItem(khoa) ?? "null"); } catch { return null; } };
+    const mep = (i: number): Mep => dung ? [tab[i].offsetTop, tab[i].offsetTop + tab[i].offsetHeight] : [tab[i].offsetLeft, tab[i].offsetLeft + tab[i].offsetWidth];
+    // Thanh cuộn ngang (tab chọn ngày) dài hơn khung nhìn thấy, nên vạch lấy theo bề dài cuộn.
+    if (dung) v.style.blockSize = `${thanh.scrollHeight}px`; else v.style.inlineSize = `${thanh.scrollWidth}px`;
+    const cat = ([t, p]: Mep) => dung ? `inset(${t}px 0 ${thanh.scrollHeight - p}px 0)` : `inset(0 ${thanh.scrollWidth - p}px 0 ${t}px)`;
+    const nhoLai = (): Nho | null => { try { return JSON.parse(sessionStorage.getItem(khoa) ?? "null"); } catch { return null; } };
     const ghi = (n: Nho) => { try { sessionStorage.setItem(khoa, JSON.stringify(n)); } catch { /* chế độ riêng tư */ } };
-    const dat = (i: number) => { v.style.insetBlockStart = `${tab[i].offsetTop + tab[i].offsetHeight - v.offsetHeight}px`; v.style.clipPath = cat(mep(i)); };
+    const dat = (i: number) => { if (!dung) v.style.insetBlockStart = `${tab[i].offsetTop + tab[i].offsetHeight - v.offsetHeight}px`; v.style.clipPath = cat(mep(i)); };
     const truot = (tu: number, den: number, daQua: number) => {
       if (!tab[tu] || tu === den || daQua >= TONG_MS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       v.getAnimations?.().forEach((x) => x.cancel());
@@ -36,7 +38,7 @@ export default function VachTab() {
     thanh.dataset.truot = "1";
     dat(chon);
     let hienTai = chon;
-    const cu = doc(), tuoi = cu ? Date.now() - cu.luc : Infinity;
+    const cu = nhoLai(), tuoi = cu ? Date.now() - cu.luc : Infinity;
     if (cu && tuoi < HAN_NHO_MS && cu.den === chon) truot(cu.tu, chon, tuoi);
     else {
       if (cu && tuoi < HAN_NHO_MS) truot(cu.den, chon, 0);
@@ -44,7 +46,7 @@ export default function VachTab() {
     }
 
     const bam = (e: MouseEvent) => {
-      const moi = tab.indexOf((e.target as Element).closest("a") as HTMLElement);
+      const moi = tab.indexOf((e.target as Element).closest("a, button") as HTMLElement);
       if (moi < 0 || moi === hienTai || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       truot(hienTai, moi, 0);
       dat(moi);
@@ -56,5 +58,5 @@ export default function VachTab() {
     window.addEventListener("resize", doiCo);
     return () => { thanh.removeEventListener("click", bam, true); window.removeEventListener("resize", doiCo); };
   });
-  return <span ref={vach} className="vach-tab" aria-hidden="true" />;
+  return <span ref={vach} className={dung ? "vach-tab vach-doc" : "vach-tab"} aria-hidden="true" />;
 }

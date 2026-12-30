@@ -98,6 +98,15 @@
   .portal-tabs { position: relative; }
   .vach-tab { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 3px; background: var(--action); clip-path: inset(0 100% 0 0); pointer-events: none; }
   .portal-tabs[data-truot] a { border-block-end-color: transparent; }
+  /* NM14: tab chọn ngày có vạch ngay dưới nút; menu quản trị có vạch ở mép đầu dòng, trượt theo chiều dọc. */
+  .muc-qt { position: relative; }
+  .reg-ngay > .vach-tab { translate: 0 5px; }
+  .vach-tab.vach-doc { inset-inline: 0 auto; inline-size: 3px; }
+  /* NM14: mọi nút đều lún nhẹ khi bấm, như .btn. */
+  /* NM14: thanh tỉ lệ đổi số thì chạy tới chỗ mới chứ không nhảy. */
+  .seat-fill { transition: width 300ms var(--ease-out); }
+  .link-btn, .nav-muc, .reg-ngay button, .lang-switch a, summary { transition: --bam var(--t-fast) linear, transform var(--t-fast) var(--ease-out); }
+  .link-btn:active, .nav-muc:active, .reg-ngay button:active, .lang-switch a:active { transform: scale(0.97); }
 
 
 }
