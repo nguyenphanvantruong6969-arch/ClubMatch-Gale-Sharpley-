@@ -8,7 +8,8 @@ Web user-flow review fixes, items LG1-LG10 (temporary codes). Truong 2026-12-30 
 - [x] LG2 student links while OPEN; LG3 role switcher; LG4 result card after seat change
 - [x] LG5 return to page after sign-in; LG6/LG7 admin five steps; LG8 remove "sign up"
 - [x] LG9 code box hints for invite/parent codes; LG10 hide live "chosen" counts
-- [ ] Browser checks, checker findings, PR, subscribe, CI green
+- [x] Browser checks, checker findings, PR #306, subscribe
+- [ ] CI green
 
 ## Current state (2026-12-30)
 - Code complete. Web lint/typecheck pass; `npm test` 2421/2421 before the last copy edit (dangKy.chon.goiY).
@@ -22,10 +23,9 @@ Web user-flow review fixes, items LG1-LG10 (temporary codes). Truong 2026-12-30 
 - Do not run the migration on Neon main without Truong. Neon branch limit was hit earlier (GL5).
 - PR: Truong's "do all of it" answered "implement and open a PR?". Do not merge; leave ready and report.
 
-## Next steps
-1. Read browser check results, fix failures; apply checker findings.
-2. `python .claude/skills/soat-ma/scripts/kiem_nhanh.py --co-so origin/main --so-seed 20`.
-3. Push, open PR (Before/After, "Defaults I chose", "Needs Truong"), subscribe_pr_activity.
+## Next steps (ordered)
+1. PR #306 is open and subscribed. On CI events: fix red (possible: kiem-trang-cong blank line under auth.emailHint at 360 px, unchanged by this branch).
+2. Do not merge; report to Truong. Migration lg1 still not applied on Neon.
 
 ## Files touched
 See `git diff origin/main --stat`.
