@@ -22,6 +22,7 @@ export default function Page() {
       </div>
       <SignOutForm />
       {passkeyBat() && <LienKetPasskey />}
+      <p><Link href="/parent" className="link-btn">{t.giu("trangPhuHuynh")}</Link></p>
       <p><Link href="/sessions" className="link-btn">{t.giu("xemPhien")}</Link></p>
     </div>
   );

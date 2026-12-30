@@ -32,8 +32,7 @@
     "qtThanhVien": "Thành viên",
     "qtNhatKy": "Nhật ký",
     "qtThoaThuan": "Thoả thuận",
-    "qtPasskey": "Xác nhận 2 bước",
-    "signUp": "Đăng ký"
+    "qtPasskey": "Xác nhận 2 bước"
   },
   "lang": {
     "label": "Ngôn ngữ",
@@ -920,7 +919,11 @@
       "daDongPhien": "Đã đóng {so} phiên đăng nhập.",
       "daLuuChuDe": "Đã lưu biểu tượng.",
       "nhomTheoDoi": "Theo dõi",
-      "nhomThietLap": "Thiết lập"
+      "nhomThietLap": "Thiết lập",
+      "hanDong": "Hạn đóng đăng ký",
+      "hanDongHint": "Giờ Việt Nam, ít nhất 5 ngày sau khi mở. Để trống nếu không đặt hạn.",
+      "hanDongLuu": "Lưu hạn",
+      "daLuuHan": "Đã lưu hạn đóng đăng ký."
     },
     "giaiDoan": {
       "SETUP": "Chuẩn bị",
@@ -1239,7 +1242,9 @@
       "phien_khong_dong_duoc": "Người này còn thuộc trường khác hoặc là quản trị hệ thống, nên không đóng được phiên từ trang này.",
       "can_buoc_hai": "Xác nhận bằng passkey để tiếp tục.",
       "can_dang_nhap_lai": "Cần đăng nhập trong {phut} phút gần nhất. Hãy đăng nhập lại.",
-      "gan_can_dang_nhap_lai": "Lần đăng nhập này đã quá 15 phút. Để gắn Google, hãy đăng xuất rồi vào lại bằng mã trên phiếu."
+      "gan_can_dang_nhap_lai": "Lần đăng nhập này đã quá 15 phút. Để gắn Google, hãy đăng xuất rồi vào lại bằng mã trên phiếu.",
+      "han_dong_qua_gan": "Hạn đóng cần cách lúc mở cổng ít nhất 5 ngày. Hãy chọn một thời điểm muộn hơn.",
+      "het_han_dang_ky": "Đã hết hạn đăng ký nên phiếu không thay đổi được."
     },
     "tienDo": {
       "tieuDe": "Tiến độ đăng ký",
@@ -1799,7 +1804,8 @@
       "tieuDe": "Hoạt động",
       "suKien": "Sự kiện",
       "hoSo": "Hồ sơ tham gia",
-      "banCanSu": "Ban cán sự"
+      "banCanSu": "Ban cán sự",
+      "phuHuynh": "Phụ huynh"
     },
     "clbCuaBan": {
       "tieuDe": "Câu lạc bộ",
@@ -1932,10 +1938,7 @@
     },
     "doiEmail": "Đổi email hoặc gửi lại mã",
     "emailViDu": "Ví dụ: ten@truong.edu.vn",
-    "moi": {
-      "title": "Đăng ký",
-      "lede": "Nhập email để nhận mã 6 số. Tài khoản được tạo khi mã được xác nhận."
-    }
+    "trangPhuHuynh": "Trang phụ huynh"
   },
   "errors": {
     "auth": {
@@ -2027,15 +2030,15 @@
         "chua": "Chưa làm"
       },
       "buoc": {
-        "taoTruong": {
-          "ten": "Tạo trường",
-          "moTa": "Trường đã có trên ClubMatch.",
-          "nut": "Mở trang thành viên"
-        },
         "nhapDanhSach": {
           "ten": "Nhập danh sách học sinh",
           "moTa": "Email, họ tên, lớp và mã học sinh.",
           "nut": "Nhập danh sách"
+        },
+        "chuanBi": {
+          "ten": "Chuẩn bị học kỳ",
+          "moTa": "Thêm buổi, câu lạc bộ và giáo viên phụ trách.",
+          "nut": "Mở trang học kỳ"
         },
         "phatMa": {
           "ten": "Phát mã cho học sinh",
@@ -2044,7 +2047,7 @@
         },
         "moDongCong": {
           "ten": "Mở và đóng cổng đăng ký",
-          "moTa": "Mở cổng, theo dõi, rồi đóng khi hết hạn.",
+          "moTa": "Ký thoả thuận, mở cổng, theo dõi rồi đóng khi hết hạn.",
           "nut": "Mở học kỳ"
         },
         "xepCongBo": {
@@ -2062,7 +2065,8 @@
         "chuaXepLop": "Chưa xếp lớp",
         "them": "Thêm {n} lớp"
       },
-      "nhomTruong": "Trường"
+      "nhomTruong": "Trường",
+      "xemCong": "Xem cổng đăng ký"
     },
     "xoaTt": "xoá hẳn sau 30 ngày",
     "moKhoaTt": "{n} lần",
@@ -2102,7 +2106,7 @@
     "buocCuoi": "Bước {b} trên {tong}",
     "chon": {
       "tieuDe": "Chọn câu lạc bộ",
-      "goiY": "Chọn theo sở thích thật, không theo số người đang chọn.",
+      "goiY": "Hãy chọn theo sở thích thật.",
       "toiDa": "Tối đa {toiDa} câu lạc bộ",
       "khongCo": "Buổi này chưa có câu lạc bộ nào.",
       "daChon": "Đã chọn",
@@ -2113,10 +2117,9 @@
       "nhayBuoi": "Đến buổi"
     },
     "cho": {
-      "dem": "{n} chọn / {cho} chỗ",
-      "nhan": "{n} người đã chọn, câu lạc bộ có {cho} chỗ",
       "dong": "Đông",
-      "tuDo": "Luôn có chỗ."
+      "tuDo": "Luôn có chỗ.",
+      "soCho": "{cho} chỗ"
     },
     "chiTiet": {
       "mo": "Chi tiết",
@@ -2950,7 +2953,8 @@
     },
     "viSaoCaoHon": "Vì sao chưa vào nguyện vọng cao hơn:",
     "viSaoChuaVao": "Vì sao chưa vào nguyện vọng nào:",
-    "lucCongBo": "Kết quả khi công bố"
+    "lucCongBo": "Kết quả khi công bố",
+    "viSaoLucCongBo": "Lý do của kết quả lúc công bố:"
   },
   "danhSach": {
     "tieuDe": "Danh sách câu lạc bộ",
@@ -4176,7 +4180,9 @@
     "dangNhapEmail": "Chọn cách đăng nhập khác",
     "hienMa": "Hiện mã",
     "anMa": "Ẩn mã",
-    "thieuMa": "Hãy nhập đủ mã rồi bấm Vào: đã nhập {n}/{tong} ký tự."
+    "thieuMa": "Hãy nhập đủ mã rồi bấm Vào: đã nhập {n}/{tong} ký tự.",
+    "laMaMoi": "Đây là mã mời của trường. Hãy tham gia trường tại đây.",
+    "laMaPhuHuynh": "Đây là mã phụ huynh. Hãy nhập mã ở trang phụ huynh."
   },
   "ganTaiKhoan": {
     "tieuDe": "Lần sau không cần gõ mã",
@@ -4838,5 +4844,12 @@
         }
       ]
     }
+  },
+  "doiVai": {
+    "nhan": "Chuyển trang",
+    "a": "Trang quản trị",
+    "t": "Trang giáo viên",
+    "s": "Trang học sinh",
+    "ph": "Trang phụ huynh"
   }
 }

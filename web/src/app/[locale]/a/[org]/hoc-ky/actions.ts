@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { GIAI_DOAN, type GiaiDoan, type LoaiClb } from "@/lib/hoc_ky/giai_doan";
 import { chuyenGiaiDoan, docHocKy, nhacDangKy, saoChepHocKy, tachMaHocSinh } from "@/lib/hoc_ky/du_lieu";
 import { tangCho } from "@/lib/hoc_ky/nhu_cau";
+import { hanTuForm } from "@/lib/hoc_ky/han_dong";
 import { layPhien } from "@/lib/auth/phien";
 import { hrefCong, SLUG, UUID, urlVoiFlash } from "@/lib/portal/dieu_huong";
 import { chonTheoDanhSach, type Kq, type Loi } from "@/lib/db/rest";
@@ -92,6 +93,20 @@ export async function luuChuDeClb(f: F) {
     const o = docFormChuDe(f, UUID);
     return o ? p.rest.rpc("dat_chu_de_clb", o) : e("du_lieu_sai");
   }, () => ({ ok: "daLuuChuDe" }));
+}
+
+/**
+ * LG1: hạn đóng đăng ký, giờ Việt Nam (ô datetime-local); để trống là bỏ hạn. Cổng phải mở ít nhất 120 giờ mới đóng được,
+ * nên hạn sớm hơn mốc đó bị từ chối. Máy chủ từ chối phiếu nộp sau hạn (migration lg1).
+ */
+export async function datHanDong(f: F) {
+  await chay(f, true, async (p, term) => {
+    const h = await docHocKy(p.rest, term);
+    if (!h.ok || !h.data) return e("khong_tim_thay");
+    const han = hanTuForm(chuoi(f, "han"), h.data.phase === "OPEN" ? h.data.opens_at : null, new Date());
+    if (han !== null && "loi" in han) return e(han.loi);
+    return p.rest.patch("term", `id=eq.${term}`, { closes_at: han === null ? null : han.iso });
+  }, () => ({ ok: "daLuuHan" }));
 }
 
 /** Duyệt CLB Tuyển chọn: chỉ admin (trigger SQL kiểm lại) và chỉ trước khi mở đăng ký. */

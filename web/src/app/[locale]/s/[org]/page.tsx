@@ -15,6 +15,7 @@ import { requirePortal } from "@/lib/auth/guard";
 import { layPhien } from "@/lib/auth/phien";
 import { docTrangDangKy } from "@/lib/dang_ky/du_lieu";
 import { docOrg } from "@/lib/hoc_ky/du_lieu";
+import { daQuaHan } from "@/lib/hoc_ky/han_dong";
 import { moTaLoi } from "@/lib/hoc_ky/loi";
 import { bayGio, docDanhSachHs } from "@/lib/lam_bai/du_lieu";
 import { gomViecCanLam } from "@/lib/viec_can_lam/tong_hop";
@@ -86,7 +87,8 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       </div>
     );
   }
-  if (d.hocKy.phase !== "OPEN") {
+  const quaHan = d.hocKy.phase === "OPEN" && daQuaHan(d.hocKy.closes_at, bayGio()); // LG1
+  if (d.hocKy.phase !== "OPEN" || quaHan) {
     return (
       <div className="wrap page portal">
         {tabs}
@@ -131,6 +133,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       </div>
       {/* BT2: câu lạc bộ phải thấy ngay trên điện thoại, nên hai dòng phụ đứng sau phiếu. */}
       <p className="muted">{td.giu("lede")}</p>
+      <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
       {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx.giu("xem")}</LienKet></p>}
       <p className="muted">{td.doan((td) => <>{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></>)}</p>
     </div>

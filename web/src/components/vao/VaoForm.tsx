@@ -5,6 +5,7 @@ import { useTranslations } from "@/i18n/dich";
 import { useActionState, useEffect, useId, useState } from "react";
 import { vaoBangMa } from "@/app/[locale]/vao/actions";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import { Link } from "@/i18n/navigation";
 import { chuanHoa, DO_DAI, kiemMa } from "@/lib/ma_ca_nhan/ma_chung";
 import { giaiMaMot } from "@/lib/bao_mat/giai_ma";
 
@@ -17,7 +18,7 @@ export function nhomBon(s: string): string {
  * MD4: một ô mã lớn (cách làm của ô mã mời UX16): gõ thường, có gạch, có cách đều được; đọc `#ma=` từ QR; báo "gõ sai"
  * ngay trên trình duyệt nhờ ký tự kiểm tra, trước khi gửi. Máy chủ kiểm lại tất cả.
  */
-export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: string | null }) {
+export default function VaoForm({ locale, siteKey, ve = null }: { locale: string; siteKey: string | null; ve?: string | null }) {
   const t = useTranslations("vao");
   const te = useTranslations("errors");
   const id = useId();
@@ -58,6 +59,8 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
     if (maSai) datChe(false);
   }
   const dangChe = cheDuoc && che && k.ok;
+  // LG9: mã mời dài 10, mã phụ huynh dài 8. Chỉ gợi ý sau khi bấm Vào (khi đang gõ thì đó chỉ là mã cá nhân chưa đủ), không tự chuyển.
+  const khac = thieuMa && (tho.length === 10 ? "moi" : tho.length === 8 ? "phuHuynh" : null);
 
   return (
     <form
@@ -70,6 +73,7 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
       }}
     >
       <input type="hidden" name="locale" value={locale} />
+      {ve && <input type="hidden" name="ve" value={ve} />}
       <div className="field">
         <div className="vao-nhan">
           <label htmlFor={`${id}-ma`}>{t.giu("nhan")}</label>
@@ -97,6 +101,8 @@ export default function VaoForm({ locale, siteKey }: { locale: string; siteKey: 
         />
         <span className="hint" id={`${id}-goi-y`}>{t.giu("goiY")}</span>
         <span className={loiGo || thieuMa ? "hint hint-loi" : "hint"} id={`${id}-bao`} aria-live="polite">{bao}</span>
+        {khac === "moi" && <p className="hint"><Link href={{ pathname: "/join", hash: `ma=${tho}` }}>{t.giu("laMaMoi")}</Link></p>}
+        {khac === "phuHuynh" && <p className="hint"><Link href="/parent">{t.giu("laMaPhuHuynh")}</Link></p>}
         {kq && !kq.ok ? (
           <p className="field-error" id={`${id}-loi`} role="alert">{te.ghep((te) => kq.errors.map((e) => te(e.code as never, e.params as never)).join(" "))}</p>
         ) : null}

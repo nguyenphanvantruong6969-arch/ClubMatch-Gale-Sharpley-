@@ -39,6 +39,12 @@ export async function generateMetadata() {
 
 const CHIP: Record<string, string> = { vao: "chip chip-ok", tuDo: "chip", cho: "chip chip-draw", chuaVao: "chip", khongMo: "chip" };
 
+/** Số bốc thăm có quyết định gì ở thẻ của buổi này không (dòng đã nhận hoặc một nguyện vọng cao hơn). */
+function dungBocTham(x: { club_id: string | null; lines: readonly { club_id: string; outcome: string; reason: string }[] }): boolean {
+  const chinh = x.lines.find((l) => l.club_id === x.club_id && (l.outcome === "ACCEPTED" || l.outcome === "FALLBACK"));
+  return chinh?.reason === "LOTTERY" || (lyDoCaoHon(x as never) as unknown as { reason: string }[]).some((l) => l.reason === "LOTTERY");
+}
+
 /**
  * C2/UX2: kết quả câu lạc bộ của chính học sinh, mỗi buổi MỘT thẻ lớn: "Bạn vào CLB X", nguyện vọng mấy, lý do bằng lời, rồi một
  * câu cho mỗi nguyện vọng CAO HƠN vì sao chưa vào (vị trí danh sách chờ nếu có); phiếu bốc thăm khi bốc thăm quyết định. Kết quả đọc
@@ -106,6 +112,8 @@ export default async function Page({ params, searchParams }: {
     ? { locale, org, termId: d.hocKy.id, phase: d.hocKy.phase, ngay: d.ngay, tenClb: ten, hienTai, loiMoi: cho.data.loiMoi, doi }
     : null;
   const boc = d.dong.find((x) => x.lottery_no !== null)?.lottery_no ?? null;
+  // LG4: số đã nằm trên thẻ kết quả thì hàng "Số bốc thăm" không nhắc lại.
+  const coTheBocTham = d.dong.some((x) => dungBocTham(x));
   return (
     <div className="wrap page portal">
       {ve}
@@ -140,7 +148,7 @@ export default async function Page({ params, searchParams }: {
           const cao = lyDoCaoHon(x);
           const daDoi = doi.some((c) => c.day_id === n.id);
         const nay = hienTai.get(n.id) ?? null;
-        const coBocTham = boc !== null && (chinh?.reason === "LOTTERY" || cao.some((l) => l.reason === "LOTTERY"));
+        const coBocTham = boc !== null && dungBocTham(x);
           return (
             <section key={n.id} className="section" aria-labelledby={`buoi-${n.id}`}>
               <h2 id={`buoi-${n.id}`}>{n.label}</h2>
@@ -171,14 +179,14 @@ export default async function Page({ params, searchParams }: {
                 )}
                 {cao.length > 0 && (
                   <>
-                    <p className="muted">{x.club_id ? t.giu("viSaoCaoHon") : t.giu("viSaoChuaVao")}</p>
+                    <p className="muted">{daDoi ? t.giu("viSaoLucCongBo") : x.club_id ? t.giu("viSaoCaoHon") : t.giu("viSaoChuaVao")}</p>
                     <ul className="ly-do-cao">
                       {cao.map((l) => (
                         <li key={`${l.club_id}-${l.rank ?? "x"}`}>
                           <span className="rank-n">{l.rank}</span>
                           <span>
                             {t.ghep((t) => cauLyDo(t as never, l, ten(l.club_id)))}
-                            {l.waitlist_pos && l.reason !== "LOTTERY" ? (
+                            {!daDoi && l.waitlist_pos && l.reason !== "LOTTERY" ? (
                               <> <span className="stub"><span>{t.giu("chip.cho", { vt: l.waitlist_pos })}</span></span></>
                             ) : null}
                           </span>
@@ -214,7 +222,7 @@ export default async function Page({ params, searchParams }: {
         </div>
         <div className="cot-phu">
           <div className="hang-gap-ds">
-            <HangGap nhom="kq" ten={t.giu("bocTham.tieuDe")} tinhTrang={boc !== null ? String(boc) : t.giu("bocTham.khongDung")}>
+            <HangGap nhom="kq" ten={t.giu("bocTham.tieuDe")} tinhTrang={boc === null ? t.giu("bocTham.khongDung") : coTheBocTham ? undefined : String(boc)}>
               {boc === null && <p>{t.giu("bocTham.khong")}</p>}
               <p className="muted">{t.giu("bocTham.giaiThich")}</p>
               <p><LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{t.giu("bocTham.tuKiem")}</LienKet></p>
@@ -231,7 +239,6 @@ export default async function Page({ params, searchParams }: {
             </HangGap>
           </div>
           <div className="hang-gap-ds no-print">
-            {hangPhuHuynh}
             <HangLienKet hinh="phieu" href={hrefCong(locale, `/s/${org}/phieu`)} ten={lk.giu("phieu")} />
             <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} hang />
           </div>

@@ -100,13 +100,14 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   const buoc: BuocThuatSi[] = buocThuatSi({ coDanhSach, coMa, phase: hienTai?.phase ?? null });
   const soXong = buoc.filter((b) => b.trangThai === "xong").length;
   const denBuoc: Record<MaBuoc, string> = {
-    taoTruong: hrefCong(locale, `/a/${org}/thanh-vien`),
+    chuanBi: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}`) : hocKy,
     nhapDanhSach: hrefCong(locale, `/a/${org}/thanh-vien/nhap`),
     phatMa: hrefCong(locale, `/a/${org}/thanh-vien`),
     moDongCong: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}`) : hocKy,
     xepCongBo: hienTai ? hrefCong(locale, `/a/${org}/hoc-ky/${hienTai.id}/phan-bo`) : hocKy,
   };
-  const nutBuoc = (ma: MaBuoc) => (ma === "moDongCong" && !hienTai ? tW.giu("taoHocKy") : tW.giu(`buoc.${ma}.nut`));
+  // LG6: cổng đã mở thì nút không còn nói "Mở".
+  const nutBuoc = (ma: MaBuoc) => (ma === "chuanBi" && !hienTai ? tW.giu("taoHocKy") : ma === "moDongCong" && hienTai?.phase === "OPEN" ? tW.giu("xemCong") : tW.giu(`buoc.${ma}.nut`));
 
   // Việc tiếp theo nằm trong bước đang làm; năm bước đã xong thì đứng riêng ở đầu.
   const coBuocDang = buoc.some((b) => b.trangThai === "dang");

@@ -18,6 +18,7 @@ export default async function LienKetHocSinh({ locale, org, orgId, rest, truoc =
   const t = await getTranslations({ locale, namespace: "hocKy.hoatDong" });
   const v = await docViecBan(rest, orgId);
   const muc: [string, React.ReactNode, TenHinh][] = [
+    ["phu-huynh", t.giu("phuHuynh"), "phuHuynh"],
     ["su-kien", t.giu("suKien"), "suKien"],
     ["ho-so", t.giu("hoSo"), "hoSo"],
     ...(v.ok && v.data && v.data.length > 0 ? [["ban-can-su", t.giu("banCanSu"), "banCanSu"] as [string, React.ReactNode, TenHinh]] : []),

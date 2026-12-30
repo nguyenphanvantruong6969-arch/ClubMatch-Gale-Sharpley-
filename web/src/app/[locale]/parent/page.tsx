@@ -2,6 +2,7 @@ import NutGui from "@/components/ui/NutGui";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import FlashView from "@/components/hoc_ky/Flash";
+import DoiVai from "@/components/trang/DoiVai";
 import TrangCan from "@/components/hoc_ky/TrangCan";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/config";
@@ -53,6 +54,7 @@ export default async function Page({ searchParams }: {
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
       </div>
+      <DoiVai locale={locale} />
       <FlashView flash={flash} t={hh} coMa={(k) => h.has(k as never)} />
       {con.map((c) => (
         <section key={`${c.student_user_id}-${c.org.slug}`} className="section" aria-labelledby={`con-${c.student_user_id}`}>
