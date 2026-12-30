@@ -94,6 +94,10 @@
   /* NM12: nền của tab đặt ở đây vì luật `background` phía trên nằm ngoài @layer. */
   .portal-tabs a:not([aria-current="page"]) { background-color: var(--tint); color: var(--text); }
   .portal-tabs a[aria-current="page"] { background-color: var(--c-lowest); }
+  /* NM13: khi script đã chạy, vạch trượt thay cho viền của tab đang xem. */
+  .portal-tabs { position: relative; }
+  .vach-tab { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 3px; background: var(--action); clip-path: inset(0 100% 0 0); pointer-events: none; }
+  .portal-tabs[data-truot] a { border-block-end-color: transparent; }
 
 
 }

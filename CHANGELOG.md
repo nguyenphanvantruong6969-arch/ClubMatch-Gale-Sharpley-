@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM13 (web): vạch tab trượt khi đổi tab
+
+- Truong: "phần đầu đi trước phần đuôi theo sau giống như slide qua". Vạch mực trượt sang tab mới ngay khi bấm (340 ms), mép đi đầu chạy trước, mép đuôi bắt kịp sau; qua cả khung chờ và lần nạp lại trang. Người tắt chuyển động chỉ thấy vạch đổi chỗ. Không có script thì viền tab như cũ.
+- Tệp: web/src/components/{VachTab,PortalTabs}.tsx, web/src/lib/giao_dien/vach_tab.ts, motion.css, hai thanh tab riêng (danh sách xếp, vòng 2), DESIGN.md. Test: web/tests/nm13_vach_truot.test.ts.
+
 ## 2026-12-30 — NM12 (web): tab nhìn ra là tab, gạch chân dưới dấu ở mọi nơi
 
 - Truong: "sửa ở mọi tab", "làm nó rõ hơn như một cái tab". Mục chưa chọn là thẻ nền phủ bo hai góc trên, mục đang xem là thẻ trắng có vạch mực; trên điện thoại các tab chia hết bề ngang. Áp dụng cho mọi thanh tab. Gạch chấm của chữ viết tắt cũng hạ xuống dưới dấu.

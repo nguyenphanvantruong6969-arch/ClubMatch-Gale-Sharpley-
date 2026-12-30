@@ -1,7 +1,7 @@
 # Branch handoff: claude/happy-maxwell-n82qx1
 
 ## Feature / goal
-Web UI clean-up asked by Truong on 2026-12-30: less text, clearer hierarchy, phone layout fixes. Temporary item codes NM7 to NM12. All in PR 312 (base main).
+Web UI clean-up asked by Truong on 2026-12-30: less text, clearer hierarchy, phone layout fixes. Temporary item codes NM7 to NM13. All in PR 312 (base main).
 
 ## Plan
 - [x] NM7 remove redundant lines around titles (skeletons regenerated)
@@ -10,6 +10,7 @@ Web UI clean-up asked by Truong on 2026-12-30: less text, clearer hierarchy, pho
 - [x] NM10 same order on other deadline / irreversible pages (`HanLon`)
 - [x] NM11 underlines under diacritics, back links not underlined, GMT+7, tabs on one row
 - [x] NM12 every tab bar looks like tabs
+- [x] NM13 sliding tab bar (`VachTab`)
 - [ ] Merge PR 312 (needs Truong's explicit yes)
 
 ## Current state
@@ -37,3 +38,4 @@ Web UI clean-up asked by Truong on 2026-12-30: less text, clearer hierarchy, pho
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-30 | Sonnet | NM7 to NM12, PR 312 opened and updated | waiting on CI and merge approval |
+| 2026-12-30 | Sonnet | NM13 sliding tab bar | checked in browser on 3 tab bars; vong-2 and danh-sach bars not exercised |

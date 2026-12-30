@@ -1,4 +1,5 @@
 import ONgay from "@/components/bieu_mau/ONgay";
+import VachTab from "@/components/VachTab";
 import HanLon from "@/components/ui/HanLon";
 import { ngayGio } from "@/i18n/ngay_gio";
 import { xepTheoThu } from "@/lib/hoc_ky/thu_tu_buoi";
@@ -80,6 +81,7 @@ export default async function Page({ params, searchParams }: {
     <nav aria-label={b("admin.phamVi")} className="portal-tabs">
       <LienKet href={goc} aria-current={phamVi === "chua_co_cho" ? "page" : undefined}>{b.giu("admin.pvChuaCoCho")}</LienKet>
       <LienKet href={`${goc}?pv=doi_clb`} aria-current={phamVi === "doi_clb" ? "page" : undefined}>{b.giu("admin.pvDoiClb")}</LienKet>
+      <VachTab />
     </nav>
   );
   if (phamVi === "doi_clb") {

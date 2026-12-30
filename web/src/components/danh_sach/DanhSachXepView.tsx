@@ -1,4 +1,5 @@
 import LienKet from "@/components/LienKet";
+import VachTab from "@/components/VachTab";
 import { getTranslations } from "@/i18n/dich_may_chu";
 import type { ReactNode } from "react";
 import NutIn from "@/components/chu_nhiem/NutIn";
@@ -41,6 +42,7 @@ export default async function DanhSachXepView({ locale, d, kieu, goc, giu = {}, 
           {(["clb", "lop"] as const).filter((x) => co[x]).map((x) => (
             <LienKet key={x} href={lienKet(x, loc)} aria-current={x === k ? "page" : undefined}>{t.giu(`kieu.${x}`)}</LienKet>
           ))}
+          <VachTab />
         </nav>
         <div className="field">
           <div className="row-actions">

@@ -1,0 +1,60 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import { TONG_MS, khungTruot, type Mep } from "@/lib/giao_dien/vach_tab";
+
+/** Nhớ lần trượt gần nhất của từng thanh (theo số thứ tự tab), kể cả khi trang mới dựng lại thanh hoặc nạp lại cả trang. */
+type Nho = { tu: number; den: number; luc: number };
+const HAN_NHO_MS = 10_000;
+
+/**
+ * NM13: vạch mực dưới tab đang xem, trượt sang tab mới ngay khi bấm (đầu đi trước, đuôi theo sau).
+ * Chỉ đổi `clip-path` nên không xê dịch bố cục. Không có script thì viền của tab đang xem giữ nguyên.
+ * Nhớ số thứ tự chứ không nhớ điểm ảnh: tab đang xem in đậm nên rộng khác lúc chưa chọn.
+ */
+export default function VachTab() {
+  const vach = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const v = vach.current, thanh = v?.parentElement;
+    if (!v || !thanh) return;
+    const tab = [...thanh.querySelectorAll<HTMLElement>(":scope > a")];
+    const chon = tab.findIndex((a) => a.getAttribute("aria-current") === "page");
+    if (chon < 0 || !tab[chon].offsetWidth) return;
+    const khoa = `vach:${thanh.getAttribute("aria-label")}`;
+    const mep = (i: number): Mep => [tab[i].offsetLeft, tab[i].offsetLeft + tab[i].offsetWidth];
+    const cat = ([t, p]: Mep) => `inset(0 ${thanh.clientWidth - p}px 0 ${t}px)`;
+    const doc = (): Nho | null => { try { return JSON.parse(sessionStorage.getItem(khoa) ?? "null"); } catch { return null; } };
+    const ghi = (n: Nho) => { try { sessionStorage.setItem(khoa, JSON.stringify(n)); } catch { /* chế độ riêng tư */ } };
+    const dat = (i: number) => { v.style.insetBlockStart = `${tab[i].offsetTop + tab[i].offsetHeight - v.offsetHeight}px`; v.style.clipPath = cat(mep(i)); };
+    const truot = (tu: number, den: number, daQua: number) => {
+      if (!tab[tu] || tu === den || daQua >= TONG_MS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      v.getAnimations?.().forEach((x) => x.cancel());
+      const anim = v.animate?.(khungTruot(mep(tu), mep(den)).map((k) => ({ clipPath: cat(k) })), { duration: TONG_MS });
+      if (anim) anim.currentTime = daQua;
+    };
+
+    thanh.dataset.truot = "1";
+    dat(chon);
+    let hienTai = chon;
+    const cu = doc(), tuoi = cu ? Date.now() - cu.luc : Infinity;
+    if (cu && tuoi < HAN_NHO_MS && cu.den === chon) truot(cu.tu, chon, tuoi);
+    else {
+      if (cu && tuoi < HAN_NHO_MS) truot(cu.den, chon, 0);
+      ghi({ tu: cu && tuoi < HAN_NHO_MS ? cu.den : chon, den: chon, luc: Date.now() });
+    }
+
+    const bam = (e: MouseEvent) => {
+      const moi = tab.indexOf((e.target as Element).closest("a") as HTMLElement);
+      if (moi < 0 || moi === hienTai || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      truot(hienTai, moi, 0);
+      dat(moi);
+      ghi({ tu: hienTai, den: moi, luc: Date.now() });
+      hienTai = moi;
+    };
+    const doiCo = () => dat(hienTai);
+    thanh.addEventListener("click", bam, true);
+    window.addEventListener("resize", doiCo);
+    return () => { thanh.removeEventListener("click", bam, true); window.removeEventListener("resize", doiCo); };
+  });
+  return <span ref={vach} className="vach-tab" aria-hidden="true" />;
+}
