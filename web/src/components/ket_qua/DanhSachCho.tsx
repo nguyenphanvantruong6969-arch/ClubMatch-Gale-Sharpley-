@@ -36,24 +36,26 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
           {dangMo.map((o) => {
             const cu = hienTai.get(o.day_id) ?? null;
             return (
-              <li key={o.id} className="notice-item">
-                <p className="notice-text">
-                  <strong>{t.giu("cho.coCho", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}</strong>{" "}
-                  {o.rank ? <span className="chip">{t.giu("nguyenVong", { nv: o.rank })}</span> : null}
-                </p>
-                <p>{t.ghep((t, l) => t("cho.han", { het: fmt(o.het_luc, l) }))}</p>
-                <p className="muted">{cu ? t.giu("cho.roiChoCu", { clb: tenClb(cu) }) : t.giu("cho.chuaCoChoCu")}</p>
-                <p>{t.giu("cho.tuChoiHeQua")}</p>
-                <div className="row-actions">
-                  <form action={traLoiLoiMoiAction}>
-                    {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "1")}
-                    <NutGui className="btn btn-primary">{t.giu("cho.nhan")}</NutGui>
-                  </form>
-                  <form action={traLoiLoiMoiAction}>
-                    {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "0")}
-                    <NutGui className="btn btn-secondary">{t.giu("cho.tuChoi")}</NutGui>
-                  </form>
+              <li key={o.id} className="notice-item loi-moi">
+                <div className="moi-cho">
+                  <h3>{t.giu("cho.coCho", { clb: tenClb(o.club_id), buoi: tenBuoi.get(o.day_id) ?? "" })}</h3>
+                  {o.rank ? <p className="muted">{t.giu("nguyenVong", { nv: o.rank })}</p> : null}
                 </div>
+                <div>
+                  <p>{t.giu("cho.han")}</p>
+                  <p className="moi-han">{t.ghep((_, l) => fmt(o.het_luc, l))}</p>
+                  <p className="muted">{t.giu("cho.quaHan")}</p>
+                </div>
+                <form action={traLoiLoiMoiAction} className="moi-viec">
+                  <p>{cu ? t.giu("cho.roiChoCu", { clb: tenClb(cu) }) : t.giu("cho.chuaCoChoCu")}</p>
+                  {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "1")}
+                  <NutGui className="btn btn-primary">{t.giu("cho.nhan")}</NutGui>
+                </form>
+                <form action={traLoiLoiMoiAction} className="moi-viec">
+                  <p>{t.giu("cho.tuChoiHeQua")}</p>
+                  {an("locale", locale)}{an("org", org)}{an("id", o.id)}{an("nhan", "0")}
+                  <NutGui className="btn btn-secondary">{t.giu("cho.tuChoi")}</NutGui>
+                </form>
               </li>
             );
           })}

@@ -667,3 +667,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | NT1, NT2 (web: nút ngắn, một màn hình một nút, một cỡ; mã tạm) | NT1 đã gộp PR 308; NT2 chờ CI và chờ Truong cho gộp PR 310 | 2026-12-30 | web/src/app/{globals,tokens}.css, web/messages | web/tests/nt1_nut_gon.test.ts | Truong 2026-12-30: "the lowest number of button as possible" |
 | NM7 (web: bỏ thêm chữ phụ quanh tiêu đề; mã tạm) | đang: chờ CI | 2026-12-30 | web/src, web/messages/{vi,en}.json |
 | NM8 (web: nút chính rộng hết khung trên điện thoại; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/app/globals.css, web/tests/nt1_nut_gon.test.ts |
+| NM9 (web: thứ bậc chữ ở lời mời danh sách chờ; mã tạm) | đang: chờ CI, PR 312 | 2026-12-30 | web/src/components/ket_qua/DanhSachCho.tsx, web/tests/nm9_loi_moi_thu_bac.test.ts |

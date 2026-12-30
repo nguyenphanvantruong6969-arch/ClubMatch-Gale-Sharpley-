@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-30 — NM9 (web): lời mời danh sách chờ có thứ bậc chữ
+
+- Truong khoanh khối lời mời: "typography visual hierarchy can be applied here". Đọc theo ba chặng: chỗ, hạn (dòng lớn, đậm), rồi mỗi hệ quả đứng ngay trên việc của nó.
+- Tệp: web/src/components/ket_qua/DanhSachCho.tsx, web/src/app/globals.css, web/messages/{vi,en}.json. Test: web/tests/nm9_loi_moi_thu_bac.test.ts.
+
 ## 2026-12-30 — NM8 (web): trên điện thoại nút chính rộng hết khung
 
 - Truong: "yes do it the full width". Dưới 40rem nút đầy (và nút Google, Microsoft) rộng bằng cột chữ; thanh nút dính đáy và máy tính giữ nguyên.
