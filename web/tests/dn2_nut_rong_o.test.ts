@@ -13,6 +13,14 @@ describe("DN2: thanh đầu trang", () => {
   });
 });
 
+describe("DN2: thanh mục trong cổng", () => {
+  it("cùng dạng viên thuốc với đầu trang, mục đang xem có bóng 8%", () => {
+    const css = doc("src/app/globals.css");
+    expect(css).toMatch(/\n  \.portal-tabs a \{[^}]*border-radius: var\(--r-pill\)/);
+    expect(css).toMatch(/\.portal-tabs a\[aria-current="page"\] \{[^}]*box-shadow: var\(--shadow-lift\)/);
+  });
+});
+
 describe("DN2: trang một biểu mẫu", () => {
   it("nút rộng hết cột, đặt sau luật cỡ chung của NT2", () => {
     const css = doc("src/app/globals.css");

@@ -595,7 +595,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
    one kind in one group with a Hairline between groups. Never run them together as sentences. From 60rem, club rows drop the box and use fixed columns.
    Pills are not used; full circles only for true circles (dots, step numbers) and thin progress bars.
    Exception (Truong, 2026-12-29: "reimagine" the top bar, "có thể bo tròn"): the top bar is one floating glass capsule. Inside it the buttons,
-   the current menu item and the VI/EN switch are pills, the icon buttons are circles, and its menu has large corners. Nowhere else.
+   the current menu item and the VI/EN switch are pills, the icon buttons are circles, and its menu has large corners. DN2 (Truong, 2026-12-30: "áp dụng trong các tab luôn"): portal tabs use the same pill, the current one white with the 8 % shadow. Nowhere else.
 7. **No eyebrows.** No small line above a page title or card title. School and term print on paper only (`.chi-in`); on admin term
    pages the back link names the term. Context that matters (club, class) goes under the title.
    Truong, 2026-12-30: "loại bỏ tối đa eye brow text bằng mọi giá". The same goes for the small grey line under a title when it only says what the title,
@@ -626,7 +626,7 @@ Definitions: [Laws of UX](https://lawsofux.com/). They are heuristics, not proof
     little content may stay short. Larger text is paid for with empty space, never by hiding facts.
 16. **Underline every link that has no icon** (Truong, 2026-12-24: «Áp dụng gạch chân đối với các liên kết ở mọi nơi»). Links, link rows, back links and text actions have a 1px
     underline, 2px on hover. The underline is the only sign of a link, since links are ink (NM1; WCAG 1.4.1).
-    Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the bar under a tab means "you are here").
+    Exceptions, because their shape already says it: buttons, the logo, the bell, the VI/EN switch, tabs and the top menu (the filled pill means "you are here").
     Rows that open in place keep their arrow and no underline.
     A link with an icon in front of it (link rows, the club links of the teacher page) has no underline either (Truong, 2026-12-29: "đã có icon rồi" thì "không cần
     gạch dưới"). The underline comes back on hover and keyboard focus. Links in running text never use this exception.
