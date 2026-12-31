@@ -17,7 +17,9 @@ Report: `docs/audit_ui_2026-12-30/BAO_CAO.md` (corrections at the end). Screens 
 - In progress: waiting for CI on PR 315 (this handoff commit restarts it). Check-in trigger trig_01LANrphPfLSE2kbzJCf8atj.
 - Tests (before this docs commit): web vitest 2543 passed, typecheck, lint, kiem_nhanh 7/7, skeleton 126/126,
   alignment, max-four-presses, font-scale and VI/EN position checks all clean.
-- Open problems: none known.
+- CI job "Kiem bang trinh duyet (2/3)" failed on PR 315 and also on main (bce5f85, 699e7ab): sign-in at 320 px,
+  the 300px Turnstile box widened the form. Fixed here with minmax(0,1fr) columns; waiting for the new CI run.
+- Open problems: none other.
 
 ## Decisions and gotchas
 - Buttons stay ink (Truong: "Giữ mực"); progress bars stay moss green.

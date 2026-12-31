@@ -40,3 +40,9 @@ describe("AU2: chi tiết", () => {
       expect(doc(p), p).not.toContain("\u00b7");
   });
 });
+
+describe("AU2: đăng nhập ở 320 px", () => {
+  it("hộp Turnstile 300px không kéo rộng cả biểu mẫu, nên VI và EN đứng yên", () => {
+    expect(doc("src/app/globals.css")).toMatch(/\.auth, \.auth-block \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  });
+});

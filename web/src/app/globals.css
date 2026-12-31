@@ -1642,6 +1642,8 @@
   @media (min-width: 48rem) { .auth-page { padding-block-start: var(--s-2xl); } }
   .auth { display: grid; gap: var(--s-lg); }
   .auth-block { display: grid; gap: var(--s-md); }
+  /* AU2: hộp Turnstile rộng cố định 300px; cột không được giãn theo nó, nếu không ở 320px cả biểu mẫu rộng thêm khi hộp tải xong. */
+  .auth, .auth-block { grid-template-columns: minmax(0, 1fr); }
   .auth-cach { display: grid; gap: var(--s-sm); }
   /* DN1: logo các nhà cung cấp thẳng một cột, chữ bắt đầu cùng một mép. */
   .auth-cach .btn { justify-content: flex-start; padding-inline-start: max(1.25rem, calc(50% - 6.75rem)); }
