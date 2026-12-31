@@ -4198,7 +4198,7 @@
     },
     "camKet": {
       "tieuDe": "1. Cam kết lúc mở cổng",
-      "moTa": "Máy chủ chọn hạt giống và công bố mã này lúc {luc}. Đổi hạt giống thì mã không còn khớp.",
+      "moTa": "Máy chủ chọn hạt giống và công bố mã này {luc}. Đổi hạt giống thì mã không còn khớp.",
       "congThuc": "Mã cam kết là SHA-256 của chuỗi ghép từ hạt giống (chữ số), mã học kỳ và muối. Muối là đoạn ký tự ngẫu nhiên giúp giữ kín hạt giống cho đến khi công bố.",
       "khongCo": "Học kỳ này mở cổng trước khi có tính năng cam kết nên không có mã. Thuật toán vẫn chạy lại được sau khi công bố."
     },

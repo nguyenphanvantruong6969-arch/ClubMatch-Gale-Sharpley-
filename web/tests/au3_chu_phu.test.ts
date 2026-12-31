@@ -34,3 +34,9 @@ describe("AU3 đợt 3: trang nhiều chữ", () => {
     for (const s of [vi.tuKiem.lede, vi.tuKiem.camKet.moTa, vi.tuKiem.chayLai.moTa]) expect(s.split(" ").length).toBeLessThanOrEqual(26);
   });
 });
+
+describe("AU3: trang tự kiểm không lặp chữ «lúc»", () => {
+  it("thời điểm định dạng sẵn đã có «lúc», câu không thêm nữa", () => {
+    expect(JSON.parse(doc("messages/vi.json")).tuKiem.camKet.moTa).not.toContain("lúc {luc}");
+  });
+});
