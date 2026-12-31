@@ -82,7 +82,7 @@ export default async function Page({ params, searchParams }: {
                     <li key={l.lop}>
                       <span className="class-name">{l.lop || t.giu("chuaXepLop")}</span>
                       <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${tiLe(l.da_nop, l.tong).rong}%` }} /></span>
-                      <span>{t.ghep((t) => `${t("daNopTren", { a: l.da_nop, b: l.tong })} (${tiLe(l.da_nop, l.tong).chu})${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
+                      <span><strong className="so-chinh">{t.ghep((t) => t("daNopTren", { a: l.da_nop, b: l.tong }))}</strong> {t.ghep((t) => `(${tiLe(l.da_nop, l.tong).chu})${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
                     </li>
                   ))}
                 </ul>

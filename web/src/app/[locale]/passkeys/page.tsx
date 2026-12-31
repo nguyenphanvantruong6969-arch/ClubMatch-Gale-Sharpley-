@@ -44,7 +44,6 @@ function Than({ khoa, daXacNhan, soMa, veTruong }: { khoa: KhoaHien[] | null; da
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="lede">{t.giu("moTa")}</p>
       </div>
       {veTruong && (
         <p className="note">{t.giu("veTruong")} <LienKet href={veTruong}>{t.giu("veTruongNut")}</LienKet></p>

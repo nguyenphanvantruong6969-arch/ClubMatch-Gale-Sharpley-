@@ -58,7 +58,7 @@ export default async function Page({ params, searchParams }: {
       <div className="page-head td-dau">
         <div>
           <h1>{t.giu("tienDo.tieuDe")}</h1>
-          <p className="figure-line" role="status">{t.giu("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
+          <p className="figure-line so-chinh" role="status">{t.giu("tienDo.tong", { nop: tong.nop, tong: tong.tong })}</p>
         </div>
         {dangMo && tong.tong > 0 && !duCa && (
           <form action={nhacDangKyAction} className="td-nhac">

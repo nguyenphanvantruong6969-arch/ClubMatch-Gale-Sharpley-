@@ -128,7 +128,7 @@ export default async function Page({ params, searchParams }: {
             <form action={xepThuAction} className="row-actions">
               {hidden}
               <NutGui className="btn btn-primary">{t.giu("phanBo.xepNut")}</NutGui>
-              <DongCho viec={t("phanBo.dangXep")}>{t.giu("phanBo.xepGhiChu")}</DongCho>
+              <DongCho viec={t("phanBo.dangXep")} />
             </form>
           )}
           <section className="section" aria-labelledby="lan-xep">
@@ -149,7 +149,7 @@ export default async function Page({ params, searchParams }: {
                       const truoc = runs[i + 1];
                       return (
                         <Fragment key={r.id}>
-                        <tr className="co-phu">
+                        <tr className={i === 0 ? "co-phu lan-moi" : "co-phu"}>
                           <th scope="row" className="nowrap">{fmt.giu(r.created_at)}</th>
                           <td className="cot-so">{ptGiu(s.nv1, s.so_dong)}</td>
                           <td className="cot-so an-hep">{ptGiu(s.nv2_3, s.so_dong)}</td>
@@ -181,7 +181,6 @@ export default async function Page({ params, searchParams }: {
                 </table>
               </div>
             )}
-            {runs.length > 0 && xepDuoc && <p className="muted">{t.giu("phanBo.chonGhiChu")}</p>}
           </section>
           {moi.length > 0 && (daCongBo ? (
             <div className="hang-gap-ds">

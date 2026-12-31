@@ -31,6 +31,8 @@ const BAO_MAT_API = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // AU3: trang tải trước khi rê vào tab chỉ được dùng lại trong 30 giây, để số liệu không cũ.
+  experimental: { staleTimes: { static: 30 } },
   // MD3: phông chữ tiếng Việt cho PDF phiếu mã (đọc bằng fs lúc chạy, nên phải kèm vào hàm).
   outputFileTracingIncludes: { "/api/ma-dang-nhap/phat": ["./src/lib/ma_ca_nhan/phong/*.ttf"] },
   async headers() {

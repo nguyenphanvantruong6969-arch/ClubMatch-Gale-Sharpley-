@@ -10,7 +10,8 @@ Report: `docs/audit_ui_2026-12-30/BAO_CAO.md` (corrections at the end). Screens 
 - [x] Audit report with screenshots
 - [x] AU1: PR 314, merged into main (Truong asked)
 - [x] AU2: code, tests, local UI checks, PR 315 opened and subscribed
-- [ ] PR 315: CI green, then report to Truong (do NOT merge without Truong's message)
+- [x] PR 315 green
+- [ ] AU3 (remove helper text, hierarchy, smooth tabs) pushed to PR 315; CI, then report (merge needs Truong's yes)
 
 ## Current state
 - Done so far: everything above. Branch was restarted from origin/main after PR 314 merged.
@@ -44,3 +45,4 @@ Report: `docs/audit_ui_2026-12-30/BAO_CAO.md` (corrections at the end). Screens 
 | Date | Model | What was done | Notes |
 |---|---|---|---|
 | 2026-12-31 | Sonnet | Audit, AU1 merged (PR 314), AU2 opened (PR 315) | waiting CI |
+| 2026-12-31 | Sonnet | AU3 pushed to PR 315 | waiting CI |

@@ -49,7 +49,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <LienKet className="crumb" href={hrefCong(locale, `/a/${org}`)}>← {t.giu("truong.quayLai")}</LienKet>
       <div className="page-head">
         <h1>{t.giu("truong.tieuDe")}</h1>
-        <p className="lede">{t.giu("truong.moTa")}</p>
       </div>
       {r?.data ? (
         <TinNhanKhach ns={NS_TRANG.passkey}>

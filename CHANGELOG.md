@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## AU3 (2026-12-31): bỏ chữ phụ, số liệu chính nổi bật, đổi tab mượt
+
+- Bỏ các câu dưới tiêu đề hoặc cạnh nút chỉ nhắc lại điều đã thấy; câu chờ chỉ còn tên việc cạnh vòng quay. Số đã nộp, số của lớp và lần xếp mới nhất nổi hơn bằng cỡ và độ đậm. Tab của cổng tải trước cả trang khi rê hoặc chạm, giữ tối đa 30 giây.
+- Tệp: các trang trong `web/src/app`, `PortalTabs.tsx`, `globals.css`, `next.config.ts`, `messages/`. Kiểm: `web/tests/au3_chu_phu.test.ts`.
+
 ## 2026-12-31 — AU2 (web): Phase 2 và 3 của audit giao diện
 
 - Truong: "Merge rồi làm cả 2 phase một lúc". Tiến độ ở điện thoại thấy lại cột "Tỉ lệ nộp" (số đã nộp, đang dở, chưa xuống dưới tên lớp); nộp đủ thì thay nút nhắc bằng dòng xong, chưa có lớp thì chỉ sang Thành viên; lớp sắp theo số (10A2 trước 10A10); đầu trang quản trị thẳng mép với thanh bên và nội dung; thanh mục giáo viên, học sinh co theo chữ; cảnh báo nhóm đông hơn số chỗ chỉ hiện một lần; cột tên câu lạc bộ rộng hơn; hết khoảng hở trước dấu phẩy ở lớp chủ nhiệm; phần trăm trong bảng xếp cùng một chữ số thập phân; kết quả đã đổi thì ghi "Chỗ hiện tại"; nút thu gọn có tooltip; bỏ dấu chấm giữa còn sót. Trang đăng nhập ở 320 px: hộp Turnstile 300px không còn kéo rộng cả biểu mẫu (lỗi có từ trước, làm job VI và EN trên `main` đỏ).

@@ -342,7 +342,6 @@ export default function LamBai({ thuThach, luot, clbTen, choBatDau }: { thuThach
           <div className="field">
             <label htmlFor="lb-so">{t.giu("lam.dapSo")}</label>
             <input id="lb-so" type="text" inputMode="decimal" autoComplete="off" value={so} onChange={(e) => setSo(e.target.value)} disabled={dang} />
-            <span className="hint">{t.giu("lam.dapSoHint")}</span>
           </div>
         )}
         {cau.kind === "upload" && (

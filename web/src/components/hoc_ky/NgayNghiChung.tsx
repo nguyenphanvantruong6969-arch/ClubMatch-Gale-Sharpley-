@@ -82,7 +82,6 @@ export default async function NgayNghiChung({ locale, d, moi, an, bao = null }: 
     <section className="section" aria-labelledby="ngay-nghi">
       <h2 id="ngay-nghi">{t.giu("tieuDe")}</h2>
       {bao}
-      <p className="muted">{t.giu("moTa")}</p>
       {toi.length > 0 && !guiDuocTheoPha(d.giai_doan) && sua && <p className="muted">{t.giu("guiSau")}</p>}
       {sua && (d.ngay_nghi.length === 0 ? form : (
         <details className="gy-mo"><summary>{t.giu("themMo")}</summary>{form}</details>

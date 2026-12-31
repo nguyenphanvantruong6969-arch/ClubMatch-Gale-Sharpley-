@@ -1205,6 +1205,9 @@
   .bar-chua-gui { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-xs) var(--s-sm); }
   .action-bar .bar-chua-gui .btn { flex: none; }
   .figure-line { font-size: var(--fs-figure); font-weight: 600; font-feature-settings: "tnum" 1, "lnum" 1; }
+  /* AU3: chủ thể của trang (số đã nộp, lần xếp mới nhất) đọc được trước mọi thứ khác nhờ cỡ và độ đậm, không thêm màu. */
+  .so-chinh { font-size: var(--fs-headline); font-weight: 700; line-height: var(--lh-head); font-variant-numeric: tabular-nums lining-nums; }
+  .lan-moi > :is(th, td) { font-size: var(--fs-figure); font-weight: 700; }
   .table-wrap { overflow-x: auto; }
   .progress-table { width: 100%; border-collapse: collapse; font-feature-settings: "tnum" 1, "lnum" 1; }
   .progress-table th, .progress-table td { padding: var(--s-xs) var(--s-sm); text-align: start; border-block-end: 1px solid var(--border); vertical-align: middle; }
@@ -1667,7 +1670,7 @@
   /* BT14: mọi chỗ khai chữ số rộng bằng nhau đều lấy chữ số từ "so-deu". Đặt cuối lớp để thắng `font-family: inherit`.
      Thêm chỗ mới có tnum thì thêm vào đây (tests/bt14_so_deu.test.ts giữ). Tắt kern: Arial và Liberation kéo hai số «1» lại gần nhau. */
   .num, .o-ngay > input.o-ngay-chu, .field input[autocomplete="one-time-code"], .dcs, .thuat-si > li > .moc, .gv-so, .ma-dai, .sheet-facts dd, .seat-text,
-  .bs4-ve li, .rank-n, .figure-line, .progress-table, .table-wrap .cot-so, .gy-o-so, .gy-doi, .gy-the-doi, .gy-cot dd, .nop-so,
+  .bs4-ve li, .rank-n, .figure-line, .so-chinh, .progress-table, .table-wrap .cot-so, .gy-o-so, .gy-doi, .gy-the-doi, .gy-cot dd, .nop-so,
   .gy .table-wrap .gy-so, .lb-gio, .lb-tien-do, .ll-phieu i { font-family: "so-deu", var(--font); font-kerning: none; }
 }
 

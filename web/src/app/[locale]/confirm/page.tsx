@@ -45,7 +45,6 @@ function Than({ coKhoa, daNhapMa, ve }: { coKhoa: boolean | null; daNhapMa: bool
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("trang.tieuDe")}</h1>
-        <p className="lede">{t.giu("trang.moTa")}</p>
       </div>
       {coKhoa === null && (
         <>

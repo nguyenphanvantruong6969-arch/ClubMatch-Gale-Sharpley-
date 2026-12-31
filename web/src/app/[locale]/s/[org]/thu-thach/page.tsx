@@ -44,7 +44,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       <PortalTabs nhanVung={tc("label")} muc={tabHocSinh(locale, org, "thuThach", (k) => tc.giu(k))} />
       <div className="page-head">
         <h1>{t.giu("ds.title")}</h1>
-        <p className="lede">{t.giu("ds.lede")}</p>
       </div>
       {!ds.ok && <ThongBao loai="err" tieuDe={h.ghep((hh) => moTaLoi(hh as never, ds.errors[0], (k) => h.has(k as never)))} />}
       {ds.ok && (ds.data ?? []).length === 0 && (

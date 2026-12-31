@@ -10,8 +10,8 @@ export default function PortalTabs({ nhanVung, muc, rong }: { nhanVung: string; 
   return (
     <nav className={rong ? "portal-tabs tab-cong tab-rong" : "portal-tabs tab-cong"} aria-label={nhanVung}>
       {muc.map((m, i) => (
-        // UI11: chuyển trang phía client (không nạp lại cả trang; GL9: tải trước khi tỏ ý).
-        <Link key={i} href={m.href} aria-current={m.hienTai ? "page" : undefined}>
+        // UI11: chuyển trang phía client. AU3: rê, focus hoặc chạm thì tải trước cả trang (GL9 giữ nguyên lúc trang vừa mở), nên đổi tab không qua khung chờ.
+        <Link key={i} href={m.href} prefetch={true} aria-current={m.hienTai ? "page" : undefined}>
           {m.hinh}
           {m.nhan}
         </Link>

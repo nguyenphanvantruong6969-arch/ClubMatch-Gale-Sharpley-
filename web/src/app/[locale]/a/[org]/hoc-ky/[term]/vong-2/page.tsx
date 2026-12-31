@@ -128,7 +128,7 @@ export default async function Page({ params, searchParams }: {
                 <form action={dongVong2Action} className="row-actions">{hidden}<NutGui className="btn btn-primary">{b.giu("admin.dong")}</NutGui><span className="muted">{b.giu("admin.dongGhiChu")}</span></form>
               )}
               {trangThai === "dong" && (
-                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b.giu("admin.xep")}</NutGui><DongCho viec={b("admin.dangXep")}>{b.giu("admin.xepGhiChu")}</DongCho></form>
+                <form action={xepVong2Action} className="row-actions">{hidden}<NutGui className={`btn ${congBoDuoc ? "btn-secondary" : "btn-primary"}`}>{b.giu("admin.xep")}</NutGui><DongCho viec={b("admin.dangXep")} /></form>
               )}
             </div>
           )}
