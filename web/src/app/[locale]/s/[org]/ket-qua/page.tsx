@@ -156,6 +156,7 @@ export default async function Page({ params, searchParams }: {
                 {daDoi ? (
                   <>
                     <h3 className="result-club">{nay ? ten(nay) : t.giu("cho.hienTaiKhong")}</h3>
+                    {nay && <p><strong>{t.giu("choHienTai")}</strong></p>}
                     <p className="muted">{t.ghep((t) => `${t("lucCongBo")}: ${x.club_id ? ten(x.club_id) : t("chuaCoCho")}${x.club_id && x.rank && chinh?.outcome !== "FALLBACK" ? `, ${t("nguyenVong", { nv: x.rank })}` : ""}`)}</p>
                     {chinh && <p className="muted">{t.ghep((t) => cauLyDo(t as never, chinh, ten(chinh.club_id)))}</p>}
                     {!x.club_id && !nay && <p>{t.giu("chuaCoChoGiaiThich")}</p>}

@@ -1239,6 +1239,10 @@
       "het_han_dang_ky": "The deadline has passed, so the form can no longer change."
     },
     "tienDo": {
+      "phu": "Submitted {nop}, draft {nhap}, none {chua}",
+      "moThanhVien": "Open the member list",
+      "chuaCoLop": "There are no students on the list yet.",
+      "duCa": "Every student has submitted.",
       "tieuDe": "Registration progress",
       "moNut": "View progress",
       "chuaMo": "Registration has not opened, so there is no data yet.",
@@ -2932,6 +2936,7 @@
     "viSaoCaoHon": "Why higher choices did not work out:",
     "viSaoChuaVao": "Why none of the choices worked out:",
     "lucCongBo": "Published result",
+    "choHienTai": "Current place",
     "viSaoLucCongBo": "Reasons for the result as published:"
   },
   "danhSach": {
@@ -3052,10 +3057,10 @@
   },
   "lich": {
     "ics": {
-      "tenLich": "Clubs {hocKy} · {truong}",
+      "tenLich": "Clubs {hocKy}, {truong}",
       "hocSinh": "student",
       "giaoVien": "teacher in charge",
-      "moTa": "{buoi} · {hocKy} · {truong}. Made with ClubMatch."
+      "moTa": "{buoi}, {hocKy}, {truong}. Made with ClubMatch."
     }
   },
   "phuHuynhEm": {

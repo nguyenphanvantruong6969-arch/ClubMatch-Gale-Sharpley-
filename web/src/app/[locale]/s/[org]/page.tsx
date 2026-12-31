@@ -126,7 +126,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   // GG1: không có thử thách thì việc duy nhất là chính phiếu ngay bên dưới, không dựng thêm một khung nhắc lại.
   const viec = ds.ok ? gomViecCanLam(d.trangThai, d.hocKy.closes_at, ds.data ?? [], bayGio()) : null;
   // BT12: tên trên bản in của phiếu đã nộp.
-  const phieuIn = [hoSo.ok ? hoSo.data?.[0]?.full_name : "", d.hocKy.name].filter(Boolean).join(" · ");
+  const phieuIn = [hoSo.ok ? hoSo.data?.[0]?.full_name : "", d.hocKy.name].filter(Boolean).join(", ");
   return (
     <div className="wrap page portal">
       {tabs}

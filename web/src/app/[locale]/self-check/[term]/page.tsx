@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ term: string 
     <div className="wrap page">
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
-        <p className="muted">{d.truong ? `${d.truong} · ${d.hoc_ky}` : d.hoc_ky}</p>
+        <p className="muted">{d.truong ? `${d.truong}, ${d.hoc_ky}` : d.hoc_ky}</p>
         <p className="lede">{t.giu("lede")}</p>
         <p className="muted">{t.ghep((t) => t("giaiDoanNay", { gd: t.has(`giaiDoan.${d.giai_doan}` as never) ? t(`giaiDoan.${d.giai_doan}` as never) : d.giai_doan }))}</p>
       </div>

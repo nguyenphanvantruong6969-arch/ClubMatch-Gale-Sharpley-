@@ -277,6 +277,8 @@
   @media (min-width: 72rem) {
     /* BT6 (Truong, 2026-12-27: «hai bên trống, giữa chật»): cổng quản trị dùng khung rộng hơn; đầu trang và chân trang theo cùng khung để thẳng mép. */
     body:has(.khung-cong) { --wrap: 90rem; }
+    /* AU2: viên thanh đầu trang thẳng mép trái với thanh bên và mép phải với nội dung của tờ. */
+    body:has(.khung-cong) .site-header { inline-size: calc(min(100%, var(--wrap)) - 2 * var(--gutter)); }
     .khung-cong { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--s-lg); max-inline-size: var(--wrap); margin-inline: auto; padding-inline-start: var(--gutter); }
     .khung-ben { display: grid; align-content: start; gap: var(--s-sm); position: sticky; inset-block-start: var(--header-h); align-self: start;
       max-block-size: calc(100dvh - var(--header-h)); overflow: hidden auto; padding-block: var(--s-md); }
@@ -1098,6 +1100,8 @@
   .reg-td-chon { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* Mọi trang có thanh tab của học sinh và giáo viên chung một cột đọc ở giữa tờ trắng, nên mép trái và phải đứng yên khi đổi tab, đổi bước. Trang có hai cột (cổng quản trị, điểm danh một câu lạc bộ) giữ bề rộng. */
   .portal:has(> .tab-cong:not(.tab-rong)):not(:has(.hai-cot)) > * { inline-size: 100%; max-inline-size: 46rem; margin-inline: auto; }
+  /* AU2: viên thanh mục co theo chữ như ở cổng quản trị, mép trái vẫn thẳng với cột chữ 46rem. */
+  @media (min-width: 40rem) { .portal:has(> .tab-cong:not(.tab-rong)):not(:has(.hai-cot)) > .tab-cong { inline-size: fit-content; justify-self: start; margin-inline: max(calc(-1 * var(--s-sm)), calc((100% - 46rem) / 2 - var(--s-sm))) 0; } }
   .reg .tiles { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
   .reg .tile-item { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0; border-block-end: 1px solid var(--border); }
   /* Vòng chọn và nút "i" thẳng hàng với dòng tên, kể cả khi tên dài nhiều dòng. */
@@ -1595,7 +1599,7 @@
     .hai-cot > .cot-duoi { grid-area: 2 / 1; }
     .hai-cot:has(> .cot-duoi) > .cot-phu { grid-area: 1 / 2 / span 2; }
     /* Cột hẹp hơn cả trang: tên và buổi xếp chồng, giáo viên ở giữa, tình trạng và việc ở mép cuối. */
-    .cot-duoi .clb-hang { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 10rem; row-gap: 0; }
+    .cot-duoi .clb-hang { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 10rem; row-gap: 0; }
     .cot-duoi .clb-hang > div:nth-child(1) { grid-area: 1 / 1; }
     .cot-duoi .clb-hang > div:nth-child(2) { grid-area: 2 / 1; }
     .cot-duoi .clb-hang > div:nth-child(3) { grid-area: 1 / 2; }

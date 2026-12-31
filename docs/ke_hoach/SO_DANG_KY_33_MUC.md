@@ -959,3 +959,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 
 ## AU1 (thêm 30/12/2026)
 - **AU1** — Web: Phase 1 của audit giao diện (tỉ lệ, cột NV 4+, điện thoại, cảnh báo vắng) (M, mã tạm).
+
+## AU2 (thêm 31/12/2026)
+- **AU2** — Web: Phase 2 và 3 của audit giao diện (bố cục, điện thoại, chi tiết) (M, mã tạm).

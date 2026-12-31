@@ -10,14 +10,14 @@ export default function LoiToanTrang({ reset }: { error: Error & { digest?: stri
       <body style={{ margin: 0, fontFamily: "system-ui, sans-serif", background: "#f6f6f5", color: "#1d1d1c" }}>
         <style>{"button:active{filter:brightness(.82)}"}</style>
         <main style={{ maxWidth: "36rem", margin: "4rem auto", padding: "0 1rem", lineHeight: 1.6 }} role="alert">
-          <h1 style={{ fontSize: "1.75rem" }}>Trang đang gặp lỗi · Something went wrong</h1>
-          <p>Hãy thử lại sau ít phút. · Please try again in a few minutes.</p>
+          <h1 style={{ fontSize: "1.75rem" }}>Trang đang gặp lỗi / Something went wrong</h1>
+          <p>Hãy thử lại sau ít phút. / Please try again in a few minutes.</p>
           <button
             type="button"
             onClick={() => reset()}
             style={{ minHeight: 48, padding: "0.75rem 1.25rem", border: 0, borderRadius: 4, background: "#1d1d1c", color: "#ffffff", fontWeight: 600, cursor: "pointer" }}
           >
-            Thử lại · Try again
+            Thử lại / Try again
           </button>
         </main>
       </body>

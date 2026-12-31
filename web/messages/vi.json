@@ -1239,6 +1239,10 @@
       "het_han_dang_ky": "Đã hết hạn đăng ký nên phiếu không thay đổi được."
     },
     "tienDo": {
+      "phu": "Đã nộp {nop}, đang dở {nhap}, chưa {chua}",
+      "moThanhVien": "Mở danh sách thành viên",
+      "chuaCoLop": "Chưa có học sinh nào trong danh sách.",
+      "duCa": "Mọi học sinh đã nộp phiếu.",
       "tieuDe": "Tiến độ đăng ký",
       "moNut": "Xem tiến độ",
       "chuaMo": "Cổng đăng ký chưa mở nên chưa có số liệu.",
@@ -2932,6 +2936,7 @@
     "viSaoCaoHon": "Vì sao chưa vào nguyện vọng cao hơn:",
     "viSaoChuaVao": "Vì sao chưa vào nguyện vọng nào:",
     "lucCongBo": "Kết quả khi công bố",
+    "choHienTai": "Chỗ hiện tại",
     "viSaoLucCongBo": "Lý do của kết quả lúc công bố:"
   },
   "danhSach": {
@@ -3052,10 +3057,10 @@
   },
   "lich": {
     "ics": {
-      "tenLich": "Câu lạc bộ {hocKy} · {truong}",
+      "tenLich": "Câu lạc bộ {hocKy}, {truong}",
       "hocSinh": "học sinh",
       "giaoVien": "giáo viên phụ trách",
-      "moTa": "{buoi} · {hocKy} · {truong}. Tạo bởi ClubMatch."
+      "moTa": "{buoi}, {hocKy}, {truong}. Tạo bởi ClubMatch."
     }
   },
   "phuHuynhEm": {

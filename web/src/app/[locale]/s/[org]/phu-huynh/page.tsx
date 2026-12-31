@@ -93,7 +93,7 @@ export default async function Page({ params, searchParams }: {
           <ul className="notice-list">
             {phu_huynh.map((x) => (
               <li key={x.user_id} className="notice-item">
-                <p className="notice-text"><strong>{x.ten || x.email || t.giu("ds.khongTen")}</strong>{x.ten && x.email ? <span className="muted"> · {x.email}</span> : null}</p>
+                <p className="notice-text"><strong>{x.ten || x.email || t.giu("ds.khongTen")}</strong>{x.ten && x.email ? <span className="muted">, {x.email}</span> : null}</p>
                 {x.tu && <p className="muted">{t.ghep((t, l) => t("ds.tu", { ngay: ngay(x.tu, l) }))}</p>}
                 <form action={goPhuHuynhAction} className="row-actions">
                   {an("locale", locale)}{an("org", org)}{an("phu_huynh", x.user_id)}{an("hoc_sinh", p.uid)}

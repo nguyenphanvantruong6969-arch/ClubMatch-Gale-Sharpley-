@@ -78,7 +78,7 @@ export default async function Page({ params, searchParams }: {
     </>
   );
   const daChon = runs.some((r) => r.chosen_at);
-  const pt = (n: number, tong: number, l = locale) => t("phanBo.phanTram", { n, pt: phanTramChu(l, tiLe(n, tong)) });
+  const pt = (n: number, tong: number, l = locale) => t("phanBo.phanTram", { n, pt: phanTramChu(l, tiLe(n, tong), 1) });
   const ptGiu = (n: number, tong: number) => t.ghep((_, l) => pt(n, tong, l));
   const bangClb = (
           <div className="table-wrap bang-gon bang-ten" tabIndex={0}>

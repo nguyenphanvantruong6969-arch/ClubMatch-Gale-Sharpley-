@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-31 — AU2 (web): Phase 2 và 3 của audit giao diện
+
+- Truong: "Merge rồi làm cả 2 phase một lúc". Tiến độ ở điện thoại thấy lại cột "Tỉ lệ nộp" (số đã nộp, đang dở, chưa xuống dưới tên lớp); nộp đủ thì thay nút nhắc bằng dòng xong, chưa có lớp thì chỉ sang Thành viên; lớp sắp theo số (10A2 trước 10A10); đầu trang quản trị thẳng mép với thanh bên và nội dung; thanh mục giáo viên, học sinh co theo chữ; cảnh báo nhóm đông hơn số chỗ chỉ hiện một lần; cột tên câu lạc bộ rộng hơn; hết khoảng hở trước dấu phẩy ở lớp chủ nhiệm; phần trăm trong bảng xếp cùng một chữ số thập phân; kết quả đã đổi thì ghi "Chỗ hiện tại"; nút thu gọn có tooltip; bỏ dấu chấm giữa còn sót.
+- Tệp: web/src/lib/{ten_lop,phan_bo/cong_bang,trang_chu_admin/viec_tiep,giao_dien/hinh_trang}.ts, các trang tien-do, phan-bo, học kỳ, lop, ket-qua, KhungBen.tsx, globals.css, messages và vài chỗ có dấu chấm giữa. Test: web/tests/au2_phase23.test.ts, ux1_thuat_si.test.ts (cùng tỉ lệ thì 9A đứng trước 10B).
+
 ## 2026-12-30 — AU1 (web): Phase 1 của audit giao diện, số đúng và đọc được trên điện thoại
 
 - Truong: "Sửa Phase 1, giữ mực". Tỉ lệ nộp tính một cách ở mọi trang (làm tròn xuống, còn thiếu một người thì chưa 100%, dưới 1% ghi "<1%"); bảng các lần xếp thêm cột "NV 4+" để cộng đủ tổng (tính từ số đã lưu, không migration); ở màn hẹp nút nhắc đứng sau thanh tổng; lớp chủ nhiệm dùng cùng thanh tiến độ và hiện đủ danh sách; vắng tới ngưỡng mất chỗ thì là khung đỏ; dòng "nhắc lại được lúc" đổi từ đỏ sang màu chữ phụ. Màu nút giữ nguyên.
