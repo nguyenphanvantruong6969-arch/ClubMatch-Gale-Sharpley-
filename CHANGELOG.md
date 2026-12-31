@@ -5,6 +5,7 @@
 - Bỏ các câu dưới tiêu đề hoặc cạnh nút chỉ nhắc lại điều đã thấy; câu chờ chỉ còn tên việc cạnh vòng quay. Số đã nộp, số của lớp và lần xếp mới nhất nổi hơn bằng cỡ và độ đậm. Tab của cổng tải trước cả trang khi rê hoặc chạm, giữ tối đa 30 giây.
 - AU3, trang Gợi ý chỉ tiêu: bốn con số trên một hàng, bỏ ô vuông và các thanh màu, mỗi bước một hàng gọn, biểu đồ thiếu / thừa chỗ gấp lại (`GoiYChiTieu.tsx`, `ThuThayDoi.tsx`).
 - AU3 đợt 2: trang kết quả bỏ tiêu đề mục danh sách chờ (còn cho trình đọc màn hình) và câu nhắc Cơ hội thứ hai, chỉ còn liên kết; trang học kỳ khi cổng còn mở chỉ nói một lần rằng tệp chỉ có phiếu đến lúc này.
+- AU3 đợt 3 (trang nhiều chữ nhất): rút ngắn dòng điểm danh theo câu lạc bộ, thông báo (bỏ câu bảo mở trang), trang tự kiểm, mốc Cơ hội thứ hai, ghi chú độ phân biệt; bỏ câu nhắc số bốc thăm ở vòng 2. Văn bản pháp lý giữ nguyên (`messages/`, `vong-2/page.tsx`).
 - Tệp: các trang trong `web/src/app`, `PortalTabs.tsx`, `globals.css`, `next.config.ts`, `messages/`. Kiểm: `web/tests/au3_chu_phu.test.ts`.
 
 ## 2026-12-31 — AU2 (web): Phase 2 và 3 của audit giao diện

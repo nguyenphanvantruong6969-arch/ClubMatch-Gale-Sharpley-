@@ -24,3 +24,13 @@ describe("AU3 đợt 2: một điều chỉ nói một lần", () => {
     expect(doc("src/app/[locale]/s/[org]/ket-qua/page.tsx")).not.toContain("doiClb.dangMo");
   });
 });
+
+describe("AU3 đợt 3: trang nhiều chữ", () => {
+  const vi = JSON.parse(doc("messages/vi.json"));
+  it("thông báo không kèm câu bảo mở trang, vì ngay dưới đã có liên kết", () => {
+    expect(Object.values(vi.thongBao.loai).join(" ")).not.toContain("Mở trang kết quả");
+  });
+  it("trang tự kiểm nói ngắn", () => {
+    for (const s of [vi.tuKiem.lede, vi.tuKiem.camKet.moTa, vi.tuKiem.chayLai.moTa]) expect(s.split(" ").length).toBeLessThanOrEqual(26);
+  });
+});

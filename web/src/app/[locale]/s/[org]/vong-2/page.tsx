@@ -87,7 +87,6 @@ export default async function Page({ params, searchParams }: {
               ))}
             </div>
           )}
-          <p className="muted">{b.giu("luuY")}</p>
         </>
       )}
       {dd && (

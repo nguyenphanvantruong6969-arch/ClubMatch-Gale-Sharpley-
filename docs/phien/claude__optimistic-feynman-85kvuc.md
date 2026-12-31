@@ -48,3 +48,4 @@ Report: `docs/audit_ui_2026-12-30/BAO_CAO.md` (corrections at the end). Screens 
 | 2026-12-31 | Sonnet | AU3 pushed to PR 315 | waiting CI |
 | 2026-12-31 | Sonnet | Redesigned quota suggestion page, pushed to PR 315 | waiting CI, merge needs Truong |
 | 2026-12-31 | Sonnet | AU3 batch 2 (result and term pages), pushed to PR 315 | kept "Đang mở." (NH4 guard tests); merge needs Truong |
+| 2026-12-31 | Sonnet | AU3 batch 3 (wordiest pages), pushed to PR 315 | legal texts untouched; merge needs Truong |
