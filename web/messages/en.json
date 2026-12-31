@@ -4195,7 +4195,7 @@
       "body": "This link does not match any term. Ask the school for the right one."
     },
     "camKet": {
-      "moTa": "The lottery was fixed when registration opened, {luc}.",
+      "moTa": "Fixed when registration opened, {luc}.",
       "congThuc": "The commitment is the SHA-256 of the seed, term ID and salt.",
       "khongCo": "This term has no commitment.",
       "ma": "Commitment:"
@@ -4204,13 +4204,12 @@
       "so": "Lottery seed: {so}",
       "muoi": "Salt:",
       "dangTinh": "Checking…",
-      "khop": "Match: the lottery was not changed",
+      "khop": "The lottery was not changed",
       "lech": "No match. Contact the school.",
       "khongTinhDuoc": "This browser cannot run the check.",
       "chuaCongBo": "Results are not published yet."
     },
     "chayLai": {
-      "tieuDe": "Re-run the algorithm",
       "moTa": "The anonymous file holds choices, scores, medals and the result. No names or classes.",
       "tai": "Download the anonymous data",
       "canDangNhap": "Students, teachers and parents of the school need to sign in to download the data.",

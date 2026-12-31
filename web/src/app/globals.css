@@ -1313,6 +1313,10 @@
   .hang-lk::after { content: ""; position: absolute; inset-inline-end: 0.15rem; inset-block-start: calc(50% - 0.25rem); inline-size: 0.45rem; block-size: 0.45rem; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
   .hang-gap-ds > :is(.hang-lk, div):not(:last-child) { border-block-end: 1px solid var(--border); }
   .hang-gap-ds:empty { display: none; }
+  /* AU3: trang tự kiểm là một cột hẹp ở giữa, chỉ một đường kẻ (của hàng gấp). */
+  .page.tk { max-width: calc(36rem + 2 * var(--gutter)); padding-block-start: var(--s-lg); }
+  .tk > .page-head { gap: var(--s-2xs); padding-block-end: var(--s-lg); }
+  .tk > .section { border: 0; padding-block: 0 var(--s-lg); gap: var(--s-2xs); }
   /* BT2 (V7, S5): ở cột phụ hẹp, tình trạng luôn nằm dưới tên và thẳng mép với tên. */
   :is(.cot-phu, .luoi-nhom) .hang-lk > .hang-gap-tt, .cot-phu .hang-gap > summary > .hang-gap-tt { flex-basis: 100%; text-align: start; }
   :is(.cot-phu, .luoi-nhom) .co-hinh-di + .hang-gap-tt { padding-inline-start: calc(1.25rem + var(--s-xs)); }

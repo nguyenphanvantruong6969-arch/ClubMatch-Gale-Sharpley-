@@ -34,13 +34,13 @@ export default async function Page({ params }: { params: Promise<{ term: string 
   const hatGiong = d.da_cong_bo ? d.hat_giong : null;
   const kiemDuoc = hatGiong !== null && !!d.cam_ket && !!d.muoi;
   return (
-    <div className="wrap page">
+    <div className="wrap page tk">
       <div className="page-head">
         <h1>{t.giu("tieuDe")}</h1>
         <p className="muted">{d.truong ? `${d.truong}, ${d.hoc_ky}` : d.hoc_ky}</p>
       </div>
 
-      {/* AU3: câu trả lời đứng đầu; mã, muối và cách chạy lại nằm trong hàng gấp cho người muốn tự tính. */}
+      {/* AU3: câu trả lời đứng đầu; mã, muối và cách chạy lại nằm chung một hàng gấp cho người muốn tự tính. */}
       <section className="section" aria-label={t("tieuDe")}>
         {kiemDuoc ? (
           <KiemCamKet hatGiong={hatGiong!} termId={term} muoi={d.muoi!} camKet={d.cam_ket!}
@@ -53,15 +53,15 @@ export default async function Page({ params }: { params: Promise<{ term: string 
       </section>
 
       <div className="hang-gap-ds">
-        {d.cam_ket ? (
-          <HangGap nhom="kiem" ten={t.giu("chiTiet")}>
+        <HangGap nhom="kiem" ten={t.giu("chiTiet")}>
+          {d.cam_ket ? (
+            <>
             <p>{t.doan((t) => <>{t("camKet.ma")} <code className="ma-dai">{d.cam_ket}</code></>)}</p>
             {hatGiong !== null && <p>{t.giu("hatGiong.so", { so: hatGiong })}</p>}
             {hatGiong !== null && d.muoi && <p>{t.doan((t) => <>{t("hatGiong.muoi")} <code className="ma-dai">{d.muoi}</code></>)}</p>}
             <p className="muted">{t.giu("camKet.congThuc")}</p>
-          </HangGap>
-        ) : null}
-        <HangGap nhom="kiem" ten={t.giu("chayLai.tieuDe")}>
+            </>
+          ) : null}
           {d.co_goi ? (
             <>
               <p>{t.giu("chayLai.moTa")}</p>

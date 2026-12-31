@@ -4195,7 +4195,7 @@
       "body": "Đường dẫn này không khớp với học kỳ nào. Hãy xin nhà trường đường dẫn đúng."
     },
     "camKet": {
-      "moTa": "Số bốc thăm được chốt khi mở cổng, {luc}.",
+      "moTa": "Chốt khi mở cổng, {luc}.",
       "congThuc": "Mã cam kết là SHA-256 của hạt giống, mã học kỳ và muối.",
       "khongCo": "Học kỳ này không có mã cam kết.",
       "ma": "Mã cam kết:"
@@ -4204,13 +4204,12 @@
       "so": "Hạt giống bốc thăm: {so}",
       "muoi": "Muối:",
       "dangTinh": "Đang kiểm tra…",
-      "khop": "Khớp: số bốc thăm không bị đổi",
+      "khop": "Số bốc thăm không bị đổi",
       "lech": "Không khớp. Hãy liên lạc với nhà trường.",
       "khongTinhDuoc": "Trình duyệt này không kiểm tra được.",
       "chuaCongBo": "Chưa công bố kết quả."
     },
     "chayLai": {
-      "tieuDe": "Chạy lại thuật toán",
       "moTa": "Gói ẩn danh gồm nguyện vọng, điểm, huy chương và kết quả. Không có tên hay lớp.",
       "tai": "Tải gói dữ liệu ẩn danh",
       "canDangNhap": "Học sinh, giáo viên và phụ huynh của trường cần đăng nhập để tải gói dữ liệu.",
