@@ -18,3 +18,9 @@ describe("AU3: số liệu chính nổi bật, đổi tab mượt, không còn c
     for (const p of ["src/app/[locale]/a/[org]/hoc-ky/[term]/phan-bo/page.tsx", "src/app/[locale]/a/[org]/hoc-ky/[term]/vong-2/page.tsx"]) expect(doc(p)).not.toContain("xepGhiChu");
   });
 });
+
+describe("AU3 đợt 2: một điều chỉ nói một lần", () => {
+  it("cơ hội thứ hai chỉ còn liên kết", () => {
+    expect(doc("src/app/[locale]/s/[org]/ket-qua/page.tsx")).not.toContain("doiClb.dangMo");
+  });
+});

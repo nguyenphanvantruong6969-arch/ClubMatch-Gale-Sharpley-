@@ -32,7 +32,7 @@ export default async function DanhSachCho({ locale, org, termId, phase, ngay, te
     if (dangMo.length === 0) return null;
     return (
       <section className="section" aria-labelledby="danh-sach-cho">
-        <h2 id="danh-sach-cho">{t.giu("cho.tieuDe")}</h2>
+        <h2 id="danh-sach-cho" className="visually-hidden">{t.giu("cho.tieuDe")}</h2>
         <ul className="notice-list">
           {dangMo.map((o) => {
             const cu = hienTai.get(o.day_id) ?? null;

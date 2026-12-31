@@ -100,7 +100,7 @@ export default async function Page({ params, searchParams }: {
   const lkPhanBo = tu("CLOSED") ? <HangLienKet key="pb" hinh="phanBo" href={trang("phan-bo")} ten={t.giu("phanBo.tieuDe")} /> : null;
   const lkXuat = tu("OPEN") ? (
     <div key="xuat">
-      <HangLienKet hinh="taiVe" href={`/api/hoc-ky/${term}/so-nhap`} ten={t.giu("chiTiet.xuatNut")} tinhTrang={t.giu("chiTiet.xuatTt")} />
+      <HangLienKet hinh="taiVe" href={`/api/hoc-ky/${term}/so-nhap`} ten={t.giu("chiTiet.xuatNut")} tinhTrang={hocKy.phase === "OPEN" ? undefined : t.giu("chiTiet.xuatTt")} />
       {hocKy.phase === "OPEN" && <ThongBao loai="info" tieuDe={t.giu("chiTiet.xuatCanhBao")} />}
     </div>
   ) : null;

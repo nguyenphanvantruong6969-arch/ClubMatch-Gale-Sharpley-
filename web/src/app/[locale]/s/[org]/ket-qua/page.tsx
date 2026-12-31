@@ -134,7 +134,6 @@ export default async function Page({ params, searchParams }: {
               )}
               {coDoiClb && (
                 <li className="list-row">
-                  <span>{b2.giu("doiClb.dangMo")}</span>
                   <LienKet className="link-btn" href={hrefCong(locale, `/s/${org}/vong-2`)}>{b2.giu("doiClb.xem")}</LienKet>
                 </li>
               )}
