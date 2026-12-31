@@ -46,3 +46,4 @@ Report: `docs/audit_ui_2026-12-30/BAO_CAO.md` (corrections at the end). Screens 
 |---|---|---|---|
 | 2026-12-31 | Sonnet | Audit, AU1 merged (PR 314), AU2 opened (PR 315) | waiting CI |
 | 2026-12-31 | Sonnet | AU3 pushed to PR 315 | waiting CI |
+| 2026-12-31 | Sonnet | Redesigned quota suggestion page, pushed to PR 315 | waiting CI, merge needs Truong |

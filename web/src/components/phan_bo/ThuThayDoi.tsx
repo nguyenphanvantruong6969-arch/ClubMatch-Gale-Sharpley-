@@ -12,7 +12,7 @@ export interface KqThu { loi?: string; cau?: string; dong?: DongDoi[]; cot?: Cot
 export default function ThuThayDoi({ action, an, nhom, nhan }: {
   action: (truoc: KqThu | null, f: FormData) => Promise<KqThu>; an: Record<string, string>;
   nhom: { buoi: string; clb: { ma: string; ten: string }[] }[];
-  nhan: Record<"tu" | "den" | "k" | "nut" | "ghiChu", ReactNode> & { chon: string; dang: string };
+  nhan: Record<"tu" | "den" | "k" | "nut", ReactNode> & { chon: string; dang: string };
 }) {
   const [kq, gui, dang] = useActionState(action, null);
   return (
@@ -40,7 +40,7 @@ export default function ThuThayDoi({ action, an, nhom, nhan }: {
         </div>
         <Button type="submit" kieu="secondary" pending={dang}>{nhan.nut}</Button>
       </form>
-      <p><DongCho viec={nhan.dang} dang={dang}>{nhan.ghiChu}</DongCho></p>
+      <p><DongCho viec={nhan.dang} dang={dang} /></p>
       <div aria-live="polite" className="gy-thu-kq" aria-busy={dang || undefined}>
         {kq?.loi && <p className="field-error">{kq.loi}</p>}
         {kq?.cau && <p className="gy-ket-thu">{kq.cau}</p>}
