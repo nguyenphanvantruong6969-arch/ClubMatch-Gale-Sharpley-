@@ -4189,31 +4189,28 @@
     }
   },
   "tuKiem": {
-    "tieuDe": "Check the lottery yourself",
-    "lede": "Check that the lottery seed was not changed and that the algorithm produced the result.",
-    "giaiDoanNay": "Current stage of this term: {gd}.",
+    "tieuDe": "Lottery check",
     "khongTimThay": {
       "title": "Term not found",
       "body": "This link does not match any term. Ask the school for the right one."
     },
     "camKet": {
-      "tieuDe": "1. Commitment when registration opened",
-      "moTa": "The server chose the seed and published this code ({luc}). If the seed changes, the code no longer matches.",
-      "congThuc": "The commitment is the SHA-256 of the seed (digits), the term ID and the salt, joined in that order. The salt is random text that keeps the seed secret until results are published.",
-      "khongCo": "Registration for this term opened before commitments existed, so there is no code. The algorithm can still be rerun after results are published."
+      "moTa": "The lottery was fixed when registration opened, {luc}.",
+      "congThuc": "The commitment is the SHA-256 of the seed, term ID and salt.",
+      "khongCo": "This term has no commitment.",
+      "ma": "Commitment:"
     },
     "hatGiong": {
-      "tieuDe": "2. The seed, after publication",
       "so": "Lottery seed: {so}",
       "muoi": "Salt:",
-      "dangTinh": "Your browser is recomputing the commitment…",
-      "khop": "Matches the commitment published when registration opened",
-      "lech": "Does NOT match the commitment. Contact the school.",
-      "khongTinhDuoc": "This browser cannot compute SHA-256. Use the command in step 3.",
-      "chuaCongBo": "The seed will appear here once the school publishes the results."
+      "dangTinh": "Checking…",
+      "khop": "Match: the lottery was not changed",
+      "lech": "No match. Contact the school.",
+      "khongTinhDuoc": "This browser cannot run the check.",
+      "chuaCongBo": "Results are not published yet."
     },
     "chayLai": {
-      "tieuDe": "3. Rerun the algorithm",
+      "tieuDe": "Re-run the algorithm",
       "moTa": "The anonymous file holds choices, scores, medals and the result. No names or classes.",
       "tai": "Download the anonymous data",
       "canDangNhap": "Students, teachers and parents of the school need to sign in to download the data.",
@@ -4224,18 +4221,7 @@
       "khongCoGoi": "This allocation was run before self-check files existed, so there is no data file to download.",
       "chuaCongBo": "The data file will appear here once the school publishes the results."
     },
-    "giaiDoan": {
-      "SETUP": "Setup",
-      "PRECHECK": "Precheck",
-      "OPEN": "Open for registration",
-      "CLOSED": "Closed",
-      "DEMAND_REVIEW": "Demand review",
-      "ALLOCATED": "Allocated",
-      "PUBLISHED": "Published",
-      "APPEAL": "Appeals",
-      "MONITORING": "Monitoring",
-      "ARCHIVED": "Archived"
-    }
+    "chiTiet": "Technical details"
   },
   "px5": {
     "xetDiem": "{n} seats, by score",

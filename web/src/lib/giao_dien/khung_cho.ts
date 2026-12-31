@@ -74,7 +74,7 @@ export const KHUNG: Record<string, Khung> = {
   super: { hinh: "chu", ten: "portal.super.title" },
   parent: { hinh: "bang", ten: "phuHuynh.tieuDe" },
   notifications: { hinh: "thongBao", ten: "thongBao.tieuDe" },
-  "self-check": { hinh: "chu", ten: "tuKiem.tieuDe" },
+  "self-check": { hinh: "chu", ten: "tuKiem.tieuDe", ve: true },
   // Trang công khai: chữ có sẵn, khung chờ chỉ thấy khi chuyển trang trên mạng chậm.
   "cong-khai": { hinh: "chu" },
 };

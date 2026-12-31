@@ -31,7 +31,7 @@ describe("AU3 đợt 3: trang nhiều chữ", () => {
     expect(Object.values(vi.thongBao.loai).join(" ")).not.toContain("Mở trang kết quả");
   });
   it("trang tự kiểm nói ngắn", () => {
-    for (const s of [vi.tuKiem.lede, vi.tuKiem.camKet.moTa, vi.tuKiem.chayLai.moTa]) expect(s.split(" ").length).toBeLessThanOrEqual(26);
+    for (const s of [vi.tuKiem.camKet.moTa, vi.tuKiem.chayLai.moTa]) expect(s.split(" ").length).toBeLessThanOrEqual(26);
   });
 });
 

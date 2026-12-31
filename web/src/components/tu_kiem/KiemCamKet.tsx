@@ -23,14 +23,14 @@ export default function KiemCamKet({ hatGiong, termId, muoi, camKet, nhan }: {
     return () => { huy = true; };
   }, [hatGiong, termId, muoi, camKet]);
   return (
-    <div className="notice-item" aria-live="polite">
-      <p className="notice-text">
+    <div aria-live="polite">
+      <p className="so-chinh">
         {kq === "dang" && <span className="muted">{nhan.dangTinh}</span>}
-        {kq === "khop" && <span className="chip chip-ok">{nhan.khop}</span>}
-        {kq === "lech" && <strong className="chip">{nhan.lech}</strong>}
-        {kq === "loi" && <span className="muted">{nhan.khongTinhDuoc}</span>}
+        {kq === "khop" && <span className="gy-tang">{nhan.khop}</span>}
+        {kq === "lech" && <span className="hint-loi">{nhan.lech}</span>}
+        {kq === "loi" && <span>{nhan.khongTinhDuoc}</span>}
       </p>
-      {bam && <p className="muted"><code className="ma-dai">{bam}</code></p>}
+      {kq === "lech" && <p className="muted"><code className="ma-dai">{bam}</code></p>}
     </div>
   );
 }

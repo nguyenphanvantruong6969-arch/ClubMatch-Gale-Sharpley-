@@ -4189,31 +4189,28 @@
     }
   },
   "tuKiem": {
-    "tieuDe": "Tự kiểm tra kết quả bốc thăm",
-    "lede": "Kiểm tra hạt giống bốc thăm không bị đổi và kết quả đúng do thuật toán xếp.",
-    "giaiDoanNay": "Học kỳ đang ở giai đoạn: {gd}.",
+    "tieuDe": "Kiểm tra bốc thăm",
     "khongTimThay": {
       "title": "Không tìm thấy học kỳ",
       "body": "Đường dẫn này không khớp với học kỳ nào. Hãy xin nhà trường đường dẫn đúng."
     },
     "camKet": {
-      "tieuDe": "1. Cam kết lúc mở cổng",
-      "moTa": "Máy chủ chọn hạt giống và công bố mã này {luc}. Đổi hạt giống thì mã không còn khớp.",
-      "congThuc": "Mã cam kết là SHA-256 của chuỗi ghép từ hạt giống (chữ số), mã học kỳ và muối. Muối là đoạn ký tự ngẫu nhiên giúp giữ kín hạt giống cho đến khi công bố.",
-      "khongCo": "Học kỳ này mở cổng trước khi có tính năng cam kết nên không có mã. Thuật toán vẫn chạy lại được sau khi công bố."
+      "moTa": "Số bốc thăm được chốt khi mở cổng, {luc}.",
+      "congThuc": "Mã cam kết là SHA-256 của hạt giống, mã học kỳ và muối.",
+      "khongCo": "Học kỳ này không có mã cam kết.",
+      "ma": "Mã cam kết:"
     },
     "hatGiong": {
-      "tieuDe": "2. Hạt giống sau khi công bố",
       "so": "Hạt giống bốc thăm: {so}",
       "muoi": "Muối:",
-      "dangTinh": "Trình duyệt đang tính lại mã cam kết…",
-      "khop": "Khớp với mã cam kết lúc mở cổng",
-      "lech": "Hạt giống không khớp với mã cam kết. Hãy liên lạc với nhà trường.",
-      "khongTinhDuoc": "Trình duyệt này không tính được SHA-256. Hãy dùng lệnh ở mục 3.",
-      "chuaCongBo": "Hạt giống sẽ hiện ở đây sau khi nhà trường công bố kết quả."
+      "dangTinh": "Đang kiểm tra…",
+      "khop": "Khớp: số bốc thăm không bị đổi",
+      "lech": "Không khớp. Hãy liên lạc với nhà trường.",
+      "khongTinhDuoc": "Trình duyệt này không kiểm tra được.",
+      "chuaCongBo": "Chưa công bố kết quả."
     },
     "chayLai": {
-      "tieuDe": "3. Chạy lại thuật toán",
+      "tieuDe": "Chạy lại thuật toán",
       "moTa": "Gói ẩn danh gồm nguyện vọng, điểm, huy chương và kết quả. Không có tên hay lớp.",
       "tai": "Tải gói dữ liệu ẩn danh",
       "canDangNhap": "Học sinh, giáo viên và phụ huynh của trường cần đăng nhập để tải gói dữ liệu.",
@@ -4224,18 +4221,7 @@
       "khongCoGoi": "Lần xếp này có trước tính năng tự kiểm tra nên không có gói dữ liệu để tải.",
       "chuaCongBo": "Gói dữ liệu sẽ có ở đây sau khi nhà trường công bố kết quả."
     },
-    "giaiDoan": {
-      "SETUP": "Chuẩn bị",
-      "PRECHECK": "Kiểm tra",
-      "OPEN": "Nhận đăng ký",
-      "CLOSED": "Đã đóng cổng",
-      "DEMAND_REVIEW": "Xem nhu cầu",
-      "ALLOCATED": "Đã xếp",
-      "PUBLISHED": "Đã công bố",
-      "APPEAL": "Khiếu nại",
-      "MONITORING": "Theo dõi",
-      "ARCHIVED": "Lưu trữ"
-    }
+    "chiTiet": "Chi tiết kỹ thuật"
   },
   "px5": {
     "xetDiem": "{n} chỗ, xét điểm",
