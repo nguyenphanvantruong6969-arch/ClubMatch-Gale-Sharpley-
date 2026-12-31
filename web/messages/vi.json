@@ -1239,7 +1239,7 @@
       "het_han_dang_ky": "Đã hết hạn đăng ký nên phiếu không thay đổi được."
     },
     "tienDo": {
-      "phu": "Đã nộp {nop}, đang dở {nhap}, chưa {chua}",
+      "phu": "Đã nộp {nop}, đang dở {nhap}, chưa {chua}",
       "moThanhVien": "Mở danh sách thành viên",
       "chuaCoLop": "Chưa có học sinh nào trong danh sách.",
       "duCa": "Mọi học sinh đã nộp phiếu.",

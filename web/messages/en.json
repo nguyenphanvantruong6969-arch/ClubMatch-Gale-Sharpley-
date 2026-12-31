@@ -1239,7 +1239,7 @@
       "het_han_dang_ky": "The deadline has passed, so the form can no longer change."
     },
     "tienDo": {
-      "phu": "Submitted {nop}, draft {nhap}, none {chua}",
+      "phu": "Submitted {nop}, draft {nhap}, none {chua}",
       "moThanhVien": "Open the member list",
       "chuaCoLop": "There are no students on the list yet.",
       "duCa": "Every student has submitted.",
