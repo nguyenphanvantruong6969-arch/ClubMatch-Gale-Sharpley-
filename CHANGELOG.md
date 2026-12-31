@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## AU3 (2026-12-31): bỏ chữ phụ, số liệu chính nổi bật, đổi tab mượt
+
+- Bỏ các câu dưới tiêu đề hoặc cạnh nút chỉ nhắc lại điều đã thấy; câu chờ chỉ còn tên việc cạnh vòng quay. Số đã nộp, số của lớp và lần xếp mới nhất nổi hơn bằng cỡ và độ đậm. Tab của cổng tải trước cả trang khi rê hoặc chạm, giữ tối đa 30 giây.
+- AU3, trang Gợi ý chỉ tiêu: bốn con số trên một hàng, bỏ ô vuông và các thanh màu, mỗi bước một hàng gọn, biểu đồ thiếu / thừa chỗ gấp lại (`GoiYChiTieu.tsx`, `ThuThayDoi.tsx`).
+- AU3 đợt 2: trang kết quả bỏ tiêu đề mục danh sách chờ (còn cho trình đọc màn hình) và câu nhắc Cơ hội thứ hai, chỉ còn liên kết; trang học kỳ khi cổng còn mở chỉ nói một lần rằng tệp chỉ có phiếu đến lúc này.
+- AU3 đợt 3 (trang nhiều chữ nhất): rút ngắn dòng điểm danh theo câu lạc bộ, thông báo (bỏ câu bảo mở trang), trang tự kiểm, mốc Cơ hội thứ hai, ghi chú độ phân biệt; bỏ câu nhắc số bốc thăm ở vòng 2. Văn bản pháp lý giữ nguyên (`messages/`, `vong-2/page.tsx`).
+- AU3, trang tự kiểm: câu trả lời (khớp hay không) đứng đầu, mã và cách chạy lại nằm chung một hàng gấp, một cột hẹp ở giữa (`globals.css` `.page.tk`), ngày dạng DD/MM/YYYY (`self-check/[term]/page.tsx`, `KiemCamKet.tsx`, `khung_cho.ts`).
+- Tệp: các trang trong `web/src/app`, `PortalTabs.tsx`, `globals.css`, `next.config.ts`, `messages/`. Kiểm: `web/tests/au3_chu_phu.test.ts`.
+
+## 2026-12-31 — AU2 (web): Phase 2 và 3 của audit giao diện
+
+- Truong: "Merge rồi làm cả 2 phase một lúc". Tiến độ ở điện thoại thấy lại cột "Tỉ lệ nộp" (số đã nộp, đang dở, chưa xuống dưới tên lớp); nộp đủ thì thay nút nhắc bằng dòng xong, chưa có lớp thì chỉ sang Thành viên; lớp sắp theo số (10A2 trước 10A10); đầu trang quản trị thẳng mép với thanh bên và nội dung; thanh mục giáo viên, học sinh co theo chữ; cảnh báo nhóm đông hơn số chỗ chỉ hiện một lần; cột tên câu lạc bộ rộng hơn; hết khoảng hở trước dấu phẩy ở lớp chủ nhiệm; phần trăm trong bảng xếp cùng một chữ số thập phân; kết quả đã đổi thì ghi "Chỗ hiện tại"; nút thu gọn có tooltip; bỏ dấu chấm giữa còn sót. Trang đăng nhập ở 320 px: hộp Turnstile 300px không còn kéo rộng cả biểu mẫu (lỗi có từ trước, làm job VI và EN trên `main` đỏ).
+- Tệp: web/src/lib/{ten_lop,phan_bo/cong_bang,trang_chu_admin/viec_tiep,giao_dien/hinh_trang}.ts, các trang tien-do, phan-bo, học kỳ, lop, ket-qua, KhungBen.tsx, globals.css, messages và vài chỗ có dấu chấm giữa. Test: web/tests/au2_phase23.test.ts, ux1_thuat_si.test.ts (cùng tỉ lệ thì 9A đứng trước 10B).
+
 ## 2026-12-30 — AU1 (web): Phase 1 của audit giao diện, số đúng và đọc được trên điện thoại
 
 - Truong: "Sửa Phase 1, giữ mực". Tỉ lệ nộp tính một cách ở mọi trang (làm tròn xuống, còn thiếu một người thì chưa 100%, dưới 1% ghi "<1%"); bảng các lần xếp thêm cột "NV 4+" để cộng đủ tổng (tính từ số đã lưu, không migration); ở màn hẹp nút nhắc đứng sau thanh tổng; lớp chủ nhiệm dùng cùng thanh tiến độ và hiện đủ danh sách; vắng tới ngưỡng mất chỗ thì là khung đỏ; dòng "nhắc lại được lúc" đổi từ đỏ sang màu chữ phụ. Màu nút giữ nguyên.

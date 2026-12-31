@@ -141,7 +141,6 @@ export default function SignInForm({ next, siteKey, loi: loiVe, coMicrosoft }: {
         <form action={sendCode} className="auth-block">
           <Field
             label={t.giu("emailLabel")}
-            hint={t.giu("emailHint")}
             error={loi(sent)}
             ref={emailRef}
             value={emailGo}

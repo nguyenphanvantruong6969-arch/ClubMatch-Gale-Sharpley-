@@ -126,7 +126,7 @@ export default async function Page({ params }: { params: Promise<{ org: string }
   // GG1: không có thử thách thì việc duy nhất là chính phiếu ngay bên dưới, không dựng thêm một khung nhắc lại.
   const viec = ds.ok ? gomViecCanLam(d.trangThai, d.hocKy.closes_at, ds.data ?? [], bayGio()) : null;
   // BT12: tên trên bản in của phiếu đã nộp.
-  const phieuIn = [hoSo.ok ? hoSo.data?.[0]?.full_name : "", d.hocKy.name].filter(Boolean).join(" · ");
+  const phieuIn = [hoSo.ok ? hoSo.data?.[0]?.full_name : "", d.hocKy.name].filter(Boolean).join(", ");
   return (
     <div className="wrap page portal">
       {tabs}
@@ -149,7 +149,6 @@ export default async function Page({ params }: { params: Promise<{ org: string }
       </TinNhanKhach>
       </div>
       {/* BT2: câu lạc bộ phải thấy ngay trên điện thoại, nên hai dòng phụ đứng sau phiếu. */}
-      <p className="muted">{td.giu("lede")}</p>
       <LienKetHocSinh locale={locale} org={org} orgId={o.data.id} rest={p.rest} />
       {xt?.bat && <p><LienKet className="crumb" href={hrefXem}>{tx.giu("xem")}</LienKet></p>}
       <p className="muted">{td.doan((td) => <>{td("camKetBocTham")} <LienKet href={hrefTuKiem(locale, d.hocKy.id)}>{td("camKetXem")}</LienKet></>)}</p>

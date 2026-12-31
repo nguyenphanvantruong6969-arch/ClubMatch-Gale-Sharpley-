@@ -97,7 +97,6 @@ export default async function Page({ params, searchParams }: {
       <PortalTabs nhanVung={tc("label")} muc={tabGiaoVien(locale, org, "clb", (k) => tc.giu(k), coClbDangChay(xep))} />
       <div className="page-head">
         <h1>{t.giu("giaoVien.title")}</h1>
-        {xep.hienTai.some((g) => g.nhom === "thietLap") && <p className="lede">{t.giu("giaoVien.lede")}</p>}
       </div>
       {flash && "ok" in flash && flash.ok === "ketQuaLuu"
         ? <ThongBao loai="ok" tieuDe={t.ghep((t) => t("giaoVien.daLuu", { loai: typeof flash.params.loai === "string" && ["FREE", "LIMITED", "SELECTIVE"].includes(flash.params.loai) ? t(`loai.${flash.params.loai}` as never) : "" }))} />

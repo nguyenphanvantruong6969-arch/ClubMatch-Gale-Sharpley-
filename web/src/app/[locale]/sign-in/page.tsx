@@ -56,7 +56,6 @@ function Body({ nhan, locale, signedInEmail, loi, coMicrosoft, tu, ve }: { nhan:
     <div className="wrap page auth-page">
       <div className="page-head">
         <h1>{t.giu("title")}</h1>
-        <p className="lede">{t.giu(coMicrosoft ? "ledeMicrosoft" : "lede")}</p>
       </div>
       {tu && !signedInEmail && <p role="status">{t.giu(`tu.${tu}`)}</p>}
       {signedInEmail ? (

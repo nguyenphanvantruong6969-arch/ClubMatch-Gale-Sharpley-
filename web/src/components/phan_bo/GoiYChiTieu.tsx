@@ -7,16 +7,13 @@ import ThuThayDoi, { type KqThu } from "@/components/phan_bo/ThuThayDoi";
 import { dongDoi } from "@/lib/phan_bo/dong_doi";
 import { clbTheoBuoi, coDau, csv, tomTat, xepTheoThieu, type BuocGoiY, type ClbGoiY, type GoiYChiTieu as Du } from "@/lib/phan_bo/goi_y_chi_tieu";
 
-/** Như màn kiosk: vẽ tối đa 64 ô. */
-const O_TOI_DA = 64;
-
 const phan = (n: number, lon: number) => `${((100 * n) / lon).toFixed(2)}%`;
 
 type Goi = (khoa: string, v?: Record<string, string | number>) => string;
 const kieu = (c: ClbGoiY) => (c.cho_moi > c.cho ? "tang" : c.cho_moi < c.cho ? "giam" : "giu") as "tang" | "giam" | "giu";
 
 /**
- * CT2, NM2: màn "Gợi ý chỉ tiêu" (`js/20_xem_xet_chi_tieu.js` của kiosk, CT1). Đọc từ trên xuống: kết quả chung bằng hình, từng bước chuyển
+ * CT2, NM2: màn "Gợi ý chỉ tiêu" (`js/20_xem_xet_chi_tieu.js` của kiosk, CT1). Đọc từ trên xuống: bốn con số, từng bước chuyển
  * chỗ (mỗi bước một hàng, bấm để xem vì sao và ai đổi), câu lạc bộ thiếu hay thừa chỗ, rồi các việc phụ. Màu chỉ mang nghĩa tăng / giảm
  * và luôn kèm chữ. Không có nút áp dụng.
  */
@@ -32,7 +29,6 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
   const buoiCua = new Map(d.clb.map((c) => [c.ma, c.buoi]));
   const nhom = clbTheoBuoi(d.clb);
   const coGioiHan = nhom.flatMap((n) => n.clb);
-  const tongCho = coGioiHan.reduce((s, c) => s + c.cho, 0);
   const lon = Math.max(1, ...coGioiHan.map((c) => Math.max(c.cho, c.nv1)));
   const coBuoc = d.buoc.length > 0;
   const tt = tomTat(d);
@@ -83,14 +79,13 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
     );
   };
 
-  /** Một câu lạc bộ: thanh là số chọn đầu tiên, vạch đậm là chỗ hiện có, vạch xanh là chỗ đề xuất. */
+  /** Một câu lạc bộ: thanh là số chọn đầu tiên, vạch đậm là chỗ hiện có. */
   const motClb = (c: ClbGoiY) => (
     <li key={c.ma}>
       <span className="gy-ten">{c.ten}</span>
       <span className={`gy-the-doi la-${kieu(c)}`}>{g.giu(kieu(c) === "tang" ? "theTang" : kieu(c) === "giam" ? "theGiam" : "theGiu", { k: Math.abs(c.cho_moi - c.cho) })}</span>
       <span className="gy-do" aria-hidden="true">
         <span className="gy-do-nen" style={{ inlineSize: phan(c.nv1, lon) }} />
-        {c.cho_moi !== c.cho && <span className="gy-do-vach la-moi" style={{ insetInlineStart: phan(c.cho_moi, lon) }} />}
         <span className="gy-do-vach" style={{ insetInlineStart: phan(c.cho, lon) }} />
       </span>
       <span className="gy-phu">{g.giu("dongThanh", { a: c.nv1, b: c.cho })}</span>
@@ -106,12 +101,6 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
       ))}
     </div>
   );
-  /** Câu lạc bộ cần nhìn tới: được đề xuất đổi, hoặc có nhiều người chọn đầu tiên hơn số chỗ. */
-  const canXem = (c: ClbGoiY) => c.cho_moi !== c.cho || c.nv1 > c.cho;
-  const soCon = coGioiHan.filter((c) => !canXem(c)).length;
-  const soVao = d.o_ngoai.filter((x) => x !== null).length;
-  const lonDoi = Math.max(1, d.so_tot_hon, d.so_kem_hon);
-
   return (
     <div className="gy">
       <MoKhiIn vung=".gy" />
@@ -121,7 +110,7 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         <div className="gy-dau">
           <div>
             <h2 id="gy-kn" className="gy-kn">{coBuoc ? g.giu("knCo", tt) : g.giu("knKhong")}</h2>
-            <p className="gy-phu">{g.ghep((g) => `${g("knGhiChu", { n: tongCho })}${nhieuBuoi ? ` ${g("luotGhiChu", { b: d.so_buoi })}` : ""}`)}</p>
+            <p className="gy-phu">{g.giu("knGhiChu")}</p>
           </div>
           <div className="row-actions no-print">
             <a className="btn btn-primary" href={tep} download={`${g("tenTep")}.csv`}>{g.giu("taiCsv")}</a>
@@ -133,36 +122,26 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
             <div className="gy-o">
               <dt>{g.giu("oNv1")}</dt>
               <dd className="gy-o-so">{cu(d.truoc.nv1, d.sau.nv1)}</dd>
-              <dd className={mau(dNv, true)}>{g.ghep((g) => g("oNv1Phu", { n: d.truoc.tong, dv: donVi(g), doi: doi(g, dNv) }))}</dd>
-              <dd><ThanhBuoc d={d} g={g} />{d.buoc.some((b) => (b.ket_qua?.nv1_doi ?? 0) < 0) && <p className="gy-phu">{g.giu("thanhChuThich")}</p>}</dd>
+              <dd className={mau(dNv, true)}>{g.ghep((g) => doi(g, dNv))}</dd>
             </div>
             <div className="gy-o">
               <dt>{g.giu("oNgoai")}</dt>
               <dd className="gy-o-so">{cu(d.truoc.ngoai, d.sau.ngoai)}</dd>
               <dd className={mau(dNg, false)}>{g.ghep((g) => doi(g, dNg))}</dd>
-              {d.o_ngoai.length > 0 && (
-                <dd className="gy-hinh">
-                  <div className="gy-o-vuong" role="img" aria-label={g("oMoTa", { a: d.truoc.ngoai, x: soVao, b: d.sau.ngoai, dv })}>
-                    {d.o_ngoai.slice(0, O_TOI_DA).map((x, i) => <span key={i} className={x === null ? "gy-vuong" : "gy-vuong la-xep"}>{x ? g.giu("oB", { i: x }) : ""}</span>)}
-                  </div>
-                  <p className="gy-phu">{g.ghep((g) => `${d.o_ngoai.length > O_TOI_DA ? `${g("oConLai", { n: d.o_ngoai.length - O_TOI_DA })} ` : ""}${g("oChuThich", { dv: donVi(g) })}${matMoi > 0 ? ` ${g("oMatMoi", { n: matMoi, dv: donVi(g) })}` : ""}`)}</p>
-                </dd>
-              )}
             </div>
             <div className="gy-o">
               <dt>{g.giu("oTot")}</dt>
-              <dd className="gy-o-so"><span className="gy-moi">{d.so_tot_hon}</span> {g.ghep(donVi)}</dd>
-              <dd>{g.giu("oTotPhu")}</dd>
-              <dd className="gy-can" aria-hidden="true"><span className="la-tang" style={{ inlineSize: phan(d.so_tot_hon, lonDoi) }} /></dd>
+              <dd className="gy-o-so"><span className="gy-moi">{d.so_tot_hon}</span></dd>
+              <dd>{g.ghep(donVi)}</dd>
             </div>
             <div className="gy-o">
               <dt>{g.giu("oKem")}</dt>
-              <dd className="gy-o-so"><span className="gy-moi">{d.so_kem_hon}</span> {g.ghep(donVi)}</dd>
-              <dd>{g.giu(d.so_kem_hon ? "oKemCo" : "oKemKhong")}</dd>
-              <dd className="gy-can" aria-hidden="true"><span className="la-giam" style={{ inlineSize: phan(d.so_kem_hon, lonDoi) }} /></dd>
+              <dd className="gy-o-so"><span className={d.so_kem_hon ? "gy-moi gy-giam" : "gy-moi"}>{d.so_kem_hon}</span></dd>
+              <dd>{d.so_kem_hon ? g.ghep(donVi) : g.giu("oKemKhong")}</dd>
             </div>
           </dl>
         )}
+        {coBuoc && matMoi > 0 && <p className="gy-phu">{g.ghep((g) => g("oMatMoi", { n: matMoi, dv: donVi(g) }))}</p>}
         {coBuoc && d.so_kem_hon > d.so_tot_hon && <p className="gy-luu-y">{cauDv("kemNhieu", { k: d.so_kem_hon, t: d.so_tot_hon })}</p>}
       </section>
 
@@ -175,29 +154,16 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
         </section>
       )}
 
-      <section className="gy-the" aria-labelledby="gy-thieu">
-        <div>
-          <h2 id="gy-thieu">{g.giu("thieuTieuDe")}</h2>
-          <p className="gy-phu">{g.giu("thieuTt", { n: coGioiHan.filter((c) => c.nv1 > c.cho).length, m: coGioiHan.length })}</p>
-        </div>
-        <ul className="gy-chu-giai">
-          {([["nen", "muonNhat"], ["vach", "cho"], ["vach la-moi", "choMoi"]] as const).map(([k, c]) => <li key={c}>{g.doan((g) => <><span className={`gy-mau la-${k}`} aria-hidden="true" />{g(`cot.${c}`)}</>)}</li>)}
-        </ul>
-        {soCon < coGioiHan.length && theoBuoi(canXem)}
-        {soCon > 0 && (
-          <details className="gy-mo">
-            <summary>{g.giu("thieuCon", { n: soCon })}</summary>
-            {theoBuoi((c) => !canXem(c))}
-          </details>
-        )}
-      </section>
-
       <div className="hang-gap-ds gy-cuoi">
+        <details className="hang-gap" id="gy-thieu">
+          <summary><span>{g.giu("thieuTieuDe")}</span><span className="hang-gap-tt">{g.giu("thieuTt", { n: coGioiHan.filter((c) => c.nv1 > c.cho).length, m: coGioiHan.length })}</span></summary>
+          <div className="hang-gap-than">{theoBuoi(() => true)}</div>
+        </details>
         <details className="hang-gap no-print" id="gy-thu">
           <summary><span>{g.giu("thuTieuDe")}</span><span className="hang-gap-tt">{g.giu("thuMoTa")}</span></summary>
           <div className="hang-gap-than">
             <ThuThayDoi action={thu} an={an} nhom={nhom.map((n) => ({ buoi: n.buoi, clb: n.clb.map((c) => ({ ma: c.ma, ten: c.ten })) }))}
-              nhan={{ tu: <>{g.giu("layTu")}{g.chon((g) => [g("chonClb")])}</>, den: <>{g.giu("chuyenCho")}{g.chon((g) => [g("chonClb")])}</>, k: g.giu("soCho"), chon: g("chonClb"), nut: g.giu("thuNut"), dang: g("dangXep"), ghiChu: g.giu("thuGhiChu") }} />
+              nhan={{ tu: <>{g.giu("layTu")}{g.chon((g) => [g("chonClb")])}</>, den: <>{g.giu("chuyenCho")}{g.chon((g) => [g("chonClb")])}</>, k: g.giu("soCho"), chon: g("chonClb"), nut: g.giu("thuNut"), dang: g("dangXep") }} />
           </div>
         </details>
         <details className="hang-gap" id="gy-bang">
@@ -232,22 +198,6 @@ export default function GoiYChiTieu({ d, g, thu, an }: {
           <div className="hang-gap-than"><ul className="gy-cach">{(["a", "b", "c", "d"] as const).map((k) => <li key={k}>{g.giu(`cach.${k}`)}</li>)}</ul></div>
         </details>
       </div>
-    </div>
-  );
-}
-
-/** Thanh nguyện vọng 1: phần hiện tại rồi từng bước. Có bước không xếp riêng thì chỉ vẽ một đoạn cho tổng thay đổi. */
-function ThanhBuoc({ d, g }: { d: Du; g: Dich }) {
-  const N = d.truoc.tong || 1;
-  const rieng = d.buoc.map((b) => b.ket_qua?.nv1_doi);
-  const doan = rieng.every((x) => x !== undefined) ? (rieng as number[]) : [d.sau.nv1 - d.truoc.nv1];
-  // Đoạn bớt nằm trong phần đã có nên phần nền lùi lại đúng bằng tổng bớt: mép phải không vượt quá mức thật.
-  const goc = d.truoc.nv1 + doan.filter((x) => x < 0).reduce((s, x) => s + x, 0);
-  const rong = (n: number) => ({ inlineSize: `${((100 * Math.max(0, n)) / N).toFixed(2)}%` });
-  return (
-    <div className="gy-thanh" role="img" aria-label={g("thanhMoTa", { a: d.truoc.nv1, b: d.sau.nv1, n: d.truoc.tong })}>
-      <span className="gy-doan la-goc" style={rong(goc)} />
-      {doan.map((x, i) => x !== 0 && <span key={i} className={`gy-doan ${x > 0 ? "la-tang" : "la-giam"}`} style={rong(Math.abs(x))} />)}
     </div>
   );
 }

@@ -2,6 +2,7 @@
  * Trang chủ quản trị (F2/A2): chọn học kỳ đang chạy và dựng danh sách "việc tiếp theo". Hàm THUẦN, không ghi gì.
  * Điều kiện chuyển giai đoạn KHÔNG tính lại ở đây: trang gọi đúng hàm SQL `kiem_tra_chuyen` (như trang học kỳ) và chỉ đưa vào số lỗi.
  */
+import { soSanhLop } from "@/lib/ten_lop";
 import { buocTiep } from "../hoc_ky/du_lieu";
 import { GIAI_DOAN, type GiaiDoan } from "../hoc_ky/giai_doan";
 import { tiLe } from "@/lib/ti_le";
@@ -107,5 +108,5 @@ export function phanTramTheoLop(lop: readonly { lop: string; da_nop: number; ton
   return lop
     .filter((l) => l.tong > 0)
     .map((l) => ({ lop: l.lop, nop: l.da_nop, tong: l.tong, pt: tiLe(l.da_nop, l.tong).pt }))
-    .sort((a, b) => a.pt - b.pt || a.lop.localeCompare(b.lop));
+    .sort((a, b) => a.pt - b.pt || soSanhLop(a.lop, b.lop));
 }

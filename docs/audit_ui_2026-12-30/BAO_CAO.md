@@ -269,3 +269,13 @@ Liên kết chứa badge mang nhãn đầy đủ ("Thông báo, 2 chưa đọc")
 ![Xếp câu lạc bộ: các cột không cộng đủ](anh/04_xep_cau_lac_bo.png)
 ![CLB phụ trách ở 360 px: căn giữa lẫn căn trái](anh/05_giao_vien_360.png)
 ![Trang học kỳ: cột phải dày, cảnh báo lặp](anh/06_trang_hoc_ky.png)
+
+## Đính chính sau khi sửa (31/12/2026)
+
+| Mục | Sai ở đâu | Đã làm |
+|---|---|---|
+| R4 | Căn giữa ở điện thoại là yêu cầu của Truong (NT3, 30/12) | Giữ nguyên |
+| H2 | Ba kiểu bấm đúng luật gạch chân và "một nút đầy, một nút phụ" (DESIGN.md mục 8) | Giữ nguyên |
+| I1 | Thẻ chọn biểu tượng được quyết định luôn mở (BT17, có bài canh) | Giữ nguyên |
+| N1 | Nút không thêm chữ mới (LG14, có bài canh) | Chỉ thêm tooltip bằng tên sẵn có |
+| H1 | Gộp ba mục gấp sẽ thành gấp trong gấp (L25); link "Tiến độ" cần cho luật bốn lần bấm | Chỉ bỏ câu lặp |

@@ -37,8 +37,8 @@ describe("UX1 thuật sĩ 5 bước", () => {
       { lop: "10C", da_nop: 0, tong: 0 },
       { lop: "9A", da_nop: 5, tong: 40 },
     ])).toEqual([
-      { lop: "10B", nop: 5, tong: 40, pt: 12 },
       { lop: "9A", nop: 5, tong: 40, pt: 12 },
+      { lop: "10B", nop: 5, tong: 40, pt: 12 },
       { lop: "10A", nop: 30, tong: 40, pt: 75 },
     ]);
   });

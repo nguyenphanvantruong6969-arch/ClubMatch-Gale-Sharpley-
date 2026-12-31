@@ -100,7 +100,7 @@ export default async function Page({ params, searchParams }: {
   const lkPhanBo = tu("CLOSED") ? <HangLienKet key="pb" hinh="phanBo" href={trang("phan-bo")} ten={t.giu("phanBo.tieuDe")} /> : null;
   const lkXuat = tu("OPEN") ? (
     <div key="xuat">
-      <HangLienKet hinh="taiVe" href={`/api/hoc-ky/${term}/so-nhap`} ten={t.giu("chiTiet.xuatNut")} tinhTrang={t.giu("chiTiet.xuatTt")} />
+      <HangLienKet hinh="taiVe" href={`/api/hoc-ky/${term}/so-nhap`} ten={t.giu("chiTiet.xuatNut")} tinhTrang={hocKy.phase === "OPEN" ? undefined : t.giu("chiTiet.xuatTt")} />
       {hocKy.phase === "OPEN" && <ThongBao loai="info" tieuDe={t.giu("chiTiet.xuatCanhBao")} />}
     </div>
   ) : null;
@@ -280,10 +280,10 @@ export default async function Page({ params, searchParams }: {
                       <li key={g.id} className="club-row">
                         <div className="club-row-head">
                           <span className="club-row-name">{g.name}</span><span className="muted">{t.giu("chiTiet.nhomThanhVien", { n: so })}</span></div>
-                        <p className={tt2.loai === "giu" ? "muted" : undefined}>
+                        {/* AU2: nhóm đông hơn số chỗ đã có khung báo ở trên, không lặp lại câu đó. */}
+                        {(tt2.loai === "chua_gan" || tt2.loai === "giu") && <p className={tt2.loai === "giu" ? "muted" : undefined}>
                           {tt2.loai === "chua_gan" ? t.giu(nhomGhiDuoc ? "chiTiet.nhomChuaGanHayChon" : "chiTiet.nhomChuaGan")
-                            : tt2.loai === "giu" ? t.giu("chiTiet.nhomGiuO", { clb: tt2.clb, cho: tt2.cho })
-                              : t.giu("chiTiet.nhomNhieuHonCho", { clb: tt2.clb, cho: tt2.cho })}</p>
+                            : t.giu("chiTiet.nhomGiuO", { clb: tt2.clb, cho: tt2.cho })}</p>}
                         {nhomGhiDuoc && clbGiuCho.length > 0 && (
                           <details className="gy-mo">
                             <summary>{t.giu(tt2.loai === "chua_gan" ? "chiTiet.nhomChonClb" : "chiTiet.nhomDoiClb")}<span className="visually-hidden"> {g.name}</span></summary>

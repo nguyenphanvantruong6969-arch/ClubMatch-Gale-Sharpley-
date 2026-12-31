@@ -1,3 +1,4 @@
+import { soSanhLop } from "@/lib/ten_lop";
 import { ngayGio } from "@/i18n/ngay_gio";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -70,18 +71,18 @@ export default async function Page({ params, searchParams }: {
           ) : d ? (
             <>
               <p>
-                <strong>{d.term.name}</strong>, {th.giu(`giaiDoan.${d.term.phase}`)}{d.term.closes_at ? ", " : ""}
-                {d.term.closes_at ? t.ghep((t, l) => t("dongLuc", { luc: ngay(d.term!.closes_at, l) })) : ""}
+                <strong>{d.term.name}</strong>,{" "}
+                {t.ghep((t, l) => [th.o(l)(`giaiDoan.${d.term.phase}` as never), d.term!.closes_at ? t("dongLuc", { luc: ngay(d.term!.closes_at, l) }) : ""].filter(Boolean).join(", "))}
               </p>
               {d.lop.length === 0 ? (
                 <p className="muted">{t.giu("lopTrong")}</p>
               ) : (
                 <ul className="class-progress">
-                  {d.lop.map((l) => (
+                  {[...d.lop].sort((a, b) => soSanhLop(a.lop, b.lop)).map((l) => (
                     <li key={l.lop}>
                       <span className="class-name">{l.lop || t.giu("chuaXepLop")}</span>
                       <span className="seat-bar" aria-hidden="true"><span className="seat-fill" style={{ width: `${tiLe(l.da_nop, l.tong).rong}%` }} /></span>
-                      <span>{t.ghep((t) => `${t("daNopTren", { a: l.da_nop, b: l.tong })} (${tiLe(l.da_nop, l.tong).chu})${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
+                      <span><strong className="so-chinh">{t.ghep((t) => t("daNopTren", { a: l.da_nop, b: l.tong }))}</strong> {t.ghep((t) => `(${tiLe(l.da_nop, l.tong).chu})${l.nhap ? `, ${t("dangLam", { n: l.nhap })}` : ""}`)}</span>
                     </li>
                   ))}
                 </ul>

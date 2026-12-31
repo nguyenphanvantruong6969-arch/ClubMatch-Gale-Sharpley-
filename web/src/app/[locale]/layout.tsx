@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "brand" });
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t("name"), template: `%s · ${t("name")}` },
+    title: { default: t("name"), template: `%s - ${t("name")}` },
     other: { "text-scale": "scale" },
   };
 }

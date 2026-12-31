@@ -16,7 +16,7 @@ export default async function ThongBaoClbCuaEm({ locale, ds }: { locale: string;
         <strong>{x.tieu_de}</strong>{!x.da_xem && <> <span className="chip chip-can">{t.giu("moi")}</span></>}
       </p>
       <p className="giu-dong">{x.noi_dung}</p>
-      <p className="notice-meta muted">{x.club_name} · <time dateTime={x.created_at}>{fmt.giu(x.created_at)}</time></p>
+      <p className="notice-meta muted">{x.club_name}, <time dateTime={x.created_at}>{fmt.giu(x.created_at)}</time></p>
     </li>
   );
   return (
