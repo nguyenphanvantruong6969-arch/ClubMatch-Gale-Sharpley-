@@ -966,3 +966,6 @@ Giao thức: `docs/phien/QL_GIAO_THUC.md`. Truong duyệt làm QL1 và QL2 trư�
 ## AU3
 
 Web: bỏ chữ phụ, phân cấp số liệu chính, đổi tab mượt (Truong, 2026-12-31). Mã tạm. Kiểm: `web/tests/au3_chu_phu.test.ts`.
+
+## AU4 (thêm 31/12/2026)
+- **AU4** — Web: danh sách chờ và trang phụ huynh không bị cắt ở điện thoại (S, mã tạm).

@@ -680,3 +680,4 @@ Claude Code cập nhật tệp này sau mỗi mục. Một dòng mỗi mục.
 | AU2 (web: Phase 2 và 3 của audit giao diện; mã tạm) | đang: chờ CI | 2026-12-31 | web/src/lib/ten_lop.ts, web/tests/au2_phase23.test.ts |
 
 - AU3 (2026-12-31): bỏ chữ phụ, phân cấp, đổi tab. Kiểm tại máy đạt, chờ CI.
+- AU4 (2026-12-31): hai bảng ở điện thoại hết bị cắt. Kiểm tại máy đạt, chờ CI.
