@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## AU4 (2026-12-31, web): hai bảng không còn bị cắt ở điện thoại
+
+- Danh sách chờ (quản trị): ở màn hẹp, câu trạng thái hay nút mời đứng ở hàng riêng cả bề ngang, không còn chiếm cột làm tên câu lạc bộ bị bóp và chữ bị cắt.
+- Trang phụ huynh: ở màn hẹp, số buổi có mặt và vắng nằm dưới tên câu lạc bộ, cột Vắng không còn bị cắt. Màn rộng và bản in giữ đủ cột.
+- Tệp: `danh-sach-cho/page.tsx`, `parent/page.tsx`, `globals.css`, `web/public/anh-ph-con-{vi,en}.png` (chụp lại). Test: `web/tests/au4_bang_dien_thoai.test.ts`.
+
 ## AU3 (2026-12-31): bỏ chữ phụ, số liệu chính nổi bật, đổi tab mượt
 
 - Bỏ các câu dưới tiêu đề hoặc cạnh nút chỉ nhắc lại điều đã thấy; câu chờ chỉ còn tên việc cạnh vòng quay. Số đã nộp, số của lớp và lần xếp mới nhất nổi hơn bằng cỡ và độ đậm. Tab của cổng tải trước cả trang khi rê hoặc chạm, giữ tối đa 30 giây.

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import NutGui from "@/components/ui/NutGui";
 import LienKet from "@/components/LienKet";
 import { getLocale } from "next-intl/server";
@@ -51,7 +52,7 @@ export default async function Page({ params, searchParams }: {
       <FlashView flash={flash} t={tt} coMa={coMa} />
       {!mo && <ThongBao loai="info" tieuDe={t.giu("cho.ngoaiGiaiDoan")} />}
       {clb.length === 0 ? <p>{t.giu("cho.trong")}</p> : (
-        <div className="table-wrap" tabIndex={0}>
+        <div className="table-wrap bang-cho" tabIndex={0}>
           <table className="progress-table">
             <caption className="visually-hidden">{t.giu("cho.tieuDe")}</caption>
             <thead>
@@ -62,32 +63,35 @@ export default async function Page({ params, searchParams }: {
                 <th scope="col" className="cot-so an-hep">{t.giu("cho.cot.moiMo")}</th>
                 <th scope="col" className="cot-so an-hep">{t.giu("cho.cot.daNhan")}</th>
                 <th scope="col" className="cot-so">{t.giu("cho.cot.conCho")}</th>
-                <th scope="col"><span className="visually-hidden">{t.giu("cho.cot.thaoTac")}</span></th>
+                <th scope="col" className="an-hep"><span className="visually-hidden">{t.giu("cho.cot.thaoTac")}</span></th>
               </tr>
             </thead>
             <tbody>
               {clb.map((c) => {
                 const trong = choTrong(c);
+                const viec = mo && trong > 0 && c.cho_xep > 0 ? (
+                  <form action={moiTiepTheoAction}>
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="org" value={org} />
+                    <input type="hidden" name="term" value={term} />
+                    <input type="hidden" name="club" value={c.club_id} />
+                    <NutGui className="link-btn">{t.giu("cho.moiTiep", { n: trong })}</NutGui>
+                  </form>
+                ) : <span className="muted">{trong > 0 ? t.giu("cho.hetNguoiCho") : t.giu("cho.du")}</span>;
                 return (
-                  <tr key={c.club_id}>
-                    <th scope="row">{c.name}<span className="ten-phu chi-hep">{t.ghep((t) => ([["sucChua", c.capacity], ["dangGiu", c.dang_giu], ["moiMo", c.moi_mo], ["daNhan", c.da_nhan]] as const).map(([k, n]) => `${t(`cho.cot.${k}`)}: ${n ?? 0}`).join(", "))}</span></th>
-                    <td className="cot-so an-hep">{c.capacity}</td>
-                    <td className="cot-so an-hep">{c.dang_giu}</td>
-                    <td className="cot-so an-hep">{c.moi_mo}</td>
-                    <td className="cot-so an-hep">{c.da_nhan}</td>
-                    <td className="cot-so">{c.cho_xep}</td>
-                    <td>
-                      {mo && trong > 0 && c.cho_xep > 0 ? (
-                        <form action={moiTiepTheoAction}>
-                          <input type="hidden" name="locale" value={locale} />
-                          <input type="hidden" name="org" value={org} />
-                          <input type="hidden" name="term" value={term} />
-                          <input type="hidden" name="club" value={c.club_id} />
-                          <NutGui className="link-btn">{t.giu("cho.moiTiep", { n: trong })}</NutGui>
-                        </form>
-                      ) : <span className="muted">{trong > 0 ? t.giu("cho.hetNguoiCho") : t.giu("cho.du")}</span>}
-                    </td>
-                  </tr>
+                  <Fragment key={c.club_id}>
+                    <tr className="co-phu-hep">
+                      <th scope="row">{c.name}<span className="ten-phu chi-hep">{t.ghep((t) => ([["sucChua", c.capacity], ["dangGiu", c.dang_giu], ["moiMo", c.moi_mo], ["daNhan", c.da_nhan]] as const).map(([k, n]) => `${t(`cho.cot.${k}`)}: ${n ?? 0}`).join(", "))}</span></th>
+                      <td className="cot-so an-hep">{c.capacity}</td>
+                      <td className="cot-so an-hep">{c.dang_giu}</td>
+                      <td className="cot-so an-hep">{c.moi_mo}</td>
+                      <td className="cot-so an-hep">{c.da_nhan}</td>
+                      <td className="cot-so">{c.cho_xep}</td>
+                      <td className="an-hep">{viec}</td>
+                    </tr>
+                    {/* AU4 (LG13): màn hẹp thì câu trạng thái hay nút mời đứng cả hàng, không bóp tên câu lạc bộ. */}
+                    <tr className="hang-hep"><td colSpan={2}>{viec}</td></tr>
+                  </Fragment>
                 );
               })}
             </tbody>

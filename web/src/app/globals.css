@@ -1377,7 +1377,7 @@
   .table-wrap .nowrap { white-space: nowrap; }
   /* Tên dài không bị bóp thành từng chữ: bảng hẹp thì cuộn ngang. */
   .bang-ph td.cot-ten { min-inline-size: 7.5rem; }
-  @media (max-width: 30rem) { .table-wrap.bang-ph :is(th, td) { padding-inline: var(--s-2xs); } .table-wrap.bang-ph :is(th, td):first-child { padding-inline-start: 0; } .bang-ph thead .nowrap { white-space: normal; } }
+  @media (max-width: 30rem) { .table-wrap.bang-ph :is(th, td) { padding-inline: var(--s-2xs); } .table-wrap.bang-ph :is(th, td):first-child { padding-inline-start: 0; } }
   /* Việc phụ của một lần xếp đứng dưới cả hàng, để cột đầu không bị bóp. */
   .table-wrap tr.co-phu > * { border-block-end: 0; }
   .table-wrap tr.dong-phu > td { padding-inline-start: 0; color: var(--text-2); }
@@ -1394,6 +1394,8 @@
   @media (max-width: 40rem) { .table-wrap :is(th, td).an-hep { display: none; } .table-wrap .chi-hep, .table-wrap .dong-phu > td > .chi-hep { display: block; } .bang-gon.bang-ten tbody th { min-inline-size: 0; } }
   /* LG13: tên người và tên câu lạc bộ được phần rộng nhất của hàng; mã và lớp nằm ngay dưới tên. */
   @media (max-width: 40rem) { .table-wrap :is(th, td):has(> .chi-hep) { inline-size: 50%; } .table-wrap .an-hep:first-child + * { padding-inline-start: 0; } .table-wrap .bang-lop :is(th, td):has(> .chi-hep) { inline-size: 38%; } }
+  /* AU4: bảng chỉ còn một cột ngắn cạnh tên, nên tên lấy phần lớn bề ngang thay vì một nửa. */
+  @media (max-width: 40rem) { .table-wrap.bang-cho tbody th, .table-wrap.bang-ph td.cot-ten { inline-size: 75%; } }
   /* LG13: hàng phụ chỉ có ở khung hẹp. */
   .table-wrap .hang-hep { display: none; }
   @media (max-width: 40rem) { .table-wrap .hang-hep { display: table-row; } .table-wrap .hang-hep > td { padding-inline: 0; color: var(--text-2); font-size: var(--fs-label); overflow-wrap: anywhere; } .table-wrap .co-phu-hep > * { border-block-end: 0; } }

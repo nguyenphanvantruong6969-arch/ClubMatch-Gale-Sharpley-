@@ -76,21 +76,23 @@ export default async function Page({ searchParams }: {
                       <tr>
                         <th scope="col">{t.giu("cot.buoi")}</th>
                         <th scope="col">{t.giu("cot.clb")}</th>
-                        <th scope="col" className="cot-so nowrap">{t.giu("cot.coMat")}</th>
-                        <th scope="col" className="cot-so">{t.giu("cot.vang")}</th>
+                        <th scope="col" className="cot-so nowrap an-hep">{t.giu("cot.coMat")}</th>
+                        <th scope="col" className="cot-so an-hep">{t.giu("cot.vang")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {c.hoc_ky.buoi.map((b, i) => {
                         const tt = trangThaiBuoi(b);
+                        const vang = b.vang_phep > 0 ? t.giu("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang;
                         return (
                           <tr key={i}>
                             <th scope="row" className="nowrap">{b.label}</th>
                             <td className="cot-ten">{t.doan((t) => <>{b.club_name ?? t("chuaCoCho")}
                               {tt.loai === "nv" && <span className="muted">, {t("nguyenVong", { nv: tt.nv })}</span>}
-                              {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}</>)}</td>
-                            <td className="cot-so">{b.co_mat}</td>
-                            <td className="cot-so">{b.vang_phep > 0 ? t.giu("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}</td>
+                              {tt.loai === "tuDo" && <span className="muted">, {t("tuDo")}</span>}</>)}
+                              <span className="ten-phu chi-hep">{t.ghep((t) => `${t("cot.coMat")}: ${b.co_mat}, ${t("cot.vang")}: ${b.vang_phep > 0 ? t("vangCoPhep", { vang: b.vang, phep: b.vang_phep }) : b.vang}`)}</span></td>
+                            <td className="cot-so an-hep">{b.co_mat}</td>
+                            <td className="cot-so an-hep">{vang}</td>
                           </tr>
                         );
                       })}
